@@ -65,10 +65,10 @@ public:
 
 extern UnkStruct_020bd2ac data_020bd2ac;
 
-class UnkStruct_0204e524 : public CFieldUpperMap {
+class CCommuFieldUpperMap : public CFieldUpperMap {
 public:
-    UnkStruct_0204e524();
-    virtual ~UnkStruct_0204e524();
+    CCommuFieldUpperMap();
+    virtual ~CCommuFieldUpperMap();
     virtual void func_v6(s32 a1, s32 a2);
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1);

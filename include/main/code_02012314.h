@@ -29,7 +29,7 @@ struct Unk02012f04B;
 struct Unk020291bcB;
 struct Unk02051784Z;
 class CFieldPartyNpc;
-class UnkStruct_0211d438;
+class CSkyEnvEffectManage;
 
 struct Unk02012f04 {
     BOOL func_02012f04_inline() {

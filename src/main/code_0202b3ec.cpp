@@ -199,7 +199,7 @@ void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
     a0->mUnk_100 = 0x1000;
 }
 
-void UnkStruct_0202b244::func_v9() {
+void CEnvEffectEncounter::func_v9() {
     void *v1;
 
     func_02029150((struct Unk02029150Y *) this);
@@ -211,7 +211,7 @@ void UnkStruct_0202b244::func_v9() {
     mUnk_70 = 0;
 }
 
-void UnkStruct_0202b244::func_v8(u32 a1) {
+void CEnvEffectEncounter::func_v8(u32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -350,7 +350,7 @@ struct Unk0202b87cC_2 {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, sched: 20 words differ (first +0xf0)
+// non-matching: regs, sched
 void func_0202b87c(struct Unk0202b87c *a0, FN **a1) {
     FN **v1 __attribute__((aligned(4)));
     struct Unk0202b87cC_2 *v2;
@@ -429,13 +429,13 @@ void func_0202b87c(struct Unk0202b87c *a0, FN **a1) {
     (*(*v15))(v15);
 }
 
-void UnkStruct_0202b244::func_v19() {
+void CEnvEffectEncounter::func_v19() {
     CEnvEffectBase::func_v18(1, -1);
 }
 
-void UnkStruct_0202b244::func_v20() {}
+void CEnvEffectEncounter::func_v20() {}
 
-void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffectEncounter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     struct Unk0202b684Y *row = mUnk_104;
 
     if (mUnk_f8 == 0) {
@@ -486,29 +486,29 @@ void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     }
 }
 
-void UnkStruct_0202b244::func_v11(struct Unk0202bd34B *a1) {
+void CEnvEffectEncounter::func_v11(struct Unk0202bd34B *a1) {
     mUnk_fc = a1->mUnk_00;
     mUnk_100 = a1->mUnk_04;
 }
 
-void UnkStruct_0202b244::func_v12(s32 a1) {
+void CEnvEffectEncounter::func_v12(s32 a1) {
     mUnk_9e = a1;
 }
 
-s32 UnkStruct_0202b244::func_v4() {
+s32 CEnvEffectEncounter::func_v4() {
     return mUnk_ec;
 }
 
-UnkStruct_0202b244::~UnkStruct_0202b244() {}
+CEnvEffectEncounter::~CEnvEffectEncounter() {}
 
-UnkStruct_0202bd88::UnkStruct_0202bd88() {
+CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
     mUnk_80 = 0;
     mUnk_84 = 0;
     mUnk_8c = 0;
     mUnk_88 = 0;
 }
 
-void UnkStruct_0202bd88::func_v6() {
+void CEnvEffectLenzFlare::func_v6() {
     CEnvEffectBase::func_v6();
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -519,7 +519,7 @@ void UnkStruct_0202bd88::func_v6() {
     mUnk_454 = 0;
     mUnk_458 = 0;
     mUnk_41c = mUnk_41e = mUnk_420 = 0x1f;
-    func_02032ed8((UnkStruct_0202cce0 *) this, 0x40, 0x40, 0x80, 0x80);
+    func_02032ed8((CEnvEffectRain *) this, 0x40, 0x40, 0x80, 0x80);
 }
 
 struct Unk0202be24 {
@@ -613,7 +613,7 @@ extern s32 data_0209bee4[];
 extern s32 data_0209bf10[];
 extern s32 data_0209bf3c[];
 
-// non-matching: regs, sched: 11 words differ (first +0xbc)
+// non-matching: regs, sched
 void func_0202be24(struct Unk0202be24 *a0) {
     s32 v1;
     struct Unk0202be24D *v2;

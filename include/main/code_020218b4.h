@@ -72,9 +72,9 @@ public:
     virtual void func_v3(s32 a1) = 0;
 };
 
-class UnkStruct_02022414 : public CFaderBase {
+class CFaderMain : public CFaderBase {
 public:
-    virtual ~UnkStruct_02022414() {}
+    virtual ~CFaderMain() {}
     virtual void func_v2();
     virtual void func_v3(s32 a1);
 
@@ -83,9 +83,9 @@ public:
     /* 20 */ u8 pad_20[0x4];
 };
 
-class UnkStruct_020a2fe0 : public CFaderBase {
+class CFaderSub : public CFaderBase {
 public:
-    virtual ~UnkStruct_020a2fe0() {}
+    virtual ~CFaderSub() {}
     virtual void func_v2();
     virtual void func_v3(s32 a1);
 
@@ -106,8 +106,8 @@ public:
     void func_020225d8(s32 a1);
     s32 func_02022664(s32 a1);
 
-    /* 00 */ UnkStruct_02022414 mUnk_00;
-    /* 24 */ UnkStruct_020a2fe0 mUnk_24;
+    /* 00 */ CFaderMain mUnk_00;
+    /* 24 */ CFaderSub mUnk_24;
     /* 48 */ s32 mUnk_48;
 };
 

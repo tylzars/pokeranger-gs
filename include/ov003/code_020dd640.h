@@ -155,7 +155,7 @@ public:
     /* 016d */ u8 pad_16d[0x3];
     /* 0170 */ CCaptureStylerLine mUnk_170;
     /* 01d4 */ CCaptureCircle mUnk_1d4;
-    /* 0210 */ UnkStruct_ov003_020dcc84 mUnk_210;
+    /* 0210 */ CCaptureDeltaLine mUnk_210;
     /* 023c */ u8 mUnk_23c;
     /* 023d */ u8 mUnk_23d;
     /* 023e */ u8 mUnk_23e;
@@ -183,7 +183,7 @@ public:
     /* 3eb4 */ CActor mUnk_3eb4;
     /* 4088 */ UnkStruct_020dce30 mUnk_4088;
     /* 428c */ UnkStruct_020dce30 mUnk_428c;
-    /* 4490 */ UnkStruct_020dcfc4 mUnk_4490;
+    /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
     /* 44b0 */ struct Unk0205b08c *mUnk_44b0;
     /* 44b4 */ s32 mUnk_44b4;
     /* 44b8 */ u8 mUnk_44b8;
@@ -191,7 +191,7 @@ public:
     /* 44bc */ struct Unk020bd31c *mUnk_44bc;
     /* 44c0 */ struct Unkov003_0211e230 *mUnk_44c0;
     /* 44c4 */ u8 pad_44c4[0x4];
-    /* 44c8 */ UnkStruct_ov003_0211aa30 *mUnk_44c8;
+    /* 44c8 */ CCaptureContext *mUnk_44c8;
 };
 
 class CSkyCapturePlayer : public CCapturePlayer {

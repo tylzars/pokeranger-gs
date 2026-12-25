@@ -20,7 +20,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "mi_dma_itcm.h"
 
-void UnkStruct_0203bfec::func_v29() {
+void CEnvEffectRoar::func_v29() {
     struct Unk0203c61c *v1;
     s32 v2;
     s32 v3;
@@ -198,8 +198,8 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
     }
 }
 
-s32 UnkStruct_0203bfec::func_0203c61c(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_0203bfec *v2;
+s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
+    CEnvEffectRoar *v2;
     u16 *v3;
     struct Unk0203c61c *v1;
     s32 v4;
@@ -253,11 +253,11 @@ s32 UnkStruct_0203bfec::func_0203c61c(s32 a1, s32 a2, s32 a3) {
     return v14;
 }
 
-void UnkStruct_0203bfec::func_v27(s32 a1) {}
+void CEnvEffectRoar::func_v27(s32 a1) {}
 
-void UnkStruct_0203bfec::func_v28() {}
+void CEnvEffectRoar::func_v28() {}
 
-s32 UnkStruct_0203bfec::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectRoar::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -311,9 +311,9 @@ struct Unk020a1e78_6 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_0203bfec::~UnkStruct_0203bfec() {}
+CEnvEffectRoar::~CEnvEffectRoar() {}
 
-UnkStruct_0203c7f8::UnkStruct_0203c7f8() {
+CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -323,7 +323,7 @@ static inline s16 func_0203c828_inline(s32 a0) {
     return ((a0 * 2 + 3) & ~3) + a0 * 0x20 + 0x20;
 }
 
-void UnkStruct_0203c7f8::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     CEnvEffectPrimTri::func_v7(a1);
     mUnk_154.mUnk_2c = a1->mUnk_60;
     mUnk_154.mUnk_2e = a1->mUnk_62;
@@ -408,7 +408,7 @@ void UnkStruct_0203c7f8::func_v7(struct Unk02033348B *a1) {
     }
 }
 
-void UnkStruct_0203c7f8::func_v9() {
+void CEnvEffectMorpthPrimTri::func_v9() {
     void *v1;
     void *v2;
     void *v3;

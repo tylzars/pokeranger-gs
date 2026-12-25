@@ -411,7 +411,7 @@ struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, 
     return a0;
 }
 
-UnkStruct_020d14a8::~UnkStruct_020d14a8() {}
+CButtonStamper::~CButtonStamper() {}
 
 struct Unk0200b8f8_17 {
     /* 00 */ struct Unk0201eb90 *mUnk_00;
@@ -470,7 +470,7 @@ struct Unkov026_020d1544Z {
     /* 30 */ s32 mUnk_30;
 };
 
-// non-matching: size, frame: 28 bytes larger (0x144 vs 0x128); 54 words differ (first +0x0)
+// non-matching: size, frame
 static inline void Unkov026_020d1544SetScale(struct Unkov026_020d1544Z *a0, s32 x, s32 y) {
     if (a0->mUnk_30 != 0) {
         func_02016ffc((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
@@ -507,7 +507,7 @@ void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
     a0->mUnk_10++;
 }
 
-s32 UnkStruct_020d14a8::func_ov026_020d166c() {
+s32 CButtonStamper::func_ov026_020d166c() {
     return mUnk_18;
 }
 
@@ -569,7 +569,7 @@ void func_ov026_020d16d8(struct Unkov026_020d16d8 *a0) {
     ((s32(*)(...)) func_ov026_020d1544)(a0);
 }
 
-s32 UnkStruct_020d14a8::func_ov026_020d1720() {
+s32 CButtonStamper::func_ov026_020d1720() {
     return mUnk_0c;
 }
 

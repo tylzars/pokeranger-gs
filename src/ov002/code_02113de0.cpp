@@ -328,7 +328,7 @@ struct Unkov002_02114490V {
 
 extern s32 data_020b8824[];
 
-// non-matching: regs, order: 7 words differ (first +0x94)
+// non-matching: regs, order
 void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     struct Unkov002_02114490Z_2 **v1;
     s32 v2;
@@ -362,7 +362,7 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
 
 void CCommuWaitingRoom::func_v14() {}
 
-// non-matching: regs: 6 words differ (first +0x4ec)
+// non-matching: regs
 void CCommuWaitingRoom::func_v10() {
     CFieldContext *b = new UnkStruct_021256d0;
     b->func_ov002_020d3f9c();
@@ -417,7 +417,7 @@ void CCommuWaitingRoom::func_v10() {
 }
 
 void UnkStruct_021256d0::func_v2(s32 a1) {
-    UnkStruct_0211d438 *v1;
+    CSkyEnvEffectManage *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -431,7 +431,7 @@ void UnkStruct_021256d0::func_v2(s32 a1) {
     mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4.mUnk_00;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
-    mUnk_1f40 = (struct UnkStruct_02012934 *) &data_ov002_0212c838;
+    mUnk_1f40 = (struct CFieldActorManage *) &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
     mUnk_1f44 = &data_ov002_02129960;
     if (mUnk_5698 != 0) {
@@ -450,12 +450,12 @@ void UnkStruct_021256d0::func_v2(s32 a1) {
     mUnk_1f34 = ((struct Unk020d6408G *) a1)->mUnk_50;
     func_ov002_020d4ae8(&b18);
     func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 1);
-    ((struct UnkStruct_02012934 *) &data_ov002_0212c838)->func_v3(4);
-    ((struct UnkStruct_02012934 *) mUnk_237c)->func_v3(1);
+    ((struct CFieldActorManage *) &data_ov002_0212c838)->func_v3(4);
+    ((struct CFieldActorManage *) mUnk_237c)->func_v3(1);
     v6 = &mUnk_1dfc;
     mUnk_57ac = func_0200e724((struct Unk0200e724Z *) v6, 0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = func_0200e724((struct Unk0200e724Z *) v6, 0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
-    v1 = (UnkStruct_0211d438 *) &data_ov002_0212c838;
+    v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
     v2 = data_020b99f8->vfunc_74();
     for (v3 = 0; v3 < 4; v3++) {
         func_0200e4f0((struct Unk0200e724Z *) &mUnk_56b8[v3], 1);

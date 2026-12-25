@@ -8,10 +8,10 @@ struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
 struct Unkov003_020e6c58;
 
-class UnkStruct_0211b500 : public CDrawable {
+class CCaptureStylerChargePoint : public CDrawable {
 public:
-    UnkStruct_0211b500() : mUnk_14(0x1000) {}
-    virtual ~UnkStruct_0211b500() {}
+    CCaptureStylerChargePoint() : mUnk_14(0x1000) {}
+    virtual ~CCaptureStylerChargePoint() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

@@ -868,7 +868,7 @@ void UnkStruct_02105874::func_v5() {}
 
 void UnkStruct_02105874::func_v3() {}
 
-void func_ov003_02105954(struct Unkov003_02105954A *a0, UnkStruct_0211c94c *a1) {
+void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1) {
     switch (a0->mUnk_04) {
         case 0:
             a1->mUnk_222c = 0x8000ffff;

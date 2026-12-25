@@ -251,14 +251,14 @@ void func_ov003_02118e48(struct Unkov003_02118e48 *a0) {
     func_ov003_02101ef8((struct Unkov003_02101ef8 *) &a0->mUnk_cfc);
 }
 
-void UnkStruct_0211dda0::func_v3() {}
+void CStaffrollContext::func_v3() {}
 
-void UnkStruct_0211dda0::func_v4() {
+void CStaffrollContext::func_v4() {
     func_ov003_0210bcb4((struct Unkov003_0210bcb4_2 *) &mUnk_d24);
     mUnk_23d0.func_ov003_02119588();
 }
 
-void UnkStruct_0211dda0::func_v8(s32 a1) {
+void CStaffrollContext::func_v8(s32 a1) {
     s32 v1;
     struct Unkov003_0211e4dc *v3;
     u32 v4;
@@ -527,9 +527,8 @@ struct Unkov003_021193f4D {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-// non-matching: size: ldr r0, [r5, #0xe1c] and ldreq r0, [r5, #0xe3c] vs add r0, r5, #0x208 then ldr r1, [r0, #0xc14]
-// and ldreq r0, [r0, #0xc34]; 4 bytes smaller (0x124 vs 0x128)
-void UnkStruct_0211dda0::func_v1(s32 a1) {
+// non-matching: size
+void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
         if (mUnk_222c & 0x10) {
             ((UnkVirtuals *) mUnk_e58)->func_v6(a1);

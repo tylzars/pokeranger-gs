@@ -33,11 +33,11 @@ struct Unk020320b8 {
     /* 40 */ u8 pad_40[0x4c];
 };
 
-class UnkStruct_0203135c : public CEnvEffectBase {
+class CEnvEffectAvalanche : public CEnvEffectBase {
 public:
     void func_02031c6c();
-    UnkStruct_0203135c();
-    virtual ~UnkStruct_0203135c();
+    CEnvEffectAvalanche();
+    virtual ~CEnvEffectAvalanche();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

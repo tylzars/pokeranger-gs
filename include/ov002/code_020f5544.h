@@ -8,7 +8,7 @@ struct Unkov002_020f5808Z;
 struct Unkov002_020f5cdcZ;
 struct Unkov002_020f61b8Z;
 
-class CFieldTargetObjectTreasureEffect : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectTreasureEffect : public CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureEffect();
     virtual ~CFieldTargetObjectTreasureEffect();
@@ -22,7 +22,7 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class CFieldTargetObjectFallIcicle : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectFallIcicle : public CFieldTargetObject {
 public:
     CFieldTargetObjectFallIcicle();
     virtual ~CFieldTargetObjectFallIcicle();
@@ -37,7 +37,7 @@ public:
     /* 928 */ s32 mUnk_928;
 };
 
-class CFieldTargetObjectFallVertical : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectFallVertical : public CFieldTargetObject {
 public:
     CFieldTargetObjectFallVertical();
     virtual ~CFieldTargetObjectFallVertical();

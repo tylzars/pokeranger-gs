@@ -7,9 +7,9 @@ struct Unkov002_020f0db4Z;
 struct Unkov002_020f0e54Z;
 struct Unkov002_020f0f04Z;
 
-class UnkStruct_020f0934 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectFallRock : public CFieldTargetObject {
 public:
-    UnkStruct_020f0934();
+    CFieldTargetObjectFallRock();
     virtual void func_v3();
     virtual s32 func_v30();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -23,19 +23,19 @@ public:
     /* 930 */ s32 mUnk_930;
 };
 
-class UnkStruct_02122784 : public UnkStruct_020f0934 {
+class CFieldTargetObjectFallRockPlayer : public CFieldTargetObjectFallRock {
 public:
-    virtual ~UnkStruct_02122784();
+    virtual ~CFieldTargetObjectFallRockPlayer();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
 
-class UnkStruct_02122884 : public UnkStruct_020f0934 {
+class CFieldTargetObjectFallRockGround : public CFieldTargetObjectFallRock {
 public:
-    virtual ~UnkStruct_02122884();
+    virtual ~CFieldTargetObjectFallRockGround();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
 
-class CFieldTargetObjectStayRock : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectStayRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectStayRock();
     virtual s32 func_v30();
@@ -44,22 +44,22 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class UnkStruct_02122b18 : public CFieldTargetObjectStayRock {
+class CFieldTargetObjectStayRockExplosion : public CFieldTargetObjectStayRock {
 public:
-    virtual ~UnkStruct_02122b18();
+    virtual ~CFieldTargetObjectStayRockExplosion();
     virtual void func_v49(void *a1, s32 a2);
 };
 
-class UnkStruct_02122c18 : public CFieldTargetObjectStayRock {
+class CFieldTargetObjectStayRockForAction : public CFieldTargetObjectStayRock {
 public:
-    virtual ~UnkStruct_02122c18();
+    virtual ~CFieldTargetObjectStayRockForAction();
     virtual void func_v49(void *a1, s32 a2);
 };
 
-class UnkStruct_020f15dc : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectClumbleFloor : public CFieldTargetObject {
 public:
-    UnkStruct_020f15dc();
-    virtual ~UnkStruct_020f15dc();
+    CFieldTargetObjectClumbleFloor();
+    virtual ~CFieldTargetObjectClumbleFloor();
     virtual s32 func_v30();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);

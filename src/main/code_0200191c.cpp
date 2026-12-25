@@ -574,7 +574,7 @@ void func_02002150(struct Unk02002150Z *a0) {
     func_02002038((struct Unk02002038Z *) a0);
 }
 
-UnkStruct_02002190::UnkStruct_02002190() {
+CBinaryFileLoadManage::CBinaryFileLoadManage() {
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_0c = 0;
@@ -588,12 +588,12 @@ UnkStruct_02002190::UnkStruct_02002190() {
     data_020aa2d4 = this;
 }
 
-UnkStruct_02002190::~UnkStruct_02002190() {
+CBinaryFileLoadManage::~CBinaryFileLoadManage() {
     func_0200236c();
     data_020aa2d4 = 0;
 }
 
-void func_02002218(UnkStruct_02002190 *a0) {
+void func_02002218(CBinaryFileLoadManage *a0) {
     MIi_CpuClearFast(0, a0->mUnk_666c, 0xc0);
     a0->mUnk_66d0 = 2;
     MIi_CpuClearFast(0, &a0->mUnk_60[0], 0x3c0);
@@ -669,7 +669,7 @@ s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3) {
     return 1;
 }
 
-void func_02002330(UnkStruct_02002190 *a0, s32 a1) {
+void func_02002330(CBinaryFileLoadManage *a0, s32 a1) {
     void *v1;
 
     v1 = a0->mUnk_60[a1].mUnk_70;
@@ -679,7 +679,7 @@ void func_02002330(UnkStruct_02002190 *a0, s32 a1) {
     MIi_CpuClearFast(0, &a0->mUnk_60[a1], 0x78);
 }
 
-void UnkStruct_02002190::func_0200236c() {
+void CBinaryFileLoadManage::func_0200236c() {
     s32 v1;
 
     v1 = 0;

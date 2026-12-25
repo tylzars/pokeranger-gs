@@ -24,6 +24,6 @@ struct Unkov003_020f26f4C {
     /* 3e */ u8 mUnk_3e;
 };
 
-extern UnkStruct_ov003_0211aa30 *data_ov003_0211e224;
+extern CCaptureContext *data_ov003_0211e224;
 
 s32 func_ov003_020f3c0c(struct Unk02012f04B *a0);

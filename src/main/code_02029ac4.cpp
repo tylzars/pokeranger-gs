@@ -491,16 +491,16 @@ s32 func_0202a34c(struct Unk0202a34c_2 *a0, s32 a1, s32 a2) {
     return v3;
 }
 
-UnkStruct_0202a3c8::UnkStruct_0202a3c8() {}
+CEnvEffectFlyBoost::CEnvEffectFlyBoost() {}
 
-void UnkStruct_0202a3c8::func_v27(s32 a1) {
+void CEnvEffectFlyBoost::func_v27(s32 a1) {
     mUnk_e8 = a1;
     func_v6();
 }
 
 extern const u8 data_0209bca8[];
 
-// non-matching: regs: 19 words differ (first +0xc)
+// non-matching: regs
 void func_0202a400(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

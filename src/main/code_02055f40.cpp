@@ -15,7 +15,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0205f000.h"
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 struct Unk020126e4B_4 {
     /* 00 */ s16 mUnk_00;
@@ -281,7 +281,7 @@ s32 func_020560d4(struct Unk02054fe4 *a0, struct Unk02054710C *a1) {
     return 1;
 }
 
-// non-matching: sched: 2 words differ (first +0x8c)
+// non-matching: sched
 struct Unk02056c28_2 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1) {
     s32 v2;
     s32 v1;
@@ -459,7 +459,7 @@ void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
     } while (v2 < 8);
 }
 
-s32 UnkStruct_020dae48::func_v14(s32 a1) {
+s32 CCapturePokemonSkill::func_v14(s32 a1) {
     func_020567a0((s32) (&data_020bd2c4), a1, 1);
 }
 
@@ -546,7 +546,7 @@ void func_020565c4(s32 a0, struct Unkov003_0211e4dc_54 *a1) {
     func_0200e9cc(a1, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
 }
 
-UnkStruct_020dae48::~UnkStruct_020dae48() {}
+CCapturePokemonSkill::~CCapturePokemonSkill() {}
 
 void func_02056734(struct Unk020b7c7c *a0) {}
 
@@ -556,9 +556,9 @@ void func_02056738(struct Unk020b7c7c *a0) {
     FN **v1;
     FN **v2;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0((s32) a0, 0x19f3, 0, 0);
-    v2 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v2 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v2)->func_v0((s32) a0 + 0x38, 0x19f2, 0, 0);
 }
 
@@ -576,7 +576,7 @@ struct Unk02053768V *func_020567c0(s32 a0, s32 a1) {
 void func_020567d0(struct Unk020b7c7c *a0) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0((s32) a0 + 0x1c, 0x19f4, 0, 0);
 }
 
@@ -587,7 +587,7 @@ void func_02056808(s32 a0) {
 void func_02056818(s32 a0) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0 + 0x1c, 0x19f5, 0, 0);
 }
 
@@ -603,7 +603,7 @@ void func_02056878(struct Unk02056878B *a0, struct Unk02056878 *a1) {
     a0->mUnk_270 = 0;
 }
 
-void UnkStruct_02052f64::func_v2(s32 a1) {
+void CActorEffectPokemonSkill::func_v2(s32 a1) {
     s32 v1;
 
     if (*(u16 *) ((u8 *) this + 0x242) == 7) {
@@ -755,7 +755,7 @@ void func_02056a44(struct Unk02056a44X *a0) {
     a0->mUnk_220 = v12;
 }
 
-void UnkStruct_02052f64::func_v26() {
+void CActorEffectPokemonSkill::func_v26() {
     s32 v1;
 
     CActorEffect::func_v26();

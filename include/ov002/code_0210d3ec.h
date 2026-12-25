@@ -15,8 +15,8 @@ struct Unk020aa0c8;
 
 extern const struct Unk020d4140B data_ov002_0211fb94;
 extern UnkStruct_020ed510B data_ov002_021298fc;
-extern UnkStruct_02012934 data_ov002_02129960;
-extern UnkStruct_02124f90 data_ov002_0212c590;
-extern UnkStruct_02012934 data_ov002_0212c968;
+extern CFieldActorManage data_ov002_02129960;
+extern CCommuPokemonManage data_ov002_0212c590;
+extern CFieldActorManage data_ov002_0212c968;
 
 void func_02052d50(void);

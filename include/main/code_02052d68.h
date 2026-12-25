@@ -15,7 +15,7 @@ struct Unkov003_0211e4dc;
 class CActor;
 class CPokemonSkill;
 class UnkStruct_02053858;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 
 struct CPokemonSkillScriptManage {
     CPokemonSkillScriptManage();
@@ -38,13 +38,13 @@ public:
     CPokemonSkill();
     s32 func_02053fac();
     virtual ~CPokemonSkill();
-    virtual void func_v2(UnkStruct_0211d980 *a1, s32 a2);
-    virtual void func_v3(UnkStruct_0211d980 *a1, s32 a2);
-    virtual void func_v4(UnkStruct_0211d980 *a1, struct Unk0205444c *a2);
-    virtual void func_v5(UnkStruct_0211d980 *a1, struct Unk02054498 *a2);
-    virtual void func_v6(UnkStruct_0211d980 *a1, s32 a2);
-    virtual void func_v7(UnkStruct_0211d980 *a1, struct Unk02054520 *a2);
-    virtual void func_v8(UnkStruct_0211d980 *a1, s32 a2);
+    virtual void func_v2(CSkyCapturePokemon *a1, s32 a2);
+    virtual void func_v3(CSkyCapturePokemon *a1, s32 a2);
+    virtual void func_v4(CSkyCapturePokemon *a1, struct Unk0205444c *a2);
+    virtual void func_v5(CSkyCapturePokemon *a1, struct Unk02054498 *a2);
+    virtual void func_v6(CSkyCapturePokemon *a1, s32 a2);
+    virtual void func_v7(CSkyCapturePokemon *a1, struct Unk02054520 *a2);
+    virtual void func_v8(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);
     virtual s32 func_v11(s32 a1);
@@ -106,9 +106,9 @@ public:
     /* 1a0 */ CActorEffect mUnk_1a0;
 };
 
-class UnkStruct_020dae48 : public CPokemonSkill {
+class CCapturePokemonSkill : public CPokemonSkill {
 public:
-    UnkStruct_020dae48() {}
-    virtual ~UnkStruct_020dae48();
+    CCapturePokemonSkill() {}
+    virtual ~CCapturePokemonSkill();
     virtual s32 func_v14(s32 a1);
 };

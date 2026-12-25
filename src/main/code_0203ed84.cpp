@@ -20,7 +20,7 @@
 #include "registers.h"
 #include "main/code_0205b768.h"
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 struct Unk0203ed84B {
     /* 00 */ u8 pad_00[0x4];
@@ -63,7 +63,7 @@ static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a2;
 }
 
-// non-matching: regs, order: 94 words differ (first +0xe8)
+// non-matching: regs, order
 void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0203f0bcC v1[256];
     struct Unk0203ed84B *v3;
@@ -175,7 +175,7 @@ s32 func_0203f1d4(s32 a0) {
     return a0;
 }
 
-s32 UnkStruct_020a47b4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000450 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;
@@ -183,8 +183,8 @@ s32 UnkStruct_020a47b4::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-// non-matching: regs, order: 76 words differ (first +0x1c)
-void UnkStruct_020a47b4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+// non-matching: regs, order
+void CFieldTargetLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -211,7 +211,7 @@ void UnkStruct_020a47b4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
 }
 
-UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
+CFieldTargetLine::~CFieldTargetLine() {}
 
 CFieldMapDataManage::CFieldMapDataManage() : mUnk_04(0), mUnk_08(0) {}
 

@@ -457,7 +457,7 @@ void func_ov003_0210523c(void) {
 }
 
 s32 func_ov003_02105250(s32 a0) {
-    func_ov003_021019e8((struct Unkov003_021019e8 *) (UnkStruct_0211dda0 *) (*(s32 *) ((u8 *) &data_ov003_02123148)),
+    func_ov003_021019e8((struct Unkov003_021019e8 *) (CStaffrollContext *) (*(s32 *) ((u8 *) &data_ov003_02123148)),
                         *(s32 *) ((u8 *) a0));
     return 0;
 }

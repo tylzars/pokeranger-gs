@@ -690,7 +690,7 @@ s32 func_ov002_0211ab24(void) {
         func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
         func_ov002_020ea78c((struct Unkov002_020ea78c *) ((u8 *) &data_ov002_0212981c),
                             (struct Unk020031ac *) ((UnkVirtuals *) v2)->func_v11());
-        func_ov002_020eb454((struct UnkStruct_02012934 *) ((u8 *) &data_ov002_02129858),
+        func_ov002_020eb454((struct CFieldActorManage *) ((u8 *) &data_ov002_02129858),
                             (struct Unk020031ac *) ((UnkVirtuals *) v2)->func_v11());
         v4 = v1->mUnk_12c;
         if (v4) {
@@ -794,8 +794,7 @@ static inline BOOL func_ov002_0211ad20_inline(struct Unkov002_0211ad20U *p) {
     return p->mUnk_668 != p->mUnk_66a;
 }
 
-// non-matching: regs: 13 words differ (first +0x28): v1 and the saved word at data_020aa2d4+8 in swapped registers (r5,
-// r6)
+// non-matching: regs
 s32 func_ov002_0211ad20(void) {
     struct Unkov002_0211ad20V *v2;
     struct Unkov002_0211ad20X *v1 __attribute__((aligned(4)));
@@ -834,7 +833,7 @@ s32 func_ov002_0211ad20(void) {
             func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
             func_ov002_020ea78c((struct Unkov002_020ea78c *) ((u8 *) &data_ov002_0212981c),
                                 (struct Unk020031ac *) ((UnkVirtuals *) v2)->func_v11());
-            func_ov002_020eb454((struct UnkStruct_02012934 *) ((u8 *) &data_ov002_02129858),
+            func_ov002_020eb454((struct CFieldActorManage *) ((u8 *) &data_ov002_02129858),
                                 (struct Unk020031ac *) ((UnkVirtuals *) v2)->func_v11());
             v8 = v1->mUnk_12c;
             if (v8) {
@@ -904,7 +903,7 @@ s32 func_ov002_0211afcc(void) {
         v3 = (Unkov002_0211afccW **) (((UnkVirtuals *) v2)->func_v11(-1));
         func_ov002_020ea78c((struct Unkov002_020ea78c *) ((u8 *) &data_ov002_0212981c),
                             (struct Unk020031ac *) ((UnkVirtuals *) v3)->func_v11());
-        func_ov002_020eb454((struct UnkStruct_02012934 *) ((u8 *) &data_ov002_02129858),
+        func_ov002_020eb454((struct CFieldActorManage *) ((u8 *) &data_ov002_02129858),
                             (struct Unk020031ac *) ((UnkVirtuals *) v3)->func_v11());
         v4 = v2->mUnk_12c;
         if (v4) {

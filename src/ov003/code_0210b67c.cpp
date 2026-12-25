@@ -1329,7 +1329,7 @@ typedef s32 (*FN)(...);
 void func_ov003_0210be70(u8 *a0) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0 + 4, 0x253a, 0, 0);
 }
 
@@ -1341,7 +1341,7 @@ void *func_ov003_0210beb8(s32 a0, s32 a1) {
     return func_02022754((struct Unk020bcf34_2 *) (a0 + 4), a1);
 }
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 Unkov003_0210bec8::~Unkov003_0210bec8() {}
 

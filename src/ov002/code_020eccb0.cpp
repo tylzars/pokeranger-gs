@@ -131,44 +131,44 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8c
     v14->mUnk_10 = 0;
 }
 
-s32 UnkStruct_02121a5c::func_v8() {
-    return (s32) new UnkStruct_020ed9e8();
+s32 CFieldTargetObjectManage::func_v8() {
+    return (s32) new CFieldTargetObject();
 }
 
-UnkStruct_020ed9e8 *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) {
+CFieldTargetObject *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) {
     switch (a1) {
         case 0:
         case 32:
-            return new UnkStruct_020ed9e8();
+            return new CFieldTargetObject();
         case 1:
             return new CFieldTargetObjectSwitchPress();
         case 2:
-            return new UnkStruct_020eef28();
+            return new CFieldTargetObjectSwitchOnce();
         case 3:
         case 33:
             return new CFieldTargetObjectDoorCoupledWithSwitch();
         case 4:
-            return new UnkStruct_020efd8c();
+            return new CFieldTargetObjectBossZone();
         case 5:
             return new CFieldTargetObjectThunderBar();
         case 6:
             return new CFieldTargetObjectMine();
         case 7:
-            return new UnkStruct_020f0934();
+            return new CFieldTargetObjectFallRock();
         case 8:
-            return new UnkStruct_02122884();
+            return new CFieldTargetObjectFallRockGround();
         case 9:
             return new CFieldTargetObjectStayRock();
         case 10:
-            return new UnkStruct_02122c18();
+            return new CFieldTargetObjectStayRockForAction();
         case 11:
-            return new UnkStruct_020f15dc();
+            return new CFieldTargetObjectClumbleFloor();
         case 12:
             return new CFieldTargetObjectPokeSwitch();
         case 13:
-            return new UnkStruct_02122ff8();
+            return new CFieldTargetObjectRaikouJump();
         case 28:
-            return new UnkStruct_021230f8();
+            return new CFieldTargetObjectSuikunJump();
         case 14:
             return new CFieldTargetObjectDropItem1P();
         case 15:
@@ -182,19 +182,19 @@ UnkStruct_020ed9e8 *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) 
         case 19:
             return new CFieldTargetObjectFallFloor();
         case 20:
-            return new UnkStruct_020f2f64();
+            return new CFieldTargetObjectElectricFloor();
         case 21:
-            return new UnkStruct_02122b18();
+            return new CFieldTargetObjectStayRockExplosion();
         case 22:
-            return new UnkStruct_02122784();
+            return new CFieldTargetObjectFallRockPlayer();
         case 23:
             return new CFieldTargetObjectThrowRock();
         case 24:
             return new CFieldTargetObjectMagmaFloor();
         case 25:
-            return new UnkStruct_020f3c08();
+            return new CFieldTargetObjectSpout();
         case 26:
-            return new UnkStruct_020f4290();
+            return new CFieldTargetObjectTreasureBox();
         case 27:
             return new CFieldTargetObjectTreasureEffect();
         case 29:
@@ -202,20 +202,20 @@ UnkStruct_020ed9e8 *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) 
         case 30:
             return new CFieldTargetObjectFallVertical();
         case 31:
-            return new UnkStruct_020ed9e8();
+            return new CFieldTargetObject();
         default:
-            return new UnkStruct_020ed9e8();
+            return new CFieldTargetObject();
     }
 }
 
-UnkStruct_020ed9e8 *func_ov002_020ed510(struct UnkStruct_020ed510B *a0, s32 a1) {
-    UnkStruct_020ed9e8 *v1 = 0;
+CFieldTargetObject *func_ov002_020ed510(struct UnkStruct_020ed510B *a0, s32 a1) {
+    CFieldTargetObject *v1 = 0;
 
     if (a0->mUnk_08 != 0) {
         for (u32 i = 0; i < a0->mUnk_04; i++) {
             if (a0->mUnk_08[i] == 0) {
                 a0->mUnk_08[i] = (s32) func_ov002_020ecf5c(a0, a1);
-                v1 = (UnkStruct_020ed9e8 *) a0->mUnk_08[i];
+                v1 = (CFieldTargetObject *) a0->mUnk_08[i];
                 a0->mUnk_0c++;
                 break;
             }
@@ -402,4 +402,4 @@ struct Unkov002_020ed510_2 *func_ov002_020ed7fc(struct Unkov002_020ed510_2 *a0, 
 
 void func_ov002_020ed83c(void) {}
 
-UnkStruct_02121a5c::~UnkStruct_02121a5c() {}
+CFieldTargetObjectManage::~CFieldTargetObjectManage() {}

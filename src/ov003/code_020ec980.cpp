@@ -284,7 +284,7 @@ struct Unkov003_020ecd08Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 27 words differ (first +0x48)
+// non-matching: regs, sched
 void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
     struct Unk020aa7d4_5 *v1;
     s32 v2;
@@ -580,7 +580,7 @@ void func_ov003_020ed230(struct Unkov003_020ed230 *a0) {
         return;
     }
     if ((struct Unkov003_0211e230_26 *) func_ov003_020d40cc(
-            (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_21 *) &data_ov003_0211e224).mUnk_00)) {
+            (CCaptureContext *) (*(struct Unkov003_0211e224_21 *) &data_ov003_0211e224).mUnk_00)) {
         func_0200b0dc(a0->mUnk_40, 0x1ab6);
         func_0200b0dc(a0->mUnk_5c, 0x1ab7);
         func_0200b0dc(a0->mUnk_08, 0x1ab8);
@@ -600,7 +600,7 @@ void func_ov003_020ed230(struct Unkov003_020ed230 *a0) {
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
                 if (!(struct Unkov003_0211e230_26 *) func_ov003_020d40cc(
-                        (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_21 *) &data_ov003_0211e224).mUnk_00) &&
+                        (CCaptureContext *) (*(struct Unkov003_0211e224_21 *) &data_ov003_0211e224).mUnk_00) &&
                     v4 == 0x11) {
                     v4 = 3;
                 }

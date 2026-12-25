@@ -948,8 +948,7 @@ void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD,
-                  (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
 }
 
 CCaptureResultState::~CCaptureResultState() {}
@@ -984,7 +983,7 @@ struct Unkov003_020fb78cB {
     /* 8c */ s16 mUnk_8c;
 };
 
-void CCaptureAddBrowserState::func_v0(UnkStruct_ov003_0211aa30 *p1) {
+void CCaptureAddBrowserState::func_v0(CCaptureContext *p1) {
     struct Unkov003_020fb78c *a0 = (struct Unkov003_020fb78c *) this;
     struct Unkov003_020fb78cB *a1 = (struct Unkov003_020fb78cB *) p1;
     struct Unkov028_020dd188_2 *v2;
@@ -1332,8 +1331,7 @@ void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD,
-                  (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
 }
 
 CCaptureAddBrowserState::~CCaptureAddBrowserState() {}
@@ -1377,7 +1375,7 @@ extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 extern u8 data_ov003_0211e4dc[];
 
-void CCaptureCheckReleaseState::func_v0(UnkStruct_ov003_0211aa30 *p1) {
+void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
     struct Unkov003_020fbfa8Y *a0 = (struct Unkov003_020fbfa8Y *) this;
     struct Unkov003_020fbfa8X *a1 = (struct Unkov003_020fbfa8X *) p1;
     s32 v4;

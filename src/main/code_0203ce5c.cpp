@@ -35,7 +35,7 @@ struct Unk0203ce5cZ {
 
 s32 func_0203d128(...);
 
-void UnkStruct_0203c7f8::func_v8(u32 a1) {
+void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     struct Unk0203ce5cZ *a0 = (struct Unk0203ce5cZ *) this;
     u32 b1 = (u32) a1;
     u16 v1;
@@ -71,7 +71,7 @@ void UnkStruct_0203c7f8::func_v8(u32 a1) {
     a0->mUnk_1e4 = (u16) (a0->mUnk_1e4 + 1);
 }
 
-void UnkStruct_0203c7f8::func_v19() {}
+void CEnvEffectMorpthPrimTri::func_v19() {}
 
 struct Unk02029298B_4 {
     /* 00 */ struct Unk020292c4B *mUnk_00;
@@ -111,7 +111,7 @@ struct Unk0203cf24 {
 
 typedef s32 (*FN)(...);
 
-void UnkStruct_0203c7f8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectMorpthPrimTri::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0203cf24 *a0 = (struct Unk0203cf24 *) this;
     FN **b1 = (FN **) a1;
     s32 v1;
@@ -189,7 +189,7 @@ struct Unk0203d030B_2 {
     /* 18 */ u8 pad_18[0x8];
 };
 
-// non-matching: sched: 6 words differ (first +0x78)
+// non-matching: sched
 void func_0203d030(struct Unk0203d030 *a0) {
     void *v5;
     u8 sp0[20];
@@ -234,8 +234,8 @@ struct Unk0203d128K {
     /* 00 */ struct Unk0203d030D mUnk_00[8];
 };
 
-// non-matching: regs: 28 words differ
-void UnkStruct_0203c7f8::func_0203d128() {
+// non-matching: regs
+void CEnvEffectMorpthPrimTri::func_0203d128() {
     struct Unk0203d128B *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 i;
@@ -399,7 +399,7 @@ struct Unk0203d128E {
     /* 00 */ struct Unk0203d128I mUnk_00[8];
 };
 
-UnkStruct_0203c7f8::~UnkStruct_0203c7f8() {}
+CEnvEffectMorpthPrimTri::~CEnvEffectMorpthPrimTri() {}
 
 struct Unk02009064_14 {
     /* 00 */ u8 pad_00[0x28];
@@ -606,8 +606,7 @@ s32 CEnvEffectEmitterMap::func_v2() {
     return mUnk_1c;
 }
 
-// non-matching: size: 8 bytes smaller (0x260 vs 0x268); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; mulne
-// r0, r2, r0 vs mulne r1, r0, r2 at the end
+// non-matching: size
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;

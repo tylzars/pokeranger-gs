@@ -33,7 +33,7 @@ struct Unk02056c28;
 class UnkStruct_02065970;
 class UnkStruct_020b617c;
 class CPokemonSkill;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 struct Unkov003_020dbfccX;
 struct Unkov003_02107494W;
 
@@ -167,10 +167,10 @@ struct Unk02056a44Z {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-class UnkStruct_02052f64 : public CActorEffect {
+class CActorEffectPokemonSkill : public CActorEffect {
 public:
     void func_020568f4();
-    virtual ~UnkStruct_02052f64();
+    virtual ~CActorEffectPokemonSkill();
     virtual void func_v2(s32 a1);
     virtual void func_v19(struct Unk02010a20T *a1);
     virtual void func_v20();
@@ -185,9 +185,9 @@ struct Unkov003_02107494W {
     /* 124 */ u16 mUnk_124;
 };
 
-class UnkStruct_0211d980 : public CCapturePokemon {
+class CSkyCapturePokemon : public CCapturePokemon {
 public:
-    UnkStruct_0211d980() {
+    CSkyCapturePokemon() {
         mUnk_3ff8 = 0;
         mUnk_3ffc = 0;
         mUnk_4000 = 0;
@@ -200,7 +200,7 @@ public:
     void func_ov003_020f6d54(s32 a1);
     void func_ov003_020f708c(s32 a1);
     void func_ov003_020f7744(s32 a1);
-    virtual ~UnkStruct_0211d980();
+    virtual ~CSkyCapturePokemon();
     virtual void func_v2(s32 a1);
 
     /* 3ff8 */ s32 mUnk_3ff8;
@@ -213,7 +213,7 @@ struct Unkov003_020dbfccX {
 };
 
 s32 func_02053fac(struct Unk02053facW_2 *a0);
-void func_020542f0(struct Unk020542f0 *a0, UnkStruct_0211d980 *a1);
+void func_020542f0(struct Unk020542f0 *a0, CSkyCapturePokemon *a1);
 void func_02054620(struct Unk02054620 *a0);
 void func_02054640(struct Unk02054640V *a0);
 void func_020546c4(CPokemonSkill *a0);

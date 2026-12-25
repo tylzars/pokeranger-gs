@@ -8,16 +8,16 @@ struct Unkov003_020f360cZ;
 struct Unk01ff8050B;
 struct Unk02012f04B;
 class CCapturePokemon;
-class UnkStruct_0211d438;
+class CSkyEnvEffectManage;
 struct Unkov003_020d1578B;
 struct Unkov003_020f0b38;
 struct Unkov003_020f0fa4;
 struct Unkov003_020f3464Y;
 struct Unkov003_020f49f0Z;
 
-class UnkStruct_0211bcb4 : public CActorManage {
+class CCapturePokemonManage : public CActorManage {
 public:
-    virtual ~UnkStruct_0211bcb4();
+    virtual ~CCapturePokemonManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 
@@ -47,5 +47,5 @@ struct Unkov003_020f0fa4 *func_ov003_020f3408(void *a0, s32 a1);
 void func_ov003_020f3464(struct Unk02012f04B *a0);
 void func_ov003_020f34cc(struct Unk02012f04B *a0);
 void func_ov003_020f35b8(void *a0, struct Unkov003_020d1578B *a1, s32 a2);
-struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Unkov003_020f360cZ *a1,
+struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct Unkov003_020f360cZ *a1,
                                                CCapturePokemon *a2);

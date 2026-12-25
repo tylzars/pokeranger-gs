@@ -62,7 +62,7 @@ void func_ov003_0210c32c(CSkyPlayer *a0) {
             }
             break;
         case 0xc:
-            func_ov003_02101c74((UnkStruct_0211dda0 *) data_ov003_02123148);
+            func_ov003_02101c74((CStaffrollContext *) data_ov003_02123148);
             break;
         case 0xb:
             ((s32(*)(...)) func_ov003_0210d338)((struct Unkov003_0210d338Y *) a0);
@@ -81,7 +81,7 @@ void func_ov003_0210c32c(CSkyPlayer *a0) {
         case 9:
         case 0xa:
         default:
-            func_ov003_02101ce0((UnkStruct_0211dda0 *) data_ov003_02123148);
+            func_ov003_02101ce0((CStaffrollContext *) data_ov003_02123148);
             break;
     }
     func_ov003_0210dea8((struct Unkov003_0210a16c *) a0);

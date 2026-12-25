@@ -11,15 +11,15 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_020da1d0.h"
 
-void UnkStruct_02121128::func_v4(CFieldContext *a1) {
+void CFieldGetoffPokemonState::func_v4(CFieldContext *a1) {
     *(s32 *) ((u8 *) a1->func_v11(-1) + 0x7f8) = 0x1ccc;
     struct Unkov002_020e1638Y *v1 = (struct Unkov002_020e1638Y *) a1->func_v11(-1);
     v1->mUnk_7f8 = v1->mUnk_7fc;
 }
 
-void UnkStruct_02121128::func_v3() {}
+void CFieldGetoffPokemonState::func_v3() {}
 
-UnkStruct_02121128::~UnkStruct_02121128() {}
+CFieldGetoffPokemonState::~CFieldGetoffPokemonState() {}
 
 struct Unkov002_020e16a4Z {
     /* 00 */ s32 pad_00[1];
@@ -136,7 +136,7 @@ void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4
         }
     }
     func_02065940((struct Unk02065940 *) a0->mUnk_17c, (u8 *) a0->mUnk_1a0, 0x80);
-    func_02010a04((UnkStruct_0211d980 *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
+    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
     func_ov002_02105c3c((struct Unkov002_02105c3c *) a1->mUnk_1f44);
     a0->mUnk_178 = 0;
     a0->mUnk_3a0 &= ~1;

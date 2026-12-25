@@ -55,7 +55,7 @@ extern struct Unk02046a30U data_020b99f4;
 
 s32 data_020a4e28 = -1;
 
-// non-matching: order: 4 words differ (first +0x34)
+// non-matching: order
 void func_02046a30(struct Unk02046a30Z *a0) {
     s32 v1;
     struct Unk02046a30Y **v2;
@@ -414,7 +414,7 @@ void func_02046e7c(s32 a0, s32 a1) {
     if (a1 == 0) {
         return;
     }
-    func_ov026_020dfdc0((UnkStruct_020dfbb0 *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
+    func_ov026_020dfdc0((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
     func_ov026_020d201c((s32 *) sp4);
     v1 = 0;
     do {
@@ -424,5 +424,5 @@ void func_02046e7c(s32 a0, s32 a1) {
     } while (v1 < 4);
     ((s32(*)(...)) func_ov026_020dfe18)(a1, *(struct Unk02046e7cZ *) ((u8 *) ((s32) sp4)));
     func_ov026_020dfdd8((struct Unkov026_020dfdd8 *) a1, *(u8 *) ((u8 *) ((u8 *) &data_020b974c) + 0x198));
-    func_ov026_020dfe38((UnkStruct_020dfbb0 *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
+    func_ov026_020dfe38((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
 }

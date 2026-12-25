@@ -23,7 +23,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0205f000.h"
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 UnkStruct_020bcf34::~UnkStruct_020bcf34() {}
 
@@ -32,7 +32,7 @@ typedef s32 (*FN)(...);
 void func_0204b974(s32 a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 
@@ -192,7 +192,7 @@ struct Unk0204bb5cX {
 
 extern u8 data_020b97a4;
 
-// non-matching: regs: 11 words differ (first +0x20)
+// non-matching: regs
 void func_0204bb5c(struct Unk0204bb5cY *a0) {
     struct Unk0204bb5cX **v1;
     s32 v2;
@@ -333,7 +333,7 @@ struct Unk0204be18D_2 {
     /* 16c */ s32 mUnk_16c;
 };
 
-// non-matching: regs, order: 26 words differ (first +0x20)
+// non-matching: regs, order
 void func_0204be18(struct Unk0204be18 *a0) {
     struct Unk020b99f8_10 *v1 __attribute__((aligned(4)));
     s32 v2;
@@ -655,8 +655,7 @@ void func_0204c338(struct Unk0204c338X *a0) {
     a0->mUnk_04 = (s32) data_020b99f8;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x1b4 vs 0x1b8): not all dead stores of the reset before the third call
-// are kept
+// non-matching: size, frame
 void func_0204c3c4(void) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;

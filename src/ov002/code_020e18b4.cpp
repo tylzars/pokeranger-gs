@@ -28,7 +28,7 @@ static inline u8 func_ov002_020e18b4_inline2(Unk020bd32c *a) {
     return func_ov002_020e18b4_inline(a)->mUnk_00_0;
 }
 
-static inline s32 func_ov002_020e18b4_inline3(UnkStruct_02002190 *a) {
+static inline s32 func_ov002_020e18b4_inline3(CBinaryFileLoadManage *a) {
     return a->mUnk_668 != a->mUnk_66a;
 }
 
@@ -81,10 +81,7 @@ static inline void func_ov002_020e18b4_inline10(CFieldPokemon *a, s32 b, Unk0205
     a->mUnk_85c = d;
 }
 
-// non-matching: pool, regs, order: the first two-pass loop in case 4 keeps its offset, index and id in r9, sl, r8 vs
-// r8, r9, sl; the other one keeps the constant 3 and the call result in r7, r8 vs r8, r7; add r0, #564 vs add r1, #564
-// before its call; mUnk_120[i] and mUnk_148[i] loaded before mUnk_860_1 is stored vs after; data_ov002_02129980.mUnk_04
-// loaded after the store to data_020bd32c.mUnk_08 vs before it, twice
+// non-matching: pool, regs, order
 void UnkStruct_02121170::func_v1(CFieldContext *a1, s32 a2) {
     struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
 
@@ -184,8 +181,8 @@ void UnkStruct_02121170::func_v1(CFieldContext *a1, s32 a2) {
             s32 c;
             s32 d;
             if (data_020b61b0.func_02022580(0) == 1 &&
-                !func_ov002_020e18b4_inline3((*(UnkStruct_02002190 **) &data_020aa2d4))) {
-                s32 o = (*(UnkStruct_02002190 **) &data_020aa2d4)->mUnk_08;
+                !func_ov002_020e18b4_inline3((*(CBinaryFileLoadManage **) &data_020aa2d4))) {
+                s32 o = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
                 func_ov002_020e18b4_inline7(0);
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {

@@ -110,7 +110,7 @@ void func_ov003_021106e4(struct Unkov003_021106e4Z *a0) {
         func_02025dfc((struct Unk020b6468_2 *) v7, 0xf7, a0->mUnk_c90, (void *) &sp4);
         v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) a0->mUnk_c94);
         func_02025ea8((struct Unk020b6468_2 *) v7, 0xf7, a0->mUnk_c90, v9, v9);
-        v10 = func_ov003_0210a658((UnkStruct_0210fc5c *) a0, (struct Unkov003_0210a658Y *) a0->mUnk_c94);
+        v10 = func_ov003_0210a658((CSkyEnemyObject *) a0, (struct Unkov003_0210a658Y *) a0->mUnk_c94);
         if (v10 < 0) {
             v11 = 0xc00 - (v10 >> 0xc);
             v12 = -v10;
@@ -1357,7 +1357,7 @@ struct Unkov003_02110f5cV {
 
 extern struct Unkov003_02110f5cV *data_ov003_02123148;
 
-// non-matching: sched: 2 words differ (first +0x244)
+// non-matching: sched
 void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
     s32 v2;
     s32 v3;
@@ -1378,7 +1378,7 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
     if ((a0->mUnk_1e8 & 0x2000000) == 0) {
         return;
     }
-    a0->mUnk_79c = func_ov003_0210a658((UnkStruct_0210fc5c *) a0, (struct Unkov003_0210a658Y *) a0->mUnk_1dc);
+    a0->mUnk_79c = func_ov003_0210a658((CSkyEnemyObject *) a0, (struct Unkov003_0210a658Y *) a0->mUnk_1dc);
     if (data_ov003_02123148->mUnk_2250 == 0) {
         v2 = a0->mUnk_79c >> 0xc;
         if (a0->mUnk_79c < 0) {

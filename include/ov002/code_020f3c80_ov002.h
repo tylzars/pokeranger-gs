@@ -17,10 +17,10 @@ struct Unkov002_020f4780Z;
 struct Unkov002_020f47bcZ;
 struct Unkov002_020f482cZ;
 
-class UnkStruct_020f4290 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectTreasureBox : public CFieldTargetObject {
 public:
-    UnkStruct_020f4290();
-    virtual ~UnkStruct_020f4290();
+    CFieldTargetObjectTreasureBox();
+    virtual ~CFieldTargetObjectTreasureBox();
     s32 func_ov002_020f4d20();
     virtual void func_v2(s32 a1);
     virtual void func_v29(s32 a1);

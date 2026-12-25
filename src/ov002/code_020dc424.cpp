@@ -307,7 +307,7 @@ struct Unkov002_020dc604B {
     /* 55 */ u8 mUnk_55;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x4)
+// non-matching: regs, sched
 void func_ov002_020dc604(struct Unkov002_020dc53c *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020dc604C *v3;
@@ -359,7 +359,7 @@ static inline BOOL func_ov002_020dc6d4_inline2(s32 a) {
 s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
     s32 v1;
     s32 v2;
-    UnkStruct_02002190 *v3;
+    CBinaryFileLoadManage *v3;
     s32 v4;
     s32 v5;
     CFieldPokemon *v6;
@@ -368,7 +368,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
     switch (mUnk_2c4) {
         case 1:
             mUnk_35c = mUnk_7ac->mUnk_12c;
-            mUnk_2d4 = ((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_16;
+            mUnk_2d4 = ((CFieldTargetObject *) mUnk_7ac)->mUnk_920->mUnk_16;
             func_ov002_020dd518(mUnk_2d4);
             if (func_ov002_020dc6d4_inline(mUnk_78[0]) == 1) {
                 mUnk_78[0]->mUnk_860_0 = 1;
@@ -388,7 +388,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
         case 3:
             v2 = mUnk_2d8;
             v3 = data_020aa2d4;
-            v4 = ((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_13;
+            v4 = ((CFieldTargetObject *) mUnk_7ac)->mUnk_920->mUnk_13;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
@@ -476,7 +476,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
 s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
     s32 v1;
     s32 v2;
-    UnkStruct_02002190 *v3;
+    CBinaryFileLoadManage *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -487,7 +487,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             mUnk_2c4 = 12;
             mUnk_35c = mUnk_7ac->mUnk_12c;
             func_ov002_020de5fc();
-            mUnk_2d4 = ((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_16;
+            mUnk_2d4 = ((CFieldTargetObject *) mUnk_7ac)->mUnk_920->mUnk_16;
             func_ov002_020dd518(mUnk_2d4);
             for (v6 = 0; v6 < mUnk_74; v6++) {
                 if (func_ov002_020dc6d4_inline(mUnk_78[v6]) == 1) {
@@ -512,7 +512,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
         case 14:
             v2 = mUnk_2d8;
             v3 = data_020aa2d4;
-            v4 = ((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_13;
+            v4 = ((CFieldTargetObject *) mUnk_7ac)->mUnk_920->mUnk_13;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;

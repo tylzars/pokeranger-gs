@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020031ac;
-struct UnkStruct_02012934;
+struct CFieldActorManage;
 struct Unkov002_020eb1e8Z;
 struct Unkov002_020eb058Z;
 struct Unk02012f04B;
@@ -35,4 +35,4 @@ s32 func_ov002_020eb1e8(struct Unkov002_020eb1e8Z *a0);
 struct Unkov002_020eaec8Y;
 struct Unkov002_020eaec8Z;
 s32 func_ov002_020eaec8(s32 a0, struct Unkov002_020eaec8Z *a1, struct Unkov002_020eaec8Y *a2, s32 a3, s32 a4, s32 a5);
-void func_ov002_020eb454(struct UnkStruct_02012934 *a0, struct Unk020031ac *a1);
+void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1);

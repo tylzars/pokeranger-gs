@@ -65,7 +65,7 @@ class UnkStruct_ov026_020e6d70 {
 public:
     ~UnkStruct_ov026_020e6d70();
 
-    /* 00 */ UnkStruct_020a3014 mUnk_00;
+    /* 00 */ CCsv2BinData mUnk_00;
 };
 
 s32 func_ov026_020d99a0(struct Unkov026_020d99a0Z *a0, s32 a1);

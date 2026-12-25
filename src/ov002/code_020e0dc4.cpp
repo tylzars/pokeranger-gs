@@ -14,7 +14,7 @@ static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
     return a->mUnk_7e0 != 0;
 }
 
-static inline void func_ov002_020e0dc4_inline2(struct UnkStruct_02012934 *a, CFieldActor *b) {
+static inline void func_ov002_020e0dc4_inline2(struct CFieldActorManage *a, CFieldActor *b) {
     a->func_v5((struct Unk01ff8050B **) b);
 }
 
@@ -26,8 +26,8 @@ static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32
     func_ov002_020d3bb0(a, v, d);
 }
 
-// non-matching: regs, sched: ldr r1 at +0x4bc, add r0 at +0x4c0 vs add r2 at +0x4bc, ldr r1 at +0x4c0
-void UnkStruct_02121128::func_v1(CFieldContext *a, s32 b) {
+// non-matching: regs, sched
+void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
     if (mUnk_04 <= 4) {
         func_ov002_020e0dc4_inline3(&a->mUnk_b0, 0, 0, 0x3000);
     }

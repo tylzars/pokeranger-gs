@@ -300,7 +300,7 @@ typedef s32 (*FN)(...);
 s32 func_ov002_02105a74(struct UnkStruct_02105a74 *a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
     return 1;
 }
@@ -391,7 +391,7 @@ s32 func_ov002_02105bc4(struct Unkov002_02105bc4 *a0) {
                          (void *) data_ov002_02124644, 0);
 }
 
-s32 UnkStruct_02124674::func_v8() {
+s32 CFieldNpcManage::func_v8() {
     new CFieldNpc();
 }
 
@@ -1061,7 +1061,7 @@ void func_ov002_02105cac(struct Unk020c15a8_25 *a0) {
     } while (v1 < 0x3c);
 }
 
-UnkStruct_02124674::~UnkStruct_02124674() {}
+CFieldNpcManage::~CFieldNpcManage() {}
 
 extern u8 data_ov002_02120e2c[];
 extern u8 data_ov002_021246a0[];

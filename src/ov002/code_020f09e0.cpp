@@ -10,7 +10,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02000b98.h"
 
-void UnkStruct_020f0934::func_v49(void *a1, s32 a2) {
+void CFieldTargetObjectFallRock::func_v49(void *a1, s32 a2) {
     CFieldContext *g = (CFieldContext *) a1;
     BOOL n;
     struct Unk020031ac *p;
@@ -792,11 +792,11 @@ void func_ov002_020f0db4(struct Unkov002_020f0db4Z *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_930 = 0;
 }
 
-void UnkStruct_020f0934::func_v3() {
+void CFieldTargetObjectFallRock::func_v3() {
     if (mUnk_928 == 0) {
         return;
     }
-    UnkStruct_020ed9e8::func_v3();
+    CFieldTargetObject::func_v3();
 }
 
 void func_ov002_020f0e54(struct Unkov002_020f0e54Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
@@ -883,9 +883,9 @@ void func_ov002_020f0f04(struct Unkov002_020f0f04Z *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_930 = 1;
 }
 
-UnkStruct_02122884::~UnkStruct_02122884() {}
+CFieldTargetObjectFallRockGround::~CFieldTargetObjectFallRockGround() {}
 
-UnkStruct_02122784::~UnkStruct_02122784() {}
+CFieldTargetObjectFallRockPlayer::~CFieldTargetObjectFallRockPlayer() {}
 
 CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
@@ -1178,11 +1178,11 @@ void func_ov002_020f135c(struct Unkov002_020f135c *a0, struct Unkov002_020f135cE
     ((UnkVirtuals *) v1)->func_v34(rp.x, rp.y, 0x14, a0->mUnk_85c, 0x1e, 0x10);
 }
 
-UnkStruct_02122c18::~UnkStruct_02122c18() {}
+CFieldTargetObjectStayRockForAction::~CFieldTargetObjectStayRockForAction() {}
 
-UnkStruct_02122b18::~UnkStruct_02122b18() {}
+CFieldTargetObjectStayRockExplosion::~CFieldTargetObjectStayRockExplosion() {}
 
-UnkStruct_020f15dc::UnkStruct_020f15dc() : mUnk_924(0) {}
+CFieldTargetObjectClumbleFloor::CFieldTargetObjectClumbleFloor() : mUnk_924(0) {}
 
 void func_ov002_020f161c(void *a0) {
     func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);

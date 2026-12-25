@@ -21,7 +21,7 @@ struct Unk0207a2f0;
 struct Unk0207a2f0B;
 struct Unk0207d590;
 struct Unk020aa2e0;
-class UnkStruct_02002190;
+class CBinaryFileLoadManage;
 
 struct Unk02002d14Y {
     /* 00 */ s32 pad_00[1];

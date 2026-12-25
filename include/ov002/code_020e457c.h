@@ -10,7 +10,7 @@ class UnkStruct_020287f4;
 struct UnkStruct_02029d1c;
 
 extern struct UnkStruct_02029d1c data_020b6950;
-extern struct UnkStruct_02012934 data_ov002_02126138;
+extern struct CFieldActorManage data_ov002_02126138;
 extern char data_ov002_021213f8[];
 extern char data_ov002_02121480[];
 

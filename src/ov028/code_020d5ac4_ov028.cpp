@@ -109,8 +109,7 @@ extern char data_ov028_020dd26c[];
 void func_ov028_020d5e64(struct Unkov028_020d5e64_3 *a0, s32 a1);
 
 #pragma opt_propagation off
-// non-matching: regs, order: add r0, sp, #8 and two str before add r0, r1, #0x200 vs add r2, sp, #8 and two str after
-// str r1, [sp, #16]
+// non-matching: regs, order
 void func_ov028_020d5d20(struct Unkov028_020d5e64_3 *a0, void *a1) {
     struct Unk020aa2e0 **v9;
     FSFile *v10;
@@ -178,7 +177,7 @@ void func_ov028_020d5e64(struct Unkov028_020d5e64_3 *a0, s32 a1) {
     a0->mUnk_e214 = 1;
 }
 
-// non-matching: regs, sched: 29 words differ (first +0x54)
+// non-matching: regs, sched
 void func_ov028_020d5ebc(s32 a0, void *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -376,7 +375,7 @@ void CDemoLargeBmpMap::func_ov028_020d62ac() {
         func_02001124(v1);
         mUnk_e198 = 0;
     }
-    func_02002330((UnkStruct_02002190 *) data_020aa2d4, 2);
+    func_02002330((CBinaryFileLoadManage *) data_020aa2d4, 2);
     mUnk_e1e8 = 0;
     mUnk_e1ec = 0;
     v2 = mUnk_e1f8;
@@ -534,7 +533,7 @@ void func_ov028_020d6460(struct Unkov028_020d6460Y *a0, s32 a1, s32 a2) {
     func_02002150((struct Unk02002150Z *) a0->mUnk_0c);
 }
 
-// non-matching: regs, order: 36 words differ (first +0x7c)
+// non-matching: regs, order
 void func_ov028_020d65e0(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

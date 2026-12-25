@@ -14,10 +14,10 @@ struct Unkov025_020d1bf4;
 struct Unkov025_020d1bf4B;
 struct Unk020031ac;
 
-class UnkStruct_ov025_020d2a84 : public CActor {
+class CDoubleScreenActor : public CActor {
 public:
-    UnkStruct_ov025_020d2a84() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
-    virtual ~UnkStruct_ov025_020d2a84() {}
+    CDoubleScreenActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
+    virtual ~CDoubleScreenActor() {}
     virtual void func_v2(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -32,16 +32,16 @@ public:
     /* 1fc */ s32 mUnk_1fc;
 };
 
-class UnkStruct_ov025_020d15fc : public UnkStruct_ov025_020d2a84 {
+class CDoubleScreenObject : public CDoubleScreenActor {
 public:
-    UnkStruct_ov025_020d15fc();
+    CDoubleScreenObject();
     void func_ov025_020d18c8();
     void func_ov025_020d1a34();
     void func_ov025_020d1ad0();
     void func_ov025_020d1d78();
     void func_ov025_020d1e00();
     void func_ov025_020d1e8c();
-    virtual ~UnkStruct_ov025_020d15fc();
+    virtual ~CDoubleScreenObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
@@ -105,10 +105,10 @@ extern u8 data_ov025_020d2adc[];
 extern s8 data_ov025_020d2ae4[];
 
 void func_ov025_020d1bf4(struct Unkov025_020d1bf4 *a0, struct Unkov025_020d1bf4B *a1, s32 a2, s32 a3);
-void func_ov025_020d1d0c(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
-void func_ov025_020d1d50(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
-void func_ov025_020d1dd4(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
-void func_ov025_020d1e60(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
+void func_ov025_020d1d0c(CDoubleScreenObject *a0, s32 a1, s32 a2);
+void func_ov025_020d1d50(CDoubleScreenObject *a0, s32 a1, s32 a2);
+void func_ov025_020d1dd4(CDoubleScreenObject *a0, s32 a1, s32 a2);
+void func_ov025_020d1e60(CDoubleScreenObject *a0, s32 a1, s32 a2);
 void func_ov025_020d1f4c(struct Unkov025_020d1f4c *a0, s32 a1);
 void func_ov025_020d1ff0(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0);

@@ -16,7 +16,7 @@ struct Unk0200d3f4;
 struct Unk0200e470A;
 struct Unk0200e61cZ;
 class UnkStruct_0201fd68;
-class UnkStruct_ov030_020d0a8c;
+class CSignMemoListState;
 struct Unkov030_020d05e0;
 struct Unkov030_020d0f5c;
 struct Unkov030_020d1ecc;
@@ -128,10 +128,10 @@ struct Unkov030_020d0f5c {
     /* 8c */ struct Unk02013730 mUnk_8c;
 };
 
-class UnkStruct_ov030_020d0a8c {
+class CSignMemoListState {
 public:
-    UnkStruct_ov030_020d0a8c();
-    ~UnkStruct_ov030_020d0a8c();
+    CSignMemoListState();
+    ~CSignMemoListState();
     virtual void func_v0(s32 a1);
     virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
     virtual void func_v2();
@@ -246,5 +246,5 @@ struct Unkov030_020d5294Y {
 extern u8 data_ov030_020d5ed0[];
 
 void func_ov030_020d1564(struct Unkov030_020d1564Z *a0);
-void func_ov030_020d17ac(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
-void func_ov030_020d17f8(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1);
+void func_ov030_020d17ac(CSignMemoListState *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
+void func_ov030_020d17f8(CSignMemoListState *a0, struct Unk0200a910 *a1);

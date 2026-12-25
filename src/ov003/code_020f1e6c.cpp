@@ -31,7 +31,7 @@ void func_ov003_020f1e6c(struct Unkov003_020f1e6cX *a0, s32 a1) {
     if (a0->mUnk_21b != 0) {
         return;
     }
-    func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
     v1 = a0->mUnk_258[a1].mUnk_00;
     switch (v1) {
         case 0:
@@ -517,7 +517,7 @@ void func_ov003_020f217c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2) {
     }
 }
 
-// non-matching: regs: 3 words differ (first +0xc8)
+// non-matching: regs
 s32 func_ov003_020f2200(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -564,7 +564,7 @@ s32 func_ov003_020f2200(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) 
     return v2;
 }
 
-// non-matching: regs: 3 words differ (first +0xcc)
+// non-matching: regs
 s32 func_ov003_020f235c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;

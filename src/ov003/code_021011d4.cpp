@@ -40,10 +40,10 @@ u8 data_ov003_0211c928[12] = "InitBase";
 s8 data_ov003_0211c970[8] = "start";
 u8 data_ov003_0211c978[16] = "SkyContext.cpp";
 
-void UnkStruct_0211c94c::func_v8(s32 a1) {
+void CSkyContext::func_v8(s32 a1) {
     func_02057a94(0);
     func_020567d0(&data_020bd2c4);
-    mUnk_23b0 = new UnkStruct_0211db2c();
+    mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->func_v2(a1);
     func_02022f5c(&data_020b6468);
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();

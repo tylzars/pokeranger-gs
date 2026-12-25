@@ -166,7 +166,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
                     if (v27 > 0) {
                         do {
                             v29 = (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v26, (u16) v28);
-                            new (v19) UnkStruct_020a2868(v29);
+                            new (v19) CActorG2dCell(v29);
                             v19++;
                             v28++;
                             v26 = sp18;
@@ -502,9 +502,9 @@ void CActorDLCell::func_v3(s32 a1) {
     func_02013568((struct Unk02013568Z *) &mUnk_10, (struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
 }
 
-void UnkStruct_020a2868::func_v2(s32 a1, s32 a2) {}
+void CActorG2dCell::func_v2(s32 a1, s32 a2) {}
 
-void UnkStruct_020a2868::func_v3(s32 a1) {}
+void CActorG2dCell::func_v3(s32 a1) {}
 
 CActor::~CActor() {
     func_02011480((struct Unk02011480 *) &mUnk_148);

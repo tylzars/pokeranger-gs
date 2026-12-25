@@ -22,7 +22,7 @@ struct Unkov003_020fefb4B {
     /* 4 */ u8 mUnk_04[0x10];
 };
 
-class UnkStruct_0211c720 : public UnkStruct_ov003_0211aa30 {
+class CCommuCaptureContext : public CCaptureContext {
 public:
     void func_ov003_020fedd4();
     void func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32 a2);
@@ -31,7 +31,7 @@ public:
     void func_ov003_020ff8a8(s32 a1);
     s32 func_ov003_020ff918();
     void func_ov003_020ff9c4();
-    virtual ~UnkStruct_0211c720();
+    virtual ~CCommuCaptureContext();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1);

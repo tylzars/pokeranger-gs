@@ -182,11 +182,11 @@ s32 func_02022610(struct Unk02022610_2 *a0, s32 a1) {
     return ((UnkVirtuals *) v1)->func_v2();
 }
 
-void UnkStruct_02022414::func_v2() {
+void CFaderMain::func_v2() {
     func_0207331c((u16 *) 0x400006c);
 }
 
-void UnkStruct_020a2fe0::func_v2() {
+void CFaderSub::func_v2() {
     func_0207331c((u16 *) 0x400106c);
 }
 
@@ -205,15 +205,15 @@ void func_020226a8(void) {
     data_020b61a4.mUnk_54 = 0;
 }
 
-void UnkStruct_020a2fe0::func_v3(s32 a1) {
+void CFaderSub::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a1);
 }
 
-void UnkStruct_02022414::func_v3(s32 a1) {
+void CFaderMain::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
 }
 
-s32 UnkStruct_020a3014::func_v2() {
+s32 CCsv2BinData::func_v2() {
     mUnk_18 = (s32) mUnk_0c;
     return 1;
 }
@@ -225,7 +225,7 @@ s32 func_0202272c(struct Unk0202272c *a0) {
     return v1 ? v1->mUnk_08 : 0;
 }
 
-s32 UnkStruct_020a3014::func_02022740() {
+s32 CCsv2BinData::func_02022740() {
     s32 v1;
 
     v1 = mUnk_18;
@@ -253,7 +253,7 @@ void *func_02022754(struct Unk020bcf34_2 *a0, s32 a1) {
     return 0;
 }
 
-UnkStruct_020a3014::~UnkStruct_020a3014() {}
+CCsv2BinData::~CCsv2BinData() {}
 
 void func_020227bc(void) {}
 

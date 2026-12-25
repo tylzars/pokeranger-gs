@@ -15,7 +15,7 @@ struct Unk0200d080;
 struct Unk0207178c;
 struct Unk0207182c;
 struct Unk02072638;
-class UnkStruct_0211dda0;
+class CStaffrollContext;
 struct Unkov003_020d2284;
 struct Unkov003_020ffa44;
 struct Unkov003_02100078Z;
@@ -84,7 +84,7 @@ public:
 
 class CSkyState {
 public:
-    virtual void func_v0(UnkStruct_0211dda0 *a1) = 0;
+    virtual void func_v0(CStaffrollContext *a1) = 0;
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2) = 0;
     virtual void func_v2();
     virtual void func_v3() = 0;

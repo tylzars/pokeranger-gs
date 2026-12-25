@@ -15,9 +15,9 @@ struct Unkov030_020d1564Y;
 struct Unkov030_020d55c4;
 struct Unkov030_020d5e30;
 
-class UnkStruct_ov030_020d5a50 {
+class CSignMemoContext {
 public:
-    ~UnkStruct_ov030_020d5a50();
+    ~CSignMemoContext();
     virtual void *func_v0(s32 a1);
 
     /* 04 */ u8 pad_04[0x14];
@@ -27,7 +27,7 @@ public:
 struct Unkov030_020d0940 {
     ~Unkov030_020d0940();
 
-    /* 0 */ UnkStruct_ov030_020d5a50 mUnk_00;
+    /* 0 */ CSignMemoContext mUnk_00;
 };
 
 struct Unkov030_020d05acZ {

@@ -57,7 +57,7 @@ CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1)
     }
     v5 = a1->mUnk_26;
     if (v5 >= 3) {
-        v2 = new UnkStruct_0203c7f8;
+        v2 = new CEnvEffectMorpthPrimTri;
         v9 = v2;
         v9->func_v6();
         v10 = a0->mUnk_4e8.func_02029a60(a1->mUnk_08);
@@ -180,10 +180,9 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 extern struct Unk0209745cA data_0209745c[];
 
-// non-matching: pool, regs, order: the pointer read from data_020aa2d4: r5 vs r4; its mUnk_668 and mUnk_66a: r4, r3 vs
-// r3, r1; mov r6, r0 at +0x28 vs at +0xc; data_020a3038 passed through r1 vs r4
+// non-matching: pool, regs, order
 s32 func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
-    UnkStruct_02002190 *d __attribute__((aligned(4)));
+    CBinaryFileLoadManage *d __attribute__((aligned(4)));
     struct Unk0209745cA *e;
     s32 i;
     s32 v;

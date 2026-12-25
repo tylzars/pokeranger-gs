@@ -24,7 +24,7 @@ struct Unkov002_020f0680Z;
 struct Unkov002_020f088cZ;
 struct Unkov002_020f09b4Z;
 
-class CFieldTargetObjectThunderBar : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectThunderBar : public CFieldTargetObject {
 public:
     CFieldTargetObjectThunderBar();
     virtual ~CFieldTargetObjectThunderBar();
@@ -40,7 +40,7 @@ public:
     /* 924 */ u16 mUnk_924;
 };
 
-class CFieldTargetObjectMine : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectMine : public CFieldTargetObject {
 public:
     CFieldTargetObjectMine();
     virtual ~CFieldTargetObjectMine();

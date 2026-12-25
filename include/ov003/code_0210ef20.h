@@ -19,8 +19,8 @@ struct Unk020114b8;
 struct Unk02012dd0Z;
 struct Unk020291bcB;
 struct Unk0207178c;
-class UnkStruct_0211d438;
-class UnkStruct_0211d4c0;
+class CSkyEnvEffectManage;
+class CSkyEnvEffect;
 struct Unkov003_021007a8;
 struct Unkov003_0210f194;
 struct Unkov003_0210f230;
@@ -64,10 +64,10 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_0211d4c0 : public CActor {
+class CSkyEnvEffect : public CActor {
 public:
-    UnkStruct_0211d4c0() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
-    virtual ~UnkStruct_0211d4c0();
+    CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
+    virtual ~CSkyEnvEffect();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -79,10 +79,10 @@ public:
     /* 214 */ u8 pad_214[0x4];
 };
 
-class UnkStruct_0211d544 : public CActorManage {
+class CSkyEnemyObjectManage : public CActorManage {
 public:
-    UnkStruct_0211d544() : mUnk_14(-1) {}
-    virtual ~UnkStruct_0211d544();
+    CSkyEnemyObjectManage() : mUnk_14(-1) {}
+    virtual ~CSkyEnemyObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 
@@ -128,7 +128,7 @@ struct Unkov003_0210f784C {
 void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f150(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f194(struct Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_0210f1c0(UnkStruct_0211d438 *a0);
+void func_ov003_0210f1c0(CSkyEnvEffectManage *a0);
 void func_ov003_0210f230(struct Unkov003_0210f230 *a0);
 void func_ov003_0210f248(struct Unkov003_0210f248X *a0);
 s32 func_ov003_0210f5c8(struct Unk020106e8 *a0, struct Unk0207178c *a1);

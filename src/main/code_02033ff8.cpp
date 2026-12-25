@@ -580,19 +580,19 @@ s32 CEnvEffectSpot::func_v4() {
 
 CEnvEffectSpot::~CEnvEffectSpot() {}
 
-UnkStruct_020347d0::UnkStruct_020347d0() {
+CEnvEffectSnow::CEnvEffectSnow() {
     mUnk_3d0 = 0;
     mUnk_3d4 = 0;
     mUnk_170 = 0;
     mUnk_e8 = 1;
 }
 
-void UnkStruct_020347d0::func_v30(s32 a1) {
+void CEnvEffectSnow::func_v30(s32 a1) {
     mUnk_7c = a1;
     func_v6();
 }
 
-void UnkStruct_020347d0::func_v6() {
+void CEnvEffectSnow::func_v6() {
     s32 i;
 
     CEnvEffectBase::func_v6();
@@ -696,7 +696,7 @@ void func_0203489c(struct Unk0203489cX *a0, struct Unk0203489cW *a1) {
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
 
-void UnkStruct_020347d0::func_v9() {
+void CEnvEffectSnow::func_v9() {
     void *v1;
     void *v2;
     void *v3;
@@ -726,7 +726,7 @@ void UnkStruct_020347d0::func_v9() {
     mUnk_70 = 0;
 }
 
-void UnkStruct_020347d0::func_v8(u32 a1) {
+void CEnvEffectSnow::func_v8(u32 a1) {
     s32 v1;
 
     v1 = 0;

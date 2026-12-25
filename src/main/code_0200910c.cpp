@@ -812,7 +812,7 @@ void func_0200925c(struct Unk020bd31c *a0, s32 a1, struct Unk0200bb78 **a2) {
     if (f->mUnk_24 != 0) {
         func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
     }
-    UnkStruct_02002190 *v0 = data_020aa2d4;
+    CBinaryFileLoadManage *v0 = data_020aa2d4;
     if (((struct Unk020aa2d4_14 *) v0)->mUnk_08 == 0) {
         v0->func_v0(&a0->mUnk_0c, a1, (s32) a2, 0);
         f->mUnk_24 = *(struct Unk0200925cData **) ((u8 *) a0 + 0x18);

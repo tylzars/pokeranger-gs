@@ -56,10 +56,10 @@ struct UnkStruct_02004304 {
     /* 74 */ s32 mUnk_74;
 };
 
-class UnkStruct_020a2040 {
+class CPowerManage {
 public:
-    UnkStruct_020a2040() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
-    ~UnkStruct_020a2040();
+    CPowerManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
+    ~CPowerManage();
     virtual void func_v0();
     virtual void func_v1();
 

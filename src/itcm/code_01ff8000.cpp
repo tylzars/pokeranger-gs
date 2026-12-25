@@ -21,7 +21,7 @@ void func_01ff8050(s32 (***a0)(...)) {
     (*(*a0))(a0);
 }
 
-void func_01ff806c(UnkStruct_0200ce30 *a0, s32 a1) {
+void func_01ff806c(CDLChainProcessor *a0, s32 a1) {
     struct Unk01ff806c *v2;
     struct Unk0200ce0c *v3;
     struct Unk01ff806cB *v4;
@@ -48,7 +48,7 @@ void func_01ff806c(UnkStruct_0200ce30 *a0, s32 a1) {
     func_0200ce0c(v3, 0);
 }
 
-void func_01ff80ec(UnkStruct_0200ce30 *a0) {
+void func_01ff80ec(CDLChainProcessor *a0) {
     s32 v1;
     s32 v2;
 
@@ -66,6 +66,6 @@ void func_01ff80ec(UnkStruct_0200ce30 *a0) {
     func_01ff806c(a0, 1);
 }
 
-void UnkStruct_0200ce30::func_v0() {
+void CDLChainProcessor::func_v0() {
     func_01ff80ec(this);
 }

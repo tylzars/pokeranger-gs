@@ -14,7 +14,7 @@ static inline BOOL func_ov003_0210e3a4_inline(struct Unkov003_0210e3a4C *a0, s32
     return (a0->mUnk_cd0 & a1) != 0;
 }
 
-void UnkStruct_0211d3ec::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
+void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
     s32 d;
     s32 e;
     struct Unkov003_02122cd8 *j;

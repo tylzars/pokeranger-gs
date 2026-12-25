@@ -41,7 +41,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_0211ccb8.h"
 
-struct Unkov003_02125534 *UnkStruct_0211c94c::func_v6(s32 a1) {
+struct Unkov003_02125534 *CSkyContext::func_v6(s32 a1) {
     switch (a1) {
         case 1:
             return &data_ov003_02125534;
@@ -67,12 +67,12 @@ struct Unkov003_02125534 *UnkStruct_0211c94c::func_v6(s32 a1) {
 
 struct Unkov003_02125534 data_ov003_02125858;
 
-void func_ov003_0210199c(UnkStruct_0211c94c *a0, void *a1) {
+void func_ov003_0210199c(CSkyContext *a0, void *a1) {
     func_ov003_021019cc(a0);
     MI_CpuCopy8(a1, a0->mUnk_2230, GetStringLength(a1));
 }
 
-void func_ov003_021019cc(UnkStruct_0211c94c *a0) {
+void func_ov003_021019cc(CSkyContext *a0) {
     MI_CpuFill8(a0->mUnk_2230, 0, 0x20);
 }
 
@@ -869,7 +869,7 @@ void func_ov003_02101a88(struct Unkov003_02100de4_3 *a0) {
     a0->mUnk_227e = 0;
 }
 
-void func_ov003_02101b48(UnkStruct_0211c94c *a0, s32 a1) {
+void func_ov003_02101b48(CSkyContext *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -896,23 +896,23 @@ void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0) {
     func_0205d3ac(&data_020bd32c, v1 & 0xff);
 }
 
-void func_ov003_02101bc8(UnkStruct_0211c94c *a0) {
+void func_ov003_02101bc8(CSkyContext *a0) {
     func_0200b0dc(&a0->mUnk_2338, 0x1000165);
     func_0200b0dc(&a0->mUnk_2338.mUnk_1c, 0x1000166);
     DC_StoreAll();
 }
 
-void func_ov003_02101c00(UnkStruct_0211c94c *a0) {
+void func_ov003_02101c00(CSkyContext *a0) {
     func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_2338, 0, 0, 0, 0);
     func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_2338, 0, 0, 0, 0x60);
 }
 
-void func_ov003_02101c50(UnkStruct_0211c94c *a0) {
+void func_ov003_02101c50(CSkyContext *a0) {
     func_0200abe0(&a0->mUnk_2338);
     func_0200abec((s32) &a0->mUnk_2338);
 }
 
-void func_ov003_02101c74(UnkStruct_0211dda0 *a0) {
+void func_ov003_02101c74(CStaffrollContext *a0) {
     CPlayerGauge *v1;
 
     v1 = data_020bd31c;
@@ -926,7 +926,7 @@ void func_ov003_02101c74(UnkStruct_0211dda0 *a0) {
     a0->mUnk_128c.mUnk_cd0 |= 0x10000;
 }
 
-void func_ov003_02101ce0(UnkStruct_0211dda0 *a0) {
+void func_ov003_02101ce0(CStaffrollContext *a0) {
     CPlayerGauge *v1;
 
     v1 = data_020bd31c;
@@ -939,7 +939,7 @@ void func_ov003_02101ce0(UnkStruct_0211dda0 *a0) {
     a0->mUnk_e60.mUnk_420 |= 2;
 }
 
-void func_ov003_02101d48(UnkStruct_0211c94c *a0, s32 a1) {
+void func_ov003_02101d48(CSkyContext *a0, s32 a1) {
     struct Unk0200e61cZ *v1;
 
     v1 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &a0->mUnk_e08, a1, 0, 5);
@@ -949,7 +949,7 @@ void func_ov003_02101d48(UnkStruct_0211c94c *a0, s32 a1) {
     func_0200e920((struct Unk0200e724Z *) &a0->mUnk_e08, v1);
 }
 
-UnkStruct_0211c94c::~UnkStruct_0211c94c() {}
+CSkyContext::~CSkyContext() {}
 
 CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = -0x80000001;
@@ -1056,14 +1056,14 @@ struct Unkov003_02102004Y {
     /* 54 */ s32 mUnk_54;
 };
 
-// non-matching: size 0x18c vs 0x17c, 44 words apart
+// non-matching: size
 struct Unk02102004Rgb {
     u16 r : 5;
     u16 g : 5;
     u16 b : 5;
     u16 a : 1;
 };
-// non-matching: size, frame: 16 bytes larger (0x18c vs 0x17c); 44 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
     if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
         return;
@@ -1262,13 +1262,13 @@ static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) 
     p->mUnk_0c = a5;
 }
 
-// non-matching: order: 8 words differ (first +0x1c)
+// non-matching: order
 s32 func_ov003_021023c8(s32 *a0) {
     u16 v2 = a0[0];
     s32 v5 = a0[3];
     s32 v3 = a0[1];
     s32 v4 = a0[2];
-    UnkStruct_0211c94c *v1 = data_ov003_02123148;
+    CSkyContext *v1 = data_ov003_02123148;
 
     v1->mUnk_e50 = 0x17;
     func_ov003_021023c8_inline_j(v2, v3, v4, v5);

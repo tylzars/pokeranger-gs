@@ -83,10 +83,10 @@ void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
     } else {
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_10, 0, 0xb, 0);
     }
-    ((UnkStruct_020e0d54 *) a0)->func_ov026_020e1cc4(0, 0, 0);
+    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1cc4(0, 0, 0);
 }
 
-void UnkStruct_020e0d54::func_v23() {
+void CMultiPlayQuestResultScene::func_v23() {
     s32 v1;
 
     if (mUnk_25c8 != NULL) {
@@ -150,8 +150,8 @@ void func_ov026_020e1730(struct Unkov026_020e1730 *a0) {
     func_0200cee4((struct Unk0200ce64 *) ((struct Unk020ab4a0_8 *) &data_020ab4a0),
                   (struct Unk0200d0a8 *) &a0->mUnk_2470);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_23f4, 4);
-    ((UnkStruct_020e0d54 *) a0)->func_ov026_020e17d4();
-    ((UnkStruct_020e0d54 *) a0)->func_ov026_020e19e8();
+    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e17d4();
+    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e19e8();
 }
 
 struct Unk02010668_13 {
@@ -297,7 +297,7 @@ struct Unk0209cb44_7 {
 extern struct Unk020a1e78_16 data_020a29a4;
 extern u8 data_020bd37c[];
 
-void UnkStruct_020e0d54::func_ov026_020e17d4() {
+void CMultiPlayQuestResultScene::func_ov026_020e17d4() {
     struct Unk02010668 *v1 =
         func_0200e724((struct Unk0200e724Z *) &mUnk_23f4,
                       *(s32 *) (struct Unkov002_02117438_8 *) func_0205f25c((void *) data_020bd37c, mUnk_23e8) + 0x6b7,
@@ -308,7 +308,7 @@ void UnkStruct_020e0d54::func_ov026_020e17d4() {
     mUnk_242c->func_v9(0, -0x20000);
 }
 
-void UnkStruct_020e0d54::func_ov026_020e19e8() {
+void CMultiPlayQuestResultScene::func_ov026_020e19e8() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_23c8; v1++) {
@@ -327,7 +327,7 @@ void UnkStruct_020e0d54::func_ov026_020e19e8() {
     }
 }
 
-void UnkStruct_020e0d54::func_ov026_020e1cc4(s32 a1, s32 a2, s32 a3) {
+void CMultiPlayQuestResultScene::func_ov026_020e1cc4(s32 a1, s32 a2, s32 a3) {
     if (a1 == 0x12) {
         mUnk_25e0 = 0;
     }
@@ -411,7 +411,7 @@ void func_ov026_020e1dd0(struct Unkov026_020e1dd0 *a0) {
         0xb, 0, 0);
 }
 
-s32 UnkStruct_020e0d54::func_v2() {
+s32 CMultiPlayQuestResultScene::func_v2() {
     s32 v1;
 
     v1 = CMultiPlayMenuScene::func_v2();

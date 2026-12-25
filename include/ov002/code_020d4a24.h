@@ -23,7 +23,7 @@ struct Unkov003_021178d4;
 struct Unkov003_02122df4;
 struct Unkov003_0212653c;
 class CDoubleDigitCounter;
-struct UnkStruct_02012934;
+struct CFieldActorManage;
 struct UnkStruct_020eb058;
 struct Unkov026_020d099cA;
 struct Unkov026_020e6290;

@@ -403,7 +403,7 @@ void func_0203acc4(struct Unk0203acc4 *a0) {
     a0->mUnk_0c = 1;
 }
 
-void UnkStruct_0203a7f0::func_v27(s32 a1) {
+void CEnvEffectEventSign::func_v27(s32 a1) {
     struct Unk0203ad40B *v1;
     s32 v2;
     s32 v3;
@@ -422,15 +422,15 @@ void UnkStruct_0203a7f0::func_v27(s32 a1) {
     v1->mUnk_08 = 0x60 - v3 / 2;
 }
 
-s32 UnkStruct_0203a7f0::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectEventSign::func_v2(s32 a1, struct Unk020291bcB *a2) {
     mUnk_3c8 = a2->mUnk_00;
     mUnk_3cc = a2->mUnk_04;
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-void UnkStruct_0203a7f0::func_v28() {}
+void CEnvEffectEventSign::func_v28() {}
 
-void UnkStruct_0203a7f0::func_v9() {
+void CEnvEffectEventSign::func_v9() {
     void *v1;
     void *v2;
 
@@ -496,7 +496,7 @@ struct Unk020a1e78_33 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_0203a7f0::~UnkStruct_0203a7f0() {}
+CEnvEffectEventSign::~CEnvEffectEventSign() {}
 
 struct Unk02009064_53 {
     /* 00 */ u8 pad_00[0x28];
@@ -933,7 +933,7 @@ void CEnvEffectPokemonTeleport::func_v9() {
 
 CEnvEffectPokemonTeleport::~CEnvEffectPokemonTeleport() {}
 
-UnkStruct_0203b518::UnkStruct_0203b518() {
+CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -981,7 +981,7 @@ struct Unk0203b550Y {
     /* 19c */ s32 mUnk_19c;
 };
 
-void UnkStruct_0203b518::func_v6() {
+void CEnvEffectEmitPrim::func_v6() {
     struct Unk0203b550Y *a0 = (struct Unk0203b550Y *) this;
     s32 v1;
 

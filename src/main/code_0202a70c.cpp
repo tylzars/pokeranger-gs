@@ -94,7 +94,7 @@ static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
     return ((u32) (y << 16) >> 16 << 16) | ((u32) (x << 16) >> 16);
 }
 
-// non-matching: regs, order: 15 words differ (first +0x8c), the orr operand order of the packed pairs
+// non-matching: regs, order
 void func_0202a70c(struct Unk0202a70c *a0, FN **a1) {
     FN **v1 __attribute__((aligned(4)));
     s32 v5;
@@ -189,7 +189,7 @@ void func_0202a830(struct Unk0202a830Z *a0, struct Unk0202a830Y *a1, struct Unk0
     a0->mUnk_f0 = a0->mUnk_f0 + 1;
 }
 
-void UnkStruct_0202a3c8::func_v19() {
+void CEnvEffectFlyBoost::func_v19() {
     s32 v1;
 
     mUnk_74 = 0xb4;
@@ -204,7 +204,7 @@ void UnkStruct_0202a3c8::func_v19() {
     } while (v1 < mUnk_ec);
 }
 
-void UnkStruct_0202a3c8::func_v20() {
+void CEnvEffectFlyBoost::func_v20() {
     mUnk_74 = 0;
 }
 
@@ -246,18 +246,18 @@ void func_0202a97c(struct Unk0202a97c *a0, s32 a1) {
     v3->mUnk_0e = 0x7fff;
 }
 
-s32 UnkStruct_0202a3c8::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-s32 UnkStruct_0202a3c8::func_v4() {
+s32 CEnvEffectFlyBoost::func_v4() {
     return mUnk_e8;
 }
 
-UnkStruct_0202a3c8::~UnkStruct_0202a3c8() {}
+CEnvEffectFlyBoost::~CEnvEffectFlyBoost() {}
 
-// non-matching: sched: 2 words differ (first +0x24)
-UnkStruct_0202aa74::UnkStruct_0202aa74() {
+// non-matching: sched
+CEnvEffectStorm::CEnvEffectStorm() {
     mUnk_218 = mUnk_220 = mUnk_22c = 0;
     mUnk_228 = 0;
     mUnk_70 = 0;
@@ -399,7 +399,7 @@ struct Unk0202ac50B {
     /* 30 */ s32 mUnk_30;
 };
 
-// non-matching: size, frame: 12 bytes smaller (0x264 vs 0x270); 89 words differ (first +0x0)
+// non-matching: size, frame
 void func_0202ac50(struct Unk0202ac50 *a0, struct Unk0202ac50B *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -641,9 +641,9 @@ void func_0202b048(struct Unk0202b048 *a0) {
 }
 #pragma opt_strength_reduction reset
 
-void UnkStruct_0202aa74::func_v19() {}
+void CEnvEffectStorm::func_v19() {}
 
-void UnkStruct_0202aa74::func_v20() {
+void CEnvEffectStorm::func_v20() {
     mUnk_100 = 2;
     mUnk_74 = 0x3c;
 }
@@ -705,15 +705,15 @@ void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a
 
 void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2) {}
 
-s32 UnkStruct_0202aa74::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-UnkStruct_0202aa74::~UnkStruct_0202aa74() {}
+CEnvEffectStorm::~CEnvEffectStorm() {}
 
-UnkStruct_0202b244::UnkStruct_0202b244() {}
+CEnvEffectEncounter::CEnvEffectEncounter() {}
 
-void UnkStruct_0202b244::func_v6() {
+void CEnvEffectEncounter::func_v6() {
     CEnvEffectBase::func_v6();
     mUnk_78 = 0;
 }

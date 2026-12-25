@@ -1,11 +1,11 @@
-_ZN24UnkStruct_ov029_020d10988func_v10Ev kind:function(arm,size=0x708) addr:0x020d00c0
+_ZN22CMultiPlayToFieldScene8func_v10Ev kind:function(arm,size=0x708) addr:0x020d00c0
 _Z19func_ov029_020d07c8v kind:function(arm,size=0x178) addr:0x020d07c8
-_ZN24UnkStruct_ov029_020d10988func_v12Ev kind:function(arm,size=0x20) addr:0x020d0940
+_ZN22CMultiPlayToFieldScene8func_v12Ev kind:function(arm,size=0x20) addr:0x020d0940
 _Z19func_ov029_020d0960P17Unkov029_020d0960 kind:function(arm,size=0x94) addr:0x020d0960
-_ZN24UnkStruct_ov029_020d10987func_v3Ev kind:function(arm,size=0x14) addr:0x020d09f4
-_ZN24UnkStruct_ov029_020d10987func_v7Ei kind:function(arm,size=0x14) addr:0x020d0a08
-_ZN24UnkStruct_ov029_020d1098D0Ev kind:function(arm,size=0x20) addr:0x020d0a1c
-_ZN24UnkStruct_ov029_020d1098D1Ev kind:function(arm,size=0x18) addr:0x020d0a3c
+_ZN22CMultiPlayToFieldScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d09f4
+_ZN22CMultiPlayToFieldScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0a08
+_ZN22CMultiPlayToFieldSceneD0Ev kind:function(arm,size=0x20) addr:0x020d0a1c
+_ZN22CMultiPlayToFieldSceneD1Ev kind:function(arm,size=0x18) addr:0x020d0a3c
 data_ov029_020d0a60 kind:data(any) addr:0x020d0a60
 data_ov029_020d0a68 kind:data(any) addr:0x020d0a68
 data_ov029_020d0a70 kind:data(any) addr:0x020d0a70
@@ -22,7 +22,7 @@ data_ov029_020d0ad0 kind:data(any) addr:0x020d0ad0
 data_ov029_020d0ae0 kind:data(any) addr:0x020d0ae0
 data_ov029_020d0af0 kind:data(any) addr:0x020d0af0
 data_ov029_020d0ce4 kind:data(any) addr:0x020d0ce4
-data_ov029_020d0ed8 kind:data(any) addr:0x020d0ed8
+_ZTI22CMultiPlayToFieldScene kind:data(any) addr:0x020d0ed8
 data_ov029_020d0ee4 kind:data(any) addr:0x020d0ee4
 data_ov029_020d0ef4 kind:data(any) addr:0x020d0ef4
 data_ov029_020d0f04 kind:data(any) addr:0x020d0f04
@@ -48,5 +48,6 @@ data_ov029_020d1034 kind:data(any) addr:0x020d1034
 data_ov029_020d1044 kind:data(any) addr:0x020d1044
 data_ov029_020d1054 kind:data(any) addr:0x020d1054
 data_ov029_020d1064 kind:data(any) addr:0x020d1064
-data_ov029_020d1074 kind:data(any) addr:0x020d1074
+_ZTS22CMultiPlayToFieldScene kind:data(any) addr:0x020d1074 weak
+_ZTV22CMultiPlayToFieldScene kind:data(any) addr:0x020d1090
 data_ov029_020d1098 kind:data(any) addr:0x020d1098 ambiguous

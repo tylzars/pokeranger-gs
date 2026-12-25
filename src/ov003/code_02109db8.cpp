@@ -137,7 +137,7 @@ s32 func_ov003_0210a634(struct Unkov003_0210a634 *a0, struct Unk0207178c *a1) {
     return (s32) ((0xa646e000 / (s64) v1));
 }
 
-s32 func_ov003_0210a658(UnkStruct_0210fc5c *a0, struct Unkov003_0210a658Y *a1) {
+s32 func_ov003_0210a658(CSkyEnemyObject *a0, struct Unkov003_0210a658Y *a1) {
     if (((*(s32 *) ((u8 *) a0 + 0x1e8)) & 0x100) != 0) {
         return -a1->mUnk_08;
     }

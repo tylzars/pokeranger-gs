@@ -9,11 +9,11 @@ static inline u16 func_ov026_020e1f38_inline(UnkStruct_020aa0f4 *a, u16 b) {
     return a->mUnk_06 & b;
 }
 
-static inline UnkStruct_02016094 *func_ov026_020e1f38_inline2(UnkStruct_020e0d54 *a) {
+static inline UnkStruct_02016094 *func_ov026_020e1f38_inline2(CMultiPlayQuestResultScene *a) {
     return &a->mUnk_10;
 }
 
-void UnkStruct_020e0d54::func_ov026_020e1f38() {
+void CMultiPlayQuestResultScene::func_ov026_020e1f38() {
     if (mUnk_242c != NULL) {
         mUnk_242c->func_v2(1);
     }

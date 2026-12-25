@@ -7,11 +7,11 @@ struct Unk020291bcB;
 struct Unk02033348B;
 struct Unk02035dcc;
 
-class UnkStruct_0203550c : public CEnvEffMassPrimBase {
+class CEnvEffectVolcano : public CEnvEffMassPrimBase {
 public:
     void func_02035dcc(struct Unk02035dcc *a1, s32 a2);
-    UnkStruct_0203550c();
-    virtual ~UnkStruct_0203550c();
+    CEnvEffectVolcano();
+    virtual ~CEnvEffectVolcano();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

@@ -302,7 +302,7 @@ static inline struct Unk02002618 *func_02002618_inline1(struct Unk020023ac *a0, 
     return &a0->mUnk_66c[a1];
 }
 
-s32 UnkStruct_02002190::func_v0(void *p1, s32 p2, s32 a3, s32 a4) {
+s32 CBinaryFileLoadManage::func_v0(void *p1, s32 p2, s32 a3, s32 a4) {
     struct Unk02001fa4_11 *a1 = (struct Unk02001fa4_11 *) p1;
     u32 a2 = p2;
     struct Unk020023ac *a0 = (struct Unk020023ac *) this;
@@ -468,7 +468,7 @@ s32 func_02002960(void *p, s32 a1, void *a2, s32 a3, void *a4) {
     return 1;
 }
 
-s32 UnkStruct_02002190::func_v1() {
+s32 CBinaryFileLoadManage::func_v1() {
     return 1;
 }
 
@@ -779,7 +779,7 @@ s32 func_02002d14(struct Unk020028bcY *a0, struct Unk02002d14Y *a1) {
     return 0;
 }
 
-s32 UnkStruct_02002190::func_v2() {
+s32 CBinaryFileLoadManage::func_v2() {
     struct Unk02002a34 *a0 = (struct Unk02002a34 *) this;
     if (a0->mUnk_0c != 0) {
         return 1;
@@ -811,7 +811,7 @@ s32 func_02002e10(struct Unk02002e10 *a0) {
     return OS_IsThreadTerminated((OSThread *) &a0->mUnk_666c);
 }
 
-void UnkStruct_02002190::func_02002ea4() {}
+void CBinaryFileLoadManage::func_02002ea4() {}
 
 void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4) {
     s32 v1;

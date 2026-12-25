@@ -64,7 +64,7 @@ void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0) {
     a0->mUnk_cc = 0xc;
 }
 
-void func_ov002_020e2fbc(UnkStruct_ov002_020df740 *a0, u8 *a1) {
+void func_ov002_020e2fbc(CFieldToCaptureState *a0, u8 *a1) {
     *(s32 *) ((u8 *) a0 + 0xcc) = 3;
     func_ov002_020d8568((struct Unkov002_020d8568Z *) (*(s32 *) ((u8 *) &data_ov002_021260e0)), a1, 1, 0);
 }
@@ -625,7 +625,7 @@ u8 data_ov002_02121368[12] = "c%03d_start";
 
 void CFieldToEventSkyState::func_v3() {}
 
-void UnkStruct_02121334::func_v0(CFieldContext *a1) {}
+void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
 
 struct Unkov002_020e37c0Z {
     /* 0000 */ s32 pad_00[1990];
@@ -679,11 +679,11 @@ void func_ov002_020e37c0(s32 a0, struct Unkov002_020e37c0Z *a1) {
     a1->mUnk_1f1c = 0;
 }
 
-void UnkStruct_02121334::func_v4(CFieldContext *a1) {}
+void CFieldChapterJumpState::func_v4(CFieldContext *a1) {}
 
-void UnkStruct_02121334::func_v3() {}
+void CFieldChapterJumpState::func_v3() {}
 
-UnkStruct_02121334::~UnkStruct_02121334() {}
+CFieldChapterJumpState::~CFieldChapterJumpState() {}
 
 CFieldRestartState::CFieldRestartState() {}
 
@@ -961,7 +961,7 @@ struct Unkov002_02126138B_2 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-// non-matching: regs: 13 words differ (first +0x4)
+// non-matching: regs
 void func_ov002_020e3b44(struct Unkov002_020e3b44 *a0, struct Unkov002_020e3b44B *a1) {
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;

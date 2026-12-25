@@ -317,7 +317,7 @@ s32 func_ov002_020f5544(struct Unkov002_020f489c *a0) {
     return -1;
 }
 
-s32 UnkStruct_020f4290::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetObjectTreasureBox::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
@@ -466,7 +466,7 @@ struct Unk02052da4_21 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-UnkStruct_020f4290::~UnkStruct_020f4290() {}
+CFieldTargetObjectTreasureBox::~CFieldTargetObjectTreasureBox() {}
 
 CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}
 
@@ -1350,7 +1350,7 @@ void CFieldTargetObjectFallIcicle::func_v3() {
     if (mUnk_928 == 0) {
         return;
     }
-    UnkStruct_020ed9e8::func_v3();
+    CFieldTargetObject::func_v3();
 }
 
 struct Unkov002_020edc20_2 {
@@ -1600,7 +1600,7 @@ void CFieldTargetObjectFallVertical::func_v3() {
     if (mUnk_92c == 0) {
         return;
     }
-    UnkStruct_020ed9e8::func_v3();
+    CFieldTargetObject::func_v3();
 }
 
 struct Unkov002_020f6180B {

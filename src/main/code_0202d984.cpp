@@ -30,7 +30,7 @@ const u8 data_0209bfd8[4] = {0, 0xa, 0, 0};
 const u8 data_0209bfdc[4] = {0x1b, 0, 0, 0};
 const u8 data_0209bfe0[24] = {0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0x1b, 0, 0, 0, 0, 0, 0, 0};
 
-void UnkStruct_0202cce0::func_v23(s32 a1) {
+void CEnvEffectRain::func_v23(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 1, a1);
 }
 
@@ -84,10 +84,10 @@ struct Unk020a1e78_7 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_0202cce0::~UnkStruct_0202cce0() {}
+CEnvEffectRain::~CEnvEffectRain() {}
 
-// non-matching: sched: 2 words differ (first +0x24)
-UnkStruct_0202d9c8::UnkStruct_0202d9c8() {
+// non-matching: sched
+CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
     mUnk_1dc = mUnk_1e4 = mUnk_1f0 = 0;
     mUnk_1ec = 0;
     mUnk_70 = 0;
@@ -130,7 +130,7 @@ void func_0202da2c(struct Unk0202da2cY *a0) {
     } while (v1 < 0x30);
 }
 
-void UnkStruct_0202d9c8::func_0202da6c(struct Unk0202da6cB *a1) {
+void CEnvEffectStormSmoke::func_0202da6c(struct Unk0202da6cB *a1) {
     s32 v1;
 
     v1 = 0;
@@ -150,7 +150,7 @@ void UnkStruct_0202d9c8::func_0202da6c(struct Unk0202da6cB *a1) {
     func_0202e69c(this, v1, a1->mUnk_80);
 }
 
-void UnkStruct_0202d9c8::func_v7(struct Unk02033348B *a1) {
+void CEnvEffectStormSmoke::func_v7(struct Unk02033348B *a1) {
     s32 n;
     struct Unk0202dbbc *v1;
     s32 i;
@@ -225,7 +225,7 @@ void UnkStruct_0202d9c8::func_v7(struct Unk02033348B *a1) {
             }
             v1->mUnk_0c[j].mUnk_08 = 0;
             func_0202e69c(this, 0, v1->mUnk_0c[j].mUnk_80);
-            func_0202dae4((UnkStruct_0202d9c8 *) this, (struct Unk0202dae4Z *) &v1->mUnk_0c[j]);
+            func_0202dae4((CEnvEffectStormSmoke *) this, (struct Unk0202dae4Z *) &v1->mUnk_0c[j]);
         }
         v1++;
     }
@@ -260,7 +260,7 @@ struct Unk0202dae4W {
     /* 02 */ s16 mUnk_02;
 };
 
-void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202dae4Z *a1) {
+void func_0202dae4(CEnvEffectStormSmoke *a0, struct Unk0202dae4Z *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -457,9 +457,9 @@ void func_0202df80(struct Unk0202df80 *a0) {
                 e->mUnk_0c = 1;
             }
             if (*(s32 *) ((u8 *) a0 + 0x74) == 8) {
-                func_0202e69c((UnkStruct_0202d9c8 *) a0, 1, (u8 *) g->mUnk_0c[i].mUnk_80);
+                func_0202e69c((CEnvEffectStormSmoke *) a0, 1, (u8 *) g->mUnk_0c[i].mUnk_80);
             }
-            func_0202dae4((UnkStruct_0202d9c8 *) a0, (struct Unk0202dae4Z *) e);
+            func_0202dae4((CEnvEffectStormSmoke *) a0, (struct Unk0202dae4Z *) e);
             g->mUnk_46c[i].mUnk_08 = g->mUnk_0c[i].mUnk_24 << 0xc;
             g->mUnk_46c[i].mUnk_0c = e;
             ((struct Unk0202df80R **) ((u8 *) a0 + 0x11c))[n] = &g->mUnk_46c[i];
@@ -535,15 +535,14 @@ struct Unk0202e22cX {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, sched: 8 words differ, the G3 scale values in r1/r0 vs r2/r1 with the next command id loaded
-// first
+// non-matching: regs, sched
 static inline void func_0202e22c_inline0(u32 reg, s32 x, s32 y, s32 z) {
     *(volatile s32 *) reg = x;
     *(volatile s32 *) reg = y;
     *(volatile s32 *) reg = z;
 }
 
-// non-matching: regs, sched: 8 words differ (first +0x154)
+// non-matching: regs, sched
 void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         s32 i __attribute__((aligned(4)));
@@ -581,9 +580,9 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
     }
 }
 
-void UnkStruct_0202d9c8::func_v19() {}
+void CEnvEffectStormSmoke::func_v19() {}
 
-void UnkStruct_0202d9c8::func_v20() {
+void CEnvEffectStormSmoke::func_v20() {
     mUnk_104 = 2;
     mUnk_74 = 0x3c;
 }
@@ -624,7 +623,7 @@ struct Unk0202e3fcOut {
     /* 1c */ s32 mUnk_1c;
 };
 
-void func_0202e3fc(UnkStruct_0202d9c8 *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3) {
+void func_0202e3fc(CEnvEffectStormSmoke *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3) {
     struct Unk0202e3fcOut *o = (struct Unk0202e3fcOut *) a2;
     u8 v1 = ((struct Unk0202e3fcByte *) data_0209bf74)[a1].mUnk_00;
     u8 v2 = ((struct Unk0202e3fcByte *) data_0209bf75)[a1].mUnk_00;

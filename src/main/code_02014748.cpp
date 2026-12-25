@@ -102,7 +102,7 @@ void func_02014748(struct Unk02013fc4_2 *a0) {
         func_02001124((void *) v1);
         a0->mUnk_10f8 = 0;
     }
-    func_02002330((UnkStruct_02002190 *) (*(struct Unk020aa2d4_3 **) &data_020aa2d4), 2);
+    func_02002330((CBinaryFileLoadManage *) (*(struct Unk020aa2d4_3 **) &data_020aa2d4), 2);
     a0->mUnk_1148 = 0;
     a0->mUnk_114c = 0;
     v2 = a0->mUnk_1158;
@@ -271,7 +271,7 @@ struct Unk02014adcY {
     /* 00 */ s32 mUnk_00[6];
 };
 
-// non-matching: regs, order: 60 words differ (first +0x84)
+// non-matching: regs, order
 void func_02014adc(struct Unk02014adcY *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -498,8 +498,7 @@ struct Unk02014fb0 {
     /* 04 */ u8 mUnk_04[8];
 };
 
-// non-matching: size, frame: sub sp #16 vs #24; 16 bytes smaller (0x298 vs 0x2a8); mla of v4 after vs before the return
-// test
+// non-matching: size, frame
 static inline s32 func_02014fb0_find(const u32 *f) {
     for (s32 j = 0; j < 0xa0; j++) {
         if (!(f[j >> 5] & (1 << (j & 31)))) {
@@ -511,7 +510,7 @@ static inline s32 func_02014fb0_find(const u32 *f) {
 static inline void func_02014fb0_set(u32 *f, s32 j) {
     f[j >> 5] |= 1 << (j & 31);
 }
-// non-matching: frame, regs, order: 128 words differ (first +0xc)
+// non-matching: frame, regs, order
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct CLargeBmpMapBase *v1 = (struct CLargeBmpMapBase *) a0;
     s32 v2;
@@ -587,7 +586,7 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-// non-matching: regs: 12 words differ (first +0x34), end/i/offset in r6/r5/r4
+// non-matching: regs
 void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;
@@ -617,7 +616,7 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     func_0207630c();
 }
 
-// non-matching: regs: 12 words differ (first +0x34), end/i/offset in r6/r5/r4
+// non-matching: regs
 void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;

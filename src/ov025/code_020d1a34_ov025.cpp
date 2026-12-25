@@ -36,7 +36,7 @@ u8 data_ov025_020d2adc[8] = "init";
 s8 data_ov025_020d2ae4[28] = {0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                               0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void UnkStruct_ov025_020d15fc::func_ov025_020d1a34() {
+void CDoubleScreenObject::func_ov025_020d1a34() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_5e0 += mUnk_5e2;
@@ -62,7 +62,7 @@ struct Unkov025_020d1ad0Y {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x104 vs 0x108); 25 words differ (first +0x0)
+// non-matching: size, frame
 static inline s32 len_(const Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
@@ -84,7 +84,7 @@ void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
 
 class UnkStruct_02065970;
 
-void UnkStruct_ov025_020d15fc::func_v3() {
+void CDoubleScreenObject::func_v3() {
     func_0204f71c((struct Unk0204f71c_5 *) &mUnk_200);
     func_0201071c((struct Unk0201071c_4 *) this);
 }
@@ -185,7 +185,7 @@ struct Unkov025_020d1d0cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov025_020d1d0c(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
+void func_ov025_020d1d0c(CDoubleScreenObject *a0, s32 a1, s32 a2) {
     struct Unkov025_020d1d0cZ *v1;
 
     a0->mUnk_5e0 = 0;
@@ -197,7 +197,7 @@ void func_ov025_020d1d0c(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
     a0->mUnk_1d4 = 8;
 }
 
-void func_ov025_020d1d50(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
+void func_ov025_020d1d50(CDoubleScreenObject *a0, s32 a1, s32 a2) {
     if (a2 == 0) {
         a0->mUnk_1dc = a1;
         return;
@@ -208,7 +208,7 @@ void func_ov025_020d1d50(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
     a0->mUnk_814 = a1;
 }
 
-void UnkStruct_ov025_020d15fc::func_ov025_020d1d78() {
+void CDoubleScreenObject::func_ov025_020d1d78() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -230,7 +230,7 @@ void UnkStruct_ov025_020d15fc::func_ov025_020d1d78() {
     mUnk_1dc = v3;
 }
 
-void func_ov025_020d1dd4(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
+void func_ov025_020d1dd4(CDoubleScreenObject *a0, s32 a1, s32 a2) {
     if (a2 == 0) {
         a0->mUnk_148.mUnk_18 = a1;
         a0->mUnk_148.mUnk_1c = a1;
@@ -242,7 +242,7 @@ void func_ov025_020d1dd4(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
     a0->mUnk_824 = a1;
 }
 
-void UnkStruct_ov025_020d15fc::func_ov025_020d1e00() {
+void CDoubleScreenObject::func_ov025_020d1e00() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -265,7 +265,7 @@ void UnkStruct_ov025_020d15fc::func_ov025_020d1e00() {
     mUnk_148.mUnk_1c = v3;
 }
 
-void func_ov025_020d1e60(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
+void func_ov025_020d1e60(CDoubleScreenObject *a0, s32 a1, s32 a2) {
     if (a2 == 0) {
         a0->mUnk_13c = a1;
         return;
@@ -276,7 +276,7 @@ void func_ov025_020d1e60(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2) {
     a0->mUnk_82e = a1;
 }
 
-void UnkStruct_ov025_020d15fc::func_ov025_020d1e8c() {
+void CDoubleScreenObject::func_ov025_020d1e8c() {
     s32 v1;
     s32 v2;
     s16 v3;
@@ -298,9 +298,9 @@ void UnkStruct_ov025_020d15fc::func_ov025_020d1e8c() {
     mUnk_13c = v3;
 }
 
-UnkStruct_ov025_020d15fc::~UnkStruct_ov025_020d15fc() {}
+CDoubleScreenObject::~CDoubleScreenObject() {}
 
-void UnkStruct_ov025_020d2a84::func_v2(s32 a1) {
+void CDoubleScreenActor::func_v2(s32 a1) {
     func_0201046c(a1);
 }
 
@@ -379,7 +379,7 @@ struct Unkov025_020d2060_2 {
     /* 2c */ struct Unkov025_020d2060B_2 mUnk_2c;
 };
 
-// non-matching: order: 13 words differ (first +0x94)
+// non-matching: order
 void func_ov025_020d2060(struct Unkov025_020d2060_2 *a0) {
     s32 v2;
     s32 v3;
@@ -442,7 +442,7 @@ struct Unkov025_020d21f8Z {
     /* 04 */ u16 mUnk_04;
 };
 
-// non-matching: regs, sched: 19 words differ (first +0x10)
+// non-matching: regs, sched
 void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov025_020d21f8Z *v2;
@@ -566,7 +566,7 @@ typedef s32 (*FN)(...);
 void func_ov025_020d253c(s32 a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 

@@ -285,7 +285,7 @@ void func_ov002_020fb42c(struct Unkov002_020fb42cW *a0) {
     a0->mUnk_c04 = new CPokemonSkill;
     func_02052e78((struct Unk02052e78X_2 *) a0->mUnk_c04, 8, (u8 *) (v2 + 0x1edc));
     func_02053038(a0->mUnk_c04, 0x5c);
-    a0->mUnk_c04->func_v3((UnkStruct_0211d980 *) a0, 0);
+    a0->mUnk_c04->func_v3((CSkyCapturePokemon *) a0, 0);
     a0->mUnk_c04->mUnk_08 = -0x12c;
 }
 

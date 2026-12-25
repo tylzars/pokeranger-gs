@@ -36,7 +36,7 @@ struct Unk020268d4;
 struct Unk0202ef24W;
 struct Unk0202f5f4;
 struct Unk02033348B;
-class UnkStruct_0202d9c8;
+class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
 class CEnvEffectEmitterBase;
 
@@ -128,7 +128,7 @@ public:
 extern "C" s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 extern struct Unk0202e8fcW data_020a0344;
 
-void func_0202e69c(UnkStruct_0202d9c8 *a0, s32 a1, u8 *a2);
+void func_0202e69c(CEnvEffectStormSmoke *a0, s32 a1, u8 *a2);
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ea08(struct Unk0202e800 *a0);
 void func_0202ed8c(s32 a0, s32 a1, s32 a2);

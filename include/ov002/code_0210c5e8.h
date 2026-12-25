@@ -7,7 +7,7 @@ class CCommuPokemon;
 struct Unk020bd31c;
 struct Unk020b99f8;
 class CFieldWildPokemon;
-class UnkStruct_02124f90;
+class CCommuPokemonManage;
 
 class UnkStruct_0210c978 : public CFieldPokemon {
 public:
@@ -47,5 +47,5 @@ struct Unkov002_0210c978V {
     /* 2a */ u8 pad_2a[0x16];
 };
 
-void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3);
-void func_ov002_0210cd4c(UnkStruct_02124f90 *a0, s32 a1, struct Unk020bd31c *a2);
+void func_ov002_0210c5e8(CCommuPokemonManage *a0, struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3);
+void func_ov002_0210cd4c(CCommuPokemonManage *a0, s32 a1, struct Unk020bd31c *a2);

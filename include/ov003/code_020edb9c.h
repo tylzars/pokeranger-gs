@@ -59,7 +59,7 @@ struct UnkStruct_020edb9cC {
     void func_ov003_020f85e4(struct Unk0200e61cY *a1);
 
     /* 000 */ CActor mUnk_00[2];
-    /* 3a8 */ UnkStruct_ov003_020ee588 mUnk_3a8[8];
+    /* 3a8 */ CCaptureParticle mUnk_3a8[8];
 };
 
 struct UnkStruct_020edb9cD {
@@ -219,7 +219,7 @@ public:
     /* 2e10 */ CActor mUnk_2e10;
     /* 2fe4 */ UnkStruct_020edb9cC mUnk_2fe4;
     /* 350c */ u8 pad_350c[0x10];
-    /* 351c */ UnkStruct_ov003_020ee588 mUnk_351c[8];
+    /* 351c */ CCaptureParticle mUnk_351c[8];
     /* 369c */ u16 mUnk_369c;
     /* 369e */ u8 pad_369e[0x1];
     /* 369f */ u8 mUnk_369f;

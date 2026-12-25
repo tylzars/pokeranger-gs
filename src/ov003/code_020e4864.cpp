@@ -1217,7 +1217,7 @@ void func_ov003_020e4a60(s32 *a0) {
 void func_ov003_020e4a8c(s32 *a0) {
     s32 v1;
 
-    v1 = (s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) (*(s32 *) &data_ov003_0211e224));
+    v1 = (s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -1227,7 +1227,7 @@ void func_ov003_020e4a8c(s32 *a0) {
 s32 func_ov003_020e4abc(s32 *a0) {
     s32 v1;
 
-    v1 = (s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) (*(s32 *) &data_ov003_0211e224));
+    v1 = (s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
     if (v1 == 0 || (v1 = *a0) == 0) {
         return v1;
     }
@@ -1335,7 +1335,7 @@ s32 func_ov003_020e4aec(struct Unkov003_0211e230_32 *a0) {
     return 0;
 }
 
-// non-matching: size: 8 bytes larger (0x4c vs 0x44); 5 words differ (first +0x28)
+// non-matching: size
 static inline struct Unkov003_020e4cb0B *R6find(struct Unkov003_020e4cb0 *a0) {
     s32 v1;
     struct Unkov003_020e4cb0B *v2;
@@ -1694,7 +1694,7 @@ struct Unkov003_020e509cZ {
     /* 1c */ s32 mUnk_1c;
 };
 
-// non-matching: frame, regs, order: 23 words differ (first +0xc)
+// non-matching: frame, regs, order
 s32 func_ov003_020e509c(struct Unkov003_020e509cZ a0) {
     s32 v1;
     s32 v2;

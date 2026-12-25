@@ -19,7 +19,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02050b60.h"
 
-void UnkStruct_02052f64::func_v27() {
+void CActorEffectPokemonSkill::func_v27() {
     s32 v1;
 
     CActorEffect::func_v27();
@@ -54,7 +54,7 @@ s32 func_02056c70(struct Unk02056c28 *a0) {
     return v1 ? v1->mUnk_15 << 0xc : 0;
 }
 
-void UnkStruct_02052f64::func_v19(struct Unk02010a20T *a1) {
+void CActorEffectPokemonSkill::func_v19(struct Unk02010a20T *a1) {
     CActor::func_v19(a1);
     a1->mUnk_88 = (*(s32 *) ((u8 *) this + 0x1d4));
     a1->mUnk_8c = (*(s32 *) ((u8 *) this + 0x1d8));
@@ -655,7 +655,7 @@ struct Unk02010448 {
     /* 3e20 */ struct Unk020a20ec *mUnk_3e20;
 };
 
-UnkStruct_02052f64::~UnkStruct_02052f64() {}
+CActorEffectPokemonSkill::~CActorEffectPokemonSkill() {}
 
 s32 func_020570ec(struct Unk020570ecV *a0) {
     s32 v1;

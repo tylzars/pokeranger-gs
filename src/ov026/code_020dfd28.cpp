@@ -40,9 +40,9 @@ struct Unk02009064_2 {
 char data_ov026_020e6bd0[8] = "%s%s%s";
 char data_ov026_020e6bd8[4] = " ";
 
-UnkStruct_020dfbb0::~UnkStruct_020dfbb0() {}
+CMultiPlayQuestFailureScene::~CMultiPlayQuestFailureScene() {}
 
-s32 UnkStruct_020dfbb0::func_v2() {
+s32 CMultiPlayQuestFailureScene::func_v2() {
     s32 v1;
 
     v1 = CMultiPlayMenuScene::func_v2();
@@ -70,7 +70,7 @@ void func_ov026_020dfda4(struct Unkov026_020dfda4 *a0, s32 a1) {
     func_02018320((struct Unk02018320_2 *) a0->mUnk_23c4);
 }
 
-void func_ov026_020dfdc0(UnkStruct_020dfbb0 *a0, s32 a1) {
+void func_ov026_020dfdc0(CMultiPlayQuestFailureScene *a0, s32 a1) {
     a0->mUnk_2454 = a1;
     if (a1 < 0) {
         a0->mUnk_2454 = 1;
@@ -91,23 +91,23 @@ void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1) {
     a0->mUnk_2458 = v1;
 }
 
-void func_ov026_020dfe18(UnkStruct_020dfbb0 *a0, struct Unkov026_020d201c a1) {
+void func_ov026_020dfe18(CMultiPlayQuestFailureScene *a0, struct Unkov026_020d201c a1) {
     a0->mUnk_2494.mUnk_00 = a1.mUnk_00;
 }
 
-void func_ov026_020dfe38(UnkStruct_020dfbb0 *a0, s32 a1) {
+void func_ov026_020dfe38(CMultiPlayQuestFailureScene *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x2710) {
         a1 = 0;
     }
     func_ov026_020df85c(&a0->mUnk_23c8, a1);
 }
 
-void UnkStruct_020dfbb0::func_v15() {
+void CMultiPlayQuestFailureScene::func_v15() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
 }
 
-void UnkStruct_020dfbb0::func_v16() {
+void CMultiPlayQuestFailureScene::func_v16() {
     func_02009dd0((s32 *) (&data_020aa7a0), 1);
     func_02009de4((s32 *) (&data_020aa7a0), 0x60);
     GX_SetBankForBG(2);
@@ -119,7 +119,7 @@ void UnkStruct_020dfbb0::func_v16() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 
-void UnkStruct_020dfbb0::func_v21() {
+void CMultiPlayQuestFailureScene::func_v21() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
 
@@ -139,7 +139,7 @@ static inline BOOL func_ov026_020dff28_inline4(u32 a) {
     return a == 9;
 }
 
-void UnkStruct_020dfbb0::func_v22() {
+void CMultiPlayQuestFailureScene::func_v22() {
     UnkStruct_020422a4 *v1;
     s32 v2;
 
@@ -214,7 +214,7 @@ void UnkStruct_020dfbb0::func_v22() {
     mUnk_2508 = 0;
 }
 
-void func_ov026_020e0330(UnkStruct_020dfbb0 *a0) {
+void func_ov026_020e0330(CMultiPlayQuestFailureScene *a0) {
     s32 v1;
     s32 *v2;
 
@@ -294,7 +294,7 @@ s32 func_ov026_020e0d40(...);
 typedef s32 (*FN)(...);
 extern u8 data_020a29a4[];
 
-void UnkStruct_020dfbb0::func_v23() {
+void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;
 
     ::func_0200e588((struct Unk0200e724Z *) &mUnk_24b8);

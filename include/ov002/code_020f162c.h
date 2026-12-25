@@ -22,7 +22,7 @@ struct Unkov002_020f19b0Z;
 struct Unkov002_020f1ec4Z;
 struct Unkov002_020f1f48Z;
 
-class CFieldTargetObjectPokeSwitch : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectPokeSwitch : public CFieldTargetObject {
 public:
     CFieldTargetObjectPokeSwitch();
     virtual ~CFieldTargetObjectPokeSwitch();
@@ -36,16 +36,16 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class UnkStruct_02122ff8 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectRaikouJump : public CFieldTargetObject {
 public:
-    virtual ~UnkStruct_02122ff8();
+    virtual ~CFieldTargetObjectRaikouJump();
     virtual void func_v3();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
 
-class UnkStruct_021230f8 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectSuikunJump : public CFieldTargetObject {
 public:
-    virtual ~UnkStruct_021230f8();
+    virtual ~CFieldTargetObjectSuikunJump();
     virtual void func_v3();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };

@@ -80,7 +80,7 @@ void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_0211b5fc::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -119,7 +119,7 @@ static inline struct Unkov003_020e7934G *func_ov003_020e7934_inline(struct Unkov
     return 0;
 }
 
-void UnkStruct_ov003_020dcc84::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     struct Unkov003_020e7934G *v3;
@@ -158,7 +158,7 @@ void UnkStruct_ov003_020dcc84::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     ((struct Unkov003_020e7fa8 *) a1)->func_v0();
 }
 
-s32 func_ov003_020e7b3c(UnkStruct_ov003_020dcc84 *a0, Unk020031ac *a1, Unk020031ac *a2) {
+s32 func_ov003_020e7b3c(CCaptureDeltaLine *a0, Unk020031ac *a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -178,7 +178,7 @@ static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, i
     *(volatile u32 *) 0x40004a4 = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
 }
 
-void func_ov003_020e7bac(UnkStruct_0211b5fc *a0, Unk020031ac *a1, s32 a2) {
+void func_ov003_020e7bac(CCaptureDeltaPolygon *a0, Unk020031ac *a1, s32 a2) {
     s32 v1;
     struct Unk02003dd8 v2;
     struct Unk02003dd8 v3;
@@ -247,7 +247,7 @@ void func_ov003_020e7bac(UnkStruct_0211b5fc *a0, Unk020031ac *a1, s32 a2) {
     }
 }
 
-void UnkStruct_0211b5fc::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaPolygon::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
 
     *(volatile s32 *) 0x40004a8 = 0x40000000;
@@ -271,7 +271,7 @@ void UnkStruct_0211b5fc::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     ((struct Unkov003_020e7fa8 *) a1)->func_v0();
 }
 
-void func_ov003_020e8028(UnkStruct_0211b5fc *a0) {
+void func_ov003_020e8028(CCaptureDeltaPolygon *a0) {
     s32 v1;
     s32 v3;
 
@@ -294,7 +294,7 @@ void func_ov003_020e8028(UnkStruct_0211b5fc *a0) {
     }
 }
 
-void func_ov003_020e8154(UnkStruct_0211b5fc *a0) {
+void func_ov003_020e8154(CCaptureDeltaPolygon *a0) {
     s32 v1;
     s32 v3;
 
@@ -331,8 +331,8 @@ static inline void func_ov003_020e82b0_inline3(struct Unkov003_020e82b0B *a0, s3
     func_ov003_020e82b0_inline2(a0->mUnk_1c[a1].mUnk_00 << 4 >> 0x10, a0->mUnk_1c[a1].mUnk_04 << 4 >> 0x10);
 }
 
-// non-matching: regs, order: i sl vs r2; base r6 vs r9; the pool ldr r9 comes before the ldm of the table copy (+0x28)
-void func_ov003_020e82b0(UnkStruct_0211b5fc *a0) {
+// non-matching: regs, order
+void func_ov003_020e82b0(CCaptureDeltaPolygon *a0) {
     struct Unkov003_021196c4 b0 = data_ov003_021196c4;
     s32 v1;
     s32 v2;

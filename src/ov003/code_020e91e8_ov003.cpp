@@ -479,7 +479,7 @@ static inline s32 func_ov003_020e9924_inline2() {
 static inline void func_ov003_020e9924_inline(void *p, void *o, void *t) {
     ((s32(*)(...)) func_0200b95c)(o, func_ov003_020e9924_inline2(), t, p);
 }
-// non-matching: sched: 2 words differ (first +0x40)
+// non-matching: sched
 void func_ov003_020e9924(struct Unkov003_020e94a0_16 *a0) {
     struct Unk020aa7d4_6 *ga7d4 = ((struct Unk020aa7d4_6 *) &data_020aa7d4);
     s32 v2;
@@ -1401,7 +1401,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     v1 = (struct Unkov002_02117438_16 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a0);
     v2 = v1->mUnk_32;
     if (!(struct Unkov003_0211e230_33 *) func_ov003_020d40cc(
-            (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_28 *) &data_ov003_0211e224).mUnk_00) &&
+            (CCaptureContext *) (*(struct Unkov003_0211e224_28 *) &data_ov003_0211e224).mUnk_00) &&
         v2 == 0x11) {
         v2 = 3;
     }

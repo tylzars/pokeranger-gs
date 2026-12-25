@@ -358,9 +358,9 @@ void func_ov002_020f4190(struct Unkov002_020f3c80 *a0) {
     ((UnkVirtuals *) a0)->func_v53(0, -1);
 }
 
-UnkStruct_020f3c08::~UnkStruct_020f3c08() {}
+CFieldTargetObjectSpout::~CFieldTargetObjectSpout() {}
 
-UnkStruct_020f4290::UnkStruct_020f4290() {
+CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mUnk_04_0) {
         mUnk_830 &= ~2;
     }
@@ -397,7 +397,7 @@ struct Unkov002_020f4358B {
     /* 78 */ s32 (*mUnk_78)(...);
 };
 
-void UnkStruct_020f4290::func_v2(s32 a1) {
+void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     struct Unkov002_020f4358B **a0 = (struct Unkov002_020f4358B **) this;
     ::func_0201046c((struct Unk0201046cY *) a0, a1);
     ((UnkVirtuals *) a0)->func_v30(a1);
@@ -633,7 +633,7 @@ struct Unkov002_020f4380C {
 
 extern struct Unkov002_021260e0_14 *data_ov002_021260e0;
 
-// non-matching: size 0x254 vs 0x258, 31 words apart
+// non-matching: size
 struct Unk020f4380Pos {
     s32 x, y;
 };
@@ -646,7 +646,7 @@ static inline s32 width020f4380(struct Unkov002_020f4380C *c) {
 static inline s32 height020f4380(struct Unkov002_020f4380C *c) {
     return c->mUnk_11 << 0xc;
 }
-// non-matching: size: 4 bytes smaller (0x254 vs 0x258); 31 words differ (first +0xc4)
+// non-matching: size
 s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     s32 v1;
     s32 v2;

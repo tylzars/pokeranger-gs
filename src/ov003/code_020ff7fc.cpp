@@ -375,7 +375,7 @@ u8 data_ov003_0211c8b0[16] = "LoadResource";
 u8 data_ov003_0211c8c0[16] = "ReleaseResource";
 u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
-// non-matching: pool, regs, order: 12 words differ (first +0xc)
+// non-matching: pool, regs, order
 void func_ov003_020ff7fc(struct Unkov003_020d2a30_21 *a0) {
     struct Unkov003_0211e230_31 **v1;
     s32 v2;
@@ -393,7 +393,7 @@ void func_ov003_020ff7fc(struct Unkov003_020d2a30_21 *a0) {
     (*(struct Unkov003_0211e224_26 *) &data_ov003_0211e224).mUnk_00 = a0;
 }
 
-void UnkStruct_0211c720::func_ov003_020ff8a8(s32 a1) {
+void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
     struct Unkov003_020ffa44 *v1;
     struct Unkov003_020ffa44 *v2;
 
@@ -518,8 +518,8 @@ struct Unkov003_020ff918Z {
 
 s32 func_ov003_020ff8a8(...);
 
-// non-matching: regs: 5 words differ (first +0x3c)
-s32 UnkStruct_0211c720::func_ov003_020ff918() {
+// non-matching: regs
+s32 CCommuCaptureContext::func_ov003_020ff918() {
     struct Unkov003_020ffa44_6 *v1;
     s32 v4;
     s32 v3;
@@ -544,7 +544,7 @@ s32 UnkStruct_0211c720::func_ov003_020ff918() {
     return v3;
 }
 
-void UnkStruct_0211c720::func_ov003_020ff9c4() {
+void CCommuCaptureContext::func_ov003_020ff9c4() {
     if (mUnk_21c == 1) {
         mUnk_21c = 2;
     }
@@ -634,7 +634,7 @@ void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0) {
     return data_020b99f8;
 }
 
-s32 UnkStruct_0211c720::func_v13() {
+s32 CCommuCaptureContext::func_v13() {
     struct Unkov003_0211e230_31 *v1;
     s32 v2;
 
@@ -649,7 +649,7 @@ s32 UnkStruct_0211c720::func_v13() {
     return ((UnkStruct_020422a4 *) (func_ov003_020ffa44((struct Unkov003_020d2284 *) this)))->func_02043d00(v2) == 3;
 }
 
-s32 UnkStruct_0211c720::func_v14() {
+s32 CCommuCaptureContext::func_v14() {
     struct Unkov003_0211e230_31 *v1;
     s32 v2;
 
@@ -668,7 +668,7 @@ s32 UnkStruct_0211c720::func_v14() {
     return 0;
 }
 
-s32 UnkStruct_0211c720::func_v15() {
+s32 CCommuCaptureContext::func_v15() {
     struct Unkov003_0211e230_31 *v1;
     s32 v2;
 
@@ -693,13 +693,13 @@ struct Unk02009064_60 {
     /* 2c */ struct Unk02009064_60 *mUnk_2c;
 };
 
-s32 UnkStruct_0211c720::func_v18() {
+s32 CCommuCaptureContext::func_v18() {
     return mUnk_214;
 }
 
-inline UnkStruct_ov003_0211aa30::~UnkStruct_ov003_0211aa30() {}
+inline CCaptureContext::~CCaptureContext() {}
 
-UnkStruct_0211c720::~UnkStruct_0211c720() {}
+CCommuCaptureContext::~CCommuCaptureContext() {}
 
 struct Unkov003_020f4954_3 {
     /* 00 */ struct Unk020a1e78_30 *mUnk_00;
@@ -1504,7 +1504,7 @@ struct Unkov003_020fff8cB_2 {
 extern u8 data_ov003_0211c8b0[];
 extern struct Unkov003_02123158_2 data_ov003_02123158;
 
-// non-matching: regs, order: 4 words differ (first +0x48)
+// non-matching: regs, order
 void func_ov003_020fff8c(struct Unkov003_020fff8c *a0) {
     func_02002960((*(struct Unk020aa2d4_16 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211c910), 0x98,
                   data_ov003_0211c8b0);
@@ -1526,14 +1526,14 @@ void CSkyScene::func_ov003_02100078() {
     mUnk_14->mUnk_2250 = 0;
     v1 = mUnk_14;
     (*v1->mUnk_00)(v1, this);
-    ((CSkyState *) mUnk_10)->func_v0((UnkStruct_0211dda0 *) mUnk_14);
+    ((CSkyState *) mUnk_10)->func_v0((CStaffrollContext *) mUnk_14);
     mUnk_14->mUnk_e44 = 0;
 }
 
 void CSkyScene::func_v12() {
     func_020028bc((struct Unk020028bcY *) data_020aa2d4);
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov003_0211c910, 0xcf, data_ov003_0211c8c0);
-    ((UnkStruct_0211c94c *) mUnk_14)->func_v5();
+    ((CSkyContext *) mUnk_14)->func_v5();
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
@@ -1688,13 +1688,13 @@ void func_ov003_0210029c(struct Unkov003_0210029c *a0) {
 }
 
 void CSkyScene::func_v4() {
-    ((UnkStruct_0211c94c *) mUnk_14)->func_v3();
+    ((CSkyContext *) mUnk_14)->func_v3();
 }
 
 void CSkyScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
     if (mUnk_14 != 0) {
-        ((UnkStruct_0211c94c *) mUnk_14)->func_v4();
+        ((CSkyContext *) mUnk_14)->func_v4();
     }
     if (mUnk_10 == 0) {
         return;

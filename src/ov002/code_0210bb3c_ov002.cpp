@@ -1374,9 +1374,9 @@ void func_ov002_0210c334(struct Unkov002_0210c334 *a0, s32 a1, s32 a2) {
                 if (v9 != 0) {
                     func_ov002_0210c520(a0, (UnkStruct_0210c978 *) v6);
                 } else if (((struct Unk020b874c_11 *) &data_020b874c)[0].mUnk_04 != 0) {
-                    func_ov002_0210cd4c((UnkStruct_02124f90 *) a0, a1, (struct Unk020bd31c *) v6);
+                    func_ov002_0210cd4c((CCommuPokemonManage *) a0, a1, (struct Unk020bd31c *) v6);
                 }
-                func_ov002_0210c5e8((UnkStruct_02124f90 *) a0, (struct Unk020b99f8 *) a2, (CCommuPokemon *) v6, v8);
+                func_ov002_0210c5e8((CCommuPokemonManage *) a0, (struct Unk020b99f8 *) a2, (CCommuPokemon *) v6, v8);
             }
             func_ov002_020fb5a0((struct Unkov002_020fb5a0V *) v6, a1);
         }
@@ -1431,7 +1431,7 @@ void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2) {
         if (v2) {
             v3 = v2->mUnk_08;
             if ((*(struct Unkov002_0210c444W *) &data_020b874c).mUnk_9c0[v3 / 3].mUnk_00 != 0) {
-                ((UnkStruct_02124f90 *) a0)->func_ov002_0210c978(a2, (UnkStruct_0210c978 *) v2, v3);
+                ((CCommuPokemonManage *) a0)->func_ov002_0210c978(a2, (UnkStruct_0210c978 *) v2, v3);
                 v4 = ((*(struct Unkov002_0210c444W *) &data_020b874c).mUnk_c8 & (1 << v3)) != 0;
                 if (v4 != 0) {
                     func_ov002_0210c520(a0, (UnkStruct_0210c978 *) v2);
@@ -1442,6 +1442,6 @@ void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 UnkStruct_02124f90::func_v8() {
+s32 CCommuPokemonManage::func_v8() {
     return (s32) new CCommuPokemon();
 }

@@ -88,7 +88,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
             if (v10 != 0) {
                 v12 = new CHeap;
             } else {
-                v12 = new UnkStruct_020a1cc4;
+                v12 = new CHeapP;
             }
             func_02001038((struct Unk020aa0c8 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), v7, (void *) v12);
             v7++;
@@ -264,7 +264,7 @@ CSceneManage::~CSceneManage() {
     }
 }
 
-// non-matching: sched: str r1,[sp] at +0x118 before the ldr of mUnk_08 vs after it
+// non-matching: sched
 CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     s32 v1;
     CScene *v2;

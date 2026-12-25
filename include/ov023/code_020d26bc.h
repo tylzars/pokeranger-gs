@@ -51,10 +51,10 @@ public:
     /* 54 */ s32 mUnk_54;
 };
 
-class UnkStruct_ov023_020d8f48 : public CActorManage {
+class CWaterEnemyObjectManage : public CActorManage {
 public:
-    UnkStruct_ov023_020d8f48() : mUnk_14(-1) {}
-    virtual ~UnkStruct_ov023_020d8f48();
+    CWaterEnemyObjectManage() : mUnk_14(-1) {}
+    virtual ~CWaterEnemyObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 

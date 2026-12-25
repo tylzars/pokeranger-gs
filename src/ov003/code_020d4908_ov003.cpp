@@ -182,7 +182,7 @@ void func_ov003_020d4e5c(struct Unk0205b1f8 *a0) {
     func_ov003_020d4d38((struct Unkov003_020d4d38 *) a0, 1, 0);
 }
 
-void UnkStruct_ov003_020ee588::func_v4() {
+void CCaptureParticle::func_v4() {
     s32 v1;
     s32 v2;
 
@@ -194,11 +194,11 @@ void UnkStruct_ov003_020ee588::func_v4() {
     mUnk_20 = mUnk_20 + mUnk_18;
 }
 
-void UnkStruct_ov003_020ee588::func_v5() {
+void CCaptureParticle::func_v5() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 UnkStruct_ov003_020ee588::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureParticle::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 

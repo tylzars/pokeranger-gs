@@ -135,7 +135,7 @@ public:
     s32 func_0200de98();
     virtual ~CGameSystem();
 
-    /* 0004 */ UnkStruct_02002190 mUnk_04;
+    /* 0004 */ CBinaryFileLoadManage mUnk_04;
     /* 97f0 */ struct Unk0200de98B *mUnk_97f0;
     /* 97f4 */ s32 mUnk_97f4;
     /* 97f8 */ s32 mUnk_97f8;

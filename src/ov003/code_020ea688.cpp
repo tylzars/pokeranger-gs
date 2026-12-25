@@ -51,7 +51,7 @@ void func_ov003_020ea688(struct Unkov003_020ea56cV *a0, s32 a1) {
                         a0->mUnk_29 = 0;
                     }
                 }
-                a0->mUnk_f4->func_v6((UnkStruct_0211d980 *) &a0->mUnk_f8, a0->mUnk_f8.mUnk_124);
+                a0->mUnk_f4->func_v6((CSkyCapturePokemon *) &a0->mUnk_f8, a0->mUnk_f8.mUnk_124);
                 a0->mUnk_24 = 0x1e;
             }
             break;

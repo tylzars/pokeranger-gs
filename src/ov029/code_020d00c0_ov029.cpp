@@ -128,7 +128,7 @@ static inline s32 func_ov029_020d00c0_inline4() {
     return v1->mUnk_1af0 ^ v1->mUnk_1dc0;
 }
 
-void UnkStruct_ov029_020d1098::func_v10() {
+void CMultiPlayToFieldScene::func_v10() {
     Unk020bd32c *v1 = &data_020bd32c;
     struct Unk020c1c74 *v10 = (struct Unk020c1c74 *) &data_020c1c74;
     BOOL v2 = FALSE;

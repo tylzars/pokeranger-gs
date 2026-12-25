@@ -534,7 +534,7 @@ void func_02041d28(struct Unk02041b64X *a0) {
     }
 }
 
-s32 UnkStruct_020a4b80::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureBG::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
     *(volatile s32 *) 0x4000580 = 0xbfff0000;

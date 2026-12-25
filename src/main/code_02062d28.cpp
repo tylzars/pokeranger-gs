@@ -428,7 +428,7 @@ void func_02063434(struct Unk020c15a8_26 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
     ((UnkVirtuals *) v1)->func_v9(a3, a4);
     v1->mUnk_128 = 1;
     v1->mUnk_130 = a5;
-    func_02010a04((UnkStruct_0211d980 *) v1, 0, 0);
+    func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
     ((UnkVirtuals *) v1)->func_v6();
     ((CTutorialManage *) a0)->func_020639d0();
 }
@@ -1251,7 +1251,7 @@ void func_02063814(struct Unk02063814Z *a0, s32 a1) {
         return;
     }
     ((CTutorialManage *) a0)->func_020639b0(1);
-    v2 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v2 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v2)->func_v0(a0->mUnk_45c, a1, 0, 0);
     a0->mUnk_20 = a0->mUnk_20 | 8;
     ((CTutorialManage *) a0)->func_020639d0();

@@ -117,7 +117,7 @@ static inline Unk020031ac Sub2bd(const Unk020031ac &a, const Unk020031ac &b) {
     r.mUnk_04 = a.mUnk_04 - b.mUnk_04;
     return r;
 }
-// non-matching: size, frame: 16 bytes smaller (0x310 vs 0x320); 97 words differ (first +0x4)
+// non-matching: size, frame
 void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
     struct Unkov002_020fbddcW **v1;
     s32 v2;
@@ -187,7 +187,7 @@ void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
                 d = Sub2bd(*to, *me);
             }
             s32 ang = (s32) FX_Atan2Idx(d.mUnk_04, d.mUnk_00);
-            func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
             func_02010968((void *) a0, ang);
             break;
         }
@@ -518,7 +518,7 @@ void func_ov002_020fc528(struct Unkov002_020fc528W *a0, s32 a1) {
             a0->mUnk_b0 = 6;
             a0->mUnk_ec = 0;
             a0->mUnk_e8 = 0;
-            func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
             break;
         case 1:
             v11 = (Unkov002_020fc528_108 *) (((UnkVirtuals *) a0)->func_v11());
@@ -639,7 +639,7 @@ void func_ov002_020fc708(struct Unkov002_020fc708X *a0, s32 a1) {
                 } else {
                     ((UnkVirtuals *) a0)->func_v5(2, 0);
                 }
-                func_02010a04((UnkStruct_0211d980 *) a0, 0, 0);
+                func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
                 a0->mUnk_b0 = 6;
                 a0->mUnk_ec = 0;
                 a0->mUnk_e8 = 0;
@@ -1044,7 +1044,7 @@ void func_ov002_020fce4c(struct Unkov002_020fce4cX *a0, s32 a1) {
             if (func_ov002_020fe7b8((struct Unkov002_020fe7b8Z *) a0) == 0) {
                 return;
             }
-            func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
             a0->mUnk_bc8 = 0x1e;
             a0->mUnk_bc5 = 2;
             v5 = a0->mUnk_bc8;
@@ -2056,7 +2056,7 @@ void func_ov002_020fd02c(struct Unk020108b8_13 *a0, s32 a1) {
             a0->mUnk_bc5 = 1;
             a0->mUnk_bc8 = 0;
             ((UnkVirtuals *) a0)->func_v5(2, 0);
-            func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
             data_020b617c.func_0202208c(7);
         case 1:
             if (a0->mUnk_bc8 < 0) {
@@ -2114,8 +2114,7 @@ static inline Unk020031ac func_ov002_020fd168_inline(Unk020031ac a0, const Unk02
     return v1;
 }
 
-// non-matching: size, frame: sub sp #196 vs #172; smull only vs umull and smull at +0xd8; 8 bytes smaller (0x464 vs
-// 0x46c)
+// non-matching: size, frame
 void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
     CActor *v1;
     s32 v2;
@@ -2174,7 +2173,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             } else if (mUnk_bc8 == 0) {
                 mUnk_bc8 = mUnk_838->mUnk_28;
                 mUnk_bc5 = 2;
-                mUnk_c08.func_v2((UnkStruct_0211d980 *) this, mUnk_124);
+                mUnk_c08.func_v2((CSkyCapturePokemon *) this, mUnk_124);
                 if (mUnk_838->mUnk_24 >= 0) {
                     func_v5(8 << mUnk_838->mUnk_24, 0);
                 } else {

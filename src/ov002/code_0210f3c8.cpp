@@ -47,7 +47,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     ((struct Unkov002_0210f3c8Q *) func_v41(a1))->mUnk_148 = t;
     func_ov002_020ea29c((struct Unkov002_020ea270 *) func_v13(a1), q, (struct Unkov002_020ea29c *) func_v41(a1));
 
-    UnkStruct_02012934 *o = (UnkStruct_02012934 *) func_v39(a1);
+    CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
     s32 b = 3;
     s32 c = 5;
     if (a1 == func_v19()) {
@@ -356,7 +356,7 @@ struct V2_ {
 static inline BOOL Has_(u32 n) {
     return (*(u64 *) ((u8 *) &data_020b974c + 0x1cc) & (1ULL << n)) != 0;
 }
-// non-matching: frame, regs, order: 45 words differ
+// non-matching: frame, regs, order
 void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcX *v1;
     s32 v2;
@@ -508,8 +508,7 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 }
 
 #pragma opt_propagation off
-// non-matching: regs, order: the mul and the ldr of data_020b8780 r1 and r2 vs r2 and r1; data_020b874c.mUnk_d0 r2 vs
-// r3; v6 r3 vs r2; the ldr of v6->mUnk_210 r1 vs r0; str at +0x1f8 vs str at +0x1f0
+// non-matching: regs, order
 void func_ov002_0210fc08(CCommuContext *a0) {
     struct Unk020b8878 *v6;
     s32 v2;

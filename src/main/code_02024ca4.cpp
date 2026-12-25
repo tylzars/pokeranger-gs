@@ -48,7 +48,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2019);
             v5.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
             v5.mUnk_20 = -1;
-            v3 = new UnkStruct_0202b244();
+            v3 = new CEnvEffectEncounter();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x1080;
@@ -68,7 +68,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2019);
             v5.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
             v5.mUnk_20 = -1;
-            v3 = new UnkStruct_0202b244();
+            v3 = new CEnvEffectEncounter();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x816;
@@ -88,14 +88,14 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_00 = mUnk_4e8.func_02029a00(0x2059);
             v5.mUnk_04 = mUnk_4e8.func_02029a30(0x205a);
             v5.mUnk_20 = -1;
-            v3 = new UnkStruct_0202b244();
+            v3 = new CEnvEffectEncounter();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x816;
             break;
         }
         case 0xef: {
-            UnkStruct_0202a3c8 *v5 = new UnkStruct_0202a3c8();
+            CEnvEffectFlyBoost *v5 = new CEnvEffectFlyBoost();
             v3 = v5;
             v5->func_v27(0xef);
             break;
@@ -113,7 +113,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_24 = 31;
             v5.mUnk_14 = 32;
             v5.mUnk_18 = 32;
-            v3 = new UnkStruct_0202aa74();
+            v3 = new CEnvEffectStorm();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x80d;
@@ -132,7 +132,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_20 = 0;
             v5.mUnk_28 = 31;
             v5.mUnk_1c = a1;
-            v3 = new UnkStruct_0202d9c8();
+            v3 = new CEnvEffectStormSmoke();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = -224;
@@ -158,7 +158,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             Unk020270cc v5;
             func_020270cc(a1, &v5);
             v5.mUnk_74 = a1;
-            v3 = new UnkStruct_0202bd88();
+            v3 = new CEnvEffectLenzFlare();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = v5.mUnk_80;
@@ -184,7 +184,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
         case 55: {
             Unk020270cc v5;
             func_020270cc(a1, &v5);
-            v3 = new UnkStruct_02032458();
+            v3 = new CEnvEffectGimickStorm();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x809;
@@ -218,7 +218,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v7 = 86;
             v5.mUnk_2c[1] = &v1->mUnk_10[v7];
             v5.mUnk_3c[1] = &v2->mUnk_10[v5.mUnk_2c[1]->mUnk_11];
-            v3 = new UnkStruct_0203135c();
+            v3 = new CEnvEffectAvalanche();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x800;
@@ -281,7 +281,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
         case 122: {
             Unk020270cc v5;
             func_020270cc(a1, &v5);
-            v3 = new UnkStruct_0203a7f0();
+            v3 = new CEnvEffectEventSign();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = v5.mUnk_80;

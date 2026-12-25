@@ -39,7 +39,7 @@ static inline BOOL func_0204c5f8_inline3(struct Unk02016704 *a) {
     return a->mUnk_30 == 5;
 }
 
-// non-matching: regs, order: the constant of the store at +0x688: r2 vs r1; that str at +0x688 vs +0x680
+// non-matching: regs, order
 s32 UnkStruct_0204c264::func_v5() {
     s32 b;
     struct Unk02016fb8X *d;
@@ -103,7 +103,7 @@ s32 UnkStruct_0204c264::func_v5() {
                 delete mUnk_2f8;
                 mUnk_2f8 = 0;
             }
-            mUnk_2f8 = new UnkStruct_0204e524();
+            mUnk_2f8 = new CCommuFieldUpperMap();
             mUnk_2f8->func_v5(99, 35, 160, 144);
             func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
         }

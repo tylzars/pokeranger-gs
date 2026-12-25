@@ -4,7 +4,7 @@
 
 struct Unkov026_020e2cb0;
 struct Unkov026_020e2cb0Y;
-class UnkStruct_020e0d54;
+class CMultiPlayQuestResultScene;
 struct Unkov026_020e2d64;
 struct Unkov026_020e2d64Z;
 struct Unkov026_020e2d6cX;

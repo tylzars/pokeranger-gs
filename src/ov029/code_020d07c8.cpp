@@ -62,7 +62,7 @@ void func_ov029_020d07c8(void) {
     func_02009e60((u8 *) &sp20);
 }
 
-void UnkStruct_ov029_020d1098::func_v12() {
+void CMultiPlayToFieldScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
@@ -113,12 +113,12 @@ s32 func_ov029_020d0960(struct Unkov029_020d0960 *a0) {
     return -2;
 }
 
-void UnkStruct_ov029_020d1098::func_v3() {
+void CMultiPlayToFieldScene::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_ov029_020d1098::func_v7(s32 a1) {
+void CMultiPlayToFieldScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
-UnkStruct_ov029_020d1098::~UnkStruct_ov029_020d1098() {}
+CMultiPlayToFieldScene::~CMultiPlayToFieldScene() {}

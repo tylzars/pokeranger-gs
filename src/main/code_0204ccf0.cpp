@@ -142,7 +142,7 @@ s32 func_0204cd84(struct Unk0204cd84 *a0) {
 
 void UnkStruct_0204c264::func_v8() {
     s32 v1;
-    UnkStruct_0204e524 *v2;
+    CCommuFieldUpperMap *v2;
 
     v1 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
@@ -274,7 +274,7 @@ extern u8 data_020a7d48[];
 extern u8 data_020a7d68[];
 extern u8 data_020a7dbc[];
 
-// non-matching: size: 24 bytes smaller (0x2a8 vs 0x2c0); 61 words differ (first +0x18)
+// non-matching: size
 void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -595,7 +595,7 @@ struct Unk0204d45cW {
 
 extern struct Unk0204d45cX data_020a7ccc;
 
-// non-matching: regs, sched: 8 words differ (first +0x18)
+// non-matching: regs, sched
 void func_0204d45c(struct Unk0204d45cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     s32 v1;
     s32 v2;

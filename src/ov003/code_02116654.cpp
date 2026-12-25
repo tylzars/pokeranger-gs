@@ -1665,12 +1665,12 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
     } else {
         (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x28))(a0, sp8);
     }
-    func_02010a04((UnkStruct_0211d980 *) a0, 0, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
 }
 
-UnkStruct_0211d980::~UnkStruct_0211d980() {}
+CSkyCapturePokemon::~CSkyCapturePokemon() {}
 
-void func_ov003_02116e04(UnkStruct_0211db2c *a0, s32 a1) {
+void func_ov003_02116e04(CSkyCaptureContext *a0, s32 a1) {
     func_02065930(8, (u8 *) data_ov003_0211c608);
     func_02052d50();
     a0->mUnk_50 = a1;
@@ -1691,7 +1691,7 @@ void func_ov003_02116e04(UnkStruct_0211db2c *a0, s32 a1) {
     func_ov003_021176e4((struct Unkov003_021176e4 *) &a0->mUnk_388);
 }
 
-void UnkStruct_0211db2c::func_v3() {
+void CSkyCaptureContext::func_v3() {
     s32 v1;
     s32 v2;
 
@@ -1794,7 +1794,7 @@ void func_ov003_02116f88(struct Unkov003_02116f88Y *a0, s32 a1) {
     func_0200eb58((struct Unk0200eb58X *) a0->mUnk_564);
 }
 
-void func_ov003_021170d8(UnkStruct_0211db2c *a0) {
+void func_ov003_021170d8(CSkyCaptureContext *a0) {
     s32 a = data_ov003_02123148->mUnk_222c;
 
     if (a & 0x80000) {
@@ -1814,7 +1814,7 @@ struct Unk0211da34E data_ov003_0211da34[2] = {
     {0x1aaf, 1, 0x45},
 };
 
-void func_ov003_02117150(UnkStruct_0211db2c *a0) {
+void func_ov003_02117150(CSkyCaptureContext *a0) {
     s32 v1;
 
     func_ov003_020d3ff8((s32) a0, (struct Unkov003_0211da34 *) data_ov003_0211da4c, (s32) 0x12);
@@ -1825,7 +1825,7 @@ void func_ov003_02117150(UnkStruct_0211db2c *a0) {
     func_ov003_020d3ff8((s32) a0, (struct Unkov003_0211da34 *) &data_ov003_0211da34[v1 >> 1], 1);
 }
 
-void UnkStruct_0211db2c::func_v10() {
+void CSkyCaptureContext::func_v10() {
     CSkyCapturePlayer *v1;
 
     *(s32 *) ((u8 *) &data_ov003_0211e230) = (s32) data_ov003_0211e558;

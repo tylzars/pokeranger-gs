@@ -14,9 +14,9 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
-UnkStruct_0203135c::UnkStruct_0203135c() {}
+CEnvEffectAvalanche::CEnvEffectAvalanche() {}
 
-void UnkStruct_0203135c::func_v27() {
+void CEnvEffectAvalanche::func_v27() {
     func_v6();
 }
 
@@ -172,7 +172,7 @@ struct Unk02031444W {
 
 s32 func_02031c6c(...);
 
-// non-matching: size: 32 bytes smaller (0x2f8 vs 0x318); 93 words differ (first +0xa8)
+// non-matching: size
 void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 *v2;
@@ -272,13 +272,13 @@ void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     a0->mUnk_25c |= 0x100;
     a0->mUnk_25e = 0x40;
     func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) a0->mUnk_24c, 2);
-    ((UnkStruct_0203135c *) a0)->func_02031c6c();
+    ((CEnvEffectAvalanche *) a0)->func_02031c6c();
     a0->mUnk_f8 = 0;
     a0->mUnk_fc = 0;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
 
-void UnkStruct_0203135c::func_v9() {
+void CEnvEffectAvalanche::func_v9() {
     void *v1;
     void *v2;
     void *v3;
@@ -308,7 +308,7 @@ void UnkStruct_0203135c::func_v9() {
     mUnk_70 = 0;
 }
 
-void UnkStruct_0203135c::func_v8(u32 a1) {
+void CEnvEffectAvalanche::func_v8(u32 a1) {
     s32 v1;
     s32 v2;
     struct Unk020320b8 *v3;
@@ -466,7 +466,7 @@ struct Unk020319ac_2 {
     /* 1c */ u8 pad_1c[0x10];
 };
 
-// non-matching: size: 20 bytes larger (0x164 vs 0x150); 36 words differ (first +0x18)
+// non-matching: size
 void func_020319ac(struct Unk020318ec *a0) {
     struct Unk020319ac_2 *v1;
     s32 v2;
@@ -546,14 +546,14 @@ void func_02031afc(struct Unk020318ec *a0, FN **a1) {
     ((UnkVirtuals *) a1)->func_v0();
 }
 
-void UnkStruct_0203135c::func_v19() {
+void CEnvEffectAvalanche::func_v19() {
     func_02031c6c();
     CEnvEffectBase::func_v18(1, -1);
     data_020b617c.func_0202208c(0x1e7);
     mUnk_f8 = 1;
 }
 
-void UnkStruct_0203135c::func_v20() {
+void CEnvEffectAvalanche::func_v20() {
     data_020b617c.func_020220ac(0x1e7, 0x3c);
     mUnk_f8 = 4;
 }

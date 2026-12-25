@@ -14,11 +14,11 @@ struct Unkov003_020d4d38B;
 struct Unkov003_020d52a8;
 struct Unkov003_020d52bc;
 
-class UnkStruct_ov003_020ee588 : public CDrawable {
+class CCaptureParticle : public CDrawable {
 public:
-    UnkStruct_ov003_020ee588()
+    CCaptureParticle()
         : mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0x1000), mUnk_28(0x1000), mUnk_2c(0x7fff) {}
-    virtual ~UnkStruct_ov003_020ee588() {}
+    virtual ~CCaptureParticle() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v4();

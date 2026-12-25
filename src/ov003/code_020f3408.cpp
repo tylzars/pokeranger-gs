@@ -107,7 +107,7 @@ void func_ov003_020f352c(struct Unkov003_020f352c *a0, s32 a1) {
     u8 sp0[8];
 
     a0->mUnk_1e = 0;
-    ((UnkStruct_02012934 *) a0)->CActorManage::func_v6(a1);
+    ((CFieldActorManage *) a0)->CActorManage::func_v6(a1);
     func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) a0);
     struct Unkov003_020f352cY *v1 = (struct Unkov003_020f352cY *) func_02012f54((struct Unk02012f04_2 *) sp0);
     if (!v1) {
@@ -137,7 +137,7 @@ void func_ov003_020f35b8(void *a0, struct Unkov003_020d1578B *a1, s32 a2) {
     func_ov003_020f2690((struct Unkov003_020f2690Y *) v2, v1, a2, (struct Unkov003_020f2690X *) (&a1->mUnk_04));
 }
 
-s32 UnkStruct_0211bcb4::func_v8() {
+s32 CCapturePokemonManage::func_v8() {
     void *v1;
 
     v1 = operator new(0x3ff8);
@@ -200,7 +200,7 @@ typedef s32 (*FN)(...);
 extern void *data_ov003_0211e224;
 extern struct Unkov003_020f360cU data_ov003_02122160;
 
-struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Unkov003_020f360cZ *a1,
+struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct Unkov003_020f360cZ *a1,
                                                CCapturePokemon *a2) {
     struct Unkov003_020f360cY *v1;
     s32 v2;

@@ -122,7 +122,7 @@ struct Unkov002_020ddbd0_108 {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 12 bytes larger (0x1a8 vs 0x19c); 21 words differ (first +0x38)
+// non-matching: size, frame
 void func_ov002_020ddbd0(struct Unkov002_020ddbd0U_2 *a0, s32 a1, s32 a2) {
     struct Unkov002_020ddbd0X_2 *v1;
     struct Unkov002_020ddbd0X_2 *v2;
@@ -232,8 +232,7 @@ struct Unkov002_020ddd6c {
     /* 85c */ struct Unkov002_020ddd6cB mUnk_85c[8];
 };
 
-// the words in lr and ip, str through r2
-void func_ov002_020ddd6c(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
+void func_ov002_020ddd6c(CFieldToCaptureState *a0, s32 a1, s32 a2) {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) a0;
     CFieldActor *v1 __attribute__((aligned(4))) = v0->mUnk_78[a1];
     CFieldActor *v2 = v0->mUnk_29c[a1];
@@ -271,7 +270,7 @@ void func_ov002_020ddd6c(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
     v0->mUnk_350.mUnk_f0[a1].mUnk_02 = 0;
 }
 
-void func_ov002_020ddf20(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     a0->mUnk_3c0[a1].mUnk_00 = a2 << 0xc;
     a0->mUnk_3c0[a1].mUnk_04 = a3 << 0xc;
 }
@@ -337,8 +336,7 @@ s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0) {
     return v1;
 }
 
-// mla vs between them; 8 bytes smaller (0x294 vs 0x29c)
-// non-matching: regs, order: 32 words differ (first +0x168)
+// non-matching: regs, order
 void CFieldTargetClearState::func_ov002_020de014() {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) this;
     s32 i;
@@ -379,7 +377,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
             v1->mUnk_04 = data_ov002_0211fa38[v1->mUnk_00];
             u16 v6 = data_ov002_0211fa40[v1->mUnk_00];
             if (v6 != 0 && func_020109d8((struct Unk020109d8Z *) v3, v6)) {
-                func_ov002_020ddd6c((UnkStruct_ov002_020df740 *) this, i, v6);
+                func_ov002_020ddd6c((CFieldToCaptureState *) this, i, v6);
                 if (v1->mUnk_00 == 1 && v3->mUnk_20.mUnk_0c == 0) {
                     v1->mUnk_06 = *((u8 *) *(struct Unkov002_020e9214B **) ((u8 *) v2 + 0x838) + 0x54);
                 }
@@ -397,7 +395,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
                 case 2:
                     break;
             }
-            func_ov002_020ddd6c((UnkStruct_ov002_020df740 *) this, i, 1);
+            func_ov002_020ddd6c((CFieldToCaptureState *) this, i, 1);
             v1->mUnk_10 = 0;
         } else if (v1->mUnk_0d > 1 && v1->mUnk_0a % 4 == 3) {
             s32 v7 = data_020c20bc_inline(0x14) - 10;
@@ -973,7 +971,7 @@ void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2) {
     func_ov002_020f6cf8((CFieldActor *) v2);
 }
 
-void func_ov002_020de374(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
+void func_ov002_020de374(CFieldToCaptureState *a0, s32 a1, s32 a2) {
     a0->mUnk_38e[a1] = a2;
     a0->mUnk_388 = 1;
 }
@@ -1005,7 +1003,7 @@ s32 func_ov002_020de3a8(struct Unkov002_020de3a8 *a0) {
     return result;
 }
 
-s32 func_ov002_020de3d4(UnkStruct_ov002_020df740 *a0) {
+s32 func_ov002_020de3d4(CFieldToCaptureState *a0) {
     struct Unkov002_020de3d4B *v1;
 
     v1 = a0->mUnk_7ac;
@@ -1252,7 +1250,7 @@ void func_ov002_020de528(struct Unkov002_020de528 *a0) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: 5 words differ (first +0x10)
+// non-matching: regs
 struct Unk020de5fcPos {
     s32 x, y;
 };
@@ -1302,7 +1300,7 @@ static inline void run020de5fc(struct Unk020de5fcThis *t, struct Unk020de5fcSub 
     s->mUnk_38 = 0;
     t->mUnk_56c = pos;
 }
-// non-matching: sched: 5 words differ (first +0x10)
+// non-matching: sched
 void func_ov002_020de5fc(s32 a0) {
     struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
     run020de5fc(t, (struct Unk020de5fcSub *) ((u8 *) t + 0x350));

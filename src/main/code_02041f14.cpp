@@ -11,7 +11,7 @@
 u8 data_020b7c78[4];
 u8 data_020b7ca4[28];
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 void func_02041f14(s32 a0, s32 a1) {
     data_020aa2d4->func_v0((void *) (a0 + 4), 0x1abe, 0, 0);

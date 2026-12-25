@@ -40,7 +40,7 @@ void func_ov003_020e12f8(struct Unkov003_020dd790 *a0) {
     s32 v2;
     struct Unkov003_020e12f8Z sp0;
 
-    if (!(struct Unkov003_0211e230_13 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
+    if (!(struct Unkov003_0211e230_13 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
         return;
     }
     if (a0->mUnk_2720 != 0) {
@@ -266,7 +266,7 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
             sp28.mUnk_01 = 0x89;
             sp28.mUnk_05 = (a0->mUnk_1a & 1) != 0;
             sp28.mUnk_04 = a0->mUnk_1f0;
-            if (!(struct Unkov003_0211e230_13 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8) &&
+            if (!(struct Unkov003_0211e230_13 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) &&
                 (u32) ((a0->mUnk_1f0 + 0xff) & 0xff) <= 1 && (v11 = a0->mUnk_160)) {
                 sp28.mUnk_04 = sp28.mUnk_04 | (1 << v11->mUnk_158 + 4);
             }

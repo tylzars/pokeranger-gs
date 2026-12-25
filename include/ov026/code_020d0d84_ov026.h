@@ -67,14 +67,14 @@ public:
     /* 14 */ CDoubleDigitCounter *mUnk_14[2];
 };
 
-class UnkStruct_020d14a8 {
+class CButtonStamper {
 public:
     s32 func_ov026_020d166c();
     s32 func_ov026_020d1720();
     void func_ov026_020d1544();
     void func_ov026_020d1674();
     void func_ov026_020d16d8();
-    virtual ~UnkStruct_020d14a8();
+    virtual ~CButtonStamper();
 
     /* 04 */ void *mUnk_04;
     /* 08 */ s32 mUnk_08;

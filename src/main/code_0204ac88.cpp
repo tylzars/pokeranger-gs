@@ -23,7 +23,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0205f000.h"
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 s32 func_0204ac88(s32 a0) {
     s16 v1;

@@ -28,10 +28,10 @@ struct Unk0200327cB {
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020ed9e8 : public CFieldActor, public IFieldTouchInputListener {
+class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
-    UnkStruct_020ed9e8();
+    CFieldTargetObject();
     s32 func_ov002_020ee90c();
     void func_ov002_020ee93c(CFieldContext *a1);
     virtual void func_v2(s32 a1);

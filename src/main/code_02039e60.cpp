@@ -22,12 +22,12 @@
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
-// non-matching: size, frame: 39 words differ (first +0xe4)
+// non-matching: size, frame
 static inline s32 func_02039e60_inline(s32 x, s32 y) {
     return FX_Atan2Idx(x, y);
 }
 
-// non-matching: order: 7 words differ
+// non-matching: order
 void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     if (a1->mUnk_40 != 0) {
         a2->mUnk_00 = 0;
@@ -88,7 +88,7 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     a2->mUnk_00 = a2->mUnk_9c;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x37c vs 0x380); 72 words differ (first +0x38)
+// non-matching: size, frame
 void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     if (a1->mUnk_40 != 0) {
         a2->mUnk_00 = 0;
@@ -435,7 +435,7 @@ struct Unk02009064_77 {
     /* 2c */ struct Unk02009064_77 *mUnk_2c;
 };
 
-UnkStruct_0203a7f0::UnkStruct_0203a7f0() {}
+CEnvEffectEventSign::CEnvEffectEventSign() {}
 
 struct Unk0203a810Z {
     /* 00 */ s32 pad_00[1];
@@ -547,7 +547,7 @@ void func_0203a884(struct Unk0203a884X *a0, struct Unk0203a884W *a1) {
     ((UnkVirtuals *) a0)->func_v27(0);
 }
 
-void UnkStruct_0203a7f0::func_v8(u32 a1) {
+void CEnvEffectEventSign::func_v8(u32 a1) {
     s32 v1;
 
     for (v1 = 0;; v1++) {

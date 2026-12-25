@@ -189,9 +189,9 @@ void func_ov003_02117438(struct Unkov003_02117438Y *a0) {
     func_ov003_021176f8((struct Unkov003_021176e4_3 *) a0->mUnk_388);
 }
 
-inline UnkStruct_ov003_0211aa30::~UnkStruct_ov003_0211aa30() {}
+inline CCaptureContext::~CCaptureContext() {}
 
-UnkStruct_0211db2c::~UnkStruct_0211db2c() {}
+CSkyCaptureContext::~CSkyCaptureContext() {}
 
 extern u8 data_020a29a4[];
 

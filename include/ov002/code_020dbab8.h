@@ -123,7 +123,7 @@ public:
     /* 0584 */ u8 pad_584[0x224];
     /* 07a8 */ CActor *mUnk_7a8;
     /* 07ac */ CFieldPokemon *mUnk_7ac;
-    /* 07b0 */ UnkStruct_021209c0 mUnk_7b0;
-    /* 085c */ UnkStruct_020dae48 mUnk_85c[8];
+    /* 07b0 */ CFieldTargetLineHandle mUnk_7b0;
+    /* 085c */ CCapturePokemonSkill mUnk_85c[8];
     /* 28bc */ CActorDataManage mUnk_28bc;
 };

@@ -190,8 +190,8 @@ static inline void Set48(u8 v) {
 static inline void Set3e(u8 v) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_3e = v;
 }
-// non-matching: size: 4 bytes smaller (0x2f4 vs 0x2f8)
-s32 UnkStruct_020a91cc::func_v2() {
+// non-matching: size
+s32 CCaptureToFieldScene::func_v2() {
     u32 v10;
     s32 v8;
     s32 v7;
@@ -250,7 +250,7 @@ s32 UnkStruct_020a91cc::func_v2() {
     return 1;
 }
 
-s32 UnkStruct_020a920c::func_v2() {
+s32 CCaptureToFieldSceneP::func_v2() {
     struct Unk02061c38Z *v1;
     struct Unk02061c38W *v2;
     s32 v3;
@@ -288,7 +288,7 @@ s32 UnkStruct_020a920c::func_v2() {
     return 1;
 }
 
-UnkStruct_020a920c::~UnkStruct_020a920c() {}
+CCaptureToFieldSceneP::~CCaptureToFieldSceneP() {}
 
 CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
     mUnk_23a0 = -1;

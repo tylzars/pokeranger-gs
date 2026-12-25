@@ -18,7 +18,7 @@ struct Unkov002_020f39b0Y;
 struct Unkov002_020f39b0Z;
 struct Unkov002_020f3dc4X;
 
-class CFieldTargetObjectThrowRock : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectThrowRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectThrowRock();
     virtual ~CFieldTargetObjectThrowRock();
@@ -33,7 +33,7 @@ public:
     /* 92c */ u8 pad_92c[0x8];
 };
 
-class CFieldTargetObjectMagmaFloor : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectMagmaFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectMagmaFloor();
     virtual ~CFieldTargetObjectMagmaFloor();
@@ -46,10 +46,10 @@ public:
     /* 924 */ s32 mUnk_924;
 };
 
-class UnkStruct_020f3c08 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectSpout : public CFieldTargetObject {
 public:
-    UnkStruct_020f3c08();
-    virtual ~UnkStruct_020f3c08();
+    CFieldTargetObjectSpout();
+    virtual ~CFieldTargetObjectSpout();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v35(s32 a1);

@@ -12,7 +12,7 @@ struct Unk02012f04B;
 struct Unk020a2368;
 struct Unk020b7c7c;
 class CActor;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 struct Unkov003_020d0bac;
 struct Unkov003_020d0bac_3;
 struct Unkov003_0211df3c_21;
@@ -39,7 +39,7 @@ struct Unk0200bb78B {
 
 class CCaptureState {
 public:
-    virtual void func_v0(UnkStruct_ov003_0211aa30 *a1) = 0;
+    virtual void func_v0(CCaptureContext *a1) = 0;
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2) = 0;
     virtual s32 func_v2();
     virtual void func_v3() = 0;
@@ -63,9 +63,9 @@ public:
     virtual ~CCaptureCommandManageData() {}
 };
 
-class UnkStruct_ov003_0211aa30 {
+class CCaptureContext {
 public:
-    UnkStruct_ov003_0211aa30()
+    CCaptureContext()
         : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(-1), mUnk_20(0), mUnk_24(0), mUnk_28(0xffff), mUnk_2a(0),
           mUnk_2b(0), mUnk_2c(0), mUnk_2d(0), mUnk_2e(0), mUnk_2f(0), mUnk_30(0), mUnk_31(0), mUnk_32(0), mUnk_33(0),
           mUnk_34(0), mUnk_35(1), mUnk_36(0), mUnk_37(0xff), mUnk_38(0), mUnk_39(0), mUnk_3a(0), mUnk_3b(0), mUnk_3c(0),
@@ -85,7 +85,7 @@ public:
     void func_ov003_020d3754(s32 a1);
     BOOL func_ov003_020d4088();
     BOOL func_ov003_020d40cc();
-    virtual ~UnkStruct_ov003_0211aa30();
+    virtual ~CCaptureContext();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
@@ -167,7 +167,7 @@ public:
     /* 0c5 */ u8 mUnk_c5;
     /* 0c6 */ u8 pad_c6[0x2];
     /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ UnkStruct_020a4b80 mUnk_cc;
+    /* 0cc */ CCaptureBG mUnk_cc;
     /* 200 */ s32 mUnk_200;
 };
 
@@ -277,7 +277,7 @@ extern u8 data_ov003_0211ddf0[];
 
 void func_ov003_020d0848(struct Unkov003_0211df3c_21 *a0);
 void func_ov003_020d0bac(struct Unkov003_0211df3c *a0);
-extern class UnkStruct_ov003_0211aa30 data_ov003_0211e244;
+extern class CCaptureContext data_ov003_0211e244;
 
 void func_ov003_020d01a4(void *a0);
 void func_ov003_020d0304(struct Unkov003_020d02dc *a0);

@@ -64,7 +64,7 @@ struct Unk020a1e78_25 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_0202bd88::~UnkStruct_0202bd88() {}
+CEnvEffectLenzFlare::~CEnvEffectLenzFlare() {}
 
 struct Unk02009064_43 {
     /* 00 */ u8 pad_00[0x28];
@@ -72,7 +72,7 @@ struct Unk02009064_43 {
     /* 2c */ struct Unk02009064_43 *mUnk_2c;
 };
 
-UnkStruct_0202cce0::UnkStruct_0202cce0() {
+CEnvEffectRain::CEnvEffectRain() {
     mUnk_3dc = 0;
     mUnk_3e4 = 0;
 }
@@ -208,8 +208,8 @@ void func_0202cd98(struct Unk0202cd98 *a0, struct Unk0202cd98B *a1) {
             a0->mUnk_1a0[v1] = (Unk02032f8cB *) (a1->mUnk_50[v1]);
             a0->mUnk_1b4[v1] = a1->mUnk_60[v1];
             v3 = a0->mUnk_104[v1]->mUnk_12;
-            func_02032ed8((UnkStruct_0202cce0 *) a0, v1, a0->mUnk_104[v1]->mUnk_0b, a0->mUnk_104[v1]->mUnk_0c, v3);
-            func_02032f8c((UnkStruct_0202cce0 *) a0, v1, (struct Unk02032f8cB *) a0->mUnk_1a0[v1], a0->mUnk_1b4[v1]);
+            func_02032ed8((CEnvEffectRain *) a0, v1, a0->mUnk_104[v1]->mUnk_0b, a0->mUnk_104[v1]->mUnk_0c, v3);
+            func_02032f8c((CEnvEffectRain *) a0, v1, (struct Unk02032f8cB *) a0->mUnk_1a0[v1], a0->mUnk_1b4[v1]);
             func_02032fe8((CEnvEffMassPrimBase *) a0, v1, (struct Unk0202cd98C *) a0->mUnk_104[v1]);
         }
     }
@@ -521,7 +521,7 @@ void func_0202d7c8(struct Unk0202d7c8 *a0) {
     func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
 }
 
-void UnkStruct_0202cce0::func_v29() {
+void CEnvEffectRain::func_v29() {
     s32 f = mUnk_184 % 8;
     struct Unk0202b3ecA *p;
     s32 i;
@@ -577,7 +577,7 @@ void UnkStruct_0202cce0::func_v29() {
     mUnk_f4++;
 }
 
-void UnkStruct_0202cce0::func_v27(s32 a1) {
+void CEnvEffectRain::func_v27(s32 a1) {
     struct Unk0202b3ecA *p;
     s32 i;
     s32 j;
@@ -635,7 +635,7 @@ static inline void func_0202d824_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = c;
 }
 
-s32 UnkStruct_0202cce0::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
     struct Unk02023f64 *a = (struct Unk02023f64 *) a2;
     s32 x;
@@ -754,6 +754,6 @@ void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
     return;
 }
 
-void UnkStruct_0202cce0::func_v24(s32 a1) {
+void CEnvEffectRain::func_v24(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 0, a1);
 }

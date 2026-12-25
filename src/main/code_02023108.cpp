@@ -708,7 +708,7 @@ s32 UnkStruct_020287f4::func_020238cc(UnkStruct_02023088 *a, s32 b) {
             v2 = mUnk_100[i];
             v2->func_v6();
             v2->func_v7((struct Unk02033348B *) &v1);
-            ((UnkStruct_0202f6d4 *) v2)->func_020300d0(a);
+            ((CEnvEfParamPrim *) v2)->func_020300d0(a);
             v2->mUnk_78 = a->mUnk_6c;
             break;
         }
@@ -819,7 +819,7 @@ s32 UnkStruct_020287f4::func_02023b10(UnkStruct_02023088 *a) {
             v2 = mUnk_100[i];
             v2->func_v6();
             v2->func_v7((struct Unk02033348B *) &v1);
-            ((UnkStruct_0202f6d4 *) v2)->func_020300d0(a);
+            ((CEnvEfParamPrim *) v2)->func_020300d0(a);
             v2->mUnk_78 = a->mUnk_6c;
             break;
         }

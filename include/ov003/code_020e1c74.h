@@ -6,7 +6,7 @@ struct Unkov003_020e13e4;
 struct Unkov003_020e25d4;
 struct Unkov003_020de9c0_2;
 struct Unkov003_020dd790;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 struct Unkov003_020e1c74;
 struct Unkov003_020dd790;
 struct Unkov003_020e23b8Y;
@@ -42,7 +42,7 @@ struct Unkov003_020e23b8Y {
     /* 015e */ u8 pad_15e[0x4362];
     /* 44c0 */ struct Unkov003_020e23b8Z *mUnk_44c0;
     /* 44c4 */ s32 pad_44c4[1];
-    /* 44c8 */ UnkStruct_ov003_0211aa30 *mUnk_44c8;
+    /* 44c8 */ CCaptureContext *mUnk_44c8;
 };
 
 struct Unkov003_020e23b8Z {
@@ -60,7 +60,7 @@ struct Unkov003_020e26e8Z {
     /* 01c6 */ u8 pad_1c6[0x31e2];
     /* 33a8 */ struct Unk0205b1f8 *mUnk_33a8;
     /* 33ac */ u8 pad_33ac[0x111c];
-    /* 44c8 */ UnkStruct_ov003_0211aa30 *mUnk_44c8;
+    /* 44c8 */ CCaptureContext *mUnk_44c8;
 };
 
 struct Unkov003_020e27c0Y {

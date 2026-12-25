@@ -5,7 +5,7 @@
 #include "main/code_02028e3c.h"
 
 struct Unk0202dae4Z;
-class UnkStruct_0202d9c8;
+class CEnvEffectStormSmoke;
 struct Unk020291bcB;
 struct Unk02029290;
 struct Unk0202da6cB;
@@ -85,11 +85,11 @@ struct Unk0209bfb0 {
     /* 0 */ u8 pad_00[0x10];
 };
 
-class UnkStruct_0202d9c8 : public CEnvEffectBase {
+class CEnvEffectStormSmoke : public CEnvEffectBase {
 public:
     void func_0202da6c(struct Unk0202da6cB *a1);
-    UnkStruct_0202d9c8();
-    virtual ~UnkStruct_0202d9c8();
+    CEnvEffectStormSmoke();
+    virtual ~CEnvEffectStormSmoke();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
@@ -120,6 +120,6 @@ public:
     /* 1f8 */ u8 pad_1f8[0x50];
 };
 
-void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202dae4Z *a1);
+void func_0202dae4(CEnvEffectStormSmoke *a0, struct Unk0202dae4Z *a1);
 s32 func_0202e204(struct Unk0202e204C **a0, struct Unk0202e204D **a1);
-void func_0202e3fc(UnkStruct_0202d9c8 *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3);
+void func_0202e3fc(CEnvEffectStormSmoke *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3);

@@ -880,7 +880,7 @@ inline CCapturePlayerData::CCapturePlayerData() {}
 
 inline Unkov003_020dcc80::Unkov003_020dcc80() {}
 
-inline UnkStruct_ov003_020dcc84::UnkStruct_ov003_020dcc84() {}
+inline CCaptureDeltaLine::CCaptureDeltaLine() {}
 
 inline CCaptureLineParticle::CCaptureLineParticle() : mUnk_1d4(2) {}
 
@@ -959,7 +959,7 @@ inline UnkStruct_020dce30::UnkStruct_020dce30() : mUnk_200(0) {
     mUnk_00 = 0x1000;
 }
 
-inline UnkStruct_020dcfc4::UnkStruct_020dcfc4() {}
+inline CCaptureDeltaChargePoint::CCaptureDeltaChargePoint() {}
 
 inline CCapturePlayerData::~CCapturePlayerData() {}
 
@@ -1056,7 +1056,7 @@ struct func_ov003_020dd34c_pair {
     s32 x, y;
 };
 
-// non-matching: size: 8 bytes smaller (0x2ec vs 0x2f4); 36 words differ (first +0x1dc)
+// non-matching: size
 void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     struct Unkov003_020dd34cY **v1;
     s32 v2;
@@ -1122,7 +1122,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     a0->mUnk_44b0 = v4;
     func_0205aea4((struct Unk0205aea4 *) v4, 2);
     if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0->mUnk_44c8) == 0) {
-        if ((s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8) != 0) {
+        if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
             func_ov003_020ed18c((struct Unkov003_020ed18c *) (s32) func_ov003_020e0518((void *) a0));
             v4 = ((s32(*)(...)) func_ov003_020d40e0)() == 0;
             v5 = (s32) new Unkov003_020eb7c4();
@@ -1143,7 +1143,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
         a0->mUnk_33a8 = v9;
         func_ov003_020d4774(v9);
     }
-    if ((s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8) == 0) {
+    if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) == 0) {
         a0->mUnk_23c = 0;
         a0->mUnk_23d = 0;
     }

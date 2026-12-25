@@ -11,8 +11,8 @@
 #include "main/code_0203068c.h"
 #include "main/code_0203135c.h"
 
-// non-matching: regs: 17 words differ (first +0x268)
-void UnkStruct_0203135c::func_02031c6c() {
+// non-matching: regs
+void CEnvEffectAvalanche::func_02031c6c() {
     u16 angle;
     struct Unk020320b8B *b = mUnk_1e4;
     struct Unk020320b8 *c = mUnk_1e0;
@@ -201,7 +201,7 @@ struct Unk02032314B_2 {
     /* 24 */ u8 pad_24[0x8];
 };
 
-// non-matching: frame, regs, order: 137 words differ (first +0x4)
+// non-matching: frame, regs, order
 struct P20b8 {
     s32 x, y;
 };
@@ -211,7 +211,7 @@ static inline void add20b8(struct P20b8 *a, const struct P20b8 &b) {
     a->x = x;
     a->y = y;
 }
-// non-matching: regs, order: 106 words differ (first +0x8)
+// non-matching: regs, order
 void func_020320b8(struct Unk020317d4_2 *a0) {
     struct Unk020320b8B_2 *v1;
     struct Unk020320b8_2 *v2;
@@ -345,17 +345,17 @@ s32 func_02032314(struct Unk020317d4 *a0, s32 a1, s32 a2, s32 a3) {
     return v5;
 }
 
-s32 UnkStruct_0203135c::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectAvalanche::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-UnkStruct_0203135c::~UnkStruct_0203135c() {}
+CEnvEffectAvalanche::~CEnvEffectAvalanche() {}
 
-UnkStruct_02032458::UnkStruct_02032458() {
+CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
     mUnk_19c = 0;
 }
 
-void UnkStruct_02032458::func_v27(s32 a1) {
+void CEnvEffectGimickStorm::func_v27(s32 a1) {
     mUnk_7c = a1;
     func_v6();
 }
@@ -480,7 +480,7 @@ struct Unk02032514V {
     /* 28 */ s32 mUnk_28;
 };
 
-// non-matching: regs, order: 11 words differ (first +0x84)
+// non-matching: regs, order
 void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02032514Y_2 **v2;
@@ -536,7 +536,7 @@ void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     a0->mUnk_dc = a0->mUnk_80;
     a0->mUnk_de = a0->mUnk_84;
     func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
-    ((UnkStruct_02032458 *) a0)->func_02032b74(0);
+    ((CEnvEffectGimickStorm *) a0)->func_02032b74(0);
     a0->mUnk_180 = 1;
     a0->mUnk_184 = 1;
     func_020305c4((struct Unk020305c4 *) a0->mUnk_f8, (struct Unk020305c4B *) a0->mUnk_120);
@@ -546,7 +546,7 @@ void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     a0->mUnk_10 = 0;
 }
 
-void UnkStruct_02032458::func_v9() {
+void CEnvEffectGimickStorm::func_v9() {
     void *v1;
     void *v2;
 

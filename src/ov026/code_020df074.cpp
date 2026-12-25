@@ -367,7 +367,7 @@ void CMultiPlayQuestExperience::func_ov026_020dfb2c(s32 a1) {
     func_02016d6c((struct Unk02016c84Y *) mUnk_08, mUnk_10, 0x2a, a1 > 0);
 }
 
-UnkStruct_020dfbb0::UnkStruct_020dfbb0()
+CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_244c(0xb), mUnk_2450(0), mUnk_2454(0), mUnk_2458(0) {
     mUnk_2500 = 0;
     mUnk_2504 = 0;

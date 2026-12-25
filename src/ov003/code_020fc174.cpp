@@ -1080,7 +1080,7 @@ struct Unkov003_020fc9fcZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 20 bytes larger (0x1c4 vs 0x1b0); 16 words differ (first +0xc4)
+// non-matching: size
 s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0) {
     s32 v1;
     struct Unkov003_020fc9fc *v2;
@@ -1165,7 +1165,7 @@ CCaptureIntrusionState::CCaptureIntrusionState() {
     mUnk_20 = 0;
 }
 
-void CCaptureIntrusionState::func_v0(UnkStruct_ov003_0211aa30 *a1) {
+void CCaptureIntrusionState::func_v0(CCaptureContext *a1) {
     func_ov003_020d29a0(((s32) a1));
     func_02022538((s32) &data_020b61b0, 0, 5, 1);
     mUnk_18 = 0;
@@ -1198,7 +1198,7 @@ void CCaptureIntrusionState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 sp4[12];
     s32 i;
 
-    func_ov003_020fcd54((UnkStruct_ov003_0211aa30 *) a1, a2, data_ov003_0211e234, sp4);
+    func_ov003_020fcd54((CCaptureContext *) a1, a2, data_ov003_0211e234, sp4);
     for (i = 0; i < mUnk_20; i++) {
         func_ov003_020fd36c((struct Unkov003_020fd260_2 *) &mUnk_1c[i]);
     }

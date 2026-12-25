@@ -6,7 +6,7 @@
 struct UnkStruct_0200937c;
 struct UnkStruct_0200e61c;
 struct UnkStruct_0210fb5c;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 
 class UnkStruct_0210b998 : public CActor {
 public:
@@ -115,7 +115,7 @@ struct Unk02106bbcB {
     /* 0e5c */ u8 pad_e5c[0x13d0];
     /* 222c */ s32 mUnk_222c;
     /* 2230 */ u8 pad_2230[0x180];
-    /* 23b0 */ UnkStruct_ov003_0211aa30 *mUnk_23b0;
+    /* 23b0 */ CCaptureContext *mUnk_23b0;
 };
 
 struct Unk02126550 {
@@ -139,7 +139,7 @@ public:
     virtual void func_v0();
     virtual void func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b);
 
-    /* 004 */ struct UnkStruct_02012934 mUnk_04;
+    /* 004 */ struct CFieldActorManage mUnk_04;
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 pad_20[0xc];
@@ -156,4 +156,4 @@ extern char data_ov003_0211cf38[];
 extern char data_ov003_0211cf3c[];
 extern struct UnkStruct_0200e61c data_ov003_0211e4dc;
 
-void func_ov003_020d351c(UnkStruct_ov003_0211aa30 *a, s32 b);
+void func_ov003_020d351c(CCaptureContext *a, s32 b);

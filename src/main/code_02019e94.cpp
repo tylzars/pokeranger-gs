@@ -21,7 +21,7 @@ struct Unk02019e94 {
 };
 
 void func_02019e94(struct Unk02019f44 *a0, s32 a1) {
-    UnkStruct_02002190 *v1 = data_020aa2d4;
+    CBinaryFileLoadManage *v1 = data_020aa2d4;
 
     if (v1->mUnk_08 == 0) {
         v1->func_v0(a0, a1, 0, 0);
@@ -196,7 +196,7 @@ s32 func_0201a248(struct Unk02019f44 *a0) {
     return func_020188bc(a0->mUnk_38) != 0;
 }
 
-// non-matching: size: 4 bytes larger (0x168 vs 0x164); 52 words differ (first +0x4)
+// non-matching: size
 struct Ent_i {
     s32 pad_00;
     s32 mUnk_04;

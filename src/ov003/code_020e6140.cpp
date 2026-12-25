@@ -123,7 +123,7 @@ void CCaptureStylerLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
     v1 = mUnk_48;
     if (!(struct Unkov003_0211e230_10 *) func_ov003_020d40cc(
-            (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_10 *) &data_ov003_0211e224).mUnk_00)) {
+            (CCaptureContext *) (*(struct Unkov003_0211e224_10 *) &data_ov003_0211e224).mUnk_00)) {
         v1 = 0;
     }
     switch (v1) {
@@ -494,7 +494,7 @@ void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_0211b500::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

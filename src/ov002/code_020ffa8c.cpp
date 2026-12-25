@@ -285,7 +285,7 @@ void UnkStruct_020ffee4::func_v2(s32 a1) {
     }
 }
 
-UnkStruct_021243b8::~UnkStruct_021243b8() {}
+CFieldWildPokemonManage::~CFieldWildPokemonManage() {}
 
 UnkStruct_020ffee4::UnkStruct_020ffee4()
     : mUnk_7f4(0), mUnk_7f8(0x1ccc), mUnk_7fc(0x1ccc), mUnk_800(0x7000), mUnk_804(0x14000), mUnk_828(0), mUnk_830(0),
@@ -383,7 +383,7 @@ void func_ov002_02100188(struct Unkov002_02100188Y *a0, s32 a1) {
     ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
 }
 
-// non-matching: size 0x378 vs 0x374, 70 words apart
+// non-matching: size
 struct Unk0210026cPos {
     s32 x, y;
 };
@@ -397,7 +397,7 @@ static inline s32 abs0210026c(s32 a) {
 static inline s32 mul0210026c(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
-// non-matching: size, frame: 4 bytes larger (0x378 vs 0x374); 70 words differ (first +0x4)
+// non-matching: size, frame
 void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_0210026cX *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unkov002_0210026cW *v2;

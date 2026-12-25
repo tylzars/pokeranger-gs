@@ -69,7 +69,7 @@ void func_ov023_020d7d58(struct Unkov023_020d5b18 *a0, s32 a1) {
     func_0201046c((struct Unk0201046cY *) a0, a1);
 }
 
-UnkStruct_020d9364::~UnkStruct_020d9364() {}
+CWaterEnvEffect::~CWaterEnvEffect() {}
 
 class UnkStruct_02065970;
 

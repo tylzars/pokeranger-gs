@@ -8,7 +8,7 @@ struct Unkov028_020d4788;
 struct Unkov028_020d44ecY;
 struct Unkov028_020d42a8;
 struct Unk02012dd0Z;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 struct Unkov028_020d3228;
 struct Unkov028_020d4da8;
 struct Unk020c15a8_6;

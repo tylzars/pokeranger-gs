@@ -333,7 +333,7 @@ s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0) {
 
 UnkStruct_020f9344::UnkStruct_020f9344() {}
 
-void UnkStruct_020f9344::func_v0(UnkStruct_ov003_0211aa30 *a1) {
+void UnkStruct_020f9344::func_v0(CCaptureContext *a1) {
     struct Unk0205f0d0Z *v1;
     s32 v2;
 
@@ -341,7 +341,7 @@ void UnkStruct_020f9344::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     v2 = v1->mUnk_08;
     func_02002960((void *) v1, 0, (void *) data_ov003_0211c2ac, 0x5c, (void *) data_ov003_0211c1b8);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
-    if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a1) != 0) {
+    if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         func_0201da34((s32) &data_020b4da4);
     }
     mUnk_68 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
@@ -390,7 +390,7 @@ void UnkStruct_020f9344::func_v4(struct Unkov003_020f953cY *a1) {
     *(volatile s32 *) 0x4000014 = 0;
     func_020091b0(&data_020aa770, 0x1000000);
     func_020091b0(&data_020aa770, 0x100010c);
-    if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a1) != 0) {
+    if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         func_0201c65c((void *) &data_020b4da4, 1, 2, 1);
     }
     func_02009e60((u8 *) b32);
@@ -1164,7 +1164,7 @@ struct Unkov003_020f967cX {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 116 bytes larger (0x388 vs 0x314); 65 words differ (first +0xc)
+// non-matching: size
 static inline s32 done967c(struct Unkov003_020f967cY *p) {
     return p->mUnk_24 == 0;
 }
@@ -1290,7 +1290,7 @@ s32 UnkStruct_020f9344::func_v2() {
     return v2;
 }
 
-void func_ov003_020f99f0(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
+void func_ov003_020f99f0(UnkStruct_020f9344 *a0, CCaptureContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0xc;
     struct Unk0200a910 b0;

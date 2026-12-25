@@ -101,7 +101,7 @@ class UnkStruct_0202272c {
 public:
     s32 func_0202272c();
 
-    /* 00 */ UnkStruct_020a3014 mUnk_00;
+    /* 00 */ CCsv2BinData mUnk_00;
 };
 
 extern UnkStruct_020b617c data_020b617c;

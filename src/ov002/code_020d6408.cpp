@@ -94,18 +94,18 @@ static inline struct UnkStruct_020ed510B *func_ov002_020d6408_inline13(CFieldCon
     return a->mUnk_1f3c;
 }
 
-static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline14(CFieldContext *a) {
+static inline struct CFieldActorManage *func_ov002_020d6408_inline14(CFieldContext *a) {
     return a->mUnk_1f38;
 }
 
-static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline15(CFieldContext *a) {
+static inline struct CFieldActorManage *func_ov002_020d6408_inline15(CFieldContext *a) {
     return a->mUnk_1f44;
 }
 
 void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     struct Unk020031ac v;
     struct Unk02010668 *m;
-    UnkStruct_02002190 *n;
+    CBinaryFileLoadManage *n;
     struct CActorDataManage *h;
     s32 k;
     s32 x1;
@@ -230,7 +230,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(e->mUnk_06);
                 struct Unk02010668 *r;
-                UnkStruct_020ed9e8 *p;
+                CFieldTargetObject *p;
                 s32 g = 5;
 
                 if (d->mUnk_0b == 0 || d->mUnk_0c == 0) {
@@ -286,7 +286,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
         }
     }
     {
-        struct UnkStruct_02012934 *o = func_ov002_020d6408_inline14(this);
+        struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
         struct Unk020d6408F *q = a->mUnk_40;
         struct Unk020d6408E *l = (struct Unk020d6408E *) func_0203fdd8((struct Unk0203f8f4Z *) &mUnk_1f74, 1);
 
@@ -530,7 +530,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
         }
     }
     {
-        struct UnkStruct_02012934 *o = func_ov002_020d6408_inline15(this);
+        struct CFieldActorManage *o = func_ov002_020d6408_inline15(this);
         struct Unk020d6408E *l = (struct Unk020d6408E *) func_0203fdd8((struct Unk0203f8f4Z *) &mUnk_1f74, 2);
 
         if (l != NULL && o != NULL) {

@@ -368,7 +368,7 @@ void func_ov002_020e01b4(struct Unkov002_020e01b4X *a0, struct Unkov002_020e01b4
             a0->mUnk_10->mUnk_f4 = a0->mUnk_6e << 0xc;
             func_02010668((void *) a0->mUnk_10, (void *) a0->mUnk_08, 0);
             func_02010968(a0->mUnk_10, 0);
-            func_02010a04((UnkStruct_0211d980 *) a0->mUnk_10, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0->mUnk_10, 1, 0);
             a0->mUnk_68 = 7;
             break;
         case 7:

@@ -76,7 +76,7 @@ s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
 
     v1 = a1;
     v2 = a2;
-    if ((s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) *(s32 *) ((u8 *) a0 + 0x44c8)) != 0) {
+    if ((s32) func_ov003_020d40cc((CCaptureContext *) *(s32 *) ((u8 *) a0 + 0x44c8)) != 0) {
         *(struct Unkov003_020e29a8Z *) ((u8 *) sp0) = *(struct Unkov003_020e29a8Z *) ((u8 *) data_ov003_02119628);
         if (v2 > 3) {
             v2 = 3;
@@ -189,7 +189,7 @@ s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3) {
     s32 v19;
 
     v1 = 0;
-    if ((struct Unkov003_0211e230_23 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
+    if ((struct Unkov003_0211e230_23 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
         v2 = a0->mUnk_44c8;
         if ((v2->mUnk_2d & 1) == 0) {
             switch (a0->mUnk_1b8) {

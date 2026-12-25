@@ -98,7 +98,7 @@ CScene *func_0203dee0(s32 a0) {
             a = new UnkStruct_020a9144();
             break;
         case 0x1b:
-            a = new UnkStruct_020a91cc();
+            a = new CCaptureToFieldScene();
             break;
         case 0x1c:
             a = new UnkStruct_ov024_020d00c0();
@@ -134,7 +134,7 @@ CScene *func_0203dee0(s32 a0) {
             a = new CMultiPlayLevelUpScene();
             break;
         case 0x27:
-            a = new UnkStruct_020e0d54();
+            a = new CMultiPlayQuestResultScene();
             break;
         case 0x28:
             a = new CMultiPlayTradeScene();
@@ -158,10 +158,10 @@ CScene *func_0203dee0(s32 a0) {
             a = new CMultiPlayQuestStartScene();
             break;
         case 0x2f:
-            a = new UnkStruct_020dfbb0();
+            a = new CMultiPlayQuestFailureScene();
             break;
         case 0x30:
-            a = new UnkStruct_ov029_020d1098();
+            a = new CMultiPlayToFieldScene();
             break;
         case 0x31:
             a = new CSignMemoScene();
@@ -179,10 +179,10 @@ CScene *func_0203dee0(s32 a0) {
             a = new UnkStruct_020d14d4();
             break;
         case 0x36:
-            a = new UnkStruct_020d154c();
+            a = new CDownloadMissionRestartScene();
             break;
         case 0x37:
-            a = new UnkStruct_ov032_020d15b4();
+            a = new CDownloadMissionEndScene();
             break;
         case 0x38:
             a = new CCommuErrorMessageScene();

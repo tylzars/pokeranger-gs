@@ -542,7 +542,7 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
 }
 
-void *UnkStruct_020dce60::func_v0(s32 a1) {
+void *CDemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
             return data_ov028_020dddd4;

@@ -157,7 +157,7 @@ extern const u8 data_0209bf80[];
 extern const u8 data_0209bf82[];
 extern const u8 data_0209bf84[];
 
-void func_0202e69c(UnkStruct_0202d9c8 *a0, s32 a1, u8 *a2) {
+void func_0202e69c(CEnvEffectStormSmoke *a0, s32 a1, u8 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -210,11 +210,11 @@ s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2) {
     return v1;
 }
 
-s32 UnkStruct_0202d9c8::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-UnkStruct_0202d9c8::~UnkStruct_0202d9c8() {}
+CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mUnk_70 = 0;

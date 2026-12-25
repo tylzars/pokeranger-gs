@@ -142,7 +142,7 @@ extern u8 data_ov032_020d150c[];
 
 u8 data_ov032_020d150c[12] = "c%03d_start";
 
-// non-matching: size: 12 bytes larger (0x1ac vs 0x1a0); 48 words differ (first +0x8)
+// non-matching: size
 void func_ov032_020d00c0(struct Unkov032_020d00c0Z *a0) {
     s32 v1;
     s32 v2;
@@ -281,7 +281,7 @@ void func_ov032_020d0378(struct Unkov032_020d0378Z *a0) {
     a0->mUnk_18.func_0200a900();
 }
 
-void UnkStruct_020d154c::func_v12() {
+void CDownloadMissionRestartScene::func_v12() {
     if (mUnk_14 < 0) {
         return;
     }
@@ -416,7 +416,7 @@ void func_ov032_020d0800(struct Unkov032_020d0800 *a0) {
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
 }
 
-void UnkStruct_020d154c::func_v7(s32 a1) {
+void CDownloadMissionRestartScene::func_v7(s32 a1) {
     if (*(s32 *) ((u8 *) this + 0x14) < 0) {
         return;
     }
@@ -470,9 +470,9 @@ void func_ov032_020d0840(void) {
     func_02009e60(sp20);
 }
 
-UnkStruct_020d154c::~UnkStruct_020d154c() {}
+CDownloadMissionRestartScene::~CDownloadMissionRestartScene() {}
 
-// non-matching: regs: add r2, r0, r2 vs add r2, r2, r0 at +0x80; add r1, r3, r1 vs add r1, r1, r3 at +0x148
+// non-matching: regs
 void func_ov032_020d09f4(struct Unkov032_020d09f4 *a0) {
     Unk020bd32c *v2 = &data_020bd32c;
 

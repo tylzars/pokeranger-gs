@@ -22,7 +22,7 @@ static inline s32 func_0203271c_inline(void) {
 }
 
 // non-matching: frame, regs, order
-s32 func_0203271c(UnkStruct_02032458 *a0) {
+s32 func_0203271c(CEnvEffectGimickStorm *a0) {
     s32 res = 0;
     s32 n = 0;
     s32 phase = a0->mUnk_184 % 8;
@@ -133,10 +133,10 @@ void func_020329d8(struct Unk0203271c *a0) {
             ((UnkVirtuals *) a0)->func_v19();
             break;
         case 2:
-            func_0203271c((UnkStruct_02032458 *) a0);
+            func_0203271c((CEnvEffectGimickStorm *) a0);
             break;
         case 3:
-            func_0203271c((UnkStruct_02032458 *) a0);
+            func_0203271c((CEnvEffectGimickStorm *) a0);
             if (func_02030e3c((struct Unk02030ad0B *) &a0->mUnk_16c, 0) == 1) {
                 a0->mUnk_ec = 4;
             }
@@ -246,7 +246,7 @@ void func_02032a60(struct Unk02032a60 *a0, FN **a1) {
     (*(*v8))(v8);
 }
 
-void UnkStruct_02032458::func_02032b74(s32 a1) {
+void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
     struct Unk02032b74B *v2;
     struct Unk02032b74 *v3;
     u32 v4;
@@ -280,7 +280,7 @@ void UnkStruct_02032458::func_02032b74(s32 a1) {
     }
 }
 
-void UnkStruct_02032458::func_v19() {
+void CEnvEffectGimickStorm::func_v19() {
     if (mUnk_ec == 0) {
         func_02032b74(0);
         mUnk_9e = 0x1f;
@@ -306,11 +306,11 @@ void func_02032d80(struct Unk02032d80 *a0) {
     a0->mUnk_14 = 0;
 }
 
-void UnkStruct_02032458::func_v5(s32 a1) {
+void CEnvEffectGimickStorm::func_v5(s32 a1) {
     mUnk_7c = a1;
 }
 
-UnkStruct_02032458::~UnkStruct_02032458() {}
+CEnvEffectGimickStorm::~CEnvEffectGimickStorm() {}
 
 CEnvEffMassPrimBase::CEnvEffMassPrimBase() {
     mUnk_198 = 0;
@@ -406,7 +406,7 @@ void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0_6 *a1) {
     func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
 }
 
-void func_02032ed8(UnkStruct_0202cce0 *a0, s32 a1, s32 a2, s32 a3, u8 a4) {
+void func_02032ed8(CEnvEffectRain *a0, s32 a1, s32 a2, s32 a3, u8 a4) {
     s32 v1;
     s32 v3;
 
@@ -430,7 +430,7 @@ void func_02032ed8(UnkStruct_0202cce0 *a0, s32 a1, s32 a2, s32 a3, u8 a4) {
     a0->mUnk_268[a1] = (s16) a0->mUnk_24a[a1] << 0xc;
 }
 
-void func_02032f8c(UnkStruct_0202cce0 *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3) {
+void func_02032f8c(CEnvEffectRain *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3) {
     if (a2) {
         a0->mUnk_1a0[a1] = a2;
         a0->mUnk_1b4[a1] = a3;
@@ -447,7 +447,7 @@ struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
 // non-matching: size
-s32 UnkStruct_02032458::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk02032cb8P v1;
 
     reg_G3_MTX_RESTORE = 0;

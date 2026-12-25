@@ -13,10 +13,10 @@
 
 void CFieldContext::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
-    struct UnkStruct_02012934 *p;
+    struct CFieldActorManage *p;
     struct Unk02010668 *k;
     struct CPlayerGauge *q;
-    UnkStruct_02002190 *n;
+    CBinaryFileLoadManage *n;
     s32 d;
     s32 b;
     s32 c;
@@ -27,12 +27,12 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
     mUnk_234c = new CFieldPokemon[7];
     mUnk_2350 = new CFieldPartyNpc[2];
     mUnk_235c =
-        (UnkStruct_020a2310 *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
+        (CTextureVramBlock *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
     mUnk_2360 =
-        (UnkStruct_020a2310 *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
+        (CTextureVramBlock *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
     mUnk_2364 =
-        (UnkStruct_020a2310 *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0x5400, (s32) 0, (s32) 1);
-    mUnk_2368 = new UnkStruct_020a2310[7];
+        (CTextureVramBlock *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0x5400, (s32) 0, (s32) 1);
+    mUnk_2368 = new CTextureVramBlock[7];
     {
         u32 e = (mUnk_2364->mUnk_0c & 0xffff) << 3;
 
@@ -44,10 +44,10 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
             mUnk_2368[i].func_v2(&data_020ab020, 0, (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
         }
     }
-    mUnk_236c = (UnkStruct_020a2310 **) func_020010ec(8, 4);
+    mUnk_236c = (CTextureVramBlock **) func_020010ec(8, 4);
     for (s32 i = 0; i < 2; i++) {
         mUnk_236c[i] =
-            (UnkStruct_020a2310 *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
+            (CTextureVramBlock *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
     }
     mUnk_2370 = func_020010ec(0xf000, 4);
     mUnk_2374 = func_020010ec(0x9000, 4);
@@ -123,7 +123,7 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
         mUnk_128->mUnk_820 = func_0200e724((struct Unk0200e724Z *) &mUnk_1dfc, a->mUnk_a8, 0x60e003, 12,
                                            func_ov002_020da130(0), 0x40800, 0, 0, 0, 0);
         if (a->mUnk_a8 == 0x6a5 || a->mUnk_a8 == 0x6b0) {
-            UnkStruct_020a2310 *e = (UnkStruct_020a2310 *) func_ov002_020da3fc(6);
+            CTextureVramBlock *e = (CTextureVramBlock *) func_ov002_020da3fc(6);
 
             mUnk_128->mUnk_824 = func_0200e724((struct Unk0200e724Z *) &mUnk_1dfc, 0x18dd, 1, 5, func_ov002_020da130(6),
                                                0x15800, e->mUnk_0c, 0x1800, 0, 0);

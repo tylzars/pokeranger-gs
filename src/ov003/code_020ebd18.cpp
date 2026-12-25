@@ -760,7 +760,7 @@ s32 func_ov003_020ec7c4(struct Unkov003_020ec748X *a0) {
     if (*(s32 *) ((u8 *) a0 + 0xed0) == 0) {
         return 0;
     }
-    if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) (*(s32 *) ((u8 *) &data_ov003_0211e224))) != 0) {
+    if (func_ov003_020d40cc((CCaptureContext *) (*(s32 *) ((u8 *) &data_ov003_0211e224))) != 0) {
         func_ov003_020ea1c8((struct Unkov003_020ea56cV *) (*(s32 *) ((u8 *) a0 + 0xed0)));
     }
     *(u8 *) ((u8 *) a0 + 0xed9) = 2;
@@ -787,7 +787,7 @@ s32 func_ov003_020ec814(struct Unkov003_020ead48 *a0) {
         *(u8 *) ((u8 *) a0 + 0xed9) = 3;
     }
     func_ov003_020eaed4((struct Unkov003_020ea56cV *) (*(s32 *) ((u8 *) a0 + 0xed0)));
-    v2 = func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) (*(s32 *) ((u8 *) &data_ov003_0211e224)));
+    v2 = func_ov003_020d40cc((CCaptureContext *) (*(s32 *) ((u8 *) &data_ov003_0211e224)));
     if (v2 != 0) {
         v3 = *(s32 *) ((u8 *) a0 + 0xeb4);
         v4 = *(u8 *) ((u8 *) v3 + 0xe9);

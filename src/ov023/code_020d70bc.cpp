@@ -425,7 +425,7 @@ struct Unkov023_020d7280Y {
     /* 3c */ s32 pad_3c[16];
 };
 
-// non-matching: order: 3 words differ (first +0xc)
+// non-matching: order
 void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0) {
     struct Unkov023_020d7280C_2 *v1;
     struct Unkov023_020d7280Z *v2;
@@ -447,14 +447,14 @@ void func_ov023_020d72f4(struct Unkov023_020d7254 *a0) {
     a0->mUnk_1d8 = a0->mUnk_1d8 & ~0x400000;
 }
 
-void UnkStruct_020d929c::func_ov023_020d734c(struct Unkov023_020d734cB *a1) {
+void CWaterPlayerControl::func_ov023_020d734c(struct Unkov023_020d734cB *a1) {
     mUnk_04 = (struct Unkov023_020d69ec *) a1;
     a1->mUnk_1f0 = 0x1ccc;
     ((struct Unkov023_020d734cB *) mUnk_04)->mUnk_33c = 0;
     mUnk_1c = 0xff000;
 }
 
-void UnkStruct_020d929c::func_v0(struct Unkov023_020d7374B *a1) {
+void CWaterPlayerControl::func_v0(struct Unkov023_020d7374B *a1) {
     struct Unkov023_020d69ec *v1;
     struct Unkov023_020d7374Z *v2;
     s32 v3;
@@ -500,7 +500,7 @@ struct Unkov023_020d7408X {
     /* 0d */ u8 mUnk_0d;
 };
 
-// non-matching: regs: 10 words differ (first +0x8)
+// non-matching: regs
 s32 func_ov023_020d7408(struct Unkov023_020d7408Y *a0) {
     struct Unkov023_020d7408X *v1 __attribute__((aligned(4)));
     s32 v2;
@@ -532,7 +532,7 @@ s32 func_ov023_020d7408(struct Unkov023_020d7408Y *a0) {
     return v2;
 }
 
-s32 func_ov023_020d74a4(UnkStruct_020d929c *a0, struct Unkov023_020d7374B *a1) {
+s32 func_ov023_020d74a4(CWaterPlayerControl *a0, struct Unkov023_020d7374B *a1) {
     s32 v5;
     struct Unkov023_020d69ec *v4;
     s32 v3;
@@ -731,8 +731,8 @@ void func_ov023_020d7878(struct Unkov023_020d7668 *a0, s32 a1, s32 a2) {
 
 void func_ov023_020d7898(u8 *a0) {}
 
-s32 UnkStruct_020d9318::func_v8() {
-    return (s32) new UnkStruct_020d9364;
+s32 CWaterEnvEffectManage::func_v8() {
+    return (s32) new CWaterEnvEffect;
 }
 
 struct Unkov023_020d7a78Z {
@@ -845,4 +845,4 @@ void func_ov023_020d7bd4(struct Unkov023_020d7bd4 *a0, s32 a1) {
     ((CActorManage *) a0)->CActorManage::func_v6(a1);
 }
 
-UnkStruct_020d9318::~UnkStruct_020d9318() {}
+CWaterEnvEffectManage::~CWaterEnvEffectManage() {}

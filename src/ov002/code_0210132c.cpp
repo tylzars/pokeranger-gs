@@ -186,7 +186,7 @@ u16 UnkStruct_02124524::func_v1(CFieldContext *a1, u16 a2) {
             UnkStruct_020ffee4 *c = (UnkStruct_020ffee4 *) mUnk_08;
             s32 f = c->mUnk_800 + 0x20000;
             u16 g = c->mUnk_124;
-            UnkStruct_02012934 *h = a1->mUnk_1f44;
+            CFieldActorManage *h = a1->mUnk_1f44;
             CFieldNpc *d = NULL;
             s32 e = 0x100000;
             u32 i;
@@ -213,9 +213,9 @@ u16 UnkStruct_02124524::func_v1(CFieldContext *a1, u16 a2) {
 
             UnkStruct_020ed510B *n = a1->mUnk_1f3c;
             s32 p = 0x100000;
-            UnkStruct_020ed9e8 *o = NULL;
+            CFieldTargetObject *o = NULL;
             for (u32 i = 0; i < n->mUnk_0c; i++) {
-                UnkStruct_020ed9e8 *j = (UnkStruct_020ed9e8 *) n->func_02012dd0(i);
+                CFieldTargetObject *j = (CFieldTargetObject *) n->func_02012dd0(i);
                 if (j->mUnk_04_0 && j->func_ov002_020ee90c() > 0) {
                     Unk020031ac k;
                     func_ov002_0210173c_inline(k, *j->func_v11(), b);
@@ -1646,7 +1646,7 @@ static inline struct Unkov002_02102f0cE *func_ov002_02103b98_inline(CFieldContex
     return (struct Unkov002_02102f0cE *) &a->mUnk_2268[(u16) (b >> 13)];
 }
 
-// non-matching: regs, sched: 11 words differ
+// non-matching: regs, sched
 void UnkStruct_0210132c::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
@@ -1894,7 +1894,7 @@ static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
                                        0x1000 - func_ov002_02102f0c_inline3(now, end));
 }
 
-// non-matching: regs, sched: 11 words differ
+// non-matching: regs, sched
 void UnkStruct_0210132c::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
@@ -2040,7 +2040,7 @@ static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
     return func_02003108(a.mUnk_00, a.mUnk_04);
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x3cc vs 0x3d0); 39 words differ (first +0xa0)
+// non-matching: size, frame
 void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
                                              s32 a7, s32 a8, s32 a9) {
     CFieldContext *g = a2;
@@ -3194,7 +3194,7 @@ struct Unkov002_02104cdcB {
     /* 21bc */ s32 mUnk_21bc;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x30c vs 0x314); 81 words differ (first +0xc)
+// non-matching: size, frame
 void UnkStruct_02124524::func_ov002_02104cdc(void *a1) {
     struct Unkov002_02104cdc *v6 = (struct Unkov002_02104cdc *) mUnk_08;
     s32 v5 = v6->mUnk_870;

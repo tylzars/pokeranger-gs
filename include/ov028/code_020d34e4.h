@@ -8,7 +8,7 @@
 struct Unkov028_020d3e2cZ;
 struct Unk01ff8050B;
 struct Unk020031ac;
-class UnkStruct_0211d438;
+class CSkyEnvEffectManage;
 struct Unkov028_020d329c;
 struct Unkov028_020d38c4Z;
 struct Unkov028_020d3a38Z;
@@ -19,10 +19,10 @@ struct Unkov028_020d548cY;
 struct Unkov028_020d548cZ;
 struct Unkov028_020d82a0;
 
-class UnkStruct_020dcfe4 : public CActorManage {
+class CDemoObjectManage : public CActorManage {
 public:
-    UnkStruct_020dcfe4() : mUnk_14(-1) {}
-    virtual ~UnkStruct_020dcfe4();
+    CDemoObjectManage() : mUnk_14(-1) {}
+    virtual ~CDemoObjectManage();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     virtual s32 func_v8();
@@ -30,10 +30,10 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_020dd120 : public CActor {
+class CDemoActor : public CActor {
 public:
-    UnkStruct_020dd120() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
-    virtual ~UnkStruct_020dd120() {}
+    CDemoActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
+    virtual ~CDemoActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -57,9 +57,9 @@ public:
     /* 10 */ u8 pad_10[0x14];
 };
 
-class UnkStruct_ov028_020d45bc : public UnkStruct_020dd120 {
+class CDemoObject : public CDemoActor {
 public:
-    UnkStruct_ov028_020d45bc();
+    CDemoObject();
     void func_ov028_020d48e4();
     void func_ov028_020d4a50();
     void func_ov028_020d4b58();
@@ -68,7 +68,7 @@ public:
     void func_ov028_020d4f28();
     void func_ov028_020d5000();
     void func_ov028_020d50ac();
-    virtual ~UnkStruct_ov028_020d45bc();
+    virtual ~CDemoObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);

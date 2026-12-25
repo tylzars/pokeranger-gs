@@ -179,12 +179,12 @@ struct Unk0201071cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 30 words differ (first +0x2c): x/y load order and v3/v6 registers
+// non-matching: regs, order
 static inline s32 func_0201071c_inline(struct Unk0201071c_4 *a0) {
     return a0->mUnk_4c;
 }
 
-// non-matching: regs, order: 25 words differ (first +0x2c)
+// non-matching: regs, order
 void func_0201071c(struct Unk0201071c_4 *a0) {
     struct Unk0200fe58C_2 *v3;
     struct Unk0201071cZ *v8;
@@ -807,7 +807,7 @@ s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1) {
     return 0;
 }
 
-void func_02010a04(UnkStruct_0211d980 *p, s32 a1, CActor *a2) {
+void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2) {
     struct Unk020108b8_8 *a0 = (struct Unk020108b8_8 *) p;
 
     a0->mUnk_120 = a1;
@@ -853,7 +853,7 @@ void func_02010b3c(CActor *a0, struct Unk02010a20T *a1) {
 
     a0->func_v5(a1->mUnk_78, 1);
     func_02010968(a0, a1->mUnk_74);
-    func_02010a04((UnkStruct_0211d980 *) a0, a1->mUnk_70, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, a1->mUnk_70, 0);
     a0->mUnk_f0.mUnk_00 = a1->mUnk_40;
     a0->mUnk_f0.mUnk_04 = a1->mUnk_44;
     a0->mUnk_f0.mUnk_08 = a1->mUnk_48;

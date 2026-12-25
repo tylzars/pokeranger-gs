@@ -10,8 +10,8 @@
 
 extern u8 data_020a29a4[];
 
-s32 UnkStruct_0211d438::func_v8() {
-    return (s32) new UnkStruct_0211d4c0;
+s32 CSkyEnvEffectManage::func_v8() {
+    return (s32) new CSkyEnvEffect;
 }
 
 void func_ov003_0210ec60(void) {}
@@ -177,9 +177,9 @@ void func_ov003_0210eda8(struct Unkov003_0210eda8_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
-    func_ov003_0210f1c0((UnkStruct_0211d438 *) a0);
-    ((UnkStruct_0211d438 *) a0)->func_ov003_0210ee24();
-    ((UnkStruct_0211d438 *) a0)->func_ov003_0210ee84();
+    func_ov003_0210f1c0((CSkyEnvEffectManage *) a0);
+    ((CSkyEnvEffectManage *) a0)->func_ov003_0210ee24();
+    ((CSkyEnvEffectManage *) a0)->func_ov003_0210ee84();
     v1 = a0->mUnk_1c - a0->mUnk_18;
     a0->mUnk_1c = v1;
     if (v1 < 0x200000) {
@@ -189,12 +189,12 @@ void func_ov003_0210eda8(struct Unkov003_0210eda8_2 *a0, s32 a1) {
             a0->mUnk_1c = v2;
         } while (v2 < 0x200000);
     }
-    ((UnkStruct_02012934 *) a0)->CActorManage::func_v6(a1);
+    ((CFieldActorManage *) a0)->CActorManage::func_v6(a1);
     a0->mUnk_34 = 0;
     ((s32(*)(...)) func_ov003_02102004)(&a0->mUnk_4c, a1);
 }
 
-void UnkStruct_0211d438::func_ov003_0210ee24() {
+void CSkyEnvEffectManage::func_ov003_0210ee24() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -214,7 +214,7 @@ void UnkStruct_0211d438::func_ov003_0210ee24() {
     mUnk_18 = v3 + v1 * (mUnk_3c - v3) / v2;
 }
 
-void UnkStruct_0211d438::func_ov003_0210ee84() {
+void CSkyEnvEffectManage::func_ov003_0210ee84() {
     s32 v1;
     s32 v2;
     s32 v3;

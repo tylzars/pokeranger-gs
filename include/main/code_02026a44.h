@@ -276,12 +276,12 @@ public:
     /* 148 */ struct Unk02030ad0B mUnk_148;
 };
 
-class UnkStruct_0203c7f8 : public CEnvEffectPrimTri {
+class CEnvEffectMorpthPrimTri : public CEnvEffectPrimTri {
 public:
-    UnkStruct_0203c7f8();
+    CEnvEffectMorpthPrimTri();
     void func_0203d030();
     void func_0203d128();
-    virtual ~UnkStruct_0203c7f8();
+    virtual ~CEnvEffectMorpthPrimTri();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);

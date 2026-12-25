@@ -39,11 +39,11 @@ struct Unk0202a290V {
     virtual ~Unk0202a290V();
 };
 
-class UnkStruct_0202a3c8 : public CEnvEffectBase {
+class CEnvEffectFlyBoost : public CEnvEffectBase {
 public:
     void func_0202a97c(s32 a1);
-    UnkStruct_0202a3c8();
-    virtual ~UnkStruct_0202a3c8();
+    CEnvEffectFlyBoost();
+    virtual ~CEnvEffectFlyBoost();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual s32 func_v4();
@@ -84,14 +84,14 @@ struct Unkov003_02102004 {
     /* 58 */ s32 mUnk_58;
 };
 
-class UnkStruct_0211d438 : public CActorManage {
+class CSkyEnvEffectManage : public CActorManage {
 public:
-    UnkStruct_0211d438()
+    CSkyEnvEffectManage()
         : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0),
           mUnk_40(0) {}
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
-    virtual ~UnkStruct_0211d438();
+    virtual ~CSkyEnvEffectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 

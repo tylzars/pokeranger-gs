@@ -8,7 +8,7 @@
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
-void UnkStruct_0211d980::func_ov003_020f0650(s32 a1) {
+void CSkyCapturePokemon::func_ov003_020f0650(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

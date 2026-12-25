@@ -176,9 +176,9 @@ void func_ov003_0210fb5c(struct Unk020c15a8_4 *a0) {
     } while (v1 < a0->mUnk_04);
 }
 
-UnkStruct_0211d544::~UnkStruct_0211d544() {}
+CSkyEnemyObjectManage::~CSkyEnemyObjectManage() {}
 
-UnkStruct_0210fc5c::UnkStruct_0210fc5c() {}
+CSkyEnemyObject::CSkyEnemyObject() {}
 
 void func_ov003_0210fc8c(struct Unkov003_02111e08B *a0, void *a1) {
     u32 v1;
@@ -205,7 +205,7 @@ void func_ov003_0210fc8c(struct Unkov003_02111e08B *a0, void *a1) {
     func_ov003_0210b4e0((struct Unkov003_0210a90c *) ((s32) a0 + 0xa30), 0x20);
 }
 
-static inline void func_ov003_0210fd6c_inline(UnkStruct_0210fc5c *a0, Vec3 a1) {
+static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
     a0->mUnk_1dc.x = a1.x;
     a0->mUnk_1dc.y = a1.y;
     a0->mUnk_1dc.z = a1.z;
@@ -469,7 +469,7 @@ struct Unkov003_0210a16cB_2 {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov003_0210fd6c(UnkStruct_0210fc5c *a0, s32 a1) {
+void func_ov003_0210fd6c(CSkyEnemyObject *a0, s32 a1) {
     if ((a0->mUnk_1e8 & 0x10000000) && !(a0->mUnk_1e8 & 0x8200000)) {
         ((UnkStruct_02065970 *) ((u8 *) a0 + 0x7a0))->func_02065a80(0xfffff);
     }
@@ -645,7 +645,7 @@ struct Unkov003_0211019cW {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, sched: 37 words differ (first +0xc4)
+// non-matching: regs, sched
 void func_ov003_0211019c(struct Unkov003_0211019cY *a0) {
     s32 v1;
     s32 v2;
@@ -1442,7 +1442,7 @@ struct Unkov003_02110478Z {
     /* 00 */ struct Unkov003_02110478_3 mUnk_00;
 };
 
-// non-matching: size, frame: 28 bytes smaller (0x130 vs 0x14c); 39 words differ (first +0x0)
+// non-matching: size, frame
 struct P478 {
     s32 x, y;
 };
@@ -1531,8 +1531,7 @@ struct Unkov003_021105c4Y {
 
 extern s16 data_0209db44;
 
-// non-matching: frame, regs, order: push {r3, r4, r5, lr} vs {r4, r5, r6, lr}; data_0209cb44 pool word at +0x118 vs
-// +0x114
+// non-matching: frame, regs, order
 void func_ov003_021105c4(struct Unkov003_021105c4Z *a0) {
     s32 v1;
     s32 v2;

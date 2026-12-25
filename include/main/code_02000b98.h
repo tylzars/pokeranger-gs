@@ -257,7 +257,7 @@ struct Unk02001420 {
     /* 94 */ s32 mUnk_94;
 };
 
-class UnkStruct_020a1cc4 : public CHeap {
+class CHeapP : public CHeap {
 public:
     virtual s32 func_v0(u8 *a1, s32 a2);
     virtual void *func_v1(s32 a1, s32 a2);

@@ -9,7 +9,7 @@
 struct Unk020031ac;
 class CFieldPartyNpc;
 class CFieldActor;
-struct UnkStruct_02012934;
+struct CFieldActorManage;
 class CFieldUpper;
 struct UnkStruct_020d3894;
 struct Unkov002_02106884B;

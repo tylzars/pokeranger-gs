@@ -68,7 +68,7 @@ void func_ov023_020d33a0(struct Unkov023_020d33a0Z *a0) {
     }
 }
 
-void UnkStruct_ov023_020d8f48::func_v6(s32 a1) {
+void CWaterEnemyObjectManage::func_v6(s32 a1) {
     u32 v1;
     struct Unkov023_020d3420C *v2;
     struct Unkov023_020d3420C *v3;
@@ -121,12 +121,12 @@ struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
         if (a1 != 0) {
             v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
         }
-        func_02010a04((UnkStruct_0211d980 *) v1, 0, 0);
+        func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
     }
     return v1;
 }
 
-UnkStruct_ov023_020d8f48::~UnkStruct_ov023_020d8f48() {}
+CWaterEnemyObjectManage::~CWaterEnemyObjectManage() {}
 
 void func_ov023_020d35a8(void) {}
 
@@ -1141,7 +1141,7 @@ void func_ov023_020d3f94(struct Unkov023_020d3f94Z *a0, s32 a1, s32 a2, s32 a3) 
     a0->mUnk_95a = a2;
 }
 
-// non-matching: regs, sched: 6 words differ (first +0x28)
+// non-matching: regs, sched
 void func_ov023_020d3fbc(struct Unk020108b8_7 *a0) {
     s32 v1;
     s32 v2;

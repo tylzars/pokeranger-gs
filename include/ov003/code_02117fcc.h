@@ -13,7 +13,7 @@ struct Unkov003_02118a6cX;
 struct Unkov003_02118bf8Z;
 struct Unkov003_02118c10Z;
 
-class UnkStruct_0211dcbc {
+class CSkyGamePlayerControl {
 public:
     void func_ov003_021180d4(struct Unkov003_0211806cB *a1, s32 a2);
     void func_ov003_021181a0(struct Unkov003_0211806cB *a1, s32 a2);

@@ -22,10 +22,10 @@ public:
     /* 14c */ s32 mUnk_14c;
 };
 
-class UnkStruct_02036274 : public CEnvEffectFilterBase {
+class CEnvEffectVolcanoFilter : public CEnvEffectFilterBase {
 public:
-    UnkStruct_02036274();
-    virtual ~UnkStruct_02036274();
+    CEnvEffectVolcanoFilter();
+    virtual ~CEnvEffectVolcanoFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);

@@ -4,8 +4,8 @@
 #include "ov003/code_0210dc60.h"
 #include "ov003/code_020ff7fc.h"
 
-class UnkStruct_0211dda0;
-class UnkStruct_0211c94c;
+class CStaffrollContext;
+class CSkyContext;
 struct Unkov003_02105954A;
 struct Unkov003_02105838;
 struct Unkov003_021058a0B;
@@ -16,13 +16,13 @@ public:
     UnkStruct_02105874();
     ~UnkStruct_02105874();
     void func_ov003_0210e2d0(struct Unkov003_021058a0B *a1);
-    virtual void func_v0(UnkStruct_0211dda0 *a1);
+    virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
 
     /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_0211d3ec mUnk_08;
+    /* 08 */ CSkyPlayerControl mUnk_08;
 };
 
 struct Unkov003_02105838 {
@@ -48,7 +48,7 @@ void func_ov003_0210576c(u8 *a0, s8 *a1);
 void func_ov003_0210579c(s32 a0, s8 *a1);
 void func_ov003_021057f0(s32 a0, s8 *a1);
 s32 func_ov003_02105838(struct Unkov003_02105838 *a0);
-void func_ov003_02105954(struct Unkov003_02105954A *a0, UnkStruct_0211c94c *a1);
+void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1);
 
 struct Unkov003_02126564 {
     /* 00 */ s32 mUnk_00;

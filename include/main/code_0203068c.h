@@ -79,11 +79,11 @@ struct Unk0209c03a {
     /* 8 */ s16 mUnk_08;
 };
 
-class UnkStruct_0203b518 : public CEnvEffectBase {
+class CEnvEffectEmitPrim : public CEnvEffectBase {
 public:
-    UnkStruct_0203b518();
+    CEnvEffectEmitPrim();
     void func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3);
-    virtual ~UnkStruct_0203b518();
+    virtual ~CEnvEffectEmitPrim();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

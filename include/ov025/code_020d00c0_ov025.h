@@ -13,8 +13,8 @@ struct Unkov025_020d03f4;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 class CFieldPartyNpc;
-class UnkStruct_ov025_020d15fc;
-class UnkStruct_020d284c;
+class CDoubleScreenObject;
+class CDoubleScreenContext;
 struct Unkov025_020d04acZ;
 class CDoubleScreenScene;
 struct Unkov025_020d0b0c;
@@ -38,9 +38,9 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020d284c {
+class CDoubleScreenContext {
 public:
-    ~UnkStruct_020d284c();
+    ~CDoubleScreenContext();
     virtual void func_v0();
 
     /* 004 */ u8 pad_004[0x14];
@@ -59,7 +59,7 @@ public:
     /* 3dc */ s32 mUnk_3dc;
 };
 
-struct Unkov025_020d04acZ : public UnkStruct_020d284c {};
+struct Unkov025_020d04acZ : public CDoubleScreenContext {};
 
 struct Unkov025_020d2b10 {
     /* 000 */ u8 pad_000[0x148];
@@ -88,18 +88,18 @@ extern struct Unkov025_020d2b10 data_ov025_020d2b10;
 extern CDoubleScreenColorFilter data_ov025_020d2b28;
 extern struct Unk0200e724Z data_ov025_020d2c04;
 
-s32 func_ov025_020d03bc(CDoubleScreenScene *a0, UnkStruct_020d284c *a1, s32 a2);
+s32 func_ov025_020d03bc(CDoubleScreenScene *a0, CDoubleScreenContext *a1, s32 a2);
 void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0);
 void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0);
 void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0);
 void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0);
-void func_ov025_020d0728(UnkStruct_020d284c *a0, s32 a1);
-void func_ov025_020d0788(UnkStruct_020d284c *a0);
+void func_ov025_020d0728(CDoubleScreenContext *a0, s32 a1);
+void func_ov025_020d0788(CDoubleScreenContext *a0);
 void func_ov025_020d07b8(void);
 void func_ov025_020d07c4(void);
 void func_ov025_020d0900(CDoubleScreenColorFilter *a0, s32 a1);
 void func_ov025_020d0994(CDoubleScreenColorFilter *a0);
-UnkStruct_ov025_020d15fc *func_ov025_020d0a98(s32 a0);
+CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
 s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0b0c(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0b28(s32 *a0);

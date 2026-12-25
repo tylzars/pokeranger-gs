@@ -633,12 +633,12 @@ void func_ov003_020d1ca0(struct Unkov003_020d1ca0 *a0, s32 a1) {
     func_0200e4f0((struct Unk0200e724Z *) ((struct Unkov003_0211e4dc_16 *) &data_ov003_0211e4dc), 0x80);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e4a4, 0x40);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
-    ((UnkStruct_ov003_0211aa30 *) a0)->func_ov003_020d1d38();
+    ((CCaptureContext *) a0)->func_ov003_020d1d38();
     ((UnkVirtuals *) a0)->func_v11();
     func_02002960((*(struct Unk020aa2d4_10 **) &data_020aa2d4), 1, data_ov003_0211aa88, 0xbb, data_ov003_0211a870);
 }
 
-void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
+void CCaptureContext::func_ov003_020d1d38() {
     UnkStruct_020b617c *v4;
     s32 v5;
     struct Unkov003_020d1d38W *v2 = &data_020b7ab8;
@@ -859,7 +859,7 @@ struct Unkov003_020d2320 {
     /* 4 */ s32 mUnk_04;
 };
 
-void UnkStruct_ov003_0211aa30::func_ov003_020d2320() {
+void CCaptureContext::func_ov003_020d2320() {
     struct Unkov003_020d2320B *p = func_ov003_020d2320_inline((s32) &data_020b797c);
 
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);

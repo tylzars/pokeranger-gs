@@ -30,8 +30,8 @@
 #include "registers.h"
 #include "main/code_020218b4.h"
 
-// non-matching: size, frame: 0x3d8 vs 0x3e0, 72 words differ
-void UnkStruct_ov030_020d0a8c::func_v0(s32 a1) {
+// non-matching: size, frame
+void CSignMemoListState::func_v0(s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200e724Z *v3;
@@ -139,7 +139,7 @@ void UnkStruct_ov030_020d0a8c::func_v0(s32 a1) {
     *(s32 *) ((u8 *) this + 4) = 0;
 }
 
-void UnkStruct_ov030_020d0a8c::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
+void CSignMemoListState::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;
     s32 v3;
     u32 v4;
@@ -225,7 +225,7 @@ void UnkStruct_ov030_020d0a8c::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
 typedef s32 (*FN)(...);
 s32 func_0202208c(...);
 
-void UnkStruct_ov030_020d0a8c::func_v5() {
+void CSignMemoListState::func_v5() {
     u32 v4;
     s32 v3;
     u32 v2;
@@ -253,7 +253,7 @@ void UnkStruct_ov030_020d0a8c::func_v5() {
     *(volatile s32 *) 0x4000018 = 0;
 }
 
-// non-matching: pool, regs, order: 32 words differ (first +0x18)
+// non-matching: pool, regs, order
 void func_ov030_020d1378(s32 a0) {
     s32 v1;
     s32 v2;
@@ -305,7 +305,7 @@ struct Unk020d1480Pos {
     s32 x, y;
     ~Unk020d1480Pos() {}
 };
-void UnkStruct_ov030_020d0a8c::func_v4() {
+void CSignMemoListState::func_v4() {
     s32 v1;
 
     v1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
@@ -354,9 +354,8 @@ void func_ov030_020d1564(struct Unkov030_020d1564Z *a0) {
     t0 = (*(vu16 *) 0x400000e & 0x43) | 0x204 | 0x400;
     *(vu16 *) 0x400000e = t0;
     a0->mUnk_1ad58 = t1;
-    func_ov030_020d17ac((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58, 0x2595, 0x2596,
-                        0x2597);
-    func_ov030_020d17f8((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58);
+    func_ov030_020d17ac((CSignMemoListState *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58, 0x2595, 0x2596, 0x2597);
+    func_ov030_020d17f8((CSignMemoListState *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58);
     v1 = ((*(struct Unkov030_020d1564Y_2 **) &data_ov030_020d5e20)->mUnk_58 & 8) != 0;
     if (v1 == 0) {
         func_ov030_020d2ad0((s32) a0, (s32) 0xb, (s32) 0, (s32) 0x1b, (s32) 0xa, (s32) 0x14, (s32) 0xc, (s32) 3);
@@ -377,24 +376,24 @@ void func_ov030_020d1564(struct Unkov030_020d1564Z *a0) {
     b0.func_0200a8f0();
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x208;
     b0.mUnk_00 = 1;
-    func_ov030_020d17ac((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &b0, 0x2599, 0x259a, 0x259b);
+    func_ov030_020d17ac((CSignMemoListState *) a0, (struct Unk0200a910 *) &b0, 0x2599, 0x259a, 0x259b);
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
-    func_ov030_020d1840((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &b0);
+    func_ov030_020d1840((CSignMemoListState *) a0, (struct Unk0200a910 *) &b0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x259d, 0);
     DC_StoreAll();
     b0.func_0200a988(0, 0x800, 0);
     b0.func_0200a8f0();
 }
 
-void func_ov030_020d17ac(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4) {
+void func_ov030_020d17ac(CSignMemoListState *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4) {
     a1->func_0200a8b8(&a1->mUnk_04, a2, 0);
     a1->func_0200a8b8(&a1->mUnk_3c, a3, 0);
     a1->func_0200a8b8(&a1->mUnk_20, a4, 0);
     DC_StoreAll();
 }
 
-void func_ov030_020d17f8(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1) {
+void func_ov030_020d17f8(CSignMemoListState *a0, struct Unk0200a910 *a1) {
     a1->func_0200a910(0, 0, 0);
     a1->func_0200a988(0, 0, 0);
     a1->func_0200aa00(0, 0, 0);

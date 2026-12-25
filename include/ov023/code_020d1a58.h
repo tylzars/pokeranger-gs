@@ -58,7 +58,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
 
-    /* 04 */ UnkStruct_020d929c mUnk_04;
+    /* 04 */ CWaterPlayerControl mUnk_04;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;

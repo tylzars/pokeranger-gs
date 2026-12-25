@@ -493,8 +493,7 @@ static inline void func_ov003_021029f0_inline_j(struct Unkov003_02122cd8 *a0, s3
     a0->mUnk_60 = a3;
 }
 
-// non-matching: regs, order: ldr r8 [r0] then ldmib r0 {r5,ip} vs ldr r4 [r0, #8] then ldm r0 {r2,r7}; str
-// [data_ov003_02122df4] then str [data_ov003_02122df4, #0x58] vs ldr of both before str [data_ov003_02122df4, #0x5c]
+// non-matching: regs, order
 s32 func_ov003_021029f0(s32 *a0) {
     s32 v1 = (a0[0] << 0x10) / 0x168;
     s32 v2 = (a0[1] << 0x10) / 0x168;
@@ -552,7 +551,7 @@ s32 func_ov003_02102b7c(struct Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_0211c94c *v4;
+    CSkyContext *v4;
     struct Unkov003_0210bcb4 *v5;
     struct Unkov003_0210f194 *v6;
 
@@ -592,7 +591,7 @@ struct Unkov003_02102becX {
     /* e54 */ struct Unkov003_02102becY *mUnk_e54;
 };
 
-// non-matching: regs: 2 words differ (first +0x24)
+// non-matching: regs
 void func_ov003_02102bec(struct Unkov003_02102becZ *a0) {
     struct Unkov003_02102becY *v1;
     s32 v2;
@@ -1247,7 +1246,7 @@ s32 func_ov003_02102f1c(struct Unkov003_02102e28 *a0) {
     u32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_0211c94c *v4;
+    CSkyContext *v4;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04 - 5 << 0xc;

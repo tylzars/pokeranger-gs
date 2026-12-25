@@ -139,9 +139,9 @@ struct Unk020b797c {
     /* 15c */ s32 mUnk_15c;
 };
 
-class UnkStruct_020a920c : public UnkStruct_020a91cc {
+class CCaptureToFieldSceneP : public CCaptureToFieldScene {
 public:
-    virtual ~UnkStruct_020a920c();
+    virtual ~CCaptureToFieldSceneP();
     virtual s32 func_v2();
 };
 

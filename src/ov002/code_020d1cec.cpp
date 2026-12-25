@@ -179,10 +179,10 @@ void UnkStruct_ov002_021208d0::func_v10() {
     m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
     func_ov002_020d2f70(m, TRUE);
 
-    UnkStruct_02012934 *n;
-    UnkStruct_02012934 *p;
+    CFieldActorManage *n;
+    CFieldActorManage *p;
     u32 q;
-    UnkStruct_02012934 *o;
+    CFieldActorManage *o;
     n = mUnk_14->mUnk_1f38;
     o = mUnk_14->mUnk_1f44;
     p = mUnk_14->mUnk_1f3c;

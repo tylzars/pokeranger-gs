@@ -67,7 +67,7 @@ static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, 
     }
 }
 
-// non-matching: regs, sched: mUnk_07 & 7 kept in the register mUnk_07 was read to vs put in a new one
+// non-matching: regs, sched
 void CCaptureCommandManage::func_ov003_020d0c58() {
     u8 b[2];
     if (mUnk_dc->mUnk_10 != 1) {
@@ -515,7 +515,7 @@ struct Unkov003_020f0fa4_3 {
     /* 3f89 */ u8 mUnk_3f89;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x5c vs 0x60); 17 words differ (first +0x0)
+// non-matching: size, frame
 struct Unkov003_020d1038Z {
     u8 mUnk_00[0x14];
 };
@@ -555,7 +555,7 @@ s32 func_ov003_020d10e4(struct Unkov003_020d10e4Y *a0) {
     return (*v1)->mUnk_38(v1);
 }
 
-s32 UnkStruct_ov003_0211aa30::func_v14() {
+s32 CCaptureContext::func_v14() {
     return 1;
 }
 
@@ -674,7 +674,7 @@ struct Unkov003_0211e230_11 {
     /* 20 */ struct Unkov003_020e461c *mUnk_20;
 };
 
-// non-matching: size: 16 bytes smaller
+// non-matching: size
 void func_ov003_020d11d4(struct Unkov003_020d11d4 *a0, struct Unkov003_020d11d4B *a1) {
     struct Unkov003_020d11d4D_2 *v2;
     s32 v3;
@@ -697,7 +697,7 @@ void func_ov003_020d11d4(struct Unkov003_020d11d4 *a0, struct Unkov003_020d11d4B
     }
     if (a1->mUnk_01 < 0xc0) {
         v8 = &a0->mUnk_08[a1->mUnk_00];
-        v9 = (struct Unkov003_0211e230_11 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_dc);
+        v9 = (struct Unkov003_0211e230_11 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_dc);
         if (v9 || a1->mUnk_01 != 0x8d) {
             v4 = (v8->mUnk_02 & 7) + 1;
             if (v4 == 8) {
@@ -782,7 +782,7 @@ void func_ov003_020d1320(struct Unkov003_020d1320 *a0, s32 a1, s32 a2, s32 a3, s
     if (v6 != v3->mUnk_4c.mUnk_19c) {
         a0->mUnk_100[a1] = 7;
     }
-    if (!(struct Unkov003_0211e230_11 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_dc)) {
+    if (!(struct Unkov003_0211e230_11 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_dc)) {
         return;
     }
     v2->mUnk_09 = a5;

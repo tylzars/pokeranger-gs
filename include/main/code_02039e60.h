@@ -38,10 +38,10 @@ public:
     /* 150 */ s32 mUnk_150;
 };
 
-class UnkStruct_0203a7f0 : public CEnvEffMassPrimBase {
+class CEnvEffectEventSign : public CEnvEffMassPrimBase {
 public:
-    UnkStruct_0203a7f0();
-    virtual ~UnkStruct_0203a7f0();
+    CEnvEffectEventSign();
+    virtual ~CEnvEffectEventSign();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

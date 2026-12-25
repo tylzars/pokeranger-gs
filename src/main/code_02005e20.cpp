@@ -46,7 +46,7 @@ extern "C" void func_0206f7f8(u8 *a0);
 u8 data_020a2048[28] = "/data/sound/sound_data.sdat";
 u8 data_020aa6f8[28];
 
-void UnkStruct_020a2040::func_v1() {
+void CPowerManage::func_v1() {
     s32 v1;
     s32 v2;
     s32 (*v3)(...);
@@ -100,12 +100,12 @@ void UnkStruct_020a2040::func_v1() {
 }
 
 s32 func_02005f5c(void) {
-    ((UnkStruct_020a2040 *) data_020aa6f8)->UnkStruct_020a2040::func_v0();
+    ((CPowerManage *) data_020aa6f8)->CPowerManage::func_v0();
     return 1;
 }
 
 void func_02005f74(void) {
-    ((UnkStruct_020a2040 *) data_020aa6f8)->UnkStruct_020a2040::func_v1();
+    ((CPowerManage *) data_020aa6f8)->CPowerManage::func_v1();
 }
 
 void func_02005f88(u32 a0) {
@@ -116,7 +116,7 @@ void func_02005f98(s32 a0) {
     data_020aa6ec.mUnk_18 = a0;
 }
 
-UnkStruct_020a2040::~UnkStruct_020a2040() {}
+CPowerManage::~CPowerManage() {}
 
 struct Unk02005fc4Z *func_02005fac(struct Unk02005fc4Z *a0) {
     return a0;

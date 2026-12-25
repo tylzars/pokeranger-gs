@@ -144,11 +144,11 @@ void func_ov002_020d3be8(struct Unkov002_020d3be8Z *a0, s32 a1, s32 a2, s32 a3) 
     a0->mUnk_6c = a3;
 }
 
-s32 UnkStruct_021209c0::func_v0(s32 a1, s32 a2) {
+s32 CFieldTargetLineHandle::func_v0(s32 a1, s32 a2) {
     return 1;
 }
 
-s32 UnkStruct_021209c0::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetLineHandle::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
@@ -184,7 +184,7 @@ void func_ov002_020d3c10(struct Unkov002_020d3c10 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_a8 = 1;
 }
 
-s32 UnkStruct_021209c0::func_v3(CFieldContext *a1) {
+s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1) {
     mUnk_a8 = 0;
     func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 3, this);
     return 1;
@@ -247,7 +247,7 @@ struct Unk0209cb44_5 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: size, frame: 4 bytes larger (0x258 vs 0x254); 59 words differ (first +0x10)
+// non-matching: size, frame
 void func_ov002_020d3d10(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

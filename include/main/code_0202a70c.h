@@ -147,10 +147,10 @@ struct Unk0209bd94 {
     /* 0 */ u8 pad_00[0x10];
 };
 
-class UnkStruct_0202aa74 : public CEnvEffectBase {
+class CEnvEffectStorm : public CEnvEffectBase {
 public:
-    UnkStruct_0202aa74();
-    virtual ~UnkStruct_0202aa74();
+    CEnvEffectStorm();
+    virtual ~CEnvEffectStorm();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
@@ -177,11 +177,11 @@ public:
     /* 234 */ u8 pad_234[0x110];
 };
 
-class UnkStruct_0202b244 : public CEnvEffectBase {
+class CEnvEffectEncounter : public CEnvEffectBase {
 public:
     void func_0202b27c(struct Unk0202b684Z *a1);
-    UnkStruct_0202b244();
-    virtual ~UnkStruct_0202b244();
+    CEnvEffectEncounter();
+    virtual ~CEnvEffectEncounter();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual s32 func_v4();
     virtual void func_v6();

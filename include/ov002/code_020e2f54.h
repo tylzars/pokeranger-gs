@@ -5,7 +5,7 @@
 
 struct Unk02026704Y;
 class UnkStruct_02121170;
-class UnkStruct_ov002_020df740;
+class CFieldToCaptureState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
@@ -72,9 +72,9 @@ public:
     virtual void func_v4(CFieldContext *a1);
 };
 
-class UnkStruct_02121334 : public CFieldState {
+class CFieldChapterJumpState : public CFieldState {
 public:
-    ~UnkStruct_02121334();
+    ~CFieldChapterJumpState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -205,5 +205,5 @@ struct Unk020020a4_2 {
 
 void func_ov002_020e2f54(UnkStruct_02121170 *a0, struct Unk02026704Y *a1, s32 a2);
 void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0);
-void func_ov002_020e2fbc(UnkStruct_ov002_020df740 *a0, u8 *a1);
+void func_ov002_020e2fbc(CFieldToCaptureState *a0, u8 *a1);
 void func_ov002_020e38b0(void);

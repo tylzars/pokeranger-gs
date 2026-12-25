@@ -73,7 +73,7 @@ void func_ov002_021125c8(struct Unkov002_021125c8Z *a0, struct Unkov002_021125c8
     a0->mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
     func_02065940((struct Unk02065940 *) a0->mUnk_58, (u8 *) a0->mUnk_7c, 0x80);
-    func_02010a04((UnkStruct_0211d980 *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
+    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
     a0->mUnk_54 = 0;
     v1 = (*(struct Unkov002_021125c8W ***) &data_020b99f8);
     v2 = (((UnkVirtuals *) v1)->func_v29() & 0xff) * 0x224;
@@ -259,7 +259,7 @@ extern struct Unkov002_02126138B *data_ov002_02126138;
 void func_ov002_02112b80(s32 a0, struct Unkov002_02112b80 *a1) {
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
-    func_02010a04((UnkStruct_0211d980 *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
+    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
 }
 
 UnkStruct_021254c0::~UnkStruct_021254c0() {}
@@ -653,7 +653,7 @@ struct Unkov002_02113038 {
     /* 34 */ s32 mUnk_34;
 };
 
-// non-matching: regs: 19 words differ (first +0x68)
+// non-matching: regs
 static inline s32 mul3038(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }

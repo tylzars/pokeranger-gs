@@ -15,9 +15,9 @@ struct Unk020291bcB;
 struct Unk020524c8A;
 struct Unk020a1e78;
 struct Unk020a82a8;
-class UnkStruct_020dcfc4;
+class CCaptureDeltaChargePoint;
 class CCaptureCircle;
-class UnkStruct_ov003_020dcc84;
+class CCaptureDeltaLine;
 struct Unkov003_020d2284;
 struct Unkov003_020d32dcZ;
 struct Unkov003_020d3394;
@@ -64,10 +64,10 @@ struct Unk020a82a8 {
     /* c */ s32 (*mUnk_0c)(...);
 };
 
-class UnkStruct_020dcfc4 : public CDrawable {
+class CCaptureDeltaChargePoint : public CDrawable {
 public:
-    UnkStruct_020dcfc4();
-    virtual ~UnkStruct_020dcfc4() {}
+    CCaptureDeltaChargePoint();
+    virtual ~CCaptureDeltaChargePoint() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -99,10 +99,10 @@ public:
     /* 3a */ u8 pad_3a[0x2];
 };
 
-class UnkStruct_ov003_020dcc84 : public CDrawable {
+class CCaptureDeltaLine : public CDrawable {
 public:
-    UnkStruct_ov003_020dcc84();
-    virtual ~UnkStruct_ov003_020dcc84() {}
+    CCaptureDeltaLine();
+    virtual ~CCaptureDeltaLine() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -133,7 +133,7 @@ struct Unkov003_020d3394 {
     /* 04c */ u8 pad_4c[0x64];
     /* 0b0 */ struct Unkov003_020d5830 *mUnk_b0;
     /* 0b4 */ u8 pad_b4[0x18];
-    /* 0cc */ UnkStruct_020a4b80 mUnk_cc;
+    /* 0cc */ CCaptureBG mUnk_cc;
     /* 200 */ s32 mUnk_200;
     /* 204 */ s32 mUnk_204;
 };
@@ -260,7 +260,7 @@ struct Unkov003_020dcb58A {
     /* 0164 */ u8 mUnk_164[0xc];
     /* 0170 */ struct Unk020524c8A mUnk_170;
     /* 01d4 */ CCaptureCircle mUnk_1d4;
-    /* 0210 */ UnkStruct_ov003_020dcc84 mUnk_210;
+    /* 0210 */ CCaptureDeltaLine mUnk_210;
     /* 023c */ u8 pad_23c[0x4];
     /* 0240 */ u8 mUnk_240[0x24fc];
     /* 273c */ struct Unkov003_020e926c mUnk_273c;
@@ -276,27 +276,27 @@ struct Unkov003_020dcb58A {
     /* 3eb4 */ u8 mUnk_3eb4[0x1d4];
     /* 4088 */ struct Unkov003_020dce30 mUnk_4088;
     /* 428c */ struct Unkov003_020dce30 mUnk_428c;
-    /* 4490 */ UnkStruct_020dcfc4 mUnk_4490;
+    /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
     /* 44b0 */ s32 mUnk_44b0;
     /* 44b4 */ s32 mUnk_44b4;
 };
 
-extern UnkStruct_020a4b80 data_020b7b38;
+extern CCaptureBG data_020b7b38;
 extern u8 data_ov003_0211df3c[];
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
 void func_ov003_020d3254(s32 a0);
 void func_ov003_020d3394(struct Unkov003_020d3394_2 *a0);
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
-void func_ov003_020d351c(UnkStruct_ov003_0211aa30 *a0, s32 a1);
+void func_ov003_020d351c(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3724(void *a0, s32 a1);
 void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2);
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
-s32 func_ov003_020d382c(UnkStruct_ov003_0211aa30 *a0);
+s32 func_ov003_020d382c(CCaptureContext *a0);
 s32 func_ov003_020d39bc(struct Unkov003_020d39bc *a0);
 s32 func_ov003_020d3a14(struct Unkov003_020d2284 *a0);
-void func_ov003_020d38b8(UnkStruct_ov003_0211aa30 *a0);
-void func_ov003_020d3a5c(UnkStruct_ov003_0211aa30 *a0);
+void func_ov003_020d38b8(CCaptureContext *a0);
+void func_ov003_020d3a5c(CCaptureContext *a0);
 s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0);
 s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1);
 

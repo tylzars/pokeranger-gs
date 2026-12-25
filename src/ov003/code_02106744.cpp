@@ -52,8 +52,8 @@ static inline void func_ov003_02106744_inline(struct Unk020b7ab8 *p) {
     p->mUnk_14 = 0;
     p->mUnk_18 = 1;
 }
-// non-matching: regs, order: 40 words differ (first +0x7c)
-void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
+// non-matching: regs, order
+void UnkStruct_021066e4::func_v0(CStaffrollContext *a1) {
     struct Unkov003_02106744 *a = (struct Unkov003_02106744 *) a1;
     a->mUnk_222c &= ~0x80000000;
     mUnk_1c = 0;
@@ -63,7 +63,7 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     void *b = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
-        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(CActorManage &) *this,
+        func_02012934((struct Unk02012934B *) (CSkyEnvEffectManage *) &(CActorManage &) *this,
                       (struct Unk02012934_2 *) c, 1);
         func_02010668(c, b, 0);
         c->func_v5(1, 0);

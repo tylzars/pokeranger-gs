@@ -349,7 +349,7 @@ void func_ov003_02115828(struct Unkov003_02115828Y *a0, struct Unk02026704Y *a1,
 }
 
 void func_ov003_02115914(void) {
-    UnkStruct_0211c94c *v1;
+    CSkyContext *v1;
     u32 v3;
 
     v1 = data_ov003_02123148;
@@ -359,7 +359,7 @@ void func_ov003_02115914(void) {
 }
 
 void func_ov003_02115958(void) {
-    UnkStruct_0211c94c *v1;
+    CSkyContext *v1;
     u32 v3;
 
     v1 = data_ov003_02123148;

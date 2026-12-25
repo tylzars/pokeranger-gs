@@ -29,7 +29,7 @@ extern u8 data_020b9718[];
 
 u8 data_020b95cc[216];
 
-// non-matching: regs, order: 61 words differ (first +0x24)
+// non-matching: regs, order
 void func_02046f1c(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -76,11 +76,11 @@ void func_02046f1c(s32 a0, s32 a1) {
     }
     v4 = *(u8 *) ((u8 *) ((u8 *) &data_020b974c) + 0x198);
     func_ov026_020e0f3c((struct Unkov026_020e0f3c *) a1, v4, ((UnkVirtuals *) v3)->func_v29());
-    func_ov026_020e0fac((UnkStruct_020e0d54 *) a1, v1 / 0x3c);
-    func_ov026_020e0fc4((UnkStruct_020e0d54 *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0xf94));
-    func_ov026_020e0fdc((UnkStruct_020e0d54 *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
-    func_ov026_020e1034((UnkStruct_020e0d54 *) a1, *(s16 *) ((u8 *) data_020b96f8 + (v2 << 1)));
-    func_ov026_020e101c((UnkStruct_020e0d54 *) a1,
+    func_ov026_020e0fac((CMultiPlayQuestResultScene *) a1, v1 / 0x3c);
+    func_ov026_020e0fc4((CMultiPlayQuestResultScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0xf94));
+    func_ov026_020e0fdc((CMultiPlayQuestResultScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
+    func_ov026_020e1034((CMultiPlayQuestResultScene *) a1, *(s16 *) ((u8 *) data_020b96f8 + (v2 << 1)));
+    func_ov026_020e101c((CMultiPlayQuestResultScene *) a1,
                         *(u16 *) ((u8 *) (s32) func_0204b8b8((struct Unk0202272c *) (s32) ((u8 *) &data_020bcf34),
                                                              *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20)) +
                                   4));
@@ -98,7 +98,7 @@ void func_02046f1c(s32 a0, s32 a1) {
         case 3:
             break;
     }
-    func_ov026_020e0ff4((UnkStruct_020e0d54 *) a1, v5);
+    func_ov026_020e0ff4((CMultiPlayQuestResultScene *) a1, v5);
     v6 = *(u16 *) ((u8 *) (s32) func_0204b8b8((struct Unk0202272c *) (s32) ((u8 *) &data_020bcf34),
                                               *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20)) +
                    (v2 << 1) + 0xe);
@@ -106,7 +106,7 @@ void func_02046f1c(s32 a0, s32 a1) {
     if (v1 <= 0) {
         v6 = 0;
     }
-    func_ov026_020e10a4((UnkStruct_020e0d54 *) a1, v6 + v7);
+    func_ov026_020e10a4((CMultiPlayQuestResultScene *) a1, v6 + v7);
     func_ov026_020d201c((s32 *) sp74);
     v8 = (s32) sp34;
     v9 = (s32) sp74;
@@ -347,7 +347,7 @@ struct Unk020472ecS {
     /* 0e */ u16 mUnk_0e[1];
 };
 
-// non-matching: pool, regs, order: 13 words differ (first +0x8)
+// non-matching: pool, regs, order
 void func_020472ec(void) {
     s32 v1;
     s32 v2;

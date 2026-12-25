@@ -11,7 +11,7 @@ struct Unkov003_021008d8;
 struct Unkov003_02102428B;
 struct Unkov003_02103f30;
 struct Unkov003_02122cd8;
-class UnkStruct_0211c94c;
+class CSkyContext;
 
 struct Unkov003_021008d8 {
     /* 00 */ s32 mUnk_00;
@@ -59,5 +59,5 @@ void func_ov003_021008d8(struct Unkov003_02100394 *a0, struct Unkov003_021008d8 
 s32 func_ov003_02100968(struct Unkov003_02100394 *a0, struct Unk0207178c *a1);
 s32 func_ov003_02100998(struct Unkov003_021007a8 *a0, struct Unk0207178c *a1);
 void func_ov003_021009ec(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2);
-void func_ov003_02100de4(UnkStruct_0211c94c *a0, s32 a1);
-void func_ov003_02101024(UnkStruct_0211c94c *a0);
+void func_ov003_02100de4(CSkyContext *a0, s32 a1);
+void func_ov003_02101024(CSkyContext *a0);

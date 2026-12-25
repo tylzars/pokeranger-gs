@@ -1231,6 +1231,6 @@ void UnkStruct_020d301c::func_v3() {}
 
 UnkStruct_020d301c::~UnkStruct_020d301c() {}
 
-s32 UnkStruct_ov023_020d8f48::func_v8() {
+s32 CWaterEnemyObjectManage::func_v8() {
     return (s32) new CWaterEnemyObject;
 }

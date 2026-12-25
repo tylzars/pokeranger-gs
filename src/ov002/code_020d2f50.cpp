@@ -302,7 +302,7 @@ s32 CFieldScene::func_v2() {
     return r;
 }
 
-UnkStruct_020daedc::~UnkStruct_020daedc() {}
+CFieldActorEffectManage::~CFieldActorEffectManage() {}
 
 struct Unk020d6408G *CFieldContext::func_v31() {
     return (struct Unk020d6408G *) ((s32) this + 4);
@@ -961,7 +961,7 @@ static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &targ
     }
 }
 
-// non-matching: size: 8 bytes smaller (0x1b8 vs 0x1c0)
+// non-matching: size
 void func_ov002_020d3894(struct Unk0200d1d4_26 *a0, s32 a1) {
     u32 v1 __attribute__((aligned(4)));
     s32 v2;

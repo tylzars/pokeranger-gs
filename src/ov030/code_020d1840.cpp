@@ -18,7 +18,7 @@
 #include "ov030/code_020d4640_ov030.h"
 #include "unk_virtuals.h"
 
-void func_ov030_020d1840(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1) {
+void func_ov030_020d1840(CSignMemoListState *a0, struct Unk0200a910 *a1) {
     a1->func_0200a8e0();
     a1->func_0200a8f0();
     a1->func_0200a900();
@@ -94,8 +94,8 @@ static inline void func_ov030_020d1ad0_inline(struct Unkov030_020d0f5c *a0, s32 
     a0->mUnk_8c.mUnk_08 = a2;
 }
 
-// non-matching: size: 4 bytes larger (0x400 vs 0x3fc); 56 words differ (first +0xf4)
-void func_ov030_020d1ad0(UnkStruct_ov030_020d0a8c *a0) {
+// non-matching: size
+void func_ov030_020d1ad0(CSignMemoListState *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -246,7 +246,7 @@ struct Unkov030_020d21e8X {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 12 words differ (first +0x2c)
+// non-matching: regs, sched
 void func_ov030_020d21e8(struct Unkov030_020d21e8Y *a0) {
     s32 v1;
     struct Unkov030_020d21e8Z *v2;

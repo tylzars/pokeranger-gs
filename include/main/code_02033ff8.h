@@ -75,10 +75,10 @@ struct Unk02034e8cB {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_020347d0 : public CEnvEffMassPrimBase {
+class CEnvEffectSnow : public CEnvEffMassPrimBase {
 public:
-    UnkStruct_020347d0();
-    virtual ~UnkStruct_020347d0();
+    CEnvEffectSnow();
+    virtual ~CEnvEffectSnow();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

@@ -40,9 +40,9 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_02012fcc.h"
 
-inline UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
+inline CFieldTargetLine::~CFieldTargetLine() {}
 
-void UnkStruct_02125288::func_v4(CFieldContext *a1) {
+void CCommuFieldToCaptureState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_0211192cZ *) a1)->mUnk_1f68 = 0xffff;
     ((struct Unkov002_0211192cZ *) a1)->mUnk_1f6a = 0;
     ((struct Unkov002_0211192cZ *) a1)->mUnk_1f6c = 0;
@@ -746,7 +746,7 @@ void func_ov002_02111950(struct Unkov002_02111658 *a0) {
     a0->mUnk_10 = 1;
 }
 
-void UnkStruct_02125288::func_v3() {}
+void CCommuFieldToCaptureState::func_v3() {}
 
 void func_ov002_021119a8(void) {}
 
@@ -872,7 +872,7 @@ void func_ov002_02111a20(struct Unkov002_02111a20 *a0, struct Unkov002_02111a20B
 
 void CCommuFieldAreaChangeState::func_v3() {}
 
-s32 UnkStruct_02125338::func_v8() {
+s32 CCommuWarpPointManage::func_v8() {
     return (s32) new CCommuWarpPoint;
 }
 
@@ -884,7 +884,7 @@ CCommuWarpPoint::CCommuWarpPoint() {
     v1->func_v7();
 }
 
-UnkStruct_02125338::~UnkStruct_02125338() {}
+CCommuWarpPointManage::~CCommuWarpPointManage() {}
 
 struct Unk02012ae0_24 {
     /* 00 */ struct Unk02029964 *mUnk_00;

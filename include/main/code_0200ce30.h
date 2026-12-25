@@ -128,16 +128,16 @@ struct Unk0200d140C {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_020a2598B {
+class IDrawableListener {
 public:
-    UnkStruct_020a2598B() {}
+    IDrawableListener() {}
     virtual void func_v0() = 0;
 };
 
-class UnkStruct_0200ce30 : public UnkStruct_020a2598B {
+class CDLChainProcessor : public IDrawableListener {
 public:
-    UnkStruct_0200ce30() : mUnk_04(0), mUnk_08(NULL), mUnk_10(0), mUnk_18(0), mUnk_1c(1), mUnk_20(NULL) {}
-    ~UnkStruct_0200ce30();
+    CDLChainProcessor() : mUnk_04(0), mUnk_08(NULL), mUnk_10(0), mUnk_18(0), mUnk_1c(1), mUnk_20(NULL) {}
+    ~CDLChainProcessor();
     virtual void func_v0();
 
     /* 04 */ s32 mUnk_04;
@@ -150,9 +150,9 @@ public:
     /* 20 */ struct Unk01ff806cB *mUnk_20;
 };
 
-class UnkStruct_020a25e4 : public UnkStruct_020a2598B {
+class CRenderer : public IDrawableListener {
 public:
-    UnkStruct_020a25e4() : mUnk_04(0), mUnk_08(NULL), mUnk_0c(1), mUnk_10(0), mUnk_14(0) {}
+    CRenderer() : mUnk_04(0), mUnk_08(NULL), mUnk_0c(1), mUnk_10(0), mUnk_14(0) {}
     virtual void func_v0();
 
     /* 04 */ s32 mUnk_04;
@@ -165,7 +165,7 @@ public:
 struct Unk0200d078 {
     ~Unk0200d078();
 
-    /* 00 */ UnkStruct_020a25e4 mUnk_00;
+    /* 00 */ CRenderer mUnk_00;
 };
 
 struct Unk02002330_3 {

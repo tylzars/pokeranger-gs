@@ -14,7 +14,7 @@ struct Unkov023_020d33a0Z;
 struct Unk01ff8050B;
 struct Unk02012dd0Z;
 struct Unk0204f230;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 struct Unkov023_020d3420C;
 struct Unkov023_020d3d70Z;
 struct Unkov023_020d3ed0Y;
@@ -64,9 +64,9 @@ public:
     /* 338 */ s32 mUnk_338;
 };
 
-class UnkStruct_020d9364 : public CWaterActor {
+class CWaterEnvEffect : public CWaterActor {
 public:
-    virtual ~UnkStruct_020d9364();
+    virtual ~CWaterEnvEffect();
     virtual void func_v2(s32 a1);
 };
 

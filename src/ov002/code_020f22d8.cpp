@@ -1198,7 +1198,7 @@ struct Unkov002_020f2a98V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x1c)
+// non-matching: regs, sched
 s32 func_ov002_020f2a98(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1) {
     struct Unkov002_020f2a98Z *v1;
     struct Unkov002_020f2a98X *v2;
@@ -1416,4 +1416,4 @@ void func_ov002_020f2cf8(struct Unkov002_020f2cf8Y *a0, struct Unkov002_020f2cf8
 
 CFieldTargetObjectFallFloor::~CFieldTargetObjectFallFloor() {}
 
-UnkStruct_020f2f64::UnkStruct_020f2f64() {}
+CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}

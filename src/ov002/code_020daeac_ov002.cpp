@@ -22,7 +22,7 @@
 
 u8 data_ov002_02120ea4[16] = "sRideMukuhalk";
 
-UnkStruct_02120cb4::~UnkStruct_02120cb4() {}
+CFieldEventActorManage::~CFieldEventActorManage() {}
 
 UnkStruct_020db248::UnkStruct_020db248() {
     mUnk_14 = 0;
@@ -31,7 +31,7 @@ UnkStruct_020db248::UnkStruct_020db248() {
     mUnk_20 = 0;
 }
 
-void UnkStruct_020daedc::func_v3(s32 a1) {
+void CFieldActorEffectManage::func_v3(s32 a1) {
     void *v1;
     void *v2;
     void *v3;
@@ -106,7 +106,7 @@ void func_ov002_020dafd4(struct Unkov002_020dafd4 *a0) {
     a0->mUnk_20 = 0;
 }
 
-void UnkStruct_020daedc::func_v6(s32 a1) {
+void CFieldActorEffectManage::func_v6(s32 a1) {
     u32 v1;
     s32 v2;
     struct Unkov002_020db044Y *v3;
@@ -137,7 +137,7 @@ void UnkStruct_020daedc::func_v6(s32 a1) {
     } while (v6 < (u32) ((u32) ((*(s32 *) ((u8 *) this + 0x4)) + 0x1f) >> 5));
 }
 
-void UnkStruct_020daedc::func_v3() {
+void CFieldActorEffectManage::func_v3() {
     u32 v1;
     s32 v2;
     struct Unkov002_020db114Y *v3;
@@ -168,7 +168,7 @@ void UnkStruct_020daedc::func_v3() {
     } while (v6 < (u32) ((u32) ((*(s32 *) ((u8 *) this + 0x4)) + 0x1f) >> 5));
 }
 
-UnkStruct_02051784 *UnkStruct_020daedc::func_v9(s32 a1) {
+UnkStruct_02051784 *CFieldActorEffectManage::func_v9(s32 a1) {
     UnkStruct_02051784 *v1;
     s32 v2;
     s32 *v3;

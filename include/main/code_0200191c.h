@@ -23,7 +23,7 @@ struct Unk0207d1bc;
 struct Unk0207d590;
 struct Unk020a2310;
 struct Unk020b7c7c;
-class UnkStruct_02002190;
+class CBinaryFileLoadManage;
 
 struct Unk02001854 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
@@ -220,10 +220,10 @@ struct E02002190 {
     u8 pad_08[0x58];
 };
 
-class UnkStruct_02002190 {
+class CBinaryFileLoadManage {
 public:
-    UnkStruct_02002190();
-    ~UnkStruct_02002190();
+    CBinaryFileLoadManage();
+    ~CBinaryFileLoadManage();
     void func_0200236c();
     void func_02002ea4();
     virtual s32 func_v0(void *a1, s32 a2, s32 a3, s32 a4);
@@ -261,7 +261,7 @@ struct UnkStruct_02001c9c {
 };
 
 extern CIrqControl data_020aa2c4;
-extern UnkStruct_02002190 *volatile data_020aa2d4;
+extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);
 void func_02001b34(void);
@@ -281,6 +281,6 @@ struct Unk020b7c7c *func_020020a4(struct Unk020b7c7c *a0);
 void **func_020020d0(void **a0);
 void **func_02002128(void **a0);
 void func_02002150(struct Unk02002150Z *a0);
-void func_02002218(UnkStruct_02002190 *a0);
+void func_02002218(CBinaryFileLoadManage *a0);
 s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3);
-void func_02002330(UnkStruct_02002190 *a0, s32 a1);
+void func_02002330(CBinaryFileLoadManage *a0, s32 a1);

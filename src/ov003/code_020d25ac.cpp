@@ -850,13 +850,13 @@ struct Unkov003_020ff4b8_2 {
 u8 data_ov003_0211a878[8] = "Term";
 
 void func_ov003_020d25ac(struct Unkov003_020d2284_3 *a0) {
-    ((UnkStruct_ov003_0211aa30 *) a0)->func_ov003_020d2320();
+    ((CCaptureContext *) a0)->func_ov003_020d2320();
     func_ov003_020e461c((struct Unkov003_0211e230_24 *) (*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_0c,
                         (s32) * (s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v20()), (s32) 1, (s32) a0);
-    if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0)) {
-        ((UnkStruct_ov003_0211aa30 *) a0)->func_ov003_020d36c0(0, 0);
+    if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
+        ((CCaptureContext *) a0)->func_ov003_020d36c0(0, 0);
         func_ov003_020d3724(a0, 0);
-        ((UnkStruct_ov003_0211aa30 *) a0)->func_ov003_020d3754(0);
+        ((CCaptureContext *) a0)->func_ov003_020d3754(0);
         (*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_0c->mUnk_1c = 0;
     }
     func_ov003_020d2644(a0);
@@ -1268,7 +1268,7 @@ struct Unkov003_020d2644Y {
 
 extern struct Unk020b7988 data_020b7988;
 
-// non-matching: pool, regs, order: 8 words differ (first +0x30)
+// non-matching: pool, regs, order
 void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
     struct Unkov003_020d2644Y *v1;
     u32 v2;
@@ -1285,7 +1285,7 @@ void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
         v3 = &data_020b7988;
         v4 = &v1->mUnk_20;
         do {
-            if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0)) {
+            if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
                 v5 = (struct Unkov003_020edb9c *) new CCapturePokemonNormalState;
                 func_ov003_020f37b8((s32) (*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_08, (s32) v2,
                                     (s32) v1->mUnk_1c, (struct Unkov003_020f37b8Z *) v3, (FN **) v5);
@@ -1297,15 +1297,15 @@ void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
             v2++;
         } while (v2 < v1->mUnk_1c);
     }
-    if (!(struct Unkov003_0211e230_14 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0)) {
+    if (!(struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
         return;
     }
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_02021e10();
 }
 
-void UnkStruct_ov003_0211aa30::func_v12() {}
+void CCaptureContext::func_v12() {}
 
-struct Unkov003_0211de30 *UnkStruct_ov003_0211aa30::func_v20() {
+struct Unkov003_0211de30 *CCaptureContext::func_v20() {
     return &data_ov003_0211de30;
 }
 
@@ -1501,7 +1501,7 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
     func_02041adc((struct Unk02041adcZ *) &a0->mUnk_cc);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_0202215c();
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_02022058();
-    if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0)) {
+    if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
         v1 = a0->mUnk_08;
         (*v1)->mUnk_10(v1);
         a0->mUnk_08 = 0;
@@ -1561,7 +1561,7 @@ void func_ov003_020d29a0(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0x1c) = 0;
 }
 
-void UnkStruct_ov003_0211aa30::func_v4() {
+void CCaptureContext::func_v4() {
     data_020b617c.func_0202215c();
     func_ov003_020e47c0((struct Unkov003_0211e230_24 *) (*(s32 *) ((u8 *) &data_ov003_0211e224 + 0xc)));
     func_ov003_020f3464((struct Unk02012f04B *) (*(s32 *) ((u8 *) &data_ov003_0211e224 + 8)));
@@ -1571,7 +1571,7 @@ void UnkStruct_ov003_0211aa30::func_v4() {
 
 #pragma push
 #pragma dont_inline on
-void UnkStruct_ov003_0211aa30::func_v5(s32 a1) {
+void CCaptureContext::func_v5(s32 a1) {
     if (::func_ov003_020d40cc(this) != 0) {
         func_ov003_020d3198(a1);
     }
@@ -1592,7 +1592,7 @@ static inline struct Unkov003_020dd790 *func_ov003_020d2a64_inline(struct Unkov0
 
 #pragma push
 #pragma optimize_for_size on
-void UnkStruct_ov003_0211aa30::func_ov003_020d2a64(s32 a1) {
+void CCaptureContext::func_ov003_020d2a64(s32 a1) {
     if (::func_ov003_020d40cc(this)) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
         func_0201d5b4((u8 *) &data_020b4da4);
@@ -1686,11 +1686,11 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d2a64(s32 a1) {
 }
 #pragma pop
 
-s32 UnkStruct_ov003_0211aa30::func_v15() {
+s32 CCaptureContext::func_v15() {
     return 1;
 }
 
-s32 UnkStruct_ov003_0211aa30::func_v18() {
+s32 CCaptureContext::func_v18() {
     return 1;
 }
 
@@ -1818,7 +1818,7 @@ struct Unkov003_020d2a64 {
 
 s32 func_ov003_020d3208(...);
 
-void UnkStruct_ov003_0211aa30::func_ov003_020d2ec0() {
+void CCaptureContext::func_ov003_020d2ec0() {
     s32 i __attribute__((aligned(4)));
 
     if (func_v14() == 0) {
@@ -1939,7 +1939,7 @@ void func_ov003_020d2f6c(struct Unkov003_020d2a30_10 *a0) {
     }
 }
 
-s32 UnkStruct_ov003_0211aa30::func_v13() {
+s32 CCaptureContext::func_v13() {
     return 1;
 }
 
@@ -1958,7 +1958,7 @@ static inline void func_ov003_020d3198_inline(s32 o, s32 p, u8 n) {
     }
     ((s32(*)(...)) func_ov003_020e4824)(o, 0, b, n);
 }
-// non-matching: order: 12 words differ (first +0x28)
+// non-matching: order
 void func_ov003_020d3198(s32 a0) {
     if ((*(u16 *) ((u8 *) a0 + 0x28) & 2) == 0) {
         return;
@@ -1967,7 +1967,7 @@ void func_ov003_020d3198(s32 a0) {
                                func_02001d9c((s32) (((u8 *) &data_020aa19c))), 1);
 }
 
-void UnkStruct_ov003_0211aa30::func_ov003_020d3208(s32 a1) {
+void CCaptureContext::func_ov003_020d3208(s32 a1) {
     s32 v1;
     s32 v2;
 

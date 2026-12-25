@@ -32,7 +32,7 @@ void func_ov028_020d4e70(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     a0->mUnk_46c = a1;
 }
 
-void UnkStruct_ov028_020d45bc::func_ov028_020d4e9c() {
+void CDemoObject::func_ov028_020d4e9c() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -66,7 +66,7 @@ void func_ov028_020d4efc(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     a0->mUnk_476 = a1;
 }
 
-void UnkStruct_ov028_020d45bc::func_ov028_020d4f28() {
+void CDemoObject::func_ov028_020d4f28() {
     s32 v1;
     s32 v2;
     s16 v3;
@@ -102,7 +102,7 @@ void func_ov028_020d4f94(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) a0 + 0x170) = data_0209cb44[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
 }
 
-void UnkStruct_ov028_020d45bc::func_ov028_020d5000() {
+void CDemoObject::func_ov028_020d5000() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -288,7 +288,7 @@ static inline void func_ov028_020d5294_inline(s32 light, s32 mode, s32 cull, s32
     *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 0x18) | (alpha << 0x10) | misc;
 }
 
-// non-matching: regs, sched: 50 words differ (first +0xac)
+// non-matching: regs, sched
 void UnkStruct_020dd06c::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unkov028_020d5294 *a0 = (struct Unkov028_020d5294 *) this;
     struct Unkov028_020d5294D *v1;
@@ -347,9 +347,9 @@ void UnkStruct_020dd06c::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     ((UnkVirtuals *) a1)->func_v0();
 }
 
-UnkStruct_ov028_020d45bc::~UnkStruct_ov028_020d45bc() {}
+CDemoObject::~CDemoObject() {}
 
-void UnkStruct_020dd120::func_v2(s32 a1) {
+void CDemoActor::func_v2(s32 a1) {
     func_0201046c(a1);
 }
 
@@ -522,7 +522,7 @@ struct Unkov028_020d54d8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs: 11 words differ (first +0x60)
+// non-matching: regs
 static inline struct Unk0201071cF_5 *func_ov028_020d54d8_inline2(struct Unk0200fe58C_7 *a0, s32 a1) {
     return a0->mUnk_08[a1];
 }
@@ -732,7 +732,7 @@ CDemoTextureDataManage::~CDemoTextureDataManage() {
     func_ov028_020d57a4((struct Unkov028_020d57a4Z *) this);
 }
 
-// non-matching: regs: 2 words differ (first +0x4), the two parameter moves are swapped
+// non-matching: regs
 void func_ov028_020d576c(struct Unk02012ae0 *a0, s32 a1) {
     func_ov028_020d57a4((struct Unkov028_020d57a4Z *) a0);
     a0->mUnk_08 = (Unk0200ac1c *) (a1);
@@ -801,7 +801,7 @@ struct Unkov028_020d5854Z {
 extern u8 data_020ab020[];
 extern u8 data_020ab240[];
 
-// non-matching: regs: 15 words differ (first +0x14)
+// non-matching: regs
 struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a0, s32 a1) {
     struct Unkov028_020d59a0Z *v1;
     FN **v3;

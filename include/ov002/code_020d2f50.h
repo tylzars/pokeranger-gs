@@ -388,9 +388,9 @@ struct Unkov002_020d337cW;
 s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW *a1, s32 a2);
 void func_ov002_020d3660(struct Unkov002_020d3568 *a0);
 
-class UnkStruct_020daedc : public CActorEffectManage {
+class CFieldActorEffectManage : public CActorEffectManage {
 public:
-    virtual ~UnkStruct_020daedc();
+    virtual ~CFieldActorEffectManage();
     virtual void func_v3(s32 a1);
     virtual s32 func_02012868();
     virtual void func_v6(s32 a1);

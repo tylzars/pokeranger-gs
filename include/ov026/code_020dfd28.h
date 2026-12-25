@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0203e6e4.h"
 
-class UnkStruct_020dfbb0;
+class CMultiPlayQuestFailureScene;
 struct Unkov026_020d201c;
 struct Unkov026_020dfdd8;
 
@@ -16,8 +16,8 @@ struct Unkov026_020dfdd8 {
 extern char data_ov026_020e6bd0[];
 extern char data_ov026_020e6bd8[];
 
-void func_ov026_020dfdc0(UnkStruct_020dfbb0 *a0, s32 a1);
+void func_ov026_020dfdc0(CMultiPlayQuestFailureScene *a0, s32 a1);
 void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1);
-void func_ov026_020dfe18(UnkStruct_020dfbb0 *a0, struct Unkov026_020d201c a1);
-void func_ov026_020dfe38(UnkStruct_020dfbb0 *a0, s32 a1);
-void func_ov026_020e0330(UnkStruct_020dfbb0 *a0);
+void func_ov026_020dfe18(CMultiPlayQuestFailureScene *a0, struct Unkov026_020d201c a1);
+void func_ov026_020dfe38(CMultiPlayQuestFailureScene *a0, s32 a1);
+void func_ov026_020e0330(CMultiPlayQuestFailureScene *a0);

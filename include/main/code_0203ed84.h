@@ -185,13 +185,13 @@ public:
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };
 
-class UnkStruct_020a47b4 : public CDrawable {
+class CFieldTargetLine : public CDrawable {
 public:
-    UnkStruct_020a47b4() : mUnk_0c(0) {
+    CFieldTargetLine() : mUnk_0c(0) {
         mUnk_20 = 0x7fff;
         mUnk_04 = 0x7fffffff;
     }
-    virtual ~UnkStruct_020a47b4();
+    virtual ~CFieldTargetLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

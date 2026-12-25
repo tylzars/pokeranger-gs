@@ -220,7 +220,7 @@ struct Unkov002_020d9e58Y {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 11 words differ (first +0xc)
+// non-matching: regs, sched
 s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e58Y a1) {
     s32 v1;
     struct Unkov002_020d9e58B **v2;
@@ -586,7 +586,7 @@ void func_ov002_020da07c(struct Unkov002_020da07c *a0) {
 }
 
 s32 func_ov002_020da0e0(CFieldContext *a0) {
-    UnkStruct_02012934 *v1;
+    CFieldActorManage *v1;
 
     v1 = a0->mUnk_1f40;
     return !v1 ? 1 : v1->mUnk_0c;

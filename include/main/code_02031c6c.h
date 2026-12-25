@@ -90,11 +90,11 @@ struct Unk020a38f4 {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_02032458 : public CEnvEffectBase {
+class CEnvEffectGimickStorm : public CEnvEffectBase {
 public:
     void func_02032b74(s32 a1);
-    UnkStruct_02032458();
-    virtual ~UnkStruct_02032458();
+    CEnvEffectGimickStorm();
+    virtual ~CEnvEffectGimickStorm();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v5(s32 a1);

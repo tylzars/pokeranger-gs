@@ -22,7 +22,7 @@
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020ffa8c.h"
 
-UnkStruct_020a2310::UnkStruct_020a2310() : mUnk_20(0) {}
+CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 
 struct Unk020a20ec_6 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -1392,7 +1392,7 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     }
     v9 = a0->mUnk_2368;
     if (v9) {
-        delete[] (UnkStruct_020a2310 *) v9;
+        delete[] (CTextureVramBlock *) v9;
         a0->mUnk_2368 = 0;
     }
     func_0200c37c(&data_020ab014, (u32) a0->mUnk_2364);

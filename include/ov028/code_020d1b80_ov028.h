@@ -50,9 +50,9 @@ struct Unkov028_020d7844 {
     /* 454 */ s32 mUnk_454;
 };
 
-class UnkStruct_020dce60 {
+class CDemoContext {
 public:
-    ~UnkStruct_020dce60();
+    ~CDemoContext();
     virtual void *func_v0(s32 a1);
 
     /* 004 */ struct Unk0200d080 mUnk_04;
@@ -68,7 +68,7 @@ public:
 struct Unkov028_020d2ba0 {
     ~Unkov028_020d2ba0();
 
-    /* 0 */ UnkStruct_020dce60 mUnk_00;
+    /* 0 */ CDemoContext mUnk_00;
 };
 
 struct Unkov028_020d6becD {

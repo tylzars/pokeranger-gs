@@ -353,7 +353,7 @@ s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1) {
 }
 #pragma opt_common_subs reset
 
-UnkStruct_020a2310 *CFieldContext::func_ov002_020da3d8() {
+CTextureVramBlock *CFieldContext::func_ov002_020da3d8() {
     return mUnk_235c;
 }
 
@@ -361,7 +361,7 @@ s32 CFieldContext::func_ov002_020da3e4() {
     return (s32) mUnk_2360;
 }
 
-UnkStruct_020a2310 *CFieldContext::func_ov002_020da3f0() {
+CTextureVramBlock *CFieldContext::func_ov002_020da3f0() {
     return mUnk_2364;
 }
 
@@ -565,7 +565,7 @@ void func_ov002_020da68c(struct Unkov002_020da68c *a0) {
     *(u8 *) ((u8 *) *(s32 *) ((u8 *) (&data_020bd32c)) + (*(s32 *) ((u8 *) (&data_020bd32c) + 4) << 2) + 0x5d5d) = 0;
 }
 
-void *UnkStruct_020da91c::func_v14(s32 a1) {
+void *CFieldContextP::func_v14(s32 a1) {
     if (a1 == 3) {
         return data_ov002_02128ae8;
     }
@@ -724,8 +724,8 @@ void func_ov002_020dad98(struct Unkov002_020dad98 *a0, s32 a1) {
     }
 }
 
-UnkStruct_02120c58::~UnkStruct_02120c58() {}
+CFieldStationedActorDataManage::~CFieldStationedActorDataManage() {}
 
-s32 UnkStruct_02120cb4::func_v8() {
+s32 CFieldEventActorManage::func_v8() {
     return (s32) new CFieldActor();
 }

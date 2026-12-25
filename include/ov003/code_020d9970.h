@@ -93,7 +93,7 @@ public:
     /* 01e8 */ s32 mUnk_1e8;
     /* 01ec */ u8 pad_1ec[0x10];
     /* 01fc */ CActor mUnk_1fc;
-    /* 03d0 */ UnkStruct_020dae48 mUnk_3d0[4];
+    /* 03d0 */ CCapturePokemonSkill mUnk_3d0[4];
     /* 1400 */ u8 pad_1400[0x34];
     /* 1434 */ CActor mUnk_1434;
     /* 1608 */ u8 pad_1608[0x4];

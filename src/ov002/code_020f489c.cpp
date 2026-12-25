@@ -25,7 +25,7 @@ void func_ov002_020f489c(struct Unkov002_020f489cY *a0, s32 a1, s32 a2) {
 
     v1 = a0->mUnk_858;
     if (v1 == 2 || v1 == 6) {
-        ((UnkStruct_020f4290 *) a0)->func_ov002_020f4d20();
+        ((CFieldTargetObjectTreasureBox *) a0)->func_ov002_020f4d20();
     }
     if (a2 == ((UnkVirtuals *) a0)->func_v52()) {
         return;
@@ -84,7 +84,7 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
             break;
         case 2:
         case 6:
-            ((UnkStruct_020f4290 *) a0)->func_ov002_020f4d20();
+            ((CFieldTargetObjectTreasureBox *) a0)->func_ov002_020f4d20();
             break;
     }
 }
@@ -220,7 +220,7 @@ static inline void func_ov002_020f4d20_inline3(u8 a) {
     data_020b974c.mUnk_19c |= 1ULL << a;
 }
 
-s32 UnkStruct_020f4290::func_ov002_020f4d20() {
+s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     if (mUnk_92c != 0) {
         return 0;
     }
@@ -231,7 +231,7 @@ s32 UnkStruct_020f4290::func_ov002_020f4d20() {
     CFieldContext *b;
     s32 f;
     s32 i;
-    UnkStruct_02012934 *e;
+    CFieldActorManage *e;
     CActor *c;
     b = (CFieldContext *) data_ov002_021260e0;
     e = b->mUnk_1f40;

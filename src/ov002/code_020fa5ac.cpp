@@ -585,7 +585,7 @@ static inline void move020fa76c(struct Unk020108b8_4 *a0, const struct Unk020fa7
     a0->mUnk_848 = 0x20;
     func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_f0, 0x14000, 0x20, 0);
     func_02010968(a0, FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
-    func_02010a04((UnkStruct_0211d980 *) a0, 0, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
     a0->mUnk_7dc = a0->mUnk_7dc | 4;
     func_020108b8((struct Unk020108b8_8 *) a0, 2, 1);
 }
@@ -631,7 +631,7 @@ void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1) {
                     a0->mUnk_848 = 0xa;
                 }
             }
-            func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
             break;
         case 2:
             if (a0->mUnk_848 <= 0) {
@@ -865,7 +865,7 @@ struct Unkov002_020fab50Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, order: 11 words differ (first +0x9c)
+// non-matching: frame, order
 void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab50 *a1) {
     struct Unkov002_020fab50Z *v1;
     s32 v2;

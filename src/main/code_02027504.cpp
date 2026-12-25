@@ -792,12 +792,12 @@ struct Unk020a3090 data_020a3090[48] = {{0xf9, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
                                         {0x164, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
                                         {0x150, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}}};
 
-// non-matching: regs: 81 words differ (first +0xc)
+// non-matching: regs
 struct Unk02027504S3 {
     u16 a, b, c;
 };
 
-// non-matching: regs, order: 63 words differ (first +0x88)
+// non-matching: regs, order
 void func_02027504(struct Unk02027504Y *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02027504Z *v2;
@@ -921,7 +921,7 @@ struct Unk0203b518 {
     /* 84 */ s32 mUnk_84;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x1ec vs 0x1f0); 89 words differ (first +0x8)
+// non-matching: size, frame
 void func_02027848(s32 a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -993,7 +993,7 @@ void func_02027848(s32 a0, s32 a1, s32 a2) {
         *(s32 *) ((u8 *) sp8) = ((UnkStruct_02029a00 *) (a0 + 0x4e8))->func_02029a00(v13);
         *(s32 *) ((u8 *) sp8 + 4) = ((UnkStruct_02029a00 *) (a0 + 0x4e8))->func_02029a30(v13 + 1);
     }
-    v15 = (struct Unk0203b518 *) new UnkStruct_0203b518;
+    v15 = (struct Unk0203b518 *) new CEnvEffectEmitPrim;
     if (!v15) {
         return;
     }
@@ -1018,7 +1018,7 @@ void CEnvEffectEmitterBase::func_v16(s32 a1) {
     mUnk_1c = a1;
 }
 
-// non-matching: regs, sched: 3 words differ (first +0x12c)
+// non-matching: regs, sched
 void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02027a38C *a2) {
     s32 i;
     u16 v1;
@@ -1169,7 +1169,7 @@ struct Unk02033cd0 *func_020366b0(...);
 struct Unk02033cd0 *func_02036274(...);
 struct Unk02033cd0 *func_02036490(...);
 
-// non-matching: frame, regs, order: 35 words differ (first +0x0)
+// non-matching: frame, regs, order
 struct Unk02033cd0 *func_02027d7c(s32 a0, s32 a1) {
     struct Unk02096d40 *v1;
     s32 v2;
@@ -1224,7 +1224,7 @@ struct Unk02033cd0 *func_02027d7c(s32 a0, s32 a1) {
     if ((u32) (a1 + 0xfffffefa) <= 1) {
         v12 = (Unk02033cd0 *) new CEnvEffectSnowFilter;
     } else if ((u32) (a1 - 0x104) <= 1) {
-        v12 = (Unk02033cd0 *) new UnkStruct_02036274;
+        v12 = (Unk02033cd0 *) new CEnvEffectVolcanoFilter;
     } else if (a1 == 0x108) {
         v12 = (Unk02033cd0 *) new CEnvEvRecollection;
     } else if (a1 == 0x1d) {
@@ -1245,7 +1245,7 @@ struct Unk02033cd0 *func_02027d7c(s32 a0, s32 a1) {
 
 void CEnvEffectBase::func_v7(struct Unk02033348B *a1) {}
 
-// non-matching: frame, regs, order: 43 words differ (first +0x10)
+// non-matching: frame, regs, order
 void func_02027f98(void *a0) {
     u8 *v2;
     u8 *v3;
@@ -1297,7 +1297,7 @@ void func_02027f98(void *a0) {
     *(s32 *) ((u8 *) sp.b160) = *(u8 *) ((u8 *) v7 + 0x11) * 0x28 + (*(s32 *) ((u8 *) a0 + 0x87c) + 0x10);
     while (v6 < 0x54) {
         if (*(s32 *) ((u8 *) a0 + (v6 << 2) + 0x100) == 0) {
-            v10 = (struct Unk0202f6d4Z *) new UnkStruct_0202f6d4;
+            v10 = (struct Unk0202f6d4Z *) new CEnvEfParamPrim;
             v11 = v10;
             ((UnkVirtuals *) v11)->func_v6();
             v12 = v10;

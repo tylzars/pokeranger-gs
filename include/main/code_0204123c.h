@@ -137,10 +137,10 @@ struct Unk02041eb4 {
     /* 50 */ s32 mUnk_50;
 };
 
-class UnkStruct_020a4b80 : public CDrawable {
+class CCaptureBG : public CDrawable {
 public:
-    UnkStruct_020a4b80() : mUnk_44(0), mUnk_48(0), mUnk_12c(0), mUnk_12e(0), mUnk_12f(0x1f), mUnk_130(0) {}
-    virtual ~UnkStruct_020a4b80() {}
+    CCaptureBG() : mUnk_44(0), mUnk_48(0), mUnk_12c(0), mUnk_12e(0), mUnk_12f(0x1f), mUnk_130(0) {}
+    virtual ~CCaptureBG() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

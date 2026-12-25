@@ -27,7 +27,7 @@ char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
 char data_ov003_0211c2d0[4] = " ";
 char data_ov003_0211c2d4[4] = ", ";
 
-void func_ov003_020f9aec(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
+void func_ov003_020f9aec(UnkStruct_020f9344 *a0, CCaptureContext *a1) {
     u16 c;
     UnkStruct_020aa770 *g;
     struct Unk02012f04B *b;
@@ -144,7 +144,7 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_28, 8);
     a0->CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
-        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(CActorManage &) *a0, NULL, 1);
+        func_02012934((struct Unk02012934B *) (CSkyEnvEffectManage *) &(CActorManage &) *a0, NULL, 1);
     }
     b = func_0200e724((struct Unk0200e724Z *) &a0->mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_02010668(func_ov003_020f9fd4_inline(a0, 0), b, 0);
@@ -251,4 +251,4 @@ s32 CCaptureState::func_v5() {
 
 UnkStruct_020f9344::~UnkStruct_020f9344() {}
 
-UnkStruct_020fa7b8::UnkStruct_020fa7b8() {}
+CCaptureNormalState::CCaptureNormalState() {}

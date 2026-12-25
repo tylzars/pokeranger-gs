@@ -19,7 +19,7 @@
 #include "ov003/code_020e6140.h"
 #include "unk_virtuals.h"
 
-s32 UnkStruct_020dcfc4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureDeltaChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
     *(volatile s32 *) 0x4000450 = 0;
@@ -33,7 +33,7 @@ s32 UnkStruct_020dcfc4::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 3;
 }
 
-void UnkStruct_020dcfc4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v4;
     s32 (***v6)(...);
     s32 v5;
@@ -233,7 +233,7 @@ void func_ov003_020e6fc4(struct Unkov003_020e6f5c_14 *a0, s32 a1) {
     v2 = a1;
     a0->mUnk_1e4.mUnk_14 = a0->mUnk_00;
     if (!(struct Unkov003_0211e230_27 *) func_ov003_020d40cc(
-            (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_22 *) &data_ov003_0211e224).mUnk_00)) {
+            (CCaptureContext *) (*(struct Unkov003_0211e224_22 *) &data_ov003_0211e224).mUnk_00)) {
         v2 = 0;
     }
     switch (v2) {
@@ -567,7 +567,7 @@ void func_ov003_020e78f4(void *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_ov003_020dcc84::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureDeltaLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000450 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;

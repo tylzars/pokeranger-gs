@@ -441,12 +441,12 @@ void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) 
     a0->mUnk_0c = v1;
 }
 
-void UnkStruct_020a2310::func_0200be4c(s32 a1, s32 a2) {
+void CTextureVramBlock::func_0200be4c(s32 a1, s32 a2) {
     func_0200bb78((struct Unk0200bb78Z *) this, 0, a2);
     mUnk_20 = a1;
 }
 
-void UnkStruct_020a2310::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
+void CTextureVramBlock::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
     if (a3 != 0) {
         mUnk_0c = a3;
         return;
@@ -462,9 +462,9 @@ void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) a0->mUnk_0c << 3), a1, a2);
 }
 
-UnkStruct_020a2310::~UnkStruct_020a2310() {}
+CTextureVramBlock::~CTextureVramBlock() {}
 
-s32 UnkStruct_020a2310::func_v3() {
+s32 CTextureVramBlock::func_v3() {
     return mUnk_20;
 }
 

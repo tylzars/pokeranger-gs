@@ -33,7 +33,7 @@ struct Unk0204e640;
 class UnkStruct_020422a4;
 class UnkStruct_0204ba58;
 class UnkStruct_0204c264;
-class UnkStruct_0204e524;
+class CCommuFieldUpperMap;
 
 struct Unk0204b9a8 {
     /* 0 */ u8 pad_00[0x4];
@@ -184,7 +184,7 @@ public:
     /* 184 */ u8 mUnk_184[0x118];
     /* 29c */ struct Unk02016704 *mUnk_29c;
     /* 2a0 */ struct Unk0200a910 mUnk_2a0;
-    /* 2f8 */ UnkStruct_0204e524 *mUnk_2f8;
+    /* 2f8 */ CCommuFieldUpperMap *mUnk_2f8;
     /* 2fc */ s32 mUnk_2fc;
     /* 300 */ s32 mUnk_300;
     /* 304 */ s32 mUnk_304;

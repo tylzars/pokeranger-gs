@@ -272,11 +272,11 @@ s32 func_02001068(struct Unk020aa0c8 *a0) {
     return v1;
 }
 
-s32 UnkStruct_020a1cc4::func_v0(u8 *a1, s32 a2) {
+s32 CHeapP::func_v0(u8 *a1, s32 a2) {
     CHeap::func_v0(a1, a2);
 }
 
-void *UnkStruct_020a1cc4::func_v1(s32 a1, s32 a2) {
+void *CHeapP::func_v1(s32 a1, s32 a2) {
     void *v1;
 
     CHeap::func_v1(0x40, -a2);

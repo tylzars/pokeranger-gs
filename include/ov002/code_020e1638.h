@@ -10,10 +10,10 @@ struct Unkov002_020dfaa8Y;
 struct Unkov002_020e1638Y;
 struct Unkov002_020e1638Z;
 
-class UnkStruct_02121128 : public CFieldState {
+class CFieldGetoffPokemonState : public CFieldState {
 public:
-    UnkStruct_02121128() : mUnk_0c(0) {}
-    ~UnkStruct_02121128();
+    CFieldGetoffPokemonState() : mUnk_0c(0) {}
+    ~CFieldGetoffPokemonState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -33,7 +33,7 @@ public:
 struct Unkov002_020e1684 {
     ~Unkov002_020e1684();
 
-    /* 0 */ UnkStruct_02121128 mUnk_00;
+    /* 0 */ CFieldGetoffPokemonState mUnk_00;
 };
 
 struct Unkov002_020e1638Y {

@@ -25,7 +25,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02019218.h"
 
-void UnkStruct_020e0d54::func_ov026_020e2a08() {
+void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0xe, 1);
     mUnk_25d0->func_ov026_020d1478(1);
     func_02016750((struct Unk02016750 *) ((s32) this + 0x10), 0, 6,
@@ -63,7 +63,7 @@ void func_ov026_020e2aec(struct Unkov026_020e2aec *a0) {
                   3, 0, 0);
 }
 
-void UnkStruct_020e0d54::func_ov026_020e2b54() {
+void CMultiPlayQuestResultScene::func_ov026_020e2b54() {
     func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x20, 0);
 }
 

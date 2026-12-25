@@ -17,7 +17,7 @@
 #include "registers.h"
 #include "main/code_02014748.h"
 
-void UnkStruct_020347d0::func_v27(s32 a1) {
+void CEnvEffectSnow::func_v27(s32 a1) {
     switch (mUnk_7c) {
         case 0x19:
             mUnk_174 = 0x28;
@@ -178,7 +178,7 @@ struct Unk02034a9cC {
     /* 28 */ u8 pad_28[0x10];
 };
 
-// non-matching: regs: 6 words differ (first +0xc4): the v6 % 8 and a0->mUnk_194 values swap r0 and lr
+// non-matching: regs
 static inline s32 func_02034a9c_inline() {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
@@ -412,15 +412,15 @@ struct Unk02034e8cU {
     /* 08 */ s32 mUnk_08;
 };
 
-void UnkStruct_020347d0::func_v24(s32 a1) {
+void CEnvEffectSnow::func_v24(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 0, a1);
 }
 
-void UnkStruct_020347d0::func_v23(s32 a1) {
+void CEnvEffectSnow::func_v23(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 1, a1);
 }
 
-void UnkStruct_020347d0::func_v28() {}
+void CEnvEffectSnow::func_v28() {}
 
 struct Unk020a1e78_8 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -472,8 +472,8 @@ struct Unk020a1e78_8 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-// non-matching: size, frame: 120 bytes larger (0x124 vs 0xac); 52 words differ (first +0x0)
-s32 UnkStruct_020347d0::func_v2(s32 a1, struct Unk020291bcB *a2) {
+// non-matching: size, frame
+s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk020031ac v1;
     s32 v2;
     s32 v3;
@@ -543,7 +543,7 @@ s32 UnkStruct_020347d0::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return mUnk_58;
 }
 
-UnkStruct_020347d0::~UnkStruct_020347d0() {}
+CEnvEffectSnow::~CEnvEffectSnow() {}
 
 struct Unk02009064_13 {
     /* 00 */ u8 pad_00[0x28];
@@ -551,14 +551,14 @@ struct Unk02009064_13 {
     /* 2c */ struct Unk02009064_13 *mUnk_2c;
 };
 
-UnkStruct_0203550c::UnkStruct_0203550c() {
+CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnk_3d0 = 0;
     mUnk_3d4 = 0;
     mUnk_170 = 0;
     mUnk_e8 = 1;
 }
 
-void UnkStruct_0203550c::func_v30(s32 a1) {
+void CEnvEffectVolcano::func_v30(s32 a1) {
     mUnk_7c = a1;
     func_v6();
 }

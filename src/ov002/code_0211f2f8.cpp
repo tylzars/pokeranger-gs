@@ -502,7 +502,7 @@ s32 func_ov002_0211f64c(s32 *a0) {
 }
 
 s32 func_ov002_0211f668(void) {
-    UnkStruct_ov002_020df740 *v1;
+    CFieldToCaptureState *v1;
     struct Unkov002_020de3d4B *v2;
     struct Unkov002_020de3d4B *v3;
     struct Unkov002_020de3d4B *v4;

@@ -6,7 +6,7 @@
 struct Unk0202cadcB;
 struct Unk0202c210Z;
 struct Unk0209bdb8;
-class UnkStruct_0202bd88;
+class CEnvEffectLenzFlare;
 
 struct Unk0202c210Z {
     /* 0 */ s32 mUnk_00[3];
@@ -55,5 +55,5 @@ extern struct Unk0202c210Z data_0209be58;
 extern struct Unk0209bdb8 data_0209be7a;
 extern struct Unk0209bdb8 data_0209be84;
 
-void func_0202ca60(UnkStruct_0202bd88 *a0);
+void func_0202ca60(CEnvEffectLenzFlare *a0);
 extern const u16 data_0209be98[6][3];

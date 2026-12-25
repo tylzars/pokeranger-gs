@@ -146,7 +146,7 @@ s32 func_ov003_02103fb4(s32 *a0) {
 
     v1 = (struct Unkov003_0210a16c *) func_ov003_0210227c(*a0);
     if (v1) {
-        ((UnkStruct_0210fc5c *) v1)->func_ov003_021105c4();
+        ((CSkyEnemyObject *) v1)->func_ov003_021105c4();
     }
     return 0;
 }
@@ -300,7 +300,7 @@ s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
     return 0;
 }
 
-s32 UnkStruct_0210fc5c::func_v21() {
+s32 CSkyEnemyObject::func_v21() {
     CActor::func_v21();
 }
 

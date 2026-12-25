@@ -42,7 +42,7 @@ u8 data_020a8c80[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
 u8 data_020bd3f4[28];
 u8 data_020bd4e8[28];
 
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 void func_0205eaa0(Unk020bd32c *a0, s32 a1) {
     func_0205bd10_inline()->mUnk_1dc8 = func_02003234(-1);
@@ -228,7 +228,7 @@ s32 func_0205f06c(void *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: frame, pool, regs, order: 28 words differ (first +0x0)
+// non-matching: frame, pool, regs, order
 void func_0205f0d0(u8 *a0) {
     s32 v2;
 

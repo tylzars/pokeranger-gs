@@ -91,7 +91,7 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             break;
         case 3:
             if (data_020b617c.func_02021c7c(0x56) == 0) {
-                ((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)->func_v4();
+                ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_v4();
                 func_ov003_020f84e0(data_ov003_0211e228);
                 func_ov003_020d4fc0(&a1->mUnk_23b0->mUnk_60);
                 func_ov003_02112b74((CSkyUpper *) a1->mUnk_df4, 5);
@@ -169,9 +169,9 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             break;
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
-                s32 v3 = (*(UnkStruct_02002190 **) &data_020aa2d4)->mUnk_08;
-                func_02002960((struct Unk02002960Z *) (*(UnkStruct_02002190 **) &data_020aa2d4), 0, data_ov003_0211ce78,
-                              0x13e, data_ov003_0211ce24);
+                s32 v3 = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
+                func_02002960((struct Unk02002960Z *) (*(CBinaryFileLoadManage **) &data_020aa2d4), 0,
+                              data_ov003_0211ce78, 0x13e, data_ov003_0211ce24);
                 CSkyUpper *v9 = (CSkyUpper *) a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
                     func_ov003_02112be4(v9, 1);
@@ -180,7 +180,7 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                 } else {
                     func_ov003_02112be4(v9, 2);
                 }
-                func_02002960((struct Unk02002960Z *) (*(UnkStruct_02002190 **) &data_020aa2d4), v3,
+                func_02002960((struct Unk02002960Z *) (*(CBinaryFileLoadManage **) &data_020aa2d4), v3,
                               data_ov003_0211ce78, 0x14f, data_ov003_0211ce24);
                 func_ov003_0210576c(a1->mUnk_1fd0, (s8 *) data_ov003_0211ce8c);
                 a1->mUnk_e44 = 4;

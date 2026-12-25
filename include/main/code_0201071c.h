@@ -23,7 +23,7 @@ struct Unk02010a20Z;
 struct Unk02056c88Y;
 struct Unk02056c88Z;
 class CActor;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 
 struct Unk0200fe6c {
     /* 00 */ u8 pad_00[0x14];
@@ -129,4 +129,4 @@ void func_02010968(void *a0, s32 a1);
 void func_02010980(CActor *a0, struct Unk02010980_2 *a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
 void func_02010b3c(CActor *a0, struct Unk02010a20T *a1);
-void func_02010a04(UnkStruct_0211d980 *p, s32 a1, CActor *a2);
+void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2);

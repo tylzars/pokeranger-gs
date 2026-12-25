@@ -107,7 +107,7 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
     } while (v1 < 0x10);
     func_02012ae0((struct Unk02012ae0_8 *) data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
-    func_02010a04((UnkStruct_0211d980 *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
+    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     func_ov002_02105cac((struct Unk020c15a8_25 *) a1->mUnk_1f44);
     if ((func_0205c3a4(&data_020bd32c, 0xb) != 0 || func_0205c3a4(&data_020bd32c, 0x12) != 0 ||
          func_0205c3a4(&data_020bd32c, 0x13) != 0) &&

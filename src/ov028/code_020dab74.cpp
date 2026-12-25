@@ -28,14 +28,14 @@
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 
-void UnkStruct_020dd570::func_v5() {
+void CDemoWave::func_v5() {
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
         return;
     }
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 UnkStruct_020dd570::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoWave::func_v2(s32 a1, struct Unk020291bcB *a2) {
     func_ov028_020d31b0(mUnk_0c);
     *(volatile s32 *) 0x4000470 = -0x100;
     *(volatile s32 *) 0x4000470 = -0x38;
@@ -84,7 +84,7 @@ static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
     *(volatile s32 *) 0x400048c = (u16) z;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x268 vs 0x260)
+// non-matching: size, frame
 void func_ov028_020dabd8(s32 a0, FN **a1) {
     struct Unkov028_020dabd8W *p = (struct Unkov028_020dabd8W *) a0;
     struct Unkov028_020dabd8X *v1 = p->mUnk_8dc;
@@ -170,7 +170,7 @@ struct Unkov028_020daee0X {
     /* 02 */ s16 mUnk_02;
 };
 
-// non-matching: regs: 20 words differ (first +0x10)
+// non-matching: regs
 struct Unkov028_020daee0Y *func_ov028_020daee0(struct Unkov028_020daee0Y *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -213,7 +213,7 @@ struct Unkov028_020daee0Y *func_ov028_020daee0(struct Unkov028_020daee0Y *a0) {
     return a0;
 }
 
-void UnkStruct_020dd5ac::func_v5() {
+void CDemoCloud::func_v5() {
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 1) {
         return;
     }
@@ -234,8 +234,8 @@ static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
     *(volatile s32 *) 0x4000470 = z;
 }
 
-// non-matching: order: 12 words differ (first +0x8)
-s32 UnkStruct_020dd5ac::func_v2(s32 a1, struct Unk020291bcB *a2) {
+// non-matching: order
+s32 CDemoCloud::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 a0 = (s32) this;
     s32 v1;
     s32 v2;
@@ -267,8 +267,8 @@ struct Unkov028_020db01cX {
     /* 40 */ struct Unkov028_020db01cY *mUnk_40;
 };
 
-// non-matching: size, frame: 32 bytes larger (0x260 vs 0x240); 79 words differ (first +0x0)
-void UnkStruct_020dd5ac::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+// non-matching: size, frame
+void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
     s32 v1;
     struct Unkov028_020db01cX *v2;
@@ -348,7 +348,7 @@ void func_ov028_020db270(struct Unkov028_020db270 *a0) {
 
 void func_ov028_020db288(s32 *a0) {}
 
-void UnkStruct_020dd5e4::func_v2(s32 a1) {}
+void CDemoSky::func_v2(s32 a1) {}
 
 struct Unk02010668_11 {
     /* 00 */ s32 mUnk_00;
@@ -432,7 +432,7 @@ void func_ov028_020db290(struct Unkov028_020db270_3 *a0) {
     ((UnkVirtuals *) a0)->func_v9(0x80000, 0x60000);
 }
 
-void UnkStruct_020dd5e4::func_v3() {
+void CDemoSky::func_v3() {
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 1) {
         return;
     }

@@ -173,9 +173,9 @@ s32 func_ov002_020eaa3c(struct Unkov002_020eaa3cW *a0, s32 a1) {
             v6 = (v5->mUnk_130 & 0x10) != 0;
             if (v6 != 0) {
                 v5->mUnk_130 = v5->mUnk_130 & ~0x10;
-                func_02010a04((UnkStruct_0211d980 *) v4, 0, 0);
+                func_02010a04((CSkyCapturePokemon *) v4, 0, 0);
                 ((UnkVirtuals *) v4)->func_v2(a1);
-                func_02010a04((UnkStruct_0211d980 *) v4, 1, 0);
+                func_02010a04((CSkyCapturePokemon *) v4, 1, 0);
             } else {
                 ((UnkVirtuals *) v4)->func_v2(a1);
             }
@@ -190,7 +190,7 @@ void func_ov002_020eab1c(UnkStruct_0210b420 *a0, s32 a1) {
     a0->func_ov002_020eaa3c(a1);
 }
 
-// non-matching: regs, sched: 15 words differ (first +0x298), the pair of v[m] read for e->mUnk_124
+// non-matching: regs, sched
 void UnkStruct_0210b420::func_ov002_020eab28(struct Unk020031ac *a1) {
     s32 s;
     s32 z;
@@ -671,7 +671,7 @@ struct Unkov002_020eb454X {
     /* a20 */ s32 mUnk_a20;
 };
 
-void func_ov002_020eb454(struct UnkStruct_02012934 *a0, struct Unk020031ac *a1) {
+void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
     s32 v1;
     struct Unkov002_020eb454X *v3;
     s32 v4;

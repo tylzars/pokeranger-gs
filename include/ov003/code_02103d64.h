@@ -21,16 +21,16 @@ struct Unkov003_0211099c;
 struct Unkov003_02111550;
 struct Unkov003_0211159cZ;
 
-class UnkStruct_0210fc5c : public CSkyActor {
+class CSkyEnemyObject : public CSkyActor {
 public:
-    UnkStruct_0210fc5c();
+    CSkyEnemyObject();
     void func_ov003_0211019c();
     void func_ov003_02110380();
     void func_ov003_02110478();
     void func_ov003_021105c4();
     void func_ov003_021118c8();
     void func_ov003_02111c24();
-    virtual ~UnkStruct_0210fc5c();
+    virtual ~CSkyEnemyObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v21();

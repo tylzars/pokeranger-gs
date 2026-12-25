@@ -893,7 +893,7 @@ void func_0204de5c(struct Unk0204de5c *a0, s32 a1) {
 }
 
 void UnkStruct_0204c264::func_v13(s32 a1) {
-    UnkStruct_0204e524 *v1;
+    CCommuFieldUpperMap *v1;
 
     v1 = mUnk_2f8;
     if (!v1) {
@@ -907,7 +907,7 @@ s32 func_0204decc(struct Unk01ff8050B **a0) {
 }
 
 void UnkStruct_0204c264::func_v12(s32 a1, s32 a2) {
-    UnkStruct_0204e524 *v1;
+    CCommuFieldUpperMap *v1;
 
     mUnk_2fc = a1;
     mUnk_300 = a2;
@@ -1158,6 +1158,6 @@ void UnkStruct_0204c264::func_0204e45c(UnkStruct_020422a4 *a1) {
     }
 }
 
-UnkStruct_0204e524::UnkStruct_0204e524() {
+CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnk_2924 = -1;
 }

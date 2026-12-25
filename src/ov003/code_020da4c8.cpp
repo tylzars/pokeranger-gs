@@ -1311,7 +1311,7 @@ void func_ov003_020daef8(struct Unkov003_020daef8X *a0) {
     v1 = (struct Unkov003_020daef8Z *) func_0205f25c((void *) ((u8 *) &data_020bd37c), 0x6b);
     a0->mUnk_1f8 = v1;
     a0->mUnk_1dc = v1->mUnk_4c >> 1 << 0xc;
-    func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
     a0->mUnk_1e0 = 0;
     v2 = a0->mUnk_1f8;
     func_ov003_020f8dd4((struct Unkov003_020f8dd4 *) a0, v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);

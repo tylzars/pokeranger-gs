@@ -38,7 +38,7 @@ struct Unkov003_0210bec8 {
     ~Unkov003_0210bec8();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_020a3014 mUnk_04;
+    /* 04 */ CCsv2BinData mUnk_04;
 };
 
 class CSkyPlayer : public CSkyActor {

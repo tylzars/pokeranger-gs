@@ -23,7 +23,7 @@
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
-UnkStruct_02036274::~UnkStruct_02036274() {}
+CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
@@ -406,7 +406,7 @@ struct Unk02036874 {
     /* 198 */ struct Unk02036874D mUnk_198[1];
 };
 
-// non-matching: regs, order: 74 words differ (first +0x4)
+// non-matching: regs, order
 void CEnvEvRecollection::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk02036874 *a0 = (struct Unk02036874 *) this;
     FN **b1 = (FN **) a1;
@@ -728,12 +728,11 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
     ((s32(*)(...)) func_02036c80)(a0);
     for (v4 = 0; v4 < 4; v4++) {
         if ((*(struct Unk02036cfcZ_2 **) ((u8 *) a0 + (v4 << 2) + 0x104))) {
-            func_02032ed8((UnkStruct_0202cce0 *) a0, v4,
+            func_02032ed8((CEnvEffectRain *) a0, v4,
                           (*(struct Unk02036cfcZ_2 **) ((u8 *) a0 + (v4 << 2) + 0x104))->mUnk_0b,
                           (*(struct Unk02036cfcZ_2 **) ((u8 *) a0 + (v4 << 2) + 0x104))->mUnk_0c,
                           (*(struct Unk02036cfcZ_2 **) ((u8 *) a0 + (v4 << 2) + 0x104))->mUnk_12);
-            func_02032f8c((UnkStruct_0202cce0 *) a0, v4,
-                          (struct Unk02032f8cB *) (*(s32 *) ((u8 *) a0 + (v4 << 2) + 0x1a0)),
+            func_02032f8c((CEnvEffectRain *) a0, v4, (struct Unk02032f8cB *) (*(s32 *) ((u8 *) a0 + (v4 << 2) + 0x1a0)),
                           *(s32 *) ((u8 *) a0 + (v4 << 2) + 0x1b4));
             ((CEnvEffMassEmitter *) a0)->func_02037b38(v4, *(struct Unk0202cd98C **) ((u8 *) a0 + (v4 << 2) + 0x104));
         }

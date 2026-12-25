@@ -46,9 +46,9 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_021209c0 : public IFieldTouchInputListener {
+class CFieldTargetLineHandle : public IFieldTouchInputListener {
 public:
-    UnkStruct_021209c0() {
+    CFieldTargetLineHandle() {
         mUnk_94.mUnk_0c = 0x80000000;
         mUnk_94.mUnk_04 = this;
         mUnk_20 = 0;
@@ -74,7 +74,7 @@ public:
     /* 24 */ s32 mUnk_24;
     /* 28 */ CActor *mUnk_28;
     /* 2c */ CActor *mUnk_2c[17];
-    /* 70 */ UnkStruct_020a47b4 mUnk_70;
+    /* 70 */ CFieldTargetLine mUnk_70;
     /* 94 */ CFieldTouchable mUnk_94;
     /* a8 */ s32 mUnk_a8;
 };

@@ -43,7 +43,7 @@ char data_020a2710[16] = "GameSystem.cpp";
 struct Unk0200d07c data_020ab48c;
 void *data_020ab4b8;
 
-UnkStruct_0200ce30::~UnkStruct_0200ce30() {
+CDLChainProcessor::~CDLChainProcessor() {
     void *v1;
 
     v1 = mUnk_08;
@@ -134,7 +134,7 @@ void func_0200cf88(struct Unk0200ce64 *a0) {
 
 void func_0200d018(struct Unk0200ce64 *a0) {}
 
-void UnkStruct_020a25e4::func_v0() {
+void CRenderer::func_v0() {
     struct Unk0200d01cB *v1;
     struct Unk0200d01cB *v2;
 
@@ -431,7 +431,7 @@ CGameSystem::CGameSystem() {
 CGameSystem::~CGameSystem() {}
 
 s32 func_0200d648(s32 a0) {
-    ((UnkStruct_02002190 *) (a0 + 4))->~UnkStruct_02002190();
+    ((CBinaryFileLoadManage *) (a0 + 4))->~CBinaryFileLoadManage();
     func_0200119c((void *) a0);
     return a0;
 }

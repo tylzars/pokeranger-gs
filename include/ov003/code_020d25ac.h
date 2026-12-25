@@ -24,7 +24,7 @@ struct Unk0205b1f8B;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CPokemonSkill;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 struct Unkov003_020d2284;
 struct Unkov003_020d2e58Z;
 struct Unkov003_020d4d38B;
@@ -210,7 +210,7 @@ struct Unkov003_020d2284 {
     /* 0c5 */ u8 mUnk_c5;
     /* 0c6 */ u8 pad_c6[0x2];
     /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ UnkStruct_020a4b80 mUnk_cc;
+    /* 0cc */ CCaptureBG mUnk_cc;
     /* 200 */ u8 pad_200[0x4];
     /* 204 */ struct Unk020bd31c *mUnk_204;
     /* 208 */ void *mUnk_208;

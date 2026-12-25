@@ -22,7 +22,7 @@ extern u8 data_ov002_02121e80[];
 
 u8 data_ov002_02121e80[12] = {0x54, 0x6f, 0x75, 0x63, 0x68, 0x25, 0x30, 0x33, 0x64, 0, 0, 0};
 
-s32 UnkStruct_020ed9e8::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
         (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
         (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
@@ -125,7 +125,7 @@ struct Unkov002_02126158_3 {
     /* 7ac */ struct Unkov002_0211f668 *mUnk_7ac;
 };
 
-s32 UnkStruct_020ed9e8::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk0205f2b4 *v1;
     CFieldPokemon *v2;
     struct Unk0205f25c *v3;
@@ -139,7 +139,7 @@ s32 UnkStruct_020ed9e8::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void UnkStruct_020ed9e8::func_v4(CFieldContext *a1) {
+void CFieldTargetObject::func_v4(CFieldContext *a1) {
     s32 v1;
 
     v1 = mUnk_858;
@@ -149,14 +149,14 @@ void UnkStruct_020ed9e8::func_v4(CFieldContext *a1) {
     func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 1, this);
 }
 
-void UnkStruct_020ed9e8::func_v5(CFieldContext *a1) {
+void CFieldTargetObject::func_v5(CFieldContext *a1) {
     if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
         return;
     }
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
 }
 
-s32 UnkStruct_020ed9e8::func_v3(CFieldContext *a1) {
+s32 CFieldTargetObject::func_v3(CFieldContext *a1) {
     if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
         return 0;
     }
@@ -430,7 +430,7 @@ struct Unkov002_020dd0dc_2 {
     /* 920 */ struct Unkov002_020dd0dcD *mUnk_920;
 };
 
-s32 UnkStruct_020ed9e8::func_ov002_020ee90c() {
+s32 CFieldTargetObject::func_ov002_020ee90c() {
     s32 v1 = mUnk_7f4.mUnk_08;
     if (v1) {
         s32 v2 = mUnk_7f4.mUnk_0c;
@@ -810,7 +810,7 @@ struct Unk02009064_41 {
     /* 2c */ struct Unk02009064_41 *mUnk_2c;
 };
 
-UnkStruct_020eef28::UnkStruct_020eef28() {}
+CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
 struct Unkov002_020eef60B {
     /* 00 */ u8 pad_00[0x78];

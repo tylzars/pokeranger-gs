@@ -721,7 +721,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        func_02010a04((UnkStruct_0211d980 *) v1, 1, 0);
+        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
         ((UnkVirtuals *) v1)->func_v5(2, 0);
         func_ov002_020febf0((struct Unkov002_020febf0Y *) v1, (struct Unkov002_020febf0X *) &sp0, v2);
     }
@@ -799,7 +799,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = v2;
     if (v1) {
-        func_02010a04((UnkStruct_0211d980 *) v1, 1, 0);
+        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
         ((UnkVirtuals *) v1)->func_v5(2, 0);
         func_ov002_020fecac((struct Unkov002_020fecacY *) v1, (struct Unk020031ac *) &sp0);
     }
@@ -829,7 +829,7 @@ s32 func_ov002_0211dd18(struct Unkov002_0211dd18 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        func_02010a04((UnkStruct_0211d980 *) v1, 1, 0);
+        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
         ((UnkVirtuals *) v1)->func_v49(&sp0, v2);
     }
     return 0;

@@ -11,7 +11,7 @@ struct Unkov003_020d2a30_8;
 struct Unkov003_020fb218;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 struct Unkov003_020d2284;
 struct Unkov003_020f953cY;
 struct Unkov003_020fb8a8B;
@@ -26,7 +26,7 @@ public:
         mUnk_04 = a1;
         mUnk_06 = 0;
     }
-    virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
+    virtual void func_v0(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();

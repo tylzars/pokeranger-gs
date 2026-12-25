@@ -8,7 +8,7 @@ struct Unkov003_02111e08;
 struct Unkov003_02111e08B_2;
 struct Unkov003_02111d68Z;
 struct Unkov003_02111408;
-class UnkStruct_0211d438;
+class CSkyEnvEffectManage;
 struct Unk02013730;
 struct Unk020a1e78;
 struct Unkov003_02109db8A;
@@ -27,10 +27,10 @@ struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
-class UnkStruct_02111cf8 : public CActorManage {
+class CSkyShotObjectManage : public CActorManage {
 public:
-    UnkStruct_02111cf8();
-    virtual ~UnkStruct_02111cf8();
+    CSkyShotObjectManage();
+    virtual ~CSkyShotObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 

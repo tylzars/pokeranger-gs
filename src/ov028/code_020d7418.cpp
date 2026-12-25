@@ -75,7 +75,7 @@ s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_02
     return 1;
 }
 
-// non-matching: regs, sched: 10 words differ (first +0xb4)
+// non-matching: regs, sched
 void func_ov028_020d7558(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;
@@ -202,7 +202,7 @@ Unkov028_020d7844::~Unkov028_020d7844() {
 void func_ov028_020d7884(s32 a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 

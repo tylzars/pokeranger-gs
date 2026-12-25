@@ -88,7 +88,7 @@ public:
 
     /* 008 */ struct Unkov002_021120fcY *mUnk_08;
     /* 00c */ struct Unkov002_021120fcW *mUnk_0c;
-    /* 010 */ UnkStruct_021209c0 mUnk_10;
+    /* 010 */ CFieldTargetLineHandle mUnk_10;
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s32 mUnk_c0;
     /* 0c4 */ s32 mUnk_c4[1];
@@ -101,9 +101,9 @@ public:
     /* 2d8 */ s32 mUnk_2d8;
 };
 
-class UnkStruct_02125338 : public CActorManage {
+class CCommuWarpPointManage : public CActorManage {
 public:
-    virtual ~UnkStruct_02125338();
+    virtual ~CCommuWarpPointManage();
     virtual s32 func_v8();
 };
 

@@ -12,7 +12,7 @@ struct Unkov002_02110f10Z;
 struct Unkov002_02111240Z;
 struct Unkov002_02111620Z;
 
-class UnkStruct_02125198 : public UnkStruct_02121080 {
+class CCommuFieldMapJumpState : public CFieldMapJumpState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -25,10 +25,10 @@ public:
 struct Unkov002_02110f8c {
     ~Unkov002_02110f8c();
 
-    /* 0 */ UnkStruct_02125198 mUnk_00;
+    /* 0 */ CCommuFieldMapJumpState mUnk_00;
 };
 
-class UnkStruct_021251f8 : public UnkStruct_02121080 {
+class CCommuFieldClearState : public CFieldMapJumpState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -42,10 +42,10 @@ public:
 struct Unkov002_02111268 {
     ~Unkov002_02111268();
 
-    /* 0 */ UnkStruct_021251f8 mUnk_00;
+    /* 0 */ CCommuFieldClearState mUnk_00;
 };
 
-class UnkStruct_02125240 : public UnkStruct_02121080 {
+class CCommuFieldGameOverState : public CFieldMapJumpState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -59,10 +59,10 @@ public:
 struct Unkov002_02111648 {
     ~Unkov002_02111648();
 
-    /* 0 */ UnkStruct_02125240 mUnk_00;
+    /* 0 */ CCommuFieldGameOverState mUnk_00;
 };
 
-class UnkStruct_02125288 : public UnkStruct_02121080 {
+class CCommuFieldToCaptureState : public CFieldMapJumpState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -75,7 +75,7 @@ public:
 struct Unkov002_021119a8 {
     ~Unkov002_021119a8();
 
-    /* 0 */ UnkStruct_02125288 mUnk_00;
+    /* 0 */ CCommuFieldToCaptureState mUnk_00;
 };
 
 struct Unkov002_02110c58Y {

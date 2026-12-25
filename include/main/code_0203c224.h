@@ -12,7 +12,7 @@ struct Unk02030ad0B;
 struct Unk0203c61c;
 struct Unk0209bdb8;
 struct Unk0209bdd8;
-class UnkStruct_0203c7f8;
+class CEnvEffectMorpthPrimTri;
 
 struct Unk0203c61c {
     /* 00 */ u8 pad_00[0x4];

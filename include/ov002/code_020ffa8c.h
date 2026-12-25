@@ -22,10 +22,10 @@ struct Unkov002_0210026cZ;
 struct Unkov002_02100678Y;
 struct Unkov002_02100678Z;
 
-class UnkStruct_021243b8 : public UnkStruct_02012934 {
+class CFieldWildPokemonManage : public CFieldActorManage {
 public:
     using CActorManage::func_v3;
-    virtual ~UnkStruct_021243b8();
+    virtual ~CFieldWildPokemonManage();
     virtual void func_v3();
 };
 

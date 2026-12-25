@@ -67,7 +67,7 @@ struct Unkov003_020f37b8U {
 extern struct Unkov003_020f37b8U data_ov003_02122160;
 struct Unkov003_020f37b8T data_ov003_02122194[1];
 
-// non-matching: size, frame: 4 bytes smaller (0x1ac vs 0x1b0); 74 words differ (first +0x0)
+// non-matching: size, frame
 struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Unkov003_020f37b8Z *a3, FN **a4) {
     s32 v1;
     struct Unkov003_020f37b8Y *v2;
@@ -593,7 +593,7 @@ void func_ov003_020f404c(void *a0, s32 a1, struct Unkov003_020f727cB *a2) {
     } while (v1 != 0);
 }
 
-UnkStruct_0211bcb4::~UnkStruct_0211bcb4() {}
+CCapturePokemonManage::~CCapturePokemonManage() {}
 
 struct Unkov003_020f40f4_2 {
     /* 00 */ u8 pad_00[0x4];

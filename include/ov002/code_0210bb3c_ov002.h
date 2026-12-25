@@ -16,7 +16,7 @@ struct Unk020031ac;
 struct Unk02022d24Y;
 class UnkStruct_020422a4;
 class UnkStruct_0210b420;
-class UnkStruct_02121a5c;
+class CFieldTargetObjectManage;
 class CFieldWildPokemon;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
@@ -45,7 +45,7 @@ public:
     virtual void func_v2(CFieldContext *a1);
     virtual void func_v4(CFieldContext *a1);
 
-    /* 08 */ UnkStruct_0212511c mUnk_08;
+    /* 08 */ CCommuPlayerControl mUnk_08;
     /* 88 */ u8 mUnk_88;
     /* 8c */ s32 mUnk_8c;
 };
@@ -132,7 +132,7 @@ public:
     virtual s32 func_v41(s32 a1);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
 
-    /* 237c */ struct UnkStruct_02012934 *mUnk_237c;
+    /* 237c */ struct CFieldActorManage *mUnk_237c;
     /* 2380 */ u8 mUnk_2380;
     /* 2381 */ u8 pad_2381[0x3];
     /* 2384 */ s32 mUnk_2384;
@@ -149,19 +149,19 @@ public:
     /* 2438 */ struct UnkStruct_020ea1a0 mUnk_2438[4];
     /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
     /* 5168 */ UnkStruct_0210b44c mUnk_5168[4];
-    /* 5698 */ UnkStruct_02121a5c *mUnk_5698;
+    /* 5698 */ CFieldTargetObjectManage *mUnk_5698;
     /* 569c */ UnkStruct_0204ba58 *mUnk_569c;
     /* 56a0 */ CScriptData mUnk_56a0;
 };
 
 class UnkStruct_0210c978;
 
-class UnkStruct_02124f90 : public UnkStruct_021243b8 {
+class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:
     void func_ov002_0210c334(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c444(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32 a3);
-    virtual ~UnkStruct_02124f90();
+    virtual ~CCommuPokemonManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
@@ -234,7 +234,7 @@ struct Unkov002_0210c220Z {
     /* 1024 */ u8 mUnk_1024;
 };
 
-extern UnkStruct_02124f90 data_ov002_0212c838;
+extern CCommuPokemonManage data_ov002_0212c838;
 void func_ov002_0210c048(struct Unkov002_020fe6f8Z *a0, s32 a1);
 void func_ov002_0210c080(struct Unkov002_0210c080Z *a0, s32 a1);
 void func_ov002_0210c0a4(struct Unkov002_0210c0a4Z *a0, s32 a1);

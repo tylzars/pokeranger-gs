@@ -274,7 +274,7 @@ void func_02030ad0(struct Unk02030ad0 *a0, struct Unk02030ad0B *a1, s32 a2) {
 }
 
 // non-matching: size
-void UnkStruct_0203b518::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) {
+void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

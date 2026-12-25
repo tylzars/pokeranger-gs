@@ -228,11 +228,11 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_020a2310 : public CTextureBase {
+class CTextureVramBlock : public CTextureBase {
 public:
-    UnkStruct_020a2310();
+    CTextureVramBlock();
     void func_0200be4c(s32 a, s32 b);
-    virtual ~UnkStruct_020a2310();
+    virtual ~CTextureVramBlock();
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v3();
 

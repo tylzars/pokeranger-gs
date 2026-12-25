@@ -23,7 +23,7 @@
 #include "ov003/code_020ef41c.h"
 
 void CCapturePokemon::func_v3() {
-    UnkStruct_ov003_0211aa30 *a = data_ov003_0211e224;
+    CCaptureContext *a = data_ov003_0211e224;
     BOOL b;
 
     if (func_ov003_020f06f8() == 0) {
@@ -794,8 +794,7 @@ void func_ov003_020f0a7c(struct Unk020108b8_2 *a0, s32 a1) {
     struct Unkov003_020f1a0c_2 *v3;
 
     if (!(struct Unkov003_0211e230_7 *) func_ov003_020d40cc(
-            (UnkStruct_ov003_0211aa30 *) (*(struct Unkov003_0211e224_7 *) ((
-                                              struct Unkov003_0211e224_7 *) &data_ov003_0211e224))
+            (CCaptureContext *) (*(struct Unkov003_0211e224_7 *) ((struct Unkov003_0211e224_7 *) &data_ov003_0211e224))
                 .mUnk_00)) {
         a0->mUnk_148.mUnk_18 = 0x1000;
         a0->mUnk_148.mUnk_1c = 0x1000;

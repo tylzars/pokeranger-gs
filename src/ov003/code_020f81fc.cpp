@@ -34,7 +34,7 @@ void func_ov003_020f8228(struct Unkov003_0211e228 *a0, void *a1) {
     s32 v3;
 
     a0->mUnk_1c8 = 0x18;
-    a0->mUnk_1c0 = (s32) new UnkStruct_020dae48[a0->mUnk_1c8];
+    a0->mUnk_1c0 = (s32) new CCapturePokemonSkill[a0->mUnk_1c8];
     for (v2 = 0; v2 < a0->mUnk_1c8; v2++) {
         func_02052e78((struct Unk02052e78X_2 *) (a0->mUnk_1c0 + v2 * 0x40c), 0x10, (u8 *) a1);
     }

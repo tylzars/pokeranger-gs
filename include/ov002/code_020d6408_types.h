@@ -13,11 +13,11 @@
 struct Unk02002150Z;
 struct Unk02022d24Y;
 class CFieldContext;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 class UnkStruct_020422a4;
 struct NNSG2dBinaryFileHeader;
 class CFieldWildPokemon;
-class UnkStruct_020ed9e8;
+class CFieldTargetObject;
 
 void func_02002150(struct Unk02002150Z *a0);
 
@@ -41,11 +41,11 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_020a3014 : public CBinaryFile {
+class CCsv2BinData : public CBinaryFile {
 public:
-    UnkStruct_020a3014() : mUnk_18(0) {}
+    CCsv2BinData() : mUnk_18(0) {}
     s32 func_02022740();
-    virtual ~UnkStruct_020a3014();
+    virtual ~CCsv2BinData();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
@@ -83,7 +83,7 @@ struct Unk02010668;
 struct Unkov002_020f9f3cB;
 
 struct Unk02009064;
-class UnkStruct_020a2310;
+class CTextureVramBlock;
 class CFieldPartyNpc;
 struct Unk020d4140B;
 
@@ -243,8 +243,8 @@ public:
     /* 87c */ s32 mUnk_87c;
     /* 880 */ s32 mUnk_880;
     /* 884 */ s32 mUnk_884;
-    /* 888 */ UnkStruct_020a2310 *mUnk_888;
-    /* 88c */ UnkStruct_020a2310 *mUnk_88c;
+    /* 888 */ CTextureVramBlock *mUnk_888;
+    /* 88c */ CTextureVramBlock *mUnk_88c;
 };
 
 struct UnkStruct_02105db8B {
@@ -740,32 +740,32 @@ struct UnkStruct_020f6224 {
     /* 28 */ u8 pad_28[0x1c];
 };
 
-struct UnkStruct_02012934 : public CActorManage {
+struct CFieldActorManage : public CActorManage {
     CActor *func_02012dd0(u32 a);
     CActor *func_02012de8(u32 a);
 };
 
 struct UnkStruct_02012f04 {
-    UnkStruct_02012f04(struct UnkStruct_02012934 *a);
+    UnkStruct_02012f04(struct CFieldActorManage *a);
     CActor *func_02012f54();
 
-    /* 0 */ struct UnkStruct_02012934 *mUnk_00;
+    /* 0 */ struct CFieldActorManage *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
-struct UnkStruct_020eb058 : public UnkStruct_02012934 {
+struct UnkStruct_020eb058 : public CFieldActorManage {
     /* 14 */ s32 mUnk_14;
 };
 
 extern class CFieldPartyManage data_ov002_0212981c;
 
-struct UnkStruct_020eb454 : public UnkStruct_02012934 {
+struct UnkStruct_020eb454 : public CFieldActorManage {
     void func_ov002_020eb454(struct Unk020031ac *a);
 };
 
 extern class UnkStruct_021217b4 data_ov002_02129858;
 
-struct UnkStruct_020ed510B : public UnkStruct_02012934 {
+struct UnkStruct_020ed510B : public CFieldActorManage {
     void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
     void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
 
@@ -914,8 +914,8 @@ public:
     void func_ov002_020d85bc();
     void func_ov002_020d85e8(s32 a);
     void func_ov002_020d8698(s32 a);
-    UnkStruct_020a2310 *func_ov002_020da3d8();
-    UnkStruct_020a2310 *func_ov002_020da3f0();
+    CTextureVramBlock *func_ov002_020da3d8();
+    CTextureVramBlock *func_ov002_020da3f0();
     void func_ov002_020d8568(char *a, BOOL b, s32 c);
     void func_ov002_020d9f5c(BOOL a);
     void func_ov002_020d8cf8(s32 a, s32 b);
@@ -972,10 +972,10 @@ public:
     /* 1f2c */ s32 mUnk_1f2c;
     /* 1f30 */ s32 mUnk_1f30;
     /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ struct UnkStruct_02012934 *mUnk_1f38;
+    /* 1f38 */ struct CFieldActorManage *mUnk_1f38;
     /* 1f3c */ struct UnkStruct_020ed510B *mUnk_1f3c;
-    /* 1f40 */ struct UnkStruct_02012934 *mUnk_1f40;
-    /* 1f44 */ struct UnkStruct_02012934 *mUnk_1f44;
+    /* 1f40 */ struct CFieldActorManage *mUnk_1f40;
+    /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
     /* 1f48 */ CFieldUpper *mUnk_1f48;
     /* 1f4c */ CBinaryFile mUnk_1f4c;
     /* 1f64 */ s32 mUnk_1f64;
@@ -1035,11 +1035,11 @@ public:
     /* 2354 */ u8 pad_2354[0x4];
     /* 2358 */ u8 mUnk_2358;
     /* 2359 */ u8 pad_2359[0x3];
-    /* 235c */ UnkStruct_020a2310 *mUnk_235c;
-    /* 2360 */ UnkStruct_020a2310 *mUnk_2360;
-    /* 2364 */ UnkStruct_020a2310 *mUnk_2364;
-    /* 2368 */ UnkStruct_020a2310 *mUnk_2368;
-    /* 236c */ UnkStruct_020a2310 **mUnk_236c;
+    /* 235c */ CTextureVramBlock *mUnk_235c;
+    /* 2360 */ CTextureVramBlock *mUnk_2360;
+    /* 2364 */ CTextureVramBlock *mUnk_2364;
+    /* 2368 */ CTextureVramBlock *mUnk_2368;
+    /* 236c */ CTextureVramBlock **mUnk_236c;
     /* 2370 */ void *mUnk_2370;
     /* 2374 */ void *mUnk_2374;
     /* 2378 */ struct Unk02009064 *mUnk_2378;

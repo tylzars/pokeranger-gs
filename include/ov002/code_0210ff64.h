@@ -22,15 +22,15 @@ struct UnkStruct_021100d8B {
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_021250c8 : public CActorManage {
+class CCommuPlayerManage : public CActorManage {
 public:
-    virtual ~UnkStruct_021250c8();
+    virtual ~CCommuPlayerManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
 };
 
-class UnkStruct_0212511c : public UnkStruct_02124524 {
+class CCommuPlayerControl : public UnkStruct_02124524 {
 public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1);

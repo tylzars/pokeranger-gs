@@ -43,7 +43,7 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-// non-matching: regs: o r6 and x r9 vs r9 and r6 (+0x304 to +0x3a8)
+// non-matching: regs
 void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     struct Unk020d6408G *a = (struct Unk020d6408G *) a1;
 
@@ -142,7 +142,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == data_020b874c.mUnk_f58[i].mUnk_00) {
-            UnkStruct_020ed9e8 *p = func_ov002_020ed510(o, 26);
+            CFieldTargetObject *p = func_ov002_020ed510(o, 26);
             p->mUnk_08 = x++;
             p->func_02010668(r, 0);
             p->func_v9(0, 0);
@@ -169,7 +169,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     }
     func_ov002_0210dc4c(this, g);
 
-    UnkStruct_02124f90 *v6 = &data_ov002_0212c590;
+    CCommuPokemonManage *v6 = &data_ov002_0212c590;
     u32 j;
     CFieldWildPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4;

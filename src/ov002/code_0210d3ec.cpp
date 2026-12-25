@@ -32,7 +32,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         delete mUnk_5698;
         mUnk_5698 = NULL;
     }
-    mUnk_5698 = new UnkStruct_02121a5c;
+    mUnk_5698 = new CFieldTargetObjectManage;
     if (mUnk_5698 != NULL) {
         mUnk_5698->func_v3(4);
     }
@@ -84,7 +84,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
-            UnkStruct_020ed9e8 *o = mUnk_5698->func_ov002_020ed510(27);
+            CFieldTargetObject *o = mUnk_5698->func_ov002_020ed510(27);
             func_02010668(o, v6, 0);
             o->func_v7();
             o->func_02010968(0);

@@ -72,7 +72,7 @@ struct Unk020b61a4;
 struct Unk020b6208;
 class CEnvEffMassPrimBase;
 class CPokemonSkill;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 struct Unkov003_020f2674;
 struct Unkov003_020f2674B;
 struct Unkov003_020f4d64C;
@@ -469,7 +469,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ UnkStruct_020a3014 mUnk_0c;
+    /* 0c */ CCsv2BinData mUnk_0c;
 };
 
 struct Unkov003_020fd768C {

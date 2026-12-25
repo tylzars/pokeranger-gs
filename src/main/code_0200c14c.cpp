@@ -42,16 +42,16 @@ u8 data_020a2368[512] = {
 u8 data_020a2568[32] = {0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f,
                         0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f};
 
-inline UnkStruct_020a2310::UnkStruct_020a2310() : mUnk_20(0) {}
+inline CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 
 s32 func_0200c14c(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    UnkStruct_020a2310 *v2;
+    CTextureVramBlock *v2;
     void *p;
 
     v1 = 0;
     if (a1 != 0 && (p = (void *) func_0200c1f8(a0, a1, a2, a3)) != 0) {
-        v2 = new (p) UnkStruct_020a2310;
+        v2 = new (p) CTextureVramBlock;
         v1 = (s32) v2;
         v2->func_0200be4c(a1, a2);
         if (a3 != 0) {

@@ -945,7 +945,7 @@ s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0) {
     return 0;
 }
 
-UnkStruct_020dce60::~UnkStruct_020dce60() {}
+CDemoContext::~CDemoContext() {}
 
 N16CDemoColorFilter5CDrawE::N16CDemoColorFilter5CDrawE() {}
 
@@ -1141,7 +1141,7 @@ struct Unkov028_020d2fd4W {
     /* 00 */ struct Unkov028_020d2fd4Z_2 mUnk_00;
 };
 
-// non-matching: size, frame: 24 bytes smaller (0x1c4 vs 0x1dc); 85 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov028_020d2fd4(struct Unkov028_020d2fd4X_2 *a0) {
     s32 v1;
     s32 v2;

@@ -104,7 +104,7 @@ struct Unkov003_0211e230_34 {
 void func_ov003_020eafa0(struct Unkov003_020ea56cV *a0) {
     a0->mUnk_2dc = 0;
     a0->mUnk_f8.func_v9(0, 0xf0000);
-    if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)) {
+    if (func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
         func_ov003_020ea4ec(a0);
         func_02001034((s32) (struct Unk020aa0c8 *) &data_020aa0c8, 3);
         func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);

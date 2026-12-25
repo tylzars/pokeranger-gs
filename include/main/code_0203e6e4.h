@@ -52,7 +52,7 @@ struct Unk020b99f8;
 class CAnimatedDoubleDigitCounter;
 class CAnimatedQuadrupleDigitCounter;
 class CAnimatedTimeCounter;
-class UnkStruct_020d14a8;
+class CButtonStamper;
 class CActor;
 class UnkStruct_020ffee4;
 class CMultiPlayCaptureInfo;
@@ -135,9 +135,9 @@ public:
     virtual s32 func_v13();
 };
 
-class UnkStruct_020a91cc : public CScene {
+class CCaptureToFieldScene : public CScene {
 public:
-    virtual ~UnkStruct_020a91cc() {}
+    virtual ~CCaptureToFieldScene() {}
     virtual s32 func_v2();
     virtual s32 func_v13();
 };
@@ -193,10 +193,10 @@ public:
     /* 10 */ u8 pad_10[0x8];
 };
 
-class UnkStruct_020d154c : public CScene {
+class CDownloadMissionRestartScene : public CScene {
 public:
-    UnkStruct_020d154c() {}
-    virtual ~UnkStruct_020d154c();
+    CDownloadMissionRestartScene() {}
+    virtual ~CDownloadMissionRestartScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -664,12 +664,12 @@ public:
     /* 80 */ s32 mUnk_80;
 };
 
-class UnkStruct_020dfbb0 : public CMultiPlayMenuScene {
+class CMultiPlayQuestFailureScene : public CMultiPlayMenuScene {
 public:
-    UnkStruct_020dfbb0();
+    CMultiPlayQuestFailureScene();
     void func_ov026_020e0330();
     void func_ov026_020e0d40(s32 a1);
-    virtual ~UnkStruct_020dfbb0();
+    virtual ~CMultiPlayQuestFailureScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
@@ -708,9 +708,9 @@ public:
     virtual void func_v2(s32 a1);
 };
 
-class UnkStruct_020e0d54 : public CMultiPlayMenuScene {
+class CMultiPlayQuestResultScene : public CMultiPlayMenuScene {
 public:
-    UnkStruct_020e0d54();
+    CMultiPlayQuestResultScene();
     void func_ov026_020de274(struct Unk0201620cY *a1, s32 a2);
     void func_ov026_020de3ec();
     s32 func_ov026_020de4c0();
@@ -737,7 +737,7 @@ public:
     void func_ov026_020e2a84();
     void func_ov026_020e2aec();
     s32 func_ov026_020e2b70();
-    virtual ~UnkStruct_020e0d54();
+    virtual ~CMultiPlayQuestResultScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
@@ -774,7 +774,7 @@ public:
     /* 25c8 */ CAnimatedDoubleDigitCounter *mUnk_25c8;
     /* 25cc */ CAnimatedQuadrupleDigitCounter *mUnk_25cc;
     /* 25d0 */ CAnimatedTimeCounter *mUnk_25d0;
-    /* 25d4 */ UnkStruct_020d14a8 *mUnk_25d4;
+    /* 25d4 */ CButtonStamper *mUnk_25d4;
     /* 25d8 */ s32 mUnk_25d8;
     /* 25dc */ s32 mUnk_25dc;
     /* 25e0 */ u8 mUnk_25e0;
@@ -1353,10 +1353,10 @@ public:
     /* 241c */ s32 mUnk_241c;
 };
 
-class UnkStruct_ov029_020d1098 : public CScene {
+class CMultiPlayToFieldScene : public CScene {
 public:
-    UnkStruct_ov029_020d1098() {}
-    virtual ~UnkStruct_ov029_020d1098();
+    CMultiPlayToFieldScene() {}
+    virtual ~CMultiPlayToFieldScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -1383,10 +1383,10 @@ public:
     /* 10 */ u8 pad_10[0x8];
 };
 
-class UnkStruct_ov032_020d15b4 : public CScene {
+class CDownloadMissionEndScene : public CScene {
 public:
-    UnkStruct_ov032_020d15b4() {}
-    virtual ~UnkStruct_ov032_020d15b4();
+    CDownloadMissionEndScene() {}
+    virtual ~CDownloadMissionEndScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);

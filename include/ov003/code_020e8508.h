@@ -32,10 +32,10 @@ struct Unkov003_020e884c {
     /* 18 */ u8 pad_18[0x4];
     /* 1c */ struct Unkov003_020e884cB mUnk_1c;
     /* 48 */ u8 pad_48[0x84];
-    /* cc */ UnkStruct_0211b5fc mUnk_cc;
+    /* cc */ CCaptureDeltaPolygon mUnk_cc;
 };
 
-void func_ov003_020e8508(UnkStruct_0211b5fc *a0);
+void func_ov003_020e8508(CCaptureDeltaPolygon *a0);
 void func_ov003_020e8744(struct Unkov003_020e8750Y *a0);
 struct Unkov003_020e8750Y *func_ov003_020e8750(struct Unkov003_020e8750Y *a0);
 void func_ov003_020e877c(struct Unkov003_020e877cX *a0);
@@ -46,8 +46,8 @@ struct Unkov003_020e461c {
     }
 
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ UnkStruct_ov003_020dcc84 mUnk_1c[4];
-    /* cc */ UnkStruct_0211b5fc mUnk_cc;
+    /* 1c */ CCaptureDeltaLine mUnk_1c[4];
+    /* cc */ CCaptureDeltaPolygon mUnk_cc;
 };
 
 void func_ov003_020e884c(struct Unkov003_020e884c *a0);

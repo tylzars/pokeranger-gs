@@ -21,7 +21,7 @@
 #include "ov002/code_020db61c.h"
 #include "ov002/code_020de7f0.h"
 
-inline UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
+inline CFieldTargetLine::~CFieldTargetLine() {}
 
 struct func_ov002_020df450_pair {
     u16 mUnk_00;
@@ -62,7 +62,7 @@ struct func_ov002_020df450_sub {
     /* 214 */ struct func_ov002_020df450_range mUnk_214;
 };
 
-// non-matching: frame, regs, sched: pos table pointer in r4 vs on the stack, id spilled vs in fp; 38 words differ
+// non-matching: frame, regs, sched
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) (a0 + 0x350);
 
@@ -82,8 +82,8 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
                     off.mUnk_00 = 0;
                     off.mUnk_04 = 0;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
-                        s8 dx = func_ov002_020df634((UnkStruct_ov002_020df740 *) a0, r->mUnk_01);
-                        s8 dy = func_ov002_020df634((UnkStruct_ov002_020df740 *) a0, r->mUnk_01);
+                        s8 dx = func_ov002_020df634((CFieldToCaptureState *) a0, r->mUnk_01);
+                        s8 dy = func_ov002_020df634((CFieldToCaptureState *) a0, r->mUnk_01);
                         if (r->mUnk_00 == 3) {
                             dx = 0;
                         } else if (r->mUnk_00 == 2) {
@@ -112,7 +112,7 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     sub->mUnk_f0[a1].mUnk_08 = 0x3c;
 }
 
-s32 func_ov002_020df634(UnkStruct_ov002_020df740 *a0, s32 a1) {
+s32 func_ov002_020df634(CFieldToCaptureState *a0, s32 a1) {
     return (s8) (MATH_Rand16_i(&data_020c20bc, a1) - a1 / 2);
 }
 
@@ -176,9 +176,8 @@ static inline s32 func_ov002_020df760_inline(u16 a0) {
     return 0;
 }
 
-// non-matching: pool, regs, order: mov #27 and str at +0x18 vs after str r0, [sp]; r8 vs sl; r2 vs r3 at +0x154; ldr r7
-// before the switch vs inside its compare; 47 words differ
-void UnkStruct_ov002_020df740::func_v0(Unkov002_020dfaa8Y *a1) {
+// non-matching: pool, regs, order
+void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
     CFieldContext *v1;
     Unk020bd32c *v10;
     struct Unk020df450A *v3;
@@ -256,28 +255,28 @@ void UnkStruct_ov002_020df740::func_v0(Unkov002_020dfaa8Y *a1) {
     mUnk_04 = 0;
 }
 
-void UnkStruct_ov002_020df740::func_v4(CFieldContext *a1) {}
+void CFieldToCaptureState::func_v4(CFieldContext *a1) {}
 
-void UnkStruct_ov002_020df740::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
     if (a1->mUnk_1f2c < 0) {
         a1->mUnk_1f2c = 0x29;
     }
 }
 
-void UnkStruct_ov002_020df740::func_v3() {}
+void CFieldToCaptureState::func_v3() {}
 
-void UnkStruct_02121034::func_v0(CFieldContext *a1) {
-    UnkStruct_ov002_020df740::func_v0(a1);
+void CFieldToCaptureStateP::func_v0(CFieldContext *a1) {
+    CFieldToCaptureState::func_v0(a1);
     data_020b797c.mUnk_70 = 0;
 }
 
-void UnkStruct_02121080::func_v0(CFieldContext *a1) {
+void CFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_04 = 0;
     ((struct Unkov002_020dfaa8Y *) a1)->mUnk_1f64 = 0xcbbff;
     mUnk_08 = ((struct Unkov002_020dfaa8Y *) a1)->mUnk_1f1c;
 }
 
-void UnkStruct_02121080::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
     CFieldContext *g = a1;
     UnkStruct_020b61b0 *f = &data_020b61b0;
 
@@ -415,13 +414,13 @@ extern u8 data_ov002_02121098[];
 s32 func_0203f478(...);
 s32 func_020220ac(...);
 
-void UnkStruct_02121080::func_v4(CFieldContext *a1) {
+void CFieldMapJumpState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_020dfec4Z *) a1)->mUnk_1f68 = 0xffff;
     ((struct Unkov002_020dfec4Z *) a1)->mUnk_1f6a = 0;
     ((struct Unkov002_020dfec4Z *) a1)->mUnk_1f6c = 0;
     ((struct Unkov002_020dfec4Z *) a1)->mUnk_1f6e = 0;
 }
 
-void UnkStruct_02121080::func_v3() {}
+void CFieldMapJumpState::func_v3() {}
 
 Unkov002_020dfeec::~Unkov002_020dfeec() {}

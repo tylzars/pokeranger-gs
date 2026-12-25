@@ -9,7 +9,7 @@ struct Unkov002_020d8870X_2;
 struct Unkov002_020d87d4X_2;
 struct Unkov002_020d85e8Z;
 struct Unk01ff8050B;
-class UnkStruct_ov002_020df740;
+class CFieldToCaptureState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020d85bcZ;
 struct Unkov002_020d8744Z;
@@ -69,7 +69,7 @@ struct Unkov002_020df420B {
     /* 8 */ u8 pad_08[0xc];
 };
 
-class UnkStruct_ov002_020df740 : public CFieldState {
+class CFieldToCaptureState : public CFieldState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -133,12 +133,12 @@ struct Unkov002_020d8a9cZ {
 };
 
 extern u8 data_ov002_02126158[];
-extern UnkStruct_ov002_020df740 data_ov002_021261ec;
+extern CFieldToCaptureState data_ov002_021261ec;
 extern u8 data_ov002_02128ae0[];
 extern struct Unkov002_020dfeec data_ov002_02128afc;
 extern u8 data_ov002_02128b18[];
 extern u8 data_ov002_02128b94[];
-extern UnkStruct_ov002_020df740 data_ov002_02128c10;
+extern CFieldToCaptureState data_ov002_02128c10;
 extern u8 data_ov002_02128fc0[];
 extern u8 data_ov002_02129018[];
 extern u8 data_ov002_0212901c[];

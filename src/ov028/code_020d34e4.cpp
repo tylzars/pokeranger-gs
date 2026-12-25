@@ -427,10 +427,10 @@ s32 func_ov028_020d3a18(struct Unkov028_020d329c *a0) {
 
 s32 func_ov028_020d3a38(struct Unkov028_020d3a38Z *a0) {
     s32 v1;
-    UnkStruct_0211d980 *v2;
+    CSkyCapturePokemon *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (UnkStruct_0211d980 *) func_ov028_020d3228(a0->mUnk_00);
+    v2 = (CSkyCapturePokemon *) func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
         func_02010a04(v2, v1, 0);
     }
@@ -466,10 +466,10 @@ s32 func_ov028_020d3acc(s32 a0) {
 
 s32 func_ov028_020d3b04(s32 a0) {
     s32 v1;
-    UnkStruct_0211d980 *v2;
+    CSkyCapturePokemon *v2;
 
     v1 = *(s32 *) ((u8 *) a0 + 8);
-    v2 = (UnkStruct_0211d980 *) func_ov028_020d44ec(
+    v2 = (CSkyCapturePokemon *) func_ov028_020d44ec(
         (s32) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
         (s32) * (s32 *) ((u8 *) a0), (s32) * (s32 *) ((u8 *) a0 + 4));
     if (v2 != 0) {
@@ -656,8 +656,8 @@ s32 func_ov028_020d3df4(s32 a0) {
     return 0;
 }
 
-s32 UnkStruct_020dcfe4::func_v8() {
-    return (s32) new UnkStruct_ov028_020d45bc;
+s32 CDemoObjectManage::func_v8() {
+    return (s32) new CDemoObject;
 }
 
 struct Unkov028_020d3e2cZ {
@@ -890,7 +890,7 @@ void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
     a0->mUnk_14 = (struct Unk0200e470_13 *) 0xffffffff;
 }
 
-s32 UnkStruct_ov028_020d45bc::func_v21() {
+s32 CDemoObject::func_v21() {
     CActor::func_v21();
 }
 

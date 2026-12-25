@@ -119,6 +119,7 @@ src/ov026/code_020dfd28.cpp:
 // provisional: file name and boundaries
 src/ov026/code_020e08a0.cpp:
     .text       start:0x020e08a0 end:0x020e12f0
+    .data       start:0x020e6bdc end:0x020e6c80
 
 // provisional: file name and boundaries
 src/ov026/code_020e12f0.cpp:

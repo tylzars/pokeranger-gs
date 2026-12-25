@@ -143,7 +143,7 @@ struct Unk02008668 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_02008668(struct Unk02008668 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -168,7 +168,7 @@ struct Unk020086f0 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_020086f0(struct Unk020086f0 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -193,7 +193,7 @@ struct Unk02008778 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_02008778(struct Unk02008778 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -218,7 +218,7 @@ struct Unk02008800 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_02008800(struct Unk02008800 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -243,7 +243,7 @@ struct Unk02008888 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_02008888(struct Unk02008888 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -268,7 +268,7 @@ struct Unk02008910 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
+// non-matching: regs, sched
 s32 func_02008910(struct Unk02008910 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     u8 v3;
@@ -543,7 +543,7 @@ Unk02008cdcZ::~Unk02008cdcZ() {
 }
 
 void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
-    UnkStruct_02002190 *v1;
+    CBinaryFileLoadManage *v1;
     s32 v2;
 
     v1 = data_020aa2d4;
@@ -567,7 +567,7 @@ void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2) {
 
     v1 = func_02001154();
     func_0200113c(0);
-    v2 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v2 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v2)->func_v0((s32) a0 + a1 * 0x1c, a2, 0, 0);
     func_0200113c(v1);
 }

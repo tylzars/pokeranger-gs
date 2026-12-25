@@ -129,7 +129,7 @@ struct Unkov003_021005ccW {
     /* 00 */ struct Unkov003_021005ccZ_2 mUnk_00;
 };
 
-// non-matching: size, frame: 24 bytes smaller (0x1c4 vs 0x1dc); 85 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov003_021005cc(struct Unkov003_021005ccX_2 *a0) {
     s32 v1;
     s32 v2;
@@ -253,7 +253,7 @@ struct Unkov003_021007a8Z {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs, sched: 13 words differ (first +0x30)
+// non-matching: regs, sched
 s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
@@ -443,7 +443,7 @@ void func_ov003_02100a38(struct Unkov003_02100a38U *a0, s32 a1) {
     a0->mUnk_e58 = &data_ov003_021263fc;
     a0->mUnk_e5c = &data_ov003_02126420;
     a0->mUnk_2228 = data_ov003_0212653c;
-    func_ov003_021019cc((UnkStruct_0211c94c *) a0);
+    func_ov003_021019cc((CSkyContext *) a0);
     (*(struct Unkov003_02100a38U **) &data_ov003_02123148) = a0;
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_e08, 0x80);
     v1 = a0->mUnk_e54;
@@ -1313,7 +1313,7 @@ void func_ov003_02100bfc(struct Unkov003_02100bfc *a0) {
     for (v8 = 0; v8 < a0->mUnk_2274; v8++) {
         func_020091b0(&data_020aa770, a0->mUnk_2254[v8]);
     }
-    func_ov003_02101c50((UnkStruct_0211c94c *) a0);
+    func_ov003_02101c50((CSkyContext *) a0);
     func_02063264((s32) ((struct Unk020c15a8_5 *) &data_020c15a8));
     func_ov003_0210bea8((s32) ((u8 *) &data_ov003_02126308));
     (*(struct Unkov003_02123148_6 *) &data_ov003_02123148).mUnk_00 = 0;
@@ -1327,9 +1327,8 @@ static inline BOOL func_ov003_02100de4_inline_j(struct Unkov003_0211e4dc *a0) {
     return a0->mUnk_14 || a0->mUnk_34;
 }
 
-// non-matching: size: ldr [r5, #0xe1c] and ldreq [r5, #0xe3c] vs add r0, r5, #0x208 then [r0, #0xc14] and [r0, #0xc34];
-// 4 bytes smaller (0x23c vs 0x240)
-void func_ov003_02100de4(UnkStruct_0211c94c *a0, s32 a1) {
+// non-matching: size
+void func_ov003_02100de4(CSkyContext *a0, s32 a1) {
     if (a0->mUnk_e48 & 1) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
         func_ov003_02100394((struct Unkov003_02100394_2 *) &data_ov003_02122cd8, a1);
@@ -1377,7 +1376,7 @@ void func_ov003_02100de4(UnkStruct_0211c94c *a0, s32 a1) {
     }
 }
 
-void func_ov003_02101024(UnkStruct_0211c94c *a0) {
+void func_ov003_02101024(CSkyContext *a0) {
     if (a0->mUnk_222c & 2) {
         ((UnkVirtuals *) &a0->mUnk_18)->func_v3();
     }

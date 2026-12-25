@@ -185,7 +185,7 @@ static inline BOOL func_ov002_021100d8_inline4(s32 a) {
     return a == 0;
 }
 
-// non-matching: regs, order: 25 words differ (first +0x78)
+// non-matching: regs, order
 void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
     UnkStruct_020422a4 *b = (UnkStruct_020422a4 *) data_020b99f8;
@@ -383,7 +383,7 @@ struct Unkov002_0211050cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs: 7 words differ (first +0xc)
+// non-matching: regs
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
@@ -452,8 +452,8 @@ static inline void func_ov002_02110668_inline5(Unk020031ac &a, s32 b, s32 c) {
     a.mUnk_04 = c;
 }
 
-// non-matching: size: 64 bytes smaller (0x508 vs 0x548); 87 words differ (first +0x14)
-void UnkStruct_021250c8::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
+// non-matching: size
+void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     u32 b = a2->vfunc_74();
     BOOL c = data_020b98c4 == 0;
 
@@ -562,38 +562,38 @@ void UnkStruct_021250c8::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     }
 }
 
-s32 UnkStruct_021250c8::func_v8() {
+s32 CCommuPlayerManage::func_v8() {
     return (s32) new UnkStruct_0210b5bc();
 }
 
-UnkStruct_021250c8::~UnkStruct_021250c8() {}
+CCommuPlayerManage::~CCommuPlayerManage() {}
 
-void UnkStruct_021250c8::func_v6(s32 a1) {}
+void CCommuPlayerManage::func_v6(s32 a1) {}
 
-void UnkStruct_0212511c::func_v9(s32 a1) {
+void CCommuPlayerControl::func_v9(s32 a1) {
     UnkStruct_02124524::func_v9(a1);
 }
 
-u16 UnkStruct_0212511c::func_v0(u16 a1) {
+u16 CCommuPlayerControl::func_v0(u16 a1) {
     return a1 & 0xf0;
 }
 
-u16 UnkStruct_0212511c::func_v1(CFieldContext *a1, u16 a2) {
+u16 CCommuPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-s32 UnkStruct_0212511c::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 UnkStruct_0212511c::func_v3(CFieldContext *a1) {
+s32 CCommuPlayerControl::func_v3(CFieldContext *a1) {
     return 0;
 }
 
 u8 data_ov002_02125160[8] = "Proc";
 u8 data_ov002_021251b0[28] = "CommuFieldMapJumpState.cpp";
 
-void UnkStruct_02125198::func_v0(CFieldContext *a1) {
+void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
     ((struct Unkov002_02110c58Y *) a1)->mUnk_1f64 = 0xcbaff;
 }
@@ -868,7 +868,7 @@ extern u8 data_ov002_02125160[];
 extern u8 data_ov002_021251b0[];
 s32 func_02043d20(...);
 
-void UnkStruct_02125198::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     struct Unkov002_02110c74Y *v1;
     UnkStruct_020422a4 *v2;
@@ -941,7 +941,7 @@ void UnkStruct_02125198::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-void UnkStruct_02125198::func_v4(CFieldContext *a1) {
+void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_02110f10Z *) a1)->mUnk_1f68 = 0xffff;
     ((struct Unkov002_02110f10Z *) a1)->mUnk_1f6a = 0;
     ((struct Unkov002_02110f10Z *) a1)->mUnk_1f6c = 0;
@@ -955,11 +955,11 @@ void func_ov002_02110f48(struct Unkov002_02110c74 *a0) {
     a0->mUnk_10 = 4;
 }
 
-void UnkStruct_02125198::func_v3() {}
+void CCommuFieldMapJumpState::func_v3() {}
 
 Unkov002_02110f8c::~Unkov002_02110f8c() {}
 
-void UnkStruct_021251f8::func_v0(CFieldContext *a1) {
+void CCommuFieldClearState::func_v0(CFieldContext *a1) {
     if (data_020b974c.mUnk_194 == 2) {
         mUnk_10 = 6;
     } else {
@@ -980,7 +980,7 @@ static inline s32 func_ov002_02110fd4_inline(UnkStruct_020422a4 *a, s32 b) {
     return data_020b874c.mUnk_1048[b];
 }
 
-void UnkStruct_021251f8::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldClearState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v2;
@@ -1056,18 +1056,18 @@ void UnkStruct_021251f8::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-void UnkStruct_021251f8::func_v4(CFieldContext *a1) {
+void CCommuFieldClearState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_02111240Z *) a1)->mUnk_1f68 = 0xffff;
     ((struct Unkov002_02111240Z *) a1)->mUnk_1f6a = 0;
     ((struct Unkov002_02111240Z *) a1)->mUnk_1f6c = 0;
     ((struct Unkov002_02111240Z *) a1)->mUnk_1f6e = 0;
 }
 
-void UnkStruct_021251f8::func_v3() {}
+void CCommuFieldClearState::func_v3() {}
 
 Unkov002_02111268::~Unkov002_02111268() {}
 
-void UnkStruct_02125240::func_v0(CFieldContext *a1) {
+void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
     mUnk_14 = 0;
     data_020b874c.mUnk_f90 = 0;
@@ -1078,7 +1078,7 @@ void UnkStruct_02125240::func_v0(CFieldContext *a1) {
     a1->func_v11(-1)->func_ov002_02100c18();
 }
 
-void UnkStruct_02125240::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldGameOverState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v3;
@@ -1177,18 +1177,18 @@ void UnkStruct_02125240::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-void UnkStruct_02125240::func_v4(CFieldContext *a1) {
+void CCommuFieldGameOverState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_02111620Z *) a1)->mUnk_1f68 = 0xffff;
     ((struct Unkov002_02111620Z *) a1)->mUnk_1f6a = 0;
     ((struct Unkov002_02111620Z *) a1)->mUnk_1f6c = 0;
     ((struct Unkov002_02111620Z *) a1)->mUnk_1f6e = 0;
 }
 
-void UnkStruct_02125240::func_v3() {}
+void CCommuFieldGameOverState::func_v3() {}
 
 Unkov002_02111648::~Unkov002_02111648() {}
 
-void UnkStruct_02125288::func_v0(CFieldContext *a1) {
+void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
 }
 
@@ -1229,7 +1229,7 @@ struct Unkov002_02111658G {
 
 void func_ov002_02111950(struct Unkov002_02111658 *a0);
 
-void UnkStruct_02125288::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
     s32 v3;

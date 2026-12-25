@@ -7,20 +7,20 @@ struct Unk020108b8_11;
 struct Unk020c15a8_12;
 struct Unkov025_020d1404Z_2;
 struct Unk01ff8050B;
-class UnkStruct_0211d980;
+class CSkyCapturePokemon;
 class CFieldPartyNpc;
-class UnkStruct_ov025_020d15fc;
+class CDoubleScreenObject;
 struct Unkov025_020d1fc8;
 struct Unkov025_020d25f8;
-class UnkStruct_020d284c;
+class CDoubleScreenContext;
 struct Unkov025_020d0b0c;
 struct Unkov025_020d0fb0Z;
 struct Unkov025_020d10b0Z;
 
-class UnkStruct_020d29b0 : public CActorManage {
+class CDoubleScreenObjectManage : public CActorManage {
 public:
-    UnkStruct_020d29b0() : mUnk_14(-1) {}
-    virtual ~UnkStruct_020d29b0();
+    CDoubleScreenObjectManage() : mUnk_14(-1) {}
+    virtual ~CDoubleScreenObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 
@@ -37,7 +37,7 @@ struct Unkov025_020d10b0Z {
     /* 4 */ s32 mUnk_04;
 };
 
-extern class UnkStruct_020d284c *data_ov025_020d2b00;
+extern class CDoubleScreenContext *data_ov025_020d2b00;
 extern struct Unkov025_020d1fc8 data_ov025_020d2b50;
 extern u8 data_ov025_020d2c60[];
 
@@ -77,7 +77,7 @@ s32 func_ov025_020d1390(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13ac(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13cc(struct Unkov025_020d0b0c *a0);
 struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s32 a2);
-void func_ov025_020d17a8(UnkStruct_ov025_020d15fc *a0);
+void func_ov025_020d17a8(CDoubleScreenObject *a0);
 
 struct Unkov025_020d0e30;
 struct Unkov025_020d0f00;

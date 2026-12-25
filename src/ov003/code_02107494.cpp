@@ -66,7 +66,7 @@ struct Unkov003_02107494T {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x11c vs 0x120); 29 words differ (first +0x14)
+// non-matching: size, frame
 struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_02107494Z *a1) {
     struct Unkov003_02107494X *v1;
     struct Unkov003_02107494W_2 *v2;
@@ -92,7 +92,7 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
         sp8.mUnk_04 = v5->mUnk_04;
         sp8.mUnk_06 = v6;
         sp8.mUnk_08 = 0;
-        v7 = (struct Unkov003_02107494U *) new UnkStruct_0211d980;
+        v7 = (struct Unkov003_02107494U *) new CSkyCapturePokemon;
         v8 = (struct Unkov003_02107494U *) new CCapturePokemonNormalState;
         func_ov003_020f3968((s32) v2, (s32) v4, (s32) v3, (struct Unkov003_020f3968Z *) &sp8, (FN **) v8, (s32) v7);
         ((UnkVirtuals *) v7)->func_v10(v5->mUnk_08);

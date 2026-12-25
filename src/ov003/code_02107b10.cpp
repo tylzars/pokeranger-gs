@@ -35,7 +35,7 @@ typedef s32 (*FN)(...);
 
 u8 data_ov003_0211d00c[12] = "gameover";
 
-// non-matching: frame, regs, order: 99 words differ (first +0x18)
+// non-matching: frame, regs, order
 void func_ov003_02107b10(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -152,11 +152,11 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
     return data_ov003_0211e228;
 }
 
-// non-matching: size, frame: 20 bytes smaller (0x1ac vs 0x1c0); 82 words differ (first +0x0)
+// non-matching: size, frame
 struct P7e20 {
     s32 x, y;
 };
-// non-matching: regs, sched: 12 words differ (first +0x8c)
+// non-matching: regs, sched
 void func_ov003_02107e20(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -198,7 +198,7 @@ void func_ov003_02107e20(s32 a0, s32 a1) {
             if (v3 != 0) {
                 return;
             }
-            func_ov003_02101c00((UnkStruct_0211c94c *) a1);
+            func_ov003_02101c00((CSkyContext *) a1);
             if (*(s32 *) ((u8 *) a1 + 0x2250) == 0) {
                 *(s32 *) ((u8 *) a1 + 0xe44) = 1;
             } else {
@@ -1214,7 +1214,7 @@ struct Unkov003_02126550_2 {
     /* 2c */ u8 pad_2c[0x5c];
 };
 
-void CSkyEventFlightState::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     struct Unkov003_0210803cB *v2 = (struct Unkov003_0210803cB *) a1;
     struct Unk020b617c_19 *v1;
 
@@ -1298,7 +1298,7 @@ CSkyEventFlightState::~CSkyEventFlightState() {}
 
 CSkyExitState::CSkyExitState() {}
 
-void CSkyExitState::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyExitState::func_v0(CStaffrollContext *a1) {
     ((struct Unkov003_02108268 *) a1)->mUnk_e48 = ((struct Unkov003_02108268 *) a1)->mUnk_e48 & ~1;
 }
 
@@ -1326,7 +1326,7 @@ CSkyExitState::~CSkyExitState() {}
 
 CSkyMenuState::CSkyMenuState() {}
 
-void CSkyMenuState::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     func_ov003_02101ce0(a1);
     MIi_CpuClear16(0, (void *) ((s32) this + 0x364), 0x600);
     *(s32 *) ((u8 *) this + 0x360) = 0;

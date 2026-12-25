@@ -353,7 +353,7 @@ struct Unkov002_0211e6b8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs: 5 words differ (first +0x4)
+// non-matching: regs
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     struct Unkov002_0211e6b8B *v1;
     struct Unkov002_0211da90_3 *v2;
@@ -469,7 +469,7 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
     v2 = v1 + 0x3f4;
     v3 = *(s32 *) ((u8 *) a0 + 4);
     ((UnkVirtuals *) v1)->func_v5(2, 0);
-    func_02010a04((UnkStruct_0211d980 *) v1, 1, 0);
+    func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
     ((UnkVirtuals *) v1)->func_v12(v2 + 0x400, v3);
     *(s32 *) ((u8 *) v1 + 0xbac) = *(s32 *) ((u8 *) v1 + 0x7f4);
     *(s32 *) ((u8 *) v1 + 0xbb0) = *(s32 *) ((u8 *) v2 + 0x404);
@@ -894,7 +894,7 @@ struct Unkov002_0212669c_2 {
     /* a0 */ s32 mUnk_a0;
 };
 
-// non-matching: regs, sched: 13 words differ (first +0x0)
+// non-matching: regs, sched
 s32 func_ov002_0211eda8(struct Unkov002_0211eda8_2 *a0) {
     data_ov002_0212669c.mUnk_53 = 1;
     data_ov002_0212669c.mUnk_74 = data_ov002_0212669c.mUnk_52 = 0;
@@ -910,7 +910,7 @@ struct Unkov002_0211ede4 {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs: 9 words differ (first +0x0)
+// non-matching: regs
 s32 func_ov002_0211ede4(struct Unkov002_0211ede4 *a0) {
     data_ov002_0212669c.mUnk_53 = 2;
     data_ov002_0212669c.mUnk_98 = a0->mUnk_00;
@@ -997,7 +997,7 @@ s32 func_ov002_0211ee90(struct Unkov002_0211ee90 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     s32 v4 = a0->mUnk_0c;
-    UnkStruct_ov002_020df740 *p = &data_ov002_021261ec;
+    CFieldToCaptureState *p = &data_ov002_021261ec;
     struct Unk020031ac b0;
     struct Unk020031ac *v6 =
         ((struct Unk020031ac * (*) (void *) )(*(struct Unk01ff8050B **) p->mUnk_7ac)->mUnk_2c)(p->mUnk_7ac);
@@ -1035,7 +1035,7 @@ struct Unkov002_0211ef40 {
 extern u8 data_ov002_021266a0[];
 extern u8 data_ov002_021266a4[];
 
-// non-matching: frame, order: 5 words differ (first +0x28)
+// non-matching: frame, order
 s32 func_ov002_0211ef40(struct Unkov002_0211ef40 *a0) {
     s32 v1;
 

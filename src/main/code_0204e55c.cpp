@@ -31,17 +31,17 @@ char data_020a7ef8[4] = "%s";
 char data_020a7efc[12] = "%s%d%s%s%s";
 u8 data_020b9960[64];
 
-UnkStruct_0204e524::~UnkStruct_0204e524() {}
+CCommuFieldUpperMap::~CCommuFieldUpperMap() {}
 
-void UnkStruct_0204e524::func_v6(s32 a1, s32 a2) {
+void CCommuFieldUpperMap::func_v6(s32 a1, s32 a2) {
     CFieldUpperMap::func_v6(a1, a2);
 }
 
-void UnkStruct_0204e524::func_v7(s32 a1, s32 a2) {
+void CCommuFieldUpperMap::func_v7(s32 a1, s32 a2) {
     CFieldUpperMap::func_v7(a1, a2);
 }
 
-void UnkStruct_0204e524::func_v8(s32 a1) {
+void CCommuFieldUpperMap::func_v8(s32 a1) {
     CFieldUpperMap::func_v8(a1);
 }
 
@@ -339,7 +339,7 @@ extern struct Unk020b974c_2 data_020b974c;
 extern struct Unk020bcf34 data_020bcf34;
 s32 func_02043d20(...);
 
-// non-matching: size: 44 bytes smaller (0x200 vs 0x22c); 49 words differ (first +0x70)
+// non-matching: size
 static inline BOOL h_(u64 f, u64 m) {
     return (f & m) != 0;
 }
@@ -353,7 +353,7 @@ static inline BOOL i_(u64 f, u64 m) {
     }
     return FALSE;
 }
-// non-matching: size: 0x220 vs 0x22c, 37 words differ (first +0x78)
+// non-matching: size
 void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     struct Unk020b99f8_2 *v1;
     s32 v2;

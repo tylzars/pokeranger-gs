@@ -22,11 +22,11 @@
 
 void func_ov003_02112084(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v1;
-    UnkStruct_0211c94c *v2;
+    CSkyContext *v2;
     s32 v3;
 
     v1 = (s32) a0 + 0x18;
-    v2 = (UnkStruct_0211c94c *) (*(s32 *) ((u8 *) &data_ov003_02123148));
+    v2 = (CSkyContext *) (*(s32 *) ((u8 *) &data_ov003_02123148));
     v3 = v1 + ((s32) a1 << 5);
     *(s32 *) ((u8 *) v3 + 8) = a2;
     *(s32 *) ((u8 *) v1 + ((s32) a1 << 5)) = 0;
@@ -120,7 +120,7 @@ void func_ov003_02112160(s32 a0, s32 a1, struct Unk020031ac a2, struct Unk020031
     v1->mUnk_29c = v11;
 }
 
-UnkStruct_02111cf8::~UnkStruct_02111cf8() {}
+CSkyShotObjectManage::~CSkyShotObjectManage() {}
 
 struct Unk020a1e78_32 {
     /* 00 */ s32 (*mUnk_00)(...);

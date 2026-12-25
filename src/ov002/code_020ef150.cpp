@@ -254,7 +254,7 @@ struct Unk02052da4_36 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-UnkStruct_020eef28::~UnkStruct_020eef28() {}
+CFieldTargetObjectSwitchOnce::~CFieldTargetObjectSwitchOnce() {}
 
 CFieldTargetObjectSwitchPress::CFieldTargetObjectSwitchPress() {}
 
@@ -1090,7 +1090,7 @@ struct Unkov002_020efa18S {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-// non-matching: sched: 4 words differ (first +0xa8)
+// non-matching: sched
 void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18W *a1) {
     s16 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -1276,9 +1276,9 @@ s32 func_ov002_020efc54(struct Unkov002_020edc20_5 *a0, s32 a1, s32 a2) {
 
 CFieldTargetObjectDoorCoupledWithSwitch::~CFieldTargetObjectDoorCoupledWithSwitch() {}
 
-UnkStruct_020efd8c::UnkStruct_020efd8c() {}
+CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
-void UnkStruct_020efd8c::func_v2(s32 a1) {
+void CFieldTargetObjectBossZone::func_v2(s32 a1) {
     func_0201046c(a1);
     func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
                         (struct Unkov002_020ec880Z *) ((s32) this + 0x804), 1);

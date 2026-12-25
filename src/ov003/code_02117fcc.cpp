@@ -84,7 +84,7 @@ void CSkyEventFlightState::func_ov003_02118014(struct Unkov003_0210a16c *a1, str
     func_ov003_0210c6e4((struct Unkov003_0210a16c *) (*(s32 *) ((u8 *) this + 4)), 1);
 }
 
-void UnkStruct_0211dcbc::func_v0(struct Unkov003_0211806cB *a1) {
+void CSkyGamePlayerControl::func_v0(struct Unkov003_0211806cB *a1) {
     s32 v1;
 
     v1 = 0;
@@ -104,7 +104,7 @@ void UnkStruct_0211dcbc::func_v0(struct Unkov003_0211806cB *a1) {
     func_ov003_021181a0(a1, v1);
 }
 
-void UnkStruct_0211dcbc::func_ov003_021181a0(struct Unkov003_0211806cB *a1, s32 a2) {
+void CSkyGamePlayerControl::func_ov003_021181a0(struct Unkov003_0211806cB *a1, s32 a2) {
     struct Unkov003_02122cd8 *p = data_ov003_02122cd8;
     s32 v1 = p->mUnk_58;
     s32 v2 = p->mUnk_5c;
@@ -224,7 +224,7 @@ void func_ov003_021180d4(struct Unkov003_0211806c *a0, s32 a1, s32 a2) {
             v2->mUnk_8a4 = 1;
         }
     }
-    ((UnkStruct_0211dcbc *) a0)->func_ov003_021181a0((struct Unkov003_0211806cB *) a1, 1);
+    ((CSkyGamePlayerControl *) a0)->func_ov003_021181a0((struct Unkov003_0211806cB *) a1, 1);
     if (a2 != 0) {
         a0->mUnk_30 += 0x333;
         if (a0->mUnk_30 > a0->mUnk_34) {
@@ -265,7 +265,7 @@ struct Unkov003_02118410X {
     /* 0d */ u8 mUnk_0d;
 };
 
-// non-matching: order: 29 words differ (first +0x34)
+// non-matching: order
 s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     struct Unkov003_02118410X *v1;
     struct Unkov003_02118410Z **v2;
@@ -1202,14 +1202,14 @@ struct Unkov003_02118794B {
 
 extern u8 data_ov003_0211dce4[];
 
-inline UnkStruct_0211c94c::~UnkStruct_0211c94c() {}
+inline CSkyContext::~CSkyContext() {}
 
 void func_ov003_02118794(struct Unkov003_02118794 *a0) {
     struct Unkov003_02118794B *v1;
 
     func_02002960((*(struct Unk020aa2d4_13 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dd58), 0x94,
                   data_ov003_0211dce4);
-    v1 = (struct Unkov003_02118794B *) new UnkStruct_0211dda0;
+    v1 = (struct Unkov003_02118794B *) new CStaffrollContext;
     a0->mUnk_14 = v1;
     a0->mUnk_10 = (int **) (((UnkVirtuals *) v1)->func_v6(5));
     a0->mUnk_14->mUnk_e40 = 5;
@@ -1239,7 +1239,7 @@ void CStaffrollScene::func_v12() {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x14))(v1);
     v2 = *(s32 *) ((u8 *) this + 0x14);
     if (v2 != 0) {
-        delete (UnkStruct_0211c94c *) v2;
+        delete (CSkyContext *) v2;
         *(s32 *) ((u8 *) this + 0x14) = 0;
     }
     *(s32 *) ((u8 *) this + 0x14) = 0;

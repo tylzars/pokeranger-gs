@@ -271,8 +271,7 @@ struct Unk020555d0T {
     u16 mUnk_00[4];
 };
 
-// non-matching: regs, order: 42 words differ (first +0x8), the scaled index and the data pointer are loaded in another
-// order
+// non-matching: regs, order
 struct Unk020555d0D *func_020555d0(struct Unk020555d0 *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     s32 v1;
     void *v2;
@@ -525,7 +524,7 @@ struct Unk020559c0W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 4 bytes smaller (0x140 vs 0x144)
+// non-matching: size
 void func_020559c0(struct Unk020559c0 *a0, s32 a1, s16 a2) {
     s32 v1;
     void *v2;
@@ -695,9 +694,9 @@ void func_02055bec(struct Unk020570ecW *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     func_02054710((struct Unk02054710 *) a0, (void *) (v3 + v1), 0);
 }
 
-void func_02055d44(CPokemonSkill *a0, UnkStruct_0211d980 *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8) {
+void func_02055d44(CPokemonSkill *a0, CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8) {
     a0->mUnk_14 = a8;
-    func_020542f0((struct Unk020542f0 *) a0, (UnkStruct_0211d980 *) a1);
+    func_020542f0((struct Unk020542f0 *) a0, (CSkyCapturePokemon *) a1);
     a0->mUnk_16 = 0;
     a0->func_02053fac();
     func_02055b04((struct Unk02055b04 *) a0, a2, a3, a4, a5, a6, a7);

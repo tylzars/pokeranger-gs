@@ -334,7 +334,7 @@ s32 CCapturePlayer::func_ov003_020e5dec() {
 
     v0 = (CCaptureStylerLine *) this;
     if (v0->mUnk_48 == 3) {
-        if ((((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)->mUnk_1c & 7) == 0) {
+        if ((((CCaptureContext *) data_ov003_0211e224.mUnk_00)->mUnk_1c & 7) == 0) {
             v1 = v0->mUnk_49 + 1;
             v2 = v1 & 0xff;
             v0->mUnk_49 = v1;

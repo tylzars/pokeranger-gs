@@ -163,7 +163,7 @@ void func_02025fc4(struct Unk020b6468_17 *a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void UnkStruct_0202f6d4::func_v12(s32 a1) {
+void CEnvEfParamPrim::func_v12(s32 a1) {
     mUnk_9e = a1;
 }
 
@@ -201,7 +201,7 @@ void func_02026044(struct Unk02026044_2 *a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void UnkStruct_0202f6d4::func_v13(s32 a1) {
+void CEnvEfParamPrim::func_v13(s32 a1) {
     mUnk_f8 = 1;
     mUnk_104 = a1;
 }

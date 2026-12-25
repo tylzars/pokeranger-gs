@@ -92,7 +92,7 @@ s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-// non-matching: regs, sched: 28 words differ (first +0xac): register choice around the clamp of the second value
+// non-matching: regs, sched
 s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov003_0210919cX *t = (struct Unkov003_0210919cX *) a0;
     s32 v1;
@@ -135,7 +135,7 @@ s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-// non-matching: regs, order: 35 words differ (first +0x10)
+// non-matching: regs, order
 void func_ov003_0210945c(s32 a0) {
     u16(*v2)[32];
     u16 *v6;
@@ -343,7 +343,7 @@ struct Unkov003_021095c4D {
     /* 8c */ s16 mUnk_8c;
 };
 
-void CSkyCaptureAddBrowserState::func_v0(UnkStruct_0211dda0 *p1) {
+void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     struct Unkov003_021095c4 *a0 = (struct Unkov003_021095c4 *) this;
     struct Unkov003_021095c4B *a1 = (struct Unkov003_021095c4B *) p1;
     struct Unkov028_020dd188 *v2;

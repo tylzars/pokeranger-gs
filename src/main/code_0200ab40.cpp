@@ -284,7 +284,7 @@ typedef s32 (*FN)(...);
 s32 func_0200b0dc(void *a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     return ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 
@@ -386,7 +386,7 @@ struct At0_ {
     u32 c : 14;
     u32 size : 2;
 };
-// non-matching: sched: 2 words differ (first +0x34): the second ldr of the point copy and the first str are swapped
+// non-matching: sched
 s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
     s32 v1;
     s32 v2;

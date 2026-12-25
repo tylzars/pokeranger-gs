@@ -1119,7 +1119,7 @@ void func_ov003_020df1a8(struct Unkov003_020dd790 *a0) {
         func_ov003_020e6fa8(&a0->mUnk_4088, b0.mUnk_00, b0.mUnk_04);
         func_ov003_020e6fa8(&a0->mUnk_428c, a0->mUnk_134 << 0xc, a0->mUnk_138 - 1 << 0xc);
         ((CActor *) &a0->mUnk_3eb4)->func_v9(a0->mUnk_134 << 0xc, a0->mUnk_138 << 0xc);
-        if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
+        if (func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
             func_ov003_020e6fc4((struct Unkov003_020e6f5c_14 *) &a0->mUnk_4088, a0->mUnk_170.mUnk_48);
             func_ov003_020e6fc4((struct Unkov003_020e6f5c_14 *) &a0->mUnk_428c, a0->mUnk_170.mUnk_48);
             if (a0->mUnk_170.mUnk_48 != 0 && a0->mUnk_44b9 != 0) {
@@ -1150,7 +1150,7 @@ void func_ov003_020df1a8(struct Unkov003_020dd790 *a0) {
             func_ov003_020e6fc4((struct Unkov003_020e6f5c_14 *) &a0->mUnk_428c, 0);
         }
     }
-    if (!func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
+    if (!func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
         if (a0->mUnk_94 & 4) {
             if (a0->mUnk_44c0->mUnk_20 != 0) {
                 v5 = (struct Unkov003_020de9c0 *) func_ov003_020e91c0(

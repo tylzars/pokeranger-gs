@@ -29,13 +29,12 @@
 #include "ov003/code_020e4864.h"
 
 s32 CCaptureIntrusionState::func_v2() {
-    func_ov003_020f91e0((struct Unkov003_020f91e0_2 *) (struct Unkov003_020f91e0 *) ((UnkStruct_ov003_0211aa30 *)
-                                                                                         data_ov003_0211e224.mUnk_00)
-                            ->mUnk_54);
+    func_ov003_020f91e0(
+        (struct Unkov003_020f91e0_2 *) (struct Unkov003_020f91e0 *) ((CCaptureContext *) data_ov003_0211e224.mUnk_00)
+            ->mUnk_54);
 }
 
-s32 CCaptureIntrusionState::func_ov003_020fcd54(UnkStruct_ov003_0211aa30 *a1, s32 a2, struct Unkov003_0211df3c *a3,
-                                                u8 *a4) {
+s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4) {
     s32 i;
     s32 j;
     s32 d;
@@ -893,7 +892,7 @@ struct Unkov003_020fd1ec {
 void func_ov003_020fd1ec(struct Unkov003_020fd1ec *a0) {
     s32 v1;
 
-    ((s32(*)(...)) func_ov003_020f91dc)((*(UnkStruct_ov003_0211aa30 **) &data_ov003_0211e224)->mUnk_54);
+    ((s32(*)(...)) func_ov003_020f91dc)((*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);
     for (s32 i = 0; i < a0->mUnk_20; i++) {
         func_ov003_020fd454((struct Unkov003_020fd454 *) (a0->mUnk_1c + i * 0x30));
     }
@@ -998,7 +997,7 @@ void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1) {
     func_ov003_020fd494((struct Unkov003_020fd260 *) a0, 1);
 }
 
-// non-matching: regs: 6 words differ (first +0x58)
+// non-matching: regs
 void func_ov003_020fd36c(struct Unkov003_020fd260_2 *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -1059,14 +1058,14 @@ s32 func_ov003_020fd4e0(CCaptureIntrusionState *a0, struct Unkov003_020fd4e0Z *a
 
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
-void CCaptureDataChangeState::func_v0(UnkStruct_ov003_0211aa30 *a1) {
+void CCaptureDataChangeState::func_v0(CCaptureContext *a1) {
     func_02022538((s32) &data_020b61b0, 0, 5, 2);
     mUnk_08 = 0;
     mUnk_0a = 0;
 }
 
 void CCaptureDataChangeState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
-    func_ov003_020fd550(this, ((UnkStruct_ov003_0211aa30 *) a1));
+    func_ov003_020fd550(this, ((CCaptureContext *) a1));
 }
 
 struct Unkov003_020fd550X {
@@ -1080,8 +1079,8 @@ struct Unkov003_020fd550W {
     /* 33b0 */ s32 mUnk_33b0;
 };
 
-// non-matching: regs, order: 25 words differ (first +0x4)
-s32 func_ov003_020fd550(CCaptureDataChangeState *a0, UnkStruct_ov003_0211aa30 *a1) {
+// non-matching: regs, order
+s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;
     s32 v3;

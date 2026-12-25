@@ -27,7 +27,7 @@ s32 data_020b6d10;
 
 void func_0203e6e4(s32 a0) {
     if (a0 == 0x1b) {
-        new UnkStruct_020a920c;
+        new CCaptureToFieldSceneP;
         return;
     }
     func_0203dee0(a0);
@@ -215,7 +215,7 @@ s32 UnkStruct_020a9144::func_v13() {
     return 0x1a;
 }
 
-s32 UnkStruct_020a91cc::func_v13() {
+s32 CCaptureToFieldScene::func_v13() {
     return 0x1b;
 }
 
@@ -263,7 +263,7 @@ s32 CMultiPlayLevelUpScene::func_v13() {
     return 0x26;
 }
 
-s32 UnkStruct_020e0d54::func_v13() {
+s32 CMultiPlayQuestResultScene::func_v13() {
     return 0x27;
 }
 
@@ -295,11 +295,11 @@ s32 CMultiPlayQuestStartScene::func_v13() {
     return 0x2e;
 }
 
-s32 UnkStruct_020dfbb0::func_v13() {
+s32 CMultiPlayQuestFailureScene::func_v13() {
     return 0x2f;
 }
 
-s32 UnkStruct_ov029_020d1098::func_v13() {
+s32 CMultiPlayToFieldScene::func_v13() {
     return 0x30;
 }
 
@@ -323,11 +323,11 @@ s32 UnkStruct_020d14d4::func_v13() {
     return 0x35;
 }
 
-s32 UnkStruct_020d154c::func_v13() {
+s32 CDownloadMissionRestartScene::func_v13() {
     return 0x36;
 }
 
-s32 UnkStruct_ov032_020d15b4::func_v13() {
+s32 CDownloadMissionEndScene::func_v13() {
     return 0x37;
 }
 

@@ -474,7 +474,7 @@ s32 CBackupSync::func_v6() {
     return v2;
 }
 
-void UnkStruct_020a2040::func_v0() {
+void CPowerManage::func_v0() {
     mUnk_04 = 0;
     mUnk_08 = 0;
 }

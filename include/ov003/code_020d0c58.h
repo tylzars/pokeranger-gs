@@ -10,7 +10,7 @@ struct Unk01ff8050B;
 struct Unk02012f04;
 struct Unk02012f04B;
 struct Unk0204f2c4;
-class UnkStruct_ov003_0211aa30;
+class CCaptureContext;
 struct Unkov003_020d0c58;
 struct Unkov003_020d0c58B;
 struct Unkov003_020d0fd4W;
@@ -87,7 +87,7 @@ public:
     /* 008 */ struct Unkov003_020d11d4C mUnk_08[4];
     /* 038 */ struct Unkov003_020d11d4D mUnk_38[8];
     /* 0d8 */ u8 pad_d8[0x4];
-    /* 0dc */ UnkStruct_ov003_0211aa30 *mUnk_dc;
+    /* 0dc */ CCaptureContext *mUnk_dc;
     /* 0e0 */ s32 mUnk_e0[8];
     /* 100 */ u8 mUnk_100[1];
     /* 101 */ u8 pad_101[0xb];

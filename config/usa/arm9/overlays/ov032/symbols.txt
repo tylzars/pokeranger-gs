@@ -7,28 +7,30 @@ _ZN18UnkStruct_020d14d47func_v9Ev kind:function(arm,size=0xec) addr:0x020d0274
 _Z19func_ov032_020d0360i kind:function(arm,size=0x14) addr:0x020d0360
 _Z19func_ov032_020d0374v kind:function(arm,size=0x4) addr:0x020d0374
 _Z19func_ov032_020d0378P18Unkov032_020d0378Z kind:function(arm,size=0x18c) addr:0x020d0378
-_ZN18UnkStruct_020d154c8func_v12Ev kind:function(arm,size=0x2c) addr:0x020d0504
+_ZN28CDownloadMissionRestartScene8func_v12Ev kind:function(arm,size=0x2c) addr:0x020d0504
 _Z19func_ov032_020d0530P17Unkov032_020d0530 kind:function(arm,size=0x2d0) addr:0x020d0530
 _Z19func_ov032_020d0800P17Unkov032_020d0800 kind:function(arm,size=0x20) addr:0x020d0800
-_ZN18UnkStruct_020d154c7func_v7Ei kind:function(arm,size=0x20) addr:0x020d0820
+_ZN28CDownloadMissionRestartScene7func_v7Ei kind:function(arm,size=0x20) addr:0x020d0820
 _Z19func_ov032_020d0840v kind:function(arm,size=0x17c) addr:0x020d0840
-_ZN18UnkStruct_020d154cD0Ev kind:function(arm,size=0x20) addr:0x020d09bc
-_ZN18UnkStruct_020d154cD1Ev kind:function(arm,size=0x18) addr:0x020d09dc
+_ZN28CDownloadMissionRestartSceneD0Ev kind:function(arm,size=0x20) addr:0x020d09bc
+_ZN28CDownloadMissionRestartSceneD1Ev kind:function(arm,size=0x18) addr:0x020d09dc
 _Z19func_ov032_020d09f4P17Unkov032_020d09f4 kind:function(arm,size=0x354) addr:0x020d09f4
 _Z19func_ov032_020d0d48v kind:function(arm,size=0x3c) addr:0x020d0d48
-_ZN24UnkStruct_ov032_020d15b47func_v2Ev kind:function(arm,size=0x524) addr:0x020d0d84
-_ZN24UnkStruct_ov032_020d15b47func_v3Ev kind:function(arm,size=0x14) addr:0x020d12a8
-_ZN24UnkStruct_ov032_020d15b47func_v7Ei kind:function(arm,size=0x14) addr:0x020d12bc
+_ZN24CDownloadMissionEndScene7func_v2Ev kind:function(arm,size=0x524) addr:0x020d0d84
+_ZN24CDownloadMissionEndScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d12a8
+_ZN24CDownloadMissionEndScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d12bc
 _Z19func_ov032_020d12d0v kind:function(arm,size=0x178) addr:0x020d12d0
-_ZN24UnkStruct_ov032_020d15b4D0Ev kind:function(arm,size=0x24) addr:0x020d1448
-_ZN24UnkStruct_ov032_020d15b4D1Ev kind:function(arm,size=0x1c) addr:0x020d146c
+_ZN24CDownloadMissionEndSceneD0Ev kind:function(arm,size=0x24) addr:0x020d1448
+_ZN24CDownloadMissionEndSceneD1Ev kind:function(arm,size=0x1c) addr:0x020d146c
 data_ov032_020d14a0 kind:data(any) addr:0x020d14a0
 data_ov032_020d14ac kind:data(any) addr:0x020d14ac
 data_ov032_020d14d4 kind:data(any) addr:0x020d14d4 ambiguous
 data_ov032_020d150c kind:data(any) addr:0x020d150c
-data_ov032_020d1518 kind:data(any) addr:0x020d1518
-data_ov032_020d1524 kind:data(any) addr:0x020d1524
+_ZTI28CDownloadMissionRestartScene kind:data(any) addr:0x020d1518 weak
+_ZTS28CDownloadMissionRestartScene kind:data(any) addr:0x020d1524 weak
+_ZTV28CDownloadMissionRestartScene kind:data(any) addr:0x020d1544
 data_ov032_020d154c kind:data(any) addr:0x020d154c ambiguous
-data_ov032_020d1584 kind:data(any) addr:0x020d1584
-data_ov032_020d1590 kind:data(any) addr:0x020d1590
+_ZTI24CDownloadMissionEndScene kind:data(any) addr:0x020d1584 weak
+_ZTS24CDownloadMissionEndScene kind:data(any) addr:0x020d1590 weak
+_ZTV24CDownloadMissionEndScene kind:data(any) addr:0x020d15ac
 data_ov032_020d15b4 kind:data(any) addr:0x020d15b4 ambiguous

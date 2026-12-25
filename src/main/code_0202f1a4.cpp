@@ -263,8 +263,7 @@ static inline u16 func_0202f304_inline(u16 a0) {
     return ((v1 >> 0x10) * a0) >> 0x10;
 }
 
-// non-matching: size: 4 bytes smaller (0x2ec vs 0x2f0); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; strh
-// fp, [sp, #2] after vs before asr r0, r0, #12
+// non-matching: size
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;
@@ -397,7 +396,7 @@ s32 CEnvEffectEmitter::func_v3() {
     return mUnk_14;
 }
 
-UnkStruct_0202f6d4::UnkStruct_0202f6d4() {
+CEnvEfParamPrim::CEnvEfParamPrim() {
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -456,7 +455,7 @@ struct Unk0202f70cY {
     /* 168 */ s32 mUnk_168;
 };
 
-void UnkStruct_0202f6d4::func_v6() {
+void CEnvEfParamPrim::func_v6() {
     struct Unk0202f70cY *a0 = (struct Unk0202f70cY *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unk0202f70cZ *v2;
@@ -671,8 +670,8 @@ struct Unk020292c4B_6 {
 
 s32 func_02029298(...);
 
-// non-matching: regs, order: 11 words differ (first +0x64)
-void UnkStruct_0202f6d4::func_v7(struct Unk02033348B *a1) {
+// non-matching: regs, order
+void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     struct Unk0202f7dc *a0 = (struct Unk0202f7dc *) this;
     struct Unk0202f7dcB *b1 = (struct Unk0202f7dcB *) a1;
     struct Unk02030ad0_5 *v1 __attribute__((aligned(4)));
@@ -737,7 +736,7 @@ void UnkStruct_0202f6d4::func_v7(struct Unk02033348B *a1) {
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
 
-void UnkStruct_0202f6d4::func_v9() {
+void CEnvEfParamPrim::func_v9() {
     func_02029150((struct Unk02029150Y *) this);
     mUnk_70 = 0;
     mUnk_80 = 0;

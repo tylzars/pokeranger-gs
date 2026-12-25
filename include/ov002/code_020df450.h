@@ -4,7 +4,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d8404_ov002.h"
 
-class UnkStruct_ov002_020df740;
+class CFieldToCaptureState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfa70;
@@ -33,12 +33,12 @@ struct Unk020df450A {
     /* 20 */ u16 mUnk_20[1];
 };
 
-class UnkStruct_02121034 : public UnkStruct_ov002_020df740 {
+class CFieldToCaptureStateP : public CFieldToCaptureState {
 public:
     virtual void func_v0(CFieldContext *a1);
 };
 
-class UnkStruct_02121080 : public CFieldState {
+class CFieldMapJumpState : public CFieldState {
 public:
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
@@ -53,7 +53,7 @@ public:
 struct Unkov002_020dfeec {
     ~Unkov002_020dfeec();
 
-    /* 0 */ UnkStruct_02121080 mUnk_00;
+    /* 0 */ CFieldMapJumpState mUnk_00;
 };
 
 struct Unkov002_020dfa70 {
@@ -106,4 +106,4 @@ extern u8 data_ov002_0212104c[];
 extern u8 data_ov002_02121098[];
 
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2);
-s32 func_ov002_020df634(UnkStruct_ov002_020df740 *a0, s32 a1);
+s32 func_ov002_020df634(CFieldToCaptureState *a0, s32 a1);

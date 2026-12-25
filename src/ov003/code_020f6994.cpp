@@ -606,7 +606,7 @@ void func_ov003_020f6bdc(struct Unk020108b8_3 *a0, s32 a1) {
     a0->mUnk_1d8.mUnk_1f8.mUnk_318 = a1;
     a0->mUnk_1d8.mUnk_1f8.mUnk_314 = 0xa;
     a0->mUnk_1d8.mUnk_1f8.mUnk_330 = 0;
-    func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
+    func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
     switch (a1) {
         case 0:
             v1 = a0->mUnk_2c38;
@@ -804,7 +804,7 @@ void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
                     v4 = a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0;
                     v4->mUnk_18 = 1;
                     func_02055d44((CPokemonSkill *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0),
-                                  (UnkStruct_0211d980 *) a0, 0, 0, 0x800, 0x1000, 0, 0, 0);
+                                  (CSkyCapturePokemon *) a0, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     a0->mUnk_700 = 2;
                     a0->mUnk_6e4 = 0xa;
                     return;

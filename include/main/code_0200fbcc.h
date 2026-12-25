@@ -121,12 +121,12 @@ public:
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020a2868 : public CCellData {
+class CActorG2dCell : public CCellData {
 public:
-    UnkStruct_020a2868(struct Unk02069f44 *a1) : mUnk_10(a1) {
+    CActorG2dCell(struct Unk02069f44 *a1) : mUnk_10(a1) {
         mUnk_04 = *(u16 *) a1;
     }
-    virtual ~UnkStruct_020a2868() {}
+    virtual ~CActorG2dCell() {}
     virtual void func_v2(s32 a1, s32 a2);
     virtual void func_v3(s32 a1);
 

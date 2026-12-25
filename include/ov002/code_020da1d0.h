@@ -18,19 +18,19 @@ struct Unkov002_020d94d0;
 struct Unkov002_020da5d4;
 struct Unkov002_020db5b4Y;
 
-class UnkStruct_020da91c : public CFieldContext {
+class CFieldContextP : public CFieldContext {
 public:
     virtual void *func_v14(s32 a1);
 };
 
-class UnkStruct_02120c58 : public CActorDataManage {
+class CFieldStationedActorDataManage : public CActorDataManage {
 public:
-    virtual ~UnkStruct_02120c58();
+    virtual ~CFieldStationedActorDataManage();
 };
 
-class UnkStruct_02120cb4 : public CActorManage {
+class CFieldEventActorManage : public CActorManage {
 public:
-    virtual ~UnkStruct_02120cb4();
+    virtual ~CFieldEventActorManage();
     virtual s32 func_v8();
 };
 

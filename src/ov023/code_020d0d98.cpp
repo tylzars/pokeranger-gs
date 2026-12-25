@@ -1530,12 +1530,12 @@ s32 func_ov023_020d194c(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_0211d980 *v4;
+    CSkyCapturePokemon *v4;
 
     v1 = *(s32 *) ((u8 *) a0 + 8);
     v2 = v1 / 2 << 0xc;
     v3 = *(s32 *) ((u8 *) a0 + 0xc) << 0xc;
-    v4 = (UnkStruct_0211d980 *) func_ov023_020d34ac(
+    v4 = (CSkyCapturePokemon *) func_ov023_020d34ac(
         (s32) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) &data_ov023_020da470 + 0x864))), (s32) * (s32 *) ((u8 *) a0),
         (s32) * (s32 *) ((u8 *) a0 + 4));
     if (v4 != 0) {

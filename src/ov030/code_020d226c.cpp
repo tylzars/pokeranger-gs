@@ -35,8 +35,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 
-// non-matching: size, frame: 12 bytes larger (0x57c vs 0x570); 81 words differ (first +0x30)
-s32 func_ov030_020d226c(UnkStruct_ov030_020d0a8c *a0, struct Unkov030_020d226cX *a1) {
+// non-matching: size, frame
+s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d226cX *a1) {
     struct Unk02001d9c *v1;
     struct Unk02044c24X *v2;
     s32 v3;
@@ -398,11 +398,11 @@ s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, 
     return v1;
 }
 
-UnkStruct_ov030_020d0a8c::~UnkStruct_ov030_020d0a8c() {}
+CSignMemoListState::~CSignMemoListState() {}
 
 CSignMemoInputState::CSignMemoInputState() {}
 
-// non-matching: pool, order: 8 words differ (first +0x168)
+// non-matching: pool, order
 void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     UnkStruct_0201fa34 *v1;
 

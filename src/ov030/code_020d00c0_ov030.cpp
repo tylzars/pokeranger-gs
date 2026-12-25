@@ -80,7 +80,7 @@ void func_ov030_020d00fc(void) {
 void CSignMemoScene::func_v10() {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0x85, data_ov030_020d59ac);
     mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
-    mUnk_10 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) &data_ov030_020d5e30)->func_v0(1);
+    mUnk_10 = (CSignMemoInputState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
     mUnk_14->mUnk_50 = 1;
     func_v15();
 }
@@ -122,7 +122,7 @@ s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     }
     v2 = ((struct Unkov030_020d06dc *) a1)->mUnk_54;
     if (v2 != 0) {
-        v3 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) a1)->func_v0(v2);
+        v3 = (CSignMemoInputState *) ((CSignMemoContext *) a1)->func_v0(v2);
         if (v3 != mUnk_10) {
             if (mUnk_10 != 0) {
                 mUnk_10->func_v5(a1);
@@ -200,7 +200,7 @@ void func_ov030_020d0644(s32 a0) {
     CSignMemoInputState *v1;
     s32 v2;
 
-    v1 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
+    v1 = (CSignMemoInputState *) ((CSignMemoContext *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
     if (v1 != 0) {
         v1->func_v5(a0);
     }
@@ -267,7 +267,7 @@ void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
 }
 
-void *UnkStruct_ov030_020d5a50::func_v0(s32 a1) {
+void *CSignMemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
             return (u8 *) &data_ov030_020d5eec;
@@ -313,7 +313,7 @@ s32 func_ov030_020d08a8(struct Unkov030_020d08a8Z *a0, s32 a1) {
     return 0;
 }
 
-UnkStruct_ov030_020d5a50::~UnkStruct_ov030_020d5a50() {}
+CSignMemoContext::~CSignMemoContext() {}
 
 UnkStruct_020d0958::UnkStruct_020d0958() {
     *(const struct Unkov030_020d55c4 **) this = data_ov030_020d55c4;
@@ -358,7 +358,7 @@ UnkStruct_020d0958::~UnkStruct_020d0958() {}
 
 Unkov030_020d0f5c::~Unkov030_020d0f5c() {}
 
-UnkStruct_ov030_020d0a8c::UnkStruct_ov030_020d0a8c() {}
+CSignMemoListState::CSignMemoListState() {}
 
 const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
     {0xb5, 1, 0, 0x25a2},   {0xba, 2, 0, 0x25a5},     {0xbb, 3, 0, 0x25a8},    {0xfd, 4, 0, 0x25ae},

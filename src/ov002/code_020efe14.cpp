@@ -16,7 +16,7 @@
 #include "ov002/code_020ef150.h"
 #include "ov002/code_020f09e0.h"
 
-UnkStruct_020efd8c::~UnkStruct_020efd8c() {}
+CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
@@ -144,7 +144,7 @@ struct Unkov002_020f0024_108 {
 
 s32 MTX_RotZ33_(...);
 
-// non-matching: size, frame: 4 bytes smaller (0x2a4 vs 0x2a8); 71 words differ (first +0x48)
+// non-matching: size, frame
 s32 func_ov002_020f0024(struct Unkov002_020f0024Y_2 *a0, struct Unkov002_020f0024X_2 **a1) {
     struct Unkov002_020f0024V *v1;
     s32 v2;
@@ -549,12 +549,12 @@ void CFieldTargetObjectMine::func_v3() {
     if (mUnk_928 == 0) {
         return;
     }
-    UnkStruct_020ed9e8::func_v3();
+    CFieldTargetObject::func_v3();
 }
 
 CFieldTargetObjectMine::~CFieldTargetObjectMine() {}
 
-UnkStruct_020f0934::UnkStruct_020f0934() : mUnk_924(0) {}
+CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnk_924(0) {}
 
 s32 func_ov002_020f09b4(struct Unkov002_020f09b4Z *a0) {
     s32 v1;

@@ -477,7 +477,7 @@ struct Unk02052da4_43 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-UnkStruct_020f2f64::~UnkStruct_020f2f64() {}
+CFieldTargetObjectElectricFloor::~CFieldTargetObjectElectricFloor() {}
 
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
 
@@ -1290,7 +1290,7 @@ struct Unkov002_020f39b0Y_2 {
     /* 7f4 */ s32 mUnk_7f4;
 };
 
-// non-matching: size, frame: 28 bytes smaller (0x138 vs 0x154); 30 words differ (first +0x0)
+// non-matching: size, frame
 struct R39b0 {
     s32 x, y, w, h;
 };
@@ -1369,7 +1369,7 @@ void func_ov002_020f3b04(struct Unkov002_020f3b04 *a0, s32 a1, s32 a2, s32 a3, u
 
 CFieldTargetObjectMagmaFloor::~CFieldTargetObjectMagmaFloor() {}
 
-UnkStruct_020f3c08::UnkStruct_020f3c08() {}
+CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
 struct Unkov002_020f3c40B {
     /* 00 */ u8 pad_00[0x78];

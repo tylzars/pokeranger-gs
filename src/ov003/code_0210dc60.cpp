@@ -407,7 +407,7 @@ void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, struct Unkov003_0210e2d0
     a0->mUnk_1c = a0->mUnk_20;
 }
 
-void UnkStruct_0211d3ec::func_v0(struct Unkov003_0210e384 *a1) {
+void CSkyPlayerControl::func_v0(struct Unkov003_0210e384 *a1) {
     s32 v1;
 
     v1 = a1->mUnk_270;

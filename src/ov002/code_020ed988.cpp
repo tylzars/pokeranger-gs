@@ -20,7 +20,7 @@
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 
-UnkStruct_020ed9e8::UnkStruct_020ed9e8()
+CFieldTargetObject::CFieldTargetObject()
     : mUnk_818(0), mUnk_81c(0), mUnk_830(0), mUnk_834(0), mUnk_838(0), mUnk_83c(0), mUnk_850(0), mUnk_854(0),
       mUnk_858(0), mUnk_875(0) {
     mUnk_7f4.mUnk_00 = 0;
@@ -758,7 +758,7 @@ struct Unk020a1e78_32 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-void UnkStruct_020ed9e8::func_v2(s32 a1) {
+void CFieldTargetObject::func_v2(s32 a1) {
     struct Unk020b617c_25 *a0 = (struct Unk020b617c_25 *) this;
     ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
     ((UnkVirtuals *) a0)->func_v30(a1);
@@ -1053,7 +1053,7 @@ s32 func_ov002_020edc20(struct Unkov002_020edc20_4 *a0) {
     return v1 != a0->mUnk_858;
 }
 
-void UnkStruct_020ed9e8::func_v3() {
+void CFieldTargetObject::func_v3() {
     func_ov002_020f7514((struct Unk0201071c_2 *) this);
 }
 
@@ -1219,7 +1219,7 @@ s32 func_ov002_020ee09c(struct Unkov002_020ee09c *a0) {
     }
 }
 
-void UnkStruct_020ed9e8::func_v0(CFieldActor *a1, s32 a2) {
+void CFieldTargetObject::func_v0(CFieldActor *a1, s32 a2) {
     a1->func_v0(this, a2);
 }
 
@@ -1302,12 +1302,12 @@ void func_ov002_020ee218(void *a0, s32 a1) {
     if (a1 < 0) {
         return;
     }
-    if (((UnkStruct_020ed9e8 *) a0)->mUnk_7c0 == 0) {
+    if (((CFieldTargetObject *) a0)->mUnk_7c0 == 0) {
         data_020b617c.func_0202208c(a1);
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) (*(s32 *) ((u8 *) &data_ov002_021260e0));
-    v2 = func_ov002_020d8a9c(v1, (struct Unkov002_020d8a9cY *) ((UnkStruct_020ed9e8 *) a0)->func_v11(), 0x30, 0x60,
+    v2 = func_ov002_020d8a9c(v1, (struct Unkov002_020d8a9cY *) ((CFieldTargetObject *) a0)->func_v11(), 0x30, 0x60,
                              0x260);
     if (v2 <= 0) {
         return;
@@ -1367,7 +1367,7 @@ s32 func_ov002_020ee290(struct Unkov002_020edc20_4 *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 UnkStruct_020ed9e8::func_v0(s32 a1, s32 a2) {
+s32 CFieldTargetObject::func_v0(s32 a1, s32 a2) {
     s32 v1 = 0;
     s32 v2 = 0;
     s32 v3 = 0;

@@ -14,7 +14,7 @@ struct Unkov002_020f4a64Y;
 struct Unkov002_020f4a64Z;
 struct Unkov002_020f4cccZ;
 
-class UnkStruct_020f51d0 : public UnkStruct_020ed9e8 {
+class UnkStruct_020f51d0 : public CFieldTargetObject {
 public:
     void func_ov002_020f51d0();
 

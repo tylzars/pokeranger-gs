@@ -323,7 +323,7 @@ void func_ov003_02111408(struct Unkov003_0210a16c_6 *a0, struct Unkov003_0211140
 }
 
 void func_ov003_02111480(struct Unkov003_0210a16c *a0, struct Vec3 *a1, s32 a2, s32 a3) {
-    UnkStruct_0210fc5c *s = (UnkStruct_0210fc5c *) a0;
+    CSkyEnemyObject *s = (CSkyEnemyObject *) a0;
     s32 x = a1->x - s->func_v11()->mUnk_00;
     s32 y = a1->y - s->func_v11()->mUnk_04;
 
@@ -735,7 +735,7 @@ void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0) {
     a0->mUnk_1d4 = 1;
 }
 
-void UnkStruct_0210fc5c::func_ov003_021118c8() {
+void CSkyEnemyObject::func_ov003_021118c8() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -888,14 +888,14 @@ void func_ov003_02111bb8(struct Unkov003_0210a16c *a0) {
     a0->mUnk_13c = v3;
 }
 
-void UnkStruct_0210fc5c::func_ov003_02111c24() {
+void CSkyEnemyObject::func_ov003_02111c24() {
     Unk020031ac p = *func_v11();
 
     p.mUnk_04 -= ((Unk0205f25c *) func_0205f25c(&data_020bd37c, mUnk_9c6))->mUnk_4b << 0xc;
     ((void (*)(...)) func_ov003_02116774)((struct Unkov003_02116774 *) data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
 }
 
-UnkStruct_0210fc5c::~UnkStruct_0210fc5c() {}
+CSkyEnemyObject::~CSkyEnemyObject() {}
 
 struct Unk020a1e78_20 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -948,12 +948,12 @@ struct Unk020a1e78_20 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_02111cf8::UnkStruct_02111cf8() {
+CSkyShotObjectManage::CSkyShotObjectManage() {
     func_02079c2c(0, mUnk_18, 0x100);
     mUnk_118 = 0;
 }
 
-s32 UnkStruct_02111cf8::func_v8() {
+s32 CSkyShotObjectManage::func_v8() {
     return (s32) new CSkyShotObject;
 }
 
@@ -1017,7 +1017,7 @@ s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0) {
     return v5;
 }
 
-void UnkStruct_02111cf8::func_v6(s32 a1) {
+void CSkyShotObjectManage::func_v6(s32 a1) {
     CActorManage::func_v6(a1);
 }
 
@@ -1147,7 +1147,7 @@ struct Unkov003_02111e4c_109 {
     /* 00 */ struct Unkov003_02111e4c_108 mUnk_00;
 };
 
-// non-matching: size, frame: 28 bytes smaller (0x21c vs 0x238); 97 words differ (first +0x4)
+// non-matching: size, frame
 struct Unkov003_02111e4cP {
     s32 x, y, z;
 };
@@ -1163,8 +1163,7 @@ static inline void set284_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4
 static inline void set278_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4cP v) {
     *(struct Unkov003_02111e4cP *) &o->mUnk_278 = v;
 }
-// non-matching: regs, sched: 6 words differ (first +0x194), the copy of p to mUnk_284 is interleaved with the
-// VEC_Subtract argument setup
+// non-matching: regs, sched
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,
                                                s32 a4) {
     struct Unkov003_02111e4cY **v1;

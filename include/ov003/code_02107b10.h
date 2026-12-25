@@ -13,7 +13,7 @@ struct Unkov003_02108344;
 struct Unk01ff8050B;
 struct Unk020a1e78;
 class CSkyMenuState;
-class UnkStruct_0211dda0;
+class CStaffrollContext;
 struct Unkov003_021062b0X;
 struct Unkov003_02108268;
 struct Unkov003_0210a16c;
@@ -24,7 +24,7 @@ class UnkStruct_02107af8 : public CSkyState {
 public:
     UnkStruct_02107af8();
     ~UnkStruct_02107af8();
-    virtual void func_v0(UnkStruct_0211dda0 *a1);
+    virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
@@ -37,7 +37,7 @@ class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
     CSkyEventFlightState();
     void func_ov003_02118014(struct Unkov003_0210a16c *a1, struct Unkov003_02122cd8 *a2);
-    virtual void func_v0(UnkStruct_0211dda0 *a1);
+    virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
@@ -54,7 +54,7 @@ class CSkyExitState : public CSkyState {
 public:
     CSkyExitState();
     ~CSkyExitState();
-    virtual void func_v0(UnkStruct_0211dda0 *a1);
+    virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
@@ -74,7 +74,7 @@ public:
     CSkyMenuState();
     ~CSkyMenuState();
     void func_ov003_02108ee0();
-    virtual void func_v0(UnkStruct_0211dda0 *a1);
+    virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();

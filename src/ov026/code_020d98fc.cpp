@@ -17,7 +17,7 @@
 #include "ov026/code_020d8c58.h"
 #include "unk_virtuals.h"
 #include "ov026/code_020e606c.h"
-inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
+inline CCsv2BinData::~CCsv2BinData() {}
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
     s32 v1;
@@ -83,7 +83,7 @@ struct Unkov026_020d9a88Z {
     /* 10 */ u8 mUnk_10[0x4];
 };
 
-// non-matching: size: 4 bytes larger (0x80 vs 0x7c); 17 words differ (first +0x4)
+// non-matching: size
 struct A9a88 {
     u8 pad[0x24a4];
     s32 n[6];
@@ -208,7 +208,7 @@ struct Unkov026_020d9d1cZ {
     /* 0c */ u8 mUnk_0c;
 };
 
-// non-matching: size, frame: 16 bytes larger (0xb8 vs 0xa8); 15 words differ (first +0x0)
+// non-matching: size, frame
 struct R9d1c {
     s32 x, y, w, h;
 };
@@ -468,7 +468,7 @@ typedef s32 (*FN)(...);
 void func_ov026_020da420(u8 *a0, s32 a1) {
     FN **v1;
 
-    v1 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
+    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
     ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 
