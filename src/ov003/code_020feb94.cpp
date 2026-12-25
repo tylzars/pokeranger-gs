@@ -101,7 +101,7 @@ struct Unkov003_020feb94S {
 
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
-extern u8 data_ov003_0212282c[];
+u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
 
 void func_ov003_020feb94(struct Unkov003_020feb94Y *a0, s32 a1) {

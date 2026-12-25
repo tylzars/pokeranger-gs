@@ -4,6 +4,7 @@
 #include "code_02076f40.h"
 
 s32 data_020cfc84[9];
+OSMutex data_020cfca8[9];
 
 u32 func_0208ddf8(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 

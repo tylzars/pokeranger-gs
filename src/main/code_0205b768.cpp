@@ -5,6 +5,7 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02004774.h"
 #include "main/code_02012314.h"
+#include "ov002/code_0211ccb8.h"
 #include "main/code_0205aab0.h"
 #include "main/code_0205dd9c.h"
 #include "mi_dma_itcm.h"

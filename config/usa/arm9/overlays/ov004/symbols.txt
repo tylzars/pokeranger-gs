@@ -1884,8 +1884,6 @@ data_ov004_022af51c kind:data(any) addr:0x022af51c
 data_ov004_022af520 kind:data(any) addr:0x022af520
 data_ov004_022af534 kind:data(any) addr:0x022af534
 data_ov004_022af53c kind:data(any) addr:0x022af53c
-data_ov004_022af540 kind:data(any) addr:0x022af540
-data_ov004_022af544 kind:data(any) addr:0x022af544
 data_ov004_022af54c kind:data(any) addr:0x022af54c
 data_ov004_022af554 kind:data(any) addr:0x022af554
 gEditKeyboardExtraKeyInputs kind:data(any) addr:0x022af55c

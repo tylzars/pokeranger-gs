@@ -62,6 +62,8 @@ const char *data_020a5600[34] = {"WH_SYSSTATE_STOP",
 
 ParentParameter data_020ba6c0 __attribute__((aligned(32)));
 
+WMBssDesc data_020b7ccc[13];
+
 static inline s32 func_02049388_inline(const WMBssDesc *a0) {
     return (a0->mGameInfoLength >= 0x10 && a0->mGameInfo.mMagicNumber == 1) ? 1 : 0;
 }

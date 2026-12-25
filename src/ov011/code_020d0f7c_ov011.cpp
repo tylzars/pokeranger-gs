@@ -64,11 +64,6 @@ struct Unk02009064_38 {
     /* 2c */ struct Unk02009064_38 *mUnk_2c;
 };
 
-const u8 data_ov011_020d1498[60] = {4, 0,    0,    0,    9,    0,   0, 0,   0xff, 0xff, 0xff, 0xff, 6,    0,    0,
-                                    0, 0xff, 0xff, 0xff, 0xff, 0xa, 0, 0,   0,    8,    0,    0,    0,    0xa,  0,
-                                    0, 0,    0,    0,    0,    0,   6, 0,   0,    0,    0,    0,    0,    0,    0xa,
-                                    0, 0,    0,    0xb,  0,    0,   0, 0xb, 0,    0,    0,    0xff, 0xff, 0xff, 0xff};
-
 void func_ov011_020d0f7c(struct Unkov011_020d0f7c *a0) {
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
     func_02009094(&data_020aa770);
@@ -141,8 +136,6 @@ struct Unkov011_020d1154Y {
     /* 00 */ s32 mUnk_00[2];
 };
 
-extern const u8 data_ov011_020d1498[];
-
 struct Unkov011_020d1154E {
     /* 00 */ s32 mUnk_00[6];
 };
@@ -162,13 +155,32 @@ struct Unkov011_020d1154W {
     /* 2458 */ s32 mUnk_2458[15];
 };
 
+/* per button: message, animations and position */
+const struct Unkov011_020d1154T data_ov011_020d1498 = {{
+    {4, 9, -1, 6, -1, 10},
+    {8, 10, 0, 6, 0, 10},
+    {11, 11, -1, 6, -1, 10},
+    {12, 12, -1, 2, -1, 8},
+    {21, 13, 1, 6, 2, 10},
+    {25, 14, -1, 4, -1, 9},
+    {37, 15, 2, 6, 4, 10},
+    {45, 16, 3, 4, 6, 9},
+    {53, 17, 4, 6, 8, 10},
+    {54, 18, -1, 2, -1, 8},
+    {40, 19, 5, 6, 10, 10},
+    {64, 20, 6, 6, 12, 10},
+    {66, 21, -1, 4, -1, 9},
+    {56, 22, 7, 6, 16, 10},
+    {76, 23, 8, 6, 14, 10},
+}};
+
 void func_ov011_020d1154(s32 a0) {
     struct Unkov011_020d1154W *p = (struct Unkov011_020d1154W *) a0;
     u8 *snd = (u8 *) &data_020b617c;
     u8 *msg = (u8 *) &data_020aa770;
     s32 v2 = func_0201692c((struct Unk020169a8Z *) p->mUnk_14, 1);
     s32 v3 = -1;
-    struct Unkov011_020d1154T tbl = *(struct Unkov011_020d1154T *) data_ov011_020d1498;
+    struct Unkov011_020d1154T tbl = data_ov011_020d1498;
     if (p->mUnk_23b8 == 1 && v2 >= 9 && v2 <= 0xb) {
         return;
     }
