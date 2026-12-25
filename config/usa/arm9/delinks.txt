@@ -1149,9 +1149,24 @@ libs/NitroSDK/dgt/src/code_0207e01c.c:
     .text       start:0x0207e01c end:0x0207e124
 
 // provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0207e124.c:
+    complete
+    .text       start:0x0207e124 end:0x0207e1dc
+
+// provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e1dc.c:
     complete
     .text       start:0x0207e1dc end:0x0207e5e0
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0207e5e0.c:
+    complete
+    .text       start:0x0207e5e0 end:0x0207e930
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0207e9c4.c:
+    complete
+    .text       start:0x0207e9c4 end:0x0207eb7c
 
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/digest_hash_block.s:
