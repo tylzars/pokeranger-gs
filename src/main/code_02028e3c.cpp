@@ -79,7 +79,7 @@ struct Unk02028fb4B_2 {
     /* 400 */ u8 mUnk_400[0x1];
 };
 
-struct Unk02028fb4_2 {
+struct Unk02028fb4 {
     /* 000 */ u8 pad_00[0xe8];
     /* 0e8 */ struct Unk02028fb4B_2 mUnk_e8;
     /* 4e9 */ u8 pad_4e9[0x38b];
@@ -92,7 +92,7 @@ struct Unk0209745c {
     /* 06 */ u8 pad_06[0x6];
 };
 
-void func_02028fb4(struct Unk02028fb4_2 *a0, s32 a1) {
+void func_02028fb4(struct Unk02028fb4 *a0, s32 a1) {
     struct Unk0209745c *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v4;
@@ -271,21 +271,6 @@ void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
     func_02029424(a1, a2);
 }
 
-struct Unk020293ecB_11 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk02029424 {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ struct Unk02029424B_2 *mUnk_20;
@@ -306,7 +291,7 @@ struct Unk02029424B_2 {
 };
 
 // non-matching: regs, order
-void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB_11 *a1, s32 a2) {
+void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB *a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

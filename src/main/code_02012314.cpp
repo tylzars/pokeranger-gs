@@ -800,19 +800,7 @@ struct Unk02012e2c *func_02012e2c(struct Unk020c15a8_4 *a0, s32 (*a1)()) {
     return 0;
 }
 
-struct Unk02012e70_6 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 *mUnk_14;
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
-};
-
-s32 func_02012e70(struct Unk02012e70_6 *a0, struct Unk02051784Z *a1) {
+s32 func_02012e70(struct Unk02012e70 *a0, struct Unk02051784Z *a1) {
     u32 v2;
     s32 v91;
 
