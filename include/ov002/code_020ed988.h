@@ -60,7 +60,7 @@ public:
     virtual void func_v5(CFieldContext *a1);
     virtual s32 func_v3(CFieldContext *a1);
     virtual void func_v0(CFieldActor *a1, s32 a2);
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual void func_v51();

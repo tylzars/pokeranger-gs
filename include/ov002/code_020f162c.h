@@ -40,14 +40,14 @@ class CFieldTargetObjectRaikouJump : public CFieldTargetObject {
 public:
     virtual ~CFieldTargetObjectRaikouJump();
     virtual void func_v3();
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 };
 
 class CFieldTargetObjectSuikunJump : public CFieldTargetObject {
 public:
     virtual ~CFieldTargetObjectSuikunJump();
     virtual void func_v3();
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 };
 
 struct Unkov002_020ee290Y {

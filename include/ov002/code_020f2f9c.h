@@ -24,7 +24,7 @@ public:
     virtual ~CFieldTargetObjectThrowRock();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30(s32 a1);
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
 
@@ -39,7 +39,7 @@ public:
     virtual ~CFieldTargetObjectMagmaFloor();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30(s32 a1);
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
 
@@ -54,7 +54,7 @@ public:
     virtual s32 func_v30(s32 a1);
     virtual s32 func_v35(s32 a1);
     virtual void func_v39();
-    virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
