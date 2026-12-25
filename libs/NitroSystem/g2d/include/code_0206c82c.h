@@ -15,6 +15,10 @@ struct Unk0206c82c {
     /* 1c */ PMSleepCallbackInfo mUnk_1c;
 };
 
+struct Unk020c2280 {
+    /* 000 */ u8 pad_000[0x11e0];
+};
+
 struct Unk0206c9bc {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;

@@ -1,14 +1,14 @@
 #include "code_02083150.h"
 #include "code_02083370.h"
 
-CARDiCommon gAccessState;
+CARDiCommon gAccessState __attribute__((aligned(32)));
+u32 data_020c88c0[0x100];
 
 CardCommandArg data_020c8640;
 void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void DC_FlushRange(const void *addr, u32 size);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-extern u8 data_020c8cc0[];
 void CARDi_TaskThread(void *arg);
 void CARDi_OnFifoRecv(int tag, u32 data, BOOL err);
 void MIi_CpuClearFast(u32 data, void *dest, u32 size);
@@ -59,7 +59,8 @@ void CARDi_InitCommon(void) {
     common->mLockQueue.mHead = 0;
     common->mBusyQ.mTail = 0;
     common->mBusyQ.mHead = 0;
-    OS_CreateThread(&common->mThread, CARDi_TaskThread, 0, data_020c8cc0, 0x400, common->mPriority);
+    OS_CreateThread(&common->mThread, CARDi_TaskThread, 0, data_020c88c0 + 0x100, sizeof(data_020c88c0),
+                    common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
     if (IsBootType2()) {

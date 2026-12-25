@@ -11493,7 +11493,7 @@ from:0x020832c4 kind:arm_call to:0x02083314 module:main
 from:0x020832d0 kind:load to:0x020c86a0 module:main
 from:0x020832d4 kind:load to:0x020c8640 module:main
 from:0x020832e0 kind:load to:0x02084334 module:main
-from:0x020832e4 kind:load to:0x020c8cc0 module:main
+from:0x020832e4 kind:load to:0x020c88c0 add:0x400 module:main
 from:0x020832e8 kind:load to:0x02084300 module:main
 from:0x020832f8 kind:load to:0x020c8620 module:main
 from:0x02083300 kind:arm_call to:0x020832ec module:main

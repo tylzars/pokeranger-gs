@@ -8,15 +8,15 @@
 #include "sound_channel_alarm_and_capture_locks.h"
 #include "sound_fader.h"
 
+s32 data_020c4ff4[2];
+struct Unk020c4ffc data_020c4ffc;
 struct Unk0206d9e4B data_020c503c;
-extern struct Unk0206d9e4 data_020c4ff4;
 void func_0206c970(u32 channels);
-OSMessageQueue data_020c4ffc;
 void func_0206ca04(s32 alarm);
 
 void func_0206d9e4(void) {
-    data_020c4ff4.mUnk_00 = 0;
-    data_020c4ff4.mUnk_48 = 0;
+    data_020c4ff4[0] = 0;
+    data_020c503c.mUnk_00 = 0;
 }
 
 void func_0206d9fc(void) {
@@ -25,7 +25,7 @@ void func_0206d9fc(void) {
     s32 v3;
 
     v1 = &data_020c503c;
-    if (data_020c4ff4.mUnk_48 == 0) {
+    if (data_020c503c.mUnk_00 == 0) {
         return;
     }
     if (v1->mUnk_04 != 0) {
@@ -50,7 +50,7 @@ void func_0206da84(void) {
     u32 v3;
 
     v1 = &data_020c503c;
-    if (data_020c4ff4.mUnk_48 == 0) {
+    if (data_020c503c.mUnk_00 == 0) {
         return;
     }
     v2 = v1->mUnk_2c >= 0;
@@ -59,7 +59,7 @@ void func_0206da84(void) {
         v3 = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(v3);
-        while (OS_ReceiveMessage(&data_020c4ffc, 0, 0) != 0) {
+        while (OS_ReceiveMessage(&data_020c4ffc.mQueue, 0, 0) != 0) {
         }
     }
     if (v1->mUnk_28 != 0) {
@@ -82,7 +82,7 @@ void func_0206db74(void) {
     u32 v2;
 
     v1 = &data_020c503c;
-    if (data_020c4ff4.mUnk_48 == 0) {
+    if (data_020c503c.mUnk_00 == 0) {
         return;
     }
     SND_StopTimer(v1->mUnk_24, v1->mUnk_28, v1->mUnk_2c >= 0 ? 1 << v1->mUnk_2c : 0, 0);
@@ -95,7 +95,7 @@ void func_0206dbd4(void) {
     struct Unk0206d9e4B *v1;
 
     v1 = &data_020c503c;
-    if (data_020c4ff4.mUnk_48 == 0) {
+    if (data_020c503c.mUnk_00 == 0) {
         return;
     }
     v1->mUnk_1c = 0;

@@ -4,14 +4,11 @@
 #include "code_02084924.h"
 #include "code_0206ca58.h"
 
-struct Unk0206d9e4;
-
 struct Unk0206d9e4B;
 
-struct Unk0206d9e4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[17];
-    /* 48 */ s32 mUnk_48;
+struct Unk020c4ffc {
+    /* 00 */ OSMessageQueue mQueue;
+    /* 20 */ void *mMessages[8];
 };
 
 struct Unk0206d9e4B {
@@ -31,6 +28,7 @@ struct Unk0206d9e4B {
     /* 3c */ NNSSndFader mUnk_3c;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
+    /* 54 */ u8 pad_54[0x560];
 };
 
 #ifdef __cplusplus

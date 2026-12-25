@@ -8,6 +8,7 @@ void func_0206c91c(void);
 void func_02080714(PMSleepCallbackInfo *info);
 void func_0206d9e4(void);
 struct Unk0206c82c data_020c2240;
+struct Unk020c2280 data_020c2280[2] __attribute__((aligned(32)));
 void func_0208072c(PMSleepCallbackInfo *info);
 
 void func_0206c82c(void) {
