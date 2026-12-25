@@ -16,7 +16,18 @@ The section below is recorded from a build (`python3 tools/configure.py`):
 
 ### USA
 <!-- progress:usa:start -->
-_Nothing recorded yet._
+![USA: function bytes by module](progress/usa/treemap.svg)
+
+| Measure | Progress |
+|---|---|
+| Matched code | 12.91% (253,340 / 1,962,880 bytes) |
+| Linked code (complete units) | 7.32% (143,588 bytes) |
+| Overall accuracy (fuzzy) | 13.21% |
+| Matched functions | 2,124 / 13,300 |
+| Matched data | 0.04% (384 / 877,036 bytes) |
+| Linked data (complete units) | 0.04% (392 bytes) |
+
+_Last updated 2026-12-25. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
 <!-- progress:usa:end -->
 
 ## Documentation
