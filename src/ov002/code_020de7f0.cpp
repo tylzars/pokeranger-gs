@@ -944,7 +944,6 @@ struct Unkov002_020df0e4V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched
 s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X *a1) {
     s32 v1;
     s32 v2;
@@ -959,7 +958,6 @@ s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X
     s32 v12;
     s32 v13;
     struct Unkov002_020df0e4Z **v14;
-    struct Unkov002_020df0e4V sp0;
 
     v1 = a1->mUnk_00;
     v2 = 1;
@@ -996,7 +994,7 @@ s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X
             a1->mUnk_14 = v5->mUnk_04;
             a1->mUnk_00 = 1;
         l59:;
-            sp0 = *(struct Unkov002_020df0e4V *) &a1->mUnk_10;
+            struct Unkov002_020df0e4V sp0 = *(struct Unkov002_020df0e4V *) &a1->mUnk_10;
             v7 = a1->mUnk_08;
             if (v7 != 0) {
                 v8 = a1->mUnk_04;

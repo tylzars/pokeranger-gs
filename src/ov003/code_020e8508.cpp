@@ -560,7 +560,6 @@ static inline struct Unkov003_020de054_6 *find020e8c3c(struct Unkov003_0211e230_
     }
     return 0;
 }
-// non-matching: regs
 void func_ov003_020e8aa0(struct Unkov003_020e8aa0 *a0) {
     struct Unkov003_0211e230_22 *v2 = (Unkov003_0211e230_22 *) (data_ov003_0211e230);
     s32 first = a0->mUnk_11[0] == 0xff;
@@ -573,7 +572,7 @@ void func_ov003_020e8aa0(struct Unkov003_020e8aa0 *a0) {
     while (TRUE) {
         struct Unkov003_020de054_6 *styler = find020e8c3c(v2, index);
         struct Unkov003_020e78a0_4 *line = &a0->mUnk_1c[index];
-        func_ov003_020e78a0(line);
+        func_ov003_020e78a0(&a0->mUnk_1c[index]);
         a0->mUnk_1c[index].mUnk_24 = 1;
         points[a0->mUnk_18] = *(Unk020031ac *) &line->mUnk_0c;
         total += styler->mUnk_0e;

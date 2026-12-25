@@ -182,7 +182,6 @@ static inline BOOL func_02026ee0_inline(const CBinaryFileLoadManage *d) {
     return d->mUnk_668 != d->mUnk_66a;
 }
 
-// non-matching: pool, order
 void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
     CBinaryFileLoadManage *d __attribute__((aligned(4)));
     struct Unk0209745cA *e;
@@ -190,13 +189,16 @@ void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
     s32 v;
     s32 u;
 
+    struct Unk02002960Z *a;
+    struct Unk02002960Z *b;
     d = data_020aa2d4;
     v = d->mUnk_08;
     u = func_02026ee0_inline(d);
     if (v == 1 && u == 1) {
         return;
     }
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_020a3270, 0xf1d, data_020a3038);
+    b = (struct Unk02002960Z *) data_020aa2d4;
+    func_02002960(b, 0, data_020a3270, 0xf1d, data_020a3038);
     for (e = (struct Unk0209745cA *) data_0209745c, i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
@@ -214,7 +216,8 @@ void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
             }
         }
     }
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, v, data_020a3270, 0xf3b, data_020a3038);
+    a = (struct Unk02002960Z *) data_020aa2d4;
+    func_02002960(a, v, data_020a3270, 0xf3b, data_020a3038);
 }
 
 void UnkStruct_020287f4::func_020270cc(s32 a, struct Unk020270cc *b) {

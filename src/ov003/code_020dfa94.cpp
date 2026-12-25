@@ -1364,9 +1364,9 @@ struct Unkov003_020e00f8Z {
     /* 4b */ u8 mUnk_4b;
 };
 
-// non-matching: regs
 s32 func_ov003_020e00f8(struct Unkov003_020dd790_3 *a0, s32 a1) {
     struct Unkov003_020e00f8 *v13;
+    struct Unkov003_020ffa44_4 *v2;
     s32 v12;
     s32 v11;
     struct Unkov003_020ec24c *v10;
@@ -1376,9 +1376,8 @@ s32 func_ov003_020e00f8(struct Unkov003_020dd790_3 *a0, s32 a1) {
     s32 v6;
     s32 *v5;
     s32 v4;
-    s32 v3;
-    struct Unkov003_020ffa44_4 *v2;
     struct Unkov003_020e00f8Z *v1;
+    s32 v3;
 
     struct Unkov002_02117438_6 {
         /* 00 */ s32 mUnk_00;

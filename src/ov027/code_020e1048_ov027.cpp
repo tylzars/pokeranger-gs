@@ -146,14 +146,14 @@ static inline Unkov027_020e16e0 func_ov027_020e13f0_inline2(const Unkov027_020e1
     return t.func_ov027_020e169c(n);
 }
 
-// non-matching: size, frame
 void func_ov027_020e13f0(struct Unkov027_020dec64 *a0, const struct Unkov027_020e16e0 &a1,
                          const struct Unkov027_020e16e0 &a2, struct Unkov027_020dfe50C a3) {
+    const struct Unkov027_020e16e0 *v1;
     if (a0->mUnk_00 == 0) {
         return;
     }
     s32 **dst = a0->mUnk_00 + (a0->mUnk_04 + a0->mUnk_08) % a0->mUnk_0c;
-    s32 count = a2.func_ov027_020e16e0(a1);
+    s32 count = (v1 = &a2)->func_ov027_020e16e0(a1);
     s32 first = a0->mUnk_00 + a0->mUnk_0c - dst;
     first = func_ov027_020e13f0_inline(count, first);
     a0->mUnk_08 += count;
