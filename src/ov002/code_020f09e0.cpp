@@ -768,7 +768,7 @@ struct Unk0202208c {
 
 s32 func_0202208c(...);
 
-void func_ov002_020f0db4(struct Unkov002_020f0db4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectFallRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
     s32 v2;
 
@@ -786,10 +786,10 @@ void func_ov002_020f0db4(struct Unkov002_020f0db4Z *a0, s32 a1, s32 a2, s32 a3, 
     if (a5 == 0xffff) {
         a5 = 4;
     }
-    ((s32(*)(...)) func_ov002_020ee100)(a0, a1, a2, a3, v2, a5, a6);
-    a0->mUnk_92c = 0;
-    a0->mUnk_928 = 0;
-    a0->mUnk_930 = 0;
+    ((s32(*)(...)) func_ov002_020ee100)(((struct Unkov002_020f0db4Z *) this), a1, a2, a3, v2, a5, a6);
+    mUnk_92c = 0;
+    mUnk_928 = 0;
+    mUnk_930 = 0;
 }
 
 void CFieldTargetObjectFallRock::func_v3() {
@@ -799,9 +799,9 @@ void CFieldTargetObjectFallRock::func_v3() {
     CFieldTargetObject::func_v3();
 }
 
-void func_ov002_020f0e54(struct Unkov002_020f0e54Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020f0db4((struct Unkov002_020f0db4Z *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_92c = 1;
+void CFieldTargetObjectFallRockGround::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    ((CFieldTargetObjectFallRock *) this)->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
+    mUnk_92c = 1;
 }
 
 struct Unkov002_020edc20 {
@@ -878,10 +878,10 @@ s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
     return v1;
 }
 
-void func_ov002_020f0f04(struct Unkov002_020f0f04Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020f0db4((struct Unkov002_020f0db4Z *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_92c = 1;
-    a0->mUnk_930 = 1;
+void CFieldTargetObjectFallRockPlayer::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    ((CFieldTargetObjectFallRock *) this)->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
+    mUnk_92c = 1;
+    mUnk_930 = 1;
 }
 
 CFieldTargetObjectFallRockGround::~CFieldTargetObjectFallRockGround() {}

@@ -481,7 +481,9 @@ struct Unk02032514V {
     /* 28 */ s32 mUnk_28;
 };
 
-void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
+void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
+    struct Unk02032514W *a0 = (struct Unk02032514W *) this;
+    struct Unk02032514V *p1 = (struct Unk02032514V *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk02032514Y_2 **v2;
     struct Unk02032514Z *v3;
@@ -489,31 +491,31 @@ void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     struct Unk02032514Y_2 *v5;
     struct Unk02032514X *v6;
 
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10->mUnk_0b, a1->mUnk_10->mUnk_0c, 0);
+    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     v1 = 0;
-    a0->mUnk_fc = a1->mUnk_28;
+    a0->mUnk_fc = p1->mUnk_28;
     while (v1 < 4) {
-        v2 = &a1->mUnk_00[v1];
+        v2 = &p1->mUnk_00[v1];
         v3 = &a0->mUnk_00[v1];
         *(s32 *) ((u8 *) v3 + 0x100) = *(s32 *) ((u8 *) v2 + 0x2c);
         v1++;
         *(s32 *) ((u8 *) v3 + 0x110) = *(s32 *) ((u8 *) v2 + 0x3c);
     }
-    v4 = a1->mUnk_10;
+    v4 = p1->mUnk_10;
     a0->mUnk_f4 = v4;
     a0->mUnk_74 = v4->mUnk_06;
-    a0->mUnk_f8 = a1->mUnk_14;
-    v5 = a1->mUnk_00[0];
+    a0->mUnk_f8 = p1->mUnk_14;
+    v5 = p1->mUnk_00[0];
     if (v5) {
         a0->mUnk_a0 = v5;
-        a0->mUnk_a4 = a1->mUnk_04;
+        a0->mUnk_a4 = p1->mUnk_04;
         a0->mUnk_80 = 8 << a0->mUnk_a0->mUnk_20;
         a0->mUnk_84 = 8 << a0->mUnk_a0->mUnk_24;
     } else {
         a0->mUnk_84 = 0x10;
         a0->mUnk_80 = 0x10;
     }
-    v6 = a1->mUnk_10;
+    v6 = p1->mUnk_10;
     a0->mUnk_a8 = a0->mUnk_a0;
     a0->mUnk_ac = a0->mUnk_a4;
     a0->mUnk_bc = 0x10;

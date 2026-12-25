@@ -524,27 +524,29 @@ struct Unk0203a884W {
     /* 74 */ s32 mUnk_74;
 };
 
-void func_0203a884(struct Unk0203a884X *a0, struct Unk0203a884W *a1) {
+void CEnvEffectEventSign::func_v7(struct Unk02033348B *a1) {
+    struct Unk0203a884X *a0 = (struct Unk0203a884X *) this;
+    struct Unk0203a884W *p1 = (struct Unk0203a884W *) a1;
     s32 v1 __attribute__((aligned(4)));
     s32 *v2;
     struct Unk0203a884Z **v3;
 
-    a0->mUnk_100 = a1->mUnk_28;
+    a0->mUnk_100 = p1->mUnk_28;
     v1 = 0;
     while (v1 < 4) {
-        v2 = &a1->mUnk_00[v1];
+        v2 = &p1->mUnk_00[v1];
         v3 = &a0->mUnk_00[v1];
         *(s32 *) ((u8 *) v3 + 0x104) = *(s32 *) ((u8 *) v2 + 0x2c);
         v1++;
         *(s32 *) ((u8 *) v3 + 0x114) = *(s32 *) ((u8 *) v2 + 0x3c);
     }
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10->mUnk_0b, a1->mUnk_10->mUnk_0c, 0);
-    a0->mUnk_f8 = a1->mUnk_10;
-    a0->mUnk_fc = a1->mUnk_14;
+    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    a0->mUnk_f8 = p1->mUnk_10;
+    a0->mUnk_fc = p1->mUnk_14;
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
-    ((UnkVirtuals *) a0)->func_v5(a1->mUnk_74);
-    func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) a1->mUnk_00[0], a1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) a1->mUnk_10);
+    ((UnkVirtuals *) a0)->func_v5(p1->mUnk_74);
+    ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
+    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) p1->mUnk_10);
     func_020305c4((struct Unk020305c4 *) a0->mUnk_fc, (struct Unk020305c4B *) a0->mUnk_124);
     func_02030ad0((struct Unk02030ad0 *) a0->mUnk_f8, (struct Unk02030ad0B *) a0->mUnk_164, 1);
     a0->mUnk_f0 = 0;

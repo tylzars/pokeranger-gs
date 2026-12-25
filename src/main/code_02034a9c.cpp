@@ -611,24 +611,26 @@ struct Unk020355d8W {
     /* 4e */ u16 mUnk_4e;
 };
 
-void func_020355d8(struct Unk020355d8X *a0, struct Unk020355d8W *a1) {
+void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
+    struct Unk020355d8X *a0 = (struct Unk020355d8X *) this;
+    struct Unk020355d8W *p1 = (struct Unk020355d8W *) a1;
     s32 v1 __attribute__((aligned(4)));
 
-    a0->mUnk_100 = a1->mUnk_28;
-    if (a1->mUnk_4e == 5) {
+    a0->mUnk_100 = p1->mUnk_28;
+    if (p1->mUnk_4e == 5) {
         a0->mUnk_58 = 0x10;
         a0->mUnk_174 = 0x10;
     }
     for (v1 = 0; v1 < 4; v1++) {
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x104) = *(s32 *) ((u8 *) &a1->mUnk_00[v1] + 0x2c);
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x114) = *(s32 *) ((u8 *) &a1->mUnk_00[v1] + 0x3c);
+        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x104) = *(s32 *) ((u8 *) &p1->mUnk_00[v1] + 0x2c);
+        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x114) = *(s32 *) ((u8 *) &p1->mUnk_00[v1] + 0x3c);
     }
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10->mUnk_0b, a1->mUnk_10->mUnk_0c, 0);
-    a0->mUnk_f8 = a1->mUnk_10;
-    a0->mUnk_fc = a1->mUnk_14;
+    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    a0->mUnk_f8 = p1->mUnk_10;
+    a0->mUnk_fc = p1->mUnk_14;
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
-    func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) a1->mUnk_00[0], a1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) a1->mUnk_10);
+    ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
+    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) p1->mUnk_10);
     ((UnkVirtuals *) a0)->func_v27(1);
     a0->mUnk_170 = 0;
     a0->mUnk_3c8 = 1;

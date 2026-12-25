@@ -185,21 +185,23 @@ static inline s32 func_02031444_size(s32 count) {
 
 #pragma opt_propagation off
 // non-matching: size
-void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
+void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
+    struct Unk02031444X *a0 = (struct Unk02031444X *) this;
+    struct Unk02031444W *p1 = (struct Unk02031444W *) a1;
     s32 i __attribute__((aligned(4)));
     i = 0;
     while (i < 2) {
-        a0->mUnk_10c[i] = a1->mUnk_2c[i];
-        a0->mUnk_11c[i] = a1->mUnk_3c[i];
-        a0->mUnk_12c[i] = a1->mUnk_50[i];
-        a0->mUnk_13c[i] = a1->mUnk_60[i];
+        a0->mUnk_10c[i] = p1->mUnk_2c[i];
+        a0->mUnk_11c[i] = p1->mUnk_3c[i];
+        a0->mUnk_12c[i] = p1->mUnk_50[i];
+        a0->mUnk_13c[i] = p1->mUnk_60[i];
         i++;
     }
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a0->mUnk_10c[0]->mUnk_0b,
-                  a0->mUnk_10c[0]->mUnk_0c, 0);
+    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, a0->mUnk_10c[0]->mUnk_0b,
+                    a0->mUnk_10c[0]->mUnk_0c, 0);
     func_02030fe4((struct Unk02030ad0 *) a0->mUnk_10c[0], (struct Unk02030fe4 *) a0->mUnk_18c);
     func_02031054((struct Unk02030fe4 *) a0->mUnk_18c, 0x100);
-    func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) a1->mUnk_00[0], a1->mUnk_04);
+    ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
     a0->mUnk_58 = 4;
     u16 count = 0x10;
     a0->mUnk_a8 = a0->mUnk_a0;
