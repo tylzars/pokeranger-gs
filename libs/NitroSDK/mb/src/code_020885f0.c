@@ -6,12 +6,12 @@
 #include "code_0208bdf4.h"
 #include "multiboot_data_pieces.h"
 #include "code_020792f0.h"
+#include "code_0208bb94.h"
+#include "code_0208be0c.h"
 
 extern u32 gNextSendBlockSetMask;
 s32 func_02088118(void);
 void func_020882b0(DataRangeLoadJob *a0);
-u32 func_0208bb94(MBiCacheList *a0, s32 a1, void *a2, u32 a3);
-void func_0208be0c(WorkerTask *a, void *b, void (*c)(void), u32 d);
 
 s32 MBi_CommParentSendBlock(void) {
     ParentMessage m;
@@ -48,8 +48,12 @@ s32 MBi_CommParentSendBlock(void) {
     m.mFid = mbc->mCurFileid;
     m.mSeqno = mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c0;
     p = MBi_MakeParentSendBuffer(&m, mbc->mSendBuffer);
-    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5a4.mUnk_00[o.mSegmentNo]) +
-           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5d0[o.mSegmentNo];
+    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
+                            ->mUnk_1788[0]
+                            .mUnk_5a4.mUnk_00[o.mSegmentNo]) +
+           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
+               ->mUnk_1788[0]
+               .mUnk_5d0[o.mSegmentNo];
     q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5cc;
     if (func_0208bb94(q, addr, p, o.mSize) == 0) {
         t = &mbc->mCurTask;
@@ -92,21 +96,21 @@ s32 MBi_CommParentSendData(void) {
     p = mbc;
     for (i = 1; i <= 15; i++) {
         switch (p->mPCommState[i - 1]) {
-        case 2:
-            f[0] |= 1 << i;
-            break;
-        case 5:
-            f[1] |= 1 << i;
-            break;
-        case 4:
-            f[2] |= 1 << i;
-            break;
-        case 8:
-            f[3] |= 1 << i;
-            break;
-        case 11:
-            f[4] |= 1 << i;
-            break;
+            case 2:
+                f[0] |= 1 << i;
+                break;
+            case 5:
+                f[1] |= 1 << i;
+                break;
+            case 4:
+                f[2] |= 1 << i;
+                break;
+            case 8:
+                f[3] |= 1 << i;
+                break;
+            case 11:
+                f[4] |= 1 << i;
+                break;
         }
     }
     if (f[3] != 0) {

@@ -1,9 +1,9 @@
 #include "multiboot_cache_and_task_info.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0208be0c.h"
 
 s32 func_0208bdc4(void);
 extern Unk0208bf70B *mbi_task_work;
-void func_0208be0c(WorkerTask *a, void *b, void (*c)(void), u32 d);
 
 void MBi_EndTaskThread(void (*a)(void)) {
     u32 b;

@@ -1,0 +1,76 @@
+#include "code_0208c0d0.h"
+#include "code_02079d64.h"
+
+extern struct Unk0208c0d0B data_020cf544;
+
+u8 *func_0208c0d0(u8 *a0, struct Unk0208c0d0 *a1, u32 a2) {
+    u8 *v1;
+
+    a1->mUnk_00 = a0[0];
+    switch (a1->mUnk_00) {
+        case 7:
+            if (func_0208c278(a2) != 0) {
+                return data_020cf544.mUnk_04->mDataBuf + (a2 - 1) * 32;
+            }
+            a1->mUnk_02_b = a0[1];
+            if (a1->mUnk_02_b > data_020cf544.mUnk_0c) {
+                return 0;
+            }
+            MI_CpuCopy8(a0 + 2, a1->mUnk_03, data_020cf544.mUnk_08);
+            v1 = func_0208c1ec(a1, a2);
+            break;
+        case 8:
+            v1 = a0 + 3;
+            a1->mUnk_02 = a0[1];
+            a1->mUnk_02 = a1->mUnk_02 | ((a0[2] << 8) & 0xff00);
+            break;
+        case 9:
+            v1 = a0 + 3;
+            a1->mUnk_02 = a0[1];
+            a1->mUnk_02 = a1->mUnk_02 | ((a0[2] << 8) & 0xff00);
+            MI_CpuCopy8(v1, a1->mUnk_04, data_020cf544.mUnk_08);
+            v1 += data_020cf544.mUnk_08;
+            break;
+        default:
+            return 0;
+    }
+    return v1;
+}
+
+u8 *func_0208c1ec(struct Unk0208c0d0 *a0, s32 a1) {
+    u8 v1;
+    s32 v2;
+
+    if (data_020cf544.mUnk_04 == 0) {
+        return 0;
+    }
+    v1 = a0->mUnk_02_b;
+    if (v1 > data_020cf544.mUnk_0c) {
+        return 0;
+    }
+    v2 = a1 - 1;
+    MI_CpuCopy8(a0->mUnk_03, data_020cf544.mUnk_04->mDataBuf + v2 * 32 + v1 * data_020cf544.mUnk_08,
+                data_020cf544.mUnk_08);
+    data_020cf544.mUnk_04->mDataBmp[v2] |= 1 << v1;
+    if (func_0208c278(a1) != 0) {
+        return data_020cf544.mUnk_04->mDataBuf + v2 * 32;
+    }
+    return 0;
+}
+
+s32 func_0208c278(s32 a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    u32 v4;
+
+    {
+        u16 i;
+        for (i = 0; i < data_020cf544.mUnk_0c; i++) {
+            if ((data_020cf544.mUnk_04->mDataBmp[a0 - 1] & (1 << i)) == 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
