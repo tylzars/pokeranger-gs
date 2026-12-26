@@ -853,16 +853,16 @@ struct Unkov002_020f78bc_2 {
     /* 848 */ s32 mUnk_848;
 };
 
-s32 func_ov002_020fac2c(struct Unkov002_020f78bc_2 *a0, struct UnkS32x2 a1) {
-    s32 ret = ((CFieldActor *) a0)->CFieldActor::func_v22(*(struct Unk020031ac *) &a1);
+s32 CFieldPokemon::func_v22(struct Unk020031ac a1) {
+    s32 ret = CFieldActor::func_v22(a1);
     if (ret == 0) {
         return ret;
     }
-    a0->mUnk_844 = 0;
-    a0->mUnk_848 = 0;
-    a0->mUnk_13c = 0x1f;
-    a0->mUnk_148.mUnk_18 = 0x1000;
-    a0->mUnk_148.mUnk_1c = 0x1000;
+    mUnk_844 = 0;
+    mUnk_848 = 0;
+    mUnk_13c = 0x1f;
+    mUnk_148.mUnk_18 = 0x1000;
+    mUnk_148.mUnk_1c = 0x1000;
     return ret;
 }
 
@@ -928,13 +928,13 @@ void CFieldPokemon::func_v39() {
     }
 }
 
-void func_ov002_020fae00(struct Unkov002_020fae00 *a0, s32 a1, s32 a2) {
-    if (a2 == 0 && !a0->mUnk_860_3 && !a0->mUnk_860_1 && a0->mUnk_838 &&
-        (a0->mUnk_838->mUnk_3f == 5 || a0->mUnk_838->mUnk_3f == 2) && a0->mUnk_844 != 0 && (u32) (a1 - 1) <= 1 &&
-        a0->mUnk_0c != 0) {
+void CFieldPokemon::func_v5(s32 a1, s32 a2) {
+    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 &&
+        (((Unkov002_020fae00B *) mUnk_838)->mUnk_3f == 5 || ((Unkov002_020fae00B *) mUnk_838)->mUnk_3f == 2) &&
+        mUnk_844 != 0 && (u32) (a1 - 1) <= 1 && mUnk_0c != 0) {
         return;
     }
-    ((CActor *) a0)->CActor::func_v5(a1, a2);
+    CActor::func_v5(a1, a2);
 }
 
 void CFieldPokemon::func_v8(s32 a1, s32 a2, s32 a3) {

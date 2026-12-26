@@ -123,18 +123,19 @@ struct Unkov002_020d3c10C {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov002_020d3c10(struct Unkov002_020d3c10 *a0, s32 a1, s32 a2, s32 a3) {
+s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unkov002_020d3c10C **v1;
 
-    a0->mUnk_0c = a2;
-    a0->mUnk_10 = a3;
-    a0->mUnk_88 = a2;
-    a0->mUnk_8c = a3;
-    v1 = a0->mUnk_28;
+    mUnk_0c = a2;
+    mUnk_10 = a3;
+    mUnk_70.mUnk_18 = a2;
+    mUnk_70.mUnk_1c = a3;
+    v1 = (struct Unkov002_020d3c10C **) mUnk_28;
     if (v1) {
         (*v1)->mUnk_24(v1, a2, a3);
     }
-    a0->mUnk_a8 = 1;
+    mUnk_a8 = 1;
+    return TRUE;
 }
 
 s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {

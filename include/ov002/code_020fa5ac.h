@@ -80,4 +80,3 @@ struct Unkov002_020fae00 {
     /* 860 */ u32 mUnk_860_3 : 1;
 };
 
-void func_ov002_020fae00(struct Unkov002_020fae00 *a0, s32 a1, s32 a2);

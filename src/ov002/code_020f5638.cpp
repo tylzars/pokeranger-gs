@@ -34,15 +34,15 @@ struct Unkov002_020f5670B {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-s32 func_ov002_020f5670(struct Unkov002_020f5670 *a0, s32 a1) {
+void CFieldTargetObjectTreasureEffect::func_v2(s32 a1) {
     s32 v1;
 
-    ((CActor *) a0)->CActor::func_v2(a1);
-    v1 = a0->mUnk_24 == 0;
+    CActor::func_v2(a1);
+    v1 = mUnk_20.mUnk_04 == 0;
     if (v1 == 0) {
-        return v1;
+        return;
     }
-    return ((UnkVirtuals *) a0)->func_v7();
+    func_v7();
 }
 
 s32 CFieldTargetObjectTreasureEffect::func_v30(s32 a1) {
