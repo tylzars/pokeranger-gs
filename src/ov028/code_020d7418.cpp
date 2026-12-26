@@ -225,6 +225,6 @@ s32 Unkov028_020d7844::func_ov028_020d795c() {
         return 0;
     }
     v2 = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_454 = v2;
+    mUnk_254 = v2;
     return v2;
 }

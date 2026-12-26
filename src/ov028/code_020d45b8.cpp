@@ -72,7 +72,7 @@ void CDemoObject::func_v2(s32 a1) {
     s32 v3;
 
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        ((ScriptRunner *) pad_22c)->ExecInstructions(0xfffff);
+        mUnk_22c.ExecInstructions(0xfffff);
     }
     v1 = mUnk_1d4;
     switch (v1) {

@@ -114,7 +114,8 @@ public:
     /* 224 */ s32 mUnk_224;
     /* 228 */ u16 mUnk_228;
     /* 22a */ u16 mUnk_22a;
-    /* 22c */ u8 pad_22c[0x224];
+    /* 22c */ ScriptRunner mUnk_22c;
+    /* 250 */ u8 mUnk_250[0x200];
     /* 450 */ s32 mUnk_450;
     /* 454 */ s32 mUnk_454;
     /* 458 */ s32 mUnk_458;

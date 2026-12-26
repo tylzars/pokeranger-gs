@@ -206,16 +206,16 @@ s32 func_ov028_020d37b4(void) {
 
 s32 func_ov028_020d37cc(UnkS32x2 *a0) {
     s32 v1;
-    s32 v2;
+    CDemoObject *v2;
     ScriptBlock *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (s32) func_ov028_020d3228(a0->mUnk_00);
+    v2 = func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = ((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0))->func_02021700();
-        ((ScriptRunner *) (v2 + 0x22c))->func_02065940((u8 *) (v2 + 0x250), 0x80);
-        ((ScriptRunner *) ((v2 + 0x22c)))->Reset();
-        ((ScriptRunner *) (v2 + 0x22c))->StartNamedFunction(v3, (void *) v1);
+        v3 = data_ov028_020dd700->mUnk_1e0.mUnk_00.func_02021700();
+        v2->mUnk_22c.func_02065940(v2->mUnk_250, 0x80);
+        v2->mUnk_22c.Reset();
+        v2->mUnk_22c.StartNamedFunction(v3, (void *) v1);
     }
     return 0;
 }

@@ -14,6 +14,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/script_player.h"
 #include "ov028/code_020d2854.h"
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020dab74.h"
@@ -28,7 +29,7 @@ struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
 struct Unkov028_020d8e0cZ;
 
-struct Unkov028_020d7844 {
+struct Unkov028_020d7844 : public TScriptPlayerData<0x100> {
     Unkov028_020d7844();
     ~Unkov028_020d7844();
     void func_ov028_020d7884(s32 a1);
@@ -38,12 +39,6 @@ struct Unkov028_020d7844 {
     void func_ov028_020d7910(s8 *a1);
     void func_ov028_020d7938(s8 *a1);
     s32 func_ov028_020d795c();
-
-    /* 000 */ CScriptData mUnk_00;
-    /* 018 */ CScriptData mUnk_18;
-    /* 030 */ ScriptRunner mUnk_30;
-    /* 054 */ u8 mUnk_54[0x400];
-    /* 454 */ s32 mUnk_454;
 };
 
 struct Unkov028_020dd714 {

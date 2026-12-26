@@ -77,6 +77,6 @@ void Unkov023_020d7dfc::func_ov023_020d7e3c(s32 a1) {
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7ea8() {
-    ((CBinaryFile *) this)->func_02002150();
+    mUnk_00.func_02002150();
     mUnk_18.func_02002150();
 }

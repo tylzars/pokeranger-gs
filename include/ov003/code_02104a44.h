@@ -4,6 +4,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/script_player.h"
 
 struct Unkov003_02110478_11;
 
@@ -67,7 +68,7 @@ s32 func_ov003_02105534(void);
 s32 func_ov003_0210561c(struct UnkS32x7 *a0);
 s32 func_ov003_02105644(struct UnkS32x7 *a0);
 
-struct Unkov003_0210566c {
+struct Unkov003_0210566c : public TScriptPlayerData<0x80> {
     Unkov003_0210566c();
     ~Unkov003_0210566c();
     void func_ov003_021056ac(s32 a1);
@@ -77,12 +78,6 @@ struct Unkov003_0210566c {
     void func_ov003_0210579c(s8 *a1);
     void func_ov003_021057f0(s8 *a1);
     s32 func_ov003_02105838();
-
-    /* 000 */ CScriptData mUnk_00;
-    /* 018 */ CScriptData mUnk_18;
-    /* 030 */ ScriptRunner mUnk_30;
-    /* 054 */ u8 mUnk_54[0x200];
-    /* 254 */ s32 mUnk_254;
 };
 
 s32 func_ov003_02104b60(s32 *a0);

@@ -8,6 +8,7 @@
 #include "main/code_02062d28.h"
 #include "main/code_0204f000.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/script_player.h"
 
 struct Unkov025_020d24b4Y;
 struct Unk020031ac;
@@ -88,19 +89,13 @@ struct Unkov025_020d1fc8 {
     /* b0 */ s32 mUnk_b0;
 };
 
-struct Unkov025_020d25f8 {
+struct Unkov025_020d25f8 : public TScriptPlayerData<0x80> {
     Unkov025_020d25f8();
     ~Unkov025_020d25f8();
     void func_ov025_020d2570();
     void func_ov025_020d257c();
     void func_ov025_020d25c8(s8 *a1);
     s32 func_ov025_020d25f8();
-
-    /* 000 */ CScriptData mUnk_00;
-    /* 018 */ CScriptData mUnk_18;
-    /* 030 */ class ScriptRunner mUnk_30;
-    /* 054 */ u8 mUnk_54[0x200];
-    /* 254 */ s32 mUnk_254;
     /* 258 */ u8 pad_258[0x10];
 };
 

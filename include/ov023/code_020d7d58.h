@@ -5,6 +5,7 @@
 #include "main/code_02062d28.h"
 #include "main/code_020646d4.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/script_player.h"
 struct Unkov023_020d7fc8;
 
 class CBGText;
@@ -19,7 +20,7 @@ public:
     virtual void func_v3();
 };
 
-struct Unkov023_020d7dfc {
+struct Unkov023_020d7dfc : public TScriptPlayerData<0x80> {
     Unkov023_020d7dfc();
     ~Unkov023_020d7dfc();
     void func_ov023_020d7ec0();
@@ -29,12 +30,6 @@ struct Unkov023_020d7dfc {
     void func_ov023_020d7ea8();
     void func_ov023_020d7e3c(s32 a1);
     s32 func_ov023_020d7fc8();
-
-    /* 000 */ CScriptData mUnk_00;
-    /* 018 */ CScriptData mUnk_18;
-    /* 030 */ class ScriptRunner mUnk_30;
-    /* 054 */ u8 mUnk_54[0x200];
-    /* 254 */ s32 mUnk_254;
 };
 
 struct Unkov023_020d8004 {
