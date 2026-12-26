@@ -464,6 +464,16 @@ void func_02049e60(WirelessMessage *a0) {
     func_0204978c(1);
 }
 
+// Nothing calls this, so the linker leaves it out; its texts are still in the data, between those of its neighbours.
+void PrintBufferSizes(void) {
+    if (data_020ba63c != 0) {
+        data_020ba63c("recv buffer size = %d\n", data_020ba644);
+    }
+    if (data_020ba63c != 0) {
+        data_020ba63c("send buffer size = %d\n", data_020ba648);
+    }
+}
+
 s32 func_02049e84(s32 (*a0)(...), struct UnkU16x3 *a1, s32 a2) {
     data_020ba640 == 1 || (OS_Terminate(), 0);
     func_0204978c(2);
