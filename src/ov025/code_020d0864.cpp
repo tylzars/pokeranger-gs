@@ -44,6 +44,89 @@
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
 
+extern CDoubleScreenObjectManage data_ov025_020d2f1c;
+
+CDoubleScreenContext::~CDoubleScreenContext() {}
+
+CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+    mUnk_04 = 0x7fffffff;
+}
+
+void CDoubleScreenColorFilter::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_24 = 0;
+    mUnk_20 = a3;
+    mUnk_18 = a1 << 0xc;
+    mUnk_1c = a2 << 0xc;
+    mUnk_04 = a4;
+    mUnk_0c = (mUnk_0c | 1) & ~2;
+}
+
+void CDoubleScreenColorFilter::func_ov025_020d0900(s32 a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    if ((mUnk_0c & 1) == 0) {
+        return;
+    }
+    v1 = mUnk_20;
+    if (v1 != 0) {
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    }
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 < mUnk_20) {
+        return;
+    }
+    mUnk_24 = 0;
+    mUnk_20 = 0;
+    mUnk_14 = mUnk_1c;
+    mUnk_0c = mUnk_0c | 2;
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
+    }
+}
+
+void CDoubleScreenColorFilter::func_ov025_020d0994() {
+    if ((mUnk_0c & 1) == 0) {
+        return;
+    }
+    data_020ab4a0.func_0200ce9c(this);
+}
+
+s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = a1 + 1;
+    return 1;
+}
+
+void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
+    if (mUnk_14 >> 0xc == 0) {
+        return;
+    }
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
+    reg_G3_COLOR = mUnk_10;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = 0x100;
+    reg_G3_END_VTXS = 0;
+    reg_G3_MTX_RESTORE = 0;
+    if (!a1) {
+        return;
+    }
+    a1->func_v0();
+}
+
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
     return (CDoubleScreenObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov025_020d2b10.mUnk_12c.mUnk_1c)
         ->func_02012e2c(a0 | 0x10000000);
@@ -234,3 +317,24 @@ s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     }
     return 0;
 }
+
+Unk020c20cc data_ov025_020d28a8[54] = {
+    (Unk020c20cc) func_ov025_020d0ab8, (Unk020c20cc) func_ov025_020d0af0, (Unk020c20cc) func_ov025_020d0b0c,
+    (Unk020c20cc) func_ov025_020d0b28, (Unk020c20cc) func_ov025_020d0b50, (Unk020c20cc) func_ov025_020d0b7c,
+    (Unk020c20cc) func_ov025_020d0ba8, (Unk020c20cc) func_ov025_020d0bd0, (Unk020c20cc) func_ov025_020d0bf4,
+    (Unk020c20cc) func_ov025_020d0c44, (Unk020c20cc) func_ov025_020d0c84, (Unk020c20cc) func_ov025_020d0cdc,
+    (Unk020c20cc) func_ov025_020d0d30, (Unk020c20cc) func_ov025_020d0d88, (Unk020c20cc) func_ov025_020d0dbc,
+    (Unk020c20cc) func_ov025_020d0de0, (Unk020c20cc) func_ov025_020d0e10, (Unk020c20cc) func_ov025_020d0e30,
+    (Unk020c20cc) func_ov025_020d0e70, (Unk020c20cc) func_ov025_020d0eb8, (Unk020c20cc) func_ov025_020d0f00,
+    (Unk020c20cc) func_ov025_020d0f34, (Unk020c20cc) func_ov025_020d0f70, (Unk020c20cc) func_ov025_020d0f9c,
+    (Unk020c20cc) func_ov025_020d0fb0, (Unk020c20cc) func_ov025_020d1018, (Unk020c20cc) func_ov025_020d103c,
+    (Unk020c20cc) func_ov025_020d1060, (Unk020c20cc) func_ov025_020d1088, (Unk020c20cc) func_ov025_020d10b0,
+    (Unk020c20cc) func_ov025_020d10e0, (Unk020c20cc) func_ov025_020d1108, (Unk020c20cc) func_ov025_020d111c,
+    (Unk020c20cc) func_ov025_020d1144, (Unk020c20cc) func_ov025_020d117c, (Unk020c20cc) func_ov025_020d11a4,
+    (Unk020c20cc) func_ov025_020d11dc, (Unk020c20cc) func_ov025_020d1204, (Unk020c20cc) func_ov025_020d1224,
+    (Unk020c20cc) func_ov025_020d124c, (Unk020c20cc) func_ov025_020d1270, (Unk020c20cc) func_ov025_020d1298,
+    (Unk020c20cc) func_ov025_020d12b4, (Unk020c20cc) func_ov025_020d12d0, (Unk020c20cc) func_ov025_020d12ec,
+    (Unk020c20cc) func_ov025_020d1304, (Unk020c20cc) func_ov025_020d1320, (Unk020c20cc) func_ov025_020d133c,
+    (Unk020c20cc) func_ov025_020d1358, (Unk020c20cc) func_ov025_020d1374, (Unk020c20cc) func_ov025_020d1390,
+    (Unk020c20cc) func_ov025_020d13ac, (Unk020c20cc) func_ov025_020d13cc, NULL,
+};

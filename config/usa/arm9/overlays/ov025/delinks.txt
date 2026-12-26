@@ -7,14 +7,21 @@
 
 // provisional: file name and boundaries
 src/ov025/code_020d00c0_ov025.cpp:
-    .text       start:0x020d00c0 end:0x020d0a98
+    .data       start:0x020d27a0 end:0x020d283c
+    .text       start:0x020d00c0 end:0x020d0588
+
+// provisional: file name and boundaries
+src/ov025/code_020d0588.cpp:
     .init       start:0x020d2664 end:0x020d2728
     .ctor       start:0x020d2788 end:0x020d278c
+    .data       start:0x020d283c end:0x020d2868
+    .text       start:0x020d0588 end:0x020d0864
     .bss        start:0x020d2b00 end:0x020d2ef0
 
 // provisional: file name and boundaries
-src/ov025/code_020d0a98.cpp:
-    .text       start:0x020d0a98 end:0x020d0d88
+src/ov025/code_020d0864.cpp:
+    .data       start:0x020d2868 end:0x020d2980
+    .text       start:0x020d0864 end:0x020d0d88
 
 // provisional: file name and boundaries
 src/ov025/code_020d0d88.cpp:

@@ -135,17 +135,17 @@ __sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
 .p__sinit_ov025_020d2664 kind:data(word) addr:0x020d2788
 .p__sinit_ov025_020d2728 kind:data(word) addr:0x020d278c
 _ZTI18CDoubleScreenScene kind:data(any) addr:0x020d27a0
-data_ov025_020d27ac kind:data(any) addr:0x020d27ac
-data_ov025_020d27bc kind:data(any) addr:0x020d27bc
-_ZTS18CDoubleScreenScene kind:data(any) addr:0x020d27cc
+__FUNCTION__$5108 kind:data(byte[13]) addr:0x020d27ac local
+__FUNCTION__$5116 kind:data(any) addr:0x020d27bc local
+_ZTS18CDoubleScreenScene kind:data(byte[21]) addr:0x020d27cc
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
-data_ov025_020d2824 kind:data(any) addr:0x020d2824
+@5208 kind:data(byte[22]) addr:0x020d2824 local
 _ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c
 _ZTV20CDoubleScreenContext kind:data(any) addr:0x020d2844
-_ZTS20CDoubleScreenContext kind:data(any) addr:0x020d2850
+_ZTS20CDoubleScreenContext kind:data(byte[23]) addr:0x020d2850
 _ZTI24CDoubleScreenColorFilter kind:data(any) addr:0x020d2868
 _ZTV24CDoubleScreenColorFilter kind:data(any) addr:0x020d2874
-_ZTS24CDoubleScreenColorFilter kind:data(any) addr:0x020d288c
+_ZTS24CDoubleScreenColorFilter kind:data(byte[27]) addr:0x020d288c
 data_ov025_020d28a8 kind:data(any) addr:0x020d28a8
 _ZTI25CDoubleScreenObjectManage kind:data(any) addr:0x020d2980 weak
 _ZTS25CDoubleScreenObjectManage kind:data(any) addr:0x020d298c weak
