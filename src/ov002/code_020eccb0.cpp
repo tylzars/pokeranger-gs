@@ -176,30 +176,30 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
         case 32:
             return new CFieldTargetObject();
         case 1:
-            return (CFieldTargetObject *) new CFieldTargetObjectSwitchPress();
+            return new CFieldTargetObjectSwitchPress();
         case 2:
-            return (CFieldTargetObject *) new CFieldTargetObjectSwitchOnce();
+            return new CFieldTargetObjectSwitchOnce();
         case 3:
         case 33:
-            return (CFieldTargetObject *) new CFieldTargetObjectDoorCoupledWithSwitch();
+            return new CFieldTargetObjectDoorCoupledWithSwitch();
         case 4:
-            return (CFieldTargetObject *) new CFieldTargetObjectBossZone();
+            return new CFieldTargetObjectBossZone();
         case 5:
-            return (CFieldTargetObject *) new CFieldTargetObjectThunderBar();
+            return new CFieldTargetObjectThunderBar();
         case 6:
-            return (CFieldTargetObject *) new CFieldTargetObjectMine();
+            return new CFieldTargetObjectMine();
         case 7:
-            return (CFieldTargetObject *) new CFieldTargetObjectFallRock();
+            return new CFieldTargetObjectFallRock();
         case 8:
-            return (CFieldTargetObject *) new CFieldTargetObjectFallRockGround();
+            return new CFieldTargetObjectFallRockGround();
         case 9:
             return new CFieldTargetObjectStayRock();
         case 10:
             return new CFieldTargetObjectStayRockForAction();
         case 11:
-            return (CFieldTargetObject *) new CFieldTargetObjectClumbleFloor();
+            return new CFieldTargetObjectClumbleFloor();
         case 12:
-            return (CFieldTargetObject *) new CFieldTargetObjectPokeSwitch();
+            return new CFieldTargetObjectPokeSwitch();
         case 13:
             return new CFieldTargetObjectRaikouJump();
         case 28:
@@ -221,7 +221,7 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
         case 21:
             return new CFieldTargetObjectStayRockExplosion();
         case 22:
-            return (CFieldTargetObject *) new CFieldTargetObjectFallRockPlayer();
+            return new CFieldTargetObjectFallRockPlayer();
         case 23:
             return new CFieldTargetObjectThrowRock();
         case 24:
@@ -229,13 +229,13 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ecf5c(s32 a1) {
         case 25:
             return new CFieldTargetObjectSpout();
         case 26:
-            return (CFieldTargetObject *) new CFieldTargetObjectTreasureBox();
+            return new CFieldTargetObjectTreasureBox();
         case 27:
-            return (CFieldTargetObject *) new CFieldTargetObjectTreasureEffect();
+            return new CFieldTargetObjectTreasureEffect();
         case 29:
-            return (CFieldTargetObject *) new CFieldTargetObjectFallIcicle();
+            return new CFieldTargetObjectFallIcicle();
         case 30:
-            return (CFieldTargetObject *) new CFieldTargetObjectFallVertical();
+            return new CFieldTargetObjectFallVertical();
         case 31:
             return new CFieldTargetObject();
         default:
@@ -250,7 +250,7 @@ CFieldTargetObject *CFieldTargetObjectManage::func_ov002_020ed510(s32 a1) {
         for (u32 i = 0; i < mUnk_04; i++) {
             if (mUnk_08[i] == 0) {
                 mUnk_08[i] = func_ov002_020ecf5c(a1);
-                v1 = (CFieldTargetObject *) mUnk_08[i];
+                v1 = GetUnk08(i);
                 mUnk_0c++;
                 break;
             }
@@ -305,7 +305,7 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (CFieldTargetObject *) mUnk_08[v1];
+            v2 = GetUnk08(v1);
             if (v2 && v2->mUnk_04_0 != 0) {
                 v2->func_v49(a2, (s32) a3);
             }
@@ -322,7 +322,7 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (CFieldTargetObject *) mUnk_08[v1];
+            v2 = GetUnk08(v1);
             if (v2 && v2->mUnk_04_0 != 0) {
                 v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), (s32) a3);
             }
@@ -342,7 +342,7 @@ void CFieldTargetObjectManage::func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1
     }
     v1 = 0;
     while (v1 < mUnk_04) {
-        v2 = (CFieldTargetObject *) mUnk_08[v1];
+        v2 = GetUnk08(v1);
         v1++;
         if (v2) {
             v2->mUnk_7c0 = a1;

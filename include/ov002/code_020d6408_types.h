@@ -898,6 +898,18 @@ class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *func_v8();
+    class CFieldTargetObject *func_02012dd0(u32 a1) {
+        return (class CFieldTargetObject *) CActorManage::func_02012dd0(a1);
+    }
+    class CFieldTargetObject *func_02012e2c(s32 a1) {
+        return (class CFieldTargetObject *) CActorManage::func_02012e2c(a1);
+    }
+    static class CFieldTargetObject *func_02012f54(struct Unk02012f04_2 *it) {
+        return (class CFieldTargetObject *) it->func_02012f54();
+    }
+    class CFieldTargetObject *GetUnk08(s32 i) {
+        return (class CFieldTargetObject *) mUnk_08[i];
+    }
     void func_ov002_020ed57c(struct Unk01ff8050B **a1);
     void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
     void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);

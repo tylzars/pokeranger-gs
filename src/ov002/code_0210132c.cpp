@@ -226,7 +226,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
             s32 p = 0x100000;
             CFieldTargetObject *o = NULL;
             for (u32 i = 0; i < n->mUnk_0c; i++) {
-                CFieldTargetObject *j = (CFieldTargetObject *) n->func_02012dd0(i);
+                CFieldTargetObject *j = n->func_02012dd0(i);
                 if (j->mUnk_04_0 && j->func_ov002_020ee90c() > 0) {
                     Unk020031ac k;
                     func_ov002_0210173c_inline(k, *j->func_v11(), b);

@@ -200,7 +200,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
         v3 = 0;
     }
     v5 = ((CCommuContext *) v2)->mUnk_5698;
-    v7 = (CFieldTargetObject *) v5->func_02012dd0(v1->func_v29());
+    v7 = v5->func_02012dd0(v1->vfunc_74());
     v7->func_v10(func_v11());
     v7->func_v33(v3);
     if (mUnk_04_0 != 0) {

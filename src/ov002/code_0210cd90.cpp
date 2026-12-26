@@ -418,7 +418,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         if (v2) {
             mUnk_1f3c->func_ov002_020ed6c0(a, this, b);
             for (; i < mUnk_1f3c->mUnk_0c; i++) {
-                CFieldTargetObject *p = (CFieldTargetObject *) mUnk_1f3c->func_02012dd0(i);
+                CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
@@ -428,7 +428,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         } else {
             mUnk_1f3c->func_ov002_020ed750(a, this, b);
             for (; i < mUnk_1f3c->mUnk_0c; i++) {
-                CFieldTargetObject *p = (CFieldTargetObject *) mUnk_1f3c->func_02012dd0(i);
+                CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }

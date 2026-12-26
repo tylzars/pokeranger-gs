@@ -110,7 +110,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_ov002_020efa18(CFieldContext 
             v6 = sp4.mUnk_04 >= 0;
             if (v6 != 0) {
                 do {
-                    v7 = (CFieldTargetObject *) sp4.func_02012f54();
+                    v7 = CFieldTargetObjectManage::func_02012f54(&sp4);
                     if (v7) {
                         s32 a = v7->mUnk_08;
                         if (a == id020efa18(obj, v3) + base020efa18(v2)) {
@@ -136,7 +136,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_ov002_020efa18(CFieldContext 
         return;
     }
     do {
-        v10 = (CFieldTargetObject *) v2->func_02012e2c(id020efa18(obj, v9) + base020efa18(v2));
+        v10 = v2->func_02012e2c(id020efa18(obj, v9) + base020efa18(v2));
         if (v10) {
             v10->func_v34(-1);
         }

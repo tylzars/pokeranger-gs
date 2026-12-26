@@ -11,7 +11,7 @@ struct Unkov002_020ede70Z;
 struct Unkov002_020ef8e8Z;
 class CCaptureActorDataManage;
 
-class CFieldTargetObjectSwitchPress : private CFieldTargetObject {
+class CFieldTargetObjectSwitchPress : public CFieldTargetObject {
 public:
     CFieldTargetObjectSwitchPress();
     virtual ~CFieldTargetObjectSwitchPress();
@@ -25,7 +25,7 @@ public:
     void func_ov002_020ef5f8(class CFieldContext *a1);
 };
 
-class CFieldTargetObjectDoorCoupledWithSwitch : private CFieldTargetObject {
+class CFieldTargetObjectDoorCoupledWithSwitch : public CFieldTargetObject {
 public:
     CFieldTargetObjectDoorCoupledWithSwitch();
     virtual ~CFieldTargetObjectDoorCoupledWithSwitch();
@@ -41,7 +41,7 @@ public:
     void func_ov002_020efa18(class CFieldContext *a1);
 };
 
-class CFieldTargetObjectBossZone : private CFieldTargetObject {
+class CFieldTargetObjectBossZone : public CFieldTargetObject {
 public:
     CFieldTargetObjectBossZone();
     virtual ~CFieldTargetObjectBossZone();

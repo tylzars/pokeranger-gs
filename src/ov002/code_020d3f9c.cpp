@@ -597,10 +597,10 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
             mUnk_1f3c->func_v6(a);
         }
         for (i = 0; i < mUnk_1f3c->mUnk_0c; i++) {
-            CActor *p = mUnk_1f3c->func_02012dd0(i);
+            CFieldTargetObject *p = mUnk_1f3c->func_02012dd0(i);
 
             if (p != NULL) {
-                func_0205d234((s32) g, mUnk_1f30, i, ((CFieldTargetObject *) p)->func_v52());
+                func_0205d234((s32) g, mUnk_1f30, i, p->func_v52());
                 g->func_0205d2ec(mUnk_1f30, i, !p->mUnk_04_0);
             }
         }
@@ -2525,7 +2525,7 @@ s32 CFieldContext::func_ov002_020d9ef4() {
 
 void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
     Unk020bd32c *v1;
-    CFieldActorManage *v2;
+    CFieldTargetObjectManage *v2;
     s32 v3;
     CFieldTargetObject *v4;
     s32 v5;
@@ -2537,7 +2537,7 @@ void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
     v2 = mUnk_1f3c;
     v3 = 0;
     for (; v3 < v2->mUnk_0c; v3++) {
-        v4 = (CFieldTargetObject *) v2->func_02012dd0(v3);
+        v4 = v2->func_02012dd0(v3);
         if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
             v5 = v1->func_0205d2a4(mUnk_1f30, v3);
             switch (v5) {

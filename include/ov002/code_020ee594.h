@@ -15,7 +15,7 @@ struct Unkov002_020ee594B {
     /* 0c */ struct Unkov002_020dd0dc *mUnk_0c;
 };
 
-class CFieldTargetObjectSwitchOnce : private CFieldTargetObject {
+class CFieldTargetObjectSwitchOnce : public CFieldTargetObject {
 public:
     CFieldTargetObjectSwitchOnce();
     virtual ~CFieldTargetObjectSwitchOnce();

@@ -5,7 +5,7 @@
 
 class CActor;
 
-class CFieldTargetObjectTreasureEffect : private CFieldTargetObject {
+class CFieldTargetObjectTreasureEffect : public CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureEffect();
     virtual ~CFieldTargetObjectTreasureEffect();
@@ -19,7 +19,7 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class CFieldTargetObjectFallIcicle : private CFieldTargetObject {
+class CFieldTargetObjectFallIcicle : public CFieldTargetObject {
 public:
     CFieldTargetObjectFallIcicle();
     virtual ~CFieldTargetObjectFallIcicle();
@@ -34,7 +34,7 @@ public:
     /* 928 */ s32 mUnk_928;
 };
 
-class CFieldTargetObjectFallVertical : private CFieldTargetObject {
+class CFieldTargetObjectFallVertical : public CFieldTargetObject {
 public:
     CFieldTargetObjectFallVertical();
     virtual ~CFieldTargetObjectFallVertical();

@@ -9,7 +9,7 @@ class CFieldTargetObjectTreasureBox;
 
 struct Unk01ff8050B;
 
-class CFieldTargetObjectTreasureBox : private CFieldTargetObject {
+class CFieldTargetObjectTreasureBox : public CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureBox();
     virtual ~CFieldTargetObjectTreasureBox();
