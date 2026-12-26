@@ -2208,7 +2208,7 @@ _ZTI22CFieldEventActorManage kind:data(any) addr:0x02120c84
 _ZTS22CFieldEventActorManage kind:data(byte[25]) addr:0x02120c90
 _ZTV22CFieldEventActorManage kind:data(any) addr:0x02120cac
 _ZTI23CFieldActorEffectManage kind:data(any) addr:0x02120cd8 weak
-_ZTS23CFieldActorEffectManage kind:data(any) addr:0x02120ce4 weak
+_ZTS23CFieldActorEffectManage kind:data(byte[26]) addr:0x02120ce4 weak
 _ZTV23CFieldActorEffectManage kind:data(any) addr:0x02120d00
 _ZTI16CFieldButtonable kind:data(any) addr:0x02120d30
 _ZTI15CFieldTouchable kind:data(any) addr:0x02120d38
@@ -2297,13 +2297,13 @@ _ZTV18CFieldRestartState kind:data(any) addr:0x02121398
 _ZTI17CFieldChargeState kind:data(any) addr:0x021213b8
 _ZTS17CFieldChargeState kind:data(any) addr:0x021213c4
 _ZTV17CFieldChargeState kind:data(any) addr:0x021213d8
-data_ov002_021213f8 kind:data(any) addr:0x021213f8
+__FUNCTION__$5650 kind:data(byte[5]) addr:0x021213f8 local
 _ZTI19CFieldTeleportState kind:data(any) addr:0x02121400 weak
 _ZTS19CFieldTeleportState kind:data(byte[22]) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
 data_ov002_02121444 kind:data(any) addr:0x02121444
-data_ov002_02121480 kind:data(any) addr:0x02121480
-__FUNCTION__$5246 kind:data(byte[5]) addr:0x02121498 local
+@6211 kind:data(byte[23]) addr:0x02121480 local
+__FUNCTION__$5241 kind:data(byte[5]) addr:0x02121498 local
 _ZTI19CFieldPokePortState kind:data(any) addr:0x021214a0 weak
 _ZTS19CFieldPokePortState kind:data(byte[22]) addr:0x021214ac weak
 _ZTV19CFieldPokePortState kind:data(any) addr:0x021214c4
@@ -2614,10 +2614,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$6976 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$7000 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@8155 kind:data(byte[17]) addr:0x02125830 local
+@8179 kind:data(byte[17]) addr:0x02125830 local
 data_ov002_02125844 kind:data(any) addr:0x02125844
 data_ov002_02125860 kind:data(any) addr:0x02125860
 @5953 kind:data(byte[23]) addr:0x02125d00 local
@@ -2657,7 +2657,7 @@ data_ov002_02129034 kind:bss(size=0xc) addr:0x02129034
 data_ov002_02129040 kind:bss(size=0x4) addr:0x02129040
 @5758 kind:bss addr:0x02129044 local
 data_ov002_02129050 kind:bss(size=0x68) addr:0x02129050
-@5233 kind:bss addr:0x021290b8 local
+@5540 kind:bss addr:0x021290b8 local
 data_ov002_021290c4 kind:bss(size=0x70) addr:0x021290c4
 @5193 kind:bss addr:0x02129134 local
 data_ov002_02129140 kind:bss(size=0x74) addr:0x02129140
@@ -2670,11 +2670,11 @@ _ZGVdata_ov002_021297d0$6126 kind:bss addr:0x021297cc local
 data_ov002_021297d0$6126 kind:bss(size=0x40) addr:0x021297d0 local
 @6142 kind:bss addr:0x02129810 local
 data_ov002_0212981c kind:bss(size=0x2c) addr:0x0212981c
-_ZGVoffsets$5240 kind:bss addr:0x02129848 local
-@5228 kind:bss addr:0x0212984c local
+_ZGVoffsets$5254 kind:bss addr:0x02129848 local
+@5242 kind:bss addr:0x0212984c local
 data_ov002_02129858 kind:bss addr:0x02129858
-offsets$5240 kind:bss(size=0x38) addr:0x0212986c local
-@4979 kind:bss addr:0x021298a4 local
+offsets$5254 kind:bss(size=0x38) addr:0x0212986c local
+@4974 kind:bss addr:0x021298a4 local
 data_ov002_021298b0 kind:bss(size=0x20) addr:0x021298b0
 @4999 kind:bss addr:0x021298d0 local
 data_ov002_021298dc kind:bss(size=0x14) addr:0x021298dc
