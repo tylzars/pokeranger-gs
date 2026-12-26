@@ -20,7 +20,7 @@ struct Unkov027_020d0d58Z_2 {
     /* 0c */ u8 mUnk_0c;
 };
 
-struct Unkov027_020d0ddc *_Z13func_020010ecii();
+struct Unkov027_020d0ddc *func_020010ec();
 
 void func_ov027_020d0d58(struct Unkov027_020d0e0c_2 *a0, s32 a1, s32 a2) {
     struct Unkov027_020d0ddc **v1;
@@ -28,7 +28,7 @@ void func_ov027_020d0d58(struct Unkov027_020d0e0c_2 *a0, s32 a1, s32 a2) {
     struct Unkov027_020d0d58Z_2 *v3;
 
     if (!data_ov027_020eac8c) {
-        data_ov027_020eac8c = _Z13func_020010ecii(0x18, 4);
+        data_ov027_020eac8c = func_020010ec(0x18, 4);
     }
     v1 = &data_ov027_020eac8c;
     v2 = 0;

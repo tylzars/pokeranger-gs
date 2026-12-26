@@ -17,7 +17,7 @@ struct Unkov027_020eaca0_2 {
     /* 3bd */ u8 mUnk_3bd[1];
 };
 
-struct Unkov027_020eaca0_2 *_Z13func_020010ecii();
+struct Unkov027_020eaca0_2 *func_020010ec();
 
 void func_ov027_020d1edc(s32 a0) {
     struct Unkov027_020eaca0_2 *v1;
@@ -26,7 +26,7 @@ void func_ov027_020d1edc(s32 a0) {
         return;
     }
     func_ov027_020d10f0(a0);
-    v1 = _Z13func_020010ecii(0x3d0, 4);
+    v1 = func_020010ec(0x3d0, 4);
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0) = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_20 = 0x32;

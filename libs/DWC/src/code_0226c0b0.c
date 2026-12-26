@@ -48,8 +48,8 @@ s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
 
 s32 _ZN5CHeap7func_v1Eii();
 s32 _ZN5CHeap13func_02000e38EPv(void *heap, void *a1);
-void *_Z13func_020010ecii();
-void _Z13func_02001124Pv();
+void *func_020010ec();
+void func_02001124();
 s32 RunMainLoop();
 
 void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2) {
@@ -69,9 +69,9 @@ void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1) {
 void func_ov004_0226c1d4(u8 *a0) {
     void *v1;
 
-    v1 = _Z13func_020010ecii(0x40000, 4);
+    v1 = func_020010ec(0x40000, 4);
     RunMainLoop(v1, func_ov004_0226c208(), 0);
-    _Z13func_02001124Pv(v1);
+    func_02001124(v1);
 }
 
 s32 func_ov004_0226c208(void) {

@@ -45,7 +45,7 @@ struct Unkov027_020d2ce8X {
     /* 04 */ struct Unkov027_020d2ce8Y_2 *mUnk_04;
 };
 
-struct Unkov027_020d2ce8Y_2 *_Z13func_020010ecii();
+struct Unkov027_020d2ce8Y_2 *func_020010ec();
 
 s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     s32 v1;
@@ -66,20 +66,20 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
             return 1;
         }
         func_ov027_020d54a0(v1);
-        v3 = _Z13func_020010ecii(0x688, 4);
+        v3 = func_020010ec(0x688, 4);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04 = v3;
         MI_CpuFill8(v3, v1, 0x688);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654 = a1 + 0x40;
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_679 = v1;
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_67a = 0x1b;
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_45c =
-            _Z13func_020010ecii((*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654 << 1, 4);
+            func_020010ec((*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654 << 1, 4);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_460 =
-            _Z13func_020010ecii((*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
+            func_020010ec((*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_458 =
-            _Z13func_020010ecii(v2 * (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
+            func_020010ec(v2 * (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_454 =
-            _Z13func_020010ecii(v2 * (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
+            func_020010ec(v2 * (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654, 4);
         if (func_ov027_020d2cac() == 0xa) {
             v4 = (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04;
             func_ov027_020d261c((struct Unkov027_020d215c_2 *) v4->mUnk_548, 0x64, (u8 *) v4->mUnk_464);

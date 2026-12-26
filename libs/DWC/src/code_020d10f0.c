@@ -18,7 +18,7 @@ void func_ov027_020d10f0(s32 a0) {
     func_ov027_020d0d58((struct Unkov027_020d0e0c_2 *) ((u8 *) data_ov027_020e9f7c), 2, a0);
 }
 
-s32 _Z13func_020010ecii(s32 a0, s32 a1);
+s32 func_020010ec(s32 a0, s32 a1);
 
 void func_ov027_020d110c(void) {
     s32 i;
@@ -26,7 +26,7 @@ void func_ov027_020d110c(void) {
     if (data_ov027_020eac90 != 0) {
         return;
     }
-    data_ov027_020eac90 = (struct Unkov027_020d11a0C *) _Z13func_020010ecii(sizeof(struct Unkov027_020d11a0C), 4);
+    data_ov027_020eac90 = (struct Unkov027_020d11a0C *) func_020010ec(sizeof(struct Unkov027_020d11a0C), 4);
     MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct Unkov027_020d11a0C));
     for (i = 0; i < 8; i++) {
         data_ov027_020eac90->mUnk_340[i] = &data_ov027_020eac90->mUnk_000[i].mUnk_20;
