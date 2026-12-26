@@ -15,7 +15,6 @@ struct Unk0200fbcc;
 class CActorDLCell;
 struct Unk01ff8050B;
 struct Unk02003040B;
-struct Unk0200bbbcY;
 struct Unk02010668;
 struct Unk0200ee10;
 struct Unk0200f478;
@@ -112,7 +111,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
 struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
-void func_0201027c(s32 *a0, struct Unk0200bbbcY *a1, s32 a2);
+void func_0201027c(s32 *a0, NNSG2dCharacterData *a1, s32 a2);
 void func_0201029c(s32 *a0);
 void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1);
 void **func_02010448(void **a0);

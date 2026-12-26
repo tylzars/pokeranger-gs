@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_02029ac4.h"
 #include "code_0206933c.h"
@@ -58,7 +59,7 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
             v5 = &v4[v2];
             v6 = ::new CTexture;
             v5->mUnk_04 = v6;
-            func_0200bbbc(v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
+            func_0200bbbc(v6, mUnk_00.mUnk_18, 0);
             v5->mUnk_04->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
             mUnk_00.func_02002150();
             if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
@@ -88,7 +89,7 @@ s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
         v4[v2].mUnk_00 = a1;
         v6 = ::new CTexture;
         v5->mUnk_04 = v6;
-        func_0200bbbc(v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
+        func_0200bbbc(v6, mUnk_00.mUnk_18, 0);
         v6 = v5->mUnk_04;
         v6->func_v2(&data_020ab014.mUnk_0c, 1, 0, 0);
         v1 = v2;

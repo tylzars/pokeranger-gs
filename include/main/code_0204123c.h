@@ -1,6 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "types.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02012314.h"
@@ -8,7 +9,6 @@
 
 class IDrawableListener;
 
-struct Unk0200bbbcY;
 class CFieldUpperMap;
 struct Unkov002_02111658D;
 struct Unkov002_02113460Y;

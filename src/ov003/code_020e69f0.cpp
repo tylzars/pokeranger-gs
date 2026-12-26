@@ -93,7 +93,7 @@ struct Unkov003_020e69f0X {
     /* 00c */ s32 pad_0c[12];
     /* 03c */ NNSG2dPaletteData *mUnk_3c;
     /* 040 */ s32 pad_40[6];
-    /* 058 */ s32 mUnk_58;
+    /* 058 */ NNSG2dCharacterData *mUnk_58;
 };
 
 extern u8 data_ov003_0211e5d8[];
@@ -115,7 +115,7 @@ void func_ov003_020e69f0(void) {
     v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 =
         (struct Unkov003_020e69f0Z *) (&data_020ab014)
-            ->func_0200bff4((struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
+            ->func_0200bff4((*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
                             1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         data_020ab234.func_0200c9e4((*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);

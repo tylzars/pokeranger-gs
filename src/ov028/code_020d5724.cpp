@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "ov028/code_020d4e70.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -97,7 +98,7 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     data_020aa2d4->func_v0(&v1->mUnk_04, a1, 0, 0);
     v3->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c = data_020ab014.func_0200bff4((struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
+    v1->mUnk_3c = data_020ab014.func_0200bff4(v1->mUnk_04.mUnk_18, 0, 1);
     v1->mUnk_40 = data_020ab234.func_0200c9e4(v1->mUnk_20.mUnk_18, 1);
     v4 = v1->mUnk_3c;
     v4->func_v2(&data_020ab014.mUnk_0c, 1, 0, 0);

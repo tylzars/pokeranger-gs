@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "main/code_0200b4c0.h"
 #include "code_02069274.h"
 #include "code_02069ec0.h"
@@ -281,13 +282,13 @@ void Unk0200b91c::func_0200bb40() {
 
 struct Unk0200b91c data_020aa7d4[2];
 
-void CTextureBase::func_0200bb78(struct Unk0200bbbcY *a1, s32 a2) {
+void CTextureBase::func_0200bb78(NNSG2dCharacterData *a1, s32 a2) {
     u8 *v1;
 
     if (a1) {
-        mUnk_04 = a1->mUnk_04;
-        mUnk_10 = (int) (a1->mUnk_14);
-        v1 = (u8 *) (a1->mUnk_10);
+        mUnk_04 = a1->mPixelFmt;
+        mUnk_10 = (int) (a1->mRawData);
+        v1 = (u8 *) (a1->mSzByte);
     } else {
         v1 = 0;
         mUnk_04 = (int) v1;
@@ -299,14 +300,14 @@ void CTextureBase::func_0200bb78(struct Unk0200bbbcY *a1, s32 a2) {
     mUnk_1a = 0;
 }
 
-void func_0200bbbc(CTexture *a0, struct Unk0200bbbcY *a1, s32 a2) {
+void func_0200bbbc(CTexture *a0, NNSG2dCharacterData *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     a0->func_0200bb78(a1, a2);
-    v1 = a1->mUnk_02;
+    v1 = a1->mW;
     switch (v1) {
         case 1:
             v2 = 0;
@@ -331,7 +332,7 @@ void func_0200bbbc(CTexture *a0, struct Unk0200bbbcY *a1, s32 a2) {
             break;
     }
     a0->mUnk_20 = v2;
-    v3 = a1->mUnk_00;
+    v3 = a1->mH;
     switch (v3) {
         case 1:
             v4 = 0;
@@ -386,7 +387,7 @@ void CTexture::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
     a0->mUnk_0c = a3;
 }
 
-void func_0200bd90(CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2) {
+void func_0200bd90(CTextureBase *a0, NNSG2dCharacterData *a1, s32 a2) {
     a0->func_0200bb78(a1, a2);
 }
 
@@ -470,7 +471,7 @@ void Unk020ab014::func_0200bfb4() {
     data_020ab004 = 0;
 }
 
-CTexture *Unk020ab014::func_0200bff4(struct Unk0200bbbcY *a1, s32 a2, s32 a3) {
+CTexture *Unk020ab014::func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
     CTexture *v1;
     CTexture *v2;
     void *p;
@@ -487,7 +488,7 @@ CTexture *Unk020ab014::func_0200bff4(struct Unk0200bbbcY *a1, s32 a2, s32 a3) {
     return v1;
 }
 
-CTexture1D *Unk020ab014::func_0200c0a4(struct Unk0200bbbcY *a1, s32 a2, s32 a3) {
+CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
     CTexture1D *v1;
     CTexture1D *v2;
     void *p;

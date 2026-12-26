@@ -133,17 +133,17 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     s32 v2;
     s32 v3;
     Unkov002_02113460Y *v4;
-    struct Unk0200bbbcY sp14;
+    NNSG2dCharacterData sp14;
     NNSG2dPaletteData sp4;
 
     v1 = ::new CTexture;
-    sp14.mUnk_02 = 0x10;
-    sp14.mUnk_00 = 2;
-    sp14.mUnk_04 = 3;
-    sp14.mUnk_08 = 0;
-    sp14.mUnk_0c = 0;
-    sp14.mUnk_10 = 0x400;
-    sp14.mUnk_14 = mUnk_904;
+    sp14.mW = 0x10;
+    sp14.mH = 2;
+    sp14.mPixelFmt = 3;
+    sp14.mMappingType = 0;
+    sp14.mCharacterFmt = 0;
+    sp14.mSzByte = 0x400;
+    sp14.mRawData = mUnk_904;
     func_0200bbbc(v1, &sp14, 0);
     v1->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
     mUnk_fc = v1;

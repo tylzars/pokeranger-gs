@@ -206,7 +206,7 @@ extern u8 data_020a2368[];
 
 void Unk020ab014::func_0200c54c(s32 a1) {
     s32 v2;
-    struct Unk0200bbbcY sp4;
+    NNSG2dCharacterData sp4;
 
     GX_SetBankForTex(a1);
     mUnk_0c.func_0200c6c0(a1);
@@ -222,13 +222,13 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;
-    sp4.mUnk_04 = 6;
-    sp4.mUnk_14 = data_020a2368;
-    sp4.mUnk_10 = 0x200;
-    sp4.mUnk_02 = 0;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_00 = 2;
+    sp4.mPixelFmt = 6;
+    sp4.mRawData = data_020a2368;
+    sp4.mSzByte = 0x200;
+    sp4.mW = 0;
+    sp4.mMappingType = 0;
+    sp4.mCharacterFmt = 0;
+    sp4.mH = 2;
     (*&data_020ab004) = (s32) func_0200bff4(&sp4, 1, 1);
 }
 

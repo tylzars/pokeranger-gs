@@ -321,7 +321,7 @@ void *func_0201025c(struct Unk02003040B **a0, u32 a1) {
     return func_02003060(a0, a1);
 }
 
-void func_0201027c(s32 *a0, struct Unk0200bbbcY *a1, s32 a2) {
+void func_0201027c(s32 *a0, NNSG2dCharacterData *a1, s32 a2) {
     *a0 = (s32) data_020ab014.func_0200c0a4(a1, a2, 0);
 }
 

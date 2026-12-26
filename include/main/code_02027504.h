@@ -1,6 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "mi_memory.h"
@@ -12,7 +13,6 @@
 
 struct Unk02029a60;
 class UnkStruct_02029a00;
-struct Unk0200bbbcY;
 class UnkStruct_020287f4;
 
 struct Unk020a3090 {

@@ -462,7 +462,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
         if (a3 & c->mUnk_14[j]) {
             s32 *k = (s32 *) func_0201025c(a1, i);
             if (k != 0) {
-                struct Unk0200bbbcY *m;
+                NNSG2dCharacterData *m;
                 if (a4 & 0xa) {
                     e = (NNSG2dBinaryFileHeader *) b;
                     b += func_02003094(a1, i);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "types.h"
 #include "code_02069ec0.h"
 #include "main/code_0200191c.h"
@@ -10,7 +11,6 @@
 struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
-struct Unk0200bbbcY;
 struct Unk0200beb4;
 struct Unk020a2310;
 struct Unk020aa7d4;
@@ -42,21 +42,11 @@ struct Unk020aa7d4 {
 
 struct Unk0200c6a8;
 
-struct Unk0200bbbcY {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 *mUnk_14;
-};
-
 class CTextureBase {
 public:
     CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
     virtual ~CTextureBase();
-    void func_0200bb78(struct Unk0200bbbcY *a1, s32 a2);
+    void func_0200bb78(NNSG2dCharacterData *a1, s32 a2);
     virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v3() {
         return mUnk_14;
@@ -119,5 +109,5 @@ s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
 void func_0200bb50(void);
-void func_0200bbbc(CTexture *a0, struct Unk0200bbbcY *a1, s32 a2);
-void func_0200bd90(CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2);
+void func_0200bbbc(CTexture *a0, NNSG2dCharacterData *a1, s32 a2);
+void func_0200bd90(CTextureBase *a0, NNSG2dCharacterData *a1, s32 a2);

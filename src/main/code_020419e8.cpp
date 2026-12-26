@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "code_0206a008.h"
 #include "main/code_0204123c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_020096fc.h"
@@ -41,7 +42,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     if (v5 == 0) {
         return v5;
     }
-    mUnk_44 = data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+    mUnk_44 = data_020ab014.func_0200bff4(mUnk_0c.mUnk_18, 0, 1);
     mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
     func_02041b64();
     mUnk_12e = 3;
@@ -124,7 +125,7 @@ void CCaptureBG::func_02041d28() {
             if (!v3) {
                 return;
             }
-            mUnk_44 = data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+            mUnk_44 = data_020ab014.func_0200bff4(mUnk_0c.mUnk_18, 0, 1);
             mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
             mUnk_12e = 2;
             return;
