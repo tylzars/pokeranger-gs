@@ -242,6 +242,35 @@ struct UnkStruct_020507c0G {
     /* 1a */ s16 mUnk_1a;
 };
 
+struct Unk0205103cC {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ u16 mUnk_08;
+};
+
+struct Unk0205103cD {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+};
+
+struct Unk0205103cE {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+};
+
+struct Unk0205103cF {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+};
+
 union UnkStruct_020507c0H {
     s32 mUnk_00;
     UnkStruct_020507c0B mUnk_00_1;
@@ -250,6 +279,11 @@ union UnkStruct_020507c0H {
     Unk0200d0a8 mUnk_00_4;
     UnkStruct_020507c0F mUnk_00_5;
     UnkStruct_020507c0G mUnk_00_6;
+    struct Unk0205f634 mUnk_00_7;
+    struct Unk0205103cC mUnk_00_8;
+    struct Unk0205103cD mUnk_00_9;
+    struct Unk0205103cE mUnk_00_10;
+    struct Unk0205103cF mUnk_00_11;
 };
 
 class CActorEffect : public CActor {
