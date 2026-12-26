@@ -22,12 +22,12 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
     while (TRUE) {
         p = b->mAction;
         if (p == NULL) {
-            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack((Unk020954acC *) a, (Unk020954acD *) b, p),
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack((ThrowState *) a, (UnwindInfo *) b, p),
                                           (struct Unk020954ac *) b);
             if (b->mFrameHeader == NULL) {
                 CallTerminateHandler();
             }
-            ParseExceptionFrameRecord((Unk020954acC *) a, (Unk020954acD *) b);
+            ParseExceptionFrameRecord((ThrowState *) a, (UnwindInfo *) b);
             p = b->mAction;
             if (p == NULL) {
                 continue;

@@ -1,37 +1,16 @@
 #include "code_020897c0.h"
+#include "code_02089728.h"
 #include "code_02089e44.h"
 #include "code_02087184.h"
 #include "code_02089514.h"
 #include "mi_memory.h"
 
-struct Unk02089b68 {
-    /* 00 */ u8 pad_00[0x16];
-};
-
-struct Unk020897c0 {
-    /* 000 */ u8 pad_00[0x358];
-    /* 358 */ u8 mNowPlayerNum;
-    /* 359 */ u8 pad_359[0x1];
-    /* 35a */ u16 mNowPlayerFlag;
-    /* 35c */ u16 mChangePlayerFlag;
-    /* 35e */ struct Unk02089b68 mMember[15];
-    /* 4a8 */ u8 mUserVolatData[8];
-    /* 4b0 */ u16 mBroadcastedPlayerFlag;
-    /* 4b2 */ u8 mDataAttr;
-    /* 4b3 */ u8 mSeqNoFixed;
-    /* 4b4 */ u8 mSeqNoVolat;
-    /* 4b5 */ u8 mFileNo;
-    /* 4b6 */ u8 pad_4b6[0x2];
-    /* 4b8 */ s32 mGgid;
-    /* 4bc */ struct Unk020897c0 *mNext;
-};
-
 struct Unk020c9a60 {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 (*mUnk_14)();
-    /* 18 */ struct Unk020897c0 *volatile mUnk_18;
-    /* 1c */ struct Unk020897c0 *mUnk_1c;
+    /* 18 */ GameInfoEntry *volatile mUnk_18;
+    /* 1c */ GameInfoEntry *mUnk_1c;
     /* 20 */ u8 *mUnk_20;
     /* 24 */ u8 mUnk_24;
     /* 25 */ u8 mUnk_25;
@@ -71,9 +50,9 @@ struct Unk020c9a60 data_020c9a60;
 struct Unk020c9aa0 gGameInfoBlock __attribute__((aligned(32)));
 u8 data_020c9b10[0x59f0];
 
-void MB_AddGameInfo(struct Unk020897c0 *a0) {
-    struct Unk020897c0 *v1;
-    struct Unk020897c0 *v2;
+void MB_AddGameInfo(GameInfoEntry *a0) {
+    GameInfoEntry *v1;
+    GameInfoEntry *v2;
 
     v1 = data_020c9a60.mUnk_18;
     if (v1 == 0) {
@@ -141,8 +120,8 @@ void MB_SendGameInfoBeacon(u32 a0, u16 a1, u8 a2) {
 }
 
 s32 MBi_ReadyBeaconSendStatus(void) {
-    struct Unk020897c0 *v1;
-    struct Unk020897c0 *v2;
+    GameInfoEntry *v1;
+    GameInfoEntry *v2;
     s32 v3;
 
     v1 = data_020c9a60.mUnk_18;
@@ -163,7 +142,7 @@ s32 MBi_ReadyBeaconSendStatus(void) {
 }
 
 void MBi_InitSendFixedBeacon(void) {
-    struct Unk020897c0 *v1;
+    GameInfoEntry *v1;
 
     if (data_020c9a60.mUnk_24 != 2) {
         return;

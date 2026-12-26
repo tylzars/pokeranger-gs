@@ -4,6 +4,10 @@
 #include "code_02085554.h"
 
 // One multiboot game a parent offers: icon, parent, name, introduction, player counts and flags, mNext and mBssDesc.
+struct Unk02089b68 {
+    /* 00 */ u8 pad_00[0x16];
+};
+
 typedef struct GameInfoEntry {
     /* 000 */ u8 mIcon[0x220];
     /* 220 */ u8 mParent[0x16];
@@ -15,7 +19,7 @@ typedef struct GameInfoEntry {
     /* 359 */ u8 mUnk_359;
     /* 35a */ u16 mNowPlayerFlag;
     /* 35c */ u16 mChangePlayerFlag;
-    /* 35e */ u8 mMember[0x14a];
+    /* 35e */ struct Unk02089b68 mMember[15];
     /* 4a8 */ u8 mUserVolatData[8];
     /* 4b0 */ u16 mBroadcastedPlayerFlag;
     /* 4b2 */ u8 mDataAttr;

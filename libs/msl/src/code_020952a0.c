@@ -87,13 +87,13 @@ BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c) {
     return FALSE;
 }
 
-u32 RestoreFrameRegistersFromStack(Unk020954acC *a, Unk020954acD *b, u8 *c) {
+u32 RestoreFrameRegistersFromStack(ThrowState *a, UnwindInfo *b, u8 *c) {
     u32 n;
     u32 *p;
     s32 i;
 
     n = a->mFrame.mFrameSize;
-    p = (u32 *) (a->mFramePointer + n - (a->mFrame.mHasSavedArgs != 0 ? 16 : 0));
+    p = (u32 *) ((u32) a->mFramePointer + n - (a->mFrame.mHasSavedArgs != 0 ? 16 : 0));
     for (i = 15; i >= 0; i--) {
         if ((a->mFrame.mSavedRegisters & (1 << i)) != 0) {
             a->mFrame.mRegisters[i] = *--p;

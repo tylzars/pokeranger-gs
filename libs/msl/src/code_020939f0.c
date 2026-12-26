@@ -57,11 +57,11 @@ u8 *ReadUnsignedVariableLengthValue(u8 *a, u32 *b) {
     return a + 4;
 }
 
-Unk020952a0D *FindRecordCoveringAddress(Unk020952a0D *a, s32 b, u32 c) {
+UnwindEntry *FindRecordCoveringAddress(UnwindEntry *a, s32 b, u32 c) {
     s32 lo;
     s32 hi;
     s32 m;
-    Unk020952a0D *e;
+    UnwindEntry *e;
 
     lo = 0;
     hi = b - 1;
@@ -80,7 +80,7 @@ Unk020952a0D *FindRecordCoveringAddress(Unk020952a0D *a, s32 b, u32 c) {
 }
 
 void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
-    Unk020952a0D *p;
+    UnwindEntry *p;
     u8 *q;
     u32 c;
     u32 d;
@@ -88,27 +88,26 @@ void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
     s32 e0;
     s32 e1;
     s32 e2;
-    struct Unk02093b74Z *v1;
+    struct UnwindInfo *v1;
 
-    v1 = (struct Unk02093b74Z *) a1;
+    v1 = (struct UnwindInfo *) a1;
     v1->mFrameHeader = 0;
     v1->mAction = 0;
     if (__FindExceptionTable(v1, a0) == 0) {
         return;
     }
-    p = FindRecordCoveringAddress((Unk020952a0D *) v1->mTableStart,
-                                  (Unk020952a0D *) v1->mTableEnd - (Unk020952a0D *) v1->mTableStart, a0);
+    p = FindRecordCoveringAddress(v1->mTableStart, v1->mTableEnd - v1->mTableStart, a0);
     if (p == 0) {
         return;
     }
     if ((p->mSizeFlags & 1) != 0) {
-        v1->mFrameHeader = (void **) &p->mData;
+        v1->mFrameHeader = (u8 *) &p->mData;
     } else {
-        v1->mFrameHeader = (void **) p->mData;
+        v1->mFrameHeader = (u8 *) p->mData;
     }
     v1->mFunction = p->mFunction;
     c = a0 - p->mFunction;
-    q = SkipExceptionRecordHeader((u8 *) v1->mFrameHeader);
+    q = SkipExceptionRecordHeader(v1->mFrameHeader);
     d = 0;
     for (;;) {
         q = ReadUnsignedVariableLengthValue(q, (u32 *) &e0);

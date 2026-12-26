@@ -2,13 +2,13 @@
 
 #include "types.h"
 
+struct GameInfoEntry;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk020897c0;
-
-void MB_AddGameInfo(struct Unk020897c0 *a0);
+void MB_AddGameInfo(struct GameInfoEntry *a0);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
 void MBi_InitSendFixedBeacon(void);

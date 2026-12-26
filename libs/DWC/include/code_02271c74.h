@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02274d3c_types.h"
 #include "code_0226e88c.h"
 #include "formatted_text_to_buffer.h"
 #include "code_02068e10.h"
@@ -19,8 +20,6 @@ struct AuthCreateParams {
 
 struct Http;
 
-struct Unkov004_022710d0F;
-
 struct DWCHttpParam {
     /* 00 */ char *mUrl;
     /* 04 */ s32 mAction;
@@ -33,7 +32,7 @@ struct DWCHttpParam {
 
 struct Unkov004_022710d0E {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unkov004_022710d0F *mUnk_0c;
+    /* 0c */ struct HttpsState *mUnk_0c;
     /* 10 */ u8 pad_10[0x2c];
     /* 3c */ s32 mUnk_3c;
     /* 40 */ char *mUnk_40;
@@ -86,14 +85,6 @@ struct HttpBuffer {
     /* 0c */ s32 mSize;
 };
 
-struct Unkov004_022710d0F {
-    /* 000 */ u8 pad_000[0x800];
-    /* 800 */ char *mHost;
-    /* 804 */ u8 pad_804[0xc];
-    /* 810 */ s32 (*mCheckFlagsCallback)(s32 a0);
-    /* 814 */ u8 pad_814[0x1c];
-};
-
 struct Http {
     /* 0000 */ u8 pad_00[0x1000];
     /* 1000 */ u8 mInitFlag;
@@ -108,7 +99,7 @@ struct Http {
     /* 1134 */ u16 mPort;
     /* 1136 */ u8 pad_1136[2];
     /* 1138 */ struct Unkov004_022710d0E mSoc;
-    /* 119c */ struct Unkov004_022710d0F mHttpsState;
+    /* 119c */ struct HttpsState mHttpsState;
     /* 19cc */ char *mLowReceiveBuffer;
     /* 19d0 */ char *mLowSendBuffer;
     /* 19d4 */ u8 mEntropy[0x20];

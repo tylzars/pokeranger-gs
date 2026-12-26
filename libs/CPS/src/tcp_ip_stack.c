@@ -849,18 +849,7 @@ struct Unkov004_022a16acP {
     /* a */ u16 mUnk_0a;
 };
 
-struct Unkov004_022a16acX {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u16 mLocalPort;
-    /* 0c */ s32 pad_0c[3];
-    /* 18 */ u16 mRemotePort;
-    /* 1a */ u8 pad_1a[0x2];
-    /* 1c */ u32 mRemoteIp;
-    /* 20 */ s32 pad_20[11];
-    /* 4c */ struct Unkov004_022a16acY *mUnk_4c;
-};
-
-void send_udp(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
+void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     u16 v1;
     struct Unkov004_022a16acY *v2;
     struct Unkov004_022a16acZ *v3;
@@ -873,7 +862,7 @@ void send_udp(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
     s32 v10;
 
     v1 = CPSMyIp >> 0x10;
-    v2 = a2->mUnk_4c;
+    v2 = (struct Unkov004_022a16acY *) a2->mSendBuffer.mStart;
     v3 = &v2->mUnk_22;
     ((struct Unkov004_022a16acP *) v3)[-1].mUnk_00 = (v1 >> 8) | (v1 << 8);
     v4 = CPSMyIp;
@@ -948,20 +937,7 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
     }
 }
 
-struct Unkov004_022a1a5c {
-    /* 00 */ u16 mHardwareType;
-    /* 02 */ u16 mProtocolType;
-    /* 04 */ u16 mAddressLengths;
-    /* 06 */ u16 mOperation;
-    /* 08 */ u16 mSenderMac[3];
-    /* 0e */ u16 mSenderAddressHigh;
-    /* 10 */ u16 mSenderAddressLow;
-    /* 12 */ u16 mTargetMac[3];
-    /* 18 */ u16 mTargetAddressHigh;
-    /* 1a */ u16 mTargetAddressLow;
-};
-
-void reply_arp(struct Unkov004_022a1a5c *a0) {
+void reply_arp(struct ArpPacket *a0) {
     a0->mOperation = 0x200;
     MI_CpuCopy8(a0->mSenderMac, a0->mTargetMac, 10);
     MI_CpuCopy8(CPSMyMac, a0->mSenderMac, 6);
@@ -972,7 +948,7 @@ void reply_arp(struct Unkov004_022a1a5c *a0) {
     send_packet((u8 *) a0 - 0xe, 0x2a, 0, 0);
 }
 
-void dispatch_arp(struct Unkov004_022a1a5c *a0, u32 a1) {
+void dispatch_arp(struct ArpPacket *a0, u32 a1) {
     u32 v1;
     u32 v2;
     u32 v3;
@@ -1251,35 +1227,6 @@ void tcp_send_ack(void *socket, u16 urgent) {
 void tcp_send_finack(void *socket, u16 urgent) {
     tcp_send_handshake(socket, SEGMENT_FLAG_FIN | SEGMENT_FLAG_ACK, urgent);
 }
-
-struct Unkov004_022a24f4_3 {
-    /* 00 */ u8 mVersionIhl;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mTotalLength;
-    /* 04 */ u16 mIdentifier;
-    /* 06 */ u16 mFragOffset;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mProtocol;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u16 mSourceAddressHigh;
-    /* 0e */ u16 mSourceAddressLow;
-    /* 10 */ u16 mDestAddressHigh;
-    /* 12 */ u16 mDestAddressLow;
-};
-
-struct Unkov004_022a24f4B {
-    /* 00 */ u16 mSourcePort;
-    /* 02 */ u16 mDestPort;
-    /* 04 */ u16 mSeqNoHigh;
-    /* 06 */ u16 mSeqNoLow;
-    /* 08 */ u16 mAckNoHigh;
-    /* 0a */ u16 mAckNoLow;
-    /* 0c */ u8 mDataOffset;
-    /* 0d */ u8 mFlags;
-    /* 0e */ u16 mWindow;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ u8 mMssOptionHigh[0x4];
-};
 
 void tcp_send_rst(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length, u16 urgent) {
     CPSSoc *socket;
@@ -2183,16 +2130,6 @@ void CPS_SetUdpCallback(ConnectionReceiveFn callback) {
     }
 }
 
-struct Unkov004_022a353cZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mBlockType;
-    /* 08 */ u8 mState;
-    /* 09 */ u8 pad_09[0x7];
-    /* 10 */ s32 mHandshakeStartTime;
-    /* 14 */ s32 pad_14[5];
-    /* 28 */ s32 mSeqNo;
-};
-
 s32 get_seqno();
 
 s32 CPSi_TcpConnectRaw(CPSSoc *socket) {
@@ -2712,10 +2649,10 @@ s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
         v7 = v6->mState;
         if (v7 == 10) {
             if (v3 != 0) {
-                send_udp((void *) v2, v3, (struct Unkov004_022a16acX *) v6);
+                send_udp((void *) v2, v3, (CPSSoc *) v6);
             }
             if (v5 != 0) {
-                send_udp((void *) v4, v5, (struct Unkov004_022a16acX *) v6);
+                send_udp((void *) v4, v5, (CPSSoc *) v6);
             }
             v1 = v3 + v5;
         } else if (v7 == 11) {

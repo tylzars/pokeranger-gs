@@ -49,7 +49,7 @@ struct CPSCaInfo *gCaInfoTable[12] = {
     &data_ov004_022b101c, &data_ov004_022b0efc, &data_ov004_022b15cc, &data_ov004_022b0e14,
 };
 void CPS_TcpClose(void);
-s32 DWCi_Http_CPSCallback(s32 a0);
+u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2);
 void CPS_SocFlush(void);
 const u8 *CPS_SocRead(s32 *a0);
 s32 CPS_SocGetLength(void);
@@ -197,7 +197,7 @@ void DWCi_Http_Thread(void *a0) {
     struct Http *v1 = a0;
     s32 v2 = v1->mUnk_1004.mTimeoutMillis;
     struct Unkov004_022710d0E *v3 = &v1->mSoc;
-    struct Unkov004_022710d0F *v4 = &v1->mHttpsState;
+    struct HttpsState *v4 = &v1->mHttpsState;
     struct HttpBuffer *v5 = &v1->mReceiveBuffer;
     s32 v6 = 0;
     s32 v7;
@@ -525,7 +525,7 @@ s32 DWC_Http_Add_Body(struct Http *http, char *body) {
     return 0;
 }
 
-s32 DWCi_Http_CPSCallback(s32 a0) {
+u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2) {
     if ((a0 & 0x8000) != 0) {
         a0 &= ~0x8000;
     }

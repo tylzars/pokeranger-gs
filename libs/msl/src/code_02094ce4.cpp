@@ -33,7 +33,7 @@ void DispatchThrow(ThrowState *a0) {
     if (b16.mFrameHeader == NULL) {
         CallTerminateHandler();
     }
-    ParseExceptionFrameRecord((Unk020954acC *) a0, (Unk020954acD *) &b16);
+    ParseExceptionFrameRecord((ThrowState *) a0, (UnwindInfo *) &b16);
     if (a0->mTypeName != NULL) {
         a0->mCatchRecord = NULL;
     } else {

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct ArpPacket;
 #include "math_rand.h"
 #include "code_02068e10.h"
 
@@ -191,17 +193,15 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
 }
 #endif
 
-struct Unkov004_022a1a5c;
-struct Unkov004_022a16acX;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void send_ping(void *pattern, u32 length, CPSSoc *socket);
-void send_udp(void *a0, s32 a1, struct Unkov004_022a16acX *a2);
+void send_udp(void *a0, s32 a1, CPSSoc *a2);
 void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
-void dispatch_arp(struct Unkov004_022a1a5c *a0, u32 a1);
+void dispatch_arp(struct ArpPacket *a0, u32 a1);
 
 #ifdef __cplusplus
 }
@@ -290,8 +290,6 @@ void tcp_send_finack(void *socket, u16 urgent);
 }
 #endif
 
-struct Unkov004_022a24f4B;
-struct Unkov004_022a24f4_3;
 
 #ifdef __cplusplus
 extern "C" {
@@ -463,7 +461,6 @@ void CPS_SetUdpCallback(ConnectionReceiveFn callback);
 }
 #endif
 
-struct Unkov004_022a353cZ;
 
 #ifdef __cplusplus
 extern "C" {

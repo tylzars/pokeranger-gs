@@ -1,7 +1,7 @@
 #include "exception_frame_record_parse.h"
 #include "code_020939f8.h"
 
-void ParseExceptionFrameRecord(Unk020954acC *a, Unk020954acD *b) {
+void ParseExceptionFrameRecord(ThrowState *a, UnwindInfo *b) {
     u8 *p;
     u32 c;
     u32 d;

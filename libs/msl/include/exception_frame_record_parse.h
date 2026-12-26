@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void ParseExceptionFrameRecord(Unk020954acC *a, Unk020954acD *b);
+void ParseExceptionFrameRecord(ThrowState *a, UnwindInfo *b);
 
 #ifdef __cplusplus
 }

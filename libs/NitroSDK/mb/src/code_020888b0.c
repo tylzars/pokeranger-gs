@@ -244,7 +244,7 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
     }
     MBi_MakeGameInfo((GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4, a0, &mbc->mUser);
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b5 = v1;
-    MB_AddGameInfo((struct Unk020897c0 *) &mbc->mUnk_1788[v1].mUnk_0e4);
+    MB_AddGameInfo((struct GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4);
     v4 = gNextSeqNoFixed;
     v6 = v4 + 1;
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b3 = v4;
