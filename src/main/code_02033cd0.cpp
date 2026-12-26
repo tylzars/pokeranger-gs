@@ -85,7 +85,7 @@ void CEnvEffectFilterBase::func_v28(void *a1) {
 
     v1 = b1->mUnk_14;
     func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10, v1, 0);
-    func_02029624((struct Unk020292c4B *) b1->mUnk_00, (struct UnkS32x2 *) b1->mUnk_04);
+    func_02029624(b1->mUnk_00, b1->mUnk_04);
     mUnk_a8.mUnk_00 = (mUnk_a0);
     mUnk_a8.mUnk_04 = (mUnk_a4);
     mUnk_a8.mUnk_14 = 0x3f;

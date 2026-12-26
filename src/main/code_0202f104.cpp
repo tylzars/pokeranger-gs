@@ -194,11 +194,11 @@ void CEnvEffectEmitter::func_v8() {
             v2.mUnk_0c = mUnk_58;
             v2.mUnk_18 = mUnk_28;
             if (v1->mUnk_0e == 3) {
-                func_0202f5f4((Unk0202f5f4 *) mUnk_a8[0], (struct Unk02023088_12 *) &v2);
+                func_0202f5f4(mUnk_a8[0], (struct Unk02023088_12 *) &v2);
                 mUnk_28 -= 0x400;
                 mUnk_58 += 0x1800;
             } else if (v1->mUnk_0e == 2) {
-                func_0202f5f4((Unk0202f5f4 *) mUnk_a8[0], (struct Unk02023088_12 *) &v2);
+                func_0202f5f4(mUnk_a8[0], (struct Unk02023088_12 *) &v2);
             } else {
                 v2.mUnk_00 = v1->mUnk_00[mUnk_cc % 3];
                 mUnk_cc++;

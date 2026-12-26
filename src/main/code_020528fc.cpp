@@ -333,7 +333,7 @@ void CPokemonSkill::func_02053038(s32 a1) {
     mUnk_5c = 0;
     mUnk_60 = 0;
     mUnk_0c = a1;
-    mUnk_180 = (Unk02053650 *) (func_v14(a1));
+    mUnk_180 = func_v14(a1);
     mUnk_85 = 0;
     if (mUnk_0c == 0) {
         return;
@@ -1872,7 +1872,7 @@ Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
     return 0;
 }
 
-s32 CPokemonSkill::func_v14(s32 a1) {
+struct Unk02053650 *CPokemonSkill::func_v14(s32 a1) {
     data_020bd2c4.func_020567a0(a1, 0);
 }
 
@@ -1954,7 +1954,7 @@ void CPokemonSkill::func_0205651c(s32 a1) {
     } while (v2 < 8);
 }
 
-s32 CCapturePokemonSkill::func_v14(s32 a1) {
+struct Unk02053650 *CCapturePokemonSkill::func_v14(s32 a1) {
     data_020bd2c4.func_020567a0(a1, 1);
 }
 

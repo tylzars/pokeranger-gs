@@ -102,7 +102,7 @@ public:
     virtual s32 func_v11(s32 a1);
     virtual void func_v12();
     virtual void func_v13(class UnkStruct_02053858 *a1);
-    virtual s32 func_v14(s32 a1);
+    virtual struct Unk02053650 *func_v14(s32 a1);
     void func_02053038(s32 a1);
     void func_020530b4(s32 a1);
     void func_02053128();
@@ -228,5 +228,5 @@ public:
 class CCapturePokemonSkill : public CPokemonSkill {
 public:
     virtual ~CCapturePokemonSkill();
-    virtual s32 func_v14(s32 a1);
+    virtual struct Unk02053650 *func_v14(s32 a1);
 };

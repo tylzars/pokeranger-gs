@@ -169,7 +169,7 @@ void CTutorialManage::func_02063264() {
     }
     v4 = 0;
     self->mUnk_454 = v4;
-    self->mUnk_458 = (struct Unk02009064 *) v4;
+    self->mUnk_458 = 0;
     v5 = self->mUnk_2c;
     do {
         func_0200abfc((s32) v5);
