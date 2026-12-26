@@ -196,7 +196,7 @@ alias _Z13func_0204de5cii _ZN22CCommuFieldUpperNormal13func_0204de5cEi 0
 alias _Z13func_0204f71cP11Unk0204f71c _ZN10CActorIcon13func_0204f71cEv 0
 alias _Z13func_020507c0P12CActorEffect _ZN12CActorEffectC2Ev 0
 alias _Z13func_02050950P12CActorEffect _ZN12CActorEffectC1Ev 0
-alias _Z13func_02050c00Pvi _Z13func_02050c00P13Unk02050bd8_2i 0
+alias _Z13func_02050c00Pvi _ZN12CActorEffect13func_02050c00Ei 0
 alias _Z13func_02052bbciii _ZN25CPokemonSkillScriptManage13func_02052bbcEii 0
 alias _Z13func_02052f98Pv _ZN13CPokemonSkill13func_02052f98Ev 0
 alias _Z13func_020532f0Pv _ZN13CPokemonSkill13func_020532f0Ev 0
@@ -563,7 +563,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5096 0
+alias func_0200bb50 __arraydtor$5098 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -1208,7 +1208,7 @@ alias func_02051784 _Z13func_02051784P12Unk02051784ZiPv 0
 alias func_02051794 _Z13func_02051794iPv 0
 alias func_020517b0 _Z13func_020517b0iPv 0
 alias func_020517cc _Z13func_020517cciPv 0
-alias func_02051a1c _Z13func_02051a1cP12Unk02051a1cY 0
+alias func_02051a1c _ZN12CActorEffect13func_02051a1cEv 0
 alias func_0205209c _ZN12CActorEffect13func_0205209cEv 0
 alias func_020523b8 _Z13func_020523b8i 0
 alias func_020525fc _ZN12Unk020524c8BC1Ev 0
@@ -4862,7 +4862,7 @@ alias _Z13func_02050084z _ZN10CActorIcon13func_02050084Ei 0
 alias _Z13func_02050ae0z _ZN12CActorEffectD1Ev 0
 alias _Z13func_02050b38z _ZN12CActorEffectD2Ev 0
 alias _Z13func_02050bd8z _ZN12CActorEffect7func_v2Ei 0
-alias _Z13func_0205167cz _Z13func_0205167cP13Unk02050bd8_3 0
+alias _Z13func_0205167cz _ZN12CActorEffect13func_0205167cEi 0
 alias _Z13func_0205231cz _ZN18CActorEffectManageD2Ev 0
 alias _Z13func_020524c8z _ZN9CLineBaseC2Ev 0
 alias _Z13func_02052544z _ZN9CLineBaseD2Ev 0
@@ -6751,9 +6751,9 @@ alias func_0204fca8 _ZN10CActorIcon13func_0204fca8Ei 0
 alias func_0204fd24 _ZN10CActorIcon13func_0204fd24Ei 0
 alias func_0204fda8 _ZN10CActorIcon13func_0204fda8Ei 0
 alias func_0204fe24 _ZN10CActorIcon13func_0204fe24Ei 0
-alias func_02050c00 _Z13func_02050c00P13Unk02050bd8_2i 0
-alias func_02050f2c _ZN24CActorEffectPokemonSkill13func_02050f2cEv 0
-alias func_0205167c _Z13func_0205167cP13Unk02050bd8_3 0
+alias func_02050c00 _ZN12CActorEffect13func_02050c00Ei 0
+alias func_02050f2c _ZN12CActorEffect13func_02050f2cEv 0
+alias func_0205167c _ZN12CActorEffect13func_0205167cEi 0
 alias func_020517e8 _Z13func_020517e8P11Unk020517e8i 0
 alias func_020519a0 _ZN12CActorEffect8func_v23Ei 0
 alias func_02051c24 _ZN12CActorEffect13func_02051c24Ev 0

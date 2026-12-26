@@ -291,6 +291,10 @@ class CActorEffect : public CActor {
 public:
     void func_02050b60();
     void func_02050b9c();
+    void func_02050c00(s32 a1);
+    s32 func_02050f2c();
+    void func_02051a1c();
+    void func_0205167c(s32 a1);
     void func_02051c24();
     CActorEffect();
     virtual ~CActorEffect();
