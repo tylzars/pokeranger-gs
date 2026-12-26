@@ -225,7 +225,7 @@ public:
     /* 0580 */ s32 mUnk_580;
     /* 0584 */ class ScriptRunner mUnk_584;
     /* 05a8 */ u8 mUnk_5a8[0x200];
-    /* 07a8 */ CActor *mUnk_7a8;
+    /* 07a8 */ CFieldPokemon *mUnk_7a8;
     /* 07ac */ CFieldTargetObject *mUnk_7ac;
     /* 07b0 */ CFieldTargetLineHandle mUnk_7b0;
     /* 085c */ CCapturePokemonSkill mUnk_85c[8];

@@ -195,7 +195,7 @@ s32 func_ov002_0211d9ec(void);
 s32 func_ov002_0211da38(void);
 s32 func_ov002_0211da58(void);
 s32 func_ov002_0211da78(void);
-void *func_ov002_0211da90(s32 a0);
+class CFieldPlayer *func_ov002_0211da90(s32 a0);
 s32 func_ov002_0211db14(struct Unkov002_0211db14Z *a0);
 s32 func_ov002_0211db38(struct Unkov002_0211db38B **a0);
 s32 func_ov002_0211db4c(struct Unkov002_0211db4cB **a0);

@@ -1047,7 +1047,7 @@ public:
     s32 func_ov002_020da3e4();
     s32 func_ov002_020da418(s32 a);
     s32 func_ov002_020da178();
-    void *func_ov002_020da190(s32 a);
+    CFieldPokemon *func_ov002_020da190(s32 a);
     s32 func_ov002_020da32c();
     s32 func_ov002_020da3fc(s32 a);
     void func_ov002_020da68c();
@@ -1103,7 +1103,7 @@ public:
     /* 1f14 */ s32 mUnk_1f14;
     /* 1f18 */ s32 mUnk_1f18;
     /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ CActor *mUnk_1f20;
+    /* 1f20 */ CFieldPokemon *mUnk_1f20;
     /* 1f24 */ s32 mUnk_1f24;
     /* 1f28 */ class CFieldPokemon *mUnk_1f28;
     /* 1f2c */ s32 mUnk_1f2c;
@@ -1165,7 +1165,7 @@ public:
     /* 2338 */ s32 mUnk_2338;
     /* 233c */ s32 mUnk_233c;
     /* 2340 */ s32 mUnk_2340;
-    /* 2344 */ CActor *mUnk_2344;
+    /* 2344 */ CFieldPokemon *mUnk_2344;
     /* 2348 */ void *mUnk_2348;
     /* 234c */ CFieldPokemon *mUnk_234c;
     /* 2350 */ CFieldPartyNpc *mUnk_2350;

@@ -70,7 +70,7 @@ static inline Unk0200da64C *CSkyCaptureAfterState_func_v0_entry(Unkov003_0212655
 }
 
 void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
-    ((struct Unkov003_02114a88 *) &param_1->mUnk_128c)->func_ov003_02114a94();
+    param_1->mUnk_128c.func_ov003_02114a94();
     data_020bd31c->func_0205a6a4(1, 0);
     data_020bd31c->func_0205a6a4(2, 0);
     data_ov003_0211e22c->func_ov003_020f3e28();

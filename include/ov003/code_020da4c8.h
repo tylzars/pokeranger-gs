@@ -4,56 +4,9 @@
 #include "main/code_0200910c.h"
 #include "ov003/code_020d18d8.h"
 
-struct Unkov003_020daef8X;
 class CCapturePichuSupport;
-struct Unkov003_020daff8W;
-struct Unkov003_020daff8X;
-struct Unkov003_020daff8Y;
-struct Unkov003_020daff8Z;
 class CCaptureActorDataManage;
-
-struct Unkov003_020daff8W {
-    void func_ov003_020daff8();
-    /* 0000 */ struct Unkov003_020daff8Z *mUnk_00;
-    /* 0004 */ s32 pad_04[4];
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 pad_18[120];
-    /* 01f8 */ struct Unkov003_020daff8Y *mUnk_1f8;
-    /* 01fc */ u8 mUnk_1fc[0x1238];
-    /* 1434 */ struct Unkov003_020daff8X *mUnk_1434;
-    /* 1438 */ s32 pad_1438[74];
-    /* 1560 */ s32 mUnk_1560;
-    /* 1564 */ s32 pad_1564[3];
-    /* 1570 */ s32 mUnk_1570;
-    /* 1574 */ s32 pad_1574[8];
-    /* 1594 */ s32 mUnk_1594;
-    /* 1598 */ s32 mUnk_1598;
-    /* 159c */ u8 pad_159c[0x6a];
-    /* 1606 */ u8 mUnk_1606;
-    /* 1607 */ u8 pad_1607[0x1];
-    /* 1608 */ s32 mUnk_1608;
-};
-
-struct Unkov003_020daff8X {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[3];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov003_020daff8Y {
-    /* 00 */ u8 pad_00[0x4e];
-    /* 4e */ u8 mUnk_4e;
-};
-
-struct Unkov003_020daff8Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[3];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
 
 extern CCaptureActorDataManage data_ov003_0211e4dc;
 
-void func_ov003_020daef8(struct Unkov003_020daef8X *a0);
 s32 func_ov003_020dafcc(s32 a0);

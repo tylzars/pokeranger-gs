@@ -53,7 +53,7 @@ s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    CActor *v4 = (CActor *) (func_ov002_0211ec84());
+    CActor *v4 = func_ov002_0211ec84();
     Unk020031ac pos = *(v4->func_v11());
     Unk020031ac out;
 
@@ -89,7 +89,7 @@ s32 func_ov002_0211f3d8(void) {
 
     v1 = &data_ov002_021260e0->mUnk_b0;
     if (v1) {
-        v2 = (CActor *) (CActor **) func_ov002_0211eb58(-1);
+        v2 = func_ov002_0211eb58(-1);
         if (v2) {
             v3 = v2->func_v11()->mUnk_00 >> 0xc;
             v4 = v2->func_v11()->mUnk_04 >> 0xc;
@@ -105,7 +105,7 @@ s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
     s32 v1 = a0->mUnk_04;
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
-    CActor *v4 = (CActor *) (func_ov002_0211ec74(a0->mUnk_00));
+    CActor *v4 = func_ov002_0211ec74(a0->mUnk_00);
     Unk020031ac v5 = *(v4->func_v11());
     Unk020031ac v6;
 
@@ -141,7 +141,7 @@ s32 func_ov002_0211f528(s32 *a0) {
     CActor *v2;
 
     v1 = *a0;
-    v2 = (CActor *) (func_ov002_0211ec84());
+    v2 = func_ov002_0211ec84();
     if (v2) {
         v2->func_v5(v1, 0);
     }
@@ -154,7 +154,7 @@ s32 func_ov002_0211f558(void) {
     s32 v3;
 
     v1 = 0;
-    v2 = (CActor *) (func_ov002_0211ec84());
+    v2 = func_ov002_0211ec84();
     if (v2) {
         v3 = v2->mUnk_20.mUnk_04 == 0;
         if (v3 == 0) {
@@ -291,7 +291,7 @@ s32 func_ov002_0211f850(s32 *a0) {
 
     v1 = *a0;
     v2 = 0;
-    if (((CActor * *(*) (...)) func_ov002_0211eb58)(v1)) {
+    if (func_ov002_0211eb58(v1)) {
         v3 = 1;
         if ((((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_1ce8[data_020bd32c.mUnk_04] & (1 << (u16) v1)) == 0) {
             v3 = 0;

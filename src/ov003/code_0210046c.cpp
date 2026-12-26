@@ -545,8 +545,8 @@ void CSkyContext::InitBase(s32 a1) {
         mUnk_e58->func_ov003_0210f6e0(&data_ov003_02122cd8[0]);
         mUnk_e60.func_ov003_02113f38();
         mUnk_e60.func_ov003_02113f84((CCaptureActorDataManage *) &mUnk_e08);
-        ((struct Unkov003_02114a88 *) &mUnk_128c)->func_ov003_02114a88();
-        ((struct Unkov003_02114a88 *) &mUnk_128c)->func_ov003_02114ab0(0x1f, (CCaptureActorDataManage *) &mUnk_e08);
+        mUnk_128c.func_ov003_02114a88();
+        mUnk_128c.func_ov003_02114ab0(0x1f, (CCaptureActorDataManage *) &mUnk_e08);
         data_020b6468.func_02023648(5);
         data_020b6468.func_020266bc(5, -1);
         data_020b6468.func_02026408(5, 0, -1);

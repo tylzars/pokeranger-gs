@@ -6,7 +6,6 @@
 #include "main/code_02053fac.h"
 #include "ov003/code_020d55cc.h"
 
-struct Unkov003_020da43c;
 struct Unk01ff8050B;
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
@@ -82,6 +81,9 @@ struct Unkov003_020db134Z {
     /* 00 */ u8 pad_00[0x4a];
     /* 4a */ s8 mUnk_4a;
     /* 4b */ s8 mUnk_4b;
+    /* 4c */ u8 mUnk_4c;
+    /* 4d */ u8 pad_4d[0x1];
+    /* 4e */ u8 mUnk_4e;
 };
 
 class CCapturePichuSupport : public CCaptureActor {
@@ -91,6 +93,8 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v7();
+    void func_ov003_020daef8();
+    void func_ov003_020daff8();
     void func_ov003_020db394(s32 a1, s32 a2);
     void func_ov003_020db440();
     void func_ov003_020db4ec();
@@ -172,7 +176,7 @@ struct Unkov003_020db71cB {
 extern struct Unkov003_020dcb38 data_ov003_0211e538;
 
 void func_ov003_020da414(u8 *a0);
-void func_ov003_020da43c(struct Unkov003_020da43c *a0);
+void func_ov003_020da43c(struct Unkov003_020da348 *a0);
 
 struct Unk0204f2c4_30 {
     /* 000 */ s32 *mUnk_00;

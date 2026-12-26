@@ -97,7 +97,7 @@ s32 func_ov002_0211da78(void) {
     return data_ov002_021260e0->func_ov002_020da0e0();
 }
 
-void *func_ov002_0211da90(s32 a0) {
+CFieldPlayer *func_ov002_0211da90(s32 a0) {
     return data_ov002_021260e0->func_v11(a0);
 }
 
@@ -296,7 +296,7 @@ s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
     if (v2 < 0) {
         return 0;
     }
-    v3 = (CActor *) func_ov002_0211da90(v2);
+    v3 = func_ov002_0211da90(v2);
     if (v3 && v3->mUnk_04_0 != 0) {
         v4 = v1->func_v11();
         v5 = v3->func_v11();
@@ -624,7 +624,7 @@ void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0) {
     Unk020031ac *v4;
 
     v1 = a0->mUnk_00;
-    v2 = (CActor *) func_ov002_0211da90(a0->mUnk_04);
+    v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->func_v11();
     v4 = v2->func_v11();
     func_02003108(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
@@ -642,7 +642,7 @@ void func_ov002_0211e540(struct Unkov002_0211e540 *a0) {
     Unk020031ac *v4;
 
     v1 = a0->mUnk_00;
-    v2 = (CActor *) func_ov002_0211da90(a0->mUnk_04);
+    v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->func_v11();
     v4 = v2->func_v11();
     FX_Atan2Idx(v4->mUnk_04 - v3->mUnk_04, v4->mUnk_00 - v3->mUnk_00);
@@ -651,14 +651,14 @@ void func_ov002_0211e540(struct Unkov002_0211e540 *a0) {
 s32 func_ov002_0211e590(s32 *a0) {
     CActor *v1;
 
-    v1 = (CActor *) func_ov002_0211da90(*a0);
+    v1 = func_ov002_0211da90(*a0);
     return v1->func_v11()->mUnk_00;
 }
 
 s32 func_ov002_0211e5b0(s32 *a0) {
     CActor *v1;
 
-    v1 = (CActor *) func_ov002_0211da90(*a0);
+    v1 = func_ov002_0211da90(*a0);
     return v1->func_v11()->mUnk_04;
 }
 

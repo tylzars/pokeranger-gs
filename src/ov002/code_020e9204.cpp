@@ -64,70 +64,68 @@ void CFieldCompanionState::func_v0() {
     mUnk_04 = mUnk_04 | 1;
 }
 
-void CFieldCompanionState::func_v1(s32 a1, void *a2) {
-    struct Unk020bd31c *v1 = (struct Unk020bd31c *) a2;
-
+void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
     if (!(mUnk_04 & 1)) {
         return;
     }
     mUnk_130 &= ~3;
     if (mUnk_12c == 1) {
-        Unk020031ac *v2 = ((CActor *) v1)->func_v11();
+        Unk020031ac *v2 = a2->func_v11();
         Unk020031ac *v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
         s32 v4 = a1 * 3;
         s32 v5 = v2->mUnk_00 - v3->mUnk_00;
         s32 v6 = v2->mUnk_04 - v3->mUnk_04;
 
         if ((u32) func_02003228(v5) < v4 << 0xc && (u32) func_02003228(v6) < v4 << 0xc) {
-            ((CActor *) v1)->func_v7();
+            a2->func_v7();
             mUnk_130 |= 2;
         } else {
-            ((CActor *) v1)->func_v12(v3, 0x3000);
+            a2->func_v12(v3, 0x3000);
         }
         mUnk_130 &= ~8;
         return;
     }
     if (mUnk_130 & 8) {
-        if (((CActor *) v1)->func_v13()) {
+        if (a2->func_v13()) {
             return;
         }
-        func_ov002_020e986c(v1, 1);
+        func_ov002_020e986c(a2, 1);
         mUnk_130 &= ~8;
         return;
     }
     if (!mUnk_14.func_ov002_020ec788()) {
-        if (mUnk_14.func_ov002_020ec5d8((CFieldActor *) v1, 0x1ccc) == 1) {
-            struct Unkov002_020e9214B *v8;
+        if (mUnk_14.func_ov002_020ec5d8(a2, 0x1ccc) == 1) {
+            struct Unk0205f25c *v8;
             s32 v7;
 
-            v7 = v1->mUnk_0c;
-            v8 = v1->mUnk_838;
+            v7 = a2->mUnk_0c;
+            v8 = a2->mUnk_838;
 
             if (v7 != 0x80000 && (v8->mUnk_23 < 0 || 8 << v8->mUnk_23 != v7) &&
                 (v8->mUnk_24 < 0 || 8 << v8->mUnk_24 != v7) && (v8->mUnk_25 < 0 || 8 << v8->mUnk_25 != v7)) {
-                func_ov002_020e986c(v1, 1);
+                func_ov002_020e986c(a2, 1);
             }
-            Unk020031ac *v9 = ((CActor *) v1)->func_v11();
+            Unk020031ac *v9 = a2->func_v11();
             Unk020031ac *v10 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
             s32 v11 = FX_Atan2Idx(v10->mUnk_04 - v9->mUnk_04, v10->mUnk_00 - v9->mUnk_00);
 
-            if (!((u32) (v1->mUnk_860 << 0x1c) >> 0x1f)) {
-                ((CActor *) v1)->func_02010968(v11);
+            if (!a2->mUnk_860_3) {
+                a2->func_02010968(v11);
             }
             mUnk_130 |= 1;
             return;
         }
-        func_ov002_020e986c(v1, 2);
+        func_ov002_020e986c(a2, 2);
         return;
     }
     if (mUnk_14.mUnk_108 == mUnk_14.mUnk_10c) {
-        func_ov002_020e946c((CActor *) v1, a1);
+        func_ov002_020e946c(a2, a1);
     } else {
-        func_ov002_020e96cc((CActor *) v1, a1);
+        func_ov002_020e96cc(a2, a1);
     }
 }
 
-void CFieldCompanionState::func_ov002_020e946c(CActor *a1, s32 a2) {
+void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
     s32 v4;
     UnkS32x2 *v3;
     CFieldActor *v5;
@@ -169,18 +167,18 @@ void CFieldCompanionState::func_ov002_020e946c(CActor *a1, s32 a2) {
             a1->mUnk_b0.mUnk_00 = 1;
             a1->mUnk_b0.mUnk_14 = x;
             a1->mUnk_b0.mUnk_18 = y;
-            func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 2);
-            func_ov002_020e98a4((struct Unk020bd31c *) a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00,
+            func_ov002_020e986c(a1, (s32) 2);
+            func_ov002_020e98a4(a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00,
                                 (UnkS32x4 *) &sp10);
             return;
         }
-        func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
+        func_ov002_020e986c(a1, (s32) 1);
         return;
     }
-    func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
+    func_ov002_020e986c(a1, (s32) 1);
 }
 
-void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
+void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
     s32 v2;
     UnkS32x2 *v3;
     CFieldContext **v4;
@@ -196,7 +194,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
     if (a1->mUnk_0c == 1) {
         v3 = (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
         if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) < v2) {
-            func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
+            func_ov002_020e986c(a1, (s32) 1);
             return;
         }
     }
@@ -216,27 +214,27 @@ void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
             a1->mUnk_b0.mUnk_00 = 1;
             a1->mUnk_b0.mUnk_14 = v8;
             a1->mUnk_b0.mUnk_18 = v7;
-            func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 2);
-            func_ov002_020e98a4((struct Unk020bd31c *) a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04, (UnkS32x4 *) &spc);
+            func_ov002_020e986c(a1, (s32) 2);
+            func_ov002_020e98a4(a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04, (UnkS32x4 *) &spc);
             return;
         }
-        func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
+        func_ov002_020e986c(a1, (s32) 1);
         return;
     }
-    func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
+    func_ov002_020e986c(a1, (s32) 1);
 }
 
-void CFieldCompanionState::func_ov002_020e986c(struct Unk020bd31c *a1, s32 a2) {
+void CFieldCompanionState::func_ov002_020e986c(CFieldPokemon *a1, s32 a2) {
     s32 v1;
 
     v1 = (a1->mUnk_7dc & 4) != 0;
     if (v1 != 0) {
         return;
     }
-    ((CActor *) a1)->func_v5(a2, 0);
+    a1->func_v5(a2, 0);
 }
 
-void CFieldCompanionState::func_ov002_020e98a4(struct Unk020bd31c *a1, UnkS32x4 *a2, UnkS32x4 *a3) {
+void CFieldCompanionState::func_ov002_020e98a4(CFieldPokemon *a1, UnkS32x4 *a2, UnkS32x4 *a3) {
     s32 dx = a3->mUnk_00 - a2->mUnk_00;
     s32 dy = a3->mUnk_04 - a2->mUnk_04;
     mUnk_130 |= 0x10;
@@ -249,7 +247,7 @@ void CFieldCompanionState::func_ov002_020e98a4(struct Unk020bd31c *a1, UnkS32x4 
     if (d <= 0x2800) {
         return;
     }
-    ((CActor *) a1)->func_02010968(ang);
+    a1->func_02010968(ang);
 }
 
 struct Unkov002_020e9918X {
@@ -257,19 +255,19 @@ struct Unkov002_020e9918X {
     /* 30 */ u8 mUnk_30;
 };
 
-void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
-    struct Unkov002_020db5b4Y *v1;
+void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
+    CFieldContext *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov002_020db5b4Y *v7;
-    struct Unkov002_020db5b4Y *v8;
-    struct Unkov002_020db5b4Y *v9;
+    CFieldContext *v7;
+    CFieldContext *v8;
+    CFieldContext *v9;
     s32 v10;
-    struct Unkov002_020db5b4Y *v11;
-    struct Unkov002_020db5b4Y *v12;
+    CFieldContext *v11;
+    CFieldContext *v12;
 
     if (mUnk_12c == 1) {
         return;
@@ -295,17 +293,17 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
                     break;
             }
             if (v5 != 3) {
-                if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 != 0) {
-                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 1) {
+                if (a1->func_v11(-1)->mUnk_7f4 != 0) {
+                    if (a1->func_v11(-1)->mUnk_7f4 == 1) {
                         goto l57;
                     }
-                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 2) {
+                    if (a1->func_v11(-1)->mUnk_7f4 == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
-                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_83c >= 0) {
-                        if (((CFieldContext *) a1)->func_v11(-1)->mUnk_870 == 0) {
+                    if (a1->func_v11(-1)->mUnk_83c >= 0) {
+                        if (a1->func_v11(-1)->mUnk_870 == 0) {
                             goto l74;
                         }
                     } else {
@@ -314,23 +312,23 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
                         switch (v6) {
                             case 9:
                                 v7 = a1;
-                                v7->mUnk_2334 = v7->mUnk_2334 | 0x10;
-                                v7->mUnk_2338 = a2;
+                                *(s32 *) &v7->mUnk_2334 |= 0x10;
+                                v7->mUnk_2338 = (s32) a2;
                                 break;
                             case 0xa:
                                 v8 = a1;
-                                v8->mUnk_2334 = v8->mUnk_2334 | 0x20;
-                                v8->mUnk_233c = a2;
+                                *(s32 *) &v8->mUnk_2334 |= 0x20;
+                                v8->mUnk_233c = (s32) a2;
                                 break;
                             case 0xb:
                                 v9 = a1;
                                 v10 = a2->mUnk_08;
-                                v9->mUnk_2334 = v9->mUnk_2334 | 0x40;
+                                *(s32 *) &v9->mUnk_2334 |= 0x40;
                                 v9->mUnk_2340 = v10;
                                 break;
                             default:
                                 v11 = a1;
-                                v11->mUnk_2334 = v11->mUnk_2334 | 0x80;
+                                *(s32 *) &v11->mUnk_2334 |= 0x80;
                                 v11->mUnk_2344 = a2;
                                 break;
                         }
@@ -344,5 +342,5 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
         return;
     }
     v12->mUnk_1f20 = a2;
-    func_ov002_020dabcc((s32(****)(...)) a1->mUnk_1df8, 0, this);
+    func_ov002_020dabcc((s32(****)(...)) &a1->mUnk_1df8, 0, this);
 }

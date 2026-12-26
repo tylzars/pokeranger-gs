@@ -12,13 +12,13 @@ class CFieldPokemonState {
 public:
     CFieldPokemonState() : mUnk_04(0) {}
     virtual void func_v0();
-    virtual void func_v1(s32 a1, void *a2) = 0;
+    virtual void func_v1(s32 a1, class CFieldPokemon *a2) = 0;
     virtual void func_v2();
-    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v5(s32 a1, s32 a2);
     virtual void func_v6();
-    virtual void func_v7(s32 a1, struct Unkov002_020f9ff8 *a2);
+    virtual void func_v7(s32 a1, class CFieldPokemon *a2);
     virtual void func_v8();
 
     /* 004 */ s32 mUnk_04;
@@ -27,7 +27,6 @@ public:
     /* 010 */ s32 mUnk_10;
 };
 
-struct Unk020bd31c;
 class CFieldCompanionState : public CFieldPokemonState {
 public:
     CFieldCompanionState() {
@@ -43,10 +42,10 @@ public:
         mUnk_130 = 0;
     }
     ~CFieldCompanionState() {}
-    void func_ov002_020e946c(class CActor *a1, s32 a2);
-    void func_ov002_020e96cc(class CActor *a1, s32 a2);
-    void func_ov002_020e986c(struct Unk020bd31c *a1, s32 a2);
-    void func_ov002_020e98a4(struct Unk020bd31c *a1, struct UnkS32x4 *a2, struct UnkS32x4 *a3);
+    void func_ov002_020e946c(class CFieldPokemon *a1, s32 a2);
+    void func_ov002_020e96cc(class CFieldPokemon *a1, s32 a2);
+    void func_ov002_020e986c(class CFieldPokemon *a1, s32 a2);
+    void func_ov002_020e98a4(class CFieldPokemon *a1, struct UnkS32x4 *a2, struct UnkS32x4 *a3);
     void func_ov002_020d8cf8_inline2(s32 a, s32 b) {
         mUnk_08 = a;
         mUnk_0c = b;
@@ -56,8 +55,8 @@ public:
         mUnk_14.mUnk_110.mUnk_04 = b;
     }
     virtual void func_v0();
-    virtual void func_v1(s32 a1, void *a2);
-    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v1(s32 a1, class CFieldPokemon *a2);
+    virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
 
     /* 014 */ CFieldFollowTrail mUnk_14;
     /* 12c */ s32 mUnk_12c;
@@ -73,8 +72,8 @@ public:
         mUnk_138 = a;
         mUnk_13c = b;
     }
-    virtual void func_v1(s32 a1, void *a2);
-    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v1(s32 a1, class CFieldPokemon *a2);
+    virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v5(s32 a1, s32 a2);
 

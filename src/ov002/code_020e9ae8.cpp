@@ -92,22 +92,22 @@ struct Unkov002_020e96ccY {
     /* c8 */ s32 mUnk_c8;
 };
 
-void CFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
+void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     if (a1->mUnk_1f14 != 1) {
         return;
     }
     if ((mUnk_130 & 1) == 0) {
         return;
     }
-    if (((CFieldPokemon *) a2)->mUnk_85c == 0x6b && data_020bd32c.func_0205c3a4_inline()->mUnk_00_1 != 0) {
+    if (a2->mUnk_85c == 0x6b && data_020bd32c.func_0205c3a4_inline()->mUnk_00_1 != 0) {
         if (mUnk_134 < 0x1fa) {
             mUnk_134 = 0x1fa;
-            ((CFieldPokemon *) a2)->func_ov002_020fa110();
+            a2->func_ov002_020fa110();
         }
     } else if (mUnk_144 == 0) {
         mUnk_144 = 1;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(&((CFieldPokemon *) a2)->mUnk_824);
+    data_ov002_021298b0.func_ov002_020ecc30(&a2->mUnk_824);
 }
 
 void CFieldPartnerPokemonState::func_v4(s32 a1, s32 a2) {
@@ -124,29 +124,27 @@ void CFieldPartnerPokemonState::func_v5(s32 a1, s32 a2) {
     data_ov002_021298b0.func_ov002_020ecc30(0);
 }
 
-void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
-    CFieldPokemon *a = (CFieldPokemon *) a2;
-
+void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
     if (mUnk_14.mUnk_108->mUnk_134 == 0 && mUnk_14.mUnk_108->mUnk_138 == 0) {
         func_ov002_020e9fd8((UnkS32x4 *) mUnk_14.mUnk_108->func_v11());
     }
     CFieldCompanionState::func_v1(a1, a2);
-    if (a->func_ov002_020e9be0_inline(4)) {
+    if (a2->func_ov002_020e9be0_inline(4)) {
         return;
     }
     if (mUnk_130 & 1) {
-        if (a->mUnk_85c == 107) {
+        if (a2->mUnk_85c == 107) {
             if (data_ov002_021260e0->mUnk_1f14 == 1) {
                 if (mUnk_134 < 0x1fa) {
                     mUnk_134 += a1;
-                } else if (a->mUnk_0c != 0x80000) {
-                    a->func_v5(0x80000, 0);
-                } else if (a->mUnk_20.func_ov003_020efebc_inline()) {
-                    a->func_v5(1, 0);
+                } else if (a2->mUnk_0c != 0x80000) {
+                    a2->func_v5(0x80000, 0);
+                } else if (a2->mUnk_20.func_ov003_020efebc_inline()) {
+                    a2->func_v5(1, 0);
                     mUnk_134 = 0;
                 }
             } else {
-                a->func_v5(1, 0);
+                a2->func_v5(1, 0);
                 mUnk_134 = 0;
             }
         } else {
@@ -154,50 +152,50 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
                 case 0:
                     break;
                 case 1:
-                    if (a->mUnk_838->mUnk_23 >= 0 && a->func_020109d8(8 << a->mUnk_838->mUnk_23)) {
-                        a->func_v5(8 << a->mUnk_838->mUnk_23, 0);
+                    if (a2->mUnk_838->mUnk_23 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_23)) {
+                        a2->func_v5(8 << a2->mUnk_838->mUnk_23, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a->mUnk_838->mUnk_26;
+                        mUnk_134 = a2->mUnk_838->mUnk_26;
                     }
                     mUnk_144 = 2;
                 case 2:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a->mUnk_838->mUnk_26 ||
-                        !((a->mUnk_20.mUnk_0c == 0 && a->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a->mUnk_20.mUnk_0c != 0 && a->mUnk_20.mUnk_8c != 0))) {
+                    if (mUnk_134 <= a2->mUnk_838->mUnk_26 ||
+                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
+                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
                         break;
                     }
-                    if (a->mUnk_838->mUnk_24 >= 0 && a->func_020109d8(8 << a->mUnk_838->mUnk_24)) {
-                        a->func_v5(8 << a->mUnk_838->mUnk_24, 0);
+                    if (a2->mUnk_838->mUnk_24 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_24)) {
+                        a2->func_v5(8 << a2->mUnk_838->mUnk_24, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a->mUnk_838->mUnk_28;
+                        mUnk_134 = a2->mUnk_838->mUnk_28;
                     }
-                    a->func_ov002_020fa110();
+                    a2->func_ov002_020fa110();
                     mUnk_144 = 3;
                 case 3:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a->mUnk_838->mUnk_28 ||
-                        !((a->mUnk_20.mUnk_0c == 0 && a->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a->mUnk_20.mUnk_0c != 0 && a->mUnk_20.mUnk_8c != 0))) {
+                    if (mUnk_134 <= a2->mUnk_838->mUnk_28 ||
+                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
+                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
                         break;
                     }
-                    if (a->mUnk_838->mUnk_25 >= 0 && a->func_020109d8(8 << a->mUnk_838->mUnk_25)) {
-                        a->func_v5(8 << a->mUnk_838->mUnk_25, 0);
+                    if (a2->mUnk_838->mUnk_25 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_25)) {
+                        a2->func_v5(8 << a2->mUnk_838->mUnk_25, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a->mUnk_838->mUnk_2a;
+                        mUnk_134 = a2->mUnk_838->mUnk_2a;
                     }
                     mUnk_144 = 4;
                 case 4:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a->mUnk_838->mUnk_2a ||
-                        !((a->mUnk_20.mUnk_0c == 0 && a->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a->mUnk_20.mUnk_0c != 0 && a->mUnk_20.mUnk_8c != 0))) {
+                    if (mUnk_134 <= a2->mUnk_838->mUnk_2a ||
+                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
+                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
                         break;
                     }
-                    a->func_v5(1, 0);
+                    a2->func_v5(1, 0);
                     mUnk_144 = 0;
                     break;
             }
@@ -207,7 +205,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
         mUnk_144 = 0;
     }
     if (mUnk_14.mUnk_108->mUnk_134 == 0 && mUnk_14.mUnk_108->mUnk_138 == 0) {
-        a->func_02010968(mUnk_14.mUnk_108->mUnk_124);
+        a2->func_02010968(mUnk_14.mUnk_108->mUnk_124);
     }
 }
 

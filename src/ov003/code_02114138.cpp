@@ -2,7 +2,6 @@
 #include "ov003/code_02114138.h"
 #include "main/code_02010000.h"
 #include "types.h"
-#include "ov003/code_02114a34_ov003.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0200e724.h"
@@ -32,11 +31,11 @@ UnkStruct_ov003_02114138::UnkStruct_ov003_02114138() {
 
 UnkStruct_ov003_02114138::~UnkStruct_ov003_02114138() {}
 
-void Unkov003_02114a88::func_ov003_02114a88() {
+void UnkStruct_ov003_02114138::func_ov003_02114a88() {
     func_ov003_02114a94();
 }
 
-void Unkov003_02114a88::func_ov003_02114a94() {
+void UnkStruct_ov003_02114138::func_ov003_02114a94() {
     mUnk_cd0 = 0;
     mUnk_cdc = -1;
     mUnk_cd8 = 0;
@@ -44,7 +43,7 @@ void Unkov003_02114a88::func_ov003_02114a94() {
 
 void func_ov003_02114aac(u8 *a0) {}
 
-void Unkov003_02114a88::func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2) {
+void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2) {
     s32 v1;
     Unk02010668 *v2;
     Unk02010668 *v3;
@@ -53,48 +52,48 @@ void Unkov003_02114a88::func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2)
     mUnk_cd4 = v1;
     if ((v1 & 2) != 0) {
         v2 = (a2)->func_0200e724(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
-        ((CActor *) this)->func_02010668(v2, 0);
-        mUnk_128 = 1;
-        mUnk_130 = 0x2000;
-        ((CActor *) this)->func_v9(0x74000, 0xc0000);
-        ((CActor *) this)->func_v5(1, 0);
-        ((CActor *) this)->func_v6();
-        ((CActor *) &mUnk_1d4)->func_02010668(v2, 0);
-        mUnk_2fc = 1;
-        mUnk_304 = 0x2000;
-        ((CActor *) &mUnk_1d4)->func_v9(0x6c000, 0xc8000);
-        ((CActor *) &mUnk_1d4)->func_v5(4, 0);
-        mUnk_310 = 0x10;
-        ((CActor *) &mUnk_1d4)->func_v6();
+        (&mUnk_00)->func_02010668(v2, 0);
+        mUnk_00.mUnk_128 = 1;
+        mUnk_00.mUnk_130 = 0x2000;
+        (&mUnk_00)->func_v9(0x74000, 0xc0000);
+        (&mUnk_00)->func_v5(1, 0);
+        (&mUnk_00)->func_v6();
+        (&mUnk_1d4)->func_02010668(v2, 0);
+        mUnk_1d4.mUnk_128 = 1;
+        mUnk_1d4.mUnk_130 = 0x2000;
+        (&mUnk_1d4)->func_v9(0x6c000, 0xc8000);
+        (&mUnk_1d4)->func_v5(4, 0);
+        mUnk_1d4.mUnk_13c = 0x10;
+        (&mUnk_1d4)->func_v6();
     }
     if ((mUnk_cd4 & 4) != 0) {
         v3 = (a2)->func_0200e724(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
-        ((CActor *) &mUnk_750)->func_02010668(v3, 0);
-        mUnk_878 = 1;
-        mUnk_880 = 0x2000;
-        ((CActor *) &mUnk_750)->func_v9(-0x20000, 0x40000);
-        mUnk_88c = 0x10;
-        ((CActor *) &mUnk_750)->func_v5(1, 0);
-        mUnk_922 = 4;
-        ((CActor *) &mUnk_750)->func_v6();
-        ((CActor *) &mUnk_924)->func_02010668(v3, 0);
-        mUnk_a4c = 1;
-        mUnk_a54 = 0x2000;
-        ((CActor *) &mUnk_924)->func_v9(0x100000, 0x40000);
-        mUnk_a60 = 0x10;
-        ((CActor *) &mUnk_924)->func_v5(2, 0);
-        mUnk_af6 = 4;
-        ((CActor *) &mUnk_924)->func_v6();
+        (&mUnk_750)->func_02010668(v3, 0);
+        mUnk_750.mUnk_128 = 1;
+        mUnk_750.mUnk_130 = 0x2000;
+        (&mUnk_750)->func_v9(-0x20000, 0x40000);
+        mUnk_750.mUnk_13c = 0x10;
+        (&mUnk_750)->func_v5(1, 0);
+        mUnk_750.mUnk_148.mUnk_8a = 4;
+        (&mUnk_750)->func_v6();
+        (&mUnk_924)->func_02010668(v3, 0);
+        mUnk_924.mUnk_128 = 1;
+        mUnk_924.mUnk_130 = 0x2000;
+        (&mUnk_924)->func_v9(0x100000, 0x40000);
+        mUnk_924.mUnk_13c = 0x10;
+        (&mUnk_924)->func_v5(2, 0);
+        mUnk_924.mUnk_148.mUnk_8a = 4;
+        (&mUnk_924)->func_v6();
     }
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    ((CActor *) &mUnk_af8)->func_02010668((a2)->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-    mUnk_c20 = 1;
-    mUnk_c28 = 0x2000;
-    ((CActor *) &mUnk_af8)->func_v9(0xde000, 0xc0000);
-    ((CActor *) &mUnk_af8)->func_v5(1, 0);
-    ((CActor *) &mUnk_af8)->func_v6();
+    (&mUnk_af8)->func_02010668((a2)->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_af8.mUnk_128 = 1;
+    mUnk_af8.mUnk_130 = 0x2000;
+    (&mUnk_af8)->func_v9(0xde000, 0xc0000);
+    (&mUnk_af8)->func_v5(1, 0);
+    (&mUnk_af8)->func_v6();
 }
 
 void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {

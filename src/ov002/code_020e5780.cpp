@@ -442,7 +442,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
                             s32 n = a1->func_ov002_020da32c();
                             CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) (&data_ov002_0212981c)
-                                                   ->func_02012934((CActor *) a1->func_ov002_020da190(n), 0);
+                                                   ->func_02012934(a1->func_ov002_020da190(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
                             Unk0205f25c *d = data_020bd37c.func_0205f25c(m);

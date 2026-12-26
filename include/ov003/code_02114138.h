@@ -3,6 +3,8 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
+class CCaptureActorDataManage;
+
 class UnkStruct_ov003_02114138 {
 public:
     UnkStruct_ov003_02114138();
@@ -10,6 +12,9 @@ public:
     void func_ov003_02115198();
     void func_ov003_02114dc4(s32 a1);
     void func_ov003_02115114();
+    void func_ov003_02114a88();
+    void func_ov003_02114a94();
+    void func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2);
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CActor mUnk_1d4;

@@ -98,7 +98,7 @@ struct Unkov002_0211e6b8 {
 
 s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
-    CActor *target = (CActor *) func_ov002_0211da90(a0->mUnk_04);
+    CActor *target = func_ov002_0211da90(a0->mUnk_04);
     Unk020031ac *pos = (Unk020031ac *) &v1->mUnk_7f4;
     Unk020031ac *to = target->func_v11();
     s32 dist = func_02003108(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
@@ -114,7 +114,7 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     s32 v6;
 
     v1 = a0->mUnk_00;
-    v2 = (CActor *) func_ov002_0211da90(a0->mUnk_04);
+    v2 = func_ov002_0211da90(a0->mUnk_04);
     v3 = v1->func_v11();
     v4 = v2->func_v11();
     v5 = func_02003108(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
@@ -246,7 +246,7 @@ s32 func_ov002_0211e96c(s32 *a0) {
 }
 
 void func_ov002_0211e9a4(s32 *a0) {
-    ((CFieldPlayer *) func_ov002_0211da90(*a0))->func_ov002_02101068();
+    func_ov002_0211da90(*a0)->func_ov002_02101068();
 }
 
 s32 func_ov002_0211e9b8(CFieldPokemon **a0) {
@@ -327,8 +327,8 @@ s32 func_ov002_0211eb3c(CFieldPokemon **a0) {
     return (*a0)->mUnk_838->mUnk_56 == 0;
 }
 
-s32 func_ov002_0211eb58(u32 a0) {
-    s32 v1;
+CActor *func_ov002_0211eb58(u32 a0) {
+    CActor *v1;
     CFieldContext *v2;
     s32 v3;
     class CActorManage *v4;
@@ -339,10 +339,10 @@ s32 func_ov002_0211eb58(u32 a0) {
     v2 = data_ov002_021260e0;
     switch (a0) {
         case 0xffffffff:
-            v1 = (s32) v2->func_v11(-1);
+            v1 = v2->func_v11(-1);
             break;
         case 0xfffffffe:
-            v1 = *(s32 *) ((u8 *) v2->func_v13(-1) + 4);
+            v1 = v2->func_v13(-1)->mUnk_04[0];
             break;
         default:
             v3 = (a0 >> 0x1c) & 0xf;
@@ -350,29 +350,29 @@ s32 func_ov002_0211eb58(u32 a0) {
                 case 1:
                     v4 = v2->mUnk_1f38;
                     if (v4 != 0) {
-                        v1 = (s32) v4->func_02012e2c(a0);
+                        v1 = v4->func_02012e2c(a0);
                     }
                     break;
                 case 2:
                     v5 = v2->mUnk_1f3c;
                     if (v5 != 0) {
-                        v1 = (s32) v5->func_02012e2c(a0);
+                        v1 = v5->func_02012e2c(a0);
                     }
                     break;
                 case 3:
                     v6 = v2->mUnk_1f44;
                     if (v6 != 0) {
-                        v1 = (s32) v6->func_02012e2c(a0);
+                        v1 = v6->func_02012e2c(a0);
                     }
                     break;
                 case 6:
-                    v1 = (s32) data_ov002_02129858.func_02012e2c(a0);
+                    v1 = data_ov002_02129858.func_02012e2c(a0);
                     break;
                 case 0:
                 case 4:
                 case 5:
                 default:
-                    v1 = (s32) data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
+                    v1 = data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
                     break;
             }
             break;
@@ -380,11 +380,11 @@ s32 func_ov002_0211eb58(u32 a0) {
     return v1;
 }
 
-s32 func_ov002_0211ec74(s32 a0) {
-    return ((s32 *) &data_ov002_021261ec.mUnk_78)[a0];
+CFieldPokemon *func_ov002_0211ec74(s32 a0) {
+    return data_ov002_021261ec.mUnk_78[a0];
 }
 
-void *func_ov002_0211ec84(void) {
+CFieldTargetObject *func_ov002_0211ec84(void) {
     return data_ov002_021261ec.mUnk_7ac;
 }
 
@@ -432,7 +432,7 @@ s32 func_ov002_0211ed5c(s32 *a0) {
     CFieldPokemon *v1;
     s32 v2;
 
-    v1 = ((CFieldPokemon **) &data_ov002_021261ec.mUnk_78)[*a0];
+    v1 = data_ov002_021261ec.mUnk_78[*a0];
     if (!v1) {
         return 0;
     }
@@ -566,7 +566,7 @@ s32 func_ov002_0211efac(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_04;
     v4 = a0->mUnk_08;
     s32 v2 = a0->mUnk_0c;
-    v5 = (CActor *) func_ov002_0211ec84();
+    v5 = func_ov002_0211ec84();
     v6 = v5->func_v11();
     struct Unk020031ac w = *v6;
     v11 = w.mUnk_00 + (v3 << 0xc);
@@ -597,7 +597,7 @@ s32 func_ov002_0211f078(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    CActor *v4 = (CActor *) (func_ov002_0211ec84());
+    CActor *v4 = func_ov002_0211ec84();
     struct Unk020031ac pos = *v4->func_v11();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);
@@ -612,7 +612,7 @@ s32 func_ov002_0211f0ec(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    CActor *v4 = (CActor *) (func_ov002_0211ec84());
+    CActor *v4 = func_ov002_0211ec84();
     struct Unk020031ac pos = *v4->func_v11();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);
@@ -627,7 +627,7 @@ s32 func_ov002_0211f160(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    CActor *v4 = (CActor *) (func_ov002_0211ec84());
+    CActor *v4 = func_ov002_0211ec84();
     struct Unk020031ac pos = *v4->func_v11();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);

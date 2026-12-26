@@ -74,49 +74,27 @@ CCapturePichuSupport::CCapturePichuSupport() {}
 
 CCapturePichuSupport::~CCapturePichuSupport() {}
 
-struct Unkov003_020daef8Z {
-    /* 00 */ u8 pad_00[0x4a];
-    /* 4a */ s8 mUnk_4a;
-    /* 4b */ s8 mUnk_4b;
-    /* 4c */ u8 mUnk_4c;
-};
-
-struct Unkov003_020daef8X {
-    /* 000 */ s32 pad_00[119];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[1];
-    /* 1f0 */ u16 mUnk_1f0;
-    /* 1f2 */ u16 mUnk_1f2;
-    /* 1f4 */ s32 pad_1f4[1];
-    /* 1f8 */ struct Unkov003_020daef8Z *mUnk_1f8;
-    /* 1fc */ s32 pad_1fc[117];
-    /* 3d0 */ CPokemonSkill mUnk_3d0;
-};
-
 extern u16 data_ov003_0211b044[];
 
-void func_ov003_020daef8(Unkov003_020daef8X *a0) {
-    struct Unkov003_020daef8Z *v1;
-    struct Unkov003_020daef8Z *v2;
+void CCapturePichuSupport::func_ov003_020daef8() {
+    struct Unkov003_020db134Z *v1;
+    struct Unkov003_020db134Z *v2;
     s32 v3;
-    CPokemonSkill *v4;
+    CCapturePokemonSkill *v4;
 
-    v1 = (Unkov003_020daef8Z *) data_020bd37c.func_0205f25c(0x6b);
-    a0->mUnk_1f8 = v1;
-    a0->mUnk_1dc = v1->mUnk_4c >> 1 << 0xc;
-    ((CActor *) a0)->func_02010a04(1, 0);
-    a0->mUnk_1e0 = 0;
-    v2 = a0->mUnk_1f8;
-    ((CCapturePichuSupport *) a0)->func_ov003_020f8dd4(v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
+    v1 = (Unkov003_020db134Z *) data_020bd37c.func_0205f25c(0x6b);
+    mUnk_1f8 = v1;
+    mUnk_1dc = v1->mUnk_4c >> 1 << 0xc;
+    func_02010a04(1, 0);
+    mUnk_1e0 = 0;
+    v2 = mUnk_1f8;
+    func_ov003_020f8dd4(v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
     v3 = 0;
-    a0->mUnk_1e8 = v3;
-    a0->mUnk_1f0 = v3;
-    v4 = &a0->mUnk_3d0;
-    a0->mUnk_1f2 = data_020b797c.mUnk_85;
-    a0->mUnk_1e4 = v3;
+    mUnk_1e8 = v3;
+    mUnk_1f0 = v3;
+    v4 = mUnk_3d0;
+    mUnk_1f2 = data_020b797c.mUnk_85;
+    mUnk_1e4 = v3;
     do {
         v4->func_02052e78(0x10, (u8 *) &data_ov003_0211e4dc);
         v4->func_02053038(data_ov003_0211b044[v3]);
@@ -141,27 +119,27 @@ s32 func_ov003_020dafcc(s32 a0) {
     return v3;
 }
 
-void Unkov003_020daff8W::func_ov003_020daff8() {
-    struct Unk02010668 *v1;
+void CCapturePichuSupport::func_ov003_020daff8() {
+    struct UnkS32x3 *v1;
     s32 v4;
 
     v1 = ((&data_ov003_0211e4dc))->func_0200e61c(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
-        ((CActor *) this)->func_02010668(v1, 0);
+        func_02010668(v1, 0);
         mUnk_14 = 0x1000;
-        ((CActor *) this)->func_v5(1, 0);
-        ((CActor *) this)->func_v9(0x80000, 0xf0000);
+        func_v5(1, 0);
+        func_v9(0x80000, 0xf0000);
     }
-    ((CActor *) mUnk_1fc)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18d9, 0xff, 0x45), 0);
-    ((CActor *) &mUnk_1434)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18dc, 1, 0x45), 0);
-    ((CActor *) &mUnk_1434)->func_v5(1, 0);
-    mUnk_1560 = -0x100;
-    mUnk_1606 = 0xb;
-    mUnk_1570 = 0x10;
+    (&mUnk_1fc)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18d9, 0xff, 0x45), 0);
+    (&mUnk_1434)->func_02010668(((&data_ov003_0211e4dc))->func_0200e61c(0x18dc, 1, 0x45), 0);
+    (&mUnk_1434)->func_v5(1, 0);
+    mUnk_1434.mUnk_12c = -0x100;
+    mUnk_1434.mUnk_148.mUnk_8a = 0xb;
+    mUnk_1434.mUnk_13c = 0x10;
     v4 = mUnk_1f8->mUnk_4e << 0xc >> 6;
-    mUnk_1594 = mUnk_1608 = v4;
-    mUnk_1598 = v4;
-    ((CActor *) &mUnk_1434)->func_v9(-0x80000, -0x80000);
+    mUnk_1434.mUnk_148.mUnk_18 = mUnk_1608 = v4;
+    mUnk_1434.mUnk_148.mUnk_1c = v4;
+    (&mUnk_1434)->func_v9(-0x80000, -0x80000);
 }
 
 struct Unkov003_020db394Z {
@@ -612,8 +590,7 @@ struct Unk020dbd2cItem {
 
 struct Unk020dbd2cSelf {
     /* 0000 */ u8 pad_00[0x1fc];
-    /* 01fc */ struct Unkov003_020dbd2cY *mUnk_1fc;
-    /* 0200 */ u8 pad_200[0x1d0];
+    /* 01fc */ CActor mUnk_1fc;
     /* 03d0 */ struct Unk020dbd2cItem mUnk_3d0[4];
     /* 1400 */ u8 pad_1400[0x2c];
     /* 142c */ s32 mUnk_142c;
@@ -675,7 +652,7 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                                                         (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_02);
                             }
                         }
-                        CActor *icon = (CActor *) &self->mUnk_1fc;
+                        CActor *icon = &self->mUnk_1fc;
                         icon->func_v9(sp18.mUnk_00, sp18.mUnk_04);
                         icon->func_v5(1, 1);
                         return 1;

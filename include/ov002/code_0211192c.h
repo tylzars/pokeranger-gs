@@ -35,7 +35,7 @@ class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
     CCommuFieldPartnerPokemonState();
     ~CCommuFieldPartnerPokemonState() {}
-    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v5(s32 a1, s32 a2);
 

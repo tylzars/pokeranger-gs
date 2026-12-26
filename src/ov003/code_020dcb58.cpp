@@ -361,7 +361,7 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     v9->func_v5(0x400, 1);
     v10 = mUnk_33b0;
     if (v10 != 0) {
-        func_ov003_020da43c((Unkov003_020da43c *) v10);
+        func_ov003_020da43c(v10);
     }
     v11 = mUnk_33a8;
     if (v11 != 0) {

@@ -47,9 +47,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
-    CFieldContext *a1 = (CFieldContext *) param_1;
-    CActor *a2 = (CActor *) param_2;
+void CCommuFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     CFieldPlayer *v1;
 
     if (mUnk_148 == 0) {
