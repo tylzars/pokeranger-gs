@@ -708,7 +708,7 @@ s32 func_ov002_0211f258(struct Unkov002_0211f258Z *a0) {
 }
 
 s32 func_ov002_0211f274(struct Unkov002_0211eda8 *a0) {
-    func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
@@ -722,6 +722,6 @@ s32 func_ov002_0211f2c4(void) {
 }
 
 s32 func_ov002_0211f2dc(struct Unkov002_0211eda8 *a0) {
-    func_0201df04(&data_020b4da4, (struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04);
+    data_020b4da4.func_0201df04(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

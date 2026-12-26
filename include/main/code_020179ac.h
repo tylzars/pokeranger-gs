@@ -691,19 +691,8 @@ struct Unkov026_020d0840 {
 };
 
 void func_020179ac(struct Unk02016c84Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-s32 func_02017a6c(s32 a0, s32 a1);
-void func_02017b80(struct Unk02017b80 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                   s32 a10, s32 a11, s32 a12);
-void func_02017c1c(struct Unk02017c1cZ *a0, s32 a1);
-void func_02017c30(struct Unk02017c30Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_02017c64(struct Unk02017c64Y *a0, s32 a1);
 void func_02017c94(s32 *a0);
 void *func_02017ca0(struct Unk02017ca0Z *a0);
-s32 func_02017cc0(struct Unk02017cc0 *a0);
-void func_02017d00(struct Unk02017c30Z *a0, s32 a1, s32 a2);
-s32 func_02017d1c(struct Unk02017d1c *a0);
-s32 func_02017d3c(struct Unk02017d3c *a0);
-void func_02017f4c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017f7c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017fe0(struct Unk02017fe0Y *a0);
 void func_0201803c(s32 a0);
@@ -711,8 +700,6 @@ void func_02018248(s32 a0);
 s32 func_020182e8(u8 *a0);
 void func_0201831c(s32 a0);
 void func_02018320(struct Unk02018320 *a0);
-void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-s32 func_0201849c(struct Unk0201849cZ *a0);
 struct Unk02018574Z *func_02018574(struct Unk02018574X *a0, s32 a1, s32 a2);
 struct Unk02018624B *func_02018624(struct Unk02018624 *a0, s32 a1, s32 a2);
 

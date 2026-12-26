@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk02016900;
-struct Unk0202272c;
 struct CMultiPlayPartnerInfo;
 struct Unkov026_020d7b70;
 struct Unkov026_020d7bb8Z;

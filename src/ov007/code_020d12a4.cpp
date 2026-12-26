@@ -52,7 +52,7 @@ s32 CSignScene::func_ov007_020d12a4() {
     s32 v9;
     CActor *v10;
 
-    v1 = (CTouchPanel *) data_020aa19c.func_02001d9c();
+    v1 = data_020aa19c.func_02001d9c();
     v2 = &data_020b617c;
     if (mUnk_5900 == 1) {
         v3 = mUnk_591c;

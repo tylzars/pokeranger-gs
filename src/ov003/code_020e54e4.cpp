@@ -323,7 +323,7 @@ s32 func_ov003_020e5e70(CCaptureStylerLine *line, struct Unk02052954_2 *a1) {
     v1 = &line->mUnk_18[line->mUnk_0c];
     sp0.mUnk_00 = a1->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_04 = a1->mUnk_04 - v1->mUnk_04;
-    return func_020031ac(&sp0) < 0x100000;
+    return sp0.func_020031ac() < 0x100000;
 }
 
 s32 func_ov003_020e5ee8(CCaptureStylerLine *line, s32 a1, s32 a2) {
@@ -373,7 +373,7 @@ s32 func_ov003_020e5ff8(CCaptureStylerLine *line, struct Unkov003_020de9c0 *a1) 
         v1 = &line->mUnk_18[line->mUnk_0c];
         sp0.mUnk_00 = a1->mUnk_00 - v1->mUnk_00;
         sp0.mUnk_04 = a1->mUnk_04 - v1->mUnk_04;
-        if (func_020031ac(&sp0) < 0x40000) {
+        if (sp0.func_020031ac() < 0x40000) {
             return 1;
         }
     }
@@ -400,7 +400,7 @@ s32 func_ov003_020e6070(CCaptureStylerLine *line, struct Unkov003_020e6070 *a1) 
         __typeof__(v1[v2]) *r6e = &v1[v2];
         sp0.mUnk_00 = a1->mUnk_00 - r6e->mUnk_00;
         sp0.mUnk_04 = a1->mUnk_04 - r6e->mUnk_04;
-        if (func_020031ac(&sp0) < 0x100000) {
+        if (sp0.func_020031ac() < 0x100000) {
             return 1;
         }
     }

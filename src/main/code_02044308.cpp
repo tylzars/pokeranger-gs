@@ -69,7 +69,7 @@ void UnkStruct_020422a4::func_0204438c() {
 s32 UnkStruct_020422a4::func_020443e8(s32 a1) {
     s32 v1;
 
-    v1 = ((struct Unkov002_02117438 *) func_0205f25c(&data_020bd37c, a1))->mUnk_30;
+    v1 = ((struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(a1))->mUnk_30;
     if (v1 == 9) {
         v1 = 5;
     }
@@ -182,8 +182,7 @@ s32 func_02044694(UnkStruct_020422a4 *a0) {
         return 0;
     }
     if ((v2 = data_020b8cc0.mUnk_ab0) <
-        (((struct Unk02044694Z *) func_0204b8b8((struct Unk0202272c *) a0->mUnk_1d4, data_020b7cc0.mUnk_a8c.mUnk_20))
-             ->mUnk_0a)) {
+        (((struct Unk02044694Z *) a0->mUnk_1d4->func_0204b8b8(data_020b7cc0.mUnk_a8c.mUnk_20))->mUnk_0a)) {
         return 0;
     }
     a0->func_02044720(0x20);
@@ -480,7 +479,7 @@ s32 CCommuMenu::func_v2() {
     s32 v2;
     s32 v3;
     s32 v4;
-    Unk02001d9c *v5;
+    CTouchPanel *v5;
     s32 v6;
     s32 v7;
     s32 v8;

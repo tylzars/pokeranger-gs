@@ -102,7 +102,7 @@ void func_0203fa74(struct Unk0203f8f4Z *a0) {
         a0->mUnk_04 = 0;
     }
     a0->mUnk_08 = 0;
-    func_02002150((struct Unk02002150Z *) a0->mUnk_0c);
+    ((CBinaryFile *) a0->mUnk_0c)->func_02002150();
     a0->mUnk_00 = 0;
 }
 

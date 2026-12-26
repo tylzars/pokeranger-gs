@@ -22,7 +22,7 @@ struct Unk02013d90;
 struct Unk02021700B;
 struct Unk02063a0cB;
 struct Unk02065940;
-struct Unk02009370;
+struct Unk02009064;
 class UnkStruct_020b617c;
 class CPokemonSkill;
 class CTutorialManage;
@@ -354,7 +354,7 @@ public:
     void func_02063410();
     void func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_02063620();
-    void *func_02063768(s32 a1);
+    Unk02009064 *func_02063768(s32 a1);
     void func_02063814(s32 a1);
     void func_020639b0(s32 a1);
     void func_020639d0();
@@ -383,7 +383,7 @@ public:
     /* 430 */ s32 mUnk_430;
     /* 434 */ s32 mUnk_434[8];
     /* 454 */ s32 mUnk_454;
-    /* 458 */ struct Unk02009370 *mUnk_458;
+    /* 458 */ struct Unk02009064 *mUnk_458;
     /* 45c */ CScriptData mUnk_45c;
     /* 474 */ u8 mUnk_474[0x24];
     /* 498 */ u8 mUnk_498[0x200];

@@ -169,44 +169,44 @@ s32 func_02021b1c(...);
 CStylerCustomScene::~CStylerCustomScene() {}
 
 void CStylerCustomScene::LoadResource() {
-    func_0200910c((void *) mUnk_23bc, 0x10000e7);
+    mUnk_23bc->func_0200910c(0x10000e7);
     mUnk_10 = 0;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = data_020bd32c.func_0205c3a4_inline()->mUnk_38 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc4;
     mUnk_20 = 0;
     mUnk_24 = data_020bd32c.func_0205c3a4(9);
-    mUnk_23c0 = data_020bd32c.func_0205c3a4_inline()->mUnk_40[0];
-    mUnk_23c4 = data_020bd32c.func_0205c3a4_inline()->mUnk_40[1];
-    mUnk_23c8 = data_020bd32c.func_0205c3a4_inline()->mUnk_40[2];
-    mUnk_23cc = data_020bd32c.func_0205c3a4_inline()->mUnk_40[3];
-    mUnk_23d0 = data_020bd32c.func_0205c3a4_inline()->mUnk_40[4];
-    mUnk_23d4 = *(u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x45);
-    mUnk_23d8 = data_020bd32c.func_0205c3a4_inline()->mUnk_40[6];
-    mUnk_23dc = mUnk_23c0;
-    mUnk_23e0 = mUnk_23c4;
-    mUnk_23e4 = mUnk_23c8;
-    mUnk_23e8 = mUnk_23cc;
-    mUnk_23ec = mUnk_23d0;
-    mUnk_23f0 = mUnk_23d4;
-    mUnk_23f4 = mUnk_23d8;
+    mUnk_23c0[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[0];
+    mUnk_23c0[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[1];
+    mUnk_23c0[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[2];
+    mUnk_23c0[3] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[3];
+    mUnk_23c0[4] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[4];
+    mUnk_23c0[5] = *(u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x45);
+    mUnk_23c0[6] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[6];
+    mUnk_23dc[0] = mUnk_23c0[0];
+    mUnk_23dc[1] = mUnk_23c0[1];
+    mUnk_23dc[2] = mUnk_23c0[2];
+    mUnk_23dc[3] = mUnk_23c0[3];
+    mUnk_23dc[4] = mUnk_23c0[4];
+    mUnk_23dc[5] = mUnk_23c0[5];
+    mUnk_23dc[6] = mUnk_23c0[6];
     ((UnkStruct_02016094 *) &mUnk_30)->func_0201620c(1, 0);
-    func_02018354((Unk02018354Y_2 *) &mUnk_30, 0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
-    func_02018354((Unk02018354Y_2 *) &mUnk_30, 1, 0x1382, 0x800, 0x1000, 0, 1, 0);
+    mUnk_30.func_02018354(0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
+    mUnk_30.func_02018354(1, 0x1382, 0x800, 0x1000, 0, 1, 0);
     if (mUnk_2428 == 1) {
-        func_0200910c((void *) mUnk_23bc, 0x100003e);
+        mUnk_23bc->func_0200910c(0x100003e);
         mUnk_2454 = mUnk_1c;
         mUnk_1c = 0x12c;
-        mUnk_2438 = mUnk_23c0;
-        mUnk_243c = mUnk_23c4;
-        mUnk_2440 = mUnk_23c8;
-        mUnk_2444 = mUnk_23cc;
-        mUnk_2448 = mUnk_23d0;
-        mUnk_244c = mUnk_23d4;
-        mUnk_2450 = mUnk_23d8;
+        mUnk_2438 = mUnk_23c0[0];
+        mUnk_243c = mUnk_23c0[1];
+        mUnk_2440 = mUnk_23c0[2];
+        mUnk_2444 = mUnk_23c0[3];
+        mUnk_2448 = mUnk_23c0[4];
+        mUnk_244c = mUnk_23c0[5];
+        mUnk_2450 = mUnk_23c0[6];
     }
-    func_02016d6c((Unk02016c84Y *) &mUnk_30, 0, 0x46, 0);
-    func_02016d6c((Unk02016c84Y *) &mUnk_30, 0, 0x45, 0);
+    mUnk_30.func_02016d6c(0, 0x46, 0);
+    mUnk_30.func_02016d6c(0, 0x45, 0);
     func_ov018_020d3128();
     func_ov018_020d1420();
     data_020b61b0.func_020225a0(0);
@@ -217,7 +217,7 @@ void CStylerCustomScene::LoadResource() {
 
 void CStylerCustomScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_30)->func_02017d5c();
-    func_02009094((Unk02009064 *) mUnk_23bc);
+    mUnk_23bc->func_02009094();
     func_0201da34((s32) ((u8 *) &data_020b4da4));
 }
 
@@ -225,10 +225,10 @@ s32 CStylerCustomScene::func_v2() {
     s32 v1;
 
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
-        func_02017f4c((Unk02017f7cY *) &mUnk_30, 0x1000);
+        mUnk_30.func_02017f4c(0x1000);
         return -2;
     }
-    func_02017f4c((Unk02017f7cY *) &mUnk_30, 0x1000);
+    mUnk_30.func_02017f4c(0x1000);
     if (mUnk_2428 == 1) {
         func_ov018_020d3ff0();
     }

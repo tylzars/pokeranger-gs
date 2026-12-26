@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk02026704Y;
 class CActor;
 class CFieldActor;
 struct Unkov002_0211874cZ;
@@ -21,7 +20,7 @@ struct Unkov002_02118cacZ {
 };
 
 struct Unkov002_02119644 {
-    /* 00 */ struct Unk02026704Y *mUnk_00;
+    /* 00 */ u32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -30,7 +29,7 @@ struct Unkov002_02119644 {
     /* 18 */ s32 mUnk_18;
 };
 
-CActor *func_ov002_021183fc(struct Unk02026704Y *a0);
+CActor *func_ov002_021183fc(u32 a0);
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1);
 s32 func_ov002_02118680(struct Unkov002_02119644 *a0);
 s32 func_ov002_0211869c(void);

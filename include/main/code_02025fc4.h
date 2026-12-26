@@ -13,7 +13,6 @@ struct Unk020b6468_17;
 class CActor;
 
 struct Unk01ff8050B;
-struct Unk02026704Y;
 struct Unk02026a20;
 class UnkStruct_020287f4;
 struct Unk020291bcB;

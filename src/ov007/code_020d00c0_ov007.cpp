@@ -215,39 +215,21 @@ void CSignScene::LoadResource() {
     data_020b61b0.func_020224f0(1, 0x1e, 2);
 }
 
-struct Unkov007_020d0a70Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unkov007_020d0a70Y {
-    /* 0000 */ s32 pad_00[4];
-    /* 0010 */ u8 mUnk_10[0x3548];
-    /* 3558 */ u8 mUnk_3558[0x23c4];
-    /* 591c */ s32 mUnk_591c;
-    /* 5920 */ s32 pad_5920[48];
-    /* 59e0 */ u8 mUnk_59e0[0x44];
-    /* 5a24 */ struct Unkov007_020d0a70Z *mUnk_5a24;
-};
-
 void CSignScene::ReleaseResource() {
-    struct Unkov007_020d0a70Y *a0 = (struct Unkov007_020d0a70Y *) this;
     void *v1;
-    struct Unkov007_020d0a70Z **v2;
 
     v1 = &data_020aa770;
-    func_020091b0(v1, 0x100010c);
-    if (a0->mUnk_591c == 5) {
-        func_020091b0(v1, 0x100003f);
-        func_020091b0(v1, 0x100010b);
+    ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100010c);
+    if (mUnk_591c == 5) {
+        ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100003f);
+        ((UnkStruct_020aa770 *) v1)->func_020091b0(0x100010b);
     }
-    ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
-    func_0201fcec((UnkStruct_0201fd68 *) a0->mUnk_10);
-    ((UnkStruct_02016094 *) a0->mUnk_3558)->func_02017d5c();
+    mUnk_10.func_0201fd58();
+    func_0201fcec((UnkStruct_0201fd68 *) &mUnk_10);
+    mUnk_3558.func_02017d5c();
     data_020b7b38.func_02041adc();
-    v2 = &a0->mUnk_5a24;
-    ((UnkVirtuals *) v2)->func_v4();
-    func_0200e588((struct Unk0200e724Z *) a0->mUnk_59e0);
+    ((UnkVirtuals *) &mUnk_5a24)->func_v4();
+    func_0200e588((struct Unk0200e724Z *) &mUnk_59e0);
     func_0201da34((s32) &data_020b4da4);
     func_0206515c();
 }

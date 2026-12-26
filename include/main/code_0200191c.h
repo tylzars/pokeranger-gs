@@ -10,11 +10,10 @@ struct Unk02002218;
 struct Unk01ff8050B;
 struct Unk02001854;
 struct Unk02001994X;
-struct Unk02001994Z;
+struct Unk02001d9cB;
 struct Unk02001f6c;
 struct Unk0200200cZ;
 struct Unk02002038Z;
-struct Unk02002150Z;
 struct Unk02002330;
 struct Unk0200bb78;
 struct Unk0207bb44;
@@ -66,10 +65,9 @@ struct Unk02001994X {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk02001994Z {
+struct Unk02001d9cB {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[3];
 };
 
 struct Unk02001f6c {
@@ -91,11 +89,6 @@ struct Unk02002038Z {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ void *mUnk_0c;
-};
-
-struct Unk02002150Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
 };
 
 struct Unk0207d590 {
@@ -180,6 +173,7 @@ public:
     virtual s32 func_v3(struct Unk02001994X *a1) = 0;
     void func_02001854(s32 a1);
     void func_02001ab8();
+    void func_02001798(s32 a1);
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -194,7 +188,7 @@ public:
     /* 14 */ s16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ s8 mUnk_17;
-    /* 18 */ struct Unk02001994Z mUnk_18[2];
+    /* 18 */ struct Unk02001d9cB mUnk_18[2][4];
     /* 38 */ s32 mUnk_38[2];
     /* 40 */ u8 mUnk_40;
     /* 41 */ u8 pad_41[0x1];
@@ -287,7 +281,7 @@ public:
 struct UnkStruct_02001c9c {
     UnkStruct_02001c9c();
     ~UnkStruct_02001c9c();
-    struct Unk02001d9c *func_02001d9c();
+    CTouchPanel *func_02001d9c();
     void func_02001d10(s32 a1);
     void func_02001d64();
 
@@ -301,7 +295,6 @@ extern CIrqControl data_020aa2c4;
 extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
 void func_02001b34(void);
-s32 func_02001d9c(s32 a0);
 struct Unk020b7c7c *func_020020a4(struct Unk020b7c7c *a0);
 void **func_020020d0(void **a0);
 void **func_02002128(void **a0);

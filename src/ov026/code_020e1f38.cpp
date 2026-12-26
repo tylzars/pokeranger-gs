@@ -20,7 +20,7 @@ void CMultiPlayQuestResultScene::func_v24() {
 
     if (mUnk_25e0 != 0) {
         UnkStruct_020aa0f4 *a = data_020aa0f4.func_0200148c();
-        struct Unk02001d9c *b = data_020aa19c.func_02001d9c();
+        CTouchPanel *b = data_020aa19c.func_02001d9c();
         if (func_ov026_020e1f38_inline(a, 1) || b->mUnk_0c != 0) {
             func_ov026_020e1cc4(19, 0, 0);
             mUnk_25e0 = 0;

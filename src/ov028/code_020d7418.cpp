@@ -187,18 +187,18 @@ void CDemoLargeBmpMap::func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 Unkov028_020d7844::Unkov028_020d7844() {}
 
 Unkov028_020d7844::~Unkov028_020d7844() {
-    func_ov028_020d78b8((struct Unk02002150Z *) this);
+    func_ov028_020d78b8();
 }
 
-void func_ov028_020d7884(s32 a0, s32 a1) {
+void Unkov028_020d7844::func_ov028_020d7884(s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
-    v1->func_v0((void *) a0, a1, 0, 0);
+    v1->func_v0(this, a1, 0, 0);
 }
 
-void func_ov028_020d78b8(struct Unk02002150Z *a0) {
-    func_02002150(a0);
+void Unkov028_020d7844::func_ov028_020d78b8() {
+    mUnk_00.func_02002150();
 }
 
 void func_ov028_020d78c4(s32 a0) {
@@ -253,7 +253,7 @@ void CDemoLine::func_ov028_020d7a1c() {
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {
     s32 v1;
-    struct Unk02001d9c *v2;
+    CTouchPanel *v2;
     s32 v3;
     s32 v4;
     s32 v5;

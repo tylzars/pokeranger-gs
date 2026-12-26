@@ -57,7 +57,7 @@ void func_ov030_020d1864(Unkov030_020d1864 *a0) {
     ((UnkVirtuals *) v2)->func_v2(3);
     ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
     ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
-    v3 = (s32) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x1000104, 0x25);
+    v3 = (s32) data_020aa770.func_0200918c(0x1000104, 0x25);
     v4 = &a0->mUnk_1ad0c;
     ((UnkVirtuals *) v4)->func_v3(1, 0x33, 7, 3, v3, 1);
     ((CBGText *) &a0->mUnk_1ad0c)->func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
@@ -167,7 +167,7 @@ void func_ov030_020d1ecc(Unkov030_020d1ecc *a0, s32 a1) {
 
 void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     void *v1 = &data_020aa770;
-    void *v2;
+    const char *v2;
     s32 v3;
     s32 v4;
     u8 v5[16];
@@ -178,18 +178,18 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
         if (v4 == 0) {
             v4 = data_020bd32c.func_0205e3b0();
         }
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010c,
-                           ((Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, v4))->mUnk_2e);
+        v2 = ((UnkStruct_020aa770 *) v1)
+                 ->func_0200918c(0x100010c, ((Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(v4))->mUnk_2e);
         mUnk_1ad0c.func_v7(2, 0);
         func_02006448((s8 *) v2, v5, -1);
         mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);
         s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
         if (v6 == 1) {
-            v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x26);
+            v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x1000104, 0x26);
             mUnk_1ad0c.func_v7(0, 0);
             mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
         }
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, func_ov030_020d09ac(data_ov030_020d5ed0, v3));
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x1000104, func_ov030_020d09ac(data_ov030_020d5ed0, v3));
         mUnk_1acc0.func_v7(0, 0);
         mUnk_1acc0.func_v3(0, 0x80, 0, 1, v2, 1);
         return;
@@ -198,8 +198,8 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     if (v6 == 1) {
         mUnk_1ad0c.func_v7(2, 0);
         mUnk_1acc0.func_v7(0, 0);
-        mUnk_1acc0.func_v3(0, 0x80, 0, 1, func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x28), 1);
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x29);
+        mUnk_1acc0.func_v3(0, 0x80, 0, 1, ((UnkStruct_020aa770 *) v1)->func_0200918c(0x1000104, 0x28), 1);
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x1000104, 0x29);
         mUnk_1ad0c.func_v7(0, 0);
         mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
     }

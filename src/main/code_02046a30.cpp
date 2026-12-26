@@ -16,6 +16,7 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 #include "main/code_0204b960.h"
+#include "main/code_0205f000.h"
 
 struct Unk02046a30U {
     /* 00 */ CCommuFieldUpper *mUnk_00;
@@ -185,7 +186,7 @@ void CCommuScene::func_02046dac(CScene *a1) {
     } while (v2 < 4);
     func_ov026_020dcec8((struct Unkov026_020dcec8Y *) a1, *(struct Unkov026_020dcec8X *) sp4);
     func_ov026_020dce88((struct Unkov026_020dce88 *) a1, v1->vfunc_44());
-    v4 = (s32) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+    v4 = (s32) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     func_ov026_020dcee8((struct Unkov026_020dcee8 *) a1, *(u8 *) ((u8 *) v4 + 0x16), *(u16 *) ((u8 *) v4 + 8),
                         *(u16 *) ((u8 *) v4 + 0xa));
 }

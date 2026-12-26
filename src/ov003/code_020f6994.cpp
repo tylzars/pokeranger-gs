@@ -39,8 +39,6 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_020da4c8.h"
 
-void *func_0205f25c(void *a0, s32 a1);
-
 s32 CCapturePokemon::func_ov003_020f6994() {
     s32 v1;
 
@@ -452,8 +450,8 @@ void func_ov003_020f741c(CCapturePokemon *a0) {
         v3->mUnk_00 = 0xffff;
         v3++;
     } while (v4 < 6);
-    v5 = (s32) func_02041f5c((s32) data_020b7c78, (s32) v1);
-    a0->mUnk_24c = (Unkov003_020f26f4C *) func_0205f25c(&data_020bd37c, v1);
+    v5 = (s32) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((s32) v1);
+    a0->mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(v1);
     func_ov003_020f752c(a0, (Unkov003_020f26f4B *) v5);
     func_ov003_020f7694(a0);
     a0->mUnk_1e0 = 1;

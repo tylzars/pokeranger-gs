@@ -409,7 +409,7 @@ void CSkyContext::func_v5() {
         }
     }
     for (v8 = 0; v8 < mUnk_2274; v8++) {
-        func_020091b0(&data_020aa770, mUnk_2254[v8]);
+        data_020aa770.func_020091b0(mUnk_2254[v8]);
     }
     func_ov003_02101c50();
     ((CTutorialManage *) ((s32) &data_020c15a8))->func_02063264();
@@ -461,7 +461,7 @@ void CSkyContext::func_v1(s32 a1) {
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     func_ov003_02101a88();
-    if (mUnk_2278 && func_0200937c(mUnk_2278) == 1) {
+    if (mUnk_2278 && mUnk_2278->func_0200937c() == 1) {
         mUnk_2278 = 0;
     }
     CActorDataManage *v1 = &mUnk_e08;

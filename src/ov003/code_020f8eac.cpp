@@ -202,8 +202,7 @@ void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     u8 spc[72];
 
     v1 = (void *) data_020b99f8->func_020445fc(a2);
-    OS_SPrintf((char *) spc, (const char *) data_ov003_0211c1b0, v1,
-               (s32) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x1000001, 1));
+    OS_SPrintf((char *) spc, (const char *) data_ov003_0211c1b0, v1, (s32) data_020aa770.func_0200918c(0x1000001, 1));
     v2 = &mUnk_210;
     v2->func_v3(a1, 0x70, 0, 1, spc, 1);
 }
@@ -273,8 +272,8 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     b4.mUnk_10 = 0;
     func_02009e6c((Unk02009e34 *) b32, (Unk02009e6c *) &b4);
     reg_G2_BG1OFS = 0;
-    func_020091b0(&data_020aa770, 0x1000000);
-    func_020091b0(&data_020aa770, 0x100010c);
+    data_020aa770.func_020091b0(0x1000000);
+    data_020aa770.func_020091b0(0x100010c);
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         data_020b4da4.func_0201c65c(1, 2, 1);
     }

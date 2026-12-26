@@ -218,7 +218,7 @@ static inline s32 func_ov028_020dbc7c_inline3(Unkov028_020dbef0C *a0) {
 }
 
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
-    struct Unk02001d9c *t = data_020aa19c.func_02001d9c();
+    CTouchPanel *t = data_020aa19c.func_02001d9c();
     s32 v1 = func_ov028_020dbc7c_inline2(this);
     UnkStruct_020b617c *v3 = &data_020b617c;
     UnkStruct_020aa0f4 *v4 = &data_020aa0f4;
@@ -293,7 +293,7 @@ void func_ov028_020dbf40(Unkov028_020db9d8 *a0, char *a1) {
         v1 = 0x3e7;
         v2 = 0x3b;
     }
-    OS_SPrintf(a1, "%3d%s%02d", v1, func_0200918c(&data_020aa770, (Unk02026704Y *) 0x10000e8, 0xa), v2);
+    OS_SPrintf(a1, "%3d%s%02d", v1, data_020aa770.func_0200918c(0x10000e8, 0xa), v2);
 }
 
 void Unkov028_020db9d8::func_ov028_020dbfbc() {

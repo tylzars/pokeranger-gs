@@ -580,7 +580,7 @@ s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
             if (a0->mUnk_90 < 0xe0f) {
                 a0->mUnk_90++;
             }
-            if (func_020031ac((Unk020031ac *) &a0->mUnk_150) >= 0x40000) {
+            if (((Unk020031ac *) &a0->mUnk_150)->func_020031ac() >= 0x40000) {
                 a0->mUnk_2738 += 0xc;
                 if (a0->mUnk_2738 >= 0x3ff) {
                     a0->mUnk_2738 = 0x3ff;

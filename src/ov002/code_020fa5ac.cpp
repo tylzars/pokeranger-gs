@@ -106,7 +106,7 @@ static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76cPos &a,
     a0->mUnk_858 = (b.y - a.y) / 0x20;
     a0->mUnk_844 = 1;
     a0->mUnk_848 = 0x20;
-    func_02013d90((struct Unk02013d90 *) &a0->mUnk_f0, 0x14000, 0x20, 0);
+    ((UnkStruct_02013d90 *) &a0->mUnk_f0)->func_02013d90(0x14000, 0x20, 0);
     func_02010968(a0, FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
     func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
     a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 | 4;

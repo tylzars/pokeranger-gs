@@ -488,7 +488,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
             continue;
         }
         code -= data_ov027_020eaa34[i].mUnk_00;
-        ch = (s8 *) func_0200918c(mUnk_3bc, (Unk02026704Y *) 0x1000041, i);
+        ch = (s8 *) ((UnkStruct_020aa770 *) mUnk_3bc)->func_0200918c(0x1000041, i);
         for (j = 0; j < code; j++) {
             for (ch++; (*ch & 0xc0) == 0x80; ch++) {
             }

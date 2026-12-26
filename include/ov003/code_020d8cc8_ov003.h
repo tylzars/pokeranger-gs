@@ -6,7 +6,7 @@
 struct Unkov003_020d9744;
 struct Unkov003_020d9594;
 struct Unkov003_020d9518;
-struct Unk02009370;
+struct Unk02009064;
 class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
 struct Unkov003_020d8ee0Y;
@@ -26,11 +26,11 @@ public:
     virtual void func_v9();
     virtual void func_v10();
 
-    /* 0008 */ struct Unk02009370 *mUnk_08;
-    /* 000c */ struct Unk02009370 *mUnk_0c;
-    /* 0010 */ struct Unk02009370 *mUnk_10;
-    /* 0014 */ struct Unk02009370 *mUnk_14;
-    /* 0018 */ struct Unk02009370 *mUnk_18;
+    /* 0008 */ struct Unk02009064 *mUnk_08;
+    /* 000c */ struct Unk02009064 *mUnk_0c;
+    /* 0010 */ struct Unk02009064 *mUnk_10;
+    /* 0014 */ struct Unk02009064 *mUnk_14;
+    /* 0018 */ struct Unk02009064 *mUnk_18;
     /* 001c */ UnkStruct_020601cc mUnk_1c;
     /* 0054 */ UnkStruct_02016094 mUnk_54;
     /* 23dc */ u8 pad_23dc[0x4];

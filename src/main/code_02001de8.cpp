@@ -122,15 +122,15 @@ extern Unk020a1e78 data_020a1e9c;
 CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
 
 CBinaryFile::~CBinaryFile() {
-    func_02002150((struct Unk02002150Z *) this);
+    func_02002150();
 }
 
-void func_02002150(struct Unk02002150Z *a0) {
-    if ((u32) (a0->mUnk_14 - 1) <= 3) {
-        func_02002800((s32) data_020aa2d4, (s32) a0);
+void CBinaryFile::func_02002150() {
+    if ((u32) (mUnk_14 - 1) <= 3) {
+        func_02002800((s32) data_020aa2d4, (s32) this);
     }
-    a0->mUnk_14 = 0;
-    func_02002038((struct Unk02002038Z *) a0);
+    mUnk_14 = 0;
+    func_02002038((struct Unk02002038Z *) this);
 }
 
 CBinaryFileLoadManage::CBinaryFileLoadManage() {

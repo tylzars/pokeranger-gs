@@ -179,27 +179,27 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     if (a->mUnk_64 != 0xffff) {
         n->func_v0(&mUnk_1fa0, a->mUnk_64 + (a->mUnk_56 == 0 ? 8 : 0xee), 0, 0);
     } else {
-        func_02002150((struct Unk02002150Z *) &mUnk_1fa0);
+        mUnk_1fa0.func_02002150();
     }
     if (a->mUnk_66 != 0xffff) {
         n->func_v0(&mUnk_1fb8, a->mUnk_66 + (a->mUnk_56 == 0 ? 0xef : 0x1e5), 0, 0);
     } else {
-        func_02002150((struct Unk02002150Z *) &mUnk_1fb8);
+        mUnk_1fb8.func_02002150();
     }
     if (a->mUnk_68 != 0xffff) {
         n->func_v0(&mUnk_1fe8, a->mUnk_68 + 0x4b0, 0, 0);
     } else {
-        func_02002150((struct Unk02002150Z *) &mUnk_1fe8);
+        mUnk_1fe8.func_02002150();
     }
     if (a->mUnk_6c != 0xffff) {
         n->func_v0(&mUnk_2018, a->mUnk_6c + 0x2dc, 0, 0);
     } else {
-        func_02002150((struct Unk02002150Z *) &mUnk_2018);
+        mUnk_2018.func_02002150();
     }
     if (a->mUnk_6e != 0xffff) {
         n->func_v0(&mUnk_2030, a->mUnk_6e + 0x38b, 0, 0);
     } else {
-        func_02002150((struct Unk02002150Z *) &mUnk_2030);
+        mUnk_2030.func_02002150();
     }
     if (mUnk_22b4 != 0xffff) {
         data_020aa770.func_020091b0(mUnk_22b4);

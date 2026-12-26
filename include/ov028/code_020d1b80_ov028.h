@@ -47,6 +47,8 @@ struct Unkov028_020d6cb0;
 struct Unkov028_020d7844 {
     Unkov028_020d7844();
     ~Unkov028_020d7844();
+    void func_ov028_020d7884(s32 a1);
+    void func_ov028_020d78b8();
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;

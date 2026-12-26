@@ -178,9 +178,9 @@ void CSignMemoListState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
                 mUnk_1ad0c.func_v7(0, 0);
                 void *v7 = &data_020aa770;
                 if (mUnk_1b1f0 < mUnk_1b1ec) {
-                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, func_0200918c(v7, (struct Unk02026704Y *) 0x1000104, 0x26), 1);
+                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, ((UnkStruct_020aa770 *) v7)->func_0200918c(0x1000104, 0x26), 1);
                 } else {
-                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, func_0200918c(v7, (struct Unk02026704Y *) 0x1000104, 0x29), 1);
+                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, ((UnkStruct_020aa770 *) v7)->func_0200918c(0x1000104, 0x29), 1);
                 }
                 s32 v8 = 3;
                 func_ov030_020d2ad0((s32) this, 0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);

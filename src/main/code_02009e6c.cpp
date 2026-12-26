@@ -477,15 +477,15 @@ s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1) {
 Unk0200a910::Unk0200a910() {}
 
 Unk0200a910::~Unk0200a910() {
-    func_02002150((struct Unk02002150Z *) &mUnk_04);
-    func_02002150((struct Unk02002150Z *) &mUnk_20);
-    func_02002150((struct Unk02002150Z *) &mUnk_3c);
+    mUnk_04.func_02002150();
+    mUnk_20.func_02002150();
+    mUnk_3c.func_02002150();
 }
 
 void func_0200a894(struct Unk0200a910 *a0) {
-    func_02002150((struct Unk02002150Z *) &a0->mUnk_04);
-    func_02002150((struct Unk02002150Z *) &a0->mUnk_20);
-    func_02002150((struct Unk02002150Z *) &a0->mUnk_3c);
+    a0->mUnk_04.func_02002150();
+    a0->mUnk_20.func_02002150();
+    a0->mUnk_3c.func_02002150();
 }
 
 void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {
@@ -493,15 +493,15 @@ void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {
 }
 
 void Unk0200a910::func_0200a8e0() {
-    func_02002150((struct Unk02002150Z *) &mUnk_04);
+    mUnk_04.func_02002150();
 }
 
 void Unk0200a910::func_0200a8f0() {
-    func_02002150((struct Unk02002150Z *) &mUnk_20);
+    mUnk_20.func_02002150();
 }
 
 void Unk0200a910::func_0200a900() {
-    func_02002150((struct Unk02002150Z *) &mUnk_3c);
+    mUnk_3c.func_02002150();
 }
 
 void Unk0200a910::func_0200a910(s32 a1, s32 a2, s32 a3) {

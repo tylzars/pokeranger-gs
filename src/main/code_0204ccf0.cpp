@@ -40,7 +40,7 @@ u8 data_020a7dbc[64] = {0,    0,    0,    0,    1,    0,    0,    0,    2,   0, 
 void CCommuFieldUpperNormal::func_v6() {
     s32 v3;
 
-    func_020091b0(&data_020aa770, 0x1000112);
+    data_020aa770.func_020091b0(0x1000112);
     if (mUnk_2f8) {
         mUnk_2f8->func_v4();
     }
@@ -74,7 +74,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     func_0204df14((v2 >> 0xc) / v4, (v3 >> 0xc) / v4, v4);
     v5 = data_020aa0c8.mUnk_1c;
     data_020aa0c8.func_02000ff0(1);
-    func_02017f4c((struct Unk02017f7cY *) mUnk_29c, 0x1000);
+    ((UnkStruct_02016094 *) mUnk_29c)->func_02017f4c(0x1000);
     data_020aa0c8.func_02000ff0(v5);
     if (mUnk_2f8 != 0) {
         func_020411ac();
@@ -169,15 +169,15 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     }
     if (a2 < 0) {
         if (a1 > 0) {
-            func_02016878((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], 0);
+            ((UnkStruct_02016094 *) self->mUnk_29c)->func_02016878(1, data_020a7d38[a1], 0);
             func_0201a6e0(object, ((s32 *) data_020a7cf0)[a1 - 1]);
             s32 base = data_020a7d48[a1];
             for (s32 i = 0; i < 3; i++) {
-                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base + i, 0);
+                ((UnkStruct_02016094 *) self->mUnk_29c)->func_02016d6c(1, base + i, 0);
             }
             base = ((s32 *) data_020a7d68)[a1];
             for (s32 j = 0; j < 3; j++) {
-                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base + j, 0);
+                ((UnkStruct_02016094 *) self->mUnk_29c)->func_02016d6c(1, base + j, 0);
             }
             return;
         }
@@ -237,9 +237,9 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
         count = 2;
     }
     UnkStruct_020422a4 *owner = self->mUnk_04;
-    func_02016878((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], 0);
+    ((UnkStruct_02016094 *) self->mUnk_29c)->func_02016878(1, data_020a7d38[a1], 0);
     char *text = a1 == 0 ? (char *) func_02044630((struct Unk0204856c *) owner) : owner->func_020445fc(index);
-    func_02016750((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], text, palette, count, 0xb, 0, 0);
+    ((UnkStruct_02016094 *) self->mUnk_29c)->func_02016750(1, data_020a7d38[a1], text, palette, count, 0xb, 0, 0);
 }
 
 static inline s32 data_020b974c_isFlag178() {

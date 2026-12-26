@@ -10,5 +10,5 @@
 
 void CNameEntryUsScene::ReleaseResource() {
     ((UnkStruct_02016094 *) (((struct Unk02017d5cU *) (((s32) this) + 0x14))))->func_02017d5c();
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }

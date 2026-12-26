@@ -29,7 +29,7 @@ _ZN16CDictionaryScene19func_ov009_020d2580Ev kind:function(arm,size=0x150) addr:
 _ZN16CDictionaryScene19func_ov009_020d26d0Ev kind:function(arm,size=0x2fc) addr:0x020d26d0
 _ZN16CDictionaryScene19func_ov009_020d29ccEi kind:function(arm,size=0x78) addr:0x020d29cc
 _ZN16CDictionaryScene19func_ov009_020d2a44Ev kind:function(arm,size=0xa4) addr:0x020d2a44
-_ZN16CDictionaryScene19func_ov009_020d2ae8EiiPvii kind:function(arm,size=0x290) addr:0x020d2ae8
+_ZN16CDictionaryScene19func_ov009_020d2ae8EiiPKcii kind:function(arm,size=0x290) addr:0x020d2ae8
 _ZTI16CDictionaryScene kind:data(any) addr:0x020d2d80
 data_ov009_020d2d8c kind:data(any) addr:0x020d2d8c
 _ZTS16CDictionaryScene kind:data(any) addr:0x020d2d9c

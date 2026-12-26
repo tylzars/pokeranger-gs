@@ -114,7 +114,7 @@ void CPlayerSelectScene::LoadResource() {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_0200910c(&data_020aa770, 0x10000e8);
+    data_020aa770.func_0200910c(0x10000e8);
     func_ov024_020d05a4((s32) this);
     data_020b617c.func_02021968(0x33);
     data_020b617c.func_02021b1c(0x32, 0);
@@ -165,7 +165,7 @@ void func_ov024_020d05a4(s32 a0) {
         v8++;
         v9->mUnk_13c = 0;
     } while (v8 <= 6);
-    func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+    data_020b4da4.func_0201cccc(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
 
 const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
@@ -179,7 +179,7 @@ const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
 void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
     func_0200e588((struct Unk0200e724Z *) &mUnk_24);
-    func_020091b0(&data_020aa770, 0x10000e8);
+    data_020aa770.func_020091b0(0x10000e8);
     func_0201da34((s32) &data_020b4da4);
 }
 
@@ -349,7 +349,7 @@ static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
 }
 s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
-    struct Unk02001d9c *v1 = data_020aa19c.func_02001d9c();
+    CTouchPanel *v1 = data_020aa19c.func_02001d9c();
     UnkStruct_020b617c *v5 = &data_020b617c;
     UnkStruct_020aa0f4 *v2 = data_020aa0f4.func_0200148c();
     s32 v3 = func_ov024_020d0d18_inline2(this);

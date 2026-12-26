@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_020422a4.h"
 
-struct Unk0202272c;
 struct Unk020441bcT;
 struct Unk020441bcU;
 struct Unk020441bcV;
@@ -40,7 +39,7 @@ struct Unk020441bcY {
 
 struct Unk020441bcZ {
     /* 000 */ s32 pad_00[117];
-    /* 1d4 */ struct Unk0202272c *mUnk_1d4;
+    /* 1d4 */ class UnkStruct_020bcf34 *mUnk_1d4;
 };
 
 struct Unk020b86c0 {

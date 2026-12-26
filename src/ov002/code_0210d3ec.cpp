@@ -151,7 +151,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_569c->func_0204bbf4();
     mUnk_569c->func_0204bb5c();
     mUnk_2184->func_0205a6a4(1, 0);
-    func_02000eb8((struct Unk02000eb8 *) data_020aa0c8.func_0200104c(2), 0);
+    data_020aa0c8.func_0200104c(2)->func_02000eb8(0);
     mUnk_2184->mUnk_2228 = 1;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;

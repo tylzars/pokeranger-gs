@@ -7,6 +7,7 @@
 #include "main/code_0204ac88.h"
 #include "unk_virtuals.h"
 #include "main/code_020422a4.h"
+#include "main/code_0205f000.h"
 
 s32 data_020a4bf0[9] = {0, 1, 3, 5, 6, 7, 8, 9, 0xa};
 s32 data_020a4bcc[9] = {0, 1, 2, 3, 4, 5, 6, 7, 1};
@@ -249,7 +250,7 @@ s32 func_020441bc(struct Unk020441bcZ *a0, s32 a1) {
         data_020b8cc0.mUnk_ab0 = v2;
         return v3;
     }
-    v5 = (struct Unk020441bcY *) func_0204b8b8(a0->mUnk_1d4, data_020b7cc0.mUnk_a8c.mUnk_20);
+    v5 = (struct Unk020441bcY *) a0->mUnk_1d4->func_0204b8b8(data_020b7cc0.mUnk_a8c.mUnk_20);
     for (v6 = 0; v6 < data_020b7cc0.mUnk_a8c.mUnk_18; v6++) {
         if (has441bc(v6)) {
             if (v5->mUnk_16 == 0 ||

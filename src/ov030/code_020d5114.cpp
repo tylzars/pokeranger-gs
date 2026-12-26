@@ -33,8 +33,6 @@
 #include "main/code_0203e000.h"
 #include "registers.h"
 
-void *func_0205f25c(void *a0, s32 a1);
-
 struct Unkov030_020d5088B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

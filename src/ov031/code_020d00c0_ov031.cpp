@@ -58,8 +58,8 @@ void CSaveBetweenChaptersScene::LoadResource() {
     u8 sp0[32];
 
     data_020b4da4.func_0201c65c(1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
     data_020bd32c.func_0205e43c(0, 0);
@@ -77,7 +77,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     v1 = *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x32);
-    v2 = (struct Unk0205f364 *) func_0205f364((void *) data_020bd3f4, v1);
+    v2 = (struct Unk0205f364 *) ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(v1);
     data_020bd32c.func_0205c310();
     ((Unk020bd32c *) ((s32) &data_020bd32c))->func_0205c668();
     *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) ((u8 *) v2);
@@ -140,7 +140,7 @@ void CSaveBetweenChaptersScene::InitGraphics() {
 
 void CSaveBetweenChaptersScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }
 
 s32 CSaveBetweenChaptersScene::func_v2() {

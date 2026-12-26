@@ -115,8 +115,8 @@ void CBossProduceScene::LoadResource() {
         data_020b617c.func_02021d7c();
         data_020b617c.func_02021d6c(0x150);
         data_020b617c.func_02021d6c(0x151);
-        func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
-        func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 1, 0x1365, 0, 0, 0, 1, 0);
+        a0->mUnk_28.func_02018354(0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
+        a0->mUnk_28.func_02018354(1, 0x1365, 0, 0, 0, 1, 0);
         a0->mUnk_14 = -0xc0;
         a0->mUnk_18 = 0;
         sp20.mUnk_04 = 0;
@@ -133,8 +133,8 @@ void CBossProduceScene::LoadResource() {
         return;
     }
     GX_SetVisiblePlane(0xc);
-    func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 0, 0x13af, 0, 0, 0, 0, 0);
-    func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 1, 0x1365, 0, 0, 0, 1, 0);
+    a0->mUnk_28.func_02018354(0, 0x13af, 0, 0, 0, 0, 0);
+    a0->mUnk_28.func_02018354(1, 0x1365, 0, 0, 0, 1, 0);
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     sp10.mUnk_00 = a0->mUnk_1c = 0x2000;

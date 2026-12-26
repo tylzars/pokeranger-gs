@@ -1835,7 +1835,7 @@ _Z19func_ov003_021156e8P17Unkov003_021156e8 kind:function(arm,size=0x60) addr:0x
 _Z19func_ov003_02115748Pvi kind:function(arm,size=0xc) addr:0x02115748
 _Z19func_ov003_02115754P17Unkov003_02115754ii kind:function(arm,size=0x58) addr:0x02115754
 _Z19func_ov003_021157acP17Unkov003_021157ac kind:function(arm,size=0x7c) addr:0x021157ac
-_Z19func_ov003_02115828P18Unkov003_02115828YP12Unk02026704Yiii kind:function(arm,size=0xec) addr:0x02115828
+_Z19func_ov003_02115828P18Unkov003_02115828Yjiii kind:function(arm,size=0xec) addr:0x02115828
 _Z19func_ov003_02115914v kind:function(arm,size=0x44) addr:0x02115914
 _Z19func_ov003_02115958v kind:function(arm,size=0x64) addr:0x02115958
 _ZN14CSkyObjMessageC1Ev kind:function(arm,size=0x1a4) addr:0x021159bc
@@ -1948,7 +1948,7 @@ _ZN17CStaffrollContext7func_v3Ev kind:function(arm,size=0x4) addr:0x02118ec0
 _ZN17CStaffrollContext7func_v4Ev kind:function(arm,size=0x24) addr:0x02118ec4
 _ZN17CStaffrollContext8InitBaseEi kind:function(arm,size=0x37c) addr:0x02118ee8
 _ZN17Unkov003_02119264C1Ev kind:function(arm,size=0x38) addr:0x02119264
-_Z19func_ov003_0211929cP17Unkov003_0211929cP11Unk02009370 kind:function(arm,size=0x140) addr:0x0211929c
+_Z19func_ov003_0211929cP17Unkov003_0211929cP11Unk02009064 kind:function(arm,size=0x140) addr:0x0211929c
 _Z19func_ov003_021193dci kind:function(arm,size=0x18) addr:0x021193dc
 _Z19func_ov003_021193f4P19Unkov003_021193f4_2i kind:function(arm,size=0x194) addr:0x021193f4
 _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:0x02119588
@@ -2662,7 +2662,7 @@ data_ov003_02125870 kind:bss addr:0x02125870
 data_ov003_0212588c kind:bss addr:0x0212588c
 data_ov003_021258bc kind:bss addr:0x021258bc
 @5809 kind:bss addr:0x021258c4 local
-@5809 kind:bss addr:0x021258d0 local
+data_ov003_021258d0 kind:bss addr:0x021258d0
 data_ov003_021258dc kind:bss addr:0x021258dc
 data_ov003_021260e0 kind:bss addr:0x021260e0 ambiguous
 @6138 kind:bss addr:0x02126258 local

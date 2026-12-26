@@ -71,7 +71,7 @@ s32 CNCLRFile::func_v2() {
         return 1;
     }
     mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) this);
+    func_02002150();
     return 0;
 }
 

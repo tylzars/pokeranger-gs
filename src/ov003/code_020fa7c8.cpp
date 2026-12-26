@@ -269,7 +269,7 @@ s32 func_ov003_020fada0(Unkov003_020fada0 *a0, s32 a1, s32 a2, CCaptureCommandMa
 }
 
 void CCaptureLoseState::func_v4(Unkov003_020f953cY *a1) {
-    func_020091b0(&data_020aa770, 0x10000e9);
+    data_020aa770.func_020091b0(0x10000e9);
 }
 
 void CCaptureLoseState::func_v3() {}
@@ -440,7 +440,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     func_ov003_020e2fa4((CCapturePlayer *) v3);
     if (a1->mUnk_ac != 0) {
         data_020bd444.func_0205f40c();
-        func_0205f41c(((u8 *) &data_020bd444), 0x9b5);
+        data_020bd444.func_0205f41c(0x9b5);
     }
     v4 = new COBJText;
     a0->mUnk_110 = v4;
@@ -538,8 +538,8 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
                 data_020b4da4.func_0201c65c(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
                     ->func_02002960(1, (const char *) data_ov003_0211c47c, 0xdd, (const char *) data_ov003_0211c42c);
-                func_0201df04(&data_020b4da4, 0, a1->mUnk_89);
-                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                data_020b4da4.func_0201df04(0, a1->mUnk_89);
+                data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8((Unkov003_020fb218 *) a0);
                 func_ov003_020d41c8((Unkov003_020d41c8Z *) a1, 2);
                 a0->mUnk_04 = 2;

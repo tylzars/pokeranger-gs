@@ -67,8 +67,8 @@ s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
         if (a0->mUnk_8c != 0 && PM_GetLCDPower() == 1) {
             v2 = a0->mUnk_40;
             if (a0->mUnk_38[v2] != 0) {
-                b1->mUnk_00 = a0->mUnk_18[v2].mUnk_00;
-                b1->mUnk_02 = a0->mUnk_18[a0->mUnk_40].mUnk_02;
+                b1->mUnk_00 = a0->mUnk_18[v2][0].mUnk_00;
+                b1->mUnk_02 = a0->mUnk_18[a0->mUnk_40][0].mUnk_02;
                 b1->mUnk_06 = 0;
                 b1->mUnk_04 = 1;
             }
@@ -102,48 +102,46 @@ s32 CTouchPanelDirect::func_02001afc() {
 }
 
 void func_02001b34(void) {
-    s32 v1;
-    s32 v6;
+    CTouchPanelDirect *v1;
+    Unk02001d9cB *v6;
     s32 v3;
     s32 v5;
     s32 v4;
     s32 v2;
-    s32 v7;
     s16 v9;
-    s32 v10;
+    TPData *v10;
     u8 sp0[8];
 
-    v1 = *(s32 *) &data_020aa18c;
-    if ((*(s32 *) &data_020aa18c) == 0) {
+    v1 = data_020aa18c;
+    if (data_020aa18c == 0) {
         return;
     }
-    if (((struct Unk02001798 *) v1)->mUnk_92 != 1) {
+    if (v1->mUnk_92 != 1) {
         return;
     }
-    v2 = ((struct Unk02001798 *) v1)->mUnk_40 ^ 1;
-    if (((struct Unk02001798 *) v1)->mUnk_8c == 0) {
-        func_02001798((struct Unk02001798 *) v1, v2);
+    v2 = v1->mUnk_40 ^ 1;
+    if (v1->mUnk_8c == 0) {
+        v1->func_02001798(v2);
     }
     v4 = func_0207f5bc();
     v3 = 0;
-    v6 = v1 + 0x18 + (v2 << 4);
-    v7 = v1 + 0x42;
+    v6 = v1->mUnk_18[v2];
     for (v5 = 0; v5 < 4; v5++) {
         v9 = v4 - v5;
         if (v9 < 0) {
             v9 += 9;
         }
-        v10 = (v1 + 0x42) + (v9 << 3);
-        if (((TPData *) v10)->validity == 0 && ((TPData *) v10)->touch != 0) {
-            TP_GetCalibratedPoint((TPData *) sp0, (const TPData *) v10);
+        v10 = (TPData *) ((u8 *) v1 + 0x42 + (v9 << 3));
+        if (v10->validity == 0 && v10->touch != 0) {
+            TP_GetCalibratedPoint((TPData *) sp0, v10);
             v3++;
-            ((Unk02001798A *) v6)->mUnk_00 = ((TPData *) sp0)->x;
-            ((Unk02001798A *) v6)->mUnk_02 = ((TPData *) sp0)->y;
-            v6 += 4;
+            v6->mUnk_00 = ((TPData *) sp0)->x;
+            v6->mUnk_02 = ((TPData *) sp0)->y;
+            v6++;
         }
     }
-    ((struct Unk02001798 *) v1)->mUnk_38[v2] = v3;
-    ((struct Unk02001798 *) v1)->mUnk_8c = 1;
+    v1->mUnk_38[v2] = v3;
+    v1->mUnk_8c = 1;
 }
 
 CTouchPanelEmulator::CTouchPanelEmulator() {}
@@ -192,24 +190,21 @@ void UnkStruct_02001c9c::func_02001d64() {
     v3->func_v2();
 }
 
-s32 func_02001d9c(s32 a0) {
-    s32 v1;
-
-    v1 = ((struct Unk020aa18c *) a0)->mUnk_124;
-    switch (v1) {
+CTouchPanel *UnkStruct_02001c9c::func_02001d9c() {
+    switch (mUnk_124) {
         case 0:
-            return a0;
+            return &mUnk_00;
         default:
-            return a0;
+            return &mUnk_00;
         case 1:
-            return (s32) & ((struct Unk020aa18c *) a0)->mUnk_94;
+            return &mUnk_94;
         case 2:
-            return (s32) & ((struct Unk020aa18c *) a0)->mUnk_e0;
+            return &mUnk_e0;
     }
 }
 
 extern Unk020a1e78 data_020a1e9c;
 
-struct Unk020aa18c *data_020aa18c;
+CTouchPanelDirect *data_020aa18c;
 
 UnkStruct_02001c9c data_020aa19c;

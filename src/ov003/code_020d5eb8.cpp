@@ -92,8 +92,8 @@ void CCaptureUpperNormalScreen::func_v4() {
     struct S_ *p = (S_ *) (s32) this;
 
     p->mUnk_24a8 = 0;
-    p->mUnk_24a0 = (UnkStruct_020b617c *) func_0200910c(&data_020aa770, 0x10000ea);
-    p->mUnk_24a4 = (UnkStruct_020b617c *) func_0200910c(&data_020aa770, 0x100010c);
+    p->mUnk_24a0 = (UnkStruct_020b617c *) data_020aa770.func_0200910c(0x10000ea);
+    p->mUnk_24a4 = (UnkStruct_020b617c *) data_020aa770.func_0200910c(0x100010c);
     for (s32 i = 0; i < 4; i++) {
         p->mUnk_24c0[i] = 0xffff;
         p->mUnk_24d0[i] = 0;

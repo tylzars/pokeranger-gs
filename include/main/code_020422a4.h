@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk0202272c;
-
 struct Unk020a5ff4B;
 struct Unk020422a4A {
     /* 00 */ u16 mUnk_00;
@@ -434,7 +432,7 @@ public:
     /* 1c8 */ s32 mUnk_1c8;
     /* 1cc */ s32 mUnk_1cc;
     /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ struct Unk0202272c *mUnk_1d4;
+    /* 1d4 */ class UnkStruct_020bcf34 *mUnk_1d4;
 };
 
 extern struct Unk020b7cc0 data_020b7cc0;

@@ -82,7 +82,7 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(UnkStruct_020422a4 *a1) {
     }
     if (v1 != 0) {
         data_020b4da4.func_0201cec8();
-        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
+        data_020b4da4.func_0201cccc(0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
         mUnk_98 = 6;
         return 1;
     }
@@ -210,7 +210,7 @@ void CReleaseScene::LoadResource() {
     mUnk_18 = 0;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    func_0200910c(&data_020aa770, 0x10000e3);
+    data_020aa770.func_0200910c(0x10000e3);
     v1 = 0;
     do {
         mUnk_24[v1] = 0;
@@ -221,9 +221,9 @@ void CReleaseScene::LoadResource() {
     func_ov002_0211734c();
     func_ov002_02117a58();
     if (mUnk_1c > 0) {
-        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 1, 0, 1, 0, 0, 1, 0);
+        data_020b4da4.func_0201cccc(0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
-        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 3, 0, 1, 0, 0, 1, 0);
+        data_020b4da4.func_0201cccc(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
     v3 = 0;
     do {
@@ -258,7 +258,7 @@ void CReleaseScene::ReleaseResource() {
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     mUnk_64.func_02017d5c();
     func_02060010((u8 *) &mUnk_23ec);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     data_020bd31c->func_02058584();
     func_02057ad0();
 }

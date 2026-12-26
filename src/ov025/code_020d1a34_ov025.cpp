@@ -456,7 +456,7 @@ void func_ov025_020d253c(s32 a0, s32 a1) {
 }
 
 void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {
-    func_02002150((struct Unk02002150Z *) a0);
+    ((CBinaryFile *) a0)->func_02002150();
 }
 
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0) {

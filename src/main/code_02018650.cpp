@@ -1,3 +1,4 @@
+#include "main/code_02013b3c.h"
 #include "main/code_02018650.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0206bc8c.h"
@@ -173,8 +174,8 @@ static inline BOOL func_02018cb0_inline(struct UnkStruct_0200ab40 *a) {
     return a->mUnk_38.mUnk_14 == 5;
 }
 
-struct UnkStruct_0200ab40 *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                         s32 a7) {
+struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    struct Unk02018cb0X *a0 = (struct Unk02018cb0X *) this;
     if (data_020aa2d4->mUnk_08 == 0) {
         struct Unk02018cb0Y *y = &(&a0->mUnk_27c)[a1];
         struct UnkStruct_0200ab40 *z;
@@ -246,7 +247,8 @@ struct UnkStruct_0200ab40 *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2
     return 0;
 }
 
-s32 func_02018fc4(struct Unk02018fc4 *a0) {
+s32 UnkStruct_02016094::func_02018fc4() {
+    struct Unk02018fc4 *a0 = (struct Unk02018fc4 *) this;
     s32 v1;
     struct Unk02018fc4B *v2;
     s32 v3;

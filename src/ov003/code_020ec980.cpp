@@ -400,7 +400,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
         v2 = &a0->mUnk_190;
         do {
             if (v2) {
-                v3 = (Unkov002_02117438 *) func_0205f25c(&data_020bd37c, v2->mUnk_29a);
+                v3 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2->mUnk_29a);
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
                 if (!(Unkov003_020e45d8 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) &&

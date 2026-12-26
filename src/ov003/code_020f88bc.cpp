@@ -74,7 +74,7 @@ s32 CCaptureActor::func_v22(void *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = func_020031ac((Unk020031ac *) &sp0) <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = ((Unk020031ac *) &sp0)->func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 
@@ -96,7 +96,7 @@ s32 CCaptureActor::func_v23(void *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = func_020031ac((Unk020031ac *) &sp0) <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = ((Unk020031ac *) &sp0)->func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 

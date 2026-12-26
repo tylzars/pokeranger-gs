@@ -86,7 +86,7 @@ static inline void func_ov002_0211791c_inline(CReleaseScene *a0, s32 a1) {
 }
 
 void CReleaseScene::func_ov002_021175d4() {
-    struct Unk02001d9c *v1;
+    CTouchPanel *v1;
     s32 v2;
     s32 v4;
     s32 v3;
@@ -149,7 +149,7 @@ void CReleaseScene::func_ov002_021175d4() {
 
 s32 CReleaseScene::func_ov002_02117838() {
     Unk020031ac b0 = data_ov002_0211fbfc[4];
-    struct Unk02001d9c *v7;
+    CTouchPanel *v7;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
     if (mUnk_25fc[16].mUnk_04 == 1 || mUnk_20 == 0) {
@@ -175,7 +175,7 @@ s32 CReleaseScene::func_ov002_02117838() {
 
 s32 CReleaseScene::func_ov002_0211791c() {
     Unk020031ac b0 = data_ov002_0211fbfc[3];
-    struct Unk02001d9c *v3;
+    CTouchPanel *v3;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
     if (mUnk_25fc[19].mUnk_00->mUnk_04_0 == 0) {

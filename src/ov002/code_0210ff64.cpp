@@ -85,9 +85,8 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_2394 = a3;
     a0->mUnk_1f18 = 3;
     a0->mUnk_1f1c = 0;
-    v3 = ((struct Unkov002_0210ff64W * (*) (...)) func_0204b8b8)(&data_020bcf34,
-                                                                 (*(Unk020b874c *) &data_020b874c).mUnk_20)
-             ->mUnk_68;
+    v3 =
+        ((struct Unkov002_0210ff64W *) data_020bcf34.func_0204b8b8((*(Unk020b874c *) &data_020b874c).mUnk_20))->mUnk_68;
     v4 = 0;
     if (a3 != 0) {
         switch (v3) {
@@ -113,8 +112,7 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
                 v3 = 0x40;
                 break;
         }
-        v5 = ((struct Unkov002_0210ff64W * (*) (...)) func_0204b8b8)(&data_020bcf34,
-                                                                     (*(Unk020b874c *) &data_020b874c).mUnk_20)
+        v5 = ((struct Unkov002_0210ff64W *) data_020bcf34.func_0204b8b8((*(Unk020b874c *) &data_020b874c).mUnk_20))
                  ->mUnk_69;
         switch (v5) {
             default:
@@ -215,7 +213,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
             case 0xfd:
                 if (c == 0) {
                     s32 k = func_ov002_021100d8_inline6(
-                        ((struct Unk0204b8b8 *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20))->mUnk_69);
+                        ((struct Unk0204b8b8 *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_69);
                     if (func_ov002_0211050c(*h->func_v11(), 0xa8000, k)) {
                         data_020b874c.mUnk_f90 = 0;
                         data_020b8838[c].mUnk_04 |= 1ULL << 49;

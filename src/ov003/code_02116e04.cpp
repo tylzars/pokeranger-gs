@@ -99,7 +99,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     ((CActorManage *) data_ov003_0211e22c)->func_v3(8);
     func_ov003_020e461c((struct Unkov003_0211e230_24 *) data_ov003_0211e230, 1, 1, (s32) this);
     func_02041f08((s32 *) data_020b7c78);
-    func_02041f14((s32) data_020b7c78, 1);
+    ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f14(1);
     func_ov003_020e9210(data_ov003_0211e658);
     func_ov003_020e921c(data_ov003_0211e658);
     func_ov003_021176e4((struct Unkov003_021176e4 *) &mUnk_388);
@@ -110,7 +110,7 @@ void CSkyCaptureContext::Term() {
     ((CActorManage *) data_ov003_0211e22c)->func_02012868();
     data_ov003_0211e228->func_ov003_020f82d4();
     ((CActorManage *) data_ov003_0211e22c)->func_02012868();
-    func_02041f4c((s32) data_020b7c78);
+    ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f4c();
     func_0200e588((struct Unk0200e724Z *) &data_ov003_0211e4dc);
     func_ov003_021176f4((s32) &mUnk_388);
     func_0200e588((struct Unk0200e724Z *) &mUnk_564);

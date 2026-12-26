@@ -172,8 +172,7 @@ void UnkStruct_02113da0::func_ov003_021140b8(s32 a1, s32 a2) {
         return;
     }
     if (mUnk_424 < 0) {
-        mUnk_1d4.func_ov003_02115d64(
-            (const u8 *) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x100010a, mUnk_424 = a1), 1);
+        mUnk_1d4.func_ov003_02115d64((const u8 *) data_020aa770.func_0200918c(0x100010a, mUnk_424 = a1), 1);
         mUnk_1d4.func_v6();
     }
     mUnk_420 |= 1;

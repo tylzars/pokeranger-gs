@@ -125,7 +125,7 @@ void CCommuScene::LoadResource() {
     func_0200113c(1);
     data_020bcf0c.func_0204b820(0x24e6);
     data_020bcf34.func_0204b884(0x24e7);
-    func_0204b974((s32) ((u8 *) &data_020bcf5c), (s32) 0x24e8);
+    ((UnkStruct_020bcf5c *) data_020bcf5c)->func_0204b974((s32) 0x24e8);
     func_02046a30();
     func_0200113c(v4);
     data_020bcf0c.func_0204b810();

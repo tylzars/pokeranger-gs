@@ -10,7 +10,6 @@
 struct Unk01ff8050B;
 struct Unk0201973c;
 struct Unk0201973cB;
-struct Unk0202272c;
 struct Unk0204dbd0Z;
 struct Unk020b97ee;
 class CCommuFieldUpperNormal;
@@ -46,7 +45,7 @@ struct Unk020b97ee {
 };
 
 extern struct Unk020b97ee data_020b97ee[];
-extern struct Unk0202272c data_020bcf34;
+extern class UnkStruct_020bcf34 data_020bcf34;
 
 s32 func_0204decc(struct Unk01ff8050B **a0);
 class CCommuFieldUpperNormal;

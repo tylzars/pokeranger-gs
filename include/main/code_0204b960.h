@@ -13,7 +13,6 @@ struct Unk02016538;
 struct Unk02016704;
 struct Unk02016fb8X;
 struct Unk0201a5f8;
-struct Unk0202272c;
 struct Unk0204b9a8;
 struct Unk0204baecZ;
 struct Unk0204bb00;
@@ -230,19 +229,12 @@ public:
     /* 314 */ u8 pad_314[0x8];
 };
 
-void func_0204b974(s32 a0, s32 a1);
-struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1);
-s32 func_0204b9b4(u8 *a0, s32 a1);
 void func_0204baec(struct Unk0204baecZ *a0, s32 a1);
 void func_0204bf30(struct Unk0204bf30 *a0);
-void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2);
-void func_0204c1c8(struct Unk0204c1c8 *a0);
 void func_0204c1e4(struct Unk0204c1e4 *a0);
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);
 void func_0204c210(struct Unk0204c210 *a0, s32 a1);
 struct Unk0204c220B *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
 void func_0204c234(CCommuFieldUpper *a0, s32 a1);
-void func_0204c244(struct Unk0204c244 *a0);
 
 struct Unk020a4cdc;
-struct Unk020bcf34;

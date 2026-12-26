@@ -177,8 +177,8 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             }
             ((UnkStruct_0204b7b4 *) v4)
                 ->func_0204b484(data_020b874c.mUnk_20,
-                                data_020c20bc_inline((s32) ((struct Unkov005_020d0154W *) func_0204b8b8(
-                                                                &data_020bcf34, data_020b874c.mUnk_20))
+                                data_020c20bc_inline((s32) ((struct Unkov005_020d0154W *) data_020bcf34.func_0204b8b8(
+                                                                data_020b874c.mUnk_20))
                                                          ->mUnk_17),
                                 (s32) data_020b99a0);
             data_ov005_020d13a0.mUnk_bc = data_020b874c.mUnk_20;
@@ -241,8 +241,9 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                         }
                         if (data_020b874c.mUnk_20 != 0x18) {
                             s32 r = func_02003234(10000);
-                            struct Unkov005_020d0154V *g = (struct Unkov005_020d0154V *) func_0204b9a8(
-                                (struct Unk0202272c *) data_020bcf5c, e->mUnk_06);
+                            struct Unkov005_020d0154V *g =
+                                (struct Unkov005_020d0154V *) ((UnkStruct_020bcf5c *) data_020bcf5c)
+                                    ->func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
                                 data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
@@ -375,12 +376,12 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] = data_ov005_020d13a0.mUnk_ac + x;
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] = data_ov005_020d13a0.mUnk_b0 + y;
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[0] = data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[1] =
-                    func_0205f640(data_020bd4e8, data_020b874c.mUnk_10a0[i].mUnk_02);
+                    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(data_020b874c.mUnk_10a0[i].mUnk_02);
                 data_020b874c.mUnk_d8[i] = -1;
                 data_020b874c.mUnk_11a4[i] = 0;
             }
             data_020b874c.mUnk_20 = data_ov005_020d13a0.mUnk_bc;
-            s32 t = ((struct Unkov005_020d0154W *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20))->mUnk_06;
+            s32 t = ((struct Unkov005_020d0154W *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_06;
             data_020b874c.mUnk_f90 = 0;
             ((UnkStruct_020422a4 *) v1)->func_0204416c(t % 100, t / 100);
             func_02043f14(v3, 0, 0);

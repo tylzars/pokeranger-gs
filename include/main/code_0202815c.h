@@ -9,7 +9,6 @@ struct Unk020232c8;
 struct Unk020289b8B;
 struct Unk020288f8;
 struct Unk020287a0;
-struct Unk02026704Y;
 struct Unk02026a20;
 struct Unk02028700;
 class UnkStruct_020287f4;

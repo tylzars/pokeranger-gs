@@ -5,7 +5,6 @@
 #include "ov027/code_020df994.h"
 
 struct Unkov027_020e3a00;
-struct Unk02026704Y;
 struct Unkov027_020e3ac0;
 struct Unkov027_020e42c0Z;
 struct Unkov027_020e4408B;

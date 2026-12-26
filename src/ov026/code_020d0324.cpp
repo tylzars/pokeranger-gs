@@ -56,19 +56,19 @@ void func_ov026_020d0390(struct Unkov026_020d0390Z *a0, s32 a1, s32 a2, s32 a3, 
 
 void func_ov026_020d03c8(struct Unkov026_020d036c *a0, s32 a1) {
     if (a0->mUnk_14 != 0 && a1 >= a0->mUnk_18) {
-        func_02016c84((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c);
         return;
     }
-    func_02016c84((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10 + a1);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10 + a1);
 }
 
 void func_ov026_020d040c(struct Unkov026_020d036c *a0, s32 a1) {
-    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a1);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(a0->mUnk_08, a0->mUnk_0c, a1);
 }
 
 void func_ov026_020d0424(struct Unkov026_020d036c *a0, s32 a1) {
     func_ov026_020d040c(a0, 1);
-    func_02016c84((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a1);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, a1);
 }
 
 CDoubleDigitCounter::CDoubleDigitCounter() {
@@ -490,8 +490,8 @@ CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 
     a0->mUnk_28 = a6;
     a0->mUnk_2c = a7;
     a0->mUnk_30 = a8;
-    a0->mUnk_1c = func_02017408((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
-    a0->mUnk_20 = func_020174a8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
+    a0->mUnk_1c = ((UnkStruct_02016094 *) a0->mUnk_04)->func_02017408(a0->mUnk_08, a0->mUnk_0c);
+    a0->mUnk_20 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
     ((CButtonStamper *) a0)->func_ov026_020d1674();
     return a0;
 }
@@ -508,9 +508,9 @@ static inline void Unkov026_020d1544SetScale(CButtonStamper *a0, s32 x, s32 y) {
 }
 static inline void Unkov026_020d1544SetMode(CButtonStamper *a0, s32 m) {
     if (a0->mUnk_30 != 0) {
-        func_02016fb8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(a0->mUnk_08, a0->mUnk_0c, m);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(a0->mUnk_08, a0->mUnk_0c, m);
     }
 }
 void CButtonStamper::func_ov026_020d1544() {
@@ -519,7 +519,7 @@ void CButtonStamper::func_ov026_020d1544() {
     }
     if (mUnk_10 >= mUnk_14) {
         Unkov026_020d1544SetScale(this, 0x1000, 0x1000);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
+        ((UnkStruct_02016094 *) mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
         mUnk_18 = 1;
         return;
     }
@@ -531,7 +531,7 @@ void CButtonStamper::func_ov026_020d1544() {
     Unkov026_020d1544SetScale(this, v, v);
     s32 x = mUnk_1c - (((v * mUnk_28) >> 0xc) - mUnk_28) / 2;
     s32 y = mUnk_20 - (((v * mUnk_2c) >> 0xc) - mUnk_2c) / 2;
-    func_0201734c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, x, y);
+    ((UnkStruct_02016094 *) mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, x, y);
     mUnk_10++;
 }
 
@@ -544,11 +544,11 @@ void CButtonStamper::func_ov026_020d1674() {
     mUnk_10 = 0;
     if (mUnk_30 != 0) {
         func_02016ffc((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-        func_02016fb8((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, 0);
+        ((UnkStruct_02016094 *) mUnk_04)->func_02016fb8(mUnk_08, mUnk_0c, 0);
         return;
     }
     func_02016d1c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-    func_02016d6c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, 0);
+    ((UnkStruct_02016094 *) mUnk_04)->func_02016d6c(mUnk_08, mUnk_0c, 0);
 }
 
 void CButtonStamper::func_ov026_020d16d8() {
@@ -563,9 +563,9 @@ void CButtonStamper::func_ov026_020d16d8() {
     v1 = (s32) mUnk_04;
     v2 = mUnk_08;
     if (mUnk_30 != 0) {
-        func_02016fb8((struct Unk02016c84Y *) v1, v2, v3, 1);
+        ((UnkStruct_02016094 *) v1)->func_02016fb8(v2, v3, 1);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) v1, v2, v3, 1);
+        ((UnkStruct_02016094 *) v1)->func_02016d6c(v2, v3, 1);
     }
     mUnk_10 = mUnk_14;
     ((CButtonStamper *) this)->func_ov026_020d1544();
@@ -605,17 +605,17 @@ void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk0201
     a0->mUnk_08 = a3;
     a0->mUnk_0c = a4;
     a0->mUnk_10 = a5;
-    a0->mUnk_14 = func_020174a8(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
-    a0->mUnk_18 = func_020174a8(a0->mUnk_04, a0->mUnk_08, a0->mUnk_10);
-    func_0201734c(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, -0x68, a0->mUnk_14);
-    func_0201734c(a0->mUnk_04, a0->mUnk_08, a0->mUnk_10, 0x100, a0->mUnk_18);
+    a0->mUnk_14 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
+    a0->mUnk_18 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_10);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_0c, -0x68, a0->mUnk_14);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_10, 0x100, a0->mUnk_18);
 }
 
 void func_ov026_020d1804(struct Unkov026_020d1cd4Z *a0) {
-    func_02016c84(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1);
-    func_02016c84(a0->mUnk_04, a0->mUnk_08, a0->mUnk_10, 3);
-    func_020175b4(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0, a0->mUnk_14, 0xa);
-    func_020175b4(a0->mUnk_04, a0->mUnk_08, a0->mUnk_10, 0x98, a0->mUnk_18, 0xa);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, 1);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_10, 3);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_0c, 0, a0->mUnk_14, 0xa);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_10, 0x98, a0->mUnk_18, 0xa);
     a0->mUnk_28 = 3;
     func_ov026_020d1cd4(a0, 1);
 }

@@ -128,15 +128,10 @@ s32 CHeap::func_02000e68(void *a1) {
     return 0;
 }
 
-struct Unk02000e94 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_02000e94(struct Unk02000e94 *a0) {
+s32 CHeap::func_02000e94() {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = (s32) mUnk_04;
     if (v1 == 0) {
         return 0;
     }
@@ -147,15 +142,10 @@ s32 CHeap::func_02000eb0() {
     return 1;
 }
 
-struct Unk02000eb8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1) {
+s32 CHeap::func_02000eb8(s32 a1) {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = (s32) mUnk_04;
     if (v1 == 0) {
         return 0;
     }
@@ -237,7 +227,7 @@ s32 Unk020011cc::func_02001018(s32 a1) {
     if (!v1) {
         return 0;
     }
-    return func_02000e94((struct Unk02000e94 *) v1);
+    return v1->func_02000e94();
 }
 
 void func_02001034(s32 a0, s32 a1) {}
@@ -414,44 +404,44 @@ void UnkStruct_020aa0f4::func_02001474() {
     ((CPadKey *) &a0->mUnk_30)->func_02001294();
 }
 
-s32 func_0200148c(struct Unk02001420 *a0) {
+UnkStruct_020aa0f4 *UnkStruct_020aa0f4::func_0200148c() {
+    struct Unk02001420 *a0 = (struct Unk02001420 *) this;
     s32 v1;
 
     v1 = a0->mUnk_94;
     switch (v1) {
         case 0:
-            return (s32) a0;
+            return this;
         default:
-            return (s32) a0;
+            return this;
         case 1:
-            return (s32) &a0->mUnk_30;
+            return (UnkStruct_020aa0f4 *) &a0->mUnk_30;
         case 2:
-            return (s32) &a0->mUnk_64;
+            return (UnkStruct_020aa0f4 *) &a0->mUnk_64;
     }
 }
 
-static inline void func_02001798_inline(Unk02001798A *d) {
-    Unk02001798A t __attribute__((aligned(4)));
-    Unk02001798A *p = &t;
+static inline void func_02001798_inline(Unk02001d9cB *d) {
+    Unk02001d9cB t __attribute__((aligned(4)));
+    Unk02001d9cB *p = &t;
     p->mUnk_00 = 0;
     p->mUnk_02 = 0;
     *d = t;
 }
 
 CTouchPanel::CTouchPanel() {
-    func_02001798_inline((Unk02001798A *) &mUnk_04);
-    func_02001798_inline((Unk02001798A *) &mUnk_08);
+    func_02001798_inline((Unk02001d9cB *) &mUnk_04);
+    func_02001798_inline((Unk02001d9cB *) &mUnk_08);
     mUnk_12 = 0x18;
     mUnk_14 = 4;
-    struct Unk02001798 *t = (struct Unk02001798 *) this;
-    func_02001798(t, -1);
-    t->mUnk_40 = 0;
+    func_02001798(-1);
+    mUnk_40 = 0;
     s32 j = 0;
     do {
-        t->mUnk_38[j] = 0;
+        mUnk_38[j] = 0;
         s32 i = 0;
         do {
-            func_02001798_inline(&t->mUnk_18[j][i]);
+            func_02001798_inline(&mUnk_18[j][i]);
         } while (++i < 4);
     } while (++j < 2);
     mUnk_16 &= ~1;
@@ -460,31 +450,24 @@ CTouchPanel::CTouchPanel() {
 
 CTouchPanel::~CTouchPanel() {}
 
-struct Unk020015b8Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-void func_02001798(struct Unk02001798 *a0, s32 a1) {
+void CTouchPanel::func_02001798(s32 a1) {
     switch (a1) {
         case 0:
         case 1:
-            a0->mUnk_38[a1] = 0;
+            mUnk_38[a1] = 0;
             s32 i = 0;
             do {
-                func_02001798_inline(&a0->mUnk_18[a1][i]);
+                func_02001798_inline(&mUnk_18[a1][i]);
             } while (++i < 4);
             break;
         default:
-            a0->mUnk_40 = 0;
+            mUnk_40 = 0;
             s32 j = 0;
             do {
-                a0->mUnk_38[j] = 0;
+                mUnk_38[j] = 0;
                 s32 i = 0;
                 do {
-                    func_02001798_inline(&a0->mUnk_18[j][i]);
+                    func_02001798_inline(&mUnk_18[j][i]);
                 } while (++i < 4);
             } while (++j < 2);
             break;
@@ -502,9 +485,9 @@ void CTouchPanel::func_v2() {
     s32 v1;
     s32 v6;
     s32 v7;
-    struct Unk020015b8Z sp0;
+    struct Unk02001994X sp0;
 
-    if (a0->func_v3((struct Unk02001994X *) &sp0) == 0) {
+    if (a0->func_v3(&sp0) == 0) {
         return;
     }
     v1 = a0->mUnk_0d;
@@ -569,8 +552,8 @@ void CTouchPanel::func_v2() {
 }
 
 void CTouchPanel::func_02001854(s32 a1) {
-    func_02001798_inline((Unk02001798A *) &mUnk_04);
-    func_02001798_inline((Unk02001798A *) &mUnk_08);
+    func_02001798_inline((Unk02001d9cB *) &mUnk_04);
+    func_02001798_inline((Unk02001d9cB *) &mUnk_08);
     mUnk_0c = 0;
     mUnk_0d = 0;
     mUnk_0e = 0;
@@ -584,7 +567,7 @@ void CTouchPanel::func_02001854(s32 a1) {
 }
 
 CTouchPanelDirect::CTouchPanelDirect() {
-    data_020aa18c = (struct Unk020aa18c *) this;
+    data_020aa18c = this;
     mUnk_92 = 0;
     mUnk_90 = 0;
     mUnk_8c = 0;

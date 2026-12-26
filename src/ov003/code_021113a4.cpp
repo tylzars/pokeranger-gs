@@ -378,7 +378,7 @@ void func_ov003_02111bb8(CSkyEnemyObject *a0) {
 void CSkyEnemyObject::func_ov003_02111c24() {
     Unk020031ac p = *func_v11();
 
-    p.mUnk_04 -= ((Unk0205f25c *) func_0205f25c(&data_020bd37c, mUnk_9c6))->mUnk_4b << 0xc;
+    p.mUnk_04 -= ((Unk0205f25c *) data_020bd37c.func_0205f25c(mUnk_9c6))->mUnk_4b << 0xc;
     func_ov003_02116774(&data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
 }
 

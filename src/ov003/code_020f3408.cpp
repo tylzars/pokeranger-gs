@@ -156,7 +156,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
     CCapturePokemon *v7;
     s32 v8;
 
-    v3 = (Unkov003_020f360cX *) func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a1->mUnk_04);
+    v3 = (Unkov003_020f360cX *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((s32) a1->mUnk_04);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
         if ((u32) (data_ov003_02122164[v4].mUnk_04 << 0x1f) >> 0x1f == 0) {

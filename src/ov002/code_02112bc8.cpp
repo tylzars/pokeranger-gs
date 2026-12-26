@@ -83,8 +83,7 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_34 = 0x1000;
     v1 = data_ov002_0211fbc4[0];
     mUnk_30 = 0x1000;
-    func_0208cf44(mUnk_78,
-                  (const void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000112, v1));
+    func_0208cf44(mUnk_78, (const void *) (s32) data_020aa770.func_0200918c(0x1000112, v1));
     mUnk_d0 = func_02008fb8(&data_020aa750, (s32) 0x1000115);
     func_ov002_02113408(this);
     func_ov002_02113460(this);
@@ -190,8 +189,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
                 } else {
                     v5 = data_ov002_0211fbc4[v3 - 4];
                     v1->mUnk_16 = (short) ((struct Unkov002_02112ea8B_2 *) 0x3c);
-                    v4 = (struct Unkov002_02112ea8B_2 *) func_0200918c((void *) &data_020aa770,
-                                                                       (struct Unk02026704Y *) 0x1000112, v5);
+                    v4 = (struct Unkov002_02112ea8B_2 *) data_020aa770.func_0200918c(0x1000112, v5);
                 }
                 ::func_ov002_02113628(this, (s32) v4);
                 func_ov002_02113778();

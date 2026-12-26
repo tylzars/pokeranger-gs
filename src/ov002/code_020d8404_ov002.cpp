@@ -138,10 +138,10 @@ void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1) {
 
     a0->mUnk_22b0 = a1;
     v1 = data_020aa2d4;
-    v2 = func_0205f364((void *) &data_020bd3f4, a1);
+    v2 = ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(a1);
     v1->func_v0(a0->mUnk_1fd0, v2->mUnk_02 + 0x47d, a0->mUnk_2370, 0);
-    func_0200925c((struct Unk020bd31c *) a0->mUnk_2378, v2->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
-    data_020aa770.func_0200916c((struct Unk020bd31c *) a0->mUnk_2378);
+    ((Unk02009064 *) a0->mUnk_2378)->func_0200925c(v2->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
+    data_020aa770.func_0200916c((struct Unk02009064 *) a0->mUnk_2378);
     a0->mUnk_2188 = v2->mUnk_03 + 0x1000003;
 }
 
@@ -272,23 +272,23 @@ void func_ov002_020d8698(struct Unkov002_020d4140_7 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_22b0 = a1;
-    v1 = func_0205f364((void *) &data_020bd3f4, a1);
+    v1 = ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(a1);
     v2 = data_020bd32c.func_0205e9f4()->mUnk_00 >> 8;
     func_02079fa8(data_020bd32c.func_0205e9f4(), a0->mUnk_2370);
     func_0200200c((struct Unk0200200cZ *) &a0->mUnk_1fd0, a0->mUnk_2370, v2, 1);
-    func_0200925c(a0->mUnk_2378, v1->mUnk_03 + 0x1000003, a0->mUnk_2374);
-    data_020aa770.func_0200916c(a0->mUnk_2378);
+    ((Unk02009064 *) a0->mUnk_2378)->func_0200925c(v1->mUnk_03 + 0x1000003, a0->mUnk_2374);
+    data_020aa770.func_0200916c((struct Unk02009064 *) a0->mUnk_2378);
     a0->mUnk_1fd0.mUnk_1b8 = v1->mUnk_03 + 0x1000003;
 }
 
 void func_ov002_020d8744(struct Unkov002_020d8744Z *a0) {
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0);
+    ((CBinaryFile *) a0->mUnk_1fd0)->func_02002150();
     if (a0->mUnk_2188 == -1) {
         return;
     }
     data_020aa770.func_020091ec((struct Unk02009064 *) a0->mUnk_2378);
     a0->mUnk_2188 = -1;
-    func_02009338((struct Unk02009064 *) a0->mUnk_2378);
+    ((Unk02009064 *) a0->mUnk_2378)->func_02009338();
 }
 
 void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {

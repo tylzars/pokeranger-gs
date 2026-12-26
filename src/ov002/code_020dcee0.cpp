@@ -231,7 +231,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
                     }
                 }
             } else {
-                func_02002150((struct Unk02002150Z *) v3);
+                ((CBinaryFile *) v3)->func_02002150();
                 data_020aa2d4->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a,
                                              (const char *) data_ov002_02120fc0);
                 v1 = 0;

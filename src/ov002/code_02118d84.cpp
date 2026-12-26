@@ -34,7 +34,7 @@ s32 func_ov002_02118d84(struct Unkov002_02118d84Z *a0) {
     if (v1 != 0) {
         func_ov002_020f7764(v1, 0x3f9, -1);
     }
-    func_0201cccc(&data_020b4da4, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
+    data_020b4da4.func_0201cccc(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
 }
 
@@ -59,7 +59,7 @@ s32 func_ov002_02118e14(s32 *a0) {
 }
 
 s32 func_ov002_02118e48(struct Unkov002_02119644 *a0) {
-    func_0201df04(&data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    data_020b4da4.func_0201df04(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 

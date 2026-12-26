@@ -90,18 +90,18 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
                 func_0201e190((u8 *) &data_020b4da4);
                 data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee,
                                              (const char *) data_ov003_0211c504);
-                mUnk_08 = func_0200910c(&data_020aa770, 0x10000e9);
-                mUnk_0c = func_0200910c(&data_020aa770, 0x100010e);
+                mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
+                mUnk_0c = data_020aa770.func_0200910c(0x100010e);
                 mUnk_10 = 0;
                 mUnk_16 = 1;
             }
             break;
         case 1:
-            if (func_0200937c((Unk02009370 *) mUnk_08) != 0 && func_0200937c((Unk02009370 *) mUnk_0c) != 0) {
+            if (((Unk02009064 *) mUnk_08)->func_0200937c() != 0 && ((Unk02009064 *) mUnk_0c)->func_0200937c() != 0) {
                 if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }
-                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
+                data_020b4da4.func_0201cccc(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
                 mUnk_30->func_v6();
                 mUnk_10 = 0;
                 mUnk_16 = 2;
@@ -137,7 +137,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
                 func_0201e030((s32) &data_020b4da4);
             }
             if (mUnk_10 == 20) {
-                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
+                data_020b4da4.func_0201cccc(0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
                 mUnk_10 = 0;
                 mUnk_16 = 5;
             }
@@ -251,7 +251,7 @@ s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0) {
                 ((CCapturePlayerData *) v3)->func_v3(v11 & 0xff);
                 func_0205d3ac((void *) &data_020bd32c, v11);
                 ((CPlayerGauge *) (*(CPlayerGauge **) &data_020bd31c))->func_0205a3b0(0, v11);
-                func_0201df04(&data_020b4da4, 0, a0->mUnk_3c->mUnk_2e);
+                data_020b4da4.func_0201df04(0, a0->mUnk_3c->mUnk_2e);
                 data_020b617c.func_0202208c(0x11c);
                 a0->mUnk_17 = 1;
                 a0->mUnk_10 = 0;
@@ -276,7 +276,7 @@ s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0) {
                 }
                 if (a0->mUnk_10 == 0xa) {
                     a0->mUnk_18 = 0;
-                    func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x100010e, 0x19, 0, 1, 0, 0, 1, 0);
+                    data_020b4da4.func_0201cccc(0x100010e, 0x19, 0, 1, 0, 0, 1, 0);
                     a0->mUnk_17 = 2;
                 }
             }
@@ -327,7 +327,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
             case 1:
                 v6 = mUnk_30;
                 if (func_02003228(v6->func_v11()->mUnk_00 - 0x80000) >= 0x60000) {
-                    func_02013d90((Unk02013d90 *) &mUnk_30->mUnk_f0, 0x40000, 0x20, 0x40000);
+                    mUnk_30->mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }
                 break;

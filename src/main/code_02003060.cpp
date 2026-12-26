@@ -1,3 +1,4 @@
+#include "main/code_02010000.h"
 #include "main/code_02003060.h"
 #include "main/code_020023ac.h"
 #include "fixed_arctangent.h"
@@ -110,7 +111,8 @@ s32 func_0200316c(struct Unk0200316cB *a0, struct Unk0200316cB *a1) {
     return (s32) (((s64) v1 * v2 + 0x800) >> 12) + (s32) (((s64) v3 * v4 + 0x800) >> 12);
 }
 
-s32 func_020031ac(struct Unk020031ac *a0) {
+s32 Unk020031ac::func_020031ac() {
+    struct Unk020031ac *a0 = this;
     s32 v1;
     s32 v2;
 

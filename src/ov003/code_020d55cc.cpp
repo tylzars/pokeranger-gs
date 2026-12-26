@@ -127,7 +127,7 @@ void func_ov003_020d56f4(Unkov003_020d56f4X *a0, s32 a1) {
                 return;
             }
             a0->mUnk_980 = 1;
-            func_02013d90((Unk02013d90 *) &a0->mUnk_f0, 0x4000, 4, 0);
+            ((UnkStruct_02013d90 *) &a0->mUnk_f0)->func_02013d90(0x4000, 4, 0);
             break;
         case 1:
             v7 = (a0->mUnk_f0 & 0x80000000) != 0;
@@ -187,7 +187,7 @@ void func_ov003_020d5860(Unkov003_020d5860 *a0, s32 a1) {
     ((UnkStruct_0205aec4 *) a0->mUnk_3a8)->func_0205b2d0(a1, 0);
     ((UnkStruct_0205aec4 *) a0->mUnk_3a8)->func_0205b1f8(0x7c000, -0x40000, 8);
     ((CActor *) a0)->func_v9(0x60000, 0x5a000);
-    func_02013e78((Unk02013b3c *) a0->mUnk_f0, 0x80000, 0, 0, 0xccc);
+    ((UnkStruct_02013d90 *) a0->mUnk_f0)->func_02013e78(0x80000, 0, 0, 0xccc);
     ((CActor *) a0)->func_v5(1, 1);
     v2 = &a0->mUnk_1d4;
     v2->func_v9(a0->mUnk_97e << 0xc, -0x40000);

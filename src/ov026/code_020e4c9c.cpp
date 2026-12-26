@@ -108,9 +108,8 @@ l_end:
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4f18() {
-    func_02016878((Unk02016750 *) &mUnk_10, 0, 0x25, 0);
-    func_02016750((Unk02016750 *) &mUnk_10, 0, 0x25, func_0200918c(mUnk_2398, (Unk02026704Y *) 0x10000f6, 0xe),
-                  mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
+    mUnk_10.func_02016878(0, 0x25, 0);
+    mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000f6, 0xe), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e4f90() {
@@ -286,13 +285,6 @@ struct Unkov026_020e54a8 {
     /* 2508 */ struct Unkov026_020e54a8C mUnk_2508[1];
 };
 
-struct Unk02001d9cT {
-    u8 pad_00[0x4];
-    u16 mUnk_04;
-    u16 mUnk_06;
-    u8 pad_08[0x4];
-    u8 mUnk_0c;
-};
 struct Unkov026_020e54a8R {
     s32 mUnk_00;
     s32 mUnk_04;
@@ -309,7 +301,7 @@ static inline s32 func_ov026_020e54a8_inl(Unkov026_020e54a8R *r, s32 x, s32 y) {
     return 0;
 }
 s32 func_ov026_020e54a8(Unkov026_020e54a8 *a0) {
-    struct Unk02001d9cT *v1 = (Unk02001d9cT *) data_020aa19c.func_02001d9c();
+    struct CTouchPanel *v1 = data_020aa19c.func_02001d9c();
     if (a0->mUnk_2504 != 3 && v1->mUnk_0c != 0) {
         s32 i;
         s32 x = v1->mUnk_04;
@@ -359,13 +351,13 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
     mUnk_2590 = a1;
     if (a1 >= 0 && a1 <= 2) {
         func_ov026_020e5afc(0);
-        func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x29, a1 * 0x4f + 8, 0);
+        mUnk_10.func_0201734c(0, 0x29, a1 * 0x4f + 8, 0);
         return;
     }
     if (a1 >= 3 && a1 <= 0xa) {
         func_ov026_020e5afc(1);
         v1 = a1 - 3;
-        func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
+        mUnk_10.func_0201734c(0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
         return;
     }
     if (a1 < 0xb) {
@@ -375,5 +367,5 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
         return;
     }
     func_ov026_020e5afc(2);
-    func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
+    mUnk_10.func_0201734c(0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
 }

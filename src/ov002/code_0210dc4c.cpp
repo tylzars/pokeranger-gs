@@ -193,7 +193,7 @@ void CCommuContext::func_v3() {
     struct Unkov002_0210dc74B **v1;
 
     (*(struct Unk020c15a8_35 *) &data_ov002_0212c838).mUnk_00->mUnk_10(&data_ov002_0212c838);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_56a0);
+    ((CBinaryFile *) a0->mUnk_56a0)->func_02002150();
     v1 = a0->mUnk_237c;
     if (v1) {
         (*v1)->mUnk_10(v1);

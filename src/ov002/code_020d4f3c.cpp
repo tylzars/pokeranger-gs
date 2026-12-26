@@ -255,13 +255,13 @@ void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
     v8->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &data_ov002_021260f0);
     func_ov002_020ffbe0((CFieldPokemonScriptManage *) &a0->mUnk_22bc);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fa0);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fb8);
-    func_02002150((struct Unk02002150Z *) &a0->mUnk_1fd0);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_18);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_30);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_48);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_60);
+    ((CBinaryFile *) a0->mUnk_1fa0)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fb8)->func_02002150();
+    ((CBinaryFile *) &a0->mUnk_1fd0)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fd0.mUnk_18)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fd0.mUnk_30)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fd0.mUnk_48)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fd0.mUnk_60)->func_02002150();
     ((UnkStruct_02105938 *) &a0->mUnk_1f98)->func_ov002_02105978();
 }
 

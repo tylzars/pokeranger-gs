@@ -63,7 +63,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
     }
-    v9 = func_0201692c((struct Unk020169a8Z *) &mUnk_14, 1);
+    v9 = mUnk_14.func_0201692c(1);
     switch (v9) {
         case 8:
             if (mUnk_23ac == 0) {
@@ -112,11 +112,11 @@ void func_ov021_020d14ec(CNameEntryUsScene *a0, s32 a1) {
     }
     v4 = a0->mUnk_23f0;
     if (v4 < 0x48) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, v4, a0->mUnk_23f8[a0->mUnk_23ac][v4 - 0xc]);
+        a0->mUnk_14.func_02016c84(0, v4, a0->mUnk_23f8[a0->mUnk_23ac][v4 - 0xc]);
     } else if (v4 == 0x4a) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, v4, 0xd);
+        a0->mUnk_14.func_02016c84(0, v4, 0xd);
     } else if (v4 == 0x4b) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, v4, 0xf);
+        a0->mUnk_14.func_02016c84(0, v4, 0xf);
     }
     a0->mUnk_23f0 = -1;
 }
@@ -204,7 +204,7 @@ s32 CNameEntryUsScene::func_ov021_020d1810() {
 
     data_020aa19c.func_02001d9c();
     v1 = mUnk_23a8;
-    v2 = func_0201692c((struct Unk020169a8Z *) &mUnk_14, 1);
+    v2 = mUnk_14.func_0201692c(1);
     if (v2 >= 0xc && v2 < 0x4c) {
         if (mUnk_23f0 == -1) {
             mUnk_23a8 = v2 - 0xc;
@@ -223,20 +223,19 @@ void CNameEntryUsScene::func_ov021_020d1894() {
     s32 v2;
     UnkStruct_02016094 *v3;
 
-    v1 = func_02017408((struct Unk02016c84Y *) &mUnk_14, 0, mUnk_23a8 + 0xc);
-    func_0201734c((struct Unk02016c84Y *) &mUnk_14, 0, 0x4d, v1,
-                  func_020174a8((struct Unk02016c84Y *) &mUnk_14, 0, mUnk_23a8 + 0xc));
+    v1 = mUnk_14.func_02017408(0, mUnk_23a8 + 0xc);
+    mUnk_14.func_0201734c(0, 0x4d, v1, mUnk_14.func_020174a8(0, mUnk_23a8 + 0xc));
     v2 = mUnk_23a8;
     if (v2 < 0x3c) {
-        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x4d, 0x11);
+        mUnk_14.func_02016c84(0, 0x4d, 0x11);
         return;
     }
     v3 = &mUnk_14;
     if (v2 < 0x40) {
-        func_02016c84((struct Unk02016c84Y *) v3, 0, 0x4d, 0x12);
+        v3->func_02016c84(0, 0x4d, 0x12);
         return;
     }
-    func_02016c84((struct Unk02016c84Y *) v3, 0, 0x4d, 0x13);
+    v3->func_02016c84(0, 0x4d, 0x13);
 }
 
 void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1) {
@@ -255,7 +254,7 @@ void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1) {
         if (v2 == 0xa) {
             return;
         }
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1, v2 + 1);
+        a0->mUnk_14.func_02016c84(0, a1, v2 + 1);
         a0->mUnk_23f0 = a1;
         a0->mUnk_23f4 = 4;
         v3 = a0->mUnk_23a0;
@@ -275,7 +274,7 @@ void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1) {
         return;
     }
     if (a1 == 0x4a) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1, 0xe);
+        a0->mUnk_14.func_02016c84(0, a1, 0xe);
         a0->mUnk_23f0 = a1;
         a0->mUnk_23f4 = 4;
         v6 = a0->mUnk_23a0;
@@ -291,7 +290,7 @@ void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1) {
     if (a1 != 0x4b) {
         return;
     }
-    func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1, 0x10);
+    a0->mUnk_14.func_02016c84(0, a1, 0x10);
     a0->mUnk_23f0 = a1;
     a0->mUnk_23f4 = 4;
     v7 = a0->mUnk_23a0;
@@ -310,8 +309,8 @@ void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1) {
 }
 
 void CNameEntryUsScene::func_ov021_020d1b14() {
-    func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 8, 5);
-    func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 9, 5);
-    func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 0xa, 5);
-    func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, *(s32 *) ((u8 *) this + 0x23ac) + 8, 4);
+    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 8, 5);
+    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 9, 5);
+    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, 0xa, 5);
+    ((UnkStruct_02016094 *) ((s32) this + 0x14))->func_02016c84(0, *(s32 *) ((u8 *) this + 0x23ac) + 8, 4);
 }

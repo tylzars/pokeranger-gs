@@ -32,15 +32,9 @@
 #include "main/code_02016094.h"
 #include "gx_inlines.h"
 
-void *func_0205f25c(void *a0, s32 a1);
 s32 func_ov030_020d0968(u8 *a0, s32 a1);
 s32 func_ov030_020d09ac(u8 *a0, s32 a1);
 s32 func_ov030_020d0a58(s32 a0, s32 a1);
-
-struct Unkov030_020d3a38V {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c;
-};
 
 struct Unkov030_020d3a38S {
     /* 00 */ u8 pad_00[0x2e];
@@ -60,7 +54,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unkov030_020d3a38V *v11;
+    CTouchPanel *v11;
     UnkStruct_020aa0f4 *v12;
     s32 v13;
 
@@ -111,11 +105,11 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             }
             v9 = func_ov030_020d0968((u8 *) &data_ov030_020d5ed0, a1->mUnk_9c);
             if (v9 > 0) {
-                func_0201df04(&data_020b4da4, 0,
-                              ((struct Unkov030_020d3a38S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
-                func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+                data_020b4da4.func_0201df04(0,
+                                            ((struct Unkov030_020d3a38S *) data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
-                func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+                data_020b4da4.func_0201cccc(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
             a0->mUnk_04 = 9;
             return;
@@ -124,7 +118,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             if (v10 != 0) {
                 return;
             }
-            v11 = (struct Unkov030_020d3a38V *) data_020aa19c.func_02001d9c();
+            v11 = data_020aa19c.func_02001d9c();
             v12 = data_020aa0f4.func_0200148c();
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
                 return;
@@ -182,8 +176,8 @@ void CSignMemoNewState::func_v17() {
     ((CBGText *) v2)->func_02006544(2, 6, 3);
     v2->func_v2(1);
     ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v4 = (s32) func_0200918c((void *) msg, (struct Unk02026704Y *) 0x1000104,
-                             func_ov030_020d09ac((u8 *) &data_ov030_020d5ed0, data_ov030_020d5e30.mUnk_9c));
+    v4 = (s32) ((UnkStruct_020aa770 *) msg)
+             ->func_0200918c(0x1000104, func_ov030_020d09ac((u8 *) &data_ov030_020d5ed0, data_ov030_020d5e30.mUnk_9c));
     v2->func_v3(0, 0x80, 0, 1, (const void *) v4, 1);
     delete v2;
 }

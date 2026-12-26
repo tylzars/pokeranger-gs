@@ -10,7 +10,7 @@
 #include "main/code_0205c43c.h"
 
 s32 CFieldMenuScene::func_v2() {
-    struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
+    CTouchPanel *p = data_020aa19c.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
     UnkStruct_020b617c *t = &data_020b617c;
 

@@ -171,13 +171,13 @@ s32 func_ov003_021026f8(Unkov003_021026f8 *a0) {
 }
 
 s32 func_ov003_02102758(Unkov003_02102e28 *a0) {
-    struct Unk02026704Y *v1;
+    u32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     struct Unkov003_02115828Y *v5;
 
-    v1 = (Unk02026704Y *) a0->mUnk_00;
+    v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;

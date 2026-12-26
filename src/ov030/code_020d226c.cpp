@@ -66,7 +66,7 @@ static inline BOOL Press020d226c(struct Unkov030_020d05e0 *a) {
     return FALSE;
 }
 s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
-    struct Unk02001d9c *v1;
+    CTouchPanel *v1;
     struct Unk02044c24X *v2;
     s32 v3;
     s32 v6;

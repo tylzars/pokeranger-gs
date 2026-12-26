@@ -11,7 +11,6 @@
 #include "main/code_02052d68.h"
 
 class IDrawableListener;
-struct Unk02002150Z;
 struct Unk02022d24Y;
 class CFieldContext;
 class CSkyCapturePokemon;
@@ -19,8 +18,6 @@ class UnkStruct_020422a4;
 struct NNSG2dBinaryFileHeader;
 class CFieldWildPokemon;
 class CFieldTargetObject;
-
-void func_02002150(struct Unk02002150Z *a0);
 
 struct Unkov002_020f83c4B;
 struct Unkov002_020f83c4C;
@@ -40,19 +37,28 @@ public:
     CBinaryFile();
     virtual ~CBinaryFile();
     virtual s32 func_v2();
+    void func_02002150();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
 };
 
+struct Unk02022754B {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 class CCsv2BinData : public CBinaryFile {
 public:
     CCsv2BinData() : mUnk_18(0) {}
+    s32 func_0202272c();
     s32 func_02022740();
+    void *func_02022754(s32 a1);
     virtual ~CCsv2BinData();
     virtual s32 func_v2();
 
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ struct Unk02022754B *mUnk_18;
 };
 
 class CScriptData : public CBinaryFile {
@@ -830,13 +836,10 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unk02002150Z;
-void func_02002150(struct Unk02002150Z *a0);
-
 struct UnkStruct_020f6224 {
     UnkStruct_020f6224() : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_24(NULL) {}
     ~UnkStruct_020f6224() {
-        func_02002150((struct Unk02002150Z *) &mUnk_0c);
+        mUnk_0c.func_02002150();
     }
     void func_ov002_020f6248();
 

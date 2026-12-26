@@ -346,7 +346,7 @@ void CPlayerStatusScene::LoadResource() {
 
 void CPlayerStatusScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     data_020bd444.func_0205f410();
 }
 
@@ -473,19 +473,19 @@ void CPlayerStatusScene::func_ov017_020d1898() {
     }
     mUnk_14.func_02016878(0, 2, 0);
     mUnk_14.func_02016878(0, 5, 0);
-    mUnk_14.func_02016750(
-        0, 2,
-        (const char *) func_0200918c(v1, (struct Unk02026704Y *) 0x10000e6, ::func_ov017_020d1df8(this, mUnk_23b0, -1)),
-        0x44, 2, 3, 1, 0);
-    mUnk_14.func_02016750(
-        0, 5,
-        (const char *) func_0200918c(v1, (struct Unk02026704Y *) 0x10000e6, ::func_ov017_020d1e34(this, mUnk_23b0, -1)),
-        0, 6, 0xb, 0, 0);
+    mUnk_14.func_02016750(0, 2,
+                          (const char *) ((UnkStruct_020aa770 *) v1)
+                              ->func_0200918c(0x10000e6, ::func_ov017_020d1df8(this, mUnk_23b0, -1)),
+                          0x44, 2, 3, 1, 0);
+    mUnk_14.func_02016750(0, 5,
+                          (const char *) ((UnkStruct_020aa770 *) v1)
+                              ->func_0200918c(0x10000e6, ::func_ov017_020d1e34(this, mUnk_23b0, -1)),
+                          0, 6, 0xb, 0, 0);
     if (mUnk_23b0 == 1) {
         mUnk_14.func_02016878(0, 3, 0);
         mUnk_14.func_02016d6c(0, 1, 0);
     } else {
-        mUnk_14.func_02016750(0, 4, (const char *) func_0200918c(v1, (struct Unk02026704Y *) 0x10000e6, 7), 0x30, 1, 1,
+        mUnk_14.func_02016750(0, 4, (const char *) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000e6, 7), 0x30, 1, 1,
                               1, 0);
         mUnk_14.func_02016d6c(0, 0, 1);
     }

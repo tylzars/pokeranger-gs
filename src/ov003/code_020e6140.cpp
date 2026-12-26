@@ -403,7 +403,7 @@ void func_ov003_020e6be4(void) {
     v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        func_02002150((struct Unk02002150Z *) data_ov003_0211e5bc);
+        ((CBinaryFile *) data_ov003_0211e5bc)->func_02002150();
         (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04 = 0;
     }
     v2 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08;
@@ -411,7 +411,7 @@ void func_ov003_020e6be4(void) {
         return;
     }
     data_020ab234.func_0200cbb0(v2);
-    func_02002150((struct Unk02002150Z *) data_ov003_0211e5a0);
+    ((CBinaryFile *) data_ov003_0211e5a0)->func_02002150();
     (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
 }
 

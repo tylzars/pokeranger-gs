@@ -450,6 +450,6 @@ void func_02007734(struct Unk0200747c *a0) {
     a0->mUnk_00++;
     a0->mUnk_00++;
     a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_00 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010c, v1);
+    a0->mUnk_00 = (u8 *) data_020aa770.func_0200918c(0x100010c, v1);
     a0->mUnk_08 = 1;
 }

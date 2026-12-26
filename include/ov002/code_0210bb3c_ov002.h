@@ -57,7 +57,7 @@ public:
     virtual void func_v6();
     virtual void func_v7();
     virtual void func_v8();
-    void func_0204c16c(s32 a, s32 b);
+    void func_0204c16c(s32 a1, s32 a2);
     void func_0204c1c8();
     void func_0204c244();
 

@@ -12,10 +12,8 @@
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
 
-struct Unk020bcf34;
 struct Unk020b6208;
 struct Unk02022848Z;
-void *func_02022754(struct Unk020bcf34 *a0, s32 a1);
 void func_020227bc(void);
 struct Unk020b6208 *func_020227d8(void);
 s32 func_02022800(u16 *a0);

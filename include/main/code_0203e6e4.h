@@ -1194,7 +1194,7 @@ public:
     void func_ov009_020d0e58(s32 a1);
     void func_ov009_020d29cc(s32 a1);
     void func_ov009_020d2a44();
-    void func_ov009_020d2ae8(s32 a1, s32 a2, void *a3, s32 a4, s32 a5);
+    void func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5);
     void func_ov009_020d0b1c(s32 a1, s32 a2);
     void func_ov009_020d0bdc(s32 a1, s32 a2);
     void func_ov009_020d168c();

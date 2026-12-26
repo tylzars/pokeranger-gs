@@ -255,7 +255,7 @@ void CCapturePichuSupportBigIcon::func_v7() {
     ((UnkVirtuals *) a0)->func_v8(0xc0000, 0xf0000, 0);
     a0->mUnk_148.mUnk_18 = 0x1000;
     a0->mUnk_148.mUnk_1c = 0x1000;
-    func_02013d90((Unk02013d90 *) &a0->mUnk_f0, 0, 0, 0);
+    a0->mUnk_f0.func_02013d90(0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;
     ::func_0201046c((Unk0201046cY *) a0, 1);

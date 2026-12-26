@@ -132,9 +132,9 @@ s32 CMultiPlayTradeScene::func_ov026_020e5a38() {
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5a98() {
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x29, 0);
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2a, 0);
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2b, 0);
+    mUnk_10.func_02016d6c(0, 0x29, 0);
+    mUnk_10.func_02016d6c(0, 0x2a, 0);
+    mUnk_10.func_02016d6c(0, 0x2b, 0);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5ae0() {
@@ -144,7 +144,7 @@ void CMultiPlayTradeScene::func_ov026_020e5ae0() {
 
 void CMultiPlayTradeScene::func_ov026_020e5afc(s32 a1) {
     ((CMultiPlayTradeScene *) this)->func_ov026_020e5a98();
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, a1 + 0x29, 1);
+    mUnk_10.func_02016d6c(0, a1 + 0x29, 1);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5b24() {

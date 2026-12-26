@@ -40,14 +40,6 @@
 #include "main/code_0203e000.h"
 #include "gx_inlines.h"
 
-struct Unkov030_020d3334X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-};
-
 void CSignMemoInputState::func_v6(s32 a1) {
     u8 *fade = (u8 *) &data_020b61b0;
     u8 *snd = (u8 *) &data_020b617c;
@@ -62,7 +54,7 @@ void CSignMemoInputState::func_v6(s32 a1) {
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
-            if (((struct Unkov030_020d3334X *) data_020aa19c.func_02001d9c())->mUnk_0c != 0) {
+            if ((data_020aa19c.func_02001d9c())->mUnk_0c != 0) {
                 data_020b4da4.func_0201cec8();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
@@ -201,7 +193,7 @@ s32 CSignMemoInputState::func_v8(struct Unkov030_020d4494B *a1) {
 s32 CSignMemoInputState::func_v9() {
     s32 v1;
     CActor *v2;
-    struct Unkov030_020d3334X *v3;
+    CTouchPanel *v3;
     UnkStruct_020aa0f4 *v4;
     s32 v6;
     s32 v7;
@@ -209,11 +201,11 @@ s32 CSignMemoInputState::func_v9() {
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
     if (v2->mUnk_04_0 != 0) {
-        v3 = (struct Unkov030_020d3334X *) data_020aa19c.func_02001d9c();
+        v3 = data_020aa19c.func_02001d9c();
         v4 = data_020aa0f4.func_0200148c();
         if (v3->mUnk_0c != 0) {
-            v6 = v3->mUnk_06;
-            if (v3->mUnk_04 >= 0xe6 && v3->mUnk_04 < 0xfe && v6 >= 2 && v6 < 0x1a) {
+            v6 = (s16) v3->mUnk_06;
+            if ((s16) v3->mUnk_04 >= 0xe6 && (s16) v3->mUnk_04 < 0xfe && v6 >= 2 && v6 < 0x1a) {
                 v7 = 1;
             } else {
                 v7 = 0;
@@ -393,7 +385,7 @@ void CSignMemoInputState::func_v14() {
     if (v2 <= 0) {
         return;
     }
-    v3 = (struct Unkov002_02117438 *) func_0205f25c(&data_020bd37c, v2);
+    v3 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2);
     v4 = mUnk_10.func_02012dd0(2);
     if (!v4) {
         return;

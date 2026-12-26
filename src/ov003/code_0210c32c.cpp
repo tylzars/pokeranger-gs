@@ -414,7 +414,7 @@ s32 func_ov003_0210c9dc(CSkyPlayer *a0) {
     v10 = a0->mUnk_290 - a0->mUnk_280.z;
     sp0.mUnk_00 = a0->mUnk_28c - a0->mUnk_280.x;
     sp0.mUnk_04 = v10;
-    if (func_020031ac(&sp0) >= a0->mUnk_274) {
+    if (sp0.func_020031ac() >= a0->mUnk_274) {
         v1 = 1;
     }
     return v1;

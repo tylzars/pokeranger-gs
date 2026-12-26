@@ -444,7 +444,7 @@ void CWaterContext::func_ov023_020d09d8() {
     (*(s32 *) &data_ov023_020d9460) = v7;
     if (mUnk_1b00 > 0) {
         do {
-            func_020091b0(&data_020aa770, mUnk_1ae0[v7]);
+            data_020aa770.func_020091b0(mUnk_1ae0[v7]);
             v7++;
         } while (v7 < mUnk_1b00);
     }

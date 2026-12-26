@@ -19,7 +19,7 @@ public:
     s32 func_0201cfa4();
     s32 func_0201d5ac();
     void func_0201d5b4();
-    void func_0201df04(s32 a1, s32 a2);
+    void func_0201df04(u32 a1, s32 a2);
     void func_0201d6f4();
     void func_0201d718();
     void func_0201d73c(s32 a1);

@@ -6,8 +6,6 @@ class UnkStruct_ov027_020e8268;
 class UnkStruct_ov027_020e84e0;
 #include "main/code_0200910c.h"
 
-struct Unk02026704Y;
-
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea474[8];
 /* pairs of a message and the number that goes with it */
@@ -19,7 +17,6 @@ void func_ov027_020e84f4(void *a0);
 
 class CRangerNetScene;
 struct Unk02016750;
-struct Unk02026704Y;
 struct Unk0226c0a4;
 
 struct Unk020e8de0B {

@@ -70,8 +70,8 @@ void CFieldMenuScene::func_ov016_020d19e0() {
     struct Unkov016_020d19e0Y sp28 = {7, 15, 127, 31, 7, 63, 127, 63, 7, 95, 127, 95, 7, 127, 127, 127, 78, 164};
     struct Unkov016_020d19e0X sp4 = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
-    func_0201734c((Unk02016c84Y *) &mUnk_14, 0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
-    func_02016c84((Unk02016c84Y *) &mUnk_14, 0, 0xa, sp4.mUnk_00[mUnk_2508]);
+    mUnk_14.func_0201734c(0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
+    mUnk_14.func_02016c84(0, 0xa, sp4.mUnk_00[mUnk_2508]);
 }
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
@@ -135,7 +135,7 @@ void CFieldMenuSuspendScene::LoadResource() {
 
 void CFieldMenuSuspendScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_02060010((u8 *) &mUnk_2398);
 }
@@ -143,7 +143,7 @@ void CFieldMenuSuspendScene::ReleaseResource() {
 s32 CFieldMenuSuspendScene::func_v2() {
     s32 v1;
 
-    func_02017f4c((Unk02017f7cY *) &mUnk_10, 0x1000);
+    mUnk_10.func_02017f4c(0x1000);
     ((UnkStruct_0206003c *) ((s32) &mUnk_2398))->func_0206003c();
     data_020b4da4.func_0201d5b4();
     v1 = mUnk_24e0;

@@ -49,39 +49,33 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     v2 = func_02062858(a1);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[0], a2);
     if (a2 == 5) {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x11, 0);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x12, 0x8f,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x12));
+        mUnk_04->func_02016d6c(1, 0x11, 0);
+        mUnk_04->func_0201734c(1, 0x12, 0x8f, mUnk_04->func_020174a8(1, 0x12));
     } else {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x11, 1);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x12, 0x9d,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x12));
+        mUnk_04->func_02016d6c(1, 0x11, 1);
+        mUnk_04->func_0201734c(1, 0x12, 0x9d, mUnk_04->func_020174a8(1, 0x12));
     }
     ::func_ov026_020d7cb0(this, 0, ((Unk020bd32c *) v1)->func_0205e068(v2), a2);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[1], a3);
     if (a3 == 5) {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x13, 0);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x14, 0x8f,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x14));
+        mUnk_04->func_02016d6c(1, 0x13, 0);
+        mUnk_04->func_0201734c(1, 0x14, 0x8f, mUnk_04->func_020174a8(1, 0x14));
     } else {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x13, 1);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x14, 0x9d,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x14));
+        mUnk_04->func_02016d6c(1, 0x13, 1);
+        mUnk_04->func_0201734c(1, 0x14, 0x9d, mUnk_04->func_020174a8(1, 0x14));
     }
     ::func_ov026_020d7cb0(this, 1, ((Unk020bd32c *) v1)->func_0205e0d0(v2), a3);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[2], a4);
     if (a4 == 5) {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x15, 0);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x16, 0x8f,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x16));
+        mUnk_04->func_02016d6c(1, 0x15, 0);
+        mUnk_04->func_0201734c(1, 0x16, 0x8f, mUnk_04->func_020174a8(1, 0x16));
     } else {
-        func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, 0x15, 1);
-        func_0201734c((struct Unk02016c84Y *) mUnk_04, 1, 0x16, 0x9d,
-                      func_020174a8((struct Unk02016c84Y *) mUnk_04, 1, 0x16));
+        mUnk_04->func_02016d6c(1, 0x15, 1);
+        mUnk_04->func_0201734c(1, 0x16, 0x9d, mUnk_04->func_020174a8(1, 0x16));
     }
     ::func_ov026_020d7cb0(this, 2, ((Unk020bd32c *) v1)->func_0205e138(v2), a4);
     v6 = (s32) data_020bd4c0.func_0205f578(v2);
-    v7 = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) a1, 7));
+    v7 = (struct Unk02042074 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042074(func_02041f84((u16) a1, 7));
     v8 = func_ov026_020d7d48((struct Unkov026_020d7d48 *) v6, a4);
     v9 = v7->mUnk_04 << 4;
     v10 = FX_Mul(v8 << 7, v9) >> 0xc;
@@ -98,9 +92,9 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0) {
-    func_02016fb8(a0->mUnk_04, 1, 0xc, 0);
-    func_02016fb8(a0->mUnk_04, 1, 0xe, 0);
-    func_02016fb8(a0->mUnk_04, 1, 0x10, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0xc, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0xe, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0x10, 0);
 }
 
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1) {
@@ -110,9 +104,9 @@ void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = a0->mUnk_04;
         if (v1 == a1) {
-            func_02016900(v2, 1, v1);
+            ((UnkStruct_02016094 *) v2)->func_02016900(1, v1);
         } else {
-            func_02016900(v2, 1, v1 + 3);
+            ((UnkStruct_02016094 *) v2)->func_02016900(1, v1 + 3);
         }
     }
 }
@@ -129,7 +123,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     v1 = data_020bd32c.func_0205e3b0();
     v2 = func_02062858(v1);
     v3 = (struct Unkov026_020d7d48 *) data_020bd4c0.func_0205f578(v2);
-    v4 = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) v1, 7));
+    v4 = (struct Unk02042074 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042074(func_02041f84((u16) v1, 7));
     v5 = func_ov026_020d7d48(v3, data_020bd32c.func_0205e138(v2)) << 7;
     v6 = v4->mUnk_04 << 4;
     v7 = FX_Mul(v5, v6) >> 0xc;
@@ -143,14 +137,14 @@ void func_ov026_020d7cb0(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
 
-    func_02016900((struct Unk02016900 *) a0->mUnk_04, 1, (a1 + 1) * 6);
+    a0->mUnk_04->func_02016900(1, (a1 + 1) * 6);
     if (a2 > 0) {
-        func_02016900((struct Unk02016900 *) a0->mUnk_04, 1, (a1 * 6 + 6) + a2);
+        a0->mUnk_04->func_02016900(1, (a1 * 6 + 6) + a2);
     }
     v2 = a1 + (a1 << 2) + 0x30;
     for (s32 v1 = 0; v1 < 5; v1++) {
         v3 = v1 >= a2 && v1 < a3;
-        func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, 1, v2 + v1, v3);
+        a0->mUnk_04->func_02016d6c(1, v2 + v1, v3);
     }
 }
 
@@ -186,7 +180,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {
     struct Unkov026_020d7db0Z *v3;
 
     v1 = &data_ov026_020e6d70;
-    for (v2 = 0; v2 < ((UnkStruct_0202272c *) v1)->func_0202272c(); v2++) {
+    for (v2 = 0; v2 < ((CCsv2BinData *) v1)->func_0202272c(); v2++) {
         v3 = (struct Unkov026_020d7db0Z *) v1->func_ov026_020da454(v2);
         if (v3->mUnk_00 == a1) {
             return v3->mUnk_06;
@@ -280,8 +274,8 @@ void CMultiPlayLevelUpScene::func_v22() {
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
     ((CMultiPlayMenuScene *) a0)->func_02062474(0x31, 0x30);
-    func_0200910c((void *) a0->mUnk_2398, 0x10000fe);
-    func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_10, 0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
+    a0->mUnk_2398->func_0200910c(0x10000fe);
+    a0->mUnk_10.func_02018354(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     v1 = data_020bd32c.func_0205c418(0);
     a0->mUnk_23c4 = v1;
     a0->mUnk_23c8 = func_02062858(v1);
@@ -326,7 +320,7 @@ void CMultiPlayLevelUpScene::func_v22() {
     a0->mUnk_249c = (Unkov026_020d1cd4Z *) v10;
     func_ov026_020d1790((struct Unkov026_020d1cd4Z *) a0->mUnk_249c, (void *) a0, (struct Unk02016c84Y *) &a0->mUnk_10,
                         (s32) 0, (s32) 0x2a, (s32) 0x2b);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 8, 0);
+    a0->mUnk_10.func_02016d6c(0, 8, 0);
     ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d90ec();
     ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d915c();
     a0->func_ov026_020d96e4();
@@ -399,24 +393,20 @@ void CMultiPlayLevelUpScene::func_v23() {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d8524() {
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x23, 0, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x24, 1, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x25, 2, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x26, 3, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x27, 4, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x28, 5, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x29, 6, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x23, 0, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x24, 1, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x25, 2, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x26, 3, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x27, 4, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x28, 5, 0x1000115, -1, -1);
+    mUnk_10.func_02016704(0, 0x29, 6, 0x1000115, -1, -1);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d864c() {
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x23,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 0x20), 0, 0, 3, 0, 0);
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x24,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 2), 0, 0, 0xb, 0, 0);
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x25,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 5), 0, 0, 0xb, 0, 0);
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x26,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 4), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x23, mUnk_2398->func_0200918c(0x10000fe, 0x20), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 0x24, mUnk_2398->func_0200918c(0x10000fe, 2), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x25, mUnk_2398->func_0200918c(0x10000fe, 5), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x26, mUnk_2398->func_0200918c(0x10000fe, 4), 0, 0, 0xb, 0, 0);
 }
 
 s32 func_ov026_020d8c58(...);
@@ -441,8 +431,7 @@ void CMultiPlayLevelUpScene::func_v24() {
                 ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d915c();
                 a0->func_ov026_020d9754();
             }
-        } else if (a0->func_ov026_020d8844() == 0 &&
-                   a0->func_ov026_020d8c58(func_0201692c((struct Unk020169a8Z *) &a0->mUnk_10, 1)) == 0 &&
+        } else if (a0->func_ov026_020d8844() == 0 && a0->func_ov026_020d8c58(a0->mUnk_10.func_0201692c(1)) == 0 &&
                    a0->func_ov026_020d9694() == 0 && func_ov026_020da01c((void *) a0) == 0) {
             func_ov026_020d9bbc(a0);
         }
@@ -465,7 +454,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
     } else if ((u16) (v2->mUnk_06 & 0x40) || (u16) (v2->mUnk_0a & 0x40)) {
         if (mUnk_2434 == 4) {
             if (mUnk_251c != 9) {
-                func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 8, 0);
+                mUnk_10.func_02016d6c(0, 8, 0);
             }
             func_ov026_020da188(4, 1);
             func_ov026_020d9500(2, 1, 0);
@@ -557,7 +546,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
         case 6:
             if (func_ov026_020d9dc4() == 0) {
                 func_020624f8(6);
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 6, 1);
+                mUnk_10.func_02016c84(0, 6, 1);
                 s32 v2 = mUnk_23c8 == data_020bd32c.func_0205e3d8();
                 if (v2 != 0) {
                     func_v27(-3);
@@ -573,7 +562,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_248c -= func_ov026_020d9c14(mUnk_2490);
                 mUnk_2490++;
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0, 1);
+                mUnk_10.func_02016c84(0, 0, 1);
                 mUnk_24a4[0] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -587,7 +576,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_2490--;
                 mUnk_248c += func_ov026_020d9c14(mUnk_2490);
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 1, 3);
+                mUnk_10.func_02016c84(0, 1, 3);
                 mUnk_24a4[1] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -601,7 +590,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_248c -= func_ov026_020d9c58(mUnk_2494);
                 mUnk_2494++;
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 2, 1);
+                mUnk_10.func_02016c84(0, 2, 1);
                 mUnk_24a4[2] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -615,7 +604,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_2494--;
                 mUnk_248c += func_ov026_020d9c58(mUnk_2494);
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 3, 3);
+                mUnk_10.func_02016c84(0, 3, 3);
                 mUnk_24a4[3] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -629,7 +618,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_248c -= func_ov026_020d9c9c(mUnk_2498);
                 mUnk_2498++;
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 4, 1);
+                mUnk_10.func_02016c84(0, 4, 1);
                 mUnk_24a4[4] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -643,7 +632,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 mUnk_2498--;
                 mUnk_248c += func_ov026_020d9c9c(mUnk_2498);
                 func_ov026_020d915c();
-                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 5, 3);
+                mUnk_10.func_02016c84(0, 5, 3);
                 mUnk_24a4[5] = 5;
             } else {
                 func_020624f8(0xe1);
@@ -700,8 +689,8 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
         } while (v3 > 9);
     }
     v6 = v2 > 0;
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x32, v6);
-    func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x32, v4, 0x2f);
+    mUnk_10.func_02016d6c(0, 0x32, v6);
+    mUnk_10.func_0201734c(0, 0x32, v4, 0x2f);
     v7 = mUnk_2490;
     if (v7 >= 5) {
         func_ov026_020d0c74((struct Unkov026_020d0c74Z *) mUnk_2474[0], 0x18);
@@ -722,28 +711,28 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
     }
     v10 = &mUnk_10;
     if (v7 >= 5) {
-        func_02016c84((struct Unk02016c84Y *) v10, 0, 0x1a, 0xb);
+        v10->func_02016c84(0, 0x1a, 0xb);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2480, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) v10, 0, 0x1a, 0xe);
+        v10->func_02016c84(0, 0x1a, 0xe);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2480, 1);
         func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2480, v7 + 1);
     }
     v11 = &mUnk_10;
     if (v8 >= 5) {
-        func_02016c84((struct Unk02016c84Y *) v11, 0, 0x1d, 0xb);
+        v11->func_02016c84(0, 0x1d, 0xb);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2484, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) v11, 0, 0x1d, 0xe);
+        v11->func_02016c84(0, 0x1d, 0xe);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2484, 1);
         func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2484, v8 + 1);
     }
     v12 = &mUnk_10;
     if (v9 >= 5) {
-        func_02016c84((struct Unk02016c84Y *) v12, 0, 0x20, 0xb);
+        v12->func_02016c84(0, 0x20, 0xb);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2488, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) v12, 0, 0x20, 0xe);
+        v12->func_02016c84(0, 0x20, 0xe);
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2488, 1);
         func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2488, v9 + 1);
     }
@@ -770,14 +759,6 @@ void CMultiPlayLevelUpScene::func_ov026_020d9424() {
     } while (v1 < 3);
 }
 
-struct Unkov026_020d9468Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-};
-
 struct Unk020d9468Rect {
     s32 x, y, w, h;
 };
@@ -794,10 +775,10 @@ static inline s32 inRect(u16 x, u16 y, struct Unk020d9468Obj *o, s32 i) {
     return 0;
 }
 s32 CMultiPlayLevelUpScene::func_ov026_020d9468() {
-    struct Unkov026_020d9468Z *v1;
+    CTouchPanel *v1;
     s32 v4;
 
-    v1 = (struct Unkov026_020d9468Z *) data_020aa19c.func_02001d9c();
+    v1 = data_020aa19c.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         s32 v2 = v1->mUnk_04;
         s32 v3 = v1->mUnk_06;
@@ -835,17 +816,15 @@ void CMultiPlayLevelUpScene::func_ov026_020d9584() {
 
     for (v1 = 0; v1 < 3; v1++) {
         if (v1 == mUnk_2434) {
-            func_02016750((struct Unk02016750 *) &mUnk_10, 0, v1 + 0x24,
-                          (void *) (s32) func_0200918c((void *) this->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
-                                                       data_ov026_020e6570[v1]),
-                          0, 0, 5, 0, 0);
-            func_02016900((struct Unk02016900 *) &mUnk_10, 0, v1 + 4);
+            mUnk_10.func_02016750(0, v1 + 0x24,
+                                  (void *) (s32) this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  0, 5, 0, 0);
+            mUnk_10.func_02016900(0, v1 + 4);
         } else {
-            func_02016750((struct Unk02016750 *) &mUnk_10, 0, v1 + 0x24,
-                          (void *) (s32) func_0200918c((void *) this->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
-                                                       data_ov026_020e6570[v1]),
-                          0, 0, 0xb, 0, 0);
-            func_02016900((struct Unk02016900 *) &mUnk_10, 0, v1 + 7);
+            mUnk_10.func_02016750(0, v1 + 0x24,
+                                  (void *) (s32) this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  0, 0xb, 0, 0);
+            mUnk_10.func_02016900(0, v1 + 7);
         }
         v4 = func_ov026_020d98fc(v1);
         func_ov026_020d9714(v1, v4, func_ov026_020d99a0(v1));
@@ -874,28 +853,25 @@ void CMultiPlayLevelUpScene::func_ov026_020d96e4() {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9714(s32 a1, s32 a2, s32 a3) {
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, a1 << 1, a2);
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, (a1 << 1) + 1, a3);
+    mUnk_10.func_02016d6c(0, a1 << 1, a2);
+    mUnk_10.func_02016d6c(0, (a1 << 1) + 1, a3);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9754() {
     s32 v1;
     s32 v2;
 
-    func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x29, 0);
+    mUnk_10.func_02016878(0, 0x29, 0);
     v1 = mUnk_2434;
     if (v1 == 4) {
         v2 = mUnk_251c;
         if (v2 == 6) {
-            func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x29,
-                          func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
+            mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, 0x24), 0, 0, 0xb, 0, 0);
         } else if (v2 == 7) {
-            func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x29,
-                          func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
+            mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, 0x25), 0, 0, 0xb, 0, 0);
         }
     } else {
-        func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x29,
-                      func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, v1 + 0x1d), 0, 0, 0xb, 0, 0);
+        mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, v1 + 0x1d), 0, 0, 0xb, 0, 0);
     }
     mUnk_24a0 = 3;
 }
@@ -904,7 +880,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d986c(s32 a1) {
     s32 v1;
 
     mUnk_24a0 = a1;
-    func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x29, 0);
+    mUnk_10.func_02016878(0, 0x29, 0);
     v1 = -1;
     if (a1 != 0) {
         if (a1 == 1) {
@@ -913,6 +889,5 @@ void CMultiPlayLevelUpScene::func_ov026_020d986c(s32 a1) {
     } else {
         v1 = 0x23;
     }
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x29,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000fe, v1), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 0x29, mUnk_2398->func_0200918c(0x10000fe, v1), 0, 0, 0xb, 0, 0);
 }

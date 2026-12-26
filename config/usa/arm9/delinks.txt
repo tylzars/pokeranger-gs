@@ -73,7 +73,6 @@ src/main/code_02004398.cpp:
 src/main/code_02004774.cpp:
     .text       start:0x02004774 end:0x02005188
     .bss        start:0x020aa6e8 end:0x020aa6ec
-    .data       start:0x020a1f10 end:0x020a1f24
 
 // provisional: file name and boundaries
 src/main/code_02005188.cpp:

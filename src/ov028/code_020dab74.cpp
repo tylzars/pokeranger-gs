@@ -276,7 +276,7 @@ void func_ov028_020db38c(s32 a0) {
     CBGText *v1;
     CBGText *v2;
     u16 *v3;
-    void *v4;
+    const char *v4;
     s32 i;
 
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
@@ -313,7 +313,7 @@ void func_ov028_020db38c(s32 a0) {
     func_0200a8f0(&b0);
     func_0200a900(&b0);
     func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700.mUnk_00, 0x10000e8);
-    v4 = func_0200918c(&data_020aa770, (Unk02026704Y *) 0x10000e8, 9);
+    v4 = data_020aa770.func_0200918c(0x10000e8, 9);
     ((CBGText *) v1)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);
     ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);

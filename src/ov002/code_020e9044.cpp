@@ -293,7 +293,7 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
     p1->mUnk_1f48->mUnk_18 = 1;
     ((CFieldUpper *) p1->mUnk_1f48)->func_ov002_021068a8(3, 1, 1, 0);
     func_0205daf4((&data_020bd32c),
-                  ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
+                  ((struct Unkov002_02117438_5 *) data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((CFieldActor *) p2, 0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
     data_ov002_021298b0.func_ov002_020ecc30((CFieldTouchable *) p2->mUnk_824);

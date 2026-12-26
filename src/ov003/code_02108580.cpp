@@ -85,8 +85,8 @@ s32 CSkyMenuState::func_ov003_02108580() {
     d = &data_020aa770;
     a = mUnk_10;
     for (s32 i = 0; i < mUnk_0c; i++) {
-        mUnk_b0.func_v3(0, 0, i * 16 + 1, 1, (const char *) func_0200918c(d, (Unk02026704Y *) 0x100010a, a[i].mUnk_04),
-                        0);
+        mUnk_b0.func_v3(0, 0, i * 16 + 1, 1,
+                        (const char *) ((UnkStruct_020aa770 *) d)->func_0200918c(0x100010a, a[i].mUnk_04), 0);
     }
     b = 0x2000;
     c = 0x100;
@@ -130,9 +130,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
             switch (func_ov003_02109000()) {
                 case 1:
                     mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 5,
-                                    (const char *) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x100010a,
-                                                                 mUnk_10[mUnk_fc].mUnk_04),
-                                    0);
+                                    (const char *) data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_978 = 20;
                     mUnk_04 = 7;
                     break;
@@ -177,8 +175,8 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
         case 7:
             mUnk_978--;
             if (mUnk_978 <= 0) {
-                func_0201df04((UnkStruct_0201c520 *) a, 0, mUnk_10[mUnk_fc].mUnk_04);
-                func_0201cccc(a, (Unk02026704Y *) 0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
+                ((UnkStruct_0201c520 *) a)->func_0201df04(0, mUnk_10[mUnk_fc].mUnk_04);
+                ((UnkStruct_0201c520 *) a)->func_0201cccc(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
                 mUnk_968 = 0;
                 mUnk_04 = 8;
             }
@@ -195,9 +193,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
                     mUnk_04 = 4;
                 } else {
                     mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 1,
-                                    (const char *) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x100010a,
-                                                                 mUnk_10[mUnk_fc].mUnk_04),
-                                    0);
+                                    (const char *) data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_968 = 0;
                     mUnk_04 = 9;
                 }
@@ -352,7 +348,7 @@ static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
 // non-matching: regs
 s32 CSkyMenuState::func_ov003_02109000() {
     s32 a = 0;
-    struct Unk02001d9c *b = data_020aa19c.func_02001d9c();
+    CTouchPanel *b = data_020aa19c.func_02001d9c();
 
     if (b->mUnk_0c != 0) {
         s16 e = 0x10;

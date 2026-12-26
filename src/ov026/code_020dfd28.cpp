@@ -134,8 +134,8 @@ void CMultiPlayQuestFailureScene::func_v22() {
     s32 v2;
 
     func_020624e4(0xd1);
-    func_0200910c(mUnk_2398, 0x10000f6);
-    func_0200910c(mUnk_2398, 0x10000ef);
+    mUnk_2398->func_0200910c(0x10000f6);
+    mUnk_2398->func_0200910c(0x10000ef);
     mUnk_10.func_02018354(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
     mUnk_10.func_02016704(1, 0, 0, 0x1000115, -1, -1);
     mUnk_10.func_02016704(1, 1, 1, 0x1000115, -1, -1);
@@ -143,18 +143,15 @@ void CMultiPlayQuestFailureScene::func_v22() {
     v1 = data_020b99f8;
     v2 = data_020b974c.mUnk_16f;
     if (v2 == 0xa) {
-        mUnk_10.func_02016750(1, 0, (const char *) func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, 0x1c), 0,
-                              0, 1, 0, 0);
-        mUnk_10.func_02016750(1, 1, (const char *) func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, 0x1d), 0,
-                              0, 1, 0, 0);
+        mUnk_10.func_02016750(1, 0, (const char *) mUnk_2398->func_0200918c(0x10000ef, 0x1c), 0, 0, 1, 0, 0);
+        mUnk_10.func_02016750(1, 1, (const char *) mUnk_2398->func_0200918c(0x10000ef, 0x1d), 0, 0, 1, 0, 0);
     } else {
         if (v2 == 4 || v2 == 9) {
-            mUnk_10.func_02016750(1, 1, (const char *) func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, 3),
-                                  0, 0, 1, 0, 0);
+            mUnk_10.func_02016750(1, 1, (const char *) mUnk_2398->func_0200918c(0x10000ef, 3), 0, 0, 1, 0, 0);
         } else {
             s32 v3;
             char *v4;
-            void *v5;
+            const char *v5;
             char b1[40];
 
             v3 = v2;
@@ -162,7 +159,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
                 v3 = v2 - 5;
             }
             v4 = v1->func_020445fc(v3);
-            v5 = func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, 1);
+            v5 = ((UnkStruct_020aa770 *) mUnk_2398)->func_0200918c(0x10000ef, 1);
             switch (data_020bd32c.func_0205eb40()) {
                 case 2:
                 case 4:
@@ -174,8 +171,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
                     break;
             }
             mUnk_10.func_02016750(1, 0, b1, 0, 0, 1, 0, 0);
-            mUnk_10.func_02016750(1, 1, (const char *) func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, 2),
-                                  0, 0, 1, 0, 0);
+            mUnk_10.func_02016750(1, 1, (const char *) mUnk_2398->func_0200918c(0x10000ef, 2), 0, 0, 1, 0, 0);
         }
         BOOL v6 = func_ov026_020dff28_inline(v2);
         BOOL v7 = func_ov026_020dff28_inline2(v2);
@@ -191,9 +187,7 @@ void CMultiPlayQuestFailureScene::func_v22() {
         } else if (v9) {
             v10 = 0x6a;
         }
-        mUnk_10.func_02016750(
-            1, 3, (const char *) func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000ef, v10 + mUnk_2454), 0, 0, 1,
-            0, 0);
+        mUnk_10.func_02016750(1, 3, (const char *) mUnk_2398->func_0200918c(0x10000ef, v10 + mUnk_2454), 0, 0, 1, 0, 0);
     }
     mUnk_10.func_02016d6c(1, 4, 0);
     mUnk_23c4 = new UnkStruct_02016094();

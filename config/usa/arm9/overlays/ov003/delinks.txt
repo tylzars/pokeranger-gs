@@ -334,7 +334,6 @@ src/ov003/code_020fcbec.cpp:
     .init       start:0x0211a094 end:0x0211a0a8
     .ctor       start:0x0211a704 end:0x0211a708
     .data       start:0x0211c578 end:0x0211c5c0
-    .bss        start:0x021227ec end:0x02122810
 
 // provisional: file name and boundaries
 src/ov003/code_020fcd54.cpp:
@@ -774,7 +773,6 @@ src/ov003/code_0211a490.cpp:
 src/ov003/code_0211a4bc.cpp:
     .init       start:0x0211a4bc end:0x0211a4e8
     .ctor       start:0x0211a738 end:0x0211a73c
-    .bss        start:0x021258d0 end:0x021260e0
 
 // provisional: file name and boundaries
 src/ov003/code_0211a4e8.cpp:

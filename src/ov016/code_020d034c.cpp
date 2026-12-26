@@ -35,91 +35,74 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_24f8 = v2 & 8;
     a0->mUnk_24fc = v2 & 0x10;
     a0->mUnk_2500 = v2 & 0x20;
-    func_0200910c((void *) v1, 0x10000e5);
+    v1->func_0200910c(0x10000e5);
     a0->mUnk_10 = 0;
     a0->mUnk_2504 = -1;
     ((UnkStruct_02016094 *) &a0->mUnk_14)->func_0201620c(1, 0);
-    func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_14, 0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
-    func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, 1, data_020bd32c.func_0205c3a4_inline2());
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);
+    a0->mUnk_14.func_02018354(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
+    a0->mUnk_14.func_02016c84(0, 1, data_020bd32c.func_0205c3a4_inline2());
+    a0->mUnk_14.func_02016d6c(0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);
     if (a0->mUnk_24e8 == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 4, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x12);
+        a0->mUnk_14.func_02016d6c(0, 4, 0);
+        a0->mUnk_14.func_02016900(0, 0x12);
     }
     if (a0->mUnk_24ec == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 5, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x13);
+        a0->mUnk_14.func_02016d6c(0, 5, 0);
+        a0->mUnk_14.func_02016900(0, 0x13);
     }
     if (a0->mUnk_24f0 == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 6, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x14);
+        a0->mUnk_14.func_02016d6c(0, 6, 0);
+        a0->mUnk_14.func_02016900(0, 0x14);
     }
     if (a0->mUnk_24f4 == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 7, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x15);
+        a0->mUnk_14.func_02016d6c(0, 7, 0);
+        a0->mUnk_14.func_02016900(0, 0x15);
     }
     if (a0->mUnk_24f8 == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 8, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x16);
+        a0->mUnk_14.func_02016d6c(0, 8, 0);
+        a0->mUnk_14.func_02016900(0, 0x16);
     }
     if (a0->mUnk_24fc == 0) {
-        func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 9, 0);
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x17);
+        a0->mUnk_14.func_02016d6c(0, 9, 0);
+        a0->mUnk_14.func_02016900(0, 0x17);
     }
     if (a0->mUnk_2500 == 0) {
-        func_02016900((struct Unk02016900 *) &a0->mUnk_14, 0, 0x18);
+        a0->mUnk_14.func_02016900(0, 0x18);
     }
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0xb, 0, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0xc, 1, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0xd, 2, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0xe, 3, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0xf, 4, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0x10, 5, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0x11, 6, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0x12, 7, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0x13, 8, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_14, 0, 0x14, 9, 0x1000115, -1, -1);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0xb,
-                  (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 1), 0x2a, 0, 1, 1, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0xc,
-                  (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 3), 0x28, 0, 1, 1, 0);
+    a0->mUnk_14.func_02016704(0, 0xb, 0, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0xc, 1, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0xd, 2, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0xe, 3, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0xf, 4, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0x10, 5, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0x11, 6, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0x12, 7, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0x13, 8, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016704(0, 0x14, 9, 0x1000115, -1, -1);
+    a0->mUnk_14.func_02016750(0, 0xb, (void *) (s32) v1->func_0200918c(0x10000e5, 1), 0x2a, 0, 1, 1, 0);
+    a0->mUnk_14.func_02016750(0, 0xc, (void *) (s32) v1->func_0200918c(0x10000e5, 3), 0x28, 0, 1, 1, 0);
     if (a0->mUnk_24e8 != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0xd,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 2), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0xd, (void *) (s32) v1->func_0200918c(0x10000e5, 2), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24ec != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0xe,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 9), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0xe, (void *) (s32) v1->func_0200918c(0x10000e5, 9), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f0 != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0xf,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 4), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0xf, (void *) (s32) v1->func_0200918c(0x10000e5, 4), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f4 != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0x10,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 5), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0x10, (void *) (s32) v1->func_0200918c(0x10000e5, 5), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24f8 != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0x11,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 6), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0x11, (void *) (s32) v1->func_0200918c(0x10000e5, 6), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_24fc != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0x12,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 7), 0x28, 0, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0x12, (void *) (s32) v1->func_0200918c(0x10000e5, 7), 0x28, 0, 1, 1, 0);
     }
     if (a0->mUnk_2500 != 0) {
-        func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0x13,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 8), 0x29, 6, 1, 1,
-                      0);
+        a0->mUnk_14.func_02016750(0, 0x13, (void *) (s32) v1->func_0200918c(0x10000e5, 8), 0x29, 6, 1, 1, 0);
     }
-    func_02016750((struct Unk02016750 *) &a0->mUnk_14, 0, 0x14,
-                  (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
+    a0->mUnk_14.func_02016750(0, 0x14, (void *) (s32) v1->func_0200918c(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
     a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
     ((CFieldMenuScene *) (((s32) a0)))->func_ov016_020d19e0();

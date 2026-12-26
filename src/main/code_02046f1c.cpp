@@ -17,6 +17,7 @@
 #include "code_02079d64.h"
 #include "unk_virtuals.h"
 #include "ov026/code_020e5758_ov026.h"
+#include "main/code_0205f000.h"
 
 class UnkStruct_020422a4 *data_020b99f8;
 
@@ -84,8 +85,7 @@ void CCommuScene::func_02046f1c(CMultiPlayQuestResultScene *a1) {
     a1->func_ov026_020e0fc4(data_020b874c.mUnk_f94);
     a1->func_ov026_020e0fdc(data_020b874c.mUnk_20);
     a1->func_ov026_020e1034(((s16 *) data_020b96f8)[v2]);
-    a1->func_ov026_020e101c(
-        ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))->mUnk_04);
+    a1->func_ov026_020e101c(((struct Unk020472ecS *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_04);
     v5 = 3;
     switch (v2) {
         case 0:
@@ -101,8 +101,7 @@ void CCommuScene::func_02046f1c(CMultiPlayQuestResultScene *a1) {
             break;
     }
     a1->func_ov026_020e0ff4(v5);
-    v6 = ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))
-             ->mUnk_0e[v2];
+    v6 = ((struct Unk020472ecS *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_0e[v2];
     if (v1 <= 0) {
         v6 = 0;
     }
@@ -210,8 +209,7 @@ void CCommuScene::func_020472ec() {
             } while (v3 < data_020b874c.mUnk_fb4[v6->vfunc_74()].mUnk_18);
         }
         data_020c1c74.mUnk_2c =
-            ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))
-                ->mUnk_0e[v2] +
+            ((struct Unk020472ecS *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20))->mUnk_0e[v2] +
             data_020b974c.mUnk_190;
     }
     v7 = data_020b99f4.mUnk_04;

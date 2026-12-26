@@ -274,7 +274,7 @@ s32 func_ov003_020e1a78(CCapturePlayer *a0, Unk02003a90_2 *a1) {
         return 0;
     }
     v4 = 0;
-    v4 = func_020031ac(&sp0) <= (s32) (((s64) v3 * v3 + 0x800) >> 12) ? 1 : v4;
+    v4 = sp0.func_020031ac() <= (s32) (((s64) v3 * v3 + 0x800) >> 12) ? 1 : v4;
     return v4;
 }
 

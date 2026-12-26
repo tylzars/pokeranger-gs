@@ -66,9 +66,9 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     v1->mUnk_23bc = v3->mUnk_30;
     v1->mUnk_23c0 = v3->mUnk_2e;
     v1->mUnk_23d8 = func_ov002_0210a808_inline_j()->mUnk_1af8 ^ func_ov002_0210a808_inline_j()->mUnk_1db8;
-    v1->mUnk_23dc = func_0205f640(data_020bd4e8, v1->mUnk_23d8);
-    v1->mUnk_23e0 = func_0205f660((struct Unk0202272c *) data_020bd4e8, v1->mUnk_23d8);
-    v1->mUnk_23e4 = func_0205f698(data_020bd4e8, v1->mUnk_23d8);
+    v1->mUnk_23dc = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(v1->mUnk_23d8);
+    v1->mUnk_23e0 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f660(v1->mUnk_23d8);
+    v1->mUnk_23e4 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f698(v1->mUnk_23d8);
     v1->mUnk_23e8 = func_ov002_0210a808_inline_j()->mUnk_1af4 ^ func_ov002_0210a808_inline_j()->mUnk_1dbc;
     if (v1->mUnk_23e8 >= v1->mUnk_23e4) {
         v1->mUnk_23e8 = v1->mUnk_23e4 > 0 ? v1->mUnk_23e4 - 1 : 0;

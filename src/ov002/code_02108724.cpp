@@ -49,12 +49,12 @@ s32 CFieldUpperSingle::func_v7() {
     u32 v3;
     s32 v4;
 
-    func_02017f4c((struct Unk02017f7cY *) a0->mUnk_08, 0x1000);
+    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02017f4c(0x1000);
     if (a0->mUnk_2394 == 6) {
         if (a0->mUnk_239c == 0 && data_020b61b0.func_02022664(1) == 0) {
             v1 = a0->mUnk_2398;
             if (v1 >= 0) {
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, v1, 1);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, v1, 1);
             }
             a0->mUnk_239c = 1;
         }
@@ -64,34 +64,34 @@ s32 CFieldUpperSingle::func_v7() {
         } else if (v2 == 0x1e) {
             if (a0->mUnk_2398 >= 0) {
                 data_020b617c.func_0202208c(5);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, a0->mUnk_2398, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, a0->mUnk_2398, 2);
             }
             a0->mUnk_23a0 = a0->mUnk_23a0 | (1 << a0->mUnk_2398);
             v3 = ((struct Unkov002_02108724X *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
             if (v3 == 0x21) {
                 v4 = a0->mUnk_23a0;
                 if ((v4 & 0x1f) == 0x1f) {
-                    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 1);
-                    func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 6);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, 5, 1);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 5, 6);
                 } else if ((v4 & 0xf) == 0xf) {
-                    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 1);
-                    func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 5);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, 5, 1);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 5, 5);
                 } else if ((v4 & 7) == 7) {
-                    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 1);
-                    func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 4);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, 5, 1);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 5, 4);
                 } else if ((v4 & 3) == 3) {
-                    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 1);
-                    func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 3);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, 5, 1);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 5, 3);
                 } else {
-                    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 0);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016d6c(1, 5, 0);
                 }
             } else if (v3 > 0x21) {
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 0, 2);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 1, 2);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 2, 2);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 3, 2);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 4, 2);
-                func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, 5, 6);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 0, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 1, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 2, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 3, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 4, 2);
+                ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c84(1, 5, 6);
             }
             a0->mUnk_239c = 0x1f;
         }
@@ -137,7 +137,7 @@ void CFieldUpperPokemon::func_v6() {
 }
 
 s32 CFieldUpperPokemon::func_v7() {
-    func_02017f4c((struct Unk02017f7cY *) &mUnk_40, 0x1000);
+    mUnk_40.func_02017f4c(0x1000);
     return -2;
 }
 

@@ -323,7 +323,7 @@ void UnkStruct_020287f4::func_020266dc(s32 a1, s32 a2) {
     func_02026468(0, a1, a2);
 }
 
-void UnkStruct_020287f4::func_02026704(s32 a1, struct Unk02026704Y *a2, void *a3) {
+void UnkStruct_020287f4::func_02026704(s32 a1, u32 a2, void *a3) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x20; v1++) {

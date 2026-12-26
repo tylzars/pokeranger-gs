@@ -26,48 +26,41 @@ void CStylerCustomScene::func_ov018_020d190c(s32 a1, s32 a2) {
                190, 95, 219, 95, 190, 111, 219, 111, 190, 127, 219, 127, 29,  146, 141, 146};
     if (v1 != a2) {
         if (v1 >= 0 && v1 < 7) {
-            func_02016900((struct Unk02016900 *) &self->mUnk_30, 0, v1 + 0xd);
-            func_02016750((struct Unk02016750 *) &self->mUnk_30, 0, v1 + 0x48,
-                          (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, v1 + 2)), 2,
-                          1, 0xb, 0, 0);
-            func_02016900((struct Unk02016900 *) &self->mUnk_30, 1, v1);
-            func_02016750((struct Unk02016750 *) &self->mUnk_30, 1, v1 + 0x2c,
-                          (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, v1 + 0x16)),
-                          5, 1, 1, 0, 0);
+            self->mUnk_30.func_02016900(0, v1 + 0xd);
+            self->mUnk_30.func_02016750(
+                0, v1 + 0x48, (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, v1 + 2)), 2, 1, 0xb, 0, 0);
+            self->mUnk_30.func_02016900(1, v1);
+            self->mUnk_30.func_02016750(
+                1, v1 + 0x2c, (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, v1 + 0x16)), 5, 1, 1, 0, 0);
         }
         if (a2 < 7) {
-            func_02016900((struct Unk02016900 *) &self->mUnk_30, 0, (s32) a2 + 6);
-            func_02016750(
-                (struct Unk02016750 *) &self->mUnk_30, 0, (s32) a2 + 0x48,
-                (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, (s32) a2 + 2)), 2, 1,
-                5, 0, 0);
-            func_02016900((struct Unk02016900 *) &self->mUnk_30, 1, (s32) a2 + 7);
-            func_02016750(
-                (struct Unk02016750 *) &self->mUnk_30, 1, (s32) a2 + 0x2c,
-                (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, (s32) a2 + 0x16)), 5,
-                1, 5, 0, 0);
+            self->mUnk_30.func_02016900(0, (s32) a2 + 6);
+            self->mUnk_30.func_02016750(0, (s32) a2 + 0x48,
+                                        (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, (s32) a2 + 2)), 2, 1,
+                                        5, 0, 0);
+            self->mUnk_30.func_02016900(1, (s32) a2 + 7);
+            self->mUnk_30.func_02016750(1, (s32) a2 + 0x2c,
+                                        (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, (s32) a2 + 0x16)), 5,
+                                        1, 5, 0, 0);
         }
     }
     if (a2 < 7) {
-        func_02016c84((struct Unk02016c84Y *) &self->mUnk_30, 0, 0xf, 0);
+        self->mUnk_30.func_02016c84(0, 0xf, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) &self->mUnk_30, 0, 0xf, 1);
+        self->mUnk_30.func_02016c84(0, 0xf, 1);
     }
-    func_0201734c((struct Unk02016c84Y *) &self->mUnk_30, 0, 0xf, t.m[a2][a1].a, t.m[a2][a1].b);
+    self->mUnk_30.func_0201734c(0, 0xf, t.m[a2][a1].a, t.m[a2][a1].b);
     self->mUnk_14 = a1;
     self->mUnk_18 = a2;
-    func_02016878((struct Unk02016750 *) &self->mUnk_30, 0, 0x52, 0);
+    self->mUnk_30.func_02016878(0, 0x52, 0);
     v4 = self->mUnk_18;
     if (v4 < 7) {
-        func_02016750((struct Unk02016750 *) &self->mUnk_30, 0, 0x52,
-                      (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, v4 + 0xb)), 2,
-                      5, 0xb, 0, 0);
+        self->mUnk_30.func_02016750(0, 0x52, (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, v4 + 0xb)), 2, 5,
+                                    0xb, 0, 0);
         return;
     }
-    func_02016750(
-        (struct Unk02016750 *) &self->mUnk_30, 0, 0x52,
-        (void *) ((s32) func_0200918c(self->mUnk_23bc, (struct Unk02026704Y *) 0x10000e7, v4 + 0xb + self->mUnk_14)), 2,
-        5, 0xb, 0, 0);
+    self->mUnk_30.func_02016750(
+        0, 0x52, (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, v4 + 0xb + self->mUnk_14)), 2, 5, 0xb, 0, 0);
 }
 
 struct Unkov018_020d1be0A {
@@ -90,7 +83,7 @@ static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a
 
 s32 CStylerCustomScene::func_ov018_020d1be0() {
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
-    struct Unk02001d9c *t = (struct Unk02001d9c *) data_020aa19c.func_02001d9c();
+    CTouchPanel *t = data_020aa19c.func_02001d9c();
 
     s32 v1 = -1;
     s32 v2 = -1;

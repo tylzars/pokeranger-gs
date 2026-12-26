@@ -38,6 +38,8 @@ public:
     s32 func_ov018_020d3f70(s32 a1);
     void func_ov018_020d3fcc();
     void func_ov018_020d0e5c();
+    void func_ov018_020d2cd4();
+    void func_ov018_020d2a0c();
     void func_ov018_020d190c(s32 a1, s32 a2);
 
     /* 0010 */ s32 mUnk_10;
@@ -51,20 +53,8 @@ public:
     /* 0030 */ UnkStruct_02016094 mUnk_30;
     /* 23b8 */ UnkStruct_020b617c *mUnk_23b8;
     /* 23bc */ UnkStruct_020aa770 *mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ s32 mUnk_23d0;
-    /* 23d4 */ s32 mUnk_23d4;
-    /* 23d8 */ s32 mUnk_23d8;
-    /* 23dc */ s32 mUnk_23dc;
-    /* 23e0 */ s32 mUnk_23e0;
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
+    /* 23c0 */ s32 mUnk_23c0[7];
+    /* 23dc */ s32 mUnk_23dc[7];
     /* 23f8 */ s32 mUnk_23f8;
     /* 23fc */ s32 mUnk_23fc;
     /* 2400 */ s32 mUnk_2400;

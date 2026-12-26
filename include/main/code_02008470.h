@@ -148,5 +148,3 @@ void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1);
 s32 func_02009008(struct Unk02008f0c *a0, s32 a1);
-void func_02009094(struct Unk02009064 *a0);
-struct Unk02009064 *func_020090dc(struct Unk02009064 *a0, s32 a1);

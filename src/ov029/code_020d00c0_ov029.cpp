@@ -153,11 +153,11 @@ void CMultiPlayToFieldScene::LoadResource() {
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mUnk_2c;
         s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
-        s32 *v7 = (s32 *) func_0205f634((struct Unk0202272c *) data_020bd4e8, v5);
+        s32 *v7 = (s32 *) ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f634(v5);
         while (v7 != NULL && *v7 > 0 && v6 >= *v7) {
             v6 -= *v7;
             v5++;
-            v7 = (s32 *) func_0205f634((struct Unk0202272c *) data_020bd4e8, v5);
+            v7 = (s32 *) ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f634(v5);
         }
         if (*v7 <= 0) {
             v6 = 0;
@@ -237,8 +237,8 @@ void CMultiPlayToFieldScene::LoadResource() {
     mUnk_10.func_0200a8f0();
     mUnk_10.func_0200a900();
     data_020b4da4.func_0201c65c(1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
     data_020bd32c.func_0205e43c(NULL, NULL);
@@ -284,7 +284,7 @@ void CMultiPlayToFieldScene::InitGraphics() {
 
 void CMultiPlayToFieldScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }
 
 s32 CMultiPlayToFieldScene::func_v2() {

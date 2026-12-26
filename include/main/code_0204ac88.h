@@ -6,8 +6,6 @@
 #include "code_020865dc.h"
 #include "main/code_020422a4.h"
 
-struct Unk02002150Z;
-struct Unk0202272c;
 struct Unk0204b1b4;
 struct Unk0204b68c;
 class UnkStruct_0204b7b4;
@@ -123,5 +121,3 @@ struct Unk020ba700 *func_0204b42c(u8 a0);
 void func_0204b440(s32 (*a0)(...));
 void func_0204b450(void);
 void func_0204b478(s32 a0);
-void func_0204b880(struct Unk0202272c *a0);
-void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);

@@ -108,11 +108,11 @@ struct Unk020b617c_52 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
         }
         mUnk_2274 = mUnk_2274 + 1;
         mUnk_2254[v1] = a1;
-        v3 = (Unk020b617c_52 *) func_0200910c((void *) &data_020aa770, a1);
-        if (func_0200937c((Unk02009370 *) v3) == 1) {
+        v3 = (Unk020b617c_52 *) data_020aa770.func_0200910c(a1);
+        if (((Unk02009064 *) v3)->func_0200937c() == 1) {
             return v3;
         }
-        mUnk_2278 = (Unk02009370 *) v3;
+        mUnk_2278 = (Unk02009064 *) v3;
     }
     return 0;
 }

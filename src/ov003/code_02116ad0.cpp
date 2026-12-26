@@ -109,7 +109,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             to.mUnk_00 = px - 0x100000;
             to.mUnk_04 = py;
             func_v10(&to);
-            func_02013d90((struct Unk02013d90 *) &mUnk_f0, 0x8000, 0x1e, 0);
+            mUnk_f0.func_02013d90(0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             mUnk_3ffc = 0;
             mUnk_21a = 0;
@@ -134,7 +134,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     Unk020031ac delta;
     delta.mUnk_00 = 0x80000 - v11;
     delta.mUnk_04 = 0x60000 - v12;
-    if (func_020031ac(&delta) <= 0x1000) {
+    if (delta.func_020031ac() <= 0x1000) {
         to.mUnk_00 = 0x80000;
         to.mUnk_04 = 0x60000;
     } else {

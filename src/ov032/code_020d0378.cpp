@@ -61,7 +61,7 @@ void CDownloadMissionRestartScene::LoadResource() {
         mUnk_14 = -1;
         return;
     }
-    func_0205f364(((u8 *) &data_020bd3f4), mUnk_14 + 0x2d);
+    ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(mUnk_14 + 0x2d);
     mUnk_10 = 0;
     data_020b4da4.func_0201c65c(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
@@ -89,7 +89,7 @@ void CDownloadMissionRestartScene::ReleaseResource() {
         return;
     }
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }
 
 struct Unk020b6208_4 {
@@ -146,7 +146,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             return 1;
         case 3:
             func_02022a6c((struct Unk020228b8 *) (func_020227d8()), mUnk_14 + 2);
-            func_0201cccc(v1, (struct Unk02026704Y *) 0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
+            ((UnkStruct_0201c520 *) v1)->func_0201cccc(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 4;
@@ -167,7 +167,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             mUnk_10 = 9;
             break;
         case 7:
-            func_0201cccc(v1, (struct Unk02026704Y *) 0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            ((UnkStruct_0201c520 *) v1)->func_0201cccc(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 8;

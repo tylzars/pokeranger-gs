@@ -239,7 +239,7 @@ void func_ov002_0210fa18(CCommuContext *a0) {
     s32 v9;
     CActor *v11;
     v1 = data_020b99f8;
-    v2 = (struct Unk020441bcY *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+    v2 = (struct Unk020441bcY *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     v3 = func_020441bc((struct Unk020441bcZ *) v1, v2->mUnk_08);
     v4 = data_020b974c.mUnk_24;
     if (data_020b61b0.func_02022664(0) == 0) {
@@ -348,10 +348,10 @@ void func_ov002_0210fc08(CCommuContext *a0) {
         v6 = &data_020b8878[v2];
         if (!(v6->mUnk_210 & 1)) {
             v6->mUnk_210 |= 1;
-            a0->func_ov002_0210ff64(((struct Unk020441bcY *) ((struct Unk020441bcY * (*) (...))
-                                                                  func_0204b8b8)(&data_020bcf34, data_020b874c.mUnk_20))
-                                        ->mUnk_04,
-                                    0, 1);
+            a0->func_ov002_0210ff64(
+                ((struct Unk020441bcY *) ((struct Unk020441bcY *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)))
+                    ->mUnk_04,
+                0, 1);
             a0->mUnk_2384 = 1;
             return;
         }

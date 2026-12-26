@@ -177,7 +177,7 @@ void func_ov002_020d3d10(s32 a0) {
     Unk020031ac diff;
     diff.mUnk_00 = func_02003228(line->mUnk_0c - line->mUnk_04);
     diff.mUnk_04 = func_02003228(line->mUnk_10 - line->mUnk_08);
-    s32 distance = FX_Sqrt(func_020031ac(&diff));
+    s32 distance = FX_Sqrt(diff.func_020031ac());
     line->mUnk_1c = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
     if (line->mUnk_1c >= 0x10) {
         line->mUnk_1c = 0x10;

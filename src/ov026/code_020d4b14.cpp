@@ -145,7 +145,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
             break;
         case 0xd:
             ((CMultiPlayMenuScene *) this)->func_020624f8(0xe6);
-            func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0xd, v1);
+            mUnk_10.func_02016c84(0, 0xd, v1);
             if (mUnk_2400 == 1) {
                 func_ov026_020d54d0(mUnk_25e4 - 2);
             } else {
@@ -155,7 +155,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4f2c(s32 a1) {
             break;
         case 0:
             ((CMultiPlayMenuScene *) this)->func_020624f8(6);
-            func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0, v1);
+            mUnk_10.func_02016c84(0, 0, v1);
             func_ov026_020d664c();
             func_v27(v1);
             break;
@@ -183,11 +183,11 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
             return;
         }
         ((CMultiPlayMenuScene *) this)->func_020624f8(4);
-        func_02016900((struct Unk02016900 *) &mUnk_10, 0, 0x4f);
-        func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x10, 0x10, 0xa9);
+        mUnk_10.func_02016900(0, 0x4f);
+        mUnk_10.func_0201734c(0, 0x10, 0x10, 0xa9);
         data_020bd32c.func_0205c4b0(0, (s16) mUnk_23e0[mUnk_23dc]);
-        data_020bd32c.func_0205c4b0(1, (s16) func_02017d1c((struct Unk02017d1c *) &mUnk_10));
-        data_020bd32c.func_0205c4b0(2, (s16) func_02017d3c((struct Unk02017d3c *) &mUnk_10));
+        data_020bd32c.func_0205c4b0(1, (s16) mUnk_10.func_02017d1c());
+        data_020bd32c.func_0205c4b0(2, (s16) mUnk_10.func_02017d3c());
         data_020bd32c.func_0205c4b0(3, (s16) mUnk_23f0);
         data_020bd32c.func_0205c4b0(4, (s16) mUnk_23f4);
         data_020bd32c.func_0205c4b0(5, (s16) mUnk_23dc);
@@ -197,8 +197,8 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d50d8(s32 a1) {
             return;
         }
         ((CMultiPlayMenuScene *) this)->func_020624f8(5);
-        func_02016900((struct Unk02016900 *) &mUnk_10, 0, 0x52);
-        func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x11, 0xa0, 0xa9);
+        mUnk_10.func_02016900(0, 0x52);
+        mUnk_10.func_0201734c(0, 0x11, 0xa0, 0xa9);
         data_020bd32c.func_0205e2f0(func_02062858(mUnk_23e0[mUnk_23dc]));
         func_ov026_020d664c();
         func_v27(1);

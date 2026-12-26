@@ -37,26 +37,23 @@
 #include "registers.h"
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
-    func_02016d6c((Unk02016c84Y *) &mUnk_10, 0, 0xe, 1);
+    mUnk_10.func_02016d6c(0, 0xe, 1);
     mUnk_25d0->func_ov026_020d1478(1);
-    func_02016750((Unk02016750 *) &mUnk_10, 0, 6, func_0200918c((void *) mUnk_2398, (Unk02026704Y *) 0x10000f6, 1), 0,
-                  0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 6, mUnk_2398->func_0200918c(0x10000f6, 1), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
     (this->mUnk_25c8)->func_ov026_020d070c(1);
-    func_02016750((Unk02016750 *) &mUnk_10, 0, 7,
-                  (void *) (s32) func_0200918c((void *) mUnk_2398, (Unk02026704Y *) 0x10000f6, 2), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 7, (void *) (s32) mUnk_2398->func_0200918c(0x10000f6, 2), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
     (this->mUnk_25cc)->func_ov026_020d0c50(1);
-    func_02016750((Unk02016750 *) &mUnk_10, 0, 8,
-                  (void *) (s32) func_0200918c((void *) mUnk_2398, (Unk02026704Y *) 0x10000f6, 0x11), 0, 0, 3, 0, 0);
+    mUnk_10.func_02016750(0, 8, (void *) (s32) mUnk_2398->func_0200918c(0x10000f6, 0x11), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2b54() {
-    func_02016c84((Unk02016c84Y *) &mUnk_10, 0, 0x20, 0);
+    mUnk_10.func_02016c84(0, 0x20, 0);
 }
 
 class UnkStruct_020422a4;
@@ -111,7 +108,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s3
         } while (v1 < a3);
     }
     mUnk_6c = a3;
-    func_02018354((Unk02018354Y_2 *) mUnk_04, 1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
+    mUnk_04->func_02018354(1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
     func_ov026_020e3294();
     func_ov026_020e335c();
     func_ov026_020e34a8();
@@ -180,20 +177,20 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             mUnk_04->func_02019218(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);
             v14 = v12->mUnk_32 << 2;
             mUnk_04->func_02019218(1, mUnk_90[v4], v14 + 0xe02, v14 + 0xe01, v14 + 0xe03, v14 + 0xe04, -2);
-            func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v4 + 4, 1);
+            mUnk_04->func_02016fb8(1, v4 + 4, 1);
             mUnk_04->func_0201734c(1, v4 + 4, v1, v2);
-            func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v4 + 0xc, 1);
+            mUnk_04->func_02016fb8(1, v4 + 0xc, 1);
             mUnk_04->func_0201734c(1, v4 + 0xc, v1 + 0x18, v2);
             mUnk_04->func_02016d6c(1, v4 + 0x14, data_020bd32c.func_0205dff8(v11) == 0);
             mUnk_04->func_0201734c(1, v4 + 0x14, v1 + 0x10, v2 + 4);
             if (v5 == a1) {
                 func_02017090((Unk02017090Y *) mUnk_04, 1, v4 + 4);
                 func_02017090((Unk02017090Y *) mUnk_04, 1, v4 + 0xc);
-                func_02016ed0((Unk02016c84Y *) mUnk_04, 1, v4 + 0x14);
+                mUnk_04->func_02016ed0(1, v4 + 0x14);
             } else {
                 func_0201704c((Unk0201704cX *) mUnk_04, 1, v4 + 4);
                 func_0201704c((Unk0201704cX *) mUnk_04, 1, v4 + 0xc);
-                func_02016e8c((Unk02016c84Y *) mUnk_04, 1, v4 + 0x14);
+                mUnk_04->func_02016e8c(1, v4 + 0x14);
             }
             func_ov026_020e3550(v7, v1 / 8, v2 / 8);
             v4++;
@@ -203,8 +200,8 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
         v2 = 0x38;
     }
     for (; v4 < 8; v4++) {
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v4 + 4, 0);
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v4 + 0xc, 0);
+        mUnk_04->func_02016fb8(1, v4 + 4, 0);
+        mUnk_04->func_02016fb8(1, v4 + 0xc, 0);
         mUnk_04->func_02016d6c(1, v4 + 0x14, 0);
     }
     mUnk_b4 = a1;
@@ -216,8 +213,8 @@ void CMultiPlaySealInfo::func_ov026_020e3220() {
 
     func_ov026_020e3504();
     for (v1 = 0; v1 < 8; v1++) {
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v1 + 4, 0);
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, v1 + 0xc, 0);
+        mUnk_04->func_02016fb8(1, v1 + 4, 0);
+        mUnk_04->func_02016fb8(1, v1 + 0xc, 0);
         mUnk_04->func_02016d6c(1, v1 + 0x14, 0);
     }
 }
@@ -230,13 +227,13 @@ void CMultiPlaySealInfo::func_ov026_020e3294() {
     s32 v3;
     s32 v4;
     v1 = 0;
-    func_02016704((Unk02016704 *) this->mUnk_04, 1, v1++, 0, 0x1000115, -1, -1);
+    this->mUnk_04->func_02016704(1, v1++, 0, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 3; v2++) {
-        func_02016704((Unk02016704 *) this->mUnk_04, 1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
+        this->mUnk_04->func_02016704(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
     }
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        func_02016704((Unk02016704 *) this->mUnk_04, 1, v4 + 1, v3++, 0x1000115, -1, -1);
+        this->mUnk_04->func_02016704(1, v4 + 1, v3++, 0x1000115, -1, -1);
     }
 }
 
@@ -245,23 +242,22 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
     s32 j;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_70[i] = func_02018cb0((Unk02018cb0X *) mUnk_04, 1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
-        func_02016f68((Unk02016c84Y *) mUnk_04, 1, i + 4, mUnk_70[i], 0);
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, i + 4, 0);
+        mUnk_70[i] = mUnk_04->func_02018cb0(1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
+        mUnk_04->func_02016f68(1, i + 4, mUnk_70[i], 0);
+        mUnk_04->func_02016fb8(1, i + 4, 0);
         j += 4;
     }
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_90[i] =
-            func_02018cb0((Unk02018cb0X *) mUnk_04, 1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
-        func_02016f68((Unk02016c84Y *) mUnk_04, 1, i + 0xc, mUnk_90[i], 0);
-        func_02016fb8((Unk02016c84Y *) mUnk_04, 1, i + 0xc, 0);
+        mUnk_90[i] = mUnk_04->func_02018cb0(1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04, i == 0 ? 2 : -2, 1);
+        mUnk_04->func_02016f68(1, i + 0xc, mUnk_90[i], 0);
+        mUnk_04->func_02016fb8(1, i + 0xc, 0);
         j += 4;
     }
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, (const char *) func_0200918c(mUnk_08, (Unk02026704Y *) 0x10000f6, 6), 0x38, 6, 3, 1,
-                           0);
+    mUnk_04->func_02016750(1, 0, (const char *) ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6,
+                           3, 1, 0);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3504() {

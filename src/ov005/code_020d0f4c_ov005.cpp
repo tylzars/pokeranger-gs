@@ -10,6 +10,7 @@
 #include "main/code_0204b960.h"
 #include "main/code_0204d88c.h"
 #include "ov005/code_020d00c0_ov005.h"
+#include "main/code_0205f000.h"
 
 s32 func_ov005_020d0f4c(struct Unkov005_020d0f4c *a0, struct Unkov005_020d0f4cB *a1) {
     return a0->mUnk_04 < a1->mUnk_04 ? 1 : -1;
@@ -20,5 +21,5 @@ s32 CCommuAreaChangeScene::func_ov005_020d0f64(s32 a1, s32 a2) {
 }
 
 s32 CCommuAreaChangeScene::func_ov005_020d0f78(s32 a1) {
-    return func_0204b9b4(data_020bcf5c, a1);
+    return ((UnkStruct_020bcf5c *) data_020bcf5c)->func_0204b9b4(a1);
 }

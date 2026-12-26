@@ -59,9 +59,9 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
                 s32 dy = pos.mUnk_04 - v7->mUnk_50[i].mUnk_10.mUnk_04;
                 d.mUnk_00 = pos.mUnk_00 - v7->mUnk_50[i].mUnk_10.mUnk_00;
                 d.mUnk_04 = dy;
-                if (func_020031ac(&d) < best) {
+                if (d.func_020031ac() < best) {
                     v8 = i;
-                    best = func_020031ac(&d);
+                    best = d.func_020031ac();
                 }
             }
         }

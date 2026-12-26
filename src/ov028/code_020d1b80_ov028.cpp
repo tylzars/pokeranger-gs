@@ -134,7 +134,7 @@ void CDemoScene::LoadResource() {
     func_v14();
     v1 *= (s32) func_ov000_020d0514((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d230c, 0) ==
           ~(s32) func_ov028_020d230c;
-    func_ov028_020d7884((s32) mUnk_14->mUnk_1e0, 0x69f);
+    ((Unkov028_020d7844 *) mUnk_14->mUnk_1e0)->func_ov028_020d7884(0x69f);
     func_ov028_020d78c4((s32) mUnk_14->mUnk_1e0);
     v1 += ((s32) func_ov000_020d0460((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
     FS_UnloadOverlay(0, id);
@@ -325,7 +325,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
     v2->func_02012868();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_17c);
     ((CDemoTextureDataManage *) a0->mUnk_1b4)->func_ov028_020d57a4();
-    func_ov028_020d78b8((struct Unk02002150Z *) a0->mUnk_1e0);
+    ((Unkov028_020d7844 *) a0->mUnk_1e0)->func_ov028_020d78b8();
     func_ov028_020d5a68((s32) a0->mUnk_168);
     func_ov028_020db740((s32) a0->mUnk_16c);
     func_ov028_020da7e0((s32 *) a0->mUnk_178);
@@ -333,7 +333,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
     data_ov028_020dd700.mUnk_00 = (struct Unkov028_020d233c *) v3;
     if (a0->mUnk_658 > 0) {
         do {
-            func_020091b0(&data_020aa770, a0->mUnk_638[v3]);
+            data_020aa770.func_020091b0(a0->mUnk_638[v3]);
             v3++;
         } while (v3 < a0->mUnk_658);
     }

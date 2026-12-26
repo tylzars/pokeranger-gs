@@ -301,7 +301,7 @@ void UnkStruct_020287f4::func_02028880(s32 a1, struct Unk020031ac a2, struct Unk
     data_020b6468.func_020237f0(&b0);
 }
 
-void UnkStruct_020287f4::func_020288e4(struct Unk02026704Y *a1, s32 a2) {
+void UnkStruct_020287f4::func_020288e4(u32 a1, s32 a2) {
     mUnk_7f8.mUnk_64 = (u16) a1;
     mUnk_7f8.mUnk_04 = a2;
 }
@@ -538,7 +538,7 @@ void UnkStruct_020287f4::func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4) {
     this->func_02028b70(a1, a2, a3, 0, a4);
 }
 
-void UnkStruct_020287f4::func_02028d10(struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void UnkStruct_020287f4::func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     CEnvEffectEmitterBase *v2;
     CEnvEffectEmitterBase *v3;

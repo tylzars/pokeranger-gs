@@ -108,7 +108,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     v5->mUnk_06 = v4 + 0x14a;
     v5->mUnk_08 = 0x4000;
     func_02044308((s32) v1, (s32) v2);
-    v6 = func_0205f640(((u8 *) &data_020bd4e8), ((Unk020b97ee *) &data_020b97ee)[v2].mUnk_00);
+    v6 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(((Unk020b97ee *) &data_020b97ee)[v2].mUnk_00);
     ((Unk020b8a94 *) &data_020b8a94)[v2].mUnk_01 = v6;
     ((Unk020b8a94 *) &data_020b8a94)[v2].mUnk_00 = v6 & 0xff;
     data_020b874c.mUnk_d8[v2] = -1;
@@ -201,7 +201,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
-    func_02000eb8((struct Unk02000eb8 *) data_020aa0c8.func_0200104c(2), 1);
+    data_020aa0c8.func_0200104c(2)->func_02000eb8(1);
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(1);
     v6 = &mUnk_1dfc;
@@ -230,8 +230,8 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
         v4 = data_020aa0c8.mUnk_1c;
         data_020aa0c8.func_02000ff0(1);
         v5 = func_v11(-1);
-        func_0204c1c8((struct Unk0204c1c8 *) mUnk_2434);
-        func_0204c16c((struct Unk0204c16c *) mUnk_2434, v5->func_v11()->mUnk_00 >> 0xc, v5->func_v11()->mUnk_04 >> 0xc);
+        mUnk_2434->func_0204c1c8();
+        mUnk_2434->func_0204c16c(v5->func_v11()->mUnk_00 >> 0xc, v5->func_v11()->mUnk_04 >> 0xc);
         data_020aa0c8.func_02000ff0(v4);
     }
     mUnk_2184->func_0205a6a4(1, 0);

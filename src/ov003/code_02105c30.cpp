@@ -110,7 +110,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                 if (mUnk_1c < 10) {
                     mUnk_1c++;
                 } else {
-                    struct Unk02001d9c *v8 = data_020aa19c.func_02001d9c();
+                    CTouchPanel *v8 = data_020aa19c.func_02001d9c();
                     UnkStruct_020aa0f4 *v7 = &data_020aa0f4;
                     if (v8->mUnk_0c == 0 && (u16) (v7->mUnk_06 & 1) == 0) {
                         break;

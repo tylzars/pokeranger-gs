@@ -159,12 +159,12 @@ void CTutorialManage::func_02012fe4() {
 }
 
 void CTutorialManage::func_v6(s32 a1) {
-    struct Unk02009370 *v1;
+    struct Unk02009064 *v1;
 
     func_020631c4((struct Unk02063180 *) this);
     func_02063620();
     v1 = mUnk_458;
-    if (v1 != 0 && func_0200937c(v1) == 1) {
+    if (v1 != 0 && v1->func_0200937c() == 1) {
         mUnk_458 = 0;
     }
     CActorManage::func_v6(a1);
@@ -243,13 +243,13 @@ void CTutorialManage::func_02063264() {
     self->mUnk_14 = 0;
     if (self->mUnk_454 > 0) {
         do {
-            func_020091b0(&data_020aa770, self->mUnk_434[v3]);
+            data_020aa770.func_020091b0(self->mUnk_434[v3]);
             v3++;
         } while (v3 < self->mUnk_454);
     }
     v4 = 0;
     self->mUnk_454 = v4;
-    self->mUnk_458 = (struct Unk02009370 *) v4;
+    self->mUnk_458 = (struct Unk02009064 *) v4;
     v5 = self->mUnk_2c;
     do {
         func_0200abfc((s32) v5);
@@ -259,7 +259,7 @@ void CTutorialManage::func_02063264() {
         v4++;
         v5++;
     } while (v4 < 8);
-    func_02002150((struct Unk02002150Z *) &self->mUnk_45c);
+    self->mUnk_45c.func_02002150();
 }
 
 void CTutorialManage::func_v3() {
@@ -434,10 +434,11 @@ void CTutorialManage::func_02063620() {
     }
 }
 
-Unk02009370 *func_02063768(struct Unk020c15a8_26 *a0, s32 a1) {
+Unk02009064 *CTutorialManage::func_02063768(s32 a1) {
+    struct Unk020c15a8_26 *a0 = (struct Unk020c15a8_26 *) this;
     s32 v1;
     s32 v2;
-    Unk02009370 *v3;
+    Unk02009064 *v3;
 
     v1 = a0->mUnk_454;
     if (v1 < 8 && !a0->mUnk_458) {
@@ -449,9 +450,9 @@ Unk02009370 *func_02063768(struct Unk020c15a8_26 *a0, s32 a1) {
         a0->mUnk_454 = a0->mUnk_454 + 1;
         a0->mUnk_434[v1] = a1;
         ((CTutorialManage *) a0)->func_020639b0(1);
-        v3 = (Unk02009370 *) func_0200910c(&data_020aa770, a1);
+        v3 = (Unk02009064 *) data_020aa770.func_0200910c(a1);
         ((CTutorialManage *) a0)->func_020639d0();
-        if (func_0200937c(v3) == 1) {
+        if (v3->func_0200937c() == 1) {
             return v3;
         }
         a0->mUnk_458 = (int) (v3);

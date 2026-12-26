@@ -4,7 +4,6 @@
 #include "code_02085554.h"
 #include "main/code_020422a4.h"
 
-struct Unk0202272c;
 struct Unk02041f84Z;
 struct Unk02042074;
 struct Unk02044664Z;
@@ -170,14 +169,6 @@ extern u8 data_020b7c78[];
 extern u8 data_020b7ca4[];
 extern struct Unk020b8cc0 data_020b8cc0;
 
-void func_02041f14(s32 a0, s32 a1);
-void func_02041f4c(s32 a0);
-void *func_02041f5c(s32 a0, s32 a1);
 s32 func_02041f84(s32 a0, s32 a1);
-void func_02042030(u8 *a0);
-void func_02042034(void *a0);
-void func_02042040(u8 *a0);
-void *func_02042074(void *a0, s32 a1);
-struct Unk02042074 *func_02042080(struct Unk0202272c *a0, s32 a1, s32 a2);
 s32 func_02042100(u8 *a0);
 s32 func_02042298(void);

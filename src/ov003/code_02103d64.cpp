@@ -60,7 +60,7 @@ s32 func_ov003_02103d64(Unkov003_02103d64Z *a0) {
     v2 = a0->mUnk_00;
     v4 = a0->mUnk_08 << 0xc;
     v3 = data_ov003_02123148->mUnk_e58;
-    v5 = (Unkov003_02103d64Y *) func_0205f518((s32) &data_020bd494, (s32) v1);
+    v5 = (Unkov003_02103d64Y *) data_020bd494.func_0205f518(v1);
     v6 = (Unkov003_0210a90c *) func_ov003_0210f810((Unk02012dd0Z *) v3, v2, v5->mUnk_00 + 0x6b7, v5->mUnk_08 << 0xc, v4,
                                                    v5->mUnk_0a << 0xc, 5, -1);
     v6->mUnk_9c6 = v5->mUnk_04;

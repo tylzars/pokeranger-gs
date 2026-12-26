@@ -144,7 +144,7 @@ void CReleaseScene::func_ov002_0211734c() {
         if (v3 < 0) {
             return;
         }
-        v4 = (s32 *) func_0205f25c(&data_020bd37c, v3);
+        v4 = (s32 *) data_020bd37c.func_0205f25c(v3);
         func_ov002_02117438(v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
         v2++;
     } while (v2 < mUnk_18);

@@ -145,7 +145,7 @@ void CNameEntryScene::LoadResource() {
         10, 10, 10, 10, 10, 10, 6, 6, 6, 6, 6,  6,  6, 10, 10, 10, 6, 6, 8, 8, 8, 8,  8,  8,  8,  10, 10, 10, 8,  8};
 
     struct Unk02009064 *b = &data_020aa770;
-    func_0200910c(b, 0x10000ff);
+    ((UnkStruct_020aa770 *) b)->func_0200910c(0x10000ff);
     mUnk_10 = 0;
     mUnk_23a0 = 0;
     mUnk_23a8 = 0;
@@ -182,16 +182,16 @@ void CNameEntryScene::LoadResource() {
     mUnk_14.func_02016704(0, 0x4f, 1, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x50, 2, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x51, 3, 0x1000115, -1, -1);
-    mUnk_14.func_02016750(0, 0x50, (const char *) func_0200918c(b, (struct Unk02026704Y *) 0x10000ff, 1),
+    mUnk_14.func_02016750(0, 0x50, (const char *) ((UnkStruct_020aa770 *) b)->func_0200918c(0x10000ff, 1),
                           mUnk_14.func_02017408(0, 8) - 0xa, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) func_0200918c(b, (struct Unk02026704Y *) 0x10000ff, 2),
+    mUnk_14.func_02016750(0, 0x50, (const char *) ((UnkStruct_020aa770 *) b)->func_0200918c(0x10000ff, 2),
                           mUnk_14.func_02017408(0, 9) - 0xa, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) func_0200918c(b, (struct Unk02026704Y *) 0x10000ff, 3),
+    mUnk_14.func_02016750(0, 0x50, (const char *) ((UnkStruct_020aa770 *) b)->func_0200918c(0x10000ff, 3),
                           mUnk_14.func_02017408(0, 0xa) - 5, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) func_0200918c(b, (struct Unk02026704Y *) 0x10000ff, 4),
+    mUnk_14.func_02016750(0, 0x50, (const char *) ((UnkStruct_020aa770 *) b)->func_0200918c(0x10000ff, 4),
                           mUnk_14.func_02017408(0, 0xb) - 5, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x51, (const char *) func_0200918c(b, (struct Unk02026704Y *) 0x10000ff, 5), 0x34, 7, 1, 1,
-                          0);
+    mUnk_14.func_02016750(0, 0x51, (const char *) ((UnkStruct_020aa770 *) b)->func_0200918c(0x10000ff, 5), 0x34, 7, 1,
+                          1, 0);
     mUnk_14.func_02016704(0, 0x52, 0, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x53, 1, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x54, 2, 0x1000115, -1, -1);
@@ -210,5 +210,5 @@ void CNameEntryScene::LoadResource() {
 
 void CNameEntryScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }

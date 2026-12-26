@@ -88,7 +88,7 @@ s32 func_ov002_020ffbe0(CFieldPokemonScriptManage *a0) {
                     v3 = 0;
                 }
                 if (v3 != 0) {
-                    func_02002150((struct Unk02002150Z *) &v4->mUnk_04);
+                    v4->mUnk_04.func_02002150();
                 }
             }
         }
@@ -114,7 +114,7 @@ s32 func_ov002_020ffc84(CFieldPokemonScriptManage *a0, s32 a1, s32 a2) {
         if (!isFree020ffc84(e)) {
             return 0;
         }
-        func_02002150((struct Unk02002150Z *) &e->mUnk_04);
+        e->mUnk_04.func_02002150();
         a0->mUnk_04[a1].mUnk_00 = 0;
     }
     if (data_020aa2d4->func_v0(&a0->mUnk_04[a1].mUnk_04, a2, 0, 0) != 0) {

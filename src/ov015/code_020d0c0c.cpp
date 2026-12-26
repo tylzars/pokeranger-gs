@@ -20,7 +20,7 @@
 
 void CQuestScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_18)->func_02017d5c();
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }
 
 s32 func_0202208c(...);
@@ -37,22 +37,22 @@ s32 CQuestScene::func_v2() {
     v1 = ((u8 *) &data_020b617c);
     if (mUnk_10 == -1) {
         if (data_020b61b0.func_02022664(0) != 0) {
-            func_02017f4c((struct Unk02017f7cY *) &mUnk_18, 0x1000);
+            mUnk_18.func_02017f4c(0x1000);
             return -2;
         }
         mUnk_10 = 0;
-        func_02017c64((struct Unk02017c64Y *) &mUnk_18, 1);
+        mUnk_18.func_02017c64(1);
     }
     if (mUnk_24b0 == 1) {
         func_ov015_020d0fc8();
         mUnk_24b0 = 0;
         return -2;
     }
-    func_02017f4c((struct Unk02017f7cY *) &mUnk_18, 0x1000);
+    mUnk_18.func_02017f4c(0x1000);
     func_ov015_020d1144();
     v2 = mUnk_24ac;
     if (v2 == 0) {
-        v3 = mUnk_23a0[func_02017cc0((struct Unk02017cc0 *) &mUnk_18)];
+        v3 = mUnk_23a0[mUnk_18.func_02017cc0()];
         if (mUnk_249c != v3) {
             func_ov015_020d13b0(v3);
             return -2;
@@ -61,10 +61,10 @@ s32 CQuestScene::func_v2() {
         func_ov015_020d13dc();
     }
     if (mUnk_10 == 0) {
-        if (func_02017a6c((s32) &mUnk_18, (s32) 0) == 1) {
+        if (mUnk_18.func_02017a6c(0) == 1) {
             return -2;
         }
-        v4 = func_0201692c((struct Unk020169a8Z *) &mUnk_18, 1);
+        v4 = mUnk_18.func_0201692c(1);
         switch (v4) {
             case 0:
                 if (mUnk_14 != 0) {
@@ -89,21 +89,21 @@ s32 CQuestScene::func_v2() {
                 break;
             case 3:
                 func_0202208c(v1, 0xe7);
-                func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 3, 1);
+                mUnk_18.func_02016c84(0, 3, 1);
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_10 = 5;
-                func_02017c64((struct Unk02017c64Y *) &mUnk_18, 0);
+                mUnk_18.func_02017c64(0);
                 return -2;
         }
         v5 = data_020aa0f4.func_0200148c()->mUnk_06;
         if ((u16) (v5 & 2) != 0) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
-            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 3, 1);
+            mUnk_18.func_02016c84(0, 3, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
-            func_02017c64((struct Unk02017c64Y *) &mUnk_18, 0);
+            mUnk_18.func_02017c64(0);
             return -2;
         }
         if ((u16) (v5 & 0x200) != 0) {
@@ -148,7 +148,7 @@ void CQuestScene::func_ov015_020d0f8c() {
     s32 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {
-        func_02016900((struct Unk02016900 *) &mUnk_18, 0, v1);
+        mUnk_18.func_02016900(0, v1);
     }
     mUnk_24b0 = 1;
 }
@@ -157,7 +157,7 @@ void CQuestScene::func_ov015_020d0fc8() {
     u8 *g617c = (u8 *) &data_020b617c;
 
     ::func_ov015_020d1198((struct Unkov015_020d1198Y *) this, mUnk_14);
-    func_02017c1c((struct Unk02017c1cZ *) &mUnk_18, mUnk_2490);
+    mUnk_18.func_02017c1c(mUnk_2490);
     for (s32 v1 = 0; v1 < 7; v1++) {
         ::func_ov015_020d102c((struct Unkov015_020d102cZ *) this, v1, v1);
     }
@@ -180,19 +180,19 @@ void func_ov015_020d102c(struct Unkov015_020d102cZ *a0, s32 a1, s32 a2) {
 
     v1 = a0->mUnk_23a0[a2];
     func_020168ac((struct Unk02016750 *) a0->mUnk_18, 0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
-    func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1);
+    ((UnkStruct_02016094 *) a0->mUnk_18)->func_02016900(0, a1);
     if (a0->mUnk_2490 > a1) {
         if (data_020bd32c.func_0205c3ec(v1, 0) == 6) {
-            func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1 + 0x10);
+            ((UnkStruct_02016094 *) a0->mUnk_18)->func_02016900(0, a1 + 0x10);
         } else {
-            func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1);
+            ((UnkStruct_02016094 *) a0->mUnk_18)->func_02016900(0, a1);
         }
-        func_02016750((struct Unk02016750 *) a0->mUnk_18, 0, 0xe,
-                      (void *) ((s32) func_0200918c((void *) gp, (struct Unk02026704Y *) 0x1000103, v1 + 1)), 4,
-                      (a1 << 4) + 1, 1, 0, 0);
+        ((UnkStruct_02016094 *) a0->mUnk_18)
+            ->func_02016750(0, 0xe, (void *) ((s32) ((UnkStruct_020aa770 *) gp)->func_0200918c(0x1000103, v1 + 1)), 4,
+                            (a1 << 4) + 1, 1, 0, 0);
         return;
     }
-    func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1);
+    ((UnkStruct_02016094 *) a0->mUnk_18)->func_02016900(0, a1);
 }
 
 void CQuestScene::func_ov015_020d1144() {
@@ -213,7 +213,7 @@ void CQuestScene::func_ov015_020d1144() {
     if (v2 < 0) {
         return;
     }
-    func_02016900((struct Unk02016900 *) &mUnk_18, 0, v2);
+    mUnk_18.func_02016900(0, v2);
 }
 
 struct Unkov015_020d1198Y {

@@ -44,8 +44,6 @@
 #include "ov003/code_02107b10.h"
 #include "registers.h"
 
-void *func_0205f25c(void *a0, s32 a1);
-
 struct Unkov003_020fb218 {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ u8 mUnk_04;
@@ -81,7 +79,7 @@ void func_ov003_020fb4a8(Unkov003_020fb218 *a0) {
         func_020097c4(1, 0, 0);
     }
     func_02006de4(a0->mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-    v1 = (s32) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x10000e9, 0x23);
+    v1 = (s32) data_020aa770.func_0200918c(0x10000e9, 0x23);
     v2 = a0->mUnk_110;
     v2->func_v3(0, 0x40, 0, 9, (const void *) v1, 1);
 }
@@ -212,20 +210,19 @@ s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 
                 func_0200abec((s32) &a0->mUnk_1c);
                 a0->mUnk_94.mUnk_00 = &a0->mUnk_1c;
                 func_0200b888(&a0->mUnk_94, 0, 0x1000, 0);
-                a0->mUnk_08 = func_0200910c(&data_020aa770, 0x10000e9);
+                a0->mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 a0->func_ov003_020fb8a8_inline(2);
             }
             break;
         case 2:
-            if (func_0200937c((Unk02009370 *) a0->mUnk_08) != 0) {
+            if (((Unk02009064 *) a0->mUnk_08)->func_0200937c() != 0) {
                 if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }
-                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
+                data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
                 func_02006de4(a0->mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                a0->mUnk_11c->func_v3(
-                    0, 0x40, 0, 9, (const char *) func_0200918c(&data_020aa770, (Unk02026704Y *) 0x10000e9, 0x23), 1);
+                a0->mUnk_11c->func_v3(0, 0x40, 0, 9, (const char *) data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
                 a0->func_ov003_020fb8a8_inline(3);
                 func_ov003_020d41c8((Unkov003_020d41c8Z *) a1, 2);
             }
@@ -367,7 +364,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = (CActor *) ((CActorManage *) &mUnk_1c)->func_02012934(0, 1);
-    mUnk_38 = (Unkov003_020fc174E *) func_02041f5c((s32) data_020b7c78, (s32) (u16) mUnk_14);
+    mUnk_38 = (Unkov003_020fc174E *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c((s32) (u16) mUnk_14);
     mUnk_3c = (Unkov003_020fc174F *) data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;

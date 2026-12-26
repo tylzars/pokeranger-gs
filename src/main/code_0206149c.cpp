@@ -194,8 +194,8 @@ s32 CCaptureToFieldScene::func_v2() {
         Set48(w->mUnk_33);
         if (w->mUnk_00 == 1) {
             for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
-                struct Unkov003_02106bbc_112 *v6 = (struct Unkov003_02106bbc_112 *) func_0205f25c(
-                    &data_020bd37c, func_02061940_inline2(g, v4)->mUnk_04);
+                struct Unkov003_02106bbc_112 *v6 =
+                    (struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
                 s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;
@@ -221,8 +221,8 @@ s32 CCaptureToFieldScene::func_v2() {
             ((Unk020bd32c *) d)->func_0205db34(0);
             for (u32 v10 = 0; v10 < g->mUnk_00; v10++) {
                 func_0205daf4(d,
-                              ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c,
-                                                                              func_02061940_inline2(g, v10)->mUnk_04))
+                              ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(
+                                   func_02061940_inline2(g, v10)->mUnk_04))
                                   ->mUnk_2e,
                               2, 0);
             }
@@ -313,7 +313,7 @@ void CMultiPlayMenuScene::LoadResource() {
 
 void CMultiPlayMenuScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
-    func_02009094((struct Unk02009064 *) mUnk_2398);
+    mUnk_2398->func_02009094();
     func_v23();
 }
 

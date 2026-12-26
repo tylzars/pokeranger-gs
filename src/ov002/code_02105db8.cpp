@@ -889,12 +889,12 @@ void CFieldUpperNormal::func_v16() {
 
     v1 = data_ov002_021247b4.mUnk_04;
     v2 = data_ov002_021247b4.mUnk_00;
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_08, 1, 0xa, 1);
-    func_0201734c((struct Unk02016c84Y *) &mUnk_08, 1, 0xa, v1, v2);
+    mUnk_08.func_02016d6c(1, 0xa, 1);
+    mUnk_08.func_0201734c(1, 0xa, v1, v2);
 }
 
 void func_ov002_0210779c(CFieldUpperNormal *a0, s32 a1) {
-    func_02016fb8((struct Unk02016c84Y *) &a0->mUnk_08, 1, 0xa, a1);
+    a0->mUnk_08.func_02016fb8(1, 0xa, a1);
 }
 
 extern s32 data_ov002_021247bc[];
@@ -907,8 +907,8 @@ void CFieldUpperNormal::func_ov002_021077b8() {
     if (v1) {
         v1 = 1;
     }
-    mUnk_2878 = func_02018cb0((struct Unk02018cb0X *) &mUnk_08, 1, (v1 << 2) + 0xd8e, (v1 << 2) + 0xd8d,
-                              (v1 << 2) + 0xd8f, (v1 << 2) + 0xd90, 1, 1);
+    mUnk_2878 =
+        mUnk_08.func_02018cb0(1, (v1 << 2) + 0xd8e, (v1 << 2) + 0xd8d, (v1 << 2) + 0xd8f, (v1 << 2) + 0xd90, 1, 1);
     func_ov002_02107a0c();
 }
 
@@ -920,7 +920,7 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
     s32 v4;
     s32 v5;
 
-    if (func_02018fc4((struct Unk02018fc4 *) &mUnk_08) != 0) {
+    if (mUnk_08.func_02018fc4() != 0) {
         func_0201a5f8((struct Unk0201a5f8Y *) mUnk_08.mUnk_27c[1].mUnk_fe0, 0x2c)->mUnk_04 = 0;
         mUnk_08.func_02016f68(1, 0xa, mUnk_2878, 0);
         v1 = &data_020bd32c;
@@ -952,16 +952,14 @@ void CFieldUpperNormal::func_ov002_02107a0c() {
         Unk0205f25c *v2 = (d->func_0205f25c(g->func_0205cc5c(i, -1)));
         if (v2) {
             s32 v3 = v2->mUnk_3c * 0x4;
-            mUnk_287c[i] = func_02018cb0((struct Unk02018cb0X *) &mUnk_08, 1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b,
-                                         v3 + 0xe7c, 1, 1);
+            mUnk_287c[i] = mUnk_08.func_02018cb0(1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
         }
     }
     s32 v5 = 3;
     s32 j;
     for (j = 0; j < g->func_0205cbb4(-1); j++) {
         s32 v6 = (d->func_0205f25c(g->func_0205cc5c(j, -1)))->mUnk_30 * 0x4;
-        mUnk_2898[j] =
-            func_02018cb0((struct Unk02018cb0X *) &mUnk_08, 1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
+        mUnk_2898[j] = mUnk_08.func_02018cb0(1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
         v5 = -3;
     }
     for (; j < 7; j++) {
@@ -1040,17 +1038,15 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     }
     v3 = v2->func_v31()->mUnk_76;
     v4 = v2->func_v31()->mUnk_78;
-    func_02016878((struct Unk02016750 *) &mUnk_08, 1, 0, 0);
-    func_02016878((struct Unk02016750 *) &mUnk_08, 1, 1, 0);
+    mUnk_08.func_02016878(1, 0, 0);
+    mUnk_08.func_02016878(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        func_02016750((struct Unk02016750 *) &mUnk_08, 1, 0,
-                      (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010a, v3), 0x38, 0, 7, 1,
-                      0);
+        mUnk_08.func_02016750(1, 0, (void *) (s32) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010a, v3), 0x38, 0,
+                              7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        func_02016750((struct Unk02016750 *) &mUnk_08, 1, 1,
-                      (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010a, v4 + 0xd)), 0x38, 0,
-                      1, 1, 0);
+        mUnk_08.func_02016750(1, 1, (void *) ((s32) ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010a, v4 + 0xd)),
+                              0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();
 }

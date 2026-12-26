@@ -259,7 +259,7 @@ s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
 }
 
 s32 func_ov002_02105aac(void *a0) {
-    func_02002150((struct Unk02002150Z *) a0);
+    ((CBinaryFile *) a0)->func_02002150();
     return 1;
 }
 

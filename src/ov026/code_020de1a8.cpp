@@ -94,9 +94,9 @@ CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
 void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
     mUnk_04 = a1;
     mUnk_5c.mUnk_00 = a2;
-    func_0200910c((void *) mUnk_08, 0x100010c);
-    func_0200910c((void *) mUnk_08, 0x10000f6);
-    func_02018354((struct Unk02018354Y_2 *) mUnk_04, 1, 0x1387, 0x1500, 0x800, 0, 1, 0);
+    ((UnkStruct_020aa770 *) mUnk_08)->func_0200910c(0x100010c);
+    ((UnkStruct_020aa770 *) mUnk_08)->func_0200910c(0x10000f6);
+    mUnk_04->func_02018354(1, 0x1387, 0x1500, 0x800, 0, 1, 0);
     func_ov026_020de3d0();
     func_ov026_020de3ec();
     func_ov026_020de4c0();
@@ -105,7 +105,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) 
         func_ov026_020de66c();
     }
     func_ov026_020de84c();
-    func_02016dfc((struct Unk02016c84Y *) mUnk_04, 1, 0, 1);
+    mUnk_04->func_02016dfc(1, 0, 1);
     mUnk_0c = 0x48;
     mUnk_10 = 0xa4;
     mUnk_14 = 0x70;

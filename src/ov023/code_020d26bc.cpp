@@ -70,7 +70,7 @@ CWaterInfoState::CWaterInfoState() {}
 
 void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     struct Unk02009064 *v1;
-    void *v2;
+    const char *v2;
 
     a1->mUnk_1874 = 0;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
@@ -88,9 +88,9 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     func_02008fb8(&data_020aa750, 0x1000114);
     v1 = &data_020aa770;
     if (a1->mUnk_185c == 0) {
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010f, 1);
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 1);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x40, 1, v2, 1);
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010f, 2);
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 2);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x50, 1, v2, 1);
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
@@ -99,9 +99,9 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
         mUnk_278 = 5;
     } else {
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010f, 5);
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 5);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0, 1, v2, 1);
-        v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010f, 6);
+        v2 = ((UnkStruct_020aa770 *) v1)->func_0200918c(0x100010f, 6);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x10, 1, v2, 1);
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);
@@ -119,21 +119,16 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
 
 struct Unk02008fb8B;
 
-struct Unkov023_020d2cd8W {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c;
-};
-
 void CWaterInfoState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
     struct Unkov023_020d2654 *p1 = (Unkov023_020d2654 *) a1;
-    struct Unkov023_020d2cd8W *v1;
+    CTouchPanel *v1;
     s32 v2;
     s32 v3;
     CActor *v4;
     s32 v5;
     CActor *v6;
 
-    v1 = (Unkov023_020d2cd8W *) data_020aa19c.func_02001d9c();
+    v1 = data_020aa19c.func_02001d9c();
     data_020aa0f4.func_0200148c();
     v2 = mUnk_04;
     switch (v2) {
@@ -225,7 +220,7 @@ void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3) {
     CBGText *v3;
 
     v1 = (Unk02008fb8B *) func_02008fb8(&data_020aa750, 0x1000114);
-    v2 = (s32) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x100010f, a3);
+    v2 = (s32) data_020aa770.func_0200918c(0x100010f, a3);
     v3 = &a0->mUnk_1dc[a1];
     v3->func_v3(0, a2, func_ov023_020d2f28((s32) a0, (Unk0206abb0 *) v1, v2), 1, (const void *) v2, 0);
 }

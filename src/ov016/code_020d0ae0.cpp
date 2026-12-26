@@ -9,5 +9,5 @@
 void CFieldMenuScene::ReleaseResource() {
     ((UnkStruct_02016094 *) (((s32) this + 0x14)))->func_02017d5c();
     func_02060010((u8 *) ((s32) this + 0x239c));
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
 }

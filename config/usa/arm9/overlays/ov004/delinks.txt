@@ -291,7 +291,6 @@ libs/DWC/src/code_02271c74.c:
 // provisional: file name and boundaries
 src/ov004/code_02272790.cpp:
     .text       start:0x02272790 end:0x022736a4
-    .bss        start:0x022ef3a0 end:0x022ef3bc
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022736a4.c:

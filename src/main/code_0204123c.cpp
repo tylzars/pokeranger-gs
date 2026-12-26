@@ -459,13 +459,13 @@ void CCaptureBG::func_02041adc() {
     v1 = mUnk_44;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        func_02002150((struct Unk02002150Z *) &mUnk_0c);
+        mUnk_0c.func_02002150();
         mUnk_44 = 0;
     }
     v2 = mUnk_48;
     if (v2 != 0) {
         data_020ab234.func_0200cbb0(v2);
-        func_02002150((struct Unk02002150Z *) &mUnk_28);
+        mUnk_28.func_02002150();
         mUnk_48 = 0;
     }
     mUnk_04 = -1;

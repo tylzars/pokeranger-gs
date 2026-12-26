@@ -1,3 +1,4 @@
+#include "ov002/code_0210bb3c_ov002.h"
 #include "main/code_0204b960.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -28,12 +29,12 @@ inline CCsv2BinData::~CCsv2BinData() {}
 
 UnkStruct_020bcf34::~UnkStruct_020bcf34() {}
 
-void func_0204b974(s32 a0, s32 a1) {
-    data_020aa2d4->func_v0((void *) a0, a1, 0, 0);
+void UnkStruct_020bcf5c::func_0204b974(s32 a1) {
+    data_020aa2d4->func_v0(this, a1, 0, 0);
 }
 
-struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1) {
-    return (struct Unk0204b9a8 *) func_02022754((struct Unk020bcf34 *) a0, a1);
+struct Unk0204b9a8 *UnkStruct_020bcf5c::func_0204b9a8(s32 a1) {
+    return (struct Unk0204b9a8 *) mUnk_00.func_02022754(a1);
 }
 
 static inline u32 data_020c20bc_inline_swapped(u16 m) {
@@ -46,7 +47,7 @@ static inline u32 data_020c20bc_inline_swapped(u16 m) {
     }
     return v;
 }
-s32 func_0204b9b4(u8 *a0, s32 a1) {
+s32 UnkStruct_020bcf5c::func_0204b9b4(s32 a1) {
     struct Unk0204b9a8 *v1;
     s32 v2;
     s32 v3;
@@ -56,7 +57,7 @@ s32 func_0204b9b4(u8 *a0, s32 a1) {
     u16 v9;
     s32 v10;
 
-    v1 = func_0204b9a8((struct Unk0202272c *) a0, a1);
+    v1 = func_0204b9a8(a1);
     s32 sum = 0;
     for (s32 i = 0; i < 3; i++) {
         sum += v1->mUnk_04[i];
@@ -269,7 +270,8 @@ struct Unk0204c16cC {
     /* 30 */ s32 (*mUnk_30)(...);
 };
 
-void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2) {
+void UnkStruct_0204c1c8::func_0204c16c(s32 a1, s32 a2) {
+    struct Unk0204c16c *a0 = (struct Unk0204c16c *) this;
     struct Unk0204c16cC **v1;
     s32 v2;
     struct Unk0204c16cC **v3;
@@ -283,7 +285,8 @@ void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2) {
     ((CCommuFieldUpperNormal *) v3)->func_v12(a1 / v2, a2 / v2);
 }
 
-void func_0204c1c8(struct Unk0204c1c8 *a0) {
+void UnkStruct_0204c1c8::func_0204c1c8() {
+    struct Unk0204c1c8 *a0 = (struct Unk0204c1c8 *) this;
     s32 v1;
 
     v1 = a0->mUnk_04;
@@ -329,7 +332,8 @@ void func_0204c234(CCommuFieldUpper *a0, s32 a1) {
     }
 }
 
-void func_0204c244(struct Unk0204c244 *a0) {
+void UnkStruct_0204c1c8::func_0204c244() {
+    struct Unk0204c244 *a0 = (struct Unk0204c244 *) this;
     struct Unk01ff8050B **v1;
 
     v1 = a0->mUnk_04;

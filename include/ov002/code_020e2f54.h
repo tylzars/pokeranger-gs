@@ -3,7 +3,6 @@
 #include "types.h"
 #include "ov002/code_020d2f50.h"
 
-struct Unk02026704Y;
 class CFieldAuthoringEventState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;

@@ -4,7 +4,7 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
-struct Unk02009370;
+struct Unk02009064;
 struct Unkov003_02119264;
 struct Unkov003_0211929c;
 struct Unkov003_021193f4_2;
@@ -23,6 +23,6 @@ struct Unkov003_02119264 {
     /* ac */ s32 mUnk_ac;
 };
 
-void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1);
+void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009064 *a1);
 void func_ov003_021193dc(s32 a0);
 void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1);

@@ -15,7 +15,6 @@ struct CFieldActorManage;
 class CFieldUpper;
 struct UnkStruct_020d3894;
 
-struct Unk02026704Y;
 struct Unkov002_02128bfc {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -33,7 +32,7 @@ public:
     void func_ov002_020e2fbc(u8 *a1);
     void func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3);
     void func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3);
-    void func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2);
+    void func_ov002_020e2f54(u32 a1, s32 a2);
 
     /* 004 */ struct UnkStruct_020f6224 mUnk_04;
     /* 048 */ s32 mUnk_48[16];

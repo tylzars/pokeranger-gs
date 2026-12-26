@@ -186,7 +186,7 @@ void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(func_020031ac(&sp0)) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -221,7 +221,7 @@ void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
         v6 = -v6;
     }
     sp0.mUnk_04 = v6;
-    v7 = FX_Sqrt(func_020031ac((struct Unk020031ac *) &sp0));
+    v7 = FX_Sqrt(sp0.func_020031ac());
     sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / (s64) v4)) >> 0xc;
     v1->func_v2(&sp8, 1);
 }
@@ -416,7 +416,7 @@ void func_ov003_020f5c08(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(func_020031ac(&sp0)) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -452,7 +452,7 @@ void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
         v6 = -v6;
     }
     sp0.mUnk_04 = v6;
-    v7 = FX_Sqrt(func_020031ac((struct Unk020031ac *) &sp0));
+    v7 = FX_Sqrt(sp0.func_020031ac());
     sp8.mUnk_0a = (s32) ((((s64) v7 * 0x1000) / (s64) v4)) >> 0xc;
     sp8.mUnk_08 = a4;
     v1->func_v2(&sp8, 1);
@@ -557,7 +557,7 @@ void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
         v13 = -v13;
     }
     sp0.mUnk_04 = v13;
-    v15 = (s32) (((s64) FX_Sqrt(func_020031ac(&sp0)) << 0xc) / (s64) v11) >> 0xc;
+    v15 = (s32) (((s64) FX_Sqrt(sp0.func_020031ac()) << 0xc) / (s64) v11) >> 0xc;
     if (v15 == 0) {
         v15 = 1;
     }
@@ -804,7 +804,7 @@ void CCapturePokemon::func_ov003_020f6708(s32 a1, s32 a2) {
     v4 = v1->mUnk_04;
     sp0.mUnk_00 = a1;
     sp0.mUnk_04 = a2;
-    v5 = FX_Sqrt(func_020031ac((struct Unk020031ac *) &sp0));
+    v5 = FX_Sqrt(sp0.func_020031ac());
     sp8.mUnk_0a = (s32) ((((s64) v5 << 0xc) / (s64) v4)) >> 0xc;
     if ((mUnk_213 & 8) != 0) {
         sp8.mUnk_01 = 0x10;

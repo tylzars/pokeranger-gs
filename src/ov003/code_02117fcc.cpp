@@ -209,23 +209,15 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
     p->mUnk_60 = v3;
 }
 
-struct Unkov003_02118410X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x5];
-    /* 0d */ u8 mUnk_0d;
-};
-
 s32 CSkyGamePlayerControl::func_ov003_02118410() {
-    struct Unkov003_02118410X *v1;
+    CTouchPanel *v1;
     CActor *v2;
     s32 x;
     s32 y;
     s32 dx;
     s32 dy;
 
-    v1 = (Unkov003_02118410X *) data_020aa19c.func_02001d9c();
+    v1 = data_020aa19c.func_02001d9c();
     if (v1->mUnk_0d != 0) {
         v2 = mUnk_04;
         Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();

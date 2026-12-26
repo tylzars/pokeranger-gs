@@ -330,11 +330,11 @@ void func_ov003_0210be70(u8 *a0) {
 }
 
 void func_ov003_0210bea8(s32 a0) {
-    func_02002150((Unk02002150Z *) (a0 + 4));
+    ((CBinaryFile *) (a0 + 4))->func_02002150();
 }
 
 void *func_ov003_0210beb8(s32 a0, s32 a1) {
-    return func_02022754((Unk020bcf34 *) (a0 + 4), a1);
+    return ((CCsv2BinData *) (a0 + 4))->func_02022754(a1);
 }
 
 inline CCsv2BinData::~CCsv2BinData() {}

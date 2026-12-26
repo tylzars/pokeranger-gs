@@ -3,7 +3,7 @@
 #include "types.h"
 
 class CCaptureUpperNormalScreen;
-struct Unk02009370;
+struct Unk02009064;
 struct UnkStruct_0200ab40;
 
 struct Unkov003_020d6144Z {
@@ -19,8 +19,8 @@ struct Unkov003_020d6144Z {
     /* 2424 */ u8 mUnk_2424[0x1c];
     /* 2440 */ struct UnkStruct_0200ab40 *mUnk_2440[8];
     /* 2460 */ s32 pad_2460[16];
-    /* 24a0 */ struct Unk02009370 *mUnk_24a0;
-    /* 24a4 */ struct Unk02009370 *mUnk_24a4;
+    /* 24a0 */ struct Unk02009064 *mUnk_24a0;
+    /* 24a4 */ struct Unk02009064 *mUnk_24a4;
     /* 24a8 */ s32 mUnk_24a8;
     /* 24ac */ s32 pad_24ac[5];
     /* 24c0 */ u16 mUnk_24c0[4];

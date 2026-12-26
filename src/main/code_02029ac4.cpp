@@ -59,7 +59,7 @@ s32 func_02029ac4(UnkStruct_02029a00 *a0, s32 a1) {
             v5->mUnk_04 = v6;
             func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) a0->mUnk_00.mUnk_18, 0);
             ((CTexture *) v5->mUnk_04)->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
-            func_02002150((struct Unk02002150Z *) &a0->mUnk_00);
+            a0->mUnk_00.func_02002150();
             if (((CTextureBase *) a0->mUnk_38[v2].mUnk_04)->mUnk_0c == 0) {
                 func_0202a1d0(a0, v2);
                 v1 = 0;
@@ -103,7 +103,7 @@ s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1) {
     v2 = a0->func_0202a34c(v1, a1);
     if (v2 != -1) {
         if (func_0206933c() == 0) {
-            func_02002150((struct Unk02002150Z *) &a0->mUnk_00);
+            a0->mUnk_00.func_02002150();
             if (((CTextureBase *) a0->mUnk_38[v2].mUnk_04)->mUnk_0c == 0) {
                 func_0202a1d0(a0, v2);
             }
@@ -146,7 +146,7 @@ s32 func_02029d8c(UnkStruct_02029a00 *a0, s32 a1) {
             v5->mUnk_04 = v6;
             func_0200c710(v6, (struct Unkov002_02113460U *) a0->mUnk_1c.mUnk_18);
             func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
-            func_02002150((struct Unk02002150Z *) &a0->mUnk_1c);
+            a0->mUnk_1c.func_02002150();
             if (((struct Unkov002_02113460Y *) a0->mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
                 func_0202a23c(a0, v2);
                 v1 = 0;
@@ -200,7 +200,7 @@ s32 func_02029f84(UnkStruct_02029a00 *a0, s32 a1) {
     v2 = a0->func_0202a34c(1, a1);
     if (v2 != -1) {
         if (func_0206933c() == 0) {
-            func_02002150((struct Unk02002150Z *) &a0->mUnk_1c);
+            a0->mUnk_1c.func_02002150();
             if (((struct Unkov002_02113460Y *) a0->mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
                 func_0202a23c(a0, v2);
             }
@@ -345,7 +345,7 @@ void func_0202a290(UnkStruct_02029a00 *a0, s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    func_02002150((struct Unk02002150Z *) v2->mUnk_04);
+    ((CBinaryFile *) v2->mUnk_04)->func_02002150();
     if (v2->mUnk_04 == 0) {
         return;
     }

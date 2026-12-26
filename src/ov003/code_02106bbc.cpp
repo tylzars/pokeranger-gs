@@ -25,7 +25,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
     CSkyObjMessage *p;
 
     for (u32 i = 0; i < 2; i++) {
-        if (mUnk_270[i] != NULL && func_0200937c((struct Unk02009370 *) mUnk_270[i]) == TRUE) {
+        if (mUnk_270[i] != NULL && mUnk_270[i]->func_0200937c() == TRUE) {
             mUnk_270[i] = NULL;
         }
     }

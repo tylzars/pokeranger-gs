@@ -29,7 +29,7 @@ static inline BOOL func_0201fd68_inline4(CActor *a0) {
 }
 
 void UnkStruct_0201fd68::func_0201fd68() {
-    Unk02001d9c *v1;
+    CTouchPanel *v1;
     s32 v2;
     s32 v3;
 

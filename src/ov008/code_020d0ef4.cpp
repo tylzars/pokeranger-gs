@@ -14,7 +14,7 @@
 #include "main/code_02060010.h"
 
 void CBrowserScene::ReleaseResource() {
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     ((UnkStruct_02016094 *) &mUnk_2c)->func_02017d5c();
     data_020bd444.func_0205f410();
     data_020bd46c.func_0205f470();

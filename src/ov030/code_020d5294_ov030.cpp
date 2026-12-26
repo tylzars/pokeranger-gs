@@ -36,7 +36,7 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
     if (v1 == 0) {
         v1 = data_020bd32c.func_0205e3b0();
     }
-    v2 = (struct Unkov003_020d6144W *) func_0205f25c(&data_020bd37c, v1);
+    v2 = (struct Unkov003_020d6144W *) data_020bd37c.func_0205f25c(v1);
     a0->mUnk_c3c = a3;
     v3 = (v2->mUnk_3c << 2) + 0xe79;
     func_0200b0dc(a0->mUnk_d28, v3);

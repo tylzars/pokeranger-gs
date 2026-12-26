@@ -230,18 +230,18 @@ void CFieldContext::func_v10() {
         delete (UnkStruct_020f8854 *) v3;
         a0->mUnk_1df4 = 0;
     }
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1f4c);
+    ((CBinaryFile *) a0->mUnk_1f4c)->func_02002150();
     func_ov002_02105aac(a0->mUnk_2048);
     v4 = a0->mUnk_22b4;
     if (v4 != 0xffff) {
-        func_020091b0(&data_020aa770, v4);
+        data_020aa770.func_020091b0(v4);
         a0->mUnk_22b4 = 0xffff;
     }
-    func_02002150((struct Unk02002150Z *) a0->mUnk_2030);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_2018);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fe8);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fb8);
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1fa0);
+    ((CBinaryFile *) a0->mUnk_2030)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_2018)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fe8)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fb8)->func_02002150();
+    ((CBinaryFile *) a0->mUnk_1fa0)->func_02002150();
     ((CLargeBmpMapBase *) &a0->mUnk_c50)->func_02014890();
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
     data_ov002_02129918.mUnk_00 = 0;
@@ -360,7 +360,7 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
     struct Unk0205f364 *v1;
     Unk020d6408G *v2;
 
-    v1 = (struct Unk0205f364 *) func_0205f364((void *) data_020bd3f4, a1);
+    v1 = (struct Unk0205f364 *) ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(a1);
     func_ov002_020d7ed8(v1->mUnk_00);
     func_ov002_020d8744((struct Unkov002_020d8744Z *) this);
     ::func_ov002_020d85e8((struct Unkov002_020d85e8Z *) this, a1);

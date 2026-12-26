@@ -33,11 +33,8 @@ struct Unk02013b3c {
 extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
 
 void func_02013b3c(struct Unk02013b3c *a0, s32 a1);
-void func_02013d90(struct Unk02013d90 *a0, s32 a1, s32 a2, s32 a3);
 void func_02013df8(struct Unk02013d90 *a0);
 void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
-void func_02013e58(struct Unk02013d90 *a0, s32 a1, s32 a2);
-void func_02013e78(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 
 #include "main/code_02012314.h"
@@ -366,9 +363,9 @@ class UnkStruct_02016094 {
 public:
     UnkStruct_02016094();
     ~UnkStruct_02016094();
-    void func_0201620c(s32 a1, s32 a2);
-    void func_02016704(s32 a1, s32 a2, s32 a3, u32 a4, s32 a5, s32 a6);
-    void func_02016750(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    void func_0201620c(u32 a1, s32 a2);
+    void func_02016704(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
     void func_02016840(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_02016878(s32 a1, s32 a2, s32 a3);
     void func_02016900(s32 a1, s32 a2);
@@ -377,7 +374,7 @@ public:
     void func_02016d6c(s32 a1, s32 a2, s32 a3);
     void func_02016dfc(s32 a1, s32 a2, s32 a3);
     void func_02016e40(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02016f68(s32 a1, s32 a2, UnkStruct_0200ab40 *a3, s32 a4);
+    void func_02016f68(s32 a1, s32 a2, void *a3, s32 a4);
     void func_02016fb8(s32 a1, s32 a2, s32 a3);
     void func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02017408(s32 a1, s32 a2);
@@ -395,10 +392,10 @@ public:
     s32 func_02017d1c();
     s32 func_02017d3c();
     void func_02017f4c(s32 a1);
-    void func_02018354(s32 a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6, s32 a7);
-    BOOL func_0201849c();
-    UnkStruct_0200ab40 *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    BOOL func_02018fc4();
+    void func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_0201849c();
+    struct UnkStruct_0200ab40 *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_02018fc4();
     void func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {

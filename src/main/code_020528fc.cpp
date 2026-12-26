@@ -184,7 +184,7 @@ s32 CPokemonSkillScriptManage::func_02052b14() {
             if (v3 == 0) {
                 return 0;
             }
-            func_02002150((struct Unk02002150Z *) &v4->mUnk_04);
+            v4->mUnk_04.func_02002150();
         }
         v6 = mUnk_04;
         if (v6) {
@@ -212,7 +212,7 @@ s32 func_02052bbc(CPokemonSkillScriptManage *a0, s32 a1, s32 a2) {
         if (!Idle_i(&items[a1])) {
             return 0;
         }
-        func_02002150((struct Unk02002150Z *) items[a1].mUnk_04);
+        ((CBinaryFile *) items[a1].mUnk_04)->func_02002150();
     }
     data_020aa2d4->func_v0(((struct Item_i *) a0->mUnk_04)[a1].mUnk_04, a2, 0, 0);
     return 0;
@@ -236,7 +236,7 @@ s32 CPokemonSkillScriptManage::func_02052c50() {
             if (v2 == 0) {
                 return 0;
             }
-            func_02002150((struct Unk02002150Z *) &v3->mUnk_04);
+            v3->mUnk_04.func_02002150();
         }
     }
     return 1;

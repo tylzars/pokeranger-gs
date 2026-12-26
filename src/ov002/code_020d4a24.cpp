@@ -38,7 +38,6 @@
 
 CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 
-
 void func_ov002_020d4ae8(CFieldContext *self, struct Unk020d4140B *info) {
     CActorManage *v1;
     CActorManage *v2;
@@ -115,7 +114,7 @@ void CFieldContext::func_v3() {
     void *v12;
 
     (&data_ov002_02126138)->func_02012868();
-    func_02002150((struct Unk02002150Z *) &mUnk_2000);
+    mUnk_2000.func_02002150();
     func_ov002_020d8bd0();
     func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) this);
     v1 = mUnk_1f48;

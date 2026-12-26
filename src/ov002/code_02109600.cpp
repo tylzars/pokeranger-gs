@@ -20,7 +20,7 @@ void CFieldUpperTarget::func_v6() {
 }
 
 s32 CFieldUpperTarget::func_v7() {
-    func_02017f4c((struct Unk02017f7cY *) &mUnk_08, 0x1000);
+    mUnk_08.func_02017f4c(0x1000);
     return -2;
 }
 

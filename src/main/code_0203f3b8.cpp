@@ -42,12 +42,12 @@ CFieldMapDataManage::~CFieldMapDataManage() {
 void CFieldMapDataManage::func_0203f420() {
     data_020aa2d4->func_v0(&mUnk_0c, 0x9b2, 0, 0);
     mUnk_04 = mUnk_0c.func_02022740();
-    mUnk_08 = ((UnkStruct_0202272c *) &mUnk_0c)->func_0202272c();
+    mUnk_08 = ((CCsv2BinData *) &mUnk_0c)->func_0202272c();
 }
 
 struct Unk0203f478 *CFieldMapDataManage::func_0203f478(s32 a1) {
     if (mUnk_04 != 0 && a1 < mUnk_08) {
-        return (struct Unk0203f478 *) func_02022754((struct Unk020bcf34 *) &mUnk_0c, a1);
+        return (struct Unk0203f478 *) mUnk_0c.func_02022754(a1);
     }
     return 0;
 }

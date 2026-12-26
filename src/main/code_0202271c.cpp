@@ -33,35 +33,28 @@
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
 s32 CCsv2BinData::func_v2() {
-    mUnk_18 = (s32) mUnk_0c;
+    mUnk_18 = (struct Unk02022754B *) mUnk_0c;
     return 1;
 }
 
-s32 UnkStruct_0202272c::func_0202272c() {
-    struct Unk0202272c *a0 = (struct Unk0202272c *) this;
-    struct Unk0202272cB *v1;
+s32 CCsv2BinData::func_0202272c() {
+    struct Unk02022754B *v1;
 
-    v1 = a0->mUnk_18;
+    v1 = mUnk_18;
     return v1 ? v1->mUnk_08 : 0;
 }
 
 s32 CCsv2BinData::func_02022740() {
     s32 v1;
 
-    v1 = mUnk_18;
+    v1 = (s32) mUnk_18;
     return v1 != 0 ? v1 + 0x10 : 0;
 }
 
-struct Unk02022754B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-void *func_02022754(struct Unk020bcf34 *a0, s32 a1) {
+void *CCsv2BinData::func_02022754(s32 a1) {
     struct Unk02022754B *v1;
 
-    v1 = a0->mUnk_18;
+    v1 = mUnk_18;
     if (v1 && a1 >= 0 && a1 < v1->mUnk_08) {
         return ((u8 *) v1 + 0x10) + v1->mUnk_04 * a1;
     }
@@ -125,7 +118,7 @@ void func_020228b8(Unk020b6208 *a0) {
     if (v2 == 0) {
         return;
     }
-    func_02002150((struct Unk02002150Z *) &a0->mUnk_230);
+    a0->mUnk_230.func_02002150();
 }
 
 extern u8 data_020a3020[];

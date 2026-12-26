@@ -129,7 +129,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
         case 11:
             break;
     }
-    func_02041f14((s32) ((u8 *) &data_020b7c78), (s32) 0);
+    ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f14((s32) 0);
     func_0200e4f0((struct Unk0200e724Z *) ((u8 *) &data_ov003_0211e4dc), 0x80);
     func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4a4, 0x40);
     func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e46c, 0x80);
@@ -253,7 +253,7 @@ static inline UnkStruct_020422a4 *func_ov003_020fefb4_inline(CCommuCaptureContex
 
 void CCommuCaptureContext::func_v5(s32 a1) {
     if (func_ov003_020ff4b8() != 0 && (mUnk_28 & 2) != 0) {
-        struct Unk02001d9c *a = data_020aa19c.func_02001d9c();
+        CTouchPanel *a = data_020aa19c.func_02001d9c();
 
         BOOL d;
         u8 *p = (u8 *) &data_020b874c.mUnk_cb8[0].mUnk_08.mUnk_08;
@@ -377,7 +377,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         data_020b874c.mUnk_1178 = 2;
     }
     func_ov003_020fefb4_inline(this);
-    struct Unk0204dbd0Z *q = (struct Unk0204dbd0Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+    struct Unk0204dbd0Z *q = (struct Unk0204dbd0Z *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     func_020441bc((struct Unk020441bcZ *) func_ov003_020fefb4_inline(this), q->mUnk_08);
 }
 

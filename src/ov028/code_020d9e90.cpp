@@ -150,7 +150,7 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
         v4 = 3;
     }
     mUnk_08 = v4;
-    func_0201cccc(p, (Unk02026704Y *) v3, v2, 0, 1, 0, 1, 1, 0);
+    ((UnkStruct_0201c520 *) p)->func_0201cccc(v3, v2, 0, 1, 0, 1, 1, 0);
     data_020b61b0.func_020224f0(0, 8, 0);
     data_020b61b0.func_020224f0(1, 8, 0);
     mUnk_04 = 0;

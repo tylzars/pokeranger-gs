@@ -1,3 +1,4 @@
+#include "main/code_02010000.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02012fcc.h"
 #include "code_02068e10.h"
@@ -168,7 +169,8 @@ void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
     }
 }
 
-void func_02013d90(struct Unk02013d90 *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
+    struct Unk02013d90 *a0 = (struct Unk02013d90 *) this;
     s64 v1;
 
     a0->mUnk_00 &= ~0xf;
@@ -211,12 +213,14 @@ void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_08 = a0->mUnk_14;
 }
 
-void func_02013e58(struct Unk02013d90 *a0, s32 a1, s32 a2) {
-    func_02013d90((struct Unk02013d90 *) a0, a1, a2 << 1, 0);
+void UnkStruct_02013d90::func_02013e58(s32 a1, s32 a2) {
+    struct Unk02013d90 *a0 = (struct Unk02013d90 *) this;
+    ((UnkStruct_02013d90 *) a0)->func_02013d90(a1, a2 << 1, 0);
     a0->mUnk_10 = a2;
 }
 
-void func_02013e78(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void UnkStruct_02013d90::func_02013e78(s32 a1, s32 a2, s32 a3, s32 a4) {
+    struct Unk02013b3c *a0 = (struct Unk02013b3c *) this;
     a0->mUnk_00 &= ~0xf;
     a0->mUnk_00 |= 0x4;
     a0->mUnk_00 |= 0x80000000;
@@ -509,7 +513,7 @@ void CLargeBmpMapBase::func_02014748() {
     s32 v1;
 
     mUnk_3c = 0;
-    func_02002150((struct Unk02002150Z *) &mUnk_24);
+    mUnk_24.func_02002150();
     v1 = (s32) mUnk_10f8;
     if (v1 != 0) {
         func_02001124((void *) v1);
@@ -638,7 +642,7 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     func_02076358();
     func_0207638c((const void *) ((u8 *) mUnk_0c.mUnk_0c + 0x10), mUnk_1144, mUnk_114c);
     func_020763f8();
-    func_02002150((struct Unk02002150Z *) &mUnk_0c);
+    mUnk_0c.func_02002150();
 }
 
 static inline s32 func_02014adc_clamp(s32 v, s32 max) {

@@ -163,7 +163,7 @@ s32 CBinaryFileLoadManage::func_v0(void *p1, s32 p2, s32 a3, s32 a4) {
             return 0;
         }
         v9 = func_02002618_inline1(this, v8);
-        func_02002150((struct Unk02002150Z *) a1);
+        ((CBinaryFile *) a1)->func_02002150();
         v10 = (s32) v2->mUnk_70;
         if (v10 != 0) {
             MIi_CpuCopyFast((const void *) (v10 + v5 * v7), &spc, 0xc);
@@ -406,19 +406,19 @@ s32 CBinaryFileLoadManage::func_02002d14(struct Unk02002d14Y *a1) {
     switch (v2) {
         case 1:
             v1->mUnk_14 = 0;
-            func_02002150((struct Unk02002150Z *) v1);
+            ((CBinaryFile *) v1)->func_02002150();
             return 1;
         case 2:
             v1->mUnk_14 = 0;
-            func_02002150((struct Unk02002150Z *) v1);
+            ((CBinaryFile *) v1)->func_02002150();
             return 1;
         case 3:
             v1->mUnk_14 = 0;
-            func_02002150((struct Unk02002150Z *) v1);
+            ((CBinaryFile *) v1)->func_02002150();
             return 1;
         case 4:
             v1->mUnk_14 = 0;
-            func_02002150((struct Unk02002150Z *) v1);
+            ((CBinaryFile *) v1)->func_02002150();
             return 1;
     }
     return 0;

@@ -145,13 +145,14 @@ s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020e27c0B *a1) {
         v1 = a1->mUnk_00;
         v2 = (*(CCaptureCommandManage **) &data_ov003_0211e234);
         v3 = (*(Unkov003_0211e22c_12 **) &data_ov003_0211e22c);
-        v4 = (Unk02042074 *) func_02042074((void *) &data_020b7ca4, v1);
+        v4 = (Unk02042074 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042074(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
         if (!(Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) && (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
-            v6 = ((Unk02042074 *) func_02042080((Unk0202272c *) &data_020b7ca4, v4->mUnk_06, v7 / 0xa * 0xa + 7))
-                     ->mUnk_02;
+            v6 =
+                ((Unk02042074 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042080(v4->mUnk_06, v7 / 0xa * 0xa + 7))
+                    ->mUnk_02;
         }
         if (!(Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) && v5 == 3) {
             v6 >>= 1;

@@ -26,7 +26,7 @@ static inline void func_0201cfa4_se(UnkStruct_020b617c *a0, s32 a1, s32 a2, s32 
 
 s32 UnkStruct_0201c520::func_0201cfa4() {
     UnkStruct_020aa0f4 *v1;
-    struct Unk02001d9c *v2;
+    CTouchPanel *v2;
     s32 v3;
     s32 v4;
     s32 v8;

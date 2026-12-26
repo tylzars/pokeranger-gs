@@ -191,7 +191,7 @@ void CDictionaryScene::ReleaseResource() {
     COBJText *v1;
 
     ((UnkStruct_02016094 *) &mUnk_20)->func_02017d5c();
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     v1 = mUnk_25a0;
     if (!v1) {
         return;
@@ -207,17 +207,17 @@ s32 CDictionaryScene::func_v2() {
 
     if (mUnk_10 == -1) {
         if (data_020b61b0.func_02022664(0) != 0) {
-            func_02017f4c((Unk02017f7cY *) &mUnk_20, 0x1000);
+            mUnk_20.func_02017f4c(0x1000);
             return -2;
         }
         mUnk_10 = 0;
-        func_02017c64((Unk02017c64Y *) &mUnk_20, 1);
+        mUnk_20.func_02017c64(1);
     }
     for (v1 = 0; v1 < mUnk_259c; v1++) {
         v2 = mUnk_25a0;
         v2->func_v9(v1);
     }
-    func_02017f4c((Unk02017f7cY *) &mUnk_20, 0x1000);
+    mUnk_20.func_02017f4c(0x1000);
     v3 = mUnk_10;
     if (v3 == 0) {
         if (mUnk_18 == 0) {
@@ -234,7 +234,7 @@ s32 CDictionaryScene::func_v2() {
             mUnk_25a4 = 0;
             return -2;
         }
-        func_02017f4c((Unk02017f7cY *) &mUnk_20, 0x1000);
+        mUnk_20.func_02017f4c(0x1000);
         return func_ov009_020d1764();
     }
     if (v3 == 5 && data_020b61b0.func_02022664(0) == 0) {
@@ -267,8 +267,7 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     if (mUnk_252c <= a1) {
         return;
     }
-    func_02016750((Unk02016750 *) &mUnk_20, 0, 0xa, func_0200918c(pD, (Unk02026704Y *) 0x10000e0, v1), 0, (a1 << 4) + 1,
-                  1, 0, 0);
+    mUnk_20.func_02016750(0, 0xa, pD->func_0200918c(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
 }
 
 struct Unkov009_020d0c64A {
@@ -294,13 +293,13 @@ void func_ov009_020d0bdc(CDictionaryScene *a0, s32 a1, s32 a2) {
         if (((Q0bdc *) ((s32) (*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_00 +
                         ((*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_04 << 2)))
                 ->a[v1 - 1] == 1) {
-            func_02016900((Unk02016900 *) &a0->mUnk_20, 0, a1 + 0x10);
+            a0->mUnk_20.func_02016900(0, a1 + 0x10);
             return;
         }
-        func_02016900((Unk02016900 *) &a0->mUnk_20, 0, a1);
+        a0->mUnk_20.func_02016900(0, a1);
         return;
     }
-    func_02016900((Unk02016900 *) &a0->mUnk_20, 0, a1);
+    a0->mUnk_20.func_02016900(0, a1);
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {

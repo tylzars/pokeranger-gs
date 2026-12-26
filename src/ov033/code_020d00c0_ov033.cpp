@@ -40,9 +40,9 @@ void CRetryScene::LoadResource() {
     data_020bd32c.func_0205bd10();
     data_020b617c.func_02021814();
     data_020b4da4.func_0201c65c(1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
-    func_0200910c(&data_020aa770, 0x10000e8);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
+    data_020aa770.func_0200910c(0x10000e8);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
     data_020b61b0.func_020225a0(0);
@@ -68,7 +68,7 @@ void CRetryScene::LoadResource() {
 
 void CRetryScene::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
 }

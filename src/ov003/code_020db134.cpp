@@ -110,7 +110,7 @@ void CCapturePichuSupport::func_ov003_020db394(s32 a1, s32 a2) {
     mUnk_1f4 = 1;
     mUnk_1430 = 0x1000;
     mUnk_1e4 = 1;
-    mUnk_142c = func_0205f3c4(data_020bd41c, (*(struct Unkov003_020db394Z **) func_ov003_020d0fc4())->mUnk_08)->mUnk_06;
+    mUnk_142c = data_020bd41c.func_0205f3c4((*(struct Unkov003_020db394Z **) func_ov003_020d0fc4())->mUnk_08)->mUnk_06;
     mUnk_1e8 = (mUnk_1e8 & ~0x10) | 1;
 }
 

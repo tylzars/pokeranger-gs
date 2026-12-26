@@ -24,8 +24,6 @@ struct Unk02004304;
 struct Unk02013d90;
 struct Unk02021700B;
 struct Unk02022610;
-struct Unk0202272c;
-struct Unk0202272cB;
 struct Unk020228b8;
 struct Unk020228ec;
 struct Unk0202299c;
@@ -96,14 +94,6 @@ class CEnvEffectPrimTri;
 struct Unk02026a44;
 struct Unk02096e1c;
 struct Unk02028700;
-struct Unk02026704Y;
-struct Unk02022754B;
-
-struct Unk020bcf34 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02022754B *mUnk_18;
-};
-
 struct Unk02029a60B {
     /* 0 */ struct Unk02029a60C *mUnk_00;
     /* 4 */ u8 pad_04[0x4];
@@ -122,19 +112,6 @@ struct Unk02022610 {
     /* 24 */ struct Unk01ff8050B *mUnk_24;
     /* 28 */ u8 pad_28[0x4];
     /* 2c */ s32 mUnk_2c;
-};
-
-struct Unk0202272c {
-    void func_0204b884(s32 a1);
-    s32 func_0204b8c4(s32 a1, s32 a2);
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk0202272cB *mUnk_18;
-};
-
-struct Unk0202272cB {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk020228b8 {
@@ -478,7 +455,7 @@ public:
     s32 func_0202815c(s32 a1, s32 a2, s32 a3);
     struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
     void func_02028820(s32 a1, s32 a2);
-    void func_020288e4(struct Unk02026704Y *a1, s32 a2);
+    void func_020288e4(u32 a1, s32 a2);
     s32 func_02028af4(s32 a1, s32 a2);
     void func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
     void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -503,12 +480,12 @@ public:
     void func_02025fc4(s32 a1, s32 a2, s32 a3);
     void func_02026044(s32 a1, s32 a2, s32 a3);
     void func_02026468(s32 a1, s32 a2, s32 a3);
-    void func_02026704(s32 a1, struct Unk02026704Y *a2, void *a3);
+    void func_02026704(s32 a1, u32 a2, void *a3);
     void func_02025d04(s32 a1, void *a2, s32 a3);
     void func_02025ef8(s32 a1, struct Unk0202bd34B *a2, s32 a3);
     void func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2);
     void func_02028880(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
-    void func_02028d10(struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_02022d24(struct Unk02022d24Y_2 *a1);
     s32 func_02024bb0(s32 a1, s32 a2);
     s32 func_02028f20(s32 a1);

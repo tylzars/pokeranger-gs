@@ -48,7 +48,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
     }
     if (mUnk_2504 != 0) {
         UnkStruct_020aa0f4 *v1 = data_020aa0f4.func_0200148c();
-        struct Unk02001d9c *v2 = data_020aa19c.func_02001d9c();
+        CTouchPanel *v2 = data_020aa19c.func_02001d9c();
 
         if (v1->func_ov016_020d0b0c_inline(1) || v2->mUnk_0c) {
             ((CMultiPlayQuestResultScene *) &mUnk_23c8)->func_ov026_020df208();
@@ -114,17 +114,15 @@ void CMultiPlayQuestFailureScene::func_v24() {
             }
             break;
         case 8:
-            func_02016d6c((Unk02016c84Y *) mUnk_23c4, 0, 0, 1);
-            func_02016750((Unk02016750 *) mUnk_23c4, 0, 1, func_0200918c(mUnk_2398, (Unk02026704Y *) 0x10000f6, 7),
-                          0x38, 0, 1, 1, 0);
+            mUnk_23c4->func_02016d6c(0, 0, 1);
+            mUnk_23c4->func_02016750(0, 1, mUnk_2398->func_0200918c(0x10000f6, 7), 0x38, 0, 1, 1, 0);
             func_ov026_020e0d40(9);
             break;
         case 9:
-            if (data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1) ||
-                func_0201692c((Unk020169a8Z *) mUnk_23c4, 1) == 0) {
+            if (data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1) || mUnk_23c4->func_0201692c(1) == 0) {
                 func_020624f8(0x16f);
-                func_02016c84((Unk02016c84Y *) mUnk_23c4, 0, 0, 1);
-                func_0201734c((Unk02016c84Y *) mUnk_23c4, 0, 1, 0x48, 0xaa);
+                mUnk_23c4->func_02016c84(0, 0, 1);
+                mUnk_23c4->func_0201734c(0, 1, 0x48, 0xaa);
                 func_v27(-3);
             }
             break;

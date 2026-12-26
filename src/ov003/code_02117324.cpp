@@ -288,14 +288,6 @@ struct Unkov003_02117930Z {
     /* 1d4 */ s32 mUnk_1d4;
 };
 
-struct Unkov003_02117930Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-};
-
 struct Unkov003_02117930X {
     /* 00 */ s32 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -307,14 +299,14 @@ struct Unkov003_02117930W {
 };
 
 s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
-    struct Unkov003_02117930Y *v1;
+    CTouchPanel *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 *v5;
 
     if ((a0->mUnk_1d4 & 2) != 0) {
-        v1 = (Unkov003_02117930Y *) data_020aa19c.func_02001d9c();
+        v1 = data_020aa19c.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v2 = v1->mUnk_06 << 0xc;
             v3 = v1->mUnk_04 << 0xc;
@@ -331,7 +323,7 @@ s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
                     v5 = (s32 *) 0xfd;
                 }
                 ((UnkStruct_020b617c *) &data_020b617c)
-                    ->func_020220cc((s32) ((Unkov003_02117930W *) func_0205f25c(&data_020bd37c, (s32) v5))->mUnk_2e,
+                    ->func_020220cc((s32) ((Unkov003_02117930W *) data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e,
                                     (s32) 0x40);
                 return 1;
             }

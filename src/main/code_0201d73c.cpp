@@ -265,7 +265,8 @@ void func_0201de40(UnkStruct_0201c520 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a
     }
 }
 
-void func_0201df04(UnkStruct_0201c520 *a0, struct Unk02026704Y *a1, s32 a2) {
+void UnkStruct_0201c520::func_0201df04(u32 a1, s32 a2) {
+    UnkStruct_0201c520 *a0 = this;
     func_02008c84(&a0->mUnk_98[0], (s32) a1, a2);
     func_02008c84(&a0->mUnk_98[1], (s32) a1, a2);
     func_02008c84(&a0->mUnk_98[2], (s32) a1, a2);

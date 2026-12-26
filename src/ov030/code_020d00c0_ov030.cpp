@@ -211,7 +211,7 @@ void func_ov030_020d0644(s32 a0) {
     func_0200e588((struct Unk0200e724Z *) (a0 + 0x18));
     data_ov030_020d5e20 = 0;
     for (v2 = 0; v2 < ((CSignMemoContext *) a0)->mUnk_8c; v2++) {
-        func_020091b0(&data_020aa770, ((CSignMemoContext *) a0)->mUnk_6c[v2]);
+        data_020aa770.func_020091b0(((CSignMemoContext *) a0)->mUnk_6c[v2]);
     }
     reg_G2_BLDCNT = 0;
 }
@@ -303,8 +303,8 @@ s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1) {
             a0->mUnk_8c = a0->mUnk_8c + 1;
             a0->mUnk_6c[v1] = a1;
         }
-        if (func_0200918c(&data_020aa770, (struct Unk02026704Y *) a1, 0) == 0) {
-            func_0200910c(&data_020aa770, a1);
+        if (data_020aa770.func_0200918c(a1, 0) == 0) {
+            data_020aa770.func_0200910c(a1);
         }
         return 1;
     }

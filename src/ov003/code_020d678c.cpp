@@ -18,8 +18,8 @@
 
 void CCaptureUpperNormalScreen::func_v6() {
     ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
-    func_020091b0(&data_020aa770, 0x10000ea);
-    func_020091b0(&data_020aa770, 0x100010c);
+    data_020aa770.func_020091b0(0x10000ea);
+    data_020aa770.func_020091b0(0x100010c);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
@@ -82,7 +82,7 @@ s32 CCaptureUpperNormalScreen::func_v7() {
     if ((a0->mUnk_24b0 & 1) != 0) {
         func_ov003_020d7670((struct Unkov003_020d7698 *) a0);
     }
-    func_02017f4c((struct Unk02017f7cY *) &a0->mUnk_08, 0x1000);
+    ((UnkStruct_02016094 *) &a0->mUnk_08)->func_02017f4c(0x1000);
     return 0;
 }
 

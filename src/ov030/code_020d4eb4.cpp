@@ -33,8 +33,6 @@
 #include "main/code_0203e000.h"
 #include "registers.h"
 
-void *func_0205f25c(void *a0, s32 a1);
-
 CSignMemoObject::CSignMemoObject() {
     mUnk_c28 = 0x1000;
     mUnk_c2c = 0x80000;

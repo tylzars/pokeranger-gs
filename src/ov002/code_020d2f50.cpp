@@ -357,7 +357,7 @@ void CFieldScene::ReleaseResource() {
         data_020b617c.func_02021c30(0x14);
     }
     func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
+    data_020aa770.func_02009094();
     func_ov002_020d3fac();
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
     ((UnkStruct_020bd444 *) (((s32) &data_020bd444)))->func_0205f410();

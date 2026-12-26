@@ -186,7 +186,7 @@ void CCapturePichuSupport::func_v7() {
     }
     data_020b617c.func_02021c60(0x7f, 1);
     mUnk_1e8 = 0;
-    func_02013d90((Unk02013d90 *) &mUnk_f0, 0, 0, 0);
+    mUnk_f0.func_02013d90(0, 0, 0);
     func_v8(0x40000, 0xe0000, 0);
     ((CCaptureActor *) this)->CCaptureActor::func_v2(1);
     mUnk_1e4 = 0;
@@ -371,14 +371,6 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc938() {
     mUnk_1dc = 0xa;
 }
 
-struct Unkov003_020dc96cY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-};
-
 struct Unkov003_020dc96cX {
     /* 0000 */ s32 pad_00[2507];
     /* 272c */ s32 mUnk_272c;
@@ -394,7 +386,7 @@ static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 
 
 s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
     s32 v1;
-    struct Unkov003_020dc96cY *v2;
+    CTouchPanel *v2;
     s32 v3;
     s32 v5;
     s32 v7;
@@ -406,7 +398,7 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
         v1 = 0;
     }
     if (v1 == 0) {
-        v2 = (Unkov003_020dc96cY *) data_020aa19c.func_02001d9c();
+        v2 = data_020aa19c.func_02001d9c();
         if (v2->mUnk_0c != 0) {
             v5 = v2->mUnk_06 << 0xc;
             v3 = v2->mUnk_04 << 0xc;

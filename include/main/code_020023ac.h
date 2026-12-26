@@ -8,7 +8,6 @@
 #include "code_02068e10.h"
 
 struct Unk02002e10;
-struct Unk02002150Z;
 struct Unk020028bcY;
 struct Unk02002960Z;
 struct Unk020029a0;
@@ -26,7 +25,7 @@ class CBinaryFileLoadManage;
 
 struct Unk02002d14Y {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02002150Z *mUnk_04;
+    /* 04 */ class CBinaryFile *mUnk_04;
     /* 08 */ s32 pad_08[22];
 };
 

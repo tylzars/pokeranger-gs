@@ -121,7 +121,7 @@ void CCommuField::LoadResource() {
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     func_ov002_020d2f70((s32) &b, 1);
 
-    struct Unkov002_0210adb0R *r = (struct Unkov002_0210adb0R *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+    struct Unkov002_0210adb0R *r = (struct Unkov002_0210adb0R *) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     data_020b617c.func_02021968(r->mUnk_00);
     data_020b617c.func_02021b1c(r->mUnk_02, 0);
     mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);

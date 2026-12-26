@@ -68,7 +68,7 @@ s32 func_ov028_020d2854(Unkov028_020d2854 *a0, s32 a1) {
         }
         a0->mUnk_658 = a0->mUnk_658 + 1;
         a0->mUnk_638[v1] = a1;
-        func_0200910c(&data_020aa770, a1);
+        data_020aa770.func_0200910c(a1);
         return 1;
     }
     return 0;

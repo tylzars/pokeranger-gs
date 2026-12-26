@@ -38,7 +38,8 @@ s32 data_020a2bec[89] = {0xb8d, 0xb8e, 0xb8c, 0xb8f, 0xb92, 0xb6f, 0xb70, 0xb6e,
                          0xbf8, 0xbfb, 0xbc7, 0xbc6, 0xbc5, 0xbc8, 0xd35, 0xd34, 0xd33, 0xd36, 0};
 
 // non-matching: regs
-void func_02019218(struct Unk02019218 *a0, s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void UnkStruct_02016094::func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    struct Unk02019218 *a0 = (struct Unk02019218 *) this;
     struct Unk02019218B *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

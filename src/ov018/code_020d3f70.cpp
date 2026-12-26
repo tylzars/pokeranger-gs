@@ -11,7 +11,7 @@ s32 CStylerCustomScene::func_ov018_020d3f70(s32 a1) {
                                     -1, -1, -1, -1, 33, 33, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1,  1,  -1, -1, -1,
                                     -1, -1, -1, -1, -1, -1, 20, 20, -1, -1, -1, -1, -1, -1, -1, -1, -1};
 
-    return b0.mUnk_00[a1][(&mUnk_23dc)[a1]];
+    return b0.mUnk_00[a1][(&mUnk_23dc[0])[a1]];
 }
 
 void CStylerCustomScene::func_ov018_020d3fcc() {

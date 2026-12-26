@@ -9,7 +9,6 @@
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02026704Y;
 struct Unkov030_020d05acZ;
 struct Unkov030_020d05e0;
 struct Unkov030_020d05e0Z;

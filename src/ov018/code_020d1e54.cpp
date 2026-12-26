@@ -19,12 +19,6 @@ struct R020d1e54 {
 struct T020d1e54 {
     R020d1e54 r[8][2];
 };
-struct C020d1e54 {
-    u8 pad_00[4];
-    u16 x, y;
-    u8 pad_08[4];
-    u8 trg;
-};
 static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
     if (x >= r->x && x < r->x + r->w && y >= r->y && y < r->y + r->h) {
         return 1;
@@ -33,27 +27,27 @@ static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
 }
 s32 CStylerCustomScene::func_ov018_020d1e54() {
     u16 *p = (u16 *) &data_020aa0f4;
-    C020d1e54 *c = (C020d1e54 *) data_020aa19c.func_02001d9c();
+    CTouchPanel *c = data_020aa19c.func_02001d9c();
     if (mUnk_2428 == 0) {
         if ((u16) (p[3] & 1)) {
             if (mUnk_18 < 7) {
-                func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) this);
+                func_ov018_020d2a0c();
                 return 1;
             }
-            func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) this);
+            func_ov018_020d2cd4();
             return 1;
         }
         if ((u16) (p[3] & 2) && func_02016db0((struct Unk02016db0Y *) &mUnk_30, 0, 0) == 1) {
             mUnk_23b8->func_0202208c(0xe7);
-            func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, 0, 1);
+            mUnk_30.func_02016c84(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
             return 1;
         }
-        if (func_0201692c((struct Unk020169a8Z *) &mUnk_30, 1) == 0) {
+        if (mUnk_30.func_0201692c(1) == 0) {
             mUnk_23b8->func_0202208c(0xe7);
-            func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, 0, 1);
+            mUnk_30.func_02016c84(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 5;
@@ -62,9 +56,9 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
     }
     s32 trg, x, y;
     if (mUnk_2428 == 0) {
-        trg = c->trg;
-        x = c->x;
-        y = c->y;
+        trg = c->mUnk_0c;
+        x = c->mUnk_04;
+        y = c->mUnk_06;
     } else {
         trg = mUnk_2458;
         x = mUnk_245c;
@@ -88,10 +82,10 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
                         func_ov018_020d190c(j, i);
                     }
                     if (mUnk_18 < 7) {
-                        func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) this);
+                        func_ov018_020d2a0c();
                         return 1;
                     }
-                    func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) this);
+                    func_ov018_020d2cd4();
                     return 1;
                 }
             }
@@ -115,9 +109,9 @@ void CStylerCustomScene::func_ov018_020d2130() {
     v4 = mUnk_18 + 1;
     v3 = (v2 << 3) - v2;
     if (v2 == 0) {
-        func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, v4 + v3, 0);
+        mUnk_30.func_02016c84(0, v4 + v3, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, v4 + v3, 2);
+        mUnk_30.func_02016c84(0, v4 + v3, 2);
     }
     mUnk_10 = 0;
 }

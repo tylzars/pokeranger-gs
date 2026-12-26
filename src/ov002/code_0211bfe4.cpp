@@ -162,7 +162,7 @@ s32 func_ov002_0211c290(void) {
 }
 
 s32 func_ov002_0211c2b0(struct Unkov002_02119644 *a0) {
-    struct Unk02026704Y *v1;
+    u32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -184,7 +184,7 @@ s32 func_ov002_0211c2b0(struct Unkov002_02119644 *a0) {
 }
 
 s32 func_ov002_0211c31c(struct Unkov002_02119644 *a0) {
-    struct Unk02026704Y *v1;
+    u32 v1;
 
     v1 = a0->mUnk_00;
     if (a0->mUnk_04 == 0) {
@@ -317,13 +317,13 @@ s32 func_ov002_0211c628(s32 *a0) {
 }
 
 s32 func_ov002_0211c648(struct Unkov002_02119644 *a0) {
-    struct Unk02026704Y *v1;
-    struct Unk02026704Y *v2;
+    u32 v1;
+    u32 v2;
     s32 v3;
     s32 v4;
 
     v1 = a0->mUnk_00;
-    v2 = (struct Unk02026704Y *) a0->mUnk_04;
+    v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
     UnkStruct_02023088 b0;
@@ -334,7 +334,7 @@ s32 func_ov002_0211c648(struct Unkov002_02119644 *a0) {
 }
 
 s32 func_ov002_0211c694(struct Unkov002_02119644 *a0) {
-    struct Unk02026704Y *v1;
+    u32 v1;
     s32 v2;
 
     v1 = a0->mUnk_00;
@@ -478,7 +478,7 @@ s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0) {
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
     s32 v4 = a0->mUnk_10;
-    CActor *v5 = func_ov002_021183fc((struct Unk02026704Y *) a0->mUnk_00);
+    CActor *v5 = func_ov002_021183fc(a0->mUnk_00);
     if (v5) {
         Unk020031ac pos = *v5->func_v11();
         Unk020031ac start;
@@ -613,14 +613,14 @@ void func_ov002_0211cb88(s32 *a0) {
     v2 = (data_020aa2d4)->mUnk_08;
     ((CBinaryFileLoadManage *) ((data_020aa2d4)))
         ->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, "_syscall_debug_message_load");
-    func_0200910c(&data_020aa770, v1);
+    data_020aa770.func_0200910c(v1);
     ((CBinaryFileLoadManage *) ((data_020aa2d4)))
         ->func_02002960(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, "_syscall_debug_message_load");
-    func_02009200(&data_020aa770, v1);
+    data_020aa770.func_02009200(v1);
 }
 
 s32 func_ov002_0211cc0c(s32 *a0) {
-    func_020091b0(&data_020aa770, *a0);
+    data_020aa770.func_020091b0(*a0);
     return 0;
 }
 

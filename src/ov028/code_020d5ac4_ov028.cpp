@@ -276,7 +276,7 @@ void CDemoLargeBmpMap::func_ov028_020d62ac() {
     void *v5;
 
     mUnk_3c = 0;
-    func_02002150((struct Unk02002150Z *) &mUnk_24);
+    mUnk_24.func_02002150();
     v1 = mUnk_e198;
     if (v1 != 0) {
         func_02001124(v1);
@@ -383,7 +383,7 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     func_02076358();
     func_0207638c((const u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_e1e4, mUnk_e1ec);
     func_020763f8();
-    func_02002150((struct Unk02002150Z *) &mUnk_0c);
+    mUnk_0c.func_02002150();
 }
 
 void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {

@@ -129,7 +129,7 @@ s32 CWaterContext::func_ov023_020d0f40(s32 a1) {
         }
         mUnk_1b00 = mUnk_1b00 + 1;
         mUnk_1ae0[v1] = a1;
-        func_0200910c(&data_020aa770, a1);
+        data_020aa770.func_0200910c(a1);
         return 1;
     }
     return 0;

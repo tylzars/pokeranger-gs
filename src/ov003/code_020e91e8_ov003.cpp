@@ -532,7 +532,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = (Unkov002_02117438 *) func_0205f25c(&data_020bd37c, a0);
+    v1 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(a0);
     v2 = v1->mUnk_32;
     if (!(Unkov003_0211e230_33 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) && v2 == 0x11) {
         v2 = 3;
@@ -541,11 +541,11 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     if (a1 != 0) {
         v3 = a1;
     }
-    v4 = v3 + ((Unkov003_020e9b44Z *) func_02041f5c((s32) &data_020b7c78, a0))->mUnk_4e * 0xa;
+    v4 = v3 + ((Unkov003_020e9b44Z *) ((UnkStruct_020b7c78 *) data_020b7c78)->func_02041f5c(a0))->mUnk_4e * 0xa;
     v5 = 0;
-    if (((UnkStruct_0202272c *) &data_020b7ca4)->func_0202272c() > 0) {
+    if (((CCsv2BinData *) &data_020b7ca4)->func_0202272c() > 0) {
         do {
-            v6 = (Unk02042074 *) func_02042074((void *) &data_020b7ca4, v5);
+            v6 = (Unk02042074 *) ((UnkStruct_020b7ca4 *) data_020b7ca4)->func_02042074(v5);
             v7 = v6->mUnk_06;
             if (v2 == v7) {
                 v8 = v6->mUnk_07;
@@ -554,7 +554,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
                 }
             }
             v5++;
-        } while (((UnkStruct_0202272c *) &data_020b7ca4)->func_0202272c() > v5);
+        } while (((CCsv2BinData *) &data_020b7ca4)->func_0202272c() > v5);
     }
     return 0;
 }

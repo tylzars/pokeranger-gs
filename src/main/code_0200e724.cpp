@@ -189,7 +189,7 @@ s32 func_0200eb58(struct Unk0200eb58X *a0) {
                 a0->mUnk_34 = func_0200e688((struct Unk0200e688_2 *) a0, (struct Unk0200e688B_6 *) a0->mUnk_1c,
                                             v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14, v3->mUnk_18,
                                             v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
-                func_02002150((struct Unk02002150Z *) a0->mUnk_1c);
+                ((CBinaryFile *) a0->mUnk_1c)->func_02002150();
                 a0->mUnk_18 = 2;
                 v6 = a0->mUnk_10 + 1;
                 a0->mUnk_10 = v6;
@@ -216,7 +216,7 @@ void func_0200ecd8(struct Unk0200e724Z *a0) {
     if (v3 == 0) {
         return;
     }
-    func_02002150((struct Unk02002150Z *) a0->mUnk_1c);
+    ((CBinaryFile *) a0->mUnk_1c)->func_02002150();
     a0->mUnk_14 = 0;
     a0->mUnk_10 = 0;
     a0->mUnk_18 = 0;

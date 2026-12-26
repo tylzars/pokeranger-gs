@@ -127,7 +127,7 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 }
             }
         } else {
-            v11 = (s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000e8, v9);
+            v11 = (s32) data_020aa770.func_0200918c(0x10000e8, v9);
         }
         v12 = (func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
@@ -161,7 +161,7 @@ void CGameTitleScene::LoadResource() {
     mUnk_10 = (CDemoState *) gp->func_v0(7);
     ((CDemoContext *) mUnk_14)->mUnk_1b4.mUnk_0c = 7;
     func_v14();
-    func_ov028_020d7884((s32) &mUnk_14->mUnk_1e0, (s32) 0x69f);
+    ((Unkov028_020d7844 *) &mUnk_14->mUnk_1e0)->func_ov028_020d7884(0x69f);
     func_ov028_020d78c4((s32) &mUnk_14->mUnk_1e0);
     func_ov028_020d7910((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6d0);
     func_ov028_020d78e0((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6dc);

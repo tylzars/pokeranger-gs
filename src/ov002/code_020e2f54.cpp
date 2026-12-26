@@ -52,7 +52,7 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
 
-void CFieldAuthoringEventState::func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2) {
+void CFieldAuthoringEventState::func_ov002_020e2f54(u32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -326,7 +326,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
     data_020aa2d4->func_02002960(0, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
-    v2 = func_0205f364(data_020bd3f4, v1);
+    v2 = ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(v1);
     data_020bd32c.func_0205c310();
     a1->func_ov002_020d832c(v1);
     data_020aa2d4->func_02002960(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
@@ -413,15 +413,15 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     v2 = (CFieldPokemon *) mUnk_64;
     v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
     mUnk_08 = v3;
-    func_0201df04((UnkStruct_0201c520 *) d, 0, a1->mUnk_1f1c->mUnk_838->mUnk_2e);
+    ((UnkStruct_0201c520 *) d)->func_0201df04(0, a1->mUnk_1f1c->mUnk_838->mUnk_2e);
     v4 = ((CFieldContext *) a1)->func_v22(-1);
     v5 = ((CFieldContext *) a1)->func_v21(-1);
     v6 = 1;
     if (v4 >= v5) {
-        func_0201cccc(d, (struct Unk02026704Y *) 0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
+        ((UnkStruct_0201c520 *) d)->func_0201cccc(0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
         v7 = 0;
     } else {
-        func_0201cccc(d, (struct Unk02026704Y *) 0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
+        ((UnkStruct_0201c520 *) d)->func_0201cccc(0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
         v7 = 1;
     }
     mUnk_04 = v7;

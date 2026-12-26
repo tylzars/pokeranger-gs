@@ -306,7 +306,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
         func_ov002_021005e0(v2);
         if (v1) {
             ((CCommuWaitingRoomState *) this)->mUnk_98 = 3;
-            func_0201cccc(v3, (struct Unk02026704Y *) 0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
+            ((UnkStruct_0201c520 *) v3)->func_0201cccc(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
             return 0;
         }
     }
@@ -317,7 +317,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
                 ((CCommuWaitingRoomState *) this)->mUnk_98 = 1;
                 ((CCommuWaitingRoomState *) this)->mUnk_9c = ((UnkStruct_020422a4 *) a2)->vfunc_44();
                 *v4 = 1;
-                func_0201cccc(v3, (struct Unk02026704Y *) 0x1000112, 9, 0, 1, 1, 1, 1, 0);
+                ((UnkStruct_0201c520 *) v3)->func_0201cccc(0x1000112, 9, 0, 1, 1, 1, 1, 0);
             }
             return 0;
         }

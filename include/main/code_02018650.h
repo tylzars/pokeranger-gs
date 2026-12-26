@@ -88,6 +88,3 @@ struct UnkStruct_0200ab40 *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2
 s32 func_020188bc(struct Unk020188bc *a0);
 void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
 CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
-struct UnkStruct_0200ab40 *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                         s32 a7);
-s32 func_02018fc4(struct Unk02018fc4 *a0);
