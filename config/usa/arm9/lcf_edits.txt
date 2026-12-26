@@ -6851,7 +6851,7 @@ alias func_0205b2d0 _ZN18UnkStruct_0205aec413func_0205b2d0Eii 0
 alias func_0205b424 _Z13func_0205b424P12Unk0205b424Zii 0
 alias func_0205b46c _Z13func_0205b46cP11Unk0205b46ci 0
 alias func_0205b4b8 _Z13func_0205b4b8P11Unk0205b3b4i 0
-alias func_0205b4f0 _Z13func_0205b4f0P17CommandListWriteriiis 0
+alias func_0205b4f0 _Z13func_0205b4f0P17CommandListWriterssss 0
 alias func_0205b578 _ZN18CPlayerMapLocationC1Ev 0
 alias func_0205b5b0 _ZN18CPlayerMapLocationD1Ev 0
 alias func_0205b5d0 _ZN18CPlayerMapLocationD0Ev 0

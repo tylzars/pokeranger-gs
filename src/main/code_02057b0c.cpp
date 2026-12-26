@@ -1542,7 +1542,7 @@ void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1) {
     }
 }
 
-void func_0205b4f0(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
+void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4) {
     s32 v1;
     s32 v2;
 

@@ -2784,7 +2784,7 @@ _Z13func_0205b3ecP11Unk0205b3ecii kind:function(arm,size=0x38) addr:0x0205b3ec
 _Z13func_0205b424P12Unk0205b424Zii kind:function(arm,size=0x48) addr:0x0205b424
 _Z13func_0205b46cP11Unk0205b46ci kind:function(arm,size=0x4c) addr:0x0205b46c
 _Z13func_0205b4b8P11Unk0205b3b4i kind:function(arm,size=0x38) addr:0x0205b4b8
-_Z13func_0205b4f0P17CommandListWriteriiis kind:function(arm,size=0x88) addr:0x0205b4f0
+_Z13func_0205b4f0P17CommandListWriterssss kind:function(arm,size=0x88) addr:0x0205b4f0
 _ZN18CPlayerMapLocationC1Ev kind:function(arm,size=0x38) addr:0x0205b578
 _ZN18CPlayerMapLocationD1Ev kind:function(arm,size=0x20) addr:0x0205b5b0
 _ZN18CPlayerMapLocationD0Ev kind:function(arm,size=0x28) addr:0x0205b5d0
@@ -4909,8 +4909,9 @@ data_0209c3a4 kind:data(any) addr:0x0209c3a4 local
 @4654 kind:data(any) addr:0x0209c44c local
 @4691 kind:data(any) addr:0x0209c474 local
 data_0209c49c kind:data(any) addr:0x0209c49c
-@5924 kind:data(any) addr:0x0209c4e4 local
-data_0209c50c kind:data(any) addr:0x0209c50c
+@5896 kind:data(any) addr:0x0209c4e4 local
+@5659 kind:data(any) addr:0x0209c50c local
+@5689 kind:data(any) addr:0x0209c514 local
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
