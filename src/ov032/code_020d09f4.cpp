@@ -91,7 +91,7 @@ void CDownloadMissionEndScene::LoadResource() {
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
     data_020aa770.func_02009094();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);

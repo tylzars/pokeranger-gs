@@ -40,6 +40,8 @@ public:
     void func_0201df40(s32 a1);
     void func_0201dcc0();
     void func_0201de40(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+    void func_0201da34();
+    void func_0201dad8();
 
     /* 0000 */ COBJText mUnk_00;
     /* 0048 */ s32 mUnk_48;

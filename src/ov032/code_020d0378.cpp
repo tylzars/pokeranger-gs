@@ -90,7 +90,7 @@ void CDownloadMissionRestartScene::ReleaseResource() {
     if (mUnk_14 < 0) {
         return;
     }
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
     data_020aa770.func_02009094();
 }
 

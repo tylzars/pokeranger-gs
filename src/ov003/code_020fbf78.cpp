@@ -154,7 +154,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
                 data_020b617c.func_02021c8c();
                 data_020b617c.func_02021d6c(0x87);
                 data_020bd31c->func_0205a3a4(2);
-                func_0201da34((s32) &data_020b4da4);
+                data_020b4da4.func_0201da34();
                 data_020b4da4.Init(1, 0, 1);
                 data_020b4da4.LoadReleaseButton();
                 data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);

@@ -455,7 +455,7 @@ void CCaptureContext::Term() {
         mUnk_08->func_v4();
         mUnk_08 = 0;
         ((CTutorialManage *) &data_020c15a8)->func_02012868();
-        func_0201da34((s32) &data_020b4da4);
+        data_020b4da4.func_0201da34();
         data_020bd444.func_0205f410();
     } else {
         v2 = mUnk_54;

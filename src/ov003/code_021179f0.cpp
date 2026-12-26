@@ -175,7 +175,7 @@ void CSkyGameScene::ReleaseResource() {
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
 }
 
 s32 CSkyGameScene::func_v2() {

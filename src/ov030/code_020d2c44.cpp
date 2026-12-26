@@ -200,7 +200,7 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
     v2 = &mUnk_10;
     v2->func_02012868();
     ((CActorDataManage *) (a1 + 0x18))->func_0200e920(mUnk_c80);
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
 

@@ -180,7 +180,7 @@ void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
     mUnk_24.func_0200e588();
     data_020aa770.func_020091b0(0x10000e8);
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
 }
 
 s32 CPlayerSelectScene::func_v2() {

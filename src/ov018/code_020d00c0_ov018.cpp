@@ -230,7 +230,7 @@ void CStylerCustomScene::LoadResource() {
 void CStylerCustomScene::ReleaseResource() {
     mUnk_30.func_02017d5c();
     mUnk_23bc->func_02009094();
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
 }
 
 s32 CStylerCustomScene::func_v2() {

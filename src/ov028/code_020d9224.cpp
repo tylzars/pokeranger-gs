@@ -164,7 +164,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
         case 8:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_0201da34((s32) &data_020b4da4);
+                data_020b4da4.func_0201da34();
                 mUnk_2dc = 0;
                 mUnk_0c.func_ov028_020db9e4();
                 mUnk_0c.mUnk_00 |= 1;
@@ -253,7 +253,7 @@ void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
     a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
     mUnk_0c.func_ov028_020dba64();
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
 }
 
 CDemoMenuState::~CDemoMenuState() {}

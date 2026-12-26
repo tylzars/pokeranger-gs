@@ -114,7 +114,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
         case 1:
             if (a1->mUnk_08->mUnk_10 == 0) {
                 data_020bd31c->func_0205a3a4(2);
-                func_0201da34((s32) &data_020b4da4);
+                data_020b4da4.func_0201da34();
                 data_020b4da4.Init(1, 0, 1);
                 data_020aa2d4->func_02002960(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
                 DC_StoreAll();

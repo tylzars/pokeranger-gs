@@ -103,7 +103,7 @@ void CFieldMenuSuspendScene::LoadResource() {
 }
 
 void CFieldMenuSuspendScene::ReleaseResource() {
-    func_0201da34((s32) &data_020b4da4);
+    data_020b4da4.func_0201da34();
     data_020aa770.func_02009094();
     (&mUnk_10)->func_02017d5c();
     func_02060010((u8 *) &mUnk_2398);
