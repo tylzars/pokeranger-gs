@@ -41,7 +41,7 @@ struct WirelessHelperWork {
     /* 1362 */ u8 pad_1362[0x2];
 };
 
-struct Unkov027_020eacb4 {
+struct WirelessHelperGlobals {
     /* 0 */ struct WirelessHelperWork *mWork;
     /* 4 */ s32 mUnk_04;
 };
@@ -63,7 +63,7 @@ s32 func_ov027_020d577c(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020eacb4 data_ov027_020eacb4;
+extern struct WirelessHelperGlobals data_ov027_020eacb4;
 #ifdef __cplusplus
 }
 #endif

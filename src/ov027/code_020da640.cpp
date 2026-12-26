@@ -68,8 +68,8 @@ s32 GetBeaconGameInfoSize(void) {
     return 0x38;
 }
 
-s32 GetBeaconTags(void) {
-    return (s32) ((u8 *) GetWirelessLink() + 0x40);
+struct LinkHeaderPair *GetBeaconTags(void) {
+    return (struct LinkHeaderPair *) ((u8 *) GetWirelessLink() + 0x40);
 }
 
 s32 GetConnectSsid(void) {

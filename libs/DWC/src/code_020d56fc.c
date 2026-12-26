@@ -41,4 +41,4 @@ s32 func_ov027_020d577c(void) {
     return 0;
 }
 
-struct Unkov027_020eacb4 data_ov027_020eacb4;
+struct WirelessHelperGlobals data_ov027_020eacb4;

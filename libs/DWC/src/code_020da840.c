@@ -21,11 +21,6 @@
 struct Unkov027_020da5a8;
 struct Unkov027_020da5a8 *GetBeaconBuffer(void);
 
-struct Unk020da840C {
-    struct LinkHeader mUnk_00;
-    struct LinkHeader mUnk_04;
-};
-
 s32 MakeScrambleSeed();
 u32 GetCRC16();
 s32 GetPacketHeaderSize();
@@ -34,18 +29,18 @@ void _Z13NopLinkPacketP17Unkov027_020da9fc();
 s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
 void BuildPacket(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk020da840C *v1;
+    struct LinkHeaderPair *v1;
     u8 v2;
 
     v1 = GetBeaconTags();
-    a0->mHeader.mMagic = v1->mUnk_00.mMagic;
-    a0->mHeader.mVersion = v1->mUnk_00.mVersion;
-    a0->mHeader.mUnk_00_12 = v1->mUnk_00.mUnk_00_12;
+    a0->mHeader.mMagic = v1->mFixedHeader.mMagic;
+    a0->mHeader.mVersion = v1->mFixedHeader.mVersion;
+    a0->mHeader.mUnk_00_12 = v1->mFixedHeader.mUnk_00_12;
     a0->mHeader.mMatchId = (u16) MakeScrambleSeed();
-    a0->mCallerHeader.mMagic = v1->mUnk_04.mMagic;
-    a0->mCallerHeader.mVersion = v1->mUnk_04.mVersion;
+    a0->mCallerHeader.mMagic = v1->mCallerHeader.mMagic;
+    a0->mCallerHeader.mVersion = v1->mCallerHeader.mVersion;
     v2 = a4;
-    a0->mCallerHeader.mUnk_00_12 = v1->mUnk_04.mUnk_00_12;
+    a0->mCallerHeader.mUnk_00_12 = v1->mCallerHeader.mUnk_00_12;
     a0->mCallerHeader.mMatchId = 0;
     a0->mType = v2;
     a0->mStatus = a3;
@@ -56,7 +51,7 @@ void BuildPacket(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4)
         MI_CpuCopy8(a1, (u8 *) a0 + a0->mHeaderSize, a2);
     }
     _Z13NopLinkPacketP17Unkov027_020da9fc(a0);
-    if (v1->mUnk_00.mUnk_00_12 == 1) {
+    if (v1->mFixedHeader.mUnk_00_12 == 1) {
         ScramblePacketWords(a0->mHeader.mMatchId, a2 + a0->mHeaderSize - 4, (s32 *) &a0->mCallerHeader);
     }
 }

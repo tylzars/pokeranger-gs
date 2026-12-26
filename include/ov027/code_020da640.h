@@ -7,7 +7,7 @@ s32 GetGameTagMatchId(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 GetBeaconTags(void);
+struct LinkHeaderPair *GetBeaconTags(void);
 #ifdef __cplusplus
 }
 #endif
