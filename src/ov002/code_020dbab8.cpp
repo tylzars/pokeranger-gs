@@ -664,8 +664,14 @@ s32 CFieldTargetClearState::func_ov002_020dce98() {
     return v1;
 }
 
-s8 *data_ov002_02120f04[5] = {(s8 *) "init", (s8 *) "before_act", (s8 *) "target_clear", (s8 *) "after_act",
-                              (s8 *) "terminate"};
+char data_ov002_02120eb4[] = "init";
+char data_ov002_02120edc[] = "before_act";
+char data_ov002_02120ef4[] = "target_clear";
+char data_ov002_02120ed0[] = "terminate";
+char data_ov002_02120ec4[] = "after_act";
+
+s8 *data_ov002_02120f04[5] = {(s8 *) data_ov002_02120eb4, (s8 *) data_ov002_02120edc, (s8 *) data_ov002_02120ef4,
+                              (s8 *) data_ov002_02120ec4, (s8 *) data_ov002_02120ed0};
 
 s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
     s32 v1;
