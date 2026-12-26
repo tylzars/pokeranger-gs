@@ -91,11 +91,6 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket) {
     return SOCLi_ExecCommandPacketInRecvPipe(socket, cmdPacket);
 }
 
-struct Unkov004_0229e9e4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov004_022f2bfc *mUnk_04;
-};
-
 void SOCLi_ConsumeCallBack(SOCLiCommandPacket *command) {
     SOCLi_ConsumeCPSBuffer(command->mSocket);
 }

@@ -14,8 +14,6 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
 }
 #endif
 
-struct Unkov004_0229e9e4;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

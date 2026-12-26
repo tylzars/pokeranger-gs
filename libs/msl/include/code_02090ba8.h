@@ -97,19 +97,9 @@ int GetRoundDirection(const DecDigits *d, int n);
 }
 #endif
 
-struct Unk02091d38;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-struct Unk02091d38 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1];
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05;
-};
 
 void RoundUpDigits(DecDigits *record, int digitCount);
 

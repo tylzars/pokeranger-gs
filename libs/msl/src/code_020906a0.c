@@ -38,11 +38,6 @@ int ScanStringSourceOp(void *context, int character, int operation) {
 typedef s32 (*FN)();
 extern void (*data_020d0084[7])(int);
 
-struct Unk02090724 {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ s32 mUnk_6c;
-};
-
 void (*data_020d0084[7])(int);
 
 s32 raise(s32 a0) {

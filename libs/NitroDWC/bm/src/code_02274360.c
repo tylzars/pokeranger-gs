@@ -68,13 +68,6 @@ struct Unkov004_02274e38 {
     /* 500 */ u8 mCrcTable[0x2];
 };
 
-struct Unkov004_022ef41c_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 ReadNvramEntriesOffset(struct Unkov004_02274e38 *a0) {
     if (readNvram(0x20, 0x20, a0) == 0) {
         return 0;
@@ -88,11 +81,6 @@ BOOL readNvram(u32 address, u32 size, void *buf);
 BOOL ReadNvramEntries(void *buffer) {
     return readNvram(data_ov004_022ef41c.mUnk_08, 0x400, buffer) != FALSE;
 }
-
-struct Unkov004_022744acZ {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-};
 
 s32 WriteFlaggedNvramEntries(s32 a0, s32 *a1, s32 a2) {
     s32 v3;
@@ -118,11 +106,6 @@ s32 WriteFlaggedNvramEntries(s32 a0, s32 *a1, s32 a2) {
 struct Unk02274534 {
     /* 00 */ u8 pad_00[0xfe];
     /* fe */ u16 mUnk_fe;
-};
-
-struct Unkov004_02274534X {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
 };
 
 s32 WriteNvramEntriesWithCrc16(u8 *a0) {

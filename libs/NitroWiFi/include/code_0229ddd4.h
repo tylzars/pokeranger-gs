@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk02077c44_2;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -6,13 +6,6 @@
 #include "code_020680f0.h"
 #include "code_02274d3c_types.h"
 
-struct Unk0229db68;
-
-struct Unk0229db68 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ OSMessageQueue mUnk_04;
-};
-
 typedef struct SOCLiCommandPacket SOCLiCommandPacket;
 
 typedef s32 (*SOCLiCommandHandler)(struct SOCLiCommandPacket *packet);

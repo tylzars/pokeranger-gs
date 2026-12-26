@@ -14,13 +14,6 @@
 
 #define WIRELESS_CALL_QUEUED 2
 
-struct Unk022a9fb4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk022a9fb4;
-
 // The result of a wireless scan: the error code, state, channel list, the count of found devices and the found devices
 // with their link levels.
 typedef struct WMStartScanExCallback {
