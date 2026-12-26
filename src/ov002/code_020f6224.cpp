@@ -1,47 +1,12 @@
-#include "unk_plain_types.h"
 #include "ov002/code_020f6224.h"
-#include "main/code_02010000.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_0204f230.h"
-#include "ov002/code_020d6408_types.h"
 #include "main/code_0200e724.h"
-#include "main/code_02011414.h"
-#include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
 #include "ov002/code_020f6de4.h"
-#include "ov002/code_020d6408.h"
-#include "ov002/code_020f88ac.h"
-#include "ov002/code_020f7514.h"
 #include "main/code_0203f8f4.h"
-#include "main/code_0204058c.h"
-#include "main/code_02040e90.h"
-#include "main/code_02040710.h"
-#include "main/code_02012314.h"
-#include "main/code_02013b3c.h"
-#include "main/code_0200910c.h"
-#include "ov002/code_020e4224.h"
 #include "main/code_02003060.h"
 #include "main/code_0204e55c.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "main/code_02023108.h"
-#include "main/code_0201071c.h"
-#include "main/code_02000b98.h"
-#include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
 #include "main/code_0203f000.h"
-#include "ov002/code_020da1d0.h"
-#include "ov002/code_020daedc.h"
-#include "main/code_0205c43c.h"
-#include "main/code_0205167c.h"
-#include "ov002/code_0211e628.h"
-#include "ov002/code_020fa5ac.h"
-#include "ov002/code_02120384.h"
 
 void func_ov002_020f6224(struct Unkov002_020f6224Z *a0) {
     a0->mUnk_00 = 0;
@@ -72,43 +37,6 @@ s32 func_ov002_020f6258(struct Unkov002_020f6224Z *a0, u8 *a1, s32 a2, s32 a3, s
         return 1;
     }
     return 0;
-}
-
-CFieldActor::CFieldActor() {
-    mUnk_7dc = 0;
-    mUnk_04_1 = 1;
-    mUnk_7da = 0x7fff;
-    mUnk_1d8.func_0204f230((s32) &data_ov002_021260f0, this, 0, 0, 0x20000);
-    mUnk_7b6 = 0;
-    mUnk_7b8 = 0x18;
-    mUnk_7ba = 0;
-    mUnk_7c0 = 0;
-    mUnk_7c4 = 0x4cc;
-    mUnk_7c8 = 0x4cc;
-    mUnk_7cc.mUnk_00 = 0;
-    mUnk_7cc.mUnk_04 = 0;
-    if (data_ov002_021260f0.mUnk_38 != 0) {
-        mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
-        mUnk_5e0.func_v6();
-        mUnk_5e0.func_v5(1, 0);
-        mUnk_5e0.mUnk_12c = -0x100;
-        mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
-        mUnk_5e0.mUnk_13c = 0x10;
-        mUnk_5e0.mUnk_148.mUnk_8a = 1;
-    }
-    mUnk_7dc |= 8;
-    for (s32 i = 0; i < 4; i++) {
-        mUnk_5b0[i] = 0;
-        mUnk_5c0[i] = -1;
-    }
-    mUnk_7bc = 0;
-    mUnk_7be = 0;
-    mUnk_7bf = 0;
-    mUnk_7ec = 0;
-    mUnk_7ee = 0;
-    mUnk_7b9 = -1;
-    mUnk_7b4 = 0;
-    mUnk_7b5 = 0;
 }
 
 struct Unkov002_020f6224_3 {
@@ -154,6 +82,43 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
             break;
     }
     return 0;
+}
+
+CFieldActor::CFieldActor() {
+    mUnk_7dc = 0;
+    mUnk_04_1 = 1;
+    mUnk_7da = 0x7fff;
+    mUnk_1d8.func_0204f230((s32) &data_ov002_021260f0, this, 0, 0, 0x20000);
+    mUnk_7b6 = 0;
+    mUnk_7b8 = 0x18;
+    mUnk_7ba = 0;
+    mUnk_7c0 = 0;
+    mUnk_7c4 = 0x4cc;
+    mUnk_7c8 = 0x4cc;
+    mUnk_7cc.mUnk_00 = 0;
+    mUnk_7cc.mUnk_04 = 0;
+    if (data_ov002_021260f0.mUnk_38 != 0) {
+        mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
+        mUnk_5e0.func_v6();
+        mUnk_5e0.func_v5(1, 0);
+        mUnk_5e0.mUnk_12c = -0x100;
+        mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
+        mUnk_5e0.mUnk_13c = 0x10;
+        mUnk_5e0.mUnk_148.mUnk_8a = 1;
+    }
+    mUnk_7dc |= 8;
+    for (s32 i = 0; i < 4; i++) {
+        mUnk_5b0[i] = 0;
+        mUnk_5c0[i] = -1;
+    }
+    mUnk_7bc = 0;
+    mUnk_7be = 0;
+    mUnk_7bf = 0;
+    mUnk_7ec = 0;
+    mUnk_7ee = 0;
+    mUnk_7b9 = -1;
+    mUnk_7b4 = 0;
+    mUnk_7b5 = 0;
 }
 
 void CFieldActor::func_v4() {
@@ -787,22 +752,3 @@ void CFieldActor::func_ov002_020f7fdc() {
     }
     mUnk_1d8.func_v0(1);
 }
-
-UnkStruct_020f80d0::UnkStruct_020f80d0() {
-    mUnk_00 = 0;
-}
-
-Unkov002_02129918::Unkov002_02129918() {
-    mUnk_00 = 0;
-}
-
-void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1) {
-    if (a1) {
-        a1->mUnk_00 = a0->mUnk_00;
-        a0->mUnk_00 = a1;
-    }
-}
-
-Unkov002_02129918 data_ov002_02129918;
-UnkStruct_020f80d0 data_ov002_02129914;
-UnkStruct_020f80d0 data_ov002_0212991c;

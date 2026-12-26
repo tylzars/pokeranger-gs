@@ -1,4 +1,7 @@
 #include "unk_plain_types.h"
+#include "ov002/code_02120384.h"
+#include "ov002/code_020f7514.h"
+#include "ov002/code_020d6408_types.h"
 #include "ov002/code_020f80d0.h"
 #include "ov002/code_020f88ac.h"
 #include "code_02094ec4.h"
@@ -9,7 +12,25 @@
 #include "main/code_02004774.h"
 #include "main/code_02012fe8.h"
 #include "ov002/code_020ed988.h"
-#include "ov002/code_020d6408_types.h"
+
+UnkStruct_020f80d0::UnkStruct_020f80d0() {
+    mUnk_00 = 0;
+}
+
+Unkov002_02129918::Unkov002_02129918() {
+    mUnk_00 = 0;
+}
+
+void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1) {
+    if (a1) {
+        a1->mUnk_00 = a0->mUnk_00;
+        a0->mUnk_00 = a1;
+    }
+}
+
+Unkov002_02129918 data_ov002_02129918;
+UnkStruct_020f80d0 data_ov002_02129914;
+UnkStruct_020f80d0 data_ov002_0212991c;
 
 s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
