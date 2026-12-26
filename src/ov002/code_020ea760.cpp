@@ -76,7 +76,6 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-extern "C" void _ZN13CFieldPokemonC1Ev(void *self);
 
 struct Unkov002_020e96ccZ;
 struct Unkov002_020e96ccY;
@@ -102,15 +101,9 @@ struct Unkov002_020e96ccY {
 };
 
 CActor *CFieldPartyManage::func_v8() {
-    void *v1;
-
     mUnk_28 = 0;
     mUnk_14 = 0;
-    v1 = operator new(0x864);
-    if (v1 == 0) {
-        return;
-    }
-    _ZN13CFieldPokemonC1Ev(v1);
+    return new CFieldPokemon;
 }
 
 struct Unkov002_020ea78cX {

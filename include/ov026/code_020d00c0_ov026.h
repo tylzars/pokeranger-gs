@@ -132,7 +132,6 @@ struct Unkov026_020d0d84Z;
 struct Unkov026_020d0840;
 struct Unkov026_020d0e24Z;
 struct Unkov026_020d0ee4Z;
-struct Unkov026_020d1728Z;
 struct Unkov026_020d1884;
 struct Unkov026_020d1cd4Z;
 
@@ -226,34 +225,15 @@ struct Unkov026_020d0ee4Z {
     /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
-struct Unkov026_020d1728Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-};
-
 struct Unkov026_020d1884 {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ s32 mUnk_20;
 };
 
 struct Unkov026_020d1cd4Z {
+    Unkov026_020d1cd4Z();
+    ~Unkov026_020d1cd4Z();
+
     /* 00 */ class CMultiPlayMenuScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 mUnk_08;

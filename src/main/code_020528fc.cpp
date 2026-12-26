@@ -55,6 +55,7 @@
 extern "C" CActor *_ZN6CActorC1Ev(CActor *self);
 extern "C" void **_ZN6CActorD1Ev(void **self);
 
+
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                          0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 s32 data_020a8360[168] = {
@@ -155,12 +156,10 @@ CPokemonSkillScriptManage::~CPokemonSkillScriptManage() {
 }
 
 void CPokemonSkillScriptManage::func_02052a7c() {
-    struct Unk02052b14 *v1;
     struct Unk02052b14 *v2;
 
-    v1 = mUnk_04;
-    if (v1) {
-        delete[] v1;
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     v2 = new Unk02052b14[1];
@@ -178,7 +177,6 @@ s32 CPokemonSkillScriptManage::func_02052b14() {
     s32 v3;
     struct Unk02052b14 *v4;
     s32 v5;
-    struct Unk02052b14 *v6;
 
     if (mUnk_04) {
         for (v1 = 0; v1 < 1; v1++) {
@@ -197,9 +195,8 @@ s32 CPokemonSkillScriptManage::func_02052b14() {
             }
             v4->mUnk_04.func_02002150();
         }
-        v6 = mUnk_04;
-        if (v6) {
-            delete[] v6;
+        if (mUnk_04 != 0) {
+            delete[] mUnk_04;
             mUnk_04 = 0;
         }
     }
@@ -280,7 +277,7 @@ void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
     mUnk_18c = a1;
     mUnk_190 = 0;
     mUnk_198 = new UnkStruct_02053858[a1];
-    mUnk_80 = (UnkStruct_02053858 **) operator new[](a1 << 2);
+    mUnk_80 = new UnkStruct_02053858 *[a1];
     v1 = 0;
     mUnk_84 = v1;
     for (; v1 < a1; v1++) {
@@ -301,9 +298,7 @@ void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
 }
 
 void CPokemonSkill::func_02052f98() {
-    s32 *v1;
     CActor *v2;
-    UnkStruct_02053858 *v3;
 
     mUnk_42 = 0;
     mUnk_40 = 1;
@@ -313,21 +308,19 @@ void CPokemonSkill::func_02052f98() {
     mUnk_5c = 0;
     mUnk_60 = 0;
     mUnk_88.func_02052b14();
-    v1 = (s32 *) mUnk_80;
-    if (v1) {
-        operator delete(v1);
+    if (mUnk_80 != 0) {
+        delete mUnk_80;
         mUnk_80 = 0;
     }
     v2 = mUnk_19c;
     if (v2) {
-        __cxa_vec_delete(v2, 0x1d4, 8, (void (*)(void *)) _ZN6CActorD1Ev);
+        delete[] v2;
         mUnk_19c = 0;
     }
-    v3 = mUnk_198;
-    if (!v3) {
+    if (mUnk_198 == 0) {
         return;
     }
-    delete[] v3;
+    delete[] mUnk_198;
     mUnk_198 = 0;
 }
 
@@ -431,7 +424,7 @@ void CPokemonSkill::func_020532f0() {
     Unk02010668 *v7;
     s32 v8;
     Unk02010668 *v9;
-    s32 v10;
+    CActor *v10;
 
     v1 = mUnk_184;
     if (v1) {
@@ -454,11 +447,11 @@ void CPokemonSkill::func_020532f0() {
     }
     mUnk_88.func_02052c50();
     mUnk_17 = 0;
-    v10 = (s32) mUnk_19c;
+    v10 = mUnk_19c;
     if (v10 == 0) {
         return;
     }
-    __cxa_vec_delete((void *) v10, 0x1d4, 8, (void (*)(void *)) _ZN6CActorD1Ev);
+    delete[] v10;
     mUnk_19c = 0;
 }
 
@@ -523,8 +516,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
         return;
     }
     if (!mUnk_19c) {
-        mUnk_19c =
-            (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
+        mUnk_19c = (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
     }
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     mUnk_20 = v2;

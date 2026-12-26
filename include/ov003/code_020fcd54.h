@@ -11,7 +11,6 @@ class CCaptureDataChangeState;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
-struct Unkov003_020fd240;
 struct Unkov003_020fd260;
 struct Unkov003_020fd260_2;
 struct Unkov003_020fd454;
@@ -29,14 +28,6 @@ public:
 
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 mUnk_0a;
-};
-
-struct Unkov003_020fd240 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x20];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
 };
 
 struct Unkov003_020fd454 {
@@ -59,7 +50,6 @@ struct Unkov003_020fd4e0Z {
     /* 34 */ u8 mUnk_34;
 };
 
-void func_ov003_020fd240(struct Unkov003_020fd240 *a0);
 void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT *a1, s32 a2, struct CG2DCell *a3,
                          Unk020031ac a4, Unk020031ac a5);
 void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1);

@@ -134,16 +134,7 @@ s32 func_02029d8c(UnkStruct_02029a00 *a0, s32 a1) {
             v4 = a0->mUnk_100;
             v4[v2].mUnk_00 = a1;
             v5 = &v4[v2];
-            v6 = (struct Unkov002_02113460Y *) operator new(0x18);
-            if (v6 != 0) {
-                v6->mUnk_00 = 0;
-                v6->mUnk_04 = 0;
-                v6->mUnk_08 = 0;
-                v6->mUnk_0c = 0;
-                v6->mUnk_10 = 0;
-                v6->mUnk_12 = 0;
-                v6->mUnk_14 = 0;
-            }
+            v6 = new Unkov002_02113460Y;
             v5->mUnk_04 = v6;
             func_0200c710(v6, (struct Unkov002_02113460U *) a0->mUnk_1c.mUnk_18);
             func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
@@ -175,16 +166,7 @@ s32 func_02029e9c(UnkStruct_02029a00 *a0, s32 a1) {
         v4->func_v0(&a0->mUnk_1c, a1, 0, 0);
         DC_FlushAll();
         v3[v2].mUnk_00 = a1;
-        v6 = (struct Unkov002_02113460Y *) operator new(0x18);
-        if (v6) {
-            v6->mUnk_00 = 0;
-            v6->mUnk_04 = 0;
-            v6->mUnk_08 = 0;
-            v6->mUnk_0c = 0;
-            v6->mUnk_10 = 0;
-            v6->mUnk_12 = 0;
-            v6->mUnk_14 = 0;
-        }
+        v6 = new Unkov002_02113460Y;
         v5->mUnk_04 = v6;
         func_0200c710(v6, (struct Unkov002_02113460U *) a0->mUnk_1c.mUnk_18);
         func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 1, 0, 0);
@@ -316,7 +298,6 @@ void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1) {
     struct Unk02029a00E *v1;
     struct Unk02029a00E *v2;
     s32 v3;
-    void *v4;
 
     v1 = a0->mUnk_100;
     v2 = &v1[a1];
@@ -328,11 +309,10 @@ void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1) {
         NNS_GfdFreeLnkPlttVram(v3);
     }
     v2->mUnk_00 = -1;
-    v4 = v2->mUnk_04;
-    if (v4 == 0) {
+    if (v2->mUnk_04 == 0) {
         return;
     }
-    operator delete(v4);
+    delete v2->mUnk_04;
     v2->mUnk_04 = 0;
 }
 
@@ -478,18 +458,13 @@ void CEnvEffectFlyBoost::func_v6() {
 }
 
 void CEnvEffectFlyBoost::func_v9() {
-    struct Unk0202a830 *v1;
-    struct Unk0202a830W *v2;
-
     CEnvEffectBase::func_v9();
-    v1 = mUnk_104;
-    if (v1 != 0) {
-        operator delete(v1);
+    if (mUnk_104 != 0) {
+        delete mUnk_104;
         mUnk_104 = 0;
     }
-    v2 = mUnk_108;
-    if (v2 != 0) {
-        operator delete(v2);
+    if (mUnk_108 != 0) {
+        delete mUnk_108;
         mUnk_108 = 0;
     }
     mUnk_70 = 0;
@@ -625,7 +600,6 @@ void CEnvEffectFlyBoost::func_0202a97c(s32 a1) {
     u32 v1 __attribute__((aligned(4)));
     struct Unk0202a830 *v2;
     struct Unk0202a830 *v3;
-    u16 v4;
     u32 v5;
     s32 v6;
 

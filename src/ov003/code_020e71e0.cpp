@@ -42,26 +42,21 @@ CCaptureCircle::~CCaptureCircle() {
 void CCaptureCircle::func_ov003_020e725c(s32 a1) {
     func_ov003_020e72c4();
     mUnk_0c = a1;
-    mUnk_10 = (Unkov003_020e7488C *) __cxa_vec_new(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
-    mUnk_14 = (UnkS32x2 *) __cxa_vec_new(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_10 = (Unkov003_020e7488C *) new Unk020524c8C[a1];
+    mUnk_14 = new Unk020524c8B[a1];
     mUnk_24 = 0x1f;
     mUnk_20 = 0;
 }
 
 void CCaptureCircle::func_ov003_020e72c4() {
-    void *v1;
-    void *v2;
-
-    v1 = mUnk_10;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_10 != 0) {
+        delete[] mUnk_10;
         mUnk_10 = 0;
     }
-    v2 = mUnk_14;
-    if (v2 == 0) {
+    if (mUnk_14 == 0) {
         return;
     }
-    operator delete[](v2);
+    delete[] mUnk_14;
     mUnk_14 = 0;
 }
 

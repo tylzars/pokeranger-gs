@@ -38,8 +38,6 @@
 #include "g3_inlines.h"
 #include "main/code_02013730.h"
 
-extern "C" void _ZN15CCapturePokemonC1Ev(void *self);
-
 struct Unkov003_020f360cY *data_ov003_02122164;
 s32 data_ov003_02122160;
 
@@ -142,13 +140,7 @@ void CCapturePokemonManage::func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2) 
 }
 
 CActor *CCapturePokemonManage::func_v8() {
-    void *v1;
-
-    v1 = operator new(0x3ff8);
-    if (v1 == 0) {
-        return;
-    }
-    _ZN15CCapturePokemonC1Ev(v1);
+    return new CCapturePokemon;
 }
 
 struct Unkov003_020f360cZ {

@@ -1,9 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "unk_plain_types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
-void func_020525fc(void);
-void func_02052600(void);
+
+struct Unk020524c8B : public UnkS32x2 {
+    Unk020524c8B();
+};
+
+struct Unk020524c8C : public UnkS32x4 {
+    Unk020524c8C();
+};

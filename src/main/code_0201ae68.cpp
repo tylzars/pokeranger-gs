@@ -308,12 +308,11 @@ void Unk0201b440::func_0201b5a8() {
     } while (v1 < mUnk_0e);
 }
 
-struct Unk0201b7f8Y *func_0201b614(struct Unk0201b7f8Y *a0) {
-    a0->mUnk_00 = 0;
-    return a0;
+Unk0201b7f8Y::Unk0201b7f8Y() {
+    mUnk_00 = 0;
 }
 
-void func_0201b620(void *a0) {}
+Unk0201b7f8Y::~Unk0201b7f8Y() {}
 
 struct Unk0201b624Y {
     /* 00 */ struct UnkS32x2 mUnk_00[1];

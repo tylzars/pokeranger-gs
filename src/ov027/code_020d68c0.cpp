@@ -19,10 +19,8 @@
 #include "ov027/code_020db65c.h"
 #include "main/code_020620e8.h"
 
-UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d68c0(s32 a1) {
-    s32 v1;
-
-    mUnk_00 = (CRangerNetScene *) a1;
+UnkStruct_ov027_020d68c0::UnkStruct_ov027_020d68c0(CRangerNetScene *a1) {
+    mUnk_00 = a1;
     mUnk_04 = 0;
     mUnk_08 = 0xd9;
     mUnk_0c = 0;
@@ -30,44 +28,30 @@ UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d68c0(s32 a1) 
     mUnk_160 = 0;
     mUnk_164 = 0;
     mUnk_168 = 0;
-    mUnk_28 = (s32) operator new[](GetLinkWorkSize());
-    mUnk_2c = (s32) operator new(0x30);
-    mUnk_30 = (struct Unkov027_020d7130B *) operator new(0x30);
-    v1 = func_ov027_020d0c48();
-    mUnk_18 = (s32) operator new[]((v1 << 1) - v1);
-    mUnk_1c = (s32) operator new[](0xf000);
+    mUnk_28 = (u8 *) operator new[](GetLinkWorkSize());
+    mUnk_2c = new Unkov027_020d7130B;
+    mUnk_30 = new Unkov027_020d7130B;
+    mUnk_18 = new u8[func_ov027_020d0c48()];
+    mUnk_1c = new u8[0xf000];
     func_ov027_020d74e8(0);
-    return this;
 }
 
-UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d6944() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    v1 = mUnk_28;
-    if (v1 != 0) {
-        operator delete[]((void *) v1);
+UnkStruct_ov027_020d68c0::~UnkStruct_ov027_020d68c0() {
+    if (mUnk_28 != 0) {
+        delete[] mUnk_28;
     }
-    v2 = mUnk_2c;
-    if (v2 != 0) {
-        operator delete((void *) v2);
+    if (mUnk_2c != 0) {
+        delete mUnk_2c;
     }
-    v3 = (s32) mUnk_30;
-    if (v3 != 0) {
-        operator delete((void *) v3);
+    if (mUnk_30 != 0) {
+        delete mUnk_30;
     }
-    v4 = mUnk_1c;
-    if (v4 != 0) {
-        operator delete[]((void *) v4);
+    if (mUnk_1c != 0) {
+        delete[] mUnk_1c;
     }
-    v5 = mUnk_18;
-    if (v5 != 0) {
-        operator delete[]((void *) v5);
+    if (mUnk_18 != 0) {
+        delete[] mUnk_18;
     }
-    return this;
 }
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d69a4(s32 a1) {
@@ -294,8 +278,8 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
             if (mUnk_0c != 0) {
                 return;
             }
-            MIi_CpuClear16(0, (void *) mUnk_2c, 4);
-            StartLinkReceive(mUnk_2c);
+            MIi_CpuClear16(0, mUnk_2c, 4);
+            StartLinkReceive((s32) mUnk_2c);
             mUnk_11e = 0xa;
             break;
         case 0xa:
@@ -371,7 +355,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
         case 5:
             mUnk_11e = 8;
             SplitPeerId(GetMacTailOfMemberWithNotice(0), &mUnk_160, &mUnk_164);
-            mUnk_168 = func_ov027_020d76a0((u16 *) (mUnk_2c + 0x18));
+            mUnk_168 = func_ov027_020d76a0(mUnk_2c->mUnk_18);
             mUnk_00->func_ov027_020db608(0xc4, 0);
             func_ov027_020d69c8();
             mUnk_110 = 0xe10;
@@ -634,7 +618,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
     struct Unkov027_020d7534V params = data_ov027_020e9fcc;
     params.mUnk_04 = digits;
     params.mUnk_08 = name;
-    InitWirelessLink((struct LinkParams *) &params, (void *) mUnk_28);
+    InitWirelessLink((struct LinkParams *) &params, mUnk_28);
 }
 
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2) {
@@ -676,7 +660,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             mUnk_10 = 0;
             return;
         case 1:
-            if (func_ov027_020d08a4((u8 *) mUnk_1c, func_ov027_020d7cfc, mUnk_18) == 0) {
+            if (func_ov027_020d08a4(mUnk_1c, func_ov027_020d7cfc, (u32) mUnk_18) == 0) {
                 func_ov027_020d7d80(0);
                 return;
             }
@@ -809,7 +793,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
         case 0xb: {
             s32 state = data_ov027_020eacbc.mUnk_04;
             if (state == 4 || state == 6) {
-                func_ov027_020d0c84((void *) mUnk_1c, (void *) mUnk_1c);
+                func_ov027_020d0c84(mUnk_1c, mUnk_1c);
                 mUnk_00->func_ov027_020db608(0x62, 0);
                 func_ov027_020d74e8(7);
             }
@@ -839,7 +823,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
             }
             for (; mUnk_15c < 7; mUnk_15c++) {
                 struct Unk020628b4 *list = &data_020bd52c;
-                if (func_02062c5c((s32) list, mUnk_15c, (void *) mUnk_1c) != 0) {
+                if (func_02062c5c((s32) list, mUnk_15c, mUnk_1c) != 0) {
                     func_020629b8(list);
                     mUnk_11e = 0x10;
                     break;
@@ -907,12 +891,9 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7d80(s32 a1) {
 }
 
 UnkStruct_ov027_020d7db4::UnkStruct_ov027_020d7db4(CRangerNetScene *a1) {
-    s32 v1;
-
     mUnk_00 = a1;
-    v1 = func_ov027_020d0c48();
-    mUnk_04 = operator new[]((v1 << 1) - v1);
-    mUnk_08 = operator new[](0xf000);
+    mUnk_04 = new u8[func_ov027_020d0c48()];
+    mUnk_08 = new u8[0xf000];
     mUnk_0c = 0;
     data_ov027_020eacbc.mUnk_00 = 0;
 }

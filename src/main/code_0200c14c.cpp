@@ -230,15 +230,14 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     GX_SetBankForTex(a1);
     func_0200c6c0(&mUnk_0c, a1);
     mUnk_08 = 0;
-    void *v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
     v2 = func_02001154();
     func_0200113c(0);
-    mUnk_04 = (struct Unk0200c638 *) __cxa_vec_new(4, 0xa10, 0, (s32(*)(...)) func_0200c638, 0);
+    mUnk_04 = new Unk0200c638[4];
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;
@@ -252,11 +251,10 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     (*(s32 *) &data_020ab004) = (s32) func_0200bff4(this, (struct Unk0200bbbcY *) &sp4, 1, 1);
 }
 
-struct Unk0200c638 *func_0200c638(struct Unk0200c638 *a0) {
-    a0->mUnk_a00 = 0;
-    a0->mUnk_a04 = 0;
-    MI_CpuFill8(a0->mUnk_a08, 0, 8);
-    return a0;
+Unk0200c638::Unk0200c638() {
+    mUnk_a00 = 0;
+    mUnk_a04 = 0;
+    MI_CpuFill8(mUnk_a08, 0, 8);
 }
 
 void Unk020ab014::func_0200c664() {

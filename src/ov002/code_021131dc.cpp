@@ -157,16 +157,7 @@ void func_ov002_02113460(CCommuTextPrimitive *a0) {
         }
     }
     DC_FlushAll();
-    v4 = (Unkov002_02113460Y *) operator new(0x18);
-    if (v4) {
-        v4->mUnk_00 = 0;
-        v4->mUnk_04 = 0;
-        v4->mUnk_08 = 0;
-        v4->mUnk_0c = 0;
-        v4->mUnk_10 = 0;
-        v4->mUnk_12 = 0;
-        v4->mUnk_14 = 0;
-    }
+    v4 = new Unkov002_02113460Y;
     sp4.mUnk_00 = 3;
     sp4.mUnk_04 = 0;
     sp4.mUnk_08 = 0x20;

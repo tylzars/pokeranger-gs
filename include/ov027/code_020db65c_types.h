@@ -85,8 +85,8 @@ public:
     s32 func_ov027_020d751c();
     s32 func_ov027_020d7524();
     s32 func_ov027_020d752c();
-    UnkStruct_ov027_020d68c0 *func_ov027_020d68c0(s32 a1);
-    UnkStruct_ov027_020d68c0 *func_ov027_020d6944();
+    UnkStruct_ov027_020d68c0(CRangerNetScene *a1);
+    ~UnkStruct_ov027_020d68c0();
     s32 func_ov027_020d69bc();
     void func_ov027_020d69c8();
     s32 func_ov027_020d69e0();
@@ -108,11 +108,11 @@ public:
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 mUnk_10;
     /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
+    /* 018 */ u8 *mUnk_18;
+    /* 01c */ u8 *mUnk_1c;
     /* 020 */ u8 pad_20[0x8];
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
+    /* 028 */ u8 *mUnk_28;
+    /* 02c */ struct Unkov027_020d7130B *mUnk_2c;
     /* 030 */ struct Unkov027_020d7130B *mUnk_30;
     /* 034 */ s32 mUnk_34;
     /* 038 */ u8 mUnk_38;
@@ -141,8 +141,8 @@ public:
     s32 func_ov027_020d7e38();
 
     /* 0 */ CRangerNetScene *mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ void *mUnk_08;
+    /* 4 */ u8 *mUnk_04;
+    /* 8 */ u8 *mUnk_08;
     /* c */ u8 mUnk_0c;
     /* d */ u8 pad_0d;
     /* e */ u16 mUnk_0e;
@@ -171,8 +171,8 @@ public:
     s32 func_ov027_020d8840(struct Unkov027_020d8090Z *a1);
     void func_ov027_020d8860(u8 *a1, u8 *a2);
     void func_ov027_020d8940();
-    UnkStruct_ov027_020d801c *func_ov027_020d801c(CRangerNetScene *a1, void *a2);
-    UnkStruct_ov027_020d801c *func_ov027_020d8068();
+    UnkStruct_ov027_020d801c(CRangerNetScene *a1, void *a2);
+    ~UnkStruct_ov027_020d801c();
     void func_ov027_020d8090();
 
     /* 000 */ struct Unkov027_020d8090Z *mUnk_00;
@@ -429,7 +429,7 @@ public:
     void func_ov027_020e848c();
     void func_ov027_020e82c8(s32 a, s32 b, s32 c);
     void func_ov027_020e839c();
-    UnkStruct_ov027_020e8268 *func_ov027_020e8268();
+    UnkStruct_ov027_020e8268();
     void func_ov027_020e8294(CRangerNetScene *a1, class UnkStruct_02016094 *a2, class UnkStruct_020aa770 *a3);
     s32 func_ov027_020e8414(s32 a1);
 
@@ -451,7 +451,7 @@ public:
     void func_ov027_020e8844(s32 a);
     void func_ov027_020e8958(s32 a, s32 b, s32 c);
     void func_ov027_020e89ec(s32 a, char *b);
-    UnkStruct_ov027_020e84e0 *func_ov027_020e84e0();
+    UnkStruct_ov027_020e84e0();
     void func_ov027_020e84f8(class UnkStruct_02016094 *a1, class UnkStruct_020aa770 *a2);
     s32 func_ov027_020e8a70(s32 a1);
     void func_ov027_020e8b88();

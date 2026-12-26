@@ -107,7 +107,7 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
     v3 = a1 << 2;
     for (; v1 < 2; v1++) {
         if (a1 != 0) {
-            v2->mUnk_fdc = (CMenu **) operator new[](v3);
+            v2->mUnk_fdc = new CMenu *[a1];
             for (v4 = 0; v4 < a1; v4++) {
                 v2->mUnk_fdc[v4] = 0;
             }
@@ -1089,13 +1089,7 @@ s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
 
 void UnkStruct_02016094::func_02017b80(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
                                        s32 a11, s32 a12) {
-    struct Unk0201b7f8Y *v1;
-
-    v1 = (struct Unk0201b7f8Y *) operator new(0x100);
-    if (v1) {
-        v1 = func_0201b614(v1);
-    }
-    mUnk_2364 = v1;
+    mUnk_2364 = new Unk0201b7f8Y;
     func_0201b624((struct Unk0201b624Y *) mUnk_2364, this, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
@@ -1195,7 +1189,7 @@ static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
             }
         }
         if (v1->mUnk_fdc) {
-            operator delete[](v1->mUnk_fdc);
+            delete[] v1->mUnk_fdc;
             v1->mUnk_fdc = 0;
         }
     }
@@ -1235,12 +1229,8 @@ void UnkStruct_02016094::func_02017d5c() {
         func_02017d5c_inline((struct UnkStruct_02016148 *) (s32) &mUnk_27c[v2]);
     }
     MIi_CpuClearFast(0, mUnk_2368, 0x20);
-    v13 = (s32) mUnk_2364;
-    if (v13 != 0) {
-        if (v13 != 0) {
-            func_0201b620((void *) v13);
-            operator delete((void *) v13);
-        }
+    if (mUnk_2364 != 0) {
+        delete mUnk_2364;
         mUnk_2364 = 0;
     }
     func_0200bb40((struct Unk0200b91c *) &data_020aa7d4);

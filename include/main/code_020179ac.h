@@ -193,6 +193,9 @@ struct Unk02019f44B {
 };
 
 struct Unk0201b7f8Y {
+    Unk0201b7f8Y();
+    ~Unk0201b7f8Y();
+
     /* 00 */ class UnkStruct_02016094 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

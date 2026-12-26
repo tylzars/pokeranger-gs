@@ -31,17 +31,12 @@
 #include "code_0208e2dc.h"
 
 UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
-    void *v1;
-    void *v2;
-
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
-    v2 = mUnk_08;
-    if (v2 != 0) {
-        operator delete[](v2);
+    if (mUnk_08 != 0) {
+        delete[] mUnk_08;
         mUnk_08 = 0;
     }
 }
@@ -121,7 +116,7 @@ void func_ov027_020d7f98(s32 a0) {
     }
 }
 
-UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d801c(CRangerNetScene *a1, void *a2) {
+UnkStruct_ov027_020d801c::UnkStruct_ov027_020d801c(CRangerNetScene *a1, void *a2) {
     mUnk_3b8 = a1;
     mUnk_3bc = a2;
     mUnk_3c0 = 0;
@@ -131,15 +126,13 @@ UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d801c(CRangerN
     mUnk_3d0 = 0xd9;
     MI_CpuFill8(mUnk_3d4, 0, 0x33);
     func_ov027_020d8090();
-    return this;
 }
 
-UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d8068() {
+UnkStruct_ov027_020d801c::~UnkStruct_ov027_020d801c() {
     if (mUnk_00 != NULL) {
-        operator delete(mUnk_00);
+        delete mUnk_00;
         mUnk_00 = NULL;
     }
-    return this;
 }
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8090() {

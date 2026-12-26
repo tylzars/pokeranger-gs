@@ -32,5 +32,3 @@ struct Unkov002_021057e0 {
     /* 40 */ void *mUnk_40;
 };
 
-struct Unkov002_02105514 *func_ov002_02105514(struct Unkov002_02105514 *a0);
-struct Unkov002_021057e0 *func_ov002_0210557c(struct Unkov002_021057e0 *a0);

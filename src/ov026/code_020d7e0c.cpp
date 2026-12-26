@@ -233,11 +233,7 @@ void CMultiPlayLevelUpScene::func_v22() {
     v9 = (s32) new CSingleDigitCounter();
     a0->mUnk_2480[2] = (CSingleDigitCounter *) v9;
     func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2480[2], (s32) &a0->mUnk_10, 0, 0x21, 0);
-    v10 = (s32) operator new(0x4c);
-    if (v10 != 0) {
-        v10 = (s32) func_ov026_020d1728((struct Unkov026_020d1728Z *) v10);
-    }
-    a0->mUnk_249c = (Unkov026_020d1cd4Z *) v10;
+    a0->mUnk_249c = new Unkov026_020d1cd4Z;
     func_ov026_020d1790(a0->mUnk_249c, a0, &a0->mUnk_10,
                         0, 0x2a, 0x2b);
     a0->mUnk_10.func_02016d6c(0, 8, 0);
@@ -275,12 +271,8 @@ void CMultiPlayLevelUpScene::func_v23() {
         }
     }
     a0->mUnk_23cc.func_ov026_020d6a10();
-    v8 = (s32) a0->mUnk_249c;
-    if (v8 != 0) {
-        if (v8 != 0) {
-            func_ov026_020d178c((void *) v8);
-            operator delete((void *) v8);
-        }
+    if (a0->mUnk_249c != 0) {
+        delete a0->mUnk_249c;
         a0->mUnk_249c = 0;
     }
     data_ov026_020e6d70.func_ov026_020da414();

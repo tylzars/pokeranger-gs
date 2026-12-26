@@ -1505,34 +1505,18 @@ void CRangerNetScene::func_v22() {
     mUnk_23fc->func_ov027_020e2664(this, &mUnk_10, mUnk_2398);
     mUnk_2400 = new UnkStruct_ov027_020e3460();
     mUnk_2400->func_ov027_020e348c(this, &mUnk_10);
-    UnkStruct_ov027_020e84e0 *v10 = (UnkStruct_ov027_020e84e0 *) operator new(0xc);
-    if (v10 != 0) {
-        v10 = v10->func_ov027_020e84e0();
-    }
-    mUnk_2410 = v10;
+    mUnk_2410 = new UnkStruct_ov027_020e84e0();
     mUnk_2410->func_ov027_020e84f8(&mUnk_10, mUnk_2398);
     mUnk_2404 = new UnkStruct_ov027_020e1754();
     mUnk_2404->func_ov027_020e17ec(this, &mUnk_10);
     mUnk_2408 = new UnkStruct_ov027_020e24d4();
     mUnk_2408->func_ov027_020e24ec(&mUnk_10);
-    UnkStruct_ov027_020e8268 *v13 = (UnkStruct_ov027_020e8268 *) operator new(0x18);
-    if (v13 != 0) {
-        v13 = v13->func_ov027_020e8268();
-    }
-    mUnk_240c = v13;
+    mUnk_240c = new UnkStruct_ov027_020e8268();
     mUnk_240c->func_ov027_020e8294(this, &mUnk_10, mUnk_2398);
     mUnk_241c = new UnkStruct_ov027_020e8de0(this);
     mUnk_241c->func_ov027_020e92e0();
-    UnkStruct_ov027_020d68c0 *v14 = (UnkStruct_ov027_020d68c0 *) operator new(0x16c);
-    if (v14 != 0) {
-        v14 = v14->func_ov027_020d68c0((s32) this);
-    }
-    mUnk_2420 = v14;
-    UnkStruct_ov027_020d801c *v15 = (UnkStruct_ov027_020d801c *) operator new(0x408);
-    if (v15 != 0) {
-        v15 = v15->func_ov027_020d801c(this, mUnk_2398);
-    }
-    mUnk_2424 = v15;
+    mUnk_2420 = new UnkStruct_ov027_020d68c0(this);
+    mUnk_2424 = new UnkStruct_ov027_020d801c(this, mUnk_2398);
     s32 v17 = 0;
     struct Unk020628b4 *v16 = &data_020bd52c;
     v16->func_02062904();
@@ -1570,21 +1554,6 @@ void CRangerNetScene::func_v22() {
 
 void CRangerNetScene::func_v23() {
     struct Unk02004360 *v1;
-    UnkStruct_ov027_020e2978 *v2;
-    UnkStruct_ov027_020e3748 *v3;
-    UnkStruct_ov027_020e537c *v4;
-    UnkStruct_ov027_020e2ba8 *v5;
-    UnkStruct_ov027_020e2acc *v6;
-    UnkStruct_ov027_020e2634 *v7;
-    UnkStruct_ov027_020e3460 *v8;
-    UnkStruct_ov027_020e1754 *v9;
-    UnkStruct_ov027_020e24d4 *v10;
-    UnkStruct_ov027_020e8268 *v11;
-    UnkStruct_ov027_020e84e0 *v12;
-    UnkStruct_ov027_020d7db4 *v13;
-    UnkStruct_ov027_020e8de0 *v14;
-    UnkStruct_ov027_020d68c0 *v15;
-    UnkStruct_ov027_020d801c *v16;
 
     data_020bd52c.func_0206297c();
     v1 = mUnk_23c4;
@@ -1592,88 +1561,64 @@ void CRangerNetScene::func_v23() {
         delete (UnkStruct_02004304 *) v1;
         mUnk_23c4 = 0;
     }
-    v2 = mUnk_23e8;
-    if (v2 != 0) {
-        delete v2;
+    if (mUnk_23e8 != 0) {
+        delete mUnk_23e8;
         mUnk_23e8 = 0;
     }
-    v3 = mUnk_23ec;
-    if (v3 != 0) {
-        delete v3;
+    if (mUnk_23ec != 0) {
+        delete mUnk_23ec;
         mUnk_23ec = 0;
     }
-    v4 = mUnk_23f0;
-    if (v4 != 0) {
-        delete v4;
+    if (mUnk_23f0 != 0) {
+        delete mUnk_23f0;
         mUnk_23f0 = 0;
     }
-    v5 = mUnk_23f4;
-    if (v5 != 0) {
-        delete v5;
+    if (mUnk_23f4 != 0) {
+        delete mUnk_23f4;
         mUnk_23f4 = 0;
     }
-    v6 = mUnk_23f8;
-    if (v6 != 0) {
-        delete v6;
+    if (mUnk_23f8 != 0) {
+        delete mUnk_23f8;
         mUnk_23f8 = 0;
     }
-    v7 = mUnk_23fc;
-    if (v7 != 0) {
-        delete v7;
+    if (mUnk_23fc != 0) {
+        delete mUnk_23fc;
         mUnk_23fc = 0;
     }
-    v8 = mUnk_2400;
-    if (v8 != 0) {
-        delete v8;
+    if (mUnk_2400 != 0) {
+        delete mUnk_2400;
         mUnk_2400 = 0;
     }
-    v9 = mUnk_2404;
-    if (v9 != 0) {
-        delete v9;
+    if (mUnk_2404 != 0) {
+        delete mUnk_2404;
         mUnk_2404 = 0;
     }
-    v10 = mUnk_2408;
-    if (v10 != 0) {
-        delete v10;
+    if (mUnk_2408 != 0) {
+        delete mUnk_2408;
         mUnk_2408 = 0;
     }
-    v11 = mUnk_240c;
-    if (v11 != 0) {
-        delete v11;
+    if (mUnk_240c != 0) {
+        delete mUnk_240c;
         mUnk_240c = 0;
     }
-    v12 = mUnk_2410;
-    if (v12 != 0) {
-        delete v12;
+    if (mUnk_2410 != 0) {
+        delete mUnk_2410;
         mUnk_2410 = 0;
     }
-    v13 = mUnk_2414;
-    if (v13 != 0) {
-        delete v13;
+    if (mUnk_2414 != 0) {
+        delete mUnk_2414;
         mUnk_2414 = 0;
     }
-    v14 = mUnk_241c;
-    if (v14 != 0) {
-        if (v14 != 0) {
-            v14->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
-            operator delete(v14);
-        }
+    if (mUnk_241c != 0) {
+        delete mUnk_241c;
         mUnk_241c = 0;
     }
-    v15 = mUnk_2420;
-    if (v15 != 0) {
-        if (v15 != 0) {
-            v15->func_ov027_020d6944();
-            operator delete(v15);
-        }
+    if (mUnk_2420 != 0) {
+        delete mUnk_2420;
         mUnk_2420 = 0;
     }
-    v16 = mUnk_2424;
-    if (v16 != 0) {
-        if (v16 != 0) {
-            v16->func_ov027_020d8068();
-            operator delete(v16);
-        }
+    if (mUnk_2424 != 0) {
+        delete mUnk_2424;
         mUnk_2424 = 0;
     }
     func_ov027_020d1654();
@@ -2614,22 +2559,18 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, UnkStruc
 
 void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
     s32 v1;
-    CActor *v2;
-    CActor *v3;
 
     mUnk_1c.func_0200e588();
     for (v1 = 0; v1 < 7; v1++) {
-        v2 = mUnk_5c[v1];
-        if (v2) {
-            delete v2;
+        if (mUnk_5c[v1] != 0) {
+            delete mUnk_5c[v1];
             mUnk_5c[v1] = 0;
         }
     }
-    v3 = mUnk_54;
-    if (!v3) {
+    if (mUnk_54 == 0) {
         return;
     }
-    delete v3;
+    delete mUnk_54;
     mUnk_54 = 0;
 }
 

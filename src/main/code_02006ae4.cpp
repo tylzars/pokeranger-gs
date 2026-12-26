@@ -139,25 +139,23 @@ void COBJText::func_v2(s32 a1) {
     if (mUnk_08 != 0) {
         return;
     }
-    mUnk_08 = (struct Unk0200696cB *) __cxa_vec_new(a1, 0x3c, 8, 0, 0);
-    mUnk_0c = (struct Unk0200724cB *) operator new[](a1 << 5);
+    mUnk_08 = new struct Unk0200696cB[a1];
+    mUnk_0c = new struct Unk0200724cB[a1];
     mUnk_10 = a1;
 }
 
 void func_02006d98(COBJText *a0) {
     struct Unk0200696cB *v1;
-    struct Unk0200724cB *v2;
 
     v1 = a0->mUnk_08;
     if (v1) {
-        __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+        delete[] v1;
         a0->mUnk_08 = 0;
     }
-    v2 = a0->mUnk_0c;
-    if (!v2) {
+    if (a0->mUnk_0c == 0) {
         return;
     }
-    operator delete[](v2);
+    delete[] a0->mUnk_0c;
     a0->mUnk_0c = 0;
 }
 
@@ -172,7 +170,6 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
                    s32 a12, s32 a13, s32 a14) {
     COBJText *v17 = (COBJText *) a0;
     struct Unk0200696cB *v1;
-    struct Unk0200696cB *v2;
     s32 v3;
     struct Unk0200696cB *v4;
     struct Unk0200696cB *v5;

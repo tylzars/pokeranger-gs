@@ -84,6 +84,8 @@ struct Unk0200747cB {
 };
 
 struct Unk0200696cB {
+    ~Unk0200696cB() {}
+
     /* 00 */ NNSG2dCharCanvas mUnk_00;
     /* 18 */ struct Unk0200747cB mUnk_18;
     /* 28 */ s32 mUnk_28;

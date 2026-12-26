@@ -25,6 +25,8 @@ struct Unk0200c1f8I {
 };
 
 struct Unk0200c638 {
+    Unk0200c638();
+
     /* 000 */ struct Unk0200c1f8I mUnk_00[0x40];
     /* a00 */ struct Unk0200c638 *mUnk_a00;
     /* a04 */ struct Unk0200c638 *mUnk_a04;
@@ -33,6 +35,16 @@ struct Unk0200c638 {
 
 // A slot of the palette pool.
 struct Unkov002_02113460Y {
+    Unkov002_02113460Y() {
+        mUnk_00 = 0;
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+        mUnk_10 = 0;
+        mUnk_12 = 0;
+        mUnk_14 = 0;
+    }
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 *mUnk_08;
@@ -43,6 +55,8 @@ struct Unkov002_02113460Y {
 };
 
 struct Unk0200c988B {
+    Unk0200c988B();
+
     /* 000 */ struct Unkov002_02113460Y mUnk_00[0x40];
     /* 600 */ struct Unk0200c988B *mUnk_600;
     /* 604 */ struct Unk0200c988B *mUnk_604;
@@ -84,14 +98,12 @@ extern s32 data_020ab224;
 
 s32 func_0200c1f8(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3);
 void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
-struct Unk0200c638 *func_0200c638(struct Unk0200c638 *a0);
 void func_0200c6a4(struct Unk0200c6a8 *a0);
 void func_0200c6a8(struct Unk0200c6a8 *a0);
 void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
-s32 func_0200c988(s32 a0);
 s32 func_0200c9e4(struct Unk020ab234 *a0, s32 a1, s32 a2);
 s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1);
 void func_0200cd74(s32 a0);

@@ -25,16 +25,16 @@ Unkov002_020ecc38::Unkov002_020ecc38() {
 
 Unkov002_020ecc38::~Unkov002_020ecc38() {}
 
-void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
-    if (a0->mUnk_00 != 0) {
-        delete[] a0->mUnk_00;
-        a0->mUnk_00 = 0;
+void Unkov002_020ecc38::func_ov002_020ecc58(s32 a1) {
+    if (mUnk_00 != 0) {
+        delete[] mUnk_00;
+        mUnk_00 = 0;
     }
     mUnk_04 = a1;
     if (a1 != 0) {
-        a0->mUnk_00 = new void *[a1];
-        a0->mUnk_08 = 0;
-        a0->mUnk_0c = a1 - 1;
+        mUnk_00 = new CFieldButtonable *[a1];
+        mUnk_08 = 0;
+        mUnk_0c = a1 - 1;
     }
     mUnk_10 = 0;
 }

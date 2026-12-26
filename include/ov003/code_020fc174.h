@@ -109,6 +109,8 @@ struct Unkov003_020fc174F {
 };
 
 struct Unkov003_020fd260 {
+    Unkov003_020fd260();
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unkov003_020f8eacT *mUnk_04;
     /* 08 */ s32 mUnk_08;

@@ -37,40 +37,31 @@ void CLineBase::func_v2(s32 a1) {
     mUnk_04 = a1;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    mUnk_18 = (struct UnkS32x2 *) __cxa_vec_new(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
-    mUnk_1c = (s32 *) operator new[](a1 << 2);
-    mUnk_20 = (struct UnkS32x4 *) __cxa_vec_new(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
-    mUnk_24 = (struct UnkS32x2 *) __cxa_vec_new(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_18 = new Unk020524c8B[a1];
+    mUnk_1c = new s32[a1];
+    mUnk_20 = new Unk020524c8C[a1];
+    mUnk_24 = new Unk020524c8B[a1];
 }
 
-void func_020525fc(void) {}
+Unk020524c8B::Unk020524c8B() {}
 
-void func_02052600(void) {}
+Unk020524c8C::Unk020524c8C() {}
 
 void CLineBase::func_v3() {
-    void *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-
-    v1 = mUnk_24;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_24 != 0) {
+        delete[] mUnk_24;
         mUnk_24 = 0;
     }
-    v2 = mUnk_20;
-    if (v2 != 0) {
-        operator delete[](v2);
+    if (mUnk_20 != 0) {
+        delete[] mUnk_20;
         mUnk_20 = 0;
     }
-    v3 = mUnk_1c;
-    if (v3 != 0) {
-        operator delete[](v3);
+    if (mUnk_1c != 0) {
+        delete[] mUnk_1c;
         mUnk_1c = 0;
     }
-    v4 = mUnk_18;
-    if (v4 != 0) {
-        operator delete[](v4);
+    if (mUnk_18 != 0) {
+        delete[] mUnk_18;
         mUnk_18 = 0;
     }
     mUnk_10 = 0;

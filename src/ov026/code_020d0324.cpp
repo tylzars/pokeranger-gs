@@ -570,29 +570,28 @@ s32 CButtonStamper::func_ov026_020d1720() {
     return mUnk_0c;
 }
 
-struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0) {
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 3;
-    a0->mUnk_2c = 0;
-    a0->mUnk_30 = 0x40;
-    a0->mUnk_34 = 0x68;
-    a0->mUnk_38 = 0x42;
-    a0->mUnk_3c = 0x98;
-    a0->mUnk_40 = 0x40;
-    a0->mUnk_44 = 0x68;
-    a0->mUnk_48 = 0x42;
-    return a0;
+Unkov026_020d1cd4Z::Unkov026_020d1cd4Z() {
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_24 = 0;
+    mUnk_28 = 3;
+    mUnk_2c.mUnk_00 = 0;
+    mUnk_2c.mUnk_04 = 0x40;
+    mUnk_2c.mUnk_08 = 0x68;
+    mUnk_2c.mUnk_0c = 0x42;
+    mUnk_3c.mUnk_00 = 0x98;
+    mUnk_3c.mUnk_04 = 0x40;
+    mUnk_3c.mUnk_08 = 0x68;
+    mUnk_3c.mUnk_0c = 0x42;
 }
 
-void func_ov026_020d178c(void *a0) {}
+Unkov026_020d1cd4Z::~Unkov026_020d1cd4Z() {}
 
 void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5) {
     a0->mUnk_00 = (class CMultiPlayMenuScene *) a1;

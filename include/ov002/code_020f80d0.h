@@ -53,7 +53,13 @@ struct Unkov002_020f8694Y {
     /* 4 */ u8 pad_04[0x2];
 };
 
+struct Unk020f80d0 : public UnkS32x4 {
+    Unk020f80d0();
+};
+
 struct Unkov002_020f8854 {
+    Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3);
+
     /* 00 */ struct Unkov002_020f8694W *mUnk_00;
     /* 04 */ struct Unkov002_020f8580B *mUnk_04;
     /* 08 */ struct Unkov002_020f8580B *mUnk_08;
@@ -63,12 +69,9 @@ struct Unkov002_020f8854 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 pad_1c[4];
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ void *mUnk_30;
-    /* 34 */ void *mUnk_34;
+    /* 30 */ s32 *mUnk_30;
+    /* 34 */ s32 *mUnk_34;
     /* 38 */ s32 mUnk_38;
 };
 
 struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1);
-struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, struct Unkov002_020f8694W *a1,
-                                              struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3);
-void func_ov002_020f8850(void);

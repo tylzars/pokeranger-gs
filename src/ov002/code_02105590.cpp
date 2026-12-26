@@ -201,8 +201,7 @@ UnkStruct_02105938::~UnkStruct_02105938() {
 void UnkStruct_02105938::func_ov002_02105938(s32 a1) {
     func_ov002_02105978();
     mUnk_00 = a1;
-    mUnk_04 = (struct Unkov002_02105590 *) __cxa_vec_new(a1, 0x4c, 8, (s32(*)(...)) func_ov002_02105514,
-                                                         (s32(*)(...)) func_ov002_0210557c);
+    mUnk_04 = new Unkov002_02105590[a1];
 }
 
 void UnkStruct_02105938::func_ov002_02105978() {
@@ -210,7 +209,7 @@ void UnkStruct_02105938::func_ov002_02105978() {
 
     v1 = mUnk_04;
     if (v1 != 0) {
-        __cxa_vec_delete(v1, 0x4c, 8, (void (*)(void *)) func_ov002_0210557c);
+        delete[] v1;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;

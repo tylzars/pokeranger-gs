@@ -57,11 +57,9 @@ void func_0200650c(CBGText *a0) {
     if (!v1) {
         return;
     }
-    __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+    delete[] v1;
     a0->mUnk_04 = 0;
 }
-
-void func_02006540(void) {}
 
 void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -128,7 +126,7 @@ void CBGText::func_v2(s32 a1) {
     if (mUnk_04 != 0) {
         return;
     }
-    mUnk_04 = (struct Unk0200696cB *) __cxa_vec_new(a1, 0x3c, 8, 0, 0);
+    mUnk_04 = new struct Unk0200696cB[a1];
     mUnk_14 = a1;
 }
 

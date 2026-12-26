@@ -514,7 +514,7 @@ public:
         return ::operator new(a1);
     }
     static void operator delete(void *a1) {
-        operator delete(a1);
+        delete a1;
     }
     void func_02016e8c(s32 a1, s32 a2);
     void func_02016ed0(s32 a1, s32 a2);

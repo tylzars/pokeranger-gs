@@ -34,13 +34,10 @@ Unk020ab234::Unk020ab234() {
 }
 
 Unk020ab234::~Unk020ab234() {
-    void *v1;
-
     func_0200cd74((s32) &mUnk_0c);
     mUnk_08 = 0;
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -52,12 +49,9 @@ void Unk020ab234::func_0200c840(s32 a1) {
 }
 
 void Unk020ab234::func_0200c864() {
-    void *v1;
-
     mUnk_08 = 0;
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -81,15 +75,14 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     GX_SetBankForTexPltt(a1);
     func_0200cd94(&mUnk_0c, a1);
     mUnk_08 = 0;
-    void *v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
     v2 = func_02001154();
     func_0200113c(0);
-    mUnk_04 = (struct Unk0200c988B *) __cxa_vec_new(4, 0x610, 0, (s32(*)(...)) func_0200c988, 0);
+    mUnk_04 = new Unk0200c988B[4];
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;
@@ -100,25 +93,10 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     (*(s32 *) &data_020ab224) = func_0200c9e4(this, (s32) &sp4, (s32) 1);
 }
 
-s32 func_0200c988(s32 a0) {
-    u32 v2;
-
-    u32 v1 = a0;
-    v2 = (s32) a0 + 0x600;
-    do {
-        ((struct Unkov002_02113460Y *) v1)->mUnk_00 = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_04 = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_08 = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_0c = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_10 = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_12 = 0;
-        ((struct Unkov002_02113460Y *) v1)->mUnk_14 = 0;
-        v1 += 0x18;
-    } while (v1 < v2);
-    ((struct Unk0200c988B *) a0)->mUnk_600 = 0;
-    ((struct Unk0200c988B *) a0)->mUnk_604 = 0;
-    MI_CpuFill8(((struct Unk0200c988B *) a0)->mUnk_608, 0, 8);
-    return a0;
+Unk0200c988B::Unk0200c988B() {
+    mUnk_600 = 0;
+    mUnk_604 = 0;
+    MI_CpuFill8(mUnk_608, 0, 8);
 }
 
 static inline s32 func_0200c9e4_inline(struct Unk0200c988B *b) {
