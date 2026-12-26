@@ -2166,13 +2166,13 @@ gHttpMonthNames kind:data(any) addr:0x022b0898
 @651 kind:data(any) addr:0x022b0908 local
 @652 kind:data(any) addr:0x022b0928 local
 @653 kind:data(any) addr:0x022b0930 local
-data_ov004_022b0938 kind:data(any) addr:0x022b0938
-data_ov004_022b093c kind:data(any) addr:0x022b093c
-data_ov004_022b0944 kind:data(any) addr:0x022b0944
-data_ov004_022b0950 kind:data(any) addr:0x022b0950
-data_ov004_022b095c kind:data(any) addr:0x022b095c
-data_ov004_022b0964 kind:data(any) addr:0x022b0964
-data_ov004_022b0974 kind:data(any) addr:0x022b0974
+@654 kind:data(any) addr:0x022b0938 local
+@702 kind:data(any) addr:0x022b093c local
+@703 kind:data(any) addr:0x022b0944 local
+@704 kind:data(any) addr:0x022b0950 local
+@705 kind:data(any) addr:0x022b095c local
+@706 kind:data(any) addr:0x022b0964 local
+@707 kind:data(any) addr:0x022b0974 local
 gBase64Alphabet kind:data(any) addr:0x022b0980
 @338 kind:data(byte[65]) addr:0x022b0984 local
 sExponent kind:data(any) addr:0x022b09c8 local
