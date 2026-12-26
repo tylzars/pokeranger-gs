@@ -64,9 +64,9 @@ s32 CNANRFile::func_v2() {
     return v1;
 }
 
-s32 func_0200d5d4(s32 a0) {
+s32 func_0200d5d4(void (*a0)(void)) {
     if (a0 != 0) {
-        ((s32(*)(...)) a0)();
+        a0();
     }
-    return ~a0;
+    return ~(s32) a0;
 }

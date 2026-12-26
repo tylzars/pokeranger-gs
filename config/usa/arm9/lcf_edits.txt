@@ -582,7 +582,7 @@ alias func_0200d3f4 _ZN9CNCLRFile13func_0200d3f4Ev 0
 alias func_0200d408 _ZN9CNCLRFile13func_0200d408Ev 0
 alias func_0200d52c _ZN9CNSCRFile13func_0200d52cEv 0
 alias func_0200d540 _ZN9CNSCRFile13func_0200d540Ev 0
-alias func_0200d5d4 _Z13func_0200d5d4i 0
+alias func_0200d5d4 _Z13func_0200d5d4PFvvE 0
 alias func_0200da20 _Z13func_0200da20v 0
 alias func_0200dc38 _ZN11CGameSystem13func_0200dc38EPFP6CSceneiEi 0
 alias func_0200dc5c _ZN11CGameSystem13func_0200dc5cEPFiiPPvS1_E 0
