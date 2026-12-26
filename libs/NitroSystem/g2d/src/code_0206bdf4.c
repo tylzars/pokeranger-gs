@@ -1,4 +1,5 @@
 #include "code_0206bdf4.h"
+#include "main/oam_entry.h"
 #include "types.h"
 #include "count_leading_zeros.h"
 #include "code_0206adf8.h"
@@ -18,16 +19,10 @@ struct Unk0209ca20 {
     /* 1 */ u8 mHeightShift;
 };
 
-struct Unk02006c4c {
-    /* 00 */ u32 mAttr01;
-    /* 04 */ u16 mAttr23;
-    /* 06 */ u8 pad_06[0x2];
-};
-
 extern const struct Unk0209ca20 gObjSizes[4][4];
 
 s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct Unk02006c4c *v1;
+    OamEntry *v1;
     const struct Unk0209ca20 *v2;
     s32 v3;
     s32 v4;
@@ -49,7 +44,7 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
     u32 v20;
     s32 v21;
 
-    v1 = (struct Unk02006c4c *) a0;
+    v1 = a0;
     if (a1 >= 8) {
         v4 = 3;
     } else {
@@ -81,7 +76,7 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
             v18 = (a3 + (v12 << v5) * 8) & 0x1ff;
             v1->mAttr01 = (v1->mAttr01 & 0xfe00ff00) | (v13 & 0xff) | (v18 << 16);
             v1->mAttr01 = (v1->mAttr01 & 0x3fff3fff) | v16;
-            v1->mAttr23 = (v1->mAttr23 & -0x400) | a6;
+            v1->mAttr2 = (v1->mAttr2 & -0x400) | a6;
             a6 += v11;
             v1->mAttr01 = (v1->mAttr01 & ~0x2000) | (a5 << 13);
             v1++;

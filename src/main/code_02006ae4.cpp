@@ -108,13 +108,13 @@ s32 CBGText::func_v9() {
     return 0;
 }
 
-void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 i;
 
     for (i = 0; i < a1; i++) {
-        a0->mAttr23 = (a0->mAttr23 & ~0xc00) | (a2 << 0xa);
+        a0->mAttr2 = (a0->mAttr2 & ~0xc00) | (a2 << 0xa);
         a0->mAttr01 = (a0->mAttr01 & ~0xc00) | (a3 << 0xa);
-        a0->mAttr23 = (a0->mAttr23 & ~0xf000) | (a6 << 0xc);
+        a0->mAttr2 = (a0->mAttr2 & ~0xf000) | (a6 << 0xc);
         if (a5 != 0x100 && a5 != 0x300) {
             a0->mAttr01 = (a0->mAttr01 & 0xc1fffcff) | a5;
         } else {
@@ -208,7 +208,7 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
 
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v6 | 0x10) << 8);
     }
-    v17->mUnk_0c[a1].mUnk_00 = (struct Unk02006c4c *) a3;
+    v17->mUnk_0c[a1].mUnk_00 = (OamEntry *) a3;
     {
         struct Unk0200696cB *text = &v17->mUnk_08[a1];
         text->mUnk_30 = a4;
@@ -304,11 +304,11 @@ s32 COBJText::func_v9(s32 a1) {
     return 0;
 }
 
-static inline void Unk02006c4c_inline(struct Unk02006c4c *oam, s32 pa, s32 pb, s32 pc, s32 pd) {
-    *(s16 *) &oam[0].pad_06[0] = pa;
-    *(s16 *) &oam[1].pad_06[0] = pb;
-    *(s16 *) &oam[2].pad_06[0] = pc;
-    *(s16 *) &oam[3].pad_06[0] = pd;
+static inline void OamEntry_inline(OamEntry *oam, s32 pa, s32 pb, s32 pc, s32 pd) {
+    oam[0].mAffineParam = pa;
+    oam[1].mAffineParam = pb;
+    oam[2].mAffineParam = pc;
+    oam[3].mAffineParam = pd;
 }
 
 void COBJText::func_v10(s32 a1) {
@@ -332,7 +332,7 @@ void COBJText::func_v10(s32 a1) {
         scale[1] = 0x800;
         oam = mUnk_0c[a1].mUnk_08 == 0 ? 0x7000000 : 0x7000400;
         for (j = 0; j < 2; j++) {
-            Unk02006c4c_inline(&((struct Unk02006c4c *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
+            OamEntry_inline(&((OamEntry *) oam)[j * 4], scale[j] >> 4, 0, 0, scale[j] >> 4);
         }
         func_02006c4c(mUnk_0c[a1].mUnk_00, mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0x300, mUnk_0c[a1].mUnk_1c, 1);
         return;

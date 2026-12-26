@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/oam_entry.h"
 
 struct OamEntry;
 #include "main/code_02005e20.h"
@@ -10,7 +11,6 @@ struct OamEntry;
 #include "main/code_02009000.h"
 
 class COBJText;
-struct Unk02006c4c;
 struct Unk0200724cB;
 struct Unk0200726cX;
 struct Unk0200726cZ;
@@ -21,24 +21,8 @@ struct Unk02026704Z;
 struct Unk02096b44;
 struct Unk02096b44B;
 
-struct Unk02006c4c {
-    union {
-        /* 0 */ s32 mAttr01;
-        struct {
-            u32 mUnk_00_0 : 8;  // y
-            u32 mUnk_00_8 : 6;
-            u32 mUnk_00_14 : 2; // shape
-            u32 mUnk_00_16 : 9; // x
-            u32 mUnk_00_25 : 5;
-            u32 mUnk_00_30 : 2; // size
-        };
-    };
-    /* 4 */ u16 mAttr23;
-    /* 6 */ u8 pad_06[0x2];
-};
-
 struct Unk0200724cB {
-    /* 00 */ struct Unk02006c4c *mUnk_00;
+    /* 00 */ OamEntry *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -79,7 +63,7 @@ struct Unk02096b44 {
 
 s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
-void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void **func_02006cf8(void **a0);
 void **func_02006d08(void **a0);
 void func_02006d98(COBJText *a0);

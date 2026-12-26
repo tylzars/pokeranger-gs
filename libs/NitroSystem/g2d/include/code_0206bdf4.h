@@ -4,7 +4,6 @@
 
 struct OamEntry;
 
-struct Unk02006c4c;
 
 #ifdef __cplusplus
 extern "C" {
