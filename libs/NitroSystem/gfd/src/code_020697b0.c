@@ -104,7 +104,6 @@ struct Unk02069948W {
     /* 18 */ u32 mUnk_18;
 };
 
-// non-matching: size, frame
 static inline void NNS_GfdResetLnkTexVramState_inline(void *mgr, void *list, u32 offset, u32 szByte) {
     if (szByte != 0) {
         NNSi_GfdAddNewFreeBlock(mgr, list, offset, szByte);

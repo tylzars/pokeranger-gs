@@ -41,7 +41,6 @@
 #include "ov002/code_020dcee0.h"
 #include "registers.h"
 
-// non-matching: order
 
 CCommuFieldAuthoringEventState data_ov002_0212cc78;
 

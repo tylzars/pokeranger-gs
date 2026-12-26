@@ -158,7 +158,6 @@ s32 func_ov003_020eb170(struct Unkov003_020ea02c *a0) {
     return 0;
 }
 
-// non-matching: size, frame
 static inline s32 dec_b4f4(Unkov003_020ea56cV *a0) {
     if (a0->mUnk_12 != 0) {
         a0->mUnk_12--;

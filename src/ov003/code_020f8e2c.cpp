@@ -314,7 +314,6 @@ struct Unkov003_020f967cX {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size
 static inline s32 done967c(CActor *p) {
     return p->mUnk_20.mUnk_04 == 0;
 }

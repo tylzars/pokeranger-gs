@@ -46,7 +46,6 @@
 
 class CDoubleScreenContext *data_ov025_020d2b00;
 
-// non-matching: size
 CDoubleScreenContext data_ov025_020d2b10;
 
 extern CDoubleScreenObjectManage data_ov025_020d2f1c;

@@ -165,7 +165,6 @@ static inline u16 func_0202f304_inline(u16 a0) {
     return ((v1 >> 0x10) * a0) >> 0x10;
 }
 
-// non-matching: size
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;

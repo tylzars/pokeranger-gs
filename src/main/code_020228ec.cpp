@@ -224,5 +224,4 @@ void func_02022bfc(void) {
     SetSyscallPage(0xb, (u8 *) data_020a87b4);
 }
 
-// non-matching: regs
 

@@ -121,7 +121,6 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-// non-matching: size
 static inline BOOL h_(u64 f, u64 m) {
     return (f & m) != 0;
 }

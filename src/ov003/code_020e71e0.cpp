@@ -142,7 +142,6 @@ static inline void func_ov003_020e7488_vtxXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-// non-matching: regs, sched
 static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }

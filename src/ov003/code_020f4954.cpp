@@ -96,7 +96,6 @@ struct Unkov003_020f4a14Z {
     /* 05 */ u8 pad_05[0x3];
 };
 
-// non-matching: regs, order
 struct Unkov003_020f4a14P {
     u16 x, y;
 };
@@ -215,7 +214,6 @@ s32 func_ov003_020f4cf0(UnkS32x2 *a0) {
     return 0;
 }
 
-// non-matching: size, frame
 static inline BOOL Unkov003_020f4d64InRect(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
     if (x >= l && x < l + w && y >= t && y < t + h) {
         return TRUE;

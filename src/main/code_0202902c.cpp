@@ -244,7 +244,6 @@ struct Unk02027504S {
 
 extern const s32 data_02096c94[];
 
-// non-matching: regs
 struct Unk02027504S3 {
     u16 a, b, c;
 };

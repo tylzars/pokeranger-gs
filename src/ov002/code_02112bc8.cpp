@@ -230,7 +230,6 @@ void func_ov002_02113020(struct Unk0200cef8 *a0) {
     data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
-// non-matching: regs
 static inline s32 mul3038(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }

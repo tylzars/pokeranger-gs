@@ -311,7 +311,6 @@ s32 Unkov003_020e45d8::func_ov003_020e4aec() {
     return 0;
 }
 
-// non-matching: size
 static inline struct Unkov003_020e4cb0B *R6find(Unkov003_020e4cb0 *a0) {
     s32 v1;
     struct Unkov003_020e4cb0B *v2;

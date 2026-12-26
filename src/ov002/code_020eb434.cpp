@@ -76,7 +76,6 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
     CActorManage::func_v6(a1);
 }
 
-// non-matching: order
 
 CFieldPartyNpcManage data_ov002_02129858;
 

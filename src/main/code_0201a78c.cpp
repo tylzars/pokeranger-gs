@@ -19,7 +19,6 @@
 #include "main/code_02001de8.h"
 #include "registers.h"
 
-// non-matching: size
 
 #pragma optimization_level 3
 

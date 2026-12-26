@@ -305,6 +305,5 @@ void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
     } while (v1 < a0->mUnk_04);
 }
 
-// non-matching: size, frame
 
 CSkyEnemyObjectManage data_ov003_021263fc;

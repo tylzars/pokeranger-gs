@@ -925,7 +925,6 @@ void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {
     mUnk_2438[1].h = 0x10;
 }
 
-// non-matching: size, frame
 struct P9d1c {
     s32 x, y;
 };

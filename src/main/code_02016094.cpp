@@ -1681,7 +1681,6 @@ CBGText *UnkStruct_02016094::func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, 
     return v2;
 }
 
-// non-matching: regs, order
 static inline BOOL func_02018cb0_inline(struct UnkStruct_0200ab40 *a) {
     return a->mUnk_38.mUnk_14 == 5;
 }

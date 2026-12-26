@@ -201,7 +201,6 @@ void CEnvEffectEmitterMap::func_v7(s32 a1) {
     }
 }
 
-// non-matching: size
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;

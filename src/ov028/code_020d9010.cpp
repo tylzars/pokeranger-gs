@@ -81,7 +81,6 @@
 
 CDemoTitleState::CDemoTitleState() {}
 
-// non-matching: regs, order
 static inline s32 GetVisiblePlane_inline() {
     return (s32) (((reg_GX_DISPCNT) & 0x1f00) >> 8);
 }

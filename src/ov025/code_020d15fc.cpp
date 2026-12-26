@@ -159,7 +159,6 @@ void CDoubleScreenObject::func_ov025_020d1a34() {
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }
 
-// non-matching: size, frame
 static inline s32 len_(const Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }

@@ -1732,7 +1732,6 @@ s32 CFieldTargetClearState::func_ov002_020deb68() {
     return v1;
 }
 
-// non-matching: order
 static inline s32 func_ov002_020dece0_inline(CActor *item) {
     return item->mUnk_08;
 }

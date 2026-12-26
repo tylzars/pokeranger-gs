@@ -271,7 +271,6 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     mUnk_20.func_02016750(0, 0xa, pD->func_0200918c(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
 }
 
-// non-matching: size
 struct Q0bdc {
     u8 pad[0x1c96];
     u8 a[1];

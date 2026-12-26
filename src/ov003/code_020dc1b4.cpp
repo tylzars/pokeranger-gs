@@ -249,7 +249,6 @@ struct Unkov003_020dc96cX {
     /* 272c */ s32 mUnk_272c;
 };
 
-// non-matching: regs, order
 static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
     if (px >= x && px < x + w && py >= y && py < y + h) {
         return 1;

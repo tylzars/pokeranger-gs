@@ -493,7 +493,6 @@ CButtonStamper::CButtonStamper(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s
 
 CButtonStamper::~CButtonStamper() {}
 
-// non-matching: size, frame
 static inline void Unkov026_020d1544SetScale(CButtonStamper *a0, s32 x, s32 y) {
     if (a0->mUnk_30 != 0) {
         ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016ffc(a0->mUnk_08, a0->mUnk_0c, x, y);

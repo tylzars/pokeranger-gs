@@ -102,7 +102,6 @@ void CTutorialObject::func_v2(s32 a1) {
     }
 }
 
-// non-matching: regs, sched
 static inline s32 GetObjCharVramMode(void) {
     return (s32) (reg_GX_DISPCNT & 0x300010);
 }

@@ -74,7 +74,6 @@
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, order
 
 struct Unkov003_020f508cZ {
     /* 00 */ u8 mUnk_00;
