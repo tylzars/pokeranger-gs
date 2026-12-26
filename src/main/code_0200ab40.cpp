@@ -279,13 +279,12 @@ s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     return v1;
 }
 
-typedef s32 (*FN)(...);
 
 s32 func_0200b0dc(void *a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    return ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    v1 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+    return v1->func_v0(a0, a1, 0, 0);
 }
 
 struct Bf0_ {
