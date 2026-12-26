@@ -346,7 +346,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         n = func_ov003_020fefb4_inline(this)->vfunc_74();
         func_ov003_020fefb4_inline(this);
         s = &data_020b874c.mUnk_64[n];
-        if ((u8) (s->mUnk_04 >> 4 & 0xf) == 0 && data_020b797c.mUnk_15c == 1) {
+        if ((u8) (s->mUnk_04 >> 4 & 0xf) == 0 && data_020b797c.mUnk_15c.mUnk_00 == 1) {
             n = func_ov003_020fefb4_inline(this)->vfunc_74();
             func_ov003_020fefb4_inline(this);
             s32 o = data_020b874c.mUnk_c4.mUnk_14[n];
@@ -361,7 +361,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         }
     }
     func_ov003_020fefb4_inline(this);
-    if (data_020b874c.mUnk_1178 == 1 && data_020b797c.mUnk_15c == 1) {
+    if (data_020b874c.mUnk_1178 == 1 && data_020b797c.mUnk_15c.mUnk_00 == 1) {
         func_ov003_020fefb4_inline(this);
         data_020b874c.mUnk_1178 = 2;
     }

@@ -52,6 +52,6 @@ struct Unk02048ce0 {
     /* 29 */ u8 pad_29[0x3f];
 };
 
-extern u8 data_ov002_0212282c[];
+extern u8 data_ov003_0212282c[];
 
 struct Unk0212282c *func_02048510(void);

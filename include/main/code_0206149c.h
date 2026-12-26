@@ -7,7 +7,6 @@ struct Unk02061ef8_2;
 struct Unk0201620cY;
 struct Unk0201620cZ;
 struct Unk02061940B;
-struct Unk02061940W;
 struct Unk02061940Z;
 struct Unk02061c38W;
 struct Unk02061c38X;
@@ -40,23 +39,6 @@ struct Unk02061940B {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
-};
-
-struct Unk02061940W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 mUnk_2c;
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u8 pad_2e[0x1];
-    /* 2f */ u8 mUnk_2f;
-    /* 30 */ u8 pad_30[0x1];
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ s32 pad_34[1];
-    /* 38 */ s32 mUnk_38[1];
 };
 
 struct Unk02061940Z {
@@ -104,6 +86,28 @@ struct Unkov003_020d1d38W {
     /* 1a */ u16 mUnk_1a;
 };
 
+struct Unkov003_020d3254D {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
+    /* 06 */ u8 mUnk_06;
+    /* 07 */ u8 mUnk_07;
+    /* 08 */ u8 pad_08[0x1];
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mUnk_10[7];
+};
+
+struct Unkov003_020d1d38T {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x20];
+    /* 28 */ struct Unkov003_020d3254D mUnk_28;
+};
+
 struct Unk020b797c {
     Unk020b797c() {
         func_020418d4((struct Unk020418d4Y *) this);
@@ -135,21 +139,13 @@ struct Unk020b797c {
     /* 08c */ u16 mUnk_8c[88];
     /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
     /* 158 */ u8 pad_158[0x4];
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ u8 pad_160[0x50];
+    /* 15c */ struct Unkov003_020d1d38T mUnk_15c;
 };
 
 class CCaptureToFieldSceneP : public CCaptureToFieldScene {
 public:
     virtual ~CCaptureToFieldSceneP();
     virtual s32 func_v2();
-};
-
-struct Unkov003_020d1d38T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x2b];
-    /* 33 */ u8 mUnk_33;
 };
 
 struct Unk0209c53c {
@@ -162,5 +158,4 @@ struct Unk0209c53c {
 extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
 extern struct Unk020b797c data_020b797c;
-extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;

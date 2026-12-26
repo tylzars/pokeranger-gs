@@ -554,9 +554,9 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             }
             {
                 struct Unkov003_020ddbf0U *u = (Unkov003_020ddbf0U *) &data_020b797c;
-                struct Unkov003_020d1d38T *t = &data_020b7ad8;
+                struct Unkov003_020d1d38T *t = &data_020b797c.mUnk_15c;
                 class CCapturePlayer *e = func_ov003_020ddbf0_find(this);
-                t->mUnk_33 = u->mUnk_86[e->mUnk_158].mUnk_00;
+                t->mUnk_28.mUnk_0b = u->mUnk_86[e->mUnk_158].mUnk_00;
             }
             break;
         case 2:

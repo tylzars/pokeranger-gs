@@ -209,7 +209,7 @@ s32 TryIdentifyBackup(struct Unk020b6208 *a0) {
 
 #pragma opt_common_subs reset
 void *func_020042c0(void) {
-    return data_020bd35c;
+    return &data_020bd358.mUnk_04;
 }
 
 struct Unk0205ec58 *func_020042cc(void) {
@@ -217,7 +217,7 @@ struct Unk0205ec58 *func_020042cc(void) {
 }
 
 void *func_020042dc(void) {
-    return data_020bd330;
+    return &data_020bd32c.mUnk_04;
 }
 
 struct Unkov026_020df464 *func_020042e8(void) {

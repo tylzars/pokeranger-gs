@@ -83,24 +83,24 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     sub->mUnk_424 = -1;
     param_1->mUnk_e48 |= 0x400;
     param_1->mUnk_e48 &= ~0x2000;
-    u8 *save = (u8 *) &data_020b7ad8;
+    struct Unkov003_020d1d38T *save = &data_020b797c.mUnk_15c;
     Unk020bd32c *player = (Unk020bd32c *) &data_020bd32c;
     Unkov003_02126550 *table = &data_ov003_02126550;
-    if (*(s32 *) save == 1) {
+    if (save->mUnk_00 == 1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 Unk0205f25c *pokemon =
                     data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04);
                 ((Unk020bd32c *) player)->func_0205da58(pokemon->mUnk_2e, 1);
-                if (save[0x31] == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
+                if (save->mUnk_28.mUnk_09 == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
                     ((Unk020bd32c *) player)->func_0205d4d0(1);
                 }
-                player->func_0205daf4(pokemon->mUnk_2e, save[0x31], 0);
+                player->func_0205daf4(pokemon->mUnk_2e, save->mUnk_28.mUnk_09, 0);
             }
         }
-        ((Unk020bd32c *) player)->func_0205eaf0(save[0x2c]);
-        ((Unk020bd32c *) player)->func_0205eaa0(*(s32 *) (save + 0x28));
-        ((Unk020bd32c *) player)->func_0205db34(save[0x32]);
+        ((Unk020bd32c *) player)->func_0205eaf0(save->mUnk_28.mUnk_04);
+        ((Unk020bd32c *) player)->func_0205eaa0(save->mUnk_28.mUnk_00);
+        ((Unk020bd32c *) player)->func_0205db34(save->mUnk_28.mUnk_0a);
         if (param_1->mUnk_2250 == 0) {
             CActor *partner = (CActor *) param_1->mUnk_18.mUnk_2bc;
             partner->func_v7();
@@ -116,8 +116,8 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
             }
         }
     }
-    param_1->mUnk_18.mUnk_2b0 = save[0x2e];
-    param_1->mUnk_18.mUnk_2ac = save[0x2d];
+    param_1->mUnk_18.mUnk_2b0 = save->mUnk_28.mUnk_06;
+    param_1->mUnk_18.mUnk_2ac = save->mUnk_28.mUnk_05;
     func_ov003_0210d978((struct Unkov003_0210d198 *) &param_1->mUnk_18, 0);
     func_ov003_02107e10()->func_ov003_020f84e0();
     mUnk_04 = 0;

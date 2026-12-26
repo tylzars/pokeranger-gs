@@ -10396,8 +10396,6 @@ alias _ZN20CCaptureRunawayState19func_ov003_020faee8EP15CCaptureContextiP21CCapt
 
 alias data_ov002_02120ab0 _ZTV14CFieldContextP 8
 
-alias data_020b4d90 data_020b4d88 8
-alias data_020b4d94 data_020b4d88 12
 alias data_ov015_020d1b14 _ZTV11CQuestScene 8
 alias data_ov028_020dd21c _ZTV16CDemoLargeBmpMap 8
 alias data_ov004_022f2978 gDownloadHasApInfo 0
@@ -10448,3 +10446,5 @@ alias OSi_ThreadInfo data_020c6560 0x24
 
 alias data_ov002_02121014 _ZTV20CFieldToCaptureState 8
 alias data_ov002_02121034 _ZTV21CFieldToCaptureStateP 8
+alias data_020b4d90 data_020b4d88 8
+alias data_020b4d94 data_020b4d88 12

@@ -1,6 +1,6 @@
 from:0x020d0118 kind:arm_call to:0x020020a4 module:main
 from:0x020d0138 kind:load to:0x020a2730 add:0x8 module:main
-from:0x020d013c kind:load to:0x020a29bc module:main
+from:0x020d013c kind:load to:0x020a29b4 add:0x8 module:main
 from:0x020d0140 kind:load to:0x020d1228 add:0x8 module:overlay(24)
 from:0x020d0144 kind:load to:0x020d1228 add:0x48 module:overlay(24)
 from:0x020d0148 kind:load to:0x020a27ac add:0x8 module:main

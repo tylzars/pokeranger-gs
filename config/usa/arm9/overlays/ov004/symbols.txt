@@ -1843,7 +1843,7 @@ data_ov004_022acb40 kind:data(any) addr:0x022acb40
 data_ov004_022acb4c kind:data(any) addr:0x022acb4c
 data_ov004_022acb80 kind:data(any) addr:0x022acb80
 @80 kind:data(byte[3]) addr:0x022acbd8 local
-@82 kind:data(any) addr:0x022acbdb local
+@82 kind:data(byte[24]) addr:0x022acbdb local
 data_ov004_022acbf4 kind:data(any) addr:0x022acbf4
 data_ov004_022acc04 kind:data(any) addr:0x022acc04
 data_ov004_022acc14 kind:data(any) addr:0x022acc14
@@ -1912,7 +1912,7 @@ gEditAddrKeyboardRow4KeyPositions kind:data(any) addr:0x022af810
 gEditAddrKeyboardKeyTexts kind:data(byte[26]) addr:0x022af818
 gEditAddrKeyboardDigitKeyPositions kind:data(any) addr:0x022af832
 gEditAddrKeyboardCursorPositions kind:data(any) addr:0x022af85a
-gEditAddrKeyboardCursorMoves kind:data(any) addr:0x022af892
+gEditAddrKeyboardCursorMoves kind:data(byte[56]) addr:0x022af892
 gEditAddrKeyboardDigitInputs kind:data(byte[11]) addr:0x022af8cc
 gNintendoDsItemBytes kind:data(any) addr:0x022af8d8
 @455 kind:data(byte[2]) addr:0x022af8e4 local
@@ -1924,7 +1924,7 @@ gOptMenuOamEntryPosition kind:data(any) addr:0x022af920
 @462 kind:data(byte[22]) addr:0x022af924 local
 @464 kind:data(byte[23]) addr:0x022af93a local
 gOptMenuRects kind:data(any) addr:0x022af952
-gOptMenuSelectionRects kind:data(any) addr:0x022af96a
+gOptMenuSelectionRects kind:data(byte[24]) addr:0x022af96a
 @1148 kind:data(byte[1]) addr:0x022af984 local
 @772 kind:data(byte[22]) addr:0x022af985 local
 @770 kind:data(byte[25]) addr:0x022af99b local
@@ -1933,7 +1933,7 @@ gApListSelectionRects kind:data(any) addr:0x022af9dc
 gApListRowLeftImageIndices kind:data(byte[3]) addr:0x022afa04
 gApListRowRightImageIndices kind:data(any) addr:0x022afa08
 @758 kind:data(byte[2]) addr:0x022afa0c local
-gEditCharSize kind:data(any) addr:0x022afa0e
+gEditCharSize kind:data(byte[4]) addr:0x022afa0e
 @832 kind:data(any) addr:0x022afa14 local
 @893 kind:data(any) addr:0x022afa1c local
 gEditLineY kind:data(byte[2]) addr:0x022afa24
@@ -1941,7 +1941,7 @@ gEditColumnX kind:data(any) addr:0x022afa28
 @889 kind:data(any) addr:0x022afa38 local
 gEditAddrCharSize kind:data(any) addr:0x022afa3c
 @696 kind:data(byte[5]) addr:0x022afa40 local
-@829 kind:data(any) addr:0x022afa46 local
+@829 kind:data(byte[8]) addr:0x022afa46 local
 @694 kind:data(any) addr:0x022afa50 local
 @857 kind:data(any) addr:0x022afa64 local
 gEditAddrCharX kind:data(any) addr:0x022afa78
@@ -1959,7 +1959,7 @@ gJb3ListBackNscOffsets kind:data(byte[18]) addr:0x022afaee
 @714 kind:data(byte[22]) addr:0x022afb15 local
 @710 kind:data(byte[23]) addr:0x022afb2b local
 gJb3ListFixedRects kind:data(any) addr:0x022afb42
-gJb3ListSelectionRects kind:data(any) addr:0x022afb5a
+gJb3ListSelectionRects kind:data(byte[48]) addr:0x022afb5a
 gJb3ListDigitColumns kind:data(any) addr:0x022afb8c
 gJb3ListIdByEntryIndex kind:data(byte[9]) addr:0x022afb94
 gJb3ListBg2OffsetByEntry kind:data(byte[9]) addr:0x022afba0
@@ -1970,7 +1970,7 @@ gApEntryImageIds kind:data(any) addr:0x022afbb8
 @658 kind:data(byte[22]) addr:0x022afbc4 local
 gApObjectPositions kind:data(any) addr:0x022afbda
 gApTouchRects kind:data(any) addr:0x022afbf2
-gApSelectionRects kind:data(any) addr:0x022afc2a
+gApSelectionRects kind:data(byte[56]) addr:0x022afc2a
 gApMessageDigitColumns kind:data(any) addr:0x022afc64
 data_ov004_022afc6c kind:data(any) addr:0x022afc6c
 data_ov004_022afc70 kind:data(any) addr:0x022afc70
@@ -1988,7 +1988,7 @@ gApScanParamTemplate kind:data(any) addr:0x022afd5c
 gAddressNone kind:data(any) addr:0x022afda0
 gMenuPairObjectImageIds kind:data(byte[15]) addr:0x022afda4
 gMenuPairObjectPaletteIds kind:data(byte[15]) addr:0x022afdb3
-gMenuPairObjectPositions kind:data(any) addr:0x022afdc2
+gMenuPairObjectPositions kind:data(byte[20]) addr:0x022afdc2
 gUsbScanEmptyBssid kind:data(byte[6]) addr:0x022afdd8
 gUsbSsidPrefix kind:data(byte[9]) addr:0x022afde0
 gUsbScanParamTemplate kind:data(any) addr:0x022afdec
@@ -2033,8 +2033,8 @@ data_ov004_022b0188 kind:data(any) addr:0x022b0188
 data_ov004_022b0198 kind:data(any) addr:0x022b0198
 data_ov004_022b01a8 kind:data(any) addr:0x022b01a8
 data_ov004_022b01c4 kind:data(any) addr:0x022b01c4
-gShopSsidPrefix kind:data(any) addr:0x022b01e0
-@142 kind:data(any) addr:0x022b01ec local
+gShopSsidPrefix kind:data(byte[9]) addr:0x022b01e0
+@142 kind:data(byte[9]) addr:0x022b01ec local
 gAuthHttpParam kind:data(any) addr:0x022b01f8
 @484 kind:data(byte[37]) addr:0x022b0214 local
 @746 kind:data(byte[14]) addr:0x022b023c local
@@ -2119,32 +2119,32 @@ gCaInfoTable kind:data(any) addr:0x022b0428
 @1566 kind:data(byte[26]) addr:0x022b067c local
 @1567 kind:data(byte[26]) addr:0x022b0698 local
 data_ov004_022b06b4 kind:data(any) addr:0x022b06b4
-@364 kind:data(any) addr:0x022b06b8 local
-@810 kind:data(any) addr:0x022b06dc local
-@811 kind:data(any) addr:0x022b06f0 local
-@830 kind:data(any) addr:0x022b0700 local
-@831 kind:data(any) addr:0x022b0710 local
-@832 kind:data(any) addr:0x022b072c local
-@833 kind:data(any) addr:0x022b074c local
+@364 kind:data(byte[34]) addr:0x022b06b8 local
+@810 kind:data(byte[18]) addr:0x022b06dc local
+@811 kind:data(byte[14]) addr:0x022b06f0 local
+@830 kind:data(byte[13]) addr:0x022b0700 local
+@831 kind:data(byte[27]) addr:0x022b0710 local
+@832 kind:data(byte[31]) addr:0x022b072c local
+@833 kind:data(byte[17]) addr:0x022b074c local
 @1055 kind:data(any) addr:0x022b0760 local
-@1062 kind:data(any) addr:0x022b077c local
-@1063 kind:data(any) addr:0x022b0788 local
-@1064 kind:data(any) addr:0x022b0798 local
+@1062 kind:data(byte[10]) addr:0x022b077c local
+@1063 kind:data(byte[15]) addr:0x022b0788 local
+@1064 kind:data(byte[15]) addr:0x022b0798 local
 @1065 kind:data(any) addr:0x022b07a8 local
-@1050 kind:data(any) addr:0x022b07c8 local
+@1050 kind:data(byte[11]) addr:0x022b07c8 local
 @1051 kind:data(any) addr:0x022b07d4 local
-@1052 kind:data(any) addr:0x022b07f4 local
+@1052 kind:data(byte[7]) addr:0x022b07f4 local
 @1053 kind:data(any) addr:0x022b07fc local
 @1054 kind:data(any) addr:0x022b0804 local
-@1056 kind:data(any) addr:0x022b0814 local
-@1057 kind:data(any) addr:0x022b081c local
-@1058 kind:data(any) addr:0x022b0824 local
+@1056 kind:data(byte[6]) addr:0x022b0814 local
+@1057 kind:data(byte[5]) addr:0x022b081c local
+@1058 kind:data(byte[9]) addr:0x022b0824 local
 @1059 kind:data(any) addr:0x022b0830 local
-@1060 kind:data(any) addr:0x022b0834 local
-@1061 kind:data(any) addr:0x022b083c local
-@1066 kind:data(any) addr:0x022b0844 local
-@1067 kind:data(any) addr:0x022b0850 local
-@1068 kind:data(any) addr:0x022b085c local
+@1060 kind:data(byte[5]) addr:0x022b0834 local
+@1061 kind:data(byte[5]) addr:0x022b083c local
+@1066 kind:data(byte[9]) addr:0x022b0844 local
+@1067 kind:data(byte[10]) addr:0x022b0850 local
+@1068 kind:data(byte[10]) addr:0x022b085c local
 data_ov004_022b0868 kind:data(any) addr:0x022b0868
 data_ov004_022b086c kind:data(any) addr:0x022b086c
 data_ov004_022b0870 kind:data(any) addr:0x022b0870
@@ -2158,65 +2158,65 @@ data_ov004_022b088c kind:data(any) addr:0x022b088c
 data_ov004_022b0890 kind:data(any) addr:0x022b0890
 data_ov004_022b0894 kind:data(any) addr:0x022b0894
 gHttpMonthNames kind:data(any) addr:0x022b0898
-@575 kind:data(any) addr:0x022b08c8 local
-@585 kind:data(any) addr:0x022b08e8 local
-@598 kind:data(any) addr:0x022b08f8 local
+@575 kind:data(byte[30]) addr:0x022b08c8 local
+@585 kind:data(byte[14]) addr:0x022b08e8 local
+@598 kind:data(byte[13]) addr:0x022b08f8 local
 @635 kind:data(any) addr:0x022b0908 local
-@636 kind:data(any) addr:0x022b0928 local
-@637 kind:data(any) addr:0x022b0930 local
+@636 kind:data(byte[7]) addr:0x022b0928 local
+@637 kind:data(byte[7]) addr:0x022b0930 local
 @638 kind:data(any) addr:0x022b0938 local
-@686 kind:data(any) addr:0x022b093c local
-@687 kind:data(any) addr:0x022b0944 local
-@688 kind:data(any) addr:0x022b0950 local
+@686 kind:data(byte[5]) addr:0x022b093c local
+@687 kind:data(byte[11]) addr:0x022b0944 local
+@688 kind:data(byte[9]) addr:0x022b0950 local
 @689 kind:data(any) addr:0x022b095c local
-@690 kind:data(any) addr:0x022b0964 local
-@691 kind:data(any) addr:0x022b0974 local
+@690 kind:data(byte[13]) addr:0x022b0964 local
+@691 kind:data(byte[11]) addr:0x022b0974 local
 gBase64Alphabet kind:data(any) addr:0x022b0980
 @338 kind:data(byte[65]) addr:0x022b0984 local
-sExponent kind:data(any) addr:0x022b09c8 local
+sExponent kind:data(byte[3]) addr:0x022b09c8 local
 data_ov004_022b09cc kind:data(any) addr:0x022b09cc
-@138 kind:data(any) addr:0x022b09e0 local
+@138 kind:data(byte[50]) addr:0x022b09e0 local
 sModulus kind:data(any) addr:0x022b0a14 local
-sExponent kind:data(any) addr:0x022b0b14 local
+sExponent kind:data(byte[3]) addr:0x022b0b14 local
 data_ov004_022b0b18 kind:data(any) addr:0x022b0b18
-@138 kind:data(any) addr:0x022b0b2c local
+@138 kind:data(byte[53]) addr:0x022b0b2c local
 sModulus kind:data(any) addr:0x022b0b64 local
-sExponent kind:data(any) addr:0x022b0c64 local
+sExponent kind:data(byte[3]) addr:0x022b0c64 local
 data_ov004_022b0c68 kind:data(any) addr:0x022b0c68
 @138 kind:data(any) addr:0x022b0c7c local
 sModulus kind:data(any) addr:0x022b0ccc local
-sExponent kind:data(any) addr:0x022b0d4c local
+sExponent kind:data(byte[3]) addr:0x022b0d4c local
 data_ov004_022b0d50 kind:data(any) addr:0x022b0d50
-@138 kind:data(any) addr:0x022b0d64 local
+@138 kind:data(byte[41]) addr:0x022b0d64 local
 sModulus kind:data(any) addr:0x022b0d90 local
-sExponent kind:data(any) addr:0x022b0e10 local
+sExponent kind:data(byte[3]) addr:0x022b0e10 local
 data_ov004_022b0e14 kind:data(any) addr:0x022b0e14
-@138 kind:data(any) addr:0x022b0e28 local
+@138 kind:data(byte[79]) addr:0x022b0e28 local
 sModulus kind:data(any) addr:0x022b0e78 local
-sExponent kind:data(any) addr:0x022b0ef8 local
+sExponent kind:data(byte[3]) addr:0x022b0ef8 local
 data_ov004_022b0efc kind:data(any) addr:0x022b0efc
 sModulus kind:data(any) addr:0x022b0f10 local
 @138 kind:data(any) addr:0x022b0f90 local
-sExponent kind:data(any) addr:0x022b1018 local
+sExponent kind:data(byte[3]) addr:0x022b1018 local
 data_ov004_022b101c kind:data(any) addr:0x022b101c
-@138 kind:data(any) addr:0x022b1030 local
+@138 kind:data(byte[126]) addr:0x022b1030 local
 sModulus kind:data(any) addr:0x022b10b0 local
-sExponent kind:data(any) addr:0x022b1130 local
+sExponent kind:data(byte[3]) addr:0x022b1130 local
 data_ov004_022b1134 kind:data(any) addr:0x022b1134
 sModulus kind:data(any) addr:0x022b1148 local
-@138 kind:data(any) addr:0x022b11c8 local
-sExponent kind:data(any) addr:0x022b125c local
+@138 kind:data(byte[147]) addr:0x022b11c8 local
+sExponent kind:data(byte[3]) addr:0x022b125c local
 data_ov004_022b1260 kind:data(any) addr:0x022b1260
 @138 kind:data(any) addr:0x022b1274 local
 sModulus kind:data(any) addr:0x022b1310 local
-sExponent kind:data(any) addr:0x022b1410 local
+sExponent kind:data(byte[3]) addr:0x022b1410 local
 data_ov004_022b1414 kind:data(any) addr:0x022b1414
-@138 kind:data(any) addr:0x022b1428 local
+@138 kind:data(byte[67]) addr:0x022b1428 local
 sModulus kind:data(any) addr:0x022b146c local
-sExponent kind:data(any) addr:0x022b14ec local
+sExponent kind:data(byte[3]) addr:0x022b14ec local
 data_ov004_022b14f0 kind:data(any) addr:0x022b14f0
-@138 kind:data(any) addr:0x022b1504 local
-sModulus kind:data(any) addr:0x022b1548 local
+@138 kind:data(byte[67]) addr:0x022b1504 local
+sModulus kind:data(byte[125]) addr:0x022b1548 local
 sExponent kind:data(byte[3]) addr:0x022b15c8 local
 data_ov004_022b15cc kind:data(any) addr:0x022b15cc
 @138 kind:data(any) addr:0x022b15e0 local

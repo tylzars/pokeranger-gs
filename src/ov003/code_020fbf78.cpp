@@ -181,7 +181,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
             break;
         case 2:
             if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
-                c = &data_020b7ad8;
+                c = &data_020b797c.mUnk_15c;
                 b = FALSE;
                 if (data_020b4da4.func_0201d5ac() == 1) {
                     c->mUnk_04 = 1;

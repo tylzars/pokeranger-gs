@@ -388,24 +388,14 @@ s32 func_ov023_020d1fcc(void) {
 }
 
 s32 func_ov023_020d1ff0(void) {
-    u32 t0;
-    s32 t1;
-
-    t1 = 0;
-    t0 = data_ov023_020da470.mUnk_854 | 0x10;
-    data_ov023_020da470.mUnk_854 = t0;
-    data_ov023_020d9470.mUnk_18.mUnk_33c = t1;
+    data_ov023_020d9470.mUnk_1854 |= 0x10;
+    data_ov023_020d9470.mUnk_18.mUnk_33c = 0;
     return 0;
 }
 
 s32 func_ov023_020d2018(void) {
-    u32 t0;
-    s32 t1;
-
-    t1 = 4;
-    t0 = data_ov023_020da470.mUnk_854 & ~0x10;
-    data_ov023_020da470.mUnk_854 = t0;
-    data_ov023_020d9470.mUnk_18.mUnk_33c = t1;
+    data_ov023_020d9470.mUnk_1854 &= ~0x10;
+    data_ov023_020d9470.mUnk_18.mUnk_33c = 4;
     return 0;
 }
 

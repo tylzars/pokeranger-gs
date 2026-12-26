@@ -644,21 +644,6 @@ struct Unkov003_020d3254C {
     /* 20 */ struct Unkov003_020d3254B mUnk_20[1];
 };
 
-struct Unkov003_020d3254D {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b[0x1];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10[1];
-};
-
 #include "ov002/code_020da1d0.h"
 
 struct Unkov003_020d1578B;

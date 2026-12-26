@@ -404,7 +404,7 @@ s32 CCommuCaptureScene::func_v2() {
     if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->vfunc_74()) == 1) {
         Unk020b797c *state = &data_020b797c;
         func_020474c0((const char *) "DMODE : Field!\n");
-        if (state->mUnk_15c == 1) {
+        if (state->mUnk_15c.mUnk_00 == 1) {
             func_ov003_020feb84();
             v8 = data_020b874c.mUnk_f94 + 1;
             func_ov003_020feb84();

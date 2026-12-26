@@ -1207,7 +1207,7 @@ from:0x020dcb68 kind:load to:0x020dd180 add:0x8 module:overlay(28)
 from:0x020dcb6c kind:load to:0x020d2ba0 module:overlay(28)
 from:0x020dcb70 kind:load to:0x020dd704 module:overlay(28)
 from:0x020dcbb4 kind:arm_call to:0x02095280 module:main
-from:0x020dcbbc kind:load to:0x020a29bc module:main
+from:0x020dcbbc kind:load to:0x020a29b4 add:0x8 module:main
 from:0x020dcbc0 kind:load to:0x020ddda4 module:overlay(28)
 from:0x020dcbc4 kind:load to:0x020dcfdc add:0x8 module:overlay(28)
 from:0x020dcbc8 kind:load to:0x020dddb0 module:overlay(28)

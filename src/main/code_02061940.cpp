@@ -50,19 +50,6 @@ static inline s32 func_02061940_inline(s32 a) {
             return 0;
     }
 }
-struct Unk02061940S {
-    s32 m28;
-    u8 m2c;
-    u8 m2d;
-    u8 pad2e;
-    u8 m2f;
-    u8 pad30;
-    u8 m31;
-    u8 m32;
-    u8 m33;
-    s32 pad34;
-    s32 m38[7];
-};
 static inline void Set48(u8 v) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_48 = v;
 }
@@ -76,18 +63,18 @@ static inline struct Unk02061940B *func_02061940_inline2(struct Unk020b797c *a0,
 }
 
 s32 CCaptureToFieldScene::func_v2() {
-    struct Unk02061940W *w = (struct Unk02061940W *) &data_020b7ad8;
+    struct Unkov003_020d1d38T *w = &data_020b797c.mUnk_15c;
     Unk020bd32c *d = &data_020bd32c;
     struct Unk020b797c *g = &data_020b797c;
-    struct Unk02061940S *s = (struct Unk02061940S *) ((u8 *) &data_020b7ad8 + 0x28);
+    struct Unkov003_020d3254D *s = &w->mUnk_28;
     if (w->mUnk_00 != 4) {
         u8 v1 = g->mUnk_13c.mUnk_10;
         for (s32 v2 = 6; v2 >= 0; v2--) {
-            if (s->m38[v2] != 0) {
+            if (s->mUnk_10[v2] != 0) {
                 func_0205c90c(d, v2, func_02061940_inline(v1));
             }
         }
-        Set48(w->mUnk_33);
+        Set48(w->mUnk_28.mUnk_0b);
         if (w->mUnk_00 == 1) {
             for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
                 struct Unkov003_02106bbc_112 *v6 =
@@ -96,7 +83,7 @@ s32 CCaptureToFieldScene::func_v2() {
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;
                     if (v1 != 0xff) {
-                        s32 v8 = data_020b7ad8.mUnk_04;
+                        s32 v8 = w->mUnk_04;
                         if (v8 != 0) {
                             d->func_0205c790(func_02061940_inline2(g, v4)->mUnk_04,
                                              func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
@@ -104,14 +91,14 @@ s32 CCaptureToFieldScene::func_v2() {
                     }
                 }
                 d->func_0205da58(v6->mUnk_2e, 1);
-                if (s->m31 == 6 && d->func_0205dac4(v6->mUnk_2e) != 6) {
+                if (s->mUnk_09 == 6 && d->func_0205dac4(v6->mUnk_2e) != 6) {
                     d->func_0205d4d0(1);
                 }
-                d->func_0205daf4(v6->mUnk_2e, s->m31, 0);
+                d->func_0205daf4(v6->mUnk_2e, s->mUnk_09, 0);
             }
-            d->func_0205eaf0(s->m2c);
-            d->func_0205eaa0(s->m28);
-            d->func_0205db34(s->m32);
+            d->func_0205eaf0(s->mUnk_04);
+            d->func_0205eaa0(s->mUnk_00);
+            d->func_0205db34(s->mUnk_0a);
         } else {
             d->mUnk_08 = (d->mUnk_08 & ~1) | 1;
             d->func_0205db34(0);
@@ -122,8 +109,8 @@ s32 CCaptureToFieldScene::func_v2() {
                                  2, 0);
             }
         }
-        d->func_0205d3ac(s->m2d);
-        Set3e(s->m2f);
+        d->func_0205d3ac(s->mUnk_05);
+        Set3e(s->mUnk_07);
         return d->func_0205cbb4(func_02061940_inline(v1)) >= 8 ? 0x13 : 1;
     }
     return 1;

@@ -159,7 +159,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     UnkStruct_020b617c *v4;
     s32 v5;
     struct Unkov003_020d1d38W *v2 = &data_020b797c.mUnk_13c;
-    struct Unkov003_020d1d38T *v3 = &data_020b7ad8;
+    struct Unkov003_020d1d38T *v3 = &data_020b797c.mUnk_15c;
     s32 v1;
 
     SetSyscallPage(8, (u8 *) data_ov003_0211c608);
@@ -1153,15 +1153,14 @@ static inline CCapturePlayer *func_ov003_020d3a5c_inline(Unkov003_020e45d8 *mana
     return 0;
 }
 
-// non-matching: sched, regs
 void CCaptureContext::func_ov003_020d3a5c() {
     if (!::func_ov003_020d40cc(this)) {
         return;
     }
     CCapturePlayer *p;
-    u8 *b = (u8 *) &data_020b7ad8;
+    struct Unkov003_020d1d38T *b = &data_020b797c.mUnk_15c;
     struct Unk020b797c *c = &data_020b797c;
-    struct Unkov003_020d3254D *d = (Unkov003_020d3254D *) (b + 0x28);
+    struct Unkov003_020d3254D *d = &b->mUnk_28;
     p = func_ov003_020d3a5c_inline(data_ov003_0211e230);
     if (p == 0) {
         return;
@@ -1179,7 +1178,7 @@ void CCaptureContext::func_ov003_020d3a5c() {
             d->mUnk_10[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
         }
     } else {
-        *(s32 *) b = 4;
+        b->mUnk_00 = 4;
         d->mUnk_05 = c->mUnk_75;
         d->mUnk_06 = p->func_v4();
         d->mUnk_07 = p->func_v6();
@@ -1284,7 +1283,7 @@ s32 func_ov003_020d3d80(CCaptureContext *a0, s32 a1) {
 
     v1 = a0->mUnk_10;
     a0->mUnk_14 = a1;
-    v2 = &data_020b7ad8;
+    v2 = &data_020b797c.mUnk_15c;
     data_020b617c.func_02021c40(0x100);
     switch (a1) {
         case 4:
@@ -1353,7 +1352,7 @@ s32 func_ov003_020d3f24(CCaptureContext *a0, struct Unkov003_020d1578B *a1) {
     Unkov003_020f8eacT *v3;
     Unkov003_020d1d38T *gp;
 
-    gp = &data_020b7ad8;
+    gp = &data_020b797c.mUnk_15c;
 
     v1 = a1->mUnk_01;
     v2 = &data_020b617c;
@@ -1491,7 +1490,7 @@ void func_ov003_020d4230(s32 a0) {
     ((CCaptureContext *) a0)->mUnk_2d |= 1;
     data_020b797c.mUnk_00 = 0;
     data_020b797c.mUnk_85 = 4;
-    data_020b797c.mUnk_15c = 4;
+    data_020b797c.mUnk_15c.mUnk_00 = 4;
     if (data_ov003_02122164 != 0) {
         __cxa_vec_delete(data_ov003_02122164, 0x3ff8, 8, (void (*)(void *)) _ZN15CCapturePokemonD1Ev);
         data_ov003_02122164 = 0;

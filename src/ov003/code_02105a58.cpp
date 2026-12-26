@@ -383,7 +383,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
         case 10:
             func_ov003_020d41c8((struct Unkov003_020d41c8Z *) a1->mUnk_23b0, 0);
             data_020b617c.func_0202208c(0x16f);
-            data_020b797c.mUnk_15c = 1;
+            data_020b797c.mUnk_15c.mUnk_00 = 1;
             if (a1->mUnk_23b0->mUnk_ac == 0) {
                 mUnk_04 = 8;
             } else {
@@ -397,7 +397,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             break;
         case 5:
             if (++mUnk_1c > 0xa0) {
-                data_020b797c.mUnk_15c = 2;
+                data_020b797c.mUnk_15c.mUnk_00 = 2;
                 data_020b61b0.func_02022538(0, 0x3c, 2);
                 data_020b61b0.func_02022538(1, 0x3c, 2);
                 mUnk_04 = 7;
@@ -426,7 +426,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
-            data_020b797c.mUnk_15c = 3;
+            data_020b797c.mUnk_15c.mUnk_00 = 3;
             a1->mUnk_e44 = 4;
             break;
     }

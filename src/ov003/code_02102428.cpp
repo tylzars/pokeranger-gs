@@ -564,18 +564,14 @@ static inline void func_ov003_021029f0_inline_j(Unkov003_02122cd8 *a0, s32 a1, s
     a0->mUnk_58.z = a3;
 }
 
-// These two entries of data_ov003_02122cd8 are loaded as addresses of their own.
-extern struct Unkov003_02122cd8 data_ov003_02122df4;
-extern struct Unkov003_02122cd8 data_ov003_0212302c;
-
 // non-matching: regs, order
 s32 func_ov003_021029f0(s32 *a0) {
     s32 v1 = (a0[0] << 0x10) / 0x168;
     s32 v2 = (a0[1] << 0x10) / 0x168;
     s32 v3 = (a0[2] << 0x10) / 0x168;
 
-    func_ov003_021029f0_inline_j(&data_ov003_02122df4, v1, v2, v3);
-    func_ov003_021029f0_inline_j(&data_ov003_0212302c, v1, 0, v3);
+    func_ov003_021029f0_inline_j(&data_ov003_02122cd8[1], v1, v2, v3);
+    func_ov003_021029f0_inline_j(&data_ov003_02122cd8[3], v1, 0, v3);
     return 0;
 }
 

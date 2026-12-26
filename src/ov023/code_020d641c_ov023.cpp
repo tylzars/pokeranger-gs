@@ -247,8 +247,8 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v5 = mUnk_738 + mUnk_73c;
         mUnk_738 = v5;
         d = &data_ov023_020d9470;
-        v6 = mUnk_738 - data_ov023_020da470.mUnk_ad4;
-        if (data_ov023_020da470.mUnk_860 != 0) {
+        v6 = mUnk_738 - data_ov023_020d9470.mUnk_1ad4;
+        if (data_ov023_020d9470.mUnk_1860 != 0) {
             v6 = -v6;
         }
         if (v6 < 0) {
@@ -283,7 +283,7 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
 void CWaterPlayer::func_ov023_020d6c0c() {
     Unk020031ac v1 = *func_v11();
     Unk020031ac v2 = *(Unk020031ac *) &mUnk_b0.mUnk_14;
-    if (data_ov023_020da470.mUnk_860 != 0) {
+    if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2.mUnk_00 > v1.mUnk_00) {
             func_02010968(0xe000);
         } else if (v2.mUnk_00 < v1.mUnk_00) {
@@ -326,7 +326,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
                 func_ov023_020d7144(a2 + 0x64);
             }
             d = &data_ov023_020d9470;
-            if (data_ov023_020da470.mUnk_860 != 0) {
+            if (data_ov023_020d9470.mUnk_1860 != 0) {
                 mUnk_73c = a1;
                 func_v5(2, 0);
             } else {

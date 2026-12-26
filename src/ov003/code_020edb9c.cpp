@@ -1828,7 +1828,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         func_ov003_020ffa44((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
         data_020b874c.mUnk_1190 += mUnk_248->mUnk_34;
         data_ov003_0211e22c->mUnk_1c = mUnk_248->mUnk_34;
-        data_020b797c.mUnk_15c = 1;
+        data_020b797c.mUnk_15c.mUnk_00 = 1;
     }
     v8 = mUnk_2c38;
     if (v8 == 0) {

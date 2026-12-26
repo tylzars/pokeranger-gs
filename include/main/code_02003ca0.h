@@ -213,9 +213,7 @@ extern struct Unk02005054Z data_020a1f48[5];
 extern struct Unk02005054Z data_020a1f70[5];
 extern struct Unk02005054Z *data_020a1f24[9];
 extern s32 gBackupIdentified;
-extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
-extern u8 data_020bd35c[];
 
 s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3);
 s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);

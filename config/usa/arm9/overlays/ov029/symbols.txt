@@ -48,5 +48,5 @@ data_ov029_020d1034 kind:data(any) addr:0x020d1034
 data_ov029_020d1044 kind:data(any) addr:0x020d1044
 data_ov029_020d1054 kind:data(any) addr:0x020d1054
 data_ov029_020d1064 kind:data(any) addr:0x020d1064
-_ZTS22CMultiPlayToFieldScene kind:data(any) addr:0x020d1074 weak
+_ZTS22CMultiPlayToFieldScene kind:data(byte[25]) addr:0x020d1074 weak
 _ZTV22CMultiPlayToFieldScene kind:data(any) addr:0x020d1090

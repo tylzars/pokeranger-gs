@@ -23,7 +23,7 @@ u8 data_020b9b20[2][0x1c0];
 u8 data_020b9ea0[2][0x3c0];
 
 struct Unk0212282c *func_02048510(void) {
-    return (struct Unk0212282c *) data_ov002_0212282c;
+    return (struct Unk0212282c *) data_ov003_0212282c;
 }
 
 CCommuWireless::CCommuWireless() {}

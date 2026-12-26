@@ -44,7 +44,6 @@ struct Unkov023_020d19a0Y;
 struct Unkov023_020d19a0Z;
 struct Unkov023_020d19b4Z;
 struct Unkov023_020d1a10Z;
-struct Unkov023_020d37d4X;
 struct Unkov023_020d3ed0Y;
 struct Unkov023_020d3ed0Z;
 struct Unkov023_020d5a44Y;
@@ -254,15 +253,6 @@ struct Unkov023_020d1a10Z {
     /* 1d8 */ s32 mUnk_1d8;
 };
 
-struct Unkov023_020d37d4X {
-    /* 000 */ s32 pad_00[533];
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ u8 pad_858[0x8];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ u8 pad_864[0x270];
-    /* ad4 */ s32 mUnk_ad4;
-};
-
 struct Unkov023_020d3ed0Y {
     /* 000 */ struct Unkov023_020d3ed0Z *mUnk_00;
     /* 004 */ s32 pad_04[116];
@@ -310,8 +300,6 @@ struct Unkov023_020d9ddc {
 extern u8 data_ov023_020d8c34[];
 extern u8 data_ov023_020d8c3c[];
 extern CWaterContext data_ov023_020d9470;
-// The same bytes as data_ov023_020d9470 + 0x1000: two functions load this address on its own.
-extern struct Unkov023_020d37d4X data_ov023_020da470;
 extern class CWaterNormalState data_ov023_020daf94;
 extern class CWaterEventState data_ov023_020dafcc;
 extern class CWaterInfoState data_ov023_020dafe8;
