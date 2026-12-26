@@ -417,6 +417,7 @@ struct Unk02022c14B {
 };
 
 struct Unk02027a38B;
+struct Unk02027504U;
 struct Unk020268d4;
 class UnkStruct_020287f4 {
 public:
@@ -479,14 +480,14 @@ public:
     s32 func_020237fc(UnkStruct_02023088 *a1);
     void func_02026cac(s32 a1, s32 a2, s32 a3);
     void func_02027504(s32 a1);
-    void func_02027a38(struct Unk02027a38B *a1, struct UnkS16x2 *a2);
+    void func_02027a38(const struct Unk02027a38B *a1, struct UnkS16x2 *a2);
     void func_02027cac(s32 a1);
     void func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
     void func_02028980(CActor *a1);
     void func_020289b8(s32 a1);
     void func_02025e44(s32 a1, s32 a2, s32 a3);
     void func_02025ea8(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 *a2);
+    void func_02027848(const struct Unk02027504U *a1, struct UnkS16x2 *a2);
     void func_02027f98();
     s32 func_02028130();
     void func_02026448(s32 a1, s32 a2, s32 a3);

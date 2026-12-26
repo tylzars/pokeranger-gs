@@ -3209,7 +3209,7 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
             mUnk_4e8.func_02029ff4(0x2122);
             v22 = (&mUnk_4e8)->func_02029a60(v21);
             if (v22) {
-                func_02027848((struct Unk02027a38B *) v20, (struct UnkS16x2 *) &v22->mUnk_10[0]);
+                func_02027848(v20, (struct UnkS16x2 *) &v22->mUnk_10[0]);
             }
             mUnk_4e8.func_0202a190(v21);
         }
@@ -3221,7 +3221,7 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
             mUnk_4e8.func_02029ff4(v26);
             v27 = (&mUnk_4e8)->func_02029a60(v26);
             if (v27) {
-                func_02027a38((struct Unk02027a38B *) v25, (struct UnkS16x2 *) &v27->mUnk_10[0]);
+                func_02027a38(v25, (struct UnkS16x2 *) &v27->mUnk_10[0]);
             }
             mUnk_4e8.func_0202a190(v26);
         }
@@ -3232,7 +3232,7 @@ static inline struct Unk02026a20 *func_02027848_inline(s32 a0, struct Unk02026a2
     return &a1[a0];
 }
 
-void UnkStruct_020287f4::func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 *a2) {
+void UnkStruct_020287f4::func_02027848(const struct Unk02027504U *a1, struct UnkS16x2 *a2) {
     s32 i __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -3298,7 +3298,7 @@ void UnkStruct_020287f4::func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 
     mUnk_80[v3] = 3;
 }
 
-void UnkStruct_020287f4::func_02027a38(struct Unk02027a38B *a1, struct UnkS16x2 *a2) {
+void UnkStruct_020287f4::func_02027a38(const struct Unk02027a38B *a1, struct UnkS16x2 *a2) {
     s32 i;
     u16 v1;
     s32 v2;
