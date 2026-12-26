@@ -3364,7 +3364,7 @@ void UnkStruct_020287f4::func_02027a38(struct Unk02027a38B *a1, struct UnkS16x2 
     v6.mUnk_24 = a1->mUnk_1c;
     v3 = new CEnvEffectEmitterMap;
     v3->func_v4(&v4);
-    func_0203d578((struct Unk0203d578 *) v3, (struct Unk0203d578B *) &v6, (struct Unk0203d578C *) &v5);
+    v3->func_0203d578(&v6, &v5);
     if (a1->mUnk_20 != 0xa5) {
         v3->func_v16(a1->mUnk_20);
     }

@@ -58,7 +58,7 @@ void CEnvEffectEmitter::func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4
     s32 v2 __attribute__((aligned(4)));
     s32 v3;
 
-    ((UnkVirtuals *) this)->func_v6(a1, a2);
+    func_v6();
     mUnk_10 = 1;
     mUnk_08 = 1;
     mUnk_04 = 0;

@@ -1886,7 +1886,7 @@ _ZN20CEnvEffectEmitterMapD1Ev kind:function(arm,size=0x30) addr:0x0203d4e0
 _ZN20CEnvEffectEmitterMapD0Ev kind:function(arm,size=0x38) addr:0x0203d510
 _ZN20CEnvEffectEmitterMap7func_v4EP12Unk0202ef24V kind:function(arm,size=0x2c) addr:0x0203d548
 _ZN20CEnvEffectEmitterMap7func_v5EP18UnkStruct_02023088P11Unk020268d4 kind:function(arm,size=0x4) addr:0x0203d574
-_Z13func_0203d578P11Unk0203d578P12Unk0203d578BP12Unk0203d578C kind:function(arm,size=0x184) addr:0x0203d578
+_ZN20CEnvEffectEmitterMap13func_0203d578EP18UnkStruct_02023088P11Unk020268d4 kind:function(arm,size=0x184) addr:0x0203d578
 _ZN20CEnvEffectEmitterMap7func_v6Ev kind:function(arm,size=0x4) addr:0x0203d6fc
 _ZN20CEnvEffectEmitterMap7func_v7Ei kind:function(arm,size=0x2c) addr:0x0203d700
 .L_0203d728 kind:label(arm) addr:0x0203d728

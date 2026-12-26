@@ -22,6 +22,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
     virtual void func_v15(s32 a1);
+    void func_0203d578(class UnkStruct_02023088 *a1, struct Unk020268d4 *a2);
 
     /* cc */ s32 mUnk_cc;
     /* d0 */ s32 mUnk_d0;
@@ -34,7 +35,3 @@ public:
 };
 
 extern const struct Unk0209bdb8 data_0209c344[];
-struct Unk0203d578;
-struct Unk0203d578B;
-struct Unk0203d578C;
-void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk0203d578C *a2);
