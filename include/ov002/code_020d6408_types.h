@@ -13,6 +13,7 @@
 #include "code_02074a94.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
+class CMapPlacementDataLayerBase;
 
 class IDrawableListener;
 struct Unk02022d24Y;
@@ -785,11 +786,11 @@ struct UnkStruct_0203f8b4 {
     s32 func_0203f8b4(s32 a1);
     s32 func_0203f8f4();
     void func_0203fa74();
-    struct Unk0203fb18Y *func_0203fb18(s32 a1);
+    class CMapPlacementDataLayerBase *func_0203fb18(s32 a1);
     void *func_0203fdd8(s32 a1);
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0203fb18Y **mUnk_04;
+    /* 04 */ class CMapPlacementDataLayerBase **mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ CBinaryFile mUnk_0c;
 };

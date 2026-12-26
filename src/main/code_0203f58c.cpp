@@ -193,7 +193,7 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                                                   NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
                             v8 = b4.mUnk_60->mUnk_08;
                             mUnk_08 = v8;
-                            mUnk_04 = new struct Unk0203fb18Y *[v8];
+                            mUnk_04 = new class CMapPlacementDataLayerBase *[v8];
                             v9 = 0;
                             for (; v9 < mUnk_08; v9++) {
                                 mUnk_04[v9] =
@@ -214,18 +214,16 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
 
 void UnkStruct_0203f8b4::func_0203fa74() {
     s32 v1;
-    struct Unk0203fb18Y *v2;
-    struct Unk0203fb18Y *v3;
+    class CMapPlacementDataLayerBase *v2;
+    class CMapPlacementDataLayerBase *v3;
 
     for (v1 = 0; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2) {
-            v2->mUnk_00->mUnk_10(v2);
+            v2->func_v4();
             v3 = mUnk_04[v1];
             if (v3) {
-                if (v3) {
-                    v3->mUnk_00->mUnk_08(v3);
-                }
+                delete v3;
                 mUnk_04[v1] = 0;
             }
         }
@@ -239,18 +237,18 @@ void UnkStruct_0203f8b4::func_0203fa74() {
     mUnk_00 = 0;
 }
 
-struct Unk0203fb18Y *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
-    struct Unk0203fb18Y *v1;
+class CMapPlacementDataLayerBase *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
+    class CMapPlacementDataLayerBase *v1;
     s32 v2;
-    struct Unk0203fb18Y *v3;
-    struct Unk0203fb18Y *v4;
-    struct Unk0203fb18Y *v5;
-    struct Unk0203fb18Y *v6;
-    struct Unk0203fb18Y *v7;
-    struct Unk0203fb18Y *v9;
-    struct Unk0203fb18Y *v10;
-    struct Unk0203fb18Y *v11;
-    struct Unk0203fb18Y *v12;
+    class CMapPlacementDataLayerBase *v3;
+    class CMapPlacementDataLayerBase *v4;
+    class CMapPlacementDataLayerBase *v5;
+    class CMapPlacementDataLayerBase *v6;
+    class CMapPlacementDataLayerBase *v7;
+    class CMapPlacementDataLayerBase *v9;
+    class CMapPlacementDataLayerBase *v10;
+    class CMapPlacementDataLayerBase *v11;
+    class CMapPlacementDataLayerBase *v12;
     s32 b0;
 
     v1 = 0;
@@ -259,49 +257,49 @@ struct Unk0203fb18Y *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
         v2 = b0;
         switch (v2) {
             case 2:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerNpc;
+                v1 = new CMapPlacementDataLayerNpc;
                 v3 = v1;
-                ((CMapPlacementDataLayerNpc *) v3)->func_v3((u8 *) (a1 + 4));
+                v3->func_v3((u8 *) (a1 + 4));
                 break;
             case 1:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEnemy;
+                v1 = new CMapPlacementDataLayerEnemy;
                 v4 = v1;
-                ((CMapPlacementDataLayerEnemy *) v4)->func_v3((u8 *) (a1 + 4));
+                v4->func_v3((u8 *) (a1 + 4));
                 break;
             case 3:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerObject;
+                v1 = new CMapPlacementDataLayerObject;
                 v5 = v1;
-                ((CMapPlacementDataLayerObject *) v5)->func_v3((u8 *) (a1 + 4));
+                v5->func_v3((u8 *) (a1 + 4));
                 break;
             case 4:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEventRect;
+                v1 = new CMapPlacementDataLayerEventRect;
                 v6 = v1;
-                ((CMapPlacementDataLayerEventRect *) v6)->func_v3((u8 *) (a1 + 4));
+                v6->func_v3((u8 *) (a1 + 4));
                 break;
             case 5:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerStartPoint;
+                v1 = new CMapPlacementDataLayerStartPoint;
                 v7 = v1;
-                ((CMapPlacementDataLayerStartPoint *) v7)->func_v3((u8 *) (a1 + 4));
+                v7->func_v3((u8 *) (a1 + 4));
                 break;
             case 6:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerRunawayPoint;
+                v1 = new CMapPlacementDataLayerRunawayPoint;
                 v9 = v1;
-                ((CMapPlacementDataLayerRunawayPoint *) v9)->func_v3((u8 *) (a1 + 4));
+                v9->func_v3((u8 *) (a1 + 4));
                 break;
             case 9:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerWallAttribute;
+                v1 = new CMapPlacementDataLayerWallAttribute;
                 v10 = v1;
-                ((CMapPlacementDataLayerWallAttribute *) v10)->func_v3((u8 *) (a1 + 4));
+                v10->func_v3((u8 *) (a1 + 4));
                 break;
             case 8:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerFloorAttribute;
+                v1 = new CMapPlacementDataLayerFloorAttribute;
                 v11 = v1;
-                ((CMapPlacementDataLayerFloorAttribute *) v11)->func_v3((u8 *) (a1 + 4));
+                v11->func_v3((u8 *) (a1 + 4));
                 break;
             case 0xa:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerShadow;
+                v1 = new CMapPlacementDataLayerShadow;
                 v12 = v1;
-                ((CMapPlacementDataLayerShadow *) v12)->func_v3((u8 *) (a1 + 4));
+                v12->func_v3((u8 *) (a1 + 4));
                 break;
         }
     }
@@ -311,13 +309,13 @@ struct Unk0203fb18Y *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
 void *UnkStruct_0203f8b4::func_0203fdd8(s32 a1) {
     void *v1;
     s32 v2;
-    struct Unk0203fb18Y *v3;
+    class CMapPlacementDataLayerBase *v3;
 
     v1 = 0;
     if (mUnk_00 != 0) {
         for (v2 = 0; v2 < mUnk_08; v2++) {
             v3 = mUnk_04[v2];
-            if (v3 != 0 && a1 == v3->mUnk_00->mUnk_00(v3)) {
+            if (v3 != 0 && a1 == v3->func_v0()) {
                 v1 = mUnk_04[v2];
                 break;
             }
