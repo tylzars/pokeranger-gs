@@ -4,6 +4,7 @@
 #include "ov002/code_021006d4.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "main/code_02059f14.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_020da1d0.h"

@@ -15,6 +15,7 @@
 #include "main/code_02001000.h"
 #include "main/code_02022000.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 #include "main/code_020218b4.h"
 #include "os_reset.h"
 #include "ov004/code_02297bc0.h"
@@ -29,6 +30,7 @@
 #include "main/code_0200fbcc.h"
 #include "code_02076810.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;

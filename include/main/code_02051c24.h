@@ -108,6 +108,3 @@ public:
 };
 
 void func_02051c24(s32 a0);
-struct Unk020523b8Z *func_020523b8(s32 a0);
-void func_020525fc(void);
-void func_02052600(void);

@@ -2,6 +2,7 @@
 #include "main/code_0202068c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0205b768.h"
 #include "main/code_0201fd68.h"

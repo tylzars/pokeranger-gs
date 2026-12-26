@@ -14,6 +14,7 @@
 #include "code_02079d64.h"
 #include "wm_api.h"
 #include "main/code_020674b8.h"
+#include "main/code_02067948.h"
 #include "main/code_02048510.h"
 #include "main/code_020422a4.h"
 #include "mi_memory.h"

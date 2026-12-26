@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 
 struct Unkov003_021156e8;
 class UnkStruct_ov003_02114138;

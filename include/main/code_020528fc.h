@@ -4,6 +4,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02051c24.h"
+#include "main/code_020524c8.h"
+#include "main/code_020522c0.h"
 
 struct Unk02021700B;
 

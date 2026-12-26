@@ -2,6 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_020023ac.h"
 #include "main/code_02008470.h"
 #include "main/code_0200910c.h"
@@ -24,6 +25,7 @@
 #include "main/code_02059f14.h"
 #include "main/code_0206149c.h"
 #include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020d25ac.h"
@@ -412,56 +414,3 @@ void CCaptureCheckReleaseState::func_v3() {
 }
 
 CCaptureCheckReleaseState::~CCaptureCheckReleaseState() {}
-
-CCaptureIntrusionState::CCaptureIntrusionState() {
-    mUnk_08 = 0;
-    mUnk_0c = 8;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-}
-
-void CCaptureIntrusionState::Init(CCaptureContext *a1) {
-    func_ov003_020d29a0(((s32) a1));
-    ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 5, 1);
-    mUnk_18 = 0;
-    func_ov003_020fcd44(0);
-}
-
-void CCaptureIntrusionState::func_v4(Unkov003_020f953cY *a1) {
-    void *v1;
-
-    v1 = mUnk_1c;
-    if (v1 != 0) {
-        func_0200119c(v1);
-        mUnk_1c = 0;
-    }
-    mUnk_20 = 0;
-}
-
-struct Unkov003_020fd260 *CCaptureIntrusionState::func_ov003_020fcc84() {
-    s32 v1;
-
-    for (v1 = 0; v1 < mUnk_20; v1++) {
-        if (func_ov003_020fd2b4(&mUnk_1c[v1].mUnk_00) != 0) {
-            return &mUnk_1c[v1];
-        }
-    }
-    return 0;
-}
-
-void CCaptureIntrusionState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
-    u8 sp4[12];
-    s32 i;
-
-    func_ov003_020fcd54((CCaptureContext *) a1, a2, data_ov003_0211e234, sp4);
-    for (i = 0; i < mUnk_20; i++) {
-        func_ov003_020fd36c((Unkov003_020fd260_2 *) &mUnk_1c[i]);
-    }
-}
-
-void CCaptureIntrusionState::func_ov003_020fcd44(s32 a1) {
-    mUnk_08 = 0;
-    mUnk_0c = a1;
-}

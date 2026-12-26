@@ -1,6 +1,7 @@
 #include "ov002/code_020e8a64.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_020023ac.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ce30.h"
@@ -21,8 +22,10 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "ov002/code_021006d4.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
 u8 data_ov002_021215dc[13] = "sGameOverSea";

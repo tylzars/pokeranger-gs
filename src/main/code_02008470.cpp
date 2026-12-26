@@ -2,6 +2,7 @@
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02007794.h"
 #include "main/code_0200910c.h"
@@ -16,6 +17,7 @@
 #include "main/code_02009000.h"
 #include "main/code_02001000.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 
 struct Unk02008470 {
     /* 00 */ u8 pad_00[0x74];

@@ -13,6 +13,7 @@
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0200910c.h"
 #include "main/code_02062d28.h"
 

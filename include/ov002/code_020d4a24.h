@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
 

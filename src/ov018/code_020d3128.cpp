@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ov018/code_020d3128.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0200910c.h"
 #include "ov018/code_020d00c0.h"
 #include "ov018/code_020d3898.h"

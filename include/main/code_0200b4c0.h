@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02069ec0.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "linked_texture_vram_alloc.h"
 
 struct Unk0200ad34B;

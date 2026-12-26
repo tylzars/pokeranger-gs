@@ -12,6 +12,7 @@
 #include "main/code_02023108.h"
 #include "main/code_020023ac.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 
 CEnvEffectPrimTri *UnkStruct_020287f4::func_02026a44(struct Unk02026a44 *a1) {
     struct Unk02029a60 *v1;

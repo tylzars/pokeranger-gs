@@ -5,6 +5,7 @@
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_02008470.h"
 #include "main/code_0200910c.h"
 #include "main/code_02009e6c.h"
@@ -18,6 +19,7 @@
 #include "main/code_02018650.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 
 void CMenuLabel::func_v6() {
     struct Unk01ff8050B **v1;

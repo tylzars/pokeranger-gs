@@ -11,6 +11,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
 
 static inline s32 func_ov002_020ebfe0_mul(s32 a0, s32 a1) {

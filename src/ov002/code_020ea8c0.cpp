@@ -1,4 +1,5 @@
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "code_02079d64.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -436,49 +437,6 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
 void CFieldPartyManage::func_v5(struct Unk01ff8050B **a1) {
     func_ov002_020da370((s32) data_ov002_021260e0, a1);
     CActorManage::func_v5(a1);
-}
-
-s32 CFieldPartyNpcManage::func_v8() {
-    new CFieldPartyNpc;
-}
-
-void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
-    s32 v1;
-    CFieldPartyNpc *v3;
-    s32 v4;
-    struct Unkov002_020eab28Y sp0;
-
-    func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) a0);
-    v1 = sp0.mUnk_04 >= 0;
-    if (v1 != 0) {
-        do {
-            v3 = (CFieldPartyNpc *) func_02012f54((struct Unk02012f04_2 *) (&sp0));
-            ((CFieldPartyNpc *) a0)->func_ov002_020eb798(v3);
-            v3->func_v10(a1);
-            func_02010968((void *) v3, 0x4000);
-            v3->mUnk_a20 = v3->mUnk_a20 | 4;
-            v4 = sp0.mUnk_04 >= 0;
-        } while (v4 != 0);
-    }
-    func_ov002_020eb56c(a0, a1);
-}
-
-void CFieldPartyNpcManage::func_v6(s32 a1) {
-    CFieldContext *v1;
-    CFieldPlayer *v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = data_ov002_021260e0;
-    v2 = v1->func_v11(-1);
-    v3 = v2->mUnk_134;
-    if (v3 == 0) {
-        v4 = v2->mUnk_138;
-        if (v4 == 0) {
-            func_ov002_020eb56c(this, v2->func_v11());
-        }
-    }
-    CActorManage::func_v6(a1);
 }
 
 const struct Unkov002_020eab28Z data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},

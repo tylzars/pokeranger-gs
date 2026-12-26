@@ -1,6 +1,7 @@
 #include "ov003/code_0210b67c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_0200910c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200fbcc.h"

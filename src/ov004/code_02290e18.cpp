@@ -21,6 +21,7 @@
 #include "ov004/code_02291188.h"
 #include "code_0206deb0.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_0201cfa4.h"
 
 const u8 data_ov004_022afdb3[3][5] = {{0x2, 0x1, 0x3, 0x1, 0x3}, {0x5, 0x1, 0x4, 0x1, 0x5}, {0x7, 0x1, 0x7, 0x1, 0x6}};

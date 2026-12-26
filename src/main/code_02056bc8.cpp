@@ -2,7 +2,9 @@
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -16,6 +18,8 @@
 #include "main/code_0205dd9c.h"
 #include "main/code_02055f40.h"
 #include "main/code_02051c24.h"
+#include "main/code_020524c8.h"
+#include "main/code_020522c0.h"
 #include "unk_virtuals.h"
 #include "main/code_02050b60.h"
 

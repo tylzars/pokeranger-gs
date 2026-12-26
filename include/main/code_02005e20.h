@@ -166,5 +166,3 @@ void func_02006434(struct Unk02005fc4Z *a0);
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
 CBGText *func_020064ac(CBGText *a0);
 void **func_020064c4(void **a0);
-void func_0200650c(struct Unk020064c4_2 *a0);
-void func_02006540(void);

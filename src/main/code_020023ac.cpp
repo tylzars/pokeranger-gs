@@ -5,6 +5,7 @@
 #include "code_0207a280.h"
 #include "code_0207d6e4.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "code_02079c48.h"
 #include "fs_file_seek.h"
 #include "main/code_02000b98.h"

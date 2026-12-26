@@ -19,6 +19,7 @@
 #include "main/code_02022580.h"
 #include "ov003/code_021018e4.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
 void func_ov002_020d5920(CFieldContext *a0, s32 a1) {

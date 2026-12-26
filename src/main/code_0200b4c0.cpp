@@ -7,6 +7,7 @@
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_02008470.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200ab40.h"
@@ -17,6 +18,7 @@
 #include "code_02070dfc.h"
 #include "code_02076170.h"
 #include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
 
 s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6) {
     struct Unk0200b4c0Y v1;

@@ -1,6 +1,7 @@
 #include "ov003/code_020e7934.h"
 #include "fixed_arctangent.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
 #include "main/code_0200ce30.h"

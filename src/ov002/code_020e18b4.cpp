@@ -8,6 +8,7 @@
 #include "ov002/code_021006d4.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "main/code_02020bd4.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_020f6224.h"

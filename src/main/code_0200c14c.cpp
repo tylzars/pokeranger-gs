@@ -6,6 +6,7 @@
 #include "linked_palette_vram_alloc.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_02004774.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200b4c0.h"

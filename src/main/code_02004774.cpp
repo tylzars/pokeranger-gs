@@ -1,6 +1,7 @@
 #include "main/code_02004774.h"
 #include "code_02083aa8.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_02005188.h"
 #include "unk_virtuals.h"
 

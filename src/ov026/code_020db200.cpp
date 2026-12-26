@@ -2,6 +2,7 @@
 #include "ov026/code_020db200.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ab40.h"
@@ -25,6 +26,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "registers.h"
 
 void CMultiPlayQuestSelectScene::func_v17() {

@@ -7,6 +7,8 @@
 #include "main/code_02011414.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02051c24.h"
+#include "main/code_020524c8.h"
+#include "main/code_020522c0.h"
 #include "main/code_02010000.h"
 
 struct Unk02056d9c_4 {

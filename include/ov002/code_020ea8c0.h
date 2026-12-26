@@ -39,4 +39,3 @@ struct Unkov002_020eaec8Y;
 struct Unkov002_020eaec8Z;
 s32 func_ov002_020eaec8(CFieldPartyManage *a0, struct Unk020031ac *a1, struct Unk020031ac *a2, s32 a3,
                         struct Unk020031ac *a4, s32 a5);
-void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1);

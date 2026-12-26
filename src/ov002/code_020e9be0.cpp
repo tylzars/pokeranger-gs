@@ -16,6 +16,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020fa5ac.h"
 

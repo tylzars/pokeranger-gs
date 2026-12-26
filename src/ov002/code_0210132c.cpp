@@ -19,6 +19,7 @@
 #include "types.h"
 #include "main/code_02022000.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "ov002/code_02104334.h"
 #include "main/code_02011414.h"
 #include "unk_virtuals.h"
@@ -37,6 +38,7 @@
 #include "main/code_0205aab0.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "main/code_02023108.h"
 
 static inline void func_ov002_0210173c_inline(Unk020031ac &c, const Unk020031ac &a, const Unk020031ac &b) {

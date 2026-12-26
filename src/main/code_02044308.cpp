@@ -9,6 +9,7 @@
 #include "main/code_0204ac88.h"
 #include "main/code_0205ea50.h"
 #include "main/code_020674b8.h"
+#include "main/code_02067948.h"
 #include "main/code_02049388.h"
 #include "main/code_02043bdc.h"
 #include "main/code_0201cfa4.h"

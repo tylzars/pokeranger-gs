@@ -3,6 +3,7 @@
 #include "code_0206bab4.h"
 #include "code_02075988.h"
 #include "main/code_02005e20.h"
+#include "main/code_020064ac.h"
 #include "main/code_02006ae4.h"
 #include "ov004/code_0229759c.h"
 #include "ov004/code_0229650c.h"

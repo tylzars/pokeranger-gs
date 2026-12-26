@@ -20,6 +20,7 @@
 #include "ov002/code_020f80d0.h"
 #include "ov002/code_02105590.h"
 #include "main/code_0203ed84.h"
+#include "main/code_0203f3b8.h"
 #include "main/code_02012fe8.h"
 
 void CCommuPokemonManage::func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3) {

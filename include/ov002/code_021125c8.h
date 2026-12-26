@@ -136,4 +136,3 @@ public:
 
 extern s32 data_ov002_0212cc64[];
 
-void func_ov002_02113020(struct Unk0200cef8 *a0);

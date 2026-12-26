@@ -6,6 +6,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_0205ea50.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 
 static inline s32 func_ov002_020d8cf8_inline(s32 a) {
     return (a << 12) / 64;

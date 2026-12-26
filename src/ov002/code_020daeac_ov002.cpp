@@ -1,12 +1,15 @@
 #include "ov002/code_020daeac_ov002.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 #include "main/code_02016094.h"
 #include "main/code_02022580.h"
 #include "main/code_0205167c.h"
 #include "main/code_02051c24.h"
+#include "main/code_020524c8.h"
+#include "main/code_020522c0.h"
 #include "main/code_02059f14.h"
 #include "main/code_0205aab0.h"
 #include "ov002/code_020d2f50.h"
@@ -20,6 +23,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_02101bac.h"
 #include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
 u8 data_ov002_02120ea4[14] = "sRideMukuhalk";

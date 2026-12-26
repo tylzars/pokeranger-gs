@@ -34,6 +34,7 @@
 #include "main/code_02001000.h"
 #include "main/code_02012fe8.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 #include "main/code_02016094.h"

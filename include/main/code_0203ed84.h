@@ -281,4 +281,3 @@ struct Unk020a1e78_52 {
 
 struct Unk0203f8f4Z *func_0203f870(struct Unk0203f8f4Z *a0);
 struct Unk0203f8f4Z *func_0203f898(struct Unk0203f8f4Z *a0);
-s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1);

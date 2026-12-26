@@ -7,6 +7,7 @@
 #include "fixed_vector_math.h"
 #include "types.h"
 #include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
 #include "main/code_0205b768.h"
 
 static inline void func_0201fd68_inline(Unk020812e8B *a0, u16 a1, u16 a2) {

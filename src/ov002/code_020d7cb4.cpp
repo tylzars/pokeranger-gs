@@ -29,6 +29,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020eb434.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02059f14.h"
 #include "main/code_0205b768.h"

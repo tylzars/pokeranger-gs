@@ -19,6 +19,7 @@
 #include "code_0208dc20.h"
 #include "main/code_020667e0.h"
 #include "main/code_020674b8.h"
+#include "main/code_02067948.h"
 #include "main/code_02053fac.h"
 #include "types.h"
 
