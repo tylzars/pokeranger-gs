@@ -17,7 +17,6 @@ struct Unk020320b8;
 struct Unk02032514Y;
 struct Unk02032b74;
 struct Unk02032b74B;
-struct Unk02033348B;
 struct Unk020a38f4;
 
 struct Unk020a38f4 {

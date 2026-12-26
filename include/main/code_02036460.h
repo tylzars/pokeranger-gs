@@ -7,7 +7,6 @@
 
 class IDrawableListener;
 struct Unk020292c4B;
-struct Unk02033348B;
 
 class CEnvEffectSnowFilter : public CEnvEffectFilterBase {
 public:

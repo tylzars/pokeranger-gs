@@ -228,14 +228,14 @@ void UnkStruct_02016094::func_02016704(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
 }
 
 void UnkStruct_02016094::func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ac14((void *) a3, a4, a5, a6, a7, a8);
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ac14(a3, a4, a5, a6, a7, a8);
 }
 
 void UnkStruct_02016094::func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201acb0(a3, a4, a5, a6, a7, a8);
 }
 
-s8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, void *a3, s32 a4) {
+u8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, void *a3, s32 a4) {
     return ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201acf4(a3, a4);
 }
 
@@ -1640,8 +1640,8 @@ s32 UnkStruct_02016094::func_020188bc() {
     return 1;
 }
 
-void *UnkStruct_02016094::func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
-    void *v1;
+COBJText *UnkStruct_02016094::func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
+    COBJText *v1;
     struct UnkU8x4 b44;
 
     v1 = mUnk_27c[a1].mUnk_00;

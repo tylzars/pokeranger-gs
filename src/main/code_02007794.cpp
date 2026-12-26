@@ -68,7 +68,7 @@ void Unk0200747c::func_020078c8() {
     mUnk_00 = mUnk_00 + 1;
 }
 
-void Unk0200747c::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void Unk0200747c::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7) {
     u8 b0[8];
     s32 i;
     const s8 *v7;
@@ -87,12 +87,12 @@ void Unk0200747c::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4,
     v5 = a1->mUnk_04;
     v6 = (s32(*)(const void **)) v5->mCbCharSpliter;
     for (;;) {
-        v7 = (const s8 *) a5;
+        v7 = a5;
         if (v6((const void **) &a5) == 0) {
             break;
         }
         if (a6 == n) {
-            v3 = a5 - (s32) v7;
+            v3 = a5 - v7;
             for (v4 = 0; v4 < v3; v4++) {
                 b0[v4] = v7[v4];
             }

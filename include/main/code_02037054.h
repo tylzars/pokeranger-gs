@@ -11,7 +11,6 @@
 struct Unk02030ad0;
 
 class IDrawableListener;
-struct Unk02033348B;
 struct Unk02037244X;
 struct Unk020374e8B;
 struct Unk020398bcC;

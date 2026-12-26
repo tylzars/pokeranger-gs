@@ -8,7 +8,6 @@ class IDrawableListener;
 class CEnvEffectVolcano;
 
 struct Unk02035dcc_2;
-struct Unk02033348B;
 
 class CEnvEffectRuinThunderFilter : public CEnvEffectFilterBase {
 public:

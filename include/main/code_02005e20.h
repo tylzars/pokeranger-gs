@@ -66,7 +66,7 @@ public:
 struct Unk0200747c {
     void func_02007794();
     void func_020078c8();
-    void func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7);
     u8 *func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 target);
     void func_02007ae8(s32 a1, s32 a2);
     s32 func_02007af4(s32 a1);
@@ -119,8 +119,14 @@ public:
     virtual ~CTextBase() {}
     virtual void func_v2(s32 a1) = 0;
     virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) = 0;
-    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) = 0;
-    virtual void func_v5(s32 a1, s32 a2, s32 a3) = 0;
+    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) = 0;
+    virtual u8 *func_v5(s32 a1, const void *a2, s32 a3) = 0;
+    virtual s32 func_v6(s32 a1, void *a2) = 0;
+    virtual void func_v7(s32 a1, s32 a2) = 0;
+    virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) = 0;
+    virtual s32 func_v9(s32 a1) = 0;
+    virtual void func_v10(s32 a1) = 0;
+    virtual void func_v11(s32 a1, s32 a2) = 0;
 };
 
 class CBGText : public CTextBase {
@@ -129,13 +135,13 @@ public:
     virtual ~CBGText();
     virtual void func_v2(s32 a1);
     virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6);
-    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    virtual void func_v5(s32 a1, s32 a2, s32 a3);
-    virtual void func_v6(s32 a1, void *a2);
+    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7);
+    virtual u8 *func_v5(s32 a1, const void *a2, s32 a3);
+    virtual s32 func_v6(s32 a1, void *a2);
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    virtual s32 func_v9();
-    virtual void func_v10();
+    virtual s32 func_v9(s32 a1);
+    virtual void func_v10(s32 a1);
     virtual void func_v11(s32 a1, s32 a2);
     virtual void func_v12(s32 a1);
     void func_02006544(s32 a1, s32 a2, s32 a3);

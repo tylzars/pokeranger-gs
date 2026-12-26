@@ -44,6 +44,7 @@ struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk02006cf8A;
 class COBJText;
+class CTextBase;
 UnkStruct_020139a0;
 struct Unk020153d4;
 struct Unk020154ec;
@@ -212,9 +213,9 @@ public:
     CMenuLabel();
     virtual ~CMenuLabel();
     void func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0201ac14(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void func_0201acb0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s8 *func_0201acf4(void *a1, s32 a2);
+    u8 *func_0201acf4(void *a1, s32 a2);
     void func_0201ad20(s32 a1);
     void func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     CMenuLabel *func_0201ad8c(s32 a1);
@@ -226,7 +227,7 @@ public:
     virtual void func_v6();
     virtual void func_v8(s32 a1, s32 a2);
 
-    /* 34 */ class UnkStruct_0201ac14 *mUnk_34;
+    /* 34 */ class CTextBase *mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ s32 mUnk_40;
@@ -455,7 +456,7 @@ public:
     void func_020165d8(s32 a1);
     s32 func_02016660();
     void func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    s8 *func_02016808(s32 a1, s32 a2, void *a3, s32 a4);
+    u8 *func_02016808(s32 a1, s32 a2, void *a3, s32 a4);
     void func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_020169a8();
     s32 func_02016a28(class Unk020031ac *a1, s32 a2);
@@ -498,7 +499,7 @@ public:
     class CMenuComponent *func_02018624(s32 a1, s32 a2);
     struct UnkStruct_0200ab40 *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_020188bc();
-    void *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    class COBJText *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
     CBGText *func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
     struct UnkStruct_0200ab40 *func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_0201973c();

@@ -26,7 +26,6 @@ struct Unk02030ad0;
 struct Unk02030ad0B;
 struct Unk02030fe4;
 struct Unk02031304;
-struct Unk02033348B;
 
 struct Unk020268d4 : public Unk020270cc {
     Unk020268d4() {

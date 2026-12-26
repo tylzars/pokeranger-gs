@@ -8,7 +8,6 @@
 #include "main/code_0202271c.h"
 
 class IDrawableListener;
-struct Unk02033348B;
 
 struct Unk02035dcc_2 {
     /* 00 */ u16 mUnk_00;

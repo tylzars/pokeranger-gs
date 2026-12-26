@@ -548,7 +548,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5454 0
+alias func_0200bb50 __arraydtor$5443 0
 alias func_0200bbbc _Z13func_0200bbbcP8CTextureP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90P12CTextureBaseP12Unk0200bbbcYi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -6000,7 +6000,7 @@ alias func_020064e4 _ZN7CBGTextD0Ev 0
 alias func_0200650c _ZN7CBGText13func_0200650cEv 0
 alias func_02006544 _ZN7CBGText13func_02006544Eiii 0
 alias func_0200696c _ZN7CBGText7func_v3EiiiiPKvi 0
-alias func_02006a6c _ZN7CBGText7func_v5Eiii 0
+alias func_02006a6c _ZN7CBGText7func_v5EiPKvi 0
 alias func_02006ab4 _ZN7CBGText7func_v7Eii 0
 alias func_02006ae4 _ZN7CBGText7func_v8Eiiiiii 0
 alias func_02006cf8 _ZN8COBJTextC1Ev 0
@@ -6010,10 +6010,10 @@ alias func_02006d98 _ZN8COBJText13func_02006d98Ev 0
 alias func_0200705c _ZN8COBJText7func_v7Eii 0
 alias func_0200708c _ZN8COBJText7func_v8Eiiiiii 0
 alias func_020070e0 _ZN8COBJText7func_v3EiiiiPKvi 0
-alias func_020071e0 _ZN8COBJText7func_v5Eiii 0
+alias func_020071e0 _ZN8COBJText7func_v5EiPKvi 0
 alias func_02007794 _ZN11Unk0200747c13func_02007794Ev 0
 alias func_020077f4 _Z13func_020077f4P11Unk0200747cP12Unk0200747cBiiiiPhi 0
-alias func_020078f0 _ZN11Unk0200747c13func_020078f0EP12Unk0200747cBiiiiii 0
+alias func_020078f0 _ZN11Unk0200747c13func_020078f0EP12Unk0200747cBiiiPKaii 0
 alias func_02007a30 _ZN11Unk0200747c13func_02007a30EP12Unk0200747cBPKai 0
 alias func_02007c64 _ZN11Unk02007b0813func_02007c64Ev 0
 alias func_02007f78 _ZN11Unk02007b0813func_02007f78Ei 0
@@ -6243,7 +6243,7 @@ alias func_0201a8c8 _ZN11CMenuButton7func_v4Ev 0
 alias func_0201a9c0 _ZN11CMenuButton13func_0201a9c0Eiii 0
 alias func_0201aa50 _ZN10CMenuLabelC1Ev 0
 alias func_0201ab94 _ZN10CMenuLabel13func_0201ab94Eiiii 0
-alias func_0201ac14 _ZN10CMenuLabel13func_0201ac14EPviiiii 0
+alias func_0201ac14 _ZN10CMenuLabel13func_0201ac14EPKviiiii 0
 alias func_0201acb0 _ZN10CMenuLabel13func_0201acb0EPviiiii 0
 alias func_0201ad44 _ZN10CMenuLabel13func_0201ad44Eiiiii 0
 alias func_0201ae68 _ZN11CMenuExtObjC1Ev 0

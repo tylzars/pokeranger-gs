@@ -74,7 +74,7 @@ void CMenuLabel::func_v4() {}
 #pragma optimization_level 4
 
 void CMenuLabel::func_v6() {
-    UnkStruct_0201ac14 *v1;
+    CTextBase *v1;
 
     v1 = mUnk_34;
     if (!v1) {
@@ -93,27 +93,28 @@ void CMenuLabel::func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4) {
         mUnk_18 = v2;
     }
     if (mUnk_40 == 0) {
-        mUnk_34 = (UnkStruct_0201ac14 *) mUnk_30->func_02018bdc(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
+        mUnk_34 = mUnk_30->func_02018bdc(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
     } else {
-        mUnk_34 = (UnkStruct_0201ac14 *) mUnk_30->func_02018a3c(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
+        mUnk_34 = mUnk_30->func_02018a3c(mUnk_2c->mUnk_2c, a1, (struct UnkS32x4 *) &mUnk_14, a2);
     }
 }
 
-s32 CMenuLabel::func_0201ac14(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CMenuLabel::func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (a6 != 0) {
         u8 b0[20];
 
         func_02006448((s8 *) a1, b0, -1);
-        return mUnk_34->func_v3(mUnk_38, a2, a3, a4, b0, a5);
+        mUnk_34->func_v3(mUnk_38, a2, a3, a4, b0, a5);
+        return;
     }
-    return mUnk_34->func_v3(mUnk_38, a2, a3, a4, a1, a5);
+    mUnk_34->func_v3(mUnk_38, a2, a3, a4, a1, a5);
 }
 
 void CMenuLabel::func_0201acb0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     mUnk_34->func_v4(mUnk_38, a2, a3, a4, a1, a5, a6);
 }
 
-s8 *CMenuLabel::func_0201acf4(void *a1, s32 a2) {
+u8 *CMenuLabel::func_0201acf4(void *a1, s32 a2) {
     return mUnk_34->func_v5(mUnk_38, a1, a2);
 }
 

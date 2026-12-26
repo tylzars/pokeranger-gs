@@ -102,9 +102,9 @@ void CBGText::func_v12(s32 a1) {
     mUnk_18.func_02007af4(a1);
 }
 
-void CBGText::func_v10() {}
+void CBGText::func_v10(s32 a1) {}
 
-s32 CBGText::func_v9() {
+s32 CBGText::func_v9(s32 a1) {
     return 0;
 }
 
@@ -265,15 +265,15 @@ void COBJText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
     func_020077f4(&mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, (u8 *) a5, a6);
 }
 
-void COBJText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void COBJText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_10) {
         return;
     }
-    mUnk_14.func_020078f0(&mUnk_08[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
+    mUnk_14.func_020078f0(&mUnk_08[a1].mUnk_18, a2, a3, a4, (const s8 *) a5, a6, a7);
 }
 
-void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
-    mUnk_14.func_02007a30(&mUnk_08[a1].mUnk_18, (const s8 *) a2, a3);
+u8 *COBJText::func_v5(s32 a1, const void *a2, s32 a3) {
+    return mUnk_14.func_02007a30(&mUnk_08[a1].mUnk_18, (const s8 *) a2, a3);
 }
 
 s32 COBJText::func_v6(s32 a1, void *a2) {

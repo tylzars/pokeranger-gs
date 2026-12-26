@@ -181,19 +181,19 @@ void CBGText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
     func_020077f4(&mUnk_18, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, (u8 *) a5, a6);
 }
 
-void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_14) {
         return;
     }
-    mUnk_18.func_020078f0(&mUnk_04[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
+    mUnk_18.func_020078f0(&mUnk_04[a1].mUnk_18, a2, a3, a4, (const s8 *) a5, a6, a7);
 }
 
-void CBGText::func_v5(s32 a1, s32 a2, s32 a3) {
-    mUnk_18.func_02007a30(&mUnk_04[a1].mUnk_18, (const s8 *) a2, a3);
+u8 *CBGText::func_v5(s32 a1, const void *a2, s32 a3) {
+    return mUnk_18.func_02007a30(&mUnk_04[a1].mUnk_18, (const s8 *) a2, a3);
 }
 
-void CBGText::func_v6(s32 a1, void *a2) {
-    NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(a1), 0, (u8 *) a2, 0);
+s32 CBGText::func_v6(s32 a1, void *a2) {
+    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(a1), 0, (u8 *) a2, 0);
 }
 
 void CBGText::func_v7(s32 a1, s32 a2) {

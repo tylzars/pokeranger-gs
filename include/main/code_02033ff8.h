@@ -11,7 +11,6 @@
 class IDrawableListener;
 struct Unk02029298B;
 struct Unk020292c4B;
-struct Unk02033348B;
 class CEnvEffectFilterBase;
 
 class CEnvEffectFilter : public CEnvEffectFilterBase {

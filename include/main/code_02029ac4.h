@@ -160,7 +160,6 @@ struct Unk0202b130;
 struct Unk0202b684Z;
 struct Unk0202b684Y;
 struct Unk02030ad0B;
-struct Unk02033348B;
 struct Unk0209bd84;
 struct Unk0209bd94;
 

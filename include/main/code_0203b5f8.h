@@ -7,7 +7,6 @@
 #include "main/code_0202271c.h"
 
 class IDrawableListener;
-struct Unk02033348B;
 
 class CEnvEffectRoar : public CEnvEffMassPrimBase {
 public:

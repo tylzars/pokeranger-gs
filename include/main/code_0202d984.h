@@ -1,6 +1,5 @@
 #pragma once
 
-struct Unk02033348B;
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"

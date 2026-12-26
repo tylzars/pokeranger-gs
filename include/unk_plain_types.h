@@ -138,32 +138,7 @@ struct UnkS32x12 {
     /* 2c */ s32 mUnk_2c;
 };
 
-struct UnkS32x15 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
-struct Unkov003_020f26f4B;
-
-struct Unk020031ac {
-#ifdef __cplusplus
-    s32 func_020031ac();
-    s32 func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);
-#endif
-
+struct UnkS32x2 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

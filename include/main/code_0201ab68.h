@@ -7,22 +7,6 @@ struct Unk0201b7f8Y;
 struct UnkStruct_0200ab40;
 class CMenuExtObj;
 
-class UnkStruct_0201ac14 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6);
-    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6, s32 a7);
-    virtual s8 *func_v5(s32 a1, void *a2, s32 a3);
-    virtual void func_v6();
-    virtual void func_v7(s32 a1, s32 a2);
-    virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    virtual void func_v9();
-    virtual void func_v10(s32 a1);
-    virtual void func_v11(s32 a1, s32 a2);
-};
-
 struct Unk0201b440 {
     Unk0201b440();
     ~Unk0201b440();
