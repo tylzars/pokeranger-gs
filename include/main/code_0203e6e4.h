@@ -840,6 +840,7 @@ public:
     s32 func_ov026_020e4f90();
     void func_ov026_020e4600();
     s32 func_ov026_020e50e0(s32 a1);
+    s32 func_ov026_020e54a8();
     void func_ov026_020e5570(s32 a1);
     void func_ov026_020e5660(s32 a1);
     void func_ov026_020e5ae0();
