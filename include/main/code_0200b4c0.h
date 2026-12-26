@@ -257,7 +257,7 @@ public:
 
 class CTexture1D : public CTextureBase {
 public:
-    virtual ~CTexture1D();
+    virtual ~CTexture1D() {}
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
 };
 

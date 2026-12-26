@@ -452,8 +452,6 @@ s32 CTextureBase::func_v3() {
     return mUnk_14;
 }
 
-CTexture1D::~CTexture1D() {}
-
 Unk020ab014::Unk020ab014() {
     mUnk_00 = 0;
     mUnk_04 = 0;

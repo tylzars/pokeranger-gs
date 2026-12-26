@@ -25,7 +25,8 @@ data_ov011_020d14d4
 data_ov031_020d05e0
 data_020b7adc
 data_ov002_02124f30
-data_ov032_020d14a0
+_ZTV26CDownloadMissionStartScene
+_ZTV28CDownloadMissionRestartScene
 _ZTV24CDownloadMissionEndScene
 data_ov025_020d2ef0
 data_ov027_020e9fb0

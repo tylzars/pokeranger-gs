@@ -25,7 +25,7 @@ public:
     void func_ov003_020ff8a8(s32 a1);
     s32 func_ov003_020ff918();
     void func_ov003_020ff9c4();
-    virtual ~CCommuCaptureContext();
+    virtual ~CCommuCaptureContext() {}
     virtual void Init(s32 a1);
     virtual void Term();
     virtual void func_v5(s32 a1);

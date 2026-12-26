@@ -187,7 +187,7 @@ public:
     void func_ov003_020f6d54(s32 a1);
     void func_ov003_020f708c(s32 a1);
     void func_ov003_020f7744(s32 a1);
-    virtual ~CSkyCapturePokemon();
+    virtual ~CSkyCapturePokemon() {}
     virtual void func_v2(s32 a1);
 
     /* 3ff8 */ s32 mUnk_3ff8;

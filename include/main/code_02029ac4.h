@@ -117,7 +117,7 @@ public:
           mUnk_40(0) {}
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
-    virtual ~CSkyEnvEffectManage();
+    virtual ~CSkyEnvEffectManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     void func_ov003_0210f1c0();

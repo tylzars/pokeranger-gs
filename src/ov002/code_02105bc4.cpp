@@ -126,8 +126,6 @@ void func_ov002_02105cac(struct CFieldActorManage *a0) {
     } while (v1 < 0x3c);
 }
 
-CFieldNpcManage::~CFieldNpcManage() {}
-
 extern u8 data_ov002_02120e2c[];
 extern u8 data_ov002_021246a0[];
 extern u8 data_ov002_02124710[];

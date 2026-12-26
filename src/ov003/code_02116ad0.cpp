@@ -166,8 +166,6 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     ::func_02010a04(this, 0, 0);
 }
 
-CSkyCapturePokemon::~CSkyCapturePokemon() {}
-
 extern u8 data_ov003_0211da4c[];
 
 extern u8 data_ov003_0211da08[];

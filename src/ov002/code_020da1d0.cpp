@@ -619,8 +619,6 @@ s32 CFieldEventActorManage::func_v8() {
     return (s32) new CFieldActor();
 }
 
-CFieldEventActorManage::~CFieldEventActorManage() {}
-
 struct Unkov002_020dafd4 {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 mUnk_14;

@@ -17,8 +17,7 @@ struct Unkov002_02105924 {
 
 class CFieldNpcManage : public CFieldActorManage {
 public:
-    virtual ~CFieldNpcManage();
-    virtual void func_v3();
+    virtual ~CFieldNpcManage() {}
     virtual s32 func_v8();
 };
 

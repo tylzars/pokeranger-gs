@@ -17,9 +17,7 @@ struct Unkov002_020ed510;
 
 class CFieldTargetObjectManage : public CFieldActorManage {
 public:
-    using CActorManage::func_v3;
-    virtual ~CFieldTargetObjectManage();
-    virtual void func_v3();
+    virtual ~CFieldTargetObjectManage() {}
     virtual s32 func_v8();
     CFieldTargetObject *func_ov002_020ed510(s32 a);
 

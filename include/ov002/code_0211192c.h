@@ -86,7 +86,7 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);
-    virtual ~CCommuFieldTargetClearState();
+    virtual ~CCommuFieldTargetClearState() {}
     void func_ov002_021120e0();
     s32 func_ov002_021124b0();
 
@@ -107,7 +107,7 @@ public:
 
 class CCommuWarpPointManage : public CActorManage {
 public:
-    virtual ~CCommuWarpPointManage();
+    virtual ~CCommuWarpPointManage() {}
     virtual s32 func_v8();
 };
 

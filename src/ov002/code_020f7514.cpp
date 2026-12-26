@@ -114,14 +114,14 @@ void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
     mUnk_7c8 = v2 / 0x20;
 }
 
-s32 func_ov002_020f77c0(CActorManage *a0) {
+void CFieldActorManage::func_v3() {
     CFieldContext *v1 = data_ov002_021260e0;
     Unk020031ac pos = *(Unk020031ac *) &v1->mUnk_120.mUnk_00;
-    if (a0->mUnk_08 == 0) {
-        return (s32) a0->mUnk_08;
+    if (mUnk_08 == 0) {
+        return;
     }
-    for (u32 i = 0; i < a0->mUnk_04; i++) {
-        CFieldActor *v9 = ((CFieldActor **) a0->mUnk_08)[i];
+    for (u32 i = 0; i < mUnk_04; i++) {
+        CFieldActor *v9 = ((CFieldActor **) mUnk_08)[i];
         if (v9 && v9->mUnk_04_0) {
             s32 v10 = (v9->mUnk_7dc & 0x20) != 0;
             if (v10 || (func_02003228(pos.mUnk_00 - v9->func_v11()->mUnk_00) < 0xc0000 &&
@@ -130,7 +130,6 @@ s32 func_ov002_020f77c0(CActorManage *a0) {
             }
         }
     }
-    return a0->mUnk_04;
 }
 
 s32 CFieldActor::func_v22(struct Unk020031ac a1) {

@@ -40,7 +40,7 @@ struct UnkStruct_02112084 {
 class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
-    virtual ~CSkyShotObjectManage();
+    virtual ~CSkyShotObjectManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

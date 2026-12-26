@@ -592,8 +592,6 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, st
     v1->mUnk_29c = v11;
 }
 
-CSkyShotObjectManage::~CSkyShotObjectManage() {}
-
 struct Unkov003_0210bee0_3 {
     /* 000 */ u8 pad_00[0x35c];
     /* 35c */ s32 mUnk_35c;

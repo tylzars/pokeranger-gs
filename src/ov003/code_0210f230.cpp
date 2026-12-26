@@ -350,8 +350,6 @@ void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *a1) {
     v1->func_v3(a1);
 }
 
-CSkyEnvEffect::~CSkyEnvEffect() {}
-
 struct Unkov003_0210f810Y {
     /* 00 */ struct Unkov003_0210ef20X mUnk_00;
 };

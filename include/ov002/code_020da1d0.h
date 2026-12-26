@@ -30,7 +30,7 @@ public:
 
 class CFieldEventActorManage : public CActorManage {
 public:
-    virtual ~CFieldEventActorManage();
+    virtual ~CFieldEventActorManage() {}
     virtual s32 func_v8();
 };
 

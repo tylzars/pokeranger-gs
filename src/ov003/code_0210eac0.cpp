@@ -430,8 +430,6 @@ void CSkyEnvEffectManage::func_ov003_0210f1c0() {
     mUnk_14 = v1;
 }
 
-CSkyEnvEffectManage::~CSkyEnvEffectManage() {}
-
 struct Unkov003_0210f248W {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 mUnk_18;

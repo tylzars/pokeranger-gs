@@ -73,7 +73,7 @@ public:
     };
 
     CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
-    virtual ~CSkyEnvEffect();
+    virtual ~CSkyEnvEffect() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     void func_ov003_0210f230();
@@ -94,7 +94,7 @@ public:
 class CSkyEnemyObjectManage : public CActorManage {
 public:
     CSkyEnemyObjectManage() : mUnk_14(-1) {}
-    virtual ~CSkyEnemyObjectManage();
+    virtual ~CSkyEnemyObjectManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     void func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1);

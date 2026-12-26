@@ -707,6 +707,4 @@ s32 CCaptureState::func_v5() {
     return 1;
 }
 
-CCaptureBeforeState::~CCaptureBeforeState() {}
-
 CCaptureNormalState::CCaptureNormalState() {}

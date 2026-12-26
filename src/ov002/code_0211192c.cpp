@@ -125,8 +125,6 @@ CCommuWarpPoint::CCommuWarpPoint() {
     v1->func_v7();
 }
 
-CCommuWarpPointManage::~CCommuWarpPointManage() {}
-
 CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
 void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
@@ -500,8 +498,6 @@ void CCommuFieldTargetClearState::func_ov002_021124c8() {
     }
     mUnk_2d0 = 0;
 }
-
-CCommuFieldTargetClearState::~CCommuFieldTargetClearState() {}
 
 void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
     CFieldContext *a1 = (CFieldContext *) param_1;

@@ -924,8 +924,6 @@ s32 CCommuCaptureContext::func_v18() {
 
 inline CCaptureContext::~CCaptureContext() {}
 
-CCommuCaptureContext::~CCommuCaptureContext() {}
-
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
 struct Unkov003_020ffbd8Z {

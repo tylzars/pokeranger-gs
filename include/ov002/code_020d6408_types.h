@@ -858,6 +858,8 @@ struct UnkStruct_020f6224 {
 };
 
 struct CFieldActorManage : public CActorManage {
+    using CActorManage::func_v3;
+    virtual void func_v3();
     CActor *func_02012dd0(u32 a);
     CActor *func_02012de8(u32 a);
 };

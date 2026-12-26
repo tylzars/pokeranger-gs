@@ -25,7 +25,7 @@ struct Unkov003_020f953cY;
 class CCaptureBeforeState : public CCaptureState, public CActorManage, public CDrawable {
 public:
     CCaptureBeforeState();
-    virtual ~CCaptureBeforeState();
+    virtual ~CCaptureBeforeState() {}
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual s32 func_v2();
