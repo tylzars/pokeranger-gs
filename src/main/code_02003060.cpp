@@ -154,12 +154,11 @@ s32 func_0200326c(s32 a0) {
     return data_02096714[a0];
 }
 
-// non-matching: regs, order
 s32 func_0200327c(Vec3 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2, struct UnkS32x4 *a3) {
-    s32 left = a1->mUnk_00;
-    s32 x = a0->x;
     s32 dx = 0;
     s32 dy = 0;
+    s32 left = a1->mUnk_00;
+    s32 x = a0->x;
     s32 top;
     s32 y;
 
@@ -205,41 +204,49 @@ s32 func_0200327c(Vec3 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2, struct Unk
         s32 nx;
         s32 ny;
         if (dx == 0 && dy == 0) {
-            dy = x <= left + (a1->mUnk_08 >> 1) ? x - left : left + a1->mUnk_08 - x;
-            dx = y <= top + (a1->mUnk_0c >> 1) ? y - top : top + a1->mUnk_0c - y;
+            if (x <= left + (a1->mUnk_08 >> 1)) {
+                dy = x - left;
+            } else {
+                dy = left + a1->mUnk_08 - x;
+            }
+            if (y <= top + (a1->mUnk_0c >> 1)) {
+                dx = y - top;
+            } else {
+                dx = top + a1->mUnk_0c - y;
+            }
         }
         if (dx >= dy) {
-            nx = 0x1000;
             if (x < left + (a1->mUnk_08 >> 1)) {
                 x = left - r;
-                nx = -nx;
+                nx = -0x1000;
             } else {
+                nx = 0x1000;
                 x = r + (left + a1->mUnk_08);
             }
             ny = 0;
         } else if (dx < dy) {
-            if (y >= top + (a1->mUnk_0c >> 1)) {
-                y = r + (top + a1->mUnk_0c);
-                ny = 0x1000;
-            } else {
+            if (y < top + (a1->mUnk_0c >> 1)) {
                 y = top - r;
                 ny = -0x1000;
+            } else {
+                y = r + (top + a1->mUnk_0c);
+                ny = 0x1000;
             }
             nx = 0;
         } else {
-            nx = 0xb50;
             if (x < left + (a1->mUnk_08 >> 1)) {
                 x = left - r;
-                nx = -nx;
+                nx = -0xb50;
             } else {
+                nx = 0xb50;
                 x = r + (left + a1->mUnk_08);
             }
-            if (y >= top + (a1->mUnk_0c >> 1)) {
-                y = r + (top + a1->mUnk_0c);
-                ny = 0xb50;
-            } else {
+            if (y < top + (a1->mUnk_0c >> 1)) {
                 y = top - r;
                 ny = -0xb50;
+            } else {
+                y = r + (top + a1->mUnk_0c);
+                ny = 0xb50;
             }
         }
         if (a2) {
