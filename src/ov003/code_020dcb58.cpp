@@ -493,9 +493,9 @@ static inline BOOL func_ov003_020ddbf0_inline2(CCapturePlayer *p) {
     return p->mUnk_159 == 1;
 }
 
-static inline class CCapturePlayer *func_ov003_020ddbf0_find(CCapturePlayer *a) {
+static inline class CCapturePlayer *func_ov003_020ddbf0_find(struct Unkov003_020e45d8 *a) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = a->mUnk_44c0->mUnk_00[i];
+        CCapturePlayer *p = a->mUnk_00[i];
         if (p && p->mUnk_159 == 1) {
             return p;
         }
@@ -503,7 +503,11 @@ static inline class CCapturePlayer *func_ov003_020ddbf0_find(CCapturePlayer *a) 
     return 0;
 }
 
-// non-matching: regs
+static inline struct Unkov003_020d1d38T *func_ov003_020ddbf0_inline3() {
+    struct Unkov003_020d1d38T &v1 = data_020b7ad8;
+    return &v1;
+}
+
 void CCapturePlayer::func_v12(s32 a1, s32 a2) {
     CPlayerGauge *v2;
     s32 v3;
@@ -554,9 +558,9 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             }
             {
                 struct Unkov003_020ddbf0U *u = (Unkov003_020ddbf0U *) &data_020b797c;
-                struct Unkov003_020d1d38T *t = &data_020b797c.mUnk_15c;
-                class CCapturePlayer *e = func_ov003_020ddbf0_find(this);
-                t->mUnk_28.mUnk_0b = u->mUnk_86[e->mUnk_158].mUnk_00;
+                struct Unkov003_020d1d38T *t = func_ov003_020ddbf0_inline3();
+                class CCapturePlayer *e = func_ov003_020ddbf0_find(mUnk_44c0);
+                t->mUnk_33 = u->mUnk_86[e->mUnk_158].mUnk_00;
             }
             break;
         case 2:
