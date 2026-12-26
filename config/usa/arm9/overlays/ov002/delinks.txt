@@ -448,6 +448,10 @@ src/ov002/code_020ffe14.cpp:
     .data       start:0x021243dc end:0x021244c8
 
 // provisional: file name and boundaries
+src/ov002/data_021244c8.cpp:
+    .data       start:0x021244c8 end:0x021244e4
+
+// provisional: file name and boundaries
 src/ov002/code_0210132c.cpp:
     .text       start:0x0210132c end:0x02105020
     .data       start:0x021244e4 end:0x02124568
