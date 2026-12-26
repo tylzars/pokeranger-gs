@@ -4916,7 +4916,7 @@ data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(byte[944]) addr:0x0209c53c
 data_0209c8ec kind:data(any) addr:0x0209c8ec
-@5548 kind:data(any) addr:0x0209c8f0 local
+@5547 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -5675,13 +5675,13 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$5261 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$5260 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@5580 kind:data(byte[18]) addr:0x020a92f0 local
-@5766 kind:data(any) addr:0x020a9304 local
-@5767 kind:data(byte[18]) addr:0x020a9308 local
-@5768 kind:data(byte[7]) addr:0x020a931c local
+@5579 kind:data(byte[18]) addr:0x020a92f0 local
+@5765 kind:data(any) addr:0x020a9304 local
+@5766 kind:data(byte[18]) addr:0x020a9308 local
+@5767 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344
@@ -5975,7 +5975,7 @@ data_020bd504 kind:bss(size=0x4) addr:0x020bd504
 data_020bd508 kind:bss(size=0x10) addr:0x020bd508
 data_020bd518 kind:bss(size=0x4) addr:0x020bd518
 data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
-@5530 kind:bss addr:0x020bd520 local
+@5529 kind:bss addr:0x020bd520 local
 data_020bd52c kind:bss addr:0x020bd52c
 data_020c1534 kind:bss(size=0x68) addr:0x020c1534
 @6918 kind:bss addr:0x020c159c local

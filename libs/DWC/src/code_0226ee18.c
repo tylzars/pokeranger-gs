@@ -27,7 +27,7 @@ void MakeUsbWepKey(const u8 *name, u8 *wepKey) {
         wepKey[tailIndex + 3] ^= name[tailIndex + 13];
     }
     for (firstXorIndex = 0; firstXorIndex < 13; firstXorIndex++) {
-        wepKey[firstXorIndex] ^= data_ov004_022b0178.mUsbWepFirstXorKey[firstXorIndex];
+        wepKey[firstXorIndex] ^= gAccessPointKeys.mUsbWepFirstXorKey[firstXorIndex];
     }
     MI_CpuCopy8(wepKey, copy, 13);
     copyIndex = 0;
@@ -39,7 +39,7 @@ void MakeUsbWepKey(const u8 *name, u8 *wepKey) {
         target++;
     }
     for (secondXorIndex = 0; secondXorIndex < 13; secondXorIndex++) {
-        wepKey[secondXorIndex] ^= data_ov004_022b0178.mUsbWepSecondXorKey[secondXorIndex];
+        wepKey[secondXorIndex] ^= gAccessPointKeys.mUsbWepSecondXorKey[secondXorIndex];
     }
     for (convIndex = 0; convIndex < 13; convIndex++) {
         u8 keyByte = wepKey[convIndex];

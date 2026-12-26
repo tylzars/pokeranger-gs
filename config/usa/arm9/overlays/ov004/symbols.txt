@@ -2017,9 +2017,9 @@ gHttpBinaryHeader kind:data(any) addr:0x022aff5c
 @208 kind:data(any) addr:0x022affa8 local
 gDownloadBase64Chars kind:data(any) addr:0x022affcc
 @395 kind:data(byte[13]) addr:0x022b0010 local
-gDownloadActionCount kind:data(any) addr:0x022b0020
-gDownloadActionList kind:data(any) addr:0x022b002c
-gDownloadActionContents kind:data(any) addr:0x022b0038
+gDownloadActionCount kind:data(byte[9]) addr:0x022b0020
+gDownloadActionList kind:data(byte[9]) addr:0x022b002c
+gDownloadActionContents kind:data(byte[13]) addr:0x022b0038
 gDecimalPlaceValues kind:data(any) addr:0x022b0048
 data_ov004_022b00c8 kind:data(any) addr:0x022b00c8
 WCM_Bssid_Any kind:data(byte[6]) addr:0x022b00d0
@@ -2028,11 +2028,11 @@ __sinit_ov004_022b00f8 kind:function(arm,size=0x50) addr:0x022b00f8
 .p__sinit_ov004_022b00f8 kind:data(word) addr:0x022b0148
 data_ov004_022b0160 kind:data(byte[9]) addr:0x022b0160
 @168 kind:data(any) addr:0x022b016c local
-data_ov004_022b0178 kind:data(any) addr:0x022b0178
-data_ov004_022b0188 kind:data(any) addr:0x022b0188
-data_ov004_022b0198 kind:data(any) addr:0x022b0198
-data_ov004_022b01a8 kind:data(any) addr:0x022b01a8
-data_ov004_022b01c4 kind:data(any) addr:0x022b01c4
+gAccessPointKeys kind:data(any) addr:0x022b0178
+gUsbWepFirstXorKey kind:data(any) addr:0x022b0188
+gUsbWepSecondXorKey kind:data(any) addr:0x022b0198
+gSsidDecodeFirstXorKey kind:data(any) addr:0x022b01a8
+gSsidDecodeSecondXorKey kind:data(any) addr:0x022b01c4
 gShopSsidPrefix kind:data(byte[9]) addr:0x022b01e0
 @142 kind:data(byte[9]) addr:0x022b01ec local
 gAuthHttpParam kind:data(any) addr:0x022b01f8
@@ -2057,30 +2057,30 @@ gAuthHttpParam kind:data(any) addr:0x022b01f8
 @946 kind:data(byte[2]) addr:0x022b0310 local
 @947 kind:data(byte[6]) addr:0x022b0314 local
 @948 kind:data(byte[9]) addr:0x022b031c local
-@436 kind:data(any) addr:0x022b0328 local
-@437 kind:data(byte[5]) addr:0x022b0330 local
-@438 kind:data(byte[5]) addr:0x022b0338 local
-@439 kind:data(byte[9]) addr:0x022b0340 local
-@440 kind:data(byte[25]) addr:0x022b034c local
-@441 kind:data(any) addr:0x022b0368 local
-@545 kind:data(byte[9]) addr:0x022b0378 local
-@546 kind:data(byte[7]) addr:0x022b0384 local
-@547 kind:data(byte[7]) addr:0x022b038c local
-@548 kind:data(byte[7]) addr:0x022b0394 local
-@549 kind:data(byte[6]) addr:0x022b039c local
-@550 kind:data(byte[7]) addr:0x022b03a4 local
-@551 kind:data(byte[7]) addr:0x022b03ac local
-@552 kind:data(any) addr:0x022b03b4 local
-@553 kind:data(byte[7]) addr:0x022b03bc local
-@554 kind:data(byte[7]) addr:0x022b03c4 local
-@555 kind:data(byte[5]) addr:0x022b03cc local
-@556 kind:data(byte[6]) addr:0x022b03d4 local
-@557 kind:data(any) addr:0x022b03dc local
-@558 kind:data(any) addr:0x022b03e4 local
-@559 kind:data(byte[5]) addr:0x022b03ec local
-@560 kind:data(byte[21]) addr:0x022b03f4 local
-@561 kind:data(byte[11]) addr:0x022b040c local
-@562 kind:data(byte[14]) addr:0x022b0418 local
+@435 kind:data(any) addr:0x022b0328 local
+@436 kind:data(byte[5]) addr:0x022b0330 local
+@437 kind:data(byte[5]) addr:0x022b0338 local
+@438 kind:data(byte[9]) addr:0x022b0340 local
+@439 kind:data(byte[25]) addr:0x022b034c local
+@440 kind:data(any) addr:0x022b0368 local
+@544 kind:data(byte[9]) addr:0x022b0378 local
+@545 kind:data(byte[7]) addr:0x022b0384 local
+@546 kind:data(byte[7]) addr:0x022b038c local
+@547 kind:data(byte[7]) addr:0x022b0394 local
+@548 kind:data(byte[6]) addr:0x022b039c local
+@549 kind:data(byte[7]) addr:0x022b03a4 local
+@550 kind:data(byte[7]) addr:0x022b03ac local
+@551 kind:data(any) addr:0x022b03b4 local
+@552 kind:data(byte[7]) addr:0x022b03bc local
+@553 kind:data(byte[7]) addr:0x022b03c4 local
+@554 kind:data(byte[5]) addr:0x022b03cc local
+@555 kind:data(byte[6]) addr:0x022b03d4 local
+@556 kind:data(any) addr:0x022b03dc local
+@557 kind:data(any) addr:0x022b03e4 local
+@558 kind:data(byte[5]) addr:0x022b03ec local
+@559 kind:data(byte[21]) addr:0x022b03f4 local
+@560 kind:data(byte[11]) addr:0x022b040c local
+@561 kind:data(byte[14]) addr:0x022b0418 local
 gCaInfoTable kind:data(any) addr:0x022b0428
 @1171 kind:data(byte[23]) addr:0x022b0458 local
 @1172 kind:data(byte[23]) addr:0x022b0470 local
@@ -2224,11 +2224,11 @@ sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
 @22 kind:data(any) addr:0x022b1738 local
 @23 kind:data(any) addr:0x022b175c local
-@769 kind:data(byte[5]) addr:0x022b177c local
-@754 kind:data(byte[1]) addr:0x022b1784 local
-@812 kind:data(byte[18]) addr:0x022b1788 local
-@813 kind:data(any) addr:0x022b179c local
-@824 kind:data(byte[5]) addr:0x022b17b0 local
+@767 kind:data(byte[5]) addr:0x022b177c local
+@604 kind:data(byte[1]) addr:0x022b1784 local
+@766 kind:data(byte[18]) addr:0x022b1788 local
+@767 kind:data(any) addr:0x022b179c local
+@778 kind:data(byte[5]) addr:0x022b17b0 local
 gItemTypesToFind kind:data(byte[2]) addr:0x022b17b8
 gSocketDescriptor kind:data(any) addr:0x022b17bc
 gReportedState kind:data(any) addr:0x022b17c0
@@ -2529,10 +2529,10 @@ data_ov004_022b32b8 kind:bss addr:0x022b32b8
 data_ov004_022b32c4 kind:bss(size=0x6c) addr:0x022b32c4
 data_ov004_022b3340 kind:bss(size=0x3c000) addr:0x022b3340
 data_ov004_022ef340 kind:bss(size=0x14) addr:0x022ef340
-data_ov004_022ef354 kind:bss(size=0x4) addr:0x022ef354
-data_ov004_022ef358 kind:bss addr:0x022ef358
+data_ov004_022ef354 kind:bss addr:0x022ef354
+data_ov004_022ef358 kind:bss(size=0xc) addr:0x022ef358
 data_ov004_022ef364 kind:bss(size=0x20) addr:0x022ef364
-gHttpIgnoreCa kind:bss addr:0x022ef384
+gHttpIgnoreCa kind:bss(size=0x4) addr:0x022ef384
 data_ov004_022ef388 kind:bss addr:0x022ef388
 data_ov004_022ef38c kind:bss addr:0x022ef38c
 data_ov004_022ef390 kind:bss addr:0x022ef390
@@ -2541,12 +2541,12 @@ data_ov004_022ef3bc kind:bss addr:0x022ef3bc
 gHasServerTime kind:bss addr:0x022ef404
 gSvcLocWork kind:bss(size=0x4) addr:0x022ef418
 data_ov004_022ef41c kind:bss addr:0x022ef41c
-gPackedWiFiInfo kind:bss addr:0x022ef428
+gPackedWiFiInfo kind:bss(size=0xe) addr:0x022ef428
 data_ov004_022ef440 kind:bss addr:0x022ef440
 data_ov004_022ef460 kind:bss(size=0x8) addr:0x022ef460
 data_ov004_022ef468 kind:bss(size=0x8) addr:0x022ef468
 data_ov004_022ef470 kind:bss(size=0x8) addr:0x022ef470
-gDownloadAuthWork kind:bss addr:0x022ef478
+gDownloadAuthWork kind:bss(size=0x4) addr:0x022ef478
 gDownloadWork kind:bss(size=0x4) addr:0x022ef47c
 gUseKeyStream kind:bss addr:0x022ef480
 gScannedEssidList kind:bss addr:0x022ef484
@@ -2806,11 +2806,10 @@ data_ov004_022f31a8 kind:bss addr:0x022f31a8
 data_ov004_022f3328 kind:bss(size=0x180) addr:0x022f3328
 data_ov004_022f34c0 kind:bss addr:0x022f34c0
 data_ov004_022f3cc0 kind:bss(size=0x800) addr:0x022f3cc0
-gRandomByteStateMixed kind:bss addr:0x022f44c0
+gRandomByteStateMixed kind:bss(size=0x1) addr:0x022f44c0
 gHttpsEntries kind:bss(size=0x170) addr:0x022f44c8
-gRandomByteState kind:bss addr:0x022f4638
+gRandomByteState kind:bss(size=0x14) addr:0x022f4638
 gWcmWork kind:bss(size=0x4) addr:0x022f464c
 gWcmCpsifWork kind:bss(size=0x2c) addr:0x022f4650
-gWcmRssiIndex kind:bss addr:0x022f467c
-gWcmRssi kind:bss addr:0x022f4680
-data_ov004_022f4690 kind:bss addr:0x022f4690
+gWcmRssiIndex kind:bss(size=0x1) addr:0x022f467c
+gWcmRssi kind:bss(size=0x10) addr:0x022f4680

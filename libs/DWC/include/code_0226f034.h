@@ -12,7 +12,7 @@ s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity
 }
 #endif
 
-struct Unk022b0178 {
+struct AccessPointKeys {
     /* 00 */ char *mSsidDecodeSecondXorKey;
     /* 04 */ char *mUsbWepFirstXorKey;
     /* 08 */ char *mSsidDecodeFirstXorKey;
@@ -22,7 +22,7 @@ struct Unk022b0178 {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk022b0178 data_ov004_022b0178;
+extern struct AccessPointKeys gAccessPointKeys;
 #ifdef __cplusplus
 }
 #endif
