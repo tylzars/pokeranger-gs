@@ -59,7 +59,7 @@ void CTutorialObject::func_v2(s32 a1) {
     s32 v2;
     struct Unk02010668 *v3;
     s32 v4;
-    s32 v5;
+    struct UnkStruct_0200ab40 *v5;
     s32 v6;
 
     if ((mUnk_260 & 2) != 0) {
@@ -73,7 +73,7 @@ void CTutorialObject::func_v2(s32 a1) {
         }
     }
     if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570((s32) mUnk_2ac)) != 0) {
-        CG2DCell::mUnk_00 = (struct UnkStruct_0200ab40 *) v5;
+        CG2DCell::mUnk_00 = v5;
         ((CG2DCell *) &this->CG2DCell::mUnk_00)->func_0200b888(mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
@@ -300,7 +300,7 @@ void CTutorialObject::func_0206435c(CCaptureActorDataManage *a1, s32 a2, s32 a3,
 struct Unk020643f0 {
     /* 000 */ struct Unk020634f4 *mUnk_00;
     /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
+    /* 1d4 */ struct UnkStruct_0200ab40 *mUnk_1d4;
     /* 1d8 */ u8 pad_1d8[0x7c];
     /* 254 */ s32 mUnk_254;
     /* 258 */ u8 pad_258[0x8];
@@ -311,7 +311,7 @@ struct Unk020643f0 {
 };
 
 void func_020643f0(struct Unk020643f0 *a0, s32 a1) {
-    s32 v1;
+    struct UnkStruct_0200ab40 *v1;
     s32 v2;
 
     a0->mUnk_2ac = a1;

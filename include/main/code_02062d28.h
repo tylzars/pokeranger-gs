@@ -331,7 +331,7 @@ public:
     s32 func_02063894(u8 *a1);
     void *func_020639a4(s32 a1);
     void func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    s32 func_02063570(s32 a1);
+    struct UnkStruct_0200ab40 *func_02063570(s32 a1);
 
     /* 014 */ struct Unk02063a0cB *mUnk_14;
     /* 018 */ s32 mUnk_18;

@@ -831,7 +831,7 @@ s32 CCommuFieldUpperNormal::func_0204dc60() {
     }
     mUnk_29c->func_02016f68(1, 0x3a, mUnk_f0[4], 0);
     mUnk_29c->func_02016fb8(1, 0x3a, 1);
-    mUnk_f0[5] = (void *) mUnk_29c->func_02017120(1, 0x3a);
+    mUnk_f0[5] = (struct UnkStruct_0200ab40 *) mUnk_29c->func_02017120(1, 0x3a);
     return 1;
 }
 
@@ -865,7 +865,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     s32 v5 = v3->func_020443e8((s16) v4->mUnk_08);
     if (v5 != mUnk_128[a1]) {
         mUnk_148 = mUnk_148 | v2;
-        v6 = (UnkStruct_0200ab40 *) (mUnk_f0[a1]);
+        v6 = mUnk_f0[a1];
         v7 = (v5 << 2) + 0x4a;
         v8 = (v5 << 2) + 0xe49;
         v9 = (v5 << 2) + 0xe4b;
@@ -885,7 +885,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         return;
     }
     mUnk_148 = mUnk_148 | v2;
-    v13 = (UnkStruct_0200ab40 *) (mUnk_e0[a1]);
+    v13 = mUnk_e0[a1];
     v14 = (v12 << 2) + 0x7a;
     v15 = (v12 << 2) + 0xe79;
     v16 = (v12 << 2) + 0xe7b;

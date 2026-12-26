@@ -160,8 +160,8 @@ public:
     /* 0d6 */ u8 pad_d6[0x2];
     /* 0d8 */ s32 mUnk_d8;
     /* 0dc */ s32 mUnk_dc;
-    /* 0e0 */ void *mUnk_e0[4];
-    /* 0f0 */ void *mUnk_f0[10];
+    /* 0e0 */ struct UnkStruct_0200ab40 *mUnk_e0[4];
+    /* 0f0 */ struct UnkStruct_0200ab40 *mUnk_f0[10];
     /* 118 */ s32 mUnk_118[4];
     /* 128 */ s32 mUnk_128[7];
     /* 144 */ s32 mUnk_144;

@@ -251,7 +251,7 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     func_020639d0();
 }
 
-s32 CTutorialManage::func_02063570(s32 a1) {
+struct UnkStruct_0200ab40 *CTutorialManage::func_02063570(s32 a1) {
     s32 free = -1;
     for (u32 i = 0; i < 8; i++) {
         if (free < 0 && mUnk_2c[i].mUnk_78 < 0) {
@@ -259,7 +259,7 @@ s32 CTutorialManage::func_02063570(s32 a1) {
         }
         if (a1 == mUnk_2c[i].mUnk_78) {
             if (mUnk_2c[i].mUnk_7c == 0) {
-                return (s32) &mUnk_2c[i];
+                return &mUnk_2c[i].mUnk_00;
             }
             return 0;
         }
