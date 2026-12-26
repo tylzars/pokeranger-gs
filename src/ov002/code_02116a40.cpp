@@ -261,7 +261,7 @@ struct Unkov002_02116704 {
     /* 0024 */ u8 pad_24[0x40];
     /* 0064 */ u8 mUnk_64[0x2388];
     /* 23ec */ u8 mUnk_23ec[0x190];
-    /* 257c */ Unkov003_0211e4dc mUnk_257c;
+    /* 257c */ CCaptureActorDataManage mUnk_257c;
     /* 25b4 */ struct Unk02010668 *mUnk_25b4[8];
     /* 25d4 */ s32 mUnk_25d4;
     /* 25d8 */ s32 mUnk_25d8;
@@ -288,8 +288,8 @@ void func_ov002_021172d0(struct Unkov002_02116704 *a0) {
 
     v1 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v1)->func_v4();
-    ((CActorDataManage *) &a0->mUnk_257c)->func_0200e588();
-    ((CActorDataManage *) &a0->mUnk_257c)->func_0200e4f0(0x20);
+    (&a0->mUnk_257c)->func_0200e588();
+    (&a0->mUnk_257c)->func_0200e4f0(0x20);
     v2 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v2)->func_v3(0x20);
     MI_CpuFill8(a0->mUnk_25b4, 0, 0x34);

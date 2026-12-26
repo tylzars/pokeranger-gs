@@ -179,7 +179,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     }
     v8 = (s32) (data_ov003_0211e4dc.mUnk_14 != 0 || data_ov003_0211e4dc.mUnk_34 != 0);
     if (v8 != 0) {
-        ((CActorDataManage *) &data_ov003_0211e4dc)->func_0200eb58();
+        (&data_ov003_0211e4dc)->func_0200eb58();
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
         func_ov003_02117248(this);
@@ -188,7 +188,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     if (v11 == 0) {
         return;
     }
-    ((CActorDataManage *) &mUnk_564)->func_0200eb58();
+    (&mUnk_564)->func_0200eb58();
 }
 
 void CSkyCaptureContext::func_v8() {

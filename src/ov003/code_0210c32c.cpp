@@ -857,14 +857,14 @@ public:
     }
 };
 
-void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, Unkov003_0211e4dc *a2) {
+void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2) {
     CSkyActor_0210d70c *actor = (CSkyActor_0210d70c *) a0;
     s32 v3;
     CSkyContext *v2;
 
     actor->mUnk_890 = (data_020bd508.mUnk_02 & 1) != 0;
     ((CSkyShadow *) actor)
-        ->func_ov003_0210a90c((Unkov003_0211e4dc *) a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02],
+        ->func_ov003_0210a90c((CCaptureActorDataManage *) a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02],
                               -0x100, 5);
     actor->mUnk_1e8 = 0;
     ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);

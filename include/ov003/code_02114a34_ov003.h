@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Unk01ff8050B;
 struct Unk020a1e78;
 struct Unkov003_02114a88;
@@ -58,4 +58,4 @@ struct Unkov003_02114a88 {
 void func_ov003_02114a88(struct Unkov003_02114a88 *a0);
 void func_ov003_02114a94(struct Unkov003_02114a88 *a0);
 void func_ov003_02114aac(u8 *a0);
-void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0211e4dc *a2);
+void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, CCaptureActorDataManage *a2);

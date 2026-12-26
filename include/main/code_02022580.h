@@ -81,7 +81,7 @@ struct Unkov003_02100998;
 class CSkyActor;
 struct Unkov003_0210dfd4;
 struct Unkov003_0210dfd4D;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Vec3;
 
 class CEnvEffectPrimTri;

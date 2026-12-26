@@ -121,7 +121,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
 
 struct Unk020b617c_23 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
-    /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
+    /* 0004 */ CCaptureActorDataManage *mUnk_04;
     /* 0008 */ struct Unk0204bb5cB **mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
@@ -651,7 +651,7 @@ struct Unk0202208c_21 {
 
 struct Unk020b617c_38 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
-    /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
+    /* 0004 */ CCaptureActorDataManage *mUnk_04;
     /* 0008 */ struct Unk0204bb5cB **mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;

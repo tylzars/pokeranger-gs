@@ -1795,9 +1795,9 @@ struct Unkov002_020d7d20_2 {
     /* 1dc4 */ u8 pad_1dc4[0x30];
     /* 1df4 */ s32 mUnk_1df4;
     /* 1df8 */ u8 pad_1df8[0x74];
-    /* 1e6c */ Unkov003_0211e4dc mUnk_1e6c;
+    /* 1e6c */ CCaptureActorDataManage mUnk_1e6c;
     /* 1ea4 */ u8 pad_1ea4[0x38];
-    /* 1edc */ Unkov003_0211e4dc mUnk_1edc;
+    /* 1edc */ CCaptureActorDataManage mUnk_1edc;
     /* 1f14 */ u8 pad_1f14[0x24];
     /* 1f38 */ class CActorManage *mUnk_1f38;
     /* 1f3c */ class CActorManage *mUnk_1f3c;
@@ -1823,7 +1823,7 @@ struct Unkov002_020d7d20_2 {
     /* 2268 */ u8 pad_2268[0x4c];
     /* 22b4 */ s32 mUnk_22b4;
     /* 22b8 */ u8 pad_22b8[0xc];
-    /* 22c4 */ Unkov003_0211e4dc mUnk_22c4;
+    /* 22c4 */ CCaptureActorDataManage mUnk_22c4;
     /* 22fc */ struct Unk02012ae0_31 mUnk_22fc;
     /* 2310 */ u8 pad_2310[0x6c];
     /* 237c */ struct Unk02012ae0_31 *mUnk_237c;
@@ -1838,9 +1838,9 @@ void CFieldContext::func_v10() {
     s32 v3;
     s32 v4;
 
-    ((CActorDataManage *) &a0->mUnk_1edc)->func_0200e978();
+    (&a0->mUnk_1edc)->func_0200e978();
     func_02012ae0((CActorManage *) &a0->mUnk_22fc);
-    ((CActorDataManage *) &a0->mUnk_22c4)->func_0200e978();
+    (&a0->mUnk_22c4)->func_0200e978();
     v1 = a0->mUnk_1f48;
     if (v1 != 0) {
         ((CFieldUpper *) v1)->func_ov002_021065e8();
@@ -1853,7 +1853,7 @@ void CFieldContext::func_v10() {
     func_02012ae0(a0->mUnk_1f3c);
     func_02012ae0(a0->mUnk_1f38);
     func_ov002_020e8f30((struct Unkov002_020e8f30 *) &data_ov002_02129248);
-    ((CActorDataManage *) &a0->mUnk_1e6c)->func_0200e978();
+    (&a0->mUnk_1e6c)->func_0200e978();
     v3 = a0->mUnk_1df4;
     if (v3 != 0) {
         delete (UnkStruct_020f8854 *) v3;

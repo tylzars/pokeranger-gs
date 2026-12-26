@@ -43,7 +43,7 @@ struct Unkov002_0210b5bcA;
 struct Unkov002_0210d3ecC;
 struct Unkov002_0210d3ecD;
 struct Unkov003_020e3874B;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Unkov026_020dcfac;
 
 struct Unk0200925c {
@@ -488,7 +488,7 @@ struct Unkov003_020e3874B {
 
 struct Unk020bd31c {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
-    /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
+    /* 0004 */ CCaptureActorDataManage *mUnk_04;
     /* 0008 */ struct Unk01ff8050B **mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
@@ -710,18 +710,6 @@ struct Unkov002_0210d3ecD {
     /* 51f */ u8 mUnk_51f;
     /* 520 */ u8 mUnk_520;
     /* 521 */ u8 mUnk_521;
-};
-
-struct Unkov003_0211e4dc {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
 };
 
 extern const struct Unk02096bac data_02096bac[];

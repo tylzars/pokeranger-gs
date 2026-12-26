@@ -38,7 +38,7 @@ struct Unkov003_020f8084;
 struct Unkov003_020f8084B;
 struct Unkov003_020f8770;
 
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Unkov003_020f1e6c {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x9];
@@ -376,7 +376,7 @@ public:
     virtual void func_v5(s32 a1, s32 a2);
     void func_02064068(struct UnkS32x2 *a1, s32 a2, s32 a3);
     void func_02064210(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_0206435c(struct Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
+    void func_0206435c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4);
 
     /* 25c */ s32 mUnk_25c;
     /* 260 */ s32 mUnk_260;
@@ -393,7 +393,7 @@ public:
     /* 28c */ s32 mUnk_28c;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ Unkov003_0211e4dc *mUnk_298;
+    /* 298 */ CCaptureActorDataManage *mUnk_298;
     /* 29c */ s32 mUnk_29c;
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ s32 mUnk_2a4;

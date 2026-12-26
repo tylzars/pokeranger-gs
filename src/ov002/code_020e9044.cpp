@@ -84,7 +84,7 @@ struct Unk02052da4_18 {
     /* 188 */ u8 pad_188[0x4];
     /* 18c */ struct Unk02053650 *mUnk_18c;
     /* 190 */ s32 mUnk_190;
-    /* 194 */ Unkov003_0211e4dc *mUnk_194;
+    /* 194 */ CCaptureActorDataManage *mUnk_194;
     /* 198 */ struct Unk02052e78B *mUnk_198;
     /* 19c */ struct Unk02053650B *mUnk_19c;
     /* 1a0 */ u8 mUnk_1a0[0x14];
@@ -100,7 +100,7 @@ struct Unk02052da4_18 {
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unk020517e8 *mUnk_1e0[2];
-    /* 1e8 */ Unkov003_0211e4dc mUnk_1e8;
+    /* 1e8 */ CActorDataManage mUnk_1e8;
     /* 220 */ u8 pad_220[0xc];
     /* 22c */ s32 mUnk_22c;
     /* 230 */ u8 pad_230[0x10];

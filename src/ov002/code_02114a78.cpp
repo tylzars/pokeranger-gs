@@ -130,7 +130,7 @@ void CCommuWaitingRoomContext::func_v17() {
     v1 = mUnk_56b8;
     v2 = 0;
     do {
-        ((CActorDataManage *) v1)->func_0200eb58();
+        (v1)->func_0200eb58();
         v2++;
         v1++;
     } while (v2 < 4);

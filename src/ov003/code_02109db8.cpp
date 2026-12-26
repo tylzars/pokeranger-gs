@@ -56,7 +56,7 @@ static inline s32 func_ov003_0210a16c_inline(Unkov003_0210a16cF *a0) {
 void CSkyActor::func_v2(s32 a1) {
     if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline((Unkov003_0210a16cF *) mUnk_224)) {
         struct UnkS32x3 *v1 =
-            (UnkS32x3 *) func_0200e61c((CActorDataManage *) mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
+            (UnkS32x3 *) func_0200e61c(mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 
         func_02010668(v1, 0);
@@ -229,7 +229,7 @@ void func_ov003_0210a74c(CSkyActor *a0, UnkS32x2 *a1, UnkS32x2 *a2) {
     a2->mUnk_04 = a2->mUnk_04 + ((s32) (((s64) v11 * v6 + 0x800) >> 12) + (s32) (((s64) v12 * v7 + 0x800) >> 12));
 }
 
-void CSkyShadow::func_ov003_0210a90c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
+void CSkyShadow::func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_224 = a1;
     mUnk_218 = a2;
     mUnk_21c = a3;

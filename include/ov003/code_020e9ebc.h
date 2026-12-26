@@ -11,7 +11,7 @@
 struct Unk02055e5cV;
 class CPokemonSkill;
 struct Unkov003_020e9ef8B;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Unk0205f25c;
 struct Unkov003_020ea56cV;
 

@@ -1581,7 +1581,7 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
     s32 i;
 
     if (t->mUnk_28bc.func_ov002_02115438_inline()) {
-        ((CActorDataManage *) &t->mUnk_28bc)->func_0200eb58();
+        (&t->mUnk_28bc)->func_0200eb58();
         return;
     }
     for (i = 0; i < 8; i++) {

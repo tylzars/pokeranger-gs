@@ -1041,9 +1041,9 @@ void CCaptureContext::func_v7() {
     if (::func_ov003_020d40cc(this)) {
         mUnk_08->func_v8();
         data_020b4da4.func_0201d6b4();
-        ((CActorDataManage *) &data_ov003_0211e4a4)->func_0200eb58();
+        (&data_ov003_0211e4a4)->func_0200eb58();
     }
-    ((CActorDataManage *) &data_ov003_0211e4dc)->func_0200eb58();
+    (&data_ov003_0211e4dc)->func_0200eb58();
     v2 = 0;
     v3 = data_ov003_0211e224.mUnk_0c;
     while (TRUE) {

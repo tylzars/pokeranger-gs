@@ -18,7 +18,7 @@ struct Unk02010668;
 
 class IDrawableListener;
 
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 class UnkStruct_02013d90 {
 public:
     UnkStruct_02013d90() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
@@ -175,7 +175,7 @@ public:
     }
     void func_02010980(UnkS32x2 *a1);
     void func_ov028_020db290();
-    void func_ov003_020f85e4(struct Unkov003_0211e4dc *a1);
+    void func_ov003_020f85e4(CCaptureActorDataManage *a1);
 
     /* 004 */ u32 mUnk_04_0 : 1;
     /* 004 */ u32 mUnk_04_1 : 1;

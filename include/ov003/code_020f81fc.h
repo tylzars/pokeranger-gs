@@ -13,7 +13,7 @@ class CCapturePichuSupport;
 struct Unkov003_020f8770V;
 struct Unkov003_020f872c_2;
 struct Unkov003_020f8668;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 struct Unkov003_020f8508_2;
 struct UnkStruct_020edb9cC;
 struct CPokemonSkillScriptManage;

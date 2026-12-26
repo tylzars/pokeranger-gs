@@ -74,7 +74,7 @@ struct Unkov003_0210ec64C {
 
 struct Unkov003_0210ec64D;
 
-void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
+void func_ov003_0210ec64(Unkov003_0210ec64 *a0, CCaptureActorDataManage *a1) {
     struct Unk02010668 *v1;
     u32 v2;
     struct Unkov003_0210ec64C *v3;
@@ -91,7 +91,7 @@ void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
     if (!a0->mUnk_08) {
         return;
     }
-    v1 = (Unk02010668 *) ((CActorDataManage *) a1)->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
+    v1 = (Unk02010668 *) (a1)->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
     a0->mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
     for (; v2 < a0->mUnk_04; v2++) {

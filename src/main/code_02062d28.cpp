@@ -277,7 +277,7 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
     func_020639b0(1);
     v1 = (CTutorialObject *) func_020639a4(a1);
-    (v1)->func_0206435c((Unkov003_0211e4dc *) mUnk_28, a2, 0xff, 5);
+    (v1)->func_0206435c((CCaptureActorDataManage *) mUnk_28, a2, 0xff, 5);
     v1->func_v5(1, 0);
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
@@ -362,7 +362,7 @@ void CTutorialManage::func_02063620() {
     struct Unk02063570 *p = (struct Unk02063570 *) (s32) this;
     CActorDataManage *v1 = (this)->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
-        ((CActorDataManage *) v1)->func_0200eb58();
+        (v1)->func_0200eb58();
     }
     for (u32 i = 0; i < 8; i++) {
         if (p->mUnk_2c[i].mUnk_7c == 1 && p->mUnk_2c[i].mUnk_00[0].done() && p->mUnk_2c[i].mUnk_00[1].done() &&
@@ -496,10 +496,10 @@ CTutorialObject::CTutorialObject() {
 }
 
 void CTutorialObject::func_v2(s32 a1) {
-    s32 b1 = a1;
-    Unkov003_0211e4dc *v1;
+    s32 b1 = (s32) a1;
+    CCaptureActorDataManage *v1;
     s32 v2;
-    s32 v3;
+    struct Unk0200ed34 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -510,7 +510,7 @@ void CTutorialObject::func_v2(s32 a1) {
         v4 = v2 != 0 || (v3 = v1->mUnk_34) != 0;
         if (v4 == 0) {
             func_02010668(
-                (void *) ((Unk02010668 *) func_0200e61c((CActorDataManage *) v1, mUnk_29c, mUnk_2a0, mUnk_2a4)), 0);
+                (void *) ((Unk02010668 *) func_0200e61c(v1, mUnk_29c, mUnk_2a0, mUnk_2a4)), 0);
             func_v5(mUnk_264, 1);
             mUnk_260 = mUnk_260 & ~2;
         }
@@ -726,7 +726,7 @@ void CTutorialObject::func_02064308() {
     mUnk_13c = v3;
 }
 
-void CTutorialObject::func_0206435c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
+void CTutorialObject::func_0206435c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
     CTutorialObject *self = this;
     s32 v1;
 

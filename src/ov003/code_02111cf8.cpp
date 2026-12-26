@@ -156,7 +156,7 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
             if (v5 && !v5->mUnk_04_0) {
                 v6 = &a0->mUnk_18[a4];
                 ((CSkyShadow *) v5)
-                    ->func_ov003_0210a90c((Unkov003_0211e4dc *) &data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
+                    ->func_ov003_0210a90c((CCaptureActorDataManage *) &data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
                 v5->func_v5(1, 0);
                 v5->func_ov003_021125a0();
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;

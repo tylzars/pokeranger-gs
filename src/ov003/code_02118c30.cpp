@@ -88,13 +88,13 @@ void CStaffrollContext::func_v4() {
 
 void CStaffrollContext::InitBase(s32 a1) {
     s32 v1;
-    struct Unkov003_0211e4dc *v3;
+    CCaptureActorDataManage *v3;
     u32 v4;
 
     data_020b6468.func_02022f5c();
-    mUnk_d24.func_ov003_0210bb3c();
-    v3 = (Unkov003_0211e4dc *) &mUnk_e08;
-    func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (Unkov003_0211e4dc *) v3);
+    ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bb3c();
+    v3 = (CCaptureActorDataManage *) &mUnk_e08;
+    func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (CCaptureActorDataManage *) v3);
     func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0, (Unk02009064 *) func_ov003_021019e8(0x25d8));
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
@@ -134,7 +134,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     }
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);
-    ((CActorDataManage *) v3)->func_0200e724(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
+    (v3)->func_0200e724(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
     data_020aa2d4->func_02002960(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -179,7 +179,7 @@ void func_ov003_021193dc(s32 a0) {
     func_0200650c((CBGText *) (a0 + 0x4c));
 }
 
-static inline s32 func_ov003_02118cf8_inline(Unkov003_0211e4dc *a0) {
+static inline s32 func_ov003_02118cf8_inline(CCaptureActorDataManage *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
@@ -207,9 +207,9 @@ void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {
         mUnk_2278 = 0;
     }
-    struct Unkov003_0211e4dc *v1 = (Unkov003_0211e4dc *) &mUnk_e08;
+    CCaptureActorDataManage *v1 = (CCaptureActorDataManage *) &mUnk_e08;
     if (func_ov003_02118cf8_inline(v1)) {
-        ((CActorDataManage *) &mUnk_e08)->func_0200eb58();
+        (&mUnk_e08)->func_0200eb58();
     }
 }
 

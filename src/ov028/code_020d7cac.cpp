@@ -475,7 +475,7 @@ struct Unkov028_020d2924_5 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
     /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc mUnk_17c;
+    /* 17c */ CCaptureActorDataManage mUnk_17c;
     /* 1b4 */ u8 mUnk_1b4[0x10];
     /* 1c4 */ s32 mUnk_1c4;
     /* 1c8 */ s32 mUnk_1c8;
@@ -1353,7 +1353,7 @@ struct Unkov028_020d2924_3 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
     /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc mUnk_17c;
+    /* 17c */ CCaptureActorDataManage mUnk_17c;
     /* 1b4 */ u8 mUnk_1b4[0x10];
     /* 1c4 */ s32 mUnk_1c4;
     /* 1c8 */ s32 mUnk_1c8;
@@ -1383,7 +1383,7 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
     s32 v3;
     s32 v4;
 
-    ((CActorDataManage *) &a1->mUnk_17c)->func_0200e978();
+    (&a1->mUnk_17c)->func_0200e978();
     ((CDemoTextureDataManage *) a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0((s32 *) a1->mUnk_178);

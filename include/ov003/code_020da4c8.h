@@ -10,7 +10,7 @@ struct Unkov003_020daff8W;
 struct Unkov003_020daff8X;
 struct Unkov003_020daff8Y;
 struct Unkov003_020daff8Z;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 
 struct Unkov003_020daff8W {
     /* 0000 */ struct Unkov003_020daff8Z *mUnk_00;

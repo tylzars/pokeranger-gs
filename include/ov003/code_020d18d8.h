@@ -100,7 +100,7 @@ class CCaptureCommandManage;
 struct Unkov003_0211e224;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 
 struct Unk0205b1f8B {
     /* 0 */ struct Unk01ff8050B *mUnk_00;
@@ -264,7 +264,7 @@ struct Unkov003_020ea02c {
     /* 2dc */ struct Unkov003_020ec630 *mUnk_2dc;
     /* 2e0 */ struct Unk01ff8050B *mUnk_2e0;
     /* 2e4 */ u8 pad_2e4[0x1d0];
-    /* 4b4 */ struct Unkov003_0211e4dc mUnk_4b4;
+    /* 4b4 */ CActorDataManage mUnk_4b4;
     /* 4ec */ struct Unkov003_020eb4f4 *mUnk_4ec;
     /* 4f0 */ struct Unkov003_020eae54 *mUnk_4f0;
     /* 4f4 */ struct Unkov003_020ea02cB *mUnk_4f4;
@@ -286,7 +286,7 @@ struct Unkov003_020ead48 {
     /* 014 */ struct Unkov003_020ebd18 mUnk_14;
     /* 1e8 */ u8 pad_1e8[0xccc];
     /* eb4 */ CCapturePlayer *mUnk_eb4;
-    /* eb8 */ struct Unkov003_0211e4dc *mUnk_eb8;
+    /* eb8 */ CCaptureActorDataManage *mUnk_eb8;
     /* ebc */ struct Unkov003_020ec630B *mUnk_ebc;
     /* ec0 */ struct Unkov003_020ec630 *mUnk_ec0;
     /* ec4 */ struct Unkov003_020ebe90 *mUnk_ec4;

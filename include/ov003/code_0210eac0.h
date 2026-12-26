@@ -9,8 +9,8 @@ class CSkyEnvEffectManage;
 struct Unkov003_0210eda8_2;
 struct Unkov003_0210f230_3;
 struct Unkov003_0210ec64;
-struct Unkov003_0211e4dc;
-void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc *a1);
+class CCaptureActorDataManage;
+void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, CCaptureActorDataManage *a1);
 
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"

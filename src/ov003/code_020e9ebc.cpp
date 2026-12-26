@@ -185,7 +185,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
     v1 = a0->mUnk_23;
     switch (v1) {
         case 1:
-            if (((CActorDataManage *) &a0->mUnk_4b4)->func_0200eb58() == 0) {
+            if ((&a0->mUnk_4b4)->func_0200eb58() == 0) {
                 return 0;
             }
             v2 = (s32) func_0200e61c(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);

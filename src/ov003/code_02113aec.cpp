@@ -123,7 +123,7 @@ void func_ov003_02113f74(s32 a0) {
     ((UnkStruct_02113da0 *) a0)->mUnk_1d4.func_ov003_02115c50();
 }
 
-void UnkStruct_02113da0::func_ov003_02113f84(struct Unkov003_0211e4dc *a1) {
+void UnkStruct_02113da0::func_ov003_02113f84(CCaptureActorDataManage *a1) {
     mUnk_1d4.func_ov003_02115c60((Unk0200e61cY *) a1);
 }
 

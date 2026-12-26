@@ -14,7 +14,7 @@ struct Unkov002_020eddf0Z;
 struct Unkov002_020ede30Z;
 struct Unkov002_020ede70Z;
 struct Unkov002_020ef8e8Z;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 
 class CFieldTargetObjectSwitchPress : private CFieldTargetObject {
 public:

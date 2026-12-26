@@ -9,7 +9,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200d000.h"
 
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 
 struct Unk0200e688B_6;
 class CActorDataManage;

@@ -9,7 +9,7 @@ struct ScriptBlock;
 struct Unk02053650;
 struct Unk02055da8B;
 struct Unk02055da8C;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 class CActor;
 class CPokemonSkill;
 class UnkStruct_02053858;

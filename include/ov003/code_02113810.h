@@ -10,7 +10,7 @@ class UnkStruct_02113da0;
 
 struct Unk020a1e78;
 class CSkyUpperFreeMap;
-struct Unkov003_0211e4dc;
+class CCaptureActorDataManage;
 
 class CSkyUpperEventFlight : public CSkyUpperFreeFlight {
 public:
