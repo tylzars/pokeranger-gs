@@ -228,5 +228,3 @@ void ExecLoadCommand(LoadCommand *v1) {
         v2->mPrepareFlag = 1;
     }
 }
-
-OSMutex sDecodeMutex;

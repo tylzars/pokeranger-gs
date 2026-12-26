@@ -6031,11 +6031,11 @@ sCurrent kind:bss(size=0x4) addr:0x020c55f0
 sWaveArcHeader kind:bss(size=0x3c) addr:0x020c55f4
 data_020c5630 kind:bss addr:0x020c5630
 sFreeCommandList kind:bss addr:0x020c563c
-sDecodeMutex kind:bss(size=0x18) addr:0x020c5648
+sDecodeMutex kind:bss addr:0x020c5648
 sCommandPool kind:bss addr:0x020c5660
 sStrmThread kind:bss addr:0x020c57e0
-sStrmPlayer kind:bss addr:0x020c5ccc
-sDecodeBufferStorage kind:bss addr:0x020c62a0
+sStrmPlayer kind:bss(size=0x5d0) addr:0x020c5ccc
+sDecodeBufferStorage kind:bss(size=0x200) addr:0x020c62a0
 gSavedDispMode kind:bss addr:0x020c64a0
 gVramLockId kind:bss(size=0x2) addr:0x020c64a2
 gVramBankMasks kind:bss(size=0x1a) addr:0x020c64a4

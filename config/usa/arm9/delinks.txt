@@ -1477,6 +1477,7 @@ libs/NitroSystem/snd/src/code_0206f00c.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206f520.c:
     .text       start:0x0206f520 end:0x0206f624
+    .bss        start:0x020c5630 end:0x020c64a0
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206f624.c:
@@ -1504,7 +1505,6 @@ src/main/code_0206ffcc.cpp:
 src/main/code_020702e4.cpp:
     .text       start:0x020702e4 end:0x02070b0c
     .rodata     start:0x0209ca80 end:0x0209cb44
-    .bss        start:0x020c5648 end:0x020c5660
 
 // provisional: file name and boundaries
 src/main/code_02070b0c.cpp:

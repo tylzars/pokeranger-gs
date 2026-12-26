@@ -3,9 +3,11 @@
 #include "code_0206df8c.h"
 #include "code_0206f624.h"
 
+struct Unk020c5630 data_020c5630;
+
 NNSFndList sFreeCommandList;
 
-struct Unk020c5630 data_020c5630;
+OSMutex sDecodeMutex;
 
 NNSSndStrmPlayer sStrmPlayer[4];
 
@@ -33,7 +35,7 @@ s32 StartStrmThread();
 #pragma optimization_level 2
 
 struct Unk020c5660 sCommandPool[8];
-u8 sDecodeBufferStorage[512];
+u8 sDecodeBufferStorage[512] __attribute__((aligned(32)));
 
 void InitStrmPlayers(s32 a0, s32 a1) {
     s32 i;
