@@ -59,65 +59,37 @@ void CFieldUpperMap::func_v5(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_9c = (u16 *) func_02001180(mUnk_c8 << 1);
 }
 
-struct Unk02040ff8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x14];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x20];
-    /* 40 */ u8 mUnk_40[0x14];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x8];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x8];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x8];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ u8 pad_8c[0x8];
-    /* 94 */ u16 mUnk_94;
-    /* 96 */ u8 pad_96[0xa];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-};
-
 static inline s32 isDone02040ff8(s32 x) {
     return x == 5;
 }
 s32 CFieldUpperMap::func_v3(s32 a1, s32 a2, s32 a3) {
-    struct Unk02040ff8 *a0 = (struct Unk02040ff8 *) this;
     s32 v1;
 
-    v1 = a0->mUnk_a4;
+    v1 = mUnk_a4;
     switch (v1) {
         case 0:
-            a0->mUnk_04 = a2 | (a1 * 0x4);
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8b8((void *) a0->mUnk_08, 0x234d, 0);
-            a0->mUnk_a4 = 1;
+            mUnk_04.mUnk_00 = a2 | (a1 * 0x4);
+            mUnk_04.func_0200a8b8(&mUnk_04.mUnk_04, 0x234d, 0);
+            mUnk_a4 = 1;
         case 1:
-            if (!isDone02040ff8(a0->mUnk_1c)) {
+            if (!isDone02040ff8(mUnk_04.mUnk_04.mUnk_14)) {
                 break;
             }
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8b8((void *) a0->mUnk_40, 0x234c, 0);
-            a0->mUnk_a4 = 2;
+            mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, 0x234c, 0);
+            mUnk_a4 = 2;
         case 2:
-            if (!isDone02040ff8(a0->mUnk_54)) {
+            if (!isDone02040ff8(mUnk_04.mUnk_3c.mUnk_14)) {
                 break;
             }
             DC_StoreAll();
-            a0->mUnk_94 = a3;
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a910(0, 0, 0);
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200aa00(0, a3 * 0x20, 0x80);
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8e0();
-            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a900();
-            a0->mUnk_a4 = 3;
-            ((CFieldUpperMap *) a0)->func_020417fc(a0->mUnk_a8, a0->mUnk_ac);
-            a0->mUnk_a0 = -1;
+            mUnk_94 = a3;
+            mUnk_04.func_0200a910(0, 0, 0);
+            mUnk_04.func_0200aa00(0, a3 * 0x20, 0x80);
+            mUnk_04.func_0200a8e0();
+            mUnk_04.func_0200a900();
+            mUnk_a4 = 3;
+            func_020417fc(mUnk_a8, mUnk_ac);
+            mUnk_a0 = -1;
         case 3:
             return 1;
     }
@@ -132,26 +104,15 @@ void CFieldUpperMap::func_v8(s32 a1) {
     mUnk_a0 = a1;
 }
 
-struct Unk02041140 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ u8 mUnk_24[0x14];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0x20];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0x38];
-    /* 98 */ s32 mUnk_98;
-};
-
 s32 CFieldUpperMap::func_v9() {
-    struct Unk02041140 *a0 = (struct Unk02041140 *) this;
     s32 v1;
 
-    v1 = a0->mUnk_38 == 5;
+    v1 = mUnk_04.mUnk_20.mUnk_14 == 5;
     if (v1 == 0) {
         return 0;
     }
-    a0->mUnk_5c = (int) (func_0200d52c((struct Unk0200d52c *) a0->mUnk_24));
-    a0->mUnk_98 = 0;
+    mUnk_5c = (struct Unk020417a4Z *) func_0200d52c((struct Unk0200d52c *) &mUnk_04.mUnk_20);
+    mUnk_98 = 0;
     return 1;
 }
 

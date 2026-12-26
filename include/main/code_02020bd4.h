@@ -6,13 +6,6 @@ struct Unk020b617c_24;
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020023ac.h"
 
-struct Unk02021700;
-struct Unk020215a8Z;
-struct Unk02021394W;
-struct Unk02021070W;
-struct Unk02020f70;
-struct Unk0201fcec;
-struct Unk02020d98Z;
 struct Unk02010668;
 struct Unk02021350Y;
 struct Unk02021700B;
@@ -41,14 +34,10 @@ class UnkStruct_0202172c {
 public:
     UnkStruct_0202172c();
     ~UnkStruct_0202172c();
-    /* 0 */ u8 pad_00[0x28];
+    /* 00 */ struct Unk02005fc4Z *mUnk_00;
+    /* 04 */ u8 pad_04[0x24];
 };
 
-void func_02020d98(struct Unk02020d98Z *a0);
-void func_02020ed0(struct Unk0201fcec *a0);
-void func_02020f70(struct Unk02020f70 *a0, s32 a1);
-void func_02021070(struct Unk02021070W *a0);
-struct Unk02010668 *func_020212f8(s32 a0, s32 a1, s32 a2);
 s32 func_02021658(void);
 s32 func_02021660(void);
 s32 func_02021668(void);

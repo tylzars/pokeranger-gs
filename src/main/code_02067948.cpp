@@ -25,14 +25,6 @@ extern "C" s32 func_02072c5c(s32 a0, s32 a1);
 u8 data_020a97fc[4] = "Ptr";
 
 // the object behind the handle the table functions data_020a96b0[17..22] are given
-struct IUnk02067768 {
-    virtual void func_v0() = 0;
-    virtual void func_v1(void *a1, s32 a2) = 0;
-    virtual void func_v2() = 0;
-    virtual void func_v3() = 0;
-    virtual void func_v4(s32 a1, void *a2, s32 a3) = 0;
-    virtual void func_v5() = 0;
-};
 
 struct Unk02067818_2 {
     /* 00 */ struct Unk02067818B_2 *mUnk_00;

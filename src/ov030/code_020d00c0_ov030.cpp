@@ -33,7 +33,7 @@
 #include "main/code_020646d4.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "main/code_020096fc.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "code_02074f54.h"
 #include "code_02094ec4.h"

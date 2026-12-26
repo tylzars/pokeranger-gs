@@ -2,7 +2,7 @@
 #include "code_02079d64.h"
 #include "code_0229f3d4.h"
 #include "code_0229f740.h"
-#include "code_022a33fc.h"
+#include "tcp_ip_stack.h"
 #include "wifi_stack_bridge.h"
 
 u32 func_ov004_022a4f1c(const char *name);

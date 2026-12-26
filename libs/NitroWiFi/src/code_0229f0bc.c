@@ -1,9 +1,8 @@
 #include "types.h"
 #include "code_0229f1ec.h"
 #include "code_0229f290.h"
-#include "code_022a3c48.h"
+#include "tcp_ip_stack.h"
 #include "code_020776b4.h"
-#include "code_022a3454.h"
 
 void func_ov004_022a36bc(void);
 

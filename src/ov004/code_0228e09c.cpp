@@ -16,7 +16,7 @@
 #include "ov004/connect.h"
 #include "ov004/code_0229030c.h"
 #include "ov004/code_0226c000.h"
-#include "code_0226c6d4.h"
+#include "code_0226c57c.h"
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228e37c.h"
 #include "mi_memory.h"

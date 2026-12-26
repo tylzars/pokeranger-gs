@@ -13,7 +13,7 @@
 #include "ov009/code_020d219c.h"
 #include "main/code_02016094.h"
 #include "main/code_020096fc.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "main/code_02009488.h"
 #include "code_02073ec4.h"

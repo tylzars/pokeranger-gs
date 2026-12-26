@@ -18,7 +18,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_0211ccb8.h"
 #include "main/code_020096fc.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "main/code_0201c47c.h"
 #include "code_020744a4.h"

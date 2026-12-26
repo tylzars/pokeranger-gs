@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "access_point_manager.h"
-#include "code_0226c6d4.h"
+#include "code_0226c57c.h"
 #include "code_020788a0.h"
 
 // Values of the type argument of func_ov004_0226d9f0: which access points the scan list is made from.

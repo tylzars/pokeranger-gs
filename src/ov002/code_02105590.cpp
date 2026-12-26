@@ -97,7 +97,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
             }
         }
     }
-    v7 = func_02021700((struct Unk02021700 *) (a1 + 0x1fb8));
+    v7 = func_02021700((CScriptData *) (a1 + 0x1fb8));
     if (v7) {
         v8 = a0->mUnk_14;
         switch (v8) {

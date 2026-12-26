@@ -16,12 +16,6 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-struct Unkov004_022f2d06 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06 *mUnk_08;
-};
-
 s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     CMapPlacementDataLayerWallAttribute *a0 = this;
     s32 v2;
@@ -32,10 +26,10 @@ s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     s32 sp4;
     s16 sp0;
 
-    ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, &sp10, 4);
-    ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 4, &spc, 4);
-    ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 8, &sp8, 4);
-    ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 0xc, &sp4, 4);
+    MI_CpuCopy8(a1, &sp10, 4);
+    MI_CpuCopy8(a1 + 4, &spc, 4);
+    MI_CpuCopy8(a1 + 8, &sp8, 4);
+    MI_CpuCopy8(a1 + 0xc, &sp4, 4);
     a1 += 0x10;
     a0->mUnk_04 = spc;
     a0->mUnk_08 = sp8;
@@ -45,7 +39,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     v2 = 0;
     if (spc > 0) {
         do {
-            ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, (&sp0), 2);
+            MI_CpuCopy8(a1, (&sp0), 2);
             v4 = sp0;
             a1 += 2;
             if (v4 < 0 || v4 >= 0x42) {

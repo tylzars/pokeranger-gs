@@ -109,7 +109,7 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
 
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     ((UnkStruct_0201fa34 *) mUnk_0c)->func_0201fd58();
-    func_0201fcec((struct Unk0201fcec_2 *) mUnk_0c);
+    func_0201fcec(mUnk_0c);
     v1 = (UnkStruct_0201fa34 *) mUnk_0c;
     if (v1) {
         delete v1;

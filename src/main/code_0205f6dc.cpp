@@ -1,5 +1,5 @@
 #include "main/code_0205f6dc.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073ec4.h"
 #include "main/code_02009488.h"
 #include "main/code_020096fc.h"

@@ -1,7 +1,6 @@
 #include "code_02085c18.h"
 #include "code_02079d64.h"
 #include "code_02084924.h"
-#include "code_02084ac0.h"
 
 s32 func_02085c18(WirelessMessageCallback a0, ScanExParam *a1) {
     s32 v1;

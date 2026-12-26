@@ -21,6 +21,8 @@ struct Unk0202f1a4E {
     /* 18 */ s32 mUnk_18;
 };
 
+struct Unk02026a20;
+
 class CEnvEffectEmitterBase {
 public:
     CEnvEffectEmitterBase();
@@ -67,12 +69,9 @@ public:
     /* 7c */ s32 mUnk_7c;
     /* 80 */ u8 pad_80[0x4];
     /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ u8 pad_8c[0xc];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[0xc];
-    /* a8 */ struct Unk0202f5f4 *mUnk_a8;
-    /* ac */ u8 pad_ac[0xc];
+    /* 88 */ struct Unk02026a20 *mUnk_88[4];
+    /* 98 */ struct Unk02026a20 *mUnk_98[4];
+    /* a8 */ struct Unk0202f5f4 *mUnk_a8[4];
     /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
     /* c0 */ u8 pad_c0[0x8];

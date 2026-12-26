@@ -126,14 +126,6 @@ struct B6ee8 {
     s32 mUnk_68;
     u8 pad_6c[0x38];
 };
-struct V6ee8 {
-    s32 x;
-    s32 y;
-};
-struct C6ee8 {
-    u8 pad_00[0x41];
-    u8 mUnk_41;
-};
 struct S6ee8 {
     void *v;
 };

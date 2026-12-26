@@ -16,34 +16,21 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-struct Unkov004_022f2d06 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06 *mUnk_08;
-};
-
-struct Unk0204058c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 CMapPlacementDataLayerEventRect::func_v3(u8 *a1) {
-    struct Unk0204058c *a0 = (struct Unk0204058c *) this;
     s32 v2;
     s32 sp0;
 
-    ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, &sp0, 4);
+    MI_CpuCopy8(a1, &sp0, 4);
     a1 += 4;
-    a0->mUnk_08 = (s32) func_020010ec(sp0 * 0xa, 4);
+    mUnk_08 = (struct Unk0204058cRect *) func_020010ec(sp0 * 0xa, 4);
     v2 = 0;
-    a0->mUnk_04 = sp0;
+    mUnk_04 = sp0;
     for (; v2 < sp0; a1 += 0xa, v2++) {
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, a0->mUnk_08 + v2 * 0xa, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 2, a0->mUnk_08 + v2 * 0xa + 2, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 4, a0->mUnk_08 + v2 * 0xa + 4, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 6, a0->mUnk_08 + v2 * 0xa + 6, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 8, a0->mUnk_08 + v2 * 0xa + 8, 2);
+        MI_CpuCopy8(a1, &mUnk_08[v2].mUnk_00[0], 2);
+        MI_CpuCopy8(a1 + 2, &mUnk_08[v2].mUnk_00[1], 2);
+        MI_CpuCopy8(a1 + 4, &mUnk_08[v2].mUnk_00[2], 2);
+        MI_CpuCopy8(a1 + 6, &mUnk_08[v2].mUnk_00[3], 2);
+        MI_CpuCopy8(a1 + 8, &mUnk_08[v2].mUnk_00[4], 2);
     }
     return 1;
 }

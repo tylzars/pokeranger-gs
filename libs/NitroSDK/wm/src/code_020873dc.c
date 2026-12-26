@@ -1,6 +1,5 @@
 #include "code_020873dc.h"
 #include "code_02084924.h"
-#include "code_02084ac0.h"
 
 WMArm9Buf *func_02084ab0(void);
 

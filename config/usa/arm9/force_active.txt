@@ -1,6 +1,7 @@
 # Data symbols the original link kept although nothing references them.
 OS_DisableProtectionUnit
 SoftFloatNan
+data_020a9b20
 # Objects no code refers to, between the ranges of two files: here until a file holds them.
 data_020b6454
 data_020c1534

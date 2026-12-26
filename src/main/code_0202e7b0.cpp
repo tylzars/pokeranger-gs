@@ -134,23 +134,13 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
     *a4 = (b60.y >> 0xc) + 0x58;
 }
 
-struct Unk0202ea08B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk0202ea08C_2 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
 void CEnvEffectStormEdge::func_0202ea08() {
-    struct Unk0202ea08B *v1;
+    Unk020292c4C *v1;
     Unk020292c4B *v2;
     s32 v3;
-    struct Unk0202ea08C_2 *v4;
+    struct Unk0202ea08C *v4;
     s32 v5;
-    struct Unk0202ea08C_2 *v9;
+    struct Unk0202ea08C *v9;
     s16 sp16;
     s16 sp14;
     u8 sp18[20];
@@ -158,21 +148,21 @@ void CEnvEffectStormEdge::func_0202ea08() {
     func_020765e4((struct Unk0207638cB *) sp18, mUnk_28[0], mUnk_f8);
     func_02074ddc(sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
     func_02074cc8(sp18, 0x7fff);
-    v1 = (Unk0202ea08B *) mUnk_a4;
+    v1 = mUnk_a4;
     func_02074e70(sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
-    v2 = (Unk020292c4B *) mUnk_a0;
+    v2 = mUnk_a0;
     func_02074e1c(sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
     func_02074ea8(sp18, 3);
     func_02074cec(sp18, 0, 0);
     v3 = (s32) ((((s64) (mUnk_84 << 0xc) << 0xc) / (s64) (mUnk_f4 / 2)));
-    v4 = (Unk0202ea08C_2 *) (mUnk_f0);
-    func_0202e8fc(((Unk0202ea08C_2 *) (mUnk_f0))->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+    v4 = mUnk_f0;
+    func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
     func_02074d30(sp18, sp16, sp14, 0);
     v5 = 1;
     if (mUnk_f4 > 1) {
         do {
             func_02074cec(sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0, MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
-            v9 = (Unk0202ea08C_2 *) (mUnk_f0);
+            v9 = mUnk_f0;
             func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
             func_02074d6c(sp18, sp16, sp14);
             v5++;
@@ -183,7 +173,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
 }
 
 void CEnvEffectStormEdge::func_v9() {
-    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v9();
+    CEnvEffectBase::func_v9();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;

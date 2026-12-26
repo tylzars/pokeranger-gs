@@ -1,7 +1,6 @@
 #include "code_02085f5c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02084924.h"
-#include "code_02084ac0.h"
 
 WMArm9Buf *func_02084ab0(void);
 

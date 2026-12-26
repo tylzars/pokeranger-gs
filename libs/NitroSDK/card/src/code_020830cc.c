@@ -4,25 +4,91 @@
 #include "code_0207781c.h"
 #include "code_020792f0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02083370.h"
 
-void CARDi_LockResource(u32 a0, u32 a1) {
-    struct Unk020c86a0 *v1;
-    s32 v2;
-
-    v1 = &gAccessState;
-    v2 = OS_DisableInterrupts();
-    if (v1->mUnk_08 == a0) {
-        if (v1->mUnk_18 != a1) {
+void CARDi_LockResource(u32 id, u32 target) {
+    CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
+    u32 e = OS_DisableInterrupts();
+    if (common->mLockOwner == id) {
+        if (common->mLockTarget != target) {
             func_020793c0();
         }
     } else {
-        while (v1->mUnk_08 != -3) {
-            OS_SleepThread((OSThreadQueue *) (&v1->mUnk_10));
+        while (common->mLockOwner != CARD_OWNER_NONE) {
+            OS_SleepThread(&common->mLockQueue);
         }
-        v1->mUnk_08 = a0;
-        v1->mUnk_18 = a1;
+        common->mLockOwner = id;
+        common->mLockTarget = target;
     }
-    v1->mUnk_0c++;
-    v1->mUnk_00->mUnk_00 = 0;
-    OS_RestoreInterrupts(v2);
+    common->mLockRef++;
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(e);
+}
+
+CARDiCommon gAccessState __attribute__((aligned(32)));
+u32 data_020c88c0[0x100];
+
+CardCommandArg data_020c8640;
+void MI_CpuCopy8(const void *src, void *dest, u32 size);
+void DC_FlushRange(const void *addr, u32 size);
+void OS_WakeupThreadDirect(OSThread *thread);
+void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+void CARDi_TaskThread(void *arg);
+void CARDi_OnFifoRecv(int tag, u32 data, BOOL err);
+void MIi_CpuClearFast(u32 data, void *dest, u32 size);
+void func_02083314(u32 a0);
+void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
+OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
+OSIntrMode OS_DisableInterrupts(void);
+void func_020793c0(void);
+void OS_WakeupThread(OSThreadQueue *queue);
+
+void CARDi_UnlockResource(u32 id, u32 target) {
+    CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
+    u32 e = OS_DisableInterrupts();
+    u32 n;
+    if (common->mLockOwner != id || common->mLockRef == 0) {
+        func_020793c0();
+    } else {
+        if (common->mLockTarget != target) {
+            func_020793c0();
+        }
+        n = common->mLockRef - 1;
+        common->mLockRef = n;
+        if (n == 0) {
+            common->mLockOwner = CARD_OWNER_NONE;
+            common->mLockTarget = 0;
+            OS_WakeupThread(&common->mLockQueue);
+        }
+    }
+    common->mCmd->mResult = 0;
+    OS_RestoreInterrupts(e);
+}
+
+void CARDi_InitCommon(void) {
+    CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;
+    common->mLockOwner = CARD_OWNER_NONE;
+    common->mLockRef = 0;
+    common->mLockTarget = 0;
+    common->mCmd = &data_020c8640;
+    MIi_CpuClearFast(0, &data_020c8640, sizeof(data_020c8640));
+    DC_FlushRange(&data_020c8640, 0x60);
+    common->mFlushThresholdIc = -1;
+    common->mFlushThresholdDc = -1;
+    if (!IsBootType2()) {
+        MI_CpuCopy8(&SYSTEM_WORK_PTR->mRomHeader, (void *) 0x27ffa80, 0x160);
+    }
+    common->mPriority = 4;
+    common->mLockQueue.mTail = 0;
+    common->mLockQueue.mHead = 0;
+    common->mBusyQ.mTail = 0;
+    common->mBusyQ.mHead = 0;
+    OS_CreateThread(&common->mThread, CARDi_TaskThread, 0, data_020c88c0 + 0x100, sizeof(data_020c88c0),
+                    common->mPriority);
+    OS_WakeupThreadDirect(&common->mThread);
+    PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
+    if (IsBootType2()) {
+        return;
+    }
+    func_02083314(1);
 }

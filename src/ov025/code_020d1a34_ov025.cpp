@@ -461,14 +461,13 @@ void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {
 
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    func_02066e08((u8 *) &a0->mUnk_30, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), (u8 *) "init",
-                  0);
+    func_02066e08((u8 *) &a0->mUnk_30, (struct Unk02021700B *) func_02021700((CScriptData *) a0), (u8 *) "init", 0);
     func_ov025_020d25c8(a0, (s8 *) "main");
 }
 
 void func_ov025_020d25c8(struct Unkov025_020d25f8 *a0, s8 *a1) {
     ((UnkStruct_02065970 *) &a0->mUnk_30)->func_02065970();
-    func_020667e0(&a0->mUnk_30, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
+    func_020667e0(&a0->mUnk_30, (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov025_020d25f8(struct Unkov025_020d25f8 *a0) {

@@ -133,7 +133,7 @@ struct Unk02021700B *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
     if (v1[a1 - 0x411].mUnk_00 == 0) {
         return 0;
     }
-    return (struct Unk02021700B *) func_02021700((struct Unk02021700 *) v2->mUnk_04);
+    return (struct Unk02021700B *) func_02021700((CScriptData *) v2->mUnk_04);
 }
 
 void CFieldWildPokemonManage::func_v3() {

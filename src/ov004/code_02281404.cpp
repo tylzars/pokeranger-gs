@@ -12,7 +12,7 @@
 #include "ov004/code_0229768c.h"
 #include "ov004/code_02298698.h"
 #include "ov004/led_pattern_send.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02078934.h"
 #include "code_02078b28.h"
 #include "code_02072fbc.h"

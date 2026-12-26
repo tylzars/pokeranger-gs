@@ -7,12 +7,10 @@
 #include "code_020792f0.h"
 #include "code_02079d64.h"
 #include "code_02090f90.h"
-#include "code_022a33fc.h"
-#include "code_022a34b4.h"
+#include "tcp_ip_stack.h"
 #include "code_022a746c.h"
 #include "string.h"
 #include "code_02076f0c.h"
-#include "code_022a3454.h"
 #include "code_022a4f1c.h"
 
 u32 CPSMyIp;

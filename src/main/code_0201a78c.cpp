@@ -20,24 +20,6 @@
 #include "registers.h"
 
 // non-matching: size
-struct Ent_i {
-    s32 pad_00;
-    s32 mUnk_04;
-    u8 pad_08[0xc];
-    s32 mUnk_14;
-    s32 mUnk_18;
-    s32 mUnk_1c;
-    s32 mUnk_20;
-    s32 mUnk_24;
-    s32 mUnk_28;
-    u8 pad_2c[0x88];
-    s32 mUnk_b4;
-};
-struct Cnt_i {
-    u8 pad_00[0x30];
-    s32 mUnk_30;
-    s32 mUnk_34;
-};
 
 #pragma optimization_level 3
 

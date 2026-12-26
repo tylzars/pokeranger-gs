@@ -61,33 +61,6 @@ extern const u8 data_0209bffc[];
 extern const u8 data_0209bffe[];
 extern const u8 data_0209c000[];
 
-struct Unk0202ef24Y {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x6];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0202ef24V_2 {
-    /* 00 */ struct Unk0202ef24W mUnk_00[1];
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x2];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34[4];
-    /* 44 */ s32 mUnk_44[4];
-    /* 54 */ struct Unk0202ef24Y *mUnk_54[4];
-};
-
 CEnvEffectEmitter::CEnvEffectEmitter() {}
 
 CEnvEffectEmitter::~CEnvEffectEmitter() {
@@ -95,6 +68,6 @@ CEnvEffectEmitter::~CEnvEffectEmitter() {
 }
 
 void CEnvEffectEmitter::func_v4(struct Unk0202ef24V *a1) {
-    CEnvEffectEmitterBase::func_v4((struct Unk0202ef24V *) ((struct Unk0202ef24V_2 *) a1));
+    CEnvEffectEmitterBase::func_v4(a1);
     mUnk_cc = 0;
 }

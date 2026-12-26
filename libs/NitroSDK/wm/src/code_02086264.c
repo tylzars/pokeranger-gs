@@ -1,8 +1,6 @@
 #include "types.h"
 #include "code_02086264.h"
 #include "code_02084924.h"
-#include "code_02084ab0.h"
-#include "code_02084ac0.h"
 #include "code_020781a8.h"
 
 void DC_InvalidateRange(void *addr, u32 size);

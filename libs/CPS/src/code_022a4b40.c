@@ -1,8 +1,6 @@
 #include "types.h"
-#include "code_022a3c48.h"
+#include "tcp_ip_stack.h"
 #include "code_02078944.h"
-#include "code_022a3744.h"
-#include "code_022a4b10.h"
 #include "code_02079d64.h"
 #include "code_022a4b40.h"
 #include "code_022a4f1c.h"
@@ -17,7 +15,7 @@ struct Unkov004_022a4b40Z {
     /* 0c */ u8 mUnk_0c[0x30];
 };
 
-s32 func_ov004_022a04fc();
+void func_ov004_022a04fc(void);
 
 static inline u16 func_ov004_022a4b40_swap16(u16 a) {
     return (u16) ((a >> 8) | (a << 8));

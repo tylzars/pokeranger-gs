@@ -35,7 +35,6 @@ s32 OS_InitMessageQueue();
 s32 DC_StoreRange();
 s32 OS_SendMessage();
 s32 PXI_SetFifoRecvCallback();
-s32 func_02084bb8();
 
 u8 data_020c8f48[40];
 

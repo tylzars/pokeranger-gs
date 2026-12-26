@@ -1,5 +1,5 @@
 #include "ov007/code_020d00c0_ov007.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "code_02073ec4.h"
 #include "code_020744a4.h"
@@ -243,7 +243,7 @@ void CSignScene::ReleaseResource() {
         func_020091b0(v1, 0x100010b);
     }
     ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
-    func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
+    func_0201fcec((UnkStruct_0201fd68 *) a0->mUnk_10);
     ((UnkStruct_02016094 *) a0->mUnk_3558)->func_02017d5c();
     data_020b7b38.func_02041adc();
     v2 = &a0->mUnk_5a24;

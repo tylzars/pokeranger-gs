@@ -25,8 +25,8 @@ extern "C" {
 #endif
 
 struct Unk020812e8 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
 };
 
 struct Unk020812e8B {
@@ -36,9 +36,14 @@ struct Unk020812e8B {
 };
 
 struct Unk020812ac {
-    /* 00 */ u8 pad_00[0x10];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
 };
 
 struct Unk020812acB {

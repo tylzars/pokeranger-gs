@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02081290.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
@@ -37,10 +38,13 @@ public:
     ~UnkStruct_02021334();
 
     /* 0000 */ CBinaryFile mUnk_00;
-    /* 0018 */ void *mUnk_18;
-    /* 001c */ u8 pad_1c[0x14];
+    /* 0018 */ struct Unk020812ac *mUnk_18;
+    /* 001c */ Unk020812acB mUnk_1c;
+    /* 0028 */ s32 mUnk_28;
+    /* 002c */ s32 mUnk_2c;
     /* 0030 */ CBinaryFile mUnk_30;
-    /* 0048 */ u8 pad_48[0x3428];
+    /* 0048 */ s8 *mUnk_48[0x40];
+    /* 0148 */ u8 pad_148[0x3328];
     /* 3470 */ s32 mUnk_3470;
     /* 3474 */ u8 pad_3474[0x10];
     /* 3484 */ s32 mUnk_3484;
@@ -65,9 +69,15 @@ public:
 
 s32 func_0201f814(struct Unk0201e4f0 *a0);
 void func_0201f838(struct Unk0201e4f0 *a0);
-void func_0201fa20(s32 *a0);
+struct Unk020b6158 {
+    /* 0 */ class UnkStruct_0201fd68 *mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+extern struct Unk020b6158 data_020b6158;
+
+void func_0201fa20(struct Unk020b6158 *a0);
 UnkStruct_0201fa34 *func_0201fa34(UnkStruct_0201fa34 *a0);
 s32 func_0201faa4(s32 a0);
 
-struct Unk0201fcec_2;
-void func_0201fcec(struct Unk0201fcec_2 *a0);
+class UnkStruct_0201fd68;
+void func_0201fcec(UnkStruct_0201fd68 *a0);

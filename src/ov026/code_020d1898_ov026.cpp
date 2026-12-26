@@ -1,5 +1,5 @@
 #include "ov026/code_020d1898_ov026.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_0208d04c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02004774.h"

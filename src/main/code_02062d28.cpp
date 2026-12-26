@@ -194,7 +194,7 @@ s32 func_020631c4(struct Unk02063180 *a0) {
         if (v2 == 0) {
             return v2;
         }
-        func_020667e0(a0->mUnk_474, func_02021700((struct Unk02021700 *) a0->mUnk_45c), &a0->mUnk_69c);
+        func_020667e0(a0->mUnk_474, func_02021700((CScriptData *) &a0->mUnk_45c), &a0->mUnk_69c);
         v3 = a0->mUnk_20 & ~8;
         a0->mUnk_20 = v3;
         return v3;
@@ -493,7 +493,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     ((UnkStruct_02065970 *) mUnk_474)->func_02065970();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        func_020667e0((void *) mUnk_474, (func_02021700((struct Unk02021700 *) &mUnk_45c)), (void *) &mUnk_69c);
+        func_020667e0((void *) mUnk_474, (func_02021700(&mUnk_45c)), (void *) &mUnk_69c);
         mUnk_20 = mUnk_20 & ~8;
     }
     v2 = mUnk_20 | 4;
@@ -506,7 +506,7 @@ void func_0206394c(s32 a0, s8 *a1) {
 
     func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
     ((UnkStruct_02065970 *) v1->mUnk_474)->func_02065970();
-    func_02066e08(v1->mUnk_474, func_02021700((struct Unk02021700 *) &v1->mUnk_45c), a1, 0);
+    func_02066e08(v1->mUnk_474, func_02021700(&v1->mUnk_45c), a1, 0);
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {

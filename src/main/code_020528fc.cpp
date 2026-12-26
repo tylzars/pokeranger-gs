@@ -257,7 +257,7 @@ Unk02021700B *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
                 ((struct Item_i *) a0->mUnk_04)[i].mUnk_00 = 1;
             }
             if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 != 0) {
-                return func_02021700((struct Unk02021700 *) ((struct Item_i *) a0->mUnk_04)[i].mUnk_04);
+                return func_02021700((CScriptData *) ((struct Item_i *) a0->mUnk_04)[i].mUnk_04);
             }
         }
     }

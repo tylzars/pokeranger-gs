@@ -3,7 +3,7 @@
 #include "code_0229e570.h"
 #include "code_0229fcb8.h"
 #include "code_02077ebc.h"
-#include "code_022a3454.h"
+#include "tcp_ip_stack.h"
 
 u32 OS_GetProcMode(void);
 s32 func_ov004_022a35f0(void);

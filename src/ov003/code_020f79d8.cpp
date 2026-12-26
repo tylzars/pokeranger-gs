@@ -168,7 +168,7 @@ struct Unk02021700B *func_ov003_020f7ca8(Unkov003_020f7ca8 *a0, s32 a1) {
     for (s32 i = 0; i < 1; i++) {
         if (a0->mUnk_04[i].mUnk_00 != 0 && func_ov003_020f7ca8_inline(&a0->mUnk_04[i]) &&
             a1 == a0->mUnk_04[i].mUnk_14) {
-            return (Unk02021700B *) func_02021700((Unk02021700 *) &a0->mUnk_04[i].mUnk_04);
+            return (Unk02021700B *) func_02021700((CScriptData *) &a0->mUnk_04[i].mUnk_04);
         }
     }
     return NULL;

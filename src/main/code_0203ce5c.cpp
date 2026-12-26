@@ -327,7 +327,7 @@ CEnvEffectEmitterMap::~CEnvEffectEmitterMap() {
 }
 
 void CEnvEffectEmitterMap::func_v4(struct Unk0202ef24V *a1) {
-    CEnvEffectEmitterBase::func_v4((struct Unk0202ef24V *) ((struct Unk0202ef24V_2 *) a1));
+    CEnvEffectEmitterBase::func_v4(a1);
     mUnk_cc = 0;
     mUnk_d0 = 0x2f;
     mUnk_dc = 0;
@@ -530,7 +530,7 @@ void CEnvEffectEmitterMap::func_v8() {
     s32 v9;
 
     if (mUnk_08 == 1) {
-        v1 = mUnk_a8;
+        v1 = mUnk_a8[0];
         if (v1 && mUnk_bc % mUnk_dc == 0) {
             UnkStruct_02023088 v2 __attribute__((aligned(4)));
 

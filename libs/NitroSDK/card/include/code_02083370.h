@@ -81,3 +81,23 @@ void CARD_UnlockRom(u16 lockId);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_020833d8(s32 a0);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CARD_UnlockBackup(u16 lockId);
+
+#ifdef __cplusplus
+}
+#endif

@@ -2,7 +2,10 @@
 
 #include "code_02077c6c.h"
 #include "code_02081290.h"
+#include "code_02077c2c.h"
 #include "types.h"
+#include "main/code_02010000.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk02010668;
 
@@ -46,7 +49,7 @@ struct Unk0201fd68C {
         mUnk_00->func_v5(1 << mUnk_04, 0);
     }
 
-    /* 0 */ Unk0201fd68B *mUnk_00;
+    /* 0 */ CActor *mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ u8 pad_08[0x8];
 };
@@ -65,7 +68,7 @@ struct Unk0201fd68D {
     /* 1010 */ Unk0201fd68E *mUnk_1010[1];
     /* 1014 */ s32 mUnk_1014[1];
     /* 1018 */ Unk020812e8B mUnk_1018;
-    /* 1024 */ u8 pad_1024[0xa0];
+    /* 1024 */ Unk020812e8 mUnk_1024[0x28];
 };
 
 class UnkStruct_0201fd68 {
@@ -86,21 +89,30 @@ public:
 
     /* 0000 */ u8 pad_00[0x1c];
     /* 001c */ Unk020812acB mUnk_1c;
-    /* 0028 */ u8 pad_28[0x1120];
+    /* 0028 */ u8 pad_28[0x120];
+    /* 0148 */ Unk020812e8 mUnk_148[0x400];
     /* 1148 */ Unk020812e8B mUnk_1148;
     /* 1154 */ Unk0201fd68D mUnk_1154[2];
     /* 32dc */ s32 mUnk_32dc;
     /* 32e0 */ s32 mUnk_32e0;
     /* 32e4 */ s32 mUnk_32e4;
-    /* 32e8 */ u8 pad_32e8[0x158];
+    /* 32e8 */ u8 mUnk_32e8[0x38];
+    /* 3320 */ s32 mUnk_3320;
+    /* 3324 */ u8 pad_3324[0xc];
+    /* 3330 */ u8 mUnk_3330[0x40];
+    /* 3370 */ s32 mUnk_3370;
+    /* 3374 */ s32 mUnk_3374;
+    /* 3378 */ s32 mUnk_3378;
+    /* 337c */ OSThread mUnk_337c;
+    /* 343c */ s32 mUnk_343c;
     /* 3440 */ OSMessageQueue mUnk_3440;
-    /* 3460 */ u8 pad_3460[0x8];
+    /* 3460 */ OSMessage mUnk_3460[2];
     /* 3468 */ s32 mUnk_3468;
     /* 346c */ s32 mUnk_346c;
     /* 3470 */ s32 mUnk_3470;
     /* 3474 */ s32 mUnk_3474;
     /* 3478 */ s32 mUnk_3478;
-    /* 347c */ u8 pad_347c[0x4];
+    /* 347c */ s32 mUnk_347c;
     /* 3480 */ s32 mUnk_3480;
     /* 3484 */ s32 mUnk_3484;
     /* 3488 */ s16 mUnk_3488;
@@ -111,9 +123,11 @@ public:
     /* 3498 */ s32 mUnk_3498;
     /* 349c */ s32 mUnk_349c;
     /* 34a0 */ s32 mUnk_34a0;
-    /* 34a4 */ u8 pad_34a4[0x44];
-    /* 34e8 */ Unk0201fd68 mUnk_34e8;
-    /* 34ec */ u8 pad_34ec[0x10];
+    /* 34a4 */ CActorDataManage mUnk_34a4;
+    /* 34dc */ struct Unk02010668 *mUnk_34dc;
+    /* 34e0 */ struct Unk02010668 *mUnk_34e0;
+    /* 34e4 */ struct Unk02010668 *mUnk_34e4;
+    /* 34e8 */ CActorManage mUnk_34e8;
     /* 34fc */ Unk0201fd68C mUnk_34fc;
     /* 350c */ Unk0201fd68C mUnk_350c;
     /* 351c */ Unk0201fd68C mUnk_351c;
@@ -125,3 +139,9 @@ public:
     /* 3540 */ s32 mUnk_3540;
     /* 3544 */ s32 mUnk_3544;
 };
+
+void func_02020d98(UnkStruct_0201fd68 *a0);
+void func_02020ed0(UnkStruct_0201fd68 *a0);
+void func_02020f70(UnkStruct_0201fd68 *a0, s32 a1);
+void func_02021070(UnkStruct_0201fd68 *a0);
+struct Unk02010668 *func_020212f8(UnkStruct_0201fd68 *a0, s32 a1, s32 a2);

@@ -56,7 +56,7 @@
 #include "main/code_0204058c.h"
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073ec4.h"
 #include "main/code_020096fc.h"
 #include "main/code_02009488.h"
@@ -248,7 +248,7 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     if (a1->mUnk_1f14 == 1) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            v1 = func_02021700((struct Unk02021700 *) &a1->mUnk_2018);
+            v1 = func_02021700(&a1->mUnk_2018);
             if (v1) {
                 *--mUnk_844 = mUnk_08;
                 OS_SPrintf(v2, "Touch%03d", mUnk_83c);

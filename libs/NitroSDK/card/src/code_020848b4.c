@@ -1,8 +1,7 @@
 #include "code_020848b4.h"
 #include "code_0207b834.h"
-#include "code_02084ac0.h"
+#include "code_02084924.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_02084568.h"
 
 s32 func_020848b4(void) {

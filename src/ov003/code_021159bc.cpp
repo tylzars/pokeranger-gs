@@ -460,7 +460,7 @@ s32 func_ov003_0211644c(Unkov003_0211644c *a0, s32 a1, Unkov003_0211644cB *a2) {
                 } else {
                     func_02065940((Unk02065940 *) a0->mUnk_2c, (u8 *) a0->mUnk_50, 0x80);
                     func_020667e0((void *) a0->mUnk_2c,
-                                  (Unk02021700B *) ((Unk02021700B *) func_02021700((Unk02021700 *) (a1 + 0x1fd0))),
+                                  (Unk02021700B *) ((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0))),
                                   (void *) a0->mUnk_254);
                     a0->mUnk_14 = 3;
                     v13 = 1;

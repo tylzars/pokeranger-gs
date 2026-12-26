@@ -1,6 +1,6 @@
 #include "main/code_0206149c.h"
 #include "registers.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "code_02073ec4.h"
 #include "main/code_0200191c.h"

@@ -54,7 +54,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) &mUnk_804);
                 }
             } else {
-                struct Unk02021700B *v5 = func_02021700((struct Unk02021700 *) &data_ov002_021260e0->mUnk_2030);
+                struct Unk02021700B *v5 = func_02021700(&data_ov002_021260e0->mUnk_2030);
                 if (v5 != 0) {
                     char v4[32];
 
@@ -158,7 +158,7 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
                         data_020b617c.func_0202208c(4);
                     }
                 } else {
-                    v3 = (s32) func_02021700((struct Unk02021700 *) &data_ov002_021260e0->mUnk_2030);
+                    v3 = (s32) func_02021700(&data_ov002_021260e0->mUnk_2030);
                     if (v3 != 0) {
                         a0->mUnk_880 = (a0->mUnk_880 - 1);
                         *a0->mUnk_880 = a0->mUnk_08;

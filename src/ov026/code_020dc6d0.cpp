@@ -1,6 +1,6 @@
 #include "ov026/code_020dc6d0.h"
 #include "ov026/code_020de1a8.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073478.h"
 #include "main/code_0200910c.h"
 #include "main/code_020096fc.h"

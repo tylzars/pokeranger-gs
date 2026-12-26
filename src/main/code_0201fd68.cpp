@@ -24,6 +24,10 @@ static inline BOOL func_0201fd68_inline3(Unk020812e8B *a0) {
     return a0->mUnk_04 == 0;
 }
 
+static inline BOOL func_0201fd68_inline4(CActor *a0) {
+    return a0->mUnk_20.mUnk_04 == 0;
+}
+
 void UnkStruct_0201fd68::func_0201fd68() {
     Unk02001d9c *v1;
     s32 v2;
@@ -100,7 +104,7 @@ void UnkStruct_0201fd68::func_0201fd68() {
                     mUnk_34fc.func_0201fd68_inline(0);
                 }
             } else if (mUnk_3534 == 2) {
-                if (mUnk_34fc.mUnk_00->func_0201fd68_inline() == TRUE) {
+                if (func_0201fd68_inline4(mUnk_34fc.mUnk_00) == TRUE) {
                     mUnk_3534 = 3;
                     mUnk_34fc.func_0201fd68_inline(3);
                 }

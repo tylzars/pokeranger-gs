@@ -213,7 +213,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
             } else {
                 a0->mUnk_f8.func_02010668((void *) v2, 0);
             }
-            a0->mUnk_2c = (s32) (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0->mUnk_d8);
+            a0->mUnk_2c = (s32) (struct Unk02021700B *) func_02021700((CScriptData *) a0->mUnk_d8);
             ((UnkStruct_02065970 *) a0->mUnk_30)->func_02065970();
             v7 = (s32) (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18e3, 1,
                                                              0x45);

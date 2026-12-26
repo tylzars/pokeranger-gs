@@ -208,15 +208,15 @@ void func_ov028_020d78c4(s32 a0) {
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {
     ((UnkStruct_02065970 *) ((a0 + 0x30)))->func_02065970();
-    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
+    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov028_020d7910(s32 a0, s8 *a1) {
-    func_02066e08((u8 *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1, 0);
+    func_02066e08((u8 *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov028_020d7938(s32 a0, s8 *a1) {
-    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
+    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {

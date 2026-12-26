@@ -1,4 +1,5 @@
 #include "code_02073038.h"
+#include "code_02075988.h"
 #include "code_020792f0.h"
 #include "code_020793dc.h"
 #include "graphics_hardware_startup.h"
@@ -12,19 +13,19 @@ void func_02073038(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     reg_GX_POWCNT |= 1;
     GX_InitGXState();
-    while ((&gSavedDispMode)[1] == 0) {
+    while (gVramLockId == 0) {
         v1 = OS_GetLockID();
         if (v1 == -3) {
             func_020793c0();
         }
-        (&gSavedDispMode)[1] = v1;
+        gVramLockId = v1;
     }
     reg_GX_DISPSTAT = 0;
     reg_GX_DISPCNT = 0;
-    if (((u32 *) &data_020a9810)[1] != -1) {
-        MI_DmaFill32(((u32 *) &data_020a9810)[1], (void *) &reg_G2_BG0CNT, 0, 0x60);
+    if (GXi_DmaId != -1) {
+        MI_DmaFill32(GXi_DmaId, (void *) &reg_G2_BG0CNT, 0, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        MI_DmaFill32(((u32 *) &data_020a9810)[1], (void *) &reg_GXS_DB_DISPCNT, 0, 0x70);
+        MI_DmaFill32(GXi_DmaId, (void *) &reg_GXS_DB_DISPCNT, 0, 0x70);
     } else {
         func_02079c2c(0, (void *) &reg_G2_BG0CNT, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
@@ -38,4 +39,82 @@ void func_02073038(void) {
     reg_G2S_DB_BG2PD = 0x100;
     reg_G2S_DB_BG3PA = 0x100;
     reg_G2S_DB_BG3PD = 0x100;
+}
+
+u32 GX_HBlankIntr(s32 enable) {
+    u32 prevEnable;
+
+    prevEnable = reg_GX_DISPSTAT & 0x10;
+    if (enable != 0) {
+        reg_GX_DISPSTAT |= 0x10;
+    } else {
+        reg_GX_DISPSTAT &= ~0x10;
+    }
+    return prevEnable;
+}
+
+u16 data_020a9810 = 1;
+u32 GXi_DmaId = 3;
+u16 gVramLockId;
+u16 gSavedDispMode;
+
+u16 GX_VBlankIntr(BOOL enable) {
+    u16 previous = reg_GX_DISPSTAT & GX_DISPSTAT_VBLANK_IRQ;
+    if (enable) {
+        reg_GX_DISPSTAT |= GX_DISPSTAT_VBLANK_IRQ;
+    } else {
+        reg_GX_DISPSTAT &= ~GX_DISPSTAT_VBLANK_IRQ;
+    }
+    return previous;
+}
+
+// Switches the displays off, remembering the display mode for GX_DispOn.
+void GX_DispOff(void) {
+    u32 cnt = reg_GX_DISPCNT;
+    data_020a9810 = 0;
+    gSavedDispMode = (cnt & GX_DISPCNT_MODE_MASK) >> GX_DISPCNT_MODE_SHIFT;
+    reg_GX_DISPCNT = cnt & ~GX_DISPCNT_MODE_MASK;
+}
+
+void GX_DispOn(void) {
+    u16 mode;
+    data_020a9810 = 1;
+    mode = gSavedDispMode;
+    if (mode != 0) {
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~GX_DISPCNT_MODE_MASK) | (mode << GX_DISPCNT_MODE_SHIFT);
+        return;
+    }
+    reg_GX_DISPCNT |= GX_DISPCNT_MODE_GRAPHICS << GX_DISPCNT_MODE_SHIFT;
+}
+
+void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
+    u16 isDispOn = data_020a9810;
+    u32 cur = reg_GX_DISPCNT;
+    gSavedDispMode = (u16) dispMode;
+    if (isDispOn == 0) {
+        dispMode = 0;
+    }
+    reg_GX_DISPCNT = (cur & GX_DISPCNT_KEEP_MASK) | (dispMode << GX_DISPCNT_MODE_SHIFT) | bgMode | (bg0As << 3);
+    if (gSavedDispMode == 0) {
+        data_020a9810 = 0;
+    }
+}
+
+// Sets the background mode of the sub screen (DISPCNT bits 0-2).
+void GXS_SetGraphicsMode(u32 bgMode) {
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x7) | bgMode;
+}
+
+// Writes the master brightness register: 0 for no change, 0x4000 | brightness to brighten, 0x8000 | -brightness to
+// darken.
+void GXx_SetMasterBrightness_(vu16 *reg, s32 brightness) {
+    if (brightness == 0) {
+        *reg = 0;
+        return;
+    }
+    if (brightness > 0) {
+        *reg = brightness | 0x4000;
+    } else {
+        *reg = -brightness | 0x8000;
+    }
 }

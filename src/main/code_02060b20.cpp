@@ -16,7 +16,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c43c.h"
 #include "main/code_020096fc.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
+#include "code_02073038.h"
 #include "code_02073ec4.h"
 #include "main/code_02009488.h"
 #include "main/code_02060000.h"

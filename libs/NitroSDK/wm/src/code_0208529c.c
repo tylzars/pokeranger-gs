@@ -1,7 +1,6 @@
 #include "code_0208529c.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02084ab0.h"
-#include "code_02084ac0.h"
+#include "code_02084924.h"
 #include "code_02085004.h"
 #include "multiboot_parent_state_machine_2.h"
 

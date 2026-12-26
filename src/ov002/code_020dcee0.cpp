@@ -423,7 +423,7 @@ s32 func_ov002_020dd3bc(struct Unkov002_020dc6d4_2 *a0) {
             }
             v3 = &a0->mUnk_2e4;
             if (a0->mUnk_2d0 <= 4) {
-                v4 = func_02021700((struct Unk02021700 *) v3);
+                v4 = func_02021700((CScriptData *) v3);
                 if (v4) {
                     func_02065940((struct Unk02065940 *) a0->mUnk_584, (u8 *) a0->mUnk_5a8, 0x80);
                     func_020667e0((void *) a0->mUnk_584, v4, (void *) data_ov002_02120f04[a0->mUnk_2d0]);

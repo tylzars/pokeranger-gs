@@ -165,15 +165,15 @@ void UnkStruct_0201fd68::func_02020abc() {
     CActor *v4;
 
     mUnk_34fc.mUnk_04 = mUnk_3534 = 0;
-    v1 = (CActor *) mUnk_34fc.mUnk_00;
+    v1 = mUnk_34fc.mUnk_00;
     v1->func_v5(1 << mUnk_34fc.mUnk_04, 0);
     func_02020d10(0);
     func_02020d30(0);
-    v2 = (CActor *) mUnk_34fc.mUnk_00;
+    v2 = mUnk_34fc.mUnk_00;
     v2->func_v7();
-    v3 = (CActor *) mUnk_350c.mUnk_00;
+    v3 = mUnk_350c.mUnk_00;
     v3->func_v7();
-    v4 = (CActor *) mUnk_351c.mUnk_00;
+    v4 = mUnk_351c.mUnk_00;
     v4->func_v7();
     mUnk_3544 = 0;
     mUnk_3484 = 1;

@@ -14,11 +14,9 @@
 #include "code_02078944.h"
 #include "code_020790cc.h"
 #include "card_rom_backup_access.h"
-#include "code_022a32a0.h"
-#include "code_022a3e64.h"
+#include "tcp_ip_stack.h"
 #include "code_02076f40.h"
 #include "code_022a0814.h"
-#include "code_022a0ae8.h"
 #include "code_022a6ef0.h"
 #include "code_022a4f1c.h"
 

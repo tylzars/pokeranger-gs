@@ -218,7 +218,7 @@ void CEnvEffectEmitter::func_v8() {
     s32 v7;
 
     if (mUnk_08 == 1) {
-        v1 = mUnk_a8;
+        v1 = mUnk_a8[0];
         if (mUnk_bc % v1->mUnk_10 == 0) {
             UnkStruct_02023088 v2 __attribute__((aligned(4)));
 
@@ -233,11 +233,11 @@ void CEnvEffectEmitter::func_v8() {
             v2.mUnk_0c = mUnk_58;
             v2.mUnk_18 = mUnk_28;
             if (v1->mUnk_0e == 3) {
-                ::func_0202f5f4(this, (Unk0202f5f4 *) mUnk_a8, (struct Unk02023088_12 *) &v2);
+                ::func_0202f5f4(this, (Unk0202f5f4 *) mUnk_a8[0], (struct Unk02023088_12 *) &v2);
                 mUnk_28 -= 0x400;
                 mUnk_58 += 0x1800;
             } else if (v1->mUnk_0e == 2) {
-                ::func_0202f5f4(this, (Unk0202f5f4 *) mUnk_a8, (struct Unk02023088_12 *) &v2);
+                ::func_0202f5f4(this, (Unk0202f5f4 *) mUnk_a8[0], (struct Unk02023088_12 *) &v2);
             } else {
                 v2.mUnk_00 = v1->mUnk_00[mUnk_cc % 3];
                 mUnk_cc++;

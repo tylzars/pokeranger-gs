@@ -148,16 +148,16 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_02128bfc.mUnk_04 = 0;
             switch (a1->func_ov002_020d85b0()[0]) {
                 case 's':
-                    p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_2000);
+                    p = (struct Unk02021700B *) func_02021700(&a1->mUnk_2000);
                     break;
                 case 'c':
-                    p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_1fd0);
+                    p = (struct Unk02021700B *) func_02021700(&a1->mUnk_1fd0);
                     break;
                 case 'n':
-                    p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_1fe8);
+                    p = (struct Unk02021700B *) func_02021700(&a1->mUnk_1fe8);
                     break;
                 default:
-                    p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_1fa0);
+                    p = (struct Unk02021700B *) func_02021700(&a1->mUnk_1fa0);
                     break;
             }
             if (!p || !((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, (const char *) a1->func_ov002_020d85b0())) {
@@ -444,7 +444,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 12: {
             data_020b617c.func_020219b4(0x55);
             data_020b617c.func_02021b1c(0x54, 0);
-            void *p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_2000);
+            void *p = (struct Unk02021700B *) func_02021700(&a1->mUnk_2000);
             if (p) {
                 ((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, "sToCapture");
             }
