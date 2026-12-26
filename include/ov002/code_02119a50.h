@@ -4,7 +4,6 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unkov002_02111658D;
 struct Unkov002_02119644;
 struct Unkov002_02119bb0Z;
 

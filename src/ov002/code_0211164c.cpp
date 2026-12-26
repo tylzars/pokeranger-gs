@@ -71,27 +71,6 @@ void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
 }
 
-struct Unkov002_02111658E {
-    /* 00 */ u8 pad_00[0x9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x11];
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x12];
-};
-
-struct Unkov002_02111658D {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 pad_09[0x63];
-    /* 06c */ struct Unkov002_02111658E mUnk_6c[4];
-    /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
-};
-
 struct Unkov002_02111658G {
     /* 0000 */ u8 pad_00[0x238c];
     /* 238c */ s32 mUnk_238c;
@@ -125,9 +104,9 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 2;
         case 2:
             if (v1->func_02043d20(v5) != 2) {
-                v1->func_02044024(v3);
-                struct Unkov002_02111658D *d = (struct Unkov002_02111658D *) &data_020b797c;
-                func_020418d4((struct Unk020418d4Y *) d);
+                (v1)->func_02044024(v3);
+                struct Unk020b797c *d = &data_020b797c;
+                func_020418d4(d);
                 data_020b797c.func_02041998((u16) v4, 0, 0, 0);
                 struct Unkov003_020d1d38W *f = &data_020b797c.mUnk_13c;
                 if (((struct Unkov002_02111658G *) a1)->mUnk_2394 != 0) {
@@ -147,7 +126,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                         d->mUnk_6c[j].mUnk_20 = data_020b874c.mUnk_12c[j].mUnk_08;
                     }
                 }
-                struct Unkov002_02111658E *e = &d->mUnk_6c[v5];
+                struct Unk020418d4Z *e = &d->mUnk_6c[v5];
                 e->mUnk_09 = a1->func_v22(-1);
                 e->mUnk_0a = a1->func_v21(-1);
                 e->mUnk_0b = a1->func_v23(-1);

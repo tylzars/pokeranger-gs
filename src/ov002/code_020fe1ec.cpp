@@ -204,36 +204,8 @@ s32 CFieldWildPokemon::func_ov002_020fe7b8() {
     return mUnk_20.mUnk_04 == 0;
 }
 
-struct Unkov002_020fe91cT {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ struct UnkU8x2 mUnk_b0[0x82];
-    /* 1b4 */ s32 mUnk_1b4;
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ s32 mUnk_1bc;
-    /* 1c0 */ s32 mUnk_1c0;
-    /* 1c4 */ u16 mUnk_1c4;
-    /* 1c6 */ u16 mUnk_1c6;
-    /* 1c8 */ u16 mUnk_1c8;
-    /* 1ca */ u8 pad_1ca[0x2];
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s8 mUnk_1d4;
-    /* 1d5 */ u8 mUnk_1d5;
-    /* 1d6 */ u8 pad_1d6[0x2];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0;
-    /* 1e1 */ s8 mUnk_1e1;
-    /* 1e2 */ s8 mUnk_1e2;
-    /* 1e3 */ s8 mUnk_1e3;
-    /* 1e4 */ s16 mUnk_1e4;
-    /* 1e6 */ u8 pad_1e6[0x2];
-    /* 1e8 */ struct Unkov002_020fe7dcC mUnk_1e8;
-    /* 210 */ s8 mUnk_210;
-};
-
 void CFieldWildPokemon::func_v19(struct Unk02010a20T *a1) {
-    struct Unkov002_020fe91cT *p1 = (struct Unkov002_020fe91cT *) a1;
+    struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
     s32 v7 __attribute__((aligned(4)));
     s32 v6;
     s32 v5;
@@ -289,7 +261,7 @@ void CFieldWildPokemon::func_v19(struct Unk02010a20T *a1) {
 }
 
 void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
-    struct Unkov002_020fe91cT *p1 = (struct Unkov002_020fe91cT *) a1;
+    struct Unkov002_020faaec *p1 = (struct Unkov002_020faaec *) a1;
     s32 v8 __attribute__((aligned(4)));
     s32 v7;
     s32 v6;

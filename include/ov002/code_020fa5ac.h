@@ -9,13 +9,13 @@ struct Unk020108b8;
 
 class CFieldPokemon;
 
-struct Unkov002_020fab50;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
 struct Unkov002_020faaec;
 struct Unkov002_020fe7dcC;
 class CFieldContext;
 
+// The save record of a field Pokemon; a wild Pokemon fills the part from 0xb0.
 struct Unkov002_020faaec {
     /* 000 */ u8 pad_00[0x88];
     /* 088 */ s32 mUnk_88;
@@ -28,8 +28,7 @@ struct Unkov002_020faaec {
     /* 0a4 */ s32 mUnk_a4;
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ struct UnkU8x2 mUnk_b0;
-    /* 0b2 */ u8 pad_b2[0x102];
+    /* 0b0 */ struct UnkU8x2 mUnk_b0[0x82];
     /* 1b4 */ s32 mUnk_1b4;
     /* 1b8 */ s32 mUnk_1b8;
     /* 1bc */ s32 mUnk_1bc;
@@ -40,17 +39,19 @@ struct Unkov002_020faaec {
     /* 1ca */ u8 pad_1ca[0x2];
     /* 1cc */ s32 mUnk_1cc;
     /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 mUnk_1d4;
+    /* 1d4 */ s8 mUnk_1d4;
     /* 1d5 */ u8 mUnk_1d5;
     /* 1d6 */ u8 pad_1d6[0x2];
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ u8 mUnk_1e0;
-    /* 1e1 */ u8 mUnk_1e1;
-    /* 1e2 */ u8 mUnk_1e2;
-    /* 1e3 */ u8 mUnk_1e3;
-    /* 1e4 */ u16 mUnk_1e4;
+    /* 1e1 */ s8 mUnk_1e1;
+    /* 1e2 */ s8 mUnk_1e2;
+    /* 1e3 */ s8 mUnk_1e3;
+    /* 1e4 */ s16 mUnk_1e4;
     /* 1e6 */ u8 pad_1e6[0x2];
     /* 1e8 */ struct Unkov002_020fe7dcC mUnk_1e8;
-    /* 210 */ u8 mUnk_210;
+    /* 210 */ s8 mUnk_210;
 };
+
+

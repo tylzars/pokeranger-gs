@@ -646,7 +646,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         CFieldPokemon *p;
         s32 n;
 
-        func_020418d4((struct Unk020418d4Y *) q);
+        func_020418d4(q);
         n = mUnk_1f28->mUnk_85f;
         if (data_020bd32c.func_0205e3f8()) {
             n = 2;
@@ -2830,9 +2830,7 @@ void CFieldContext::func_ov002_020da5d4() {
     for (v2 = 0; v2 < v3; v2++) {
         v4 = v1->func_02012dd0(v2);
         if (v4 != 0) {
-            v4->func_v19((struct Unk02010a20T *) (s32) &
-                         data_020bd32c.func_0205c3a4_inline()
-                             ->mUnk_5d64[v2]);
+            v4->func_v19(&data_020bd32c.func_0205c3a4_inline()->mUnk_5d64[v2].mUnk_00);
         }
     }
     data_020bd32c.func_0205c3a4_inline()->mUnk_5d60 =
@@ -2858,10 +2856,8 @@ void CFieldContext::func_ov002_020da68c() {
             for (v4 = 0; v4 < v3; v4++) {
                 v5 = v1->func_02012dd0(v4);
                 if (v5 != 0) {
-                    v5->func_v20(
-                        (struct Unk02010a20T *) (s32) &
-                        data_020bd32c.func_0205c3a4_inline()
-                            ->mUnk_5d64[v4]);
+                    (v5)->func_v20(
+                        &data_020bd32c.func_0205c3a4_inline()->mUnk_5d64[v4].mUnk_00);
                 }
             }
         }

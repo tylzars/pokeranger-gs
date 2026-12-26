@@ -3,6 +3,7 @@
 #include "code_02081170.h"
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
+#include "main/code_0201071c.h"
 #include "types.h"
 #include "main/code_0205b768.h"
 
@@ -33,8 +34,10 @@ template <s32 N> struct Unk020bd32cC {
     }
 };
 
+// Room for the largest actor save record, that of a wild Pokemon.
 struct Unk020bd32cE {
-    u8 mUnk_00[0x214];
+    Unk02010a20T mUnk_00;
+    u8 pad_fc[0x214 - sizeof(Unk02010a20T)];
 };
 
 struct Unk020bd32cA {
