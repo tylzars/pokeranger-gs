@@ -36,7 +36,15 @@ src/main/cp15_init.s:
 
 // provisional: file name and boundaries
 src/main/code_02000b98.cpp:
-    .text       start:0x02000b98 end:0x0200191c
+    .text       start:0x02000b98 end:0x02000edc
+
+// provisional: file name and boundaries
+src/main/code_02000edc.cpp:
+    .text       start:0x02000edc end:0x02001420
+
+// provisional: file name and boundaries
+src/main/code_02001420.cpp:
+    .text       start:0x02001420 end:0x0200191c
 
 // provisional: file name and boundaries
 src/main/code_0200191c.cpp:
