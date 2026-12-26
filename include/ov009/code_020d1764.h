@@ -23,7 +23,7 @@ struct Unkov009_020d2054Z {
     /* 2534 */ s32 mUnk_2534;
 };
 
-extern u8 data_ov009_020d2df0[];
+extern s32 data_ov009_020d2df0[];
 extern s32 data_ov009_020d31d0[];
 extern s32 data_ov009_020d3990[];
 
