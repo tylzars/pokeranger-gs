@@ -77,7 +77,12 @@ PATH_COMPILERS = {
     "src/main/code_02067d74.cpp": "1.2/sp2p3",
     "libs/": "2.0/sp1p5",
     "libs/NitroSDK/": "2.0/sp1p2",  # func_0208d194 matches with 2.0/base to sp1p2 only (docs/compiler.md)
-    "src/ov004/": "2.0/sp1p5",
+    "libs/CPS/": "2.0/sp1p2",
+    "libs/DWC/src/code_022710d0.c": "2.0/sp2p2",
+    "src/ov004/": "2.0/sp2p3",
+    "src/ov004/essid_packet_steps.c": "2.0/sp1p5",
+    "src/ov004/essid_wifi_session.c": "2.0/sp1p5",
+    "src/ov004/exchange_essid.cpp": "2.0/sp1p5",
     "src/ov004/code_0226": "2.0/sp2p2",
     "src/ov004/code_02270": "2.0/sp2p2",
     "src/ov004/code_02271": "2.0/sp2p2",

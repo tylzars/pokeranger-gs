@@ -1626,7 +1626,6 @@ struct Unkov004_022a2e10Z {
     /* 0e */ struct Unkov004_022a24f4 mUnk_0e;
 };
 
-// non-matching: order
 IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     u16 v11;
     u32 headerLength;
