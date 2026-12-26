@@ -84,10 +84,18 @@ struct Unk02046dac {
 struct Unk020474cc {
     Unk020474cc();
     ~Unk020474cc();
+    Unk020474cc *func_020474e4(s32 a1, s32 a2, s32 a3);
+    s32 func_0204751c();
+    void func_020477a8(s32 a1);
+    s32 func_020477e0(s32 a1);
+    s32 func_0204785c();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x30];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08[0x2a];
+    /* 32 */ u8 pad_32[0x2];
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
 };
 
 class CSkyToFieldScene : public CScene {
@@ -1087,7 +1095,6 @@ public:
     /* 20 */ s32 mUnk_20;
     /* 24 */ struct UnkStruct_0203f8b4 mUnk_24;
     /* 48 */ struct Unk020474cc mUnk_48;
-    /* 84 */ u8 pad_84[0x4];
 };
 
 class CCommuErrorMessageScene : public CScene {
