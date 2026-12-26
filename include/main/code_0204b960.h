@@ -229,7 +229,6 @@ public:
     /* 314 */ u8 pad_314[0x8];
 };
 
-void func_0204baec(struct Unk0204baecZ *a0, s32 a1);
 void func_0204bf30(struct Unk0204bf30 *a0);
 void func_0204c1e4(struct Unk0204c1e4 *a0);
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);

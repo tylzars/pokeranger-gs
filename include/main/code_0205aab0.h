@@ -10,7 +10,6 @@ class IDrawableListener;
 struct Unk0205b46c;
 struct Unk0205b424Z;
 struct Unk0205b2d0;
-struct R6Part_2;
 struct Unk0205b1f8_2;
 struct Unk0205b08c_2;
 struct Unk0205af14X;
@@ -114,8 +113,6 @@ public:
 s32 func_0205aab0(struct CPlayerGauge *a0, struct Unk0205aab0 *a1, s32 a2);
 void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);
 s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0205afe4(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
-void func_0205b270(s32 a0, R6Part_2 a1, s32 a2);
 void func_0205b294(struct Unk0205b294 *a0, s32 a1);
 void func_0205b3b4(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b3bc(struct Unk0205b3bc *a0, s32 a1);

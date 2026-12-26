@@ -179,8 +179,7 @@ struct Unk0201ccccZ {
 };
 
 void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    void *b0 = (void *) this;
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) b0;
+    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) this;
     COBJText *v1;
     s32 v3;
     s32 v5;

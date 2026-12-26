@@ -23,5 +23,3 @@ extern UnkStruct_020f80d0 data_ov002_0212991c;
 
 void FreeObject(void *a);
 s32 func_02003234(s32 a);
-void func_0201461c(struct CLargeBmpMapBase *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-void func_02016020(struct CLargeBmpMapBase *a, s32 b, s32 c, s32 d, s32 e, s32 f);

@@ -128,8 +128,6 @@ void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-s32 func_02043d20(...);
-
 // non-matching: size
 static inline BOOL h_(u64 f, u64 m) {
     return (f & m) != 0;
@@ -162,7 +160,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
 
     v1 = (UnkStruct_020422a4 *) (a0->mUnk_08);
     v2 = v1->vfunc_74();
-    if (func_02043d20(a0->mUnk_08, v2 & 0xff) == 4) {
+    if (((UnkStruct_020422a4 *) a0->mUnk_08)->func_02043d20(v2 & 0xff) == 4) {
         if ((a0->mUnk_00 & 0x80) != 0) {
             v3 = 1;
         } else {

@@ -107,8 +107,8 @@ s32 func_ov002_0211b590(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = *(u8 *) func_0205d9b8((&data_020bd32c),
-                                   (data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e);
+        v3 = *(u8 *) data_020bd32c.func_0205d9b8(
+            (data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e);
         v2++;
         if (v3 >= 3) {
             v1++;
@@ -147,8 +147,8 @@ s32 func_ov002_0211b678(void) {
     v1 = 0;
     v2 = 0;
     do {
-        v3 = *(u8 *) func_0205d9b8((&data_020bd32c),
-                                   (data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e);
+        v3 = *(u8 *) data_020bd32c.func_0205d9b8(
+            (data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e);
         v2++;
         if (v3 == 6) {
             v1++;

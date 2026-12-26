@@ -799,7 +799,7 @@ void CCaptureContext::func_ov003_020d2320() {
         struct CPlayerGauge *v1 = data_020bd31c;
 
         v1->mUnk_1618 = 0;
-        func_0205a3a4((struct Unk0205a3a4Z *) v1, 1);
+        ((CPlayerGauge *) v1)->func_0205a3a4(1);
         ((CPlayerGauge *) v1)->func_0205a828(0);
     }
     if (::func_ov003_020d40cc(this) == 0) {
@@ -1607,51 +1607,49 @@ void CCaptureContext::func_v10() {
     data_ov003_0211e224.mUnk_00 = (Unkov003_020d2284 *) this;
 }
 
-s32 func_020219b4(...);
-
 void CCaptureContext::func_ov003_020d351c(s32 a1) {
     UnkStruct_020b617c *v1;
 
     v1 = (UnkStruct_020b617c *) (&data_020b617c);
     switch (a1) {
         case 1:
-            func_020219b4(v1, 0x2c);
+            v1->func_020219b4(0x2c);
             v1->func_02021b1c(0x2b, 0);
             return;
         case 2:
-            func_020219b4(v1, 0x2d);
+            v1->func_020219b4(0x2d);
             v1->func_02021b1c(0x2c, 0);
             return;
         case 3:
-            func_020219b4(v1, 0x2e);
+            v1->func_020219b4(0x2e);
             v1->func_02021b1c(0x2d, 0);
             return;
         case 4:
-            func_020219b4(v1, 0x3e);
+            v1->func_020219b4(0x3e);
             v1->func_02021b1c(0x3d, 0);
             return;
         case 5:
-            func_020219b4(v1, 0x3f);
+            v1->func_020219b4(0x3f);
             v1->func_02021b1c(0x3e, 0);
             return;
         case 6:
-            func_020219b4(v1, 0x40);
+            v1->func_020219b4(0x40);
             v1->func_02021b1c(0x3f, 0);
             return;
         case 7:
-            func_020219b4(v1, 0x3c);
+            v1->func_020219b4(0x3c);
             v1->func_02021b1c(0x3b, 0);
             return;
         case 8:
-            func_020219b4(v1, 0x1a);
+            v1->func_020219b4(0x1a);
             v1->func_02021b1c(0x19, 0);
             return;
         case 9:
-            func_020219b4(v1, 0x1b);
+            v1->func_020219b4(0x1b);
             v1->func_02021b1c(0x1a, 0);
             return;
         case 0xa:
-            func_020219b4(v1, 0x4b);
+            v1->func_020219b4(0x4b);
             v1->func_02021b1c(0x4a, 0);
             return;
     }
@@ -1886,7 +1884,7 @@ s32 func_ov003_020d3c10(CCaptureContext *a0, s32 a1) {
     s32 v4;
 
     v1 = ((Unkov002_02117438 *) data_020bd37c.func_0205f25c(a1))->mUnk_2e;
-    v2 = *(u8 *) func_0205d9b8((Unk020bd32c *) (&data_020bd32c), v1);
+    v2 = *(u8 *) data_020bd32c.func_0205d9b8(v1);
     if (v2 >= 3) {
         return 0;
     }
@@ -2254,12 +2252,12 @@ void func_ov003_020d4774(s32 a0) {
     func_0205b46c((struct Unk0205b46c *) (&o->mUnk_00[2]), 0x7fff);
     v3 = (s32) func_0200e61c((CActorDataManage *) ge4dc, 0x1000160, -1, 0x45);
     if (v3 != 0) {
-        func_02010668(&o->mUnk_117c, (void *) v3, 0);
+        o->mUnk_117c.func_02010668((void *) v3, 0);
         v4 = (s32) &o->mUnk_117c;
         ((CActor *) v4)->func_v5(0x400, 1);
         o->mUnk_117c.mUnk_128 = 1;
         o->mUnk_117c.mUnk_130 = 0x8ab;
-        func_02010668(&o->mUnk_1350, (void *) v3, 0);
+        o->mUnk_1350.func_02010668((void *) v3, 0);
         v5 = (s32) &o->mUnk_1350;
         ((CActor *) v5)->func_v5(0x800, 1);
         o->mUnk_1350.mUnk_128 = 1;

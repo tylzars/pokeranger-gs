@@ -300,7 +300,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 v10 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
             v1->mUnk_f0.mUnk_04 = 0;
             v1->mUnk_f0.func_02013e58(v10, p1);
-            v1->func_0201046c(0);
+            v1->CActor::func_v2(0);
             break;
         }
         case 57: {

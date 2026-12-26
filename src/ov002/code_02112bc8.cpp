@@ -45,7 +45,6 @@ const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
 typedef s32 (*FN)(...);
 s32 ExecInstructions(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 CCommuTextPrimitive::CCommuTextPrimitive() {

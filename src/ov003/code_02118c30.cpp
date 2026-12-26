@@ -108,27 +108,27 @@ void CStaffrollContext::InitBase(s32 a1) {
     {
         struct Unk0200a910 v2;
         v2.mUnk_00 = 4;
-        func_0200a8b8(&v2, &v2.mUnk_04, 0x2535, 0);
-        func_0200a8b8(&v2, &v2.mUnk_3c, 0x2536, 0);
-        func_0200a8b8(&v2, &v2.mUnk_20, 0x2537, 0);
+        v2.func_0200a8b8(&v2.mUnk_04, 0x2535, 0);
+        v2.func_0200a8b8(&v2.mUnk_3c, 0x2536, 0);
+        v2.func_0200a8b8(&v2.mUnk_20, 0x2537, 0);
         DC_StoreAll();
         v2.func_0200a910(0, 0, 0);
         v2.func_0200a988(0, 0, 0);
-        func_0200aa00(&v2, 0, 0, 0);
-        func_0200a8e0(&v2);
-        func_0200a8f0(&v2);
-        func_0200a900(&v2);
+        v2.func_0200aa00(0, 0, 0);
+        v2.func_0200a8e0();
+        v2.func_0200a8f0();
+        v2.func_0200a900();
         v2.mUnk_00 = 5;
-        func_0200a8b8(&v2, &v2.mUnk_04, 0x100011d, 0);
-        func_0200a8b8(&v2, &v2.mUnk_3c, 0x100011e, 0);
-        func_0200a8b8(&v2, &v2.mUnk_20, 0x100011f, 0);
+        v2.func_0200a8b8(&v2.mUnk_04, 0x100011d, 0);
+        v2.func_0200a8b8(&v2.mUnk_3c, 0x100011e, 0);
+        v2.func_0200a8b8(&v2.mUnk_20, 0x100011f, 0);
         DC_StoreAll();
         v2.func_0200a910(0, 0, 0xc000);
         v2.func_0200a988(0, 0, 0);
         func_0200aab8((Unk0200aa80 *) &v2, 0, 0);
-        func_0200a8e0(&v2);
-        func_0200a8f0(&v2);
-        func_0200a900(&v2);
+        v2.func_0200a8e0();
+        v2.func_0200a8f0();
+        v2.func_0200a900();
         v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v4 | 1) << 8);
     }
@@ -198,7 +198,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         if (mUnk_222c & 0x40) {
             mUnk_e54->func_v6(a1);
         }
-        func_020232c8(&data_020b6468, a1);
+        data_020b6468.func_020232c8(a1);
         ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bc98(a1);
         func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
         func_ov003_02100394((Unkov003_02100394_2 *) data_ov003_02122cd8, a1);

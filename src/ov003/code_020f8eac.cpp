@@ -340,14 +340,13 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
             } else {
                 a0->mUnk_06 = a0->mUnk_06 + 1;
                 if (a0->mUnk_06 >= 0x28) {
-                    v4 = (Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 2);
+                    v4 = (Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2);
                     ((CActor *) v4)->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    func_020139a0(
-                        (Unk020139a0 *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 2))
-                            ->mUnk_b0,
-                        (Unk020139a0B *) &sp8, 0xf);
+                    ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2))
+                         ->mUnk_b0)
+                        ->func_020139a0((Unk020031ac *) &sp8, 0xf);
                     a0->mUnk_06 = 0;
                     a0->mUnk_04 = 2;
                     a0->mUnk_06 = 0;
@@ -355,23 +354,23 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
             }
             break;
         case 2:
-            if (((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 2))->mUnk_a8 >= 0x2c000) {
+            if (((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2))->mUnk_a8 >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((CActor *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 0)))->func_v6();
+                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                func_020139a0(
-                    (Unk020139a0 *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 0))->mUnk_b0,
-                    (Unk020139a0B *) &sp0, 3);
+                ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0))
+                     ->mUnk_b0)
+                    ->func_020139a0((Unk020031ac *) &sp0, 3);
                 a0->mUnk_04 = 3;
                 a0->mUnk_06 = 0;
             }
             break;
         case 3:
-            if (((CActor *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 0)))->func_v13() ==
+            if (((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0)))->func_v13() ==
                 0) {
-                ((CActor *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 1)))->func_v6();
-                ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c = 0x1f;
+                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1)))->func_v6();
+                ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1))->mUnk_13c = 0x1f;
                 a0->mUnk_06 = 0;
                 a0->mUnk_04 = 5;
                 a0->mUnk_06 = 0;
@@ -383,14 +382,14 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((CActor *) ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 1)))->func_v7();
+                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1)))->func_v7();
                 a0->mUnk_04 = 6;
                 a0->mUnk_06 = v10;
             }
-            ((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c = v10;
+            ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1))->mUnk_13c = v10;
             break;
         case 6:
-            if (done967c((Unkov003_020f967cY *) ::func_02012dd0((Unk02012dd0Z *) a0->mUnk_08, 2)) == 1) {
+            if (done967c((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2)) == 1) {
                 a0->mUnk_04 = 7;
                 a0->mUnk_06 = 0;
             }
@@ -465,9 +464,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->func_v2(1);
     ((CBGText *) a)->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
-    c = data_020bd37c
-            .func_0205f25c(((struct Unkov003_020f0fa4Z *) ::func_02012dd0((struct Unk02012dd0Z *) b, 0))->mUnk_1e6)
-            ->mUnk_2e;
+    c = data_020bd37c.func_0205f25c(((struct Unkov003_020f0fa4Z *) b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
     g = &data_020aa770;
     h = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     d = g->func_0200918c(0x1000000, h->mUnk_18);
@@ -557,12 +554,12 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
         ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934(NULL, 1);
     }
     b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_02010668(func_ov003_020f9fd4_inline(this, 0), b, 0);
+    func_ov003_020f9fd4_inline(this, 0)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(this, 0)->func_v5(1, 0);
     func_ov003_020f9fd4_inline(this, 0)->mUnk_128 = 1;
     func_ov003_020f9fd4_inline(this, 0)->mUnk_130 = 0x200;
     func_ov003_020f9fd4_inline(this, 0)->func_v9(0x150000, 0x88000);
-    func_02010668(func_ov003_020f9fd4_inline(this, 1), b, 0);
+    func_ov003_020f9fd4_inline(this, 1)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(this, 1)->func_v5(1, 0);
     func_ov003_020f9fd4_inline(this, 1)->mUnk_128 = 1;
     func_ov003_020f9fd4_inline(this, 1)->mUnk_130 = 0x201;
@@ -574,11 +571,11 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2557 : 0x2558;
     }
     b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_02010668(func_ov003_020f9fd4_inline(this, 2), b, 0);
+    func_ov003_020f9fd4_inline(this, 2)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(this, 2)->func_v5(1, 0);
     func_ov003_020f9fd4_inline(this, 2)->func_v9(0x120000, 0x90000);
     b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_02010668(func_ov003_020f9fd4_inline(this, 3), b, 0);
+    func_ov003_020f9fd4_inline(this, 3)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(this, 3)->func_v5(1, 0);
     func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(this, 3), 0x800);
     func_ov003_020f9fd4_inline(this, 3)->func_v9(0x48000, 0x88000);
@@ -589,14 +586,14 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     s32 i = 0;
     if (d > 0) {
         for (; i < d; i++) {
-            struct Unkov003_020f0fa4Z *e = (struct Unkov003_020f0fa4Z *) ::func_02012dd0((struct Unk02012dd0Z *) c, i);
+            struct Unkov003_020f0fa4Z *e = (struct Unkov003_020f0fa4Z *) c->func_02012dd0(i);
             struct Unkov003_020f752cZ *f = e->mUnk_248;
             struct Unkov003_020f0fa4ZB *g = e->mUnk_24c;
             CActor *k;
             s32 h;
 
             b2 = (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
-            func_02010668(func_ov003_020f9fd4_inline(this, i + 4), b2, 0);
+            func_ov003_020f9fd4_inline(this, i + 4)->func_02010668(b2, 0);
             func_ov003_020f9fd4_inline(this, i + 4)->func_v5(1, 1);
             func_ov003_020f9fd4_inline(this, i + 4)->func_v9((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             h = f->mUnk_4a << 12;
@@ -606,7 +603,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(this, i + 4), 0x2000);
             }
             b2 = (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, 0x18dc, 1, 0x45);
-            func_02010668(func_ov003_020f9fd4_inline(this, i + 12), b2, 0);
+            func_ov003_020f9fd4_inline(this, i + 12)->func_02010668(b2, 0);
             func_ov003_020f9fd4_inline(this, i + 12)->func_v5(1, 1);
             k = func_ov003_020f9fd4_inline(this, i + 12);
             k->func_v10(func_ov003_020f9fd4_inline(this, i + 4)->func_v11());

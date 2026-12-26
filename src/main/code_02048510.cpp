@@ -246,7 +246,7 @@ void CCommuWireless::func_v21(s32 a1) {
     s32 v1;
     s32 v2;
 
-    if (func_02044e28((UnkStruct_020422a4 *) this) >= 4) {
+    if (((UnkStruct_020422a4 *) this)->func_02044e28() >= 4) {
         v1 = 0;
     } else {
         v1 = data_020b7cc8_inline();

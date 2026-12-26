@@ -110,9 +110,9 @@ s32 func_ov002_020eaa3c(CFieldPartyManage *a0, s32 a1) {
             v6 = (v5->mUnk_130 & 0x10) != 0;
             if (v6 != 0) {
                 v5->mUnk_130 = v5->mUnk_130 & ~0x10;
-                func_02010a04((CSkyCapturePokemon *) v4, 0, 0);
+                v4->func_02010a04(0, 0);
                 v4->func_v2(a1);
-                func_02010a04((CSkyCapturePokemon *) v4, 1, 0);
+                v4->func_02010a04(1, 0);
             } else {
                 v4->func_v2(a1);
             }

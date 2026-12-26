@@ -1,3 +1,4 @@
+#include "main/code_02057ec8.h"
 #include "main/code_0205aab0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -221,7 +222,7 @@ void UnkStruct_0205aec4::func_0205aec4() {
     if (mUnk_04 > 0) {
         v2 = (CActor *) &mUnk_58;
         do {
-            func_02010668(v2, 0, 0);
+            v2->func_02010668(0, 0);
             v1++;
             v2++;
         } while (v1 < mUnk_04);
@@ -263,7 +264,7 @@ s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3) {
         return 0;
     }
     for (v8 = 0; v8 < a0->mUnk_04; v8++) {
-        func_02010668((void *) &a0->mUnk_58[v8], (void *) v7, 0);
+        ((CActor *) &a0->mUnk_58[v8])->func_02010668((void *) v7, 0);
         a0->mUnk_58[v8].mUnk_128 = 1;
         a0->mUnk_58[v8].func_v5(1, 1);
     }
@@ -272,7 +273,7 @@ s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 func_0205afe4(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3) {
+BOOL UnkStruct_0205afe4::func_0205afe4(s32 a1, struct Unk0200e61cY *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -285,13 +286,13 @@ s32 func_0205afe4(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3) {
     if (v2 == 0) {
         return 0;
     }
-    for (v3 = 0; v3 < a0->mUnk_04; v3++) {
-        func_02010668((void *) &a0->mUnk_58[v3], (void *) v2, 0);
-        a0->mUnk_58[v3].mUnk_128 = 1;
-        a0->mUnk_58[v3].func_v5(1, 1);
+    for (v3 = 0; v3 < mUnk_04; v3++) {
+        ((CActor *) &mUnk_58[v3])->func_02010668((void *) v2, 0);
+        mUnk_58[v3].mUnk_128 = 1;
+        mUnk_58[v3].func_v5(1, 1);
     }
-    a0->mUnk_0c = 1;
-    a0->mUnk_54 = 0;
+    mUnk_0c = 1;
+    mUnk_54 = 0;
     return 1;
 }
 
@@ -319,7 +320,7 @@ void UnkStruct_0205aec4::func_0205b08c(s32 a1) {
         } while (v1 < mUnk_04);
     }
     if (mUnk_10.mUnk_00 != 0) {
-        func_02013794((struct Unk02013730 *) &mUnk_10.mUnk_00, a1);
+        mUnk_10.func_02013794(a1);
     }
     v5 = 0;
     if (mUnk_10.mUnk_00 != 0 && mUnk_10.mUnk_00 != 6) {
@@ -402,11 +403,8 @@ void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
     } while (v1 < v2);
 }
 
-struct R6Part_2 {
-    s32 m[2];
-};
-void func_0205b270(s32 a0, R6Part_2 a1, s32 a2) {
-    func_020139a0((struct Unk020139a0 *) (a0 + 0x10), (struct Unk020139a0B *) &a1, a2);
+void UnkStruct_0205aec4::func_0205b270(Unk020031ac a1, s32 a2) {
+    mUnk_10.func_020139a0(&a1, a2);
 }
 
 void func_0205b294(struct Unk0205b294 *a0, s32 a1) {

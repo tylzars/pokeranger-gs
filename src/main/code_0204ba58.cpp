@@ -20,10 +20,10 @@ CCommuIcon::~CCommuIcon() {
     }
 }
 
-void func_0204baec(struct Unk0204baecZ *a0, s32 a1) {
-    a0->mUnk_04 = a1;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = 0;
+void CCommuIcon::func_0204baec(struct UnkStruct_020dad98 *a1) {
+    mUnk_04 = (struct Unk0200e724Z *) a1;
+    mUnk_28 = 0;
+    mUnk_2c = 0;
 }
 
 void CCommuIcon::func_0204bb00(s32 a1, s32 a2) {
@@ -45,7 +45,7 @@ void CCommuIcon::func_0204bb5c() {
         mUnk_18[i] = (*v1 & (1 << i)) != 0;
         if (mUnk_18[i] != 0) {
             mUnk_08[i]->func_v5(2, 0);
-            func_02010968(mUnk_08[i], 0);
+            mUnk_08[i]->func_02010968(0);
         }
     }
 }
@@ -94,7 +94,7 @@ void CCommuIcon::func_v0(s32 a1) {
                 func_0204ef0c((struct Unk0204ef0c *) v5->mUnk_04->mUnk_16c, v4);
             }
             mUnk_08[i]->func_v5(1, 1);
-            func_02010968(mUnk_08[i], 0);
+            mUnk_08[i]->func_02010968(0);
             mUnk_18[i] = 1;
         }
         mUnk_08[i]->func_v2(1);

@@ -37,7 +37,7 @@ s32 UnkStruct_0206003c::func_0206003c() {
     return 0;
 }
 
-void Unk0205f6d4::func_02060044(s32 a1, s32 a2) {
+void UnkStruct_0206003c::func_02060044(s32 a1, s32 a2) {
     mUnk_e4->func_02016d6c(1, a1, a2);
     mUnk_e4->func_02016d6c(1, a1 + 8, a2);
     mUnk_e4->func_02016fb8(1, a1 + 0x10, a2);

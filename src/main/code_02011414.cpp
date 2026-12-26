@@ -13,84 +13,77 @@
 #include "main/code_02062d28.h"
 #include "main/code_0201071c.h"
 
-struct Unk02011480 {
-    /* 00 */ u8 pad_00[0x34];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x51];
-    /* 89 */ u8 mUnk_89;
-};
-
-void func_02011414(struct Unk02011480 *a0, struct Unk0200bb78 *a1, struct Unk0200bb78 *a2) {
+void CActor::CDrawImp::func_02011414(struct Unk0200bb78 *a1, struct Unk0200bb78 *a2) {
     struct Unk0200bb78 *v1;
     s32 v2;
     Unk020ab014 *v3;
 
     v1 = a1;
-    v2 = a0->mUnk_89;
+    v2 = mUnk_89;
     v3 = &data_020ab014;
-    if (v2 != 0 && (a1 = (Unk0200bb78 *) (a0->mUnk_34))) {
+    if (v2 != 0 && (a1 = (Unk0200bb78 *) (mUnk_34))) {
         v3->func_0200c37c((u32) a1);
     }
-    a0->mUnk_89 = 0;
+    mUnk_89 = 0;
     if (a2) {
-        a0->mUnk_34 = (int) (a2);
-        a0->mUnk_89 = 0;
+        mUnk_34 = (int) (a2);
+        mUnk_89 = 0;
         return;
     }
-    a0->mUnk_34 = (int) ((struct Unk0200bb78 *) v3->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
-    a0->mUnk_89 = 1;
+    mUnk_34 = (int) ((struct Unk0200bb78 *) v3->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
+    mUnk_89 = 1;
 }
 
-void func_02011480(struct Unk02011480 *a0) {
+void CActor::CDrawImp::func_02011480() {
     s32 v1;
 
     struct Unk020ab014 *pD = &data_020ab014;
 
-    v1 = a0->mUnk_89;
-    if (v1 != 0 && (v1 = a0->mUnk_34) != 0) {
+    v1 = mUnk_89;
+    if (v1 != 0 && (v1 = mUnk_34) != 0) {
         pD->func_0200c37c(v1);
     }
-    a0->mUnk_34 = 0;
-    a0->mUnk_89 = 0;
+    mUnk_34 = 0;
+    mUnk_89 = 0;
 }
 
-s32 func_020114b8(struct Unk020114b8 *a0, void *a1, struct Unk020136c4B *a2) {
-    return func_020136c4((struct Unk020136c4 *) a1, a2, a0->mUnk_34);
+s32 CActor::CDrawImp::func_020114b8(void *a1, struct Unk020136c4B *a2) {
+    return func_020136c4((struct Unk020136c4 *) a1, a2, (struct Unk0200beb4 *) mUnk_34);
 }
 
-void func_020114d4(Unk020114d4 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void CActor::CDrawImp::func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v2;
 
-    a0->mUnk_3c = a0->mUnk_3c | 4;
-    v2 = a4 != 0 ? a0->mUnk_3c | 8 : a0->mUnk_3c & ~8;
-    a0->mUnk_3c = v2;
-    a0->mUnk_84 = a3;
-    a0->mUnk_80 = a1;
+    mUnk_3c = mUnk_3c | 4;
+    v2 = a4 != 0 ? mUnk_3c | 8 : mUnk_3c & ~8;
+    mUnk_3c = v2;
+    mUnk_84 = a3;
+    mUnk_80 = a1;
     if (a2 >= 8) {
         a2 = 8;
     }
-    a0->mUnk_83 = a2;
+    mUnk_83 = a2;
 }
 
-void func_02011514(struct Unk020114d4 *a0, s32 a1) {
-    a0->mUnk_80 = a1;
-    a0->mUnk_83 = 0;
+void CActor::CDrawImp::func_02011514(s32 a1) {
+    mUnk_80 = a1;
+    mUnk_83 = 0;
 }
 
-void func_02011524(struct Unk02011524 *a0) {
-    a0->mUnk_3c = a0->mUnk_3c & ~4;
-    a0->mUnk_80 = 0;
-    a0->mUnk_81 = 0;
-    a0->mUnk_82 = 0;
+void CActor::CDrawImp::func_02011524() {
+    mUnk_3c = mUnk_3c & ~4;
+    mUnk_80 = 0;
+    mUnk_81 = 0;
+    mUnk_82 = 0;
 }
 
-void func_02011544(struct Unk020114d4 *a0, s32 a1) {
-    a0->mUnk_3c = a0->mUnk_3c | 1;
-    a0->mUnk_3a = a1;
+void CActor::CDrawImp::func_02011544(s32 a1) {
+    mUnk_3c = mUnk_3c | 1;
+    mUnk_3a = a1;
 }
 
-void func_02011558(struct Unk020114d4 *a0) {
-    a0->mUnk_3c = a0->mUnk_3c & ~1;
+void CActor::CDrawImp::func_02011558() {
+    mUnk_3c = mUnk_3c & ~1;
 }
 
 void CActor::CDrawImp::func_02011568(s32 a1) {
@@ -103,41 +96,41 @@ void CActor::CDrawImp::func_0201157c() {
     mUnk_38 = 0x7fff;
 }
 
-void func_02011598(Unk020114b8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6) {
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if ((a0->mUnk_3c & 4) != 0) {
-        a0->mUnk_81 = a0->mUnk_81 + a6;
-        if (a0->mUnk_81 >= a0->mUnk_80) {
-            a0->mUnk_81 = 0;
-            v2 = a0->mUnk_83;
-            if (a0->mUnk_82 < v2) {
-                a0->mUnk_82 = a0->mUnk_82 + 1;
-            } else if (a0->mUnk_82 > v2) {
-                a0->mUnk_82 = a0->mUnk_82 - 1;
+    if ((mUnk_3c & 4) != 0) {
+        mUnk_81 = mUnk_81 + a6;
+        if (mUnk_81 >= mUnk_80) {
+            mUnk_81 = 0;
+            v2 = mUnk_83;
+            if (mUnk_82 < v2) {
+                mUnk_82 = mUnk_82 + 1;
+            } else if (mUnk_82 > v2) {
+                mUnk_82 = mUnk_82 - 1;
             }
-            v3 = a0->mUnk_82;
+            v3 = mUnk_82;
             if (v3 > 0) {
                 v4 = v3 - 1;
                 while (v4 > 0) {
-                    ((s32 *) ((u8 *) a0 + 0x40))[v4] = ((s32 *) ((u8 *) a0 + 0x3c))[v4];
-                    ((s32 *) ((u8 *) a0 + 0x60))[v4] = ((s32 *) ((u8 *) a0 + 0x5c))[v4];
+                    mUnk_40[v4] = mUnk_40[v4 - 1];
+                    mUnk_60[v4] = mUnk_60[v4 - 1];
                     v4--;
                 }
-                a0->mUnk_40 = a0->mUnk_10;
-                a0->mUnk_60 = a0->mUnk_14;
+                mUnk_40[0] = mUnk_10;
+                mUnk_60[0] = mUnk_14;
             } else {
-                a0->mUnk_3c = a0->mUnk_3c & ~4;
+                mUnk_3c = mUnk_3c & ~4;
             }
         }
     }
-    a0->mUnk_10 = a1;
-    a0->mUnk_14 = a2;
-    a0->mUnk_2c = a4;
-    a0->mUnk_30 = a5;
-    a0->mUnk_04 = a3;
+    mUnk_10 = a1;
+    mUnk_14 = a2;
+    mUnk_2c = (struct Unk02010cd8B *) a4;
+    mUnk_30 = (struct Unk02010cd8D **) a5;
+    mUnk_04 = a3;
 }
 
 void CActor::func_v4() {
@@ -179,7 +172,7 @@ void CActor::func_v4() {
         p->mUnk_148.mUnk_40[i] = 0;
         p->mUnk_148.mUnk_60[i] = 0;
     }
-    func_02011524((struct Unk02011524 *) &p->mUnk_148);
+    p->mUnk_148.func_02011524();
 }
 
 s32 CActor::func_v18() {
@@ -214,7 +207,7 @@ s32 CActor::func_v13() {
 }
 
 void CActor::func_v12(struct Unk020031ac *a1, s32 a2) {
-    func_020139d8((struct Unk020139d8 *) &mUnk_b0, a1, a2);
+    mUnk_b0.func_020139d8(a1, a2);
 }
 
 void CActor::func_v8(s32 a1, s32 a2, s32 a3) {
@@ -249,16 +242,16 @@ void CActor::func_v10(Unk020031ac *a1) {
     a0->mUnk_b0.mUnk_38 = 0;
 }
 
-void func_02011854(struct Unk02011854 *a0) {
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = -1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_22 = 0;
-    a0->mUnk_88 = 0;
-    a0->mUnk_8c = 0;
+UnkStruct_020126e4::UnkStruct_020126e4() {
+    mUnk_04 = 0;
+    mUnk_08 = -1;
+    mUnk_0c = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_22 = 0;
+    mUnk_88 = 0;
+    mUnk_8c = 0;
 }
 
 void func_02011884(struct Unk02011884 *a0, Unk0200fe6cB *a1) {

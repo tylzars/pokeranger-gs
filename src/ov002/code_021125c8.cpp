@@ -51,7 +51,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
     func_02065940((struct Unk02065940 *) mUnk_58, (u8 *) mUnk_7c, 0x80);
-    func_02010a04((CSkyCapturePokemon *) a1->func_v11(-1), 1, 0);
+    a1->func_v11(-1)->func_02010a04(1, 0);
     mUnk_54 = 0;
     v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->vfunc_74()].mUnk_21a;
     v2->mUnk_00 &= 0x7f;
@@ -191,7 +191,6 @@ void CCommuFieldAuthoringEventState::func_v3() {}
 
 typedef s32 (*FN)(...);
 s32 ExecInstructions(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 struct Unkov002_02112b80 {
@@ -209,7 +208,7 @@ void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
     func_02012ae0((CActorManage *) &data_ov002_02126138);
     func_0200e978(&a1->mUnk_1ea4);
-    func_02010a04((CSkyCapturePokemon *) ((CFieldContext *) a1)->func_v11(-1), 0, 0);
+    (((CFieldContext *) a1)->func_v11(-1))->func_02010a04(0, 0);
 }
 
 CCommuFieldAuthoringEventState::~CCommuFieldAuthoringEventState() {}

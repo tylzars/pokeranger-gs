@@ -517,7 +517,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
                         if (v4 > 0) {
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_88 = 1;
-                            func_0205a3a4((Unk0205a3a4Z *) data_020bd31c, 2);
+                            ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
                             func_0200b0dc(a0->mUnk_48, 0xa55);
                             func_0200b0dc(a0->mUnk_64, 0xa56);
                             func_0200b0dc(&a0->mUnk_10, 0xa57);

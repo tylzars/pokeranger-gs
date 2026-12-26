@@ -124,7 +124,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             data_020b617c.func_02021b98();
             data_020b617c.func_02021bd0(0);
             param_1->func_v11(-1)->mUnk_f0.mUnk_04 = 0x80000;
-            func_02010968(param_1->func_v11(-1), 0x4000);
+            param_1->func_v11(-1)->func_02010968(0x4000);
             v2 = param_1->func_v11(-1);
             v2->func_v7();
             mUnk_68 = 1;
@@ -147,14 +147,14 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v4 = v3->func_v11();
             v5 = param_1->func_v11(-1);
             mUnk_0c[0]->func_v9(v4->mUnk_00, v5->func_v11()->mUnk_04);
-            func_02010668((void *) mUnk_0c[0], (void *) mUnk_04[0], 0);
+            ((CActor *) mUnk_0c[0])->func_02010668((void *) mUnk_04[0], 0);
             v7 = mUnk_64;
             v8 = mUnk_0c[0];
             v8->mUnk_7c4 = v7;
             v8->mUnk_7c8 = v7;
             v9 = mUnk_0c[0];
             v9->func_v5(1, 0);
-            func_02010968(mUnk_0c[0], 0x2000);
+            mUnk_0c[0]->func_02010968(0x2000);
             mUnk_68 = 4;
             break;
         case 4:
@@ -176,9 +176,9 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v12 = param_1->func_v11(-1);
             mUnk_0c[1]->func_v9(v11->mUnk_00, v12->func_v11()->mUnk_04);
             mUnk_0c[1]->mUnk_f0.mUnk_04 = mUnk_6e << 0xc;
-            func_02010668((void *) mUnk_0c[1], (void *) mUnk_04[1], 0);
-            func_02010968(mUnk_0c[1], 0);
-            func_02010a04((CSkyCapturePokemon *) mUnk_0c[1], 1, 0);
+            ((CActor *) mUnk_0c[1])->func_02010668((void *) mUnk_04[1], 0);
+            mUnk_0c[1]->func_02010968(0);
+            mUnk_0c[1]->func_02010a04(1, 0);
             mUnk_68 = 7;
             break;
         case 7:
@@ -238,8 +238,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v25 = param_1->func_v11(-1);
             v25->func_v5(1, 1);
             param_1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-            func_02010968(param_1->func_v11(-1), 0x2000);
-            func_0205a4f4((CPlayerGauge *) param_1->mUnk_2184, 1);
+            param_1->func_v11(-1)->func_02010968(0x2000);
+            ((CPlayerGauge *) param_1->mUnk_2184)->func_0205a4f4(1);
             mUnk_68 = 0x10;
             break;
         case 0x10:

@@ -262,7 +262,7 @@ s32 func_ov025_020d10b0(Unkov025_020d10b0Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010968(v2, v1);
+        v2->func_02010968(v1);
     }
     return 0;
 }
@@ -544,7 +544,7 @@ struct Unk020108b8_11 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ struct Unk02011884 mUnk_20;
-    /* 00b0 */ Unk020139d8 mUnk_b0;
+    /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
     /* 0114 */ s32 mUnk_114;
@@ -680,17 +680,17 @@ struct Unk02010b3cB_6;
 struct Unk020108b8_11 *func_ov025_020d1520(Unk020c15a8_12 *a0, s32 a1, s32 a2) {
     struct Unk020108b8_11 *v1;
 
-    v1 = (Unk020108b8_11 *) func_02012dd0((Unk02012dd0Z *) a0, a1);
+    v1 = (Unk020108b8_11 *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        func_02010668((void *) v1,
-                      (void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4, a2, -1, 5,
-                                                             0, 0, 0, 0, 0, 0),
-                      0);
+        ((CActor *) v1)
+            ->func_02010668((void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4, a2,
+                                                                   -1, 5, 0, 0, 0, 0, 0, 0),
+                            0);
         ((CDoubleScreenObject *) v1)->func_v6();
         ((CDoubleScreenObject *) v1)->func_v5(1, 0);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1d8.mUnk_00 = 0;
-        func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
+        ((CActor *) ((CActor *) v1))->func_02010a04(0, 0);
     }
     return v1;
 }
@@ -733,7 +733,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
             func_ov025_020d1a34();
             break;
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     v1 = (CActorIcon *) ((u8 *) this + 0x200);
     v1->func_v0(a1);
     func_ov025_020d1d78();
@@ -779,7 +779,8 @@ static inline void Unk020d18c8_SetPosition(Unkov025_020d18c8Z *a0, s32 x, s32 y)
     a0->mUnk_c8 = y;
 }
 
-void func_ov025_020d18c8(Unkov025_020d18c8Z *a0) {
+void CDoubleScreenObject::func_ov025_020d18c8() {
+    Unkov025_020d18c8Z *a0 = (Unkov025_020d18c8Z *) this;
     s32 v1;
     s32 v2;
     u32 v3;

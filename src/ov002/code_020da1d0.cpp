@@ -221,29 +221,29 @@ void CFieldContext::func_ov002_020da430() {
     CFieldPokemon *v1;
     CFieldActorManage *v2;
     u32 v3;
-    s32 v4;
+    CActor *v4;
     UnkStruct_020ed510B *v5;
     u32 v6;
-    s32 v7;
+    CActor *v7;
     CFieldActorManage *v8;
     u32 v9;
-    s32 v10;
+    CActor *v10;
     u32 v11;
-    s32 v12;
+    CActor *v12;
     u32 v13;
-    s32 v14;
+    CActor *v14;
 
-    func_02011558((struct Unk020114d4 *) &func_v11(-1)->mUnk_148);
+    func_v11(-1)->mUnk_148.func_02011558();
     v1 = mUnk_12c;
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) ((u8 *) v1 + 0x148));
+        v1->mUnk_148.func_02011558();
     }
     v2 = mUnk_1f38;
     if (v2) {
         for (v3 = 0; v3 < v2->mUnk_0c; v3++) {
-            v4 = func_02012dd0((struct Unk02012dd0Z *) v2, v3);
+            v4 = v2->func_02012dd0(v3);
             if (v4 != 0) {
-                func_02011558((struct Unk020114d4 *) (v4 + 0x148));
+                v4->mUnk_148.func_02011558();
             }
             v2 = mUnk_1f38;
         }
@@ -251,9 +251,9 @@ void CFieldContext::func_ov002_020da430() {
     v5 = mUnk_1f3c;
     if (v5) {
         for (v6 = 0; v6 < v5->mUnk_0c; v6++) {
-            v7 = func_02012dd0((struct Unk02012dd0Z *) v5, v6);
+            v7 = v5->func_02012dd0(v6);
             if (v7 != 0) {
-                func_02011558((struct Unk020114d4 *) (v7 + 0x148));
+                v7->mUnk_148.func_02011558();
             }
             v5 = mUnk_1f3c;
         }
@@ -261,24 +261,24 @@ void CFieldContext::func_ov002_020da430() {
     v8 = mUnk_1f44;
     if (v8) {
         for (v9 = 0; v9 < v8->mUnk_0c; v9++) {
-            v10 = func_02012dd0((struct Unk02012dd0Z *) v8, v9);
+            v10 = v8->func_02012dd0(v9);
             if (v10 != 0) {
-                func_02011558((struct Unk020114d4 *) (v10 + 0x148));
+                v10->mUnk_148.func_02011558();
             }
             v8 = mUnk_1f44;
         }
     }
     for (v11 = 0; v11 < data_ov002_0212981c.mUnk_0c; v11++) {
-        v12 = func_02012dd0((struct Unk02012dd0Z *) &data_ov002_0212981c, v11);
+        v12 = data_ov002_0212981c.func_02012dd0(v11);
         if (v12 != 0) {
-            func_02011558((struct Unk020114d4 *) (v12 + 0x148));
+            v12->mUnk_148.func_02011558();
         }
     }
     v13 = 0;
     for (; v13 < data_ov002_02129858.mUnk_0c; v13++) {
-        v14 = func_02012dd0((struct Unk02012dd0Z *) &data_ov002_02129858, v13);
+        v14 = data_ov002_02129858.func_02012dd0(v13);
         if (v14 != 0) {
-            func_02011558((struct Unk020114d4 *) (v14 + 0x148));
+            v14->mUnk_148.func_02011558();
         }
     }
 }
@@ -298,21 +298,20 @@ struct Unkov002_020da5d4S {
 void CFieldContext::func_ov002_020da5d4() {
     s32 v3;
     s32 v2;
-    s32 v1;
-    s32 v4;
+    CFieldActorManage *v1;
+    CActor *v4;
 
-    v1 = (s32) mUnk_1f38;
-    v3 = ((CFieldActorManage *) v1)->mUnk_0c;
+    v1 = mUnk_1f38;
+    v3 = v1->mUnk_0c;
     if (v3 > 0x16) {
         v3 = 0x16;
     }
     for (v2 = 0; v2 < v3; v2++) {
-        v4 = func_02012dd0((struct Unk02012dd0Z *) v1, v2);
+        v4 = v1->func_02012dd0(v2);
         if (v4 != 0) {
-            ((CActor *) v4)
-                ->func_v19((struct Unk02010a20T *) (s32) &
-                           ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))
-                               ->mUnk_5d64[v2]);
+            v4->func_v19((struct Unk02010a20T *) (s32) &
+                         ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))
+                             ->mUnk_5d64[v2]);
         }
     }
     ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d60 =
@@ -324,19 +323,19 @@ void CFieldContext::func_ov002_020da68c() {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    CActor *v5;
 
-    s32 v1 = (s32) mUnk_1f38;
+    CFieldActorManage *v1 = mUnk_1f38;
     if (((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d5d != 0) {
         v2 = mUnk_1f30;
         ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d60 = v2;
         if (v2 != 0) {
-            v3 = ((CFieldActorManage *) v1)->mUnk_0c;
+            v3 = v1->mUnk_0c;
             if (v3 > 0x16) {
                 v3 = 0x16;
             }
             for (v4 = 0; v4 < v3; v4++) {
-                v5 = func_02012dd0((struct Unk02012dd0Z *) v1, v4);
+                v5 = v1->func_02012dd0(v4);
                 if (v5 != 0) {
                     ((CActor *) v5)
                         ->func_v20((struct Unk02010a20T *) (s32) &

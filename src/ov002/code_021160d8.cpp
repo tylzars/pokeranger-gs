@@ -161,7 +161,7 @@ CReleaseScene::CReleaseScene() {
         v0->func_02021968(0x31);
         v0->func_02021b1c(0x30, 0x1e);
     }
-    func_0205f6d4((struct Unk0205f6d4 *) &mUnk_23ec, &mUnk_64);
+    mUnk_23ec.func_0205f6d4(&mUnk_64);
 }
 
 CReleaseScene::~CReleaseScene() {}
@@ -232,7 +232,7 @@ void CReleaseScene::LoadResource() {
         v3++;
     } while (v3 < 8);
     ((UnkStruct_02016094 *) &mUnk_64)->func_0201620c(1, 0);
-    ((Unk0205f6d4 *) &mUnk_23ec)->func_0205f88c();
+    mUnk_23ec.func_0205f88c();
     v6 = data_020bd32c.func_0205c3a4_inline4();
     v7 = data_020bd32c.func_0205d7a0();
     func_02057a94(0);

@@ -164,7 +164,7 @@ struct Unkov030_020d0f5c {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct CG2DCell mUnk_04;
-    /* 8c */ struct Unk02013730 mUnk_8c;
+    /* 8c */ UnkStruct_020139a0 mUnk_8c;
 };
 
 class CSignMemoListState : public CSignMemoState {
@@ -196,7 +196,7 @@ public:
     /* 1ad0c */ CBGText mUnk_1ad0c;
     /* 1ad58 */ struct Unk0200a910 mUnk_1ad58;
     /* 1adb0 */ struct Unkov030_020d0f5c mUnk_1adb0[5];
-    /* 1b1ac */ struct Unk02013730 mUnk_1b1ac;
+    /* 1b1ac */ UnkStruct_020139a0 mUnk_1b1ac;
     /* 1b1ec */ s32 mUnk_1b1ec;
     /* 1b1f0 */ s32 mUnk_1b1f0;
     /* 1b1f4 */ s32 mUnk_1b1f4;

@@ -9,7 +9,7 @@ _ZN16CDictionaryScene7func_v3Ev kind:function(arm,size=0x4c) addr:0x020d0abc
 _ZN16CDictionaryScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0b08
 _ZN16CDictionaryScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d0b0c
 _ZN16CDictionaryScene19func_ov009_020d0b1cEii kind:function(arm,size=0xc0) addr:0x020d0b1c
-_Z19func_ov009_020d0bdcP16CDictionarySceneii kind:function(arm,size=0x88) addr:0x020d0bdc
+_ZN16CDictionaryScene19func_ov009_020d0bdcEii kind:function(arm,size=0x88) addr:0x020d0bdc
 _ZN16CDictionaryScene19func_ov009_020d0c64Ev kind:function(arm,size=0x44) addr:0x020d0c64
 .L_020d0ca4 kind:label(arm) addr:0x020d0ca4
 _ZN16CDictionaryScene19func_ov009_020d0ca8Ei kind:function(arm,size=0x1b0) addr:0x020d0ca8

@@ -341,7 +341,7 @@ s32 func_ov003_021050b0(Unkov003_02102e28 *a0) {
 
     v1 = (s32) func_ov003_0210227c(a0->mUnk_00);
     if (v1 != 0) {
-        func_02011544((Unk020114d4 *) (v1 + 0x148), 0x3f9);
+        ((CActor::CDrawImp *) (v1 + 0x148))->func_02011544(0x3f9);
     }
     data_020b4da4.func_0201cccc(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
@@ -361,7 +361,7 @@ s32 func_ov003_0210513c(s32 *a0) {
 
     v1 = (s32) func_ov003_0210227c(*a0);
     if (v1 != 0) {
-        func_02011558((Unk020114d4 *) (v1 + 0x148));
+        ((CActor::CDrawImp *) (v1 + 0x148))->func_02011558();
     }
     data_020b4da4.func_0201cec8();
     return 0;

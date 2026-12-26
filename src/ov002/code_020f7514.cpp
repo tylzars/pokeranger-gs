@@ -54,7 +54,7 @@ void CFieldActor::func_v3() {
         CMapPlacementDataLayerFloorAttribute *v8 =
             (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8((struct Unk0203f8f4Z *) &v1->mUnk_1f74, 8);
         if (v8) {
-            s32 v9 = (v8)->func_02040d1c((v8)->func_02040df8((struct Unk02040860 *) func_v11()));
+            s32 v9 = (v8)->func_02040d1c((v8)->func_02040df8(func_v11()));
             if (v9 == 0xe || v9 == 0x1f) {
                 show = 0;
             }
@@ -157,7 +157,7 @@ s32 CFieldActor::func_v22(struct Unk020031ac a1) {
         sp4.mUnk_00 = v6 + 0xc0000;
         func_v12(&sp4, 0x3000);
     }
-    func_020114d4((Unk020114d4 *) &mUnk_148, 3, 8, 0x7fff, 0);
+    mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
     mUnk_128 = 1;
     mUnk_130 = 0x802;
     return 1;
@@ -204,7 +204,7 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
     if (v4 == 0) {
         v7 = data_020b7954.func_0203f478(data_ov002_021260e0->mUnk_1f30);
         if (v3 != 0) {
-            v2 = v3->func_02040d1c(v3->func_02040df8((struct Unk02040860 *) a0->func_v11()));
+            v2 = v3->func_02040d1c(v3->func_02040df8(a0->func_v11()));
         }
         switch (v2) {
             case 0:

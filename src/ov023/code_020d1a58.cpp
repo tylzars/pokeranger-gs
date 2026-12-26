@@ -52,7 +52,7 @@ s32 func_ov023_020d1aa8(Unkov023_020d1aa8Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010968(v2, v1);
+        ((CActor *) v2)->func_02010968(v1);
     }
     return 0;
 }
@@ -319,9 +319,9 @@ s32 func_ov023_020d1e60(s32 *a0) {
 }
 
 s32 func_ov023_020d1e88(s32 a0) {
-    s32 v1;
+    CActor *v1;
 
-    v1 = func_02012dd0((Unk02012dd0Z *) (data_ov023_020d9470.mUnk_1868), ((s32 *) a0)[0]);
+    v1 = data_ov023_020d9470.mUnk_1868->func_02012dd0(((s32 *) a0)[0]);
     if (v1 != 0) {
         ((CWaterActor *) v1)->mUnk_1d4 = 7;
     }
@@ -389,7 +389,7 @@ s32 func_ov023_020d1f38(Unkov023_020d1f38 *a0) {
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_08;
     if (v1) {
-        func_020139a0((Unk020139a0 *) &v1->mUnk_b0, (Unk020139a0B *) &sp0, v3);
+        v1->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, v3);
         v1->mUnk_33c = 4;
         v1->func_v5(1, 0);
         v1->mUnk_14 = 0x1000;
@@ -435,12 +435,12 @@ s32 func_ov023_020d2044(s32 *a0) {
 }
 
 s32 func_ov023_020d205c(s32 *a0) {
-    func_02011544((Unk020114d4 *) &data_ov023_020d9470.mUnk_18.mUnk_148, (u16) *a0);
+    data_ov023_020d9470.mUnk_18.mUnk_148.func_02011544((u16) *a0);
     return 0;
 }
 
 s32 func_ov023_020d2080(void) {
-    func_02011558((Unk020114d4 *) &data_ov023_020d9470.mUnk_18.mUnk_148);
+    data_ov023_020d9470.mUnk_18.mUnk_148.func_02011558();
     return 0;
 }
 

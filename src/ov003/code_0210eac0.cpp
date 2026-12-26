@@ -93,7 +93,7 @@ void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
     for (; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
         v3 = a0->mUnk_08[v2];
-        func_02010668(v3, v1, 0);
+        ((CActor *) v3)->func_02010668(v1, 0);
         v3->mUnk_128 = 1;
         ((UnkVirtuals *) v3)->func_v5(1, 0);
         v3->mUnk_1d2 = 3;

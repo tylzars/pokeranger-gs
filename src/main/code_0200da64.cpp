@@ -40,7 +40,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 
-void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
+void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     u32 v4;

@@ -61,7 +61,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         mUnk_20e = v4;
         mUnk_20c = v4;
         if (a2 == 0) {
-            ::func_02010668((void *) &mUnk_3e20, (void *) (Unk02010668 *) func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
+            ((CActor *) &mUnk_3e20)->func_02010668((void *) (Unk02010668 *) func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
             mUnk_3e20.mUnk_148.mUnk_21 = 0;
             v5 = &mUnk_3e20;
             v5->func_v5(1, 1);
@@ -89,7 +89,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     if (v3 != 0 || v1 != 1) {
         return;
     }
-    ::func_02010668((void *) &mUnk_3e20, (void *) (Unk02010668 *) func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
+    ((CActor *) &mUnk_3e20)->func_02010668((void *) (Unk02010668 *) func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
     mUnk_3e20.mUnk_148.mUnk_21 = 1;
     v10 = &mUnk_3e20;
     v10->func_v5(1, 1);
@@ -283,10 +283,10 @@ void CCapturePokemon::func_ov003_020f1a0c() {
 
     mUnk_218 = 0x3c;
     func_v5(1, 0);
-    ::func_02010a04((CSkyCapturePokemon *) this, 1, 0);
+    func_02010a04(1, 0);
     mUnk_14 = 0;
     mUnk_b0.func_020139a0_inline();
-    ::func_02010968(this, mUnk_124);
+    func_02010968(mUnk_124);
     mUnk_23c = 0;
     mUnk_238 = 0;
     mUnk_21a = 1;

@@ -52,31 +52,14 @@ CNCERFile::CNCERFile() : mUnk_18(0) {}
 
 CNCERFile::~CNCERFile() {}
 
-struct Unk0200d474 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02069ed8_2 *mUnk_18;
-};
+s32 CNCERFile::func_v2() {
+    s32 v1;
 
-struct Unk02069ed8_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ struct Unk0206a59cC *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-};
-
-struct Unk02069ed8_2 *func_0200d474(struct Unk0200d474 *a0) {
-    struct Unk02069ed8_2 *v1;
-
-    if (UnpackCellBankFile((void *) a0->mUnk_0c, (NNSG2dCellDataBank **) &a0->mUnk_18) == 0) {
+    if (::UnpackCellBankFile((void *) mUnk_0c, &mUnk_18) == 0) {
         v1 = 0;
-        a0->mUnk_18 = v1;
+        mUnk_18 = (NNSG2dCellDataBank *) v1;
     } else {
-        v1 = (struct Unk02069ed8_2 *) 0x1;
+        v1 = 1;
     }
     return v1;
 }

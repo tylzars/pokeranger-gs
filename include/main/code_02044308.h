@@ -39,6 +39,5 @@ u8 *func_0204467c(void *a0, s32 a1);
 u8 *func_0204463c(s32 a0, s8 *a1);
 s32 func_02044694(UnkStruct_020422a4 *a0);
 s32 func_02044758(void *a0, s32 a1);
-s32 func_02044e28(UnkStruct_020422a4 *a0);
 void func_02044ec8(s32 a0, s32 a1);
 void func_02044efc(void);

@@ -11,7 +11,7 @@ struct Unkov003_020f4a14;
 struct Unkov003_020edb9c_2;
 struct Unkov003_020f4954_2;
 struct Unk020108b8;
-struct Unk02013730;
+UnkStruct_020139a0;
 struct Unk020a1e78;
 class UnkStruct_020f79e8;
 struct Unkov003_020edb9cC;
@@ -74,7 +74,7 @@ struct Unkov003_020edb9cG {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -128,7 +128,7 @@ struct Unkov003_020edb9cD {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -182,7 +182,7 @@ struct Unkov003_020edb9cI {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -236,7 +236,7 @@ struct Unkov003_020edb9cH {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -290,7 +290,7 @@ struct Unkov003_020edb9cF {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -344,7 +344,7 @@ struct Unkov003_020edb9cC {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

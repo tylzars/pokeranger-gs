@@ -103,7 +103,7 @@ void CCapturePichuSupport::func_v3() {
 void CCapturePichuSupport::func_ov003_020db394(s32 a1, s32 a2) {
     mUnk_14 = 0x1000;
     func_v5(8, 0);
-    ::func_02010968(this, 0x6000);
+    func_02010968(0x6000);
     func_v9(0x80000, 0x60000);
     mUnk_1f0 = 0;
     mUnk_1ec = 0x1e;

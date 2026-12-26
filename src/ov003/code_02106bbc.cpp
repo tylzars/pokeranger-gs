@@ -168,7 +168,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
                 for (s32 i = 2; i < 4; i++) {
                     CActor *q = CActorManage::func_02012dd0(i);
 
-                    func_02010668(q, k, 0);
+                    q->func_02010668(k, 0);
                     q->func_v5(1, 0);
                     q->func_v9(0x80000, 0x40000);
                 }

@@ -542,7 +542,7 @@ s32 func_ov025_020d0c84(Unkov025_020d0b0c *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
-        func_020139a0((Unk020139a0 *) &v4->mUnk_b0, (Unk020139a0B *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

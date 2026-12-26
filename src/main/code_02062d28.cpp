@@ -340,7 +340,7 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
     v1->mUnk_130 = a5;
-    func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
+    v1->func_02010a04(0, 0);
     v1->func_v6();
     func_020639d0();
 }
@@ -500,7 +500,7 @@ void func_0206394c(s32 a0, s8 *a1) {
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {
-    return (void *) ::func_02012dd0((struct Unk02012dd0Z *) this, a1);
+    return (void *) func_02012dd0(a1);
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {
@@ -579,7 +579,7 @@ void CTutorialObject::func_v2(s32 a1) {
         func_0200b888((CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
-    func_0201046c(b1);
+    CActor::func_v2(b1);
     func_02064308();
     if ((mUnk_260 & 4) != 0) {
         func_0200b2c0((CG2DCell *) &this->CG2DCell::mUnk_00);
@@ -892,7 +892,7 @@ struct Unk02006cf8_3 {
     /* 088 */ s32 mUnk_88;
     /* 08c */ s32 mUnk_8c;
     /* 090 */ u8 pad_90[0x20];
-    /* 0b0 */ Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -946,7 +946,7 @@ struct Unk02063a30 {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -1070,7 +1070,7 @@ struct Unkov003_02113da0_7 {
     /* 04e */ u8 mUnk_4e;
     /* 04f */ u8 mUnk_4f;
     /* 050 */ u8 pad_50[0x60];
-    /* 0b0 */ Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -1153,7 +1153,7 @@ s32 func_02064684(struct Unk02064684Z *a0) {
     b0.mUnk_04 = v1;
     v2 = a0->mUnk_08;
     v3 = (struct Unk02064684Y *) func_020645c8(0);
-    func_020139a0((struct Unk020139a0 *) v3->mUnk_b0, (struct Unk020139a0B *) (&b0), v2);
+    v3->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v2);
     v3->mUnk_25c = 2;
     return 0;
 }

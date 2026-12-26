@@ -26,7 +26,7 @@
 CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnk_924(0) {}
 
 void CFieldTargetObjectMagmaFloor::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     func_v30(a1);
 }
 
@@ -115,7 +115,7 @@ CFieldTargetObjectMagmaFloor::~CFieldTargetObjectMagmaFloor() {}
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
 void CFieldTargetObjectSpout::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     func_v30(a1);
 }
 

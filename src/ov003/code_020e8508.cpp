@@ -104,7 +104,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
             if (v7 != 0) {
                 v8 = v6->mUnk_23c;
                 if (v8 == 2) {
-                    if (func_02052954((Unk02052954B *) v6->mUnk_170, (Unk02052954_2 *) (&sp0)) != 0) {
+                    if (((CCaptureStylerLine *) v6->mUnk_170)->func_02052954((Unk020031ac *) (&sp0)) != 0) {
                         mUnk_13c[v4].mUnk_00 = sp0.mUnk_00;
                         mUnk_13c[v4].mUnk_04 = sp0.mUnk_04;
                     }
@@ -210,14 +210,14 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         }
     }
     v6 = (*(Unkov003_0211e230_22 **) &data_ov003_0211e230);
-    func_02052954((Unk02052954B *) &v6->mUnk_00[a1]->mUnk_170, (Unk02052954_2 *) sp8);
+    ((CCaptureStylerLine *) &v6->mUnk_00[a1]->mUnk_170)->func_02052954((Unk020031ac *) sp8);
     v7 = v6->mUnk_00[a2];
     if (v7->mUnk_23c == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
         sp0.mUnk_00 = v8->mUnk_0c;
         sp0.mUnk_04 = v8->mUnk_10;
     } else {
-        func_02052954((Unk02052954B *) &v7->mUnk_170, (Unk02052954_2 *) &sp0);
+        ((CCaptureStylerLine *) &v7->mUnk_170)->func_02052954((Unk020031ac *) &sp0);
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;
@@ -295,7 +295,6 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
     mUnk_08 = (total * 0x8) * (s32) ((((s64) scale * 0x2800) + 0x800) >> 12) >> 0xc;
 }
 
-s32 func_0202208c(...);
 s32 func_020220cc(...);
 
 void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {

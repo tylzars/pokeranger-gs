@@ -140,7 +140,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, CFieldWildPokemon *a2, s32
             struct Unk020031ac v;
 
             a2->func_v5(2, 0);
-            func_02010968(a2, q->mUnk_0c);
+            a2->func_02010968(q->mUnk_0c);
 
             s32 y = q->mUnk_0a << 12;
 

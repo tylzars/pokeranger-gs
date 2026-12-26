@@ -124,8 +124,6 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
     mUnk_78->func_v2(1);
 }
 
-s32 func_ov027_020de150(...);
-
 void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
     G3X_Reset();
     func_0200ce88(&data_020ab4a0);

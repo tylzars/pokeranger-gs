@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02013730.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
@@ -50,7 +51,8 @@ struct Unkov028_020d3228 {
     /* 018 */ u8 pad_18[0xc];
     /* 024 */ s32 mUnk_24;
     /* 028 */ u8 pad_28[0x88];
-    /* 0b0 */ u8 mUnk_b0[0x78];
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
+    /* 0f0 */ u8 pad_f0[0x38];
     /* 128 */ s32 mUnk_128;
     /* 12c */ u8 pad_12c[0x4];
     /* 130 */ s32 mUnk_130;

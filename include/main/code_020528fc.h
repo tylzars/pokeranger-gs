@@ -21,7 +21,7 @@ struct Unk02052954B;
 struct Unk02052954_2;
 class CCaptureCircle;
 struct Unk01ff8050B;
-struct Unk020139a0B;
+Unk020031ac;
 struct Unk02052688;
 struct Unk02052688C;
 struct Unk02052688E;
@@ -89,8 +89,8 @@ struct Unk02052c50Z {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    s32 func_02052954(s32 *a1);
-    void func_02052988(struct Unk020139a0B *a1);
+    s32 func_02052954(struct Unk020031ac *a1);
+    void func_02052988(Unk020031ac *a1);
     void func_ov003_020e53e0(struct Unk02010668 *a1);
     s32 func_ov003_020e54e4(s32 a1);
     s32 func_ov003_020e5c58(struct Vec3 *a1);
@@ -135,7 +135,6 @@ extern u16 data_020a833c[];
 extern s32 data_020a8360[];
 extern void (*data_020a8730[2])(void);
 
-s32 func_02052954(struct Unk02052954B *a0, struct Unk02052954_2 *a1);
 s32 func_020529c4(s32 a0);
 s32 func_020529d4(s32 a0);
 s32 func_02052bbc(CPokemonSkillScriptManage *a0, s32 a1, s32 a2);

@@ -448,7 +448,7 @@ void CSkyContext::func_v1(s32 a1) {
         }
         mUnk_d24.func_ov003_0210bc98(a1);
     }
-    func_020232c8(&data_020b6468, a1);
+    data_020b6468.func_020232c8(a1);
     ((CSkyUpper *) &mUnk_df4)->func_v5();
     if (mUnk_222c & 0x1000) {
         ((UnkStruct_02113da0 *) &mUnk_e60)->func_ov003_02113f94(a1);
@@ -475,7 +475,7 @@ void CSkyContext::func_v2() {
         ((CActor *) &mUnk_18)->func_v3();
     }
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
-        func_02059f14((Unk020b617c_3 *) data_020bd31c);
+        ((CPlayerGauge *) data_020bd31c)->func_02059f14();
     }
     func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
     ((CTutorialManage *) &data_020c15a8)->func_v3();

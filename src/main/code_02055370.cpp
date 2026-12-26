@@ -150,7 +150,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
         case 0: {
             s32 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
             u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-            func_02010968(actor, angle);
+            actor->func_02010968(angle);
             mUnk_42 = 7;
             mUnk_24 = pos.mUnk_00;
             mUnk_28 = pos.mUnk_04;
@@ -170,7 +170,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
         case 3: {
             s32 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
             u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-            func_02010968(actor, angle);
+            actor->func_02010968(angle);
             mUnk_42 = 7;
             mUnk_24 = pos.mUnk_00;
             mUnk_28 = pos.mUnk_04;

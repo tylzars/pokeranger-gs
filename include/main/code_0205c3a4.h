@@ -148,7 +148,7 @@ public:
     s32 func_0205d804();
     s32 func_0205d884();
     s32 func_0205d8c4();
-    Unk0205d9b8 *func_0205d9b8(s32 a1);
+    struct Unk020bd320C *func_0205d9b8(s32 a1);
     s32 func_0205e068(s32 a1);
     s32 func_0205e0d0(s32 a1);
     s32 func_0205e138(s32 a1);
@@ -175,12 +175,12 @@ public:
     void func_0205c588(char *a1);
     void func_0205c5c8();
     void func_0205c668();
-    void func_0205c790(s32 a1, s32 a2, s32 a3);
-    void func_0205ca38(s32 a1);
-    void func_0205d3ac(s32 a1);
+    s32 func_0205c790(s32 a1, s32 a2, s32 a3);
+    s32 func_0205ca38(s32 a1);
+    s32 func_0205d3ac(s32 a1);
     u32 func_0205ccf0(s32 a1, s32 a2);
     void func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *a4);
-    Unk020031ac *func_0205cffc(s32 a1);
+    struct Unk020031ac *func_0205cffc(s32 a1);
     void func_0205daf4(s32 a1, s32 a2, s32 a3);
     s32 func_0205dd58(s32 a1);
     void func_0205bd10();

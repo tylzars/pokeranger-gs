@@ -49,7 +49,7 @@ void CCommuDataManager::func_v19() {
     }
     data_020b874c.mUnk_08 = 0;
     data_020b874c.mUnk_09 = 0;
-    func_02043cb0(this);
+    ((UnkStruct_020422a4 *) this)->func_02043cb0();
     func_02043cd8((UnkStruct_020422a4 *) this);
     data_020b874c.mUnk_04 = 0;
     data_020b874c.mUnk_c4.mUnk_00 = 0;
@@ -734,7 +734,7 @@ void func_02043c74(u8 a0, u16 a1) {
     }
 }
 
-void func_02043cb0(void *a0) {
+void UnkStruct_020422a4::func_02043cb0() {
     s32 v1;
 
     for (v1 = 0; v1 < 4; v1++) {

@@ -107,7 +107,7 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
         p1->mUnk_04 = a2;
         return;
     }
-    ((CCaptureStylerLine *) this)->func_02052988((struct Unk020139a0B *) &v1);
+    ((CCaptureStylerLine *) this)->func_02052988((Unk020031ac *) &v1);
     v2 = v1.mUnk_00 - a1;
     if (v2 < 0) {
         v2 = -v2;

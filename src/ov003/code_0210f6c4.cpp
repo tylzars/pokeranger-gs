@@ -265,7 +265,7 @@ void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     struct Unkov003_0210f810Y sp10;
     struct Unkov003_0210f810Y sp4;
 
-    v1 = (CSkyEnemyObject *) func_02012dd0((Unk02012dd0Z *) a0, a1);
+    v1 = (CSkyEnemyObject *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
         v2 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
         func_ov003_0210a90c((Unkov003_0210a90cZ *) v1, (Unkov003_0211e4dc *) &v2->mUnk_18.mUnk_274.mUnk_b7c, a2, a7, 5);

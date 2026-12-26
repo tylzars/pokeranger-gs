@@ -288,13 +288,8 @@ void CFieldTargetObject::func_v10(struct Unk020031ac *a1) {
 
 CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
-struct Unkov002_020eef60B {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 (*mUnk_78)(...);
-};
-
 void CFieldTargetObjectSwitchOnce::func_v2(s32 a1) {
-    ::func_0201046c((struct Unk0201046cY *) ((struct Unkov002_020eef60B **) this), a1);
+    CActor::func_v2(a1);
     func_v30(a1);
 }
 

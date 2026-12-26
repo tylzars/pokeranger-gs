@@ -279,8 +279,8 @@ void CMultiPlayQuestStartScene::func_v22() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_242c.mUnk_00 = 0;
-    mUnk_242c.mUnk_04 = 0;
+    mUnk_242c.mUnk_00.mUnk_00 = 0;
+    mUnk_242c.mUnk_00.mUnk_04 = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_242c);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_2440, 4);
     s32 *v4 = mUnk_23e4;
@@ -439,7 +439,6 @@ void CMultiPlayQuestStartScene::func_v24() {
 
 extern s32 data_ov026_020e69c4[];
 s32 func_ov026_020ddc28(...);
-s32 func_02043d20(...);
 
 struct Unkov026_020ddbb4C {
     /* 00 */ u8 pad_00[0xc];

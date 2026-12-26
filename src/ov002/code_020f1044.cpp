@@ -11,8 +11,6 @@
 #include "main/code_02000b98.h"
 #include "main/code_02062d28.h"
 
-s32 func_0202208c(...);
-
 CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
 s32 CFieldTargetObjectStayRock::func_v30(s32 a1) {

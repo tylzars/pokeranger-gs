@@ -34,7 +34,7 @@ const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0,
 const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
 
 void CWaterActor::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
@@ -42,7 +42,7 @@ void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
 
     v1 = mUnk_124;
     func_v5(a1, 0);
-    ::func_02010968(this, v1);
+    func_02010968(v1);
     mUnk_1d4 = 1;
 }
 

@@ -252,8 +252,6 @@ void CSkyMenuState::func_v3() {
     func_0200b91c(&mUnk_1f0[1], func_ov003_02108d38_inline(), (Unk0200b91c *) data_020aa7d4, &mUnk_358);
 }
 
-s32 func_0202208c(...);
-
 struct Unkov003_02108dc0B {
     /* 00 */ u8 pad_00[0x100];
 };

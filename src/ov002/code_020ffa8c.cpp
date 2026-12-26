@@ -35,7 +35,7 @@ extern "C" s32 func_ov002_020f88ac(...);
 
 void CFieldWildPokemon::func_v64(s32 a1) {
     func_v48(9);
-    ::func_02010968(this, a1);
+    func_02010968(a1);
     mUnk_bb4 = a1;
     mUnk_bac = 0;
     mUnk_bb0 = 0;
@@ -246,14 +246,14 @@ void CFieldPlayer::func_v2(s32 a1) {
     if (!v2) {
         return;
     }
-    if (v2->func_02040d1c(v2->func_02040df8((struct Unk02040860 *) func_v11())) == 2) {
+    if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
         if (mUnk_5e0.mUnk_1c != (s32 *) mUnk_824) {
-            ::func_02010668((struct Unk02010668B *) &mUnk_5e0, mUnk_824, 0);
+            ((CActor *) &mUnk_5e0)->func_02010668(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
         if (mUnk_5e0.mUnk_1c != (s32 *) data_ov002_021260f0.mUnk_38) {
-            ::func_02010668((struct Unk02010668B *) &mUnk_5e0, data_ov002_021260f0.mUnk_38, 0);
+            ((CActor *) &mUnk_5e0)->func_02010668(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     }
@@ -335,7 +335,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     }
     if (abs0210026c(delta.mUnk_00) < 0xcc && abs0210026c(delta.mUnk_04) < 0xcc) {
         if (a5 != 0) {
-            ::func_02010968(this, v5);
+            func_02010968(v5);
         }
         Unk020031ac *pos = func_v11();
         func_ov002_0210026c_set(this, pos->mUnk_00, pos->mUnk_04);
@@ -343,7 +343,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     }
     if (mUnk_7f4 != 3) {
         if (a5 != 0) {
-            ::func_02010968(this, v5);
+            func_02010968(v5);
         }
     }
     func_ov002_0210026c_set(this, target.mUnk_00, target.mUnk_04);
@@ -359,7 +359,7 @@ s32 func_ov002_021005e0(CFieldPlayer *a0) {
                                                                 8);
     v2 = 1;
     if (v1) {
-        v3 = v1->func_02040d1c(v1->func_02040df8((struct Unk02040860 *) a0->func_v11()));
+        v3 = v1->func_02040d1c(v1->func_02040df8(a0->func_v11()));
         if (v3 == 0xe || v3 == 0x1f) {
             v2 = 0;
         }

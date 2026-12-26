@@ -109,7 +109,7 @@ struct Unkov023_020d4660 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ u8 mUnk_20[0x90];
-    /* 00b0 */ Unk02013730 mUnk_b0;
+    /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ s32 mUnk_f0;
     /* 00f4 */ s32 mUnk_f4;
     /* 00f8 */ s32 mUnk_f8;

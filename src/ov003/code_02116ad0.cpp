@@ -78,7 +78,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if ((v1 & 4) != 0) {
         v2 = mUnk_1c;
         if (v2 != 0) {
-            ::func_02010968((void *) this, mUnk_124);
+            ((CActor *) this)->func_02010968(mUnk_124);
             mUnk_4000 &= ~4;
         }
     }
@@ -153,7 +153,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     } else {
         func_v10(&to);
     }
-    ::func_02010a04(this, 0, 0);
+    func_02010a04(0, 0);
 }
 
 extern u8 data_ov003_0211da4c[];

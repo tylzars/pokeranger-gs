@@ -63,7 +63,7 @@ void CBrowserScene::func_ov008_020d2a84(s32 a1) {
     for (s32 i = 0; i < mUnk_2b84; i++) {
         Unk0205f450 *v5 = (Unk0205f450 *) data_020bd444.func_0205f450(i);
         s32 v6 =
-            *(u8 *) func_0205d9b8(&data_020bd32c, ((Unk0205f25c *) data_020bd37c.func_0205f25c(v5->mUnk_02))->mUnk_2e);
+            *(u8 *) data_020bd32c.func_0205d9b8(((Unk0205f25c *) data_020bd37c.func_0205f25c(v5->mUnk_02))->mUnk_2e);
         mUnk_23b4[mUnk_2b88] = v5->mUnk_02;
         mUnk_2b88++;
         if (v6 > 0) {
@@ -82,8 +82,8 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
         struct Unk0205f4b0 *v4 = (struct Unk0205f4b0 *) data_020bd46c.func_0205f4b0(v1);
         switch (data_020bd32c.func_0205eb40()) {
             case 1: {
-                s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
-                                               ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_00))->mUnk_2e);
+                s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(
+                    ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_00))->mUnk_2e);
                 if (v6 > 0 && a1 == v4->mUnk_02) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_00;
                     mUnk_2b88++;
@@ -92,8 +92,8 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 2: {
-                s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
-                                               ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_04))->mUnk_2e);
+                s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(
+                    ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_04))->mUnk_2e);
                 if (v6 > 0 && a1 == v4->mUnk_06) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_04;
                     mUnk_2b88++;
@@ -102,8 +102,8 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 3: {
-                s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
-                                               ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_08))->mUnk_2e);
+                s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(
+                    ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_08))->mUnk_2e);
                 if (v6 > 0 && a1 == v4->mUnk_0a) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_08;
                     mUnk_2b88++;
@@ -112,8 +112,8 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 4: {
-                s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
-                                               ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_0c))->mUnk_2e);
+                s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(
+                    ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_0c))->mUnk_2e);
                 if (v6 > 0 && a1 == v4->mUnk_0e) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_0c;
                     mUnk_2b88++;
@@ -122,8 +122,8 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
                 break;
             }
             case 5: {
-                s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
-                                               ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_10))->mUnk_2e);
+                s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(
+                    ((Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_10))->mUnk_2e);
                 if (v6 > 0 && a1 == v4->mUnk_12) {
                     mUnk_23b4[mUnk_2b88] = v4->mUnk_10;
                     mUnk_2b88++;
@@ -139,7 +139,7 @@ void CBrowserScene::func_ov008_020d2db8(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
         Unk0205f450 *v4 = (Unk0205f450 *) data_020bd444.func_0205f450(v1);
         Unk0205f25c *v5 = (Unk0205f25c *) data_020bd37c.func_0205f25c(v4->mUnk_02);
-        s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c, v5->mUnk_2e);
+        s32 v6 = *(u8 *) data_020bd32c.func_0205d9b8(v5->mUnk_2e);
         if (v6 > 2 && a1 == v5->mUnk_32) {
             mUnk_23b4[mUnk_2b88] = v4->mUnk_02;
             mUnk_2b88++;
@@ -154,7 +154,7 @@ void CBrowserScene::func_ov008_020d2e78(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
         Unk0205f450 *v5 = (Unk0205f450 *) data_020bd444.func_0205f450(v1);
         Unk0205f25c *v6 = (Unk0205f25c *) data_020bd37c.func_0205f25c(v5->mUnk_02);
-        s32 v7 = *(u8 *) func_0205d9b8(&data_020bd32c, v6->mUnk_2e);
+        s32 v7 = *(u8 *) data_020bd32c.func_0205d9b8(v6->mUnk_2e);
         if (v7 > 2 && a1 == v6->mUnk_30) {
             s32 v8 = v6->mUnk_31;
             ids[v8][count[v8]] = v5->mUnk_02;

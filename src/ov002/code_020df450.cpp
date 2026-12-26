@@ -362,7 +362,6 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 s32 func_0203f478(...);
-s32 func_020220ac(...);
 
 void CFieldMapJumpState::func_v4(CFieldContext *a1) {
     ((struct Unkov002_020dfec4Z *) a1)->mUnk_1f68 = 0xffff;

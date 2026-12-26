@@ -107,8 +107,8 @@ static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76cPos &a,
     a0->mUnk_844 = 1;
     a0->mUnk_848 = 0x20;
     ((UnkStruct_02013d90 *) &a0->mUnk_f0)->func_02013d90(0x14000, 0x20, 0);
-    func_02010968(a0, FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
-    func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
+    ((CActor *) a0)->func_02010968(FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
+    ((CActor *) a0)->func_02010a04(0, 0);
     a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 | 4;
     ((CActor *) a0)->CActor::func_v5(2, 1);
 }
@@ -154,7 +154,7 @@ void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1) {
                     a0->mUnk_848 = 0xa;
                 }
             }
-            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+            ((CActor *) a0)->func_02010a04(1, 0);
             break;
         case 2:
             if (a0->mUnk_848 <= 0) {
@@ -337,7 +337,7 @@ void CFieldPokemon::func_v39() {
     v2 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8(
         (struct Unk0203f8f4Z *) ((u8 *) data_ov002_021260e0 + 0x1f74), 8);
     if (v2 != 0) {
-        v1 = (v2)->func_02040d1c(v2->func_02040df8((struct Unk02040860 *) func_v11()));
+        v1 = (v2)->func_02040d1c(v2->func_02040df8(func_v11()));
     }
     UnkStruct_02023088 b;
     v3 = (struct Unkov002_020fac80 *) func_v11();

@@ -54,17 +54,17 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
     return 0;
 }
 
-s32 func_ov026_020d99a0(CMultiPlayLevelUpScene *a0, s32 a1) {
+s32 CMultiPlayLevelUpScene::func_ov026_020d99a0(s32 a1) {
     void *v1;
 
     v1 = &data_020bd32c;
     if (a1 == 0) {
-        return ((Unk020bd32c *) v1)->func_0205e068(a0->mUnk_23c8) < a0->mUnk_2490;
+        return ((Unk020bd32c *) v1)->func_0205e068(mUnk_23c8) < mUnk_2490;
     }
     if (a1 == 1) {
-        return ((Unk020bd32c *) v1)->func_0205e0d0(a0->mUnk_23c8) < a0->mUnk_2494;
+        return ((Unk020bd32c *) v1)->func_0205e0d0(mUnk_23c8) < mUnk_2494;
     }
-    return ((Unk020bd32c *) v1)->func_0205e138(a0->mUnk_23c8) < a0->mUnk_2498;
+    return ((Unk020bd32c *) v1)->func_0205e138(mUnk_23c8) < mUnk_2498;
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9a24() {

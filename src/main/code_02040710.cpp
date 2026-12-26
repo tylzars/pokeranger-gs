@@ -70,7 +70,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_02040834(s32 a1) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk02040860 *a1, struct Unk02040d48C *a2) {
+s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk020031ac *a1, struct Unk02040d48C *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -101,7 +101,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct Unk02040d48C *a1) 
     return -1;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_02040910(struct Unk02040860 *a1) {
+s32 CMapPlacementDataLayerWallAttribute::func_02040910(struct Unk020031ac *a1) {
     struct Unk02040d48C b0;
 
     if (func_02040860(a1, &b0) == 0) {
@@ -147,7 +147,7 @@ struct Unk020409c4W {
 
 // non-matching: size, frame
 s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, struct Unk020409c4W a1) {
-    Unk02040860 sp10;
+    Unk020031ac sp10;
     Unk02040d48C spc;
     Unk02040d48C sp8;
 

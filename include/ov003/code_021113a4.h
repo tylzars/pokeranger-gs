@@ -12,7 +12,7 @@ struct Unkov003_02111e08;
 struct Unkov003_02111d68Z;
 struct Unkov003_02111408;
 class CSkyEnvEffectManage;
-struct Unk02013730;
+UnkStruct_020139a0;
 struct Unk020a1e78;
 struct Unkov003_02109db8A;
 struct Unkov003_02109db8B;
@@ -113,7 +113,7 @@ struct Unkov003_0210bee0B {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -166,7 +166,7 @@ struct Unkov003_02109db8A {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

@@ -63,13 +63,13 @@ void CActorEffect::func_v25() {
             break;
         case 1:
             if (a->mUnk_24c == 1) {
-                func_02013a88(a->mUnk_b0, a->mUnk_124, a->mUnk_1f0);
+                a->mUnk_b0.func_02013a88(a->mUnk_124, a->mUnk_1f0);
             }
             break;
         case 4: {
             struct Unk0205103cB *b = &a->mUnk_224_B;
             b->mUnk_04 += b->mUnk_06;
-            func_02013a88(a->mUnk_b0, b->mUnk_04, a->mUnk_1f0);
+            a->mUnk_b0.func_02013a88(b->mUnk_04, a->mUnk_1f0);
             if (a->mUnk_240 != 0) {
                 func_0205103c_inline(a, b->mUnk_04 - 0x4000);
             }
@@ -83,8 +83,8 @@ void CActorEffect::func_v25() {
                 }
                 s32 b = a->mUnk_1fc;
                 s32 c = FX_Mul(b, a->mUnk_224_E.mUnk_14);
-                a->mUnk_dc = b;
-                a->mUnk_e0 = c;
+                a->mUnk_b0.mUnk_2c = b;
+                a->mUnk_b0.mUnk_30 = c;
             }
             break;
         case 10: {
@@ -107,7 +107,7 @@ void CActorEffect::func_v25() {
             case 5: {
                 struct Unk0205103cC *b = &a->mUnk_224_C;
                 if (!func_0205103c_inline2(a)) {
-                    func_02013a88(a->mUnk_b0, b->mUnk_08, 0);
+                    a->mUnk_b0.func_02013a88(b->mUnk_08, 0);
                 }
                 break;
             }
@@ -142,7 +142,7 @@ void CActorEffect::func_v25() {
         switch (a->mUnk_242) {
             case 7: {
                 struct Unk0205103cD *b = &a->mUnk_224_D;
-                func_02013a88(a->mUnk_b0, b->mUnk_14, b->mUnk_08);
+                a->mUnk_b0.func_02013a88(b->mUnk_14, b->mUnk_08);
                 a->mUnk_208 = *(struct Unk0205103cG *) func_v11();
                 func_0205103c_inline3(a, a->mUnk_124, a->mUnk_160 << 7);
                 break;

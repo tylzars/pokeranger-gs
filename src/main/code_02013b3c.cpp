@@ -170,21 +170,20 @@ void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
 }
 
 void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
-    struct Unk02013d90 *a0 = (struct Unk02013d90 *) this;
     s64 v1;
 
-    a0->mUnk_00 &= ~0xf;
-    a0->mUnk_00 |= 0x1;
-    a0->mUnk_00 |= 0x80000000;
-    a0->mUnk_14 = a1;
-    a0->mUnk_10 = 0;
-    a0->mUnk_0c = a2;
+    mUnk_00 &= ~0xf;
+    mUnk_00 |= 0x1;
+    mUnk_00 |= 0x80000000;
+    mUnk_14 = a1;
+    mUnk_10 = 0;
+    mUnk_0c = a2;
     if (a3 == 0) {
-        a0->mUnk_1c = 0x8000;
+        mUnk_1c = 0x8000;
         return;
     }
     v1 = (((s64) a3 << 0xc) / (s64) a1);
-    a0->mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
+    mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
 }
 
 void func_02013df8(struct Unk02013d90 *a0) {
@@ -214,9 +213,8 @@ void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_02013d90::func_02013e58(s32 a1, s32 a2) {
-    struct Unk02013d90 *a0 = (struct Unk02013d90 *) this;
-    ((UnkStruct_02013d90 *) a0)->func_02013d90(a1, a2 << 1, 0);
-    a0->mUnk_10 = a2;
+    ((UnkStruct_02013d90 *) this)->func_02013d90(a1, a2 << 1, 0);
+    mUnk_10 = a2;
 }
 
 void UnkStruct_02013d90::func_02013e78(s32 a1, s32 a2, s32 a3, s32 a4) {

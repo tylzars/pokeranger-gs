@@ -244,8 +244,6 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     mUnk_23a8 = 0;
 }
 
-s32 func_0202208c(...);
-
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
@@ -437,7 +435,6 @@ s32 CCommuPlayerManage::func_v8() {
 void CCommuPlayerManage::func_v6(s32 a1) {}
 
 extern u8 data_ov002_021251b0[];
-s32 func_02043d20(...);
 
 typedef s32 (*FN)(...);
 

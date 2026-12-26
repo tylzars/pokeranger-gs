@@ -26,7 +26,7 @@ static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
         a0->mUnk_148.mUnk_24 = FX_SinIdx(a0->mUnk_148.mUnk_22);
         a0->mUnk_148.mUnk_28 = FX_CosIdx(a0->mUnk_148.mUnk_22);
     } else {
-        func_02010968(a0, a1);
+        a0->func_02010968(a1);
     }
 }
 
@@ -39,7 +39,7 @@ void CActorEffect::func_02051c24() {
     switch (mUnk_242) {
         case 1: {
             UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            func_02013a88(&mUnk_b0, v1->mUnk_04, v1->mUnk_00);
+            mUnk_b0.func_02013a88(v1->mUnk_04, v1->mUnk_00);
             func_02051c24_inline(this, v1->mUnk_04);
             mUnk_1f0 = v1->mUnk_00;
             break;
@@ -57,14 +57,14 @@ void CActorEffect::func_02051c24() {
         }
         case 4: {
             UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            func_02013a88(&mUnk_b0, v1->mUnk_04, v1->mUnk_00);
+            mUnk_b0.func_02013a88(v1->mUnk_04, v1->mUnk_00);
             func_02051c24_inline(this, v1->mUnk_04);
             mUnk_1f0 = v1->mUnk_00;
             break;
         }
         case 5: {
             UnkStruct_020507c0D *v1 = &mUnk_224.mUnk_00_3;
-            func_02013a88(&mUnk_b0, v1->mUnk_08, v1->mUnk_00);
+            mUnk_b0.func_02013a88(v1->mUnk_08, v1->mUnk_00);
             mUnk_f0.func_02013d90(v1->mUnk_04, v1->mUnk_0a, 0);
             func_02051c24_inline(this, v1->mUnk_08);
             mUnk_1f0 = v1->mUnk_00;
@@ -84,7 +84,7 @@ void CActorEffect::func_02051c24() {
             s32 v3 = v1->mUnk_04;
             b8.mUnk_00 = v1->mUnk_00;
             b8.mUnk_04 = v3;
-            func_020139a0((struct Unk020139a0 *) &mUnk_b0, (struct Unk020139a0B *) &b8, v2);
+            mUnk_b0.func_020139a0((Unk020031ac *) &b8, v2);
             mUnk_f0.func_02013e58(v1->mUnk_0c, v1->mUnk_10);
             break;
         }
@@ -92,7 +92,7 @@ void CActorEffect::func_02051c24() {
             mUnk_1ea = mUnk_224.mUnk_00_5.mUnk_14;
             mUnk_148.mUnk_18 = 0;
             mUnk_148.mUnk_1c = 0x1000;
-            ::func_02010968(this, mUnk_1ea);
+            func_02010968(mUnk_1ea);
             mUnk_148.func_02011524_inline(mUnk_1ea);
             mUnk_208 = *func_v11();
             mUnk_210 = *func_v11();
@@ -103,8 +103,8 @@ void CActorEffect::func_02051c24() {
             s32 v2 = v1->mUnk_04;
             b16.mUnk_00 = v1->mUnk_00;
             b16.mUnk_04 = v2;
-            func_02013af8((struct Unk02013730 *) &mUnk_b0, (struct Unk02013af8B *) &b16, mUnk_1fc,
-                          FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
+            mUnk_b0.func_02013af8((Unk020031ac *) &b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18,
+                                  v1->mUnk_1a);
             break;
         }
         case 10:

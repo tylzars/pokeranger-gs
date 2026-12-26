@@ -40,7 +40,7 @@ void func_ov002_020d5920(CFieldContext *a0, s32 a1) {
         v1->func_v6(a1);
         a0->mUnk_b0.func_ov002_020d3894(a1);
         if (a0->mUnk_21c4 != 0) {
-            func_020232c8((&data_020b6468), a1);
+            data_020b6468.func_020232c8(a1);
         }
         if (a0->mUnk_22b8 != 0xa) {
             (a0->mUnk_2184)

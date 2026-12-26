@@ -118,8 +118,8 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_2470.mUnk_00 = 0;
-    mUnk_2470.mUnk_04 = 0;
+    mUnk_2470.mUnk_00.mUnk_00 = 0;
+    mUnk_2470.mUnk_00.mUnk_04 = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_2470);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_23f4, 4);
     func_ov026_020e17d4();

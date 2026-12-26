@@ -3,6 +3,7 @@
 #include "main/code_02012000.h"
 #include "main/code_02012764.h"
 #include "types.h"
+#include "main/code_02013730.h"
 #include "main/code_02012314.h"
 #include "code_02072fbc.h"
 
@@ -16,66 +17,6 @@ class IDrawableListener;
 struct Unk02010980;
 
 struct Unkov003_0211e4dc;
-struct Unk020031ac {
-    s32 func_020031ac();
-
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk020031acB : public Unk020031ac {
-    Unk020031acB(const Unk020031ac &a1) : Unk020031ac(a1) {}
-    Unk020031acB(const Unk020031ac *a1) {
-        mUnk_00 = a1->mUnk_00;
-        mUnk_04 = a1->mUnk_04;
-    }
-    Unk020031acB(s32 a1, s32 a2) {
-        mUnk_00 = a1;
-        mUnk_04 = a2;
-    }
-};
-
-class UnkStruct_020139a0 {
-public:
-    UnkStruct_020139a0();
-    void func_020139a0(Unk020031ac *a1, s32 a2);
-    void func_02013a88(u16 a1, s32 a2);
-
-    void func_020139a0_inline() {
-        mUnk_00 = 6;
-        mUnk_3c = 0;
-        mUnk_38 = 0;
-    }
-
-    void func_ov025_020d1a34_inline(const Unk020031ac *a1) {
-        mUnk_00 = 1;
-        mUnk_14 = a1->mUnk_00;
-        mUnk_18 = a1->mUnk_04;
-    }
-
-    void CFieldPartyNpc_func_v2_inline(s32 a1, s32 a2) {
-        mUnk_00 = 1;
-        mUnk_14 = a1;
-        mUnk_18 = a2;
-    }
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk020031ac mUnk_04;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 class UnkStruct_02013d90 {
 public:
     UnkStruct_02013d90() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
@@ -164,6 +105,11 @@ public:
             mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
             mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
         }
+        void func_02011414(struct Unk0200bb78 *a1, struct Unk0200bb78 *a2);
+        void func_02011480();
+        s32 func_020114b8(void *a1, struct Unk020136c4B *a2);
+        void func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4);
+        void func_02011514(s32 a1);
         void func_02011524();
         void func_02011544(s32 a1);
         void func_02011558();
@@ -195,10 +141,10 @@ public:
         /* 3c */ s32 mUnk_3c;
         /* 40 */ s32 mUnk_40[8];
         /* 60 */ s32 mUnk_60[8];
-        /* 80 */ u8 mUnk_80;
-        /* 81 */ u8 mUnk_81;
-        /* 82 */ u8 mUnk_82;
-        /* 83 */ u8 pad_83[0x1];
+        /* 80 */ s8 mUnk_80;
+        /* 81 */ s8 mUnk_81;
+        /* 82 */ s8 mUnk_82;
+        /* 83 */ s8 mUnk_83;
         /* 84 */ u16 mUnk_84;
         /* 86 */ u16 mUnk_86;
         /* 88 */ u8 mUnk_88;
@@ -231,10 +177,9 @@ public:
     virtual void func_v19(struct Unk02010a20T *a1);
     virtual void func_v20(struct Unk02010a20T *a1);
     virtual s32 func_v21();
-    void func_0201046c(s32 a1);
     void func_02010668(void *a1, s32 a2);
     void func_02010938();
-    void func_02010968(u16 a1);
+    void func_02010968(s32 a1);
     void func_02053858_inline2(u16 a1) {
         mUnk_148.mUnk_22 = a1;
         mUnk_148.mUnk_24 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4) * 2];
@@ -249,7 +194,7 @@ public:
         mUnk_148.mUnk_1c = a2;
     }
     BOOL func_020109d8(u32 a1);
-    void func_02010a04(s32 a1, s32 a2);
+    void func_02010a04(s32 a1, CActor *a2);
 
     BOOL func_ov026_020e19e8_inline() {
         return mUnk_20.mUnk_04 != 0;
@@ -415,6 +360,6 @@ public:
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ u32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 };

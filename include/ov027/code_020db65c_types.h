@@ -220,10 +220,11 @@ public:
     void func_ov027_020e2b78();
 };
 
+struct Unkov027_020e2c8c;
 class UnkStruct_ov027_020e2ba8 {
 public:
     void func_ov027_020e2bf8();
-    void func_ov027_020e2c8c(s32 a);
+    Unkov027_020e2c8c *func_ov027_020e2c8c(s32 a);
     void func_ov027_020e2e14(s32 a, s32 b);
     void func_ov027_020e2e80(s32 a, s32 b, s32 c, s32 d);
     void func_ov027_020e2eac(s32 a, char *b, s32 c);
@@ -252,7 +253,7 @@ public:
     UnkStruct_ov027_020e537c();
     ~UnkStruct_ov027_020e537c();
     void func_ov027_020e5430();
-    UnkStruct_ov027_020e3984 *func_ov027_020e551c();
+    class UnkStruct_ov027_020e3984 *func_ov027_020e551c();
     void func_ov027_020e5564(s32 a);
     void func_ov027_020e5870();
     void func_ov027_020e5a3c();

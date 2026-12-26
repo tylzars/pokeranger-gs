@@ -64,7 +64,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     v3 = 0;
     if (v1->func_0205cbb4(v2) > 0) {
         do {
-            if (func_0205ccf0(v1, v3, 0) == 0x58010fff) {
+            if (v1->func_0205ccf0(v3, 0) == 0x58010fff) {
                 v2 = 1;
                 break;
             }

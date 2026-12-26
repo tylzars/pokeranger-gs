@@ -60,7 +60,7 @@ void func_ov003_02107494(s32 a0, CSkyContext *a1) {
         struct Unkov003_02107494W *found =
             (Unkov003_02107494W *) ((CActorManage *) a1->mUnk_e58)->func_02012e2c(entry->mUnk_00 | 0x10000000);
         if (found) {
-            func_02010968(pokemon, found->mUnk_124);
+            pokemon->func_02010968(found->mUnk_124);
             ((Unkov003_02107494U *) pokemon)->mUnk_4000.mUnk_00 |= 4;
         }
     }

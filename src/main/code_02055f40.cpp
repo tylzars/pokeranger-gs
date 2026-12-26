@@ -417,7 +417,8 @@ struct Unk020568f4 {
     /* 0a */ s16 mUnk_0a;
 };
 
-void func_020568f4(struct Unk02054818 *a0) {
+void CActorEffectPokemonSkill::func_020568f4() {
+    struct Unk02054818 *a0 = (struct Unk02054818 *) this;
     struct Unk020568f4 *v2;
     s32 v3;
     s32 v4;

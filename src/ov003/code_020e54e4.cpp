@@ -150,7 +150,12 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
 }
 
 s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
-    struct Unk020139a0B b0;
+    struct {
+        s32 mUnk_00;
+        s32 mUnk_04;
+        s32 mUnk_08;
+        s32 mUnk_0c;
+    } b0;
     struct Unkov003_020de9c0 b1;
     struct Unkov003_020de9c0 b2;
     s32 v1;
@@ -163,7 +168,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         func_v4(a1, a2);
         return 1;
     }
-    func_02052988((struct Unk020139a0B *) &b1);
+    func_02052988((Unk020031ac *) &b1);
     b0.mUnk_00 = b1.mUnk_00;
     b0.mUnk_08 = a1;
     b0.mUnk_0c = a2;
@@ -176,10 +181,10 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         func_ov003_020e5758(a3);
         *a4 = 1;
         CLineBase::func_v6();
-        ::func_02052954((struct Unk02052954B *) mUnk_60, (struct Unk02052954_2 *) &b2);
+        ((CCaptureStylerLine *) mUnk_60)->func_02052954((Unk020031ac *) &b2);
         func_v4(b2.mUnk_00, b2.mUnk_04);
     }
-    func_02052988((struct Unk020139a0B *) &b1);
+    func_02052988((Unk020031ac *) &b1);
     v1 = ABS(a1 - b1.mUnk_00);
     v2 = ABS(a2 - b1.mUnk_04);
     if (MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2) >= 0x40000) {
@@ -199,7 +204,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
                         mUnk_60 = 0;
                     }
                 }
-                func_02052988((struct Unk020139a0B *) &b1);
+                func_02052988((Unk020031ac *) &b1);
                 func_v4(b1.mUnk_00 + stepX, b1.mUnk_04 + stepY);
             }
         }

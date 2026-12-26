@@ -21,7 +21,7 @@ s32 Unk020bd32c::func_0205dd9c() {
     v2 = 0;
     if (func_0205cbb4(v2) > 0) {
         do {
-            if ((0xfff & ((u32)::func_0205ccf0((void *) this, v2, 0) >> 0x10)) == 0x800) {
+            if ((0xfff & ((u32) func_0205ccf0(v2, 0) >> 0x10)) == 0x800) {
                 v1++;
             }
             v2++;
@@ -44,7 +44,7 @@ s32 Unk020bd32c::func_0205de10(s32 a1) {
     v3 = a1 - v1;
     if (func_0205cbb4(v2) > 0) {
         do {
-            v4 = ::func_0205ccf0(this, v2, 0);
+            v4 = func_0205ccf0(v2, 0);
             if ((0xfff & (v4 >> 0x10)) == 0x800) {
                 if (v3 > 0) {
                     v3--;
@@ -152,9 +152,9 @@ void Unk020bd32c::func_0205e2f0(s32 a1) {
     ((Unk020bd32c *) this)->func_0205cb44(3);
     func_0205bd10_inline()->mUnk_18cf = a1;
     for (v1 = 0; v1 < func_0205cbb4(0); v1++) {
-        if (::func_0205ccf0(this, v1, 0) == 0x58010fff) {
+        if (func_0205ccf0(v1, 0) == 0x58010fff) {
             if (func_0205cc5c(v1, 0) != func_02062810(a1)) {
-                ::func_0205ca38(this, 0x58010fff);
+                func_0205ca38(0x58010fff);
             }
             return;
         }

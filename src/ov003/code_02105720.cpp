@@ -313,13 +313,13 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     }
     v1 = (*(Unk020b617c_46 **) &data_020bd31c);
     v1->mUnk_1000.mUnk_618 = 0;
-    func_0205a3a4((Unk0205a3a4Z *) v1, 1);
+    ((CPlayerGauge *) v1)->func_0205a3a4(1);
     ((CPlayerGauge *) v1)->func_0205a828(0);
-    func_0205a3a4((Unk0205a3a4Z *) data_020bd31c, 2);
+    ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
     v2 = (*(Unk020b617c_46 **) &data_020bd31c);
     if (v2->mUnk_1000.mUnk_614 == 2) {
         v2->mUnk_1000.mUnk_618 = 0;
-        func_0205a3a4((Unk0205a3a4Z *) v2, 4);
+        ((CPlayerGauge *) v2)->func_0205a3a4(4);
     }
     ((CPlayerGauge *) data_020bd31c)->func_0205a68c(2);
     ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(2, 0);

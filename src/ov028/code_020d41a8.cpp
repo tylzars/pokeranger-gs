@@ -180,7 +180,7 @@ void CDemoObject::func_v2(s32 a1) {
             func_ov028_020d50ac();
             break;
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     func_ov028_020d4e14();
     func_ov028_020d4e9c();
     func_ov028_020d4f28();

@@ -51,7 +51,7 @@ void CDownloadMissionEndScene::LoadResource() {
     a0->mUnk_22 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
     a0->mUnk_23 = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
-        struct Unk0205d9b8 *v1 = (struct Unk0205d9b8 *) func_0205d9b8((Unk020bd32c *) v2, i);
+        struct Unk0205d9b8 *v1 = (struct Unk0205d9b8 *) ((Unk020bd32c *) v2)->func_0205d9b8(i);
 
         a0->mUnk_24[i].mUnk_00 = v1->mUnk_00;
         a0->mUnk_24[i].mUnk_01 = v1->mUnk_01;
@@ -152,7 +152,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (v4 = 0; v4 < 0x1f4; v4++) {
                 func_0205da18((s32) v3, v4, mUnk_24[v4][1]);
-                func_0205daf4(v3, v4, mUnk_24[v4][0], 0);
+                v3->func_0205daf4(v4, mUnk_24[v4][0], 0);
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {
                 for (s32 v7 = 0; v7 < 0x200; v7++) {

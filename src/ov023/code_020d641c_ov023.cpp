@@ -178,7 +178,7 @@ struct Unkov023_020d8124_2 {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
@@ -374,7 +374,7 @@ void CWaterPlayer::func_ov023_020d7030() {
     if (mUnk_914 == 0) {
         return;
     }
-    func_02011558((struct Unk020114d4 *) &mUnk_148);
+    mUnk_148.func_02011558();
     v1 = mUnk_914 - 1;
     mUnk_914 = v1;
     if (v1 >= 0xa) {

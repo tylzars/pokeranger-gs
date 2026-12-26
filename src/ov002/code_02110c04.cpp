@@ -39,8 +39,6 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-s32 func_0202208c(...);
-
 s32 CCommuPlayerControl::func_v9(CFieldContext *a1) {
     return CFieldPlayerControl::func_v9(a1);
 }
@@ -126,7 +124,6 @@ struct Unkov002_02110c74X {
 };
 
 extern u8 data_ov002_021251b0[];
-s32 func_02043d20(...);
 
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;

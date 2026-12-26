@@ -38,7 +38,7 @@ s32 func_ov002_020f5544(CActor *a0) {
     v1 = 0;
     v2 = data_ov002_021260e0->mUnk_1f40;
     for (; v1 < v2->mUnk_0c; v1++) {
-        v3 = (struct Unkov002_020f5544Z *) func_02012dd0((struct Unk02012dd0Z *) v2, v1);
+        v3 = (struct Unkov002_020f5544Z *) v2->func_02012dd0(v1);
         if (v3 && (u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
             v4 = v3->mUnk_7f4;
             if (v4 == 9) {

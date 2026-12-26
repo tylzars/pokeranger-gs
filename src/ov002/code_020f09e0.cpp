@@ -91,8 +91,6 @@ void CFieldTargetObjectFallRock::func_v49(void *a1, s32 a2) {
     }
 }
 
-s32 func_0202208c(...);
-
 void CFieldTargetObjectFallRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
     u16 v2;

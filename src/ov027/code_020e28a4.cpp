@@ -14,8 +14,6 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-s32 func_ov027_020de150(...);
-
 const s32 data_ov027_020ea004[6] = {0x10000f9, 0xa, 0x10000f9, 0xb, 0x10000f9, 0x10};
 
 const s32 data_ov027_020ea01c[6] = {0, 0x10, 0x20, 0x20, 0x30, 0x40};
@@ -44,7 +42,7 @@ s32 func_ov027_020e28a4(Unkov027_020e2664 *a0, s32 a1) {
     v1 = 1;
     switch (a1) {
         case 0x1f:
-            func_ov027_020de150(a0->mUnk_08, 5);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020de150(5);
             ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
             ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016c84(0, 0x1f, 7);
             a0->mUnk_00 = 1;
@@ -52,7 +50,7 @@ s32 func_ov027_020e28a4(Unkov027_020e2664 *a0, s32 a1) {
             ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020de084(1);
             break;
         case 0x20:
-            func_ov027_020de150(a0->mUnk_08, 6);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020de150(6);
             ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
             ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016c84(0, 0x20, 9);
             a0->mUnk_00 = 2;
@@ -204,7 +202,8 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf8() {
     a0->mUnk_2c = 5;
 }
 
-Unkov027_020e2c8c *func_ov027_020e2c8c(Unkov027_020e2c8c *a0, s32 a1) {
+Unkov027_020e2c8c *UnkStruct_ov027_020e2ba8::func_ov027_020e2c8c(s32 a1) {
+    Unkov027_020e2c8c *a0 = (Unkov027_020e2c8c *) this;
     a0->mUnk_0c = a1;
     switch (a1) {
         case 0:

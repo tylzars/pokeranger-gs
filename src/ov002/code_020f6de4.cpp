@@ -60,7 +60,7 @@ void CFieldActor::func_v2(s32 a1) {
             break;
         case 2:
             if (!func_v13()) {
-                func_02011514((struct Unk020114d4 *) &mUnk_148, 1);
+                mUnk_148.func_02011514(1);
                 mUnk_f0.mUnk_08 = 0;
                 mUnk_f0.mUnk_00 &= ~0x80000000;
                 mUnk_f0.mUnk_04 = 0;
@@ -83,7 +83,7 @@ void CFieldActor::func_v2(s32 a1) {
         }
         mUnk_13c = v9;
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && v6->mUnk_1df4 != 0) {
         Unk020031ac v2;
@@ -127,7 +127,7 @@ void CFieldActor::func_v2(s32 a1) {
     }
     if (func_v2_inline3(*(u32 *) ((u8 *) this + 0x184), 1)) {
         if (mUnk_7d8 > 0 && mUnk_7d6 >= mUnk_7d8) {
-            func_02011558((struct Unk020114d4 *) &mUnk_148);
+            mUnk_148.func_02011558();
             mUnk_7d8 = -1;
             mUnk_7d6 = 0;
         } else {
@@ -181,10 +181,8 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
         v8 = func_0203fdd8((struct Unk0203f8f4Z *) &v6->mUnk_1f74, 10);
         if (v8) {
-            v9 =
-                ((CMapPlacementDataLayerWallAttribute *) v8)
-                    ->func_02040834(
-                        ((CMapPlacementDataLayerWallAttribute *) v8)->func_02040910((struct Unk02040860 *) func_v11()));
+            v9 = ((CMapPlacementDataLayerWallAttribute *) v8)
+                     ->func_02040834(((CMapPlacementDataLayerWallAttribute *) v8)->func_02040910(func_v11()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }

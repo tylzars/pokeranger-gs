@@ -281,28 +281,28 @@ s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk020
     return 1;
 }
 
-Unk02013730::Unk02013730() {
+UnkStruct_020139a0::UnkStruct_020139a0() {
     mUnk_24 = 0;
     mUnk_28 = 0;
     mUnk_2c = 0;
     mUnk_30 = 0;
     mUnk_34 = 0;
     mUnk_36 = 0;
-    func_02013760(this);
+    func_02013760();
 }
 
-void func_02013760(struct Unk02013730 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = 0;
+void UnkStruct_020139a0::func_02013760() {
+    mUnk_00 = 0;
+    mUnk_04.mUnk_00 = 0;
+    mUnk_04.mUnk_04 = 0;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_38 = 0;
+    mUnk_3c = 0;
 }
 
 static inline s32 FX_MulRounded(s32 a, s32 b) {
@@ -320,95 +320,94 @@ static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
     return from;
 }
 
-void func_02013794(struct Unk02013730 *a0, s32 a1) {
-    if (a0->mUnk_38 > 0) {
-        a0->mUnk_3c += a1;
-        if (a0->mUnk_3c > a0->mUnk_38) {
-            a0->mUnk_3c = a0->mUnk_38;
+void UnkStruct_020139a0::func_02013794(s32 a1) {
+    if (mUnk_38 > 0) {
+        mUnk_3c += a1;
+        if (mUnk_3c > mUnk_38) {
+            mUnk_3c = mUnk_38;
         }
     }
-    switch (a0->mUnk_00) {
+    switch (mUnk_00) {
         case 1:
-            a0->mUnk_04 = a0->mUnk_14;
-            a0->mUnk_08 = a0->mUnk_18;
-            a0->mUnk_00 = 0;
+            mUnk_04.mUnk_00 = mUnk_14;
+            mUnk_04.mUnk_04 = mUnk_18;
+            mUnk_00 = 0;
             break;
         case 2:
-            a0->mUnk_04 = LerpClamped(a0->mUnk_0c, a0->mUnk_14, a0->mUnk_3c, a0->mUnk_38);
-            a0->mUnk_08 = LerpClamped(a0->mUnk_10, a0->mUnk_18, a0->mUnk_3c, a0->mUnk_38);
+            mUnk_04.mUnk_00 = LerpClamped(mUnk_0c, mUnk_14, mUnk_3c, mUnk_38);
+            mUnk_04.mUnk_04 = LerpClamped(mUnk_10, mUnk_18, mUnk_3c, mUnk_38);
             break;
         case 3:
-            a0->mUnk_04 += a0->mUnk_1c * a1;
-            a0->mUnk_08 += a0->mUnk_20 * a1;
+            mUnk_04.mUnk_00 += mUnk_1c * a1;
+            mUnk_04.mUnk_04 += mUnk_20 * a1;
             break;
         case 4:
-            a0->mUnk_34 += a0->mUnk_36;
-            a0->mUnk_04 = a0->mUnk_24 + FX_MulRounded(FX_CosIdx(a0->mUnk_34), a0->mUnk_2c);
-            a0->mUnk_08 = a0->mUnk_28 + FX_MulRounded(FX_SinIdx(a0->mUnk_34), a0->mUnk_30);
+            mUnk_34 += mUnk_36;
+            mUnk_04.mUnk_00 = mUnk_24 + FX_MulRounded(FX_CosIdx(mUnk_34), mUnk_2c);
+            mUnk_04.mUnk_04 = mUnk_28 + FX_MulRounded(FX_SinIdx(mUnk_34), mUnk_30);
             break;
         case 5:
         case 6:
             break;
     }
-    if (a0->mUnk_38 > 0 && a0->mUnk_3c >= a0->mUnk_38) {
-        a0->mUnk_00 = 0;
+    if (mUnk_38 > 0 && mUnk_3c >= mUnk_38) {
+        mUnk_00 = 0;
     }
 }
 
-void func_020139a0(struct Unk020139a0 *a0, struct Unk020139a0B *a1, s32 a2) {
-    a0->mUnk_00 = 2;
-    a0->mUnk_0c = a0->mUnk_04;
-    a0->mUnk_10 = a0->mUnk_08;
-    a0->mUnk_14 = a1->mUnk_00;
-    a0->mUnk_18 = a1->mUnk_04;
-    a0->mUnk_38 = a2;
-    a0->mUnk_3c = 0;
+void UnkStruct_020139a0::func_020139a0(Unk020031ac *a1, s32 a2) {
+    mUnk_00 = 2;
+    mUnk_0c = mUnk_04.mUnk_00;
+    mUnk_10 = mUnk_04.mUnk_04;
+    mUnk_14 = a1->mUnk_00;
+    mUnk_18 = a1->mUnk_04;
+    mUnk_38 = a2;
+    mUnk_3c = 0;
 }
 
-void func_020139d8(struct Unk020139d8 *a0, struct Unk020031ac *a1, s32 a2) {
+void UnkStruct_020139a0::func_020139d8(Unk020031ac *a1, s32 a2) {
     s32 v2;
 
     if (a2 == 0) {
-        a0->mUnk_00 = 0;
+        mUnk_00 = 0;
         return;
     }
-    a0->mUnk_00 = 2;
-    a0->mUnk_0c = a0->mUnk_04;
-    a0->mUnk_10 = a0->mUnk_08;
-    a0->mUnk_14 = a1->mUnk_00;
-    a0->mUnk_18 = a1->mUnk_04;
-    v2 = (s32) ((((s64) func_02003108(a0->mUnk_14 - a0->mUnk_0c, a0->mUnk_18 - a0->mUnk_10) << 0xc) / (s64) a2));
+    mUnk_00 = 2;
+    mUnk_0c = mUnk_04.mUnk_00;
+    mUnk_10 = mUnk_04.mUnk_04;
+    mUnk_14 = a1->mUnk_00;
+    mUnk_18 = a1->mUnk_04;
+    v2 = (s32) ((((s64) func_02003108(mUnk_14 - mUnk_0c, mUnk_18 - mUnk_10) << 0xc) / (s64) a2));
     if (v2 >= 0x1000) {
-        a0->mUnk_38 = v2 >> 0xc;
-        a0->mUnk_3c = 0;
+        mUnk_38 = v2 >> 0xc;
+        mUnk_3c = 0;
         return;
     }
-    a0->mUnk_00 = 1;
-    a0->mUnk_14 = a1->mUnk_00;
-    a0->mUnk_18 = a1->mUnk_04;
+    mUnk_00 = 1;
+    mUnk_14 = a1->mUnk_00;
+    mUnk_18 = a1->mUnk_04;
 }
 
-void func_02013a88(void *a0, s32 a1, s32 a2) {
-    struct Unk020139d8 *v1 = (struct Unk020139d8 *) a0;
+void UnkStruct_020139a0::func_02013a88(u16 a1, s32 a2) {
     s32 v2 = a1 >> 4;
     s32 v3 = FX_SinCosTable_[v2 << 1];
     s32 v4 = FX_SinCosTable_[(v2 << 1) + 1];
 
-    v1->mUnk_00 = 3;
-    v1->mUnk_1c = FX_Mul(v4, a2);
-    v1->mUnk_20 = FX_Mul(v3, a2);
-    v1->mUnk_38 = 0;
-    v1->mUnk_3c = 0;
+    mUnk_00 = 3;
+    mUnk_1c = FX_Mul(v4, a2);
+    mUnk_20 = FX_Mul(v3, a2);
+    mUnk_38 = 0;
+    mUnk_3c = 0;
 }
 
-void func_02013af8(struct Unk02013730 *a0, struct Unk02013af8B *a1, s32 a2, s32 a3, u16 a4, s16 a5) {
-    a0->mUnk_00 = 4;
-    a0->mUnk_24 = a1->mUnk_00;
-    a0->mUnk_28 = a1->mUnk_04;
-    a0->mUnk_2c = a2;
-    a0->mUnk_30 = a3;
-    a0->mUnk_34 = a4;
-    a0->mUnk_36 = a5;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = 0;
+void UnkStruct_020139a0::func_02013af8(Unk020031ac *a1, s32 a2, s32 a3, u16 a4, s16 a5) {
+    mUnk_00 = 4;
+    mUnk_24 = a1->mUnk_00;
+    mUnk_28 = a1->mUnk_04;
+    mUnk_2c = a2;
+    mUnk_30 = a3;
+    mUnk_34 = a4;
+    mUnk_36 = a5;
+    mUnk_38 = 0;
+    mUnk_3c = 0;
 }

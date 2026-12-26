@@ -208,7 +208,7 @@ CFieldTargetObjectDoorCoupledWithSwitch::~CFieldTargetObjectDoorCoupledWithSwitc
 CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
 void CFieldTargetObjectBossZone::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
 }
 

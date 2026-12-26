@@ -1,3 +1,4 @@
+#include "main/code_02057ec8.h"
 #include "ov003/code_020dd640.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -202,7 +203,7 @@ void func_ov003_020dd8c8(CCapturePlayer *a0) {
     }
     a0->mUnk_3938.mUnk_128 = 1;
     a0->mUnk_3938.mUnk_130 = 0x841;
-    func_0205afe4((Unk0205af14X *) a0->mUnk_44b0, (s32) 0x1000161, (s32) &data_ov003_0211e4dc, (s32) 0);
+    ((UnkStruct_0205afe4 *) a0->mUnk_44b0)->func_0205afe4(0x1000161, (struct Unk0200e61cY *) &data_ov003_0211e4dc, 0);
     func_0205b294((Unk0205b294 *) a0->mUnk_44b0, 0x8a8);
     a0->mUnk_3ce0.func_02010668(func_0200e61c(v1, 0x1000161, 0x3ff, 0x45), 0);
     a0->mUnk_3ce0.mUnk_128 = 1;

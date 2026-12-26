@@ -258,7 +258,7 @@ void CCapturePichuSupportBigIcon::func_v7() {
     a0->mUnk_f0.func_02013d90(0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;
-    ::func_0201046c((Unk0201046cY *) a0, 1);
+    ((CActor *) a0)->CActor::func_v2(1);
 }
 
 Unkov003_020dcb38::Unkov003_020dcb38() {

@@ -48,12 +48,12 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438
     mUnk_25fc[a1].mUnk_0c = 0x6000;
     v2 = mUnk_25e8.func_02012934(0, 1);
     if (v2) {
-        func_02010668((void *) v2, (void *) mUnk_25b4[a1], 0);
+        ((CActor *) v2)->func_02010668((void *) mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
         v2->func_v9(v3 - a3->mUnk_4a << 0xc, func_ov002_02117f20(a1) - a3->mUnk_4b << 0xc);
         v2->mUnk_14 = 0x1000;
         v2->func_v6();
-        func_02010968(v2, mUnk_25fc[a1].mUnk_0c);
+        v2->func_02010968(mUnk_25fc[a1].mUnk_0c);
         v2->mUnk_128 = 1;
         v2->mUnk_130 = 0x4000;
     }
@@ -254,7 +254,7 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     p = (CActor *) (s32) mUnk_25e8.func_02012934(0, 1);
     if (p != 0) {
-        func_02010668((void *) p, (void *) mUnk_25b4[a1], 0);
+        ((CActor *) p)->func_02010668((void *) mUnk_25b4[a1], 0);
         if (i > 7) {
             p->func_v9(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
         } else {

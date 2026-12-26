@@ -61,7 +61,7 @@ void func_02060b20(struct Unk020601d4_3 *a0) {
     } else if (a0->mUnk_14 >= 0x1f4) {
         a0->mUnk_30 = 7;
     } else {
-        a0->mUnk_30 = *(u8 *) func_0205d9b8((Unk020bd32c *) (&data_020bd32c), v1->mUnk_2e);
+        a0->mUnk_30 = *(u8 *) data_020bd32c.func_0205d9b8(v1->mUnk_2e);
     }
     a0->mUnk_28 = v1->mUnk_32;
 }

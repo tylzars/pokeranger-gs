@@ -92,7 +92,7 @@ CFieldWildPokemon *CCommuContext::func_v34() {
 }
 
 CFieldPlayer *CCommuContext::func_v11(s32 a1) {
-    func_02012dd0((struct Unk02012dd0Z *) ((s32) &data_ov002_0212c838), func_ov002_0210f358(a1));
+    data_ov002_0212c838.func_02012dd0(func_ov002_0210f358(a1));
 }
 
 s32 CCommuContext::func_v12(s32 a1) {
@@ -109,7 +109,7 @@ s32 CCommuContext::func_v12(s32 a1) {
         v2 = 0;
     }
     for (v4 = 0; v4 < v1->mUnk_0c; v4++) {
-        v5 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) v1, v4);
+        v5 = (CActor *) v1->func_02012dd0(v4);
         if (v5 && v5->mUnk_04_0 != 0) {
             if (v3 == v2) {
                 return (s32) v5;
@@ -140,10 +140,10 @@ s32 CCommuContext::func_v32(s32 a1) {
     v3 = 0;
     v5 = 0;
     for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
-        v7 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) v2, v6);
+        v7 = (CActor *) v2->func_02012dd0(v6);
         if (v7 && v7->mUnk_04_0 != 0) {
             if (v3 == v1) {
-                v5 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) func_v39(v6), 0);
+                v5 = (CActor *) func_v39(v6)->func_02012dd0(0);
                 break;
             }
             v3++;
@@ -202,7 +202,7 @@ void func_ov002_0210f8fc(CCommuContext *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     struct Unk020b96a4 *e = &data_020b874c.mUnk_f58[a1];
-    v1 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (struct Unk02012dd0Z *) a0->mUnk_1f3c, e->mUnk_02);
+    v1 = (CActor *) a0->mUnk_1f3c->func_02012dd0(e->mUnk_02);
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
@@ -265,7 +265,7 @@ void func_ov002_0210fa18(CCommuContext *a0) {
             *(u64 *) &v6->mUnk_04 |= 1ULL << 48;
         }
     }
-    v11 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) v7, v1->mUnk_fc.mUnk_04);
+    v11 = (CActor *) v7->func_02012dd0(v1->mUnk_fc.mUnk_04);
     if (Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
         v11->func_v6();
         v11->func_v5(4, 0);

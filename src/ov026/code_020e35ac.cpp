@@ -237,7 +237,7 @@ void CMultiPlayTradeScene::func_v22() {
     func_ov026_020e4214();
     func_ov026_020e5ae0();
     func_02062400(1, ((CMultiPlaySealInfo *) &mUnk_23c8)->func_ov026_020e2da8(), 0);
-    ::func_ov026_020e4a28(this, 3, 1);
+    func_ov026_020e4a28(3, 1);
     mUnk_258c = 0;
     mUnk_2500 = 1;
 }

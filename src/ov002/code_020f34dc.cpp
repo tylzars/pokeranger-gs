@@ -81,7 +81,7 @@ void CFieldTargetObjectThrowRock::func_v49(void *a1, s32 a2) {
             }
             break;
     }
-    func_0201046c(v2);
+    CActor::func_v2(v2);
 }
 
 s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {

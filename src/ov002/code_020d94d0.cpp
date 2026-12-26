@@ -53,7 +53,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 mUnk_12c->func_ov002_020f99b4();
                 func_v13(-1)->func_ov002_020ea39c(mUnk_12c);
                 func_v13(-1)->func_ov002_020ea380(mUnk_12c);
-                func_02010668(mUnk_12c, b, func_ov002_020da3e4());
+                mUnk_12c->func_02010668(b, func_ov002_020da3e4());
                 mUnk_12c->mUnk_838 = a;
                 mUnk_12c->func_v10(func_v11(-1)->func_v11());
                 mUnk_12c->mUnk_f0.mUnk_04 = a->mUnk_53 << 12;
@@ -108,7 +108,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                                        ->func_02012934((CActor *) func_ov002_020da190(mUnk_21d8), 0);
                 d->func_ov002_020f99b4();
                 d->mUnk_860_1 = 1;
-                func_02010668(d, c, func_ov002_020da3fc(mUnk_21d8));
+                d->func_02010668(c, func_ov002_020da3fc(mUnk_21d8));
                 d->mUnk_08 = data_020bd32c.func_0205ccf0(mUnk_21cc, mUnk_21d0);
                 d->mUnk_838 = b;
                 d->func_v10(func_v11(-1)->func_v11());
@@ -158,7 +158,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 CFieldActor *a = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02129858)
                                      ->func_02012934((CActor *) func_ov002_020da1b0(mUnk_21cc), 0);
                 struct Unk02010668 *b = mUnk_21e0.mUnk_24;
-                func_02010668(a, b, func_ov002_020da418(mUnk_21cc));
+                a->func_02010668(b, func_ov002_020da418(mUnk_21cc));
                 a->mUnk_08 = data_020bd32c.func_0205c3a4_inline()->mUnk_160[mUnk_21cc];
                 a->func_ov002_020ebef0(data_020bd32c.func_0205c3a4_inline()->mUnk_168[mUnk_21cc].mUnk_00);
                 CFieldPlayer *c = func_v11(-1);

@@ -81,7 +81,6 @@ extern "C" {
 }
 #endif
 
-void func_020624d0(CMultiPlayMenuScene *a0, s32 a1);
 s32 func_02062760(s32 a0);
 s32 func_02062810(s32 a0);
 s32 func_02062858(s32 a0);

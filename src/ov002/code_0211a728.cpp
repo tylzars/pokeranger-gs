@@ -188,7 +188,7 @@ s32 func_ov002_0211aa78(s32 *a0) {
         v1 = data_ov002_021260e0->func_v21(-1);
     }
     data_ov002_021260e0->mUnk_2184->func_0205a3b0(1, v1);
-    func_0205d3ac(&data_020bd32c, v1);
+    data_020bd32c.func_0205d3ac(v1);
     return 0;
 }
 

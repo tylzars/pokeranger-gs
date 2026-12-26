@@ -36,7 +36,7 @@ struct Unkov002_020f5670B {
 s32 func_ov002_020f5670(struct Unkov002_020f5670 *a0, s32 a1) {
     s32 v1;
 
-    func_0201046c((struct Unk0201046cY *) a0, a1);
+    ((CActor *) a0)->CActor::func_v2(a1);
     v1 = a0->mUnk_24 == 0;
     if (v1 == 0) {
         return v1;

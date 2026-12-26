@@ -371,7 +371,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     v6 = 1;
     for (v7 = 0; v7 < 3; v7++) {
         v9 = (&b0)->mUnk_00[v7];
-        v10 = func_ov027_020e3bec((struct Unkov027_020e3becZ *) v9);
+        v10 = ((UnkStruct_ov027_020e3984 *) v9)->func_ov027_020e3bec();
         if (v10 >= 0x7b && v10 <= 0x81) {
             func_ov027_020e3f70(v9);
             func_ov027_020e3f00(v9, v6, 0xa);

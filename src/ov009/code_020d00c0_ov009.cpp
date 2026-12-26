@@ -285,21 +285,21 @@ struct Q0bdc {
     u8 pad[0x1c96];
     u8 a[1];
 };
-void func_ov009_020d0bdc(CDictionaryScene *a0, s32 a1, s32 a2) {
+void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = a0->mUnk_23ec[a2];
-    if (a0->mUnk_252c > a1) {
+    v1 = mUnk_23ec[a2];
+    if (mUnk_252c > a1) {
         if (((Q0bdc *) ((s32) (*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_00 +
                         ((*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_04 << 2)))
                 ->a[v1 - 1] == 1) {
-            a0->mUnk_20.func_02016900(0, a1 + 0x10);
+            mUnk_20.func_02016900(0, a1 + 0x10);
             return;
         }
-        a0->mUnk_20.func_02016900(0, a1);
+        mUnk_20.func_02016900(0, a1);
         return;
     }
-    a0->mUnk_20.func_02016900(0, a1);
+    mUnk_20.func_02016900(0, a1);
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {

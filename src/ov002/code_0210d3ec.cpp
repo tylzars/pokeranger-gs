@@ -85,7 +85,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
             CFieldTargetObject *o = mUnk_5698->func_ov002_020ed510(27);
-            func_02010668(o, v6, 0);
+            o->func_02010668(v6, 0);
             o->func_v7();
             o->func_02010968(0);
         }
@@ -99,9 +99,9 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->func_02010968(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
         data_020b874c.mUnk_12c[i].mUnk_214 = 0xff;
         if (func_ov002_0210d3ec_inline(i) == 0) {
-            func_02010668(p, v7, 0);
+            p->func_02010668(v7, 0);
         } else {
-            func_02010668(p, v8, 0);
+            p->func_02010668(v8, 0);
         }
         if (a->mUnk_00_a[i].mUnk_00 != 0) {
             p->func_v6();

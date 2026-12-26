@@ -53,9 +53,9 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
         if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &mUnk_08) == 1) {
             v3 = (s32) mUnk_08.mUnk_24;
             v4 = (CFieldPokemon *) ((CActorManage *) (((u8 *) &data_ov002_02126138)))->func_02012934((CActor *) v2, 1);
-            func_02010668((void *) v4, (void *) v3, v2);
+            ((CActor *) v4)->func_02010668((void *) v3, v2);
             v4->mUnk_08 = v1 | 0x40000000;
-            func_02010a04((CSkyCapturePokemon *) v4, 0, 0);
+            v4->func_02010a04(0, 0);
             v4->func_v6();
             v4->mUnk_7dc = v4->mUnk_7dc | 4;
             v4->mUnk_12c = -0x200;
@@ -65,7 +65,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
             v4->func_v5(1, v2);
             v6 = mUnk_78[v1];
             v4->func_v10(v6->func_v11());
-            func_02010968(v4, mUnk_78[v1]->mUnk_124);
+            v4->func_02010968(mUnk_78[v1]->mUnk_124);
             v4->mUnk_f0.mUnk_04 = mUnk_78[v1]->mUnk_838->mUnk_53 << 0xc;
             v4->func_v7();
             mUnk_29c[v1] = v4;
@@ -265,7 +265,7 @@ void CFieldTargetClearState::func_ov002_020dd59c(CFieldContext *a1) {
         if (v3) {
             v4 = (s32) v3->mUnk_1c;
             a1->func_v13(-1)->func_ov002_020ea54c((CActor *) v3);
-            func_0205ca38(&data_020bd32c, mUnk_78[v1]->mUnk_08);
+            data_020bd32c.func_0205ca38(mUnk_78[v1]->mUnk_08);
             CActorManage *manage = &data_ov002_0212981c;
             manage->func_v5((struct Unk01ff8050B **) mUnk_78[v1]);
             func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v4);

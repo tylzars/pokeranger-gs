@@ -38,7 +38,7 @@ CCaptureActor::CCaptureActor() {
 CCaptureActor::~CCaptureActor() {}
 
 void CCaptureActor::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 void CCaptureActor::func_v3() {

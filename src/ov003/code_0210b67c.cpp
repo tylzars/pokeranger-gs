@@ -43,7 +43,7 @@ void CSkyDirectionActor::func_v2(s32 a1) {
     if (mUnk_04_0 == 0) {
         return;
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     func_ov003_0210b9c4();
     func_ov003_0210ba50();
 }
@@ -105,7 +105,7 @@ void CSkyDirectionActor::func_v3() {
     v14 = spc[0] * v13 + spc[2] * v12 >> 0xc;
     v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    func_02011598((Unk020114b8 *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, v5, (s32) mUnk_144);
+    mUnk_148.func_02011598((s32) (v14 + 0x80), y, func_v21(), (void *) v4, (void *) v5, (s32) mUnk_144);
     func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_148);
 }
 

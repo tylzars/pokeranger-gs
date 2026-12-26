@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02010000.h"
 
 class CSkyEnvEffectManage;
 
@@ -23,7 +24,6 @@ struct Unk01ff8050B;
 struct Unk0200fe58;
 struct Unk020106e8;
 struct Unk0201071cF;
-struct Unk020114b8;
 struct Unk02012dd0Z;
 struct Unk020291bcB;
 struct Unk0207178c;
@@ -48,8 +48,8 @@ struct Unk020106e8 {
     /* 134 */ u8 pad_134[0x8];
     /* 13c */ s32 mUnk_13c;
     /* 140 */ u8 pad_140[0x8];
-    /* 148 */ struct Unk020114b8 mUnk_148;
-    /* 1cc */ u8 pad_1cc[0x14];
+    /* 148 */ CActor::CDrawImp mUnk_148;
+    /* 1d4 */ u8 pad_1d4[0xc];
     /* 1e0 */ struct Unkov003_021007a8 *mUnk_1e0;
     /* 1e4 */ struct Unk0207178c mUnk_1e4;
 };

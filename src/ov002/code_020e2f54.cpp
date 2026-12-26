@@ -290,7 +290,7 @@ void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
     if (v5 != 1) {
         return;
     }
-    func_0205ca38(&data_020bd32c, p1->mUnk_22fc.mUnk_34);
+    data_020bd32c.func_0205ca38(p1->mUnk_22fc.mUnk_34);
 }
 
 void CFieldToFreeSkyState::func_v3() {}
@@ -434,7 +434,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
         return;
     }
     v9->mUnk_1618 = 0;
-    func_0205a3a4(v9, 4);
+    ((CPlayerGauge *) v9)->func_0205a3a4(4);
 }
 
 struct Unkov002_020ea54cB_4 {
@@ -475,7 +475,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
     if (mUnk_64 && mUnk_0c != 0) {
         s32 v3 = ((struct Unkov002_020ea54cB_4 *) mUnk_64)->mUnk_1c;
         a1->func_v13(-1)->func_ov002_020ea54c((CActor *) mUnk_64);
-        func_0205ca38((&data_020bd32c), mUnk_64->mUnk_08);
+        data_020bd32c.func_0205ca38(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_64);
         func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);

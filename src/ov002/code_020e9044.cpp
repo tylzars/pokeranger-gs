@@ -292,8 +292,8 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
     data_020bd32c.func_0205c4b0(1, 0);
     p1->mUnk_1f48->mUnk_18 = 1;
     ((CFieldUpper *) p1->mUnk_1f48)->func_ov002_021068a8(3, 1, 1, 0);
-    func_0205daf4((&data_020bd32c),
-                  ((struct Unkov002_02117438_5 *) data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
+    data_020bd32c.func_0205daf4(
+        ((struct Unkov002_02117438_5 *) data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((CFieldActor *) p2, 0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
     data_ov002_021298b0.func_ov002_020ecc30((CFieldTouchable *) p2->mUnk_824);
@@ -444,7 +444,7 @@ void CFieldCompanionState::func_v1(s32 a1, void *a2) {
             s32 v11 = FX_Atan2Idx(v10->mUnk_04 - v9->mUnk_04, v10->mUnk_00 - v9->mUnk_00);
 
             if (!((u32) (v1->mUnk_860 << 0x1c) >> 0x1f)) {
-                func_02010968(v1, v11);
+                ((CActor *) v1)->func_02010968(v11);
             }
             v0->mUnk_130 |= 1;
             return;
@@ -617,7 +617,7 @@ void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020bd31c *a1, U
     if (v7 <= 0x2800) {
         return;
     }
-    func_02010968(a1, v6);
+    ((CActor *) a1)->func_02010968(v6);
 }
 
 struct Unkov002_020e9918Y {

@@ -146,8 +146,6 @@ struct UnkStruct_0200ab40 {
     /* 74 */ s32 mUnk_74;
 };
 
-struct Unk02016704 *func_0200ab40(void *a0);
-s32 func_0200ab6c(s32 a0);
 void func_0200abb8(s32 a0);
 void func_0200abe0(void *a0);
 void func_0200abec(s32 a0);

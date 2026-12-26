@@ -154,7 +154,7 @@ void func_ov023_020d0ff8(Unkov023_020d0ff8 *a0) {
     if (v1 <= 0) {
         return;
     }
-    func_0205d3ac(&data_020bd32c, v1 & 0xff);
+    data_020bd32c.func_0205d3ac(v1 & 0xff);
 }
 
 CWaterContext::~CWaterContext() {}
@@ -469,7 +469,7 @@ s32 func_ov023_020d16a4(Unkov023_020d16a4Z *a0) {
     v3 = a0->mUnk_0c;
     v4 = (Unkov023_020d16a4Y *) func_ov023_020d12d8(v1);
     if (v4) {
-        func_020139a0((Unk020139a0 *) v4->mUnk_b0, (Unk020139a0B *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

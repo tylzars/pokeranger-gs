@@ -37,7 +37,7 @@ void func_ov002_020fe060(Unk020108b8 *a0, s32 a1, s32 a2) {
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;
-    func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+    ((CActor *) a0)->func_02010a04(1, 0);
     v4 = (a0->mUnk_3f4.mUnk_3e8 & 4) != 0;
     if (v4 == 0) {
         ((UnkVirtuals *) a0)->func_v5(2, 0);

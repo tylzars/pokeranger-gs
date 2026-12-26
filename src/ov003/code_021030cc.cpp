@@ -293,7 +293,7 @@ s32 func_ov003_021035a8(Unkov003_021035a8Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010968(v2, v1);
+        ((CActor *) v2)->func_02010968(v1);
     }
     return 0;
 }

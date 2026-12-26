@@ -58,11 +58,11 @@ void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     if (v6 != sp20 || v5 > sp18) {
         if (v6 < sp20 && v10 >= sp20) {
             v13 = sp10;
-            ::func_02041454(((Unk020411c4 *) this), v13, v9, sp20 - v13, v8);
+            func_02041454(v13, v9, sp20 - v13, v8);
             v11 = 1;
         }
         if (v10 > v3 && sp10 < v3) {
-            ::func_02041454(((Unk020411c4 *) this), v3, spc, v10 - v3, sp4);
+            func_02041454(v3, spc, v10 - v3, sp4);
             v11 = 1;
         }
     }
@@ -71,11 +71,11 @@ void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     if (v15 != v14 || sp4 > sp14) {
         if (v15 < v14 && v12 >= v14) {
             v16 = spc;
-            ::func_02041454(((Unk020411c4 *) this), sp10, v16, sp8, v14 - v16);
+            func_02041454(sp10, v16, sp8, v14 - v16);
             v11 = 1;
         }
         if (v12 > v4 && spc < v4) {
-            ::func_02041454(((Unk020411c4 *) this), sp10, v4, sp8, v12 - v4);
+            func_02041454(sp10, v4, sp8, v12 - v4);
             v11 = 1;
         }
     }
@@ -95,10 +95,11 @@ void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
             }
         }
     }
-    ::func_02041454(((Unk020411c4 *) this), sp10, spc, sp8, sp4);
+    func_02041454(sp10, spc, sp8, sp4);
 }
 
-void func_02041454(Unk020411c4 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
+    Unk020411c4 *a0 = (Unk020411c4 *) this;
     s32 v1;
     s32 v3;
     s32 v4;

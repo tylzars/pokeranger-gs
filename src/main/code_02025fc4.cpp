@@ -13,15 +13,14 @@
 const u16 data_02096c60[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
 
 void UnkStruct_020287f4::func_02025fc4(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020287f4 *o = (UnkStruct_020287f4 *) this;
     s32 v1;
     CEnvEffectBase *v2;
     CEnvEffectBase *v3;
 
     for (v1 = 0; v1 < 0x54; v1++) {
-        v2 = o->mUnk_100[v1];
+        v2 = mUnk_100[v1];
         if (v2 && a1 == v2->func_v4()) {
-            v3 = o->mUnk_100[v1];
+            v3 = mUnk_100[v1];
             if (a3 == v3->mUnk_78) {
                 v3->func_v12(a2, 0);
             }
@@ -34,15 +33,14 @@ void CEnvEfParamPrim::func_v12(s32 a1, s32 a2) {
 }
 
 void UnkStruct_020287f4::func_02026044(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020287f4 *o = (UnkStruct_020287f4 *) this;
     s32 v1;
     CEnvEffectBase *v2;
     CEnvEffectBase *v3;
 
     for (v1 = 0; v1 < 0x54; v1++) {
-        v2 = o->mUnk_100[v1];
+        v2 = mUnk_100[v1];
         if (v2 && a1 == v2->func_v4()) {
-            v3 = o->mUnk_100[v1];
+            v3 = mUnk_100[v1];
             if (a3 == v3->mUnk_78) {
                 v3->func_v13(a2, 0);
             }
@@ -216,7 +214,6 @@ void func_02026448(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020287f4 *o = (UnkStruct_020287f4 *) this;
     s32 v1;
     s32 v4;
     CEnvEffectEmitterBase *v5;
@@ -229,12 +226,12 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
 
     if (a2 == 0x9c) {
         for (v1 = 0; v1 < 0x14; v1++) {
-            if (a2 == o->mUnk_444[v1]) {
-                if (a3 == o->mUnk_3f4[v1]->func_v3()) {
+            if (a2 == mUnk_444[v1]) {
+                if (a3 == mUnk_3f4[v1]->func_v3()) {
                     if (a1 == 1) {
-                        o->mUnk_3f4[v1]->func_v11();
+                        mUnk_3f4[v1]->func_v11();
                     } else {
-                        o->mUnk_3f4[v1]->func_v12();
+                        mUnk_3f4[v1]->func_v12();
                     }
                 }
             }
@@ -243,8 +240,8 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
     }
     if ((u32) (a2 - 0x59) <= 4) {
         for (v4 = 0; v4 < 0x14; v4++) {
-            v5 = o->mUnk_3f4[v4];
-            if (v5 && a2 == o->mUnk_444[v4]) {
+            v5 = mUnk_3f4[v4];
+            if (v5 && a2 == mUnk_444[v4]) {
                 if (a1 == 1) {
                     v5->func_v11();
                 } else {
@@ -261,22 +258,22 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
     }
     if (a2 >= 0xa5 && a2 <= 0xb7) {
         for (v7 = 0; v7 < 0x20; v7++) {
-            v8 = o->mUnk_00[v7];
+            v8 = mUnk_00[v7];
             if (v8 && a2 == v8->func_v4()) {
                 if (a1 == 1) {
-                    o->mUnk_00[v7]->func_v19();
+                    mUnk_00[v7]->func_v19();
                 } else {
-                    o->mUnk_00[v7]->func_v20();
+                    mUnk_00[v7]->func_v20();
                 }
             }
         }
         for (v11 = 0; v11 < 0x14; v11++) {
-            v12 = (CEnvEffectEmitterBase *) o->mUnk_3a0[v11];
+            v12 = (CEnvEffectEmitterBase *) mUnk_3a0[v11];
             if (v12 && a2 == v12->func_v2()) {
                 if (a1 == 1) {
-                    ((CEnvEffectEmitterBase *) o->mUnk_3a0[v11])->func_v11();
+                    ((CEnvEffectEmitterBase *) mUnk_3a0[v11])->func_v11();
                 } else {
-                    ((CEnvEffectEmitterBase *) o->mUnk_3a0[v11])->func_v12();
+                    ((CEnvEffectEmitterBase *) mUnk_3a0[v11])->func_v12();
                 }
             }
         }
@@ -286,9 +283,9 @@ void UnkStruct_020287f4::func_02026468(s32 a1, s32 a2, s32 a3) {
         v15 = func_020267c4(a2, v14, 0);
         if (v15 != -1) {
             if (a1 == 1) {
-                o->mUnk_00[v15]->func_v19();
+                mUnk_00[v15]->func_v19();
             } else {
-                o->mUnk_00[v15]->func_v20();
+                mUnk_00[v15]->func_v20();
             }
         }
     }

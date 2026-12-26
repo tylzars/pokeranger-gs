@@ -156,7 +156,6 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
 }
 
 s32 func_ov003_020fcd44(...);
-s32 func_0202208c(...);
 s32 func_ov003_020fcc84(...);
 
 void CCaptureIntrusionState::func_v3() {

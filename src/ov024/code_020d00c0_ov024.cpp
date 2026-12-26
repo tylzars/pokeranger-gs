@@ -145,22 +145,22 @@ void func_ov024_020d05a4(s32 a0) {
     for (; v1 < 9; v1++) {
         v3 = (s32) func_0200e724((struct Unk0200e724Z *) (a0 + 0x24), v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
         v4 = (CActor *) ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
-        func_02010668((void *) v4, (void *) v3, 0);
+        ((CActor *) v4)->func_02010668((void *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
         v4->mUnk_130 = v2->mUnk_0c;
         v4->func_v9(v2->mUnk_04, v2->mUnk_08);
         v2++;
     }
-    v5 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 0);
+    v5 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(0);
     v5->func_v6();
-    v6 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 1);
+    v6 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(1);
     v6->func_v6();
-    v7 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 2);
+    v7 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(2);
     v7->func_v15(0x7fff);
     v8 = 3;
     do {
-        v9 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), v8);
+        v9 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(v8);
         v9->func_v15(0x7f20);
         v8++;
         v9->mUnk_13c = 0;
@@ -314,7 +314,6 @@ s32 CPlayerSelectScene::func_v2() {
     return -2;
 }
 
-s32 func_0202208c(...);
 s32 func_02021c30(...);
 
 void CPlayerSelectScene::func_v3() {
@@ -473,12 +472,12 @@ void CPlayerSelectScene::func_ov024_020d1030() {
     s32 v2;
     CActor *v3;
 
-    v1 = (CActor *) ::func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
+    v1 = (CActor *) ((CActorManage *) &a0->mUnk_10)->func_02012dd0(2);
     v1->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
     v1->mUnk_13c = 0;
     v1->func_v6();
     for (v2 = 3; v2 <= 6; v2++) {
-        v3 = (CActor *) ::func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, v2);
+        v3 = (CActor *) ((CActorManage *) &a0->mUnk_10)->func_02012dd0(v2);
         v3->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
         v3->mUnk_13c = 0;
         v3->func_v6();

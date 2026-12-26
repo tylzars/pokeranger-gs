@@ -153,7 +153,7 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
         if (v1->mUnk_834.mUnk_00 != 0 || v1->mUnk_834.mUnk_04 != 0) {
             v1->mUnk_7f8 = 0xe00;
         }
-        if (func_020109d8((struct Unk020109d8Z *) v1, v1->mUnk_84c) != 0) {
+        if (v1->func_020109d8(v1->mUnk_84c) != 0) {
             v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, v1->mUnk_84c, 1, 1);
         } else {
             v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, 1, 1, 1);

@@ -83,7 +83,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
                 if (save[0x31] == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
                     ((Unk020bd32c *) player)->func_0205d4d0(1);
                 }
-                func_0205daf4(player, pokemon->mUnk_2e, save[0x31], 0);
+                player->func_0205daf4(pokemon->mUnk_2e, save[0x31], 0);
             }
         }
         ((Unk020bd32c *) player)->func_0205eaf0(save[0x2c]);
@@ -98,8 +98,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         ((Unk020bd32c *) player)->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
-                func_0205daf4(
-                    player,
+                player->func_0205daf4(
                     data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04)->mUnk_2e, 2,
                     0);
             }

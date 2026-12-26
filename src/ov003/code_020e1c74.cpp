@@ -246,12 +246,12 @@ void CCapturePlayer::func_ov003_020e22d4() {
     v4 = 0;
     do {
         v6 = v4 * v1;
-        if (((CLineBase *) &p->mUnk_170)->func_02052910((Unk020139a0B *) ((s32) &sp0), v6 / 0x14) != 0) {
+        if (((CLineBase *) &p->mUnk_170)->func_02052910((Unk020031ac *) ((s32) &sp0), v6 / 0x14) != 0) {
             v3->func_v9(sp0.mUnk_00, sp0.mUnk_04);
             sp0.mUnk_04 -= 0x40000;
             v2->mUnk_240[0].mUnk_148.mUnk_18 = 0x1000;
             v2->mUnk_240[0].mUnk_148.mUnk_1c = 0x1000;
-            func_020139a0((Unk020139a0 *) &v3->mUnk_b0, (Unk020139a0B *) ((s32) &sp0), 0xf);
+            v3->mUnk_b0.func_020139a0((Unk020031ac *) ((s32) &sp0), 0xf);
         }
         v4++;
         v3++;

@@ -479,8 +479,8 @@ void CActorManage::func_v3() {
     }
 }
 
-s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1) {
-    return a1 >= a0->mUnk_04 ? 0 : a0->mUnk_08[a1];
+CActor *CActorManage::func_02012dd0(u32 a1) {
+    return (CActor *) (a1 >= mUnk_04 ? 0 : mUnk_08[a1]);
 }
 
 CActor *CActorManage::func_02012de8(s32 a1) {

@@ -25,18 +25,11 @@ struct Unk020127bc_4;
 struct Unk01ff8050B;
 struct Unk02012214;
 struct Unk02012764Z;
-struct Unk02012dd0Z;
 struct Unk02012e2cZ;
 struct Unk020291bcB;
 struct Unk02051784Z;
 class CFieldPartyNpc;
 class CSkyEnvEffectManage;
-
-struct Unk02012dd0Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ s32 *mUnk_08;
-};
 
 struct Unk02012eb4B {
     /* 00 */ u8 pad_00[0x1c];
@@ -55,7 +48,6 @@ struct UnkStruct_020126e4B *func_020126e4(struct Unk02012214 *a0, s32 a1);
 struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
 struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0);
 void func_02012ae0(CActorManage *a0);
-s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1);
 s32 func_02012e70(struct Unk02012e70 *a0, struct Unk02051784Z *a1);
 s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1);
 struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, CActorManage *a1);

@@ -70,7 +70,7 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040d1c(s32 a1) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk02040860 *a1, struct Unk02040d48C *a2) {
+s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk020031ac *a1, struct Unk02040d48C *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -101,7 +101,7 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct Unk02040d48C *a1)
     return -1;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk02040860 *a1) {
+s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk020031ac *a1) {
     struct Unk02040d48C b0;
 
     if (func_02040d48(a1, &b0) == 0) {

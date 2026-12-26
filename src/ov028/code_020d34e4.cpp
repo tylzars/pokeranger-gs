@@ -271,7 +271,7 @@ s32 func_ov028_020d38c4(Unkov028_020d38c4Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010968(v2, v1);
+        ((CActor *) v2)->func_02010968(v1);
     }
     return 0;
 }
@@ -377,7 +377,7 @@ s32 func_ov028_020d3a38(Unkov028_020d3a38Z *a0) {
     v1 = a0->mUnk_04;
     v2 = (CSkyCapturePokemon *) func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010a04(v2, v1, 0);
+        v2->func_02010a04(v1, 0);
     }
     return 0;
 }

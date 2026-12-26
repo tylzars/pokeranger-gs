@@ -229,8 +229,6 @@ void CCaptureUpperResultScreen::func_ov003_020d8778() {
     }
 }
 
-s32 func_0202208c(...);
-
 struct T0211aef0 {
     s32 m[4];
 };

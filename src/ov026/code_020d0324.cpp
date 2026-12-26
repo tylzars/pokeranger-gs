@@ -478,22 +478,21 @@ void CAnimatedTimeCounter::func_ov026_020d1478(s32 a1) {
 extern u8 data_ov026_020e62b0[];
 
 CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    CButtonStamper *a0 = (CButtonStamper *) this;
-    *(void **) a0 = data_ov026_020e62b0;
-    a0->mUnk_04 = (void *) a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0c = a3;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = a4;
-    a0->mUnk_18 = 0;
-    a0->mUnk_24 = _ffix(_fmul(0x45800000, a5));
-    a0->mUnk_28 = a6;
-    a0->mUnk_2c = a7;
-    a0->mUnk_30 = a8;
-    a0->mUnk_1c = ((UnkStruct_02016094 *) a0->mUnk_04)->func_02017408(a0->mUnk_08, a0->mUnk_0c);
-    a0->mUnk_20 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
-    ((CButtonStamper *) a0)->func_ov026_020d1674();
-    return a0;
+    *(void **) this = data_ov026_020e62b0;
+    mUnk_04 = (void *) a1;
+    mUnk_08 = a2;
+    mUnk_0c = a3;
+    mUnk_10 = 0;
+    mUnk_14 = a4;
+    mUnk_18 = 0;
+    mUnk_24 = _ffix(_fmul(0x45800000, a5));
+    mUnk_28 = a6;
+    mUnk_2c = a7;
+    mUnk_30 = a8;
+    mUnk_1c = ((UnkStruct_02016094 *) mUnk_04)->func_02017408(mUnk_08, mUnk_0c);
+    mUnk_20 = ((UnkStruct_02016094 *) mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
+    ((CButtonStamper *) this)->func_ov026_020d1674();
+    return this;
 }
 
 CButtonStamper::~CButtonStamper() {}

@@ -181,7 +181,7 @@ static inline void setAngle020517e8(struct Unk020517e8 *a0, u16 ang) {
     a0->mUnk_170 = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
 }
 void func_020517e8(struct Unk020517e8 *a0, s32 a1) {
-    func_02010968(a0, a1);
+    ((CActor *) a0)->func_02010968(a1);
     if (a0->mUnk_240 != 0 && a0->mUnk_28 == 0) {
         setAngle020517e8(a0, a1 - 0x4000);
         return;
@@ -240,7 +240,7 @@ s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {
             mUnk_13c = 0;
         }
     }
-    ::func_02010668(this, 0, 0);
+    func_02010668(0, 0);
     func_v26();
     func_02051c24();
     func_0205209c();
@@ -258,25 +258,25 @@ void CActorEffect::func_v26() {
     switch (mUnk_1e6) {
         case 1:
             if (mUnk_260[0]) {
-                ::func_02010668(this, (void *) mUnk_260[0], 0);
+                func_02010668((void *) mUnk_260[0], 0);
                 func_v5(1, 1);
             } else if (mUnk_260[1]) {
-                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_02010668((void *) mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;
         case 2:
             if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
-                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_02010668((void *) mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;
         case 3:
             if (mUnk_260[2]) {
-                ::func_02010668(this, (void *) mUnk_260[2], 0);
+                func_02010668((void *) mUnk_260[2], 0);
                 func_v5(1, 0);
             } else if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
-                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_02010668((void *) mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;

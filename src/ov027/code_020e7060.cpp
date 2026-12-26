@@ -46,7 +46,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7060(s32 a1, s32 a2) {
     do {
         if (v5 != v2 && v5 != v1) {
             func_ov027_020e3f70(v5);
-            v6 = func_ov027_020e3bec((struct Unkov027_020e3becZ *) v5);
+            v6 = ((UnkStruct_ov027_020e3984 *) v5)->func_ov027_020e3bec();
             if ((v6 >= 0x7b && v6 <= 0x7d) || v6 == 0x81) {
                 v7 = func_ov027_020e3c40((struct Unkov027_020e3a00_4 *) v5);
                 v8 = v3 != 0 ? 0 : 4;
@@ -271,10 +271,10 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7710(s32 a1) {
     for (v6 = 0; v6 < 4; v6++) {
         if (v7 != v4 && v7 != v5) {
             func_ov027_020e3f70(v7);
-            if (func_ov027_020e3bec((struct Unkov027_020e3becZ *) v7) == 0x7e) {
+            if (((UnkStruct_ov027_020e3984 *) v7)->func_ov027_020e3bec() == 0x7e) {
                 v8 = 5;
                 v9 = v1;
-            } else if (func_ov027_020e3bec((struct Unkov027_020e3becZ *) v7) == 0x7f) {
+            } else if (((UnkStruct_ov027_020e3984 *) v7)->func_ov027_020e3bec() == 0x7f) {
                 v8 = a1 == 0x7e ? 6 : v1 != 0 ? 2 : 5;
                 v9 = v2;
             } else {
@@ -324,7 +324,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7884(s32 a1) {
         if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db0a8(v8 + 3) != 0) {
             func_ov027_020e3e6c(v10, v5);
             func_ov027_020e3f00(v10, v6, 0xa);
-            if ((a1 - 0x19) == func_ov027_020e3bec(v10)) {
+            if ((a1 - 0x19) == ((UnkStruct_ov027_020e3984 *) v10)->func_ov027_020e3bec()) {
                 func_ov027_020e3f90(v10);
             }
             v6++;

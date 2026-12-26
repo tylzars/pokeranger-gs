@@ -122,7 +122,7 @@ void CWaterObjTitle::func_v2(s32 a1) {
     if (mUnk_04_0 == 0) {
         return;
     }
-    func_0201046c(1);
+    CActor::func_v2(1);
 }
 
 void CWaterObjTitle::func_v3() {
@@ -149,10 +149,10 @@ struct Unkov023_020d82f8B;
 void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
     ((CActor *) a0)->func_v7();
-    func_02010668((void *) a0,
-                  (void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a0->mUnk_1d4,
-                                                         -1, 5, 0, 0, 0, 0, 0, 0),
-                  0);
+    ((CActor *) a0)
+        ->func_02010668((void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814,
+                                                               a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
+                        0);
     ((CActor *) a0)->func_v5(1, 0);
     a0->mUnk_128 = 1;
     a0->mUnk_130 = 0x10001;

@@ -52,10 +52,10 @@ void CSkyActor::func_v2(s32 a1) {
             (Unk0200e61cZ *) func_0200e61c((CActorDataManage *) mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 
-        ::func_02010668(this, v1, 0);
+        func_02010668(v1, 0);
         func_v5(v2, 1);
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 void CSkyActor::func_v3() {
@@ -124,8 +124,8 @@ void CSkyActor::func_v3() {
     }
     if (b != mUnk_18) {
         if (c->func_ov003_0210a200_inline()) {
-            if (func_020114b8((Unk020114b8 *) &mUnk_148, c,
-                              (Unk020136c4B *) ((Unk0200fe58 *) mUnk_1c)->func_ov003_0210a200_inline(a->mUnk_00))) {
+            if (mUnk_148.func_020114b8(
+                    c, (Unk020136c4B *) ((Unk0200fe58 *) mUnk_1c)->func_ov003_0210a200_inline(a->mUnk_00))) {
                 mUnk_18 = b;
             }
         } else {
@@ -240,7 +240,8 @@ void func_ov003_0210a90c(Unkov003_0210a90cZ *a0, Unkov003_0211e4dc *a1, s32 a2, 
     a0->mUnk_218 = a2;
     a0->mUnk_21c = a3;
     a0->mUnk_220 = a4;
-    func_02010668(a0, func_0200e9cc(a0->mUnk_224, a0->mUnk_218, a0->mUnk_21c, a0->mUnk_220, 0, 0, 0, 0, 0, 0), 0);
+    ((CActor *) a0)
+        ->func_02010668(func_0200e9cc(a0->mUnk_224, a0->mUnk_218, a0->mUnk_21c, a0->mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
 void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {

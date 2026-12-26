@@ -9,17 +9,17 @@ _ZN17CNameEntryUsScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d132c
 _ZN17CNameEntryUsScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d133c
 _ZN17CNameEntryUsScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d1340
 _ZN17CNameEntryUsScene19func_ov021_020d1350Ev kind:function(arm,size=0x19c) addr:0x020d1350
-_Z19func_ov021_020d14ecP17CNameEntryUsScenei kind:function(arm,size=0xac) addr:0x020d14ec
+_ZN17CNameEntryUsScene19func_ov021_020d14ecEv kind:function(arm,size=0xac) addr:0x020d14ec
 _ZN17CNameEntryUsScene19func_ov021_020d1598Ev kind:function(arm,size=0x278) addr:0x020d1598
 _ZN17CNameEntryUsScene19func_ov021_020d1810Ev kind:function(arm,size=0x84) addr:0x020d1810
 _ZN17CNameEntryUsScene19func_ov021_020d1894Ev kind:function(arm,size=0xa0) addr:0x020d1894
-_Z19func_ov021_020d1934P17CNameEntryUsScenei kind:function(arm,size=0x1e0) addr:0x020d1934
+_ZN17CNameEntryUsScene19func_ov021_020d1934Ei kind:function(arm,size=0x1e0) addr:0x020d1934
 _ZN17CNameEntryUsScene19func_ov021_020d1b14Ev kind:function(arm,size=0x64) addr:0x020d1b14
 _ZN17CNameEntryUsScene19func_ov021_020d1b78Ev kind:function(arm,size=0x220) addr:0x020d1b78
-_Z19func_ov021_020d1d98P17Unkov021_020d1d98iii kind:function(arm,size=0x11c) addr:0x020d1d98
+_ZN17CNameEntryUsScene19func_ov021_020d1d98Eiii kind:function(arm,size=0x11c) addr:0x020d1d98
 _ZN17CNameEntryUsScene19func_ov021_020d1eb4Ev kind:function(arm,size=0x78) addr:0x020d1eb4
 _Z19func_ov021_020d1f2ci kind:function(arm,size=0x1cc) addr:0x020d1f2c
-_Z19func_ov021_020d20f8P18Unkov021_020d20f8Y kind:function(arm,size=0x290) addr:0x020d20f8
+_ZN17CNameEntryUsScene19func_ov021_020d20f8Ev kind:function(arm,size=0x290) addr:0x020d20f8
 data_ov021_020d2388 kind:data(any) addr:0x020d2388
 @3334 kind:data(any) addr:0x020d23a0 local
 data_ov021_020d23c0 kind:data(any) addr:0x020d23c0

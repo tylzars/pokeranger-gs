@@ -35,7 +35,7 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
     mUnk_0f = 0;
     mUnk_184 = (struct Unk02055da8C *) data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
     for (v1 = 0; v1 < mUnk_18c; v1++) {
-        func_02010668((void *) &mUnk_198[v1], 0, 0);
+        ((CActor *) &mUnk_198[v1])->func_02010668(0, 0);
         func_02056878((struct Unk02056878B *) &mUnk_198[v1], (struct Unk02056878 *) mUnk_184);
     }
     mUnk_0e = 1;
@@ -91,7 +91,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     mUnk_20 = v2;
     for (v3 = 0; v3 < mUnk_18c; v3++) {
-        func_02010668(&mUnk_19c[v3], a1, 0);
+        mUnk_19c[v3].func_02010668(a1, 0);
         (&mUnk_19c[v3])->func_v5(1, 0);
         mUnk_19c[v3].mUnk_13c = 0x10;
         mUnk_19c[v3].mUnk_12c = -0x120;

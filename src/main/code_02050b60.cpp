@@ -200,7 +200,7 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
         a0->mUnk_1e7 = v11;
     }
     if ((u32) ((a0->mUnk_1e6 + 0xff) & 0xff) <= 2) {
-        ((CActor *) a0)->func_0201046c(a1);
+        ((CActor *) a0)->CActor::func_v2(a1);
         a0->mUnk_218 = ((CActorEffect *) a0)->func_v11()->mUnk_00;
         v12 = a0->mUnk_f4 + a0->mUnk_f8;
         a0->mUnk_21c = ((CActorEffect *) a0)->func_v11()->mUnk_04 - v12;

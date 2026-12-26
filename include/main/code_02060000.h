@@ -6,16 +6,27 @@ class UnkStruct_0206003c {
 public:
     s32 func_0206003c();
     void func_02060044(s32 a1, s32 a2);
+    void func_0205f6d4(class UnkStruct_02016094 *a1);
+    void func_0205f88c();
+
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mUnk_04[8];
+    /* 024 */ s32 mUnk_24[8];
+    /* 044 */ s32 mUnk_44[8];
+    /* 064 */ s32 mUnk_64[8];
+    /* 084 */ s32 mUnk_84[8];
+    /* 0a4 */ s32 mUnk_a4[8];
+    /* 0c4 */ s32 mUnk_c4[8];
+    /* 0e4 */ class UnkStruct_02016094 *mUnk_e4;
+    /* 0e8 */ struct UnkStruct_0200ab40 *mUnk_e8[8];
+    /* 108 */ struct UnkStruct_0200ab40 *mUnk_108[8];
+    /* 128 */ struct UnkStruct_0200ab40 *mUnk_128[8];
 };
 
 class UnkStruct_0205f6c8 : public UnkStruct_0206003c {
 public:
     UnkStruct_0205f6c8();
     ~UnkStruct_0205f6c8();
-
-    /* 00 */ u8 mUnk_00[0xe4];
-    /* e4 */ class UnkStruct_02016094 *mUnk_e4;
-    /* e8 */ u8 pad_e8[0x60];
 };
 
 class UnkStruct_020601cc {

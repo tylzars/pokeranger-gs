@@ -155,8 +155,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     if (a->mUnk_59 < 0 || a->mUnk_59 >= 9) {
         func_v11(-1)->func_02010968(a->mUnk_5e);
     }
-    func_0201461c(&mUnk_c50, a->mUnk_56, a->mUnk_57, a->mUnk_58, v.mUnk_00 >> 12, (v.mUnk_04 >> 12) - 8, a->mUnk_7b);
-    func_02016020(&mUnk_c50, 0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
+    mUnk_c50.func_0201461c(a->mUnk_56, a->mUnk_57, a->mUnk_58, v.mUnk_00 >> 12, (v.mUnk_04 >> 12) - 8, a->mUnk_7b);
+    mUnk_c50.func_02016020(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
         struct Unk020d6408K r = func_ov002_020d6408_inline8(&mUnk_c50);
 
@@ -243,7 +243,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 r = func_0200e724((struct Unk0200e724Z *) h, d->mUnk_00 + 0x89a, b | 0x1f, g, 0, 0, 0, 0, 0, 0);
                 p = ((UnkStruct_020ed510B *) o)->func_ov002_020ed510(d->mUnk_04);
                 p->func_v9(e->mUnk_00 << 12, e->mUnk_02 << 12);
-                func_02010668(p, r, 0);
+                p->func_02010668(r, 0);
                 p->func_v6();
                 p->func_v5(1, 0);
                 p->func_02010968(0);
@@ -561,12 +561,12 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 }
                 p = (CFieldNpc *) (struct Unk01ff8050B **) ((CActorManage *) o)->func_02012934(NULL, 1);
                 p->func_v8(e->mUnk_00 << 12, e->mUnk_02 << 12, y);
-                func_02010668(p, r, 0);
+                p->func_02010668(r, 0);
                 p->func_v6();
                 p->func_02010a04(1, 0);
                 p->func_v5(1, 0);
                 func_ov002_020d6408_inline11(p, x);
-                p->func_02010968((e->mUnk_04 + 1) << 14);
+                p->func_02010968((u16) ((e->mUnk_04 + 1) << 14));
                 p->mUnk_83c = e->mUnk_08;
                 p->mUnk_08 = a->mUnk_4c + i;
                 p->mUnk_148.mUnk_8a = 5;

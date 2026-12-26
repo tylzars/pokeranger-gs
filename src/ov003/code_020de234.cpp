@@ -469,7 +469,7 @@ void func_ov003_020de920(Unkov003_020de158 *a0, s32 a1) {
         a0->mUnk_94 = a0->mUnk_94 | 4;
     }
     if (a0->mUnk_23c == 2 && (v1 = a0->mUnk_44c0->mUnk_20) != 0) {
-        func_02052954((Unk02052954B *) &a0->mUnk_170, (Unk02052954_2 *) sp0);
+        ((CCaptureStylerLine *) &a0->mUnk_170)->func_02052954((Unk020031ac *) sp0);
         ((Unkov003_020e461c *) v1)->func_ov003_020e9164(a0->mUnk_158, (Unkov003_020de9c0 *) sp0);
     }
     if (!a0->mUnk_160) {

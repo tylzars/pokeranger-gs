@@ -199,7 +199,7 @@ void func_ov003_020d9b80(Unkov003_020d9b80Z *a0) {
     a0->mUnk_148 = 0;
 }
 
-s32 Unk0205f6d4::func_ov003_020d9cf8() {
+s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
     s32 v1;
 
     switch (mUnk_148) {
@@ -300,18 +300,18 @@ void CCaptureUpperPartyScreen::func_v4() {
 
 struct Unkov003_020da29c {
     /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ Unk0205f6d4 mUnk_08;
+    /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
     /* 015c */ u8 mUnk_15c[0x2388];
     /* 24e4 */ s32 mUnk_24e4;
 };
 
 s32 CCaptureUpperPartyScreen::func_v5() {
     struct Unkov003_020da29c *a0 = (Unkov003_020da29c *) this;
-    Unk0205f6d4 *v1;
+    UnkStruct_ov003_020d9b80 *v1;
 
     v1 = &a0->mUnk_08;
     if (a0->mUnk_24e4 == 0) {
-        func_0205f6d4(v1, (UnkStruct_02016094 *) a0->mUnk_15c);
+        v1->func_0205f6d4((UnkStruct_02016094 *) a0->mUnk_15c);
         ((s32(*)(...)) func_ov003_020d9b80)(&a0->mUnk_08);
         a0->mUnk_24e4 = 1;
         return 0;
@@ -385,7 +385,7 @@ struct Unk020108b8_4 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ struct Unk02011884 mUnk_20;
-    /* 00b0 */ struct Unk020139d8 mUnk_b0;
+    /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
     /* 0114 */ s32 mUnk_114;

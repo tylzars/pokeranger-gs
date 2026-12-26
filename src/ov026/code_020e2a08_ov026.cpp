@@ -274,7 +274,8 @@ void CMultiPlaySealInfo::func_ov026_020e3504() {
     } while (v1 < mUnk_6c);
 }
 
-void func_ov026_020e3550(s32 a0, s32 a1, u16 a2, u16 a3) {
+void CMultiPlaySealInfo::func_ov026_020e3550(s32 a1, u16 a2, u16 a3) {
+    s32 a0 = (s32) this;
     u16 v1;
 
     v1 = ((a1 << 1) + 0x18);

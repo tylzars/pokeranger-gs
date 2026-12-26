@@ -131,13 +131,8 @@ CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
     mUnk_858 = -1;
 }
 
-struct Unkov002_020f18ecB {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 (*mUnk_78)(...);
-};
-
 void CFieldTargetObjectPokeSwitch::func_v2(s32 a1) {
-    ::func_0201046c((struct Unk0201046cY *) ((struct Unkov002_020f18ecB **) this), a1);
+    CActor::func_v2(a1);
     func_v30(a1);
 }
 
@@ -299,14 +294,14 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
     if (((CFieldTargetObject *) a0)->func_v37() == 0) {
         return;
     }
-    struct Unk02012dd0Z *v2 = (struct Unk02012dd0Z *) data_ov002_021260e0->mUnk_1f38;
+    CFieldActorManage *v2 = data_ov002_021260e0->mUnk_1f38;
     UnkStruct_020422a4 *v1 = data_020b99f8;
     if ((u8) (data_020b874c.mUnk_ec[v1->vfunc_74()].mUnk_00 >> 24) > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
         if (a0->mUnk_85c[i] != 0xffff) {
-            struct Unkov002_020f1cb8 *v3 = (struct Unkov002_020f1cb8 *) func_02012dd0(v2, a0->mUnk_85c[i]);
+            struct Unkov002_020f1cb8 *v3 = (struct Unkov002_020f1cb8 *) v2->func_02012dd0(a0->mUnk_85c[i]);
             if (!func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_08, v3->mUnk_08) &&
                 !func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_00, v3->mUnk_08)) {
                 s32 v4 = v3->mUnk_08;

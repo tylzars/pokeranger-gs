@@ -316,7 +316,7 @@ s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1) {
         return v4;
     }
     data_020b6468.func_02026428(5, (u16) a0->mUnk_1c08, -1);
-    return ((s32(*)(...)) func_020232c8)(&data_020b6468, a1);
+    data_020b6468.func_020232c8(a1);
 }
 
 void func_ov028_020da7e0(s32 *a0) {

@@ -189,7 +189,7 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     sp0.mUnk_04 = a1;
     sp0.mUnk_38 = v3;
     sp0.mUnk_0a = mUnk_92c;
-    func_02023a98(&data_020b6468, (UnkStruct_02023088 *) &sp0);
+    data_020b6468.func_02023a98((UnkStruct_02023088 *) &sp0);
 }
 
 s32 CFieldTargetObjectSpout::func_v35(s32 a1) {
@@ -258,7 +258,7 @@ void CFieldTargetObjectTreasureBox::func_v29(s32 a1) {
 }
 
 void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     func_v30(a1);
 }
 

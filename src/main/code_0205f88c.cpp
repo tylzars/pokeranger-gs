@@ -9,7 +9,7 @@
 #include "main/code_020179ac.h"
 #include "main/code_0205ea50.h"
 
-void Unk0205f6d4::func_0205f88c() {
+void UnkStruct_0206003c::func_0205f88c() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
 
     v1->func_0200910c(0x10000e4);

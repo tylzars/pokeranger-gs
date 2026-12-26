@@ -57,7 +57,7 @@ void CDownloadMissionStartScene::LoadResource() {
     for (s32 i = 0; i < 2; i++) {
         ((Unk020bd32c *) player)->func_0205cde0(0);
     }
-    func_0205d3ac(player, ((Unk020bd32c *) player)->func_0205d7a0());
+    player->func_0205d3ac(((Unk020bd32c *) player)->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
     struct Unk0205f364_2 *info =
@@ -68,7 +68,7 @@ void CDownloadMissionStartScene::LoadResource() {
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
     setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
-    func_0205d3ac(player, 0xff);
+    player->func_0205d3ac(0xff);
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_6 = 1;
     data_020bd32c.func_0205c43c(6, 0);
     data_020bd32c.func_0205c43c(7, 0);

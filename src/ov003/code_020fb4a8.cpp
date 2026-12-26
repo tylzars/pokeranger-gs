@@ -320,7 +320,6 @@ s32 CCaptureAddBrowserState::func_v2() {
 extern u8 data_ov003_0211c494[];
 extern u8 data_ov003_0211c4e8[];
 s32 func_02021c7c(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 void CCaptureAddBrowserState::func_v3() {

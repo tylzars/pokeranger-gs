@@ -246,7 +246,7 @@ void func_ov003_020ec010(struct Unkov003_020ead48_4 *a0, s32 a1, s32 a2) {
     }
     v6 = a0->mUnk_ec0;
     v6->func_v9(a0->mUnk_00, a0->mUnk_04);
-    func_02010968(a0->mUnk_ec0, a0->mUnk_10);
+    a0->mUnk_ec0->func_02010968(a0->mUnk_10);
     func_ov003_020ead48((struct Unkov003_020ea56cV *) a0->mUnk_ed0, (struct Unkov003_020ead48 *) a0, a0->mUnk_10);
 }
 
@@ -369,7 +369,7 @@ s32 func_ov003_020ec24c(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2) {
                  : (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        func_02010668((void *) &a0->mUnk_ebc[a0->mUnk_ed5], (void *) v8, 0);
+        ((CActor *) &a0->mUnk_ebc[a0->mUnk_ed5])->func_02010668((void *) v8, 0);
         v9 = &a0->mUnk_ebc[a0->mUnk_ed5];
         v9->func_v5(1, 1);
     }
@@ -409,7 +409,7 @@ s32 func_ov003_020ec3b4(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2, s32 a3) {
                  : (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        func_02010668((void *) &a0->mUnk_ebc[a0->mUnk_ed5], (void *) v8, 0);
+        ((CActor *) &a0->mUnk_ebc[a0->mUnk_ed5])->func_02010668((void *) v8, 0);
         v9 = &a0->mUnk_ebc[a0->mUnk_ed5];
         v9->func_v5(1, 1);
     }
@@ -444,7 +444,7 @@ s32 func_ov003_020ec528(struct Unkov003_020ec528W *a0, s32 a1, s32 a2, s32 a3) {
     func_ov003_020ea02c((struct Unkov003_020ea56cV *) v2, a1, a2, a3, 1);
     v4 = (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
-        func_02010668((void *) &a0->mUnk_ebc[a0->mUnk_ed5], (void *) v4, 0);
+        ((CActor *) &a0->mUnk_ebc[a0->mUnk_ed5])->func_02010668((void *) v4, 0);
         v5 = &a0->mUnk_ebc[a0->mUnk_ed5];
         v5->func_v5(1, 1);
     }
@@ -525,7 +525,7 @@ void func_ov003_020ec748(struct Unkov003_020ead48_4 *a0, struct Unkov003_020ead4
         func_ov003_020ead48(v1, (struct Unkov003_020ead48 *) a1, a2);
         v2 = a0->mUnk_ec0;
         v2->func_v9(a0->mUnk_00, a0->mUnk_04);
-        func_02010968(a0->mUnk_ec0, a2);
+        a0->mUnk_ec0->func_02010968(a2);
     }
     v3 = a0->mUnk_ec4;
     if (v3) {

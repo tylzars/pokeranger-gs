@@ -24,7 +24,7 @@ CFieldMenuScene::CFieldMenuScene() {
         v1->func_02021968(0x31);
         v1->func_02021b1c(0x30, 0);
     }
-    func_0205f6d4((struct Unk0205f6d4 *) &mUnk_239c, &mUnk_14);
+    mUnk_239c.func_0205f6d4(&mUnk_14);
 }
 
 CFieldMenuScene::~CFieldMenuScene() {}

@@ -104,7 +104,7 @@ void CSkyPlayer::func_ov003_0210d198(Unkov003_0210d198Y *a1, s32 a2) {
     v1 = a1->mUnk_04;
     b0.mUnk_00 = a1->mUnk_00;
     b0.mUnk_04 = v1;
-    func_020139a0((Unk020139a0 *) &mUnk_b0, (Unk020139a0B *) (&b0), a2);
+    mUnk_b0.func_020139a0((Unk020031ac *) (&b0), a2);
     mUnk_b14 = mUnk_22c;
     mUnk_b18 = a1->mUnk_08;
     mUnk_2a8 = a2;

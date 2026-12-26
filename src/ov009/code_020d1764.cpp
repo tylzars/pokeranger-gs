@@ -17,10 +17,6 @@
 #include "main/code_0200148c.h"
 #include "ov009/code_020d00c0_ov009.h"
 
-s32 func_0202208c(...);
-s32 func_ov009_020d1d04(...);
-s32 func_ov009_020d19b0(...);
-
 u8 data_ov009_020d2df0[496] = {
     0,    0, 0, 0, 0,    0, 0, 0, 1,    0, 0, 0, 0,    0, 0, 0, 2,    0, 0, 0, 0,    0, 0, 0, 0x1a, 0, 0, 0,
     0,    0, 0, 0, 3,    0, 0, 0, 0,    0, 0, 0, 4,    0, 0, 0, 0,    0, 0, 0, 5,    0, 0, 0, 0,    0, 0, 0,
@@ -121,17 +117,17 @@ s32 CDictionaryScene::func_ov009_020d1764() {
             v3 = mUnk_20.func_0201692c(1);
             switch (v3) {
                 case 0:
-                    func_0202208c(v2, 0xe7);
+                    ((UnkStruct_020b617c *) v2)->func_0202208c(0xe7);
                     mUnk_20.func_02016c84(0, 0, 1);
                     (this)->func_ov009_020d2094();
                     mUnk_25a4 = 1;
                     return -2;
                 case 9:
-                    ::func_ov009_020d1d04(this);
+                    func_ov009_020d1d04();
                     mUnk_25a4 = 2;
                     return -2;
                 case 8:
-                    ::func_ov009_020d19b0(this);
+                    func_ov009_020d19b0();
                     mUnk_25a4 = 4;
                     return -2;
                 default:

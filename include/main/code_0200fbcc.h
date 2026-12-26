@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk0201046cY;
 #include "main/code_0200910c.h"
 #include "main/code_02010000.h"
 
@@ -165,5 +164,3 @@ void func_020102c8(struct Unk0200c9e4 **a0, struct Unkov002_02113460U *a1);
 void func_020102e8(struct Unk0200f478 *a0);
 void **func_020103f4(void **a0);
 void **func_02010448(void **a0);
-void func_0201046c(struct Unk0201046cY *a0, s32 a1);
-void func_02010668(void *p0, void *p1, s32 a2);

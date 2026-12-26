@@ -220,7 +220,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
                 (struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74, 8);
             if (v25) {
                 v26 = mUnk_128;
-                v27 = (v25)->func_02040d1c((v25)->func_02040df8((struct Unk02040860 *) v26->func_v11()));
+                v27 = (v25)->func_02040d1c((v25)->func_02040df8(v26->func_v11()));
                 if (v27 == 0xe || v27 == 0x1f) {
                     v28 = mUnk_128;
                     v28->func_v5(0x40000, 0);

@@ -104,7 +104,7 @@ void UnkStruct_02054900::func_02054900(s32 a1) {
             func_02054900_inline2(mUnk_180->mUnk_00, v2, mUnk_74, mUnk_180->mUnk_18 == 3);
             break;
         case 5:
-            v3->func_02010968(a1);
+            v3->func_02010968((u16) a1);
             func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
             break;
     }
@@ -130,7 +130,7 @@ void func_02054cbc(struct Unk02054cbcV *a0, s32 a1) {
     func_02055f40((struct Unk02055f40 *) a0, (Unk020031ac *) (&b0));
     v3 = (struct Unk02054cbcZ **) ((u8 *) v2 + v1);
     ((UnkStruct_02053858 *) v3)->func_v9(b0.mUnk_00, b0.mUnk_04);
-    func_02010968((u8 *) v2 + v1, a1);
+    ((CActor *) ((u8 *) v2 + v1))->func_02010968(a1);
     v4 = a0->mUnk_180;
     v7 = v4->mUnk_18 == 3;
     v5 = v4->mUnk_00;
@@ -210,7 +210,7 @@ void CPokemonSkill::func_02054e98(s32 a1) {
     s32 dir = mUnk_188->mUnk_124;
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    func_02010968(actor, dir);
+    actor->func_02010968(dir);
     func_02054e98_move(this, mUnk_180->mUnk_00, angle);
     func_02055f40((struct Unk02055f40 *) this, &pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
@@ -241,7 +241,7 @@ void CPokemonSkill::func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 dir = mUnk_188->mUnk_124;
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    func_02010968(actor, dir);
+    actor->func_02010968(dir);
     s32 done = mUnk_180->mUnk_18 == 3;
     func_020560d4(&pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);

@@ -68,13 +68,13 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
 }
 
 s32 CFieldTargetClearState::func_ov002_020de99c(CActor *a1) {
-    s32 v1;
+    u32 v1;
     s32 v2;
 
     v1 = a1->mUnk_08;
     v2 = 0;
     for (; v2 < 8;) {
-        if (!(v1 != func_0205ccf0(&data_020bd32c, v2, -1))) {
+        if (!(v1 != data_020bd32c.func_0205ccf0(v2, -1))) {
             break;
         }
         v2++;

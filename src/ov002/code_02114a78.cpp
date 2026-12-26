@@ -100,7 +100,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     v18 = mUnk_2184;
     ((CPlayerGauge *) v18)->func_0205a2a8(func_v22(-1), 1);
     func_v42((struct Unkov002_02114490Z **) param_2, v3);
-    func_02043cb0(param_2);
+    param_2->func_02043cb0();
 }
 
 void CCommuWaitingRoomContext::func_v5() {
@@ -213,7 +213,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v8 = (UnkStruct_021100d8 *) (void *) ((CActorManage *) mUnk_237c)->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
-            func_02010668((void *) v8, (void *) v5, 0);
+            ((CActor *) v8)->func_02010668((void *) v5, 0);
             v8->func_v6();
             v8->func_v5(4, 0);
             v8->mUnk_7f0 = 0;

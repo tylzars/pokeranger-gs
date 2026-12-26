@@ -86,7 +86,7 @@ void Unk020bd32c::func_0205c668() {
 }
 
 // non-matching: regs, order
-s32 func_0205c790(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
+s32 Unk020bd32c::func_0205c790(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -159,7 +159,7 @@ s32 func_0205c90c(void *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 func_0205ca38(Unk020bd32c *a0, s32 a1) {
+s32 Unk020bd32c::func_0205ca38(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -250,7 +250,7 @@ s32 Unk020bd32c::func_0205cc5c(s32 a1, s32 a2) {
     return func_0205bd10_inline()->mUnk_6a[a2][a1];
 }
 
-s32 func_0205ccf0(void *a0, s32 a1, s32 a2) {
+u32 Unk020bd32c::func_0205ccf0(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 < 0) {
@@ -273,7 +273,8 @@ s32 func_0205ccf0(void *a0, s32 a1, s32 a2) {
     return func_0205bd10_inline()->mUnk_bc[a2][a1];
 }
 
-void func_0205cd84(s32 a0, s32 a1, s32 a2, s32 a3, const char *a4) {
+void Unk020bd32c::func_0205cd84(s32 a1, s32 a2, s32 a3, s8 *ba4) {
+    const char *a4 = (const char *) ba4;
     func_0205bd10_inline()->mUnk_15c[a1] = a2;
     func_0205bd10_inline()->mUnk_160[a1] = a3;
     func_0208cf78((u8 *) func_0205bd10_inline()->mUnk_168[a1], (s8 *) a4, 0x20);
@@ -335,8 +336,8 @@ void func_0205cfc8(s32 a0, s32 a1, const struct Unk020bd320D *a2) {
     func_0205bd10_inline()->mUnk_1e0c[a1] = *a2;
 }
 
-struct Unk020bd320D *func_0205cffc(s32 a0, s32 a1) {
-    return &func_0205bd10_inline()->mUnk_1e0c[a1];
+struct Unk020031ac *Unk020bd32c::func_0205cffc(s32 a1) {
+    return (struct Unk020031ac *) &func_0205bd10_inline()->mUnk_1e0c[a1];
 }
 
 void Unk020bd32c::func_0205d020() {

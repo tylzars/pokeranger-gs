@@ -23,8 +23,6 @@ void CQuestScene::ReleaseResource() {
     data_020aa770.func_02009094();
 }
 
-s32 func_0202208c(...);
-
 s32 CQuestScene::func_v2() {
     void *v1;
     s32 v2;
@@ -88,7 +86,7 @@ s32 CQuestScene::func_v2() {
                 }
                 break;
             case 3:
-                func_0202208c(v1, 0xe7);
+                ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
                 mUnk_18.func_02016c84(0, 3, 1);
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
@@ -156,10 +154,10 @@ void CQuestScene::func_ov015_020d0f8c() {
 void CQuestScene::func_ov015_020d0fc8() {
     u8 *g617c = (u8 *) &data_020b617c;
 
-    ::func_ov015_020d1198((struct Unkov015_020d1198Y *) this, mUnk_14);
+    func_ov015_020d1198(mUnk_14);
     mUnk_18.func_02017c1c(mUnk_2490);
     for (s32 v1 = 0; v1 < 7; v1++) {
-        ::func_ov015_020d102c((struct Unkov015_020d102cZ *) this, v1, v1);
+        func_ov015_020d102c(v1, v1);
     }
     ((CQuestScene *) this)->func_ov015_020d145c(mUnk_14);
     ((UnkStruct_020b617c *) g617c)->func_0202208c(0xf1);
@@ -172,7 +170,8 @@ struct Unkov015_020d102cZ {
     /* 2490 */ s32 mUnk_2490;
 };
 
-void func_ov015_020d102c(struct Unkov015_020d102cZ *a0, s32 a1, s32 a2) {
+void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
+    struct Unkov015_020d102cZ *a0 = (struct Unkov015_020d102cZ *) this;
     s32 v1;
     void *gp;
 
@@ -225,7 +224,8 @@ struct Unkov015_020d1198Y {
     /* 2498 */ s32 mUnk_2498;
 };
 
-void func_ov015_020d1198(struct Unkov015_020d1198Y *a0, s32 a1) {
+void CQuestScene::func_ov015_020d1198(s32 a1) {
+    struct Unkov015_020d1198Y *a0 = (struct Unkov015_020d1198Y *) this;
     s32 i;
     s32 v;
 

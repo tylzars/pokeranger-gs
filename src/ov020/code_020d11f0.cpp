@@ -115,7 +115,8 @@ struct Unkov020_020d13ec {
     /* 23f8 */ struct Unkov020_020d13ecB mUnk_23f8[1];
 };
 
-void func_ov020_020d13ec(struct Unkov020_020d13ec *a0, s32 a1) {
+void CNameEntryScene::func_ov020_020d13ec() {
+    struct Unkov020_020d13ec *a0 = (struct Unkov020_020d13ec *) this;
     s32 v1;
     s32 v2;
     s32 v3;

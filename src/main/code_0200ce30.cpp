@@ -159,8 +159,8 @@ Unk0200d078::~Unk0200d078() {}
 Unk0200d07c::~Unk0200d07c() {}
 
 Unk0200d080::Unk0200d080() {
-    mUnk_00 = 0x80000;
-    mUnk_04 = 0x60000;
+    mUnk_00.mUnk_00 = 0x80000;
+    mUnk_00.mUnk_04 = 0x60000;
     mUnk_08 = 0;
     mUnk_0c = 0x1000;
     mUnk_10 = 0;

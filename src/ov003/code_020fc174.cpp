@@ -75,16 +75,16 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
     switch (mUnk_16) {
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
-                func_02010668((void *) mUnk_30,
-                              (void *) ((Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, mUnk_38->mUnk_0c + 0x6b7,
-                                                                       0xff, 0xc)),
-                              0);
+                ((CActor *) mUnk_30)
+                    ->func_02010668((void *) ((Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc,
+                                                                             mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)),
+                                    0);
                 mUnk_30->func_v5(1, 1);
                 mUnk_30->func_v9(0x80000, 0x60000);
                 mUnk_30->func_v7();
                 data_020b617c.func_02021c8c();
                 data_020b617c.func_02021d6c(0x87);
-                func_0205a3a4((Unk0205a3a4Z *) data_020bd31c, 2);
+                ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
                 func_0201da34((s32) &data_020b4da4);
                 data_020b4da4.func_0201c65c(1, 0, 1);
                 func_0201e190((u8 *) &data_020b4da4);
@@ -150,7 +150,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
 
                     if (b->mUnk_1614 == 2) {
                         b->mUnk_1618 = 0;
-                        func_0205a3a4(b, 4);
+                        ((CPlayerGauge *) b)->func_0205a3a4(4);
                     }
                     mUnk_16 = 6;
                     mUnk_17 = 0;
@@ -186,7 +186,6 @@ extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);
 s32 func_02021c7c(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 struct Unkov003_020fc6b8V;
@@ -233,8 +232,8 @@ s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0) {
             a0->mUnk_10++;
             if (a0->mUnk_10 == 1) {
                 a0->mUnk_34 = (CActor *) ((CActorManage *) &a0->mUnk_1c)->func_02012934(0, 1);
-                func_02010668((void *) a0->mUnk_34, (void *) (s32) func_0200e61c(&data_ov003_0211e4dc, 0x1940, 1, 0x45),
-                              0);
+                ((CActor *) a0->mUnk_34)
+                    ->func_02010668((void *) (s32) func_0200e61c(&data_ov003_0211e4dc, 0x1940, 1, 0x45), 0);
             }
             if (a0->mUnk_10 == 5) {
                 v9 = ((CCapturePlayerData *) v3)->func_v2();
@@ -249,7 +248,7 @@ s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0) {
                 a0->mUnk_34->func_v9(v17->mUnk_00, a0->mUnk_30->func_v11()->mUnk_04);
                 a0->mUnk_34->func_v6();
                 ((CCapturePlayerData *) v3)->func_v3(v11 & 0xff);
-                func_0205d3ac((void *) &data_020bd32c, v11);
+                data_020bd32c.func_0205d3ac(v11);
                 ((CPlayerGauge *) (*(CPlayerGauge **) &data_020bd31c))->func_0205a3b0(0, v11);
                 data_020b4da4.func_0201df04(0, a0->mUnk_3c->mUnk_2e);
                 data_020b617c.func_0202208c(0x11c);
@@ -270,7 +269,7 @@ s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0) {
                     v24 = (*(CPlayerGauge **) &data_020bd31c);
                     if (v24->func_0205ae88() == 0) {
                         v24->mUnk_1618 = 0;
-                        func_0205a3a4((Unk0205a3a4Z *) v24, 5);
+                        ((CPlayerGauge *) v24)->func_0205a3a4(5);
                         v24->mUnk_161c = 0;
                     }
                 }
@@ -316,10 +315,10 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         sp4.mUnk_00 = -0x40000;
         v4 = mUnk_30;
         v4->func_v12(&sp4, 0x3000);
-        func_02010968((void *) mUnk_30, 0x6000);
+        ((CActor *) mUnk_30)->func_02010968(0x6000);
         v5 = mUnk_30;
         v5->func_v5(2, 0);
-        func_020114d4((Unk020114d4 *) &mUnk_30->mUnk_148, 3, 8, 0x7fff, 0);
+        mUnk_30->mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
         pD->func_020220cc(mUnk_3c->mUnk_2e, 0x40);
         mUnk_18 = 1;
     } else {
@@ -334,7 +333,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
             case 2:
                 v7 = mUnk_30;
                 if (v7->func_v13() == 0) {
-                    func_02011514((Unk020114d4 *) &mUnk_30->mUnk_148, 1);
+                    mUnk_30->mUnk_148.func_02011514(1);
                     v8 = mUnk_30;
                     v8->mUnk_f0.mUnk_08 = 0;
                     v8->mUnk_f0.mUnk_00 = v8->mUnk_f0.mUnk_00 & -0x80000001;

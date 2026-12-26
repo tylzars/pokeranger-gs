@@ -103,7 +103,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
     s32 v10;
 
     if (mUnk_858 != a1) {
-        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0);
+        ((CActor *) this)->func_02010968(0);
         switch (a1) {
             case 0:
                 v1 = mUnk_868;
@@ -114,14 +114,13 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 break;
             case 1:
             case 5:
-                if (::func_020109d8((struct Unk020109d8Z *) this, 0x2000) != 0) {
+                if (func_020109d8(0x2000) != 0) {
                     func_v5(0x2000, 0);
                     v4 = mUnk_868;
                     if (v4 == -1) {
                         v4 = 0;
                     }
-                    ::func_02010968(((struct Unkov002_020f4a64Y *) this),
-                                    (u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
+                    ((CActor *) this)->func_02010968((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
                     func_v5(0, 0);
                 }
@@ -169,9 +168,9 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 } else {
                     func_v5(v10, 0);
                     if (a1 != 2 && a1 == 6) {
-                        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0);
+                        ((CActor *) this)->func_02010968(0);
                     } else {
-                        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0x6000);
+                        ((CActor *) this)->func_02010968(0x6000);
                     }
                     mUnk_924 = 0;
                 }
@@ -242,7 +241,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     c = b->func_v11(-1);
     if (e != NULL) {
         f = e->mUnk_0c;
-        s32 g = ((s32) a->func_020441a8() >> 4) % func_02044e28(a);
+        s32 g = ((s32) a->func_020441a8() >> 4) % a->func_02044e28();
         for (i = 0; i < f; i++) {
             s32 j = (i + g) % f;
             CActor *k = e->func_02012de8(j);

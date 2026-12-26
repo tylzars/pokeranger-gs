@@ -535,7 +535,7 @@ void func_ov002_020fbddc(CFieldWildPokemon *a0, s32 a1) {
                 d = Sub2bd(*to, *me);
             }
             u16 ang = FX_Atan2Idx(d.mUnk_04, d.mUnk_00);
-            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+            a0->func_02010a04(1, 0);
             a0->func_02010968(ang);
             break;
         }
@@ -715,7 +715,7 @@ void func_ov002_020fc528(CFieldWildPokemon *a0, s32 a1) {
             a0->mUnk_b0.mUnk_00 = 6;
             a0->mUnk_b0.mUnk_3c = 0;
             a0->mUnk_b0.mUnk_38 = 0;
-            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+            a0->func_02010a04(1, 0);
             break;
         case 1:
             v11 = a0->func_v11();
@@ -783,7 +783,7 @@ void func_ov002_020fc708(CFieldWildPokemon *a0, s32 a1) {
                 } else {
                     a0->func_v5(2, 0);
                 }
-                func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
+                a0->func_02010a04(0, 0);
                 a0->mUnk_b0.mUnk_00 = 6;
                 a0->mUnk_b0.mUnk_3c = 0;
                 a0->mUnk_b0.mUnk_38 = 0;
@@ -1066,7 +1066,7 @@ void func_ov002_020fce4c(CFieldWildPokemon *a0, s32 a1) {
             if (a0->func_ov002_020fe7b8() == 0) {
                 return;
             }
-            func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+            a0->func_02010a04(1, 0);
             a0->mUnk_bc8 = 0x1e;
             a0->mUnk_bc5 = 2;
             v5 = a0->mUnk_bc8;

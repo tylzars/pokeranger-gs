@@ -105,9 +105,6 @@ public:
     /* 132 */ u16 mUnk_132;
 };
 
-extern CCaptureBG data_020b7b38;
-
-void func_02041454(Unk020411c4 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_020418ac(struct Unk020418ac *a0);

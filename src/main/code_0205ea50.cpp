@@ -463,6 +463,6 @@ UnkStruct_0205f6c8::UnkStruct_0205f6c8() {}
 
 UnkStruct_0205f6c8::~UnkStruct_0205f6c8() {}
 
-void func_0205f6d4(struct Unk0205f6d4 *a0, UnkStruct_02016094 *a1) {
-    a0->mUnk_e4 = a1;
+void UnkStruct_0206003c::func_0205f6d4(UnkStruct_02016094 *a1) {
+    mUnk_e4 = a1;
 }

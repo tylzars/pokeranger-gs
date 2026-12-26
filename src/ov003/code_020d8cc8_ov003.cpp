@@ -17,8 +17,6 @@
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020deddc.h"
 
-s32 func_020220ac(...);
-
 void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
     s32 v1;
     s32 v2;
@@ -73,7 +71,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                     data_020b617c.func_02021b1c(0x58, 0);
                     return;
                 case 2:
-                    func_020220ac(&data_020b617c, 0x156, 0);
+                    data_020b617c.func_020220ac(0x156, 0);
                     func_ov003_020d41c8((Unkov003_020d41c8Z *) this->mUnk_2438, 2);
                     mUnk_23ac = 3;
                     return;

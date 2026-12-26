@@ -241,9 +241,10 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
     }
     v3 = mUnk_10.func_02012dd0(0);
     if (v3) {
-        func_02010668(
-            (void *) v3,
-            (void *) ((s32) func_0200e724((struct Unk0200e724Z *) (a1 + 0x18), 0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
+        ((CActor *) v3)
+            ->func_02010668(
+                (void *) ((s32) func_0200e724((struct Unk0200e724Z *) (a1 + 0x18), 0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)),
+                0);
         v3->func_v5(1, 0);
         v3->func_v9(0x80000, 0x60000);
         v3->func_v6();
@@ -257,9 +258,9 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
     if (!v4) {
         return;
     }
-    func_02010668(
-        (void *) v4,
-        (void *) ((s32) func_0200e724((struct Unk0200e724Z *) (a1 + 0x18), 0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
+    ((CActor *) v4)
+        ->func_02010668(
+            (void *) ((s32) func_0200e724((struct Unk0200e724Z *) (a1 + 0x18), 0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
     v4->func_v5(1, 0);
     v4->func_v9(0xe6000, 0x2000);
     v4->func_v6();
@@ -289,7 +290,7 @@ void CSignMemoInputState::func_v12() {
     if (v1 % 8 != 0) {
         return;
     }
-    v2 = (struct Unkov030_020d3690Z *) func_02012dd0((struct Unk02012dd0Z *) &mUnk_10, 0);
+    v2 = (struct Unkov030_020d3690Z *) mUnk_10.func_02012dd0(0);
     v3 = v2->mUnk_13c;
     if (mUnk_28 == 0) {
         v4 = v3 + 1;
@@ -393,7 +394,7 @@ void CSignMemoInputState::func_v14() {
     v5 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) &v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0,
                                        0, 0);
     mUnk_c80 = (struct Unk0200e61cZ *) v5;
-    func_02010668((void *) v4, (void *) mUnk_c80, 0);
+    ((CActor *) v4)->func_02010668((void *) mUnk_c80, 0);
     v4->func_v5(1, 0);
     v4->func_v9(0x80000, 0x60000);
     v4->func_v6();

@@ -1112,7 +1112,7 @@ struct Unk02027d7cZ {
 
 extern const struct Unk02096d40 data_02096d40[11];
 
-CEnvEffectBase *func_02027d7c(UnkStruct_020287f4 *a0, s32 a1) {
+CEnvEffectBase *UnkStruct_020287f4::func_02027d7c(s32 a1) {
     const struct Unk02096d40 *v1 = data_02096d40;
     struct Unk02027d7cZ sp0;
 
@@ -1131,10 +1131,10 @@ CEnvEffectBase *func_02027d7c(UnkStruct_020287f4 *a0, s32 a1) {
             break;
         }
     }
-    sp0.mUnk_00 = a0->mUnk_4e8.func_02029a00(v1->mUnk_04);
-    sp0.mUnk_04 = a0->mUnk_4e8.func_02029a30(v1->mUnk_04 + 1);
-    sp0.mUnk_38 = a0->mUnk_4e8.func_02029a00(v1->mUnk_06);
-    sp0.mUnk_3c = a0->mUnk_4e8.func_02029a30(v1->mUnk_06 + 1);
+    sp0.mUnk_00 = this->mUnk_4e8.func_02029a00(v1->mUnk_04);
+    sp0.mUnk_04 = this->mUnk_4e8.func_02029a30(v1->mUnk_04 + 1);
+    sp0.mUnk_38 = this->mUnk_4e8.func_02029a00(v1->mUnk_06);
+    sp0.mUnk_3c = this->mUnk_4e8.func_02029a30(v1->mUnk_06 + 1);
     sp0.mUnk_20 = v1->mUnk_03;
     sp0.mUnk_2c = v1->mUnk_0c;
     sp0.mUnk_30 = v1->mUnk_10;

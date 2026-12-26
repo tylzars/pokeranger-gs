@@ -115,9 +115,10 @@ static inline s32 func_0205d3ac_inline(Unk020bd32c *a0, s32 a1) {
     return a1;
 }
 
-s32 func_0205d3ac(void *a0, s32 a1) {
+s32 Unk020bd32c::func_0205d3ac(s32 a1) {
     func_0205bd10_inline()->mUnk_1ded = func_02003234(0xff);
-    func_0205bd10_inline()->mUnk_3d = func_0205bd10_inline()->mUnk_1ded ^ func_0205d3ac_inline((Unk020bd32c *) a0, a1);
+    func_0205bd10_inline()->mUnk_3d =
+        func_0205bd10_inline()->mUnk_1ded ^ func_0205d3ac_inline((Unk020bd32c *) this, a1);
     return (u8) (func_0205bd10_inline()->mUnk_3d ^ func_0205bd10_inline()->mUnk_1ded);
 }
 
@@ -270,7 +271,8 @@ s32 Unk020bd32c::func_0205d980() {
     return v1 != 0 ? v1->mUnk_22 : 0;
 }
 
-struct Unk020bd320C *func_0205d9b8(Unk020bd32c *a0, u32 a1) {
+struct Unk020bd320C *Unk020bd32c::func_0205d9b8(s32 ba1) {
+    u32 a1 = (u32) ba1;
     if (a1 >= 0x1f4) {
         return 0;
     }
@@ -319,7 +321,8 @@ s32 Unk020bd32c::func_0205dac4(u32 a1) {
     return func_0205bd10_inline()->mUnk_1445[a1].mUnk_00;
 }
 
-void func_0205daf4(Unk020bd32c *a0, u32 a1, s32 a2, s32 a3) {
+void Unk020bd32c::func_0205daf4(s32 ba1, s32 a2, s32 a3) {
+    u32 a1 = (u32) ba1;
     if (a1 >= 0x1f4) {
         return;
     }

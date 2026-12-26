@@ -14,8 +14,6 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-s32 func_ov027_020de150(...);
-
 extern const s32 data_ov027_020ea01c[];
 
 extern const s32 data_ov027_020ea034[];
@@ -113,7 +111,7 @@ void func_ov027_020e348c(struct Unkov027_020e3460 *a0, void *a1, struct Unk02016
     a0->mUnk_0c = (s32) a2;
     ((UnkStruct_02016094 *) a2)->func_02016dfc(0, 0x21, 1);
     ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016dfc(0, 0x22, 1);
-    func_ov027_020e3550(a0);
+    ((UnkStruct_ov027_020e3460 *) a0)->func_ov027_020e3550();
 }
 
 void UnkStruct_ov027_020e3460::func_ov027_020e34d0() {

@@ -67,8 +67,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     }
     mUnk_5798[a1] = r;
 
-    UnkStruct_02115438 *q =
-        (UnkStruct_02115438 *) func_02012dd0((struct Unk02012dd0Z *) ((s32) &data_ov002_0212c838), a1);
+    UnkStruct_02115438 *q = (UnkStruct_02115438 *) data_ov002_0212c838.func_02012dd0(a1);
     struct Unk020031ac v;
 
     struct Unk020422a4B *t = &data_020b874c.mUnk_12c[a1].mUnk_21a;
@@ -420,7 +419,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115ffc(struct Unkov002_02115ffc *a1, Un
     if (mUnk_94 != 0x2d && mUnk_94 != 0x2f) {
         if (((UnkStruct_020422a4 *) a2)->func_020449d8()) {
             data_020b874c.mUnk_1194 = 1;
-        } else if (!a2->vfunc_74() && func_02044e28(a2) <= 1) {
+        } else if (!a2->vfunc_74() && a2->func_02044e28() <= 1) {
             goto l1;
         }
         v2 = mUnk_94;

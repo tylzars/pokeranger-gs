@@ -195,7 +195,7 @@ s32 func_02064954(struct Unk02064954Z *a0) {
     v3 = a0->mUnk_0c;
     v4 = (struct Unk02064684Y *) func_020645c8(v1);
     if (v4) {
-        func_020139a0((struct Unk020139a0 *) v4->mUnk_b0, (struct Unk020139a0B *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
         v4->mUnk_25c = 2;
     }
     return 0;
@@ -275,7 +275,7 @@ s32 func_02064ac0(struct Unk02064ac0Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_020645c8(a0->mUnk_00);
     if (v2 != 0) {
-        func_02010968(v2, v1);
+        ((CActor *) v2)->func_02010968(v1);
     }
     return 0;
 }

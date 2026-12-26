@@ -60,7 +60,7 @@ void CWaterEnvEffect::func_v2(s32 a1) {
         R6Pair rp = *(R6Pair *) &v2->mUnk_00;
         func_v9(rp.x, rp.y + mUnk_1f0);
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 CWaterEnvEffect::~CWaterEnvEffect() {}

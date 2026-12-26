@@ -140,7 +140,7 @@ void CReleaseScene::func_ov002_0211734c() {
     }
     do {
         v3 = data_020bd32c.func_0205cc5c(v2, -1);
-        func_0205ccf0(&data_020bd32c, v2, -1);
+        data_020bd32c.func_0205ccf0(v2, -1);
         if (v3 < 0) {
             return;
         }

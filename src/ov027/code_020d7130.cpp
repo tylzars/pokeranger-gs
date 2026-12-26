@@ -192,7 +192,6 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d752c() {
     return mUnk_168;
 }
 
-s32 func_ov027_020db608(...);
 s32 func_ov027_020de0ac(...);
 s32 func_ov027_020de128(...);
 s32 func_ov027_020de13c(...);

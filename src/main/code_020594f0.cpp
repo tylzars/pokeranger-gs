@@ -292,7 +292,8 @@ struct Unk020b617c_63 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-void func_020594f0(struct Unk020b617c_63 *a0) {
+void CPlayerGauge::func_020594f0(s32 a1) {
+    struct Unk020b617c_63 *a0 = (struct Unk020b617c_63 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -310,10 +311,10 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
     if (v1 == 5) {
         a0->mUnk_165c = 0x20000;
         if (a0->mUnk_1000.mUnk_61c != 0) {
-            ((CPlayerGauge *) a0)->func_0205a828(1);
+            func_0205a828(1);
             return;
         }
-        func_0205a3a4((struct Unk0205a3a4Z *) a0, 2);
+        func_0205a3a4(2);
         return;
     }
     if (v1 > 0xa && v1 < 0xe) {
@@ -328,10 +329,11 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
         return;
     }
     a0->mUnk_165c = 0;
-    func_0205a3a4((struct Unk0205a3a4Z *) a0, 3);
+    func_0205a3a4(3);
 }
 
-void func_020595a0(struct Unk020b617c_63 *a0) {
+void CPlayerGauge::func_020595a0(s32 a1) {
+    struct Unk020b617c_63 *a0 = (struct Unk020b617c_63 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -349,7 +351,7 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         }
         if (v1 == 5) {
             a0->mUnk_165c = 0x20000;
-            ((CPlayerGauge *) a0)->func_0205a828(0);
+            func_0205a828(0);
             return;
         }
         if (v1 >= 0xa && v1 < 0xe) {
@@ -360,14 +362,14 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
             return;
         }
         a0->mUnk_165c = 0;
-        func_0205a3a4((struct Unk0205a3a4Z *) a0, 1);
+        func_0205a3a4(1);
         return;
     }
     a0->mUnk_1000.mUnk_618++;
     v1 = a0->mUnk_1000.mUnk_618;
     if (v1 == 1) {
         a0->mUnk_165c = 0x20000;
-        ((CPlayerGauge *) a0)->func_0205a828(0);
+        func_0205a828(0);
         return;
     }
     if (v1 >= 1 && v1 < 5) {
@@ -382,5 +384,5 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         return;
     }
     a0->mUnk_165c = 0;
-    func_0205a3a4((struct Unk0205a3a4Z *) a0, 1);
+    func_0205a3a4(1);
 }

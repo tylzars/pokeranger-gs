@@ -143,7 +143,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     mUnk_204 = new CCommuIcon;
-    func_0204baec((struct Unk0204baecZ *) mUnk_204, (s32) ((u8 *) &data_ov003_0211e4dc));
+    ((CCommuIcon *) mUnk_204)->func_0204baec((struct UnkStruct_020dad98 *) &data_ov003_0211e4dc);
     ((CCommuIcon *) mUnk_204)->func_0204bbf4();
     ((CCommuIcon *) mUnk_204)->func_0204bb5c();
     mUnk_21c = 1;
@@ -389,7 +389,6 @@ s32 func_ov003_020ff4a0(s32 a0) {
 }
 
 typedef s32 (*FN)(...);
-s32 func_020441a8(...);
 s32 func_0205a868(...);
 
 struct Unkov003_020ff4b8V {
@@ -656,8 +655,6 @@ void CCommuCaptureContext::func_ov003_020ff9c4() {
     }
 }
 
-s32 func_020441a8(...);
-
 s32 CCommuCaptureContext::func_v17() {
     s32 v1;
     s32 v2;
@@ -666,8 +663,7 @@ s32 CCommuCaptureContext::func_v17() {
     func_ov003_020ffa44((Unkov003_020d2284 *) this);
     v2 = (data_020b874c.mUnk_c4.mUnk_0c & 4) != 0;
     if (v2 == 0) {
-        func_ov003_020ffa44((Unkov003_020d2284 *) this);
-        if (func_020441a8() > 0) {
+        if (((UnkStruct_020422a4 *) func_ov003_020ffa44((Unkov003_020d2284 *) this))->func_020441a8() > 0) {
             v1 = 0;
         }
     }

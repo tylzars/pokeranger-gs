@@ -268,7 +268,7 @@ void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0 *a1) {
     a0->mUnk_cc.mUnk_0e = a0->mUnk_94;
     a0->mUnk_cc.mUnk_10 = a0->mUnk_80;
     a0->mUnk_cc.mUnk_12 = a0->mUnk_84;
-    func_020293ec((CEnvEffectBase *) a0, &a0->mUnk_cc, 0);
+    ((CEnvEffectBase *) a0)->func_020293ec(&a0->mUnk_cc, 0);
 }
 
 void func_02032ed8(CEnvEffectRain *a0, s32 a1, s32 a2, s32 a3, u8 a4) {

@@ -12,7 +12,7 @@
 #include "main/code_0201ab68.h"
 
 struct Unk01ff8050B;
-struct Unk02013730;
+UnkStruct_020139a0;
 struct Unk02016538;
 struct Unk02016c84Y;
 struct Unk02016e8c;
@@ -145,7 +145,7 @@ struct Unkov026_020de274 {
 
 struct Unkov026_020e1f38 {
     /* 0000 */ u8 pad_00[0x3c];
-    /* 003c */ struct Unk02013730 mUnk_3c;
+    /* 003c */ UnkStruct_020139a0 mUnk_3c;
     /* 007c */ s32 mUnk_7c;
     /* 0080 */ s32 mUnk_80;
     /* 0084 */ s32 mUnk_84;

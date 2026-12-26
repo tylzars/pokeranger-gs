@@ -185,7 +185,7 @@ void CBrowserScene::func_ov008_020d3e74() {
         mUnk_2c.func_02016900(0, 0xa0);
         return;
     }
-    if (func_0205d9b8(&data_020bd32c, *(u16 *) ((u8 *) v1 + 0x2e))->mUnk_00 == 0) {
+    if (data_020bd32c.func_0205d9b8(*(u16 *) ((u8 *) v1 + 0x2e))->mUnk_00 == 0) {
         mUnk_2bd0 = 0;
         mUnk_2c.func_02016878(0, 0x12, 0);
         mUnk_2c.func_02016900(0, 0xa0);

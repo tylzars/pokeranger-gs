@@ -7,7 +7,7 @@
 
 struct Unk02051784Z;
 
-struct Unk020139a0B;
+Unk020031ac;
 struct Unk02052688A {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -41,7 +41,7 @@ public:
     virtual void func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a1);
-    s32 func_02052910(struct Unk020139a0B *a1, s32 a2);
+    s32 func_02052910(Unk020031ac *a1, s32 a2);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

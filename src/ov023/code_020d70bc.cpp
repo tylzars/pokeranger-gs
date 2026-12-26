@@ -78,7 +78,7 @@ void func_ov023_020d70bc(Unkov023_020d9488_2 *a0) {
     if (!v1) {
         return;
     }
-    func_02010668(&a0->mUnk_740, v1, 0);
+    ((CActor *) &a0->mUnk_740)->func_02010668(v1, 0);
     v2 = (CActor *) &a0->mUnk_740;
     v2->func_v5(1, 1);
     v3 = (CActor *) &a0->mUnk_740;
@@ -87,7 +87,8 @@ void func_ov023_020d70bc(Unkov023_020d9488_2 *a0) {
     v4->func_v6();
 }
 
-void func_ov023_020d7144(Unkov023_020d7144Z *a0, s32 a1) {
+void CWaterPlayer::func_ov023_020d7144(s32 a1) {
+    Unkov023_020d7144Z *a0 = (Unkov023_020d7144Z *) this;
     struct Unk020126e4B *v1;
 
     if ((a0->mUnk_1d8 & 0x8000000) != 0) {
@@ -432,7 +433,7 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
     v1 = (s32) func_0200e724((Unk0200e724Z *) a1, 0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
-        func_02010668((void *) a0->mUnk_08[v2], (void *) v1, 0);
+        ((CActor *) a0->mUnk_08[v2])->func_02010668((void *) v1, 0);
         a0->mUnk_08[v2]->mUnk_128 = 1;
         a0->mUnk_08[v2]->mUnk_130 = 0x300;
         a0->mUnk_08[v2]->mUnk_00->mUnk_14(a0->mUnk_08[v2], 1, 0);

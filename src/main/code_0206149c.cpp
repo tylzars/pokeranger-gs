@@ -202,8 +202,8 @@ s32 CCaptureToFieldScene::func_v2() {
                     if (v1 != 0xff) {
                         s32 v8 = data_020b7ad8.mUnk_04;
                         if (v8 != 0) {
-                            func_0205c790(d, func_02061940_inline2(g, v4)->mUnk_04,
-                                          func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
+                            d->func_0205c790(func_02061940_inline2(g, v4)->mUnk_04,
+                                             func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
                         }
                     }
                 }
@@ -211,7 +211,7 @@ s32 CCaptureToFieldScene::func_v2() {
                 if (s->m31 == 6 && ((Unk020bd32c *) d)->func_0205dac4(v6->mUnk_2e) != 6) {
                     ((Unk020bd32c *) d)->func_0205d4d0(1);
                 }
-                func_0205daf4(d, v6->mUnk_2e, s->m31, 0);
+                d->func_0205daf4(v6->mUnk_2e, s->m31, 0);
             }
             ((Unk020bd32c *) d)->func_0205eaf0(s->m2c);
             ((Unk020bd32c *) d)->func_0205eaa0(s->m28);
@@ -220,14 +220,13 @@ s32 CCaptureToFieldScene::func_v2() {
             d->mUnk_08 = (d->mUnk_08 & ~1) | 1;
             ((Unk020bd32c *) d)->func_0205db34(0);
             for (u32 v10 = 0; v10 < g->mUnk_00; v10++) {
-                func_0205daf4(d,
-                              ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(
-                                   func_02061940_inline2(g, v10)->mUnk_04))
-                                  ->mUnk_2e,
-                              2, 0);
+                d->func_0205daf4(((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(
+                                      func_02061940_inline2(g, v10)->mUnk_04))
+                                     ->mUnk_2e,
+                                 2, 0);
             }
         }
-        func_0205d3ac(d, s->m2d);
+        d->func_0205d3ac(s->m2d);
         Set3e(s->m2f);
         return ((Unk020bd32c *) d)->func_0205cbb4(func_02061940_inline(v1)) >= 8 ? 0x13 : 1;
     }
@@ -263,7 +262,7 @@ s32 CCaptureToFieldSceneP::func_v2() {
             }
             func_0205c90c(v2, v3, v5);
         }
-        func_0205d3ac(v2, 0);
+        ((Unk020bd32c *) v2)->func_0205d3ac(0);
         v6 = (struct Unk02061c38W *) (&data_020bd32c);
         v6->mUnk_00->mUnk_3e[v6->mUnk_04].mUnk_00 = 0;
     }

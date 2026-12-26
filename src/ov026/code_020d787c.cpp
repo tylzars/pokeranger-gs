@@ -55,7 +55,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x11, 1);
         mUnk_04->func_0201734c(1, 0x12, 0x9d, mUnk_04->func_020174a8(1, 0x12));
     }
-    ::func_ov026_020d7cb0(this, 0, ((Unk020bd32c *) v1)->func_0205e068(v2), a2);
+    func_ov026_020d7cb0(0, ((Unk020bd32c *) v1)->func_0205e068(v2), a2);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[1], a3);
     if (a3 == 5) {
         mUnk_04->func_02016d6c(1, 0x13, 0);
@@ -64,7 +64,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x13, 1);
         mUnk_04->func_0201734c(1, 0x14, 0x9d, mUnk_04->func_020174a8(1, 0x14));
     }
-    ::func_ov026_020d7cb0(this, 1, ((Unk020bd32c *) v1)->func_0205e0d0(v2), a3);
+    func_ov026_020d7cb0(1, ((Unk020bd32c *) v1)->func_0205e0d0(v2), a3);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[2], a4);
     if (a4 == 5) {
         mUnk_04->func_02016d6c(1, 0x15, 0);
@@ -73,7 +73,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x15, 1);
         mUnk_04->func_0201734c(1, 0x16, 0x9d, mUnk_04->func_020174a8(1, 0x16));
     }
-    ::func_ov026_020d7cb0(this, 2, ((Unk020bd32c *) v1)->func_0205e138(v2), a4);
+    func_ov026_020d7cb0(2, ((Unk020bd32c *) v1)->func_0205e138(v2), a4);
     v6 = (s32) data_020bd4c0.func_0205f578(v2);
     v7 = (struct Unk02042074 *) data_020b7ca4.func_02042074(func_02041f84((u16) a1, 7));
     v8 = func_ov026_020d7d48((struct Unkov026_020d7d48 *) v6, a4);
@@ -133,18 +133,18 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     return 0x3e7;
 }
 
-void func_ov026_020d7cb0(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3) {
+void CMultiPlayPartnerInfo::func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
 
-    a0->mUnk_04->func_02016900(1, (a1 + 1) * 6);
+    mUnk_04->func_02016900(1, (a1 + 1) * 6);
     if (a2 > 0) {
-        a0->mUnk_04->func_02016900(1, (a1 * 6 + 6) + a2);
+        mUnk_04->func_02016900(1, (a1 * 6 + 6) + a2);
     }
     v2 = a1 + (a1 << 2) + 0x30;
     for (s32 v1 = 0; v1 < 5; v1++) {
         v3 = v1 >= a2 && v1 < a3;
-        a0->mUnk_04->func_02016d6c(1, v2 + v1, v3);
+        mUnk_04->func_02016d6c(1, v2 + v1, v3);
     }
 }
 

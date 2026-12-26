@@ -139,7 +139,7 @@ struct Unk020108b8_9 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ struct Unk02011884 mUnk_20;
-    /* 00b0 */ Unk020139d8 mUnk_b0;
+    /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
     /* 0114 */ s32 mUnk_114;
@@ -298,8 +298,8 @@ void func_ov003_020ef53c(Unk020108b8_9 *a0) {
     a0->mUnk_1d8.mUnk_04.mUnk_40 = 0;
     a0->mUnk_1d8.mUnk_04.mUnk_44 = 0;
     ((CActor *) a0)->func_v5(1, 0);
-    func_02010968(a0, 0x6000);
-    func_02010a04((CSkyCapturePokemon *) a0, 1, 0);
+    ((CActor *) a0)->func_02010968(0x6000);
+    ((CActor *) a0)->func_02010a04(1, 0);
     a0->mUnk_b0.mUnk_00 = 6;
     a0->mUnk_b0.mUnk_38 = a0->mUnk_b0.mUnk_3c = 0;
     func_ov003_020f4cc0((Unk020108b8 *) a0);

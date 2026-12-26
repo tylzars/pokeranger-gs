@@ -100,8 +100,7 @@ void UnkStruct_02016094::func_02017b80(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
 }
 
 void UnkStruct_02016094::func_02017c1c(s32 a1) {
-    struct Unk02017c1cZ *a0 = (struct Unk02017c1cZ *) this;
-    func_0201b7f8((struct Unk0201b7f8Y_2 *) a0->mUnk_2364, a1);
+    func_0201b7f8((struct Unk0201b7f8Y_2 *) mUnk_2364, a1);
 }
 
 void UnkStruct_02016094::func_02017c30(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {

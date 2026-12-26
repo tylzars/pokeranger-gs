@@ -241,7 +241,7 @@ struct Unkov002_020d4140_6 {
 
 void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     Unk020bd32c *v1;
-    struct Unk020c15a8_30 *v2;
+    CFieldActorManage *v2;
     s32 v3;
     CFieldTargetObject *v4;
     s32 v5;
@@ -250,10 +250,10 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     if (((Unk020bd32c *) v1)->func_0205d200((s32) a0->mUnk_1f30) == 0) {
         return;
     }
-    v2 = a0->mUnk_1f3c;
+    v2 = (CFieldActorManage *) a0->mUnk_1f3c;
     v3 = 0;
     for (; v3 < v2->mUnk_0c; v3++) {
-        v4 = (CFieldTargetObject *) func_02012dd0((struct Unk02012dd0Z *) v2, v3);
+        v4 = (CFieldTargetObject *) v2->func_02012dd0(v3);
         if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
             v5 = ((Unk020bd32c *) v1)->func_0205d2a4(a0->mUnk_1f30, v3);
             switch (v5) {
@@ -274,7 +274,7 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
                 v4->func_v6();
             }
         }
-        v2 = a0->mUnk_1f3c;
+        v2 = (CFieldActorManage *) a0->mUnk_1f3c;
     }
 }
 

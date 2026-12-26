@@ -374,7 +374,7 @@ void CFieldContext::func_v25(s32 a1, s32 a2) {
 }
 
 void CFieldContext::func_v26(s32 a1, s32 a2) {
-    func_0205d3ac(&data_020bd32c, a1);
+    data_020bd32c.func_0205d3ac(a1);
     mUnk_2184->func_0205a2a8(a1, 1);
 }
 
@@ -421,7 +421,7 @@ s32 CFieldContext::func_v20() {
         v1 = v2->mUnk_6c[0];
         if (v3 && (v4 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8(v3, 8))) {
             v5 = func_v11(-1);
-            v6 = (v4)->func_02040d1c((v4)->func_02040df8((struct Unk02040860 *) v5->func_v11()));
+            v6 = (v4)->func_02040d1c((v4)->func_02040df8(v5->func_v11()));
             if (v6 >= 0 && v6 <= 0xe) {
                 v1 = v2->mUnk_6c[v6];
             } else if (v6 <= 0x16) {

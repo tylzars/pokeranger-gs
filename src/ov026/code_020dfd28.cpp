@@ -220,8 +220,8 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    mUnk_24a4.mUnk_00 = 0;
-    mUnk_24a4.mUnk_04 = 0;
+    mUnk_24a4.mUnk_00.mUnk_00 = 0;
+    mUnk_24a4.mUnk_00.mUnk_04 = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_24a4);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_24b8, 4);
     v2 = mUnk_246c;

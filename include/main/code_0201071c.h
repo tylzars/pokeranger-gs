@@ -4,13 +4,11 @@
 
 #include "main/code_0200fbcc.h"
 
-struct Unk0201071c_4;
 struct Unk02010938;
 struct Unk0200fe6c;
 struct Unk0200fe6cB;
 struct Unk020108b8;
 struct Unk02010980;
-struct Unk020109d8Z;
 struct Unk02010a20T;
 struct Unk02010a20V;
 struct Unk02010a20W;
@@ -20,7 +18,6 @@ struct Unk02010a20Z;
 struct Unk02056c88Y;
 struct Unk02056c88Z;
 class CActor;
-class CSkyCapturePokemon;
 
 struct Unk0200fe6c {
     /* 00 */ u8 pad_00[0x14];
@@ -35,11 +32,6 @@ struct Unk0200fe6cB {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u8 pad_08[0x4];
     /* c */ s32 mUnk_0c;
-};
-
-struct Unk020109d8Z {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0200fe6c *mUnk_1c;
 };
 
 struct Unk02010a20Z {
@@ -118,7 +110,3 @@ struct Unk02010a20T {
     /* f8 */ u8 mUnk_f8;
     /* f9 */ u8 mUnk_f9;
 };
-
-void func_02010968(void *a0, s32 a1);
-s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
-void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2);

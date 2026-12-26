@@ -200,7 +200,7 @@ void func_ov003_021176f8(Unkov003_021176e4 *a0) {
         return;
     }
     v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    func_02010668(a0, ((Unk02010668 * (*) (...)) func_0200e61c)(&data_ov003_0211e4dc, v1, 1, 0x45), 0);
+    ((CActor *) a0)->func_02010668(((Unk02010668 * (*) (...)) func_0200e61c)(&data_ov003_0211e4dc, v1, 1, 0x45), 0);
     ((UnkVirtuals *) a0)->func_v5(1, 0);
     ((UnkVirtuals *) a0)->func_v9(0x100000, 0xc0000);
     a0->mUnk_128 = 1;
@@ -229,7 +229,7 @@ void CSkyRatiButton::func_v2(s32 a1) {
             }
             break;
     }
-    ::func_0201046c((Unk0201046cY *) this, a1);
+    CActor::func_v2(a1);
 }
 
 void CSkyRatiButton::func_v3() {

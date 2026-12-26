@@ -64,7 +64,6 @@ void func_020226a8(void);
 
 s32 data_ov002_0212c264;
 
-// non-matching: sched
 void CCommuField::LoadResource() {
     CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();

@@ -14,8 +14,6 @@ s32 CBrowserScene::func_ov008_020d1644() {
     return 0;
 }
 
-s32 func_0202208c(...);
-
 s32 CBrowserScene::func_ov008_020d164c() {
     s32 v1;
     void *v2;
@@ -36,7 +34,7 @@ s32 CBrowserScene::func_ov008_020d164c() {
             func_ov008_020d28a4(mUnk_14);
             mUnk_2c.func_02017c1c(mUnk_2b88);
             for (v4 = 0; v4 < 7; v4++) {
-                ::func_ov008_020d260c((struct Unkov008_020d260cZ *) this, v4, v4);
+                func_ov008_020d260c(v4, v4);
             }
             func_ov008_020d3024();
         }
@@ -84,7 +82,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
             func_ov008_020d28a4(mUnk_14);
             mUnk_2c.func_02017c1c(mUnk_2b88);
             for (v4 = 0; v4 < 7; v4++) {
-                ::func_ov008_020d260c((struct Unkov008_020d260cZ *) this, v4, v4);
+                func_ov008_020d260c(v4, v4);
             }
             func_ov008_020d3024();
         }
@@ -149,7 +147,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
             func_ov008_020d28a4(mUnk_14);
             mUnk_2c.func_02017c1c(mUnk_2b88);
             for (v4 = 0; v4 < 7; v4++) {
-                ::func_ov008_020d260c((struct Unkov008_020d260cZ *) this, v4, v4);
+                func_ov008_020d260c(v4, v4);
             }
             func_ov008_020d3024();
         }

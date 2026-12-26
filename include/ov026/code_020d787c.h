@@ -43,7 +43,6 @@ extern class UnkStruct_ov026_020e6d70 data_ov026_020e6d70;
 
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0);
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1);
-void func_ov026_020d7cb0(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov026_020d7d48(struct Unkov026_020d7d48 *a0, s32 a1);
 s32 func_ov026_020d7d7c(struct Unkov026_020d7d7c *a0, s32 a1);
 

@@ -123,7 +123,7 @@ s32 CNameEntryScene::func_ov020_020d17f4() {
     if (v2 >= 0xc && v2 < 0x4c) {
         if (mUnk_23f0 == -1) {
             mUnk_23a8 = v2 - 0xc;
-            ::func_ov020_020d1918((struct Unkov020_020d1918_2 *) this, v2);
+            func_ov020_020d1918(v2);
         }
     }
     if (v1 == mUnk_23a8) {
@@ -176,7 +176,8 @@ struct Unkov020_020d1918_2 {
     /* 23f8 */ struct Unkov020_020d1918C mUnk_23f8[1];
 };
 
-void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
+void CNameEntryScene::func_ov020_020d1918(s32 a1) {
+    struct Unkov020_020d1918_2 *a0 = (struct Unkov020_020d1918_2 *) this;
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;

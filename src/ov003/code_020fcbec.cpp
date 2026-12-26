@@ -55,7 +55,6 @@ extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);
 s32 func_02021c7c(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 CCaptureIntrusionState::CCaptureIntrusionState() {

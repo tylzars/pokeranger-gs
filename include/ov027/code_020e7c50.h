@@ -84,7 +84,6 @@ extern u8 data_ov027_020eac28[];
 extern u8 data_ov027_020eac30[];
 extern s32 data_ov027_020eac38;
 
-void func_ov027_020e89ec(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2);
 s32 func_ov027_020e8d48(s32 a0, s32 a1);
 
 /* per row: the first and last value of a range, and what the range stands for */

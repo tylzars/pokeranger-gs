@@ -109,7 +109,7 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
         v7->mUnk_06 = mUnk_f4;
         v7->mUnk_02 = v6 * 0x4;
         for (v8 = 0; v8 < mUnk_f4; v8++) {
-            ::func_0202b27c((struct Unk0202b27cZ *) this, (struct Unk0202b27cY *) &v7->mUnk_08[v8]);
+            ((CEnvEffectEncounter *) this)->func_0202b27c(&v7->mUnk_08[v8]);
         }
     }
     sp8.mUnk_00 = mUnk_88 * 0x1000;

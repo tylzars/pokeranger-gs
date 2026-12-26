@@ -80,13 +80,8 @@ void func_ov003_021113a4(CSkyActor *a0) {
 }
 
 void func_ov003_02111408(CSkyEnemyObject *a0, Vec3 *a1, s32 a2) {
-    s32 v1;
-    Unk020031ac sp0;
 
-    v1 = a1->x;
-    sp0.mUnk_04 = a1->y;
-    sp0.mUnk_00 = v1;
-    ((s32(*)(...)) func_020139a0)(&a0->mUnk_b0, &sp0, a2, v1);
+    a0->mUnk_b0.func_020139a0(&Unk020031acB(a1->x, a1->y), a2);
     a0->mUnk_74c = a0->mUnk_1dc;
     a0->mUnk_758 = *a1;
     a0->mUnk_764 = a2;

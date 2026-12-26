@@ -104,5 +104,5 @@ void CSkyShadow::func_v2(s32 a1) {
     } else {
         mUnk_13c = 0;
     }
-    func_0201046c(1);
+    CActor::func_v2(1);
 }

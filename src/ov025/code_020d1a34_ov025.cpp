@@ -98,14 +98,14 @@ void CDoubleScreenObject::func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3) {
 
 void CDoubleScreenObject::func_v12(struct Unk020031ac *a1, s32 a2) {
     Unk020031ac *v1;
-    s32 v2;
+    u16 v2;
 
     mUnk_1e4 = a1->mUnk_00;
     mUnk_1e8 = a1->mUnk_04;
     v1 = func_v11();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;
-    func_02013a88(&mUnk_b0, v2, a2);
+    mUnk_b0.func_02013a88(v2, a2);
     mUnk_1d4 = 9;
 }
 
@@ -225,7 +225,7 @@ void CDoubleScreenObject::func_ov025_020d1e8c() {
 CDoubleScreenObject::~CDoubleScreenObject() {}
 
 void CDoubleScreenActor::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
@@ -233,7 +233,7 @@ void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
 
     v1 = mUnk_124;
     ((CActor *) this)->func_v5(a1, 0);
-    ::func_02010968(this, v1);
+    func_02010968(v1);
     mUnk_b0.mUnk_00 = 6;
     mUnk_b0.mUnk_3c = 0;
     mUnk_b0.mUnk_38 = 0;

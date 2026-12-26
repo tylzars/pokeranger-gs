@@ -221,7 +221,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     v2 = a0->mUnk_04;
     switch (v1) {
         case 1:
-            func_02054900(v2, a0->mUnk_08);
+            ((UnkStruct_02054900 *) v2)->func_02054900(a0->mUnk_08);
             break;
         case 2:
             func_02054cbc((struct Unk02054cbcV *) v2, (u16) a0->mUnk_08);

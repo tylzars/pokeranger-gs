@@ -241,7 +241,7 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, CSkyContext *a1, s32 a2,
             }
         case 1:
             if (a1->mUnk_df4.mUnk_10 == 0) {
-                func_0205a3a4((Unk0205a3a4Z *) data_020bd31c, 2);
+                ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
                 func_0200ac1c(&a0->mUnk_18, 0, 0, 0x20, 0);
                 func_0200aca8(&a0->mUnk_18, 0, 0, 0, 0x20);
                 func_0200abe0(&a0->mUnk_18);
@@ -352,9 +352,7 @@ void CSkyCaptureAddBrowserState::func_v4() {
     mUnk_94->func_v10(0);
 }
 
-s32 func_0202208c(...);
 s32 func_02021c7c(...);
-s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
 struct Unkov003_02109d30 {

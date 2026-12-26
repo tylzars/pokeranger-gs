@@ -108,7 +108,7 @@ s32 func_ov002_0211db4c(struct Unkov002_0211db4cB **a0) {
 }
 
 s32 func_ov002_0211db60(struct Unkov002_0211db60Z *a0) {
-    func_02010968(a0->mUnk_00, (u16) a0->mUnk_04);
+    ((CActor *) a0->mUnk_00)->func_02010968((u16) a0->mUnk_04);
     return 0;
 }
 
@@ -142,7 +142,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
+        v1->func_02010a04(1, 0);
         v1->func_v5(2, 0);
         func_ov002_020febf0((CFieldWildPokemon *) v1, &sp0, v2);
     }
@@ -194,7 +194,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = v2;
     if (v1) {
-        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
+        v1->func_02010a04(1, 0);
         v1->func_v5(2, 0);
         func_ov002_020fecac((CFieldWildPokemon *) v1, &sp0);
     }
@@ -219,7 +219,7 @@ s32 func_ov002_0211dd18(struct Unkov002_0211dd18 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
+        v1->func_02010a04(1, 0);
         v1->func_v49(&sp0, v2);
     }
     return 0;
@@ -299,7 +299,7 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0) {
     v14 = v1->func_v11();
     v15 = FX_Atan2Idx(sp0.mUnk_04 - v14->mUnk_04, sp0.mUnk_00 - v14->mUnk_00);
     v1->mUnk_bb6 = v15;
-    func_02010968(v1, v15);
+    v1->func_02010968(v15);
     v1->func_v49(&sp0, v1->mUnk_838->mUnk_04);
     return 0;
 }

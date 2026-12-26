@@ -35,5 +35,4 @@ struct Unk0201973c {
 
 s32 func_0204decc(struct Unk01ff8050B **a0);
 class CCommuFieldUpperNormal;
-void func_0204dcd0(CCommuFieldUpperNormal *a0, s32 a1);
 void func_0204e2d8(CCommuFieldUpperNormal *a0, UnkStruct_020422a4 *a1);

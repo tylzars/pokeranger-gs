@@ -85,12 +85,12 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
 CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     CSkyCapturePokemon *v1;
 
-    v1 = (CSkyCapturePokemon *) func_02012dd0((struct Unk02012dd0Z *) a0, a1);
+    v1 = (CSkyCapturePokemon *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        func_02010668((void *) v1,
-                      (void *) (s32) func_0200e724((struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a2, 0xff, 5,
-                                                   0, 0, 0, 0, 0, 0),
-                      0);
+        ((CActor *) v1)
+            ->func_02010668((void *) (s32) func_0200e724((struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a2,
+                                                         0xff, 5, 0, 0, 0, 0, 0, 0),
+                            0);
         ((CActor *) v1)->func_v6();
         ((CActor *) v1)->func_v5(2, 0);
         v1->mUnk_1d4 = 1;
@@ -100,7 +100,7 @@ CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
         if (a1 != 0) {
             v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
         }
-        func_02010a04(v1, 0, 0);
+        ((CActor *) v1)->func_02010a04(0, 0);
     }
     return v1;
 }
@@ -271,7 +271,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     } else if ((mUnk_1d8 & 0x10000000) == 0) {
         func_ov023_020d3ccc();
     }
-    func_0201046c(a1);
+    CActor::func_v2(a1);
     v1 = (CActorIcon *) ((u8 *) this + 0x33c);
     v1->func_v0(a1);
     mUnk_1dc = mUnk_1e8 + func_v11()->mUnk_00;
@@ -321,17 +321,17 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
     }
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2 > v1) {
-            ::func_02010968(this, 0xe000);
+            func_02010968(0xe000);
             return;
         }
-        ::func_02010968(this, 0xa000);
+        func_02010968(0xa000);
         return;
     }
     if (v2 > v1) {
-        ::func_02010968(this, 0x2000);
+        func_02010968(0x2000);
         return;
     }
-    ::func_02010968(this, 0x6000);
+    func_02010968(0x6000);
 }
 
 void CWaterEnemyObject::func_ov023_020d3d70() {

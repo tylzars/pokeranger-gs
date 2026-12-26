@@ -129,7 +129,7 @@ void CFieldTargetClearState::func_ov002_020dc588() {
     if (v4 == 0) {
         return;
     }
-    func_02011558((struct Unk020114d4 *) (v4 + 0x148));
+    ((CActor::CDrawImp *) (v4 + 0x148))->func_02011558();
 }
 
 void CFieldTargetClearState::func_ov002_020dc604(s32 a1) {

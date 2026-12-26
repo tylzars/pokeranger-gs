@@ -658,7 +658,7 @@ struct Unkov003_020d2a30_22;
 struct Unkov003_020d39bc;
 class CCaptureContext;
 struct Unk01ff8050B;
-struct Unk02013730;
+UnkStruct_020139a0;
 struct Unk020291bcB;
 struct Unk020524c8A;
 struct Unk020a1e78;
@@ -866,7 +866,7 @@ struct Unkov003_020dce30B {
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 mUnk_20[0x90];
-    /* 0b0 */ struct Unk02013730 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

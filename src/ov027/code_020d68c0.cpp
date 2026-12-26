@@ -81,8 +81,6 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d69d4() {
     mUnk_0c = 0;
 }
 
-s32 func_ov027_020db608(...);
-
 s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
     s32 v2;
 
@@ -140,7 +138,7 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
             func_ov027_020d7b78();
             break;
         case 0x14:
-            func_ov027_020db608(mUnk_00, mUnk_08, 0);
+            mUnk_00->func_ov027_020db608(mUnk_08, 0);
             return 0xa;
     }
     return mUnk_11c;
@@ -378,7 +376,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             mUnk_11e = 0x17;
             break;
         case 0x17:
-            func_ov027_020db608(mUnk_00, 0xbf, 0);
+            mUnk_00->func_ov027_020db608(0xbf, 0);
             mUnk_11e = 0x19;
             break;
         case 8:

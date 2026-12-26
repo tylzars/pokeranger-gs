@@ -57,7 +57,7 @@ struct Unk02052954_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 CLineBase::func_02052910(struct Unk020139a0B *a1, s32 a2) {
+s32 CLineBase::func_02052910(Unk020031ac *a1, s32 a2) {
     u32 v1;
 
     if (a2 >= mUnk_08) {
@@ -71,31 +71,23 @@ s32 CLineBase::func_02052910(struct Unk020139a0B *a1, s32 a2) {
     return 1;
 }
 
-struct Unk02052954B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02052954C *mUnk_18;
-};
-
-s32 func_02052954(struct Unk02052954B *a0, struct Unk02052954_2 *a1) {
+s32 CCaptureStylerLine::func_02052954(struct Unk020031ac *a1) {
     struct Unk02052954C *v1;
     s32 v2;
 
-    if (a0->mUnk_08 == 0) {
+    if (CLineBase::mUnk_08 == 0) {
         return 0;
     }
-    v1 = a0->mUnk_18;
-    v2 = a0->mUnk_0c;
+    v1 = (struct Unk02052954C *) CLineBase::mUnk_18;
+    v2 = mUnk_0c;
     struct P2s32 {
         s32 x, y;
     };
-    *(P2s32 *) &a1->mUnk_00 = *(P2s32 *) &v1[v2].mUnk_00;
+    *(P2s32 *) a1 = *(P2s32 *) &v1[v2].mUnk_00;
     return 1;
 }
 
-void CCaptureStylerLine::func_02052988(struct Unk020139a0B *a1) {
+void CCaptureStylerLine::func_02052988(Unk020031ac *a1) {
     func_02052910(a1, CLineBase::mUnk_08 - 1);
 }
 
@@ -330,7 +322,7 @@ void func_02052e78(struct Unk02052e78X_2 *a0, u32 a1, u8 *a2) {
     a0->mUnk_17 = 0;
     a0->mUnk_08 = 0;
     a0->mUnk_18 = 0;
-    func_02010668(a0->mUnk_1a0, 0, 0);
+    ((CActor *) a0->mUnk_1a0)->func_02010668(0, 0);
     a0->mUnk_90 = 0;
     func_02065940((struct Unk02065940 *) a0->mUnk_94, (u8 *) a0->mUnk_b8, 0x30);
     ((CPokemonSkillScriptManage *) a0->mUnk_88)->func_02052a7c();

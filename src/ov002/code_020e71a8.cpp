@@ -57,7 +57,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             f->mUnk_08 = 0x58010fff;
             f->mUnk_838 = c;
             f->mUnk_85c = mUnk_50;
-            func_02010668(f, e, a->func_ov002_020da3fc(mUnk_64));
+            f->func_02010668(e, a->func_ov002_020da3fc(mUnk_64));
             f->func_v6();
             f->func_v9(a->func_v11(-1)->func_v11()->mUnk_00, a->func_v11(-1)->func_v11()->mUnk_04);
             f->mUnk_f0.mUnk_04 = c->mUnk_53 << 12;
@@ -140,7 +140,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             mUnk_58->func_v10(&e);
             mUnk_58->mUnk_f0.mUnk_04 = c->mUnk_53 << 12;
-            func_02010668(mUnk_58, mUnk_54, 0);
+            mUnk_58->func_02010668(mUnk_54, 0);
             mUnk_58->func_v5(1, 0);
             mUnk_58->func_02010a04(1, 0);
             mUnk_58->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mUnk_4e));
@@ -230,7 +230,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             mUnk_60->func_v10(&e);
             mUnk_60->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
-            func_02010668(mUnk_60, mUnk_5c, 0);
+            mUnk_60->func_02010668(mUnk_5c, 0);
             mUnk_60->func_v5(1, 0);
             mUnk_60->func_02010a04(1, 0);
             mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mUnk_4e));

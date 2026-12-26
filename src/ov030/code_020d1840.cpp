@@ -75,8 +75,8 @@ static inline void func_ov030_020d1ad0_inline2(UnkStruct_0200ab40 *a0, s32 *a1, 
 
 static inline void func_ov030_020d1ad0_inline(Unkov030_020d0f5c *a0, s32 a1, s32 a2) {
     a0->mUnk_8c.mUnk_00 = 0;
-    a0->mUnk_8c.mUnk_04 = a1;
-    a0->mUnk_8c.mUnk_08 = a2;
+    a0->mUnk_8c.mUnk_04.mUnk_00 = a1;
+    a0->mUnk_8c.mUnk_04.mUnk_04 = a2;
 }
 
 // non-matching: size

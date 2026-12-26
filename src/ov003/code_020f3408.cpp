@@ -173,7 +173,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
     a2->func_v0();
     func_ov003_020f158c((Unkov003_020f158cZ *) v7, a2);
     v7->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
-    func_02010968(v7, 0x6000);
+    v7->func_02010968(0x6000);
     v7->mUnk_1ea = a1->mUnk_06;
     v7->func_ov003_020f217c(a1->mUnk_01, 0);
     v7->func_v6();

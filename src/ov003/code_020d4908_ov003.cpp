@@ -147,7 +147,7 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
         ((CActor *) v1)->func_v9(-0x4a000, 0x18000);
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0x18000;
-        func_020139a0((struct Unk020139a0 *) a0->mUnk_1000.mUnk_400, (struct Unk020139a0B *) &sp0, 7);
+        ((UnkStruct_020139a0 *) a0->mUnk_1000.mUnk_400)->func_020139a0((Unk020031ac *) &sp0, 7);
         a0->mUnk_1000.mUnk_2b8 = 0;
         a0->mUnk_1000.mUnk_524 = 0x18;
         a0->mUnk_1530 = 0;

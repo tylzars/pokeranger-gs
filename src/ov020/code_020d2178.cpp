@@ -63,7 +63,6 @@ struct Unkov020_020d2328X {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_0202208c(...);
 void CNameEntryScene::func_ov020_020d2328() {
     s32 v1;
     UnkStruct_020b617c *v2;

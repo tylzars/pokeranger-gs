@@ -397,13 +397,13 @@ s32 func_ov003_020ebbd0(Unkov003_020eb7c4 *a0) {
         return 0;
     }
     for (v4 = 0; v4 < 8; v4++) {
-        func_02010668((void *) &a0->mUnk_14[v4], (void *) v3, 0);
+        ((CActor *) &a0->mUnk_14[v4])->func_02010668((void *) v3, 0);
         a0->mUnk_14[v4].mUnk_128 = 1;
         a0->mUnk_14[v4].mUnk_130 = 0x841;
     }
     v7 = a0->mUnk_ec4;
     if (v7) {
-        func_02010668((void *) v7, (void *) v2, 0);
+        ((CActor *) v7)->func_02010668((void *) v2, 0);
         v8 = a0->mUnk_ec4;
         v8->func_v5(1, 0);
         a0->mUnk_ec4->mUnk_12c = -0x100;

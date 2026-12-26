@@ -52,7 +52,7 @@ s32 func_ov002_02118e14(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) (&v1->mUnk_148));
+        v1->mUnk_148.func_02011558();
     }
     data_020b4da4.func_0201cec8();
     return 0;
@@ -411,7 +411,7 @@ s32 func_ov002_021193b8(struct Unkov002_021193b8Z *a0) {
 
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
-        func_02010968(v1, (u16) a0->mUnk_04);
+        v1->func_02010968((u16) a0->mUnk_04);
     }
     return 0;
 }
@@ -451,7 +451,7 @@ s32 func_ov002_02119478(s32 *a0) {
 
     v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        func_02010a04(v1, 0, 0);
+        v1->func_02010a04(0, 0);
     }
     return 0;
 }
@@ -461,7 +461,7 @@ s32 func_ov002_021194a4(s32 *a0) {
 
     v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        func_02010a04(v1, 1, 0);
+        v1->func_02010a04(1, 0);
     }
     return 0;
 }
@@ -489,7 +489,7 @@ s32 func_ov002_02119520(struct Unkov002_02119520Z *a0) {
     v2 = (CSkyCapturePokemon *) func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 != 0 && v3 != 0) {
-        func_02010a04(v2, 2, v3);
+        v2->func_02010a04(2, v3);
     }
     return 0;
 }
@@ -499,7 +499,7 @@ s32 func_ov002_02119568(s32 *a0) {
 
     v1 = (CSkyCapturePokemon *) func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        func_02010a04(v1, 1, 0);
+        v1->func_02010a04(1, 0);
     }
     return 0;
 }
@@ -633,7 +633,7 @@ s32 func_ov002_02119794(struct Unkov002_02119794 *a0) {
     s32 v5;
     s32 v6;
     s32 v7;
-    Unk02013af8B sp8;
+    Unk020031ac sp8;
 
     v1 = (struct Unk0201046c_4 *) func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04;
@@ -645,7 +645,7 @@ s32 func_ov002_02119794(struct Unkov002_02119794 *a0) {
     if (v1) {
         sp8.mUnk_00 = v2 << 0xc;
         sp8.mUnk_04 = v3 << 0xc;
-        func_02013af8((struct Unk02013730 *) &v1->mUnk_b0, &sp8, v4 << 0xc, v5 << 0xc, (u16) v6, (s16) v7);
+        ((UnkStruct_020139a0 *) &v1->mUnk_b0)->func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, (u16) v6, (s16) v7);
     }
     return 0;
 }

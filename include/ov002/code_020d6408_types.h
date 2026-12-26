@@ -8,6 +8,7 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
 #include "types.h"
+#include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
 
 class IDrawableListener;
@@ -670,16 +671,7 @@ struct Unk020d6408K {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct UnkStruct_0200d080 {
-    UnkStruct_0200d080();
-
-    /* 00 */ struct Unk020031ac mUnk_00;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
-struct UnkStruct_020d3894 : public UnkStruct_0200d080 {
+struct UnkStruct_020d3894 : public Unk0200d080 {
     void func_ov002_020d37a8();
     UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
     void func_ov002_020d3800(const struct Unk020031ac &a1, s32 a2);
@@ -854,7 +846,6 @@ struct UnkStruct_020f6224 {
 struct CFieldActorManage : public CActorManage {
     using CActorManage::func_v3;
     virtual void func_v3();
-    CActor *func_02012dd0(u32 a);
 };
 
 struct UnkStruct_020eb058 : public CFieldActorManage {

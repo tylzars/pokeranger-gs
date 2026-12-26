@@ -47,7 +47,7 @@ s32 UnkStruct_0201fd68::func_02020bd4() {
 
 s32 func_0203eb9c(...);
 
-void func_02020be0(UnkStruct_0201fd68 *a0, Unk020812e8B *a1, s32 a2, s32 a3) {
+void UnkStruct_0201fd68::func_02020be0(Unk020812e8B *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -68,7 +68,7 @@ void func_02020be0(UnkStruct_0201fd68 *a0, Unk020812e8B *a1, s32 a2, s32 a3) {
     } while (v2 < a1->mUnk_04);
 }
 
-s32 func_02020c60(UnkStruct_0201fd68 *a0, Unk0201fd68E **a1, s32 *a2) {
+s32 UnkStruct_0201fd68::func_02020c60(Unk0201fd68E **a1, s32 *a2) {
     s32 v1;
 
     if (*a1) {
@@ -77,11 +77,11 @@ s32 func_02020c60(UnkStruct_0201fd68 *a0, Unk0201fd68E **a1, s32 *a2) {
             if (!a1[v1]) {
                 break;
             }
-            a0->mUnk_3478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
-            if (a2[v1] >> 0xc == 1 || a0->mUnk_3478 >= 0x352) {
+            this->mUnk_3478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
+            if (a2[v1] >> 0xc == 1 || this->mUnk_3478 >= 0x352) {
                 s32 v2 = a1[v1] ? a1[v1]->mUnk_08 : -1;
-                if (a0->mUnk_3534 == 3) {
-                    a0->mUnk_3478 = 0x3e8;
+                if (this->mUnk_3534 == 3) {
+                    this->mUnk_3478 = 0x3e8;
                 }
                 return v2;
                 break;
@@ -195,7 +195,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     a0->mUnk_34dc = func_020212f8(a0, 0x18fc, 0xf);
     v3 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v3) {
-        func_02010668(v3, a0->mUnk_34dc, 0);
+        v3->func_02010668(a0->mUnk_34dc, 0);
         v3->func_v9(0x80000, 0x60000);
         v3->mUnk_14 = 0x1000;
         v3->func_v7();
@@ -207,7 +207,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     a0->mUnk_34e0 = func_020212f8(a0, 0x1900, 0xf);
     v5 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v5) {
-        func_02010668(v5, a0->mUnk_34e0, 0);
+        v5->func_02010668(a0->mUnk_34e0, 0);
         v5->func_v9(0x80000, 0x60000);
         v5->mUnk_14 = 0x1000;
         v5->func_v7();
@@ -219,7 +219,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     a0->mUnk_34e4 = func_020212f8(a0, 0x1901, 0xf);
     v7 = a0->mUnk_34e8.func_02012934(0, 1);
     if (v7) {
-        func_02010668(v7, a0->mUnk_34e4, 0);
+        v7->func_02010668(a0->mUnk_34e4, 0);
         v7->func_v9(0x80000, 0x60000);
         v7->mUnk_14 = 0x1000;
         v7->func_v7();

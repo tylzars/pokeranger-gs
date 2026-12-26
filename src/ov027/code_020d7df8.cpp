@@ -392,7 +392,8 @@ struct Unkov027_020d876cZ {
 
 typedef s32 (*FN)(...);
 
-s32 func_ov027_020d876c(s32 a0, s32 a1) {
+s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
+    s32 a0 = (s32) this;
     s32 v7;
     u8 sp2c[1032];
 
@@ -424,7 +425,9 @@ struct Unkov027_020d8860Z {
     /* 06 */ u16 mUnk_06;
 };
 
-void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
+void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
+    s32 a1 = (s32) ba1;
+    s32 a2 = (s32) ba2;
     s32 v1;
     s32 v2;
     s32 v3;

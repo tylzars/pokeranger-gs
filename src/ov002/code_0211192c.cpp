@@ -285,14 +285,14 @@ void CCommuFieldTargetClearState::func_ov002_021120a0() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
+        v1->mUnk_148.func_02011558();
         mUnk_08->mUnk_1d8.func_0204f508();
     }
     v2 = mUnk_0c;
     if (v2 == 0) {
         return;
     }
-    func_02011558((struct Unk020114d4 *) &v2->mUnk_148);
+    v2->mUnk_148.func_02011558();
 }
 
 void CCommuFieldTargetClearState::func_ov002_021120e0() {
@@ -335,7 +335,7 @@ s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1) {
             s32 dx = x1 - v6->mUnk_00;
             v10 = FX_Atan2Idx(dy, dx);
             a0->mUnk_08->func_v5(0x10, 0);
-            func_02010968(a0->mUnk_08, v10);
+            a0->mUnk_08->func_02010968(v10);
             func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(-1), a0->mUnk_0c->mUnk_08);
             a0->mUnk_2cc = 2;
             break;
@@ -409,7 +409,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     }
     v1 = mUnk_08;
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
+        v1->mUnk_148.func_02011558();
         mUnk_08->mUnk_1d8.func_0204f508();
     }
     func_ov002_021124c8();
@@ -441,7 +441,7 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
         v6 = (CActor *) func_0202a30c(&v1->mUnk_4e8);
-        func_02010668((void *) v6, (void *) v3, 0);
+        ((CActor *) v6)->func_02010668((void *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
             v6->func_v5(1, 0);

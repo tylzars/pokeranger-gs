@@ -287,7 +287,7 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
 CDemoObject::~CDemoObject() {}
 
 void CDemoActor::func_v2(s32 a1) {
-    func_0201046c(a1);
+    CActor::func_v2(a1);
 }
 
 void CDemoActor::func_ov028_020d548c(s32 a1) {
@@ -295,7 +295,7 @@ void CDemoActor::func_ov028_020d548c(s32 a1) {
 
     v1 = mUnk_124;
     func_v5(a1, 0);
-    ::func_02010968(this, v1);
+    func_02010968(v1);
     mUnk_b0.mUnk_00 = 6;
     mUnk_b0.mUnk_3c = 0;
     mUnk_b0.mUnk_38 = 0;
@@ -355,8 +355,7 @@ void CDemoActor::func_v3() {
         v9 = v7->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
                  (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov028_020d54d8_inline(this)) >>
              0xc;
-        func_02011598((Unk020114b8 *) &mUnk_148, (s32) v8, (s32) v9, (s32) (func_v21()), (s32) v5, (s32) v6,
-                      (s32) mUnk_144);
+        mUnk_148.func_02011598((s32) v8, (s32) v9, (s32) (func_v21()), (void *) v5, (void *) v6, (s32) mUnk_144);
         v10 = mUnk_148.mUnk_18;
         func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, func_v21());
         v11 = mUnk_13c;

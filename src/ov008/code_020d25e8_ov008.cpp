@@ -41,7 +41,8 @@ struct Unkov008_020d260cY {
     /* 2e */ u16 mUnk_2e;
 };
 
-s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
+s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
+    struct Unkov008_020d260cZ *a0 = (struct Unkov008_020d260cZ *) this;
     void *v2;
     struct Unkov008_020d260cY *v7;
     s32 v4;
@@ -75,7 +76,7 @@ s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
     OS_SPrintf((char *) sp14, (const char *) &data_ov008_020d4440, v5);
     ((UnkStruct_02016094 *) a0->mUnk_2c)->func_02016750(0, 0x1d, (void *) sp14, 0x13, v6, 1, 0, 0);
     v7 = (struct Unkov008_020d260cY *) data_020bd37c.func_0205f25c(v1);
-    s32 v8 = *(u8 *) func_0205d9b8((Unk020bd32c *) &data_020bd32c, v7->mUnk_2e);
+    s32 v8 = *(u8 *) data_020bd32c.func_0205d9b8(v7->mUnk_2e);
     v8 > 0 ? ((UnkStruct_02016094 *) a0->mUnk_2c)
                  ->func_02016750(0, 0x1e,
                                  (void *) (s32) ((UnkStruct_020aa770 *) v2)->func_0200918c(0x100010c, v7->mUnk_2e), 3,
@@ -89,7 +90,8 @@ s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
     ((UnkStruct_02016094 *) a0->mUnk_2c)->func_02016900(0, v8 - 2 + (a1 * 5 + 0x4a));
 }
 
-void func_ov008_020d286c(s32 a0) {
+void CBrowserScene::func_ov008_020d286c() {
+    s32 a0 = (s32) this;
     s32 v1;
     struct Unk02017ca0 *v2;
 
@@ -99,7 +101,7 @@ void func_ov008_020d286c(s32 a0) {
         if (!v2) {
             break;
         }
-        v1 = func_ov008_020d260c((struct Unkov008_020d260cZ *) a0, v2->mUnk_00, v2->mUnk_04);
+        v1 = ((CBrowserScene *) a0)->func_ov008_020d260c(v2->mUnk_00, v2->mUnk_04);
         v2->mUnk_00 = -1;
         v2->mUnk_04 = -1;
     }

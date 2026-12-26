@@ -60,7 +60,7 @@ s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0) {
             v6 = (*(CFieldContext ***) &data_ov002_021260e0);
             v7 = v5->mUnk_1c;
             ((CFieldContext *) v6)->func_v13(-1)->func_ov002_020ea54c(v5);
-            func_0205ca38(&data_020bd32c, v4);
+            data_020bd32c.func_0205ca38(v4);
             ((CActorManage *) v1)->func_v5((struct Unk01ff8050B **) v5);
             func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct Unk0200e61cZ *) v7);
             return 1;
@@ -94,13 +94,13 @@ s32 func_ov002_0211c11c(s32 *a0) {
                 v4 = (*(CFieldContext ***) &data_ov002_021260e0);
                 v5 = v3->mUnk_1c;
                 ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c(v3);
-                func_0205ca38(&data_020bd32c, v1);
+                data_020bd32c.func_0205ca38(v1);
                 ((CActorManage *) v2)->func_v5((struct Unk01ff8050B **) v3);
                 func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct Unk0200e61cZ *) v5);
                 return 1;
             }
         } else if (data_020bd32c.func_0205cbb4(-1) != 0) {
-            return func_0205ca38(&data_020bd32c, v1);
+            return data_020bd32c.func_0205ca38(v1);
         }
     }
     return 0;

@@ -39,6 +39,8 @@ public:
     /* 149 */ u8 pad_149[0x3];
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;
+
+    s32 func_ov003_020d9cf8();
 };
 
 class CCaptureUpperPartyScreen : public UnkStruct_02112d98 {

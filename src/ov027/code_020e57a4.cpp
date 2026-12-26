@@ -26,7 +26,7 @@ void *func_ov027_020e57d8(s32 a0, s32 a1) {
     v1 = a0 + 0xc;
     v2 = 0;
     do {
-        if (a1 == func_ov027_020e3bec((struct Unkov027_020e3becZ *) v1)) {
+        if (a1 == ((UnkStruct_ov027_020e3984 *) v1)->func_ov027_020e3bec()) {
             return (void *) (v2 * 0x54 + (a0 + 0xc));
         }
         v2++;
@@ -272,7 +272,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
     func_ov027_020e3ff8(v4, 0xf);
 }
 
-void func_ov027_020e5f80(s32 a0, struct Unkov027_020e5f80Z *a1, s32 a2, s32 a3) {
+void UnkStruct_ov027_020e537c::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
+    s32 a0 = (s32) this;
+    struct Unkov027_020e5f80Z *a1 = (struct Unkov027_020e5f80Z *) ba1;
     struct Unkov027_020e6e70Z *v1;
     void *v2;
     void *v3;
@@ -346,7 +348,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6144(s32 a1) {
     v4 = 4;
     v5 = 1;
     do {
-        v6 = func_ov027_020e3bec((struct Unkov027_020e3becZ *) v3);
+        v6 = ((UnkStruct_ov027_020e3984 *) v3)->func_ov027_020e3bec();
         if (v6 != a1) {
             v7 = (void *) v3;
             if ((u32) (v6 - 0xd9) <= 3) {
@@ -380,7 +382,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
     v4 = 1;
     do {
         v5 = (void *) v3;
-        if ((u32) (func_ov027_020e3bec((struct Unkov027_020e3becZ *) v3) - 0xd9) <= 3) {
+        if ((u32) (((UnkStruct_ov027_020e3984 *) v3)->func_ov027_020e3bec() - 0xd9) <= 3) {
             func_ov027_020e3e24(v5);
         } else {
             func_ov027_020e3f70(v5);
