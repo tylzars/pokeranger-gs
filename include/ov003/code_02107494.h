@@ -79,7 +79,7 @@ public:
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v4();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
     virtual ~CSkyCaptureBeforeState();
     void func_ov003_021075b4();
     BOOL func_ov003_02107998();

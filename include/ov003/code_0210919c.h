@@ -29,7 +29,7 @@ public:
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
     s32 func_ov003_02109744(class CSkyContext *a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ void *mUnk_04;

@@ -99,7 +99,7 @@ void CStaffrollScene::LoadResource() {
         ->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
-    mUnk_10 = (CSkyState *) v1->func_v6(5);
+    mUnk_10 = v1->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
     func_ov003_02118914();
 }
@@ -157,7 +157,7 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
-        v6 = (CSkyState *) a1->func_v6(v5);
+        v6 = a1->func_v6(v5);
         v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {

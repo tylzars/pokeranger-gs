@@ -41,7 +41,6 @@ class CSkyEnemyObject;
 struct Unkov003_02115bac;
 struct Unkov003_0211617c;
 struct Unkov003_02122cd8;
-struct Unkov003_02125534;
 
 class CSkyEnvEffectManage;
 class CSkyShotObjectManage;
@@ -103,7 +102,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
-    virtual struct Unkov003_02125534 *func_v6(s32 a1);
+    virtual class CSkyState *func_v6(s32 a1);
     virtual void func_v7();
     virtual void InitBase(s32 a1);
     void func_ov003_0210199c(void *a1);
@@ -182,18 +181,6 @@ struct Unkov003_02101ba4 {
     /* 2c8 */ u8 pad_2c8[0xb84];
     /* e4c */ s32 mUnk_e4c;
     /* e50 */ s32 mUnk_e50;
-};
-
-struct Unkov003_02125534 {
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(CSkyContext *a1);
-
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
 };
 
 extern CSkyContext *data_ov003_02123148;

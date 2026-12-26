@@ -30,7 +30,7 @@ public:
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -42,7 +42,7 @@ public:
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
     virtual ~CSkyEventFlightState();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
@@ -58,7 +58,7 @@ public:
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
 
     /* 4 */ u8 pad_04[0x4];
 };
@@ -72,7 +72,7 @@ public:
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
     s32 func_ov003_02108580();
     s32 func_ov003_02109000();
     void func_ov003_02108424();

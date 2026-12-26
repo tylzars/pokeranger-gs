@@ -230,7 +230,7 @@ static inline s32 func_ov003_02108d38_inline() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
-void CSkyMenuState::func_v5() {
+void CSkyMenuState::func_v5(CSkyContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     MI_StopDma(2);
     reg_G2_BG3OFS = 0;

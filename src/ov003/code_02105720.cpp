@@ -307,7 +307,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
 }
 
-void CSkyNormalState::func_v5() {}
+void CSkyNormalState::func_v5(CSkyContext *a1) {}
 
 void CSkyNormalState::func_v3() {}
 

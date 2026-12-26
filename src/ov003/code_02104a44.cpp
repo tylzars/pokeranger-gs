@@ -1,6 +1,7 @@
 #include "unk_plain_types.h"
 #include "ov003/code_02103d64.h"
 #include "ov003/code_02104a44.h"
+#include "ov003/code_021062ac.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -480,7 +481,7 @@ s32 func_ov003_021053d0(void) {
 }
 
 s32 func_ov003_021053f8(void) {
-    ((Unkov003_02125534 *) &data_ov003_02125564)->mUnk_08 = 6;
+    data_ov003_02125564.mUnk_08 = 6;
     return 0;
 }
 

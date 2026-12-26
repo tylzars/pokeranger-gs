@@ -20,7 +20,7 @@ public:
     virtual void func_v0(CStaffrollContext *a1);
     virtual void Proc(class CSkyContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v5();
+    virtual void func_v5(class CSkyContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ CSkyPlayerControl mUnk_08;

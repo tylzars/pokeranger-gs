@@ -785,7 +785,7 @@ s32 CSkyCaptureBeforeState::func_ov003_02107998() {
     return r;
 }
 
-void CSkyCaptureBeforeState::func_v5() {
+void CSkyCaptureBeforeState::func_v5(CSkyContext *a1) {
     data_020aa770.func_020091b0(0x1000000);
     CActorManage::func_02012868();
     mUnk_2c.func_ov003_02115c50();

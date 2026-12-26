@@ -446,7 +446,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
     }
 }
 
-void CSkyCaptureState::func_v5() {}
+void CSkyCaptureState::func_v5(CSkyContext *a1) {}
 
 s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
     s32 v1 = 1;

@@ -106,7 +106,7 @@ void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
     v2->func_v0((Unkov003_0211806cB *) p1);
 }
 
-void CSkyEventFlightState::func_v5() {}
+void CSkyEventFlightState::func_v5(CSkyContext *a1) {}
 
 void CSkyEventFlightState::func_v3() {
     func_0200ce9c(&data_020ab4a0, this);

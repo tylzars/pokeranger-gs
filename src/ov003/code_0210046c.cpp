@@ -355,7 +355,7 @@ void CSkyContext::func_v0(s32 a1) {
 }
 
 void CSkyContext::func_v5() {
-    Unkov003_02125534 *v1;
+    CSkyState *v1;
     CSkyUpper *v5;
     CSkyCaptureContext *v6;
     CSkyCaptureContext *v7;
@@ -607,26 +607,26 @@ void CSkyContext::InitBase(s32 a1) {
     mUnk_e48 |= 0x100;
 }
 
-struct Unkov003_02125534 *CSkyContext::func_v6(s32 a1) {
+class CSkyState *CSkyContext::func_v6(s32 a1) {
     switch (a1) {
         case 1:
-            return (struct Unkov003_02125534 *) &data_ov003_02125534;
+            return (CSkyState *) &data_ov003_02125534;
         case 5:
-            return (struct Unkov003_02125534 *) &data_ov003_02125870;
+            return (CSkyState *) &data_ov003_02125870;
         case 3:
-            return (struct Unkov003_02125534 *) &data_ov003_021255cc;
+            return (CSkyState *) &data_ov003_021255cc;
         case 4:
             mUnk_23b0->func_ov003_020d3a5c();
-            return (struct Unkov003_02125534 *) &data_ov003_02125858;
+            return (CSkyState *) &data_ov003_02125858;
         case 2:
             mUnk_23b0->mUnk_1c = 0;
-            return (struct Unkov003_02125534 *) &data_ov003_02125564;
+            return (CSkyState *) &data_ov003_02125564;
         case 6:
-            return (struct Unkov003_02125534 *) &data_ov003_021258bc;
+            return (CSkyState *) &data_ov003_021258bc;
         case 7:
-            return (struct Unkov003_02125534 *) &data_ov003_021258dc;
+            return (CSkyState *) &data_ov003_021258dc;
         case 8:
-            return (struct Unkov003_02125534 *) &data_ov003_02126264;
+            return (CSkyState *) &data_ov003_02126264;
     }
     return 0;
 }

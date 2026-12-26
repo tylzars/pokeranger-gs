@@ -215,7 +215,7 @@ void CSkyScene::InitGraphics() {
 void CSkyScene::LoadResource() {
     data_020aa2d4->func_02002960(0, "SkyScene.cpp", 0x98, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;
-    mUnk_10 = (CSkyState *) mUnk_14->func_v6(1);
+    mUnk_10 = mUnk_14->func_v6(1);
     mUnk_14->mUnk_e40 = 1;
     data_020b4da4.Init(2, 0, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);
@@ -274,7 +274,7 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
-        v6 = (CSkyState *) a1->func_v6(v5);
+        v6 = a1->func_v6(v5);
         v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {
