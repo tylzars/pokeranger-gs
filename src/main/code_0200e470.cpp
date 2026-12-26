@@ -51,42 +51,34 @@ CActorDataManage::~CActorDataManage() {
     func_0200e588();
 }
 
-struct Unk0200e4f0Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 void CActorDataManage::func_0200e4f0(s32 a1) {
-    struct Unk0200e4f0Z *a0 = (struct Unk0200e4f0Z *) this;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    void *v1 __attribute__((aligned(4)));
+    struct Unk0200ed34 **v2;
+    struct Unk0200e9ccZ *v3;
+    struct Unk0200e9ccZ *v4;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray((void *) v1);
-        a0->mUnk_04 = 0;
+        FreeArray(v1);
+        mUnk_04 = 0;
     }
-    a0->mUnk_08 = a1;
+    mUnk_08 = a1;
     if (a1 != 0) {
-        v2 = (s32) AllocArray(a1 << 2);
-        a0->mUnk_04 = v2;
-        ((s32(*)(...)) MI_CpuFill8)(v2, 0, a1 << 2);
+        v2 = (struct Unk0200ed34 **) AllocArray(a1 << 2);
+        mUnk_04 = v2;
+        MI_CpuFill8(v2, 0, a1 << 2);
     }
-    v3 = a0->mUnk_0c;
+    v3 = mUnk_0c;
     if (v3 != 0) {
-        FreeObject((void *) v3);
-        a0->mUnk_0c = 0;
+        FreeObject(v3);
+        mUnk_0c = 0;
     }
-    if (a0->mUnk_08 != 0) {
-        v4 = (s32) AllocArray(a1 * 0x28);
-        a0->mUnk_0c = v4;
-        ((s32(*)(...)) MI_CpuFill8)(v4, 0, a1 * 0x28);
+    if (mUnk_08 != 0) {
+        v4 = (struct Unk0200e9ccZ *) AllocArray(a1 * 0x28);
+        mUnk_0c = v4;
+        MI_CpuFill8(v4, 0, a1 * 0x28);
     }
-    ((CActorDataManage *) a0)->func_0200ecd8();
+    func_0200ecd8();
 }
 
 void CActorDataManage::func_0200e588() {
