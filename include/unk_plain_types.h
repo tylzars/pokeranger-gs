@@ -111,7 +111,10 @@ struct UnkS16x4 {
     /* 6 */ s16 mUnk_06;
 };
 
-struct UnkS32x11 {
+struct Unk02031304 {
+#ifdef __cplusplus
+    s32 func_02031304(s32 a1);
+#endif
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

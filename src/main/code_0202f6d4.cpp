@@ -471,17 +471,17 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     }
     if (mUnk_7c == 0x8e) {
         mUnk_fc = 1;
-        func_02031234((struct UnkS32x11 *) &mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
+        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
                       (struct UnkS32x2 *) &a1->mUnk_34, 8, 194);
     }
     if (mUnk_7c == 0x90) {
         mUnk_fc = 1;
-        func_02031234((struct UnkS32x11 *) &mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
+        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
                       (struct UnkS32x2 *) &a1->mUnk_34, 16, 20);
     }
     if (mUnk_7c == 0x91) {
         mUnk_fc = 1;
-        func_02031234((struct UnkS32x11 *) &mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
+        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34,
                       (struct UnkS32x2 *) &a1->mUnk_34, 10, 337);
     }
     mUnk_a8.mUnk_08 = a1->mUnk_54;

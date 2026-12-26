@@ -1125,7 +1125,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
 
     switch (a1) {
         case 0xe8: {
-            UnkS32x11 v5;
+            Unk02031304 v5;
             v5.mUnk_00 = mUnk_4e8.func_02029a00(0x1fca);
             v5.mUnk_04 = mUnk_4e8.func_02029a30(0x1fcb);
             v5.mUnk_24 = mUnk_4e8.func_02029a00(0x1fd0);

@@ -93,7 +93,7 @@ void Unkov025_020d1fc8::func_ov025_020d2060() {
     s32 v9;
     s32 v10;
 
-    struct UnkS32x11 *v1 = &mUnk_00[1];
+    struct Unk02031304 *v1 = &mUnk_00[1];
     v2 = 1;
     for (; v2 < 4; v2++) {
         if (v1->mUnk_28 == 1) {
@@ -195,7 +195,7 @@ void Unkov025_020d1fc8::func_ov025_020d21f8(s32 a1, s32 a2, s32 a3) {
 }
 
 void Unkov025_020d1fc8::func_ov025_020d2454(s32 a1, s32 a2, s32 a3) {
-    struct UnkS32x11 *v1;
+    struct Unk02031304 *v1;
 
     v1 = &mUnk_00[a1];
     v1->mUnk_08 = a2;
@@ -204,7 +204,7 @@ void Unkov025_020d1fc8::func_ov025_020d2454(s32 a1, s32 a2, s32 a3) {
 }
 
 void Unkov025_020d1fc8::func_ov025_020d2470(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct UnkS32x11 *v1;
+    struct Unk02031304 *v1;
 
     v1 = &mUnk_00[a1];
     v1->mUnk_20 = 0;

@@ -28,11 +28,11 @@
 struct PrintOutputState gPrintOutputState;
 u8 gPrintFileBuffer[1024];
 
-struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0) {
+char *NopPrintWrapper(char *a0) {
     return a0;
 }
 
-struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0) {
+char *NopPrintOutput(char *a0) {
     return a0;
 }
 
@@ -52,10 +52,7 @@ void FlushPrintFile(void) {
     gPrintOutputState.mBufferPos = gPrintFileBuffer;
 }
 
-void WritePrintFile(s32 a0) {
-    char *v1;
-
-    v1 = (char *) a0;
+void WritePrintFile(char *v1) {
     if (gPrintOutputState.mFile == 0 || *v1 == 0) {
         return;
     }
@@ -69,12 +66,12 @@ void WritePrintFile(s32 a0) {
 
 struct UnkS32x2 gPrintSettings = {0, 3};
 
-void PrintString(struct Unk020c1ca8 *a0) {
+void PrintString(char *a0) {
     s32 v2;
 
     v2 = gPrintSettings.mUnk_04;
     if ((v2 & 4) != 0) {
-        WritePrintFile((s32) a0);
+        WritePrintFile(a0);
     }
     if ((v2 & 2) != 0) {
         NopPrintWrapper(a0);
@@ -88,18 +85,18 @@ void PrintString(struct Unk020c1ca8 *a0) {
 }
 
 void VPrintLine(char *a0, void *a1) {
-    u8 b0[512];
+    char b0[512];
 
-    vsprintf((char *) b0, a0, (char *) a1);
-    strcat((char *) b0, "\n");
-    PrintString((struct Unk020c1ca8 *) b0);
+    vsprintf(b0, a0, (char *) a1);
+    strcat(b0, "\n");
+    PrintString(b0);
 }
 
 void VPrint(char *a0, char *a1) {
-    u8 b0[512];
+    char b0[512];
 
-    vsprintf((char *) b0, a0, a1);
-    PrintString((struct Unk020c1ca8 *) b0);
+    vsprintf(b0, a0, a1);
+    PrintString(b0);
 }
 
 void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {

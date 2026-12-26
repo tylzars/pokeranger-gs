@@ -15,7 +15,6 @@ struct Unk02065160;
 struct ScriptNameWords;
 struct Unk0206741cB;
 struct Unk020c1c74;
-struct Unk020c1ca8;
 struct Unk020c20c8;
 
 struct Unk02064210Y {
@@ -78,14 +77,6 @@ struct Unk020c1c74 {
 extern struct Unk02064f0cZ data_020c1c74;
 
 struct Unk02064f0cZ;
-
-struct Unk020c1ca8 {
-    /* 00 */ struct Unk02008230C *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)(...);
-};
 
 struct Unk020c20c8 {
     /* 0 */ struct ScriptBlock *mUnk_00;
@@ -150,10 +141,10 @@ void func_02064e64(void);
 void func_02064e78(void);
 s32 func_02064e8c(s32 *a0);
 s32 func_02064ec4(struct UnkS32x5 *a0);
-struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0);
-struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0);
+char *NopPrintWrapper(char *a0);
+char *NopPrintOutput(char *a0);
 void FlushPrintFile(void);
-void PrintString(struct Unk020c1ca8 *a0);
+void PrintString(char *a0);
 void VPrintLine(char *a0, void *a1);
 void VPrint(char *a0, char *a1);
 void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3);

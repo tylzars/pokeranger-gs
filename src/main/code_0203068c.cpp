@@ -510,7 +510,7 @@ s32 Unk02030fe4::func_02031148() {
     return v1;
 }
 
-void func_02031234(struct UnkS32x11 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, s32 a4) {
+void func_02031234(struct Unk02031304 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;

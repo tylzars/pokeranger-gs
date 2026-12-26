@@ -64,16 +64,6 @@ struct Unk02030fe4 {
     /* e */ u16 mUnk_0e;
 };
 
-struct Unk02031304 {
-    s32 func_02031304(s32 a1);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[6];
-};
-
 class CEnvEfParamPrim : public CEnvEffectBase {
 public:
     CEnvEfParamPrim();
