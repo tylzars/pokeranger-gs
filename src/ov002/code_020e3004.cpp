@@ -152,7 +152,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_10);
-            func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
+            func_0200e978(&a1->mUnk_1ea4);
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 7;
             }

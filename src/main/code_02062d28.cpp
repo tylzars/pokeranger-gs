@@ -137,7 +137,7 @@ void CTutorialManage::func_02012fe4() {
     }
     v3 = new CActorDataManage;
     mUnk_28 = v3;
-    func_0200e4f0((Unk0200e724Z *) v3, 8);
+    func_0200e4f0(v3, 8);
     func_020639d0();
     mUnk_42c = 0;
     mUnk_430 = 0;
@@ -362,7 +362,7 @@ void CTutorialManage::func_02063620() {
     struct Unk02063570 *p = (struct Unk02063570 *) (s32) this;
     CActorDataManage *v1 = (this)->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
-        func_0200eb58((struct Unk0200eb58X *) v1);
+        func_0200eb58((CActorDataManage *) v1);
     }
     for (u32 i = 0; i < 8; i++) {
         if (p->mUnk_2c[i].mUnk_7c == 1 && p->mUnk_2c[i].mUnk_00[0].done() && p->mUnk_2c[i].mUnk_00[1].done() &&

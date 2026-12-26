@@ -606,8 +606,8 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
     CActor *v7;
 
     (&a0->mUnk_34e8)->func_02012868();
-    func_0200e588((struct Unk0200e724Z *) &a0->mUnk_34a4);
-    func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_34a4, 0x20);
+    func_0200e588(&a0->mUnk_34a4);
+    func_0200e4f0(&a0->mUnk_34a4, 0x20);
     (&a0->mUnk_34e8)->func_v3(0x20);
     MI_CpuFill8(&a0->mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&a0->mUnk_34fc, 0, 0x30);
@@ -650,7 +650,7 @@ void func_02021070(UnkStruct_0201fd68 *a0) {
 }
 
 struct Unk02010668 *func_020212f8(UnkStruct_0201fd68 *a0, s32 a1, s32 a2) {
-    return func_0200e724((struct Unk0200e724Z *) &a0->mUnk_34a4, a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+    return func_0200e724(&a0->mUnk_34a4, a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
 UnkStruct_02021334::UnkStruct_02021334() {}

@@ -239,14 +239,14 @@ void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_0201609
     a0->mUnk_08[1] = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) a0->mUnk_08);
     ((UnkStruct_ov027_020e1754 *) a0)->func_ov027_020e2194();
-    func_0200e4f0(&a0->mUnk_1c, 8);
-    v2 = func_0200e724(&a0->mUnk_1c, data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac,
+    func_0200e4f0((CActorDataManage *) a0->mUnk_1c, 8);
+    v2 = func_0200e724((CActorDataManage *) a0->mUnk_1c, data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac,
                        0x22, 0xc, 0, 0, 0, 0, 0, 0);
     a0->mUnk_54 = new CActor();
     a0->mUnk_54->func_02010668(v2, 0);
     for (v1 = 0; v1 < 7; v1++) {
         struct Unk02010668 *v3 =
-            func_0200e724(&a0->mUnk_1c, data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
+            func_0200e724((CActorDataManage *) a0->mUnk_1c, data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
         a0->mUnk_5c[v1] = new CActor();
         a0->mUnk_5c[v1]->func_02010668(v3, 0);
     }
@@ -260,7 +260,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
     struct Unkov027_020e1bd4Y **v2;
     struct Unkov027_020e1bd4Z **v3;
 
-    func_0200e588(&a0->mUnk_1c);
+    func_0200e588((CActorDataManage *) a0->mUnk_1c);
     for (v1 = 0; v1 < 7; v1++) {
         v2 = a0->mUnk_5c[v1];
         if (v2) {

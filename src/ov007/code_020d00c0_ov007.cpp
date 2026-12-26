@@ -256,7 +256,7 @@ void CSignScene::ReleaseResource() {
     mUnk_3558.func_02017d5c();
     data_020b7b38.func_02041adc();
     ((UnkVirtuals *) &mUnk_5a24)->func_v4();
-    func_0200e588((struct Unk0200e724Z *) &mUnk_59e0);
+    func_0200e588(&mUnk_59e0);
     func_0201da34((s32) &data_020b4da4);
     func_0206515c();
 }
@@ -683,8 +683,8 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     struct Unkov007_020d1ab4U sp0 = {9016, 6383, 6386, -1};
 
     mUnk_5a24.func_02012868();
-    func_0200e588((Unk0200e724Z *) &mUnk_59e0);
-    func_0200e4f0((Unk0200e724Z *) &mUnk_59e0, 0x20);
+    func_0200e588(&mUnk_59e0);
+    func_0200e4f0(&mUnk_59e0, 0x20);
     v2 = &mUnk_5a24;
     v2->func_v3(0x20);
     MI_CpuFill8(&mUnk_5a18, 0, 0xc);
@@ -737,7 +737,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
 }
 
 struct Unk02010668 *func_ov007_020d1d9c(s32 a0, s32 a1, s32 a2) {
-    return func_0200e724((Unk0200e724Z *) &((CSignScene *) a0)->mUnk_59e0, a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+    return func_0200e724(&((CSignScene *) a0)->mUnk_59e0, a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
 void CSignScene::func_ov007_020d1dd8() {

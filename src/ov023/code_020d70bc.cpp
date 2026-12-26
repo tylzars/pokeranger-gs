@@ -421,7 +421,7 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
     if (!a0->mUnk_08) {
         return;
     }
-    v1 = (s32) func_0200e724((Unk0200e724Z *) a1, 0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = (s32) func_0200e724((CActorDataManage *) a1, 0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
         ((CActor *) a0->mUnk_08[v2])->func_02010668((void *) v1, 0);

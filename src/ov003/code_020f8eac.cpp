@@ -255,7 +255,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     struct Unk02009e6c b4;
 
     a1->mUnk_28 = a1->mUnk_28 | 4;
-    func_0200e588((Unk0200e724Z *) &mUnk_28);
+    func_0200e588(&mUnk_28);
     CActorManage::func_02012868();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -533,12 +533,12 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     CCapturePokemonManage *c;
     s32 d;
 
-    func_0200e4f0((struct Unk0200e724Z *) &mUnk_28, 8);
+    func_0200e4f0(&mUnk_28, 8);
     CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->func_02012934(NULL, 1);
     }
-    b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    b = func_0200e724(&mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(0)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(0)->func_v5(1, 0);
     func_ov003_020f9fd4_inline(0)->mUnk_128 = 1;
@@ -555,11 +555,11 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     } else {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2557 : 0x2558;
     }
-    b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    b = func_0200e724(&mUnk_28, d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(2)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(2)->func_v5(1, 0);
     func_ov003_020f9fd4_inline(2)->func_v9(0x120000, 0x90000);
-    b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    b = func_0200e724(&mUnk_28, 0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(3)->func_02010668(b, 0);
     func_ov003_020f9fd4_inline(3)->func_v5(1, 0);
     func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(3), 0x800);

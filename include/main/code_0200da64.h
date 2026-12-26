@@ -12,7 +12,7 @@
 struct Unkov003_0211e4dc;
 
 struct Unk0200e688B_6;
-struct Unk0200e688_2;
+class CActorDataManage;
 struct Unk02010668_6;
 struct Unk0200e018_3;
 struct Unk020a1e78;
@@ -24,7 +24,7 @@ struct Unk0200e018;
 struct Unk0200e3c0Z;
 class CScene;
 struct Unk0200e61cY;
-struct Unk0200e724Z;
+class CActorDataManage;
 struct Unk0200e9ccZ;
 struct Unk0200ed34;
 struct Unk0200f448;
@@ -74,18 +74,6 @@ struct Unk0200e9ccZ {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-};
-
-struct Unk0200e724Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ struct Unk0200ed34 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccZ *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ class CBinaryFile mUnk_1c;
-    /* 34 */ struct Unk0200ed34 *mUnk_34;
 };
 
 struct Unk0200f478 {

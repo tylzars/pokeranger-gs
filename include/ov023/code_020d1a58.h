@@ -23,7 +23,7 @@ struct Unkov023_020d1df0X;
 struct Unkov023_020d1e60Z;
 struct Unkov023_020d2220Y;
 struct Unkov023_020d2220Z;
-struct Unkov023_020d2654;
+class CWaterContext;
 struct Unkov023_020d3f14Z;
 struct Unkov023_020d3f94Z;
 struct Unkov023_020d45d8Y;
@@ -36,11 +36,11 @@ struct Unkov023_020d9d70;
 
 class CWaterState {
 public:
-    virtual void func_v0(struct Unkov023_020d2654 *a1) = 0;
-    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2) = 0;
-    virtual void func_v2(struct Unkov023_020d2654 *a1, s32 a2) {}
+    virtual void func_v0(CWaterContext *a1) = 0;
+    virtual void func_v1(CWaterContext *a1, s32 a2) = 0;
+    virtual void func_v2(CWaterContext *a1, s32 a2) {}
     virtual void func_v3() = 0;
-    virtual void func_v4(struct Unkov023_020d2654 *a1) = 0;
+    virtual void func_v4(CWaterContext *a1) = 0;
 };
 
 class CWaterNormalState : public CWaterState {
@@ -48,10 +48,10 @@ public:
     CWaterNormalState();
     s32 func_ov023_020d2464(void *a1);
     void func_ov023_020d25e8();
-    virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
+    virtual void func_v0(CWaterContext *a1);
+    virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov023_020d2654 *a1);
+    virtual void func_v4(CWaterContext *a1);
 
     /* 04 */ CWaterPlayerControl mUnk_04;
     /* 28 */ s32 mUnk_28;
@@ -64,10 +64,10 @@ class CWaterEventState : public CWaterState {
 public:
     CWaterEventState();
     ~CWaterEventState();
-    virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
+    virtual void func_v0(CWaterContext *a1);
+    virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov023_020d2654 *a1);
+    virtual void func_v4(CWaterContext *a1);
 };
 
 struct Unkov023_020d1a58Z {
@@ -120,26 +120,6 @@ struct Unkov023_020d2220Y {
 struct Unkov023_020d2220Z {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov023_020d2654 {
-    /* 0000 */ u8 pad_00[0x18];
-    /* 18 */ struct Unkov023_020d734cB mUnk_18;
-    /* 0358 */ u8 pad_358[0x3dc];
-    /* 0734 */ s32 mUnk_734;
-    /* 0738 */ u8 pad_738[0x25c];
-    /* 0994 */ struct Unkov023_020d5ed8 mUnk_994;
-    /* 1634 */ u8 pad_1634[0x1e0];
-    /* 1814 */ struct Unk0200e724Z mUnk_1814;
-    /* 184c */ u8 pad_184c[0x4];
-    /* 1850 */ s32 mUnk_1850;
-    /* 1854 */ s32 mUnk_1854;
-    /* 1858 */ s32 mUnk_1858;
-    /* 185c */ s32 mUnk_185c;
-    /* 1860 */ u8 pad_1860[0x14];
-    /* 1874 */ s32 mUnk_1874;
-    /* 1878 */ u8 mUnk_1878[0x25c];
-    /* 1ad4 */ s32 mUnk_1ad4;
 };
 
 struct Unkov023_020d3f14Z {

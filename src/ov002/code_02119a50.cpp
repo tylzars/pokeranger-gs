@@ -149,7 +149,7 @@ s32 func_ov002_02119bec(s32 *a0) {
         v4 = v3->mUnk_1c;
         v2->func_v5((struct Unk01ff8050B **) v3);
         if (v4 && func_02012eb4((struct Unk02012eb4 *) v2, (void *) v4) == 0 && (v5 = data_ov002_021260e0)) {
-            func_0200e920((struct Unk0200e724Z *) &v5->mUnk_1e34, (UnkS32x3 *) v4);
+            func_0200e920(&v5->mUnk_1e34, (UnkS32x3 *) v4);
         }
     }
     func_0205ce7c((s32) (&data_020bd32c), v1);

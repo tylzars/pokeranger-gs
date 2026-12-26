@@ -69,6 +69,8 @@ public:
     virtual s32 func_v2();
 };
 
+struct Unk0200ed34;
+struct Unk0200e9ccZ;
 class CActorDataManage {
 public:
     CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}
@@ -77,14 +79,14 @@ public:
         return mUnk_14 != 0 || mUnk_34 != 0;
     }
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ struct Unk0200ed34 **mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ struct Unk0200e9ccZ *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ CBinaryFile mUnk_1c;
-    /* 34 */ s32 mUnk_34;
+    /* 34 */ struct Unk0200ed34 *mUnk_34;
 };
 
 struct UnkStruct_020fb4f0B;

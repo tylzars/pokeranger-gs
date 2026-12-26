@@ -714,8 +714,8 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020dd0b8(CFieldContext *a1) {
-    func_02012ae0(&data_ov002_02126138);
-    func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
+    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    func_0200e978(&a1->mUnk_1ea4);
 }
 
 void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
@@ -898,7 +898,7 @@ void CFieldTargetClearState::func_ov002_020dd59c(CFieldContext *a1) {
             data_020bd32c.func_0205ca38(mUnk_78[v1]->mUnk_08);
             CActorManage *v2 = &data_ov002_0212981c;
             v2->func_v5((struct Unk01ff8050B **) mUnk_78[v1]);
-            func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct UnkS32x3 *) v4);
+            func_0200e920(&a1->mUnk_1e34, (struct UnkS32x3 *) v4);
         }
         v1++;
     } while (v1 < mUnk_74);
@@ -1540,8 +1540,8 @@ void func_ov002_020de5fc(s32 a0) {
 void CFieldTargetClearState::func_ov002_020de6a4() {
     s32 v2;
 
-    func_0200e588((struct Unk0200e724Z *) &mUnk_28bc);
-    func_0200e4f0((struct Unk0200e724Z *) &mUnk_28bc, 7);
+    func_0200e588(&mUnk_28bc);
+    func_0200e4f0(&mUnk_28bc, 7);
     for (v2 = 0; v2 < 8; v2++) {
         func_02052e78((struct Unk02052e78X_2 *) &mUnk_85c[v2], 5, (u8 *) &mUnk_28bc);
         mUnk_85c[v2].func_02053038((u16) mUnk_98[v2]);
@@ -1559,7 +1559,7 @@ void CFieldTargetClearState::func_ov002_020de71c() {
         v1->func_02052f98();
         v1++;
     }
-    func_0200e588((struct Unk0200e724Z *) &mUnk_28bc);
+    func_0200e588(&mUnk_28bc);
     mUnk_08.func_ov002_020f6248();
     if (mUnk_60 == 1) {
         mUnk_7ac->func_v39();
@@ -1581,7 +1581,7 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
     s32 i;
 
     if (t->mUnk_28bc.func_ov002_02115438_inline()) {
-        func_0200eb58((struct Unk0200eb58X *) &t->mUnk_28bc);
+        func_0200eb58((CActorDataManage *) &t->mUnk_28bc);
         return;
     }
     for (i = 0; i < 8; i++) {

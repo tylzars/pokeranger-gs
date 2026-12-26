@@ -59,7 +59,7 @@ s32 func_ov002_0211bfe4(struct UnkS32x2 *a0) {
             ((CFieldContext *) v6)->func_v13(-1)->func_ov002_020ea54c(v5);
             data_020bd32c.func_0205ca38(v4);
             ((CActorManage *) v1)->func_v5((struct Unk01ff8050B **) v5);
-            func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct UnkS32x3 *) v7);
+            func_0200e920(&data_ov002_021260e0->mUnk_1e34, (struct UnkS32x3 *) v7);
             return 1;
         }
     } else {
@@ -93,7 +93,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
                 ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c(v3);
                 data_020bd32c.func_0205ca38(v1);
                 ((CActorManage *) v2)->func_v5((struct Unk01ff8050B **) v3);
-                func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct UnkS32x3 *) v5);
+                func_0200e920(&data_ov002_021260e0->mUnk_1e34, (struct UnkS32x3 *) v5);
                 return 1;
             }
         } else if (data_020bd32c.func_0205cbb4(-1) != 0) {

@@ -111,49 +111,42 @@ CFieldActor::CFieldActor() {
     mUnk_7b5 = 0;
 }
 
-struct Unk0200e688B_3 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unkov002_020f6224_3 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0200e688B_3 mUnk_0c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 0c */ CBinaryFile mUnk_0c;
+    /* 24 */ struct Unk0200ed34 *mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk0200e688_2 *mUnk_40;
+    /* 40 */ CActorDataManage *mUnk_40;
 };
 
 s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    struct Unk0200ed34 *v3;
 
     v1 = a0->mUnk_00;
     switch (v1) {
         case 1:
-            v2 = a0->mUnk_20 == 5;
+            v2 = a0->mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
                 a0->mUnk_24 = func_0200e688(
-                    a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04,
+                    a0->mUnk_40, &a0->mUnk_0c, a0->mUnk_04,
                     a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
-                ((CBinaryFile *) &a0->mUnk_0c)->func_02002150();
+                a0->mUnk_0c.func_02002150();
                 a0->mUnk_00 = 2;
             }
             break;
         case 2:
             v3 = a0->mUnk_24;
             if (v3 != 0) {
-                func_0200f35c((struct Unk0200ed34 *) v3);
+                func_0200f35c(v3);
             }
             a0->mUnk_00 = 0;
             return 1;

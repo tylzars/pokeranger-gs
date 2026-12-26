@@ -20,7 +20,7 @@
 #include "code_0206a008.h"
 #include "main/code_0200f4a8.h"
 
-struct Unk02010668 *func_0200e724(struct Unk0200e724Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+struct Unk02010668 *func_0200e724(CActorDataManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                   s32 a8, s32 a9) {
     struct Unk0200ed34 *v1;
     s32 v2;
@@ -75,7 +75,7 @@ s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, 
     return v2;
 }
 
-void func_0200e920(struct Unk0200e724Z *a0, struct UnkS32x3 *a1) {
+void func_0200e920(CActorDataManage *a0, struct UnkS32x3 *a1) {
     u32 v1;
     void *v2;
 
@@ -88,7 +88,7 @@ void func_0200e920(struct Unk0200e724Z *a0, struct UnkS32x3 *a1) {
     }
 }
 
-void func_0200e978(struct Unk0200e724Z *a0) {
+void func_0200e978(CActorDataManage *a0) {
     u32 v1;
     struct Unk0200ed34 *v2;
 
@@ -103,7 +103,7 @@ void func_0200e978(struct Unk0200e724Z *a0) {
 }
 
 void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
-    struct Unk0200e724Z *v12;
+    CActorDataManage *v12;
     u32 v1;
     struct Unk0200ed34 *v2;
     s32 v3;
@@ -112,7 +112,7 @@ void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
     struct Unk0200e9ccZ *v10;
     struct Unk0200e9ccZ *v11;
 
-    v12 = (struct Unk0200e724Z *) a0;
+    v12 = (CActorDataManage *) a0;
     if (data_020aa2d4->mUnk_08 == 0) {
         return func_0200e724(v12, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     }
@@ -148,21 +148,10 @@ void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
     return 0;
 }
 
-struct Unk0200eb58X {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ struct Unk0200eb58 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x14];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-s32 func_0200eb58(struct Unk0200eb58X *a0) {
-    s32 v1;
+s32 func_0200eb58(CActorDataManage *a0) {
+    struct Unk0200ed34 *v1;
     s32 v2;
-    struct Unk0200eb58B *v3;
+    struct Unk0200e9ccZ *v3;
     FN **v4;
     s32 v5;
     s32 v6;
@@ -170,27 +159,27 @@ s32 func_0200eb58(struct Unk0200eb58X *a0) {
 
     v1 = a0->mUnk_34;
     if (v1 != 0) {
-        func_0200f35c((struct Unk0200ed34 *) v1);
+        func_0200f35c(v1);
         a0->mUnk_34 = 0;
     }
     if (a0->mUnk_14 == 0) {
         return 1;
     }
     v2 = a0->mUnk_18;
-    v3 = &a0->mUnk_0c->mUnk_00[a0->mUnk_10];
+    v3 = &a0->mUnk_0c[a0->mUnk_10];
     switch (v2) {
         case 0:
             v4 = (*(FN ***) &data_020aa2d4);
-            ((UnkVirtuals *) v4)->func_v0(a0->mUnk_1c, v3->mUnk_00, 0, 1);
+            ((UnkVirtuals *) v4)->func_v0(&a0->mUnk_1c, v3->mUnk_00, 0, 1);
             a0->mUnk_18 = 1;
             break;
         case 1:
-            v5 = a0->mUnk_30 == 5;
+            v5 = a0->mUnk_1c.mUnk_14 == 5;
             if (v5 != 0) {
-                a0->mUnk_34 = func_0200e688((struct Unk0200e688_2 *) a0, (struct Unk0200e688B_6 *) a0->mUnk_1c,
+                a0->mUnk_34 = func_0200e688(a0, &a0->mUnk_1c,
                                             v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14, v3->mUnk_18,
                                             v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
-                ((CBinaryFile *) a0->mUnk_1c)->func_02002150();
+                a0->mUnk_1c.func_02002150();
                 a0->mUnk_18 = 2;
                 v6 = a0->mUnk_10 + 1;
                 a0->mUnk_10 = v6;
@@ -200,7 +189,7 @@ s32 func_0200eb58(struct Unk0200eb58X *a0) {
                     a0->mUnk_18 = 0;
                 } else {
                     v7 = (*(FN ***) &data_020aa2d4);
-                    ((UnkVirtuals *) v7)->func_v0(a0->mUnk_1c, a0->mUnk_0c->mUnk_00[v6].mUnk_00, 0, 1);
+                    ((UnkVirtuals *) v7)->func_v0(&a0->mUnk_1c, a0->mUnk_0c[v6].mUnk_00, 0, 1);
                     a0->mUnk_18 = 1;
                 }
             }
@@ -209,7 +198,7 @@ s32 func_0200eb58(struct Unk0200eb58X *a0) {
     return 0;
 }
 
-void func_0200ecd8(struct Unk0200e724Z *a0) {
+void func_0200ecd8(CActorDataManage *a0) {
     s32 v3;
     struct Unk0200ed34 *v4;
 

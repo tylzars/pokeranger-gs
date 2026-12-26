@@ -1343,7 +1343,7 @@ void func_ov003_020f741c(CCapturePokemon *a0) {
     if (v2 != 0) {
         func_ov003_020f7fe8(v2);
     }
-    func_0200e920((Unk0200e724Z *) &data_ov003_0211e4dc, (UnkS32x3 *) a0->mUnk_1c);
+    func_0200e920(&data_ov003_0211e4dc, (UnkS32x3 *) a0->mUnk_1c);
     a0->func_02010668(0, 0);
     (&data_020ab014)->func_0200c530();
     func_02001034((s32) &data_020aa0c8, (s32) 3);

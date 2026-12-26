@@ -317,9 +317,9 @@ void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {
 void CCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_50 = a1;
     func_v10();
-    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4dc, 0x80);
-    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4a4, 0x40);
-    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e46c, 8);
+    func_0200e4f0(&data_ov003_0211e4dc, 0x80);
+    func_0200e4f0(&data_ov003_0211e4a4, 0x40);
+    func_0200e4f0(&data_ov003_0211e46c, 8);
     (this)->func_ov003_020d1d38();
     func_v11();
     data_020aa2d4->func_02002960(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
@@ -689,9 +689,9 @@ void CCaptureContext::Term() {
         data_ov003_02122160 = 0;
     }
     data_ov003_0211e224.mUnk_04->func_ov003_020f82d4();
-    func_0200e588((Unk0200e724Z *) &data_ov003_0211e46c);
-    func_0200e588((Unk0200e724Z *) &data_ov003_0211e4a4);
-    func_0200e588((Unk0200e724Z *) &data_ov003_0211e4dc);
+    func_0200e588(&data_ov003_0211e46c);
+    func_0200e588(&data_ov003_0211e4a4);
+    func_0200e588(&data_ov003_0211e4dc);
     data_020aa2d4->func_02002960(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     mUnk_1c = 0;
     ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02058584();
@@ -1041,9 +1041,9 @@ void CCaptureContext::func_v7() {
     if (::func_ov003_020d40cc(this)) {
         mUnk_08->func_v8();
         data_020b4da4.func_0201d6b4();
-        func_0200eb58((Unk0200eb58X *) &data_ov003_0211e4a4);
+        func_0200eb58((CActorDataManage *) &data_ov003_0211e4a4);
     }
-    func_0200eb58((Unk0200eb58X *) &data_ov003_0211e4dc);
+    func_0200eb58((CActorDataManage *) &data_ov003_0211e4dc);
     v2 = 0;
     v3 = data_ov003_0211e224.mUnk_0c;
     while (TRUE) {

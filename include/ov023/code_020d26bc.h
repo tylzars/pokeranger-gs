@@ -9,16 +9,16 @@
 
 class CWaterInfoState;
 struct Unk01ff8050B;
-struct Unkov023_020d2654;
+class CWaterContext;
 
 class CWaterInfoState : public CWaterState {
 public:
     CWaterInfoState();
     ~CWaterInfoState();
-    virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
+    virtual void func_v0(CWaterContext *a1);
+    virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov023_020d2654 *a1);
+    virtual void func_v4(CWaterContext *a1);
     void func_ov023_020d2f58(s32 a1, s32 a2, s32 a3);
 
     /* 004 */ s32 mUnk_04;
@@ -32,10 +32,10 @@ class CWaterGameOverState : public CWaterState {
 public:
     CWaterGameOverState();
     ~CWaterGameOverState();
-    virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
+    virtual void func_v0(CWaterContext *a1);
+    virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(struct Unkov023_020d2654 *a1);
+    virtual void func_v4(CWaterContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ CBGText mUnk_08;

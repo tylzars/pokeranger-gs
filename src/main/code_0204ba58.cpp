@@ -21,7 +21,7 @@ CCommuIcon::~CCommuIcon() {
 }
 
 void CCommuIcon::func_0204baec(struct UnkStruct_020dad98 *a1) {
-    mUnk_04 = (struct Unk0200e724Z *) a1;
+    mUnk_04 = (CActorDataManage *) a1;
     mUnk_28 = 0;
     mUnk_2c = 0;
 }

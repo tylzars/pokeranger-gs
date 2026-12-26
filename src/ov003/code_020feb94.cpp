@@ -134,10 +134,10 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     data_020b7c78.func_02041f14((s32) 0);
-    func_0200e4f0((struct Unk0200e724Z *) ((u8 *) &data_ov003_0211e4dc), 0x80);
-    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4a4, 0x40);
-    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e46c, 0x80);
-    v9 = data_ov003_0211e22c;
+    func_0200e4f0((CActorDataManage *) ((u8 *) &data_ov003_0211e4dc), 0x80);
+    func_0200e4f0(&data_ov003_0211e4a4, 0x40);
+    func_0200e4f0(&data_ov003_0211e46c, 0x80);
+    v9 = (CActorManage *) data_ov003_0211e22c;
     v9->func_v3(1);
     switch (v5) {
         case 6:

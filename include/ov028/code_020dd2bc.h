@@ -21,7 +21,7 @@ struct Unkov028_020d8fd8Z {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ s32 pad_170[2];
     /* 178 */ s32 *mUnk_178;
-    /* 17c */ struct Unk0200e724Z mUnk_17c;
+    /* 17c */ CActorDataManage mUnk_17c;
     /* 1b4 */ struct Unkov028_020d59fcZ mUnk_1b4;
     /* 1c0 */ u8 pad_1c0[0x4];
     /* 1c4 */ s32 mUnk_1c4;

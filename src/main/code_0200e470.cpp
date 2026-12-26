@@ -41,7 +41,7 @@
 #include "ov002/code_020d6408_types.h"
 
 CActorDataManage::~CActorDataManage() {
-    func_0200e588((struct Unk0200e724Z *) this);
+    func_0200e588(this);
 }
 
 struct Unk0200e4f0Z {
@@ -51,7 +51,7 @@ struct Unk0200e4f0Z {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_0200e4f0(struct Unk0200e724Z *p, s32 a1) {
+void func_0200e4f0(CActorDataManage *p, s32 a1) {
     struct Unk0200e4f0Z *a0 = (struct Unk0200e4f0Z *) p;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -79,10 +79,10 @@ void func_0200e4f0(struct Unk0200e724Z *p, s32 a1) {
         a0->mUnk_0c = v4;
         ((s32(*)(...)) MI_CpuFill8)(v4, 0, a1 * 0x28);
     }
-    func_0200ecd8((struct Unk0200e724Z *) a0);
+    func_0200ecd8((CActorDataManage *) a0);
 }
 
-void func_0200e588(struct Unk0200e724Z *a0) {
+void func_0200e588(CActorDataManage *a0) {
     void *v1;
     void *v2;
 
@@ -102,7 +102,7 @@ void func_0200e588(struct Unk0200e724Z *a0) {
     a0->mUnk_0c = 0;
 }
 
-s32 func_0200e5d8(struct Unk0200e724Z *a0, struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4) {
+s32 func_0200e5d8(CActorDataManage *a0, struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -168,26 +168,7 @@ struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3
     return v1;
 }
 
-struct Unk0200e688B_6 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk0200e688_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0200eb58 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk0200e688B_6 mUnk_1c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-s32 func_0200e688(struct Unk0200e688_2 *a0, struct Unk0200e688B_6 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+struct Unk0200ed34 *func_0200e688(CActorDataManage *a0, CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                   s32 a8, s32 a9) {
     u32 v2;
 
@@ -199,7 +180,7 @@ s32 func_0200e688(struct Unk0200e688_2 *a0, struct Unk0200e688B_6 *a1, s32 a2, s
         v2++;
     }
     if (v2 < a0->mUnk_08) {
-        a0->mUnk_04[v2] = func_0200feac(a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
+        a0->mUnk_04[v2] = (struct Unk0200ed34 *) func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
         return a0->mUnk_04[v2];
     }
     return 0;

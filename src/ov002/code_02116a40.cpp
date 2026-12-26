@@ -288,8 +288,8 @@ void func_ov002_021172d0(struct Unkov002_02116704 *a0) {
 
     v1 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v1)->func_v4();
-    func_0200e588((struct Unk0200e724Z *) &a0->mUnk_257c);
-    func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_257c, 0x20);
+    func_0200e588((CActorDataManage *) &a0->mUnk_257c);
+    func_0200e4f0((CActorDataManage *) &a0->mUnk_257c, 0x20);
     v2 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v2)->func_v3(0x20);
     MI_CpuFill8(a0->mUnk_25b4, 0, 0x34);
@@ -379,7 +379,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438
 }
 
 struct Unk02010668 *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
-    return func_0200e724((struct Unk0200e724Z *) (&mUnk_257c), a1, a2, 5, 0, 0, 0, 0, 0, 0);
+    return func_0200e724((&mUnk_257c), a1, a2, 5, 0, 0, 0, 0, 0, 0);
 }
 
 static inline void func_ov002_021175d4_inline(CReleaseScene *a0, s32 a1) {

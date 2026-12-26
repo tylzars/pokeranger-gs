@@ -44,7 +44,7 @@ public:
     void func_0204bb5c();
     void func_0204bbf4();
 
-    /* 04 */ struct Unk0200e724Z *mUnk_04;
+    /* 04 */ CActorDataManage *mUnk_04;
     /* 08 */ class CActor *mUnk_08[4];
     /* 18 */ s32 mUnk_18[4];
     /* 28 */ s32 mUnk_28;

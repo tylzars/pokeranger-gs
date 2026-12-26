@@ -19,7 +19,7 @@
 
 class IDrawableListener;
 struct Unkov023_020d9470_5;
-struct Unkov023_020d2654;
+class CWaterContext;
 class CWaterEnemyObjectManage;
 class CWaterShotObjectManage;
 class CWaterEnvEffectManage;

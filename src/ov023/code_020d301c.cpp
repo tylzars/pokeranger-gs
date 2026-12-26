@@ -94,7 +94,7 @@ struct Unk02008fb8B;
 
 CWaterGameOverState::CWaterGameOverState() {}
 
-void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {
+void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     struct Unkov023_020d9470 *a1 = (Unkov023_020d9470 *) param_1;
     struct Unk02008fb8B *v1;
     s32 v2;
@@ -126,8 +126,8 @@ void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {
     mUnk_04 = 1;
 }
 
-void CWaterGameOverState::func_v1(Unkov023_020d2654 *param_1, s32 a2) {
-    struct Unkov023_020d2654 *a1 = param_1;
+void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
+    CWaterContext *a1 = param_1;
     s32 v1;
     s32 v2;
 
@@ -161,7 +161,7 @@ void CWaterGameOverState::func_v1(Unkov023_020d2654 *param_1, s32 a2) {
     }
 }
 
-void CWaterGameOverState::func_v4(Unkov023_020d2654 *a1) {
+void CWaterGameOverState::func_v4(CWaterContext *a1) {
     func_0200650c(&mUnk_08);
 }
 

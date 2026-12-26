@@ -169,7 +169,7 @@ void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0200e724(&a1->mUnk_18, 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = func_0200e724((CActorDataManage *) a1->mUnk_18, 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_c90);
     mUnk_c90.func_0203ead4(v1);
     mUnk_c90.mUnk_c28 = 0x666;

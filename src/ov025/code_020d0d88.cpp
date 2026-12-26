@@ -707,7 +707,7 @@ struct Unk020108b8_11 *func_ov025_020d1520(Unk020c15a8_12 *a0, s32 a1, s32 a2) {
     v1 = (Unk020108b8_11 *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
         ((CActor *) v1)
-            ->func_02010668((void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4, a2,
+            ->func_02010668((void *) (Unk02010668 *) func_0200e724(&data_ov025_020d2b10.mUnk_f4, a2,
                                                                    -1, 5, 0, 0, 0, 0, 0, 0),
                             0);
         ((CDoubleScreenObject *) v1)->func_v6();

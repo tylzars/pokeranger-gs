@@ -116,7 +116,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     mUnk_1b204 = -1;
     CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, 0, 0, mUnk_1b1fc * -0x38000);
     a1->mUnk_58 |= 4;
-    v1 = func_0200e724(&a1->mUnk_18, 0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    v1 = func_0200e724((CActorDataManage *) a1->mUnk_18, 0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mUnk_1b1ec = 0;
     v2 = 3;
     v3 = 0x2000;

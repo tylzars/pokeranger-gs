@@ -28,7 +28,7 @@ struct Unkov003_020db394Z {
 };
 
 void CCapturePichuSupport::func_v2(s32 a1) {
-    func_0200eb58((struct Unk0200eb58X *) &data_ov003_0211e4dc);
+    func_0200eb58((CActorDataManage *) &data_ov003_0211e4dc);
     CCaptureActor::func_v2(a1);
     CActor *v2 = &mUnk_1fc;
     v2->func_v2(a1);

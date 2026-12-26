@@ -185,7 +185,7 @@ void CReleaseScene::LoadResource() {
 
 void CReleaseScene::ReleaseResource() {
     mUnk_25e8.func_02012868();
-    func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
+    func_0200e588(&mUnk_257c);
     data_020b7b38.func_02041adc();
     func_0201da34((s32) &data_020b4da4);
     mUnk_64.func_02017d5c();

@@ -42,7 +42,7 @@ void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
         v1->func_02052f98();
         a0->mUnk_f4 = 0;
     }
-    func_0200e588((struct Unk0200e724Z *) &a0->mUnk_4b4);
+    func_0200e588(&a0->mUnk_4b4);
     a0->mUnk_23 = 0;
     a0->mUnk_2dc = 0;
 }
@@ -185,7 +185,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
     v1 = a0->mUnk_23;
     switch (v1) {
         case 1:
-            if (func_0200eb58((struct Unk0200eb58X *) &a0->mUnk_4b4) == 0) {
+            if (func_0200eb58((CActorDataManage *) &a0->mUnk_4b4) == 0) {
                 return 0;
             }
             v2 = (s32) func_0200e61c(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
@@ -231,19 +231,19 @@ void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0) {
     struct UnkS32x3 *v1;
     CPokemonSkill *v2;
 
-    func_0200ecd8((struct Unk0200e724Z *) &a0->mUnk_4b4);
-    a0->mUnk_d8->func_02002150();
+    func_0200ecd8(&a0->mUnk_4b4);
+    ((CBinaryFile *) a0->mUnk_d8)->func_02002150();
     a0->mUnk_f0 = 0;
     v1 = (struct UnkS32x3 *) a0->mUnk_f8.mUnk_1c;
     if (v1 != 0) {
-        func_0200e920((struct Unk0200e724Z *) &a0->mUnk_4b4, v1);
+        func_0200e920(&a0->mUnk_4b4, v1);
         a0->mUnk_f8.func_02010668(0, 0);
     }
     v2 = a0->mUnk_f4;
     if (v2 && v2->mUnk_194 == &a0->mUnk_4b4) {
         func_020532f0((struct Unk020532f0 *) v2);
     }
-    func_0200e978((struct Unk0200e724Z *) &a0->mUnk_4b4);
+    func_0200e978(&a0->mUnk_4b4);
 }
 
 void func_ov003_020ea56c(struct Unkov003_020ea56cV *a0, s32 a1) {

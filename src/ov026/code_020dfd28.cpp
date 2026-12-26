@@ -224,7 +224,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     mUnk_24a4.mUnk_00.mUnk_00 = 0;
     mUnk_24a4.mUnk_00.mUnk_04 = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_24a4);
-    func_0200e4f0((struct Unk0200e724Z *) &mUnk_24b8, 4);
+    func_0200e4f0(&mUnk_24b8, 4);
     v2 = mUnk_246c;
     if (mUnk_2458 == 2) {
         v2 = mUnk_2470;
@@ -237,7 +237,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
         struct Unk02010668 *v3;
         s32 v4;
 
-        v3 = func_0200e724((struct Unk0200e724Z *) &mUnk_24b8,
+        v3 = func_0200e724(&mUnk_24b8,
                            mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0, 0, 0, 0, 0);
         mUnk_24f0[v1] = new CActor();
         mUnk_24f0[v1]->func_02010668(v3, 0);
@@ -263,7 +263,7 @@ typedef s32 (*FN)(...);
 void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;
 
-    ::func_0200e588((struct Unk0200e724Z *) &mUnk_24b8);
+    ::func_0200e588(&mUnk_24b8);
     for (v1 = 0; v1 < 4; v1++) {
         if (mUnk_24f0[v1] != NULL) {
             delete mUnk_24f0[v1];

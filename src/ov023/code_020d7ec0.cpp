@@ -150,7 +150,7 @@ void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
     ((CActor *) a0)->func_v7();
     ((CActor *) a0)
-        ->func_02010668((void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814,
+        ->func_02010668((void *) (Unk02010668 *) func_0200e724(&data_ov023_020d9470.mUnk_1814,
                                                                a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
                         0);
     ((CActor *) a0)->func_v5(1, 0);

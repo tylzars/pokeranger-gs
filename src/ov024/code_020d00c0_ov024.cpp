@@ -139,12 +139,12 @@ void func_ov024_020d05a4(s32 a0) {
     s32 v8;
     CActor *v9;
 
-    func_0200e4f0((struct Unk0200e724Z *) (a0 + 0x24), 8);
+    func_0200e4f0((CActorDataManage *) (a0 + 0x24), 8);
     ((CActorManage *) (a0 + 0x10))->CActorManage::func_v3(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
-        v3 = (s32) func_0200e724((struct Unk0200e724Z *) (a0 + 0x24), v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        v3 = (s32) func_0200e724((CActorDataManage *) (a0 + 0x24), v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
         v4 = (CActor *) ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
         ((CActor *) v4)->func_02010668((void *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
@@ -179,7 +179,7 @@ const struct UnkS32x5 data_ov024_020d1118[9] = {
 
 void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
-    func_0200e588((struct Unk0200e724Z *) &mUnk_24);
+    func_0200e588(&mUnk_24);
     data_020aa770.func_020091b0(0x10000e8);
     func_0201da34((s32) &data_020b4da4);
 }

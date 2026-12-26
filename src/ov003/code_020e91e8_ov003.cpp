@@ -88,3 +88,31 @@ struct Unkov003_020e9b44Z {
 };
 
 s32 func_ov003_020f8a2c(...);
+
+Unkov003_020ea56cV::Unkov003_020ea56cV() {
+    mUnk_06 = 0;
+    mUnk_f4 = 0;
+    mUnk_2c = 0;
+    mUnk_f0 = 0;
+}
+
+Unkov003_020ea56cV::~Unkov003_020ea56cV() {
+    func_ov003_020e9ebc(this);
+}
+
+void func_ov003_020e9e30(Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2) {
+    func_ov003_020e9ebc(a0);
+    a0->mUnk_06 = 0;
+    func_0200e4f0(&a0->mUnk_4b4, 0xa);
+    a0->mUnk_4ec = a1;
+    a0->mUnk_2e0.mUnk_128 = 1;
+    a0->mUnk_2e0.mUnk_130 = 0x849;
+    a0->mUnk_f4 = a2;
+    func_02052e78((Unk02052e78X_2 *) a2, 0x10, (u8 *) &a0->mUnk_4b4);
+    a0->mUnk_2c = 0;
+    func_02065940((Unk02065940 *) a0->mUnk_30, a0->mUnk_54, 0x20);
+    a0->mUnk_2dc = 0;
+    a0->mUnk_28 = 0;
+    a0->mUnk_15 = 0;
+    a0->mUnk_26 = 0;
+}
