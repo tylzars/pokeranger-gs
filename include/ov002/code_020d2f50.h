@@ -312,7 +312,7 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2);
 
 class CFieldActorEffectManage : public CActorEffectManage {
 public:
-    virtual ~CFieldActorEffectManage();
+    virtual ~CFieldActorEffectManage() {}
     virtual void func_v3(s32 a1);
     virtual s32 func_02012868();
     virtual void func_v6(s32 a1);

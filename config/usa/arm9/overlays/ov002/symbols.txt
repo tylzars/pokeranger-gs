@@ -2170,19 +2170,19 @@ __sinit_ov002_02120788 kind:function(arm,size=0x2c) addr:0x02120788
 .p__sinit_ov002_02120724 kind:data(word) addr:0x02120860
 .p__sinit_ov002_02120750 kind:data(word) addr:0x02120864
 .p__sinit_ov002_02120788 kind:data(word) addr:0x02120868
-data_ov002_02120880 kind:data(any) addr:0x02120880
+__FUNCTION__$6424 kind:data(byte[9]) addr:0x02120880 local
 _ZTI11CFieldScene kind:data(any) addr:0x0212088c
-data_ov002_02120898 kind:data(any) addr:0x02120898
-_ZTS11CFieldScene kind:data(any) addr:0x021208a8
-data_ov002_021208b8 kind:data(any) addr:0x021208b8
+__FUNCTION__$6233 kind:data(byte[13]) addr:0x02120898 local
+_ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8
+__FUNCTION__$6432 kind:data(any) addr:0x021208b8 local
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
-@7515 kind:data(any) addr:0x02120908 local
-data_ov002_02120918 kind:data(any) addr:0x02120918
-data_ov002_02120928 kind:data(any) addr:0x02120928
-data_ov002_02120934 kind:data(any) addr:0x02120934
-data_ov002_02120940 kind:data(any) addr:0x02120940
-data_ov002_02120950 kind:data(any) addr:0x02120950
-data_ov002_02120960 kind:data(any) addr:0x02120960
+@7482 kind:data(byte[15]) addr:0x02120908 local
+@7499 kind:data(byte[13]) addr:0x02120918 local
+@7500 kind:data(byte[10]) addr:0x02120928 local
+@7502 kind:data(byte[11]) addr:0x02120934 local
+@7503 kind:data(byte[13]) addr:0x02120940 local
+@7504 kind:data(byte[13]) addr:0x02120950 local
+@7505 kind:data(byte[11]) addr:0x02120960 local
 _ZTI24IFieldTouchInputListener kind:data(any) addr:0x0212096c weak
 _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
 _ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak
@@ -2632,7 +2632,7 @@ data_ov002_021260e0 kind:bss(size=0x4) addr:0x021260e0
 data_ov002_021260f0 kind:bss(size=0x3c) addr:0x021260f0
 @8115 kind:bss addr:0x0212612c local
 data_ov002_02126138 kind:bss(size=0x14) addr:0x02126138
-@5401 kind:bss addr:0x0212614c local
+@5208 kind:bss addr:0x0212614c local
 data_ov002_02126158 kind:bss(size=0x88) addr:0x02126158
 @6641 kind:bss addr:0x021261e0 local
 data_ov002_021261ec kind:bss(size=0x28f4) addr:0x021261ec

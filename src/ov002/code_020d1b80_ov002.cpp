@@ -399,8 +399,6 @@ s32 CFieldScene::func_v2() {
     return r;
 }
 
-CFieldActorEffectManage::~CFieldActorEffectManage() {}
-
 struct Unk020d6408G *CFieldContext::func_v31() {
     return &mUnk_04;
 }
@@ -534,10 +532,6 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
     }
     return v2;
 }
-
-void CFieldState::func_v5(CFieldContext *a1, s32 a2) {}
-
-void CFieldState::func_v2(CFieldContext *a1, s32 a2) {}
 
 void CFieldScene::func_v3() {
     CFieldContext *v1;
