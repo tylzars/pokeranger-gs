@@ -39,7 +39,7 @@ void CCommuConnectBase::func_v3() {
 
     OS_GetOwnerInfo(&b0);
     WVR_StartUpAsync(4, (s32(*)()) func_02044ec8, 0);
-    func_0204b440((s32(*)(...)) func_02044efc);
+    func_0204b440(func_02044efc);
 }
 
 void func_02044ec8(s32 a0, s32 a1) {
@@ -51,7 +51,7 @@ void func_02044ec8(s32 a0, s32 a1) {
     data_020b99f0 = 3;
 }
 
-void func_02044efc(void) {}
+void func_02044efc(WirelessMessage *a0) {}
 
 s32 CCommuConnectBase::func_v2() {
     s32 v1;

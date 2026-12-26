@@ -161,7 +161,7 @@ void CCommuWireless::func_020487d8() {
                         break;
                     }
                     data_020b9ac2 = WM_GetNextTgid();
-                    func_0204b1a4((s32(*)(...)) func_0204970c);
+                    func_0204b1a4(func_0204970c);
                     data_020b7cc8 = 1;
                     ((UnkStruct_020422a4 *) this)->func_02044650(((UnkStruct_020422a4 *) this)->func_02044630());
                     data_020b874c.mUnk_10b0[0x1f] = v4;
@@ -186,7 +186,7 @@ void CCommuWireless::func_020488ec() {
     v1 = mUnk_248;
     switch (v1) {
         case 0:
-            func_02049e84((s32(*)(...)) func_02049388, (struct UnkU16x3 *) data_0209c3a4, 0);
+            func_02049e84(func_02049388, (struct UnkU16x3 *) data_0209c3a4, 0);
             mUnk_248 = 1;
             break;
         case 1:
@@ -649,7 +649,7 @@ void func_020495b8(s32 a0) {
     }
 }
 
-s32 func_0204970c(void) {
+s32 func_0204970c(struct Unk020499a0 *a0) {
     return data_020b7cc8_inline() != 0;
 }
 

@@ -31,13 +31,13 @@ u16 data_020ba624;
 u16 data_020ba628;
 s32 (*data_020ba660)(...);
 s32 data_020ba644;
-s32 (*data_020ba654)(...);
+s32 (*data_020ba654)(struct Unk020499a0 *);
 s32 data_020ba630;
-s32 (*data_020ba650)(...);
+WirelessMessageCallback data_020ba650;
 s32 data_020ba638;
 s32 (*data_020ba664)(...);
 s32 data_020ba640;
-s32 (*data_020ba634)(...);
+void (*data_020ba634)(WMBssDesc *);
 s32 data_020ba658;
 s32 data_020ba65c;
 s32 data_020ba64c;
@@ -221,7 +221,7 @@ void func_020499a0(struct Unk020499a0 *a0) {
     u16 v3;
     s32 v4;
     s32 (*v5)(...);
-    s32 (*v6)(...);
+    s32 (*v6)(struct Unk020499a0 *);
     s32 v7;
     s32 v8;
     s32 (*v9)(...);
@@ -474,7 +474,7 @@ void PrintBufferSizes(void) {
     }
 }
 
-s32 func_02049e84(s32 (*a0)(...), struct UnkU16x3 *a1, s32 a2) {
+s32 func_02049e84(void (*a0)(WMBssDesc *), struct UnkU16x3 *a1, s32 a2) {
     data_020ba640 == 1 || (OS_Terminate(), 0);
     func_0204978c(2);
     data_020ba634 = a0;
@@ -534,10 +534,10 @@ void func_0204a018(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
     s32 (*v3)(...);
-    s32 (*v4)(...);
+    void (*v4)(WMBssDesc *);
     s32 v5;
     s32 (*v6)(...);
-    s32 (*v7)(...);
+    void (*v7)(WMBssDesc *);
     s32 (*v8)(...);
 
     v1 = a0->mResultCode;
@@ -1146,7 +1146,7 @@ s32 func_0204ad64(void) {
         return 0;
     }
     if (data_020ba650 == 0) {
-        data_020ba650 = (s32(*)(...)) func_0204ae08;
+        data_020ba650 = func_0204ae08;
     }
     func_0204adb4();
     if (func_0204ae28() == 0) {
@@ -1244,7 +1244,7 @@ void func_0204af10(WirelessMessage *a0) {
         func_0204978c(0xa);
         return;
     }
-    v2 = WM_SetIndCallback((WirelessMessageCallback) data_020ba650);
+    v2 = WM_SetIndCallback(data_020ba650);
     if (v2 != 0) {
         func_020497f0(v2);
         func_0204978c(0xa);
@@ -1330,7 +1330,7 @@ s32 func_0204b0a4(s32 a0, WMBssDesc *a1) {
     return 0;
 }
 
-void func_0204b1a4(s32 (*a0)(...)) {
+void func_0204b1a4(s32 (*a0)(struct Unk020499a0 *)) {
     data_020ba654 = a0;
 }
 
@@ -1464,7 +1464,7 @@ struct Unk020ba700 *func_0204b42c(u8 a0) {
     return &data_020ba700[a0];
 }
 
-void func_0204b440(s32 (*a0)(...)) {
+void func_0204b440(WirelessMessageCallback a0) {
     data_020ba650 = a0;
 }
 

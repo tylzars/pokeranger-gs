@@ -1045,7 +1045,7 @@ alias func_02044650 _ZN18UnkStruct_020422a413func_02044650EPKc 0
 alias func_020446f4 _ZN18UnkStruct_020422a413func_020446f4Ev 0
 alias func_02044720 _ZN18UnkStruct_020422a413func_02044720Ei 0
 alias func_02044ec8 _Z13func_02044ec8ii 0
-alias func_02044efc _Z13func_02044efcv 0
+alias func_02044efc _Z13func_02044efcP15WirelessMessage 0
 alias func_020463cc _Z13func_020463ccv 0
 alias func_02046500 _ZN11CCommuScene13func_02046500Ei 0
 alias func_020474c0 _Z13func_020474c0PKcz 0
@@ -1064,7 +1064,7 @@ alias func_0204935c _Z13func_0204935cv 0
 alias func_02049360 _Z13func_02049360v 0
 alias func_02049374 _Z13func_02049374v 0
 alias func_020495b8 _Z13func_020495b8i 0
-alias func_0204970c _Z13func_0204970cv 0
+alias func_0204970c _Z13func_0204970cP11Unk020499a0 0
 alias func_02049728 _Z13func_02049728v 0
 alias func_02049770 _Z13func_02049770ji 0
 alias func_0204978c _Z13func_0204978ci 0
@@ -1082,7 +1082,7 @@ alias func_02049db8 _Z13func_02049db8v 0
 alias func_02049de8 _Z13func_02049de8P15WirelessMessage 0
 alias func_02049e38 _Z13func_02049e38v 0
 alias func_02049e60 _Z13func_02049e60P15WirelessMessage 0
-alias func_02049e84 _Z13func_02049e84PFizEP8UnkU16x3i 0
+alias func_02049e84 _Z13func_02049e84PFvP9WMBssDescEP8UnkU16x3i 0
 alias func_02049f08 _Z13func_02049f08v 0
 alias func_0204a018 _Z13func_0204a018P15WirelessMessage 0
 alias func_0204a220 _Z13func_0204a220v 0
@@ -1124,7 +1124,7 @@ alias func_0204aee0 _Z13func_0204aee0v 0
 alias func_0204af10 _Z13func_0204af10P15WirelessMessage 0
 alias func_0204af64 _Z13func_0204af64iii 0
 alias func_0204b0a4 _Z13func_0204b0a4iP9WMBssDesc 0
-alias func_0204b1a4 _Z13func_0204b1a4PFizE 0
+alias func_0204b1a4 _Z13func_0204b1a4PFiP11Unk020499a0E 0
 alias func_0204b1b4 _Z13func_0204b1b4i 0
 alias func_0204b1d4 _Z13func_0204b1d4Pv 0
 alias func_0204b234 _Z13func_0204b234v 0
@@ -1132,7 +1132,7 @@ alias func_0204b27c _Z13func_0204b27cv 0
 alias func_0204b3c0 _Z13func_0204b3c0v 0
 alias func_0204b41c _Z13func_0204b41cv 0
 alias func_0204b42c _Z13func_0204b42ch 0
-alias func_0204b440 _Z13func_0204b440PFizE 0
+alias func_0204b440 _Z13func_0204b440PFvP15WirelessMessageE 0
 alias func_0204b450 _Z13func_0204b450v 0
 alias func_0204b478 _Z13func_0204b478P18UnkStruct_0204b7b4 0
 alias func_0204b484 _ZN18UnkStruct_0204b7b413func_0204b484Eiii 0

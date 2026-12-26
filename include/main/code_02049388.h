@@ -42,7 +42,7 @@ extern u8 data_020bbc40[] __attribute__((aligned(32)));
 
 void func_02049388(WMBssDesc *a0);
 void func_020495b8(s32 a0);
-s32 func_0204970c(void);
+s32 func_0204970c(struct Unk020499a0 *a0);
 s32 func_02049728(void);
 const char *func_02049770(u32 a0, s32 a1);
 void func_0204978c(int a0);

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020422a4.h"
 #include "code_02085554.h"
+#include "code_02085794.h"
 
 class UnkStruct_020422a4;
 struct Unk01ff8050B;
@@ -39,4 +40,4 @@ u8 *func_0204467c(void *a0, s32 a1);
 u8 *func_0204463c(s32 a0, s8 *a1);
 s32 func_02044758(void *a0, s32 a1);
 void func_02044ec8(s32 a0, s32 a1);
-void func_02044efc(void);
+void func_02044efc(WirelessMessage *a0);
