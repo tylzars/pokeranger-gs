@@ -414,9 +414,7 @@ void CFieldUpper::func_ov002_02106884() {
     }
 }
 
-// non-matching: regs, order
 void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
     Unk020011cc *v3;
     s32 v4;
     UnkStruct_020b61b0 *v5;
@@ -424,18 +422,16 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     a0->mUnk_14 = 0;
     if (a2 != 0) {
         a0->mUnk_1c = 1;
+        a0->mUnk_14 = 0;
     } else {
         a0->mUnk_1c = 0;
+        a0->mUnk_14 = 0;
     }
-    a0->mUnk_14 = 0;
     if (a3 != 0) {
         a0->mUnk_04 = 0;
     } else {
-        v1 = a0->mUnk_08;
-        if (a1 != v1) {
-            if (a1 == v1 || a0->mUnk_10 == 2) {
-                return;
-            }
+        if (a1 == a0->mUnk_08 || a0->mUnk_10 == 2) {
+            return;
         }
     }
     a0->mUnk_08 = a1;
