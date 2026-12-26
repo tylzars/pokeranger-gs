@@ -72,6 +72,4 @@ struct Unk020b7c7c {
 
 extern u8 data_020a2124[];
 
-s32 func_02008bc4(void);
-s32 func_02008c24(void);
 void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1);

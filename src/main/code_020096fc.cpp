@@ -43,8 +43,8 @@ void func_0200979c(s32 a0, s32 a1) {
     reg_G2_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_020097c4(s32 a0, s32 a1, s32 a2) {
-    data_020a2144.mBgPtr[a0](a1, a2, a2);
+s32 func_020097c4(s32 a0, s32 a1, s32 a2) {
+    return data_020a2144.mBgPtr[a0](a1, a2, a2);
 }
 
 void func_020097e4(s32 a0, s32 a1) {
@@ -170,7 +170,7 @@ s32 UnkStruct_02009df8::func_02009aa0() {
     GX_SetVisibleWnd(0);
     do {
         for (v2 = 0; v2 < 4; v2++) {
-            v3 = ((s32(*)(...)) func_020097c4)((v1 << 2) | v2, 0, 0);
+            v3 = func_020097c4((v1 << 2) | v2, 0, 0);
         }
         v1++;
     } while (v1 < 2);

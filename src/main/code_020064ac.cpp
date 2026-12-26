@@ -62,8 +62,8 @@ void CBGText::func_0200650c() {
 }
 
 void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+    void *v1;
+    u16 *v2;
     u32 pl0;
     u32 pl1;
     u32 pl2;
@@ -116,10 +116,10 @@ void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
             GXS_SetVisiblePlane(pl7 | 8);
             break;
     }
-    v1 = (s32) func_02006b38(mUnk_08);
-    v2 = (s32) func_02006bac(mUnk_08);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0x20);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
+    v1 = func_02006b38(mUnk_08);
+    v2 = func_02006bac(mUnk_08);
+    MIi_CpuClearFast(0, v1, 0x20);
+    MIi_CpuClearFast(0, v2, 0x800);
 }
 
 void CBGText::func_v2(s32 a1) {
@@ -178,7 +178,7 @@ void CBGText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
         func_0200747c(&mUnk_18, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
         return;
     }
-    ((s32(*)(...)) func_020077f4)(&mUnk_18, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
+    func_020077f4(&mUnk_18, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, (u8 *) a5, a6);
 }
 
 void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {

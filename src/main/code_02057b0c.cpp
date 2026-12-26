@@ -1475,11 +1475,11 @@ void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4)
     s32 v2;
 
     AddCommandListBegin(a0, 1);
-    ((s32(*)(...)) AddCommandListVertex)(a0, a1, a2, 0);
+    AddCommandListVertex(a0, a1, a2, 0);
     v1 = a1 + a3;
-    ((s32(*)(...)) AddCommandListVertexXy)(a0, (s16) v1, a2);
+    AddCommandListVertexXy(a0, (s16) v1, a2);
     v2 = a2 + a4;
     AddCommandListVertexXy(a0, (s16) v1, (s16) v2);
-    ((s32(*)(...)) AddCommandListVertexXy)(a0, a1, (s16) v2);
+    AddCommandListVertexXy(a0, a1, (s16) v2);
     AddCommandListEnd(a0);
 }

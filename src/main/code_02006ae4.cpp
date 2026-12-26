@@ -262,7 +262,7 @@ void COBJText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
         func_0200747c(&mUnk_14, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
         return;
     }
-    ((s32(*)(...)) func_020077f4)(&mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
+    func_020077f4(&mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, (u8 *) a5, a6);
 }
 
 void COBJText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {

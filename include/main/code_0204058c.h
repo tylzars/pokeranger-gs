@@ -88,6 +88,7 @@ public:
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1);
     virtual s32 func_v9();
+    u16 *func_02041734(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
     u16 *func_020417a4(struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_020411b8();
     void func_020418ac();

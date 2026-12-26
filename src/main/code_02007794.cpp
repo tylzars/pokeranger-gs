@@ -26,7 +26,8 @@ void Unk0200747c::func_02007794() {
     mUnk_08 = 1;
 }
 
-void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6) {
+void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6,
+                   s32 a7) {
     s32 v1;
     NNSG2dFont *v2;
     SplitCharFunc *v3;

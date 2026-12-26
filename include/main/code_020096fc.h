@@ -104,7 +104,7 @@ void func_02009724(s32 a0, s32 a1);
 void func_0200974c(s32 a0, s32 a1);
 void func_02009774(s32 a0, s32 a1);
 void func_0200979c(s32 a0, s32 a1);
-void func_020097c4(s32 a0, s32 a1, s32 a2);
+s32 func_020097c4(s32 a0, s32 a1, s32 a2);
 void func_020097e4(s32 a0, s32 a1);
 void func_020097f8(s32 a0, s32 a1);
 void func_0200980c(s32 a0, s32 a1);

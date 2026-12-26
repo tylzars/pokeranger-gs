@@ -253,7 +253,7 @@ void Unk02007b08::func_02008a74() {
     s32 v2;
 
     if (mUnk_a0 == 0) {
-        if (((s32(*)(...)) func_02008c24)(this) != 0) {
+        if (func_02008c24() != 0) {
             mUnk_c0 = 1;
         } else {
             mUnk_c0 = mUnk_bc;
@@ -268,7 +268,7 @@ void Unk02007b08::func_02008a74() {
             }
             mUnk_9c = 4;
             mUnk_dc = 0;
-        } else if (((s32(*)(...)) func_02008bc4)(this) != 0) {
+        } else if (func_02008bc4() != 0) {
             mUnk_9c = 4;
             mUnk_dc = 0;
         }
@@ -286,7 +286,7 @@ void Unk02007b08::func_02008a74() {
         mUnk_dc = 0;
         return;
     }
-    if (((s32(*)(...)) func_02008bc4)(this) == 0) {
+    if (func_02008bc4() == 0) {
         return;
     }
     mUnk_9c = 8;
@@ -316,7 +316,7 @@ s32 Unk02007b08::func_02008b64() {
     return 1;
 }
 
-s32 func_02008bc4(void) {
+s32 Unk02007b08::func_02008bc4() {
     CTouchPanel *gp = &gGameData.mUnk_00;
     CPadKey *v1 = &gChapterProgress.mUnk_00;
 
@@ -326,7 +326,7 @@ s32 func_02008bc4(void) {
     return 0;
 }
 
-s32 func_02008c24(void) {
+s32 Unk02007b08::func_02008c24() {
     CTouchPanel *gp = &gGameData.mUnk_00;
     CPadKey *v1 = &gChapterProgress.mUnk_00;
 

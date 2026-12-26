@@ -52,5 +52,4 @@ public:
     /* 132 */ u16 mUnk_132;
 };
 
-u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_020418d4(struct Unk020418d4Y *a0);
