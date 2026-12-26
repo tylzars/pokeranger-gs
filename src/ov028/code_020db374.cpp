@@ -85,11 +85,11 @@ void func_ov028_020db38c(s32 a0) {
     b0.func_0200a8b8(&b0.mUnk_3c, 0x2570, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x2571, 0);
     DC_StoreAll();
-    v3 = func_0200d52c((Unk0200d52c *) &b0.mUnk_20);
+    v3 = b0.mUnk_20.func_0200d52c();
     for (i = 0; i < 0x300; i++) {
         v3[i] += 0x9000;
     }
-    DC_FlushRange(v3, func_0200d540((Unk0200d540 *) &b0.mUnk_20));
+    DC_FlushRange(v3, b0.mUnk_20.func_0200d540());
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     b0.func_0200a988(0, 0x800, 0);

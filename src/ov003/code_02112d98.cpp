@@ -256,7 +256,7 @@ s32 CSkyUpperFreeFlight::func_ov003_02113568() {
 void CSkyUpperFreeFlight::func_ov003_02113688() {
     Unk020bd32c *v1;
 
-    func_0200d52c((struct Unk0200d52c *) &mUnk_580[0].mUnk_20);
+    mUnk_580[0].mUnk_20.func_0200d52c();
     v1 = &data_020bd32c;
     if ((v1)->func_0205c3a4(1) == 0) {
         func_ov003_021137b0(9, 0x13, 3, 3);
@@ -284,7 +284,7 @@ void CSkyUpperFreeFlight::func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v2;
     s32 v3;
 
-    v1 = &func_0200d52c((struct Unk0200d52c *) &mUnk_580[0].mUnk_20)[a1 + (a2 << 5)];
+    v1 = &mUnk_580[0].mUnk_20.func_0200d52c()[a1 + (a2 << 5)];
     v2 = 0;
     if (a4 <= 0) {
         return;

@@ -177,7 +177,7 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
         if (v1 != 0) {
             if (ArchiveLoadFromMemory(&b212, "MPK", mUnk_0c.mUnk_0c) != 0) {
                 v2 = 0;
-                v3 = b212.mFatData->mUnk_08;
+                v3 = b212.mFatData->mNumFiles;
                 for (v4 = 0; v4 < v3; v4++) {
                     v7 = (s32) NNS_FndGetArchiveFileByIndex(&b212, v4);
                     if (v7 != 0) {
@@ -189,15 +189,13 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                 }
                 if (v2 != 0) {
                     if (ArchiveLoadFromMemory(&b108, "MLY", v2) != 0) {
-                        if (ArchiveLoadFromMemory(&b4, "MLG",
-                                                  NNS_FndGetArchiveFileByIndex(&b108, 0)) != 0) {
-                            v8 = b4.mFatData->mUnk_08;
+                        if (ArchiveLoadFromMemory(&b4, "MLG", NNS_FndGetArchiveFileByIndex(&b108, 0)) != 0) {
+                            v8 = b4.mFatData->mNumFiles;
                             mUnk_08 = v8;
                             mUnk_04 = new class CMapPlacementDataLayerBase *[v8];
                             v9 = 0;
                             for (; v9 < mUnk_08; v9++) {
-                                mUnk_04[v9] =
-                                    func_0203fb18((s32) NNS_FndGetArchiveFileByIndex(&b4, v9));
+                                mUnk_04[v9] = func_0203fb18((s32) NNS_FndGetArchiveFileByIndex(&b4, v9));
                             }
                             ArchiveUnload(&b4.mFsArchive);
                         }

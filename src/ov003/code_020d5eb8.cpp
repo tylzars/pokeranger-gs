@@ -151,8 +151,8 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 s32 c;
                 s32 i;
 
-                b = func_0200d540((struct Unk0200d540 *) &mUnk_23e8.mUnk_20);
-                func_ov003_020d5e8c(func_0200d52c((struct Unk0200d52c *) &mUnk_23e8.mUnk_20), b, 0, 1);
+                b = mUnk_23e8.mUnk_20.func_0200d540();
+                func_ov003_020d5e8c(mUnk_23e8.mUnk_20.func_0200d52c(), b, 0, 1);
                 DC_StoreAll();
                 mUnk_2390.func_0200a910(0, 0, 0);
                 mUnk_2390.func_0200a988(0, 0, 0);

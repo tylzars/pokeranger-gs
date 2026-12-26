@@ -544,7 +544,7 @@ s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
 }
 
 void CSkyMenuState::func_ov003_0210945c() {
-    u16 *screen = (u16 *) func_0200d52c((Unk0200d52c *) &mUnk_300.mUnk_20);
+    u16 *screen = (u16 *) mUnk_300.mUnk_20.func_0200d52c();
     s32 i;
 
     for (i = 0; i < mUnk_0c; i++) {
@@ -559,5 +559,5 @@ void CSkyMenuState::func_ov003_0210945c() {
     for (s32 y = mUnk_0c * 2 + 3; y < 0x18; y++) {
         MIi_CpuCopy16(screen, &screen[y * 32], 0x40);
     }
-    DC_FlushRange((const void *) screen, func_0200d540((Unk0200d540 *) &mUnk_300.mUnk_20));
+    DC_FlushRange((const void *) screen, mUnk_300.mUnk_20.func_0200d540());
 }

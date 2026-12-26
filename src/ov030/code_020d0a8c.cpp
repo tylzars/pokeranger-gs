@@ -900,7 +900,7 @@ void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32
     s32 v3;
     s32 v4;
 
-    v1 = &func_0200d52c((struct Unk0200d52c *) ((s32) this + 0x1ad78))[a2 + (a3 << 5)];
+    v1 = &((CNSCRFile *) ((s32) this + 0x1ad78))->func_0200d52c()[a2 + (a3 << 5)];
     v2 = (a5 << 5) + a4 << 1;
     v3 = 0;
     if (a7 <= 0) {
@@ -915,7 +915,7 @@ void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32
 }
 
 s32 CSignMemoListState::func_ov030_020d2b4c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 v1 = (s32) func_0200d52c((struct Unk0200d52c *) (a1 + 0x20));
+    s32 v1 = (s32) ((CNSCRFile *) (a1 + 0x20))->func_0200d52c();
     u16 *s = (u16 *) v1 + (a2 + (a3 << 5));
     u16 *d = (u16 *) v1 + ((a5 << 5) + a4);
     for (s32 i = 0; i < a7; i++) {

@@ -533,10 +533,10 @@ void Unk0200a910::func_0200a988(s32 a1, s32 a2, s32 a3) {
     if (v1 == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > func_0200d540((struct Unk0200d540 *) &mUnk_20) - a1) {
-        v2 = func_0200d540((struct Unk0200d540 *) &mUnk_20) - a1;
+    if (v2 <= 0 || v2 > mUnk_20.func_0200d540() - a1) {
+        v2 = mUnk_20.func_0200d540() - a1;
     }
-    func_02009858(mUnk_00, (u16 *) (a1 + (s32) func_0200d52c((struct Unk0200d52c *) &mUnk_20)), a2, v2);
+    func_02009858(mUnk_00, (u16 *) (a1 + (s32) mUnk_20.func_0200d52c()), a2, v2);
 }
 
 void Unk0200a910::func_0200aa00(s32 a1, s32 a2, s32 a3) {

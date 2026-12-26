@@ -10,9 +10,7 @@ struct Unk0200a910;
 struct Unk0200aa80;
 struct Unk0200d2f8;
 struct Unk0200d3f4B;
-struct Unk0200d52c;
 struct Unk0200d52cZ;
-struct Unk0200d540;
 struct Unk0200d540B;
 
 struct Unk02009e6c {
@@ -66,6 +64,8 @@ public:
     virtual s32 func_v2();
 
     /* 18 */ struct UnkU16x3 *mUnk_18;
+    u16 *func_0200d52c();
+    s32 func_0200d540();
 };
 
 struct Unk0200a910 {
@@ -105,19 +105,9 @@ struct Unk0200d3f4B {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk0200d52c {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk0200d52cZ *mUnk_18;
-};
-
 struct Unk0200d52cZ {
     /* 0 */ s32 pad_00[3];
     /* c */ u16 mUnk_0c;
-};
-
-struct Unk0200d540 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk0200d540B *mUnk_18;
 };
 
 struct Unk0200d540B {

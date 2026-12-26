@@ -165,8 +165,8 @@ Unkov023_020d83c0::Unkov023_020d83c0() {}
 
 Unkov023_020d83c0::~Unkov023_020d83c0() {}
 
-static inline u16 *func_ov023_020d83c8_inline(Unk0200d52c *a0) {
-    return func_0200d52c(a0);
+static inline u16 *func_ov023_020d83c8_inline(CNSCRFile *a0) {
+    return a0->func_0200d52c();
 }
 
 void func_ov023_020d83c8(s32 *a0) {
@@ -191,7 +191,7 @@ void func_ov023_020d83c8(s32 *a0) {
     b0.func_0200a8b8(&b0.mUnk_20, 0x2510, 0);
     b0.func_0200a8b8(&b0.mUnk_3c, 0x250f, 0);
     DC_StoreAll();
-    u16 *v7 = func_ov023_020d83c8_inline((Unk0200d52c *) &b0.mUnk_20);
+    u16 *v7 = func_ov023_020d83c8_inline(&b0.mUnk_20);
     v8 = 0;
     do {
         v9 = v8;
@@ -199,7 +199,7 @@ void func_ov023_020d83c8(s32 *a0) {
         v8++;
         *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
     } while (v8 < 0x300);
-    DC_FlushRange((const void *) v7, func_0200d540((Unk0200d540 *) &b0.mUnk_20));
+    DC_FlushRange((const void *) v7, b0.mUnk_20.func_0200d540());
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     b0.func_0200aa00(0, 0x100, 0);
