@@ -131,13 +131,13 @@ void CSignMemoInputState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
 }
 
 void CSignMemoInputState::func_v6(s32 a1) {
-    u8 *fade = (u8 *) &data_020b61b0;
-    u8 *snd = (u8 *) &data_020b617c;
+    UnkStruct_020b61b0 *fade = &data_020b61b0;
+    UnkStruct_020b617c *snd = &data_020b617c;
     s32 v3;
 
     switch (mUnk_04) {
         case 1:
-            if (((UnkStruct_020b61b0 *) fade)->func_02022664(0) != 0) {
+            if (fade->func_02022664(0) != 0) {
                 return;
             }
             mUnk_0c->func_0201fd40();
@@ -162,8 +162,8 @@ void CSignMemoInputState::func_v6(s32 a1) {
                 return;
             }
             if (v3 < 0) {
-                ((UnkStruct_020b61b0 *) ((s32) fade))->func_02022538((s32) 0, (s32) 0xf, (s32) 1);
-                ((UnkStruct_020b61b0 *) ((s32) fade))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+                fade->func_02022538(0, 0xf, 1);
+                fade->func_02022538(1, 0xf, 1);
                 mUnk_04 = 6;
             }
             return;
@@ -171,13 +171,13 @@ void CSignMemoInputState::func_v6(s32 a1) {
             mUnk_24 = mUnk_24 + 1;
             func_v13(2);
             if (mUnk_24 == 0x64) {
-                ((UnkStruct_020b617c *) snd)->func_0202208c(0xec);
+                snd->func_0202208c(0xec);
             }
             if (mUnk_24 != 0x78) {
                 return;
             }
-            ((UnkStruct_020b61b0 *) ((s32) fade))->func_02022538((s32) 0, (s32) 0xf, (s32) 2);
-            ((UnkStruct_020b61b0 *) ((s32) fade))->func_02022538((s32) 1, (s32) 0xf, (s32) 2);
+            fade->func_02022538(0, 0xf, 2);
+            fade->func_02022538(1, 0xf, 2);
             mUnk_04 = 5;
             return;
     }

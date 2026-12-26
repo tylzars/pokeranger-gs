@@ -1,3 +1,4 @@
+#include "main/code_0200d080.h"
 #include "unk_plain_types.h"
 #include "main/code_0200ce30.h"
 #include "main/code_02012000.h"
@@ -54,7 +55,7 @@ CRenderer data_020ab4a0;
 Unk0200d07c data_020ab48c;
 
 void CRenderer::func_0200ce64() {
-    mUnk_14 = (struct Unk0200d0a8 *) &data_020ab48c;
+    mUnk_14 = &data_020ab48c.mUnk_00;
     mUnk_0c = 1;
     func_0200ce88();
 }
@@ -91,9 +92,9 @@ void CRenderer::func_0200ce9c(CDrawable *a1) {
     }
 }
 
-void CRenderer::func_0200cee4(struct Unk0200d0a8 *a1) {
+void CRenderer::func_0200cee4(struct Unk0200d080 *a1) {
     if (!a1) {
-        a1 = (struct Unk0200d0a8 *) &data_020ab48c;
+        a1 = &data_020ab48c.mUnk_00;
     }
     mUnk_14 = a1;
 }
@@ -155,15 +156,15 @@ Unk0200d080::Unk0200d080() {
     mUnk_10 = 0;
 }
 
-void func_0200d0a8(struct Unk0200d0a8 *a0) {
+void func_0200d0a8(struct Unk0200d080 *a0) {
     s32 v1;
 
     G3_Translate(0x80, 0x60, 0);
     if (a0->mUnk_10 != 0) {
         G3_RotZ(a0->mUnk_08, a0->mUnk_0c);
     }
-    v1 = a0->mUnk_04 >> 0xc;
-    G3_Translate(-(a0->mUnk_00 >> 0xc), -v1, 0);
+    v1 = a0->mUnk_00.mUnk_04 >> 0xc;
+    G3_Translate(-(a0->mUnk_00.mUnk_00 >> 0xc), -v1, 0);
 }
 
 void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {

@@ -725,7 +725,7 @@ void CActorEffect::func_02051c24() {
             break;
         }
         case 8: {
-            Unk0200d0a8 *v1 = &mUnk_224.mUnk_00_4;
+            UnkStruct_020507c0E *v1 = &mUnk_224.mUnk_00_4;
             func_v9(v1->mUnk_00 - v1->mUnk_08, v1->mUnk_04);
             u16 v2 = v1->mUnk_10;
             s32 v3 = v1->mUnk_04;

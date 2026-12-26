@@ -270,7 +270,7 @@ void CCaptureScene::func_v3() {
     v1 = &data_020ab4a0;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4((Unk0200d0a8 *) &data_ov003_0211ddf0);
+    v1->func_0200cee4(&data_ov003_0211ddf0.mUnk_00);
     v1->func_0200cf88();
     data_ov003_0211dde0->func_v8();
     if (mUnk_14) {

@@ -143,7 +143,7 @@ void CWaterScene::func_ov023_020d053c() {
     v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
+    v1->func_0200cee4(&v2->mUnk_04);
     v2->func_ov023_020d0ca8();
     v3 = mUnk_10;
     if (v3) {
@@ -158,7 +158,7 @@ void CWaterScene::func_ov023_020d053c() {
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    func_0200d0a8((struct Unk0200d0a8 *) &v2->mUnk_04);
+    func_0200d0a8(&v2->mUnk_04);
     reg_G3_MTX_STORE = 0;
     v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;

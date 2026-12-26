@@ -57,12 +57,14 @@ CFieldToTitleState data_ov002_02129018;
 CFieldToTitleState::CFieldToTitleState() {}
 
 void CFieldToTitleState::func_v0(CFieldContext *a1) {
-    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(0) != 1 && data_020b61b0.func_02022664(0) == 0) {
-        ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0x1e, 1);
+    UnkStruct_020b61b0 *fade = &data_020b61b0;
+
+    if (fade->func_02022580(0) != 1 && fade->func_02022664(0) == 0) {
+        fade->func_02022538(0, 0x1e, 1);
     }
-    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) != 1 &&
-        ((UnkStruct_020b61b0 *) (((s32) &data_020b61b0)))->func_02022664(1) == 0) {
-        ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0x1e, 1);
+    if (fade->func_02022580(1) != 1 &&
+        fade->func_02022664(1) == 0) {
+        fade->func_02022538(1, 0x1e, 1);
     }
     a1->mUnk_1f64 = 0xcbaff;
 }

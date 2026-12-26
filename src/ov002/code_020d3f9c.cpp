@@ -1346,7 +1346,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     }
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
-        struct Unk0200d0a8 *q = a->mUnk_40;
+        struct Unk020d6408M *q = a->mUnk_40;
         struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(1);
 
         if (l != NULL) {

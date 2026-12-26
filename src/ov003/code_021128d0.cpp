@@ -174,7 +174,7 @@ void CSkyUpper::func_ov003_02112b74(s32 a1) {
 
 void CSkyUpper::func_ov003_02112b94(s32 a1) {
     s32 v1;
-    void *v2;
+    UnkStruct_020b61b0 *v2;
 
     mUnk_08 = a1;
     v1 = mUnk_10;
@@ -183,10 +183,10 @@ void CSkyUpper::func_ov003_02112b94(s32 a1) {
     }
     v2 = &data_020b61b0;
     mUnk_10 = 1;
-    if (((UnkStruct_020b61b0 *) ((s32) v2))->func_02022580(1) != 0) {
+    if (v2->func_02022580(1) != 0) {
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538(1, 0xf, 1);
+    v2->func_02022538(1, 0xf, 1);
 }
 
 void CSkyUpper::func_ov003_02112be4(s32 a1) {

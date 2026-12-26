@@ -914,6 +914,14 @@ struct Unk020d6408L {
     /* 08 */ struct Unk020031ac mUnk_08;
 };
 
+struct Unk020d6408M {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+};
+
 struct Unk020d6408G {
     /* 00 */ union {
         struct {
@@ -923,7 +931,7 @@ struct Unk020d6408G {
         };
         struct Unk020d6408L mUnk_00_a[4];
     };
-    /* 40 */ struct Unk0200d0a8 *mUnk_40;
+    /* 40 */ struct Unk020d6408M *mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;

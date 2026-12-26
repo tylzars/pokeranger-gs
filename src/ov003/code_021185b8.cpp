@@ -187,7 +187,7 @@ void CStaffrollScene::func_ov003_02118b80() {
     v1 = &data_020ab4a0;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4((Unk0200d0a8 *) &mUnk_14->mUnk_04);
+    v1->func_0200cee4(&mUnk_14->mUnk_04);
     mUnk_14->func_v2();
     v3 = mUnk_10;
     if (v3) {

@@ -140,7 +140,7 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4((Unk0200d0a8 *) &v2->mUnk_04);
+    v1->func_0200cee4(&v2->mUnk_04);
     v2->func_ov025_020d0788();
     Unk020031ac old = *((Unk020031ac *) &v2->mUnk_04);
     Unk020031ac tmp = old;

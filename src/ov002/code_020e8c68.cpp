@@ -44,15 +44,16 @@ CFieldToGameOverState::CFieldToGameOverState() {}
 
 void CFieldToGameOverState::func_v0(CFieldContext *a1) {
     class CFieldUpper *v1;
+    UnkStruct_020b61b0 *fade = &data_020b61b0;
 
     v1 = a1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
     a1->mUnk_1f48->mUnk_18 = 0;
-    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) != 1 || data_020b61b0.func_02022664(1) != 0) {
-        ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0xb4, 2);
+    if (fade->func_02022580(1) != 1 || fade->func_02022664(1) != 0) {
+        fade->func_02022538(1, 0xb4, 2);
     }
-    ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0xb4, 2);
+    fade->func_02022538(0, 0xb4, 2);
     a1->mUnk_1f64 = 0xcbaff;
     a1->mUnk_21bc = 2;
 }

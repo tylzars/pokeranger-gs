@@ -2533,7 +2533,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, UnkStruc
     mUnk_04 = a2;
     mUnk_08.mUnk_00.mUnk_00 = 0;
     mUnk_08.mUnk_00.mUnk_04 = 0;
-    data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_08);
+    data_020ab4a0.func_0200cee4(&mUnk_08);
     func_ov027_020e2194();
     mUnk_1c.func_0200e4f0(8);
     v2 = mUnk_1c.func_0200e724(data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);

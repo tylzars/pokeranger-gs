@@ -354,7 +354,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_2470.mUnk_00.mUnk_00 = 0;
     mUnk_2470.mUnk_00.mUnk_04 = 0;
-    data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_2470);
+    data_020ab4a0.func_0200cee4(&mUnk_2470);
     mUnk_23f4.func_0200e4f0(4);
     func_ov026_020e17d4();
     func_ov026_020e19e8();

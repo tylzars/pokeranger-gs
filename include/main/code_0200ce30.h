@@ -104,14 +104,14 @@ public:
     void func_0200cef8();
     void func_0200cf88();
     void func_0200d018();
-    void func_0200cee4(struct Unk0200d0a8 *a1);
+    void func_0200cee4(struct Unk0200d080 *a1);
     void func_0200cf7c();
 
     /* 04 */ class CDrawable *mUnk_04;
     /* 08 */ struct Unk0200d01cB *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0200d0a8 *mUnk_14;
+    /* 14 */ struct Unk0200d080 *mUnk_14;
 };
 
 struct Unk02002330_3 {
@@ -131,10 +131,10 @@ extern UnkStruct_02021694 data_020b6160;
 void func_0200ce84(s32 a0);
 void func_0200d078(void);
 void func_0200d080(struct Unk0200d080 *a0);
-void func_0200d0a8(struct Unk0200d0a8 *a0);
-void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
-void func_0200d140(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
-s32 func_0200d16c(struct Unk020031ac *a0, struct Unk020031ac *a1, s32 a2);
+void func_0200d0a8(struct Unk0200d080 *a0);
+void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
+void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2);
+s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2);
 void func_0200d208(struct Unk0200d2f8 *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);

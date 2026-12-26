@@ -55,10 +55,10 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
 
 extern "C" void MTX_Identity44_(void *a0);
 
-s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
-    struct Unk0200d0a8 *p2 = (struct Unk0200d0a8 *) a2;
+s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    struct Unk0200d080 *p2 = (struct Unk0200d080 *) a2;
     mUnk_10 = a1 + 1;
-    Unk020031ac v1 = *(Unk020031ac *) p2;
+    Unk020031ac v1 = p2->mUnk_00;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
     mUnk_14 = v1.mUnk_00 >> 12;
@@ -73,8 +73,8 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
     func_ov028_020d7418_inline2(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     reg_G3_COLOR = 0x7fff;
-    v1.mUnk_00 = p2->mUnk_00 - 0xa0000;
-    v1.mUnk_04 = p2->mUnk_04 - 0x100000;
+    v1.mUnk_00 = p2->mUnk_00.mUnk_00 - 0xa0000;
+    v1.mUnk_04 = p2->mUnk_00.mUnk_04 - 0x100000;
     s16 x = v1.mUnk_00 >> 12;
     s16 y = v1.mUnk_04 >> 12;
     func_ov028_020d7418_inline(mUnk_0c, x, y);

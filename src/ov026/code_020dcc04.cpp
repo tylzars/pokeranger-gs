@@ -218,7 +218,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_242c.mUnk_00.mUnk_00 = 0;
     mUnk_242c.mUnk_00.mUnk_04 = 0;
-    data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_242c);
+    data_020ab4a0.func_0200cee4(&mUnk_242c);
     mUnk_2440.func_0200e4f0(4);
     s32 *v4 = mUnk_23e4;
     if (mUnk_23d0 == 2) {

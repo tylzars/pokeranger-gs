@@ -12,6 +12,8 @@ class CCommuWaitingRoom;
 
 struct Unkov002_0210dc74Z;
 
+struct Unk020d6408M;
+
 struct Unk02113de0A {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x3];
@@ -22,7 +24,7 @@ struct Unk02113de0A {
 
 struct Unk02113de0 : Unk02113de0A {
     /* 10 */ struct Unk02113de0A mUnk_10[3];
-    /* 40 */ struct Unk0200d0a8 *mUnk_40;
+    /* 40 */ struct Unk020d6408M *mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;

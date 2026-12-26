@@ -577,8 +577,8 @@ void CFieldScene::func_ov002_020d3660() {
     v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_b0);
-    v2->mUnk_c50.func_020153d4((struct Unk020031ac *) &v2->mUnk_b0);
+    v1->func_0200cee4(&v2->mUnk_b0);
+    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00);
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {

@@ -57,13 +57,15 @@ CFieldRestartState data_ov002_02129040;
 CFieldRestartState::CFieldRestartState() {}
 
 void CFieldRestartState::func_v0(CFieldContext *a1) {
-    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(0) != 1) {
-        ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0xf, 1);
+    UnkStruct_020b61b0 *fade = &data_020b61b0;
+
+    if (fade->func_02022580(0) != 1) {
+        fade->func_02022538(0, 0xf, 1);
     }
-    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) == 1) {
+    if (fade->func_02022580(1) == 1) {
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0xf, 1);
+    fade->func_02022538(1, 0xf, 1);
 }
 
 void CFieldRestartState::func_v4(CFieldContext *a1) {}

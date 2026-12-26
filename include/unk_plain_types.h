@@ -7,14 +7,6 @@ struct Unk02008230C {
     /* 1 */ u8 mUnk_01[0x4];
 };
 
-struct Unk0200d0a8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
 struct Unk0200da64C {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mUnk_04;
