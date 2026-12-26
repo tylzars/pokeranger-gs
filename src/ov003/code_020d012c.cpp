@@ -85,7 +85,7 @@ void CCaptureScene::func_ov003_020d01a4() {
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020aa7a0.func_02009db0();
-    func_02009e60(sp20);
+    func_02009e60((UnkS32x8 *) sp20);
 }
 
 void CCaptureScene::LoadResource() {

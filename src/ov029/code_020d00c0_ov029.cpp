@@ -281,7 +281,7 @@ void CMultiPlayToFieldScene::InitGraphics() {
     sp4.mUnk_10 = 0;
     func_02009e6c(&sp20, &sp4);
     GXS_SetVisiblePlane(0x1);
-    func_02009e60((u8 *) &sp20);
+    func_02009e60(&sp20);
 }
 
 void CMultiPlayToFieldScene::ReleaseResource() {

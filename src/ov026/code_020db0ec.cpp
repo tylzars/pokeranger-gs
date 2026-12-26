@@ -93,7 +93,7 @@ void CMultiPlayQuestSelectScene::func_v17() {
     v2.mUnk_0c = 1;
     v2.mUnk_10 = 0;
     func_02009e6c(&v1, &v2);
-    func_02009e60((u8 *) &v1);
+    func_02009e60(&v1);
 }
 
 void CMultiPlayQuestSelectScene::func_v21() {

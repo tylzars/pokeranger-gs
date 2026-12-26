@@ -118,7 +118,7 @@ void CSubMap002Scene::InitGraphics() {
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, "SubMap002Scene.cpp", 0xb5, __FUNCTION__);
-    func_02009e60((u8 *) &b32);
+    func_02009e60(&b32);
 }
 
 void CSubMap002Scene::LoadResource() {
@@ -345,11 +345,9 @@ void CSubMap002Scene::func_ov012_020d0e58() {
     }
     if (p->mUnk_23b0 != p->mUnk_23b4 && p->mUnk_23b4 >= 0) {
         if (p->mUnk_23b0 >= 0) {
-            (&p->mUnk_14)
-                ->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
+            (&p->mUnk_14)->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
         }
-        (&p->mUnk_14)
-            ->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
+        (&p->mUnk_14)->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
         p->mUnk_23b0 = p->mUnk_23b4;
     }
     if (v3 < 0) {
@@ -363,6 +361,5 @@ void CSubMap002Scene::func_ov012_020d0e58() {
         ->func_02016750(0, 0xc, (void *) (s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v10), 0x34, 6, 7,
                         1, 0);
     (&p->mUnk_14)
-        ->func_02016750(0, 0xd, (((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)), 0x34,
-                        6, 1, 1, 0);
+        ->func_02016750(0, 0xd, (((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }

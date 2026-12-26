@@ -73,11 +73,11 @@ CSignScene::CSignScene() {
 CSignScene::~CSignScene() {}
 
 void CSignScene::InitGraphics() {
-    u8 b32[32];
+    UnkS32x8 b32;
     struct Unk02009e6c b4;
 
     InitRandom();
-    func_02009e34((struct UnkS32x8 *) b32);
+    func_02009e34(&b32);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
     data_020aa7a0.func_02009dd0(7);
@@ -100,45 +100,45 @@ void CSignScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64((struct UnkS32x8 *) b32, 4);
+    func_02009e64(&b32, 4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xc;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) b32, &b4);
-    func_02009e64((struct UnkS32x8 *) b32, 5);
+    func_02009e6c(&b32, &b4);
+    func_02009e64(&b32, 5);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xd;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) b32, &b4);
-    func_02009e64((struct UnkS32x8 *) b32, 6);
+    func_02009e6c(&b32, &b4);
+    func_02009e64(&b32, 6);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xe;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) b32, &b4);
-    func_02009e64((struct UnkS32x8 *) b32, 7);
+    func_02009e6c(&b32, &b4);
+    func_02009e64(&b32, 7);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xf;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e6c(&b32, &b4);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x18);
     data_020aa7a0.func_02009db0();
-    func_02009e60(b32);
+    func_02009e60(&b32);
 }
 
 void CSignScene::LoadResource() {

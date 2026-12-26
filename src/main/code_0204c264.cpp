@@ -94,7 +94,7 @@ void CCommuFieldUpperNormal::func_v1() {
     sp0.mUnk_04 = 2;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c((UnkS32x8 *) sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_14 = 0;
@@ -104,7 +104,7 @@ void CCommuFieldUpperNormal::func_v1() {
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 3;
     sp0.mUnk_08 = 12;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c((UnkS32x8 *) sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
@@ -112,7 +112,7 @@ void CCommuFieldUpperNormal::func_v1() {
     sp0.mUnk_08 = 14;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c((UnkS32x8 *) sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 7);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
@@ -120,14 +120,14 @@ void CCommuFieldUpperNormal::func_v1() {
     sp0.mUnk_08 = 15;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c((UnkS32x8 *) sp1c, &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
-    func_02009e60(sp1c);
+    func_02009e60((UnkS32x8 *) sp1c);
 }
 
 void CCommuFieldUpperNormal::func_v11() {

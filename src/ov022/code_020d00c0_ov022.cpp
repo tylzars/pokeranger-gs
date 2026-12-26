@@ -93,7 +93,7 @@ void CBossProduceScene::InitGraphics() {
     reg_G2S_DB_BG3OFS = 0;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02009e60((u8 *) &sp20);
+    func_02009e60(&sp20);
 }
 
 void CBossProduceScene::LoadResource() {

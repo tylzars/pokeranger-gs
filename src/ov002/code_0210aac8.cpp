@@ -144,7 +144,7 @@ void CCommuField::InitGraphics() {
     data_020aa7a0.func_02009db0();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    func_02009e60((u8 *) &v0);
+    func_02009e60(&v0);
 }
 
 void CCommuField::ReleaseResource() {

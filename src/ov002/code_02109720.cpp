@@ -81,52 +81,52 @@ CFieldUpperLobby::~CFieldUpperLobby() {}
 void CFieldUpperLobby::func_v2() {}
 
 void CFieldUpperLobby::func_v3() {
-    u8 sp1c[32];
+    UnkS32x8 sp1c;
     struct Unk02009e6c sp0;
 
-    func_02009e34((struct UnkS32x8 *) (sp1c));
+    func_02009e34(&sp1c);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 4);
+    func_02009e64(&sp1c, 4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 5);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 6);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 6);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 7);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 7);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 3;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
+    func_02009e6c(&sp1c, &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x1d);
-    func_02009e60((sp1c));
+    func_02009e60(&sp1c);
 }
 
 void CFieldUpperLobby::func_v4() {

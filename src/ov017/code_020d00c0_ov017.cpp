@@ -146,7 +146,7 @@ void CPlayerStatusScene::InitGraphics() {
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, "PlayerStatusScene.cpp", 0xd6, __FUNCTION__);
-    func_02009e60((u8 *) &b32);
+    func_02009e60(&b32);
 }
 
 void CPlayerStatusScene::LoadResource() {
@@ -408,8 +408,7 @@ s32 CPlayerStatusScene::func_v2() {
             mUnk_10 = 3;
             return -2;
         }
-        if ((u16) (v4->mUnk_06 & 0x10) != 0 && mUnk_14.func_02016db0(0, 0) != 0 &&
-            mUnk_23c0 == 0) {
+        if ((u16) (v4->mUnk_06 & 0x10) != 0 && mUnk_14.func_02016db0(0, 0) != 0 && mUnk_23c0 == 0) {
             func_ov017_020d1ab8();
             mUnk_10 = 4;
             return -2;
@@ -478,18 +477,13 @@ void CPlayerStatusScene::func_ov017_020d1898() {
     }
     mUnk_14.func_02016878(0, 2, 0);
     mUnk_14.func_02016878(0, 5, 0);
-    mUnk_14.func_02016750(
-        0, 2, v1->func_0200918c(0x10000e6, func_ov017_020d1df8(mUnk_23b0, -1)),
-        0x44, 2, 3, 1, 0);
-    mUnk_14.func_02016750(
-        0, 5, v1->func_0200918c(0x10000e6, func_ov017_020d1e34(mUnk_23b0, -1)),
-        0, 6, 0xb, 0, 0);
+    mUnk_14.func_02016750(0, 2, v1->func_0200918c(0x10000e6, func_ov017_020d1df8(mUnk_23b0, -1)), 0x44, 2, 3, 1, 0);
+    mUnk_14.func_02016750(0, 5, v1->func_0200918c(0x10000e6, func_ov017_020d1e34(mUnk_23b0, -1)), 0, 6, 0xb, 0, 0);
     if (mUnk_23b0 == 1) {
         mUnk_14.func_02016878(0, 3, 0);
         mUnk_14.func_02016d6c(0, 1, 0);
     } else {
-        mUnk_14.func_02016750(0, 4, v1->func_0200918c(0x10000e6, 7), 0x30, 1, 1,
-                              1, 0);
+        mUnk_14.func_02016750(0, 4, v1->func_0200918c(0x10000e6, 7), 0x30, 1, 1, 1, 0);
         mUnk_14.func_02016d6c(0, 0, 1);
     }
     mUnk_10 = 0;

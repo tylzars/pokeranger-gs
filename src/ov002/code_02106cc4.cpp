@@ -105,7 +105,7 @@ void CFieldUpperNormal::func_v3() {
 struct UnkS32x2 data_ov002_021247b4 = {0x42, 0xad};
 
 void CFieldUpperNormal::func_v14() {
-    u8 sp1c[32];
+    UnkS32x8 sp1c;
     struct Unk02009e6c sp0;
 
     GXS_SetGraphicsMode(0);
@@ -113,24 +113,24 @@ void CFieldUpperNormal::func_v14() {
     GX_SetBankForSubOBJ(0x100);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
-    func_02009e34((struct UnkS32x8 *) (sp1c));
-    func_02009e64((struct UnkS32x8 *) (sp1c), 4);
+    func_02009e34(&sp1c);
+    func_02009e64(&sp1c, 4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0xc;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 5);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0xd;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 6);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 6);
     sp0.mUnk_00 = 0;
     sp0.mUnk_08 = 0;
     sp0.mUnk_04 = 2;
@@ -141,8 +141,8 @@ void CFieldUpperNormal::func_v14() {
     sp0.mUnk_08 = 0xe;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
-    func_02009e64((struct UnkS32x8 *) (sp1c), 7);
+    func_02009e6c(&sp1c, &sp0);
+    func_02009e64(&sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -150,7 +150,7 @@ void CFieldUpperNormal::func_v14() {
     sp0.mUnk_08 = 0xf;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
+    func_02009e6c(&sp1c, &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -158,7 +158,7 @@ void CFieldUpperNormal::func_v14() {
     GXS_SetVisiblePlane(0x1f);
     func_v15();
     OS_WaitVBlankIntr();
-    func_02009e60((sp1c));
+    func_02009e60(&sp1c);
 }
 
 void CFieldUpperNormal::func_v15() {

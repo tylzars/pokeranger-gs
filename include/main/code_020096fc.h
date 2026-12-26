@@ -123,5 +123,5 @@ void func_02009924(void *a0, s32 a1, s32 a2);
 void func_02009930(void *a0, s32 a1, s32 a2);
 void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
 void func_02009e34(struct UnkS32x8 *a0);
-void func_02009e60(u8 *a0);
+void func_02009e60(struct UnkS32x8 *a0);
 void func_02009e64(struct UnkS32x8 *a0, s32 a1);

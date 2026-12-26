@@ -91,8 +91,7 @@ void CMultiPlayMenuScene::InitGraphics() {
 }
 
 void CMultiPlayMenuScene::LoadResource() {
-    (((*&data_020aa2d4)))
-        ->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
+    (((*&data_020aa2d4)))->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
     ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();
@@ -123,7 +122,7 @@ void CMultiPlayMenuScene::func_v16() {
 }
 
 void CMultiPlayMenuScene::func_v17() {
-    struct UnkS32x8 b28;
+    UnkS32x8 b28;
     struct Unk02009e6c b0;
 
     func_02009e34(&b28);
@@ -160,12 +159,12 @@ void CMultiPlayMenuScene::func_v17() {
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
     func_02009e6c(&b28, &b0);
-    func_02009e60((u8 *) &b28);
+    func_02009e60(&b28);
 }
 
 // non-matching: size, frame
 void CMultiPlayMenuScene::func_v18() {
-    struct UnkS32x8 sp1c;
+    UnkS32x8 sp1c;
     struct Unk02009e6c sp0;
 
     func_02009e34(&sp1c);
@@ -206,7 +205,7 @@ void CMultiPlayMenuScene::func_v18() {
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
     func_02009e6c(&sp1c, &sp0);
-    func_02009e60((u8 *) &sp1c);
+    func_02009e60(&sp1c);
 }
 
 s32 CMultiPlayMenuScene::func_v2() {

@@ -117,7 +117,7 @@ void CSubMap003Scene::InitGraphics() {
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, "SubMap003Scene.cpp", 0xb5, __FUNCTION__);
-    func_02009e60((u8 *) &b32);
+    func_02009e60(&b32);
 }
 
 void CSubMap003Scene::LoadResource() {
@@ -334,8 +334,6 @@ void CSubMap003Scene::func_ov013_020d0e44() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0xb, 0);
     mUnk_14.func_02016878(0, 0xc, 0);
-    mUnk_14.func_02016750(0, 0xb, msg->func_0200918c(0x100010a, v10), 0x34, 6,
-                          7, 1, 0);
-    mUnk_14.func_02016750(0, 0xc, (msg->func_0200918c(0x100010a, v9 + 0xd)),
-                          0x34, 6, 1, 1, 0);
+    mUnk_14.func_02016750(0, 0xb, msg->func_0200918c(0x100010a, v10), 0x34, 6, 7, 1, 0);
+    mUnk_14.func_02016750(0, 0xc, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }

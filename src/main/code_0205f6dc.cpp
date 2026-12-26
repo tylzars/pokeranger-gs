@@ -53,5 +53,5 @@ void func_0205f6dc(s32 a0) {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x19);
-    func_02009e60((u8 *) &b28);
+    func_02009e60(&b28);
 }

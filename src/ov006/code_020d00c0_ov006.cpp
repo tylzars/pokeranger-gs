@@ -37,7 +37,7 @@ CCommuErrorMessageScene::~CCommuErrorMessageScene() {
 }
 
 void CCommuErrorMessageScene::InitGraphics() {
-    u8 sp20[32];
+    UnkS32x8 sp20;
     struct UnkS32x7 sp4;
 
     data_020aa7a0.func_02009aa0();
@@ -55,8 +55,8 @@ void CCommuErrorMessageScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
-    func_02009e34((struct UnkS32x8 *) sp20);
-    func_02009e64((struct UnkS32x8 *) sp20, 4);
+    func_02009e34(&sp20);
+    func_02009e64(&sp20, 4);
     sp4.mUnk_00 = 0;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
@@ -69,9 +69,9 @@ void CCommuErrorMessageScene::InitGraphics() {
     sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) sp20, (struct Unk02009e6c *) &sp4);
+    func_02009e6c(&sp20, (struct Unk02009e6c *) &sp4);
     GXS_SetVisiblePlane(0x1);
-    func_02009e60(sp20);
+    func_02009e60(&sp20);
 }
 
 void CCommuErrorMessageScene::LoadResource() {
@@ -83,12 +83,9 @@ void CCommuErrorMessageScene::LoadResource() {
     v1->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
     mUnk_14.func_0200a894();
     mUnk_14.mUnk_00 = 4;
-    (&mUnk_14)
-        ->func_0200a8b8((void *) &mUnk_14.mUnk_04, 0xb72, 0);
-    (&mUnk_14)
-        ->func_0200a8b8((void *) &mUnk_14.mUnk_20, 0xb71, 0);
-    (&mUnk_14)
-        ->func_0200a8b8((void *) &mUnk_14.mUnk_3c, 0xb73, 0);
+    (&mUnk_14)->func_0200a8b8((void *) &mUnk_14.mUnk_04, 0xb72, 0);
+    (&mUnk_14)->func_0200a8b8((void *) &mUnk_14.mUnk_20, 0xb71, 0);
+    (&mUnk_14)->func_0200a8b8((void *) &mUnk_14.mUnk_3c, 0xb73, 0);
     DC_StoreAll();
     (&mUnk_14)->func_0200a910(0, 0, 0);
     (&mUnk_14)->func_0200a988(0, 0, 0);

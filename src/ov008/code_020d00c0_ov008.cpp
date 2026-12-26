@@ -119,7 +119,7 @@ void CBrowserScene::InitGraphics() {
     func_020601dc((u8 *) &mUnk_2b98);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02009e60((u8 *) &b32);
+    func_02009e60(&b32);
 }
 
 void CBrowserScene::LoadResource() {

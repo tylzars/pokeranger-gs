@@ -239,7 +239,7 @@ void CMultiPlayQuestResultScene::func_v18() {
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
     func_02009e6c(&b28, &b0);
-    func_02009e60((u8 *) &b28);
+    func_02009e60(&b28);
 }
 
 void CMultiPlayQuestResultScene::func_v15() {

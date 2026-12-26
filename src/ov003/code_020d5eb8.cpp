@@ -62,34 +62,34 @@ CCaptureUpperNormalScreen::~CCaptureUpperNormalScreen() {}
 void CCaptureUpperNormalScreen::func_v2() {}
 
 void CCaptureUpperNormalScreen::func_v3() {
-    u8 b28[32];
+    UnkS32x8 b28;
     struct Unk02009e6c b0;
 
-    func_02009e34((UnkS32x8 *) b28);
+    func_02009e34(&b28);
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64((UnkS32x8 *) b28, 5);
+    func_02009e64(&b28, 5);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 6;
     b0.mUnk_0c = 0;
     b0.mUnk_10 = 0;
-    func_02009e6c((UnkS32x8 *) b28, &b0);
-    func_02009e64((UnkS32x8 *) b28, 7);
+    func_02009e6c(&b28, &b0);
+    func_02009e64(&b28, 7);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 3;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 5;
     b0.mUnk_0c = 1;
-    func_02009e6c((UnkS32x8 *) b28, &b0);
+    func_02009e6c(&b28, &b0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     func_020094f8(7, 1);
     GXS_SetVisiblePlane(0x1a);
-    func_02009e60(b28);
+    func_02009e60(&b28);
 }
 
 void CCaptureUpperNormalScreen::func_v4() {
@@ -168,8 +168,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                         s32 d = data_020bd37c.func_0205f25c(mUnk_24c0[i])->mUnk_3c * 4;
                         mUnk_2440[i] = mUnk_08.func_02018cb0(1, d + 0xe7a, d + 0xe79, d + 0xe7b, d + 0xe7c, 1, 1);
                     } else {
-                        mUnk_2440[i] =
-                            mUnk_08.func_02018cb0(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+                        mUnk_2440[i] = mUnk_08.func_02018cb0(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
                     }
                 }
                 c = 0;
@@ -454,8 +453,7 @@ s32 CCaptureUpperNormalScreen::func_ov003_020d6da4() {
                     (mUnk_2440[v3])->func_0200aca8(1, 0, mUnk_2440[v3]->mUnk_74, 0x20);
                     (mUnk_2440[v3])->func_0200aca8(1, 0, mUnk_2440[v3]->mUnk_74, 0x20);
                     (mUnk_2440[v3])->func_0200aca8(1, 0, mUnk_2440[v3]->mUnk_74, 0x20);
-                    (mUnk_2440[v3 + 4])
-                        ->func_0200ac1c(1, 0, mUnk_2440[v3 + 4]->mUnk_70, 0);
+                    (mUnk_2440[v3 + 4])->func_0200ac1c(1, 0, mUnk_2440[v3 + 4]->mUnk_70, 0);
                     mUnk_08.func_02016f68(1, v3 + 0x27, mUnk_2440[v3 + 4], 0);
                 }
             }

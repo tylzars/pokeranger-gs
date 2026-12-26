@@ -46,7 +46,7 @@ void func_02009e34(struct UnkS32x8 *a0) {
     a0->mUnk_1c = 0;
 }
 
-void func_02009e60(u8 *a0) {}
+void func_02009e60(struct UnkS32x8 *a0) {}
 
 void func_02009e64(struct UnkS32x8 *a0, s32 a1) {
     a0->mUnk_00 = a1;

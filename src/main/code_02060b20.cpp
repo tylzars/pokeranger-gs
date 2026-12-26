@@ -91,55 +91,42 @@ void UnkStruct_020601cc::func_02060e54() {
 
     v1 = &data_020aa770;
     if (mUnk_30 > 1) {
-        (mUnk_00)
-            ->func_02016750(1, 1, v1->func_0200918c(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1,
-                            0);
+        (mUnk_00)->func_02016750(1, 1, v1->func_0200918c(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        (mUnk_00)
-            ->func_02016750(1, 3, v1->func_0200918c(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1,
-                            0);
+        (mUnk_00)->func_02016750(1, 3, v1->func_0200918c(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 2) {
-        (mUnk_00)
-            ->func_02016750(1, 5, v1->func_0200918c(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1,
-                            0);
+        (mUnk_00)->func_02016750(1, 5, v1->func_0200918c(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, 0);
     }
     if (mUnk_30 > 0) {
-        (mUnk_00)
-            ->func_02016750(1, 6, v1->func_0200918c(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
+        (mUnk_00)->func_02016750(1, 6, v1->func_0200918c(0x100010c, mUnk_18), 0x22, 2, 1, 1, 1);
     }
     v2 = func_02060aa8(mUnk_14);
     if (mUnk_14 >= 0x1f4) {
         v2 = data_020bd32c.func_0205e3d8() + 1;
         if (v2 == 0xdf) {
             v2 = 1;
-            (mUnk_00)
-                ->func_02016750(v2, 7, v1->func_0200918c(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
+            (mUnk_00)->func_02016750(v2, 7, v1->func_0200918c(0x10000e4, 0x10), 0xe, 0, 7, 0, 0);
         } else {
-            (mUnk_00)
-                ->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 8), 0xe, 0, 7, 0, 0);
+            (mUnk_00)->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 8), 0xe, 0, 7, 0, 0);
         }
     } else if (v2 <= 0x12d) {
-        (mUnk_00)
-            ->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 5), 0xe, 0, 7, 0, 0);
+        (mUnk_00)->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 5), 0xe, 0, 7, 0, 0);
     } else {
         v2 -= 0x12d;
-        (mUnk_00)
-            ->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 7), 0xe, 0, 7, 0, 0);
+        (mUnk_00)->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
     OS_SPrintf(b20, sScoreFormat, v2);
     mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
     if (mUnk_14 >= 0x1f4) {
-        (mUnk_00)
-            ->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
+        (mUnk_00)->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
         return;
     }
     if (mUnk_30 <= 2) {
         return;
     }
-    (mUnk_00)
-        ->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
+    (mUnk_00)->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, mUnk_18), 4, 1, 0xb, 0, 0);
 }
 
 void UnkStruct_020601cc::func_02061200() {
@@ -213,7 +200,7 @@ void func_020612e8(u8 *a0) {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
-    func_02009e60((u8 *) &b32);
+    func_02009e60(&b32);
 }
 
 void UnkStruct_0206149c::func_0206149c(s32 a1) {

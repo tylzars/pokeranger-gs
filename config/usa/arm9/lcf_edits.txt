@@ -3668,7 +3668,7 @@ alias func_02009dfc _ZN11Unk02009dfcC1Ev 0
 alias func_02009e10 _ZN11Unk02009dfcD1Ev 0
 alias func_02009e14 _ZN11Unk02009dfc13func_02009e14Ev 0
 alias func_02009e34 _Z13func_02009e34P8UnkS32x8 0
-alias func_02009e60 _Z13func_02009e60Ph 0
+alias func_02009e60 _Z13func_02009e60P8UnkS32x8 0
 alias func_02009e64 _Z13func_02009e64P8UnkS32x8i 0
 alias func_0200c14c _ZN11Unk020ab01413func_0200c14cEiii 0
 alias func_0200c530 _ZN11Unk020ab01413func_0200c530Ev 0
@@ -4190,7 +4190,7 @@ alias _Z19_Z10FreeObjectPvz _ZdlPv 0
 alias _Z19_Z13func_02001e44iiz _Z13func_02001e44ii 0
 alias _Z19_Z13func_020094f8iiz _Z13func_020094f8ii 0
 alias _Z19_Z13func_02009db0Piz _ZN18UnkStruct_02009df813func_02009db0Ev 0
-alias _Z19_Z13func_02009e60Phz _Z13func_02009e60Ph 0
+alias _Z19_Z13func_02009e60Phz _Z13func_02009e60P8UnkS32x8 0
 alias _Z19_Z13func_0200ab40Pvz _ZN18UnkStruct_0200ab40C1Ev 0
 alias _Z19_Z13func_0200b294Pvz _ZN8CG2DCellD1Ev 0
 alias _Z19_Z13func_02043c74htz _Z13func_02043c74ht 0

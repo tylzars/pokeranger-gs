@@ -55,7 +55,7 @@ CCommuScene::~CCommuScene() {
 }
 
 void CCommuScene::InitGraphics() {
-    u8 sp1c[32];
+    UnkS32x8 sp1c;
     struct Unk02009e6c sp0;
 
     data_020aa7a0.func_02009aa0();
@@ -69,8 +69,8 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e34((struct UnkS32x8 *) sp1c);
-    func_02009e64((struct UnkS32x8 *) sp1c, 2);
+    func_02009e34(&sp1c);
+    func_02009e64(&sp1c, 2);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_0c = 0;
@@ -78,7 +78,7 @@ void CCommuScene::InitGraphics() {
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 7;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c(&sp1c, &sp0);
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     func_020094f8(2, 1);
@@ -88,7 +88,7 @@ void CCommuScene::InitGraphics() {
     func_020094f8(6, 1);
     func_020094f8(7, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
-    func_02009e64((struct UnkS32x8 *) sp1c, 7);
+    func_02009e64(&sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -96,13 +96,13 @@ void CCommuScene::InitGraphics() {
     sp0.mUnk_08 = 7;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e6c(&sp1c, &sp0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     func_02001e44((s32) &gEventFlags, (s32) func_02046510);
-    func_02009e60(sp1c);
+    func_02009e60(&sp1c);
 }
 
 void CCommuScene::LoadResource() {
