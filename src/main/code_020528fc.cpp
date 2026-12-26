@@ -52,8 +52,6 @@
 #include "ov003/code_0210cff4.h"
 #include "main/code_02012214.h"
 
-extern "C" CActor *_ZN6CActorC1Ev(CActor *self);
-extern "C" void **_ZN6CActorD1Ev(void **self);
 
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                          0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
@@ -513,8 +511,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
         return;
     }
     if (!mUnk_19c) {
-        mUnk_19c =
-            (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
+        mUnk_19c = new CActor[mUnk_18c];
     }
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     mUnk_20 = v2;

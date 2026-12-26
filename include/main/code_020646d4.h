@@ -10,8 +10,6 @@ struct ScriptFunction;
 struct Unk01ff8050B;
 struct Unk02064210Y;
 struct Unk02064210Z;
-struct Unk02064774Z;
-struct Unk0206486cZ;
 struct PrintOutputState;
 struct Unk02065160;
 struct ScriptNameWords;
@@ -45,21 +43,6 @@ struct Unk02064210Y {
 struct Unk02064210Z {
     /* 00 */ s32 pad_00[11];
     /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unk02064774Z {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[13];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 pad_f0[91];
-    /* 25c */ s32 mUnk_25c;
-};
-
-struct Unk0206486cZ {
-    /* 000 */ s32 pad_00[152];
-    /* 260 */ s32 mUnk_260;
 };
 
 struct PrintOutputState {

@@ -230,7 +230,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     if (v2->mUnk_14 > 0) {
         data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
-        func_0206394c((s32) &data_020c15a8, (s8 *) "init");
+        data_020c15a8.func_0206394c((s8 *) "init");
         data_020c15a8.func_02063894((u8 *) "main");
     }
     mUnk_58 = 0;

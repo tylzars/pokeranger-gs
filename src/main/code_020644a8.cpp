@@ -200,13 +200,13 @@ void CTouchEmulation::func_v2(s32 a1) {
     v1->touch = 1;
 }
 
-void func_02064558(struct Unk02063a0cB *a0) {
+void CTutorialObject::func_02064558() {
     TPData *gp = (TPData *) &gGameData.mUnk_94.mUnk_42;
     s32 t0 = 3;
     s32 t1 = 0;
     gp->validity = t0;
     gp->touch = t1;
-    a0->mUnk_260 = a0->mUnk_260 & -0x80000001;
+    mUnk_260 = mUnk_260 & -0x80000001;
 }
 
 void (*data_020a9498[57])(void) = {

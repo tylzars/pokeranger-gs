@@ -75,8 +75,7 @@ void CTutorialManage::func_02012fe4() {
     for (v1 = 0; v1 < mUnk_04; v1++) {
         if (!mUnk_08[v1]) {
             if (v1 == 0) {
-                v2 = new CTouchEmulation;
-                mUnk_14 = (struct Unk02063a0cB *) v2;
+                v2 = mUnk_14 = new CTouchEmulation;
             } else {
                 v2 = new CTutorialObject;
             }
@@ -140,7 +139,7 @@ void CTutorialManage::func_02012868() {
 
 void CTutorialManage::func_02063264() {
     CTutorialManage *self = this;
-    struct Unk02063a0cB *v1;
+    CTutorialObject *v1;
     s32 v3;
     u32 v4;
     UnkStruct_02062f84 *v5;
@@ -150,7 +149,7 @@ void CTutorialManage::func_02063264() {
     }
     v1 = self->mUnk_14;
     if (v1 != 0) {
-        func_02064558(v1);
+        v1->func_02064558();
     }
     CActorManage::func_02012868();
     if (self->mUnk_28 != 0) {
@@ -192,7 +191,7 @@ void CTutorialManage::func_02063360() {
     func_020633ec();
     gGameData.mUnk_124 = 1;
     gChapterProgress.mUnk_94 = 2;
-    func_02064558(mUnk_14);
+    mUnk_14->func_02064558();
     v1 = (struct Unk01ff8050B **) mUnk_14;
     (*v1)->mUnk_18(v1);
     mUnk_20 = mUnk_20 | 1;
@@ -201,7 +200,7 @@ void CTutorialManage::func_02063360() {
 void CTutorialManage::func_020633b4() {
     struct Unk01ff8050B **v1;
 
-    func_02064558(mUnk_14);
+    mUnk_14->func_02064558();
     v1 = (struct Unk01ff8050B **) mUnk_14;
     (*v1)->mUnk_1c(v1);
     func_02063410();
@@ -222,8 +221,8 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CTutorialObject *v1;
 
     func_020639b0(1);
-    v1 = (CTutorialObject *) func_020639a4(a1);
-    (v1)->func_0206435c((CCaptureActorDataManage *) mUnk_28, a2, 0xff, 5);
+    v1 = func_020639a4(a1);
+    (v1)->func_0206435c(mUnk_28, a2, 0xff, 5);
     v1->func_v5(1, 0);
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
@@ -242,11 +241,11 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CTutorialObject *v1;
 
     func_020639b0(1);
-    v1 = (CTutorialObject *) func_020639a4(a1);
+    v1 = func_020639a4(a1);
     v1->mUnk_260 = v1->mUnk_260 | 4;
     v1->mUnk_80 = a5;
     v1->func_v9(a3, a4);
-    func_020643f0((struct Unk020643f0 *) v1, a2);
+    v1->func_020643f0(a2);
     v1->func_v6();
     func_020639d0();
 }
@@ -285,7 +284,7 @@ static inline s32 isDone(CBinaryFile &a0) {
 }
 
 void CTutorialManage::func_02063620() {
-    CTutorialManage *p = (CTutorialManage *) (s32) this;
+    CTutorialManage *p = this;
     CActorDataManage *v1 = p->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
         (v1)->func_0200eb58();
@@ -359,16 +358,14 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     return v2;
 }
 
-void func_0206394c(s32 a0, s8 *a1) {
-    CTutorialManage *v1 = (CTutorialManage *) a0;
-
-    v1->mUnk_474.func_02065940(v1->mUnk_498, 0x80);
-    v1->mUnk_474.Reset();
-    v1->mUnk_474.RunNamedFunction(v1->mUnk_45c.func_02021700(), a1, 0);
+void CTutorialManage::func_0206394c(s8 *a1) {
+    mUnk_474.func_02065940(mUnk_498, 0x80);
+    mUnk_474.Reset();
+    mUnk_474.RunNamedFunction(mUnk_45c.func_02021700(), a1, 0);
 }
 
-void *CTutorialManage::func_020639a4(s32 a1) {
-    return func_02012dd0(a1);
+CTutorialObject *CTutorialManage::func_020639a4(s32 a1) {
+    return (CTutorialObject *) func_02012dd0(a1);
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {
@@ -381,17 +378,17 @@ void CTutorialManage::func_020639d0() {
 }
 
 void CTutorialManage::func_020639e8() {
-    struct Unk02063a0cB *v1;
+    CTutorialObject *v1;
 
-    func_02064558(mUnk_14);
+    mUnk_14->func_02064558();
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 | 0x80000000;
 }
 
 void CTutorialManage::func_02063a0c() {
-    struct Unk02063a0cB *v1;
+    CTutorialObject *v1;
 
-    func_02064558(mUnk_14);
+    mUnk_14->func_02064558();
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }

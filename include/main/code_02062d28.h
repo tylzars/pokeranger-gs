@@ -20,7 +20,6 @@ struct Unk020108b8;
 struct Unk020114d4;
 UnkStruct_020139a0;
 struct ScriptBlock;
-struct Unk02063a0cB;
 struct Unk02009064;
 class UnkStruct_020b617c;
 class CPokemonSkill;
@@ -289,11 +288,6 @@ struct Unk020108b8 {
     /* 3ff4 */ UnkStruct_020b617c *mUnk_3ff4;
 };
 
-struct Unk02063a0cB {
-    /* 000 */ u8 pad_00[0x260];
-    /* 260 */ s32 mUnk_260;
-};
-
 struct UnkStruct_02062f84 {
     UnkStruct_02062f84();
     ~UnkStruct_02062f84() {}
@@ -329,11 +323,12 @@ public:
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     s32 func_02063894(u8 *a1);
-    void *func_020639a4(s32 a1);
+    void func_0206394c(s8 *a1);
+    class CTutorialObject *func_020639a4(s32 a1);
     void func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     struct UnkStruct_0200ab40 *func_02063570(s32 a1);
 
-    /* 014 */ struct Unk02063a0cB *mUnk_14;
+    /* 014 */ class CTutorialObject *mUnk_14;
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;
@@ -365,7 +360,11 @@ public:
     virtual void func_v5(s32 a1, s32 a2);
     void func_02064068(struct UnkS32x2 *a1, s32 a2, s32 a3);
     void func_02064210(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_0206435c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4);
+    void func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
+    void func_020642e0(s32 a1, s32 a2);
+    void func_02064434(s32 a1, s32 a2);
+    void func_020643f0(s32 a1);
+    void func_02064558();
 
     /* 25c */ s32 mUnk_25c;
     /* 260 */ s32 mUnk_260;
@@ -382,7 +381,7 @@ public:
     /* 28c */ s32 mUnk_28c;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ CCaptureActorDataManage *mUnk_298;
+    /* 298 */ CActorDataManage *mUnk_298;
     /* 29c */ s32 mUnk_29c;
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ s32 mUnk_2a4;
@@ -423,49 +422,15 @@ struct Unkov003_020f1a0c {
     /* 46 */ s8 mUnk_46;
 };
 
-void func_0206394c(s32 a0, s8 *a1);
 
 struct Unk020643f0;
 struct Unk02063f00Z;
 struct Unk01ff8050B;
-struct Unk02063a0cB;
 struct Unk02064210Y;
-struct Unk020642e0Z;
-struct Unk02064434Z;
-struct Unk02064684Y;
 class CTutorialManage;
-
-struct Unk020642e0Z {
-    void func_020642e0(s32 a1, s32 a2);
-    /* 000 */ s32 pad_00[79];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 pad_140[82];
-    /* 288 */ s32 mUnk_288;
-    /* 28c */ s32 mUnk_28c;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-};
-
-struct Unk02064434Z {
-    void func_02064434(s32 a1, s32 a2);
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ u8 mUnk_1d4[0x8c];
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ s32 pad_264[17];
-    /* 2a8 */ s32 mUnk_2a8;
-};
-
-struct Unk02064684Y {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0x16c];
-    /* 25c */ s32 mUnk_25c;
-};
 
 extern CTutorialManage data_020c15a8;
 
-void func_020643f0(struct Unk020643f0 *a0, s32 a1);
-void func_02064558(struct Unk02063a0cB *a0);
 CTutorialObject *func_020645c8(s32 a0);
 s32 func_020645e0(void);
 s32 func_020645f8(void);
