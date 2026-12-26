@@ -2040,8 +2040,6 @@ void UnkStruct_020bd2c4::func_02056818() {
     data_020aa2d4->func_v0(&mUnk_1c, 0x19f5, 0, 0);
 }
 
-UnkStruct_020bd2c4::~UnkStruct_020bd2c4() {}
-
 void Unk02056878B::func_02056878(struct Unk02056878 *a1) {
     mUnk_26c = a1;
     if (a1) {

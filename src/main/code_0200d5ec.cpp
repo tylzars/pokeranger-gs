@@ -268,7 +268,7 @@ void func_0200dc70(s32 a0) {
     data_020aa2d4->func_02002e10();
     OS_WaitVBlankIntr();
     func_02001b34();
-    func_020224d8((s32) &data_020b61b0);
+    data_020b61b0.func_020224d8();
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);

@@ -426,27 +426,6 @@ void CEnvEffMassPrimBase::func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3)
     mUnk_1c8[a1] = mUnk_1dc[a1] = 0x10;
 }
 
-struct Unk02032cb8P : public Unk020031ac {
-    ~Unk02032cb8P() {}
-};
-s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
-    Unk02032cb8P v1;
-
-    G3_RestoreMtx(0);
-    v1.mUnk_00 = a2->mUnk_00 >> 0xc;
-    v1.mUnk_04 = a2->mUnk_04 >> 0xc;
-    mUnk_190 = v1.mUnk_00 - 0x80;
-    mUnk_194 = v1.mUnk_04 - 0x60;
-    v1.mUnk_00 -= 0x80;
-    v1.mUnk_04 -= 0x60;
-    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mUnk_58);
-    if (mUnk_10 == 0) {
-        CEnvEffectBase::func_v18(1, -1);
-        func_02032b74(0);
-    }
-    return mUnk_58;
-}
-
 void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct Unk02030ad0 *a2) {
     s32 index __attribute__((aligned(4))) = a1;
 

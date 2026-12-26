@@ -60,6 +60,8 @@ public:
     s32 func_02022664(s32 a1);
     void func_02022474();
     void func_020224ac(s32 a1);
+    void func_02022494();
+    void func_020224d8();
 
     /* 00 */ CFaderMain mUnk_00;
     /* 24 */ CFaderSub mUnk_24;
@@ -67,5 +69,3 @@ public:
 };
 
 void func_020221a8(void *a0);
-void func_02022494(s32 a0);
-void func_020224d8(s32 a0);

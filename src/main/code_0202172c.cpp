@@ -671,7 +671,7 @@ UnkStruct_020b61b0::UnkStruct_020b61b0() {
 }
 
 UnkStruct_020b61b0::~UnkStruct_020b61b0() {
-    func_02022494((s32) this);
+    func_02022494();
 }
 
 void UnkStruct_020b61b0::func_02022474() {
@@ -680,9 +680,9 @@ void UnkStruct_020b61b0::func_02022474() {
     func_020221a8(&mUnk_24);
 }
 
-void func_02022494(s32 a0) {
-    ((CFaderBase *) a0)->func_020221b4();
-    ((CFaderBase *) ((a0 + 0x24)))->func_020221b4();
+void UnkStruct_020b61b0::func_02022494() {
+    mUnk_00.func_020221b4();
+    mUnk_24.func_020221b4();
 }
 
 void UnkStruct_020b61b0::func_020224ac(s32 a1) {
@@ -693,36 +693,36 @@ void UnkStruct_020b61b0::func_020224ac(s32 a1) {
     mUnk_24.func_020221d0(a1);
 }
 
-void func_020224d8(s32 a0) {
-    ((CFaderBase *) a0)->func_02022204();
-    ((CFaderBase *) ((a0 + 0x24)))->func_02022204();
+void UnkStruct_020b61b0::func_020224d8() {
+    mUnk_00.func_02022204();
+    mUnk_24.func_02022204();
 }
 
 void UnkStruct_020b61b0::func_020224f0(s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        ((CFaderBase *) this)->func_020222e4(a2, a3);
+        mUnk_00.func_020222e4(a2, a3);
         return;
     }
-    ((CFaderBase *) (((u8 *) this + 0x24)))->func_020222e4(a2, a3);
+    mUnk_24.func_020222e4(a2, a3);
 }
 
 void UnkStruct_020b61b0::func_02022538(s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        ((CFaderBase *) (s32) this)->func_02022324(a2, a3);
+        mUnk_00.func_02022324(a2, a3);
         return;
     }
-    ((CFaderBase *) (((s32) this + 0x24)))->func_02022324(a2, a3);
+    mUnk_24.func_02022324(a2, a3);
 }
 
 UnkStruct_020b61b0 data_020b61b0;
 
 s32 UnkStruct_020b61b0::func_02022580(s32 a1) {
     if (a1 == 0) {
-        return ((CFaderBase *) (s32) this)->func_020223a4();
+        return mUnk_00.func_020223a4();
     }
-    return ((CFaderBase *) (((s32) this + 0x24)))->func_020223a4();
+    return mUnk_24.func_020223a4();
 }
 
 void UnkStruct_020b61b0::func_020225a0(s32 a1) {
