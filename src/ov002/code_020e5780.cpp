@@ -105,7 +105,7 @@ static inline void func_ov002_020e58f0_inline4(CFieldActor *a, s32 b) {
 }
 
 static inline Unk020bd32cA *func_ov002_020e58f0_inline5(Unk020bd32c *a) {
-    return (Unk020bd32cA *) (a->mUnk_00 + a->mUnk_04);
+    return (Unk020bd32cA *) ((s32 *) a->mUnk_00 + a->mUnk_04);
 }
 
 void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {

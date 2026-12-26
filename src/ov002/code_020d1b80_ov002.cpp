@@ -353,7 +353,7 @@ struct Unk020d6408G *CFieldContext::func_v31() {
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
 }
@@ -423,9 +423,9 @@ s32 CFieldScene::func_v2() {
     if (v->mUnk_21bc == 1 || !(v->mUnk_21c0 & 1)) {
         func_ov002_020d31d4_inline_j(*v->func_v11(-1)->func_v11());
         t = mUnk_14->func_v11(-1)->mUnk_124 >> 8;
-        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_2f = t;
+        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_2f = t;
         c = mUnk_14->mUnk_1f30;
-        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_2c = c;
+        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_2c = c;
         data_020b4da4.func_0201d5b4();
         r = func_ov002_020d337c(mUnk_14, 0);
     } else {
@@ -450,7 +450,7 @@ s32 CFieldScene::func_v2() {
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
 }

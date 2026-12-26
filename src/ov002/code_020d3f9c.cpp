@@ -797,7 +797,7 @@ void CFieldContext::func_ov002_020d5b44() {
         }
     }
     if ((func_v16() & 0x80000) != 0 &&
-        (u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f == 0) {
+        (u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f == 0) {
         data_ov002_02129858.func_v3();
     }
     if ((func_v16() & 0x800) != 0) {
@@ -988,11 +988,11 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
         }
     }
     v11 = p1->mUnk_72 != 1
-              ? ((u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
+              ? ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
                  0xff) != 0
                     ? 0x6ac
                     : 0x6a1
-          : ((u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
+          : ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
              0xff) != 0
               ? 0x6ad
               : 0x6a2;
@@ -1072,13 +1072,13 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
                     v28->func_v5(0x40000, 0);
                     v29 = mUnk_128;
                     v29->mUnk_7dc = v29->mUnk_7dc | 4;
-                    v30 = (Unkov026_020df464 *) data_020bd32c.mUnk_00;
+                    v30 = data_020bd32c.mUnk_00;
                     v31 = data_020bd32c.mUnk_04;
                     v30->mUnk_00[v31] = v30->mUnk_00[v31] | 0x200;
-                    v32 = (Unkov026_020df464 *) data_020bd32c.mUnk_00;
+                    v32 = data_020bd32c.mUnk_00;
                     v33 = data_020bd32c.mUnk_04;
                     v32->mUnk_00[v33] = v32->mUnk_00[v33] | 0x8000;
-                    v34 = (Unkov026_020df464 *) data_020bd32c.mUnk_00;
+                    v34 = data_020bd32c.mUnk_00;
                     v35 = data_020bd32c.mUnk_04;
                     v34->mUnk_00[v35] = v34->mUnk_00[v35] | 0x10000;
                 }

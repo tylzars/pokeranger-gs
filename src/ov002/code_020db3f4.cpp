@@ -167,7 +167,7 @@ void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
                     a1->mUnk_1f18 = 2;
                     a1->mUnk_1f1c = 0;
                 } else if (a1->mUnk_2334.mUnk_00_0 &&
-                           (u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04]
+                           (u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04]
                                   << 0x16) >>
                                    0x1f ==
                                0 &&

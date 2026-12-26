@@ -129,8 +129,7 @@ struct Unk020bd32cA {
     /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
 };
 
-struct Unk020bd320A;
-
+struct Unkov026_020df464;
 class Unk020bd32c {
 public:
     ~Unk020bd32c() {}
@@ -154,7 +153,7 @@ public:
     s32 func_0205e3b0();
 
     Unk020bd32cA *func_0205c3a4_inline() {
-        return (Unk020bd32cA *) &mUnk_00[mUnk_04];
+        return (Unk020bd32cA *) ((s32 *) mUnk_00 + mUnk_04);
     }
     u8 func_0205c3a4_inline2() {
         return func_0205c3a4_inline()->mUnk_00_0;
@@ -245,7 +244,7 @@ public:
     s32 func_0205d2a4(s32 a1, s32 a2);
     void func_0205eb48();
 
-    /* 00 */ struct Unk02061940 *mUnk_00;
+    /* 00 */ struct Unkov026_020df464 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     union {
         /* 08 */ s32 mUnk_08;

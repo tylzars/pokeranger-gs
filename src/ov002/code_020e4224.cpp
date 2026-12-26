@@ -68,7 +68,7 @@ CFieldTeleportState data_ov002_021290c4;
 struct UnkS16x3 *func_ov002_020e4224(s32 a0) {
     struct UnkS16x3 *v1 = 0;
 
-    if (((struct Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00 >= 0x2a &&
+    if (data_020bd32c.mUnk_00->mUnk_32[data_020bd32c.mUnk_04].mUnk_00 >= 0x2a &&
         a0 == 0x21) {
         v1 = &data_ov002_02121444[9];
     } else {

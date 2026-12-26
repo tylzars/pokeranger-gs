@@ -60,7 +60,7 @@ s32 func_0205bcd4(void) {
     s32 v2;
 
     v1 = func_02003234(0x20);
-    data_020bd32c.mUnk_00 = (Unk02061940 *) func_020010ec(0x8b9c, 4);
+    data_020bd32c.mUnk_00 = (Unkov026_020df464 *) func_020010ec(0x8b9c, 4);
     v2 = ~v1 & 0x1f;
     data_020bd32c.mUnk_04 = v2;
     return v2;
