@@ -4837,7 +4837,6 @@ alias _Z13func_0204b8b8z _ZN18UnkStruct_020bcf3413func_0204b8b8Ei 0
 alias _Z13func_0204ba58z _ZN10CCommuIconC1Ev 0
 alias _Z13func_0204bb5cz _ZN10CCommuIcon13func_0204bb5cEv 0
 alias _Z13func_0204bbf4z _ZN10CCommuIcon13func_0204bbf4Ev 0
-alias _Z13func_0204c16cP11Unk0204c1c8ii _ZN18UnkStruct_0204c1c813func_0204c16cEii 0
 alias _Z13func_0204c16cz _ZN18UnkStruct_0204c1c813func_0204c16cEii 0
 alias _Z13func_0204c1e4z _Z13func_0204c1e4P11Unk0204c1e4 0
 alias _Z13func_0204c1fcz _Z13func_0204c1fcP12Unk0204c1fcZi 0
@@ -5115,7 +5114,6 @@ alias _Z19func_ov002_02107cd8z _ZN17CFieldUpperNormal19func_ov002_02107cd8Ev 0
 alias _Z19func_ov002_02107e00z _ZN17CFieldUpperNormal19func_ov002_02107e00Ei 0
 alias _Z19func_ov002_02107ebcz _ZN17CFieldUpperNormal19func_ov002_02107ebcEv 0
 alias _Z19func_ov002_02107f5cz _ZN17CFieldUpperNormal19func_ov002_02107f5cEv 0
-alias _Z19func_ov002_0210b9d0P18Unkov002_0210b9f4Z _ZN12CCommuPlayer19func_ov002_0210b9d0Ev 0
 alias _Z19func_ov002_0210ba14P12CFieldPlayeri _Z19func_ov002_0210ba14P12CCommuPlayeri 0
 alias _Z19func_ov002_0210bba4z _ZN16CCommuFieldStateC2Ev 0
 alias _Z19func_ov002_0210c334z _Z19func_ov002_0210c334P19CCommuPokemonManageii 0
@@ -10250,6 +10248,54 @@ alias OSi_ThreadInfo data_020c6560 0x24
 
 alias data_ov002_02121014 _ZTV20CFieldToCaptureState 8
 alias data_ov002_02121034 _ZTV21CFieldToCaptureStateP 8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

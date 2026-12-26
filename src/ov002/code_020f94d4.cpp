@@ -153,7 +153,6 @@ CFieldPokemon::CFieldPokemon()
     mUnk_7dc |= 0x80;
 }
 
-struct Unkov002_020f99b4Z;
 struct Unkov002_020fa0f4Z;
 
 void CFieldPokemon::func_ov002_020f99b4() {
@@ -831,25 +830,6 @@ void CFieldPokemon::func_v20(struct Unk02010a20T *a1) {
     pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
     mUnk_5e0.func_v10(&pos);
 }
-
-struct Unkov002_020f78bc_2 {
-    /* 000 */ struct Unkov002_020f78bcB *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x8];
-    /* 148 */ struct Unk020114d4 mUnk_148;
-    /* 1d0 */ u8 pad_1d0[0x610];
-    /* 7e0 */ s32 mUnk_7e0;
-    /* 7e4 */ s32 mUnk_7e4;
-    /* 7e8 */ s32 mUnk_7e8;
-    /* 7ec */ u8 pad_7ec[0x58];
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-};
 
 s32 CFieldPokemon::func_v22(struct Unk020031ac a1) {
     s32 ret = CFieldActor::func_v22(a1);

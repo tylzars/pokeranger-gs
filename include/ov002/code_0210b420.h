@@ -9,11 +9,7 @@ struct Unk020b617c_31;
 struct Unkov002_0210b420;
 struct Unk020031ac;
 struct Unk020bd31c;
-struct Unkov002_02100678Y;
 struct Unkov002_0210b774;
-struct Unkov002_0210b994Z;
-struct Unkov002_0210b9f4Z;
-struct Unkov002_0210ba04Z;
 
 struct UnkStruct_0210b5bcB {
     /* 000 */ CFieldCompanionState mUnk_00;
@@ -55,22 +51,6 @@ struct Unkov002_0210b774 {
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ u8 pad_7f8[0xac];
     /* 8a4 */ s32 mUnk_8a4;
-};
-
-struct Unkov002_0210b994Z {
-    /* 0000 */ s32 pad_00[1199];
-    /* 12bc */ s32 mUnk_12bc;
-    /* 12c0 */ u8 mUnk_12c0[0x4];
-};
-
-struct Unkov002_0210b9f4Z {
-    /* 0000 */ s32 pad_00[1173];
-    /* 1254 */ s32 mUnk_1254;
-};
-
-struct Unkov002_0210ba04Z {
-    /* 0000 */ s32 pad_00[1173];
-    /* 1254 */ s32 mUnk_1254;
 };
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);

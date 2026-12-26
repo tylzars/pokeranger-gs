@@ -105,19 +105,6 @@ s32 CFieldTargetLineHandle::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-struct Unkov002_020d3c10 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x14];
-    /* 28 */ struct Unkov002_020d3c10C **mUnk_28;
-    /* 2c */ u8 pad_2c[0x5c];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ u8 pad_90[0x18];
-    /* a8 */ s32 mUnk_a8;
-};
-
 struct Unkov002_020d3c10C {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 (*mUnk_24)(...);

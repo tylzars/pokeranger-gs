@@ -14,29 +14,6 @@
 #include "ov003/code_020e9ebc.h"
 #include "ov003/code_020de234.h"
 
-struct Unkov003_020e34f8Z {
-    /* 0000 */ u8 pad_00[0x1a];
-    /* 001a */ u8 mUnk_1a;
-    /* 001b */ u8 pad_1b[0x1];
-    /* 001c */ u8 mUnk_1c;
-    /* 001d */ u8 pad_1d[0x77];
-    /* 0094 */ u16 mUnk_94;
-    /* 0096 */ u8 pad_96[0xc2];
-    /* 0158 */ u8 mUnk_158;
-    /* 0159 */ u8 mUnk_159;
-    /* 015a */ u8 pad_15a[0x3];
-    /* 015d */ u8 mUnk_15d;
-    /* 015e */ u8 pad_15e[0x5a];
-    /* 01b8 */ u8 mUnk_1b8;
-    /* 01b9 */ u8 pad_1b9[0x83];
-    /* 023c */ u8 mUnk_23c;
-    /* 023d */ u8 mUnk_23d;
-    /* 023e */ u8 pad_23e[0x316e];
-    /* 33ac */ s32 mUnk_33ac;
-    /* 33b0 */ s32 pad_33b0[1094];
-    /* 44c8 */ class CCaptureContext *mUnk_44c8;
-};
-
 s32 CCapturePlayer::func_ov003_020e34f8() {
     CCaptureCommandManage *v1;
     s32 v2;

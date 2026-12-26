@@ -472,16 +472,6 @@ s32 CSkyCaptureState::func_ov003_021062b0(class CSkyContext *a1) {
     return v1;
 }
 
-struct Unkov003_02106360Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 pad_1c[1];
-    /* 20 */ s32 mUnk_20;
-};
-
 struct Unkov003_02106360Y {
     /* 000 */ s32 pad_00[896];
     /* e00 */ s32 mUnk_e00;

@@ -11,7 +11,6 @@
 class CFieldContext;
 class CFieldStationedActorDataManage;
 struct Unk01ff8050B;
-struct Unkov002_020d94d0;
 struct Unkov002_020db5b4Y;
 
 class CFieldContextP : public CFieldContext {

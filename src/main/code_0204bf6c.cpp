@@ -76,11 +76,6 @@ void CCommuFieldUpper::func_v8() {
     mUnk_04->func_v10();
 }
 
-struct Unk0204c16c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk0204c16cC **mUnk_04;
-};
-
 struct Unk0204c16cC {
     /* 00 */ u8 pad_00[0x30];
     /* 30 */ s32 (*mUnk_30)(...);

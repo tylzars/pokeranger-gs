@@ -10,8 +10,7 @@ class CFieldPlayer;
 class UnkStruct_020f80d0;
 
 struct ScriptBlock;
-struct CFieldPokemonScriptManage;
-struct Unkov002_02100678Y;
+struct Unkov002_020ffd3c;
 struct Unkov002_02100678Z;
 
 class CFieldWildPokemonManage : public CFieldActorManage {
@@ -19,12 +18,6 @@ public:
     using CActorManage::func_v3;
     virtual ~CFieldWildPokemonManage() {}
     virtual void func_v3();
-};
-
-struct Unkov002_02100678Y {
-    /* 000 */ struct Unkov002_02100678Z *mUnk_00;
-    /* 004 */ s32 pad_04[508];
-    /* 7f4 */ s32 mUnk_7f4;
 };
 
 struct Unkov002_02100678Z {

@@ -66,17 +66,3 @@ struct Unkov002_020fae00B {
     /* 3f */ u8 mUnk_3f;
 };
 
-struct Unkov002_020fae00 {
-    /* 000 */ u8 pad_000[0xc];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_010[0x828];
-    /* 838 */ struct Unkov002_020fae00B *mUnk_838;
-    /* 83c */ u8 pad_83c[0x8];
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ u8 pad_848[0x18];
-    /* 860 */ u32 mUnk_860_0 : 1;
-    /* 860 */ u32 mUnk_860_1 : 1;
-    /* 860 */ u32 mUnk_860_2 : 1;
-    /* 860 */ u32 mUnk_860_3 : 1;
-};
-

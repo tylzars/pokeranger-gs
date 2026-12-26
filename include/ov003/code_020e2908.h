@@ -6,7 +6,6 @@ class CCapturePlayer;
 
 struct Unkov003_020df8bc_4;
 struct Unkov003_020de054_8;
-struct Unkov003_020e2d90;
 struct Unkov003_020e2afc;
 struct Unkov003_020e26e8Z;
 struct Unkov003_020e2908Y;

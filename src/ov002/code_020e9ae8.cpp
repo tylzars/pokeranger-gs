@@ -211,16 +211,6 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
     }
 }
 
-struct Unkov002_020e9fd8 {
-    /* 000 */ u8 pad_00[0x124];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0xc];
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-};
-
 struct Unkov002_020e9fd8Dir {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

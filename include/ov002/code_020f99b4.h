@@ -4,39 +4,9 @@
 
 struct Unk01ff8050B;
 class CFieldPokemon;
-struct Unkov002_020f99b4Z;
+struct Unkov002_020e914c;
 struct Unkov002_020f9ff8;
 struct Unkov002_020fa0f4Z;
-
-struct Unkov002_020f99b4Z {
-    /* 000 */ s32 pad_00[503];
-    /* 7dc */ s32 mUnk_7dc;
-    /* 7e0 */ s32 pad_7e0[9];
-    /* 804 */ s32 mUnk_804;
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ s32 mUnk_80c;
-    /* 810 */ s32 mUnk_810;
-    /* 814 */ s32 mUnk_814;
-    /* 818 */ s32 mUnk_818;
-    /* 81c */ s32 mUnk_81c;
-    /* 820 */ s32 mUnk_820;
-    /* 824 */ s32 pad_824[3];
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ s32 pad_834[1];
-    /* 838 */ s32 mUnk_838;
-    /* 83c */ s32 mUnk_83c;
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ u16 mUnk_85c;
-    /* 85e */ u8 mUnk_85e;
-    /* 85f */ u8 mUnk_85f;
-    /* 860 */ s32 mUnk_860;
-};
 
 struct Unkov002_020fa0f4Z {
     /* 000 */ s32 pad_00[118];

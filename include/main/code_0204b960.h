@@ -6,7 +6,6 @@
 #include "main/code_020422a4.h"
 
 class UnkStruct_02016094;
-struct Unk0204c16c;
 struct Unk0204bbf4;
 struct Unk0204bb5cY;
 struct Unk0204bb00_2;
@@ -16,13 +15,11 @@ struct Unk0204b9a8;
 struct Unk0204baecZ;
 struct Unk0204bb00;
 struct Unk0204bf30;
-struct Unk0204c1c8;
 struct Unk0204c1e4;
 struct Unk0204c1fcZ;
 struct Unk0204c210;
 struct Unk0204c210B;
 struct Unk0204c220Z;
-struct Unk0204c244;
 struct Unk0204c264A;
 class UnkStruct_0204e5d0;
 class UnkStruct_020422a4;
@@ -76,11 +73,6 @@ struct Unk0204bf30 {
     /* 18 */ s32 mUnk_18[1];
 };
 
-struct Unk0204c1c8 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0204c1e4 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s32 mUnk_04;
@@ -104,11 +96,6 @@ struct Unk0204c210B {
 struct Unk0204c220Z {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0204c244 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk01ff8050B **mUnk_04;
 };
 
 struct Unk0204c264A {

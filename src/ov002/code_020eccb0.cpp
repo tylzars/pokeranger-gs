@@ -302,12 +302,6 @@ void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1) {
     func_0204c234((CCommuFieldUpper *) v3, v1);
 }
 
-struct Unkov002_020ed6c0 {
-    /* 00 */ struct Unkov002_020ed6c0B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov002_020ed6c0D **mUnk_08;
-};
-
 struct Unkov002_020ed6c0B {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 (*mUnk_18)(...);
@@ -339,12 +333,6 @@ void UnkStruct_020ed510B::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, U
 }
 
 void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
-
-struct Unkov002_020ed750 {
-    /* 00 */ struct Unkov002_020ed6c0B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov002_020ed750D **mUnk_08;
-};
 
 struct Unkov002_020ed750D {
     /* 00 */ struct Unkov002_020ed750E *mUnk_00;
@@ -834,20 +822,6 @@ s32 CFieldTargetObject::func_ov002_020ee90c() {
     }
     return 0;
 }
-
-struct Unkov002_020ee93cZ {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 pad_0c[531];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 pad_85c[5];
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ s32 pad_874[1];
-    /* 878 */ u16 mUnk_878;
-    /* 87a */ u8 pad_87a[0x2];
-    /* 87c */ u8 mUnk_87c[0x4];
-    /* 880 */ s32 *mUnk_880;
-};
 
 s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     s32 v1;

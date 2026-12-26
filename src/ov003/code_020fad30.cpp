@@ -71,12 +71,6 @@ void CCaptureLoseState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020fada0(a1, a2, data_ov003_0211e234, (Unkov003_020e1c74 *) b4);
 }
 
-struct Unkov003_020fada0 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020e1c74 *a4) {
     s32 v1;
     s32 v2;

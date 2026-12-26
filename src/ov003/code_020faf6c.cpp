@@ -67,11 +67,6 @@ void CCaptureRewardState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020fafd8(a1, a2, data_ov003_0211e234, b4);
 }
 
-struct Unkov003_020fafd8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
 
