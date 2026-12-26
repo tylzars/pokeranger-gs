@@ -64,7 +64,7 @@ s16 *CPadKey::func_02001294() {
     mUnk_08 = v4 & (v1 ^ v4);
     mUnk_04 = v1;
     mUnk_0a = v3;
-    v5 = (short *) (mUnk_10);
+    v5 = (short *) mUnk_10;
     while (v3 < 0x10) {
         v6 = mUnk_04 & (1 << v3);
         if (v6 != (v2 & (1 << v3))) {
@@ -104,4 +104,3 @@ void CPadKeyEmulator::func_v2() {
     mUnk_30 = 0;
     CPadKey::func_v2();
 }
-

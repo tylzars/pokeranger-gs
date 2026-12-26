@@ -163,7 +163,7 @@ void CGameTitleScene::LoadResource() {
 }
 
 void CGameTitleScene::func_v14() {
-    SetSyscallPage(0xe, (u8 *) (data_ov028_020dceb4));
+    SetSyscallPage(0xe, (u8 *) data_ov028_020dceb4);
     data_020b617c.func_02021d6c(0xfb);
     mUnk_14->func_ov028_020d233c();
     mUnk_10->func_v0(mUnk_14);

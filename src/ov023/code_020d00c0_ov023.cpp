@@ -39,7 +39,7 @@ void CWaterScene::InitGraphics() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
     GXS_SetVisiblePlane(0);
-    G2x_SetBlendAlpha_((vu16 *) (0x4000050), 1, 0xf, 0, 0);
+    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;

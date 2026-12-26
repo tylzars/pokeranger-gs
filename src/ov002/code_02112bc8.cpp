@@ -179,7 +179,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
             } else {
                 v4 = 0;
                 if (v3 == 3) {
-                    v1->mUnk_16 = (short) (v4);
+                    v1->mUnk_16 = (short) v4;
                     if (mUnk_74 != 0) {
                         v4 = (struct Unkov002_02112ea8B_2 *) mUnk_78;
                     }

@@ -123,7 +123,7 @@ void CDictionaryScene::InitGraphics() {
     sp8.mUnk_0c = 0x1000;
     sp8.mUnk_04 = 0;
     sp8.mUnk_08 = 0;
-    G2x_SetBGyAffine_((vu16 *) (0x4001030), (const s32 *) (&sp8), 0x80, 0x60, 0, 0);
+    G2x_SetBGyAffine_((vu16 *) 0x4001030, (const s32 *) (&sp8), 0x80, 0x60, 0, 0);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
 }

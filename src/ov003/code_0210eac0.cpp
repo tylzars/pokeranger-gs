@@ -149,8 +149,8 @@ struct Unkov003_0210f230_3 *CSkyEnvEffectManage::func_ov003_0210eee4() {
     u32 v2;
 
     for (v2 = 0; v2 < mUnk_04; v2++) {
-        if ((u32) ((((Unkov003_0210f230_3 **) (mUnk_08))[v2])->mUnk_04 << 0x1f) >> 0x1f == 0) {
-            return (((Unkov003_0210f230_3 **) (mUnk_08))[v2]);
+        if ((u32) ((((Unkov003_0210f230_3 **) mUnk_08)[v2])->mUnk_04 << 0x1f) >> 0x1f == 0) {
+            return (((Unkov003_0210f230_3 **) mUnk_08)[v2]);
         }
     }
     return 0;

@@ -406,7 +406,7 @@ static inline struct Unk020d8e40G StartLinkParentCallback_inline(u8 *a0) {
 static inline struct Unk020d8e40H StartLinkParentCallback_inline2(u8 *a0) {
     struct Unk020d8e40H v1;
 
-    v1.mUnk_00 = ReadMacAddressHead((s32) a0);
+    v1.mUnk_00 = ReadMacAddressHead(a0);
     return v1;
 }
 
@@ -499,7 +499,7 @@ static inline struct Unkov027_020d9030A AddFoundParent_inline(u8 *a0) {
 static inline struct Unk020d8e40H AddFoundParent_inline2(u8 *a0) {
     struct Unk020d8e40H v1;
 
-    v1.mUnk_00 = ReadMacAddressHead((s32) a0);
+    v1.mUnk_00 = ReadMacAddressHead(a0);
     return v1;
 }
 

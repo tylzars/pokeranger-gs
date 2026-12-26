@@ -290,10 +290,10 @@ void CTextureBase::func_0200bb78(struct Unk0200bbbcY *a1, s32 a2) {
         v1 = (Unk020a2368 *) (a1->mUnk_10);
     } else {
         v1 = 0;
-        mUnk_04 = (int) (v1);
-        mUnk_10 = (int) (v1);
+        mUnk_04 = (int) v1;
+        mUnk_10 = (int) v1;
     }
-    mUnk_14 = (int) (v1);
+    mUnk_14 = (int) v1;
     mUnk_08 = 1;
     mUnk_18 = a2;
     mUnk_1a = 0;

@@ -390,7 +390,6 @@ void CEnvEffectRain::func_0202d8d0(s32 a1, s32 a2) {
         v3++;
         v2++;
     } while (v3 < v1);
-    return;
 }
 
 void CEnvEffectRain::func_v24(s32 a1) {

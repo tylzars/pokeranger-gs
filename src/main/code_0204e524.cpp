@@ -150,7 +150,7 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     s32 v13;
     s32 v14;
 
-    v1 = (CCommuDataManager *) (mUnk_08);
+    v1 = (CCommuDataManager *) mUnk_08;
     v2 = v1->func_v29();
     if (((CCommuDataManager *) mUnk_08)->func_02043d20(v2 & 0xff) == 4) {
         if ((mUnk_00 & 0x80) != 0) {

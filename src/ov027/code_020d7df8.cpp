@@ -503,10 +503,10 @@ s32 ReadMacAddressTail(u8 *a0) {
     b0 = ReadMacTail(a0);
 }
 
-s32 ReadMacAddressHead(s32 a0) {
+s32 ReadMacAddressHead(u8 *a0) {
     volatile s16 b0;
 
-    b0 = ReadMacHead((u8 *) a0);
+    b0 = ReadMacHead(a0);
     return b0;
 }
 
