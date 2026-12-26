@@ -93,6 +93,7 @@ struct Unk0200d30c {
 
 struct Unk0200d080 {
     Unk0200d080();
+    ~Unk0200d080() {}
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

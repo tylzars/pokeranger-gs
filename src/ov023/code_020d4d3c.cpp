@@ -268,11 +268,14 @@ static inline void func_ov023_020d57e8_put(CWaterLaser *a0, struct Unkov023_020d
     a0->mUnk_1e0 = q.y + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
 }
 
-// non-matching: regs
 void CWaterLaser::func_ov023_020d57e8() {
-    struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
+    s32 y;
+    struct Unkov023_020d9488 *g;
+
+    g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        func_ov023_020d57e8_put(this, mk_(func_v11()->mUnk_00, g->mUnk_1dc.mUnk_04));
+        y = g->mUnk_1dc.mUnk_04;
+        func_ov023_020d57e8_put(this, mk_(func_v11()->mUnk_00, y));
     } else {
         func_ov023_020d57e8_put(this, *(struct Unkov023_020d57e8V *) &mUnk_2d54);
     }

@@ -186,7 +186,7 @@ void CSignMemoNewState::func_v17() {
     v2->func_v2(1);
     ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
     v4 = (s32) func_0200918c((void *) msg, (struct Unk02026704Y *) 0x1000104,
-                             func_ov030_020d09ac((u8 *) &data_ov030_020d5ed0, data_ov030_020d5e30.mUnk_00.mUnk_9c));
+                             func_ov030_020d09ac((u8 *) &data_ov030_020d5ed0, data_ov030_020d5e30.mUnk_9c));
     v2->func_v3(0, 0x80, 0, 1, (const void *) v4, 1);
     delete v2;
 }
@@ -199,7 +199,7 @@ void CSignMemoNewState::func_ov030_020d3fa0() {
     s32 v6;
 
     v1 = 0;
-    v2 = &data_ov030_020d5e30.mUnk_00;
+    v2 = &data_ov030_020d5e30;
     for (v4 = 0; v4 < 0x1f; v4++) {
         v5 = *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x5d0c + v4) != 0;
         if (v5 == 1 && func_ov030_020d0968((u8 *) data_ov030_020d5ed0, v4) >= 0) {

@@ -94,6 +94,9 @@ public:
 
 class CWaterContext {
 public:
+    CWaterContext()
+        : mUnk_184c(0), mUnk_1850(0), mUnk_1854(7), mUnk_1858(-1), mUnk_185c(0), mUnk_1864(0), mUnk_1868(0),
+          mUnk_1870(0), mUnk_1ad8(0x40000), mUnk_1b00(0) {}
     ~CWaterContext();
     virtual void func_v0();
     virtual void *func_v1(s32 a1);

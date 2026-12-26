@@ -86,12 +86,6 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
 // non-matching: regs, sched
 void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d7404B *v2;
-    s32 v3;
-    s32 v4;
-    u16 v5;
-    u16 v6;
-    u16 v7;
-    u16 v8;
     u8 sp4[64];
 
     MTX_Identity44_((s32) sp4);
@@ -106,24 +100,19 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
             break;
         default:
             while (v2 != 0) {
-                v3 = v2->mUnk_0c;
-                v4 = v2->mUnk_0e;
-                reg_G3_TEXPLTT_BASE = (u32) (mUnk_20 + (v2->mUnk_04 << 5)) >> 4 - (mUnk_18 == 2);
-                v5 = (s16) (v4 + 0x20);
-                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | (u32) v2->mUnk_00 >> 3 | 0x60000000;
+                s32 x = v2->mUnk_0c;
+                s32 y = v2->mUnk_0e;
+                G3_TexPlttBase((u32) (mUnk_20 + (v2->mUnk_04 << 5)), mUnk_18);
+                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | ((u32) v2->mUnk_00 >> 3) | 0x60000000;
                 G3_Begin(1);
-                v6 = (s16) v3;
-                v7 = (s16) v4;
-                reg_G3_TEXCOORD = 0;
-                reg_G3_VTX_16 = v6 | (v7 << 0x10);
-                reg_G3_VTX_16 = 0;
-                v8 = (s16) (v3 + 0x20);
-                reg_G3_TEXCOORD = 0x2000000;
-                reg_G3_VTX_XY = v6 | (v5 << 0x10);
-                reg_G3_TEXCOORD = 0x2000200;
-                reg_G3_VTX_XY = v8 | (v5 << 0x10);
-                reg_G3_TEXCOORD = 0x200;
-                reg_G3_VTX_XY = v8 | (v7 << 0x10);
+                G3_TexCoord(0, 0);
+                G3_Vtx(x, y, 0);
+                G3_TexCoord(0, 0x20000);
+                G3_VtxXY(x, y + 0x20);
+                G3_TexCoord(0x20000, 0x20000);
+                G3_VtxXY(x + 0x20, y + 0x20);
+                G3_TexCoord(0x20000, 0);
+                G3_VtxXY(x + 0x20, y);
                 G3_End();
                 v2 = v2->mUnk_10;
             }

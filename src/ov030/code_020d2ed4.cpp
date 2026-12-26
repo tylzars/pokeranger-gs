@@ -147,7 +147,7 @@ void CSignMemoInputState::func_v3() {
     v6->func_v3();
     data_020b7b38.func_02041d28();
     func_02020b80((struct Unk02020b80_2 *) mUnk_0c);
-    ((CSignMemoContext *) &data_ov030_020d5e30.mUnk_00)->func_ov030_020d0700();
+    data_ov030_020d5e30.func_ov030_020d0700();
 }
 
 void CSignMemoInputState::func_v4() {
@@ -386,7 +386,7 @@ void CSignMemoInputState::func_v14() {
     CActor *v4;
     Unk02010668 *v5;
 
-    v1 = &data_ov030_020d5e30.mUnk_00;
+    v1 = &data_ov030_020d5e30;
     v2 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), v1->mUnk_9c);
     if (v2 == 0) {
         v2 = 0xc1;

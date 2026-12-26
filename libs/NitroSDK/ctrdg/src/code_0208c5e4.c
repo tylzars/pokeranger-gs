@@ -44,8 +44,8 @@ void CTRDG_Init(void) {
 extern struct Unk0208c304 data_020cf580 __attribute__((aligned(32)));
 extern CTRDGState gCartridgeWork;
 
-// non-matching: regs, sched
 void func_0208c698(void) {
+    static BOOL isInitialized;
     CTRDGLockByProc v1;
     CTRDGLockByProc v2;
     OSIrqMask v3;
@@ -56,10 +56,10 @@ void func_0208c698(void) {
     struct Unk0208c304 *v7;
     CTRDGModuleInfo *v8;
 
-    if (data_020cf560.mUnk_00 != 0) {
+    if (isInitialized) {
         return;
     }
-    data_020cf560.mUnk_00 = 1;
+    isInitialized = TRUE;
     if (!((*(vu16 *) 0x4000300) & 1)) {
         return;
     }
@@ -97,5 +97,3 @@ void func_0208c698(void) {
     reg_OS_IME = v4;
     OS_SetIrqMask(v3);
 }
-
-CTRDGState gCartridgeWork;

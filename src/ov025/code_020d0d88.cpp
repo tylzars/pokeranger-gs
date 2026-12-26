@@ -773,7 +773,12 @@ static inline s32 Unk020d18c8_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-// non-matching: sched
+static inline void Unk020d18c8_SetPosition(Unkov025_020d18c8Z *a0, s32 x, s32 y) {
+    a0->mUnk_b0 = 1;
+    a0->mUnk_c4 = x;
+    a0->mUnk_c8 = y;
+}
+
 void func_ov025_020d18c8(Unkov025_020d18c8Z *a0) {
     s32 v1;
     s32 v2;
@@ -785,12 +790,8 @@ void func_ov025_020d18c8(Unkov025_020d18c8Z *a0) {
     s32 v8;
     s32 v9;
     s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
     s32 v14;
     s32 v15;
-    s32 v16;
     struct Unkov025_020d18c8Y sp0;
 
     v1 = a0->mUnk_1ec + 1;
@@ -809,9 +810,9 @@ void func_ov025_020d18c8(Unkov025_020d18c8Z *a0) {
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_1fc - a0->mUnk_1f4, a0->mUnk_1f8 - a0->mUnk_1f0) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = a0->mUnk_1f0 + (Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9));
-    v15 = a0->mUnk_1f4 + (Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9));
-    a0->mUnk_c8 = v15;
-    a0->mUnk_c4 = v14;
-    a0->mUnk_b0 = 1;
+    v14 = a0->mUnk_1f0;
+    v15 = a0->mUnk_1f4;
+    v14 += Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9);
+    v15 += Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9);
+    Unk020d18c8_SetPosition(a0, v14, v15);
 }

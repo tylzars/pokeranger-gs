@@ -266,7 +266,6 @@ void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0) {
 
 void func_ov025_020d205c(struct Unkov025_020d1fc8 *a0) {}
 
-// non-matching: order
 void func_ov025_020d2060(struct Unkov025_020d1fc8 *a0) {
     s32 v2;
     s32 v3;
@@ -295,10 +294,12 @@ void func_ov025_020d2060(struct Unkov025_020d1fc8 *a0) {
                     v7 = v1->mUnk_08 < 0 ? -(-v1->mUnk_08 / v6) : v1->mUnk_08 / v6;
                     v1->mUnk_08 = v7;
                     v8 = v1->mUnk_20;
-                    v9 = v1->mUnk_14 * (v1->mUnk_24 - v8) + v1->mUnk_1c * v8;
-                    v1->mUnk_0c = v9;
-                    v10 = v1->mUnk_24;
-                    v1->mUnk_0c = v9 < 0 ? -(-v9 / v10) : v9 / v10;
+                    v1->mUnk_0c = (v1->mUnk_24 - v8) * v1->mUnk_14 + v1->mUnk_1c * v8;
+                    if (v1->mUnk_0c < 0) {
+                        v1->mUnk_0c = -(-v1->mUnk_0c / v1->mUnk_24);
+                    } else {
+                        v1->mUnk_0c = v1->mUnk_0c / v1->mUnk_24;
+                    }
                 }
             }
             v1->mUnk_00 = v1->mUnk_00 + v1->mUnk_08;

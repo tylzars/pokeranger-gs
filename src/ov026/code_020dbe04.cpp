@@ -96,30 +96,29 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
 
 extern s8 data_020b99b6;
 
-// non-matching: regs
 void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
-    u8 *gd32c = (u8 *) &data_020bd32c;
+    Unk020bd32c *gd32c = &data_020bd32c;
     s32 v1;
-    s32 *v2;
     s32 v3;
+    s8 *flag;
 
     mUnk_241c = 0;
     v1 = mUnk_2418 - 1;
     if (v1 < 0) {
         return;
     }
-    v2 = &mUnk_241c;
+    flag = &data_020b99b6;
     do {
         v3 = 0;
         if (v1 == 0x18) {
-            func_020629b8((&data_020bd52c));
-            v3 = data_020b99b6 == 1;
-        } else if (((Unk020bd32c *) ((gd32c)))->func_0205e1b0(v1) != 0) {
+            func_020629b8(&data_020bd52c);
+            v3 = *flag == 1;
+        } else if (gd32c->func_0205e1b0(v1) != 0) {
             v3 = 1;
         }
         if (v3 != 0) {
             mUnk_2414[mUnk_241c] = v1;
-            *v2 = *v2 + 1;
+            mUnk_241c++;
         }
         v1--;
     } while (v1 >= 0);

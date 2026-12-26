@@ -62,17 +62,16 @@ CDemoLargeBmpMap::~CDemoLargeBmpMap() {
     func_ov028_020d62ac();
 }
 
+static inline void readNext(FSFile *a0, struct Unk020aa2e0 **a1, s32 *a2, s32 a3, s32 a4) {
+    a2[a3] = FS_ReadFileAsync(a0, a1[a3], a4);
+}
+
 #pragma opt_propagation off
-// non-matching: order
 void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
-    struct Unk020aa2e0 **v9;
-    FSFile *v10;
-    s32 *v7;
+    s32 *v4;
     s32 v12;
     s32 v3;
     s32 v5;
-    u8 *v8;
-    s32 *v4;
     void *v6;
     s32 v11;
     struct Unk020aa2e0 *b20[2];
@@ -87,34 +86,30 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     FS_OpenFile(&b632, b28);
     struct Unk020aa2e0 *p = &data_020aa2e0;
     v3 = 0;
-    v4 = b12;
-    b20[1] = (struct Unk020aa2e0 *) &p->mUnk_200;
-    b20[0] = p;
-    v4[1] = v3;
-    v4[0] = v3;
     v12 = 0x200;
     v5 = 1;
+    b20[1] = (struct Unk020aa2e0 *) &p->mUnk_200;
+    b20[0] = p;
+    v4 = b12;
+    v4[0] = v3;
+    v4[1] = v3;
     func_0207d6e4(&b632, p, 4);
     v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
     func_0207a2f0((struct Unk0207a2f0_3 *) b92, (void *) v6, (struct Unk020aa2e0_3 *) b20[0]);
-    v7 = b12;
-    v7[v3] = FS_ReadFileAsync(&b632, b20[v3], v12 - 4);
-    v8 = b92;
-    v9 = b20;
-    v10 = &b632;
+    readNext(&b632, b20, b12, v3, v12 - 4);
     while (TRUE) {
         v3 ^= 1;
         v5 ^= 1;
-        FS_WaitAsync(v10);
-        v7[v3] = FS_ReadFileAsync(v10, v9[v3], v12);
-        v11 = v7[v5];
+        FS_WaitAsync(&b632);
+        readNext(&b632, b20, b12, v3, v12);
+        v11 = b12[v5];
         if (v11 == 0) {
             continue;
         }
         if (v11 == -1) {
             func_020793c0();
         }
-        if (func_0207a570(v8, v9[v5], v7[v5]) != 0) {
+        if (func_0207a570(b92, b20[v5], b12[v5]) != 0) {
             continue;
         }
         break;

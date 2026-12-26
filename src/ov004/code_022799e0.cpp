@@ -501,9 +501,7 @@ void func_ov004_0227a144(void *a0) {
     func_ov004_0227a114((s32) a0, 0);
 }
 
-// non-matching: regs, order
 s32 func_ov004_0227a150(s32 a0) {
-    enum Unk0227a150 { UNK0213F4F0_0 } v6;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -511,7 +509,6 @@ s32 func_ov004_0227a150(s32 a0) {
     s32 v5;
 
     v1 = 1;
-    v6 = (enum Unk0227a150) 0x1f;
     data_ov004_022f0410.mUnk_70 = a0;
     func_ov004_0227a0b4();
     v4 = a0 * 0xd0;
@@ -519,9 +516,9 @@ s32 func_ov004_0227a150(s32 a0) {
     if (data_ov004_022f0410.mUnk_54 == 0) {
         return -1;
     }
-    data_ov004_022f0410.mUnk_40 = ((s32) data_ov004_022f0410.mUnk_54 + v6) & ~v6;
+    data_ov004_022f0410.mUnk_40 = ((s32) data_ov004_022f0410.mUnk_54 + 31LL) & ~31LL;
     v5 = v4 + 0x2490;
-    data_ov004_022f0410.mUnk_5c = (WMBssDesc *) ((data_ov004_022f0410.mUnk_40 + v5 + v6) & ~v6);
+    data_ov004_022f0410.mUnk_5c = (WMBssDesc *) (u32) ((data_ov004_022f0410.mUnk_40 + v5 + 31LL) & ~31LL);
     if (func_ov004_02279f94(func_ov004_0227a114, data_ov004_022f0410.mUnk_40, v5) == 0) {
         return -2;
     }

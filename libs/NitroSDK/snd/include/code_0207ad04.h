@@ -16,7 +16,7 @@ typedef struct UnkStruct_020c6920 {
     /* 08 */ SNDCommand *mUnk_08;
     /* 0c */ SNDCommand *mUnk_0c;
     /* 10 */ SNDCommand *mUnk_10;
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u32 mUnk_20;

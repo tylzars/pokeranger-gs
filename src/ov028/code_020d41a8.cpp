@@ -194,10 +194,23 @@ struct Unkov028_020d48e4Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, sched
+static inline s32 CDemoObject_Mul(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
+static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
+    a->mUnk_b0.mUnk_00 = 1;
+    a->mUnk_b0.mUnk_14 = x;
+    a->mUnk_b0.mUnk_18 = y;
+}
+
 void CDemoObject::func_ov028_020d48e4() {
     s32 v2;
     s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -213,15 +226,19 @@ void CDemoObject::func_ov028_020d48e4() {
         mUnk_1d4 = 1;
     }
     v3 = (u16) ((mUnk_1ec << 0xf) / mUnk_1e0) >> 4 << 1;
-    v8 = (s32) (((s64) FX_SinCosTable_[v3 + 1] * mUnk_220 + 0x800) >> 12);
-    v9 = (s32) (((s64) FX_SinCosTable_[v3] * mUnk_224 + 0x800) >> 12);
+    v4 = FX_SinCosTable_[v3 + 1];
+    v5 = mUnk_220;
+    v6 = FX_SinCosTable_[v3];
+    v7 = mUnk_224;
+    v8 = MUL_FIXED12_ROUNDED(v4, v5);
+    v9 = MUL_FIXED12_ROUNDED(v6, v7);
     v10 = FX_Atan2Idx(mUnk_1fc - mUnk_1f4, mUnk_1f8 - mUnk_1f0) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mUnk_1f0 + (MUL_FIXED12_ROUNDED(sp0.mUnk_00, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_08, v9));
-    v15 = mUnk_1f4 + (MUL_FIXED12_ROUNDED(sp0.mUnk_04, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_0c, v9));
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_18 = v15;
-    mUnk_b0.mUnk_14 = v14;
+    v14 = mUnk_1f0;
+    v15 = mUnk_1f4;
+    v14 += (CDemoObject_Mul(sp0.mUnk_00, v8) + CDemoObject_Mul(sp0.mUnk_08, v9));
+    v15 += (CDemoObject_Mul(sp0.mUnk_04, v8) + CDemoObject_Mul(sp0.mUnk_0c, v9));
+    CDemoObject_SetPosition(this, v14, v15);
 }
 
 static inline Unk020031acB func_ov028_020d4a50_inline(const Unk020031ac &a, const Unk020031ac &b) {

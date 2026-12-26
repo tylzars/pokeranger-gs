@@ -165,12 +165,12 @@ void func_020814fc(struct Unk02082174 *a0, void *a1) {
     func_02082174(a0, (struct Unk02082174B *) a1);
 }
 
-// non-matching: size: 4 bytes larger (0xcc vs 0xc8); 10 words differ (first +0x10)
+// non-matching: size
 void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct Unk02081344 *a5, s32 a6, s32 a7) {
     s32 i;
     s32 sum1;
     s32 sum2;
-    s32 n2 __attribute__((aligned(4)));
+    s32 n2;
     s32 max1;
     s32 max2;
     struct Unk02081684 *p;
@@ -178,29 +178,26 @@ void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct Unk020813
     n2 = 0;
     sum2 = 0;
     sum1 = 0;
+    max2 = 0;
     max1 = 0;
     p = a5->mUnk_00;
-    max2 = 0;
-    if (a5->mUnk_04 > 0) {
-        for (i = 0; i < a5->mUnk_04; i++) {
-            if ((p->mUnk_00 != 0 || a7 == 0) && (p->mUnk_04 & a6) != 0) {
-                n2++;
-                if (max1 < p->mUnk_14) {
-                    max1 = p->mUnk_14;
-                }
-                sum2 += p->mUnk_16;
-                sum1 += p->mUnk_14;
-                if (max2 < p->mUnk_16) {
-                    max2 = p->mUnk_16;
-                }
+    for (i = 0; a5->mUnk_04 > i; i++, p++) {
+        if ((p->mUnk_00 != 0 || a7 == 0) && (p->mUnk_04 & a6) != 0) {
+            n2++;
+            sum1 += p->mUnk_14;
+            sum2 += p->mUnk_16;
+            if (max1 < p->mUnk_14) {
+                max1 = p->mUnk_14;
             }
-            p++;
+            if (max2 < p->mUnk_16) {
+                max2 = p->mUnk_16;
+            }
         }
     }
     *a0 = sum1;
+    *a1 = sum2;
     *a2 = n2;
     *a3 = max1;
-    *a1 = sum2;
     *a4 = max2;
 }
 
@@ -226,48 +223,42 @@ s32 func_020815d0(s32 a0, s32 a1, s32 a2) {
 }
 #pragma opt_propagation reset
 
-#pragma opt_propagation off
-// non-matching: frame, regs: push of r3-r9 vs r4-r8; mla result r9 vs r8; the adds of a1 put the sum in r2 vs in the
-// added register itself
-s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 o0;
-    s32 o1;
-    s32 o2;
-    s32 o3;
-    s32 o4;
-    s32 o5;
-    s32 o6;
-
-    o0 = 0;
-    o0 += a4 * 0x38;
-    a2++;
-    o1 = o0 + (a2 << 2);
-    o2 = o1 + (a3 << 2);
-    o3 = o2 + (a3 << 2);
-    o4 = o3 + (a3 << 2);
-    o5 = o4 + (a3 << 3);
-    o6 = o5 + (a2 << 1);
-    a2 = o6 + (a2 << 1);
-    a0->mUnk_00 = (struct Unk02081684B_2 *) a1;
-    o0 += a1;
-    a0->mUnk_04 = o0;
-    o1 += a1;
-    a0->mUnk_10 = o1;
-    o2 += a1;
-    a0->mUnk_14 = o2;
-    o3 += a1;
-    a0->mUnk_18 = o3;
-    o4 += a1;
-    a0->mUnk_20 = o4;
-    o5 += a1;
-    a0->mUnk_08 = o5;
-    o6 += a1;
-    a0->mUnk_0c = o6;
-    a1 += a2;
-    a0->mUnk_1c = a1;
-    return a2 + (a3 << 1);
+static inline u32 reserveSize(u32 *a0, u32 a1) {
+    *a0 += a1;
+    return *a0;
 }
-#pragma opt_propagation reset
+
+// non-matching: regs
+s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    u32 size = 0;
+    u32 o0;
+    u32 o1;
+    u32 o2;
+    u32 o3;
+    u32 o4;
+    u32 o5;
+    u32 o6;
+    u32 o7;
+
+    o0 = reserveSize(&size, a4 * 0x38);
+    o1 = reserveSize(&size, (a2 + 1) * 4);
+    o2 = reserveSize(&size, a3 * 4);
+    o3 = reserveSize(&size, a3 * 4);
+    o4 = reserveSize(&size, a3 * 4);
+    o5 = reserveSize(&size, a3 * 8);
+    o6 = reserveSize(&size, (a2 + 1) * 2);
+    o7 = reserveSize(&size, (a2 + 1) * 2);
+    a0->mUnk_00 = (struct Unk02081684B_2 *) a1;
+    a0->mUnk_04 = a1 + o0;
+    a0->mUnk_10 = a1 + o1;
+    a0->mUnk_14 = a1 + o2;
+    a0->mUnk_18 = a1 + o3;
+    a0->mUnk_20 = a1 + o4;
+    a0->mUnk_08 = a1 + o5;
+    a0->mUnk_0c = a1 + o6;
+    a0->mUnk_1c = a1 + o7;
+    return size + a3 * 2;
+}
 
 s32 func_02081684(struct Unk02081384 *a0, u32 a1, s32 a2) {
     s32 i;
@@ -322,45 +313,34 @@ s32 func_0208179c(s32 a0, s32 a1) {
     return n;
 }
 
-#pragma opt_propagation off
-// non-matching: frame, regs: push of r3-r9 vs r4-r8; the adds of a1 put the sum in r2 vs in the added register itself,
-// with a1 second vs first
+// non-matching: regs
 s32 func_020817cc(struct Unk02081460Z *a0, s32 a1, s32 a2, s32 a3) {
-    s32 o1;
-    s32 o2;
-    s32 o3;
-    s32 o4;
-    s32 o5;
-    s32 o6;
-    s32 o7;
-    s32 o8;
+    u32 size = 0;
+    u32 o1;
+    u32 o2;
+    u32 o3;
+    u32 o4;
+    u32 o5;
+    u32 o6;
+    u32 o7;
+    u32 o8;
 
-    o1 = 0;
-    o1 += a2 << 2;
-    o2 = o1 + (a3 << 2);
-    o3 = o2 + (a3 << 2);
-    o4 = o3 + ((a2 + 1) << 2);
-    o5 = o4 + (a3 << 2);
-    o6 = o5 + (a3 << 3);
-    o7 = o6 + ((a2 + 1) << 1);
-    o8 = o7 + ((a2 + 1) << 1);
+    o1 = reserveSize(&size, a2 * 4);
+    o2 = reserveSize(&size, a3 * 4);
+    o3 = reserveSize(&size, a3 * 4);
+    o4 = reserveSize(&size, (a2 + 1) * 4);
+    o5 = reserveSize(&size, a3 * 4);
+    o6 = reserveSize(&size, a3 * 8);
+    o7 = reserveSize(&size, (a2 + 1) * 2);
+    o8 = reserveSize(&size, (a2 + 1) * 2);
     a0->mUnk_00 = (struct Unk02081844C *) a1;
-    o1 += a1;
-    a0->mUnk_04 = o1;
-    o2 += a1;
-    a0->mUnk_08 = o2;
-    o3 += a1;
-    a0->mUnk_0c = o3;
-    o4 += a1;
-    a0->mUnk_18 = o4;
-    o5 += a1;
-    a0->mUnk_20 = o5;
-    o6 += a1;
-    a0->mUnk_10 = o6;
-    o7 += a1;
-    a0->mUnk_14 = (struct Unk02082678 *) o7;
-    a1 += o8;
-    a0->mUnk_1c = a1;
-    return o8 + (a3 << 1);
+    a0->mUnk_04 = a1 + o1;
+    a0->mUnk_08 = a1 + o2;
+    a0->mUnk_0c = a1 + o3;
+    a0->mUnk_18 = a1 + o4;
+    a0->mUnk_20 = a1 + o5;
+    a0->mUnk_10 = a1 + o6;
+    a0->mUnk_14 = (struct Unk02082678 *) (a1 + o7);
+    a0->mUnk_1c = a1 + o8;
+    return size + a3 * 2;
 }
-#pragma opt_propagation reset

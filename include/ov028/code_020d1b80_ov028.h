@@ -82,13 +82,7 @@ public:
     /* 660 */ u8 pad_660[0x34];
 };
 
-struct Unkov028_020d2ba0 {
-    ~Unkov028_020d2ba0();
-
-    /* 0 */ CDemoContext mUnk_00;
-};
-
-extern Unkov028_020d2ba0 data_ov028_020dd710;
+extern CDemoContext data_ov028_020dd710;
 
 struct Unkov028_020d6becD {
     /* 00 */ u32 mUnk_00;

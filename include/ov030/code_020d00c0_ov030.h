@@ -42,12 +42,6 @@ public:
     /* 9c */ s32 mUnk_9c;
 };
 
-struct Unkov030_020d0940 {
-    ~Unkov030_020d0940();
-
-    /* 0 */ CSignMemoContext mUnk_00;
-};
-
 struct Unkov030_020d05acZ {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 (*mUnk_10)(...);
@@ -127,7 +121,7 @@ extern const struct Unkov030_020d55c4 data_ov030_020d55b8;
 extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
 extern u8 data_ov030_020d5a2c[];
 extern struct Unkov030_020d1564Y *data_ov030_020d5e20;
-extern struct Unkov030_020d0940 data_ov030_020d5e30;
+extern CSignMemoContext data_ov030_020d5e30;
 extern UnkStruct_020d0a8c data_ov030_020d5eec;
 extern class CSignMemoNewState data_ov030_020f1100;
 extern class CSignMemoOverwriteState data_ov030_020f1d9c;

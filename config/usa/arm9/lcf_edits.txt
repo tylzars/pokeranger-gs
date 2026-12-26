@@ -891,7 +891,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$4529 0
+alias func_0200bb50 __arraydtor$4542 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -7619,7 +7619,7 @@ alias func_ov000_020d0610 _Z19func_ov000_020d0610v 0
 alias func_ov000_020d072c _Z19func_ov000_020d072cv 0
 alias func_ov000_020d0848 _Z19func_ov000_020d0848v 0
 alias func_ov000_020d0964 _Z19func_ov000_020d0964v 0
-alias func_ov000_020d0d90 _Z19func_ov000_020d0d90iii 0
+alias func_ov000_020d0d90 _Z19func_ov000_020d0d90jij 0
 alias func_ov000_020d1074 _Z19func_ov000_020d1074Phji 0
 alias func_ov000_020d11c4 _Z19func_ov000_020d11c4Phi 0
 alias func_ov000_020d12d0 _Z19func_ov000_020d12d0i 0
@@ -10814,3 +10814,5 @@ alias data_020a86c0 _ZTV24CActorEffectPokemonSkill 8
 alias data_020a8840 _ZTV12CPlayerGauge 8
 alias _Z13func_02003108ii _Z15func_02003108_jii 0
 alias data_ov032_020d14d4 _ZTV26CDownloadMissionStartScene 8
+
+alias _ZN15CSignMemoObjectD2Ev _ZN17CFieldCaptureLineD2Ev 0

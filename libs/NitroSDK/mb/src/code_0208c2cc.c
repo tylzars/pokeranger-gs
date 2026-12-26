@@ -2,7 +2,7 @@
 
 int OS_GetLockID(void);
 void CpuSet(const void *src, void *dst, u32 control);
-extern CTRDGState gCartridgeWork;
+CTRDGState gCartridgeWork;
 
 void CTRDGi_InitCommon(void) {
     u32 v1;

@@ -149,7 +149,6 @@ struct A1f2c {
     u8 pad2[0xc];
     struct P1f2c e[6];
 };
-// non-matching: order
 void func_ov021_020d1f2c(s32 a0) {
     s32 v2;
     s32 v4;
@@ -182,23 +181,26 @@ void func_ov021_020d1f2c(s32 a0) {
         }
     }
     {
-        s32 i;
-        s8 *d;
-        for (i = 0, d = (s8 *) sp4; i < self->n; i++) {
-            s8 *p = (s8 *) (s32) func_02016808(
-                (struct Unk02016808 *) ((s32) a0 + 0x14), 0, 0x4e,
-                (void *) ((s32) func_0200918c((void *) m, (struct Unk02026704Y *) 0x10000ff, self->e[i].id + 8)),
-                self->e[i].arg);
-            v8 = 0;
-            while (TRUE) {
-                v9 = p[v8];
-                if (v9 == 0) {
-                    break;
+        s32 i = 0;
+        if (i < self->n) {
+            s8 *d = (s8 *) sp4;
+            do {
+                s8 *p = (s8 *) (s32) func_02016808(
+                    (struct Unk02016808 *) ((s32) a0 + 0x14), 0, 0x4e,
+                    (void *) ((s32) func_0200918c((void *) m, (struct Unk02026704Y *) 0x10000ff, self->e[i].id + 8)),
+                    self->e[i].arg);
+                v8 = 0;
+                while (TRUE) {
+                    v9 = p[v8];
+                    if (v9 == 0) {
+                        break;
+                    }
+                    *d++ = v9;
+                    v8++;
                 }
-                *d++ = v9;
-                v8++;
-            }
-            *d = 0;
+                *d = 0;
+                i++;
+            } while (i < self->n);
         }
     }
     func_0208cfc4((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), (const char *) sp4, 0x1f);

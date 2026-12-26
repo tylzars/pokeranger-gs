@@ -231,27 +231,21 @@ struct Unkov028_020d5294G {
     /* 04 */ s32 mUnk_04;
 };
 
-static inline void func_ov028_020d5294_inline(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
-    reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 0x18) | (alpha << 0x10) | misc;
-}
-
 // non-matching: regs, sched
 void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d5294D *v1;
     struct Unkov028_020d5294G *v2;
     s32 v3;
-    s32 v4;
     struct Unkov028_020d5294F *v5;
     struct Unkov028_020d5294F *v6;
     s32 v7;
     s32 v9;
-    s32 v10;
     u16 v11;
-    u16 v12;
-    u16 v13;
-    u16 v14;
+    s16 v12;
+    s16 v13;
+    s16 v14;
     u16 v15;
-    u16 v16;
+    s16 v16;
 
     v1 = mUnk_18;
     if (!v1) {
@@ -259,33 +253,30 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     }
     v2 = v1->mUnk_40;
     v3 = v2->mUnk_04;
-    v4 = v2->mUnk_00 == 2;
-    reg_G3_TEXPLTT_BASE = (u32) ((u16) v3 << 3) >> 4 - v4;
+    G3_TexPlttBase((u16) v3 << 3, v2->mUnk_00);
     v5 = mUnk_18->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v5->mUnk_0c & -0xe0000001 | (v5->mUnk_04 << 0x1a) | 0x40000000 |
                             (v5->mUnk_20 << 0x14) | (v5->mUnk_24 << 0x17) | 0x30000;
-    func_ov028_020d5294_inline(0, 0, 3, mUnk_20, mUnk_0c->mUnk_13c, 0);
-    reg_G3_COLOR = 0x7fff;
+    G3_PolygonAttr(0, 0, 3, mUnk_20, mUnk_0c->mUnk_13c, 0);
+    G3_Color(0x7fff);
     v6 = mUnk_18->mUnk_3c;
     v7 = 8 << v6->mUnk_20;
     v9 = 8 << v6->mUnk_24;
-    v10 = v9 >> 1;
-    v11 = v7 << 0x14 >> 0x10;
-    v12 = (s16) -v10;
     G3_Begin(1);
     v13 = (s16) - (v7 >> 1);
+    v12 = (s16) - (v9 >> 1);
     v14 = (s16) (v7 >> 1);
+    v16 = (s16) (v9 >> 1);
+    v11 = v7 << 0x14 >> 0x10;
     reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v13 | (v12 << 0x10);
-    reg_G3_VTX_16 = 0;
+    G3_Vtx(v13, v12, 0);
     v15 = v9 << 0x14 >> 0x10;
     reg_G3_TEXCOORD = v11;
-    reg_G3_VTX_XY = v14 | (v12 << 0x10);
+    G3_VtxXY(v14, v12);
     reg_G3_TEXCOORD = v11 | (v15 << 0x10);
-    v16 = (s16) v10;
-    reg_G3_VTX_XY = v14 | (v16 << 0x10);
+    G3_VtxXY(v14, v16);
     reg_G3_TEXCOORD = v15 << 0x10;
-    reg_G3_VTX_XY = v13 | (v16 << 0x10);
+    G3_VtxXY(v13, v16);
     G3_End();
     if (!a1) {
         return;

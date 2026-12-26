@@ -88,8 +88,8 @@ void CSignMemoScene::InitGraphics() {
 
 void CSignMemoScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (const char *) data_ov030_020d5a2c, 0x85, __FUNCTION__);
-    mUnk_14 = (CSignMemoContext *) &data_ov030_020d5e30;
-    mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
+    mUnk_14 = &data_ov030_020d5e30;
+    mUnk_10 = (CSignMemoState *) mUnk_14->func_v0(1);
     mUnk_14->mUnk_50 = 1;
     func_v15();
 }

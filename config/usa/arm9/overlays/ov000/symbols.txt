@@ -24,7 +24,7 @@ func_ov000_020d0ba4 kind:function(arm,size=0x28) addr:0x020d0ba4
 _Z19func_ov000_020d0bccj kind:function(arm,size=0x3c) addr:0x020d0bcc
 _Z19func_ov000_020d0c08P17Unkov000_020d0c08 kind:function(arm,size=0x100) addr:0x020d0c08
 _Z19func_ov000_020d0d08jij kind:function(arm,size=0x88,dsprot=0x84) addr:0x020d0d08
-_Z19func_ov000_020d0d90iii kind:function(arm,size=0x90,dsprot=0x8c) addr:0x020d0d90
+_Z19func_ov000_020d0d90jij kind:function(arm,size=0x90,dsprot=0x8c) addr:0x020d0d90
 func_ov000_020d0e20 kind:function(arm,size=0x50,dsprot=0x50) addr:0x020d0e20
 __sinit_ov000_020d0e70 kind:function(arm,size=0x2c) addr:0x020d0e70
 _Z19func_ov000_020d0e9cv kind:function(arm,size=0xb0,dsprot=(0xac,0xc20d)) addr:0x020d0e9c

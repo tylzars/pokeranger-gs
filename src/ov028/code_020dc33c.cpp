@@ -157,7 +157,7 @@ void CGameTitleScene::LoadResource() {
     data_020aa2d4->func_02002960(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *gp;
 
-    gp = (CDemoContext *) (mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710.mUnk_00);
+    gp = (CDemoContext *) (mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710);
     mUnk_10 = (CDemoState *) gp->func_v0(7);
     ((CDemoContext *) mUnk_14)->mUnk_1b4.mUnk_0c = 7;
     func_v14();

@@ -135,7 +135,7 @@ void CDemoScene::LoadResource() {
     v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
     data_020aa2d4->func_02002960(0, (const char *) data_ov028_020dce40, 0xc5, __FUNCTION__);
     mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710;
-    mUnk_10 = (CDemoState *) data_ov028_020dd710.mUnk_00.func_v0(1);
+    mUnk_10 = (CDemoState *) ((CDemoContext *) mUnk_14)->func_v0(1);
     mUnk_14->mUnk_1c0 = 1;
     func_v14();
     v1 *= (s32) func_ov000_020d0514((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d230c, 0) ==

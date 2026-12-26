@@ -106,19 +106,26 @@ void CWaterPlayer::func_v3() {
     func_ov023_020d76e4(&mUnk_918);
 }
 
-// non-matching: regs, sched
+static inline s32 func_ov023_020d69ec_distance(const struct Unkov023_020d7374Y *a, const Unk020031ac *b) {
+    return a->mUnk_00 - b->mUnk_00;
+}
+
+static inline void func_ov023_020d69ec_setPosition(struct Unkov023_020d69ec *a0, s32 x, s32 y) {
+    a0->mUnk_b0 = 1;
+    a0->mUnk_c4 = x;
+    a0->mUnk_c8 = y;
+}
+
 void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y *a1) {
     Unk020031ac *v1;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v2;
     s32 v6;
+    s32 v2;
+    s32 v7;
 
     v1 = ((CActor *) a0)->func_v11();
-    v2 = a1->mUnk_00;
-    v2 -= v1->mUnk_00;
+    v2 = func_ov023_020d69ec_distance(a1, v1);
     if (a0->mUnk_1d8 & 0x800000) {
         v3 = a0->mUnk_738;
         v4 = a0->mUnk_718;
@@ -126,19 +133,13 @@ void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y
         v3 = v1->mUnk_04;
         v4 = a0->mUnk_720;
     }
-    v5 = v2 < 0 ? -v2 : v2;
-    v7 = a0->mUnk_1f0;
     v3 += v4;
+    v7 = a0->mUnk_1f0;
     v6 = 0;
-    if (v5 >= v7 / 2) {
-        if (v2 <= 0) {
-            v7 = -v7;
-        }
-        v6 = v7;
+    if ((v2 < 0 ? -v2 : v2) >= v7 / 2) {
+        v6 = v2 <= 0 ? -v7 : v7;
     }
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v1->mUnk_00 + v6;
-    a0->mUnk_c8 = v3;
+    func_ov023_020d69ec_setPosition(a0, v1->mUnk_00 + v6, v3);
 }
 
 struct Unkov023_020d8124B_2 {
@@ -195,8 +196,8 @@ struct Unkov023_020d8124_2 {
     /* 148 */ struct Unkov023_020d8124B_2 mUnk_148;
 };
 
-// non-matching: regs, order
 s32 CWaterPlayer::func_ov023_020d6a74() {
+    CWaterContext *d;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -225,17 +226,18 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         mUnk_148.mUnk_28 = FX_CosIdx(mUnk_148.mUnk_22);
         v5 = mUnk_738 + mUnk_73c;
         mUnk_738 = v5;
-        v6 = v5 - data_ov023_020da470.mUnk_ad4;
+        d = &data_ov023_020d9470;
+        v6 = mUnk_738 - data_ov023_020da470.mUnk_ad4;
         if (data_ov023_020da470.mUnk_860 != 0) {
             v6 = -v6;
         }
-        if (v6 >= 0) {
-            mUnk_33c = 0;
-            v1 = -1;
-        } else {
-            mUnk_73c = data_ov023_020d9470.mUnk_1ad4 - v5;
+        if (v6 < 0) {
+            mUnk_73c = d->mUnk_1ad4 - v5;
             mUnk_33c = 3;
             v1 = 1;
+        } else {
+            mUnk_33c = 0;
+            v1 = -1;
         }
         mUnk_718 = 0;
         v7 = mUnk_738;

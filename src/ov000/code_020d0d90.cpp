@@ -7,30 +7,26 @@
 #include "code_02076e84.h"
 #include "registers.h"
 
-#pragma opt_propagation off
 const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-// non-matching: regs, order
-s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
-    u32 b[4];
-    u8 *p;
-    u32 base;
-
-    p = DSProt_BSS;
-    base = (u32) (p + 0x1600);
-    a0 -= base;
-    a0 += (u32) a1 >> 20;
-    a2 -= base;
-    b[0] = a0 ^ a2;
-    b[1] = a2 ^ (((u32) a0 << 8) | ((u32) a0 >> 24));
-    b[2] = a2 ^ (((u32) a0 << 16) | ((u32) a0 >> 16));
-    b[3] = a2 ^ (((u32) a0 << 24) | ((u32) a0 >> 8));
-    a1 -= 0x1600;
-    func_ov000_020d1a18((u8 *) b, (u8 *) a1, (u8 *) a1, a2);
-    func_ov000_020d0ba4(a1, a2);
-    return a0 + base;
+static inline u32 func_ov000_020d0d90_inline(u32 a0, u32 a1) {
+    return (a0 << a1) | (a0 >> (0x20 - a1));
 }
-#pragma opt_propagation reset
+
+s32 func_ov000_020d0d90(u32 a0, s32 a1, u32 a2) {
+    struct Unkov000_020d0d08Z b0;
+
+    a0 -= (u32) &DSProt_BSS + 0x1600;
+    a0 += (u32) a1 >> 20;
+    a2 -= (u32) &DSProt_BSS + 0x1600;
+    b0.mUnk_00 = a0 ^ a2;
+    b0.mUnk_04 = a2 ^ func_ov000_020d0d90_inline(a0, 8);
+    b0.mUnk_08 = a2 ^ func_ov000_020d0d90_inline(a0, 0x10);
+    b0.mUnk_0c = a2 ^ func_ov000_020d0d90_inline(a0, 0x18);
+    func_ov000_020d1a18((u8 *) &b0, (u8 *) (a1 - 0x1600), (u8 *) (a1 - 0x1600), a2);
+    func_ov000_020d0ba4(a1 - 0x1600, a2);
+    return a0 + ((u32) &DSProt_BSS + 0x1600);
+}
 
 static inline s32 func_ov000_020d0e9c_inline(u8 *a0) {
     for (s32 v9 = 0; v9 < 6; v9++, a0++) {
@@ -93,16 +89,19 @@ s32 func_ov000_020d0f4c(void) {
 }
 
 #pragma opt_propagation off
-// non-matching: size
 void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2) {
     u8 b[8];
-    s32 i;
-    u16 ex;
+    vu8 *io;
+    u8 cmd;
     u32 r;
-    u32 n;
     u32 ctrl;
     s32 off;
+    u16 ex;
     u32 page;
+    u32 data;
+    s32 i;
+    u8 *p;
+    u32 n;
     u32 d;
 
     r = 1;
@@ -110,33 +109,36 @@ void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2) {
     r <<= 26;
     n = 5;
     reg_MI_EXMEMCNT &= ~0x800;
-    ctrl = *(u32 *) ((((*(vu8 *) (r + 0x4000) & 1) + 5 << 18) - 0xd) << 5);
+    ctrl = (*(u32 *) ((((*(vu8 *) (r + 0x4000) & 1) + 5 << 18) - 0xd) << 5) & ~0x7000000) | 0xa1000000;
     off = -(s32) (a1 & (0x204 - n));
-    ctrl = (ctrl & ~0x7000000) | 0xa1000000;
     while (*(vu32 *) (r + 0x1a4) & 0x80000000) {
     }
     *(vu8 *) (r + 0x1a1) = 0x80;
+    p = b;
     i = 0;
     do {
-        b[i] = *(&reg_MI_MCCMD0_B0 + i);
+        *p++ = *(&reg_MI_MCCMD0_B0 + i);
         i++;
     } while (i < 8);
+    a1 += off;
     if (off < a2) {
-        a1 += off;
         page = a1 >> 8;
+        data = r + 0x100000;
+        cmd = 0xb7;
+        io = (vu8 *) 0x04000000;
         do {
-            reg_MI_MCCMD0_B0 = 0xb7;
-            reg_MI_MCCMD0_B1 = a1 >> 24;
-            reg_MI_MCCMD0_B2 = a1 >> 16;
-            reg_MI_MCCMD0_B3 = page;
-            reg_MI_MCCMD1_B0 = a1;
-            reg_MI_MCCMD1_B1 = 0;
-            reg_MI_MCCMD1_B2 = 0;
-            reg_MI_MCCMD1_B3 = 0;
+            io[0x1a8] = cmd;
+            io[0x1a8 + 1] = a1 >> 24;
+            io[0x1a8 + 2] = a1 >> 16;
+            io[0x1a8 + 3] = page;
+            io[0x1a8 + 4] = a1;
+            io[0x1a8 + 5] = 0;
+            io[0x1a8 + 6] = 0;
+            io[0x1a8 + 7] = 0;
             *(vu32 *) (r + 0x1a4) = ctrl;
             do {
                 if (*(vu32 *) (r + 0x1a4) & 0x800000) {
-                    d = *(vu32 *) (r + 0x100010);
+                    d = *(vu32 *) (data + 0x10);
                     if (off >= 0 && off < a2) {
                         *(u32 *) (a0 + off) = d;
                     }
@@ -147,9 +149,10 @@ void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2) {
             a1 += 0x200;
         } while (off < a2);
     }
+    p = b;
     i = 0;
     do {
-        *(&reg_MI_MCCMD0_B0 + i) = b[i];
+        *(&reg_MI_MCCMD0_B0 + i) = *p++;
         i++;
     } while (i < 8);
     *(vu16 *) (r + 0x204) = ex;
@@ -363,9 +366,8 @@ s32 func_ov000_020d1740(u32 *a0) {
     return 0;
 }
 
-// non-matching: regs, sched
 s32 func_ov000_020d1778(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
-    u32 v1;
+    unsigned long v1;
     u8 b0[256];
 
     if ((a3 & 3) != 0) {
@@ -373,32 +375,24 @@ s32 func_ov000_020d1778(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
     }
     func_ov000_020d1740((u32 *) b0);
     for (v1 = 0; v1 < a3; v1 += 4) {
-        u8 *v3 = a1 + v1;
-        s32 v4 = func_ov000_020d0bcc(*(u32 *) (a1 + v1));
-        switch (v4) {
+        switch (func_ov000_020d0bcc(*(u32 *) &a1[v1])) {
             case 1:
             case 2: {
-                u32 v9 = *(u32 *) v3;
-                *(u32 *) (a2 + v1) = v9;
+                u32 v9 = *(u32 *) &a2[v1] = *(u32 *) &a1[v1];
                 a0->mUnk_00 += ((v9 & 0xff000000) ^ 0x1000000) >> 0x18;
-                *(u32 *) (a2 + v1) = (v9 & 0xff000000) ^ 0x1000000 | (v9 & -0xff000001) + 0x582 & -0xff000001;
-                break;
-            }
+                *(u32 *) &a2[v1] = (v9 & 0xff000000) ^ 0x1000000 | (v9 & -0xff000001) + 0x582 & -0xff000001;
+            } break;
             case 3:
-                *(u32 *) v3 ^= 0x1000000;
-            default: {
-                u32 v6 = v3[0] ^ func_ov000_020d16e8(a0);
-                u8 *v5 = a2 + v1;
-                a0->mUnk_00 = v6;
-                a2[v1] = v6;
-                a0->mUnk_00 = v3[1] ^ func_ov000_020d16e8(a0);
-                v5[1] = a0->mUnk_00;
-                v5[2] = b0[v3[2]];
-                u32 v8 = v3[3];
-                v5[3] = v8;
-                a0->mUnk_00 = a0->mUnk_00 * v5[2] - v8;
+                *(u32 *) &a1[v1] ^= 0x1000000;
+            default:
+                a0->mUnk_00 = a1[v1] ^ func_ov000_020d16e8(a0);
+                a2[v1] = a0->mUnk_00;
+                a0->mUnk_00 = a1[v1 + 1] ^ func_ov000_020d16e8(a0);
+                a2[v1 + 1] = a0->mUnk_00;
+                a2[v1 + 2] = b0[a1[v1 + 2]];
+                a2[v1 + 3] = a1[v1 + 3];
+                a0->mUnk_00 = a0->mUnk_00 * a2[v1 + 2] - a2[v1 + 3];
                 break;
-            }
         }
     }
     return 0;
@@ -418,9 +412,8 @@ static inline void func_ov000_020d1890_inline(struct Unkov000_020d16e8 *a0, u8 *
     a2[3] = a1[3];
 }
 
-// non-matching: regs
 s32 func_ov000_020d1890(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
-    u32 v1;
+    unsigned long v1;
     u8 b0[256];
 
     if ((a3 & 3) != 0) {
@@ -428,20 +421,19 @@ s32 func_ov000_020d1890(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3) {
     }
     func_ov000_020d1740((u32 *) b0);
     for (v1 = 0; v1 < a3; v1 += 4) {
-        u8 *v3 = a1 + v1;
-        u32 v2 = *(u32 *) v3;
+        u32 v2 = *(u32 *) &a1[v1];
         switch (func_ov000_020d0bcc(v2)) {
             case 1:
             case 3:
                 a0->mUnk_00 += v2 >> 0x18;
-                *(u32 *) (a2 + v1) = (v2 & 0xff000000) ^ 0x1000000 | (v2 & -0xff000001) + 0xfffffa7e & -0xff000001;
+                *(u32 *) (&a2[v1]) = (v2 & 0xff000000) ^ 0x1000000 | (v2 & -0xff000001) + 0xfffffa7e & -0xff000001;
                 break;
             case 2:
-                func_ov000_020d1890_inline(a0, v3, a2 + v1, b0);
-                *(u32 *) v3 ^= 0x1000000;
+                func_ov000_020d1890_inline(a0, &a1[v1], &a2[v1], b0);
+                *(u32 *) &a1[v1] ^= 0x1000000;
                 break;
             default:
-                func_ov000_020d1890_inline(a0, v3, a2 + v1, b0);
+                func_ov000_020d1890_inline(a0, &a1[v1], &a2[v1], b0);
                 break;
         }
     }

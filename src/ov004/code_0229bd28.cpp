@@ -172,7 +172,6 @@ s32 func_ov004_0229c04c(s32 a0) {
     return v1 / 3 << 2;
 }
 
-// non-matching: frame, regs, order
 s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
     s32 v4;
     s32 v5;
@@ -187,16 +186,19 @@ s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
         if (a2 < 2) {
             b0[1] = 0;
         }
-        s32 c2 = b0[2], c0 = b0[0], c1 = b0[1];
-        s32 i3 = ((c2 >> 6) | (c1 << 2)) & 0x3f;
-        s32 i4 = c2 & 0x3f;
-        a0->mUnk_00 = data_ov004_022affcc[(c0 >> 2) & 0xff];
-        a0->mUnk_01 = data_ov004_022affcc[((c1 >> 4) | (c0 << 4)) & 0x3f];
+        {
+            s32 i0 = (b0[0] >> 2) & 0xff;
+            s32 i1 = ((b0[0] << 4) | (b0[1] >> 4)) & 0x3f;
+            s32 i2 = ((b0[1] << 2) | (b0[2] >> 6)) & 0x3f;
+            s32 i3 = b0[2] & 0x3f;
+            a0->mUnk_00 = data_ov004_022affcc[i0];
+            a0->mUnk_01 = data_ov004_022affcc[i1];
+            a0->mUnk_02 = v5 > 1 ? data_ov004_022affcc[i2] : 0x2a;
+            a0->mUnk_03 = v5 > 2 ? data_ov004_022affcc[i3] : 0x2a;
+        }
         v2 += v5;
-        a0->mUnk_02 = v5 > 1 ? data_ov004_022affcc[i3] : 0x2a;
-        a0->mUnk_03 = v5 > 2 ? data_ov004_022affcc[i4] : 0x2a;
-        v4 += 4;
         a0++;
+        v4 += 4;
         a2 -= v5;
         if (a2 == 0) {
             break;

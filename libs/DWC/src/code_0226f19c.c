@@ -110,14 +110,20 @@ struct Unkov004_0226f1b0F {
 
 static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) {
     volatile struct Unkov004_022ef354_2 *work = *(struct Unkov004_022ef354_2 *volatile *) data_ov004_022ef354;
+    u16 id;
     BOOL found = 0;
     u32 i;
 
-    for (i = 0; i < (u32) work->mUnk_1a88; i++) {
-        if (work->mUnk_1a68[i] == entry->mUnk_48) {
-            found = 1;
-            break;
-        }
+    i = 0;
+    if (i < (u32) work->mUnk_1a88) {
+        id = entry->mUnk_48;
+        do {
+            if (id == work->mUnk_1a68[i]) {
+                found = 1;
+                break;
+            }
+            i++;
+        } while (i < (u32) work->mUnk_1a88);
     }
     return found;
 }

@@ -285,15 +285,11 @@ s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 
     return *a1 > 0;
 }
 
-static inline s32 func_02082964_inline(s32 v) {
-    return v >= 0 ? v : -v;
+static inline s32 func_02082964_inline(struct Unk02082c54B *a0, s32 a1, s32 a2) {
+    return (a0->mUnk_00 - a1 >= 0 ? a0->mUnk_00 - a1 : -(a0->mUnk_00 - a1)) +
+           (a0->mUnk_02 - a2 >= 0 ? a0->mUnk_02 - a2 : -(a0->mUnk_02 - a2));
 }
 
-static inline s32 func_02082964_inline2(s32 x0, s32 y0, s32 x1, s32 y1) {
-    return func_02082964_inline(x1 - x0) + func_02082964_inline(y1 - y0);
-}
-
-// non-matching: frame, regs, order
 s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 a5, struct Unk02081844C *a6) {
     s32 n;
     s32 i;
@@ -325,9 +321,9 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 
                 }
             } else {
                 s16 x0 = prev.mUnk_00;
-                s32 y0 = prev.mUnk_02;
+                s16 y0 = prev.mUnk_02;
 
-                if (func_02082964_inline2(x0, y0, point->mUnk_00, point->mUnk_02) >= 6) {
+                if (func_02082964_inline(point, x0, y0) >= 6) {
                     if (isFirst) {
                         if (i + 1 < count && !func_020827bc_inline(&point[1])) {
                             s16 turn = angle - FX_Atan2Idx(point[1].mUnk_02 - point->mUnk_02 << 0xc,

@@ -51,8 +51,6 @@ void SND_CommandInit(void) {
 // non-matching: regs, sched
 const SNDCommand *SND_RecvCommandReply(u32 a0) {
     s32 v1;
-    s32 v2;
-    s32 v3;
     SNDCommand *v4;
     SNDCommand *v5;
     SNDCommand *v6;
@@ -68,11 +66,9 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
         OS_RestoreInterrupts(v1);
         return (const SNDCommand *) (0);
     }
-    v2 = sCommandFreeList.mUnk_14;
-    v3 = v2 + 1;
-    v4 = data_020c6944[v2];
-    sCommandFreeList.mUnk_14 = v3;
-    if (v3 > 8) {
+    v4 = data_020c6944[sCommandFreeList.mUnk_14];
+    sCommandFreeList.mUnk_14++;
+    if (sCommandFreeList.mUnk_14 > 8) {
         sCommandFreeList.mUnk_14 = 0;
     }
     for (v5 = v4; v5->mNext; v5 = v5->mNext) {
