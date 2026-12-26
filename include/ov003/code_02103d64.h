@@ -11,7 +11,6 @@ struct Unk01ff8050B;
 struct Unkov003_02104950Z;
 struct Unkov003_0210dae4Y;
 struct Unkov003_0210dae4Z;
-struct Unkov003_0210dbccZ;
 struct Unkov003_0211099c;
 struct Unkov003_02111550;
 struct Unkov003_0211159cZ;
@@ -163,26 +162,6 @@ struct Unkov003_0210dae4Y {
 struct Unkov003_0210dae4Z {
     /* 00 */ s32 pad_00[23];
     /* 5c */ s32 mUnk_5c;
-};
-
-struct Unkov003_0210dbccZ {
-    s32 func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov003_0210dbcc(s32 a1);
-    void func_ov003_0210de04();
-    /* 000 */ struct Unkov003_0210de04Z *mUnk_00;
-    /* 004 */ u8 pad_04[0x1c];
-    /* 020 */ UnkStruct_020126e4 mUnk_20;
-    /* 0b0 */ u8 pad_b0[0x138];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ u8 pad_1ec[0x90];
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ u8 pad_280[0x2c];
-    /* 2ac */ s32 mUnk_2ac;
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ u8 pad_2b4[0xc];
-    /* 2c0 */ class CActorIcon mUnk_2c0;
-    /* 698 */ u8 pad_698[0x20];
-    /* 6b8 */ u8 mUnk_6b8[0x1d4];
 };
 
 struct Unkov003_0211099c {

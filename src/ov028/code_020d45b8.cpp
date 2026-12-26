@@ -257,16 +257,15 @@ void CDemoObject::func_ov028_020d4da8(s32 a1, s32 a2) {
     mUnk_1d4 = 8;
 }
 
-void Unkov028_020d3228::func_ov028_020d4dec(s32 a1, s32 a2) {
-    CDemoObject *a0 = (CDemoObject *) this;
+void CDemoObject::func_ov028_020d4dec(s32 a1, s32 a2) {
     if (a2 == 0) {
-        a0->mUnk_1dc = a1;
+        mUnk_1dc = a1;
         return;
     }
-    a0->mUnk_450 = 0;
-    a0->mUnk_454 = a2;
-    a0->mUnk_458 = a0->mUnk_1dc;
-    a0->mUnk_45c = a1;
+    mUnk_450 = 0;
+    mUnk_454 = a2;
+    mUnk_458 = mUnk_1dc;
+    mUnk_45c = a1;
 }
 
 void CDemoObject::func_ov028_020d4e14() {

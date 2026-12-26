@@ -496,7 +496,7 @@ s32 func_ov003_0210479c(void) {
 s32 func_ov003_021047bc(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    ((Unkov003_0210dbccZ *) &data_ov003_02123148->mUnk_18)->func_ov003_0210dbcc(args[0]);
+    data_ov003_02123148->mUnk_18.func_ov003_0210dbcc(args[0]);
     return 0;
 }
 

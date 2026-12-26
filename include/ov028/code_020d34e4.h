@@ -29,7 +29,7 @@ public:
     virtual void func_v3();
     virtual CActor *func_v8();
     s32 func_ov028_020d3e2c();
-    void *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
+    class CDemoObject *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d42a8();
     CDemoObject *func_ov028_020d44ec(s32 a1, s32 a2);
@@ -108,6 +108,7 @@ public:
     void func_ov028_020d4788();
     void func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3);
     void func_ov028_020d4da8(s32 a1, s32 a2);
+    void func_ov028_020d4dec(s32 a1, s32 a2);
 
     /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;

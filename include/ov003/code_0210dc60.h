@@ -10,7 +10,6 @@ class CSkyPlayer;
 class CSkyEnemyObject;
 struct Unkov003_0210caf0;
 struct Unkov003_0210dae4Y;
-struct Unkov003_0210dbccZ;
 struct Unkov003_0210df78;
 struct Unkov003_0210df78B;
 struct Unkov003_0210e164B;

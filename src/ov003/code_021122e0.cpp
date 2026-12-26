@@ -117,7 +117,7 @@ void CSkyShotObject::func_ov003_02112524() {
     if (func_ov003_021126e8(&v3->mUnk_18) != 1) {
         return;
     }
-    ((Unkov003_0210dbccZ *) &v3->mUnk_18)->func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
 }
 
 void func_ov003_0211259c(void) {}
@@ -159,7 +159,7 @@ void CSkyShotObject::func_ov003_021125ec() {
         return;
     }
     mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;
-    ((Unkov003_0210dbccZ *) &v3->mUnk_18)->func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
+    v3->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
     func_v7();
 }
 

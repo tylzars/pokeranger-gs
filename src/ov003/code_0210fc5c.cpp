@@ -129,7 +129,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
             Vec3 a = mUnk_1dc;
 
             if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650() == 1) {
-                ((Unkov003_0210dbccZ *) ((u8 *) data_ov003_02123148 + 0x18))->func_ov003_0210d4b4(0, 0, 0x3c, 5);
+                data_ov003_02123148->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, 5);
             }
             a.z += mUnk_76c;
             func_ov003_0210fd6c_inline(this, a);

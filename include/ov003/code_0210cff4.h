@@ -21,7 +21,6 @@ struct Unkov003_0210d99c;
 struct Unkov003_0210daacY;
 struct Unkov003_0210daacZ;
 struct Unkov003_0210dae4Y;
-struct Unkov003_0210dbccZ;
 
 struct Unkov003_0210d938Y {
     s32 func_ov003_0210d938(struct Unkov003_0210d938Z *a1, s32 a2);

@@ -11,7 +11,6 @@ class IDrawableListener;
 struct Unk01ff8050B;
 class CDemoColorFilter;
 struct Unkov028_020d2e74;
-struct Unkov028_020d3228;
 
 class CDemoColorFilter {
 public:
@@ -41,69 +40,11 @@ public:
     /* 18 */ CDraw mUnk_18[2];
 };
 
-struct Unkov028_020d3228 {
-    void func_ov028_020d4dec(s32 a1, s32 a2);
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x10];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0xc];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x88];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0x38];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x20];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x2];
-    /* 16a */ u16 mUnk_16a;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x60];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x8];
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ u8 pad_200[0x20];
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ u16 mUnk_228;
-    /* 22a */ u16 mUnk_22a;
-    /* 22c */ u8 pad_22c[0x224];
-    /* 450 */ s32 mUnk_450;
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ s32 mUnk_45c;
-    /* 460 */ s32 mUnk_460;
-    /* 464 */ s32 mUnk_464;
-    /* 468 */ s32 mUnk_468;
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ u16 mUnk_470;
-    /* 472 */ u16 mUnk_472;
-    /* 474 */ u16 mUnk_474;
-    /* 476 */ u16 mUnk_476;
-    /* 478 */ s32 mUnk_478;
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ s32 mUnk_480;
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ s32 mUnk_488;
-};
-
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
 
 void func_ov028_020d2d58(s32 *a0);
 void func_ov028_020d31b0(s32 a0);
-void *func_ov028_020d3228(s32 a0);
+class CDemoObject *func_ov028_020d3228(s32 a0);
 s32 func_ov028_020d3280(struct UnkS32x5 *a0);
 s32 func_ov028_020d329c(struct UnkS32x5 *a0);
 s32 func_ov028_020d32b8(s32 *a0);

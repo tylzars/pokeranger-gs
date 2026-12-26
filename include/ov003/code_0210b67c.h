@@ -102,6 +102,9 @@ public:
     void func_ov003_0210d1f0();
     void func_ov003_0210d288(struct UnkS32x2 *a1, s32 a2, s32 a3);
     void func_ov003_0210d338();
+    s32 func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov003_0210dbcc(s32 a1);
+    void func_ov003_0210de04();
     void func_ov003_0210d69c();
     void func_ov003_0210c32c();
     void func_ov003_0210c534();
