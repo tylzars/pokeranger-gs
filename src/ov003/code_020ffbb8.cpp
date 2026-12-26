@@ -306,22 +306,22 @@ void CSkyScene::func_v3() {
 }
 
 void CSkyScene::func_ov003_0210029c() {
-    Unk0200ce64 *v1;
+    CRenderer *v1;
     CSkyContext *v2;
     CSkyState *v3;
 
     v1 = (&data_020ab4a0);
     v2 = mUnk_14;
     G3X_Reset();
-    func_0200ce88(v1);
-    ((Unk0200ce64 *) v1)->func_0200cee4((Unk0200d0a8 *) ((s32 *) v2 + 1));
+    v1->func_0200ce88();
+    ((CRenderer *) v1)->func_0200cee4((Unk0200d0a8 *) ((s32 *) v2 + 1));
     v2->func_v2();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }
-    func_0200cf88(v1);
-    func_0200cef8(v1);
+    v1->func_0200cf88();
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

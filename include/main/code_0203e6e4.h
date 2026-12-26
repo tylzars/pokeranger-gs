@@ -37,7 +37,7 @@ struct Unk02004360;
 struct Unk02009064;
 struct Unk0200a910;
 struct CG2DCell;
-struct Unk0200ce64;
+class CRenderer;
 struct Unk0200cef8;
 struct Unk0200d080;
 struct Unk02010668;
@@ -1475,7 +1475,7 @@ struct Unkov002_02117a58Z {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-extern struct Unk0200ce64 data_020ab4a0;
+extern class CRenderer data_020ab4a0;
 
 void func_0203e6e4(s32 a0);
 s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3);

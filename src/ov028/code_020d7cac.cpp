@@ -1746,7 +1746,7 @@ void CDemoWave::func_v5() {
     if (data_ov028_020dd700->mUnk_65c != 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CDemoWave::func_v2(s32 a1, UnkS32x2 *a2) {
@@ -1880,7 +1880,7 @@ void CDemoCloud::func_v5() {
     if (data_ov028_020dd700->mUnk_65c != 1) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {

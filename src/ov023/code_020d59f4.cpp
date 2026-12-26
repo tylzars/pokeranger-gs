@@ -127,7 +127,7 @@ void CWaterActor::func_v3() {
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
     func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, (s32) a0->CActor::func_v21(), v5);
-    func_0200ce9c(&data_020ab4a0, &a0->mUnk_214);
+    data_020ab4a0.func_0200ce9c(&a0->mUnk_214);
 }
 
 void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3) {

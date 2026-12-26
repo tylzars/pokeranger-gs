@@ -313,7 +313,7 @@ void func_ov023_020d7668(Unkov023_020d7668 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_ov023_020d76e4(void *a0) {
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
 s32 CWaterGauge::func_v2(s32 a1, UnkS32x2 *a2) {

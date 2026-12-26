@@ -263,7 +263,7 @@ void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
     } else if (a1 >= 2) {
         a0->mUnk_18 = data_ov003_02119688[a0->mUnk_1c];
     }
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
 s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -299,7 +299,7 @@ void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0) {
     a0->mUnk_14 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2];
     v1 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2 + 1];
     a0->mUnk_18 = v1;
-    ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &FX_SinCosTable_));
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, UnkS32x2 *a2) {

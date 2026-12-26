@@ -1081,7 +1081,7 @@ void func_ov003_020e60dc(s32 a0) {
     if (v1 != 0) {
         v1 += 0x30;
     }
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) v1);
+    data_020ab4a0.func_0200ce9c((CDrawable *) v1);
 }
 
 s32 CCaptureStylerLine::func_v2(s32 a1, struct UnkS32x2 *a2) {

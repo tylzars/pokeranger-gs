@@ -364,7 +364,7 @@ void CDemoActor::func_v3() {
         if (v12 < 0x1000) {
             return;
         }
-        func_0200ce9c(&data_020ab4a0, &mUnk_200);
+        data_020ab4a0.func_0200ce9c(&mUnk_200);
         return;
     }
     CActor::func_v3();

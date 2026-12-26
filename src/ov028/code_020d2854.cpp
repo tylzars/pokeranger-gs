@@ -255,8 +255,8 @@ void func_ov028_020d2d58(s32 *a0) {
     if ((*a0 & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) (a0 + 6));
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) (a0 + 12));
+    data_020ab4a0.func_0200ce9c((CDrawable *) (a0 + 6));
+    data_020ab4a0.func_0200ce9c((CDrawable *) (a0 + 12));
 }
 
 s32 CDemoColorFilter::CDraw::func_v2(s32 a1, UnkS32x2 *a2) {

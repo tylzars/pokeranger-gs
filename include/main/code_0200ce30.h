@@ -10,7 +10,6 @@
 #include "main/code_02022000.h"
 
 struct Unk01ff8050B;
-struct Unk0200ce64;
 class CDrawable;
 struct Unk0200cef8;
 struct Unk0200d01cB;
@@ -25,17 +24,6 @@ class CNCERFile;
 class CNSCRFile;
 class CNANRFile;
 struct Unkov003_020e7e10Z;
-
-struct Unk0200ce64 {
-    void func_0200cee4(struct Unk0200d0a8 *a1);
-    void func_0200cf7c();
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ class CDrawable *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0200d0a8 *mUnk_14;
-};
 
 struct Unkov003_020e7e10Z {
     /* 0 */ s32 mUnk_00;
@@ -122,18 +110,21 @@ class CRenderer : public IDrawableListener {
 public:
     CRenderer() : mUnk_04(0), mUnk_08(NULL), mUnk_0c(1), mUnk_10(0), mUnk_14(0) {}
     virtual void func_v0();
+    ~CRenderer();
+    void func_0200ce64();
+    CRenderer *func_0200ce88();
+    void func_0200ce9c(class CDrawable *a1);
+    void func_0200cef8();
+    void func_0200cf88();
+    void func_0200d018();
+    void func_0200cee4(struct Unk0200d0a8 *a1);
+    void func_0200cf7c();
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ class CDrawable *mUnk_04;
     /* 08 */ struct Unk0200d01cB *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0200d078 {
-    ~Unk0200d078();
-
-    /* 00 */ CRenderer mUnk_00;
+    /* 14 */ struct Unk0200d0a8 *mUnk_14;
 };
 
 struct Unk02002330_3 {
@@ -155,13 +146,7 @@ struct Unk020b61d4 {
     /* 04 */ u8 pad_04[0x24];
 };
 
-void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);
-struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0);
-void func_0200ce9c(struct Unk0200ce64 *a0, CDrawable *a1);
-void func_0200cef8(struct Unk0200ce64 *a0);
-void func_0200cf88(struct Unk0200ce64 *a0);
-void func_0200d018(struct Unk0200ce64 *a0);
 void func_0200d078(void);
 void func_0200d080(struct Unk0200d080 *a0);
 void func_0200d0a8(struct Unk0200d0a8 *a0);

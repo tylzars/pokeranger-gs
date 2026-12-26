@@ -272,7 +272,7 @@ void CWaterScene::func_v3() {
 s32 func_02071960(...);
 
 void CWaterScene::func_ov023_020d053c() {
-    Unk0200ce64 *v1;
+    CRenderer *v1;
     CWaterContext *v2;
     CWaterState *v3;
     void *v4;
@@ -282,8 +282,8 @@ void CWaterScene::func_ov023_020d053c() {
     v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
-    func_0200ce88(v1);
-    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
+    v1->func_0200ce88();
+    ((CRenderer *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
     v2->func_ov023_020d0ca8();
     v3 = mUnk_10;
     if (v3) {
@@ -300,7 +300,7 @@ void CWaterScene::func_ov023_020d053c() {
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     func_0200d0a8((struct Unk0200d0a8 *) &v2->mUnk_04);
     reg_G3_MTX_STORE = 0;
-    func_0200cef8(v1);
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

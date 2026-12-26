@@ -3152,7 +3152,7 @@ void CFieldColorFilter::func_ov002_020daca0() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CFieldColorFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {

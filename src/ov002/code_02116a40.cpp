@@ -221,16 +221,16 @@ void CReleaseScene::func_v3() {
 
     mUnk_64.func_020182e8();
     data_020b4da4.func_0201dd18();
-    func_0200ce88(&data_020ab4a0);
+    data_020ab4a0.func_0200ce88();
     G3X_Reset();
-    func_0200cf88(&data_020ab4a0);
+    data_020ab4a0.func_0200cf88();
     G3_PushMtx();
     v1 = &mUnk_25e8;
     v1->func_v3();
     data_020bd31c->func_02059f14();
     data_020b7b38.func_02041d28();
     data_020ab4a0.func_0200cf7c();
-    func_0200d018(&data_020ab4a0);
+    data_020ab4a0.func_0200d018();
     G3_PopMtx(1);
     reg_G3_SWAP_BUFFERS = 1;
 }

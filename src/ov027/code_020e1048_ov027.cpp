@@ -389,9 +389,9 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
 
 void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
     G3X_Reset();
-    func_0200ce88(&data_020ab4a0);
-    func_0200cf88(&data_020ab4a0);
-    func_0200cef8(&data_020ab4a0);
+    data_020ab4a0.func_0200ce88();
+    data_020ab4a0.func_0200cf88();
+    data_020ab4a0.func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
@@ -400,15 +400,15 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
         return;
     }
     G3X_Reset();
-    func_0200ce88((struct Unk0200ce64 *) ((s32) &data_020ab4a0));
-    func_0200cf88(&data_020ab4a0);
+    ((CRenderer *) ((s32) &data_020ab4a0))->func_0200ce88();
+    data_020ab4a0.func_0200cf88();
     if (func_ov027_020e24ac(1)) {
         mUnk_54->func_v3();
     }
     if (func_ov027_020e24ac(8)) {
         mUnk_78->func_v3();
     }
-    func_0200cef8((struct Unk0200ce64 *) ((s32) &data_020ab4a0));
+    ((CRenderer *) ((s32) &data_020ab4a0))->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

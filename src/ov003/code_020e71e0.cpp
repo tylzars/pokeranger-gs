@@ -129,7 +129,7 @@ s32 func_ov003_020e7380(s32 a0, s32 a1) {
 }
 
 void func_ov003_020e7448(Unk0200cef8 *a0) {
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
 s32 CCaptureCircle::func_v2(s32 a1, UnkS32x2 *a2) {
@@ -261,5 +261,5 @@ void func_ov003_020e78c8(Unkov003_020e78c8Z *a0) {
 }
 
 void func_ov003_020e78f4(void *a0) {
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }

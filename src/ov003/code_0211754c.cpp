@@ -416,7 +416,7 @@ void CSkyGameScene::func_v3() {
 }
 
 void CSkyGameScene::func_ov003_02117ed0() {
-    Unk0200ce64 *v1;
+    CRenderer *v1;
     CSkyContext *v2;
     CSkyState *v3;
     s32 v4;
@@ -425,20 +425,20 @@ void CSkyGameScene::func_ov003_02117ed0() {
     v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
-    func_0200ce88(v1);
-    ((Unk0200ce64 *) v1)->func_0200cee4((Unk0200d0a8 *) &v2->mUnk_04);
+    v1->func_0200ce88();
+    ((CRenderer *) v1)->func_0200cee4((Unk0200d0a8 *) &v2->mUnk_04);
     v2->func_v2();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }
-    func_0200cf88(v1);
+    v1->func_0200cf88();
     v4 = (s16) v2->mUnk_227e << 0xc;
     v5 = (s16) v2->mUnk_227c << 0xc;
     G3i_OrthoW_(v4, v4 + 0xc0000, v5, v5 + 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
-    func_0200cef8(v1);
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

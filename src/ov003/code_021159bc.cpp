@@ -82,7 +82,7 @@ void CSkyObjMessage::func_v3() {
         return;
     }
     if ((v1 & 4) != 0) {
-        func_0200ce9c(&data_020ab4a0, &mUnk_234);
+        data_020ab4a0.func_0200ce9c(&mUnk_234);
         return;
     }
     CActor::func_v3();

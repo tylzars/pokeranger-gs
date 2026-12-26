@@ -50,31 +50,31 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-Unk0200d078 data_020ab4a0;
+CRenderer data_020ab4a0;
 Unk0200d07c data_020ab48c;
 
 
 
-void func_0200ce64(struct Unk0200ce64 *a0) {
-    a0->mUnk_14 = (struct Unk0200d0a8 *) &data_020ab48c;
-    a0->mUnk_0c = 1;
-    func_0200ce88(a0);
+void CRenderer::func_0200ce64() {
+    mUnk_14 = (struct Unk0200d0a8 *) &data_020ab48c;
+    mUnk_0c = 1;
+    func_0200ce88();
 }
 
 void func_0200ce84(s32 a0) {}
 
-struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0) {
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_10 = 0;
-    return a0;
+class CRenderer *CRenderer::func_0200ce88() {
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_10 = 0;
+    return this;
 }
 
-void func_0200ce9c(struct Unk0200ce64 *a0, CDrawable *a1) {
+void CRenderer::func_0200ce9c(CDrawable *a1) {
     CDrawable *v1;
     CDrawable *v2;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     v2 = 0;
     if (v1) {
         for (; v1;) {
@@ -87,52 +87,52 @@ void func_0200ce9c(struct Unk0200ce64 *a0, CDrawable *a1) {
     }
     a1->mUnk_08 = v1;
     if (!v2) {
-        a0->mUnk_04 = a1;
+        mUnk_04 = a1;
     } else {
         v2->mUnk_08 = a1;
     }
 }
 
-void Unk0200ce64::func_0200cee4(struct Unk0200d0a8 *a1) {
+void CRenderer::func_0200cee4(struct Unk0200d0a8 *a1) {
     if (!a1) {
         a1 = (struct Unk0200d0a8 *) &data_020ab48c;
     }
     mUnk_14 = a1;
 }
 
-void func_0200cef8(struct Unk0200ce64 *a0) {
+void CRenderer::func_0200cef8() {
     CDrawable *v2;
     CDrawable *v3;
     CDrawable *v4;
 
-    if (!a0->mUnk_04) {
+    if (!mUnk_04) {
         return;
     }
     s32 v1 = 0;
     reg_G3_MTX_PUSH = v1;
-    for (v2 = a0->mUnk_04; v2; v2 = v2->mUnk_08) {
+    for (v2 = mUnk_04; v2; v2 = v2->mUnk_08) {
         v3 = v2;
-        v1 += v3->func_v2(v1, (struct UnkS32x2 *) a0->mUnk_14);
+        v1 += v3->func_v2(v1, (struct UnkS32x2 *) mUnk_14);
         v4 = v2;
         v4->func_v3(0);
     }
     G3_PopMtx(1);
 }
 
-void Unk0200ce64::func_0200cf7c() {
-    func_0200cef8(this);
+void CRenderer::func_0200cf7c() {
+    func_0200cef8();
 }
 
-void func_0200cf88(struct Unk0200ce64 *a0) {
+void CRenderer::func_0200cf88() {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    func_0200d0a8(a0->mUnk_14);
+    func_0200d0a8(mUnk_14);
     reg_G3_MTX_STORE = 0;
 }
 
-void func_0200d018(struct Unk0200ce64 *a0) {}
+void CRenderer::func_0200d018() {}
 
 void CRenderer::func_v0() {
     struct Unk0200d01cB *v1;
@@ -149,7 +149,7 @@ void CRenderer::func_v0() {
     v2->mUnk_00->mUnk_0c(v2, this);
 }
 
-Unk0200d078::~Unk0200d078() {}
+CRenderer::~CRenderer() {}
 
 Unk0200d07c::~Unk0200d07c() {}
 

@@ -152,7 +152,7 @@ void CDoubleScreenScene::func_v3() {
 struct Unk020ab4a0_15;
 
 void CDoubleScreenScene::func_ov025_020d03f4() {
-    struct Unk0200ce64 *v1;
+    class CRenderer *v1;
     CDoubleScreenContext *v2;
     s32 v3;
     s32 v4;
@@ -166,7 +166,7 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
-    func_0200ce88(v1);
+    v1->func_0200ce88();
     v1->func_0200cee4((Unk0200d0a8 *) &v2->mUnk_04);
     v2->func_ov025_020d0788();
     Unk020031ac old = *((Unk020031ac *) &v2->mUnk_04);
@@ -175,9 +175,9 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
         tmp.mUnk_04 -= 0xc0000;
     }
     *((Unk020031ac *) &v2->mUnk_04) = tmp;
-    func_0200cf88(v1);
+    v1->func_0200cf88();
     *((Unk020031ac *) &v2->mUnk_04) = old;
-    func_0200cef8(v1);
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
@@ -366,7 +366,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {

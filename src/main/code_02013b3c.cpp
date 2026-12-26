@@ -931,11 +931,11 @@ void CLargeBmpMapBase::func_02015418(s32 a1, s32 a2, s32 a3) {
         v2 += 0x18;
         v1 += 0x18;
     } while ((u32) v3 < 0xa0);
-    func_0200ce9c(&data_020ab4a0, &mUnk_58);
-    func_0200ce9c(&data_020ab4a0, &mUnk_148[0]);
-    func_0200ce9c(&data_020ab4a0, &mUnk_148[1]);
-    func_0200ce9c(&data_020ab4a0, &mUnk_148[2]);
-    func_0200ce9c(&data_020ab4a0, &mUnk_148[3]);
+    data_020ab4a0.func_0200ce9c(&mUnk_58);
+    data_020ab4a0.func_0200ce9c(&mUnk_148[0]);
+    data_020ab4a0.func_0200ce9c(&mUnk_148[1]);
+    data_020ab4a0.func_0200ce9c(&mUnk_148[2]);
+    data_020ab4a0.func_0200ce9c(&mUnk_148[3]);
     func_02014fac();
 }
 

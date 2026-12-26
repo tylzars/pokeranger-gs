@@ -776,14 +776,14 @@ void CFieldScene::func_v3() {
 }
 
 void CFieldScene::func_ov002_020d3660() {
-    Unk0200ce64 *v1;
+    CRenderer *v1;
     CFieldContext *v2;
     CFieldState *v3;
 
     v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
-    func_0200ce88(v1);
+    v1->func_0200ce88();
     v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_b0);
     ((CLargeBmpMapBase *) &v2->mUnk_c50)->func_020153d4((struct Unk020031ac *) &v2->mUnk_b0);
     v2->func_v5();
@@ -791,8 +791,8 @@ void CFieldScene::func_ov002_020d3660() {
     if (v3) {
         v3->func_v3();
     }
-    func_0200cf88(v1);
-    func_0200cef8(v1);
+    v1->func_0200cf88();
+    v1->func_0200cef8();
 }
 
 void CFieldScene::func_v4() {

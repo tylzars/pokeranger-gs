@@ -447,22 +447,22 @@ struct Unkov026_020ddbb4C {
 
 void CMultiPlayQuestStartScene::func_v3() {
     CMultiPlayQuestStartScene *a0 = this;
-    struct Unk0200ce64 *v1;
+    class CRenderer *v1;
     s32 v2;
     struct Unkov026_020ddbb4C **v3;
 
     a0->CMultiPlayMenuScene::func_v3();
     G3X_Reset();
     v1 = &data_020ab4a0;
-    func_0200ce88(v1);
-    func_0200cf88(v1);
+    v1->func_0200ce88();
+    v1->func_0200cf88();
     for (v2 = 0; v2 < 4; v2++) {
         v3 = (struct Unkov026_020ddbb4C **) a0->mUnk_2478[v2];
         if (v3) {
             (*v3)->mUnk_0c(v3);
         }
     }
-    func_0200cef8(v1);
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

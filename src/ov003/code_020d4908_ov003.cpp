@@ -187,7 +187,7 @@ void CCaptureParticle::func_v4() {
 }
 
 void CCaptureParticle::func_v5() {
-    func_0200ce9c(&data_020ab4a0, this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CCaptureParticle::func_v2(s32 a1, struct UnkS32x2 *a2) {

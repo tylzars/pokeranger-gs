@@ -186,20 +186,20 @@ void CStaffrollScene::func_v3() {
 struct Unk020ab4a0_17;
 
 void CStaffrollScene::func_ov003_02118b80() {
-    struct Unk0200ce64 *v1;
+    class CRenderer *v1;
     CSkyState *v3;
 
     v1 = &data_020ab4a0;
     G3X_Reset();
-    func_0200ce88(v1);
+    v1->func_0200ce88();
     v1->func_0200cee4((Unk0200d0a8 *) &mUnk_14->mUnk_04);
     mUnk_14->func_v2();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }
-    func_0200cf88(v1);
-    func_0200cef8(v1);
+    v1->func_0200cf88();
+    v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
 

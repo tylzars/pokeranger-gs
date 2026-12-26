@@ -134,9 +134,9 @@ public:
     virtual void Proc(class CSkyContext *a1, s32 a2) = 0;
     virtual void func_v2(class CSkyContext *a1, s32 a2);
     virtual void func_v3() = 0;
-    virtual void func_v4() {}
+    virtual void func_v4();
     virtual void func_v5(class CSkyContext *a1) = 0;
-    virtual void func_v6(class CSkyContext *a1, s32 a2) {}
+    virtual void func_v6(class CSkyContext *a1, s32 a2);
 };
 
 struct Unkov003_020ffa44 {

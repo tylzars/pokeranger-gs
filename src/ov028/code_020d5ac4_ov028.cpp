@@ -653,11 +653,11 @@ void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
         v1++;
         v2 = (CDemoLargeBmpMap *) ((s32) v2 + sizeof(struct Unkov028_020d7404B));
     } while ((u32) v3 < 0xa0);
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) ((s32) this + 0xa8));
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) ((s32) this + 0xd208));
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) ((s32) this + 0xd22c));
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) ((s32) this + 0xd250));
-    func_0200ce9c(&data_020ab4a0, (CDrawable *) ((s32) this + 0xd274));
+    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xa8));
+    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd208));
+    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd22c));
+    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd250));
+    data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd274));
     func_ov028_020d692c(this);
 }
 
