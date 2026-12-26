@@ -12,7 +12,6 @@ class CFieldCompanionState;
 struct Unk020106e8_2;
 struct Unk0200fe6c;
 struct Unk0200fbcc;
-struct Unk0200fbccB;
 struct Unk0200fbccE;
 class CActorDLCell;
 struct Unk01ff8050B;
@@ -124,7 +123,7 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5,
+s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
                   s32 *a6, s32 *a7, struct Unk0200fbccE *a8, s32 a9);
 struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

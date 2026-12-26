@@ -128,7 +128,7 @@ s32 func_02009ec8(s32 a0, s32 a1) {
     return v1;
 }
 
-s32 func_0200a084(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a084(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1;
     s32 v2;
 
@@ -156,7 +156,7 @@ s32 func_0200a084(s32 a0, struct UnkS32x7 *a1) {
     return 1;
 }
 
-s32 func_0200a124(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a124(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1;
     s32 v2;
 
@@ -210,7 +210,7 @@ static inline void SetMainBG2ControlLargeBmp(int screenSize, int areaOver) {
     reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13));
 }
 
-s32 func_0200a1bc(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a1bc(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -269,7 +269,7 @@ static inline void SetMainBG3ControlDCBmp(int screenSize, int areaOver, int scre
     reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a324(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a324(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -303,7 +303,7 @@ s32 func_0200a324(s32 a0, struct UnkS32x7 *a1) {
     return 1;
 }
 
-s32 func_0200a46c(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a46c(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1;
     s32 v2;
 
@@ -330,7 +330,7 @@ s32 func_0200a46c(s32 a0, struct UnkS32x7 *a1) {
     return 1;
 }
 
-s32 func_0200a504(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a504(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1;
     s32 v2;
 
@@ -382,7 +382,7 @@ static inline void SetSubBG2ControlDCBmp(int screenSize, int areaOver, int scree
         (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a59c(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a59c(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -441,7 +441,7 @@ static inline void SetSubBG3ControlDCBmp(int screenSize, int areaOver, int scree
         (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a6e4(s32 a0, struct UnkS32x7 *a1) {
+s32 func_0200a6e4(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -597,6 +597,6 @@ void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2) {
     func_0200993c((v4 >> 2) & 1, (void *) (a1 + a0->mUnk_3c.func_0200d3f4()), v3, v2);
 }
 
-s32 (*data_020a227c[8])(...) = {(s32(*)(...)) func_0200a084, (s32(*)(...)) func_0200a124, (s32(*)(...)) func_0200a1bc,
-                                (s32(*)(...)) func_0200a324, (s32(*)(...)) func_0200a46c, (s32(*)(...)) func_0200a504,
-                                (s32(*)(...)) func_0200a59c, (s32(*)(...)) func_0200a6e4};
+s32 (*data_020a227c[8])(struct UnkS32x8 *, struct Unk02009e6c *) = {func_0200a084, func_0200a124, func_0200a1bc,
+                                func_0200a324, func_0200a46c, func_0200a504,
+                                func_0200a59c, func_0200a6e4};

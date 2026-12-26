@@ -11,15 +11,25 @@ class CActorDataManage;
 struct Unk0200f448;
 struct Unk02010668;
 
+// An entry of the cell bank tables.
+struct Unk0200f4a8X {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
+};
+
+// The header of a cell bank resource; the tables are offsets until the block is loaded.
 struct Unk0200ee10 {
     /* 00 */ u8 pad_00[0x9];
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 pad_0c[0x4];
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 *mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ struct Unk0200f4a8X *mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ struct UnkS32x2 *mUnk_24;
 };

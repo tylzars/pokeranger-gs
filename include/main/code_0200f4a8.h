@@ -5,22 +5,9 @@
 
 struct Unk02003040B;
 struct Unk02010668;
-struct Unk0200f4a8X;
-struct Unk0200f4a8Y;
+#include "main/code_0200e724.h"
 
-struct Unk0200f4a8X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x8];
-};
+struct Unk0200ee10;
 
-struct Unk0200f4a8Y {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b[0xd];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk0200f4a8X *mUnk_1c;
-};
-
-CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
-                             CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8);
+CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2,
+                             CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8, s32 a9);
