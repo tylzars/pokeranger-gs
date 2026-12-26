@@ -1,3 +1,3 @@
-#include "main/code_02000b98.h"
+#include "main/code_0200148c.h"
 
-Unk02001420 gChapterProgress;
+UnkStruct_020aa0f4 gChapterProgress;

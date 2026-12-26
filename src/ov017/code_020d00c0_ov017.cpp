@@ -355,7 +355,7 @@ s32 CPlayerStatusScene::func_v2() {
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
-    UnkStruct_020aa0f4 *v4;
+    CPadKey *v4;
     s32 v5;
 
     v1 = &data_020b617c;

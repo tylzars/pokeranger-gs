@@ -234,7 +234,7 @@ void CNameEntryScene::ReleaseResource() {
 s32 CNameEntryScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
     UnkStruct_020aa770 *v2 = &data_020aa770;
-    UnkStruct_020aa0f4 *v3 = gChapterProgress.func_0200148c();
+    CPadKey *v3 = gChapterProgress.func_0200148c();
     CTouchPanel *v4 = gGameData.func_02001d9c();
 
     mUnk_14.func_02017f4c(0x1000);
@@ -510,7 +510,7 @@ void CNameEntryScene::func_ov020_020d13ec() {
 s32 CNameEntryScene::func_ov020_020d14cc() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
-    UnkStruct_020aa0f4 *p = gChapterProgress.func_0200148c();
+    CPadKey *p = gChapterProgress.func_0200148c();
 
     if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
         func_ov020_020d1918(mUnk_23a8 + 12);

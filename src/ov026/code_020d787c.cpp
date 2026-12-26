@@ -446,7 +446,7 @@ void CMultiPlayLevelUpScene::func_v24() {
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
     s32 v1;
-    UnkStruct_020aa0f4 *v2;
+    CPadKey *v2;
 
     v1 = 1;
     v2 = gChapterProgress.func_0200148c();

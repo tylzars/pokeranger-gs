@@ -58,7 +58,7 @@ void func_ov026_020d1898(struct Unkov026_020d1cd4Z *a0) {
             }
             break;
         case 3: {
-            UnkStruct_020aa0f4 *a = gChapterProgress.func_0200148c();
+            CPadKey *a = gChapterProgress.func_0200148c();
             CTouchPanel *b = gGameData.func_02001d9c();
             if (a0->mUnk_28 == 3) {
                 if (a->func_ov016_020d0b0c_inline(1)) {

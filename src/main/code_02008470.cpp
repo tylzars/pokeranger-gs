@@ -318,7 +318,7 @@ s32 func_02008b64(Unk02007b08 *a0) {
 
 s32 func_02008bc4(void) {
     CTouchPanel *gp = &gGameData.mUnk_00;
-    UnkStruct_020aa0f4 *v1 = &gChapterProgress;
+    CPadKey *v1 = &gChapterProgress.mUnk_00;
 
     if ((u16) (v1->mUnk_06 & 1) || (u16) (v1->mUnk_06 & 0x200) || (u16) (v1->mUnk_06 & 2) || gp->mUnk_0c) {
         return 1;
@@ -328,7 +328,7 @@ s32 func_02008bc4(void) {
 
 s32 func_02008c24(void) {
     CTouchPanel *gp = &gGameData.mUnk_00;
-    UnkStruct_020aa0f4 *v1 = &gChapterProgress;
+    CPadKey *v1 = &gChapterProgress.mUnk_00;
 
     if ((u16) (v1->mUnk_04 & 1) || (u16) (v1->mUnk_04 & 0x200) || (u16) (v1->mUnk_04 & 2) || gp->mUnk_0d) {
         return 1;

@@ -8,7 +8,7 @@ CCommuMenu::CCommuMenu() : mUnk_04(0), mUnk_2d8(0), mUnk_2dc(0), mUnk_540(1), mU
 CCommuMenu::~CCommuMenu() {}
 
 s32 CCommuMenu::func_v2() {
-    UnkStruct_020aa0f4 *v1;
+    CPadKey *v1;
     s32 v2;
     s32 v3;
     s32 v4;

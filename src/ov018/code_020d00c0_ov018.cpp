@@ -600,7 +600,7 @@ static inline BOOL func_ov018_020d1be0_inline(const struct UnkS32x4 *a0, s32 x, 
 }
 
 s32 CStylerCustomScene::func_ov018_020d1be0() {
-    UnkStruct_020aa0f4 *k = &gChapterProgress;
+    CPadKey *k = &gChapterProgress.mUnk_00;
     CTouchPanel *t = gGameData.func_02001d9c();
 
     s32 v1 = -1;
@@ -693,7 +693,7 @@ static inline s32 hit020d1e54(Unk020f4380 *r, s32 x, s32 y) {
     return 0;
 }
 s32 CStylerCustomScene::func_ov018_020d1e54() {
-    u16 *p = (u16 *) &gChapterProgress;
+    u16 *p = (u16 *) &gChapterProgress.mUnk_00;
     CTouchPanel *c = gGameData.func_02001d9c();
     if (mUnk_2428 == 0) {
         if ((u16) (p[3] & 1)) {
@@ -797,7 +797,7 @@ void CStylerCustomScene::func_ov018_020d2198() {
 }
 
 void CStylerCustomScene::func_ov018_020d21d4() {
-    UnkStruct_020aa0f4 *v1 = &gChapterProgress;
+    CPadKey *v1 = &gChapterProgress.mUnk_00;
     CTouchPanel *v2 = gGameData.func_02001d9c();
     s32 v3;
 

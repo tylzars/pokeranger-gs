@@ -457,7 +457,7 @@ alias FreeObject _Z10FreeObjectPv 0
 alias FreeArray _Z9FreeArrayPv 0
 alias func_020011cc _ZN11Unk020011ccD1Ev 0
 alias func_02001420 _ZN11Unk02001420C1Ev 0
-alias func_0200144c _ZN11Unk02001420D1Ev 0
+alias func_0200144c _ZN18UnkStruct_020aa0f4D1Ev 0
 alias func_02001474 _ZN18UnkStruct_020aa0f413func_02001474Ev 0
 alias func_020028bc _ZN21CBinaryFileLoadManage13func_020028bcEv 0
 alias func_020029a0 _Z13func_020029a0P11Unk020029a0i 0

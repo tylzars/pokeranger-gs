@@ -351,7 +351,7 @@ s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
     CTouchPanel *v1 = gGameData.func_02001d9c();
     UnkStruct_020b617c *v5 = &data_020b617c;
-    UnkStruct_020aa0f4 *v2 = gChapterProgress.func_0200148c();
+    CPadKey *v2 = gChapterProgress.func_0200148c();
     s32 v3 = func_ov024_020d0d18_inline2(this);
     s32 v4 = 0;
 

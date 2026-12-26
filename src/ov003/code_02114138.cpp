@@ -210,7 +210,7 @@ void UnkStruct_ov003_02114138::func_ov003_02115198() {
         }
         return;
     }
-    UnkStruct_020aa0f4 *a = gChapterProgress.func_0200148c();
+    CPadKey *a = gChapterProgress.func_0200148c();
     CTouchPanel *b = gGameData.func_02001d9c();
     s32 h;
     u16 c = a->mUnk_06 & 0x2f0f;

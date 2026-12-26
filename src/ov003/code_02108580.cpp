@@ -368,7 +368,7 @@ s32 CSkyMenuState::func_ov003_02109000() {
             }
         }
     } else {
-        UnkStruct_020aa0f4 *f = gChapterProgress.func_0200148c();
+        CPadKey *f = gChapterProgress.func_0200148c();
 
         if (func_ov003_02109000_inline2(f->mUnk_06, 1)) {
             a = 1;

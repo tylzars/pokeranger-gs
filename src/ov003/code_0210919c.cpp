@@ -214,10 +214,10 @@ static inline BOOL func_ov003_02109744_inline2(UnkStruct_0200ab40 *a0) {
 
 s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, CSkyContext *a1, s32 a2, s32 a3, s32 a4) {
     CTouchPanel *a;
-    UnkStruct_020aa0f4 *b;
+    CPadKey *b;
 
     a = gGameData.func_02001d9c();
-    b = &gChapterProgress;
+    b = &gChapterProgress.mUnk_00;
     switch (a0->mUnk_17) {
         case 0:
             if (func_ov003_02109744_inline(&a0->mUnk_18) && func_ov003_02109744_inline2(&a0->mUnk_18)) {

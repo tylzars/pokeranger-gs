@@ -76,7 +76,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v9;
     s32 v10;
     CTouchPanel *v11;
-    UnkStruct_020aa0f4 *v12;
+    CPadKey *v12;
     s32 v13;
     s32 v14;
     s32 v15;

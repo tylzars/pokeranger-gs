@@ -54,7 +54,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v9;
     s32 v10;
     CTouchPanel *v11;
-    UnkStruct_020aa0f4 *v12;
+    CPadKey *v12;
     s32 v13;
 
     v1 = &data_020b61b0;

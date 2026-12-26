@@ -598,7 +598,7 @@ s32 CSignMemoInputState::func_v9() {
     s32 v1;
     CActor *v2;
     CTouchPanel *v3;
-    UnkStruct_020aa0f4 *v4;
+    CPadKey *v4;
     s32 v6;
     s32 v7;
 

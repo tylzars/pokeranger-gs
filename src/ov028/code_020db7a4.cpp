@@ -211,7 +211,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     CTouchPanel *t = gGameData.func_02001d9c();
     s32 v1 = func_ov028_020dbc7c_inline2(this);
     UnkStruct_020b617c *v3 = &data_020b617c;
-    UnkStruct_020aa0f4 *v4 = &gChapterProgress;
+    CPadKey *v4 = &gChapterProgress.mUnk_00;
     s32 v2 = 0;
 
     if (t->mUnk_0c) {

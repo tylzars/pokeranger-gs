@@ -45,32 +45,30 @@
 
 s32 func_02000dec(...);
 
-Unk02001420::Unk02001420() {
+UnkStruct_020aa0f4::UnkStruct_020aa0f4() {
     mUnk_94 = 0;
 }
 
-Unk02001420::~Unk02001420() {}
+UnkStruct_020aa0f4::~UnkStruct_020aa0f4() {}
 
 void UnkStruct_020aa0f4::func_02001474() {
-    struct Unk02001420 *a0 = (struct Unk02001420 *) this;
-    ((CPadKey *) &a0->mUnk_00)->func_02001294();
-    ((CPadKey *) &a0->mUnk_30)->func_02001294();
+    mUnk_00.func_02001294();
+    mUnk_30.func_02001294();
 }
 
-UnkStruct_020aa0f4 *UnkStruct_020aa0f4::func_0200148c() {
-    struct Unk02001420 *a0 = (struct Unk02001420 *) this;
+CPadKey *UnkStruct_020aa0f4::func_0200148c() {
     s32 v1;
 
-    v1 = a0->mUnk_94;
+    v1 = mUnk_94;
     switch (v1) {
         case 0:
-            return this;
+            return &mUnk_00;
         default:
-            return this;
+            return &mUnk_00;
         case 1:
-            return (UnkStruct_020aa0f4 *) &a0->mUnk_30;
+            return &mUnk_30;
         case 2:
-            return (UnkStruct_020aa0f4 *) &a0->mUnk_64;
+            return &mUnk_64;
     }
 }
 

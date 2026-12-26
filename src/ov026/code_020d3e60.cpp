@@ -312,7 +312,7 @@ void CMultiPlayPartnerSelectScene::func_v24() {
 
 s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
     s32 v1;
-    UnkStruct_020aa0f4 *v2;
+    CPadKey *v2;
 
     v1 = 1;
     v2 = gChapterProgress.func_0200148c();

@@ -79,7 +79,7 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1) {
     CTouchPanel *gp;
 
     gp = &gGameData.mUnk_00;
-    if ((u16) (gChapterProgress.mUnk_06 & a1) != 0) {
+    if ((u16) (gChapterProgress.mUnk_00.mUnk_06 & a1) != 0) {
         data_020b617c.func_0202208c(0xe6);
         return 1;
     }
@@ -190,7 +190,7 @@ s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0) {
 
     gp = &gGameData.mUnk_00;
     a0->mUnk_668 = a0->mUnk_668 + 1;
-    if ((u16) (gChapterProgress.mUnk_04 & 0x2fff) != 0) {
+    if ((u16) (gChapterProgress.mUnk_00.mUnk_04 & 0x2fff) != 0) {
         a0->mUnk_668 = 0;
     } else if (gp->mUnk_0d != 0) {
         a0->mUnk_668 = 0;

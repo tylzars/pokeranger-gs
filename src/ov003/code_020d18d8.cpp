@@ -1604,7 +1604,7 @@ s32 CCaptureContext::func_ov003_020d40fc() {
 
 s32 func_ov003_020d4110(struct CCaptureContext *a0) {
     CTouchPanel *v1;
-    UnkStruct_020aa0f4 *v2;
+    CPadKey *v2;
 
     v1 = gGameData.func_02001d9c();
     v2 = gChapterProgress.func_0200148c();

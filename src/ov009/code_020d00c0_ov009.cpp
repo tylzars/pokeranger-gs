@@ -439,7 +439,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             mUnk_20.func_02017c64(0);
             return -2;
     }
-    UnkStruct_020aa0f4 *b = gChapterProgress.func_0200148c();
+    CPadKey *b = gChapterProgress.func_0200148c();
     if (b->func_ov016_020d0b0c_inline(2)) {
         a->func_0202208c(0xe7);
         mUnk_20.func_02016c84(0, 0, 1);
@@ -591,7 +591,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
     s32 v1;
     class UnkStruct_020b617c *v2;
     s32 v3;
-    UnkStruct_020aa0f4 *v4;
+    CPadKey *v4;
     s32 v5;
 
     v1 = mUnk_25a4;

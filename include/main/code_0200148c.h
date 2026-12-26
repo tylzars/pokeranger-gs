@@ -1,24 +1,18 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02000b98.h"
 
 class UnkStruct_020aa0f4 {
 public:
-    UnkStruct_020aa0f4 *func_0200148c();
-    inline u16 func_ov016_020d0b0c_inline(u16 a) {
-        return mUnk_06 & a;
-    }
-    inline u16 func_ov016_020d0b0c_inline2(u16 a) {
-        return mUnk_0a & a;
-    }
+    UnkStruct_020aa0f4();
+    ~UnkStruct_020aa0f4();
+    CPadKey *func_0200148c();
     void func_02001474();
 
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[2];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x88];
+    /* 00 */ CPadKey mUnk_00;
+    /* 30 */ CPadKeyEmulator mUnk_30;
+    /* 64 */ CPadKey mUnk_64;
     /* 94 */ s32 mUnk_94;
 };
 

@@ -676,7 +676,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                 break;
         }
     }
-    UnkStruct_020aa0f4 *q = gChapterProgress.func_0200148c();
+    CPadKey *q = gChapterProgress.func_0200148c();
     switch (mUnk_1c) {
         case 1:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 4) {

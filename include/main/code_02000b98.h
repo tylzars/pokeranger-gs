@@ -7,7 +7,6 @@
 
 struct Unk01ff8050B;
 struct Unk02000e68;
-struct Unk02001420;
 struct Unk02001854;
 struct Unk020a1e78;
 struct Unk020aa0a0;
@@ -95,6 +94,12 @@ public:
     virtual void func_v2();
     virtual s32 func_v3();
     s16 *func_02001294();
+    inline u16 func_ov016_020d0b0c_inline(u16 a) {
+        return mUnk_06 & a;
+    }
+    inline u16 func_ov016_020d0b0c_inline2(u16 a) {
+        return mUnk_0a & a;
+    }
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -251,15 +256,6 @@ public:
 
     /* 30 */ u16 mUnk_30;
     /* 32 */ u8 pad_32[0x2];
-};
-
-struct Unk02001420 {
-    Unk02001420();
-    ~Unk02001420();
-    /* 00 */ CPadKey mUnk_00;
-    /* 30 */ CPadKeyEmulator mUnk_30;
-    /* 64 */ CPadKey mUnk_64;
-    /* 94 */ s32 mUnk_94;
 };
 
 class CHeapP : public CHeap {
