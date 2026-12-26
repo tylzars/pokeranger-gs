@@ -91,7 +91,7 @@ src/main/code_02003060.cpp:
 // provisional: file name and boundaries
 src/main/code_02003ca0.cpp:
     .text       start:0x02003ca0 end:0x02004398
-    .data       start:0x020a1ed4 end:0x020a1f0c
+    .data       start:0x020a1ed4 end:0x020a1f10
     .bss        start:0x020aa6e0 end:0x020aa6ec
 
 // provisional: file name and boundaries

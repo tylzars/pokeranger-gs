@@ -123,6 +123,7 @@ public:
     virtual s32 Close();
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
+    virtual s32 func_v6(s32 a1) = 0;
 
     /* 04 */ s32 mIsOpen;
     /* 08 */ s32 mLockId;

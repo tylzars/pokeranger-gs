@@ -57,7 +57,7 @@ s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     return 1;
 }
 
-s32 CBackupSync::AdvanceRequest() {
+s32 CBackupSync::func_v6(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
