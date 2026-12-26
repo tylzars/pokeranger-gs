@@ -126,7 +126,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unk020031ac *a2) {
                 if (mUnk_14 == 1) {
                     ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
-                    mUnk_2c.func_02065940((u8 *) mUnk_50, 0x80);
+                    mUnk_2c.func_02065940(mUnk_50, 0x80);
                     mUnk_2c.StartNamedFunction(((CScriptData *) (a1 + 0x1fd0))->func_02021700(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;

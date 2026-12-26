@@ -178,7 +178,7 @@ s32 func_ov003_020fcc84(...);
 void CCaptureIntrusionState::func_v3() {
     s32 v1;
 
-    (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54->func_ov003_020f91dc();
+    (*&data_ov003_0211e224)->mUnk_54->func_ov003_020f91dc();
     for (s32 i = 0; i < mUnk_20; i++) {
         ((Unkov003_020fd454 *) &mUnk_1c[i])->func_ov003_020fd454();
     }

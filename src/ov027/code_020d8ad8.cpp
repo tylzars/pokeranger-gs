@@ -511,8 +511,8 @@ s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
     struct FoundParent *e;
 
     v1 = GetParentTable();
-    v2 = AddFoundParent_inline((u8 *) a1->mBssid);
-    v3 = AddFoundParent_inline2((u8 *) a1->mBssid);
+    v2 = AddFoundParent_inline(a1->mBssid);
+    v3 = AddFoundParent_inline2(a1->mBssid);
     for (v4 = 0; v4 < 1; v4++) {
         e = &v1->mParents[v4];
         if (e->mMacAddressTail == v2.mUnk_00 && e->mMacAddressHead == v3.mUnk_00) {
@@ -593,7 +593,7 @@ s32 ProcessLinkScanResult(WirelessMessage *a0) {
 }
 
 void StartLinkScanCallback(WirelessMessage *a) {
-    WirelessMessage *a0 = (WirelessMessage *) a;
+    WirelessMessage *a0 = a;
 
     NopLinkState(a0->mReplyState);
     if (a0->mResultCode == 0) {

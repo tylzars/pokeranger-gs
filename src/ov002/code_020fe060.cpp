@@ -36,7 +36,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     if (v4 == 0) {
         func_v5(2, 0);
     }
-    ((UnkVirtuals *) this)->func_v49(&sp8, mUnk_838->mUnk_34);
+    this->func_v49(&sp8, mUnk_838->mUnk_34);
     if (a2 == 0) {
         return;
     }

@@ -639,7 +639,7 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
 
         d.mUnk_04 -= 0xc000;
         data_020b6468.func_02025d04(0xe8, &d, 0);
-        data_020b6468.func_02025ef8(0xe8, (struct Unk020031ac *) &e, 0);
+        data_020b6468.func_02025ef8(0xe8, &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;

@@ -52,7 +52,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_50 = a1->mUnk_21ac;
     mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
-    mUnk_58.func_02065940((u8 *) mUnk_7c, 0x80);
+    mUnk_58.func_02065940(mUnk_7c, 0x80);
     a1->func_v11(-1)->func_02010a04(1, 0);
     mUnk_54 = 0;
     v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->func_v29()].mUnk_21a;

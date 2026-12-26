@@ -98,7 +98,7 @@ void Unkov028_020d2e74::func_ov028_020d2fd4() {
     mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
     func_0207182c(&mUnk_24, &mUnk_3c, mUnk_104, (MtxFx43 *) &mUnk_a4);
     func_0207112c((const MtxFx43 *) &mUnk_a4, (MtxFx43 *) mUnk_d4);
-    VEC_Subtract(mUnk_104, (const Vec3 *) &mUnk_24, &mUnk_48);
+    VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
     VEC_Normalize(&mUnk_48, (Vec3 *) mUnk_108);
 }
 

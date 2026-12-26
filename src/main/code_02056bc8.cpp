@@ -142,7 +142,7 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_0c = mUnk_1e0;
     a1->mUnk_10 = mUnk_1e6;
     a1->mUnk_11 = mUnk_1e7;
-    v1 = (Unk020031ac *) (func_v11());
+    v1 = (func_v11());
     a1->mUnk_14 = v1->mUnk_00;
     a1->mUnk_18 = v1->mUnk_04;
     a1->mUnk_12 = mUnk_271;

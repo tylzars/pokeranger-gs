@@ -123,7 +123,7 @@ void CPlayerMapLocation::func_0205b680() {
     struct CommandListWriter *v3;
     struct CommandListWriter sp14;
 
-    InitCommandList(&sp14, (void *) mUnk_0c, 0x500);
+    InitCommandList(&sp14, mUnk_0c, 0x500);
     AddCommandListTexImage(&sp14, 0, 1, 0, 0, 0, 0, 0, 0);
     func_0205b79c(&sp14);
     s32 v1 = 0;

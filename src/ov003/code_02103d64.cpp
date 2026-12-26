@@ -432,7 +432,7 @@ s32 func_ov003_0210464c(s32 *a0) {
     Unk020031ac b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    data_ov003_02123148->mUnk_18.func_ov003_0210d288((Unk020031ac *) &b0, a0[2] << 0xc, a0[3]);
+    data_ov003_02123148->mUnk_18.func_ov003_0210d288(&b0, a0[2] << 0xc, a0[3]);
     return 0;
 }
 

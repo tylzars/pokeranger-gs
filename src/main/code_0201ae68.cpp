@@ -300,7 +300,7 @@ void Unk0201b440::func_0201b5a8() {
     }
     do {
         NNS_GfdRegisterNewVramTransferTask(mUnk_00, (mUnk_12 + v1 << 6) + (mUnk_10 << 1),
-                                           (void *) (mUnk_04 + ((mUnk_0a + v1 << 6) + (mUnk_08 << 1))), mUnk_0c << 1);
+                                           (mUnk_04 + ((mUnk_0a + v1 << 6) + (mUnk_08 << 1))), mUnk_0c << 1);
         v1++;
     } while (v1 < mUnk_0e);
 }

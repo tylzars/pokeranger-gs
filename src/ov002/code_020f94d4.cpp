@@ -663,7 +663,7 @@ void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
             mUnk_848 -= a1;
             mUnk_84c.mUnk_00 += mUnk_854 * a1;
             mUnk_84c.mUnk_04 += mUnk_858 * a1;
-            *(struct Unk020fa76c *) &mUnk_83c = *(struct Unk020fa76c *) &mUnk_84c;
+            *&mUnk_83c = *&mUnk_84c;
             if (mUnk_848 > 0) {
                 return;
             }
@@ -837,7 +837,7 @@ void CFieldPokemon::func_v39() {
         v1 = (v2)->func_02040d1c(v2->func_02040df8(func_v11()));
     }
     UnkStruct_02023088 b;
-    v3 = (struct Unk020031ac *) func_v11();
+    v3 = func_v11();
     b.mUnk_34.mUnk_00 = v3->mUnk_00;
     b.mUnk_34.mUnk_04 = v3->mUnk_04;
     switch (v1) {

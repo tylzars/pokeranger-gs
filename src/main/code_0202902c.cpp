@@ -505,7 +505,7 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     const struct Unk02029424B *v15;
     struct CommandListWriter sp0;
 
-    InitCommandList(&sp0, (void *) mUnk_28[a2], a1->mUnk_04);
+    InitCommandList(&sp0, mUnk_28[a2], a1->mUnk_04);
     s32 s0 __attribute__((aligned(4))) = a1->mUnk_0a << 0xc;
     s32 s1 = (a1->mUnk_0a + a1->mUnk_0c) << 0xc;
     s32 t0 = a1->mUnk_08 << 0xc;

@@ -296,7 +296,7 @@ void CFieldWildPokemon::func_ov002_020fb808() {
     v7 = v2->func_v11();
     spc.mUnk_00 = v7->mUnk_00 - v6->mUnk_00;
     spc.mUnk_04 = v7->mUnk_04 - v6->mUnk_04;
-    func_020031e4((struct Unk020031ac *) &spc);
+    func_020031e4(&spc);
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, mUnk_838->mUnk_44, 0x1e, 0x10) == 0) {
         return;
     }
@@ -995,7 +995,7 @@ void CFieldWildPokemon::func_ov002_020fcc00(s32 a1) {
                 v6 = func_v11();
                 func_02010968(FX_Atan2Idx(sp0.mUnk_04 - v6->mUnk_04, sp0.mUnk_00 - v6->mUnk_00));
                 CPokemonSkill *s1 = &mUnk_c08;
-                s1->func_v7(this, (struct Unk020031ac *) &sp0);
+                s1->func_v7(this, &sp0);
             }
             mUnk_bc5 = 2;
             mUnk_bc8 = mUnk_838->mUnk_28;

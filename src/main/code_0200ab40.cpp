@@ -272,7 +272,7 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
 s32 func_0200b0dc(void *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
 
-    v1 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+    v1 = (*&data_020aa2d4);
     return v1->func_v0(a0, a1, 0, 0);
 }
 

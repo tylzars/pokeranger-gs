@@ -93,7 +93,7 @@ void CActor::func_v2(s32 a1) {
         mUnk_134 = mUnk_138 = 0;
     }
     if (mUnk_120 == 2 && (v11 = mUnk_140)) {
-        func_02010980((Unk020031ac *) v11->func_v11());
+        func_02010980(v11->func_v11());
     }
     if ((mUnk_f0.mUnk_00 & 0x80000000) != 0) {
         mUnk_f0.func_02013b3c(a1);

@@ -848,7 +848,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
             if (mUnk_2d0 <= 4) {
                 v4 = v3->func_02021700();
                 if (v4) {
-                    mUnk_584.func_02065940((u8 *) mUnk_5a8, 0x80);
+                    mUnk_584.func_02065940(mUnk_5a8, 0x80);
                     mUnk_584.StartNamedFunction(v4, data_ov002_02120f04[mUnk_2d0]);
                     v5 = mUnk_2d0 + 1;
                     mUnk_2d0 = v5;
@@ -1206,7 +1206,7 @@ void CFieldTargetClearState::func_ov002_020ddd6c(s32 a1, s32 a2) {
             } else if (a2 == 0x10) {
                 Unk020031acB v3(mUnk_350.mUnk_50[a1].mUnk_20);
                 mUnk_85c[a1].mUnk_08 = mUnk_2cc;
-                ((UnkVirtuals *) &mUnk_85c[a1])->func_v5(v2, &v3);
+                mUnk_85c[a1].func_v5(v2, &v3);
             }
             mUnk_350.mUnk_f0[a1].mUnk_10 = 1;
             v2->func_v10(v1->func_v11());

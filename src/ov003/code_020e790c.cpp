@@ -556,7 +556,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         sp0.mUnk_00 = v8->mUnk_0c.mUnk_00;
         sp0.mUnk_04 = v8->mUnk_0c.mUnk_04;
     } else {
-        v7->mUnk_170.func_02052954((Unk020031ac *) &sp0);
+        v7->mUnk_170.func_02052954(&sp0);
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;

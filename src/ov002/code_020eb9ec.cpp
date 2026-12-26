@@ -100,7 +100,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 mUnk_a20 = mUnk_a20 & ~4;
                 Unk020031acB sp14 = *func_v11();
                 Unk020031ac spc;
-                v12 = (Unk020031ac *) mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
+                v12 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
                 mUnk_904.func_ov002_020ec2b4(v12);
                 if (func_02003108(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
                     v13 = data_ov002_021260e0;

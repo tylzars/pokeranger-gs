@@ -724,7 +724,7 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     func_02074c1c(&v6);
     mUnk_c700 = v6;
     MTX_Identity43_(mUnk_d130);
-    func_02074c3c(&v6, (const void *) mUnk_d130);
+    func_02074c3c(&v6, mUnk_d130);
     AddCommandListColor(&v6, 0x7fff);
     MTX_Identity44_(v7);
     func_02074bd4(&v6, 3);

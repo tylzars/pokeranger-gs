@@ -118,7 +118,7 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     struct Unk020031ac b0;
 
     v1 = mUnk_04;
-    v2 = (Unk020031ac *) v1->func_v11();
+    v2 = v1->func_v11();
     v3 = v2->mUnk_00;
     b0.mUnk_04 = v2->mUnk_04;
     b0.mUnk_00 = v3;

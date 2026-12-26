@@ -149,7 +149,7 @@ struct Unk02010668 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
             v2++;
         } while (v2 < mUnk_08);
     }
-    return (struct Unk02010668 *) v1;
+    return v1;
 }
 
 struct Unk02010668 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
@@ -214,7 +214,7 @@ struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, 
     CBinaryFileLoadManage *v1;
     struct Unk02010668 *v2;
 
-    v1 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+    v1 = (*&data_020aa2d4);
     CBinaryFile sp18;
     (((*&data_020aa2d4)))->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     v1->func_v0(&sp18, a1, 0, 1);
@@ -316,7 +316,7 @@ s32 CActorDataManage::func_0200eb58() {
     v3 = &mUnk_0c[mUnk_10];
     switch (v2) {
         case 0:
-            v4 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+            v4 = (*&data_020aa2d4);
             v4->func_v0(&mUnk_1c, v3->mUnk_00, 0, 1);
             mUnk_18 = 1;
             break;
@@ -334,7 +334,7 @@ s32 CActorDataManage::func_0200eb58() {
                     mUnk_10 = 0;
                     mUnk_18 = 0;
                 } else {
-                    v7 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+                    v7 = (*&data_020aa2d4);
                     v7->func_v0(&mUnk_1c, mUnk_0c[v6].mUnk_00, 0, 1);
                     mUnk_18 = 1;
                 }

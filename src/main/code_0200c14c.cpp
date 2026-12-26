@@ -228,7 +228,7 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     sp4.mUnk_08 = 0;
     sp4.mUnk_0c = 0;
     sp4.mUnk_00 = 2;
-    (*(s32 *) &data_020ab004) = (s32) func_0200bff4(&sp4, 1, 1);
+    (*&data_020ab004) = (s32) func_0200bff4(&sp4, 1, 1);
 }
 
 Unk0200c638::Unk0200c638() {

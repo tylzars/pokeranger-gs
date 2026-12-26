@@ -56,7 +56,7 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct UnkS32x4 *a1, struct Unk02003
         if (y == 0 && v2 != 0) {
             y = v2;
         }
-        *(Unk020031ac *) &b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
+        *&b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
     }
     if (a6 == 1 && func_02003108(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
         s32 distX = b8.mUnk_00;
@@ -204,14 +204,14 @@ s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
     if (v3.mUnk_00 != mUnk_00[mUnk_104].mUnk_00 || v3.mUnk_04 != mUnk_00[mUnk_104].mUnk_04) {
         if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
             mUnk_100 = 0;
-            func_ov002_020ec2b4((struct Unk020031ac *) &v3);
+            func_ov002_020ec2b4(&v3);
         } else {
-            func_ov002_020ec2b4((struct Unk020031ac *) &v2);
+            func_ov002_020ec2b4(&v2);
             func_ov002_020ec3c4((struct UnkS32x4 *) &v4, (struct Unk020031ac *) &v2, (struct Unk020031ac *) &v3);
             if (v4.mUnk_00 == v3.mUnk_00 && v4.mUnk_04 == v3.mUnk_04) {
                 v3 = Unk020031acB(v1.mUnk_00 + mUnk_110.mUnk_00, v1.mUnk_04 + mUnk_110.mUnk_04);
                 mUnk_100 = 0;
-                func_ov002_020ec2b4((struct Unk020031ac *) &v3);
+                func_ov002_020ec2b4(&v3);
             }
         }
     }

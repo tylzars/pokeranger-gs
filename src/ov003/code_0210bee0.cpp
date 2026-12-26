@@ -728,7 +728,7 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     s32 v13;
 
     v1 = 0;
-    struct Unk020031ac sp0 = *(Unk020031ac *) func_v11();
+    struct Unk020031ac sp0 = *func_v11();
     v4 = mUnk_2a8;
     v5 = v4 < 0 ? -v4 : v4;
     v6 = mUnk_2a4;
@@ -749,7 +749,7 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     sp0.mUnk_00 = v9 + mUnk_2a4 * (mUnk_6a0 - v9) / v5;
     v10 = mUnk_69c;
     sp0.mUnk_04 = v10 + mUnk_2a4 * (mUnk_6a4 - v10) / v5;
-    func_v10((Unk020031ac *) &sp0);
+    func_v10(&sp0);
     v11 = mUnk_270;
     v12 = v11 + (0x3000 - v11) * mUnk_2a4 / v5;
     mUnk_214 = v12;
@@ -843,7 +843,7 @@ void CSkyPlayer::func_ov003_0210d338() {
     pos.mUnk_00 = centreX;
     s32 dy = FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y);
     pos.mUnk_04 = centreY + dy;
-    func_v10((Unk020031ac *) &pos);
+    func_v10(&pos);
 }
 
 s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {

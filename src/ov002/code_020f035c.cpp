@@ -160,7 +160,7 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     v4 = v2->func_v11();
     spc.mUnk_00 = v4->mUnk_00 - v3->mUnk_00;
     spc.mUnk_04 = v4->mUnk_04 - v3->mUnk_04;
-    func_020031e4((struct Unk020031ac *) &spc);
+    func_020031e4(&spc);
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }

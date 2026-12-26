@@ -244,7 +244,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
                 draw->mUnk_27c[particle->mUnk_06].mUnk_18 = life;
             }
             self->func_020292c4(&draw->mUnk_27c[particle->mUnk_06]);
-            MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
+            MI_SendGXCommand(3, self->mUnk_1c, self->mUnk_24);
             draw->mUnk_330[group].mUnk_0a = particle->mUnk_48.mUnk_08;
             draw->mUnk_330[group].mUnk_08 = particle->mUnk_48.mUnk_0a;
             self->func_02029424(&draw->mUnk_330[group], 0);
@@ -252,7 +252,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             G3_RotZ(particle->mUnk_30, particle->mUnk_34);
             func_02037054_inline2(particle->mUnk_10, particle->mUnk_14, 0);
             func_02037054_inline3(particle->mUnk_58.mUnk_00.mUnk_0c, particle->mUnk_58.mUnk_00.mUnk_10, 0x1000);
-            MI_SendGXCommand(3, (const void *) self->mUnk_28[group], self->mUnk_3c[group]);
+            MI_SendGXCommand(3, self->mUnk_28[group], self->mUnk_3c[group]);
         }
         G3_PopMtx(1);
     }
@@ -1400,7 +1400,7 @@ static inline Unk020031acB func_02039924_rotate(Unk020031ac a, s32 b) {
     s32 sn = func_02039924_sin(v1);
     u16 v2 = DEG_TO_ANGLE(b);
     s32 cs = func_02039924_cos(v2);
-    MTX_RotX43_((u8 *) &m, sn, cs);
+    MTX_RotX43_(&m, sn, cs);
     MTX_MultVec43(&d, &m, &c);
     s32 x = c.x;
     s32 z = c.z;

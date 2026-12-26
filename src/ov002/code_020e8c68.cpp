@@ -72,7 +72,7 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
         CFieldPlayer *v1 = (a1->func_v11(-1));
         const Unk020031ac &off = *(const Unk020031ac *) &v1->mUnk_834.mUnk_00;
         Unk020031ac *v2 = (v1->func_v11());
-        AddPos(&sp8, *(const struct Unk020031ac *) v2, off);
+        AddPos(&sp8, *v2, off);
         if (v1->mUnk_834.mUnk_00 != 0 || v1->mUnk_834.mUnk_04 != 0) {
             v1->mUnk_7f8 = 0xe00;
         }

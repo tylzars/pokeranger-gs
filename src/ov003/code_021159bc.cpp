@@ -130,7 +130,7 @@ void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     mUnk_b0.mUnk_04.mUnk_04 = v1;
     mUnk_b0.mUnk_3c = 0;
     mUnk_b0.mUnk_38 = 0;
-    func_ov003_02115e80((Unk020031ac *) &b0);
+    func_ov003_02115e80(&b0);
 }
 
 void CSkyObjMessage::func_ov003_02115e80(Unk020031ac *a1) {

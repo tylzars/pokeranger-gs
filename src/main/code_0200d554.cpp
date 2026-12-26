@@ -55,7 +55,7 @@ CNANRFile::~CNANRFile() {}
 s32 CNANRFile::func_v2() {
     s32 v1;
 
-    if (UnpackAnimBankFileWrapper(mUnk_0c, (AnimBank **) &mUnk_18) == 0) {
+    if (UnpackAnimBankFileWrapper(mUnk_0c, &mUnk_18) == 0) {
         v1 = 0;
         mUnk_18 = 0;
     } else {

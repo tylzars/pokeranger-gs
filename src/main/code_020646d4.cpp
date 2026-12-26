@@ -215,7 +215,7 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     b0.mUnk_04 = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
-    v3->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v2);
+    v3->mUnk_b0.func_020139a0((&b0), v2);
     v3->mUnk_25c = 2;
     return 0;
 }
@@ -363,7 +363,7 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0((&b0), v3);
         v4->mUnk_25c = 2;
     }
     return 0;

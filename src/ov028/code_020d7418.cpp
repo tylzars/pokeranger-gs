@@ -191,7 +191,7 @@ Unkov028_020d7844::~Unkov028_020d7844() {
 void Unkov028_020d7844::func_ov028_020d7884(s32 a1) {
     CBinaryFileLoadManage *v1;
 
-    v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
+    v1 = *&data_020aa2d4;
     v1->func_v0(this, a1, 0, 0);
 }
 

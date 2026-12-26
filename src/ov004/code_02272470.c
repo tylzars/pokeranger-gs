@@ -217,14 +217,12 @@ void DWCi_Netcheck_Thread(void *a0) {
                         goto end;
                     }
                     if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
-                        AddAuthPostItems(data_ov004_022ef388.mHttp,
-                                         (struct AuthPostData *) &b2, 1) == 0) {
+                        AddAuthPostItems(data_ov004_022ef388.mHttp, &b2, 1) == 0) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(8);
                         goto end;
                     }
-                    if (DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "action", "message",
-                                                    7) != 0 ||
+                    if (DWC_Http_Add_PostBase64Item(data_ov004_022ef388.mHttp, "action", "message", 7) != 0 ||
                         DWCi_Netcheck_Thread_inline3(data_ov004_022ef388.mNetcheck->mBodyWayport) != 0) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(8);
@@ -320,9 +318,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             DWCi_Netcheck_SetError(1);
             break;
         }
-        if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
-            AddAuthPostItems(data_ov004_022ef388.mHttp, &b2,
-                             1) == 0) {
+        if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 || AddAuthPostItems(data_ov004_022ef388.mHttp, &b2, 1) == 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(8);
             break;

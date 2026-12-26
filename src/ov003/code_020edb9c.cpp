@@ -417,7 +417,7 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
             sp8.mUnk_00 = v3 + a0->mUnk_20.mUnk_24.mUnk_00;
             v5 = &a0->mUnk_2e10;
             sp8.mUnk_04 = v4 + a0->mUnk_20.mUnk_24.mUnk_04;
-            v5->func_v10((Unk020031ac *) &sp8);
+            v5->func_v10(&sp8);
             v6 = 0x60000 - (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_020ef970_inline(a0));
             v7 = a0->mUnk_24c->mUnk_4e * 0x1000 >> 6;
             v8 = (s32) ((((s64) v6 * 0x1000) / 0x60000));
@@ -431,7 +431,7 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
         sp0.mUnk_00 = -0x80000;
         sp0.mUnk_04 = -0x80000;
         v11 = &a0->mUnk_2e10;
-        v11->func_v10((Unk020031ac *) &sp0);
+        v11->func_v10(&sp0);
         return;
     }
     a0->mUnk_2e10.func_v7();

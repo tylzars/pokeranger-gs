@@ -279,7 +279,7 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     v1 = (struct Unk0203d030B_2 *) mUnk_154.mUnk_50;
     v2 = mUnk_154.mUnk_10;
     v3 = mUnk_154.mUnk_14;
-    InitCommandList(&sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
+    InitCommandList(&sp0, mUnk_154.mUnk_58, mUnk_154.mUnk_00);
     AddCommandListBegin(&sp0, 0);
     v4 = 0;
     if (mUnk_154.mUnk_04 > 0) {

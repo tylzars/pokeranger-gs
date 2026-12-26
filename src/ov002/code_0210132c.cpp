@@ -1395,7 +1395,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 }
                 Unk020031ac e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-                (&a->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &e, (s32) 0x200000);
+                (&a->mUnk_b0)->func_ov002_020d3bb0(*&e, (s32) 0x200000);
                 return;
             }
         }

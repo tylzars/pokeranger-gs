@@ -738,7 +738,7 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
 
     v1 = &mUnk_250[a1];
     v2 = data_ov003_0211e234;
-    v3 = func_ov003_020f4cf0((struct Unk020031ac *) func_v11());
+    v3 = func_ov003_020f4cf0(func_v11());
     v4 = mUnk_124;
     switch (v3) {
         case 1:

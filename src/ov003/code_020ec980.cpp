@@ -167,7 +167,7 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     sp10.mUnk_04 = v2;
     v3 = mUnk_28c;
     if (v3 != 0) {
-        v3->func_0200b95c(GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
+        v3->func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp10);
     }
     v4 = mUnk_294 + 0x3000;
     sp8.mUnk_00 = mUnk_290 + 0x3000;

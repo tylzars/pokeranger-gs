@@ -128,12 +128,12 @@ s32 CBinaryFileLoadManage::func_02002254(u32 a1, char *a2, s32 a3) {
     }
     v2 = &mUnk_60[a1];
     mUnk_04 = 1;
-    if ((s32) FS_ConvertPathToFileID(&v2->mUnk_00, (const char *) a2) == 0) {
+    if ((s32) FS_ConvertPathToFileID(&v2->mUnk_00, a2) == 0) {
         return 0;
     }
     FS_InitFile(&v2->mUnk_08);
     FS_OpenFileFast(&v2->mUnk_08, v2->mUnk_00);
-    FS_ReadFile(&v2->mUnk_08, (void *) v2->mUnk_50, 0x20);
+    FS_ReadFile(&v2->mUnk_08, v2->mUnk_50, 0x20);
     if (a3 != 0) {
         v3 = v2->mUnk_5c * func_020029a0(a1);
         v2->mUnk_70 = func_020010ec(v3, 4);
@@ -202,7 +202,7 @@ s32 CBinaryFileLoadManage::func_020023ac(CBinaryFile *a1, u32 a2, s32 a3, s32 a4
         MIi_CpuCopyFast((const void *) (v9 + v3 * v8), &sp4, 0xc);
     } else {
         FS_SeekFile(&v2->mUnk_08, v3 * v8 + v2->mUnk_54, 0);
-        FS_ReadFile(&v2->mUnk_08, (void *) &sp4, 0xc);
+        FS_ReadFile(&v2->mUnk_08, &sp4, 0xc);
     }
     if (v4 == 0) {
         sp4.mUnk_08 = 0;
@@ -306,7 +306,7 @@ s32 CBinaryFileLoadManage::func_v0(void *p1, s32 p2, s32 a3, s32 a4) {
             MIi_CpuCopyFast((const void *) (v10 + v5 * v7), &spc, 0xc);
         } else {
             FS_SeekFile(&v2->mUnk_08, v5 * v7 + v2->mUnk_54, 0);
-            FS_ReadFile(&v2->mUnk_08, (void *) &spc, 0xc);
+            FS_ReadFile(&v2->mUnk_08, &spc, 0xc);
         }
         if (v6 == 0) {
             spc.mUnk_08 = 0;
@@ -418,8 +418,7 @@ s32 CBinaryFileLoadManage::func_020029bc(s32 a1, s32 a2, s32 a3) {
     sp8.mUnk_04 = a2;
     v1->mUnk_0c = 0;
     sp8.mUnk_08 = a3;
-    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02001f6c, (void *) v1, mUnk_872c.mUnk_c0 + 0x1000,
-                    0x1000, 0xf);
+    OS_CreateThread(&mUnk_872c.mUnk_00, (void (*)(void *)) func_02001f6c, v1, mUnk_872c.mUnk_c0 + 0x1000, 0x1000, 0xf);
     OS_WakeupThreadDirect(&mUnk_872c.mUnk_00);
     return sp8.mUnk_0c;
 }
@@ -562,7 +561,7 @@ s32 CBinaryFileLoadManage::func_v2() {
 
 s32 CBinaryFileLoadManage::func_02002e10() {
     if (mUnk_668 != mUnk_66a && OS_IsThreadTerminated(&mUnk_666c) != 0) {
-        OS_CreateThread(&mUnk_666c, (void (*)(void *)) func_02001efc, (void *) this, mUnk_672c + 0x2000, 0x2000, 0x18);
+        OS_CreateThread(&mUnk_666c, (void (*)(void *)) func_02001efc, this, mUnk_672c + 0x2000, 0x2000, 0x18);
         func_020778d4(&mUnk_666c, 0x100);
         OS_WakeupThreadDirect(&mUnk_666c);
     }

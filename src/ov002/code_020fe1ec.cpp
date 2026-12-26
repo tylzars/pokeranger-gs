@@ -580,7 +580,7 @@ void CFieldPokemon::func_ov002_020ff078(s32 a1, s32 a2, Unk020031ac *a3, s32 a4)
         sp10.mUnk_04 = v4->mUnk_04;
     }
     v6 = &sp10;
-    func_ov002_020feddc((s32) this, *(Unk020031ac *) v6, mUnk_124, a1, a2, (Unk020031ac *) a3, a4);
+    func_ov002_020feddc((s32) this, *v6, mUnk_124, a1, a2, a3, a4);
 }
 
 s32 CFieldWildPokemon::func_ov002_020ff110(s32 a1, s32 a2) {
@@ -827,7 +827,7 @@ void CFieldWildPokemon::func_v57(s32 a1) {
     v12 = sp0.mUnk_04 + v11->mUnk_04;
     sp0.mUnk_00 = sp0.mUnk_00 + v11->mUnk_00;
     sp0.mUnk_04 = v12;
-    func_v58((Unk020031ac *) &sp0);
+    func_v58(&sp0);
 }
 
 void CFieldWildPokemon::func_v58(Unk020031ac *a1) {
@@ -859,7 +859,7 @@ void CFieldWildPokemon::func_v54(s32 a1) {
     v4 = v3->mUnk_00;
     sp0.mUnk_04 = v3->mUnk_04;
     sp0.mUnk_00 = v4;
-    func_v55((Unk020031ac *) &sp0);
+    func_v55(&sp0);
 }
 
 void CFieldWildPokemon::func_v55(Unk020031ac *a1) {
@@ -881,7 +881,7 @@ void CFieldWildPokemon::func_v59(s32 a1) {
     v4 = v3->mUnk_00;
     sp0.mUnk_04 = v3->mUnk_04;
     sp0.mUnk_00 = v4;
-    func_v60((Unk020031ac *) &sp0);
+    func_v60(&sp0);
 }
 
 void CFieldWildPokemon::func_v60(Unk020031ac *a1) {
@@ -910,7 +910,7 @@ void CFieldWildPokemon::func_v62(s32 a1) {
     v4 = v3->mUnk_00;
     sp0.mUnk_04 = v3->mUnk_04;
     sp0.mUnk_00 = v4;
-    func_v63((Unk020031ac *) &sp0);
+    func_v63(&sp0);
 }
 
 void CFieldWildPokemon::func_v63(Unk020031ac *a1) {

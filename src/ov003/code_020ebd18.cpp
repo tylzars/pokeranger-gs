@@ -150,7 +150,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         sp0.mUnk_00 = v8 + v4->mUnk_20.mUnk_24.mUnk_00;
         sp0.mUnk_04 = v9 + v4->mUnk_20.mUnk_24.mUnk_04;
         v10 = mUnk_ec4;
-        v10->func_v10((Unk020031ac *) &sp0);
+        v10->func_v10(&sp0);
         v11 = 0x60000 - (v4->mUnk_f0.mUnk_04 + v4->mUnk_f0.mUnk_08 + func_ov003_020ebe90_inline(v4));
         v13 = mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
         v14 = (s32) ((((s64) v11 * 0x1000) / 0x60000));
@@ -290,8 +290,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     v4 = (struct Unkov003_020ec24cV *) &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? (s32) func_0200e9cc((void *) mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : (s32) func_0200e9cc((void *) mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? (s32) func_0200e9cc(mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : (s32) func_0200e9cc(mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
         mUnk_ebc[mUnk_ed5].func_02010668((Unk02010668 *) v8, 0);
@@ -324,8 +324,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     v4 = (struct Unkov003_020ec24cV *) &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? (s32) func_0200e9cc((void *) mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : (s32) func_0200e9cc((void *) mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? (s32) func_0200e9cc(mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : (s32) func_0200e9cc(mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
         mUnk_ebc[mUnk_ed5].func_02010668((Unk02010668 *) v8, 0);
@@ -351,7 +351,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     v3 = (s32 *) data_020bd37c.func_0205f25c(a1);
     data_020b7c78.func_02041f5c(a1);
     v2->func_ov003_020ea02c(a1, a2, a3, 1);
-    v4 = func_0200e9cc((void *) mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v4 = func_0200e9cc(mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
         mUnk_ebc[mUnk_ed5].func_02010668(v4, 0);
         v5 = &mUnk_ebc[mUnk_ed5];

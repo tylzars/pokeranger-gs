@@ -119,8 +119,8 @@ void CTutorialObject::func_v3() {
     if ((v1 & 0x20) == 0) {
         return;
     }
-    struct Unk020031ac sp0 = *(struct Unk020031ac *) func_v11();
-    func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(), data_020aa7d4, (void *) &sp0);
+    struct Unk020031ac sp0 = *func_v11();
+    func_0200b91c(&this->CG2DCell::mUnk_00, GetObjCharVramMode(), data_020aa7d4, &sp0);
 }
 
 void CTutorialObject::func_02063f00() {

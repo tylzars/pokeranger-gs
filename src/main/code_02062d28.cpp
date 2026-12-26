@@ -346,7 +346,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
 
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
     MI_CpuCopy8(a1, &mUnk_69c, GetStringLength(a1));
-    mUnk_474.func_02065940((u8 *) mUnk_498, 0x80);
+    mUnk_474.func_02065940(mUnk_498, 0x80);
     mUnk_474.Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {

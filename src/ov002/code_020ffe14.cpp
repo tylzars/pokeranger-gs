@@ -93,12 +93,12 @@ void CFieldPlayer::func_v2(s32 a1) {
         return;
     }
     if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
-        if ((void *) mUnk_5e0.mUnk_1c != mUnk_824) {
+        if (mUnk_5e0.mUnk_1c != mUnk_824) {
             mUnk_5e0.func_02010668(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
-        if ((void *) mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
+        if (mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
             mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
@@ -180,9 +180,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     target.mUnk_00 = v2->mUnk_00 + mul0210026c(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
     target.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
-    if (((UnkStruct_020f80d0 *) ((struct Unkov002_020f83c4D **) (&data_ov002_02129914)))
-            ->func_ov002_020f83c4((struct Unk020031ac *) v2, mUnk_828 != 0 ? 0xe000 : 0x7000,
-                                  (struct Unk020031ac *) (&hit)) != 0) {
+    if ((((&data_ov002_02129914)))->func_ov002_020f83c4(v2, mUnk_828 != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
         delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
         delta.mUnk_04 = hit.mUnk_04 - v2->mUnk_04;
         Unk020031ac d = delta;
@@ -205,8 +203,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
     } else {
         if (a1 != 0) {
-            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit,
-                                        (s32 *) &angle, 0, 2) != 0) {
+            if (a1->func_ov002_020f88ac(v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
                 target = hit;
                 v1 = 1;
             }

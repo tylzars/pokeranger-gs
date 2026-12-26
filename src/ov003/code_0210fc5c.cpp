@@ -266,7 +266,7 @@ void CSkyEnemyObject::func_ov003_0211019c() {
     dy += FX_Mul(mtx.mUnk_0c, y);
     centreY += dy;
     pos.mUnk_04 = centreY;
-    func_v10((Unk020031ac *) &pos);
+    func_v10(&pos);
 }
 
 void CSkyEnemyObject::func_ov003_02110380() {
@@ -281,7 +281,7 @@ void CSkyEnemyObject::func_ov003_02110380() {
     if (mUnk_790 == 0) {
         func_ov003_02110f5c();
         v1 = data_020b6468.func_02023648(0xf3);
-        v2 = (Unk020031ac *) (func_v11());
+        v2 = (func_v11());
         V2 *vq = (V2 *) &v2->mUnk_00;
         V2 sp0 = *vq;
         sp0.y += 0x18000;
@@ -448,7 +448,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
     }
     v7 = &data_020b6468;
     if (v7->func_02025e78(0xf7, v6) == 0) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_c94, (s32 *) &sp10, (s32 *) &spc);
+        mUnk_1d8->func_ov003_021007a8(&mUnk_c94, &sp10, &spc);
         v8 = spc << 0xc;
         sp4.mUnk_00 = sp10 << 0xc;
         sp4.mUnk_04 = v8;
@@ -495,7 +495,7 @@ void CSkyEnemyObject::func_ov003_0211099c() {
     struct Unk020031ac sp0;
 
     mUnk_c90 = data_020b6468.func_02023648(0xf3);
-    v1 = (Unk020031ac *) (func_v11());
+    v1 = (func_v11());
     v2 = v1->mUnk_00;
     sp0.mUnk_04 = v1->mUnk_04 + 0x18000;
     sp0.mUnk_00 = v2;
@@ -776,7 +776,7 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
         v8 = mUnk_1e8;
         if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
             func_ov003_0210a704();
-            v9 = (Unk020031ac *) (func_v11());
+            v9 = (func_v11());
             v10 = v9->mUnk_04;
             sp8.mUnk_00 = v9->mUnk_00;
             sp8.mUnk_04 = v10;
@@ -858,9 +858,8 @@ void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
     }
     Unk020031ac d;
 
-    func_ov003_0210a74c(&b, (Unk020031ac *) &d);
-    (data_ov003_02123148->mUnk_e5c)
-        ->func_ov003_02111e4c(d, *(Unk020031ac *) a1, (this)->func_ov003_0210a67c(&mUnk_1dc), a3);
+    func_ov003_0210a74c(&b, &d);
+    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, (this)->func_ov003_0210a67c(&mUnk_1dc), a3);
 }
 
 void CSkyActor::func_ov003_021113a4() {

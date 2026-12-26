@@ -3288,7 +3288,7 @@ void UnkStruct_020287f4::func_02027848(const struct Unk02027504U *a1, struct Unk
     s32 y = a2[v2].mUnk_02;
     v6.mUnk_00 = a2[v2].mUnk_00 << 0xc;
     v6.mUnk_04 = y << 0xc;
-    v15->func_v10((struct Unk020031ac *) &v6, -1);
+    v15->func_v10(&v6, -1);
     if (a1->mUnk_07 != 0xff) {
         s32 k = data_02096c94[a1->mUnk_06];
         k += a1->mUnk_07;

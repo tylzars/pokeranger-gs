@@ -102,11 +102,11 @@ void CEnvEffectSpot::func_v7(void *a1) {
     SetUnkF0_02034400(this, p1->mUnk_18);
     n = 8;
     v2 = p1->mUnk_00;
-    v3 = (struct Unk020031ac *) p1->mUnk_04;
+    v3 = p1->mUnk_04;
     mUnk_f8[1] = v2;
     mUnk_100[1] = v3;
     mUnk_f8[0] = p1->mUnk_24;
-    mUnk_100[0] = (struct Unk020031ac *) p1->mUnk_28;
+    mUnk_100[0] = p1->mUnk_28;
     mUnk_80 = n << v2->mUnk_20;
     mUnk_84 = n << v2->mUnk_24;
     mUnk_ec = 0x1000;

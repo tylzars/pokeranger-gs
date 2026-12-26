@@ -264,7 +264,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) data_ov002_021260e0;
-    v2 = v1->func_ov002_020d8a9c((struct Unk020031ac *) func_v11(), 0x30, 0x60, 0x260);
+    v2 = v1->func_ov002_020d8a9c(func_v11(), 0x30, 0x60, 0x260);
     if (v2 <= 0) {
         return;
     }

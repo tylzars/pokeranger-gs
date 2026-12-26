@@ -358,7 +358,7 @@ void Unkov028_020db9d8::func_ov028_020dc1f0() {
             v2[v3] = (v2[v3] & 0xfff) + 0xa020;
         }
     }
-    DC_FlushRange((const void *) v2, mUnk_234.mUnk_20.func_0200d540());
+    DC_FlushRange(v2, mUnk_234.mUnk_20.func_0200d540());
     mUnk_234.func_0200a910(0, 0x400, 0);
     mUnk_234.func_0200a988(0, 0x800, 0);
     mUnk_234.func_0200aa00(0, 0x140, 0x40);

@@ -120,7 +120,7 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                 f->func_02022538(1, 15, 1);
             }
 
-            s32 k = ((struct Unkov002_020dfaccB *) data_020b7954.func_0203f478(a1->mUnk_1f30))->mUnk_26;
+            s32 k = (data_020b7954.func_0203f478(a1->mUnk_1f30))->mUnk_26;
 
             if (k >= 0) {
                 data_020b617c.func_020220ac(k, 15);

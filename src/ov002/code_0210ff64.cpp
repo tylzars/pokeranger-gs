@@ -101,7 +101,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
                 break;
         }
     }
-    ((UnkVirtuals *) this)->func_v36(v3);
+    this->func_v36(v3);
     return ((UnkVirtuals *) this)->func_v38(v4);
 }
 

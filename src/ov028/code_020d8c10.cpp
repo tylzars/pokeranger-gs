@@ -138,7 +138,7 @@ void CDemoWaterState::func_v5(CDemoContext *a1) {
 }
 
 void CDemoWaterState::func_v3() {
-    mUnk_0c.func_ov028_020d6cb0((Unk020031ac *) &data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00);
+    mUnk_0c.func_ov028_020d6cb0(&data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00);
 }
 
 s32 func_ov028_020d9e38(...);

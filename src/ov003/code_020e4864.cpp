@@ -837,7 +837,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         func_ov003_020e5758(a3);
         *a4 = 1;
         CLineBase::func_v6();
-        mUnk_60->func_02052954((Unk020031ac *) &b2);
+        mUnk_60->func_02052954(&b2);
         func_v4(b2.mUnk_00, b2.mUnk_04);
     }
     func_02052988(&b1);

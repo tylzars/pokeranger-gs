@@ -117,7 +117,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
             OS_SPrintf(v1, "%s/%s.acf", a1->mUnk_10, a1->mUnk_0c[v2]);
-            mUnk_04.func_02002254(v2, (char *) v1, 0);
+            mUnk_04.func_02002254(v2, v1, 0);
         }
     }
     data_020aa2d4->func_02002960(0, "GameSystem.cpp", 0x145, __FUNCTION__);

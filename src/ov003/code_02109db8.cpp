@@ -112,7 +112,7 @@ void CSkyActor::func_v3() {
     s32 l = (mUnk_b0.mUnk_04.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
     mUnk_148.func_02011598(k, l, CActor::func_v21(), c, d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, (s32 *) &k, (s32 *) &l);
+        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &k, &l);
         s32 n = func_ov003_0210a634(&mUnk_1dc);
         if (n <= 0) {
             return;
@@ -176,7 +176,7 @@ void CSkyActor::func_ov003_0210a704() {
     s32 sp4;
     s32 sp0;
 
-    mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, (s32 *) &sp4, (s32 *) &sp0);
+    mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &sp4, &sp0);
     func_v9(sp4 << 0xc, sp0 << 0xc);
 }
 
@@ -206,7 +206,7 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
     v6 += a1->mUnk_00;
     v7 += a1->mUnk_04;
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8) {
-        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, (s32 *) &sp4, (s32 *) &sp0);
+        mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, &sp4, &sp0);
         a2->mUnk_00 = sp4 << 0xc;
         a2->mUnk_04 = sp0 << 0xc;
         v8 = func_ov003_0210a634(&mUnk_1dc);

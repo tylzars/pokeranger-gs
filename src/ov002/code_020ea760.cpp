@@ -138,7 +138,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
         v4->func_v10(a1);
         if (v5) {
             v5->mUnk_14.mUnk_100 = 0;
-            v5->mUnk_14.func_ov002_020ec2b4((struct Unk020031ac *) a1);
+            v5->mUnk_14.func_ov002_020ec2b4(a1);
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;
