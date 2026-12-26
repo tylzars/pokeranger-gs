@@ -49,6 +49,9 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
+Unk0200d078 data_020ab4a0;
+Unk0200d07c data_020ab48c;
+
 
 
 void func_0200ce64(struct Unk0200ce64 *a0) {

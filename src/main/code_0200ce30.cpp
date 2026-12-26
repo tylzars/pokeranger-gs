@@ -49,6 +49,8 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
+CDLChainProcessor data_020ab450;
+
 CDLChainProcessor::~CDLChainProcessor() {
     void *v1;
 
