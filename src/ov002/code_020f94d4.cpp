@@ -233,7 +233,7 @@ void CFieldPokemon::func_v2(s32 a1) {
                 func_ov002_020fa338(a1);
                 break;
             case 2:
-                ::func_ov002_020fa76c((Unk020108b8 *) this, a1);
+                func_ov002_020fa76c(a1);
                 break;
             case 1:
                 CFieldPokemon::func_ov002_020fa14c(a1);
@@ -574,20 +574,6 @@ void CFieldPokemon::func_ov002_020fa338(s32 a1) {
     }
 }
 
-struct Unkov002_020fa5acZ {
-    /* 000 */ s32 pad_00[3];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[5];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[35];
-    /* b4 */ struct Unk020031ac mUnk_b4;
-    /* 0bc */ s32 pad_bc[456];
-    /* 7dc */ s32 mUnk_7dc;
-    /* 7e0 */ s32 pad_7e0[23];
-    /* 83c */ struct Unk020031ac mUnk_83c;
-    /* 844 */ s32 mUnk_844;
-};
-
 static inline BOOL same020fa5ac(const Unk020031ac &a, const Unk020031ac &b) {
     return a.mUnk_00 == b.mUnk_00 && a.mUnk_04 == b.mUnk_04;
 }
@@ -597,120 +583,120 @@ static inline void dist020fa5ac(const Unk020031ac &a, const Unk020031ac &b) {
 static inline BOOL done020fa5ac(s32 a) {
     return a == 0;
 }
-void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
+void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
     CFieldContext *v1 = data_ov002_021260e0;
-    Unk020031ac cur = *&a0->mUnk_83c;
-    Unk020031ac dst = *&a0->mUnk_b4;
+    Unk020031ac cur = *&mUnk_83c;
+    Unk020031ac dst = *&mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = v1->func_v11(0);
     Unk020031ac pos = *(v6->func_v11());
 
     dist020fa5ac(dst, pos);
-    switch (a0->mUnk_844) {
+    switch (mUnk_844) {
         case 0:
         default:
             if (cur.mUnk_00 == dst.mUnk_00 && cur.mUnk_04 == dst.mUnk_04) {
                 return;
             }
-            a0->mUnk_7dc = a0->mUnk_7dc | 4;
-            ((CActor *) a0)->CActor::func_v5(0x1000000, 1);
-            a0->mUnk_844 = 1;
+            mUnk_7dc = mUnk_7dc | 4;
+            CActor::func_v5(0x1000000, 1);
+            mUnk_844 = 1;
             break;
         case 1:
-            if (a0->mUnk_0c != 0x1000000) {
-                a0->mUnk_844 = 2;
-            } else if (done020fa5ac(a0->mUnk_24)) {
-                a0->mUnk_844 = 2;
+            if (mUnk_0c != 0x1000000) {
+                mUnk_844 = 2;
+            } else if (done020fa5ac((s32) mUnk_20.mUnk_04)) {
+                mUnk_844 = 2;
             }
             break;
         case 2:
-            *&a0->mUnk_83c = *&a0->mUnk_b4;
-            a0->mUnk_7dc = a0->mUnk_7dc | 4;
-            ((CActor *) a0)->CActor::func_v5(0x4000000, 1);
-            a0->mUnk_844 = 3;
+            *&mUnk_83c = *&mUnk_b0.mUnk_04;
+            mUnk_7dc = mUnk_7dc | 4;
+            CActor::func_v5(0x4000000, 1);
+            mUnk_844 = 3;
             break;
         case 3:
-            if (a0->mUnk_0c != 0x4000000) {
-                a0->mUnk_844 = 4;
-            } else if (done020fa5ac(a0->mUnk_24)) {
-                a0->mUnk_844 = 4;
+            if (mUnk_0c != 0x4000000) {
+                mUnk_844 = 4;
+            } else if (done020fa5ac((s32) mUnk_20.mUnk_04)) {
+                mUnk_844 = 4;
             }
             break;
         case 4:
-            ((CActor *) a0)->CActor::func_v5(1, 1);
-            a0->mUnk_844 = 0;
+            CActor::func_v5(1, 1);
+            mUnk_844 = 0;
             break;
         case 5:
             break;
     }
 }
 
-static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76c &a, const struct Unk020fa76c &b) {
+static inline void move020fa76c(CFieldPokemon *a0, const struct Unk020fa76c &a, const struct Unk020fa76c &b) {
     a0->mUnk_854 = (b.x - a.x) / 0x20;
     a0->mUnk_858 = (b.y - a.y) / 0x20;
     a0->mUnk_844 = 1;
     a0->mUnk_848 = 0x20;
-    ((UnkStruct_02013d90 *) &a0->mUnk_f0)->func_02013d90(0x14000, 0x20, 0);
-    ((CActor *) a0)->func_02010968(FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
-    ((CActor *) a0)->func_02010a04(0, 0);
-    a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 | 4;
-    ((CActor *) a0)->CActor::func_v5(2, 1);
+    a0->mUnk_f0.func_02013d90(0x14000, 0x20, 0);
+    a0->func_02010968(FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
+    a0->func_02010a04(0, 0);
+    a0->mUnk_7dc = a0->mUnk_7dc | 4;
+    a0->CActor::func_v5(2, 1);
 }
-void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1) {
-    struct Unk020fa76c cur = *(struct Unk020fa76c *) &a0->mUnk_83c;
-    struct Unk020fa76c dst = *(struct Unk020fa76c *) &a0->mUnk_b0.mUnk_04;
+void CFieldPokemon::func_ov002_020fa76c(s32 a1) {
+    struct Unk020fa76c cur = *(struct Unk020fa76c *) &mUnk_83c;
+    struct Unk020fa76c dst = *(struct Unk020fa76c *) &mUnk_b0.mUnk_04;
 
-    switch (a0->mUnk_844) {
+    switch (mUnk_844) {
         default:
-            a0->mUnk_848 = 0;
-            a0->mUnk_844 = 0;
+            mUnk_848 = 0;
+            mUnk_844 = 0;
             break;
         case 0:
             if (cur.x == dst.x && cur.y == dst.y) {
                 return;
             }
-            a0->mUnk_848 += a1;
-            if (a0->mUnk_848 < 0x1e) {
+            mUnk_848 += a1;
+            if (mUnk_848 < 0x1e) {
                 return;
             }
-            a0->mUnk_84c = cur.x;
-            a0->mUnk_850 = cur.y;
-            move020fa76c(a0, cur, dst);
+            mUnk_84c.mUnk_00 = cur.x;
+            mUnk_84c.mUnk_04 = cur.y;
+            move020fa76c(this, cur, dst);
             break;
         case 1:
-            a0->mUnk_848 -= a1;
-            a0->mUnk_84c += a0->mUnk_854 * a1;
-            a0->mUnk_850 += a0->mUnk_858 * a1;
-            *(struct Unk020fa76c *) &a0->mUnk_83c = *(struct Unk020fa76c *) &a0->mUnk_84c;
-            if (a0->mUnk_848 > 0) {
+            mUnk_848 -= a1;
+            mUnk_84c.mUnk_00 += mUnk_854 * a1;
+            mUnk_84c.mUnk_04 += mUnk_858 * a1;
+            *(struct Unk020fa76c *) &mUnk_83c = *(struct Unk020fa76c *) &mUnk_84c;
+            if (mUnk_848 > 0) {
                 return;
             }
             {
-                s32 dx = (a0->mUnk_84c >> 0xc) - (dst.x >> 0xc);
-                s32 dy = (a0->mUnk_850 >> 0xc) - (dst.y >> 0xc);
+                s32 dx = (mUnk_84c.mUnk_00 >> 0xc) - (dst.x >> 0xc);
+                s32 dy = (mUnk_84c.mUnk_04 >> 0xc) - (dst.y >> 0xc);
                 if (dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1) {
-                    *(struct Unk020fa76c *) &a0->mUnk_83c = dst;
-                    a0->mUnk_844 = 0;
-                    a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 & ~4;
-                    ((CActor *) a0)->CActor::func_v5(1, 0);
+                    *(struct Unk020fa76c *) &mUnk_83c = dst;
+                    mUnk_844 = 0;
+                    mUnk_7dc = mUnk_7dc & ~4;
+                    CActor::func_v5(1, 0);
                 } else {
-                    a0->mUnk_844 = 2;
-                    a0->mUnk_848 = 0xa;
+                    mUnk_844 = 2;
+                    mUnk_848 = 0xa;
                 }
             }
-            ((CActor *) a0)->func_02010a04(1, 0);
+            func_02010a04(1, 0);
             break;
         case 2:
-            if (a0->mUnk_848 <= 0) {
-                if (a0->mUnk_84c != dst.x || a0->mUnk_850 != dst.y) {
-                    move020fa76c(a0, cur, dst);
+            if (mUnk_848 <= 0) {
+                if (mUnk_84c.mUnk_00 != dst.x || mUnk_84c.mUnk_04 != dst.y) {
+                    move020fa76c(this, cur, dst);
                 } else {
-                    a0->mUnk_848 = 0xa;
-                    a0->mUnk_844 = 0;
-                    a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 & ~4;
-                    ((CActor *) a0)->CActor::func_v5(1, 0);
+                    mUnk_848 = 0xa;
+                    mUnk_844 = 0;
+                    mUnk_7dc = mUnk_7dc & ~4;
+                    CActor::func_v5(1, 0);
                 }
             } else {
-                a0->mUnk_848 -= a1;
+                mUnk_848 -= a1;
             }
             break;
         case 5:

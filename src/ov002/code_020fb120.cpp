@@ -1353,7 +1353,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             break;
         case 1: {
             s32 i = mUnk_838->mUnk_10 << 12;
-            s32 j = func_ov002_020ff014((Unk020108b8 *) this, i, 0, (u8 *) func_v11(), i);
+            s32 j = func_ov002_020ff014(i, 0, (u8 *) func_v11(), i);
             if (j != -1) {
                 CActor *k = (b->func_v11(j));
                 mUnk_bc4 = j;

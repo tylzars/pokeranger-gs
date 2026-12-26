@@ -546,7 +546,7 @@ void func_ov002_0211e350(struct Unkov002_0211e350Y **a0) {
 
     v1 = (CFieldWildPokemon *) *a0;
     v2 = v1->mUnk_838;
-    func_ov002_020ff014((Unk020108b8 *) v1, v2->mUnk_10 << 0xc, v2->mUnk_12, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v2->mUnk_10 << 0xc, v2->mUnk_12, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e384(Unk020108b8 **a0) {
@@ -558,7 +558,7 @@ void func_ov002_0211e384(Unk020108b8 **a0) {
     Unk0205f25c *v2 = v1->mUnk_838;
     v3 = v2->mUnk_12;
     v4 = v2->mUnk_10;
-    func_ov002_020ff014((Unk020108b8 *) v1, v4 << 0xc, v3, (u8 *) v1->func_v11(), v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v4 << 0xc, v3, (u8 *) v1->func_v11(), v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
@@ -569,7 +569,7 @@ void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
     v1 = *a0;
     v3 = v1->mUnk_838->mUnk_12;
     v4 = v1->mUnk_838->mUnk_10;
-    func_ov002_020ff078((struct Unkov002_020ff078 *) v1, v4 << 0xc, v3, v1->func_v11(),
+    v1->func_ov002_020ff078(v4 << 0xc, v3, v1->func_v11(),
                         v1->mUnk_838->mUnk_16 << 0xc);
 }
 
@@ -579,7 +579,7 @@ void func_ov002_0211e414(struct Unkov002_0211e414Y **a0) {
 
     v1 = (CFieldWildPokemon *) *a0;
     v2 = v1->mUnk_838;
-    func_ov002_020ff014((Unk020108b8 *) v1, v2->mUnk_0c << 0xc, v2->mUnk_0e, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v2->mUnk_0c << 0xc, v2->mUnk_0e, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e448(struct Unkov002_0211e448Y **a0) {
@@ -588,7 +588,7 @@ void func_ov002_0211e448(struct Unkov002_0211e448Y **a0) {
 
     v1 = (CFieldWildPokemon *) *a0;
     v2 = v1->mUnk_838;
-    func_ov002_020ff014((Unk020108b8 *) v1, v2->mUnk_20 << 0xc, v2->mUnk_0e, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v2->mUnk_20 << 0xc, v2->mUnk_0e, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e47c(struct Unkov002_0211e47cY **a0) {
@@ -597,7 +597,7 @@ void func_ov002_0211e47c(struct Unkov002_0211e47cY **a0) {
 
     v1 = (CFieldWildPokemon *) *a0;
     v2 = v1->mUnk_838;
-    func_ov002_020ff014((Unk020108b8 *) v1, v2->mUnk_10 << 0xc, 0, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v2->mUnk_10 << 0xc, 0, (u8 *) &v1->mUnk_7f4, v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e4b0(void) {

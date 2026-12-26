@@ -434,6 +434,9 @@ public:
     void func_ov002_020fa160(s32 a1);
     void func_ov002_020fa338(s32 a1);
     void func_ov002_020fa5ac(s32 a1);
+    void func_ov002_020fa76c(s32 a1);
+    s32 func_ov002_020ff014(s32 a1, s32 a2, u8 *a3, s32 a4);
+    void func_ov002_020ff078(s32 a1, s32 a2, struct Unk020031ac *a3, s32 a4);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1, s32 a2);

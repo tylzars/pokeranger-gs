@@ -502,11 +502,11 @@ static inline void func_ov002_020eeb10_inline1(struct func_ov002_020eeb10_M *m, 
     m->b = b;
 }
 
-static inline void func_ov002_020eeb10_inline2(void *a0, struct func_ov002_020eeb10_R *r, s32 dx, s32 dy) {
+static inline void func_ov002_020eeb10_inline2(CFieldTargetObject *a0, struct func_ov002_020eeb10_R *r, s32 dx, s32 dy) {
     s32 h = r->v[3];
     s32 w = r->v[2];
-    s32 y = ((struct func_ov002_020eeb10_R *) ((CActor *) a0)->func_v11())->v[1] + (dy << 0xc);
-    s32 x = ((struct func_ov002_020eeb10_R *) ((CActor *) a0)->func_v11())->v[0] + (dx << 0xc);
+    s32 y = ((struct func_ov002_020eeb10_R *) a0->func_v11())->v[1] + (dy << 0xc);
+    s32 x = ((struct func_ov002_020eeb10_R *) a0->func_v11())->v[0] + (dx << 0xc);
     r->v[0] = x - (w >> 1);
     r->v[1] = y - (h >> 1);
     r->v[2] = w;
