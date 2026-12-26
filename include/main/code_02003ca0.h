@@ -30,9 +30,13 @@ struct Unk02005054Z {
     /* 4 */ s32 mUnk_04;
 };
 
+// The 8 byte record behind data_020bd358: two fixed marks around two sets of flags. It starts at one of the first 32
+// words of the buffer.
 struct Unk0205ec58 {
-    /* 0 */ u8 pad_00[0x2];
+    /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk020b6208 {
@@ -75,7 +79,7 @@ struct Unk020bd358 {
     void func_0205ebd4();
     void func_0205ee54(s32 a1, s32 a2);
     s32 func_0205ef30(s32 a1);
-    /* 0 */ struct Unk0205ec58 *mUnk_00;
+    /* 0 */ u32 *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
@@ -185,7 +189,7 @@ s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
 s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2);
 s32 TryIdentifyBackup(struct Unk020b6208 *a0);
 void *func_020042c0(void);
-struct Unk0205ec58 *func_020042cc(void);
+u32 *func_020042cc(void);
 void *func_020042dc(void);
 struct Unkov026_020df464 *func_020042e8(void);
 struct Unk020628b4 *func_020042f8(void);

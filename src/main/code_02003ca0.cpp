@@ -212,7 +212,7 @@ void *func_020042c0(void) {
     return &data_020bd358.mUnk_04;
 }
 
-struct Unk0205ec58 *func_020042cc(void) {
+u32 *func_020042cc(void) {
     return data_020bd358.mUnk_00;
 }
 

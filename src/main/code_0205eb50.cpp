@@ -26,19 +26,19 @@ Unk020bd358 data_020bd358;
 
 u8 data_020a8898[5] = "Init";
 
-static inline struct UnkU16x4 *func_0205eb90_inline(void) {
-    return (struct UnkU16x4 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
+static inline struct Unk0205ec58 *func_0205eb90_inline(void) {
+    return (struct Unk0205ec58 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
 }
 
 static inline void func_0205ec58_inline(u16 a0) {
-    struct UnkU16x4 *v1;
+    struct Unk0205ec58 *v1;
 
     v1 = func_0205eb90_inline();
     v1->mUnk_02 = v1->mUnk_02 | a0 << 7;
 }
 
 static inline void func_0205ee54_inline(void) {
-    struct UnkU16x4 *v1;
+    struct Unk0205ec58 *v1;
     s32 v2;
 
     v1 = func_0205eb90_inline();
@@ -49,14 +49,14 @@ static inline void func_0205ee54_inline(void) {
 }
 
 void func_0205eb50(void) {
-    data_020bd358.mUnk_00 = (struct Unk0205ec58 *) func_020010ec(0x88, 4);
+    data_020bd358.mUnk_00 = (u32 *) func_020010ec(0x88, 4);
     data_020bd358.mUnk_04 = ~func_02003234(0x20) & 0x1f;
 }
 
 Unk020bd358::Unk020bd358() {}
 
 s32 func_0205eb90(void) {
-    struct UnkU16x4 *v1;
+    struct Unk0205ec58 *v1;
 
     v1 = func_0205eb90_inline();
     return v1->mUnk_00 == 0x8c2d && v1->mUnk_06 == 0xa14b;
@@ -71,9 +71,9 @@ void Unk020bd358::func_0205ebd4() {
 }
 
 void Unk020bd358::func_0205ec58(s32 a1, s32 a2) {
-    struct UnkU16x4 *v1;
-    struct UnkU16x4 *v2;
-    struct UnkU16x4 *v3;
+    struct Unk0205ec58 *v1;
+    struct Unk0205ec58 *v2;
+    struct Unk0205ec58 *v3;
 
     if (func_0205eb90() == 0) {
         func_0205ebd4();
@@ -121,8 +121,8 @@ s32 Unk020bd358::func_0205edb0(s32 a1) {
 }
 
 void Unk020bd358::func_0205ee54(s32 a1, s32 a2) {
-    struct UnkU16x4 *v1;
-    struct UnkU16x4 *v2;
+    struct Unk0205ec58 *v1;
+    struct Unk0205ec58 *v2;
 
     if (func_0205eb90() == 0) {
         func_0205ebd4();
