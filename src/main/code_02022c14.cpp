@@ -250,8 +250,8 @@ void UnkStruct_02023088B::func_02023088() {
 UnkStruct_020287f4 data_020b6468;
 
 const struct UnkU16x2 data_02096c58[2] = {{0xf0, 1}, {0, 0}};
-const struct UnkU16x2 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c76[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
+const struct UnkU16x2 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
 const struct UnkU16x2 data_02096c82[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
 const struct UnkU16x2 data_02096cac[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
 
