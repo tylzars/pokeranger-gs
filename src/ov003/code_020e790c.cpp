@@ -723,9 +723,12 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(UnkS32x2 *a1) {
     return (v3 & 1) != 0;
 }
 
-// non-matching: regs
+static inline CCapturePlayer *func_ov003_020e8f80_inline(s32 a0, s32 a1) {
+    return ((Unkov003_020e45d8 *) a0)->mUnk_00[a1];
+}
+
 s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
-    struct Unkov003_020e45d8 *v1 = (Unkov003_020e45d8 *) data_ov003_0211e230;
+    struct Unkov003_020e45d8 *v1 = data_ov003_0211e230;
     CCapturePlayer *v2;
     CCapturePlayer *v3;
     CCaptureDeltaLine *v4;
@@ -735,9 +738,10 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
     if ((u32) func_ov003_020e4d80((Unkov003_020e4d80Z **) v1) <= 2) {
         return 0xff;
     }
-    v2 = v1->mUnk_00[a1];
-    for (u8 i = 0; i < 4; i++) {
-        if (a1 != i && (v3 = v1->mUnk_00[i]) != 0) {
+    v2 = func_ov003_020e8f80_inline((s32) v1, a1);
+    for (u8 k = 0; k < 4; k++) {
+        s32 i = k;
+        if (a1 != i && (v3 = func_ov003_020e8f80_inline((s32) v1, i)) != 0) {
             if (v3->mUnk_23c == 2) {
                 if (mUnk_0d[i] == 0xff) {
                     if (mUnk_0d[a1] == 0xff && i < a1) {
