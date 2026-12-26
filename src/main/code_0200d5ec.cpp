@@ -317,29 +317,6 @@ void func_0200dec4(void) {
     }
 }
 
-// Unused, and dropped by the linker. The inline functions and the vtable of CScene lie at the end of this file, in the
-// order that a scene gives which overrides the usual methods; which scene that was is not known.
-class CUnusedScene : public CScene {
-public:
-    virtual ~CUnusedScene() {}
-    virtual s32 func_v2() {
-        return -2;
-    }
-    virtual void func_v3() {}
-    virtual void func_v5() {}
-    virtual void func_v7(s32 a1) {}
-    virtual void InitGraphics() {}
-    virtual void LoadResource() {}
-    virtual void ReleaseResource() {}
-    virtual s32 func_v13() {
-        return 0;
-    }
-};
-
-CScene *CreateUnusedScene(void) {
-    return new CUnusedScene;
-}
-
 struct Unk0200e018_3 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unkov026_020dc350 *mUnk_04;

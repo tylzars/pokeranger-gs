@@ -1,0 +1,24 @@
+#include "main/code_0200da64.h"
+
+// Unused, and dropped by the linker. This file leaves the inline functions and the vtable of CScene, in the order that a
+// scene gives which overrides the usual methods; which scene that was is not known.
+class CUnusedScene : public CScene {
+public:
+    virtual ~CUnusedScene() {}
+    virtual s32 func_v2() {
+        return -2;
+    }
+    virtual void func_v3() {}
+    virtual void func_v5() {}
+    virtual void func_v7(s32 a1) {}
+    virtual void InitGraphics() {}
+    virtual void LoadResource() {}
+    virtual void ReleaseResource() {}
+    virtual s32 func_v13() {
+        return 0;
+    }
+};
+
+CScene *CreateUnusedScene(void) {
+    return new CUnusedScene;
+}
