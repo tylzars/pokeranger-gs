@@ -237,14 +237,14 @@ void CMultiPlayQuestResultScene::func_v16() {
     GX_SetBankForBG(2);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
 }
 
 void CMultiPlayQuestResultScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+    GX_SetVisiblePlane(0x1d);
 }
 
 void CMultiPlayQuestResultScene::func_v19() {

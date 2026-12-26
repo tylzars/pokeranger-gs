@@ -32,6 +32,7 @@
 #include "main/code_0205f000.h"
 #include "main/code_0203e000.h"
 #include "registers.h"
+#include "gx_inlines.h"
 
 CSignMemoRegisterState data_ov030_020f3678;
 
@@ -46,7 +47,7 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
     v2 = mUnk_10.func_02012dd0(1);
     v2->func_v7();
     func_ov030_020d4cf4();
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
+    GXS_SetVisiblePlane(2);
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
@@ -82,7 +83,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
             mUnk_40.mUnk_c08 = v4;
             mUnk_40.func_ov030_020d5088();
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+            GX_SetVisiblePlane(3);
             GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(8);
             v5 = mUnk_08 | 1;
@@ -99,8 +100,8 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             v7->func_v7();
             func_v14();
             mUnk_0c->func_02020abc();
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
+            GX_SetVisiblePlane(0x19);
+            GXS_SetVisiblePlane(0x10);
             v1->func_020224f0(0, 0xf, 2);
             v1->func_020224f0(1, 0xf, 2);
             mUnk_04 = 8;

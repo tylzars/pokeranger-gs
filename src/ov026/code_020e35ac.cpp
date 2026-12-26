@@ -34,6 +34,7 @@
 #include "main/code_02044308.h"
 #include "main/code_0200148c.h"
 #include "ov002/code_020d2f50.h"
+#include "gx_inlines.h"
 
 CMultiPlayTradeScene::CMultiPlayTradeScene() : CMultiPlayTransmissionMenuScene(3) {
     mUnk_2480 = 0;
@@ -224,7 +225,7 @@ void CMultiPlayTradeScene::func_v18() {
 }
 
 void CMultiPlayTradeScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+    GX_SetVisiblePlane(0x1f);
     func_ov026_020e2c94((s32) &mUnk_23c8);
 }
 
@@ -502,11 +503,11 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
             if (v6 != 0) {
                 func_ov026_020e5ae0();
             }
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+            GX_SetVisiblePlane(0x1f);
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xe, 9, 7);
         } else {
             func_ov026_020e5660(v5);
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+            GX_SetVisiblePlane(0x1d);
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
         }
         func_ov026_020e38c4(a2);

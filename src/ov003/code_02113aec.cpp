@@ -24,6 +24,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 #include "main/code_02006ae4.h"
+#include "gx_inlines.h"
 
 CSkyUpperFreeMap::CSkyUpperFreeMap() {
     mUnk_64 = data_ov003_02123148->mUnk_2330;
@@ -35,13 +36,13 @@ void CSkyUpperFreeMap::func_v3() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(1);
 }
 
 void CSkyUpperFreeMap::func_v4() {

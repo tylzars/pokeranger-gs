@@ -109,11 +109,6 @@ struct Unkov028_020dabd8X {
     /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
-static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
-}
-
 CDemoCloud *CDemoCloud::func_v4() {
     mUnk_10d4 -= 0x333;
     mUnk_10d4 %= 0x100000;
@@ -146,13 +141,9 @@ void CDemoCloud::func_v5() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
-    G3_Translate(x, y, z);
-}
-
 s32 CDemoCloud::func_v2(s32 a1, Unk020031ac *a2) {
     G3_RestoreMtx(0);
-    func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
+    G3_Translate(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
     return 1;
 }
@@ -173,16 +164,16 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
         struct Unkov028_020dabd8Z *v6 = mUnk_10d0->mUnk_3c;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
                                 (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
-        reg_G3_POLYGON_ATTR = 0x21f00c0;
-        reg_G3_COLOR = 0x7fff;
+        G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
+        G3_Color(0x7fff);
         s32 u = 0;
         for (s32 i = 0; i < 16; i++) {
             G3_Begin(3);
             for (s32 j = 0; j <= 20; j++) {
                 func_ov028_020db01c_st(j * 0x100, u >> 8);
-                func_ov028_020dabd8_vtx(mUnk_5a4[i][j], mUnk_b38[i][j], 0);
+                G3_Vtx(mUnk_5a4[i][j], mUnk_b38[i][j], 0);
                 func_ov028_020db01c_st(j * 0x100, (u + 0x8000) >> 8);
-                func_ov028_020dabd8_vtx(mUnk_5a4[i + 1][j], mUnk_b38[i + 1][j], 0);
+                G3_Vtx(mUnk_5a4[i + 1][j], mUnk_b38[i + 1][j], 0);
             }
             G3_End();
             u += 0x8000;

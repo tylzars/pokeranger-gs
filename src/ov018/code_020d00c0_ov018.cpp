@@ -47,6 +47,7 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_0201c000.h"
+#include "gx_inlines.h"
 
 CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &data_020b617c;
@@ -86,7 +87,7 @@ void CStylerCustomScene::InitGraphics() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     UnkStruct_02009e34 b32;
     struct Unk02009e6c b4;
 
@@ -126,12 +127,12 @@ void CStylerCustomScene::InitGraphics() {
     func_020094f8(1, 1);
     func_020094f8(2, 2);
     func_020094f8(3, 3);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+    GX_SetVisiblePlane(0x1d);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     b32.func_02009e64(4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
@@ -168,7 +169,7 @@ void CStylerCustomScene::InitGraphics() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
+    GXS_SetVisiblePlane(0x1d);
     data_020b4da4.Init(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();

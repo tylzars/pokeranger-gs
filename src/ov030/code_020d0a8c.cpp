@@ -347,7 +347,7 @@ void CSignMemoListState::func_v4() {
         reg_G2_BG2OFS = 0x100;
         v1 |= 0x18;
     }
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v1 << 8);
+    GX_SetVisiblePlane(v1);
 }
 
 void CSignMemoListState::func_ov030_020d1564() {

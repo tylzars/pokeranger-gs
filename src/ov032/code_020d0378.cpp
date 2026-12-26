@@ -34,6 +34,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "gx_inlines.h"
 
 void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
@@ -189,7 +190,7 @@ void CDownloadMissionRestartScene::InitGraphics() {
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -212,5 +213,5 @@ void CDownloadMissionRestartScene::InitGraphics() {
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     sp20.func_02009e6c(&sp4);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(1);
 }

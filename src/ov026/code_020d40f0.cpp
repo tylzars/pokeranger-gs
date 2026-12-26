@@ -118,7 +118,7 @@ CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
 CMultiPlayPartnerSelectScene::~CMultiPlayPartnerSelectScene() {}
 
 void CMultiPlayPartnerSelectScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
+    GX_SetVisiblePlane(0x17);
 }
 
 void CMultiPlayPartnerSelectScene::func_v22() {
@@ -307,9 +307,9 @@ void CMultiPlayPartnerSelectScene::func_v24() {
             func_ov026_020d63c0();
             func_ov026_020d62d8();
             mUnk_10.func_02016878(0, 0x13, 0);
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
+            GX_SetVisiblePlane(0x17);
         } else {
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1a00;
+            GX_SetVisiblePlane(0x1a);
         }
         mUnk_262c = 0;
     }

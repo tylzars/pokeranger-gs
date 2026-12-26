@@ -46,5 +46,5 @@ data_ov009_020d3d70 kind:data(any) addr:0x020d3d70
 data_ov009_020d3fd4 kind:data(any) addr:0x020d3fd4
 data_ov009_020d4238 kind:data(any) addr:0x020d4238
 data_ov009_020d449c kind:data(any) addr:0x020d449c
-@5408 kind:data(any) addr:0x020d4920 local
-@5646 kind:data(byte[3]) addr:0x020d4934 local
+@5410 kind:data(any) addr:0x020d4920 local
+@5648 kind:data(byte[3]) addr:0x020d4934 local

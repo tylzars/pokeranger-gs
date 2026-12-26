@@ -30,6 +30,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02016094.h"
 #include "main/code_02008470.h"
+#include "gx_inlines.h"
 
 void CStaffrollContext::func_v5() {
     s32 v4;
@@ -150,7 +151,7 @@ void CStaffrollContext::InitBase(s32 a1) {
         v2.func_0200a8f0();
         v2.func_0200a900();
         v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v4 | 1) << 8);
+        GXS_SetVisiblePlane(v4 | 1);
     }
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);

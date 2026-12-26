@@ -19,6 +19,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_0201d73c.h"
+#include "gx_inlines.h"
 
 void CBGText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk0200696cB *v1;
@@ -198,11 +199,11 @@ void func_02006de4(class COBJText *v17, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, 
     if (v17->mUnk_0c[a1].mUnk_08 == 0) {
         u32 v6 = (reg_GX_DISPCNT & 0x1f00) >> 8;
 
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | ((v6 | 0x10) << 8);
+        GX_SetVisiblePlane(v6 | 0x10);
     } else {
         u32 v6 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v6 | 0x10) << 8);
+        GXS_SetVisiblePlane(v6 | 0x10);
     }
     v17->mUnk_0c[a1].mUnk_00 = (OamEntry *) a3;
     {

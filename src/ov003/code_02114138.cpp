@@ -405,10 +405,6 @@ static inline s32 func_ov003_02115828_inline() {
     return GX_GetVisiblePlane();
 }
 
-static inline void func_ov003_02115828_inline2(s32 a0) {
-    GX_SetVisiblePlane(a0);
-}
-
 void Unkov003_02115828Y::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     const char *v2;
@@ -423,7 +419,7 @@ void Unkov003_02115828Y::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
         v1 = 0x80;
     }
     mUnk_10.func_v3(0, v1, a4 & 7, 1, v2, v3);
-    func_ov003_02115828_inline2(func_ov003_02115828_inline() & ~8);
+    GX_SetVisiblePlane(func_ov003_02115828_inline() & ~8);
     mUnk_5c = mUnk_5c + 0x40;
 }
 

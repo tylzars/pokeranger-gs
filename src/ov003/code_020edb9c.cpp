@@ -1381,11 +1381,6 @@ void CCapturePokemon::func_ov003_020f158c(CCapturePokemonState *a1) {
     mUnk_71c = a1;
 }
 
-// non-matching: size, frame
-static inline s32 func_020f12e0_mul(s32 x, s32 y) {
-    return (s32) (((s64) x * y + 0x800) >> 12);
-}
-
 void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
     CCapturePokemon *pokemon = this;
 
@@ -1407,8 +1402,8 @@ void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
     Unk020031ac pos = *pokemon->func_v11();
     s32 r = m * n;
-    pos.mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
-    pos.mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
+    pos.mUnk_00 += FX_Mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
+    pos.mUnk_04 += FX_Mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
     pokemon->mUnk_b0.func_020139a0(&pos, n);
 }
 
@@ -1447,8 +1442,8 @@ void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
     *pos = *pokemon->func_v11();
     s32 r = m * n;
-    pos->mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
-    pos->mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
+    pos->mUnk_00 += FX_Mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
+    pos->mUnk_04 += FX_Mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
     pokemon->mUnk_b0.func_020139a0(pos, n);
 }
 

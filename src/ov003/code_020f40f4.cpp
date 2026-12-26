@@ -47,6 +47,7 @@
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
 #include "main/code_02010668.h"
+#include "fx_mtx44.h"
 
 void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     u32 v1;
@@ -77,30 +78,20 @@ struct Unkov003_020f4274 {
 
 struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0);
 
-static inline void Vtx_inline(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
-}
-static inline void VtxXY_inline(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
-}
-static inline s32 FX_Mul_i(s32 v1, s32 v2) {
-    return (s32) (((s64) v1 * v2 + 0x800) >> 12);
-}
 void CCapturePokemonHPBar::func_v3(IDrawableListener *param_1) {
     CCapturePokemonHPBar *a0 = this;
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     struct Unkov003_020f4274 *v1 = func_ov003_020f4274(a0->mUnk_0c);
     s16 y = a0->mUnk_14 >> 12;
-    s16 w = FX_Mul_i(v1->mUnk_00 << 12, a0->mUnk_18) >> 12;
+    s16 w = FX_Mul(v1->mUnk_00 << 12, a0->mUnk_18) >> 12;
     s16 x = (a0->mUnk_10 >> 12) - v1->mUnk_01;
-    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     G3_Begin(1);
-    reg_G3_COLOR = a0->mUnk_0e;
-    Vtx_inline(x, y - 1, 0);
-    VtxXY_inline(x, y + 2);
-    VtxXY_inline(x + w, y + 2);
-    VtxXY_inline(x + w, y - 1);
+    G3_Color(a0->mUnk_0e);
+    G3_Vtx(x, y - 1, 0);
+    G3_VtxXY(x, y + 2);
+    G3_VtxXY(x + w, y + 2);
+    G3_VtxXY(x + w, y - 1);
     G3_End();
     G3_PopMtx(0);
     if (param_1) {

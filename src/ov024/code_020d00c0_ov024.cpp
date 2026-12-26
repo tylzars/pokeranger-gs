@@ -83,7 +83,7 @@ void CPlayerSelectScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
+    GXS_SetVisiblePlane(2);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     *(vu16 *) 0x5000000 = 0;

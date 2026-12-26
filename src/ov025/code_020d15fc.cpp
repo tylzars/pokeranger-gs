@@ -49,6 +49,7 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 #include "main/code_02012214.h"
+#include "fx_mtx44.h"
 
 class ScriptRunner;
 
@@ -102,10 +103,6 @@ struct Unkov025_020d18c8Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-static inline s32 Unk020d18c8_Mul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
     a0->mUnk_b0.mUnk_14 = x;
@@ -145,8 +142,8 @@ void CDoubleScreenObject::func_ov025_020d18c8() {
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = mUnk_1f0;
     v15 = mUnk_1f4;
-    v14 += Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9);
-    v15 += Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9);
+    v14 += FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9);
+    v15 += FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9);
     Unk020d18c8_SetPosition(this, v14, v15);
 }
 

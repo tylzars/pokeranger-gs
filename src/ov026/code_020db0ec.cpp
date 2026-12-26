@@ -95,8 +95,8 @@ void CMultiPlayQuestSelectScene::func_v17() {
 }
 
 void CMultiPlayQuestSelectScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
+    GX_SetVisiblePlane(0x1d);
+    GXS_SetVisiblePlane(0x1c);
 }
 
 void CMultiPlayQuestSelectScene::func_v22() {

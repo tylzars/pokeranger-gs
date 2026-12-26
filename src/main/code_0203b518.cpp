@@ -29,6 +29,7 @@
 #include "main/code_02025778.h"
 #include "code_020727d4.h"
 #include "unk_virtuals.h"
+#include "fx_mtx44.h"
 
 typedef s32 (*FN)(...);
 
@@ -272,18 +273,6 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-static inline s32 FX_Mul_inline(s32 x, s32 y) {
-    return (s32) (((s64) x * y + 0x800) >> 12);
-}
-
-static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
-    G3_Translate(x, y, z);
-}
-
-static inline void ScaleMtx_inline(s32 x, s32 y, s32 z) {
-    G3_Scale(x, y, z);
-}
-
 void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     CEnvEffectEmitPrim *a0 = this;
     s32 v7;
@@ -298,9 +287,9 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v7 = FX_Mul_inline(a0->mUnk_98 * 0x1000, a0->mUnk_1b8.mUnk_00.mUnk_0c) >> 12;
-        v8 = FX_Mul_inline(a0->mUnk_9a * 0x1000, a0->mUnk_1b8.mUnk_00.mUnk_10) >> 12;
-        TranslateMtx_inline(a0->mUnk_88, a0->mUnk_8c, 0);
+        v7 = FX_Mul(a0->mUnk_98 * 0x1000, a0->mUnk_1b8.mUnk_00.mUnk_0c) >> 12;
+        v8 = FX_Mul(a0->mUnk_9a * 0x1000, a0->mUnk_1b8.mUnk_00.mUnk_10) >> 12;
+        G3_Translate(a0->mUnk_88, a0->mUnk_8c, 0);
         if (a0->mUnk_f8 == 1) {
             v9 = a0->mUnk_112 >> 4 << 1;
             MultRotationX(((s16 *) &FX_SinCosTable_)[v9], ((s16 *) &FX_SinCosTable_)[v9 + 1]);
@@ -309,8 +298,8 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
             v11 = a0->mUnk_104 >> 4 << 1;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v11], ((s16 *) &FX_SinCosTable_)[v11 + 1]);
         }
-        TranslateMtx_inline(-v7, -v8, 0);
-        ScaleMtx_inline(a0->mUnk_1b8.mUnk_00.mUnk_0c, a0->mUnk_1b8.mUnk_00.mUnk_10, 0x1000);
+        G3_Translate(-v7, -v8, 0);
+        G3_Scale(a0->mUnk_1b8.mUnk_00.mUnk_0c, a0->mUnk_1b8.mUnk_00.mUnk_10, 0x1000);
         MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
         G3_MtxMode(3);
         G3_Identity();

@@ -1148,13 +1148,6 @@ struct Trail6550 {
     u8 pad_50[8];
     s32 mUnk_58;
 };
-static inline void Vtx16_6550(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | (u16) y << 16;
-    reg_G3_VTX_16 = (u16) z;
-}
-static inline void VtxXY_6550(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | (u16) y << 16;
-}
 struct Img6200 {
     u8 pad_00[4];
     s32 mUnk_04;
@@ -1220,7 +1213,7 @@ void CCaptureStylerLine::func_ov003_020e6200() {
     reg_G3_TEXIMAGE_PARAM = (u16) img->mUnk_0c & ~0xe0000000 | (img->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
     PlttBase_6200(PlttAddr_6200(pltt) + (p->mUnk_58 << 5), pltt->mUnk_00);
     if (p->mUnk_4c != 0 || (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0)) {
-        reg_G3_POLYGON_ATTR = 0x1f00c0;
+        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
@@ -1228,7 +1221,7 @@ void CCaptureStylerLine::func_ov003_020e6200() {
     if (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0) {
         w = 4;
     }
-    reg_G3_COLOR = p->mUnk_54;
+    G3_Color(p->mUnk_54);
     G3_Begin(3);
     u32 n = p->mUnk_0c;
     if (n >= p->mUnk_04) {
@@ -1239,9 +1232,9 @@ void CCaptureStylerLine::func_ov003_020e6200() {
     s32 sx = h->x * w;
     s32 sy = h->y * w;
     TexCoord_6200(0x20000 >> 8, 0);
-    Vtx16_6550((q->x0 + sx) >> 12, (q->y0 - sy) >> 12, 0);
+    G3_Vtx((q->x0 + sx) >> 12, (q->y0 - sy) >> 12, 0);
     TexCoord_6200(0, 0);
-    Vtx16_6550((q->x0 - sx) >> 12, (q->y0 + sy) >> 12, 0);
+    G3_Vtx((q->x0 - sx) >> 12, (q->y0 + sy) >> 12, 0);
     for (u32 i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
         u32 a = i + p->mUnk_0c;
         u32 b = i + 1 + p->mUnk_0c;
@@ -1259,9 +1252,9 @@ void CCaptureStylerLine::func_ov003_020e6200() {
         s32 dy = w * sn;
         s32 t = (i & 0x1f) << 12;
         TexCoord_6200(0x20000 >> 8, t >> 8);
-        Vtx16_6550((qa->x1 + dx) >> 12, (qa->y1 - dy) >> 12, i);
+        G3_Vtx((qa->x1 + dx) >> 12, (qa->y1 - dy) >> 12, i);
         TexCoord_6200(0, t >> 8);
-        Vtx16_6550((qa->x1 - dx) >> 12, (qa->y1 + dy) >> 12, i);
+        G3_Vtx((qa->x1 - dx) >> 12, (qa->y1 + dy) >> 12, i);
     }
     G3_End();
 }
@@ -1273,7 +1266,7 @@ void CCaptureStylerLine::func_ov003_020e6550() {
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
-        reg_G3_POLYGON_ATTR = 0x1f00c0;
+        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
@@ -1291,9 +1284,9 @@ void CCaptureStylerLine::func_ov003_020e6550() {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
-    Vtx16_6550((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
-    VtxXY_6550((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
+    G3_Color(((const u16 *) data_ov003_02119654)[col]);
+    G3_Vtx((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
+    G3_VtxXY((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
     for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
         col = (col + 1) & 0xff;
         if (col >= 0xc) {
@@ -1307,9 +1300,9 @@ void CCaptureStylerLine::func_ov003_020e6550() {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
-        VtxXY_6550((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
-        VtxXY_6550((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
+        G3_Color(((const u16 *) data_ov003_02119654)[col]);
+        G3_VtxXY((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
+        G3_VtxXY((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
     }
     G3_End();
 }
@@ -1319,7 +1312,7 @@ void CCaptureStylerLine::func_ov003_020e6774() {
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
-        reg_G3_POLYGON_ATTR = 0x1f00c0;
+        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
         reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
@@ -1337,9 +1330,9 @@ void CCaptureStylerLine::func_ov003_020e6774() {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
-    Vtx16_6550((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
-    VtxXY_6550((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
+    G3_Color(((const u16 *) data_ov003_02119654)[col]);
+    G3_Vtx((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
+    G3_VtxXY((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
     for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
         col = (col + 1) & 0xff;
         if (col >= 0xc) {
@@ -1353,9 +1346,9 @@ void CCaptureStylerLine::func_ov003_020e6774() {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
-        VtxXY_6550((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
-        VtxXY_6550((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
+        G3_Color(((const u16 *) data_ov003_02119654)[col]);
+        G3_VtxXY((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
+        G3_VtxXY((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
     }
     G3_End();
 }

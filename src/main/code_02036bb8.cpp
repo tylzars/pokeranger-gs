@@ -214,14 +214,6 @@ void CEnvEffMassEmitter::func_v29() {
 
 typedef s32 (*FN)(...);
 
-static inline void func_02037054_inline2(s32 x, s32 y, s32 z) {
-    G3_Translate(x, y, z);
-}
-
-static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
-    G3_Scale(x, y, z);
-}
-
 static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
     CEnvEffMassEmitter *draw = self;
     s32 i;
@@ -229,7 +221,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
 
     self->mUnk_41c = particle;
     for (i = 0; i < (&self->mUnk_3ec)[group]; particle++, i++) {
-        reg_G3_MTX_PUSH = 0;
+        G3_PushMtx();
         u32 life = particle->mUnk_00;
         if (life != 0) {
             u32 limit = self->mUnk_9e;
@@ -243,10 +235,10 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             draw->mUnk_330[group].mUnk_0a = particle->mUnk_48.mUnk_08;
             draw->mUnk_330[group].mUnk_08 = particle->mUnk_48.mUnk_0a;
             self->func_02029424(&draw->mUnk_330[group], 0);
-            func_02037054_inline2(particle->mUnk_08, particle->mUnk_0c, 0);
+            G3_Translate(particle->mUnk_08, particle->mUnk_0c, 0);
             G3_RotZ(particle->mUnk_30, particle->mUnk_34);
-            func_02037054_inline2(particle->mUnk_10, particle->mUnk_14, 0);
-            func_02037054_inline3(particle->mUnk_58.mUnk_00.mUnk_0c, particle->mUnk_58.mUnk_00.mUnk_10, 0x1000);
+            G3_Translate(particle->mUnk_10, particle->mUnk_14, 0);
+            G3_Scale(particle->mUnk_58.mUnk_00.mUnk_0c, particle->mUnk_58.mUnk_00.mUnk_10, 0x1000);
             MI_SendGXCommand(3, self->mUnk_28[group], self->mUnk_3c[group]);
         }
         G3_PopMtx(1);
@@ -256,9 +248,9 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
 // non-matching: size
 void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         s32 group __attribute__((aligned(4))) = 0;
         func_02037054_inline(this, group);
         G3_MtxMode(3);

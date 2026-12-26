@@ -28,6 +28,7 @@
 #include "code_0226f19c.h"
 #include "tp.h"
 #include "code_020792f0.h"
+#include "gx_inlines.h"
 
 char gCustomNasUrl[32] = "https://nas.nintendowifi.net/ac";
 
@@ -147,7 +148,7 @@ s32 InitGraphics(void) {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 0);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;

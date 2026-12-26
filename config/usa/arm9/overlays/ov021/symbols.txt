@@ -28,5 +28,5 @@ _ZTI17CNameEntryUsScene kind:data(any) addr:0x020d26e0 weak
 __FUNCTION__$5213 kind:data(byte[13]) addr:0x020d26ec local
 _ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc weak
 _ZTV17CNameEntryUsScene kind:data(any) addr:0x020d2710
-@6061 kind:data(byte[21]) addr:0x020d2750 local
-@6413 kind:data(byte[5]) addr:0x020d2768 local
+@6066 kind:data(byte[21]) addr:0x020d2750 local
+@6418 kind:data(byte[5]) addr:0x020d2768 local

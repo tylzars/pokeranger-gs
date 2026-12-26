@@ -31,6 +31,7 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 #include "main/code_0202bfd0.h"
+#include "fx_mtx44.h"
 
 const struct Unk0209bdb8 data_0209c150[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 
@@ -96,10 +97,6 @@ void CEnvEvRecollection::func_v27() {
     mUnk_148 += 0x10;
 }
 
-static inline s32 CEnvEvRecollection_func_v3_mul(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v3;
@@ -116,25 +113,19 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         mUnk_a8.mUnk_14 = v1 + 0x32;
         mUnk_a8.mUnk_18 = mUnk_174[v1].mUnk_04;
         func_020292c4(&mUnk_a8);
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
+        G3_MtxMode(3);
+        G3_Identity();
         v3 = mUnk_160;
-        reg_G3_MTX_SCALE = mUnk_15c;
-        reg_G3_MTX_SCALE = v3;
-        reg_G3_MTX_SCALE = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_Scale(mUnk_15c, v3, 0);
+        G3_MtxMode(1);
         s32 w __attribute__((aligned(4))) = 0x80000;
         s32 h = 0x60000;
-        v4 = CEnvEvRecollection_func_v3_mul(w, mUnk_18c[v1].mUnk_00.mUnk_0c);
+        v4 = FX_Mul(w, mUnk_18c[v1].mUnk_00.mUnk_0c);
         s32 dx = -(v4 >> 0xc);
-        v5 = CEnvEvRecollection_func_v3_mul(h, mUnk_18c[v1].mUnk_00.mUnk_10);
+        v5 = FX_Mul(h, mUnk_18c[v1].mUnk_00.mUnk_10);
         s32 dy = -(v5 >> 0xc);
-        reg_G3_MTX_TRANS = 0x80;
-        reg_G3_MTX_TRANS = 0x60;
-        reg_G3_MTX_TRANS = 0;
-        reg_G3_MTX_TRANS = dx;
-        reg_G3_MTX_TRANS = dy;
-        reg_G3_MTX_TRANS = 0;
+        G3_Translate(0x80, 0x60, 0);
+        G3_Translate(dx, dy, 0);
         v6 = mUnk_18c[v1].mUnk_00.mUnk_10;
         G3_Scale(mUnk_18c[v1].mUnk_00.mUnk_0c, v6, 0x1000);
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);

@@ -169,33 +169,24 @@ s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020031ac *a2) {
     return 1;
 }
 
-static inline void func_ov003_02115f94_inline(s16 a0, s16 a1) {
-    reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 16);
-}
-
-static inline void func_ov003_02115f94_inline2(s16 a0, s16 a1, s16 a2) {
-    reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 16);
-    reg_G3_VTX_16 = (u16) a2;
-}
-
 static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
-    func_ov003_02115f94_inline2(a0, a1, 0);
-    func_ov003_02115f94_inline(a2, a1);
-    func_ov003_02115f94_inline(a2, a3);
-    func_ov003_02115f94_inline(a0, a3);
+    G3_Vtx(a0, a1, 0);
+    G3_VtxXY(a2, a1);
+    G3_VtxXY(a2, a3);
+    G3_VtxXY(a0, a3);
 }
 
 void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     reg_G3_POLYGON_ATTR = (mUnk_0c->mUnk_13c << 16) | 0xc0;
-    reg_G3_COLOR = 0;
+    G3_Color(0);
     s16 w = ((CSkyObjMessage *) mUnk_0c)->mUnk_22c - 8;
 
     G3_Begin(1);
-    func_ov003_02115f94_inline2(0, -8, 0);
-    func_ov003_02115f94_inline(w, -8);
-    func_ov003_02115f94_inline(w, 8);
-    func_ov003_02115f94_inline(0, 8);
+    G3_Vtx(0, -8, 0);
+    G3_VtxXY(w, -8);
+    G3_VtxXY(w, 8);
+    G3_VtxXY(0, 8);
     G3_End();
     G3_Begin(1);
     for (s32 i = 0; i < 4; i++) {

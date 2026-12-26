@@ -51,6 +51,7 @@
 #include "ov003/code_021018e4.h"
 #include "registers.h"
 #include "ov002/code_020e2f54.h"
+#include "gx_inlines.h"
 
 CStaffrollScene::CStaffrollScene() {}
 
@@ -64,17 +65,17 @@ void CStaffrollScene::InitGraphics() {
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
     GX_SetBankForOBJ(0x10);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1500;
+    GX_SetVisiblePlane(0x15);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubBGExtPltt(0x80);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x294;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;

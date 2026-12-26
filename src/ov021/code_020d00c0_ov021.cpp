@@ -870,7 +870,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         mUnk_14.func_02016900(0, 2);
         mUnk_14.func_02016900(0, 4);
         v7 = ((struct Unk020031ac *) &data_020bd32c);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+        GX_SetVisiblePlane(0x1f);
         v8 = (((struct Unk020031ac *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4, v3->func_0200918c(0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);

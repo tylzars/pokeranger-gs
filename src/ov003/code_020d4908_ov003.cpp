@@ -26,6 +26,7 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_02105c30.h"
 #include "registers.h"
+#include "g3_inlines.h"
 
 void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
     for (s32 i = 0; i < 3; i++) {
@@ -166,29 +167,24 @@ s32 CCaptureParticle::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
     s32 v2;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_10;
-    reg_G3_MTX_TRANS = mUnk_0c >> 0xc;
-    reg_G3_MTX_TRANS = v1 >> 0xc;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_28;
-    reg_G3_MTX_SCALE = mUnk_24;
-    reg_G3_MTX_SCALE = v2;
-    reg_G3_MTX_SCALE = 0x1000;
+    G3_Scale(mUnk_24, v2, 0x1000);
     return 1;
 }
 
 void CCaptureParticle::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
-    reg_G3_COLOR = mUnk_2c;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0xfffefffe;
-    reg_G3_VTX_16 = 0;
+    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
+    G3_Color(mUnk_2c);
+    G3_Begin(1);
+    G3_Vtx(-2, -2, 0);
     reg_G3_VTX_XY = 0x10002fffe;
     reg_G3_VTX_XY = -0xfffdfffe;
-    reg_G3_VTX_XY = 0xfffe0002;
-    reg_G3_END_VTXS = 0;
+    G3_VtxXY(2, -2);
+    G3_End();
     if (!a1) {
         return;
     }

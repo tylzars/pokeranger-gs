@@ -31,27 +31,17 @@
 #include "main/code_0200d49c.h"
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
-
-static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
-    reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 0x10);
-    reg_G3_VTX_16 = (u16) a2;
-}
-
-static inline void func_0203ed84_inline4(s16 a0, s16 a1) {
-    reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 0x10);
-}
+#include "g3_inlines.h"
 
 s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020031ac *a2) {
-    reg_G3_MTX_RESTORE = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_RestoreMtx(0);
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }
 
 void CFieldTargetLine::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     s32 ex = mUnk_18;
     ex -= mUnk_10;
     s32 ey = mUnk_1c;
@@ -61,13 +51,13 @@ void CFieldTargetLine::func_v3(IDrawableListener *a1) {
     s32 cos = FX_SinCosTable_[idx * 2 + 1];
     s32 dy = cos * 3;
     s32 dx = sin * 3;
-    reg_G3_COLOR = mUnk_20;
-    reg_G3_BEGIN_VTXS = 1;
-    func_0203ed84_inline3((mUnk_10 - dx) >> 12, (mUnk_14 + dy) >> 12, 0);
-    func_0203ed84_inline4((mUnk_18 - dx) >> 12, (mUnk_1c + dy) >> 12);
-    func_0203ed84_inline4((mUnk_18 + dx) >> 12, (mUnk_1c - dy) >> 12);
-    func_0203ed84_inline4((mUnk_10 + dx) >> 12, (mUnk_14 - dy) >> 12);
-    reg_G3_END_VTXS = 0;
+    G3_Color(mUnk_20);
+    G3_Begin(1);
+    G3_Vtx((mUnk_10 - dx) >> 12, (mUnk_14 + dy) >> 12, 0);
+    G3_VtxXY((mUnk_18 - dx) >> 12, (mUnk_1c + dy) >> 12);
+    G3_VtxXY((mUnk_18 + dx) >> 12, (mUnk_1c - dy) >> 12);
+    G3_VtxXY((mUnk_10 + dx) >> 12, (mUnk_14 - dy) >> 12);
+    G3_End();
     if (a1 != 0) {
         a1->func_v0();
     }

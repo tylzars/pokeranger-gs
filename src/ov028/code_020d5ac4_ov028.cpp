@@ -46,6 +46,7 @@
 #include "main/code_0200d49c.h"
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
+#include "g3_inlines.h"
 
 void Unkov028_020d5a4c::func_ov028_020d5ac4() {
     struct Unk0200a910 b0;
@@ -691,16 +692,14 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
-    reg_G3_MTX_PUSH = 0;
+    G3_PushMtx();
     MI_SendGXCommand(3, mUnk_0c, mUnk_c6f0);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    reg_G3_MTX_TRANS = -0x280;
-    reg_G3_MTX_TRANS = 0x200;
-    reg_G3_MTX_TRANS = 0;
+    G3_Translate(-0x280, 0x200, 0);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    reg_G3_MTX_POP = 1;
+    G3_PopMtx(1);
     if (a1 != 0) {
         a1->func_v0();
     }

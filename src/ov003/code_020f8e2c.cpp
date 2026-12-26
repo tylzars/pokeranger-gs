@@ -282,7 +282,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     GX_SetBankForOBJ(mUnk_64);
     func_020094f8(0, 3);
     func_020094f8(1, 2);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mUnk_68 << 8);
+    GX_SetVisiblePlane(mUnk_68);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     UnkStruct_02009e34 b32;
     struct Unk02009e6c b4;
@@ -612,20 +612,19 @@ s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020031ac *a2) {
 
 void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
-    reg_G3_COLOR = 0;
+    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+    G3_Color(0);
     G3_Begin(1);
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_16 = 0;
+    G3_Vtx(0, 0, 0);
     reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10;
     reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10 | 0x100;
-    reg_G3_VTX_XY = 0x100;
+    G3_VtxXY(0x100, 0);
     G3_End();
     G3_Begin(1);
     reg_G3_VTX_16 = (u16) (s16) (0xc0 - mUnk_70) << 0x10;
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xc00000;
-    reg_G3_VTX_XY = 0xc00100;
+    G3_VtxXY(0, 0xc0);
+    G3_VtxXY(0x100, 0xc0);
     reg_G3_VTX_XY = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
     G3_End();
     if (a1 != 0) {

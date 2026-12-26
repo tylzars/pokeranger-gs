@@ -118,21 +118,17 @@ void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
 
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
+        G3_MtxMode(3);
+        G3_Identity();
         v1 = mUnk_14c;
-        reg_G3_MTX_SCALE = mUnk_148;
-        reg_G3_MTX_SCALE = v1;
-        reg_G3_MTX_SCALE = 0;
+        G3_Scale(mUnk_148, v1, 0);
         v2 = mUnk_150;
-        reg_G3_MTX_TRANS = 0;
-        reg_G3_MTX_TRANS = v2;
-        reg_G3_MTX_TRANS = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_Translate(0, v2, 0);
+        G3_MtxMode(1);
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     if (a1 != 0) {
         a1->func_v0();

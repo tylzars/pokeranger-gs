@@ -40,6 +40,7 @@
 #include "main/code_0202d984.h"
 #include "main/code_0202d9c8.h"
 #include "main/code_02023f64.h"
+#include "fx_mtx44.h"
 
 typedef s32 (*FN)(...);
 
@@ -310,10 +311,6 @@ static inline void func_0203d128_inline(struct Unk02030ad0B *a, s16 b) {
     a->mUnk_04 = MUL_FIXED12_ROUNDED(b, 0x1f000) >> 0xc;
 }
 
-static inline s32 func_0203d128_inline2(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
-}
-
 struct Unk0203d128K {
     /* 00 */ struct UnkS16x2 mUnk_00[8];
 };
@@ -395,8 +392,8 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
         for (s32 j = 0; j < 3; j++) {
             s32 x = v4->mUnk_00[j].mUnk_00;
             s32 y = v4->mUnk_00[j].mUnk_02;
-            s32 dx = func_0203d128_inline2(x, v1->mUnk_30);
-            s32 dy = func_0203d128_inline2(y, v1->mUnk_30);
+            s32 dx = FX_Mul(x, v1->mUnk_30);
+            s32 dy = FX_Mul(y, v1->mUnk_30);
             v5->mUnk_00[j].mUnk_00 = v3->mUnk_00[j].mUnk_00 + (s16) dx;
             v5->mUnk_00[j].mUnk_02 = v3->mUnk_00[j].mUnk_02 + (s16) dy;
         }

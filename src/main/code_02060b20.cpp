@@ -28,6 +28,7 @@
 #include "main/code_020179ac.h"
 #include "main/code_02022580.h"
 #include "main/code_0203f3b8.h"
+#include "gx_inlines.h"
 
 static char sScoreFormat[] = "%03d";
 
@@ -161,7 +162,7 @@ void func_020612e8(u8 *a0) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     b32.func_02009e64(4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
@@ -198,7 +199,7 @@ void func_020612e8(u8 *a0) {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
+    GXS_SetVisiblePlane(0x1d);
 }
 
 void UnkStruct_0206149c::func_0206149c(s32 a1) {

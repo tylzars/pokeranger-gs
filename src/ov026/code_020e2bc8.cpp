@@ -101,7 +101,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
 void func_ov026_020e2c94(s32 a0) {
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
+    GXS_SetVisiblePlane(0x1f);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3) {

@@ -2462,15 +2462,15 @@ data_ov002_021241c4 kind:data(any) addr:0x021241c4
 _ZTI17CFieldWildPokemon kind:data(any) addr:0x021241cc weak
 _ZTS17CFieldWildPokemon kind:data(any) addr:0x021241d8 weak
 _ZTV17CFieldWildPokemon kind:data(any) addr:0x021241ec
-@7828 kind:data(any) addr:0x021242f8 local
-@7829 kind:data(byte[10]) addr:0x02124300 local
-@7830 kind:data(byte[10]) addr:0x0212430c local
-@7831 kind:data(byte[10]) addr:0x02124318 local
-@7832 kind:data(byte[9]) addr:0x02124324 local
-@7833 kind:data(any) addr:0x02124330 local
-@7834 kind:data(any) addr:0x02124338 local
-@7835 kind:data(byte[10]) addr:0x02124340 local
-@7845 kind:data(byte[5]) addr:0x0212434c local
+@7815 kind:data(any) addr:0x021242f8 local
+@7816 kind:data(byte[10]) addr:0x02124300 local
+@7817 kind:data(byte[10]) addr:0x0212430c local
+@7818 kind:data(byte[10]) addr:0x02124318 local
+@7819 kind:data(byte[9]) addr:0x02124324 local
+@7820 kind:data(any) addr:0x02124330 local
+@7821 kind:data(any) addr:0x02124338 local
+@7822 kind:data(byte[10]) addr:0x02124340 local
+@7832 kind:data(byte[5]) addr:0x0212434c local
 _ZTI25CFieldPokemonScriptManage kind:data(any) addr:0x02124354 weak
 _ZTV25CFieldPokemonScriptManage kind:data(any) addr:0x0212435c
 _ZTS25CFieldPokemonScriptManage kind:data(any) addr:0x0212436c weak
@@ -2667,7 +2667,7 @@ _ZGVoffsets$5685 kind:bss addr:0x02129848 local
 @5673 kind:bss addr:0x0212984c local
 data_ov002_02129858 kind:bss addr:0x02129858
 offsets$5685 kind:bss(size=0x38) addr:0x0212986c local
-@5499 kind:bss addr:0x021298a4 local
+@5542 kind:bss addr:0x021298a4 local
 data_ov002_021298b0 kind:bss(size=0x20) addr:0x021298b0
 @5418 kind:bss addr:0x021298d0 local
 data_ov002_021298dc kind:bss(size=0x14) addr:0x021298dc

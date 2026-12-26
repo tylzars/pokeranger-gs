@@ -1003,17 +1003,15 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
 void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     s32 v1;
 
-    reg_G3_MTX_PUSH = 0;
+    G3_PushMtx();
     MI_SendGXCommand(3, mUnk_0c, mUnk_74);
     MI_SendGXCommand(3, mUnk_6c, mUnk_78);
     MI_SendGXCommand(3, mUnk_6c, mUnk_78);
     v1 = mUnk_ea;
-    reg_G3_MTX_TRANS = -(mUnk_e8 << 1);
-    reg_G3_MTX_TRANS = v1;
-    reg_G3_MTX_TRANS = 0;
+    G3_Translate(-(mUnk_e8 << 1), v1, 0);
     MI_SendGXCommand(3, mUnk_6c, mUnk_78);
     MI_SendGXCommand(3, mUnk_6c, mUnk_78);
-    reg_G3_MTX_POP = 1;
+    G3_PopMtx(1);
     if (!a1) {
         return;
     }
@@ -1118,12 +1116,6 @@ void CLargeBmpMapLayerObjects::func_02015be8(struct Unk02015be8B *a1, s32 a2) {
     }
 }
 
-static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_TRANS = a0;
-    reg_G3_MTX_TRANS = a1;
-    reg_G3_MTX_TRANS = a2;
-}
-
 s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     s16 v2;
@@ -1136,18 +1128,16 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *p2) {
     v1.mUnk_04 -= 0x60000;
     mUnk_14 = v1.mUnk_00 >> 12;
     mUnk_16 = v1.mUnk_04 >> 12;
-    reg_G3_MTX_MODE = 1;
-    reg_G3_MTX_PUSH = 0;
-    reg_G3_MTX_IDENTITY = 0;
-    func_02015bfc_inline(0x80000, 0x60000, mUnk_10);
+    G3_MtxMode(1);
+    G3_PushMtx();
+    G3_Identity();
+    G3_Translate(0x80000, 0x60000, mUnk_10);
     if (a2->mUnk_10 != 0) {
         G3_RotZ(a2->mUnk_08, a2->mUnk_0c);
     }
-    func_02015bfc_inline(-0x80000, -0x60000, 0);
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000;
-    reg_G3_COLOR = 0x7fff;
+    G3_Translate(-0x80000, -0x60000, 0);
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Color(0x7fff);
     v1.mUnk_00 = a2->mUnk_00 - (((u32) mUnk_24 >> 1) << 12);
     v1.mUnk_04 = a2->mUnk_04 - (((u32) mUnk_26 >> 1) << 12);
     v2 = v1.mUnk_00 >> 12;
@@ -1174,12 +1164,10 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     u8 sp4[64];
 
     MTX_Identity44_((void *) sp4);
-    reg_G3_MTX_MODE = 3;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_MODE = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_Translate(0, 0, 0);
+    G3_MtxMode(1);
     G3_PolygonAttr(0, 0, 3, mUnk_1c, mUnk_1d, 0);
     v2 = mUnk_0c;
     switch ((s32) v2) {
@@ -1193,7 +1181,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 v5 = (s16) (v4 + 0x20);
                 G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
                                  G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, v2->mUnk_00);
-                reg_G3_BEGIN_VTXS = 1;
+                G3_Begin(1);
                 v6 = (s16) v3;
                 v7 = (s16) v4;
                 reg_G3_TEXCOORD = 0;
@@ -1206,13 +1194,13 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 reg_G3_VTX_XY = v8 | (v5 << 0x10);
                 reg_G3_TEXCOORD = 0x200;
                 reg_G3_VTX_XY = v8 | (v7 << 0x10);
-                reg_G3_END_VTXS = 0;
+                G3_End();
                 v2 = v2->mUnk_10;
             }
             break;
     }
     mUnk_0c = 0;
-    reg_G3_MTX_POP = 1;
+    G3_PopMtx(1);
     if (a1 == 0) {
         return;
     }

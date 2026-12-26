@@ -81,13 +81,12 @@ void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     t5 = (mUnk_0c << 0x18) | 0xc0;
     reg_G3_POLYGON_ATTR = (mUnk_10 >> 0xc << 0x10) | t5;
-    reg_G3_COLOR = mUnk_14;
+    G3_Color(mUnk_14);
     G3_Begin(1);
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xc00000;
-    reg_G3_VTX_XY = 0xc00100;
-    reg_G3_VTX_XY = 0x100;
+    G3_Vtx(0, 0, 0);
+    G3_VtxXY(0, 0xc0);
+    G3_VtxXY(0x100, 0xc0);
+    G3_VtxXY(0x100, 0);
     G3_End();
     G3_RestoreMtx(0);
     if (!a1) {

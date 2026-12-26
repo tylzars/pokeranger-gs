@@ -185,11 +185,6 @@ static inline struct Unk0203ed84B *func_0203ed84_inline(struct Unk0203ed84 *a0, 
     return 0;
 }
 
-static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
-    reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 0x10);
-    reg_G3_VTX_16 = (u16) a2;
-}
-
 static inline u32 func_0203ed84_inline2(struct Unkov002_02113460Y *a0) {
     return (u16) a0->mUnk_04 << 3;
 }
@@ -225,15 +220,15 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         struct Unkov002_02113460Y *palette = v7->mUnk_18;
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mUnk_00);
-        reg_G3_POLYGON_ATTR = 0x1f00c0;
-        reg_G3_COLOR = mUnk_c14;
-        reg_G3_BEGIN_VTXS = 3;
+        G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+        G3_Color(mUnk_c14);
+        G3_Begin(3);
         v8 = v1[0].mUnk_00;
         v9 = v1[0].mUnk_04;
         func_0203ed84_inline6(0x20000 >> 8, 0);
-        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
+        G3_Vtx((mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
         func_0203ed84_inline6(0, 0);
-        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
+        G3_Vtx((mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
         for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
             s32 idx = FX_Atan2Idx(v1[v4].mUnk_04 + v1[v4 + 1].mUnk_04, v1[v4].mUnk_00 + v1[v4 + 1].mUnk_00) >> 4;
             s32 sin = FX_SinCosTable_[idx * 2];
@@ -242,11 +237,11 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
             s32 dy = sin * 4;
             v6 = (v4 & 0x1f) << 12;
             func_0203ed84_inline6(0x20000 >> 8, v6 >> 8);
-            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
+            G3_Vtx((mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
             func_0203ed84_inline6(0, v6 >> 8);
-            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
+            G3_Vtx((mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
         }
-        reg_G3_END_VTXS = 0;
+        G3_End();
     }
     if (a1) {
         a1->func_v0();

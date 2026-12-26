@@ -266,14 +266,10 @@ static inline s32 func_0205103c_inline5(u16 a) {
     return FX_SinIdx(a);
 }
 
-static inline s32 func_0205103c_inline6(u16 a) {
-    return FX_CosIdx(a);
-}
-
 static inline void func_0205103c_inline(CActorEffect *a, u16 b) {
     a->mUnk_148.mUnk_22 = b;
-    a->mUnk_148.mUnk_24 = func_0205103c_inline5(a->mUnk_148.mUnk_22);
-    a->mUnk_148.mUnk_28 = func_0205103c_inline6(a->mUnk_148.mUnk_22);
+    a->mUnk_148.mUnk_24 = FX_SinIdx(a->mUnk_148.mUnk_22);
+    a->mUnk_148.mUnk_28 = FX_CosIdx(a->mUnk_148.mUnk_22);
 }
 
 static inline BOOL func_0205103c_inline2(CActorEffect *a) {
@@ -281,14 +277,14 @@ static inline BOOL func_0205103c_inline2(CActorEffect *a) {
 }
 
 static inline void func_0205103c_inline3(CActorEffect *a, u16 b, s32 c) {
-    s32 d = func_0205103c_inline6(b);
+    s32 d = FX_CosIdx(b);
     a->mUnk_210.mUnk_00 = a->mUnk_208.mUnk_00 + FX_Mul(d, c);
-    d = func_0205103c_inline5(b);
+    d = FX_SinIdx(b);
     a->mUnk_210.mUnk_04 = a->mUnk_208.mUnk_04 + FX_Mul(d, c);
 }
 
 static inline void func_0205103c_inline4(CActorEffect *a, CActorEffect *b, u16 c, s32 d) {
-    s32 e = func_0205103c_inline6(c);
+    s32 e = FX_CosIdx(c);
     s32 f = func_0205103c_inline5(c);
     a->func_v9(b->mUnk_200.mUnk_00 + FX_Mul(e, d), b->mUnk_200.mUnk_04 + FX_Mul(f, d));
 }
@@ -347,9 +343,9 @@ void CActorEffect::func_v25(s32 a1) {
         case 10: {
             struct Unk0205103cF *b = &a->mUnk_224.mUnk_00_11;
             b->mUnk_04 += b->mUnk_08;
-            s32 c = func_0205103c_inline6(b->mUnk_0c);
+            s32 c = FX_CosIdx(b->mUnk_0c);
             a->mUnk_200.mUnk_00 += FX_Mul(c, a->mUnk_1f0);
-            c = func_0205103c_inline5(b->mUnk_0c);
+            c = FX_SinIdx(b->mUnk_0c);
             a->mUnk_200.mUnk_04 += FX_Mul(c, a->mUnk_1f0);
             a->mUnk_1ea += b->mUnk_0e;
             c = func_0205103c_inline5(a->mUnk_1ea);

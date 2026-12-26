@@ -743,10 +743,6 @@ static inline BOOL func_ov002_02102f0c_inline(CFieldPlayer *a) {
     return a->mUnk_20.mUnk_04 == 0;
 }
 
-static inline s32 func_ov002_02102f0c_inline2(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
-}
-
 static inline s32 func_ov002_02102f0c_inline3(s32 a, s32 b) {
     return ((s64) a << 12) / b;
 }
@@ -875,9 +871,8 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
             s32 t = mUnk_08->mUnk_874;
             s32 now = t * 0x2ccc;
             s32 end = n * 0x2ccc;
-            s32 h = func_ov002_02102f0c_inline2(
-                func_ov002_02102f0c_inline3(func_ov002_02102f0c_inline2(mUnk_6c * 4, now), end),
-                0x1000 - func_ov002_02102f0c_inline3(now, end));
+            s32 h = FX_Mul(func_ov002_02102f0c_inline3(FX_Mul(mUnk_6c * 4, now), end),
+                           0x1000 - func_ov002_02102f0c_inline3(now, end));
 
             if (t > n) {
                 mUnk_08->mUnk_870 = 4;
@@ -1017,8 +1012,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020
 static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
     s32 now = t * 0x2ccc;
     s32 end = n * 0x2ccc;
-    return func_ov002_02102f0c_inline2(func_ov002_02102f0c_inline3(func_ov002_02102f0c_inline2(a * 4, now), end),
-                                       0x1000 - func_ov002_02102f0c_inline3(now, end));
+    return FX_Mul(func_ov002_02102f0c_inline3(FX_Mul(a * 4, now), end), 0x1000 - func_ov002_02102f0c_inline3(now, end));
 }
 
 void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
@@ -1268,10 +1262,6 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020
     }
 }
 
-static inline s32 func_ov002_02104704_inline2(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline s32 func_ov002_02104704_inline(s32 a0, s32 a1) {
     return ((s64) a0 << 12) / (s64) a1;
 }
@@ -1290,13 +1280,13 @@ void CFieldPlayerControl::func_ov002_02104704(struct Unkov002_02104704 *a1, stru
         Unk020031ac v3;
 
         if (a2->mUnk_00 > 0) {
-            v3.mUnk_00 = func_ov002_02104704_inline2(
-                v1.mUnk_00 - func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
-                data_ov002_021244c8->mUnk_00);
+            v3.mUnk_00 =
+                FX_Mul(v1.mUnk_00 - func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
+                       data_ov002_021244c8->mUnk_00);
         } else {
-            v3.mUnk_00 = func_ov002_02104704_inline2(
-                v1.mUnk_00 + func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
-                data_ov002_021244c8->mUnk_00);
+            v3.mUnk_00 =
+                FX_Mul(v1.mUnk_00 + func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
+                       data_ov002_021244c8->mUnk_00);
         }
         v3.mUnk_04 = 0;
         a1->mUnk_b0.func_ov002_020d3bb0(v3, MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));

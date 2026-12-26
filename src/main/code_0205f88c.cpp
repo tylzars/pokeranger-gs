@@ -31,6 +31,7 @@
 #include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
 #include "main/code_02060000.h"
+#include "gx_inlines.h"
 
 void UnkStruct_0206003c::func_0205f88c() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
@@ -119,7 +120,7 @@ void UnkStruct_0206003c::func_0205f88c() {
         mUnk_e4->func_02016750(1, 43, v1->func_0200918c(0x10000e4, 2), 41, 1, 11, 1, 0);
         mUnk_e4->func_02016750(1, 44, v1->func_0200918c(0x10000e4, 4), 37, 1, 11, 1, 0);
         s32 v = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v ^ 4) << 8);
+        GXS_SetVisiblePlane(v ^ 4);
     }
     mUnk_e4->func_02016d6c(1, 45, 0);
     for (s32 i = 0; i < mUnk_00; i++) {
@@ -190,7 +191,7 @@ void func_020601dc(u8 *a0) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     b32.func_02009e64(4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
@@ -227,7 +228,7 @@ void func_020601dc(u8 *a0) {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1b00;
+    GXS_SetVisiblePlane(0x1b);
 }
 
 void UnkStruct_020601cc::func_0206038c() {

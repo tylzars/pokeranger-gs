@@ -31,5 +31,5 @@ _ZTI15CNameEntryScene kind:data(any) addr:0x020d2b40 weak
 __FUNCTION__$4508 kind:data(byte[13]) addr:0x020d2b4c local
 _ZTS15CNameEntryScene kind:data(byte[18]) addr:0x020d2b5c weak
 _ZTV15CNameEntryScene kind:data(any) addr:0x020d2b70
-@5440 kind:data(byte[19]) addr:0x020d2bb0 local
-@5839 kind:data(byte[5]) addr:0x020d2bc4 local
+@5445 kind:data(byte[19]) addr:0x020d2bb0 local
+@5844 kind:data(byte[5]) addr:0x020d2bc4 local

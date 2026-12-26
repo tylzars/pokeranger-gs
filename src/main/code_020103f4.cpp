@@ -445,14 +445,6 @@ static inline void func_v3_inline6(struct Unkov002_02113460Y *a, s32 b) {
     reg_G3_TEXPLTT_BASE = (func_v3_inline5(a) + (b << 5)) >> (4 - func_v3_inline7(a));
 }
 
-static inline void func_v3_inline2(s32 a, s32 b, s32 c) {
-    G3_Translate(a, b, c);
-}
-
-static inline void func_v3_inline3(s32 a, s32 b, s32 c) {
-    G3_Scale(a, b, c);
-}
-
 static inline void func_v3_inline4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
 }
@@ -485,11 +477,11 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
               mUnk_22 != 0;
     if (v4) {
         G3_RotZ(mUnk_24, mUnk_28);
-        func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
+        G3_Scale(mUnk_18, mUnk_1c, 0x1000);
         func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
-        reg_G3_COLOR = mUnk_38;
+        G3_Color(mUnk_38);
     }
-    func_v3_inline2(0, 0, -(v1 * func_v3_inline8(mUnk_2c)));
+    G3_Translate(0, 0, -(v1 * func_v3_inline8(mUnk_2c)));
     if (((mUnk_3c & 0x10) && mUnk_30 != 0) || (mUnk_21 >= 0 && !(mUnk_0c->mUnk_1c->mUnk_08 & 0x20))) {
         mUnk_30->func_v2(a1, v4);
     } else {
@@ -505,22 +497,22 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             switch (i) {
                 case 0:
-                    func_v3_inline2(-2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(-2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 1:
-                    func_v3_inline2(2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 2:
-                    func_v3_inline2(0, -2, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(0, -2, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 3:
-                    func_v3_inline2(0, 2, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(0, 2, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
             }
             G3_RotZ(mUnk_24, mUnk_28);
-            func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
+            G3_Scale(mUnk_18, mUnk_1c, 0x1000);
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
-            reg_G3_COLOR = mUnk_3a;
+            G3_Color(mUnk_3a);
             mUnk_30->func_v2(a1, 1);
             G3_PopMtx(1);
         }
@@ -545,11 +537,11 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             if (p6 != 0) {
                 func_v3_inline(p6);
             }
-            func_v3_inline2(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14, -((i + v3) * func_v3_inline8(mUnk_2c)));
+            G3_Translate(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14, -((i + v3) * func_v3_inline8(mUnk_2c)));
             G3_RotZ(mUnk_24, mUnk_28);
-            func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
+            G3_Scale(mUnk_18, mUnk_1c, 0x1000);
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, data_020a2904[(s8) mUnk_82 - 1][i], 0);
-            reg_G3_COLOR = mUnk_84;
+            G3_Color(mUnk_84);
             if ((mUnk_3c & 8) && mUnk_30 != 0) {
                 mUnk_30->func_v2(a1, 1);
             } else {
@@ -565,9 +557,9 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             func_v3_inline(p7);
         }
         G3_RotZ(mUnk_24, mUnk_28);
-        func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
+        G3_Scale(mUnk_18, mUnk_1c, 0x1000);
         func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_88, 0);
-        reg_G3_COLOR = mUnk_86;
+        G3_Color(mUnk_86);
         mUnk_30->func_v2(a1, 1);
         G3_PopMtx(1);
     }

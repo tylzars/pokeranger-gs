@@ -33,6 +33,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "gx_inlines.h"
 
 static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
     pos->mUnk_00 = x;
@@ -52,8 +53,7 @@ void CDownloadMissionStartScene::LoadResource() {
     player->func_0205d3ac(player->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
-    struct Unk0205f364 *info =
-        data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+    struct Unk0205f364 *info = data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mUnk_08);
     player->func_0205c4d4(name, 1);
@@ -86,7 +86,7 @@ void CDownloadMissionStartScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;

@@ -115,10 +115,10 @@ void CMultiPlayMenuScene::func_v16() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x70);
     GX_SetBankForLCDC(0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
 }
 
 void CMultiPlayMenuScene::func_v17() {

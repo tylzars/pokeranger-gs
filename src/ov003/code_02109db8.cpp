@@ -33,6 +33,7 @@
 #include "ov003/code_02102428.h"
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
+#include "g3_inlines.h"
 
 CSkyActor::CSkyActor()
     : mUnk_1d4(0), mUnk_1d8(0), mUnk_1e8(0), mUnk_1f8(0), mUnk_1fc(0), mUnk_200(0), mUnk_204(0), mUnk_208(0),
@@ -254,7 +255,7 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v10;
 
     v1 = 0;
-    reg_G3_MTX_RESTORE = v1;
+    G3_RestoreMtx(v1);
     v2 = mUnk_18->mUnk_04;
     v3 = mUnk_0c->mUnk_148.mUnk_3c;
     v4 = v2;
@@ -273,13 +274,9 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
         v4 += v2 << 3;
     }
     v7 = mUnk_14;
-    reg_G3_MTX_TRANS = mUnk_10;
-    reg_G3_MTX_TRANS = v7;
-    reg_G3_MTX_TRANS = a1 + v4;
+    G3_Translate(mUnk_10, v7, a1 + v4);
     v8 = mUnk_1c;
-    reg_G3_MTX_SCALE = v8;
-    reg_G3_MTX_SCALE = v8;
-    reg_G3_MTX_SCALE = 0x1000;
+    G3_Scale(v8, v8, 0x1000);
     v9 = (CSkyActor *) mUnk_0c;
     if ((v9->mUnk_1e8 & 0x40) != 0 && (v10 = (u16) (0x2aaa - v9->mUnk_1d8->mUnk_58.x)) != 0) {
         MultRotationX(FX_SinCosTable_[v10 >> 4 << 1], FX_SinCosTable_[(v10 >> 4 << 1) + 1]);

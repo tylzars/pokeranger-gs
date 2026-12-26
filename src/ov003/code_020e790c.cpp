@@ -64,15 +64,6 @@ struct Unkov003_020e7e10Y {
     /* 6c */ u8 mUnk_6c;
 };
 
-static inline void func_ov003_020e8028_inline(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | (u16) y << 0x10;
-}
-
-static inline void func_ov003_020e8028_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | (u16) y << 0x10;
-    reg_G3_VTX_16 = (u16) z;
-}
-
 static inline void func_ov003_020e7934_inline2(u32 a, int f) {
     u32 s = 4 - (f == 2);
     reg_G3_TEXPLTT_BASE = a >> s;
@@ -103,20 +94,20 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     v4 = mUnk_28->mUnk_18;
     reg_G3_TEXIMAGE_PARAM = (u16) v3->mUnk_0c & -0xe0000001 | (v3->mUnk_04 << 0x1a) | 0x1200000 | 0x20000000;
     func_ov003_020e7934_inline2((u16) v4->mUnk_04 * 8 + (v2 << 5), v4->mUnk_00);
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
+    G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Begin(1);
-    reg_G3_COLOR = 0x7fff;
+    G3_Color(0x7fff);
     v7 = mUnk_1c * v1;
     v6 = mUnk_20 * v1;
     reg_G3_TEXCOORD = 0;
-    func_ov003_020e8028_inline2(mUnk_0c.mUnk_00 + v7 >> 0xc, mUnk_0c.mUnk_04 - v6 >> 0xc, 0);
+    G3_Vtx(mUnk_0c.mUnk_00 + v7 >> 0xc, mUnk_0c.mUnk_04 - v6 >> 0xc, 0);
     reg_G3_TEXCOORD = 0x1f0;
-    func_ov003_020e8028_inline(mUnk_0c.mUnk_00 - v7 >> 0xc, mUnk_0c.mUnk_04 + v6 >> 0xc);
+    G3_VtxXY(mUnk_0c.mUnk_00 - v7 >> 0xc, mUnk_0c.mUnk_04 + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f001f0;
-    func_ov003_020e8028_inline(mUnk_14 - v7 >> 0xc, mUnk_18 + v6 >> 0xc);
+    G3_VtxXY(mUnk_14 - v7 >> 0xc, mUnk_18 + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f00000;
-    func_ov003_020e8028_inline(mUnk_14 + v7 >> 0xc, mUnk_18 - v6 >> 0xc);
+    G3_VtxXY(mUnk_14 + v7 >> 0xc, mUnk_18 - v6 >> 0xc);
     G3_End();
     if (!a1) {
         return;
@@ -313,10 +304,10 @@ void CCaptureDeltaPolygon::func_ov003_020e8028() {
             v3 = mUnk_48[v1].mUnk_00;
             G3_Scale(v3, v3, 0x1000);
             G3_Begin(0);
-            reg_G3_COLOR = 0x7fff;
-            func_ov003_020e8028_inline2(mUnk_1c[0].mUnk_00 >> 0xc, mUnk_1c[0].mUnk_04 >> 0xc, 1);
-            func_ov003_020e8028_inline(mUnk_1c[1].mUnk_00 >> 0xc, mUnk_1c[1].mUnk_04 >> 0xc);
-            func_ov003_020e8028_inline(mUnk_1c[2].mUnk_00 >> 0xc, mUnk_1c[2].mUnk_04 >> 0xc);
+            G3_Color(0x7fff);
+            G3_Vtx(mUnk_1c[0].mUnk_00 >> 0xc, mUnk_1c[0].mUnk_04 >> 0xc, 1);
+            G3_VtxXY(mUnk_1c[1].mUnk_00 >> 0xc, mUnk_1c[1].mUnk_04 >> 0xc);
+            G3_VtxXY(mUnk_1c[2].mUnk_00 >> 0xc, mUnk_1c[2].mUnk_04 >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }
@@ -334,11 +325,11 @@ void CCaptureDeltaPolygon::func_ov003_020e8154() {
             v3 = mUnk_48[v1].mUnk_00;
             G3_Scale(v3, v3, 0x1000);
             G3_Begin(1);
-            reg_G3_COLOR = 0x3ff;
-            func_ov003_020e8028_inline2(mUnk_1c[0].mUnk_00 >> 0xc, mUnk_1c[0].mUnk_04 >> 0xc, 1);
-            func_ov003_020e8028_inline(mUnk_1c[1].mUnk_00 >> 0xc, mUnk_1c[1].mUnk_04 >> 0xc);
-            func_ov003_020e8028_inline(mUnk_1c[2].mUnk_00 >> 0xc, mUnk_1c[2].mUnk_04 >> 0xc);
-            func_ov003_020e8028_inline(mUnk_1c[3].mUnk_00 >> 0xc, mUnk_1c[3].mUnk_04 >> 0xc);
+            G3_Color(0x3ff);
+            G3_Vtx(mUnk_1c[0].mUnk_00 >> 0xc, mUnk_1c[0].mUnk_04 >> 0xc, 1);
+            G3_VtxXY(mUnk_1c[1].mUnk_00 >> 0xc, mUnk_1c[1].mUnk_04 >> 0xc);
+            G3_VtxXY(mUnk_1c[2].mUnk_00 >> 0xc, mUnk_1c[2].mUnk_04 >> 0xc);
+            G3_VtxXY(mUnk_1c[3].mUnk_00 >> 0xc, mUnk_1c[3].mUnk_04 >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }

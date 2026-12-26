@@ -58,13 +58,10 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02059f14.h"
 #include "ov002/code_020d4140.h"
+#include "fx_mtx44.h"
 
 static inline s32 func_ov002_020fe1ec_inline(s32 a, s32 b) {
     return (s32) (((s64) a << 12) / b);
-}
-
-static inline s32 func_ov002_020fe1ec_inline4(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
 }
 
 static inline void func_ov002_020fe1ec_inline2(Unk020031ac &c, const Unk020031ac &a) {
@@ -105,8 +102,8 @@ BOOL CFieldWildPokemon::func_ov002_020fe1ec(Unk020031ac *a1) {
     s32 f[2];
     s32 l[2];
     s32 m = mUnk_838->mUnk_34;
-    n.mUnk_00 = -func_ov002_020fe1ec_inline(func_ov002_020fe1ec_inline4(n.mUnk_00, m), r);
-    n.mUnk_04 = -func_ov002_020fe1ec_inline(func_ov002_020fe1ec_inline4(n.mUnk_04, m), r);
+    n.mUnk_00 = -func_ov002_020fe1ec_inline(FX_Mul(n.mUnk_00, m), r);
+    n.mUnk_04 = -func_ov002_020fe1ec_inline(FX_Mul(n.mUnk_04, m), r);
     for (i = 0; i < 2; i++) {
         l[i] = 0x3e8000;
         g = 0;

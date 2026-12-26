@@ -598,10 +598,6 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
     }
 }
 
-static inline s32 func_ov002_020fc0fc_mul(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
-}
-
 void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
     CFieldContext *v1 = data_ov002_021260e0;
 
@@ -616,8 +612,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
         case 0:
             mUnk_bc8 = mUnk_838->mUnk_28;
             mUnk_bc5 = 2;
-            mUnk_f0.func_02013d90(func_ov002_020fc0fc_mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, mUnk_838->mUnk_38),
-                                  mUnk_bc8, 0);
+            mUnk_f0.func_02013d90(FX_Mul(mUnk_bc8 / 2 * (mUnk_bc8 / 2) << 0xc, mUnk_838->mUnk_38), mUnk_bc8, 0);
             mUnk_b0.func_020139a0((struct Unk020031ac *) &mUnk_bac, mUnk_bc8);
         case 2:
             if (func_ov002_020e9be0_inline(0x10)) {
@@ -1192,21 +1187,13 @@ void CFieldWildPokemon::func_ov002_020fd02c(s32 a1) {
     }
 }
 
-static inline s16 func_ov002_020fd168_sin(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2];
-}
-
-static inline s16 func_ov002_020fd168_cos(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
-}
-
 static inline s32 func_ov002_020fd168_mul(s32 a0, s64 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s32 func_ov002_020fd168_inline2(const struct UnkS32x4 &a0, u32 a1, s32 a2) {
     s32 v1 = func_ov002_020fd168_mul(a0.mUnk_0c, a1);
-    s32 v2 = func_ov002_020fd168_mul(a2, a0.mUnk_04);
+    s32 v2 = FX_Mul(a2, a0.mUnk_04);
     return v2 + v1;
 }
 
@@ -1237,7 +1224,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
 
             v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_2e == -1 ? 0x64000 : 0x96000;
             v4 = v1->mUnk_124;
-            func_02070dfc(&v5, func_ov002_020fd168_sin(v4), func_ov002_020fd168_cos(v4));
+            func_02070dfc(&v5, FX_SinIdx(v4), FX_CosIdx(v4));
             v6.mUnk_00 = 0;
             v6.mUnk_04 = v3;
             v6.mUnk_04 = func_ov002_020fd168_inline2(v5, v6.mUnk_00, v6.mUnk_04);

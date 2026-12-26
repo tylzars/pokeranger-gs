@@ -335,10 +335,6 @@ void CEnvEffectRain::func_v28() {
     func_02029424(&mUnk_cc, 0);
 }
 
-static inline void func_0202d824_inline(s32 a, s32 b, s32 c) {
-    G3_Translate(a, b, c);
-}
-
 s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
     struct Unk02023f64 *a = (struct Unk02023f64 *) a2;
@@ -352,7 +348,7 @@ s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {
     mUnk_190 = x;
     y = v.mUnk_04 - 96;
     mUnk_194 = y;
-    func_0202d824_inline(x, y, a1 + mUnk_58);
+    G3_Translate(x, y, a1 + mUnk_58);
     v.mUnk_00 = x;
     v.mUnk_04 = y;
     if (mUnk_170 == 0) {

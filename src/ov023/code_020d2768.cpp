@@ -27,6 +27,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
+#include "gx_inlines.h"
 
 CWaterInfoState data_ov023_020dafe8;
 
@@ -37,7 +38,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     const char *v2;
 
     a1->mUnk_1874 = 0;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(1);
     mUnk_08.func_02010668(a1->mUnk_1814.func_0200e724(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_08.func_v6();
     a1->mUnk_994.func_ov023_020d5f00();
@@ -60,7 +61,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         func_ov023_020d2f58(1, 0x50, 6);
         mUnk_08.func_v5(2, 0);
         mUnk_08.func_v9(0x50000, 0x80000);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+        GX_SetVisiblePlane(3);
         mUnk_278 = 5;
     } else {
         v2 = v1->func_0200918c(0x100010f, 5);
@@ -71,7 +72,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         func_ov023_020d2f58(1, 0x10, 4);
         mUnk_08.func_v5(1, 0);
         mUnk_08.func_v9(0x60000, 0x70000);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x500;
+        GX_SetVisiblePlane(5);
         mUnk_278 = 3;
     }
     *(vu16 *) HW_BG_PLTT = 0;
@@ -107,7 +108,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             if (v3 > 0x78) {
                 v4 = &mUnk_08;
                 v4->func_v7();
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mUnk_278 << 8);
+                GX_SetVisiblePlane(mUnk_278);
                 mUnk_04 = 3;
             }
             break;
@@ -118,7 +119,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
                     mUnk_04 = 5;
                 } else {
                     mUnk_274 = 0;
-                    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
+                    GX_SetVisiblePlane(8);
                     mUnk_04 = 4;
                 }
             }
@@ -141,8 +142,8 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
                 if (a1->mUnk_185c == 0) {
-                    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
-                    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
+                    GX_SetVisiblePlane(1);
+                    GXS_SetVisiblePlane(8);
                     a1->mUnk_1850 = 2;
                 } else if (a1->mUnk_1858 < 0) {
                     a1->mUnk_1858 = 0x1a;

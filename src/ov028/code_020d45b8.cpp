@@ -47,6 +47,7 @@
 #include "ov002/code_020d6408.h"
 #include "main/code_02010000.h"
 #include "g3_inlines.h"
+#include "fx_mtx44.h"
 
 CDemoObject::CDemoObject() : mUnk_49c(this) {}
 
@@ -106,10 +107,6 @@ void CDemoObject::func_v2(s32 a1) {
     func_ov028_020d5000();
 }
 
-static inline s32 CDemoObject_Mul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
     a->mUnk_b0.mUnk_00 = 1;
     a->mUnk_b0.mUnk_14 = x;
@@ -148,8 +145,8 @@ void CDemoObject::func_ov028_020d48e4() {
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = mUnk_1f0;
     v15 = mUnk_1f4;
-    v14 += (CDemoObject_Mul(sp0.mUnk_00, v8) + CDemoObject_Mul(sp0.mUnk_08, v9));
-    v15 += (CDemoObject_Mul(sp0.mUnk_04, v8) + CDemoObject_Mul(sp0.mUnk_0c, v9));
+    v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
+    v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
     CDemoObject_SetPosition(this, v14, v15);
 }
 
@@ -398,9 +395,6 @@ void CDemoObject::func_ov028_020d5000() {
     mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
 }
 
-static inline s32 Unk_Mul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
 static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
     o->mUnk_b0.mUnk_00 = 1;
     o->mUnk_b0.mUnk_14 = x;
@@ -418,7 +412,7 @@ void CDemoObject::func_ov028_020d50ac() {
     s32 r = mUnk_220;
     s32 sin = Unk_Sin(ang);
     s32 cos = Unk_Cos(ang);
-    Unk_SetPos(this, mUnk_1f0 + Unk_Mul(cos, r), mUnk_1f4 + Unk_Mul(sin, r));
+    Unk_SetPos(this, mUnk_1f0 + FX_Mul(cos, r), mUnk_1f4 + FX_Mul(sin, r));
     if (mUnk_48c >= mUnk_490) {
         mUnk_1d4 = 1;
     }
@@ -440,7 +434,7 @@ void CDemoObject::func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020031ac *v3 = func_v11();
     s32 sin = (FX_SinCosTable_)[i];
     s32 cos = (FX_SinCosTable_)[i + 1];
-    Unk_Set1f0(this, v3->mUnk_00 - Unk_Mul(cos, r), v3->mUnk_04 - Unk_Mul(sin, r));
+    Unk_Set1f0(this, v3->mUnk_00 - FX_Mul(cos, r), v3->mUnk_04 - FX_Mul(sin, r));
     mUnk_1d4 = 0xa;
     Unk020031ac *p = func_v11();
     Unk_SetPos(this, p->mUnk_00, p->mUnk_04);
@@ -453,10 +447,6 @@ void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     a0->mUnk_1c = a4;
 }
 
-static inline void func_ov028_020d5250_inline(s32 x, s32 y, s32 z) {
-    G3_Translate(x, y, z);
-}
-
 s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
@@ -466,7 +456,7 @@ s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
     if (v1 < 0) {
         a1 = v1;
     }
-    func_ov028_020d5250_inline(mUnk_10, mUnk_14, a1);
+    G3_Translate(mUnk_10, mUnk_14, a1);
     return 1;
 }
 

@@ -4792,7 +4792,7 @@ __sinit_02096690 kind:function(arm,size=0x2c) addr:0x02096690
 __sinit_020966bc kind:function(arm,size=0x2c) addr:0x020966bc
 __sinit_020966e8 kind:function(arm,size=0x2c) addr:0x020966e8
 data_02096714 kind:data(any) addr:0x02096714
-@3319 kind:data(any) addr:0x02096b14 local
+@3349 kind:data(any) addr:0x02096b14 local
 @3097 kind:data(any) addr:0x02096b44 local
 data_02096b60 kind:data(any) addr:0x02096b60 local
 @3153 kind:data(any) addr:0x02096b64 local
@@ -4892,7 +4892,7 @@ data_0209c26a kind:data(byte[10]) addr:0x0209c26a
 data_0209c274 kind:data(byte[10]) addr:0x0209c274
 data_0209c27e kind:data(byte[10]) addr:0x0209c27e
 data_0209c288 kind:data(any) addr:0x0209c288 local
-@4089 kind:data(byte[6]) addr:0x0209c2d8 local
+@4077 kind:data(byte[6]) addr:0x0209c2d8 local
 data_0209c2de kind:data(byte[10]) addr:0x0209c2de
 data_0209c2e8 kind:data(byte[10]) addr:0x0209c2e8
 data_0209c2f4 kind:data(any) addr:0x0209c2f4
@@ -5167,8 +5167,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8341 kind:data(byte[17]) addr:0x020a2a98 local
-@8424 kind:data(any) addr:0x020a2aac local
+@8337 kind:data(byte[17]) addr:0x020a2a98 local
+@8420 kind:data(any) addr:0x020a2aac local
 data_020a2ab8 kind:data(any) addr:0x020a2ab8
 data_020a2bec kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5390,11 +5390,11 @@ _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
 @2360 kind:data(byte[19]) addr:0x020a4e14 local
 data_020a4e28 kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$6167 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$6197 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@7435 kind:data(byte[15]) addr:0x020a4e9c local
-@7506 kind:data(byte[14]) addr:0x020a4eac local
+@7465 kind:data(byte[15]) addr:0x020a4e9c local
+@7536 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0

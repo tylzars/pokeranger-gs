@@ -115,10 +115,6 @@ static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_14 = x;
     a0->mUnk_b0.mUnk_18 = y;
 }
-static inline s32 m3a60(s32 a, s32 b) {
-    return FX_Mul(a, b);
-}
-
 void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v9;
     s32 v8;
@@ -191,8 +187,8 @@ void CWaterEnemyObject::func_ov023_020d3a60() {
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = mUnk_204.mUnk_00;
     v15 = mUnk_204.mUnk_04;
-    v14 += (m3a60(sp0.mUnk_00, v8) + m3a60(sp0.mUnk_08, v9));
-    v15 += (m3a60(sp0.mUnk_04, v8) + m3a60(sp0.mUnk_0c, v9));
+    v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
+    v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
     s3a60(this, v14, v15);
 }
 

@@ -27,6 +27,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
+#include "gx_inlines.h"
 
 struct Unkov023_020d10d0 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -115,8 +116,8 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     v4 = (s32) data_020aa770.func_0200918c(0x100010f, 0xf);
     v5 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v4, 0);
     mUnk_08.func_v3(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, (const void *) v4, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x400;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(4);
+    GXS_SetVisiblePlane(1);
     data_020b617c.func_020219e4(0x35);
     data_020b617c.func_02021b1c(0x34, 0);
     data_020b61b0.func_020224f0(0, 0x1e, 0);

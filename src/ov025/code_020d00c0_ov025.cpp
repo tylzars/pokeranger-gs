@@ -43,6 +43,7 @@
 #include "main/code_02006ae4.h"
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
+#include "gx_inlines.h"
 
 extern CDoubleScreenContext data_ov025_020d2b10;
 
@@ -59,13 +60,13 @@ void CDoubleScreenScene::InitGraphics() {
     GX_SetBankForBG(2);
     GX_SetBankForBGExtPltt(0x40);
     GX_SetBankForOBJ(0x10);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForLCDC(8);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(1);
     GXS_SetGraphicsMode(5);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
@@ -170,14 +171,14 @@ void CDoubleScreenScene::func_v7(s32 a1) {
         GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
+        GXS_SetVisiblePlane(0x10);
     } else {
         reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
         GX_ResetBankForSubOBJ();
         GX_SetBankForSubBG(4);
         GX_SetBankForLCDC(8);
         *(volatile s32 *) 0x4000064 = 0x80330010;
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
+        GXS_SetVisiblePlane(4);
     }
     v2 = mUnk_14;
     if (!v2) {

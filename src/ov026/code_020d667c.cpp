@@ -156,11 +156,11 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) 
     mUnk_24[1]->func_ov026_020d0390(mUnk_04, 1, 0x14, 0, 5, 0xb);
     mUnk_24[2]->func_ov026_020d0390(mUnk_04, 1, 0x16, 0, 5, 0xb);
     if (a2 != 0) {
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
+        GXS_SetVisiblePlane(0x1f);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 3, 0xa, 6, 0xa);
         return;
     }
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
+    GXS_SetVisiblePlane(0x1d);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6a10() {

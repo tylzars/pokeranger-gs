@@ -70,28 +70,20 @@ void Unkov028_020d2e74::func_ov028_020d2f10(s32 a1) {
     func_ov028_020d2fd4();
 }
 
-static inline s16 func_020d2fd4_sin(u16 angle) {
-    return FX_SinCosTable_[(angle >> 4) * 2];
-}
-
-static inline s16 func_020d2fd4_cos(u16 angle) {
-    return FX_SinCosTable_[(angle >> 4) * 2 + 1];
-}
-
 void Unkov028_020d2e74::func_ov028_020d2fd4() {
     Vec3 center = *mUnk_104;
     u16 yaw = mUnk_58;
     u16 turn = mUnk_5c;
     u16 roll = mUnk_60;
-    mUnk_24.x = FX_Mul(func_020d2fd4_cos(yaw), mUnk_54);
-    mUnk_24.y = FX_Mul(func_020d2fd4_sin(yaw), mUnk_54);
-    s32 sinTurn = func_020d2fd4_sin(turn);
-    mUnk_24.z = FX_Mul(func_020d2fd4_cos(yaw), mUnk_54);
+    mUnk_24.x = FX_Mul(FX_CosIdx(yaw), mUnk_54);
+    mUnk_24.y = FX_Mul(FX_SinIdx(yaw), mUnk_54);
+    s32 sinTurn = FX_SinIdx(turn);
+    mUnk_24.z = FX_Mul(FX_CosIdx(yaw), mUnk_54);
     mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinTurn);
     mUnk_24.y += center.y;
-    s32 sinRoll = func_020d2fd4_sin(roll);
-    s32 cosTurn = func_020d2fd4_cos(turn);
-    s32 cosRoll = func_020d2fd4_cos(roll);
+    s32 sinRoll = FX_SinIdx(roll);
+    s32 cosTurn = FX_CosIdx(turn);
+    s32 cosRoll = FX_CosIdx(roll);
     mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosTurn);
     mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
     mUnk_3c.y = cosRoll;

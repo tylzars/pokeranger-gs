@@ -20,6 +20,7 @@
 #include "main/code_0204a018.h"
 #include "ov026/code_020dfd28.h"
 #include "ov026/code_020e08a0.h"
+#include "gx_inlines.h"
 
 struct Unk020b9a00 {
     /* 00 */ s32 mUnk_00;
@@ -65,7 +66,7 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     UnkStruct_02009e34 sp1c;
     struct Unk02009e6c sp0;
 
@@ -86,7 +87,7 @@ void CCommuScene::InitGraphics() {
     func_020094f8(5, 2);
     func_020094f8(6, 1);
     func_020094f8(7, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
+    GX_SetVisiblePlane(0x1c);
     sp1c.func_02009e64(7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
@@ -96,7 +97,7 @@ void CCommuScene::InitGraphics() {
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
     sp1c.func_02009e6c(&sp0);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
+    GXS_SetVisiblePlane(0xc);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();

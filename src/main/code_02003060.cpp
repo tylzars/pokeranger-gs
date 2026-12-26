@@ -6,6 +6,7 @@
 #include "main/code_02023f64.h"
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020f80d0.h"
+#include "fx_mtx44.h"
 
 const s32 data_02096714[256] = {
     0xad, 0x5b, 0x72, 0x43, 0xf2, 0x15, 0x58, 0x5a, 0xda, 0x82, 0xfe, 0x3a, 0x7b, 0xae, 0x7a, 0x2e, 0xce, 4,    0x98,
@@ -390,10 +391,6 @@ static inline s32 func_02003908_len(struct Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
-static inline s32 func_02003908_mul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 static inline s32 func_02003908_div(s32 a, s32 b) {
     return (s32) (((s64) a << 0xc) / (s64) b);
 }
@@ -410,8 +407,8 @@ s32 func_02003908(Vec3 *a0, struct UnkS32x3 a1, struct Unk020031ac *a2, struct U
     if (len < r) {
         if (len != 0) {
             if (a2) {
-                a2->mUnk_00 = a1.mUnk_00 + func_02003908_div(func_02003908_mul(v.mUnk_00, r), len);
-                a2->mUnk_04 = y + func_02003908_div(func_02003908_mul(v.mUnk_04, r), len);
+                a2->mUnk_00 = a1.mUnk_00 + func_02003908_div(FX_Mul(v.mUnk_00, r), len);
+                a2->mUnk_04 = y + func_02003908_div(FX_Mul(v.mUnk_04, r), len);
             }
             if (a3) {
                 a3->mUnk_00 = func_02003908_div(v.mUnk_00, len);

@@ -65,6 +65,7 @@
 #include "main/code_02056bc8.h"
 #include "ov003/code_020ed44c.h"
 #include "main/code_02001000.h"
+#include "fx_mtx44.h"
 
 u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
 
@@ -588,10 +589,6 @@ struct Unk020dbd2cSelf {
     /* 1430 */ s32 mUnk_1430;
 };
 
-static inline s32 func_ov003_020dbd2c_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
     struct Unk020dbd2cSelf *self = (struct Unk020dbd2cSelf *) a0;
     CCapturePokemonManage *v2 = data_ov003_0211e22c_inline();
@@ -626,11 +623,11 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                                 struct Unkov003_020dbd2cT *v20 = (Unkov003_020dbd2cT *) v2->func_ov003_020f3408(k);
                                 s32 v24;
                                 if (v20->mUnk_1e8 == 1) {
-                                    v24 = func_ov003_020dbd2c_inline(
-                                        (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_08, self->mUnk_1430);
+                                    v24 = FX_Mul((*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_08,
+                                                 self->mUnk_1430);
                                 } else {
-                                    v24 = func_ov003_020dbd2c_inline(
-                                        (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_04, self->mUnk_1430);
+                                    v24 = FX_Mul((*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_04,
+                                                 self->mUnk_1430);
                                 }
                                 s32 v25 = func_ov003_020edb3c(
                                     (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_00, v20->mUnk_24c->mUnk_3e);

@@ -306,9 +306,6 @@ void UnkStruct_020139a0::func_02013760() {
     mUnk_3c = 0;
 }
 
-static inline s32 FX_MulRounded(s32 a, s32 b) {
-    return FX_Mul(a, b);
-}
 static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
     if (t > 0) {
         if (t >= max) {
@@ -344,8 +341,8 @@ void UnkStruct_020139a0::func_02013794(s32 a1) {
             break;
         case 4:
             mUnk_34 += mUnk_36;
-            mUnk_04.mUnk_00 = mUnk_24 + FX_MulRounded(FX_CosIdx(mUnk_34), mUnk_2c);
-            mUnk_04.mUnk_04 = mUnk_28 + FX_MulRounded(FX_SinIdx(mUnk_34), mUnk_30);
+            mUnk_04.mUnk_00 = mUnk_24 + FX_Mul(FX_CosIdx(mUnk_34), mUnk_2c);
+            mUnk_04.mUnk_04 = mUnk_28 + FX_Mul(FX_SinIdx(mUnk_34), mUnk_30);
             break;
         case 5:
         case 6:

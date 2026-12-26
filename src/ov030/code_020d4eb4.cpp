@@ -33,6 +33,7 @@
 #include "main/code_0205f000.h"
 #include "main/code_0203e000.h"
 #include "registers.h"
+#include "g3_inlines.h"
 
 CSignMemoObject::CSignMemoObject() {
     mUnk_c28 = 0x1000;
@@ -53,19 +54,13 @@ s32 CSignMemoObject::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v2;
     s32 v3;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_c30;
-    reg_G3_MTX_TRANS = mUnk_c2c >> 0xc;
-    reg_G3_MTX_TRANS = v1 >> 0xc;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_Translate(mUnk_c2c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_c28;
-    reg_G3_MTX_SCALE = v2;
-    reg_G3_MTX_SCALE = v2;
-    reg_G3_MTX_SCALE = 0x1000;
+    G3_Scale(v2, v2, 0x1000);
     v3 = mUnk_c34.mUnk_04;
-    reg_G3_MTX_TRANS = mUnk_c34.mUnk_00 >> 0xc;
-    reg_G3_MTX_TRANS = v3 >> 0xc;
-    reg_G3_MTX_TRANS = 0;
+    G3_Translate(mUnk_c34.mUnk_00 >> 0xc, v3 >> 0xc, 0);
     return mUnk_c08 + 1;
 }
 

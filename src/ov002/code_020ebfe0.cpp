@@ -15,20 +15,9 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020d8404_ov002.h"
+#include "fx_mtx44.h"
 
 Unkov002_020ec7a8 data_ov002_021298b0;
-
-static inline s32 func_ov002_020ebfe0_mul(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
-static inline s32 func_ov002_020ebfe0_sin(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2];
-}
-
-static inline s32 func_ov002_020ebfe0_cos(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
-}
 
 void CFieldFollowTrail::func_ov002_020ebfe0(struct UnkS32x4 *a1, struct Unk020031ac *a2, struct Unk020031ac *a3, s32 a4,
                                             s32 a5, s32 a6) {
@@ -48,8 +37,8 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct UnkS32x4 *a1, struct Unk02003
     }
     if (v3 > a5) {
         u16 angle = FX_Atan2Idx(v2, v1);
-        s32 y = func_ov002_020ebfe0_mul(func_ov002_020ebfe0_sin(angle), a5);
-        s32 x = func_ov002_020ebfe0_mul(func_ov002_020ebfe0_cos(angle), a5);
+        s32 y = FX_Mul(FX_SinIdx(angle), a5);
+        s32 x = FX_Mul(FX_CosIdx(angle), a5);
         if (x == 0 && v1 != 0) {
             x = v1;
         }
@@ -65,15 +54,15 @@ void CFieldFollowTrail::func_ov002_020ebfe0(struct UnkS32x4 *a1, struct Unk02003
         distY -= a1->mUnk_04;
         u16 angle = FX_Atan2Idx(distY, distX);
         u16 inv = -angle;
-        s32 sin = func_ov002_020ebfe0_sin(inv);
-        s32 cos = func_ov002_020ebfe0_cos(inv);
+        s32 sin = FX_SinIdx(inv);
+        s32 cos = FX_CosIdx(inv);
         Unk020031acB d(a2->mUnk_00 - a1->mUnk_00, a2->mUnk_04 - a1->mUnk_04);
-        s32 px = func_ov002_020ebfe0_mul(cos, d.mUnk_00) - func_ov002_020ebfe0_mul(sin, d.mUnk_04);
-        s32 py = func_ov002_020ebfe0_mul(sin, d.mUnk_00) + func_ov002_020ebfe0_mul(cos, d.mUnk_04);
-        s32 h = FX_Sqrt(func_ov002_020ebfe0_mul(a4, a4) - func_ov002_020ebfe0_mul(py, py));
+        s32 px = FX_Mul(cos, d.mUnk_00) - FX_Mul(sin, d.mUnk_04);
+        s32 py = FX_Mul(sin, d.mUnk_00) + FX_Mul(cos, d.mUnk_04);
+        s32 h = FX_Sqrt(FX_Mul(a4, a4) - FX_Mul(py, py));
         s32 r = px - h;
-        b8.mUnk_00 = a1->mUnk_00 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_cos(angle));
-        b8.mUnk_04 = a1->mUnk_04 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_sin(angle));
+        b8.mUnk_00 = a1->mUnk_00 + FX_Mul(r, FX_CosIdx(angle));
+        b8.mUnk_04 = a1->mUnk_04 + FX_Mul(r, FX_SinIdx(angle));
     }
     a3->mUnk_00 = b8.mUnk_00;
     a3->mUnk_04 = b8.mUnk_04;

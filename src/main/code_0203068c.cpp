@@ -21,9 +21,6 @@ const struct Unk0209c03a data_0209c076[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2
                                              {2, {0, 0, 0, 0x10}, -128, 0},   {2, {0, 0, 0, 0x10}, -64, 0},
                                              {2, {0, 0, 0, 0x10}, -32, 0}};
 
-static inline s32 FX_Mul_i(s32 a, s32 b) {
-    return FX_Mul(a, b);
-}
 static inline s32 FX_Div_i(s32 a, s32 b) {
     return (s32) (((s64) a << 12) / b);
 }
@@ -246,7 +243,7 @@ void func_02030a88(s32 a0, struct Unk02030ad0B *a1) {
     a1->mUnk_02 = 0;
     a1->mUnk_0a = 0;
     a1->mUnk_06 = (u16) a0;
-    a1->mUnk_04 = FX_Mul_i(a0, 0x1f000) >> 12;
+    a1->mUnk_04 = FX_Mul(a0, 0x1f000) >> 12;
 }
 
 static inline s32 Frames_i(s32 n) {
@@ -281,7 +278,7 @@ void Unk02030ad0::func_02030ad0(struct Unk02030ad0B *a1, s32 a2) {
     if (a1->mUnk_06 > (s16) m) {
         a1->mUnk_06 = m;
     }
-    a1->mUnk_04 = FX_Mul_i(a1->mUnk_08, 0x1f000) >> 12;
+    a1->mUnk_04 = FX_Mul(a1->mUnk_08, 0x1f000) >> 12;
     if (a1->mUnk_04 > 0x1f || a1->mUnk_04 == 0) {
         a1->mUnk_04 = 1;
     }
@@ -332,7 +329,7 @@ void func_02030d34(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2
         a1->mUnk_06 = v2;
     }
     a1->mUnk_08 = v2;
-    a1->mUnk_04 = FX_Mul_i(a1->mUnk_08, 0x1f000) >> 12;
+    a1->mUnk_04 = FX_Mul(a1->mUnk_08, 0x1f000) >> 12;
     if (a1->mUnk_04 > 0x1f || a1->mUnk_04 == 0) {
         a1->mUnk_04 = 1;
     }

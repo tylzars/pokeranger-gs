@@ -205,18 +205,9 @@ s32 CDemoLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     return mUnk_a10;
 }
 
-static inline void func_ov028_020d7cac_inline(s16 a0, s16 a1, s16 a2) {
-    reg_G3_VTX_16 = (u16) a0 | (u16) a1 << 0x10;
-    reg_G3_VTX_16 = (u16) a2;
-}
-
 static inline void func_ov028_020d7cac_inline2(s16 a0, s16 a1) {
     s32 v1 = (u16) a0 | (u16) a1 << 0x10;
     reg_G3_VTX_XY = v1;
-}
-
-static inline s32 func_ov028_020d7cac_inline3(s32 a0, s32 a1) {
-    return FX_Mul(a0, a1);
 }
 
 static inline s32 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {
@@ -233,7 +224,7 @@ static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
         long v2 = ((u16) ((v1 << 0x10) / 0x10) >> 4) * 2;
 
         reg_G3_TEXCOORD = 0x200;
-        func_ov028_020d7cac_inline(a0 + (FX_SinCosTable_[v2] * 4 >> 0xc), a1 + (FX_SinCosTable_[v2 + 1] * 4 >> 0xc), 0);
+        G3_Vtx(a0 + (FX_SinCosTable_[v2] * 4 >> 0xc), a1 + (FX_SinCosTable_[v2 + 1] * 4 >> 0xc), 0);
         reg_G3_TEXCOORD = 0x100;
         func_ov028_020d7cac_inline2(a0, a1);
     }
@@ -255,7 +246,7 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
         reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
         reg_G3_POLYGON_ATTR = mUnk_a1c << 0x10 | 0xc0;
-        reg_G3_COLOR = mUnk_a14;
+        G3_Color(mUnk_a14);
         G3_Begin(2);
         {
             s32 x = mUnk_10[0].mUnk_00 >> 0xc;
@@ -287,19 +278,17 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
                 s32 v16 = mUnk_810[v8 - 1] >> 4;
                 s32 v17 = FX_SinCosTable_[v16 * 2];
                 s32 v18 = FX_SinCosTable_[v16 * 2 + 1];
-                s32 v19 = func_ov028_020d7cac_inline3(v18, v10) - func_ov028_020d7cac_inline3(v17, v11);
-                s32 v20 = func_ov028_020d7cac_inline4(
-                    func_ov028_020d7cac_inline3(v12 - v4, v17) - func_ov028_020d7cac_inline3(v13 - v5, v18), v19);
+                s32 v19 = FX_Mul(v18, v10) - FX_Mul(v17, v11);
+                s32 v20 = func_ov028_020d7cac_inline4(FX_Mul(v12 - v4, v17) - FX_Mul(v13 - v5, v18), v19);
 
-                v12 += func_ov028_020d7cac_inline3(v20, v11);
-                v13 += func_ov028_020d7cac_inline3(v20, v10);
-                s64 v21 = func_ov028_020d7cac_inline4(
-                    func_ov028_020d7cac_inline3(v14 - v6, v17) - func_ov028_020d7cac_inline3(v15 - v7, v18), v19);
+                v12 += FX_Mul(v20, v11);
+                v13 += FX_Mul(v20, v10);
+                s64 v21 = func_ov028_020d7cac_inline4(FX_Mul(v14 - v6, v17) - FX_Mul(v15 - v7, v18), v19);
                 v14 += (s32) (((v21 << 32 >> 32) * v11 + 0x800) >> 0xc);
                 v15 += (s32) ((v21 * v10 + 0x800) >> 0xc);
             }
             reg_G3_TEXCOORD = 0x200;
-            func_ov028_020d7cac_inline(v12 >> 0xc, v13 >> 0xc, v8);
+            G3_Vtx(v12 >> 0xc, v13 >> 0xc, v8);
             reg_G3_TEXCOORD = 0;
             func_ov028_020d7cac_inline2(v14 >> 0xc, v15 >> 0xc);
             v4 = v12;

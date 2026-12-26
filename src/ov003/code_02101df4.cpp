@@ -91,6 +91,7 @@
 #include "ov003/code_020d0c58.h"
 #include "code_02069274.h"
 #include "registers.h"
+#include "g3_inlines.h"
 
 CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = -0x80000001;
@@ -140,13 +141,9 @@ void CSkyColorFilter::func_ov003_02101ef8() {
 }
 
 s32 CSkyColorFilter::func_v2(s32 a1, Unk020031ac *a2) {
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_Identity();
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }
 
@@ -156,15 +153,14 @@ void CSkyColorFilter::func_v3(IDrawableListener *a1) {
     }
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
-    reg_G3_COLOR = mUnk_10;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xc00000;
-    reg_G3_VTX_XY = 0xc00100;
-    reg_G3_VTX_XY = 0x100;
-    reg_G3_END_VTXS = 0;
-    reg_G3_MTX_RESTORE = 0;
+    G3_Color(mUnk_10);
+    G3_Begin(1);
+    G3_Vtx(0, 0, 0);
+    G3_VtxXY(0, 0xc0);
+    G3_VtxXY(0x100, 0xc0);
+    G3_VtxXY(0x100, 0);
+    G3_End();
+    G3_RestoreMtx(0);
     if (!a1) {
         return;
     }

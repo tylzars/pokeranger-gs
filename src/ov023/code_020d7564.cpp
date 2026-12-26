@@ -34,6 +34,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "g3_inlines.h"
 
 CWaterGauge::CWaterGauge()
     : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0), mUnk_28(0) {}
@@ -76,11 +77,9 @@ void CDrawable::func_ov023_020d76e4() {
 s32 CWaterGauge::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_24 - mUnk_28;
-    reg_G3_MTX_TRANS = mUnk_20 >> 0xc;
-    reg_G3_MTX_TRANS = v1 >> 0xc;
-    reg_G3_MTX_TRANS = a1;
+    G3_Translate(mUnk_20 >> 0xc, v1 >> 0xc, a1);
     return 3;
 }
 
@@ -89,7 +88,7 @@ void CWaterGauge::func_v3(IDrawableListener *a1) {
     s16 v1;
 
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    reg_G3_POLYGON_ATTR = 0x3f1f08c0;
+    G3_PolygonAttr(0, 0, 3, 0x3f, 0x1f, 0x800);
     v1 = (mUnk_30 << 0x10) / mUnk_2c >> 0xc;
     if (v1 != 0) {
         v1 -= 8;
@@ -98,30 +97,27 @@ void CWaterGauge::func_v3(IDrawableListener *a1) {
             v2 = 0x7f75;
         }
         reg_G3_COLOR = v2;
-        reg_G3_BEGIN_VTXS = 1;
-        reg_G3_VTX_16 = 0xfffbfff8;
-        reg_G3_VTX_16 = 2;
+        G3_Begin(1);
+        G3_Vtx(-8, -5, 2);
         reg_G3_VTX_XY = -0x50000 | (u16) v1;
         reg_G3_VTX_XY = -0x10000 | (u16) v1;
         reg_G3_VTX_XY = -8;
-        reg_G3_END_VTXS = 0;
+        G3_End();
     }
-    reg_G3_COLOR = 0x1f;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0xfffbfff8;
-    reg_G3_VTX_16 = 1;
-    reg_G3_VTX_XY = 0xfffb0008;
-    reg_G3_VTX_XY = 0xffff0008;
-    reg_G3_VTX_XY = 0xfffffff8;
-    reg_G3_END_VTXS = 0;
-    reg_G3_COLOR = mUnk_34;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0xfffafff7;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xfffa0009;
-    reg_G3_VTX_XY = 9;
-    reg_G3_VTX_XY = 0xfff7;
-    reg_G3_END_VTXS = 0;
+    G3_Color(0x1f);
+    G3_Begin(1);
+    G3_Vtx(-8, -5, 1);
+    G3_VtxXY(8, -5);
+    G3_VtxXY(8, -1);
+    G3_VtxXY(-8, -1);
+    G3_End();
+    G3_Color(mUnk_34);
+    G3_Begin(1);
+    G3_Vtx(-9, -6, 0);
+    G3_VtxXY(9, -6);
+    G3_VtxXY(9, 0);
+    G3_VtxXY(-9, 0);
+    G3_End();
 }
 
 void CWaterGauge::func_ov023_020d7878(s32 a1, s32 a2) {

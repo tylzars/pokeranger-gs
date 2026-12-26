@@ -147,12 +147,6 @@ void CEnvEffectSpot::func_v8(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-
 void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     IDrawableListener *v1 __attribute__((aligned(4)));
     s32 v2;
@@ -170,9 +164,9 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     if (mUnk_10 == 1) {
         if (mUnk_3c[0] != 0) {
             for (v2 = 0; v2 < 2; v2++) {
-                reg_G3_MTX_MODE = 3;
-                reg_G3_MTX_IDENTITY = 0;
-                reg_G3_MTX_MODE = 1;
+                G3_MtxMode(3);
+                G3_Identity();
+                G3_MtxMode(1);
                 mUnk_a8.mUnk_00 = (mUnk_f8[v2]);
                 mUnk_a8.mUnk_04 = (mUnk_100[v2]);
                 if (v2 == 0) {
@@ -185,7 +179,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 func_020292c4(&mUnk_a8);
                 DC_FlushRange(mUnk_1c, mUnk_24);
                 MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                reg_G3_MTX_PUSH = 0;
+                G3_PushMtx();
                 v3 = mUnk_ec;
                 v4 = mUnk_98 << 0xc;
                 v5 = mUnk_9a << 0xc;
@@ -198,19 +192,17 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 v8 = MUL_FIXED12_ROUNDED(v5, v3);
                 v11 = v7 >> 0xc;
                 v9 = v8 >> 0xc;
-                TranslateMtx_inline(mUnk_88 - v11, mUnk_8c - v9, 0);
-                TranslateMtx_inline(v11, v9, 0);
-                TranslateMtx_inline(-v11, -v9, 0);
-                reg_G3_MTX_SCALE = v3;
-                reg_G3_MTX_SCALE = v3;
-                reg_G3_MTX_SCALE = 0x1000;
+                G3_Translate(mUnk_88 - v11, mUnk_8c - v9, 0);
+                G3_Translate(v11, v9, 0);
+                G3_Translate(-v11, -v9, 0);
+                G3_Scale(v3, v3, 0x1000);
                 MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
-                reg_G3_MTX_POP = 1;
+                G3_PopMtx(1);
             }
         }
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v12 = v1;
     if (!v12) {

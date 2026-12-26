@@ -948,7 +948,7 @@ void CDictionaryScene::func_ov009_020d26d0() {
     v1 = &data_020aa770;
     mUnk_23e8 = mUnk_20.func_02017988(0, 0);
     mUnk_20.func_020177e0(0, 0, 0, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    GX_SetVisiblePlane(0x19);
     mUnk_20.func_02016878(0, 0xa, 0);
     mUnk_20.func_02016878(0, 0xb, 0);
     mUnk_20.func_02016878(0, 0xc, 0);

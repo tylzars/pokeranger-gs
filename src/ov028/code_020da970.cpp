@@ -79,13 +79,10 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-static inline s32 mul020da970(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
 void CDemoWave::func_v4() {
-    mUnk_14 -= mul020da970(mUnk_8e0, 0x88);
+    mUnk_14 -= FX_Mul(mUnk_8e0, 0x88);
     mUnk_14 = (u16) (mUnk_14 - 0x88);
-    mUnk_10 -= mul020da970(mUnk_8e0, 0x5b);
+    mUnk_10 -= FX_Mul(mUnk_8e0, 0x5b);
     mUnk_10 = (u16) (mUnk_10 + 0x5b);
     mUnk_8e8 -= mUnk_8e0;
     s32 c = FX_SinCosTable_[((u16) (mUnk_14 - 0x2000) >> 4) * 2 + 1] >> 2;
@@ -95,13 +92,13 @@ void CDemoWave::func_v4() {
     mUnk_8e4 -= 0x400;
     for (s32 i = 0; i <= 0x10; i++) {
         s32 d = (i << 0x14) / 0x168;
-        s32 r = mul020da970(FX_SinCosTable_[((u16) (mUnk_14 + d) >> 4) * 2], (i * 0x1c000) / 0x10) >> 0xc;
+        s32 r = FX_Mul(FX_SinCosTable_[((u16) (mUnk_14 + d) >> 4) * 2], (i * 0x1c000) / 0x10) >> 0xc;
         if (r < 0) {
             r = 0;
         }
         s32 ang = (u16) (mUnk_10 + d);
         for (s32 j = 0; j <= 0x20; j++) {
-            mUnk_18[i][j] = r + (mul020da970(FX_SinCosTable_[((u16) ang >> 4) * 2], 0x3000) >> 0xc);
+            mUnk_18[i][j] = r + (FX_Mul(FX_SinCosTable_[((u16) ang >> 4) * 2], 0x3000) >> 0xc);
             ang += 0x16c1;
         }
     }
@@ -142,11 +139,6 @@ static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
     reg_G3_TEXCOORD = (u16) (s16) (s >> 8) | ((u16) (s16) (t >> 8) << 16);
 }
 
-static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
-}
-
 void CDemoWave::func_v3(IDrawableListener *a1) {
     struct Unkov028_020dabd8X *v1 = mUnk_8dc;
     if (!v1) {
@@ -157,8 +149,8 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     struct Unkov028_020dabd8Z *v4 = mUnk_8dc->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
                             (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
-    reg_G3_POLYGON_ATTR = 0x21f00c0;
-    reg_G3_COLOR = 0x7fff;
+    G3_PolygonAttr(0, 0, 3, 2, 0x1f, 0);
+    G3_Color(0x7fff);
     s32 s, t, x, z, i, j;
     z = 0;
     t = mUnk_8e8;
@@ -168,9 +160,9 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
         G3_Begin(2);
         for (j = 0; j <= 32; j++) {
             func_ov028_020dabd8_st(s, t);
-            func_ov028_020dabd8_vtx(x, mUnk_18[i][j], z);
+            G3_Vtx(x, mUnk_18[i][j], z);
             func_ov028_020dabd8_st(s, t + 0x10000);
-            func_ov028_020dabd8_vtx(x, mUnk_18[i + 1][j], z + 16);
+            G3_Vtx(x, mUnk_18[i + 1][j], z + 16);
             x += 16;
             s += 0x10000;
         }

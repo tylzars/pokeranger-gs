@@ -134,7 +134,7 @@ void CBossProduceScene::LoadResource() {
     sp10.mUnk_08 = 0;
     sp10.mUnk_0c = a0->mUnk_1c;
     G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0xc00;
+    GX_SetVisiblePlane(0xc);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 1, 1);

@@ -44,6 +44,7 @@
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210b420.h"
 #include "main/code_02010668.h"
+#include "fx_mtx44.h"
 
 static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
     return !a;
@@ -149,10 +150,6 @@ void CFieldPlayer::func_ov002_02100188(s32 a1) {
 static inline s32 abs0210026c(s32 a) {
     return a < 0 ? -a : a;
 }
-static inline s32 mul0210026c(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
     mUnk_b0.mUnk_00 = 1;
     mUnk_b0.mUnk_14 = a1;
@@ -177,8 +174,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     delta.mUnk_04 = a2->mUnk_04 - v2->mUnk_04;
     v5 = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00);
     v6 = mUnk_7f8 * a4;
-    target.mUnk_00 = v2->mUnk_00 + mul0210026c(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
-    target.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
+    target.mUnk_00 = v2->mUnk_00 + FX_Mul(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
+    target.mUnk_04 = v2->mUnk_04 + FX_Mul(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
     if ((((&data_ov002_02129914)))->func_ov002_020f83c4(v2, mUnk_828 != 0 ? 0xe000 : 0x7000, (&hit)) != 0) {
         delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
@@ -186,8 +183,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         Unk020031ac d = delta;
         v16 = func_02003108(d.mUnk_00, d.mUnk_04);
         if (v16 > 0x1000) {
-            s32 dx = mul0210026c((s32) (((s64) delta.mUnk_00 << 0xc) / v16), 0x1000);
-            s32 dy = mul0210026c((s32) (((s64) delta.mUnk_04 << 0xc) / v16), 0x1000);
+            s32 dx = FX_Mul((s32) (((s64) delta.mUnk_00 << 0xc) / v16), 0x1000);
+            s32 dy = FX_Mul((s32) (((s64) delta.mUnk_04 << 0xc) / v16), 0x1000);
             s32 hitX = v2->mUnk_00 + dx;
             s32 hitY = v2->mUnk_04 + dy;
             delta.mUnk_00 = dx;

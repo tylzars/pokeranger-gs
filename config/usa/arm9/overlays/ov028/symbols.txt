@@ -441,8 +441,8 @@ _ZTV28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd1fc
 _ZTV16CDemoLargeBmpMap kind:data(any) addr:0x020dd214
 _ZTS26CDemoLargeBmpMapLayerPlane kind:data(byte[29]) addr:0x020dd22c weak
 _ZTS28CDemoLargeBmpMapLayerObjects kind:data(byte[31]) addr:0x020dd24c weak
-@7760 kind:data(byte[17]) addr:0x020dd26c local
-@7830 kind:data(any) addr:0x020dd280 local
+@7843 kind:data(byte[17]) addr:0x020dd26c local
+@7913 kind:data(any) addr:0x020dd280 local
 _ZTS9CDemoLine kind:data(byte[11]) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4

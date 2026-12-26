@@ -313,10 +313,6 @@ static inline s32 func_ov003_02108c90_inline() {
     return GX_GetVisiblePlane();
 }
 
-static inline void func_ov003_02108c90_inline2(s32 a0) {
-    GX_SetVisiblePlane(a0);
-}
-
 static inline s32 func_ov003_02108d38_inline() {
     return reg_GX_DISPCNT & 0x300010;
 }
@@ -326,7 +322,7 @@ void CSkyMenuState::func_v5(CSkyContext *a1) {
     MI_StopDma(2);
     reg_G2_BG3OFS = 0;
     GX_SetVisibleWnd(0);
-    func_ov003_02108c90_inline2(func_ov003_02108c90_inline() & ~8);
+    GX_SetVisiblePlane(func_ov003_02108c90_inline() & ~8);
     mUnk_b0.func_0200650c();
     mUnk_300.func_0200a8f0();
     for (s32 i = 0; i < 2; i++) {

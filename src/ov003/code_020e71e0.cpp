@@ -133,15 +133,6 @@ s32 CCaptureCircle::func_v2(s32 a1, Unk020031ac *a2) {
     return 1;
 }
 
-static inline void func_ov003_020e7488_vtx16(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
-}
-
-static inline void func_ov003_020e7488_vtxXY(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
-}
-
 static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
@@ -149,21 +140,21 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
 void CCaptureCircle::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     func_ov003_020e7488_inline0(0, 0, 3, mUnk_20, mUnk_24, 0);
-    reg_G3_COLOR = mUnk_38;
+    G3_Color(mUnk_38);
     G3_Begin(2);
     struct Unkov003_020e7488F *p = mUnk_10->mUnk_00;
     struct Unk020031ac *d = mUnk_14;
     s32 dy = d[0].mUnk_04;
     s32 dx = d[0].mUnk_00;
-    func_ov003_020e7488_vtx16((p[0].a.mUnk_00 + (dx << 1)) >> 0xc, (p[0].a.mUnk_04 - (dy << 1)) >> 0xc, 0);
-    func_ov003_020e7488_vtxXY((p[0].a.mUnk_00 - (dx << 1)) >> 0xc, (p[0].a.mUnk_04 + (dy << 1)) >> 0xc);
+    G3_Vtx((p[0].a.mUnk_00 + (dx << 1)) >> 0xc, (p[0].a.mUnk_04 - (dy << 1)) >> 0xc, 0);
+    G3_VtxXY((p[0].a.mUnk_00 - (dx << 1)) >> 0xc, (p[0].a.mUnk_04 + (dy << 1)) >> 0xc);
     for (u32 i = 0; i < (dx = mUnk_18); i++) {
         struct Unkov003_020e7488F *q = &mUnk_10->mUnk_00[i];
         struct Unk020031ac *t = &mUnk_14[i];
         s32 ey = t->mUnk_04;
         u32 ex = t->mUnk_00;
-        func_ov003_020e7488_vtxXY((q->b.mUnk_00 + (ex << 1)) >> 0xc, (q->b.mUnk_04 - (ey << 1)) >> 0xc);
-        func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
+        G3_VtxXY((q->b.mUnk_00 + (ex << 1)) >> 0xc, (q->b.mUnk_04 - (ey << 1)) >> 0xc);
+        G3_VtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
     }
     G3_End();
     if (a1) {

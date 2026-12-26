@@ -49,10 +49,6 @@ static inline void func_ov028_020d7418_inline(struct Unkov028_020d7404B *a0, s16
     }
 }
 
-static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
-    G3_Translate(a0, a1, a2);
-}
-
 extern "C" void MTX_Identity44_(void *a0);
 
 s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -66,13 +62,13 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3_MtxMode(1);
     G3_PushMtx();
     G3_Identity();
-    func_ov028_020d7418_inline2(0x80000, 0x60000, mUnk_10);
+    G3_Translate(0x80000, 0x60000, mUnk_10);
     if (p2->mUnk_10) {
         G3_RotZ(p2->mUnk_08, p2->mUnk_0c);
     }
-    func_ov028_020d7418_inline2(-0x80000, -0x60000, 0);
+    G3_Translate(-0x80000, -0x60000, 0);
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    reg_G3_COLOR = 0x7fff;
+    G3_Color(0x7fff);
     v1.mUnk_00 = p2->mUnk_00.mUnk_00 - 0xa0000;
     v1.mUnk_04 = p2->mUnk_00.mUnk_04 - 0x100000;
     s16 x = v1.mUnk_00 >> 12;

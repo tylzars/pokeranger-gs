@@ -37,6 +37,7 @@
 #include "main/code_0204b960.h"
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020dd640.h"
+#include "gx_inlines.h"
 
 struct Unkov003_020fd260_2 {
     /* 00 */ s32 mUnk_00;
@@ -86,7 +87,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             break;
         case 1:
             if (mUnk_08 >= 10) {
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+                GX_SetVisiblePlane(0x12);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
@@ -152,7 +153,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             break;
         case 6:
             if (mUnk_08 >= 7) {
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
+                GX_SetVisiblePlane(0x11);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
                 a1->func_ov003_020d3d80(1);
             }

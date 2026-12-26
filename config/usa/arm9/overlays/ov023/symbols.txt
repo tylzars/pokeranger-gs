@@ -406,9 +406,9 @@ data_ov023_020d9470 kind:bss(size=0x1b24) addr:0x020d9470
 data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
 @7498 kind:bss(size=0xc) addr:0x020dafd0 local
-@7416 kind:bss addr:0x020dafdc local
+@7446 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
-@7461 kind:bss addr:0x020db264 local
+@7491 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
 @7728 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4

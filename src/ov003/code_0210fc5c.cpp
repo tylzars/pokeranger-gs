@@ -305,7 +305,6 @@ void CSkyEnemyObject::func_ov003_02110380() {
     mUnk_1d4 = 1;
 }
 
-// non-matching: size, frame
 struct P478 {
     s32 x, y;
 };

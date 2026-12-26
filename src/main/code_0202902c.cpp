@@ -83,6 +83,7 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "cache_flush_and_invalidate.h"
+#include "g3_inlines.h"
 
 CEnvEffectBase::CEnvEffectBase() {
     s32 i;
@@ -138,24 +139,18 @@ void CEnvEffectBase::func_v9() {
     } while (v2 < 5);
 }
 
-static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_TRANS = a;
-    reg_G3_MTX_TRANS = b;
-    reg_G3_MTX_TRANS = c;
-}
-
 s32 CEnvEffectBase::func_v2(s32 a1, struct Unk020031ac *p2) {
     struct Unk02023f64 *a2 = (struct Unk02023f64 *) p2;
     struct Unk02023f64 v __attribute__((aligned(4)));
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     if (mUnk_18 == 1) {
         s32 y = a2->mUnk_04;
         v.mUnk_00 = (a2->mUnk_00 >> 12) - 128;
         v.mUnk_04 = (y >> 12) - 96;
-        func_020291bc_inline(v.mUnk_00, v.mUnk_04, a1 + mUnk_58);
+        G3_Translate(v.mUnk_00, v.mUnk_04, a1 + mUnk_58);
     } else {
-        func_020291bc_inline(0, 0, a1 + mUnk_58);
+        G3_Translate(0, 0, a1 + mUnk_58);
     }
     return mUnk_58;
 }

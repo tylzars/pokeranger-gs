@@ -80,10 +80,10 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x70);
     GX_SetBankForLCDC(0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v18() {
@@ -114,7 +114,7 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_v21() {
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
+    GXS_SetVisiblePlane(0x18);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v22() {
@@ -384,9 +384,9 @@ void CMultiPlayQuestDictionaryScene::func_v3() {
 void CMultiPlayQuestDictionaryScene::func_v24() {
     if (mUnk_240c != 0) {
         if (mUnk_23c8 == 0) {
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
+            GX_SetVisiblePlane(0x17);
         } else {
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1800;
+            GX_SetVisiblePlane(0x18);
         }
         func_ov026_020d2ee0();
         mUnk_10.func_02016c84(0, 0, 0);

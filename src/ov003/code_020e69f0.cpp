@@ -183,7 +183,7 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v3;
     s32 v4;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_10;
     G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_18;
@@ -194,7 +194,7 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
-    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00);
     if (!a1) {
         return;
@@ -229,18 +229,17 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     s32 v2;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
-    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     v2 = mUnk_1c >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
     v4 = SIN_OF_ANGLE(0x5300);
     v5 = COS_OF_ANGLE(0x5300);
     for (s32 v3 = 0; v3 < 3; v3++) {
         G3_Begin(0);
-        reg_G3_COLOR = 0x7fff;
-        reg_G3_VTX_16 = 0;
-        reg_G3_VTX_16 = 1;
-        reg_G3_COLOR = 0x3ff;
-        reg_G3_VTX_XY = 0x60018;
+        G3_Color(0x7fff);
+        G3_Vtx(0, 0, 1);
+        G3_Color(0x3ff);
+        G3_VtxXY(0x18, 6);
         reg_G3_VTX_XY = -0x5ffe8;
         G3_End();
         G3_RotZ(v4, v5);

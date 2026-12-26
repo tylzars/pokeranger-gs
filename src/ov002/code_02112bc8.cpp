@@ -41,6 +41,8 @@
 #include "ov002/code_021131dc.h"
 #include "ov002/code_020dcee0.h"
 #include "registers.h"
+#include "g3_inlines.h"
+#include "fx_mtx44.h"
 
 const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
@@ -218,11 +220,9 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
 s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_20;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = a1 + v1;
+    G3_Translate(0, 0, a1 + v1);
     return mUnk_20;
 }
 
@@ -230,19 +230,6 @@ void func_ov002_02113020(struct Unk0200cef8 *a0) {
     data_020ab4a0.func_0200ce9c((CDrawable *) a0);
 }
 
-static inline s32 mul3038(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-static inline void func_ov002_02113038_inline1(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
-}
 void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     CCommuTextPrimitive *a0 = this;
     s32 v1;
@@ -258,14 +245,14 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
             MI_SendGXCommand(3, (const void *) v1, a0->mUnk_14);
         }
         if (a0->mUnk_1c != 0) {
-            reg_G3_MTX_MODE = 3;
-            reg_G3_MTX_IDENTITY = 0;
-            reg_G3_MTX_MODE = 1;
-            v2 = mul3038(a0->mUnk_2c << 0xc, a0->mUnk_30) >> 0xc;
-            v6 = mul3038(a0->mUnk_2e << 0xc, a0->mUnk_34) >> 0xc;
-            func_ov002_02113038_inline1(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);
-            func_ov002_02113038_inline1(-v2, -v6, 0);
-            func_ov002_02113038_inline2(a0->mUnk_30, a0->mUnk_34, 0x1000);
+            G3_MtxMode(3);
+            G3_Identity();
+            G3_MtxMode(1);
+            v2 = FX_Mul(a0->mUnk_2c << 0xc, a0->mUnk_30) >> 0xc;
+            v6 = FX_Mul(a0->mUnk_2e << 0xc, a0->mUnk_34) >> 0xc;
+            G3_Translate(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);
+            G3_Translate(-v2, -v6, 0);
+            G3_Scale(a0->mUnk_30, a0->mUnk_34, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_18, a0->mUnk_1c);
         }
     }

@@ -207,12 +207,12 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
     v1 = a1;
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         v2 = 0;
-        reg_G3_MTX_MODE = 3;
+        G3_MtxMode(3);
         reg_G3_MTX_IDENTITY = v2;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(1);
         v3 = mUnk_3d4;
         while (v2 < mUnk_174) {
-            reg_G3_MTX_PUSH = 0;
+            G3_PushMtx();
             mUnk_cc.mUnk_0a = v3->mUnk_28.mUnk_08;
             mUnk_cc.mUnk_08 = v3->mUnk_28.mUnk_0a;
             func_02029424(&mUnk_cc, 0);
@@ -226,22 +226,18 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             func_020292c4(&mUnk_a8);
             MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             v6 = v3->mUnk_0c;
-            reg_G3_MTX_TRANS = v3->mUnk_08;
-            reg_G3_MTX_TRANS = v6;
-            reg_G3_MTX_TRANS = 0;
+            G3_Translate(v3->mUnk_08, v6, 0);
             G3_RotZ(v3->mUnk_10, v3->mUnk_14);
             v7 = mUnk_124.mUnk_00.mUnk_10;
-            reg_G3_MTX_SCALE = mUnk_124.mUnk_00.mUnk_0c;
-            reg_G3_MTX_SCALE = v7;
-            reg_G3_MTX_SCALE = 0x1000;
+            G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
             MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
-            reg_G3_MTX_POP = 1;
+            G3_PopMtx(1);
             v3++;
             v2++;
         }
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v8 = v1;
     if (!v8) {
@@ -370,7 +366,7 @@ void CEnvEffectSnow::func_v27(s32 a1) {
 }
 
 s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020031ac *a2) {
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     volatile Unk020031ac origin;
     s32 px = a2->mUnk_00 >> 12;
     s32 py = a2->mUnk_04 >> 12;
