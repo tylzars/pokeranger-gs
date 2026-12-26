@@ -392,8 +392,8 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk02010cd8D **v6;
-    struct Unk02010cd8B *v7;
+    UnkStruct_02010d78 *v6;
+    UnkStruct_02010d78 *v7;
 
     v1 = mUnk_3c;
     v2 = mUnk_2c->mUnk_04;
@@ -414,11 +414,11 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct UnkS32x2 *a2) {
     if (v5 != 0) {
         v6 = mUnk_30;
         if (v6) {
-            (*v6)->mUnk_0c(v6, v5);
+            v6->func_v3(v5);
         }
         v7 = mUnk_2c;
         if (v7) {
-            v7->mUnk_00->mUnk_0c(v7, mUnk_34);
+            v7->func_v3(mUnk_34);
         }
     }
     return v3;
@@ -496,11 +496,11 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
         reg_G3_COLOR = mUnk_38;
     }
-    func_v3_inline2(0, 0, -(v1 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+    func_v3_inline2(0, 0, -(v1 * func_v3_inline8(mUnk_2c)));
     if (((mUnk_3c & 0x10) && mUnk_30 != 0) || (mUnk_21 >= 0 && !(mUnk_0c->mUnk_1c->mUnk_08 & 0x20))) {
-        ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, v4);
+        mUnk_30->func_v2(a1, v4);
     } else {
-        ((UnkStruct_02010d78 *) mUnk_2c)->func_v2(a1, v4);
+        mUnk_2c->func_v2(a1, v4);
     }
     G3_PopMtx(1);
     if ((mUnk_3c & 1) && mUnk_30 != 0) {
@@ -512,23 +512,23 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             switch (i) {
                 case 0:
-                    func_v3_inline2(-2, 0, -(v2 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+                    func_v3_inline2(-2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 1:
-                    func_v3_inline2(2, 0, -(v2 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+                    func_v3_inline2(2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 2:
-                    func_v3_inline2(0, -2, -(v2 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+                    func_v3_inline2(0, -2, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
                 case 3:
-                    func_v3_inline2(0, 2, -(v2 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+                    func_v3_inline2(0, 2, -(v2 * func_v3_inline8(mUnk_2c)));
                     break;
             }
             G3_RotZ(mUnk_24, mUnk_28);
             func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
             reg_G3_COLOR = mUnk_3a;
-            ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, 1);
+            mUnk_30->func_v2(a1, 1);
             G3_PopMtx(1);
         }
     }
@@ -553,15 +553,15 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
                 func_v3_inline(p6);
             }
             func_v3_inline2(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14,
-                            -((i + v3) * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
+                            -((i + v3) * func_v3_inline8(mUnk_2c)));
             G3_RotZ(mUnk_24, mUnk_28);
             func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, data_020a2904[(s8) mUnk_82 - 1][i], 0);
             reg_G3_COLOR = mUnk_84;
             if ((mUnk_3c & 8) && mUnk_30 != 0) {
-                ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, 1);
+                mUnk_30->func_v2(a1, 1);
             } else {
-                ((UnkStruct_02010d78 *) mUnk_2c)->func_v2(a1, 1);
+                mUnk_2c->func_v2(a1, 1);
             }
             G3_PopMtx(1);
         }
@@ -576,7 +576,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
         func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_88, 0);
         reg_G3_COLOR = mUnk_86;
-        ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, 1);
+        mUnk_30->func_v2(a1, 1);
         G3_PopMtx(1);
     }
 }
@@ -696,8 +696,8 @@ void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5,
     }
     mUnk_10 = a1;
     mUnk_14 = a2;
-    mUnk_2c = (struct Unk02010cd8B *) a4;
-    mUnk_30 = (struct Unk02010cd8D **) a5;
+    mUnk_2c = (UnkStruct_02010d78 *) a4;
+    mUnk_30 = (UnkStruct_02010d78 *) a5;
     mUnk_04 = a3;
 }
 
