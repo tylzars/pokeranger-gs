@@ -2,89 +2,170 @@
 #include "types.h"
 #include "code_020680f0.h"
 
-// non-matching: size, frame
-void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3) {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    s32 v5;
-    u8 *v6;
-    struct Rc4ByteState *v7;
-
-    v7 = (struct Rc4ByteState *) a0;
-    v1 = v7->mFirstIndex;
-    v2 = v7->mSecondIndex;
-    v6 = v7->mTable;
-    v1 = 0x1000000 + (v1 << 24);
-    v2 <<= 24;
-    v3 = v6[v1 >> 24];
-    v5 = a2;
-    while (--v5 >= 0) {
-        v2 += v3 << 24;
-        v4 = v6[v2 >> 24];
-        v6[v1 >> 24] = v4;
-        v6[v2 >> 24] = v3;
-        v1 += 0x1000000;
-        *a3++ = *a1++ ^ v6[(v3 + v4) & 0xff];
-        v3 = v6[v1 >> 24];
-    }
-    v1 -= 0x1000000;
-    v7->mFirstIndex = v1 >> 24;
-    v7->mSecondIndex = v2 >> 24;
+// clang-format off
+// Encrypts or decrypts r2 bytes from r1 to r3 with a table of bytes. r7, r6 = the two indices, held in the top byte.
+asm void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3) {
+    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
+    ldrb r7, [r0]
+    ldrb r6, [r0, #1]
+    add r0, r0, #4
+    mov lr, #0x1000000
+    add r7, lr, r7, lsl #24
+    mov r6, r6, lsl #24
+    ldrb r9, [r0, r7, lsr #24]
+    subs r2, r2, #1
+    bmi done
+next:
+    add r6, r6, r9, lsl #24
+    subs r2, r2, #1
+    ldrb r8, [r0, r6, lsr #24]
+    ldrb r5, [r1], #1
+    strb r8, [r0, r7, lsr #24]
+    strb r9, [r0, r6, lsr #24]
+    add r4, r9, r8
+    and r4, r4, #0xff
+    add r7, r7, lr
+    ldrb r4, [r0, r4]
+    ldrb r9, [r0, r7, lsr #24]
+    eor r5, r5, r4
+    strb r5, [r3], #1
+    bge next
+done:
+    sub r7, r7, lr
+    mov r7, r7, lsr #24
+    mov r6, r6, lsr #24
+    strb r7, [r0, #-4]
+    strb r6, [r0, #-3]
+    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 }
 
-static inline void Crypt_inline(s32 *v6, u32 &v1, u32 &v2, u32 &v3, u8 *&a, u8 *&c, u32 v8) {
-    u32 v4;
-    u32 v5;
-    u32 v7;
-
-    v2 += v3;
-    v4 = *OFFSET_PTR(u32, v6, (v2 >> 22));
-    v5 = *a++;
-    *OFFSET_PTR(u32, v6, (v1 >> 22)) = v4;
-    *OFFSET_PTR(u32, v6, (v2 >> 22)) = v3;
-    v7 = v3 + v4;
-    v1 += v8;
-    v7 = *OFFSET_PTR(u32, v6, (v7 >> 22));
-    v3 = *OFFSET_PTR(u32, v6, (v1 >> 22));
-    v5 ^= v7 >> 24;
-    *c++ = v5;
+// Encrypts or decrypts r2 bytes from r1 to r3 with a table of words whose value is the top byte, eight bytes a round.
+asm void Rc4State::Crypt(u8 *a, u32 b, u8 *c) {
+    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
+    ldr r7, [r0]
+    ldr r6, [r0, #4]
+    add r0, r0, #8
+    mov lr, #0x1000000
+    add r7, r7, lr
+    subs r2, r2, #8
+    ldr r9, [r0, r7, lsr #22]
+    bmi rest
+next_eight:
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    add r6, r6, r9
+    subs r2, r2, #8
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    bpl next_eight
+rest:
+    adds r2, r2, #8
+    ble done
+next:
+    add r6, r6, r9
+    subs r2, r2, #1
+    ldr r8, [r0, r6, lsr #22]
+    ldrb r5, [r1], #1
+    str r8, [r0, r7, lsr #22]
+    str r9, [r0, r6, lsr #22]
+    add r4, r9, r8
+    add r7, r7, lr
+    ldr r4, [r0, r4, lsr #22]
+    ldr r9, [r0, r7, lsr #22]
+    eor r5, r5, r4, lsr #24
+    strb r5, [r3], #1
+    bgt next
+done:
+    sub r7, r7, lr
+    and r7, r7, #0xff000000
+    str r6, [r0, #-4]
+    str r7, [r0, #-8]
+    ldmfd sp!, {r4, r5, r6, r7, r8, r9, pc}
 }
-
-// non-matching: size, frame
-void Rc4State::Crypt(u8 *a, u32 b, u8 *c) {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    s32 v5;
-    s32 *v6;
-    u32 v8;
-
-    v1 = mFirstIndex;
-    v2 = mSecondIndex;
-    v6 = mTable;
-    v8 = 0;
-    v8 |= 0x1000000;
-    v1 += v8;
-    v3 = *OFFSET_PTR(u32, v6, (v1 >> 22));
-    for (v5 = b - 8; v5 >= 0; v5 -= 8) {
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-    }
-    for (v5 += 8; v5 > 0; v5--) {
-        Crypt_inline(v6, v1, v2, v3, a, c, v8);
-    }
-    v1 -= v8;
-    mSecondIndex = v2;
-    mFirstIndex = v1 & 0xff000000;
-}
+// clang-format on
 
 void InitRc4ByteState(struct Rc4ByteState *a0, u8 *a1, u32 a2) {
     s32 i;
