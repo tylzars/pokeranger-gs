@@ -7,12 +7,12 @@
 #include "ov027/code_020d8ad8.h"
 
 extern u8 gLinkParentParameter[];
-extern u8 gWirelessLink[];
+extern struct WirelessLink gWirelessLink;
 
 u8 gLinkParentParameter[64] = {0, 0, 0,    0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0,
                                0, 0, 0xc8, 0, 0, 0, 0, 0, 0,    0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0,    0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 gWirelessLink[236];
+struct WirelessLink gWirelessLink;
 
 void EndWirelessLink(void) {
     WirelessLink *v2;
@@ -44,7 +44,7 @@ ParentParameter *GetLinkParentParameter(void) {
 }
 
 struct WirelessLink *GetWirelessLink(void) {
-    return (struct WirelessLink *) gWirelessLink;
+    return &gWirelessLink;
 }
 
 u32 GetWirelessState(void) {
