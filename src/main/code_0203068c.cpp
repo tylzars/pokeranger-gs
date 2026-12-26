@@ -253,16 +253,16 @@ static inline s32 Frames_i(s32 n) {
 void Unk02030ad0::func_02030ad0(struct Unk02030ad0B *a1, s32 a2) {
     s32 v1;
     s32 v2;
-    struct Unk0209c03a *v3;
+    const struct Unk0209c03a *v3;
 
     if (a2 == 1) {
         v1 = mUnk_0e;
         v2 = mUnk_0d;
-        v3 = (struct Unk0209c03a *) data_0209c03a;
+        v3 = data_0209c03a;
     } else {
         v1 = mUnk_10;
         v2 = mUnk_0f;
-        v3 = (struct Unk0209c03a *) data_0209c076;
+        v3 = data_0209c076;
     }
     s32 v5 = Frames_i(v1);
     if (v2 == 0) {

@@ -986,25 +986,21 @@ void CCommuScene::func_v7(s32 a1) {
     func_02046500(a1);
 }
 
-struct Unk02046cc4X {
-    /* 00 */ s32 mUnk_00[1];
-};
-
 void CCommuScene::func_02046cc4() {
     s32 v2;
     struct Unk020b8878 *v3;
-    struct Unk02046cc4X *v4;
+    s32 *v4;
     s32 v5;
 
     v3 = &data_020b874c.mUnk_12c[(v2 = data_020b99f8->func_v29())];
     v3->mUnk_08 = data_020bd32c.func_0205e3b0();
     data_020b874c.mUnk_10a0[v2].mUnk_00 =
-        *(u16 *) &((struct Unk020bd320A *) ((s32 *) (v4 = (struct Unk02046cc4X *) data_020bd32c.mUnk_00) +
+        *(u16 *) &((struct Unk020bd320A *) ((v4 = (s32 *) data_020bd32c.mUnk_00) +
                                   (v5 = data_020bd32c.mUnk_04)))
             ->mUnk_18d0[data_020bd32c.func_0205e3d8()];
     data_020b874c.mUnk_10a0[v2].mUnk_02 =
-        ((struct Unk020bd320A *) ((s32 *) v4 + v5))->mUnk_1af8 ^ ((struct Unk020bd320A *) ((s32 *) v4 + v5))->mUnk_1db8;
-    v3->mUnk_0a = (u32) (v4->mUnk_00[v5] << 0x1f) >> 0x1f;
+        ((struct Unk020bd320A *) (v4 + v5))->mUnk_1af8 ^ ((struct Unk020bd320A *) (v4 + v5))->mUnk_1db8;
+    v3->mUnk_0a = (u32) (v4[v5] << 0x1f) >> 0x1f;
 }
 
 s32 CCommuScene::func_02046d68() {
