@@ -67,69 +67,7 @@
 #include "main/code_0203577c.h"
 #include "main/code_02037054.h"
 #include "main/code_02010000.h"
-
-void (*data_020a8738[31])(void) = {(void (*)(void)) func_02057684,
-                                   (void (*)(void)) func_020576b8,
-                                   (void (*)(void)) func_020576d0,
-                                   (void (*)(void)) func_020576e8,
-                                   (void (*)(void)) func_020576f8,
-                                   (void (*)(void)) func_02057708,
-                                   (void (*)(void)) func_0205773c,
-                                   (void (*)(void)) func_02057754,
-                                   (void (*)(void)) func_02057768,
-                                   (void (*)(void)) func_02057784,
-                                   (void (*)(void)) func_020577c0,
-                                   (void (*)(void)) func_02057800,
-                                   (void (*)(void)) func_020578f4,
-                                   (void (*)(void)) func_02057908,
-                                   (void (*)(void)) func_02057920,
-                                   (void (*)(void)) func_0205793c,
-                                   (void (*)(void)) func_02057954,
-                                   (void (*)(void)) func_0205796c,
-                                   (void (*)(void)) func_02057988,
-                                   (void (*)(void)) func_020579a0,
-                                   (void (*)(void)) func_020579bc,
-                                   (void (*)(void)) func_020579d4,
-                                   (void (*)(void)) func_020579dc,
-                                   (void (*)(void)) func_020579f0,
-                                   (void (*)(void)) func_02057a04,
-                                   (void (*)(void)) func_02057a20,
-                                   (void (*)(void)) func_02057a3c,
-                                   (void (*)(void)) func_02057840,
-                                   (void (*)(void)) func_0205787c,
-                                   (void (*)(void)) func_020578b8,
-                                   NULL};
-void (*data_020a87b4[31])(void) = {(void (*)(void)) func_02057a58,
-                                   (void (*)(void)) func_020576b8,
-                                   (void (*)(void)) func_020576d0,
-                                   (void (*)(void)) func_02057a70,
-                                   (void (*)(void)) func_020576f8,
-                                   (void (*)(void)) func_02057708,
-                                   (void (*)(void)) func_0205773c,
-                                   (void (*)(void)) func_02057754,
-                                   (void (*)(void)) func_02057768,
-                                   (void (*)(void)) func_02057784,
-                                   (void (*)(void)) func_020577c0,
-                                   (void (*)(void)) func_02057800,
-                                   (void (*)(void)) func_020578f4,
-                                   (void (*)(void)) func_02057908,
-                                   (void (*)(void)) func_02057920,
-                                   (void (*)(void)) func_0205793c,
-                                   (void (*)(void)) func_02057954,
-                                   (void (*)(void)) func_0205796c,
-                                   (void (*)(void)) func_02057988,
-                                   (void (*)(void)) func_020579a0,
-                                   (void (*)(void)) func_020579bc,
-                                   (void (*)(void)) func_020579d4,
-                                   (void (*)(void)) func_020579dc,
-                                   (void (*)(void)) func_020579f0,
-                                   (void (*)(void)) func_02057a04,
-                                   (void (*)(void)) func_02057a20,
-                                   (void (*)(void)) func_02057a3c,
-                                   (void (*)(void)) func_02057840,
-                                   (void (*)(void)) func_0205787c,
-                                   (void (*)(void)) func_020578b8,
-                                   NULL};
+#include "main/data_020a8730.h"
 
 extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
@@ -138,8 +76,9 @@ const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x3
                                                {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
                                                {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
 
-u8 data_020a3020[9] = "savemain";
 u8 data_020a302c[9] = "loadmain";
+u8 data_020a3020[9] = "savemain";
+u8 data_020a3038[19] = "SetupEffectTexture";
 
 extern u8 data_020a3020[];
 
@@ -2522,7 +2461,7 @@ void UnkStruct_020287f4::func_02026ee0(s32 a1, s32 a2) {
         return;
     }
     b = (struct Unk02002960Z *) data_020aa2d4;
-    ((CBinaryFileLoadManage *) b)->func_02002960(0, "EnvEffectManage.cpp", 0xf1d, "SetupEffectTexture");
+    ((CBinaryFileLoadManage *) b)->func_02002960(0, "EnvEffectManage.cpp", 0xf1d, (const char *) data_020a3038);
     for (e = (struct Unk0209745cA *) data_0209745c, i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
@@ -2541,7 +2480,7 @@ void UnkStruct_020287f4::func_02026ee0(s32 a1, s32 a2) {
         }
     }
     a = (struct Unk02002960Z *) data_020aa2d4;
-    ((CBinaryFileLoadManage *) a)->func_02002960(v, "EnvEffectManage.cpp", 0xf3b, "SetupEffectTexture");
+    ((CBinaryFileLoadManage *) a)->func_02002960(v, "EnvEffectManage.cpp", 0xf3b, (const char *) data_020a3038);
 }
 
 void UnkStruct_020287f4::func_020270cc(s32 a, struct Unk020270cc *b) {

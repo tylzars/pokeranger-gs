@@ -1,3 +1,4 @@
+#include "code_02086264.h"
 #include "code_0208b02c.h"
 #include "code_020790cc.h"
 #include "types.h"
@@ -474,8 +475,6 @@ void MB_DisconnectChild(u32 a0) {
 void MBi_SetMaxScanTime(u16 a0) {
     gWirelessDmaNo.mUnk_20.mMaxChannelTime = a0;
 }
-
-int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
 
 s32 MBi_SetMPData(WMCallback callback, void *data, u16 dataSize, u16 unusedValue, u16 childMask) {
     s32 result;

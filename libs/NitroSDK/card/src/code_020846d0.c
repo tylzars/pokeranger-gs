@@ -94,7 +94,7 @@ s32 WM_Finish(void) {
 }
 
 // Stores callback as the handler of the command id.
-void WMi_SetCallbackTable(u32 id, WMCallback callback) {
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback) {
     wmInitialized.work->cbTable[id] = callback;
 }
 

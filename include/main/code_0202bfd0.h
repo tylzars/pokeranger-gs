@@ -59,7 +59,5 @@ extern "C" s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
 extern "C" s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 extern const struct Unk0202c210Z data_0209be58;
-extern const struct Unk0209bdb8 data_0209be7a;
-extern const struct Unk0209bdb8 data_0209be84;
 
 extern const u16 data_0209be98[6][3];

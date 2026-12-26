@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02085794.h"
 #include "types.h"
 #include "code_02084568.h"
 #include "os_reset.h"
@@ -53,7 +54,7 @@ typedef char *va_list;
 extern "C" {
 #endif
 
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 void *WmGetCommandBuffer4Arm7(void);
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
 int WMi_SendCommandDirect(void *src, u32 len);

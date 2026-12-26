@@ -402,7 +402,7 @@ void CEnvEffectLenzFlare::func_v6() {
 }
 
 extern const s16 data_0209be64[];
-extern const struct Unk0209bdb8 data_0209be8e;
+extern const struct Unk0209bdb8 data_0209be7a[];
 extern const struct Unk0209bdd8 data_0209bebc;
 extern const s32 data_0209bee4[];
 extern const s32 data_0209bf10[];
@@ -453,7 +453,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v2->mUnk_00.y = 0;
             v2->mUnk_00.z = 0;
             v2->mUnk_34 = 0x1000;
-            func_02030dc8((struct Unk0209bdb8 *) &data_0209be8e, (struct Unk02030ad0B *) &v2->mUnk_90);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209be7a[2], (struct Unk02030ad0B *) &v2->mUnk_90);
             v1++;
         } while (v1 < mUnk_3f4);
     }
@@ -461,8 +461,8 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
 }
 
 const s16 data_0209be64[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};
-const struct Unk0209bdb8 data_0209be8e = {2, {0, 0}, 0x20, -256, 0};
 const struct Unk0209bdd8 data_0209bebc = {0x1000, 0x1000, 0, 0xcc, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0xcc};
+const s32 data_0209bee4[11] = {0x1000, 0xb33, 0x1000, 0x800, 0x1000, 0x1000, 0x1000, 0x1800, 0x800, 0x1000, 0x1000};
 const s32 data_0209bf10[11] = {0x2a9c, 0x5b3f, 0x23e8, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x5210, 0x5210, 0x5210};
 const s32 data_0209bf3c[11] = {2, 1, 1, 1, 2, 2, 1, 1, 3, 0, 3};
 
@@ -470,8 +470,8 @@ extern const struct Unk0202c210Z data_0209be58;
 const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
 
 const u8 data_0209be50[8] = {0xb, 0xb, 4, 3, 0, 0, 0, 0};
-const struct Unk0209bdb8 data_0209be7a = {2, {0, 0}, 0x1000, -128, 0};
-const struct Unk0209bdb8 data_0209be84 = {1, {0, 0}, 0, 0x80, 0x1000};
+const struct Unk0209bdb8 data_0209be7a[3] = {
+    {2, {0, 0}, 0x1000, -128, 0}, {1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x20, -256, 0}};
 
 void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
     struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
@@ -635,7 +635,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                 mUnk_3e8 = mUnk_440;
                 if (mUnk_440 <= v21) {
                     if (mUnk_3d0 == 1) {
-                        func_02030dc8((struct Unk0209bdb8 *) &data_0209be7a, &v14->mUnk_90);
+                        func_02030dc8((struct Unk0209bdb8 *) &data_0209be7a[0], &v14->mUnk_90);
                         v14->mUnk_90.mUnk_08 = v22;
                     }
                     mUnk_3d0 = 0;
@@ -645,7 +645,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                             mUnk_3f0 = 0;
                             mUnk_3d0 = 1;
                             mUnk_3e8 = 0x28;
-                            func_02030dc8((struct Unk0209bdb8 *) &data_0209be84, &v14->mUnk_90);
+                            func_02030dc8((struct Unk0209bdb8 *) &data_0209be7a[1], &v14->mUnk_90);
                             v14->mUnk_90.mUnk_08 = mUnk_4c8->mUnk_6c2;
                         }
                     }

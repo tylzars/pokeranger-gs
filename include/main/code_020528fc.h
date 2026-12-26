@@ -133,7 +133,6 @@ struct Unkov003_020e53f0 {
 
 extern u16 data_020a833c[];
 extern s32 data_020a8360[];
-extern void (*data_020a8730[2])(void);
 
 s32 func_020529c4(s32 a0);
 s32 func_020529d4(s32 a0);

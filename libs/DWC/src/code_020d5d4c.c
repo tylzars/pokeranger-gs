@@ -1,3 +1,4 @@
+#include "code_02086264.h"
 #include "code_020d5d4c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020790cc.h"
@@ -8,14 +9,12 @@
 s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d5758(s32 a0);
 s32 func_ov027_020d6068(s32 a0);
-int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
-
 s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {
     struct Unkov027_020d63ec *v1;
 
     v1 = data_ov027_020eacb4;
     DC_FlushRange(v1->mUnk_f60, v1->mUnk_1324);
-    return WM_SetMPDataToPortEx(func_ov027_020d5dcc, a3, a0, a1, 0xffff, a2, 2) == 2;
+    return WM_SetMPDataToPortEx((WirelessMessageCallback) func_ov027_020d5dcc, a3, a0, a1, 0xffff, a2, 2) == 2;
 }
 
 void func_ov027_020d5dcc(struct Unkov027_020d5d4c *a0) {

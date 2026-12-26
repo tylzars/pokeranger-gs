@@ -45,8 +45,9 @@
 #include "main/code_02054830.h"
 #include "main/code_0201071c.h"
 #include "fixed_arctangent.h"
+#include "main/code_0205787c.h"
+#include "main/data_020a8730.h"
 
-void (*data_020a8730[2])(void) = {(void (*)(void)) func_020570ec, (void (*)(void)) func_02057630};
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                          0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 s32 data_020a8360[168] = {
@@ -860,8 +861,6 @@ struct Unk02053facV {
     /* 02 */ s16 mUnk_02;
 };
 
-u8 data_020a8688[5] = "proc";
-
 s32 CPokemonSkill::func_02053fac() {
     struct Unk02053facW_2 *a0 = (struct Unk02053facW_2 *) this;
     s32 v1;
@@ -1356,11 +1355,9 @@ void func_02054640(struct Unk02054640V *a0) {
     } while (v1 < a0->mUnk_18c);
 }
 
-extern u8 data_020a8688[];
-
 #pragma opt_propagation off
 void CPokemonSkill::func_020546c4() {
-    u8 *d = data_020a8688;
+    u8 *d = (u8 *) "proc";
 
     ((ScriptRunner *) mUnk_94)->Reset();
     *--mUnk_98 = this;

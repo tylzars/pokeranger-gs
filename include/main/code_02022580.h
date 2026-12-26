@@ -706,8 +706,6 @@ public:
     /* 0 */ u8 pad_00[0x254];
 };
 
-extern void (*data_020a8738[31])(void);
-extern void (*data_020a87b4[31])(void);
 extern struct Unk020b61a4 data_020b61a4;
 extern Unk020b6208 data_020b6208;
 

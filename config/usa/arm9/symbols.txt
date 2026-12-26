@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$4949 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$4694 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -3436,7 +3436,7 @@ NNS_G2dCharCanvasInitForOBJ1D kind:function(arm,size=0x88) addr:0x0206bc04
 NNS_G2dMapScrToCharText kind:function(arm,size=0xb0) addr:0x0206bc8c
 NNS_G2dMapScrToChar256x16Pltt kind:function(arm,size=0x5c) addr:0x0206bd3c
 NNSi_G2dCalcRequiredOBJ kind:function(arm,size=0x5c) addr:0x0206bd98
-_Z19NNS_G2dArrangeOBJ1DP8OamEntryiiiiiii kind:function(arm,size=0x2f8) addr:0x0206bdf4
+NNS_G2dArrangeOBJ1D kind:function(arm,size=0x2f8) addr:0x0206bdf4
 NNSi_G2dTextCanvasDrawString kind:function(arm,size=0xb4) addr:0x0206c0ec
 NNSi_G2dTextCanvasDrawTextAlign kind:function(arm,size=0x168) addr:0x0206c1a0
 NNSi_G2dTextCanvasDrawText kind:function(arm,size=0x124) addr:0x0206c308
@@ -4802,7 +4802,7 @@ data_02096c0c kind:data(any) addr:0x02096c0c
 data_02096c28 kind:data(any) addr:0x02096c28
 @5128 kind:data(any) addr:0x02096c40 local
 data_02096c58 kind:data(any) addr:0x02096c58
-data_02096c60 kind:data(any) addr:0x02096c60
+data_02096c60 kind:data(any) addr:0x02096c60 local
 data_02096c6a kind:data(any) addr:0x02096c6a
 data_02096c6c kind:data(any) addr:0x02096c6c
 data_02096c76 kind:data(any) addr:0x02096c76
@@ -4834,7 +4834,7 @@ data_0209bdb0 kind:data(any) addr:0x0209bdb0
 data_0209bdb4 kind:data(any) addr:0x0209bdb4
 data_0209bdb8 kind:data(any) addr:0x0209bdb8
 data_0209bdd8 kind:data(any) addr:0x0209bdd8
-data_0209be50 kind:data(any) addr:0x0209be50
+data_0209be50 kind:data(any) addr:0x0209be50 local
 data_0209be58 kind:data(any) addr:0x0209be58
 data_0209be64 kind:data(any) addr:0x0209be64
 data_0209be7a kind:data(any) addr:0x0209be7a
@@ -5280,7 +5280,7 @@ data_020a302c kind:data(any) addr:0x020a302c
 data_020a3038 kind:data(any) addr:0x020a3038
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-data_020a3270 kind:data(any) addr:0x020a3270
+@9842 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(any) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4

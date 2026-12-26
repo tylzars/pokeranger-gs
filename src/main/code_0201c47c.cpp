@@ -64,7 +64,6 @@ UnkStruct_0201c520::UnkStruct_0201c520() {}
 UnkStruct_0201c520::~UnkStruct_0201c520() {}
 
 extern u8 data_020a2e70[];
-extern u8 data_020a2ed8[];
 
 static inline s32 func_0201c65c_area(struct Unk0200696cB *p) {
     return p->mUnk_30 * p->mUnk_34;
@@ -521,7 +520,6 @@ void UnkStruct_0201c520::func_0201d718() {
     func_020089e4(&mUnk_98[2]);
 }
 
-u8 data_020a2ed8[18] = "MessageWindow.cpp";
 
 u8 data_020a2e78[11] = "WindowInit";
 u8 data_020a2eb4[16] = "LoadYesNoButton";
@@ -553,7 +551,6 @@ void UnkStruct_0201c520::func_0201d7c0() {
 }
 
 extern u8 data_020a2e78[];
-extern u8 data_020a2ed8[];
 
 void func_0201d7e4(s32 obj) {
     UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;

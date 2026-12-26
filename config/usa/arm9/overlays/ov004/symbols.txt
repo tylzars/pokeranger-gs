@@ -200,7 +200,7 @@ DWC_BM_Init kind:function(arm,size=0x308) addr:0x02274e38
 checkAp kind:function(arm,size=0x100) addr:0x02275140
 InitNvramEntries kind:function(arm,size=0x80) addr:0x02275240
 initPage kind:function(arm,size=0x2c) addr:0x022752c0
-_Z28DWCi_Util_WiFiId_scrambleUidtjhh kind:function(arm,size=0x184) addr:0x022752ec
+DWCi_Util_WiFiId_scrambleUid kind:function(arm,size=0x184) addr:0x022752ec
 DWCi_AUTH_GetNewWiFiInfo kind:function(arm,size=0x1dc) addr:0x02275470
 WriteNewWiFiInfoToNvram kind:function(arm,size=0x44) addr:0x0227564c
 DWCi_AUTH_UpDateWiFiID kind:function(arm,size=0x50) addr:0x02275690
@@ -1882,7 +1882,7 @@ gEditKeyboardRow4HighlightValues kind:data(any) addr:0x022af508
 gEditKeyboardRow4KeyImages kind:data(any) addr:0x022af50c
 gEditKeyboardRow4Inputs kind:data(any) addr:0x022af510
 gEditKeyboardExtraKeyImages kind:data(any) addr:0x022af514
-data_ov004_022af518 kind:data(any) addr:0x022af518
+gEditKeyboardRowTextAreaSize kind:data(any) addr:0x022af518
 gEditKeyboardRow4KeySize kind:data(any) addr:0x022af51c
 gEditKeyboardKeySize kind:data(any) addr:0x022af520
 gEditKeyboardRow4KeyPositions kind:data(any) addr:0x022af534
@@ -2040,7 +2040,7 @@ data_ov004_022b01a8 kind:data(any) addr:0x022b01a8
 data_ov004_022b01c4 kind:data(any) addr:0x022b01c4
 gShopSsidPrefix kind:data(any) addr:0x022b01e0
 @85 kind:data(any) addr:0x022b01ec local
-data_ov004_022b01f8 kind:data(any) addr:0x022b01f8
+gAuthHttpParam kind:data(any) addr:0x022b01f8
 data_ov004_022b0214 kind:data(any) addr:0x022b0214
 @225 kind:data(any) addr:0x022b023c local
 @259 kind:data(any) addr:0x022b024c local
@@ -2086,7 +2086,7 @@ data_ov004_022b025c kind:data(any) addr:0x022b025c
 @544 kind:data(any) addr:0x022b03f4 local
 @545 kind:data(any) addr:0x022b040c local
 @546 kind:data(any) addr:0x022b0418 local
-data_ov004_022b0428 kind:data(any) addr:0x022b0428
+gCaInfoTable kind:data(any) addr:0x022b0428
 data_ov004_022b0458 kind:data(any) addr:0x022b0458
 data_ov004_022b0470 kind:data(any) addr:0x022b0470
 data_ov004_022b0488 kind:data(any) addr:0x022b0488
@@ -2435,7 +2435,7 @@ data_ov004_022b2ac4 kind:data(any) addr:0x022b2ac4
 gWhErrorCodeNames kind:data(any) addr:0x022b2ae8
 data_ov004_022b2af0 kind:data(any) addr:0x022b2af0
 data_ov004_022b2b10 kind:data(any) addr:0x022b2b10
-data_ov004_022b2b40 kind:data(any) addr:0x022b2b40
+gWhEndParentFailedText kind:data(any) addr:0x022b2b40
 data_ov004_022b2b68 kind:data(any) addr:0x022b2b68
 data_ov004_022b2b80 kind:data(any) addr:0x022b2b80
 data_ov004_022b2b98 kind:data(any) addr:0x022b2b98
@@ -2504,8 +2504,8 @@ data_ov004_022b2fd0 kind:data(any) addr:0x022b2fd0
 data_ov004_022b2fd4 kind:data(any) addr:0x022b2fd4
 data_ov004_022b2fe0 kind:data(any) addr:0x022b2fe0
 SOCLiConfigPtr kind:data(any) addr:0x022b2ff0
-data_ov004_022b2ff4 kind:data(any) addr:0x022b2ff4
-data_ov004_022b2ff8 kind:data(any) addr:0x022b2ff8
+SOCLiResultCodeInConnecting kind:data(any) addr:0x022b2ff4
+SOCLSocketParamUDP kind:data(any) addr:0x022b2ff8
 SOCLSocketParamTCP kind:data(any) addr:0x022b3010
 gUdpSendSocketParam kind:data(any) addr:0x022b3028
 data_ov004_022b3040 kind:data(any) addr:0x022b3040
@@ -2541,16 +2541,16 @@ data_ov004_022ef358 kind:bss addr:0x022ef358
 data_ov004_022ef364 kind:bss addr:0x022ef364
 data_ov004_022ef36c kind:bss addr:0x022ef36c
 data_ov004_022ef370 kind:bss addr:0x022ef370
-data_ov004_022ef384 kind:bss addr:0x022ef384
+gHttpIgnoreCa kind:bss addr:0x022ef384
 data_ov004_022ef388 kind:bss addr:0x022ef388
 data_ov004_022ef38c kind:bss addr:0x022ef38c
 data_ov004_022ef390 kind:bss addr:0x022ef390
 data_ov004_022ef3a0 kind:bss addr:0x022ef3a0
 data_ov004_022ef3bc kind:bss addr:0x022ef3bc
-data_ov004_022ef404 kind:bss addr:0x022ef404
+gHasServerTime kind:bss addr:0x022ef404
 gSvcLocWork kind:bss addr:0x022ef418
 data_ov004_022ef41c kind:bss addr:0x022ef41c
-data_ov004_022ef428 kind:bss addr:0x022ef428
+gPackedWiFiInfo kind:bss addr:0x022ef428
 data_ov004_022ef42d kind:bss addr:0x022ef42d
 data_ov004_022ef42e kind:bss addr:0x022ef42e
 data_ov004_022ef434 kind:bss addr:0x022ef434
@@ -2785,7 +2785,7 @@ SOCLiCPSConfig kind:bss addr:0x022f2ba0
 SOCLiCommandPackets kind:bss addr:0x022f2bd0
 SOCLiCommandPacketQueue kind:bss addr:0x022f2bd4
 data_ov004_022f2bf4 kind:bss addr:0x022f2bf4
-data_ov004_022f2bfc kind:bss addr:0x022f2bfc
+SOCLiSocketList kind:bss addr:0x022f2bfc
 SOCLiSocketListTrash kind:bss addr:0x022f2c00
 data_ov004_022f2c04 kind:bss addr:0x022f2c04
 gSendFailed kind:bss addr:0x022f2c7c
@@ -2829,14 +2829,14 @@ data_ov004_022f31a8 kind:bss addr:0x022f31a8
 data_ov004_022f3328 kind:bss addr:0x022f3328
 data_ov004_022f34c0 kind:bss addr:0x022f34c0
 data_ov004_022f3cc0 kind:bss addr:0x022f3cc0
-data_ov004_022f44c0 kind:bss addr:0x022f44c0
+gRandomByteStateMixed kind:bss addr:0x022f44c0
 gHttpsEntries kind:bss addr:0x022f44c8
-data_ov004_022f4638 kind:bss addr:0x022f4638
+gRandomByteState kind:bss addr:0x022f4638
 gWcmWork kind:bss addr:0x022f464c
-data_ov004_022f4650 kind:bss addr:0x022f4650
+gWcmCpsifWork kind:bss addr:0x022f4650
 data_ov004_022f4654 kind:bss addr:0x022f4654
 data_ov004_022f465c kind:bss addr:0x022f465c
 data_ov004_022f4674 kind:bss addr:0x022f4674
-data_ov004_022f467c kind:bss addr:0x022f467c
-data_ov004_022f4680 kind:bss addr:0x022f4680
+gWcmRssiIndex kind:bss addr:0x022f467c
+gWcmRssi kind:bss addr:0x022f4680
 data_ov004_022f4690 kind:bss addr:0x022f4690
