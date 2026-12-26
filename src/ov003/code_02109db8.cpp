@@ -142,22 +142,22 @@ void CSkyActor::func_v3() {
 s32 CSkyActor::func_ov003_0210a634(Vec3 *a1) {
     s32 v1;
 
-    v1 = func_ov003_0210a67c((Unkov003_0210a67cY *) a1);
+    v1 = func_ov003_0210a67c(a1);
     return (s32) ((0xa646e000 / (s64) v1));
 }
 
-s32 CSkyEnemyObject::func_ov003_0210a658(Unkov003_0210a658Y *a1) {
+s32 CSkyEnemyObject::func_ov003_0210a658(Vec3 *a1) {
     if ((mUnk_1e8 & 0x100) != 0) {
-        return -a1->mUnk_08;
+        return -a1->z;
     }
-    return mUnk_1d8->func_ov003_02100998((Vec3 *) a1);
+    return mUnk_1d8->func_ov003_02100998(a1);
 }
 
-s32 CSkyActor::func_ov003_0210a67c(Unkov003_0210a67cY *a1) {
+s32 CSkyActor::func_ov003_0210a67c(Vec3 *a1) {
     if ((mUnk_1e8 & 0x100) != 0) {
-        return 0xa646e - a1->mUnk_08;
+        return 0xa646e - a1->z;
     }
-    return mUnk_1d8->func_ov003_02100968((Vec3 *) a1);
+    return mUnk_1d8->func_ov003_02100968(a1);
 }
 
 s32 func_ov003_0210a974(...);

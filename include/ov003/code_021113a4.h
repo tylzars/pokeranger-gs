@@ -17,12 +17,9 @@ struct Unk020a1e78;
 struct Unkov003_02109db8A;
 struct Unkov003_02109db8B;
 class CSkyEnemyObject;
-struct Unkov003_0210a90c;
 struct Unkov003_0210bee0A;
 struct Unkov003_0210bee0B;
 struct Unkov003_0210bee0C;
-struct Unkov003_02111550;
-struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 

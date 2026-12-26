@@ -112,7 +112,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     CStaffrollContext *a1 = param_1;
     class UnkStruct_020b617c *v1;
 
-    ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, (Unkov003_0210e2d0X *) a1);
+    ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, a1);
     a1->mUnk_128c.func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
     v1 = &data_020b617c;

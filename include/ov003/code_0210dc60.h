@@ -5,12 +5,11 @@
 #include "main/code_02012314.h"
 #include "ov003/code_02104a44.h"
 
-struct Unkov003_0210e2d0X;
 struct Unkov003_0210e2d0Y;
+class CSkyContext;
 class CSkyPlayer;
 class CSkyEnemyObject;
 struct Unkov003_0210caf0;
-struct Unkov003_0210dae4Y;
 struct Unkov003_0210df78;
 struct Unkov003_0210df78B;
 struct Unkov003_0210e164B;
@@ -110,4 +109,4 @@ struct Unkov003_0210e3a4B {
     /* 34 */ s32 mUnk_34;
 };
 
-void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, struct Unkov003_0210e2d0X *a1);
+void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, class CSkyContext *a1);

@@ -120,6 +120,14 @@ public:
     s32 func_ov003_0210cbb4();
     void func_ov003_0210cf10(s32 a1);
     void func_ov003_0210c870(s32 a1);
+    s32 func_ov003_0210d938(class CSkyEnemyObject *a1, s32 a2);
+    CSkyPlayer *func_ov003_0210d978(class CSkyEnemyObject *a1);
+    void func_ov003_0210d99c();
+    void func_ov003_0210daac();
+    void func_ov003_0210dae4(s32 a1, s32 a2);
+    void func_ov003_0210db94(s32 a1, s32 a2);
+    void func_ov003_0210dce8(s32 a1, s32 a2);
+    void func_ov003_0210df34(s32 a1, s32 a2);
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;
@@ -127,7 +135,7 @@ public:
     /* 262 */ s16 mUnk_262;
     /* 264 */ s32 mUnk_264;
     /* 268 */ s32 mUnk_268;
-    /* 26c */ u8 pad_26c[0x4];
+    /* 26c */ s32 mUnk_26c;
     /* 270 */ s32 mUnk_270;
     /* 274 */ s32 mUnk_274;
     /* 278 */ s32 mUnk_278;

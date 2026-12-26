@@ -22,14 +22,9 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
-struct Unkov003_0210e2d0Z {
-    /* 000 */ s32 pad_00[548];
-    /* 890 */ s32 mUnk_890;
-};
-
 struct Unkov003_0210e2d0Y {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov003_0210e2d0Z *mUnk_04;
+    /* 04 */ class CSkyPlayer *mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -38,13 +33,6 @@ struct Unkov003_0210e2d0Y {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov003_0210e2d0X {
-    /* 0000 */ s32 pad_00[6];
-    /* 0018 */ struct Unkov003_0210e2d0Z mUnk_18;
-    /* 08ac */ s32 pad_8ac[1453];
-    /* 1f60 */ s32 mUnk_1f60;
 };
 
 struct Unkov003_0210e2d0W {
@@ -57,14 +45,14 @@ struct Unkov003_0210e2d0V {
     /* 30 */ struct Unkov003_0210e2d0W mUnk_30[1];
 };
 
-void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, Unkov003_0210e2d0X *a1) {
+void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, CSkyContext *a1) {
     s32 v1;
 
     a0->mUnk_10 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_04 = &a1->mUnk_18;
     a0->mUnk_08 = data_ov003_02122cd8;
-    ((Unkov003_0210d99c *) a0->mUnk_04)->func_ov003_0210d99c();
+    a0->mUnk_04->func_ov003_0210d99c();
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     if (a0->mUnk_04->mUnk_890 == 0) {
@@ -76,7 +64,7 @@ void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, Unkov003_0210e2d0X *a1) {
             v1 = 0x2000;
         }
         a0->mUnk_24 = v1;
-        a1->mUnk_1f60 = a1->mUnk_1f60 | 0x4000;
+        a1->mUnk_128c.mUnk_cd4 = a1->mUnk_128c.mUnk_cd4 | 0x4000;
     } else {
         a0->mUnk_20 = 0x1800;
     }

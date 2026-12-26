@@ -14,16 +14,5 @@ struct Unkov003_0210a16c_2;
 struct Unkov003_0210a704;
 struct Unkov003_0210a74cW;
 class CSkyActor;
-struct Unkov003_0210a658Y;
-struct Unkov003_0210a67cY;
 class CCaptureActorDataManage;
 
-struct Unkov003_0210a658Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_0210a67cY {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
-};

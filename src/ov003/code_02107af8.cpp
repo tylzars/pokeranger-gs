@@ -51,6 +51,7 @@
 #include "main/code_02025fc4.h"
 #include "main/code_02059f14.h"
 #include "ov003/code_0210cff4.h"
+#include "ov003/code_02103d64.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 #include "ov003/code_02105720.h"
@@ -102,9 +103,9 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         player->func_0205eaa0(save->mUnk_28.mUnk_00);
         player->func_0205db34(save->mUnk_28.mUnk_0a);
         if (param_1->mUnk_2250 == 0) {
-            CActor *partner = (CActor *) param_1->mUnk_18.mUnk_2bc;
+            CSkyEnemyObject *partner = param_1->mUnk_18.mUnk_2bc;
             partner->func_v7();
-            player->func_0205db50(((struct Unkov003_0210a90c *) partner)->mUnk_9c4 & 0xff);
+            player->func_0205db50(partner->mUnk_9c4 & 0xff);
         }
     } else {
         player->func_0205db34(0);
@@ -118,7 +119,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     }
     param_1->mUnk_18.mUnk_2b0 = save->mUnk_28.mUnk_06;
     param_1->mUnk_18.mUnk_2ac = save->mUnk_28.mUnk_05;
-    func_ov003_0210d978((struct Unkov003_0210d198 *) &param_1->mUnk_18, 0);
+    param_1->mUnk_18.func_ov003_0210d978(0);
     func_ov003_02107e10()->func_ov003_020f84e0();
     mUnk_04 = 0;
     mUnk_08 = 0;
