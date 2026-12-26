@@ -21,12 +21,6 @@
 char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
 
 extern struct NetcheckGlobals data_ov004_022ef388;
-void DWCi_Netcheck_Thread(void *a0);
-void DWC_Auth_Abort(void);
-void DWC_Http_Abort(struct Http *a0);
-void DWC_Auth_Destroy(void);
-void ReleaseHttp(struct Http *a0);
-s32 strcmp(const char *a0, const char *a1);
 
 u32 DWC_Netcheck_Create(DWCNetcheckParam *a0) {
     void *(*v1)() = a0->mAlloc;

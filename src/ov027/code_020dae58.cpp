@@ -98,8 +98,6 @@ CRangerNetScene::CRangerNetScene()
 
 CRangerNetScene::~CRangerNetScene() {}
 
-void func_02005f88(u32 a0);
-
 void CRangerNetScene::LoadResource() {
     func_02005f88(1);
     CMultiPlayMenuScene::LoadResource();

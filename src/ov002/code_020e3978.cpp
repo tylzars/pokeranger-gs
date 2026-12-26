@@ -164,8 +164,6 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
 
 CFieldChargeState data_ov002_02129050;
 
-s32 func_0205f3fc(s32 a);
-
 static inline void func_ov002_020e3c00_inline(CFieldActor *a, struct Unk020031ac b) {
     a->mUnk_7cc = b;
 }

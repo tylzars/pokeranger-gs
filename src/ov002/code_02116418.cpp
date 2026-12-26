@@ -102,8 +102,6 @@
 
 typedef s32 (*FN)(...);
 
-void func_02057ad0(void);
-
 CReleaseScene::CReleaseScene() {
     UnkStruct_020b617c *v0 = &data_020b617c;
 

@@ -212,8 +212,6 @@ struct Unkov002_0210adb0G {
 
 extern s32 data_ov002_0212c264;
 struct Unkov002_0212c268 data_ov002_0212c268[32];
-void *operator new(unsigned long a);
-void func_020226a8(void);
 
 s32 data_ov002_0212c264;
 

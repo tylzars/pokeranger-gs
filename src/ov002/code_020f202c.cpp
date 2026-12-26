@@ -110,8 +110,6 @@ void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     }
 }
 
-s32 func_02044134(s32 a0, s32 a1, s32 a2);
-
 s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     s32 v1;
     CFieldContext *v2;
