@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-extern const s16 data_020a0ebc[];
+#include "data_020a0dbc.h"
 extern NNSFndList sPrioList;
 
 void NNS_SndHandleInit(NNSSndSeqPlayer **handle);

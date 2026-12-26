@@ -2229,6 +2229,10 @@ libs/NitroSDK/snd/src/snd_work.c:
     .bss        start:0x020c8460 end:0x020c8464
 
 // provisional: file name and boundaries
+libs/NitroSDK/snd/src/data_020a0dbc.c:
+    .rodata     start:0x020a0dbc end:0x020a15bc
+
+// provisional: file name and boundaries
 libs/NitroSDK/snd/src/finished_command_and_player_status.c:
     complete
     .text       start:0x0207b3c4 end:0x0207b434

@@ -4934,6 +4934,7 @@ gTexturePaletteBaseTable kind:data(any) addr:0x020a0d4c
 gTextureBlockTable kind:data(any) addr:0x020a0d5c
 data_020a0dbc kind:data(any) addr:0x020a0dbc
 data_020a0ebc kind:data(any) addr:0x020a0ebc
+data_020a0fbc kind:data(any) addr:0x020a0fbc
 VolumeTable kind:data(any) addr:0x020a15bc
 fsi_default_command kind:data(any) addr:0x020a1890
 data_020a18b4 kind:data(any) addr:0x020a18b4

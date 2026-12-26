@@ -163,7 +163,7 @@ void InitStrmHandle(NNSSndStrmPlayer **handle) {
     *handle = 0;
 }
 
-extern const s16 data_020a0ebc[];
+#include "data_020a0dbc.h"
 
 void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *player = *handle;
