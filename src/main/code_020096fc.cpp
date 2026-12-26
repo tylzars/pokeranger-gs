@@ -269,37 +269,6 @@ void UnkStruct_02009df8::func_02009de4(s32 a1) {
 
 UnkStruct_02009df8::~UnkStruct_02009df8() {}
 
-Unk02009dfc::Unk02009dfc() {
-    func_02009e14(this);
-}
-
-Unk02009dfc::~Unk02009dfc() {}
-
-void func_02009e14(struct Unk02009dfc *a0) {
-    a0->mUnk_00 = 0xff;
-    a0->mUnk_01 = 0xff;
-    a0->mUnk_02 = 0xff;
-    a0->mUnk_03 = 0x10;
-    a0->mUnk_04 = 0x10;
-}
-
-void func_02009e34(struct UnkS32x8 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 2;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-}
-
-void func_02009e60(u8 *a0) {}
-
-void func_02009e64(struct UnkS32x8 *a0, s32 a1) {
-    a0->mUnk_00 = a1;
-}
-
 s32 (*data_020a2144[4])(...) = {(s32(*)(...)) GX_LoadBGPltt, (s32(*)(...)) GXS_LoadBGPltt, (s32(*)(...)) func_020097f8,
                                 (s32(*)(...)) func_020097e4};
 

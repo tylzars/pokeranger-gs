@@ -173,10 +173,17 @@ src/main/code_020096d4.c:
 
 // provisional: file name and boundaries
 src/main/code_020096fc.cpp:
-    .text       start:0x020096fc end:0x02009e6c
+    .text       start:0x020096fc end:0x02009dfc
     .init       start:0x02095ba8 end:0x02095bcc
     .ctor       start:0x020a1b90 end:0x020a1b94
     .bss        start:0x020aa7a0 end:0x020aa7b0
+
+// provisional: file name and boundaries
+src/main/code_02009dfc.cpp:
+    .text       start:0x02009dfc end:0x02009e6c
+    .init       start:0x02095bcc end:0x02095bf8
+    .ctor       start:0x020a1b94 end:0x020a1b98
+    .bss        start:0x020aa7b0 end:0x020aa7c8
 
 // provisional: file name and boundaries
 src/main/code_02009e6c.cpp:
@@ -841,7 +848,7 @@ src/main/code_0205bcd4.cpp:
     .init       start:0x02096364 end:0x02096388
     .ctor       start:0x020a1c00 end:0x020a1c04
     .data       start:0x020a8890 end:0x020a8898
-    .bss        start:0x020bd32c end:0x020bd358
+    .bss        start:0x020bd320 end:0x020bd358
 
 // provisional: file name and boundaries
 src/main/code_0205ea50.cpp:
@@ -3060,12 +3067,6 @@ src/main/code_02095a58.cpp:
     .init       start:0x02095a58 end:0x02095a84
     .ctor       start:0x020a1b74 end:0x020a1b78
     .bss        start:0x020aa0e8 end:0x020aa18c
-
-// provisional: file name and boundaries
-src/main/code_02095bcc.cpp:
-    .init       start:0x02095bcc end:0x02095bf8
-    .ctor       start:0x020a1b94 end:0x020a1b98
-    .bss        start:0x020aa7b0 end:0x020aa7c8
 
 // provisional: file name and boundaries
 src/main/code_02096684.cpp:

@@ -18,6 +18,7 @@ struct Unk02009dfc {
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
     /* 4 */ u8 mUnk_04;
+    /* 5 */ u8 pad_05[0x7];
 };
 
 struct Unk0200b91c {
