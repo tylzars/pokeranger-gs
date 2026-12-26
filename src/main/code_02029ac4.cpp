@@ -560,10 +560,10 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
     v2 = 0;
     do {
         v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
-        v4 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_02[v3];
+        v4 = FX_SinCosTable_[v3 + 1];
         v5 = v1 << 0xc;
         a2->mUnk_00[v2].mUnk_00 = ((s32) (((s64) v4 * v5 + 0x800) >> 12) >> 0xc) + 0x80;
-        v6 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_00[v3];
+        v6 = FX_SinCosTable_[v3];
         v7 = v1 - 0x18 << 0xc;
         a2->mUnk_00[v2].mUnk_02 = ((s32) (((s64) v6 * v7 + 0x800) >> 12) >> 0xc) + 0x60;
         a2->mUnk_10 = a1->mUnk_0e;

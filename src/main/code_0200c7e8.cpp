@@ -18,7 +18,7 @@
 #include "code_02076170.h"
 #include "unk_virtuals.h"
 
-s32 data_020ab224;
+struct Unk02010d78 *data_020ab224;
 Unk020ab234 data_020ab234;
 
 u8 data_020a2568[32] = {0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f,
@@ -90,7 +90,7 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     sp4.mUnk_00 = 3;
     sp4.mUnk_0c = data_020a2568;
     sp4.mUnk_08 = 0x20;
-    (*(s32 *) &data_020ab224) = func_0200c9e4((s32) &sp4, (s32) 1);
+    data_020ab224 = (struct Unk02010d78 *) func_0200c9e4((s32) &sp4, (s32) 1);
 }
 
 Unk0200c988B::Unk0200c988B() {
@@ -244,7 +244,7 @@ s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1) {
 void Unk020ab234::func_0200cd48() {
     s32 v1;
 
-    v1 = data_020ab224;
+    v1 = (s32) data_020ab224;
     if (v1 == 0) {
         return;
     }

@@ -103,7 +103,8 @@ struct Unkov002_02113460U {
     /* c */ u16 *mUnk_0c;
 };
 
-extern s32 data_020ab224;
+struct Unk02010d78;
+extern struct Unk02010d78 *data_020ab224;
 
 void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
 void func_0200c704(s32 a0);

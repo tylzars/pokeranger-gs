@@ -218,7 +218,7 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
             G3_RestoreMtx(0);
             s32 v1 = mUnk_10[i].mUnk_08->mUnk_04;
             G3_Translate(mUnk_10[i].mUnk_00, mUnk_10[i].mUnk_04, -i * v1);
-            v2 = (struct Unk02010d78 *) data_020ab224;
+            v2 = data_020ab224;
             if (v2 != NULL) {
                 func_ov023_020d5d88_inline3(v2);
             }
