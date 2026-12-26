@@ -64,9 +64,6 @@
 
 CSkyCaptureState data_ov003_02125564;
 
-
-class ScriptRunner;
-
 struct Unk020b617c_46 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
     /* 0004 */ CCaptureActorDataManage *mUnk_04;
@@ -223,7 +220,6 @@ struct Unk020b617c_46 {
 };
 
 CSkyCaptureState::CSkyCaptureState() {}
-
 
 void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     CSkyCaptureState *a0 = this;

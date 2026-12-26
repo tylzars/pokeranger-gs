@@ -78,25 +78,6 @@
 #include "main/code_0201ab68.h"
 #include "main/code_0205f000.h"
 
-struct Unkov030_020d57a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-};
-
-struct Unkov030_020d5798 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-};
-
-struct Unkov030_020d579c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-};
-
-extern struct Unkov030_020d5798 data_ov030_020d5798[];
-extern struct Unkov030_020d579c data_ov030_020d579c[];
-extern struct Unkov030_020d57a0 data_ov030_020d57a0[];
-
 CSignMemoNewState::CSignMemoNewState() {}
 
 void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
@@ -114,11 +95,6 @@ void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
 }
 
 CSignMemoNewState data_ov030_020f1100;
-
-struct Unkov030_020d3a38S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
 
 void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     CSignMemoNewState *a0 = this;

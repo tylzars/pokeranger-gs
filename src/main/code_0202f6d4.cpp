@@ -42,70 +42,10 @@
 #include "fx_sincos.h"
 
 s32 func_02029298(...);
-s32 func_0202da6c(...);
 
 typedef s32 (*FN)(...);
 
-extern const u8 data_0209bf74[];
-extern const u8 data_0209bf75[];
-extern const u8 data_0209bf76[];
-extern const u8 data_0209bf77[];
-extern const u8 data_0209bf90[];
-extern const u8 data_0209bfb0[];
-extern const u8 data_0209bfd0[];
-extern const u8 data_0209bfd4[];
-extern const u8 data_0209bfd8[];
-extern const u8 data_0209bfdc[];
-extern const u8 data_0209bfe0[];
-
-extern const u8 data_0209bf7c[];
-extern const u8 data_0209bf80[];
-extern const u8 data_0209bf82[];
-extern const u8 data_0209bf84[];
-
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209bff8[];
-extern const u8 data_0209bffc[];
-extern const u8 data_0209bffe[];
-extern const u8 data_0209c000[];
-
-struct Unk02023088_12 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[0x10];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x4];
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u8 pad_6a[0x2];
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u8 pad_6e[0x8];
-    /* 76 */ u16 mUnk_76;
-    /* 78 */ s32 mUnk_78;
-};
 
 CEnvEfParamPrim::CEnvEfParamPrim() {
     mUnk_70 = 0;

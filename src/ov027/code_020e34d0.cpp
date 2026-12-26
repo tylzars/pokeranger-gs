@@ -19,11 +19,6 @@
 #include "main/code_02062d28.h"
 #include "ov002/code_020d2f50.h"
 
-extern const s32 data_ov027_020ea01c[];
-
-extern const s32 data_ov027_020ea034[];
-extern const s32 data_ov027_020ea064[];
-
 void UnkStruct_ov027_020e3460::func_ov027_020e34d0() {
     struct Unkov027_020e34d0Z *a0 = (struct Unkov027_020e34d0Z *) this;
     a0->mUnk_10 = 0;

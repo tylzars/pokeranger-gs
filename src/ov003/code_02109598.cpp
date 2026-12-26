@@ -42,30 +42,6 @@
 #include "ov003/code_02107b10.h"
 #include "ov003/code_020fb4a8.h"
 
-struct Unkov003_0210919cZ {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov003_0210919cY {
-    /* 00 */ struct Unkov003_0210919cZ mUnk_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[59];
-    /* fc */ s32 mUnk_fc;
-};
-
-struct Unkov003_0210919cX {
-    /* 000 */ struct Unkov003_0210919cY mUnk_00[3];
-    /* 300 */ s32 pad_300[24];
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
-    /* 964 */ s32 mUnk_964;
-    /* 968 */ s32 mUnk_968;
-    /* 96c */ s32 mUnk_96c;
-    /* 970 */ s32 mUnk_970;
-    /* 974 */ s32 mUnk_974;
-};
-
 CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mUnk_94(0) {}
 
 struct Unkov003_021095c4B {

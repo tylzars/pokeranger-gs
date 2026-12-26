@@ -44,8 +44,6 @@
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
 
-extern class CDoubleScreenContext *data_ov025_020d2b00;
-
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
     return (CDoubleScreenObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov025_020d2b10.mUnk_12c.mUnk_1c)
         ->func_02012e2c(a0 | 0x10000000);

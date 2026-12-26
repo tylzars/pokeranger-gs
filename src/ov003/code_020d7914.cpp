@@ -42,19 +42,6 @@
 #include "main/code_02060010.h"
 #include "main/code_0205c000.h"
 
-struct Unkov003_020d74a0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-};
-
-struct Unkov003_020d74a0 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x24b8];
-    /* 24c0 */ u16 mUnk_24c0[8];
-    /* 24d0 */ s32 mUnk_24d0[7];
-    /* 24ec */ struct Unkov003_020d74a0B mUnk_24ec;
-};
-
 CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
 CCaptureUpperResultScreen::~CCaptureUpperResultScreen() {}

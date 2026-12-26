@@ -66,22 +66,6 @@
 
 CCaptureResultState data_ov003_02122560;
 
-struct Unkov003_020fac58 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_020fada0 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov003_020fafd8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-};
-
 CCaptureResultState::CCaptureResultState() {}
 
 struct Unk020b7b38_3 {
@@ -324,14 +308,3 @@ void CCaptureResultState::func_v3() {
 
 CCaptureResultState::~CCaptureResultState() {}
 
-struct Unkov003_020fb78cB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ class CCaptureUpper *mUnk_08;
-    /* 0c */ u8 pad_0c[0x54];
-    /* 60 */ struct Unkov003_020d52bc mUnk_60;
-    /* 88 */ u8 pad_88[0x4];
-    /* 8c */ s16 mUnk_8c;
-};
-
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);

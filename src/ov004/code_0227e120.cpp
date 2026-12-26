@@ -64,12 +64,3 @@ void UpdateLinkLevel(TaskEntry *task, void *arg) {
     priorityEntry->mAttr2 = (priorityEntry->mAttr2 & ~0xc00) | 0x800;
 }
 
-struct ZeroedTextRect : TextRect {
-    ZeroedTextRect() {
-        TextRect *rect = this;
-        rect->mWidth = 0;
-        rect->mHeight = 0;
-        rect->mX = 0;
-        rect->mY = 0;
-    }
-};

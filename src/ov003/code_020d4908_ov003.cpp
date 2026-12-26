@@ -98,8 +98,6 @@ void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
     }
 }
 
-typedef s32 (*FN)(...);
-
 void func_ov003_020d4cd4(struct Unk0205b1f8 *a0) {
 
     if (a0->mUnk_00 <= 1) {

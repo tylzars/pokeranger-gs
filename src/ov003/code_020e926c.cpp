@@ -49,7 +49,6 @@ Unkov003_0211e65c data_ov003_0211e65c[7] = {
     Unkov003_0211e65c(0x38000, 0x78000), Unkov003_0211e65c(0x68000, 0x78000), Unkov003_0211e65c(0x98000, 0x78000),
     Unkov003_0211e65c(0xc8000, 0x78000),
 };
-struct Unkov003_0211e22c_18;
 
 struct Unkov003_020e9238 {
     /* 00 */ struct Unkov003_020e9238B *mUnk_00;
@@ -322,9 +321,3 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
     } while (v2 < mUnk_108);
 }
 
-struct Unkov003_020e9b44Z {
-    /* 00 */ u8 pad_00[0x4e];
-    /* 4e */ u8 mUnk_4e;
-};
-
-s32 func_ov003_020f8a2c(...);

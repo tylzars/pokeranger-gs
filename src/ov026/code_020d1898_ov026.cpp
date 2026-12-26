@@ -504,12 +504,6 @@ void func_ov026_020d2390(s32 a0, s32 a1) {
     func_ov026_020d20e0(&v1[0xd]);
 }
 
-extern const s32 data_ov026_020e5d00[44];
-
-extern const s32 data_ov026_020e5db0[50];
-
-extern const s32 data_ov026_020e5e78[125];
-
 struct Unk0200b8f8_14 {
     /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
     /* 04 */ s32 mUnk_04;

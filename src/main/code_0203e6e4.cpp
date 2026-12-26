@@ -374,18 +374,3 @@ s32 CRetryScene::func_v13() {
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
-struct Unk0203ed84B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u32 mUnk_0c;
-};
-
-struct Unk0203ed84 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02010d78 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unk0203ed84B **mUnk_20;
-};

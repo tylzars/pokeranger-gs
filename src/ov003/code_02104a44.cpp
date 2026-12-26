@@ -582,8 +582,6 @@ Unkov003_0210566c::~Unkov003_0210566c() {
     func_ov003_02105708((s32) this);
 }
 
-typedef s32 (*FN)(...);
-
 void func_ov003_021056ac(void *a0, s32 a1) {
     CBinaryFileLoadManage *v2;
 

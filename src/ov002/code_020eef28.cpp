@@ -60,68 +60,6 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_02101bac.h"
 
-struct Unkov002_020ed6c0 {
-    /* 00 */ struct Unkov002_020ed6c0B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov002_020ed6c0D **mUnk_08;
-};
-
-struct Unkov002_020ed6c0B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov002_020ed6c0D {
-    /* 00 */ struct Unkov002_020ed6c0E *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020ed6c0E {
-    /* 00 */ u8 pad_00[0xc4];
-    /* c4 */ s32 (*mUnk_c4)(...);
-};
-
-struct Unkov002_020ed750 {
-    /* 00 */ struct Unkov002_020ed6c0B *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov002_020ed750D **mUnk_08;
-};
-
-struct Unkov002_020ed750D {
-    /* 00 */ struct Unkov002_020ed750E *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov002_020ed750E {
-    /* 00 */ u8 pad_00[0xc8];
-    /* c8 */ s32 (*mUnk_c8)(...);
-};
-
-struct Unkov002_020ee93cZ {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 pad_0c[531];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 pad_85c[5];
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ s32 pad_874[1];
-    /* 878 */ u16 mUnk_878;
-    /* 87a */ u8 pad_87a[0x2];
-    /* 87c */ u8 mUnk_87c[0x4];
-    /* 880 */ s32 *mUnk_880;
-};
-
-struct func_ov002_020eeb10_R {
-    s32 v[4];
-};
-
-struct func_ov002_020eeb10_M {
-    struct func_ov002_020eeb10_R r;
-    s32 a;
-    s32 b;
-};
-
 CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
 void CFieldTargetObjectSwitchOnce::func_v2(s32 a1) {

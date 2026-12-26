@@ -134,24 +134,6 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-struct Unkov002_020d3c10 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x14];
-    /* 28 */ struct Unkov002_020d3c10C **mUnk_28;
-    /* 2c */ u8 pad_2c[0x5c];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ u8 pad_90[0x18];
-    /* a8 */ s32 mUnk_a8;
-};
-
-struct Unkov002_020d3c10C {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
 void CFieldContext::func_ov002_020d3f9c() {
     data_ov002_021260e0 = this;
 }
@@ -1926,11 +1908,6 @@ void CFieldContext::func_v10() {
     data_020b617c.func_02021f7c();
 }
 
-struct Unkov002_020d7ed8Z {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
 void CFieldContext::func_ov002_020d7ed8(s32 a1) {
     u32 v4;
     Unk020bd32c *v1;
@@ -3248,4 +3225,3 @@ void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
 
 s32 func_02012868(...);
 
-extern u8 data_ov002_02120ea4[];

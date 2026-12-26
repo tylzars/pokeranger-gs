@@ -43,8 +43,6 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-s32 func_02000dec(...);
-
 UnkStruct_020aa0f4::UnkStruct_020aa0f4() {
     mUnk_94 = 0;
 }
@@ -71,12 +69,5 @@ CPadKey *UnkStruct_020aa0f4::func_0200148c() {
             return &mUnk_64;
     }
 }
-
-struct Unk020015b8F {
-    u8 b0 : 1;
-    u8 b1 : 1;
-};
-
-extern Unk020a1e78 data_020a1e9c;
 
 UnkStruct_020aa0f4 gChapterProgress;

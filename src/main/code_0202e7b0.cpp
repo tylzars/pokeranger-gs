@@ -33,32 +33,12 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-s32 func_02029298(...);
-s32 func_0202da6c(...);
-
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209bf74[];
-extern const u8 data_0209bf75[];
-extern const u8 data_0209bf76[];
-extern const u8 data_0209bf77[];
-extern const u8 data_0209bf90[];
-extern const u8 data_0209bfb0[];
-extern const u8 data_0209bfd0[];
-extern const u8 data_0209bfd4[];
-extern const u8 data_0209bfd8[];
-extern const u8 data_0209bfdc[];
-extern const u8 data_0209bfe0[];
 
 const u8 data_0209bff8[4] = {1, 0, 0, 0};
 const u8 data_0209bffc[2] = {0, 0};
 const u8 data_0209bffe[2] = {0x80, 0};
 const u8 data_0209c000[12] = {0, 0x10, 2, 0, 0, 0, 0, 0x10, 0xc0, 0xff, 0, 0};
-
-extern const u8 data_0209bf7c[];
-extern const u8 data_0209bf80[];
-extern const u8 data_0209bf82[];
-extern const u8 data_0209bf84[];
 
 CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mUnk_70 = 0;

@@ -58,8 +58,6 @@ void CEnvEffectSnowFilter::func_v27() {
     mUnk_148 = mUnk_148 + 0x10;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
     CEnvEffectSnowFilter *a0 = this;
     u32 v1;
@@ -115,10 +113,6 @@ s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
 
 CEnvEffectSnowFilter::~CEnvEffectSnowFilter() {}
 
-extern const struct Unk0209bdb8 data_0209c150[2];
-extern const struct Unk0209bdd8 data_0209c164[2];
-
-s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);

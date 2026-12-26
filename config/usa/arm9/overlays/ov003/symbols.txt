@@ -2187,8 +2187,8 @@ data_ov003_0211b6c0 kind:data(any) addr:0x0211b6c0
 _ZTI15CCapturePokemon kind:data(any) addr:0x0211bbd0 weak
 _ZTS15CCapturePokemon kind:data(byte[18]) addr:0x0211bbdc weak
 _ZTV15CCapturePokemon kind:data(any) addr:0x0211bbf0
-@8867 kind:data(any) addr:0x0211bc74 local
-@9757 kind:data(any) addr:0x0211bc7c local
+@8865 kind:data(any) addr:0x0211bc74 local
+@9755 kind:data(any) addr:0x0211bc7c local
 _ZTI21CCapturePokemonManage kind:data(any) addr:0x0211bc88 weak
 _ZTS21CCapturePokemonManage kind:data(any) addr:0x0211bc94 weak
 _ZTV21CCapturePokemonManage kind:data(any) addr:0x0211bcac
@@ -2486,7 +2486,7 @@ data_ov003_02122174 kind:bss addr:0x02122174
 data_ov003_02122194 kind:bss(size=0x120) addr:0x02122194
 @6222 kind:bss addr:0x021222b4 local
 data_ov003_021222c0 kind:bss(size=0x1cc) addr:0x021222c0
-@6789 kind:bss addr:0x0212248c local
+@6778 kind:bss addr:0x0212248c local
 data_ov003_02122498 kind:bss(size=0x74) addr:0x02122498
 data_ov003_0212250c kind:bss(size=0xc) addr:0x0212250c
 data_ov003_02122518 kind:bss(size=0xc) addr:0x02122518

@@ -553,9 +553,6 @@ s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0) {
     return 0;
 }
 
-extern u8 data_ov002_02125844[];
-extern u8 data_ov002_02125d1c[];
-
 void _syscall_debug_message_load(s32 *a0) {
     s32 v1;
     s32 v2;

@@ -314,6 +314,3 @@ u16 CCommuFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-s32 func_02044610(...);
-
-extern u8 data_ov002_02125620[];

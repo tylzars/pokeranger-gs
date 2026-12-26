@@ -51,17 +51,6 @@
 
 CCaptureRewardState data_ov003_02122544;
 
-struct Unkov003_020fac58 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_020fada0 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 CCaptureRewardState::CCaptureRewardState() {}
 
 void CCaptureRewardState::Init(CCaptureContext *a1) {
@@ -108,38 +97,4 @@ s32 func_ov003_020fafd8(Unkov003_020fafd8 *a0, CCaptureContext *a1) {
 void CCaptureRewardState::func_v4(Unkov003_020f953cY *a1) {}
 
 void CCaptureRewardState::func_v3() {}
-
-struct Unk020b7b38_3 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ u8 mUnk_0c[0x14];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Unk0200bb78B *mUnk_24;
-    /* 028 */ struct Unk020b7c7c mUnk_28;
-    /* 07c */ u8 pad_7c[0x28];
-    /* 0a4 */ u8 mUnk_a4[0x80];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s16 mUnk_12c;
-    /* 12e */ u8 mUnk_12e;
-    /* 12f */ u8 mUnk_12f;
-    /* 130 */ u8 mUnk_130;
-    /* 131 */ u8 pad_131[0x1];
-    /* 132 */ u16 mUnk_132;
-};
-
-struct Unkov003_020d37d0 {
-    /* 000 */ class CCaptureContext *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ class CCaptureUpper *mUnk_08;
-    /* 00c */ u8 pad_0c[0xa0];
-    /* 0ac */ u8 mUnk_ac;
-    /* 0ad */ u8 pad_ad[0x1f];
-    /* 0cc */ struct Unk020b7b38_3 mUnk_cc;
-    /* 200 */ s32 mUnk_200;
-};
-
-struct Unk020aa2d4_7;
-
 

@@ -51,8 +51,6 @@
 #include "main/code_02001de8.h"
 #include "registers.h"
 
-s32 func_ov026_020daad0(...);
-
 CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene() : CMultiPlayScrollMenuScene(1), mUnk_23c8(0), mUnk_23cc(0) {}
 
 CMultiPlayQuestSelectScene::~CMultiPlayQuestSelectScene() {}

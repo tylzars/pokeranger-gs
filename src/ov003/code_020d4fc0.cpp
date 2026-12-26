@@ -30,8 +30,6 @@
 s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8, 9,
                                0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};
 
-typedef s32 (*FN)(...);
-
 static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *p = ((CCapturePlayer **) data_ov003_0211e230)[i];

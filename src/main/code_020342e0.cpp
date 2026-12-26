@@ -33,14 +33,8 @@
 #include "registers.h"
 
 s32 func_02029298(...);
-s32 func_02033c28(...);
-
-extern const u8 data_0209c0dc[];
-extern const u8 data_0209c0f0[];
 
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209c0e6[];
 
 CEnvEffectSpot::CEnvEffectSpot() {
     mUnk_70 = 0;

@@ -47,7 +47,6 @@
 class CDoubleScreenContext *data_ov025_020d2b00;
 CDoubleScreenContext data_ov025_020d2b10;
 
-
 Unk020c20cc data_ov025_020d28a8[54] = {
     (Unk020c20cc) func_ov025_020d0ab8, (Unk020c20cc) func_ov025_020d0af0, (Unk020c20cc) func_ov025_020d0b0c,
     (Unk020c20cc) func_ov025_020d0b28, (Unk020c20cc) func_ov025_020d0b50, (Unk020c20cc) func_ov025_020d0b7c,
@@ -102,8 +101,6 @@ void CDoubleScreenScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-struct Unk020aa2d4_12;
-
 void CDoubleScreenScene::LoadResource() {
     ((*&data_020aa2d4))
         ->func_02002960(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
@@ -148,8 +145,6 @@ s32 CDoubleScreenScene::func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2) {
 void CDoubleScreenScene::func_v3() {
     func_ov025_020d03f4();
 }
-
-struct Unk020ab4a0_15;
 
 void CDoubleScreenScene::func_ov025_020d03f4() {
     class CRenderer *v1;
@@ -379,8 +374,6 @@ s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
     reg_G3_MTX_TRANS = a1 + 1;
     return 1;
 }
-
-typedef s32 (*FN)(...);
 
 void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
     if (mUnk_14 >> 0xc == 0) {

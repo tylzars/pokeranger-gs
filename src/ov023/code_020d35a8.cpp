@@ -29,21 +29,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unkov023_020d33a0Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov023_020d33a0X {
-    /* 000 */ struct Unkov023_020d33a0Y *mUnk_00;
-    /* 004 */ s32 pad_04[1];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x1c6];
-    /* 1d2 */ u8 mUnk_1d2;
-};
-
-s32 func_0204f158(...);
-
 CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
     mUnk_33c.func_0204f230((s32) data_ov023_020d9460 + 0x1814, this, 0, 0, 0x20000);
 }

@@ -303,7 +303,3 @@ s32 func_ov003_0210aaa8(s32 a0) {
     return a0;
 }
 
-struct Unk0209cb44_10 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};

@@ -46,18 +46,7 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
 
-
-struct Unk0209c8f0 {
-    u8 mUnk_00[0x10];
-};
-
-class ScriptRunner;
-
 extern void (*data_020a9498[57])(void);
-s32 func_020639d0(...);
-
-typedef s32 (*FN)(...);
-s32 func_02012868(...);
 
 CTutorialObject::CTutorialObject() {
     mUnk_25c = 0;

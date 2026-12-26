@@ -89,8 +89,6 @@ void CEnvEffectVolcano::func_v29() {
     mUnk_f4++;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
@@ -275,8 +273,6 @@ void CEnvEffectVolcano::func_v23(s32 a1) {
 }
 
 CEnvEffectVolcano::~CEnvEffectVolcano() {}
-
-extern const u8 data_0209c146[];
 
 const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 

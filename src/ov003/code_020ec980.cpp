@@ -24,8 +24,6 @@
 #include "ov003/code_020ebd18.h"
 #include "main/code_020096fc.h"
 
-struct Unkov003_0211e22c_14;
-
 struct Unkov003_020ec980B;
 
 static inline s32 InArea980(const Unk020031ac &p) {

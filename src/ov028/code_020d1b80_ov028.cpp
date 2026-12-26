@@ -108,8 +108,6 @@ void CDemoScene::InitGraphics() {
     data_020b61b0.func_020225a0(1);
 }
 
-typedef s32 (*FN)(...);
-
 extern "C" char SDK_OVERLAY_OV000_ID[];
 void CDemoScene::LoadResource() {
     s32 v1;

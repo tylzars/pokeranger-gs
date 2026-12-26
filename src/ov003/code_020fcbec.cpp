@@ -50,12 +50,6 @@
 #include "main/code_0201071c.h"
 #include "main/code_02003060.h"
 
-extern u8 data_ov003_0211c504[];
-s32 func_02021c8c(...);
-s32 func_02021d6c(...);
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);
-
 CCaptureIntrusionState::CCaptureIntrusionState() {
     mUnk_08 = 0;
     mUnk_0c = 8;

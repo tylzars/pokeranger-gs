@@ -47,8 +47,6 @@
 #include "ov003/code_020d9970.h"
 #include "gx_inlines.h"
 
-typedef s32 (*FN)(...);
-
 UnkStruct_020d5304::UnkStruct_020d5304() {}
 
 UnkStruct_020d5304::~UnkStruct_020d5304() {}
@@ -164,8 +162,6 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
     v3->func_v5(0x400, 1);
     mUnk_980 = 0;
 }
-
-extern u8 data_ov003_0211ac8c[];
 
 CCaptureUpper::CCaptureUpper() {
     mUnk_0c = 0;

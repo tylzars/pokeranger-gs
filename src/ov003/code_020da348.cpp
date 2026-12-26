@@ -53,57 +53,6 @@
 #include "ov003/code_020f81fc.h"
 #include "main/code_02052d68.h"
 
-struct Unk020601d4_2 {
-    /* 00 */ class UnkStruct_02016094 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
-    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
-    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov003_020d9b80Z {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04[8];
-    /* 024 */ s32 mUnk_24[8];
-    /* 044 */ s32 mUnk_44[8];
-    /* 064 */ s32 mUnk_64[8];
-    /* 084 */ s32 mUnk_84[8];
-    /* 0a4 */ s32 mUnk_a4[8];
-    /* 0c4 */ u8 pad_c4[0x84];
-    /* 148 */ u8 mUnk_148;
-    /* 149 */ u8 pad_149[0x3];
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-};
-
-struct Unkov003_020d9b80Y {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 pad_33[0x9];
-    /* 3c */ u16 mUnk_3c;
-};
-
-s32 func_02060044(...);
-
-struct Unkov003_020da29c {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
-    /* 015c */ u8 mUnk_15c[0x2388];
-    /* 24e4 */ s32 mUnk_24e4;
-};
-
 Unkov003_020da348::Unkov003_020da348() {
     mUnk_00 = 1;
 }
@@ -545,12 +494,6 @@ void Unkov003_020da348::func_ov003_020dab38() {
     func_ov003_020dbd2c((Unkov003_020dbd2cW *) &mUnk_04);
 }
 
-s32 func_ov003_020f88bc(...);
-
-struct Unk02052d68;
-
-struct Unk02052d68 *func_02052d68(...);
-
 struct Unkov003_020daef8Z {
     /* 00 */ u8 pad_00[0x4a];
     /* 4a */ s8 mUnk_4a;
@@ -573,4 +516,3 @@ struct Unkov003_020daef8X {
     /* 3d0 */ CPokemonSkill mUnk_3d0;
 };
 
-extern u16 data_ov003_0211b044[];

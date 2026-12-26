@@ -20,8 +20,6 @@
 #include "ov003/code_020edb9c.h"
 #include "ov003/code_020dd640.h"
 
-typedef s32 (*FN)(...);
-
 s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
     CCapturePlayer *p = (CCapturePlayer *) a0;
     u8 *args = (u8 *) a1;

@@ -39,9 +39,6 @@
 
 #include "main/code_0205c3a4.h"
 
-extern s32 data_020a8c90[];
-s32 func_0203f478(...);
-
 static inline s32 func_02061940_inline(s32 a) {
     switch (a) {
         case 1:

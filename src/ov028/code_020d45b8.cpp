@@ -40,9 +40,6 @@
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
 
-extern u8 data_ov028_020dd06c[];
-extern u8 data_ov028_020dd108[];
-
 CDemoObject::CDemoObject() : mUnk_49c(this) {}
 
 void CDemoObject::func_ov028_020d4788() {

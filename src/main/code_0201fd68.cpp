@@ -665,7 +665,6 @@ UnkStruct_02021334::~UnkStruct_02021334() {
     }
 }
 
-typedef s32 (*FN)(...);
 extern u8 data_020a2ef8[];
 extern u8 data_020a2f08[];
 
@@ -758,7 +757,5 @@ void func_02021678(s32 a0) {
 }
 
 UnkStruct_02021694::~UnkStruct_02021694() {}
-
-s32 func_02021af8(...);
 
 UnkStruct_02021694 data_020b6160;

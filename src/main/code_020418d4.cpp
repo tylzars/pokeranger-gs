@@ -101,4 +101,3 @@ void Unk020b797c::func_020419d0(s32 a1, s32 a2) {
     func_02041998(this, a1, 0, a2, 0);
 }
 
-typedef s32 (*FN)(...);

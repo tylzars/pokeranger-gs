@@ -61,6 +61,4 @@ CCommuWarpPoint::CCommuWarpPoint() {
     v1->func_v7();
 }
 
-s32 func_ov002_02111fec(...);
-
 CCommuWarpPointManage data_ov002_0212c968;

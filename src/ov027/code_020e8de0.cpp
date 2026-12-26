@@ -44,24 +44,6 @@
 #include "code_022758f0.h"
 #include "ov027/code_020e9e30_ov027.h"
 
-struct Unkov027_020e7060Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ Unkov027_020e7710Z mUnk_0c;
-};
-
-struct Unkov027_020e7c50Z {
-    /* 00 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-extern const s32 data_ov027_020ea464[];
-
-extern const s32 data_ov027_020ea494[];
-extern const s32 data_ov027_020ea4c4[];
-extern const s32 data_ov027_020ea4f4[];
-extern const s32 data_ov027_020ea594[];
-
 UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(CRangerNetScene *a) {
     mUnk_8d4 = 0;
     mUnk_8d8 = 0;

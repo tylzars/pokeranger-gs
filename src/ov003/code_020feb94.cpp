@@ -79,9 +79,7 @@ CCommuCaptureCommandManage data_ov003_02122ae0;
 
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
-
 extern u8 data_ov003_0212282c[28];
-s32 _Znwm(...);
 
 void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     UnkStruct_020422a4 *v1;
@@ -379,7 +377,6 @@ s32 func_ov003_020ff4a0(s32 a0) {
     return v1->mUnk_02;
 }
 
-typedef s32 (*FN)(...);
 s32 func_0205a868(...);
 
 struct Unkov003_020ff4b8V {
@@ -515,8 +512,6 @@ void CCommuCaptureContext::func_v8() {
     }
     func_0204bf30(v1);
 }
-
-
 
 void CCommuCaptureContext::func_v10() {
     s32 v2;
@@ -660,10 +655,4 @@ s32 CCommuCaptureContext::func_v15() {
     }
     return 0;
 }
-
-struct Unkov003_020ffbd8Z {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0xa];
-};
 

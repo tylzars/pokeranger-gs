@@ -14,40 +14,6 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
 
-struct Unkov002_020ec2b4_9 {
-    /* 000 */ Unk020031ac mUnk_00[4];
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x8];
-    /* 034 */ struct Unk02058a20_19 *mUnk_34;
-    /* 038 */ u8 pad_38[0xc8];
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ struct Unk020b617c *mUnk_108;
-    /* 10c */ struct Unk020b617c *mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-};
-
-struct Unkov002_020ec92cW {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 pad_0f[0x7];
-    /* 16 */ u8 mUnk_16_0 : 1;
-    /* 16 */ u8 mUnk_16_1 : 1;
-};
-
-struct Unkov002_020ec92cV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 Unkov002_020ecc38::Unkov002_020ecc38() {
     mUnk_00 = 0;
     mUnk_04 = 0;

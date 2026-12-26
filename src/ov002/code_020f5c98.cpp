@@ -19,8 +19,6 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-extern s32 data_ov002_02123c90[];
-
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
 
 s32 CFieldTargetObjectFallVertical::func_v30(s32 a1) {

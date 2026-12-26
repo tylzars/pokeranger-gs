@@ -421,13 +421,8 @@ s32 CFieldMenuScene::func_v2() {
 class UnkStruct_020b61b0;
 
 struct Unk02022610;
-struct Unk020228ec;
-struct Unk020b6208;
 void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
 s32 func_02022664(Unk02022610 *a0, s32 a1);
-struct Unk020b6208 *func_020227d8(void);
-s32 func_02022800(u16 *a0);
-s32 func_020228ec(Unk020228ec *a0, s32 a1);
 
 void CFieldMenuScene::func_v3() {
     mUnk_14.func_020182e8();

@@ -279,7 +279,3 @@ void FreeArray(void *a0) {
 
 Unk020011cc::~Unk020011cc() {}
 
-struct Unk020015b8F {
-    u8 b0 : 1;
-    u8 b1 : 1;
-};

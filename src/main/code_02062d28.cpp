@@ -189,7 +189,6 @@ s32 CTutorialManage::func_02012868() {
     func_02063264();
 }
 
-typedef s32 (*FN)(...);
 s32 func_02012868(...);
 
 void CTutorialManage::func_02063264() {

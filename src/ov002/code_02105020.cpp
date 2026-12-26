@@ -51,12 +51,6 @@
 #include "ov002/code_020eb434.h"
 #include "main/code_02023108.h"
 
-s32 func_ov002_02104334(...);
-s32 func_ov002_02104cdc(...);
-
-s32 func_020220cc(...);
-s32 func_02023088(...);
-
 CFieldPlayerGauge::CFieldPlayerGauge() {
     mUnk_2dcc.mUnk_04 = this;
     mUnk_2dcc.mUnk_0c = 0x9000;

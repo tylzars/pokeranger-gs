@@ -65,4 +65,3 @@ void func_02000d1c(void) {
     data_020aa0a0.mUnk_08.mUnk_10 = (u8 *) "data";
 }
 
-s32 func_02000dec(...);

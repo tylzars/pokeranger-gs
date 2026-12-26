@@ -811,7 +811,6 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     func_ov026_020e4600();
 }
 
-typedef s32 (*FN)(...);
 s32 func_ov026_020e2db0(...);
 s32 func_ov026_020e3934(...);
 

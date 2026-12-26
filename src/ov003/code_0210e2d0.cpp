@@ -22,25 +22,6 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
-struct Unkov003_0210dfd4E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov003_0210dfd4A {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ u8 *mUnk_0c;
-    /* 010 */ Unkov003_0210dfd4E mUnk_10[16];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
-};
-
 struct Unkov003_0210e2d0Z {
     /* 000 */ s32 pad_00[548];
     /* 890 */ s32 mUnk_890;

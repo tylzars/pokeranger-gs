@@ -84,12 +84,6 @@
 #include "main/code_0206149c.h"
 #include "g3_inlines.h"
 
-struct Unkov003_020f8d30Z : public Unk020031ac {
-    Unkov003_020f8d30Z(const Unk020031ac &a1) : Unk020031ac(a1) {}
-
-    /* 08 */ s32 mUnk_08;
-};
-
 Unkov003_020f8eacT::Unkov003_020f8eacT() {}
 
 Unkov003_020f8eacT::~Unkov003_020f8eacT() {}

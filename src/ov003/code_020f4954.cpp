@@ -47,60 +47,6 @@
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
 
-struct Unkov003_020f34ccZ {
-    /* 000 */ u8 pad_00[0x21a];
-    /* 21a */ u8 mUnk_21a;
-};
-
-struct Unkov003_020f360cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unkov003_020f360cX {
-    /* 00 */ s32 pad_00[18];
-    /* 48 */ u8 mUnk_48;
-};
-
-typedef s32 (*FN)(...);
-
-struct Unkov003_020f3968Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unkov003_020f3ac0Z {
-    /* 000 */ u8 pad_00[0x1ea];
-    /* 1ea */ u16 mUnk_1ea;
-};
-
-struct Unkov003_020f3b38Z {
-    /* 000 */ u8 pad_00[0x1ea];
-    /* 1ea */ u16 mUnk_1ea;
-    /* 1ec */ u8 pad_1ec[0x2e];
-    /* 21a */ u8 mUnk_21a;
-};
-
-struct Unkov003_020f3e28Z;
-
-struct Unkov003_020f4274 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-};
-
-struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0);
-
-extern struct Unkov003_020f4274 data_ov003_0211bce4[5];
-
-extern u16 data_ov003_0211bcf4[];
-
 CCapturePokemonNormalState::CCapturePokemonNormalState() {
     mUnk_14 = 0;
     mUnk_0c = 0;
@@ -359,9 +305,3 @@ s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2
     return 0;
 }
 
-struct Unkov003_020f508cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x8];
-    /* 0a */ u16 mUnk_0a;
-};

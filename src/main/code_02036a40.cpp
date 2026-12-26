@@ -30,11 +30,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-typedef s32 (*FN)(...);
-
-extern const struct Unk0209bdb8 data_0209c150[2];
-extern const struct Unk0209bdd8 data_0209c164[2];
-
 CEnvEffectPrimTriSurfaceWater::CEnvEffectPrimTriSurfaceWater() {}
 
 void CEnvEffectPrimTriSurfaceWater::func_v6() {
@@ -100,7 +95,6 @@ void CEnvEffectPrimTriSurfaceWater::func_v9() {
 
 CEnvEffectPrimTriSurfaceWater::~CEnvEffectPrimTriSurfaceWater() {}
 
-s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);

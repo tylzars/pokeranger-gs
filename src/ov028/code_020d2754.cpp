@@ -52,10 +52,6 @@
 #include "main/code_0200d218.h"
 #include "gx_inlines.h"
 
-typedef s32 (*FN)(...);
-
-extern "C" char SDK_OVERLAY_OV000_ID[];
-
 void *CDemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:

@@ -391,8 +391,6 @@ struct Unkov027_020d876cZ {
     /* 00 */ u8 mUnk_00[0x10];
 };
 
-typedef s32 (*FN)(...);
-
 s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     s32 a0 = (s32) this;
     s32 v7;

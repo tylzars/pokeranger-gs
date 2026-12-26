@@ -77,17 +77,6 @@
 #include "ov026/code_020e12f0.h"
 #include "ov026/code_020e1f38.h"
 
-extern s32 data_ov026_020e69c4[];
-s32 func_ov026_020ddc28(...);
-
-struct Unkov026_020df464Y {
-    /* 0000 */ s32 pad_00[1725];
-    /* 1af4 */ s32 mUnk_1af4[1];
-    /* 1af8 */ s32 mUnk_1af8[176];
-    /* 1db8 */ s32 mUnk_1db8[1];
-    /* 1dbc */ s32 mUnk_1dbc[1];
-};
-
 CMultiPlayQuestFailureScene::CMultiPlayQuestFailureScene()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_244c(0xb), mUnk_2450(0), mUnk_2454(0), mUnk_2458(0) {
     mUnk_2500 = 0;
@@ -330,8 +319,6 @@ s32 func_020624e4(...);
 s32 func_020445fc(...);
 s32 func_ov026_020e0d40(...);
 
-typedef s32 (*FN)(...);
-
 void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;
 
@@ -475,28 +462,5 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0d40(s32 a1) {
     mUnk_2450 = 0;
 }
 
-struct Unkov026_020e1048Z {
-    /* 00 */ s32 pad_00[16];
-};
-
-struct Unkov026_020e1048Y {
-    /* 00 */ struct Unkov026_020e1048Z mUnk_00;
-};
-
 s32 func_ov026_020defc4(...);
 
-s32 _Znwm(...);
-
-struct Unkov026_020e1dd0 {
-    /* 0000 */ u8 pad_00[0x10];
-    /* 10 */ class UnkStruct_02016094 mUnk_10;
-    /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
-    /* 239c */ u8 pad_239c[0x48];
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ u8 pad_23e8[0x4];
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ u8 pad_23f0[0x1e4];
-    /* 25d4 */ s32 mUnk_25d4;
-};
-
-s32 _ZN19CMultiPlayMenuScene7func_v3Ev(...);

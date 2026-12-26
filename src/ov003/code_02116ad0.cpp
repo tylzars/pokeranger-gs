@@ -156,6 +156,3 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     func_02010a04(0, 0);
 }
 
-
-extern u8 data_ov003_0211da08[];
-extern u8 data_ov003_0211db84[];

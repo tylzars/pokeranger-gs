@@ -260,8 +260,6 @@ s32 CDemoColorFilter::CDraw::func_v2(s32 a1, UnkS32x2 *a2) {
     return 1;
 }
 
-typedef s32 (*FN)(...);
-
 void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     s32 t5;
 

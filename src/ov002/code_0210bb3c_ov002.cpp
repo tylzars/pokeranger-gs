@@ -92,6 +92,4 @@ void CCommuFieldState::func_v4(CFieldContext *param_1) {
 
 CCommuFieldState::~CCommuFieldState() {}
 
-void func_ov002_0210c520(void *a0, CFieldWildPokemon *a1);
-
 CCommuFieldState data_ov002_0212c4f4;

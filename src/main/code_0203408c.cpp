@@ -35,15 +35,7 @@
 const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
 const u8 data_0209c126[10] = {1, 0, 0, 0, 1, 0, 0x30, 0, 0, 0xc};
 
-s32 func_02029298(...);
-s32 func_02033c28(...);
-
-extern const u8 data_0209c0dc[];
-extern const u8 data_0209c0f0[];
-
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209c0e6[];
 
 const u8 data_0209c11c[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xf8, 0, 0};
 
@@ -132,7 +124,5 @@ void CEnvEffectFilter::func_v3(IDrawableListener *a1) {
 }
 
 CEnvEffectFilter::~CEnvEffectFilter() {}
-
-s32 func_0203435c(...);
 
 typedef s32 (*FN)(...);

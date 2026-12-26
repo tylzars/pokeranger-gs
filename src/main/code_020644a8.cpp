@@ -46,30 +46,7 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
 
-struct Unk0209c8f0 {
-    u8 mUnk_00[0x10];
-};
-
-class ScriptRunner;
-
 extern void (*data_020a9498[57])(void);
-s32 func_020639d0(...);
-
-typedef s32 (*FN)(...);
-s32 func_02012868(...);
-
-struct Unk020643f0 {
-    /* 000 */ struct Unk020634f4 *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x7c];
-    /* 254 */ s32 mUnk_254;
-    /* 258 */ u8 pad_258[0x8];
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ u8 pad_264[0x44];
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ s32 mUnk_2ac;
-};
 
 struct Unk020a20ec_24 {
     /* 00 */ s32 (*mUnk_00)(...);

@@ -37,8 +37,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-s32 _Znwm(...);
-
 extern const u16 data_0209bca8[4];
 const u16 data_0209bca8[4] = {1, 4, 8, 0xc};
 const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -533,8 +531,6 @@ void CEnvEffectFlyBoost::func_v8(u32 a1) {
     }
     mUnk_70 = mUnk_70 + 1;
 }
-
-typedef s32 (*FN)(...);
 
 extern const struct Unk0202a830V data_0209bcf0[12];
 const struct Unk0202a830V data_0209bcf0[12] = {{{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}},

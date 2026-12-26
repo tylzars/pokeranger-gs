@@ -119,13 +119,6 @@ u8 data_ov003_0211a914[276] = {
     0xe4, 0x18, 0, 0, 1,    0,    0,    0,    0x65, 0, 0, 0, 0xe,  0x19, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
     0xf,  0x19, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0};
 
-struct Unkov003_020d1a14 {
-    /* 000 */ u8 pad_00[0x22];
-    /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 pad_23[0x161];
-    /* 184 */ struct Unkov003_020d1a14 *mUnk_184;
-};
-
 void CCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_50 = a1;
     func_v10();
@@ -450,7 +443,6 @@ struct Unkov003_0211de30 *CCaptureContext::func_v20() {
     return &data_ov003_0211de30;
 }
 
-extern u8 data_ov003_0211aa88[];
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
 void CCaptureContext::Term() {
@@ -1491,16 +1483,4 @@ void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0) {
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_ov003_0211e514[];
 
-struct Unkov003_020d4774E {
-    u8 mUnk_00[0x5d4];
-};
-
-struct Unkov003_020d4774 {
-    /* 0000 */ struct Unkov003_020d4774E mUnk_00[3];
-    /* 117c */ CActor mUnk_117c;
-    /* 1350 */ CActor mUnk_1350;
-    /* 1524 */ u8 pad_1524[0x8];
-    /* 152c */ s32 mUnk_152c;
-};

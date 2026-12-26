@@ -299,8 +299,6 @@ Unkov003_020eb7c4::~Unkov003_020eb7c4() {
     func_ov003_020ebad8(this);
 }
 
-s32 func_ov003_020e9c10(...);
-
 void func_ov003_020eb850(Unkov003_020eb7c4 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
 

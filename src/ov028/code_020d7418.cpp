@@ -53,7 +53,6 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
     G3_Translate(a0, a1, a2);
 }
 
-typedef s32 (*FN)(...);
 s32 MTX_Identity44_(...);
 
 s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -231,12 +230,3 @@ s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
     return v2;
 }
 
-struct Unkov028_020d7b08Y {
-    /* 000 */ s32 pad_00[4];
-    /* 010 */ struct UnkS32x2 mUnk_10;
-    /* 018 */ s32 pad_18[509];
-    /* 80c */ u16 mUnk_80c[1];
-    /* 80e */ u16 mUnk_80e[1];
-    /* 810 */ u16 mUnk_810[256];
-    /* a10 */ s32 mUnk_a10;
-};

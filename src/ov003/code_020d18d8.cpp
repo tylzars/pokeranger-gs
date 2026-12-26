@@ -290,58 +290,6 @@ void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {
     } while (v3 < 4);
 }
 
-struct Unkov003_020d2284W {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
-struct Unkov003_020d2284V {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2284W mUnk_20;
-};
-
-struct Unkov003_020d2284U {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u16 mUnk_0e;
-};
-
-struct Unkov003_020edb9c;
-
-struct Unkov003_020d2644Z {
-    /* 00 */ s32 pad_00[3];
-};
-
-struct Unkov003_020d2644Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2644Z mUnk_20;
-};
-
-extern u8 data_ov003_0211aa88[];
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
-
-s32 func_ov003_020d3208(...);
-
-typedef s32 (*FN)(...);
-extern u8 data_ov003_0211e514[];
-
-struct Unkov003_020d4774E {
-    u8 mUnk_00[0x5d4];
-};
-
-struct Unkov003_020d4774 {
-    /* 0000 */ struct Unkov003_020d4774E mUnk_00[3];
-    /* 117c */ CActor mUnk_117c;
-    /* 1350 */ CActor mUnk_1350;
-    /* 1524 */ u8 pad_1524[0x8];
-    /* 152c */ s32 mUnk_152c;
-};
 
 Unkov003_0211e134 data_ov003_0211e134;

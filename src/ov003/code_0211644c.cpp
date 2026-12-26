@@ -343,6 +343,3 @@ static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
 
-
-extern u8 data_ov003_0211da08[];
-extern u8 data_ov003_0211db84[];

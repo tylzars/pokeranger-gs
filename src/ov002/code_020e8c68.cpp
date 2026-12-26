@@ -103,19 +103,4 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
 
 void CFieldToGameOverState::func_v3() {}
 
-struct Unkov002_020e8f30B {
-    /* 00 */ struct Unkov002_020e8f30C *mUnk_00;
-    /* 04 */ u8 pad_04[0x28];
-};
-
-struct Unkov002_020e8f30 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov002_020e8f30B mUnk_04;
-};
-
-struct Unkov002_020e8f30C {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
 CFieldToGameOverState data_ov002_02129244;

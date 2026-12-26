@@ -26,19 +26,6 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020dd640.h"
 
-struct Unkov003_020d1188Z {
-    /* 00 */ u8 pad_00[0x1b];
-    /* 1b */ u8 mUnk_1b;
-};
-
-struct Unkov003_020d11d4B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ u8 mUnk_08;
-};
-
 struct Unkov003_020d1634 *func_ov003_020d1634(void) {
     return (struct Unkov003_020d1634 *) data_ov003_0211e558.mUnk_14;
 }

@@ -26,8 +26,6 @@
 
 Unk02008f0c data_020aa750;
 
-extern u8 data_020a2120[];
-
 Unk02008f0c::Unk02008f0c() : mUnk_00(0), mUnk_04(0) {}
 
 Unk02008f0c::~Unk02008f0c() {

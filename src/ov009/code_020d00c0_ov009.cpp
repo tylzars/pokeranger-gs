@@ -48,8 +48,6 @@ CDictionaryScene::CDictionaryScene() {
 
 CDictionaryScene::~CDictionaryScene() {}
 
-struct Unk020aa2d4;
-
 void CDictionaryScene::InitGraphics() {
     u8 sp34[32];
     struct Unk02009e6c sp18;

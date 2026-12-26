@@ -47,48 +47,6 @@
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
 
-struct Unkov003_020f34ccZ {
-    /* 000 */ u8 pad_00[0x21a];
-    /* 21a */ u8 mUnk_21a;
-};
-
-struct Unkov003_020f360cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unkov003_020f360cX {
-    /* 00 */ s32 pad_00[18];
-    /* 48 */ u8 mUnk_48;
-};
-
-typedef s32 (*FN)(...);
-
-struct Unkov003_020f3968Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unkov003_020f3ac0Z {
-    /* 000 */ u8 pad_00[0x1ea];
-    /* 1ea */ u16 mUnk_1ea;
-};
-
-struct Unkov003_020f3b38Z {
-    /* 000 */ u8 pad_00[0x1ea];
-    /* 1ea */ u16 mUnk_1ea;
-    /* 1ec */ u8 pad_1ec[0x2e];
-    /* 21a */ u8 mUnk_21a;
-};
-
-struct Unkov003_020f3e28Z;
-
 void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     u32 v1;
 
@@ -423,41 +381,5 @@ s32 func_ov003_020f4940(s32 a0) {
     return a0;
 }
 
-struct Unkov003_020f4a14 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unkov003_020f4a14Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x3];
-};
-
 // non-matching: regs, order
-struct Unkov003_020f4a14P {
-    u16 x, y;
-};
-struct Unkov003_020f4a14Q {
-    struct Unkov003_020f4a14P p, q;
-};
 
-struct Unkov003_020f508cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x8];
-    /* 0a */ u16 mUnk_0a;
-};

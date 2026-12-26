@@ -102,18 +102,6 @@
 
 typedef s32 (*FN)(...);
 
-struct E02115970 {
-    u8 pad_00[0x34];
-    u8 mUnk_34;
-    u8 pad_35[0xb];
-};
-struct O02115970 {
-    u8 pad_0000[0x57b4];
-    u8 mUnk_57b4;
-    u8 pad_57b5[0x17];
-    u8 mUnk_57cc[4][6];
-};
-
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
 

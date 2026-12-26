@@ -439,4 +439,3 @@ void func_020418ac(struct Unk020418ac *a0) {
     func_020097c4(a0->mUnk_04, a0->mUnk_8c - a0->mUnk_b0, a0->mUnk_90 - a0->mUnk_b4);
 }
 
-typedef s32 (*FN)(...);

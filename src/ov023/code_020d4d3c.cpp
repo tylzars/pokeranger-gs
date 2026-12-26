@@ -507,20 +507,3 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
     }
 }
 
-struct Unkov023_020d6160Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
-struct Unkov023_020d63d4Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02[0x4];
-};
-
-struct Unkov023_020d63d4Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unkov023_020d63d4Z mUnk_04[3];
-    /* 16 */ u16 mUnk_16;
-};

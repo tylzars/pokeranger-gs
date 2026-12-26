@@ -47,9 +47,6 @@
 
 typedef s32 (*FN)(...);
 
-extern const struct Unk0209bdb8 data_0209c150[2];
-extern const struct Unk0209bdd8 data_0209c164[2];
-
 CEnvEffMassEmitter::CEnvEffMassEmitter() {}
 
 CEnvEffMassEmitter::~CEnvEffMassEmitter() {
@@ -1416,8 +1413,6 @@ void CEnvEffMassEmitter::func_v10(struct UnkS32x2 *a1, s32 a2) {
         v1++;
     } while (v2 < mUnk_3ec);
 }
-
-s32 func_02023088(...);
 
 static inline s16 func_02039924_sin(s32 a) {
     return FX_SinCosTable_[a >> 4 << 1];

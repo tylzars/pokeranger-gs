@@ -19,8 +19,6 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-extern s32 data_ov002_02123c90[];
-
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 
 s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {

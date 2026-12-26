@@ -813,11 +813,3 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     v15->func_v8(v6, 1, 2, 2, v14, 0x10);
 }
 
-struct Unkov026_020d54d0X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[0x1];
-    /* 32 */ u8 mUnk_32;
-};
-
-void func_ov026_020d5d28(CMultiPlayPartnerSelectScene *a0, s32 a1);

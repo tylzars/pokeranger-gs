@@ -89,21 +89,6 @@ const struct Unk02034e8cB data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x3
                                                {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
                                                {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
 
-extern u8 data_020a3020[];
-
-extern u8 data_020a302c[];
-
-struct Unk020228b8_2 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x228];
-    /* 230 */ u8 mUnk_230[0x14];
-    /* 244 */ s32 mUnk_244;
-    /* 248 */ u8 pad_248[0x4];
-    /* 24c */ s32 mUnk_24c;
-    /* 250 */ s32 mUnk_250;
-};
-
 UnkStruct_020287f4::UnkStruct_020287f4() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -3921,7 +3906,6 @@ void func_0202878c(s32 a0) {
     ((UnkStruct_020287f4 *) a0)->mUnk_7f8.func_02023088();
 }
 
-typedef s32 (*FN)(...);
 s32 func_02029a60(...);
 s32 func_02029a00(...);
 s32 func_02029a30(...);
@@ -4413,10 +4397,6 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
     func_020292c4(a1);
 }
 
-struct BfTex {
-    u32 lo : 16;
-    u32 hi : 16;
-};
 static inline u32 Low16(u32 x) {
     return (x << 16) >> 16;
 }

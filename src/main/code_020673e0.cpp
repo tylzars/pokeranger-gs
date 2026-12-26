@@ -360,11 +360,3 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     return 0;
 }
 
-struct WvrState {
-    /* 00 */ volatile u16 mLockId;
-    /* 02 */ volatile u16 mVRam;
-    /* 04 */ s32 mArg;
-    /* 08 */ s32 (*mCallback)(...);
-};
-
-extern struct WvrState gWvrState;

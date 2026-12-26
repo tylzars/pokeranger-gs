@@ -192,8 +192,6 @@ void CEnvEffectEventSign::func_v29() {
     mUnk_f4 = mUnk_f4 + 1;
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
@@ -299,4 +297,3 @@ void CEnvEffectEventSign::func_v9() {
 
 CEnvEffectEventSign::~CEnvEffectEventSign() {}
 
-extern const struct Unk0209bdd8 data_0209c288[2];

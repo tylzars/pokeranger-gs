@@ -169,4 +169,3 @@ void func_ov002_0210c23c(void *a0) {
     ((CFieldPokemon *) a0)->func_ov002_020fa110();
 }
 
-void func_ov002_0210c520(void *a0, CFieldWildPokemon *a1);

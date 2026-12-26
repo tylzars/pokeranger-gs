@@ -59,14 +59,6 @@
 #include "main/code_020667e0.h"
 #include "main/code_02005188.h"
 
-s32 func_0203eb9c(...);
-
-typedef s32 (*FN)(...);
-extern u8 data_020a2ef8[];
-extern u8 data_020a2f08[];
-
-extern u8 data_020a2eec[];
-
 UnkStruct_020b617c::UnkStruct_020b617c() {
     mUnk_00 = 0;
 }
@@ -558,8 +550,6 @@ void UnkStruct_020b617c::func_0202215c() {
     func_02006434(mUnk_00);
 }
 
-extern u8 data_020a2fc8[];
-
 CFaderBase::CFaderBase() {
     func_020221a8(this);
 }
@@ -813,8 +803,3 @@ void CFaderMain::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
 }
 
-extern u8 data_020a3020[];
-
-extern u8 data_020a302c[];
-
-extern const struct Unk02034e8cB data_02096ce8[11];

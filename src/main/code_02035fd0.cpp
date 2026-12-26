@@ -26,11 +26,8 @@
 #include "main/code_0200d218.h"
 #include "main/code_02026a44.h"
 
-extern const u8 data_0209c130[10];
 const u8 data_0209c146[10] = {3, 0, 0, 0, 0, 1, 0, 4, 0, 0xc};
 const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
-
-typedef s32 (*FN)(...);
 
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 

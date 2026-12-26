@@ -32,13 +32,6 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-extern u8 data_ov002_02124614[];
-extern u8 data_ov002_02124620[];
-
-
-typedef s32 (*FN)(...);
-
-
 s32 func_ov002_02105abc(struct UnkStruct_02105a74 *a0) {
     s32 v1;
 
@@ -49,7 +42,6 @@ s32 func_ov002_02105abc(struct UnkStruct_02105a74 *a0) {
     ((ScriptRunner *) a0->mUnk_18)->func_02065940(a0->mUnk_3c, 0x40);
     return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), "Enter", 0);
 }
-
 
 s32 func_ov002_02105b14(struct UnkStruct_02105a74 *a0) {
     s32 v1;
@@ -62,11 +54,3 @@ s32 func_ov002_02105b14(struct UnkStruct_02105a74 *a0) {
     return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), "Return", 0);
 }
 
-extern u8 data_ov002_0212463c[];
-
-extern u8 data_ov002_02124644[];
-
-extern u8 data_ov002_02120e2c[];
-extern u8 data_ov002_021246a0[];
-extern u8 data_ov002_02124710[];
-s32 func_ov002_020f63c8(...);

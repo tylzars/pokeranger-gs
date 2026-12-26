@@ -112,69 +112,6 @@
 #include "registers.h"
 #include "ov002/code_020e2f54.h"
 
-struct Unkov003_02117438Z {
-    /* 00 */ u16 mUnk_00[16];
-    /* 20 */ u8 mUnk_20;
-};
-
-struct Unkov003_02117438Y {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[2];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 pad_18[29];
-    /* 08c */ struct Unkov003_02117438Z mUnk_8c;
-    /* 0ae */ u8 pad_ae[0x2da];
-    /* 388 */ u8 mUnk_388[0x4];
-};
-
-struct Unkov003_02117438X;
-
-struct Unkov003_02117438W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_02117438V {
-    /* 00 */ struct Unkov003_02117438W mUnk_00[8];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 mUnk_4f;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-};
-
-struct Unkov003_02117438U {
-    /* 00 */ struct Unkov003_02117438X *mUnk_00;
-    /* 04 */ s32 pad_04[37];
-    /* 98 */ struct Unkov003_02117438V mUnk_98;
-    /* ec */ s32 mUnk_ec;
-};
-
-struct Unkov003_0211784c {
-    /* 000 */ struct Unkov003_0211784cB *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_0211784cB;
-
-struct Unkov003_02117930Z {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov003_02117930W {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 CSkyGameScene::CSkyGameScene() {}
 
 CSkyGameScene::~CSkyGameScene() {}

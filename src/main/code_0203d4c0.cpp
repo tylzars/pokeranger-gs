@@ -25,30 +25,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-s32 func_0203d128(...);
-
-typedef s32 (*FN)(...);
-
-struct Unk0203d030B_2 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ u8 pad_18[0x8];
-};
-
-struct Unk0203d128K {
-    /* 00 */ struct UnkS16x2 mUnk_00[8];
-};
-
 CEnvEffectEmitterMap::CEnvEffectEmitterMap() {}
 
 CEnvEffectEmitterMap::~CEnvEffectEmitterMap() {

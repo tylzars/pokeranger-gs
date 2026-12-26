@@ -121,10 +121,4 @@ void func_020228b8(Unk020b6208 *a0) {
     a0->mUnk_230.func_02002150();
 }
 
-extern u8 data_020a3020[];
-
-extern u8 data_020a302c[];
-
-extern const struct Unk02034e8cB data_02096ce8[11];
-
 Unk020b6208 data_020b6208;

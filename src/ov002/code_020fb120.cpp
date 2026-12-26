@@ -61,87 +61,9 @@
 #include "ov002/code_020d9e58.h"
 #include "code_02070dfc.h"
 
-struct Unkov002_020f99b4Z;
-struct Unkov002_020fa0f4Z;
-
-s32 func_ov002_020fa14c(...);
-s32 func_ov002_020fa138(...);
-
 extern class Unkov002_020e8ef8 data_ov002_02129248;
 
 extern class Unkov002_020e8ef8 data_ov002_02129248;
-
-struct Unkov002_020fa5acZ {
-    /* 000 */ s32 pad_00[3];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[5];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[35];
-    /* b4 */ struct Unk020031ac mUnk_b4;
-    /* 0bc */ s32 pad_bc[456];
-    /* 7dc */ s32 mUnk_7dc;
-    /* 7e0 */ s32 pad_7e0[23];
-    /* 83c */ struct Unk020031ac mUnk_83c;
-    /* 844 */ s32 mUnk_844;
-};
-
-struct Unkov002_020fab50 {
-    /* 000 */ u8 pad_00[0x88];
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ struct UnkU8x2 mUnk_b0;
-    /* 0b2 */ u8 pad_b2[0x102];
-    /* 1b4 */ s32 mUnk_1b4;
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ s32 mUnk_1bc;
-    /* 1c0 */ s32 mUnk_1c0;
-    /* 1c4 */ u16 mUnk_1c4;
-    /* 1c6 */ u16 mUnk_1c6;
-    /* 1c8 */ u16 mUnk_1c8;
-    /* 1ca */ u8 pad_1ca[0x2];
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s8 mUnk_1d4;
-    /* 1d5 */ u8 mUnk_1d5;
-    /* 1d6 */ u8 pad_1d6[0x2];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0;
-    /* 1e1 */ s8 mUnk_1e1;
-    /* 1e2 */ s8 mUnk_1e2;
-    /* 1e3 */ s8 mUnk_1e3;
-    /* 1e4 */ s16 mUnk_1e4;
-    /* 1e6 */ u8 pad_1e6[0x2];
-    /* 1e8 */ struct Unkov002_020fe91cD mUnk_1e8;
-    /* 210 */ s8 mUnk_210;
-};
-
-struct Unkov002_020f78bc_2 {
-    /* 000 */ struct Unkov002_020f78bcB *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x8];
-    /* 148 */ struct Unk020114d4 mUnk_148;
-    /* 1d0 */ u8 pad_1d0[0x610];
-    /* 7e0 */ s32 mUnk_7e0;
-    /* 7e4 */ s32 mUnk_7e4;
-    /* 7e8 */ s32 mUnk_7e8;
-    /* 7ec */ u8 pad_7ec[0x58];
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-};
 
 CFieldWildPokemon::CFieldWildPokemon() {
     func_v4();
@@ -592,8 +514,6 @@ void CFieldWildPokemon::func_ov002_020fbb40(s32 a1) {
             break;
     }
 }
-
-s32 func_02023088(...);
 
 static inline Unk020031acB Sub2bd(const Unk020031ac &a, const Unk020031ac &b) {
     s32 x = a.mUnk_00 - b.mUnk_00;

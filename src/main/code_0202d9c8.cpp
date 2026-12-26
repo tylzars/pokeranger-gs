@@ -575,7 +575,3 @@ CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}
 
 typedef s32 (*FN)(...);
 
-extern const u8 data_0209bff8[];
-extern const u8 data_0209bffc[];
-extern const u8 data_0209bffe[];
-extern const u8 data_0209c000[];

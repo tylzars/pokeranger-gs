@@ -186,34 +186,4 @@ void CCommuFieldMapJumpState::func_v3() {}
 
 CCommuFieldMapJumpState::~CCommuFieldMapJumpState() {}
 
-typedef s32 (*FN)(...);
-
-struct Unkov002_02111658E {
-    /* 00 */ u8 pad_00[0x9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x11];
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x12];
-};
-
-struct Unkov002_02111658D {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 pad_09[0x63];
-    /* 06c */ struct Unkov002_02111658E mUnk_6c[4];
-    /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
-};
-
-struct Unkov002_02111658G {
-    /* 0000 */ u8 pad_00[0x238c];
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-};
-
 CCommuFieldMapJumpState data_ov002_0212c858;

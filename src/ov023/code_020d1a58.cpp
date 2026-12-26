@@ -26,7 +26,6 @@
 
 CWaterNormalState data_ov023_020daf94;
 
-
 s32 func_ov023_020d1a58(s32 *a0) {
     CWaterActor *v1;
 
@@ -345,8 +344,6 @@ s32 func_ov023_020d1ee0(UnkS32x3 *a0) {
     return 0;
 }
 
-typedef s32 (*FN)(...);
-
 s32 func_ov023_020d1f04(s32 a0) {
     s32 v1;
     s32 v2;
@@ -559,7 +556,6 @@ s32 func_ov023_020d2374(s32 a0) {
 }
 
 CWaterNormalState::CWaterNormalState() {}
-
 
 void CWaterNormalState::func_v0(CWaterContext *a1) {
     a1->mUnk_1874 = 0x7fff;

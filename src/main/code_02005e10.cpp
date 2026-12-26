@@ -50,8 +50,6 @@
 #include "code_0206cccc.h"
 #include "gx_inlines.h"
 
-extern s32 data_020aa6e4;
-
 void CPowerManage::func_v0() {
     mUnk_04 = 0;
     mUnk_08 = 0;

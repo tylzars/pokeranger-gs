@@ -10,8 +10,6 @@
 #include "code_02083a80.h"
 #include "unk_virtuals.h"
 
-extern s32 data_020aa6e4;
-
 CBackupSync::CBackupSync() {
     mUnk_10 = 0;
     mUnk_14 = 0;

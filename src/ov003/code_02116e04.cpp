@@ -246,8 +246,6 @@ void func_ov003_02117248(CCaptureContext *a0) {
     func_ov003_020d3724(a0, 0);
 }
 
-extern u8 data_ov003_0211db84[];
-
 void LoadCapturePokemon(CSkyCaptureContext *a0) {
     u8 *ge4dc;
     CBinaryFileLoadManage *v1;
@@ -387,21 +385,3 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     func_ov003_021176f8((Unkov003_021176e4 *) a0->mUnk_388);
 }
 
-struct Unkov003_0211784c {
-    /* 000 */ struct Unkov003_0211784cB *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_0211784cB;
-
-struct Unkov003_02117930Z {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov003_02117930W {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};

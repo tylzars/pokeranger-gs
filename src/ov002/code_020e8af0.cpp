@@ -92,19 +92,4 @@ void CFieldPartyAbsorbState::func_v3() {}
 
 void CFieldPartyAbsorbState::func_v4(CFieldContext *a1) {}
 
-struct Unkov002_020e8f30B {
-    /* 00 */ struct Unkov002_020e8f30C *mUnk_00;
-    /* 04 */ u8 pad_04[0x28];
-};
-
-struct Unkov002_020e8f30 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov002_020e8f30B mUnk_04;
-};
-
-struct Unkov002_020e8f30C {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
 CFieldPartyAbsorbState data_ov002_02129234;

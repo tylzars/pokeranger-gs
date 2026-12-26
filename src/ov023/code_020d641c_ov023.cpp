@@ -48,9 +48,6 @@
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
 
-s32 func_0204f158(...);
-s32 func_ov023_020d7564(...);
-
 CWaterPlayer::CWaterPlayer() : mUnk_33c(0) {
     mUnk_724 = 0;
     mUnk_71c = 0;
@@ -660,31 +657,3 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
     return 0;
 }
 
-struct Unkov023_020d7a78Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[1];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov023_020d7a78Y {
-    /* 000 */ struct Unkov023_020d7a78Z *mUnk_00;
-    /* 004 */ s32 pad_04[1];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 pad_0c[71];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[1];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x36];
-    /* 16a */ u16 mUnk_16a;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x5e];
-    /* 1d2 */ u8 mUnk_1d2;
-};
-
-struct Unkov023_020d7a78X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov023_020d7a78Y **mUnk_08;
-};

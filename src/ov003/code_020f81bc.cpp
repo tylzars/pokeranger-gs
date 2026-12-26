@@ -59,14 +59,6 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-struct Unkov003_020f7ae0 {
-    Unkov003_020f7ae0();
-    ~Unkov003_020f7ae0();
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CScriptData mUnk_04;
-};
-
 Unkov003_0211e228::Unkov003_0211e228() : mUnk_1c0(0) {}
 
 Unkov003_0211e228 data_ov003_021222c0;

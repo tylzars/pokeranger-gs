@@ -53,16 +53,6 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-struct Unkov030_020d4990T {
-    /* 000 */ s32 pad_00[770];
-    /* c08 */ s32 mUnk_c08;
-};
-
-struct Unkov030_020d4990S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     struct Unkov030_020d05e0 *a1 = param_1;
     class UnkStruct_020b61b0 *v1;

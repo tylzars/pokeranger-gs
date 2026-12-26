@@ -1506,4 +1506,3 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
 }
 
 s32 func_020220cc(...);
-s32 func_02023088(...);

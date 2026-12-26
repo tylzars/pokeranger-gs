@@ -77,17 +77,6 @@ void CFieldMenuSuspendScene::InitGraphics() {
     func_020094f8(1, 1);
 }
 
-struct Unk020aa2d4_17 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ class CBinaryFileLoadManage mUnk_26c;
-};
-
 void CFieldMenuSuspendScene::LoadResource() {
     s32 v1;
 

@@ -369,8 +369,6 @@ void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2) {
     func_ov002_020fb938((CFieldWildPokemon *) a2);
 }
 
-typedef s32 (*FN)(...);
-
 struct Unk020127bc_2 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
     /* 04 */ s32 mUnk_04;

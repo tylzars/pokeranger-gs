@@ -95,51 +95,7 @@
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
 
-struct Unkov003_020d1a14 {
-    /* 000 */ u8 pad_00[0x22];
-    /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 pad_23[0x161];
-    /* 184 */ struct Unkov003_020d1a14 *mUnk_184;
-};
-
-struct Unkov003_020d2284W {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
-struct Unkov003_020d2284V {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2284W mUnk_20;
-};
-
-struct Unkov003_020d2284U {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u16 mUnk_0e;
-};
-
-struct Unkov003_020edb9c;
-
-struct Unkov003_020d2644Z {
-    /* 00 */ s32 pad_00[3];
-};
-
-struct Unkov003_020d2644Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2644Z mUnk_20;
-};
-
-extern u8 data_ov003_0211aa88[];
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
-
-s32 func_ov003_020d3208(...);
 
 u8 data_ov003_0211e514[4];
 
@@ -161,7 +117,6 @@ UnkStruct_020d4908::UnkStruct_020d4908() {}
 
 UnkStruct_020d4908::~UnkStruct_020d4908() {}
 
-typedef s32 (*FN)(...);
 extern u8 data_ov003_0211e514[];
 
 struct Unkov003_020d4774E {

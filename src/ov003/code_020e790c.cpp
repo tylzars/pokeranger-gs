@@ -45,8 +45,6 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_021198c8.h"
 
-typedef s32 (*FN)(...);
-
 s32 CCaptureDeltaLine::func_v2(s32 a1, UnkS32x2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);

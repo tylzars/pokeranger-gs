@@ -9,8 +9,6 @@
 
 CMissionScene::CMissionScene() {}
 
-typedef s32 (*FN)(...);
-
 CMissionScene::~CMissionScene() {}
 
 void CMissionScene::InitGraphics() {}

@@ -547,7 +547,7 @@ _ZTS30CAnimatedQuadrupleDigitCounter kind:data(any) addr:0x020e63b4 weak
 _ZTI30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e63d8 weak
 _ZTS30CMultiPlayQuestDictionaryScene kind:data(byte[33]) addr:0x020e63e4 weak
 _ZTV30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e6408
-@5617 kind:data(byte[7]) addr:0x020e6480 local
+@5615 kind:data(byte[7]) addr:0x020e6480 local
 _ZTI28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e6488 weak
 _ZTS28CMultiPlayPartnerSelectScene kind:data(byte[31]) addr:0x020e6494 weak
 _ZTV28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e64b4
@@ -608,5 +608,5 @@ _ZTI20CMultiPlayTradeScene kind:data(any) addr:0x020e6cb0 weak
 _ZTS20CMultiPlayTradeScene kind:data(byte[23]) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(byte[120]) addr:0x020e6cd4
 data_ov026_020e6d60 kind:bss(size=0x4) addr:0x020e6d60
-@6023 kind:bss addr:0x020e6d64 local
+@6021 kind:bss addr:0x020e6d64 local
 data_ov026_020e6d70 kind:bss(size=0x1c) addr:0x020e6d70

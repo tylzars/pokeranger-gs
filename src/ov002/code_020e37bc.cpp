@@ -55,12 +55,6 @@
 
 CFieldChapterJumpState data_ov002_02129034;
 
-struct Unkov002_020e3114_109 {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
-
 void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
 
 void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
@@ -87,49 +81,3 @@ void CFieldChapterJumpState::func_v3() {}
 
 CFieldChapterJumpState::~CFieldChapterJumpState() {}
 
-struct Unkov002_020e39b4W {
-    /* 00 */ s32 pad_00[21];
-    /* 54 */ s32 (*mUnk_54)(...);
-    /* 58 */ s32 (*mUnk_58)(...);
-};
-
-struct Unkov002_020e39b4T {
-    /* 0000 */ struct Unkov002_020e39b4W *mUnk_00;
-    /* 0004 */ s32 pad_04[1990];
-    /* 1f1c */ CFieldPokemon *mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[10];
-    /* 1f48 */ CFieldUpper *mUnk_1f48;
-    /* 1f4c */ s32 pad_1f4c[6];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ s32 pad_1f68[135];
-    /* 2184 */ CPlayerGauge *mUnk_2184;
-};
-
-struct Unkov002_020ea54cB_4 {
-    /* 000 */ struct Unkov002_020dcee0B *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x10];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x104];
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x6];
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ u8 pad_130[0x4b0];
-    /* 5e0 */ struct Unkov002_020dc6d4C *mUnk_5e0;
-    /* 5e4 */ u8 pad_5e4[0x220];
-    /* 804 */ struct Unkov002_020ea54cC *mUnk_804;
-    /* 808 */ u8 pad_808[0x30];
-    /* 838 */ struct Unkov002_020dcee0C *mUnk_838;
-    /* 83c */ u8 pad_83c[0x24];
-    /* 860 */ s32 mUnk_860;
-};
-
-struct Unkov002_02126138B_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 (*mUnk_1c)(...);
-};

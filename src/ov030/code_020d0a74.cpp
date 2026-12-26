@@ -59,23 +59,5 @@
 #include "main/code_02060010.h"
 #include "main/code_02016094.h"
 
-
 Unkov030_020d0f5c::~Unkov030_020d0f5c() {}
 
-typedef s32 (*FN)(...);
-
-struct Unk020d1480Pos {
-    s32 x, y;
-    ~Unk020d1480Pos() {}
-};
-
-struct Unkov030_020d1864 {
-    /* 00000 */ u8 pad_00[0x1acc0];
-    /* 1acc0 */ struct Unkov030_020d1864D *mUnk_1acc0;
-    /* 1acc4 */ u8 pad_1acc4[0x48];
-    /* 1ad0c */ struct Unkov030_020d1864E *mUnk_1ad0c;
-};
-
-struct Unkov030_020d1864D;
-
-struct Unkov030_020d1864E;

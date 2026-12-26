@@ -32,29 +32,6 @@
 #include "main/code_02010000.h"
 #include "g3_inlines.h"
 
-struct Unkov028_020d5294D {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ struct Unkov028_020d5294F *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
-};
-
-struct Unkov028_020d5294F {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unk0200fe58C_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};
-
 CDemoTextureDataManage::~CDemoTextureDataManage() {
     func_ov028_020d57a4();
 }

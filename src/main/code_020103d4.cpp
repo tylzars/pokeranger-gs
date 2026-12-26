@@ -38,91 +38,9 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "code_02079d64.h"
 
-struct Unk0200fbcc {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ struct Unk0200fbccF *mUnk_24;
-    /* 28 */ u8 pad_28[0x8];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ struct Unk0200fbccE *mUnk_38;
-};
-
-struct Unk0200fbccB {
-    /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b[0xd];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk0200fbccG *mUnk_1c;
-};
-
-struct Unk0200fbccE {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk02069f44 *mUnk_10;
-};
-
-struct Unk02069f44 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk0200fbccF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-};
-
-struct Unk0200fbccG {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-};
-
-struct Unk0201009cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-};
-
-struct Unk0201009cY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-};
-
-struct Unk0201009cX {
-    /* 00 */ struct Unk0201009cY mUnk_00[1];
-};
-
-struct Unk0201009cW {
-    /* 00 */ u8 pad_00[0x9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 *mUnk_14;
-    /* 18 */ s32 pad_18[1];
-    /* 1c */ struct Unk0201009cZ *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unk0201009cX *mUnk_24;
-};
-
 void CActorG2dCell::func_v2(s32 a1, s32 a2) {}
 
 void CActorG2dCell::func_v3(s32 a1) {}
 
 CActorG2dCell::~CActorG2dCell() {}
 
-struct Unk0200fe58C_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};

@@ -44,4 +44,3 @@ s32 CMultiPlayTransmissionMenuScene::func_v2() {
     return v1;
 }
 
-extern u8 data_ov026_020e62b0[];

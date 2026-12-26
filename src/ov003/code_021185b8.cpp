@@ -88,8 +88,6 @@ void CStaffrollScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-struct Unk020aa2d4_13;
-
 inline CSkyContext::~CSkyContext() {}
 
 void CStaffrollScene::LoadResource() {
@@ -182,8 +180,6 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
 void CStaffrollScene::func_v3() {
     func_ov003_02118b80();
 }
-
-struct Unk020ab4a0_17;
 
 void CStaffrollScene::func_ov003_02118b80() {
     class CRenderer *v1;

@@ -40,21 +40,4 @@
 
 #include "main/code_0205c3a4.h"
 
-extern s32 data_020a8c90[];
-s32 func_0203f478(...);
-
-struct Unk02061940S {
-    s32 m28;
-    u8 m2c;
-    u8 m2d;
-    u8 pad2e;
-    u8 m2f;
-    u8 pad30;
-    u8 m31;
-    u8 m32;
-    u8 m33;
-    s32 pad34;
-    s32 m38[7];
-};
-
 CCaptureToFieldSceneP::~CCaptureToFieldSceneP() {}

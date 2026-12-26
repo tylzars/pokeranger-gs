@@ -31,8 +31,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-typedef s32 (*FN)(...);
-
 const struct Unk0209bdb8 data_0209c150[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 
 const struct Unk0209bdd8 data_0209c164[2] = {{0x1400, 0x1400, 0xc, 0xc, 0x1400, 0x1000, 0x1400, 0x1000, 0, 0},
@@ -159,7 +157,6 @@ s32 CEnvEvRecollection::func_v2(s32 a1, struct UnkS32x2 *a2) {
 
 CEnvEvRecollection::~CEnvEvRecollection() {}
 
-s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);

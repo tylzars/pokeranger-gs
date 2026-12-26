@@ -77,4 +77,3 @@ void CMultiPlayScrollMenuScene::func_v25() {
     ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02017c64(1);
 }
 
-extern u8 data_ov026_020e62b0[];

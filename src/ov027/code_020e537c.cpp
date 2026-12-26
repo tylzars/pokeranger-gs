@@ -2101,7 +2101,3 @@ s32 func_ov027_020e8d48(s32 a0, s32 a1) {
     return 0x20;
 }
 
-extern s32 data_ov027_020eac38;
-s32 func_ov027_020e940c(...);
-s32 func_ov027_020e9dc0(...);
-s32 func_ov027_020e9e30(...);

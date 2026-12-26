@@ -156,12 +156,6 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
     return 0;
 }
 
-typedef s32 (*FN)(...);
-extern u8 data_ov002_0212404c[];
-extern u8 data_ov002_02124058[];
-extern u8 data_ov002_021240c8[];
-s32 func_0204f158(...);
-
 void CFieldActor::func_v4() {
     s32 v1;
 

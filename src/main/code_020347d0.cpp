@@ -36,17 +36,7 @@
 #include "main/code_02023f64.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_02029298(...);
-s32 func_02033c28(...);
-
-extern const u8 data_0209c0dc[];
-extern const u8 data_0209c0f0[];
-
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209c0e6[];
-
-s32 func_0203435c(...);
 
 typedef s32 (*FN)(...);
 

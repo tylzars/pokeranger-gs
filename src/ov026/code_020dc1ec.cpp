@@ -88,8 +88,6 @@
 #include "code_0206ac44.h"
 #include "main/code_02060010.h"
 
-s32 func_ov026_020daad0(...);
-
 CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene() : mUnk_2414(0), mUnk_2418(0), mUnk_241c(4) {
     mUnk_266c = 0;
 }

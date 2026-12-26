@@ -67,60 +67,6 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_0210ec20 {
-    /* 000 */ u8 pad_00[0xe6c];
-    /* e6c */ u8 mUnk_e6c[0xac];
-    /* f18 */ s32 mUnk_f18;
-    /* f1c */ s32 mUnk_f1c;
-    /* f20 */ u8 pad_f20[0x10];
-    /* f30 */ s32 mUnk_f30;
-};
-
-struct Unkov002_0210dc4c {
-    /* 0000 */ struct Unkov002_02110c74B *mUnk_00;
-    /* 0004 */ u8 pad_04[0xac];
-    /* 00b0 */ u8 mUnk_b0[0xf50];
-    /* 1000 */ struct Unkov002_0210ec20 mUnk_1000;
-    /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ u8 pad_1f38[0x4];
-    /* 1f3c */ struct Unkov002_020ed510 *mUnk_1f3c;
-    /* 1f40 */ u8 pad_1f40[0x28];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ s16 mUnk_1f6a;
-    /* 1f6c */ u8 pad_1f6c[0x8];
-    /* 1f74 */ struct Unk0203fdd8 mUnk_1f74;
-    /* 1f80 */ u8 pad_1f80[0x3fc];
-    /* 237c */ s32 mUnk_237c;
-    /* 2380 */ u8 pad_2380[0x20];
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ u8 pad_23a4[0x90];
-    /* 2434 */ s32 mUnk_2434;
-};
-
-struct Unkov002_02110c74B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0xc];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02110c74Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02110c74Y {
-    /* 000 */ struct Unkov002_02110c74Z *mUnk_00;
-    /* 004 */ s32 pad_04[48];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[498];
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-};
-
-typedef s32 (*FN)(...);
-
 void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
 }
@@ -255,7 +201,5 @@ void CCommuFieldToCaptureState::func_ov002_02111950() {
 void CCommuFieldToCaptureState::func_v3() {}
 
 CCommuFieldToCaptureState::~CCommuFieldToCaptureState() {}
-
-s32 func_ov002_02111fec(...);
 
 CCommuFieldToCaptureState data_ov002_0212c8c0;

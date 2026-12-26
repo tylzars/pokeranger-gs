@@ -37,8 +37,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-typedef s32 (*FN)(...);
-
 extern const struct Unk0209bdb8 data_0209bdb8[3];
 const struct Unk0209bdb8 data_0209bdb8[3] = {
     {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};

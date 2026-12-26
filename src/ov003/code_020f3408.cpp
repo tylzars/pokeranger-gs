@@ -630,12 +630,3 @@ void CCapturePokemonManage::func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2) 
     } while (v1 != 0);
 }
 
-struct Unkov003_020f4274 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-};
-
-struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0);
-
-extern struct Unkov003_020f4274 data_ov003_0211bce4[5];

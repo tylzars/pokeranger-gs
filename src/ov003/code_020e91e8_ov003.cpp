@@ -44,8 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-struct Unkov003_0211e22c_18;
-
 const s32 data_ov003_021196f4[7][4] = {
     {0, 0, 1, 10}, {0, 0, 0, 0},        {5242930, 150, 1, 15}, {20, 0, 1, 15},
     {0, 0, 1, 10}, {327681, 15, 1, 15}, {1, 0, 0, 5},
@@ -75,16 +73,3 @@ void func_ov003_020e9238(Unkov003_020e9238 *a0) {
     a0->mUnk_54 = func_ov003_020e922c((s32 *) data_ov003_0211e658, ((CCapturePokeAssist *) a0)->func_v10());
 }
 
-struct Unkov003_020e9a88Z {
-    /* 0000 */ s32 pad_00[1];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 pad_08[4094];
-    /* 4000 */ s32 mUnk_4000;
-};
-
-struct Unkov003_020e9b44Z {
-    /* 00 */ u8 pad_00[0x4e];
-    /* 4e */ u8 mUnk_4e;
-};
-
-s32 func_ov003_020f8a2c(...);

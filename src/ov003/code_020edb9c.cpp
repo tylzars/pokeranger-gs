@@ -196,8 +196,6 @@ void CCapturePokemon::func_v27() {
     mUnk_2c38 = 0;
 }
 
-typedef s32 (*FN)(...);
-
 void CCapturePokemon::func_v28() {
     s32 *v1;
 
@@ -2241,41 +2239,6 @@ s32 func_ov003_020f24c0(struct Unkov003_020f24c0 *a0, s32 a1) {
     a0->mUnk_1e4 = 0;
     return 1;
 }
-
-class CC {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17();
-    virtual void func_v18();
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    virtual void func_v25();
-    virtual void func_v26();
-    virtual void func_v27();
-    virtual void func_v28();
-    virtual void func_v29();
-    virtual void func_v30(s32 a1, void *a2);
-};
 
 s32 CCapturePokemon::func_ov003_020f24fc() {
     s32 v1;

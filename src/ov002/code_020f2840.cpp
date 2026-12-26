@@ -26,8 +26,6 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_020422a4.h"
 
-s32 func_02044134(s32 a0, s32 a1, s32 a2);
-
 CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 
 void CFieldTargetObjectFlyingPlate::func_v2(s32 a1) {
@@ -159,16 +157,3 @@ void CFieldTargetObjectFlyingPlate::func_v39() {
 
 CFieldTargetObjectFlyingPlate::~CFieldTargetObjectFlyingPlate() {}
 
-struct RPoint_175 {
-    s32 x, y;
-};
-
-struct RRect_175 {
-    s32 x, y, w, h;
-    BOOL has(RPoint_175 *p) {
-        if (p->x >= x && p->x < x + w && p->y >= y && p->y < y + h) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};

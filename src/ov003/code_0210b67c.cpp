@@ -34,7 +34,6 @@
 #include "gx_inlines.h"
 #include "ov003/code_02102428.h"
 
-
 CSkyDirectionActor::CSkyDirectionActor() {
     mUnk_1d8 = 0;
     mUnk_1e6 = 0;
@@ -180,13 +179,8 @@ void CSkyDirectionActor::func_ov003_0210ba50() {
 
 CSkyDirectionActor::~CSkyDirectionActor() {}
 
-extern const u8 data_ov003_02119798[];
-
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
  Unkov003_0210bb3cE;
 
-typedef s32 (*FN)(...);
-
 inline CCsv2BinData::~CCsv2BinData() {}
 
-s32 func_0204f158(...);

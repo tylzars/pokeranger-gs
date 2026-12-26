@@ -15,11 +15,6 @@
 #include "ov027/code_020db65c_types.h"
 #include "ov002/code_02108724.h"
 
-extern const s32 data_ov027_020ea01c[];
-
-extern const s32 data_ov027_020ea034[];
-extern const s32 data_ov027_020ea064[];
-
 void func_ov027_020e30fc(struct Unkov027_020e30fcZ *a0) {
     s32 v1;
     u8 b20[100];

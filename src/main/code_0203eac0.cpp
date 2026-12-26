@@ -57,23 +57,6 @@
 
 CFieldCaptureLine data_020b6d20;
 
-struct Unk0203e714Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[7];
-};
-
-struct Unk0203e714Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[9];
-};
-
-extern s32 data_020a4750;
-extern s32 data_020b6d10;
-
 extern "C" char SDK_OVERLAY_OV004_ID[];
 
 extern "C" char SDK_OVERLAY_OV004_ID[];

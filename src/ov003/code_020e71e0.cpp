@@ -138,8 +138,6 @@ s32 CCaptureCircle::func_v2(s32 a1, UnkS32x2 *a2) {
     return 1;
 }
 
-typedef s32 (*FN)(...);
-
 static inline void func_ov003_020e7488_vtx16(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;

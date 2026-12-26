@@ -111,7 +111,3 @@ struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {
     return Unkov027_020e4408Y(v2, v3 + a1 % 0x33);
 }
 
-struct Unkov027_020e7060Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ Unkov027_020e7710Z mUnk_0c;
-};

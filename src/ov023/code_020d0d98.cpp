@@ -52,7 +52,6 @@
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02006ae4.h"
 
-
 void CWaterContext::func_v0() {
     CWaterContext *a0 = this;
     if ((a0->mUnk_1874 & 0x1000) == 0) {
@@ -209,8 +208,6 @@ s32 CWaterColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
     return 1;
 }
 
-typedef s32 (*FN)(...);
-
 void CWaterColorFilter::func_v3(IDrawableListener *a1) {
     if (mUnk_14 >> 0xc == 0) {
         return;
@@ -351,8 +348,6 @@ s32 func_ov023_020d1528(void) {
     data_ov023_020d9470.mUnk_1854 = data_ov023_020d9470.mUnk_1854 & ~4;
     return 0;
 }
-
-struct Unkov023_020daaa8B;
 
 s32 func_ov023_020d1544(UnkS32x3 *a0) {
     s32 v1;

@@ -92,43 +92,6 @@
 #include "code_02069274.h"
 #include "registers.h"
 
-struct Unkov003_021005ccY_2;
-
-struct Unkov003_021005ccX_2 {
-    /* 000 */ s32 pad_00[9];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 pad_30[3];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ u8 mUnk_48[0xc];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 pad_64[16];
-    /* 0a4 */ u8 mUnk_a4[0x30];
-    /* 0d4 */ u8 mUnk_d4[0x30];
-    /* 104 */ struct Unkov003_021005ccY_2 *mUnk_104;
-    /* 108 */ u8 mUnk_108[0x4];
-};
-
-struct Unkov003_02100a38T {
-    /* 000 */ s32 pad_00[71];
-    /* 11c */ s32 mUnk_11c;
-};
-
-extern CSkyEnvEffectManage data_ov003_02126334;
-extern CSkyEnemyObjectManage data_ov003_021263fc;
-extern CSkyShotObjectManage data_ov003_02126420;
-extern Unkov003_0211617c data_ov003_0212653c;
-
-struct Unk020b617c_52;
-
-typedef s32 (*FN)(...);
-
 Unkov003_02102004::Unkov003_02102004() {}
 
 Unkov003_02102004::~Unkov003_02102004() {}

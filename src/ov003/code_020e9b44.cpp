@@ -44,23 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-struct Unkov003_0211e22c_18;
-
-struct Unkov003_020e9238 {
-    /* 00 */ struct Unkov003_020e9238B *mUnk_00;
-    /* 04 */ u8 pad_04[0x50];
-    /* 54 */ s32 mUnk_54;
-};
-
-struct Unkov003_020e9238B;
-
-struct Unkov003_020e9a88Z {
-    /* 0000 */ s32 pad_00[1];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 pad_08[4094];
-    /* 4000 */ s32 mUnk_4000;
-};
-
 struct Unkov003_020e9b44Z {
     /* 00 */ u8 pad_00[0x4e];
     /* 4e */ u8 mUnk_4e;
@@ -102,8 +85,6 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     }
     return 0;
 }
-
-s32 func_ov003_020f8a2c(...);
 
 Unkov003_020ea56cV::Unkov003_020ea56cV() {
     mUnk_06 = 0;

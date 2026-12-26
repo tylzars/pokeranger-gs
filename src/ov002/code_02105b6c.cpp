@@ -32,16 +32,7 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-extern u8 data_ov002_02124614[];
-extern u8 data_ov002_02124620[];
-
 u8 data_ov002_0212463c[6] = "Leave";
-
-typedef s32 (*FN)(...);
-
-extern u8 data_ov002_0212462c[];
-
-extern u8 data_ov002_02124634[];
 
 extern u8 data_ov002_0212463c[];
 
@@ -56,9 +47,3 @@ s32 func_ov002_02105b6c(struct UnkStruct_02105a74 *a0) {
     return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), data_ov002_0212463c, 0);
 }
 
-extern u8 data_ov002_02124644[];
-
-extern u8 data_ov002_02120e2c[];
-extern u8 data_ov002_021246a0[];
-extern u8 data_ov002_02124710[];
-s32 func_ov002_020f63c8(...);

@@ -31,11 +31,6 @@ static inline BOOL func_ov002_020ef150_valid(Unk02012f04_2 *it) {
 
 CFieldTargetObjectSwitchPress::CFieldTargetObjectSwitchPress() {}
 
-struct Unkov002_020ef408B {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 (*mUnk_78)(...);
-};
-
 void CFieldTargetObjectSwitchPress::func_v2(s32 a1) {
     CFieldTargetObject *obj = this;
     obj->CActor::func_v2(a1);

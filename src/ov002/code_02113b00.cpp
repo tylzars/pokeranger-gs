@@ -147,14 +147,6 @@ void CCommuWaitingRoom::ReleaseResource() {
     }
 }
 
-extern u8 data_ov002_02120a18[];
-s32 func_ov002_020ea1a0(...);
-s32 func_02013ee8(...);
-s32 func_ov002_020dabec(...);
-s32 func_ov002_020ffacc(...);
-s32 func_ov002_020daedc(...);
-s32 func_ov002_020d8cd0(...);
-s32 func_ov002_0210b44c(...);
 s32 InitData(...);
 s32 func_02021968(...);
 s32 func_02021b1c(...);
@@ -264,6 +256,3 @@ void CCommuWaitingRoom::func_ov002_02114490() {
 
 void CCommuWaitingRoom::func_v14() {}
 
-typedef s32 (*FN)(...);
-s32 func_02058300(...);
-s32 func_ov002_02115438(...);

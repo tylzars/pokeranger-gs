@@ -26,8 +26,6 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_020422a4.h"
 
-s32 func_02044134(s32 a0, s32 a1, s32 a2);
-
 CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mUnk_924(0) {}
 
 s32 CFieldTargetObjectFallFloor::func_v30(s32 a1) {

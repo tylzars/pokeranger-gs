@@ -43,8 +43,6 @@
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
 
-s32 func_02000dec(...);
-
 static inline void func_02001798_inline(UnkU16x2 *d) {
     UnkU16x2 t __attribute__((aligned(4)));
     UnkU16x2 *p = &t;
@@ -370,8 +368,6 @@ CTouchPanel *UnkStruct_02001c9c::func_02001d9c() {
             return &mUnk_e0;
     }
 }
-
-extern Unk020a1e78 data_020a1e9c;
 
 CTouchPanelDirect *data_020aa18c;
 

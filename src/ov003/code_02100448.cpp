@@ -75,45 +75,6 @@
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"
 
-s32 _Znwm(...);
-
-struct Unkov003_020f4954 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov003_020feef4Z {
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-};
-
-typedef s32 (*FN)(...);
-s32 func_0205a868(...);
-
-struct Unkov003_020ff4b8V {
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-};
-
-extern CCommuCaptureCommandManage data_ov003_02122ae0;
-
-struct Unkov003_020ff918Z {
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-};
-
-s32 func_ov003_020ff8a8(...);
-
-struct Unkov003_020ffbd8Z {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0xa];
-};
-
 Unkov003_02100448 data_ov003_02122cd8;
 
 Unkov003_02100448::~Unkov003_02100448() {}

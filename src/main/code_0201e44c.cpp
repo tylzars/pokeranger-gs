@@ -19,8 +19,6 @@
 #include "main/code_0200910c.h"
 #include "main/code_02062d28.h"
 
-extern u8 data_020a2ea4[];
-
 UnkStruct_0201e44c::UnkStruct_0201e44c() {}
 
 UnkStruct_0201e44c::~UnkStruct_0201e44c() {}

@@ -2165,38 +2165,3 @@ s32 CFieldTargetClearState::func_ov002_020df634(s32 a1) {
     return (s8) (MATH_Rand16_i(&gRandContext, a1) - a1 / 2);
 }
 
-extern u8 data_ov002_02121014[];
-
-struct Unkov002_020df420B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-};
-
-struct Unkov002_02126158 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ void *mUnk_08;
-    /* 00c */ u8 pad_0c[0x48];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ u8 pad_58[0x8];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_64[0x8];
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ u8 pad_70[0x4];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ struct Unkov002_020df3acB **mUnk_78;
-    /* 07c */ u8 pad_7c[0x250];
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ u8 pad_2d0[0xd0];
-    /* 3a0 */ s32 mUnk_3a0;
-    /* 3a4 */ u8 pad_3a4[0x110];
-    /* 4b4 */ struct Unkov002_020df420B_2 mUnk_4b4[3];
-    /* 4f0 */ u8 pad_4f0[0x10];
-    /* 500 */ u8 mUnk_500;
-    /* 501 */ u8 pad_501[0x2a7];
-    /* 7a8 */ struct Unkov002_020ee804 *mUnk_7a8;
-    /* 7ac */ struct Unkov002_0211f668 *mUnk_7ac;
-};
-
-s32 func_0203f478(...);

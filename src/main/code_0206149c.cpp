@@ -56,22 +56,6 @@ s32 CSkyToFieldScene::func_v2() {
     return 1;
 }
 
-s32 func_0203f478(...);
-
-struct Unk02061940S {
-    s32 m28;
-    u8 m2c;
-    u8 m2d;
-    u8 pad2e;
-    u8 m2f;
-    u8 pad30;
-    u8 m31;
-    u8 m32;
-    u8 m33;
-    s32 pad34;
-    s32 m38[7];
-};
-
 const struct Unk0209c53c data_0209c53c[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
                                               {0xc, 0x180, 0x1c0, "sGetOffFly"},
                                               {0x36, 0x1a4, 0x12a, "sGetOffFly"},

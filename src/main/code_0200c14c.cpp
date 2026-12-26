@@ -116,8 +116,6 @@ s32 func_0200c1f8(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3) {
     return r;
 }
 
-typedef s32 (*FN)(...);
-
 class Unk0200c37cV {
 public:
     virtual void func_v0();

@@ -14,8 +14,6 @@ CCaptureBG data_020b7b38;
 
 extern "C" void func_02074c58(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
 
-typedef s32 (*FN)(...);
-
 s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     CBinaryFileLoadManage *v2;
     s32 v3;

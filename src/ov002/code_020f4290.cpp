@@ -54,23 +54,6 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-struct Unkov002_020f3dc4Pt {
-    s32 x, y;
-    ~Unkov002_020f3dc4Pt() {}
-};
-
-struct Unkov002_020f40bcY {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x4];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[10];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[16];
-};
-
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     if (mUnk_04_0) {
         mUnk_830 &= ~2;
@@ -753,4 +736,3 @@ s32 CFieldTargetObjectTreasureBox::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 
 CFieldTargetObjectTreasureBox::~CFieldTargetObjectTreasureBox() {}
 
-extern s32 data_ov002_02123c90[];

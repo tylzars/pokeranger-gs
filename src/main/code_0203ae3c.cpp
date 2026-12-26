@@ -25,35 +25,9 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-struct Unk0203a9c8Y {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 pad_04[10];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[16];
-};
-
-struct Unk0203a9c8X {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 pad_04[10];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[8];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 pad_60[7];
-};
-
 const u8 data_0209c27e[10] = {0, 0, 0, 0, 0, 0xf, 0, 0, 0, 0};
 const struct Unk0209bdd8 data_0209c288[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0},
                                              {0x10cc, 0x10cc, 0, 0x5, 0x1333, 0x1000, 0x1333, 0x1000, 0, 0}};
-
-typedef s32 (*FN)(...);
 
 CEnvEffectPokemonTeleport::CEnvEffectPokemonTeleport() {}
 

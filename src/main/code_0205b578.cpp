@@ -77,50 +77,9 @@
 #include "main/code_020064ac.h"
 #include "main/code_020620e8.h"
 
-s32 func_02058584(...);
-
-typedef s32 (*FN)(...);
-s32 func_0205b578(...);
-
-s32 func_020596a0(...);
-
-struct Unk0205aa00Z {
-    /* 00 */ s32 mUnk_00[10];
-};
-
-struct Unk0205af14X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[17];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ CActor mUnk_58[1];
-};
-
 typedef s32 (*FN)(...);
 
-struct Unk0205b16c {
-    /* 00 */ s32 pad_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x48];
-    /* 58 */ CActor mUnk_58[1];
-};
-
-struct Unk0205b424Z {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x1cc];
-};
-
-struct Unk0205b46c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x50];
-    /* 58 */ CActor mUnk_58[1];
-};
+typedef s32 (*FN)(...);
 
 CPlayerMapLocation::CPlayerMapLocation() {
     func_0205b5f8();

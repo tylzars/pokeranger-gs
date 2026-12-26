@@ -97,6 +97,3 @@ void CWaterEventState::func_v3() {}
 
 CWaterEventState::~CWaterEventState() {}
 
-struct Unk02008fb8B;
-
-struct Unk0206abb0;

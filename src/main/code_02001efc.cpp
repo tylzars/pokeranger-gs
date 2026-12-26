@@ -73,8 +73,6 @@ void Release(struct Unk02002038Z *a0) {
     a0->mUnk_08 = 0;
 }
 
-extern Unk020a1e78 data_020a1e9c;
-
 CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
 
 CBinaryFile::~CBinaryFile() {
@@ -89,15 +87,3 @@ void CBinaryFile::func_02002150() {
     Release((struct Unk02002038Z *) this);
 }
 
-struct Unk02002218 {
-    /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 pad_08[0x58];
-    /* 0060 */ struct Unk02002330 mUnk_60[12];
-    /* 0600 */ u8 pad_600[0x68];
-    /* 0668 */ u16 mUnk_668;
-    /* 066a */ u16 mUnk_66a;
-    /* 066c */ u8 pad_66c[0x6000];
-    /* 666c */ u8 mUnk_666c[0x64];
-    /* 66d0 */ s32 mUnk_66d0;
-};

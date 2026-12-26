@@ -34,8 +34,6 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020d6408_types.h"
 
-
-
 static inline s32 Contains(Unkov002_02105590 *a0, Unk020031ac *a2) {
     s32 x0 = a0->mUnk_00;
     s32 x = a2->mUnk_00;
@@ -243,8 +241,6 @@ s32 func_ov002_02105a28(struct Unkov002_02105a28 *a0, s32 a1, s32 a2, s32 a3, s3
     return a5;
 }
 
-typedef s32 (*FN)(...);
-
 s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
     CBinaryFileLoadManage *v1;
 
@@ -257,18 +253,5 @@ s32 func_ov002_02105aac(void *a0) {
     ((CBinaryFile *) a0)->func_02002150();
     return 1;
 }
-
-extern u8 data_ov002_0212462c[];
-
-extern u8 data_ov002_02124634[];
-
-extern u8 data_ov002_0212463c[];
-
-extern u8 data_ov002_02124644[];
-
-extern u8 data_ov002_02120e2c[];
-extern u8 data_ov002_021246a0[];
-extern u8 data_ov002_02124710[];
-s32 func_ov002_020f63c8(...);
 
 UnkStruct_02105938 data_ov002_02129940;

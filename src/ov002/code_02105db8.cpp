@@ -77,23 +77,7 @@
 
 CFieldUpper data_ov002_02129980;
 
-extern u8 data_ov002_02124614[];
-extern u8 data_ov002_02124620[];
-
 typedef s32 (*FN)(...);
-
-extern u8 data_ov002_0212462c[];
-
-extern u8 data_ov002_02124634[];
-
-extern u8 data_ov002_0212463c[];
-
-extern u8 data_ov002_02124644[];
-
-extern u8 data_ov002_02120e2c[];
-extern u8 data_ov002_021246a0[];
-extern u8 data_ov002_02124710[];
-s32 func_ov002_020f63c8(...);
 
 CFieldNpc::CFieldNpc() : mUnk_834(0), mUnk_838(0) {
     mUnk_7fc = -0xe;
@@ -710,8 +694,6 @@ void CFieldUpperNormal::func_v4() {
 }
 
 struct Unk02040ec4;
-s32 _Znwm(...);
-struct Unk02040ec4 *func_02040ec4(...);
 
 struct Unk02040ec4 {
     /* 00 */ void *mUnk_00;

@@ -87,29 +87,6 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_021198c8.h"
 
-struct Unkov003_020f8eacS;
-
-extern u8 data_ov003_0211c1b0[];
-
-struct Unkov003_020f967cZ;
-
-struct Unkov003_020f967cY {
-    /* 000 */ struct Unkov003_020f967cZ *mUnk_00;
-    /* 004 */ s32 pad_04[8];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[32];
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 pad_ac[1];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0x4c];
-    /* 13c */ s32 mUnk_13c;
-};
-
-struct Unkov003_020f967cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 CCaptureNormalState::CCaptureNormalState() {}
 
 CCaptureNormalState data_ov003_0212250c;
@@ -214,53 +191,4 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
 void CCaptureNormalState::func_v4(Unkov003_020f953cY *a1) {}
 
 void CCaptureNormalState::func_v3() {}
-
-struct Unkov003_020fac58 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_020fada0 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov003_020fafd8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unk020b7b38_3 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ u8 mUnk_0c[0x14];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Unk0200bb78B *mUnk_24;
-    /* 028 */ struct Unk020b7c7c mUnk_28;
-    /* 07c */ u8 pad_7c[0x28];
-    /* 0a4 */ u8 mUnk_a4[0x80];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s16 mUnk_12c;
-    /* 12e */ u8 mUnk_12e;
-    /* 12f */ u8 mUnk_12f;
-    /* 130 */ u8 mUnk_130;
-    /* 131 */ u8 pad_131[0x1];
-    /* 132 */ u16 mUnk_132;
-};
-
-struct Unkov003_020d37d0 {
-    /* 000 */ class CCaptureContext *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ class CCaptureUpper *mUnk_08;
-    /* 00c */ u8 pad_0c[0xa0];
-    /* 0ac */ u8 mUnk_ac;
-    /* 0ad */ u8 pad_ad[0x1f];
-    /* 0cc */ struct Unk020b7b38_3 mUnk_cc;
-    /* 200 */ s32 mUnk_200;
-};
-
-struct Unk020aa2d4_7;
 

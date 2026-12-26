@@ -26,8 +26,6 @@
 #include "code_02079c48.h"
 #include "code_020778d4.h"
 
-extern Unk020a1e78 data_020a1e9c;
-
 CBinaryFileLoadManage::CBinaryFileLoadManage() {
     mUnk_04 = 0;
     mUnk_08 = 0;

@@ -218,8 +218,6 @@ void func_02007c28(struct Unk02007b08 *a0) {
     func_02008a6c(a0, 4);
 }
 
-typedef s32 (*FN)(...);
-
 s32 func_02007c64(struct Unk02007b08 *a0) {
     s32 v1;
     s32 v2;

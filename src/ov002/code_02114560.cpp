@@ -126,20 +126,6 @@
 #include "main/code_0205787c.h"
 #include "main/code_020596a0.h"
 
-s32 func_02044610(...);
-
-extern u8 data_ov002_02120a18[];
-s32 func_ov002_020ea1a0(...);
-s32 func_02013ee8(...);
-s32 func_ov002_020dabec(...);
-s32 func_ov002_020ffacc(...);
-s32 func_ov002_020daedc(...);
-s32 func_ov002_020d8cd0(...);
-s32 func_ov002_0210b44c(...);
-s32 InitData(...);
-s32 func_02021968(...);
-s32 func_02021b1c(...);
-
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
 void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
@@ -632,11 +618,6 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
 
 typedef s32 (*FN)(...);
 
-struct E02115970 {
-    u8 pad_00[0x34];
-    u8 mUnk_34;
-    u8 pad_35[0xb];
-};
 struct O02115970 {
     u8 pad_0000[0x57b4];
     u8 mUnk_57b4;
@@ -891,9 +872,6 @@ l1:
     mUnk_98 = 7;
     return 1;
 }
-
-void func_02057a94(s32 a0);
-void func_02057ad0(void);
 
 s32 CCommuWaitingRoomState::func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
     s32 v1;

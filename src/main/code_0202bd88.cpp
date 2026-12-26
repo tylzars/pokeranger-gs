@@ -43,21 +43,6 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-struct Unk0202b3ecY {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 typedef s32 (*FN)(...);
 
 CEnvEffectLenzFlare::CEnvEffectLenzFlare() {
@@ -576,31 +561,7 @@ typedef s32 (*FN)(...);
 
 extern const struct Unk0209bdb8 data_0209bf68;
 
-s32 func_02029298(...);
-s32 func_0202da6c(...);
+typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-extern const u8 data_0209bf74[];
-extern const u8 data_0209bf75[];
-extern const u8 data_0209bf76[];
-extern const u8 data_0209bf77[];
-extern const u8 data_0209bf90[];
-extern const u8 data_0209bfb0[];
-extern const u8 data_0209bfd0[];
-extern const u8 data_0209bfd4[];
-extern const u8 data_0209bfd8[];
-extern const u8 data_0209bfdc[];
-extern const u8 data_0209bfe0[];
-
-extern const u8 data_0209bf7c[];
-extern const u8 data_0209bf80[];
-extern const u8 data_0209bf82[];
-extern const u8 data_0209bf84[];
-
-typedef s32 (*FN)(...);
-
-extern const u8 data_0209bff8[];
-extern const u8 data_0209bffc[];
-extern const u8 data_0209bffe[];
-extern const u8 data_0209c000[];

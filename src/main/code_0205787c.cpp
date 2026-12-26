@@ -151,13 +151,3 @@ void func_02057ad0(void) {
     data_020bd31c = 0;
 }
 
-s32 func_02058584(...);
-
-typedef s32 (*FN)(...);
-s32 func_0205b578(...);
-
-s32 func_020596a0(...);
-
-struct Unk0205aa00Z {
-    /* 00 */ s32 mUnk_00[10];
-};

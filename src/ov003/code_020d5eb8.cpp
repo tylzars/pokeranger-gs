@@ -55,8 +55,6 @@
 #include "ov002/code_020dcee0.h"
 #include "ov003/code_021198c8.h"
 
-extern u8 data_ov003_0211ac8c[];
-
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
 CCaptureUpperNormalScreen::~CCaptureUpperNormalScreen() {}
@@ -482,11 +480,6 @@ struct Unkov003_020d6c44Y {
 
 struct Unkov003_020d6c44X {
     /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov003_020d6c44V {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ u16 mUnk_3c;
 };
 
 // non-matching: regs

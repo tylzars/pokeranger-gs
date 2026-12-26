@@ -61,33 +61,11 @@
 #include "main/code_0204fea8.h"
 #include "ov003/code_020da4c8.h"
 
-s32 func_ov003_020e4aec(Unkov003_020e45d8 *a0);
-
-struct Unkov003_020e4cb0 {
-    /* 00 */ struct Unkov003_020e4cb0B *mUnk_00[8];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
-
-struct Unkov003_020e4cb0B {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
-};
-
-struct Unkov003_020e5758B {
-    /* 0 */ struct UnkS32x2 mUnk_00;
-    /* 8 */ struct UnkS32x2 mUnk_08;
-};
-
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
 
 CNCGRFile data_ov003_0211e5bc;
 CNCLRFile data_ov003_0211e5a0;
-
-struct Unk02052954_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 typedef s32 (*FN)(...);
 
@@ -95,74 +73,6 @@ const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x11
 const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 u8 data_ov003_0211e57c[12];
 u8 data_ov003_0211e5d8[128];
-
-struct Quad6550 {
-    s32 x0;
-    s32 y0;
-    s32 x1;
-    s32 y1;
-};
-struct Half6550 {
-    s32 x;
-    s32 y;
-};
-struct Trail6550 {
-    u8 pad_00[4];
-    u32 mUnk_04;
-    s32 mUnk_08;
-    u32 mUnk_0c;
-    u8 pad_10[0x10];
-    Quad6550 *mUnk_20;
-    Half6550 *mUnk_24;
-    u8 pad_28[0x21];
-    u8 mUnk_49;
-    u8 pad_4a[2];
-    s32 mUnk_4c;
-    u8 pad_50[8];
-    s32 mUnk_58;
-};
-
-struct Img6200 {
-    u8 pad_00[4];
-    s32 mUnk_04;
-    u8 pad_08[4];
-    s32 mUnk_0c;
-};
-struct Pltt6200 {
-    s32 mUnk_00;
-    s32 mUnk_04;
-};
-struct Tex6200 {
-    u8 pad_00[0xc];
-    u32 mUnk_0c;
-    u8 pad_10[8];
-    Pltt6200 *mUnk_18;
-    u8 pad_1c[4];
-    Img6200 **mUnk_20;
-};
-struct Ref6200 {
-    u8 pad_00[0x4c];
-    s32 mUnk_4c;
-};
-struct Trail6200 {
-    u8 pad_00[4];
-    u32 mUnk_04;
-    s32 mUnk_08;
-    u32 mUnk_0c;
-    u8 pad_10[0x10];
-    Quad6550 *mUnk_20;
-    Half6550 *mUnk_24;
-    u8 pad_28[0x24];
-    s32 mUnk_4c;
-    u8 pad_50[4];
-    u16 mUnk_54;
-    u16 pad_56;
-    s32 mUnk_58;
-    Tex6200 *mUnk_5c;
-    Ref6200 *mUnk_60;
-};
-
-extern const u8 data_ov003_02119654[];
 
 struct Unkov003_020e69f0Z {
     /* 00 */ s32 pad_00[1];

@@ -315,8 +315,6 @@ void CEnvEffectAvalanche::func_020319ac() {
     G3_MtxMode(1);
 }
 
-typedef s32 (*FN)(...);
-
 void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
     struct Unk020320b8 *v1;
     s32 v2;

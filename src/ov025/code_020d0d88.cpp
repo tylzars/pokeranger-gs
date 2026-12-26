@@ -719,57 +719,7 @@ struct Unk020108b8_11 *func_ov025_020d1520(Unk020c15a8_12 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-extern u8 data_ov025_020d2a24[];
-s32 func_0204f158(...);
-
-struct Unkov025_020d18c8Z {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[4];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[66];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[2];
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 pad_1e4[2];
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ s32 pad_200[246];
-    /* 5d8 */ s32 mUnk_5d8;
-    /* 5dc */ s32 mUnk_5dc;
-};
-
-struct Unkov025_020d18c8Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 CDoubleScreenObjectManage data_ov025_020d2f1c;
 
 class ScriptRunner;
 
-struct Unkov025_020d21f8Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
-struct Unkov025_020d24b4Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02[0x4];
-};
-
-struct Unkov025_020d24b4Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ struct Unkov025_020d24b4Z mUnk_04[3];
-    /* 16 */ u16 mUnk_16;
-};
-
-typedef s32 (*FN)(...);

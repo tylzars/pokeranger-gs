@@ -760,14 +760,6 @@ void CSkyContext::func_ov003_02101d48(s32 a1) {
 
 CSkyContext::~CSkyContext() {}
 
-typedef s32 (*FN)(...);
-
-struct Unkov003_02102218B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 static inline void func_ov003_021023c8_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
     struct Unk020bd508 *p = &data_020bd508;
     u16 v1 = p->mUnk_02;

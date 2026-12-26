@@ -79,27 +79,9 @@
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_0201ab68.h"
 
-extern s32 data_ov026_020e69c4[];
-s32 func_ov026_020ddc28(...);
-
-struct Unkov026_020df464Y {
-    /* 0000 */ s32 pad_00[1725];
-    /* 1af4 */ s32 mUnk_1af4[1];
-    /* 1af8 */ s32 mUnk_1af8[176];
-    /* 1db8 */ s32 mUnk_1db8[1];
-    /* 1dbc */ s32 mUnk_1dbc[1];
-};
-
-struct Unkov026_020dfd88Z {
-    /* 0000 */ s32 pad_00[2289];
-    /* 23c4 */ s32 mUnk_23c4;
-};
-
 s32 func_020624e4(...);
 s32 func_020445fc(...);
 s32 func_ov026_020e0d40(...);
-
-typedef s32 (*FN)(...);
 
 s32 func_ov026_020defc4(...);
 

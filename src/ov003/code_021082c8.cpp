@@ -90,11 +90,6 @@
 #include "main/code_0201c000.h"
 #include "ov003/code_020fb4a8.h"
 
-typedef s32 (*FN)(...);
-
-extern u8 data_ov003_0211cde4[];
-extern u8 data_ov003_0211cfc8[];
-
 CSkyMenuState data_ov003_021258dc;
 
 CSkyMenuState::CSkyMenuState() {}
@@ -612,19 +607,3 @@ void CSkyMenuState::func_ov003_0210945c() {
 
 CSkyMenuState::~CSkyMenuState() {}
 
-struct Unkov003_021095c4B {
-    /* 0000 */ u8 pad_00[0xdf4];
-    /* 0df4 */ CSkyUpper mUnk_df4;
-    /* 0e08 */ u8 pad_e08[0x15a8];
-    /* 23b0 */ struct Unkov003_021095c4D *mUnk_23b0;
-};
-
-struct Unkov003_021095c4D {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ struct Unkov003_020d52bc mUnk_60;
-    /* 88 */ u8 pad_88[0x4];
-    /* 8c */ struct Unkov003_020fb8a8C mUnk_8c;
-};
-
-s32 func_02021c7c(...);
-s32 func_02021b1c(...);

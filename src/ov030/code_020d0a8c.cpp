@@ -269,8 +269,6 @@ void CSignMemoListState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
     }
 }
 
-typedef s32 (*FN)(...);
-
 void CSignMemoListState::func_v5(struct Unkov030_020d05e0 *a1) {
     u32 v4;
     CSignMemoWindow *v3;

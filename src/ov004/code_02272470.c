@@ -26,10 +26,7 @@ void DWC_Auth_Abort(void);
 void DWC_Http_Abort(struct Http *a0);
 void DWC_Auth_Destroy(void);
 void ReleaseHttp(struct Http *a0);
-s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3);
 s32 strcmp(const char *a0, const char *a1);
-int strncmp(const char *left, const char *right, u32 count);
-char *strstr(const char *a0, const char *a1);
 
 u32 DWC_Netcheck_Create(DWCNetcheckParam *a0) {
     void *(*v1)() = a0->mAlloc;

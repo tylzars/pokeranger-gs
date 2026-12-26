@@ -66,17 +66,3 @@ void func_02001ee0(void) {
         (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 2;
 }
 
-extern Unk020a1e78 data_020a1e9c;
-
-struct Unk02002218 {
-    /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 pad_08[0x58];
-    /* 0060 */ struct Unk02002330 mUnk_60[12];
-    /* 0600 */ u8 pad_600[0x68];
-    /* 0668 */ u16 mUnk_668;
-    /* 066a */ u16 mUnk_66a;
-    /* 066c */ u8 pad_66c[0x6000];
-    /* 666c */ u8 mUnk_666c[0x64];
-    /* 66d0 */ s32 mUnk_66d0;
-};

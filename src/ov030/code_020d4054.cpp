@@ -44,11 +44,6 @@
 
 CSignMemoOverwriteState data_ov030_020f1d9c;
 
-struct Unkov030_020d3a38S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 CSignMemoOverwriteState::CSignMemoOverwriteState() {}
 
 void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
@@ -230,16 +225,6 @@ void CSignMemoOverwriteState::func_v17() {
 }
 
 CSignMemoOverwriteState::~CSignMemoOverwriteState() {}
-
-struct Unkov030_020d4990T {
-    /* 000 */ s32 pad_00[770];
-    /* c08 */ s32 mUnk_c08;
-};
-
-struct Unkov030_020d4990S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
 
 struct Unkov030_020d5088B {
     /* 00 */ s32 mUnk_00;

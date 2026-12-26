@@ -58,31 +58,11 @@
 #include "main/code_020064ac.h"
 #include "code_02094ec4.h"
 
-struct Unkov003_02107494V;
-
-struct Unkov003_02107494U {
-    /* 0000 */ struct Unkov003_02107494V *mUnk_00;
-    /* 0004 */ s32 pad_04[4093];
-    /* 3ff8 */ s32 mUnk_3ff8;
-    /* 3ffc */ s32 mUnk_3ffc;
-    /* 4000 */ struct Unkov003_02107494W mUnk_4000;
-};
-
-struct Unkov003_02107494T {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
 CSkyCaptureAfterState::CSkyCaptureAfterState() {
     mUnk_08 = 0;
 }
 
 CSkyCaptureAfterState data_ov003_02125858;
-
-typedef s32 (*FN)(...);
 
 static inline Unk0200da64C *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
     Unk0200da64C *v1 = a0->mUnk_14[a1].mUnk_08;
@@ -206,5 +186,3 @@ void CSkyCaptureAfterState::func_v3() {}
 
 CSkyCaptureAfterState::~CSkyCaptureAfterState() {}
 
-extern u8 data_ov003_0211cde4[];
-extern u8 data_ov003_0211cfc8[];

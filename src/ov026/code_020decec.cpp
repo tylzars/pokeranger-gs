@@ -68,9 +68,6 @@
 #include "ov026/code_020df074.h"
 #include "main/code_0205c000.h"
 
-extern s32 data_ov026_020e69c4[];
-s32 func_ov026_020ddc28(...);
-
 CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mUnk_04 = 0;
     mUnk_08 = 0;

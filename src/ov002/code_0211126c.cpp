@@ -40,60 +40,6 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-struct Unkov002_0210ec20 {
-    /* 000 */ u8 pad_00[0xe6c];
-    /* e6c */ u8 mUnk_e6c[0xac];
-    /* f18 */ s32 mUnk_f18;
-    /* f1c */ s32 mUnk_f1c;
-    /* f20 */ u8 pad_f20[0x10];
-    /* f30 */ s32 mUnk_f30;
-};
-
-struct Unkov002_0210dc4c {
-    /* 0000 */ struct Unkov002_02110c74B *mUnk_00;
-    /* 0004 */ u8 pad_04[0xac];
-    /* 00b0 */ u8 mUnk_b0[0xf50];
-    /* 1000 */ struct Unkov002_0210ec20 mUnk_1000;
-    /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ u8 pad_1f38[0x4];
-    /* 1f3c */ struct Unkov002_020ed510 *mUnk_1f3c;
-    /* 1f40 */ u8 pad_1f40[0x28];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ s16 mUnk_1f6a;
-    /* 1f6c */ u8 pad_1f6c[0x8];
-    /* 1f74 */ struct Unk0203fdd8 mUnk_1f74;
-    /* 1f80 */ u8 pad_1f80[0x3fc];
-    /* 237c */ s32 mUnk_237c;
-    /* 2380 */ u8 pad_2380[0x20];
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ u8 pad_23a4[0x90];
-    /* 2434 */ s32 mUnk_2434;
-};
-
-struct Unkov002_02110c74B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0xc];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02110c74Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02110c74Y {
-    /* 000 */ struct Unkov002_02110c74Z *mUnk_00;
-    /* 004 */ s32 pad_04[48];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[498];
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-};
-
-typedef s32 (*FN)(...);
-
 void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -214,33 +160,5 @@ void CCommuFieldGameOverState::func_v4(CFieldContext *a1) {
 void CCommuFieldGameOverState::func_v3() {}
 
 CCommuFieldGameOverState::~CCommuFieldGameOverState() {}
-
-struct Unkov002_02111658E {
-    /* 00 */ u8 pad_00[0x9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x11];
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x12];
-};
-
-struct Unkov002_02111658D {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 pad_09[0x63];
-    /* 06c */ struct Unkov002_02111658E mUnk_6c[4];
-    /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
-};
-
-struct Unkov002_02111658G {
-    /* 0000 */ u8 pad_00[0x238c];
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-};
 
 CCommuFieldGameOverState data_ov002_0212c89c;

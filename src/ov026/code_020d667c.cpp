@@ -68,12 +68,6 @@
 #include "main/code_02001de8.h"
 #include "ov026/code_020e606c.h"
 
-extern const s32 data_ov026_020e5d00[44];
-
-extern const s32 data_ov026_020e5db0[50];
-
-extern const s32 data_ov026_020e5e78[125];
-
 struct Unk0200b8f8_14 {
     /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -114,15 +108,6 @@ struct Unk0201a5f8_15 {
     /* dc */ s32 mUnk_dc;
     /* e0 */ s32 mUnk_e0;
 };
-
-struct Unkov026_020d54d0X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[0x1];
-    /* 32 */ u8 mUnk_32;
-};
-
-void func_ov026_020d5d28(CMultiPlayPartnerSelectScene *a0, s32 a1);
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
     mUnk_04 = 0;

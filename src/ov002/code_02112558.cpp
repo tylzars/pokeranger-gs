@@ -49,8 +49,6 @@
 
 inline CFieldTargetLine::~CFieldTargetLine() {}
 
-s32 func_ov002_02111fec(...);
-
 void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
     CFieldContext *a1 = (CFieldContext *) param_1;
     CActor *a2 = (CActor *) param_2;

@@ -38,43 +38,6 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 
-struct Unkov002_020edc20_3 {
-    /* 000 */ struct Unkov002_020edc20B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x1c];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x104];
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ u8 pad_130[0x4b0];
-    /* 5e0 */ struct Unkov002_020efc54B *mUnk_5e0;
-    /* 5e4 */ u8 pad_5e4[0x220];
-    /* 804 */ Unkov002_020ec880B mUnk_804;
-    /* 814 */ u8 pad_814[0xc];
-    /* 820 */ s32 mUnk_820;
-    /* 824 */ s32 mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ s32 mUnk_834;
-    /* 838 */ u8 pad_838[0x8];
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c[6];
-    /* 874 */ u8 mUnk_874;
-    /* 875 */ u8 mUnk_875;
-    /* 876 */ u16 mUnk_876;
-    /* 878 */ u8 pad_878[0xa8];
-    /* 920 */ struct Unkov002_020edc20C *mUnk_920;
-    /* 924 */ u8 pad_924[0x4];
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-};
-
 struct P020f1a {
     s32 x, y;
 };
@@ -172,16 +135,3 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     return v1;
 }
 
-struct RPoint_175 {
-    s32 x, y;
-};
-
-struct RRect_175 {
-    s32 x, y, w, h;
-    BOOL has(RPoint_175 *p) {
-        if (p->x >= x && p->x < x + w && p->y >= y && p->y < y + h) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};

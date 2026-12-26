@@ -96,80 +96,7 @@ s32 ExecInstructions(...);
 
 typedef s32 (*FN)(...);
 
-struct Unk020de5fcObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual struct Unk020fa76c *v11();
-};
-struct Unk020de5fcEl {
-    struct Unk020fa76c p0, p1, p2;
-    u8 pad[0x10];
-};
-struct Unk020de5fcSub {
-    u8 pad[0x38];
-    s32 mUnk_38;
-    u8 pad3c[0x24];
-    struct Unk020de5fcEl el[4];
-};
-struct Unk020de5fcThis {
-    u8 pad[0x78];
-    struct Unk020de5fcObj *mUnk_78[4];
-    u8 pad88[0x2c8];
-    struct Unk020de5fcSub mUnk_350;
-    u8 pad450[0x56c - 0x350 - sizeof(struct Unk020de5fcSub)];
-    struct Unk020fa76c mUnk_56c;
-    u8 pad574[0x238];
-    struct Unk020de5fcObj *mUnk_7ac;
-};
-
-struct Unkov002_020defd4Pos {
-    s32 v[2];
-};
-
 inline CFieldTargetLine::~CFieldTargetLine() {}
-
-struct func_ov002_020df450_pair {
-    u16 mUnk_00;
-    u16 mUnk_02;
-};
-extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
-
-struct func_ov002_020df450_entry {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0xe];
-};
-
-struct func_ov002_020df450_range {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-};
-
-struct func_ov002_020df450_sub {
-    /* 000 */ u8 pad_000[0x70];
-    /* 070 */ struct Unk020031ac mUnk_70[3][5];
-    /* 0e8 */ u8 pad_0e8[0x8];
-    /* 0f0 */ struct func_ov002_020df450_entry mUnk_f0[6];
-    /* 198 */ u8 pad_198[0x1b];
-    /* 1b3 */ u8 mUnk_1b3;
-    /* 1b4 */ u8 pad_1b4[0x60];
-    /* 214 */ struct func_ov002_020df450_range mUnk_214;
-};
 
 extern u8 data_ov002_02121014[];
 
@@ -321,7 +248,5 @@ void CFieldToCaptureStateP::func_v0(CFieldContext *a1) {
     CFieldToCaptureState::func_v0(a1);
     data_020b797c.mUnk_70 = 0;
 }
-
-s32 func_0203f478(...);
 
 Unkov002_02128ae0 data_ov002_02128ae0;

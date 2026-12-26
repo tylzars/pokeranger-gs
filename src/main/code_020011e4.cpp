@@ -27,8 +27,6 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 
-s32 func_02000dec(...);
-
 CPadKey::CPadKey() {
     func_0200126c();
 }
@@ -107,7 +105,3 @@ void CPadKeyEmulator::func_v2() {
     CPadKey::func_v2();
 }
 
-struct Unk020015b8F {
-    u8 b0 : 1;
-    u8 b1 : 1;
-};

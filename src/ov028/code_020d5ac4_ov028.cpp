@@ -487,8 +487,6 @@ s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
     return mUnk_e1f0;
 }
 
-typedef s32 (*FN)(...);
-
 void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
     IDrawableListener *p1 = a1;
     CDemoLargeBmpMapLayerPlane *v1;

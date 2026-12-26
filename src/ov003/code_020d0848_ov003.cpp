@@ -42,37 +42,6 @@
 
 CCaptureCommandManage data_ov003_0211df3c;
 
-extern u8 data_ov003_0211de34[];
-
-struct T6 {
-    struct UnkU16x2 p[6];
-};
-
-struct Unkov003_020d02dc {
-    /* 00 */ struct Unkov003_020d02dcB *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ CCaptureState *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov003_020d02dcB;
-
-struct Unkov003_02122498B;
-
-extern u8 data_ov003_0211a78c[];
-extern struct Unkov003_02122498B *data_ov003_02122498;
-extern struct Unkov003_02122498B *data_ov003_0212250c;
-
-extern struct Unkov003_02122498B *data_ov003_02122518;
-extern struct Unkov003_02122498B *data_ov003_02122524;
-extern struct Unkov003_02122498B *data_ov003_02122538;
-extern struct Unkov003_02122498B *data_ov003_02122544;
-extern struct Unkov003_02122498B *data_ov003_02122560;
-extern struct Unkov003_02122498B *data_ov003_02122680;
-extern struct Unkov003_02122498B *data_ov003_021227ac;
-extern struct Unkov003_02122498B *data_ov003_021227ec;
-extern struct Unkov003_02122498B *data_ov003_02122810;
-
 void CCaptureCommandManage::func_ov003_020d0848() {
     CCaptureCommandManage *v1;
     s32 i __attribute__((aligned(4)));

@@ -32,21 +32,6 @@
 #include "registers.h"
 #include "main/code_02023f64.h"
 
-struct Unk02031444W {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct UnkS32x2 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[7];
-    /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
-    /* 3c */ struct Unk020305c4 *mUnk_3c[4];
-    /* 4c */ s32 pad_4c[1];
-    /* 50 */ struct Unk020292c4B *mUnk_50[4];
-    /* 60 */ struct UnkS32x2 *mUnk_60[4];
-};
-
-s32 func_02031c6c(...);
-
 typedef s32 (*FN)(...);
 
 CEnvEffectGimickStorm::CEnvEffectGimickStorm() {

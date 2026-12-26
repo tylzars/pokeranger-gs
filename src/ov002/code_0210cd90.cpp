@@ -78,16 +78,6 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020f99b4.h"
 
-typedef s32 (*FN)(...);
-
-struct Unk020127bc_2 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
     if (a) {
         a->~CCommuIcon();

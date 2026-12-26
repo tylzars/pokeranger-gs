@@ -67,9 +67,6 @@
 #include "main/code_0205dd9c.h"
 #include "ov026/code_020df074.h"
 
-extern s32 data_ov026_020e69c4[];
-s32 func_ov026_020ddc28(...);
-
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     struct UnkS32x2 *v2;
     struct UnkS32x2 *v1;

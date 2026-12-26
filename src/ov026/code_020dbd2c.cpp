@@ -59,8 +59,6 @@
 #include "ov026/code_020de1a8.h"
 #include "code_02076ecc.h"
 
-s32 func_ov026_020daad0(...);
-
 CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mUnk_2414 = 0;
     mUnk_2418 = 0;
@@ -179,8 +177,3 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     } while (v1 >= 0);
 }
 
-struct Unkov026_020d22f0 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[0x4];
-};

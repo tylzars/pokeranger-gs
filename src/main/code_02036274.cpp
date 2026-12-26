@@ -34,11 +34,7 @@
 #include "main/code_02039e60.h"
 #include "main/code_02037054.h"
 
-extern const u8 data_0209c130[10];
-
 typedef s32 (*FN)(...);
-
-extern const u8 data_0209c146[];
 
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
@@ -124,10 +120,6 @@ CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
 
 typedef s32 (*FN)(...);
 
-extern const struct Unk0209bdb8 data_0209c150[2];
-extern const struct Unk0209bdd8 data_0209c164[2];
-
-s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);

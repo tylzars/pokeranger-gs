@@ -36,14 +36,6 @@
 #include "main/code_02062d28.h"
 #include "main/code_0201fd68.h"
 
-s32 func_0203eb9c(...);
-
-typedef s32 (*FN)(...);
-extern u8 data_020a2ef8[];
-extern u8 data_020a2f08[];
-
-extern u8 data_020a2eec[];
-
 CScriptData::CScriptData() {}
 
 CScriptData::~CScriptData() {}
@@ -61,7 +53,5 @@ ScriptBlock *func_02021700(CScriptData *a0) {
     }
     return v1;
 }
-
-s32 func_02021af8(...);
 
 UnkStruct_020b617c data_020b617c;

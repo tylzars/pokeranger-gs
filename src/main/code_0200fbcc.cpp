@@ -412,9 +412,3 @@ void func_020102e8(struct Unk0200f478 *a0) {
     a0->mUnk_00 = 0;
 }
 
-struct Unk0200fe58C_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};

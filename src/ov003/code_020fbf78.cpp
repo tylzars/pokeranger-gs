@@ -69,21 +69,6 @@
 #include "main/code_020596a0.h"
 #include "ov003/code_021198c8.h"
 
-struct Unkov003_020fb6d0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_020fb78cB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ class CCaptureUpper *mUnk_08;
-    /* 0c */ u8 pad_0c[0x54];
-    /* 60 */ struct Unkov003_020d52bc mUnk_60;
-    /* 88 */ u8 pad_88[0x4];
-    /* 8c */ s16 mUnk_8c;
-};
-
-extern u8 data_ov003_0211c4e8[];
 s32 func_02021c7c(...);
 s32 func_02021b1c(...);
 
@@ -268,7 +253,6 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     return 0;
 }
 
-extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);
 s32 func_02021c7c(...);

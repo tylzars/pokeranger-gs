@@ -1101,8 +1101,6 @@ s32 CCaptureStylerLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
     return 1;
 }
 
-typedef s32 (*FN)(...);
-
 const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63,
                                     0xf0, 0x7f, 0x10, 0x7f, 0x10, 0x7e, 0x18, 0x7e, 0x1f, 0x7e, 0x1f, 0x62};
 
@@ -1385,24 +1383,3 @@ s32 CCaptureStylerLine::func_v7() {
     return v1 > 0 ? v1 - 1 << 0xf : 0;
 }
 
-struct Unkov003_020e69f0Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov003_020e69f0X {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov003_020e69f0Z *mUnk_04;
-    /* 008 */ struct UnkS32x2 *mUnk_08;
-    /* 00c */ s32 pad_0c[12];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 pad_40[6];
-    /* 058 */ s32 mUnk_58;
-};
-
-extern u8 data_ov003_0211e5d8[];

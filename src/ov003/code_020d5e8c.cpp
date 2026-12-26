@@ -33,8 +33,6 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 
-extern u8 data_ov003_0211ac8c[];
-
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
