@@ -237,7 +237,7 @@ void CCapturePlayer::func_ov003_020dd640() {
     }
     v7 = mUnk_44b0;
     if (v7 != 0) {
-        delete (UnkStruct_0205aec4 *) v7;
+        delete v7;
         mUnk_44b0 = 0;
     }
     mUnk_273c.func_ov003_020e92f4();
