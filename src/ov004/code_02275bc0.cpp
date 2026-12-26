@@ -86,19 +86,18 @@ s32 func_ov004_02275d28(void) {
     if (v1 == 0) {
         return (s32) &data_ov004_022ef470;
     }
-    v2 = (v1)->mUnk_10;
+    v2 = v1->mUnk_10;
     switch (v2) {
         case 1:
-            (v1)->mAcState = 0;
+            v1->mAcState = 0;
             v3 = func_ov004_0226f830();
             data_ov004_022ef470.mInetControl->mUnk_10 = v3;
             return v3;
         case 2:
             func_ov004_0226fb84();
             v4 = data_ov004_022ef470.mInetControl;
-            func_ov004_02275c74(
-                (s32) (v4)->mUsbAp.mSsid, (s32) (v4)->mUsbAp.mWepKey,
-                (v4)->mUsbAp.mWepMode, (s32) (v4)->mUsbAp.mUnk_44, 8);
+            func_ov004_02275c74((s32) v4->mUsbAp.mSsid, (s32) v4->mUsbAp.mWepKey, v4->mUsbAp.mWepMode,
+                                (s32) v4->mUsbAp.mUnk_44, 8);
             v5 = (s32) data_ov004_022ef470.mInetControl;
             ((DWCInetControl *) v5)->mUnk_10 = 0;
             return v5;
@@ -112,7 +111,7 @@ s32 func_ov004_02275d28(void) {
         case 5:
             return v2;
     }
-    v6 = (v1)->mState;
+    v6 = v1->mState;
     if (v6 == 2) {
         v7 = DWC_AC_Process();
         data_ov004_022ef470.mInetControl->mAcState = v7;
@@ -121,7 +120,7 @@ s32 func_ov004_02275d28(void) {
     if (v6 != 4) {
         return v6;
     }
-    v8 = (v1)->mOnline;
+    v8 = v1->mOnline;
     if (v8 == 0) {
         return v8;
     }

@@ -314,7 +314,7 @@ void CCommuWaitingRoomContext::func_v17() {
     v1 = mUnk_56b8;
     v2 = 0;
     do {
-        (v1)->func_0200eb58();
+        v1->func_0200eb58();
         v2++;
         v1++;
     } while (v2 < 4);
@@ -551,7 +551,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
 
     struct Unk0205f25c *h = data_020bd37c.func_0205f25c(d);
 
-    (f)->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
+    f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
     f->mUnk_f0.mUnk_04 = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);

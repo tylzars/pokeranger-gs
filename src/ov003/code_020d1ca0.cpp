@@ -128,7 +128,7 @@ void CCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e4dc.func_0200e4f0(0x80);
     data_ov003_0211e4a4.func_0200e4f0(0x40);
     data_ov003_0211e46c.func_0200e4f0(8);
-    (this)->func_ov003_020d1d38();
+    this->func_ov003_020d1d38();
     func_v11();
     data_020aa2d4->func_02002960(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
 }
@@ -386,7 +386,7 @@ void CCaptureContext::func_v11() {
         func_ov003_020d3754(0);
         data_ov003_0211e230->mUnk_1c = 0;
     }
-    (((this)))->func_ov003_020d2644();
+    (this)->func_ov003_020d2644();
     data_020b617c.func_02021e10();
 }
 

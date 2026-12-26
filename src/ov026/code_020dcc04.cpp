@@ -357,7 +357,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             break;
         case 8:
             if (mUnk_248c >= 0xb4) {
-                if (v1 != NULL && (v1)->func_020449d8() != 0) {
+                if (v1 != NULL && v1->func_020449d8() != 0) {
                     data_020b874c.mUnk_1194 = 3;
                 } else if (v1->func_02043d20(v1->func_v29()) != 1) {
                     func_02043c74(1, 0);

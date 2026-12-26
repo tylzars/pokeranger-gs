@@ -424,19 +424,19 @@ void CPokemonSkill::func_020532f0() {
     if (v1) {
         v2 = v1->mUnk_0e;
         if (v2 != 0 && (v3 = mUnk_194->func_0200e61c(v2 + 0x190d, 1, 0x65))) {
-            (mUnk_194)->func_0200e920(v3);
+            mUnk_194->func_0200e920(v3);
         }
         v4 = mUnk_184->mUnk_0c;
         if (v4 != 0 && (v5 = mUnk_194->func_0200e61c(v4 + 0x190d, 1, 0x65))) {
-            (mUnk_194)->func_0200e920(v5);
+            mUnk_194->func_0200e920(v5);
         }
         v6 = mUnk_184->mUnk_10;
         if (v6 != 0 && (v7 = mUnk_194->func_0200e61c(v6 + 0x190d, 1, 0x65))) {
-            (mUnk_194)->func_0200e920(v7);
+            mUnk_194->func_0200e920(v7);
         }
         v8 = mUnk_184->mUnk_12;
         if (v8 != 0 && (v9 = mUnk_194->func_0200e61c(v8 + 0x190d, 1, 0x65))) {
-            (mUnk_194)->func_0200e920(v9);
+            mUnk_194->func_0200e920(v9);
         }
     }
     mUnk_88.func_02052c50();
@@ -1337,14 +1337,14 @@ void CPokemonSkill::func_020551f0(struct Unk020031ac *a1, s32 a2, s32 a3) {
         v4->mUnk_148.mUnk_1c = 0;
     }
     v5 = q;
-    (v5)->func_v9(a1->mUnk_00, a1->mUnk_04);
+    v5->func_v9(a1->mUnk_00, a1->mUnk_04);
     mUnk_42 = 6;
     mUnk_24 = a2;
     mUnk_28h = a3;
     func_02054830(q);
     v6 = mUnk_180;
     v7 = q;
-    (v7)->func_v22(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
+    v7->func_v22(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
     func_v13(q);
     func_02054710(q, 0);
 }

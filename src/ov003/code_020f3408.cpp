@@ -497,7 +497,7 @@ void CCapturePokemonManage::func_ov003_020f3e28() {
     do {
         v3 = v1;
         v3->func_v27();
-        (this)->func_v5(v1);
+        this->func_v5(v1);
         v1 = CCapturePokemonManage::func_02012f54(v2);
     } while (v1);
 }

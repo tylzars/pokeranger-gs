@@ -154,7 +154,7 @@ void CCaptureCommandManage::func_ov003_020d0bac() {
     if (mUnk_dc == 0) {
         return;
     }
-    mUnk_1e8 = (mUnk_dc)->func_v16();
+    mUnk_1e8 = mUnk_dc->func_v16();
     v1 = 0;
     if (mUnk_05 != 0) {
         if (mUnk_05 == 0xca) {

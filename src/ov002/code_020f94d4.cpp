@@ -404,7 +404,7 @@ s32 CFieldPokemon::func_ov002_020f9ff8() {
 s32 CFieldPokemon::func_ov002_020fa070(s32 a1) {
     switch (a1) {
         case 0:
-            ((&mUnk_1d8))->func_0204f508();
+            (&mUnk_1d8)->func_0204f508();
             break;
         case 3:
             func_ov002_020fa0f4(1);
@@ -461,7 +461,7 @@ static inline void func_ov002_020fa160_dist(const Unk020031ac &a, Unk020031ac b)
 
 void CFieldPokemon::func_ov002_020fa160(s32 a1) {
     Unk020031ac cur = *&mUnk_83c;
-    Unk020031ac target = *&mUnk_b0.mUnk_04;
+    Unk020031ac target = mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
     func_ov002_020fa160_dist(target, *v6->func_v11());
     switch (mUnk_844) {
@@ -510,7 +510,7 @@ void CFieldPokemon::func_ov002_020fa160(s32 a1) {
 
 void CFieldPokemon::func_ov002_020fa338(s32 a1) {
     Unk020031ac cur = *&mUnk_83c;
-    Unk020031ac target = *&mUnk_b0.mUnk_04;
+    Unk020031ac target = mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
     func_ov002_020fa160_dist(target, *v6->func_v11());
     switch (mUnk_844) {
@@ -583,7 +583,7 @@ static inline BOOL done020fa5ac(s32 a) {
 void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
     CFieldContext *v1 = data_ov002_021260e0;
     Unk020031ac cur = *&mUnk_83c;
-    Unk020031ac dst = *&mUnk_b0.mUnk_04;
+    Unk020031ac dst = mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = v1->func_v11(0);
     Unk020031ac pos = *(v6->func_v11());
 
@@ -606,7 +606,7 @@ void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
             }
             break;
         case 2:
-            *&mUnk_83c = *&mUnk_b0.mUnk_04;
+            *&mUnk_83c = mUnk_b0.mUnk_04;
             mUnk_7dc = mUnk_7dc | 4;
             CActor::func_v5(0x4000000, 1);
             mUnk_844 = 3;
@@ -834,7 +834,7 @@ void CFieldPokemon::func_v39() {
     v2 = (CMapPlacementDataLayerFloorAttribute *) ((UnkStruct_0203f8b4 *) ((u8 *) data_ov002_021260e0 + 0x1f74))
              ->func_0203fdd8(8);
     if (v2 != 0) {
-        v1 = (v2)->func_02040d1c(v2->func_02040df8(func_v11()));
+        v1 = v2->func_02040d1c(v2->func_02040df8(func_v11()));
     }
     UnkStruct_02023088 b;
     v3 = func_v11();

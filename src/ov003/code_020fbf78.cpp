@@ -314,7 +314,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(struct Unkov003_020fc174B *a1
                 mUnk_34->func_v6();
                 ((CCapturePlayerData *) v3)->func_v3(v11 & 0xff);
                 data_020bd32c.func_0205d3ac(v11);
-                ((*&data_020bd31c))->func_0205a3b0(0, v11);
+                data_020bd31c->func_0205a3b0(0, v11);
                 data_020b4da4.func_0201df04(0, mUnk_3c->mUnk_2e);
                 data_020b617c.func_0202208c(0x11c);
                 mUnk_17 = 1;

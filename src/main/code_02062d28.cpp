@@ -220,7 +220,7 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
     func_020639b0(1);
     v1 = func_020639a4(a1);
-    (v1)->func_0206435c(mUnk_28, a2, 0xff, 5);
+    v1->func_0206435c(mUnk_28, a2, 0xff, 5);
     v1->func_v5(1, 0);
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
@@ -285,7 +285,7 @@ void CTutorialManage::func_02063620() {
     CTutorialManage *p = this;
     CActorDataManage *v1 = p->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
-        (v1)->func_0200eb58();
+        v1->func_0200eb58();
     }
     for (u32 i = 0; i < 8; i++) {
         if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mUnk_00) &&

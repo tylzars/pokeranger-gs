@@ -78,7 +78,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b6d20.func_0203f0f0(param_1->mUnk_9c, 0);
-            v4 = (*&data_020b6d20).mUnk_c08;
+            v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
             mUnk_40.mUnk_c08 = v4;
             mUnk_40.func_ov030_020d5088();
@@ -130,8 +130,8 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b4da4.func_0201cec8();
-            ((v1))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-            ((v1))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            (v1)->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+            (v1)->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_04 = 6;
             return;
         case 6:

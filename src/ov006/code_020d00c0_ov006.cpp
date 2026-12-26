@@ -130,8 +130,8 @@ s32 CCommuErrorMessageScene::func_v2() {
             if (v1->func_0201ceac() == 0) {
                 v1->func_0201cec8();
                 mUnk_10 = 2;
-                ((v2))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-                ((v2))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+                (v2)->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+                (v2)->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             }
             break;
         case 2:

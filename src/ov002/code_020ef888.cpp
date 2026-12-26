@@ -38,15 +38,15 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 a1) {
-    return (this)->CFieldTargetObject::func_v33(0x1e9) != 0;
+    return this->CFieldTargetObject::func_v33(0x1e9) != 0;
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 a1) {
-    return (this)->CFieldTargetObject::func_v34(-1) != 0;
+    return this->CFieldTargetObject::func_v34(-1) != 0;
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 a1) {
-    return (this)->CFieldTargetObject::func_v35(-1) != 0;
+    return this->CFieldTargetObject::func_v35(-1) != 0;
 }
 
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *a1, s32 a2, s32 a3) {

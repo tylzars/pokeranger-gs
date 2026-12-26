@@ -69,8 +69,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
-            ((p))->func_02022538(0, 0xf, 1);
-            ((p))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+            (p)->func_02022538(0, 0xf, 1);
+            (p)->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
             mUnk_04 = 1;
             break;
         case 1:

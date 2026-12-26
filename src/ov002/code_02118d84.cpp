@@ -1738,7 +1738,7 @@ s32 func_ov002_0211ad20(void) {
         if (((&data_020b61b0))->func_02022580((s32) 0) == 1 && !func_ov002_0211ad20_inline(*&data_020aa2d4)) {
             v6 = data_020aa2d4;
             v7 = v6->mUnk_08;
-            (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+            v6->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
             v1->func_ov002_020da1d0();
             data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
             data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
@@ -1747,7 +1747,7 @@ s32 func_ov002_0211ad20(void) {
                 v9 = v1->func_v11(-1);
                 v8->func_v10(v9->func_v11());
             }
-            (((*&data_020aa2d4)))->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, "");
+            data_020aa2d4->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, "");
         } else {
             v1->func_ov002_020da258();
             data_ov002_0212cfa0 = 1;
@@ -2931,9 +2931,9 @@ void _syscall_debug_message_load(s32 *a0) {
 
     v1 = *a0;
     v2 = func_020aa2d4_inline()->mUnk_08;
-    (((data_020aa2d4)))->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
+    (data_020aa2d4)->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
     data_020aa770.func_0200910c(v1);
-    (((data_020aa2d4)))->func_02002960(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);
+    (data_020aa2d4)->func_02002960(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, __FUNCTION__);
     data_020aa770.func_02009200(v1);
 }
 

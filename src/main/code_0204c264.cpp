@@ -542,10 +542,10 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
                 v8 = 4;
             }
             func_0204d800(a1, v8, data_020b874c_inline2(a2 & 0xff)->mUnk_0a);
-            (this)->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+            this->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
             return;
         }
-        (this)->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
+        this->func_0204d88c(a1, data_020b874c_inline4(a2)[0], data_020b874c_inline4(a2)[1]);
         return;
     }
     if (a1 <= 0) {
@@ -1081,7 +1081,7 @@ void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
     }
     do {
         v9 = mUnk_a6[v7].mUnk_04;
-        if (v9 == 0x1000 || ((a1))->func_02043e98(v9) != 0) {
+        if (v9 == 0x1000 || (a1)->func_02043e98(v9) != 0) {
             v10 = data_020a7cd8 + ((s16) mUnk_a6[v7].mUnk_00 / v4 - v5) - 4;
             v11 = data_020a7ccc + ((s16) mUnk_a6[v7].mUnk_02 / v4 - v6) - 4;
             if (!(v10 > data_020a7ce0 - 4 && v10 < data_020a7cd4 && v11 > data_020a7cdc - 4 && v11 < data_020a7cd0)) {

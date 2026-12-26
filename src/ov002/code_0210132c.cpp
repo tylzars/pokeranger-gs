@@ -193,7 +193,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
         if ((a2 & 1) &&
             (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            Unk020031ac b = *(mUnk_08)->func_v11();
+            Unk020031ac b = *mUnk_08->func_v11();
             CFieldPlayer *c = mUnk_08;
             s32 f = c->mUnk_800 + 0x20000;
             u16 g = c->mUnk_124;

@@ -51,7 +51,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CCaptureActorDataMana
     v1 = a1 | 0x10000 | 0x80000000;
     mUnk_cd4 = v1;
     if ((v1 & 2) != 0) {
-        v2 = (a2)->func_0200e724(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
+        v2 = a2->func_0200e724(0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
         (&mUnk_00)->func_02010668(v2, 0);
         mUnk_00.mUnk_128 = 1;
         mUnk_00.mUnk_130 = 0x2000;
@@ -67,7 +67,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CCaptureActorDataMana
         (&mUnk_1d4)->func_v6();
     }
     if ((mUnk_cd4 & 4) != 0) {
-        v3 = (a2)->func_0200e724(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
+        v3 = a2->func_0200e724(0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
         (&mUnk_750)->func_02010668(v3, 0);
         mUnk_750.mUnk_128 = 1;
         mUnk_750.mUnk_130 = 0x2000;
@@ -88,7 +88,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CCaptureActorDataMana
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    (&mUnk_af8)->func_02010668((a2)->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    (&mUnk_af8)->func_02010668(a2->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_af8.mUnk_128 = 1;
     mUnk_af8.mUnk_130 = 0x2000;
     (&mUnk_af8)->func_v9(0xde000, 0xc0000);

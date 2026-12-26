@@ -178,8 +178,8 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b4da4.func_0201cec8();
-            ((v1))->func_02022538((s32) 0, (s32) 0xf, (s32) 1);
-            ((v1))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+            (v1)->func_02022538((s32) 0, (s32) 0xf, (s32) 1);
+            (v1)->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
             a0->mUnk_04 = 6;
             return;
         case 6:

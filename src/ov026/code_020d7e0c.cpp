@@ -200,7 +200,7 @@ void CMultiPlayLevelUpScene::func_v22() {
     a0->mUnk_23c4 = v1;
     a0->mUnk_23c8 = func_02062858(v1);
     a0->func_ov026_020d8524();
-    ((a0))->func_ov026_020d9424();
+    (a0)->func_ov026_020d9424();
     a0->func_ov026_020d9ce0();
     a0->func_ov026_020d9a24();
     a0->mUnk_23cc.func_ov026_020d67a0(&a0->mUnk_10, 1);
@@ -1128,10 +1128,10 @@ void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
             func_ov026_020d8c58(5);
             break;
         case 6:
-            ((this))->func_ov026_020da038(0);
+            (this)->func_ov026_020da038(0);
             break;
         case 7:
-            ((this))->func_ov026_020da038(1);
+            (this)->func_ov026_020da038(1);
             break;
     }
 }

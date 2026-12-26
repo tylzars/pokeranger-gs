@@ -248,8 +248,8 @@ void CMultiPlayQuestExperience::func_ov026_020df2e4() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df3c4() {
-    (mUnk_08)->func_02016750(mUnk_10, 4, mUnk_0c->func_0200918c(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
-    (mUnk_08)->func_02016750(mUnk_10, 5, mUnk_0c->func_0200918c(0x10000e9, 0x20), 0, 0, 3, 0, 0);
+    mUnk_08->func_02016750(mUnk_10, 4, mUnk_0c->func_0200918c(0x10000e9, 0x1f), 0x40, 0, 3, 1, 0);
+    mUnk_08->func_02016750(mUnk_10, 5, mUnk_0c->func_0200918c(0x10000e9, 0x20), 0, 0, 3, 0, 0);
 }
 
 struct Unkov026_020df464Y {
@@ -440,8 +440,8 @@ void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
     mUnk_20->func_ov026_020d070c(a1);
     mUnk_24->func_ov026_020d070c(a1);
     if (a1 != 0) {
-        (mUnk_08)->func_02016750(mUnk_10, 6, mUnk_0c->func_0200918c(0x10000e9, 0x22), 0, 0, 3, 0, 0);
-        (mUnk_08)->func_02016750(mUnk_10, 7, mUnk_0c->func_0200918c(0x10000e9, 0x21), 0, 0, 3, 0, 0);
+        mUnk_08->func_02016750(mUnk_10, 6, mUnk_0c->func_0200918c(0x10000e9, 0x22), 0, 0, 3, 0, 0);
+        mUnk_08->func_02016750(mUnk_10, 7, mUnk_0c->func_0200918c(0x10000e9, 0x21), 0, 0, 3, 0, 0);
         mUnk_20->func_ov026_020d065c(a2, 1);
         mUnk_24->func_ov026_020d065c(a3, 1);
         return;

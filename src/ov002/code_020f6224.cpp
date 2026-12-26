@@ -372,7 +372,7 @@ void CFieldActor::func_v3() {
         CMapPlacementDataLayerFloorAttribute *v8 =
             (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.func_0203fdd8(8);
         if (v8) {
-            s32 v9 = (v8)->func_02040d1c((v8)->func_02040df8(func_v11()));
+            s32 v9 = v8->func_02040d1c(v8->func_02040df8(func_v11()));
             if (v9 == 0xe || v9 == 0x1f) {
                 show = 0;
             }

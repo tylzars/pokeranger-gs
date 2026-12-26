@@ -145,8 +145,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 3:
-            if (v2->func_0201ceac() == 0 &&
-                v2->func_0201cfa4() == 0) {
+            if (v2->func_0201ceac() == 0 && v2->func_0201cfa4() == 0) {
                 if (v2->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 1;
                     param_1->mUnk_660 = 1;
@@ -159,8 +158,8 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 7:
             param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~0x10 & ~0x20;
-            ((&data_020b61b0))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-            ((&data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            (&data_020b61b0)->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+            (&data_020b61b0)->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_04 = 8;
             break;
         case 8:

@@ -75,10 +75,10 @@ void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     func_v9(a1, a2);
     mUnk_bac = a1;
     mUnk_bb0 = a2;
-    ((this))->func_02010668(a6, 0);
+    (this)->func_02010668(a6, 0);
     func_v6();
     func_v5(a7, 0);
-    ((this))->func_02010968(a3);
+    (this)->func_02010968(a3);
     mUnk_bb6 = mUnk_124;
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
@@ -86,7 +86,7 @@ void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
 }
 
 void CCommuPokemon::func_v48(s32 a1) {
-    (((this)))->CFieldWildPokemon::func_v48(a1);
+    (this)->CFieldWildPokemon::func_v48(a1);
 }
 
 void CCommuPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
@@ -107,7 +107,7 @@ void CCommuPokemon::func_v51(s32 a1) {
 }
 
 void CCommuPokemon::func_v49(Unk020031ac *a1, s32 a2) {
-    (((this)))->CFieldWildPokemon::func_v49(a1, a2);
+    (this)->CFieldWildPokemon::func_v49(a1, a2);
     mUnk_1024 = 0x84;
 }
 

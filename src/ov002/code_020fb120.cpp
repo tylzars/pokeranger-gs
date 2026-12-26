@@ -1269,7 +1269,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
                 break;
             }
             if (mUnk_bc8 > 0) {
-                *&mUnk_f0.mUnk_04 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + 0x2000;
+                mUnk_f0.mUnk_04 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + 0x2000;
             } else if (mUnk_bc8 == 0) {
                 mUnk_bc8 = mUnk_838->mUnk_28;
                 mUnk_bc5 = 2;

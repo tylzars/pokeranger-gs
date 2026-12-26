@@ -231,7 +231,7 @@ s32 func_ov003_02102370(void) {
 }
 
 s32 func_ov003_021023a4(UnkS32x7 *a0) {
-    (data_ov003_02123148)->func_ov003_0210199c((void *) a0->mUnk_00);
+    data_ov003_02123148->func_ov003_0210199c((void *) a0->mUnk_00);
     return 0;
 }
 

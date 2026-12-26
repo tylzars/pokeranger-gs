@@ -386,7 +386,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
         case 7:
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 > 9) {
-                ((&data_020b61b0))->func_02022538(0, 8, 2);
+                (&data_020b61b0)->func_02022538(0, 8, 2);
                 CCaptureState::CCaptureState::mUnk_04 = 8;
                 mUnk_06 = 0;
             }

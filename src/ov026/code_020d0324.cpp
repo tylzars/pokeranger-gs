@@ -132,8 +132,8 @@ void CDoubleDigitCounter::func_ov026_020d070c(s32 a1) {
 }
 
 void CDoubleDigitCounter::func_ov026_020d0730(s32 a1) {
-    ((this)->mUnk_04)->func_ov026_020d0424(a1);
-    ((this)->mUnk_08)->func_ov026_020d0424(a1);
+    (this->mUnk_04)->func_ov026_020d0424(a1);
+    (this->mUnk_08)->func_ov026_020d0424(a1);
 }
 
 CTripleDigitCounter::CTripleDigitCounter() {
@@ -602,17 +602,17 @@ void Unkov026_020d1cd4Z::func_ov026_020d1790(CMultiPlayMenuScene *a1, class UnkS
     mUnk_08 = a3;
     mUnk_0c = a4;
     mUnk_10 = a5;
-    mUnk_14 = (mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
-    mUnk_18 = (mUnk_04)->func_020174a8(mUnk_08, mUnk_10);
-    (mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, -0x68, mUnk_14);
-    (mUnk_04)->func_0201734c(mUnk_08, mUnk_10, 0x100, mUnk_18);
+    mUnk_14 = mUnk_04->func_020174a8(mUnk_08, mUnk_0c);
+    mUnk_18 = mUnk_04->func_020174a8(mUnk_08, mUnk_10);
+    mUnk_04->func_0201734c(mUnk_08, mUnk_0c, -0x68, mUnk_14);
+    mUnk_04->func_0201734c(mUnk_08, mUnk_10, 0x100, mUnk_18);
 }
 
 void Unkov026_020d1cd4Z::func_ov026_020d1804() {
-    (mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, 1);
-    (mUnk_04)->func_02016c84(mUnk_08, mUnk_10, 3);
-    (mUnk_04)->func_020175b4(mUnk_08, mUnk_0c, 0, mUnk_14, 0xa);
-    (mUnk_04)->func_020175b4(mUnk_08, mUnk_10, 0x98, mUnk_18, 0xa);
+    mUnk_04->func_02016c84(mUnk_08, mUnk_0c, 1);
+    mUnk_04->func_02016c84(mUnk_08, mUnk_10, 3);
+    mUnk_04->func_020175b4(mUnk_08, mUnk_0c, 0, mUnk_14, 0xa);
+    mUnk_04->func_020175b4(mUnk_08, mUnk_10, 0x98, mUnk_18, 0xa);
     mUnk_28 = 3;
     func_ov026_020d1cd4(1);
 }

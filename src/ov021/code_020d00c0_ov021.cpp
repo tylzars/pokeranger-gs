@@ -240,7 +240,7 @@ void CNameEntryUsScene::LoadResource() {
 }
 
 void CNameEntryUsScene::ReleaseResource() {
-    ((&mUnk_14))->func_02017d5c();
+    (&mUnk_14)->func_02017d5c();
     data_020aa770.func_02009094();
 }
 

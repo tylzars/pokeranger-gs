@@ -407,7 +407,7 @@ void CSkyMenuState::func_ov003_02108ee0() {
 
             c = (Unkov003_0210beb8 *) func_ov003_0210beb8((s32) &data_ov003_02126308, b);
 
-            if (c->mUnk_0a != 0x20 || (d)->func_0205c3a4(0x24)) {
+            if (c->mUnk_0a != 0x20 || d->func_0205c3a4(0x24)) {
                 Unkov003_02108ee0Stage k = (Unkov003_02108ee0Stage) c->mUnk_0a;
                 if (d->func_0205c3a4_inline()->mUnk_1830[k] == 1) {
                     mUnk_10[mUnk_0c].mUnk_00 = b;

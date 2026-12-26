@@ -125,7 +125,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 2;
         case 2:
             if (v1->func_02043d20(v5) != 2) {
-                (v1)->func_02044024(v3);
+                v1->func_02044024(v3);
                 struct Unkov002_02111658D *d = (struct Unkov002_02111658D *) &data_020b797c;
                 func_020418d4((struct Unk020418d4Y *) d);
                 data_020b797c.func_02041998((u16) v4, 0, 0, 0);

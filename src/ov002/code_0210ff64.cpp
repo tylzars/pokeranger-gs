@@ -198,7 +198,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                                                     0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                            (b)->func_02044060(h->mUnk_7f1, 0);
+                            b->func_02044060(h->mUnk_7f1, 0);
                             f = TRUE;
                         }
                     }
@@ -208,7 +208,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                        (b)->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
+                        b->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
                         f = TRUE;
                     }
                 }

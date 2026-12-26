@@ -78,7 +78,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
 
     a1->func_v4();
     data_ov003_0211e228->func_ov003_020f84e0();
-    (((*&data_020aa2d4)))->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
+    data_020aa2d4->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     a1->func_ov003_020d37d0();
     a1->mUnk_08->func_ov003_020d5c00(2);
     v1 = 0;

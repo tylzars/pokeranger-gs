@@ -91,7 +91,7 @@ void CMultiPlayMenuScene::InitGraphics() {
 }
 
 void CMultiPlayMenuScene::LoadResource() {
-    (((*&data_020aa2d4)))->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
     mUnk_10.func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();

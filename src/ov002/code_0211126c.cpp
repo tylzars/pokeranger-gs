@@ -71,7 +71,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             if (v3 != 0) {
-                (v1)->func_020440b4(1);
+                v1->func_020440b4(1);
             }
             mUnk_10 = 1;
             data_020b874c.mUnk_1178 = 3;
@@ -86,7 +86,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
                     }
                 }
                 if (i < 4) {
-                    (v1)->func_020440b4(1);
+                    v1->func_020440b4(1);
                     break;
                 }
             }
@@ -107,7 +107,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             CCommuDataManager *v2 = data_020b99f8_inline();
-            if ((v2)->func_020449d8() != 0) {
+            if (v2->func_020449d8() != 0) {
                 mUnk_10 = 7;
                 break;
             }

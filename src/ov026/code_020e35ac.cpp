@@ -605,7 +605,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             }
         } else {
             if (mUnk_2588 != 0) {
-                if ((v2)->func_020449d8() == 0) {
+                if (v2->func_020449d8() == 0) {
                     for (v9 = 1; v9 < 4; v9++) {
                         if (v2->func_v18(v9) != 0) {
                             v10 = v9;
@@ -783,7 +783,7 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     func_020624f8(4);
     func_ov026_020d20a4(mUnk_2498, a1);
     func_ov026_020e5660(a1 + 3);
-    (this)->func_ov026_020e4520();
+    this->func_ov026_020e4520();
     func_ov026_020e4600();
 }
 

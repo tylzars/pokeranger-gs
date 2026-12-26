@@ -200,7 +200,7 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_14.func_02016750(0, 0x14, v1->func_0200918c(0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
     a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
-    (((a0)))->func_ov016_020d19e0();
+    (a0)->func_ov016_020d19e0();
     a0->mUnk_239c.func_0205f88c();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);

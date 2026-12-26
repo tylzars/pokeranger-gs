@@ -202,7 +202,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2b34() {
     v1 = 0;
     mUnk_23e8 = v1;
     for (; v1 < mUnk_23e0; v1++) {
-        if ((gd32c)->func_0205e1b0(v1) >= 3) {
+        if (gd32c->func_0205e1b0(v1) >= 3) {
             mUnk_23d8[1][mUnk_23e8] = v1;
             *(&mUnk_23e8) = *(&mUnk_23e8) + 1;
         }

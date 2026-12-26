@@ -651,10 +651,10 @@ s32 UnkStruct_020287f4::func_02023b10(UnkStruct_02023088 *a) {
     s32 *v4;
     s32 i;
 
-    v1.mUnk_10 = &(mUnk_878)->mUnk_10[v3];
-    v1.mUnk_14 = &(mUnk_880)->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[0] = &(mUnk_880)->mUnk_10[v1.mUnk_10->mUnk_11];
-    v1.mUnk_3c[1] = &(mUnk_880)->mUnk_10[v1.mUnk_10->mUnk_17];
+    v1.mUnk_10 = &mUnk_878->mUnk_10[v3];
+    v1.mUnk_14 = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_11];
+    v1.mUnk_3c[0] = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_11];
+    v1.mUnk_3c[1] = &mUnk_880->mUnk_10[v1.mUnk_10->mUnk_17];
     func_020268d4(&v1, 0, 0);
     v4 = mUnk_250;
     for (i = 0; i < 84; i++) {

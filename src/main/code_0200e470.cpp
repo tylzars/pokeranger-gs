@@ -216,7 +216,7 @@ struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, 
 
     v1 = (*&data_020aa2d4);
     CBinaryFile sp18;
-    (((*&data_020aa2d4)))->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     v1->func_v0(&sp18, a1, 0, 1);
     v2 = func_0200feac((s32) sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     return v2;

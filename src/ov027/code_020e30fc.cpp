@@ -22,7 +22,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e30fc() {
     v1 = func_ov027_020e3254(mUnk_14, 1);
     OS_SPrintf((char *) b20, (const char *) "%s%04d%s%04d", mUnk_08->func_0200918c(0x10000f9, 0x3b), mUnk_18,
                (u8 *) "-", mUnk_1c);
-    (mUnk_04)->func_02016750(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
+    mUnk_04->func_02016750(0, 0x16, b20, 2, v1 + 0x10, 0xd, 0, 0);
     if (mUnk_20 != 0) {
         func_ov027_020e3384(5, 1);
         return;
@@ -36,7 +36,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e31c0() {
 
     v1 = func_ov027_020e3254(mUnk_14, 0);
     OS_SPrintf((char *) b20, (const char *) "%s %s", mUnk_08->func_0200918c(0x10000f9, 0x3d), mUnk_24);
-    (mUnk_04)->func_02016750(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
+    mUnk_04->func_02016750(0, 0x16, b20, 0x14, v1 + 0x10, 0xd, 0, 0);
     func_ov027_020e3384(mUnk_28, 0);
 }
 
@@ -79,7 +79,7 @@ void UnkStruct_ov027_020e2ba8::func_ov027_020e3384(s32 a1, s32 a2) {
         v3 = mUnk_08;
         v2 = a1 == 3 ? v3->func_0200918c(0x10000f9, 0x54) : v3->func_0200918c(0x10000f9, 0x41);
     }
-    (mUnk_04)->func_02016750(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
+    mUnk_04->func_02016750(0, 0x16, v2, v1, 0x55, 0xd, 0, 0);
 }
 
 UnkStruct_ov027_020e3460::UnkStruct_ov027_020e3460() {

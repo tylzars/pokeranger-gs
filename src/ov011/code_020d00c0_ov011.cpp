@@ -307,7 +307,7 @@ s32 CSubMap001Scene::func_v2() {
     }
     mUnk_14.func_02017f4c(0x1000);
     if (mUnk_10 == 0) {
-        ((this))->func_ov011_020d1154();
+        (this)->func_ov011_020d1154();
         if (mUnk_14.func_0201692c(1) == 0x18) {
             v1->func_0202208c(0xe7);
             mUnk_14.func_02016c84(0, 0x18, 1);

@@ -166,12 +166,12 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e55e4() {
     if (v3 == 0) {
         v4 = func_ov027_020e57a4();
         if (v4 != 0 && v4 != v1) {
-            (this)->func_ov027_020e5564(v4->func_ov027_020e3bec());
+            this->func_ov027_020e5564(v4->func_ov027_020e3bec());
         } else {
             return 0;
         }
     } else {
-        (this)->func_ov027_020e5564(v3->func_ov027_020e3bec());
+        this->func_ov027_020e5564(v3->func_ov027_020e3bec());
     }
     return 1;
 }
@@ -194,12 +194,12 @@ s32 UnkStruct_ov027_020e537c::func_ov027_020e5668() {
     if (v3 == 0) {
         v4 = func_ov027_020e5770();
         if (v4 != 0 && v4 != v1) {
-            (this)->func_ov027_020e5564(v4->func_ov027_020e3bec());
+            this->func_ov027_020e5564(v4->func_ov027_020e3bec());
         } else {
             return 0;
         }
     } else {
-        (this)->func_ov027_020e5564(v3->func_ov027_020e3bec());
+        this->func_ov027_020e5564(v3->func_ov027_020e3bec());
     }
     return 1;
 }
@@ -597,8 +597,8 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6144(s32 a1) {
                 v7->func_ov027_020e3e24();
             } else {
                 v7->func_ov027_020e3f70();
-                (v3)->func_ov027_020e3f00(v4 + v5, 0xa);
-                (v3)->func_ov027_020e3e24();
+                v3->func_ov027_020e3f00(v4 + v5, 0xa);
+                v3->func_ov027_020e3e24();
                 v4 = v4 == 4 ? 0 : 4;
             }
         }
@@ -628,8 +628,8 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
             v5->func_ov027_020e3e24();
         } else {
             v5->func_ov027_020e3f70();
-            (v3)->func_ov027_020e3f00(v2 + v4, 0xa);
-            (v3)->func_ov027_020e3e24();
+            v3->func_ov027_020e3f00(v2 + v4, 0xa);
+            v3->func_ov027_020e3e24();
             v2 = v2 == 4 ? 0 : 4;
         }
         v4++;
@@ -638,7 +638,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6238(s32 a1, s32 a2) {
     if (a1 == 0xd9) {
         return;
     }
-    ((this))->func_ov027_020e62f8(a1);
+    (this)->func_ov027_020e62f8(a1);
 }
 
 void UnkStruct_ov027_020e537c::func_ov027_020e62f8(s32 a1) {
@@ -1952,10 +1952,10 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
     s32 v1;
     u8 b20[100];
 
-    v1 = (this)->func_ov027_020e8a70(a1);
+    v1 = this->func_ov027_020e8a70(a1);
     OS_SPrintf((char *) b20, (const char *) "%s %s", mUnk_04->func_0200918c(0x10000f9, 0x3d), a2);
     mUnk_00->func_02016750(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
-    (this)->func_ov027_020e8b88();
+    this->func_ov027_020e8b88();
 }
 
 s32 UnkStruct_ov027_020e84e0::func_ov027_020e8a70(s32 a1) {
@@ -1983,21 +1983,21 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8c50(s32 a1) {
     switch (a1) {
         case 0:
             GXS_SetVisiblePlane(0x8);
-            ((this)->mUnk_00)->func_02016fb8(1, 1, 0);
+            (this->mUnk_00)->func_02016fb8(1, 1, 0);
             break;
         case 1:
             GXS_SetVisiblePlane(0x1c);
-            ((this)->mUnk_00)->func_02016900(1, 1);
-            ((this)->mUnk_00)->func_02016fb8(1, 1, 0);
+            (this->mUnk_00)->func_02016900(1, 1);
+            (this->mUnk_00)->func_02016fb8(1, 1, 0);
             break;
         case 2:
             GXS_SetVisiblePlane(0x1c);
-            ((this)->mUnk_00)->func_02016900(1, 0);
-            ((this)->mUnk_00)->func_02016fb8(1, 1, 0);
+            (this->mUnk_00)->func_02016900(1, 0);
+            (this->mUnk_00)->func_02016fb8(1, 1, 0);
             break;
         case 3:
             GXS_SetVisiblePlane(0x1a);
-            ((this)->mUnk_00)->func_02016fb8(1, 1, 1);
+            (this->mUnk_00)->func_02016fb8(1, 1, 1);
             break;
     }
 }

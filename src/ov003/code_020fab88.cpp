@@ -64,7 +64,7 @@ void CCaptureWinState::Init(CCaptureContext *param_1) {
     param_1->func_v4();
     data_ov003_0211e22c->func_ov003_020f3e28();
     param_1->mUnk_2b = 4;
-    ((data_ov003_0211e230))->func_ov003_020e4a34();
+    (data_ov003_0211e230)->func_ov003_020e4a34();
     a0->mUnk_08 = 0;
 }
 

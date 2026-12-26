@@ -80,7 +80,7 @@ void CDoubleScreenScene::InitGraphics() {
 }
 
 void CDoubleScreenScene::LoadResource() {
-    ((*&data_020aa2d4))->func_02002960(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
     mUnk_14 = &data_ov025_020d2b10;
     func_ov025_020d0310();
     data_020b61b0.func_020224f0(0, 0x1e, 0);

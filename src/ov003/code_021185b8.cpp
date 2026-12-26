@@ -93,7 +93,7 @@ inline CSkyContext::~CSkyContext() {}
 void CStaffrollScene::LoadResource() {
     CStaffrollContext *v1;
 
-    (((*&data_020aa2d4)))->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
     mUnk_10 = v1->func_v6(5);

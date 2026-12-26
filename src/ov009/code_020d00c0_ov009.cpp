@@ -379,14 +379,14 @@ void CDictionaryScene::func_ov009_020d0e58(s32 a1) {
 }
 
 static inline void func_ov009_020d1218_inline(CDictionaryScene *a0) {
-    (a0)->func_ov009_020d0ca8(a0->mUnk_14);
+    a0->func_ov009_020d0ca8(a0->mUnk_14);
     a0->mUnk_20.func_02017c1c(a0->mUnk_252c);
     for (s32 i = 0; i < 0x10; i++) {
         a0->mUnk_23a8[i] = 0;
     }
     for (s32 i = 0; i < 8; i++) {
-        (a0)->func_ov009_020d0b1c(i, i);
-        (a0)->func_ov009_020d0bdc(i, i);
+        a0->func_ov009_020d0b1c(i, i);
+        a0->func_ov009_020d0bdc(i, i);
     }
 }
 
@@ -510,7 +510,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                 case 0:
                     v2->func_0202208c(0xe7);
                     mUnk_20.func_02016c84(0, 0, 1);
-                    (this)->func_ov009_020d2094();
+                    this->func_ov009_020d2094();
                     mUnk_25a4 = 1;
                     return -2;
                 case 9:
@@ -527,7 +527,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     if ((u16) (v5 & 2) != 0) {
                         v2->func_0202208c(0xe7);
                         mUnk_20.func_02016c84(0, 0, 1);
-                        (this)->func_ov009_020d2094();
+                        this->func_ov009_020d2094();
                         mUnk_25a4 = 1;
                         return -2;
                     }
@@ -551,11 +551,11 @@ s32 CDictionaryScene::func_ov009_020d1764() {
             mUnk_25a4 = 0;
             break;
         case 2:
-            (this)->func_ov009_020d1dbc();
+            this->func_ov009_020d1dbc();
             mUnk_25a4 = 3;
             break;
         case 3:
-            (this)->func_ov009_020d2054();
+            this->func_ov009_020d2054();
             mUnk_25a4 = 0;
             break;
         case 4:
@@ -563,7 +563,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
             mUnk_25a4 = 5;
             break;
         case 5:
-            (this)->func_ov009_020d1cc0();
+            this->func_ov009_020d1cc0();
             mUnk_25a4 = 0;
             break;
     }

@@ -195,7 +195,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
 
     v1 = data_020b99f8;
     v2 = data_ov002_021260e0;
-    v3 = (v1)->func_020443e8((s16) data_020b874c_inline2(a1)->mUnk_08) - 1;
+    v3 = v1->func_020443e8((s16) data_020b874c_inline2(a1)->mUnk_08) - 1;
     if (v3 < 0) {
         v3 = 0;
     }
@@ -304,7 +304,7 @@ void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, s32 a3) 
 
 void CFieldTargetObjectTreasureBox::func_v49(CFieldContext *a1, s32 a2) {
     CFieldContext *p1 = a1;
-    ((this))->func_ov002_020f49a0(p1);
+    (this)->func_ov002_020f49a0(p1);
 }
 
 void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
@@ -430,7 +430,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 break;
         }
         mUnk_858 = a1;
-        (((this)))->func_ov002_020ee218(a2);
+        (this)->func_ov002_020ee218(a2);
         return 1;
     }
     return 0;

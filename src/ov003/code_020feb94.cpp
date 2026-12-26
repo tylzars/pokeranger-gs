@@ -156,7 +156,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
 
 void CCommuCaptureContext::func_ov003_020fedd4() {
     func_v4();
-    (((this)))->func_ov003_020feef4();
+    (this)->func_ov003_020feef4();
     mUnk_210 = 0;
 }
 

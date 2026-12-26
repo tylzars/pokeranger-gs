@@ -692,16 +692,16 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
         OS_SPrintf((char *) sp14, "%s%03d", v5, v6);
         v7 = (a1 << 4) + 1;
         mUnk_10.func_02016750(0, 5, sp14, 5, v7, 1, 0, 0);
-        if ((v1)->func_0205dff8(v3) != 0) {
+        if (v1->func_0205dff8(v3) != 0) {
             mUnk_10.func_02016750(
                 0, 6, (mUnk_2398->func_0200918c(0x100010c, data_020bd37c.func_0205f25c(mUnk_23e0[a2])->mUnk_2e)), 0, v7,
                 1, 0, 1);
         } else {
             mUnk_10.func_02016750(0, 6, mUnk_2398->func_0200918c(0x100010c, 0), 0, v7, 1, 0, 0);
         }
-        v8 = (v1)->func_0205e068(v3);
-        v9 = (v1)->func_0205e0d0(v3);
-        v10 = (v1)->func_0205e138(v3);
+        v8 = v1->func_0205e068(v3);
+        v9 = v1->func_0205e0d0(v3);
+        v10 = v1->func_0205e138(v3);
         v12 = a1 << 1;
         for (v11 = 0; v11 < 5; v11++) {
             func_ov026_020d6584(v11 + 0x16, v12, v8 > 0, v9 > 0, v10 > 0);

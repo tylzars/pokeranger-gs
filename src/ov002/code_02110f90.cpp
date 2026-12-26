@@ -72,7 +72,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 5:
             v2 = 0;
-            if ((v1)->func_020449d8() != 0) {
+            if (v1->func_020449d8() != 0) {
                 mUnk_10 = 6;
                 break;
             }

@@ -109,7 +109,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
     s32 party;
     s32 place;
 
-    if (mUnk_10 != 12 && (v1)->func_020449d8()) {
+    if (mUnk_10 != 12 && v1->func_020449d8()) {
         data_020b874c.mUnk_1194 = 1;
         return -2;
     }
@@ -147,12 +147,12 @@ s32 CCommuAreaChangeScene::FieldInit() {
             for (s32 i = 0; i < 12; i++) {
                 data_020b874c.mUnk_c7c[i] = 0;
             }
-            (v1)->func_02044350();
-            (v1)->func_0204438c();
+            v1->func_02044350();
+            v1->func_0204438c();
             data_020b874c.mUnk_f94 = 0;
             data_020b874c.mUnk_1020 = -1;
             data_020b874c.mUnk_1058 = 0;
-            (v1)->func_020446f4();
+            v1->func_020446f4();
             data_020b874c.mUnk_1178 = 0;
             data_020b874c.mUnk_1190 = 0;
             for (s32 i = 0; i < 4; i++) {
@@ -368,7 +368,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             data_020b874c.mUnk_20 = data_ov005_020d13a0.mUnk_bc;
             s32 t = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_06;
             data_020b874c.mUnk_f90 = 0;
-            (v1)->func_0204416c(t % 100, t / 100);
+            v1->func_0204416c(t % 100, t / 100);
             func_02043f14(v3, 0, 0);
             data_020b874c.mUnk_c4.mUnk_00 = data_ov005_020d13a0.mUnk_b8;
             data_020b874c.mUnk_c4.mUnk_08 = 0;

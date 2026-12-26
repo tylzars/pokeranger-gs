@@ -404,7 +404,7 @@ void CFieldScene::ReleaseResource() {
     data_020aa770.func_02009094();
     func_ov002_020d3fac();
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
-    (((&data_020bd444)))->func_0205f410();
+    (&data_020bd444)->func_0205f410();
 }
 
 s32 CFieldScene::func_v2() {
@@ -549,7 +549,7 @@ void CFieldScene::func_v3() {
     func_ov002_020d3660();
     data_020b4da4.func_0201dd18();
     v3 = 0;
-    v4 = (*&data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
+    v4 = data_020bd32c.mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = data_020bd32c.func_0205d16c();
     switch (v5) {
         case 1:

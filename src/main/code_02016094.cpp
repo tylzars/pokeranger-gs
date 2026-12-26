@@ -1665,8 +1665,8 @@ CBGText *UnkStruct_02016094::func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, 
 
     v2 = mUnk_27c[a1].mUnk_04;
     if (v2 != 0) {
-        (v2)->func_02006818(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
-                            (u32) mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
+        v2->func_02006818(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
+                          (u32) mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
     }
     if (mUnk_274 == 1) {
         mUnk_27c[a1].mUnk_3d0 += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;

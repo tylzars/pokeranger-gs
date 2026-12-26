@@ -859,7 +859,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Unk020031ac *a1, s32 a2, s32 a3) {
     Unk020031ac d;
 
     func_ov003_0210a74c(&b, &d);
-    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, (this)->func_ov003_0210a67c(&mUnk_1dc), a3);
+    (data_ov003_02123148->mUnk_e5c)->func_ov003_02111e4c(d, *a1, this->func_ov003_0210a67c(&mUnk_1dc), a3);
 }
 
 void CSkyActor::func_ov003_021113a4() {

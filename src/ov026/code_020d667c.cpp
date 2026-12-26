@@ -378,9 +378,9 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void Unkov026_020d7b70::func_ov026_020d7b70() {
-    (mUnk_04)->func_02016fb8(1, 0xc, 0);
-    (mUnk_04)->func_02016fb8(1, 0xe, 0);
-    (mUnk_04)->func_02016fb8(1, 0x10, 0);
+    mUnk_04->func_02016fb8(1, 0xc, 0);
+    mUnk_04->func_02016fb8(1, 0xe, 0);
+    mUnk_04->func_02016fb8(1, 0x10, 0);
 }
 
 void Unkov026_020d7bb8Z::func_ov026_020d7bb8(s32 a1) {

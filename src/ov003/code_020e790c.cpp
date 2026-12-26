@@ -714,7 +714,7 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Unk020031ac *a1) {
             sp8.mUnk_00.mUnk_04 = v5->mUnk_0c.mUnk_04;
             sp8.mUnk_00.mUnk_08 = v5->mUnk_14;
             sp8.mUnk_00.mUnk_0c = v5->mUnk_18;
-            if (func_ov003_020e76a0(*a1, *&sp8.mUnk_00) != 0) {
+            if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
                 v3++;
             }
         }

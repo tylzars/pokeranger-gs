@@ -123,7 +123,7 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     struct Unk02010668 *v1;
     s32 v4;
 
-    v1 = ((&data_ov003_0211e4dc))->func_0200e61c(0x71a, 0x49b, 0x4c);
+    v1 = (&data_ov003_0211e4dc)->func_0200e61c(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
         func_02010668(v1, 0);
         mUnk_14 = 0x1000;
