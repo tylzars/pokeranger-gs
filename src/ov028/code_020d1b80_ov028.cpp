@@ -1,59 +1,16 @@
-#include "unk_plain_types.h"
 #include "ov028/code_020d1b80_ov028.h"
-#include "registers.h"
 #include "graphics_hardware_startup.h"
-#include "code_0208d024.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_020023ac.h"
-#include "main/code_02004774.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
-#include "main/code_02012314.h"
-#include "main/code_020179ac.h"
-#include "main/code_0201cfa4.h"
-#include "main/code_020218b4.h"
-#include "main/code_02022580.h"
-#include "main/code_020228ec.h"
-#include "main/code_0202271c.h"
-#include "main/code_02029ac4.h"
-#include "main/code_0203e6e4.h"
-#include "main/code_0205ea50.h"
-#include "main/code_020646d4.h"
-#include "ov002/code_020d2f50.h"
-#include "ov002/code_020d4a24.h"
-#include "ov003/code_020feb94.h"
-#include "ov028/code_020d2854.h"
-#include "ov028/code_020d34e4.h"
-#include "ov028/code_020d4e70.h"
-#include "ov028/code_020d9e90.h"
-#include "ov028/code_020dab74.h"
 #include "ov028/code_020db7a4.h"
 #include "main/code_020096fc.h"
-#include "code_02073038.h"
 #include "code_020744a4.h"
-#include "code_02074f54.h"
 #include "code_0207331c.h"
 #include "ov028/code_020dc33c.h"
-#include "main/code_0205dd9c.h"
-#include "main/code_02006ae4.h"
 #include "ov028/code_020d7418.h"
-#include "unk_virtuals.h"
-#include "code_0207df7c.h"
 #include "ov002/code_020d1cec.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
 #include "gx_inlines.h"
+#include "code_02094ec4.h"
+#include "main/code_0206149c.h"
 
-CDemoContext *data_ov028_020dd700;
-CDemoContext data_ov028_020dd710;
 
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
@@ -252,152 +209,4 @@ void CDemoScene::func_v7(s32 a1) {
         return;
     }
     func_ov028_020d2674(v2);
-}
-
-void func_ov028_020d22f0(void) {
-    func_0200e418((s32) data_020ab588.mUnk_97f0, 0);
-}
-
-void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
-    a1 = (s32(*)(...))(data_020b4d90 ? *data_020b4d90 : 0);
-    func_0200e418((s32) data_020ab588.mUnk_97f0, a1);
-}
-
-void func_ov028_020d233c(CDemoContext *a0) {
-    a0->mUnk_1d8 = &data_ov028_020dddb0;
-    a0->mUnk_178 = &data_ov028_020ecde8;
-    data_ov028_020dd700 = a0;
-    func_ov028_020d2838((s32) a0);
-    a0->mUnk_17c.func_0200e4f0(0x20);
-    a0->mUnk_1b4.func_ov028_020d576c(0x10);
-    ((CActorManage *) a0->mUnk_1d8)->func_v3(0x44);
-    a0->mUnk_1d0 = -1;
-    a0->mUnk_1c8 = 0;
-    a0->mUnk_668 = 0;
-    a0->mUnk_1dc = 3;
-    func_ov028_020d23c0(a0);
-}
-
-void func_ov028_020d23c0(CDemoContext *a0) {
-    a0->mUnk_1d8->func_ov028_020d3e2c();
-    func_ov028_020d2e74((struct Unkov028_020d2e74 *) &a0->mUnk_04, 0x111, 0);
-    func_ov028_020db37c((struct UnkS32x2 *) &a0->mUnk_16c);
-    func_ov028_020db38c((s32) &a0->mUnk_16c);
-    func_ov028_020d5a64(&a0->mUnk_168);
-    func_ov028_020d2854(a0, 0x10000e8);
-}
-
-void func_ov028_020d2410(CDemoContext *a0) {
-    CDemoState *v1;
-    CDemoObjectManage *v2;
-    s32 v3;
-
-    v1 = (CDemoState *) a0->func_v0(a0->mUnk_1c0);
-    if (v1) {
-        v1->func_v5(a0);
-    }
-    data_020b617c.func_020220ec(0);
-    v2 = a0->mUnk_1d8;
-    v2->func_02012868();
-    a0->mUnk_17c.func_0200e588();
-    a0->mUnk_1b4.func_ov028_020d57a4();
-    a0->mUnk_1e0.func_ov028_020d78b8();
-    func_ov028_020d5a68(&a0->mUnk_168);
-    func_ov028_020db740((s32) &a0->mUnk_16c);
-    a0->mUnk_178->func_ov028_020da7e0();
-    v3 = 0;
-    data_ov028_020dd700 = (CDemoContext *) v3;
-    if (a0->mUnk_658 > 0) {
-        do {
-            data_020aa770.func_020091b0(a0->mUnk_638[v3]);
-            v3++;
-        } while (v3 < a0->mUnk_658);
-    }
-    func_020227d8()->func_02022b84();
-    reg_G2_BLDCNT = 0;
-}
-
-void func_ov028_020d24f0(CDemoContext *a0, s32 a1, s32 a2) {
-    if ((a0->mUnk_1dc & 1) != 0) {
-        a0->mUnk_1d8->func_v6(a1);
-    }
-    if ((a0->mUnk_1dc & 4) != 0) {
-        a0->mUnk_178->func_ov028_020da71c(a1);
-    }
-    if ((a0->mUnk_1dc & 0x10) != 0) {
-        func_ov028_020d5a88(&a0->mUnk_168);
-    }
-    func_ov028_020d29d4(a0);
-    func_ov028_020d2cb4(&a0->mUnk_120, a1);
-    func_ov028_020d2f10((struct Unkov028_020d2e74 *) &a0->mUnk_04, a1);
-    func_ov028_020db744((struct UnkS32x3 *) &a0->mUnk_16c, a1);
-    func_ov028_020d2a8c(a0);
-}
-
-void func_ov028_020d257c(CDemoContext *a0) {
-    CDemoObjectManage *v1;
-
-    if ((a0->mUnk_1dc & 2) != 0) {
-        v1 = a0->mUnk_1d8;
-        v1->func_v3();
-    }
-    if ((a0->mUnk_1dc & 8) != 0) {
-        a0->mUnk_178->func_ov028_020da81c();
-    }
-    func_ov028_020d2d58((s32 *) &a0->mUnk_120);
-}
-
-CDemoContext *func_ov028_020d25c0(CDemoContext *a0) {
-    if ((a0->mUnk_1c8 & 4) == 0) {
-        return a0;
-    }
-    if (a0->mUnk_65c != 0) {
-        return a0;
-    }
-    func_ov028_020d25e4();
-}
-
-void func_ov028_020d25e4(void) {
-    struct Unk020aa7d4 *p;
-    s32 n = 0;
-    s32 y, x;
-
-    p = (struct Unk020aa7d4 *) &data_020aa7d4[1];
-
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
-    for (y = 0; y < 192; y += 64) {
-        for (x = 0; x < 256; x += 64, n++) {
-            p[n].mUnk_00 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
-            p[n].mUnk_04 = ((y / 8) * 32 + x / 8) | 0xf000;
-        }
-    }
-}
-
-void func_ov028_020d2674(CDemoContext *a0) {
-    s32 v1;
-
-    if ((a0->mUnk_1dc & 0x20) != 0) {
-        func_ov028_020d5a8c(&a0->mUnk_168);
-    }
-    func_ov028_020db7a4(&a0->mUnk_16c);
-    if ((a0->mUnk_1c8 & 4) == 0) {
-        return;
-    }
-    v1 = a0->mUnk_65c ^ 1;
-    a0->mUnk_65c = v1;
-    if (v1 != 0) {
-        reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-        GX_ResetBankForSubBG();
-        GX_SetBankForSubOBJ(8);
-        GX_SetBankForLCDC(4);
-        *(volatile s32 *) 0x4000064 = 0x80320010;
-        GXS_SetVisiblePlane(0x10);
-        return;
-    }
-    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    GX_ResetBankForSubOBJ();
-    GX_SetBankForSubBG(4);
-    GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000064 = 0x80330010;
-    GXS_SetVisiblePlane(0x4);
 }

@@ -54,8 +54,6 @@
 
 class ScriptRunner;
 
-CWaterContext::~CWaterContext() {}
-
 CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }

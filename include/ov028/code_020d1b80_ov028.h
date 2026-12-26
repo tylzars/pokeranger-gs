@@ -53,7 +53,6 @@ public:
     CDemoContext()
         : mUnk_1c0(0), mUnk_1c4(0), mUnk_1c8(3), mUnk_1cc(0), mUnk_1d0(-1), mUnk_1d4(-1), mUnk_1d8(0), mUnk_658(0),
           mUnk_65c(0) {}
-    ~CDemoContext();
     virtual void *func_v0(s32 a1);
 
     /* 004 */ struct Unkov028_020dd714 mUnk_04;

@@ -65,7 +65,6 @@ struct Unkov025_020d2c3c {
 class CDoubleScreenContext {
 public:
     CDoubleScreenContext() : mUnk_3d8(0), mUnk_3dc(0) {}
-    ~CDoubleScreenContext();
     virtual void func_v0();
     void func_ov025_020d0728(s32 a1);
     void func_ov025_020d0788();
