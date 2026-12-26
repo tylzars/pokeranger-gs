@@ -145,8 +145,8 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
 
 void CCapturePichuSupport::func_ov003_020dbfcc() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_3d0[i].mUnk_74 = -0x100000;
-        mUnk_3d0[i].mUnk_78 = 0xf0000;
+        mUnk_3d0[i].mUnk_74.mUnk_00 = -0x100000;
+        mUnk_3d0[i].mUnk_74.mUnk_04 = 0xf0000;
         mUnk_3d0[i].mUnk_7c = 1;
         if (mUnk_3d0[i].mUnk_0f != 0) {
             s32 n = mUnk_3d0[i].mUnk_18c;

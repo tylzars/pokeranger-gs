@@ -218,10 +218,10 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     v2 = a0->mUnk_04;
     switch (v1) {
         case 1:
-            ((UnkStruct_02054900 *) v2)->func_02054900(a0->mUnk_08);
+            v2->func_02054900(a0->mUnk_08);
             break;
         case 2:
-            func_02054cbc((struct Unk02054cbcV *) v2, (u16) a0->mUnk_08);
+            v2->func_02054cbc((u16) a0->mUnk_08);
             break;
         case 3:
             v2->func_02054e98(a0->mUnk_08);
@@ -388,9 +388,9 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0x13:
             return func_0200326c((u8) a0->mUnk_04_1);
         case 0x2a:
-            return v2->mUnk_74;
+            return v2->mUnk_74.mUnk_00;
         case 0x2b:
-            return v2->mUnk_78;
+            return v2->mUnk_74.mUnk_04;
     }
     return 0;
 }

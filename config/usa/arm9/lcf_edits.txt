@@ -627,7 +627,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$4878 0
+alias func_0200bb50 __arraydtor$4918 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -1290,7 +1290,7 @@ alias func_02054620 _Z13func_02054620P11Unk02054620 0
 alias func_02054640 _Z13func_02054640P12Unk02054640V 0
 alias func_02054708 _Z13func_02054708P11Unk02054708 0
 alias func_02054830 _Z13func_02054830P13CPokemonSkillP18UnkStruct_02053858 0
-alias func_02054cbc _Z13func_02054cbcP12Unk02054cbcVi 0
+alias func_02054cbc _ZN13CPokemonSkill13func_02054cbcEi 0
 alias func_02054e98 _ZN13CPokemonSkill13func_02054e98Ei 0
 alias func_02054fc4 _Z13func_02054fc4P12Unk02054fc4Zi 0
 alias func_02054fe4 _ZN13CPokemonSkill13func_02054fe4Eiiii 0
@@ -6948,7 +6948,7 @@ alias func_02054428 _ZN13CPokemonSkill7func_v3EP18CSkyCapturePokemoni 0
 alias func_020545b4 _ZN13CPokemonSkill7func_v9Ev 0
 alias func_020546c4 _ZN13CPokemonSkill13func_020546c4Ev 0
 alias func_02054710 _Z13func_02054710P13CPokemonSkillPvS1_ 0
-alias func_02054900 _ZN18UnkStruct_0205490013func_02054900Ei 0
+alias func_02054900 _ZN13CPokemonSkill13func_02054900Ei 0
 alias func_02054d8c _ZN13CPokemonSkill13func_02054d8cEi 0
 alias func_020552ac _Z13func_020552acP13CPokemonSkillP8UnkS32x2iii 0
 alias func_02055370 _ZN13CPokemonSkill13func_02055370Ei 0

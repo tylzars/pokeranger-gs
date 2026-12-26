@@ -6,14 +6,7 @@
 #include "main/code_02010000.h"
 
 struct Unk02054900B;
-class UnkStruct_02054900;
-class UnkStruct_02054900B;
 class UnkStruct_02053858;
-struct Unk02054cbcV;
-struct Unk02054cbcW;
-struct Unk02054cbcX;
-struct Unk02054cbcY;
-struct Unk02054cbcZ;
 struct Unk02054e98U;
 struct Unk02054e98V;
 struct Unk02054e98W;
@@ -43,47 +36,6 @@ struct Unk020551f0Y;
 struct Unk020551f0Z;
 struct Unk020555d0_110;
 class CPokemonSkill;
-
-struct Unk02054cbcV {
-    /* 000 */ struct Unk02054cbcX *mUnk_00;
-    /* 004 */ s32 pad_04[8];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u16 mUnk_28;
-    /* 02a */ u8 pad_2a[0x16];
-    /* 040 */ u16 mUnk_40;
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ s32 pad_44[79];
-    /* 180 */ struct Unk02054cbcW *mUnk_180;
-    /* 184 */ s32 pad_184[3];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 pad_194[1];
-    /* 198 */ void *mUnk_198;
-};
-
-struct Unk02054cbcW {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0xe];
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ u8 mUnk_18;
-};
-
-struct Unk02054cbcX {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
-struct Unk02054cbcY {
-    /* 00 */ s32 pad_00[22];
-    /* 58 */ s32 (*mUnk_58)(...);
-};
-
-struct Unk02054cbcZ {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
 
 struct Unk02054e98U {
     /* 000 */ struct Unk02054e98X *mUnk_00;
@@ -309,89 +261,10 @@ struct Unk020555d0_110 {
     /* 36 */ u16 mUnk_36;
 };
 
-class UnkStruct_02054900B : public CActorEffect {
-public:
-    /* 26c */ u8 pad_26c[0x8];
-};
-
-class UnkStruct_02054900 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13(UnkStruct_02054900B *a1);
-    void func_02054900(s32 a1);
-
-    void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
-        mUnk_42 = 1;
-        mUnk_24 = a1;
-        mUnk_28_0 = a2;
-        mUnk_40 = a3;
-    }
-
-    void func_02054900_inline2(s32 a1, struct UnkS32x2 a2, struct UnkS32x2 a3, s32 a4) {
-        mUnk_42 = 2;
-        mUnk_24 = a1;
-        mUnk_28 = a3;
-        mUnk_30 = FX_Atan2Idx(a3.mUnk_04 - a2.mUnk_04, a3.mUnk_00 - a2.mUnk_00);
-        mUnk_40 = a4;
-    }
-
-    void func_02054900_inline3(struct UnkS32x2 a1, s32 a2, s32 a3, s32 a4) {
-        mUnk_42 = 8;
-        mUnk_24 = a1.mUnk_00;
-        mUnk_28.mUnk_00 = a1.mUnk_04;
-        mUnk_28.mUnk_04 = a2;
-        mUnk_30_1 = a3;
-        mUnk_34 = a4;
-    }
-
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0xe];
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 pad_17[0xd];
-    /* 024 */ s32 mUnk_24;
-    union {
-        /* 028 */ struct UnkS32x2 mUnk_28;
-        /* 028 */ u16 mUnk_28_0;
-    };
-    union {
-        /* 030 */ u16 mUnk_30;
-        /* 030 */ s32 mUnk_30_1;
-    };
-    /* 034 */ u16 mUnk_34;
-    /* 036 */ u8 pad_36[0xa];
-    /* 040 */ u16 mUnk_40;
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ u8 pad_44[0x30];
-    /* 074 */ struct UnkS32x2 mUnk_74;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ u8 pad_80[0x100];
-    /* 180 */ struct Unk02054cbcW *mUnk_180;
-    /* 184 */ u8 pad_184[0x4];
-    /* 188 */ struct Unk02054e98V *mUnk_188;
-    /* 18c */ u8 pad_18c[0x4];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ u8 pad_194[0x4];
-    /* 198 */ UnkStruct_02054900B *mUnk_198;
-    /* 19c */ CActor *mUnk_19c;
-};
-
 extern const u16 data_0209c49c[9][4];
 
 void func_02054830(CPokemonSkill *a0, UnkStruct_02053858 *a1);
 void func_020552ac(CPokemonSkill *a0, struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
-void func_02054cbc(struct Unk02054cbcV *a0, s32 a1);
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1);
 void func_02055154(struct Unk02055154V *a0, struct UnkS32x2 *a1);
 void func_020551f0(struct Unk020551f0U *a0, struct UnkS32x2 *a1, s32 a2, s32 a3);

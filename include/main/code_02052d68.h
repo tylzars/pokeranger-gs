@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
+#include "fixed_arctangent.h"
 
 struct Unk01ff8050B;
 struct ScriptBlock;
@@ -50,6 +51,33 @@ class CPokemonSkill {
 public:
     CPokemonSkill();
     s32 func_02053fac();
+    void func_02054900(s32 a1);
+    void func_02054cbc(s32 a1);
+
+    void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
+        mUnk_42 = 1;
+        mUnk_24 = a1;
+        mUnk_28h = a2;
+        mUnk_40 = a3;
+    }
+
+    void func_02054900_inline2(s32 a1, struct UnkS32x2 a2, struct UnkS32x2 a3, s32 a4) {
+        mUnk_42 = 2;
+        mUnk_24 = a1;
+        *(struct UnkS32x2 *) &mUnk_28 = a3;
+        mUnk_30h[0] = FX_Atan2Idx(a3.mUnk_04 - a2.mUnk_04, a3.mUnk_00 - a2.mUnk_00);
+        mUnk_40 = a4;
+    }
+
+    void func_02054900_inline3(struct UnkS32x2 a1, s32 a2, s32 a3, s32 a4) {
+        mUnk_42 = 8;
+        mUnk_24 = a1.mUnk_00;
+        mUnk_28 = a1.mUnk_04;
+        mUnk_2c = a2;
+        mUnk_30 = a3;
+        mUnk_34h = a4;
+    }
+
     virtual ~CPokemonSkill();
     virtual void func_v2(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v3(CSkyCapturePokemon *a1, s32 a2);
@@ -155,8 +183,7 @@ public:
     /* 070 */ u8 mUnk_70;
     /* 071 */ u8 mUnk_71;
     /* 072 */ u8 pad_72[0x2];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
+    /* 074 */ struct UnkS32x2 mUnk_74;
     /* 07c */ s32 mUnk_7c;
     /* 080 */ UnkStruct_02053858 **mUnk_80;
     /* 084 */ u8 mUnk_84;
