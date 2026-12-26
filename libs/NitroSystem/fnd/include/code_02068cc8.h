@@ -4,12 +4,7 @@
 #include "code_020680f0.h"
 #include "code_02068b4c.h"
 #include "code_02068e10.h"
-
-// File table entry: the start and end of a file.
-typedef struct FSArchiveFAT {
-    /* 0 */ u32 mTop;
-    /* 4 */ u32 mBottom;
-} FSArchiveFAT;
+#include "code_0207bba0.h"
 
 // One block of an archive: its kind and size; in the file table block, the number of files and then their offsets.
 typedef struct ArchiveBlock {
