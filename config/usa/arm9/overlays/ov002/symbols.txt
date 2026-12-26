@@ -125,7 +125,7 @@ _ZN13CFieldContext19func_ov002_020da258Ev kind:function(arm,size=0xac) addr:0x02
 _ZN13CFieldContext19func_ov002_020da304Ev kind:function(arm,size=0x18) addr:0x020da304
 _ZN13CFieldContext19func_ov002_020da31cEv kind:function(arm,size=0x10) addr:0x020da31c
 _ZN13CFieldContext19func_ov002_020da32cEv kind:function(arm,size=0x44) addr:0x020da32c
-_Z19func_ov002_020da370iPP12Unk01ff8050B kind:function(arm,size=0x68) addr:0x020da370
+_ZN13CFieldContext19func_ov002_020da370EP6CActor kind:function(arm,size=0x68) addr:0x020da370
 _ZN13CFieldContext19func_ov002_020da3d8Ev kind:function(arm,size=0xc) addr:0x020da3d8
 _ZN13CFieldContext19func_ov002_020da3e4Ev kind:function(arm,size=0xc) addr:0x020da3e4
 _ZN13CFieldContext19func_ov002_020da3f0Ev kind:function(arm,size=0xc) addr:0x020da3f0
@@ -419,7 +419,7 @@ _ZN17CFieldPartyManage19func_ov002_020eab28EP11Unk020031ac kind:function(arm,siz
 _ZN17CFieldPartyManage19func_ov002_020eaec8EP11Unk020031acS1_iS1_i kind:function(arm,size=0x190) addr:0x020eaec8
 _ZN17CFieldPartyManage19func_ov002_020eb058Eii kind:function(arm,size=0x190) addr:0x020eb058
 _ZN17CFieldPartyManage19func_ov002_020eb1e8Ev kind:function(arm,size=0x204) addr:0x020eb1e8
-_ZN17CFieldPartyManage7func_v5EPP12Unk01ff8050B kind:function(arm,size=0x2c) addr:0x020eb3ec
+_ZN17CFieldPartyManage7func_v5EP6CActor kind:function(arm,size=0x2c) addr:0x020eb3ec
 _ZN17CFieldPartyManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb418
 _ZN20CFieldPartyNpcManage7func_v8Ev kind:function(arm,size=0x20) addr:0x020eb434
 _ZN20CFieldPartyNpcManage19func_ov002_020eb454EP11Unk020031ac kind:function(arm,size=0xb4) addr:0x020eb454

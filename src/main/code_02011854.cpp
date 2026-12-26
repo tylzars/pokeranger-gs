@@ -745,7 +745,7 @@ CActor *CActorManage::func_02012934(CActor *a1, s32 a2) {
     return r;
 }
 
-void CActorManage::func_v5(struct Unk01ff8050B **a1) {
+void CActorManage::func_v5(CActor *a1) {
     s32 v2;
     s32 i;
     CActor *v1;
@@ -755,7 +755,7 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     }
     for (i = 0; i < mUnk_04; i++) {
         v1 = mUnk_08[i];
-        if (v1 && v1 == (CActor *) a1) {
+        if (v1 && v1 == a1) {
             v2 = i >> 5;
             if ((mUnk_10[v2] & (1 << (i & 0x1f))) != 0) {
                 (mUnk_08[i])->func_v4();

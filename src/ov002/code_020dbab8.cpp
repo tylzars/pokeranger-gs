@@ -920,8 +920,8 @@ void CFieldTargetClearState::func_ov002_020dd59c(CFieldContext *a1) {
             a1->func_v13(-1)->func_ov002_020ea54c(v3);
             data_020bd32c.func_0205ca38(mUnk_78[v1]->mUnk_08);
             CActorManage *v2 = &data_ov002_0212981c;
-            v2->func_v5((struct Unk01ff8050B **) mUnk_78[v1]);
-            a1->mUnk_1e34.func_0200e920((struct Unk02010668 *) v4);
+            v2->func_v5(mUnk_78[v1]);
+            a1->mUnk_1e34.func_0200e920((struct UnkS32x3 *) v4);
         }
         v1++;
     } while (v1 < mUnk_74);

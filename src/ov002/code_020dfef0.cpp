@@ -252,8 +252,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 0x10;
             break;
         case 0x10:
-            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_0c[0]);
-            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_0c[1]);
+            data_ov002_02126138.func_v5(mUnk_0c[0]);
+            data_ov002_02126138.func_v5(mUnk_0c[1]);
             param_1->mUnk_1ea4.func_0200e978();
             mUnk_68 = 0x11;
             break;

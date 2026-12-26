@@ -24,18 +24,6 @@ public:
     virtual CActor *func_v8();
 };
 
-struct Unkov002_020da370B {
-    /* 000 */ u8 pad_00[0x864];
-};
-
-struct Unkov002_020da370 {
-    /* 0000 */ u8 pad_00[0x234c];
-    /* 234c */ struct Unkov002_020da370B *mUnk_234c;
-    /* 2350 */ u8 pad_2350[0x8];
-    /* 2358 */ u8 mUnk_2358;
-};
-
-s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 
 extern struct UnkS32x2 data_ov002_02120b8c[10];

@@ -562,8 +562,8 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
     return 0;
 }
 
-void CFieldPartyManage::func_v5(struct Unk01ff8050B **a1) {
-    func_ov002_020da370((s32) data_ov002_021260e0, a1);
+void CFieldPartyManage::func_v5(CActor *a1) {
+    data_ov002_021260e0->func_ov002_020da370(a1);
     CActorManage::func_v5(a1);
 }
 

@@ -122,7 +122,7 @@ static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
 }
 
 static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) {
-    a->func_v5((struct Unk01ff8050B **) b);
+    a->func_v5(b);
 }
 
 static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32 b, s32 c, s32 d) {
@@ -154,7 +154,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 3;
             break;
         case 3:
-            mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_10 = (CFieldActor *) data_ov002_02126138.func_02012934(NULL, 1);
             mUnk_10->func_v10(a->func_v11(-1)->func_v11());
             mUnk_10->func_02010668(mUnk_0c, 0);
             mUnk_10->func_ov002_020e71a8_inline(mUnk_60);

@@ -137,7 +137,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (!mUnk_28.func_ov002_020f62f8()) {
                 return;
             }
-            CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
+            CFieldActor *s = (CFieldActor *) data_ov002_02126138.func_02012934(NULL, 1);
             s->func_02010668(mUnk_28.mUnk_24, 0);
             s->func_v10(mUnk_6c->func_v11());
             s->func_v5(1, 0);
@@ -191,7 +191,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
                 struct Unk02010668 *r = a1->mUnk_1ea4.func_0200e724(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
-                CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
+                CFieldActor *s = (CFieldActor *) data_ov002_02126138.func_02012934(NULL, 1);
                 struct Unk020031acB v((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
                 s->func_02010668(r, 0);
                 s->func_v10(&v);
@@ -212,7 +212,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s->func_v9(v.mUnk_00 + ((i * 0x10 + 0x20) << 12), v.mUnk_04 - ((i * 8 + 0x40) << 12));
             }
             struct Unk02010668 *r = a1->mUnk_1ea4.func_0200e724(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_14 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
+            mUnk_14 = (CFieldActor *) data_ov002_02126138.func_02012934(NULL, 1);
             mUnk_14->func_02010668(r, 0);
             mUnk_14->func_v9(0x200000, 0x1c000);
             mUnk_14->func_v5(1, 0);
@@ -441,7 +441,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
                             s32 n = a1->func_ov002_020da32c();
-                            CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) (&data_ov002_0212981c)
+                            CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
                                                    ->func_02012934(a1->func_ov002_020da190(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;

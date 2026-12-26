@@ -103,7 +103,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 2;
             break;
         case 2: {
-            mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) (&data_ov002_02126138)->func_02012934(NULL, 1);
+            mUnk_10 = (CFieldActor *) (&data_ov002_02126138)->func_02012934(NULL, 1);
 
             struct Unk020031ac *p = a1->func_v11(-1)->func_v11();
 
@@ -146,7 +146,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             if (data_020b61b0.func_02022664(0) != 0) {
                 break;
             }
-            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_10);
+            data_ov002_02126138.func_v5(mUnk_10);
             a1->mUnk_1ea4.func_0200e978();
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 7;

@@ -1034,6 +1034,7 @@ public:
     void func_ov002_020d4ae8(struct Unk020d4140B *info);
     void func_ov002_020d5920(s32 a1);
     void func_ov002_020d8698(s32 a);
+    s32 func_ov002_020da370(CActor *a1);
     CTextureVramBlock *func_ov002_020da3d8();
     CTextureVramBlock *func_ov002_020da3f0();
     void func_ov002_020d9f5c(BOOL a);
