@@ -3,9 +3,9 @@
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/rect.h"
 #include "types.h"
+#include "ov004/edit_keyboard_create.h"
 
 struct Ap;
-struct Unkov004_022afbda;
 struct ApState;
 // Values of gApState.mSelectedIndex (the three entries, the multi button and the reset button of each entry) and, for
 // the entries only, of Ap.mRememberedEntryIndex.
@@ -31,11 +31,6 @@ struct Ap {
     /* 1d */ u8 mCloseKind;
 };
 
-struct Unkov004_022afbda {
-    /* 0 */ u16 mX;
-    /* 2 */ u16 mY;
-};
-
 // The selected index and the screen object of the access point screen.
 struct ApState {
     /* 0 */ u8 mSelectedIndex;
@@ -44,7 +39,7 @@ struct ApState {
 };
 
 extern const u8 gApEntryImageIds[];
-extern const struct Unkov004_022afbda gApObjectPositions[];
+extern const struct ObjectPosition gApObjectPositions[];
 extern struct ApState gApState;
 
 #ifdef __cplusplus

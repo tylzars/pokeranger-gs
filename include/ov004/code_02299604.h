@@ -3,18 +3,18 @@
 #include "ov004/code_02298b10.h"
 #include "types.h"
 #include "code_02274d3c_types.h"
+#include "code_020846d0.h"
 
 struct HttpRequest;
 struct HttpResponse;
 struct DownloadRequest;
 struct HttpQueueEntry;
-struct Unk02077c44;
 
 struct DownloadRequest {
     /* 00 */ s32 mHttpId;
     /* 04 */ s32 mKind;
     /* 08 */ void (*mCallback)(s32, s32, s32);
-    /* 0c */ struct Unk02077c44 *mDoneQueue;
+    /* 0c */ OSMessageQueue *mDoneQueue;
     /* 10 */ void *mData;
     /* 14 */ s32 mRequestedAmount;
     /* 18 */ char *mListBuffer;

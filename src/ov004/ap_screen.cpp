@@ -104,7 +104,7 @@ void UpdateApFadeIn(void) {
     }
 }
 
-const struct Unkov004_022afbda gApObjectPositions[6] = {{0x8, 0x30}, {0x5a, 0x30}, {0xac, 0x30},
+const struct ObjectPosition gApObjectPositions[6] = {{0x8, 0x30}, {0x5a, 0x30}, {0xac, 0x30},
                                                         {0xc, 0x58}, {0x5e, 0x58}, {0xb0, 0x58}};
 
 void UpdateApButtonsIn(void) {

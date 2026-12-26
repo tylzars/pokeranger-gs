@@ -22,7 +22,7 @@ const char gDownloadActionContents[] = "Y29udGVudHM*";
 
 void FinishDownloadRequest(s32 result, struct HttpResponse *response, struct DownloadRequest *request) {
     void (*callback)(s32, s32, s32);
-    struct Unk02077c44 *doneQueue;
+    OSMessageQueue *doneQueue;
     s32 error;
     s32 kind;
     s32 returnCode;

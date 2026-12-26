@@ -30,12 +30,12 @@ extern "C" {
 
 void SetJb4ErrorCode(u32 errorCode);
 
-struct Unkov004_022afa84 {
+struct Jb4ErrorLayout {
     /* 0 */ u8 mFontIndices[6];
     /* 6 */ u8 pad_06[0x2];
     /* 8 */ u16 mMessageRect[4];
 };
-extern const struct Unkov004_022afa84 gJb4ErrorFontIndices;
+extern const struct Jb4ErrorLayout gJb4ErrorFontIndices;
 extern const struct ObjectPosition gJb4ErrorCodePositions[7];
 extern s32 gJb4ErrorCode;
 void LoadJb4ErrorFileAndSetBgCnt(void);

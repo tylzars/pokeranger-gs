@@ -161,7 +161,8 @@ s32 SetupJb3ListCell(s32 cellKind, s32 cellState, s32 row);
 void PrintJb3ListEntryString(u8 *bytes, s32 row);
 void PrintJb3ListEntryBytes(u8 *bytes, s32 row);
 struct Jb3List *RefreshJb3ListRowPositions(void);
-struct Unkov004_022afab4B {
+// An OriginSizeRect as an array, which the rectangles of the list are copied as.
+struct OriginSizeArray {
     /* 0 */ u16 mOriginSize[4];
 };
 extern const u8 gJb3ListPaletteRows[];

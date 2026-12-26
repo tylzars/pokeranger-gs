@@ -887,14 +887,14 @@ const u8 gJb3ListIdByEntryIndex[9] = {JB3_ID_SSID,       JB3_ID_WEP_KEY,   JB3_I
                                       JB3_ID_NONE,       JB3_ID_DNS_FIRST, JB3_ID_DNS_SECOND};
 const Rect gJb3ListFixedRects[3] = {{0x84, 0x1b, 0xfc, 0x2c}, {0x84, 0xac, 0xfc, 0xbd}, {4, 0xac, 0x7c, 0xbd}};
 const u8 gJb3ListBg2OffsetByEntry[9] = {0, 5, 2, 7, 4, 1, 6, 3};
-const struct Unkov004_022afab4B gJb3ListCellRect = {{0xcc, 0x34, 0x1c, 0x18}};
-const struct Unkov004_022afab4B gJb3ListRightButtonRect = {{0xc0, 0x34, 0x2c, 0x18}};
-const struct Unkov004_022afab4B gJb3ListLeftButtonRect = {{0x8f, 0x34, 0x2c, 0x18}};
+const struct OriginSizeArray gJb3ListCellRect = {{0xcc, 0x34, 0x1c, 0x18}};
+const struct OriginSizeArray gJb3ListRightButtonRect = {{0xc0, 0x34, 0x2c, 0x18}};
+const struct OriginSizeArray gJb3ListLeftButtonRect = {{0x8f, 0x34, 0x2c, 0x18}};
 
 u32 GetJb3ListHitId(void) {
     s32 entryIndex;
     s32 i;
-    struct Unkov004_022afab4B cellRect;
+    struct OriginSizeArray cellRect;
 
     if (!IsTouchPressedInRect(&gTouchScreenRect)) {
         return JB3_ID_NONE;

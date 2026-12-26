@@ -22,7 +22,7 @@
 
 const u8 gUsbScanEmptyBssid[6] = {0};
 const char gUsbSsidPrefix[] = "NWCUSBAP";
-const struct Unk02291ae4B gUsbScanParamTemplate = {
+const struct ScanExParamWords gUsbScanParamTemplate = {
     {0, 0x3fff0400, 0xffff0000, 0xffffffff, 0x200002, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0}};
 
 struct UsbScan *gUsbScan;
@@ -38,7 +38,7 @@ BOOL InitUsbScan(void (*callback)(u32)) {
         do {
             WM_ReadStatus(&gUsbScan->mWmStatus);
         } while (gUsbScan->mWmStatus != WIRELESS_UNIT_STATE_POWERED_ON);
-        *(struct Unk02291ae4B *) ((u8 *) gUsbScan + 0x1374) = gUsbScanParamTemplate;
+        *(struct ScanExParamWords *) ((u8 *) gUsbScan + 0x1374) = gUsbScanParamTemplate;
         gUsbScan->mScanParam.mScanBuf = gUsbScan->mScanBuf;
         gUsbScan->mScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
         OS_GetOwnerInfo(&ownerInfo);

@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "code_02068e10.h"
+#include "code_020846d0.h"
 
-struct Unk02077c44;
 
 extern const u64 gDecimalPlaceValues[];
 extern BOOL gDownloadBusy;
@@ -18,7 +18,7 @@ BOOL InitDownloadBusyFlag(void);
 void NopDownloadClient(void);
 BOOL TrySetDownloadBusy(void);
 void ClearDownloadBusy(void);
-void SendDownloadDoneMessage(struct Unk02077c44 *queue);
+void SendDownloadDoneMessage(OSMessageQueue *queue);
 void EncodeDownloadMacAddress(u8 *out);
 s32 GetDownloadStringLength(const void *str);
 s32 CompareDownloadBytes(const void *first, const void *second, s32 size);

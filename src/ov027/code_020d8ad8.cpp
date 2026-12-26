@@ -125,7 +125,7 @@ struct Unkov027_020eaa60_2 {
     /* 0441 */ u8 pad_441[0xbf];
     /* 0500 */ u16 mUnk_500;
     /* 0502 */ u16 mUnk_502;
-    /* 0504 */ struct Unk0208b094B *mUnk_504;
+    /* 0504 */ void *mUnk_504;
     /* 0508 */ s32 (*mUnk_508)(...);
     /* 050c */ u8 mUnk_50c;
     /* 050d */ u8 mUnk_50d;

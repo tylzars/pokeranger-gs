@@ -54,13 +54,14 @@ struct UsbScan {
 };
 extern const u8 gUsbScanEmptyBssid[];
 extern const char gUsbSsidPrefix[];
-extern const struct Unk02291ae4B gUsbScanParamTemplate;
+extern const struct ScanExParamWords gUsbScanParamTemplate;
 extern struct UsbScan *gUsbScan;
 BOOL StartUsbScan(void);
 void UsbScanCallback(struct WMStartScanExCallback *message);
 void StoreUsbScanEntries(struct WMStartScanExCallback *scanResult);
 void CheckUsbScanEntries(struct WMStartScanExCallback *scanResult);
 void AdvanceUsbScanReport(TaskEntry *task, void *arg);
-struct Unk02291ae4B {
-    /* 00 */ u32 mUnk_00[17];
+// A ScanExParam as words, which the template is copied as.
+struct ScanExParamWords {
+    /* 00 */ u32 mWords[17];
 };

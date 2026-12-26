@@ -61,8 +61,8 @@ void ClearDownloadBusy(void) {
     OS_UnlockMutex(&gDownloadBusyMutex);
 }
 
-void SendDownloadDoneMessage(struct Unk02077c44 *queue) {
-    OS_SendMessage((OSMessageQueue *) queue, NULL, 0);
+void SendDownloadDoneMessage(OSMessageQueue *queue) {
+    OS_SendMessage(queue, NULL, 0);
 }
 
 void EncodeDownloadMacAddress(u8 *out) {
