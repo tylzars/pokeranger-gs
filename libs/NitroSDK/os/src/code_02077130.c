@@ -48,12 +48,7 @@ void OSi_RescheduleThread(void) {
 
 extern char SDK_SYS_STACKSIZE[];
 extern char SDK_IRQ_STACKSIZE[];
-extern u8 data_020c6588[];
-extern u8 data_020c6654[];
-
-u8 data_020c656c[24];
-u8 data_020c6588[12];
-u8 data_020c6654[392];
+OSThreadSys data_020c6560;
 
 void OS_InitThread(void) {
     s32 v1;
@@ -62,14 +57,14 @@ void OS_InitThread(void) {
         return;
     }
     data_020c6560.initialized = 1;
-    data_020c6560.pCurrent = (OSThread **) data_020c6588;
+    data_020c6560.pCurrent = &data_020c6560.ti.mCurrentThread;
     data_020c6560.mMainThread.mPriority = 0x10;
     data_020c6560.mMainThread.mId = 0;
     data_020c6560.mMainThread.mState = 1;
     data_020c6560.mMainThread.mNext = 0;
     data_020c6560.mMainThread.mProfiler = 0;
-    data_020c6560.ti.mListHead = (OSThread *) data_020c6654;
-    data_020c6560.ti.mCurrentThread = (OSThread *) data_020c6654;
+    data_020c6560.ti.mListHead = &data_020c6560.mMainThread;
+    data_020c6560.ti.mCurrentThread = &data_020c6560.mMainThread;
     if ((s32) SDK_SYS_STACKSIZE <= 0) {
         v1 = 0x27e0080 - (s32) SDK_SYS_STACKSIZE;
     } else {
@@ -94,10 +89,8 @@ void OS_InitThread(void) {
 }
 
 s32 OS_IsThreadAvailable(void) {
-    return *(s32 *) ((u8 *) data_020c656c);
+    return data_020c656c;
 }
-
-u8 data_020c6594[192];
 
 void OS_Terminate(void);
 u32 OS_EnableScheduler(void);

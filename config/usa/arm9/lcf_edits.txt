@@ -10,6 +10,7 @@ alias func_ov004_02297ecc TaskVBlankIrqHandler 0
 alias func_02071fe8 MTX_PerspectiveW 0
 alias func_0208921c MBi_MakeBlockInfoTable 0
 alias func_02070df0 SetScaleMatrix2x2 0
+alias data_020c656c data_020c6560 0xc
 alias data_020aa084_end data_020aa084 0
 alias _Z13func_02001164j _Znwm 0
 alias _Z19func_ov027_020d1600v func_ov027_020d1600 0

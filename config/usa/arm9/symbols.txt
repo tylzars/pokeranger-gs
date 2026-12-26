@@ -6047,9 +6047,6 @@ v1$43 kind:bss(size=0x4) addr:0x020c655c local
 data_020c6560 kind:bss addr:0x020c6560
 data_020c656c kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584
-data_020c6588 kind:bss addr:0x020c6588
-data_020c6594 kind:bss addr:0x020c6594
-data_020c6654 kind:bss addr:0x020c6654
 sArenaState kind:bss(size=0x8) addr:0x020c67dc
 sExceptionState kind:bss addr:0x020c67e4
 data_020c67e8 kind:bss addr:0x020c67e8

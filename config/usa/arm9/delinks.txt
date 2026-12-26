@@ -1893,6 +1893,7 @@ libs/NitroSDK/os/src/code_02076f40.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077130.c:
     .text       start:0x02077130 end:0x0207744c
+    .bss        start:0x020c6560 end:0x020c67dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0207744c.c:
