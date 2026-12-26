@@ -51,8 +51,8 @@ typedef struct {
 } CharConv;
 
 typedef struct {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
+    /* 00 */ void *mTime;
+    /* 04 */ void *mSort;
     /* 08 */ CharConv *conv;
 } Locale;
 

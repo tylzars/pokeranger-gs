@@ -15,7 +15,6 @@ void WcmCpsifKACallback(s32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern OSMutex data_ov004_022f465c;
 #ifdef __cplusplus
 }
 #endif

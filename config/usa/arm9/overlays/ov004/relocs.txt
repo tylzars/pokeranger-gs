@@ -9932,13 +9932,13 @@ from:0x022ac49c kind:arm_call to:0x022aac50 module:overlay(4)
 from:0x022ac4ec kind:arm_call to:0x022aac50 module:overlay(4)
 from:0x022ac5d0 kind:arm_call to:0x02077ebc module:main
 from:0x022ac5d8 kind:load to:0x022f4650 module:overlay(4)
-from:0x022ac5dc kind:load to:0x022f465c module:overlay(4)
+from:0x022ac5dc kind:load to:0x022f4650 add:0xc module:overlay(4)
 from:0x022ac610 kind:load to:0x022f4650 module:overlay(4)
 from:0x022ac618 kind:arm_call to:0x022aac50 module:overlay(4)
 from:0x022ac644 kind:arm_call to:0x022ac924 module:overlay(4)
 from:0x022ac664 kind:arm_call to:0x020864a4 module:main
 from:0x022ac674 kind:arm_call to:0x022ac974 module:overlay(4)
-from:0x022ac67c kind:load to:0x022f465c module:overlay(4)
+from:0x022ac67c kind:load to:0x022f4650 add:0xc module:overlay(4)
 from:0x022ac680 kind:load to:0x022ac910 module:overlay(4)
 from:0x022ac68c kind:arm_call to:0x022aac50 module:overlay(4)
 from:0x022ac694 kind:arm_call to:0x02078ec4 module:main
@@ -9968,16 +9968,16 @@ from:0x022ac894 kind:arm_call to:0x02077f58 module:main
 from:0x022ac89c kind:arm_call to:0x02078ed8 module:main
 from:0x022ac8ac kind:arm_call to:0x02077f58 module:main
 from:0x022ac8b4 kind:arm_call to:0x02078ed8 module:main
-from:0x022ac8c0 kind:load to:0x022f465c module:overlay(4)
+from:0x022ac8c0 kind:load to:0x022f4650 add:0xc module:overlay(4)
 from:0x022ac8c4 kind:load to:0x022ac8d0 module:overlay(4)
-from:0x022ac8c8 kind:load to:0x022f4654 module:overlay(4)
+from:0x022ac8c8 kind:load to:0x022f4650 add:0x4 module:overlay(4)
 from:0x022ac8cc kind:load to:0x022f4650 module:overlay(4)
 from:0x022ac8f8 kind:arm_call to:0x022ab0f8 module:overlay(4)
 from:0x022ac900 kind:arm_call to:0x02077748 module:main
 from:0x022ac908 kind:load to:0x022f4650 module:overlay(4)
-from:0x022ac90c kind:load to:0x022f4654 module:overlay(4)
+from:0x022ac90c kind:load to:0x022f4650 add:0x4 module:overlay(4)
 from:0x022ac91c kind:load to:0x022ac974 module:overlay(4)
-from:0x022ac920 kind:load to:0x022f465c module:overlay(4)
+from:0x022ac920 kind:load to:0x022f4650 add:0xc module:overlay(4)
 from:0x022ac970 kind:load to:0x01ff8134 module:itcm
 from:0x022ac9a0 kind:arm_call to:0x02077748 module:main
 from:0x022ac9a8 kind:load to:0x01ff8134 module:itcm

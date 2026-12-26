@@ -2810,10 +2810,7 @@ gRandomByteStateMixed kind:bss addr:0x022f44c0
 gHttpsEntries kind:bss(size=0x170) addr:0x022f44c8
 gRandomByteState kind:bss addr:0x022f4638
 gWcmWork kind:bss(size=0x4) addr:0x022f464c
-gWcmCpsifWork kind:bss addr:0x022f4650
-data_ov004_022f4654 kind:bss addr:0x022f4654
-data_ov004_022f465c kind:bss(size=0x18) addr:0x022f465c
-data_ov004_022f4674 kind:bss addr:0x022f4674
+gWcmCpsifWork kind:bss(size=0x2c) addr:0x022f4650
 gWcmRssiIndex kind:bss addr:0x022f467c
 gWcmRssi kind:bss addr:0x022f4680
 data_ov004_022f4690 kind:bss addr:0x022f4690

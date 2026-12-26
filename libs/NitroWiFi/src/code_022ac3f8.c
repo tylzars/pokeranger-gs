@@ -2,8 +2,6 @@
 #include "code_02077ebc.h"
 #include "code_022aac50.h"
 
-WCMCpsifWork gWcmCpsifWork;
-
 BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight);
 
 WCMApList *WcmGetOldestApList(void) {
@@ -90,15 +88,5 @@ void WcmAppendApList(WCMApList *aplist) {
             aplist->mIndex = aplistHeader->mCount;
             aplistHeader->mCount++;
         }
-    }
-}
-
-void WCMi_InitCpsif(void) {
-    if (gWcmCpsifWork.mInitialized == 0) {
-        gWcmCpsifWork.mInitialized = 1;
-        gWcmCpsifWork.mSendResult = 0;
-        gWcmCpsifWork.mSendQ.mTail = 0;
-        gWcmCpsifWork.mSendQ.mHead = 0;
-        OS_InitMutex(&gWcmCpsifWork.mSendMutex);
     }
 }

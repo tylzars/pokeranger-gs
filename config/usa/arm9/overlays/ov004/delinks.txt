@@ -1428,31 +1428,12 @@ libs/NitroWiFi/src/code_022ac32c.c:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac3f8.c:
-    .text       start:0x022ac3f8 end:0x022ac5e0
+    .text       start:0x022ac3f8 end:0x022ac5a0
 
 // provisional: file name and boundaries
-libs/NitroWiFi/src/code_022ac5e0.c:
-    complete
-    .text       start:0x022ac5e0 end:0x022ac614
-
-// provisional: file name and boundaries
-libs/NitroWiFi/src/wifi_stack_bridge.c:
-    complete
-    .text       start:0x022ac614 end:0x022ac748
-
-// provisional: file name and boundaries
-libs/NitroWiFi/src/code_022ac748.c:
-    .text       start:0x022ac748 end:0x022ac8d0
-    .bss        start:0x022f4654 end:0x022f4674
-
-// provisional: file name and boundaries
-libs/NitroWiFi/src/code_022ac8d0.c:
-    complete
-    .text       start:0x022ac8d0 end:0x022ac910
-
-// provisional: file name and boundaries
-libs/NitroWiFi/src/code_022ac910.c:
-    .text       start:0x022ac910 end:0x022ac924
+libs/NitroWiFi/src/code_022ac5a0.c:
+    .text       start:0x022ac5a0 end:0x022ac924
+    .bss        start:0x022f4650 end:0x022f467c
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac924.c:

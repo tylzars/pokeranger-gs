@@ -2897,11 +2897,14 @@ libs/msl/src/code_0208dc20.c:
 libs/msl/src/code_0208dcd8.c:
     .text       start:0x0208dcd8 end:0x0208e290
     .exceptix   start:0x02095710 end:0x0209574c
-    .data       start:0x020a9d80 end:0x020a9d8c
+
+libs/msl/src/locale_data.c:
+    .data       start:0x020a9c6c end:0x020a9e88
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208e290.c:
     .text       start:0x0208e290 end:0x0208e2f0
+    .exceptix   start:0x0209574c end:0x02095758
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208e2f0.c:
@@ -2929,6 +2932,7 @@ libs/msl/src/code_02090620.c:
 // provisional: file name and boundaries
 libs/msl/src/code_020906a0.c:
     .text       start:0x020906a0 end:0x02090854
+    .exceptix   start:0x020957d0 end:0x020957dc
 
 // provisional: file name and boundaries
 libs/msl/src/string.c:
@@ -2948,7 +2952,7 @@ libs/msl/src/code_02090b00.c:
 // provisional: file name and boundaries
 libs/msl/src/code_02090b3c.c:
     .text       start:0x02090b3c end:0x02091f60
-    .exceptix   start:0x020957e8 end:0x0209586c
+    .exceptix   start:0x020957dc end:0x0209586c
     .rodata     start:0x020a196c end:0x020a1b6c
     .bss        start:0x020d0080 end:0x020d0084
     .data       start:0x020a9ec8 end:0x020a9f9c
@@ -3031,6 +3035,7 @@ libs/msl/src/swi_runtime_support.c:
 // provisional: file name and boundaries
 libs/msl/src/code_020939f0.c:
     .text       start:0x020939f0 end:0x02093c7c
+    .exceptix   start:0x02095884 end:0x02095890
 
 // provisional: file name and boundaries
 libs/msl/src/unwind_action_code_read.c:
@@ -3040,18 +3045,25 @@ libs/msl/src/unwind_action_code_read.c:
 // provisional: file name and boundaries
 src/main/code_02093c98.cpp:
     .text       start:0x02093c98 end:0x02094020
+    .exception  start:0x0209562c end:0x02095634
+    .exceptix   start:0x02095890 end:0x0209589c
 
 // provisional: file name and boundaries
 libs/msl/src/code_02094020.cpp:
     .text       start:0x02094020 end:0x020948d0
+    .exception  start:0x02095634 end:0x02095644
+    .exceptix   start:0x0209589c end:0x020958a8
 
 // provisional: file name and boundaries
 libs/msl/src/code_020948c8.cpp:
     .text       start:0x020948d0 end:0x02094ce4
+    .exception  start:0x02095644 end:0x0209565c
+    .exceptix   start:0x020958a8 end:0x020958d8
 
 // provisional: file name and boundaries
 libs/msl/src/code_02094ce4.cpp:
     .text       start:0x02094ce4 end:0x02094e2c
+    .exceptix   start:0x020958d8 end:0x020958e4
 
 // provisional: file name and boundaries
 libs/msl/src/code_02094e2c.c:
@@ -3068,12 +3080,13 @@ libs/msl/src/code_02094e54.c:
 // provisional: file name and boundaries
 libs/msl/src/code_02094ec4.c:
     .text       start:0x02094ec4 end:0x020951a8
-    .exceptix   start:0x02095944 end:0x02095950
+    .exception  start:0x0209565c end:0x020956d4
+    .exceptix   start:0x02095908 end:0x02095950
 
 // provisional: file name and boundaries
 libs/msl/src/code_020951a8.c:
     .text       start:0x020951a8 end:0x02095280
-    .exceptix   start:0x020959bc end:0x020959c8
+    .exceptix   start:0x02095950 end:0x020959c8
     .data       start:0x020aa07c end:0x020aa084
 
 // provisional: file name and boundaries
