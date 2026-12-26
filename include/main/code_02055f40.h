@@ -8,7 +8,12 @@
 
 class CCaptureActorDataManage;
 struct Unk0205646c_4;
-struct Unk02056300B;
+struct Unk02056300B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 struct Unk02056300;
 struct Unk02054fe4;
 struct Unk02055f40;
@@ -121,14 +126,17 @@ public:
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
 
-    /* 0864 */ struct UnkStruct_020fb4f0B *mUnk_864;
-    /* 0868 */ u8 pad_868[0x8];
-    /* 0870 */ s32 mUnk_870;
+    /* 0864 */ struct Unk02021700B *mUnk_864;
+    /* 0868 */ struct Unk02021700B *mUnk_868;
+    /* 086c */ u8 mUnk_86c[0x4];
+    /* 0870 */ s32 *mUnk_870;
     /* 0874 */ u8 pad_874[0x1];
     /* 0875 */ u8 mUnk_875;
     /* 0876 */ u16 mUnk_876;
     /* 0878 */ u16 mUnk_878;
-    /* 087a */ u8 pad_87a[0xa6];
+    /* 087a */ u8 pad_87a[0x16];
+    /* 0890 */ u8 mUnk_890[0x80];
+    /* 0910 */ u8 pad_910[0x10];
     /* 0920 */ struct Unk0205f2b4 *mUnk_920;
     /* 0924 */ u8 pad_924[0x4];
     /* 0928 */ s32 mUnk_928;
@@ -136,8 +144,7 @@ public:
     /* 0980 */ u8 mUnk_980;
     /* 0981 */ u8 pad_981[0x11b];
     /* 0a9c */ struct CFieldPokemonScriptManage *mUnk_a9c;
-    /* 0aa0 */ struct Unkov002_020fe7dcB mUnk_aa0;
-    /* 0aa2 */ u8 pad_aa2[0x102];
+    /* 0aa0 */ struct Unkov002_020fe7dcB mUnk_aa0[0x82];
     /* 0ba4 */ s32 mUnk_ba4;
     /* 0ba8 */ s32 mUnk_ba8;
     /* 0bac */ s32 mUnk_bac;
@@ -162,7 +169,7 @@ public:
     /* 0bd8 */ struct Unkov002_020fe7dcC mUnk_bd8;
     /* 0c00 */ s8 mUnk_c00;
     /* 0c01 */ u8 pad_c01[0x3];
-    /* 0c04 */ s32 mUnk_c04;
+    /* 0c04 */ CPokemonSkill *mUnk_c04;
     /* 0c08 */ CPokemonSkill mUnk_c08;
     /* 1014 */ u16 mUnk_1014;
     /* 1016 */ u16 mUnk_1016;

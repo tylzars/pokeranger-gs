@@ -64,7 +64,6 @@ struct Unkov002_02116418Z;
 class CActor;
 struct Unkov002_02117a58Y;
 struct Unkov002_02117a58Z;
-struct Unkov003_020feaf8Z;
 struct Unkov003_02100078Z;
 struct Unkov003_02100174W;
 struct Unkov003_02100174Z;
@@ -927,7 +926,7 @@ public:
     virtual void func_v14();
     void func_ov003_020fe888();
 
-    /* 18 */ struct Unkov003_020feaf8Z **mUnk_18;
+    /* 18 */ class UnkStruct_0204c1c8 *mUnk_18;
 };
 
 class CSkyScene : public CScene {

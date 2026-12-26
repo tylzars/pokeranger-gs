@@ -134,7 +134,7 @@ void func_ov003_021180d4(CSkyGamePlayerControl *a0, s32 a1, s32 a2) {
             a0->mUnk_30 = 0;
         }
     }
-    func_ov003_0210cf10((Unkov003_0210cf10Y *) a0->mUnk_04, a0->mUnk_30);
+    func_ov003_0210cf10((CSkyPlayer *) a0->mUnk_04, a0->mUnk_30);
 }
 
 void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) {

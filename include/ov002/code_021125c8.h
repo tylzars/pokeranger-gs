@@ -16,17 +16,9 @@ struct Unkov002_02112ea8B;
 struct Unkov002_02113180Y;
 struct Unkov002_02113304;
 struct Unkov002_02113408;
-struct Unkov002_02113460B;
 
 struct Unk020a2368 {
     /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov002_02113460B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
 };
 
 struct Unkov002_02113408 {
@@ -50,6 +42,21 @@ struct Unkov002_02112ea8C {
     /* 12 */ u16 mUnk_12;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
+};
+
+class CTexture;
+struct Unkov002_02113460Y;
+
+struct Unkov002_021131dc {
+    /* 00 */ CTexture *mUnk_00;
+    /* 04 */ struct Unkov002_02113460Y *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u16 mUnk_20;
 };
 
 class CCommuTextPrimitive : public CDrawable {
@@ -87,16 +94,7 @@ public:
     /* 0034 */ s32 mUnk_34;
     /* 0038 */ u16 mUnk_38;
     /* 003a */ u8 pad_3a[0x2];
-    /* 003c */ struct Unkov002_02113460B *mUnk_3c;
-    /* 0040 */ struct Unkov002_02113460B *mUnk_40;
-    /* 0044 */ s32 mUnk_44;
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ s32 mUnk_50;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 mUnk_58;
-    /* 005c */ u16 mUnk_5c;
-    /* 005e */ u8 pad_5e[0x2];
+    /* 003c */ struct Unkov002_021131dc mUnk_3c;
     /* 0060 */ struct Unkov002_02113304 mUnk_60;
     /* 0070 */ u16 mUnk_70;
     /* 0072 */ u16 mUnk_72;
@@ -111,11 +109,10 @@ public:
     /* 00f0 */ void *mUnk_f0;
     /* 00f4 */ s32 mUnk_f4;
     /* 00f8 */ s32 mUnk_f8;
-    /* 00fc */ struct Unkov002_02113460B *mUnk_fc;
-    /* 0100 */ struct Unkov002_02113460B *mUnk_100;
+    /* 00fc */ CTexture *mUnk_fc;
+    /* 0100 */ struct Unkov002_02113460Y *mUnk_100;
     /* 0104 */ u8 mUnk_104[0x800];
-    /* 0904 */ struct Unk020a2368 mUnk_904;
-    /* 0905 */ u8 pad_905[0x7ff];
+    /* 0904 */ u8 mUnk_904[0x800];
     /* 1104 */ u16 mUnk_1104[1];
     /* 1106 */ u8 pad_1106[0x2];
 };

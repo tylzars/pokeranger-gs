@@ -3,6 +3,7 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
+struct Unkov003_020ea56cV;
 struct Unkov003_020ebbd0W;
 struct Unkov003_020ebad8;
 struct Unkov003_020eb850;
@@ -72,21 +73,26 @@ struct Unkov003_020eb7c4 {
     /* 000 */ u8 pad_00[0x14];
     /* 014 */ CActor mUnk_14[8];
     /* eb4 */ s32 mUnk_eb4;
-    /* eb8 */ u8 pad_eb8[0x8];
+    /* eb8 */ class CCaptureActorDataManage *mUnk_eb8;
+    /* ebc */ CActor *mUnk_ebc;
     /* ec0 */ s32 mUnk_ec0;
-    /* ec4 */ s32 mUnk_ec4;
-    /* ec8 */ s32 mUnk_ec8;
-    /* ecc */ s32 mUnk_ecc;
+    /* ec4 */ CActor *mUnk_ec4;
+    /* ec8 */ struct Unkov003_020ea56cV *mUnk_ec8;
+    /* ecc */ class CCapturePokemonSkill *mUnk_ecc;
     /* ed0 */ s32 mUnk_ed0;
     /* ed4 */ u8 mUnk_ed4;
     /* ed5 */ u8 mUnk_ed5;
-    /* ed6 */ u8 pad_ed6[0x6];
+    /* ed6 */ s8 mUnk_ed6;
+    /* ed7 */ u8 mUnk_ed7;
+    /* ed8 */ u8 mUnk_ed8;
+    /* ed9 */ u8 mUnk_ed9;
+    /* eda */ u16 mUnk_eda;
 };
 
 s32 func_ov003_020eb170(struct Unkov003_020ea02c *a0);
-s32 func_ov003_020eb4f4(struct Unkov003_020ea02c_2 *a0);
+s32 func_ov003_020eb4f4(struct Unkov003_020ea56cV *a0);
 void func_ov003_020eb748(struct Unkov003_020eaf6cY *a0);
 u8 func_ov003_020eb7a8(struct Unkov003_020ea02c *a0, s32 a1);
-void func_ov003_020eb850(struct Unkov003_020eb850 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020ebad8(struct Unkov003_020ebad8 *a0);
-s32 func_ov003_020ebbd0(struct Unkov003_020ebbd0W *a0);
+void func_ov003_020eb850(struct Unkov003_020eb7c4 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020ebad8(struct Unkov003_020eb7c4 *a0);
+s32 func_ov003_020ebbd0(struct Unkov003_020eb7c4 *a0);

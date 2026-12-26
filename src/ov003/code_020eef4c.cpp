@@ -103,7 +103,7 @@ void CCapturePokemon::func_v26() {
     a0->mUnk_294 = 0;
     func_02065940((Unk02065940 *) a0->mUnk_298, (u8 *) a0->mUnk_2e0, 0x80);
     func_02065940((Unk02065940 *) a0->mUnk_2bc, (u8 *) a0->mUnk_4e0, 0x80);
-    func_ov003_020f7a48((Unkov003_020f7a48 *) &a0->mUnk_28c);
+    func_ov003_020f7a48((CCapturePokemonScriptManage *) &a0->mUnk_28c);
     a0->mUnk_23f = 0;
     a0->mUnk_240 = 0;
     a0->mUnk_3ff4 = (UnkStruct_020b617c *) (&data_020b617c);

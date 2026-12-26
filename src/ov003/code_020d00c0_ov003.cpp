@@ -430,7 +430,7 @@ void func_ov003_020d0990(Unkov003_0211df3c *a0) {
                         }
                         a0->mUnk_100[i] = 0;
                         a0->mUnk_e0[i] = 0;
-                        func_ov003_020d1110((Unkov003_020d1110 *) a0, i);
+                        func_ov003_020d1110((CCaptureCommandManage *) a0, i);
                     } else {
                         a0->mUnk_100[i]++;
                     }
@@ -468,9 +468,9 @@ void func_ov003_020d0bac(Unkov003_0211df3c *a0) {
             v1 = 1;
         }
     }
-    if (v1 == 0 && a0->mUnk_dc->mUnk_2e != 0 && func_ov003_020d10e4((Unkov003_020d10e4Y *) a0)) {
+    if (v1 == 0 && a0->mUnk_dc->mUnk_2e != 0 && func_ov003_020d10e4((CCaptureCommandManage *) a0)) {
         func_ov003_020d0fd4((Unkov003_020d0fd4X *) a0);
-        func_ov003_020d1038((s32) a0);
+        func_ov003_020d1038((CCaptureCommandManage *) a0);
     }
     func_ov003_020d1098((s32) a0);
 }

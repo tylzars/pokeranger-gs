@@ -30,7 +30,6 @@ struct Unkov003_020e4f10Z;
 struct Unkov003_020e4f88Z;
 struct Unkov003_020e5000Z;
 struct Unkov003_020e53e8Z;
-struct Unkov003_020e54b8;
 struct Unkov003_0211e230;
 
 struct Unkov003_020df7d4Y {
@@ -96,11 +95,6 @@ struct Unkov003_020e5000Z {
 struct Unkov003_020e53e8Z {
     /* 00 */ s32 pad_00[22];
     /* 58 */ s32 mUnk_58;
-};
-
-struct Unkov003_020e54b8 {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
 };
 
 void func_ov003_020e4864(struct Unkov003_0211e230_32 *a0, s32 a1);

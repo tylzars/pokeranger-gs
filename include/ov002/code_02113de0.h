@@ -5,7 +5,8 @@
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210d3ec.h"
 
-struct Unkov002_02114490Y;
+class CCommuWaitingRoom;
+
 struct Unkov002_0210dc74Z;
 
 struct Unk02113de0A {

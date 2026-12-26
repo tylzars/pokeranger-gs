@@ -42,10 +42,9 @@ struct Unkov002_021012a4 {
     /* 880 */ s32 mUnk_880;
 };
 
-void func_ov002_02100c50(struct Unkov002_02100c50Z *a0);
-s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov002_020e9214B_2 *a3, s32 a4, s32 a5,
-                        s32 a6, s32 a7, s32 a8, s32 a9);
-s32 func_ov002_02101068(struct Unkov002_02101068 *a0);
-void func_ov002_0210107c(struct Unk020b617c_7 *a0);
-void func_ov002_021010e4(struct Unk020b617c_7 *a0);
-void func_ov002_021012a4(struct Unkov002_021012a4 *a0, s32 a1);
+void func_ov002_02100c50(CFieldPlayer *a0);
+s32 func_ov002_02100c6c(CFieldPlayer *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+s32 func_ov002_02101068(CFieldPlayer *a0);
+void func_ov002_0210107c(CFieldPlayer *a0);
+void func_ov002_021010e4(CFieldPlayer *a0);
+void func_ov002_021012a4(CFieldPlayer *a0, s32 a1);

@@ -3,10 +3,9 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
+class CCapturePlayer;
+
 struct Unk02003a90_2;
-struct Unkov003_020e1a78;
-struct Unkov003_020e13e4_2;
-struct Unkov003_020dd790;
 
 struct Unkov003_020e16d0V : public Unk020031ac {
     Unkov003_020e16d0V(const Unkov003_020e16d0V &a) : Unk020031ac(a), mUnk_08(a.mUnk_08) {}
@@ -27,6 +26,8 @@ struct Unkov003_020e13e4Z {
     /* 1e4 */ u8 pad_1e4[0x4];
     /* 1e8 */ u16 mUnk_1e8;
     /* 1ea */ u16 mUnk_1ea;
+    /* 1ec */ u8 pad_1ec[0x2e];
+    /* 21a */ u8 mUnk_21a;
 };
 
 struct Unkov003_020e16d0W {
@@ -39,7 +40,7 @@ struct Unkov003_020e16d0W {
     /* 7 */ u8 pad_07[0x5];
 };
 
-void func_ov003_020e12f8(struct Unkov003_020dd790 *a0);
-s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0);
-s32 func_ov003_020e1a78(struct Unkov003_020e1a78 *a0, struct Unk02003a90_2 *a1);
-s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0);
+void func_ov003_020e12f8(CCapturePlayer *a0);
+s32 func_ov003_020e13e4(CCapturePlayer *a0);
+s32 func_ov003_020e1a78(CCapturePlayer *a0, struct Unk02003a90_2 *a1);
+s32 func_ov003_020e1b34(CCapturePlayer *a0);

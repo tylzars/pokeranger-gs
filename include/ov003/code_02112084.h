@@ -51,13 +51,11 @@ public:
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;
     /* 260 */ u8 pad_260[0x4];
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ u8 pad_268[0x4];
-    /* 26c */ s32 mUnk_26c;
+    /* 264 */ struct Vec3 mUnk_264;
     /* 270 */ u8 pad_270[0x4];
     /* 274 */ s32 mUnk_274;
     /* 278 */ struct Vec3 mUnk_278;
-    /* 284 */ u8 pad_284[0xc];
+    /* 284 */ struct Vec3 mUnk_284;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
     /* 298 */ s32 mUnk_298;

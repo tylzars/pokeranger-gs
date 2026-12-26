@@ -538,7 +538,7 @@ struct Unkov003_020dd790 {
     /* 44b9 */ u8 mUnk_44b9;
     /* 44ba */ u8 mUnk_44ba;
     /* 44bb */ u8 mUnk_44bb;
-    /* 44bc */ struct Unk020bd31c *mUnk_44bc;
+    /* 44bc */ struct CPlayerGauge *mUnk_44bc;
     /* 44c0 */ struct Unkov003_0211e230 *mUnk_44c0;
     /* 44c4 */ u8 pad_44c4[0x4];
     /* 44c8 */ struct Unkov003_020de9c0C *mUnk_44c8;

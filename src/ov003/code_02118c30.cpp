@@ -58,7 +58,7 @@ void CStaffrollContext::func_v5() {
     v3 = a0->mUnk_e5c;
     (*v3)->mUnk_10(v3);
     func_0200e588((Unk0200e724Z *) a0->mUnk_e08);
-    func_ov003_0210bc7c(a0->mUnk_d24);
+    func_ov003_0210bc7c((Unkov003_0210baec *) a0->mUnk_d24);
     func_ov003_02105708((s32) a0->mUnk_1fd0);
     data_020b6468.func_02023108();
     func_ov003_021193dc((s32) a0->mUnk_23d0);
@@ -126,7 +126,7 @@ void CStaffrollContext::func_v7() {
 void CStaffrollContext::func_v3() {}
 
 void CStaffrollContext::func_v4() {
-    func_ov003_0210bcb4((Unkov003_0210bcb4_2 *) &mUnk_d24);
+    func_ov003_0210bcb4((Unkov003_0210baec *) &mUnk_d24);
     mUnk_23d0.func_ov003_02119588();
 }
 
@@ -136,7 +136,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     u32 v4;
 
     data_020b6468.func_02022f5c();
-    func_ov003_0210bb3c((Unkov003_0210bb3c_2 *) &mUnk_d24);
+    func_ov003_0210bb3c((Unkov003_0210baec *) &mUnk_d24);
     v3 = (Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (Unkov003_0211e4dc *) v3);
     func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0, (Unk02009370 *) (Unk02009370 *) func_ov003_021019e8(0x25d8));
@@ -144,7 +144,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
     ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0(v5);
-    func_ov003_02111d68((Unkov003_02111d68Z *) mUnk_e5c);
+    func_ov003_02111d68((CSkyShotObjectManage *) mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
     func_ov003_02105720((u8 *) &mUnk_1fd0);
@@ -243,7 +243,7 @@ void CStaffrollContext::func_v1(s32 a1) {
             ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
         }
         func_020232c8(&data_020b6468, a1);
-        func_ov003_0210bc98((s32) (Unkov003_0210bcb4 *) &mUnk_d24, a1);
+        func_ov003_0210bc98((Unkov003_0210baec *) &mUnk_d24, a1);
         func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
         func_ov003_02100394((Unkov003_02100394_2 *) data_ov003_02122cd8, a1);
     }

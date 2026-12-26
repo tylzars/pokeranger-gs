@@ -4,6 +4,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 
+class CSkyActor;
+
 struct Unkov003_02111e08B;
 class CSkyEnemyObject;
 struct Unkov003_02111e08;
@@ -15,9 +17,6 @@ struct Unk020a1e78;
 struct Unkov003_02109db8A;
 struct Unkov003_02109db8B;
 struct Unkov003_0210a16c;
-struct Unkov003_0210a16c_6;
-struct Unkov003_02111e4cW;
-struct Unkov003_02111e4cY;
 struct Unkov003_0210a90c;
 struct Unkov003_0210bee0A;
 struct Unkov003_0210bee0B;
@@ -232,22 +231,21 @@ struct Unkov003_021118c8Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
-void func_ov003_021113a4(struct Unkov003_0210a16c_6 *a0);
-void func_ov003_02111408(struct Unkov003_0210a16c_6 *a0, struct Unkov003_02111408 *a1, s32 a2);
+void func_ov003_021113a4(CSkyActor *a0);
+void func_ov003_02111408(CSkyEnemyObject *a0, struct Vec3 *a1, s32 a2);
 void func_ov003_02111480(struct Unkov003_0210a16c *a0, struct Vec3 *a1, s32 a2, s32 a3);
 void func_ov003_02111550(struct Unkov003_02111550 *a0, struct Vec3 *a1, s32 a2);
 void func_ov003_0211159c(struct Unkov003_0211159cZ *a0, s32 a1, s32 a2);
 void func_ov003_021119ec(struct Unkov003_0210a90c *a0, void *a1);
 void func_ov003_02111a40(struct Unkov003_0210a90c *a0);
-void func_ov003_02111a94(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
-void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0);
+void func_ov003_02111a94(CSkyEnemyObject *a0, s32 a1, s32 a2);
+void func_ov003_02111ac8(CSkyEnemyObject *a0);
 void func_ov003_02111b78(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
 void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
-s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0);
-void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0);
-Unkov003_02111e08B *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
-struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,
-                                               s32 a4);
+s32 func_ov003_02111d68(CSkyShotObjectManage *a0);
+void func_ov003_0211175c(CSkyEnemyObject *a0);
+class CSkyShotObject *func_ov003_02111e08(CSkyShotObjectManage *a0);
+class CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4);
 
 struct Unkov003_02100a38;
 struct Unkov003_0211c94c;

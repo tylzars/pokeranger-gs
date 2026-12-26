@@ -243,7 +243,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                 }
                 if (c->mUnk_870 == 0 && c->mUnk_7f8 == 0 && c->mUnk_880 == 0) {
                     c->mUnk_870 = 5;
-                    func_ov002_021012a4((struct Unkov002_021012a4 *) mUnk_08, -1);
+                    func_ov002_021012a4((CFieldPlayer *) mUnk_08, -1);
                     return 0x800;
                 }
             } else if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
@@ -3080,7 +3080,7 @@ void func_ov002_021048f4(UnkStruct_0210132c *a0) {
     if (v1->mUnk_828 != 0) {
         v1->mUnk_7f8 = 0;
     }
-    func_ov002_02100c50((struct Unkov002_02100c50Z *) a0->mUnk_08);
+    func_ov002_02100c50((CFieldPlayer *) a0->mUnk_08);
 }
 
 static inline s32 func_ov002_0210496c_inline(const UnkStruct_02013d90 &a) {
@@ -3137,7 +3137,7 @@ void UnkStruct_0210132c::func_ov002_0210496c(CFieldContext *a) {
                 ((UnkStruct_020d3894 *) &a->mUnk_b0)->func_ov002_020d3bc8();
                 mUnk_08->mUnk_854 = 2;
                 mUnk_08->func_v5(0x200, 0);
-                func_ov002_020f7a40((struct Unkov002_020f7a40Y *) mUnk_08, 1, 0);
+                func_ov002_020f7a40((CFieldActor *) mUnk_08, 1, 0);
             } else {
                 mUnk_08->mUnk_834.mUnk_04 += mUnk_08->mUnk_864;
                 if (mUnk_08->mUnk_834.mUnk_04 > 0x4000) {
@@ -3158,9 +3158,9 @@ void UnkStruct_0210132c::func_ov002_0210496c(CFieldContext *a) {
             }
             mUnk_08->func_ov002_021005e0();
             if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
-                func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 6);
+                func_ov002_020eb058(&data_ov002_0212981c, 0, 6);
             } else {
-                func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 7);
+                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
             }
             data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
             data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 0;
@@ -4490,6 +4490,6 @@ struct Unkov002_02105514 *func_ov002_02105514(struct Unkov002_02105514 *a0) {
 }
 
 struct Unkov002_021057e0 *func_ov002_0210557c(struct Unkov002_021057e0 *a0) {
-    func_ov002_021057e0((struct Unkov002_021057e0_2 *) a0);
+    func_ov002_021057e0((struct Unkov002_02105590 *) a0);
     return a0;
 }

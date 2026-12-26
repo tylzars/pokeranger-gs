@@ -62,7 +62,7 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, st
                                                s32 a6, s32 a7) {
     CSkyShotObject *v1;
 
-    v1 = (CSkyShotObject *) func_ov003_02111e08((struct Unkov003_02111e08 *) this);
+    v1 = (CSkyShotObject *) func_ov003_02111e08(this);
     if (!v1) {
         return;
     }
@@ -237,7 +237,7 @@ void CSkyShotObject::func_ov003_02112390() {
     mUnk_22c = func_ov003_02100968((struct Unkov003_02100394 *) this->mUnk_1d8, (struct Unk0207178c *) &mUnk_1dc);
     s32 v3 = (s32) (0xa646e000 / (s64) mUnk_22c);
     if (mUnk_278.z > 0 && sp14.z < 0) {
-        s32 v5 = mUnk_26c;
+        s32 v5 = mUnk_264.z;
         s32 v6 = sp14.z - v5;
         if (v6 < 0) {
             v6 = -v6;
@@ -476,7 +476,7 @@ s32 CSkyUpper::func_v5() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
         mUnk_0c->func_v7();
     }
-    ((CSkyUpper *) ((s32) this))->func_ov003_02112c34();
+    func_ov003_02112c34();
     return 1;
 }
 

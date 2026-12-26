@@ -278,7 +278,7 @@ void func_ov003_020e3610(Unkov003_020de9c0_5 *a0, Unkov003_020e3610 *a1) {
             }
         }
         if ((u32) ((a0->mUnk_23d + 0xff) & 0xff) <= 1 && a0->mUnk_23c == 3) {
-            func_ov003_020e23f4((Unkov003_020de9c0_2 *) a0, (s32) a1->mUnk_01 >> 3 & 3);
+            func_ov003_020e23f4((CCapturePlayer *) a0, (s32) a1->mUnk_01 >> 3 & 3);
         }
         if (a0->mUnk_23d == 3 && a0->mUnk_23c != 3) {
             func_ov003_020e23b8((Unkov003_020e23b8Y *) a0);

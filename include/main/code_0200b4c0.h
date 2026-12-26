@@ -160,6 +160,11 @@ struct Unk0200bb78Z {
 struct Unk0200bbbcY {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 *mUnk_14;
 };
 
 struct Unk0200bbbcZ {

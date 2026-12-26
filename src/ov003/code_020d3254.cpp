@@ -528,7 +528,7 @@ static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline(Unkov003_0211
     return 0;
 }
 
-// non-matching: order
+// non-matching: regs, sched
 void CCaptureContext::func_ov003_020d3a5c() {
     if (!::func_ov003_020d40cc(this)) {
         return;

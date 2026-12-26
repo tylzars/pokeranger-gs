@@ -46,7 +46,7 @@ void CCommuContext::func_v5() {
             v3->func_v3();
         }
     }
-    func_ov002_020d5b44((struct Unkov002_020d5aac_2 *) this);
+    func_ov002_020d5b44(this);
     v4 = mUnk_2434;
     if (v4) {
         v4->func_v6();

@@ -6,13 +6,14 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
+class CFieldUpperNormal;
+
 struct Unk020031ac;
 class CFieldPartyNpc;
 class CFieldActor;
 struct CFieldActorManage;
 class CFieldUpper;
 struct UnkStruct_020d3894;
-struct Unkov002_02106884B;
 
 struct Unk02026704Y;
 struct Unkov002_02128bfc {
@@ -54,4 +55,4 @@ extern struct Unkov002_02128bfc data_ov002_02128bfc;
 extern class CFieldUpper data_ov002_02129980;
 
 void func_ov002_020ebef0(CFieldActor *a, s8 *b);
-void func_ov002_0210779c(struct Unkov002_02106884B *a, s32 b);
+void func_ov002_0210779c(CFieldUpperNormal *a, s32 b);

@@ -5,8 +5,9 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov002_020d4ae8;
-struct Unkov002_020d4ae8B;
+class CFieldContext;
+
+struct Unk020d4140B;
 struct Unk01ff8050B;
 struct Unk02001fa4;
 struct Unk0200bb78;
@@ -122,4 +123,4 @@ struct UnkStruct_020eb058 *func_ov002_020d4ccc(void);
 struct UnkStruct_020eb454 *func_ov002_020d4cd8(void);
 
 void func_0200befc(void *a0);
-void func_ov002_020d4ae8(struct Unkov002_020d4ae8 *a0, struct Unkov002_020d4ae8B *a1);
+void func_ov002_020d4ae8(CFieldContext *a0, struct Unk020d4140B *a1);

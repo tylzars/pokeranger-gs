@@ -565,12 +565,11 @@ s32 func_ov003_020e8f80(Unkov003_020e88ec *a0, s32 a1, Unkov003_020de9c0 *a2) {
                     if (a0->mUnk_0d[a1] == 0xff && i < a1) {
                         b0.mUnk_00 = v3->mUnk_134 << 0xc;
                         b0.mUnk_04 = v3->mUnk_138 << 0xc;
-                        if (func_ov003_020e6070((Unkov003_020e605c_2 *) &v2->mUnk_170, (Unkov003_020e6070 *) &b0) !=
-                            0) {
+                        if (func_ov003_020e6070((CCaptureStylerLine *) &v2->mUnk_170, (Unkov003_020e6070 *) &b0) != 0) {
                             continue;
                         }
                     }
-                    if (func_ov003_020e6070((Unkov003_020e605c_2 *) &v3->mUnk_170, (Unkov003_020e6070 *) a2) != 0) {
+                    if (func_ov003_020e6070((CCaptureStylerLine *) &v3->mUnk_170, (Unkov003_020e6070 *) a2) != 0) {
                         return i;
                     }
                 }

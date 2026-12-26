@@ -130,7 +130,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
     enum Unkov002_0210c978E k = (enum Unkov002_0210c978E)(a3 % 3);
     struct Unkov002_0210c978X *q = &((struct Unkov002_0210c978V *) data_020b911c)[a3 / 3].mUnk_00[k];
 
-    func_ov002_020fe6f0((struct Unkov002_020fe6f0Z *) a2, q->mUnk_02);
+    func_ov002_020fe6f0((CFieldWildPokemon *) a2, q->mUnk_02);
 
     s32 b = q->mUnk_03;
 
@@ -256,7 +256,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
 }
 
 void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2) {
-    func_ov002_020fb938((struct Unk020b617c_11 *) a2);
+    func_ov002_020fb938((CFieldWildPokemon *) a2);
 }
 
 typedef s32 (*FN)(...);

@@ -65,7 +65,7 @@ void func_ov003_020ebd18(struct Unkov003_020ebd18U *a0, s32 a1) {
     CActor *v11;
     s32 v12;
 
-    if (func_ov003_020ebbd0((struct Unkov003_020ebbd0W *) a0) == 0) {
+    if (func_ov003_020ebbd0((Unkov003_020eb7c4 *) a0) == 0) {
         return;
     }
     for (v1 = 0; v1 < a0->mUnk_ed5; v1++) {

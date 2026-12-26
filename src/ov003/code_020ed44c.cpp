@@ -212,7 +212,7 @@ void func_ov003_020ed968(s32 a0) {
 
 void func_ov003_020ed9f4(Unkov003_020ed9f4 *a0) {
     for (s32 i = 0; i < a0->mUnk_3a70; i++) {
-        func_ov003_020ece40((struct Unkov003_020ece40 *) &(&a0->mUnk_190)[i], (i * 0x22 + 0xb) << 0xc, 0xd0000);
+        func_ov003_020ece40((struct Unkov003_020ece40 *) &a0->mUnk_190[i], (i * 0x22 + 0xb) << 0xc, 0xd0000);
     }
     a0->mUnk_04 = 2;
 }

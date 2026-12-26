@@ -114,7 +114,7 @@ void CSkyContext::func_v4() {
     if ((a0->mUnk_222c & 0x2000) != 0) {
         func_ov003_021140a8((s32) a0->mUnk_e60);
     }
-    func_ov003_0210bcb4((Unkov003_0210bcb4_2 *) &a0->mUnk_d24);
+    func_ov003_0210bcb4((Unkov003_0210baec *) &a0->mUnk_d24);
     v1 = &a0->mUnk_df4;
     ((UnkVirtuals *) v1)->func_v8();
 }

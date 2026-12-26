@@ -21,95 +21,63 @@
 #include "ov003/code_02113810.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_0210b67c.h"
+#include "ov003/code_0210046c.h"
 #include "gx_inlines.h"
 
-struct Unkov003_02112c34Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[7];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
-struct Unkov003_02112c34Y {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov003_02112c34Z **mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 void CSkyUpper::func_ov003_02112c34() {
-    struct Unkov003_02112c34Y *a0 = (struct Unkov003_02112c34Y *) this;
     s32 v1;
-    void *v2;
-    struct Unkov003_02112c34Z **v3;
-    struct Unkov003_02112c34Z **v4;
-    struct Unkov003_02112c34Z **v5;
-    struct Unkov003_02112c34Z **v6;
-    struct Unkov003_02112c34Z **v7;
-    struct Unkov003_02112c34Z **v8;
-    struct Unkov003_02112c34Z **v9;
 
-    v1 = a0->mUnk_10;
-    v2 = &data_020b61b0;
+    v1 = mUnk_10;
+    UnkStruct_020b61b0 *v2 = &data_020b61b0;
     switch (v1) {
         case 1:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) != 0) {
+            if (v2->func_02022664(1) != 0) {
                 return;
             }
-            ((CSkyUpper *) a0)->func_ov003_02112994(a0->mUnk_08);
-            v3 = a0->mUnk_0c;
-            (*v3)->mUnk_0c(v3);
-            v4 = a0->mUnk_0c;
-            (*v4)->mUnk_10(v4);
-            a0->mUnk_08 = 0;
-            a0->mUnk_10 = 2;
+            func_ov003_02112994(mUnk_08);
+            mUnk_0c->func_v3();
+            mUnk_0c->func_v4();
+            mUnk_08 = 0;
+            mUnk_10 = 2;
             break;
         case 2:
         case 3:
             switch (v1) {
                 case 2:
-                    v7 = a0->mUnk_0c;
-                    if ((*v7)->mUnk_14(v7) == 0) {
+                    if (mUnk_0c->func_v5() == 0) {
                         return;
                     }
                 case 3:
-                    v8 = a0->mUnk_0c;
-                    if ((*v8)->mUnk_34(v8) == 0) {
+                    if (mUnk_0c->func_v13() == 0) {
                         return;
                     }
                     break;
             }
-            if (a0->mUnk_08 != 0) {
-                a0->mUnk_10 = 1;
+            if (mUnk_08 != 0) {
+                mUnk_10 = 1;
                 return;
             }
-            v9 = a0->mUnk_0c;
-            (*v9)->mUnk_08(v9);
-            a0->mUnk_10 = 4;
-            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0xf, 1);
+            mUnk_0c->func_v2();
+            mUnk_10 = 4;
+            v2->func_020224f0(1, 0xf, 1);
             break;
         case 4:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) == 0) {
-                a0->mUnk_10 = 0;
+            if (v2->func_02022664(1) == 0) {
+                mUnk_10 = 0;
             }
             break;
         case 5:
-            v5 = a0->mUnk_0c;
-            if ((*v5)->mUnk_14(v5) == 0) {
+            if (mUnk_0c->func_v5() == 0) {
                 return;
             }
-            v6 = a0->mUnk_0c;
-            (*v6)->mUnk_08(v6);
-            a0->mUnk_10 = 0;
+            mUnk_0c->func_v2();
+            mUnk_10 = 0;
             break;
     }
 }
 
 CSkyUpperFreeFlight::CSkyUpperFreeFlight() {
-    mUnk_08 = (struct Unkov003_02113290Y *) &data_ov003_02122cd8;
+    mUnk_08 = data_ov003_02122cd8;
 }
 
 UnkStruct_ov003_02112f08::UnkStruct_ov003_02112f08() {}
@@ -145,16 +113,6 @@ void CSkyUpperFreeFlight::func_v4() {
     } while (v1 < 7);
 }
 
-struct Unkov003_02113100E {
-    u8 pad[0x94];
-};
-struct Unkov003_02113100P {
-    s32 x, y;
-};
-struct Unkov003_02113100D {
-    u8 pad[0x2310];
-    Unkov003_02113100P arr[4];
-};
 s32 CSkyUpperFreeFlight::func_v5() {
     s32 a0 = (s32) this;
     switch (mUnk_630) {
@@ -177,19 +135,14 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 func_0200b888((struct Unk0200b888 *) &mUnk_174[1].mUnk_04, 0, 0x1000, 0);
                 mUnk_174[2].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[1];
                 func_0200b888((struct Unk0200b888 *) &mUnk_174[2].mUnk_04, 0, 0x1000, 0);
-                Unkov003_02113100D *d;
-                s32 i;
-                u8 *e;
-                i = 0;
-                d = (Unkov003_02113100D *) data_ov003_02123148;
-                e = (u8 *) a0;
-                for (; i < 4; i++, e += 0x94) {
-                    ((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[2];
-                    func_0200b888((struct Unk0200b888 *) &((Unkov003_02113100E *) (a0 + 0x178))[i + 3], 0, 0x1000, 0);
-                    Unkov003_02113100P p = d->arr[i];
-                    *(Unkov003_02113100P *) &((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_8c = p;
-                    if (((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_8c.mUnk_00 > 0) {
-                        ((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_00 = 1;
+                CSkyContext *d = data_ov003_02123148;
+                for (s32 i = 0; i < 4; i++) {
+                    mUnk_174[3 + i].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[2];
+                    func_0200b888((struct Unk0200b888 *) &mUnk_174[3 + i].mUnk_04, 0, 0x1000, 0);
+                    Unk020031ac p = d->mUnk_2310[i];
+                    mUnk_174[3 + i].mUnk_8c = p;
+                    if (mUnk_174[3 + i].mUnk_8c.mUnk_00 > 0) {
+                        mUnk_174[3 + i].mUnk_00 = 1;
                     }
                 }
                 mUnk_630 = 2;
@@ -216,42 +169,6 @@ void CSkyUpperFreeFlight::func_v6() {
     } while (v2 < 3);
 }
 
-struct Unkov003_02113290Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_02113290Y_2 {
-    /* 000 */ s32 pad_00[23];
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 pad_60[41];
-    /* 104 */ struct Unkov003_02113290Z *mUnk_104;
-};
-
-struct Unkov003_02113290X_2 {
-    /* 00 */ s32 pad_00[34];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 pad_90[1];
-};
-
-struct Unkov003_02113290W {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ struct Unkov003_02113290Y_2 *mUnk_08;
-    /* 00c */ s32 pad_0c[91];
-    /* 178 */ struct Unkov003_02113290X_2 mUnk_178;
-    /* 20c */ u8 mUnk_20c[0x4];
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 pad_214[32];
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 pad_2a0[34];
-    /* 328 */ s32 mUnk_328;
-    /* 32c */ s32 mUnk_32c;
-};
-
 struct Unkov003_02113290U {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ s16 mUnk_02;
@@ -259,11 +176,10 @@ struct Unkov003_02113290U {
 };
 
 s32 CSkyUpperFreeFlight::func_v7() {
-    struct Unkov003_02113290W *a0 = (struct Unkov003_02113290W *) this;
     class CSkyContext *v1;
     struct Unkov003_02113290U *v3;
     s32 v4;
-    struct Unkov003_02113290Z *v5;
+    struct Unkov003_02103f30 *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -272,36 +188,32 @@ s32 CSkyUpperFreeFlight::func_v7() {
 
     v1 = (data_ov003_02123148);
     if (v1->mUnk_23b4 >= 0) {
-        if (a0->mUnk_210 == 2) {
-            func_0200b874((struct Unk0200b874 *) a0->mUnk_20c, 0);
-            a0->mUnk_29c = 1;
+        if (mUnk_174[1].mUnk_04.mUnk_04 == 2) {
+            func_0200b874((struct Unk0200b874 *) &mUnk_174[1].mUnk_04, 0);
+            mUnk_174[2].mUnk_00 = 1;
         }
         v3 = (struct Unkov003_02113290U *) func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
         v4 = v3->mUnk_04;
-        a0->mUnk_328 = v3->mUnk_02 << 0xc;
-        a0->mUnk_32c = v4 << 0xc;
-    } else if (a0->mUnk_210 == 1) {
-        func_0200b888((struct Unk0200b888 *) a0->mUnk_20c, 0, 0x1000, 0);
-        a0->mUnk_29c = 0;
+        mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
+        mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;
+    } else if (mUnk_174[1].mUnk_04.mUnk_04 == 1) {
+        func_0200b888((struct Unk0200b888 *) &mUnk_174[1].mUnk_04, 0, 0x1000, 0);
+        mUnk_174[2].mUnk_00 = 0;
     }
-    v5 = a0->mUnk_08->mUnk_104;
-    v6 = v5->mUnk_08;
-    v7 = v5->mUnk_00;
+    v5 = mUnk_08->mUnk_104;
+    v6 = v5->mUnk_00.mUnk_08;
+    v7 = v5->mUnk_00.mUnk_00;
     v8 = (v7 / 0x2200 << 8) + 0x80000;
     v9 = v6 / 0x1980 * 0xc0 + 0x60000;
-    a0->mUnk_178.mUnk_88 = v8;
-    a0->mUnk_178.mUnk_8c = v9;
-    a0->mUnk_294 = v8;
-    a0->mUnk_298 = v9;
-    struct Unkov003_02113290X_2 *v10 = &a0->mUnk_178;
-    v11 = 0;
-    do {
-        func_0200b2c0((struct Unk0200b2c0_2 *) v10);
-        v11++;
-        v10++;
-    } while (v11 < 7);
-    func_0200b888((struct Unk0200b888 *) &a0->mUnk_178, (((a0->mUnk_08->mUnk_5c + 0x800) & 0xf000) >> 0xc) + 1, 0x1000,
-                  0);
+    mUnk_174[0].mUnk_8c.mUnk_00 = v8;
+    mUnk_174[0].mUnk_8c.mUnk_04 = v9;
+    mUnk_174[1].mUnk_8c.mUnk_00 = v8;
+    mUnk_174[1].mUnk_8c.mUnk_04 = v9;
+    for (v11 = 0; v11 < 7; v11++) {
+        func_0200b2c0((struct Unk0200b2c0_2 *) &mUnk_174[v11].mUnk_04);
+    }
+    func_0200b888((struct Unk0200b888 *) &mUnk_174[0].mUnk_04, (((mUnk_08->mUnk_5c + 0x800) & 0xf000) >> 0xc) + 1,
+                  0x1000, 0);
     return 0;
 }
 

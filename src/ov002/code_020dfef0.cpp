@@ -265,7 +265,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
                     break;
                 case 0x7a9:
                 default:
-                    func_ov002_020f7740((struct Unkov002_020f7740 *) param_1->func_v11(-1));
+                    func_ov002_020f7740(param_1->func_v11(-1));
                     param_1->func_v11(-1)->mUnk_7f8 = 0;
                     break;
             }

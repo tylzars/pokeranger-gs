@@ -3,7 +3,8 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f489c;
+class CActor;
+
 struct Unkov002_020f5808Z;
 struct Unkov002_020f5cdcZ;
 struct Unkov002_020f61b8Z;
@@ -77,4 +78,4 @@ struct Unkov002_020f61b8Z {
     /* 858 */ s32 mUnk_858;
 };
 
-s32 func_ov002_020f5544(struct Unkov002_020f489c *a0);
+s32 func_ov002_020f5544(CActor *a0);

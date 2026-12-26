@@ -287,7 +287,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     }
     switch (mUnk_1d4) {
         case 7:
-            func_ov003_021113a4((Unkov003_0210a16c_6 *) this);
+            func_ov003_021113a4(this);
             func_ov003_021112d4((Unkov003_0210a16c *) this);
             func_ov003_02111c24();
             mUnk_1d4 = 0;
@@ -334,7 +334,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     if (mUnk_1e8 & 0x1000) {
         return;
     }
-    func_ov003_02111ac8((Unkov003_0210a16c_6 *) this);
+    func_ov003_02111ac8(this);
     func_ov003_02111bb8((Unkov003_0210a16c *) this);
     func_ov003_02110f5c((Unkov003_02110f5cY *) this);
     func_ov003_02110ad4((Unkov003_02110ad4Z *) this);
@@ -347,7 +347,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     }
     ((CSkyActorIcon *) &mUnk_258)->func_v0(a1);
     if ((mUnk_1e8 & 0x1000000) && (mUnk_1e8 & 0x20000000)) {
-        func_ov003_0211175c((Unkov003_0210a16c_6 *) this);
+        func_ov003_0211175c(this);
         func_ov003_021118c8();
     }
     if (mUnk_1e8 & 0x80) {

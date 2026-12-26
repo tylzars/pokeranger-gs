@@ -20,7 +20,7 @@ struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
 struct Unk020c15a8_25;
 struct CFieldContext;
-void func_ov002_02105cac(struct Unk020c15a8_25 *a0);
+void func_ov002_02105cac(struct CFieldActorManage *a0);
 
 struct Unk02010668_28 {
     /* 00 */ s32 mUnk_00;
@@ -156,7 +156,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     }
     if (!v12) {
         mUnk_128->mUnk_81c = func_0200e724((struct Unk0200e724Z *) &mUnk_1dfc, v11, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
-        func_ov002_0210107c((struct Unk020b617c_7 *) mUnk_128);
+        func_ov002_0210107c(mUnk_128);
         v14 = mUnk_128;
         v14->func_v5(1, 0);
         if (p1->mUnk_72 == 1) {
@@ -236,5 +236,5 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
             }
             break;
     }
-    func_ov002_02105cac((struct Unk020c15a8_25 *) mUnk_1f44);
+    func_ov002_02105cac(mUnk_1f44);
 }

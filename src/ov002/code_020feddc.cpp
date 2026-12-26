@@ -181,7 +181,7 @@ void CFieldWildPokemon::func_ov002_020ff234(s32 a1) {
     if (v1 == 0) {
         return;
     }
-    func_ov002_020fb4dc(a0, func_ov002_020ffd3c(v1, v2));
+    func_ov002_020fb4dc(this, func_ov002_020ffd3c(v1, v2));
 }
 
 void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2) {

@@ -263,12 +263,6 @@ s32 func_0200327c(Vec3 *a0, struct Unk0200327cB *a1, struct Unk0200327cC *a2, st
     return 1;
 }
 
-struct Unk02003a90_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk020034b0W {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

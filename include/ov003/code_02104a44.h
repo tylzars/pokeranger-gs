@@ -13,20 +13,10 @@ struct Unk01ff8050B;
 struct Unkov003_02102e28;
 struct Unkov003_02104d0cA;
 struct Unkov003_02104fd8Z;
-struct Unkov003_0210be38Z;
 
 struct Unkov003_02104fd8Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov003_0210be38Z {
-    /* 00 */ s32 pad_00[47];
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
 };
 
 s32 func_ov003_02104a44(s32 *a0);

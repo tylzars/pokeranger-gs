@@ -187,8 +187,8 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct Unkov002_020e98a
         if (v13 > 0x4000) {
             Unk020031acB sp10 = a0->mUnk_00[v11];
             u8 sp8[8];
-            if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) a1,
-                                    (struct Unkov002_020eaec8Y *) &sp10, (s32) 0x7000, (s32) sp8, (s32) 1) == 0) {
+            if (func_ov002_020eaec8(&data_ov002_0212981c, (Unk020031ac *) a1, (Unk020031ac *) &sp10, (s32) 0x7000,
+                                    (Unk020031ac *) sp8, (s32) 1) == 0) {
                 a0->mUnk_100 = a0->mUnk_100 - ((v11 - a0->mUnk_104 + 0x20) & 0x1f);
                 a0->mUnk_104 = v11;
                 a3->mUnk_00 = a0->mUnk_00[v11].mUnk_00;
@@ -242,9 +242,7 @@ s32 func_ov002_020ec5d8(struct Unkov002_020ec5d8Z *a0, struct Unkov002_020ec5a4X
         return 1;
     }
     if (v3.mUnk_00 != a0->mUnk_00[a0->mUnk_104].mUnk_00 || v3.mUnk_04 != a0->mUnk_00[a0->mUnk_104].mUnk_04) {
-        if (func_ov002_020eaec8((s32) (struct UnkStruct_020eb058 *) &data_ov002_0212981c,
-                                (struct Unkov002_020eaec8Z *) &v4, (struct Unkov002_020eaec8Y *) &v3, 0x7000, 0,
-                                1) == 0) {
+        if (func_ov002_020eaec8(&data_ov002_0212981c, &v4, &v3, 0x7000, 0, 1) == 0) {
             a0->mUnk_100 = 0;
             func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0, (struct Unkov002_020ec2b4X *) &v3);
         } else {

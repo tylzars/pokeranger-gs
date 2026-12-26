@@ -12,4 +12,7 @@ struct Unk0203f478 {
     /* 06 */ u8 pad_06[0x14];
     /* 1a */ u16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;
+    /* 1e */ u8 pad_1e[0xa];
+    /* 28 */ s16 mUnk_28[17];
+    /* 4a */ s16 mUnk_4a[17];
 };

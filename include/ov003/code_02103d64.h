@@ -61,9 +61,12 @@ public:
     /* 79c */ u8 pad_79c[0x4];
     /* 7a0 */ u8 mUnk_7a0[0x226];
     /* 9c6 */ u16 mUnk_9c6;
-    /* 9c8 */ u8 pad_9c8[0x24];
+    /* 9c8 */ u8 pad_9c8[0x20];
+    /* 9e8 */ s32 mUnk_9e8;
     /* 9ec */ s32 mUnk_9ec;
-    /* 9f0 */ u8 pad_9f0[0xa];
+    /* 9f0 */ s32 mUnk_9f0;
+    /* 9f4 */ s32 mUnk_9f4;
+    /* 9f8 */ u8 pad_9f8[0x2];
     /* 9fa */ u16 mUnk_9fa;
     /* 9fc */ u8 pad_9fc[0x4];
     /* a00 */ s32 mUnk_a00;

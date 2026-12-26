@@ -117,7 +117,7 @@ void CFieldActor::func_v2(s32 a1) {
         s32 k = *(s32 *) ((u8 *) this + 0xa8);
         v9 = (k >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
-            func_ov002_020f7a40((struct Unkov002_020f7a40Y *) this, 1, 1);
+            func_ov002_020f7a40(this, 1, 1);
         }
         mUnk_7b9 = v9;
     } else {

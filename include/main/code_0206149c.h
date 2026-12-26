@@ -149,8 +149,10 @@ public:
 };
 
 struct Unkov003_020d1d38T {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x2b];
+    /* 33 */ u8 mUnk_33;
 };
 
 struct Unk0209c53c {

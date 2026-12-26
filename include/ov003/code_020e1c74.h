@@ -2,7 +2,8 @@
 
 #include "types.h"
 
-struct Unkov003_020e25d4;
+class CCapturePlayer;
+
 struct Unkov003_020de9c0_2;
 struct Unkov003_020dd790;
 class CCaptureContext;
@@ -90,9 +91,9 @@ struct Unkov003_020e90e8 {
 s32 func_ov003_020e20b8(void);
 void func_ov003_020e20c0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
 void func_ov003_020e23b8(struct Unkov003_020e23b8Y *a0);
-s32 func_ov003_020e23f4(struct Unkov003_020de9c0_2 *a0, s32 a1);
-s32 func_ov003_020e25d4(struct Unkov003_020e25d4 *a0);
+s32 func_ov003_020e23f4(CCapturePlayer *a0, s32 a1);
+s32 func_ov003_020e25d4(CCapturePlayer *a0);
 s32 func_ov003_020e26e8(struct Unkov003_020e26e8Z *a0, s32 a1);
 void func_ov003_020e2784(Unkov003_020dd790 *a0);
 s32 func_ov003_020e27c0(struct Unkov003_020e27c0Z *a0, u16 *a1);
-s32 func_ov003_020e27f8(s32 a0, s32 a1);
+s32 func_ov003_020e27f8(CCapturePlayer *a0, s32 a1);

@@ -53,7 +53,7 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     a1->mUnk_1f64 = 0xcbaff;
     v1 = (CFieldPokemon *) a1->mUnk_1f1c;
     mUnk_58 = v1;
-    func_ov002_020f7764((struct Unkov002_020f7764Z *) v1, 0x7fca, -1);
+    func_ov002_020f7764(v1, 0x7fca, -1);
     func_0201df04(d, 0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
     if ((u16) (a1->mUnk_22b8 + 0xfffe) <= 1) {
         v2 = func_ov002_020e4224(((u8 *) data_020b7954.func_0203f478(a1->mUnk_1f30))[1]);

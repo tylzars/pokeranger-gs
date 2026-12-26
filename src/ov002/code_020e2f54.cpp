@@ -408,7 +408,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     a1->mUnk_1f64 = 0xcbaff;
     v1 = a1->mUnk_1f1c;
     mUnk_64 = v1;
-    func_ov002_020f7764((struct Unkov002_020f7764Z *) v1, 0x7fca, -1);
+    func_ov002_020f7764(v1, 0x7fca, -1);
     v2 = (CFieldPokemon *) mUnk_64;
     v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
     mUnk_08 = v3;

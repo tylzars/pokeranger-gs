@@ -465,7 +465,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             a1->mUnk_1f64 = 0xffefcfff;
             if (!func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_9 &&
                 !func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_8) {
-                func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 7);
+                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
             }
             a1->mUnk_1f18 = 1;
             a1->mUnk_1f1c = 0;

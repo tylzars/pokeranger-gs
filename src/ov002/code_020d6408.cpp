@@ -307,7 +307,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 s32 z;
                 s32 v2;
 
-                func_ov002_020fb354((struct Unkov002_020fb354 *) p);
+                func_ov002_020fb354(p);
                 g = 3;
                 j = 1;
                 k = 0;
@@ -446,23 +446,21 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     ((CFieldActor *) p)->func_ov002_020f6cf8();
                 }
                 p->mUnk_148.mUnk_8a = 6;
-                func_ov002_020fb42c((struct Unkov002_020fb42cW *) p);
-                func_ov002_020fb3f8((struct Unkov002_020fb3f8 *) p);
-                func_ov002_020fba30((struct Unkov002_020fba30 *) p);
+                func_ov002_020fb42c(p);
+                func_ov002_020fb3f8(p);
+                func_ov002_020fba30(p);
                 p->mUnk_ba4 = p->mUnk_ba8;
                 x = data_ov002_0211f9f0[e->mUnk_05];
                 if (x < 0) {
-                    func_ov002_020fb4f0((struct Unkov002_020fb4f0 *) p, (struct Unk02021700B *) p->mUnk_864);
+                    func_ov002_020fb4f0(p, p->mUnk_864);
                     p->mUnk_bd1 = 1;
                 } else if (c != 0) {
-                    func_ov002_020fb4f0((struct Unkov002_020fb4f0 *) p, (struct Unk02021700B *) p->mUnk_864);
+                    func_ov002_020fb4f0(p, p->mUnk_864);
                     p->mUnk_bd1 = 0;
                 } else {
-                    func_ov002_020fb4f0((struct Unkov002_020fb4f0 *) p,
-                                        (struct Unk02021700B *) (struct UnkStruct_020fb4f0B *) func_ov002_020ffd3c(
-                                            (struct Unkov002_020ffd3c *) &mUnk_22bc, x));
+                    func_ov002_020fb4f0(p, func_ov002_020ffd3c((struct Unkov002_020ffd3c *) &mUnk_22bc, x));
                     p->mUnk_bd1 = 0;
-                    func_ov002_020fbab8((struct Unkov002_020fbab8 *) p);
+                    func_ov002_020fbab8(p);
                 }
                 if (mUnk_22ba == 1) {
                     s32 f = func_02003234(0x20);

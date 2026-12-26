@@ -73,12 +73,6 @@ struct Unk02054fe4D {
     /* 19 */ u8 mUnk_19;
 };
 
-struct Unk02056300B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk02056300Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

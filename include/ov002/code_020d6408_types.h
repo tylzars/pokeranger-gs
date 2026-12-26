@@ -161,6 +161,9 @@ public:
         mUnk_7c4 = a1;
         mUnk_7c8 = a1;
     }
+    s32 func_ov002_020f7514_inline() {
+        return mUnk_20.mUnk_2c;
+    }
     void func_ov002_020f6cf8();
     void func_ov002_020f7794(s32 a1, s32 a2);
     void func_ov002_02106004();
@@ -172,10 +175,10 @@ public:
     /* 5e0 */ CActor mUnk_5e0;
     /* 7b4 */ s8 mUnk_7b4;
     /* 7b5 */ s8 mUnk_7b5;
-    /* 7b6 */ u16 mUnk_7b6;
+    /* 7b6 */ s16 mUnk_7b6;
     /* 7b8 */ u8 mUnk_7b8;
     /* 7b9 */ s8 mUnk_7b9;
-    /* 7ba */ u16 mUnk_7ba;
+    /* 7ba */ s16 mUnk_7ba;
     /* 7bc */ u16 mUnk_7bc;
     /* 7be */ u8 mUnk_7be;
     /* 7bf */ u8 mUnk_7bf;
@@ -189,7 +192,7 @@ public:
     /* 7da */ u16 mUnk_7da;
     /* 7dc */ s32 mUnk_7dc;
     /* 7e0 */ s32 mUnk_7e0;
-    /* 7e4 */ u8 pad_7e4[0x8];
+    /* 7e4 */ Unk020031ac mUnk_7e4;
     /* 7ec */ u16 mUnk_7ec;
     /* 7ee */ u16 mUnk_7ee;
 };
@@ -266,7 +269,14 @@ public:
     /* 846 */ u8 pad_846[0x2];
     /* 848 */ s32 mUnk_848;
     /* 84c */ s32 mUnk_84c;
-    /* 850 */ u8 pad_850[0x20];
+    /* 850 */ s32 mUnk_850;
+    /* 854 */ s32 mUnk_854;
+    /* 858 */ s32 mUnk_858;
+    /* 85c */ s32 mUnk_85c;
+    /* 860 */ s32 mUnk_860;
+    /* 864 */ s32 mUnk_864;
+    /* 868 */ s32 mUnk_868;
+    /* 86c */ s32 mUnk_86c;
     /* 870 */ s32 mUnk_870;
     /* 874 */ s32 mUnk_874;
     /* 878 */ s32 mUnk_878;
@@ -361,17 +371,17 @@ public:
     /* 2de0 */ CFieldButtonable mUnk_2de0;
 };
 
-struct Unkov002_020ffbe0;
+struct UnkStruct_020ffbc8;
 
 struct CFieldPokemonScriptManage {
     CFieldPokemonScriptManage();
     virtual ~CFieldPokemonScriptManage();
 
-    /* 04 */ struct Unkov002_020ffbe0 *mUnk_04;
+    /* 04 */ struct UnkStruct_020ffbc8 *mUnk_04;
 };
 
 struct Unkov002_020fe7dcC {
-    /* 0 */ u8 pad_00[0x28];
+    /* 0 */ s32 mUnk_00[0xa];
 };
 
 struct Unkov002_020fe7dcB {
@@ -474,7 +484,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov002_02106884B *mUnk_0c;
+    /* 0c */ class CUpperScreenBase *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -784,7 +794,7 @@ struct UnkStruct_02105938 {
     void func_ov002_02105978();
 
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ struct Unkov002_02105590 *mUnk_04;
 };
 
 struct CPlayerGauge;
@@ -795,7 +805,8 @@ struct UnkStruct_02105a74 {
     s32 func_ov002_02105a74(s32 a1);
 
     /* 00 */ CScriptData mUnk_00;
-    /* 18 */ u8 pad_18[0x124];
+    /* 18 */ u8 mUnk_18[0x24];
+    /* 3c */ u8 mUnk_3c[0x100];
 };
 
 class CActorEffectManage : public CActorManage {
@@ -1070,7 +1081,9 @@ public:
     /* 0004 */ struct Unk020d6408G mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;
     /* 010c */ s32 mUnk_10c;
-    /* 0110 */ u8 pad_110[0x10];
+    /* 0110 */ s32 mUnk_110;
+    /* 0114 */ u8 pad_114[0x8];
+    /* 011c */ s32 mUnk_11c;
     /* 0120 */ struct Unk020031ac mUnk_120;
     /* 0128 */ CFieldPlayer *mUnk_128;
     /* 012c */ CFieldPokemon *mUnk_12c;

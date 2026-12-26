@@ -310,7 +310,7 @@ static inline struct Unkov003_020e4cb0B *R6find(Unkov003_020e4cb0 *a0) {
 }
 void func_ov003_020e4cb0(Unkov003_020e4cb0 *a0) {
     func_ov003_020e8aa0((Unkov003_020e8aa0 *) a0->mUnk_20);
-    func_ov003_020e25d4((Unkov003_020e25d4 *) R6find(a0));
+    func_ov003_020e25d4((CCapturePlayer *) R6find(a0));
 }
 
 struct Unkov003_020e4cf4_2 {
@@ -670,14 +670,14 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     if (v1 != v12) {
         v9 = *(s32 *) &mUnk_60;
         if (v9 != 0) {
-            ((Unkov003_020e54b8 *) v9)->mUnk_60 = 0;
+            ((CCaptureStylerLine *) v9)->mUnk_60 = 0;
             mUnk_60 = 0;
         }
     }
 }
 
 void CCaptureStylerLine::func_v6() {
-    struct Unkov003_020e54b8 *v1;
+    CCaptureStylerLine *v1;
 
     CLineBase::func_v6();
     mUnk_48 = 0;

@@ -7,8 +7,7 @@
 #include "main/code_02062d28.h"
 #include "main/code_02041f14.h"
 
-struct Unk020108b8_2_j;
-void func_ov002_020fe19c(struct Unk020108b8_2_j *a0);
+void func_ov002_020fe19c(CFieldWildPokemon *a0);
 
 struct Unkov002_020fe060Z {
     /* 00 */ s32 mUnk_00;
@@ -26,7 +25,7 @@ void func_ov002_020fe060(Unk020108b8 *a0, s32 a1, s32 a2) {
 
     v1 = (CMapPlacementDataLayerRunawayPoint *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74,
                                                               6);
-    func_ov002_020fe19c((struct Unk020108b8_2_j *) a0);
+    func_ov002_020fe19c((CFieldWildPokemon *) a0);
     v2 = v1->func_020401ac(a1);
     if (v2 < 0) {
         v1->func_02040338(a1);

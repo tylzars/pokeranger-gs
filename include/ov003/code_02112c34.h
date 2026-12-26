@@ -6,15 +6,9 @@
 #include "ov003/code_020d55cc.h"
 #include "main/code_0200ab40.h"
 
-struct Unkov003_02112c34Y;
-struct Unkov003_02113290X;
-struct Unkov003_02113290Y;
+class CSkyUpper;
 
-struct Unkov003_02113290X {
-    /* 00 */ s32 pad_00[34];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-};
+struct Unkov003_02122cd8;
 
 struct UnkStruct_ov003_02112f08 {
     UnkStruct_ov003_02112f08();
@@ -41,7 +35,7 @@ public:
     virtual void func_v10();
     void func_ov003_02113450(s32 a1);
 
-    /* 008 */ struct Unkov003_02113290Y *mUnk_08;
+    /* 008 */ struct Unkov003_02122cd8 *mUnk_08;
     /* 00c */ UnkStruct_0200ab40 mUnk_0c[3];
     /* 174 */ UnkStruct_ov003_02112f08 mUnk_174[7];
     /* 580 */ Unk0200a910 mUnk_580[2];

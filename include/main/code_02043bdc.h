@@ -31,7 +31,10 @@ struct Unk020441bcV {
 struct Unk020441bcY {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x10];
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 pad_0c[0xa];
     /* 16 */ u8 mUnk_16;
 };
 

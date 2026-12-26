@@ -69,7 +69,7 @@ s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
         if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && func_ov003_020d1188((Unkov003_020d1188 *) a, a0->mUnk_eb4->mUnk_158) != 0) {
+        if (b && func_ov003_020d1188((CCaptureCommandManage *) a, a0->mUnk_eb4->mUnk_158) != 0) {
             return func_ov003_020eb170((Unkov003_020ea02c *) a0->mUnk_ed0);
         }
     }
@@ -83,7 +83,7 @@ s32 func_ov003_020ecadc(Unkov003_020ead48 *a0) {
         if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && func_ov003_020eb4f4((Unkov003_020ea02c_2 *) a0->mUnk_ed0) != 0) {
+        if (b && func_ov003_020eb4f4((Unkov003_020ea56cV *) a0->mUnk_ed0) != 0) {
             func_ov003_020ec814(a0);
             return 1;
         }

@@ -22,24 +22,33 @@ struct Unk0200e470A {
     /* 04 */ s32 *mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ Unk020031ac mUnk_10;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk02001fa4 mUnk_1c;
 };
 
+struct Unk020de7f0Small {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0xa];
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 pad_0d[0xf];
+};
+
 struct Unkov002_020dbab8A {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
+    /* 10 */ Unk020031ac mUnk_10;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unkov002_020dbab8B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
+    /* 04 */ Unk020031ac mUnk_04;
+    /* 0c */ u8 pad_0c[0x8];
 };
 
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
@@ -126,16 +135,23 @@ public:
     /* 02e4 */ CScriptData mUnk_2e4;
     /* 02fc */ u8 mUnk_2fc[0x54];
     /* 0350 */ s32 mUnk_350;
-    /* 0354 */ u8 pad_354[0x8];
+    /* 0354 */ u8 pad_354[0x4];
+    /* 0358 */ u16 mUnk_358;
+    /* 035a */ u16 mUnk_35a;
     /* 035c */ s32 mUnk_35c;
     /* 0360 */ s32 mUnk_360;
     /* 0364 */ s32 mUnk_364;
-    /* 0368 */ u8 pad_368[0x148];
+    /* 0368 */ s32 mUnk_368[8];
+    /* 0388 */ u8 pad_388[0xb8];
+    /* 0440 */ struct Unk020de7f0Small mUnk_440[4];
     /* 04b0 */ struct Unkov002_020dbab8B mUnk_4b0[4];
-    /* 0500 */ u8 pad_500[0x3];
+    /* 0500 */ u8 pad_500[0x2];
+    /* 0502 */ u8 mUnk_502;
     /* 0503 */ u8 mUnk_503;
     /* 0504 */ struct Unkov002_020dbab8A mUnk_504[3];
-    /* 0564 */ u8 pad_564[0x10];
+    /* 0564 */ u8 pad_564[0x8];
+    /* 056c */ s32 mUnk_56c;
+    /* 0570 */ s32 mUnk_570;
     /* 0574 */ s32 mUnk_574;
     /* 0578 */ s32 mUnk_578;
     /* 057c */ s32 mUnk_57c;

@@ -639,7 +639,7 @@ s32 func_ov003_02102f88(Unkov003_02102e28 *a0) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
         b0.z = v2->mUnk_1dc.z;
-        func_ov003_02111408((Unkov003_0210a16c_6 *) v2, (Unkov003_02111408 *) &b0, v1);
+        func_ov003_02111408((CSkyEnemyObject *) v2, (Vec3 *) &b0, v1);
     }
     return 0;
 }
@@ -666,7 +666,7 @@ s32 func_ov003_02102fe0(Unkov003_021026f8 *a0) {
             sp0.mUnk_04 = a0->mUnk_08 << 0xc;
         }
         sp0.mUnk_08 = -(a0->mUnk_0c << 0xc);
-        func_ov003_02111408((Unkov003_0210a16c_6 *) v2, (Unkov003_02111408 *) &sp0, v1);
+        func_ov003_02111408((CSkyEnemyObject *) v2, (Vec3 *) &sp0, v1);
     }
     return 0;
 }

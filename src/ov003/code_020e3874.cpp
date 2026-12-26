@@ -49,7 +49,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                     func_v3(0);
                     func_ov003_020dfc9c();
                 } else {
-                    s32 f = mUnk_44bc->mUnk_1000.mUnk_63c;
+                    s32 f = mUnk_44bc->mUnk_163c;
                     func_v3((u8) e);
                     if (b == 0) {
                         func_ov003_020e2d90(0x163);
@@ -65,7 +65,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                     }
                 }
                 if (mUnk_159 == 1 && b != 0) {
-                    ((CPlayerGauge *) mUnk_44bc)->func_0205a2a8(func_v2(), 1);
+                    mUnk_44bc->func_0205a2a8(func_v2(), 1);
                     mUnk_e0 = 1;
                     mUnk_8c = 0;
                     if (mUnk_33b0 != 0) {
@@ -111,12 +111,12 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 mUnk_160 = b;
                 mUnk_170.mUnk_48 = 0;
                 mUnk_170.mUnk_4a = 0;
-                mUnk_170.mUnk_60 = (struct Unkov003_020e54b8 *) &b->mUnk_170;
+                mUnk_170.mUnk_60 = &b->mUnk_170;
                 mUnk_170.mUnk_50 = 0x380000;
                 b->mUnk_160 = this;
                 b->mUnk_170.mUnk_48 = 0;
                 b->mUnk_170.mUnk_4a = 0;
-                b->mUnk_170.mUnk_60 = (struct Unkov003_020e54b8 *) &mUnk_170;
+                b->mUnk_170.mUnk_60 = &mUnk_170;
                 b->mUnk_170.mUnk_50 = 0x380000;
                 func_02010668((struct Unk020a1e78 **) &mUnk_3590, mUnk_33b4, 0);
                 ((CActor *) &mUnk_3590)->func_02010938();
@@ -189,7 +189,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54((struct Unk02012f04_2 *) c)) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
-                        func_ov003_020d14b4(d, f, mUnk_44c0->mUnk_20->mUnk_08);
+                        func_ov003_020d14b4((CCaptureCommandManage *) d, f, mUnk_44c0->mUnk_20->mUnk_08);
                     }
                 }
             }

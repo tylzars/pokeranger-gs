@@ -21,7 +21,7 @@ void CSkyCapturePokemon::func_ov003_020f0650(s32 a1) {
         v2 = v1 - 1;
         mUnk_21c = v2;
         if ((v2 & 0xff) == 0) {
-            func_ov003_020d14ec((struct Unkov003_0211df3c_4 *) data_ov003_0211e234, mUnk_08 & 0xff);
+            func_ov003_020d14ec((CCaptureCommandManage *) data_ov003_0211e234, mUnk_08 & 0xff);
         }
     }
     v3 = mUnk_21d;

@@ -79,7 +79,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
-    func_ov002_02105cac((struct Unk020c15a8_25 *) a1->mUnk_1f44);
+    func_ov002_02105cac((CFieldActorManage *) a1->mUnk_1f44);
     if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
          data_020bd32c.func_0205c3a4(0x13) != 0) &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *(u16 *) &a1->mUnk_22b8 == 0 &&
@@ -113,7 +113,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     if (v18 == 0) {
         return;
     }
-    func_ov002_0210779c((struct Unkov002_02106884B *) v18, 1);
+    func_ov002_0210779c((CFieldUpperNormal *) v18, 1);
 }
 
 s32 CFieldAuthoringEventState::func_ov002_020e2eb4() {

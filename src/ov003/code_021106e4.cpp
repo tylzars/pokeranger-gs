@@ -550,6 +550,6 @@ void CSkyEnemyObject::func_ov003_021112fc(Unkov003_0210414cZ *a1, s32 a2, s32 a3
     Unk020031ac d;
 
     func_ov003_0210a74c((Unkov003_0210a74cY *) this, (Unkov003_0210a74cX *) &b, (Unkov003_0210a74cX *) &d);
-    func_ov003_02111e4c((Unkov003_02111e4cW *) data_ov003_02123148->mUnk_e5c, d, *(Unk020031ac *) a1,
+    func_ov003_02111e4c((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c, d, *(Unk020031ac *) a1,
                         ((CSkyActor *) this)->func_ov003_0210a67c((Unkov003_0210a67cY *) &mUnk_1dc), a3);
 }

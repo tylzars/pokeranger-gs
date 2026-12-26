@@ -299,7 +299,7 @@ struct Unkov003_020f217cB_7 {
     /* 06cc */ u16 mUnk_6cc;
     /* 06ce */ u16 mUnk_6ce;
     /* 06d0 */ s32 mUnk_6d0;
-    /* 06d4 */ Unkov003_020f4504 mUnk_6d4;
+    /* 06d4 */ UnkStruct_020edb9cB mUnk_6d4;
     /* 2bec */ struct Unkov003_020f7efc *mUnk_2bec;
     /* 2bf0 */ u8 pad_2bf0[0xa63];
     /* 3653 */ u8 mUnk_3653;
@@ -562,7 +562,7 @@ s32 func_ov003_020f2690(struct Unkov003_020f2690Y *a0, s32 a1, s32 a2, struct Un
     switch (a1) {
         case 1:
         case 2:
-            func_ov003_020f4890(a0->mUnk_720, a3->mUnk_00, a3->mUnk_03);
+            func_ov003_020f4890((UnkStruct_020edb9cB *) a0->mUnk_720, a3->mUnk_00, a3->mUnk_03);
             break;
         case 3:
             break;

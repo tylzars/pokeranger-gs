@@ -495,9 +495,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             a->mUnk_1f18 = 1;
             a->mUnk_1f1c = 0;
             if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
-                func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 6);
+                func_ov002_020eb058(&data_ov002_0212981c, 0, 6);
             } else {
-                func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 7);
+                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
             }
             return;
     }

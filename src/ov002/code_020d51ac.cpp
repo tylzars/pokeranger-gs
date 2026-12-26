@@ -97,10 +97,10 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
             data_ov002_02126138.func_v6(a);
         }
         if (func_v16() & 0x4000) {
-            func_ov002_021059b4((struct Unkov002_021059b4 *) &mUnk_1f98, (s32) this, (s32) func_v11(-1)->func_v11());
+            func_ov002_021059b4(&mUnk_1f98, (s32) this, func_v11(-1)->func_v11());
         }
         if (func_v16() & 0x10000) {
-            func_ov002_02105bc4((struct Unkov002_02105bc4 *) &mUnk_2048);
+            func_ov002_02105bc4(&mUnk_2048);
         }
         if (mUnk_1f48 != NULL) {
             mUnk_1f48->func_v5(a);

@@ -53,5 +53,11 @@ s32 func_020034b0(struct Unk02003a90_2 *a0, struct Unk0200327cD_2 *a1, struct Un
                   struct Unk020034b0W *a3);
 s32 func_02003670(void *a0, void *a1, void *a2, void *a3);
 s32 func_02003880(struct Unk0200327cD_2 *a0, struct Unk02003880Y *a1);
+struct Unk02003a90_2 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 void func_02003a90(struct Unk02003a90 *a0, struct Unk02003a90B *a1, struct Vec3 *a2);
 s32 func_02003be4(void *a0, struct Unk02003a90_2 *a1);

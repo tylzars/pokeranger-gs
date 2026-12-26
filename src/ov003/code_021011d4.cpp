@@ -42,7 +42,7 @@ void CSkyContext::InitBase(s32 a1) {
     mUnk_23b0->Init(a1);
     data_020b6468.func_02022f5c();
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
-    mUnk_d24.mUnk_00 = (s32) data_ov003_02122cd8;
+    mUnk_d24.mUnk_00 = (Unkov003_021007a8 *) data_ov003_02122cd8;
     struct Unkov003_0211e4dc *v5 = (struct Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((struct Unkov003_0210ec64 *) mUnk_e54, (struct Unkov003_0211e4dc *) v5);
     data_020bd31c->func_02058300(1, (struct UnkStruct_020dad98 *) &mUnk_e08, 0);
@@ -98,7 +98,7 @@ void CSkyContext::InitBase(s32 a1) {
         struct Unkov003_02122cd8 *v2 = &data_ov003_02122cd8[3];
         v2->mUnk_00 |= 0xa;
         ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0((struct Unkov003_02122cd8 *) v2);
-        func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
+        func_ov003_02111d68((CSkyShotObjectManage *) mUnk_e5c);
         func_ov003_021156e8((struct Unkov003_021156e8 *) &mUnk_1f70);
         mUnk_2330 = 0;
         if (mUnk_2250 == 1) {
@@ -116,7 +116,7 @@ void CSkyContext::InitBase(s32 a1) {
         data_020b6468.func_02023648(7);
         data_020b6468.func_02023648(0xb);
     }
-    func_ov003_0210bb3c((struct Unkov003_0210bb3c_2 *) &mUnk_d24);
+    func_ov003_0210bb3c(&mUnk_d24);
     data_020aa2d4->func_02002960(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
         func_0200e9cc(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);

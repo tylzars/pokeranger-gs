@@ -27,9 +27,9 @@
 #include "main/code_0205c000.h"
 
 s32 func_ov002_02118d84(struct Unkov002_02118d84Z *a0) {
-    struct Unkov002_020f7764Z *v1;
+    CFieldActor *v1;
 
-    v1 = (struct Unkov002_020f7764Z *) func_ov002_02118414(a0->mUnk_00, 1);
+    v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
         func_ov002_020f7764(v1, 0x3f9, -1);
     }

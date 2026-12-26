@@ -2,15 +2,14 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
-struct Unkov003_020f40f4;
+
+class UnkStruct_ov003_020ee518;
+class UnkStruct_ov003_020ee51c;
 
 struct Unkov003_020f0b38;
 class IDrawableListener;
 struct Unk020b7988;
 
-struct Unkov003_020f4354X;
-struct Unkov003_020f4300_2;
-struct Unkov003_020f4288X;
 struct Unkov003_020f40f4_2;
 struct Unkov003_0211e22c_17;
 struct Unkov003_020f3968Z;
@@ -27,7 +26,6 @@ struct Unkov003_020f3da0Y;
 struct Unkov003_020f3da0Z;
 struct Unkov003_020f3e94Z;
 struct Unkov003_020f3ef4Z;
-struct Unkov003_020f4404;
 struct Unkov003_020f727c;
 struct Unkov003_020f727cB;
 struct Unkov003_020f727cC;
@@ -71,12 +69,6 @@ struct Unkov003_020f3e94Z {
 struct Unkov003_020f3ef4Z {
     /* 000 */ u8 pad_00[0x241];
     /* 241 */ u8 mUnk_241;
-};
-
-struct Unkov003_020f4404 {
-    /* 000 */ u8 pad_00[0x140];
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u8 pad_144[0x90];
 };
 
 struct Unkov003_020f727c {
@@ -130,11 +122,11 @@ void func_ov003_020f3f4c(s32 a0);
 s32 func_ov003_020f3fa0(struct Unk02012f04B *a0);
 void func_ov003_020f3ff8(struct Unk02012f04B *a0);
 void func_ov003_020f404c(void *a0, s32 a1, struct Unkov003_020f727cB *a2);
-void func_ov003_020f40f4(Unkov003_020f40f4 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
-void func_ov003_020f4288(struct Unkov003_020f4288X *a0);
-void func_ov003_020f4300(struct Unkov003_020f4300_2 *a0, s32 a1);
-void func_ov003_020f4354(struct Unkov003_020f4354X *a0);
-void func_ov003_020f4404(struct Unkov003_020f4404 *a0, s32 a1);
+void func_ov003_020f40f4(UnkStruct_ov003_020ee518 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
+void func_ov003_020f4288(UnkStruct_ov003_020ee51c *a0);
+void func_ov003_020f4300(UnkStruct_ov003_020ee51c *a0, s32 a1);
+void func_ov003_020f4354(UnkStruct_ov003_020ee51c *a0);
+void func_ov003_020f4404(UnkStruct_ov003_020ee51c *a0, s32 a1);
 
 struct Unkov003_020f37b8T {
     /* 00 */ s32 mUnk_00;
@@ -142,14 +134,3 @@ struct Unkov003_020f37b8T {
 };
 
 extern struct Unkov003_020f37b8T data_ov003_02122194[1];
-
-struct Unkov003_020f40f4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};

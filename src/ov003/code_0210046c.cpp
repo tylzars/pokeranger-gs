@@ -395,7 +395,7 @@ void CSkyContext::func_v5() {
     v4 = (CActorManage *) mUnk_e5c;
     v4->func_02012868();
     func_0200e588((Unk0200e724Z *) &mUnk_e08);
-    func_ov003_0210bc7c((u8 *) &mUnk_d24);
+    func_ov003_0210bc7c(&mUnk_d24);
     v5 = &mUnk_df4;
     v5->func_v9();
     func_ov003_02113f74((s32) &mUnk_e60);
@@ -454,7 +454,7 @@ void CSkyContext::func_v1(s32 a1) {
         if (mUnk_23b0) {
             mUnk_23b0->func_v5(a1);
         }
-        func_ov003_0210bc98((s32) &mUnk_d24, a1);
+        func_ov003_0210bc98(&mUnk_d24, a1);
     }
     func_020232c8(&data_020b6468, a1);
     ((CSkyUpper *) &mUnk_df4)->func_v5();

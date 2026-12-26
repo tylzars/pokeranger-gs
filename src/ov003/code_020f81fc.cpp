@@ -79,9 +79,8 @@ void func_ov003_020f833c(Unkov003_0211e228 *a0) {
 }
 
 void func_ov003_020f8378(Unkov003_0211e228 *a0, s32 a1) {
-
     for (s32 v2 = 0; v2 < 8; v2++) {
-        func_ov003_020f7dc4((Unkov003_020f7dc4 *) &a0->mUnk_00[v2], a1);
+        func_ov003_020f7dc4((Unkov003_020f8084 *) &a0->mUnk_00[v2], a1);
     }
 }
 

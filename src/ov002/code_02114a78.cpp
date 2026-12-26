@@ -89,7 +89,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
         if (v15) {
             v15->func_v5();
         }
-        ::func_ov002_020d5920((struct Unkov002_020d5920_2 *) this, a1);
+        ::func_ov002_020d5920(this, a1);
     }
     v17 = func_v21(-1);
     v16 = mUnk_2184;
@@ -111,7 +111,7 @@ void CCommuWaitingRoomContext::func_v5() {
             func_v39(v1)->func_v3();
         }
     }
-    func_ov002_020d5b44((struct Unkov002_020d5aac_2 *) this);
+    func_ov002_020d5b44(this);
     v3 = mUnk_2434;
     if (v3) {
         v3->func_v6();

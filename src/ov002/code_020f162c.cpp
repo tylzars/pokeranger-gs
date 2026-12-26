@@ -317,7 +317,7 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
                 v4 = (u16) v4;
                 u32 v5 = v4;
                 func_ov002_020f1cb8_inline2(&data_020b8838[v1->vfunc_74()], v5);
-                func_ov002_020fe6f0((struct Unkov002_020fe6f0Z *) v3, v3->mUnk_ba4);
+                func_ov002_020fe6f0((CFieldWildPokemon *) v3, v3->mUnk_ba4);
             }
         }
     }

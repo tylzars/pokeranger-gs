@@ -315,7 +315,7 @@ s32 func_ov002_0211f788(void) {
     if (v3 == 0) {
         return 1;
     }
-    func_ov002_020fe6f0(v2, 1);
+    func_ov002_020fe6f0((CFieldWildPokemon *) v2, 1);
     return 0;
 }
 
@@ -406,7 +406,7 @@ s32 func_ov002_0211f93c(void) {
 }
 
 s32 func_ov002_0211f994(s32 *a0) {
-    void *v2;
+    CFieldPlayer *v2;
 
     v2 = data_ov002_021260e0->func_v11(-1);
     if (v2 != 0) {

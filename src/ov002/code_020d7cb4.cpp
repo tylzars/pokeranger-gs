@@ -40,7 +40,7 @@
 
 struct Unkov002_02105abc_42;
 s32 func_ov002_02105aac(void *a0);
-s32 func_ov002_02105b6c(struct Unkov002_02105abc_42 *a0);
+s32 func_ov002_02105b6c(struct UnkStruct_02105a74 *a0);
 
 struct Unkov002_020d7cb4 {
     /* 000 */ u8 pad_00[0x4];
@@ -263,7 +263,7 @@ void CFieldContext::func_ov002_020d7ed8(s32 a1) {
 
     func_ov002_020ec858((struct Unkov002_020ec858 *) &data_ov002_021298b0);
     func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
-    func_ov002_02105b6c((struct Unkov002_02105abc_42 *) (((struct Unkov002_020d7ed8Z **) this) + 2066));
+    func_ov002_02105b6c(&mUnk_2048);
     ((CFieldContext *) ((struct Unkov002_020d7ed8Z **) this))->func_v10();
     v1 = &data_020bd32c;
     v1->func_0205c668();

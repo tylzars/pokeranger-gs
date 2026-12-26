@@ -33,7 +33,6 @@ class CPokemonSkill;
 struct CPokemonSkillScriptManage;
 struct Unkov003_020de9c0;
 struct Unkov003_020e53f0;
-struct Unkov003_020e54b8;
 struct Unkov003_020e5580B;
 
 struct Unk02052688 {
@@ -109,7 +108,8 @@ public:
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    /* 3c */ u8 pad_3c[0x8];
+    /* 3c */ u8 pad_3c[0x4];
+    /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ u8 mUnk_48;
     /* 49 */ u8 mUnk_49;
@@ -120,7 +120,7 @@ public:
     /* 56 */ u8 pad_56[0x2];
     /* 58 */ s32 mUnk_58;
     /* 5c */ struct Unk02010668 *mUnk_5c;
-    /* 60 */ struct Unkov003_020e54b8 *mUnk_60;
+    /* 60 */ class CCaptureStylerLine *mUnk_60;
 };
 
 struct Unkov003_020e53f0 {

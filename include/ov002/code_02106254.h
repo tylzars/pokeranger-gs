@@ -9,7 +9,6 @@
 struct Unk02018cb0Z;
 struct Unk02018cb0Z;
 class CFieldUpper;
-struct Unkov002_02106884B;
 struct Unkov002_02106970;
 struct Unkov002_02106cc4Z;
 
@@ -149,39 +148,6 @@ struct Unkov002_02106cc4Z {
     /* b0 */ u8 mUnk_b0[0x4];
 };
 
-struct Unkov002_02106884B {
-    /* 0000 */ struct Unkov002_02106970 *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 mUnk_08[0x4];
-    /* 000c */ s32 pad_0c[13];
-    /* 0040 */ u8 mUnk_40[0x4];
-    /* 0044 */ s32 pad_44[2259];
-    /* 2390 */ u8 mUnk_2390[0x58];
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 pad_23ec[2];
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 pad_23f8[1];
-    /* 23fc */ s32 mUnk_23fc;
-    /* 2400 */ s32 pad_2400[1];
-    /* 2404 */ s32 mUnk_2404;
-    /* 2408 */ s32 pad_2408[2];
-    /* 2410 */ struct Unkov002_02106cc4Z mUnk_2410;
-};
-
-struct Unkov002_02106970 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
 s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);
 
 class CFieldUpperNormal;
@@ -195,11 +161,10 @@ struct Unkov002_021247b4 {
 
 extern struct Unkov002_021247b4 data_ov002_021247b4;
 
-void func_ov002_0210779c(struct Unkov002_02106884B *a0, s32 a1);
+void func_ov002_0210779c(CFieldUpperNormal *a0, s32 a1);
 
 struct Unkov002_02107ebcZ;
 class CFieldUpperNormal;
-struct Unkov002_02106884B;
 
 class CFieldUpperSingle : public CUpperScreenBase {
 public:
