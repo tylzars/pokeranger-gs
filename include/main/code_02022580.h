@@ -60,7 +60,6 @@ struct Unk02052b14;
 struct Unk02052e78B;
 struct Unk02053650;
 struct Unk02053650B;
-struct Unk02055da8B;
 struct Unk02055da8C;
 struct Unk020b61a4;
 struct Unk020b6208;

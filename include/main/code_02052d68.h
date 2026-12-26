@@ -9,7 +9,6 @@
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unk02053650;
-struct Unk02055da8B;
 struct Unk02055da8C;
 class CCaptureActorDataManage;
 class CActor;
@@ -102,7 +101,7 @@ public:
     virtual s32 func_v10(s32 a1);
     virtual s32 func_v11(s32 a1);
     virtual void func_v12();
-    virtual void func_v13(struct Unk02055da8B *a1);
+    virtual void func_v13(class UnkStruct_02053858 *a1);
     virtual s32 func_v14(s32 a1);
     void func_02053038(s32 a1);
     void func_020530b4(s32 a1);

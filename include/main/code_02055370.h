@@ -10,7 +10,6 @@ struct Unk02055b04U;
 struct Unk02055b04V;
 struct Unk02055b04W;
 struct Unk02055b04X;
-struct Unk02055da8B;
 struct Unk02055da8C;
 struct Unk02055e38B;
 struct Unk02055e5cV;
@@ -56,15 +55,6 @@ struct Unk02055b04W {
 struct Unk02055b04X {
     /* 00 */ s32 pad_00[13];
     /* 34 */ s32 (*mUnk_34)(...);
-};
-
-struct Unk02055da8B {
-    /* 000 */ u8 pad_00[0x128];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0xb2];
-    /* 1e6 */ u8 mUnk_1e6;
 };
 
 struct Unk02055da8C {
