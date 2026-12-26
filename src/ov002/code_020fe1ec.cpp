@@ -338,7 +338,7 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
     mUnk_bd4 = p1->mUnk_1e4;
     mUnk_bd8 = p1->mUnk_1e8;
     mUnk_c00 = p1->mUnk_210;
-    if (func_ov002_020ff2dc((Unkov002_020f7d84 *) this) != 0) {
+    if (func_ov002_020ff2dc() != 0) {
         func_v7();
     } else {
         v7 = mUnk_bc0;
@@ -346,17 +346,17 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
             case 0xb:
                 if (mUnk_04_0 != 0) {
                     if (func_v38() != 0) {
-                        func_ov002_020ff388((struct Unkov002_020f7d84 *) this);
+                        func_ov002_020ff388();
                     } else {
-                        func_ov002_020ff3d0((struct Unkov002_020f7d84 *) this);
+                        func_ov002_020ff3d0();
                     }
                 }
                 break;
             case 0xc:
                 if (func_v38() != 0) {
-                    func_ov002_020ff388((struct Unkov002_020f7d84 *) this);
+                    func_ov002_020ff388();
                 } else {
-                    func_ov002_020ff3d0((struct Unkov002_020f7d84 *) this);
+                    func_ov002_020ff3d0();
                 }
                 break;
             case 0:
@@ -389,16 +389,16 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
     ((CPokemonSkill *) &mUnk_c08)->func_0205646c((s32) p1->mUnk_b0);
 }
 
-s32 func_ov002_020feb38(CFieldWildPokemon *a0) {
+s32 CFieldWildPokemon::func_ov002_020feb38() {
     s32 v1;
 
-    v1 = a0->mUnk_808;
+    v1 = mUnk_808;
     switch (v1) {
         case 2:
         case 4:
-            return a0->func_v14();
+            return func_v14();
         case 1:
-            return a0->func_v14();
+            return func_v14();
         case 3:
             return 0;
         case 5:
@@ -411,11 +411,11 @@ s32 func_ov002_020feb38(CFieldWildPokemon *a0) {
         case 0xf:
         case 0x10:
         case 0x11:
-            return a0->mUnk_bc5 >= 7;
+            return mUnk_bc5 >= 7;
         case 7:
         case 8:
         case 0x12:
-            return a0->mUnk_bd0 == 0;
+            return mUnk_bd0 == 0;
     }
     return 1;
 }
@@ -678,7 +678,7 @@ void CFieldWildPokemon::func_v36(s32 a1) {
     func_ov002_020ff234(v2);
 }
 
-s32 func_ov002_020ff2dc(Unkov002_020f7d84 *a0) {
+s32 CFieldWildPokemon::func_ov002_020ff2dc() {
     struct Unk020bd32c_12 *v1;
     s32 v2;
     s32 v3;
@@ -686,7 +686,7 @@ s32 func_ov002_020ff2dc(Unkov002_020f7d84 *a0) {
     s32 v5;
 
     v1 = (Unk020bd32c_12 *) (&data_020bd32c);
-    v2 = a0->mUnk_08;
+    v2 = mUnk_08;
     v3 = 1;
     if ((v1->mUnk_00->mUnk_1ce8[v1->mUnk_04] & (1 << (u16) v2)) == 0) {
         v3 = 0;
@@ -704,53 +704,51 @@ s32 func_ov002_020ff2dc(Unkov002_020f7d84 *a0) {
     return 0;
 }
 
-Unkov002_020f7d84 *func_ov002_020ff450(Unkov002_020f7d84 *a0);
+void CFieldWildPokemon::func_ov002_020ff388() {
+    CFieldTargetObject *v1;
 
-void func_ov002_020ff388(struct Unkov002_020f7d84 *a0) {
-    Unkov002_020f7d84 *v1;
-
-    v1 = func_ov002_020ff450(a0);
+    v1 = func_ov002_020ff450();
     if (!v1) {
         return;
     }
-    ((CActor *) v1)->func_v7();
+    v1->func_v7();
     data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 1);
 }
 
-void func_ov002_020ff3d0(struct Unkov002_020f7d84 *a0) {
+void CFieldWildPokemon::func_ov002_020ff3d0() {
     class CActor *v1;
 
-    if (func_ov002_020ff2dc(a0)) {
+    if (func_ov002_020ff2dc()) {
         return;
     }
-    v1 = (CActor *) func_ov002_020ff450(a0);
+    v1 = (CActor *) func_ov002_020ff450();
     if (!v1) {
         return;
     }
     v1->func_v6();
-    v1->func_v10(((CActor *) a0)->func_v11());
+    v1->func_v10(func_v11());
     data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 0);
 }
 
-static inline u32 IndexOf020ff450(CFieldActorManage *m, Unkov002_020f7d84 *a) {
+static inline u32 IndexOf020ff450(CFieldActorManage *m, CActor *a) {
     u32 i;
     for (i = 0; i < m->mUnk_0c; i++) {
-        if ((Unkov002_020f7d84 *) m->func_02012dd0(i) == a) {
+        if (m->func_02012dd0(i) == a) {
             break;
         }
     }
     return i;
 }
-Unkov002_020f7d84 *func_ov002_020ff450(Unkov002_020f7d84 *a0) {
+CFieldTargetObject *CFieldWildPokemon::func_ov002_020ff450() {
     CFieldContext *ctx = data_ov002_021260e0;
     CFieldActorManage *m = ctx->mUnk_1f38;
-    u32 n = IndexOf020ff450(m, a0);
+    u32 n = IndexOf020ff450(m, this);
     if (n >= m->mUnk_0c) {
         return 0;
     }
     UnkStruct_020ed510B *v4 = ctx->mUnk_1f3c;
     for (u32 i = 0; i < v4->mUnk_0c; i++) {
-        Unkov002_020f7d84 *v6 = (Unkov002_020f7d84 *) v4->func_02012dd0(i);
+        CFieldTargetObject *v6 = (CFieldTargetObject *) v4->func_02012dd0(i);
         if (v6->mUnk_876 == 0x1f && n == v6->mUnk_85c) {
             return v6;
         }

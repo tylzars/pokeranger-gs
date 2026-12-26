@@ -311,7 +311,7 @@ s32 func_ov002_0211de58(struct Unkov002_0211de58 *a0) {
 }
 
 void func_ov002_0211de74(s32 *a0) {
-    func_ov002_020feb38((CFieldWildPokemon *) (*a0));
+    ((CFieldWildPokemon *) (*a0))->func_ov002_020feb38();
 }
 
 s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {

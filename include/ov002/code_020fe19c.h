@@ -28,5 +28,4 @@ void func_ov002_020febf0(CFieldWildPokemon *a0, Unk020031ac *a1, s32 a2);
 void func_ov002_020fe19c(CFieldWildPokemon *a0);
 void func_ov002_020fe6f0(CFieldWildPokemon *a0, s32 a1);
 s32 func_ov002_020fe73c(CFieldWildPokemon *a0);
-s32 func_ov002_020feb38(CFieldWildPokemon *a0);
 void func_ov002_020fecac(CFieldWildPokemon *a0, struct Unk020031ac *a1);

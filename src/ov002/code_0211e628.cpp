@@ -282,13 +282,13 @@ s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0) {
     return 0;
 }
 
-s32 func_ov002_0211ea8c(struct Unkov002_020f7d84 **a0) {
-    func_ov002_020ff388(*a0);
+s32 func_ov002_0211ea8c(CFieldWildPokemon **a0) {
+    (*a0)->func_ov002_020ff388();
     return 0;
 }
 
-s32 func_ov002_0211eaa0(struct Unkov002_020f7d84 **a0) {
-    func_ov002_020ff3d0(*a0);
+s32 func_ov002_0211eaa0(CFieldWildPokemon **a0) {
+    (*a0)->func_ov002_020ff3d0();
     return 0;
 }
 

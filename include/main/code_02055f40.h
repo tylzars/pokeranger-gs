@@ -94,6 +94,11 @@ public:
     void func_ov002_020fe060(s32 a1, s32 a2);
     BOOL func_ov002_020fe1ec(struct Unk020031ac *a);
     s32 func_ov002_020ff110(s32 a1, s32 a2);
+    s32 func_ov002_020feb38();
+    s32 func_ov002_020ff2dc();
+    void func_ov002_020ff388();
+    void func_ov002_020ff3d0();
+    class CFieldTargetObject *func_ov002_020ff450();
     CFieldWildPokemon();
     virtual ~CFieldWildPokemon();
     virtual void func_v2(s32 a1);
