@@ -15,7 +15,7 @@ void *operator new(unsigned long a);
 struct UnkStruct_0200c14c;
 
 extern class CFieldStationedActorDataManage data_ov002_021260f0;
-extern struct UnkStruct_020ed510B data_ov002_021298fc;
+extern class CFieldTargetObjectManage data_ov002_021298fc;
 extern CFieldWildPokemonManage data_ov002_0212992c;
 extern CFieldNpcManage data_ov002_02129960;
 extern struct CFieldUpper data_ov002_02129980;

@@ -246,8 +246,8 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
 }
 
 void CFieldContext::func_ov002_0210dc4c(UnkStruct_020422a4 *a1) {
-    func_ov002_020ed57c((Unkov002_020ed510 *) mUnk_1f3c, (struct Unk01ff8050B **) a1);
-    func_ov002_020ed7fc((Unkov002_020ed510 *) mUnk_1f3c, (s32) &mUnk_b0);
+    mUnk_1f3c->func_ov002_020ed57c((struct Unk01ff8050B **) a1);
+    mUnk_1f3c->func_ov002_020ed7fc((struct UnkStruct_020d3894 *) &mUnk_b0);
 }
 
 void CCommuContext::func_v3() {
@@ -866,7 +866,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     s32 m;
     s32 x;
-    UnkStruct_020ed510B *o = func_v9_inline();
+    CFieldTargetObjectManage *o = func_v9_inline();
     struct Unk02010668 *r = mUnk_1e6c.func_0200e724(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = data_020b874c.mUnk_f88;
     x = a->mUnk_48 + o->mUnk_0c;

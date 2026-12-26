@@ -746,7 +746,7 @@ CFieldTargetObject *CFieldWildPokemon::func_ov002_020ff450() {
     if (n >= m->mUnk_0c) {
         return 0;
     }
-    UnkStruct_020ed510B *v4 = ctx->mUnk_1f3c;
+    CFieldTargetObjectManage *v4 = ctx->mUnk_1f3c;
     for (u32 i = 0; i < v4->mUnk_0c; i++) {
         CFieldTargetObject *v6 = (CFieldTargetObject *) v4->func_02012dd0(i);
         if (v6->mUnk_876 == 0x1f && n == v6->mUnk_85c) {

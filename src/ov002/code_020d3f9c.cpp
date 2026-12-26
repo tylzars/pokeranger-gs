@@ -1159,7 +1159,7 @@ static inline void func_ov002_020d6408_inline11(CFieldActor *a, s32 b) {
     a->mUnk_7c8 = b;
 }
 
-static inline struct UnkStruct_020ed510B *func_ov002_020d6408_inline13(CFieldContext *a) {
+static inline CFieldTargetObjectManage *func_ov002_020d6408_inline13(CFieldContext *a) {
     return a->mUnk_1f3c;
 }
 
@@ -1290,7 +1290,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     }
     h = &mUnk_1e6c;
     {
-        struct UnkStruct_020ed510B *o = func_ov002_020d6408_inline13(this);
+        CFieldTargetObjectManage *o = func_ov002_020d6408_inline13(this);
         struct Unk020d6408E *l = (struct Unk020d6408E *) mUnk_1f74.func_0203fdd8(3);
 
         if (l != NULL) {
@@ -1306,7 +1306,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     g |= 0x40;
                 }
                 r = h->func_0200e724(d->mUnk_00 + 0x89a, b | 0x1f, g, 0, 0, 0, 0, 0, 0);
-                p = ((UnkStruct_020ed510B *) o)->func_ov002_020ed510(d->mUnk_04);
+                p = o->func_ov002_020ed510(d->mUnk_04);
                 p->func_v9(e->mUnk_00 << 12, e->mUnk_02 << 12);
                 p->func_02010668(r, 0);
                 p->func_v6();
@@ -2814,7 +2814,7 @@ void CFieldContext::func_ov002_020da430() {
     CFieldActorManage *v2;
     u32 v3;
     CActor *v4;
-    UnkStruct_020ed510B *v5;
+    CFieldTargetObjectManage *v5;
     u32 v6;
     CActor *v7;
     CFieldActorManage *v8;

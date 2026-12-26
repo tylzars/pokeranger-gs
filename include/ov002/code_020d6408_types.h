@@ -866,9 +866,14 @@ extern class CFieldPartyManage data_ov002_0212981c;
 
 extern class CFieldPartyNpcManage data_ov002_02129858;
 
-struct UnkStruct_020ed510B : public CFieldActorManage {
-    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
-    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
+class CFieldTargetObjectManage : public CFieldActorManage {
+public:
+    virtual ~CFieldTargetObjectManage() {}
+    virtual CActor *func_v8();
+    void func_ov002_020ed57c(struct Unk01ff8050B **a1);
+    void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
+    void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
+    void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
     CFieldTargetObject *func_ov002_020ed510(s32 a1);
 
@@ -1075,7 +1080,7 @@ public:
     /* 1f30 */ s32 mUnk_1f30;
     /* 1f34 */ s32 mUnk_1f34;
     /* 1f38 */ struct CFieldActorManage *mUnk_1f38;
-    /* 1f3c */ struct UnkStruct_020ed510B *mUnk_1f3c;
+    /* 1f3c */ CFieldTargetObjectManage *mUnk_1f3c;
     /* 1f40 */ class CActorManage *mUnk_1f40;
     /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
     /* 1f48 */ CFieldUpper *mUnk_1f48;

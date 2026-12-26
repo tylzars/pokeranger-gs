@@ -221,7 +221,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                 return 1;
             }
 
-            UnkStruct_020ed510B *n = a1->mUnk_1f3c;
+            CFieldTargetObjectManage *n = a1->mUnk_1f3c;
             s32 p = 0x100000;
             CFieldTargetObject *o = NULL;
             for (u32 i = 0; i < n->mUnk_0c; i++) {

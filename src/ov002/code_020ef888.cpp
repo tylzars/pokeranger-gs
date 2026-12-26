@@ -76,7 +76,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(void *a1, s32 a2) {
 static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
     return (&target->mUnk_860)[index];
 }
-static inline s32 base020efa18(UnkStruct_020ed510B *list) {
+static inline s32 base020efa18(CFieldTargetObjectManage *list) {
     return list->mUnk_14;
 }
 
@@ -95,7 +95,7 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
         return;
     }
     v1 = obj->mUnk_85c;
-    UnkStruct_020ed510B *v2 = ((CFieldContext *) a1)->mUnk_1f3c;
+    CFieldTargetObjectManage *v2 = ((CFieldContext *) a1)->mUnk_1f3c;
     if (v1 <= 0) {
         return;
     }

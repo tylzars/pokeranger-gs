@@ -52,7 +52,7 @@ struct Unk02113de0 : Unk02113de0A {
     /* 80 */ u8 mUnk_80;
 };
 
-extern struct UnkStruct_020ed510B data_ov002_021298fc;
+extern class CFieldTargetObjectManage data_ov002_021298fc;
 extern CFieldNpcManage data_ov002_02129960;
 extern CCommuWarpPointManage data_ov002_0212c968;
 

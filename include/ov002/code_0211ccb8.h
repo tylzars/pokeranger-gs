@@ -4,7 +4,7 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-struct UnkStruct_020ed510B;
+class CFieldTargetObjectManage;
 struct Unk020bd508;
 struct Unkov002_0211ccb8;
 struct Unkov002_020d87d4X;
@@ -71,7 +71,7 @@ struct Unkov002_0211ccb8 {
 };
 
 extern struct Unk020bd508 data_020bd508;
-extern struct UnkStruct_020ed510B data_ov002_021298fc;
+extern class CFieldTargetObjectManage data_ov002_021298fc;
 
 s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0);
 s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0);

@@ -14,7 +14,7 @@
 #include "ov002/code_0211192c.h"
 
 
-extern UnkStruct_020ed510B data_ov002_021298fc;
+extern CFieldTargetObjectManage data_ov002_021298fc;
 extern CFieldNpcManage data_ov002_02129960;
 extern CCommuPokemonManage data_ov002_0212c590;
 extern CCommuWarpPointManage data_ov002_0212c968;

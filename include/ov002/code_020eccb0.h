@@ -11,7 +11,6 @@ class CFieldContext;
 class CFieldTargetObject;
 struct Unk01ff8050B;
 struct Unkov002_020ecd9cW;
-struct Unkov002_020ed510;
 
 class CFieldTargetObjectDropItem1P : public CFieldTargetObjectDropItem {
 public:
@@ -32,14 +31,6 @@ public:
     CFieldTargetObjectDropItem5P() {
         mUnk_924 = 10;
     }
-};
-
-class CFieldTargetObjectManage : public CFieldActorManage {
-public:
-    virtual ~CFieldTargetObjectManage() {}
-    virtual CActor *func_v8();
-
-    /* 14 */ s32 mUnk_14;
 };
 
 struct Unkov002_020ecd9cW {
@@ -77,5 +68,3 @@ extern u8 data_ov002_02122bf8[];
 extern u8 data_ov002_02122784[];
 extern u8 data_ov002_02122864[];
 
-void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1);
-Unkov002_020ed510 *func_ov002_020ed7fc(Unkov002_020ed510 *a0, s32 a1);
