@@ -21,4 +21,3 @@ struct Unkov003_0210884cB {
     /* 23b4 */ s32 mUnk_23b4;
 };
 
-extern s8 data_ov003_0211d098[];
