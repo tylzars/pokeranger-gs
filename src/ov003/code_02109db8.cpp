@@ -73,8 +73,8 @@ void CSkyActor::func_v3() {
         return;
     }
     s32 b = mUnk_20.mUnk_22;
-    struct Unk0201071cF *c = (Unk0201071cF *) a->mUnk_08[b];
-    s32 d = a->func_ov003_0210a200_inline(b);
+    class CActorDLCell *c = a->mUnk_08[b];
+    CActorDLCell *d = a->func_ov003_0210a200_inline(b);
     if (c == 0) {
         return;
     }
@@ -110,7 +110,7 @@ void CSkyActor::func_v3() {
     }
     s32 k = (mUnk_b0.mUnk_04.mUnk_00 + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
     s32 l = (mUnk_b0.mUnk_04.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
-    mUnk_148.func_02011598(k, l, CActor::func_v21(), c, (void *) d, 1);
+    mUnk_148.func_02011598(k, l, CActor::func_v21(), c, d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
         mUnk_1d8->func_ov003_021007a8(&mUnk_1dc, (s32 *) &k, (s32 *) &l);
         s32 n = func_ov003_0210a634(&mUnk_1dc);
@@ -235,7 +235,7 @@ void CSkyShadow::func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3
     func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
-void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {
+void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, CActorDLCell *a5, s32 a6) {
     mUnk_04 = a4;
     mUnk_10 = a1;
     mUnk_14 = a2;

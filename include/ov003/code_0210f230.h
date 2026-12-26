@@ -10,4 +10,4 @@
 class CSkyEnvEffect;
 
 struct Unkov003_0210f5f0;
-struct Unk0201071cF;
+class CActorDLCell;

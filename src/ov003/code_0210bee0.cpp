@@ -1359,7 +1359,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
             v9 = mUnk_0c->func_ov003_0210a634(&((CDrawBlur *) this)->mUnk_10[i].mUnk_08);
             G3_Scale(v9, v9, 0x1000);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (mUnk_10[i].mUnk_04 << 0x10);
-            ((UnkStruct_02010d78 *) mUnk_10[i].mUnk_00)->func_v2(a1, 1);
+            ((CActorDLCell *) mUnk_10[i].mUnk_00)->func_v2(a1, 1);
         }
     }
 }

@@ -21,7 +21,7 @@ struct Unkov003_0210eda8;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
 struct Unk02010668;
-struct Unk0201071cF;
+class CActorDLCell;
 struct Unk02012dd0Z;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
@@ -75,13 +75,13 @@ public:
 };
 
 struct Unkov003_0210f5f0 {
-    void func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
+    void func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0201071cF *mUnk_18;
+    /* 18 */ class CActorDLCell *mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 

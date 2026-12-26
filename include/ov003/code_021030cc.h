@@ -8,7 +8,7 @@
 
 class IDrawableListener;
 struct Unk01ff8050B;
-struct Unk0201071cF;
+class CActorDLCell;
 struct Unkov003_02103460;
 struct Unkov003_0210a90c;
 class CCaptureActorDataManage;
@@ -21,12 +21,12 @@ public:
         CDrawPers(CActor *a1) : mUnk_0c(a1) {}
         virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
-        void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
+        void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
 
         /* 0c */ CActor *mUnk_0c;
         /* 10 */ s32 mUnk_10;
         /* 14 */ s32 mUnk_14;
-        /* 18 */ struct Unk0201071cF *mUnk_18;
+        /* 18 */ class CActorDLCell *mUnk_18;
         /* 1c */ s32 mUnk_1c;
     };
 

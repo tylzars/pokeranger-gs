@@ -82,7 +82,7 @@ public:
         void func_02011558();
         void func_02011568(s32 a1);
         void func_0201157c();
-        void func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6);
+        void func_02011598(s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, class CActorDLCell *a5, s32 a6);
 
         inline void func_02011524_inline(s32 a1) {
             mUnk_22 = a1;
@@ -100,8 +100,8 @@ public:
         /* 22 */ u16 mUnk_22;
         /* 24 */ s32 mUnk_24;
         /* 28 */ s32 mUnk_28;
-        /* 2c */ class UnkStruct_02010d78 *mUnk_2c;
-        /* 30 */ class UnkStruct_02010d78 *mUnk_30;
+        /* 2c */ class CActorDLCell *mUnk_2c;
+        /* 30 */ class CActorDLCell *mUnk_30;
         /* 34 */ s32 mUnk_34;
         /* 38 */ u16 mUnk_38;
         /* 3a */ u16 mUnk_3a;

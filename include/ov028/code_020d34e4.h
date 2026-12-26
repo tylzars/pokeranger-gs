@@ -3,7 +3,7 @@
 #include "main/code_02013730.h"
 #include "main/code_020646d4.h"
 #include "unk_plain_types.h"
-struct Unk0201071cF;
+class CActorDLCell;
 
 #include "types.h"
 #include "main/code_0200fbcc.h"
@@ -140,7 +140,7 @@ public:
 };
 
 void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5);
+void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, s32 a5);
 
 struct Unkov028_020d4268Y {
     s32 func_ov028_020d4268();

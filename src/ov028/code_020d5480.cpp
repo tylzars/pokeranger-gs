@@ -17,14 +17,7 @@ void CDemoActor::func_ov028_020d548c(s32 a1) {
     mUnk_1d4 = 1;
 }
 
-struct Unk0200fe58C_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};
-
-static inline Unk0201071cF *func_ov028_020d54d8_inline2(struct Unk0200fe58C_7 *a0, s32 a1) {
+static inline CActorDLCell *func_ov028_020d54d8_inline2(struct Unk0200fe58C *a0, s32 a1) {
     return a0->mUnk_08[a1];
 }
 
@@ -34,10 +27,10 @@ static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
 
 void CDemoActor::func_v3() {
     struct Unk0200da64C *v1;
-    struct Unk0200fe58C_7 *v2;
+    struct Unk0200fe58C *v2;
     s32 v3;
-    Unk0201071cF *v5;
-    s32 v6;
+    CActorDLCell *v5;
+    CActorDLCell *v6;
     Unk020031ac *v7;
     s32 v8;
     s32 v9;
@@ -54,7 +47,7 @@ void CDemoActor::func_v3() {
         if (v1 == 0) {
             return;
         }
-        v2 = (struct Unk0200fe58C_7 *) mUnk_1c->func_0200fe58(v1);
+        v2 = mUnk_1c->func_0200fe58(v1);
         if (!v2) {
             return;
         }
@@ -69,7 +62,7 @@ void CDemoActor::func_v3() {
         v9 = v7->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
                  (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov028_020d54d8_inline(this)) >>
              0xc;
-        mUnk_148.func_02011598((s32) v8, (s32) v9, (s32) (func_v21()), (void *) v5, (void *) v6, (s32) mUnk_144);
+        mUnk_148.func_02011598((s32) v8, (s32) v9, (s32) (func_v21()), v5, v6, (s32) mUnk_144);
         v10 = mUnk_148.mUnk_18;
         func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, func_v21());
         v11 = mUnk_13c;
@@ -88,7 +81,7 @@ void CDemoActor::func_v3() {
     CActor::func_v3();
 }
 
-void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5) {
+void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, s32 a5) {
     a0->mUnk_04 = a5;
     a0->mUnk_10 = a1;
     a0->mUnk_14 = a2;

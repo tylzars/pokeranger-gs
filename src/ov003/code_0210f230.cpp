@@ -125,9 +125,9 @@ void CSkyEnvEffect::func_ov003_0210f248() {
 void CSkyEnvEffect::func_v3() {
     Unk0200fe58C *v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    CActorDLCell **v3;
+    CActorDLCell *v4;
+    CActorDLCell *v5;
     u32 v6;
     s32 v7;
     u8 sp10[4];
@@ -141,9 +141,9 @@ void CSkyEnvEffect::func_v3() {
         return;
     }
     v2 = mUnk_20.mUnk_22;
-    v4 = (s32) v1->mUnk_08[v2];
-    v3 = (s32) v1->mUnk_0c;
-    v5 = v3 != 0 ? ((s32 *) v3)[v2] : 0;
+    v4 = v1->mUnk_08[v2];
+    v3 = v1->mUnk_0c;
+    v5 = v3 != 0 ? v3[v2] : 0;
     if (v4 == 0) {
         return;
     }
@@ -160,9 +160,9 @@ void CSkyEnvEffect::func_v3() {
     mUnk_148.mUnk_24 = (FX_SinCosTable_)[mUnk_148.mUnk_22 >> 4 << 1];
     mUnk_148.mUnk_28 = (FX_SinCosTable_)[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
     mUnk_1e0->func_ov003_021007a8((Vec3 *) &mUnk_1e4, (s32 *) sp10, (s32 *) spc);
-    mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), (void *) v4, (void *) v5, 1);
+    mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), v4, v5, 1);
     ((Unkov003_0210f5f0 *) &mUnk_1f4)
-        ->func_ov003_0210f5f0(*(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(), (Unk0201071cF *) v4, 0);
+        ->func_ov003_0210f5f0(*(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(), v4, 0);
     data_020ab4a0.func_0200ce9c(&mUnk_1f4);
 }
 
@@ -173,7 +173,7 @@ s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {
     return (s32) ((0xa646e000 / (s64) v1));
 }
 
-void Unkov003_0210f5f0::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {
+void Unkov003_0210f5f0::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, CActorDLCell *a5, s32 a6) {
     mUnk_04 = a4;
     mUnk_10 = a1;
     mUnk_14 = a2;

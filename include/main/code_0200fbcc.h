@@ -22,7 +22,6 @@ struct Unk0200f478;
 struct Unk0200fe58C;
 struct Unk0200da64C;
 struct Unk0200f448;
-struct Unk0201071cF;
 struct Unk02010a20T;
 struct Unk02010a20V;
 struct Unk02010a20W;
@@ -35,8 +34,8 @@ struct Unkov002_02113460U;
 struct Unkov023_020d75f4B;
 
 struct Unk0200fe58C {
-    s32 func_ov003_0210a200_inline(s32 a1) {
-        return mUnk_0c != 0 ? (s32) mUnk_0c[a1] : 0;
+    CActorDLCell *func_ov003_0210a200_inline(s32 a1) {
+        return mUnk_0c != 0 ? mUnk_0c[a1] : 0;
     }
 
     /* 00 */ s32 mUnk_00;
@@ -44,16 +43,6 @@ struct Unk0200fe58C {
     /* 08 */ CActorDLCell **mUnk_08;
     /* 0c */ CActorDLCell **mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk0201071cF {
-    BOOL func_ov003_0210a200_inline() {
-        return mUnk_08 != 0;
-    }
-
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk02010a20V {
@@ -76,7 +65,7 @@ public:
         mUnk_0c = 0;
     }
     virtual ~CCellData() {}
-    virtual void func_v2(s32 a1, s32 a2) = 0;
+    virtual void func_v2(class IDrawableListener *a1, s32 a2) = 0;
     virtual void func_v3(s32 a1) = 0;
     CCellData *func_0201366c(u16 *a1);
 
@@ -91,7 +80,7 @@ public:
         mUnk_04 = *(u16 *) a1;
     }
     virtual ~CActorG2dCell();
-    virtual void func_v2(s32 a1, s32 a2);
+    virtual void func_v2(class IDrawableListener *a1, s32 a2);
     virtual void func_v3(s32 a1);
 
     void *operator new(unsigned long a, void *b) {
@@ -109,8 +98,11 @@ public:
 
     CActorDLCell(void *a1, s32 a2, u16 a3);
     virtual ~CActorDLCell();
-    virtual void func_v2(s32 a1, s32 a2);
+    virtual void func_v2(class IDrawableListener *a1, s32 a2);
     virtual void func_v3(s32 a1);
+    BOOL func_ov003_0210a200_inline() {
+        return mUnk_08 != 0;
+    }
 
     /* 10 */ struct Unk0200cdd8 mUnk_10;
     /* 30 */ s32 mUnk_30;

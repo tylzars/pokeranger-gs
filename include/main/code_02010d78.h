@@ -2,16 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_02010d78 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(void *a1, s32 a2);
-    virtual void func_v3(s32 a1);
-
-    /* 4 */ s32 mUnk_04;
-};
-
 extern u8 data_020a2878[1];
 extern u8 data_020a287c[2];
 extern u8 data_020a2880[3];

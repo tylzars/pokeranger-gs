@@ -92,23 +92,16 @@ s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     return v1;
 }
 
-struct Unk0200fe58C_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};
-
 static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
 
 void CWaterActor::func_v3() {
     CWaterActor *a0 = this;
-    struct Unk0200fe58C_5 *v1;
+    struct Unk0200fe58C *v1;
     s32 v2;
-    Unk0201071cF *v4;
-    s32 v5;
+    CActorDLCell *v4;
+    CActorDLCell *v5;
     Unk020031ac *v6;
     s32 v7;
     s32 v8;
@@ -117,7 +110,7 @@ void CWaterActor::func_v3() {
     if ((a0->mUnk_1d8 & 4) == 0) {
         return;
     }
-    v1 = (Unk0200fe58C_5 *) a0->mUnk_1c->func_0200fe58(a0->mUnk_10);
+    v1 = a0->mUnk_1c->func_0200fe58(a0->mUnk_10);
     if (!v1) {
         return;
     }
@@ -132,7 +125,7 @@ void CWaterActor::func_v3() {
     v8 = v6->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
-    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, (s32) a0->CActor::func_v21(), v5);
+    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, (s32) a0->CActor::func_v21(), (s32) v5);
     data_020ab4a0.func_0200ce9c(&a0->mUnk_214);
 }
 

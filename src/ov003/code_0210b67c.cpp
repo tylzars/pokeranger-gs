@@ -57,7 +57,7 @@ static inline s32 func_ov003_0210b824_inline(CActor *a0) {
 void CSkyDirectionActor::func_v3() {
     struct Unk0200fe58C *v1;
     s32 v2;
-    s32 v5;
+    CActorDLCell *v5;
     u32 v6;
     s32 v7;
     s32 v8;
@@ -80,7 +80,7 @@ void CSkyDirectionActor::func_v3() {
     }
     v2 = mUnk_20.mUnk_22;
     CActorDLCell *v4 = v1->mUnk_08[v2];
-    v5 = v1->mUnk_0c ? (s32) v1->mUnk_0c[v2] : 0;
+    v5 = v1->mUnk_0c ? v1->mUnk_0c[v2] : 0;
     if (!v4) {
         return;
     }
@@ -105,7 +105,7 @@ void CSkyDirectionActor::func_v3() {
     v14 = spc[0] * v13 + spc[2] * v12 >> 0xc;
     v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    mUnk_148.func_02011598((s32) (v14 + 0x80), y, func_v21(), (void *) v4, (void *) v5, (s32) mUnk_144);
+    mUnk_148.func_02011598((s32) (v14 + 0x80), y, func_v21(), v4, v5, (s32) mUnk_144);
     data_020ab4a0.func_0200ce9c(&mUnk_148);
 }
 

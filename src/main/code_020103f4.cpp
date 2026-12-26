@@ -139,18 +139,11 @@ s32 CActor::func_v21() {
     return mUnk_12c + (func_v11()->mUnk_04 >> 0xc);
 }
 
-struct Unk0200fe58C_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk0201071cF **mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-};
-
-static inline s32 GetFrame(struct Unk0200fe58C_2 *a, s32 i) {
+static inline CActorDLCell *GetFrame(struct Unk0200fe58C *a, s32 i) {
     return a->mUnk_0c ? a->mUnk_0c[i] : 0;
 }
 
-static inline Unk0201071cF *GetCell(struct Unk0200fe58C_2 *a, s32 i) {
+static inline CActorDLCell *GetCell(struct Unk0200fe58C *a, s32 i) {
     return a->mUnk_08[i];
 }
 
@@ -159,13 +152,13 @@ static inline s32 func_0201071c_inline(CActor *a0) {
 }
 
 void CActor::func_v3() {
-    struct Unk0200fe58C_2 *v3;
+    struct Unk0200fe58C *v3;
     Unk020031ac *v8;
     s32 v4;
-    Unk0201071cF *v6;
+    CActorDLCell *v6;
     Unk02010668 *v1;
     struct Unk0200da64C *v2;
-    s32 v7;
+    CActorDLCell *v7;
     u32 v11;
     s32 v12;
     s32 v13;
@@ -181,7 +174,7 @@ void CActor::func_v3() {
     }
     v2 = mUnk_10;
     if (v2 != 0) {
-        v3 = (struct Unk0200fe58C_2 *) v1->func_0200fe58(v2);
+        v3 = v1->func_0200fe58(v2);
         if (v3) {
             v4 = mUnk_20.mUnk_22;
             v6 = GetCell(v3, v4);
@@ -194,7 +187,7 @@ void CActor::func_v3() {
             s32 y = (v8->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
                      (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_0201071c_inline(this))) >>
                     0xc;
-            mUnk_148.func_02011598(x, y, func_v21(), v6, (void *) v7, mUnk_144);
+            mUnk_148.func_02011598(x, y, func_v21(), v6, v7, mUnk_144);
             v11 = mUnk_13c;
             v12 = mUnk_20.mUnk_48;
             if (v11 < 0x1f) {
@@ -392,8 +385,8 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v3;
     s32 v4;
     s32 v5;
-    UnkStruct_02010d78 *v6;
-    UnkStruct_02010d78 *v7;
+    CActorDLCell *v6;
+    CActorDLCell *v7;
 
     v1 = mUnk_3c;
     v2 = mUnk_2c->mUnk_04;
@@ -464,7 +457,7 @@ static inline void func_v3_inline4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
 }
 
-static inline s32 func_v3_inline8(UnkStruct_02010d78 *a) {
+static inline s32 func_v3_inline8(CActorDLCell *a) {
     return a->mUnk_04;
 }
 
@@ -663,7 +656,7 @@ void CActor::CDrawImp::func_0201157c() {
     mUnk_38 = 0x7fff;
 }
 
-void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6) {
+void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, CActorDLCell *a4, CActorDLCell *a5, s32 a6) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -695,8 +688,8 @@ void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5,
     }
     mUnk_10 = a1;
     mUnk_14 = a2;
-    mUnk_2c = (UnkStruct_02010d78 *) a4;
-    mUnk_30 = (UnkStruct_02010d78 *) a5;
+    mUnk_2c = a4;
+    mUnk_30 = a5;
     mUnk_04 = a3;
 }
 

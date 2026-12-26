@@ -38,7 +38,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "code_02079d64.h"
 
-void CActorG2dCell::func_v2(s32 a1, s32 a2) {}
+void CActorG2dCell::func_v2(IDrawableListener *a1, s32 a2) {}
 
 void CActorG2dCell::func_v3(s32 a1) {}
 

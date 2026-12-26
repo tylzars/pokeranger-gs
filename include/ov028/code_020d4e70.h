@@ -7,7 +7,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_0200b4c0.h"
 
-struct Unk0201071cF;
+class CActorDLCell;
 class CDemoActor;
 class CDemoObject;
 class CDemoTextureDataManage;
