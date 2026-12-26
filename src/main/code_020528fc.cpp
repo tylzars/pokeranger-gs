@@ -263,14 +263,14 @@ struct Unk02052cc4 {
 static inline BOOL Done_i(struct Item_i *p) {
     return p->mUnk_18 == 5;
 }
-ScriptBlock *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
+ScriptBlock *CPokemonSkillScriptManage::func_02052cc4(s32 a1) {
     for (s32 i = 0; i < 1; i++) {
-        if (a1 == ((struct Item_i *) a0->mUnk_04)[i].mUnk_14) {
-            if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 == 0 && Done_i(&((struct Item_i *) a0->mUnk_04)[i])) {
-                ((struct Item_i *) a0->mUnk_04)[i].mUnk_00 = 1;
+        if (a1 == ((struct Item_i *) mUnk_04)[i].mUnk_14) {
+            if (((struct Item_i *) mUnk_04)[i].mUnk_00 == 0 && Done_i(&((struct Item_i *) mUnk_04)[i])) {
+                ((struct Item_i *) mUnk_04)[i].mUnk_00 = 1;
             }
-            if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 != 0) {
-                return func_02021700((CScriptData *) ((struct Item_i *) a0->mUnk_04)[i].mUnk_04);
+            if (((struct Item_i *) mUnk_04)[i].mUnk_00 != 0) {
+                return func_02021700((CScriptData *) ((struct Item_i *) mUnk_04)[i].mUnk_04);
             }
         }
     }
@@ -309,7 +309,7 @@ void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
     mUnk_18 = 0;
     mUnk_1a0.func_02010668(0, 0);
     mUnk_90 = 0;
-    ((ScriptRunner *) mUnk_94)->func_02065940((u8 *) mUnk_b8, 0x30);
+    mUnk_94.func_02065940((u8 *) mUnk_b8, 0x30);
     mUnk_88.func_02052a7c();
     mUnk_85 = 0;
 }
@@ -789,7 +789,7 @@ s32 CPokemonSkill::func_02053fac() {
                     v10 = (s32) func_0200e61c(mUnk_194, v9 + 0x190d, 1, 0x65);
                 }
             }
-            v11 = func_02052cc4((struct Unk02052cc4 *) &mUnk_88, mUnk_178);
+            v11 = mUnk_88.func_02052cc4(mUnk_178);
             if (v11 == 0) {
                 return 0;
             }
@@ -838,7 +838,7 @@ s32 CPokemonSkill::func_v11(s32 a1) {
     if (mUnk_90 == 0) {
         return 0;
     }
-    if (((ScriptRunner *) mUnk_94)->ExecInstructions(0xfffff) == 2) {
+    if (mUnk_94.ExecInstructions(0xfffff) == 2) {
         v1 = 0;
         mUnk_85 = v1;
     } else {
@@ -991,48 +991,47 @@ void CPokemonSkill::func_v9() {
     if ((mUnk_17 & 8) != 0) {
         v1->func_020220ac(mUnk_180->mUnk_0e, 0);
     }
-    ((ScriptRunner *) mUnk_94)->Reset();
+    mUnk_94.Reset();
     mUnk_85 = 0;
     mUnk_1c = 0;
     mUnk_0f = 0;
 }
 
-void func_02054620(struct Unk02054620 *a0) {
-    a0->mUnk_94.Reset();
-    a0->mUnk_85 = 0;
-    a0->mUnk_1c = 0;
+void CPokemonSkill::func_02054620() {
+    mUnk_94.Reset();
+    mUnk_85 = 0;
+    mUnk_1c = 0;
 }
-
-void func_02054640(struct Unk02054640V *a0) {
+void CPokemonSkill::func_02054640() {
     s32 v1;
-    struct Unk02054640X *v2;
+    UnkStruct_02053858 *v2;
 
-    a0->mUnk_188 = 0;
-    func_02054620((struct Unk02054620 *) a0);
-    a0->mUnk_88.func_02052c50();
-    if (a0->mUnk_180->mUnk_12 != -1) {
+    mUnk_188 = 0;
+    func_02054620();
+    mUnk_88.func_02052c50();
+    if (mUnk_180->mUnk_12 != -1) {
         return;
     }
     v1 = 0;
-    if (a0->mUnk_18c <= 0) {
+    if (mUnk_18c <= 0) {
         return;
     }
     do {
-        v2 = &a0->mUnk_198->mUnk_00[v1];
+        v2 = &mUnk_198[v1];
         if (v2->mUnk_1e6 == 2) {
-            v2->mUnk_00->mUnk_5c(v2, a0->mUnk_180->mUnk_14);
+            v2->func_v23(mUnk_180->mUnk_14);
         }
         v1++;
-    } while (v1 < a0->mUnk_18c);
+    } while (v1 < mUnk_18c);
 }
 
 #pragma opt_propagation off
 void CPokemonSkill::func_020546c4() {
     u8 *d = (u8 *) "proc";
 
-    ((ScriptRunner *) mUnk_94)->Reset();
-    *--mUnk_98 = this;
-    ((ScriptRunner *) mUnk_94)->StartNamedFunction(mUnk_90, d);
+    mUnk_94.Reset();
+    *--mUnk_94.mStackTop = (s32) this;
+    mUnk_94.StartNamedFunction(mUnk_90, d);
     mUnk_85 = 1;
 }
 #pragma opt_propagation reset

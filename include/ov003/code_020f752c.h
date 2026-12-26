@@ -7,7 +7,6 @@ struct Unkov003_020f7dc4;
 struct Unkov003_020f7c28;
 class CCapturePokemonScriptManage;
 struct Unk01ff8050B;
-struct Unk02054640V;
 class CPokemonSkill;
 class CCapturePokemon;
 struct Unkov003_020f0fa4_9;
@@ -144,7 +143,7 @@ struct Unkov003_020f8140B {
 
 struct Unkov003_020f8188 {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02054640V *mUnk_18[7];
+    /* 18 */ class CPokemonSkill *mUnk_18[7];
     /* 34 */ s32 mUnk_34;
 };
 

@@ -622,7 +622,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$4971 0
+alias func_0200bb50 __arraydtor$4972 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -1281,8 +1281,8 @@ alias func_02052d50 _Z13func_02052d50v 0
 alias func_02053128 _ZN13CPokemonSkill13func_02053128Ev 0
 alias func_0205341c _ZN13CPokemonSkill13func_0205341cEP11Unk02053650i 0
 alias func_02053768 _ZN13CPokemonSkill13func_02053768Ei 0
-alias func_02054620 _Z13func_02054620P11Unk02054620 0
-alias func_02054640 _Z13func_02054640P12Unk02054640V 0
+alias func_02054620 _ZN13CPokemonSkill13func_02054620Ev 0
+alias func_02054640 _ZN13CPokemonSkill13func_02054640Ev 0
 alias func_02054708 _Z13func_02054708P11Unk02054708 0
 alias func_02054830 _ZN13CPokemonSkill13func_02054830EP18UnkStruct_02053858 0
 alias func_02054cbc _ZN13CPokemonSkill13func_02054cbcEi 0
@@ -4951,7 +4951,7 @@ alias _Z13func_02052544z _ZN9CLineBaseD2Ev 0
 alias _Z13func_0205256cz _ZN9CLineBase7func_v2Ei 0
 alias _Z13func_02052688z _ZN9CLineBase7func_v4Eii 0
 alias _Z13func_02052b14z _ZN25CPokemonSkillScriptManage13func_02052b14Ev 0
-alias _Z13func_02052cc4z _Z13func_02052cc4P11Unk02052cc4i 0
+alias _Z13func_02052cc4z _ZN25CPokemonSkillScriptManage13func_02052cc4Ei 0
 alias _Z13func_02052d68z _ZN13CPokemonSkillC2Ev 0
 alias _Z13func_02052da4z _ZN13CPokemonSkillC1Ev 0
 alias _Z13func_02052de0z _ZN13CPokemonSkillD1Ev 0
@@ -6921,7 +6921,7 @@ alias func_02052a54 _ZN25CPokemonSkillScriptManageD0Ev 0
 alias func_02052a7c _ZN25CPokemonSkillScriptManage13func_02052a7cEv 0
 alias func_02052b14 _ZN25CPokemonSkillScriptManage13func_02052b14Ev 0
 alias func_02052bbc _Z13func_02052bbcP25CPokemonSkillScriptManageii 0
-alias func_02052cc4 _Z13func_02052cc4P11Unk02052cc4i 0
+alias func_02052cc4 _ZN25CPokemonSkillScriptManage13func_02052cc4Ei 0
 alias func_02052d68 _ZN13CPokemonSkillC2Ev 0
 alias func_02052da4 _ZN13CPokemonSkillC1Ev 0
 alias func_02052e10 _ZN13CPokemonSkillD0Ev 0

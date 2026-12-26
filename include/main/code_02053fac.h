@@ -13,11 +13,6 @@ struct Unk01ff8050B;
 struct Unk0200e61cY;
 struct Unk02010a20T;
 struct ScriptBlock;
-struct Unk02054620;
-struct Unk02054640V;
-struct Unk02054640W;
-struct Unk02054640X;
-struct Unk02054640Z;
 struct Unk02054708;
 struct Unk02056a44Y;
 struct Unk02056c28;
@@ -29,55 +24,6 @@ struct Unkov003_020dbfccX;
 struct Unkov003_02107494W;
 
 struct Unk02056f20B;
-struct Unk02054620 {
-    /* 000 */ u8 pad_00[0xf];
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ s32 pad_10[3];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 pad_20[7];
-    /* 03c */ u8 mUnk_3c[0x38];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ u8 pad_80[0x5];
-    /* 085 */ u8 mUnk_85;
-    /* 086 */ u8 pad_86[0xe];
-    /* 94 */ class ScriptRunner mUnk_94;
-    /* b8 */ s32 pad_b8[0x35];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 pad_190[2];
-    /* 198 */ struct Unkov003_020dbfccX *mUnk_198;
-    /* 19c */ s32 pad_19c[156];
-};
-
-struct Unk02054640V {
-    /* 000 */ s32 pad_00[34];
-    /* 88 */ struct CPokemonSkillScriptManage mUnk_88;
-    /* 90 */ u8 mUnk_90[0xf0];
-    /* 180 */ struct Unk02054640Z *mUnk_180;
-    /* 184 */ s32 pad_184[1];
-    /* 188 */ s32 mUnk_188;
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 pad_190[2];
-    /* 198 */ struct Unk02054640W *mUnk_198;
-};
-
-struct Unk02054640X {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x1e2];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x8d];
-};
-
-struct Unk02054640W {
-    /* 0 */ struct Unk02054640X mUnk_00[1];
-};
-
-struct Unk02054640Z {
-    /* 00 */ u8 pad_00[0x12];
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-};
 
 struct Unk02054708 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
@@ -160,7 +106,5 @@ struct Unkov003_020dbfccX {
     /* 0 */ struct Unk02056c28 mUnk_00[1];
 };
 
-void func_02054620(struct Unk02054620 *a0);
-void func_02054640(struct Unk02054640V *a0);
 s32 func_02054708(struct Unk02054708 *a0);
 void func_02054710(CPokemonSkill *a0, void *a1, void *a2);

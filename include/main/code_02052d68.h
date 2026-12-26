@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
@@ -25,6 +26,7 @@ struct CPokemonSkillScriptManage {
     void func_02052a7c();
     s32 func_02052b14();
     s32 func_02052c50();
+    struct ScriptBlock *func_02052cc4(s32 a1);
 
     /* 4 */ struct Unk02052b14 *mUnk_04;
 };
@@ -50,6 +52,8 @@ struct Unk02053650 {
 
 class CPokemonSkill {
 public:
+    void func_02054620();
+    void func_02054640();
     CPokemonSkill();
     s32 func_02053fac();
     void func_02054900(s32 a1);
@@ -202,9 +206,7 @@ public:
     /* 086 */ u8 pad_86[0x2];
     /* 088 */ struct CPokemonSkillScriptManage mUnk_88;
     /* 090 */ struct ScriptBlock *mUnk_90;
-    /* 094 */ u8 mUnk_94[0x4];
-    /* 098 */ CPokemonSkill **mUnk_98;
-    /* 09c */ u8 pad_9c[0x1c];
+    /* 094 */ ScriptRunner mUnk_94;
     /* 0b8 */ u8 mUnk_b8[0xc0];
     /* 178 */ s32 mUnk_178;
     /* 17c */ s32 mUnk_17c;

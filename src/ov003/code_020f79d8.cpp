@@ -382,14 +382,14 @@ void func_ov003_020f8140(Unkov003_020f8140 *a0) {
 
 void func_ov003_020f8188(Unkov003_020f8188 *a0) {
     s32 v1;
-    struct Unk02054640V *v2;
+    CPokemonSkill *v2;
 
     v1 = 0;
     a0->mUnk_34 = v1;
     do {
         v2 = a0->mUnk_18[v1];
         if (v2 != 0) {
-            func_02054640(v2);
+            v2->func_02054640();
         }
         v1++;
     } while (v1 < 6);

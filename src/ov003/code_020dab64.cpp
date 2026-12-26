@@ -707,7 +707,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
                     v8->func_v23(0);
                 }
             }
-            func_02054620((Unk02054620 *) &mUnk_3d0[i]);
+            mUnk_3d0[i].func_02054620();
         }
     }
 }
