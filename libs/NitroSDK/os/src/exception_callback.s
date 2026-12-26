@@ -2,8 +2,6 @@
     .extern OS_DisableProtectionUnit
     .extern OS_EnableProtectionUnit
     .extern OSi_ExContext
-    .extern data_020c67e8
-    .extern data_020c67ec
     .extern sExceptionState
     .arm
 
@@ -51,9 +49,9 @@ OSi_DisplayExContext_system_mode:
 OSi_DisplayExContext_context:
     .word OSi_ExContext
 OSi_DisplayExContext_argument:
-    .word data_020c67e8
+    .word sExceptionState + 4
 OSi_DisplayExContext_callback:
-    .word data_020c67ec
+    .word sExceptionState + 8
 OSi_DisplayExContext_return_address:
     .word OSi_DisplayExContext_callback_returned
     .size OSi_DisplayExContext, . - OSi_DisplayExContext

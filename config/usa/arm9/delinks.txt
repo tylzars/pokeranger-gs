@@ -2019,6 +2019,7 @@ libs/NitroSDK/os/src/data_access_permissions.s:
 libs/NitroSDK/os/src/code_0207867c.c:
     complete
     .text       start:0x0207867c end:0x020786fc
+    .bss        start:0x020c67e4 end:0x020c67f0
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/exception_handler.s:
@@ -2486,7 +2487,7 @@ libs/NitroSDK/rtc/src/code_02081170.c:
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081290.c:
     .text       start:0x02081290 end:0x02081844
-    .bss        start:0x020c8608 end:0x020c860c
+    .bss        start:0x020c8608 end:0x020c8620
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081844.c:
@@ -2740,7 +2741,7 @@ libs/NitroSDK/mb/src/code_020888b0.c:
     .text       start:0x020888b0 end:0x020890a4
     .rodata     start:0x020a1948 end:0x020a196c
     .data       start:0x020a9b5c end:0x020a9b64
-    .bss        start:0x020c9a44 end:0x020c9a48
+    .bss        start:0x020c9a44 end:0x020c9a60
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_file_register.c:
@@ -2894,6 +2895,10 @@ libs/msl/src/code_0208dc20.c:
     .exceptix   start:0x02095704 end:0x02095710
 
 // provisional: file name and boundaries
+libs/msl/src/errno.c:
+    .bss        start:0x020d0080 end:0x020d0084
+
+// provisional: file name and boundaries
 libs/msl/src/code_0208dcd8.c:
     .text       start:0x0208dcd8 end:0x0208e290
     .exceptix   start:0x02095710 end:0x0209574c
@@ -2933,6 +2938,7 @@ libs/msl/src/code_02090620.c:
 libs/msl/src/code_020906a0.c:
     .text       start:0x020906a0 end:0x02090854
     .exceptix   start:0x020957d0 end:0x020957dc
+    .bss        start:0x020d0084 end:0x020d00a0
 
 // provisional: file name and boundaries
 libs/msl/src/string.c:
@@ -2954,7 +2960,6 @@ libs/msl/src/code_02090b3c.c:
     .text       start:0x02090b3c end:0x02091f60
     .exceptix   start:0x020957dc end:0x0209586c
     .rodata     start:0x020a196c end:0x020a1b6c
-    .bss        start:0x020d0080 end:0x020d0084
     .data       start:0x020a9ec8 end:0x020a9f9c
 
 // provisional: file name and boundaries
@@ -3084,9 +3089,14 @@ libs/msl/src/code_02094ec4.c:
     .exceptix   start:0x02095908 end:0x02095950
 
 // provisional: file name and boundaries
-libs/msl/src/code_020951a8.c:
-    .text       start:0x020951a8 end:0x02095280
-    .exceptix   start:0x02095950 end:0x020959c8
+libs/msl/src/code_020951a8.cpp:
+    .text       start:0x020951a8 end:0x02095250
+    .exceptix   start:0x02095950 end:0x020959a4
+
+// provisional: file name and boundaries
+libs/msl/src/code_02095250.c:
+    .text       start:0x02095250 end:0x02095280
+    .exceptix   start:0x020959a4 end:0x020959c8
     .data       start:0x020aa07c end:0x020aa084
 
 // provisional: file name and boundaries

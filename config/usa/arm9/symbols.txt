@@ -4639,14 +4639,14 @@ DestructArrayElements kind:function(arm,size=0x90) addr:0x02095088
 func_02095118 kind:function(arm,size=0x5c) addr:0x02095118
 .L_02095160 kind:label(arm) addr:0x02095160
 __cxa_vec_delete kind:function(arm,size=0x34) addr:0x02095174
-func_020951a8 kind:function(arm,size=0x4) addr:0x020951a8
-func_020951ac kind:function(arm,size=0x14) addr:0x020951ac
-func_020951c0 kind:function(arm,size=0x1c) addr:0x020951c0
-func_020951dc kind:function(arm,size=0x14) addr:0x020951dc
-func_020951f0 kind:function(arm,size=0x14) addr:0x020951f0
-func_02095204 kind:function(arm,size=0x1c) addr:0x02095204
-func_02095220 kind:function(arm,size=0x14) addr:0x02095220
-func_02095234 kind:function(arm,size=0x1c) addr:0x02095234
+_ZNSt9type_infoD2Ev kind:function(arm,size=0x4) addr:0x020951a8
+_ZN10__cxxabiv117__class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x020951ac
+_ZN10__cxxabiv117__class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x020951c0
+_ZN10__cxxabiv117__class_type_infoD2Ev kind:function(arm,size=0x14) addr:0x020951dc
+_ZN10__cxxabiv120__si_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x020951f0
+_ZN10__cxxabiv120__si_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02095204
+_ZN10__cxxabiv121__vmi_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02095220
+_ZN10__cxxabiv121__vmi_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02095234
 DefaultTerminateHandler kind:function(arm,size=0xc) addr:0x02095250
 CallTerminateHandlerWrapper kind:function(arm,size=0xc) addr:0x0209525c
 CallTerminateHandler kind:function(arm,size=0x18) addr:0x02095268
@@ -5747,19 +5747,19 @@ gameNameCursor$588 kind:data(any) addr:0x020a9b6c local
 mbi_power_save_mode kind:data(any) addr:0x020a9b70 local
 @589 kind:data(any) addr:0x020a9b74 local
 gStdioFiles kind:data(any) addr:0x020a9b88
-@17 kind:data(any) addr:0x020a9c6c local
-sTimeFormat kind:data(any) addr:0x020a9c70
-sAmPmNames kind:data(any) addr:0x020a9c74
+@17 kind:data(byte[1]) addr:0x020a9c6c local
+sTimeFormat kind:data(byte[3]) addr:0x020a9c70
+sAmPmNames kind:data(byte[6]) addr:0x020a9c74
 sEncodingTable kind:data(any) addr:0x020a9c7c
 sLocaleCollate kind:data(any) addr:0x020a9c84
 sLocaleTime kind:data(any) addr:0x020a9c94
 sCharSortWeights kind:data(any) addr:0x020a9cb4
-sDateFormat kind:data(any) addr:0x020a9d74
+sDateFormat kind:data(byte[9]) addr:0x020a9d74
 sLocale kind:data(any) addr:0x020a9d80
 sTwelveHourFormat kind:data(any) addr:0x020a9d8c
-sDateTimeFormat kind:data(any) addr:0x020a9d98
-sDayNames kind:data(any) addr:0x020a9da8
-sMonthNames kind:data(any) addr:0x020a9e00
+sDateTimeFormat kind:data(byte[15]) addr:0x020a9d98
+sDayNames kind:data(byte[85]) addr:0x020a9da8
+sMonthNames kind:data(byte[134]) addr:0x020a9e00
 @1073 kind:data(byte[6]) addr:0x020a9e88 local
 @1074 kind:data(byte[5]) addr:0x020a9e90 local
 @1075 kind:data(byte[5]) addr:0x020a9e98 local
@@ -5792,17 +5792,17 @@ sMonthNames kind:data(any) addr:0x020a9e00
 @1342 kind:data(byte[3]) addr:0x020a9f90 local
 @1343 kind:data(any) addr:0x020a9f94 local
 @1344 kind:data(any) addr:0x020a9f98 local
-data_020a9f9c kind:data(any) addr:0x020a9f9c
-data_020a9fa4 kind:data(any) addr:0x020a9fa4
-data_020a9fb0 kind:data(any) addr:0x020a9fb0
-data_020a9fbc kind:data(any) addr:0x020a9fbc
-data_020a9fc8 kind:data(any) addr:0x020a9fc8
+_ZTISt9type_info kind:data(any) addr:0x020a9f9c
+_ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fa4
+_ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fb0
+_ZTIN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9fbc
+_ZTSSt9type_info kind:data(any) addr:0x020a9fc8
 _ZTVN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fd8
 _ZTVN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fe8
 _ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9ff8
-data_020aa008 kind:data(any) addr:0x020aa008
-data_020aa02c kind:data(any) addr:0x020aa02c
-data_020aa054 kind:data(any) addr:0x020aa054
+_ZTSN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020aa008
+_ZTSN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020aa02c
+_ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss(size=0x1c) addr:0x020aa0a0
@@ -6031,9 +6031,7 @@ data_020c6560 kind:bss addr:0x020c6560
 data_020c656c kind:bss addr:0x020c656c
 OSi_ThreadInfo kind:bss addr:0x020c6584
 sArenaState kind:bss(size=0x8) addr:0x020c67dc
-sExceptionState kind:bss addr:0x020c67e4
-data_020c67e8 kind:bss addr:0x020c67e8
-data_020c67ec kind:bss addr:0x020c67ec
+sExceptionState kind:bss(size=0xc) addr:0x020c67e4
 OSi_ExContext kind:bss(size=0x80) addr:0x020c6810
 OSi_TimerReserved kind:bss(size=0x2) addr:0x020c6890
 gTickInitialized kind:bss(size=0x2) addr:0x020c6894 local
@@ -6072,7 +6070,6 @@ gTouchPanelState kind:bss(size=0x3c) addr:0x020c8570
 gPowerCommand kind:bss(size=0x2c) addr:0x020c85ac
 gClockRequest kind:bss(size=0x30) addr:0x020c85d8
 data_020c8608 kind:bss(size=0x4) addr:0x020c8608
-data_020c860c kind:bss addr:0x020c860c
 gCardEnabled kind:bss(size=0x4) addr:0x020c8620
 gRequestBlock kind:bss addr:0x020c8640
 gAccessState kind:bss addr:0x020c86a0

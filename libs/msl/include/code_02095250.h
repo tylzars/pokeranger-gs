@@ -9,7 +9,6 @@ extern "C" {
 
 extern struct Unk02095268 data_020aa07c;
 
-void func_020951a8(void);
 void DefaultTerminateHandler(void);
 void CallTerminateHandlerWrapper(void);
 

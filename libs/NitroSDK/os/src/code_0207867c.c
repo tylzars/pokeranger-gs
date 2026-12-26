@@ -1,7 +1,7 @@
 #include "code_0207867c.h"
 
 void OSi_ExceptionHandler(void);
-extern struct {
+struct {
     u32 handler;
     u32 callbackArg;
     u32 callback;
