@@ -2863,6 +2863,10 @@ libs/NitroSDK/os/src/code_0208da10.c:
     .bss        start:0x020cfb50 end:0x020cfc60
 
 // provisional: file name and boundaries
+libs/msl/src/data_020cfc60.c:
+    .bss        start:0x020cfc60 end:0x020cfd80
+
+// provisional: file name and boundaries
 libs/msl/src/print_memory_multibyte_write.c:
     complete
     .text       start:0x0208dba8 end:0x0208dc10

@@ -9,8 +9,6 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "print_memory_multibyte_write.h"
 
-s32 gLockHoldCounts[9];
-OSMutex gLockMutexes[9];
 
 u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 
