@@ -307,12 +307,12 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
     s32 f = a->mUnk_21bc;
     s32 g = 0xffff;
     CMapPlacementDataLayerFloorAttribute *h =
-        (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8((struct Unk0203f8f4Z *) &a->mUnk_1f74, 8);
+        (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.func_0203fdd8(8);
     if (h != NULL) {
         e = h->func_02040d1c(h->func_02040df8(mUnk_08->func_v11()));
     }
     CMapPlacementDataLayerWallAttribute *i =
-        (CMapPlacementDataLayerWallAttribute *) func_0203fdd8((struct Unk0203f8f4Z *) &a->mUnk_1f74, 9);
+        (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.func_0203fdd8(9);
     if (i != NULL) {
         i->func_02040834(i->func_02040910(mUnk_08->func_v11()));
     }

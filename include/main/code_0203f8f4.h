@@ -175,10 +175,6 @@ extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];
 
-s32 func_0203f8f4(struct Unk0203f8f4Z *a0);
-void func_0203fa74(struct Unk0203f8f4Z *a0);
-struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1);
-void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1);
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1);
 struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1);
 void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);

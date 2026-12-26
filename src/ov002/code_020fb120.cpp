@@ -1370,7 +1370,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                     mUnk_1020 = 0;
                     break;
                 }
-                struct Unk020400b0 *c = (struct Unk020400b0 *) func_0203fdd8((struct Unk0203f8f4Z *) &b->mUnk_1f74, 6);
+                struct Unk020400b0 *c = (struct Unk020400b0 *) b->mUnk_1f74.func_0203fdd8(6);
                 s32 d = mUnk_bd2;
                 if (c != NULL && c->mUnk_04 > 0) {
                     if (d < 0) {
@@ -1462,7 +1462,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             break;
         }
         case 6: {
-            struct Unk020400b0 *c = (struct Unk020400b0 *) func_0203fdd8((struct Unk0203f8f4Z *) &b->mUnk_1f74, 6);
+            struct Unk020400b0 *c = (struct Unk020400b0 *) b->mUnk_1f74.func_0203fdd8(6);
             s32 d = mUnk_bd2;
             if (c != NULL && c->mUnk_04 > 0) {
                 if (d < 0) {

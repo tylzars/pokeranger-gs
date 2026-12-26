@@ -19,8 +19,7 @@ void func_ov002_020fe060(Unk020108b8 *a0, s32 a1, s32 a2) {
     s16 sp6;
     s16 sp4;
 
-    v1 = (CMapPlacementDataLayerRunawayPoint *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74,
-                                                              6);
+    v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6);
     func_ov002_020fe19c((CFieldWildPokemon *) a0);
     v2 = v1->func_020401ac(a1);
     if (v2 < 0) {

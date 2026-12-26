@@ -152,16 +152,16 @@ UnkStruct_0203f8b4::UnkStruct_0203f8b4() {
 }
 
 UnkStruct_0203f8b4::~UnkStruct_0203f8b4() {
-    func_0203fa74((struct Unk0203f8f4Z *) this);
+    func_0203fa74();
 }
 
-s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1) {
-    func_0203fa74(a0);
-    data_020aa2d4->func_v0(a0->mUnk_0c, a1, 0, 0);
+s32 UnkStruct_0203f8b4::func_0203f8b4(s32 a1) {
+    func_0203fa74();
+    data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
     return 1;
 }
 
-s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
+s32 UnkStruct_0203f8b4::func_0203f8f4() {
     s32 v1;
     s32 v3;
     void *v2;
@@ -174,10 +174,10 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
     struct Unk0203f8f4X b4;
     s32 b0;
 
-    if (a0->mUnk_00 == 0) {
-        v1 = a0->mUnk_20 == 5;
+    if (mUnk_00 == 0) {
+        v1 = mUnk_0c.mUnk_14 == 5;
         if (v1 != 0) {
-            if (ArchiveLoadFromMemory((NNSFndArchive *) (&b212), "MPK", a0->mUnk_18) != 0) {
+            if (ArchiveLoadFromMemory((NNSFndArchive *) (&b212), "MPK", mUnk_0c.mUnk_0c) != 0) {
                 v2 = 0;
                 v3 = b212.mUnk_60->mUnk_08;
                 for (v4 = 0; v4 < v3; v4++) {
@@ -194,12 +194,12 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
                         if (ArchiveLoadFromMemory((NNSFndArchive *) (&b4), "MLG",
                                                   NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
                             v8 = b4.mUnk_60->mUnk_08;
-                            a0->mUnk_08 = v8;
-                            a0->mUnk_04 = (struct Unk0203fb18Y **) AllocArray(v8 * 0x4);
+                            mUnk_08 = v8;
+                            mUnk_04 = (struct Unk0203fb18Y **) AllocArray(v8 * 0x4);
                             v9 = 0;
-                            for (; v9 < a0->mUnk_08; v9++) {
-                                a0->mUnk_04[v9] =
-                                    func_0203fb18(a0, (s32) NNS_FndGetArchiveFileByIndex((NNSFndArchive *) (&b4), v9));
+                            for (; v9 < mUnk_08; v9++) {
+                                mUnk_04[v9] =
+                                    func_0203fb18((s32) NNS_FndGetArchiveFileByIndex((NNSFndArchive *) (&b4), v9));
                             }
                             ArchiveUnload((FSArchive *) (&b4));
                         }
@@ -208,42 +208,42 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
                     ArchiveUnload((FSArchive *) (&b212));
                 }
             }
-            a0->mUnk_00 = 1;
+            mUnk_00 = 1;
         }
     }
-    return a0->mUnk_00;
+    return mUnk_00;
 }
 
-void func_0203fa74(struct Unk0203f8f4Z *a0) {
+void UnkStruct_0203f8b4::func_0203fa74() {
     s32 v1;
     struct Unk0203fb18Y *v2;
     struct Unk0203fb18Y *v3;
     struct Unk0203fb18Y **v4;
 
-    for (v1 = 0; v1 < a0->mUnk_08; v1++) {
-        v2 = a0->mUnk_04[v1];
+    for (v1 = 0; v1 < mUnk_08; v1++) {
+        v2 = mUnk_04[v1];
         if (v2) {
             v2->mUnk_00->mUnk_10(v2);
-            v3 = a0->mUnk_04[v1];
+            v3 = mUnk_04[v1];
             if (v3) {
                 if (v3) {
                     v3->mUnk_00->mUnk_08(v3);
                 }
-                a0->mUnk_04[v1] = 0;
+                mUnk_04[v1] = 0;
             }
         }
     }
-    v4 = a0->mUnk_04;
+    v4 = mUnk_04;
     if (v4) {
         FreeArray(v4);
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    a0->mUnk_08 = 0;
-    ((CBinaryFile *) a0->mUnk_0c)->func_02002150();
-    a0->mUnk_00 = 0;
+    mUnk_08 = 0;
+    mUnk_0c.func_02002150();
+    mUnk_00 = 0;
 }
 
-struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1) {
+struct Unk0203fb18Y *UnkStruct_0203f8b4::func_0203fb18(s32 a1) {
     struct Unk0203fb18Y *v1;
     s32 v2;
     struct Unk0203fb18Y *v3;
@@ -312,17 +312,17 @@ struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1) {
     return v1;
 }
 
-void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1) {
+void *UnkStruct_0203f8b4::func_0203fdd8(s32 a1) {
     void *v1;
     s32 v2;
     struct Unk0203fb18Y *v3;
 
     v1 = 0;
-    if (a0->mUnk_00 != 0) {
-        for (v2 = 0; v2 < a0->mUnk_08; v2++) {
-            v3 = a0->mUnk_04[v2];
+    if (mUnk_00 != 0) {
+        for (v2 = 0; v2 < mUnk_08; v2++) {
+            v3 = mUnk_04[v2];
             if (v3 != 0 && a1 == v3->mUnk_00->mUnk_00(v3)) {
-                v1 = a0->mUnk_04[v2];
+                v1 = mUnk_04[v2];
                 break;
             }
         }

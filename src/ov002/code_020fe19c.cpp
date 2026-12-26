@@ -34,8 +34,7 @@ void func_ov002_020fe19c(CFieldWildPokemon *a0) {
     if (a0->mUnk_bd3 < 0) {
         return;
     }
-    CMapPlacementDataLayerRunawayPoint *v1 = (CMapPlacementDataLayerRunawayPoint *) func_0203fdd8(
-        (struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74, 6);
+    CMapPlacementDataLayerRunawayPoint *v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6);
     v1->func_020403a0(a0->mUnk_bd2, a0->mUnk_bd3);
     a0->mUnk_bd3 = -1;
 }

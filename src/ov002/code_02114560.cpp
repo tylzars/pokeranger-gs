@@ -373,7 +373,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     func_ov002_020d6408(a1, 0, 1);
     v1 = *(UnkStruct_020422a4 **) a1->pad_7c;
     v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
-    v2 = (s32) func_0203fdd8((struct Unk0203f8f4Z *) &mUnk_1f74, 5);
+    v2 = (s32) mUnk_1f74.func_0203fdd8(5);
     u8 y = mUnk_1f30;
     v4 = &data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);

@@ -190,8 +190,7 @@ s32 func_ov002_0211e8a0(s32 *a0) {
     struct Unkov002_020d8b24 *v2;
 
     v2 = (struct Unkov002_020d8b24 *) func_020400b0(
-        (struct Unk020400b0 *) ((s32) func_0203fdd8((struct Unk0203f8f4Z *) ((*(s32 *) &data_ov002_021260e0) + 0x1f74),
-                                                    6)),
+        (struct Unk020400b0 *) ((s32) ((UnkStruct_0203f8b4 *) ((*(s32 *) &data_ov002_021260e0) + 0x1f74))->func_0203fdd8(6)),
         (v1 = *a0));
     return (-0x10000 & (v2->mUnk_00 << 0x10)) | v2->mUnk_02;
 }

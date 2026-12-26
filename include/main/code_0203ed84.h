@@ -5,7 +5,7 @@
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unk0203f8f4Z;
+struct UnkStruct_0203f8b4;
 struct Unk0203fb18Y;
 struct Unk0203f0bc;
 struct Unk0203f3fcZ;
@@ -25,16 +25,6 @@ struct Unk0203f3fcZ {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ u8 mUnk_0c[0x4];
-};
-
-struct Unk0203f8f4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0203fb18Y **mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c[3];
-    /* 18 */ void *mUnk_18;
-    /* 1c */ s32 pad_1c[1];
-    /* 20 */ s32 mUnk_20;
 };
 
 struct Unk020400f8B {
@@ -261,5 +251,3 @@ struct Unk020a1e78_52 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-struct Unk0203f8f4Z *func_0203f870(struct Unk0203f8f4Z *a0);
-struct Unk0203f8f4Z *func_0203f898(struct Unk0203f8f4Z *a0);

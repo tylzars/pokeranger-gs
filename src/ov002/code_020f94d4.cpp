@@ -872,8 +872,7 @@ void CFieldPokemon::func_v39() {
     struct UnkS32x2 *v3;
 
     v1 = 0;
-    v2 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8(
-        (struct Unk0203f8f4Z *) ((u8 *) data_ov002_021260e0 + 0x1f74), 8);
+    v2 = (CMapPlacementDataLayerFloorAttribute *) ((UnkStruct_0203f8b4 *) ((u8 *) data_ov002_021260e0 + 0x1f74))->func_0203fdd8(8);
     if (v2 != 0) {
         v1 = (v2)->func_02040d1c(v2->func_02040df8(func_v11()));
     }

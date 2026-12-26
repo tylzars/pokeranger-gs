@@ -753,7 +753,7 @@ void *CCommuContext::func_v14(s32 a1) {
     }
 }
 
-struct Unk0203f8f4Z;
+struct UnkStruct_0203f8b4;
 struct Unk0204c1e4;
 struct Unk0204c1fcZ;
 struct Unk0204c210;
@@ -786,7 +786,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     UnkStruct_020422a4 *g = *(UnkStruct_020422a4 **) a->pad_7c;
     g->mUnk_fc.func_0204b7b4(a->mUnk_54);
-    void *l = func_0203fdd8((struct Unk0203f8f4Z *) &mUnk_1f74, 5);
+    void *l = mUnk_1f74.func_0203fdd8(5);
     u8 k = mUnk_1f30;
     struct Unk020422a4B *q = &data_020b874c.mUnk_12c[g->vfunc_74()].mUnk_21a;
     q->mUnk_01 = (q->mUnk_01 & 0xf0) | (k & 0xf);
