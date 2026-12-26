@@ -178,34 +178,34 @@ struct Unk02063a30 {
 CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {
-    struct UnkU16x4 *v1;
+    TPData *v1;
     s32 v2;
     u32 v3;
 
     CTutorialObject::func_v2(a1);
-    v1 = (struct UnkU16x4 *) &gGameData.mUnk_94.mUnk_42;
-    v1->mUnk_06 = 3;
-    v1->mUnk_04 = 0;
+    v1 = (TPData *) &gGameData.mUnk_94.mUnk_42;
+    v1->validity = 3;
+    v1->touch = 0;
     v2 = mUnk_260;
     if ((v2 & 0x80000000) == 0) {
         return;
     }
-    v1->mUnk_00 = func_v11()->mUnk_00 >> 0xc;
-    v1->mUnk_02 = func_v11()->mUnk_04 >> 0xc;
-    v3 = v1->mUnk_00;
-    if (v3 >= 0x100 || (v3 = v1->mUnk_02) >= 0xc0) {
+    v1->x = func_v11()->mUnk_00 >> 0xc;
+    v1->y = func_v11()->mUnk_04 >> 0xc;
+    v3 = v1->x;
+    if (v3 >= 0x100 || (v3 = v1->y) >= 0xc0) {
         return;
     }
-    v1->mUnk_06 = 0;
-    v1->mUnk_04 = 1;
+    v1->validity = 0;
+    v1->touch = 1;
 }
 
 void func_02064558(struct Unk02063a0cB *a0) {
-    struct UnkU16x4 *gp = (struct UnkU16x4 *) &gGameData.mUnk_94.mUnk_42;
+    TPData *gp = (TPData *) &gGameData.mUnk_94.mUnk_42;
     s32 t0 = 3;
     s32 t1 = 0;
-    gp->mUnk_06 = t0;
-    gp->mUnk_04 = t1;
+    gp->validity = t0;
+    gp->touch = t1;
     a0->mUnk_260 = a0->mUnk_260 & -0x80000001;
 }
 

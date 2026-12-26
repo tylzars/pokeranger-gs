@@ -552,7 +552,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5351 0
+alias func_0200bb50 __arraydtor$5377 0
 alias func_0200bbbc _Z13func_0200bbbcP8CTextureP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90P12CTextureBaseP12Unk0200bbbcYi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -5937,11 +5937,11 @@ alias func_02001854 _ZN11CTouchPanel13func_02001854Ei 0
 alias func_020018e0 _ZN17CTouchPanelDirectC1Ev 0
 alias func_0200191c _ZN17CTouchPanelDirectD1Ev 0
 alias func_02001954 _ZN17CTouchPanelDirectD0Ev 0
-alias func_02001994 _ZN17CTouchPanelDirect7func_v3EP8UnkU16x4 0
+alias func_02001994 _ZN17CTouchPanelDirect7func_v3EP6TPData 0
 alias func_02001b34 _Z13func_02001b34v 0
 alias func_02001c1c _ZN19CTouchPanelEmulatorC1Ev 0
 alias func_02001c50 _ZN19CTouchPanelEmulatorD0Ev 0
-alias func_02001c6c _ZN19CTouchPanelEmulator7func_v3EP8UnkU16x4 0
+alias func_02001c6c _ZN19CTouchPanelEmulator7func_v3EP6TPData 0
 alias func_02001c9c _ZN18UnkStruct_02001c9cC1Ev 0
 alias func_02001ce8 _ZN18UnkStruct_02001c9cD1Ev 0
 alias func_02001d64 _ZN18UnkStruct_02001c9c13func_02001d64Ev 0

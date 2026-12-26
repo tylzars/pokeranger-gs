@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "main/code_02002150.h"
 #include "types.h"
+#include "tp.h"
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
 
@@ -132,7 +133,7 @@ public:
     CTouchPanel();
     virtual ~CTouchPanel();
     virtual void func_v2();
-    virtual s32 func_v3(struct UnkU16x4 *a1) = 0;
+    virtual s32 func_v3(TPData *a1) = 0;
     void func_02001854(s32 a1);
     void func_02001798(s32 a1);
 
@@ -174,7 +175,7 @@ public:
     void func_02001ab8();
     s32 func_02001afc();
     virtual ~CTouchPanelDirect();
-    virtual s32 func_v3(struct UnkU16x4 *a1);
+    virtual s32 func_v3(TPData *a1);
 
     /* 44 */ u8 pad_44[0x48];
     /* 8c */ s32 mUnk_8c;
@@ -187,7 +188,7 @@ class CTouchPanelEmulator : public CTouchPanel {
 public:
     CTouchPanelEmulator();
     virtual ~CTouchPanelEmulator();
-    virtual s32 func_v3(struct UnkU16x4 *a1);
+    virtual s32 func_v3(TPData *a1);
 
     /* 44 */ u16 mUnk_44;
     /* 46 */ u16 mUnk_46;
@@ -261,7 +262,7 @@ public:
 
 class CTouchPanelNone : public CTouchPanel {
 public:
-    virtual s32 func_v3(struct UnkU16x4 *a1);
+    virtual s32 func_v3(TPData *a1);
 };
 
 struct UnkStruct_02001c9c {
