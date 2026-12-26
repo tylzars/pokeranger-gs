@@ -36,7 +36,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     a0->mUnk_08 = sp8;
     a0->mUnk_0c = sp4;
     a0->mUnk_10 = sp10;
-    a0->mUnk_14 = (u16 *) AllocArray(spc << 1);
+    a0->mUnk_14 = (u16 *) operator new[](spc << 1);
     v2 = 0;
     if (spc > 0) {
         do {
@@ -58,7 +58,7 @@ void CMapPlacementDataLayerWallAttribute::func_v4() {
 
     v1 = mUnk_14;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_14 = 0;
     }
     mUnk_04 = 0;

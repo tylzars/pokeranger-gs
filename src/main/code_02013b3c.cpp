@@ -321,8 +321,8 @@ void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
         v1++;
     }
     if (a2 != 0) {
-        mUnk_40 = (u8 **) AllocArray(0x30);
-        mUnk_44 = (u8 **) AllocArray(0x30);
+        mUnk_40 = (u8 **) operator new[](0x30);
+        mUnk_44 = (u8 **) operator new[](0x30);
         mUnk_48 = 0xc;
         mUnk_4c = 0xc;
         mUnk_50 = 0x180;
@@ -330,8 +330,8 @@ void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
         mUnk_54 = 0x18;
         mUnk_56 = 0x18;
     } else {
-        mUnk_40 = (u8 **) AllocArray(0x30);
-        mUnk_44 = (u8 **) AllocArray(0x28);
+        mUnk_40 = (u8 **) operator new[](0x30);
+        mUnk_44 = (u8 **) operator new[](0x28);
         mUnk_48 = 0xc;
         mUnk_4c = 0xa;
         mUnk_50 = 0x180;
@@ -537,12 +537,12 @@ void CLargeBmpMapBase::func_02014748() {
     }
     v6 = (s32) mUnk_40;
     if (v6 != 0) {
-        FreeArray((void *) v6);
+        operator delete[]((void *) v6);
         mUnk_40 = 0;
     }
     v7 = (s32) mUnk_44;
     if (v7 != 0) {
-        FreeArray((void *) v7);
+        operator delete[]((void *) v7);
         mUnk_44 = 0;
     }
     v8 = mUnk_148;

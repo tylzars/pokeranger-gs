@@ -29,12 +29,12 @@ void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
 
     v1 = a0->mUnk_00;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         a0->mUnk_00 = 0;
     }
     a0->mUnk_04 = a1;
     if (a1 != 0) {
-        a0->mUnk_00 = AllocArray(a1 << 2);
+        a0->mUnk_00 = operator new[](a1 << 2);
         a0->mUnk_08 = 0;
         a0->mUnk_0c = a1 - 1;
     }

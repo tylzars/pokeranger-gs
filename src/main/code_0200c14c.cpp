@@ -232,13 +232,13 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     mUnk_08 = 0;
     void *v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
     v2 = func_02001154();
     func_0200113c(0);
-    mUnk_04 = (struct Unk0200c638 *) func_02094f20(4, 0xa10, 0, (s32(*)(...)) func_0200c638, 0);
+    mUnk_04 = (struct Unk0200c638 *) __cxa_vec_new(4, 0xa10, 0, (s32(*)(...)) func_0200c638, 0);
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;

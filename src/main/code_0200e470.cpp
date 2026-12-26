@@ -59,22 +59,22 @@ void CActorDataManage::func_0200e4f0(s32 a1) {
 
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_08 = a1;
     if (a1 != 0) {
-        v2 = (struct Unk0200ed34 **) AllocArray(a1 << 2);
+        v2 = (struct Unk0200ed34 **) operator new[](a1 << 2);
         mUnk_04 = v2;
         MI_CpuFill8(v2, 0, a1 << 2);
     }
     v3 = mUnk_0c;
     if (v3 != 0) {
-        FreeObject(v3);
+        operator delete(v3);
         mUnk_0c = 0;
     }
     if (mUnk_08 != 0) {
-        v4 = (struct Unk0200e9ccZ *) AllocArray(a1 * 0x28);
+        v4 = (struct Unk0200e9ccZ *) operator new[](a1 * 0x28);
         mUnk_0c = v4;
         MI_CpuFill8(v4, 0, a1 * 0x28);
     }
@@ -88,7 +88,7 @@ void CActorDataManage::func_0200e588() {
     func_0200e978();
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_08 = 0;
@@ -97,7 +97,7 @@ void CActorDataManage::func_0200e588() {
     if (v2 == 0) {
         return;
     }
-    FreeArray(v2);
+    operator delete[](v2);
     mUnk_0c = 0;
 }
 

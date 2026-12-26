@@ -41,7 +41,7 @@ void CDemoTextureDataManage::func_ov028_020d576c(s32 a1) {
     if (!(mUnk_08 = a1)) {
         return;
     }
-    mUnk_04 = (struct Unkov028_020d59a0Z **) AllocArray(a1 << 2);
+    mUnk_04 = (struct Unkov028_020d59a0Z **) operator new[](a1 << 2);
     MI_CpuFill8(mUnk_04, 0, a1 * sizeof(s32));
 }
 
@@ -51,7 +51,7 @@ void CDemoTextureDataManage::func_ov028_020d57a4() {
     func_ov028_020d59fc();
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_04 = 0;

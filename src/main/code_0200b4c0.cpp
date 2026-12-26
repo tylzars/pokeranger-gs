@@ -456,7 +456,7 @@ Unk020ab014::~Unk020ab014() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -473,7 +473,7 @@ void func_0200bfb4(struct Unk020ab014 *a0) {
     a0->mUnk_08 = 0;
     v1 = a0->mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         a0->mUnk_04 = 0;
     }
     a0->mUnk_00 = 0;

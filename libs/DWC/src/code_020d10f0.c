@@ -18,7 +18,7 @@ void func_ov027_020d10f0(s32 a0) {
     func_ov027_020d0d58((struct Unkov027_020d0e0c_2 *) ((u8 *) data_ov027_020e9f7c), 2, a0);
 }
 
-s32 func_020010ec(s32 a0, s32 a1);
+void *func_020010ec(s32 a0, s32 a1);
 
 void func_ov027_020d110c(void) {
     s32 i;

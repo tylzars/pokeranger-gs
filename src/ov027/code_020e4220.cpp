@@ -186,7 +186,7 @@ void func_ov027_020e4984(Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00
     if (v1 >= 0x66) {
         v2 = &b0;
         do {
-            FreeObject(a0->mUnk_08[a0->mUnk_0c]);
+            operator delete(a0->mUnk_08[a0->mUnk_0c]);
             *v2 = 0;
             v3 = a0->mUnk_0c + 1;
             a0->mUnk_0c = v3;
@@ -210,7 +210,7 @@ struct Unkov027_020dfe50 *func_ov027_020e4a28(Unkov027_020dfe50 *a0) {
         Unkov027_020e1298 v2 = a0->mUnk_08.func_ov027_020dec64_inline3();
         for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
             if (*v2.mUnk_00 != 0) {
-                FreeObject(*v2.mUnk_00);
+                operator delete(*v2.mUnk_00);
             }
         }
     }

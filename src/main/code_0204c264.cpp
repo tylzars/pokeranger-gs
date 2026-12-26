@@ -144,14 +144,14 @@ void CCommuFieldUpperNormal::func_v11() {
 static inline void func_0204c5f8_inline(UnkStruct_0204e5d0 *a) {
     if (a) {
         a->~UnkStruct_0204e5d0();
-        FreeObject(a);
+        operator delete(a);
     }
 }
 
 static inline void func_0204c5f8_inline2(UnkStruct_0200ab40 *a) {
     if (a) {
         a->~UnkStruct_0200ab40();
-        FreeObject(a);
+        operator delete(a);
     }
 }
 
@@ -346,7 +346,7 @@ void CCommuFieldUpperNormal::func_v6() {
     if (v3 != 0) {
         if (v3 != 0) {
             ((UnkStruct_0204e5d0 *) v3)->~UnkStruct_0204e5d0();
-            FreeObject((void *) v3);
+            operator delete((void *) v3);
         }
         mUnk_16c = 0;
     }

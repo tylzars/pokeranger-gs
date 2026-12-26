@@ -95,7 +95,7 @@ struct Unkov027_020dfe50 *func_ov027_020e5234(struct Unkov027_020dfe50 *a0) {
         Unkov027_020e1298 v2 = a0->mUnk_08.func_ov027_020dec64_inline3();
         for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
             if (*v2.mUnk_00 != 0) {
-                FreeObject(*v2.mUnk_00);
+                operator delete(*v2.mUnk_00);
             }
         }
     }

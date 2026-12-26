@@ -19,12 +19,12 @@ void DestructElementsDownTo(void *a0, u8 *a1, s32 a2, s32 (*a3)(...)) {
     }
 }
 
-void *func_02094f20(s32 a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
+void *__cxa_vec_new(s32 a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
     u8 *v1;
     u8 *p;
     s32 i;
 
-    v1 = (u8 *) AllocArray(a0 * a1 + a2);
+    v1 = (u8 *) operator new[](a0 * a1 + a2);
     if (v1 == 0) {
         return 0;
     }
@@ -46,14 +46,14 @@ void *func_02094f20(s32 a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
             if (a4 != 0) {
                 DestructElementsDownTo(v1 + a2, p, a1, a4);
             }
-            FreeArray(v1);
+            operator delete[](v1);
             throw;
         }
     }
     return v1 + a2;
 }
 
-void func_02094fd8(void *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
+void __cxa_vec_ctor(void *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
     u8 *p;
 
     if (a3 == 0) {
@@ -102,7 +102,7 @@ void DestructArrayElements(void *a0, u32 a1, u32 a2, void (*a3)(void *)) {
     }
 }
 
-void func_02095118(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
+void __cxa_vec_cleanup(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
     u8 *p;
 
     if (a3 != 0) {
@@ -118,7 +118,7 @@ void func_02095118(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
     }
 }
 
-void FreeArray(void *a0);
+void operator delete[](void *a0) throw();
 
 void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == NULL) {
@@ -127,5 +127,5 @@ void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (d != NULL) {
         DestructArrayElements(a, ((u32 *) a)[-1], b, d);
     }
-    FreeArray((u8 *) a - c);
+    operator delete[]((u8 *) a - c);
 }

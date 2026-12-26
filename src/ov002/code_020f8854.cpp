@@ -15,15 +15,15 @@
 
 UnkStruct_020f8854::~UnkStruct_020f8854() {
     if (mUnk_34) {
-        FreeArray(mUnk_34);
+        operator delete[](mUnk_34);
         mUnk_34 = 0;
     }
     if (mUnk_30) {
-        FreeArray(mUnk_30);
+        operator delete[](mUnk_30);
         mUnk_30 = 0;
     }
     if (mUnk_0c) {
-        FreeArray(mUnk_0c);
+        operator delete[](mUnk_0c);
         mUnk_0c = 0;
     }
 }

@@ -1641,7 +1641,7 @@ void CRangerNetScene::func_v23() {
     if (v11 != 0) {
         if (v11 != 0) {
             func_ov027_020e8290(v11);
-            FreeObject(v11);
+            operator delete(v11);
         }
         mUnk_240c = 0;
     }
@@ -1649,7 +1649,7 @@ void CRangerNetScene::func_v23() {
     if (v12 != 0) {
         if (v12 != 0) {
             func_ov027_020e84f4(v12);
-            FreeObject(v12);
+            operator delete(v12);
         }
         mUnk_2410 = 0;
     }
@@ -1662,7 +1662,7 @@ void CRangerNetScene::func_v23() {
     if (v14 != 0) {
         if (v14 != 0) {
             v14->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
-            FreeObject(v14);
+            operator delete(v14);
         }
         mUnk_241c = 0;
     }
@@ -1670,7 +1670,7 @@ void CRangerNetScene::func_v23() {
     if (v15 != 0) {
         if (v15 != 0) {
             v15->func_ov027_020d6944();
-            FreeObject(v15);
+            operator delete(v15);
         }
         mUnk_2420 = 0;
     }
@@ -1678,7 +1678,7 @@ void CRangerNetScene::func_v23() {
     if (v16 != 0) {
         if (v16 != 0) {
             v16->func_ov027_020d8068();
-            FreeObject(v16);
+            operator delete(v16);
         }
         mUnk_2424 = 0;
     }
@@ -2139,7 +2139,7 @@ void Unkov027_020dfe50::func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2) {
     if (v1 >= 0x200) {
         v2 = &b0;
         do {
-            FreeObject(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
+            operator delete(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
             *v2 = 0;
             v3 = mUnk_08.mUnk_04 + 1;
             mUnk_08.mUnk_04 = v3;
@@ -2173,7 +2173,7 @@ static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *v1, Unko
         p = &v5[q->mUnk_04];
         while (p != v6) {
             if (*p != 0) {
-                FreeObject(*p);
+                operator delete(*p);
             }
             p++;
             if (p == v4) {
@@ -2380,7 +2380,7 @@ struct Unkov027_020dfe50 *func_ov027_020e0e5c(struct Unkov027_020dfe50 *a0) {
         Unkov027_020e1298 v2 = a0->mUnk_08.func_ov027_020dec64_inline3();
         for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
             if (*v2.mUnk_00 != 0) {
-                FreeObject(*v2.mUnk_00);
+                operator delete(*v2.mUnk_00);
             }
         }
     }
@@ -2400,7 +2400,7 @@ struct Unkov027_020dec64 *func_ov027_020e0f84(struct Unkov027_020dec64 *a0) {
     if (a0->mUnk_00 != 0) {
         u32 v1 = a0->func_ov027_020dec64_inline6();
         a0->func_ov027_020dec64_inline7(v1, Unkov027_020dfe50C());
-        FreeObject(a0->mUnk_00);
+        operator delete(a0->mUnk_00);
     }
     return a0;
 }
@@ -2456,7 +2456,7 @@ struct Unkov027_020dec64 *func_ov027_020e1254(struct Unkov027_020dec64 *a0) {
     if (a0->mUnk_00 != 0) {
         u32 v1 = a0->func_ov027_020dec64_inline6();
         a0->func_ov027_020dec64_inline7(v1, Unkov027_020dfe50C());
-        FreeObject(a0->mUnk_00);
+        operator delete(a0->mUnk_00);
     }
     return a0;
 }

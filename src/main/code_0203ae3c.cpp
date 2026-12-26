@@ -273,13 +273,13 @@ void CEnvEffectPokemonTeleport::func_v9() {
 
     CEnvEffectBase::func_v9();
     if (mUnk_198 != 0) {
-        FreeObject(mUnk_198);
+        operator delete(mUnk_198);
         mUnk_198 = 0;
     }
     if (mUnk_19c == 0) {
         return;
     }
-    FreeObject(mUnk_19c);
+    operator delete(mUnk_19c);
     mUnk_19c = 0;
 }
 

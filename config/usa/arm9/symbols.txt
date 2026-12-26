@@ -56,9 +56,9 @@ func_02001124 kind:function(arm,size=0x18) addr:0x02001124
 _Z13func_0200113ci kind:function(arm,size=0x18) addr:0x0200113c
 _Z13func_02001154v kind:function(arm,size=0x10) addr:0x02001154
 _Znwm kind:function(arm,size=0x1c) addr:0x02001164
-_Z10AllocArrayi kind:function(arm,size=0x1c) addr:0x02001180
-_Z10FreeObjectPv kind:function(arm,size=0x18) addr:0x0200119c
-_Z9FreeArrayPv kind:function(arm,size=0x18) addr:0x020011b4
+_Znam kind:function(arm,size=0x1c) addr:0x02001180
+_ZdlPv kind:function(arm,size=0x18) addr:0x0200119c
+_ZdaPv kind:function(arm,size=0x18) addr:0x020011b4
 _ZN11Unk020011ccD1Ev kind:function(arm,size=0x18) addr:0x020011cc
 _ZN7CPadKeyC2Ev kind:function(arm,size=0x20) addr:0x020011e4
 _ZN7CPadKeyC1Ev kind:function(arm,size=0x20) addr:0x02001204
@@ -236,7 +236,7 @@ _Z13func_02005f88j kind:function(arm,size=0x10) addr:0x02005f88
 _Z13func_02005f98PFizE kind:function(arm,size=0x10) addr:0x02005f98
 _ZN12CPowerManageD1Ev kind:function(arm,size=0x4) addr:0x02005fa8
 _ZN12Unk02005fc4ZC1Ev kind:function(arm,size=0x4) addr:0x02005fac
-_ZN12CPowerManageD0Ev kind:function(arm,size=0x14) addr:0x02005fb0
+_ZN12Unk02005fc4ZD1Ev kind:function(arm,size=0x14) addr:0x02005fb0
 _ZN12Unk02005fc4Z13func_02005fc4Ev kind:function(arm,size=0xd0) addr:0x02005fc4
 _ZN12Unk02005fc4Z13func_02006094Ev kind:function(arm,size=0x24) addr:0x02006094
 _ZN12Unk02005fc4Z13func_020060b8Ev kind:function(arm,size=0xc) addr:0x020060b8
@@ -4632,11 +4632,11 @@ __call_static_initializers kind:function(arm,size=0x2c) addr:0x02094e54
 RunListNodeCallbacks kind:function(arm,size=0x44) addr:0x02094e80
 DestructElementsDownTo kind:function(arm,size=0x5c) addr:0x02094ec4
 .L_02094f0c kind:label(arm) addr:0x02094f0c
-func_02094f20 kind:function(arm,size=0xb8) addr:0x02094f20
-func_02094fd8 kind:function(arm,size=0xb0) addr:0x02094fd8
+__cxa_vec_new kind:function(arm,size=0xb8) addr:0x02094f20
+__cxa_vec_ctor kind:function(arm,size=0xb0) addr:0x02094fd8
 DestructArrayElements kind:function(arm,size=0x90) addr:0x02095088
 .L_020950d0 kind:label(arm) addr:0x020950d0
-func_02095118 kind:function(arm,size=0x5c) addr:0x02095118
+__cxa_vec_cleanup kind:function(arm,size=0x5c) addr:0x02095118
 .L_02095160 kind:label(arm) addr:0x02095160
 __cxa_vec_delete kind:function(arm,size=0x34) addr:0x02095174
 _ZNSt9type_infoD2Ev kind:function(arm,size=0x4) addr:0x020951a8

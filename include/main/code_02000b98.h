@@ -264,9 +264,9 @@ void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);
 s32 func_02001154(void);
 void *operator new(unsigned long a0);
-void *AllocArray(s32 a0);
-void FreeObject(void *a0);
-void FreeArray(void *a0);
+void *operator new[](unsigned long a0);
+void operator delete(void *a0) throw();
+void operator delete[](void *a0) throw();
 s32 func_020011cc(s32 a0);
 
 extern u8 data_020bd36c[];

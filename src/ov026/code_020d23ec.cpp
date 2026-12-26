@@ -123,7 +123,7 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
     func_02062474(0x31, 0x30);
-    mUnk_23d8 = (s32 **) AllocArray(8);
+    mUnk_23d8 = (s32 **) operator new[](8);
     mUnk_2398->func_0200910c(0x10000ec);
     mUnk_2398->func_0200910c(0x10000ed);
     mUnk_2398->func_0200910c(0x10000ee);
@@ -153,13 +153,13 @@ void CMultiPlayQuestDictionaryScene::func_v23() {
     for (v1 = 0; v1 < 2; v1++) {
         v2 = mUnk_23d8[v1];
         if (v2 != 0) {
-            FreeArray(v2);
+            operator delete[](v2);
             mUnk_23d8[v1] = 0;
         }
     }
     v3 = mUnk_23d8;
     if (v3) {
-        FreeArray(v3);
+        operator delete[](v3);
         mUnk_23d8 = 0;
     }
     v4 = mUnk_2474;

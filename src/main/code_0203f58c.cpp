@@ -195,7 +195,7 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                                                   NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
                             v8 = b4.mUnk_60->mUnk_08;
                             mUnk_08 = v8;
-                            mUnk_04 = (struct Unk0203fb18Y **) AllocArray(v8 * 0x4);
+                            mUnk_04 = (struct Unk0203fb18Y **) operator new[](v8 * 0x4);
                             v9 = 0;
                             for (; v9 < mUnk_08; v9++) {
                                 mUnk_04[v9] =
@@ -235,7 +235,7 @@ void UnkStruct_0203f8b4::func_0203fa74() {
     }
     v4 = mUnk_04;
     if (v4) {
-        FreeArray(v4);
+        operator delete[](v4);
         mUnk_04 = 0;
     }
     mUnk_08 = 0;

@@ -305,7 +305,7 @@ void CMultiPlayLevelUpScene::func_v23() {
     if (v8 != 0) {
         if (v8 != 0) {
             func_ov026_020d178c((void *) v8);
-            FreeObject((void *) v8);
+            operator delete((void *) v8);
         }
         a0->mUnk_249c = 0;
     }

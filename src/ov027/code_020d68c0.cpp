@@ -30,12 +30,12 @@ UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d68c0(s32 a1) 
     mUnk_160 = 0;
     mUnk_164 = 0;
     mUnk_168 = 0;
-    mUnk_28 = (s32) AllocArray(GetLinkWorkSize());
+    mUnk_28 = (s32) operator new[](GetLinkWorkSize());
     mUnk_2c = (s32) operator new(0x30);
     mUnk_30 = (struct Unkov027_020d7130B *) operator new(0x30);
     v1 = func_ov027_020d0c48();
-    mUnk_18 = (s32) AllocArray((v1 << 1) - v1);
-    mUnk_1c = (s32) AllocArray(0xf000);
+    mUnk_18 = (s32) operator new[]((v1 << 1) - v1);
+    mUnk_1c = (s32) operator new[](0xf000);
     func_ov027_020d74e8(0);
     return this;
 }
@@ -49,23 +49,23 @@ UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d6944() {
 
     v1 = mUnk_28;
     if (v1 != 0) {
-        FreeArray((void *) v1);
+        operator delete[]((void *) v1);
     }
     v2 = mUnk_2c;
     if (v2 != 0) {
-        FreeObject((void *) v2);
+        operator delete((void *) v2);
     }
     v3 = (s32) mUnk_30;
     if (v3 != 0) {
-        FreeObject((void *) v3);
+        operator delete((void *) v3);
     }
     v4 = mUnk_1c;
     if (v4 != 0) {
-        FreeArray((void *) v4);
+        operator delete[]((void *) v4);
     }
     v5 = mUnk_18;
     if (v5 != 0) {
-        FreeArray((void *) v5);
+        operator delete[]((void *) v5);
     }
     return this;
 }
@@ -911,8 +911,8 @@ UnkStruct_ov027_020d7db4::UnkStruct_ov027_020d7db4(CRangerNetScene *a1) {
 
     mUnk_00 = a1;
     v1 = func_ov027_020d0c48();
-    mUnk_04 = AllocArray((v1 << 1) - v1);
-    mUnk_08 = AllocArray(0xf000);
+    mUnk_04 = operator new[]((v1 << 1) - v1);
+    mUnk_08 = operator new[](0xf000);
     mUnk_0c = 0;
     data_ov027_020eacbc.mUnk_00 = 0;
 }

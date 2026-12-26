@@ -372,7 +372,7 @@ class COBJText;
 class CBGText;
 struct UnkStruct_0200ab40;
 void *operator new(unsigned long a);
-void FreeObject(void *a);
+void operator delete(void *a) throw();
 
 struct UnkStruct_02016148B {
     /* 00 */ s32 mUnk_00;
@@ -514,7 +514,7 @@ public:
         return ::operator new(a1);
     }
     static void operator delete(void *a1) {
-        FreeObject(a1);
+        operator delete(a1);
     }
     void func_02016e8c(s32 a1, s32 a2);
     void func_02016ed0(s32 a1, s32 a2);

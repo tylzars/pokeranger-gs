@@ -139,8 +139,8 @@ void COBJText::func_v2(s32 a1) {
     if (mUnk_08 != 0) {
         return;
     }
-    mUnk_08 = (struct Unk0200696cB *) func_02094f20(a1, 0x3c, 8, 0, 0);
-    mUnk_0c = (struct Unk0200724cB *) AllocArray(a1 << 5);
+    mUnk_08 = (struct Unk0200696cB *) __cxa_vec_new(a1, 0x3c, 8, 0, 0);
+    mUnk_0c = (struct Unk0200724cB *) operator new[](a1 << 5);
     mUnk_10 = a1;
 }
 
@@ -157,7 +157,7 @@ void func_02006d98(COBJText *a0) {
     if (!v2) {
         return;
     }
-    FreeArray(v2);
+    operator delete[](v2);
     a0->mUnk_0c = 0;
 }
 

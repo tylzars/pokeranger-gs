@@ -211,7 +211,7 @@ void CEnvEffectStormSmoke::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_114;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_114 = 0;
     }
     mUnk_70 = 0;

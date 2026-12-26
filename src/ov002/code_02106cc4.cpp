@@ -197,7 +197,7 @@ s32 CFieldUpperNormal::func_v5() {
             if (p != 0) {
                 if (p != 0) {
                     p->CMenu::~CMenu();
-                    FreeObject(p);
+                    operator delete(p);
                 }
                 mUnk_23fc = 0;
             }

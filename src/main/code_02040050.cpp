@@ -85,10 +85,10 @@ s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
     }
     v1 = mUnk_0c;
     if (v1) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_0c = 0;
     }
-    mUnk_0c = (struct Unk020401acB *) AllocArray(mUnk_04 * sizeof(struct Unk020401acB));
+    mUnk_0c = (struct Unk020401acB *) operator new[](mUnk_04 * sizeof(struct Unk020401acB));
     for (v2 = 0; v2 < mUnk_04; v2++) {
         func_02040360(v2);
     }
@@ -138,7 +138,7 @@ CMapPlacementDataLayerRunawayPoint::~CMapPlacementDataLayerRunawayPoint() {
 
     v1 = mUnk_0c;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_0c = 0;
     }
 }

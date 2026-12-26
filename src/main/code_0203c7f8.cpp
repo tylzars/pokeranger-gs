@@ -174,27 +174,27 @@ void CEnvEffectMorpthPrimTri::func_v9() {
 
     v1 = mUnk_154.mUnk_58;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_154.mUnk_58 = 0;
     }
     v2 = mUnk_154.mUnk_5c;
     if (v2 != 0) {
-        FreeObject(v2);
+        operator delete(v2);
         mUnk_154.mUnk_5c = 0;
     }
     v3 = mUnk_154.mUnk_4c;
     if (v3 != 0) {
-        FreeObject(v3);
+        operator delete(v3);
         mUnk_154.mUnk_4c = 0;
     }
     v4 = mUnk_154.mUnk_48;
     if (v4 != 0) {
-        FreeObject(v4);
+        operator delete(v4);
         mUnk_154.mUnk_48 = 0;
     }
     v5 = mUnk_154.mUnk_50;
     if (v5 != 0) {
-        FreeObject(v5);
+        operator delete(v5);
         mUnk_154.mUnk_50 = 0;
     }
     CEnvEffectPrimTri::func_v9();

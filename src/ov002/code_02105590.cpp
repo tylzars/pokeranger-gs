@@ -201,7 +201,7 @@ UnkStruct_02105938::~UnkStruct_02105938() {
 void UnkStruct_02105938::func_ov002_02105938(s32 a1) {
     func_ov002_02105978();
     mUnk_00 = a1;
-    mUnk_04 = (struct Unkov002_02105590 *) func_02094f20(a1, 0x4c, 8, (s32(*)(...)) func_ov002_02105514,
+    mUnk_04 = (struct Unkov002_02105590 *) __cxa_vec_new(a1, 0x4c, 8, (s32(*)(...)) func_ov002_02105514,
                                                          (s32(*)(...)) func_ov002_0210557c);
 }
 

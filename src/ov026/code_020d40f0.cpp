@@ -259,7 +259,7 @@ void CMultiPlayPartnerSelectScene::func_v23() {
     mUnk_25f4.func_ov026_020d6a10();
     v1 = mUnk_23e0;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_23e0 = 0;
     }
     data_ov026_020e6d70.func_ov026_020da414();

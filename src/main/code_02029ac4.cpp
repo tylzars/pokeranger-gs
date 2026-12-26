@@ -332,7 +332,7 @@ void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1) {
     if (v4 == 0) {
         return;
     }
-    FreeObject(v4);
+    operator delete(v4);
     v2->mUnk_04 = 0;
 }
 
@@ -484,12 +484,12 @@ void CEnvEffectFlyBoost::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_104;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_104 = 0;
     }
     v2 = mUnk_108;
     if (v2 != 0) {
-        FreeObject(v2);
+        operator delete(v2);
         mUnk_108 = 0;
     }
     mUnk_70 = 0;

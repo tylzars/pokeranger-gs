@@ -107,7 +107,7 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
     v3 = a1 << 2;
     for (; v1 < 2; v1++) {
         if (a1 != 0) {
-            v2->mUnk_fdc = (CMenu **) AllocArray(v3);
+            v2->mUnk_fdc = (CMenu **) operator new[](v3);
             for (v4 = 0; v4 < a1; v4++) {
                 v2->mUnk_fdc[v4] = 0;
             }
@@ -1201,7 +1201,7 @@ void UnkStruct_02016094::func_02017d5c() {
                 }
             }
             if (v1->mUnk_fdc) {
-                FreeArray(v1->mUnk_fdc);
+                operator delete[](v1->mUnk_fdc);
                 v1->mUnk_fdc = 0;
             }
         }
@@ -1238,7 +1238,7 @@ void UnkStruct_02016094::func_02017d5c() {
     if (v13 != 0) {
         if (v13 != 0) {
             func_0201b620((void *) v13);
-            FreeObject((void *) v13);
+            operator delete((void *) v13);
         }
         mUnk_2364 = 0;
     }

@@ -295,7 +295,7 @@ void CMenu::func_02019ba4(u32 a1) {
     if (a1 == 0) {
         return;
     }
-    mUnk_60 = (CMenuComponent **) AllocArray(a1 << 2);
+    mUnk_60 = (CMenuComponent **) operator new[](a1 << 2);
     for (v1 = 0; v1 < a1; v1++) {
         mUnk_60[v1] = 0;
     }
@@ -330,7 +330,7 @@ void CMenu::func_02019c38() {
         }
         v3 = mUnk_60;
         if (v3) {
-            FreeArray(v3);
+            operator delete[](v3);
             mUnk_60 = 0;
         }
     }

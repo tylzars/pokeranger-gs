@@ -238,7 +238,7 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
         a0->mUnk_18 = a1->mUnk_1c->mUnk_08;
         if (a1->mUnk_14 != 0) {
             a0->mUnk_0c =
-                (struct UnkS32x4 *) func_02094f20(a1->mUnk_14, 0x10, 0, (s32(*)(...)) func_ov002_020f8850, 0);
+                (struct UnkS32x4 *) __cxa_vec_new(a1->mUnk_14, 0x10, 0, (s32(*)(...)) func_ov002_020f8850, 0);
             for (i = 0; i < a1->mUnk_14; i++) {
                 struct UnkU16x2 *pts = a1->mUnk_10;
                 struct UnkU16x2 *q0 = &pts[a1->mUnk_18[i].mUnk_00];
@@ -260,9 +260,9 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
     }
     if (a0->mUnk_08 != 0) {
         a0->mUnk_2c = 2;
-        a0->mUnk_30 = AllocArray(a0->mUnk_2c * 4);
+        a0->mUnk_30 = operator new[](a0->mUnk_2c * 4);
         MI_CpuFill8(a0->mUnk_30, 0, a0->mUnk_2c * 4);
-        a0->mUnk_34 = AllocArray(a0->mUnk_2c * 4);
+        a0->mUnk_34 = operator new[](a0->mUnk_2c * 4);
         MI_CpuFill8(a0->mUnk_34, 0, a0->mUnk_2c * 4);
     } else {
         a0->mUnk_2c = 0;

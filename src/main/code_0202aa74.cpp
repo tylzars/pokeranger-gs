@@ -224,7 +224,7 @@ void CEnvEffectStorm::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_110;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_110 = 0;
     }
     mUnk_70 = 0;

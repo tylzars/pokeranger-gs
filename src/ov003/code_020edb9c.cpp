@@ -127,7 +127,7 @@ void CCapturePokemon::func_v27() {
 
     v1 = mUnk_71c;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_71c = 0;
     }
     mUnk_28c.func_ov003_020f7ae0();
@@ -1672,7 +1672,7 @@ void CCapturePokemon::func_ov003_020f158c(CCapturePokemonState *a1) {
 
     v1 = mUnk_71c;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_71c = 0;
     }
     mUnk_71c = a1;

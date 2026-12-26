@@ -684,7 +684,7 @@ void CActorManage::func_v3(s32 a1) {
 
     func_02012868();
     if (a1 != 0) {
-        mUnk_08 = (CActor **) AllocArray(a1 << 2);
+        mUnk_08 = (CActor **) operator new[](a1 << 2);
         MI_CpuFill8(mUnk_08, 0, a1 * sizeof(*mUnk_08));
         v1 = (u32) (a1 + 31) >> 5;
         mUnk_04 = a1;
@@ -718,7 +718,7 @@ void CActorManage::func_02012868() {
         }
         v4 = mUnk_08;
         if (v4) {
-            FreeArray(v4);
+            operator delete[](v4);
             mUnk_08 = 0;
         }
         mUnk_08 = 0;

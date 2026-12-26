@@ -63,8 +63,6 @@ alias _ZN18UnkStruct_020422a413func_02043da0Ej _ZN18UnkStruct_020422a413func_020
 alias func_020422a4 _ZN18UnkStruct_020422a413func_020422a4Ev 0
 alias ExecInstructions _ZN12ScriptRunner16ExecInstructionsEi 0
 alias func_ov016_020d0b0c _ZN15CFieldMenuScene7func_v2Ev 0
-alias __cxa_vec_cleanup func_02095118 0
-alias __cxa_vec_ctor func_02094fd8 0
 alias func_020103f4 _ZN6CActorD1Ev 0
 alias func_02011854 _ZN18UnkStruct_020126e4C1Ev 0
 alias func_02013730 _ZN18UnkStruct_020139a0C1Ev 0
@@ -372,7 +370,6 @@ alias _ZN20CCaptureRunawayState19func_ov003_020faee8Eiiii _ZN20CCaptureRunawaySt
 alias _ZN22CSkyCaptureBeforeState19func_ov003_02115c60EP12Unk0200e61cY _ZN14CSkyObjMessage19func_ov003_02115c60EP12Unk0200e61cY 0
 alias _ZN19CFieldPlayerControl19func_ov002_02104334EiPviiiiiii _ZN19CFieldPlayerControl19func_ov002_02104334EiP13CFieldContextP11Unk020031aciiiiii 0
 alias _ZN10CSignScene13func_0201fad4Eii _ZN18UnkStruct_0201fa3413func_0201fad4Eii 0
-alias _ZdlPv _Z10FreeObjectPv 0
 alias func_01ff8000 _Z13func_01ff8000P11Unk0200ce0ciii 0
 alias func_01ff8050 _Z13func_01ff8050PPPFizE 0
 alias func_01ff806c _ZN17CDLChainProcessor13func_01ff806cEi 0
@@ -392,9 +389,9 @@ alias func_0200104c _ZN11Unk020011cc13func_0200104cEi 0
 alias func_02001068 _ZN11Unk020011cc13func_02001068Ev 0
 alias func_0200113c _Z13func_0200113ci 0
 alias func_02001154 _Z13func_02001154v 0
-alias AllocArray _Z10AllocArrayi 0
-alias FreeObject _Z10FreeObjectPv 0
-alias FreeArray _Z9FreeArrayPv 0
+alias AllocArray _Znam 0
+alias FreeObject _ZdlPv 0
+alias FreeArray _ZdaPv 0
 alias func_020011cc _ZN11Unk020011ccD1Ev 0
 alias func_02001420 _ZN18UnkStruct_020aa0f4C1Ev 0
 alias func_0200144c _ZN18UnkStruct_020aa0f4D1Ev 0
@@ -3619,7 +3616,7 @@ alias func_02005f88 _Z13func_02005f88j 0
 alias func_02005f98 _Z13func_02005f98PFizE 0
 alias func_02005fa8 _ZN12CPowerManageD1Ev 0
 alias func_02005fac _ZN12Unk02005fc4ZC1Ev 0
-alias func_02005fb0 _ZN12CPowerManageD0Ev 0
+alias func_02005fb0 _ZN12Unk02005fc4ZD1Ev 0
 alias func_02005fc4 _ZN12Unk02005fc4Z13func_02005fc4Ev 0
 alias func_02006094 _ZN12Unk02005fc4Z13func_02006094Ev 0
 alias func_020060b8 _ZN12Unk02005fc4Z13func_020060b8Ev 0
@@ -3968,7 +3965,6 @@ alias func_ov027_020e940c _ZN24UnkStruct_ov027_020e8de019func_ov027_020e940cEv 0
 alias _Z13func_0200c14cP18UnkStruct_0200c14ciii _ZN11Unk020ab01413func_0200c14cEiii 0
 alias _Z19func_ov002_020dad98P30CFieldStationedActorDataManagei _ZN30CFieldStationedActorDataManage19func_ov002_020dad98Ei 0
 alias _ZN18UnkStruct_0200921cC1Ev _ZN11Unk02009064C1Ev 0
-alias __cxa_vec_new func_02094f20 0
 alias func_0200befc _ZN17CTextureVramBlockD1Ev 0
 alias func_ov002_020d4140 _ZN13CFieldContext7func_v2EP12Unk020d6408G 0
 alias func_ov002_020d4a24 _ZN13CFieldPokemonD1Ev 0
@@ -4200,7 +4196,7 @@ alias _Z18_Z13func_02044c0cvz _ZN10CCommuMenuD1Ev 0
 alias _Z18_Z13func_02046510vz _Z13func_02046510v 0
 alias _Z18_Z13func_020472ecvz _ZN11CCommuScene13func_020472ecEv 0
 alias _Z18_Z13func_0204b810iz _ZN18UnkStruct_020bcf0c13func_0204b810Ev 0
-alias _Z19_Z10FreeObjectPvz _Z10FreeObjectPv 0
+alias _Z19_Z10FreeObjectPvz _ZdlPv 0
 alias _Z19_Z13func_02001e44iiz _Z13func_02001e44ii 0
 alias _Z19_Z13func_020094f8iiz _Z13func_020094f8ii 0
 alias _Z19_Z13func_02009db0Piz _ZN18UnkStruct_02009df813func_02009db0Ev 0
@@ -4958,7 +4954,7 @@ alias _Z13func_02081384z func_02081384 0
 alias _Z7MB_Initz MB_Init 0
 alias _Z21MB_SetParentCommParamz MB_SetParentCommParam 0
 alias _Z16ReleaseLinkLevelz ReleaseLinkLevel 0
-alias _Z18_Z10AllocArrayiz _Z10AllocArrayi 0
+alias _Z18_Z10AllocArrayiz _Znam 0
 alias _Z18_Z13func_020182e8iz _ZN18UnkStruct_0201609413func_020182e8Ev 0
 alias _Z18_Z13func_0201ea34iz _Z13func_0201ea34P18UnkStruct_0201e44c 0
 alias _Z18_Z13func_020226a8vz _Z13func_020226a8v 0
@@ -4966,7 +4962,7 @@ alias _Z18_Z13func_020227bcvz _ZN12ScriptRunnerD1Ev 0
 alias _Z18_Z13func_0204a9bcvz _Z13func_0204a9bcv 0
 alias _Z18_Z13func_0205d804iz _ZN11Unk020bd32c13func_0205d804Ev 0
 alias _Z18_Z13func_0205f3fciz _Z13func_0205f3fci 0
-alias _Z19_Z9FreeArrayPvz _Z9FreeArrayPv 0
+alias _Z19_Z9FreeArrayPvz _ZdaPv 0
 alias _Z19_Z13func_02003108iiz _Z13func_02003108ii 0
 alias _Z19_Z13func_02046500iiz _ZN11CCommuScene13func_02046500Ei 0
 alias _Z19_Z13func_0205d1cciiz _Z13func_0205d1ccii 0
@@ -9657,7 +9653,7 @@ alias _Z13func_0200d27cPv _ZN9CNCGRFileD1Ev 0
 alias _Z13func_0200d380Pv _ZN9CNCLRFileD1Ev 0
 alias _Z19func_ov002_02105924Ph _ZN18UnkStruct_02105938D1Ev 0
 
-alias _ZN9CDrawableD2Ev _Z10FreeObjectPv 0
+alias _ZN9CDrawableD2Ev _ZdlPv 0
 alias _ZN23CFieldWildPokemonManageD2Ev _Z13func_020127bcP13Unk020127bc_4 0
 alias func_0200ce30 _ZN17CDLChainProcessorD1Ev 0
 
@@ -10251,4 +10247,3 @@ alias data_ov002_02121034 _ZTV21CFieldToCaptureStateP 8
 alias data_020b4d90 data_020b4d88 8
 alias data_020b4d94 data_020b4d88 12
 alias _Z14MIi_CpuClear32jPvj MIi_CpuClear32 0
-alias _ZN12Unk02005fc4ZD1Ev _ZN12CPowerManageD0Ev 0

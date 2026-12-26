@@ -36,12 +36,12 @@ UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
 
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     v2 = mUnk_08;
     if (v2 != 0) {
-        FreeArray(v2);
+        operator delete[](v2);
         mUnk_08 = 0;
     }
 }
@@ -136,7 +136,7 @@ UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d801c(CRangerN
 
 UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d8068() {
     if (mUnk_00 != NULL) {
-        FreeObject(mUnk_00);
+        operator delete(mUnk_00);
         mUnk_00 = NULL;
     }
     return this;

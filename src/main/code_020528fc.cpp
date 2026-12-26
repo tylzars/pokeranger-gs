@@ -292,7 +292,7 @@ void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
     mUnk_18c = a1;
     mUnk_190 = 0;
     mUnk_198 = new UnkStruct_02053858[a1];
-    mUnk_80 = (UnkStruct_02053858 **) AllocArray(a1 << 2);
+    mUnk_80 = (UnkStruct_02053858 **) operator new[](a1 << 2);
     v1 = 0;
     mUnk_84 = v1;
     for (; v1 < a1; v1++) {
@@ -327,7 +327,7 @@ void CPokemonSkill::func_02052f98() {
     mUnk_88.func_02052b14();
     v1 = (s32 *) mUnk_80;
     if (v1) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_80 = 0;
     }
     v2 = mUnk_19c;
@@ -536,7 +536,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
     }
     if (!mUnk_19c) {
         mUnk_19c =
-            (CActor *) func_02094f20(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
+            (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
     }
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     mUnk_20 = v2;

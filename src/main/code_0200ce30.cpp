@@ -57,7 +57,7 @@ CDLChainProcessor::~CDLChainProcessor() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_08 = 0;
     }
 }

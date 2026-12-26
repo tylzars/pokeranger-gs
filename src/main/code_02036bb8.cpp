@@ -134,12 +134,12 @@ void CEnvEffMassEmitter::func_v9() {
     for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = (&mUnk_438)[v1];
         if (v2 != 0) {
-            FreeObject(v2);
+            operator delete(v2);
             (&mUnk_438)[v1] = 0;
         }
         v3 = (&mUnk_428)[v1];
         if (v3 != 0) {
-            FreeObject(v3);
+            operator delete(v3);
             (&mUnk_428)[v1] = 0;
         }
         mUnk_3dc[v1] = 0;

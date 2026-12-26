@@ -40,7 +40,7 @@ Unk020ab234::~Unk020ab234() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -57,7 +57,7 @@ void Unk020ab234::func_0200c864() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -83,13 +83,13 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     mUnk_08 = 0;
     void *v1 = mUnk_04;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
     v2 = func_02001154();
     func_0200113c(0);
-    mUnk_04 = (struct Unk0200c988B *) func_02094f20(4, 0x610, 0, (s32(*)(...)) func_0200c988, 0);
+    mUnk_04 = (struct Unk0200c988B *) __cxa_vec_new(4, 0x610, 0, (s32(*)(...)) func_0200c988, 0);
     func_0200113c(v2);
     mUnk_00 = mUnk_04;
     mUnk_08 = 1;

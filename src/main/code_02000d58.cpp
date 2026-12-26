@@ -261,15 +261,15 @@ void *operator new(unsigned long a0) {
     return data_020aa0c8.func_02000edc(a0, 4);
 }
 
-void *AllocArray(s32 a0) {
+void *operator new[](unsigned long a0) {
     return data_020aa0c8.func_02000edc(a0, 4);
 }
 
-void FreeObject(void *a0) {
+void operator delete(void *a0) throw() {
     data_020aa0c8.func_02000ef8(a0);
 }
 
-void FreeArray(void *a0) {
+void operator delete[](void *a0) throw() {
     data_020aa0c8.func_02000ef8(a0);
 }
 

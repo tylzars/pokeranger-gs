@@ -119,22 +119,22 @@ void CEnvEffectSnow::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_198 = 0;
     }
     v2 = mUnk_19c;
     if (v2 != 0) {
-        FreeObject(v2);
+        operator delete(v2);
         mUnk_19c = 0;
     }
     v3 = mUnk_3d0;
     if (v3 != 0) {
-        FreeObject(v3);
+        operator delete(v3);
         mUnk_3d0 = 0;
     }
     v4 = mUnk_3d4;
     if (v4 != 0) {
-        FreeObject(v4);
+        operator delete(v4);
         mUnk_3d4 = 0;
     }
     mUnk_70 = 0;

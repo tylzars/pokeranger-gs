@@ -230,7 +230,7 @@ void CCommuCaptureContext::Term() {
     if (v1 != 0) {
         if (v1 != 0) {
             v1->~CCommuIcon();
-            FreeObject(v1);
+            operator delete(v1);
         }
         mUnk_204 = 0;
     }

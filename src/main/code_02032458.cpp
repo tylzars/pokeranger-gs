@@ -131,12 +131,12 @@ void CEnvEffectGimickStorm::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_198 = 0;
     }
     v2 = mUnk_19c;
     if (v2 != 0) {
-        FreeObject(v2);
+        operator delete(v2);
         mUnk_19c = 0;
     }
     mUnk_70 = 0;
@@ -535,14 +535,14 @@ void CEnvEffMassPrimBase::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
-        FreeObject(v1);
+        operator delete(v1);
         mUnk_198 = 0;
     }
     v2 = mUnk_19c;
     if (v2 == 0) {
         return;
     }
-    FreeObject(v2);
+    operator delete(v2);
     mUnk_19c = 0;
 }
 

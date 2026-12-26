@@ -78,7 +78,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v23() {
     data_020bd52c.func_0206297c();
     v1 = mUnk_2414;
     if (v1 != 0) {
-        FreeArray(v1);
+        operator delete[](v1);
         mUnk_2414 = 0;
     }
     CMultiPlayMenuScene::func_v23();

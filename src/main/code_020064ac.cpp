@@ -128,7 +128,7 @@ void CBGText::func_v2(s32 a1) {
     if (mUnk_04 != 0) {
         return;
     }
-    mUnk_04 = (struct Unk0200696cB *) func_02094f20(a1, 0x3c, 8, 0, 0);
+    mUnk_04 = (struct Unk0200696cB *) __cxa_vec_new(a1, 0x3c, 8, 0, 0);
     mUnk_14 = a1;
 }
 

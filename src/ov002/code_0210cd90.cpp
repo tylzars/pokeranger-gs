@@ -81,7 +81,7 @@
 static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
     if (a) {
         a->~CCommuIcon();
-        FreeObject(a);
+        operator delete(a);
     }
 }
 

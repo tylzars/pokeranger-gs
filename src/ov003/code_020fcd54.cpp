@@ -56,7 +56,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
         case 0:
             if (mUnk_1c == NULL) {
                 mUnk_20 = a->func_ov003_020f928c();
-                mUnk_1c = (Unkov003_020fd260 *) func_02094f20(mUnk_20, 0x30, 0, (s32(*)(...)) func_ov003_020fd240, 0);
+                mUnk_1c = (Unkov003_020fd260 *) __cxa_vec_new(mUnk_20, 0x30, 0, (s32(*)(...)) func_ov003_020fd240, 0);
             }
             for (i = 0; i < mUnk_20; i++) {
                 Unk020031ac b;

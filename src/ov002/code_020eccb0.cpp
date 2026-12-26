@@ -65,7 +65,7 @@ void func_ov002_020eccb0(void **a0) {
     if (v1 == 0) {
         return;
     }
-    FreeArray(v1);
+    operator delete[](v1);
     *a0 = 0;
 }
 
