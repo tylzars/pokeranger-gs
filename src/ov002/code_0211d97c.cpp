@@ -101,7 +101,7 @@ void *func_ov002_0211da90(s32 a0) {
     return data_ov002_021260e0->func_v11(a0);
 }
 
-s32 func_ov002_0211dab4(CFieldWildPokemon **a0) {
+s32 func_ov002_0211dab4(CFieldWildPokemon **a0, s32 a1) {
     Unk0205f25c *v1;
     s32 v3;
     s32 v2;
@@ -314,14 +314,13 @@ void func_ov002_0211de74(s32 *a0) {
     func_ov002_020feb38((CFieldWildPokemon *) (*a0));
 }
 
-// non-matching: regs, order
-s32 func_ov002_0211de84(CFieldWildPokemon **a0) {
+s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
     Unk020031ac *v14;
     u16 v15;
 
     CFieldWildPokemon *v1 = *a0;
     if (MATH_Rand16_i(&gRandContext, 2) == 1) {
-        v1->func_v50(func_ov002_0211dab4(a0));
+        v1->func_v50(func_ov002_0211dab4(a0, a1));
         return 0;
     }
     s32 v5 = v1->mUnk_838->mUnk_14;
