@@ -116,7 +116,7 @@ s32 Unkov002_020ecc38::func_ov002_020eccf0(CFieldButtonable *a1, s32 a2) {
 
 void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
     Unkov002_020ecc38 *v1 __attribute__((aligned(4)));
-    struct Unkov002_020ecd9cW *v2;
+    CPadKey *v2;
     u16 v3;
     u32 v4;
     u32 v5;
@@ -131,7 +131,7 @@ void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
     Unkov002_020ecc38 *v14;
 
     v1 = this;
-    v2 = (struct Unkov002_020ecd9cW *) gChapterProgress.func_0200148c();
+    v2 = gChapterProgress.func_0200148c();
     v3 = v2->mUnk_06 & 0x2fff;
     v7 = v2->mUnk_04 & 0x2fff;
     v8 = v2->mUnk_08 & 0x2fff;

@@ -324,26 +324,13 @@ s32 Unkov002_020ec7a8::func_ov002_020ec880(CFieldTouchable *a1, s32 a2) {
     return 0;
 }
 
-struct Unkov002_020ec92cW {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 pad_0f[0x7];
-    /* 16 */ u8 mUnk_16_0 : 1;
-    /* 16 */ u8 mUnk_16_1 : 1;
-};
-
 struct Unkov002_020ec92cV {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
 void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
-    struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) gGameData.func_02001d9c();
+    CTouchPanel *v1 = gGameData.func_02001d9c();
     s32 v3 = 0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0) {
         mUnk_1c = 1;

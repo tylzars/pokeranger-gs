@@ -10,7 +10,6 @@ class CFieldContext;
 
 class CFieldTargetObject;
 struct Unk01ff8050B;
-struct Unkov002_020ecd9cW;
 
 class CFieldTargetObjectDropItem1P : public CFieldTargetObjectDropItem {
 public:
@@ -31,14 +30,6 @@ public:
     CFieldTargetObjectDropItem5P() {
         mUnk_924 = 10;
     }
-};
-
-struct Unkov002_020ecd9cW {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
 };
 
 extern u8 data_ov002_02122884[];

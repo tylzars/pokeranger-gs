@@ -473,17 +473,12 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     b->func_02043cb0();
 }
 
-struct Unkov002_0210e584Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 data_ov002_0212c5a8;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;
 
 void CCommuContext::func_v5() {
     u32 v1;
-    struct Unkov002_0210e584Z *v2;
+    CFieldPlayer *v2;
     CFieldPartyManage *v3;
     CCommuFieldUpper *v4;
     CCommuIcon *v5;
@@ -492,8 +487,8 @@ void CCommuContext::func_v5() {
 
     data_ov002_0212c838.func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
-        v2 = (Unkov002_0210e584Z *) func_v11(v1);
-        if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
+        v2 = func_v11(v1);
+        if (v2 && v2->mUnk_04_0 != 0) {
             v3 = func_v39(v1);
             v3->func_v3();
         }
@@ -579,16 +574,6 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     a1->func_02044308(a2);
 }
 
-struct Unk0204b7b4B_15 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
@@ -599,7 +584,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     s32 v4;
     s32 v3;
     s32 v2;
-    struct Unk0204b7b4B_15 *v1;
+    Unk0204b7b4 *v1;
     Unk02113de0 sp0;
 
     data_ov002_021298b0.func_ov002_020ec858();
@@ -608,7 +593,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     MIi_CpuClearFast(0, &sp0, sizeof(sp0));
     sp0.mUnk_7c = a3;
     sp0.mUnk_80 = a3->func_v29();
-    v1 = (struct Unk0204b7b4B_15 *) a3->mUnk_fc.func_0204b7b4(a1);
+    v1 = a3->mUnk_fc.func_0204b7b4(a1);
     sp0.mUnk_54 = a1;
     sp0.mUnk_56 = 1;
     sp0.mUnk_57 = v1->mUnk_00;
@@ -927,11 +912,6 @@ s32 CCommuContext::func_v37() {
     return mUnk_239e;
 }
 
-struct Unkov002_0210f3c8Q {
-    /* 000 */ u8 pad_00[0x148];
-    /* 148 */ s32 mUnk_148;
-};
-
 void CCommuContext::func_v40(s32 a1, s32 a2) {
     CCommuDataManager *v1 = data_020b99f8;
 
@@ -941,8 +921,8 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     UnkStruct_020bd37c *g = &data_020bd37c;
     CFieldPlayer *q = func_v11(a1);
     BOOL t = a1 == v1->func_v29();
-    ((struct Unkov002_0210f3c8Q *) func_v41(a1))->mUnk_148 = t;
-    (func_v13(a1))->func_ov002_020ea29c(q, (CFieldCompanionState *) func_v41(a1));
+    func_v41(a1)->mUnk_148 = t;
+    (func_v13(a1))->func_ov002_020ea29c(q, func_v41(a1));
 
     CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
     s32 b = 3;
@@ -1058,8 +1038,8 @@ UnkStruct_020ea1a0 *CCommuContext::func_v13(s32 a1) {
     return &mUnk_2438[func_ov002_0210f358(a1)];
 }
 
-s32 CCommuContext::func_v41(s32 a1) {
-    return (s32) &mUnk_5168[func_ov002_0210f358(a1)];
+CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
+    return &mUnk_5168[func_ov002_0210f358(a1)];
 }
 
 struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {

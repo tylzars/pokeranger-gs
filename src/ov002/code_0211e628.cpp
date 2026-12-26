@@ -55,11 +55,6 @@ Unk020c20cc data_ov002_02125fdc[57] = {
     (Unk020c20cc) func_ov002_0211f7ec, (Unk020c20cc) func_ov002_0211f838, (Unk020c20cc) func_ov002_0211f850,
 };
 
-struct Unkov002_0211e628Z {
-    /* 000 */ s32 pad_00[545];
-    /* 884 */ s32 mUnk_884;
-};
-
 s32 func_ov002_0211e628(s32 *a0) {
     s32 v3;
     CActorManage *v2;
@@ -77,7 +72,7 @@ s32 func_ov002_0211e628(s32 *a0) {
     if (v3 < 0) {
         return -1;
     }
-    return ((struct Unkov002_0211e628Z *) v2->func_02012dd0(v3))->mUnk_884;
+    return ((CFieldPlayer *) v2->func_02012dd0(v3))->mUnk_884;
 }
 
 s32 func_ov002_0211e680(void) {

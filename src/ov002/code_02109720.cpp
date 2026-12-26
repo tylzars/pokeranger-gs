@@ -279,12 +279,12 @@ void CFieldUpperLobby::func_v10() {
 
 void CFieldUpperLobby::func_ov002_0210a808() {
     s32 v2;
-    struct Unkov002_0210a808E *v3;
+    Unk0205f25c *v3;
     s32 v4;
     struct Unkov002_0210a808B *v5;
 
     v2 = data_020bd32c.func_0205e3b0();
-    v3 = (struct Unkov002_0210a808E *) data_020bd37c.func_0205f25c(v2);
+    v3 = data_020bd37c.func_0205f25c(v2);
     v4 = v3->mUnk_40;
     if (v4 == 0xffff) {
         v4 = 0;

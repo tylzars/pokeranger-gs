@@ -404,11 +404,6 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     data_020b617c.func_02021ce4();
 }
 
-struct Unkov002_0211518cU {
-    /* 000 */ u8 pad_00[0x148];
-    /* 148 */ s32 mUnk_148;
-};
-
 void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     CCommuDataManager *v1;
     s32 v2;
@@ -424,10 +419,10 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     }
     v2 = v1->func_v29();
     v3 = func_v11(a1);
-    ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
+    func_v41(a1)->mUnk_148 = 0;
     ((func_v13(a1)))->func_ov002_020ea354();
     v4 = func_v13(a1);
-    v4->func_ov002_020ea29c(v3, (CFieldCompanionState *) func_v41(a1));
+    v4->func_ov002_020ea29c(v3, func_v41(a1));
     v5 = func_v39(a1);
     v5->func_v3(1);
     if (a2 < 0) {

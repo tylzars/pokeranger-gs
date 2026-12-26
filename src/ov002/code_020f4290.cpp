@@ -694,19 +694,10 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     }
 }
 
-struct Unkov002_020f5544Z {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[507];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 pad_7f8[43];
-    /* 8a4 */ s32 mUnk_8a4;
-};
-
 s32 CActor::func_ov002_020f5544() {
     u32 v1;
     CActorManage *v2;
-    struct Unkov002_020f5544Z *v3;
+    CCommuPlayer *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -714,8 +705,8 @@ s32 CActor::func_ov002_020f5544() {
     v1 = 0;
     v2 = data_ov002_021260e0->mUnk_1f40;
     for (; v1 < v2->mUnk_0c; v1++) {
-        v3 = (struct Unkov002_020f5544Z *) v2->func_02012dd0(v1);
-        if (v3 && (u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
+        v3 = (CCommuPlayer *) v2->func_02012dd0(v1);
+        if (v3 && v3->mUnk_04_0 != 0) {
             v4 = v3->mUnk_7f4;
             if (v4 == 9) {
                 v5 = v3->mUnk_8a4;
