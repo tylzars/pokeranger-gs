@@ -503,6 +503,11 @@ static inline class CCapturePlayer *func_ov003_020ddbf0_find(struct Unkov003_020
     return 0;
 }
 
+static inline struct Unkov003_020d1d38T *func_ov003_020ddbf0_inline3() {
+    struct Unkov003_020d1d38T &v1 = data_020b7ad8;
+    return &v1;
+}
+
 void CCapturePlayer::func_v12(s32 a1, s32 a2) {
     CPlayerGauge *v2;
     s32 v3;
@@ -553,7 +558,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             }
             {
                 struct Unkov003_020ddbf0U *u = (Unkov003_020ddbf0U *) &data_020b797c;
-                struct Unkov003_020d1d38T *t = func_020b7ad8_inline();
+                struct Unkov003_020d1d38T *t = func_ov003_020ddbf0_inline3();
                 class CCapturePlayer *e = func_ov003_020ddbf0_find(mUnk_44c0);
                 t->mUnk_28.mUnk_0b = u->mUnk_86[e->mUnk_158].mUnk_00;
             }

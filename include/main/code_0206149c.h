@@ -181,10 +181,4 @@ extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
 extern struct Unk020b797c data_020b797c;
 extern struct Unkov003_020d1d38T data_020b7ad8;
-
-static inline struct Unkov003_020d1d38T *func_020b7ad8_inline() {
-    struct Unkov003_020d1d38T &v1 = data_020b7ad8;
-    return &v1;
-}
-
 extern s32 data_020bd518;
