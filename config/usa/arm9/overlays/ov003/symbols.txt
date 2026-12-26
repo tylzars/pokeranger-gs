@@ -2348,7 +2348,7 @@ _ZTI10CSkyShadow kind:data(any) addr:0x0211d1c8 weak
 _ZTS10CSkyShadow kind:data(byte[13]) addr:0x0211d1d4 weak
 _ZTV10CSkyShadow kind:data(any) addr:0x0211d1e4
 _ZTI18CSkyDirectionActor kind:data(any) addr:0x0211d244
-_ZTS18CSkyDirectionActor kind:data(any) addr:0x0211d250
+_ZTS18CSkyDirectionActor kind:data(byte[21]) addr:0x0211d250
 _ZTV18CSkyDirectionActor kind:data(any) addr:0x0211d268
 _ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8
 _ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4
