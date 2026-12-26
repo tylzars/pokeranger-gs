@@ -65,7 +65,6 @@
 #include "main/code_02009e6c.h"
 
 CNCGRFile data_ov003_0211e5bc;
-CNCLRFile data_ov003_0211e5a0;
 
 typedef s32 (*FN)(...);
 
@@ -73,6 +72,7 @@ const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x11
 const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 u8 data_ov003_0211e57c[12];
 u8 data_ov003_0211e5d8[128];
+CNCLRFile data_ov003_0211e5a0;
 
 struct Unkov003_020e69f0Z {
     /* 00 */ s32 pad_00[1];
