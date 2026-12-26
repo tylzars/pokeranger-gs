@@ -80,7 +80,7 @@ CFieldWildPokemon::~CFieldWildPokemon() {
 void CFieldWildPokemon::func_ov002_020fb354() {
     mUnk_864 = 0;
     mUnk_868 = 0;
-    ((ScriptRunner *) mUnk_86c)->func_02065940(mUnk_890, 0x80);
+    mUnk_86c.func_02065940(mUnk_890, 0x80);
     mUnk_bd2 = -1;
     mUnk_838 = data_020bd37c.func_0205f25c(mUnk_85c);
     mUnk_1020 = 0;
@@ -311,7 +311,7 @@ void CFieldWildPokemon::func_ov002_020fb938() {
     if (mUnk_864 == 0) {
         return;
     }
-    if (((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff) != 2) {
+    if (mUnk_86c.ExecInstructions(0xfffff) != 2) {
         return;
     }
     v1 = mUnk_ba8;
@@ -345,9 +345,9 @@ void CFieldWildPokemon::func_ov002_020fb938() {
             v3 = "actAppear";
             break;
     }
-    *--mUnk_870 = (s32) this;
-    ((ScriptRunner *) mUnk_86c)->StartNamedFunction(v2, v3);
-    ((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff);
+    *--mUnk_86c.mStackTop = (s32) this;
+    mUnk_86c.StartNamedFunction(v2, v3);
+    mUnk_86c.ExecInstructions(0xfffff);
 }
 
 s32 CFieldWildPokemon::func_ov002_020fba30() {
@@ -356,13 +356,13 @@ s32 CFieldWildPokemon::func_ov002_020fba30() {
     if (mUnk_864 == 0) {
         return 0;
     }
-    if (((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff) == 2) {
+    if (mUnk_86c.ExecInstructions(0xfffff) == 2) {
         v2 = mUnk_864;
-        *--mUnk_870 = (s32) this;
-        if (((ScriptRunner *) mUnk_86c)->StartNamedFunction(v2, "init") == 0) {
+        *--mUnk_86c.mStackTop = (s32) this;
+        if (mUnk_86c.StartNamedFunction(v2, "init") == 0) {
             return 0;
         }
-        ((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff);
+        mUnk_86c.ExecInstructions(0xfffff);
         return 1;
     }
     return 0;
@@ -374,13 +374,13 @@ s32 CFieldWildPokemon::func_ov002_020fbab8() {
     if (mUnk_868 == 0) {
         return 0;
     }
-    if (((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff) == 2) {
+    if (mUnk_86c.ExecInstructions(0xfffff) == 2) {
         v2 = mUnk_868;
-        *--mUnk_870 = (s32) this;
-        if (((ScriptRunner *) mUnk_86c)->StartNamedFunction(v2, "init") == 0) {
+        *--mUnk_86c.mStackTop = (s32) this;
+        if (mUnk_86c.StartNamedFunction(v2, "init") == 0) {
             return 0;
         }
-        ((ScriptRunner *) mUnk_86c)->ExecInstructions(0xfffff);
+        mUnk_86c.ExecInstructions(0xfffff);
         return 1;
     }
     return 0;

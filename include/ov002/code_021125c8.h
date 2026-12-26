@@ -4,6 +4,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d2f50.h"
+#include "main/code_020646d4.h"
 
 class IDrawableListener;
 struct Unk01ff8050B;
@@ -129,7 +130,7 @@ public:
     /* 4c */ u8 pad_4c[0x4];
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 mUnk_58[0x24];
+    /* 58 */ class ScriptRunner mUnk_58;
     /* 7c */ u8 mUnk_7c[0x4];
 };
 

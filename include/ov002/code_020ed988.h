@@ -6,6 +6,7 @@
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020db61c.h"
+#include "main/code_020646d4.h"
 
 struct Unkov002_020ee100;
 struct Unkov002_020edf6cY;
@@ -86,9 +87,7 @@ public:
     /* 876 */ u16 mUnk_876;
     /* 878 */ u16 mUnk_878;
     /* 87a */ u8 pad_87a[0x2];
-    /* 87c */ u8 mUnk_87c[0x4];
-    /* 880 */ s32 *mUnk_880;
-    /* 884 */ u8 pad_884[0x1c];
+    /* 87c */ class ScriptRunner mUnk_87c;
     /* 8a0 */ u8 mUnk_8a0[0x80];
     /* 920 */ struct Unk0205f2b4 *mUnk_920;
 };

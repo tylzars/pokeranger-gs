@@ -126,9 +126,8 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
                 if (mUnk_14 == 1) {
                     ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
-                    ((ScriptRunner *) mUnk_2c)->func_02065940((u8 *) mUnk_50, 0x80);
-                    ((ScriptRunner *) mUnk_2c)
-                        ->StartNamedFunction(((CScriptData *) (a1 + 0x1fd0))->func_02021700(), (void *) mUnk_254);
+                    mUnk_2c.func_02065940((u8 *) mUnk_50, 0x80);
+                    mUnk_2c.StartNamedFunction(((CScriptData *) (a1 + 0x1fd0))->func_02021700(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -137,7 +136,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
                 break;
             }
         case 3:
-            v2 = ((ScriptRunner *) mUnk_2c)->ExecInstructions(0xfffff);
+            v2 = mUnk_2c.ExecInstructions(0xfffff);
             mUnk_250 = v2;
             if (v2 == 2) {
                 mUnk_14 = 2;
@@ -341,4 +340,3 @@ void CSkyCapturePlayer::func_ov003_02116a60() {
 static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
-

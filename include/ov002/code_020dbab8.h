@@ -10,6 +10,7 @@
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020d9e58.h"
+#include "main/code_020646d4.h"
 
 struct Unk02001fa4;
 struct Unk020a1e78;
@@ -222,7 +223,7 @@ public:
     /* 0578 */ s32 mUnk_578;
     /* 057c */ s32 mUnk_57c;
     /* 0580 */ s32 mUnk_580;
-    /* 0584 */ u8 mUnk_584[0x24];
+    /* 0584 */ class ScriptRunner mUnk_584;
     /* 05a8 */ u8 mUnk_5a8[0x200];
     /* 07a8 */ CActor *mUnk_7a8;
     /* 07ac */ CFieldTargetObject *mUnk_7ac;

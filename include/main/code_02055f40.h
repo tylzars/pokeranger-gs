@@ -8,6 +8,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_02052d68.h"
+#include "main/code_020646d4.h"
 
 class CCaptureActorDataManage;
 struct Unk02056300;
@@ -151,13 +152,7 @@ public:
 
     /* 0864 */ struct ScriptBlock *mUnk_864;
     /* 0868 */ struct ScriptBlock *mUnk_868;
-    /* 086c */ u8 mUnk_86c[0x4];
-    /* 0870 */ s32 *mUnk_870;
-    /* 0874 */ u8 pad_874[0x1];
-    /* 0875 */ u8 mUnk_875;
-    /* 0876 */ u16 mUnk_876;
-    /* 0878 */ u16 mUnk_878;
-    /* 087a */ u8 pad_87a[0x16];
+    /* 086c */ class ScriptRunner mUnk_86c;
     /* 0890 */ u8 mUnk_890[0x80];
     /* 0910 */ u8 pad_910[0x10];
     /* 0920 */ struct Unk0205f2b4 *mUnk_920;

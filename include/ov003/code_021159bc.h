@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02010000.h"
+#include "main/code_020646d4.h"
 
 class CSkyContext;
 
@@ -34,7 +35,7 @@ struct Unkov003_0211644c {
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24;
     /* 028 */ u8 pad_28[0x4];
-    /* 02c */ u8 mUnk_2c[0x24];
+    /* 02c */ class ScriptRunner mUnk_2c;
     /* 050 */ u8 mUnk_50[0x200];
     /* 250 */ s32 mUnk_250;
     /* 254 */ s32 mUnk_254;

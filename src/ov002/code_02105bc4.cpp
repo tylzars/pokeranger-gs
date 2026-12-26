@@ -44,8 +44,8 @@ s32 UnkStruct_02105a74::func_ov002_02105bc4() {
     if (v1 == 0) {
         return 1;
     }
-    ((ScriptRunner *) mUnk_18)->func_02065940(mUnk_3c, 0x40);
-    return ((ScriptRunner *) mUnk_18)->RunNamedFunction((mUnk_00.func_02021700()), data_ov002_02124644, 0);
+    mUnk_18.func_02065940(mUnk_3c, 0x40);
+    return mUnk_18.RunNamedFunction((mUnk_00.func_02021700()), data_ov002_02124644, 0);
 }
 
 CActor *CFieldNpcManage::func_v8() {

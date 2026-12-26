@@ -13,7 +13,7 @@
 #include "code_02074a94.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
-class CMapPlacementDataLayerBase;
+#include "main/code_020646d4.h"
 
 class IDrawableListener;
 struct Unk02022d24Y;
@@ -90,8 +90,7 @@ public:
     void func_0200e588();
     struct Unk0200ed34 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     struct Unk02010668_6 *func_0200e61c(s32 a1, s32 a2, s32 a3);
-    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9);
+    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
         return mUnk_14 != 0 || mUnk_34 != 0;
     }
@@ -816,7 +815,7 @@ struct UnkStruct_02105a74 {
     s32 func_ov002_02105b6c();
 
     /* 00 */ CScriptData mUnk_00;
-    /* 18 */ u8 mUnk_18[0x24];
+    /* 18 */ class ScriptRunner mUnk_18;
     /* 3c */ u8 mUnk_3c[0x100];
 };
 
@@ -861,8 +860,8 @@ struct UnkStruct_020f6224 {
     }
     void func_ov002_020f6248();
     s32 func_ov002_020f62f8();
-    s32 func_ov002_020f6258(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
-                        s32 a9, s32 a10);
+    s32 func_ov002_020f6258(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
+                            s32 a10);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

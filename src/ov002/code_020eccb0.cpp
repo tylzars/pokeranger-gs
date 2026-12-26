@@ -366,7 +366,7 @@ CFieldTargetObject::CFieldTargetObject()
     mUnk_81c = this;
     mUnk_83c = this;
     mUnk_7dc &= ~8;
-    ((ScriptRunner *) mUnk_87c)->func_02065940(mUnk_8a0, 0x20);
+    mUnk_87c.func_02065940(mUnk_8a0, 0x20);
     mUnk_874_0 = 0;
     mUnk_874_1 = 0;
 }
@@ -728,9 +728,9 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                 if (v5 != 0) {
                     char v4[32];
 
-                    *--mUnk_880 = mUnk_08;
+                    *--mUnk_87c.mStackTop = mUnk_08;
                     OS_SPrintf(v4, "Touch%03d", mUnk_878);
-                    ((ScriptRunner *) mUnk_87c)->RunNamedFunction(v5, v4, 1);
+                    mUnk_87c.RunNamedFunction(v5, v4, 1);
                 }
             }
         }
@@ -816,10 +816,10 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                 } else {
                     v3 = data_ov002_021260e0->mUnk_2030.func_02021700();
                     if (v3 != 0) {
-                        mUnk_880 = (mUnk_880 - 1);
-                        *mUnk_880 = mUnk_08;
+                        mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
+                        *mUnk_87c.mStackTop = mUnk_08;
                         OS_SPrintf((char *) sp4, "Touch%03d", mUnk_878);
-                        ((ScriptRunner *) mUnk_87c)->RunNamedFunction(v3, sp4, 1);
+                        mUnk_87c.RunNamedFunction(v3, sp4, 1);
                     }
                 }
                 return 1;
