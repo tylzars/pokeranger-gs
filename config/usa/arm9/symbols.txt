@@ -5262,7 +5262,7 @@ _ZTI17CEnvEffectPrimTri kind:data(any) addr:0x020a3ab4
 _ZTS17CEnvEffectPrimTri kind:data(any) addr:0x020a3ac0
 _ZTV17CEnvEffectPrimTri kind:data(any) addr:0x020a3ad4
 _ZTI20CEnvEffectFilterBase kind:data(any) addr:0x020a3b4c
-_ZTS20CEnvEffectFilterBase kind:data(any) addr:0x020a3b58
+_ZTS20CEnvEffectFilterBase kind:data(byte[23]) addr:0x020a3b58
 _ZTV20CEnvEffectFilterBase kind:data(any) addr:0x020a3b70
 _ZTI16CEnvEffectFilter kind:data(any) addr:0x020a3bec
 _ZTS16CEnvEffectFilter kind:data(byte[19]) addr:0x020a3bf8
@@ -5869,7 +5869,7 @@ data_020b6454 kind:bss addr:0x020b6454
 data_020b6468 kind:bss(size=0x8a4) addr:0x020b6468
 data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
-@4975 kind:bss addr:0x020b6d14 local
+@4974 kind:bss addr:0x020b6d14 local
 data_020b6d20 kind:bss(size=0xc28) addr:0x020b6d20
 @4333 kind:bss addr:0x020b7948 local
 data_020b7954 kind:bss(size=0x28) addr:0x020b7954

@@ -6739,7 +6739,7 @@ alias func_0203f1d4 _ZN17CFieldCaptureLineD0Ev 0
 alias func_0203f3a0 _ZN16CFieldTargetLineD1Ev 0
 alias func_0203f3a4 _ZN16CFieldTargetLineD0Ev 0
 alias func_0203f3b8 _ZN19CFieldMapDataManageC1Ev 0
-alias func_0203fe58 _Z13func_0203fe58PP13Unk020a483c_2 0
+alias func_0203fe58 _ZN27CMapPlacementDataLayerActorD0Ev 0
 alias func_0203fe88 _ZN27CMapPlacementDataLayerActorD2Ev 0
 alias func_0203feb0 _ZN32CMapPlacementDataLayerStartPointD1Ev 0
 alias func_0203fed8 _ZN32CMapPlacementDataLayerStartPointD0Ev 0
