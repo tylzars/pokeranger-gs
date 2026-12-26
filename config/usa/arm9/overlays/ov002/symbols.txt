@@ -2317,16 +2317,16 @@ _ZTV22CFieldPartyAbsorbState kind:data(any) addr:0x02121578
 _ZTI21CFieldToGameOverState kind:data(any) addr:0x02121598
 _ZTS21CFieldToGameOverState kind:data(any) addr:0x021215a4
 _ZTV21CFieldToGameOverState kind:data(any) addr:0x021215bc
-@5005 kind:data(byte[13]) addr:0x021215dc local
-@5006 kind:data(byte[10]) addr:0x021215ec local
-_ZTI18CFieldPokemonState kind:data(any) addr:0x021215f8
-_ZTI23CFieldEnemyPokemonState kind:data(any) addr:0x02121600
-_ZTS18CFieldPokemonState kind:data(byte[21]) addr:0x0212160c
-_ZTS23CFieldEnemyPokemonState kind:data(byte[26]) addr:0x02121624
+@5045 kind:data(byte[13]) addr:0x021215dc local
+@5046 kind:data(byte[10]) addr:0x021215ec local
+_ZTI18CFieldPokemonState kind:data(any) addr:0x021215f8 weak
+_ZTI23CFieldEnemyPokemonState kind:data(any) addr:0x02121600 weak
+_ZTS18CFieldPokemonState kind:data(byte[21]) addr:0x0212160c weak
+_ZTS23CFieldEnemyPokemonState kind:data(byte[26]) addr:0x02121624 weak
 _ZTV23CFieldEnemyPokemonState kind:data(any) addr:0x02121640
 _ZTV18CFieldPokemonState kind:data(any) addr:0x0212166c
-_ZTI20CFieldCompanionState kind:data(any) addr:0x02121698
-_ZTS20CFieldCompanionState kind:data(any) addr:0x021216a4
+_ZTI20CFieldCompanionState kind:data(any) addr:0x02121698 weak
+_ZTS20CFieldCompanionState kind:data(any) addr:0x021216a4 weak
 _ZTV20CFieldCompanionState kind:data(any) addr:0x021216bc
 _ZTI25CFieldPartnerPokemonState kind:data(any) addr:0x021216e8 weak
 _ZTS25CFieldPartnerPokemonState kind:data(any) addr:0x021216f4 weak
