@@ -1,3 +1,4 @@
+#include "main/code_0200ce30.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020f3408.h"
@@ -25,13 +26,20 @@
 #include "code_02079d64.h"
 #include "main/code_0206149c.h"
 #include "gx_inlines.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
+
+Unk0200d07c data_ov003_0211ddf0;
 
 class CCaptureContext *data_ov003_0211dde0;
 
 extern u8 data_ov003_0211de34[];
 
+
 u8 data_ov003_0211a78c[17] = "LoadResourceBase";
-u8 data_ov003_0211ddf0[20];
 u8 data_ov003_0211de34[252];
 
 struct T6 {
@@ -314,4 +322,3 @@ void Unkov003_0211de30::func_ov003_020d0838() {
     mUnk_00 = 0;
     mUnk_1c = 0;
 }
-

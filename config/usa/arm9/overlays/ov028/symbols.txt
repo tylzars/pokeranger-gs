@@ -454,20 +454,20 @@ _ZTV14CDemoLogoState kind:data(any) addr:0x020dd2f4
 _ZTI14CDemoSignState kind:data(any) addr:0x020dd314 weak
 _ZTS14CDemoSignState kind:data(byte[17]) addr:0x020dd320 weak
 _ZTV14CDemoSignState kind:data(any) addr:0x020dd334
-@6916 kind:data(byte[11]) addr:0x020dd354 local
+@6944 kind:data(byte[11]) addr:0x020dd354 local
 _ZTI15CDemoWaterState kind:data(any) addr:0x020dd360 weak
 _ZTS15CDemoWaterState kind:data(byte[18]) addr:0x020dd36c weak
 _ZTV15CDemoWaterState kind:data(any) addr:0x020dd380
-@6878 kind:data(any) addr:0x020dd3a0 local
+@6906 kind:data(any) addr:0x020dd3a0 local
 _ZTI13CDemoSkyState kind:data(any) addr:0x020dd3ac weak
 _ZTS13CDemoSkyState kind:data(any) addr:0x020dd3b8 weak
 _ZTV13CDemoSkyState kind:data(any) addr:0x020dd3c8
-@6889 kind:data(byte[10]) addr:0x020dd3e8 local
+@6917 kind:data(byte[10]) addr:0x020dd3e8 local
 _ZTI15CDemoTitleState kind:data(any) addr:0x020dd3f4 weak
 _ZTS15CDemoTitleState kind:data(byte[18]) addr:0x020dd400 weak
 _ZTV15CDemoTitleState kind:data(any) addr:0x020dd414
-@6915 kind:data(byte[5]) addr:0x020dd434 local
-@6916 kind:data(any) addr:0x020dd43c local
+@6943 kind:data(byte[5]) addr:0x020dd434 local
+@6944 kind:data(any) addr:0x020dd43c local
 _ZTI14CDemoMenuState kind:data(any) addr:0x020dd448 weak
 _ZTS14CDemoMenuState kind:data(byte[17]) addr:0x020dd454 weak
 _ZTV14CDemoMenuState kind:data(any) addr:0x020dd468
@@ -507,20 +507,20 @@ data_ov028_020dddd4 kind:bss(size=0xc) addr:0x020dddd4
 data_ov028_020ddde0 kind:bss addr:0x020ddde0
 data_ov028_020dddec kind:bss addr:0x020dddec
 data_ov028_020dddf8 kind:bss(size=0xa44) addr:0x020dddf8
-@6858 kind:bss addr:0x020de83c local
+@6886 kind:bss addr:0x020de83c local
 data_ov028_020de848 kind:bss(size=0xe224) addr:0x020de848
 data_ov028_020eca6c kind:bss addr:0x020eca6c
-@6863 kind:bss(size=0xc) addr:0x020eca74 local
+@6891 kind:bss(size=0xc) addr:0x020eca74 local
 data_ov028_020eca80 kind:bss addr:0x020eca80
 data_ov028_020eca8c kind:bss addr:0x020eca8c
 data_ov028_020eca94 kind:bss addr:0x020eca94
-@6914 kind:bss addr:0x020eca98 local
+@6942 kind:bss addr:0x020eca98 local
 data_ov028_020ecaa4 kind:bss(size=0x2e4) addr:0x020ecaa4
 @1876 kind:bss addr:0x020ecd88 local
 data_ov028_020ecd94 kind:bss(size=0xc) addr:0x020ecd94
-@6908 kind:bss addr:0x020ecda0 local
+@6936 kind:bss addr:0x020ecda0 local
 data_ov028_020ecdac kind:bss(size=0x14) addr:0x020ecdac
-@6904 kind:bss addr:0x020ecdc0 local
+@6932 kind:bss addr:0x020ecdc0 local
 data_ov028_020ecdcc kind:bss(size=0x10) addr:0x020ecdcc
 @6951 kind:bss addr:0x020ecddc local
 data_ov028_020ecde8 kind:bss(size=0x1be8) addr:0x020ecde8
