@@ -52,11 +52,11 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
     a0->mUnk_cc0 = 3;
 }
 
-void func_ov030_020d5384(struct Unkov030_020d5384 *a0) {
+void CSignMemoWindow::func_ov030_020d5384() {
     s32 v1;
 
-    v1 = a0->mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) func_0200d3f4(&a0->mUnk_cf0), 0x20);
+    v1 = mUnk_cc8 << 5;
+    NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) func_0200d3f4(&mUnk_cd4.mUnk_1c), 0x20);
 }
 
 CSignListScene::CSignListScene() {}

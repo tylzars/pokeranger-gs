@@ -607,7 +607,7 @@ void CEnvEffectBase::func_v26(s32 a1, s32 a2, s32 a3) {
         a3 = 31;
     }
     a0->mUnk_a8.mUnk_20 = a1 | (a2 << 5) | (a3 << 10);
-    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
+    func_020292c4(&a0->mUnk_a8);
 }
 
 void CEnvEffectBase::func_v17(s32 a1) {

@@ -110,6 +110,9 @@ struct Unk020bd358 {
     s32 func_0205edb0(s32 a1);
     void func_0205efd8(s32 a1, s32 a2);
     void func_0205ec58(s32 a1, s32 a2);
+    void func_0205ebd4();
+    void func_0205ee54(s32 a1, s32 a2);
+    s32 func_0205ef30(s32 a1);
     /* 0 */ struct Unk0205ec58 *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

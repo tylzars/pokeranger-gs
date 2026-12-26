@@ -198,14 +198,14 @@ s32 CRangerNetScene::func_ov027_020db370(s32 a1) {
 
     v1 = &data_020bd358;
     if (a1 == 3) {
-        v2 = func_0205ef30(v1, 3) != 0 || func_0205ef30(v1, 4) != 0 || func_0205ef30(v1, 5) != 0 ||
-             func_0205ef30(v1, 6) != 0;
+        v2 = v1->func_0205ef30(3) != 0 || v1->func_0205ef30(4) != 0 || v1->func_0205ef30(5) != 0 ||
+             v1->func_0205ef30(6) != 0;
         if (v2 == 0 && func_ov027_020db290(3) != 0) {
             return 1;
         }
         return 0;
     }
-    if (func_0205ef30(v1, a1) == 0 && func_ov027_020db290(a1) != 0) {
+    if (v1->func_0205ef30(a1) == 0 && func_ov027_020db290(a1) != 0) {
         return 1;
     }
     return 0;
@@ -1397,13 +1397,13 @@ void CRangerNetScene::func_ov027_020de0ac() {
     v1 = mUnk_2428;
     v2 = &data_020bd358;
     if (v1 == 3) {
-        func_0205ee54((struct Unk0205ebd4 *) v2, 3, 1);
-        func_0205ee54((struct Unk0205ebd4 *) v2, 4, 1);
-        func_0205ee54((struct Unk0205ebd4 *) v2, 5, 1);
-        func_0205ee54((struct Unk0205ebd4 *) v2, 6, 1);
+        ((struct Unk020bd358 *) v2)->func_0205ee54(3, 1);
+        ((struct Unk020bd358 *) v2)->func_0205ee54(4, 1);
+        ((struct Unk020bd358 *) v2)->func_0205ee54(5, 1);
+        ((struct Unk020bd358 *) v2)->func_0205ee54(6, 1);
         return;
     }
-    func_0205ee54((struct Unk0205ebd4 *) v2, v1, 1);
+    ((struct Unk020bd358 *) v2)->func_0205ee54(v1, 1);
 }
 
 s32 CRangerNetScene::func_ov027_020de128() {

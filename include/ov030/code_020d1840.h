@@ -4,7 +4,5 @@
 
 struct Unkov030_020d21e8Y;
 class CSignMemoListState;
-struct Unkov030_020d1ecc;
 struct Unkov030_020d1f18W;
 
-void func_ov030_020d1ecc(struct Unkov030_020d1ecc *a0, s32 a1);

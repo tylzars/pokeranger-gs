@@ -1054,7 +1054,7 @@ void CCaptureContext::func_ov003_020d3754(s32 a1) {
 void func_ov003_020d37a4(CCaptureContext *a0, s32 a1, void *a2) {
     CCapturePokemon *v1;
 
-    v1 = (CCapturePokemon *) data_ov003_0211e224.mUnk_08->func_ov003_020f360c((Unkov003_020f360cZ *) a1,
+    v1 = (CCapturePokemon *) data_ov003_0211e22c->func_ov003_020f360c((Unkov003_020f360cZ *) a1,
                                                                                 (CCapturePokemonState *) a2);
     if (v1->mUnk_1ea != 0) {
         return;

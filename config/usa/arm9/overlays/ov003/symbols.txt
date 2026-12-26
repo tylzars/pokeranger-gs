@@ -2239,8 +2239,8 @@ _ZTS19CCaptureRewardState kind:data(byte[22]) addr:0x0211c3ec weak
 _ZTV19CCaptureRewardState kind:data(any) addr:0x0211c404
 __FUNCTION__$7347 kind:data(byte[5]) addr:0x0211c424 local
 __FUNCTION__$7388 kind:data(byte[9]) addr:0x0211c42c local
-_ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
-_ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
+_ZTI19CCaptureResultState kind:data(any) addr:0x0211c438
+_ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
 @7510 kind:data(byte[23]) addr:0x0211c47c local
 __FUNCTION__$6525 kind:data(byte[9]) addr:0x0211c494 local
@@ -2279,8 +2279,8 @@ _ZTV26CCommuCaptureCommandManage kind:data(any) addr:0x0211c808
 _ZTI19CCommuCapturePlayer kind:data(any) addr:0x0211c828
 _ZTS19CCommuCapturePlayer kind:data(byte[22]) addr:0x0211c834
 _ZTV19CCommuCapturePlayer kind:data(any) addr:0x0211c84c
-_ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898 weak
-_ZTI9CSkyScene kind:data(any) addr:0x0211c8a4 weak
+_ZTS9CSkyScene kind:data(byte[11]) addr:0x0211c898
+_ZTI9CSkyScene kind:data(any) addr:0x0211c8a4
 __FUNCTION__$7306 kind:data(byte[13]) addr:0x0211c8b0 local
 __FUNCTION__$7314 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
@@ -2407,14 +2407,13 @@ _ZTV17CSkyCapturePlayer kind:data(any) addr:0x0211d908
 _ZTI18CSkyCapturePokemon kind:data(any) addr:0x0211d954 weak
 _ZTS18CSkyCapturePokemon kind:data(byte[21]) addr:0x0211d960 weak
 _ZTV18CSkyCapturePokemon kind:data(any) addr:0x0211d978
-data_ov003_0211d980 kind:data(any) addr:0x0211d980
 _ZTI18CSkyCaptureContext kind:data(any) addr:0x0211d9fc weak
-__FUNCTION__$7639 kind:data(byte[19]) addr:0x0211da08 local
+__FUNCTION__$7665 kind:data(byte[19]) addr:0x0211da08 local
 _ZTS18CSkyCaptureContext kind:data(byte[21]) addr:0x0211da1c weak
 data_ov003_0211da34 kind:data(any) addr:0x0211da34
 data_ov003_0211da4c kind:data(any) addr:0x0211da4c
 _ZTV18CSkyCaptureContext kind:data(any) addr:0x0211db24
-@7793 kind:data(byte[22]) addr:0x0211db84 local
+@7819 kind:data(byte[22]) addr:0x0211db84 local
 _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc

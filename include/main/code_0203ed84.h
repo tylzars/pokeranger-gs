@@ -7,18 +7,10 @@
 class IDrawableListener;
 struct UnkStruct_0203f8b4;
 struct Unk0203fb18Y;
-struct Unk0203f0bc;
 struct Unk0203f3fcZ;
 struct Unk0203f478B;
 struct Unk0203f4a8;
 struct Unk020400f8B;
-
-struct Unk0203f0bc {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct UnkS32x2 mUnk_0c[256];
-    /* 80c */ u8 pad_80c[0x3fc];
-    /* c08 */ s32 mUnk_c08;
-};
 
 struct Unk0203f3fcZ {
     /* 0 */ s32 pad_00[1];

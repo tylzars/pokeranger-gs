@@ -364,7 +364,7 @@ void CFieldActor::func_v2(s32 a1) {
             }
         }
         mUnk_5b0[i]->func_v10(&v5);
-        func_ov002_020db2ac((struct Unk02012e70 *) &v6->mUnk_22fc, (s32) mUnk_5b0[i], 1);
+        v6->mUnk_22fc.func_ov002_020db2ac((UnkStruct_02051784 *) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
                 if (func_ov002_020d9e58((CFieldContext *) v6, *(struct UnkS32x2 *) &v5)) {

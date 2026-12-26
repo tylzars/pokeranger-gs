@@ -3,11 +3,11 @@
 #include "unk_plain_types.h"
 #include "main/code_0205f000.h"
 #include "types.h"
+struct Unk020bd358;
 
 struct Unk02002960Z;
 struct Unk0205cde0;
 class Unk020bd32c;
-struct Unk0205ebd4;
 struct Unk0205f0d0Z;
 struct Unk0205f4b0;
 class UnkStruct_02016094;
@@ -47,11 +47,6 @@ struct Unk02002960Z {
     /* 66a */ u16 mUnk_66a;
 };
 
-struct Unk0205ebd4 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0205f0d0Z {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mUnk_08;
@@ -80,9 +75,6 @@ void func_0205ea50(s32 a0, s32 a1);
 void func_0205eb48(Unk020bd32c *a0);
 void func_0205eb50(void);
 s32 func_0205eb90(void);
-void func_0205ebd4(struct Unk0205ebd4 *a0);
-void func_0205ee54(struct Unk0205ebd4 *a0, s32 a1, s32 a2);
-s32 func_0205ef30(void *a0, s32 a1);
 void func_0205f0d0(u8 *a0);
 struct UnkS32x4 *func_0205f3e4(u32 a0);
 s32 func_0205f3fc(s32 a0);

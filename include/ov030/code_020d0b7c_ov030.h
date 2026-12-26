@@ -21,8 +21,6 @@ class UnkStruct_0201fd68;
 class CSignMemoListState;
 struct Unkov030_020d05e0;
 struct Unkov030_020d0f5c;
-struct Unkov030_020d1ecc;
-struct Unkov030_020d1f18W;
 struct Unkov030_020d1f18Z;
 struct Unkov030_020d226cX;
 struct Unkov030_020d4494B;
@@ -31,7 +29,6 @@ struct Unkov030_020d4fa0Z;
 struct Unkov030_020d5038;
 struct Unkov030_020d5294Y;
 struct Unkov030_020d5294Z;
-struct Unkov030_020d5384;
 
 inline CFieldCaptureLine::~CFieldCaptureLine() {}
 
@@ -52,6 +49,7 @@ class CSignMemoWindow : public CSignMemoObject, public CG2DCell {
 public:
     CSignMemoWindow();
     virtual ~CSignMemoWindow();
+    void func_ov030_020d5384();
 
     /* cc8 */ s32 mUnk_cc8;
     /* ccc */ s32 mUnk_ccc;
@@ -186,6 +184,7 @@ public:
     void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov030_020d1ad0();
     s32 func_ov030_020d226c(struct Unkov030_020d05e0 *a1);
+    void func_ov030_020d1ecc(s32 a1);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;
@@ -207,35 +206,9 @@ public:
     /* 1b204 */ s32 mUnk_1b204;
 };
 
-struct Unkov030_020d5384 {
-    /* 000 */ u8 pad_00[0xcc8];
-    /* cc8 */ s32 mUnk_cc8;
-    /* ccc */ u8 pad_ccc[0x24];
-    /* cf0 */ CNCLRFile mUnk_cf0;
-    /* d0c */ u8 pad_d0c[0x44];
-};
-
-struct Unkov030_020d1ecc {
-    /* 00000 */ u8 pad_00[0xc50];
-    /* 00c50 */ struct Unkov030_020d5384 mUnk_c50[31];
-    /* 1a900 */ u8 pad_1a900[0x8ec];
-    /* 1b1ec */ s32 mUnk_1b1ec;
-};
-
 struct Unkov030_020d1f18Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 pad_04[851];
-};
-
-struct Unkov030_020d1f18W {
-    /* 00000 */ s32 pad_00[1571];
-    /* 0188c */ struct Unkov030_020d1f18Z mUnk_188c[30];
-    /* 1a7ec */ s32 pad_1a7ec[309];
-    /* 1acc0 */ CBGText mUnk_1acc0;
-    /* 1ad0c */ CBGText mUnk_1ad0c;
-    /* 1ad58 */ u8 pad_1ad58[0x494];
-    /* 1b1ec */ s32 mUnk_1b1ec;
-    /* 1b1f0 */ s32 mUnk_1b1f0;
 };
 
 struct Unkov030_020d4fa0Z {

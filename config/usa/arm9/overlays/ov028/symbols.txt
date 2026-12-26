@@ -401,8 +401,8 @@ __sinit_ov028_020dcd60 kind:function(arm,size=0x2c) addr:0x020dcd60
 .p__sinit_ov028_020dcd08 kind:data(word) addr:0x020dcdb0
 .p__sinit_ov028_020dcd34 kind:data(word) addr:0x020dcdb4
 .p__sinit_ov028_020dcd60 kind:data(word) addr:0x020dcdb8
-_ZTI10CDemoScene kind:data(any) addr:0x020dcdc0 weak
-_ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc weak
+_ZTI10CDemoScene kind:data(any) addr:0x020dcdc0
+_ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc
 __FUNCTION__$6897 kind:data(byte[13]) addr:0x020dcddc local
 __FUNCTION__$6908 kind:data(byte[16]) addr:0x020dcdec local
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
