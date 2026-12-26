@@ -128,7 +128,7 @@ static inline u32 func_ov027_020e44a8_inline() {
     return data_ov027_020eabdc;
 }
 
-static inline s32 *func_ov027_020e44a8_inline2() {
+inline s32 *func_ov027_020e44a8_inline2() {
     s32 *v1 = (s32 *) operator new(0x3fc);
 
     if (!v1) {
@@ -237,7 +237,3 @@ struct Unkov027_020dfe50 *func_ov027_020e4a28(Unkov027_020dfe50 *a0) {
     return a0;
 }
 
-const s32 data_ov027_020ea2ec[28] = {
-    -0xf0, 0x28, -0xf0, 0x48, -0xf0, 0x68, -0xf0, 0x88, 0x100, 0x28, 0x100, 0x48,  0x100, 0x68,
-    0x100, 0x88, 0x10,  0x28, 0x10,  0x48, 0x10,  0x68, 0x10,  0x88, 0x10,  -0x18, 0x10,  0xc0,
-};
