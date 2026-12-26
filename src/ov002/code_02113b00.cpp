@@ -204,11 +204,11 @@ void CCommuWaitingRoom::LoadResource() {
     func_020226a8();
 }
 
-s32 func_ov002_02114418(CCommuWaitingRoom *a0) {
-    a0->LoadResource();
-    a0->mUnk_08 = 1;
-    a0->mUnk_20->mUnk_20 = 1;
-    return 1;
+BOOL CCommuWaitingRoom::func_v11() {
+    LoadResource();
+    mUnk_08 = 1;
+    mUnk_20->mUnk_20 = 1;
+    return TRUE;
 }
 
 s32 CCommuWaitingRoom::func_v2() {

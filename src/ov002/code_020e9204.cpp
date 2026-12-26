@@ -208,9 +208,9 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
         sp10.mUnk_00 = v3->mUnk_00 + x;
         sp10.mUnk_04 = v3->mUnk_04 + y;
         v13 = 1;
-        if (func_ov002_020eaec8(&data_ov002_0212981c, (Unk020031ac *) &a1->mUnk_b4, (Unk020031ac *) &sp10, 0x7000, 0,
+        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) &a1->mUnk_b4, (Unk020031ac *) &sp10, 0x7000, 0,
                                 v13) == 0 &&
-            ((s32(*)(...)) func_ov002_020eaec8)(&data_ov002_0212981c, v3, &sp10, 0x7000, 0, v13) == 0) {
+            data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) v3, (Unk020031ac *) &sp10, 0x7000, 0, v13) == 0) {
             a0->mUnk_114 = 0;
             func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, (struct UnkS32x2 *) &sp10);
             func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v3);

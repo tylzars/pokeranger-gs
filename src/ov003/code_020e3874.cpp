@@ -98,7 +98,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             if ((mUnk_94 & 1) && b != 0 && (b->mUnk_94 & 1)) {
                 s32 c[2];
                 mUnk_170.func_02052954((Unk020031ac *) c);
-                if (b->mUnk_170.func_ov003_020e5e70(c) == 0) {
+                if (b->mUnk_170.func_ov003_020e5e70((struct Unk02052954_2 *) c) == 0) {
                     if (mUnk_159 == 1) {
                         func_ov003_020dfa94(this);
                         func_ov003_020dfa94(b);
@@ -156,7 +156,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             s32 c = a2->mUnk_00_2[3];
             func_ov003_020ec630((struct Unkov003_020ec630X *) mUnk_33ac, mUnk_1f);
             func_ov003_020ec748((struct Unkov003_020ec24cW *) mUnk_33ac, (struct Unkov003_020ec24cW *) b, c);
-            if (func_ov003_020d40cc(mUnk_44c8) != 0) {
+            if (mUnk_44c8->func_ov003_020d40cc() != 0) {
                 func_ov003_020e0990();
                 if (mUnk_98.mUnk_51 == 1) {
                     mUnk_98.mUnk_51 = 2;
@@ -169,7 +169,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020e3fb4(a2);
             break;
         case 0x8a:
-            if (func_ov003_020d40cc(mUnk_44c8) == 0) {
+            if (mUnk_44c8->func_ov003_020d40cc() == 0) {
                 CCapturePokemonManage *b = data_ov003_0211e22c;
                 if (b->func_ov003_020f3b38() == 0) {
                     return 0;
@@ -200,7 +200,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020e49e8((struct Unkov003_020e49e8Z **) mUnk_44c0, a2->mUnk_00_2[0], 0, a2->mUnk_00_2[1]);
             return 1;
         case 0x8d:
-            func_ov003_020e413c(a2);
+            func_ov003_020e413c((Unkov003_020eb170B *) a2);
             break;
         case 0x8e:
             func_ov003_020e433c(a2);

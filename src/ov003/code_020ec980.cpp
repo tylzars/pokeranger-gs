@@ -380,7 +380,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
     if (a0->mUnk_04 != 0) {
         return;
     }
-    if (func_ov003_020d40cc(data_ov003_0211e224)) {
+    if (data_ov003_0211e224->func_ov003_020d40cc()) {
         func_0200b0dc(a0->mUnk_40, 0x1ab6);
         func_0200b0dc(a0->mUnk_5c, 0x1ab7);
         func_0200b0dc(a0->mUnk_08, 0x1ab8);
@@ -399,7 +399,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
                 v3 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2->mUnk_29a);
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
-                if (!func_ov003_020d40cc(data_ov003_0211e224) && v4 == 0x11) {
+                if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == 0x11) {
                     v4 = 3;
                 }
                 func_0200b0dc(&v2->mUnk_3c, (v5 << 2) + 0xe7a);

@@ -308,7 +308,6 @@ struct Unkov002_020d31d4C {
 struct Unkov002_020d337cY;
 struct Unkov002_020d337cW;
 class CFieldScene;
-s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2);
 
 struct Unkov002_020f4670 {
     /* 000 */ u8 pad_00[0x698];

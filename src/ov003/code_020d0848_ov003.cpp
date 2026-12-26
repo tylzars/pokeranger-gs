@@ -99,7 +99,7 @@ void CCaptureCommandManage::func_ov003_020d0990() {
             return;
         }
         n = 1;
-        if (func_ov003_020d40cc(mUnk_dc) != 0) {
+        if (mUnk_dc->func_ov003_020d40cc() != 0) {
             n = 8;
         }
         for (i = 0; i < n; i++) {
@@ -112,12 +112,12 @@ void CCaptureCommandManage::func_ov003_020d0990() {
                 } else {
                     mUnk_38[i].mUnk_08 &= ~0x80;
                 }
-                if (func_ov003_020d40cc(mUnk_dc) == 0 && func_ov003_020d1824(i) != 0) {
+                if (mUnk_dc->func_ov003_020d40cc() == 0 && func_ov003_020d1824(i) != 0) {
                     mUnk_38[i].mUnk_08 |= 0x40;
                     mUnk_38[i].mUnk_0a = func_ov003_020d179c(i);
                 }
                 if (mUnk_100[i] != 0) {
-                    if (func_ov003_020d40cc(mUnk_dc) != 0 || mUnk_100[i] == 7) {
+                    if (mUnk_dc->func_ov003_020d40cc() != 0 || mUnk_100[i] == 7) {
                         mUnk_38[i].mUnk_07 = 1;
                         if (mUnk_e0[i] < 0x270f) {
                             mUnk_38[i].mUnk_00 = mUnk_e0[i];
@@ -400,7 +400,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
     }
     if (v1->mUnk_01 < 0xc0) {
         v8 = &mUnk_08[v1->mUnk_00];
-        v9 = func_ov003_020d40cc(mUnk_dc);
+        v9 = mUnk_dc->func_ov003_020d40cc();
         if (v9 || v1->mUnk_01 != 0x8d) {
             v4 = (v8->mUnk_02 & 7) + 1;
             if (v4 == 8) {
@@ -469,7 +469,7 @@ void CCaptureCommandManage::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6
     if (v6 != v3->mUnk_1e8) {
         mUnk_100[a1] = 7;
     }
-    if (!func_ov003_020d40cc(mUnk_dc)) {
+    if (!mUnk_dc->func_ov003_020d40cc()) {
         return;
     }
     v2->mUnk_09 = a5;

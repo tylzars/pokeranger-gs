@@ -320,7 +320,7 @@ void func_ov003_020e6fc4(Unkov003_020e6f5c_14 *a0, s32 a1) {
     a0->mUnk_174 = v1;
     v2 = a1;
     a0->mUnk_1e4.mUnk_14 = a0->mUnk_00;
-    if (!func_ov003_020d40cc(data_ov003_0211e224)) {
+    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
         v2 = 0;
     }
     switch (v2) {

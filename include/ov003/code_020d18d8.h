@@ -613,7 +613,6 @@ extern CCaptureBG data_020b7b38;
 extern class CCaptureCommandManage data_ov003_0211df3c;
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
-void func_ov003_020d3254(CCaptureContext *a0);
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
 void func_ov003_020d3724(void *a0, s32 a1);
 void func_ov003_020d37a4(CCaptureContext *a0, s32 a1, void *a2);
@@ -684,7 +683,6 @@ struct Unkov003_020d42f4Z {
 s32 func_ov003_020d3f24(CCaptureContext *a0, struct Unkov003_020d1578B *a1);
 void func_ov003_020d3fd8(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
-BOOL func_ov003_020d40cc(CCaptureContext *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
 s32 func_ov003_020d4110(CCaptureContext *a0);
 void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);

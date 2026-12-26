@@ -297,5 +297,5 @@ void CCommuTextPrimitive::func_v9(struct UnkS32x2 a1) {
 
 void CCommuTextPrimitive::func_ov002_021131b0(s32 *a1) {
     mUnk_10 = (s32) func_020010ec(0x40, 4);
-    func_ov002_021131dc(a1);
+    func_ov002_021131dc((struct Unkov002_021131dc *) a1);
 }

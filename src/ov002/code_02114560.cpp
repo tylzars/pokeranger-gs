@@ -269,7 +269,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
         m->func_v9(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
             if (data_ov002_0212c838.func_02012dd0(v13)->mUnk_04_0 != 0) {
-                func_ov002_020eab1c(func_v39(v13), a1);
+                (func_v39(v13))->func_ov002_020eab1c(a1);
             }
         }
         mUnk_237c->func_v6(a1);
@@ -277,7 +277,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
         if (v15) {
             v15->func_v5();
         }
-        ::func_ov002_020d5920(this, a1);
+        func_ov002_020d5920(a1);
     }
     v17 = func_v21(-1);
     v16 = mUnk_2184;
@@ -545,7 +545,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         q->mUnk_7c0 = &mUnk_b0;
     } else {
         func_ov002_0210b994((struct Unkov002_0210b994Z *) q, a1);
-        func_ov002_0210b9d0((CCommuPlayer *) q);
+        ((CCommuPlayer *) q)->func_ov002_0210b9d0();
     }
 
     struct UnkS32x3 *e = mUnk_5798[a1];

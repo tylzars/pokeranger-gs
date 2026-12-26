@@ -18,9 +18,6 @@ struct Unkov002_020f80bcB {
     /* 0 */ struct Unkov002_020f80bcB *mUnk_00;
 };
 
-void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f7740(CFieldActor *a0);
-void func_ov002_020f7764(CFieldActor *a0, s32 a1, s32 a2);
-void func_ov002_020f79e4(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1);

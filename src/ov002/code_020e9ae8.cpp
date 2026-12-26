@@ -255,7 +255,7 @@ void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct UnkS32x4 *a1) {
         v17 = (s32) (((s64) v15 * v16 + 0x800) >> 12);
         sp8.mUnk_00 = a1->mUnk_00 + v14;
         sp8.mUnk_04 = a1->mUnk_04 + v17;
-        if (func_ov002_020eaec8(&data_ov002_0212981c, (Unk020031ac *) a1, (Unk020031ac *) &sp8, (s32) a0->mUnk_140, 0,
+        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) a1, (Unk020031ac *) &sp8, (s32) a0->mUnk_140, 0,
                                 (s32) 1) == 0) {
             a0->mUnk_124 = v14;
             a0->mUnk_128 = v17;

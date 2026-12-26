@@ -268,7 +268,7 @@ void func_ov003_020eb748(struct Unkov003_020eaf6cY *a0) {
         v1 = a0->mUnk_f4;
         (*v1)->mUnk_24(v1);
     }
-    if (func_ov003_020d40cc(data_ov003_0211e224) != 0) {
+    if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         func_ov003_020eafa0((struct Unkov003_020ea56cV *) a0);
         return;
     }

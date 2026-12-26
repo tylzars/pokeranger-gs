@@ -94,7 +94,7 @@ CCaptureNormalState data_ov003_0212250c;
 extern CCapturePokemonManage *data_ov003_0211e22c;
 
 void CCaptureNormalState::Init(CCaptureContext *a1) {
-    if (func_ov003_020d40cc(a1) != 0) {
+    if (a1->func_ov003_020d40cc() != 0) {
         func_ov003_020ed230((Unkov003_020ed230 *) &data_ov003_0211e6a4);
     }
     mUnk_04 = 0;
@@ -114,7 +114,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
     switch (mUnk_04) {
         case 0:
             if (a1->mUnk_2b >= 1u) {
-                if (func_ov003_020d40cc(a1) != 0) {
+                if (a1->func_ov003_020d40cc() != 0) {
                     if (data_020b61b0.func_02022610(1) != 0) {
                         if (data_020b61b0.func_02022664(1) != 0) {
                             data_020b61b0.func_020224f0(0, 8, 0);
@@ -136,9 +136,9 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             }
             break;
         case 1:
-            if (func_ov003_020d40cc(a1) != 0) {
+            if (a1->func_ov003_020d40cc() != 0) {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && a1->func_ov003_020d40fc() != 0) {
+                    if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
                     }
                     v1->func_ov003_020f3e94(1);
@@ -149,7 +149,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                 }
             } else {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && a1->func_ov003_020d40fc() != 0) {
+                    if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
                     }
                     v1->func_ov003_020f3e94(1);
@@ -176,12 +176,12 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
         } else if (func_ov003_020e4ecc((struct Unkov003_020e4d80Z **) v2) != 0) {
             a1->func_ov003_020d3d80(3);
             return 1;
-        } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
+        } else if (a1->func_ov003_020d40cc() == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
             a1->func_ov003_020d3d80(6);
             return 1;
-        } else if (func_ov003_020d40cc(a1) != 0 && v1->func_ov003_020f3ef4() != 0) {
+        } else if (a1->func_ov003_020d40cc() != 0 && v1->func_ov003_020f3ef4() != 0) {
             a1->func_ov003_020d3d80(0xc);
-        } else if (func_ov003_020d40cc(a1) != 0 && v1->func_ov003_020f3fa0() != 0) {
+        } else if (a1->func_ov003_020d40cc() != 0 && v1->func_ov003_020f3fa0() != 0) {
             a1->func_ov003_020d3d80(0xc);
         }
     }

@@ -141,9 +141,10 @@ public:
     virtual void func_v8() {}
     virtual void InitGraphics() {}
     virtual void LoadResource() {}
-    virtual void func_v11() {
+    virtual BOOL func_v11() {
         LoadResource();
         mUnk_08 = 1;
+        return TRUE;
     }
 
     virtual void ReleaseResource() {}

@@ -58,8 +58,8 @@ class CCapturePlayer : public CCapturePlayerData {
 public:
     void func_ov003_020de234();
     void func_ov003_020de400();
-    void func_ov003_020de60c();
-    void func_ov003_020deff8(s32 a1);
+    s32 func_ov003_020de60c();
+    s32 func_ov003_020deff8(s32 a1);
     void func_ov003_020df100(s32 a1);
     void func_ov003_020df904(s32 a1);
     void func_ov003_020dfb58(s32 a1, s32 a2, s32 a3);
@@ -80,7 +80,7 @@ public:
     void func_ov003_020e34f8();
     s32 func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2);
     void func_ov003_020e3fb4(union Unkov003_020e3874 *a1);
-    void func_ov003_020e413c(union Unkov003_020e3874 *a1);
+    s32 func_ov003_020e413c(Unkov003_020eb170B *a1);
     void func_ov003_020e433c(union Unkov003_020e3874 *a1);
     s32 func_ov003_020e5cec(void *a1, s32 a2);
     s32 func_ov003_020e5dec();

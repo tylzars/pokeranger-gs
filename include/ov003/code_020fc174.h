@@ -125,5 +125,4 @@ struct Unkov003_020fd260 {
 
 extern u8 data_ov003_0211c504[];
 
-s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0);
 void func_ov003_020fcbec(CCaptureIntrusionState *a0);

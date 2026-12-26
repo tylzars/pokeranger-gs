@@ -25,5 +25,4 @@ struct Unkov003_020e16d0W {
 
 void func_ov003_020e12f8(CCapturePlayer *a0);
 s32 func_ov003_020e13e4(CCapturePlayer *a0);
-s32 func_ov003_020e1a78(CCapturePlayer *a0, struct UnkS32x3 *a1);
 s32 func_ov003_020e1b34(CCapturePlayer *a0);

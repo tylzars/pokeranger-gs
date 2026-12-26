@@ -292,7 +292,7 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
     p1->mUnk_1f48->func_ov002_021068a8(3, 1, 1, 0);
     data_020bd32c.func_0205daf4(
         (data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
-    func_ov002_020f7764((CFieldActor *) p2, 0x21f, 0xb4);
+    ((CFieldActor *) p2)->func_ov002_020f7764(0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
     data_ov002_021298b0.func_ov002_020ecc30(&p2->mUnk_824);
 }
@@ -316,7 +316,7 @@ void CFieldEnemyPokemonState::func_v5(s32 a1, s32 a2) {
 }
 
 void CFieldEnemyPokemonState::func_v7(s32 a1, struct Unkov002_020f9ff8 *a2) {
-    func_ov002_020f9ff8((CFieldPokemon *) a2);
+    ((CFieldPokemon *) a2)->func_ov002_020f9ff8();
 }
 
 void CFieldEnemyPokemonState::func_v8() {

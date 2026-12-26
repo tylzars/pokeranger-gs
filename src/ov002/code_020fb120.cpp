@@ -818,7 +818,7 @@ void func_ov002_020fc708(CFieldWildPokemon *a0, s32 a1) {
                 return;
             }
             for (v11 = 0; v11 < v1->func_ov002_020da0e0(); v11++) {
-                func_ov002_020ff110(a0, v11, a0->mUnk_838->mUnk_44);
+                a0->func_ov002_020ff110(v11, a0->mUnk_838->mUnk_44);
             }
             if ((a0->mUnk_838->mUnk_1c == 0 ? a0->mUnk_bc8 <= 0 : a0->func_v13() == 0) == 0) {
                 return;

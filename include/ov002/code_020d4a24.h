@@ -87,4 +87,3 @@ struct UnkStruct_020eb058 *func_ov002_020d4ccc(void);
 class CFieldPartyNpcManage *func_ov002_020d4cd8(void);
 
 void func_0200befc(void *a0);
-void func_ov002_020d4ae8(CFieldContext *a0, struct Unk020d4140B *a1);

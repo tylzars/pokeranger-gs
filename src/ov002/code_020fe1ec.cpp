@@ -595,7 +595,7 @@ void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, s32 a3, s
     func_ov002_020feddc((s32) a0, *(Unk020031ac *) v6, a0->mUnk_124, a1, a2, (UnkS32x2 *) a3, a4);
 }
 
-s32 func_ov002_020ff110(CFieldWildPokemon *self, s32 a1, s32 a2) {
+s32 CFieldWildPokemon::func_ov002_020ff110(s32 a1, s32 a2) {
     CFieldContext *v1;
     CFieldPlayer *v2;
     Unk020031ac *v3;
@@ -611,14 +611,14 @@ s32 func_ov002_020ff110(CFieldWildPokemon *self, s32 a1, s32 a2) {
     if (v2->mUnk_840 == 0) {
         v3 = v2->func_v11();
         struct Unk020031ac w = *v3;
-        v6 = self->func_v11();
+        v6 = func_v11();
         v7 = w.mUnk_00 - v6->mUnk_00;
         w.mUnk_00 = v7;
         v8 = w.mUnk_04 - v6->mUnk_04;
         w.mUnk_04 = v8;
         v9 = func_02003108(v7, v8);
-        v10 = self->mUnk_838->mUnk_22;
-        v11 = v2->mUnk_f0.mUnk_04 + v2->mUnk_f0.mUnk_08 - (self->mUnk_f0.mUnk_04 + self->mUnk_f0.mUnk_08);
+        v10 = mUnk_838->mUnk_22;
+        v11 = v2->mUnk_f0.mUnk_04 + v2->mUnk_f0.mUnk_08 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
         if (v9 <= v10 << 0xc && func_02003228(v11) < 0x20000) {
             if (v2->func_v34(w.mUnk_00, v8, 0x14, a2, 0x1e, 0x10) != 0) {
                 data_020b617c.func_0202208c(0x1d);

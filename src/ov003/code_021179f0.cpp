@@ -183,7 +183,7 @@ s32 CSkyGameScene::func_v2() {
     func_ov003_02117db0(mUnk_14, 0);
 }
 
-s32 func_ov003_02117db0(CSkyGameScene *a0, CSkyContext *a1) {
+s32 CSkyGameScene::func_ov003_02117db0(CSkyContext *a1, s32 a2) {
     CSkyState *v1;
     s32 v2;
     CSkyState *v3;
@@ -193,31 +193,31 @@ s32 func_ov003_02117db0(CSkyGameScene *a0, CSkyContext *a1) {
     CSkyState *v8;
     s32 v9;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     v2 = -2;
     if (v1) {
         v1->func_v6(a1, 1);
     }
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     if (v3) {
         v3->Proc(a1, 1);
     }
     a1->func_v1(1);
-    v4 = a0->mUnk_10;
+    v4 = mUnk_10;
     if (v4) {
         v4->func_v2(a1, 1);
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
         v6 = a1->func_v6(v5);
-        v7 = a0->mUnk_10;
+        v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {
                 v7->func_v5(a1);
             }
-            a0->mUnk_10 = v6;
+            mUnk_10 = v6;
             a1->mUnk_e40 = v5;
-            v8 = a0->mUnk_10;
+            v8 = mUnk_10;
             if (v8) {
                 v8->func_v0((CStaffrollContext *) a1);
             }

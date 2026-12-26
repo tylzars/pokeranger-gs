@@ -34,10 +34,12 @@ struct Unkov002_02100678Z {
 
 s32 func_ov002_020ffbb0(s32 a0);
 s32 func_ov002_020ffbc8(s32 a0);
-s32 func_ov002_021005e0(CFieldPlayer *a0);
+s32 func_ov002_020ffc84(struct CFieldPokemonScriptManage *a0, s32 a1, s32 a2);
+struct ScriptBlock *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1);
 void func_ov002_02100678(struct Unkov002_02100678Y *a0);
 
-void func_ov002_02100188(CFieldPlayer *a0, s32 a1);
+void func_ov002_020ffb2c(struct CFieldPokemonScriptManage *a0);
+s32 func_ov002_020ffbe0(struct CFieldPokemonScriptManage *a0);
 
 struct UnkStruct_020ffbc8 {
     UnkStruct_020ffbc8();

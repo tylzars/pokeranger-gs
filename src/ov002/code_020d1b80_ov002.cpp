@@ -379,7 +379,7 @@ s32 CFieldScene::func_v2() {
              ->mUnk_00[((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_04])
             ->mUnk_2c = c;
         data_020b4da4.func_0201d5b4();
-        r = ::func_ov002_020d337c(this, mUnk_14, 0);
+        r = func_ov002_020d337c(mUnk_14, 0);
     } else {
         data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
     }
@@ -459,7 +459,7 @@ static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
     p->mUnk_28 = a0.mUnk_04;
 }
 
-s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
+s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2) {
     s32 v2;
     CFieldState *v3;
     CFieldState *v4;
@@ -486,17 +486,17 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
     a1->mUnk_2340 = 0;
     a1->mUnk_2334.mUnk_00_7 = 0;
     a1->mUnk_2344 = 0;
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     if (v3) {
         v3->func_v5(a1, v1);
     }
     a1->func_ov002_020d5170(v1);
-    v4 = a0->mUnk_10;
+    v4 = mUnk_10;
     if (v4) {
         v4->Proc(a1, v1);
     }
     a1->func_v4(v1, (UnkStruct_020422a4 *) a2);
-    v5 = a0->mUnk_10;
+    v5 = mUnk_10;
     if (v5) {
         v5->func_v2(a1, v1);
     }
@@ -508,14 +508,14 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
         v7 = (CFieldState *) a1->func_v14(v6);
         v8 = v7;
         if (v8) {
-            v7 = a0->mUnk_10;
+            v7 = mUnk_10;
             if (v8 != v7) {
                 if (v7) {
                     v7->func_v4(a1);
                 }
-                a0->mUnk_10 = v8;
+                mUnk_10 = v8;
                 a1->mUnk_1f14 = v6;
-                v9 = a0->mUnk_10;
+                v9 = mUnk_10;
                 if (v9) {
                     v9->func_v0(a1);
                 }

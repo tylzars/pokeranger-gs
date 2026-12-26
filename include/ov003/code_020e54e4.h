@@ -16,7 +16,6 @@ s32 func_ov003_020e6070(CCaptureStylerLine *a0, struct UnkS32x2 *a1);
 void func_ov003_020e60dc(s32 a0);
 
 struct Unk02052954_2;
-s32 func_ov003_020e5e70(CCaptureStylerLine *a0, struct Unk02052954_2 *a1);
 
 struct Unkov003_020df9b0;
 struct Unkov003_020e5ff8B;

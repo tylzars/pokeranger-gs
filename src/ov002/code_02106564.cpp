@@ -230,37 +230,37 @@ void CFieldUpper::func_ov002_02106884() {
     }
 }
 
-void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020011cc *v3;
     s32 v4;
     UnkStruct_020b61b0 *v5;
 
-    a0->mUnk_14 = 0;
+    mUnk_14 = 0;
     if (a2 != 0) {
-        a0->mUnk_1c = 1;
-        a0->mUnk_14 = 0;
+        mUnk_1c = 1;
+        mUnk_14 = 0;
     } else {
-        a0->mUnk_1c = 0;
-        a0->mUnk_14 = 0;
+        mUnk_1c = 0;
+        mUnk_14 = 0;
     }
     if (a3 != 0) {
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     } else {
-        if (a1 == a0->mUnk_08 || a0->mUnk_10 == 2) {
+        if (a1 == mUnk_08 || mUnk_10 == 2) {
             return;
         }
     }
-    a0->mUnk_08 = a1;
+    mUnk_08 = a1;
     if (a4 != 0) {
         v3 = &data_020aa0c8;
         v4 = v3->mUnk_1c;
         v3->func_02000ff0(1);
-        func_ov002_02106970(a0, 1);
+        func_ov002_02106970(this, 1);
         data_020aa0c8.func_02000ff0(v4);
         return;
     }
-    a0->mUnk_10 = 1;
-    if (a0->mUnk_18 == 0) {
+    mUnk_10 = 1;
+    if (mUnk_18 == 0) {
         return;
     }
     v5 = &data_020b61b0;
@@ -336,7 +336,7 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     return 0;
 }
 
-void func_ov002_02106b74(CFieldUpper *a0) {
+void CFieldUpper::func_ov002_02106b74() {
     s32 v1;
     UnkStruct_020b61b0 *v2;
     s32 v3;
@@ -344,7 +344,7 @@ void func_ov002_02106b74(CFieldUpper *a0) {
     CUpperScreenBase *v5;
     CUpperScreenBase *v6;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     v2 = &data_020b61b0;
     switch (v1) {
         case 0:
@@ -353,51 +353,51 @@ void func_ov002_02106b74(CFieldUpper *a0) {
             if (v2->func_02022664(1) != 0) {
                 return;
             }
-            v3 = func_ov002_02106970(a0, 0) != 0 ? 3 : 2;
-            a0->mUnk_10 = v3;
-            a0->mUnk_08 = 0;
+            v3 = func_ov002_02106970(this, 0) != 0 ? 3 : 2;
+            mUnk_10 = v3;
+            mUnk_08 = 0;
             return;
         case 2:
         case 3:
             switch (v1) {
                 case 2:
-                    v4 = a0->mUnk_0c;
+                    v4 = mUnk_0c;
                     if (v4->func_v5() == 0) {
                         return;
                     }
                     break;
                 case 3:
-                    v5 = a0->mUnk_0c;
+                    v5 = mUnk_0c;
                     if (v5->func_v13() == 0) {
                         return;
                     }
                     break;
             }
-            if (a0->mUnk_08 != 0) {
-                a0->mUnk_10 = 1;
+            if (mUnk_08 != 0) {
+                mUnk_10 = 1;
                 return;
             }
-            v6 = a0->mUnk_0c;
+            v6 = mUnk_0c;
             v6->func_v2();
-            if (a0->mUnk_18 == 0) {
-                a0->mUnk_10 = 0;
+            if (mUnk_18 == 0) {
+                mUnk_10 = 0;
                 return;
             }
-            a0->mUnk_10 = 4;
+            mUnk_10 = 4;
             v2->func_020224f0(1, 0xa, 1);
             return;
         case 4:
             if (v2->func_02022664(1) == 0) {
-                a0->mUnk_10 = 0;
+                mUnk_10 = 0;
             }
             return;
     }
 }
 
-s32 func_ov002_02106ca0(CFieldUpper *a0) {
+s32 CFieldUpper::func_ov002_02106ca0() {
     s32 v1;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     switch (v1) {
         case 1:
         case 2:

@@ -248,10 +248,10 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->mUnk_1f64 = 0xcb2cf;
             }
             if (a1->mUnk_21b0) {
-                func_ov002_0210107c(a1->func_v11(-1));
+                (a1->func_v11(-1))->func_ov002_0210107c();
                 a1->func_v11(-1)->func_v5(1, 1);
                 a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-                func_ov002_020ea78c(&data_ov002_0212981c, a1->func_v11(-1)->func_v11());
+                data_ov002_0212981c.func_ov002_020ea78c(a1->func_v11(-1)->func_v11());
                 data_ov002_02129858.func_ov002_020eb454(a1->func_v11(-1)->func_v11());
                 func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_2e = -1;
                 *&a1->func_v11(-1)->mUnk_83c = -1;

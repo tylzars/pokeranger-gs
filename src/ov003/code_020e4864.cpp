@@ -195,7 +195,7 @@ void func_ov003_020e4a60(s32 *a0) {
 void func_ov003_020e4a8c(s32 *a0) {
     s32 v1;
 
-    v1 = func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+    v1 = ((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc();
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -205,7 +205,7 @@ void func_ov003_020e4a8c(s32 *a0) {
 void func_ov003_020e4abc(s32 *a0) {
     s32 v1;
 
-    v1 = func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+    v1 = ((CCaptureContext *) (*(s32 *) &data_ov003_0211e224))->func_ov003_020d40cc();
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -982,17 +982,17 @@ struct Unk02052954_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov003_020e5e70(CCaptureStylerLine *line, struct Unk02052954_2 *a1) {
+s32 CCaptureStylerLine::func_ov003_020e5e70(struct Unk02052954_2 *a1) {
     struct UnkS32x2 *v1;
     Unk020031ac sp0;
 
-    if (line->CLineBase::mUnk_08 == 0) {
+    if (CLineBase::mUnk_08 == 0) {
         return 0;
     }
-    if (line->mUnk_60 != 0) {
+    if (mUnk_60 != 0) {
         return 0;
     }
-    v1 = &line->mUnk_18[line->mUnk_0c];
+    v1 = &mUnk_18[mUnk_0c];
     sp0.mUnk_00 = a1->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_04 = a1->mUnk_04 - v1->mUnk_04;
     return sp0.func_020031ac() < 0x100000;
@@ -1114,7 +1114,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
         return;
     }
     v1 = mUnk_48;
-    if (!func_ov003_020d40cc(data_ov003_0211e224)) {
+    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
         v1 = 0;
     }
     switch (v1) {

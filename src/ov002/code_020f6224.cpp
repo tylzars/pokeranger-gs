@@ -458,10 +458,10 @@ void CFieldActor::func_v3() {
     }
 }
 
-void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2) {
-    a0->mUnk_7dc = a0->mUnk_7dc | 1;
-    a0->mUnk_7b6 = a1;
-    a0->mUnk_7b8 = a2;
+void CFieldActor::func_ov002_020f7724(s32 a1, s32 a2) {
+    mUnk_7dc = mUnk_7dc | 1;
+    mUnk_7b6 = a1;
+    mUnk_7b8 = a2;
 }
 
 void func_ov002_020f7740(CFieldActor *a0) {
@@ -470,11 +470,11 @@ void func_ov002_020f7740(CFieldActor *a0) {
     a0->mUnk_7b8 = 0x18;
 }
 
-void func_ov002_020f7764(CFieldActor *a0, s32 a1, s32 a2) {
-    a0->mUnk_7d4 = a1;
-    a0->mUnk_148.func_02011544(a1);
-    a0->mUnk_7d6 = 0;
-    a0->mUnk_7d8 = a2;
+void CFieldActor::func_ov002_020f7764(s32 a1, s32 a2) {
+    mUnk_7d4 = a1;
+    mUnk_148.func_02011544(a1);
+    mUnk_7d6 = 0;
+    mUnk_7d8 = a2;
 }
 
 void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
@@ -535,19 +535,19 @@ s32 CFieldActor::func_v22(struct Unk020031ac a1) {
     return 1;
 }
 
-void func_ov002_020f79e4(CFieldActor *a0, s32 a1, s32 a2) {
+void CFieldActor::func_ov002_020f79e4(s32 a1, s32 a2) {
     if (a2 > 1) {
-        a0->mUnk_7be = a0->mUnk_13c;
-        a0->mUnk_7bf = a1;
-        a0->mUnk_7ec = 0;
-        a0->mUnk_7ee = a2;
+        mUnk_7be = mUnk_13c;
+        mUnk_7bf = a1;
+        mUnk_7ec = 0;
+        mUnk_7ee = a2;
         return;
     }
-    a0->mUnk_7be = 0;
-    a0->mUnk_7bf = 0;
-    a0->mUnk_7ec = 0;
-    a0->mUnk_7ee = 0;
-    a0->mUnk_13c = a1;
+    mUnk_7be = 0;
+    mUnk_7bf = 0;
+    mUnk_7ec = 0;
+    mUnk_7ee = 0;
+    mUnk_13c = a1;
 }
 
 s32 CFieldActor::func_v24() {

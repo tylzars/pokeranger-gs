@@ -56,12 +56,12 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) {
+void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
     CTexture *v1 __attribute__((aligned(4)));
     struct Unkov002_02113460Y *v2;
     struct CommandListWriter sp14;
 
-    InitCommandList(&sp14, (void *) a0->mUnk_10, 0x20);
+    InitCommandList(&sp14, (void *) mUnk_10, 0x20);
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
@@ -79,8 +79,8 @@ void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) 
     AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
     AddCommandListColor(&sp14, a1->mUnk_20);
     AddCommandListEnd(&sp14);
-    a0->mUnk_14 = FinishCommandList(&sp14);
-    DC_FlushRange((const void *) a0->mUnk_10, 0x20);
+    mUnk_14 = FinishCommandList(&sp14);
+    DC_FlushRange((const void *) mUnk_10, 0x20);
 }
 
 void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) {

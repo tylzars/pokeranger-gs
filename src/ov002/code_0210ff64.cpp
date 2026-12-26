@@ -361,7 +361,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                             d->mUnk_894 = h;
                             d->func_v10(&h);
                             d->func_02010968(func_ov002_02110668_inline6(i));
-                            func_ov002_021005e0(d);
+                            d->func_ov002_021005e0();
                             break;
                         }
                         case 4: {
@@ -410,7 +410,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                             d->mUnk_894 = h;
                             d->func_v10(&h);
                             d->func_02010a04(1, 0);
-                            func_ov002_021005e0(d);
+                            d->func_ov002_021005e0();
                             func_ov002_0210b774((struct Unkov002_0210b774 *) d,
                                                 func_ov002_02110668_inline6(i) + 0x20000000);
                             break;

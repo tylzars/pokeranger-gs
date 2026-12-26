@@ -91,9 +91,6 @@ public:
     void func_ov003_020efe80(s32 a1);
     void func_ov003_020f0650(s32 a1);
     void func_ov003_020f209c(s32 a1);
-    void func_ov003_020f6d54(s32 a1);
-    void func_ov003_020f708c(s32 a1);
-    void func_ov003_020f7744(s32 a1);
     virtual ~CSkyCapturePokemon() {}
     virtual void func_v2(s32 a1);
 

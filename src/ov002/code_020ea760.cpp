@@ -133,7 +133,7 @@ struct Unkov002_020ea78cV {
     /* 804 */ struct Unkov002_020ea78cW *mUnk_804;
 };
 
-s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1) {
+s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
     s32 v1;
     struct Unkov002_020ea78cV *v4;
     struct Unkov002_020ea78cW *v5;
@@ -142,10 +142,10 @@ s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1) {
     Unk02012f04_2 sp8;
     Unk020031ac sp0;
 
-    a0->func_ov002_020eab28(a1);
-    a0->mUnk_14 = 1;
-    a0->mUnk_28 = 1;
-    func_02012f04(&sp8, a0);
+    func_ov002_020eab28(a1);
+    mUnk_14 = 1;
+    mUnk_28 = 1;
+    func_02012f04(&sp8, this);
     v1 = sp8.mUnk_04 >= 0;
     if (v1 == 0) {
         return v1;
@@ -209,35 +209,35 @@ void CFieldPartyManage::func_v6(s32 a1) {
     func_ov002_020eaa3c(a1);
 }
 
-void func_ov002_020ea974(CFieldPartyManage *a0) {
+void CFieldPartyManage::func_ov002_020ea974() {
     CFieldContext *v1;
     Unk020031ac *v3;
 
     v1 = data_ov002_021260e0;
     CFieldPlayer *v2 = v1->func_v11(-1);
     v3 = v2->func_v11();
-    if (a0->mUnk_28 == 0) {
-        func_ov002_020ea78c(a0, v3);
+    if (mUnk_28 == 0) {
+        func_ov002_020ea78c(v3);
     }
     if (v2->mUnk_134 == 0 && v2->mUnk_138 == 0) {
-        if (a0->mUnk_14 == 0) {
-            a0->func_ov002_020eab28(v3);
-            a0->mUnk_14 = 1;
+        if (mUnk_14 == 0) {
+            func_ov002_020eab28(v3);
+            mUnk_14 = 1;
         } else {
-            if (v3->mUnk_00 == a0->mUnk_20) {
+            if (v3->mUnk_00 == mUnk_20) {
             }
-            if (v3->mUnk_00 != a0->mUnk_20 || v3->mUnk_04 != a0->mUnk_24) {
-                a0->mUnk_14 = 0;
+            if (v3->mUnk_00 != mUnk_20 || v3->mUnk_04 != mUnk_24) {
+                mUnk_14 = 0;
             }
         }
     } else {
-        a0->mUnk_14 = 0;
+        mUnk_14 = 0;
     }
-    a0->mUnk_20 = v3->mUnk_00;
-    a0->mUnk_24 = v3->mUnk_04;
+    mUnk_20 = v3->mUnk_00;
+    mUnk_24 = v3->mUnk_04;
 }
 
-s32 func_ov002_020eaa3c(CFieldPartyManage *a0, s32 a1) {
+s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
     s32 v1;
     u32 v2;
     u32 v3;
@@ -246,17 +246,17 @@ s32 func_ov002_020eaa3c(CFieldPartyManage *a0, s32 a1) {
     s32 v6;
     u32 v7;
 
-    v1 = (s32) a0->mUnk_08;
+    v1 = (s32) mUnk_08;
     if (v1 == 0) {
         return v1;
     }
-    v2 = a0->mUnk_04;
+    v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
     }
     do {
-        v4 = ((CFieldPokemon **) a0->mUnk_08)[v3];
+        v4 = ((CFieldPokemon **) mUnk_08)[v3];
         if (v4 && v4->mUnk_04_0 != 0) {
             v5 = v4->mUnk_804;
             v6 = (v5->mUnk_130 & 0x10) != 0;
@@ -269,14 +269,14 @@ s32 func_ov002_020eaa3c(CFieldPartyManage *a0, s32 a1) {
                 v4->func_v2(a1);
             }
         }
-        v7 = a0->mUnk_04;
+        v7 = mUnk_04;
         v3++;
     } while (v3 < v7);
     return v7;
 }
 
-void func_ov002_020eab1c(CFieldPartyManage *a0, s32 a1) {
-    a0->func_ov002_020eaa3c(a1);
+void CFieldPartyManage::func_ov002_020eab1c(s32 a1) {
+    func_ov002_020eaa3c(a1);
 }
 
 void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
@@ -416,7 +416,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     }
 }
 
-s32 func_ov002_020eaec8(CFieldPartyManage *a0, Unk020031ac *a1, Unk020031ac *a2, s32 a3, Unk020031ac *a4, s32 a5) {
+s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32 a3, Unk020031ac *a4, s32 a5) {
     s32 sx, sy;
     s32 dx, dy;
     Unk020031ac cur = *a1;

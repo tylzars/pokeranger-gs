@@ -194,11 +194,11 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             }
             mUnk_10->func_v12(&w, 0x2000);
             mUnk_10->func_v5(2, 0);
-            func_ov002_0210107c(a->func_v11(-1));
+            (a->func_v11(-1))->func_ov002_0210107c();
             a->func_v11(-1)->func_v5(1, 1);
             a->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
             a->func_v11(-1)->func_02010968(0x4000);
-            func_ov002_020ea78c(&data_ov002_0212981c, a->func_v11(-1)->func_v11());
+            data_ov002_0212981c.func_ov002_020ea78c(a->func_v11(-1)->func_v11());
             data_ov002_02129858.func_ov002_020eb454(a->func_v11(-1)->func_v11());
             CActor *c = a->mUnk_12c;
             if (c != NULL) {
@@ -291,7 +291,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
                 data_020b617c.func_020218b4();
                 data_020b617c.func_02021900(0);
             }
-            func_ov002_020f7724(a->func_v11(-1), 0x1cc, 0x18);
+            (a->func_v11(-1))->func_ov002_020f7724(0x1cc, 0x18);
             a->mUnk_b0.func_ov002_020d3bc8();
             break;
     }

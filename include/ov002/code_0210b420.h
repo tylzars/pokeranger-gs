@@ -23,7 +23,6 @@ struct UnkStruct_0210b5bcB {
 class CCommuPlayer : public CFieldPlayer {
 public:
     CCommuPlayer();
-    void func_ov002_021005e0();
     void func_ov002_02100678();
     void func_ov002_0210b72c();
     void func_ov002_0210b764();
@@ -32,7 +31,6 @@ public:
     void func_ov002_0210b9d0();
     void func_ov002_0210b9f4();
     void func_ov002_0210ba04();
-    void func_ov002_0210069c();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
@@ -80,7 +78,6 @@ void func_ov002_0210b72c(struct Unkov002_02100678Y *a0);
 void func_ov002_0210b764(s32 a0);
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1);
 void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1);
-void func_ov002_0210b9d0(CCommuPlayer *a0);
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0);
 void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0);
 void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1);

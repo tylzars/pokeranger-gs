@@ -113,7 +113,7 @@ CCommuPlayer::CCommuPlayer() {
 void CCommuPlayer::func_v2(s32 a1) {
     Unk020031ac *v1;
 
-    CFieldPlayer::func_ov002_02100188(a1);
+    func_ov002_02100188(a1);
     if (!mUnk_04_0) {
         return;
     }
@@ -207,12 +207,12 @@ void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
     a0->mUnk_7f4 = 0xa;
 }
 
-void func_ov002_0210b950(CCommuPlayer *a0) {
-    a0->mUnk_82c = 0;
-    a0->mUnk_848 = 0;
-    a0->func_v17(0x7fff);
-    a0->mUnk_13c = 0x1f;
-    a0->func_v16();
+void CCommuPlayer::func_ov002_0210b950() {
+    mUnk_82c = 0;
+    mUnk_848 = 0;
+    func_v17(0x7fff);
+    mUnk_13c = 0x1f;
+    func_v16();
 }
 
 void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
@@ -220,8 +220,8 @@ void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
     a0->mUnk_12bc = GetStringLength(a0->mUnk_12c0);
 }
 
-void func_ov002_0210b9d0(CCommuPlayer *a0) {
-    a0->mUnk_1248.func_v7(3, 0);
+void CCommuPlayer::func_ov002_0210b9d0() {
+    mUnk_1248.func_v7(3, 0);
 }
 
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0) {

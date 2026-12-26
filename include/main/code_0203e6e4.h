@@ -943,7 +943,7 @@ class CFieldScene : public CScene {
 public:
     CFieldScene();
     void InitData(s32 a1, s32 a2);
-    s32 func_ov002_020d337c(class CFieldContext *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2);
     void func_ov002_020d3660();
     virtual ~CFieldScene();
     virtual s32 func_v2();
@@ -973,7 +973,7 @@ public:
     virtual void func_v7(s32 a1);
     virtual void InitGraphics();
     virtual void LoadResource();
-    virtual void func_v11();
+    virtual BOOL func_v11();
     virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();
@@ -992,7 +992,7 @@ public:
     virtual void func_v4();
     virtual void InitGraphics();
     virtual void LoadResource();
-    virtual void func_v11();
+    virtual BOOL func_v11();
     virtual void ReleaseResource();
     virtual s32 func_v13();
     virtual void func_v14();

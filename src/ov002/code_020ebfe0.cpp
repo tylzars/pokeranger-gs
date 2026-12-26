@@ -14,6 +14,7 @@
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e457c.h"
+#include "ov002/code_020d8404_ov002.h"
 
 Unkov002_020ec7a8 data_ov002_021298b0;
 
@@ -183,7 +184,7 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct UnkS32x4 *a1, st
         if (v13 > 0x4000) {
             Unk020031acB sp10 = a0->mUnk_00[v11];
             u8 sp8[8];
-            if (func_ov002_020eaec8(&data_ov002_0212981c, (Unk020031ac *) a1, (Unk020031ac *) &sp10, (s32) 0x7000,
+            if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) a1, (Unk020031ac *) &sp10, (s32) 0x7000,
                                     (Unk020031ac *) sp8, (s32) 1) == 0) {
                 a0->mUnk_100 = a0->mUnk_100 - ((v11 - a0->mUnk_104 + 0x20) & 0x1f);
                 a0->mUnk_104 = v11;
@@ -221,7 +222,7 @@ s32 func_ov002_020ec5d8(struct Unkov002_020ec5d8Z *a0, CFieldPartyNpc *a1, s32 a
         return 1;
     }
     if (v3.mUnk_00 != a0->mUnk_00[a0->mUnk_104].mUnk_00 || v3.mUnk_04 != a0->mUnk_00[a0->mUnk_104].mUnk_04) {
-        if (func_ov002_020eaec8(&data_ov002_0212981c, &v4, &v3, 0x7000, 0, 1) == 0) {
+        if (data_ov002_0212981c.func_ov002_020eaec8(&v4, &v3, 0x7000, 0, 1) == 0) {
             a0->mUnk_100 = 0;
             func_ov002_020ec2b4(a0, (struct UnkS32x2 *) &v3);
         } else {

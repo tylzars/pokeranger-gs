@@ -238,10 +238,11 @@ class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
     CFieldPlayer();
-    void func_ov002_021005e0();
-    void func_ov002_02100c18();
+    s32 func_ov002_021005e0();
+    void func_ov002_0210069c();
+    s32 func_ov002_02100c18();
     void func_ov002_0210026c(struct UnkStruct_020f8854 *a1, struct Unk020031ac *a2, s32 a3, s32 a4, s32 a5);
-    void func_ov002_02100c6c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+    s32 func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     void func_ov002_0210107c();
     void func_ov002_021010e4();
     void func_ov002_02100188(s32 a1);
@@ -420,7 +421,7 @@ class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
     CFieldPokemon();
     void func_ov002_020f99b4();
-    void func_ov002_020f9ff8();
+    s32 func_ov002_020f9ff8();
     void func_ov002_020fa138(s32 a1);
     void func_ov002_020fa14c(s32 a1);
     void func_ov002_020fa160(s32 a1);
@@ -799,8 +800,8 @@ struct UnkStruct_02105938 {
 struct CPlayerGauge;
 
 struct UnkStruct_02105a74 {
-    void func_ov002_02105abc();
-    void func_ov002_02105b14();
+    s32 func_ov002_02105abc();
+    s32 func_ov002_02105b14();
     s32 func_ov002_02105a74(s32 a1);
 
     /* 00 */ CScriptData mUnk_00;
@@ -1003,8 +1004,8 @@ public:
 
     void func_ov002_020da31c();
     void func_ov002_020d3f9c();
-    void func_ov002_020d4ae8(struct Unk020d4140B *a);
-    void func_ov002_020d5920(s32 a);
+    void func_ov002_020d4ae8(struct Unk020d4140B *info);
+    void func_ov002_020d5920(s32 a1);
     void func_ov002_020d8698(s32 a);
     CTextureVramBlock *func_ov002_020da3d8();
     CTextureVramBlock *func_ov002_020da3f0();

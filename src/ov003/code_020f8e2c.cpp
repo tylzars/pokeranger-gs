@@ -253,7 +253,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     v2 = v1->mUnk_08;
     ((CBinaryFileLoadManage *) v1)->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
-    if (func_ov003_020d40cc(a1) != 0) {
+    if (a1->func_ov003_020d40cc() != 0) {
         func_0201da34((s32) &data_020b4da4);
     }
     mUnk_68 = GX_GetVisiblePlane();
@@ -302,7 +302,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     reg_G2_BG1OFS = 0;
     data_020aa770.func_020091b0(0x1000000);
     data_020aa770.func_020091b0(0x100010c);
-    if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
+    if (((CCaptureContext *) a1)->func_ov003_020d40cc() != 0) {
         data_020b4da4.Init(1, 2, 1);
     }
     func_02009e60(b32);

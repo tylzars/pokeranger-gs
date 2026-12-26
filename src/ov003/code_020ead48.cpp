@@ -97,7 +97,7 @@ void func_ov003_020eaf6c(struct Unkov003_020ea56cV *a0) {
 void func_ov003_020eafa0(struct Unkov003_020ea56cV *a0) {
     a0->mUnk_2dc = 0;
     a0->mUnk_f8.func_v9(0, 0xf0000);
-    if (func_ov003_020d40cc(data_ov003_0211e224)) {
+    if (data_ov003_0211e224->func_ov003_020d40cc()) {
         func_ov003_020ea4ec(a0);
         func_02001034((s32) &data_020aa0c8, 3);
         data_020aa0c8.func_02000ff0(2);

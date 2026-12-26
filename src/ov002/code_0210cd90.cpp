@@ -681,7 +681,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
         if (a3->vfunc_48(v5) != 0) {
             v6 = func_v39(v5);
             v7 = func_v11(v5);
-            func_ov002_020ea78c(v6, v7->func_v11());
+            v6->func_ov002_020ea78c(v7->func_v11());
         }
     }
 }
@@ -1164,12 +1164,12 @@ static inline BOOL func_ov002_0210f8fc_inline(u32 n) {
     }
     return FALSE;
 }
-void func_ov002_0210f8fc(CCommuContext *a0, s32 a1, s32 a2) {
+void CCommuContext::func_ov002_0210f8fc(s32 a1, s32 a2) {
     CActor *v1;
     s32 v2;
     s32 v3;
     struct Unk020b96a4 *e = &data_020b874c.mUnk_f58[a1];
-    v1 = a0->mUnk_1f3c->func_02012dd0(e->mUnk_02);
+    v1 = mUnk_1f3c->func_02012dd0(e->mUnk_02);
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
@@ -1191,7 +1191,7 @@ static inline BOOL Has64_(u64 *p, u64 m) {
 template <class T> static inline T *At_(T *p, s32 i) {
     return &p[i];
 }
-void func_ov002_0210fa18(CCommuContext *a0) {
+void CCommuContext::func_ov002_0210fa18() {
     struct Unk0204b8b8 *v2;
     s32 v3;
     UnkStruct_020422a4 *v1;
@@ -1225,7 +1225,7 @@ void func_ov002_0210fa18(CCommuContext *a0) {
         return;
     }
     v6 = &data_020b874c.mUnk_ec[v5];
-    v7 = a0->mUnk_237c;
+    v7 = mUnk_237c;
     if (!Has64_(&v6->mUnk_04, 1ULL << 48)) {
         v9 = v2->mUnk_0a;
         if (v4 >= v9) {

@@ -301,9 +301,10 @@ CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mUnk_148(0) {
 
 CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
 
-void CCommuField::func_v11() {
+BOOL CCommuField::func_v11() {
     LoadResource();
     mUnk_08 = 1;
+    return TRUE;
 }
 
 s32 CCommuField::func_v2() {

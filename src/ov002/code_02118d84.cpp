@@ -199,7 +199,7 @@ s32 func_ov002_02118d84(struct Unkov002_02118d84Z *a0) {
 
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
-        func_ov002_020f7764(v1, 0x3f9, -1);
+        v1->func_ov002_020f7764(0x3f9, -1);
     }
     data_020b4da4.func_0201cccc(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
@@ -983,7 +983,7 @@ s32 func_ov002_02119c7c(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v4 != 0) {
-        func_ov002_020f7764(v4, (u16) (v1 | (v2 << 5) | (v3 << 0xa)), -1);
+        v4->func_ov002_020f7764((u16) (v1 | (v2 << 5) | (v3 << 0xa)), -1);
     }
     return 0;
 }
@@ -1117,7 +1117,7 @@ s32 func_ov002_02119e94(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08;
     v3 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v3 != 0) {
-        func_ov002_020f79e4(v3, v1 & 0xff, v2);
+        v3->func_ov002_020f79e4(v1 & 0xff, v2);
     }
     return 0;
 }
@@ -1722,7 +1722,7 @@ s32 func_ov002_0211ab24(void) {
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
         func_ov002_020da1d0(v1);
-        func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
+        data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
         data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
         v4 = v1->mUnk_12c;
         if (v4) {
@@ -1784,7 +1784,7 @@ s32 func_ov002_0211ad20(void) {
             v7 = v6->mUnk_08;
             (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
             func_ov002_020da1d0(v1);
-            func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
+            data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
             data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
             v8 = v1->mUnk_12c;
             if (v8) {
@@ -1826,7 +1826,7 @@ s32 func_ov002_0211afcc(void) {
     if (v1 == 0 && (*&data_ov002_0212cfa0) != 0) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
-        func_ov002_020ea78c(&data_ov002_0212981c, v3->func_v11());
+        data_ov002_0212981c.func_ov002_020ea78c(v3->func_v11());
         data_ov002_02129858.func_ov002_020eb454(v3->func_v11());
         v4 = v2->mUnk_12c;
         if (v4) {
