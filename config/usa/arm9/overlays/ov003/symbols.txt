@@ -1965,8 +1965,8 @@ data_ov003_02119688 kind:data(any) addr:0x02119688
 @5779 kind:data(any) addr:0x021196c4 local
 data_ov003_021196f4 kind:data(any) addr:0x021196f4
 @6162 kind:data(any) addr:0x02119764 local
-@5974 kind:data(byte[6]) addr:0x02119770 local
-@5325 kind:data(any) addr:0x02119778 local
+@5929 kind:data(any) addr:0x02119770 local
+@5287 kind:data(any) addr:0x02119778 local
 data_ov003_02119788 kind:data(any) addr:0x02119788
 data_ov003_02119790 kind:data(any) addr:0x02119790
 data_ov003_02119798 kind:data(any) addr:0x02119798 local
