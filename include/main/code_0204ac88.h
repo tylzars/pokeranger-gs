@@ -86,4 +86,4 @@ s32 func_0204b41c(void);
 struct Unk020ba700 *func_0204b42c(u8 a0);
 void func_0204b440(s32 (*a0)(...));
 void func_0204b450(void);
-void func_0204b478(class UnkStruct_0204b7b4 *a0);
+void func_0204b478(UnkStruct_0204b7b4 *a0);

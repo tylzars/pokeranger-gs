@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class CPlayerGauge;
+
 struct Unk02057784;
 struct CPlayerGauge;
 
@@ -27,7 +29,7 @@ s32 func_02057a20(s32 a0);
 s32 func_02057a3c(s32 a0);
 s32 func_02057a58(void);
 s32 func_02057a70(void);
-void func_02057a94(class CPlayerGauge *a0);
+void func_02057a94(CPlayerGauge *a0);
 void func_02057ad0(void);
 s32 func_02057ea0(s32 a0);
 void **func_0205825c(void **a0);
