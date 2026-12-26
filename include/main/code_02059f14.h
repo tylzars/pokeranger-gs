@@ -8,8 +8,6 @@ struct Unk0205a38cZ;
 struct CPlayerGauge;
 struct Unk0205a7c0Z;
 struct Unk0205a828;
-struct Unk0205a9d8;
-struct Unk0205a9d8B;
 struct Unk020bd31c;
 
 struct Unk0205a38cZ {
@@ -37,18 +35,6 @@ struct Unk0205a828 {
     /* 1638 */ s32 mUnk_1638;
     /* 163c */ s32 pad_163c[386];
     /* 1c44 */ u8 mUnk_1c44[0x4];
-};
-
-struct Unk0205a9d8 {
-    /* 0000 */ u8 pad_00[0x221c];
-    /* 221c */ struct Unk0205a9d8B *mUnk_221c;
-    /* 2220 */ s32 mUnk_2220;
-    /* 2224 */ u8 mUnk_2224;
-};
-
-struct Unk0205a9d8B {
-    /* 000 */ u8 pad_00[0x13c];
-    /* 13c */ s32 mUnk_13c;
 };
 
 void func_0205a38c(struct Unk0205a38cZ *a0, s32 a1);

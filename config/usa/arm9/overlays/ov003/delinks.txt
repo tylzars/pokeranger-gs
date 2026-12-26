@@ -651,6 +651,7 @@ src/ov003/code_02116ad0.cpp:
 src/ov003/code_02116e04.cpp:
     .text       start:0x02116e04 end:0x0211754c
     .data       start:0x0211d9fc end:0x0211db9c
+    .bss        start:0x0211e228 end:0x0211e22c
 
 // provisional: file name and boundaries
 src/ov003/code_0211754c.cpp:

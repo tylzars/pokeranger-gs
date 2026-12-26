@@ -26,6 +26,7 @@ public:
 struct UnkStruct_0205aec4 {
     ~UnkStruct_0205aec4() {}
     void func_0205aec4();
+    BOOL func_0205afe4(s32 a1, struct Unk0200e61cY *a2, s32 a3);
     void func_0205b08c(s32 a);
     void func_0205b16c();
     void func_0205b1f8(s32 a, s32 b, s32 c);
@@ -113,7 +114,7 @@ struct CPlayerGauge {
     s32 func_0205ac44(struct UnkS32x2 *a1, s32 a2);
 
     /* 0004 */ void *mUnk_04;
-    /* 0008 */ s32 mUnk_08[3];
+    /* 0008 */ struct UnkS32x3 *mUnk_08[3];
     /* 0014 */ CActor mUnk_14[10];
     /* 125c */ CActor mUnk_125c;
     /* 1430 */ CActor mUnk_1430;

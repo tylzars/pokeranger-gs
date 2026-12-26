@@ -60,7 +60,7 @@ void UnkStruct_020d5304::func_ov003_020d5610() {
     Unk02010668 *v2;
 
     func_0205b3b4((Unk0205b3b4 *) &mUnk_3a8, 3);
-    ((UnkStruct_0205afe4 *) &mUnk_3a8)->func_0205afe4(0x18f9, (struct Unk0200e61cY *) &data_ov003_0211e4dc, 0x65);
+    ((UnkStruct_0205aec4 *) &mUnk_3a8)->func_0205afe4(0x18f9, (struct Unk0200e61cY *) &data_ov003_0211e4dc, 0x65);
     func_0205b4b8((Unk0205b3b4 *) &mUnk_3a8, 1);
     func_0205b294((Unk0205b294 *) &mUnk_3a8, 0x1001);
     v1 = (Unk02010668 *) func_0200e61c(&data_ov003_0211e4dc, 0x1000163, 1, 0x45);
