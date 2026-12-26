@@ -59,7 +59,7 @@ char *func_ov004_0226fc88(void) {
     return gAuthHttpParam.mUrl;
 }
 
-struct Unkov004_022ef364 data_ov004_022ef364;
+struct DwcAuthGlobals data_ov004_022ef364;
 
 void ReleaseHttp(struct Http *a0);
 void DWC_Http_Abort(struct Http *a0);
@@ -82,7 +82,7 @@ s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     }
     MI_CpuFill8(auth, 0, 0x13f4);
     data_ov004_022ef364.mAuth->mHttp = http;
-    data_ov004_022ef364.mUnk_00 = 0;
+    data_ov004_022ef364.mAuthState = 0;
     MI_CpuFill8(&data_ov004_022ef364.mAuth->mReturncode, 0, 0x1c4);
     data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
     auth = data_ov004_022ef364.mAuth;
@@ -392,16 +392,16 @@ s32 DWCi_Auth_FillResult(void) {
         DWC_Http_GetRawResult(data_ov004_022ef364.mAuth->mHttp, "Set-Cookie", data_ov004_022ef364.mAuth->mCookie, 0x41);
         data_ov004_022ef364.mAuth->mCookie[0x2b] = 0;
         if (v != 40) {
-            data_ov004_022ef364.mUnk_00 = 1;
+            data_ov004_022ef364.mAuthState = 1;
         } else {
-            data_ov004_022ef364.mUnk_00 = 2;
+            data_ov004_022ef364.mAuthState = 2;
         }
     }
     return 0;
 }
 
 s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
-    struct Unkov004_022705fcB b0;
+    struct AuthPostData b0;
 
     if (data_ov004_022ef364.mWiFiInfo.mAttestedUserId == 0) {
         if (DWC_Http_Add_PostBase64Item(a0, "action", "acctcreate", strlen("acctcreate")) != 0) {
@@ -442,7 +442,7 @@ void DWCi_Auth_SetError(s32 a0) {
     OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
 }
 
-s32 GetWiFiInfoAndFillAuthPostData(struct Unkov004_022705fcB *a0) {
+s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *a0) {
     DWCWiFiInfo b0;
 
     DWCi_BM_GetWiFiInfo(&b0);

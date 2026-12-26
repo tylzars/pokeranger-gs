@@ -1,7 +1,7 @@
 #include "code_02275a28.h"
 #include "code_022758d0.h"
 
-struct Unkov004_022ef468 data_ov004_022ef468;
+struct DwcMemFuncs data_ov004_022ef468;
 
 void DWCi_SetError(s32 a0, s32 a1) {
     if (data_ov004_022ef460.mError == 9) {
@@ -22,8 +22,8 @@ void *WriteDwcAllocHeader(struct DwcAllocHeader *a0, u32 a1) {
 }
 
 void DWC_SetMemFunc(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32)) {
-    data_ov004_022ef468.mUnk_04 = a0;
-    data_ov004_022ef468.mUnk_00 = a1;
+    data_ov004_022ef468.mAlloc = a0;
+    data_ov004_022ef468.mFree = a1;
 }
 
 void *DWC_Alloc(u32 a0, u32 a1) {
@@ -32,7 +32,7 @@ void *DWC_Alloc(u32 a0, u32 a1) {
 
 void *DWC_AllocEx(u32 a0, u32 a1, s32 a2) {
     void *p;
-    p = data_ov004_022ef468.mUnk_04(a0, a1 + 0x20, a2);
+    p = data_ov004_022ef468.mAlloc(a0, a1 + 0x20, a2);
     if (p == NULL) {
         return NULL;
     }

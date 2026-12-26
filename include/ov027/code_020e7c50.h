@@ -14,7 +14,7 @@ extern const s32 data_ov027_020ea524[14];
 
 
 class CRangerNetScene;
-struct Unk0226c0a4;
+struct InetConnect;
 
 class UnkStruct_ov027_020e8de0 {
 public:
@@ -62,12 +62,12 @@ public:
     /* 8e0 */ s32 mUnk_8e0;
     /* 8e4 */ s32 mUnk_8e4;
     /* 8e8 */ s32 mUnk_8e8;
-    /* 8ec */ struct Unk0226c0a4 *mUnk_8ec;
+    /* 8ec */ struct InetConnect *mUnk_8ec;
     /* 8f0 */ CRangerNetScene *mUnk_8f0;
     /* 8f4 */ s32 mUnk_8f4;
 };
 
-extern u8 data_ov004_022b32c4[];
+extern struct InetConnect data_ov004_022b32c4;
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea55c[14];
 extern s32 data_ov027_020eac38;

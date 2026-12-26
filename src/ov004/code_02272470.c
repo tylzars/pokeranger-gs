@@ -20,7 +20,7 @@
 
 char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
 
-extern struct Unkov004_022736a4G data_ov004_022ef388;
+extern struct NetcheckGlobals data_ov004_022ef388;
 void DWCi_Netcheck_Thread(void *a0);
 void DWC_Auth_Abort(void);
 void DWC_Http_Abort(struct Http *a0);
@@ -158,7 +158,7 @@ void DWCi_Netcheck_Thread(void *a0) {
     s32 v10;
     s32 v12;
     s32 b3[0x71];
-    struct Unkov004_022705fcB b2;
+    struct AuthPostData b2;
     DWCWiFiInfo b1;
     char b0[4];
 
@@ -218,7 +218,7 @@ void DWCi_Netcheck_Thread(void *a0) {
                     }
                     if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
                         AddAuthPostItems(data_ov004_022ef388.mHttp,
-                                         (struct Unkov004_022705fcB *) &b2, 1) == 0) {
+                                         (struct AuthPostData *) &b2, 1) == 0) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(8);
                         goto end;

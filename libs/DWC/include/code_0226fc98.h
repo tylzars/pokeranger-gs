@@ -41,8 +41,8 @@ void DWC_Auth_GetResult(s32 *result);
 
 struct DWCAuth;
 
-struct Unkov004_022ef364 {
-    /* 000 */ s32 mUnk_00;
+struct DwcAuthGlobals {
+    /* 000 */ s32 mAuthState;
     /* 004 */ s32 mIsWfc;
     /* 008 */ struct DWCAuth *mAuth;
     /* 00c */ DWCWiFiInfo mWiFiInfo;
@@ -51,7 +51,7 @@ struct Unkov004_022ef364 {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022ef364 data_ov004_022ef364;
+extern struct DwcAuthGlobals data_ov004_022ef364;
 #ifdef __cplusplus
 }
 #endif

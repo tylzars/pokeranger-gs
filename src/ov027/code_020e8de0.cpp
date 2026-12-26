@@ -53,7 +53,7 @@ UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(CRangerNetScene *a) {
     mUnk_8e8 = 0;
     mUnk_8f0 = a;
     mUnk_8f4 = 0;
-    mUnk_8ec = (struct Unk0226c0a4 *) data_ov004_022b32c4;
+    mUnk_8ec = &data_ov004_022b32c4;
     func_ov027_020e92e0();
 }
 

@@ -127,5 +127,5 @@ s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3) {
 }
 
 s32 ReadNvramFirstThreeEntries(DWCMemPage *buffer) {
-    return readNvram(data_ov004_022ef41c.mUnk_08, 0x300, buffer) != FALSE;
+    return readNvram(data_ov004_022ef41c.mAddress, 0x300, buffer) != FALSE;
 }

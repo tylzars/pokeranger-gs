@@ -30,18 +30,6 @@ struct DWCHttpParam {
     /* 18 */ u32 mTimeoutMillis;
 };
 
-struct Unkov004_022710d0E {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct HttpsState *mUnk_0c;
-    /* 10 */ u8 pad_10[0x2c];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ char *mUnk_40;
-    /* 44 */ u8 pad_44[0x4];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ char *mUnk_4c;
-    /* 50 */ u8 pad_50[0x14];
-};
-
 struct DWCHttpParseResult {
     /* 0 */ struct DWCHttpLabelValue *mEntries;
     /* 4 */ s32 mCapacity;
@@ -60,7 +48,7 @@ struct DWCNetcheck {
     /* 11dc */ OSMutex mMutex;
 };
 
-struct Unkov004_022736a4G {
+struct NetcheckGlobals {
     /* 00 */ struct DWCNetcheck *mNetcheck;
     /* 04 */ s32 mRedirected;
     /* 08 */ s32 mIpAddress;
@@ -98,7 +86,7 @@ struct Http {
     /* 1130 */ s32 mUseHttps;
     /* 1134 */ u16 mPort;
     /* 1136 */ u8 pad_1136[2];
-    /* 1138 */ struct Unkov004_022710d0E mSoc;
+    /* 1138 */ struct CPSSoc mSoc;
     /* 119c */ struct HttpsState mHttpsState;
     /* 19cc */ char *mLowReceiveBuffer;
     /* 19d0 */ char *mLowSendBuffer;

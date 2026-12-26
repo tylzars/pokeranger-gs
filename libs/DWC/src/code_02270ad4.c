@@ -12,7 +12,7 @@
 #include "code_02270ad4.h"
 #include "code_022736a4.h"
 
-s32 FillAuthPostData(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1) {
+s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
     s32 v5;
     u8 *v3;
     char (*v4)[2];
@@ -104,7 +104,7 @@ s32 strlen();
 s32 wcslen();
 s32 DWC_Http_Add_HeaderItem();
 
-s32 AddAuthPostItems(struct Http *a0, struct Unkov004_022705fcB *a1, s32 a2) {
+s32 AddAuthPostItems(struct Http *a0, struct AuthPostData *a1, s32 a2) {
     u8 sp4[36];
 
     OS_SNPrintf(sp4, 0x21, (u8 *) "%03d%03d", 3, 1);

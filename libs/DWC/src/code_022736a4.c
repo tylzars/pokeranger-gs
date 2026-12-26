@@ -17,19 +17,19 @@
 #include "code_02275a28.h"
 #include "code_02273d24.h"
 
-struct Unkov004_022736a4D *gSvcLocWork;
+struct SvcLocWork *gSvcLocWork;
 
 void ReleaseHttp(struct Http *a0);
 void DWCi_SetError(s32 a0, s32 a1);
 s32 ParseSvcLocResponse(void);
-s32 GetWiFiInfoAndFillAuthPostData(struct Unkov004_022705fcB *a0);
+s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *a0);
 s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
 s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
 s32 strcmp(const char *a0, const char *a1);
 s32 DWC_Http_FinishHeader(struct Http *a0);
 void DWC_Http_StartThread(struct Http *a0, s32 a1);
 extern struct DWCHttpParam gAuthHttpParam;
-extern struct Unkov004_022736a4B gHasServerTime;
+extern struct ServerTime gHasServerTime;
 char data_ov004_022b0894[4] = "Jan";
 char data_ov004_022b0890[4] = "Feb";
 char data_ov004_022b088c[4] = "Mar";
@@ -45,7 +45,7 @@ char data_ov004_022b0868[4] = "Jun";
 char *gHttpMonthNames[12] = {
     data_ov004_022b0894, data_ov004_022b0890, data_ov004_022b088c, data_ov004_022b0888, data_ov004_022b0884, data_ov004_022b0868, data_ov004_022b086c, data_ov004_022b0878, data_ov004_022b0874, data_ov004_022b0880, data_ov004_022b087c, data_ov004_022b0870,
 };
-extern struct Unkov004_022736a4G data_ov004_022ef388;
+extern struct NetcheckGlobals data_ov004_022ef388;
 
 void DWCi_Netcheck_SetError(s32 error) {
     OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
@@ -121,9 +121,9 @@ s32 ParseServerDate(char *a0) {
     if (v5 == -1) {
         goto fail;
     }
-    gHasServerTime.mUnk_0c = v4 - v5;
-    gHasServerTime.mUnk_04 = v4;
-    gHasServerTime.mUnk_00 = 1;
+    gHasServerTime.mDifference = v4 - v5;
+    gHasServerTime.mReceivedSecond = v4;
+    gHasServerTime.mIsSet = 1;
     return 1;
 fail:
     return 0;
@@ -156,8 +156,8 @@ void ReleaseSvcLoc(void) {
 
 s32 StartSvcLocRequest(const char *a0, void *a1) {
     struct DWCHttpParam v1;
-    struct Unkov004_022705fcB v2;
-    struct Unkov004_022736a4D *v3;
+    struct AuthPostData v2;
+    struct SvcLocWork *v3;
 
     gSvcLocWork->mResult = a1;
     MI_CpuFill8(a1, 0, 0x174);
@@ -207,7 +207,7 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
 }
 
 s32 UpdateSvcLoc(void) {
-    struct Unkov004_022736a4D *work;
+    struct SvcLocWork *work;
 
     work = gSvcLocWork;
     if (work == NULL) {
@@ -239,7 +239,7 @@ s32 UpdateSvcLoc(void) {
 }
 
 s32 ParseSvcLocResponse(void) {
-    struct Unkov004_022736a4D *v1;
+    struct SvcLocWork *v1;
     s32 v2;
     s32 v3;
     s32 v4;

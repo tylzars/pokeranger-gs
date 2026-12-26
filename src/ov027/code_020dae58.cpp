@@ -1712,7 +1712,7 @@ void CRangerNetScene::func_v24() {
                 OS_InitAlarm();
                 OSIrqMask b = reg_OS_IE;
                 OS_SetIrqMask(0);
-                func_ov004_0226c1d4(data_ov004_022b32c4);
+                func_ov004_0226c1d4(&data_ov004_022b32c4);
                 OS_SetIrqMask(b);
                 u16 c = reg_OS_IME;
                 reg_OS_IME = 1;

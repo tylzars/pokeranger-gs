@@ -9,9 +9,9 @@
 #include "code_02085554.h"
 #include "code_02068e10.h"
 
-struct Unkov004_022705fcB;
+struct AuthPostData;
 
-struct Unkov004_022705fcB {
+struct AuthPostData {
     /* 00 */ char mUserid[14];
     /* 0e */ char mPasswd[7];
     /* 15 */ char mGamecd[5];
@@ -28,17 +28,17 @@ struct Unkov004_022705fcB {
     /* 92 */ u8 pad_92[0x2];
 };
 
-struct Unkov004_022736a4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s64 mUnk_04;
-    /* 0c */ s64 mUnk_0c;
+struct ServerTime {
+    /* 00 */ s32 mIsSet;
+    /* 04 */ s64 mReceivedSecond;
+    /* 0c */ s64 mDifference;
 };
 
-struct Unkov004_022736a4D;
+struct SvcLocWork;
 
-struct Unkov004_022736a4C;
+struct SvcLocResult;
 
-struct Unkov004_022736a4C {
+struct SvcLocResult {
     /* 000 */ s32 mStatusData;
     /* 004 */ char mSvcHost[65];
     /* 045 */ char mServiceToken[301];
@@ -59,28 +59,20 @@ s32 UpdateSvcLoc(void);
 }
 #endif
 
-struct Unkov004_022736a4C;
+struct SvcLocResult;
 
-struct Unkov004_022736a4D {
+struct SvcLocWork {
     /* 000 */ void *(*mAlloc)(char *, s32);
     /* 004 */ void (*mFree)(char *, void *, s32);
     /* 008 */ struct Http mHttp;
-    /* 1c1c */ struct Unkov004_022736a4C *mResult;
+    /* 1c1c */ struct SvcLocResult *mResult;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022736a4D *gSvcLocWork;
+extern struct SvcLocWork *gSvcLocWork;
 #ifdef __cplusplus
 }
 #endif
-
-struct Unkov004_02273f6c;
-struct Unkov004_02273f6c {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-};
 

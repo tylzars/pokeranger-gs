@@ -4,25 +4,25 @@
 #include "code_020d0ddc.h"
 #include "ov004/code_02298698.h"
 
-Unkov004_0226c034 data_ov004_022b32c4;
+InetConnect data_ov004_022b32c4;
 CHeap data_ov004_022b32b8;
 u8 data_ov004_022b3340[0x3c000] __attribute__((aligned(32)));
 
-Unkov004_0226c034::Unkov004_0226c034() {
+InetConnect::InetConnect() {
     func_ov004_0226c034();
 }
 
-Unkov004_0226c034::~Unkov004_0226c034() {
+InetConnect::~InetConnect() {
     void *v1;
 
-    v1 = mUnk_68;
+    v1 = mDwcWork;
     if (v1 != 0) {
         func_02001124(v1);
     }
 }
 
-void Unkov004_0226c034::func_ov004_0226c034() {
-    mUnk_68 = 0;
+void InetConnect::func_ov004_0226c034() {
+    mDwcWork = 0;
 }
 
 extern "C" s32 _ZN5CHeap7func_v0EPhi(void *a0, void *a1, s32 a2);

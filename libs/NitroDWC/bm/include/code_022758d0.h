@@ -12,7 +12,7 @@ s32 DWC_GetLastError(s32 *errorCode);
 }
 #endif
 
-struct Unkov004_022ef460_2 {
+struct DwcErrorState {
     /* 000 */ s32 mError;
     /* 004 */ s32 mErrorCode;
 };
@@ -20,7 +20,7 @@ struct Unkov004_022ef460_2 {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022ef460_2 data_ov004_022ef460;
+extern struct DwcErrorState data_ov004_022ef460;
 #ifdef __cplusplus
 }
 #endif

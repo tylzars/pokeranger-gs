@@ -20,13 +20,13 @@ void func_ov004_02275bc0(void) {
     DWCInetControl *v2;
     struct DWCACConfig config;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (v1) {
         if (v1->mState != 1) {
             return;
         }
         MI_CpuFill8(&config, 0, 0xc);
-        v2 = data_ov004_022ef470.mUnk_04;
+        v2 = data_ov004_022ef470.mInetControl;
         config.mDmaNo = v2->mDmaNo;
         config.mPowerMode = v2->mPowerMode;
         config.mAlloc = (SocketAllocFn) DWC_Alloc;
@@ -45,7 +45,7 @@ void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     DWCInetControl *v1;
 
     func_ov004_02275bc0();
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (v1) {
         v1->mUnk_0c = 1;
     }
@@ -58,14 +58,14 @@ void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 s32 func_ov004_02275cd0(void) {
     DWCInetControl *v1;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (!v1) {
         return 0;
     }
     if (v1->mAcState != 0) {
         v1->mState = 3;
         func_ov004_02275e44();
-        return data_ov004_022ef470.mUnk_04->mUnk_0c != 0;
+        return data_ov004_022ef470.mInetControl->mUnk_0c != 0;
     }
     return 0;
 }
@@ -82,7 +82,7 @@ s32 func_ov004_02275d28(void) {
     s32 v9;
     s32 v10;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (v1 == 0) {
         return (s32) &data_ov004_022ef470;
     }
@@ -91,21 +91,21 @@ s32 func_ov004_02275d28(void) {
         case 1:
             (v1)->mAcState = 0;
             v3 = func_ov004_0226f830();
-            data_ov004_022ef470.mUnk_04->mUnk_10 = v3;
+            data_ov004_022ef470.mInetControl->mUnk_10 = v3;
             return v3;
         case 2:
             func_ov004_0226fb84();
-            v4 = data_ov004_022ef470.mUnk_04;
+            v4 = data_ov004_022ef470.mInetControl;
             func_ov004_02275c74(
                 (s32) (v4)->mUsbAp.mSsid, (s32) (v4)->mUsbAp.mWepKey,
                 (v4)->mUsbAp.mWepMode, (s32) (v4)->mUsbAp.mUnk_44, 8);
-            v5 = (s32) data_ov004_022ef470.mUnk_04;
+            v5 = (s32) data_ov004_022ef470.mInetControl;
             ((DWCInetControl *) v5)->mUnk_10 = 0;
             return v5;
         case 3:
             func_ov004_0226fb84();
-            data_ov004_022ef470.mUnk_04->mAcState = -1;
-            v2 = (s32) data_ov004_022ef470.mUnk_04;
+            data_ov004_022ef470.mInetControl->mAcState = -1;
+            v2 = (s32) data_ov004_022ef470.mInetControl;
             ((DWCInetControl *) v2)->mUnk_0c = 1;
             return v2;
         case 4:
@@ -115,7 +115,7 @@ s32 func_ov004_02275d28(void) {
     v6 = (v1)->mState;
     if (v6 == 2) {
         v7 = DWC_AC_Process();
-        data_ov004_022ef470.mUnk_04->mAcState = v7;
+        data_ov004_022ef470.mInetControl->mAcState = v7;
         return v7;
     }
     if (v6 != 4) {
@@ -129,8 +129,8 @@ s32 func_ov004_02275d28(void) {
     if (v9 == 9) {
         return v9;
     }
-    data_ov004_022ef470.mUnk_04->mOnline = 0;
-    v10 = (s32) data_ov004_022ef470.mUnk_04;
+    data_ov004_022ef470.mInetControl->mOnline = 0;
+    v10 = (s32) data_ov004_022ef470.mInetControl;
     ((DWCInetControl *) v10)->mState = 6;
     return v10;
 }
@@ -146,7 +146,7 @@ s32 func_ov004_02275e44(void) {
     s32 v7;
     s32 v8;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (!v1) {
         return 0;
     }
@@ -158,9 +158,9 @@ s32 func_ov004_02275e44(void) {
             return 2;
         case 3:
             func_ov004_02275d28();
-            DWCi_SetError(5, data_ov004_022ef470.mUnk_00);
-            data_ov004_022ef470.mUnk_04->mState = 7;
-            data_ov004_022ef470.mUnk_04->mUnk_10 = 4;
+            DWCi_SetError(5, data_ov004_022ef470.mErrorCode);
+            data_ov004_022ef470.mInetControl->mState = 7;
+            data_ov004_022ef470.mInetControl->mUnk_10 = 4;
             return 7;
         case 4:
             return 7;
@@ -173,36 +173,36 @@ s32 func_ov004_02275e44(void) {
     }
     v4 = DWC_AC_GetStatus();
     if (v4 == 5) {
-        data_ov004_022ef470.mUnk_04->mState = 4;
-        data_ov004_022ef470.mUnk_04->mOnline = 1;
-        data_ov004_022ef470.mUnk_04->mUnk_0c = 1;
+        data_ov004_022ef470.mInetControl->mState = 4;
+        data_ov004_022ef470.mInetControl->mOnline = 1;
+        data_ov004_022ef470.mInetControl->mUnk_0c = 1;
         return 4;
     }
     if (v4 < 0) {
         if (v4 >= -0xa) {
-            data_ov004_022ef470.mUnk_04->mUnk_0c = 1;
+            data_ov004_022ef470.mInetControl->mUnk_0c = 1;
             DWCi_SetError(9, 0xffff3be9);
-            data_ov004_022ef470.mUnk_04->mState = 8;
+            data_ov004_022ef470.mInetControl->mState = 8;
             return 8;
         }
-        v5 = data_ov004_022ef470.mUnk_04;
-        if ((data_ov004_022ef470.mUnk_04)->mUnk_0c == 0) {
+        v5 = data_ov004_022ef470.mInetControl;
+        if ((data_ov004_022ef470.mInetControl)->mUnk_0c == 0) {
             v6 = v5->mDmaNo;
             v7 = func_ov004_022a5314();
-            data_ov004_022ef470.mUnk_00 = v4;
+            data_ov004_022ef470.mErrorCode = v4;
             func_ov004_02276018();
             DWC_InitInetEx(v5, v6, 1, (u16) v7);
-            func_ov004_0226f7c0(&data_ov004_022ef470.mUnk_04->mUsbAp, 1);
-            data_ov004_022ef470.mUnk_04->mUnk_10 = 1;
-            data_ov004_022ef470.mUnk_04->mAcState = 0;
+            func_ov004_0226f7c0(&data_ov004_022ef470.mInetControl->mUsbAp, 1);
+            data_ov004_022ef470.mInetControl->mUnk_10 = 1;
+            data_ov004_022ef470.mInetControl->mAcState = 0;
             return 2;
         }
-        v8 = data_ov004_022ef470.mUnk_00;
+        v8 = data_ov004_022ef470.mErrorCode;
         if (v8 < v4) {
             v4 = v8;
         }
         DWCi_SetError(5, v4);
-        data_ov004_022ef470.mUnk_04->mState = 7;
+        data_ov004_022ef470.mInetControl->mState = 7;
         return 7;
     }
     return 2;
@@ -212,7 +212,7 @@ void func_ov004_02276018(void) {
     DWCInetControl *v1;
     u32 v2;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (!v1) {
         return;
     }
@@ -224,13 +224,13 @@ void func_ov004_02276018(void) {
             } while (v2 > 2);
             func_ov004_0226fb84();
         }
-        data_ov004_022ef470.mUnk_04 = 0;
+        data_ov004_022ef470.mInetControl = 0;
         return;
     }
     while (DWC_AC_Destroy() == 0) {
         OS_Sleep(0xa);
     }
-    data_ov004_022ef470.mUnk_04 = 0;
+    data_ov004_022ef470.mInetControl = 0;
 }
 
 s32 func_ov004_022760a4(void) {
@@ -239,7 +239,7 @@ s32 func_ov004_022760a4(void) {
     s32 v3;
     s32 v4;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (!v1) {
         return 1;
     }
@@ -251,7 +251,7 @@ s32 func_ov004_022760a4(void) {
         v3 = v1->mUnk_10;
         if (v3 == 1) {
             func_ov004_0226fb68();
-            data_ov004_022ef470.mUnk_04->mUnk_10 = 5;
+            data_ov004_022ef470.mInetControl->mUnk_10 = 5;
             return 0;
         }
         if (v3 == 5) {
@@ -263,21 +263,21 @@ s32 func_ov004_022760a4(void) {
                 func_ov004_0226fb84();
             }
         }
-        data_ov004_022ef470.mUnk_04 = 0;
+        data_ov004_022ef470.mInetControl = 0;
         return 1;
     }
     v1->mState = 5;
     if (DWC_AC_Destroy() == 0) {
         return 0;
     }
-    data_ov004_022ef470.mUnk_04 = 0;
+    data_ov004_022ef470.mInetControl = 0;
     return 1;
 }
 
 s32 func_ov004_02276168(void) {
     DWCInetControl *v1;
 
-    v1 = data_ov004_022ef470.mUnk_04;
+    v1 = data_ov004_022ef470.mInetControl;
     if (v1 && v1->mState == 6) {
         return 1;
     }

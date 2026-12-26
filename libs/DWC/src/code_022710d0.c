@@ -150,10 +150,10 @@ s32 SleepUnlessHttpAborted(struct Http *http) {
 
 void RegisterHttpSocket(struct Http *a0) {
     MI_CpuFill8(&a0->mSoc, 0, sizeof(a0->mSoc));
-    a0->mSoc.mUnk_3c = 0xb68;
-    a0->mSoc.mUnk_40 = a0->mLowReceiveBuffer;
-    a0->mSoc.mUnk_48 = 0x5ea;
-    a0->mSoc.mUnk_4c = a0->mLowSendBuffer;
+    a0->mSoc.mReceiveBuffer.mSize = 0xb68;
+    a0->mSoc.mReceiveBuffer.mStart = a0->mLowReceiveBuffer;
+    a0->mSoc.mSendBuffer.mSize = 0x5ea;
+    a0->mSoc.mSendBuffer.mStart = a0->mLowSendBuffer;
     CPS_SocRegister(&a0->mSoc);
 }
 
@@ -194,7 +194,7 @@ s32 ParseHttpContentLength(struct Http *http) {
 void DWCi_Http_Thread(void *a0) {
     struct Http *v1 = a0;
     s32 v2 = v1->mUnk_1004.mTimeoutMillis;
-    struct Unkov004_022710d0E *v3 = &v1->mSoc;
+    struct CPSSoc *v3 = &v1->mSoc;
     struct HttpsState *v4 = &v1->mHttpsState;
     struct HttpBuffer *v5 = &v1->mReceiveBuffer;
     s32 v6 = 0;
@@ -220,7 +220,7 @@ void DWCi_Http_Thread(void *a0) {
         MI_CpuFill8(v4, 0, sizeof(*v4));
         v4->mCheckFlagsCallback = DWCi_Http_CPSCallback;
         v4->mHost = v1->mHost;
-        v3->mUnk_0c = v4;
+        v3->mHttpsState = v4;
         SetAuthorityTable(gCaInfoTable, 0xc);
         CPS_SetSsl(1);
     }
@@ -436,7 +436,7 @@ u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2) {
     return a0;
 }
 
-extern struct Unkov004_022736a4G data_ov004_022ef388;
+extern struct NetcheckGlobals data_ov004_022ef388;
 void DWCi_Netcheck_Thread(void *a0);
 void DWC_Auth_Abort(void);
 void DWC_Http_Abort(struct Http *a0);

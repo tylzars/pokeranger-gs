@@ -98,7 +98,7 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
 
     while (TRUE) {
         if (!sending) {
-            data_ov004_022ef41c.mUnk_04 = 0;
+            data_ov004_022ef41c.mIsDone = 0;
             switch (nv_state) {
                 case 1:
                     sending = SendNvramReadCommand(addr, size, srcp);
@@ -121,9 +121,9 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
                     sending = SendNvramCommandWord(0x03002100);
                     break;
             }
-        } else if (data_ov004_022ef41c.mUnk_04 == 1) {
+        } else if (data_ov004_022ef41c.mIsDone == 1) {
             sending = FALSE;
-            if (data_ov004_022ef41c.mUnk_00 == 0) {
+            if (data_ov004_022ef41c.mResult == 0) {
                 switch (nv_state) {
                     case 1:
                         return TRUE;
@@ -236,18 +236,18 @@ BOOL writeDisable(void) {
     return TRUE;
 }
 
-struct Unkov004_022ef41c data_ov004_022ef41c;
+struct DwcNvramState data_ov004_022ef41c;
 
 const u8 DWCi_SETTING_NONE[4] = {0, 0, 0, 0};
 u8 gPackedWiFiInfo[14];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
-    data_ov004_022ef41c.mUnk_00 = (u8) data;
-    data_ov004_022ef41c.mUnk_04 = 1;
+    data_ov004_022ef41c.mResult = (u8) data;
+    data_ov004_022ef41c.mIsDone = 1;
     if (err != 0) {
-        data_ov004_022ef41c.mUnk_00 = 0xff;
+        data_ov004_022ef41c.mResult = 0xff;
     }
-    return data_ov004_022ef41c.mUnk_00;
+    return data_ov004_022ef41c.mResult;
 }
 
 u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info) {

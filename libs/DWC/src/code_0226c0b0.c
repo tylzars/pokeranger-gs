@@ -11,20 +11,20 @@
 #include "code_0226e88c.h"
 #include "code_022ab20c.h"
 
-struct Unkov004_022ef340 data_ov004_022ef340;
+struct AcMemoryBlocks data_ov004_022ef340;
 
-s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
+s32 func_ov004_0226c0b0(struct InetConnect *a0) {
     struct ApInfo apInfo;
 
-    switch (a0->mUnk_00) {
+    switch (a0->mState) {
         case 0:
             if (func_ov004_0226c040(a0) == 3) {
                 return 1;
             }
-            DWC_InitInet(&a0->mUnk_04);
+            DWC_InitInet(&a0->mInetControl);
             DWC_SetAuthServer(2);
             func_ov004_02275bc0();
-            a0->mUnk_00 = 1;
+            a0->mState = 1;
             break;
         case 1:
             func_ov004_02275d28();
@@ -32,7 +32,7 @@ s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
             if (func_ov004_02275cd0() == 0) {
                 break;
             }
-            a0->mUnk_00 = 2;
+            a0->mState = 2;
         case 2:
             switch (func_ov004_02275e44()) {
                 case 7:
@@ -68,7 +68,7 @@ void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1) {
     _ZN5CHeap13func_02000e38EPv(&data_ov004_022b32b8, a1);
 }
 
-void func_ov004_0226c1d4(u8 *a0) {
+void func_ov004_0226c1d4(struct InetConnect *a0) {
     void *v1;
 
     v1 = func_020010ec(0x40000, 4);

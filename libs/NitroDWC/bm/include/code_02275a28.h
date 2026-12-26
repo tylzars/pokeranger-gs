@@ -24,15 +24,15 @@ void *DWC_AllocEx(u32 a0, u32 a1, s32 a2);
 }
 #endif
 
-struct Unkov004_022ef468 {
-    /* 000 */ void (*mUnk_00)(u32, void *, u32);
-    /* 004 */ void *(*mUnk_04)(u32, u32, s32);
+struct DwcMemFuncs {
+    /* 000 */ void (*mFree)(u32, void *, u32);
+    /* 004 */ void *(*mAlloc)(u32, u32, s32);
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022ef468 data_ov004_022ef468;
+extern struct DwcMemFuncs data_ov004_022ef468;
 #ifdef __cplusplus
 }
 #endif

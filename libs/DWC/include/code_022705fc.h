@@ -17,7 +17,7 @@ extern int gLibErrorCode;
 s32 DWCi_Auth_FillResult(void);
 s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2);
 void DWCi_Auth_SetError(s32 a0);
-s32 GetWiFiInfoAndFillAuthPostData(struct Unkov004_022705fcB *a0);
+s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *a0);
 
 #ifdef __cplusplus
 }
