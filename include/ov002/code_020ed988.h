@@ -15,7 +15,6 @@ struct Unkov002_020eddf0Z;
 struct Unkov002_020ede30Z;
 struct Unkov002_020ede70Z;
 struct Unkov002_020ee100Y;
-struct Unkov002_020edc20_3;
 struct Unk020031ac;
 
 class CFieldContext;
