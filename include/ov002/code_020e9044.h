@@ -8,7 +8,7 @@ struct Unk020bd31c;
 
 struct Unkov002_020e9214;
 struct Unk01ff8050B;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020e914c;
 struct Unkov002_020f7764Z;
@@ -33,7 +33,7 @@ struct Unkov002_020e914c {
     /* 824 */ u8 pad_824[0x3b];
     /* 85f */ s8 mUnk_85f;
     /* 860 */ u8 pad_860[0x4];
-    /* 864 */ struct Unk02021700B *mUnk_864;
+    /* 864 */ struct ScriptBlock *mUnk_864;
     /* 868 */ u8 pad_868[0x228];
     /* a90 */ s32 mUnk_a90;
     /* a94 */ s32 mUnk_a94;

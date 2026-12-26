@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/script_block.h"
 #include "print_memory_multibyte_write.h"
 
 struct ScriptFunction;
@@ -74,14 +75,6 @@ struct Unk02065160 {
     /* 6 */ u8 mUnk_06;
 };
 
-struct Unk02065228 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct ScriptFunction *mFunctions;
-    /* 08 */ struct ScriptFunction *mImports;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02065228 *mNext;
-};
-
 struct ScriptFunction {
     /* 0 */ s32 mFirstNameWord;
     /* 4 */ s32 mSecondNameWord;
@@ -113,7 +106,7 @@ struct Unk020c1ca8 {
 };
 
 struct Unk020c20c8 {
-    /* 0 */ struct Unk02065228 *mUnk_00;
+    /* 0 */ struct ScriptBlock *mUnk_00;
     /* 4 */ struct Unk01ff8050B *mUnk_04;
 };
 
@@ -188,9 +181,9 @@ void InitRandom(void);
 void func_0206515c(void);
 s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1);
 void InitScriptTables(void);
-struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNameWords *a1);
+struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1);
 
-struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065228 **a1);
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1);
 void UnpackScriptName(s32 *a0, s32 a1);
 s32 func_020646d4(struct UnkS32x3 *a0);
 s32 func_02064728(struct UnkS32x4 *a0);
@@ -210,16 +203,10 @@ struct Unk020659f4A {
     /* 8 */ s32 *mUnk_08;
 };
 
-struct Unk02065a80B {
-    /* 00 */ u8 pad_00[8];
-    /* 08 */ struct ScriptImport *mImports;
-    /* 0c */ s32 mData;
-};
-
 struct ScriptImport {
     /* 0 */ s32 mFirstNameWord;
     /* 4 */ s32 mSecondNameWord;
-    /* 8 */ struct Unk02065a80B *mBlock;
+    /* 8 */ struct ScriptBlock *mBlock;
     /* c */ struct Unk020659f4A *mFunction;
 };
 
@@ -230,11 +217,11 @@ public:
     void Reset();
     struct ScriptImport *func_020659f4(s32 a);
     s32 ExecInstructions(s32 a);
-    s32 StartNamedFunction(void *a1, const void *a2);
-    s32 RunFunction(s32 a1, s32 a2, s32 a3);
-    s32 RunNamedFunction(void *a1, const void *a2, s32 a3);
-    void PushCall(s32 a1, s32 a2);
-    void PushCallWrapper(s32 a1, s32 a2);
+    s32 StartNamedFunction(struct ScriptBlock *a1, const void *a2);
+    s32 RunFunction(struct ScriptBlock *a1, s32 a2, s32 a3);
+    s32 RunNamedFunction(struct ScriptBlock *a1, const void *a2, s32 a3);
+    void PushCall(struct ScriptBlock *a1, s32 a2);
+    void PushCallWrapper(struct ScriptBlock *a1, s32 a2);
 
     Unk02065970B *Reset_inline() {
         mStackTop -= 2;
@@ -254,7 +241,7 @@ public:
     /* 08 */ s32 *mCallStackTop;
     /* 0c */ s32 *mFramePointer;
     /* 10 */ s32 mResult;
-    /* 14 */ struct Unk02065a80B *mBlock;
+    /* 14 */ struct ScriptBlock *mBlock;
     /* 18 */ s32 mStackSize;
     /* 1c */ s32 *mStack;
     /* 20 */ s32 mWaitTimer;
@@ -346,7 +333,7 @@ typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
 
 extern Unk020c20cc *data_020c20cc[];
 
-s32 FindFunctionCode(struct Unk02065228 *a0, const s8 *a1);
+s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 SetSyscallPage(s32 a0, u8 *a1);
 void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2);

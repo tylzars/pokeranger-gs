@@ -458,7 +458,7 @@ void func_ov003_020ef53c(Unk020108b8_9 *a0) {
             ((ScriptRunner *) a0->mUnk_1d8.mUnk_04.mUnk_bc)->Reset();
             *--a0->mUnk_1d8.mUnk_04.mUnk_c0 = a0;
             ((ScriptRunner *) a0->mUnk_1d8.mUnk_04.mUnk_bc)
-                ->StartNamedFunction((void *) a0->mUnk_1d8.mUnk_04.mUnk_b8, "proc_AI");
+                ->StartNamedFunction((struct ScriptBlock *) a0->mUnk_1d8.mUnk_04.mUnk_b8, "proc_AI");
         }
     }
     a0->mUnk_1d8.mUnk_04.mUnk_36 &= ~2;
@@ -1191,7 +1191,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
     class CCaptureContext *v2;
     Unk02010668 *v3;
     s32 v4;
-    s32 v5;
+    struct ScriptBlock *v5;
     s32 v6;
     Unk02010668 *v7;
     s32 v8;
@@ -1223,8 +1223,8 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->func_02010668(v3, 0);
             }
             p->func_v5(1, 0);
-            v5 = (s32) func_ov003_020f7ca8((Unkov003_020f7ca8 *) &p->mUnk_28c, p->mUnk_6e0);
-            p->mUnk_294 = (void *) v5;
+            v5 = func_ov003_020f7ca8((Unkov003_020f7ca8 *) &p->mUnk_28c, p->mUnk_6e0);
+            p->mUnk_294 = v5;
             if (v5 != 0) {
                 if (func_ov003_020d1634()) {
                     p->mUnk_298[0].ExecInstructions_inline2((s32) this);

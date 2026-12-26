@@ -8,7 +8,7 @@ struct Unk020b617c_24;
 
 struct Unk02010668;
 struct Unk02021350Y;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unk02021814Z;
 
 struct Unk02021814Z {

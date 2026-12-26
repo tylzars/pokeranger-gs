@@ -830,7 +830,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
     s32 v1;
     s32 v2;
     CScriptData *v3;
-    Unk02021700B *v4;
+    ScriptBlock *v4;
     s32 v5;
     s32 v6;
 

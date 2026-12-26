@@ -25,7 +25,7 @@ struct Unk02022848Z;
 struct Unk02032f8cB;
 struct Unk01ff8050B;
 struct Unk02004304;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unk02022610;
 struct Unk020228b8;
 struct Unk020228ec;

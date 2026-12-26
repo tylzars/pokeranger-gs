@@ -7,7 +7,7 @@
 
 class CActorEffectPokemonSkill;
 struct Unk01ff8050B;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unk020228ec;
 struct Unk02056c28;
 struct Unk02056f20B;
@@ -19,9 +19,8 @@ struct Unk02057784;
 struct Unk020228ec {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x6];
-    /* 008 */ struct Unk02021700B *mUnk_08;
-    /* 0c */ class ScriptRunner mUnk_0c;
-    /* 30 */ u8 mUnk_30[0x214];
+    /* 008 */ struct ScriptBlock *mUnk_08;
+    /* 00c */ u8 mUnk_0c[0x238];
     /* 244 */ s32 mUnk_244;
     /* 248 */ s32 mUnk_248;
     /* 24c */ u8 pad_24c[0x4];

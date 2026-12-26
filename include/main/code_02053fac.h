@@ -12,7 +12,7 @@ struct Unk02053facW_2;
 struct Unk01ff8050B;
 struct Unk0200e61cY;
 struct Unk02010a20T;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unk02054620;
 struct Unk02054640V;
 struct Unk02054640W;

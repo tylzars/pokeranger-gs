@@ -101,7 +101,7 @@ void func_ov002_020fb42c(CFieldWildPokemon *a0) {
     a0->mUnk_c04->mUnk_08 = -0x12c;
 }
 
-s32 func_ov002_020fb4dc(CFieldWildPokemon *a0, struct Unk02021700B *a1) {
+s32 func_ov002_020fb4dc(CFieldWildPokemon *a0, struct ScriptBlock *a1) {
     s32 v1;
 
     if (a1 == 0) {
@@ -113,7 +113,7 @@ s32 func_ov002_020fb4dc(CFieldWildPokemon *a0, struct Unk02021700B *a1) {
     return v1;
 }
 
-s32 func_ov002_020fb4f0(CFieldWildPokemon *a0, struct Unk02021700B *a1) {
+s32 func_ov002_020fb4f0(CFieldWildPokemon *a0, struct ScriptBlock *a1) {
     s32 v1;
 
     if (a1 == 0) {
@@ -276,7 +276,7 @@ void func_ov002_020fb808(CFieldWildPokemon *a0) {
 
 void func_ov002_020fb938(CFieldWildPokemon *a0) {
     s32 v1;
-    struct Unk02021700B *v2;
+    struct ScriptBlock *v2;
     char *v3;
 
     if (a0->mUnk_864 == 0) {
@@ -322,7 +322,7 @@ void func_ov002_020fb938(CFieldWildPokemon *a0) {
 }
 
 s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
-    struct Unk02021700B *v2;
+    struct ScriptBlock *v2;
 
     if (a0->mUnk_864 == 0) {
         return 0;
@@ -340,7 +340,7 @@ s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
 }
 
 s32 func_ov002_020fbab8(CFieldWildPokemon *a0) {
-    struct Unk02021700B *v2;
+    struct ScriptBlock *v2;
 
     if (a0->mUnk_868 == 0) {
         return 0;

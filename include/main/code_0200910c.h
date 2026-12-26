@@ -3,6 +3,7 @@
 #include "ov003/code_020eb170.h"
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/script_block.h"
 #include "main/code_02013730.h"
 #include "main/code_02008470.h"
 #include "main/code_02012214.h"
@@ -16,7 +17,6 @@ struct Unk0200e9ccB;
 struct Unk0200e9ccC;
 struct Unk02010668;
 struct Unk020114d4;
-struct Unk02021700B;
 struct Unk0204f2c4;
 struct Unk0204f3a8;
 struct Unk0204f508;
@@ -162,10 +162,6 @@ struct Unk020114d4 {
     /* 83 */ u8 mUnk_83;
     /* 84 */ u16 mUnk_84;
     /* 86 */ u8 pad_86[0x2];
-};
-
-struct Unk02021700B {
-    /* 0 */ struct Unk02021700B *mUnk_00;
 };
 
 struct Unk0204f508 {
@@ -588,8 +584,8 @@ struct Unk020bd31c {
     /* 0858 */ s32 mUnk_858;
     /* 085c */ s32 mUnk_85c;
     /* 0860 */ s32 mUnk_860;
-    /* 0864 */ struct Unk02021700B *mUnk_864;
-    /* 0868 */ struct Unk02021700B *mUnk_868;
+    /* 0864 */ struct ScriptBlock *mUnk_864;
+    /* 0868 */ struct ScriptBlock *mUnk_868;
     /* 086c */ s32 mUnk_86c;
     /* 0870 */ struct Unk020bd31c **mUnk_870;
     /* 0874 */ s32 mUnk_874;

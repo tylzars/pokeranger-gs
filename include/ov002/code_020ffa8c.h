@@ -9,7 +9,7 @@ class CFieldPlayer;
 
 class UnkStruct_020f80d0;
 
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unkov002_020ffd3c;
 struct Unkov002_02100678Y;
 struct Unkov002_02100678Z;
@@ -35,7 +35,7 @@ struct Unkov002_02100678Z {
 s32 func_ov002_020ffbb0(s32 a0);
 s32 func_ov002_020ffbc8(s32 a0);
 s32 func_ov002_020ffc84(struct CFieldPokemonScriptManage *a0, s32 a1, s32 a2);
-struct Unk02021700B *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1);
+struct ScriptBlock *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1);
 s32 func_ov002_021005e0(CFieldPlayer *a0);
 void func_ov002_02100678(struct Unkov002_02100678Y *a0);
 

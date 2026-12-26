@@ -136,7 +136,7 @@ s32 func_ov002_020ffc84(CFieldPokemonScriptManage *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-struct Unk02021700B *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
+struct ScriptBlock *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
     struct Unkov002_020ffd3cB *v1;
     struct Unkov002_020ffd3cB *v2;
 
@@ -145,7 +145,7 @@ struct Unk02021700B *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
     if (v1[a1 - 0x411].mUnk_00 == 0) {
         return 0;
     }
-    return (struct Unk02021700B *) func_02021700((CScriptData *) v2->mUnk_04);
+    return func_02021700((CScriptData *) v2->mUnk_04);
 }
 
 void CFieldWildPokemonManage::func_v3() {

@@ -8,20 +8,20 @@
 
 u8 data_020a97f0[3] = "%s";
 
-s32 ScriptRunner::StartNamedFunction(void *a1, const void *a2) {
+s32 ScriptRunner::StartNamedFunction(struct ScriptBlock *a1, const void *a2) {
     const s8 *v2 = (const s8 *) a2;
     ScriptNameWords b0(v2);
     s32 v1;
 
-    v1 = FindFunctionCode((struct Unk02065228 *) a1, v2);
+    v1 = FindFunctionCode(a1, v2);
     if (v1 == 0) {
         return 0;
     }
-    PushCallWrapper((s32) a1, v1);
+    PushCallWrapper(a1, v1);
     return 1;
 }
 
-s32 ScriptRunner::RunFunction(s32 a1, s32 a2, s32 a3) {
+s32 ScriptRunner::RunFunction(struct ScriptBlock *a1, s32 a2, s32 a3) {
     s32 *v1;
     s32 v2;
 
@@ -37,16 +37,16 @@ s32 ScriptRunner::RunFunction(s32 a1, s32 a2, s32 a3) {
     return mResult;
 }
 
-s32 ScriptRunner::RunNamedFunction(void *a1, const void *a2, s32 a3) {
+s32 ScriptRunner::RunNamedFunction(struct ScriptBlock *a1, const void *a2, s32 a3) {
     const s8 *v2 = (const s8 *) a2;
     ScriptNameWords b0(v2);
     s32 v1;
 
-    v1 = FindFunctionCode((struct Unk02065228 *) a1, v2);
+    v1 = FindFunctionCode(a1, v2);
     if (v1 == 0) {
         return -1;
     }
-    return RunFunction((s32) a1, v1, a3);
+    return RunFunction(a1, v1, a3);
 }
 
 s32 NopSyscall0(void) {

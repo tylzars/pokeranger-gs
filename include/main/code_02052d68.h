@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk02021700B;
+struct ScriptBlock;
 struct Unk02053650;
 struct Unk02055da8B;
 struct Unk02055da8C;
@@ -162,7 +162,7 @@ public:
     /* 085 */ u8 mUnk_85;
     /* 086 */ u8 pad_86[0x2];
     /* 088 */ struct CPokemonSkillScriptManage mUnk_88;
-    /* 090 */ struct Unk02021700B *mUnk_90;
+    /* 090 */ struct ScriptBlock *mUnk_90;
     /* 094 */ u8 mUnk_94[0x4];
     /* 098 */ CPokemonSkill **mUnk_98;
     /* 09c */ u8 pad_9c[0x1c];

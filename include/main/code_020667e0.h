@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-struct Unk02021700B;
+struct ScriptBlock;
 struct ScriptPrintArgs;
 struct Unk0206741cB;
 struct MulFixedArgs;

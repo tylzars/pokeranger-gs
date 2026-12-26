@@ -234,7 +234,7 @@ s32 CFieldNpc::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
 void CFieldNpc::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
 s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
-    struct Unk02021700B *v1;
+    struct ScriptBlock *v1;
     char v2[0x20];
 
     if (a1->mUnk_1f14 == 1) {

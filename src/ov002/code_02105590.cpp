@@ -59,7 +59,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk02021700B *v7;
+    struct ScriptBlock *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -181,7 +181,7 @@ void func_ov002_02105850(struct Unkov002_02105514 *a0, s32 a1, s32 a2, s32 a3, s
 s32 func_ov002_02105898(Unkov002_02105590 *a0, s8 *a1, s32 a2) {
     if (a2 != 0) {
         func_02065940((struct Unk02065940 *) a0->mUnk_1c, (u8 *) a0->mUnk_40, 0x40);
-        if (((ScriptRunner *) a0->mUnk_1c)->StartNamedFunction((void *) a2, a1) == 0) {
+        if (((ScriptRunner *) a0->mUnk_1c)->StartNamedFunction((struct ScriptBlock *) a2, a1) == 0) {
             return 0;
         }
         a0->mUnk_18 = 8;

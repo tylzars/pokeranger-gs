@@ -157,7 +157,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v11(-1)->func_v17(0x7fff);
             a1->func_v11(-1)->func_v16();
         case 3: {
-            void *p;
+            struct ScriptBlock *p;
             data_ov002_02128bfc.mUnk_00 = 0;
             data_ov002_02128bfc.mUnk_04 = 0;
             switch (a1->func_ov002_020d85b0()[0]) {
@@ -458,7 +458,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 12: {
             data_020b617c.func_020219b4(0x55);
             data_020b617c.func_02021b1c(0x54, 0);
-            void *p = func_02021700(&a1->mUnk_2000);
+            struct ScriptBlock *p = func_02021700(&a1->mUnk_2000);
             if (p) {
                 ((ScriptRunner *) mUnk_17c)->StartNamedFunction(p, "sToCapture");
             }

@@ -127,8 +127,8 @@ public:
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
 
-    /* 0864 */ struct Unk02021700B *mUnk_864;
-    /* 0868 */ struct Unk02021700B *mUnk_868;
+    /* 0864 */ struct ScriptBlock *mUnk_864;
+    /* 0868 */ struct ScriptBlock *mUnk_868;
     /* 086c */ u8 mUnk_86c[0x4];
     /* 0870 */ s32 *mUnk_870;
     /* 0874 */ u8 pad_874[0x1];

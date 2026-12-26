@@ -52,10 +52,10 @@ s32 CScriptData::func_v2() {
     return func_02021700(this) != 0;
 }
 
-Unk02021700B *func_02021700(CScriptData *a0) {
-    Unk02021700B *v1;
+ScriptBlock *func_02021700(CScriptData *a0) {
+    ScriptBlock *v1;
 
-    v1 = (Unk02021700B *) a0->mUnk_0c;
+    v1 = (ScriptBlock *) a0->mUnk_0c;
     if (v1 && v1->mUnk_00 < v1) {
         ((s32(*)(...)) func_0206588c)(v1);
     }

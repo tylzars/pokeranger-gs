@@ -263,7 +263,7 @@ struct Unk02052cc4 {
 static inline BOOL Done_i(struct Item_i *p) {
     return p->mUnk_18 == 5;
 }
-Unk02021700B *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
+ScriptBlock *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
     for (s32 i = 0; i < 1; i++) {
         if (a1 == ((struct Item_i *) a0->mUnk_04)[i].mUnk_14) {
             if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 == 0 && Done_i(&((struct Item_i *) a0->mUnk_04)[i])) {
@@ -884,7 +884,7 @@ s32 CPokemonSkill::func_02053fac() {
             if (v11 == 0) {
                 return 0;
             }
-            mUnk_90 = v11;
+            mUnk_90 = (struct ScriptBlock *) v11;
             v12 = 0;
             if (mUnk_18c > 0) {
                 do {

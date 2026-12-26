@@ -627,12 +627,12 @@ s32 func_ov023_020d19a0(void) {
 s32 func_ov023_020d19b4(Unkov023_020d19b4Z *a0) {
     void *v1;
     CWaterEnemyObject *v2;
-    struct Unk02021700B *v3;
+    struct ScriptBlock *v3;
 
     v1 = a0->mUnk_04;
     v2 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v3 = (Unk02021700B *) func_02021700((CScriptData *) &data_ov023_020d9470.mUnk_1878);
+        v3 = func_02021700((CScriptData *) &data_ov023_020d9470.mUnk_1878);
         func_02065940((Unk02065940 *) v2->mUnk_720, v2->mUnk_744, 0x80);
         ((ScriptRunner *) v2->mUnk_720)->Reset();
         ((ScriptRunner *) v2->mUnk_720)->StartNamedFunction(v3, v1);

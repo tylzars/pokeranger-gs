@@ -638,3 +638,768 @@ s32 func_02064ec4(struct UnkS32x5 *a0) {
     data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, 1, 1, 0);
     return 0;
 }
+
+Unk02064f0cZ::Unk02064f0cZ() {
+
+    mUnk_00[0] = -1;
+    mUnk_04 = -1;
+    for (u32 v1 = 0; v1 < 9; v1++) {
+        mUnk_08[v1] = -1;
+    }
+    mUnk_2c = 0;
+    mUnk_30 = 0;
+}
+
+s32 Unk02064f0cZ::func_02064f40(s32 a1) {
+    u32 v1;
+
+    for (v1 = 0; v1 < 9; v1++) {
+        if (mUnk_08[v1] < 0) {
+            mUnk_08[v1] = a1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+Unk02064f0cZ::~Unk02064f0cZ() {}
+
+struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0) {
+    return a0;
+}
+
+struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0) {
+    return a0;
+}
+
+void FlushPrintFile(void) {
+    void *v1;
+    s32 v2;
+
+    v1 = gPrintOutputState.mFile;
+    if (v1 == 0) {
+        return;
+    }
+    v2 = (s32) gPrintOutputState.mBufferPos - (s32) gPrintFileBuffer;
+    if (v2 != 0) {
+        fwrite(gPrintFileBuffer, v2, 1, (FILE *) v1);
+        fflush(gPrintOutputState.mFile);
+    }
+    gPrintOutputState.mBufferPos = gPrintFileBuffer;
+}
+
+void WritePrintFile(s32 a0) {
+    char *v1;
+
+    v1 = (char *) a0;
+    if (gPrintOutputState.mFile == 0 || *v1 == 0) {
+        return;
+    }
+    do {
+        *gPrintOutputState.mBufferPos++ = *v1++;
+        if (gPrintOutputState.mBufferPos >= (u8 *) &gRandContext) {
+            FlushPrintFile();
+        }
+    } while (*v1 != 0);
+}
+
+struct UnkS32x2 gPrintSettings = {0, 3};
+
+void PrintString(struct Unk020c1ca8 *a0) {
+    s32 v2;
+
+    v2 = gPrintSettings.mUnk_04;
+    if ((v2 & 4) != 0) {
+        WritePrintFile((s32) a0);
+    }
+    if ((v2 & 2) != 0) {
+        NopPrintWrapper(a0);
+    }
+    if ((v2 & 8) != 0) {
+        NopPrintOutput(a0);
+    }
+    if ((v2 & 0x10) != 0 && gPrintOutputState.mCallback != 0) {
+        gPrintOutputState.mCallback(a0, gPrintOutputState.mUnk_0c, gPrintOutputState.mUnk_08);
+    }
+}
+
+void VPrintLine(char *a0, void *a1) {
+    u8 b0[512];
+
+    vsprintf((char *) b0, a0, (char *) a1);
+    strcat((char *) b0, (char *) (s32) data_020a9584);
+    PrintString((struct Unk020c1ca8 *) b0);
+}
+
+void VPrint(char *a0, char *a1) {
+    u8 b0[512];
+
+    vsprintf((char *) b0, a0, a1);
+    PrintString((struct Unk020c1ca8 *) b0);
+}
+
+void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {
+    VPrintLine((char *) a0, (void *) (&a0 + 1));
+}
+
+void VPrintWrapper(char *a0, struct Unk0206741cB *a1) {
+    VPrint(a0, (char *) a1);
+}
+
+void InitRandom(void) {
+    gRandContext.mValue = OS_GetTick();
+    gRandContext.mMultiplier = 0x5d588b65;
+    gRandContext.mIncrement = 0x269ec3;
+}
+
+void func_0206515c(void) {}
+
+s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    u32 v4;
+
+    v1 = 1;
+    for (v2 = 5; v2 >= 0; v2--) {
+        v3 = gScriptNameChars[a1 % 0x28];
+        a0->mUnk_00[v2] = v3;
+        v4 = a1;
+        if (v3 == 0) {
+            v1 = 0;
+        }
+        a1 = v4 / 0x28;
+    }
+    a0->mUnk_06 = 0;
+    return v1;
+}
+
+void UnpackScriptName(s32 *a0, s32 a1) {
+    s32 v2;
+
+    for (v2 = 0; v2 < 2 && UnpackScriptNameWord((struct Unk02065160 *) a1, a0[v2]); v2++, a1 += 6) {
+    }
+}
+
+void InitScriptTables(void) {
+    gScriptTables.mUnk_00 = 0;
+    SetSyscallPage(0, (u8 *) gSyscallPage0);
+}
+
+static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, const struct ScriptNameWords *a1) {
+    return a0->mFirstWord == a1->mFirstWord && a0->mSecondWord == a1->mSecondWord;
+}
+
+struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1) {
+    struct ScriptFunction *v1;
+
+    for (v1 = a0->mFunctions; v1 < ((struct ScriptFunction **) a0)[2]; v1++) {
+        if (FindFunctionEntry_inline(a1, (struct ScriptNameWords *) v1)) {
+            return v1;
+        }
+    }
+    return 0;
+}
+
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1) {
+    struct ScriptBlock *v1;
+    struct ScriptFunction *v2;
+
+    for (v1 = gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
+        v2 = FindFunctionEntry(v1, a0);
+        if (v2 != 0) {
+            if (a1 != 0) {
+                *a1 = v1;
+            }
+            return v2;
+        }
+    }
+    return 0;
+}
+
+void (*gSyscallPage0[80])(void) = {(void (*)(void)) NopSyscall0,
+                                   (void (*)(void)) PrintLineSyscall,
+                                   (void (*)(void)) func_02067404,
+                                   (void (*)(void)) PrintTwinSyscall,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) func_02067748,
+                                   (void (*)(void)) func_02067768,
+                                   (void (*)(void)) func_02067780,
+                                   (void (*)(void)) func_020677a8,
+                                   (void (*)(void)) func_020677c0,
+                                   (void (*)(void)) func_020677d8,
+                                   (void (*)(void)) func_02067800,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) MulFixedSyscall,
+                                   (void (*)(void)) DivFixedSyscall,
+                                   (void (*)(void)) SinRadiansSyscall,
+                                   (void (*)(void)) CosRadiansSyscall,
+                                   (void (*)(void)) RandomSyscall,
+                                   (void (*)(void)) SqrtFixedSyscall,
+                                   (void (*)(void)) InvFixedSyscall,
+                                   (void (*)(void)) InvSqrtFixedSyscall,
+                                   (void (*)(void)) SinSyscall,
+                                   (void (*)(void)) CosSyscall,
+                                   (void (*)(void)) RandomFixedSyscall,
+                                   (void (*)(void)) RandomFixedCenteredSyscall,
+                                   (void (*)(void)) DegreesToRadiansSyscall,
+                                   (void (*)(void)) func_02067608,
+                                   (void (*)(void)) DegreesToAngleSyscall,
+                                   (void (*)(void)) NopSyscall47,
+                                   (void (*)(void)) NopSyscall48,
+                                   (void (*)(void)) NopSyscall49,
+                                   (void (*)(void)) NopSyscall50,
+                                   (void (*)(void)) NopSyscall51,
+                                   (void (*)(void)) AtanSyscall,
+                                   (void (*)(void)) Atan2Syscall,
+                                   (void (*)(void)) NopSyscall54,
+                                   (void (*)(void)) NopSyscall55,
+                                   (void (*)(void)) NopSyscall56,
+                                   (void (*)(void)) FloorFixedSyscall,
+                                   (void (*)(void)) AbsSyscall,
+                                   (void (*)(void)) IntToFixedSyscall,
+                                   (void (*)(void)) FixedToIntSyscall,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   0,
+                                   (void (*)(void)) StringLengthSyscall,
+                                   (void (*)(void)) func_02067708,
+                                   (void (*)(void)) func_0206771c,
+                                   (void (*)(void)) func_02067730,
+                                   0,
+                                   0,
+                                   0,
+                                   0};
+
+u8 data_020a95b0[25] = "fsc:script endian error\n";
+u8 data_020a95cc[31] = "fsc:script block header error\n";
+u8 data_020a95ec[25] = "fsc:symbol not found %s\n";
+
+s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1) {
+    ScriptNameWords b0(a1);
+    struct ScriptFunction *v1;
+
+    v1 = FindFunctionEntry(a0, &b0);
+    return v1 ? v1->mCode : 0;
+}
+
+void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct UnkS32x5 *v0;
+    s32 v1;
+    u32 v2;
+
+    v0 = (struct UnkS32x5 *) a0;
+    if (a0 == 0) {
+        return;
+    }
+    v1 = v0->mUnk_00;
+    if (v1 == 0x20000000) {
+        PrintLine((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
+        return;
+    }
+    if (v1 != 0x20) {
+        PrintLine((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
+        return;
+    }
+    v0->mUnk_00 = v1 + a0;
+    v0->mUnk_04 += a0;
+    v0->mUnk_08 += a0;
+    v0->mUnk_0c += a0;
+    v0->mUnk_10 = 0;
+    v2 = v0->mUnk_04;
+    if (v2 >= (u32) v0->mUnk_08) {
+        return;
+    }
+    do {
+        ((struct Unk0206588cB *) v2)->mUnk_08 = a0 + (((struct Unk0206588cB *) v2)->mUnk_08 << 2);
+        v2 += sizeof(struct Unk0206588cB);
+    } while (v2 < (u32) v0->mUnk_08);
+}
+
+s32 SetSyscallPage(s32 a0, u8 *a1) {
+    data_020c20cc[a0] = (Unk020c20cc *) a1;
+    return a0;
+}
+
+void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2) {
+    a0->mUnk_04 = 0;
+    a0->mUnk_08 = 0;
+    a0->mUnk_0c = 0;
+    a0->mUnk_10 = 0;
+    a0->mUnk_14 = 0;
+    a0->mUnk_20 = 0;
+    a0->mUnk_18 = a2;
+    a0->mUnk_1c = a1;
+    ((ScriptRunner *) a0)->Reset();
+}
+
+void ScriptRunner::Reset() {
+    mCode = 0;
+    mStackTop = mStack + mStackSize;
+    mCallStackTop = mStack;
+    mWaitTimer = 0;
+}
+
+struct Unk01ff8050B *func_02065998(const char *a0, ...) {
+    struct Unk01ff8050B *v1;
+    struct Unk02065998Z b0;
+
+    v1 = gScriptTables.mUnk_04;
+    b0.mUnk_00 = (s32) a0;
+    b0.mUnk_04 = (void *) (&a0 + 1);
+    if (!v1) {
+        return v1;
+    }
+    return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
+}
+
+extern u8 data_020a95ec[];
+
+struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
+    struct ScriptImport *v1;
+    s32 v2;
+    u8 v5[16];
+    struct ScriptBlock *v3;
+    struct UnkS32x2 v4;
+
+    v1 = &mBlock->mImports[a1];
+    if (v1->mFunction != 0) {
+        return v1;
+    }
+    v4.mUnk_00 = v1->mFirstNameWord;
+    v4.mUnk_04 = v1->mSecondNameWord;
+    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, &v3);
+    if (v2 != 0) {
+        v1->mFunction = (struct Unk020659f4A *) v2;
+        v1->mBlock = v3;
+        return v1;
+    }
+    UnpackScriptName((s32 *) &v4, (s32) v5);
+    func_02065998((const char *) data_020a95ec, v5);
+    return 0;
+}
+
+s32 ScriptRunner::ExecInstructions(s32 a) {
+    union Unk02065a80A w;
+
+    if (mWaitTimer != 0) {
+        mWaitTimer--;
+        return 0x10;
+    }
+    while (a-- != 0) {
+        if (mCode == NULL) {
+            return 2;
+        }
+        w.mUnk_00_W = *mCode++;
+        switch (w.mUnk_00_B.mUnk_00) {
+            case 0:
+                break;
+            case 2:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 0:
+                        mWaitTimer = w.mUnk_00_B.mUnk_02;
+                        return 4;
+                    case 1:
+                        return 1;
+                    case 2:
+                        Reset();
+                        break;
+                    case 3:
+                        mWaitTimer = *mStackTop++;
+                        return 4;
+                    case 4:
+                        if (*mStackTop++) {
+                            mWaitTimer = *mStackTop++ - 1;
+                            return 4;
+                        }
+                        break;
+                }
+                break;
+            case 8:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 1:
+                        if (*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                        }
+                        break;
+                    case 2:
+                        if (!*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                        }
+                        break;
+                    case 3:
+                        if (*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                            return 4;
+                        }
+                        break;
+                    case 4:
+                        if (!*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                            return 4;
+                        }
+                        break;
+                    case 5:
+                        if (*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                            *--mStackTop = 1;
+                        }
+                        break;
+                    case 6:
+                        if (!*mStackTop++) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                            *--mStackTop = 0;
+                        }
+                        break;
+                    case 7:
+                        if (mStackTop[0] == mStackTop[1]) {
+                            mCode += w.mUnk_00_B.mUnk_02;
+                            mStackTop += 2;
+                        } else {
+                            mStackTop++;
+                        }
+                        break;
+                    default:
+                    case 0:
+                        mCode += w.mUnk_00_B.mUnk_02;
+                        break;
+                }
+                break;
+            case 10:
+                if (w.mUnk_00_B.mUnk_01 == *mStackTop) {
+                    mCode += w.mUnk_00_B.mUnk_02;
+                    mStackTop++;
+                }
+                break;
+            case 1: {
+                s32 c = w.mUnk_00_B.mUnk_02 & 0x3ff;
+                s32 d = (w.mUnk_00_B.mUnk_02 >> 10) & 0x3f;
+                s32 b = w.mUnk_00_B.mUnk_01;
+                Unk020c20cc *e = data_020c20cc[d];
+                if (e == NULL) {
+                    func_02065998("fsc:undef syscall page=%d\n", d, c);
+                } else {
+                    Unk020c20cc f = e[c];
+                    if (f == NULL) {
+                        func_02065998("fsc:undef syscall function page=%d id=%x\n", d, c);
+                    } else {
+                        mResult = f(mStackTop, b);
+                    }
+                }
+                if (mCode != NULL) {
+                    mStackTop += b;
+                    a++;
+                }
+                break;
+            }
+            case 4: {
+                s32 b = *mCode++;
+                ExecInstructions_inline((s32) mCode);
+                ExecInstructions_inline((s32) mFramePointer);
+                ExecInstructions_inline((s32) mBlock);
+                mFramePointer = mStackTop;
+                mCode += b;
+                break;
+            }
+            case 3:
+                ExecInstructions_inline((s32) mCode);
+                ExecInstructions_inline((s32) mFramePointer);
+                ExecInstructions_inline((s32) mBlock);
+                mFramePointer = mStackTop;
+                mCode += w.mUnk_00_B.mUnk_02;
+                break;
+            case 5: {
+                struct ScriptImport *b = func_020659f4(w.mUnk_00_B.mUnk_02);
+                if (b != NULL) {
+                    ExecInstructions_inline((s32) mCode);
+                    ExecInstructions_inline((s32) mFramePointer);
+                    ExecInstructions_inline((s32) mBlock);
+                    mCode = b->mFunction->mUnk_08;
+                    mBlock = b->mBlock;
+                    mFramePointer = mStackTop;
+                }
+                break;
+            }
+            case 6:
+                mBlock = (struct ScriptBlock *) *--mCallStackTop;
+                mFramePointer = (s32 *) *--mCallStackTop;
+                mCode = (s32 *) *--mCallStackTop;
+                if (w.mUnk_00_B.mUnk_01) {
+                    a++;
+                    mResult = *mStackTop++;
+                }
+                mStackTop += w.mUnk_00_B.mUnk_02;
+                break;
+            case 7:
+                mStackTop -= w.mUnk_00_B.mUnk_02;
+                break;
+            case 15:
+                mStackTop += w.mUnk_00_B.mUnk_02;
+                break;
+            case 13: {
+                s32 b = mStackTop[w.mUnk_00_B.mUnk_02];
+                *--mStackTop = b;
+                break;
+            }
+            case 11: {
+                s32 b = mFramePointer[w.mUnk_00_B.mUnk_02];
+                *--mStackTop = b;
+                break;
+            }
+            case 12:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 0:
+                        mFramePointer[w.mUnk_00_B.mUnk_02] = *mStackTop++;
+                        break;
+                    case 1:
+                        mFramePointer[w.mUnk_00_B.mUnk_02] += *mStackTop++;
+                        break;
+                    case 2:
+                        mFramePointer[w.mUnk_00_B.mUnk_02] -= *mStackTop++;
+                        break;
+                }
+                break;
+            case 16:
+                *--mStackTop = w.mUnk_00_B.mUnk_02;
+                break;
+            case 17:
+                ExecInstructions_inline2(*mCode++);
+                break;
+            case 25:
+                *--mStackTop = (s32) (mCode + (w.mUnk_00_W >> 8));
+                break;
+            case 26: {
+                s32 b = 0;
+                s32 c = w.mUnk_00_B.mUnk_02;
+                s32 d;
+                if (w.mUnk_00_B.mUnk_01 & 0x10) {
+                    b = c * *mStackTop++;
+                }
+                d = *mStackTop++;
+                switch (c) {
+                    default:
+                        *--mStackTop = *(s32 *) (b + d);
+                        break;
+                    case 2:
+                        *--mStackTop = *(s16 *) (b + d);
+                        break;
+                    case 1:
+                        *--mStackTop = *(s8 *) (b + d);
+                        break;
+                }
+                break;
+            }
+            case 27: {
+                s32 b = 0;
+                s32 c = w.mUnk_00_B.mUnk_02;
+                s32 d;
+                s32 e;
+                if (w.mUnk_00_B.mUnk_01 & 0x10) {
+                    b = c * *mStackTop++;
+                }
+                d = *mStackTop++;
+                e = *mStackTop++;
+                switch (w.mUnk_00_B.mUnk_01 & 0xf) {
+                    case 0:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) = e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) = e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) = e;
+                                break;
+                        }
+                        break;
+                    case 1:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) += e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) += e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) += e;
+                                break;
+                        }
+                        break;
+                    case 2:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) -= e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) -= e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) -= e;
+                                break;
+                        }
+                        break;
+                }
+                break;
+            }
+            case 18:
+                *--mStackTop = mResult;
+                break;
+            case 19:
+                *--mStackTop = mBlock->mData + (w.mUnk_00_W >> 8);
+                break;
+            case 20:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 0: {
+                        s32 b = mStackTop[1] + mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 2: {
+                        s32 b = mStackTop[1] * mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 1: {
+                        s32 b = mStackTop[1] - mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 3: {
+                        s32 b = mStackTop[1] / mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 4: {
+                        s32 b = mStackTop[1] % mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 5: {
+                        s32 b = mStackTop[1] & mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 6: {
+                        s32 b = mStackTop[1] | mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 7: {
+                        s32 b = mStackTop[1] ^ mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 8:
+                        *mStackTop = ~*mStackTop;
+                        break;
+                    case 9:
+                        *mStackTop = !*mStackTop;
+                        break;
+                    case 10:
+                        *mStackTop = -*mStackTop;
+                        break;
+                }
+                break;
+            case 21:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            case 22:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 11: {
+                        s32 b = mStackTop[1] == mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 12: {
+                        s32 b = mStackTop[1] != mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 13: {
+                        s32 b = mStackTop[1] > mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 14: {
+                        s32 b = mStackTop[1] < mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 15: {
+                        s32 b = mStackTop[1] >= mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 16: {
+                        s32 b = mStackTop[1] <= mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                }
+                break;
+            case 23:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            case 24:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 0: {
+                        s32 b = mStackTop[1] << mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 1: {
+                        s32 b = mStackTop[1] >> mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                    case 2: {
+                        s32 b = (u32) mStackTop[1] >> mStackTop[0];
+                        *++mStackTop = b;
+                        break;
+                    }
+                }
+                break;
+            case 28:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            default:
+                func_02065998("fsc:unknown opcode %x\n", w.mUnk_00_W);
+                return 1;
+        }
+        if ((s32) mStackTop <= (s32) mCallStackTop) {
+            func_02065998("fsc:stack overflow stacksize=%d\n", mStackSize);
+        }
+    }
+    return 8;
+}
