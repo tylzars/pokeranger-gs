@@ -302,12 +302,12 @@ void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, s32 a3) 
     }
 }
 
-void CFieldTargetObjectTreasureBox::func_v49(void *a1, s32 a2) {
-    struct Unkov002_020f49a0X *p1 = (struct Unkov002_020f49a0X *) a1;
+void CFieldTargetObjectTreasureBox::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     ((this))->func_ov002_020f49a0(p1);
 }
 
-void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(struct Unkov002_020f49a0X *a1) {
+void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

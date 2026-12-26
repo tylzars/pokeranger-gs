@@ -48,8 +48,8 @@ struct RRect_175 {
     }
 };
 
-void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     s32 v1;
     s32 v2;
     s32 v3;

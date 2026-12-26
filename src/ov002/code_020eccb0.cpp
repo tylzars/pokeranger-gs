@@ -307,14 +307,14 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = (CFieldTargetObject *) mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
-                v2->func_v49((void *) a2, (s32) a3);
+                v2->func_v49(a2, (s32) a3);
             }
         }
     }
     func_v6(a1);
 }
 
-void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
+void CFieldTargetObject::func_v49(CFieldContext *a1, s32 a2) {}
 
 void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
     u32 v1;

@@ -37,8 +37,8 @@ s32 CFieldTargetObjectMagmaFloor::func_v30(s32 a1) {
 
 void CFieldTargetObjectMagmaFloor::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
-void CFieldTargetObjectMagmaFloor::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectMagmaFloor::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     func_ov002_020f3998(p1);
 }
 

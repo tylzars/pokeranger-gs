@@ -50,6 +50,6 @@ s32 CFieldTargetObjectBossZone::func_v35(s32 a1) {
 
 void CFieldTargetObjectBossZone::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
-void CFieldTargetObjectBossZone::func_v49(void *a1, s32 a2) {}
+void CFieldTargetObjectBossZone::func_v49(CFieldContext *a1, s32 a2) {}
 
 CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}

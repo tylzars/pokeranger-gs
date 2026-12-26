@@ -70,7 +70,7 @@ s32 CFieldTargetObjectTreasureEffect::func_v35(s32 a1) {
 
 void CFieldTargetObjectTreasureEffect::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
-void CFieldTargetObjectTreasureEffect::func_v49(void *a1, s32 a2) {}
+void CFieldTargetObjectTreasureEffect::func_v49(CFieldContext *a1, s32 a2) {}
 
 s32 CFieldTargetObjectTreasureEffect::func_v53(s32 a1, s32 a2) {
     return 0;

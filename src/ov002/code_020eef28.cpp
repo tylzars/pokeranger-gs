@@ -129,8 +129,8 @@ void CFieldTargetObjectSwitchOnce::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     }
 }
 
-void CFieldTargetObjectSwitchOnce::func_v49(void *a1, s32 a2) {
-    func_ov002_020ef150((struct Unkov002_020ef150B *) a1);
+void CFieldTargetObjectSwitchOnce::func_v49(CFieldContext *a1, s32 a2) {
+    func_ov002_020ef150(a1);
 }
 
 static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
@@ -145,9 +145,8 @@ static inline BOOL func_ov002_020ef150_valid(Unk02012f04_2 *it) {
     return it->mUnk_04 >= 0;
 }
 
-void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B *a1) {
+void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(CFieldContext *ctx) {
     CFieldTargetObject *obj = this;
-    CFieldContext *ctx = (CFieldContext *) a1;
     if (obj->func_v37() != 0) {
         return;
     }

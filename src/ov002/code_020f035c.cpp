@@ -97,8 +97,8 @@ void CFieldTargetObjectMine::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     func_ov002_020f0680(p1);
 }
 
-void CFieldTargetObjectMine::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectMine::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     func_ov002_020f0588(p1);
     func_ov002_020f0680(p1);
 }

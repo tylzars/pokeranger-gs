@@ -7,7 +7,6 @@
 class CFieldTargetObjectTreasureBox;
 
 struct Unkov002_020f49a0W;
-struct Unkov002_020f49a0X;
 class UnkStruct_020f51d0 : public CFieldTargetObject {
 public:
     void func_ov002_020f51d0();
@@ -22,7 +21,3 @@ struct Unkov002_020f49a0W {
     /* a */ u8 pad_0a[0x21a];
 };
 
-struct Unkov002_020f49a0X {
-    /* 0000 */ s32 pad_00[2000];
-    /* 1f40 */ s32 mUnk_1f40;
-};

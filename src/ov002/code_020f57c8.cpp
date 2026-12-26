@@ -46,8 +46,8 @@ static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
     return c->mUnk_21bc;
 }
 
-void CFieldTargetObjectFallIcicle::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     CFieldPlayer *v20;
     s32 v19;
     s32 v18;

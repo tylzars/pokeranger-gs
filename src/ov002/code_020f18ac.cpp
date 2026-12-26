@@ -79,8 +79,8 @@ void CFieldTargetObjectPokeSwitch::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     }
 }
 
-void CFieldTargetObjectPokeSwitch::func_v49(void *a1, s32 a2) {
-    func_ov002_020f1a90((CFieldContext *) a1);
+void CFieldTargetObjectPokeSwitch::func_v49(CFieldContext *a1, s32 a2) {
+    func_ov002_020f1a90(a1);
 }
 
 struct P020f1a {

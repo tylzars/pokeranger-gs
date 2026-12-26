@@ -99,14 +99,12 @@ void CFieldTargetObjectSwitchPress::func_v50(CFieldContext *a1, s32 a2, s32 a3) 
     }
 }
 
-void CFieldTargetObjectSwitchPress::func_v49(void *a1, s32 a2) {
-    s32 p1 = (s32) a1;
-    func_ov002_020ef5f8((struct Unkov002_020ef5f8C **) (s32) this, (struct Unkov002_020ef5f8B *) p1);
+void CFieldTargetObjectSwitchPress::func_v49(CFieldContext *a1, s32 a2) {
+    func_ov002_020ef5f8(a1);
 }
 
-void func_ov002_020ef5f8(struct Unkov002_020ef5f8C **a0, struct Unkov002_020ef5f8B *a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
-    CFieldContext *ctx = (CFieldContext *) a1;
+void CFieldTargetObjectSwitchPress::func_ov002_020ef5f8(CFieldContext *ctx) {
+    CFieldTargetObject *obj = this;
     if (obj->func_v52() == 2) {
         return;
     }

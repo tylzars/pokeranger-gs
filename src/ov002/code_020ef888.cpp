@@ -68,9 +68,8 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *a1, s32 a2
     }
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(void *a1, s32 a2) {
-    s32 p1 = (s32) a1;
-    func_ov002_020efa18((struct Unkov002_020efa18Y *) (s32) this, (struct Unkov002_020efa18W *) p1);
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(CFieldContext *a1, s32 a2) {
+    func_ov002_020efa18(a1);
 }
 
 static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
@@ -80,8 +79,8 @@ static inline s32 base020efa18(CFieldTargetObjectManage *list) {
     return list->mUnk_14;
 }
 
-void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18W *a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectDoorCoupledWithSwitch::func_ov002_020efa18(CFieldContext *a1) {
+    CFieldTargetObject *obj = this;
     s16 v1 __attribute__((aligned(4)));
     s32 v3;
     s32 v4;
@@ -95,7 +94,7 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
         return;
     }
     v1 = obj->mUnk_85c;
-    CFieldTargetObjectManage *v2 = ((CFieldContext *) a1)->mUnk_1f3c;
+    CFieldTargetObjectManage *v2 = a1->mUnk_1f3c;
     if (v1 <= 0) {
         return;
     }

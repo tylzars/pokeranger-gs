@@ -50,8 +50,8 @@ static inline void sub020f1a(P020f1a &p, CActor *a) {
     p.y -= q->y;
 }
 
-void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     if (func_v37() != 0) {
         return;
     }

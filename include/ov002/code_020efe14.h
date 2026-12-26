@@ -15,7 +15,7 @@ public:
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(void *a1, s32 a2);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
     virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
     void func_ov002_020eff08(CFieldContext *a1, s32 a2);
     s32 func_ov002_020f0024(CFieldContext *a1);
@@ -36,7 +36,7 @@ public:
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(void *a1, s32 a2);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
     virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
     void func_ov002_020f0588(CFieldContext *a1);
     void func_ov002_020f0680(CFieldContext *a1);

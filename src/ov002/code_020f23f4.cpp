@@ -39,8 +39,8 @@ s32 CFieldTargetObjectSplinterFloor::func_v30(s32 a1) {
 
 void CFieldTargetObjectSplinterFloor::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
-void CFieldTargetObjectSplinterFloor::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
+void CFieldTargetObjectSplinterFloor::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *p1 = a1;
     func_ov002_020f246c(p1);
 }
 

@@ -9,8 +9,8 @@ public:
     virtual void func_v3();
     virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(void *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
+    virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
 
     /* 924 */ s32 mUnk_924;
@@ -33,19 +33,19 @@ class CFieldTargetObjectStayRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectStayRock();
     virtual s32 func_v30(s32 a1);
-    virtual void func_v49(void *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
+    virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
 class CFieldTargetObjectStayRockForAction : public CFieldTargetObjectStayRock {
 public:
-    virtual void func_v49(void *a1, s32 a2);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
 };
 
 class CFieldTargetObjectStayRockExplosion : public CFieldTargetObjectStayRock {
 public:
-    virtual void func_v49(void *a1, s32 a2);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
 };
 
 class CFieldTargetObjectClumbleFloor : private CFieldTargetObject {
@@ -54,8 +54,8 @@ public:
     virtual ~CFieldTargetObjectClumbleFloor();
     virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-    virtual void func_v49(void *a1, s32 a2);
-    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v49(class CFieldContext *a1, s32 a2);
+    virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
 
     /* 924 */ s32 mUnk_924;

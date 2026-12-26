@@ -40,8 +40,8 @@ static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;
 }
 
-void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
-    CFieldContext *a1 = (CFieldContext *) a0;
+void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, s32 a2) {
+    CFieldContext *a1 = a0;
     s32 b = a1->mUnk_21bc;
     if (mUnk_928 > 0) {
         mUnk_928--;

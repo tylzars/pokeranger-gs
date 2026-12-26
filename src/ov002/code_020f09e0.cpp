@@ -11,8 +11,8 @@
 #include "main/code_02000b98.h"
 #include "main/code_02062d28.h"
 
-void CFieldTargetObjectFallRock::func_v49(void *a1, s32 a2) {
-    CFieldContext *g = (CFieldContext *) a1;
+void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, s32 a2) {
+    CFieldContext *g = a1;
     BOOL n;
     struct Unk020031ac *p;
     s32 t;
