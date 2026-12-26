@@ -77,9 +77,9 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
 
     mUnk_278 = a2;
     func_02017d5c();
-    mUnk_2368[1] = (s32(*)(...)) func_02016040;
-    mUnk_2368[2] = (s32(*)(...)) func_0201605c;
-    mUnk_2368[3] = (s32(*)(...)) func_02016078;
+    mUnk_2368[1] = func_02016040;
+    mUnk_2368[2] = func_0201605c;
+    mUnk_2368[3] = func_02016078;
     reg_G2S_DB_WIN0H = 0;
     reg_G2S_DB_WIN0V = 0xc0;
     reg_G2S_DB_WIN1H = 0;
@@ -1520,14 +1520,14 @@ CMenu *UnkStruct_02016094::func_02018574(s32 a1, s32 a2) {
 }
 
 CMenuComponent *UnkStruct_02016094::func_02018624(s32 a1, s32 a2) {
-    s32 (*v1)(...);
+    CMenuComponent *(*v1)();
     CMenuComponent *v2;
 
     v1 = mUnk_2368[a2];
     if (v1 == 0) {
         return 0;
     }
-    v2 = (CMenuComponent *) v1();
+    v2 = v1();
     v2->mUnk_08 = a1;
     return v2;
 }
@@ -1701,8 +1701,8 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018cb0(s32 a1, s32 a2, s32
                 func_0200b0dc(&z->mUnk_54, a3);
                 func_0200b0dc(z, a4);
                 func_0200b0dc(&z->mUnk_1c, a5);
-                void *p = (void *) ((CNCGRFile *) z)->func_0200d2e4();
-                DC_FlushRange(p, ((CNCGRFile *) z)->func_0200d2f8());
+                void *p = (void *) z->mUnk_00.func_0200d2e4();
+                DC_FlushRange(p, z->mUnk_00.func_0200d2f8());
                 y->mUnk_f18[i] = y->mUnk_3c8;
                 y->mUnk_f78[i] = y->mUnk_3d4;
                 y->mUnk_3c8 += z->func_0200ac1c(a1, 0, y->mUnk_3c8, 0);

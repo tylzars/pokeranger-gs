@@ -352,9 +352,9 @@ extern "C" {
 }
 #endif
 
-void func_02016040(void);
-void func_0201605c(void);
-void func_02016078(void);
+class CMenuComponent *func_02016040(void);
+class CMenuComponent *func_0201605c(void);
+class CMenuComponent *func_02016078(void);
 
 struct Unk0201582c;
 
@@ -547,5 +547,5 @@ public:
     /* 0278 */ s32 mUnk_278;
     /* 027c */ struct UnkStruct_02016148 mUnk_27c[2];
     /* 2364 */ struct Unk0201b7f8Y *mUnk_2364;
-    /* 2368 */ s32 (*mUnk_2368[8])(...);
+    /* 2368 */ class CMenuComponent *(*mUnk_2368[8])();
 };

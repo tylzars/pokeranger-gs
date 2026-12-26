@@ -1281,14 +1281,14 @@ void CLargeBmpMapBase::func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     mUnk_148[3].mUnk_04 = a5;
 }
 
-void func_02016040(void) {
-    new CMenuButton;
+CMenuComponent *func_02016040(void) {
+    return new CMenuButton;
 }
 
-void func_0201605c(void) {
-    new CMenuLabel;
+CMenuComponent *func_0201605c(void) {
+    return new CMenuLabel;
 }
 
-void func_02016078(void) {
-    new CMenuExtObj;
+CMenuComponent *func_02016078(void) {
+    return new CMenuExtObj;
 }
