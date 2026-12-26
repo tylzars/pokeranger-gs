@@ -1264,7 +1264,6 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 }
 
 #pragma opt_propagation off
-// non-matching: regs
 void func_ov002_0210fc08(CCommuContext *a0) {
     struct Unk020b8878 *v6;
     s32 v2;
@@ -1284,9 +1283,8 @@ void func_ov002_0210fc08(CCommuContext *a0) {
         }
         return;
     }
-    v5 = data_020b874c.mUnk_34;
-    if (v5[v2].mUnk_00 == 0xf) {
-        v3 = v5[v2].mUnk_02;
+    if (data_020b874c.mUnk_34[v2].mUnk_00 == 0xf) {
+        v3 = (*(struct Unk020b8780 *) ((u8 *) data_020b874c.mUnk_34 + v2 * 12)).mUnk_02;
         a0->mUnk_1f68 = (v3 >> 8) & 0xff;
         a0->mUnk_1f6a = v3 & 0xff;
         a0->mUnk_1f6c = 0;
