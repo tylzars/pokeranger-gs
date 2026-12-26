@@ -812,6 +812,6 @@ void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB
     }
 }
 
+UnkStruct_020f80d0 data_ov002_0212991c;
 Unkov002_02129918 data_ov002_02129918;
 UnkStruct_020f80d0 data_ov002_02129914;
-UnkStruct_020f80d0 data_ov002_0212991c;

@@ -81,8 +81,8 @@ struct Unkov003_020e5758B {
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
 
-CNCGRFile data_ov003_0211e5bc;
 CNCLRFile data_ov003_0211e5a0;
+CNCGRFile data_ov003_0211e5bc;
 
 struct Unk02052954_2 {
     /* 00 */ s32 mUnk_00;

@@ -1116,8 +1116,8 @@ void CFieldTargetClearState::func_ov002_020ddb74() {
     mUnk_6c = 0;
 }
 
-const u16 data_ov002_0211fa38[4] = {0x50, 0x78, 0x3c, 0};
 const u16 data_ov002_0211fa40[4] = {8, 0x10, 0x20, 0};
+const u16 data_ov002_0211fa38[4] = {0x50, 0x78, 0x3c, 0};
 
 void CFieldTargetClearState::func_ov002_020ddb80(s32 a1, s32 a2, s32 a3, s32 a4) {
     Unkov002_020ddbd0V_2 *s = &mUnk_350;

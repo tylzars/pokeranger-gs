@@ -33,19 +33,19 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-const u8 data_0209bf74[1] = {0};
-const u8 data_0209bf75[1] = {0x50};
 const u8 data_0209bf76[1] = {0};
+const u8 data_0209bf75[1] = {0x50};
+const u8 data_0209bf74[1] = {0};
 const u8 data_0209bf77[5] = {0, 0, 0x28, 1, 1};
 const u8 data_0209bf90[32] = {0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff,
                               0xff, 0xfb, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff,
                               0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff};
 const u8 data_0209bfb0[32] = {0,    2, 0, 0, 0,    2, 0, 0, 0,    2, 0, 0, 0x99, 3, 0, 0,
                               0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x99, 3, 0, 0};
-const u8 data_0209bfd0[4] = {0, 0xa, 0, 0};
-const u8 data_0209bfd4[4] = {0, 0xa, 0, 0};
 const u8 data_0209bfd8[4] = {0, 0xa, 0, 0};
+const u8 data_0209bfd0[4] = {0, 0xa, 0, 0};
 const u8 data_0209bfdc[4] = {0x1b, 0, 0, 0};
+const u8 data_0209bf7c[4] = {1, 0, 0, 0};
 const u8 data_0209bfe0[24] = {0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0x1b, 0, 0, 0, 0, 0, 0, 0};
 
 // non-matching: sched
@@ -406,7 +406,7 @@ void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3)
     a2->mUnk_08 = (struct Unk0209bfb0 *) &data_0209bfb0[((struct Unk0202e3fcByte *) data_0209bf77)[a1].mUnk_00 << 4];
 }
 
-const u8 data_0209bf7c[4] = {1, 0, 0, 0};
+const u8 data_0209bfd4[4] = {0, 0xa, 0, 0};
 const u8 data_0209bf80[2] = {0, 0};
 const u8 data_0209bf82[2] = {0x80, 0};
 const u8 data_0209bf84[12] = {0xaa, 0xa, 2, 0, 0, 0, 0xaa, 0xa, 0, 0xfe, 0, 0};

@@ -2533,9 +2533,7 @@ data_ov004_022b3340 kind:bss(size=0x3c000) addr:0x022b3340
 data_ov004_022ef340 kind:bss(size=0x14) addr:0x022ef340
 data_ov004_022ef354 kind:bss(size=0x4) addr:0x022ef354
 data_ov004_022ef358 kind:bss addr:0x022ef358
-data_ov004_022ef364 kind:bss addr:0x022ef364
-data_ov004_022ef36c kind:bss addr:0x022ef36c
-data_ov004_022ef370 kind:bss addr:0x022ef370
+data_ov004_022ef364 kind:bss(size=0x20) addr:0x022ef364
 gHttpIgnoreCa kind:bss addr:0x022ef384
 data_ov004_022ef388 kind:bss addr:0x022ef388
 data_ov004_022ef38c kind:bss addr:0x022ef38c

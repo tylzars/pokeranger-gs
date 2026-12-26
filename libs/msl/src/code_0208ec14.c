@@ -293,14 +293,14 @@ extern char data_020a9eb0[];
 extern char data_020a9eb8[];
 extern char data_020a9ebc[];
 
-char data_020a9e90[5] = "-INF";
-char data_020a9e98[5] = "-inf";
-char data_020a9ea0[4] = "INF";
-char data_020a9ea4[4] = "inf";
 char data_020a9ea8[5] = "-NAN";
-char data_020a9eb0[5] = "-nan";
-char data_020a9eb8[4] = "NAN";
+char data_020a9e98[5] = "-inf";
+char data_020a9ea4[4] = "inf";
 char data_020a9ebc[4] = "nan";
+char data_020a9eb0[5] = "-nan";
+char data_020a9e90[5] = "-INF";
+char data_020a9ea0[4] = "INF";
+char data_020a9eb8[4] = "NAN";
 
 static inline int FormatFloat_inline(int c) {
     return ISUPPER(c);

@@ -2266,10 +2266,10 @@ _ZTS18CCommuCaptureScene kind:data(any) addr:0x0211c688
 _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
 @7266 kind:data(any) addr:0x0211c6e4 local
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4
-_ZTS20CCommuCaptureContext kind:data(any) addr:0x0211c700
+_ZTS20CCommuCaptureContext kind:data(byte[23]) addr:0x0211c700
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718
-data_ov003_0211c778 kind:data(any) addr:0x0211c778
-data_ov003_0211c784 kind:data(any) addr:0x0211c784
+@7654 kind:data(byte[11]) addr:0x0211c778 local
+@7877 kind:data(byte[19]) addr:0x0211c784 local
 _ZTI31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c798
 _ZTV31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7a4
 _ZTS31CCommuCapturePokemonNormalState kind:data(any) addr:0x0211c7b8
@@ -2315,9 +2315,9 @@ _ZTV16CSkyCaptureState kind:data(any) addr:0x0211ce4c
 _ZTS22CSkyCaptureBeforeState kind:data(byte[25]) addr:0x0211ce98 weak
 _ZTI22CSkyCaptureBeforeState kind:data(any) addr:0x0211ceb4 weak
 _ZTV22CSkyCaptureBeforeState kind:data(any) addr:0x0211ced4
-@7890 kind:data(byte[11]) addr:0x0211cf2c local
-@7891 kind:data(byte[2]) addr:0x0211cf38 local
-@7892 kind:data(byte[3]) addr:0x0211cf3c local
+@7884 kind:data(byte[11]) addr:0x0211cf2c local
+@7885 kind:data(byte[2]) addr:0x0211cf38 local
+@7886 kind:data(byte[3]) addr:0x0211cf3c local
 _ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40 weak
 _ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c weak
 _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
@@ -2354,7 +2354,7 @@ _ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8
 _ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4
 _ZTS10CSkyPlayer kind:data(any) addr:0x0211d2e0
 _ZTVN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2f0
-_ZTSN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d308
+_ZTSN10CSkyPlayer9CDrawBlurE kind:data(byte[25]) addr:0x0211d308
 data_ov003_0211d324 kind:data(any) addr:0x0211d324
 data_ov003_0211d350 kind:data(any) addr:0x0211d350
 _ZTV10CSkyPlayer kind:data(any) addr:0x0211d37c
@@ -2448,11 +2448,8 @@ data_ov003_0211de34 kind:bss addr:0x0211de34
 @1311 kind:bss addr:0x0211df30 local
 data_ov003_0211df3c kind:bss addr:0x0211df3c
 data_ov003_0211e04c kind:bss addr:0x0211e04c
-@4802 kind:bss addr:0x0211e128 local
-data_ov003_0211e134 kind:bss addr:0x0211e134
-data_ov003_0211e14c kind:bss addr:0x0211e14c
-data_ov003_0211e1a0 kind:bss addr:0x0211e1a0
-data_ov003_0211e1b8 kind:bss addr:0x0211e1b8
+@4840 kind:bss addr:0x0211e128 local
+data_ov003_0211e134 kind:bss(size=0xec) addr:0x0211e134
 data_ov003_0211e220 kind:bss addr:0x0211e220
 data_ov003_0211e224 kind:bss addr:0x0211e224
 data_ov003_0211e228 kind:bss addr:0x0211e228
@@ -2461,12 +2458,12 @@ data_ov003_0211e230 kind:bss addr:0x0211e230
 data_ov003_0211e234 kind:bss addr:0x0211e234
 @7596 kind:bss addr:0x0211e238 local
 data_ov003_0211e244 kind:bss(size=0x204) addr:0x0211e244
-@4802 kind:bss addr:0x0211e448 local
-@4804 kind:bss addr:0x0211e454 local
-@4803 kind:bss addr:0x0211e460 local
+@4840 kind:bss addr:0x0211e448 local
+@4842 kind:bss addr:0x0211e454 local
+@4841 kind:bss addr:0x0211e460 local
 data_ov003_0211e46c kind:bss addr:0x0211e46c
 data_ov003_0211e4a4 kind:bss addr:0x0211e4a4
-data_ov003_0211e4dc kind:bss addr:0x0211e4dc
+data_ov003_0211e4dc kind:bss(size=0x38) addr:0x0211e4dc
 data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
 @5806 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss(size=0x14) addr:0x0211e524
@@ -2475,11 +2472,11 @@ data_ov003_0211e538 kind:bss addr:0x0211e538
 @5895 kind:bss addr:0x0211e54c local
 data_ov003_0211e558 kind:bss addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
-data_ov003_0211e588 kind:bss addr:0x0211e588
-data_ov003_0211e594 kind:bss addr:0x0211e594
+@5962 kind:bss addr:0x0211e588 local
+@5961 kind:bss addr:0x0211e594 local
 data_ov003_0211e5a0 kind:bss addr:0x0211e5a0
 data_ov003_0211e5bc kind:bss addr:0x0211e5bc
-data_ov003_0211e5d8 kind:bss addr:0x0211e5d8
+data_ov003_0211e5d8 kind:bss(size=0x80) addr:0x0211e5d8
 data_ov003_0211e658 kind:bss addr:0x0211e658
 data_ov003_0211e65c kind:bss(size=0x38) addr:0x0211e65c
 data_ov003_0211e694 kind:bss(size=0x1) addr:0x0211e694
@@ -2530,7 +2527,7 @@ data_ov003_02123158 kind:bss(size=0x23d0) addr:0x02123158
 @7017 kind:bss addr:0x02125528 local
 data_ov003_02125534 kind:bss(size=0x30) addr:0x02125534
 data_ov003_02125564 kind:bss(size=0x5c) addr:0x02125564
-@7334 kind:bss addr:0x021255c0 local
+@7328 kind:bss addr:0x021255c0 local
 data_ov003_021255cc kind:bss(size=0x280) addr:0x021255cc
 @6779 kind:bss addr:0x0212584c local
 data_ov003_02125858 kind:bss(size=0xc) addr:0x02125858
@@ -2542,7 +2539,7 @@ data_ov003_021258bc kind:bss addr:0x021258bc
 data_ov003_021258dc kind:bss(size=0x97c) addr:0x021258dc
 @6050 kind:bss addr:0x02126258 local
 data_ov003_02126264 kind:bss(size=0x98) addr:0x02126264
-@6919 kind:bss addr:0x021262fc local
+@6913 kind:bss addr:0x021262fc local
 data_ov003_02126308 kind:bss(size=0x20) addr:0x02126308
 @6736 kind:bss addr:0x02126328 local
 data_ov003_02126334 kind:bss(size=0xbc) addr:0x02126334
