@@ -247,12 +247,6 @@ void CEnvEffMassEmitter::func_v29() {
 
 typedef s32 (*FN)(...);
 
-struct Unk02037054A {
-    /* 000 */ u8 pad_00[0x27c];
-    /* 27c */ struct Unk02029298B mUnk_27c[5];
-    /* 330 */ struct Unk020293ecB mUnk_330[1];
-};
-
 static inline void func_02037054_inline2(s32 x, s32 y, s32 z) {
     G3_Translate(x, y, z);
 }
@@ -262,7 +256,7 @@ static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
 }
 
 static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
-    Unk02037054A *draw = (Unk02037054A *) self;
+    CEnvEffMassEmitter *draw = self;
     s32 i;
     u8 *particle = (u8 *) (&self->mUnk_438)[group];
 
