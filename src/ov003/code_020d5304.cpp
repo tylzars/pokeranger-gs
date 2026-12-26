@@ -247,17 +247,11 @@ s32 CCaptureUpper::func_v5() {
     return 1;
 }
 
-s32 UnkStruct_02112d98::func_v7() {
-    return 0;
-}
-
 void CCaptureUpper::func_v6() {
     if (mUnk_10 != 2 && mUnk_0c) {
         mUnk_0c->func_v8();
     }
 }
-
-void UnkStruct_02112d98::func_v8() {}
 
 void CCaptureUpper::func_v7() {
     if (mUnk_10 != 2 && mUnk_0c) {
@@ -265,15 +259,11 @@ void CCaptureUpper::func_v7() {
     }
 }
 
-void UnkStruct_02112d98::func_v9() {}
-
 void CCaptureUpper::func_v8() {
     if (mUnk_10 != 2 && mUnk_0c) {
         mUnk_0c->func_v10();
     }
 }
-
-void UnkStruct_02112d98::func_v10() {}
 
 void CCaptureUpper::func_ov003_020d5c00(s32 a1) {
     if (a1 == mUnk_08) {
