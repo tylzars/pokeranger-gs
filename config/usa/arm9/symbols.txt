@@ -5211,10 +5211,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 data_020a3020 kind:data(byte[9]) addr:0x020a3020
 data_020a302c kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$6792 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$6954 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@9550 kind:data(any) addr:0x020a3270 local
+@9813 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4

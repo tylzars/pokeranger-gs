@@ -429,11 +429,16 @@ src/main/code_020228ec.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02022c14.cpp:
-    .text       start:0x02022c14 end:0x02029ac4
+    .text       start:0x02022c14 end:0x0202902c
     .init       start:0x02095e6c end:0x02095e98
     .ctor       start:0x020a1bc4 end:0x020a1bc8
-    .data       start:0x020a3038 end:0x020a3318
+    .data       start:0x020a3038 end:0x020a3284
     .bss        start:0x020b645c end:0x020b6d0c
+
+// provisional: file name and boundaries
+src/main/code_0202902c.cpp:
+    .text       start:0x0202902c end:0x02029ac4
+    .data       start:0x020a3284 end:0x020a3318
 
 // provisional: file name and boundaries
 src/main/code_02029ac4.cpp:
