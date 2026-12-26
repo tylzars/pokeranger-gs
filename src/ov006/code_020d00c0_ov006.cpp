@@ -5,6 +5,8 @@
 #include "main/code_02008470.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0201d5ac.h"
 #include "main/code_0201d73c.h"
 #include "main/code_0203e6e4.h"
@@ -22,6 +24,8 @@
 #include "main/code_0201c47c.h"
 #include "main/code_020218b4.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 

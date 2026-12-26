@@ -3,6 +3,11 @@
 #include "code_02079a8c.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "dma_copy_fill_wait.h"
 
 void func_01ff8000(struct Unk0200ce0c *a0, s32 a1, s32 a2, s32 a3) {

@@ -18,6 +18,8 @@
 #include "main/code_02003060.h"
 #include "ov002/code_020f88ac.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 
 struct Unkov002_020eaec8X {
     /* 0000 */ s32 pad_00[1917];

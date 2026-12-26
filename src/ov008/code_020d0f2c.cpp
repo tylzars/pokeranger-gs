@@ -7,6 +7,8 @@
 #include "main/code_0200148c.h"
 #include "main/code_02016094.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0205c43c.h"
 
 s32 CBrowserScene::func_v2() {

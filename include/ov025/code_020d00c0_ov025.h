@@ -6,6 +6,11 @@
 #include "ov025/code_020d1a34_ov025.h"
 #include "main/code_02012fcc.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 
 class IDrawableListener;
 struct Unkov025_020d06a0Y_2;

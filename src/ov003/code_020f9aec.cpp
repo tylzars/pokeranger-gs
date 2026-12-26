@@ -1,6 +1,8 @@
 #include "ov003/code_020f9aec.h"
 #include "ov003/code_020fa7c8.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
@@ -25,6 +27,11 @@
 #include "ov003/code_020f8eac.h"
 #include "main/code_0206149c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {

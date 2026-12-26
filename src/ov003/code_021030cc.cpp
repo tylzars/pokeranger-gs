@@ -10,18 +10,23 @@
 #include "main/code_02012314.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02041f14.h"
 #include "main/code_02055370.h"
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_0210ef20.h"
+#include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210f230.h"
 #include "ov003/code_021106e4.h"
 #include "ov003/code_021113a4.h"
 #include "ov003/code_02102428.h"
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "ov003/code_02116654.h"
+#include "ov003/code_02116e04.h"
 
 s32 func_ov003_021030cc(Unkov003_02102e28 *a0) {
     s32 v1;

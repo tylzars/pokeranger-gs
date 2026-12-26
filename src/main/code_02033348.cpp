@@ -7,6 +7,8 @@
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02026a44.h"
 #include "main/code_02029ac4.h"
@@ -16,6 +18,11 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};

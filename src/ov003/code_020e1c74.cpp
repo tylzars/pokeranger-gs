@@ -7,6 +7,8 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02041f14.h"
 #include "main/code_02051c24.h"
 #include "main/code_020524c8.h"
@@ -33,6 +35,7 @@
 #include "ov003/code_020e54e4.h"
 #include "ov003/code_020de234.h"
 #include "ov003/code_020e6dfc.h"
+#include "ov003/code_020e71e0.h"
 
 s32 CCapturePlayer::func_ov003_020e1c74() {
     s32 v1;

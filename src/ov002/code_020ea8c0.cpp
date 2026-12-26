@@ -18,6 +18,8 @@
 #include "main/code_02003060.h"
 #include "ov002/code_020f88ac.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 
 const s32 data_ov002_0211fa88[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
 

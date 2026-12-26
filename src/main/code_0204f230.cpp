@@ -4,6 +4,8 @@
 #include "main/code_0204fea8.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "fx_sincos.h"
 
 void CActorIcon::func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5) {

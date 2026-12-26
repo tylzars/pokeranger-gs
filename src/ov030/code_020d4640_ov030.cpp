@@ -1,4 +1,6 @@
 #include "ov030/code_020d4640_ov030.h"
+#include "ov030/code_020d5114.h"
+#include "ov030/code_020d4eb4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02012314.h"
@@ -237,53 +239,6 @@ void func_ov030_020d4cf4(s32 a0) {
 
 CSignMemoRegisterState::~CSignMemoRegisterState() {}
 
-CSignMemoObject::CSignMemoObject() {
-    mUnk_c28 = 0x1000;
-    mUnk_c2c = 0x80000;
-    mUnk_c30 = 0x60000;
-}
-
-CSignMemoObject::~CSignMemoObject() {}
-
-void func_ov030_020d4fa0(Unkov030_020d4fa0Z *a0) {
-    ((CFieldCaptureLine *) a0)->func_0203eac0();
-    a0->mUnk_c14 = 0x7fff;
-    a0->mUnk_04 = 0x1000;
-}
-
-s32 CSignMemoObject::func_v2(s32 a1, Unk020291bcB *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    reg_G3_MTX_RESTORE = 0;
-    v1 = mUnk_c30;
-    reg_G3_MTX_TRANS = mUnk_c2c >> 0xc;
-    reg_G3_MTX_TRANS = v1 >> 0xc;
-    reg_G3_MTX_TRANS = a1 + 1;
-    v2 = mUnk_c28;
-    reg_G3_MTX_SCALE = v2;
-    reg_G3_MTX_SCALE = v2;
-    reg_G3_MTX_SCALE = 0x1000;
-    v3 = mUnk_c38;
-    reg_G3_MTX_TRANS = mUnk_c34 >> 0xc;
-    reg_G3_MTX_TRANS = v3 >> 0xc;
-    reg_G3_MTX_TRANS = 0;
-    return mUnk_c08 + 1;
-}
-
-void func_ov030_020d5038(Unkov030_020d5038 *a0, Unkov030_020d5038B *a1, s32 a2) {
-    u32 a;
-    a0->mUnk_c08 = a2 + 1;
-    for (u32 i = 0; i < a0->mUnk_c08; i++) {
-        s32 x = ((u8 *) a1)[i * 2];
-        s32 y = ((u8 *) a1)[i * 2 + 1];
-        a = y << 0xc;
-        a0->mUnk_0c[i].mUnk_00 = x << 0xc;
-        a0->mUnk_0c[i].mUnk_04 = a;
-    }
-}
-
 struct Unkov030_020d5088B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -298,85 +253,3 @@ struct Unkov030_020d5088 {
     /* c34 */ s32 mUnk_c34;
     /* c38 */ s32 mUnk_c38;
 };
-
-void func_ov030_020d5088(Unkov030_020d5088 *a0) {
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-
-    v2 = 0;
-    v3 = 0x100000;
-    v4 = 0x100000;
-    v5 = 0;
-    v6 = 0;
-    while (v6 < a0->mUnk_c08) {
-        v7 = a0->mUnk_0c[v6].mUnk_00;
-        if (v7 < v3) {
-            v3 = v7;
-        }
-        if (v7 > v2) {
-            v2 = v7;
-        }
-        v8 = a0->mUnk_0c[v6].mUnk_04;
-        v6++;
-        if (v8 < v4) {
-            v4 = v8;
-        }
-        if (v8 > v5) {
-            v5 = v8;
-        }
-    }
-    a0->mUnk_c34 = -(v3 + v2 + 1 >> 1);
-    a0->mUnk_c38 = -(v4 + v5 + 1 >> 1);
-}
-
-CSignMemoWindow::CSignMemoWindow() {}
-
-CSignMemoWindow::~CSignMemoWindow() {}
-
-void func_ov030_020d51a8(Unkov030_020d4fa0Z *a0) {
-    func_ov030_020d4fa0(a0);
-}
-
-void func_ov030_020d51b4(s32 a0) {
-    func_0200abe0((void *) (a0 + 0xcd4));
-    func_0200abec(a0 + 0xcd4);
-    func_0200abfc(a0 + 0xcd4);
-    func_0200ac0c(a0 + 0xcd4);
-}
-
-static inline void set020d51f0(Unkov030_020d5088B *p, s32 x, s32 y) {
-    p->mUnk_00 = x;
-    p->mUnk_04 = y;
-}
-static inline s32 mode020d51f0() {
-    return reg_GX_DISPCNT & 0x300010;
-}
-void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unkov030_020d5088B sp0;
-
-    v2 = a0->mUnk_ccc + a1->mUnk_00;
-    v1 = a0->mUnk_cd0 + a1->mUnk_04;
-    if (v1 <= -0x10000) {
-        return;
-    }
-    if (v1 >= 0x98000) {
-        return;
-    }
-    v3 = v2 + 0x18000;
-    sp0.mUnk_00 = v3;
-    sp0.mUnk_04 = v1 + 0x24000;
-    a0->mUnk_c2c = v3;
-    a0->mUnk_c30 = sp0.mUnk_04;
-    func_0203ed2c((Unk0200cef8 *) a0);
-    set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
-    func_0200b91c((void *) a0->mUnk_c40, mode020d51f0(), (Unk0200b91c *) ((Unk020aa7d4 *) &data_020aa7d4),
-                  (void *) &sp0);
-}

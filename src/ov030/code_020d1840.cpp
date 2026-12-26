@@ -18,6 +18,8 @@
 #include "ov030/code_020d5294_ov030.h"
 #include "main/code_02016094.h"
 #include "ov030/code_020d4640_ov030.h"
+#include "ov030/code_020d5114.h"
+#include "ov030/code_020d4eb4.h"
 #include "unk_virtuals.h"
 
 void CSignMemoListState::func_ov030_020d1840(Unk0200a910 *a1) {

@@ -6,6 +6,7 @@
 #include "main/code_0205f000.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020daedc.h"
 #include "ov002/code_020e1638.h"
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020f88ac.h"

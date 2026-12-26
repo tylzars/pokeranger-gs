@@ -14,6 +14,8 @@
 #include "main/code_0201071c.h"
 #include "main/code_0201c47c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {

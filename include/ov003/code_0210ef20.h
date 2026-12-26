@@ -115,6 +115,3 @@ struct Unkov003_0210f784C {
 };
 
 void func_ov003_0210f194(struct Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_0210f5c8(struct Unk020106e8 *a0, struct Unk0207178c *a1);
-void func_ov003_0210f5f0(struct Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
-void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

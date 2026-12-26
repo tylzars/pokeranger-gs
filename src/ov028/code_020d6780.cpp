@@ -25,6 +25,11 @@
 #include "code_02074c1c.h"
 #include "registers.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
     mUnk_e1f4 = a1 + (mUnk_e1f0 = 5);

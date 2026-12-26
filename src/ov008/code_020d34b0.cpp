@@ -7,6 +7,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"

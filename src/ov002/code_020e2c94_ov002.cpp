@@ -9,6 +9,8 @@
 #include "main/code_0200e724.h"
 #include "main/code_0201071c.h"
 #include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
 #include "main/code_0205b768.h"
 
 void CFieldActor::func_v17(s32 a1) {

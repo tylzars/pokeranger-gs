@@ -4,6 +4,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02011414.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02052d68.h"
 
 class CCaptureActorDataManage;

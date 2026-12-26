@@ -12,6 +12,8 @@
 #include "main/code_0201c47c.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 static inline s32 func_ov002_020e71a8_inline2(s32 a) {
     return (a << 12) / 64;

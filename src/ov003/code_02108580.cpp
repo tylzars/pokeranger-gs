@@ -33,6 +33,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_021159bc.h"
 #include "ov003/code_02116654.h"
+#include "ov003/code_02116e04.h"
 #include "ov003/code_0210b67c.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"

@@ -3,6 +3,8 @@
 #include "code_020744a4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_02022000.h"
@@ -23,6 +25,8 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "gx_inlines.h"
 
 CBossProduceScene::CBossProduceScene() {}

@@ -16,6 +16,8 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02027504.h"
 #include "main/code_0203f8f4.h"
 #include "unk_virtuals.h"
@@ -23,6 +25,11 @@
 #include "registers.h"
 #include "main/code_0205b768.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 
 inline CCsv2BinData::~CCsv2BinData() {}
 

@@ -29,6 +29,8 @@
 #include "main/code_0200e724.h"
 #include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 #include "main/code_0205c43c.h"
 #include "main/code_020620e8.h"
 #include "ov002/code_020d6408_types.h"

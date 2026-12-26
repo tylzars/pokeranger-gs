@@ -8,6 +8,8 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0200e724.h"
 #include "code_02069f08.h"
 #include "code_02069f44.h"

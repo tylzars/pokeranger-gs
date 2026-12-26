@@ -4,6 +4,8 @@
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
 #include "ov003/code_0210ef20.h"
+#include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210f230.h"
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "ov003/code_021018e4.h"

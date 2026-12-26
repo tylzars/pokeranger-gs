@@ -10,6 +10,8 @@
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 
 void func_ov002_020f6224(struct Unkov002_020f6224Z *a0) {
     a0->mUnk_00 = 0;

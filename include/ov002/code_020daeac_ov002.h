@@ -101,7 +101,3 @@ struct Unkov002_020dfaa8Y {
     /* 1f20 */ s32 pad_1f20[17];
     /* 1f64 */ s32 mUnk_1f64;
 };
-
-void func_ov002_020db248(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2);
-void func_ov002_020db310(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2);
-void func_ov002_020db374(struct Unk02012e70 *a0, s32 a1, s32 a2);

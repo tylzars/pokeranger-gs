@@ -10,6 +10,8 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0203f8f4.h"
@@ -26,6 +28,11 @@
 #include "ov002/code_02119a50.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "ov003/code_021018e4.h"
 
 s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {

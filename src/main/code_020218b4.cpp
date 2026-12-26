@@ -5,6 +5,8 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205c43c.h"

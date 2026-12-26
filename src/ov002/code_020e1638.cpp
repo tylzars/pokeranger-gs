@@ -4,13 +4,18 @@
 #include "main/code_02001de8.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020daedc.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov002/code_020d3a54.h"
 #include "main/code_020218b4.h"
 #include "main/code_020646d4.h"
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 #include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
 #include "ov002/code_020da1d0.h"
 
 void CFieldGetoffPokemonState::func_v4(CFieldContext *a1) {

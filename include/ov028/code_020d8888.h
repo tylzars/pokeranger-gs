@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "ov028/code_020d4e70.h"
 
 class CDemoTitleState;

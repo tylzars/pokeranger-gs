@@ -17,8 +17,11 @@
 #include "main/code_02023108.h"
 #include "main/code_02025778.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "ov003/code_020e6dfc.h"
+#include "ov003/code_020e71e0.h"
 #include "ov003/code_020e54e4.h"
 
 void func_ov003_020e12f8(CCapturePlayer *a0) {

@@ -13,6 +13,8 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "fx_mtx44.h"

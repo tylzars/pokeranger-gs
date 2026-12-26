@@ -5,6 +5,11 @@
 #include "main/code_02003060.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
@@ -26,6 +31,8 @@
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 struct Unkov023_020d9488_2 {
     /* 000 */ struct Unkov023_020d1f38B *mUnk_00;

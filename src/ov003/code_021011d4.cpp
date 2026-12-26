@@ -5,6 +5,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02023108.h"
 #include "main/code_02025fc4.h"
 #include "main/code_0205341c.h"
@@ -26,13 +28,18 @@
 #include "ov003/code_0210cff4.h"
 #include "ov003/code_0210eac0.h"
 #include "ov003/code_0210ef20.h"
+#include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210f230.h"
 #include "ov003/code_021113a4.h"
 #include "ov003/code_02112084.h"
+#include "ov003/code_021122e0.h"
 #include "ov003/code_02113810.h"
+#include "ov003/code_02113aec.h"
 #include "ov003/code_02114a34_ov003.h"
 #include "ov003/code_02114dc4.h"
 #include "ov003/code_021159bc.h"
 #include "ov003/code_02116654.h"
+#include "ov003/code_02116e04.h"
 
 const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};

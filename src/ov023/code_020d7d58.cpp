@@ -1,4 +1,5 @@
 #include "ov023/code_020d7d58.h"
+#include "ov023/code_020d7ec0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -8,12 +9,15 @@
 #include "main/code_0201071c.h"
 #include "main/code_02011414.h"
 #include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
 #include "main/code_0205167c.h"
 #include "main/code_02053fac.h"
 #include "main/code_02062d28.h"
 #include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "ov002/code_020ef150.h"
+#include "ov002/code_020ef888.h"
+#include "ov002/code_020ef3d0.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0201ab68.h"
 #include "main/code_02012fe8.h"
@@ -21,6 +25,11 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02006ae4.h"
 #include "code_0206ac44.h"
@@ -36,8 +45,6 @@ struct Unkov023_020d7d58Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
-u8 data_ov023_020d93bc[5] = "init";
 
 void CWaterEnvEffect::func_v2(s32 a1) {
     struct Unkov023_020d7d58Z *v2;
@@ -80,93 +87,6 @@ void func_ov023_020d7ea8(Unkov023_020d7dfc *a0) {
     func_02002150((Unk02002150Z *) &a0->mUnk_18);
 }
 
-void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
-    func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) a0), data_ov023_020d93bc, 0);
-}
-
-void func_ov023_020d7efc(Unkov023_020d7dfc *a0, s8 *a1) {
-    ((UnkStruct_02065970 *) &a0->mUnk_30)->func_02065970();
-    func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) a0), a1);
-}
-
-void func_ov023_020d7f2c(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) &a0->mUnk_18), a1, 0) != -1) {
-        return;
-    }
-    func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) a0), a1, 0);
-}
-
-void func_ov023_020d7f80(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) &a0->mUnk_18), a1) != 0) {
-        return;
-    }
-    func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((Unk02021700 *) a0), a1);
-}
-
-s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = a0->mUnk_14 == 5;
-    if (v1 == 0) {
-        return 0;
-    }
-    v2 = ((UnkStruct_02065970 *) a0->mUnk_30)->func_02065a80(0xfffff);
-    a0->mUnk_254 = v2;
-    return v2;
-}
-
-Unkov023_020d8004::Unkov023_020d8004() {}
-
-Unkov023_020d8004::~Unkov023_020d8004() {}
-
-void func_ov023_020d800c(Unkov023_020d8004 *a0) {
-    u32 pl0;
-
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 4;
-    b0.func_0200a8b8(&b0.mUnk_04, 0xb30, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0xb2f, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0xb31, 0);
-    DC_StoreAll();
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x700;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    pl0 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
-}
-
-void func_ov023_020d8110(s32 a0) {
-    func_ov023_020d811c();
-}
-
-void func_ov023_020d811c(void) {}
-
-void func_ov023_020d8120(u8 *a0, s32 a1) {}
-
-CWaterObjTitle::CWaterObjTitle() {}
-
-CWaterObjTitle::~CWaterObjTitle() {}
-
-void CWaterObjTitle::func_v2(s32 a1) {
-    if (mUnk_04_0 == 0) {
-        return;
-    }
-    func_0201046c(1);
-}
-
-void CWaterObjTitle::func_v3() {
-    if (mUnk_04_0 == 0) {
-        return;
-    }
-    CActor::func_v3();
-}
-
 struct Unkov023_020d82f8 {
     /* 000 */ struct Unkov023_020d82f8B *mUnk_00;
     /* 004 */ u8 pad_04[0x124];
@@ -181,99 +101,4 @@ struct Unkov023_020d82f8 {
 
 struct Unkov023_020d82f8B;
 
-void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_1d4 = a1;
-    ((CActor *) a0)->func_v7();
-    func_02010668((void *) a0,
-                  (void *) (Unk02010668 *) func_0200e724((Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a0->mUnk_1d4,
-                                                         -1, 5, 0, 0, 0, 0, 0, 0),
-                  0);
-    ((CActor *) a0)->func_v5(1, 0);
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x10001;
-    a0->mUnk_1d2 = 3;
-    ((CActor *) a0)->func_v9(a2, a3);
-    ((CActor *) a0)->func_v6();
-}
-
-Unkov023_020d83c0::Unkov023_020d83c0() {}
-
-Unkov023_020d83c0::~Unkov023_020d83c0() {}
-
-static inline u16 *func_ov023_020d83c8_inline(Unk0200d52c *a0) {
-    return func_0200d52c(a0);
-}
-
-void func_ov023_020d83c8(s32 *a0) {
-    CBGText *v2;
-    CBGText *v4;
-    s32 v8;
-    s32 v9;
-
-    v2 = new CBGText();
-    v4 = new CBGText();
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
-    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
-    ((CBGText *) v2)->func_02006544(3, 0xf, 1);
-    v2->func_v2(2);
-    ((CBGText *) v4)->func_02006544(7, 0xf, 1);
-    v4->func_v2(2);
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
-    struct Unk0200a910 b0;
-    b0.mUnk_00 = 7;
-    b0.func_0200a8b8(&b0.mUnk_04, 0x250e, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0x2510, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0x250f, 0);
-    DC_StoreAll();
-    u16 *v7 = func_ov023_020d83c8_inline((Unk0200d52c *) &b0.mUnk_20);
-    v8 = 0;
-    do {
-        v9 = v8;
-        v9 *= 0x2;
-        v8++;
-        *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
-    } while (v8 < 0x300);
-    DC_FlushRange((const void *) v7, func_0200d540((Unk0200d540 *) &b0.mUnk_20));
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0x100, 0);
-    b0.mUnk_00 = 3;
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0x100, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    func_ov023_020d871c(
-        a0, (CBGText *) v2, (CBGText *) v4, 2, 1, 0xd,
-        func_ov023_020d871c(
-            a0, (CBGText *) v2, (CBGText *) v4, 4, 1, 0xc,
-            func_ov023_020d871c(
-                a0, v2, v4, 6, 1, 0xb,
-                func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
-    delete v2;
-    delete v4;
-    *(vu16 *) 0x5000000 = 0;
-    *(vu16 *) 0x5000400 = 0;
-}
-
-void func_ov023_020d8718(s32 a0) {}
-
 struct Unk02008fb8B_2;
-
-s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct Unk02008fb8B_2 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = (Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, 0x1000114);
-    v2 = (s32) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x100010f, a5);
-    v4 = 0x60 - ((v3 = func_0206ac44((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
-    ((CBGText *) a1)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a1->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
-    ((CBGText *) a2)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a2->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
-    return a6 + 0x30;
-}

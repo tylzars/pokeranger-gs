@@ -3,10 +3,16 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_02012fcc.h"
 #include "ov023/code_020d59f4.h"
 #include "ov023/code_020d70bc.h"
 #include "ov023/code_020d7d58.h"
+#include "ov023/code_020d7ec0.h"
 
 class IDrawableListener;
 struct Unkov023_020d9470_5;

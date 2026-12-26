@@ -11,7 +11,14 @@
 #include "main/code_020096fc.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_020179ac.h"
 
 static inline BOOL used02018650(struct Unk0200ac1c *p) {

@@ -8,6 +8,8 @@
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0205b768.h"
 
 void CSubMap003Scene::LoadResource() {

@@ -80,5 +80,3 @@ void func_ov003_020d4cd4(struct Unk0205b1f8 *a0);
 struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2);
 void func_ov003_020d4e48(struct Unk0205b1f8 *a0, s32 a1);
 void func_ov003_020d4e5c(struct Unk0205b1f8 *a0);
-s32 func_ov003_020d52a8(struct Unkov003_020d52a8 *a0, s32 a1);
-s32 func_ov003_020d52bc(struct Unkov003_020d52bc *a0);

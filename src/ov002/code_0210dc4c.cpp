@@ -1,6 +1,8 @@
 #include "ov002/code_0210dc4c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02041f14.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020eccb0.h"
@@ -12,6 +14,8 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
 
 void CFieldContext::func_ov002_0210dc4c(UnkStruct_020422a4 *a1) {
     func_ov002_020ed57c((Unkov002_020ed510 *) mUnk_1f3c, (struct Unk01ff8050B **) a1);

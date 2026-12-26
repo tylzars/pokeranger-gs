@@ -132,6 +132,3 @@ struct Unk02063d28 {
     /* 71c */ s32 pad_71c[1];
     /* 720 */ u8 mUnk_720[0x4];
 };
-
-void func_ov002_020ef5f8(struct Unkov002_020ef5f8C **a0, struct Unkov002_020ef5f8B *a1);
-void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18W *a1);

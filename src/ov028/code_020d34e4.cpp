@@ -18,6 +18,7 @@
 #include "ov028/code_020d7cac.h"
 #include "ov028/code_020d9e90.h"
 #include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
 #include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "main/code_02023f64.h"

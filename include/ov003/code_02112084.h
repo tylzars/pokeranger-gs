@@ -86,4 +86,3 @@ public:
 };
 
 void func_ov003_021120fc(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);
-void func_ov003_0211259c(void);

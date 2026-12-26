@@ -4,6 +4,8 @@
 #include "main/code_02006ae4.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 struct Unkov003_020f8770V;
 struct Unkov003_020f8770X;

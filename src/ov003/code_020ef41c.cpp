@@ -16,6 +16,8 @@
 #include "ov003/code_020f26f4.h"
 #include "fx_mtx44.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020f6994.h"
 #include "main/code_02025fc4.h"

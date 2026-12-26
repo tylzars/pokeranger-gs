@@ -4,10 +4,13 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_0201f814.h"
 #include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
 #include "main/code_02051c24.h"
 #include "main/code_020524c8.h"
 #include "main/code_020522c0.h"
@@ -35,9 +38,12 @@
 #include "ov003/code_02119bf8.h"
 #include "ov003/code_020d18d8.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_020096fc.h"
 #include "registers.h"
 #include "ov003/code_02116654.h"
+#include "ov003/code_02116e04.h"
 struct Unkov003_0211e22c_18;
 struct Unkov003_0211e230_33;
 

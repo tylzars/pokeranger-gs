@@ -1,5 +1,7 @@
 #include "ov018/code_020d1e54.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0203e6e4.h"
 #include "ov018/code_020d1420_ov018.h"
 #include "ov018/code_020d2a0c.h"

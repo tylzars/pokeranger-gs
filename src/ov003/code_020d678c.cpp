@@ -10,6 +10,8 @@
 #include "main/code_02022000.h"
 #include "ov003/code_020d25ac.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_020d3f24.h"
 #include "main/code_020096fc.h"
 #include "ov003/code_020d74a0.h"

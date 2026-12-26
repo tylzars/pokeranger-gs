@@ -7,6 +7,8 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02026a44.h"
 #include "main/code_02028e3c.h"
@@ -19,6 +21,11 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};

@@ -1,0 +1,397 @@
+#include "ov032/code_020d00c0_ov032.h"
+#include "code_020731b8.h"
+#include "code_02073478.h"
+#include "code_02073708.h"
+#include "code_020744a4.h"
+#include "code_02074f54.h"
+#include "main/code_02000b98.h"
+#include "main/code_02006ae4.h"
+#include "main/code_02008470.h"
+#include "main/code_02009488.h"
+#include "main/code_020096fc.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
+#include "main/code_0201d5ac.h"
+#include "main/code_0201d73c.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_02056bc8.h"
+#include "ov002/code_020d2f50.h"
+#include "registers.h"
+#include "main/code_0205c000.h"
+#include "main/code_0205ea50.h"
+#include "main/code_0205c43c.h"
+#include "main/code_0205d0e8.h"
+#include "main/code_0205dd9c.h"
+#include "code_02076ecc.h"
+#include "main/code_0201c47c.h"
+#include "main/code_0201ab68.h"
+#include "code_02073ec4.h"
+#include "main/code_02022000.h"
+#include "cache_flush_and_invalidate.h"
+#include "main/code_020218b4.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+
+struct Unk0205f364_2 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ u8 mUnk_08;
+};
+
+struct Unkov002_020d4140F_3 {
+    /* 00 */ s8 mUnk_00;
+    /* 01 */ u8 pad_01[0x1];
+    /* 02 */ u16 mUnk_02;
+};
+
+struct Unkov002_020d4140G_3 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+};
+
+struct Unkov023_020d0690C_3 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+};
+
+struct Unkov018_020d34bc_3 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+};
+
+struct Unkov002_02119094B_3 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+};
+
+struct Unkov002_0211da10B_2 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+};
+
+struct Unkov028_020dbf40_3 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+};
+
+struct Unkov002_0211d77cB_3 {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+};
+
+struct Unkov002_0211da58_3 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+};
+
+struct Unkov002_020d8b24_3 {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+};
+
+struct Unkov026_020df464_3 {
+    /* 0000 */ s32 mUnk_00[11];
+    /* 002c */ u8 pad_2c[0x2];
+    /* 002e */ struct Unkov002_020d4140F_3 mUnk_2e[1];
+    /* 0032 */ struct Unkov002_020d4140G_3 mUnk_32[1];
+    /* 0036 */ u8 pad_36[0x2];
+    /* 0038 */ s32 mUnk_38[1];
+    /* 003c */ u8 pad_3c[0x2];
+    /* 003e */ struct Unkov023_020d0690C_3 mUnk_3e[1];
+    /* 0042 */ struct Unkov018_020d34bc_3 mUnk_42[1];
+    /* 0046 */ u8 pad_46[0x1];
+    /* 0047 */ struct Unkov002_02119094B_3 mUnk_47[70];
+    /* 015f */ u8 pad_15f[0x1];
+    /* 0160 */ s32 mUnk_160[18];
+    /* 01a8 */ s32 mUnk_1a8[1442];
+    /* 1830 */ s32 mUnk_1830[37];
+    /* 18c4 */ struct Unkov002_0211da10B_2 mUnk_18c4[1];
+    /* 18c8 */ s32 mUnk_18c8;
+    /* 18cc */ struct Unkov028_020dbf40_3 mUnk_18cc[1];
+    /* 18d0 */ u8 mUnk_18d0[0x220];
+    /* 1af0 */ s32 mUnk_1af0;
+    /* 1af4 */ s32 mUnk_1af4;
+    /* 1af8 */ s32 mUnk_1af8;
+    /* 1afc */ s32 mUnk_1afc;
+    /* 1b00 */ struct Unkov002_0211d77cB_3 mUnk_1b00[122];
+    /* 1ce8 */ s32 mUnk_1ce8[52];
+    /* 1db8 */ s32 mUnk_1db8;
+    /* 1dbc */ s32 mUnk_1dbc;
+    /* 1dc0 */ s32 mUnk_1dc0;
+    /* 1dc4 */ s32 mUnk_1dc4[10];
+    /* 1dec */ u8 pad_1dec[0x3];
+    /* 1def */ struct Unkov002_0211da58_3 mUnk_1def[1];
+    /* 1df3 */ u8 pad_1df3[0x1];
+    /* 1df4 */ u32 mUnk_1df4;
+    /* 1df8 */ struct Unkov002_020d8b24_3 mUnk_1df8[1];
+    /* 1dfc */ u8 mUnk_1dfc[0x8];
+    /* 1e04 */ s32 mUnk_1e04;
+    /* 1e08 */ s32 mUnk_1e08[1];
+};
+
+struct Unkov032_020d00c0Z {
+    /* 00 */ s32 pad_00[5];
+    /* 14 */ s32 mUnk_14;
+};
+
+extern u8 data_ov032_020d150c[];
+
+struct Unk02009064_26 {
+    /* 00 */ u8 pad_00[0x28];
+    /* 28 */ struct Unk02009064_26 *mUnk_28;
+    /* 2c */ struct Unk02009064_26 *mUnk_2c;
+};
+
+struct Unkov032_020d0378Z {
+    /* 00 */ s32 pad_00[4];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ struct Unk0200a910 mUnk_18;
+};
+
+struct Unkov032_020d0378Y {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+};
+
+struct Unkov032_020d0378X {
+    /* 00 */ u8 pad_00[0x32];
+    /* 32 */ struct Unkov032_020d0378Y mUnk_32[1];
+};
+
+struct Unkov032_020d0378W {
+    /* 00 */ struct Unkov032_020d0378X *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+void CDownloadMissionRestartScene::LoadResource() {
+    u32 v1;
+
+    mUnk_10 = 0;
+    v1 = (*(struct Unkov032_020d0378W *) &data_020bd32c)
+             .mUnk_00->mUnk_32[(*(struct Unkov032_020d0378W *) &data_020bd32c).mUnk_04]
+             .mUnk_00;
+    if (v1 >= 0x2d && v1 <= 0x32) {
+        mUnk_14 = v1 - 0x2d;
+    } else {
+        mUnk_14 = -1;
+        return;
+    }
+    func_0205f364(((u8 *) &data_020bd3f4), mUnk_14 + 0x2d);
+    mUnk_10 = 0;
+    data_020b4da4.func_0201c65c(1, 0, 1);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
+    data_020aa770.func_0200910c(0x10000e8);
+    data_020aa770.func_0200910c(0x10000f9);
+    data_020b617c.func_02021c8c();
+    data_020aa7a0.func_02009db0();
+    func_0200a894((struct Unk0200a910 *) &mUnk_18);
+    mUnk_18.mUnk_00 = 4;
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_04, 0xb72, 0);
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_20, 0xb71, 0);
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_3c, 0xb73, 0);
+    DC_StoreAll();
+    mUnk_18.func_0200a910(0, 0, 0);
+    mUnk_18.func_0200a988(0, 0, 0);
+    mUnk_18.func_0200aa00(0, 0, 0);
+    mUnk_18.func_0200a8e0();
+    mUnk_18.func_0200a8f0();
+    mUnk_18.func_0200a900();
+}
+
+void CDownloadMissionRestartScene::ReleaseResource() {
+    if (mUnk_14 < 0) {
+        return;
+    }
+    func_0201da34((s32) &data_020b4da4);
+    func_02009094(&data_020aa770);
+}
+
+struct Unk020b6208_4 {
+    /* 000 */ u8 pad_00[0x248];
+    /* 248 */ s32 mUnk_248;
+};
+
+struct Unkov032_020d0530 {
+    /* 00 */ u8 pad_00[0x10];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+};
+
+struct Unk020b61b0_21 {
+    /* 00 */ struct Unk0200da20 *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ u8 pad_10[0x4];
+    /* 14 */ void *mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0x1c];
+    /* 40 */ s32 mUnk_40;
+};
+
+s32 CDownloadMissionRestartScene::func_v2() {
+    void *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    if (mUnk_14 < 0) {
+        return 1;
+    }
+    v1 = ((u8 *) &data_020b4da4);
+    ((UnkStruct_020b4da4 *) v1)->func_0201d5b4();
+    v2 = mUnk_10;
+    switch (v2) {
+        case 0:
+            func_02022a04((struct Unk020228b8 *) (func_020227d8()), mUnk_14 + 2);
+            mUnk_10 = 1;
+            break;
+        case 1:
+            v3 = func_02022b3c((struct Unk020228b8_2 *) (struct Unk020b6208_4 *) func_020227d8()) & 0xff;
+            if (v3 != 0) {
+                if ((v3 & 0x80) != 0) {
+                    v4 = v3 & ~0x80;
+                    switch (v4) {
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 8:
+                            mUnk_10 = 7;
+                            break;
+                        case 0xa:
+                            mUnk_10 = 3;
+                            break;
+                        case 3:
+                        case 9:
+                        case 0xb:
+                            mUnk_10 = 3;
+                            break;
+                    }
+                } else {
+                    mUnk_10 = 2;
+                }
+                func_02022b84((struct Unk020228b8 *) (struct Unk020b6208_4 *) func_020227d8());
+            }
+            break;
+        case 2:
+            data_020bd32c.func_0205e8b0();
+            return 1;
+        case 3:
+            func_02022a6c((struct Unk020228b8 *) (func_020227d8()), mUnk_14 + 2);
+            func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
+            mUnk_10 = 4;
+            break;
+        case 4:
+            if ((func_02022b3c((struct Unk020228b8_2 *) (struct Unk020b6208_4 *) func_020227d8()) & 0xff) != 0) {
+                func_02022b84((struct Unk020228b8 *) (struct Unk020b6208_4 *) func_020227d8());
+                mUnk_10 = 5;
+            }
+            break;
+        case 5:
+            if (((UnkStruct_020b4da4 *) v1)->func_0201ceac() == 0) {
+                ((UnkStruct_020b4da4 *) v1)->func_0201cec8();
+                mUnk_10 = 6;
+            }
+            break;
+        case 6:
+            mUnk_10 = 9;
+            break;
+        case 7:
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
+            mUnk_10 = 8;
+            break;
+        case 9:
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            mUnk_10 = 0xa;
+            break;
+        case 0xa:
+            if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
+                return 0x25;
+            }
+            break;
+    }
+    return -2;
+}
+
+struct Unkov032_020d0800 {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ s32 mUnk_14;
+};
+
+void CDownloadMissionRestartScene::func_v3() {
+    if (mUnk_14 < 0) {
+        return;
+    }
+    data_020b4da4.func_0201dd18();
+}
+
+void CDownloadMissionRestartScene::func_v7(s32 a1) {
+    if (*(s32 *) ((u8 *) this + 0x14) < 0) {
+        return;
+    }
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
+}
+
+struct Unkov032_020d0840Z {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+void CDownloadMissionRestartScene::InitGraphics() {
+    u8 sp20[32];
+    struct Unkov032_020d0840Z sp4;
+
+    data_020aa7a0.func_02009aa0();
+    GX_SetGraphicsMode(1, 0, 1);
+    data_020aa7a0.func_02009dd0(3);
+    data_020aa7a0.func_02009de4(0x40);
+    func_02073708(0x10);
+    GX_SetBankForBG(0x20);
+    GX_SetBankForSubBG(4);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    data_020aa7a0.func_02009db0();
+    func_020094f8(1, 1);
+    func_020094f8(1, 1);
+    func_02009e34((struct Unk02009e34 *) sp20);
+    func_02009e64((struct Unk02009e34 *) sp20, 4);
+    sp4.mUnk_00 = 0;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_08 = 0;
+    sp4.mUnk_14 = 0;
+    sp4.mUnk_18 = 0;
+    sp4.mUnk_00 = 2;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_08 = 7;
+    sp4.mUnk_0c = 0;
+    sp4.mUnk_10 = 0;
+    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    func_02009e60(sp20);
+}

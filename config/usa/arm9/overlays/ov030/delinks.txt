@@ -37,7 +37,15 @@ src/ov030/code_020d3a38_ov030.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d4640_ov030.cpp:
-    .text       start:0x020d4640 end:0x020d5294
+    .text       start:0x020d4640 end:0x020d4eb4
+
+// provisional: file name and boundaries
+src/ov030/code_020d4eb4.cpp:
+    .text       start:0x020d4eb4 end:0x020d5114
+
+// provisional: file name and boundaries
+src/ov030/code_020d5114.cpp:
+    .text       start:0x020d5114 end:0x020d5294
 
 // provisional: file name and boundaries
 src/ov030/code_020d5294_ov030.cpp:

@@ -3,6 +3,8 @@
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025778.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02028e3c.h"
@@ -16,6 +18,11 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 
 extern const u8 data_0209c108[];
 const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};

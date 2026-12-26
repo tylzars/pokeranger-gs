@@ -14,6 +14,8 @@
 #include "main/code_02012314.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020ef150.h"
+#include "ov002/code_020ef888.h"
+#include "ov002/code_020ef3d0.h"
 #include "ov002/code_020f09e0.h"
 #include "fx_mtx44.h"
 #include "fx_sincos.h"

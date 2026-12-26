@@ -8,6 +8,8 @@
 #include "main/code_0200e724.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02027504.h"
 #include "main/code_02028e3c.h"
 #include "unk_virtuals.h"
@@ -17,6 +19,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0202d984.h"
+#include "main/code_0202d9c8.h"
 #include "main/code_0202bfd0.h"
 #include "code_0207178c.h"
 #include "main/code_0202f9c8.h"
@@ -25,6 +28,11 @@
 #include "ov002/code_020d6408.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 s32 _Znwm(...);

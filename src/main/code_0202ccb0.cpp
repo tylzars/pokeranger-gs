@@ -2,6 +2,8 @@
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02028e3c.h"
 #include "main/code_0202b3ec.h"
@@ -13,6 +15,11 @@
 #include "main/code_02023f64.h"
 #include "main/code_02010000.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209bf68 = {2, {0, 0}, 0x800, -256, 0};

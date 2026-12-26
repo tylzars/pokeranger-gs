@@ -1,6 +1,8 @@
 #include "ov010/code_020d1094.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0204ccf0.h"

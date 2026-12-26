@@ -22,6 +22,8 @@
 #include "ov003/code_020d7ff0.h"
 #include "main/code_02018650.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_020d8cc8_ov003.h"
 #include "main/code_02019218.h"
 #include "ov003/code_020d68d4.h"

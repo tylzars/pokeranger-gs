@@ -4,6 +4,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
@@ -12,6 +14,8 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205b768.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 s32 data_ov015_020d1b4c[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0x25, 0x60, 0x23, 0x5d, 0x27, 0x5e, 0x2c, 0x53, 0x24, 0x53,

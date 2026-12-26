@@ -12,6 +12,7 @@
 #include "ov003/code_020e8508.h"
 #include "ov003/code_020e1c74.h"
 #include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020d4fc0.h"
 #include "main/code_02041f14.h"
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020ed44c.h"

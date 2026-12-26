@@ -10,6 +10,8 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02041f14.h"
 #include "main/code_02055370.h"
 #include "main/code_02062d28.h"
@@ -22,6 +24,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
 
 struct Unkov002_020d9e58Y {
     /* 00 */ s32 mUnk_00;

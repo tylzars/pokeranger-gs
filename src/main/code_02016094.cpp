@@ -10,6 +10,7 @@
 #include "main/code_0200ab40.h"
 #include "main/code_020179ac.h"
 #include "main/code_02019e94.h"
+#include "main/code_0201a78c.h"
 #include "main/code_0201ab68.h"
 #include "main/code_02006cf8.h"
 #include "unk_virtuals.h"

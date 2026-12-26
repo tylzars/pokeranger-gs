@@ -6,6 +6,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_02016094.h"
 #include "main/code_02019e94.h"
+#include "main/code_0201a78c.h"
 #include "main/code_0201ab68.h"
 #include "registers.h"
 

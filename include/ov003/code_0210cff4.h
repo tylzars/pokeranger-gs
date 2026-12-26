@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov003/code_021030cc.h"
 #include "ov003/code_02113810.h"
+#include "ov003/code_02113aec.h"
 struct Unkov003_0210d198;
 
 class CSkyPlayer;

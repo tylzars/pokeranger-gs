@@ -1,4 +1,5 @@
 #include "main/code_02019e94.h"
+#include "main/code_0201a78c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
@@ -192,8 +193,9 @@ void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1) {
                                                                v10, v11, v7);
     }
 }
-#pragma opt_propagation reset
+
 #pragma opt_strength_reduction reset
+#pragma opt_propagation reset
 
 s32 func_0201a248(struct Unk02019f44 *a0) {
     return func_020188bc(a0->mUnk_38) != 0;
@@ -494,52 +496,10 @@ s32 CMenuComponent::func_v7(struct Unk0201a73cB *a1) {
 
 void CMenuComponent::func_v5() {}
 
-CMenuButton::CMenuButton() {
-    mUnk_0c = 1;
-    func_0200b29c((struct Unk0200b29cZ *) &mUnk_34);
-    mUnk_c0 = 0;
-}
-
-CMenuButton::~CMenuButton() {}
-
 struct Unk0201a814B {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
 };
-
-void CMenuButton::func_v2() {
-    func_0200b2c0((struct Unk0200b2c0_2 *) (((struct Unk0201a814B **) this) + 13));
-    func_v3();
-}
-
-void CMenuButton::func_v3() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    if (mUnk_c0 != 1) {
-        return;
-    }
-    v1 = mUnk_e0;
-    if (v1 > 0) {
-        mUnk_e0 = v1 - 1;
-        return;
-    }
-    mUnk_cc = mUnk_cc + mUnk_d4;
-    mUnk_d0 = mUnk_d0 + mUnk_d8;
-    v2 = mUnk_dc;
-    if (v2 != 0) {
-        mUnk_dc = v2 - 1;
-    }
-    if (mUnk_dc == 0) {
-        mUnk_c0 = 0;
-        mUnk_cc = mUnk_c4;
-        mUnk_d0 = mUnk_c8;
-    }
-    v3 = mUnk_d0;
-    mUnk_14 = mUnk_cc >> 0xc;
-    mUnk_18 = v3 >> 0xc;
-}
 
 struct Unk0201a8c8 {
     /* 00 */ u8 pad_00[0x4];
@@ -557,100 +517,3 @@ struct Unk0201a8c8B_2 {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 mUnk_2c;
 };
-
-void CMenuButton::func_v4() {
-    struct Unk0201a8c8 *a0 = (struct Unk0201a8c8 *) this;
-    if (a0->mUnk_04 == 0) {
-        return;
-    }
-    Unk0200b91c *d = a0->mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1];
-    Unk020031acB sp0(a0->mUnk_14 << 0xc, a0->mUnk_18 << 0xc);
-    s32 m = reg_GX_DISPCNT & 0x300010;
-    func_0200b95c(&a0->mUnk_34, m, d, (void *) &sp0);
-}
-
-void CMenuButton::func_v8() {}
-
-void func_0201a940(struct Unk0201a940 *a0, s32 a1, s32 a2) {
-    a0->mUnk_34 = a0->mUnk_2c->mUnk_3c[a1];
-    func_0200b888((struct Unk0200b888 *) (&a0->mUnk_34), a2, 0x1000, 0);
-}
-
-void func_0201a96c(struct Unk02016fb8X *a0, s32 a1) {
-    if (a1 == a0->mUnk_3c) {
-        return;
-    }
-    func_0200b888((struct Unk0200b888 *) a0->mUnk_34, a1, 0x1000, 0);
-}
-
-void func_0201a990(struct Unk0201a990 *a0, s32 a1, s32 a2) {
-    a0->mUnk_bc = a1;
-    a0->mUnk_10 = a2;
-}
-
-void func_0201a99c(struct Unk02016fb8X *a0, s32 a1, s32 a2) {
-    a0->mUnk_a4 = a1;
-    a0->mUnk_a8 = a2;
-}
-
-void func_0201a9a8(struct Unk02016fb8X *a0) {
-    a0->mUnk_b8 = 1;
-}
-
-void func_0201a9b4(struct Unk02016fb8X *a0) {
-    a0->mUnk_b8 = 0;
-}
-
-void func_0201a9c0(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
-    a3 = a3 > 0 ? a3 : 1;
-    a0->mUnk_c0 = 1;
-    a0->mUnk_c4 = a1 * 0x1000;
-    a0->mUnk_c8 = a2 * 0x1000;
-    a0->mUnk_cc = a0->mUnk_14 * 0x1000;
-    a0->mUnk_d0 = a0->mUnk_18 * 0x1000;
-    a0->mUnk_dc = a3;
-    a0->mUnk_e0 = 0;
-    a0->mUnk_d4 = (a0->mUnk_c4 - a0->mUnk_cc) / a0->mUnk_dc;
-    a0->mUnk_d8 = (a0->mUnk_c8 - a0->mUnk_d0) / a0->mUnk_dc;
-    ((UnkVirtuals *) a0)->func_v3();
-}
-
-CMenuLabel::CMenuLabel() {
-    mUnk_0c = 2;
-    mUnk_34 = 0;
-    mUnk_48 = 0;
-}
-
-CMenuLabel::~CMenuLabel() {}
-
-void CMenuLabel::func_v2() {
-    func_v3();
-}
-
-void CMenuLabel::func_v3() {
-    s32 v1;
-    s32 v2;
-
-    if (mUnk_48 != 1) {
-        return;
-    }
-    v1 = mUnk_68;
-    if (v1 > 0) {
-        mUnk_68 = v1 - 1;
-        return;
-    }
-    mUnk_54 = mUnk_54 + mUnk_5c;
-    mUnk_58 = mUnk_58 + mUnk_60;
-    v2 = mUnk_64;
-    if (v2 != 0) {
-        mUnk_64 = v2 - 1;
-    }
-    if (mUnk_64 == 0) {
-        mUnk_48 = 0;
-        mUnk_54 = mUnk_4c;
-        mUnk_58 = mUnk_50;
-    }
-    mUnk_44->func_02007228(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
-}
-
-void CMenuLabel::func_v4() {}

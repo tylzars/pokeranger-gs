@@ -14,6 +14,11 @@
 #include "code_02074ddc.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 
 s8 *data_020a8890[2] = {(s8 *) data_0209c530, (s8 *) data_0209c524};
 

@@ -5,6 +5,8 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 
 struct Unk02027504Y;
 struct Unk02022d24Z;

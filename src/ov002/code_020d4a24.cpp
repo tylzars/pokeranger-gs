@@ -13,6 +13,8 @@
 #include "unk_virtuals.h"
 #include "array_delete.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02009000.h"
 #include "main/code_020096fc.h"
@@ -25,9 +27,13 @@
 #include "ov002/code_020dcee0.h"
 #include "ov002/code_020d6408.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov002/code_020e9be0.h"
 #include "main/code_02062d28.h"
 #include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
 
 CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 

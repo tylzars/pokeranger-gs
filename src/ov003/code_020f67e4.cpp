@@ -5,6 +5,8 @@
 #include "ov003/code_020f67e4.h"
 #include "main/code_0200910c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_020edb9c.h"
 
 struct Unkov003_020f67e4Z {

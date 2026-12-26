@@ -3,6 +3,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_0210aa8c.h"
 #include "main/code_02023108.h"
 #include "ov003/code_0210046c.h"

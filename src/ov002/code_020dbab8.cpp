@@ -5,6 +5,8 @@
 #include "main/code_020023ac.h"
 #include "main/code_02008470.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_020528fc.h"
 #include "main/code_0205341c.h"
@@ -13,8 +15,10 @@
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020d9e58.h"
 #include "ov002/code_020daeac_ov002.h"
+#include "ov002/code_020daedc.h"
 #include "main/code_02028e3c.h"
 #include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
 #include "code_02094ec4.h"
 
 struct Unkov003_02113da0B_4 {

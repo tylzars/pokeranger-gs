@@ -23,6 +23,7 @@
 #include "ov003/code_0210b67c.h"
 #include "main/code_0205167c.h"
 #include "ov003/code_02113810.h"
+#include "ov003/code_02113aec.h"
 #include "fx_mtx44.h"
 
 const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};

@@ -7,6 +7,8 @@
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_0210dc60.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02029ac4.h"
 

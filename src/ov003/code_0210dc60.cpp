@@ -6,6 +6,8 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov003/code_021030cc.h"
 #include "ov003/code_02103d64.h"
 #include "ov003/code_0210b67c.h"
@@ -336,14 +338,4 @@ void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, Unkov003_0210e2d0X *a1) {
         a0->mUnk_20 = 0x1800;
     }
     a0->mUnk_1c = a0->mUnk_20;
-}
-
-void CSkyPlayerControl::func_v0(Unkov003_0210e384 *a1) {
-    s32 v1;
-
-    v1 = a1->mUnk_270;
-    if (v1 != 1 && v1 != 7 && v1 != 8) {
-        return;
-    }
-    func_ov003_0210e3a4(a1);
 }

@@ -9,8 +9,11 @@
 #include "ov003/code_0210fb5c.h"
 #include "main/code_02025fc4.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0205ea50.h"
 #include "ov003/code_02112084.h"
+#include "ov003/code_021122e0.h"
 
 static inline BOOL IsActorSlotActive(struct Unkov003_02122cd8 *a) {
     return a->mUnk_20 != 0;

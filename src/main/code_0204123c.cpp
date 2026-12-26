@@ -1,4 +1,5 @@
 #include "main/code_0204123c.h"
+#include "main/code_02041f08.h"
 #include "main/code_02012fcc.h"
 #include "code_020744a4.h"
 #include "code_02074a94.h"
@@ -10,11 +11,18 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "code_0207638c.h"
@@ -563,8 +571,4 @@ void CCaptureBG::func_02041e98(s32 a1) {
 void CCaptureBG::func_02041eb4(s32 a1, s32 a2) {
     mUnk_4c = a1;
     mUnk_50 = a2;
-}
-
-void func_02041f08(s32 *a0) {
-    *a0 = 0;
 }

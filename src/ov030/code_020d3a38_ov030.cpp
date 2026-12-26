@@ -18,6 +18,8 @@
 #include "ov030/code_020d226c.h"
 #include "ov030/code_020d2ed4.h"
 #include "ov030/code_020d4640_ov030.h"
+#include "ov030/code_020d5114.h"
+#include "ov030/code_020d4eb4.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0200148c.h"
 #include "code_02073f6c.h"

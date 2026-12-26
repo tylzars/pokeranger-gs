@@ -12,6 +12,8 @@
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_0204058c.h"
+#include "main/code_02040e90.h"
+#include "main/code_02040710.h"
 #include "main/code_0204ccf0.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02016d6c.h"
@@ -24,6 +26,8 @@
 #include "main/code_020422a4.h"
 #include "main/code_0204d88c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0204b960.h"
 
 struct Unk0202272c;

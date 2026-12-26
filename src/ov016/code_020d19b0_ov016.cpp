@@ -12,6 +12,8 @@
 #include "main/code_020096fc.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_0201d5ac.h"

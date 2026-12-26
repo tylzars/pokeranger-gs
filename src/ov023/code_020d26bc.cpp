@@ -24,6 +24,8 @@
 #include "code_0206ac44.h"
 #include "main/code_0200148c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_020218b4.h"
 
 void CWaterEventState::func_v1(Unkov023_020d2654 *a1, s32 a2) {

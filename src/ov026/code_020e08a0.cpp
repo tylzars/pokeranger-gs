@@ -9,7 +9,14 @@
 #include "main/code_020096fc.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02010000.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
@@ -27,6 +34,8 @@
 #include "main/code_0200148c.h"
 #include "code_02079d64.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "ov026/code_020dfd28.h"
 
 s32 func_ov026_020defc4(...);

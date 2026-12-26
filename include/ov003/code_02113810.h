@@ -21,8 +21,6 @@ public:
 };
 
 void func_ov003_02113810(s32 a0);
-void func_ov003_02113f74(s32 a0);
-void func_ov003_021140a8(s32 a0);
 
 struct Unkov003_0210a16c;
 struct Unkov003_0210de04B;

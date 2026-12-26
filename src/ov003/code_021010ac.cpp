@@ -3,6 +3,7 @@
 #include "ov003/code_02114dc4.h"
 #include "unk_virtuals.h"
 #include "ov003/code_02113810.h"
+#include "ov003/code_02113aec.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_0210b67c.h"
 

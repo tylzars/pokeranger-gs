@@ -16,6 +16,8 @@
 #include "ov002/code_02108724.h"
 #include "main/code_0200148c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3cf0();

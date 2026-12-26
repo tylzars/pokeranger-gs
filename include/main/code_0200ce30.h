@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_020781a8.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
 struct Unk0200d114;
@@ -208,19 +210,10 @@ void func_0200d1d4(struct Unk0200d080 *a0, u16 a1);
 void func_0200d208(struct Unk0200d208 *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);
-s32 func_0200d2e4(struct Unk0200ac1c *a0);
-s32 func_0200d2f8(struct Unk0200ac1c *a0);
-void func_0200d30c(struct Unk0200d30c *a0);
 CNCLRFile *func_0200d358(CNCLRFile *a0);
 void *func_0200d380(void *a0);
-s32 func_0200d3f4(struct Unk0200d3f4 *a0);
-s32 func_0200d408(struct Unk0200d3f4 *a0);
 CNSCRFile *func_0200d49c(CNSCRFile *a0);
 void **func_0200d4c4(void **a0);
-u16 *func_0200d52c(struct Unk0200d52c *a0);
-s32 func_0200d540(struct Unk0200d540 *a0);
-s32 func_0200d5d4(s32 a0);
-void func_0200da20(void);
 u32 func_ov000_020d0460(void (*a0)(), void (*a1)(), s32 a2);
 u32 func_ov000_020d0514(void (*a0)(), void (*a1)(), s32 a2);
 u32 func_ov000_020d058c(void (*a0)(), void (*a1)(), s32 a2);

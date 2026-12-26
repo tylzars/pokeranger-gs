@@ -12,6 +12,8 @@
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 
 extern const s32 data_ov002_0211f9f0[];
 extern UnkStruct_020f80d0 data_ov002_02129914;

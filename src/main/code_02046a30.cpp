@@ -13,6 +13,8 @@
 #include "main/code_0204d88c.h"
 #include "main/code_020422a4.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0204b960.h"
 
 struct Unk02046a30U {

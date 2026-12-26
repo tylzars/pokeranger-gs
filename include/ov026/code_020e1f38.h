@@ -6,6 +6,8 @@
 #include "main/code_02013b3c.h"
 #include "main/code_020218b4.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_02044308.h"
 #include "main/code_02045bb4.h"
 #include "main/code_02046f1c.h"

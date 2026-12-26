@@ -10,6 +10,8 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 #include "main/code_0200f3b8.h"
 #include "main/code_0200fbcc.h"
 #include "unk_virtuals.h"

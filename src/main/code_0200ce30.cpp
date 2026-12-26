@@ -1,4 +1,9 @@
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_util.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02000b98.h"
@@ -25,7 +30,10 @@
 #include "main/code_02016094.h"
 #include "main/code_020218b4.h"
 #include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "main/code_0204e55c.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205ea50.h"
@@ -41,7 +49,6 @@
 #include "g3_inlines.h"
 
 struct Unk0200d07c data_020ab48c;
-void *data_020ab4b8;
 
 CDLChainProcessor::~CDLChainProcessor() {
     void *v1;
@@ -218,95 +225,6 @@ void func_0200d208(struct Unk0200d208 *a0) {
     a0->mUnk_14 += (s32) a0;
 }
 
-s32 CNCGRFile::func_0200d218(s32 *a1) {
-    s32 v1;
-
-    v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
-    if (v1 == 0) {
-        *a1 = 0;
-        return 0;
-    }
-    func_0200d208((struct Unk0200d208 *) (v1 + 8));
-    *a1 = v1 + 8;
-    return 1;
-}
-
-CNCGRFile::CNCGRFile() : mUnk_18(0) {}
-
-CNCGRFile::~CNCGRFile() {}
-
-s32 CNCGRFile::func_v2() {
-    if (((CNCGRFile *) mUnk_0c)->func_0200d218(&mUnk_18) != 0) {
-        return 1;
-    }
-    mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) this);
-    return 0;
-}
-
-s32 func_0200d2e4(struct Unk0200ac1c *a0) {
-    struct Unk0200d2f8 *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? v1->mUnk_14 : 0;
-}
-
-s32 func_0200d2f8(struct Unk0200ac1c *a0) {
-    struct Unk0200d2f8 *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? v1->mUnk_10 : 0;
-}
-
-void func_0200d30c(struct Unk0200d30c *a0) {
-    a0->mUnk_0c += (s32) a0;
-}
-
-s32 CNCLRFile::func_0200d31c(s32 *a1) {
-    s32 v1;
-
-    v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
-    if (v1 == 0) {
-        *a1 = 0;
-        return 0;
-    }
-    func_0200d30c((struct Unk0200d30c *) (v1 + 8));
-    *a1 = v1 + 8;
-    return 1;
-}
-
-CNCLRFile::CNCLRFile() : mUnk_18(0) {}
-
-CNCLRFile::~CNCLRFile() {}
-
-s32 CNCLRFile::func_v2() {
-    DC_StoreRange((void *) mUnk_0c, mUnk_04);
-    if (((CNCLRFile *) mUnk_0c)->func_0200d31c(&mUnk_18) != 0) {
-        return 1;
-    }
-    mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) this);
-    return 0;
-}
-
-s32 func_0200d3f4(struct Unk0200d3f4 *a0) {
-    struct Unk0200d3f4B *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? v1->mUnk_0c : 0;
-}
-
-s32 func_0200d408(struct Unk0200d3f4 *a0) {
-    struct Unk0200d3f4B *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? v1->mUnk_08 : 0;
-}
-
-CNCERFile::CNCERFile() : mUnk_18(0) {}
-
-CNCERFile::~CNCERFile() {}
-
 struct Unk0200d474 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
@@ -323,164 +241,3 @@ struct Unk02069ed8_2 {
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ void *mUnk_14;
 };
-
-struct Unk02069ed8_2 *func_0200d474(struct Unk0200d474 *a0) {
-    struct Unk02069ed8_2 *v1;
-
-    if (func_02069f08((void *) a0->mUnk_0c, (NNSG2dCellDataBank **) &a0->mUnk_18) == 0) {
-        v1 = 0;
-        a0->mUnk_18 = v1;
-    } else {
-        v1 = (struct Unk02069ed8_2 *) 0x1;
-    }
-    return v1;
-}
-
-CNSCRFile::CNSCRFile() : mUnk_18(0) {}
-
-CNSCRFile::~CNSCRFile() {}
-
-s32 CNSCRFile::func_v2() {
-    if ((s32) NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) mUnk_0c, (NNSG2dBinaryBlockHeader **) &mUnk_18) !=
-        0) {
-        return 1;
-    }
-    mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) this);
-    return 0;
-}
-
-u16 *func_0200d52c(struct Unk0200d52c *a0) {
-    struct Unk0200d52cZ *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? &v1->mUnk_0c : 0;
-}
-
-s32 func_0200d540(struct Unk0200d540 *a0) {
-    struct Unk0200d540B *v1;
-
-    v1 = a0->mUnk_18;
-    return v1 ? v1->mUnk_08 : 0;
-}
-
-CNANRFile::CNANRFile() : mUnk_18(0) {}
-
-CNANRFile::~CNANRFile() {}
-
-s32 CNANRFile::func_v2() {
-    s32 v1;
-
-    if (func_02069d64((NNSG2dBinaryFileHeader *) mUnk_0c, (s32 *) &mUnk_18) == 0) {
-        v1 = 0;
-        mUnk_18 = v1;
-    } else {
-        v1 = 1;
-    }
-    return v1;
-}
-
-s32 func_0200d5d4(s32 a0) {
-    if (a0 != 0) {
-        ((s32(*)(...)) a0)();
-    }
-    return ~a0;
-}
-
-CGameSystem::CGameSystem() {
-    mUnk_97f4 = -1;
-    *(s32 *) &mUnk_97fc = ((*(s32 *) &mUnk_97fc & ~1) | 3) & ~4;
-}
-
-CGameSystem::~CGameSystem() {}
-
-s32 func_0200d648(s32 a0) {
-    ((CBinaryFileLoadManage *) (a0 + 4))->~CBinaryFileLoadManage();
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
-    char v1[64];
-    u32 v2;
-    s32 v3;
-    void *v4;
-
-    OS_Init();
-    func_02072fbc();
-    OS_InitTick();
-    FS_Init(3);
-    RTC_Init();
-    func_0206512c();
-    v3 = 0x2d67901;
-    FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    v3 += (~(u32) func_02022be4 == func_ov000_020d058c((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x8c294;
-    v3 += (~(u32) func_02022be4 == func_ov000_020d0514((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x1a47bc;
-    v3 += (~(u32) func_02022bfc == func_ov000_020d0460((void (*)()) func_0200d5d4, func_02022bfc, 0)) * 0x244d;
-    FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    func_0200da64(a1->mUnk_00, a1->mUnk_04, v3);
-    data_020aa0c8.func_02000ff0(0);
-    mUnk_97f0 = new CSceneManage();
-    func_02078624();
-    data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
-    data_020aa0c8.func_02000ff0(0);
-    data_020aa7a0.func_0200998c();
-    data_020aa2c4.func_02001e10();
-    func_02001e44((s32) &data_020aa2c4, (s32) func_0200de38);
-    data_020aa7a0.func_02009aa0();
-    OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
-    func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
-    func_0200b9f8(&data_020aa7d4[1], 1);
-    data_020aa19c.func_02001d10(1);
-    func_02021678((s32) &data_020b6160);
-    mUnk_97f8 = 0;
-    ((CBinaryFileLoadManage *) &mUnk_04)->func_02002218();
-    for (v2 = 0; v2 < a1->mUnk_08; v2++) {
-        if (a1->mUnk_0c[v2] != 0) {
-            OS_SPrintf(v1, "%s/%s.acf", a1->mUnk_10, a1->mUnk_0c[v2]);
-            func_02002254((struct Unk02002218 *) &mUnk_04, v2, (char *) v1, 0);
-        }
-    }
-    data_020aa2d4->func_02002960(0, "GameSystem.cpp", 0x145, "InitSystem");
-    data_020aa0c8.func_02000ff0(0);
-    func_0205bcd4();
-    func_0205eb50();
-    data_020b617c.func_02021770();
-    data_020aa750.func_02008f54(3);
-    data_020aa750.func_02008f9c(0, 0x1000115);
-    data_020aa750.func_02008f9c(1, 0x1000113);
-    data_020aa750.func_02008f9c(2, 0x1000114);
-    data_020aa714.func_02008dd8(0, 0x1000116);
-    data_020aa714.func_02008dd8(1, 0x1000117);
-    data_020aa770.func_02009080();
-    data_020bd2ac.func_0204efcc(-1);
-    func_02022848((struct Unk02022848Z *) func_020227d8());
-    data_020aa0c8.func_02000ff0(2);
-    data_020b61b0.func_02022474();
-    data_020b61b0.func_020225d8(0);
-    data_020b61b0.func_020225d8(1);
-    func_02005f5c();
-    func_02005f88(0);
-    func_02005f98((s32) func_0200da20);
-    OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
-                    0x200, 2);
-    func_020778d4((struct Unk020778d4 *) &data_020ab4c8, 0x40);
-}
-
-void func_0200da20(void) {
-    s32 v1;
-    s32 v2;
-
-    v1 = ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_1c;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_1c = v1;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_00->mUnk_0c(&data_020b61b0, v1);
-    v2 = ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40 = v2;
-    {
-        struct Unk020b61d4 *v3 = (struct Unk020b61d4 *) &data_020b61b0.mUnk_24;
-        v3->mUnk_00->mUnk_0c(v3, v2);
-    }
-}
-
-OSThread data_020ab4c8;

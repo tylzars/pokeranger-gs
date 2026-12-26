@@ -10,6 +10,8 @@
 #include "ov003/code_0210aa8c.h"
 #include "ov003/code_02103d64.h"
 #include "ov003/code_0210ef20.h"
+#include "ov003/code_0210f6c4.h"
+#include "ov003/code_0210f230.h"
 #include "ov003/code_02109db8.h"
 #include "fixed_arctangent.h"
 #include "code_02070df0.h"
@@ -25,6 +27,8 @@
 #include "code_02070dfc.h"
 #include "main/code_0205167c.h"
 #include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
 #include "fx_mtx44.h"
 
 struct Unk020c15a8_4 {

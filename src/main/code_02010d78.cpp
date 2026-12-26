@@ -3,6 +3,11 @@
 #include "main/code_02010000.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
 u8 data_020a2898[8] = {0x1a, 0x18, 0x12, 0x10, 0x0c, 0x08, 0x04, 0x00};

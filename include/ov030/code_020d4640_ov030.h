@@ -33,9 +33,3 @@ struct Unkov030_020d4cbcB {
 };
 
 void func_ov030_020d4cf4(s32 a0);
-void func_ov030_020d4fa0(struct Unkov030_020d4fa0Z *a0);
-void func_ov030_020d5038(struct Unkov030_020d5038 *a0, struct Unkov030_020d5038B *a1, s32 a2);
-void func_ov030_020d5088(struct Unkov030_020d5088 *a0);
-void func_ov030_020d51a8(struct Unkov030_020d4fa0Z *a0);
-void func_ov030_020d51b4(s32 a0);
-void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1);
