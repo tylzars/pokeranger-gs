@@ -71,7 +71,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
         if (v7 != 0x1000 || v8 != 0x1000 || v9 != 0) {
             v5 = 1;
             func_02070dfc(&v1, FX_SinCosTable_[(v9 >> 4) * 2], FX_SinCosTable_[(v9 >> 4) * 2 + 1]);
-            v2.mUnk_00 = v1.mUnk_00;
+            v2 = v1;
             func_02070e08(&v1, &v1, (s32) (0x1000000LL / v7), (s32) (0x1000000LL / v8));
             func_02070e08(&v2, &v2, v7, v8);
             if (v9 != 0 || v7 > 0x1000 || v8 > 0x1000) {
@@ -83,10 +83,10 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
             v4 = mUnk_00->func_0200af00(a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
                                         (struct Unk0200b4c0Y *) &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
             v14 = &((struct Unk0200b4c0B *) a2)[a6];
-            v14->mUnk_06 = v1.mUnk_00.mUnk_00[0] >> 4;
-            v14->mUnk_0e = v1.mUnk_00.mUnk_00[1] >> 4;
-            v14->mUnk_16 = v1.mUnk_00.mUnk_00[2] >> 4;
-            v14->mUnk_1e = v1.mUnk_00.mUnk_00[3] >> 4;
+            v14->mUnk_06 = v1.mUnk_00[0] >> 4;
+            v14->mUnk_0e = v1.mUnk_00[1] >> 4;
+            v14->mUnk_16 = v1.mUnk_00[2] >> 4;
+            v14->mUnk_1e = v1.mUnk_00[3] >> 4;
         } else {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
             v4 = mUnk_00->func_0200ad34(a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,

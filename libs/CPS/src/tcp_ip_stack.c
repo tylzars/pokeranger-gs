@@ -810,24 +810,24 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
     *(u16 *) (v1 - 6) = send_tcp_inline(socket->mRemoteIp);
     *(u16 *) (v1 - 4) = 0x600;
     *(u16 *) (v1 - 2) = send_tcp_inline(v3);
-    *(u16 *) v1 = send_tcp_inline(socket->mLocalPort);
-    *(u16 *) (v1 + 2) = send_tcp_inline(socket->mRemotePort);
-    *(u16 *) (v1 + 4) = send_tcp_inline(socket->mSeqNo >> 16);
-    *(u16 *) (v1 + 6) = send_tcp_inline(socket->mSeqNo);
-    *(u16 *) (v1 + 8) = send_tcp_inline(socket->mAckNo >> 16);
-    *(u16 *) (v1 + 0xa) = send_tcp_inline(socket->mAckNo);
-    v1[0xc] = (v2 >> 2) << 4;
-    v1[0xd] = flag;
-    *(u16 *) (v1 + 0xe) = send_tcp_inline(socket->mReceiveBuffer.mSize - socket->mReceiveBufferLength);
-    *(u16 *) (v1 + 0x10) = 0;
-    *(u16 *) (v1 + 0x12) = 0;
+    ((TcpHeader *) v1)->mSourcePort = send_tcp_inline(socket->mLocalPort);
+    ((TcpHeader *) v1)->mDestPort = send_tcp_inline(socket->mRemotePort);
+    ((TcpHeader *) v1)->mSeqNoHigh = send_tcp_inline(socket->mSeqNo >> 16);
+    ((TcpHeader *) v1)->mSeqNoLow = send_tcp_inline(socket->mSeqNo);
+    ((TcpHeader *) v1)->mAckNoHigh = send_tcp_inline(socket->mAckNo >> 16);
+    ((TcpHeader *) v1)->mAckNoLow = send_tcp_inline(socket->mAckNo);
+    ((TcpHeader *) v1)->mDataOffset = (v2 >> 2) << 4;
+    ((TcpHeader *) v1)->mFlags = flag;
+    ((TcpHeader *) v1)->mWindow = send_tcp_inline(socket->mReceiveBuffer.mSize - socket->mReceiveBufferLength);
+    ((TcpHeader *) v1)->mChecksum = 0;
+    ((TcpHeader *) v1)->mUrgent = 0;
     if (flag & 2) {
-        *(u16 *) (v1 + 0x14) = send_tcp_inline((data_ov004_022f2c7e + 0x2040000u) >> 16);
-        *(u16 *) (v1 + 0x16) = send_tcp_inline(data_ov004_022f2c7e + 0x2040000);
+        ((TcpHeader *) v1)->mMssOptionHigh = send_tcp_inline((data_ov004_022f2c7e + 0x2040000u) >> 16);
+        ((TcpHeader *) v1)->mMssOptionLow = send_tcp_inline(data_ov004_022f2c7e + 0x2040000);
     }
     v5 = calc_checksum_do(v1 - 0xc, v2 + 0xc, 0);
     v4 = invert_checksum((u16) calc_checksum_do(data, length, v5));
-    *(u16 *) (v1 + 0x10) = send_tcp_inline(v4);
+    ((TcpHeader *) v1)->mChecksum = send_tcp_inline(v4);
     send_ip(v1, v2, data, length, socket->mRemoteIp, 6);
     socket->mSeqNo += length;
     if (flag & 3) {

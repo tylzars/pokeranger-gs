@@ -53,14 +53,6 @@ s32 func_02081344(struct Unk02081344 *a0, s32 a1, s32 a2, s32 a3) {
     return func_020815d0(b32, b28, b24);
 }
 
-struct Unk02081344_2 {
-    /* 00 */ struct Unk02081684 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unk02081384_2 {
     /* 00 */ struct Unk02081684B_2 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -77,7 +69,7 @@ struct Unk02081384_2 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk02081344_2 *mUnk_3c;
+    /* 3c */ struct Unk02081344 *mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
 };
@@ -114,7 +106,7 @@ struct Unk02081384Z {
 s32 func_02081604();
 s32 func_02081684();
 
-s32 func_02081384(struct Unk02081384_2 *a0, s32 a1, struct Unk02081344_2 *a2, s32 a3, s32 a4) {
+s32 func_02081384(struct Unk02081384_2 *a0, s32 a1, struct Unk02081344 *a2, s32 a3, s32 a4) {
     s32 *v1;
     s32 v2;
     struct Unk02081384Z sp10;

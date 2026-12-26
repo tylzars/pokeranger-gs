@@ -3,18 +3,14 @@
 #include "types.h"
 
 struct Unk0200b4c0Y;
-struct Unk0200b4c0Z;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk0200b4c0Z {
-    /* 0 */ s32 mUnk_00[4];
-};
-
+// The four elements of a 2x2 matrix, row by row.
 struct Unk0200b4c0Y {
-    /* 0 */ struct Unk0200b4c0Z mUnk_00;
+    /* 0 */ s32 mUnk_00[4];
 };
 
 void func_02070e08(struct Unk0200b4c0Y *a0, struct Unk0200b4c0Y *a1, s32 a2, s32 a3);

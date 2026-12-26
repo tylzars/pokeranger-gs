@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "ov004/code_0226c000.h"
+#include "code_02085854.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,39 +32,12 @@ extern struct AccessPointKeys gAccessPointKeys;
 struct Unkov004_0226f830B;
 struct Unkov004_0226f830;
 struct Unkov004_022ef358;
-struct Unk02067e0c_3;
-struct Unk02085c18_3;
-struct Unkov004_0226f580_3;
 struct Unkov004_0226f1b0D_2;
 struct Unkov004_0226f1b0C_2;
 struct Unkov004_022ef354_2;
 struct Unkov004_0226f1b0E;
 struct Unkov004_0226f1b0F;
 struct Unkov004_0226f680;
-struct Unk02067e0c_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-};
-
-struct Unk02085c18_3 {
-    /* 00 */ struct Unkov004_0226f580_3 *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[0x6];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14[0x20];
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 pad_36[0x2];
-};
-
-struct Unkov004_0226f580_3 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 struct Unkov004_0226f1b0D_2 {
     /* 00 */ u8 pad_00[0x6e];
     /* 6e */ u16 mUnk_6e;
@@ -74,9 +49,9 @@ struct Unkov004_0226f1b0C_2 {
 
 struct Unkov004_022ef354_2 {
     /* 0000 */ u8 pad_00[0xf00];
-    /* 0f00 */ struct Unkov004_0226f580_3 mUnk_f00;
+    /* 0f00 */ struct Unkov004_0226f580 mUnk_f00;
     /* 0f01 */ u8 pad_f01[0x3ff];
-    /* 1300 */ struct Unk02085c18_3 mUnk_1300;
+    /* 1300 */ struct Unk02085c18 mUnk_1300;
     /* 1338 */ u8 pad_1338[0xc];
     /* 1344 */ s32 (*mUnk_1344)();
     /* 1348 */ struct Unkov004_0226f1b0C_2 mUnk_1348;
@@ -88,7 +63,7 @@ struct Unkov004_022ef354_2 {
     /* 1a94 */ u16 mUnk_1a94;
     /* 1a96 */ u16 mUnk_1a96;
     /* 1a98 */ u8 pad_1a98[0x1fe];
-    /* 1c96 */ struct Unk02067e0c_3 mUnk_1c96;
+    /* 1c96 */ struct Unk02067e0c mUnk_1c96;
 };
 
 struct Unkov004_0226f1b0E {
