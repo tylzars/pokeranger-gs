@@ -118,6 +118,7 @@ public:
     /* 0 */ u8 pad_00[0x1b1ac];
 };
 
+extern const struct Unkov030_020d55c4 data_ov030_020d55b8;
 extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
 extern u8 data_ov030_020d59ac[];
 extern u8 data_ov030_020d59bc[];

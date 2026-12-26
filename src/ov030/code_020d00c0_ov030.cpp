@@ -308,6 +308,8 @@ s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1) {
 
 CSignMemoContext::~CSignMemoContext() {}
 
+const struct Unkov030_020d55c4 data_ov030_020d55b8 = {0xfb, 5, 0, 0x25ab};
+
 UnkStruct_020d0958::UnkStruct_020d0958() {
     *(const struct Unkov030_020d55c4 **) this = data_ov030_020d55c4;
 }
@@ -324,21 +326,21 @@ s32 func_ov030_020d0968(u8 *a0, s32 a1) {
         return v1;
     }
     if (func_ov030_020d0968_inline() != 0) {
-        v1 = 0xfb;
+        v1 = data_ov030_020d55b8.mUnk_00;
     }
     return v1;
 }
 
 s32 func_ov030_020d09ac(u8 *a0, s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
-        return 5;
+        return data_ov030_020d55b8.mUnk_04;
     }
     return data_ov030_020d55c4[a1].mUnk_04;
 }
 
 s32 func_ov030_020d0a00(u8 *a0, s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
-        return 0x25ab;
+        return data_ov030_020d55b8.mUnk_0a;
     }
     return data_ov030_020d55c4[a1].mUnk_0a;
 }

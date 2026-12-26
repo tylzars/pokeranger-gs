@@ -120,6 +120,7 @@ _ZN18CSignRegisterSceneD1Ev kind:function(arm,size=0x14) addr:0x020d5488
 _ZN18CSignRegisterSceneD0Ev kind:function(arm,size=0x1c) addr:0x020d549c
 _ZN18CSignRegisterScene8func_v10Ev kind:function(arm,size=0x7c) addr:0x020d54b8
 _ZN18CSignRegisterScene8func_v15Ev kind:function(arm,size=0x84) addr:0x020d5534
+data_ov030_020d55b8 kind:data(any) addr:0x020d55b8
 data_ov030_020d55c4 kind:data(any) addr:0x020d55c4
 data_ov030_020d5738 kind:data(any) addr:0x020d5738
 data_ov030_020d5798 kind:data(any) addr:0x020d5798
