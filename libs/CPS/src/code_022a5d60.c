@@ -2,7 +2,7 @@
 #include "code_022a5554.h"
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 s32 func_ov004_022a5bec(struct HttpsState *a0);
 s32 func_ov004_022a5a44(struct HttpsState *a0, struct CPSCaInfo *a1);

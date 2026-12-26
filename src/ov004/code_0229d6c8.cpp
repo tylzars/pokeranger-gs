@@ -17,11 +17,9 @@
 #include "ov004/code_0229c9f4.h"
 #include "code_02077ebc.h"
 #include "wifi_stack_bridge.h"
-#include "code_022a0814.h"
+#include "tcp_ip_stack.h"
 #include "code_0229f740.h"
 #include "code_022a0358.h"
-#include "tcp_ip_stack.h"
-#include "code_022a4f1c.h"
 #include "access_point_search.h"
 
 #pragma explicit_zero_data on

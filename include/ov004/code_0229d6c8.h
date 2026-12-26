@@ -5,8 +5,7 @@
 #include "code_0229db68.h"
 #include "code_0229de9c.h"
 #include "access_point_search.h"
-#include "code_022a4f1c.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 struct Unkov004_0229c4e8Z;
 struct Unkov004_0229c5e8Z;

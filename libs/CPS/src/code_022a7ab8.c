@@ -3,7 +3,6 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 #include "code_022a74dc.h"
-#include "code_022a4f1c.h"
 #include "tcp_ip_stack.h"
 
 u8 func_ov004_022a719c(CPSSoc *connection);

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0208fc74.h"
+#include "code_0208ec14.h"
 
 #define ISDIGIT(c) (((c) < 0 || (c) >= 128) ? 0 : (data_020a1a6c[c] & 8))
 

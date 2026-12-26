@@ -505,11 +505,10 @@ void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
     m->func_v0(&mUnk_2e4, n, 0, 0);
 }
 
-// non-matching: size
 void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
     CFieldTargetClearState *p;
     s32 v;
-    s32 i;
+    s32 i __attribute__((aligned(4)));
 
     p = (CFieldTargetClearState *) this;
     v = a1 & 6;
@@ -525,10 +524,10 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
                 p->mUnk_2cc = 0x901;
                 func_ov002_020dd648_inline(p->mUnk_78[0], p->mUnk_2cc);
                 func_ov002_020dd648_inline(p->mUnk_29c[0], p->mUnk_2cc);
-                if (p->mUnk_35c >= 0) {
-                    p->mUnk_7ac->mUnk_12c = p->mUnk_2cc;
+                if (p->mUnk_35c < 0) {
+                    func_ov002_020dd648_inline(p->mUnk_7ac, 0x881);
                 } else {
-                    p->mUnk_7ac->mUnk_12c = 0x881;
+                    func_ov002_020dd648_inline(p->mUnk_7ac, p->mUnk_2cc);
                 }
                 p->mUnk_58 = 1;
             }
@@ -548,10 +547,10 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
                         func_ov002_020dd648_inline(p->mUnk_29c[i], p->mUnk_2cc);
                     }
                 }
-                if (p->mUnk_35c >= 0) {
-                    p->mUnk_7ac->mUnk_12c = p->mUnk_2cc;
+                if (p->mUnk_35c < 0) {
+                    func_ov002_020dd648_inline(p->mUnk_7ac, 0x881);
                 } else {
-                    p->mUnk_7ac->mUnk_12c = 0x881;
+                    func_ov002_020dd648_inline(p->mUnk_7ac, p->mUnk_2cc);
                 }
                 p->mUnk_64 = 1;
             }

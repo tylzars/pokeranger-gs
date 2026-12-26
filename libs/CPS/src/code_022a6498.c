@@ -4,7 +4,7 @@
 #include "code_022a8ee4.h"
 #include "string.h"
 #include "code_022a6258.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 void func_ov004_022a6498(u8 *a0, u8 *a1, HttpsState *a2) {
     u8 b0[20];

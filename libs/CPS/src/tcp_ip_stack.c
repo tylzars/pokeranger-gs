@@ -1,17 +1,213 @@
-#include "tcp_ip_stack.h"
 #include "types.h"
-#include "code_022a4f1c.h"
+#include "code_0229dc6c.h"
+#include "code_0229ddb4.h"
+#include "code_02077ebc.h"
 #include "code_02079d64.h"
 #include "code_020776b4.h"
-#include "processor_interrupt_flags_and_halt.h"
-#include "code_02078944.h"
+#include "https_session_upkeep.h"
+#include "code_0207781c.h"
 #include "code_020779a0.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "code_0207755c.h"
+#include "code_022a0358.h"
+#include "code_02077350.h"
+#include "code_02078944.h"
+#include "code_020790cc.h"
+#include "card_rom_backup_access.h"
+#include "tcp_ip_stack.h"
 #include "code_02076f40.h"
-#include "code_022a0814.h"
+#include "code_022a6ef0.h"
+#include "code_020778f0.h"
 #include "code_02274d3c_types.h"
 #include "code_022a7bd8.h"
-#include "code_0207781c.h"
 #include "code_022a8074.h"
+#include "code_0208e2f0.h"
+
+OSThread data_ov004_022f2e24;
+
+u32 data_ov004_022b3040 = 0x10;
+
+u8 data_ov004_022f3cc0[2048];
+
+struct Unkov004_022a03f8S {
+    /* 00 */ struct OSThread *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+};
+
+struct Unkov004_022a03f8T {
+    /* 00 */ u8 pad_00[0x68];
+    /* 68 */ struct Unkov004_022a03f8T *mUnk_68;
+    /* 6c */ u8 pad_6c[0x38];
+    /* a4 */ struct Unkov004_022a03f8S *mUnk_a4;
+};
+
+struct Unkov004_022f2fa4 data_ov004_022f2fa4[8];
+
+// non-matching: sched
+void func_ov004_022a03f8(u32 a0) {
+    BOOL v1;
+    OSThread *v2;
+    struct Unkov004_022a03f8S *v3;
+    s32 i;
+
+    v1 = gSendFailed.mUnk_50 != 0;
+    gSendFailed.mUnk_0c = a0;
+    gSendFailed.mUnk_50 = 0;
+    gSendFailed.mUnk_1c = 0;
+    gSendFailed.mUnk_2c = 0;
+    gSendFailed.mUnk_60 = 0;
+    gSendFailed.mUnk_64 = 0;
+    gSendFailed.mUnk_20 = 0;
+    if (!v1) {
+        return;
+    }
+    MI_CpuFill8(data_ov004_022f2cfc, 0, 0x60);
+    for (v2 = OSi_ThreadInfo.mListHead; v2 != NULL; v2 = v2->mNext) {
+        v3 = v2->mUnk_a4[0];
+        if (v3 != NULL && v3->mUnk_00 != NULL) {
+            if (v3->mUnk_08 != 10 && v3->mUnk_08 != 11) {
+                v3->mUnk_08 = 0;
+            }
+            if (v3->mUnk_04 != 0) {
+                v3->mUnk_04 = 0;
+                OS_WakeupThreadDirect(v3->mUnk_00);
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        if (data_ov004_022f2fa4[i].mUnk_04 != 0) {
+            gSendFailed.mUnk_40(data_ov004_022f2fa4[i].mUnk_34);
+            data_ov004_022f2fa4[i].mUnk_04 = 0;
+        }
+    }
+    CPSi_SslCleanup();
+}
+
+void func_ov004_022a04fc(void) {
+    s32 v1;
+
+    v1 = gSendFailed.mUnk_24;
+    if (v1 == 0) {
+        func_0207781c();
+        return;
+    }
+    func_020779a0(v1);
+}
+
+void func_ov004_022a0524(void) {}
+
+s32 func_ov004_022a0528(void) {
+    return 1;
+}
+
+extern u8 data_ov004_022f3cc0[];
+
+void func_ov004_022a0530(struct Unk022a0530 *a0) {
+    func_02000b9c(BuildInfo.mSsl + 0xc);
+    if (a0->mUnk_14 != 0) {
+        gSendFailed.mUnk_68[0] = a0->mUnk_14;
+        gSendFailed.mUnk_68[1] = 0x5d588b656c078965ULL;
+        gSendFailed.mUnk_68[2] = 0x269ec3;
+    } else {
+        gSendFailed.mUnk_68[0] = OS_GetTick();
+        gSendFailed.mUnk_68[1] = 0x5d588b656c078965ULL;
+        gSendFailed.mUnk_68[2] = 0x269ec3;
+    }
+    if (a0->mUnk_04 != 0 && a0->mUnk_08 != 0) {
+        gSendFailed.mUnk_14 = (void *(*) (u32)) a0->mUnk_04;
+        gSendFailed.mUnk_40 = (void (*)(void *)) a0->mUnk_08;
+    } else {
+        gSendFailed.mUnk_14 = (void *(*) (u32)) func_ov004_022a0524;
+        gSendFailed.mUnk_40 = (void (*)(void *)) func_ov004_022a0524;
+    }
+    gSendFailed.mUnk_10 = a0->mUnk_00;
+    if (a0->mUnk_24 != 0) {
+        gSendFailed.mUnk_02 = a0->mUnk_24;
+    } else {
+        gSendFailed.mUnk_02 = 0x5b4;
+    }
+    gSendFailed.mUnk_34 = a0->mUnk_28;
+    gSendFailed.mUnk_24 = a0->mUnk_2c;
+    if (a0->mUnk_0c != 0) {
+        gSendFailed.mUnk_18 = (void (*)(void)) a0->mUnk_0c;
+    } else {
+        gSendFailed.mUnk_18 = (void (*)(void)) func_ov004_022a0524;
+    }
+    if (a0->mUnk_10 != 0) {
+        gSendFailed.mUnk_48 = (u32(*)(void)) a0->mUnk_10;
+    } else {
+        gSendFailed.mUnk_48 = (u32(*)(void)) func_ov004_022a0528;
+    }
+    gSendFailed.mUnk_58 = (u8 *) a0->mUnk_1c;
+    gSendFailed.mUnk_5c = a0->mUnk_20;
+    gSendFailed.mUnk_30 = 0;
+    gSendFailed.mUnk_28 = 0;
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    gSendFailed.mUnk_08 = (u32) ((gSendFailed.mUnk_68[0] >> 32) * 0xf88 >> 32) + 0x400;
+    OS_GetMacAddress(CPSMyMac);
+    gSendFailed.mUnk_01 = 0;
+    OS_CreateThread((OSThread *) &gTcpipThread, (void (*)(void *)) tcpip, 0, &gRandomByteStateMixed, 0x800,
+                    data_ov004_022b3040);
+    OS_CreateThread(&data_ov004_022f2e24, (void (*)(void *)) func_ov004_022a3f04, 0, data_ov004_022f3cc0, 0x800,
+                    data_ov004_022b3040);
+    OS_WakeupThreadDirect((OSThread *) &gTcpipThread);
+    OS_WakeupThreadDirect(&data_ov004_022f2e24);
+}
+
+s32 func_ov004_022a076c(void) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    v1 = OS_DisableInterrupts();
+    v2 = OS_IsThreadTerminated(&data_ov004_022f2e24);
+    if (v2 == 0) {
+        v3 = gSendFailed.mUnk_44;
+        if (v3 == 0) {
+            gSendFailed.mUnk_44 = 1;
+            OS_WakeupThreadDirect(&data_ov004_022f2e24);
+        }
+    }
+    OS_RestoreInterrupts(v1);
+    return v2;
+}
+
+void func_ov004_022a07bc(s32 (*a0)()) {
+    gSendFailed.mUnk_3c = (void (*)(void)) a0;
+}
+
+struct Unk02077058_4 {
+    /* 00 */ struct Unk020cfca8 *mUnk_00;
+    /* 04 */ struct Unk020cfca8 *mUnk_04;
+};
+
+struct Unk0208bdf4 {
+    /* 00 */ struct Unk0208bdf4 *mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ s32 (*mUnk_08)();
+    /* 0c */ s32 (*mUnk_0c)();
+    /* 10 */ struct Unk0208bb94B *mUnk_10;
+    /* 14 */ struct Unk0208bb94 *mUnk_14;
+};
+
+void func_ov004_022a07cc(void) {
+    ((s32(*)()) func_ov004_022a076c)();
+    OS_JoinThread(&data_ov004_022f2e24);
+    func_0207755c((OSThread *) &gTcpipThread);
+    gSendFailed.mUnk_54 = 0;
+    ((s32(*)()) func_ov004_022a03f8)(0);
+    gSendFailed.mUnk_58 = 0;
+    gSendFailed.mUnk_5c = 0;
+}
+
+OSThread gTcpipThread;
+
+void func_ov004_022a0814(s32 a0) {
+    data_ov004_022b3040 = a0;
+    OS_SetThreadPriority(&gTcpipThread, a0);
+    OS_SetThreadPriority(&data_ov004_022f2e24, a0);
+}
 
 u32 calc_checksum_do(const void *buffer, u32 length, u32 sum) {
     const u8 *bytes = buffer;
@@ -2634,7 +2830,7 @@ void func_ov004_022a3e24(void) {
 }
 
 void func_ov004_022a0f64(u32 a0);
-s32 func_ov004_022a03f8();
+void func_ov004_022a03f8(u32 a0);
 
 u8 data_ov004_022f31a8[42];
 u8 data_ov004_022f3328[2456];
@@ -3268,4 +3464,484 @@ u8 *dns_skipname(u8 *name) {
         labelLength = *name++;
     }
     return name;
+}
+
+struct Unkov004_022a4b40Z {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 mUnk_0c[0x30];
+};
+
+void func_ov004_022a04fc(void);
+
+static inline u16 func_ov004_022a4b40_swap16(u16 a) {
+    return (u16) ((a >> 8) | (a << 8));
+}
+
+static inline u16 func_ov004_022a4b40_read16(const u8 *p) {
+    return (u16) ((p[0] << 8) | p[1]);
+}
+
+static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
+    return (u32) (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
+}
+
+s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
+    struct Unkov004_022a4b40Z packet;
+    u32 len;
+    u8 *label;
+    u8 *p;
+    s32 n;
+    s32 c;
+    s32 state;
+    s32 start;
+
+    packet.mUnk_00 = func_ov004_022a4b40_swap16(a2);
+    if (a1 != 0x20) {
+        packet.mUnk_02 = 1;
+    } else {
+        packet.mUnk_02 = 0x1001;
+    }
+    packet.mUnk_04 = 0x100;
+    packet.mUnk_06 = 0;
+    packet.mUnk_08 = 0;
+    packet.mUnk_0a = 0;
+    label = packet.mUnk_0c;
+    p = label + 1;
+    n = len = 0;
+    while ((c = *a0++) != 0) {
+        if (c != '.') {
+            if (p - (u8 *) &packet >= 60) {
+                return -1;
+            }
+            n = ++len;
+            *p++ = c;
+        } else {
+            *label = n;
+            label = p++;
+            n = len = 0;
+        }
+    }
+    *label = len;
+    *p++ = 0;
+    *p++ = a1 >> 8;
+    *p++ = a1;
+    *p++ = 0;
+    *p++ = 1;
+    func_ov004_022a3d1c(&packet, p - (u8 *) &packet);
+    state = 0;
+    start = OS_GetTick() >> 16;
+    while (gSendFailed.mUnk_48() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < 15) {
+        const u8 *msg;
+
+        if (func_ov004_022a3db4() == 0) {
+            func_ov004_022a04fc();
+            continue;
+        }
+        msg = func_ov004_022a3814(&len);
+        if (len > 12 && a2 == func_ov004_022a4b40_swap16(*(u16 *) msg)) {
+            s32 code = msg[3] & 0xf;
+
+            if (code == 3) {
+                state = -1;
+            } else if (code == 0) {
+                s32 count = (u16) (msg[5] | (msg[4] << 8));
+                const u8 *end = msg + len;
+                const u8 *q = msg + 12;
+
+                while (count-- != 0) {
+                    q = dns_skipname(q) + 4;
+                }
+                while (q < end) {
+                    u32 size;
+
+                    q = dns_skipname(q);
+                    size = func_ov004_022a4b40_read16(q + 8);
+                    if (a1 == func_ov004_022a4b40_read16(q)) {
+                        if (a1 != 12) {
+                            const u8 *hi = q + 6;
+                            const u8 *lo = q + 8;
+
+                            state = (u32) (func_ov004_022a4b40_read16(hi + size) << 16) |
+                                    func_ov004_022a4b40_read16(lo + size);
+                        } else if (size > a4) {
+                            state = 2;
+                        } else {
+                            MI_CpuCopy8(q + 10, a3, size);
+                            state = 1;
+                        }
+                        break;
+                    }
+                    q += size + 10;
+                }
+            }
+        }
+        CPS_SocConsume(len);
+    }
+    return state;
+}
+
+s32 func_ov004_022a4de8(u8 *a0, u8 **a1) {
+    s32 v1;
+    u32 v2;
+
+    *a1 = a0;
+    v1 = 0;
+    while (TRUE) {
+        v2 = (*a0 - 0x30) & 0xff;
+        if (v2 <= 9) {
+            v1 = v2 + v1 * 0xa;
+            a0++;
+            *a1 = a0;
+            continue;
+        }
+        break;
+    }
+    return v1;
+}
+
+s32 func_ov004_022a4e1c(u8 *a0, u32 *a1) {
+    u32 v1;
+    u32 v2;
+    s32 v3;
+    u8 *b0;
+
+    v1 = 0;
+    for (v3 = 0; v3 < 4; v3++) {
+        v1 <<= 8;
+        v2 = func_ov004_022a4de8(a0, &b0);
+        if (a0 == b0) {
+            return FALSE;
+        }
+        a0 = b0;
+        if (v2 > 0xff || (v3 != 3 && (a0++, *b0 != '.')) || (v3 == 3 && *a0 != 0)) {
+            return FALSE;
+        }
+        v1 |= v2;
+    }
+    *a1 = v1;
+    return TRUE;
+}
+
+s32 func_ov004_022a4eb8(const u8 *a0, s32 a1, s32 a2) {
+    s32 v1;
+
+    if (a1 == 0) {
+        return -1;
+    }
+    CPS_SocUse();
+    CPS_SocDatagramMode();
+    func_ov004_022a3454(0, 0x35, a1);
+    v1 = ((s32(*)()) func_ov004_022a4b40)(a0, 1, a2, 0, 0);
+    CPS_SocRelease();
+    return v1;
+}
+
+u32 CPSDnsIp[2];
+
+struct Unkov004_022f2d06_18 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x6];
+    /* 08 */ struct Unkov004_022f2d06_18 *mUnk_08;
+};
+
+struct Unkov004_022a8f38_3 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u8 mUnk_1c[0x4];
+};
+
+struct Unkov004_022a866c_3 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 mUnk_18[0x4];
+};
+
+struct Unkov004_022a6e84_2 {
+    /* 000 */ struct Unk020c6594 *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 mUnk_08;
+    /* 009 */ u8 mUnk_09;
+    /* 00a */ u16 mUnk_0a;
+    /* 00c */ struct Unkov004_022a6e84_2 *mUnk_0c;
+    /* 010 */ u8 pad_10[0x8];
+    /* 018 */ u16 mUnk_18;
+    /* 01a */ u16 mUnk_1a;
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ s32 mUnk_20;
+    /* 024 */ u8 pad_24[0x8];
+    /* 02c */ u16 mUnk_2c;
+    /* 02e */ u16 mUnk_2e;
+    /* 030 */ u8 mUnk_30;
+    /* 031 */ u8 mUnk_31;
+    /* 032 */ u16 mUnk_32;
+    /* 034 */ u8 mUnk_34[0x4];
+    /* 038 */ s32 mUnk_38;
+    /* 03c */ s32 mUnk_3c;
+    /* 040 */ s32 mUnk_40;
+    /* 044 */ s32 mUnk_44;
+    /* 048 */ u8 pad_48[0xc];
+    /* 054 */ u8 mUnk_54[0x8];
+    /* 05c */ s32 mUnk_5c;
+    /* 060 */ s32 mUnk_60;
+    /* 064 */ u8 pad_64[0x10];
+    /* 074 */ u8 mUnk_74[0x160];
+    /* 1d4 */ s32 mUnk_1d4;
+    /* 1d8 */ u8 pad_1d8[0x10c];
+    /* 2e4 */ u8 mUnk_2e4[0x8];
+    /* 2ec */ u8 mUnk_2ec;
+    /* 2ed */ u8 pad_2ed[0x5b];
+    /* 348 */ struct Unkov004_022a8f38_3 mUnk_348;
+    /* 368 */ u8 pad_368[0x3c];
+    /* 3a4 */ u8 mUnk_3a4[0x58];
+    /* 3fc */ struct Unkov004_022a866c_3 mUnk_3fc;
+    /* 418 */ u8 pad_418[0x3c];
+    /* 454 */ u8 mUnk_454;
+    /* 455 */ u8 mUnk_455;
+    /* 456 */ u8 mUnk_456;
+    /* 457 */ u8 pad_457[0x1];
+    /* 458 */ s32 mUnk_458;
+    /* 45c */ s32 mUnk_45c;
+    /* 460 */ struct Unkov004_022a5554B *mUnk_460;
+    /* 464 */ struct Unkov004_022a5554B *mUnk_464;
+    /* 468 */ u8 mUnk_468[0x14];
+    /* 47c */ s32 mUnk_47c;
+    /* 480 */ u8 mUnk_480[0x4];
+    /* 484 */ s32 mUnk_484;
+    /* 488 */ struct Unkov004_022a5554B *mUnk_488;
+    /* 48c */ s32 mUnk_48c;
+    /* 490 */ struct Unkov004_022a5554B *mUnk_490;
+    /* 494 */ u8 mUnk_494[0x100];
+    /* 594 */ u32 mUnk_594;
+    /* 598 */ u8 mUnk_598[0x8];
+    /* 5a0 */ s32 mUnk_5a0;
+    /* 5a4 */ struct Unkov004_022a5554B *mUnk_5a4;
+    /* 5a8 */ s32 mUnk_5a8;
+    /* 5ac */ u8 mUnk_5ac;
+    /* 5ad */ u8 mUnk_5ad;
+    /* 5ae */ u8 mUnk_5ae;
+    /* 5af */ u8 mUnk_5af;
+    /* 5b0 */ u8 mUnk_5b0;
+    /* 5b1 */ u8 pad_5b1[0xff];
+    /* 6b0 */ u8 mUnk_6b0;
+    /* 6b1 */ u8 pad_6b1[0xff];
+    /* 7b0 */ u8 mUnk_7b0[80];
+    /* 800 */ s32 mUnk_800;
+    /* 804 */ struct Unkov004_022a5d60 *mUnk_804;
+    /* 808 */ s32 mUnk_808;
+    /* 80c */ s32 mUnk_80c;
+    /* 810 */ s32 (*mUnk_810)();
+    /* 814 */ s32 **mUnk_814;
+    /* 818 */ s32 mUnk_818;
+    /* 81c */ s32 mUnk_81c;
+    /* 820 */ u8 pad_820[0x4];
+    /* 824 */ struct Unkov004_022a6a50 *mUnk_824;
+    /* 828 */ s32 mUnk_828;
+    /* 82c */ s32 mUnk_82c;
+};
+
+struct Unkov004_02291f80_7 {
+    /* 00 */ u8 pad_00[0x6];
+    /* 06 */ u8 mUnk_06[1];
+};
+
+struct Unkov004_022afdecB_8 {
+    /* 00 */ struct Unkov004_02291ae4B *mUnk_00;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x6];
+};
+
+struct Unkov004_02291ae4_8 {
+    /* 00 */ struct Unkov004_022afdecB_8 mUnk_00;
+};
+
+struct Unk02078118_8 {
+    /* 000 */ u8 pad_00[0x300];
+    /* 300 */ struct Unkov004_02291f80_7 mUnk_300;
+    /* 307 */ u8 pad_307[0x69];
+    /* 370 */ s32 (*mUnk_370)();
+    /* 374 */ struct Unkov004_02291ae4_8 mUnk_374;
+    /* 384 */ u8 pad_384[0x4];
+    /* 388 */ u8 mUnk_388[0x9];
+    /* 391 */ u8 mUnk_391;
+    /* 392 */ u8 pad_392[0x2];
+    /* 394 */ u8 mUnk_394[0x24];
+    /* 3b8 */ u16 mUnk_3b8;
+    /* 3ba */ u8 pad_3ba[0x7ce];
+    /* b88 */ s64 mUnk_b88;
+    /* b90 */ s32 mUnk_b90;
+    /* b94 */ u8 mUnk_b94;
+    /* b95 */ u8 mUnk_b95;
+    /* b96 */ u8 pad_b96[0x2];
+};
+
+struct HttpsEntry gHttpsEntries[4];
+
+u32 func_ov004_022a4f1c(const char *name) {
+    u32 v3;
+    u8 v1[2];
+    u16 v2[2];
+    s32 v4;
+    s32 v5;
+
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    v2[0] = ((gSendFailed.mUnk_68[0] >> 32) * 0x10000) >> 32;
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    v2[1] = ((gSendFailed.mUnk_68[0] >> 32) * 0x10000) >> 32;
+    if (func_ov004_022a4e1c((u8 *) name, &v3) != 0) {
+        return v3;
+    }
+    v1[0] = 1;
+    v1[1] = 1;
+    for (v4 = 0; v4 < 3; v4++) {
+        for (v5 = 0; v5 < 2; v5++) {
+            if (v1[v5] != 0) {
+                v3 = func_ov004_022a4eb8((const u8 *) name, CPSDnsIp[v5], v2[v5]);
+                if (v3 != 0 && v3 != -1) {
+                    goto done;
+                }
+                if (v3 == -1) {
+                    v1[v5] = 0;
+                }
+            }
+        }
+    }
+done:
+    if (v3 == -1) {
+        v3 = 0;
+    }
+    return v3;
+}
+
+void func_ov004_022a5054(struct Unkov004_022a6e84_2 *a0) {
+    s32 v3;
+    s32 v2;
+    struct HttpsEntry *v1;
+
+    v2 = OS_DisableInterrupts();
+    v3 = 0;
+    v1 = gHttpsEntries;
+    a0->mUnk_30 = 0;
+    for (; v3 < 4; v3++) {
+        if (v1->mInUse != 0 && v1->mRemoteIp == 0 && v1->mRemotePort == 0 && memcmp(v1, a0->mUnk_74, 0x20) == 0) {
+            MI_CpuCopy8(v1->mMasterSecret, a0, 0x30);
+            a0->mUnk_30 = 1;
+            break;
+        }
+        v1++;
+    }
+    OS_RestoreInterrupts(v2);
+}
+
+struct Unkov004_022a50e8_2 {
+    /* 000 */ u8 pad_00[0x30];
+    /* 030 */ u8 mUnk_30;
+    /* 031 */ u8 pad_31[0x3];
+    /* 034 */ u8 mUnk_34;
+    /* 035 */ u8 mUnk_35;
+    /* 036 */ u8 mUnk_36;
+    /* 037 */ u8 mUnk_37;
+    /* 038 */ u8 mUnk_38;
+    /* 039 */ u8 pad_39[0x3b];
+    /* 074 */ u8 mUnk_74[0x3e1];
+    /* 455 */ u8 mUnk_455;
+};
+
+void func_ov004_022a50e8(struct Unkov004_022a50e8_2 *a0, s32 a1, s32 a2) {
+    s32 v2;
+    struct HttpsEntry *v1;
+    s32 v3;
+
+    v2 = OS_DisableInterrupts();
+    v3 = 0;
+    v1 = gHttpsEntries;
+    a0->mUnk_30 = 0;
+    for (; v3 < 4; v3++) {
+        if (v1->mInUse != 0 && v1->mRemoteIp == a1 && v1->mRemotePort == a2) {
+            MI_CpuCopy8(v1, a0->mUnk_74, 0x20);
+            MI_CpuCopy8(v1->mMasterSecret, a0, 0x30);
+            v1->mLastUseTime = OS_GetTick() >> 16;
+            a0->mUnk_30 = 1;
+            break;
+        }
+        v1++;
+    }
+    OS_RestoreInterrupts(v2);
+}
+
+void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
+    s64 v2;
+    struct HttpsEntry *v3;
+    s32 v5;
+    u32 v4;
+    struct HttpsEntry *v6;
+    s32 v7;
+    s32 v8;
+    u32 v9;
+
+    s32 v1 = OS_DisableInterrupts();
+    v2 = OS_GetTick();
+    v3 = gHttpsEntries;
+    v4 = 0;
+    v5 = 0;
+    v6 = v3;
+    v7 = (s32) (v2 >> 16);
+    do {
+        v8 = v6->mInUse;
+        if (v8 != 0 && a1 != 0 && a1 == v6->mRemoteIp && a2 != 0 && a2 == v6->mRemotePort) {
+            v3 = v6;
+            break;
+        }
+        if (v4 != -1) {
+            if (v8 == 0) {
+                v4 = -1;
+                v3 = v6;
+            } else {
+                v9 = ((s32) (v2 >> 16)) - v6->mLastUseTime;
+                if (v9 > v4) {
+                    v4 = v9;
+                    v3 = v6;
+                }
+            }
+        }
+        v5++;
+        v6++;
+    } while (v5 < 4);
+    MI_CpuCopy8(a0 + 0x74, v3, 0x20);
+    MI_CpuCopy8(a0, v3->mMasterSecret, 0x30);
+    v3->mLastUseTime = v7;
+    v3->mInUse = 1;
+    v3->mRemoteIp = a1;
+    v3->mRemotePort = a2;
+    OS_RestoreInterrupts(v1);
+}
+
+s32 func_ov004_022a5274(s32 a0) {
+    s32 v3;
+    s32 v2;
+    struct HttpsEntry *v1;
+
+    v2 = OS_DisableInterrupts();
+    v1 = gHttpsEntries;
+    for (v3 = 0; v3 < 4; v3++, v1++) {
+        if (v1->mInUse != 0 && memcmp(v1, a0 + 0x74, 0x20) == 0) {
+            v1->mInUse = 0;
+            break;
+        }
+    }
+    return OS_RestoreInterrupts(v2);
 }

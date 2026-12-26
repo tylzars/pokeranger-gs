@@ -19,7 +19,7 @@
 #include "mi_memory.h"
 #include "code_02081170.h"
 #include "code_02085554.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 struct Unkov004_022b17c4 data_ov004_022b17c4 = {{{0, 0, 0, 1},
                                                  (s32(*)(...)) func_ov004_02278b14,

@@ -7,7 +7,7 @@
 #include "code_022a5324.h"
 #include "code_022a9900.h"
 #include "code_022a74dc.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 struct Unkov004_022f2d06_4 {
     /* 00 */ u16 mUnk_00;

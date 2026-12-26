@@ -933,7 +933,6 @@ void func_ov002_020de528(struct Unkov002_020de528 *a0) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs
 struct Unk020de5fcPos {
     s32 x, y;
 };
@@ -971,7 +970,9 @@ struct Unk020de5fcThis {
     u8 pad574[0x238];
     struct Unk020de5fcObj *mUnk_7ac;
 };
-static inline void run020de5fc(struct Unk020de5fcThis *t, struct Unk020de5fcSub *s) {
+void func_ov002_020de5fc(s32 a0) {
+    struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
+    struct Unk020de5fcSub *s = &t->mUnk_350;
     struct Unk020de5fcPos pos = *t->mUnk_7ac->v11();
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -980,13 +981,8 @@ static inline void run020de5fc(struct Unk020de5fcThis *t, struct Unk020de5fcSub 
         }
         s->el[i].p2 = pos;
     }
-    s->mUnk_38 = 0;
+    t->mUnk_350.mUnk_38 = 0;
     t->mUnk_56c = pos;
-}
-// non-matching: sched
-void func_ov002_020de5fc(s32 a0) {
-    struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
-    run020de5fc(t, (struct Unk020de5fcSub *) ((u8 *) t + 0x350));
 }
 
 struct Unkov002_020de6a4_2 {

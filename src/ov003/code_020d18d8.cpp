@@ -1877,7 +1877,7 @@ static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline(Unkov003_0211
     return 0;
 }
 
-// non-matching: regs, sched
+// non-matching: sched, regs
 void CCaptureContext::func_ov003_020d3a5c() {
     if (!::func_ov003_020d40cc(this)) {
         return;
@@ -1898,9 +1898,8 @@ void CCaptureContext::func_ov003_020d3a5c() {
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_09 = func_ov003_020d52bc((Unkov003_020d52bc *) ((u8 *) this + 0x60));
-        s32 count = c->mUnk_8a;
         d->mUnk_0a = p->mUnk_8c;
-        d->mUnk_0c = count;
+        d->mUnk_0c = c->mUnk_8a;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
             d->mUnk_10[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
         }
@@ -1909,10 +1908,9 @@ void CCaptureContext::func_ov003_020d3a5c() {
         d->mUnk_05 = c->mUnk_75;
         d->mUnk_06 = v->func_v4();
         d->mUnk_07 = v->func_v6();
-        s32 count = c->mUnk_8a;
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
-        d->mUnk_0c = count;
+        d->mUnk_0c = c->mUnk_8a;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
             d->mUnk_10[i] = 0;
         }

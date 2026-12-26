@@ -191,11 +191,6 @@ struct Unkov003_0210ef20X {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov003_0210f6b0(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 s32 CSkyEnemyObjectManage::func_v8() {
     return (s32) new CSkyEnemyObject;
 }

@@ -1130,23 +1130,22 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, sched
 void CFieldUpperNormal::func_ov002_02107f5c() {
     CFieldContext *v1;
     struct Unk0201a5f8Z *v3;
-    s32 v2;
-    s32 v7;
+    s32 i;
+    s32 count;
     CFieldActor *v12;
     s32 v13;
     s32 v14;
     struct CFieldActorManage *v5;
     struct Unk0201a5f8Z *v15;
     s32 v18;
-    s32 v17;
+    s32 v2;
     struct Unk0201a5f8Z *v20;
     u32 v10;
-    s32 count;
-    s32 i;
+    s32 v7;
+    s32 v17;
 
     s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
     v2 = mUnk_08.mUnk_27c[1].mUnk_fe0;
@@ -1182,8 +1181,10 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
             v15 = func_0201a5f8((struct Unk0201a5f8Y *) v2, sp10[v10]);
             s32 x = v12->func_v11()->mUnk_00;
             s32 y = v12->func_v11()->mUnk_04;
-            v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec + v3->mUnk_14;
-            v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0 + v3->mUnk_18;
+            v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
+            v17 += v3->mUnk_14;
+            v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0;
+            v18 += v3->mUnk_18;
             if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
                 v15->mUnk_04 = 1;
                 func_0201a96c((struct Unk02016fb8X *) v15, v14);

@@ -19,7 +19,7 @@
 #include "mi_memory.h"
 #include "code_02081170.h"
 #include "code_02085554.h"
-#include "code_022a4f1c.h"
+#include "tcp_ip_stack.h"
 
 struct Unkov004_022b1830 data_ov004_022b1830[12] = {{1, 2},        {2, 4},        {4, 0xb},      {8, 0xc},
                                                     {0x10, 0x12},  {0x20, 0x16},  {0x40, 0x18},  {0x80, 0x24},

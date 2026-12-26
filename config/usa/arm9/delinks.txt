@@ -2807,6 +2807,7 @@ libs/NitroSDK/card/src/code_02083090.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020830cc.c:
     .text       start:0x020830cc end:0x020832ec
+    .bss        start:0x020c8640 end:0x020c8cc0
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020832ec.c:
@@ -3344,29 +3345,9 @@ libs/msl/src/printf.c:
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208ec14.c:
-    complete
-    .text       start:0x0208ec14 end:0x0208ef10
-    .exceptix   start:0x02095764 end:0x02095770
-
-// provisional: file name and boundaries
-libs/msl/src/printf_wide.c:
-    .text       start:0x0208ef10 end:0x0208f3ec
-    .exceptix   start:0x02095770 end:0x0209577c
-
-// provisional: file name and boundaries
-libs/msl/src/code_0208f3ec.c:
-    complete
-    .text       start:0x0208f3ec end:0x0208f510
-
-// provisional: file name and boundaries
-libs/msl/src/code_0208f510.c:
-    .text       start:0x0208f510 end:0x0208fc74
-
-// provisional: file name and boundaries
-libs/msl/src/code_0208fc74.c:
-    .text       start:0x0208fc74 end:0x02090508
+    .text       start:0x0208ec14 end:0x02090508
     .exception  start:0x02095624 end:0x0209562c
-    .exceptix   start:0x02095788 end:0x020957ac
+    .exceptix   start:0x02095764 end:0x020957ac
 
 // provisional: file name and boundaries
 libs/msl/src/code_02090620.c:

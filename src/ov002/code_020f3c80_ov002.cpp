@@ -274,7 +274,11 @@ static inline s32 width020f4380(struct Unk0205f2b4 *c) {
 static inline s32 height020f4380(struct Unk0205f2b4 *c) {
     return c->mUnk_11 << 0xc;
 }
-// non-matching: regs, order
+static inline void setArea020f4380(struct Unk0200327cB *area, s32 *depth, const struct Unk020f4380Box &box, s32 d) {
+    *(struct Unk020f4380Box *) area = box;
+    *depth = d;
+}
+// non-matching: regs
 s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     s32 v1;
     s32 v2;
@@ -320,14 +324,13 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk0205f2b4 *size = mUnk_920;
     box.h = height020f4380(size);
     box.w = width020f4380(size);
-    s32 y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - height020f4380(size) / 2;
-    s32 x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - width020f4380(mUnk_920) / 2;
+    s32 y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
+    struct Unk0205f2b4 *s2 = mUnk_920;
+    s32 x = func_v11()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
     box.y = y;
     box.x = x;
-    *(struct Unk020f4380Box *) &mUnk_820 = box;
-    mUnk_834 = mUnk_920->mUnk_0d;
-    *(struct Unk020f4380Box *) &mUnk_840 = box;
-    mUnk_854 = mUnk_920->mUnk_0d;
+    setArea020f4380(&mUnk_820, &mUnk_834, box, s2->mUnk_0d);
+    setArea020f4380(&mUnk_840, &mUnk_854, box, mUnk_920->mUnk_0d);
     struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_120;
     if (func_02003228(pos.x - func_v11()->mUnk_00) < 0xc0000) {
         if (func_02003228(pos.y - func_v11()->mUnk_04) < 0xa0000) {
