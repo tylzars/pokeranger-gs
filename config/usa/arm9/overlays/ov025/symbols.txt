@@ -169,5 +169,5 @@ data_ov025_020d2b00 kind:bss addr:0x020d2b00
 @2859 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss addr:0x020d2ef0
-@3945 kind:bss addr:0x020d2f10 local
+@4321 kind:bss addr:0x020d2f10 local
 data_ov025_020d2f1c kind:bss addr:0x020d2f1c

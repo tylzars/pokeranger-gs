@@ -6,22 +6,5 @@
 
 // provisional: file name and boundaries
 src/ov016/code_020d00c0_ov016.cpp:
-    .text       start:0x020d00c0 end:0x020d034c
-    .data       start:0x020d209c end:0x020d20f0
-
-// provisional: file name and boundaries
-src/ov016/code_020d034c.cpp:
-    .text       start:0x020d034c end:0x020d0ae0
-
-// provisional: file name and boundaries
-src/ov016/code_020d0ae0.cpp:
-    .text       start:0x020d0ae0 end:0x020d0b0c
-
-// provisional: file name and boundaries
-src/ov016/code_020d0b0c.cpp:
-    .text       start:0x020d0b0c end:0x020d19b0
-
-// provisional: file name and boundaries
-src/ov016/code_020d19b0_ov016.cpp:
-    .text       start:0x020d19b0 end:0x020d1ee0
-    .data       start:0x020d2104 end:0x020d21a0
+    .text       start:0x020d00c0 end:0x020d1ee0
+    .data       start:0x020d209c end:0x020d21a0

@@ -30,18 +30,18 @@ _ZN18CStylerCustomScene19func_ov018_020d3898Ev kind:function(arm,size=0x6d8) add
 _ZN18CStylerCustomScene19func_ov018_020d3f70Ei kind:function(arm,size=0x5c) addr:0x020d3f70
 _ZN18CStylerCustomScene19func_ov018_020d3fccEv kind:function(arm,size=0x24) addr:0x020d3fcc
 _ZN18CStylerCustomScene19func_ov018_020d3ff0Ev kind:function(arm,size=0x1118) addr:0x020d3ff0
-@5745 kind:data(any) addr:0x020d5108 local
-@5743 kind:data(any) addr:0x020d5114 local
-@5738 kind:data(any) addr:0x020d5120 local
-@5484 kind:data(any) addr:0x020d5130 local
-@5410 kind:data(any) addr:0x020d51a0 local
-@5543 kind:data(any) addr:0x020d5220 local
-@5785 kind:data(any) addr:0x020d5320 local
-@5379 kind:data(any) addr:0x020d5454 local
-@5386 kind:data(any) addr:0x020d56bc local
+@5655 kind:data(any) addr:0x020d5108 local
+@5653 kind:data(any) addr:0x020d5114 local
+@5648 kind:data(any) addr:0x020d5120 local
+@5394 kind:data(any) addr:0x020d5130 local
+@5320 kind:data(any) addr:0x020d51a0 local
+@5453 kind:data(any) addr:0x020d5220 local
+@5695 kind:data(any) addr:0x020d5320 local
+@5289 kind:data(any) addr:0x020d5454 local
+@5296 kind:data(any) addr:0x020d56bc local
 _ZTI18CStylerCustomScene kind:data(any) addr:0x020d5940 weak
-__FUNCTION__$5209 kind:data(any) addr:0x020d594c local
+__FUNCTION__$5119 kind:data(any) addr:0x020d594c local
 _ZTS18CStylerCustomScene kind:data(any) addr:0x020d595c weak
 _ZTV18CStylerCustomScene kind:data(any) addr:0x020d5974
 data_ov018_020d597c kind:data(any) addr:0x020d597c
-@6630 kind:data(any) addr:0x020d59b4 local
+@6540 kind:data(any) addr:0x020d59b4 local

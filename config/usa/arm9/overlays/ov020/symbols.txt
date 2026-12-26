@@ -30,10 +30,10 @@ data_ov020_020d2638 kind:data(any) addr:0x020d2638 ambiguous
 @2985 kind:data(any) addr:0x020d2678 local
 data_ov020_020d276c kind:data(any) addr:0x020d276c
 _ZTI15CNameEntryScene kind:data(any) addr:0x020d2b40 weak
-__FUNCTION__$3512 kind:data(any) addr:0x020d2b4c local
+__FUNCTION__$4037 kind:data(any) addr:0x020d2b4c local
 _ZTS15CNameEntryScene kind:data(any) addr:0x020d2b5c weak
 _ZTV15CNameEntryScene kind:data(any) addr:0x020d2b70
 data_ov020_020d2b78 kind:data(any) addr:0x020d2b78
 data_ov020_020d2b90 kind:data(any) addr:0x020d2b90 ambiguous
-@3627 kind:data(any) addr:0x020d2bb0 local
-@3217 kind:data(byte[8]) addr:0x020d2bc4 local
+@4971 kind:data(any) addr:0x020d2bb0 local
+@5369 kind:data(byte[8]) addr:0x020d2bc4 local

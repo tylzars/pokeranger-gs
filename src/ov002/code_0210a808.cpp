@@ -39,6 +39,18 @@
 #include "ov002/code_020d6408_types.h"
 #include "registers.h"
 #include "ov002/code_02105db8.h"
+#include "types.h"
+#include "main/code_02028e3c.h"
+#include "main/code_02022000.h"
+#include "main/code_020422a4.h"
+#include "ov002/code_020f489c.h"
+#include "ov002/code_0210bb3c_ov002.h"
+#include "ov002/code_0210e584.h"
+#include "main/code_0204d88c.h"
+#include "main/code_0204ac88.h"
+#include "code_02094ec4.h"
+#include "code_02079c48.h"
+#include "ov002/code_020d6408.h"
 
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
@@ -171,4 +183,115 @@ void CCommuField::ReleaseResource() {
     func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
+}
+
+struct Unkov002_0210adb0P {
+    void func_ov002_0210adb0_inline(s32 a, s32 b) {
+        mUnk_08 = a;
+        mUnk_0c = b;
+    }
+
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+struct Unkov002_0210adb0G {
+    /* 00 */ struct Unkov002_0210adb0P mUnk_00[4];
+    /* 40 */ void *mUnk_40;
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ u16 mUnk_54;
+    /* 56 */ u8 mUnk_56;
+    /* 57 */ u8 mUnk_57;
+    /* 58 */ u8 mUnk_58;
+    /* 59 */ u8 pad_59[0x5];
+    /* 5e */ u16 mUnk_5e;
+    /* 60 */ u16 mUnk_60;
+    /* 62 */ u16 mUnk_62;
+    /* 64 */ u16 mUnk_64;
+    /* 66 */ u16 mUnk_66;
+    /* 68 */ u16 mUnk_68;
+    /* 6a */ u16 mUnk_6a;
+    /* 6c */ u16 mUnk_6c;
+    /* 6e */ u16 mUnk_6e;
+    /* 70 */ u16 mUnk_70;
+    /* 72 */ u16 mUnk_72;
+    /* 74 */ u16 mUnk_74;
+    /* 76 */ u8 pad_76[0x6];
+    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
+    /* 80 */ u8 mUnk_80;
+    /* 81 */ u8 pad_81[0x3];
+};
+
+extern s32 data_ov002_0212c264;
+struct Unkov002_0210ea5cZ data_ov002_0212c268[32];
+void *operator new(unsigned long a);
+void func_020226a8(void);
+
+s32 data_ov002_0212c264;
+
+void CCommuField::LoadResource() {
+    CFieldContext *d = new CCommuContext();
+    d->func_ov002_020d3f9c();
+    InitGraphics();
+    mUnk_20 = data_020b99f8;
+    mUnk_14 = data_ov002_021260e0;
+    mUnk_10 = (CFieldState *) data_ov002_0212c4f4;
+    ((CFieldContext *) mUnk_14)->mUnk_1f14 = 1;
+
+    struct Unkov002_0210adb0G b;
+    MIi_CpuClearFast(0, &b, sizeof(b));
+    b.mUnk_7c = mUnk_20;
+    struct Unk020422a4B *t = &data_020b874c.mUnk_12c[mUnk_20->vfunc_74()].mUnk_21a;
+    u16 n = t->mUnk_01 & 0xf;
+    struct Unk0204b7b4 *q = mUnk_20->mUnk_fc.func_0204b7b4(n);
+    b.mUnk_54 = n;
+    b.mUnk_56 = 1;
+    b.mUnk_57 = q->mUnk_00;
+    b.mUnk_58 = q->mUnk_01;
+    b.mUnk_60 = q->mUnk_08;
+    b.mUnk_62 = q->mUnk_0c;
+    b.mUnk_64 = 0xffff;
+    b.mUnk_66 = 0xffff;
+    b.mUnk_68 = 0xffff;
+    b.mUnk_6a = 0xffff;
+    b.mUnk_50 = q->mUnk_04;
+    b.mUnk_6c = 0xffff;
+    b.mUnk_6e = 0xffff;
+    b.mUnk_70 = 0xffff;
+    b.mUnk_72 = 0;
+    b.mUnk_74 = 0;
+    b.mUnk_4c = 0x30000000;
+    t = &data_020b874c.mUnk_12c[mUnk_20->vfunc_74()].mUnk_21a;
+    b.mUnk_5e = t->mUnk_08;
+    b.mUnk_80 = mUnk_20->vfunc_74();
+    for (s32 i = 0; i < 4; i++) {
+        b.mUnk_00[i].mUnk_00 = 1;
+        b.mUnk_00[i].func_ov002_0210adb0_inline(data_020b874c_inline3(i)->mUnk_04[0] << 12,
+                                                data_020b874c_inline3(i)->mUnk_04[1] << 12);
+        b.mUnk_00[i].mUnk_04 = data_020b874c_inline2(i)->mUnk_08;
+    }
+    if ((data_ov002_0212c264 & 1) == 0) {
+        data_ov002_0212c264 |= 1;
+    }
+    b.mUnk_44 =
+        ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
+    b.mUnk_40 = data_ov002_0212c268;
+    b.mUnk_48 = q->mUnk_02 + 0x20000000;
+    func_ov002_020d2f70((s32) &b, 1);
+
+    struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
+    data_020b617c.func_02021968(r->mUnk_00);
+    data_020b617c.func_02021b1c(r->mUnk_02, 0);
+    mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);
+    data_020b61b0.func_020224f0(0, 30, 1);
+    data_020b61b0.func_020224f0(1, 30, 1);
+    func_020226a8();
+    mUnk_20->mUnk_20 = 1;
 }

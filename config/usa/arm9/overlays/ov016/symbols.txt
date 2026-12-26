@@ -36,9 +36,9 @@ data_ov016_020d20bc kind:data(any) addr:0x020d20bc ambiguous
 data_ov016_020d20f0 kind:data(any) addr:0x020d20f0
 data_ov016_020d20f8 kind:data(any) addr:0x020d20f8 ambiguous
 _ZTI22CFieldMenuSuspendScene kind:data(any) addr:0x020d2104 weak
-__FUNCTION__$5502 kind:data(any) addr:0x020d2110 local
+__FUNCTION__$5443 kind:data(any) addr:0x020d2110 local
 _ZTS22CFieldMenuSuspendScene kind:data(any) addr:0x020d2120 weak
 data_ov016_020d2134 kind:data(any) addr:0x020d2134 ambiguous
 _ZTV22CFieldMenuSuspendScene kind:data(any) addr:0x020d213c
 data_ov016_020d2144 kind:data(any) addr:0x020d2144
-@5591 kind:data(any) addr:0x020d217c local
+@5934 kind:data(any) addr:0x020d217c local

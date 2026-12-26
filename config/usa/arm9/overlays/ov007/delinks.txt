@@ -6,19 +6,6 @@
 
 // provisional: file name and boundaries
 src/ov007/code_020d00c0_ov007.cpp:
-    complete
-    .text       start:0x020d00c0 end:0x020d0b1c
-    .data       start:0x020d24e0 end:0x020d255c
-
-// provisional: file name and boundaries
-src/ov007/code_020d0b1c.cpp:
-    .text       start:0x020d0b1c end:0x020d12a4
-    .rodata     start:0x020d23f0 end:0x020d24cc
-
-// provisional: file name and boundaries
-src/ov007/code_020d12a4.cpp:
-    .text       start:0x020d12a4 end:0x020d1ebc
-
-// provisional: file name and boundaries
-src/ov007/code_020d1ebc.cpp:
-    .text       start:0x020d1ebc end:0x020d23e0
+    .text       start:0x020d00c0 end:0x020d23e0
+    .rodata     start:0x020d23e0 end:0x020d24cc
+    .data       start:0x020d24e0 end:0x020d2560

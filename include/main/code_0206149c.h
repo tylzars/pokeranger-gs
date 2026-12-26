@@ -97,7 +97,7 @@ struct Unk02061fc0Z {
 };
 
 struct Unkov002_02111658D;
-void func_020418d4(struct Unkov002_02111658D *a0);
+void func_020418d4(struct Unk020418d4Y *a0);
 
 struct Unk020b797c {
     Unk020b797c() {

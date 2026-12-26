@@ -159,8 +159,8 @@ _ZTI19CSignMemoInputState kind:data(any) addr:0x020d5ac8 weak
 _ZTS19CSignMemoInputState kind:data(any) addr:0x020d5ad4 weak
 _ZTV19CSignMemoInputState kind:data(any) addr:0x020d5aec
 data_ov030_020d5af4 kind:data(any) addr:0x020d5af4
-_ZTI17CSignMemoNewState kind:data(any) addr:0x020d5b34
-_ZTS17CSignMemoNewState kind:data(any) addr:0x020d5b40
+_ZTI17CSignMemoNewState kind:data(any) addr:0x020d5b34 weak
+_ZTS17CSignMemoNewState kind:data(any) addr:0x020d5b40 weak
 _ZTV17CSignMemoNewState kind:data(any) addr:0x020d5b54
 _ZTI23CSignMemoOverwriteState kind:data(any) addr:0x020d5ba4 weak
 _ZTS23CSignMemoOverwriteState kind:data(any) addr:0x020d5bb0 weak

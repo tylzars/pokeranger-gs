@@ -607,10 +607,10 @@ data_ov026_020e6a04 kind:data(any) addr:0x020e6a04
 @6113 kind:data(any) addr:0x020e6aac local
 @6114 kind:data(any) addr:0x020e6ab8 local
 @6115 kind:data(any) addr:0x020e6abc local
-_ZTI21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ac8
+_ZTI21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ac8 weak
 _ZTV21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ad0
 data_ov026_020e6ad8 kind:data(any) addr:0x020e6ad8
-_ZTS21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ae0
+_ZTS21CMultiPlayCaptureInfo kind:data(any) addr:0x020e6ae0 weak
 _ZTI25CMultiPlayQuestExperience kind:data(any) addr:0x020e6af8 weak
 _ZTV25CMultiPlayQuestExperience kind:data(any) addr:0x020e6b00
 data_ov026_020e6b08 kind:data(any) addr:0x020e6b08
@@ -634,5 +634,5 @@ _ZTS20CMultiPlayTradeScene kind:data(any) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(any) addr:0x020e6cd4
 data_ov026_020e6cdc kind:data(any) addr:0x020e6cdc
 data_ov026_020e6d60 kind:bss addr:0x020e6d60
-@4928 kind:bss addr:0x020e6d64 local
+@5703 kind:bss addr:0x020e6d64 local
 data_ov026_020e6d70 kind:bss addr:0x020e6d70

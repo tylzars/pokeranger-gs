@@ -419,3 +419,15 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
     }
     return -2;
 }
+
+s32 func_ov005_020d0f4c(struct Unkov005_020d0f4c *a0, struct Unkov005_020d0f4cB *a1) {
+    return a0->mUnk_04 < a1->mUnk_04 ? 1 : -1;
+}
+
+s32 CCommuAreaChangeScene::func_ov005_020d0f64(s32 a1, s32 a2) {
+    return data_020bcf34.func_0204b8c4(a1, a2);
+}
+
+s32 CCommuAreaChangeScene::func_ov005_020d0f78(s32 a1) {
+    return data_020bcf5c.func_0204b9b4(a1);
+}

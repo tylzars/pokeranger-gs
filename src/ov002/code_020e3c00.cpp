@@ -5,6 +5,10 @@
 #include "main/code_0201071c.h"
 #include "main/code_0201c47c.h"
 #include "main/code_0205aab0.h"
+#include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020e2f54.h"
 
 s32 func_0205f3fc(s32 a);
 
@@ -160,3 +164,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
     }
 }
+
+void CFieldChargeState::func_v3() {}
+
+CFieldChargeState::~CFieldChargeState() {}

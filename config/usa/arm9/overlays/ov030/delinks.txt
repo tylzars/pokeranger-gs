@@ -12,24 +12,15 @@ src/ov030/code_020d00c0_ov030.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d0b7c_ov030.cpp:
-    .text       start:0x020d0b7c end:0x020d1840
+    .text       start:0x020d0b7c end:0x020d226c
     .data       start:0x020d5a68 end:0x020d5ac8
     .bss        start:0x020d5e20 end:0x020d5e24
 
 // provisional: file name and boundaries
-src/ov030/code_020d1840.cpp:
-    .text       start:0x020d1840 end:0x020d226c
-
-// provisional: file name and boundaries
 src/ov030/code_020d226c.cpp:
-    .text       start:0x020d226c end:0x020d2ed4
+    .text       start:0x020d226c end:0x020d3a38
     .rodata     start:0x020d5738 end:0x020d5798
-    .data       start:0x020d5ac8 end:0x020d5b34
-
-// provisional: file name and boundaries
-src/ov030/code_020d2ed4.cpp:
-    .text       start:0x020d2ed4 end:0x020d3a38
-    .data       start:0x020d5b34 end:0x020d5ba4
+    .data       start:0x020d5ac8 end:0x020d5ba4
 
 // provisional: file name and boundaries
 src/ov030/code_020d3a38_ov030.cpp:
