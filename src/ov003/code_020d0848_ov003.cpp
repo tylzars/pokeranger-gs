@@ -262,16 +262,16 @@ void *func_ov003_020d0fc4(void) {
 }
 
 void CCaptureCommandManage::func_ov003_020d0fd4() {
-    struct Unkov003_020d0fd4W **v1;
+    CCapturePlayer **v1;
     s32 v2;
     Unkov003_020d11d4C *v3;
-    struct Unkov003_020d0fd4W *v4;
+    CCapturePlayer *v4;
     s32 v5;
 
     if (!mUnk_dc) {
         return;
     }
-    v1 = (struct Unkov003_020d0fd4W **) func_ov003_020d0fc4();
+    v1 = (CCapturePlayer **) func_ov003_020d0fc4();
     if (mUnk_dc->mUnk_10 == 2) {
         return;
     }
@@ -282,7 +282,7 @@ void CCaptureCommandManage::func_ov003_020d0fd4() {
         if (v4) {
             v5 = v4->mUnk_159;
             if (v5 != 0) {
-                func_ov003_020e3610((CCapturePlayer *) v4, v3);
+                func_ov003_020e3610(v4, v3);
             }
         }
         v2++;

@@ -13,7 +13,6 @@ struct Unk0204f2c4;
 class CCaptureContext;
 struct Unkov003_020d0c58;
 struct Unkov003_020d0c58B;
-struct Unkov003_020d0fd4W;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
 struct Unkov003_020d1670Z;
@@ -109,11 +108,6 @@ struct Unkov003_020d0c58B {
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x7];
-};
-
-struct Unkov003_020d0fd4W {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
 };
 
 struct Unkov003_020f2690 {
