@@ -143,3 +143,86 @@ struct Unkov002_02111658G {
     /* 2390 */ s32 mUnk_2390;
     /* 2394 */ s32 mUnk_2394;
 };
+
+void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
+    UnkStruct_020b61b0 *v0 = &data_020b61b0;
+    UnkStruct_020422a4 *v1;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    a1->func_v11(-1);
+    v1 = data_020b99f8;
+    v5 = v1->vfunc_74();
+    v3 = ((struct Unkov002_02111658G *) a1)->mUnk_2390;
+    v4 = ((struct Unkov002_02111658G *) a1)->mUnk_238c;
+    switch (mUnk_10) {
+        case 0:
+            struct Unk020b8838 *q = &data_020b874c.mUnk_ec[v5];
+            q->mUnk_00 = q->mUnk_00 & ~0xff000000 | 0x7000000;
+            q->mUnk_0c = v3;
+            func_ov002_02111950();
+            break;
+        case 1:
+            if (v0->func_02022664(0) != 0) {
+                break;
+            }
+            mUnk_10 = 2;
+        case 2:
+            if (v1->func_02043d20(v5) != 2) {
+                (v1)->func_02044024(v3);
+                struct Unkov002_02111658D *d = (struct Unkov002_02111658D *) &data_020b797c;
+                func_020418d4((struct Unk020418d4Y *) d);
+                func_02041998(&data_020b797c, (u16) v4, 0, 0, 0);
+                struct Unkov003_020d1d38W *f = &data_020b797c.mUnk_13c;
+                if (((struct Unkov002_02111658G *) a1)->mUnk_2394 != 0) {
+                    f->mUnk_06 |= 1;
+                }
+                s32 x = 0;
+                if (v4 == 3) {
+                    x = 1;
+                }
+                d->mUnk_13c.mUnk_00 = x;
+                d->mUnk_04 = v1->func_02044e28();
+                d->mUnk_08 = v5;
+                for (u32 i = 0; i < 4; i++) {
+                    if (v1->vfunc_48(i) != 0) {
+                        s32 j = i;
+                        d->mUnk_6c[j].mUnk_1e = 1;
+                        d->mUnk_6c[j].mUnk_20 = data_020b874c.mUnk_12c[j].mUnk_08;
+                    }
+                }
+                struct Unkov002_02111658E *e = &d->mUnk_6c[v5];
+                e->mUnk_09 = a1->func_v22(-1);
+                e->mUnk_0a = a1->func_v21(-1);
+                e->mUnk_0b = ((UnkVirtuals *) a1)->func_v23(-1);
+                e->mUnk_0c = ((UnkVirtuals *) a1)->func_v24(-1);
+                struct Unkov003_020d1d38W *g = &d->mUnk_13c;
+                g->mUnk_02 = a1->func_v20();
+                g->mUnk_00 = ((UnkVirtuals *) a1)->func_v37();
+                ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();
+                break;
+            }
+            if (a1->mUnk_1f2c < 0) {
+                a1->mUnk_1f2c = 4;
+            }
+            mUnk_10 = 5;
+            break;
+        case 3:
+            if (v1->func_02043d20(v5) != 2) {
+                break;
+            }
+            if (a1->mUnk_1f2c < 0) {
+                a1->mUnk_1f2c = 4;
+            }
+            mUnk_10 = 5;
+            break;
+        case 4:
+            if (v0->func_02022664(0) == 0) {
+                mUnk_10 = 5;
+            }
+            break;
+        case 5:
+            break;
+    }
+}

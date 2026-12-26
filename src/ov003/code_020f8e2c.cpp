@@ -486,7 +486,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     b = data_ov003_0211e22c;
     c = data_020bd37c.func_0205f25c(((struct Unkov003_020f0fa4Z *) b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
     g = &data_020aa770;
-    h = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
+    h = &data_020b797c.mUnk_13c;
     d = g->func_0200918c(0x1000000, h->mUnk_18);
     if (b->func_ov003_020f3c0c() > 1) {
         if (h->mUnk_18 == 1) {

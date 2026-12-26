@@ -18,19 +18,6 @@ struct Unkov003_020db71cC;
 struct Unkov003_020dcb38;
 
 struct Unk020031ac;
-struct Unkov003_020d1d38W {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 mUnk_10;
-    /* 011 */ u8 pad_11[0x3];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u16 mUnk_18;
-};
-
 class UnkStruct_ov003_020d9b80 : public UnkStruct_0205f6c8 {
 public:
     /* 148 */ u8 mUnk_148;

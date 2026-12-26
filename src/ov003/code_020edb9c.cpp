@@ -1866,7 +1866,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     mUnk_238 = 0;
     mUnk_21a = 1;
     mUnk_3ff4->func_0202208c(0x142);
-    v1 = (Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
+    v1 = &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
     func_ov003_020f8770((struct Unkov003_020f872c_2 *) &mUnk_2fe4, (Unkov003_020f8770V *) this, (u16) v3);

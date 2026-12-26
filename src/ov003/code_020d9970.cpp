@@ -315,6 +315,40 @@ void CCaptureUpperPartyScreen::func_v10() {
     mUnk_15c.func_02018320();
 }
 
+Unkov003_020da348::Unkov003_020da348() {
+    mUnk_00 = 1;
+}
+
+Unkov003_020da348::~Unkov003_020da348() {
+    func_ov003_020da414(&mUnk_00);
+}
+
+void func_ov003_020da39c(Unkov003_020da39c *a0) {
+    struct Unkov003_020dcb38 *v1;
+    struct Unkov003_020d1d38W *v2;
+
+    a0->mUnk_00 = 1;
+    v1 = &data_ov003_0211e538;
+    v2 = &data_020b797c.mUnk_13c;
+    a0->mUnk_1808 = v1->mUnk_04->mUnk_00;
+    a0->mUnk_1800 = v1->mUnk_04->mUnk_02;
+    if ((v2->mUnk_06 & 1) != 0) {
+        a0->mUnk_1800 = a0->mUnk_1800 - 3;
+    }
+    a0->mUnk_1804 = a0->mUnk_1800;
+    if ((v2->mUnk_06 & 4) != 0) {
+        a0->mUnk_1804 = 1;
+    }
+    a0->mUnk_180c = 0;
+    a0->mUnk_17fc = 0;
+}
+
+void func_ov003_020da414(u8 *a0) {
+    func_ov003_020dafcc((s32) (a0 + 4));
+    func_ov003_020dc360(a0 + 5648);
+    *a0 = 1;
+}
+
 struct Unk020108b8_4 {
     /* 0000 */ struct Unk02010b3cB *mUnk_00;
     /* 0004 */ s32 mUnk_04;

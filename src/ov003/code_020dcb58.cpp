@@ -761,7 +761,7 @@ void func_ov003_020dde30(CCapturePlayer *a0) {
     if (v1->mUnk_1e != 0) {
         a0->mUnk_98.mUnk_51 = 1;
     }
-    if ((data_020b797c.mUnk_142 & 1) != 0) {
+    if ((data_020b797c.mUnk_13c.mUnk_06 & 1) != 0) {
         a0->mUnk_98.mUnk_52 = 1;
     }
     a0->mUnk_44b4 = (int) (data_020bd41c.func_0205f3c4(a0->mUnk_08));
@@ -929,7 +929,7 @@ void CCapturePlayer::func_ov003_020de234() {
     if (func_ov003_020d40cc(p->mUnk_44c8) == 0) {
         return;
     }
-    if ((data_020b797c.mUnk_142 & 2) != 0) {
+    if ((data_020b797c.mUnk_13c.mUnk_06 & 2) != 0) {
         return;
     }
     if (data_020b797c.mUnk_0c[0].mUnk_04 == 0xb5) {
