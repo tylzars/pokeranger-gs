@@ -24,27 +24,6 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-struct Unk02022610;
-
-struct Unkov002_02108724Z {
-    /* 0000 */ s32 pad_00[2];
-    /* 0008 */ u8 mUnk_08[0x238c];
-    /* 2394 */ s32 mUnk_2394;
-    /* 2398 */ s32 mUnk_2398;
-    /* 239c */ s32 mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-};
-
-struct Unkov002_02108724Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov002_02108724X {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ struct Unkov002_02108724Y mUnk_32[1];
-};
-
 CFieldUpperTarget::CFieldUpperTarget() {}
 
 CFieldUpperTarget::~CFieldUpperTarget() {}

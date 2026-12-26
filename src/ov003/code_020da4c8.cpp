@@ -157,8 +157,6 @@ struct Unkov003_020db394_2 {
     /* 1430 */ s32 mUnk_1430;
 };
 
-struct Unk02052a1c_31;
-
 s32 func_02021c60(...);
 
 struct Unkov003_020da83c {

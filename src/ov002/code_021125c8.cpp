@@ -217,18 +217,4 @@ void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
 
 CCommuFieldAuthoringEventState::~CCommuFieldAuthoringEventState() {}
 
-struct Unk02008fb8B_2 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 mUnk_08[0x1c];
-};
-
 extern const u8 data_ov002_0211fbc4[5];
-
-struct Unkov002_02112ea8B_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov002_02113180Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};

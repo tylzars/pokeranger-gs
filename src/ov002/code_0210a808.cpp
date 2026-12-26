@@ -112,13 +112,6 @@ void func_ov002_0210aa74(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6,
     func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x2390));
 }
 
-struct Unkov002_020d1b98 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x14];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 CCommuField::CCommuField() : mUnk_1c(0) {}
 
 CCommuField::~CCommuField() {}

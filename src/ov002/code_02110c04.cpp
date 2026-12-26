@@ -39,55 +39,7 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-struct Unkov002_0210ff64Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 pad_30[24];
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ s32 pad_94[1];
-    /* 98 */ s32 (*mUnk_98)(...);
-};
-
-struct Unkov002_0210ff64Y {
-    /* 0000 */ struct Unkov002_0210ff64Z *mUnk_00;
-    /* 0004 */ s32 pad_04[1989];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[283];
-    /* 238c */ s32 mUnk_238c;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-};
-
-struct Unkov002_0210ff64W {
-    /* 00 */ s32 pad_00[26];
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-};
-
 s32 func_0202208c(...);
-
-struct Unkov002_0211050cY {
-    /* 000 */ u8 mUnk_00;
-    /* 001 */ u8 pad_01[0x222];
-    /* 223 */ u8 mUnk_223[0x1];
-};
-
-struct Unkov002_0211050cX {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ struct Unkov002_0211050cY mUnk_01[1];
-};
-
-struct Unkov002_0211050cW {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 pad_04[272];
-};
-
-struct Unkov002_0211050cV {
-    /* 000 */ u8 pad_00[0x34a];
-    /* 34a */ struct Unkov002_0211050cW mUnk_34a[1];
-};
 
 void CCommuPlayerControl::func_v9(s32 a1) {
     CFieldPlayerControl::func_v9(a1);

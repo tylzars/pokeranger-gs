@@ -27,12 +27,6 @@
 
 struct Unkov023_020d0690V *data_ov023_020d9460;
 
-struct Unkov023_020d4184 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov023_020d4660 **mUnk_08;
-};
-
 struct Unkov023_020d4d58 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -127,15 +121,6 @@ struct Unkov023_020d4660 {
 };
 
 s32 func_ov023_020d4cd4(...);
-
-struct Unkov023_020d41e0B {
-    s32 x;
-    s32 y;
-    s32 w;
-    s32 h;
-    s32 mUnk_10;
-    s32 mUnk_14;
-};
 
 CWaterShotObject::CWaterShotObject() {
     func_ov023_020d4cd4();

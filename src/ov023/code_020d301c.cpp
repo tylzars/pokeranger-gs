@@ -92,13 +92,6 @@ struct Unkov023_020d9470 {
 
 struct Unk02008fb8B;
 
-struct Unkov023_020d2cd8W {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c;
-};
-
-struct Unk0206abb0;
-
 CWaterGameOverState::CWaterGameOverState() {}
 
 void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {

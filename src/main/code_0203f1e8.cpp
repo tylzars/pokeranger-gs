@@ -33,27 +33,6 @@
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
-struct Unk0203ed84B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u32 mUnk_0c;
-};
-
-struct Unk0203ed84C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-};
-
-struct Unk0203ed84 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk0203ed84C *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unk0203ed84B **mUnk_20;
-};
-
 static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 0x10);
     reg_G3_VTX_16 = (u16) a2;

@@ -221,8 +221,6 @@ void CStylerCustomScene::LoadResource() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-struct Unk020161dc_5;
-
 void CStylerCustomScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_30)->func_02017d5c();
     func_02009094((Unk02009064 *) mUnk_23bc);

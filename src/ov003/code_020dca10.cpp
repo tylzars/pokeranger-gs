@@ -281,10 +281,6 @@ Unkov003_020dcb38::Unkov003_020dcb38() {
 
 Unkov003_020dcb38::~Unkov003_020dcb38() {}
 
-struct Unk0204effcB;
-
-struct Unk0204effc;
-
 CCapturePlayer::CCapturePlayer() : mUnk_160(0) {
     mUnk_159 = 0;
     mUnk_33ac = 0;

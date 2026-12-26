@@ -41,8 +41,6 @@ CDictionaryScene::CDictionaryScene() {
 
 CDictionaryScene::~CDictionaryScene() {}
 
-struct Unk02002190;
-
 struct Unk020aa2d4;
 
 struct Unkov009_020d014cY {

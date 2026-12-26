@@ -377,30 +377,6 @@ void CSkyGameScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-struct Unkov003_02114138J_2;
-
-struct Unkov003_02114138C_2;
-
-struct Unkov003_02114138K_2;
-
-struct Unkov003_02114138D_2;
-
-struct Unkov003_02114138L_2;
-
-struct Unkov003_02114138E_2;
-
-struct Unkov003_02114138M_2;
-
-struct Unkov003_02114138F_2;
-
-struct Unkov003_02114138N_2;
-
-struct Unkov003_02114138G_2;
-
-struct Unkov003_02114138O_2;
-
-struct Unkov003_02114138H_2;
-
 void CSkyGameScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0x8f, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;

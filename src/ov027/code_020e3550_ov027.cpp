@@ -207,8 +207,6 @@ UnkStruct_ov027_020e3984::~UnkStruct_ov027_020e3984() {
     func_ov027_020e4a28((Unkov027_020dfe50 *) &mUnk_24);
 }
 
-struct Unkov027_020dec64B_3;
-
 struct Unk02062598_3;
 
 struct Unkov027_020e3a00_4 {

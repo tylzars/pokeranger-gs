@@ -241,13 +241,6 @@ void CRangerNetScene::func_02062598(s32 a1) {
     mUnk_23bc = v1;
 }
 
-struct Unk02061de0 {
-    /* 0000 */ struct Unk02061de0B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x23b4];
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-};
-
 void CMultiPlayMenuScene::func_020625b0() {
     UnkStruct_020b61b0 *v1;
 

@@ -315,7 +315,6 @@ struct Unkov002_020fac2cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_020f78bc;
 s32 func_ov002_020fac2c(struct Unkov002_020f78bc_2 *a0, struct Unkov002_020fac2cZ a1) {
     s32 ret = ((CFieldActor *) a0)->CFieldActor::func_v22(*(struct Unk020031ac *) &a1);
     if (ret == 0) {

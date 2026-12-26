@@ -33,68 +33,7 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 
-struct Unkov003_020d5610 {
-    /* 000 */ struct Unkov003_020d5610B *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0xa0];
-    /* 1d4 */ u8 mUnk_1d4[0x128];
-    /* 2fc */ s32 mUnk_2fc;
-    /* 300 */ u8 pad_300[0x4];
-    /* 304 */ s32 mUnk_304;
-    /* 308 */ u8 pad_308[0x35];
-    /* 33d */ u8 mUnk_33d;
-    /* 33e */ u8 pad_33e[0x6a];
-    /* 3a8 */ Unk0205b3b4 mUnk_3a8;
-};
-
-struct Unkov003_020d5610B;
-
-struct Unkov003_020d56f4Z;
-
-struct Unkov003_020d56f4X {
-    /* 000 */ struct Unkov003_020d56f4Z *mUnk_00;
-    /* 004 */ s32 pad_04[59];
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 pad_fc[54];
-    /* 1d4 */ CActor mUnk_1d4;
-    /* 3a8 */ u8 mUnk_3a8[0x5d6];
-    /* 97e */ u8 mUnk_97e;
-    /* 97f */ u8 mUnk_97f;
-    /* 980 */ u8 mUnk_980;
-};
-
-struct Unkov003_020d5830_2 {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ CActor mUnk_1d4;
-    /* 3a8 */ u8 mUnk_3a8[0x4];
-};
-
-struct Unkov003_020d5860 {
-    /* 000 */ struct Unkov003_020d5860B *mUnk_00;
-    /* 004 */ u8 pad_04[0xec];
-    /* 0f0 */ u8 mUnk_f0[0xe4];
-    /* 1d4 */ CActor mUnk_1d4;
-    /* 3a8 */ u8 mUnk_3a8[0x5d4];
-    /* 97c */ u16 mUnk_97c;
-    /* 97e */ u8 mUnk_97e;
-    /* 97f */ u8 mUnk_97f;
-    /* 980 */ u8 mUnk_980;
-};
-
 extern u8 data_ov003_0211ac8c[];
-
-struct Unkov003_0211e524 {
-    /* 00 */ struct Unkov003_020d1d38C *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-};
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 

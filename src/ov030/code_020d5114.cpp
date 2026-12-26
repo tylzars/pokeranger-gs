@@ -37,34 +37,9 @@
 
 void *func_0205f25c(void *a0, s32 a1);
 
-struct Unkov030_020d4990V {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c;
-};
-
-struct Unkov030_020d4990T {
-    /* 000 */ s32 pad_00[770];
-    /* c08 */ s32 mUnk_c08;
-};
-
-struct Unkov030_020d4990S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 struct Unkov030_020d5088B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov030_020d5088 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unkov030_020d5088B mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ s32 mUnk_c08;
-    /* c0c */ u8 pad_c0c[0x28];
-    /* c34 */ s32 mUnk_c34;
-    /* c38 */ s32 mUnk_c38;
 };
 
 CSignMemoWindow::CSignMemoWindow() {}

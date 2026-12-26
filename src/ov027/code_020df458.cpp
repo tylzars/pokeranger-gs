@@ -160,59 +160,6 @@ void CRangerNetScene::func_ov027_020df8f4() {
     ((UnkStruct_ov027_020d68c0 *) mUnk_2420)->func_ov027_020d69e0();
 }
 
-struct Unkov027_020dec64C_3 {
-    /* 00 */ s32 **mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-};
-
-struct Unkov027_020dec64B_2 {
-    /* 0000 */ u8 pad_00[0x1fec];
-    /* 1fec */ s32 mUnk_1fec;
-    /* 1ff0 */ u8 pad_1ff0[0x4];
-    /* 1ff4 */ s32 mUnk_1ff4;
-    /* 1ff8 */ s32 mUnk_1ff8;
-    /* 1ffc */ s32 mUnk_1ffc;
-    /* 2000 */ Unkov027_020dfe50 mUnk_2000;
-};
-
-struct Unk02062598_2 {
-    /* 0000 */ struct Unkov027_020dec64 *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc];
-    /* 0010 */ u8 mUnk_10[0x3c0];
-    /* 03d0 */ struct Unkov027_020dec64B_2 mUnk_3d0;
-    /* 23e8 */ struct Unkov027_020e2994 *mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ struct Unkov027_020e2664 *mUnk_23fc;
-    /* 2400 */ struct Unkov027_020e348c *mUnk_2400;
-    /* 2404 */ s32 mUnk_2404;
-    /* 2408 */ struct Unkov027_020e24ec *mUnk_2408;
-    /* 240c */ struct Unkov027_020e8294 *mUnk_240c;
-    /* 2410 */ s32 mUnk_2410;
-    /* 2414 */ s32 mUnk_2414;
-    /* 2418 */ s32 mUnk_2418;
-    /* 241c */ struct Unkov027_020e8de0 *mUnk_241c;
-    /* 2420 */ s32 mUnk_2420;
-    /* 2424 */ s32 mUnk_2424;
-    /* 2428 */ s32 mUnk_2428;
-    /* 242c */ s32 mUnk_242c[7];
-    /* 2448 */ s32 mUnk_2448;
-    /* 244c */ s32 mUnk_244c;
-    /* 2450 */ s32 mUnk_2450;
-    /* 2454 */ s32 mUnk_2454;
-    /* 2458 */ s32 mUnk_2458;
-    /* 245c */ s32 mUnk_245c;
-    /* 2460 */ s32 mUnk_2460;
-    /* 2464 */ s32 mUnk_2464;
-    /* 2468 */ s32 mUnk_2468;
-    /* 246c */ s32 mUnk_246c;
-    /* 2470 */ s32 mUnk_2470;
-};
-
 void CRangerNetScene::func_ov027_020df908() {
     ((UnkStruct_ov027_020d801c *) mUnk_2424)->func_ov027_020d8110();
 }

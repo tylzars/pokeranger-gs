@@ -132,17 +132,6 @@ extern u8 data_020a3020[];
 
 extern u8 data_020a302c[];
 
-struct Unk020228b8_2 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x228];
-    /* 230 */ u8 mUnk_230[0x14];
-    /* 244 */ s32 mUnk_244;
-    /* 248 */ u8 pad_248[0x4];
-    /* 24c */ s32 mUnk_24c;
-    /* 250 */ s32 mUnk_250;
-};
-
 struct Unkov003_02113da0B_8 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -217,24 +206,6 @@ struct Unkov003_02113da0_8 {
     /* 420 */ s32 mUnk_420;
     /* 424 */ s32 mUnk_424;
     /* 428 */ s32 mUnk_428;
-};
-
-struct Unk02022d24Z_2 {
-    /* 000 */ s32 pad_00[314];
-    /* 4e8 */ u8 mUnk_4e8[0x38c];
-    /* 874 */ s32 mUnk_874;
-    /* 878 */ s32 mUnk_878;
-    /* 87c */ s32 mUnk_87c;
-    /* 880 */ s32 mUnk_880;
-    /* 884 */ s32 mUnk_884;
-};
-
-struct Unk02022d24Y_2 {
-    /* 00 */ s32 pad_00[21];
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 pad_57[0x1d];
-    /* 74 */ u16 mUnk_74;
 };
 
 extern const struct Unk02022d24X data_02096ce8[11];

@@ -106,8 +106,6 @@ void CDoubleScreenScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-struct Unk02002190_12;
-
 struct Unk020aa2d4_12;
 
 void CDoubleScreenScene::LoadResource() {
@@ -563,8 +561,6 @@ struct Unkov025_020d0cdc {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
-
-struct Unkov025_020d0cdcB;
 
 s32 func_ov025_020d0cdc(Unkov025_020d0cdc *a0) {
     s32 v1;

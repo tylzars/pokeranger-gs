@@ -28,34 +28,6 @@
 #include "ov003/code_020e6140.h"
 #include "unk_virtuals.h"
 
-struct Unkov003_020e6f5c_14 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unkov003_020e6fc4B *mUnk_10;
-    /* 014 */ u8 pad_14[0x124];
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ u8 pad_13c[0x4];
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u8 pad_144[0x2c];
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ u8 pad_178[0x1];
-    /* 179 */ u8 mUnk_179;
-    /* 17a */ u8 pad_17a[0x6a];
-    /* 1e4 */ Unkov003_020e6c58 mUnk_1e4;
-};
-
-struct Unkov003_020e6fc4B;
-
-struct Unkov003_020e6fb0_9 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unkov003_020e6fb0C *mUnk_10;
-};
-
-struct Unkov003_020e6fb0C;
-
 CCaptureCircle::CCaptureCircle() {
     mUnk_10 = 0;
     mUnk_14 = 0;

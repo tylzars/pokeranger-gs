@@ -139,16 +139,6 @@ extern u8 data_ov002_02124058[];
 extern u8 data_ov002_021240c8[];
 s32 func_0204f158(...);
 
-struct Unkov002_020f6bd8Z {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov002_020f6bd8Y {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
 void CFieldActor::func_v4() {
     s32 v1;
 

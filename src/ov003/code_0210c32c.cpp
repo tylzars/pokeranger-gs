@@ -420,8 +420,6 @@ s32 func_ov003_0210c9dc(CSkyPlayer *a0) {
     return v1;
 }
 
-struct Unkov003_0210caf0B;
-
 void func_ov003_0210caf0(CSkyPlayer *a0) {
     CSkyEnemyObject *v1;
     CSkyContext *v2;
@@ -444,10 +442,6 @@ void func_ov003_0210caf0(CSkyPlayer *a0) {
     v2 = (CSkyContext *) data_ov003_02123148;
     v2->mUnk_222c = v2->mUnk_222c & -0x80000001;
 }
-
-struct Unkov003_0210cbb4Z;
-
-struct Unkov003_0210cbb4Y;
 
 s32 func_ov003_0210cbb4(CSkyPlayer *a0) {
     CSkyEnemyObject *v1;

@@ -47,11 +47,6 @@
 #include "g3_inlines.h"
 #include "gx_inlines.h"
 
-class UnkStruct_020b61b0;
-
-struct Unk02022d24Y_2;
-struct Unk02022d24Z_2;
-
 Unk020c20cc data_ov023_020d8c80[97] = {
     (Unk020c20cc) func_ov023_020d12f8,
     (Unk020c20cc) func_ov023_020d1330,

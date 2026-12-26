@@ -224,20 +224,3 @@ void func_0200d1d4(struct Unk0200d080 *a0, u16 a1) {
 void func_0200d208(struct Unk0200d208 *a0) {
     a0->mUnk_14 += (s32) a0;
 }
-
-struct Unk0200d474 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02069ed8_2 *mUnk_18;
-};
-
-struct Unk02069ed8_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ struct Unk0206a59cC *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-};

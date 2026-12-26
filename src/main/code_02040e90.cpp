@@ -16,25 +16,6 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-struct Unkov004_022f2d06 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06 *mUnk_08;
-};
-
-struct Unk0204058c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk020409c4W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 CFieldUpperMap::CFieldUpperMap() {
     mUnk_98 = 0;
     mUnk_a4 = 0;

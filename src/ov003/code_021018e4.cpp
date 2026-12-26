@@ -92,20 +92,7 @@ void CSkyContext::func_ov003_021019cc() {
     MI_CpuFill8(mUnk_2230, 0, 0x20);
 }
 
-struct Unkov002_0210b5bc_52;
-
-struct Unkov003_020e3874F_52;
-
-struct Unk02058a20G_52;
-
 struct Unk020b617c_52;
-
-struct Unkov003_021019e8 {
-    /* 0000 */ u8 pad_00[0x2254];
-    /* 2254 */ s32 mUnk_2254[8];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ s32 mUnk_2278;
-};
 
 struct Unk020b617c_52 *CStaffrollContext::func_ov003_021019e8(s32 a1) {
     s32 v1;

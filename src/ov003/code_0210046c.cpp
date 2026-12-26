@@ -98,8 +98,6 @@ void func_ov003_02100508(Unkov003_02100394 *a0, s32 a1) {
     func_ov003_021005cc((Unkov003_021005ccX_2 *) a0);
 }
 
-struct Unkov003_021005ccZ_2;
-
 struct Unkov003_021005ccY_2;
 
 struct Unkov003_021005ccX_2 {

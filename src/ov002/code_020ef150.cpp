@@ -62,8 +62,3 @@ void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B
 }
 
 CFieldTargetObjectSwitchOnce::~CFieldTargetObjectSwitchOnce() {}
-
-struct Unkov002_020ef408B {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 (*mUnk_78)(...);
-};

@@ -22,19 +22,6 @@ struct Unkov004_022f2d06 {
     /* 08 */ struct Unkov004_022f2d06 *mUnk_08;
 };
 
-struct Unk0204058c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk020409c4W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 CMapPlacementDataLayerFloorAttribute::func_v3(u8 *a1) {
     CMapPlacementDataLayerFloorAttribute *a0 = this;
     s32 v2;
@@ -132,40 +119,3 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk02040860 *a1) 
 s32 CMapPlacementDataLayerFloorAttribute::func_v0() {
     return 8;
 }
-
-struct Unk02040ff8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x14];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x20];
-    /* 40 */ u8 mUnk_40[0x14];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x8];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x8];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x8];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ u8 pad_8c[0x8];
-    /* 94 */ u16 mUnk_94;
-    /* 96 */ u8 pad_96[0xa];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-};
-
-struct Unk02041140 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ u8 mUnk_24[0x14];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0x20];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0x38];
-    /* 98 */ s32 mUnk_98;
-};

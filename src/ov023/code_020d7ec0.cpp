@@ -41,11 +41,6 @@
 #include "main/code_02010000.h"
 #include "registers.h"
 
-struct Unkov023_020d7d58Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 u8 data_ov023_020d93bc[5] = "init";
 
 class UnkStruct_02065970;

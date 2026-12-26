@@ -387,8 +387,6 @@ s32 func_ov003_020deddc(Unkov003_020de158_4 *a0, s32 a1) {
     return 0;
 }
 
-struct Unkov003_020deff8_6;
-
 struct Unkov003_020deff8Z {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -693,8 +691,6 @@ void func_ov003_020df904(Unkov003_020dd790 *a0, s32 a1) {
     a0->mUnk_34e4 = 1;
     a0->mUnk_34ec = 0x845;
 }
-
-struct Unkov003_020df9b0;
 
 void func_ov003_020df9b0(Unkov003_020de158_4 *a0, s32 a1, s32 a2) {
     CActor *v1;

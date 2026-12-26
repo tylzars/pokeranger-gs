@@ -40,13 +40,6 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 
-struct Unk02074914_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov026_020d25a8Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

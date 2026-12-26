@@ -178,8 +178,3 @@ void CFieldTargetObjectThunderBar::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
 }
 
 CFieldTargetObjectThunderBar::~CFieldTargetObjectThunderBar() {}
-
-struct Unkov002_020f0588Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-};

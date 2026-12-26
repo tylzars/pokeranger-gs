@@ -279,8 +279,6 @@ void func_ov003_020e23b8(Unkov003_020e23b8Y *a0) {
     func_ov003_020e8a54(a0->mUnk_44c0->mUnk_20, a0->mUnk_158);
 }
 
-struct Unkov003_020de9c0F;
-
 s32 func_ov003_020e23f4(CCapturePlayer *a0, s32 a1) {
     Unkov003_0211e230 *v1;
     s32 v3;
@@ -366,8 +364,6 @@ s32 func_ov003_020e23f4(CCapturePlayer *a0, s32 a1) {
 }
 
 struct Unkov003_0211e22c_3;
-
-struct Unkov003_020e25d4Z;
 
 struct Unkov003_020e25d4X {
     /* 00 */ u8 mUnk_00;

@@ -67,16 +67,6 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-struct Unkov003_02116990Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 pad_07[0x5];
-};
-
 #include "ov003/code_020ef41c.h"
 
 void CSkyCapturePokemon::func_v2(s32 a1) {

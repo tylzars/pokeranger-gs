@@ -384,10 +384,6 @@ void CSkyEnemyObject::func_ov003_02111c24() {
 
 CSkyEnemyObject::~CSkyEnemyObject() {}
 
-struct Unkov003_02111d68Y;
-
-struct Unkov003_02111e4cZ;
-
 struct Unkov003_0210bee0_3 {
     /* 000 */ u8 pad_00[0x35c];
     /* 35c */ s32 mUnk_35c;

@@ -79,16 +79,6 @@ u8 data_ov003_0211da4c[216] = {
     0x6d, 1,    0, 1, 3,    0,    0,    0,    0x45, 0, 0, 0, 0x61, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0,
     0xf9, 0x18, 0, 0, 0xff, 0xff, 0xff, 0xff, 0x65, 0, 0, 0, 0x60, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0};
 
-struct Unkov003_02116990Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 pad_07[0x5];
-};
-
 #include "ov003/code_020ef41c.h"
 
 struct Unkov003_0211e228 *data_ov003_0211e228;

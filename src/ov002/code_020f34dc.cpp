@@ -36,18 +36,6 @@ struct RRect_150 {
     }
 };
 
-struct Unkov002_020f331cY {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2e];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[11];
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u8 pad_6a[0x12];
-};
-
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
 
 void CFieldTargetObjectThrowRock::func_v2(s32 a1) {

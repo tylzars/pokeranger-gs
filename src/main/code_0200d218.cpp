@@ -48,11 +48,6 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-struct Unk0200d114 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 CNCGRFile::func_0200d218(s32 *a1) {
     s32 v1;
 
@@ -96,20 +91,3 @@ s32 func_0200d2f8(struct Unk0200ac1c *a0) {
 void func_0200d30c(struct Unk0200d30c *a0) {
     a0->mUnk_0c += (s32) a0;
 }
-
-struct Unk0200d474 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02069ed8_2 *mUnk_18;
-};
-
-struct Unk02069ed8_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ struct Unk0206a59cC *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-};

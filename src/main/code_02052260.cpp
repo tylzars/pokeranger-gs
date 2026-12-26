@@ -20,16 +20,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unk020520d4 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_04[0xf0];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x11c];
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-};
-
 void CActorEffectLump::func_v2(s32 a1) {
     CActorEffect::func_v2(a1);
 }

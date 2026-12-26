@@ -495,25 +495,3 @@ s32 CMenuComponent::func_v7(struct Unk0201a73cB *a1) {
 }
 
 void CMenuComponent::func_v5() {}
-
-struct Unk0201a814B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unk0201a8c8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk0201a8c8B_2 *mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ struct Unk0200b95c mUnk_34;
-};
-
-struct Unk0201a8c8B_2 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 mUnk_2c;
-};

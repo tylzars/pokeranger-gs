@@ -35,126 +35,6 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
-struct Unk0205f364_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-};
-
-struct Unkov002_020d4140F_3 {
-    /* 00 */ s8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov002_020d4140G_3 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov023_020d0690C_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov018_020d34bc_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-};
-
-struct Unkov002_02119094B_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov002_0211da10B_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov028_020dbf40_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov002_0211d77cB_3 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov002_0211da58_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov002_020d8b24_3 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov026_020df464_3 {
-    /* 0000 */ s32 mUnk_00[11];
-    /* 002c */ u8 pad_2c[0x2];
-    /* 002e */ struct Unkov002_020d4140F_3 mUnk_2e[1];
-    /* 0032 */ struct Unkov002_020d4140G_3 mUnk_32[1];
-    /* 0036 */ u8 pad_36[0x2];
-    /* 0038 */ s32 mUnk_38[1];
-    /* 003c */ u8 pad_3c[0x2];
-    /* 003e */ struct Unkov023_020d0690C_3 mUnk_3e[1];
-    /* 0042 */ struct Unkov018_020d34bc_3 mUnk_42[1];
-    /* 0046 */ u8 pad_46[0x1];
-    /* 0047 */ struct Unkov002_02119094B_3 mUnk_47[70];
-    /* 015f */ u8 pad_15f[0x1];
-    /* 0160 */ s32 mUnk_160[18];
-    /* 01a8 */ s32 mUnk_1a8[1442];
-    /* 1830 */ s32 mUnk_1830[37];
-    /* 18c4 */ struct Unkov002_0211da10B_2 mUnk_18c4[1];
-    /* 18c8 */ s32 mUnk_18c8;
-    /* 18cc */ struct Unkov028_020dbf40_3 mUnk_18cc[1];
-    /* 18d0 */ u8 mUnk_18d0[0x220];
-    /* 1af0 */ s32 mUnk_1af0;
-    /* 1af4 */ s32 mUnk_1af4;
-    /* 1af8 */ s32 mUnk_1af8;
-    /* 1afc */ s32 mUnk_1afc;
-    /* 1b00 */ struct Unkov002_0211d77cB_3 mUnk_1b00[122];
-    /* 1ce8 */ s32 mUnk_1ce8[52];
-    /* 1db8 */ s32 mUnk_1db8;
-    /* 1dbc */ s32 mUnk_1dbc;
-    /* 1dc0 */ s32 mUnk_1dc0;
-    /* 1dc4 */ s32 mUnk_1dc4[10];
-    /* 1dec */ u8 pad_1dec[0x3];
-    /* 1def */ struct Unkov002_0211da58_3 mUnk_1def[1];
-    /* 1df3 */ u8 pad_1df3[0x1];
-    /* 1df4 */ u32 mUnk_1df4;
-    /* 1df8 */ struct Unkov002_020d8b24_3 mUnk_1df8[1];
-    /* 1dfc */ u8 mUnk_1dfc[0x8];
-    /* 1e04 */ s32 mUnk_1e04;
-    /* 1e08 */ s32 mUnk_1e08[1];
-};
-
-struct Unkov032_020d00c0Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk02009064_26 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_26 *mUnk_28;
-    /* 2c */ struct Unk02009064_26 *mUnk_2c;
-};
-
-struct Unkov032_020d0378Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200a910 mUnk_18;
-};
-
 struct Unkov032_020d0378Y {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
@@ -217,26 +97,6 @@ void CDownloadMissionRestartScene::ReleaseResource() {
 struct Unk020b6208_4 {
     /* 000 */ u8 pad_00[0x248];
     /* 248 */ s32 mUnk_248;
-};
-
-struct Unkov032_020d0530 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk020b61b0_21 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
 };
 
 s32 CDownloadMissionRestartScene::func_v2() {
@@ -327,11 +187,6 @@ s32 CDownloadMissionRestartScene::func_v2() {
     }
     return -2;
 }
-
-struct Unkov032_020d0800 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-};
 
 void CDownloadMissionRestartScene::func_v3() {
     if (mUnk_14 < 0) {

@@ -32,7 +32,6 @@
 #include "ov003/code_020dd640.h"
 #include "ov002/code_0211b408.h"
 
-struct Unk0202272c;
 void *func_0205f25c(void *a0, s32 a1);
 
 void func_ov003_020dfa94(CCapturePlayer *a0) {

@@ -79,8 +79,6 @@ struct Unkov003_0211de04 data_ov003_0211de04;
 
 char data_ov003_0211c778[] = "TERM_END!\n";
 
-struct Unkov003_020ff4b8Y;
-
 u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
 
@@ -484,34 +482,6 @@ typedef s32 (*FN)(...);
 s32 func_020441a8(...);
 s32 func_0205a868(...);
 
-struct Unkov003_020ff4b8Z {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 pad_34[6];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ s32 (*mUnk_54)(...);
-};
-
-struct Unkov003_020ff4b8Y {
-    /* 000 */ struct Unkov003_020ff4b8Z *mUnk_00;
-    /* 004 */ s32 pad_04[7];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0xb];
-    /* 02f */ u8 mUnk_2f;
-    /* 030 */ s32 pad_30[2];
-    /* 038 */ u8 mUnk_38;
-    /* 039 */ u8 mUnk_39;
-    /* 03a */ u8 pad_3a[0xa];
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 pad_48[114];
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 pad_218[2];
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-};
-
 struct Unkov003_020ff4b8V {
     /* 00 */ u8 pad_00[0x5];
     /* 05 */ u8 mUnk_05;
@@ -650,10 +620,6 @@ void CCommuCaptureContext::func_v8() {
 }
 
 struct Unkov003_0211e230 *data_ov003_0211e230;
-
-struct Unk0204effcB_2;
-
-struct Unk0204effc_2;
 
 struct Unkov003_0211e22c_16;
 
@@ -1036,30 +1002,6 @@ struct Unkov003_020fff8c {
     /* 10 */ struct Unkov003_02125534 *mUnk_10;
     /* 14 */ CSkyContext *mUnk_14;
 };
-
-struct Unkov003_02114138J_3;
-
-struct Unkov003_02114138C_3;
-
-struct Unkov003_02114138K_3;
-
-struct Unkov003_02114138D_3;
-
-struct Unkov003_02114138L_3;
-
-struct Unkov003_02114138E_3;
-
-struct Unkov003_02114138M_3;
-
-struct Unkov003_02114138F_3;
-
-struct Unkov003_02114138N_3;
-
-struct Unkov003_02114138G_3;
-
-struct Unkov003_02114138O_3;
-
-struct Unkov003_02114138H_3;
 
 void CSkyScene::LoadResource() {
     struct Unkov003_020fff8c *a0 = (Unkov003_020fff8c *) this;

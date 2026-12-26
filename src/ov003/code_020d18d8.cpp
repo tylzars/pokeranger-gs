@@ -741,11 +741,6 @@ void CCaptureContext::func_ov003_020d1d38() {
     mUnk_18 = -1;
 }
 
-struct Unkov003_020d2284Z {
-    /* 00 */ s32 pad_00[20];
-    /* 50 */ s32 (*mUnk_50)(...);
-};
-
 struct Unkov003_020d2284Y {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0xa];
@@ -892,8 +887,6 @@ void CCaptureContext::func_v11() {
     ((CCaptureContext *) ((this)))->func_ov003_020d2644();
     data_020b617c.func_02021e10();
 }
-
-struct Unkov003_020f79e8;
 
 struct Unkov003_020edb9c;
 
@@ -2206,15 +2199,6 @@ s32 func_ov003_020d4110(struct Unkov003_020d2284 *a0) {
     }
     return 0;
 }
-
-struct Unkov003_0211e22c_10 {
-    /* 00 */ struct Unkov003_020feb94B *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 mUnk_1e;
-};
 
 s32 CCaptureContext::func_ov003_020d4160() {
     Unk02012f04B *v1;

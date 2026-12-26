@@ -85,8 +85,6 @@ void func_ov003_020f34cc(Unk02012f04B *a0) {
     func_ov003_020f3e94((Unk02012f04B *) a0, 0);
 }
 
-struct Unkov003_020f352cZ;
-
 void CCapturePokemonManage::func_v6(s32 a1) {
     void *v2;
     class CCapturePokemon *v3;

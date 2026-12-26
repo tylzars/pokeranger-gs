@@ -17,11 +17,6 @@
 #include "main/code_02003060.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_020ef408B {
-    /* 00 */ u8 pad_00[0x78];
-    /* 78 */ s32 (*mUnk_78)(...);
-};
-
 CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch() {}
 
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 a1) {

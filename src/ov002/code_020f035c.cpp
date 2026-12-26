@@ -20,18 +20,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unkov002_020f0024S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov002_020f0024_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-};
-
 CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
 void CFieldTargetObjectMine::func_v2(s32 a1) {

@@ -103,22 +103,6 @@ const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x3
 u8 data_020a3020[9] = "savemain";
 u8 data_020a302c[9] = "loadmain";
 
-struct Unk02022754B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk02022848Z {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x6];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c[0x24];
-    /* 030 */ u8 mUnk_30[0x200];
-    /* 230 */ u8 mUnk_230[0x1c];
-    /* 24c */ s32 mUnk_24c;
-};
-
 extern u8 data_020a3020[];
 
 s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {

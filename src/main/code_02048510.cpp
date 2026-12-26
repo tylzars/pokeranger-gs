@@ -7,7 +7,6 @@
 #include "main/code_0204872c.h"
 #include "main/code_02049388.h"
 
-struct Unk0204856c;
 void func_020497f0(int a0);
 
 u8 data_020b9ce0[448];

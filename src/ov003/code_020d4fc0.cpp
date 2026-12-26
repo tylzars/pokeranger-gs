@@ -29,42 +29,6 @@ s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8
 
 typedef s32 (*FN)(...);
 
-struct Unkov003_020d4d38B_2 {
-    /* 000 */ u8 pad_00[0x2b8];
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ u8 pad_2bc[0x94];
-    /* 350 */ struct Unkov003_020d4d38D *mUnk_350;
-    /* 354 */ u8 pad_354[0xac];
-    /* 400 */ u8 mUnk_400[0x124];
-    /* 524 */ u16 mUnk_524;
-    /* 526 */ u8 pad_526[0x2];
-    /* 528 */ s32 mUnk_528;
-};
-
-struct Unkov003_020d4d38 {
-    /* 0000 */ u8 pad_00[0x5d4];
-    /* 05d4 */ u8 mUnk_5d4[0x5d4];
-    /* 0ba8 */ u8 mUnk_ba8[0x458];
-    /* 1000 */ struct Unkov003_020d4d38B_2 mUnk_1000;
-    /* 152c */ s32 mUnk_152c;
-    /* 1530 */ u16 mUnk_1530;
-};
-
-struct Unkov003_020d4d38D {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov003_020d4d38Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_020d4f24 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ u16 mUnk_2c;
-};
-
 static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {
     for (s32 i = 0; i < 4; i++) {
         struct Unkov003_020dd790 *p = ((struct Unkov003_020dd790 **) data_ov003_0211e230)[i];

@@ -19,31 +19,6 @@
 #include "main/code_02001de8.h"
 #include "registers.h"
 
-struct Unk02019e94 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-};
-
-struct Unk0201a190Y {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 pad_30[2];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk0201a190Y *mUnk_3c[1];
-};
-
-struct Unk0201a190X {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unk0201a190W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0201a190X mUnk_04;
-};
-
 // non-matching: size
 struct Ent_i {
     s32 pad_00;
@@ -64,34 +39,7 @@ struct Cnt_i {
     s32 mUnk_34;
 };
 
-struct Unk0201a4d0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-};
-
-struct Unk0201a4d0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0201a4d0B mUnk_04;
-};
-
 #pragma optimization_level 3
-
-struct Unk0201a5f8Y {
-    /* 00 */ s32 pad_00[23];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ struct Unk0201a5f8Z **mUnk_60;
-};
-
-struct Unk0201a694_2 {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ struct Unk0201adb4 **mUnk_60;
-};
 
 CMenuButton::CMenuButton() {
     mUnk_0c = 1;

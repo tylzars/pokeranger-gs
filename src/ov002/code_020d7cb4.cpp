@@ -43,7 +43,6 @@
 #include "ov002/code_0211ccb8.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_02105abc_42;
 s32 func_ov002_02105aac(void *a0);
 s32 func_ov002_02105b6c(struct UnkStruct_02105a74 *a0);
 

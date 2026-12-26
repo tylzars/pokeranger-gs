@@ -65,8 +65,6 @@ void CWaterEnvEffect::func_v2(s32 a1) {
 
 CWaterEnvEffect::~CWaterEnvEffect() {}
 
-class UnkStruct_02065970;
-
 Unkov023_020d7dfc::Unkov023_020d7dfc() {}
 
 Unkov023_020d7dfc::~Unkov023_020d7dfc() {
@@ -86,19 +84,3 @@ void func_ov023_020d7ea8(Unkov023_020d7dfc *a0) {
     func_02002150((Unk02002150Z *) a0);
     func_02002150((Unk02002150Z *) &a0->mUnk_18);
 }
-
-struct Unkov023_020d82f8 {
-    /* 000 */ struct Unkov023_020d82f8B *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x9e];
-    /* 1d2 */ u8 mUnk_1d2;
-    /* 1d3 */ u8 pad_1d3[0x1];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov023_020d82f8B;
-
-struct Unk02008fb8B_2;

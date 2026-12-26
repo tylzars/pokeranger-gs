@@ -49,17 +49,6 @@ s32 func_02065a80(...);
 s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
-struct Unkov002_02112b80 {
-    /* 0000 */ struct Unkov002_02112b80B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1ea0];
-    /* 1ea4 */ Unk0200e724Z mUnk_1ea4;
-};
-
-struct Unkov002_02112b80B {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 CCommuTextPrimitive::CCommuTextPrimitive() {
     mUnk_1c = 0;
     mUnk_14 = 0;
@@ -78,11 +67,6 @@ CCommuTextPrimitive::CCommuTextPrimitive() {
 CCommuTextPrimitive::~CCommuTextPrimitive() {
     this->func_v6();
 }
-
-struct Unk02008fb8B_2 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 mUnk_08[0x1c];
-};
 
 extern const u8 data_ov002_0211fbc4[5];
 

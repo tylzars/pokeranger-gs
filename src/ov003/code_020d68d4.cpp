@@ -233,8 +233,6 @@ struct Unkov003_020d6da4Z {
     /* 74 */ s32 mUnk_74;
 };
 
-struct Unkov003_020d6da4X;
-
 struct Unkov003_020d6da4W;
 
 struct Unk020d6da4Obj {

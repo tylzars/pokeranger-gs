@@ -18,26 +18,6 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-struct Unkov002_020f5544Z {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[507];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 pad_7f8[43];
-    /* 8a4 */ s32 mUnk_8a4;
-};
-
-struct Unkov002_020f5670 {
-    /* 00 */ struct Unkov002_020f5670B *mUnk_00;
-    /* 04 */ u8 pad_04[0x20];
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov002_020f5670B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 extern s32 data_ov002_02123c90[];
 
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}

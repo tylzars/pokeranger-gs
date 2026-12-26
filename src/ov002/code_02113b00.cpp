@@ -56,16 +56,6 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_021137a4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02113628 {
-    s8 mUnk_00;
-    s8 mUnk_01;
-};
-
 CCommuWaitingRoom::CCommuWaitingRoom() {
     mUnk_1c = 0;
 }

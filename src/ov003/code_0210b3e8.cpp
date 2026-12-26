@@ -17,11 +17,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unk0209cb44_10 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 CSkyShadow::CSkyShadow() : mUnk_258(0), mUnk_25c(0x1000) {}
 
 CSkyShadow::~CSkyShadow() {}

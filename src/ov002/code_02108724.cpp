@@ -24,8 +24,6 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-struct Unk02022610;
-
 struct Unkov002_02108724Z {
     /* 0000 */ s32 pad_00[2];
     /* 0008 */ u8 mUnk_08[0x238c];

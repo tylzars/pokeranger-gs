@@ -18,15 +18,6 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-struct Unkov002_020f5544Z {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[507];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 pad_7f8[43];
-    /* 8a4 */ s32 mUnk_8a4;
-};
-
 s32 data_ov002_02123c90[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
 
 CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}

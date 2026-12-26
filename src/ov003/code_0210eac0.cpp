@@ -430,24 +430,3 @@ void CSkyEnvEffectManage::func_ov003_0210f1c0() {
     v1 = data_ov003_02123148->mUnk_2250 == 1 ? 0xf : 0xa;
     mUnk_14 = v1;
 }
-
-struct Unkov003_0210f248W {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 pad_1c[5];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov003_0210f248V {
-    /* 0000 */ s32 pad_00[914];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ s32 pad_e4c[2];
-    /* 0e54 */ struct Unkov003_0210f248W *mUnk_e54;
-    /* 0e58 */ s32 pad_e58[1278];
-    /* 2250 */ s32 mUnk_2250;
-};
-
-struct Unkov003_0210f810Y {
-    /* 00 */ struct Unkov003_0210ef20X mUnk_00;
-};

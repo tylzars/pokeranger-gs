@@ -59,15 +59,4 @@ s32 CFieldTargetObjectTreasureBox::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 
 CFieldTargetObjectTreasureBox::~CFieldTargetObjectTreasureBox() {}
 
-struct Unkov002_020f5670 {
-    /* 00 */ struct Unkov002_020f5670B *mUnk_00;
-    /* 04 */ u8 pad_04[0x20];
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov002_020f5670B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 extern s32 data_ov002_02123c90[];

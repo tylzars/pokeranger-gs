@@ -48,11 +48,6 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-struct Unk0200d114 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 CNCERFile::CNCERFile() : mUnk_18(0) {}
 
 CNCERFile::~CNCERFile() {}

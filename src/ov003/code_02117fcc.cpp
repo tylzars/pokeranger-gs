@@ -214,18 +214,6 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
     p->mUnk_60 = v3;
 }
 
-struct Unkov003_02118410Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ CActor *mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[5];
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u8 pad_2a[0x6];
-    /* 30 */ s32 mUnk_30;
-};
-
 struct Unkov003_02118410X {
     /* 00 */ s32 pad_00[1];
     /* 04 */ u16 mUnk_04;
@@ -263,15 +251,6 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
     return 0;
 }
 
-struct Unkov003_021184d4Z;
-
-struct Unkov003_021184d4Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov003_021184d4Z **mUnk_04;
-    /* 08 */ s32 pad_08[8];
-    /* 28 */ u16 mUnk_28;
-};
-
 s32 CSkyGamePlayerControl::func_ov003_021184d4() {
     u16 v1;
 
@@ -295,38 +274,4 @@ s32 CSkyGamePlayerControl::func_ov003_021184d4() {
     return 0;
 }
 
-struct Unk02002190_13;
-
-struct Unk020aa2d4_13;
-
-struct Unkov003_02114138J;
-
-struct Unkov003_02114138C;
-
-struct Unkov003_02114138K;
-
-struct Unkov003_02114138D;
-
-struct Unkov003_02114138L;
-
-struct Unkov003_02114138E;
-
-struct Unkov003_02114138M;
-
-struct Unkov003_02114138F;
-
-struct Unkov003_02114138N;
-
-struct Unkov003_02114138G;
-
-struct Unkov003_02114138O;
-
-struct Unkov003_02114138H;
-
-struct Unkov003_0210bee0_2;
-
-struct Unkov003_02109db8_2;
-
 inline CSkyContext::~CSkyContext() {}
-
-struct Unk020ab4a0_17;

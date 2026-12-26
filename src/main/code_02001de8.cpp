@@ -23,13 +23,6 @@
 #include "fs_file_seek.h"
 #include "main/code_02001000.h"
 
-struct Unk02001994Z_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 CIrqControl::CIrqControl() {}
 
 CIrqControl::~CIrqControl() {}

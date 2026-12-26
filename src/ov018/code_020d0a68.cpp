@@ -202,21 +202,6 @@ void CStylerCustomScene::func_ov018_020d0f68() {
     }
 }
 
-struct Unk0200b8f8_3 {
-    /* 00 */ struct Unk0201eb90 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x1c];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ Unk0201a5f8 **mUnk_2c;
-    /* 30 */ u8 pad_30[0x40];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x8];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-};
-
 struct Unkov018_020d0a68B {
     /* 0 */ s32 mUnk_00[2][7][11];
 };

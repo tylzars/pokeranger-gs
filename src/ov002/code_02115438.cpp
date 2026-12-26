@@ -171,10 +171,6 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
     }
 }
 
-struct Unk020ba700_2 {
-    /* 00 */ u8 mUnk_00[6];
-};
-
 typedef s32 (*FN)(...);
 
 struct E02115970 {

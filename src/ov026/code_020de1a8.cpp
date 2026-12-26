@@ -68,11 +68,6 @@ extern s32 data_ov026_020e69c4[];
 s32 func_ov026_020ddc28(...);
 s32 func_02043d20(...);
 
-struct Unkov026_020ddbb4C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     struct Unkov026_020d1f9c *v2;
     struct Unkov026_020d1f9c *v1;

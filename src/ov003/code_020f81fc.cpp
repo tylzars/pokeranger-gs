@@ -377,34 +377,11 @@ void func_ov003_020f88b0(Unkov003_020f8770 *a0) {
     a0->mUnk_534 = 2;
 }
 
-struct Unkov003_020f8bf8B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_020f8bf8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov003_020f8d30Z : public Unk020031ac {
     Unkov003_020f8d30Z(const Unk020031ac &a1) : Unk020031ac(a1) {}
 
     /* 08 */ s32 mUnk_08;
 };
-
-struct Unkov003_020f8dd4 {
-    /* 000 */ struct Unkov003_020f8dd4B *mUnk_00;
-    /* 004 */ u8 pad_04[0xf0];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0xd8];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_020f8dd4B;
 
 struct Unkov003_0211c0b4 data_ov003_0211c0b4[10] = {
     {0x54, 4, {0xd6, 0xe, 0x1e, 0xc8, 0xe, 0}},  {0x54, 5, {0xd7, 0x14, 0x1e, 0xc8, 4, 0}},

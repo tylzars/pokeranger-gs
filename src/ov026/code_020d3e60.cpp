@@ -88,12 +88,6 @@ CMultiPlayPartnerSelectScene::CMultiPlayPartnerSelectScene()
 
 CMultiPlayPartnerSelectScene::~CMultiPlayPartnerSelectScene() {}
 
-struct Unk02009064_29 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_29 *mUnk_28;
-    /* 2c */ struct Unk02009064_29 *mUnk_2c;
-};
-
 void CMultiPlayPartnerSelectScene::func_v21() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
 }

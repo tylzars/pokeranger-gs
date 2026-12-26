@@ -180,34 +180,6 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
     return 0;
 }
 
-struct Unkov003_020fc130 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x2];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 pad_19[0x3];
-    /* 1c */ struct Unkov003_020fc130C *mUnk_1c;
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ CActor *mUnk_30;
-    /* 34 */ CActor *mUnk_34;
-    /* 38 */ struct Unkov003_020fc174C_m *mUnk_38;
-    /* 3c */ struct Unkov003_020fc6b8C *mUnk_3c;
-};
-
-struct Unkov003_020fc174C_m;
-
-struct Unkov003_020fc6b8C {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 pad_30[0x1];
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-};
-
 extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);

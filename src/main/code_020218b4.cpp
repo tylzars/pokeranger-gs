@@ -73,12 +73,6 @@ void UnkStruct_020b617c::func_02021a48(s32 a1) {
     mUnk_24 = -1;
 }
 
-struct Unk02021a6c {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 s32 UnkStruct_020b617c::func_02021a6c() {
     s32 v1;
 

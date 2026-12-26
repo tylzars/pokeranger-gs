@@ -21,13 +21,6 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-struct Unkov002_020eaec8X {
-    /* 0000 */ s32 pad_00[1917];
-    /* 1df4 */ s32 mUnk_1df4;
-    /* 1df8 */ s32 pad_1df8[95];
-    /* 1f74 */ u8 mUnk_1f74[0x4];
-};
-
 s32 CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }

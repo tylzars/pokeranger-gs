@@ -213,11 +213,6 @@ s32 CCaptureParticle::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-struct Unkov003_020d4f24 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ u16 mUnk_2c;
-};
-
 void CCaptureParticle::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;

@@ -130,16 +130,6 @@ s32 CMultiPlayTradeScene::func_ov026_020e3934() {
     return mUnk_248c[mUnk_2504];
 }
 
-struct Unkov026_020e394cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 void CMultiPlayTradeScene::func_v17() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
@@ -180,16 +170,6 @@ void CMultiPlayTradeScene::func_v17() {
     func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
     func_02009e60(sp1c);
 }
-
-struct Unkov026_020e3a78Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
 
 void CMultiPlayTradeScene::func_v18() {
     u8 sp1c[32];

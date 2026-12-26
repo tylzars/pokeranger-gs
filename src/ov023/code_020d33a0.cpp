@@ -82,12 +82,6 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
     mUnk_14 = -1;
 }
 
-struct Unkov023_020d34acZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
 CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     CSkyCapturePokemon *v1;
 

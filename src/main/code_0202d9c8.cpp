@@ -714,82 +714,9 @@ s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct Unk020291bcB *a2) {
 
 CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}
 
-struct Unk0202ea08B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk0202ea08C_2 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
 typedef s32 (*FN)(...);
 
 extern const u8 data_0209bff8[];
 extern const u8 data_0209bffc[];
 extern const u8 data_0209bffe[];
 extern const u8 data_0209c000[];
-
-struct Unk0202ef24Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unk0202ef24Y {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x6];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0202ef24X {
-    /* 00 */ struct Unk0202ef24Z *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 pad_20[2];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[11];
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u8 pad_5a[0xe];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 pad_6c[1];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 pad_80[1];
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88[4];
-    /* 98 */ s32 mUnk_98[4];
-    /* a8 */ struct Unk0202ef24Y *mUnk_a8[4];
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 pad_c0[2];
-    /* c8 */ u16 mUnk_c8;
-};
-
-struct Unk0202ef24V_2 {
-    /* 00 */ struct Unk0202ef24W mUnk_00[1];
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x2];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34[4];
-    /* 44 */ s32 mUnk_44[4];
-    /* 54 */ struct Unk0202ef24Y *mUnk_54[4];
-};

@@ -18,17 +18,10 @@
 #include "main/code_02019218.h"
 #include "main/code_0205c000.h"
 
-struct Unk02022610;
-
 void CQuestScene::ReleaseResource() {
     ((UnkStruct_02016094 *) &mUnk_18)->func_02017d5c();
     func_02009094(&data_020aa770);
 }
-
-struct Unkov015_020d0c28Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
 
 s32 func_0202208c(...);
 

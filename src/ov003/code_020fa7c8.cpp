@@ -403,8 +403,6 @@ struct Unkov003_020fb09c {
     /* 110 */ COBJText *mUnk_110;
 };
 
-struct Unk02002190_7;
-
 struct Unk020aa2d4_7;
 
 extern u8 data_ov003_0211c47c[];

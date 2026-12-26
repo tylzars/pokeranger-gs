@@ -287,12 +287,3 @@ void CDemoGameTitleState::func_v4() {}
 void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d8fd8Z *a1) {}
 
 CDemoGameTitleState::~CDemoGameTitleState() {}
-
-struct Unkov028_020d9968B_2 {
-    /* 000 */ u8 pad_00[0x120];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x58];
-    /* 1c8 */ s32 mUnk_1c8;
-};

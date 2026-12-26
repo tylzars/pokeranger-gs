@@ -599,8 +599,6 @@ struct Unk0205f3c4_3 {
     /* 08 */ u8 pad_08[0x24];
 };
 
-struct Unkov003_020fc6b8_3;
-
 void func_ov003_020e2fa4(Unkov003_020de054 *a0) {
     s32 v2;
     struct Unk0205f3c4_3 *v3;

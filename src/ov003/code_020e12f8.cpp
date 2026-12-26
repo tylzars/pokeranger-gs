@@ -50,8 +50,6 @@ void func_ov003_020e12f8(CCapturePlayer *a0) {
 
 struct Unkov003_0211e22c_5;
 
-struct Unkov003_020e13e4D;
-
 s32 func_ov003_020e13e4(CCapturePlayer *a0) {
     struct Unk02012f04B *v5 = data_ov003_0211e22c;
     struct Unkov003_0211df3c *v3 = data_ov003_0211e234;

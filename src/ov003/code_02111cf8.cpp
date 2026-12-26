@@ -61,8 +61,6 @@
 #include "fx_mtx44.h"
 #include "ov003/code_020feb94.h"
 
-class UnkStruct_02065970;
-
 CSkyShotObjectManage::CSkyShotObjectManage() {
     func_02079c2c(0, mUnk_18, 0x100);
     mUnk_118 = 0;
@@ -71,8 +69,6 @@ CSkyShotObjectManage::CSkyShotObjectManage() {
 s32 CSkyShotObjectManage::func_v8() {
     return (s32) new CSkyShotObject;
 }
-
-struct Unkov003_02111d68Y;
 
 s32 func_ov003_02111d68(CSkyShotObjectManage *a0) {
     s32 v1;
@@ -121,8 +117,6 @@ CSkyShotObject *func_ov003_02111e08(CSkyShotObjectManage *a0) {
     }
     return 0;
 }
-
-struct Unkov003_02111e4cZ;
 
 static inline void set1dc_(CSkyShotObject *o, Vec3 v) {
     o->mUnk_1dc = v;

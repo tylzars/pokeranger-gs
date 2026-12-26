@@ -22,8 +22,6 @@
 #include "main/code_02062d28.h"
 
 struct Unk02022d24Y_2;
-struct Unk02022d24Z_2;
-struct Unk020c15a8_25;
 struct CFieldContext;
 void func_ov002_02105cac(struct CFieldActorManage *a0);
 

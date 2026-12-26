@@ -243,11 +243,6 @@ s32 func_020374e8(...);
 
 s32 func_020374e8(...);
 
-struct Unk020a4238 {
-    /* 0 */ void (*mUnk_00)(void);
-    /* 4 */ u32 mUnk_04;
-};
-
 struct A6ee8 {
     u8 pad_00[0x80];
 };

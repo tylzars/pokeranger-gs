@@ -373,15 +373,6 @@ s32 func_ov002_020ec880(struct Unkov002_020ec880Y *a0, struct Unkov002_020ec880Z
     return 0;
 }
 
-struct Unkov002_020ec92cZ {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 struct Unkov002_020ec92cX_2 {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 mUnk_08;

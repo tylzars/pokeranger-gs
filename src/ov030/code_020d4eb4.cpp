@@ -37,21 +37,6 @@
 
 void *func_0205f25c(void *a0, s32 a1);
 
-struct Unkov030_020d4990V {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c;
-};
-
-struct Unkov030_020d4990T {
-    /* 000 */ s32 pad_00[770];
-    /* c08 */ s32 mUnk_c08;
-};
-
-struct Unkov030_020d4990S {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 CSignMemoObject::CSignMemoObject() {
     mUnk_c28 = 0x1000;
     mUnk_c2c = 0x80000;

@@ -208,31 +208,4 @@ s32 func_02001d9c(s32 a0) {
 
 extern Unk020a1e78 data_020a1e9c;
 
-struct Unk02002254 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0207d590 mUnk_08;
-    /* 44 */ u8 pad_44[0xc];
-    /* 50 */ u8 mUnk_50[0x4];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x4];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0x10];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-};
-
-struct Unk02002218 {
-    /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 pad_08[0x58];
-    /* 0060 */ struct Unk02002254 mUnk_60[12];
-    /* 0600 */ u8 pad_600[0x68];
-    /* 0668 */ u16 mUnk_668;
-    /* 066a */ u16 mUnk_66a;
-    /* 066c */ u8 pad_66c[0x6000];
-    /* 666c */ u8 mUnk_666c[0x64];
-    /* 66d0 */ s32 mUnk_66d0;
-};
-
 struct Unk020aa18c *data_020aa18c;

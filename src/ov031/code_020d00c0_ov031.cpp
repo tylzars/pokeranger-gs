@@ -31,9 +31,6 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-class UnkStruct_020b61b0;
-
-struct Unk02022610;
 struct Unk020228ec;
 struct Unk020b6208;
 struct Unk020b6208 *func_020227d8(void);

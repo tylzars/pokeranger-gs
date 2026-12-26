@@ -351,8 +351,6 @@ void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
     func_ov028_020d2fd4((Unkov028_020d2fd4X_2 *) a0);
 }
 
-struct Unkov028_020d2fd4Z_2;
-
 struct Unkov028_020d2fd4Y_2;
 
 struct Unkov028_020d2fd4X_2 {

@@ -360,53 +360,6 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-struct Unkov002_020dfaccZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov002_020dfaccY {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ s32 (*mUnk_20)(...);
-};
-
-struct Unkov002_020dfaccX {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov002_020dfaccW {
-    /* 0000 */ struct Unkov002_020dfaccY *mUnk_00;
-    /* 0004 */ s32 pad_04[1989];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[4];
-    /* 1f30 */ s32 mUnk_1f30;
-    /* 1f34 */ s32 pad_1f34[5];
-    /* 1f48 */ struct Unkov002_020dfaccX *mUnk_1f48;
-    /* 1f4c */ s32 pad_1f4c[7];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ s16 mUnk_1f6a;
-    /* 1f6c */ s16 mUnk_1f6c;
-    /* 1f6e */ s16 mUnk_1f6e;
-    /* 1f70 */ u16 mUnk_1f70;
-};
-
-struct Unkov002_020dfaccV {
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0x20];
-    /* 26 */ s16 mUnk_26;
-};
-
-struct Unkov002_020dfaccU {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 func_0203f478(...);
 s32 func_020220ac(...);
 

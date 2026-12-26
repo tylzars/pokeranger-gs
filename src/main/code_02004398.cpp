@@ -18,22 +18,6 @@
 
 struct Unk02005054Z data_020a1f14[2] = {{(void *(*) (...)) func_020042f8, 0x4000}, {0, 1}};
 
-struct Unk02003a90_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk02003ca0_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02003ca0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk02005054Z data_020a1f48[5] = {{(void *(*) (...)) func_020042e8, 0x8b9c},
                                         {(void *(*) (...)) func_020042dc, 4},
                                         {(void *(*) (...)) func_020042cc, 0x88},

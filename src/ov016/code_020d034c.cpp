@@ -14,8 +14,6 @@
 #include "main/code_02022000.h"
 #include "ov016/code_020d00c0_ov016.h"
 
-class UnkStruct_020b61b0;
-
 extern u8 data_ov016_020d20f0[];
 
 u8 data_ov016_020d20f0[8] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e};

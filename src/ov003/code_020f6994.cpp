@@ -644,18 +644,3 @@ void func_ov003_020f7944(CCapturePokemon *a0) {
             break;
     }
 }
-
-struct Unkov003_020f7ae0 {
-    Unkov003_020f7ae0();
-    ~Unkov003_020f7ae0();
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CScriptData mUnk_04;
-};
-
-struct Unkov003_020f7dc4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};

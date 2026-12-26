@@ -40,11 +40,6 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 
-struct Unk0200e018_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov026_020dc350 *mUnk_04;
-};
-
 CActorDataManage::~CActorDataManage() {
     func_0200e588((struct Unk0200e724Z *) this);
 }

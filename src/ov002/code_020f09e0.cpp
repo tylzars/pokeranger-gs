@@ -168,9 +168,3 @@ void CFieldTargetObjectFallRockPlayer::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, 
 CFieldTargetObjectFallRockGround::~CFieldTargetObjectFallRockGround() {}
 
 CFieldTargetObjectFallRockPlayer::~CFieldTargetObjectFallRockPlayer() {}
-
-struct Unkov002_020f10c4W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
