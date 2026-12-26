@@ -3490,50 +3490,38 @@ s32 func_ov003_020e2908(void *a0, struct Unkov003_020eb170B *a1) {
     return (u16) (v6 * 0x1334 >> 0xc);
 }
 
-// non-matching: size
 s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-
-    v1 = a1;
-    v2 = a2;
     if (func_ov003_020d40cc(((CCapturePlayer *) a0)->mUnk_44c8) != 0) {
+        s32 v1 = a1;
         s32 sp0[4] = {0, 20, 40, 50};
-        if (v2 > 3) {
-            v2 = 3;
+        if (a2 > 3) {
+            a2 = 3;
         }
-        if (v2 < 0) {
-            v2 = 0;
+        if (a2 < 0) {
+            a2 = 0;
         }
-        v6 = v1 * sp0[v2];
-        v7 = v6 / 0xa;
-        v8 = v7 % 0xa;
-        if (v8 > 0) {
-            v7 = v7 - v8 + 0xa;
+        v1 = v1 * sp0[a2];
+        v1 = v1 / 0xa;
+        s32 v2 = v1 % 0xa;
+        if (v2 > 0) {
+            v1 = v1 - v2 + 0xa;
         }
-        v1 -= v7 / 0xa;
-        if (v1 < 1) {
-            v1 = 1;
+        a1 -= v1 / 0xa;
+        if (a1 < 1) {
+            a1 = 1;
         }
     } else if ((*(u8 *) ((u8 *) a0 + 0x1a) & 2) != 0) {
-        v3 = v1 * 0x19;
-        v4 = v3 / 0xa;
-        v5 = v4 % 0xa;
-        if (v5 > 0) {
-            v4 = v4 - v5 + 0xa;
+        s32 v1 = a1 * 0x19 / 0xa;
+        s32 v2 = v1 % 0xa;
+        if (v2 > 0) {
+            v1 = v1 - v2 + 0xa;
         }
-        v1 -= v4 / 0xa;
-        if (v1 < 1) {
-            v1 = 1;
+        a1 -= v1 / 0xa;
+        if (a1 < 1) {
+            a1 = 1;
         }
     }
-    return v1;
+    return a1;
 }
 
 s32 func_ov003_020e2acc(Unkov003_020e2accY *a0) {
