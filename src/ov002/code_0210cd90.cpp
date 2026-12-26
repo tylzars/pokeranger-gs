@@ -171,7 +171,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
-            CFieldTargetObject *o = mUnk_5698->func_ov002_020ed510(27);
+            CFieldTargetObject *o = ((UnkStruct_020ed510B *) mUnk_5698)->func_ov002_020ed510(27);
             o->func_02010668(v6, 0);
             o->func_v7();
             o->func_02010968(0);

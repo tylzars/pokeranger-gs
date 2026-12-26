@@ -54,8 +54,8 @@ struct Unkov003_0210beb8 {
     /* 00a */ s16 mUnk_0a;
 };
 
-struct Unk0210bec8;
-extern struct Unk0210bec8 data_ov003_02126308;
+struct Unkov003_0210bec8;
+extern struct Unkov003_0210bec8 data_ov003_02126308;
 
 void func_ov003_0211671c(struct Unkov003_02126550 *a0);
 void func_ov003_02116a60(CSkyCapturePlayer *a0);

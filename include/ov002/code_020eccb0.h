@@ -41,7 +41,6 @@ class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *func_v8();
-    CFieldTargetObject *func_ov002_020ed510(s32 a);
 
     /* 14 */ s32 mUnk_14;
 };

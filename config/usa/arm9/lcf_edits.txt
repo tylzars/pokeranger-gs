@@ -5936,7 +5936,6 @@ alias _ZN26CMultiPlayQuestResultScene19func_ov026_020df740Ev _ZN25CMultiPlayQues
 alias _ZN18CCaptureStylerLine13func_02052954EPi _ZN18CCaptureStylerLine13func_02052954EP11Unk020031ac 0
 alias _ZN18CFieldTargetObject7func_v0Ev _ZN18CFieldTargetObject7func_v0EP11CFieldActori 0
 alias _ZN18CFieldTargetObject7func_v5Ev _ZN29CFieldTargetObjectTreasureBox7func_v1EP13CFieldContextii 0
-alias _ZN24CFieldTargetObjectManage19func_ov002_020ed510Ei _ZN19UnkStruct_020ed510B19func_ov002_020ed510Ei 0
 alias func_02000d58 _ZN5CHeapC2Ev 0
 alias func_02000d70 _ZN5CHeapC1Ev 0
 alias func_02000d88 _ZN5CHeapD1Ev 0
@@ -6601,7 +6600,7 @@ alias func_0203f3a0 _ZN16CFieldTargetLineD1Ev 0
 alias func_0203f3a4 _ZN16CFieldTargetLineD0Ev 0
 alias func_0203f3b8 _ZN19CFieldMapDataManageC1Ev 0
 alias func_0203fe58 _ZN27CMapPlacementDataLayerActorD0Ev 0
-alias func_0203fe88 _ZN27CMapPlacementDataLayerActorD2Ev 0
+alias func_0203fe88 _ZN27CMapPlacementDataLayerActorD1Ev 0
 alias func_0203feb0 _ZN32CMapPlacementDataLayerStartPointD1Ev 0
 alias func_0203fed8 _ZN32CMapPlacementDataLayerStartPointD0Ev 0
 alias func_0203ff08 _ZN28CMapPlacementDataLayerShadowD1Ev 0
@@ -10251,6 +10250,30 @@ alias OSi_ThreadInfo data_020c6560 0x24
 
 alias data_ov002_02121014 _ZTV20CFieldToCaptureState 8
 alias data_ov002_02121034 _ZTV21CFieldToCaptureStateP 8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

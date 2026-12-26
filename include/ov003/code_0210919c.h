@@ -44,11 +44,3 @@ public:
     /* 94 */ COBJText *mUnk_94;
 };
 
-struct Unkov003_02109598 {
-    Unkov003_02109598();
-    ~Unkov003_02109598();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x14];
-    /* 18 */ u8 mUnk_18[0x7c];
-    /* 94 */ s32 mUnk_94;
-};

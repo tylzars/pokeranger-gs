@@ -194,17 +194,5 @@ struct Unk020a1e78_5 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-struct Unkov003_020fbf78 {
-    Unkov003_020fbf78();
-    ~Unkov003_020fbf78();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
-    /* 1c */ struct Unk020a1e78_5 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 extern u8 data_ov003_0211c494[];
 extern u8 data_ov003_0211c4e8[];

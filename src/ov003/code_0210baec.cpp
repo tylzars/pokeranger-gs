@@ -70,7 +70,7 @@
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
 
-Unk0210bec8 data_ov003_02126308;
+Unkov003_0210bec8 data_ov003_02126308;
 
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 

@@ -245,4 +245,4 @@ void CSkyCaptureAddBrowserState::func_v3() {
 
 CSkyCaptureAddBrowserState::~CSkyCaptureAddBrowserState() {}
 
-Unkov003_02109598 data_ov003_02126264;
+CSkyCaptureAddBrowserState data_ov003_02126264;

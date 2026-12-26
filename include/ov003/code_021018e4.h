@@ -198,8 +198,8 @@ class CSkyExitState;
 extern class CSkyExitState data_ov003_021258bc;
 class CSkyMenuState;
 extern class CSkyMenuState data_ov003_021258dc;
-struct Unkov003_02109598;
-extern struct Unkov003_02109598 data_ov003_02126264;
+class CSkyCaptureAddBrowserState;
+extern class CSkyCaptureAddBrowserState data_ov003_02126264;
 
 void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
 

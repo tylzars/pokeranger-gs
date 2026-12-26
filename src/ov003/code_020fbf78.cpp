@@ -124,7 +124,7 @@ void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
     v1->func_v6(p2);
 }
 
-Unkov003_020fbf78 data_ov003_021227ac;
+CCaptureCheckReleaseState data_ov003_021227ac;
 
 static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
