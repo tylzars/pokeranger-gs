@@ -131,15 +131,15 @@ void CSkyUpperFreeFlight::func_v2() {}
 
 void CSkyUpperFreeFlight::func_v6() {
     u32 v2;
-    s32 v1;
+    UnkStruct_0200ab40 *v1;
 
-    v1 = (s32) &mUnk_0c[0];
+    v1 = &mUnk_0c[0];
     v2 = 0;
     do {
-        func_0200abfc(v1);
-        func_0200ac0c(v1);
+        v1->func_0200abfc();
+        v1->func_0200ac0c();
         v2++;
-        v1 += 0x78;
+        v1++;
     } while (v2 < 3);
 }
 

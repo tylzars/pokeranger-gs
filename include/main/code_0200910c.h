@@ -42,7 +42,7 @@ struct Unkov002_020e9214B;
 struct Unkov002_020ec880B;
 struct Unkov002_0210b5bcA;
 struct Unkov002_0210d3ecC;
-struct Unkov002_0210d3ecD;
+class CPlayerMapLocation;
 struct Unkov003_020e3874B;
 class CCaptureActorDataManage;
 struct Unkov026_020dcfac;
@@ -597,7 +597,7 @@ struct Unk020bd31c {
     /* 16cc */ u8 pad_16cc[0x578];
     /* 1c44 */ struct Unk02057ec8B mUnk_1c44;
     /* 1ca0 */ u8 pad_1ca0[0x578];
-    /* 2218 */ struct Unkov002_0210d3ecD *mUnk_2218;
+    /* 2218 */ CPlayerMapLocation *mUnk_2218;
     /* 221c */ struct Unk02058a20E *mUnk_221c;
     /* 2220 */ s32 mUnk_2220;
     /* 2224 */ u8 mUnk_2224;
@@ -635,25 +635,6 @@ struct Unkov002_020e9214B {
 
 struct Unkov002_0210d3ecC {
     /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov002_0210d3ecD {
-    void func_0205b620(s32 a1);
-    void func_ov003_020fefb4_inline(s32 a1, u8 a2) {
-        mUnk_51f |= 1 << a1;
-        mUnk_518[a1] = a2;
-    }
-
-    /* 000 */ u8 pad_00[0x510];
-    /* 510 */ s32 mUnk_510;
-    /* 514 */ s32 mUnk_514;
-    /* 518 */ u8 mUnk_518[4];
-    /* 51c */ u8 mUnk_51c;
-    /* 51d */ u8 mUnk_51d;
-    /* 51e */ u8 pad_51e[0x1];
-    /* 51f */ u8 mUnk_51f;
-    /* 520 */ u8 mUnk_520;
-    /* 521 */ u8 mUnk_521;
 };
 
 extern const struct Unk02096bac data_02096bac[];

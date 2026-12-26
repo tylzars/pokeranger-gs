@@ -46,8 +46,8 @@ void CSkyUpperFreeFlight::func_ov003_02113810() {
     for (v4 = 0; v4 < 3; v4++) {
         v1 += (v2)->func_0200ac1c(1, 0, v1, 0);
         v3 += (v2)->func_0200aca8(1, 0, v3, 0x20);
-        func_0200abe0((void *) v2);
-        func_0200abec((s32) v2);
+        v2->func_0200abe0();
+        v2->func_0200abec();
         v2++;
     }
 }

@@ -42,15 +42,15 @@ CSignMemoWindow::CSignMemoWindow() {}
 
 CSignMemoWindow::~CSignMemoWindow() {}
 
-void Unkov030_020d4fa0Z::func_ov030_020d51a8() {
+void CSignMemoWindow::func_ov030_020d51a8() {
     func_ov030_020d4fa0();
 }
 
-void func_ov030_020d51b4(s32 a0) {
-    func_0200abe0((void *) (a0 + 0xcd4));
-    func_0200abec(a0 + 0xcd4);
-    func_0200abfc(a0 + 0xcd4);
-    func_0200ac0c(a0 + 0xcd4);
+void CSignMemoWindow::func_ov030_020d51b4() {
+    mUnk_cd4.func_0200abe0();
+    mUnk_cd4.func_0200abec();
+    mUnk_cd4.func_0200abfc();
+    mUnk_cd4.func_0200ac0c();
 }
 
 static inline void set020d51f0(Unkov030_020d5088B *p, s32 x, s32 y) {

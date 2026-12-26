@@ -120,8 +120,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 DC_StoreAll();
                 mUnk_1c.func_0200ac1c(0, 0, 0x20, 0);
                 mUnk_1c.func_0200aca8(0, 0, 0, 0x20);
-                func_0200abe0(&mUnk_1c);
-                func_0200abec((s32) &mUnk_1c);
+                mUnk_1c.func_0200abe0();
+                mUnk_1c.func_0200abec();
                 mUnk_94.mUnk_00 = &mUnk_1c;
                 mUnk_94.func_0200b888(0, 0x1000, 0);
                 mUnk_08 = data_020aa770.func_0200910c(0x10000e9);
@@ -216,8 +216,8 @@ void CCaptureAddBrowserState::func_v4(Unkov003_020f953cY *a1) {
         delete mUnk_11c;
         mUnk_11c = NULL;
     }
-    func_0200abfc((s32) &mUnk_1c);
-    func_0200ac0c((s32) &mUnk_1c);
+    mUnk_1c.func_0200abfc();
+    mUnk_1c.func_0200ac0c();
     data_020aa770.func_020091b0(0x10000e9);
 }
 

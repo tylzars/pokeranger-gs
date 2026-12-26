@@ -171,8 +171,8 @@ void CTutorialManage::func_02063264() {
     self->mUnk_458 = 0;
     v5 = self->mUnk_2c;
     do {
-        func_0200abfc((s32) v5);
-        func_0200ac0c((s32) v5);
+        v5->mUnk_00.func_0200abfc();
+        v5->mUnk_00.func_0200ac0c();
         self->mUnk_2c[v4].mUnk_78 = -1;
         self->mUnk_2c[v4].mUnk_7c = 0;
         v4++;
@@ -295,8 +295,8 @@ void CTutorialManage::func_02063620() {
             isDone(p->mUnk_2c[i].mUnk_00.mUnk_54)) {
             p->mUnk_42c += p->mUnk_2c[i].mUnk_00.func_0200ac1c(0, 0, p->mUnk_42c, 0);
             p->mUnk_430 += p->mUnk_2c[i].mUnk_00.func_0200aca8(0, 0, p->mUnk_430, 0x20);
-            func_0200abe0(&p->mUnk_2c[i]);
-            func_0200abec((s32) &p->mUnk_2c[i]);
+            p->mUnk_2c[i].mUnk_00.func_0200abe0();
+            p->mUnk_2c[i].mUnk_00.func_0200abec();
             p->mUnk_2c[i].mUnk_7c = 0;
         }
     }

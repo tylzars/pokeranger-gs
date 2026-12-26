@@ -26,30 +26,27 @@ UnkStruct_0200ab40::~UnkStruct_0200ab40() {
     mUnk_54.func_02002150();
 }
 
-void func_0200abb8(s32 a0) {
-    struct UnkStruct_0200ab40 *v1;
-
-    v1 = (struct UnkStruct_0200ab40 *) a0;
-    ((CBinaryFile *) v1)->func_02002150();
-    v1->mUnk_1c.func_02002150();
-    v1->mUnk_38.func_02002150();
-    v1->mUnk_54.func_02002150();
+void UnkStruct_0200ab40::func_0200abb8() {
+    mUnk_00.func_02002150();
+    mUnk_1c.func_02002150();
+    mUnk_38.func_02002150();
+    mUnk_54.func_02002150();
 }
 
-void func_0200abe0(void *a0) {
-    ((CBinaryFile *) a0)->func_02002150();
+void UnkStruct_0200ab40::func_0200abe0() {
+    mUnk_00.func_02002150();
 }
 
-void func_0200abec(s32 a0) {
-    ((struct UnkStruct_0200ab40 *) a0)->mUnk_1c.func_02002150();
+void UnkStruct_0200ab40::func_0200abec() {
+    mUnk_1c.func_02002150();
 }
 
-void func_0200abfc(s32 a0) {
-    ((struct UnkStruct_0200ab40 *) a0)->mUnk_38.func_02002150();
+void UnkStruct_0200ab40::func_0200abfc() {
+    mUnk_38.func_02002150();
 }
 
-void func_0200ac0c(s32 a0) {
-    ((struct UnkStruct_0200ab40 *) a0)->mUnk_54.func_02002150();
+void UnkStruct_0200ab40::func_0200ac0c() {
+    mUnk_54.func_02002150();
 }
 
 s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {

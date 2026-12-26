@@ -146,8 +146,8 @@ void CCaptureResultState::func_v4(Unkov003_020f953cY *a1) {
         delete mUnk_110;
         mUnk_110 = 0;
     }
-    func_0200abfc((s32) &mUnk_10);
-    func_0200ac0c((s32) &mUnk_10);
+    mUnk_10.func_0200abfc();
+    mUnk_10.func_0200ac0c();
 }
 
 void CCaptureResultState::func_v1(CCaptureContext *a1, s32 a2) {
@@ -237,8 +237,8 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     DC_StoreAll();
     mUnk_10.func_0200ac1c(0, 0, 0x20, 0);
     mUnk_10.func_0200aca8(0, 0, 0, 0x20);
-    func_0200abe0(&mUnk_10);
-    func_0200abec((s32) &mUnk_10);
+    mUnk_10.func_0200abe0();
+    mUnk_10.func_0200abec();
     mUnk_88.mUnk_00 = &mUnk_10;
     mUnk_88.func_0200b888(0, 0x1000, 0);
     if (((data_ov003_0211e224))->func_ov003_020d4088() == 0) {

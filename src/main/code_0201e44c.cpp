@@ -106,8 +106,8 @@ void UnkStruct_0201e44c::func_0201e620() {
     v1 = &mUnk_10[0];
     v2 = 0;
     do {
-        func_0200abfc((s32) v1);
-        func_0200ac0c((s32) v1);
+        v1->func_0200abfc();
+        v1->func_0200ac0c();
         v2++;
         v1++;
     } while (v2 < 4);
@@ -237,8 +237,8 @@ void UnkStruct_0201e44c::func_0201ea34() {
     struct UnkStruct_0200ab40 *v5 = &mUnk_10[0];
     v6 = 0;
     do {
-        func_0200abe0(v5);
-        func_0200abec((s32) v5);
+        v5->func_0200abe0();
+        v5->func_0200abec();
         v6++;
         v5++;
     } while (v6 < 3);
@@ -289,8 +289,8 @@ void UnkStruct_0201e44c::func_0201eb90() {
     v5 = 0;
     v6 = &mUnk_10[0];
     do {
-        func_0200abe0(v6);
-        func_0200abec((s32) v6);
+        v6->func_0200abe0();
+        v6->func_0200abec();
         v5++;
         v6++;
     } while (v5 < 3);
@@ -373,8 +373,8 @@ void UnkStruct_0201e44c::func_0201eea0() {
     DC_StoreAll();
     mUnk_10[0].func_0200ac1c(0, 0, 0, 0);
     mUnk_10[0].func_0200aca8(0, 0, 0, 0x40);
-    func_0200abe0(&mUnk_10[0]);
-    func_0200abec((s32) &mUnk_10[0]);
+    mUnk_10[0].func_0200abe0();
+    mUnk_10[0].func_0200abec();
     v1 = &mUnk_10[0];
     mUnk_1f0[0].mUnk_00 = v1;
     mUnk_1f0[1].mUnk_00 = v1;

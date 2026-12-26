@@ -5,7 +5,6 @@
 
 struct CommandListWriter;
 
-struct Unk0205b624;
 struct Unk0205ba6cW;
 struct Unk0205ba6cX;
 struct Unk0205cde0;

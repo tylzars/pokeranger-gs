@@ -1,3 +1,4 @@
+#include "main/code_0205aab0.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020feb94.h"
@@ -85,7 +86,7 @@ extern struct Unkov003_0211de04 data_ov003_0211de04;
 
 void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     CCommuDataManager *v1;
-    struct Unkov002_0210d3ecD *v2;
+    CPlayerMapLocation *v2;
     CCommuDataManager *v3;
     s32 v4;
     s32 v5;
@@ -107,7 +108,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_208 = (struct Unkov003_020fefb4B *) data_ov003_0212282c;
     func_ov003_020d1d38();
     v1 = func_ov003_020ffa44(this);
-    v2 = (struct Unkov002_0210d3ecD *) data_020bd31c->mUnk_2218;
+    v2 = data_020bd31c->mUnk_2218;
     if (v2 && func_ov003_020d40fc() == 0) {
         v2->mUnk_520 = 1;
         v2->mUnk_51c = v1->mUnk_fc.mUnk_08;
@@ -319,7 +320,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         CPlayerGauge *r = data_020bd31c;
         r->func_0205a868(func_ov003_020fefb4_inline(this)->func_020441a8());
         s32 i;
-        struct Unkov002_0210d3ecD *l = (struct Unkov002_0210d3ecD *) data_020bd31c->mUnk_2218;
+        CPlayerMapLocation *l = data_020bd31c->mUnk_2218;
         for (i = 0; i < 4; i++) {
             if (func_ov003_020fefb4_inline(this)->func_v18(i) != 0) {
                 func_ov003_020fefb4_inline(this);

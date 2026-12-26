@@ -101,15 +101,15 @@ void CPlayerMapLocation::func_0205b5f8() {
 
 void func_0205b61c(void) {}
 
-void Unkov002_0210d3ecD::func_0205b620(s32 a1) {}
+void CPlayerMapLocation::func_0205b620(s32 a1) {}
 
-void Unk0205b624::func_0205b624() {
+void CPlayerMapLocation::func_0205b624() {
     if (mUnk_520 == 0) {
         mUnk_51f = 0;
         return;
     }
     func_0205b680();
-    data_020ab4a0.func_0200ce9c((CDrawable *) this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020031ac *a2) {
@@ -118,7 +118,7 @@ s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020031ac *a2) {
     return mUnk_51c;
 }
 
-void Unk0205b624::func_0205b680() {
+void CPlayerMapLocation::func_0205b680() {
     s32 v2;
     struct CommandListWriter *v3;
     struct CommandListWriter sp14;
@@ -153,7 +153,7 @@ void CPlayerMapLocation::func_v3(IDrawableListener *a1) {
     }
 }
 
-void Unk0205b624::func_0205b79c(struct CommandListWriter *a1) {
+void CPlayerMapLocation::func_0205b79c(struct CommandListWriter *a1) {
     s16 x __attribute__((aligned(4)));
     s16 y;
     s32 x2;
@@ -172,7 +172,7 @@ void Unk0205b624::func_0205b79c(struct CommandListWriter *a1) {
     func_0205b4f0(a1, ((mUnk_51c - 1) * 0xa + x), y2, 0xa, 2);
 }
 
-void Unk0205b624::func_0205b924(struct CommandListWriter *a1, s32 a2) {
+void CPlayerMapLocation::func_0205b924(struct CommandListWriter *a1, s32 a2) {
     s32 v2;
     s16 v3;
     s16 v1;
@@ -207,8 +207,8 @@ struct Unk0205ba6cPoint {
     /* 4 */ s32 y;
 };
 
-void Unk0205b624::func_0205ba6c(struct CommandListWriter *a1, s32 a2) {
-    u8 *v1 = &mUnk_518;
+void CPlayerMapLocation::func_0205ba6c(struct CommandListWriter *a1, s32 a2) {
+    u8 *v1 = mUnk_518;
     s16 x = v1[a2] * 0xa + (func_0205bcb8() + (mUnk_510 >> 0xc));
     s16 y = (mUnk_514 >> 0xc) + 0xb;
     u16 colors[4] = {0x7fe0, 0x1f, 0x3a3, 0xbbf};
@@ -231,7 +231,7 @@ void Unk0205b624::func_0205ba6c(struct CommandListWriter *a1, s32 a2) {
     }
 }
 
-s32 Unk0205b624::func_0205bcb8() {
+s32 CPlayerMapLocation::func_0205bcb8() {
     s32 v1;
 
     v1 = mUnk_51c * 0xa;

@@ -65,8 +65,8 @@ void UnkStruct_02016094::func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s
     do {
         if (v6 == a2) {
             s32 v10 = a7 << 5;
-            func_0200abfc((s32) v6);
-            func_0200ac0c((s32) v6);
+            v6->func_0200abfc();
+            v6->func_0200ac0c();
             func_0200b0dc(&v6->mUnk_38, a3);
             func_0200b0dc(&v6->mUnk_54, v2);
             func_0200b0dc(v6, v3);
@@ -79,8 +79,8 @@ void UnkStruct_02016094::func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s
                 DC_FlushRange((const void *) v6->mUnk_1c.func_0200d3f4(), v11);
                 v6->func_0200aca8(a1, 0, v1->mUnk_f78[v8], v11);
             }
-            func_0200abe0(v6);
-            func_0200abec((s32) v6);
+            v6->func_0200abe0();
+            v6->func_0200abec();
         }
         v8++;
         v6++;
@@ -101,7 +101,7 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
         v1 = &mUnk_27c[a1];
         v2 = &v1->mUnk_3d8[a2];
         if (mUnk_1ec[a2] == 1) {
-            func_0200abb8((s32) v2);
+            v2->func_0200abb8();
             func_0200b0dc(&v2->mUnk_38, a3);
             func_0200b0dc(&v2->mUnk_54, a4);
             func_0200b0dc(v2, a5);
@@ -145,8 +145,8 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
             }
             mUnk_1ec[a2] = 2;
         }
-        func_0200abe0(v2);
-        func_0200abec((s32) v2);
+        v2->func_0200abe0();
+        v2->func_0200abec();
         return v2;
     }
     v1 = &mUnk_27c[a1];
@@ -155,7 +155,7 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
         return 0;
     }
     if (mUnk_1ec[a2] == 2) {
-        func_0200abb8((s32) v2);
+        v2->func_0200abb8();
         mUnk_18c[a2] = 1;
         mUnk_1ec[a2] = 1;
         func_0200b0dc(&v2->mUnk_38, a3);
@@ -236,8 +236,8 @@ s32 UnkStruct_02016094::func_0201973c() {
                         v1->mUnk_3d4 += v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
                     }
                 }
-                func_0200abe0(v2);
-                func_0200abec((s32) v2);
+                v2->func_0200abe0();
+                v2->func_0200abec();
                 mUnk_6c[i] = -1;
                 mUnk_18c[i] = -1;
             } else {

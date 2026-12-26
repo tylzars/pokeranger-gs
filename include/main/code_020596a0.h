@@ -3,25 +3,9 @@
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
+#include "main/code_0205aab0.h"
 
 class CFieldStationedActorDataManage;
-
-class UnkStruct_020596a0B {
-public:
-    virtual ~UnkStruct_020596a0B();
-
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x508];
-    /* 510 */ s32 mUnk_510;
-    /* 514 */ s32 mUnk_514;
-    /* 518 */ u8 mUnk_518[4];
-    /* 51c */ u8 mUnk_51c;
-    /* 51d */ u8 mUnk_51d;
-    /* 51e */ u8 pad_51e[0x1];
-    /* 51f */ u8 mUnk_51f;
-    /* 520 */ u8 mUnk_520;
-    /* 521 */ u8 mUnk_521;
-};
 
 struct UnkStruct_0205aec4 {
     UnkStruct_0205aec4() {}
@@ -161,7 +145,7 @@ struct CPlayerGauge {
     /* 1668 */ Unk020031ac mUnk_1668;
     /* 1670 */ UnkStruct_0205aec4 mUnk_1670;
     /* 1c44 */ UnkStruct_0205aec4 mUnk_1c44;
-    /* 2218 */ UnkStruct_020596a0B *mUnk_2218;
+    /* 2218 */ CPlayerMapLocation *mUnk_2218;
     /* 221c */ CActor *mUnk_221c;
     /* 2220 */ s32 mUnk_2220;
     /* 2224 */ u8 mUnk_2224;

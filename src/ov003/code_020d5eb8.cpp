@@ -427,7 +427,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
             if (mUnk_2440[i + 4] == 0 || mUnk_2440[i + 4]->mUnk_00.mUnk_10 != c) {
                 func_0200b0dc(mUnk_2440[i + 4], c);
                 func_0200b0dc(&mUnk_2440[i + 4]->mUnk_1c, e);
-                func_0200abfc((s32) mUnk_2440[i + 4]);
+                mUnk_2440[i + 4]->func_0200abfc();
                 func_0200b0dc(&mUnk_2440[i + 4]->mUnk_38, f);
                 mUnk_08.func_020176a4(1, i + 0x27);
             }

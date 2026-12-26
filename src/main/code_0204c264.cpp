@@ -211,7 +211,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             DC_FlushRange((void *) g->mUnk_1c.func_0200d3f4(), g->mUnk_1c.func_0200d408());
             MIi_CpuCopy16((void *) mUnk_180->mUnk_1c.func_0200d3f4(), mUnk_184, 0x100);
-            func_0200abec((s32) mUnk_180);
+            mUnk_180->func_0200abec();
             if (mUnk_180) {
                 delete mUnk_180;
                 mUnk_180 = 0;
@@ -866,7 +866,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         v9 = (v5 << 2) + 0xe4b;
         v10 = (v5 << 2) + 0xe4c;
         if (v6) {
-            func_0200abb8((s32) v6);
+            v6->func_0200abb8();
         }
         mUnk_f0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
@@ -887,7 +887,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     v17 = (v12 << 2) + 0xe7c;
     v18 = (a1 + 9 << 4) + 0x101;
     if (v13) {
-        func_0200abb8((s32) v13);
+        v13->func_0200abb8();
     }
     mUnk_e0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
     mUnk_118[a1] = v12;

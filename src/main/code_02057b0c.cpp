@@ -94,7 +94,7 @@ void CPlayerGauge::func_02058300(s32 a, class CFieldStationedActorDataManage *b,
     mUnk_2228 = 0;
     mUnk_1648 = 0;
     if (c != 0) {
-        mUnk_2218 = (UnkStruct_020596a0B *) new CPlayerMapLocation;
+        mUnk_2218 = new CPlayerMapLocation;
         mUnk_221c = new CActor;
     }
     for (s32 i = 0; i < 10; i++) {
@@ -258,7 +258,7 @@ void CPlayerGauge::func_v0(s32 a) {
         mUnk_221c->func_v2(a);
     }
     if (mUnk_2218 != NULL) {
-        ((struct Unkov002_0210d3ecD *) mUnk_2218)->func_0205b620(a);
+        mUnk_2218->func_0205b620(a);
     }
     func_020596a0();
 }
@@ -601,7 +601,7 @@ void CPlayerGauge::func_020596a0() {
     if (mUnk_221c != NULL) {
         mUnk_221c->func_v9(mUnk_1668.mUnk_00 + 0xb8000, mUnk_1668.mUnk_04 + 0x1c000 + mUnk_2220);
     }
-    UnkStruct_020596a0B *p = mUnk_2218;
+    CPlayerMapLocation *p = mUnk_2218;
     if (p != NULL) {
         switch (mUnk_1604) {
             case 0:
@@ -636,7 +636,7 @@ void CPlayerGauge::func_02059f14() {
         }
     }
     if (mUnk_2218 != NULL && (mUnk_1604 == 0 || mUnk_1604 == 2)) {
-        ((struct Unk0205b624 *) mUnk_2218)->func_0205b624();
+        mUnk_2218->func_0205b624();
     }
     if (mUnk_1614 == 2) {
         return;
@@ -676,7 +676,7 @@ void CPlayerGauge::func_02059f14() {
         mUnk_1670.func_0205b16c();
         mUnk_1c44.func_0205b16c();
         if (mUnk_2218 != NULL && mUnk_1604 == 1) {
-            ((struct Unk0205b624 *) mUnk_2218)->func_0205b624();
+            mUnk_2218->func_0205b624();
         }
     } else {
         mUnk_14[0].func_v3();
@@ -769,7 +769,7 @@ void CPlayerGauge::func_0205a400(s32 a1) {
     s32 v3;
     s32 v2;
     CActor *v6;
-    UnkStruct_020596a0B *v7;
+    CPlayerMapLocation *v7;
 
     mUnk_1608 = a1;
     v1 = a1 + 5;

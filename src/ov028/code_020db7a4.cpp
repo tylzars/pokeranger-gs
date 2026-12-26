@@ -121,8 +121,8 @@ void Unkov028_020db9d8::func_ov028_020dba64() {
     v1 = mUnk_04;
     v2 = 0;
     do {
-        func_0200abfc((s32) v1);
-        func_0200ac0c((s32) v1);
+        v1->func_0200abfc();
+        v1->func_0200ac0c();
         v2++;
         v1++;
     } while (v2 < 2);
@@ -300,8 +300,8 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     palOfs = 0x60;
     charOfs += mUnk_04[0].func_0200ac1c(0, 0, charOfs, 0);
     palOfs += mUnk_04[0].func_0200aca8(0, 0, palOfs, 0x20);
-    func_0200abe0(&mUnk_04[0]);
-    func_0200abec((s32) &mUnk_04[0]);
+    mUnk_04[0].func_0200abe0();
+    mUnk_04[0].func_0200abec();
     mUnk_f4[0].mUnk_04.mUnk_00 = &mUnk_04[0];
     mUnk_f4[0].mUnk_04.func_0200b888(0, 0x1000, 0);
     mUnk_f4[0].mUnk_00 = 1;
@@ -319,8 +319,8 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         DC_StoreAll();
         mUnk_04[1].func_0200ac1c(0, 0, charOfs, 0x3c0);
         mUnk_04[1].func_0200aca8(0, 0, palOfs, 0x140);
-        func_0200abe0(&mUnk_04[1]);
-        func_0200abec((s32) &mUnk_04[1]);
+        mUnk_04[1].func_0200abe0();
+        mUnk_04[1].func_0200abec();
         mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
         mUnk_f4[1].mUnk_04.func_0200b888(
             (u8) ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 31) >> 31), 0x1000, 0);

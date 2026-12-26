@@ -99,17 +99,17 @@ _ZN15CSignMemoObjectC1Ev kind:function(arm,size=0x68) addr:0x020d4f1c
 _ZN15CSignMemoObjectD1Ev kind:function(arm,size=0x4) addr:0x020d4f84
 _ZN15CSignMemoObjectD0Ev kind:function(arm,size=0x14) addr:0x020d4f88
 _ZN17CFieldCaptureLineD2Ev kind:function(arm,size=0x4) addr:0x020d4f9c
-_ZN18Unkov030_020d4fa0Z19func_ov030_020d4fa0Ev kind:function(arm,size=0x28) addr:0x020d4fa0
+_ZN15CSignMemoObject19func_ov030_020d4fa0Ev kind:function(arm,size=0x28) addr:0x020d4fa0
 _ZN15CSignMemoObject7func_v2EiP11Unk020031ac kind:function(arm,size=0x70) addr:0x020d4fc8
 _ZN15CSignMemoObject19func_ov030_020d5038EP7UnkU8x2i kind:function(arm,size=0x50) addr:0x020d5038
 _ZN15CSignMemoObject19func_ov030_020d5088Ev kind:function(arm,size=0x8c) addr:0x020d5088
 _ZN15CSignMemoWindowC1Ev kind:function(arm,size=0x34) addr:0x020d5114
 _ZN15CSignMemoWindowD1Ev kind:function(arm,size=0x2c) addr:0x020d5148
 _ZN15CSignMemoWindowD0Ev kind:function(arm,size=0x34) addr:0x020d5174
-_ZN18Unkov030_020d4fa0Z19func_ov030_020d51a8Ev kind:function(arm,size=0xc) addr:0x020d51a8
-_Z19func_ov030_020d51b4i kind:function(arm,size=0x3c) addr:0x020d51b4
+_ZN15CSignMemoWindow19func_ov030_020d51a8Ev kind:function(arm,size=0xc) addr:0x020d51a8
+_ZN15CSignMemoWindow19func_ov030_020d51b4Ev kind:function(arm,size=0x3c) addr:0x020d51b4
 _Z19func_ov030_020d51f0P11Unk0200cef8P18Unkov030_020d5088B kind:function(arm,size=0xa4) addr:0x020d51f0
-_ZN18Unkov030_020d5294Y19func_ov030_020d5294Eiii kind:function(arm,size=0xf0) addr:0x020d5294
+_ZN15CSignMemoWindow19func_ov030_020d5294Eiii kind:function(arm,size=0xf0) addr:0x020d5294
 _ZN15CSignMemoWindow19func_ov030_020d5384Ev kind:function(arm,size=0x2c) addr:0x020d5384
 _ZN14CSignListSceneC1Ev kind:function(arm,size=0x20) addr:0x020d53b0
 _ZN14CSignListSceneD1Ev kind:function(arm,size=0x14) addr:0x020d53d0
@@ -139,11 +139,11 @@ __sinit_ov030_020d5948 kind:function(arm,size=0x2c) addr:0x020d5948
 .p__sinit_ov030_020d591c kind:data(word) addr:0x020d5984
 .p__sinit_ov030_020d5948 kind:data(word) addr:0x020d5988
 _ZTI14CSignMemoScene kind:data(any) addr:0x020d59a0 weak
-__FUNCTION__$5424 kind:data(byte[13]) addr:0x020d59ac local
-__FUNCTION__$5432 kind:data(any) addr:0x020d59bc local
+__FUNCTION__$5432 kind:data(byte[13]) addr:0x020d59ac local
+__FUNCTION__$5440 kind:data(any) addr:0x020d59bc local
 _ZTS14CSignMemoScene kind:data(byte[17]) addr:0x020d59cc weak
 _ZTV14CSignMemoScene kind:data(any) addr:0x020d59e0
-@5537 kind:data(byte[18]) addr:0x020d5a2c local
+@5545 kind:data(byte[18]) addr:0x020d5a2c local
 _ZTI16CSignMemoContext kind:data(any) addr:0x020d5a40
 _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(byte[19]) addr:0x020d5a54
@@ -174,20 +174,20 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10
 _ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
-__FUNCTION__$5464 kind:data(byte[13]) addr:0x020d5d88 local
+__FUNCTION__$5472 kind:data(byte[13]) addr:0x020d5d88 local
 _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
-@5482 kind:data(byte[22]) addr:0x020d5dfc local
+@5490 kind:data(byte[22]) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@5400 kind:bss addr:0x020d5e24 local
+@5408 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@5553 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7760 kind:bss addr:0x020d5ee0 local
+@5560 kind:bss(size=0xc) addr:0x020d5ed4 local
+@7767 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
-@6404 kind:bss addr:0x020f10f4 local
+@6411 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100
-@5749 kind:bss addr:0x020f1d90 local
+@5756 kind:bss addr:0x020f1d90 local
 data_ov030_020f1d9c kind:bss(size=0x18d0) addr:0x020f1d9c
-@5692 kind:bss addr:0x020f366c local
+@5699 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss(size=0xc90) addr:0x020f3678

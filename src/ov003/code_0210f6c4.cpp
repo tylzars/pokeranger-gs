@@ -204,7 +204,7 @@ void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
 }
 
 struct Unk020c15a8_4 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
+    /* 000 */ CPlayerMapLocation *mUnk_00;
     /* 004 */ u32 mUnk_04;
     /* 008 */ CSkyEnemyObject **mUnk_08;
     /* 00c */ u32 mUnk_0c;

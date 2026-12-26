@@ -90,11 +90,8 @@ Unkov003_020f8eacT::~Unkov003_020f8eacT() {}
 
 CCaptureBeforeState data_ov003_02122498;
 
-struct Unkov003_020f8eacS;
-
 u8 data_ov003_0211c1b0[5] = "%s%s";
 void Unkov003_020f8eacT::func_ov003_020f8eac() {
-    struct Unkov003_020f8eacS **v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -122,27 +119,26 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_0200abb8((s32) this);
+    mUnk_00.func_0200abb8();
     func_0200b0dc(&mUnk_00.mUnk_38, 0x254a);
     func_0200b0dc(&mUnk_00.mUnk_54, 0x2549);
-    func_0200b0dc(this, 0x254b);
+    func_0200b0dc(&mUnk_00, 0x254b);
     func_0200b0dc(&mUnk_00.mUnk_1c, 0x254c);
     DC_StoreAll();
-    ((UnkStruct_0200ab40 *) this)->func_0200ac1c(0, 0, 0x4000, 0);
-    v1 = (Unkov003_020f8eacS **) data_020b99f8;
-    v2 = ((CCommuDataManager *) v1)->func_v29();
+    mUnk_00.func_0200ac1c(0, 0, 0x4000, 0);
+    v2 = data_020b99f8->func_v29();
     v3 = 7;
     v4 = 0x100;
     v5 = 0xe0;
     for (; v3 >= 0; v3--) {
         if (v3 != v2 && v3 != v2 + 4) {
-            ((UnkStruct_0200ab40 *) this)->func_0200aca8(0, v5, v4, 0x20);
+            mUnk_00.func_0200aca8(0, v5, v4, 0x20);
             v4 -= 0x20;
         }
         v5 -= 0x20;
     }
-    func_0200abe0(this);
-    func_0200abec((s32) this);
+    mUnk_00.func_0200abe0();
+    mUnk_00.func_0200abec();
     for (v7 = 0; v7 < 3; v7++) {
         mUnk_78[v7].func_0200b29c();
         mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;

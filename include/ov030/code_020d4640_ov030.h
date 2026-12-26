@@ -11,7 +11,6 @@ struct Unkov030_020d51f0B;
 struct Unkov030_020d05e0;
 struct Unkov030_020d4494B;
 struct Unkov030_020d4cbcB;
-struct Unkov030_020d4fa0Z;
 
 class CSignMemoRegisterState : public CSignMemoInputState {
 public:

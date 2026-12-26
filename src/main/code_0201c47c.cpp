@@ -583,14 +583,14 @@ void UnkStruct_0201c520::WindowCharInit() {
     DC_StoreAll();
     mUnk_438.func_0200ac1c(0, 0, 0, 0);
     mUnk_438.func_0200aca8(0, 0, 0, 0x60);
-    func_0200abe0(&mUnk_438);
-    func_0200abec((s32) &mUnk_438);
+    mUnk_438.func_0200abe0();
+    mUnk_438.func_0200abec();
     data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x38a, __FUNCTION__);
 }
 
 void UnkStruct_0201c520::func_0201da34() {
-    func_0200abfc((s32) this + 0x438);
-    func_0200ac0c((s32) &mUnk_438);
+    mUnk_438.func_0200abfc();
+    mUnk_438.func_0200ac0c();
     mUnk_8bc.func_0201e620();
     mUnk_50.func_02006d98();
     mUnk_00.func_02006d98();
@@ -792,8 +792,8 @@ void UnkStruct_0201c520::LoadYesNoButton() {
     s32 v3;
     UnkStruct_0201c520 *v4;
 
-    func_0200abfc((s32) &mUnk_438);
-    func_0200ac0c((s32) &mUnk_438);
+    mUnk_438.func_0200abfc();
+    mUnk_438.func_0200ac0c();
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
@@ -801,8 +801,8 @@ void UnkStruct_0201c520::LoadYesNoButton() {
     DC_StoreAll();
     mUnk_438.func_0200ac1c(0, 0, 0, 0);
     mUnk_438.func_0200aca8(0, 0, 0, 0x60);
-    func_0200abe0(&mUnk_438);
-    func_0200abec((s32) &mUnk_438);
+    mUnk_438.func_0200abe0();
+    mUnk_438.func_0200abec();
     func_0200b0dc(&mUnk_438.mUnk_38, 0x1000167);
     func_0200b0dc(&mUnk_438.mUnk_54, 0x1000168);
     v2 = &mUnk_438;
@@ -826,8 +826,8 @@ void UnkStruct_0201c520::LoadReleaseButton() {
     s32 v3;
     UnkStruct_0201c520 *v4;
 
-    func_0200abfc((s32) &mUnk_438);
-    func_0200ac0c((s32) &mUnk_438);
+    mUnk_438.func_0200abfc();
+    mUnk_438.func_0200ac0c();
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000169);
@@ -835,8 +835,8 @@ void UnkStruct_0201c520::LoadReleaseButton() {
     DC_StoreAll();
     mUnk_438.func_0200ac1c(0, 0, 0, 0);
     mUnk_438.func_0200aca8(0, 0, 0, 0x60);
-    func_0200abe0(&mUnk_438);
-    func_0200abec((s32) &mUnk_438);
+    mUnk_438.func_0200abe0();
+    mUnk_438.func_0200abec();
     func_0200b0dc(&mUnk_438.mUnk_38, 0x100016b);
     func_0200b0dc(&mUnk_438.mUnk_54, 0x100016c);
     v2 = &mUnk_438;
@@ -860,8 +860,8 @@ void UnkStruct_0201c520::LoadSaveButton() {
     s32 v3;
     UnkStruct_0201c520 *v4;
 
-    func_0200abfc((s32) &mUnk_438);
-    func_0200ac0c((s32) &mUnk_438);
+    mUnk_438.func_0200abfc();
+    mUnk_438.func_0200ac0c();
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
     func_0200b0dc(&mUnk_438, 0x1905);
@@ -869,8 +869,8 @@ void UnkStruct_0201c520::LoadSaveButton() {
     DC_StoreAll();
     mUnk_438.func_0200ac1c(0, 0, 0, 0);
     mUnk_438.func_0200aca8(0, 0, 0, 0x60);
-    func_0200abe0(&mUnk_438);
-    func_0200abec((s32) &mUnk_438);
+    mUnk_438.func_0200abe0();
+    mUnk_438.func_0200abec();
     func_0200b0dc(&mUnk_438.mUnk_38, 0x1907);
     func_0200b0dc(&mUnk_438.mUnk_54, 0x1908);
     v2 = &mUnk_438;

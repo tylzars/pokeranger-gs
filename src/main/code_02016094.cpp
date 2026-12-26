@@ -1191,10 +1191,10 @@ static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
     v1->mUnk_fe0 = 0;
     v1->mUnk_fd8 = 0;
     for (v6 = 0; v6 < 8; v6++) {
-        func_0200abb8((s32) &v1->mUnk_08[v6]);
+        v1->mUnk_08[v6].func_0200abb8();
     }
     for (v8 = 0; v8 < 0x18; v8++) {
-        func_0200abb8((s32) &v1->mUnk_3d8[v8]);
+        v1->mUnk_3d8[v8].func_0200abb8();
         v1->mUnk_f18[v8] = 0;
         v1->mUnk_f78[v8] = 0;
     }
@@ -1569,8 +1569,8 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018650(s32 a1, s32 a2, s32
                 v10 = a6 * 0x20;
                 DC_FlushRange((void *) v7->mUnk_1c.func_0200d3f4(), v10);
                 v2->mUnk_3d4 = v2->mUnk_3d4 + v7->func_0200aca8(a1, 0, v2->mUnk_3d4, v10);
-                func_0200abe0(v7);
-                func_0200abec((s32) v7);
+                v7->func_0200abe0();
+                v7->func_0200abec();
                 return v7;
             }
         }
@@ -1627,8 +1627,8 @@ s32 UnkStruct_02016094::func_020188bc() {
                     v4->mUnk_3c8 = v4->mUnk_3c8 + v5->func_0200ac1c(mUnk_28[v3], 0, v4->mUnk_3c8, 0);
                     DC_FlushRange((void *) v5->mUnk_1c.func_0200d3f4(), mUnk_48[v3] << 5);
                     v4->mUnk_3d4 = v4->mUnk_3d4 + v5->func_0200aca8(mUnk_28[v3], 0, v4->mUnk_3d4, mUnk_48[v3] << 5);
-                    func_0200abe0(v5);
-                    func_0200abec((s32) v5);
+                    v5->func_0200abe0();
+                    v5->func_0200abec();
                     mUnk_08[v1] = -1;
                 } else {
                     return 0;
@@ -1716,8 +1716,8 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02018cb0(s32 a1, s32 a2, s32
                     y->mUnk_3d4 -= -a6 * 0x20;
                     y->mUnk_3d4 += z->func_0200aca8(a1, 0, y->mUnk_3d4, n);
                 }
-                func_0200abe0(z);
-                func_0200abec((s32) z);
+                z->func_0200abe0();
+                z->func_0200abec();
                 return z;
             }
         }
@@ -1802,8 +1802,8 @@ s32 UnkStruct_02016094::func_02018fc4() {
                         v5->mUnk_3d4 = v5->mUnk_3d4 - (v13 << 5);
                         v5->mUnk_3d4 = v5->mUnk_3d4 + v6->func_0200aca8(mUnk_cc[v4], 0, v5->mUnk_3d4, v14);
                     }
-                    func_0200abe0(v6);
-                    func_0200abec((s32) v6);
+                    v6->func_0200abe0();
+                    v6->func_0200abec();
                     mUnk_6c[v1] = v3;
                 } else {
                     return 0;

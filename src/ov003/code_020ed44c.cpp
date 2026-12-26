@@ -80,8 +80,8 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
     } else {
         mUnk_08.func_0200aca8(0, 0, d * 0x20, 0x40);
     }
-    func_0200abe0(&mUnk_08);
-    func_0200abec((s32) &mUnk_08);
+    mUnk_08.func_0200abe0();
+    mUnk_08.func_0200abec();
     mUnk_108.mUnk_00 = &mUnk_08;
     for (s32 i = 0; i < mUnk_3a70; i++) {
         Unkov003_020ecb40 *g = this->func_ov003_020ed44c_inline(i);
@@ -90,16 +90,16 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         g->mUnk_04.func_0200ac1c(0, 0, a + k, 0);
         DC_FlushRange((void *) g->mUnk_04.mUnk_1c.func_0200d3f4(), 0x20);
         g->mUnk_04.func_0200aca8(0, 0, (e + i) * 0x20, 0x20);
-        func_0200abe0(&g->mUnk_04);
-        func_0200abec((s32) &g->mUnk_04);
+        g->mUnk_04.func_0200abe0();
+        g->mUnk_04.func_0200abec();
         g->mUnk_7c.mUnk_00 = &g->mUnk_04;
         g->mUnk_7c.func_0200b888(0, 0x1000, 0);
         func_ov003_020ed44c_inline2(&g->mUnk_104);
         g->mUnk_104.func_0200ac1c(0, 0, b + k, 0);
         ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mUnk_1c.func_0200d3f4(), 0x20);
         g->mUnk_104.func_0200aca8(0, 0, f * 0x20, 0x40);
-        func_0200abe0(&g->mUnk_104);
-        func_0200abec((s32) &g->mUnk_104);
+        g->mUnk_104.func_0200abe0();
+        g->mUnk_104.func_0200abec();
         g->mUnk_17c.mUnk_00 = &g->mUnk_104;
         g->mUnk_17c.func_0200b888(0, 0x1000, 0);
         g->mUnk_204.mUnk_00 = &mUnk_08;

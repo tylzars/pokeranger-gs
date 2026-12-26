@@ -715,8 +715,8 @@ void CSkyContext::func_ov003_02101c00() {
 }
 
 void CSkyContext::func_ov003_02101c50() {
-    func_0200abe0(&mUnk_2338);
-    func_0200abec((s32) &mUnk_2338);
+    mUnk_2338.func_0200abe0();
+    mUnk_2338.func_0200abec();
 }
 
 void CStaffrollContext::func_ov003_02101c74() {

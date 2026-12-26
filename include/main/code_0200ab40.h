@@ -94,6 +94,11 @@ public:
 struct UnkStruct_0200ab40 {
     UnkStruct_0200ab40();
     ~UnkStruct_0200ab40();
+    void func_0200abb8();
+    void func_0200abe0();
+    void func_0200abec();
+    void func_0200abfc();
+    void func_0200ac0c();
     s32 func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, MtxFx22 *a6, s32 a7, s32 a8,
@@ -108,11 +113,6 @@ struct UnkStruct_0200ab40 {
     /* 74 */ s32 mUnk_74;
 };
 
-void func_0200abb8(s32 a0);
-void func_0200abe0(void *a0);
-void func_0200abec(s32 a0);
-void func_0200abfc(s32 a0);
-void func_0200ac0c(s32 a0);
 s32 func_0200b0dc(void *a0, s32 a1);
 s32 func_0200b110(s32 a0, s32 a1, GXOamAttr *a2, s32 a3);
 struct CG2DCell *func_0200b248(struct CG2DCell *a0);

@@ -137,7 +137,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     } else {
         mUnk_2184->func_0205a68c(0);
     }
-    UnkStruct_020596a0B *v3 = mUnk_2184->mUnk_2218;
+    CPlayerMapLocation *v3 = mUnk_2184->mUnk_2218;
     v3->mUnk_520 = 0;
     v3->mUnk_51c = b->mUnk_fc.mUnk_08;
     v3->mUnk_51d = b->func_v29();
@@ -279,7 +279,7 @@ static inline void func_ov002_0210dccc_inlinePlayer(CCommuPlayerManage *a, s32 b
     a->func_v9(b, c);
 }
 
-static inline void func_ov002_0210dccc_inline6(UnkStruct_020596a0B *a, s32 b, u8 c) {
+static inline void func_ov002_0210dccc_inline6(CPlayerMapLocation *a, s32 b, u8 c) {
     a->mUnk_51f |= 1 << b;
     a->mUnk_518[b] = c;
 }
@@ -457,7 +457,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     }
     mUnk_23ac = b->func_020441a8();
     s32 k;
-    UnkStruct_020596a0B *v10 = mUnk_2184->mUnk_2218;
+    CPlayerMapLocation *v10 = mUnk_2184->mUnk_2218;
     if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
         v10->mUnk_520 = 1;
         for (k = 0; k < 4; k++) {

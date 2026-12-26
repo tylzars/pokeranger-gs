@@ -357,7 +357,7 @@ void CSignMemoInputState::func_v11(struct Unkov030_020d44f4Y *a1) {
     struct Unk02010668 *v1;
 
     v1 = a1->mUnk_18.func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
-    ((struct Unkov030_020d4fa0Z *) &mUnk_40)->func_ov030_020d4fa0();
+    mUnk_40.func_ov030_020d4fa0();
     mUnk_40.func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x1000;
     mUnk_40.mUnk_c2c = 0x80000;

@@ -42,8 +42,8 @@ CSignMemoObject::CSignMemoObject() {
 
 CSignMemoObject::~CSignMemoObject() {}
 
-void Unkov030_020d4fa0Z::func_ov030_020d4fa0() {
-    ((CFieldCaptureLine *) this)->func_0203eac0();
+void CSignMemoObject::func_ov030_020d4fa0() {
+    func_0203eac0();
     mUnk_c14 = 0x7fff;
     mUnk_04 = 0x1000;
 }
