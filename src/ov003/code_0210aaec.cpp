@@ -175,10 +175,10 @@ void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
 
     v1 = mUnk_4d8;
     v2 = v1 % 0x78;
-    s32 w = ((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v2 << 0xa) >> 4].mUnk_00 << 1;
-    v4 = mUnk_4c4 - (u16) (v2 >> 3 << 0xc);
+    s32 w = ((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v2 << 0xa) >> 4].mUnk_00;
+    v4 = mUnk_4c4 - ((u32) ((v2 >> 3 << 0xc) << 16) >> 16);
     s32 z = mUnk_4c8;
-    mUnk_04[0].mUnk_200 = mUnk_4c0 + w;
+    mUnk_04[0].mUnk_200 = (w << 1) + mUnk_4c0;
     mUnk_04[0].mUnk_204 = v4 - z;
     v5 = mUnk_4b4->mUnk_214;
     if (v2 < 0x1e) {
