@@ -55,7 +55,6 @@
 CDemoContext *data_ov028_020dd700;
 CDemoContext data_ov028_020dd710;
 
-
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
         a0();

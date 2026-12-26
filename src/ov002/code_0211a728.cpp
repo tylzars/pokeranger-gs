@@ -37,7 +37,6 @@
 #include "ov002/code_020eb434.h"
 #include "ov002/code_020e0dc4.h"
 
-
 s32 func_ov002_0211a728(s32 *a0) {
     CFieldContext *v2;
     Unk020bd32c *v3;

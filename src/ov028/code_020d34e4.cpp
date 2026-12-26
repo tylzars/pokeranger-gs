@@ -40,7 +40,6 @@
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
 
-
 s32 func_ov028_020d34e4(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;

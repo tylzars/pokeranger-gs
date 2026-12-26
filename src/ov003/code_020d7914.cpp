@@ -178,7 +178,7 @@ void CCaptureUpperResultScreen::func_v6() {
 struct Unkov003_020d7df0_2 {
     /* 0000 */ u8 pad_00[0x8];
     /* 0008 */ u8 mUnk_08[0x125c];
-    /* 1264 */ struct Unk02019c38 *mUnk_1264;
+    /* 1264 */ class CMenu *mUnk_1264;
     /* 1268 */ u8 pad_1268[0x113c];
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ s32 mUnk_23a8;
@@ -244,7 +244,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
             v3 = a0->mUnk_2438;
             if (v3->mUnk_88 != 0) {
                 a0->mUnk_23c9 = 1;
-                func_02019c38(a0->mUnk_1264);
+                a0->mUnk_1264->func_02019c38();
                 v3->mUnk_88 = 0;
             }
             break;
@@ -611,7 +611,7 @@ void func_ov003_020d8ac0(Unkov003_020d8ac0 *a0) {
     s32 v7;
     s32 v8;
 
-    func_0201a5f8((struct Unk0201a5f8Y *) a0->mUnk_08.mUnk_27c[1].mUnk_fe0, 0x11);
+    a0->mUnk_08.mUnk_27c[1].mUnk_fe0->func_0201a5f8(0x11);
     v1 = a0->mUnk_23b4;
     switch (v1) {
         case 0:

@@ -319,7 +319,7 @@ void func_ov003_020daef8(Unkov003_020daef8X *a0) {
     a0->mUnk_1f2 = data_020b797c.mUnk_85;
     a0->mUnk_1e4 = v3;
     do {
-        func_02052e78((Unk02052e78X_2 *) v4, 0x10, (u8 *) &data_ov003_0211e4dc);
+        ((CPokemonSkill *) v4)->func_02052e78(0x10, (u8 *) &data_ov003_0211e4dc);
         v4->func_02053038(data_ov003_0211b044[v3]);
         v4++;
         v3++;
@@ -417,7 +417,7 @@ void CCapturePichuSupport::func_v2(s32 a1) {
                 r.mUnk_04 = 0;
                 r.mUnk_08 = 0x100000;
                 r.mUnk_0c = 0xc0000;
-                func_02055e5c((struct Unk02055e5c *) &mUnk_3d0[i], (struct UnkS32x4 *) &r);
+                ((CPokemonSkill *) &mUnk_3d0[i])->func_02055e5c((struct UnkS32x4 *) &r);
             }
         }
     }

@@ -345,8 +345,8 @@ s32 func_ov002_0210aa40(s32 a0, struct Unkov002_0210aa40 *a1, s32 a2) {
 }
 
 void func_ov002_0210aa74(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    func_0201b470((struct Unk0201b470 *) (a0 + 0x2390), a1, a2, a3, a4, a5, a6, a7, a8);
-    func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x2390));
+    ((Unk0201b440 *) (a0 + 0x2390))->func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
+    ((Unk0201b440 *) (a0 + 0x2390))->func_0201b5a8();
 }
 
 struct Unkov002_0210adb0P {

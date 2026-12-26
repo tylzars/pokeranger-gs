@@ -241,7 +241,7 @@ void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0) {
     }
     v2 = a0->mUnk_f4;
     if (v2 && v2->mUnk_194 == &a0->mUnk_4b4) {
-        func_020532f0((struct Unk020532f0 *) v2);
+        ((CPokemonSkill *) v2)->func_020532f0();
     }
     a0->mUnk_4b4.func_0200e978();
 }
@@ -262,7 +262,7 @@ void func_ov003_020ea56c(struct Unkov003_020ea56cV *a0, s32 a1) {
         v1.mUnk_04 = -0x40000;
         v1.mUnk_08 = 0x180000;
         v1.mUnk_0c = 0x180000;
-        func_02055e5c((struct Unk02055e5c *) a0->mUnk_f4, (struct UnkS32x4 *) &v1);
+        ((CPokemonSkill *) a0->mUnk_f4)->func_02055e5c((struct UnkS32x4 *) &v1);
     }
     func_ov003_020eb088(a0);
     gGameData.func_02001d9c();

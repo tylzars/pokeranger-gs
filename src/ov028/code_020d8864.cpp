@@ -130,34 +130,6 @@ struct Unk020c15a8_13 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unkov028_020d2924_5 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-};
-
 struct Unkov002_0210d3ecD_6 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -170,8 +142,8 @@ struct Unkov002_0210d3ecD_6 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
-    struct Unkov028_020d2924_5 *a1 = (Unkov028_020d2924_5 *) param_1;
+void CDemoSignState::func_v0(CDemoContext *param_1) {
+    CDemoContext *a1 = param_1;
     CDemoColorFilter *v1;
     s32 v2;
 
@@ -187,19 +159,19 @@ void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
         data_020b61b0.func_020224f0(1, 0x1e, 0);
     }
     mUnk_a4c = 1;
-    a1->mUnk_16c = (a1->mUnk_16c | 5) & ~2;
-    a1->mUnk_08 = 0x80000;
-    a1->mUnk_0c = 0x60000;
+    a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
+    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
+    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
     (*(Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_08(&data_020c15a8);
     mUnk_0c.func_ov028_020d79e8();
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "sign_scene");
+    func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "sign_scene");
     mUnk_04 = 0;
     if (a1->mUnk_660 != 1) {
         return;
     }
-    func_ov028_020d2924((Unkov028_020d29d4Z *) a1, 0, 0, 0);
+    func_ov028_020d2924(a1, 0, 0, 0);
     v2 = a1->mUnk_664;
     switch (v2) {
         case 0:
@@ -217,8 +189,8 @@ void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
     }
 }
 
-void CDemoSignState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = param_1;
+void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
+    CDemoContext *a1 = param_1;
     s32 v1;
 
     (*(Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(&data_020c15a8, a2);
@@ -253,10 +225,10 @@ void CDemoSignState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
     }
 }
 
-void CDemoSignState::func_v5(Unkov028_020d8fd8Z *a1) {
+void CDemoSignState::func_v5(CDemoContext *a1) {
     data_020c15a8.func_02063264();
     a1->mUnk_17c.func_0200e978();
-    func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
+    func_ov028_020d42a8(a1->mUnk_1d8);
 }
 
 void CDemoSignState::func_v3() {
@@ -286,20 +258,6 @@ void CDemoSignState::func_v4() {
 }
 
 CDemoSignState::~CDemoSignState() {}
-
-struct Unkov028_020d8e78B_2 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4_2 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x4];
-};
 
 struct Unkov028_020da8f4_2 {
     /* 000 */ u8 pad_00[0x4];
@@ -359,19 +317,6 @@ struct Unkov028_020d9248B {
 
 s32 func_ov028_020d9e38(...);
 
-struct Unkov028_020d983cB {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-};
-
 struct Unkov028_020da8f4 {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ s32 mUnk_04;
@@ -411,34 +356,6 @@ struct Unkov028_020d9968B_2 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
     /* 1c8 */ s32 mUnk_1c8;
-};
-
-struct Unkov028_020d2924_3 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
 };
 
 struct Unkov028_020da130B {

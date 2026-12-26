@@ -1076,8 +1076,8 @@ s32 func_ov026_020d6584(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
         v2 = 0x1a;
         v1 = v1 != 0 ? 0x1e : 0x1f;
     }
-    func_0201b470((struct Unk0201b470 *) (a0 + 0x23c8), 0, 2, v1, v2, 1, 2, a1, a2);
-    func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x23c8));
+    ((Unk0201b440 *) (a0 + 0x23c8))->func_0201b470(0, 2, v1, v2, 1, 2, a1, a2);
+    ((Unk0201b440 *) (a0 + 0x23c8))->func_0201b5a8();
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {

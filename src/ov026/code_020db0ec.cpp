@@ -294,16 +294,16 @@ void CMultiPlayQuestSelectScene::func_ov026_020dbc54(s32 a1, s32 a2) {
     if (a1 == 8) {
         a1 = 7;
     }
-    func_0201b470((struct Unk0201b470 *) &mUnk_23d0, 0, 3, 0x20, a1 << 1, 0x1a, 2, 2, a2 << 1);
-    func_0201b5a8((struct Unk0201b5a8 *) &mUnk_23d0);
+    mUnk_23d0.func_0201b470(0, 3, 0x20, a1 << 1, 0x1a, 2, 2, a2 << 1);
+    mUnk_23d0.func_0201b5a8();
 }
 
 void CMultiPlayQuestSelectScene::func_ov026_020dbcc0(s32 a1, s32 a2) {
     u16 v1;
 
     v1 = (a1 << 1);
-    func_0201b470((struct Unk0201b470 *) &mUnk_23d0, 0, 3, 0x3a, v1, 4, 2, 2, a2 << 1);
-    func_0201b5a8((struct Unk0201b5a8 *) &mUnk_23d0);
+    mUnk_23d0.func_0201b470(0, 3, 0x3a, v1, 4, 2, 2, a2 << 1);
+    mUnk_23d0.func_0201b5a8();
 }
 
 s32 CMultiPlayQuestSelectScene::func_v34() {

@@ -173,21 +173,21 @@ void CDemoTextureDataManage::func_ov028_020d59fc() {
 Unkov028_020d5a4c::Unkov028_020d5a4c() {}
 
 Unkov028_020d5a4c::~Unkov028_020d5a4c() {
-    func_ov028_020d5a68((s32) this);
+    func_ov028_020d5a68(this);
 }
 
-void func_ov028_020d5a64(u8 *a0) {}
+void func_ov028_020d5a64(struct Unkov028_020d5a4c *a0) {}
 
-void func_ov028_020d5a68(s32 a0) {
+void func_ov028_020d5a68(struct Unkov028_020d5a4c *a0) {
     func_ov028_020d5a84();
     reg_G2_BG1OFS = 0;
 }
 
 void func_ov028_020d5a84(void) {}
 
-void func_ov028_020d5a88(s32 a0) {}
+void func_ov028_020d5a88(struct Unkov028_020d5a4c *a0) {}
 
-void func_ov028_020d5a8c(u8 *a0) {
+void func_ov028_020d5a8c(struct Unkov028_020d5a4c *a0) {
     s32 v1;
 
     v1 = 0;

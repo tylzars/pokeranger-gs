@@ -128,34 +128,6 @@ struct Unk020c15a8_13 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unkov028_020d2924_5 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-};
-
 struct Unkov002_0210d3ecD_6 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -166,20 +138,6 @@ struct Unkov002_0210d3ecD_6 {
     /* 1c */ s32 (*mUnk_1c)(...);
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov028_020d8e78B_2 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4_2 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x4];
 };
 
 struct Unkov028_020da8f4_2 {
@@ -240,19 +198,6 @@ struct Unkov028_020d9248B {
 
 s32 func_ov028_020d9e38(...);
 
-struct Unkov028_020d983cB {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-};
-
 struct Unkov028_020da8f4 {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ s32 mUnk_04;
@@ -292,34 +237,6 @@ struct Unkov028_020d9968B_2 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
     /* 1c8 */ s32 mUnk_1c8;
-};
-
-struct Unkov028_020d2924_3 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
 };
 
 const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
@@ -373,7 +290,7 @@ struct Unkov028_020da564Z {
 
 s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     s32 v1;
-    s32 v3;
+    CDemoContext *v3;
     u32 v4;
     s32 v5;
     u32 v6;
@@ -384,16 +301,16 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
         return v1;
     }
     a0->mUnk_00 = a0->mUnk_00 | 5;
-    v3 = (s32) data_ov028_020dd700;
+    v3 = data_ov028_020dd700;
     for (u32 v2 = 0; v2 < 2; v2++) {
-        ((CActorDataManage *) (v3 + 0x17c))->func_0200e724(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
+        v3->mUnk_17c.func_0200e724(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     ((CActor *) a0->mUnk_19c8)->func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
-        ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d57d8(data_ov028_020dc938[v4]);
+        v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc938[v4]);
     }
-    a0->mUnk_8e0 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d5954(0x257f);
-    a0->mUnk_19c0 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d5954(0x257d);
+    a0->mUnk_8e0 = (s32) v3->mUnk_1b4.func_ov028_020d5954(0x257f);
+    a0->mUnk_19c0 = (s32) v3->mUnk_1b4.func_ov028_020d5954(0x257d);
     v5 = (a0->mUnk_00 & 8) != 0;
     if (v5 == 1) {
         data_020b6468.func_02025e2c(5, data_020b6468.func_02023648(5), 0);
@@ -404,8 +321,7 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
         return ((s32(*)(...)) func_02026448)(&data_020b6468, 5, 0, -1);
     }
     for (v6 = 0; v6 < 0xa; v6++) {
-        v7 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))
-                 ->func_ov028_020d57d8(data_ov028_020dc948[v6]);
+        v7 = (s32) v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc948[v6]);
     }
     return v7;
 }
@@ -823,7 +739,7 @@ void func_ov028_020db38c(s32 a0) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700, 0x10000e8);
+    func_ov028_020d2854(data_ov028_020dd700, 0x10000e8);
     v4 = data_020aa770.func_0200918c(0x10000e8, 9);
     v1->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);

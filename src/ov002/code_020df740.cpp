@@ -235,7 +235,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
 
     v1 = a1;
     v1->mUnk_1f64 = 0xcbaff;
-    v2 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
+    v2 = &data_020b797c.mUnk_13c;
     v2->mUnk_08 = 0x1b;
     v4 = &data_020bd32c;
     v6 = &data_020b797c;

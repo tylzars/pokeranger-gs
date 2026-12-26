@@ -3,7 +3,6 @@
 struct UnkStruct_0200ab40;
 #include "types.h"
 
-
 extern s32 data_020a2ab8[];
 extern s32 data_020a2bec[];
 

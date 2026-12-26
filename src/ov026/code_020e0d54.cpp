@@ -1011,6 +1011,6 @@ void CMultiPlaySealInfo::func_ov026_020e3550(s32 a1, u16 a2, u16 a3) {
     u16 v1;
 
     v1 = ((a1 << 1) + 0x18);
-    func_0201b470((Unk0201b470 *) (a0 + 0xc), 1, 3, 0, v1, 6, 2, a2, a3);
-    func_0201b5a8((Unk0201b5a8 *) (a0 + 0xc));
+    ((Unk0201b440 *) (a0 + 0xc))->func_0201b470(1, 3, 0, v1, 6, 2, a2, a3);
+    ((Unk0201b440 *) (a0 + 0xc))->func_0201b5a8();
 }

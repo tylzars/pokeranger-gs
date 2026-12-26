@@ -73,76 +73,36 @@
 #include "code_02094ec4.h"
 #include "code_02079c48.h"
 #include "ov002/code_020d6408.h"
-
-static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
-    return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
-}
-
-static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline_j() {
-    return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
-}
-
-void CFieldUpperLobby::func_ov002_0210a808() {
-    s32 v2;
-    struct Unkov002_0210a808E *v3;
-    s32 v4;
-    struct Unkov002_0210a808B *v5;
-
-    v2 = data_020bd32c.func_0205e3b0();
-    v3 = (struct Unkov002_0210a808E *) data_020bd37c.func_0205f25c(v2);
-    v4 = v3->mUnk_40;
-    if (v4 == 0xffff) {
-        v4 = 0;
-    }
-    mUnk_23b4 = v4;
-    mUnk_23b8 = v3->mUnk_32;
-    mUnk_23bc = v3->mUnk_30;
-    mUnk_23c0 = v3->mUnk_2e;
-    mUnk_23d8 = func_ov002_0210a808_inline_j()->mUnk_1af8 ^ func_ov002_0210a808_inline_j()->mUnk_1db8;
-    mUnk_23dc = data_020bd4e8.func_0205f640(mUnk_23d8);
-    mUnk_23e0 = data_020bd4e8.func_0205f660(mUnk_23d8);
-    mUnk_23e4 = data_020bd4e8.func_0205f698(mUnk_23d8);
-    mUnk_23e8 = func_ov002_0210a808_inline_j()->mUnk_1af4 ^ func_ov002_0210a808_inline_j()->mUnk_1dbc;
-    if (mUnk_23e8 >= mUnk_23e4) {
-        mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;
-    }
-    mUnk_23ec = mUnk_23e4 - mUnk_23e8;
-    if (mUnk_23e4 == -1) {
-        mUnk_23e4 = 100;
-        mUnk_23e8 = 100;
-        mUnk_23ec = 0;
-    }
-    mUnk_23f0 = func_ov002_0210a808_inline_j()->mUnk_1af0 ^ func_ov002_0210a808_inline_j()->mUnk_1dc0;
-    v4 = data_020bd32c.func_0205e3d8();
-    v5 = func_ov002_0210a808_inline_j()->mUnk_18d0;
-    mUnk_23c4 = v5[v4].mUnk_00_4;
-    mUnk_23c8 = v5[v4].mUnk_00_8;
-    mUnk_23cc = v5[v4].mUnk_00_c;
-    v2 = (s32) data_020bd4c0.func_0205f578(func_02062858(v2));
-    mUnk_23d0 = func_ov002_0210a808_inline_j()->mUnk_18c6;
-    mUnk_23d4 = func_ov002_0210aa40((s32) this, (struct Unkov002_0210aa40 *) v2, mUnk_23c8) * 100 / 60;
-    if (mUnk_23d4 > 999) {
-        mUnk_23d4 = 999;
-    }
-}
-
-s32 func_ov002_0210aa40(s32 a0, struct Unkov002_0210aa40 *a1, s32 a2) {
-    if (a2 == 1) {
-        return a1->mUnk_0e;
-    }
-    if (a2 == 2) {
-        return a1->mUnk_10;
-    }
-    if (a2 == 3) {
-        return a1->mUnk_12;
-    }
-    return a2 == 4 ? a1->mUnk_14 : a1->mUnk_16;
-}
-
-void func_ov002_0210aa74(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    ((Unk0201b440 *) (a0 + 0x2390))->func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
-    ((Unk0201b440 *) (a0 + 0x2390))->func_0201b5a8();
-}
+#include "ov002/code_0210b420.h"
+#include "ov002/code_020db61c.h"
+#include "ov002/code_0211192c.h"
+#include "code_0208cf44.h"
+#include "code_0208d024.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02011414.h"
+#include "main/code_0201d5ac.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "main/code_02044308.h"
+#include "main/code_02045bb4.h"
+#include "main/code_02046f1c.h"
+#include "main/code_0204f230.h"
+#include "main/code_0205167c.h"
+#include "ov002/code_020dc424.h"
+#include "ov002/code_020f7514.h"
+#include "ov002/code_020f99b4.h"
+#include "ov002/code_020ffa8c.h"
+#include "ov002/code_021006d4.h"
+#include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
+#include "ov002/code_020f94d4.h"
+#include "main/code_02047974.h"
+#include "main/code_02012fe8.h"
+#include "main/code_0204e55c.h"
+#include "unk_virtuals.h"
+#include "main/code_02062d28.h"
 
 CCommuField::CCommuField() : mUnk_1c(0) {}
 

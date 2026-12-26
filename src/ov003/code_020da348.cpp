@@ -118,7 +118,7 @@ void func_ov003_020da39c(Unkov003_020da39c *a0) {
 
     a0->mUnk_00 = 1;
     v1 = &data_ov003_0211e538;
-    v2 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
+    v2 = &data_020b797c.mUnk_13c;
     a0->mUnk_1808 = v1->mUnk_04->mUnk_00;
     a0->mUnk_1800 = v1->mUnk_04->mUnk_02;
     if ((v2->mUnk_06 & 1) != 0) {

@@ -140,7 +140,7 @@ void CCaptureContext::Init(struct Unk01ff8050B **a1) {
 void CCaptureContext::func_ov003_020d1d38() {
     UnkStruct_020b617c *v4;
     s32 v5;
-    struct Unkov003_020d1d38W *v2 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
+    struct Unkov003_020d1d38W *v2 = &data_020b797c.mUnk_13c;
     struct Unkov003_020d1d38T *v3 = &data_020b7ad8;
     s32 v1;
 
@@ -1227,7 +1227,7 @@ s32 func_ov003_020d3ca4(CCaptureContext *a0) {
         return 0;
     }
     k = &data_020b797c;
-    if ((data_020b797c.mUnk_142 & 3) != 0) {
+    if ((data_020b797c.mUnk_13c.mUnk_06 & 3) != 0) {
         return 0;
     }
     v1 = 0;
@@ -1408,11 +1408,11 @@ BOOL func_ov003_020d40cc(CCaptureContext *a0) {
 }
 
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0) {
-    return data_020b797c.mUnk_14c == 1;
+    return data_020b797c.mUnk_13c.mUnk_10 == 1;
 }
 
 s32 CCaptureContext::func_ov003_020d40fc() {
-    return data_020b797c.mUnk_142 & 1;
+    return data_020b797c.mUnk_13c.mUnk_06 & 1;
 }
 
 s32 func_ov003_020d4110(struct CCaptureContext *a0) {

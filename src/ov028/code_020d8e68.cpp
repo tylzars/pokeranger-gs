@@ -128,34 +128,6 @@ struct Unk020c15a8_13 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unkov028_020d2924_5 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-};
-
 struct Unkov002_0210d3ecD_6 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -169,20 +141,6 @@ struct Unkov002_0210d3ecD_6 {
 };
 
 CDemoSkyState::CDemoSkyState() {}
-
-struct Unkov028_020d8e78B_2 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4_2 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x4];
-};
 
 struct Unkov028_020da8f4_2 {
     /* 000 */ u8 pad_00[0x4];
@@ -214,28 +172,28 @@ struct Unkov028_020da4c4_2 {
     /* 19c8 */ Unkov028_020db270 mUnk_19c8;
 };
 
-void CDemoSkyState::func_v0(Unkov028_020d8fd8Z *param_1) {
-    struct Unkov028_020d8e78B_2 *a1 = (Unkov028_020d8e78B_2 *) param_1;
+void CDemoSkyState::func_v0(CDemoContext *param_1) {
+    CDemoContext *a1 = param_1;
     struct Unkov028_020da4c4_2 *v1;
     u32 pl0;
 
     a1->mUnk_1dc = 0x3f;
-    a1->mUnk_08 = 0x80000;
-    a1->mUnk_0c = 0x60000;
-    func_ov028_020d5a64(a1->mUnk_168);
-    v1 = a1->mUnk_178;
+    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
+    a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
+    func_ov028_020d5a64(&a1->mUnk_168);
+    v1 = (Unkov028_020da4c4_2 *) a1->mUnk_178;
     v1->mUnk_00 = v1->mUnk_00 | 8;
     func_ov028_020da4c4((s32 *) a1->mUnk_178);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
-    func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "sky_scene");
+    func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "sky_scene");
     mUnk_04 = 0;
 }
 
-void CDemoSkyState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = param_1;
+void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
+    CDemoContext *a1 = param_1;
     s32 v1;
 
     v1 = mUnk_04;
@@ -263,11 +221,11 @@ void CDemoSkyState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
     }
 }
 
-void CDemoSkyState::func_v5(Unkov028_020d8fd8Z *a1) {
+void CDemoSkyState::func_v5(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
-    ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
+    a1->mUnk_1b4.func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
-    func_ov028_020da7e0(a1->mUnk_178);
+    func_ov028_020da7e0((s32 *) a1->mUnk_178);
 }
 
 void CDemoSkyState::func_v3() {}
@@ -303,19 +261,6 @@ struct Unkov028_020d9248B {
 };
 
 s32 func_ov028_020d9e38(...);
-
-struct Unkov028_020d983cB {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x158];
-    /* 168 */ u8 mUnk_168[0x10];
-    /* 178 */ struct Unkov028_020da4c4 *mUnk_178;
-    /* 17c */ u8 pad_17c[0x4c];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x10];
-    /* 1dc */ s32 mUnk_1dc;
-};
 
 struct Unkov028_020da8f4 {
     /* 000 */ u8 pad_00[0x4];
@@ -356,34 +301,6 @@ struct Unkov028_020d9968B_2 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
     /* 1c8 */ s32 mUnk_1c8;
-};
-
-struct Unkov028_020d2924_3 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ CDemoColorFilter mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ CCaptureActorDataManage mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ class CDemoObjectManage *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
 };
 
 struct Unkov028_020da130B {

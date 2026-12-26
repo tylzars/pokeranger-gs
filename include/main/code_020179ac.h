@@ -447,7 +447,6 @@ struct Unkov026_020d0840 {
     /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
-
 struct UnkStruct_0201b0f0 {
     UnkStruct_0201b0f0();
     ~UnkStruct_0201b0f0();

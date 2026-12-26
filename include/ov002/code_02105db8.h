@@ -141,7 +141,6 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);
 
 class CFieldUpperNormal;
 
-
 extern struct UnkS32x2 data_ov002_021247b4;
 
 void func_ov002_0210779c(CFieldUpperNormal *a0, s32 a1);
