@@ -56,11 +56,6 @@
 #include "ov002/code_020f99b4.h"
 #include "main/code_0205aab0.h"
 
-struct Unkov002_020e3114_109 {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 CFieldChargeState::CFieldChargeState() {}
 
 struct Unkov002_020e39b4W {
@@ -148,15 +143,6 @@ struct Unkov002_020ea54cB_4 {
     /* 860 */ s32 mUnk_860;
 };
 
-struct Unkov002_02126138B_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CFieldChargeState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
@@ -171,8 +157,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
         param_1->mUnk_1e34.func_0200e920((struct Unk02010668 *) v3);
     }
     mUnk_64 = 0;
-    ((CActorManage *) ((struct Unkov002_02126138B_2 **) ((struct Unkov002_020e3114_109 **) &data_ov002_02126138)))
-        ->func_02012ae0();
+    data_ov002_02126138.func_02012ae0();
     param_1->mUnk_1ea4.func_0200e978();
     param_1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }

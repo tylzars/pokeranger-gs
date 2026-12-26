@@ -26,7 +26,7 @@ void CDemoContext::func_ov028_020d233c() {
     func_ov028_020d2838();
     mUnk_17c.func_0200e4f0(0x20);
     mUnk_1b4.func_ov028_020d576c(0x10);
-    ((CActorManage *) mUnk_1d8)->func_v3(0x44);
+    mUnk_1d8->func_v3(0x44);
     mUnk_1d0 = -1;
     mUnk_1c8 = 0;
     mUnk_668 = 0;

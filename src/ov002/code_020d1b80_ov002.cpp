@@ -535,8 +535,9 @@ void CFieldScene::func_v3() {
     s32 v3;
     s32 v4;
     s32 v5;
+    CActorManage *v6 = &data_020c15a8;
 
-    ((CActorManage *) &data_020c15a8)->func_v3();
+    v6->func_v3();
     v1 = mUnk_14;
     if (v1->mUnk_21bc != 1) {
         v2 = v1->mUnk_21c0;

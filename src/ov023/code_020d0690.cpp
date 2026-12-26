@@ -89,7 +89,7 @@ void CWaterContext::func_ov023_020d08c0() {
     v2->func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     mUnk_1864->func_ov023_020d33a0();
     mUnk_1868->func_ov023_020d40b8();
-    func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
+    mUnk_186c->func_ov023_020d7a78(v2);
     v3 = data_020bd504.mUnk_00;
     mUnk_1878.func_ov023_020d7e3c((s32) (v3 + 0x508));
     func_ov023_020d0f40(0x100010f);

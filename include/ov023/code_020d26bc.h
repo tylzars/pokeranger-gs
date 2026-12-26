@@ -49,6 +49,7 @@ public:
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
     void func_ov023_020d33a0();
+    class CWaterEnemyObject *func_ov023_020d34ac(s32 a1, s32 a2);
 
     /* 14 */ s32 mUnk_14;
 };

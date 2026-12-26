@@ -11,6 +11,7 @@
 #include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "ov003/code_020feb94.h"
+#include "ov003/code_0210eac0.h"
 #include "ov003/code_02102428.h"
 #include "ov003/code_02114a34_ov003.h"
 #include "ov003/code_02116654.h"
@@ -440,16 +441,6 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
 
 CSkyCaptureBeforeState data_ov003_021255cc;
 
-struct Unkov003_02107494V;
-
-struct Unkov003_02107494U {
-    /* 0000 */ struct Unkov003_02107494V *mUnk_00;
-    /* 0004 */ s32 pad_04[4093];
-    /* 3ff8 */ s32 mUnk_3ff8;
-    /* 3ffc */ s32 mUnk_3ffc;
-    /* 4000 */ struct Unkov003_02107494W mUnk_4000;
-};
-
 struct Unkov003_02107494T {
     /* 00 */ s32 pad_00[1];
     /* 04 */ u16 mUnk_04;
@@ -458,13 +449,13 @@ struct Unkov003_02107494T {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-static inline s32 func_ov003_02107494_inline() {
-    return (s32) func_ov003_020d0b9c();
+static inline CCapturePokemonManage *func_ov003_02107494_inline() {
+    return func_ov003_020d0b9c();
 }
 
 void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
     struct Unkov003_02126550 *data = &data_ov003_02126550;
-    s32 context = func_ov003_02107494_inline();
+    CCapturePokemonManage *context = func_ov003_02107494_inline();
     s32 num = data->mUnk_14[0].mUnk_00;
 
     for (s32 i = 0; i < num; i++) {
@@ -475,13 +466,12 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
         sp8.mUnk_08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
-        func_ov003_020f3968(context, i, num, (Unkov003_020f3968Z *) &sp8, (FN **) state, (s32) pokemon);
+        context->func_ov003_020f3968(i, num, (Unkov003_020f3968Z *) &sp8, state, pokemon);
         pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
-        struct Unkov003_02107494W *found =
-            (Unkov003_02107494W *) ((CActorManage *) a1->mUnk_e58)->func_02012e2c(entry->mUnk_00 | 0x10000000);
+        CActor *found = a1->mUnk_e58->func_02012e2c(entry->mUnk_00 | 0x10000000);
         if (found) {
             pokemon->func_02010968(found->mUnk_124);
-            ((Unkov003_02107494U *) pokemon)->mUnk_4000.mUnk_00 |= 4;
+            pokemon->mUnk_4000 |= 4;
         }
     }
 }

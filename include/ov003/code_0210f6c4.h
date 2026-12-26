@@ -7,9 +7,6 @@
 #include "ov003/code_020feb94.h"
 #include "main/code_02012fcc.h"
 
-struct Unk02012dd0Z;
-void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-
 struct Unk020c15a8_4;
 class CSkyEnemyObject;
 

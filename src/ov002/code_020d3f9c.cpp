@@ -581,10 +581,12 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         if ((func_v16() & 0x10) && mUnk_22b8 != 6 && mUnk_22b8 != 5 && mUnk_22b8 != 0xb &&
             !data_020bd32c.func_0205c3a4_inline()->mUnk_00_8 && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 &&
             active) {
-            ((CActorManage *) &data_ov002_0212981c)->func_v6(a);
+            CActorManage *v1 = &data_ov002_0212981c;
+            v1->func_v6(a);
         }
         if ((func_v16() & 0x40000) && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 && active) {
-            ((CActorManage *) &data_ov002_02129858)->func_v6(a);
+            CActorManage *v2 = &data_ov002_02129858;
+            v2->func_v6(a);
         }
         if (func_v16() & 0x400) {
             mUnk_1f38->func_v6(a);
@@ -669,7 +671,8 @@ void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 += a;
         g->func_0205d0e8(a);
     }
-    ((CActorManage *) &data_020c15a8)->func_v6(a);
+    CActorManage *v3 = &data_020c15a8;
+    v3->func_v6(a);
     func_ov002_020d94d0();
 }
 

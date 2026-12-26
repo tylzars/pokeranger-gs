@@ -6,7 +6,7 @@
 #include "ov023/code_020d33a0.h"
 
 class IDrawableListener;
-struct Unkov023_020d7a78X;
+class CActorDataManage;
 struct Unk01ff8050B;
 struct Unk0204f230;
 struct Unk020a1e78;
@@ -61,6 +61,7 @@ public:
     virtual ~CWaterEnvEffectManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
+    void func_ov023_020d7a78(CActorDataManage *a1);
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -106,4 +107,3 @@ public:
 };
 
 void func_ov023_020d75f0(void);
-void func_ov023_020d7a78(struct Unkov023_020d7a78X *a0, s32 a1);

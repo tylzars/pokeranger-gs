@@ -477,23 +477,6 @@ struct Unkov003_02106360Y {
     /* e00 */ s32 mUnk_e00;
 };
 
-struct Unkov003_02106360U;
-
-struct Unkov003_02106360T {
-    /* 0000 */ struct Unkov003_02106360U *mUnk_00;
-    /* 0004 */ u8 pad_04[0x216];
-    /* 021a */ u8 mUnk_21a;
-    /* 021b */ u8 pad_21b[0x3ddd];
-    /* 3ff8 */ s32 mUnk_3ff8;
-    /* 3ffc */ s32 mUnk_3ffc;
-    /* 4000 */ s32 mUnk_4000;
-};
-
-struct Unkov003_02106360S {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov003_02106360_108;
 
 struct Unkov003_02106360_109 {
@@ -507,20 +490,20 @@ struct Unkov003_02106360_109 {
 struct V02106360 {
     s32 x, y;
 };
-extern struct Unkov003_02106360U data_ov003_0211d980;
 
-extern "C" void _ZN15CCapturePokemonC2Ev(void *self);
+static inline struct Unk0200da64C *func_ov003_02106360_entry(s32 a, s32 b) {
+    return &data_ov003_02126550.mUnk_14[a].mUnk_08[b];
+}
 
 void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_02126550 *v3;
     CCapturePokemonManage *v5;
     s32 v6;
-    struct Unkov003_02106360T *v4;
-    struct Unkov003_02106360S *v7;
+    CActor *v7;
     struct Unk0200da64C *v1;
     s32 v9;
-    struct Unkov003_02106360T *v10;
+    CCapturePokemonState *v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -543,26 +526,19 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     struct Unkov003_02106360_109 sp1c;
 
     mUnk_10 = 0x14;
-    v1 = &data_ov003_02126550.mUnk_14[mUnk_0c].mUnk_08[mUnk_14];
+    v1 = func_ov003_02106360_entry(mUnk_0c, mUnk_14);
     sp1c.mUnk_04 = v1->mUnk_04;
     sp1c.mUnk_06 = v1->mUnk_06;
     sp1c.mUnk_08 = 0;
     v3 = &data_ov003_02126550;
-    v4 = (Unkov003_02106360T *) operator new(0x4004);
-    if (v4) {
-        _ZN15CCapturePokemonC2Ev(v4);
-        v4->mUnk_00 = &data_ov003_0211d980;
-        v4->mUnk_3ff8 = 0;
-        v4->mUnk_3ffc = 0;
-        v4->mUnk_4000 = 0;
-    }
+    CSkyCapturePokemon *v4 = new CSkyCapturePokemon;
     v5 = func_ov003_020d0b9c();
     sp14.func_02012f04(v5);
     v6 = 0;
-    v7 = (Unkov003_02106360S *) sp14.func_02012f54();
+    v7 = sp14.func_02012f54();
     while (v7) {
         v6 |= 1 << v7->mUnk_08;
-        v7 = (Unkov003_02106360S *) sp14.func_02012f54();
+        v7 = sp14.func_02012f54();
     }
     for (v9 = 0; v9 < 8; v9++) {
         if ((v6 & (1 << v9)) == 0) {
@@ -572,8 +548,8 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     if (v9 >= 8) {
         return;
     }
-    v10 = (Unkov003_02106360T *) new CCapturePokemonNormalState;
-    func_ov003_020f3968((s32) v5, (s32) v9, (s32) mUnk_18, (Unkov003_020f3968Z *) &sp1c, (FN **) v10, (s32) v4);
+    v10 = new CCapturePokemonNormalState;
+    v5->func_ov003_020f3968((s32) v9, (s32) mUnk_18, (Unkov003_020f3968Z *) &sp1c, v10, v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
     if (pos.x < 0) {
         pos.y >>= 0xc;
@@ -583,7 +559,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         pos.x = v22 * v23[v24 >> 4 << 1] + 0x80000;
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }
-    ((CActor *) v4)->func_v9(pos.x + 0x100000, pos.y);
+    v4->func_v9(pos.x + 0x100000, pos.y);
     v4->mUnk_21a = 1;
     v4->mUnk_4000 = v4->mUnk_4000 | 2;
     v26 = mUnk_14 + 1;

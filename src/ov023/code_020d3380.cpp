@@ -104,13 +104,13 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
     mUnk_14 = -1;
 }
 
-CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
-    CSkyCapturePokemon *v1;
+CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) {
+    CWaterEnemyObject *v1;
 
-    v1 = (CSkyCapturePokemon *) ((CActorManage *) a0)->func_02012dd0(a1);
+    v1 = (CWaterEnemyObject *) func_02012dd0(a1);
     if (v1) {
-        (v1)->func_02010668(
-            (Unk02010668 *) (s32) data_ov023_020d9470.mUnk_1814.func_0200e724(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
+        v1->func_02010668(
+            data_ov023_020d9470.mUnk_1814.func_0200e724(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
         v1->func_v6();
         v1->func_v5(2, 0);
         v1->mUnk_1d4 = 1;

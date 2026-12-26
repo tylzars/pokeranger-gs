@@ -384,7 +384,7 @@ s32 func_ov023_020d194c(s32 *a0) {
     v1 = a0[2];
     v2 = v1 / 2 << 0xc;
     v3 = a0[3] << 0xc;
-    v4 = (CWaterActor *) func_ov023_020d34ac((s32) (data_ov023_020d9470.mUnk_1864), a0[0], a0[1]);
+    v4 = data_ov023_020d9470.mUnk_1864->func_ov023_020d34ac(a0[0], a0[1]);
     if (v4 != 0) {
         v4->mUnk_1e4 = v2;
         v4->mUnk_1e8 = 0;

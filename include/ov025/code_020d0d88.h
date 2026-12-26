@@ -4,9 +4,6 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
-struct Unk020108b8_11;
-struct Unk020c15a8_12;
-struct Unkov025_020d1404Z_2;
 struct Unk01ff8050B;
 class CSkyCapturePokemon;
 class CFieldPartyNpc;
@@ -22,6 +19,8 @@ public:
     virtual ~CDoubleScreenObjectManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
+    void func_ov025_020d1404();
+    CDoubleScreenObject *func_ov025_020d1520(s32 a1, s32 a2);
 
     /* 14 */ s32 mUnk_14;
 };
@@ -68,7 +67,6 @@ s32 func_ov025_020d1374(struct UnkS32x5 *a0);
 s32 func_ov025_020d1390(struct UnkS32x5 *a0);
 s32 func_ov025_020d13ac(struct UnkS32x5 *a0);
 s32 func_ov025_020d13cc(struct UnkS32x5 *a0);
-struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s32 a2);
 
 struct Unkov025_020d0e30;
 struct Unkov025_020d0f00;
@@ -79,4 +77,3 @@ s32 func_ov025_020d0e70(s32 *a0);
 s32 func_ov025_020d0eb8(s32 *a0);
 s32 func_ov025_020d0f00(struct Unkov025_020d0f00 *a0);
 s32 func_ov025_020d0f34(s32 *a0);
-void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0);

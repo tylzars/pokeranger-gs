@@ -100,7 +100,7 @@ static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Unko
     a0->mUnk_1dc.z = a1.mUnk_00.mUnk_08;
 }
 
-void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     CSkyEnemyObject *v1;
     struct Unkov003_02100a38_2 *v2;
     s32 v3;
@@ -116,7 +116,7 @@ void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     struct Unkov003_0210f810Y sp10;
     struct Unkov003_0210f810Y sp4;
 
-    v1 = (CSkyEnemyObject *) ((CActorManage *) a0)->func_02012dd0(a1);
+    v1 = (CSkyEnemyObject *) func_02012dd0(a1);
     if (v1) {
         v2 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
         ((CSkyShadow *) v1)->func_ov003_0210a90c((CCaptureActorDataManage *) &v2->mUnk_18.mUnk_274.mUnk_b7c, a2, a7, 5);

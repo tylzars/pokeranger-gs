@@ -71,7 +71,7 @@ void CDoubleScreenContext::func_ov025_020d05e4() {
         mUnk_f4.func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     mUnk_f4.func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    func_ov025_020d1404((Unkov025_020d1404Z_2 *) mUnk_12c.mUnk_1c);
+    mUnk_12c.mUnk_1c->func_ov025_020d1404();
     func_ov025_020d253c((s32) &mUnk_150, (s32) (data_020bd51c.mUnk_00 + 0x69a));
     mUnk_150.func_ov025_020d257c();
 }

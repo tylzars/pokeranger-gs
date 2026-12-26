@@ -21,7 +21,6 @@ class UnkStruct_020b617c;
 class CPokemonSkill;
 class CSkyCapturePokemon;
 struct Unkov003_020dbfccX;
-struct Unkov003_02107494W;
 
 struct Unk02056f20B;
 
@@ -70,12 +69,6 @@ public:
     /* 26c */ struct Unk02056a44Y *mUnk_26c;
     /* 270 */ u8 mUnk_270;
     /* 271 */ u8 mUnk_271;
-};
-
-struct Unkov003_02107494W {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 pad_04[72];
-    /* 124 */ u16 mUnk_124;
 };
 
 class CSkyCapturePokemon : public CCapturePokemon {

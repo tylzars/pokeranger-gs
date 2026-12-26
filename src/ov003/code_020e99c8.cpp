@@ -44,7 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-struct Unkov003_0211e22c_18;
 
 void CCapturePokeAssistMaelstrom::func_v2() {}
 
@@ -92,7 +91,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
     Unk02012f04_2 *v2;
     Unk02012f04_2 sp0;
 
-    sp0.func_02012f04((CActorManage *) (*(Unkov003_0211e22c_18 **) &data_ov003_0211e22c));
+    sp0.func_02012f04(data_ov003_0211e22c);
     v1 = (Unkov003_020e9a88Z *) sp0.func_02012f54();
     if (v1) {
         v2 = &sp0;

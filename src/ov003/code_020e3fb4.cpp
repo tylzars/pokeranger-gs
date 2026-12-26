@@ -85,7 +85,6 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     return 1;
 }
 
-struct Unkov003_0211e22c_12;
 
 struct Unkov003_020e413cZ {
     /* 00 */ u8 pad_00[0x3e];
@@ -116,7 +115,7 @@ static inline u8 BitE413d(s32 b, s32 n) {
 s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
     s32 v1;
     CCaptureCommandManage *v2;
-    struct Unkov003_0211e22c_12 *v3;
+    CCapturePokemonManage *v3;
     struct Unk02042074 *v4;
     s32 v5;
     u16 v6;
@@ -136,7 +135,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
     if (func_ov003_020d1634()) {
         v1 = a1->mUnk_00;
         v2 = (*&data_ov003_0211e234);
-        v3 = (*(Unkov003_0211e22c_12 **) &data_ov003_0211e22c);
+        v3 = data_ov003_0211e22c;
         v4 = data_020b7ca4.func_02042074(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
@@ -158,7 +157,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
         } else {
             v9 = func_ov003_020e2908(a1);
         }
-        spc.func_02012f04((CActorManage *) v3);
+        spc.func_02012f04(v3);
         v11 = (Unkov003_020e413cY *) spc.func_02012f54();
         if (v11) {
             do {
