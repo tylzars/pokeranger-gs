@@ -96,7 +96,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     mUnk_1f2 = data_020b797c.mUnk_85;
     mUnk_1e4 = v3;
     do {
-        v4->func_02052e78(0x10, (u8 *) &data_ov003_0211e4dc);
+        v4->func_02052e78(0x10, &data_ov003_0211e4dc);
         v4->func_02053038(data_ov003_0211b044[v3]);
         v4++;
         v3++;

@@ -1511,7 +1511,7 @@ void CFieldTargetClearState::func_ov002_020de6a4() {
     mUnk_28bc.func_0200e588();
     mUnk_28bc.func_0200e4f0(7);
     for (v2 = 0; v2 < 8; v2++) {
-        mUnk_85c[v2].func_02052e78(5, (u8 *) &mUnk_28bc);
+        mUnk_85c[v2].func_02052e78(5, &mUnk_28bc);
         mUnk_85c[v2].func_02053038((u16) mUnk_98[v2]);
     }
 }

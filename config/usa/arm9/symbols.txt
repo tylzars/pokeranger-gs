@@ -1552,7 +1552,7 @@ _ZN17CEnvEffectEmitter7func_v6Ev kind:function(arm,size=0x4) addr:0x0202f2d4
 _ZN17CEnvEffectEmitter7func_v7Ei kind:function(arm,size=0x2c) addr:0x0202f2d8
 .L_0202f300 kind:label(arm) addr:0x0202f300
 _ZN17CEnvEffectEmitter7func_v8Ev kind:function(arm,size=0x2f0) addr:0x0202f304
-_ZN17CEnvEffectEmitter13func_0202f5f4EP11Unk0202f5f4P14Unk02023088_12 kind:function(arm,size=0xb8) addr:0x0202f5f4
+_ZN17CEnvEffectEmitter13func_0202f5f4EP11Unk0202f5f4P18UnkStruct_02023088 kind:function(arm,size=0xb8) addr:0x0202f5f4
 _ZN17CEnvEffectEmitter7func_v2Ev kind:function(arm,size=0x8) addr:0x0202f6ac
 _ZN17CEnvEffectEmitter8func_v15Ei kind:function(arm,size=0x10) addr:0x0202f6b4
 _ZN17CEnvEffectEmitter8func_v10Ev kind:function(arm,size=0x4) addr:0x0202f6c4
@@ -2612,7 +2612,7 @@ _ZN13CPokemonSkillC1Ev kind:function(arm,size=0x3c) addr:0x02052da4
 _ZN13CPokemonSkillD1Ev kind:function(arm,size=0x30) addr:0x02052de0
 _ZN13CPokemonSkillD0Ev kind:function(arm,size=0x38) addr:0x02052e10
 _ZN13CPokemonSkillD2Ev kind:function(arm,size=0x30) addr:0x02052e48
-_ZN13CPokemonSkill13func_02052e78EjPh kind:function(arm,size=0xec) addr:0x02052e78
+_ZN13CPokemonSkill13func_02052e78EjP16CActorDataManage kind:function(arm,size=0xec) addr:0x02052e78
 _ZN18UnkStruct_02053858C1Ev kind:function(arm,size=0x20) addr:0x02052f64
 _ZN18UnkStruct_02053858D1Ev kind:function(arm,size=0x14) addr:0x02052f84
 _ZN13CPokemonSkill13func_02052f98Ev kind:function(arm,size=0xa0) addr:0x02052f98

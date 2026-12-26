@@ -1393,7 +1393,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 p->mUnk_a9c = &mUnk_22bc;
                 func_ov002_020fa070((s32) p, (s32) 0);
                 p->func_v36(k);
-                p->mUnk_c08.func_02052e78(1, (u8 *) &mUnk_1edc);
+                p->mUnk_c08.func_02052e78(1, &mUnk_1edc);
                 p->mUnk_c08.mUnk_17 |= 0x10;
                 p->mUnk_1014 = e->mUnk_0e;
                 p->mUnk_1016 = e->mUnk_10;

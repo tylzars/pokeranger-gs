@@ -134,7 +134,6 @@ class UnkStruct_02023088;
 struct Unk02029290;
 struct Unk020292c4;
 
-struct Unk02023088_12;
 struct Unk0202ed8c;
 struct Unk0202ef24V;
 struct Unk020268d4;
@@ -192,7 +191,7 @@ public:
 class CEnvEffectEmitter : public CEnvEffectEmitterBase {
 public:
     CEnvEffectEmitter();
-    void func_0202f5f4(Unk0202f5f4 *a1, struct Unk02023088_12 *a2);
+    void func_0202f5f4(Unk0202f5f4 *a1, class UnkStruct_02023088 *a2);
     virtual ~CEnvEffectEmitter();
     virtual s32 func_v2();
     virtual s32 func_v3();

@@ -264,7 +264,7 @@ CPokemonSkill::~CPokemonSkill() {
     func_02052f98();
 }
 
-void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
+void CPokemonSkill::func_02052e78(u32 a1, CActorDataManage *a2) {
     u32 v1;
 
     func_02052f98();
@@ -278,7 +278,7 @@ void CPokemonSkill::func_02052e78(u32 a1, u8 *a2) {
         mUnk_198[v1].mUnk_08 = v1;
         mUnk_80[v1] = 0;
     }
-    mUnk_194 = (CCaptureActorDataManage *) a2;
+    mUnk_194 = a2;
     mUnk_0e = 0;
     mUnk_19 = 0;
     mUnk_17 = 0;
@@ -526,7 +526,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
 s32 CPokemonSkill::func_02053768(s32 a1) {
     struct Unk02053650 *v1;
     struct Unk02055da8C *v2;
-    class CCaptureActorDataManage *v3;
+    class CActorDataManage *v3;
     s32 v4;
 
     v1 = func_v14(a1);

@@ -74,7 +74,7 @@ void Unkov003_0211e228::func_ov003_020f8228(void *a1) {
     mUnk_1c8 = 0x18;
     mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
     for (v2 = 0; v2 < mUnk_1c8; v2++) {
-        mUnk_1c0[v2].func_02052e78(0x10, (u8 *) a1);
+        mUnk_1c0[v2].func_02052e78(0x10, (CActorDataManage *) a1);
     }
     v3 = 0;
     mUnk_1c4 = v3;
