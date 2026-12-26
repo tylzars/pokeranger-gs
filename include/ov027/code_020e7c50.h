@@ -74,10 +74,6 @@ public:
 extern u8 data_ov004_022b32c4[];
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea55c[14];
-extern u8 data_ov027_020eac14[];
-extern u8 data_ov027_020eac24[];
-extern u8 data_ov027_020eac28[];
-extern u8 data_ov027_020eac30[];
 extern s32 data_ov027_020eac38;
 
 s32 func_ov027_020e8d48(s32 a0, s32 a1);

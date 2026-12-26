@@ -35,12 +35,12 @@ const s32 data_ov027_020ea524[14] = {0x10000f9, 0x2c,      0x10000f9, 0x2d,     
                                      0x51,      0x10000f9, 0x50,      0x10000f9, 0x4f,      0x10000f9, 0x4e};
 
 const s32 data_ov027_020ea464[4] = {0x10000f9, 0x2f, 0x10000f9, 0xf};
-const s32 data_ov027_020ea4f4[12] = {0x10000f0, 1, 0x10000f0, 2, 0x10000f0, 3,
-                                     0x10000f0, 4, 0x10000f0, 5, 0x10000f0, 6};
 const s32 data_ov027_020ea494[12] = {0x100010b, 0x5e, 0x100010b, 0x59, 0x100010b, 0x11,
                                      0x100010b, 0x12, 0x100010b, 0x4d, 0x100010b, 0x38};
 const s32 data_ov027_020ea4c4[12] = {0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3,
                                      0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 6};
+const s32 data_ov027_020ea4f4[12] = {0x10000f0, 1, 0x10000f0, 2, 0x10000f0, 3,
+                                     0x10000f0, 4, 0x10000f0, 5, 0x10000f0, 6};
 const s32 data_ov027_020ea594[25] = {0xd9d, 0xd9e, 0xd9f, 0xda0, 0xdf1, 0xdf2, 0xdf3, 0xdf4, 0xdd5,
                                      0xdd6, 0xdd7, 0xdd8, 0xdd9, 0xdda, 0xddb, 0xddc, 0xde1, 0xde2,
                                      0xde3, 0xde4, 0xd95, 0xd96, 0xd97, 0xd98, 0x31};
@@ -474,11 +474,6 @@ const s32 data_ov027_020ea5f8[147] = {
 
 const s32 data_ov027_020ea55c[14] = {0x10000f9, 0x36,      0x10000f9, 0x37,      0x10000f9, 0x38,      0x10000f9,
                                      0x58,      0x10000f9, 0x57,      0x10000f9, 0x56,      0x10000f9, 0x55};
-u8 data_ov027_020eac14[14] = "%s %04d%s%04d";
-u8 data_ov027_020eac24[4] = {0x2d, 0, 0, 0};
-u8 data_ov027_020eac28[8] = {0x25, 0x73, 0x20, 0x25, 0x73, 0, 0, 0};
-u8 data_ov027_020eac30[8] = "%s %05d";
-s32 data_ov027_020eac38 = 3;
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8844(s32 a1) {
     class UnkStruct_020aa770 *v1;
@@ -509,8 +504,8 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
     u8 b20[100];
 
     v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf((char *) b20, (const char *) data_ov027_020eac14,
-               (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3b), a2, data_ov027_020eac24, a3);
+    OS_SPrintf((char *) b20, (const char *) "%s %04d%s%04d",
+               (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3b), a2, "-", a3);
     ((UnkStruct_02016094 *) mUnk_00)->func_02016750(1, 0, (void *) b20, 8, v1 + 0x10, 1, 0, 0);
     func_ov027_020e8b88();
 }
@@ -521,7 +516,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e89ec(s32 a1, char *ba2) {
     u8 b20[100];
 
     v1 = (this)->func_ov027_020e8a70(a1);
-    OS_SPrintf((char *) b20, (const char *) data_ov027_020eac28,
+    OS_SPrintf((char *) b20, (const char *) "%s %s",
                (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3d), a2);
     ((UnkStruct_02016094 *) mUnk_00)->func_02016750(1, 0, (void *) b20, 8, v1 + 0x10, 1, 0, 0);
     (this)->func_ov027_020e8b88();
@@ -538,7 +533,7 @@ s32 UnkStruct_ov027_020e84e0::func_ov027_020e8a70(s32 a1) {
     ((UnkStruct_02016094 *) mUnk_00)
         ->func_02016750(1, 0, (void *) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3a), 8, 0x24, 1, 0,
                         0);
-    OS_SPrintf((char *) b20, (const char *) data_ov027_020eac30,
+    OS_SPrintf((char *) b20, (const char *) "%s %05d",
                (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3c), a1);
     ((UnkStruct_02016094 *) mUnk_00)->func_02016750(1, 0, (void *) b20, 8, 0x34, 1, 0, 0);
     return 0x34;
@@ -550,7 +545,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8b88() {
     ((UnkStruct_02016094 *) mUnk_00)
         ->func_02016750(1, 0, (void *) (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x4c), 0x70,
                         0x64, 3, 1, 0);
-    OS_SPrintf((char *) sp14, (const char *) &data_ov027_020eac28,
+    OS_SPrintf((char *) sp14, (const char *) "%s %s",
                (s32) ((UnkStruct_020aa770 *) mUnk_04)->func_0200918c(0x10000f9, 0x3d),
                data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     ((UnkStruct_02016094 *) mUnk_00)->func_02016750(1, 0, (void *) sp14, 8, 0x84, 1, 0, 0);

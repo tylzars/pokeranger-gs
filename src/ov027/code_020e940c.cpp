@@ -10,6 +10,9 @@
 #include "ov004/code_02275b70.h"
 #include "code_022758f0.h"
 #include "ov027/code_020e9e30_ov027.h"
+#include "ov027/code_020e7c50.h"
+
+s32 data_ov027_020eac38 = 3;
 
 MissionDownloadFlags gMissionDownloadFlags;
 
