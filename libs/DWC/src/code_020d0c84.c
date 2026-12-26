@@ -1,4 +1,5 @@
 #include "code_020d0c84.h"
+#include "main/code_02067d74.h"
 
 void _Z16InitRc4ByteStateP12Rc4ByteStatePhj(struct Rc4ByteState *a0, u8 *a1, u32 a2);
 extern struct BeaconDownloadControl data_ov027_020eac80;
@@ -25,5 +26,6 @@ void func_ov027_020d0c84(void *a0, void *a1) {
         v1 = b0.h[j];
     }
     _Z16InitRc4ByteStateP12Rc4ByteStatePhj(&data_ov027_020eac80.mBeaconDownload->mRc4State, b0.b, 8);
-    CryptRc4Bytes(&data_ov027_020eac80.mBeaconDownload->mRc4State, a0, data_ov027_020eac80.mBeaconDownload->mDataSize, a1);
+    CryptRc4Bytes(&data_ov027_020eac80.mBeaconDownload->mRc4State, a0, data_ov027_020eac80.mBeaconDownload->mDataSize,
+                  a1);
 }

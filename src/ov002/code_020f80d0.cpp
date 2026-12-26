@@ -32,7 +32,8 @@ Unkov002_02129918 data_ov002_02129918;
 UnkStruct_020f80d0 data_ov002_02129914;
 UnkStruct_020f80d0 data_ov002_0212991c;
 
-s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6) {
+s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4,
+                                            struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
     s32 v3;
@@ -66,8 +67,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
                     if (a4 || a6) {
-                        v6 = func_0200327c(v5, &v1->mUnk_08, &b16,
-                                           a5);
+                        v6 = func_0200327c(v5, &v1->mUnk_08, &b16, a5);
                     } else {
                         v6 = func_0200327c(v5, &v1->mUnk_08, 0, a5);
                     }
@@ -162,8 +162,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct 
         for (struct Unkov002_020f83c4D *v4 = *((struct Unkov002_020f83c4D **) this); v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08,
-                                                          &pt, (struct UnkS32x4 *) &n)
+                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
                                           : func_02003670(&b32, &v4->mUnk_08, &pt, &n);
                 if (v9 != 0) {
                     hit = 1;
@@ -239,7 +238,8 @@ struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
     return new Unkov002_020f8854(v6, v4, v7);
 }
 
-Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3) {
+Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov002_020f8580B *a2,
+                                     struct Unkov002_020f8580B *a3) {
     u32 i;
 
     mUnk_00 = a1;
@@ -252,8 +252,7 @@ Unkov002_020f8854::Unkov002_020f8854(struct Unkov002_020f8694W *a1, struct Unkov
         mUnk_14 = a1->mUnk_1c->mUnk_04;
         mUnk_18 = a1->mUnk_1c->mUnk_08;
         if (a1->mUnk_14 != 0) {
-            mUnk_0c =
-                new Unk020f80d0[a1->mUnk_14];
+            mUnk_0c = new Unk020f80d0[a1->mUnk_14];
             for (i = 0; i < a1->mUnk_14; i++) {
                 struct UnkU16x2 *pts = a1->mUnk_10;
                 struct UnkU16x2 *q0 = &pts[a1->mUnk_18[i].mUnk_00];

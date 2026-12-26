@@ -146,6 +146,7 @@ public:
     s32 func_0205cf8c();
     s32 func_0205d7a0();
     s32 func_0205d804();
+    s32 func_0205d860();
     s32 func_0205d884();
     s32 func_0205d8c4();
     struct UnkU8x2 *func_0205d9b8(s32 a1);

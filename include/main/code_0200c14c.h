@@ -5,6 +5,8 @@
 #include "main/code_02001de8.h"
 #include "code_0207638c.h"
 
+class CTextureBase;
+
 struct Unk0200cd0c;
 struct Unk0200c54cZ;
 struct Unk0200c638;

@@ -191,4 +191,3 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
 void CCaptureNormalState::func_v4(Unkov003_020f953cY *a1) {}
 
 void CCaptureNormalState::func_v3() {}
-

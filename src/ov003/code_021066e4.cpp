@@ -165,7 +165,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     struct Unkov003_020d9b80W *e = (struct Unkov003_020d9b80W *) &data_020b797c.mUnk_6c;
     e->mUnk_00 = func_v0_inline2(h);
     e->mUnk_04 = h->func_0205d804();
-    e->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(h);
+    e->mUnk_06 = h->func_0205d860();
     e->mUnk_08 = func_v0_inline3(h);
     e->mUnk_09 = a->mUnk_2c4;
     e->mUnk_0a = a->mUnk_2c8;

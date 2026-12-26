@@ -22,7 +22,6 @@ struct Unkov003_020e7488C {
     /* 0 */ struct Unkov003_020e7488F mUnk_00[1];
 };
 
-
 struct Unkov003_020e78b8Z {
     void func_ov003_020e78b8();
     /* 00 */ s32 pad_00[9];

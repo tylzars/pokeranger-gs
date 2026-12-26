@@ -252,7 +252,7 @@ void CCommuCaptureScene::func_v14() {
 
 typedef s32 (*FN)(...);
 
-void func_ov003_020fe590(void) {
+void CCommuCaptureScene::func_ov003_020fe590() {
     CCaptureCommandManage *v1 __attribute__((aligned(4)));
     s32 v3;
     s32 v5;
@@ -289,7 +289,7 @@ struct Unk020b8780 *func_ov003_020fe6a8(s32 a0) {
     return &data_020b874c.mUnk_34[a0];
 }
 
-void func_ov003_020fe6bc(void) {
+void CCommuCaptureScene::func_ov003_020fe6bc() {
     s32 v1;
     UnkStruct_020422a4 *v3;
     Unkov003_020d11d4C *v4;
@@ -309,7 +309,7 @@ void func_ov003_020fe6bc(void) {
     }
 }
 
-void func_ov003_020fe76c(void) {
+void CCommuCaptureScene::func_ov003_020fe76c() {
     struct Unk020422a4D *v3;
     UnkStruct_020422a4 *v5;
     Unkov003_020d11d4C *v6;
@@ -386,11 +386,11 @@ s32 CCommuCaptureScene::func_v2() {
         return -2;
     }
     data_ov003_0211e234->func_ov003_020d0990();
-    ((s32(*)(...)) func_ov003_020fe590)(this);
+    func_ov003_020fe590();
     if (data_ov003_0211e230->mUnk_14 != 0) {
-        ((s32(*)(...)) func_ov003_020fe6bc)(this);
+        func_ov003_020fe6bc();
     } else {
-        ((s32(*)(...)) func_ov003_020fe76c)(this);
+        func_ov003_020fe76c();
     }
     v1 = func_ov003_020d0544();
     func_ov003_020fe888();

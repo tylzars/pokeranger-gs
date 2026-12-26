@@ -590,7 +590,7 @@ s32 CCommuCaptureContext::func_v17() {
 }
 
 s32 CCommuCaptureContext::func_v16() {
-    return !((UnkStruct_020422a4 * (*) (...)) func_ov003_020ffa44)() ? 0 : data_020b874c.mUnk_64[0].mUnk_00;
+    return !func_ov003_020ffa44((CCaptureContext *) this) ? 0 : data_020b874c.mUnk_64[0].mUnk_00;
 }
 
 class UnkStruct_020422a4 *func_ov003_020ffa44(CCaptureContext *a0) {

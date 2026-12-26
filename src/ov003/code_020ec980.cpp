@@ -249,7 +249,7 @@ void Unkov003_020ed1d0::func_ov003_020ed1d0() {
 }
 
 void Unkov003_020ed1d0::func_ov003_020ed230() {
-    struct Unkov002_02117438 *v3;
+    struct Unk0205f25c *v3;
     s32 v1;
     s32 v5;
     s32 v4;

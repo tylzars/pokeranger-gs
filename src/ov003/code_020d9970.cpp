@@ -72,7 +72,7 @@ void CCaptureUpperPokemonScreen::func_v6() {
         v1++;
         *(s32 *) ((u8 *) v2 + 8) = 0;
     } while (v1 < 5);
-    ((s32(*)(...)) func_0206063c)((s32) this + 0x1c, 0);
+    func_0206063c((s32) this + 0x1c, 0);
     ((UnkStruct_02016094 *) (((s32) this + 0x54)))->func_02017d5c();
 }
 

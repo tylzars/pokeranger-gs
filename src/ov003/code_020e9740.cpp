@@ -65,7 +65,7 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
     struct Unkov003_020e97c8 *v3;
 
     if (mUnk_f0 != 0) {
-        ((s32(*)(...)) func_ov003_020e9920)(this);
+        func_ov003_020e9920();
         return;
     }
     if (a2 != 0) {
@@ -85,7 +85,7 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
     } while (v2 < mUnk_108);
 }
 
-void func_ov003_020e9920(void) {}
+void Unkov003_020e92ac::func_ov003_020e9920() {}
 
 static inline s32 func_ov003_020e9924_inline2() {
     return reg_GX_DISPCNT & 0x300010;

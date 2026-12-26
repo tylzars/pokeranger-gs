@@ -15,4 +15,3 @@ struct Unkov003_0210a704;
 struct Unkov003_0210a74cW;
 class CSkyActor;
 class CCaptureActorDataManage;
-

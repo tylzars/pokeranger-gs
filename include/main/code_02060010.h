@@ -27,4 +27,4 @@ void func_020601cc(void *a0);
 void func_020601d0(s32 a0);
 void func_020601d4(s32 *a0, void *a1);
 void func_020601dc(u8 *a0);
-void func_0206063c(s32 a0);
+void func_0206063c(s32 a0, s32 a1);

@@ -95,6 +95,7 @@ struct Unkov003_020e92ac : public Unkov003_020e9740 {
     void func_ov003_020e9860();
     void func_ov003_020e9890();
     void func_ov003_020e98b8(s32 a1, s32 a2);
+    void func_ov003_020e9920();
     void func_ov003_020e9924();
     s32 func_ov003_020e93ac(s32 a1);
     void func_ov003_020e9580_set(s32 i);
@@ -121,5 +122,4 @@ void func_ov003_020e9210(void **a0);
 void func_ov003_020e921c(void **a0);
 s32 func_ov003_020e922c(s32 *a0, s32 a1);
 void func_ov003_020e9238(struct Unkov003_020e9238 *a0);
-void func_ov003_020e9920(void);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);

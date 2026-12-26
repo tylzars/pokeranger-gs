@@ -529,7 +529,7 @@ s32 func_ov003_020e4f88(Unkov003_020e4f88Z **a0) {
     return 0;
 }
 
-s32 func_ov003_020e5000(struct UnkS32x6 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -539,12 +539,12 @@ s32 func_ov003_020e5000(struct UnkS32x6 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     s32 v7;
     s32 v8;
 
-    v1 = a0.mUnk_04;
-    v2 = a0.mUnk_00;
-    v3 = a0.mUnk_08 - v2 >> 2;
-    v4 = a0.mUnk_14 - v1 >> 2;
-    v5 = a0.mUnk_0c - v1 >> 2;
-    v6 = a0.mUnk_10 - v2 >> 2;
+    v1 = a0.a.y;
+    v2 = a0.a.x;
+    v3 = a0.b.x - v2 >> 2;
+    v4 = a1.y - v1 >> 2;
+    v5 = a0.b.y - v1 >> 2;
+    v6 = a1.x - v2 >> 2;
     v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v5 * v6 + 0x800) >> 12);
     v8 = 0;
     if (v7 < 0) {
@@ -556,7 +556,7 @@ s32 func_ov003_020e5000(struct UnkS32x6 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     return (s8) v8;
 }
 
-s32 func_ov003_020e509c(struct UnkS32x8 a0) {
+s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1) {
     s32 dy;
     s32 cy;
     s32 ay;
@@ -565,18 +565,18 @@ s32 func_ov003_020e509c(struct UnkS32x8 a0) {
     s32 ax;
     s32 bx __attribute__((aligned(4)));
 
-    bx = a0.mUnk_08;
-    ax = a0.mUnk_00;
-    dx = a0.mUnk_18;
-    by = a0.mUnk_0c;
-    ay = a0.mUnk_04;
-    cy = a0.mUnk_14;
-    dy = a0.mUnk_1c;
+    bx = a0.b.x;
+    ax = a0.a.x;
+    dx = a1.b.x;
+    by = a0.b.y;
+    ay = a0.a.y;
+    cy = a1.a.y;
+    dy = a1.b.y;
     if (ax >= bx) {
-        if ((ax < a0.mUnk_10 && ax < dx) || (bx > a0.mUnk_10 && bx > dx)) {
+        if ((ax < a1.a.x && ax < dx) || (bx > a1.a.x && bx > dx)) {
             return 0;
         }
-    } else if ((bx < a0.mUnk_10 && bx < dx) || (a0.mUnk_00 > a0.mUnk_10 && a0.mUnk_00 > dx)) {
+    } else if ((bx < a1.a.x && bx < dx) || (a0.a.x > a1.a.x && a0.a.x > dx)) {
         return 0;
     }
     if (ay >= by) {
@@ -590,15 +590,15 @@ s32 func_ov003_020e509c(struct UnkS32x8 a0) {
 }
 
 s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1) {
-    if (((s32(*)(struct Sg5_, struct Sg5_)) func_ov003_020e509c)(a0, a1) == 0) {
+    if (func_ov003_020e509c(a0, a1) == 0) {
         return 0;
     }
-    s32 v = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a0, a1.a);
-    if ((s8) (v * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a0, a1.b)) > 0) {
+    s32 v = func_ov003_020e5000(a0, a1.a);
+    if ((s8) (v * func_ov003_020e5000(a0, a1.b)) > 0) {
         return 0;
     }
-    s32 w = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a1, a0.a);
-    return (s8) (w * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a1, a0.b)) <= 0;
+    s32 w = func_ov003_020e5000(a1, a0.a);
+    return (s8) (w * func_ov003_020e5000(a1, a0.b)) <= 0;
 }
 
 CCaptureStylerLine::CCaptureStylerLine() {

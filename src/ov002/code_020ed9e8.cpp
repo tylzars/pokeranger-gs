@@ -399,8 +399,8 @@ s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk0205f25c *v3;
 
     if (a1->mUnk_1f14 == 2 && mUnk_04_0 && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
-        (v2 = data_ov002_021261ec.mUnk_7a8) != 0 && (v3 = v2->mUnk_838) != 0 &&
-        v3->mUnk_30 == v1->mUnk_13 && v3->mUnk_31 >= v1->mUnk_14) {
+        (v2 = data_ov002_021261ec.mUnk_7a8) != 0 && (v3 = v2->mUnk_838) != 0 && v3->mUnk_30 == v1->mUnk_13 &&
+        v3->mUnk_31 >= v1->mUnk_14) {
         return 1;
     }
     return 0;

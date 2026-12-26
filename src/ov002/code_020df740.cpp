@@ -172,7 +172,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     v6->mUnk_6c = data_020bd32c.func_0205c3a4_inline5();
     v3 = (struct Unk020df450A *) &v6->mUnk_6c;
     v3->mUnk_04 = v4->func_0205d804();
-    v3->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(v4);
+    v3->mUnk_06 = v4->func_0205d860();
     v3->mUnk_08 = data_020bd32c.func_0205c3a4_inline3();
     v3->mUnk_09 = data_020bd32c.func_0205c3a4_inline4();
     v3->mUnk_0a = v4->func_0205d7a0();

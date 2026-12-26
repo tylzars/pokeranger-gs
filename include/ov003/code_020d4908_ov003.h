@@ -82,4 +82,3 @@ struct Unkov003_020d4fc0 {
 };
 
 extern s32 data_ov003_0211abac[];
-

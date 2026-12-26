@@ -49,8 +49,8 @@ s32 UnkStruct_020f6224::func_ov002_020f62f8() {
         case 1:
             v2 = mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
-                mUnk_24 = mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c,
-                                                                 mUnk_30, mUnk_34, mUnk_38, mUnk_3c);
+                mUnk_24 = mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c, mUnk_30, mUnk_34,
+                                                 mUnk_38, mUnk_3c);
                 mUnk_0c.func_02002150();
                 mUnk_00 = 2;
             }

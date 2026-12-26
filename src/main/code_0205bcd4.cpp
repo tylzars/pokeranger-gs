@@ -793,7 +793,7 @@ s32 Unk020bd32c::func_0205d804() {
     return v1 + func_0205c3a4_inline7()->mUnk_40[1] * 5;
 }
 
-s32 func_0205d860(void) {
+s32 Unk020bd32c::func_0205d860() {
     return (func_0205c3a4_inline7()->mUnk_40[2] << 4) + 0x1c0;
 }
 

@@ -12,6 +12,7 @@
 #include "code_02078944.h"
 #include "ov004/code_02272790.h"
 #include "code_0226f19c.h"
+#include "main/code_02067d74.h"
 
 s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity) {
     s32 remainder;
@@ -113,7 +114,8 @@ void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
         for (i = 0; i < a0->mBssDescCount; i++) {
             WMBssDesc *entry = a0->mBssDesc[i];
 
-            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 && func_ov004_0226f1b0_inline(entry) != 1) {
+            if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 &&
+                func_ov004_0226f1b0_inline(entry) != 1) {
                 u8 mac[4];
                 u8 key[4];
                 u16 *data;
@@ -128,8 +130,7 @@ void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
                 data = (u16 *) &WORK->mRecords[WORK->mNextRecord];
                 MATHi_CRC16UpdateRev(&WORK->mUnk_1a96, &WORK->mUnk_1a94, data, 0x6e);
                 crc = MATH_CalcCRC16(&WORK->mUnk_1a96, data, 0x6e);
-                if (crc != WORK->mRecords[WORK->mNextRecord].mCrc &&
-                    WORK->mRecords[WORK->mNextRecord].mCrc != 0) {
+                if (crc != WORK->mRecords[WORK->mNextRecord].mCrc && WORK->mRecords[WORK->mNextRecord].mCrc != 0) {
                     MI_CpuFill8(&WORK->mRecords[WORK->mNextRecord], 0, 0x70);
                 } else {
                     WORK->mLinkLevels[WORK->mNextRecord] = func_ov004_0226f19c(a0->mBssDesc[i]->mRssi & 0xff);
@@ -192,8 +193,7 @@ s32 func_ov004_0226f580(void (*a0)()) {
     if (a0 == 0) {
         return -1;
     }
-    WORK->mScanExParam.mScanBuf =
-        WORK->mScanBuf;
+    WORK->mScanExParam.mScanBuf = WORK->mScanBuf;
     WORK->mScanExParam.mScanBufSize = 0x400;
     WORK->mScanExParam.mChannelList = WM_GetAllowedChannel();
     WORK->mScanExParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
@@ -201,8 +201,7 @@ s32 func_ov004_0226f580(void (*a0)()) {
     MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, 6);
     WORK->mScanCallback = (s32(*)()) a0;
     WORK->mState = 1;
-    v1 = WM_StartScanEx((WirelessMessageCallback) func_ov004_0226f1b0,
-                        &WORK->mScanExParam);
+    v1 = WM_StartScanEx((WirelessMessageCallback) func_ov004_0226f1b0, &WORK->mScanExParam);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -436,4 +435,3 @@ void func_ov004_0226fc50(void) {
 void func_ov004_0226fc64(void) {
     data_ov004_022ef358.mState = 0xb;
 }
-

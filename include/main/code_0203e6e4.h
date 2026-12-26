@@ -916,6 +916,9 @@ public:
     void func_ov003_020fe888();
 
     /* 18 */ class CCommuFieldUpper *mUnk_18;
+    void func_ov003_020fe590();
+    void func_ov003_020fe6bc();
+    void func_ov003_020fe76c();
 };
 
 class CSkyScene : public CScene {
