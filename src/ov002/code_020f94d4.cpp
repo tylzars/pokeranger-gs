@@ -75,7 +75,20 @@ s32 func_ov002_020f94d4(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3
     return 0;
 }
 
-// non-matching: regs, sched
+struct Unkov002_020f95cc {
+    Unkov002_020f95cc() {}
+
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+static inline struct Unkov002_020f95cc func_ov002_020f95cc_inline(const struct UnkS32x2 *a, s32 b) {
+    struct Unkov002_020f95cc c;
+    c.mUnk_00 = FX_Mul(a->mUnk_00, b);
+    c.mUnk_04 = FX_Mul(a->mUnk_04, b);
+    return c;
+}
+
 s32 func_ov002_020f95cc(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2,
                         struct UnkS32x2 *a3, s32 a4, s32 a5, struct UnkS32x2 *a6) {
     s32 v1 = a2->mUnk_00;
@@ -84,23 +97,24 @@ s32 func_ov002_020f95cc(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2,
     s32 v4 = a1->mUnk_04 - a3->mUnk_04;
     s32 v5 = FX_Mul(v1, v1) + FX_Mul(v2, v2);
     s32 v6 = FX_Mul(v3, v1) + FX_Mul(v4, v2);
-    s32 v7 = FX_Mul(v3, v3) + FX_Mul(v4, v4) - FX_Mul(a4, a4);
-    if (v7 <= 0 || v6 <= 0) {
-        s32 v8 = FX_Mul(v6, v6) - FX_Mul(v5, v7);
-        if (v8 >= 0) {
-            s32 v9 = (s32) (((s64) (-v6 - FX_Sqrt(v8)) << 12) / v5);
-            if (v9 < 0) {
-                v9 = 0;
+    v4 = FX_Mul(v3, v3) + FX_Mul(v4, v4) - FX_Mul(a4, a4);
+    if (v4 <= 0 || v6 <= 0) {
+        s32 v7 = FX_Mul(v6, v6) - FX_Mul(v5, v4);
+        if (v7 >= 0) {
+            s32 v8 = (s32) (((s64) (-v6 - FX_Sqrt(v7)) << 12) / v5);
+            if (v8 < 0) {
+                v8 = 0;
             }
-            if (v9 <= 0x1000) {
+            if (v8 <= 0x1000) {
                 if (a5) {
-                    *(s32 *) a5 = v9;
+                    *(s32 *) a5 = v8;
                 }
                 if (a6) {
-                    s32 x = FX_Mul(a2->mUnk_00, v9);
-                    s32 y = FX_Mul(a2->mUnk_04, v9);
-                    a6->mUnk_00 = a1->mUnk_00 + x;
-                    a6->mUnk_04 = a1->mUnk_04 + y;
+                    struct Unkov002_020f95cc v9 = func_ov002_020f95cc_inline(a2, v8);
+                    s32 x = a1->mUnk_00 + v9.mUnk_00;
+                    s32 y = a1->mUnk_04 + v9.mUnk_04;
+                    a6->mUnk_00 = x;
+                    a6->mUnk_04 = y;
                 }
                 return 1;
             }
