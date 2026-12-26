@@ -57,7 +57,7 @@ void CBGText::func_0200650c() {
     if (!v1) {
         return;
     }
-    __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+    delete[] v1;
     mUnk_04 = 0;
 }
 

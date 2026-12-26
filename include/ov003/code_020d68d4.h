@@ -30,4 +30,3 @@ struct Unkov003_0211ad9c {
 
 extern struct Unkov003_0211ad9c data_ov003_0211ad9c[4];
 
-s32 func_ov003_020d6da4(struct Unkov003_020d6da4W *a0);

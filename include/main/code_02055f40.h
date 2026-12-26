@@ -145,7 +145,6 @@ public:
     void func_ov002_020fce4c(s32 a1);
     void func_ov002_020fe6f0(s32 a1);
     s32 func_ov002_020fe73c();
-    s32 func_ov002_020feb38();
     void func_ov002_020febf0(Unk020031ac *a1, s32 a2);
     void func_ov002_020fecac(struct Unk020031ac *a1);
     void func_ov002_020fe19c();

@@ -149,14 +149,13 @@ void COBJText::func_02006d98() {
 
     v1 = mUnk_08;
     if (v1) {
-        __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+        delete[] v1;
         mUnk_08 = 0;
     }
-    v2 = mUnk_0c;
-    if (!v2) {
+    if (mUnk_0c == 0) {
         return;
     }
-    operator delete[](v2);
+    delete[] mUnk_0c;
     mUnk_0c = 0;
 }
 

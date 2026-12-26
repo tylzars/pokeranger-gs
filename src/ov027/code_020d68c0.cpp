@@ -823,7 +823,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
             }
             for (; mUnk_15c < 7; mUnk_15c++) {
                 struct Unk020628b4 *list = &data_020bd52c;
-                if (func_02062c5c((s32) list, mUnk_15c, (void *) mUnk_1c) != 0) {
+                if (func_02062c5c((s32) list, mUnk_15c, mUnk_1c) != 0) {
                     list->func_020629b8();
                     mUnk_11e = 0x10;
                     break;

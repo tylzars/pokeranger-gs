@@ -1765,7 +1765,7 @@ void CFieldContext::func_ov002_020d7ed8(s32 a1) {
     s32 v3;
 
     data_ov002_021298b0.func_ov002_020ec858();
-    func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
+    data_ov002_021298dc.func_ov002_020eccd4();
     mUnk_2048.func_ov002_02105b6c();
     (this)->func_v10();
     v1 = &data_020bd32c;

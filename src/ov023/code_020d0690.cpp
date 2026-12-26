@@ -83,13 +83,13 @@ void CWaterContext::func_ov023_020d08c0() {
     CActorDataManage *v2;
     s32 v3;
 
-    func_ov023_020d800c(&mUnk_1634);
+    mUnk_1634.func_ov023_020d800c();
     v2 = &mUnk_1814;
     for (s32 v1 = 0; v1 <= 0xa; v1++) {
         v2->func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     v2->func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    func_ov023_020d33a0((CWaterEnemyObjectManage *) mUnk_1864);
+    ((CWaterEnemyObjectManage *) mUnk_1864)->func_ov023_020d33a0();
     ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;
@@ -119,8 +119,8 @@ void CWaterContext::func_ov023_020d09d8() {
     v4 = mUnk_186c;
     v4->func_02012868();
     mUnk_1814.func_0200e588();
-    func_ov023_020d7ea8((struct Unkov023_020d7dfc *) &mUnk_1878);
-    func_ov023_020d5f94(&mUnk_994);
+    ((struct Unkov023_020d7dfc *) &mUnk_1878)->func_ov023_020d7ea8();
+    mUnk_994.func_ov023_020d5f94();
     func_ov023_020d8110((s32) &mUnk_1634);
     func_ov023_020d8718((s32) &mUnk_1810);
     v5 = mUnk_1870;
@@ -171,7 +171,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
             v1638->func_v2(a1);
         }
         if (mUnk_1874 & 0x800) {
-            func_ov023_020d5fcc(&mUnk_994);
+            mUnk_994.func_ov023_020d5fcc();
         }
     }
     func_ov023_020d8120((u8 *) &mUnk_1634, a1);
@@ -210,10 +210,10 @@ void CWaterContext::func_ov023_020d0ca8() {
         v5->func_v3();
     }
     func_ov023_020d11d4((struct Unkov023_020d11d4 *) &mUnk_96c);
-    func_0202359c(&data_020b6468);
+    data_020b6468.func_0202359c();
 }
 
-void func_ov023_020d0d94(CWaterContext *a0) {}
+void CWaterContext::func_ov023_020d0d94() {}
 
 CWaterContext data_ov023_020d9470;
 
@@ -222,7 +222,7 @@ void CWaterContext::func_v0() {
     if ((a0->mUnk_1874 & 0x1000) == 0) {
         return;
     }
-    func_ov023_020d60ec(&a0->mUnk_994);
+    a0->mUnk_994.func_ov023_020d60ec();
 }
 
 void *CWaterContext::func_v1(s32 a1) {

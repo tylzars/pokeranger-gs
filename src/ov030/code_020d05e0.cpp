@@ -4,6 +4,46 @@
 #include "ov030/code_020d4eb4.h"
 #include "gx_inlines.h"
 
+CSignMemoContext data_ov030_020d5e30;
+
+struct Unkov030_020d1564Y *data_ov030_020d5e20;
+
+void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
+    data_ov030_020d5e20 = (struct Unkov030_020d1564Y *) a0;
+    a0->mUnk_04 = 0x80000;
+    a0->mUnk_08 = 0x60000;
+    a0->mUnk_18.func_0200e4f0(0x10);
+    a0->mUnk_60 = -1;
+    a0->mUnk_58 = 0;
+    a0->mUnk_68 = 3;
+    a0->mUnk_9c = -1;
+    a0->mUnk_94 = 0;
+    a0->mUnk_98 = 0;
+    func_ov030_020d0640(a0);
+}
+
+void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0) {}
+
+void func_ov030_020d0644(s32 a0) {
+    CSignMemoState *v1;
+    s32 v2;
+
+    v1 = (CSignMemoState *) ((CSignMemoContext *) a0)->func_v0(((CSignMemoContext *) a0)->mUnk_50);
+    if (v1 != 0) {
+        v1->func_v5((struct Unkov030_020d05e0 *) a0);
+    }
+    ((CActorDataManage *) (a0 + 0x18))->func_0200e588();
+    data_ov030_020d5e20 = 0;
+    for (v2 = 0; v2 < ((CSignMemoContext *) a0)->mUnk_8c; v2++) {
+        data_020aa770.func_020091b0(((CSignMemoContext *) a0)->mUnk_6c[v2]);
+    }
+    reg_G2_BLDCNT = 0;
+}
+
+void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2) {}
+
+void func_ov030_020d06d8(s32 a0) {}
+
 void CSignMemoContext::func_ov030_020d06dc() {
     if ((mUnk_58 & 4) == 0) {
         return;

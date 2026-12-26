@@ -20,12 +20,12 @@ struct Unk02055154Z {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-struct UnkStruct_0209c49cRow {
+struct Unk0209c49c {
     /* 0 */ u16 mUnk_00[4];
 };
 
 struct UnkStruct_0209c49c {
-    /* 00 */ UnkStruct_0209c49cRow mUnk_00[9];
+    /* 00 */ Unk0209c49c mUnk_00[9];
 };
 
 extern const UnkStruct_0209c49c data_0209c49c;

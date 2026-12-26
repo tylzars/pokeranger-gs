@@ -3257,7 +3257,10 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
     }
 }
 
-// non-matching: regs
+static inline struct Unk02026a20 *func_02027848_inline(s32 a0, struct Unk02026a20 *a1) {
+    return &a1[a0];
+}
+
 void UnkStruct_020287f4::func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 *a2) {
     s32 i __attribute__((aligned(4)));
     s32 v2;
@@ -3288,7 +3291,7 @@ void UnkStruct_020287f4::func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 
         v5.mUnk_50[i] = 0;
         v5.mUnk_60[i] = 0;
     }
-    v9 = &mUnk_878->mUnk_10[a1->mUnk_02];
+    v9 = func_02027848_inline(a1->mUnk_02, mUnk_878->mUnk_10);
     v11 = mUnk_880->mUnk_10;
     v5.mUnk_10 = v9;
     v5.mUnk_14 = &v11[v9->mUnk_11];

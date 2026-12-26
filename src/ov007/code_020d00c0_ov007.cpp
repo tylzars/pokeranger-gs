@@ -252,7 +252,7 @@ void CSignScene::ReleaseResource() {
         v1->func_020091b0(0x100010b);
     }
     mUnk_10.func_0201fd58();
-    ((UnkStruct_0201fd68 *) &mUnk_10)->func_0201fcec();
+    mUnk_10.func_0201fcec();
     mUnk_3558.func_02017d5c();
     data_020b7b38.func_02041adc();
     ((UnkVirtuals *) &mUnk_5a24)->func_v4();

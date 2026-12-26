@@ -120,14 +120,12 @@ void CSkyRatiButton::func_ov003_021176f8() {
         return;
     }
     v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    ((CActor *) a0)
-        ->func_02010668((Unk02010668 *) ((CActorDataManage *) &data_ov003_0211e4dc)->func_0200e61c((s32) v1, 1, 0x45),
-                        0);
-    ((UnkVirtuals *) a0)->func_v5(1, 0);
-    ((UnkVirtuals *) a0)->func_v9(0x100000, 0xc0000);
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x2010;
-    a0->mUnk_1d4 = a0->mUnk_1d4 | 1;
+    func_02010668((Unk02010668 *) ((CActorDataManage *) &data_ov003_0211e4dc)->func_0200e61c((s32) v1, 1, 0x45), 0);
+    func_v5(1, 0);
+    func_v9(0x100000, 0xc0000);
+    mUnk_128 = 1;
+    mUnk_130 = 0x2010;
+    mUnk_1d4 = mUnk_1d4 | 1;
 }
 
 void CSkyRatiButton::func_v2(s32 a1) {

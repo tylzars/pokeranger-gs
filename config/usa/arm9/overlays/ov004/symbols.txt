@@ -2224,7 +2224,7 @@ sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
 @22 kind:data(any) addr:0x022b1738 local
 @23 kind:data(any) addr:0x022b175c local
-@767 kind:data(byte[5]) addr:0x022b177c local
+@766 kind:data(byte[5]) addr:0x022b177c local
 @389 kind:data(byte[1]) addr:0x022b1784 local
 @735 kind:data(byte[18]) addr:0x022b1788 local
 @736 kind:data(any) addr:0x022b179c local
@@ -2445,9 +2445,9 @@ gWhErrorCodeNames kind:data(any) addr:0x022b2ae8
 gLzFileSuffix kind:data(byte[3]) addr:0x022b2cb8
 gTextCanvasKcNftrNames kind:data(any) addr:0x022b2cbc
 gTextCanvasNftrNames kind:data(any) addr:0x022b2cc4
-@2472 kind:data(any) addr:0x022b2ccc local
-@2471 kind:data(any) addr:0x022b2cdc local
-@2473 kind:data(any) addr:0x022b2cec local
+@2522 kind:data(any) addr:0x022b2ccc local
+@2521 kind:data(any) addr:0x022b2cdc local
+@2523 kind:data(any) addr:0x022b2cec local
 @1239 kind:data(any) addr:0x022b2cfc local
 @1240 kind:data(byte[9]) addr:0x022b2d04 local
 @1353 kind:data(byte[15]) addr:0x022b2d10 local
@@ -2523,8 +2523,8 @@ data_ov004_022b30d4 kind:data(any) addr:0x022b30d4
 gMd5PaddingBytes kind:data(any) addr:0x022b3114
 data_ov004_022b3154 kind:data(any) addr:0x022b3154
 gSha1PaddingBytes kind:data(byte[64]) addr:0x022b3254
-@297 kind:bss addr:0x022b32a0 local
-@298 kind:bss addr:0x022b32ac local
+@296 kind:bss addr:0x022b32a0 local
+@297 kind:bss addr:0x022b32ac local
 data_ov004_022b32b8 kind:bss addr:0x022b32b8
 data_ov004_022b32c4 kind:bss(size=0x6c) addr:0x022b32c4
 data_ov004_022b3340 kind:bss(size=0x3c000) addr:0x022b3340

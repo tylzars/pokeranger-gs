@@ -137,5 +137,3 @@ extern struct Unk020b6158 data_020b6158;
 void func_0201fa20(struct Unk020b6158 *a0);
 UnkStruct_0201fa34 *func_0201fa34(UnkStruct_0201fa34 *a0);
 s32 func_0201faa4(s32 a0);
-
-class UnkStruct_0201fd68;

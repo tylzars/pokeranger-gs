@@ -8,4 +8,3 @@
 
 class CBGText;
 
-void func_02006540(void);

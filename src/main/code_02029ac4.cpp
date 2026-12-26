@@ -159,7 +159,7 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
     struct Unkov002_02113460Y *v6;
 
     v1 = -1;
-    if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != v1) {
+    if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != -1) {
         v3 = mUnk_100;
         v4 = data_020aa2d4;
         v5 = &v3[v2];

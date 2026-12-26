@@ -465,12 +465,9 @@ void Unk020ab014::func_0200bf90(s32 a1) {
 }
 
 void Unk020ab014::func_0200bfb4() {
-    void *v1;
-
     mUnk_08 = 0;
-    v1 = mUnk_04;
-    if (v1 != 0) {
-        operator delete[](v1);
+    if (mUnk_04 != 0) {
+        delete[] mUnk_04;
         mUnk_04 = 0;
     }
     mUnk_00 = 0;

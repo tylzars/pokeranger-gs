@@ -297,9 +297,6 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
 }
 
 void CEnvEffectVolcano::func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2) {
-    u32 v1;
-    u32 v2;
-
     if (a2 == 1) {
         a1->mUnk_00 = 0;
         a1->mUnk_04 = 0x258;

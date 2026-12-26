@@ -664,20 +664,6 @@ CActorManage::~CActorManage() {
     func_02012868();
 }
 
-struct Unk020127bc_4 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0) {
-    a0->mUnk_00 = (&data_020a29bc);
-    ((CActorManage *) a0)->func_02012868();
-    return a0;
-}
-
 void CActorManage::func_v3(s32 a1) {
     s32 v1;
     s32 i;

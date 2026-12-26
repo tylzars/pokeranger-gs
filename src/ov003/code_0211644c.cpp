@@ -269,7 +269,7 @@ s32 CSkyCapturePlayer::func_v15() {
                     v4->func_0205a3a4(4);
                 }
             }
-            func_ov003_0211784c((struct Unkov003_0211784c *) &v1->mUnk_388);
+            v1->mUnk_388.func_ov003_0211784c();
         } else if (func_ov003_020e0b88() != 0) {
             if (func_v16() != 0) {
                 return 1;

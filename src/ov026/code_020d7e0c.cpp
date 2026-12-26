@@ -821,7 +821,6 @@ void CMultiPlayLevelUpScene::func_ov026_020d9a24() {
     }
 }
 
-// non-matching: size
 void CMultiPlayLevelUpScene::func_ov026_020d9a88() {
     s32 v1;
     s32 v2;

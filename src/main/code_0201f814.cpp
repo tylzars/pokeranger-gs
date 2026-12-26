@@ -156,7 +156,7 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     mUnk_3480 = 0;
     data_020b6158.mUnk_00 = this;
     data_020b6158.mUnk_04 = 0;
-    o->func_02020d98();
+    func_02020d98();
     for (s32 i = 0; i < mUnk_1c.mUnk_04; i++) {
         mUnk_1c.mUnk_00[i].mUnk_0c = i;
     }
@@ -174,20 +174,20 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     data_020b6d20.mUnk_c14 = 0x7fff;
     SumTexVramBlockSizes();
     func_0201fd58();
-    o->func_02021070();
-    o->mUnk_352c[0] = o->mUnk_34a4.func_0200e724(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    o->mUnk_352c[1] = o->mUnk_34a4.func_0200e724(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    o->func_02020d10(0);
-    o->mUnk_3534 = 0;
-    o->mUnk_3538 = 0;
-    o->mUnk_3540 = 0;
+    func_02021070();
+    mUnk_352c[0] = mUnk_34a4.func_0200e724(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mUnk_352c[1] = mUnk_34a4.func_0200e724(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    func_02020d10(0);
+    mUnk_3534 = 0;
+    mUnk_3538 = 0;
+    mUnk_3540 = 0;
 }
 
-void UnkStruct_0201fd68::func_0201fcec() {
+void UnkStruct_0201fa34::func_0201fcec() {
     data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0();
     func_0200ce84((s32) (&data_020ab4a0));
-    (&mUnk_34e8)->func_02012868();
+    mUnk_34e8.func_02012868();
     mUnk_34a4.func_0200e588();
 }
 

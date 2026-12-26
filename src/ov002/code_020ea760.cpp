@@ -471,7 +471,7 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
                     v5->mUnk_12c = mUnk_18;
                     v5->mUnk_130 = 0;
                     if (mUnk_18 == 0) {
-                        v5->mUnk_114 = 0;
+                        v5->mUnk_14.mUnk_100 = 0;
                         v4->func_v6();
                         v6 = v5->mUnk_14.mUnk_108;
                         v4->func_v10(v6->func_v11());

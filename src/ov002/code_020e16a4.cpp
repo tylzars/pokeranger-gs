@@ -124,7 +124,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         }
     }
     ((ScriptRunner *) mUnk_17c)->func_02065940((u8 *) mUnk_1a0, 0x80);
-    ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(1, 0);
+    a1->func_v11(-1)->func_02010a04(1, 0);
     a1->mUnk_1f44->func_ov002_02105c3c();
     mUnk_178 = 0;
     mUnk_3a0 &= ~1;
