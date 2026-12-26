@@ -523,7 +523,7 @@ void CCommuScene::func_02045f44() {
 
 void CCommuScene::func_02045f5c() {
     s32 v1;
-    Unkov026_020dc350 *v2;
+    CMultiPlayQuestSelectScene *v2;
     UnkStruct_020422a4 *v3;
     UnkStruct_020422a4 *v4;
 
@@ -538,12 +538,12 @@ void CCommuScene::func_02045f5c() {
             func_02046a30();
             break;
         case -4:
-            v2 = (Unkov026_020dc350 *) mUnk_334.mUnk_04;
+            v2 = (CMultiPlayQuestSelectScene *) mUnk_334.mUnk_04;
             if (!v2) {
                 func_02046a30();
                 return;
             }
-            data_020b874c.mUnk_20 = v2->mUnk_00->mUnk_70(v2);
+            data_020b874c.mUnk_20 = v2->func_v28();
             mUnk_334.func_0200e218();
             v3 = data_020b99f8;
             v3->vfunc_0c();

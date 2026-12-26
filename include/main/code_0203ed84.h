@@ -121,7 +121,7 @@ public:
     }
     virtual s32 func_v3(u8 *a1) = 0;
     virtual void func_v4();
-    s32 func_0203f5b8(u8 *a1, struct UnkU8x2 *a2, s32 a3);
+    s32 func_0203f5b8(u8 *a1, const struct UnkU8x2 *a2, s32 a3);
 
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };

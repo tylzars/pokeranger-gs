@@ -22,7 +22,7 @@
 #include "code_02070dfc.h"
 
 s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
-    func_0203f5b8(a1, (struct UnkU8x2 *) data_0209c358, 0xc);
+    func_0203f5b8(a1, data_0209c358, 0xc);
 }
 
 s32 CMapPlacementDataLayerNpc::func_v0() {
