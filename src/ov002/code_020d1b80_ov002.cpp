@@ -346,8 +346,6 @@ void CFieldScene::LoadResource() {
     mUnk_14->mUnk_21c0 = 0;
 }
 
-void func_ov002_020d2f50(void) {}
-
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 

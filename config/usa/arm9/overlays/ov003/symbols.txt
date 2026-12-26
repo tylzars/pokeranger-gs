@@ -824,7 +824,7 @@ _ZN19UnkStruct_020edb9cB19func_ov003_020f483cEi kind:function(arm,size=0x1c) add
 _ZN19UnkStruct_020edb9cB19func_ov003_020f4858Eii kind:function(arm,size=0x38) addr:0x020f4858
 _ZN19UnkStruct_020edb9cB19func_ov003_020f4890Eii kind:function(arm,size=0x9c) addr:0x020f4890
 _ZN19UnkStruct_020edb9cB19func_ov003_020f492cEv kind:function(arm,size=0x14) addr:0x020f492c
-_Z19func_ov003_020f4940i kind:function(arm,size=0x14) addr:0x020f4940
+_ZN20CCapturePokemonHPBarD0Ev kind:function(arm,size=0x14) addr:0x020f4940
 _ZN26CCapturePokemonNormalStateC2Ev kind:function(arm,size=0x2c) addr:0x020f4954
 _ZN26CCapturePokemonNormalStateC1Ev kind:function(arm,size=0x2c) addr:0x020f4980
 _ZN26CCapturePokemonNormalState7func_v0Ev kind:function(arm,size=0x1c) addr:0x020f49ac
@@ -1554,7 +1554,7 @@ _ZN10CSkyShadow19func_ov003_0210a90cEP23CCaptureActorDataManageiii kind:function
 _ZN9CSkyActor9CDrawPers19func_ov003_0210a974EiiiiP12Unk0201071cFi kind:function(arm,size=0x24) addr:0x0210a974
 _ZN9CSkyActor9CDrawPers7func_v2EiP8UnkS32x2 kind:function(arm,size=0xf4) addr:0x0210a998
 _ZN9CSkyActor9CDrawPers7func_v3EP17IDrawableListener kind:function(arm,size=0x1c) addr:0x0210aa8c
-_Z19func_ov003_0210aaa8i kind:function(arm,size=0x14) addr:0x0210aaa8
+_ZN9CSkyActor9CDrawPersD0Ev kind:function(arm,size=0x14) addr:0x0210aaa8
 _ZN9CSkyActorD1Ev kind:function(arm,size=0x14) addr:0x0210aabc
 _ZN9CSkyActorD0Ev kind:function(arm,size=0x1c) addr:0x0210aad0
 _ZN13CSkyActorIconC1Ev kind:function(arm,size=0x84) addr:0x0210aaec
@@ -1658,7 +1658,7 @@ _Z19func_ov003_0210e2d0P18Unkov003_0210e2d0YP18Unkov003_0210e2d0X kind:function(
 _ZN17CSkyPlayerControl7func_v0EP17Unkov003_0210e384 kind:function(arm,size=0x20) addr:0x0210e384
 _ZN17CSkyPlayerControl19func_ov003_0210e3a4EP17Unkov003_0210e384 kind:function(arm,size=0x71c) addr:0x0210e3a4
 _ZN19CSkyEnvEffectManage7func_v8Ev kind:function(arm,size=0x1a0) addr:0x0210eac0
-_Z19func_ov003_0210ec60v kind:function(arm,size=0x4) addr:0x0210ec60
+_ZN13CSkyEnvEffect9CDrawPersD1Ev kind:function(arm,size=0x4) addr:0x0210ec60
 _Z19func_ov003_0210ec64P17Unkov003_0210ec64P23CCaptureActorDataManage kind:function(arm,size=0x144) addr:0x0210ec64
 _ZN19CSkyEnvEffectManage7func_v6Ei kind:function(arm,size=0x7c) addr:0x0210eda8
 _ZN19CSkyEnvEffectManage19func_ov003_0210ee24Ev kind:function(arm,size=0x60) addr:0x0210ee24

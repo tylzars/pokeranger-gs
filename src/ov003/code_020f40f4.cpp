@@ -376,10 +376,5 @@ s32 UnkStruct_020edb9cB::func_ov003_020f492c() {
     return (v1 << 8) - v1 >> 0xc & 0xff;
 }
 
-s32 func_ov003_020f4940(s32 a0) {
-    FreeObject((void *) a0);
-    return a0;
-}
-
 // non-matching: regs, order
 

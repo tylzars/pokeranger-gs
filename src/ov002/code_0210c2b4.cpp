@@ -369,20 +369,6 @@ void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2) {
     func_ov002_020fb938((CFieldWildPokemon *) a2);
 }
 
-struct Unk020127bc_2 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk020127bc_2 *func_ov002_0210cd5c(struct Unk020127bc_2 *a0) {
-    func_020127bc((struct Unk020127bc_4 *) a0);
-    FreeObject(a0);
-    return a0;
-}
-
 void CCommuPokemonManage::func_v6(s32 a1) {}
 
 CCommuPokemonManage::~CCommuPokemonManage() {}

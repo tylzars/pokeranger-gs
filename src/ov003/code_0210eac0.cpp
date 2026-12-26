@@ -34,8 +34,6 @@ CActor *CSkyEnvEffectManage::func_v8() {
     return new CSkyEnvEffect;
 }
 
-void func_ov003_0210ec60(void) {}
-
 struct Unkov003_0210ec64 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u32 mUnk_04;
