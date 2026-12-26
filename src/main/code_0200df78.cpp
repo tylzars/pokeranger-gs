@@ -84,7 +84,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
         }
     }
     data_020aa0c8.func_02000f98(2);
-    func_0200ba08((struct Unk0200b91c *) data_020aa7d4);
+    func_0200ba08(data_020aa7d4);
     func_0200ba08(&data_020aa7d4[1]);
     lo = 0;
     void (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;

@@ -200,15 +200,15 @@ void CNameEntryScene::LoadResource() {
     mUnk_14.func_02016704(0, 0x4f, 1, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x50, 2, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x51, 3, 0x1000115, -1, -1);
-    mUnk_14.func_02016750(0, 0x50, (const char *) b->func_0200918c(0x10000ff, 1),
+    mUnk_14.func_02016750(0, 0x50, b->func_0200918c(0x10000ff, 1),
                           mUnk_14.func_02017408(0, 8) - 0xa, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) b->func_0200918c(0x10000ff, 2),
+    mUnk_14.func_02016750(0, 0x50, b->func_0200918c(0x10000ff, 2),
                           mUnk_14.func_02017408(0, 9) - 0xa, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) b->func_0200918c(0x10000ff, 3),
+    mUnk_14.func_02016750(0, 0x50, b->func_0200918c(0x10000ff, 3),
                           mUnk_14.func_02017408(0, 0xa) - 5, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x50, (const char *) b->func_0200918c(0x10000ff, 4),
+    mUnk_14.func_02016750(0, 0x50, b->func_0200918c(0x10000ff, 4),
                           mUnk_14.func_02017408(0, 0xb) - 5, 7, 1, 0, 0);
-    mUnk_14.func_02016750(0, 0x51, (const char *) b->func_0200918c(0x10000ff, 5), 0x34, 7, 1,
+    mUnk_14.func_02016750(0, 0x51, b->func_0200918c(0x10000ff, 5), 0x34, 7, 1,
                           1, 0);
     mUnk_14.func_02016704(0, 0x52, 0, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 0x53, 1, 0x1000115, -1, -1);
@@ -227,7 +227,7 @@ void CNameEntryScene::LoadResource() {
 }
 
 void CNameEntryScene::ReleaseResource() {
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
+    mUnk_14.func_02017d5c();
     data_020aa770.func_02009094();
 }
 
@@ -721,7 +721,7 @@ void CNameEntryScene::func_ov020_020d1918(s32 a1) {
         }
         v7 = a0->mUnk_23a4;
         ((CNameEntryScene *) a0)->func_ov020_020d1fe4(v7, a0->mUnk_23b0[v7].mUnk_00, v6);
-        ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
+        v1->func_0202208c(0xe6);
         return;
     }
     if (a1 == 0x49 && func_02016cd0((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x49) != 0x16) {
@@ -734,7 +734,7 @@ void CNameEntryScene::func_ov020_020d1918(s32 a1) {
         }
         v9 = a0->mUnk_23a4;
         ((CNameEntryScene *) a0)->func_ov020_020d1fe4(v9, a0->mUnk_23b0[v9].mUnk_00, v8);
-        ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
+        v1->func_0202208c(0xe6);
         return;
     }
     if (a1 == 0x4a) {
@@ -913,7 +913,7 @@ void CNameEntryScene::func_ov020_020d2100() {
         v1 = mUnk_239c;
     }
     v3 = mUnk_23a0;
-    v4 = (UnkStruct_02016094 *) (struct Unkov020_020d2100Z *) &mUnk_14;
+    v4 = &mUnk_14;
     if (v1 == v3) {
         v4->func_02016c84(0, v3, 3);
         return;
@@ -994,7 +994,7 @@ void CNameEntryScene::func_ov020_020d2328() {
         v6 = mUnk_14.func_02017408(0, 0x4d);
         mUnk_14.func_0201734c(0, 0x4d, v6, mUnk_14.func_020174a8(0, 0x4d) + 1);
         mUnk_14.func_02016878(0, 0x51, 0);
-        mUnk_14.func_02016750(0, 0x51, (char *) (s32) v3->func_0200918c(0x10000ff, 5), 0x34, 8,
+        mUnk_14.func_02016750(0, 0x51, v3->func_0200918c(0x10000ff, 5), 0x34, 8,
                               1, 1, 0);
         mUnk_10 = 1;
         func_ov020_020d2178();
@@ -1008,10 +1008,10 @@ void CNameEntryScene::func_ov020_020d2328() {
         v8 = (((struct UnkS32x2 *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4,
                    (s32) v3->func_0200918c(0x10000ff, 0xe));
-        mUnk_14.func_02016750(0, 0x52, (char *) sp14, 0x60, 0, 0xb, 1, 0);
-        mUnk_14.func_02016750(0, 0x53, (char *) (s32) v3->func_0200918c(0x10000ff, 0xf), 0x20,
+        mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
+        mUnk_14.func_02016750(0, 0x53, v3->func_0200918c(0x10000ff, 0xf), 0x20,
                               2, 1, 1, 0);
-        mUnk_14.func_02016750(0, 0x54, (char *) (s32) v3->func_0200918c(0x10000ff, 0x10), 0x20,
+        mUnk_14.func_02016750(0, 0x54, v3->func_0200918c(0x10000ff, 0x10), 0x20,
                               2, 1, 1, 0);
         return;
     }

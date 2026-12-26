@@ -248,18 +248,18 @@ void CMultiPlayMenuScene::func_020625b0() {
     if (mUnk_23b8 == 0) {
         return;
     }
-    v1 = ((UnkStruct_020b61b0 *) &data_020b61b0);
+    v1 = &data_020b61b0;
     if (mUnk_23bc == 1) {
-        ((UnkStruct_020b61b0 *) v1)->func_020225a0(0);
-        ((UnkStruct_020b61b0 *) v1)->func_020225a0(1);
-        ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0x1e, 1);
-        ((UnkStruct_020b61b0 *) v1)->func_020224f0(1, 0x1e, 1);
+        v1->func_020225a0(0);
+        v1->func_020225a0(1);
+        v1->func_020224f0(0, 0x1e, 1);
+        v1->func_020224f0(1, 0x1e, 1);
         return;
     }
-    ((UnkStruct_020b61b0 *) v1)->func_020225d8(0);
-    ((UnkStruct_020b61b0 *) v1)->func_020225d8(1);
-    ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0x1e, 2);
-    ((UnkStruct_020b61b0 *) v1)->func_020224f0(1, 0x1e, 2);
+    v1->func_020225d8(0);
+    v1->func_020225d8(1);
+    v1->func_020224f0(0, 0x1e, 2);
+    v1->func_020224f0(1, 0x1e, 2);
 }
 
 void CMultiPlayMenuScene::func_02062658() {
@@ -534,7 +534,7 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
         return 0;
     }
     OS_SPrintf(b172, (char *) "chapterex05%d.fsz", a1 + 1);
-    OS_SPrintf(b72, (char *) "PRS:%s", (s32) b172);
+    OS_SPrintf(b72, (char *) "PRS:%s", b172);
     FS_InitFile(&b0);
     if (FS_OpenFile(&b0, b72) == 0) {
         ArchiveUnload((FSArchive *) (a0 + 0x4008));

@@ -88,7 +88,7 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d7404B *v2;
     u8 sp4[64];
 
-    MTX_Identity44_((s32) sp4);
+    MTX_Identity44_(sp4);
     G3_MtxMode(3);
     G3_Identity();
     G3_Translate(0, 0, 0);
@@ -103,7 +103,7 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 s32 x = v2->mUnk_0c;
                 s32 y = v2->mUnk_0e;
                 G3_TexPlttBase((u32) (mUnk_20 + (v2->mUnk_04 << 5)), mUnk_18);
-                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | ((u32) v2->mUnk_00 >> 3) | 0x60000000;
+                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | (v2->mUnk_00 >> 3) | 0x60000000;
                 G3_Begin(1);
                 G3_TexCoord(0, 0);
                 G3_Vtx(x, y, 0);

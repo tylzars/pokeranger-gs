@@ -141,7 +141,7 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
             v6->mUnk_0c = v6->mUnk_10;
             v6->mUnk_10 = 1;
         }
-    } else if (((CCaptureContext *) v2)->func_ov003_020d40fc() == 0) {
+    } else if (v2->func_ov003_020d40fc() == 0) {
         a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
         ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
         v3 = data_ov003_0211dde0;
@@ -190,7 +190,7 @@ s32 CCaptureScene::func_ov003_020d0544() {
     v1 = mUnk_14;
     v2 = -2;
     if (v1) {
-        v1->func_v1((CCaptureContext *) data_ov003_0211dde0, 1);
+        v1->func_v1(data_ov003_0211dde0, 1);
     }
     v3 = data_ov003_0211dde0;
     v3->func_v5(1);
@@ -299,7 +299,7 @@ void CCaptureScene::func_v3() {
     if (mUnk_14) {
         mUnk_14->func_v3();
     }
-    ((Unk0200ce64 *) v1)->func_0200cf7c();
+    v1->func_0200cf7c();
     func_0200d018(v1);
     reg_G3_SWAP_BUFFERS = 1;
 }
@@ -375,7 +375,7 @@ void CCaptureCommandManage::func_ov003_020d0990() {
     s32 j;
 
     f();
-    v1 = (CCaptureContext *) data_ov003_0211e224.mUnk_00;
+    v1 = data_ov003_0211e224.mUnk_00;
     mUnk_05 = 0;
     for (j = 0; j < 4; j++) {
     }

@@ -191,7 +191,7 @@ typedef s32 (*FN)(...);
 s32 func_02012868(...);
 
 void CTutorialManage::func_02063264() {
-    CTutorialManage *self = (CTutorialManage *) (s32) this;
+    CTutorialManage *self = this;
     struct Unk02063a0cB *v1;
     s32 v3;
     u32 v4;
@@ -204,7 +204,7 @@ void CTutorialManage::func_02063264() {
     if (v1 != 0) {
         func_02064558(v1);
     }
-    ::func_02012868((s32) this);
+    ::func_02012868(this);
     if (self->mUnk_28 != 0) {
         delete self->mUnk_28;
         self->mUnk_28 = 0;
@@ -358,7 +358,7 @@ static inline s32 isBusy(CActorDataManage *v1) {
 
 void CTutorialManage::func_02063620() {
     struct Unk02063570 *p = (struct Unk02063570 *) (s32) this;
-    CActorDataManage *v1 = ((CTutorialManage *) (s32) this)->mUnk_28;
+    CActorDataManage *v1 = (this)->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
         func_0200eb58((struct Unk0200eb58X *) v1);
     }
@@ -417,7 +417,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     s32 v2;
 
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
-    MI_CpuCopy8(a1, &mUnk_69c, GetStringLength((const void *) a1));
+    MI_CpuCopy8(a1, &mUnk_69c, GetStringLength(a1));
     func_02065940((struct Unk02065940 *) mUnk_474, (u8 *) mUnk_498, 0x80);
     ((ScriptRunner *) mUnk_474)->Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
@@ -439,7 +439,7 @@ void func_0206394c(s32 a0, s8 *a1) {
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {
-    return (void *) func_02012dd0(a1);
+    return func_02012dd0(a1);
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {
@@ -494,7 +494,7 @@ CTutorialObject::CTutorialObject() {
 }
 
 void CTutorialObject::func_v2(s32 a1) {
-    s32 b1 = (s32) a1;
+    s32 b1 = a1;
     Unkov003_0211e4dc *v1;
     s32 v2;
     s32 v3;
@@ -732,7 +732,7 @@ void CTutorialObject::func_0206435c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a
     mUnk_29c = a2;
     mUnk_2a0 = a3;
     mUnk_2a4 = a4;
-    v1 = (s32) func_0200e9cc((void *) this->mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    v1 = (s32) func_0200e9cc(this->mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
     func_02010668((void *) v1, 0);
     func_v5(1, 1);
     if (v1 == 0) {
@@ -907,7 +907,7 @@ struct Unk02063a30 {
 CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {
-    s32 b1 = (s32) a1;
+    s32 b1 = a1;
     struct UnkU16x4 *v1;
     s32 v2;
     u32 v3;

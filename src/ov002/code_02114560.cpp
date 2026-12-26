@@ -118,7 +118,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_237c = &data_ov002_0212c968;
     mUnk_1f44 = &data_ov002_02129960;
     if (mUnk_5698 != 0) {
-        delete (CActor *) mUnk_5698;
+        delete mUnk_5698;
         mUnk_5698 = 0;
     }
     mUnk_5698 = 0;
@@ -147,7 +147,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     v7 = &mUnk_1e6c;
     *v6 = *v7;
     for (v3 = 0; v3 < 4; v3++) {
-        ((CActorManage *) v1)->func_02012934(0, 1);
+        v1->func_02012934(0, 1);
         data_020b874c.mUnk_1180[v3] = 0;
     }
     v8 = &data_020b874c.mUnk_12c[v2];

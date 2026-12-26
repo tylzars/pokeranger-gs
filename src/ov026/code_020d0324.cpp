@@ -115,8 +115,8 @@ void CDoubleDigitCounter::func_ov026_020d065c(s32 a1, s32 a2) {
         return;
     }
     func_ov026_020d070c(1);
-    v1 = (s32) a1 / 0xa;
-    v2 = (s32) a1 % 0xa;
+    v1 = a1 / 0xa;
+    v2 = a1 % 0xa;
     if (a2 != 0 && v1 == 0) {
         func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_04, 0);
     } else {
@@ -491,7 +491,7 @@ CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 
     mUnk_30 = a8;
     mUnk_1c = ((UnkStruct_02016094 *) mUnk_04)->func_02017408(mUnk_08, mUnk_0c);
     mUnk_20 = ((UnkStruct_02016094 *) mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
-    ((CButtonStamper *) this)->func_ov026_020d1674();
+    this->func_ov026_020d1674();
     return this;
 }
 
@@ -567,7 +567,7 @@ void CButtonStamper::func_ov026_020d16d8() {
         ((UnkStruct_02016094 *) v1)->func_02016d6c(v2, v3, 1);
     }
     mUnk_10 = mUnk_14;
-    ((CButtonStamper *) this)->func_ov026_020d1544();
+    this->func_ov026_020d1544();
 }
 
 s32 CButtonStamper::func_ov026_020d1720() {

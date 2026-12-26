@@ -83,14 +83,14 @@ void CFieldTargetObjectSplinterFloor::func_ov002_020f246c(CFieldContext *a1) {
             mUnk_924 = v2;
             func_v53(1, 0x1e0);
         case 1:
-            if ((u32) func_ov002_020f255c() < mUnk_928) {
+            if (func_ov002_020f255c() < mUnk_928) {
                 func_ov002_020f2584(a1);
                 return;
             }
             func_v53(2, 0x1e0);
             return;
         case 2:
-            if ((u32) func_ov002_020f255c() < mUnk_92c) {
+            if (func_ov002_020f255c() < mUnk_92c) {
                 return;
             }
             mUnk_924 = data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;

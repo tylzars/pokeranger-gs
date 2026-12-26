@@ -197,7 +197,7 @@ void func_ov003_0210a74c(CSkyActor *a0, UnkS32x2 *a1, UnkS32x2 *a2) {
 
     v1 = a0->mUnk_1d8;
     v2 = a0->mUnk_20c;
-    if (v1 && ((s32) a0->mUnk_1e8 & 8) != 0) {
+    if (v1 && (a0->mUnk_1e8 & 8) != 0) {
         v2 -= v1->mUnk_60;
     }
     func_02070dfc(&sp8, ((s16 *) &FX_SinCosTable_)[(u16) v2 >> 4 << 1],
@@ -206,7 +206,7 @@ void func_ov003_0210a74c(CSkyActor *a0, UnkS32x2 *a1, UnkS32x2 *a2) {
     v7 = a0->mUnk_204 + a0->mUnk_20.mUnk_24.mUnk_04 - a0->mUnk_20.mUnk_2c - (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
     v6 += a1->mUnk_00;
     v7 += a1->mUnk_04;
-    if (((s32) a0->mUnk_1e8 & 1) != 0 && a0->mUnk_1d8) {
+    if ((a0->mUnk_1e8 & 1) != 0 && a0->mUnk_1d8) {
         func_ov003_021007a8((Unkov003_021007a8 *) a0->mUnk_1d8, (Unk0207178c *) &a0->mUnk_1dc, (s32 *) &sp4,
                             (s32 *) &sp0);
         a2->mUnk_00 = sp4 << 0xc;
@@ -234,7 +234,7 @@ void CSkyShadow::func_ov003_0210a90c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 
     mUnk_218 = a2;
     mUnk_21c = a3;
     mUnk_220 = a4;
-    ((CActor *) this)->func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
+    this->func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
 void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {
@@ -260,7 +260,7 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, UnkS32x2 *a2) {
     v1 = 0;
     reg_G3_MTX_RESTORE = v1;
     v2 = mUnk_18->mUnk_04;
-    v3 = ((CSkyActor *) mUnk_0c)->mUnk_148.mUnk_3c;
+    v3 = mUnk_0c->mUnk_148.mUnk_3c;
     v4 = v2;
     if ((v3 & 1) != 0) {
         v1 = 1;

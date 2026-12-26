@@ -88,7 +88,7 @@ CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     mUnk_b4 = 0;
     MI_CpuFill8(mUnk_68, 0, 0x24);
     MI_CpuFill8(mUnk_8c, 0, 0x24);
-    mUnk_08 = (struct Unk02009064 *) &data_020aa770;
+    mUnk_08 = &data_020aa770;
 }
 
 CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
@@ -147,14 +147,14 @@ void CMultiPlayCaptureInfo::func_ov026_020de3ec() {
     s32 v2;
 
     v1 = 0;
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016704(1, 1, v1, 0x1000115, -1, -1);
+    mUnk_04->func_02016704(1, 1, v1, 0x1000115, -1, -1);
     v1 += 2;
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016704(1, 2, 1, 0x1000115, -1, -1);
+    mUnk_04->func_02016704(1, 2, 1, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 9; v2++) {
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016704(1, v2 + 3, v1, 0x1000115, -1, -1);
+        mUnk_04->func_02016704(1, v2 + 3, v1, 0x1000115, -1, -1);
         s32 v3 = v1 + 1;
         v1 += 2;
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016704(1, v2 + 0xc, v3, 0x1000115, -1, -1);
+        mUnk_04->func_02016704(1, v2 + 0xc, v3, 0x1000115, -1, -1);
     }
 }
 
@@ -163,17 +163,17 @@ s32 CMultiPlayCaptureInfo::func_ov026_020de4c0() {
         s32 n = i * 4;
 
         mUnk_68[i] =
-            ((UnkStruct_02016094 *) mUnk_04)->func_02018cb0(1, n + 0xe7a, n + 0xe79, n + 0xe7b, n + 0xe7c, 1, 1);
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016f68(1, i + 0x15, mUnk_68[i], 0);
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016fb8(1, i + 0x15, 0);
+            mUnk_04->func_02018cb0(1, n + 0xe7a, n + 0xe79, n + 0xe7b, n + 0xe7c, 1, 1);
+        mUnk_04->func_02016f68(1, i + 0x15, mUnk_68[i], 0);
+        mUnk_04->func_02016fb8(1, i + 0x15, 0);
     }
     for (s32 i = 0; i < 9; i++) {
         s32 n = i * 4;
 
-        mUnk_8c[i] = ((UnkStruct_02016094 *) mUnk_04)
+        mUnk_8c[i] = mUnk_04
                          ->func_02018cb0(1, n + 0xe02, n + 0xe01, n + 0xe03, n + 0xe04, i == 0 ? 2 : -2, 1);
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016f68(1, i + 0x1e, mUnk_8c[i], 0);
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016fb8(1, i + 0x1e, 0);
+        mUnk_04->func_02016f68(1, i + 0x1e, mUnk_8c[i], 0);
+        mUnk_04->func_02016fb8(1, i + 0x1e, 0);
     }
 }
 
@@ -196,9 +196,9 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     mUnk_04->func_02016fb8(1, 0x15, 1);
     mUnk_04->func_02016fb8(1, 0x1e, 1);
     v3 = v2->mUnk_3c << 2;
-    mUnk_04->func_02019218(1, (UnkStruct_0200ab40 *) mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1);
+    mUnk_04->func_02019218(1, mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1);
     v4 = v2->mUnk_32 << 2;
-    mUnk_04->func_02019218(1, (UnkStruct_0200ab40 *) mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
+    mUnk_04->func_02019218(1, mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
     mUnk_04->func_02016750(1, 3, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x100010c, v2->mUnk_2e), 3, 1, 1, 0,
                            1);
     mUnk_04->func_02016750(1, 0xc, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 0x12), 9, 1, 1, 0, 0);
@@ -243,14 +243,14 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                 mUnk_04->func_02016fb8(1, v3 + 0x15, 1);
                 mUnk_04->func_02016fb8(1, v3 + 0x1e, 1);
                 v10 = v9->mUnk_3c * 0x4;
-                mUnk_04->func_02019218(1, (UnkStruct_0200ab40 *) mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79, v10 + 0xe7b,
+                mUnk_04->func_02019218(1, mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79, v10 + 0xe7b,
                                        v10 + 0xe7c, 1);
                 v11 = v9->mUnk_32 << 2;
-                mUnk_04->func_02019218(1, (UnkStruct_0200ab40 *) mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03,
+                mUnk_04->func_02019218(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03,
                                        v11 + 0xe04, -2);
                 mUnk_04->func_02016750(
                     1, v3 + 3, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
-                mUnk_04->func_02016750(1, v3 + 0xc, (void *) data_020b99f8->func_020445fc(v6), 9, 1, 1, 0, 0);
+                mUnk_04->func_02016750(1, v3 + 0xc, data_020b99f8->func_020445fc(v6), 9, 1, 1, 0, 0);
                 v12 = data_020bd32c.func_0205dff8(v8);
                 mUnk_04->func_02016d6c(1, v3 + 0x27, v12 == 0);
                 mUnk_04->func_02016900(1, v3 + (v6 == mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));
@@ -322,7 +322,7 @@ CMultiPlayQuestExperience::CMultiPlayQuestExperience() {
     mUnk_24 = 0;
     mUnk_80 = 0;
     MI_CpuFill8(&mUnk_38, 0, 0x48);
-    mUnk_0c = (struct Unk02009064 *) &data_020aa770;
+    mUnk_0c = &data_020aa770;
 }
 
 CMultiPlayQuestExperience::~CMultiPlayQuestExperience() {

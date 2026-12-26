@@ -232,7 +232,7 @@ void CWaterColorFilter::func_v3(IDrawableListener *a1) {
 }
 
 void *func_ov023_020d12d8(s32 a0) {
-    return (Unk02012e2cZ *) ((CActorManage *) data_ov023_020d9470.mUnk_1864)->func_02012e2c(a0 | 0x10000000);
+    return data_ov023_020d9470.mUnk_1864->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov023_020d12f8(s32 *a0) {
@@ -274,7 +274,7 @@ s32 func_ov023_020d1390(UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = (Unkov023_020d9ddc *) &data_ov023_020d9470.mUnk_96c;
+    v4 = &data_ov023_020d9470.mUnk_96c;
     if (v4) {
         func_ov023_020d1108((Unkov023_020d1108 *) v4, v1, v2, v3, 0x10000);
     }
@@ -321,7 +321,7 @@ s32 func_ov023_020d1478(s32 *a0) {
     void *v2;
 
     v1 = *a0;
-    v2 = (u8 *) &data_ov023_020d9470.mUnk_1814;
+    v2 = &data_ov023_020d9470.mUnk_1814;
     if (v2) {
         func_0200e724((Unk0200e724Z *) v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -363,7 +363,7 @@ s32 func_ov023_020d1544(UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08 << 0xc;
-    gp = (Unkov023_020daaa8B **) &data_ov023_020d9470.mUnk_1638;
+    gp = &data_ov023_020d9470.mUnk_1638;
     if (gp) {
         func_ov023_020d82f8((Unkov023_020d82f8 *) gp, v1, v2, v3);
     }
@@ -431,7 +431,7 @@ s32 func_ov023_020d163c(UnkS32x3 *a0) {
     if (v3) {
         v4 = v3->func_v11();
         v6 = v5;
-        struct Unk020031ac w = *(Unk020031ac *) v4;
+        struct Unk020031ac w = *v4;
         if (v2 == w.mUnk_00) {
             return 0;
         }
@@ -484,7 +484,7 @@ s32 func_ov023_020d16fc(UnkS32x5 *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (CWaterEnemyObject *) (func_ov023_020d12d8(v1));
     if (v5) {
-        ((CWaterEnemyObject *) v5)->func_ov023_020d3e08(&sp0, v4, v3);
+        v5->func_ov023_020d3e08(&sp0, v4, v3);
     }
     return 0;
 }
@@ -498,7 +498,7 @@ s32 func_ov023_020d1754(UnkS32x3 *a0) {
     v2 = a0->mUnk_08 << 0xc;
     v3 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v3 != 0) {
-        ((CWaterEnemyObject *) v3)->func_ov023_020d3ed0(v1, v2);
+        v3->func_ov023_020d3ed0(v1, v2);
     }
     return 0;
 }
@@ -561,7 +561,7 @@ s32 func_ov023_020d184c(s32 *a0) {
         return 0;
     }
     v2 = v1->func_v11();
-    struct Unk020031ac w = *(Unk020031ac *) v2;
+    struct Unk020031ac w = *v2;
     return w.mUnk_00 >> 0xc;
 }
 
@@ -574,7 +574,7 @@ s32 func_ov023_020d1894(s32 *a0) {
         return 0;
     }
     v2 = v1->func_v11();
-    struct Unk020031ac w = *(Unk020031ac *) v2;
+    struct Unk020031ac w = *v2;
     return w.mUnk_04 >> 0xc;
 }
 

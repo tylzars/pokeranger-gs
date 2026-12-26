@@ -95,7 +95,7 @@ s32 func_0204751c(struct Unk020477e0 *a0) {
                 MI_CpuCopy8(&data_020b874c.mUnk_e78[0].mUnk_08, (void *) (v4 * 0x30 + a0->mUnk_34),
                             data_020b874c.mUnk_e78[0].mUnk_01);
                 func_020477a8((struct Unk020477a8 *) a0, v4);
-                if (func_020477e0((struct Unk020477e0 *) a0, v5) == 0) {
+                if (func_020477e0(a0, v5) == 0) {
                     break;
                 }
             } else {

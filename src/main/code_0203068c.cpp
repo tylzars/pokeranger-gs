@@ -293,9 +293,9 @@ void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) 
     s32 v3;
     u32 v8;
 
-    v1 = (s32) a1 << 0xc;
+    v1 = a1 << 0xc;
     s32 v4 = (s32) ((((s64) v1 << 0xc) / 0x1f000));
-    v2 = (s32) a1;
+    v2 = a1;
     a2->mUnk_01 = 3;
     a2->mUnk_02 = 0;
     a2->mUnk_08 = 0x10;

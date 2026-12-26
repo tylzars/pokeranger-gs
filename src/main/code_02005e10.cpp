@@ -153,9 +153,9 @@ void func_02005fc4(struct Unk02005fc4Z *a0) {
     func_0206dc58((struct Unkov004_022f1a8c_4 *) a0->mUnk_0c, (void *) data_020a2048, (void *) a0->mUnk_a8, 0);
     InitStrmPlayers((s32) 0xa, (s32) a0->mUnk_a8);
     InitStrmHandle((u8 *) &a0->mUnk_ac);
-    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_b0);
-    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_b4);
-    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_cc);
+    NNS_SndHandleInit(&a0->mUnk_b0);
+    NNS_SndHandleInit(&a0->mUnk_b4);
+    NNS_SndHandleInit(&a0->mUnk_cc);
     func_020060c4(a0);
     func_020060fc(a0);
     a0->mUnk_c8 = 0;
@@ -173,7 +173,7 @@ void func_020060b8(s32 a0) {
 }
 
 void func_020060c4(struct Unk02005fc4Z *a0) {
-    NNS_SndHeapClear((NNSSndHeap *) (a0->mUnk_a4));
+    NNS_SndHeapClear((a0->mUnk_a4));
     func_02006390(a0);
     a0->mUnk_b8 = -1;
     a0->mUnk_bc = -1;
@@ -182,7 +182,7 @@ void func_020060c4(struct Unk02005fc4Z *a0) {
 }
 
 void func_020060fc(struct Unk02005fc4Z *a0) {
-    NNS_SndHeapClear((NNSSndHeap *) (a0->mUnk_a0));
+    NNS_SndHeapClear((a0->mUnk_a0));
     func_02006210(a0, 0);
 }
 
@@ -215,13 +215,13 @@ s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
 }
 
 void func_020061a0(struct Unk02005fc4Z *a0, s32 a1) {
-    NNS_SndPlayerStopSeq((NNSSndSeqPlayer **) &a0->mUnk_b0, a1);
+    NNS_SndPlayerStopSeq(&a0->mUnk_b0, a1);
     a0->mUnk_bc = -1;
 }
 
 void func_020061bc(struct Unk02005fc4Z *a0, s32 a1) {
     a0->mUnk_c0 = a1;
-    NNS_SndPlayerSetTempoRatio((NNSSndSeqPlayer **) &a0->mUnk_b0, a1);
+    NNS_SndPlayerSetTempoRatio(&a0->mUnk_b0, a1);
 }
 
 void func_020061d0(struct Unk02005fc4Z *a0, s32 a1) {
@@ -271,7 +271,7 @@ void func_02006294(struct Unk02005fc4Z *a0, s32 a1) {
     if (v1 > 0x7f) {
         v1 = 0x7f;
     }
-    func_0206ccec((NNSSndSeqPlayer **) &a0->mUnk_b4, 0xffff, v1);
+    func_0206ccec(&a0->mUnk_b4, 0xffff, v1);
 }
 
 void func_020062bc(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
@@ -334,7 +334,7 @@ void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
 }
 
 void func_02006434(struct Unk02005fc4Z *a0) {
-    NNS_SndPlayerStopSeq((NNSSndSeqPlayer **) &a0->mUnk_cc, 0);
+    NNS_SndPlayerStopSeq(&a0->mUnk_cc, 0);
 }
 
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {

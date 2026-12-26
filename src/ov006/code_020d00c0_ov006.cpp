@@ -95,30 +95,30 @@ void CCommuErrorMessageScene::LoadResource() {
     InitGraphics();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
     v2 = (s64) v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
-    func_0200a894((struct Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14);
+    v1->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
+    func_0200a894(&this->mUnk_14);
     ((struct Unkov006_020d02bcY *) this)->mUnk_14 = 4;
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+    (&this->mUnk_14)
         ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_18, 0xb72, 0);
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+    (&this->mUnk_14)
         ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_34, 0xb71, 0);
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+    (&this->mUnk_14)
         ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_50, 0xb73, 0);
     DC_StoreAll();
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a910(0, 0, 0);
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a988(0, 0, 0);
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200aa00(0, 0, 0);
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8e0();
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8f0();
-    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a900();
+    (&this->mUnk_14)->func_0200a910(0, 0, 0);
+    (&this->mUnk_14)->func_0200a988(0, 0, 0);
+    (&this->mUnk_14)->func_0200aa00(0, 0, 0);
+    (&this->mUnk_14)->func_0200a8e0();
+    (&this->mUnk_14)->func_0200a8f0();
+    (&this->mUnk_14)->func_0200a900();
     data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x1000112);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    ((CBinaryFileLoadManage *) v1)->func_02002960(v2, "BinaryFileLoadManage.h", 0x18a, "");
+    v1->func_02002960(v2, "BinaryFileLoadManage.h", 0x18a, "");
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    ((struct Unkov006_020d02bcY *) this)->mUnk_10 = 0;
+    this->mUnk_10 = 0;
 }
 
 void CCommuErrorMessageScene::func_ov006_020d0448() {
@@ -141,8 +141,8 @@ s32 CCommuErrorMessageScene::func_v2() {
     v3 = mUnk_10;
     switch (v3) {
         case 0:
-            ((UnkStruct_020b61b0 *) v2)->func_020224f0(0, 0x1e, 1);
-            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0x1e, 1);
+            v2->func_020224f0(0, 0x1e, 1);
+            v2->func_020224f0(1, 0x1e, 1);
             v1->func_0201cccc(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;
             break;
@@ -150,12 +150,12 @@ s32 CCommuErrorMessageScene::func_v2() {
             if (v1->func_0201ceac() == 0) {
                 v1->func_0201cec8();
                 mUnk_10 = 2;
-                ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-                ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+                ((v2))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+                ((v2))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             }
             break;
         case 2:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(0) == 0) {
+            if (v2->func_02022664(0) == 0) {
                 mUnk_10 = 3;
             }
             break;

@@ -347,7 +347,7 @@ struct Unk02022610;
 s32 func_02022664(Unk02022610 *a0, s32 a1);
 
 void CMapScene::ReleaseResource() {
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
+    mUnk_14.func_02017d5c();
     data_020aa770.func_02009094();
     if (mUnk_2458 == 0) {
         return;
@@ -358,7 +358,7 @@ void CMapScene::ReleaseResource() {
 s32 CMapScene::func_v2() {
     class UnkStruct_020b617c *v1;
 
-    v1 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
+    v1 = &data_020b617c;
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
         mUnk_14.func_02017f4c(0x1000);
         return -2;

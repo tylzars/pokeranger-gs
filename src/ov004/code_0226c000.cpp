@@ -5,7 +5,7 @@
 #include "ov004/code_02298698.h"
 
 Unkov004_0226c034::Unkov004_0226c034() {
-    func_ov004_0226c034((struct Unkov004_0226c034 *) this);
+    func_ov004_0226c034(this);
 }
 
 Unkov004_0226c034::~Unkov004_0226c034() {

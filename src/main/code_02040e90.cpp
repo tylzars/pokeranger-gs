@@ -192,13 +192,13 @@ void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     v1 = a2 - mUnk_bc;
     sp20 = mUnk_8c;
     sp1c = mUnk_90;
-    ((CFieldUpperMap *) this)->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
+    this->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
     v3 = sp20 + sp18;
     v4 = sp1c + sp14;
-    ((CFieldUpperMap *) this)->func_020417f0(v2, v1);
+    this->func_020417f0(v2, v1);
     sp10 = mUnk_8c;
     spc = mUnk_90;
-    ((CFieldUpperMap *) this)->func_020416f8(&sp10, &spc, &sp8, &sp4);
+    this->func_020416f8(&sp10, &spc, &sp8, &sp4);
     v5 = sp8;
     v6 = sp10;
     v8 = sp4;
@@ -299,7 +299,7 @@ void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
                 if (!(v10 >= 0 && v10 < v1 && v11 >= 0 && v11 < v2)) {
                     *v12 = 0;
                 } else {
-                    v13 = *func_020417a4(a0, (struct Unk020417a4Z *) a0->mUnk_5c, v10, v11, v1, v2);
+                    v13 = *func_020417a4(a0, a0->mUnk_5c, v10, v11, v1, v2);
                     *v12 = (v13 & 0xfff) | (v13 + (a0->mUnk_94 * 0x1000)) & 0xf000;
                 }
             }
@@ -334,7 +334,7 @@ void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
             }
             v23 = ((u16 * (*) (...)) func_02041734)(a0, a0->mUnk_9c, v19, v15 + v5, v18, a0->mUnk_c4);
             v24 = func_020417a4(a0, 0, v20, v15 + v5, v7, v3);
-            NNS_GfdRegisterNewVramTransferTask((u32) func_02009400((s32) a0->mUnk_04, 1), (u32) v24, (void *) v23,
+            NNS_GfdRegisterNewVramTransferTask((u32) func_02009400((s32) a0->mUnk_04, 1), (u32) v24, v23,
                                                (u32) (v21 << 1));
             v16 -= v21;
             v17 += v21;

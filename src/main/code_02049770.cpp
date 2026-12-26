@@ -394,7 +394,7 @@ s32 func_02049d54(void) {
     s32 v1;
     s32 (*v2)(...);
 
-    v1 = WM_EndKeySharing((WMDataSharing *) &gWhKeySharing);
+    v1 = WM_EndKeySharing(&gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;
@@ -875,7 +875,7 @@ s32 func_0204a7f4(void) {
         return 0;
     }
     func_0204978c(3);
-    v1 = WM_EndKeySharing((WMDataSharing *) &gWhKeySharing);
+    v1 = WM_EndKeySharing(&gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;

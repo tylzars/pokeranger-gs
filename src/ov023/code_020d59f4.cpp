@@ -50,7 +50,7 @@ s32 CWaterActor::func_ov023_020d5a7c(struct UnkS32x3 *a1) {
     s32 v3;
     s32 v4;
 
-    v1 = a1->mUnk_00 - (s32) mUnk_1dc;
+    v1 = a1->mUnk_00 - mUnk_1dc;
     v2 = a1->mUnk_04 - mUnk_1e0;
     v3 = a1->mUnk_08 + mUnk_1e4;
     v4 = 0;
@@ -126,7 +126,7 @@ void CWaterActor::func_v3() {
     v8 = v6->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
-    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, (s32) a0->CActor::func_v21(), v5);
+    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::func_v21(), v5);
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) &a0->mUnk_214);
 }
 

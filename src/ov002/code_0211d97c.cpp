@@ -144,7 +144,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     if (v1) {
         v1->func_02010a04(1, 0);
         v1->func_v5(2, 0);
-        func_ov002_020febf0((CFieldWildPokemon *) v1, &sp0, v2);
+        func_ov002_020febf0(v1, &sp0, v2);
     }
     return 0;
 }
@@ -196,7 +196,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     if (v1) {
         v1->func_02010a04(1, 0);
         v1->func_v5(2, 0);
-        func_ov002_020fecac((CFieldWildPokemon *) v1, &sp0);
+        func_ov002_020fecac(v1, &sp0);
     }
     return 0;
 }

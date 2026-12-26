@@ -491,7 +491,7 @@ struct Unk0200bff4Z *func_0200bff4(struct Unk020ab014 *a0, struct Unk0200bbbcY *
         v1 = v2;
         func_0200bbbc((struct Unk0200bbbcZ *) v2, a1, a2);
         if (a3 != 0) {
-            ((Unk020ab014 *) a0)->func_0200c4c4((s32) v2, 0, 0, 0);
+            a0->func_0200c4c4((s32) v2, 0, 0, 0);
         }
     }
     return v1;
@@ -508,7 +508,7 @@ struct Unk0200c0a4Z *func_0200c0a4(struct Unk020ab014 *a0, struct Unk0200bb78Y *
         v1 = v2;
         func_0200bd90(v2, a1, a2);
         if (a3 != 0) {
-            ((Unk020ab014 *) a0)->func_0200c4c4((s32) v2, 0, 0, 0);
+            a0->func_0200c4c4((s32) v2, 0, 0, 0);
         }
     }
     return v1;

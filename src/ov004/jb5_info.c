@@ -52,7 +52,7 @@ void PrintJb5Info(void) {
     OS_GetMacAddress(macAddress);
     OS_SNPrintf(narrowText, 20, "%02X-%02X-%02X-%02X-%02X-%02X", macAddress[0], macAddress[1], macAddress[2],
                 macAddress[3], macAddress[4], macAddress[5]);
-    func_ov004_022983fc(text, (u8 *) narrowText, 20);
+    func_ov004_022983fc(text, narrowText, 20);
     DrawCanvasTextRect(&canvas->mCanvas, 8, 0x40, 0xf0, 0x1c, 2, 0x480, text);
     DWCi_BM_GetWiFiInfo(&wifiInfo);
     userId = wifiInfo.mAttestedUserId;
@@ -64,10 +64,10 @@ void PrintJb5Info(void) {
             userId /= 10000;
         }
         OS_SNPrintf(narrowText, 20, "%04d-%04d-%04d-%04d", idGroups[0], idGroups[1], idGroups[2], idGroups[3]);
-        func_ov004_022983fc(text, (u8 *) narrowText, 20);
+        func_ov004_022983fc(text, narrowText, 20);
     } else {
         OS_SNPrintf(narrowText, 20, "-------------------", 0);
-        func_ov004_022983fc(text, (u8 *) narrowText, 20);
+        func_ov004_022983fc(text, narrowText, 20);
     }
     DrawCanvasTextRect(&canvas->mCanvas, 8, 0x78, 0xf0, 0x1c, 2, 0x480, text);
     RequestBgTextCanvasUpload(canvas);

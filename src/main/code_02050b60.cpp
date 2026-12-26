@@ -582,8 +582,8 @@ void func_020517cc(s32 a0, void *a1) {
 
 static inline void setAngle020517e8(struct Unk020517e8 *a0, u16 ang) {
     a0->mUnk_16a = ang;
-    a0->mUnk_16c = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2];
-    a0->mUnk_170 = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
+    a0->mUnk_16c = (FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2];
+    a0->mUnk_170 = (FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
 }
 void func_020517e8(struct Unk020517e8 *a0, s32 a1) {
     ((CActor *) a0)->func_02010968(a1);

@@ -54,7 +54,7 @@ s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
             v5 = 0;
         }
         if (v5 != 0) {
-            if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
+            if (a0->func_0205a7c0(1) != 0) {
                 if (a2 != 0) {
                     v6 = a0->mUnk_1628;
                     if (v6 != -1) {
@@ -77,7 +77,7 @@ s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
             v10 = 0;
         }
         if (v10 != 0) {
-            if (((CPlayerGauge *) a0)->func_0205a7c0(2) != 0) {
+            if (a0->func_0205a7c0(2) != 0) {
                 if (a2 != 0) {
                     v11 = a0->mUnk_162c;
                     if (v11 != -1) {
@@ -554,14 +554,14 @@ void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     s32 v1;
     s32 v2;
 
-    AddCommandListBegin((void *) a0, 1);
+    AddCommandListBegin(a0, 1);
     ((s32(*)(...)) AddCommandListVertex)(a0, a1, a2, 0);
     v1 = a1 + a3;
     ((s32(*)(...)) AddCommandListVertexXy)(a0, (s16) v1, a2);
     v2 = a2 + a4;
     AddCommandListVertexXy(a0, (s16) v1, (s16) v2);
     ((s32(*)(...)) AddCommandListVertexXy)(a0, a1, (s16) v2);
-    AddCommandListEnd((void *) a0);
+    AddCommandListEnd(a0);
 }
 
 CPlayerMapLocation::CPlayerMapLocation() {

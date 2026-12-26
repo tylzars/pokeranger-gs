@@ -113,7 +113,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     v1 = 0;
     while (v1 < 2) {
         G3_PushMtx();
-        MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+        MI_SendGXCommand(3, mUnk_1c, mUnk_24);
         mUnk_a8.mUnk_00 = mUnk_164[v1];
         mUnk_a8.mUnk_04 = mUnk_16c[v1];
         mUnk_a8.mUnk_14 = v1 + 0x32;
@@ -140,7 +140,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         reg_G3_MTX_TRANS = 0;
         v6 = mUnk_18c[v1].mUnk_00.mUnk_10;
         G3_Scale(mUnk_18c[v1].mUnk_00.mUnk_0c, v6, 0x1000);
-        MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+        MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
         G3_PopMtx(1);
         v1++;
     }

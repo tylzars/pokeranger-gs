@@ -146,7 +146,7 @@ s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, Unk020031ac a1, s32 a
 
     sp10.mUnk_00 = a1.mUnk_00 - a2;
     sp10.mUnk_04 = a1.mUnk_04 - a2;
-    if (sp10.mUnk_00 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_00 + a2 > (s32) a0->mUnk_08 * a0->mUnk_10 << 0xc || sp10.mUnk_04 < 0 ||
+    if (sp10.mUnk_00 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_00 + a2 > a0->mUnk_08 * a0->mUnk_10 << 0xc || sp10.mUnk_04 < 0 ||
         ((volatile Unk020031ac *) &a1)->mUnk_04 + a2 > a0->mUnk_0c * a0->mUnk_10 << 0xc) {
         return 1;
     }

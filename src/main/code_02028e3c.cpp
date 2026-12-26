@@ -65,7 +65,7 @@ s32 UnkStruct_020287f4::func_02028f20(s32 a1) {
     v3 = (struct Unk0209745cA *) data_0209745c;
     while (v2 < 0x81) {
         if (v3->mUnk_00 == a1) {
-            v4 = func_02026a20((void *) this, &mUnk_874->mUnk_10[v3->mUnk_04]);
+            v4 = func_02026a20(this, &mUnk_874->mUnk_10[v3->mUnk_04]);
             if (mUnk_4e8.func_02029a00(v4) != 0 && mUnk_4e8.func_02029a30(v4 + 1) != 0) {
                 v1 = 1;
                 break;
@@ -203,7 +203,7 @@ void CEnvEffectBase::func_02029290(s32 a1) {
 
 void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
     mUnk_1c = func_020010ec(0x40, 4);
-    func_020292c4((struct Unk02029298B *) a1);
+    func_020292c4(a1);
 }
 
 // non-matching: regs
@@ -402,18 +402,18 @@ void UnkStruct_02029a00::func_02029964() {
     CActorManage *v5;
 
     for (v1 = 0; v1 < 0x18; v1++) {
-        func_0202a1d0((UnkStruct_02029a00 *) this, v1);
+        func_0202a1d0(this, v1);
     }
     for (v2 = 0; v2 < 0x18; v2++) {
-        func_0202a23c((UnkStruct_02029a00 *) this, v2);
+        func_0202a23c(this, v2);
     }
     for (v3 = 0; v3 < 0x10; v3++) {
-        func_0202a290((UnkStruct_02029a00 *) this, v3);
+        func_0202a290(this, v3);
     }
     for (v4 = 0; v4 < 4; v4++) {
         func_0202a2e0(v4);
     }
-    func_02012ae0((CActorManage *) &mUnk_298);
+    func_02012ae0(&mUnk_298);
     v5 = &mUnk_298;
     v5->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_260);

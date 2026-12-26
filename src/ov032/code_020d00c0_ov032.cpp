@@ -44,19 +44,19 @@ void CDownloadMissionStartScene::LoadResource() {
     mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
     for (s32 i = 0; i < 4; i++) {
-        ((Unk020bd32c *) player)->func_0205cb44(i);
+        player->func_0205cb44(i);
     }
     for (s32 i = 0; i < 2; i++) {
-        ((Unk020bd32c *) player)->func_0205cde0(0);
+        player->func_0205cde0(0);
     }
-    player->func_0205d3ac(((Unk020bd32c *) player)->func_0205d7a0());
+    player->func_0205d3ac(player->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
     struct Unk0205f364 *info =
-        (struct Unk0205f364 *) data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+        data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mUnk_08);
-    ((Unk020bd32c *) player)->func_0205c4d4(name, 1);
+    player->func_0205c4d4(name, 1);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
     setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;

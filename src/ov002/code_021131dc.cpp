@@ -252,7 +252,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
     func_0200d140((struct UnkS32x2 *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
-    mUnk_2de0.mUnk_10 = ((CPlayerGauge *) this)->func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
+    mUnk_2de0.mUnk_10 = this->func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:
             return 1;

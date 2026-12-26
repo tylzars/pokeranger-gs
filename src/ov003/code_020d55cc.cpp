@@ -94,7 +94,7 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
                 return;
             }
             mUnk_980 = 1;
-            ((UnkStruct_02013d90 *) &mUnk_00.mUnk_f0)->func_02013d90(0x4000, 4, 0);
+            mUnk_00.mUnk_f0.func_02013d90(0x4000, 4, 0);
             break;
         case 1:
             v7 = (mUnk_00.mUnk_f0.mUnk_00 & 0x80000000) != 0;
@@ -138,7 +138,7 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
     mUnk_3a8.func_0205b2d0(a1, 0);
     mUnk_3a8.func_0205b1f8(0x7c000, -0x40000, 8);
     ((CActor *) this)->func_v9(0x60000, 0x5a000);
-    ((UnkStruct_02013d90 *) &mUnk_00.mUnk_f0)->func_02013e78(0x80000, 0, 0, 0xccc);
+    mUnk_00.mUnk_f0.func_02013e78(0x80000, 0, 0, 0xccc);
     ((CActor *) this)->func_v5(1, 1);
     v2 = &mUnk_1d4;
     v2->func_v9(mUnk_97e << 0xc, -0x40000);
@@ -261,10 +261,10 @@ void CCaptureUpper::func_ov003_020d5c00(s32 a1) {
     }
     UnkStruct_020b61b0 *v3 = &data_020b61b0;
     mUnk_10 = 1;
-    if (((UnkStruct_020b61b0 *) ((s32) v3))->func_02022580(1) != 0) {
+    if (((v3))->func_02022580(1) != 0) {
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) v3))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+    ((v3))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
 }
 
 void CCaptureUpper::func_ov003_020d5c54(s32 a1) {
@@ -276,10 +276,10 @@ void CCaptureUpper::func_ov003_020d5c54(s32 a1) {
     }
     v1 = &data_020b61b0;
     mUnk_10 = 1;
-    if (((UnkStruct_020b61b0 *) ((s32) v1))->func_02022580(1) != 0) {
+    if (((v1))->func_02022580(1) != 0) {
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(1, 0xf, 1);
+    ((v1))->func_02022538(1, 0xf, 1);
 }
 
 void CCaptureUpper::func_ov003_020d5ca0() {
@@ -311,7 +311,7 @@ void CCaptureUpper::func_ov003_020d5ca0() {
                     return;
                 }
             }
-            ((CCaptureUpper *) this)->func_ov003_020d5a50(v3);
+            this->func_ov003_020d5a50(v3);
             v5 = mUnk_0c;
             v5->func_v3();
             v6 = mUnk_0c;

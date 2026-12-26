@@ -319,11 +319,11 @@ s32 func_02021c30(...);
 
 void CPlayerSelectScene::func_v3() {
     G3X_Reset();
-    func_0200ce88((struct Unk0200ce64 *) &data_020ab4a0);
+    func_0200ce88(&data_020ab4a0);
     CActorManage::func_v3();
     data_020b4da4.func_0201dd18();
-    func_0200cf88((struct Unk0200ce64 *) &data_020ab4a0);
-    func_0200cef8((struct Unk0200ce64 *) &data_020ab4a0);
+    func_0200cf88(&data_020ab4a0);
+    func_0200cef8(&data_020ab4a0);
     reg_G3_SWAP_BUFFERS = 1;
 }
 

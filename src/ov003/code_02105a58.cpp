@@ -573,7 +573,7 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
         v4->mUnk_4000 = 0;
     }
     v5 = func_ov003_020d0b9c();
-    func_02012f04(&sp14, (CActorManage *) v5);
+    func_02012f04(&sp14, v5);
     v6 = 0;
     v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
     while (v7) {
@@ -629,10 +629,10 @@ void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
     if ((data_020bd508.mUnk_02 & 1) != 0) {
         return;
     }
-    if ((((CSkyContext *) a1)->mUnk_e48 & 0x400) == 0) {
+    if ((a1->mUnk_e48 & 0x400) == 0) {
         return;
     }
-    v2 = ((CSkyContext *) a1)->mUnk_23b0;
+    v2 = a1->mUnk_23b0;
     v3 = (v2->mUnk_388.mUnk_1d4 & 8) != 0;
     if (v3 != 0) {
         return;
@@ -647,7 +647,7 @@ void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
         return;
     }
     mUnk_34 = 0xb4;
-    if ((s32) data_020c20bc_inline(mUnk_28) >= mUnk_30) {
+    if (data_020c20bc_inline(mUnk_28) >= mUnk_30) {
         return;
     }
     mUnk_28 = mUnk_24;

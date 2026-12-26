@@ -121,7 +121,7 @@ s32 func_ov023_020d1b8c(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != 0) {
-        ((CWaterEnemyObject *) v4)->func_ov023_020d3f14(v1, v2, v3);
+        v4->func_ov023_020d3f14(v1, v2, v3);
     }
     return 0;
 }
@@ -137,7 +137,7 @@ s32 func_ov023_020d1bb8(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != 0) {
-        ((CWaterEnemyObject *) v4)->func_ov023_020d3f94(v1, v2, v3);
+        v4->func_ov023_020d3f94(v1, v2, v3);
     }
     return 0;
 }
@@ -277,7 +277,7 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     b0.mUnk_04 = a0->mUnk_0c;
     v3 = (s32) data_ov023_020d9470.mUnk_1868;
     if (v3 != 0) {
-        func_ov023_020d4574(v3, v1, v2, (UnkS32x2 *) (&b0));
+        func_ov023_020d4574(v3, v1, v2, (&b0));
     }
     return 0;
 }
@@ -355,7 +355,7 @@ s32 func_ov023_020d1f04(s32 a0) {
     v1 = ((s32 *) a0)[0] << 0xc;
     v2 = ((s32 *) a0)[1] << 0xc;
     s32 *v3 = (s32 *) &data_ov023_020d9470.mUnk_18;
-    if ((s32) v3 != 0) {
+    if (v3 != 0) {
         ((CActor *) v3)->func_v9(v1, v2);
     }
     return 0;
@@ -373,7 +373,7 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_08;
     if (v1) {
-        v1->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, v3);
+        v1->mUnk_b0.func_020139a0(&sp0, v3);
         v1->mUnk_33c = 4;
         v1->func_v5(1, 0);
         v1->mUnk_14 = 0x1000;

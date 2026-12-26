@@ -58,7 +58,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
             return 0;
         }
     }
-    if ((((CCaptureContext *) data_ov003_0211e224.mUnk_00)->mUnk_2d & 1) == 0) {
+    if ((data_ov003_0211e224.mUnk_00->mUnk_2d & 1) == 0) {
         c = 0xa80;
         a = 0;
         b = 0x540;
@@ -75,7 +75,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
     }
     DC_StoreAll();
     func_0200ac1c(&a0->mUnk_08, 0, 0, c, 0);
-    if (func_ov003_020d40cc(((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
+    if (func_ov003_020d40cc(data_ov003_0211e224.mUnk_00) != 0) {
         func_0200aca8(&a0->mUnk_08, 0, 0, d * 0x20, 0x20);
     } else {
         func_0200aca8(&a0->mUnk_08, 0, 0, d * 0x20, 0x40);
@@ -96,7 +96,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
         func_0200b888(&g->mUnk_7c, 0, 0x1000, 0);
         func_ov003_020ed44c_inline2(&g->mUnk_104);
         func_0200ac1c(&g->mUnk_104, 0, 0, b + k, 0);
-        ((s32(*)(...)) DC_FlushRange)((void *) func_0200d3f4(&g->mUnk_104.mUnk_1c), 0x20);
+        ((s32(*)(...)) DC_FlushRange)(func_0200d3f4(&g->mUnk_104.mUnk_1c), 0x20);
         func_0200aca8(&g->mUnk_104, 0, 0, f * 0x20, 0x40);
         func_0200abe0(&g->mUnk_104);
         func_0200abec((s32) &g->mUnk_104);

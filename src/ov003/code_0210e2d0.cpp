@@ -82,7 +82,7 @@ void func_ov003_0210e2d0(Unkov003_0210e2d0Y *a0, Unkov003_0210e2d0X *a1) {
     a0->mUnk_10 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_04 = &a1->mUnk_18;
-    a0->mUnk_08 = (u8 *) data_ov003_02122cd8;
+    a0->mUnk_08 = data_ov003_02122cd8;
     func_ov003_0210d99c((Unkov003_0210d99c *) a0->mUnk_04);
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;

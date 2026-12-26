@@ -81,7 +81,7 @@ void CSkyUpper::func_ov003_02112994(s32 a1) {
     CCaptureUpperResultScreen *v5;
     CCaptureUpperPokemonScreen *v6;
 
-    ((CSkyUpper *) this)->func_ov003_02112940();
+    this->func_ov003_02112940();
     mUnk_04 = a1;
     switch (a1) {
         case 0:
@@ -172,7 +172,7 @@ void CSkyUpper::func_ov003_02112b94(s32 a1) {
 }
 
 void CSkyUpper::func_ov003_02112be4(s32 a1) {
-    ((CSkyUpper *) this)->func_ov003_02112994(a1);
+    this->func_ov003_02112994(a1);
     mUnk_0c->func_v3();
     mUnk_0c->func_v4();
     mUnk_0c->func_v5();

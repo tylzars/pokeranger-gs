@@ -147,7 +147,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
                 mUnk_a8.mUnk_18 = v4;
             }
             func_020292c4(&mUnk_a8);
-            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             mUnk_cc.mUnk_0a = v3->mUnk_4c;
             mUnk_cc.mUnk_08 = v3->mUnk_4e;
             func_02029424(&mUnk_cc, 0);
@@ -155,7 +155,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = mUnk_124.mUnk_00.mUnk_10;
             G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
-            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             G3_PopMtx(1);
             v3++;
             v2++;
@@ -175,7 +175,7 @@ void CEnvEffectEventSign::func_v20() {
     data_020b6468.func_020266dc(0x7d, -1);
     data_020b6468.func_020266dc(func_v4() + 1, -1);
     data_020b6468.func_020266dc(func_v4() + 2, -1);
-    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(0, -1);
+    this->CEnvEffectBase::func_v18(0, -1);
     mUnk_0c = 1;
 }
 
@@ -375,7 +375,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             mUnk_a8.mUnk_14 = v4->mUnk_0c;
             mUnk_a8.mUnk_18 = v3->mUnk_54.mUnk_04;
             func_020292c4(&mUnk_a8);
-            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             if (mUnk_f0 == 2) {
                 mUnk_124.mUnk_00.mUnk_0c = v4->mUnk_2c;
                 mUnk_124.mUnk_00.mUnk_10 = v4->mUnk_30;
@@ -396,7 +396,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             G3_Translate(-v7, -v10, 0);
             v13 = mUnk_124.mUnk_00.mUnk_10;
             G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v13, 0x1000);
-            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             G3_PopMtx(1);
             v3++;
             v4++;

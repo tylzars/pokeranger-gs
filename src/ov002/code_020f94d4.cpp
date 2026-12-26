@@ -196,7 +196,7 @@ void CFieldPokemon::func_v2(s32 a1) {
 
     v1 = mUnk_804;
     if (v1 && mUnk_860_0 == 0 && (mUnk_7e0 != 0) == 0) {
-        ((UnkVirtuals *) v1)->func_v1(a1, this);
+        v1->func_v1(a1, this);
     }
     CFieldActor::func_v2(a1);
     v2 = mUnk_838;
@@ -239,7 +239,7 @@ void CFieldPokemon::func_v2(s32 a1) {
     }
     if (mUnk_860_2 != 0) {
         v5 = data_ov002_021260e0;
-        Unk020031ac p = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
+        Unk020031ac p = *&v5->mUnk_b0.mUnk_70;
         if (func_02003228(p.mUnk_00 - func_v11()->mUnk_00) < 0xc0000 &&
             func_02003228(p.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_824, 1);
@@ -338,7 +338,7 @@ void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     a0->func_02010968(a3);
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
-    a0->func_v37((struct UnkS32x2 *) &sp0, 0x10000);
+    a0->func_v37(&sp0, 0x10000);
     func_ov002_020e8f80(&data_ov002_02129248, (struct Unk020bd31c *) this);
 }
 
@@ -365,7 +365,7 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
         func_ov002_020fa070((s32) this, (s32) 0);
         v1 = a0->mUnk_804;
         if (v1) {
-            ((UnkVirtuals *) v1)->func_v8();
+            v1->func_v8();
         }
         a0->func_v5(1, 0);
         a0->mUnk_b0.func_020139a0_inline();
@@ -385,7 +385,7 @@ s32 func_ov002_020f9ff8(CFieldPokemon *p0) {
         func_ov002_020fa070((s32) p0, (s32) 0);
         v2 = a0->mUnk_804;
         if (v2) {
-            ((UnkVirtuals *) v2)->func_v8();
+            v2->func_v8();
         }
         a0->func_v5(1, 0);
         a0->mUnk_b0.func_020139a0_inline();
@@ -455,10 +455,10 @@ static inline void func_ov002_020fa160_dist(const Unk020031ac &a, Unk020031ac b)
 }
 
 void CFieldPokemon::func_ov002_020fa160(s32 a1) {
-    Unk020031ac cur = *(Unk020031ac *) &mUnk_83c;
-    Unk020031ac target = *(Unk020031ac *) &mUnk_b0.mUnk_04;
+    Unk020031ac cur = *&mUnk_83c;
+    Unk020031ac target = *&mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
-    func_ov002_020fa160_dist(target, *(Unk020031ac *) v6->func_v11());
+    func_ov002_020fa160_dist(target, *v6->func_v11());
     switch (mUnk_844) {
         default:
             mUnk_13c = 0x1f;
@@ -504,10 +504,10 @@ void CFieldPokemon::func_ov002_020fa160(s32 a1) {
 }
 
 void CFieldPokemon::func_ov002_020fa338(s32 a1) {
-    Unk020031ac cur = *(Unk020031ac *) &mUnk_83c;
-    Unk020031ac target = *(Unk020031ac *) &mUnk_b0.mUnk_04;
+    Unk020031ac cur = *&mUnk_83c;
+    Unk020031ac target = *&mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
-    func_ov002_020fa160_dist(target, *(Unk020031ac *) v6->func_v11());
+    func_ov002_020fa160_dist(target, *v6->func_v11());
     switch (mUnk_844) {
         default:
             mUnk_148.mUnk_18 = 0x1000;

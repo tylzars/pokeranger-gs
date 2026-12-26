@@ -56,7 +56,7 @@ void CSkyObjMessage::func_ov003_02115bac(s32 a1, s32 a2) {
 }
 
 void CSkyObjMessage::func_ov003_02115c50() {
-    func_02006d98((COBJText *) &mUnk_1d4);
+    func_02006d98(&mUnk_1d4);
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
@@ -261,7 +261,7 @@ void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     sp0.mUnk_04 = sp8.z;
     for (v2 = 0; v2 < mUnk_00; v2++) {
         v4 = &mUnk_04[v2];
-        if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c((s32) a1, (UnkS32x2 *) (&sp0)) == 1) {
+        if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c((s32) a1, (&sp0)) == 1) {
             return;
         }
     }

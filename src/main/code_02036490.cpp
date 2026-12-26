@@ -49,11 +49,11 @@ void CEnvEffectSnowFilter::func_v7(struct Unk02033348B *a1) {
     CEnvEffectFilterBase::func_v28(b1);
     mUnk_a8.mUnk_08 = 3;
     mUnk_a8.mUnk_0c = 0;
-    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B *) &mUnk_a8);
+    this->func_020292c4(&mUnk_a8);
     mUnk_148 = 0;
     mUnk_14c = b1->mUnk_2c;
     mUnk_150 = b1->mUnk_30;
-    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(1, -1);
+    this->CEnvEffectBase::func_v18(1, -1);
 }
 
 void CEnvEffectSnowFilter::func_v27() {
@@ -80,8 +80,8 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
         } else {
             a0->mUnk_a8.mUnk_18 = v1;
         }
-        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
-        MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
+        a0->func_020292c4(&a0->mUnk_a8);
+        MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
         G3_MtxMode(3);
         G3_Identity();
         v3 = a0->mUnk_150;
@@ -92,7 +92,7 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
         t0 = (v5 % 0x800) * 0x1000;
         G3_Translate(t0, t1, 0);
         G3_MtxMode(1);
-        MI_SendGXCommand(3, (const void *) a0->mUnk_28[0], a0->mUnk_3c[0]);
+        MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);

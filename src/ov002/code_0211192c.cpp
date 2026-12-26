@@ -52,10 +52,10 @@ CCommuFieldAreaChangeState data_ov002_0212c8e0;
 inline CFieldTargetLine::~CFieldTargetLine() {}
 
 void CCommuFieldToCaptureState::func_v4(CFieldContext *a1) {
-    ((struct Unkov002_0211192cZ *) a1)->mUnk_1f68 = 0xffff;
-    ((struct Unkov002_0211192cZ *) a1)->mUnk_1f6a = 0;
-    ((struct Unkov002_0211192cZ *) a1)->mUnk_1f6c = 0;
-    ((struct Unkov002_0211192cZ *) a1)->mUnk_1f6e = 0;
+    a1->mUnk_1f68 = 0xffff;
+    a1->mUnk_1f6a = 0;
+    a1->mUnk_1f6c = 0;
+    a1->mUnk_1f6e = 0;
 }
 
 void CCommuFieldToCaptureState::func_ov002_02111950() {
@@ -77,7 +77,7 @@ CCommuFieldAreaChangeState::~CCommuFieldAreaChangeState() {}
 
 void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
     mUnk_04 = 0;
-    ((struct Unkov002_02111a00Y *) a1)->mUnk_1f64 = 0xcbaff;
+    a1->mUnk_1f64 = 0xcbaff;
 }
 
 void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
@@ -89,12 +89,12 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
-            ((UnkStruct_020b61b0 *) ((s32) p))->func_02022538(0, 0xf, 1);
-            ((UnkStruct_020b61b0 *) ((s32) p))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+            ((p))->func_02022538(0, 0xf, 1);
+            ((p))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
             mUnk_04 = 1;
             break;
         case 1:
-            if (((UnkStruct_020b61b0 *) p)->func_02022664(0) == 0) {
+            if (p->func_02022664(0) == 0) {
                 mUnk_04 = 7;
             }
             break;

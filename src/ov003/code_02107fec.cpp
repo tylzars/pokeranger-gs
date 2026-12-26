@@ -59,7 +59,7 @@ extern u8 data_ov003_0211cfc8[];
 CSkyEventFlightState::CSkyEventFlightState() {}
 
 void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
-    CSkyContext *v2 = (CSkyContext *) a1;
+    CSkyContext *v2 = a1;
     UnkStruct_020b617c *v1;
 
     mUnk_14.func_ov003_02118014(&v2->mUnk_18, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8);
@@ -80,7 +80,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
 
 void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
     struct Unkov003_021080e0Y *p1 = (struct Unkov003_021080e0Y *) a1;
-    CSkyEventFlightState *state = (CSkyEventFlightState *) this;
+    CSkyEventFlightState *state = this;
     CSkyContext *ctx = (CSkyContext *) p1;
     s32 v1;
     CSkyGamePlayerControl *v2;

@@ -253,13 +253,13 @@ s32 CMultiPlayQuestSelectScene::func_v35() {
 s32 CMultiPlayQuestSelectScene::func_ov026_020dbbc0(s32 a1) {
     if (a1 != 0) {
         if (a1 == 1) {
-            ((CMultiPlayMenuScene *) this)->func_020624f8(5);
+            this->func_020624f8(5);
             mUnk_10.func_02016c84(0, 1, 0);
             func_v36();
             func_v27(-4);
         }
     } else {
-        ((CMultiPlayMenuScene *) this)->func_020624f8(6);
+        this->func_020624f8(6);
         mUnk_10.func_02016c84(0, 0, 1);
         func_v27(-3);
     }

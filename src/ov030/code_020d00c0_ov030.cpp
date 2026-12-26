@@ -99,7 +99,7 @@ void CSignMemoScene::func_v15() {
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
     func_ov030_020d05e0((struct Unkov030_020d05e0Z *) mUnk_14);
-    mUnk_14->mUnk_64 = (s32) mUnk_04;
+    mUnk_14->mUnk_64 = mUnk_04;
     mUnk_14->mUnk_58 |= 8;
     mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
     mUnk_14->mUnk_54 = 0;
@@ -230,7 +230,7 @@ void func_ov030_020d06dc(CSignMemoContext *a0) {
     if (a0->mUnk_90 != 0) {
         return;
     }
-    ((CSignMemoContext *) a0)->func_ov030_020d0700();
+    a0->func_ov030_020d0700();
 }
 
 void CSignMemoContext::func_ov030_020d0700() {
@@ -277,7 +277,7 @@ void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
 void *CSignMemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
-            return (u8 *) &data_ov030_020d5eec;
+            return &data_ov030_020d5eec;
         case 2:
             return &data_ov030_020f1d9c;
         case 3:

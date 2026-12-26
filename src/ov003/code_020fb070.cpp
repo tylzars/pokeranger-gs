@@ -113,14 +113,14 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
 
     ((CCaptureContext *) a1)->func_v4();
     data_ov003_0211e228->func_ov003_020f84e0();
-    ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
+    (((*&data_020aa2d4)))
         ->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     func_ov003_020d37d0((Unkov003_020d37d0Z *) a1);
     a1->mUnk_08->func_ov003_020d5c00(2);
     v1 = 0;
     v2 = (data_ov003_0211e230);
     while (TRUE) {
-        v3 = (CCapturePlayer *) (v2->mUnk_00[v1]);
+        v3 = (v2->mUnk_00[v1]);
         if (!v3 || v3->mUnk_159 != 1) {
             v1++;
             if (v1 < 4) {

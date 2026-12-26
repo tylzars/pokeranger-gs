@@ -129,7 +129,7 @@ s32 func_ov003_020fe288(s32 *a0) {
 }
 
 s32 func_ov003_020fe2a4(void) {
-    return *(u8 *) &data_ov003_0211e224.mUnk_00->mUnk_2c;
+    return *&data_ov003_0211e224.mUnk_00->mUnk_2c;
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
@@ -137,7 +137,7 @@ static inline CCapturePlayer *Unk020fe2b8_Find(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        CCapturePlayer *v = (CCapturePlayer *) v1->mUnk_00[i];
+        CCapturePlayer *v = v1->mUnk_00[i];
         if (v && v->mUnk_159 == 1) {
             return v;
         }
@@ -151,7 +151,7 @@ s32 func_ov003_020fe2b8(s32 *a0) {
 }
 
 s32 func_ov003_020fe310(UnkS32x3 *a0) {
-    CActor *v1 = (CActor *) data_ov003_0211e22c->func_ov003_020f3408(a0->mUnk_00);
+    CActor *v1 = data_ov003_0211e22c->func_ov003_020f3408(a0->mUnk_00);
 
     if (v1 != NULL) {
         v1->func_v9(a0->mUnk_04 << 12, a0->mUnk_08 << 12);
@@ -172,7 +172,7 @@ s32 func_ov003_020fe370(void) {
     v1 = 0;
     v2 = data_ov003_0211e230;
     while (TRUE) {
-        v3 = (CCapturePlayer *) v2->mUnk_00[v1];
+        v3 = v2->mUnk_00[v1];
         if (!v3 || v3->mUnk_159 != 1) {
             v1++;
             if (v1 < 4) {
@@ -249,7 +249,7 @@ void CCommuCaptureScene::ReleaseResource() {
 }
 
 void CCommuCaptureScene::func_v14() {
-    data_ov003_0211dde0 = (CCaptureContext *) &data_ov003_021228a4;
+    data_ov003_0211dde0 = &data_ov003_021228a4;
 }
 
 typedef s32 (*FN)(...);

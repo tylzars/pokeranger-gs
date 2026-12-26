@@ -263,7 +263,7 @@ s32 func_0204f158(...);
 CDoubleScreenObject::CDoubleScreenObject() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}
 
 void CDoubleScreenObject::func_ov025_020d17a8() {
-    ((CActorIcon *) &mUnk_200)->func_0204f230((s32) &data_ov025_020d2b00->mUnk_f4, (CActor *) this, 0, 0, 0x20000);
+    mUnk_200.func_0204f230((s32) &data_ov025_020d2b00->mUnk_f4, this, 0, 0, 0x20000);
 }
 
 void CDoubleScreenObject::func_v2(s32 a1) {
@@ -394,7 +394,7 @@ static inline s32 len_(const Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 void CDoubleScreenObject::func_ov025_020d1ad0() {
-    Unk020031ac v1 = *((CActor *) this)->func_v11();
+    Unk020031ac v1 = *this->func_v11();
     Unk020031ac d;
     d.mUnk_00 = mUnk_1e4 - v1.mUnk_00;
     d.mUnk_04 = mUnk_1e8 - v1.mUnk_04;
@@ -406,13 +406,13 @@ void CDoubleScreenObject::func_ov025_020d1ad0() {
         v1.mUnk_00 += (s32) (((s64) mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8 + 1] + 0x800) >> 12);
         v1.mUnk_04 += (s32) (((s64) mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8] + 0x800) >> 12);
     }
-    ((CActor *) this)->func_v10(&v1);
+    this->func_v10(&v1);
 }
 
 class ScriptRunner;
 
 void CDoubleScreenObject::func_v3() {
-    ((CActorIcon *) &mUnk_200)->func_0204f71c();
+    mUnk_200.func_0204f71c();
     CActor::func_v3();
 }
 
@@ -421,11 +421,11 @@ void CDoubleScreenObject::func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
 
-    v1 = ((CActor *) this)->func_v11();
+    v1 = this->func_v11();
     v2 = a1->mUnk_00 - v1->mUnk_00;
     v3 = a1->mUnk_04 - v1->mUnk_04;
-    mUnk_1f0 = ((CActor *) this)->func_v11()->mUnk_00 + (v2 >> 1);
-    mUnk_1f4 = ((CActor *) this)->func_v11()->mUnk_04 + (v3 >> 1);
+    mUnk_1f0 = this->func_v11()->mUnk_00 + (v2 >> 1);
+    mUnk_1f4 = this->func_v11()->mUnk_04 + (v3 >> 1);
     mUnk_5d8 = -func_02003108(v2, v3) >> 1;
     mUnk_5dc = -a2;
     mUnk_1f8 = a1->mUnk_00;
@@ -571,7 +571,7 @@ void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
     s32 v1;
 
     v1 = mUnk_124;
-    ((CActor *) this)->func_v5(a1, 0);
+    this->func_v5(a1, 0);
     func_02010968(v1);
     mUnk_b0.mUnk_00 = 6;
     mUnk_b0.mUnk_3c = 0;

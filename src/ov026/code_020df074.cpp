@@ -156,7 +156,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     s32 v17;
     s32 v18;
 
-    v1 = (Unk020bd32c *) (&data_020bd32c);
+    v1 = (&data_020bd32c);
     v2 = &data_020bd4e8;
     struct Unkov026_020df464Y *b = (struct Unkov026_020df464Y *) ((s32) v1->mUnk_00 + (v1->mUnk_04 << 2));
     v3 = b->mUnk_1af4[0] ^ b->mUnk_1dbc[0];
@@ -265,7 +265,7 @@ void CMultiPlayQuestExperience::func_ov026_020df794(s32 a1, s32 a2) {
     const char *v2;
 
     if (a1 != 0) {
-        v1 = (void *) mUnk_0c;
+        v1 = mUnk_0c;
         v2 = a2 != 0 ? ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000f6, 0x13)
                      : ((UnkStruct_020aa770 *) v1)->func_0200918c(0x10000ef, 0x1e);
         ((UnkStruct_02016094 *) mUnk_08)->func_02016d6c(mUnk_10, 0x28, 1);
@@ -315,8 +315,8 @@ void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
     ((UnkStruct_02016094 *) mUnk_08)->func_02016d6c(mUnk_10, 2, a1);
     ((UnkStruct_02016094 *) mUnk_08)->func_02016d6c(mUnk_10, 0xf, a1);
     ((UnkStruct_02016094 *) mUnk_08)->func_02016d6c(mUnk_10, 0x12, a1);
-    ((CDoubleDigitCounter *) mUnk_20)->func_ov026_020d070c(a1);
-    ((CDoubleDigitCounter *) mUnk_24)->func_ov026_020d070c(a1);
+    mUnk_20->func_ov026_020d070c(a1);
+    mUnk_24->func_ov026_020d070c(a1);
     if (a1 != 0) {
         ((UnkStruct_02016094 *) mUnk_08)
             ->func_02016750(mUnk_10, 6, ((UnkStruct_020aa770 *) mUnk_0c)->func_0200918c(0x10000e9, 0x22), 0, 0, 3, 0,
@@ -324,8 +324,8 @@ void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
         ((UnkStruct_02016094 *) mUnk_08)
             ->func_02016750(mUnk_10, 7, ((UnkStruct_020aa770 *) mUnk_0c)->func_0200918c(0x10000e9, 0x21), 0, 0, 3, 0,
                             0);
-        ((CDoubleDigitCounter *) mUnk_20)->func_ov026_020d065c(a2, 1);
-        ((CDoubleDigitCounter *) mUnk_24)->func_ov026_020d065c(a3, 1);
+        mUnk_20->func_ov026_020d065c(a2, 1);
+        mUnk_24->func_ov026_020d065c(a3, 1);
         return;
     }
     ((UnkStruct_02016094 *) mUnk_08)->func_02016878(mUnk_10, 6, 0);
@@ -352,7 +352,7 @@ void CMultiPlayQuestExperience::func_ov026_020dfb2c(s32 a1) {
     s32 v1;
     s32 v2;
 
-    ((CQuadrupleDigitCounter *) mUnk_1c)->func_ov026_020d0ba0(a1, 1);
+    mUnk_1c->func_ov026_020d0ba0(a1, 1);
     v1 = a1;
     v2 = 0xbc;
     if (a1 > 9) {

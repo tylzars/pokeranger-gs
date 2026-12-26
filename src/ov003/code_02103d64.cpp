@@ -60,7 +60,7 @@ s32 func_ov003_02103d64(UnkS32x3 *a0) {
     v6->mUnk_9c6 = v5->mUnk_04;
     v6->mUnk_9c4 = v1;
     OS_SPrintf((char *) sp10, (const char *) data_ov003_0211cd8c, v5->mUnk_06);
-    func_ov003_021119ec(v6, (void *) sp10);
+    func_ov003_021119ec(v6, sp10);
     return 0;
 }
 
@@ -188,7 +188,7 @@ s32 func_ov003_02104084(UnkS32x7 *a0) {
     func_ov003_02103758(a0);
     v2 = func_ov003_0210227c(v1);
     if (v2) {
-        struct Vec3 b0 = ((CSkyActor *) v2)->mUnk_1dc;
+        struct Vec3 b0 = v2->mUnk_1dc;
 
         v2->mUnk_740.x = b0.x;
         v2->mUnk_740.y = b0.y;
@@ -251,7 +251,7 @@ s32 func_ov003_0210414c(UnkS32x7 *a0) {
 s32 func_ov003_021041a0(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    ((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c)
+    data_ov003_02123148->mUnk_e5c
         ->func_ov003_02112084(args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc, args[4], args[5], args[6]);
     return 0;
 }
@@ -302,7 +302,7 @@ s32 func_ov003_02104284(UnkS32x8 *a0) {
     if (v7) {
         v6 = v7->func_v21() + 1;
     }
-    ((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c)->func_ov003_02112160(v1, sp20, sp18, v5, v2, v6, 0);
+    data_ov003_02123148->mUnk_e5c->func_ov003_02112160(v1, sp20, sp18, v5, v2, v6, 0);
     return 0;
 }
 
@@ -421,7 +421,7 @@ s32 func_ov003_021045f0(s32 a0) {
     b0.mUnk_00 = args[0] << 0xc;
     b0.mUnk_04 = args[1] << 0xc;
     b0.mUnk_08 = (args[2] << 0xc) + 0xa646e;
-    ((CSkyPlayer *) &data_ov003_02123148->mUnk_18)->func_ov003_0210d198(&b0, args[3]);
+    data_ov003_02123148->mUnk_18.func_ov003_0210d198(&b0, args[3]);
     return 0;
 }
 
@@ -481,7 +481,7 @@ s32 func_ov003_02104758(void) {
 s32 func_ov003_0210477c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x80;
     return 0;
 }
@@ -489,7 +489,7 @@ s32 func_ov003_0210477c(void) {
 s32 func_ov003_0210479c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~0x80;
     return 0;
 }
@@ -502,7 +502,7 @@ s32 func_ov003_021047bc(s32 a0) {
 }
 
 s32 func_ov003_021047e0(void) {
-    ((CSkyPlayer *) &data_ov003_02123148->mUnk_18)->func_ov003_0210dc38();
+    data_ov003_02123148->mUnk_18.func_ov003_0210dc38();
     return 0;
 }
 
@@ -608,7 +608,7 @@ s32 func_ov003_021049b4(void) {
 s32 func_ov003_021049d4(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    ((CSkyShadow *) &data_ov003_02123148->mUnk_18.mUnk_8b4)->func_ov003_0210b4e0(args[0]);
+    data_ov003_02123148->mUnk_18.mUnk_8b4.func_ov003_0210b4e0(args[0]);
     return 0;
 }
 

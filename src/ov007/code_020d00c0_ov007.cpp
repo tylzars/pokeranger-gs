@@ -228,7 +228,7 @@ void CSignScene::LoadResource() {
     func_ov007_020d1dd8();
     data_020b4da4.Init(1, 1, 0);
     s32 c = data_020bd32c.func_0205c3a4(0xe);
-    s32 d = (s32) mUnk_04;
+    s32 d = mUnk_04;
     if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
         mUnk_5a5c = d;
     } else {
@@ -584,9 +584,9 @@ struct Unk02020b80_2;
 void CSignScene::func_v3() {
     CActorManage *v1;
 
-    func_0200ce88((Unk0200ce64 *) (&data_020ab4a0));
+    func_0200ce88((&data_020ab4a0));
     G3X_Reset();
-    func_0200cf88((Unk0200ce64 *) (&data_020ab4a0));
+    func_0200cf88((&data_020ab4a0));
     G3_PushMtx();
     v1 = &mUnk_5a24;
     v1->func_v3();
@@ -595,7 +595,7 @@ void CSignScene::func_v3() {
     data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
     data_020ab4a0.func_0200cf7c();
-    func_0200d018((Unk0200ce64 *) (&data_020ab4a0));
+    func_0200d018((&data_020ab4a0));
     G3_PopMtx(1);
     reg_G3_SWAP_BUFFERS = 1;
 }
@@ -693,7 +693,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a1c = func_ov007_020d1d9c((s32) this, (s32) sp0.mUnk_00.mUnk_00[1], (s32) -1);
     mUnk_5a20 = func_ov007_020d1d9c((s32) this, (s32) sp0.mUnk_00.mUnk_00[2], (s32) -1);
     mUnk_5a3c = 0;
-    v3 = (CActor *) ((CActorManage *) &mUnk_5a24)->func_02012934(0, 1);
+    v3 = mUnk_5a24.func_02012934(0, 1);
     if (v3) {
         v3->func_02010668(mUnk_5a18, 0);
         v3->func_v5(1 << mUnk_5a3c, 0);
@@ -708,7 +708,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a54 = 0;
     mUnk_5a50 = 0;
     mUnk_5a44 = 0;
-    v4 = (CActor *) ((CActorManage *) &mUnk_5a24)->func_02012934(0, 1);
+    v4 = mUnk_5a24.func_02012934(0, 1);
     if (v4) {
         v4->func_02010668(mUnk_5a1c, 0);
         v4->func_v5(1 << mUnk_5a44, 0);
@@ -723,7 +723,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     }
     mUnk_5a40 = v4;
     mUnk_5a4c = 0;
-    v5 = (CActor *) ((CActorManage *) &mUnk_5a24)->func_02012934(0, 1);
+    v5 = mUnk_5a24.func_02012934(0, 1);
     if (v5) {
         v5->func_02010668(mUnk_5a20, 0);
         v5->func_v5(1 << mUnk_5a4c, 0);
@@ -760,7 +760,7 @@ void CSignScene::func_ov007_020d1dd8() {
             v4 = v2;
             v2 = 0;
         }
-        ((CSignScene *) this)->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        this->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
     }
 }
 

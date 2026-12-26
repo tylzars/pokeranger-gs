@@ -697,7 +697,7 @@ s32 FillEssidAossAndMelcoRequest(EssidMelcoRequest *request) {
     CopyBytes(request->mEssid, "ESSID-AOSS", request->mEssidLength);
     request->mUseSharedKey = TRUE;
     request->mMelcoLength = GetStringLength2("MELCO");
-    if ((u32) request->mMelcoLength > sizeof(WepKey13)) {
+    if (request->mMelcoLength > sizeof(WepKey13)) {
         return -1;
     }
     CopyBytes(request->mMelcoBytes, "MELCO", request->mMelcoLength);
@@ -1736,7 +1736,7 @@ void ClearPollEntry(struct Unk022a0224Z *entry) {
 }
 
 void SetPollEntryForRead(s32 descriptor, struct Unk022a0224Z *entry) {
-    entry->mSocket = (SOCLSocket *) descriptor;
+    entry->mSocket = descriptor;
     entry->mEvents = 1;
 }
 

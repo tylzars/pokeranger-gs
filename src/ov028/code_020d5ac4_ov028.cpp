@@ -263,7 +263,7 @@ void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     long v1 = a4;
     v2 = a5;
     OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
-    ((CDemoLargeBmpMap *) this)->func_ov028_020d5d20(sp4);
+    this->func_ov028_020d5d20(sp4);
     mUnk_e1f8 = NNS_GfdDefaultFuncAllocTexVram(mUnk_e1e8, 0, 0);
     v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_e1ec, 0, 0);
     mUnk_e1fc = v3;
@@ -465,7 +465,7 @@ void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
         return;
     }
     v18 = mUnk_e1c8;
-    ((CDemoLargeBmpMap *) this)->func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
+    this->func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
 }
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -475,15 +475,15 @@ s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
             struct Unkov028_020d7404B *e = &mUnk_d298[i];
             struct Unkov028_020d7404B *v1 = e;
 
-            ((CDemoLargeBmpMapLayerObjects *) &mUnk_d208[mUnk_d298[i].mUnk_14])
+            (&mUnk_d208[mUnk_d298[i].mUnk_14])
                 ->func_ov028_020d7404(v1, mUnk_d298[i].mUnk_14);
         }
     }
-    ((CDrawable *) &mUnk_a8)->func_v2(mUnk_e1f4 - 3, a2);
-    ((CDrawable *) &mUnk_d208[0])->func_v2(mUnk_e1f4 - 2, a2);
-    ((CDrawable *) &mUnk_d208[1])->func_v2(mUnk_e1f4 - 1, a2);
-    ((CDrawable *) &mUnk_d208[2])->func_v2(mUnk_e1f4, a2);
-    ((CDrawable *) &mUnk_d208[3])->func_v2(mUnk_e1f4 - 10, a2);
+    mUnk_a8.func_v2(mUnk_e1f4 - 3, a2);
+    mUnk_d208[0].func_v2(mUnk_e1f4 - 2, a2);
+    mUnk_d208[1].func_v2(mUnk_e1f4 - 1, a2);
+    mUnk_d208[2].func_v2(mUnk_e1f4, a2);
+    mUnk_d208[3].func_v2(mUnk_e1f4 - 10, a2);
     return mUnk_e1f0;
 }
 
@@ -509,7 +509,7 @@ void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
     if (!p1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    p1->func_v0();
 }
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0) {}
@@ -621,7 +621,7 @@ void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    ((CDemoLargeBmpMap *) this)->func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
+    this->func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6cb0(struct UnkS32x2 *a1) {
@@ -647,7 +647,7 @@ void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
     do {
         if (mUnk_e19c[v3 >> 5] & (1 << (v3 & 0x1f))) {
             v5 = v2->mUnk_d298[0].mUnk_14;
-            ((CDemoLargeBmpMapLayerObjects *) &mUnk_d208[v5])->func_ov028_020d7404(v1, v5);
+            mUnk_d208[v5].func_ov028_020d7404(v1, v5);
         }
         v3++;
         v1++;

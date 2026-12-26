@@ -70,7 +70,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             data_020b6d20.func_0203f0f0(mUnk_3c, 0);
             func_ov030_020d3fa0();
             v4 = data_020b6d20.mUnk_c08;
-            MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) &a0->mUnk_40.mUnk_0c, v4 << 3);
+            MIi_CpuCopy32(data_020b6d20.mUnk_0c, &a0->mUnk_40.mUnk_0c, v4 << 3);
             a0->mUnk_40.mUnk_c08 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) &a0->mUnk_40);
             a0->func_v16();
@@ -87,10 +87,10 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             GX_SetBankForSubOBJ(8);
-            v7 = (CActor *) a0->mUnk_10.func_02012dd0(1);
+            v7 = a0->mUnk_10.func_02012dd0(1);
             v7->func_v7();
-            ((CSignMemoInputState *) a0)->func_v14();
-            ((UnkStruct_0201fd68 *) a0->mUnk_0c)->func_02020abc();
+            a0->func_v14();
+            a0->mUnk_0c->func_02020abc();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
             v1->func_020224f0(0, 0xf, 2);
@@ -105,7 +105,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
             if (v9 > 0) {
                 data_020b4da4.func_0201df04(0,
-                                            ((struct Unkov030_020d3a38S *) data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                                            (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
                 data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 data_020b4da4.func_0201cccc(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
@@ -123,8 +123,8 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b4da4.func_0201cec8();
-            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 0, (s32) 0xf, (s32) 1);
-            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+            ((v1))->func_02022538((s32) 0, (s32) 0xf, (s32) 1);
+            ((v1))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
             a0->mUnk_04 = 6;
             return;
         case 6:
@@ -142,7 +142,7 @@ s32 CSignMemoNewState::func_v8(struct Unkov030_020d4494B *a1) {
     s32 v1;
     s32 v2;
 
-    ((UnkStruct_0201fd68 *) a0->mUnk_0c)->func_02020bc8();
+    a0->mUnk_0c->func_02020bc8();
     v1 = a0->mUnk_3c;
     v2 = *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x5d0c + v1) != 0;
     if (v2 == 0 && data_ov030_020d5ed0.func_ov030_020d0968(v1) >= 0) {
@@ -172,9 +172,9 @@ void CSignMemoNewState::func_v17() {
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
-    ((CBGText *) v2)->func_02006544(2, 6, 3);
+    v2->func_02006544(2, 6, 3);
     v2->func_v2(1);
-    ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
+    v2->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
     v4 = (s32) ((UnkStruct_020aa770 *) msg)
              ->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(data_ov030_020d5e30.mUnk_9c));
     v2->func_v3(0, 0x80, 0, 1, (const void *) v4, 1);

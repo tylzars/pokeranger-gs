@@ -93,7 +93,7 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     mUnk_a8.mUnk_18 = 0x1f;
     mUnk_a8.mUnk_1c = 0;
     mUnk_a8.mUnk_20 = 0x7fff;
-    func_02029298((struct Unk02029298B *) &mUnk_a8);
+    func_02029298(&mUnk_a8);
     sp10.mUnk_02 = 2;
     sp10.mUnk_00 = 0;
     sp10.mUnk_0a = 0;
@@ -124,12 +124,12 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
         v7->mUnk_06 = mUnk_f4;
         v7->mUnk_02 = v6 * 0x4;
         for (v8 = 0; v8 < mUnk_f4; v8++) {
-            ((CEnvEffectEncounter *) this)->func_0202b27c(&v7->mUnk_08[v8]);
+            this->func_0202b27c(&v7->mUnk_08[v8]);
         }
     }
     sp8.mUnk_00 = mUnk_88 * 0x1000;
     sp8.mUnk_04 = mUnk_8c * 0x1000;
-    ((UnkVirtuals *) this)->func_v10(&sp8, -1);
+    this->func_v10(&sp8, -1);
     mUnk_58 = (mUnk_f4 << 2) * (mUnk_f0 << 2);
     mUnk_74 = 0x78;
     mUnk_f8 = 0;
@@ -283,7 +283,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             mUnk_a8.mUnk_14 = (0x20 - v3);
                             mUnk_a8.mUnk_18 = v5->mUnk_0c;
                             func_020292c4(&mUnk_a8);
-                            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+                            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                             G3_PushMtx();
                             v9 = mUnk_98 * 0x1000;
                             v11 = mUnk_9a * 0x1000;
@@ -295,7 +295,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                                          -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc), 0);
                             v14 = v5->mUnk_4c;
                             G3_Scale(v5->mUnk_48, v14, 0x1000);
-                            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+                            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
                             G3_PopMtx(1);
                             v5++;
                         }
@@ -465,7 +465,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v1++;
         } while (v1 < mUnk_3f4);
     }
-    ((UnkVirtuals *) this)->func_v25(0, 0);
+    this->func_v25(0, 0);
 }
 
 const s16 data_0209be64[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};

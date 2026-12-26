@@ -272,7 +272,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, (Unkov003_0210e2d0X *) a1);
     func_ov003_02114a94((Unkov003_02114a88 *) &a1->mUnk_128c);
     func_ov003_0211671c(&data_ov003_02126550);
-    v1 = (UnkStruct_020b617c *) ((Unk020b617c_46 *) &data_020b617c);
+    v1 = &data_020b617c;
     if (a1->mUnk_18.mUnk_2ac > 0 && v1->func_02021c7c(0x1b) == 0) {
         v1->func_020219e4(0x1c);
         v1->func_02021b1c(0x1b, 0);
@@ -287,7 +287,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
 }
 
 void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
-    CSkyContext *a1 = (CSkyContext *) param_1;
+    CSkyContext *a1 = param_1;
     switch (mUnk_04) {
         case 0:
             a1->mUnk_222c = 0x8000ffff;

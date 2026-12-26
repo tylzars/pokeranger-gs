@@ -281,9 +281,9 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
     data_020bd32c.func_0205c4b0(0, p2->mUnk_85c);
     data_020bd32c.func_0205c4b0(1, 0);
     p1->mUnk_1f48->mUnk_18 = 1;
-    ((CFieldUpper *) p1->mUnk_1f48)->func_ov002_021068a8(3, 1, 1, 0);
+    p1->mUnk_1f48->func_ov002_021068a8(3, 1, 1, 0);
     data_020bd32c.func_0205daf4(
-        ((struct Unkov002_02117438_5 *) data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
+        (data_020bd37c.func_0205f25c((u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((CFieldActor *) p2, 0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
     data_ov002_021298b0.func_ov002_020ecc30((CFieldTouchable *) p2->mUnk_824);
@@ -410,7 +410,7 @@ void CFieldCompanionState::func_v1(s32 a1, void *a2) {
         if (((CActor *) v1)->func_v13()) {
             return;
         }
-        func_ov002_020e986c((s32) v0, (struct Unk020bd31c *) v1, 1);
+        func_ov002_020e986c((s32) v0, v1, 1);
         v0->mUnk_130 &= ~8;
         return;
     }
@@ -424,7 +424,7 @@ void CFieldCompanionState::func_v1(s32 a1, void *a2) {
 
             if (v7 != 0x80000 && (v8->mUnk_23 < 0 || 8 << v8->mUnk_23 != v7) &&
                 (v8->mUnk_24 < 0 || 8 << v8->mUnk_24 != v7) && (v8->mUnk_25 < 0 || 8 << v8->mUnk_25 != v7)) {
-                func_ov002_020e986c((s32) v0, (struct Unk020bd31c *) v1, 1);
+                func_ov002_020e986c((s32) v0, v1, 1);
             }
             Unk020031ac *v9 = ((CActor *) v1)->func_v11();
             Unk020031ac *v10 = func_ov002_020ec5a4((s32) &v0->mUnk_14, (CFieldPartyNpc *) v0->mUnk_14.mUnk_108);
@@ -436,7 +436,7 @@ void CFieldCompanionState::func_v1(s32 a1, void *a2) {
             v0->mUnk_130 |= 1;
             return;
         }
-        func_ov002_020e986c((s32) v0, (struct Unk020bd31c *) v1, 2);
+        func_ov002_020e986c((s32) v0, v1, 2);
         return;
     }
     if (v0->mUnk_14.mUnk_108 == v0->mUnk_14.mUnk_10c) {
@@ -473,7 +473,7 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
             func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v3);
             v13 = 0;
         }
-        v15 = ((CFieldContext *) data_ov002_021260e0)->func_v11(-1)->mUnk_7f8;
+        v15 = data_ov002_021260e0->func_v11(-1)->mUnk_7f8;
         if (v15 == 0) {
             v15 = 0x1ccc;
         }

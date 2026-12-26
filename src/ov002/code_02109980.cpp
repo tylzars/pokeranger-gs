@@ -134,7 +134,7 @@ s32 CFieldUpperLobby::func_v5() {
 }
 
 void CFieldUpperLobby::func_v6() {
-    ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
+    mUnk_08.func_02017d5c();
 }
 
 s32 CFieldUpperLobby::func_v7() {

@@ -55,7 +55,7 @@ CNCERFile::~CNCERFile() {}
 s32 CNCERFile::func_v2() {
     s32 v1;
 
-    if (::UnpackCellBankFile((void *) mUnk_0c, &mUnk_18) == 0) {
+    if (::UnpackCellBankFile(mUnk_0c, &mUnk_18) == 0) {
         v1 = 0;
         mUnk_18 = (NNSG2dCellDataBank *) v1;
     } else {

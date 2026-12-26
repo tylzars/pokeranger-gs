@@ -117,7 +117,7 @@ void CReleaseScene::InitGraphics() {
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 1;
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    func_0200ce64((struct Unk0200ce64 *) &data_020ab4a0);
+    func_0200ce64(&data_020ab4a0);
     data_020b4da4.Init(1, 1, 1);
     data_020aa7a0.func_02009db0();
     func_0205f6dc((s32) &mUnk_23ec);
@@ -163,7 +163,7 @@ void CReleaseScene::LoadResource() {
         mUnk_44[v3] = v4;
         v3++;
     } while (v3 < 8);
-    ((UnkStruct_02016094 *) &mUnk_64)->func_0201620c(1, 0);
+    mUnk_64.func_0201620c(1, 0);
     mUnk_23ec.func_0205f88c();
     v6 = data_020bd32c.func_0205c3a4_inline4();
     v7 = data_020bd32c.func_0205d7a0();
@@ -187,7 +187,7 @@ void CReleaseScene::ReleaseResource() {
     mUnk_25e8.func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
     data_020b7b38.func_02041adc();
-    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_0201da34((s32) &data_020b4da4);
     mUnk_64.func_02017d5c();
     func_02060010((u8 *) &mUnk_23ec);
     data_020aa770.func_02009094();

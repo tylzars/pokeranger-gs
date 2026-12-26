@@ -387,7 +387,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     v2 = b1->mUnk_00;
     if (v2) {
         mUnk_a0 = v2;
-        mUnk_a4 = (struct UnkS32x2 *) b1->mUnk_04;
+        mUnk_a4 = b1->mUnk_04;
         mUnk_80 = 8 << mUnk_a0->mUnk_20;
         mUnk_84 = 8 << mUnk_a0->mUnk_24;
     } else {

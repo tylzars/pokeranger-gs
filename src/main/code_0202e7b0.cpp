@@ -74,14 +74,14 @@ void CEnvEffectStormEdge::func_v6() {
 }
 
 void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
-    Unk02033348B *p1 = (Unk02033348B *) a1;
+    Unk02033348B *p1 = a1;
     Unk020292c4B *v1;
     s32 v3;
     s32 v4;
 
     v1 = p1->mUnk_00;
     mUnk_a0 = v1;
-    mUnk_a4 = (struct UnkS32x2 *) (p1->mUnk_04);
+    mUnk_a4 = (p1->mUnk_04);
     mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
     mUnk_70 = 0;
     mUnk_80 = 8 << v1->mUnk_20;

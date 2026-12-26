@@ -1006,7 +1006,7 @@ void UnkStruct_020422a4::func_0204438c() {
 s32 UnkStruct_020422a4::func_020443e8(s32 a1) {
     s32 v1;
 
-    v1 = ((struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(a1))->mUnk_30;
+    v1 = (data_020bd37c.func_0205f25c(a1))->mUnk_30;
     if (v1 == 9) {
         v1 = 5;
     }

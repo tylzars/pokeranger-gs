@@ -42,7 +42,7 @@ void CEnvEffectEmitPrim::func_v7(struct Unk02033348B *a1) {
     mUnk_188[3] = b1->mUnk_3c[3];
     if (b1->mUnk_00) {
         mUnk_a0 = b1->mUnk_00;
-        mUnk_a4 = (struct UnkS32x2 *) b1->mUnk_04;
+        mUnk_a4 = b1->mUnk_04;
         mUnk_80 = 8 << mUnk_a0->mUnk_20;
         mUnk_84 = 8 << mUnk_a0->mUnk_24;
     } else {
@@ -112,7 +112,7 @@ void CEnvEffectEmitPrim::func_v9() {
 }
 
 void CEnvEffectEmitPrim::func_v8(u32 a1) {
-    s32 b1 = (s32) a1;
+    s32 b1 = a1;
     s32 flag __attribute__((aligned(4)));
     s32 v1;
     s32 v5;
@@ -245,7 +245,7 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     s32 v11;
 
     if (a0->mUnk_3c[0] != 0 && a0->mUnk_10 == 1) {
-        MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
+        MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
         G3_MtxMode(3);
         G3_Identity();
@@ -263,7 +263,7 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
         }
         TranslateMtx_inline(-v7, -v8, 0);
         ScaleMtx_inline(a0->mUnk_1b8.mUnk_00.mUnk_0c, a0->mUnk_1b8.mUnk_00.mUnk_10, 0x1000);
-        MI_SendGXCommand(3, (const void *) a0->mUnk_28[0], a0->mUnk_3c[0]);
+        MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
@@ -382,7 +382,7 @@ void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
         if (v2) {
             mUnk_104[v1] = v2;
             mUnk_114[v1] = p1->mUnk_3c[v1];
-            mUnk_1a0[v1] = (Unk02032f8cB *) (p1->mUnk_50[v1]);
+            mUnk_1a0[v1] = (p1->mUnk_50[v1]);
             mUnk_1b4[v1] = p1->mUnk_60[v1];
             v3 = mUnk_104[v1]->mUnk_12;
             func_02032ed8((CEnvEffectRain *) this, v1, mUnk_104[v1]->mUnk_0b, mUnk_104[v1]->mUnk_0c, v3);

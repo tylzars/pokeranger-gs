@@ -81,12 +81,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
     switch (mUnk_48) {
         case 0: {
-            Unk020031ac c = *(Unk020031ac *) &b->mUnk_b0.mUnk_40;
+            Unk020031ac c = *&b->mUnk_b0.mUnk_40;
             if (c.mUnk_00 != 0 || c.mUnk_04 != 0) {
                 Unk020031ac d;
                 d.mUnk_00 = 0;
                 d.mUnk_04 = 0;
-                (&b->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &d, (s32) 0x4000);
+                (&b->mUnk_b0)->func_ov002_020d3bb0(*&d, (s32) 0x4000);
                 return;
             }
             if (data_020b61b0.func_02022664(0)) {
@@ -210,7 +210,7 @@ struct Unkov002_02112b80B {
 
 void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
-    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    func_02012ae0(&data_ov002_02126138);
     func_0200e978(&a1->mUnk_1ea4);
     (((CFieldContext *) a1)->func_v11(-1))->func_02010a04(0, 0);
 }

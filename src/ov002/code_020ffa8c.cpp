@@ -214,13 +214,13 @@ void CFieldPlayer::func_v2(s32 a1) {
         return;
     }
     if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
-        if ((void *) mUnk_5e0.mUnk_1c != mUnk_824) {
-            ((CActor *) &mUnk_5e0)->func_02010668(mUnk_824, 0);
+        if (mUnk_5e0.mUnk_1c != mUnk_824) {
+            mUnk_5e0.func_02010668(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
-        if ((void *) mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
-            ((CActor *) &mUnk_5e0)->func_02010668(data_ov002_021260f0.mUnk_38, 0);
+        if (mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
+            mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     }
@@ -483,7 +483,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             data_020b617c.func_0202208c(0x25);
         }
         if (d > 0) {
-            ((CActorIcon *) &mUnk_1d8)->func_0204f3a8(d + 100);
+            mUnk_1d8.func_0204f3a8(d + 100);
         }
         mUnk_f0.mUnk_04 = 0;
         CMapPlacementDataLayerFloorAttribute *m =

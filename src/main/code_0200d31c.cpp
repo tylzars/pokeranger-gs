@@ -66,7 +66,7 @@ CNCLRFile::CNCLRFile() : mUnk_18(0) {}
 CNCLRFile::~CNCLRFile() {}
 
 s32 CNCLRFile::func_v2() {
-    DC_StoreRange((void *) mUnk_0c, mUnk_04);
+    DC_StoreRange(mUnk_0c, mUnk_04);
     if (((CNCLRFile *) mUnk_0c)->func_0200d31c(&mUnk_18) != 0) {
         return 1;
     }

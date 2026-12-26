@@ -388,7 +388,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, str
     v1 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        UnkS32x2 sp14 = *(UnkS32x2 *) a5;
+        UnkS32x2 sp14 = *a5;
         v4 = mUnk_04;
         switch (v4) {
             case 1:

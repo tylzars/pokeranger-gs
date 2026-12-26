@@ -56,7 +56,7 @@ s32 func_ov028_020db7a4(Unkov028_020db7a4 *a0) {
     u32 pl2;
 
     v1 = a0->mUnk_00;
-    v2 = (Unkov028_020d233c *) (data_ov028_020dd700);
+    v2 = (data_ov028_020dd700);
     v3 = (a0->mUnk_00 & 4) != 0;
     if (v3 != 0) {
         v4 = (v2->mUnk_1c8 & 4) != 0;
@@ -166,7 +166,7 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     u32 pl2;
     u32 pl3;
 
-    v1 = (Unkov028_020d233c *) (data_ov028_020dd700);
+    v1 = (data_ov028_020dd700);
     if ((mUnk_00 & 1) != 0) {
         if (v1->mUnk_65c == 0) {
             pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
@@ -352,7 +352,7 @@ void func_ov028_020dc1f0(Unkov028_020db9d8 *a0) {
     a0->mUnk_234.func_0200a8b8(&a0->mUnk_234.mUnk_3c, 0x2573, 0);
     a0->mUnk_234.func_0200a8b8(&a0->mUnk_234.mUnk_20, (a0->mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
     DC_StoreAll();
-    v1 = func_0200d3f4((CNCLRFile *) &a0->mUnk_234.mUnk_3c);
+    v1 = func_0200d3f4(&a0->mUnk_234.mUnk_3c);
     MIi_CpuCopy16((const void *) (v1 + 0x60), (void *) (v1 + 0x20), 0x20);
     v2 = func_0200d52c((Unk0200d52c *) &a0->mUnk_234.mUnk_20);
     for (v3 = 0; v3 < 0x300; v3++) {

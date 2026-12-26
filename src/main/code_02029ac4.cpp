@@ -573,7 +573,7 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
         for (v5 = 0; v5 < mUnk_f0; v5++) {
             struct Unk0202a830W *v8 = &mUnk_108[v5];
             mUnk_a8.mUnk_18 = v8->mUnk_0e;
-            func_020292c4((struct Unk02029298B *) &mUnk_a8);
+            func_020292c4(&mUnk_a8);
             DC_FlushRange(mUnk_1c, mUnk_24);
             MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             G3_Begin(0);

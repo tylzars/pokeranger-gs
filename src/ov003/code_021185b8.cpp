@@ -95,7 +95,7 @@ inline CSkyContext::~CSkyContext() {}
 void CStaffrollScene::LoadResource() {
     CStaffrollContext *v1;
 
-    ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_13 **) &data_020aa2d4)))
+    (((*&data_020aa2d4)))
         ->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
@@ -144,16 +144,16 @@ s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     v1 = mUnk_10;
     v2 = -2;
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v6(a1, 1);
+        v1->func_v6(a1, 1);
     }
     v3 = mUnk_10;
     if (v3) {
-        v3->Proc((class CSkyContext *) a1, 1);
+        v3->Proc(a1, 1);
     }
     a1->func_v1(1);
     v4 = mUnk_10;
     if (v4) {
-        ((UnkVirtuals *) v4)->func_v2(a1, 1);
+        v4->func_v2(a1, 1);
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
@@ -189,7 +189,7 @@ void CStaffrollScene::func_ov003_02118b80() {
     struct Unk0200ce64 *v1;
     CSkyState *v3;
 
-    v1 = (Unk0200ce64 *) ((Unk020ab4a0_17 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     G3X_Reset();
     func_0200ce88(v1);
     v1->func_0200cee4((Unk0200d0a8 *) &mUnk_14->mUnk_04);

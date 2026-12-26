@@ -423,7 +423,7 @@ s32 func_ov003_02105250(s32 a0) {
 }
 
 s32 func_ov003_02105274(void) {
-    return (s32) data_ov003_02123148->mUnk_2278 != 0;
+    return data_ov003_02123148->mUnk_2278 != 0;
 }
 
 s32 func_ov003_02105298(void) {

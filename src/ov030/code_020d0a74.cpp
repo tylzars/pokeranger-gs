@@ -289,7 +289,7 @@ void CSignMemoListState::func_v3() {
     s32 v2;
     u32 v7;
 
-    if (((struct Unkov030_020d5e30 *) &data_ov030_020d5e30)->mUnk_90 != 0) {
+    if (data_ov030_020d5e30.mUnk_90 != 0) {
         if (mUnk_1b1f0 >= mUnk_1b1ec) {
             return;
         }
@@ -313,7 +313,7 @@ void CSignMemoListState::func_v4() {
     s32 v1;
 
     v1 = GX_GetVisiblePlane();
-    if (((struct Unkov030_020d5e30 *) &data_ov030_020d5e30)->mUnk_90 != 0) {
+    if (data_ov030_020d5e30.mUnk_90 != 0) {
         v1 &= ~0x18;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208 | 0x8000;
         if (mUnk_1b1f0 < mUnk_1b1ec) {
@@ -348,7 +348,7 @@ void CSignMemoListState::func_ov030_020d1564() {
     mUnk_1ad58.mUnk_00 = t1;
     func_ov030_020d17ac(&mUnk_1ad58, 0x2595, 0x2596, 0x2597);
     func_ov030_020d17f8(&mUnk_1ad58);
-    v1 = ((*(Unkov030_020d1564Y **) &data_ov030_020d5e20)->mUnk_58 & 8) != 0;
+    v1 = ((*&data_ov030_020d5e20)->mUnk_58 & 8) != 0;
     if (v1 == 0) {
         func_ov030_020d2ad0((s32) this, 0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
@@ -356,7 +356,7 @@ void CSignMemoListState::func_ov030_020d1564() {
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_20, 0x2598, 0);
     DC_StoreAll();
-    v2 = ((*(Unkov030_020d1564Y **) &data_ov030_020d5e20)->mUnk_58 & 8) != 0;
+    v2 = ((*&data_ov030_020d5e20)->mUnk_58 & 8) != 0;
     if (v2 == 1) {
         v3 = mUnk_1b1ec;
         v4 = (s16) (v3 & 3) * 6 + 3;
@@ -368,10 +368,10 @@ void CSignMemoListState::func_ov030_020d1564() {
     b0.func_0200a8f0();
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
     b0.mUnk_00 = 1;
-    func_ov030_020d17ac((struct Unk0200a910 *) &b0, 0x2599, 0x259a, 0x259b);
+    func_ov030_020d17ac(&b0, 0x2599, 0x259a, 0x259b);
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
-    func_ov030_020d1840((struct Unk0200a910 *) &b0);
+    func_ov030_020d1840(&b0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x259d, 0);
     DC_StoreAll();
     b0.func_0200a988(0, 0x800, 0);
@@ -548,7 +548,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
             v4 = data_020bd32c.func_0205e3b0();
         }
         v2 = v1
-                 ->func_0200918c(0x100010c, ((Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(v4))->mUnk_2e);
+                 ->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
         mUnk_1ad0c.func_v7(2, 0);
         func_02006448((s8 *) v2, v5, -1);
         mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);

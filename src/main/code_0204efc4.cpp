@@ -8,7 +8,7 @@ UnkStruct_020bd2ac::~UnkStruct_020bd2ac() {}
 
 struct Unk0204efdc *UnkStruct_020bd2ac::func_0204efcc(s32 a1) {
     mUnk_00 = a1;
-    return ((struct Unk0204efdc *) this);
+    return this;
 }
 
 s32 UnkStruct_020bd2ac::func_0204efd4() {

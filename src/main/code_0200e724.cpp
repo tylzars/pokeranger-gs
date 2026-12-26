@@ -68,7 +68,7 @@ s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, 
 
     v1 = (*(FN ***) &data_020aa2d4);
     CBinaryFile sp18;
-    ((CBinaryFileLoadManage *) ((*(FN ***) &data_020aa2d4)))
+    (((*&data_020aa2d4)))
         ->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     ((UnkVirtuals *) v1)->func_v0(&sp18, a1, 0, 1);
     v2 = func_0200feac((s32) sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);

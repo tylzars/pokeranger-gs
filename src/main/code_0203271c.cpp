@@ -103,7 +103,7 @@ void CEnvEffectGimickStorm::func_v8(u32 a1) {
     v1 = mUnk_ec;
     switch (v1) {
         case 1:
-            ((UnkVirtuals *) this)->func_v19();
+            this->func_v19();
             break;
         case 2:
             func_0203271c();
@@ -152,12 +152,12 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
                 mUnk_a8.mUnk_18 = v4;
             }
             func_020292c4(&mUnk_a8);
-            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+            MI_SendGXCommand(3, mUnk_1c, mUnk_24);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = v3->mUnk_10;
             G3_Scale(v3->mUnk_0c, v7, 0x1000);
-            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             G3_PopMtx(1);
             v3++;
             v2++;

@@ -30,8 +30,8 @@ CIrqControl::~CIrqControl() {}
 void CIrqControl::func_02001e10() {
     u16 r6old = reg_OS_IME;
     reg_OS_IME = 1;
-    func_02001e44((s32) ((s32 *) this), (s32) 0);
-    func_02001e7c((s32) ((s32 *) this), (s32) 0);
+    func_02001e44((s32) this, (s32) 0);
+    func_02001e7c((s32) this, (s32) 0);
 }
 
 void func_02001e44(s32 a0, s32 a1) {

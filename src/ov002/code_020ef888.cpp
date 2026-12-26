@@ -20,13 +20,13 @@
 CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch() {}
 
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) this;
+    CFieldTargetObject *obj = this;
     obj->CFieldActor::func_v2(a1);
     obj->func_v30(a1);
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) this;
+    CFieldTargetObject *obj = this;
     if (obj->CFieldTargetObject::func_v30(a1) != 0) {
         if (obj->mUnk_04_0 != 0) {
             obj->mUnk_850 = obj->mUnk_850 & ~2;
@@ -38,20 +38,20 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 a1) {
-    return ((CFieldTargetObject *) ((struct Unkov002_020eddf0Z **) this))->CFieldTargetObject::func_v33(0x1e9) != 0;
+    return (this)->CFieldTargetObject::func_v33(0x1e9) != 0;
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 a1) {
-    return ((CFieldTargetObject *) ((struct Unkov002_020ede30Z **) this))->CFieldTargetObject::func_v34(-1) != 0;
+    return (this)->CFieldTargetObject::func_v34(-1) != 0;
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 a1) {
-    return ((CFieldTargetObject *) ((struct Unkov002_020ede70Z **) this))->CFieldTargetObject::func_v35(-1) != 0;
+    return (this)->CFieldTargetObject::func_v35(-1) != 0;
 }
 
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(void *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
-    CFieldTargetObject *obj = (CFieldTargetObject *) ((struct Unkov002_020ef988B **) this);
+    CFieldTargetObject *obj = this;
     if (a2 == obj->func_v52()) {
         return;
     }
@@ -144,7 +144,7 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
 }
 
 void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) this;
+    CFieldTargetObject *obj = this;
     CActor *v1;
     CActor *v2;
 

@@ -65,7 +65,7 @@ struct Unkov003_020fada0 {
 CCaptureRewardState::CCaptureRewardState() {}
 
 void CCaptureRewardState::Init(CCaptureContext *a1) {
-    CCaptureRewardState *a0 = (CCaptureRewardState *) this;
+    CCaptureRewardState *a0 = this;
     a0->mUnk_0c = 0;
     a0->mUnk_08 = 0;
     data_020b617c.func_02021d6c(0x58);
@@ -95,7 +95,7 @@ s32 func_ov003_020fafd8(Unkov003_020fafd8 *a0, CCaptureContext *a1) {
             break;
         case 1:
             if (data_020b61b0.func_02022664(0) == 0) {
-                ((CCaptureContext *) a1)->func_ov003_020d3d80(7);
+                a1->func_ov003_020d3d80(7);
                 return 1;
             }
             break;

@@ -40,7 +40,7 @@ void CCaptureUpperPokemonScreen::func_v4() {
     mUnk_14 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000109);
     mUnk_18 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x100003d);
     (&mUnk_54)->func_0201620c(
-        1, ((CCaptureContext *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00)->func_ov003_020d4088());
+        1, ((*&data_ov003_0211e224).mUnk_00)->func_ov003_020d4088());
     mUnk_23e0 = 0;
 }
 
@@ -68,7 +68,7 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
             a0->mUnk_10->func_0200937c() != 0 && a0->mUnk_14->func_0200937c() != 0 &&
             a0->mUnk_18->func_0200937c() != 0) {
             func_020601d4((s32 *) &a0->mUnk_1c, (void *) &a0->mUnk_54);
-            ((UnkStruct_020601cc *) &a0->mUnk_1c)->func_0206038c();
+            a0->mUnk_1c.func_0206038c();
             a0->mUnk_23e0 = 1;
         }
         return 0;
@@ -295,7 +295,7 @@ s32 CCaptureUpperPartyScreen::func_v5() {
 
 void CCaptureUpperPartyScreen::func_v6() {
     func_02060010((u8 *) &mUnk_08);
-    ((UnkStruct_02016094 *) &mUnk_15c)->func_02017d5c();
+    mUnk_15c.func_02017d5c();
 }
 
 s32 CCaptureUpperPartyScreen::func_v7() {
@@ -504,7 +504,7 @@ void func_ov003_020da43c(Unkov003_020da43c *a0) {
     data_020b617c.func_02021d6c(0xbc);
     func_ov003_020daef8((Unkov003_020daef8X *) &a0->mUnk_04);
     func_ov003_020daff8((Unkov003_020daff8W *) &a0->mUnk_04);
-    ((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c)->func_ov003_020dc34c();
-    ((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c)->func_ov003_020dc364();
+    a0->mUnk_04.mUnk_160c.func_ov003_020dc34c();
+    a0->mUnk_04.mUnk_160c.func_ov003_020dc364();
     a0->mUnk_04.mUnk_17f8 = a0->mUnk_04.mUnk_17f8 | 1;
 }

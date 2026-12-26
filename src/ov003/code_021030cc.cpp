@@ -109,7 +109,7 @@ s32 func_ov003_021031a8(struct UnkS32x7 *a0) {
     v1 = a0->mUnk_04 * 0x1000;
     v2 = a0->mUnk_08 * 0x1000;
     v3 = -(a0->mUnk_0c * 0x1000);
-    v4 = (CSkyActor *) (func_ov003_0210227c(a0->mUnk_00));
+    v4 = (func_ov003_0210227c(a0->mUnk_00));
     if (v4) {
         v4->func_v9(v1, v2);
         func_ov003_021031a8_setPos(v4, func_ov003_021031a8_pos(v4, v1 - 0x80000, 0x60000 - v2, v3));
@@ -161,7 +161,7 @@ struct Unkov003_02123148_12 {
 s32 func_ov003_0210333c(s32 *a0) {
     CSkyActor *v1;
 
-    v1 = (CSkyActor *) func_ov003_0210227c(*a0);
+    v1 = func_ov003_0210227c(*a0);
     if (v1) {
         if ((*(Unkov003_02123148_12 *) &data_ov003_02123148).mUnk_00->mUnk_2250 != 0) {
             return -v1->mUnk_1dc.z >> 0xc;
@@ -176,7 +176,7 @@ s32 func_ov003_02103380(UnkS32x2 *a0) {
     CSkyActor *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (CSkyActor *) (func_ov003_0210227c(a0->mUnk_00));
+    v2 = (func_ov003_0210227c(a0->mUnk_00));
     if (v2) {
         v2->func_v5(v1, 1);
     }
@@ -236,7 +236,7 @@ s32 func_ov003_021034a0(s32 *a0) {
 s32 func_ov003_021034c8(UnkS32x7 *a0, s32 a1) {
     CSkyActor *v1;
 
-    v1 = (CSkyActor *) func_ov003_0210227c(a0->mUnk_00);
+    v1 = func_ov003_0210227c(a0->mUnk_00);
     if (!v1) {
         return 0;
     }
@@ -292,7 +292,7 @@ s32 func_ov003_021035d8(s32 *a0) {
 
     v1 = func_ov003_0210227c(*a0);
     if (v1 && (v1->mUnk_1e8 & 1) != 0) {
-        func_ov003_021113a4((CSkyActor *) v1);
+        func_ov003_021113a4(v1);
         v1->mUnk_1d4 = 1;
     }
     return 0;
@@ -310,7 +310,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = (CSkyActor *) (func_ov003_0210227c(v1));
+    v4 = (func_ov003_0210227c(v1));
     if (v4) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (Unkov003_0210360cZ *) (v4->func_v11());
@@ -388,7 +388,7 @@ s32 func_ov003_02103758(struct UnkS32x7 *a0) {
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08 * 0x1000;
     v3 = a0->mUnk_0c;
-    v4 = (CSkyActor *) (func_ov003_0210227c(a0->mUnk_00));
+    v4 = (func_ov003_0210227c(a0->mUnk_00));
     if (v4) {
         v5 = v1 * 0x2200;
         spc.x = v5 / 0x100 - 0x1100 << 0xc;
@@ -635,7 +635,7 @@ s32 func_ov003_02103b8c(s32 *a0) {
 
     v1 = func_ov003_0210227c(*a0);
     if (v1) {
-        func_ov003_021113a4((CSkyActor *) v1);
+        func_ov003_021113a4(v1);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1e8 = (v1->mUnk_1e8 & ~8) | 0x10000;
     }
@@ -669,7 +669,7 @@ s32 func_ov003_02103c0c(UnkS32x7 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2) {
-        ((CSkyShadow *) ((&v2->mUnk_a30)))->func_ov003_0210b4e0(v1);
+        (((&v2->mUnk_a30)))->func_ov003_0210b4e0(v1);
     }
     return 0;
 }
@@ -687,7 +687,7 @@ s32 func_ov003_02103c38(struct UnkS32x7 *a0) {
     sp0.mUnk_00 = a0->mUnk_04 << 0xc;
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_0c;
-    v4 = (CSkyActor *) func_ov003_0210227c(v1);
+    v4 = func_ov003_0210227c(v1);
     if (v4) {
         func_ov003_021008d8((Unkov003_02100394 *) v4->mUnk_1d8, (UnkS32x6 *) &sp0, v3, (Unk0207178c *) &sp14);
         func_ov003_021031a8_setPos(v4, sp14);

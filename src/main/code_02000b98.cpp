@@ -79,7 +79,7 @@ s32 CHeap::func_v0(u8 *a1, s32 a2) {
     NNSiFndHeapHead *v1;
 
     func_02000dec();
-    v1 = (NNSiFndHeapHead *) NNS_FndCreateExpHeapEx(a1, a2, 1);
+    v1 = NNS_FndCreateExpHeapEx(a1, a2, 1);
     mUnk_04 = v1;
     if (v1 == 0) {
         return 0;
@@ -136,7 +136,7 @@ s32 CHeap::func_02000e94() {
     if (v1 == 0) {
         return 0;
     }
-    return (s32) NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) v1);
+    return NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) v1);
 }
 
 s32 CHeap::func_02000eb0() {
@@ -150,7 +150,7 @@ s32 CHeap::func_02000eb8(s32 a1) {
     if (v1 == 0) {
         return 0;
     }
-    return (s32) NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) v1, (u16) (u16) a1);
+    return NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) v1, (u16) (u16) a1);
 }
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
@@ -169,11 +169,11 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
     } else {
         v2 = 0;
     }
-    if (v2 != 0 && ((CHeap *) v1)->func_02000e38(a1) != 0) {
+    if (v2 != 0 && v1->func_02000e38(a1) != 0) {
         return 1;
     }
     for (v3 = 0; v3 < 3; v3++) {
-        if (((CHeap *) a0->mUnk_00[v3])->func_02000e38(a1) != 0) {
+        if (a0->mUnk_00[v3]->func_02000e38(a1) != 0) {
             return 1;
         }
     }
@@ -183,7 +183,7 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
 s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = ((this))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -193,7 +193,7 @@ s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
 s32 Unk020011cc::func_02000f98(s32 a1) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = ((this))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -224,7 +224,7 @@ s32 Unk020011cc::func_02000ff0(s32 a1) {
 s32 Unk020011cc::func_02001018(s32 a1) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = ((this))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -260,7 +260,7 @@ s32 Unk020011cc::func_02001068() {
     v1 = 1;
     v2 = 0;
     do {
-        v3 = ((CHeap *) a0->mUnk_00[v2])->func_02000eb0();
+        v3 = a0->mUnk_00[v2]->func_02000eb0();
         v2++;
         v1 &= v3;
     } while (v2 < 4);
@@ -401,8 +401,8 @@ Unk02001420::~Unk02001420() {}
 
 void UnkStruct_020aa0f4::func_02001474() {
     struct Unk02001420 *a0 = (struct Unk02001420 *) this;
-    ((CPadKey *) &a0->mUnk_00)->func_02001294();
-    ((CPadKey *) &a0->mUnk_30)->func_02001294();
+    a0->mUnk_00.func_02001294();
+    a0->mUnk_30.func_02001294();
 }
 
 UnkStruct_020aa0f4 *UnkStruct_020aa0f4::func_0200148c() {

@@ -845,7 +845,7 @@ void CPlayerGauge::func_0205a2a8(s32 a1, s32 a2) {
     } else {
         mUnk_163c = (v5 << 0xc) / v4;
     }
-    ((UnkStruct_0205aec4 *) &mUnk_1670)->func_0205b2d0(mUnk_1644, 1);
+    mUnk_1670.func_0205b2d0(mUnk_1644, 1);
 }
 
 void func_0205a38c(struct Unk0205a38cZ *a0, s32 a1) {
@@ -877,18 +877,18 @@ void CPlayerGauge::func_0205a400(s32 a1) {
     UnkStruct_020596a0B *v7;
 
     mUnk_1608 = a1;
-    v1 = (s32) a1 + 5;
+    v1 = a1 + 5;
     mUnk_14[0].mUnk_130 = v1;
-    mUnk_14[1].mUnk_130 = (s32) a1 + 1;
-    mUnk_14[2].mUnk_130 = (s32) a1 + 2;
-    mUnk_14[3].mUnk_130 = (s32) a1 + 3;
-    mUnk_14[4].mUnk_130 = (s32) a1 + 4;
-    v2 = (s32) a1 + 6;
+    mUnk_14[1].mUnk_130 = a1 + 1;
+    mUnk_14[2].mUnk_130 = a1 + 2;
+    mUnk_14[3].mUnk_130 = a1 + 3;
+    mUnk_14[4].mUnk_130 = a1 + 4;
+    v2 = a1 + 6;
     mUnk_14[7].mUnk_130 = v2;
-    mUnk_14[5].mUnk_130 = (s32) a1 + 7;
-    mUnk_14[8].mUnk_130 = (s32) a1 + 8;
-    v3 = (s32) a1 + 0xa;
-    mUnk_14[6].mUnk_130 = (s32) a1 + 9;
+    mUnk_14[5].mUnk_130 = a1 + 7;
+    mUnk_14[8].mUnk_130 = a1 + 8;
+    v3 = a1 + 0xa;
+    mUnk_14[6].mUnk_130 = a1 + 9;
     mUnk_14[9].mUnk_130 = v3;
     func_0205b294((struct Unk0205b294 *) &mUnk_1670, v3);
     func_0205b294((struct Unk0205b294 *) &mUnk_1c44, (a1 + 0xa));

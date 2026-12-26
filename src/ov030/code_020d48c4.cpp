@@ -38,13 +38,13 @@ CSignMemoRegisterState data_ov030_020f3678;
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
 void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
-    struct Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
+    struct Unkov030_020d05e0 *a1 = param_1;
     CActor *v2;
 
-    CSignMemoInputState::func_v0((Unkov030_020d05e0 *) a1);
+    CSignMemoInputState::func_v0(a1);
     a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
     data_020bd32c.func_0205c43c((s32) 0xf,
-                                (s32) data_ov030_020d5ed0.func_ov030_020d0a58((s32) a1->mUnk_9c));
+                                data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
     v2 = mUnk_10.func_02012dd0(1);
     v2->func_v7();
     func_ov030_020d4cf4((s32) this);
@@ -64,7 +64,7 @@ struct Unkov030_020d4990S {
 };
 
 void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
-    struct Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
+    struct Unkov030_020d05e0 *a1 = param_1;
     class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
@@ -81,8 +81,8 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v14;
     s32 v15;
 
-    v1 = (UnkStruct_020b61b0 *) ((u8 *) &data_020b61b0);
-    CSignMemoInputState::func_v1((Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
+    v1 = &data_020b61b0;
+    CSignMemoInputState::func_v1((a1), a2);
     v2 = mUnk_04;
     switch (v2) {
         case 5:
@@ -91,7 +91,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b6d20.func_0203f0f0(a1->mUnk_9c, 0);
-            v4 = (*(Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
+            v4 = (*&data_020b6d20).mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
             mUnk_40.mUnk_c08 = v4;
             func_ov030_020d5088((Unkov030_020d5088 *) &mUnk_40);
@@ -111,7 +111,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             v7 = mUnk_10.func_02012dd0(1);
             v7->func_v7();
             func_v14();
-            ((UnkStruct_0201fd68 *) mUnk_0c)->func_02020abc();
+            mUnk_0c->func_02020abc();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
             v1->func_020224f0(0, 0xf, 2);
@@ -125,7 +125,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             }
             v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
             if (v9 > 0) {
-                data_020b4da4.func_0201df04(0, ((Unkov030_020d4990S *) data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                data_020b4da4.func_0201df04(0, (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
                 data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 data_020b4da4.func_0201cccc(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
@@ -143,8 +143,8 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b4da4.func_0201cec8();
-            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-            ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            ((v1))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+            ((v1))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_04 = 6;
             return;
         case 6:
@@ -164,7 +164,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
 
 s32 CSignMemoRegisterState::func_v8(Unkov030_020d4494B *a1) {
     mUnk_0c->func_02020bc8();
-    return mUnk_3c == ((Unkov030_020d4cbcB *) a1)->mUnk_9c;
+    return mUnk_3c == a1->mUnk_9c;
 }
 
 void CSignMemoRegisterState::func_v3() {
@@ -186,7 +186,7 @@ void func_ov030_020d4cf4(s32 a0) {
     b0.func_0200aa00(0, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
     b0.mUnk_00 = 5;
-    v1 = data_ov030_020d5ed0.func_ov030_020d0a00((*(Unkov030_020d5e30 *) &data_ov030_020d5e30).mUnk_9c);
+    v1 = data_ov030_020d5ed0.func_ov030_020d0a00((*&data_ov030_020d5e30).mUnk_9c);
     if (v1 > 0) {
         b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
         b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);

@@ -85,7 +85,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     struct Unkov003_020f8eacX *v15;
 
     struct Unk0200a910 b0;
-    func_0200a894((Unk0200a910 *) &b0);
+    func_0200a894(&b0);
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_04, 0x2546, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x2548, 0);
@@ -98,10 +98,10 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     func_0200abb8((s32) this);
-    func_0200b0dc((void *) &mUnk_00.mUnk_38, 0x254a);
-    func_0200b0dc((void *) &mUnk_00.mUnk_54, 0x2549);
-    func_0200b0dc((void *) this, 0x254b);
-    func_0200b0dc((void *) &mUnk_00.mUnk_1c, 0x254c);
+    func_0200b0dc(&mUnk_00.mUnk_38, 0x254a);
+    func_0200b0dc(&mUnk_00.mUnk_54, 0x2549);
+    func_0200b0dc(this, 0x254b);
+    func_0200b0dc(&mUnk_00.mUnk_1c, 0x254c);
     DC_StoreAll();
     func_0200ac1c((UnkStruct_0200ab40 *) this, 0, 0, 0x4000, 0);
     v1 = (Unkov003_020f8eacS **) data_020b99f8;
@@ -116,12 +116,12 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
         }
         v5 -= 0x20;
     }
-    func_0200abe0((void *) this);
+    func_0200abe0(this);
     func_0200abec((s32) this);
     for (v7 = 0; v7 < 3; v7++) {
-        func_0200b29c((CG2DCell *) &mUnk_78[v7]);
+        func_0200b29c(&mUnk_78[v7]);
         mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;
-        func_0200b874((CG2DCell *) &mUnk_78[v7], 0);
+        func_0200b874(&mUnk_78[v7], 0);
     }
     v10 = &mUnk_210;
     v10->func_v2(3);
@@ -130,7 +130,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     v13 = 0x10c;
     v14 = 0x60;
     for (v11 = 0; v11 < 3; v11++) {
-        func_02006de4((void *) &mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf,
+        func_02006de4(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf,
                       0x1000115, 0, 0);
         v12 += ((Unkov003_020f8eacU *) mUnk_210.mUnk_0c)->mUnk_0c[v11].mUnk_00;
         v15 = &((Unkov003_020f8eacW *) mUnk_210.mUnk_08)->mUnk_00[v11];
@@ -194,7 +194,7 @@ s32 Unkov003_020f8eacT::func_ov003_020f928c() {
 }
 
 CG2DCell *Unkov003_020f8eacT::func_ov003_020f9294(s32 a1) {
-    return (CG2DCell *) &mUnk_78[a1];
+    return &mUnk_78[a1];
 }
 
 extern u8 data_ov003_0211c1b0[];
@@ -204,7 +204,7 @@ void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     COBJText *v2;
     u8 spc[72];
 
-    v1 = (void *) data_020b99f8->func_020445fc(a2);
+    v1 = data_020b99f8->func_020445fc(a2);
     OS_SPrintf((char *) spc, (const char *) data_ov003_0211c1b0, v1, (s32) data_020aa770.func_0200918c(0x1000001, 1));
     v2 = &mUnk_210;
     v2->func_v3(a1, 0x70, 0, 1, spc, 1);
@@ -228,7 +228,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     v2 = v1->mUnk_08;
     ((CBinaryFileLoadManage *) v1)->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
-    if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
+    if (func_ov003_020d40cc(a1) != 0) {
         func_0201da34((s32) &data_020b4da4);
     }
     mUnk_68 = GX_GetVisiblePlane();
@@ -241,7 +241,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     func_ov003_020f9aec(a1);
     func_ov003_020f9fd4((Unkov003_020f93e4Y *) a1);
     data_020aa2d4->func_02002960(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
-    G2x_SetBlendAlpha_((vu16 *) &reg_G2_BLDCNT, 1, 3, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
@@ -280,7 +280,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         data_020b4da4.Init(1, 2, 1);
     }
-    func_02009e60((u8 *) b32);
+    func_02009e60(b32);
 }
 
 struct Unkov003_020f967cZ;
@@ -307,7 +307,7 @@ static inline s32 done967c(Unkov003_020f967cY *p) {
     return p->mUnk_24 == 0;
 }
 void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
-    CCaptureContext *p1 = (CCaptureContext *) a1;
+    CCaptureContext *p1 = a1;
     s32 v2;
     s32 v3;
     struct Unkov003_020f967cY *v4;
@@ -348,7 +348,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
         case 2:
             if (((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_a8 >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(0)))->func_v6();
+                ((func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
                 ((Unkov003_020f967cY *) func_02012dd0(0))->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, 3);
@@ -357,9 +357,9 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             }
             break;
         case 3:
-            if (((CActor *) ((Unkov003_020f967cY *) func_02012dd0(0)))->func_v13() == 0) {
-                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(1)))->func_v6();
-                ((Unkov003_020f967cY *) func_02012dd0(1))->mUnk_13c = 0x1f;
+            if (((func_02012dd0(0)))->func_v13() == 0) {
+                ((func_02012dd0(1)))->func_v6();
+                (func_02012dd0(1))->mUnk_13c = 0x1f;
                 mUnk_06 = 0;
                 CCaptureState::mUnk_04 = 5;
                 mUnk_06 = 0;
@@ -371,11 +371,11 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(1)))->func_v7();
+                ((func_02012dd0(1)))->func_v7();
                 CCaptureState::mUnk_04 = 6;
                 mUnk_06 = v10;
             }
-            ((Unkov003_020f967cY *) func_02012dd0(1))->mUnk_13c = v10;
+            (func_02012dd0(1))->mUnk_13c = v10;
             break;
         case 6:
             if (done967c((Unkov003_020f967cY *) func_02012dd0(2)) == 1) {
@@ -386,14 +386,14 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
         case 7:
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 > 9) {
-                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 8, 2);
+                ((&data_020b61b0))->func_02022538(0, 8, 2);
                 CCaptureState::CCaptureState::mUnk_04 = 8;
                 mUnk_06 = 0;
             }
             break;
         case 8:
             if (data_020b61b0.func_02022664(0) == 0) {
-                ((CCaptureContext *) p1)->func_ov003_020d3d80(1);
+                p1->func_ov003_020d3d80(1);
             }
             break;
     }
@@ -449,9 +449,9 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     data_020aa770.func_0200910c(0x100010c);
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
     a = new CBGText;
-    ((CBGText *) a)->func_02006544(2, 1, 3);
+    a->func_02006544(2, 1, 3);
     a->func_v2(1);
-    ((CBGText *) a)->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
+    a->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
     c = data_020bd37c.func_0205f25c(((struct Unkov003_020f0fa4Z *) b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
     g = &data_020aa770;
@@ -536,7 +536,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_28, 8);
     CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
-        ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934(NULL, 1);
+        ((&(CActorManage &) *this))->func_02012934(NULL, 1);
     }
     b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(0)->func_02010668(b, 0);
@@ -629,6 +629,6 @@ void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
     reg_G3_VTX_XY = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
     G3_End();
     if (a1 != 0) {
-        ((UnkStruct_020a29a4B *) a1)->func_v0();
+        a1->func_v0();
     }
 }

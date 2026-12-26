@@ -62,7 +62,7 @@ void CSkyExitState::func_v0(CStaffrollContext *a1) {
 }
 
 void CSkyExitState::Proc(class CSkyContext *a1, s32 a2) {
-    CSkyContext *ctx = (CSkyContext *) a1;
+    CSkyContext *ctx = a1;
     s32 v1;
 
     if (data_020b61b0.func_02022664(0) != 0) {

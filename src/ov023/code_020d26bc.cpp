@@ -41,21 +41,21 @@ void CWaterEventState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
         case 1:
             break;
         case 0:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) != 2) {
                 return;
             }
             p1->mUnk_1850 = 1;
             break;
         case 2:
         case 4:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) != 2) {
                 return;
             }
-            func_ov023_020d0ff8((Unkov023_020d0ff8 *) p1);
+            func_ov023_020d0ff8(p1);
             p1->mUnk_1850 = 3;
             break;
         case 3:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) == 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) == 2) {
                 p1->mUnk_1850 = 4;
             }
             break;
@@ -84,9 +84,9 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     ((CBGText *) &mUnk_1dc)->func_02006544(1, 2, 5);
     ((CBGText *) &mUnk_1dc)->func_v2(1);
     ((CBGText *) &mUnk_1dc)->func_02006818(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
-    ((CBGText *) &mUnk_1dc[1])->func_02006544(2, 4, 6);
-    ((CBGText *) &mUnk_1dc[1])->func_v2(1);
-    ((CBGText *) &mUnk_1dc[1])->func_02006818(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
+    mUnk_1dc[1].func_02006544(2, 4, 6);
+    mUnk_1dc[1].func_v2(1);
+    mUnk_1dc[1].func_02006818(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
     func_02008fb8(&data_020aa750, 0x1000114);
     v1 = &data_020aa770;
     if (a1->mUnk_185c == 0) {
@@ -122,7 +122,7 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
 struct Unk02008fb8B;
 
 void CWaterInfoState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
-    struct Unkov023_020d2654 *p1 = (Unkov023_020d2654 *) a1;
+    struct Unkov023_020d2654 *p1 = a1;
     CTouchPanel *v1;
     s32 v2;
     s32 v3;

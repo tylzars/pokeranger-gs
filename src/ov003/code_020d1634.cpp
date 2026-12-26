@@ -57,7 +57,7 @@ s32 func_ov003_020d1670(s32 a0) {
     s32 v1;
     Unk02012f04_2 b0;
 
-    func_02012f04(&b0, (CActorManage *) &data_ov003_02122174);
+    func_02012f04(&b0, &data_ov003_02122174);
     v1 = 0;
     v2 = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&b0);
     if (v2) {
@@ -147,7 +147,7 @@ s32 func_ov003_020d1824(s32 a0) {
 
 void func_ov003_020d185c(struct Unkov003_0211e14c *a0, s32 a1) {
     if (a0->mUnk_00 != 0) {
-        func_ov003_020d188c((struct Unkov003_0211e14c *) a0);
+        func_ov003_020d188c(a0);
     }
     a0->mUnk_00 = func_020010ec(a1, 4);
     a0->mUnk_04 = a1;

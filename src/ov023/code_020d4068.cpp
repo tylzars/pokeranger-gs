@@ -53,14 +53,14 @@ s32 CWaterShotObjectManage::func_ov023_020d40b8() {
             v5 = (CActorEffect *) new CWaterLaser;
             v5->mUnk_08 = v3 | 0x20010000;
         } else {
-            v5 = (CActorEffect *) new CWaterShotObject;
+            v5 = new CWaterShotObject;
             v5->mUnk_08 = v3 | 0x20000000;
         }
         v5->mUnk_128 = 1;
         v7 = v5;
         v5->mUnk_130 = 0x200;
         v7->func_v7();
-        mUnk_08[v3] = (CActor *) v5;
+        mUnk_08[v3] = v5;
         v3++;
         mUnk_0c = mUnk_0c + 1;
         v8 = mUnk_04;

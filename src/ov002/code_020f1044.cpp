@@ -37,7 +37,7 @@ void CFieldTargetObjectStayRock::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0(&sp0, &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }
@@ -91,7 +91,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0(&sp0, &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }
@@ -123,7 +123,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0(&sp0, &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }

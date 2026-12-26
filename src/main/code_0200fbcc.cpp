@@ -235,7 +235,7 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
         do {
             v11 = v10[v9];
             v9++;
-            if (((s32) a2 & v11) != 0) {
+            if ((a2 & v11) != 0) {
                 v2++;
             }
         } while (v9 < v8);
@@ -247,7 +247,7 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
         do {
             v15 = v14[v13].mUnk_00;
             v13++;
-            if (((s32) a2 & v15) != 0) {
+            if ((a2 & v15) != 0) {
                 v5++;
             }
         } while (v13 < v12);
@@ -259,7 +259,7 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
         do {
             v19 = v18[v17].mUnk_00;
             v17++;
-            if (((s32) a2 & v19) != 0) {
+            if ((a2 & v19) != 0) {
                 v6++;
             }
         } while (v17 < v16);

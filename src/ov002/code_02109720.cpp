@@ -81,7 +81,7 @@ void CFieldUpperLobby::func_v3() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x1d);
-    func_02009e60((u8 *) (sp1c));
+    func_02009e60((sp1c));
 }
 
 void CFieldUpperLobby::func_v4() {

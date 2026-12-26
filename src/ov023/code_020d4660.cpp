@@ -217,7 +217,7 @@ void CWaterShotObject::func_ov023_020d48bc() {
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + mUnk_290;
     func_v10(&sp0);
-    ((CWaterShotObject *) this)->func_ov023_020d4bf4();
+    this->func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
         return;
     }
@@ -244,7 +244,7 @@ void CWaterShotObject::func_ov023_020d4968() {
     sp0.mUnk_00 = mUnk_284.mUnk_00 + FX_Mul(mUnk_2a0->mUnk_20, FX_SinIdx(mUnk_280));
     sp0.mUnk_04 = sp0.mUnk_04 + mUnk_290;
     func_v10(&sp0);
-    ((CWaterShotObject *) this)->func_ov023_020d4bf4();
+    this->func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
         return;
     }
@@ -270,7 +270,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + mUnk_290;
     func_v10(&sp0);
-    ((CWaterShotObject *) this)->func_ov023_020d4bf4();
+    this->func_ov023_020d4bf4();
     if ((mUnk_270 & 0x10) != 0) {
         v3 = mUnk_278;
         if (v3 < mUnk_2a0->mUnk_24) {

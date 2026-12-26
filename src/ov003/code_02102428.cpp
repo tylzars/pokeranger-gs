@@ -329,7 +329,7 @@ s32 func_ov003_021024f0(s32 *a0) {
     CSkyContext *v2;
 
     v1 = *a0;
-    v2 = (CSkyContext *) (data_ov003_02123148);
+    v2 = (data_ov003_02123148);
     v2->mUnk_e50 = 0x1a;
     data_020bd518 = v1;
     v2->mUnk_e44 = 6;
@@ -523,7 +523,7 @@ s32 func_ov003_0210291c(UnkS32x7 *a0) {
     v3 = a0->mUnk_08 << 0xc;
     b0.mUnk_00 = a0->mUnk_04 << 0xc;
     b0.mUnk_04 = v3;
-    data_020b6468.func_02025dfc(v1, v2, (void *) &b0);
+    data_020b6468.func_02025dfc(v1, v2, &b0);
     data_020b6468.func_02025e2c(v1, v2, 0xb01);
     return 0;
 }
@@ -532,7 +532,7 @@ s32 func_ov003_02102998(s32 *a0) {
     CSkyContext *v1;
     s32 v3;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v3 = *a0 != 0 ? v1->mUnk_e48 | 4 : v1->mUnk_e48 & ~4;
     v1->mUnk_e48 = v3;
     return 0;
@@ -593,7 +593,7 @@ s32 func_ov003_02102a88(UnkS32x7 *a0) {
     v3 = a0->mUnk_0c;
     if (v1 == 0) {
         v4 = data_020b6468.func_02023648(0xf3);
-        data_020b6468.func_02025dfc(0xf3, v4, (void *) &b0);
+        data_020b6468.func_02025dfc(0xf3, v4, &b0);
         data_020b6468.func_02025e2c(0xf3, v4, v3);
     }
     return 0;
@@ -634,7 +634,7 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     v4 = data_ov003_02123148;
-    v5 = (Unkov003_0210baec *) &v4->mUnk_d24;
+    v5 = &v4->mUnk_d24;
     if (v5 != 0) {
         v5->mUnk_5c.func_ov003_02102180(v1, v2, v3);
     }
@@ -664,7 +664,7 @@ s32 func_ov003_02102c24(void) {
 s32 func_ov003_02102c3c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~8;
     return 0;
 }
@@ -672,7 +672,7 @@ s32 func_ov003_02102c3c(void) {
 s32 func_ov003_02102c5c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~0x10;
     return 0;
 }
@@ -680,7 +680,7 @@ s32 func_ov003_02102c5c(void) {
 s32 func_ov003_02102c7c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~0x20;
     return 0;
 }
@@ -688,7 +688,7 @@ s32 func_ov003_02102c7c(void) {
 s32 func_ov003_02102c9c(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 8;
     return 0;
 }
@@ -696,7 +696,7 @@ s32 func_ov003_02102c9c(void) {
 s32 func_ov003_02102cbc(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x10;
     return 0;
 }
@@ -704,7 +704,7 @@ s32 func_ov003_02102cbc(void) {
 s32 func_ov003_02102cdc(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x20;
     return 0;
 }
@@ -714,7 +714,7 @@ s32 func_ov003_02102cfc(s32 *a0) {
     s32 v2;
 
     v2 = *a0;
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x40;
     v1->mUnk_2280 = v2;
     return 0;
@@ -723,7 +723,7 @@ s32 func_ov003_02102cfc(s32 *a0) {
 s32 func_ov003_02102d28(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~0x40;
     return 0;
 }
@@ -762,8 +762,8 @@ s32 func_ov003_02102dcc(s32 *a0) {
 
     v1 = *a0 & 0xff;
     v2 = &data_020bd32c;
-    for (v3 = 0; v3 < ((Unk020bd32c *) v2)->func_0205dd9c(); v3++) {
-        if (v1 == ((Unk020bd32c *) v2)->func_0205de10(v3)) {
+    for (v3 = 0; v3 < v2->func_0205dd9c(); v3++) {
+        if (v1 == v2->func_0205de10(v3)) {
             return 1;
         }
     }
@@ -791,7 +791,7 @@ s32 func_ov003_02102e44(s32 *a0) {
 s32 func_ov003_02102e78(void) {
     CSkyContext *v1;
 
-    v1 = (CSkyContext *) (data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 & ~0x400;
     return 0;
 }
@@ -811,7 +811,7 @@ s32 func_ov003_02102ed0(void) {
     Unkov003_020e45d8 *v2;
 
     v1 = 0;
-    v2 = (Unkov003_020e45d8 *) (data_ov003_0211e230);
+    v2 = (data_ov003_0211e230);
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
         if (!v3 || v3->mUnk_159 != 1) {
@@ -845,7 +845,7 @@ s32 func_ov003_02102f1c(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_02102f64(UnkS32x7 *a0) {
-    ((CSkyContext *) data_ov003_02123148)->func_ov003_02101d48(a0->mUnk_00);
+    data_ov003_02123148->func_ov003_02101d48(a0->mUnk_00);
     return 0;
 }
 
@@ -860,7 +860,7 @@ s32 func_ov003_02102f88(UnkS32x7 *a0) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
         b0.z = v2->mUnk_1dc.z;
-        func_ov003_02111408(v2, (Vec3 *) &b0, v1);
+        func_ov003_02111408(v2, &b0, v1);
     }
     return 0;
 }

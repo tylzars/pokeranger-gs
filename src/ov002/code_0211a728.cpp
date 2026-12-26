@@ -48,8 +48,8 @@ s32 func_ov002_0211a728(s32 *a0) {
     data_020b797c.mUnk_142 = data_020b797c.mUnk_142 | 1;
     v3 = ((&data_020bd32c));
     if (v2) {
-        ((Unk020bd32c *) v3)->func_0205c4b0(0, -1);
-        ((Unk020bd32c *) v3)->func_0205c4b0(1, (s16) *a0);
+        v3->func_0205c4b0(0, -1);
+        v3->func_0205c4b0(1, (s16) *a0);
         data_ov002_02128c10.func_ov002_020e2fb0();
         v2->mUnk_1f24 = v2->mUnk_1f24 & ~3;
         v2->mUnk_22fc.mUnk_30 = *a0;
@@ -121,7 +121,7 @@ s32 func_ov002_0211a8c4(s32 *a0) {
     v4 = &data_020bd32c;
     if (v2) {
         v4->func_0205c3a4_inline()->mUnk_32 = v1;
-        ((Unk020bd32c *) v4)->func_0205c4b0(0, (s16) v3);
+        v4->func_0205c4b0(0, (s16) v3);
         if (v2->mUnk_1f2c < 0) {
             v2->mUnk_1f2c = 0x33;
         }
@@ -228,7 +228,7 @@ s32 func_ov002_0211ab24(void) {
         }
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
-        func_ov002_020da1d0((CFieldContext *) v1);
+        func_ov002_020da1d0(v1);
         func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
         data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
         v4 = v1->mUnk_12c;
@@ -238,7 +238,7 @@ s32 func_ov002_0211ab24(void) {
         }
         v2->mUnk_828 = 0;
         data_020b617c.func_02021bb4();
-        if ((s32) data_020b617c.func_02021af8() != 0) {
+        if (data_020b617c.func_02021af8() != 0) {
             data_020b617c.func_02021a8c();
             data_020b617c.func_02021ac8(0);
         } else {
@@ -246,7 +246,7 @@ s32 func_ov002_0211ab24(void) {
             data_020b617c.func_02021900(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        ((UnkStruct_020d3894 *) &v1->mUnk_b0)->func_ov002_020d3bc8();
+        v1->mUnk_b0.func_ov002_020d3bc8();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
         v1->mUnk_2184->func_0205a4f4(0);
@@ -287,12 +287,12 @@ s32 func_ov002_0211ad20(void) {
         }
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
-        if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580((s32) 0) == 1 &&
-            !func_ov002_0211ad20_inline(*(CBinaryFileLoadManage **) &data_020aa2d4)) {
-            v6 = (CBinaryFileLoadManage *) data_020aa2d4;
+        if (((&data_020b61b0))->func_02022580((s32) 0) == 1 &&
+            !func_ov002_0211ad20_inline(*&data_020aa2d4)) {
+            v6 = data_020aa2d4;
             v7 = v6->mUnk_08;
             (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
-            func_ov002_020da1d0((CFieldContext *) v1);
+            func_ov002_020da1d0(v1);
             func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
             data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
             v8 = v1->mUnk_12c;
@@ -300,15 +300,15 @@ s32 func_ov002_0211ad20(void) {
                 v9 = v1->func_v11(-1);
                 v8->func_v10(v9->func_v11());
             }
-            ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
+            (((*&data_020aa2d4)))
                 ->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
         } else {
-            func_ov002_020da258((CFieldContext *) v1);
+            func_ov002_020da258(v1);
             data_ov002_0212cfa0 = 1;
         }
         v2->mUnk_828 = 0;
         data_020b617c.func_02021bb4();
-        if ((s32) data_020b617c.func_02021af8() != 0) {
+        if (data_020b617c.func_02021af8() != 0) {
             data_020b617c.func_02021a8c();
             data_020b617c.func_02021ac8(0);
         } else {
@@ -316,7 +316,7 @@ s32 func_ov002_0211ad20(void) {
             data_020b617c.func_02021900(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        ((UnkStruct_020d3894 *) &v1->mUnk_b0)->func_ov002_020d3bc8();
+        v1->mUnk_b0.func_ov002_020d3bc8();
         *(volatile s32 *) &v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
         v1->mUnk_2184->func_0205a4f4(0);
@@ -332,7 +332,7 @@ s32 func_ov002_0211afcc(void) {
     CFieldPlayer *v5;
 
     v1 = data_ov002_021260e0->func_ov002_020da304();
-    if (v1 == 0 && (*(s32 *) &data_ov002_0212cfa0) != 0) {
+    if (v1 == 0 && (*&data_ov002_0212cfa0) != 0) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
         func_ov002_020ea78c(&data_ov002_0212981c, v3->func_v11());
@@ -342,7 +342,7 @@ s32 func_ov002_0211afcc(void) {
             v5 = v2->func_v11(-1);
             v4->func_v10(v5->func_v11());
         }
-        (*(s32 *) &data_ov002_0212cfa0) = 0;
+        (*&data_ov002_0212cfa0) = 0;
     }
     return v1;
 }
@@ -406,21 +406,21 @@ s32 func_ov002_0211b22c(void) {
     v2 = v1->mUnk_04;
     v3 = data_ov002_021260e0->mUnk_22b8 != 0xa ? 1 : 5;
     if ((v3 != v2 || (v4 = v1->mUnk_08) != 0) && v3 != v1->mUnk_08) {
-        ((CFieldUpper *) v1)->func_ov002_021068a8(v3, 0, 1, 0);
+        v1->func_ov002_021068a8(v3, 0, 1, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211b290(void) {
-    CFieldUpper *pD = (CFieldUpper *) &data_ov002_02129980;
-    ((CFieldUpper *) pD)->func_ov002_021068a8((data_ov002_021260e0->mUnk_22b8 != 0xa ? 1 : 5), 0, 1, 0);
+    CFieldUpper *pD = &data_ov002_02129980;
+    pD->func_ov002_021068a8((data_ov002_021260e0->mUnk_22b8 != 0xa ? 1 : 5), 0, 1, 0);
     return 0;
 }
 
 s32 func_ov002_0211b2d4(void) {
     CFieldUpper *v1;
 
-    v1 = (CFieldUpper *) (&data_ov002_02129980);
+    v1 = (&data_ov002_02129980);
     return v1 ? v1->mUnk_10 : 0;
 }
 

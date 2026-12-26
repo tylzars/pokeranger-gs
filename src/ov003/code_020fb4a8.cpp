@@ -56,8 +56,8 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     func_0200abe0(&mUnk_10);
     func_0200abec((s32) &mUnk_10);
     mUnk_88.mUnk_00 = &mUnk_10;
-    func_0200b888((CG2DCell *) &mUnk_88, 0, 0x1000, 0);
-    if (((CCaptureContext *) ((*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00))->func_ov003_020d4088() == 0) {
+    func_0200b888(&mUnk_88, 0, 0x1000, 0);
+    if ((((*&data_ov003_0211e224).mUnk_00))->func_ov003_020d4088() == 0) {
         func_020097c4(1, 0, 0);
     }
     func_02006de4(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);

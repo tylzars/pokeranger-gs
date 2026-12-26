@@ -34,7 +34,7 @@ static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Unk020031ac *a1
 }
 
 void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
-    CFieldContext *v1 = (CFieldContext *) a1;
+    CFieldContext *v1 = a1;
     UnkStruct_020b617c *v2;
     Unk0205f25c *v3;
 

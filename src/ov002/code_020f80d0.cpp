@@ -46,10 +46,10 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct UnkS32x4 *a1, s32
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
                     if (a4 || a6) {
-                        v6 = func_0200327c(v5, (struct UnkS32x4 *) &v1->mUnk_08, (struct UnkS32x2 *) &b16,
-                                           (struct UnkS32x4 *) a5);
+                        v6 = func_0200327c(v5, &v1->mUnk_08, &b16,
+                                           a5);
                     } else {
-                        v6 = func_0200327c(v5, (struct UnkS32x4 *) &v1->mUnk_08, 0, (struct UnkS32x4 *) a5);
+                        v6 = func_0200327c(v5, &v1->mUnk_08, 0, a5);
                     }
                     if (v6 != 0) {
                         if (a4) {
@@ -142,9 +142,9 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct 
         for (struct Unkov002_020f83c4D *v4 = *((struct Unkov002_020f83c4D **) this); v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, (struct UnkS32x4 *) &v4->mUnk_08,
+                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08,
                                                           (struct UnkS32x2 *) &pt, (struct UnkS32x4 *) &n)
-                                          : func_02003670(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
+                                          : func_02003670(&b32, &v4->mUnk_08, &pt, &n);
                 if (v9 != 0) {
                     hit = 1;
                     acc.mUnk_00 = acc.mUnk_00 + n.mUnk_00;
@@ -201,7 +201,7 @@ struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
     x->mUnk_14 += a0;
     a0 += v6->mUnk_04;
     struct Unkov002_020f8580B *v4 = (struct Unkov002_020f8580B *) a0;
-    if ((u32) a0 >= v1 || v4->mUnk_00 != 0x4c43424f) {
+    if (a0 >= v1 || v4->mUnk_00 != 0x4c43424f) {
         v4 = 0;
     } else {
         v4->mUnk_10 += a0;
@@ -210,7 +210,7 @@ struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
         a0 += v4->mUnk_04;
     }
     v7 = (struct Unkov002_020f8580B *) a0;
-    if ((u32) a0 >= v1 || v7->mUnk_00 != 0x4c435245) {
+    if (a0 >= v1 || v7->mUnk_00 != 0x4c435245) {
         v7 = 0;
     } else {
         v7->mUnk_10 += a0;

@@ -113,7 +113,7 @@ void CFieldUpperTarget::func_v4() {
     }
     mUnk_2468 = (&data_020bd32c)->func_0205c418(0);
     v6 = mUnk_2468;
-    v7 = (Unk0205f2b4 *) data_020bd3a4.func_0205f2b4(v6);
+    v7 = data_020bd3a4.func_0205f2b4(v6);
     mUnk_246c = v7->mUnk_02;
     mUnk_2470 = v7->mUnk_06;
     mUnk_2474 = v7->mUnk_13;
@@ -217,7 +217,7 @@ s32 CFieldUpperTarget::func_v5() {
 }
 
 void CFieldUpperTarget::func_v6() {
-    ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
+    mUnk_08.func_02017d5c();
 }
 
 s32 CFieldUpperTarget::func_v7() {

@@ -129,7 +129,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
             mUnk_14c += mUnk_144;
             mUnk_150 += mUnk_148;
             if (mUnk_fc == 1) {
-                func_02031304((struct Unk02031304 *) &mUnk_1d0, 1);
+                func_02031304(&mUnk_1d0, 1);
                 mUnk_150 -= mUnk_1d0.mUnk_04;
             }
             if (mUnk_e8 == 1) {
@@ -167,7 +167,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
             if (mUnk_a8.mUnk_18 == 0) {
                 a = false;
             }
-            func_020292c4((struct Unk02029298B *) &mUnk_a8);
+            func_020292c4(&mUnk_a8);
             func_02031148(&mUnk_174);
             mUnk_cc.mUnk_0a = mUnk_174.mUnk_08;
             mUnk_cc.mUnk_08 = mUnk_174.mUnk_0a;
@@ -343,7 +343,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     }
     mUnk_a8.mUnk_08 = a1->mUnk_54;
     mUnk_a8.mUnk_0c = a1->mUnk_58;
-    func_020292c4((struct Unk02029298B *) &mUnk_a8);
+    func_020292c4(&mUnk_a8);
     mUnk_cc.mUnk_06 = a1->mUnk_60;
     if (a1->mUnk_1c != 0) {
         mUnk_184.mUnk_20 = a1->mUnk_1c;

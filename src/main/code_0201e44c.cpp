@@ -72,7 +72,7 @@ void func_0201e56c(struct UnkStruct_0201e44c *a0) {
     v3 = 0;
     gp = (Unk0200b91c *) &data_020aa7d4;
     for (; v3 < 0x10; v3++) {
-        func_0200b95c(v2, reg_GX_DISPCNT & 0x300010, gp, (void *) v1);
+        func_0200b95c(v2, reg_GX_DISPCNT & 0x300010, gp, v1);
         v1++;
         v2++;
     }

@@ -113,7 +113,7 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     if (a1 < 0) {
         return;
     }
-    a0->InitGraphics((s32) a1, (s32) a3);
+    a0->InitGraphics(a1, a3);
 }
 
 void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
@@ -125,7 +125,7 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     mUnk_3dc.mUnk_00 = mUnk_434;
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_04, 0x1902, 0);
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_20, 0x1904, 0);
-    mUnk_3dc.func_0200a8b8((u8 *) &mUnk_3dc.mUnk_3c, 0x1903, 0);
+    mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_3c, 0x1903, 0);
     DC_StoreAll();
     mUnk_3dc.func_0200a910(0, 0, 0);
     mUnk_3dc.func_0200a988(0, 0, 0);
@@ -186,7 +186,7 @@ struct Unk0201ccccZ {
 };
 
 void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) this;
+    UnkStruct_0201c520 *a0 = this;
     COBJText *v1;
     s32 v3;
     s32 v5;
@@ -366,7 +366,7 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
         } else if (v8 != 0) {
             v9 = v2->mUnk_0e;
             if (v9 != 0) {
-                if (v8 == 1 && (u32) v2->mUnk_04 < 0x68 && (u32) (v13 = v2->mUnk_06) >= 0x40 && v13 < 0x80) {
+                if (v8 == 1 && v2->mUnk_04 < 0x68 && (u32) (v13 = v2->mUnk_06) >= 0x40 && v13 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         func_0201cfa4_se(&data_020b617c, mUnk_3d8, 5, 0xe3, 0x16f);
                     }
@@ -507,9 +507,9 @@ void UnkStruct_0201c520::func_0201d6b4() {
 }
 
 void UnkStruct_0201c520::func_0201d6f4() {
-    func_020089d8((struct Unk02007b08 *) &mUnk_98[0]);
-    func_020089d8((struct Unk02007b08 *) &mUnk_98[1]);
-    func_020089d8((struct Unk02007b08 *) &mUnk_98[2]);
+    func_020089d8(&mUnk_98[0]);
+    func_020089d8(&mUnk_98[1]);
+    func_020089d8(&mUnk_98[2]);
 }
 
 void UnkStruct_0201c520::func_0201d718() {
@@ -686,14 +686,14 @@ void UnkStruct_0201c520::func_0201dd18() {
     }
     v1 = ((Unk0200b91c *) &data_020aa7d4);
     if (mUnk_8a8 != 0) {
-        func_0200b95c(&mUnk_780[0], GetObjCharVramMode(), v1, (void *) &mUnk_890);
-        func_0200b95c(&mUnk_780[1], GetObjCharVramMode(), v1, (void *) &mUnk_898);
+        func_0200b95c(&mUnk_780[0], GetObjCharVramMode(), v1, &mUnk_890);
+        func_0200b95c(&mUnk_780[1], GetObjCharVramMode(), v1, &mUnk_898);
     }
     struct UnkS32x2 *v2 = &mUnk_760[0];
     CG2DCell *v3 = &mUnk_540[0];
     v4 = 0;
     for (; v4 < 4; v4++) {
-        func_0200b95c(v3, GetObjCharVramMode(), v1, (void *) v2);
+        func_0200b95c(v3, GetObjCharVramMode(), v1, v2);
         v2++;
         v3++;
     }
@@ -709,7 +709,7 @@ void UnkStruct_0201c520::func_0201dd18() {
             return;
         }
     }
-    func_0200b95c(&mUnk_4b0, GetObjCharVramMode(), v1, (void *) &mUnk_538);
+    func_0200b95c(&mUnk_4b0, GetObjCharVramMode(), v1, &mUnk_538);
 }
 
 void func_0201de40(UnkStruct_0201c520 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
@@ -746,9 +746,9 @@ void func_0201de40(UnkStruct_0201c520 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a
 
 void UnkStruct_0201c520::func_0201df04(u32 a1, s32 a2) {
     UnkStruct_0201c520 *a0 = this;
-    func_02008c84(&a0->mUnk_98[0], (s32) a1, a2);
-    func_02008c84(&a0->mUnk_98[1], (s32) a1, a2);
-    func_02008c84(&a0->mUnk_98[2], (s32) a1, a2);
+    func_02008c84(&a0->mUnk_98[0], a1, a2);
+    func_02008c84(&a0->mUnk_98[1], a1, a2);
+    func_02008c84(&a0->mUnk_98[2], a1, a2);
 }
 
 void UnkStruct_0201c520::func_0201df40(s32 a1) {

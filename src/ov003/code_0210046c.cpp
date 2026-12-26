@@ -131,7 +131,7 @@ void func_ov003_02100508(Unkov003_02100394 *a0, s32 a1) {
             a0->mUnk_58.x = a0->mUnk_118;
         } else {
             v3 = a0->mUnk_114 * (v2 - v1) + a0->mUnk_118 * v1;
-            v4 = v3 < 0 ? -((u32) -v3 / v2) : (u32) v3 / v2;
+            v4 = v3 < 0 ? -((u32) -v3 / v2) : v3 / v2;
             a0->mUnk_58.x = v4;
         }
         v5 = a0->mUnk_58.z;
@@ -341,7 +341,7 @@ void CSkyContext::func_v0(s32 a1) {
     mUnk_e5c = &data_ov003_02126420;
     mUnk_2228 = &data_ov003_0212653c;
     this->func_ov003_021019cc();
-    (*(CSkyContext **) &data_ov003_02123148) = this;
+    (*&data_ov003_02123148) = this;
     func_0200e4f0((Unk0200e724Z *) &mUnk_e08, 0x80);
     v1 = mUnk_e54;
     v1->func_v3(0x80);
@@ -400,7 +400,7 @@ void CSkyContext::func_v5() {
     func_ov003_02113f74((s32) &mUnk_e60);
     func_ov003_02114aac((u8 *) &mUnk_128c);
     func_ov003_021156d8((s32) &mUnk_1f70);
-    ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02058584();
+    ((*&data_020bd31c))->func_02058584();
     func_02057ad0();
     data_020bd2c4.func_02056808();
     func_ov003_02105708((s32) &mUnk_1fd0);
@@ -419,7 +419,7 @@ void CSkyContext::func_v5() {
         data_020aa770.func_020091b0(mUnk_2254[v8]);
     }
     func_ov003_02101c50();
-    ((CTutorialManage *) ((s32) &data_020c15a8))->func_02063264();
+    ((&data_020c15a8))->func_02063264();
     func_ov003_0210bea8((s32) &data_ov003_02126308);
     (*(Unkov003_02123148 *) &data_ov003_02123148).mUnk_00 = 0;
 }
@@ -502,10 +502,10 @@ void CSkyContext::func_v7() {
         mUnk_e5c->func_v3();
     }
     if ((mUnk_222c & 0x8000) != 0) {
-        ((UnkStruct_ov003_02114138 *) &mUnk_128c)->func_ov003_02115114();
+        mUnk_128c.func_ov003_02115114();
     }
     if ((mUnk_222c & 0x2000) != 0) {
-        ((UnkStruct_02113da0 *) &mUnk_e60)->func_ov003_02114090();
+        mUnk_e60.func_ov003_02114090();
     }
     v4 = mUnk_23b0;
     if (v4) {
@@ -641,7 +641,7 @@ struct Unkov003_02125534 *CSkyContext::func_v6(s32 a1) {
         case 3:
             return (struct Unkov003_02125534 *) &data_ov003_021255cc;
         case 4:
-            ((CCaptureContext *) mUnk_23b0)->func_ov003_020d3a5c();
+            mUnk_23b0->func_ov003_020d3a5c();
             return (struct Unkov003_02125534 *) &data_ov003_02125858;
         case 2:
             mUnk_23b0->mUnk_1c = 0;

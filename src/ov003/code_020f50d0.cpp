@@ -108,7 +108,7 @@ void func_ov003_020f5114(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
     sp10.mUnk_01 = 6;
     v4 >>= v6;
     v7 = v4;
-    if (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
+    if (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
         do {
             v2 >>= 1;
             if (v2 < 4) {
@@ -116,7 +116,7 @@ void func_ov003_020f5114(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
                 sp8.mUnk_04 = a0->func_v11()->mUnk_04 >> 0xc;
                 break;
             }
-        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) ==
+        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) ==
                  0);
     }
     v9 = sp8.mUnk_04;
@@ -147,7 +147,7 @@ void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
     v6 = (mUnk_213 & 2) != 0;
     a1 >>= v6;
     v7 = a1;
-    if (func_ov003_020f4d64(&sp8, func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, mUnk_213 & 0x80) == 0) {
+    if (func_ov003_020f4d64(&sp8, func_v11(), v1, v2, v7, mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
         do {
             v2 >>= 1;
@@ -156,7 +156,7 @@ void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
                 sp8.mUnk_04 = func_v11()->mUnk_04 >> 0xc;
                 break;
             }
-        } while (func_ov003_020f4d64(&sp8, func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, mUnk_213 & 0x80) == 0);
+        } while (func_ov003_020f4d64(&sp8, func_v11(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mUnk_04;
     sp10.mUnk_04 = sp8.mUnk_00;
@@ -314,7 +314,7 @@ void func_ov003_020f573c(CCapturePokemon *a0, s32 a1, s32 a2) {
     sp10.mUnk_00 = v5;
     sp10.mUnk_01 = 7;
     v7 = v4 >> v6;
-    if (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
+    if (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
         do {
             v2 >>= 1;
@@ -323,7 +323,7 @@ void func_ov003_020f573c(CCapturePokemon *a0, s32 a1, s32 a2) {
                 sp8.mUnk_04 = a0->func_v11()->mUnk_04 >> 0xc;
                 break;
             }
-        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) ==
+        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) ==
                  0);
     }
     v9 = sp8.mUnk_04;
@@ -355,7 +355,7 @@ void func_ov003_020f58a8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
     v6 = (a0->mUnk_213 & 2) != 0;
     a1 >>= v6;
     v7 = a1;
-    if (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
+    if (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
         do {
             v2 >>= 1;
@@ -364,7 +364,7 @@ void func_ov003_020f58a8(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3) {
                 sp8.mUnk_04 = a0->func_v11()->mUnk_04 >> 0xc;
                 break;
             }
-        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, a0->mUnk_213 & 0x80) ==
+        } while (func_ov003_020f4d64(&sp8, a0->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) ==
                  0);
     }
     v9 = sp8.mUnk_04;
@@ -520,7 +520,7 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
     sp10.mUnk_00 = v5;
     sp10.mUnk_01 = 0xa;
     v7 = v4 >> v6;
-    if (func_ov003_020f4d64(&sp8, func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, mUnk_213 & 0x80) == 0) {
+    if (func_ov003_020f4d64(&sp8, func_v11(), v1, v2, v7, mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
         do {
             v2 >>= 1;
@@ -529,7 +529,7 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
                 sp8.mUnk_04 = func_v11()->mUnk_04 >> 0xc;
                 break;
             }
-        } while (func_ov003_020f4d64(&sp8, func_v11(), (Unkov003_020f26f4B *) v1, v2, v7, mUnk_213 & 0x80) == 0);
+        } while (func_ov003_020f4d64(&sp8, func_v11(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mUnk_04;
     sp10.mUnk_04 = sp8.mUnk_00;
@@ -1056,7 +1056,7 @@ void func_ov003_020f6d54(CCapturePokemon *a0) {
     s32 v6;
     s32 v7;
 
-    switch ((s32) a0->mUnk_6e8 & 0xff) {
+    switch (a0->mUnk_6e8 & 0xff) {
         case 0:
             if (a0->mUnk_6e4 != 0) {
                 return;
@@ -1345,7 +1345,7 @@ void func_ov003_020f741c(CCapturePokemon *a0) {
     }
     func_0200e920((Unk0200e724Z *) &data_ov003_0211e4dc, (UnkS32x3 *) a0->mUnk_1c);
     a0->func_02010668(0, 0);
-    ((Unk020ab014 *) ((Unk0200c638 **) &data_020ab014))->func_0200c530();
+    (&data_020ab014)->func_0200c530();
     func_02001034((s32) &data_020aa0c8, (s32) 3);
     v3 = a0->mUnk_250;
     v4 = 0;

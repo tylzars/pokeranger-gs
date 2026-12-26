@@ -121,7 +121,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     data_ov003_0211e234->func_ov003_020d0958(this);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_564, 0x10);
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
-    ((CActorManage *) data_ov003_0211e22c)->func_v3(8);
+    data_ov003_0211e22c->func_v3(8);
     func_ov003_020e461c(data_ov003_0211e230, 1, 1, (s32) this);
     data_020b7c78.func_02041f08();
     data_020b7c78.func_02041f14(1);
@@ -132,9 +132,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
 
 void CSkyCaptureContext::Term() {
     func_ov003_020e472c(data_ov003_0211e230);
-    ((CActorManage *) data_ov003_0211e22c)->func_02012868();
+    data_ov003_0211e22c->func_02012868();
     data_ov003_0211e228->func_ov003_020f82d4();
-    ((CActorManage *) data_ov003_0211e22c)->func_02012868();
+    data_ov003_0211e22c->func_02012868();
     data_020b7c78.func_02041f4c();
     func_0200e588((struct Unk0200e724Z *) &data_ov003_0211e4dc);
     func_ov003_021176f4((s32) &mUnk_388);
@@ -167,7 +167,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
         func_ov003_020e4864(data_ov003_0211e230, a1);
     }
     if ((v2 & 0x100000) != 0) {
-        v4 = (CActorManage *) data_ov003_0211e22c;
+        v4 = data_ov003_0211e22c;
         v4->func_v6(a1);
         data_ov003_0211e228->func_ov003_020f8378(a1);
     }
@@ -198,7 +198,7 @@ void CSkyCaptureContext::func_v8() {
         func_ov003_020e4948(data_ov003_0211e230);
     }
     if (a & 0x200000) {
-        ((CActorManage *) data_ov003_0211e22c)->func_v3();
+        data_ov003_0211e22c->func_v3();
         data_ov003_0211e228->func_ov003_020f83a8();
     }
     mUnk_388.func_v3();
@@ -219,7 +219,7 @@ void func_ov003_02117150(CSkyCaptureContext *a0) {
     if ((v1 & 1) != 0) {
         return;
     }
-    func_ov003_020d3ff8((s32) a0, (struct UnkS32x3 *) &data_ov003_0211da34[v1 >> 1], 1);
+    func_ov003_020d3ff8((s32) a0, &data_ov003_0211da34[v1 >> 1], 1);
 }
 
 void CSkyCaptureContext::func_v10() {
@@ -249,7 +249,7 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
 
     v1 = data_020aa2d4;
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
+    v1->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
     ge4dc = (u8 *) &data_ov003_0211e4dc;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
         func_0200e9cc(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0, 0,
@@ -289,7 +289,7 @@ void func_ov003_02117388(CSkyCaptureContext *a0, s32 a1, s32 a2) {
 void CSkyCaptureContext::func_ov003_021173fc() {
     func_0200e978((Unk0200e724Z *) &mUnk_564);
     data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e228->func_ov003_020f8228((void *) &mUnk_564);
+    data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
 }
 
 struct Unkov003_02117438Z {

@@ -241,7 +241,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9518() {
         return;
     }
     mUnk_23a4 = v1 | 0x20;
-    (&mUnk_08)->func_02016750(0, 8, (void *) (s32) pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
+    (&mUnk_08)->func_02016750(0, 8, pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d9594() {
@@ -254,7 +254,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9594() {
     }
     mUnk_23a4 = v1 | 0x10;
     data_020bd32c.func_0205eb40();
-    (&mUnk_08)->func_02016750(0, 9, (void *) (s32) pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
+    (&mUnk_08)->func_02016750(0, 9, pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d9620() {

@@ -417,14 +417,14 @@ void func_ov003_02115828(struct Unkov003_02115828Y *a0, u32 a1, s32 a2, s32 a3, 
     s32 v3;
 
     v1 = a3;
-    ((CBGText *) &a0->mUnk_10)->func_02006818(0, 0x20, 2, 0, a4 >> 3, a0->mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
+    a0->mUnk_10.func_02006818(0, 0x20, 2, 0, a4 >> 3, a0->mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
     v2 = data_020aa770.func_0200918c(a1, a2);
     v3 = 0;
     if (v1 == 0) {
         v3 = 1;
         v1 = 0x80;
     }
-    ((CBGText *) &a0->mUnk_10)->func_v3(0, v1, a4 & 7, 1, (const char *) v2, v3);
+    a0->mUnk_10.func_v3(0, v1, a4 & 7, 1, v2, v3);
     func_ov003_02115828_inline2(func_ov003_02115828_inline() & ~8);
     a0->mUnk_5c = a0->mUnk_5c + 0x40;
 }

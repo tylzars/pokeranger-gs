@@ -198,8 +198,8 @@ void CWaterScene::func_ov023_020d0314() {
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0xb0);
     data_020b617c.func_02021c30(0);
-    ((CWaterContext *) mUnk_14)->func_ov023_020d0690();
-    ((CWaterContext *) mUnk_14)->func_ov023_020d08c0();
+    mUnk_14->func_ov023_020d0690();
+    mUnk_14->func_ov023_020d08c0();
     mUnk_10 = (CWaterState *) mUnk_14->func_v1(3);
     mUnk_14->mUnk_184c = 3;
     mUnk_10->func_v0((struct Unkov023_020d2654 *) mUnk_14);
@@ -209,7 +209,7 @@ void CWaterScene::func_ov023_020d0314() {
 void CWaterScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (const char *) data_ov023_020d8bfc, 0xcc, __FUNCTION__);
-    ((CWaterContext *) mUnk_14)->func_ov023_020d09d8();
+    mUnk_14->func_ov023_020d09d8();
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
@@ -234,7 +234,7 @@ s32 CWaterScene::func_ov023_020d0434(CWaterContext *a1, s32 a2) {
     if (v1) {
         v1->func_v1((struct Unkov023_020d2654 *) a1, 1);
     }
-    ((CWaterContext *) a1)->func_ov023_020d0b34(1, a2);
+    a1->func_ov023_020d0b34(1, a2);
     v3 = mUnk_10;
     if (v3) {
         v3->func_v2((struct Unkov023_020d2654 *) a1, 1);
@@ -282,7 +282,7 @@ void CWaterScene::func_ov023_020d053c() {
     G3X_Reset();
     func_0200ce88(v1);
     ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
-    ((CWaterContext *) v2)->func_ov023_020d0ca8();
+    v2->func_ov023_020d0ca8();
     v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
@@ -363,7 +363,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_18.func_02010668((void *) (s32) func_0200e724((struct Unk0200e724Z *) &mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0),
                           0);
     mUnk_18.mUnk_08 = 0;
-    ((CWaterPlayer *) &mUnk_18)->func_ov023_020d6eec((s32) 0, (s32) 0);
+    mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
     v5 = new CPlayerGauge();
     mUnk_1870 = v5;
     mUnk_1870->func_02058300(1, (struct UnkStruct_020dad98 *) &mUnk_1814, 0);
@@ -372,13 +372,13 @@ void CWaterContext::func_ov023_020d0690() {
     v7 = mUnk_18.mUnk_730;
     v6->func_ov002_020d4140_inline(v7);
     mUnk_1870->func_0205a2a8(mUnk_18.mUnk_72c, 0);
-    ((CPlayerGauge *) mUnk_1870)->func_0205a4dc(0, -0xa8000);
+    mUnk_1870->func_0205a4dc(0, -0xa8000);
     func_0205a38c((struct Unk0205a38cZ *) mUnk_1870,
                   ((struct Unkov023_020d0690T *) data_020bd32c.mUnk_00)->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
     v8 = mUnk_1870;
     v8->mUnk_1618 = 0;
     v8->func_0205a3a4(1);
-    ((CPlayerGauge *) v8)->func_0205a828(1);
+    v8->func_0205a828(1);
     data_020b6468.func_02022d24(0);
     data_020b6468.func_02022ffc();
 }
@@ -395,8 +395,8 @@ void CWaterContext::func_ov023_020d08c0() {
         func_0200e724((struct Unk0200e724Z *) v2, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     func_0200e724((struct Unk0200e724Z *) v2, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    func_ov023_020d33a0((CWaterEnemyObjectManage *) mUnk_1864);
-    ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();
+    func_ov023_020d33a0(mUnk_1864);
+    mUnk_1868->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) &mUnk_1878, (s32) (v3 + 0x508));
@@ -425,7 +425,7 @@ void CWaterContext::func_ov023_020d09d8() {
     v4 = mUnk_186c;
     v4->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_1814);
-    func_ov023_020d7ea8((struct Unkov023_020d7dfc *) &mUnk_1878);
+    func_ov023_020d7ea8(&mUnk_1878);
     func_ov023_020d5f94(&mUnk_994);
     func_ov023_020d8110((s32) &mUnk_1634);
     func_ov023_020d8718((s32) &mUnk_1810);
@@ -516,7 +516,7 @@ void CWaterContext::func_ov023_020d0ca8() {
         v5->func_v3();
     }
     func_ov023_020d11d4((struct Unkov023_020d11d4 *) &mUnk_96c);
-    func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
+    func_0202359c(&data_020b6468);
 }
 
 void func_ov023_020d0d94(CWaterContext *a0) {}

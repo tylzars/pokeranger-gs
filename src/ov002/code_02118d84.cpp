@@ -122,7 +122,7 @@ void func_ov002_02118f5c(s32 *a0) {
 }
 
 s32 func_ov002_02118f74(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c43c((s32) a0->mUnk_00, a0->mUnk_04 & 0xff);
+    data_020bd32c.func_0205c43c(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
@@ -131,16 +131,16 @@ void func_ov002_02118f94(s32 *a0) {
 }
 
 s32 func_ov002_02118fac(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c460((s32) a0->mUnk_00, a0->mUnk_04 & 0xff);
+    data_020bd32c.func_0205c460(a0->mUnk_00, a0->mUnk_04 & 0xff);
     return 0;
 }
 
 void func_ov002_02118fcc(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c3ec((s32) a0->mUnk_00, a0->mUnk_04);
+    data_020bd32c.func_0205c3ec(a0->mUnk_00, a0->mUnk_04);
 }
 
 s32 func_ov002_02118fe4(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c484((s32) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
+    data_020bd32c.func_0205c484(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 & 0xff);
     return 0;
 }
 
@@ -149,7 +149,7 @@ void func_ov002_02119004(s32 *a0) {
 }
 
 s32 func_ov002_0211901c(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205c4b0((s32) a0->mUnk_00, (s16) a0->mUnk_04);
+    data_020bd32c.func_0205c4b0(a0->mUnk_00, (s16) a0->mUnk_04);
     return 0;
 }
 
@@ -168,7 +168,7 @@ s32 func_ov002_02119094(s32 *a0) {
 }
 
 s32 func_ov002_021190b8(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205d58c((s32) a0->mUnk_00, a0->mUnk_04);
+    data_020bd32c.func_0205d58c(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -177,7 +177,7 @@ void func_ov002_021190d4(s32 *a0) {
 }
 
 s32 func_ov002_021190ec(struct Unkov002_02119644 *a0) {
-    data_020bd32c.func_0205d660((s32) a0->mUnk_00, a0->mUnk_04);
+    data_020bd32c.func_0205d660(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -290,7 +290,7 @@ s32 func_ov002_0211922c(struct Unkov002_02119644 *a0) {
     s32 v4;
     Unk020031ac b0;
 
-    v1 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08 << 0xc;
     v4 = a0->mUnk_0c;
@@ -336,7 +336,7 @@ s32 func_ov002_02119314(struct Unkov002_02119644 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08 << 0xc;
     if (v1) {
@@ -431,7 +431,7 @@ s32 func_ov002_021194d0(struct Unkov002_02119644 *a0) {
     CActor *v3;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v2 = func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 && v3) {
         v2->func_02010980((UnkS32x2 *) v3->func_v11());
@@ -469,8 +469,8 @@ s32 func_ov002_02119594(struct UnkS32x2 *a0) {
     class CActor *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (CActor *) (struct Unk0201046c_4 *) func_ov002_02118414(a0->mUnk_00, 1);
-    v3 = (CActor *) (struct Unk0201046c_4 *) func_ov002_02118414(v1, 1);
+    v2 = func_ov002_02118414(a0->mUnk_00, 1);
+    v3 = func_ov002_02118414(v1, 1);
     if (v2 && v3) {
         v2->func_02010980((UnkS32x2 *) v3->func_v11());
         v3->func_02010980((UnkS32x2 *) v2->func_v11());
@@ -486,7 +486,7 @@ s32 func_ov002_02119604(struct Unkov002_02119644 *a0) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
-    v3 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v3 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v3) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
@@ -499,7 +499,7 @@ s32 func_ov002_02119644(struct Unkov002_02119644 *a0) {
     CActor *v1;
     s32 v2;
 
-    v1 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04 << 0xc;
     if (v1) {
         v1->mUnk_f0.mUnk_08 = 0;
@@ -676,7 +676,7 @@ s32 func_ov002_021199bc(struct Unkov002_02119644 *a0) {
     CActor *v2;
 
     v1 = a0->mUnk_04;
-    v2 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v2 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v2) {
         v2->mUnk_14 = v1;
     }
@@ -688,7 +688,7 @@ s32 func_ov002_021199e0(struct Unkov002_02119644 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_ov002_02118414((u32) a0->mUnk_00, 1);
+    v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04;
     if (v1) {
         v3 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;

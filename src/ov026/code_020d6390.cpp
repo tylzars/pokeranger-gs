@@ -217,20 +217,20 @@ void CMultiPlayPartnerInfo::func_ov026_020d6cb0() {
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ee4() {
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 0, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 1, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 4, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 2), 0x28, 0, 1, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 5, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 5), 0x28, 0, 1, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 6, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 4), 0x28, 0, 1, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 8, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 1), 0x28, 0, 3, 1, 0);
-    ((UnkStruct_02016094 *) mUnk_04)
-        ->func_02016750(1, 0xa, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000fe, 3), 0x28, 0, 3, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 0, mUnk_08->func_0200918c(0x10000fe, 0x19), 0x38, 0, 3, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 1, mUnk_08->func_0200918c(0x10000fe, 0x1a), 0x48, 0, 3, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 4, mUnk_08->func_0200918c(0x10000fe, 2), 0x28, 0, 1, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 5, mUnk_08->func_0200918c(0x10000fe, 5), 0x28, 0, 1, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 6, mUnk_08->func_0200918c(0x10000fe, 4), 0x28, 0, 1, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 8, mUnk_08->func_0200918c(0x10000fe, 1), 0x28, 0, 3, 1, 0);
+    mUnk_04
+        ->func_02016750(1, 0xa, mUnk_08->func_0200918c(0x10000fe, 3), 0x28, 0, 3, 1, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {

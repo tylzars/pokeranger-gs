@@ -157,8 +157,8 @@ void CSkyEnvEffect::func_v3() {
         return;
     }
     mUnk_148.mUnk_22 = -((Unkov003_021007a8 *) mUnk_1e0)->mUnk_60;
-    mUnk_148.mUnk_24 = ((const s16 *) FX_SinCosTable_)[mUnk_148.mUnk_22 >> 4 << 1];
-    mUnk_148.mUnk_28 = ((const s16 *) FX_SinCosTable_)[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+    mUnk_148.mUnk_24 = (FX_SinCosTable_)[mUnk_148.mUnk_22 >> 4 << 1];
+    mUnk_148.mUnk_28 = (FX_SinCosTable_)[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
     func_ov003_021007a8((Unkov003_021007a8 *) mUnk_1e0, (Unk0207178c *) &mUnk_1e4, (s32 *) sp10, (s32 *) spc);
     mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), (void *) v4, (void *) v5, 1);
     func_ov003_0210f5f0((Unkov003_0210f5f0 *) &mUnk_1f4, *(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(),

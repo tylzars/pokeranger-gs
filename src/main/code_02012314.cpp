@@ -307,7 +307,7 @@ struct Unk020127bc_4 {
 };
 
 struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0) {
-    a0->mUnk_00 = (Unk020a1e78 *) (&data_020a29bc);
+    a0->mUnk_00 = (&data_020a29bc);
     ((CActorManage *) a0)->func_02012868();
     return a0;
 }
@@ -404,7 +404,7 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     if (!mUnk_08) {
         return;
     }
-    for (i = 0; (u32) i < mUnk_04; i++) {
+    for (i = 0; i < mUnk_04; i++) {
         v1 = mUnk_08[i];
         if (v1 && v1 == (CActor *) a1) {
             v2 = i >> 5;
@@ -481,7 +481,7 @@ void CActorManage::func_v3() {
 }
 
 CActor *CActorManage::func_02012dd0(u32 a1) {
-    return (CActor *) (a1 >= mUnk_04 ? 0 : mUnk_08[a1]);
+    return (a1 >= mUnk_04 ? 0 : mUnk_08[a1]);
 }
 
 CActor *CActorManage::func_02012de8(s32 a1) {

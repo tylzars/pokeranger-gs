@@ -90,7 +90,7 @@ void CMultiPlayMenuScene::InitGraphics() {
 }
 
 void CMultiPlayMenuScene::LoadResource() {
-    ((CBinaryFileLoadManage *) ((*(s32 *) ((u8 *) &data_020aa2d4))))
+    (((*&data_020aa2d4)))
         ->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
     ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
@@ -99,7 +99,7 @@ void CMultiPlayMenuScene::LoadResource() {
 }
 
 void CMultiPlayMenuScene::ReleaseResource() {
-    ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
+    mUnk_10.func_02017d5c();
     mUnk_2398->func_02009094();
     func_v23();
 }

@@ -114,8 +114,8 @@ void CFieldUpperPokemon::func_v3() {
 }
 
 void CFieldUpperPokemon::func_v4() {
-    ((UnkStruct_02016094 *) &mUnk_40)->func_0201620c(1, 0);
-    ((UnkStruct_020601cc *) &mUnk_08)->func_0206038c();
+    mUnk_40.func_0201620c(1, 0);
+    mUnk_08.func_0206038c();
 }
 
 s32 CFieldUpperPokemon::func_v5() {
@@ -123,7 +123,7 @@ s32 CFieldUpperPokemon::func_v5() {
 }
 
 void CFieldUpperPokemon::func_v6() {
-    ((UnkStruct_02016094 *) &mUnk_40)->func_02017d5c();
+    mUnk_40.func_02017d5c();
 }
 
 s32 CFieldUpperPokemon::func_v7() {

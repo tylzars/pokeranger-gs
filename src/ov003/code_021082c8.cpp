@@ -56,7 +56,7 @@ extern u8 data_ov003_0211cfc8[];
 CSkyMenuState::CSkyMenuState() {}
 
 void CSkyMenuState::func_v0(CStaffrollContext *a1) {
-    ((CStaffrollContext *) a1)->func_ov003_02101ce0();
+    a1->func_ov003_02101ce0();
     MIi_CpuClear16(0, mUnk_364, 0x600);
     mUnk_360 = 0;
     mUnk_968 = 0;
@@ -67,7 +67,7 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     a1->mUnk_e48 &= ~1;
     func_ov003_02108ee0();
     a1->mUnk_23b4 = mUnk_10[0].mUnk_00;
-    ((CStaffrollContext *) a1)->func_ov003_021019e8(0x100010e);
+    a1->func_ov003_021019e8(0x100010e);
     mUnk_fc = 0;
     mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
     mUnk_358.mUnk_00 = 0x38000;
@@ -78,13 +78,13 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
 }
 
 void CSkyMenuState::func_ov003_02108424() {
-    CSkyMenuState *menu = (CSkyMenuState *) this;
+    CSkyMenuState *menu = this;
     CBGText *v1;
 
-    ((CBGText *) &menu->mUnk_b0)->func_02006544(3, 5, 1);
+    menu->mUnk_b0.func_02006544(3, 5, 1);
     v1 = &menu->mUnk_b0;
     v1->func_v2(1);
-    ((CBGText *) &menu->mUnk_b0)->func_02006818(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    menu->mUnk_b0.func_02006818(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
     menu->mUnk_300.mUnk_00 = 3;
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_04, 0x2519, 0);
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_3c, 0x251a, 0);

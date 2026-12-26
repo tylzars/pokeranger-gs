@@ -41,8 +41,8 @@ UnkStruct_020aa770::~UnkStruct_020aa770() {
 
 void UnkStruct_020aa770::func_02009080() {
     if (!mUnk_28) {
-        mUnk_28 = ((struct Unk02009064 *) this);
-        mUnk_2c = ((struct Unk02009064 *) this);
+        mUnk_28 = this;
+        mUnk_2c = this;
     }
 }
 

@@ -152,7 +152,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 mUnk_2530 = data_ov003_0211e224.mUnk_00;
                 mUnk_2534 = data_ov003_0211e22c;
                 mUnk_2538 = func_ov003_020d6144_inline();
-                func_ov003_020d6958((CCaptureUpperNormalScreen *) this);
+                func_ov003_020d6958(this);
                 func_0200a894((struct Unk0200a910 *) &a->mUnk_2390);
                 a->mUnk_2390 = 7;
                 ((struct Unk0200a910 *) &a->mUnk_2390)->func_0200a8b8(a->mUnk_2394, 0x1ab4, 0);
@@ -184,7 +184,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a910(0, 0, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a988(0, 0, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200aa00(0, 0x20, 0);
-                if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {
+                if (data_ov003_0211e224.mUnk_00->func_ov003_020d4088() == 0) {
                     func_020097c4(a->mUnk_23e8, 0, 0);
                 }
                 for (i = 0; i < 4; i++) {
@@ -266,7 +266,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
 }
 
 void CCaptureUpperNormalScreen::func_v6() {
-    ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
+    mUnk_08.func_02017d5c();
     data_020aa770.func_020091b0(0x10000ea);
     data_020aa770.func_020091b0(0x100010c);
     GXS_SetGraphicsMode(0);
@@ -324,7 +324,7 @@ s32 CCaptureUpperNormalScreen::func_v7() {
             func_ov003_020d6ee8((class CCaptureUpperNormalScreen *) a0);
             break;
     }
-    if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {
+    if (data_ov003_0211e224.mUnk_00->func_ov003_020d4088() == 0) {
         func_020097c4(a0->mUnk_23e8, 0, 0);
     }
     ((CCaptureUpperNormalScreen *) a0)->func_ov003_020d6fdc();
@@ -391,8 +391,8 @@ void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
     for (v1 = 0; v1 < 4; v1++) {
         a0->mUnk_24d0[v1] = 0;
     }
-    func_02012f04(&sp0, (CActorManage *) a0->mUnk_2534);
-    for (v3 = (void *) func_02012f54(&sp0); v3 != 0; v3 = (void *) func_02012f54(&sp0)) {
+    func_02012f04(&sp0, a0->mUnk_2534);
+    for (v3 = func_02012f54(&sp0); v3 != 0; v3 = func_02012f54(&sp0)) {
         u16 v4 = ((Unkov003_020d6958V *) v3)->mUnk_1e6;
         v5 = 0;
         for (v6 = 0; v6 < 4; v6++) {
@@ -461,7 +461,7 @@ void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
             a0->mUnk_08.func_02016750(
                 1, v1->mUnk_18,
                 v4
-                    ->func_0200918c(0x100010c, ((Unkov002_02117438 *) data_020bd37c.func_0205f25c(v3))->mUnk_2e),
+                    ->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v3))->mUnk_2e),
                 0x20, 1, 1, 1, 1);
         }
         v1++;
@@ -509,7 +509,7 @@ void func_ov003_020d6c44(CCaptureUpperNormalScreen *a0) {
     do {
         v2 = a0->mUnk_24c0[v1];
         if (v2 != 0xffff) {
-            v3 = ((struct Unkov003_020d6c44V *) data_020bd37c.func_0205f25c(v2))->mUnk_3c * 0x4;
+            v3 = (data_020bd37c.func_0205f25c(v2))->mUnk_3c * 0x4;
             v4 = *(Unkov003_020d6c44Z **) ((u8 *) a0 + (v1 << 2) + 0x2440);
             v5 = v3 + 0xe7b;
             v6 = v3 + 0x27c;
@@ -524,7 +524,7 @@ void func_ov003_020d6c44(CCaptureUpperNormalScreen *a0) {
     do {
         v8 = a0->mUnk_24c0[v7];
         if (v8 != 0xffff) {
-            ((struct Unkov003_020d6c44V *) data_020bd37c.func_0205f25c(v8));
+            (data_020bd37c.func_0205f25c(v8));
             v9 = a0->mUnk_24c8[v7] << 2;
             v10 = *(Unkov003_020d6c44Y **) ((u8 *) a0 + (v7 << 2) + 0x2450);
             v11 = v9 + 2;
@@ -640,7 +640,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     for (s32 i = 0; i < 4; i++) {
         mUnk_24d0[i] = 0;
     }
-    func_02012f04(&b0, (CActorManage *) mUnk_2534);
+    func_02012f04(&b0, mUnk_2534);
     for (v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0); v1 != 0;
          v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0)) {
         v2 = v1->mUnk_1e6;

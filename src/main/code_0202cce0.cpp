@@ -80,7 +80,7 @@ void CEnvEffectRain::func_v7(struct Unk02033348B *a1) {
         if (v2) {
             mUnk_104[v1] = v2;
             mUnk_114[v1] = p1->mUnk_3c[v1];
-            mUnk_1a0[v1] = (Unk02032f8cB *) (p1->mUnk_50[v1]);
+            mUnk_1a0[v1] = (p1->mUnk_50[v1]);
             mUnk_1b4[v1] = p1->mUnk_60[v1];
             v3 = mUnk_104[v1]->mUnk_12;
             func_02032ed8(this, v1, mUnk_104[v1]->mUnk_0b, mUnk_104[v1]->mUnk_0c, v3);
@@ -233,7 +233,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
         func_020292c4(&mUnk_a8);
         mUnk_a8.mUnk_18 = v2->mUnk_00;
         func_020292c4(&mUnk_a8);
-        MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+        MI_SendGXCommand(3, mUnk_1c, mUnk_24);
         for (v5 = 0; v5 < mUnk_174; v5++) {
             G3_PushMtx();
             v6 = v2->mUnk_0c;
@@ -241,7 +241,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
             G3_RotZ(v2->mUnk_18, v2->mUnk_1c);
             v7 = v2->mUnk_14;
             G3_Scale(v2->mUnk_10, v7, 0x1000);
-            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+            MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             G3_PopMtx(1);
             v2++;
         }
@@ -257,7 +257,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                     mUnk_27c[1].mUnk_18 = v10;
                 }
                 func_020292c4(&mUnk_27c[1]);
-                MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                 mUnk_330[1].mUnk_0a = v8->mUnk_30.mUnk_08;
                 mUnk_330[1].mUnk_08 = v8->mUnk_30.mUnk_0a;
                 func_02029424(&mUnk_330[1], 1);
@@ -265,7 +265,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 G3_Translate(v8->mUnk_08, v12, 0);
                 v13 = v8->mUnk_14;
                 G3_Scale(v8->mUnk_10, v13, 0x1000);
-                MI_SendGXCommand(3, (const void *) mUnk_28[1], mUnk_3c[1]);
+                MI_SendGXCommand(3, mUnk_28[1], mUnk_3c[1]);
             }
             G3_PopMtx(1);
             v8++;

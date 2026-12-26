@@ -78,7 +78,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if ((v1 & 4) != 0) {
         v2 = mUnk_1c;
         if (v2 != 0) {
-            ((CActor *) this)->func_02010968(mUnk_124);
+            this->func_02010968(mUnk_124);
             mUnk_4000 &= ~4;
         }
     }
@@ -94,7 +94,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             Unk020031ac from = *pos;
             from.mUnk_00 -= 0x100000;
             from.mUnk_04 += 0x18000;
-            data_020b6468.func_02025dfc(0xf2, v4, (void *) &from);
+            data_020b6468.func_02025dfc(0xf2, v4, &from);
             data_020b6468.func_02025e2c(0xf2, v4, 0x800);
         }
         v7 = mUnk_3ffc + 1;

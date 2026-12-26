@@ -278,7 +278,7 @@ s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
             }
             if (v4 == 1) {
                 v5 = (*(struct Unkov002_020d31d4C *) &data_020bd32c).mUnk_00;
-                if (((u32) (v5[(*(struct Unkov002_020d31d4C *) &data_020bd32c).mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
+                if (((u32) (v5[(*&data_020bd32c).mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
                     v5 = (s32 *) 0xfb;
                 } else {
                     v5 = (s32 *) 0xfd;
@@ -377,16 +377,16 @@ s32 func_ov003_02117db0(CSkyGameScene *a0, CSkyContext *a1) {
     v1 = a0->mUnk_10;
     v2 = -2;
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v6(a1, 1);
+        v1->func_v6(a1, 1);
     }
     v3 = a0->mUnk_10;
     if (v3) {
-        v3->Proc((class CSkyContext *) a1, 1);
+        v3->Proc(a1, 1);
     }
     a1->func_v1(1);
     v4 = a0->mUnk_10;
     if (v4) {
-        ((UnkVirtuals *) v4)->func_v2(a1, 1);
+        v4->func_v2(a1, 1);
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {

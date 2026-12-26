@@ -331,7 +331,7 @@ void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
             a0->mUnk_58 = a0->mUnk_118;
         } else {
             v3 = a0->mUnk_114 * (v2 - v1) + a0->mUnk_118 * v1;
-            v4 = v3 < 0 ? -((u32) -v3 / v2) : (u32) v3 / v2;
+            v4 = v3 < 0 ? -((u32) -v3 / v2) : v3 / v2;
             a0->mUnk_58 = v4;
         }
         v5 = a0->mUnk_60;
@@ -422,7 +422,7 @@ void func_ov028_020d31b0(s32 a0) {
 }
 
 void *func_ov028_020d3228(s32 a0) {
-    return (Unk02012e2cZ *) ((CActorManage *) ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_1d8)
+    return (data_ov028_020dd700->mUnk_1d8)
         ->func_02012e2c(a0 | 0x10000000);
 }
 
@@ -467,7 +467,7 @@ s32 func_ov028_020d32e0(s32 a0) {
     v2 = ((s32 *) a0)[1];
     v3 = ((s32 *) a0)[2];
     v4 = ((s32 *) a0)[3];
-    v5 = (Unkov028_020d2c7c *) &((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
+    v5 = &data_ov028_020dd700->mUnk_120;
     if (v5 != 0) {
         *(u16 *) ((u8 *) v5 + 0x2c) = v1;
         *(u16 *) ((u8 *) v5 + 0x44) = v1;
@@ -479,7 +479,7 @@ s32 func_ov028_020d32e0(s32 a0) {
 s32 func_ov028_020d3324(void) {
     struct Unkov028_020d2c7c *v1;
 
-    v1 = & ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
+    v1 = & data_ov028_020dd700->mUnk_120;
     if (v1 != 0) {
         return (v1->mUnk_00 & 2) == 0;
     }
@@ -490,15 +490,15 @@ s32 func_ov028_020d3354(s32 a0) {
     s32 v1;
 
     v1 = *(s32 *) a0;
-    ((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_1d4 = 0x1a;
-    *(s32 *) &data_020bd518 = v1;
+    data_ov028_020dd700->mUnk_1d4 = 0x1a;
+    *&data_020bd518 = v1;
     return 0;
 }
 
 s32 func_ov028_020d3380(s32 *a0) {
     Unkov028_020d233c *v1;
 
-    v1 = ((Unkov028_020d233c *) data_ov028_020dd700);
+    v1 = data_ov028_020dd700;
     func_ov028_020d27fc((Unkov028_020d27fcZ *) v1, (void *) *a0);
     v1->mUnk_1cc = v1->mUnk_1cc | 1;
     return 0;
@@ -569,7 +569,7 @@ s32 func_ov028_020d3490(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (CActor *) (func_ov028_020d3228(v1));
     if (v4) {
-        v4->func_v12((Unk020031ac *) &sp0, v3);
+        v4->func_v12(&sp0, v3);
     }
     return 0;
 }

@@ -90,12 +90,12 @@ void CGameSystem::InitSystem(struct Unk0200d668 *a1) {
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
+    func_0200b9f8(data_020aa7d4, 0);
     func_0200b9f8(&data_020aa7d4[1], 1);
     gGameData.func_02001d10(1);
     func_02021678((s32) &data_020b6160);
     mUnk_97f8 = 0;
-    ((CBinaryFileLoadManage *) &mUnk_04)->func_02002218();
+    mUnk_04.func_02002218();
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
             OS_SPrintf(v1, "%s/%s.acf", a1->mUnk_10, a1->mUnk_0c[v2]);

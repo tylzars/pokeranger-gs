@@ -122,7 +122,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
                     mUnk_a8.mUnk_18 = v4;
                 }
                 func_020292c4(&mUnk_a8);
-                MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                 mUnk_cc.mUnk_0a = v3->mUnk_20.mUnk_08;
                 mUnk_cc.mUnk_08 = v3->mUnk_20.mUnk_0a;
                 func_02029424(&mUnk_cc, 0);
@@ -130,7 +130,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
                 G3_Translate(v3->mUnk_08, v6, 0);
                 v7 = mUnk_124.mUnk_00.mUnk_10;
                 G3_Scale(mUnk_124.mUnk_00.mUnk_0c, v7, 0x1000);
-                MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+                MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             }
             G3_PopMtx(1);
             v3++;
@@ -225,7 +225,7 @@ void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
         a1->mUnk_04 = 0x258;
     } else {
         a1->mUnk_00 = 0x1f;
-        if (((CEnvEffectBase *) a0)->func_v4() == 0x17) {
+        if (a0->func_v4() == 0x17) {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x18) + 0xc;
         } else {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x14) + 2;

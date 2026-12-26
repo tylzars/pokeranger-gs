@@ -414,7 +414,7 @@ void func_ov002_020febf0(CFieldWildPokemon *a0, Unk020031ac *a1, s32 a2) {
         a0->func_v5(2, 0);
     }
     a0->func_02010968(v2);
-    a0->mUnk_b0.func_020139a0((Unk020031ac *) a1, a2);
+    a0->mUnk_b0.func_020139a0(a1, a2);
     a0->mUnk_bac = a1->mUnk_00;
     a0->mUnk_bb0 = a1->mUnk_04;
     a0->mUnk_80c = 2;
@@ -509,7 +509,7 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
                     if (v25 != 0) {
                         sp20.mUnk_00 = (((s16 *) &FX_SinCosTable_)[(angle >> 4 << 1) + 1]);
                         sp20.mUnk_04 = (((s16 *) &FX_SinCosTable_)[angle >> 4 << 1]);
-                        v26 = func_0200316c((struct UnkS32x2 *) &sp20, (struct UnkS32x2 *) &sp28);
+                        v26 = func_0200316c(&sp20, &sp28);
                         if (v26 != 0 &&
                             (s32) ((((s64) v26 << 0xc) / (s64) v25)) >
                                 (((s16 *) &FX_SinCosTable_)[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) +
@@ -921,7 +921,7 @@ void CFieldWildPokemon::func_v62(s32 a1) {
 void CFieldWildPokemon::func_v63(Unk020031ac *a1) {
     Unk020031ac *v1;
 
-    v1 = ((CActor *) this)->func_v11();
+    v1 = this->func_v11();
     FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_bac = a1->mUnk_00;
     mUnk_bb0 = a1->mUnk_04;

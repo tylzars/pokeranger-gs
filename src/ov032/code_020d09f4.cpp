@@ -52,7 +52,7 @@ void CDownloadMissionEndScene::LoadResource() {
     a0->mUnk_22 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
     a0->mUnk_23 = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
-        struct UnkU8x2 *v1 = (struct UnkU8x2 *) ((Unk020bd32c *) v2)->func_0205d9b8(i);
+        struct UnkU8x2 *v1 = v2->func_0205d9b8(i);
 
         a0->mUnk_24[i].mUnk_00 = v1->mUnk_00;
         a0->mUnk_24[i].mUnk_01 = v1->mUnk_01;
@@ -63,7 +63,7 @@ void CDownloadMissionEndScene::LoadResource() {
         }
         a0->mUnk_420c[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[i];
     }
-    ((Unk020bd32c *) v2)->func_0205e93c();
+    v2->func_0205e93c();
     a0->mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
     a0->mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[0];
     a0->mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];
@@ -77,7 +77,7 @@ void CDownloadMissionEndScene::LoadResource() {
     a0->mUnk_10 = 0;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    func_0200a894((struct Unk0200a910 *) &a0->mUnk_4238);
+    func_0200a894(&a0->mUnk_4238);
     a0->mUnk_4238.mUnk_00 = 4;
     a0->mUnk_4238.func_0200a8b8(&a0->mUnk_4238.mUnk_04, 0xb72, 0);
     a0->mUnk_4238.func_0200a8b8(&a0->mUnk_4238.mUnk_20, 0xb71, 0);
@@ -92,7 +92,7 @@ void CDownloadMissionEndScene::LoadResource() {
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
-    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_0201da34((s32) &data_020b4da4);
     data_020aa770.func_02009094();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -143,11 +143,11 @@ s32 CDownloadMissionEndScene::func_v2() {
             s32 v4;
             Unk020bd32c *v3 = &data_020bd32c;
 
-            ((Unk020bd32c *) v3)->func_0205eaa0(mUnk_14);
-            ((Unk020bd32c *) v3)->func_0205d448(mUnk_18);
-            ((Unk020bd32c *) v3)->func_0205eaf0(mUnk_1a);
+            v3->func_0205eaa0(mUnk_14);
+            v3->func_0205d448(mUnk_18);
+            v3->func_0205eaf0(mUnk_1a);
             for (v4 = 0; v4 < 7; v4++) {
-                ((Unk020bd32c *) v3)->func_0205d734(v4, mUnk_1b[v4]);
+                v3->func_0205d734(v4, mUnk_1b[v4]);
             }
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;

@@ -237,7 +237,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
             func_ov003_0210ef20_inline_a(v12, pos);
             func_ov003_0210ef20_inline_b(v12, pos);
             v12->func_v6();
-            ((CSkyEnvEffect *) v12)->func_ov003_0210f230();
+            v12->func_ov003_0210f230();
         }
     }
     mUnk_20 += mUnk_24;
@@ -259,9 +259,9 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
 void CSkyEnvEffectManage::func_ov003_0210f150() {
     s32 v1;
 
-    ((CSkyEnvEffectManage *) this)->func_ov003_0210f1c0();
+    this->func_ov003_0210f1c0();
     for (v1 = mUnk_1c = -0x60000; v1 < 0x200000; v1 = mUnk_1c += mUnk_14 << 0xc) {
-        ((CSkyEnvEffectManage *) this)->func_ov003_0210ef20();
+        this->func_ov003_0210ef20();
     }
 }
 

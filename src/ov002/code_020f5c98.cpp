@@ -26,7 +26,7 @@ CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), 
 s32 CFieldTargetObjectFallVertical::func_v30(s32 a1) {
     s32 v1;
 
-    v1 = ((CFieldTargetObject *) this)->CFieldTargetObject::func_v30(a1);
+    v1 = this->CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }

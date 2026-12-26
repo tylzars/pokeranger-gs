@@ -126,7 +126,7 @@ void CCaptureNormalState::Init(CCaptureContext *a1) {
 void CCaptureNormalState::func_v1(CCaptureContext *a1, s32 a2) {
     s32 v[3];
 
-    func_ov003_020fa820((CCaptureContext *) a1, a2, data_ov003_0211e234, v);
+    func_ov003_020fa820(a1, a2, data_ov003_0211e234, v);
 }
 
 s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, s32 *a4) {
@@ -161,8 +161,8 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
         case 1:
             if (func_ov003_020d40cc(a1) != 0) {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && ((CCaptureContext *) a1)->func_ov003_020d40fc() != 0) {
-                        ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
+                    if (func_ov003_020d40cc(a1) == 0 && a1->func_ov003_020d40fc() != 0) {
+                        a1->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     v1->func_ov003_020f3e94(1);
                     a1->mUnk_2b = 3;
@@ -172,8 +172,8 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                 }
             } else {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && ((CCaptureContext *) a1)->func_ov003_020d40fc() != 0) {
-                        ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
+                    if (func_ov003_020d40cc(a1) == 0 && a1->func_ov003_020d40fc() != 0) {
+                        a1->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     v1->func_ov003_020f3e94(1);
                     a1->mUnk_2b = 3;
@@ -190,22 +190,22 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
     }
     if (func_ov003_020d1634() != 0) {
-        func_02012f04(&v3, (CActorManage *) v1);
-        if ((void *) func_02012f54(&v3) == 0) {
+        func_02012f04(&v3, v1);
+        if (func_02012f54(&v3) == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
-                ((CCaptureContext *) a1)->func_ov003_020d3d80(2);
+                a1->func_ov003_020d3d80(2);
                 return 1;
             }
         } else if (func_ov003_020e4ecc(v2) != 0) {
-            ((CCaptureContext *) a1)->func_ov003_020d3d80(3);
+            a1->func_ov003_020d3d80(3);
             return 1;
         } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_142 & 1) == 0) {
-            ((CCaptureContext *) a1)->func_ov003_020d3d80(6);
+            a1->func_ov003_020d3d80(6);
             return 1;
         } else if (func_ov003_020d40cc(a1) != 0 && v1->func_ov003_020f3ef4() != 0) {
-            ((CCaptureContext *) a1)->func_ov003_020d3d80(0xc);
+            a1->func_ov003_020d3d80(0xc);
         } else if (func_ov003_020d40cc(a1) != 0 && v1->func_ov003_020f3fa0() != 0) {
-            ((CCaptureContext *) a1)->func_ov003_020d3d80(0xc);
+            a1->func_ov003_020d3d80(0xc);
         }
     }
     return 0;

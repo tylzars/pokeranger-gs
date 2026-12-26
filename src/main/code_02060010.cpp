@@ -306,11 +306,11 @@ s32 func_02060aa8(struct Unk02060e54Z *a0, s32 a1) {
     s32 v3;
     s32 v2;
 
-    v1 = ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(a1))->mUnk_2e;
+    v1 = (data_020bd37c.func_0205f25c(a1))->mUnk_2e;
     v2 = data_020bd444.mUnk_00.func_0202272c();
     for (v3 = 0; v3 < v2; v3++) {
         v4 = data_020bd444.func_0205f450(v3);
-        if (v1 == ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(v4->mUnk_02))->mUnk_2e) {
+        if (v1 == (data_020bd37c.func_0205f25c(v4->mUnk_02))->mUnk_2e) {
             return v4->mUnk_00;
         }
     }

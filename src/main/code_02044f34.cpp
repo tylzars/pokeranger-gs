@@ -134,7 +134,7 @@ void CCommuScene::LoadResource() {
 void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
-    func_02001e44((s32) ((u8 *) &gEventFlags), (s32) func_0200de38);
+    func_02001e44((s32) &gEventFlags, (s32) func_0200de38);
     func_020775d8((struct Unk020c6594_11 *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4;
@@ -640,11 +640,11 @@ void CCommuScene::func_0204601c() {
             v17 = data_020b99f8;
             v18 = v17->vfunc_84();
             MIi_CpuClearFast(0, v18, 0x68);
-            DC_FlushRange((const void *) v18, 0x68);
+            DC_FlushRange(v18, 0x68);
             v19 = data_020b99f8;
             v20 = v19->vfunc_88();
             MIi_CpuClearFast(0, v20, 0x68);
-            DC_FlushRange((const void *) v20, 0x68);
+            DC_FlushRange(v20, 0x68);
             func_0204b450();
             v21 = data_020b99f8;
             if (v21->vfunc_20((s32) sp0.mUnk_21) != 0) {
@@ -692,7 +692,7 @@ s32 CCommuScene::func_020462dc() {
     switch (v1) {
         case 1:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0x1e, 1);
+            ((&data_020b61b0))->func_02022538(1, 0x1e, 1);
             func_02045a3c(9);
             return 1;
         case 2:
@@ -702,7 +702,7 @@ s32 CCommuScene::func_020462dc() {
             break;
         case 3:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0x1e, 1);
+            ((&data_020b61b0))->func_02022538(1, 0x1e, 1);
             func_02045a3c(0xa);
             return 1;
         case 4:

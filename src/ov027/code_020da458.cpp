@@ -28,7 +28,7 @@ void EndWirelessLink(void) {
             if (IsWirelessConnected() != 0) {
                 return;
             }
-            v2 = (WirelessLink *) GetWirelessLink();
+            v2 = GetWirelessLink();
             RequestLinkReset();
             v2->mResetRequested = 1;
             break;
@@ -54,7 +54,7 @@ u32 GetWirelessState(void) {
 WirelessLink *SetWirelessState(s32 a0) {
     WirelessLink *v1;
 
-    v1 = (WirelessLink *) GetWirelessLink();
+    v1 = GetWirelessLink();
     v1->mState = a0;
     return v1;
 }
@@ -66,7 +66,7 @@ u8 DWCi_GetConnectionAID(void) {
 WirelessLink *SetRequestedState(s32 a0) {
     WirelessLink *v1;
 
-    v1 = (WirelessLink *) GetWirelessLink();
+    v1 = GetWirelessLink();
     v1->mRequestedState = a0;
     return v1;
 }
@@ -78,7 +78,7 @@ s32 GetWirelessRole(void) {
 struct WirelessLink *SetWirelessRole(s32 a0) {
     struct WirelessLink *p = GetWirelessLink();
 
-    ((WirelessLink *) p)->mRole = a0;
+    p->mRole = a0;
     return p;
 }
 
@@ -107,13 +107,13 @@ s32 GetRecvBuffer(void) {
 }
 
 Unkov027_020da5a8 *GetBeaconBuffer(void) {
-    return (Unkov027_020da5a8 *) (GetWirelessLink()->mScanBuf);
+    return (GetWirelessLink()->mScanBuf);
 }
 
 struct WirelessLink *SetOwnAid(s32 a0) {
     struct WirelessLink *p = GetWirelessLink();
 
-    ((WirelessLink *) p)->mAid = a0;
+    p->mAid = a0;
     return p;
 }
 
@@ -128,7 +128,7 @@ void SetWirelessConnected(s32 a0) {
 struct WirelessLink *SetWirelessWasDisconnected(s32 a0) {
     struct WirelessLink *p = GetWirelessLink();
 
-    ((WirelessLink *) p)->mWasDisconnected = a0;
+    p->mWasDisconnected = a0;
     return p;
 }
 

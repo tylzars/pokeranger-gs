@@ -156,7 +156,7 @@ static inline void func_0201af9c_draw(struct CG2DCell *cell, s32 x, s32 y, struc
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
-    func_0200b95c(cell, GX_GetOBJVRamModeChar(), anim, (void *) &pos);
+    func_0200b95c(cell, GX_GetOBJVRamModeChar(), anim, &pos);
 }
 
 void CMenuExtObj::func_v4() {
@@ -218,7 +218,7 @@ void UnkStruct_0201b0f0::func_0201b154() {
     mUnk_178 = -1;
     mUnk_17c = -1;
     for (v1 = 0; v1 < 4; v1++) {
-        func_0200a894((struct Unk0200a910 *) &mUnk_00[v1]);
+        func_0200a894(&mUnk_00[v1]);
         mUnk_160[v1] = 0;
     }
 }

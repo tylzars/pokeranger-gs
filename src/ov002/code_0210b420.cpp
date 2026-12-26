@@ -63,7 +63,7 @@ struct Unkov002_0210b420 {
 extern Unk020a1e78 data_ov002_02121764;
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0) {
-    a0->mUnk_00 = (Unk020a1e78 *) (&data_020a29bc);
+    a0->mUnk_00 = (&data_020a29bc);
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 0;
     a0->mUnk_0c = 0;
@@ -83,7 +83,7 @@ void CCommuField::func_v11() {
 s32 CCommuField::func_v2() {
     s32 v1;
 
-    if (((UnkStruct_020422a4 *) mUnk_20)->func_020449d8() != 0) {
+    if (mUnk_20->func_020449d8() != 0) {
         v1 = data_020b874c.mUnk_1178;
         if (v1 != 2 && v1 != 3) {
             data_020b874c.mUnk_1194 = 1;
@@ -107,7 +107,7 @@ void CCommuField::func_v4() {
 
 void CCommuField::func_v7(s32 a1) {
     CCommuField *a0 = this;
-    ((CFieldScene *) a0)->CFieldScene::func_v7(a1);
+    a0->CFieldScene::func_v7(a1);
     a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mUnk_20;
     a0->mUnk_20->mUnk_20 = 0;
 }
@@ -117,7 +117,7 @@ void CCommuField::func_v14() {}
 CCommuPlayer::CCommuPlayer() {
     func_ov002_020f7724(0x1cc, 0x18);
     mUnk_7dc |= 0x200;
-    ((CCommuTextPrimitive *) &mUnk_1248)->func_v4();
+    mUnk_1248.func_v4();
 }
 
 void CCommuPlayer::func_v2(s32 a1) {
@@ -129,7 +129,7 @@ void CCommuPlayer::func_v2(s32 a1) {
     }
     v1 = func_v11();
     ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(UnkS32x2 *) &v1->mUnk_00);
-    ((CCommuTextPrimitive *) &mUnk_1248)->func_v5(a1);
+    mUnk_1248.func_v5(a1);
 }
 
 void CCommuPlayer::func_v3() {
@@ -201,7 +201,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
             v4 = 1;
         }
     }
-    if (((CFieldPlayer *) a0)->CFieldPlayer::func_v34(a1, a2, a3, v4, a5, a6) != 0) {
+    if (a0->CFieldPlayer::func_v34(a1, a2, a3, v4, a5, a6) != 0) {
         v9 = (CCommuContext *) data_ov002_021260e0;
         v10 = data_020b99fc->mUnk_10;
         if (v10 == v9->func_v14(0x18)) {
@@ -217,7 +217,7 @@ void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
     Unk020031ac *a1 = param_1;
     a0->mUnk_b0.func_020139d8(a1, a2);
-    ((CActor *) a0)->func_v5(2, 0);
+    a0->func_v5(2, 0);
     a0->mUnk_7f4 = 0xa;
 }
 
@@ -235,7 +235,7 @@ void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
 }
 
 void func_ov002_0210b9d0(CCommuPlayer *a0) {
-    ((CCommuTextPrimitive *) &a0->mUnk_1248)->func_v7(3, 0);
+    a0->mUnk_1248.func_v7(3, 0);
 }
 
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0) {
@@ -266,7 +266,7 @@ void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {
             v1 = 8;
             break;
     }
-    ((CCommuTextPrimitive *) &a0->mUnk_1248)->func_v7(v1, 0);
+    a0->mUnk_1248.func_v7(v1, 0);
 }
 
 void CCommuPlayer::func_v35() {
@@ -277,7 +277,7 @@ void CCommuPlayer::func_v35() {
     a0->mUnk_848 = 0;
     a0->func_v17(0x7fff);
     a0->mUnk_13c = 0x1f;
-    ((CActorIcon *) &a0->mUnk_1d8)->func_0204f508();
+    a0->mUnk_1d8.func_0204f508();
     a0->func_v16();
     v1 = a0->mUnk_7f4;
     if (v1 == 3 || v1 == 8) {

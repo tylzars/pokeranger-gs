@@ -86,7 +86,7 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
             } else {
                 v12 = new CHeapP;
             }
-            data_020aa0c8.func_02001038(v7, (void *) v12);
+            data_020aa0c8.func_02001038(v7, v12);
             v7++;
         } while (v7 < 4);
     }
@@ -185,7 +185,7 @@ void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        func_0200baa8((struct Unk0200b91c *) data_020aa7d4);
+        func_0200baa8(data_020aa7d4);
         func_0200baa8(&data_020aa7d4[1]);
         OS_SleepThread(0);
     }

@@ -180,7 +180,7 @@ void CopyApEntryToWorkCopy(s32 entryIndex) {
     ApStore *store = gApStore;
     ApEntry *entry = &store->mPages[entryIndex].mEntry;
 
-    *(struct Unkov004_02290730 *) &store->mWorkCopy.mEntry = *(struct Unkov004_02290730 *) entry;
+    *&store->mWorkCopy.mEntry = *entry;
     store->mWorkCopy.mEntryIndex = entryIndex;
     if (memcmp(entry->mIp, gAddressNone, 4)) {
         gApStore->mWorkCopy.mIpNone = FALSE;

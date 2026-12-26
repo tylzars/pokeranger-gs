@@ -123,7 +123,7 @@ void CFieldTargetObjectFallRock::func_v3() {
 }
 
 void CFieldTargetObjectFallRockGround::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    ((CFieldTargetObjectFallRock *) this)->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
+    this->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
     mUnk_92c = 1;
 }
 
@@ -158,7 +158,7 @@ s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
 }
 
 void CFieldTargetObjectFallRockPlayer::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    ((CFieldTargetObjectFallRock *) this)->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
+    this->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
     mUnk_92c = 1;
     mUnk_930 = 1;
 }

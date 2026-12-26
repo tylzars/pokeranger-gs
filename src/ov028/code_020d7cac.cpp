@@ -258,7 +258,7 @@ void CDemoLine::func_ov028_020d8350() {
 CDemoLogoState::CDemoLogoState() {}
 
 void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v1;
 
     func_ov028_020d8798(1, 0x2566, 0);
@@ -553,11 +553,11 @@ void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
 }
 
 void CDemoSignState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v1;
 
     (*(Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(&data_020c15a8, a2);
-    if (((*(Unk020c15a8_13 *) &data_020c15a8).mUnk_20 & 1) != 0) {
+    if (((*&data_020c15a8).mUnk_20 & 1) != 0) {
         mUnk_0c.func_ov028_020d7a74(a2);
     }
     v1 = mUnk_04;
@@ -625,13 +625,13 @@ CDemoSignState::~CDemoSignState() {}
 CDemoWaterState::CDemoWaterState() {}
 
 void CDemoWaterState::func_v0(Unkov028_020d8fd8Z *param_1) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     u32 pl0;
 
     mUnk_0c.mUnk_04 = 0x80000000;
     a1->mUnk_08 = 0x100000;
     a1->mUnk_0c = 0x270000;
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6184(0, 1, 0, 0x100, 0x2f0);
+    mUnk_0c.func_ov028_020d6184(0, 1, 0, 0x100, 0x2f0);
     mUnk_0c.func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     pl0 = GX_GetVisiblePlane();
@@ -643,12 +643,12 @@ void CDemoWaterState::func_v0(Unkov028_020d8fd8Z *param_1) {
 
 // non-matching: sched
 void CDemoWaterState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v2;
     s32 v3;
 
     v2 = a1->mUnk_08;
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2, a1->mUnk_0c);
+    mUnk_0c.func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2, a1->mUnk_0c);
     v3 = mUnk_04;
     switch (v3) {
         case 0:
@@ -674,7 +674,7 @@ void CDemoWaterState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoWaterState::func_v5(Unkov028_020d8fd8Z *a1) {
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d63a8();
+    mUnk_0c.func_ov028_020d63a8();
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d42a8(a1->mUnk_1d8);
 }
@@ -752,7 +752,7 @@ void CDemoSkyState::func_v0(Unkov028_020d8fd8Z *param_1) {
 }
 
 void CDemoSkyState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v1;
 
     v1 = mUnk_04;
@@ -843,7 +843,7 @@ void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
 }
 
 void CDemoTitleState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v1;
 
     v1 = mUnk_04;
@@ -1214,7 +1214,7 @@ void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
 }
 
 void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
+    Unkov028_020d8fd8Z *a1 = param_1;
     s32 v1 __attribute__((aligned(4)));
     class UnkStruct_0201c520 *v2;
     s32 v3;
@@ -1265,8 +1265,8 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             break;
         case 7:
             a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x10 & ~0x20;
-            ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
-            ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            ((&data_020b61b0))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+            ((&data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_04 = 8;
             break;
         case 8:
@@ -1491,7 +1491,7 @@ void CDemoErrorState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
             break;
         case 4:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_ov028_020d5ac4((u8 *) a1->mUnk_168);
+                func_ov028_020d5ac4(a1->mUnk_168);
                 a1->mUnk_1c4 = 2;
             }
             break;
@@ -1512,7 +1512,7 @@ void CDemoErrorState::func_v4() {
 }
 
 void CDemoErrorState::func_ov028_020da254(Unkov028_020d8fd8Z *a1) {
-    func_0200e978((Unk0200e724Z *) &a1->mUnk_17c);
+    func_0200e978(&a1->mUnk_17c);
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -1608,12 +1608,12 @@ s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1) {
     if (v1 == 0) {
         return v1;
     }
-    a0->mUnk_8e4 = func_ov028_020da8ac(a0, (UnkS32x4 *) &a0->mUnk_1be8);
+    a0->mUnk_8e4 = func_ov028_020da8ac(a0, &a0->mUnk_1be8);
     v2 = (UnkVirtuals *) &a0->mUnk_04;
     v2->func_v4(a1);
     v3 = (UnkVirtuals *) &a0->mUnk_8f0;
     v3->func_v4(a1);
-    a0->mUnk_1c08 = func_ov028_020da8ac(a0, (UnkS32x4 *) &a0->mUnk_1bf8);
+    a0->mUnk_1c08 = func_ov028_020da8ac(a0, &a0->mUnk_1bf8);
     v4 = (a0->mUnk_00 & 8) != 0;
     if (v4 != 1) {
         return v4;
@@ -1981,10 +1981,10 @@ void func_ov028_020db38c(s32 a0) {
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
     v1 = new CBGText();
-    ((CBGText *) v1)->func_02006544(2, 2, 1);
+    v1->func_02006544(2, 2, 1);
     v1->func_v2(1);
     v2 = new CBGText();
-    ((CBGText *) v2)->func_02006544(4, 0xf, 1);
+    v2->func_02006544(4, 0xf, 1);
     v2->func_v2(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
@@ -2013,9 +2013,9 @@ void func_ov028_020db38c(s32 a0) {
     b0.func_0200a900();
     func_ov028_020d2854((Unkov028_020d2854 *) data_ov028_020dd700, 0x10000e8);
     v4 = data_020aa770.func_0200918c(0x10000e8, 9);
-    ((CBGText *) v1)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    v1->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);
-    ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    v2->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v2->func_v3(0, 0x80, 2, 1, v4, 1);
     delete v1;
     delete v2;

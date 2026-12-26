@@ -79,10 +79,10 @@ void CSkyEnemyObjectManage::func_v6(s32 a1) {
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (CActor *) mUnk_08[v1];
+            v2 = mUnk_08[v1];
             if (v2 && v2->mUnk_04_0) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = (CActor *) mUnk_08[v1];
+                v3 = mUnk_08[v1];
                 v3->func_v2(1);
             }
         }

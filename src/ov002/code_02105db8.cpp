@@ -219,7 +219,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v2.mUnk_04 = 0x18000;
             v2.mUnk_08 = 0xe0000;
             v2.mUnk_0c = 0x98000;
-            if (func_02003880((struct UnkS32x4 *) &v3, (struct UnkS32x4 *) &v2) != 0) {
+            if (func_02003880(&v3, &v2) != 0) {
                 func_ov002_021063d8(a1);
             }
         }
@@ -329,7 +329,7 @@ s32 CFieldUpper::func_v5(s32 a1) {
     s32 v6;
 
     v1 = mUnk_04;
-    v2 = (Unk020011cc *) (struct Unk020aa0c8 *) &data_020aa0c8;
+    v2 = &data_020aa0c8;
     v3 = v2->mUnk_1c;
     v4 = mUnk_10;
     v5 = (CUpperScreenBase *) v2->func_02000ff0(1);
@@ -444,10 +444,10 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     v5 = &data_020b61b0;
-    if (((UnkStruct_020b61b0 *) ((s32) v5))->func_02022580((s32) 1) != 0) {
+    if (((v5))->func_02022580((s32) 1) != 0) {
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) v5))->func_02022538((s32) 1, (s32) 0xa, (s32) 1);
+    ((v5))->func_02022538((s32) 1, (s32) 0xa, (s32) 1);
 }
 
 extern u8 data_ov002_02124798[];
@@ -469,7 +469,7 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     CUpperScreenBase *v12;
 
     v1 = a0->mUnk_08;
-    v2 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
+    v2 = (*&data_020aa2d4);
     if (a0->mUnk_04 == v1) {
         v3 = a0->mUnk_0c;
         if (v3->mUnk_04 != 0) {
@@ -533,7 +533,7 @@ void func_ov002_02106b74(CFieldUpper *a0) {
         case 0:
             break;
         case 1:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) != 0) {
+            if (v2->func_02022664(1) != 0) {
                 return;
             }
             v3 = func_ov002_02106970(a0, 0) != 0 ? 3 : 2;
@@ -567,10 +567,10 @@ void func_ov002_02106b74(CFieldUpper *a0) {
                 return;
             }
             a0->mUnk_10 = 4;
-            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0xa, 1);
+            v2->func_020224f0(1, 0xa, 1);
             return;
         case 4:
-            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) == 0) {
+            if (v2->func_02022664(1) == 0) {
                 a0->mUnk_10 = 0;
             }
             return;
@@ -673,7 +673,7 @@ void CFieldUpperNormal::func_v14() {
     GXS_SetVisiblePlane(0x1f);
     func_v15();
     OS_WaitVBlankIntr();
-    func_02009e60((u8 *) (sp1c));
+    func_02009e60((sp1c));
 }
 
 void CFieldUpperNormal::func_v15() {
@@ -919,15 +919,15 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
         v2 = 0;
         for (; v2 < v1->func_0205cbb4(-1); v2++) {
             v3 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(v1->func_0205cc5c(v2, -1));
-            mUnk_08.func_02016f68(1, data_ov002_021247d8[v2], (UnkStruct_0200ab40 *) mUnk_287c[v2], 0);
-            mUnk_08.func_02016f68(1, data_ov002_021247bc[v2], (UnkStruct_0200ab40 *) mUnk_2898[v2], 0);
+            mUnk_08.func_02016f68(1, data_ov002_021247d8[v2], mUnk_287c[v2], 0);
+            mUnk_08.func_02016f68(1, data_ov002_021247bc[v2], mUnk_2898[v2], 0);
             v4 = v3->mUnk_31;
             v5 = v1->func_0205ccf0(v2, -1) == 0x58010fff || (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x801 ||
                  (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x803;
-            func_ov002_02107bb0((s32) v2, (s32) v4, (s32) v5);
+            func_ov002_02107bb0(v2, v4, v5);
         }
         while (v2 < 7) {
-            func_ov002_02107bb0((s32) v2, (s32) -1, (s32) 0);
+            func_ov002_02107bb0(v2, (s32) -1, (s32) 0);
             v2++;
         }
         return 1;
@@ -1033,11 +1033,11 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     mUnk_08.func_02016878(1, 0, 0);
     mUnk_08.func_02016878(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        mUnk_08.func_02016750(1, 0, (void *) (s32) v1->func_0200918c(0x100010a, v3), 0x38, 0,
+        mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x100010a, v3), 0x38, 0,
                               7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        mUnk_08.func_02016750(1, 1, (void *) ((s32) v1->func_0200918c(0x100010a, v4 + 0xd)),
+        mUnk_08.func_02016750(1, 1, (v1->func_0200918c(0x100010a, v4 + 0xd)),
                               0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();
@@ -1320,5 +1320,5 @@ s32 CFieldUpperSingle::func_v5() {
 }
 
 void CFieldUpperSingle::func_v6() {
-    ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
+    mUnk_08.func_02017d5c();
 }

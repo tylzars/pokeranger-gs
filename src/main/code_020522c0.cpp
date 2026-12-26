@@ -38,7 +38,7 @@ UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
     }
     for (i = 0; i < mUnk_04; i++) {
         if (!mUnk_08[i]) {
-            mUnk_08[i] = (CActor *) func_020523b8(a1);
+            mUnk_08[i] = func_020523b8(a1);
             v1 = (UnkStruct_02051784 *) mUnk_08[i];
             mUnk_0c++;
             break;

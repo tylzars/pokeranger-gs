@@ -58,7 +58,7 @@ s32 func_02064728(struct UnkS32x4 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = (v1 << 0xc);
     s32 v2 = a0->mUnk_0c;
-    ((CTutorialObject *) (func_020645c8(0)))->func_02064068(&sp0, (v3 = a0->mUnk_08 << 0xc), v2);
+    ((func_020645c8(0)))->func_02064068(&sp0, (v3 = a0->mUnk_08 << 0xc), v2);
     return 0;
 }
 
@@ -92,7 +92,7 @@ s32 func_020647c0(struct UnkS32x4 *a0) {
     v2 = (a0->mUnk_08 << 16) / 360;
     v4 = a0->mUnk_0c;
     v5 = func_020645c8(0);
-    ((CTutorialObject *) v5)->func_02064210(v3, v1, v2, v4);
+    v5->func_02064210(v3, v1, v2, v4);
     return 0;
 }
 
@@ -223,7 +223,7 @@ s32 func_02064a08(struct UnkS32x5 *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (func_020645c8(v1));
     if (v5) {
-        ((CTutorialObject *) v5)->func_02064068(&sp0, v4, v3);
+        v5->func_02064068(&sp0, v4, v3);
     }
     return 0;
 }
@@ -280,13 +280,13 @@ s32 func_02064af0(struct UnkS32x5 *a0) {
     v6 = (v2 << 0x10) / 0x168;
     v7 = func_020645c8(a0->mUnk_00);
     if (v7 != 0) {
-        ((CTutorialObject *) v7)->func_02064210(v4, v5, v6, v3);
+        v7->func_02064210(v4, v5, v6, v3);
     }
     return 0;
 }
 
 s32 func_02064b6c(struct UnkS32x5 *a0) {
-    ((CTutorialManage *) (((s32) &data_020c15a8)))
+    (((&data_020c15a8)))
         ->func_020634f4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
     return 0;
 }
@@ -492,7 +492,7 @@ void FlushPrintFile(void) {
     if (v1 == 0) {
         return;
     }
-    v2 = (s32) gPrintOutputState.mBufferPos - (s32) gPrintFileBuffer;
+    v2 = gPrintOutputState.mBufferPos - gPrintFileBuffer;
     if (v2 != 0) {
         fwrite(gPrintFileBuffer, v2, 1, (FILE *) v1);
         fflush(gPrintOutputState.mFile);
@@ -617,8 +617,8 @@ struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065
     struct Unk02065228 *v1;
     struct ScriptFunction *v2;
 
-    for (v1 = (struct Unk02065228 *) gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
-        v2 = FindFunctionEntry((struct Unk02065228 *) v1, a0);
+    for (v1 = gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
+        v2 = FindFunctionEntry(v1, a0);
         if (v2 != 0) {
             if (a1 != 0) {
                 *a1 = v1;
@@ -746,13 +746,13 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     v0->mUnk_0c += a0;
     v0->mUnk_10 = 0;
     v2 = v0->mUnk_04;
-    if (v2 >= (u32) v0->mUnk_08) {
+    if (v2 >= v0->mUnk_08) {
         return;
     }
     do {
         ((struct Unk0206588cB *) v2)->mUnk_08 = a0 + (((struct Unk0206588cB *) v2)->mUnk_08 << 2);
         v2 += sizeof(struct Unk0206588cB);
-    } while (v2 < (u32) v0->mUnk_08);
+    } while (v2 < v0->mUnk_08);
 }
 
 s32 SetSyscallPage(s32 a0, u8 *a1) {
@@ -785,7 +785,7 @@ struct Unk01ff8050B *func_02065998(const char *a0, ...) {
 
     v1 = gScriptTables.mUnk_04;
     b0.mUnk_00 = (s32) a0;
-    b0.mUnk_04 = (void *) (&a0 + 1);
+    b0.mUnk_04 = (&a0 + 1);
     if (!v1) {
         return v1;
     }

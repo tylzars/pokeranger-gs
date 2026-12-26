@@ -113,7 +113,7 @@ void CCaptureCommandManage::func_ov003_020d0c58() {
 }
 
 void *func_ov003_020d0fc4(void) {
-    return (void *) data_ov003_0211e230;
+    return data_ov003_0211e230;
 }
 
 void CCaptureCommandManage::func_ov003_020d0fd4() {
@@ -420,9 +420,9 @@ void CCaptureCommandManage::func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, 
     u8 sp0[4];
     s32 v1;
 
-    *(u8 *) ((u8 *) sp0 + 1) = 0x8e;
+    *(sp0 + 1) = 0x8e;
     v1 = (s32) sp4;
-    *(u8 *) ((u8 *) sp0) = a1;
+    *sp0 = a1;
     *(u16 *) ((u8 *) v1) = a2;
     *(u16 *) ((u8 *) v1 + 2) = a4;
     *(u8 *) ((u8 *) v1 + 7) = a5;

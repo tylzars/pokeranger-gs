@@ -184,42 +184,42 @@ void CNameEntryUsScene::LoadResource() {
             mUnk_23f8[i][j] = v2[i][j];
         }
     }
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201620c(1, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02018354(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02018354(1, 0x135d, 0, 0, 0, 1, 0);
+    mUnk_14.func_0201620c(1, 0);
+    mUnk_14.func_02018354(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
+    mUnk_14.func_02018354(1, 0x135d, 0, 0, 0, 1, 0);
     for (s32 i = 0; i < 78; i++) {
-        ((UnkStruct_02016094 *) &mUnk_14)->func_02016dfc(0, i, 3);
+        mUnk_14.func_02016dfc(0, i, 3);
     }
     for (s32 i = 12; i < 72; i++) {
-        ((UnkStruct_02016094 *) &mUnk_14)->func_02016e40(0, i, 18, 18);
+        mUnk_14.func_02016e40(0, i, 18, 18);
     }
     for (s32 i = 72; i < 76; i++) {
-        ((UnkStruct_02016094 *) &mUnk_14)->func_02016e40(0, i, 21, 18);
+        mUnk_14.func_02016e40(0, i, 21, 18);
     }
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016e40(0, 76, 96, 21);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 0, 52, 6);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 1, 76, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 2, 94, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 3, 112, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 4, 130, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 5, 148, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 6, 166, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 7, 184, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 8, 44, 142);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 9, 100, 142);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 10, 156, 142);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 11, 192, 192);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 72, 192, 216);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_0201734c(0, 73, 216, 216);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016d6c(0, 11, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016d6c(0, 72, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016d6c(0, 73, 0);
+    mUnk_14.func_02016e40(0, 76, 96, 21);
+    mUnk_14.func_0201734c(0, 0, 52, 6);
+    mUnk_14.func_0201734c(0, 1, 76, 16);
+    mUnk_14.func_0201734c(0, 2, 94, 16);
+    mUnk_14.func_0201734c(0, 3, 112, 16);
+    mUnk_14.func_0201734c(0, 4, 130, 16);
+    mUnk_14.func_0201734c(0, 5, 148, 16);
+    mUnk_14.func_0201734c(0, 6, 166, 16);
+    mUnk_14.func_0201734c(0, 7, 184, 16);
+    mUnk_14.func_0201734c(0, 8, 44, 142);
+    mUnk_14.func_0201734c(0, 9, 100, 142);
+    mUnk_14.func_0201734c(0, 10, 156, 142);
+    mUnk_14.func_0201734c(0, 11, 192, 192);
+    mUnk_14.func_0201734c(0, 72, 192, 216);
+    mUnk_14.func_0201734c(0, 73, 216, 216);
+    mUnk_14.func_02016d6c(0, 11, 0);
+    mUnk_14.func_02016d6c(0, 72, 0);
+    mUnk_14.func_02016d6c(0, 73, 0);
     mUnk_239c = 7;
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016d6c(0, 85, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 78, 0, 0x1000115, 72, 16);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 79, 1, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 80, 2, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 81, 3, 0x1000115, -1, -1);
+    mUnk_14.func_02016d6c(0, 85, 0);
+    mUnk_14.func_02016704(0, 78, 0, 0x1000115, 72, 16);
+    mUnk_14.func_02016704(0, 79, 1, 0x1000115, -1, -1);
+    mUnk_14.func_02016704(0, 80, 2, 0x1000115, -1, -1);
+    mUnk_14.func_02016704(0, 81, 3, 0x1000115, -1, -1);
     ((UnkStruct_02016094 *) &mUnk_14)
         ->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 1),
                         ((UnkStruct_02016094 *) &mUnk_14)->func_02017408(0, 8) + 3, 5, 1, 0, 0);
@@ -229,14 +229,14 @@ void CNameEntryUsScene::LoadResource() {
     ((UnkStruct_02016094 *) &mUnk_14)
         ->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 3),
                         ((UnkStruct_02016094 *) &mUnk_14)->func_02017408(0, 10) + 1, 5, 1, 0, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016750(0, 81, v1->func_0200918c(0x10000ff, 5), 52, 5, 1, 1, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 82, 0, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 83, 1, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016704(0, 84, 2, 0x1000115, -1, -1);
+    mUnk_14.func_02016750(0, 81, v1->func_0200918c(0x10000ff, 5), 52, 5, 1, 1, 0);
+    mUnk_14.func_02016704(0, 82, 0, 0x1000115, -1, -1);
+    mUnk_14.func_02016704(0, 83, 1, 0x1000115, -1, -1);
+    mUnk_14.func_02016704(0, 84, 2, 0x1000115, -1, -1);
     if (func_ov021_020d04e4_inline() == 1) {
-        ((UnkStruct_02016094 *) &mUnk_14)->func_02016c84(0, 0, 1);
+        mUnk_14.func_02016c84(0, 0, 1);
     }
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02016900(0, 0);
+    mUnk_14.func_02016900(0, 0);
     func_ov021_020d1eb4();
     func_ov021_020d1b14();
     func_ov021_020d1b78();
@@ -588,7 +588,7 @@ s32 CNameEntryUsScene::func_ov021_020d1810() {
     if (v2 >= 0xc && v2 < 0x4c) {
         if (mUnk_23f0 == -1) {
             mUnk_23a8 = v2 - 0xc;
-            ((CNameEntryUsScene *) this)->func_ov021_020d1934(v2);
+            this->func_ov021_020d1934(v2);
         }
     }
     if (v1 == mUnk_23a8) {
@@ -650,7 +650,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
         }
         mUnk_23a0 = v5 + 1;
         func_ov021_020d1eb4();
-        ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
+        v1->func_0202208c(0xe6);
         return;
     }
     if (a1 == 0x4a) {
@@ -661,7 +661,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
         if (v6 > 0) {
             mUnk_23a0 = v6 - 1;
             func_ov021_020d1eb4();
-            ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+            v1->func_0202208c(0xe7);
         }
         func_ov021_020d1d98(mUnk_23a0, -1, -1);
         mUnk_23a4 = -1;
@@ -685,7 +685,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
     }
     mUnk_23a0 = v8 + 1;
     func_ov021_020d1eb4();
-    ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
+    v1->func_0202208c(0xe6);
 }
 
 void CNameEntryUsScene::func_ov021_020d1b14() {
@@ -855,7 +855,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     u8 sp14[52];
 
     v1 = 0;
-    v2 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
+    v2 = &data_020b617c;
     v3 = &data_020aa770;
     v4 = 0;
     while (v4 < 8) {
@@ -873,7 +873,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         v6 = mUnk_14.func_02017408(0, 0x4d);
         mUnk_14.func_0201734c(0, 0x4d, v6, mUnk_14.func_020174a8(0, 0x4d) + 1);
         mUnk_14.func_02016878(0, 0x51, 0);
-        mUnk_14.func_02016750(0, 0x51, (void *) (s32) v3->func_0200918c(0x10000ff, 5), 0x34, 6,
+        mUnk_14.func_02016750(0, 0x51, v3->func_0200918c(0x10000ff, 5), 0x34, 6,
                               1, 1, 0);
         mUnk_10 = 1;
         func_ov021_020d1f2c();
@@ -887,10 +887,10 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         v8 = (((struct UnkS32x2 *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4,
                    (s32) v3->func_0200918c(0x10000ff, 0xe));
-        mUnk_14.func_02016750(0, 0x52, (void *) sp14, 0x60, 0, 0xb, 1, 0);
-        mUnk_14.func_02016750(0, 0x53, (void *) (s32) v3->func_0200918c(0x10000ff, 0xf), 0x20,
+        mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
+        mUnk_14.func_02016750(0, 0x53, v3->func_0200918c(0x10000ff, 0xf), 0x20,
                               0, 1, 1, 0);
-        mUnk_14.func_02016750(0, 0x54, (void *) (s32) v3->func_0200918c(0x10000ff, 0x10), 0x20,
+        mUnk_14.func_02016750(0, 0x54, v3->func_0200918c(0x10000ff, 0x10), 0x20,
                               0, 1, 1, 0);
         return;
     }

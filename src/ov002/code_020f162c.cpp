@@ -188,11 +188,11 @@ s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
 }
 
 s32 CFieldTargetObjectPokeSwitch::func_v33(s32 a1) {
-    return ((CFieldTargetObject *) ((struct Unkov002_020eddf0Z **) this))->CFieldTargetObject::func_v33(0x1e8) != 0;
+    return (this)->CFieldTargetObject::func_v33(0x1e8) != 0;
 }
 
 s32 CFieldTargetObjectPokeSwitch::func_v34(s32 a1) {
-    return ((CFieldTargetObject *) ((struct Unkov002_020ede30Z **) this))->CFieldTargetObject::func_v34(-1) != 0;
+    return (this)->CFieldTargetObject::func_v34(-1) != 0;
 }
 
 s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {

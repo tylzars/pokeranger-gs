@@ -118,7 +118,7 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
 }
 
 void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
-    CSkyContext *ctx = (CSkyContext *) param_1;
+    CSkyContext *ctx = param_1;
     s32 v1;
     CPlayerGauge *v2;
     s32 v3;
@@ -130,7 +130,7 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
             v2 = data_020bd31c;
             v2->mUnk_1618 = 0;
             v2->func_0205a3a4(1);
-            ((CPlayerGauge *) v2)->func_0205a828(1);
+            v2->func_0205a828(1);
             data_020bd31c->func_0205a3a4(2);
             ctx->mUnk_222c = 0xf3;
         case 1: {
@@ -159,7 +159,7 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
             if (v3 != 0) {
                 return;
             }
-            ((CSkyContext *) ctx)->func_ov003_02101c00();
+            ctx->func_ov003_02101c00();
             if (ctx->mUnk_2250 == 0) {
                 ctx->mUnk_e44 = 1;
             } else {

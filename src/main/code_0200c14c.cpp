@@ -402,14 +402,14 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     sp4.mUnk_00 = 3;
     sp4.mUnk_0c = data_020a2568;
     sp4.mUnk_08 = 0x20;
-    (*(s32 *) &data_020ab224) = func_0200c9e4(this, (s32) &sp4, (s32) 1);
+    (*&data_020ab224) = func_0200c9e4(this, (s32) &sp4, (s32) 1);
 }
 
 s32 func_0200c988(s32 a0) {
     u32 v2;
 
     u32 v1 = a0;
-    v2 = (s32) a0 + 0x600;
+    v2 = a0 + 0x600;
     do {
         ((struct Unkov002_02113460Y *) v1)->mUnk_00 = 0;
         ((struct Unkov002_02113460Y *) v1)->mUnk_04 = 0;
@@ -591,13 +591,13 @@ void func_0200cd94(struct Unk0200cd78 *a0, s32 a1) {
     s32 v1;
 
     v1 = 0;
-    if (((s32) a1 & 0x10) != 0) {
+    if ((a1 & 0x10) != 0) {
         v1 += 0x10000;
     }
-    if (((s32) a1 & 0x20) != 0) {
+    if ((a1 & 0x20) != 0) {
         v1 += 0x4000;
     }
-    if (((s32) a1 & 0x40) != 0) {
+    if ((a1 & 0x40) != 0) {
         v1 += 0x4000;
     }
     NNS_GfdInitLnkPlttVramManager(v1, a0, a0->mUnk_200, 1);

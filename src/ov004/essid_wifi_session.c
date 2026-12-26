@@ -73,7 +73,7 @@ void FillEssidEntryListFromRecord(EssidEntryList *list, WMBssDesc *src, s32 coun
 }
 
 void SendQueueMessage(s32 msg, s32 unused) {
-    OS_SendMessage(&gMessageQueue, (void *) msg, 0);
+    OS_SendMessage(&gMessageQueue, msg, 0);
 }
 
 void AlarmSendQueueMessage(void *msg) {
@@ -208,7 +208,7 @@ s32 ScanEssidEntries(EssidEntryList **out) {
     buffer = scan;
     if (StartEssidSearch(NULL, NULL, 0, 0x30bffe) != FALSE) {
         OS_CreateAlarm(&timer);
-        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, (void *) EXCHANGE_EVENT_SEARCH_TIMEOUT);
+        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, EXCHANGE_EVENT_SEARCH_TIMEOUT);
         do {
             OS_ReceiveMessage(&gMessageQueue, &msg, 1);
             switch ((u32) msg) {
@@ -310,7 +310,7 @@ s32 RunEssidMelcoRequest(EssidMelcoRequest *request, EssidEntryList *out) {
     if (StartEssidSearch(NULL, request->mEssid, request->mEssidLength, 0x30bffe) != FALSE) {
         retries = 0;
         OS_CreateAlarm(&timer);
-        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, (void *) EXCHANGE_EVENT_CONNECT_TIMEOUT);
+        OS_SetAlarm(&timer, 0x3fec42, AlarmSendQueueMessage, EXCHANGE_EVENT_CONNECT_TIMEOUT);
         while (running != 0) {
             OS_ReceiveMessage(&gMessageQueue, (void **) &msg, 1);
             switch (msg) {

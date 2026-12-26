@@ -40,7 +40,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v29() {
     v2 = v1 << 2;
     a0->mUnk_2414 = (s32 *) func_020010ec(v2, 4);
     MIi_CpuClearFast(0, a0->mUnk_2414, v2);
-    ((CMultiPlayQuestSelectLeaderScene *) a0)->func_ov026_020dc144();
+    a0->func_ov026_020dc144();
     a0->mUnk_10.func_02017b80(7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
     a0->mUnk_10.func_02017c30(2, 1, 0, 5, 4, 3);
 }
@@ -240,7 +240,7 @@ void CMultiPlayQuestSelectMemberScene::func_v36() {
     struct Unkov026_020d20e0Z b0;
 
     func_ov026_020dc368(&b0, (struct Unkov026_020dc368Z *) this);
-    v1 = ((UnkStruct_020aa770 *) mUnk_2398)->func_0200918c(0x10000f4, b0.mUnk_01);
+    v1 = mUnk_2398->func_0200918c(0x10000f4, b0.mUnk_01);
     v2 = data_020b99f8;
     if (v2 == 0) {
         return;

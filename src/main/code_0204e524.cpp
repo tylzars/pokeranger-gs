@@ -51,7 +51,7 @@ void func_0204e620(struct Unk0204e9e8Y *a0) {
 }
 
 void func_0204e640(struct Unk0204e640 *a0) {
-    func_02018320((struct Unk02018320 *) a0->mUnk_04);
+    func_02018320(a0->mUnk_04);
 }
 
 void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
@@ -212,7 +212,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     a0->mUnk_54 = v5;
     UnkStruct_020aa770 *v11 = &data_020aa770;
     if (v7 == 1) {
-        CopyString((void *) &a0->mUnk_0c, (const void *) (s32) v11->func_0200918c(0x1000112, 1));
+        CopyString(&a0->mUnk_0c, v11->func_0200918c(0x1000112, 1));
     } else {
         v12 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
         func_0204e650((struct Unk0204e650Z *) a0, (char *) &a0->mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);

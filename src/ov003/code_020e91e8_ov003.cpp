@@ -100,7 +100,7 @@ void Unkov003_020e92ac::func_ov003_020e92c8(Unkov003_020e9580B *a1) {
     mUnk_c68 = a1;
     mUnk_c60 = 0;
     mUnk_c64 = 0;
-    ((Unkov003_020e92ac *) this)->func_ov003_020e9860();
+    this->func_ov003_020e9860();
 }
 
 void Unkov003_020e92ac::func_ov003_020e92f4() {
@@ -128,7 +128,7 @@ void Unkov003_020e92ac::func_ov003_020e92f4() {
     mUnk_c54 = 0;
     mUnk_c58 = 0;
     mUnk_c5c = 0;
-    ((Unkov003_020e92ac *) this)->func_ov003_020e9890();
+    this->func_ov003_020e9890();
 }
 
 s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1) {
@@ -153,7 +153,7 @@ s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1) {
             a0->mUnk_c54 = 0;
             if (a0->mUnk_c68->mUnk_159 == 1) {
                 a0->mUnk_c60 = 1;
-                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 5, 2);
+                ((&data_020b61b0))->func_02022538(0, 5, 2);
             }
         }
     }
@@ -185,7 +185,7 @@ CCapturePokeAssistMaelstrom *Unkov003_020e92ac::func_ov003_020e94d4(s32 a1, s32 
 
     v1 = 0;
     if (a1 == 6) {
-        v1 = (CCapturePokeAssistMaelstrom *) new CCapturePokeAssistMaelstrom;
+        v1 = new CCapturePokeAssistMaelstrom;
         v1->func_v2();
     }
     if (!v1) {
@@ -355,7 +355,7 @@ s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
     Unk02012f04_2 *v2;
     Unk02012f04_2 b0;
 
-    func_02012f04(&b0, (CActorManage *) data_ov003_0211e22c);
+    func_02012f04(&b0, data_ov003_0211e22c);
     v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54(&b0);
     if (v1) {
         v2 = &b0;
@@ -392,7 +392,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
     Unk02012f04_2 *v2;
     Unk02012f04_2 sp0;
 
-    func_02012f04(&sp0, (CActorManage *) (*(Unkov003_0211e22c_18 **) &data_ov003_0211e22c));
+    func_02012f04(&sp0, (*&data_ov003_0211e22c));
     v1 = (Unkov003_020e9a88Z *) func_02012f54(&sp0);
     if (v1) {
         v2 = &sp0;
@@ -428,7 +428,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
 
     v1 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(a0);
     v2 = v1->mUnk_32;
-    if (!func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) && v2 == 0x11) {
+    if (!func_ov003_020d40cc(data_ov003_0211e224.mUnk_00) && v2 == 0x11) {
         v2 = 3;
     }
     v3 = v1->mUnk_33;

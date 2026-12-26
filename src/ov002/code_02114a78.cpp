@@ -51,7 +51,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     v3 = v2;
     v4 = 0;
     if (v2 != 0) {
-        v4 = ((UnkStruct_020422a4 *) param_2)->func_020449d8();
+        v4 = param_2->func_020449d8();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
         v6 = (CFieldPlayer *) data_ov002_0212c838.func_02012dd0(v5);
@@ -99,7 +99,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     v16 = mUnk_2184;
     v16->func_ov002_020d4140_inline(v17);
     v18 = mUnk_2184;
-    ((CPlayerGauge *) v18)->func_0205a2a8(func_v22(-1), 1);
+    v18->func_0205a2a8(func_v22(-1), 1);
     func_v42((struct Unkov002_02114490Z **) param_2, v3);
     param_2->func_02043cb0();
 }
@@ -249,7 +249,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     v2 = v1->vfunc_74();
     v3 = func_v11(a1);
     ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
-    ((UnkStruct_020ea1a0 *) (func_v13(a1)))->func_ov002_020ea354();
+    ((func_v13(a1)))->func_ov002_020ea354();
     v4 = func_v13(a1);
     ((UnkStruct_020ea1a0 *) v4)->func_ov002_020ea29c(v3, (CFieldCompanionState *) func_v41(a1));
     v5 = func_v39(a1);

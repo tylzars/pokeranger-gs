@@ -65,7 +65,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     data_020aa7a0.func_02009db0();
     data_020bd32c.func_0205e43c(0, 0);
     struct Unk0200a910 b0;
-    func_0200a894((struct Unk0200a910 *) &b0);
+    func_0200a894(&b0);
     b0.mUnk_00 = 4;
     b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);
@@ -78,9 +78,9 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     v1 = *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x32);
-    v2 = (struct Unk0205f364 *) data_020bd3f4.func_0205f364(v1);
+    v2 = data_020bd3f4.func_0205f364(v1);
     data_020bd32c.func_0205c310();
-    ((Unk020bd32c *) ((s32) &data_020bd32c))->func_0205c668();
+    ((&data_020bd32c))->func_0205c668();
     *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) ((u8 *) v2);
     Set31_((struct Xy31_ *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x24),
            *(s16 *) ((u8 *) v2 + 4) << 0xc, *(s16 *) ((u8 *) v2 + 6) << 0xc);

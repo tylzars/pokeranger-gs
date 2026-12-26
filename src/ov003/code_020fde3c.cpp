@@ -63,16 +63,16 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     struct Unkov003_020fde3cC **v5;
 
     v1 = a0->mUnk_00;
-    v2 = (Unkov003_020e45d8 *) data_ov003_0211e230;
+    v2 = data_ov003_0211e230;
     switch (v1) {
         case 0:
             return func_ov003_020e4d80((Unkov003_020e4d80Z **) v2);
         case 1:
             return (s32) v2->mUnk_00[a0->mUnk_04];
         case 2:
-            return func_ov003_020e4db0((Unkov003_020e45d8 *) v2);
+            return func_ov003_020e4db0(v2);
         case 8:
-            return func_ov003_020e4e3c((Unkov003_020e45d8 *) v2);
+            return func_ov003_020e4e3c(v2);
     }
     v3 = v2->mUnk_00[a0->mUnk_04];
     switch (v1) {
@@ -83,7 +83,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
         case 5:
             return v3->mUnk_138;
         case 6:
-            return ((UnkVirtuals *) v3)->func_v2();
+            return v3->func_v2();
         case 7:
             return v3->mUnk_92;
         case 0xc:
@@ -121,7 +121,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
             if (!(Unkov003_020eb7a8 *) func_ov003_020e0978((Unkov003_020e0978Y *) v3)) {
                 return -0xff;
             }
-            return (s32) func_ov003_020eb7a8(
+            return func_ov003_020eb7a8(
                 (Unkov003_020ea02c *) (Unkov003_020ea02c *) func_ov003_020e0978((Unkov003_020e0978Y *) v3), v10);
     }
     return 0;
@@ -141,7 +141,7 @@ s32 func_ov003_020fe038(void) {
 s32 func_ov003_020fe064(s32 *a0) {
     class CCaptureContext *v1;
 
-    v1 = (CCaptureContext *) (data_ov003_0211e224.mUnk_00);
+    v1 = (data_ov003_0211e224.mUnk_00);
     v1->mUnk_b6[v1->mUnk_b4] = *a0;
     v1->mUnk_b4 = v1->mUnk_b4 + 1;
     return 0;

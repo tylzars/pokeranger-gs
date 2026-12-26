@@ -49,9 +49,9 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     data_020b617c.func_02021c8c();
     func_0200a894(&a0->mUnk_23c8);
     a0->mUnk_23c8.mUnk_00 = 4;
-    a0->mUnk_23c8.func_0200a8b8((void *) &a0->mUnk_23c8.mUnk_04, 0xb72, 0);
-    a0->mUnk_23c8.func_0200a8b8((void *) &a0->mUnk_23c8.mUnk_20, 0xb71, 0);
-    a0->mUnk_23c8.func_0200a8b8((void *) &a0->mUnk_23c8.mUnk_3c, 0xb73, 0);
+    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_04, 0xb72, 0);
+    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_20, 0xb71, 0);
+    a0->mUnk_23c8.func_0200a8b8(&a0->mUnk_23c8.mUnk_3c, 0xb73, 0);
     DC_StoreAll();
     a0->mUnk_23c8.func_0200a910(0, 0, 0);
     a0->mUnk_23c8.func_0200a988(0, 0, 0);
@@ -66,7 +66,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
 }
 
 void CMultiPlayDeokisisCheckScene::ReleaseResource() {
-    ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
+    mUnk_10.func_02017d5c();
     func_0201da34((s32) &data_020b4da4);
     mUnk_2398->func_02009094();
     func_v23();
@@ -173,7 +173,7 @@ void CMultiPlayDeokisisCheckScene::func_v3() {
 }
 
 void CMultiPlayDeokisisCheckScene::func_v7(s32 a1) {
-    ((CMultiPlayMenuScene *) (s32) this)->CMultiPlayMenuScene::func_v7(a1);
+    (this)->CMultiPlayMenuScene::func_v7(a1);
     data_020b4da4.func_0201d6b4();
 }
 
@@ -192,20 +192,20 @@ void CMultiPlayModeSelectScene::func_v21() {
 
 void CMultiPlayModeSelectScene::func_v22() {
     CMultiPlayModeSelectScene *a0 = this;
-    ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
-    ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
-    ((CMultiPlayMenuScene *) a0)->func_02062474(0x33, 0x32);
+    a0->func_020624e4(0xe5);
+    a0->func_020624e4(0x1fb);
+    a0->func_02062474(0x33, 0x32);
     a0->mUnk_2398->func_0200910c(0x1000111);
     a0->mUnk_10.func_02018354(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
     a0->mUnk_10.func_02018354(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
     a0->mUnk_10.func_02016dfc(0, 1, 3);
     a0->mUnk_10.func_02016dfc(0, 2, 3);
     a0->mUnk_10.func_02016704(0, 4, 0, 0x1000115, -1, -1);
-    a0->mUnk_10.func_02016750(0, 4, (void *) (s32) a0->mUnk_2398->func_0200918c(0x1000111, 3), 0x30, 0, 3, 1, 0);
+    a0->mUnk_10.func_02016750(0, 4, a0->mUnk_2398->func_0200918c(0x1000111, 3), 0x30, 0, 3, 1, 0);
     a0->mUnk_10.func_02016704(0, 5, 1, 0x1000115, -1, -1);
-    a0->mUnk_10.func_02016750(0, 5, (void *) (s32) a0->mUnk_2398->func_0200918c(0x1000111, 4), 0x30, 0, 3, 1, 0);
+    a0->mUnk_10.func_02016750(0, 5, a0->mUnk_2398->func_0200918c(0x1000111, 4), 0x30, 0, 3, 1, 0);
     a0->mUnk_10.func_02016704(0, 6, 2, 0x1000115, -1, -1);
-    a0->mUnk_10.func_02016750(0, 6, (void *) (s32) a0->mUnk_2398->func_0200918c(0x1000111, 2), 0, 0, 0xb, 0, 0);
+    a0->mUnk_10.func_02016750(0, 6, a0->mUnk_2398->func_0200918c(0x1000111, 2), 0, 0, 0xb, 0, 0);
     a0->mUnk_10.func_0201734c(0, 7, 0x36, 0x27);
 }
 
@@ -223,38 +223,38 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
     v1 = 1;
     v2 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v2 & 2) != 0) {
-        ((CMultiPlayModeSelectScene *) this)->func_ov026_020dafbc(0);
+        this->func_ov026_020dafbc(0);
     } else if ((u16) (v2 & 1) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if (((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_020174a8(0, 7) == 0x27) {
-                ((CMultiPlayModeSelectScene *) this)->func_ov026_020dafbc(v1);
+            if ((&this->mUnk_10)->func_020174a8(0, 7) == 0x27) {
+                this->func_ov026_020dafbc(v1);
             } else {
-                ((CMultiPlayModeSelectScene *) this)->func_ov026_020dafbc(2);
+                this->func_ov026_020dafbc(2);
             }
         }
     } else if ((u16) (v2 & 0x40) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if (((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_020174a8(0, 7) != 0x27) {
-                ((CMultiPlayMenuScene *) this)->func_020624f8(0xf2);
-                ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)
+            if ((&this->mUnk_10)->func_020174a8(0, 7) != 0x27) {
+                this->func_020624f8(0xf2);
+                (&this->mUnk_10)
                     ->func_0201734c(0, 7, 0x36, 0x27);
             }
         } else {
-            ((CMultiPlayMenuScene *) this)->func_020624f8(0xf2);
-            ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_02016d6c(0, 7, v1);
-            ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
+            this->func_020624f8(0xf2);
+            (&this->mUnk_10)->func_02016d6c(0, 7, v1);
+            (&this->mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
         }
     } else if ((u16) (v2 & 0x80) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if (((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_020174a8(0, 7) != 0x57) {
-                ((CMultiPlayMenuScene *) this)->func_020624f8(0xf2);
-                ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)
+            if ((&this->mUnk_10)->func_020174a8(0, 7) != 0x57) {
+                this->func_020624f8(0xf2);
+                (&this->mUnk_10)
                     ->func_0201734c(0, 7, 0x36, 0x57);
             }
         } else {
-            ((CMultiPlayMenuScene *) this)->func_020624f8(0xf2);
-            ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_02016d6c(0, 7, v1);
-            ((UnkStruct_02016094 *) &((CMultiPlayModeSelectScene *) this)->mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
+            this->func_020624f8(0xf2);
+            (&this->mUnk_10)->func_02016d6c(0, 7, v1);
+            (&this->mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
         }
     } else {
         v1 = 0;
@@ -268,23 +268,23 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
     v1 = 1;
     switch (a1) {
         case 1:
-            ((CMultiPlayMenuScene *) this)->func_020624f8(5);
+            this->func_020624f8(5);
             mUnk_10.func_02016c84(0, 1, 1);
             mUnk_10.func_02016c84(0, 2, 0);
             mUnk_10.func_0201734c(0, 7, 0x36, 0x27);
-            ((CMultiPlayMenuScene *) this)->func_v27(0x20);
+            this->func_v27(0x20);
             break;
         case 2:
-            ((CMultiPlayMenuScene *) this)->func_020624f8(5);
+            this->func_020624f8(5);
             mUnk_10.func_02016c84(0, v1, 0);
             mUnk_10.func_02016c84(0, 2, v1);
             mUnk_10.func_0201734c(0, 7, 0x36, 0x57);
-            ((CMultiPlayMenuScene *) this)->func_v27(0x23);
+            this->func_v27(0x23);
             break;
         case 0:
-            ((CMultiPlayMenuScene *) this)->func_020624f8(6);
+            this->func_020624f8(6);
             mUnk_10.func_02016c84(0, 0, v1);
-            ((CMultiPlayMenuScene *) this)->func_v27(v1);
+            this->func_v27(v1);
             break;
         default:
             v1 = 0;

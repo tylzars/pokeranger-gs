@@ -243,7 +243,7 @@ void CSubMap003Scene::LoadResource() {
 }
 
 void CSubMap003Scene::ReleaseResource() {
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
+    mUnk_14.func_02017d5c();
     data_020aa770.func_02009094();
     if (mUnk_2454 == 0) {
         return;
@@ -254,7 +254,7 @@ void CSubMap003Scene::ReleaseResource() {
 s32 CSubMap003Scene::func_v2() {
     class UnkStruct_020b617c *v1;
 
-    v1 = (UnkStruct_020b617c *) ((u8 *) &data_020b617c);
+    v1 = &data_020b617c;
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
         mUnk_14.func_02017f4c(0x1000);
         return -2;
@@ -334,8 +334,8 @@ void CSubMap003Scene::func_ov013_020d0e44() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0xb, 0);
     mUnk_14.func_02016878(0, 0xc, 0);
-    mUnk_14.func_02016750(0, 0xb, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6,
+    mUnk_14.func_02016750(0, 0xb, msg->func_0200918c(0x100010a, v10), 0x34, 6,
                           7, 1, 0);
-    mUnk_14.func_02016750(0, 0xc, (void *) ((s32) msg->func_0200918c(0x100010a, v9 + 0xd)),
+    mUnk_14.func_02016750(0, 0xc, (msg->func_0200918c(0x100010a, v9 + 0xd)),
                           0x34, 6, 1, 1, 0);
 }

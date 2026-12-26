@@ -183,7 +183,7 @@ void CCapturePichuSupport::func_v7() {
     mUnk_1e8 = 0;
     mUnk_f0.func_02013d90(0, 0, 0);
     func_v8(0x40000, 0xe0000, 0);
-    ((CCaptureActor *) this)->CCaptureActor::func_v2(1);
+    this->CCaptureActor::func_v2(1);
     mUnk_1e4 = 0;
 }
 
@@ -200,8 +200,8 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
 void func_ov003_020dc360(u8 *a0) {}
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
-    ((CActor *) this)
-        ->func_02010668((void *) (UnkS32x3 *) func_0200e61c((&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c), 0);
+    this
+        ->func_02010668(func_0200e61c((&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x1028;
 }
@@ -355,7 +355,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc90c() {
 
     v1 = mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        ((CCapturePichuSupportBigIcon *) this)->func_ov003_020dc8ac();
+        this->func_ov003_020dc8ac();
         mUnk_1dc = 9;
     }
 }

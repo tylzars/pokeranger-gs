@@ -116,7 +116,7 @@ void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_02009df8::func_0200998c() {
-    (*(s32 *) &GXi_DmaId) = 3;
+    (*&GXi_DmaId) = 3;
     GX_Init();
     G3X_Init();
     GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0x10);

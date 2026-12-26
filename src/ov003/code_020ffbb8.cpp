@@ -121,7 +121,7 @@ void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     s32 v2;
     struct Unkov003_020ffbd8Z sp0;
 
-    v1 = (UnkStruct_020422a4 *) data_020b99f8;
+    v1 = data_020b99f8;
     v2 = data_020b874c.mUnk_34[v1->vfunc_74()].mUnk_00;
     switch (v2) {
         case 5:
@@ -160,7 +160,7 @@ s32 CCommuCapturePlayer::func_v8() {
 void CCommuCapturePlayer::func_v5(s32 a1) {
     UnkStruct_020422a4 *v1;
 
-    v1 = (UnkStruct_020422a4 *) data_020b99f8;
+    v1 = data_020b99f8;
     data_020b874c_inline4(v1->vfunc_74())[1] = a1;
 }
 
@@ -306,7 +306,7 @@ void CSkyScene::func_ov003_0210029c() {
     CSkyContext *v2;
     CSkyState *v3;
 
-    v1 = ((Unk0200ce64 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);

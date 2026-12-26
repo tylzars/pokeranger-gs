@@ -38,7 +38,7 @@ void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
             v3 = (CFieldPartyNpc *) func_02012f54(&sp0);
             func_ov002_020eb798(v3);
             v3->func_v10(a1);
-            ((CActor *) v3)->func_02010968(0x4000);
+            v3->func_02010968(0x4000);
             v3->mUnk_a20 = v3->mUnk_a20 | 4;
             v4 = sp0.mUnk_04 >= 0;
         } while (v4 != 0);

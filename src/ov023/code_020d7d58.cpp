@@ -78,5 +78,5 @@ void func_ov023_020d7e3c(s32 a0, s32 a1) {
 
 void func_ov023_020d7ea8(Unkov023_020d7dfc *a0) {
     ((CBinaryFile *) a0)->func_02002150();
-    ((CBinaryFile *) &a0->mUnk_18)->func_02002150();
+    a0->mUnk_18.func_02002150();
 }

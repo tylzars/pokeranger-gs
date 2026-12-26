@@ -64,7 +64,7 @@ u8 data_ov002_021251b0[27] = "CommuFieldMapJumpState.cpp";
 
 void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;
-    ((struct Unkov002_02110c58Y *) a1)->mUnk_1f64 = 0xcbaff;
+    a1->mUnk_1f64 = 0xcbaff;
 }
 
 struct Unkov002_0210ec20 {
@@ -150,7 +150,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             data_020aa2d4->func_02002960(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
-            ((CFieldContext *) a1)->func_ov002_0210dc4c(v2);
+            a1->func_ov002_0210dc4c(v2);
             v5 = (UnkS32x2 *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_894 = v5->mUnk_00;
             v1->mUnk_898 = v5->mUnk_04;
@@ -193,10 +193,10 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
-    ((struct Unkov002_02110f10Z *) a1)->mUnk_1f68 = 0xffff;
-    ((struct Unkov002_02110f10Z *) a1)->mUnk_1f6a = 0;
-    ((struct Unkov002_02110f10Z *) a1)->mUnk_1f6c = 0;
-    ((struct Unkov002_02110f10Z *) a1)->mUnk_1f6e = 0;
+    a1->mUnk_1f68 = 0xffff;
+    a1->mUnk_1f6a = 0;
+    a1->mUnk_1f6c = 0;
+    a1->mUnk_1f6e = 0;
     data_020b99f8->mUnk_20 = 1;
 }
 
@@ -306,10 +306,10 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldClearState::func_v4(CFieldContext *a1) {
-    ((struct Unkov002_02111240Z *) a1)->mUnk_1f68 = 0xffff;
-    ((struct Unkov002_02111240Z *) a1)->mUnk_1f6a = 0;
-    ((struct Unkov002_02111240Z *) a1)->mUnk_1f6c = 0;
-    ((struct Unkov002_02111240Z *) a1)->mUnk_1f6e = 0;
+    a1->mUnk_1f68 = 0xffff;
+    a1->mUnk_1f6a = 0;
+    a1->mUnk_1f6c = 0;
+    a1->mUnk_1f6e = 0;
 }
 
 void CCommuFieldClearState::func_v3() {}
@@ -427,10 +427,10 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldGameOverState::func_v4(CFieldContext *a1) {
-    ((struct Unkov002_02111620Z *) a1)->mUnk_1f68 = 0xffff;
-    ((struct Unkov002_02111620Z *) a1)->mUnk_1f6a = 0;
-    ((struct Unkov002_02111620Z *) a1)->mUnk_1f6c = 0;
-    ((struct Unkov002_02111620Z *) a1)->mUnk_1f6e = 0;
+    a1->mUnk_1f68 = 0xffff;
+    a1->mUnk_1f6a = 0;
+    a1->mUnk_1f6c = 0;
+    a1->mUnk_1f6e = 0;
 }
 
 void CCommuFieldGameOverState::func_v3() {}
@@ -512,7 +512,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 d->mUnk_08 = v5;
                 for (u32 i = 0; i < 4; i++) {
                     if (v1->vfunc_48(i) != 0) {
-                        s32 j = (s32) i;
+                        s32 j = i;
                         d->mUnk_6c[j].mUnk_1e = 1;
                         d->mUnk_6c[j].mUnk_20 = data_020b874c.mUnk_12c[j].mUnk_08;
                     }

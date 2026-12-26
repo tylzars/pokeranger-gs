@@ -335,7 +335,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     G3_MtxMode(1);
                     mUnk_a8.mUnk_14 = 0x20;
                     mUnk_a8.mUnk_18 = v5->mUnk_0c;
-                    func_020292c4((struct Unk02029298B *) &mUnk_a8);
+                    func_020292c4(&mUnk_a8);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                     G3_PushMtx();
                     s32 w = mUnk_98 << 0xc;
@@ -348,7 +348,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     G3_RotZ(((s16 *) &FX_SinCosTable_)[angle * 2], ((s16 *) &FX_SinCosTable_)[angle * 2 + 1]);
                     func_0202e22c_inline0(0x4000470, -w, -h, 0);
                     func_0202e22c_inline1(0x400046c, &v5->mUnk_40.mUnk_0c, 0x1000);
-                    MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+                    MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
                     G3_PopMtx(1);
                 }
             }

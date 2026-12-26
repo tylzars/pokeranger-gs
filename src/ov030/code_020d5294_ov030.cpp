@@ -68,7 +68,7 @@ void CSignListScene::func_v15() {
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
     func_ov030_020d05e0((struct Unkov030_020d05e0Z *) mUnk_14);
-    mUnk_14->mUnk_64 = (s32) mUnk_04;
+    mUnk_14->mUnk_64 = mUnk_04;
     mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
     mUnk_14->mUnk_54 = 0;
 }

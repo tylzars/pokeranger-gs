@@ -50,7 +50,7 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
-    data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58((s32) a1->mUnk_9c));
+    data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
     data_020b61b0.func_020224f0(0, 0xf, 1);
     data_020b61b0.func_020224f0(1, 0xf, 1);
     mUnk_04 = 1;
@@ -91,7 +91,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
                 return;
             }
             GX_SetBankForSubBG(4);
-            ((CActor *) mUnk_10.func_02012dd0(1))->func_v7();
+            (mUnk_10.func_02012dd0(1))->func_v7();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
             data_020b6d20.mUnk_c14 = 0x7fff;
@@ -136,7 +136,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             }
             GXS_SetVisiblePlane(0x10);
             mUnk_0c->func_02020abc();
-            ((CActor *) mUnk_10.func_02012dd0(1))->func_v6();
+            (mUnk_10.func_02012dd0(1))->func_v6();
             v1->func_020224f0(0, 0xf, 1);
             v1->func_020224f0(1, 0xf, 1);
             mUnk_04 = 1;

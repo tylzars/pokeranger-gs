@@ -236,9 +236,9 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     v1 = (Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, 0x1000114);
     v2 = (s32) data_020aa770.func_0200918c(0x100010f, a5);
     v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
-    ((CBGText *) a1)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a1->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a1->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
-    ((CBGText *) a2)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a2->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a2->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
     return a6 + 0x30;
 }

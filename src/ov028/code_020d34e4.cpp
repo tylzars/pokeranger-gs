@@ -85,7 +85,7 @@ s32 func_ov028_020d3570(s32 *a0) {
 
     v1 = (CDemoActor *) func_ov028_020d3228(*a0);
     if (v1 != 0) {
-        ((CDemoActor *) v1)->func_ov028_020d548c(2);
+        v1->func_ov028_020d548c(2);
     }
     return 0;
 }
@@ -181,7 +181,7 @@ s32 func_ov028_020d3724(s32 *a0) {
     void *v2;
 
     v1 = a0[2];
-    v2 = ((CDemoObjectManage *) data_ov028_020dd700->mUnk_1d8)->func_ov028_020d41a8(a0[0], a0[1], -1, 5);
+    v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], -1, 5);
     if (v2 != 0) {
         ((CActor *) v2)->mUnk_130 = v1;
     }
@@ -193,7 +193,7 @@ s32 func_ov028_020d376c(s32 *a0) {
     void *v2;
 
     v1 = a0[2];
-    v2 = ((CDemoObjectManage *) data_ov028_020dd700->mUnk_1d8)->func_ov028_020d41a8(a0[0], a0[1], a0[3], 0xc);
+    v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], a0[3], 0xc);
     if (v2 != 0) {
         ((CActor *) v2)->mUnk_130 = v1;
     }
@@ -399,7 +399,7 @@ s32 func_ov028_020d3a80(UnkS32x5 *a0) {
 }
 
 s32 func_ov028_020d3acc(s32 *a0) {
-    ((CDemoObjectManage *) data_ov028_020dd700->mUnk_1d8)
+    data_ov028_020dd700->mUnk_1d8
         ->func_ov028_020d4300(a0[0] << 0xc, a0[1] << 0xc, a0[2], -1);
     return 0;
 }
@@ -411,7 +411,7 @@ s32 func_ov028_020d3b04(s32 *a0) {
     v1 = a0[2];
     v2 = (CSkyCapturePokemon *) func_ov028_020d44ec((s32) data_ov028_020dd700->mUnk_1d8, a0[0], a0[1]);
     if (v2 != 0) {
-        ((CActor *) v2)->mUnk_130 = v1;
+        v2->mUnk_130 = v1;
     }
     return 0;
 }
@@ -425,7 +425,7 @@ s32 func_ov028_020d3b34(UnkS32x5 *a0) {
     s32 v3;
     s32 v2;
 
-    v1 = (s32) a0->mUnk_08;
+    v1 = a0->mUnk_08;
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_10;
     v4 = a0->mUnk_04 << 0xc;
@@ -460,7 +460,7 @@ s32 func_ov028_020d3c24(UnkS32x2 *a0) {
     Unkov028_020d233c *v1;
     s32 v2;
 
-    v1 = (Unkov028_020d233c *) (data_ov028_020dd700);
+    v1 = (data_ov028_020dd700);
     v2 = a0->mUnk_04;
     v1->mUnk_08 = a0->mUnk_00;
     v1->mUnk_0c = v2;
@@ -564,7 +564,7 @@ s32 CDemoObjectManage::func_ov028_020d3e2c() {
     }
     do {
         v4 = (CDemoObject *) func_02012934(0, 1);
-        ((CDemoObject *) v4)->func_ov028_020d4788();
+        v4->func_ov028_020d4788();
         v4->func_v7();
         v4->mUnk_08 = v3 | 0x10000000;
         v4->mUnk_49c.mUnk_20 = 1;
@@ -626,7 +626,7 @@ void CDemoObjectManage::func_v3() {
     if (!mUnk_08) {
         return;
     }
-    v1 = (Unkov028_020d233c *) (data_ov028_020dd700);
+    v1 = (data_ov028_020dd700);
     v2 = mUnk_04;
     struct Unk020031ac w = *(Unk020031ac *) &v1->mUnk_08;
     for (v7 = 0; v7 < mUnk_04; v7++) {
@@ -646,7 +646,7 @@ void *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
         v2 = func_0200e724((Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, a2, a3, a4, 0, 0, 0, 0, 0, 0);
-        ((CDemoObject *) v1)->func_ov028_020d4788();
+        v1->func_ov028_020d4788();
         v1->func_02010668(v2, 0);
         v1->func_v6();
         v1->func_v5(1, 0);
@@ -662,7 +662,7 @@ s32 func_ov028_020d4268(Unkov028_020d4268Y *p0) {
 
     v2 = 0;
     for (; v2 < a0->mUnk_04; v2++) {
-        if (((CActor **) a0->mUnk_08)[v2]->mUnk_04_0 == 0) {
+        if ((a0->mUnk_08)[v2]->mUnk_04_0 == 0) {
             return v2;
         }
     }
@@ -675,8 +675,8 @@ void func_ov028_020d42a8(CDemoObjectManage *p0) {
 
     v1 = 0;
     for (; v1 < p0->mUnk_04; v1++) {
-        ((CActor **) p0->mUnk_08)[v1]->func_02010668(0, 0);
-        v2 = ((CActor **) p0->mUnk_08)[v1];
+        (p0->mUnk_08)[v1]->func_02010668(0, 0);
+        v2 = (p0->mUnk_08)[v1];
         v2->func_v7();
     }
 }
@@ -685,7 +685,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     CDemoObjectManage *a0 = this;
     if (a4 < 0) {
         for (u32 i = 0x20; i < 0x44; i += 6) {
-            if (!((CActor **) a0->mUnk_08)[i]->mUnk_04_0) {
+            if (!(a0->mUnk_08)[i]->mUnk_04_0) {
                 a4 = i;
                 break;
             }
@@ -706,7 +706,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
         v2->func_v5(1 << data_020c20bc_inline(3), 0);
         u16 v3 = data_020c20bc_inline(5);
         u16 v4 = data_020c20bc_inline(9);
-        ((CDemoObject *) v2)->func_ov028_020d4da8((u16) ((v3 << 16) / 360), v4 << 12);
+        v2->func_ov028_020d4da8((u16) ((v3 << 16) / 360), v4 << 12);
         v2->mUnk_14 = data_020c20bc_inline(0x1000) + 0x800;
         v2->mUnk_1dc = v1;
     }
@@ -721,7 +721,7 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
     if (v1) {
         v2 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) data_ov028_020dd700)->mUnk_1b4))
                  ->func_ov028_020d57d8(a2);
-        ((CDemoObject *) v1)->func_ov028_020d4788();
+        v1->func_ov028_020d4788();
         v1->func_02010668(0, 0);
         v1->mUnk_49c.mUnk_18 = (Unkov028_020d5294D *) v2;
         v1->func_v6();
@@ -732,7 +732,7 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
         v1->mUnk_49c.mUnk_20 = v3;
         v1->mUnk_148.mUnk_8a = v3;
     }
-    return (CDemoObject *) v1;
+    return v1;
 }
 
 extern u8 data_ov028_020dd06c[];

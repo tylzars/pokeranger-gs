@@ -444,7 +444,7 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
         CWaterEnvEffect *v2 = 0;
         mUnk_14 = MATH_Rand16_i(&gRandContext, 8);
         for (u32 i = 0; i < mUnk_04; i++) {
-            if (!((CActor *) mUnk_08[i])->mUnk_04_0) {
+            if (!mUnk_08[i]->mUnk_04_0) {
                 v2 = (CWaterEnvEffect *) mUnk_08[i];
                 break;
             }

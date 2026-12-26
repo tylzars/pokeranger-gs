@@ -274,10 +274,10 @@ void func_ov003_020f7efc(Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
 
     v1 = a0->mUnk_18[a1];
     if (v1) {
-        data_ov003_021222c0.func_ov003_020f8478((void *) v1);
+        data_ov003_021222c0.func_ov003_020f8478(v1);
         a0->mUnk_18[a1] = 0;
     }
-    a0->mUnk_18[a1] = (CPokemonSkill *) data_ov003_021222c0.func_ov003_020f8424();
+    a0->mUnk_18[a1] = data_ov003_021222c0.func_ov003_020f8424();
     a0->mUnk_00[a1] = a2;
     v2 = (s32) func_0200e61c(&data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (a3 != 0) {

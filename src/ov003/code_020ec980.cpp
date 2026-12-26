@@ -37,7 +37,7 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
     s32 v2;
     Unk02012f04_2 sp8;
 
-    func_02012f04(&sp8, (CActorManage *) (*(Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
+    func_02012f04(&sp8, (*&data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
     for (v3 = (Unkov003_020ec980B **) func_02012f54(&sp8); v3; v3 = (Unkov003_020ec980B **) func_02012f54(&sp8)) {
@@ -72,7 +72,7 @@ s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
             b = TRUE;
         }
         if (b && a->func_ov003_020d1188(a0->mUnk_eb4->mUnk_158) != 0) {
-            return func_ov003_020eb170((Unkov003_020ea02c *) a0->mUnk_ed0);
+            return func_ov003_020eb170(a0->mUnk_ed0);
         }
     }
     return 0;
@@ -235,12 +235,12 @@ void func_ov003_020ecd08(Unkov003_020ecd08_2 *a0) {
     v4 = a0->mUnk_294 + 0x3000;
     sp8.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    func_0200b95c(&a0->mUnk_7c, GX_GetOBJVRamModeChar(), v1, (void *) &sp8);
+    func_0200b95c(&a0->mUnk_7c, GX_GetOBJVRamModeChar(), v1, &sp8);
     v5 = a0->mUnk_294 + 0x16000;
     sp0.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    func_0200b95c(&a0->mUnk_17c, GX_GetOBJVRamModeChar(), v1, (void *) &sp0);
-    func_0200b95c(&a0->mUnk_204, GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
+    func_0200b95c(&a0->mUnk_17c, GX_GetOBJVRamModeChar(), v1, &sp0);
+    func_0200b95c(&a0->mUnk_204, GX_GetOBJVRamModeChar(), v1, &sp10);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((CActor *) v6)->func_v3();
@@ -381,7 +381,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
     if (a0->mUnk_04 != 0) {
         return;
     }
-    if (func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
+    if (func_ov003_020d40cc(data_ov003_0211e224.mUnk_00)) {
         func_0200b0dc(a0->mUnk_40, 0x1ab6);
         func_0200b0dc(a0->mUnk_5c, 0x1ab7);
         func_0200b0dc(a0->mUnk_08, 0x1ab8);
@@ -400,7 +400,7 @@ void func_ov003_020ed230(Unkov003_020ed230 *a0) {
                 v3 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(v2->mUnk_29a);
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
-                if (!func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) && v4 == 0x11) {
+                if (!func_ov003_020d40cc(data_ov003_0211e224.mUnk_00) && v4 == 0x11) {
                     v4 = 3;
                 }
                 func_0200b0dc(&v2->mUnk_3c, (v5 << 2) + 0xe7a);

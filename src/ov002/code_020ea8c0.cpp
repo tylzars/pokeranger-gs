@@ -289,7 +289,7 @@ s32 func_ov002_020eaec8(CFieldPartyManage *a0, Unk020031ac *a1, Unk020031ac *a2,
         s32 hit = 0;
         CFieldContext *const g = data_ov002_021260e0;
         if (g->mUnk_1df4 != NULL) {
-            if ((s32) g->mUnk_1df4->func_ov002_020f88ac(&cur, &next, a3, 0, a4, 0, 0, a5) != 0) {
+            if (g->mUnk_1df4->func_ov002_020f88ac(&cur, &next, a3, 0, a4, 0, 0, a5) != 0) {
                 hit = 1;
             }
         }
@@ -324,7 +324,7 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
     v1 = a1;
     a0->mUnk_1c = a2;
     if ((a2 & 1) != 0) {
-        func_02012f04(&sp4, (CActorManage *) a0);
+        func_02012f04(&sp4, a0);
         v2 = sp4.mUnk_04 >= 0;
         if (v2 != 0) {
             do {
@@ -337,8 +337,8 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
                         v5->mUnk_114 = 0;
                         v4->func_v6();
                         v6 = v5->mUnk_11c;
-                        v4->func_v10((Unk020031ac *) v6->func_v11());
-                        ((CFieldPokemon *) v4)->func_ov002_020fb074();
+                        v4->func_v10(v6->func_v11());
+                        v4->func_ov002_020fb074();
                     }
                 }
                 v7 = sp4.mUnk_04 >= 0;
@@ -366,7 +366,7 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
     }
     v8->func_v6();
     v10 = v9->mUnk_11c;
-    v8->func_v10((Unk020031ac *) v10->func_v11());
+    v8->func_v10(v10->func_v11());
 }
 
 s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
@@ -388,7 +388,7 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
     }
     if (a0->mUnk_18 == 1) {
         if ((v1 & 1) != 0) {
-            func_02012f04(&sp8, (CActorManage *) a0);
+            func_02012f04(&sp8, a0);
             v2 = sp8.mUnk_04 >= 0;
             if (v2 != 0) {
                 do {
@@ -408,7 +408,7 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
         }
     } else {
         if ((v1 & 1) != 0) {
-            func_02012f04(&sp0, (CActorManage *) a0);
+            func_02012f04(&sp0, a0);
             v7 = sp0.mUnk_04 >= 0;
             if (v7 != 0) {
                 do {

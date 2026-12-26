@@ -136,7 +136,7 @@ void func_ov003_021180d4(CSkyGamePlayerControl *a0, s32 a1, s32 a2) {
             a0->mUnk_30 = 0;
         }
     }
-    func_ov003_0210cf10((CSkyPlayer *) a0->mUnk_04, a0->mUnk_30);
+    func_ov003_0210cf10(a0->mUnk_04, a0->mUnk_30);
 }
 
 void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) {
@@ -243,8 +243,8 @@ s32 CSkyGamePlayerControl::func_ov003_021184d4() {
 
     v1 = gChapterProgress.func_0200148c()->mUnk_04 & 0xf0;
     if (v1 != 0) {
-        Unk020031ac pos = *((CActor *) mUnk_04)->func_v11();
-        Unk020031ac to = *((CActor *) mUnk_04)->func_v11();
+        Unk020031ac pos = *mUnk_04->func_v11();
+        Unk020031ac to = *mUnk_04->func_v11();
         if ((v1 & 0x10) != 0) {
             to.mUnk_00 += 0xa000;
         } else if ((v1 & 0x20) != 0) {

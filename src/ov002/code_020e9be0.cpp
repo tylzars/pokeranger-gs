@@ -259,7 +259,7 @@ void UnkStruct_020ea1a0::func_ov002_020ea39c(CActor *a) {
         v1->mUnk_124 = v2[i].mUnk_00;
         v1->mUnk_128 = v2[i].mUnk_04;
     }
-    ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->mUnk_14 = 0;
+    data_ov002_0212981c.mUnk_14 = 0;
 }
 
 typedef s32 (*FN)(...);
@@ -404,7 +404,7 @@ s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1) {
     a0->func_ov002_020eab28(a1);
     a0->mUnk_14 = 1;
     a0->mUnk_28 = 1;
-    func_02012f04(&sp8, (CActorManage *) a0);
+    func_02012f04(&sp8, a0);
     v1 = sp8.mUnk_04 >= 0;
     if (v1 == 0) {
         return v1;

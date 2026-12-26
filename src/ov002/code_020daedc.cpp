@@ -124,8 +124,8 @@ void CFieldActorEffectManage::func_v6(s32 a1) {
         return;
     }
     v1 = mUnk_04;
-    for (v2 = 0; (u32) v2 < v1; v2++) {
-        v3 = (CActor *) mUnk_08[v2];
+    for (v2 = 0; v2 < v1; v2++) {
+        v3 = mUnk_08[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
         if (v3 && v3->mUnk_04_0 != 0 && ((mUnk_14[v4] | mUnk_1c[v4]) & (1 << v5)) != 0) {
@@ -155,8 +155,8 @@ void CFieldActorEffectManage::func_v3() {
         return;
     }
     v1 = mUnk_04;
-    for (v2 = 0; (u32) v2 < v1; v2++) {
-        v3 = (CActor *) mUnk_08[v2];
+    for (v2 = 0; v2 < v1; v2++) {
+        v3 = mUnk_08[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
         if (v3 && v3->mUnk_04_0 != 0 && ((mUnk_18[v4] | mUnk_20[v4]) & (1 << v5)) != 0) {
@@ -300,12 +300,12 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
 void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
     CFieldPlayerControl *v1;
 
-    v1 = (CFieldPlayerControl *) mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return;
     }
     v1->func_ov002_02101680();
-    ((CFieldPlayerControl *) mUnk_04)->func_ov002_02101b8c(a1);
+    mUnk_04->func_ov002_02101b8c(a1);
 }
 
 void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
@@ -330,7 +330,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
         if (v5 != -1 || (v6 = v3->mUnk_7f4) != 6) {
             v7 = (s32) v2->func_v15();
             if (v7 != 0) {
-                ((CFieldContext *) v2)->func_ov002_020d5d8c(v7);
+                v2->func_ov002_020d5d8c(v7);
             }
         }
     }

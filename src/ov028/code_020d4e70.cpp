@@ -148,10 +148,10 @@ static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
     o->mUnk_b0.mUnk_18 = y;
 }
 static inline s32 Unk_Sin(u16 a) {
-    return ((s16 *) FX_SinCosTable_)[(a >> 4) * 2];
+    return (FX_SinCosTable_)[(a >> 4) * 2];
 }
 static inline s32 Unk_Cos(u16 a) {
-    return ((s16 *) FX_SinCosTable_)[(a >> 4) * 2 + 1];
+    return (FX_SinCosTable_)[(a >> 4) * 2 + 1];
 }
 void CDemoObject::func_ov028_020d50ac() {
     mUnk_48c++;
@@ -179,8 +179,8 @@ void CDemoObject::func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 i = idx * 2;
     s32 r = mUnk_220;
     Unk020031ac *v3 = func_v11();
-    s32 sin = ((s16 *) FX_SinCosTable_)[i];
-    s32 cos = ((s16 *) FX_SinCosTable_)[i + 1];
+    s32 sin = (FX_SinCosTable_)[i];
+    s32 cos = (FX_SinCosTable_)[i + 1];
     Unk_Set1f0(this, v3->mUnk_00 - Unk_Mul(cos, r), v3->mUnk_04 - Unk_Mul(sin, r));
     mUnk_1d4 = 0xa;
     Unk020031ac *p = func_v11();
@@ -507,7 +507,7 @@ void CDemoTextureDataManage::func_ov028_020d59fc() {
     for (; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2 != 0) {
-            ((CDemoTextureDataManage *) this)->func_ov028_020d59a0(v2);
+            this->func_ov028_020d59a0(v2);
             mUnk_04[v1] = 0;
         }
     }
@@ -534,7 +534,7 @@ void func_ov028_020d5a8c(u8 *a0) {
     s32 v1;
 
     v1 = 0;
-    if (((CDemoContext *) data_ov028_020dd700)->mUnk_65c == 0) {
+    if (data_ov028_020dd700->mUnk_65c == 0) {
         v1 += 0xc0;
     }
     reg_G2_BG1OFS = 0x1ff0000 & (v1 << 0x10);

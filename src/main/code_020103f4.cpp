@@ -189,7 +189,7 @@ void CActor::func_02010668(void *p1, s32 a2) {
     CDrawImp *v1;
     Unk02010668 *v2;
 
-    mUnk_1c = (Unk02010668 *) a1;
+    mUnk_1c = a1;
     v1 = &mUnk_148;
     if (a1 && (a1 = a1->mUnk_2c)) {
         v1->func_02011414((struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);
@@ -200,7 +200,7 @@ void CActor::func_02010668(void *p1, s32 a2) {
         }
     }
     func_v5(0, 1);
-    v2 = (Unk02010668 *) mUnk_1c;
+    v2 = mUnk_1c;
     if (v2 && (v2->mUnk_08 & 0x20) != 0) {
         mUnk_148.mUnk_21 = 0;
         return;
@@ -674,7 +674,7 @@ void CActor::CDrawImp::func_02011414(struct Unk0200bb78 *a1, struct Unk0200bb78 
         mUnk_89 = 0;
         return;
     }
-    mUnk_34 = (int) ((struct Unk0200bb78 *) v3->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
+    mUnk_34 = (int) (v3->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
     mUnk_89 = 1;
 }
 

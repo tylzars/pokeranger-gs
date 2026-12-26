@@ -344,7 +344,7 @@ s32 func_ov003_020ec24c(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2) {
     }
     v2 = a0->mUnk_ec8 + (v1 + (v1 << 2) << 8);
     v3 = (s32 *) data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c((s32) a1);
+    data_020b7c78.func_02041f5c(a1);
     func_ov003_020e9ef8((struct Unkov003_020ea56cV *) v2, a1, a2, 1);
     v4 = (struct Unkov003_020ec24cV *) &data_ov003_0211e134.mUnk_18[a0->mUnk_ed5];
     v5 = v4->mUnk_04;
@@ -378,7 +378,7 @@ s32 func_ov003_020ec3b4(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2, s32 a3) {
     }
     v2 = a0->mUnk_ec8 + (v1 + (v1 << 2) << 8);
     v3 = (s32 *) data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c((s32) a1);
+    data_020b7c78.func_02041f5c(a1);
     func_ov003_020e9fa8((struct Unkov003_020ea56cV *) v2, a1, a2, a3, 1);
     v4 = (struct Unkov003_020ec24cV *) &data_ov003_0211e134.mUnk_18[a0->mUnk_ed5];
     v5 = v4->mUnk_04;
@@ -418,7 +418,7 @@ s32 func_ov003_020ec528(struct Unkov003_020ec528W *a0, s32 a1, s32 a2, s32 a3) {
     }
     v2 = a0->mUnk_ec8 + (v1 + (v1 << 2) << 8);
     v3 = (s32 *) data_020bd37c.func_0205f25c(a1);
-    data_020b7c78.func_02041f5c((s32) a1);
+    data_020b7c78.func_02041f5c(a1);
     func_ov003_020ea02c((struct Unkov003_020ea56cV *) v2, a1, a2, a3, 1);
     v4 = (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
@@ -516,8 +516,8 @@ s32 func_ov003_020ec7c4(struct Unkov003_020ec24cW *a0) {
     if (a0->mUnk_ed0 == 0) {
         return 0;
     }
-    if (func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) != 0) {
-        func_ov003_020ea1c8((struct Unkov003_020ea56cV *) a0->mUnk_ed0);
+    if (func_ov003_020d40cc(data_ov003_0211e224.mUnk_00) != 0) {
+        func_ov003_020ea1c8(a0->mUnk_ed0);
     }
     a0->mUnk_ed9 = 2;
     func_ov003_020ec0c0(a0);
@@ -542,7 +542,7 @@ s32 func_ov003_020ec814(struct Unkov003_020ead48 *a0) {
         a0->mUnk_ed9 = 3;
     }
     func_ov003_020eaed4((struct Unkov003_020ea56cV *) a0->mUnk_ed0);
-    v2 = func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00);
+    v2 = func_ov003_020d40cc(data_ov003_0211e224.mUnk_00);
     if (v2 != 0) {
         v3 = a0->mUnk_eb4;
         v4 = v3->mUnk_98.mUnk_51;

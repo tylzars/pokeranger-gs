@@ -52,7 +52,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
         func_02028fb4((struct Unk02028fb4 *) ((s32) &data_020b6468), 0x7e);
         mUnk_72 = 0;
     }
-    ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(1, 0, 1, 0);
+    a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::func_v3() {}

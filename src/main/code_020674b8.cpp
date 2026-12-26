@@ -261,7 +261,7 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     struct Unk020678a4 *t;
     s32 r;
     struct Unk020678a4 *q;
-    base = func_02067818((struct Unk02067818 *) a0, (s32) data_020a97f4)->mUnk_00;
+    base = func_02067818(a0, (s32) data_020a97f4)->mUnk_00;
     n = a0->mUnk_14;
     if (n != 0) {
         i = 0;

@@ -546,7 +546,7 @@ void CActorIcon::func_0204fea8(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668((struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x1000170, -1, 5), 0);
+    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x1000170, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();
@@ -565,7 +565,7 @@ void CActorIcon::func_0204ff58(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668((struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x2347, -1, 5), 0);
+    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x2347, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();
@@ -584,7 +584,7 @@ void CActorIcon::func_02050008(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668((struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x2348, -1, 5), 0);
+    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x2348, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();

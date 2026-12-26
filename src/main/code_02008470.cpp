@@ -388,7 +388,7 @@ void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     do {
         v3 = v2->mUnk_14 == 5;
         if (v3 != 0 && a4 == v2->mUnk_10) {
-            func_02008ea4((struct Unk02008e30 *) a0, v1, a1, a2, a3);
+            func_02008ea4(a0, v1, a1, a2, a3);
             return;
         }
         v1++;

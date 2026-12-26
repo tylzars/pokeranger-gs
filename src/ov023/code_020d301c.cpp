@@ -103,7 +103,7 @@ void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {
     s32 v5;
 
     a1->mUnk_1874 = 0;
-    func_ov023_020d5f00((Unkov023_020d5ed8 *) &a1->mUnk_14.mUnk_980);
+    func_ov023_020d5f00(&a1->mUnk_14.mUnk_980);
     ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
     func_02008e30((Unk02008e30 *) ((Unk020aa714 *) ((Unk020aa714 *) &data_020aa714)), 0, 0, 0xf, 0x1000116);
     *(vu16 *) 0x5000000 = 0;
@@ -127,7 +127,7 @@ void CWaterGameOverState::func_v0(Unkov023_020d2654 *param_1) {
 }
 
 void CWaterGameOverState::func_v1(Unkov023_020d2654 *param_1, s32 a2) {
-    struct Unkov023_020d2654 *a1 = (Unkov023_020d2654 *) param_1;
+    struct Unkov023_020d2654 *a1 = param_1;
     s32 v1;
     s32 v2;
 

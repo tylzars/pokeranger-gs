@@ -92,7 +92,7 @@ void CEnvEffectFilter::func_v8(u32 a1) {
 
     v1 = 0;
     while (TRUE) {
-        if (v1 == (s32) a1) {
+        if (v1 == a1) {
             return;
         }
         func_v27();
@@ -108,7 +108,7 @@ void CEnvEffectFilter::func_v27() {
         CEnvEffectBase::func_v18(1, -1);
         func_02030e3c(&mUnk_130, 0);
         mUnk_a8.mUnk_18 = mUnk_130.mUnk_04;
-        func_020292c4((struct Unk02029298B *) &mUnk_a8);
+        func_020292c4(&mUnk_a8);
         if (mUnk_e8 == 2 && mUnk_a8.mUnk_18 <= 1) {
             mUnk_0c = 1;
         }
@@ -283,8 +283,8 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 reg_G3_MTX_MODE = 3;
                 reg_G3_MTX_IDENTITY = 0;
                 reg_G3_MTX_MODE = 1;
-                mUnk_a8.mUnk_00 = (Unk020292c4B *) (mUnk_f8[v2]);
-                mUnk_a8.mUnk_04 = (UnkS32x2 *) (mUnk_100[v2]);
+                mUnk_a8.mUnk_00 = (mUnk_f8[v2]);
+                mUnk_a8.mUnk_04 = (mUnk_100[v2]);
                 if (v2 == 0) {
                     mUnk_a8.mUnk_18 = 0x1f;
                     mUnk_a8.mUnk_1c = 0;
@@ -293,8 +293,8 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                     mUnk_a8.mUnk_1c = 0x800;
                 }
                 func_020292c4(&mUnk_a8);
-                DC_FlushRange((const void *) mUnk_1c, mUnk_24);
-                MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+                DC_FlushRange(mUnk_1c, mUnk_24);
+                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                 reg_G3_MTX_PUSH = 0;
                 v3 = mUnk_ec;
                 v4 = mUnk_98 << 0xc;
@@ -314,7 +314,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 reg_G3_MTX_SCALE = v3;
                 reg_G3_MTX_SCALE = v3;
                 reg_G3_MTX_SCALE = 0x1000;
-                MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
+                MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
                 reg_G3_MTX_POP = 1;
             }
         }
@@ -388,7 +388,7 @@ void CEnvEffectSnow::func_v7(struct Unk02033348B *a1) {
     mUnk_74 = mUnk_f8->mUnk_06;
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
-    ((UnkVirtuals *) this)->func_v27(0);
+    this->func_v27(0);
     mUnk_170 = 0;
     mUnk_184 = 1;
     func_020305c4(mUnk_fc, &mUnk_124);
@@ -444,7 +444,7 @@ void CEnvEffectSnow::func_v8(u32 a1) {
 
     v1 = 0;
     while (TRUE) {
-        if (v1 == (s32) a1) {
+        if (v1 == a1) {
             return;
         }
         func_v29();

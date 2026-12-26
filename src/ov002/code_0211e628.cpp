@@ -344,13 +344,13 @@ s32 func_ov002_0211eb58(u32 a0) {
                     }
                     break;
                 case 6:
-                    v1 = (s32) ((CActorManage *) &data_ov002_02129858)->func_02012e2c(a0);
+                    v1 = (s32) data_ov002_02129858.func_02012e2c(a0);
                     break;
                 case 0:
                 case 4:
                 case 5:
                 default:
-                    v1 = (s32) ((CActorManage *) &data_ov002_02126138)->func_02012e2c((u16) a0 | 0x40000000);
+                    v1 = (s32) data_ov002_02126138.func_02012e2c((u16) a0 | 0x40000000);
                     break;
             }
             break;

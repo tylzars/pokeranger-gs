@@ -28,7 +28,7 @@
 s32 func_0203d128(...);
 
 void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
-    u32 b1 = (u32) a1;
+    u32 b1 = a1;
     u16 v1;
     s32 v2;
     s32 *v3;
@@ -84,8 +84,8 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
     v1 = mUnk_a8.mUnk_14;
     mUnk_a8.mUnk_14 = v1;
-    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B *) &mUnk_a8);
-    MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
+    this->func_020292c4(&mUnk_a8);
+    MI_SendGXCommand(3, mUnk_1c, mUnk_24);
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
     v2 = mUnk_f8;
@@ -104,7 +104,7 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     *(volatile s32 *) 0x4000470 = t0;
     *(volatile s32 *) 0x4000470 = t1;
     *(volatile s32 *) 0x4000470 = 0;
-    MI_SendGXCommand(3, (const void *) mUnk_154.mUnk_58, mUnk_3c[0]);
+    MI_SendGXCommand(3, mUnk_154.mUnk_58, mUnk_3c[0]);
     if (a1) {
         a1->func_v0();
     }
@@ -244,7 +244,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     } else {
         mUnk_a8.mUnk_18 = mUnk_148.mUnk_04;
     }
-    func_020292c4((struct Unk02029298B *) &mUnk_a8);
+    func_020292c4(&mUnk_a8);
     if (mUnk_148.mUnk_04 <= 1) {
         v2 = 0;
     }

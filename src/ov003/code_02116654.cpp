@@ -146,7 +146,7 @@ void CSkyCapturePlayer::func_v10(s32 a1) {
 s32 CSkyCapturePlayer::func_v13(s32 a1, s32 a2) {
     s32 v1;
 
-    if ((struct Unkov003_020e94d4Y *) mUnk_273c.func_ov003_020e94d4(a1, 1)) {
+    if (mUnk_273c.func_ov003_020e94d4(a1, 1)) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -182,7 +182,7 @@ s32 CSkyCapturePlayer::func_v15() {
             if (func_v16() != 0) {
                 return 1;
             }
-            if (func_ov003_020e0aa8((CCapturePlayer *) this) != 0) {
+            if (func_ov003_020e0aa8(this) != 0) {
                 return 1;
             }
             v2 = mUnk_44bc;
@@ -230,7 +230,7 @@ s32 CSkyCapturePlayer::func_v16() {
         sp0.mUnk_05 = 0;
         sp0.mUnk_06 = 0;
         sp0.mUnk_00 = v3;
-        v1->func_v2((struct Unkov003_020e1c74 *) &sp0, 1);
+        v1->func_v2(&sp0, 1);
         return 1;
     }
     return 0;

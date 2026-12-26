@@ -360,7 +360,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438
     mUnk_25fc[a1].mUnk_0c = 0x6000;
     v2 = mUnk_25e8.func_02012934(0, 1);
     if (v2) {
-        ((CActor *) v2)->func_02010668((void *) mUnk_25b4[a1], 0);
+        v2->func_02010668(mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
         v2->func_v9(v3 - a3->mUnk_4a << 0xc, func_ov002_02117f20(a1) - a3->mUnk_4b << 0xc);
         v2->mUnk_14 = 0x1000;
@@ -564,9 +564,9 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a2 >= 0x14) {
         i = a2 - 0x14;
     }
-    p = (CActor *) (s32) mUnk_25e8.func_02012934(0, 1);
+    p = mUnk_25e8.func_02012934(0, 1);
     if (p != 0) {
-        ((CActor *) p)->func_02010668((void *) mUnk_25b4[a1], 0);
+        p->func_02010668(mUnk_25b4[a1], 0);
         if (i > 7) {
             p->func_v9(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
         } else {
@@ -733,7 +733,7 @@ void CReleaseScene::func_ov002_021180a8() {
                     t.mUnk_04 = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_04;
                     t.mUnk_00 = pos.mUnk_00 - 0xc0000;
                     mUnk_25fc[i].mUnk_00->func_v12(&t, 0x3000);
-                    ((CActor *) mUnk_25fc[i].mUnk_00)->func_02010968(0x6000);
+                    (mUnk_25fc[i].mUnk_00)->func_02010968(0x6000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
                 } else {
                     struct Unk020031ac t;
@@ -741,7 +741,7 @@ void CReleaseScene::func_ov002_021180a8() {
                     t.mUnk_04 = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_04;
                     t.mUnk_00 = pos.mUnk_00 + 0xc0000;
                     mUnk_25fc[i].mUnk_00->func_v12(&t, 0x3000);
-                    ((CActor *) mUnk_25fc[i].mUnk_00)->func_02010968(0x2000);
+                    (mUnk_25fc[i].mUnk_00)->func_02010968(0x2000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
                 }
                 mUnk_25fc[i].mUnk_00->mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
@@ -777,14 +777,14 @@ void CReleaseScene::func_ov002_021180a8() {
 }
 
 CActor *func_ov002_021183fc(u32 a0) {
-    return (CActor *) data_ov002_02126138.func_02012dd0((u32) a0);
+    return data_ov002_02126138.func_02012dd0(a0);
 }
 
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
     CFieldContext *p = data_ov002_021260e0;
     s32 v = 0;
 
-    switch ((s32) a0) {
+    switch (a0) {
         case -1:
             v = (s32) p->func_v11(v - 1);
             break;
@@ -819,29 +819,29 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
             switch ((a0 >> 0x1c) & 0xf) {
                 case 1:
                     if (a1 != 0) {
-                        v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_0212981c)->func_02012e2c(a0);
+                        v = (s32) data_ov002_0212981c.func_02012e2c(a0);
                     }
                     if (v == 0 && p->mUnk_1f38 != 0) {
-                        v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) p->mUnk_1f38)->func_02012e2c(a0);
+                        v = (s32) p->mUnk_1f38->func_02012e2c(a0);
                     }
                     break;
                 case 2:
                     if (p->mUnk_1f3c != 0) {
-                        v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) p->mUnk_1f3c)->func_02012e2c(a0);
+                        v = (s32) p->mUnk_1f3c->func_02012e2c(a0);
                     }
                     break;
                 case 3:
                     if (p->mUnk_1f44 != 0) {
-                        v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) p->mUnk_1f44)->func_02012e2c(a0);
+                        v = (s32) p->mUnk_1f44->func_02012e2c(a0);
                     }
                     break;
                 case 6:
-                    v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_02129858)->func_02012e2c(a0);
+                    v = (s32) data_ov002_02129858.func_02012e2c(a0);
                     break;
                 case 5:
-                    v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_0212981c)->func_02012e2c(a0);
+                    v = (s32) data_ov002_0212981c.func_02012e2c(a0);
                     if (v == 0) {
-                        v = (s32) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_0212981c)->func_02012e2c(a0);
+                        v = (s32) data_ov002_0212981c.func_02012e2c(a0);
                     }
                     break;
                 default:
@@ -854,7 +854,7 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
 }
 
 s32 func_ov002_02118680(struct Unkov002_02119644 *a0) {
-    data_ov002_02128c10.func_ov002_020e2ec8((s32) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_ov002_02128c10.func_ov002_020e2ec8(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 

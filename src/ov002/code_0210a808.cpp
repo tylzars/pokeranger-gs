@@ -170,7 +170,7 @@ void CCommuField::ReleaseResource() {
     CFieldState *v1;
     CFieldContext *v2;
 
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
+    data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, "CommuField.cpp", 0xb1, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
@@ -243,8 +243,8 @@ void CCommuField::LoadResource() {
     InitGraphics();
     mUnk_20 = data_020b99f8;
     mUnk_14 = data_ov002_021260e0;
-    mUnk_10 = (CFieldState *) &data_ov002_0212c4f4;
-    ((CFieldContext *) mUnk_14)->mUnk_1f14 = 1;
+    mUnk_10 = &data_ov002_0212c4f4;
+    mUnk_14->mUnk_1f14 = 1;
 
     struct Unkov002_0210adb0G b;
     MIi_CpuClearFast(0, &b, sizeof(b));
@@ -290,7 +290,7 @@ void CCommuField::LoadResource() {
     struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     data_020b617c.func_02021968(r->mUnk_00);
     data_020b617c.func_02021b1c(r->mUnk_02, 0);
-    mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);
+    mUnk_1c = mUnk_14->func_v11(-1);
     data_020b61b0.func_020224f0(0, 30, 1);
     data_020b61b0.func_020224f0(1, 30, 1);
     func_020226a8();

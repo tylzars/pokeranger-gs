@@ -44,7 +44,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     }
     mUnk_44 =
         (s32) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
-    mUnk_48 = func_0200c9e4((struct Unk020ab234 *) &data_020ab234, (s32) mUnk_28.mUnk_18, 1);
+    mUnk_48 = func_0200c9e4(&data_020ab234, mUnk_28.mUnk_18, 1);
     func_02041b64();
     mUnk_12e = 3;
     return 3;
@@ -127,11 +127,11 @@ void CCaptureBG::func_02041d28() {
                 return;
             }
             mUnk_44 = (s32) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
-            mUnk_48 = func_0200c9e4(&data_020ab234, (s32) mUnk_28.mUnk_18, 1);
+            mUnk_48 = func_0200c9e4(&data_020ab234, mUnk_28.mUnk_18, 1);
             mUnk_12e = 2;
             return;
         case 2:
-            ((CCaptureBG *) this)->func_02041b64();
+            this->func_02041b64();
             mUnk_12e = 3;
             return;
         case 3:
@@ -163,7 +163,7 @@ void CCaptureBG::func_v3(IDrawableListener *a1) {
 }
 
 void CCaptureBG::func_02041e98(s32 a1) {
-    ((CCaptureBG *) this)->func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
+    this->func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
 }
 
 void CCaptureBG::func_02041eb4(s32 a1, s32 a2) {

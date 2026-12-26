@@ -72,7 +72,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     Unk0205f364 *v2;
     u8 sp4[32];
 
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
+    data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
     v2 = data_020bd3f4.func_0205f364(v1);

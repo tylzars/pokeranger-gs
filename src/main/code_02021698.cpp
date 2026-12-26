@@ -134,7 +134,7 @@ void UnkStruct_020b617c::func_02021850() {
     if (func_02021af8() != 0) {
         return;
     }
-    if ((s32) func_02021c0c() != 0) {
+    if (func_02021c0c() != 0) {
         return;
     }
     v1 = data_020bd32c.func_0205d944();

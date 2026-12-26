@@ -37,7 +37,7 @@ struct Unkov002_020ef408B {
 };
 
 void CFieldTargetObjectSwitchPress::func_v2(s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) ((struct Unkov002_020ef408B **) this);
+    CFieldTargetObject *obj = this;
     obj->CActor::func_v2(a1);
     obj->func_v30(a1);
 }

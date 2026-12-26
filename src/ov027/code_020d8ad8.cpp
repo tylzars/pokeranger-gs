@@ -53,7 +53,7 @@ s32 InitLinkChannelSearch(void) {
     struct Unkov027_020d8b60Z *v1;
     s32 v2;
 
-    v1 = (Unkov027_020d8b60Z *) (GetChildTable());
+    v1 = (GetChildTable());
     v1->mUnk_0c = 1;
     v1->mUnk_0e = WM_GetAllowedChannel();
     v2 = v1->mUnk_0e;
@@ -190,7 +190,7 @@ struct Unkov027_020da5a8_2 {
 s32 InitLinkScanParam(void) {
     struct Unkov027_020da558 *v1;
 
-    v1 = (Unkov027_020da558 *) GetScanParameter();
+    v1 = GetScanParameter();
     v1->mScanBuf = (int) (GetBeaconBuffer());
     v1->mChannel = ((Unkov027_020eaa60_2 *) GetLinkParentParameter())->mUnk_32;
     v1->mMaxChannelTime = WM_GetDispersionScanPeriod();
@@ -211,7 +211,7 @@ s32 SetNextLinkScanChannel(void) {
     s32 v6;
     s32 v7;
 
-    v1 = (Unkov027_020da558 *) GetScanParameter();
+    v1 = GetScanParameter();
     v2 = WM_GetAllowedChannel();
     if (v2 == 0) {
         return v2;
@@ -622,7 +622,7 @@ void StartLinkScanCallback(Unkov027_020d9168 *a) {
 
     NopLinkState(a0->mReplyState);
     if (a0->mResultCode == 0) {
-        InvalidateLinkScanBuffer((Unkov027_020da5a8 *) (Unkov027_020da5a8 *) GetBeaconBuffer());
+        InvalidateLinkScanBuffer(GetBeaconBuffer());
         SetWirelessState(6);
         if (ResetLinkIfEndRequested() != 0) {
             return;

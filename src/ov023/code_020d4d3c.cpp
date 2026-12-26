@@ -134,7 +134,7 @@ void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
     self->mUnk_2d6c = py + y;
     s32 z = self->mUnk_2d5c->mUnk_f0.mUnk_04 + self->mUnk_2d5c->mUnk_f0.mUnk_08;
     self->mUnk_2d70 = z + self->mUnk_2d5c->mUnk_20.mUnk_2c;
-    ((CWaterLaser *) self)->func_ov023_020d58a8();
+    self->func_ov023_020d58a8();
     self->mUnk_1d4 = 2;
 }
 

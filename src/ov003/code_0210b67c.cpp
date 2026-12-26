@@ -216,7 +216,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     mUnk_04.func_0200aa00(0, 0, 0);
     mUnk_04.func_0200a8e0();
     mUnk_04.func_0200a8f0();
-    mUnk_5c.func_ov003_021021f4(func_0200d3f4((CNCLRFile *) &mUnk_04.mUnk_3c), 0);
+    mUnk_5c.func_ov003_021021f4(func_0200d3f4(&mUnk_04.mUnk_3c), 0);
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
 }

@@ -51,7 +51,7 @@ static inline void func_0201fd68_inline(Unk020812e8B *a0, u16 a1, u16 a2) {
 }
 
 static inline BOOL func_0201fd68_inline2(Unk020812e8B *a0) {
-    return (u32) a0->mUnk_04 >= a0->mUnk_08;
+    return a0->mUnk_04 >= a0->mUnk_08;
 }
 
 static inline BOOL func_0201fd68_inline3(Unk020812e8B *a0) {

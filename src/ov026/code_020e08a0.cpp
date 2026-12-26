@@ -64,7 +64,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
         CTouchPanel *v2 = gGameData.func_02001d9c();
 
         if (v1->func_ov016_020d0b0c_inline(1) || v2->mUnk_0c) {
-            ((CMultiPlayQuestResultScene *) &mUnk_23c8)->func_ov026_020df208();
+            mUnk_23c8.func_ov026_020df208();
             func_ov026_020e0d40(2);
             mUnk_2504 = 0;
         }
@@ -75,7 +75,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
             func_ov026_020e0d40(1);
             break;
         case 1:
-            if (((CMultiPlayQuestResultScene *) &mUnk_23c8)->func_ov026_020df074() != 0) {
+            if (mUnk_23c8.func_ov026_020df074() != 0) {
                 func_ov026_020e0d40(2);
                 mUnk_2504 = 0;
             }
@@ -88,9 +88,9 @@ void CMultiPlayQuestFailureScene::func_v24() {
             BOOL v3 = FALSE;
 
             if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(1)) {
-                ((CMultiPlayQuestResultScene *) &mUnk_23c8)->func_ov026_020df740();
+                mUnk_23c8.func_ov026_020df740();
                 v3 = TRUE;
-            } else if (((CMultiPlayQuestResultScene *) &mUnk_23c8)->func_ov026_020df6a0() != 0) {
+            } else if (mUnk_23c8.func_ov026_020df6a0() != 0) {
                 v3 = TRUE;
             }
             if (v3) {
@@ -155,7 +155,7 @@ void CMultiPlayQuestFailureScene::func_v3() {
         return;
     }
     G3X_Reset();
-    void *v1 = ((u8 *) &data_020ab4a0);
+    void *v1 = &data_020ab4a0;
     func_0200ce88((Unk0200ce64 *) v1);
     func_0200cf88((Unk0200ce64 *) v1);
     for (s32 i = 0; i < 4; i++) {
@@ -277,7 +277,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
     if (a1 < 0 || a1 >= 0x2710) {
         mUnk_23f0 = 0;
     }
-    ((CMultiPlayQuestExperience *) &mUnk_253c)->func_ov026_020df85c(mUnk_23f0);
+    mUnk_253c.func_ov026_020df85c(mUnk_23f0);
 }
 
 void CMultiPlayQuestResultScene::func_v18() {
@@ -359,18 +359,18 @@ void CMultiPlayQuestResultScene::func_v22() {
 
     v1 = new UnkStruct_02016094();
     a0->mUnk_23c4 = v1;
-    ((UnkStruct_02016094 *) a0->mUnk_23c4)->func_0201620c(1, 0);
-    ((CMultiPlayMenuScene *) a0)->func_020624e4(0xd1);
+    a0->mUnk_23c4->func_0201620c(1, 0);
+    a0->func_020624e4(0xd1);
     a0->mUnk_2398->func_0200910c(0x100010c);
     a0->mUnk_2398->func_0200910c(0x10000f5);
     a0->mUnk_2398->func_0200910c(0x10000f6);
     a0->mUnk_10.func_02018354(0, func_02062760(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
     ((CMultiPlayQuestExperience *) &a0->mUnk_253c)
         ->func_ov026_020ded98((void *) a0, (UnkStruct_02016094 *) a0->mUnk_23c4, 1);
-    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1730();
+    a0->func_ov026_020e1730();
     func_ov026_020e1d1c((s32) a0);
-    func_ov026_020e1dcc((void *) a0);
-    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1dd0();
+    func_ov026_020e1dcc(a0);
+    a0->func_ov026_020e1dd0();
     v2 = new CAnimatedDoubleDigitCounter((s32) &a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
     v3 =
@@ -379,13 +379,13 @@ void CMultiPlayQuestResultScene::func_v22() {
     v4 = new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
     a0->mUnk_25d0 = v4;
     a0->mUnk_10.func_02016d6c(0, 0, 0);
-    ((CMultiPlayQuestExperience *) &a0->mUnk_253c)->func_ov026_020df794(0, 1);
+    a0->mUnk_253c.func_ov026_020df794(0, 1);
     a0->mUnk_10.func_02016d6c(0, 0xe, 0);
-    ((CDoubleDigitCounter *) a0->mUnk_25c8)->func_ov026_020d070c(0);
-    ((CQuadrupleDigitCounter *) a0->mUnk_25cc)->func_ov026_020d0c50(0);
-    ((CAnimatedTimeCounter *) a0->mUnk_25d0)->func_ov026_020d1478(0);
+    a0->mUnk_25c8->func_ov026_020d070c(0);
+    a0->mUnk_25cc->func_ov026_020d0c50(0);
+    a0->mUnk_25d0->func_ov026_020d1478(0);
     if (a0->mUnk_23c8 > 1) {
-        ((CMultiPlayMenuScene *) a0)->func_02062400(0, 0xb, 0);
+        a0->func_02062400(0, 0xb, 0);
     } else {
         a0->mUnk_10.func_02016d6c(0, 0xb, 0);
     }
@@ -424,7 +424,7 @@ void CMultiPlayQuestResultScene::func_v23() {
     }
     func_ov026_020de358(&mUnk_2484);
     mUnk_253c.func_ov026_020defc4();
-    ((UnkStruct_02016094 *) mUnk_23c4)->func_02017d5c();
+    mUnk_23c4->func_02017d5c();
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;
@@ -526,7 +526,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
             ((UnkStruct_02016094 *) &a0->mUnk_10)->func_02016d6c(0, v1 + 0x1d, 1);
             v4 = ((CButtonStamper * (*) (...)) _Znwm)(0x34);
             if (v4) {
-                v4 = (CButtonStamper *) ((CButtonStamper *) v4)
+                v4 = v4
                          ->func_ov026_020d14a8((s32) &a0->mUnk_10, (s32) 0, (s32) (v1 + 0x1d), (s32) 0xa,
                                                (s32) 0x3fc00000, (s32) v3, (s32) 0x38, (s32) 0);
             }
@@ -551,12 +551,12 @@ s32 CMultiPlayQuestResultScene::func_v2() {
 
 void CMultiPlayQuestResultScene::func_v5() {
     CMultiPlayQuestResultScene *a0 = this;
-    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v5();
+    a0->CMultiPlayMenuScene::func_v5();
     func_0201831c((s32) a0->mUnk_23c4);
 }
 
 void CMultiPlayQuestResultScene::func_v7(s32 a1) {
-    ((CMultiPlayMenuScene *) this)->CMultiPlayMenuScene::func_v7(a1);
+    this->CMultiPlayMenuScene::func_v7(a1);
     func_02018320((struct Unk02018320 *) mUnk_23c4);
 }
 
@@ -726,7 +726,7 @@ void CMultiPlayQuestResultScene::func_v24() {
                 a = TRUE;
             }
             if (a) {
-                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 30, 1);
+                ((&data_020b61b0))->func_02022538(1, 30, 1);
                 func_ov026_020e1cc4(20, 0, 0);
             }
             break;
@@ -813,7 +813,7 @@ void CMultiPlayQuestResultScene::func_v3() {
     _ZN19CMultiPlayMenuScene7func_v3Ev(this);
     func_020182e8((u8 *) mUnk_23c4);
     G3X_Reset();
-    v1 = (Unk0200ce64 *) (&data_020ab4a0);
+    v1 = (&data_020ab4a0);
     func_0200ce88(v1);
     func_0200cf88(v1);
     v2 = mUnk_242c;

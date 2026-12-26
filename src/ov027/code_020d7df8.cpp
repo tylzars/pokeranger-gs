@@ -72,7 +72,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
             mUnk_0c = 4;
         case 4:
             if ((u32) (data_ov027_020eacbc.mUnk_00 - 2) <= 1) {
-                ((CRangerNetScene *) mUnk_00)->func_ov027_020db608(0xd7, 0);
+                mUnk_00->func_ov027_020db608(0xd7, 0);
                 mUnk_0c = 0x19;
             } else if (data_ov027_020eacbc.mUnk_00 == 5 || --mUnk_0e == 0) {
                 mUnk_0c = 0x19;
@@ -528,7 +528,7 @@ s32 ResetLinkIfEndRequested(void) {
     struct WirelessLink *v1;
 
     if (DWCi_GetConnectionAID() == 0xc) {
-        v1 = (WirelessLink *) (GetWirelessLink());
+        v1 = (GetWirelessLink());
         if (v1->mResetRequested == 0) {
             RequestLinkReset();
             v1->mResetRequested = 1;

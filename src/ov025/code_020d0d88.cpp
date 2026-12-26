@@ -144,7 +144,7 @@ s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
 
     v1 = a0->mUnk_04 << 0xc;
     v2 = a0->mUnk_08 << 0xc;
-    v3 = (CDoubleScreenObject *) (func_ov025_020d0a98(a0->mUnk_00));
+    v3 = (func_ov025_020d0a98(a0->mUnk_00));
     if (v3) {
         v3->func_v9(v1, v2);
     }
@@ -187,7 +187,7 @@ s32 func_ov025_020d0f00(Unkov025_020d0f00 *a0) {
     CDoubleScreenObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (CDoubleScreenObject *) (func_ov025_020d0a98(a0->mUnk_00));
+    v2 = (func_ov025_020d0a98(a0->mUnk_00));
     if (v2) {
         v2->func_v5(v1, 0);
     }
@@ -547,10 +547,10 @@ void CDoubleScreenObjectManage::func_v6(s32 a1) {
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (CActor *) mUnk_08[v1];
+            v2 = mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = (CActor *) mUnk_08[v1];
+                v3 = mUnk_08[v1];
                 v3->func_v2(1);
             }
         }

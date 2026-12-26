@@ -33,7 +33,7 @@ ObjCharRange *CreateObjCharRange(s32 screen, s32 charCount, s32 fromFront, s32 *
     u32 savedIrqMask;
     s32 unitCount;
 
-    range = (ObjCharRange *) PopPointerStack(gObjCharRanges[screen].mFreeRanges);
+    range = PopPointerStack(gObjCharRanges[screen].mFreeRanges);
     unitCount = (charCount + 3 & ~3) >> 2;
     range->mLength = unitCount;
     savedIrqMask = OS_DisableIrqMask(1);

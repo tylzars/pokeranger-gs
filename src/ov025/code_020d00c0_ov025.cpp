@@ -106,7 +106,7 @@ void CDoubleScreenScene::InitGraphics() {
 struct Unk020aa2d4_12;
 
 void CDoubleScreenScene::LoadResource() {
-    ((CBinaryFileLoadManage *) (*(Unk020aa2d4_12 **) &data_020aa2d4))
+    ((*&data_020aa2d4))
         ->func_02002960(0, (const char *) data_ov025_020d2824, 0x81, __FUNCTION__);
     mUnk_14 = &data_ov025_020d2b10;
     func_ov025_020d0310();
@@ -117,14 +117,14 @@ void CDoubleScreenScene::LoadResource() {
 void CDoubleScreenScene::func_ov025_020d0310() {
     SetSyscallPage(0xc, (u8 *) data_ov025_020d28a8);
     data_020b617c.func_02021c8c();
-    ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d0588();
-    ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d05e4();
+    mUnk_14->func_ov025_020d0588();
+    mUnk_14->func_ov025_020d05e4();
 }
 
 void CDoubleScreenScene::ReleaseResource() {
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
+    data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, (const char *) data_ov025_020d2824, 0xb2, __FUNCTION__);
-    ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d06a0();
+    mUnk_14->func_ov025_020d06a0();
     mUnk_14 = 0;
     func_0206515c();
 }
@@ -138,7 +138,7 @@ s32 CDoubleScreenScene::func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2) {
     s32 v2;
 
     v1 = -2;
-    ((CDoubleScreenContext *) a1)->func_ov025_020d0728(1);
+    a1->func_ov025_020d0728(1);
     v2 = a1->mUnk_12c.mUnk_0c;
     if (v2 >= 0) {
         v1 = v2;
@@ -164,7 +164,7 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     s32 v9;
     s32 v10;
 
-    v1 = (Unk0200ce64 *) ((Unk020ab4a0_15 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
@@ -183,7 +183,7 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
 }
 
 void CDoubleScreenScene::func_v4() {
-    ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d07b8();
+    mUnk_14->func_ov025_020d07b8();
 }
 
 void CDoubleScreenScene::func_v7(s32 a1) {
@@ -223,7 +223,7 @@ void CDoubleScreenContext::func_ov025_020d0588() {
     CDoubleScreenObjectManage *v1;
 
     mUnk_12c.mUnk_1c = &data_ov025_020d2f1c;
-    (*(CDoubleScreenContext **) &data_ov025_020d2b00) = this;
+    (*&data_ov025_020d2b00) = this;
     func_0200e4f0((Unk0200e724Z *) &mUnk_f4, 0x40);
     v1 = mUnk_12c.mUnk_1c;
     v1->func_v3(0x80);
@@ -283,7 +283,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     v3 = mUnk_12c.mUnk_1c;
     v3->func_v6(a1);
     func_ov025_020d2060(&mUnk_40);
-    ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0900(a1);
+    mUnk_18.func_ov025_020d0900(a1);
 }
 
 void CDoubleScreenContext::func_ov025_020d0788() {
@@ -293,7 +293,7 @@ void CDoubleScreenContext::func_ov025_020d0788() {
         v1 = mUnk_12c.mUnk_1c;
         v1->func_v3();
     }
-    ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0994();
+    mUnk_18.func_ov025_020d0994();
 }
 
 void CDoubleScreenContext::func_ov025_020d07b8() {

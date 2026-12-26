@@ -60,7 +60,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x11, 1);
         mUnk_04->func_0201734c(1, 0x12, 0x9d, mUnk_04->func_020174a8(1, 0x12));
     }
-    func_ov026_020d7cb0(0, ((Unk020bd32c *) v1)->func_0205e068(v2), a2);
+    func_ov026_020d7cb0(0, v1->func_0205e068(v2), a2);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[1], a3);
     if (a3 == 5) {
         mUnk_04->func_02016d6c(1, 0x13, 0);
@@ -69,7 +69,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x13, 1);
         mUnk_04->func_0201734c(1, 0x14, 0x9d, mUnk_04->func_020174a8(1, 0x14));
     }
-    func_ov026_020d7cb0(1, ((Unk020bd32c *) v1)->func_0205e0d0(v2), a3);
+    func_ov026_020d7cb0(1, v1->func_0205e0d0(v2), a3);
     func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_24[2], a4);
     if (a4 == 5) {
         mUnk_04->func_02016d6c(1, 0x15, 0);
@@ -78,7 +78,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_02016d6c(1, 0x15, 1);
         mUnk_04->func_0201734c(1, 0x16, 0x9d, mUnk_04->func_020174a8(1, 0x16));
     }
-    func_ov026_020d7cb0(2, ((Unk020bd32c *) v1)->func_0205e138(v2), a4);
+    func_ov026_020d7cb0(2, v1->func_0205e138(v2), a4);
     v6 = (s32) data_020bd4c0.func_0205f578(v2);
     v7 = (struct Unk02042074 *) data_020b7ca4.func_02042074(func_02041f84((u16) a1, 7));
     v8 = func_ov026_020d7d48((struct Unkov026_020d7d48 *) v6, a4);
@@ -220,23 +220,23 @@ void CMultiPlayLevelUpScene::func_v14(s32 a1) {
     CMultiPlayLevelUpScene *a0 = this;
     switch (a1) {
         case 0:
-            ((CMultiPlayMenuScene *) a0)->func_020624f8(0xef);
+            a0->func_020624f8(0xef);
             break;
         case 1:
-            ((CMultiPlayMenuScene *) a0)->func_020624f8(6);
+            a0->func_020624f8(6);
             break;
         case 2:
             if (a0->mUnk_24a0 == 0) {
                 func_ov026_020da128((struct Unkov026_020da128Z *) a0);
                 a0->mUnk_245c = 0;
                 a0->mUnk_2468 = 1;
-                ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d915c();
+                a0->func_ov026_020d915c();
                 a0->func_ov026_020d9754();
-                ((CMultiPlayPartnerInfo *) &a0->mUnk_23cc)->func_ov026_020d70c8(1, a0->mUnk_23c4);
+                a0->mUnk_23cc.func_ov026_020d70c8(1, a0->mUnk_23c4);
                 return;
             }
             data_020bd32c.func_0205e2f0(a0->mUnk_23c8);
-            s32 v5 = ((CMultiPlayPartnerInfo *) &a0->mUnk_23cc)->func_ov026_020d7c08();
+            s32 v5 = a0->mUnk_23cc.func_ov026_020d7c08();
             data_020bd32c.func_0205c3a4_inline()->mUnk_18c6 = v5;
             data_ov026_020e6d60 = 0;
             a0->func_v27(1);
@@ -276,20 +276,20 @@ void CMultiPlayLevelUpScene::func_v22() {
 
     data_ov026_020e6d70.func_ov026_020da410();
     data_ov026_020e6d70.func_ov026_020da420(0x100011a);
-    ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
-    ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
-    ((CMultiPlayMenuScene *) a0)->func_02062474(0x31, 0x30);
+    a0->func_020624e4(0xe5);
+    a0->func_020624e4(0x1fb);
+    a0->func_02062474(0x31, 0x30);
     a0->mUnk_2398->func_0200910c(0x10000fe);
     a0->mUnk_10.func_02018354(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     v1 = data_020bd32c.func_0205c418(0);
     a0->mUnk_23c4 = v1;
     a0->mUnk_23c8 = func_02062858(v1);
     a0->func_ov026_020d8524();
-    ((CMultiPlayLevelUpScene *) ((s32) a0))->func_ov026_020d9424();
+    ((a0))->func_ov026_020d9424();
     a0->func_ov026_020d9ce0();
-    ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9a24();
-    ((CMultiPlayPartnerInfo *) &a0->mUnk_23cc)->func_ov026_020d67a0((UnkStruct_02016094 *) &a0->mUnk_10, 1);
-    ((CMultiPlayPartnerInfo *) &a0->mUnk_23cc)->func_ov026_020d70c8(1, a0->mUnk_23c4);
+    a0->func_ov026_020d9a24();
+    a0->mUnk_23cc.func_ov026_020d67a0(&a0->mUnk_10, 1);
+    a0->mUnk_23cc.func_ov026_020d70c8(1, a0->mUnk_23c4);
     a0->func_ov026_020d864c();
     v2 = 0;
     v3 = 0xe;
@@ -326,10 +326,10 @@ void CMultiPlayLevelUpScene::func_v22() {
     func_ov026_020d1790((struct Unkov026_020d1cd4Z *) a0->mUnk_249c, (void *) a0, (struct Unk02016c84Y *) &a0->mUnk_10,
                         (s32) 0, (s32) 0x2a, (s32) 0x2b);
     a0->mUnk_10.func_02016d6c(0, 8, 0);
-    ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d90ec();
-    ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d915c();
+    a0->func_ov026_020d90ec();
+    a0->func_ov026_020d915c();
     a0->func_ov026_020d96e4();
-    ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9584();
+    a0->func_ov026_020d9584();
     a0->func_ov026_020d9754();
     a0->func_ov026_020d9e00();
     a0->mUnk_2468 = 1;
@@ -385,7 +385,7 @@ void CMultiPlayLevelUpScene::func_v23() {
             ((struct A8404 *) a0)->b[v3] = 0;
         }
     }
-    ((CMultiPlayPartnerInfo *) &a0->mUnk_23cc)->func_ov026_020d6a10();
+    a0->mUnk_23cc.func_ov026_020d6a10();
     v8 = (s32) a0->mUnk_249c;
     if (v8 != 0) {
         if (v8 != 0) {
@@ -422,7 +422,7 @@ void CMultiPlayLevelUpScene::func_v24() {
     s32 v2;
 
     if (func_ov026_020d1884((struct Unkov026_020d1884 *) a0->mUnk_249c) != 0) {
-        func_ov026_020d1898((struct Unkov026_020d1cd4Z *) a0->mUnk_249c);
+        func_ov026_020d1898(a0->mUnk_249c);
     } else {
         v1 = a0->mUnk_2520;
         if (v1 > 0) {
@@ -432,12 +432,12 @@ void CMultiPlayLevelUpScene::func_v24() {
                 a0->mUnk_2458 = 0;
                 a0->mUnk_2468 = 1;
                 a0->func_ov026_020d96e4();
-                ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d90ec();
-                ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d915c();
+                a0->func_ov026_020d90ec();
+                a0->func_ov026_020d915c();
                 a0->func_ov026_020d9754();
             }
         } else if (a0->func_ov026_020d8844() == 0 && a0->func_ov026_020d8c58(a0->mUnk_10.func_0201692c(1)) == 0 &&
-                   a0->func_ov026_020d9694() == 0 && func_ov026_020da01c((void *) a0) == 0) {
+                   a0->func_ov026_020d9694() == 0 && func_ov026_020da01c(a0) == 0) {
             func_ov026_020d9bbc(a0);
         }
     }
@@ -717,33 +717,33 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
     v10 = &mUnk_10;
     if (v7 >= 5) {
         v10->func_02016c84(0, 0x1a, 0xb);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2480, 0);
+        func_ov026_020d040c(mUnk_2480, 0);
     } else {
         v10->func_02016c84(0, 0x1a, 0xe);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2480, 1);
-        func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2480, v7 + 1);
+        func_ov026_020d040c(mUnk_2480, 1);
+        func_ov026_020d03c8(mUnk_2480, v7 + 1);
     }
     v11 = &mUnk_10;
     if (v8 >= 5) {
         v11->func_02016c84(0, 0x1d, 0xb);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2484, 0);
+        func_ov026_020d040c(mUnk_2484, 0);
     } else {
         v11->func_02016c84(0, 0x1d, 0xe);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2484, 1);
-        func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2484, v8 + 1);
+        func_ov026_020d040c(mUnk_2484, 1);
+        func_ov026_020d03c8(mUnk_2484, v8 + 1);
     }
     v12 = &mUnk_10;
     if (v9 >= 5) {
         v12->func_02016c84(0, 0x20, 0xb);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2488, 0);
+        func_ov026_020d040c(mUnk_2488, 0);
     } else {
         v12->func_02016c84(0, 0x20, 0xe);
-        func_ov026_020d040c((struct Unkov026_020d036c *) mUnk_2488, 1);
-        func_ov026_020d03c8((struct Unkov026_020d036c *) mUnk_2488, v9 + 1);
+        func_ov026_020d040c(mUnk_2488, 1);
+        func_ov026_020d03c8(mUnk_2488, v9 + 1);
     }
     func_ov026_020d9584();
     func_ov026_020d9e00();
-    ((CMultiPlayPartnerInfo *) &mUnk_23cc)->func_ov026_020d787c(mUnk_23c4, mUnk_2490, mUnk_2494, mUnk_2498);
+    mUnk_23cc.func_ov026_020d787c(mUnk_23c4, mUnk_2490, mUnk_2494, mUnk_2498);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9424() {
@@ -813,12 +813,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9584() {
     for (v1 = 0; v1 < 3; v1++) {
         if (v1 == mUnk_2434) {
             mUnk_10.func_02016750(0, v1 + 0x24,
-                                  (void *) (s32) this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
                                   0, 5, 0, 0);
             mUnk_10.func_02016900(0, v1 + 4);
         } else {
             mUnk_10.func_02016750(0, v1 + 0x24,
-                                  (void *) (s32) this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
                                   0, 0xb, 0, 0);
             mUnk_10.func_02016900(0, v1 + 7);
         }
@@ -1113,7 +1113,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
             } else {
                 mUnk_10.func_02016900(0, 0);
             }
-            mUnk_10.func_02016750(0, 0x27, (void *) (s32) mUnk_2398->func_0200918c(0x10000fe, 0x22), 0x28, v4, 1, 1, 0);
+            mUnk_10.func_02016750(0, 0x27, mUnk_2398->func_0200918c(0x10000fe, 0x22), 0x28, v4, 1, 1, 0);
             mUnk_2460 = mUnk_2458;
         }
         if (mUnk_2468 != 0 || mUnk_245c != mUnk_2464) {
@@ -1126,7 +1126,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
             } else {
                 v9->func_02016900(0, 2);
             }
-            mUnk_10.func_02016750(0, 0x28, (void *) (s32) mUnk_2398->func_0200918c(0x10000fe, 0x17), 0x28, v8, 1, 1, 0);
+            mUnk_10.func_02016750(0, 0x28, mUnk_2398->func_0200918c(0x10000fe, 0x17), 0x28, v8, 1, 1, 0);
             mUnk_2464 = mUnk_245c;
         }
         mUnk_10.func_02016d6c(0, 6, 0);
@@ -1149,17 +1149,17 @@ s32 CMultiPlayLevelUpScene::func_ov026_020da038(s32 a1) {
 
     v1 = 1;
     if (a1 == 0) {
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d96c4();
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d9584();
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da188(6, 0);
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da0ac();
+        this->func_ov026_020d96c4();
+        this->func_ov026_020d9584();
+        this->func_ov026_020da188(6, 0);
+        this->func_ov026_020da0ac();
     } else if (a1 != 1) {
         v1 = 0;
     } else {
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d96c4();
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d9584();
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da188(7, 0);
-        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da0e4();
+        this->func_ov026_020d96c4();
+        this->func_ov026_020d9584();
+        this->func_ov026_020da188(7, 0);
+        this->func_ov026_020da0e4();
     }
     return v1;
 }
@@ -1197,35 +1197,35 @@ void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
     switch (a1) {
         case 0:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x3f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 1:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x3f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 2:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x4f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 3:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x4f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 4:
             mUnk_10.func_0201734c(0, 7, 0xbe, 0x5f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 5:
             mUnk_10.func_0201734c(0, 7, 0xdb, 0x5f);
-            func_ov026_020da338((s32) ((void *) this), 0);
+            func_ov026_020da338((s32) this, 0);
             break;
         case 6:
             mUnk_10.func_0201734c(0, 8, 0x1d, 0x86);
-            func_ov026_020da338((s32) ((void *) this), 1);
+            func_ov026_020da338((s32) this, 1);
             break;
         case 7:
             mUnk_10.func_0201734c(0, 8, 0x8d, 0x86);
-            func_ov026_020da338((s32) ((void *) this), 1);
+            func_ov026_020da338((s32) this, 1);
             break;
     }
 }
@@ -1261,10 +1261,10 @@ void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
             func_ov026_020d8c58(5);
             break;
         case 6:
-            ((CMultiPlayLevelUpScene *) (((void *) this)))->func_ov026_020da038(0);
+            ((this))->func_ov026_020da038(0);
             break;
         case 7:
-            ((CMultiPlayLevelUpScene *) (((void *) this)))->func_ov026_020da038(1);
+            ((this))->func_ov026_020da038(1);
             break;
     }
 }

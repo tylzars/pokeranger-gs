@@ -663,7 +663,7 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
         v13 = 0x1800;
     }
     mUnk_08 = (v9 * 0x8) * (s32) ((((s64) v13 * 0x2800) + 0x800) >> 12) >> 0xc;
-    mUnk_cc.func_ov003_020e7bac((Unk020031ac *) sp8, mUnk_18);
+    mUnk_cc.func_ov003_020e7bac(sp8, mUnk_18);
     mUnk_00 = 2;
     mUnk_04 = 0xa0;
 }
@@ -693,7 +693,7 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(UnkS32x2 *a1) {
             sp8.mUnk_00.mUnk_04 = v5->mUnk_10;
             sp8.mUnk_00.mUnk_08 = v5->mUnk_14;
             sp8.mUnk_00.mUnk_0c = v5->mUnk_18;
-            if (func_ov003_020e76a0(*a1, *(UnkS32x4 *) &sp8.mUnk_00) != 0) {
+            if (func_ov003_020e76a0(*a1, *&sp8.mUnk_00) != 0) {
                 v3++;
             }
         }

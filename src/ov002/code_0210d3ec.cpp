@@ -181,7 +181,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->mUnk_8a8 = p->mUnk_124;
         p->mUnk_148.mUnk_21 = i;
         if (v4 == i) {
-            mUnk_128 = (CFieldPlayer *) p;
+            mUnk_128 = p;
             p->mUnk_7c0 = &mUnk_b0;
             if (data_020b99fc != NULL && *v10 == 0 && data_020b99fc->mUnk_04 == 4) {
                 p->mUnk_848 = 120;
@@ -225,7 +225,7 @@ void CCommuContext::func_v3() {
     CActorManage *v1;
 
     data_ov002_0212c838.func_02012868();
-    ((CBinaryFile *) &mUnk_56a0)->func_02002150();
+    mUnk_56a0.func_02002150();
     v1 = mUnk_237c;
     if (v1) {
         v1->func_02012868();
@@ -644,7 +644,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     if ((data_ov002_0212c5a8 & 1) == 0) {
         data_ov002_0212c5a8 |= 1;
     }
-    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, (struct Unkov002_0212c268 *) data_ov002_0212c5ac, (s32) a3);
+    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
     func_v9((struct Unk02022d24Y *) &sp0);
@@ -652,7 +652,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
         if (a3->vfunc_48(v5) != 0) {
             v6 = func_v39(v5);
             v7 = func_v11(v5);
-            func_ov002_020ea78c(v6, (struct Unk020031ac *) ((CActor *) v7)->func_v11());
+            func_ov002_020ea78c(v6, v7->func_v11());
         }
     }
 }
@@ -776,7 +776,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
             struct UnkS16x2 *t =
-                &((struct UnkS16x2 *) ((UnkStruct_0204b7b4 *) &g->mUnk_fc)->func_0204b7cc(mUnk_1f30, -1))[i];
+                &(g->mUnk_fc.func_0204b7cc(mUnk_1f30, -1))[i];
             struct Unk02010668 *r;
             s32 type;
 
@@ -812,7 +812,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             if (u == NULL) {
                 continue;
             }
-            CActor *p = (CActor *) ((CActorManage *) mUnk_237c)->func_02012934(NULL, 1);
+            CActor *p = mUnk_237c->func_02012934(NULL, 1);
             ((struct Unkov002_0210ec20D *) p)->mUnk_7f4 = type;
             p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->func_02010668(r, 0);
@@ -855,7 +855,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->func_02010968(0);
             p->mUnk_148.mUnk_8a = 7;
             p->func_v32(d->mUnk_09, d->mUnk_0a, d->mUnk_0b, d->mUnk_0c);
-            ((CFieldActor *) p)->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
+            p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
             s32 y1 = d->mUnk_18 << 12;
             s32 x1 = d->mUnk_17 << 12;
             p->mUnk_7cc.mUnk_00 = x1;
@@ -863,7 +863,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mUnk_12;
             p->mUnk_920 = d;
-            ((CFieldTargetObject *) p)->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
+            p->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
             p->mUnk_870 = 0x10c;
             p->func_02010968(0);
             p->func_v48(26, 0, 0, 0, 0, 7);
@@ -898,7 +898,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 }
 
 void CCommuContext::func_v10() {
-    func_02012ae0((CActorManage *) mUnk_237c);
+    func_02012ae0(mUnk_237c);
     CFieldContext::func_v10();
 }
 
@@ -1048,7 +1048,7 @@ s32 CCommuContext::func_v12(s32 a1) {
         v2 = 0;
     }
     for (v4 = 0; v4 < v1->mUnk_0c; v4++) {
-        v5 = (CActor *) v1->func_02012dd0(v4);
+        v5 = v1->func_02012dd0(v4);
         if (v5 && v5->mUnk_04_0 != 0) {
             if (v3 == v2) {
                 return (s32) v5;
@@ -1079,10 +1079,10 @@ s32 CCommuContext::func_v32(s32 a1) {
     v3 = 0;
     v5 = 0;
     for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
-        v7 = (CActor *) v2->func_02012dd0(v6);
+        v7 = v2->func_02012dd0(v6);
         if (v7 && v7->mUnk_04_0 != 0) {
             if (v3 == v1) {
-                v5 = (CActor *) func_v39(v6)->func_02012dd0(0);
+                v5 = func_v39(v6)->func_02012dd0(0);
                 break;
             }
             v3++;
@@ -1096,7 +1096,7 @@ CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
 }
 
 UnkStruct_020ea1a0 *CCommuContext::func_v13(s32 a1) {
-    return (UnkStruct_020ea1a0 *) &mUnk_2438[func_ov002_0210f358(a1)];
+    return &mUnk_2438[func_ov002_0210f358(a1)];
 }
 
 s32 CCommuContext::func_v41(s32 a1) {
@@ -1140,7 +1140,7 @@ void func_ov002_0210f8fc(CCommuContext *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     struct Unk020b96a4 *e = &data_020b874c.mUnk_f58[a1];
-    v1 = (CActor *) a0->mUnk_1f3c->func_02012dd0(e->mUnk_02);
+    v1 = a0->mUnk_1f3c->func_02012dd0(e->mUnk_02);
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
@@ -1197,14 +1197,14 @@ void func_ov002_0210fa18(CCommuContext *a0) {
     }
     v6 = &data_020b874c.mUnk_ec[v5];
     v7 = a0->mUnk_237c;
-    if (!Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
+    if (!Has64_(&v6->mUnk_04, 1ULL << 48)) {
         v9 = v2->mUnk_0a;
         if (v4 >= v9) {
-            *(u64 *) &v6->mUnk_04 |= 1ULL << 48;
+            *&v6->mUnk_04 |= 1ULL << 48;
         }
     }
-    v11 = (CActor *) v7->func_02012dd0(v1->mUnk_fc.mUnk_04);
-    if (Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
+    v11 = v7->func_02012dd0(v1->mUnk_fc.mUnk_04);
+    if (Has64_(&v6->mUnk_04, 1ULL << 48)) {
         v11->func_v6();
         v11->func_v5(4, 0);
     } else {
