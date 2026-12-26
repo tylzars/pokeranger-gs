@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov003/code_02117324.h"
 #include "types.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -18,7 +19,6 @@ struct Unkov002_020dcee0;
 struct Unkov002_020ea54cB;
 struct Unkov002_02126138;
 struct Unkov003_02116990B;
-struct Unkov003_021178d4;
 struct Unkov003_02122cd8;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
@@ -56,16 +56,9 @@ struct Unkov002_020ea54cB {
     /* 124 */ u8 pad_124[0x10];
 };
 
-struct Unkov003_021178d4 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
 struct Unkov003_02116990B {
     /* 000 */ u8 pad_00[0x388];
-    /* 388 */ struct Unkov003_021178d4 mUnk_388;
+    /* 388 */ CSkyRatiButton mUnk_388;
 };
 
 struct Unkov026_020d099cA {

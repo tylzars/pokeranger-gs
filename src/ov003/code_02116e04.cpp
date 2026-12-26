@@ -111,9 +111,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     func_ov003_020e461c(data_ov003_0211e230, 1, 1, (s32) this);
     data_020b7c78.func_02041f08();
     data_020b7c78.func_02041f14(1);
-    func_ov003_020e9210(&data_ov003_0211e658);
-    func_ov003_020e921c(&data_ov003_0211e658);
-    func_ov003_021176e4((struct Unkov003_021176e4 *) &mUnk_388);
+    func_ov003_020e9210(data_ov003_0211e658);
+    func_ov003_020e921c(data_ov003_0211e658);
+    mUnk_388.func_ov003_021176e4();
 }
 
 void CSkyCaptureContext::Term() {
@@ -123,7 +123,7 @@ void CSkyCaptureContext::Term() {
     data_ov003_0211e22c->func_02012868();
     data_020b7c78.func_02041f4c();
     data_ov003_0211e4dc.func_0200e588();
-    func_ov003_021176f4((s32) &mUnk_388);
+    mUnk_388.func_ov003_021176f4();
     mUnk_564.func_0200e588();
 }
 
@@ -379,7 +379,7 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     } while (v4 < 8);
     ((UnkVirtuals *) v5)->func_v12(0, 1);
     v5->mUnk_ec = 0;
-    func_ov003_021176e4((Unkov003_021176e4 *) a0->mUnk_388);
-    func_ov003_021176f8((Unkov003_021176e4 *) a0->mUnk_388);
+    ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176e4();
+    ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176f8();
 }
 

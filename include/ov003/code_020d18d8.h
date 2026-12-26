@@ -85,7 +85,6 @@ struct Unkov003_020ebe90;
 struct Unkov003_020ec630;
 struct Unkov003_020ec630B;
 struct Unkov003_02117438B;
-struct Unkov003_021178d4;
 struct Unkov003_0211aa30A;
 struct Unkov003_0211de30;
 class CCaptureCommandManage;

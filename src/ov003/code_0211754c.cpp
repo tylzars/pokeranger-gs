@@ -103,14 +103,14 @@ CSkyRatiButton::CSkyRatiButton() {}
 
 CSkyRatiButton::~CSkyRatiButton() {}
 
-void func_ov003_021176e4(Unkov003_021176e4 *a0) {
-    a0->mUnk_1d4 = 0;
-    a0->mUnk_1d8 = 0;
+void CSkyRatiButton::func_ov003_021176e4() {
+    mUnk_1d4 = 0;
+    mUnk_1d8 = 0;
 }
 
-void func_ov003_021176f4(s32 a0) {}
+void CSkyRatiButton::func_ov003_021176f4() {}
 
-void func_ov003_021176f8(Unkov003_021176e4 *a0) {
+void CSkyRatiButton::func_ov003_021176f8() {
     Unk020bd508 *v1;
     s32 v2;
 
@@ -120,12 +120,12 @@ void func_ov003_021176f8(Unkov003_021176e4 *a0) {
         return;
     }
     v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    ((CActor *) a0)->func_02010668(((Unk02010668 * (*) (...)) func_0200e61c)(&data_ov003_0211e4dc, v1, 1, 0x45), 0);
-    ((UnkVirtuals *) a0)->func_v5(1, 0);
-    ((UnkVirtuals *) a0)->func_v9(0x100000, 0xc0000);
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x2010;
-    a0->mUnk_1d4 = a0->mUnk_1d4 | 1;
+    func_02010668(((Unk02010668 * (*) (...)) func_0200e61c)(&data_ov003_0211e4dc, v1, 1, 0x45), 0);
+    func_v5(1, 0);
+    func_v9(0x100000, 0xc0000);
+    mUnk_128 = 1;
+    mUnk_130 = 0x2010;
+    mUnk_1d4 = mUnk_1d4 | 1;
 }
 
 void CSkyRatiButton::func_v2(s32 a1) {
@@ -159,68 +159,53 @@ void CSkyRatiButton::func_v3() {
     CActor::func_v3();
 }
 
-struct Unkov003_0211784c {
-    /* 000 */ struct Unkov003_0211784cB *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_0211784cB;
-
-void func_ov003_0211784c(Unkov003_0211784c *a0) {
+void CSkyRatiButton::func_ov003_0211784c() {
     s32 v1;
-    struct Unkov003_02117438W sp0;
+    Unk020031ac sp0;
 
-    v1 = a0->mUnk_1d4;
+    v1 = mUnk_1d4;
     if ((v1 & 1) == 0) {
         return;
     }
     if ((v1 & 8) == 0) {
         return;
     }
-    if (((CActor *) a0)->func_v11()->mUnk_04 <= 0x80000) {
+    if (func_v11()->mUnk_04 <= 0x80000) {
         return;
     }
     sp0.mUnk_00 = 0xc0000;
     sp0.mUnk_04 = 0x80000;
-    ((UnkVirtuals *) a0)->func_v12(&sp0, 0xc000);
-    a0->mUnk_1d4 = a0->mUnk_1d4 | 4;
-    a0->mUnk_1d8 = 1;
+    func_v12(&sp0, 0xc000);
+    mUnk_1d4 = mUnk_1d4 | 4;
+    mUnk_1d8 = 1;
 }
 
-struct Unkov003_021178d4 *func_ov003_021178d4(Unkov003_021178d4 *a0) {
-    struct Unkov003_02117438W sp0;
+void CSkyRatiButton::func_ov003_021178d4() {
+    Unk020031ac sp0;
 
-    if ((a0->mUnk_1d4 & 4) == 0) {
-        return a0;
+    if ((mUnk_1d4 & 4) == 0) {
+        return;
     }
     sp0.mUnk_00 = 0x100000;
     sp0.mUnk_04 = 0xc0000;
-    ((UnkVirtuals *) a0)->func_v12(&sp0, 0xc000);
-    a0->mUnk_1d4 = a0->mUnk_1d4 & ~2;
-    a0->mUnk_1d8 = 3;
-    return (Unkov003_021178d4 *) (3);
+    func_v12(&sp0, 0xc000);
+    mUnk_1d4 = mUnk_1d4 & ~2;
+    mUnk_1d8 = 3;
 }
-
-struct Unkov003_02117930Z {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ s32 mUnk_1d4;
-};
 
 struct Unkov003_02117930W {
     /* 00 */ u8 pad_00[0x2e];
     /* 2e */ u16 mUnk_2e;
 };
 
-s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
+s32 CSkyRatiButton::func_ov003_02117930() {
     CTouchPanel *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 *v5;
 
-    if ((a0->mUnk_1d4 & 2) != 0) {
+    if ((mUnk_1d4 & 2) != 0) {
         v1 = gGameData.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v2 = v1->mUnk_06 << 0xc;

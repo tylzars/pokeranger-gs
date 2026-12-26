@@ -435,7 +435,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
         mUnk_08 = 0;
         CSkyCaptureContext *v5 = a1->mUnk_23b0;
         v5->mUnk_388.mUnk_1d4 &= ~8;
-        func_ov003_021178d4((struct Unkov003_021178d4 *) &v5->mUnk_388);
+        v5->mUnk_388.func_ov003_021178d4();
         void *v4 = *(void **) func_ov003_020d0fc4();
         func_ov003_02116a60((CSkyCapturePlayer *) v4);
         func_ov003_020dfa94((CCapturePlayer *) v4);
