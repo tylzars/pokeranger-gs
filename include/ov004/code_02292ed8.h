@@ -6,15 +6,10 @@
 extern "C" {
 #endif
 
+void func_ov004_02292fac(s32 a0);
+void func_ov004_0229304c(s32 a0);
+void func_ov004_02293124(s32 a0);
+
 #ifdef __cplusplus
 }
-#endif
-
-void func_ov004_02292fac(s32 a0);
-void func_ov004_0229304c(s32 a0);
-void func_ov004_02293124(s32 a0);
-#ifndef __cplusplus
-void func_ov004_02292fac(s32 a0);
-void func_ov004_0229304c(s32 a0);
-void func_ov004_02293124(s32 a0);
 #endif

@@ -5,16 +5,20 @@
 struct Unkov004_02281f1c;
 struct Unkov004_022f1a04;
 
-struct Unkov004_02281f1c {
+typedef struct Unkov004_02281f1c {
     /* 0 */ u8 pad_00[0x1];
     /* 1 */ u8 mUnk_01;
     /* 2 */ u16 mUnk_02[10];
-};
+} Unkov004_02281f1c;
 
-struct Unkov004_022f1a04 {
+typedef struct Unkov004_022f1a04 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
-};
+} Unkov004_022f1a04;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern struct Unkov004_022f1a04 data_ov004_022f1a04;
 extern u8 gChildWaitResult;
@@ -43,3 +47,7 @@ void func_ov004_022852a8(void);
 void func_ov004_022852bc(void);
 void func_ov004_022852f4(void);
 void func_ov004_022852f8(void);
+
+#ifdef __cplusplus
+}
+#endif

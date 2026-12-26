@@ -35,11 +35,19 @@ typedef struct ExchangeStatus {
     /* 08 */ u32 mResultCode;
 } ExchangeStatus;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef void (*ExchangeStatusCallback)(const ExchangeStatus *status);
 
 typedef void *(*ExchangeAllocFunc)(u32 size);
 
 typedef void (*ExchangeFreeFunc)(void *block);
+
+#ifdef __cplusplus
+}
+#endif
 
 // Sixteen words handled as one value.
 typedef struct Words16 {

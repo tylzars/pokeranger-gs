@@ -2,15 +2,13 @@
 
 #include "types.h"
 
-extern u8 gYb5MultiShowNext;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern u8 gYb5MultiShowNext;
+
 void RequestJb2MenuPaletteRowCopy(void);
-#ifdef __cplusplus
-}
-#endif
 
 void func_ov004_02282a74(void);
 void func_ov004_02282a94(void);
@@ -26,3 +24,7 @@ void func_ov004_02282dcc(void);
 void func_ov004_02282e04(void);
 void func_ov004_02282e08(void);
 void func_ov004_02282e70(void);
+
+#ifdef __cplusplus
+}
+#endif

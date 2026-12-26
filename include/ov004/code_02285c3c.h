@@ -6,12 +6,16 @@
 struct Unkov004_02297a70;
 struct Unkov004_022f1a18;
 
-struct Unkov004_022f1a18 {
+typedef struct Unkov004_022f1a18 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x1];
     /* 2 */ u16 mUnk_02;
     /* 4 */ struct Unkov004_02297a70 *mUnk_04;
-};
+} Unkov004_022f1a18;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const Rect data_ov004_022af9b4[];
 extern const u8 data_ov004_022afa04[];
@@ -34,11 +38,19 @@ void func_ov004_022866b8(void);
 void func_ov004_022867c4(void);
 void func_ov004_022867e4(void);
 
+#ifdef __cplusplus
+}
+#endif
+
 #include "ov004/edit_keyboard_create.h"
 
-struct Unkov004_022af984 {
+typedef struct Unkov004_022af984 {
     /* 0 */ u8 mUnk_00;
-};
+} Unkov004_022af984;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const Rect data_ov004_022af9dc[5];
 
@@ -56,3 +68,7 @@ void func_ov004_02287100(void);
 void func_ov004_02287174(void);
 void func_ov004_022871f8(void);
 void func_ov004_02287228(void);
+
+#ifdef __cplusplus
+}
+#endif

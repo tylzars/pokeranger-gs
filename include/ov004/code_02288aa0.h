@@ -2,10 +2,14 @@
 
 #include "types.h"
 
-struct Unkov004_022afa94 {
+typedef struct Unkov004_022afa94 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-};
+} Unkov004_022afa94;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const u8 data_ov004_022afa84[];
 extern const struct Unkov004_022afa94 data_ov004_022afa94[7];
@@ -22,3 +26,7 @@ s32 func_ov004_02288f40(void);
 void func_ov004_02288f64(void);
 void func_ov004_02288f8c(void);
 void func_ov004_02288fac(void);
+
+#ifdef __cplusplus
+}
+#endif

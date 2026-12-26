@@ -6,7 +6,7 @@
 struct Unkov004_0227443c;
 struct Unkov004_02274e38C;
 
-struct Unkov004_0227443c {
+typedef struct Unkov004_0227443c {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x3e];
     /* 040 */ u8 mUnk_40;
@@ -26,24 +26,22 @@ struct Unkov004_0227443c {
     /* 0ef */ u8 mUnk_ef;
     /* 0f0 */ u8 mUnk_f0[0xe];
     /* 0fe */ u16 mUnk_fe;
-};
+} Unkov004_0227443c;
 
-struct Unkov004_02274e38C {
+typedef struct Unkov004_02274e38C {
     /* 000 */ struct Unkov004_0227443c mUnk_00[5];
     /* 500 */ u16 mUnk_500[0x100];
-};
+} Unkov004_02274e38C;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const u8 data_ov004_022acc18[];
 extern u8 data_ov004_022ef42e[];
 extern u8 data_ov004_022ef434[];
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err);
-#ifdef __cplusplus
-}
-#endif
 
 u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0);
 u8 *func_ov004_02274e2c(void);
@@ -51,3 +49,7 @@ s32 func_ov004_02274e38(void *a0);
 s32 func_ov004_02275140(struct Unkov004_0227443c *a0);
 s32 func_ov004_02275240(struct Unkov004_0227443c *a0);
 void func_ov004_022752c0(struct Unkov004_0227443c *a0, s32 a1);
+
+#ifdef __cplusplus
+}
+#endif

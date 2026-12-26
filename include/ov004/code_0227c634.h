@@ -5,7 +5,7 @@
 struct Unkov004_0227c540;
 struct Unkov004_0227c634Z;
 
-struct Unkov004_0227c634Z {
+typedef struct Unkov004_0227c634Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -22,6 +22,14 @@ struct Unkov004_0227c634Z {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-};
+} Unkov004_0227c634Z;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 void func_ov004_0227c634(struct Unkov004_0227c540 *a0, u8 *a1);
+
+#ifdef __cplusplus
+}
+#endif

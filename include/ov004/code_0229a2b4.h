@@ -7,15 +7,19 @@
 struct Unkov004_022f252c;
 struct Unkov004_022f2534;
 
-struct Unkov004_022f252c {
+typedef struct Unkov004_022f252c {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
+} Unkov004_022f252c;
 
-struct Unkov004_022f2534 {
+typedef struct Unkov004_022f2534 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov004_0229a0acB *mUnk_04;
-};
+} Unkov004_022f2534;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern struct Unkov004_022f252c data_ov004_022f252c;
 extern struct Unkov004_022f2534 data_ov004_022f2534[];
@@ -31,3 +35,7 @@ s32 func_ov004_0229a4a8(struct Unkov004_02298de8 *a0, s32 a1);
 void func_ov004_0229a534(struct Unkov004_0229a0acB *a0);
 void func_ov004_0229a570(s32 a0, struct Unkov004_0229a0acB **a1);
 void func_ov004_0229a610(void);
+
+#ifdef __cplusplus
+}
+#endif

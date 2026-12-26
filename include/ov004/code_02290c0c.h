@@ -12,14 +12,6 @@ extern "C" {
 void WriteApEntryToNvram(s32 entryIndex);
 void ParseAddressText(const char *input, u8 *output);
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 ParseHexDigit(u32 value);
 
 #ifdef __cplusplus

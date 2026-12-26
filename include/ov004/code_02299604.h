@@ -12,7 +12,11 @@ struct Unkov004_02298cacB;
 struct Unk02077c44;
 struct CPSCaInfo;
 
-struct Unkov004_0229a0acB {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_0229a0acB {
     /* 000 */ u8 pad_00[0x800];
     /* 800 */ char *mUnk_800;
     /* 804 */ u8 pad_804[0xc];
@@ -20,9 +24,9 @@ struct Unkov004_0229a0acB {
     /* 814 */ struct CPSCaInfo **mUnk_814;
     /* 818 */ s32 mUnk_818;
     /* 81c */ u8 pad_81c[0x14];
-};
+} Unkov004_0229a0acB;
 
-struct Unkov004_0229cd9c {
+typedef struct Unkov004_0229cd9c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 (*mUnk_08)(...);
@@ -32,7 +36,7 @@ struct Unkov004_0229cd9c {
     /* 18 */ u8 *mUnk_18;
     /* 1c */ u8 *mUnk_1c;
     /* 20 */ u8 *mUnk_20;
-};
+} Unkov004_0229cd9c;
 
 extern const char data_ov004_022aff1c[];
 extern struct Unkov004_02298cacB *data_ov004_022f1b3c;
@@ -60,3 +64,7 @@ s32 func_ov004_0229a1f4(struct Unkov004_02298de8 *a0, s32 a1, void *a2, s32 a3, 
 s32 func_ov004_0229a240(struct Unkov004_02298de8 *a0, s32 a1, void *a2, s32 a3, s32 a4);
 struct Unkov004_02298de8 *func_ov004_0229a28c(struct Unkov004_02298de8 *a0, s32 a1);
 s32 func_ov004_0229a2a8(const char *a0, const char *a1);
+
+#ifdef __cplusplus
+}
+#endif

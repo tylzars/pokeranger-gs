@@ -48,13 +48,13 @@ enum {
     WIRELESS_CONNECT_MODE_END_MP_FIRST_ALSO = 5,
 };
 
-static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionView *session, u32 entryIndex) {
-    return &session->mSharedEntries[entryIndex];
-}
-
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionView *session, u32 entryIndex) {
+    return &session->mSharedEntries[entryIndex];
+}
 
 void AdvanceChildWaitWhStart(void);
 void InitChildWaitMultiBoot(void);

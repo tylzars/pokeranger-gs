@@ -6,6 +6,10 @@
 
 struct Unkov004_022af474;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern const u8 data_ov004_022af7d8[];
 extern const u8 data_ov004_022af7dc[];
 extern const u16 data_ov004_022af7e8[];
@@ -23,3 +27,7 @@ void func_ov004_022805d0(void);
 void func_ov004_022805e8(void);
 void func_ov004_022807c4(void);
 void func_ov004_02280994(void);
+
+#ifdef __cplusplus
+}
+#endif

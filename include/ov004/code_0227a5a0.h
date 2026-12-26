@@ -4,69 +4,81 @@
 #include "ov004/exchange_status_record.h"
 #include "types.h"
 
-struct Unkov004_0227a894 {
+typedef struct Unkov004_0227a894 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-};
+} Unkov004_0227a894;
 
-struct Unkov004_0227aca0 {
+typedef struct Unkov004_0227aca0 {
     /* 0 */ u8 mUnk_00[4];
-};
+} Unkov004_0227aca0;
 
-struct Unkov004_0227aca0B {
+typedef struct Unkov004_0227aca0B {
     /* 0 */ u8 mUnk_00[6];
-};
+} Unkov004_0227aca0B;
 
-struct Unkov004_0227aca0C {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_0227aca0C {
     s32 func_ov004_0227aca0(SOCSockAddrIn *a1);
     /* 0 */ struct Unkov004_0227aca0B mUnk_00;
     /* 6 */ struct Unkov004_0227aca0B mUnk_06;
     /* c */ struct Unkov004_0227aca0 mUnk_0c;
-};
+} Unkov004_0227aca0C;
 
-struct Unkov004_0227b024 {
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct Unkov004_0227b024 {
     /* 0 */ u8 mUnk_00[5];
-};
+} Unkov004_0227b024;
 
-struct Unkov004_0227b024B {
+typedef struct Unkov004_0227b024B {
     /* 0 */ u8 mUnk_00[13];
-};
+} Unkov004_0227b024B;
 
-struct Unkov004_0227b024C {
+typedef struct Unkov004_0227b024C {
     /* 0 */ u8 mUnk_00[16];
-};
+} Unkov004_0227b024C;
 
-struct Unkov004_0227b024D {
+typedef struct Unkov004_0227b024D {
     /* 00 */ u32 mUnk_00[16];
     /* 40 */ u32 mUnk_40[2];
     /* 48 */ u8 pad_48[0x10];
-};
+} Unkov004_0227b024D;
 
-struct Unkov004_0227ad9c {
+typedef struct Unkov004_0227ad9c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ char mUnk_08[0x20];
-};
+} Unkov004_0227ad9c;
 
-struct Unkov004_0227ad9cB {
+typedef struct Unkov004_0227ad9cB {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x28];
     /* 30 */ struct Unkov004_0227ad9c mUnk_30[4];
-};
+} Unkov004_0227ad9cB;
 
-struct Unkov004_022f0590 {
+typedef struct Unkov004_022f0590 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
+} Unkov004_022f0590;
 
-struct Unkov004_022f0664 {
+typedef struct Unkov004_022f0664 {
     /* 000 */ u8 pad_000[0x100];
     /* 100 */ u32 mUnk_100[11];
     /* 12c */ struct Unkov004_0227ad9cB mUnk_12c;
     /* 1fc */ struct Unkov004_0227b024D mUnk_1fc;
-};
+} Unkov004_022f0664;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern char data_ov004_022b1920[5];
 extern ExchangeResult data_ov004_022f057c;
@@ -95,3 +107,7 @@ s32 func_ov004_0227ac94(void *a0);
 s32 func_ov004_0227ad9c(u8 *a0);
 s32 func_ov004_0227af70(u8 *a0, char *a1, s32 a2);
 s32 func_ov004_0227b024(void);
+
+#ifdef __cplusplus
+}
+#endif

@@ -8,6 +8,10 @@
 #include "code_02271c74.h"
 #include "code_022736a4.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern struct Unkov004_022710d0B data_ov004_022b01f8;
 extern char *data_ov004_022b06b4;
 extern char data_ov004_022b0710[];
@@ -37,3 +41,7 @@ extern struct Unkov004_0226fc98C data_ov004_022ef3bc;
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
 
 void func_ov004_02272790(void *a0);
+
+#ifdef __cplusplus
+}
+#endif

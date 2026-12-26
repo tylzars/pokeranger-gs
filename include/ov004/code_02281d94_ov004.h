@@ -13,23 +13,23 @@ struct Unkov004_02274d3cTF;
 struct Unkov004_022f19d0;
 struct Unkov004_022f1aa0;
 
-struct Unkov004_02293480B {
+typedef struct Unkov004_02293480B {
     /* 00 */ MBUserInfo mUnk_00;
     /* 16 */ u8 mUnk_16[0x6];
     /* 1c */ u16 mUnk_1c;
-};
+} Unkov004_02293480B;
 
-struct Unkov004_02294d34 {
+typedef struct Unkov004_02294d34 {
     /* 00 */ u8 pad_00[0x48];
     /* 48 */ u16 mUnk_48;
-};
+} Unkov004_02294d34;
 
-struct Unkov004_022958c4 {
+typedef struct Unkov004_022958c4 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x42];
-};
+} Unkov004_022958c4;
 
-struct Unkov004_022f1aa0 {
+typedef struct Unkov004_022f1aa0 {
     /* 00000 */ u16 mUnk_00;
     /* 00002 */ u16 mUnk_02;
     /* 00004 */ u16 mUnk_04;
@@ -45,9 +45,13 @@ struct Unkov004_022f1aa0 {
     /* 1b144 */ SegmentBuffer *mUnk_1b144;
     /* 1b148 */ u8 pad_1b148[0x18];
     /* 1b160 */ struct Unkov004_02274d3cTF mUnk_1b160;
-};
+} Unkov004_022f1aa0;
 
-struct Unkov004_022f19d0 {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_022f19d0 {
     /* 00000 */ u8 pad_00[0x100];
     /* 00100 */ struct Unkov004_022958c4 mUnk_100[1];
     /* 00144 */ u16 mUnk_144;
@@ -87,8 +91,12 @@ struct Unkov004_022f19d0 {
     /* 1e29c */ struct Unkov004_02297f74 *mUnk_1e29c;
     /* 1e2a0 */ u8 mUnk_1e2a0;
     /* 1e2a1 */ u8 mUnk_1e2a1;
-};
+} Unkov004_022f19d0;
 
 extern ChildWaitSession *gChildWaitSession;
 
 void func_ov004_02281d94(void (*a0)(s32));
+
+#ifdef __cplusplus
+}
+#endif

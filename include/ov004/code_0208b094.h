@@ -8,15 +8,19 @@ struct Unk02274d3cB;
 struct Unk0208b094B;
 struct Unkov004_02274d3cTF;
 
-struct Unk02274d3cB {
+typedef struct Unk02274d3cB {
     /* 0 */ u8 pad_00[0x1];
-};
+} Unk02274d3cB;
 
-struct Unk0208b094B {
+typedef struct Unk0208b094B {
     /* 0 */ u8 pad_00[0x1];
-};
+} Unk0208b094B;
 
-struct Unkov004_02274d3cTF {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_02274d3cTF {
     /* 0000 */ struct Unk02274d3cC *mUnk_00;
     /* 0004 */ u16 mUnk_04;
     /* 0006 */ u8 pad_06[0x2];
@@ -90,11 +94,8 @@ struct Unkov004_02274d3cTF {
     /* 1c00 */ WMDataSet mUnk_1c00;
     /* 1e00 */ u8 mUnk_1e00[0x1f];
     /* 1e1f */ u8 mUnk_1e1f[0x1];
-};
+} Unkov004_02274d3cTF;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 #ifdef __cplusplus
 }
 #endif

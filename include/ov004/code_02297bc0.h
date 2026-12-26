@@ -5,6 +5,6 @@
 
 struct Unk02076ae4;
 
-struct Unk02076ae4 {
+typedef struct Unk02076ae4 {
     /* 0 */ u8 pad_00[0x1];
-};
+} Unk02076ae4;

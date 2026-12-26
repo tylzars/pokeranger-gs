@@ -6,6 +6,10 @@
 struct Unkov004_02291d98Z;
 struct Unkov004_02296af4Y;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern const u8 data_ov004_022afdd8[];
 extern const char data_ov004_022afde0[];
 extern u8 data_ov004_022afe30[];
@@ -19,3 +23,7 @@ void func_ov004_02291e28(struct Unkov004_02291d98Z *a0);
 void func_ov004_02291f80(struct Unkov004_02291d98Z *a0);
 void func_ov004_0229208c(TaskEntry *a0, void *a1);
 void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4);
+
+#ifdef __cplusplus
+}
+#endif

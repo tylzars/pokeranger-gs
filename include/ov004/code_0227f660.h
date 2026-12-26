@@ -25,14 +25,14 @@ enum {
     EDIT_KEY_DOWN_FROM_BOTTOM_RIGHT = -5,
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 static inline void EditKeyboardOutG2_GetOBJPosition(OamEntry *object, u32 *x, u32 *y) {
     *x = (object->mAttr01 & OAM_ENTRY_X_POSITION_MASK) >> 16;
     *y = object->mAttr01 & OAM_ENTRY_Y_POSITION_MASK;
 }
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void SetEditKeyboardKeyHighlight(int keyIndex, int highlight);
 void PlaceEditKeyboardCursor(void);

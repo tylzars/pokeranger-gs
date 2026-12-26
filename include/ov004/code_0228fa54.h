@@ -2,6 +2,14 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern const u8 data_ov004_022afd4c[];
 
-extern "C" void AdvanceScrollBarDrag(void);
+void AdvanceScrollBarDrag(void);
+
+#ifdef __cplusplus
+}
+#endif

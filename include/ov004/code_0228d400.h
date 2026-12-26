@@ -5,13 +5,17 @@
 
 struct Unkov004_022f1a54;
 
-struct Unkov004_022f1a54 {
+typedef struct Unkov004_022f1a54 {
     /* 0 */ s8 mUnk_00;
     /* 1 */ s8 mUnk_01;
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 pad_03[0x1];
     /* 4 */ void *mUnk_04;
-};
+} Unkov004_022f1a54;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const s8 data_ov004_022afc86[][4][4];
 extern const Rect data_ov004_022afcb0[][4];
@@ -38,3 +42,7 @@ void func_ov004_0228ddbc(void);
 void func_ov004_0228de20(void);
 void func_ov004_0228df50(s32 a0);
 void func_ov004_0228e044(void);
+
+#ifdef __cplusplus
+}
+#endif

@@ -7,7 +7,7 @@
 struct Unkov004_02296dfc;
 struct Unkov004_02297a70;
 
-struct Unkov004_02297a70 {
+typedef struct Unkov004_02297a70 {
     /* 00 */ ApScanEntry *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
@@ -29,11 +29,19 @@ struct Unkov004_02297a70 {
     /* 57 */ u8 mUnk_57;
     /* 58 */ u8 mUnk_58;
     /* 59 */ u8 mUnk_59;
-};
+} Unkov004_02297a70;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern const u8 data_ov004_022af7c8[];
 extern const u8 data_ov004_022af7d4[];
 
 void func_ov004_02280bd0(void);
 void func_ov004_02280d6c(int a0, u32 a1);
-extern "C" void SetEditAddrKeyboardKeyHighlight(int a0, int a1);
+void SetEditAddrKeyboardKeyHighlight(int a0, int a1);
+
+#ifdef __cplusplus
+}
+#endif

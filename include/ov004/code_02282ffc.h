@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void func_ov004_02283040(void);
 s32 func_ov004_0228317c(s32 a0);
 
@@ -15,3 +19,7 @@ s32 func_ov004_0228315c(void);
 void func_ov004_02283180(void);
 void func_ov004_022831a8(void);
 void func_ov004_022831c8(void);
+
+#ifdef __cplusplus
+}
+#endif

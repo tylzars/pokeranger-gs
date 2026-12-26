@@ -1,3 +1,11 @@
 #pragma once
 
-extern "C" void MoveScrollBarToTouch(void);
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void MoveScrollBarToTouch(void);
+
+#ifdef __cplusplus
+}
+#endif

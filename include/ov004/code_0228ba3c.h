@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern u8 gExchangeKeyShowNext;
 
 void func_ov004_0228ba3c(void);
@@ -20,3 +24,7 @@ void func_ov004_0228bd90(void);
 void func_ov004_0228bd94(void);
 void func_ov004_0228bdc0(void);
 void func_ov004_0228bde0(void);
+
+#ifdef __cplusplus
+}
+#endif

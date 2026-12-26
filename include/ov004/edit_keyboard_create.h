@@ -45,10 +45,18 @@ typedef struct EditKeyboard {
 
 struct TaskEntry;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef void (*TaskCallback)(struct TaskEntry *task, void *arg);
 
+#ifdef __cplusplus
+}
+#endif
+
 // A scheduled task: its list links, callback and argument, priority and whether the argument is freed with it.
-struct TaskEntry {
+typedef struct TaskEntry {
     /* 00 */ struct TaskEntry *mPrev;
     /* 04 */ struct TaskEntry *mNext;
     /* 08 */ TaskCallback mCallback;
@@ -56,7 +64,7 @@ struct TaskEntry {
     /* 10 */ u8 mPriority;
     /* 11 */ u8 mFreesArg;
     /* 12 */ u8 mUnk_12[2];
-};
+} TaskEntry;
 
 #ifdef __cplusplus
 extern "C" {

@@ -20,8 +20,8 @@ extern "C" {
 
 void UpdateConnectRelease(void);
 
+void func_ov004_0228e420(s32 a0);
+
 #ifdef __cplusplus
 }
 #endif
-
-void func_ov004_0228e420(s32 a0);

@@ -10,19 +10,19 @@ struct Unkov004_02297854C;
 struct Unkov004_022f19ac;
 struct Unkov004_022f1acc;
 
-struct Unkov004_022971ac {
+typedef struct Unkov004_022971ac {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-};
+} Unkov004_022971ac;
 
-struct Unkov004_02297854C {
+typedef struct Unkov004_02297854C {
     /* 0 */ u8 mUnk_00_0 : 1;
     /* 0 */ u8 mUnk_00_1 : 1;
     /* 0 */ u8 mUnk_00_2 : 1;
     /* 0 */ u8 mUnk_00_3 : 1;
-};
+} Unkov004_02297854C;
 
-struct Unkov004_02297854 {
+typedef struct Unkov004_02297854 {
     /* 00 */ TPData mUnk_00[5];
     /* 28 */ struct Unkov004_022971ac mUnk_28;
     /* 2c */ struct Unkov004_022971ac mUnk_2c;
@@ -31,9 +31,13 @@ struct Unkov004_02297854 {
     /* 34 */ u16 mUnk_34;
     /* 36 */ u16 mUnk_36;
     /* 38 */ struct Unkov004_02297854C mUnk_38;
-};
+} Unkov004_02297854;
 
-struct Unkov004_022f19ac {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_022f19ac {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x2];
@@ -50,19 +54,25 @@ struct Unkov004_022f19ac {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-};
+} Unkov004_022f19ac;
 
-struct Unkov004_022f1acc {
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct Unkov004_022f1acc {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ struct Unkov004_02297854 *mUnk_04;
-};
+} Unkov004_022f1acc;
 
-extern struct Unkov004_022f19ac data_ov004_022f19ac;
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern struct Unkov004_022f19ac data_ov004_022f19ac;
+
 #ifdef __cplusplus
 }
 #endif
@@ -72,11 +82,9 @@ struct TaskEntry;
 #ifdef __cplusplus
 extern "C" {
 #endif
+
 void ReleaseEditAddrKeyboard(TaskEntry *a0);
 void ReleaseValueRecordsRequest(s32 a0);
-#ifdef __cplusplus
-}
-#endif
 
 void func_ov004_022814c4(void);
 s32 func_ov004_02281624(void);
@@ -88,3 +96,7 @@ s32 func_ov004_02281748(s32 a0, u32 a1);
 struct Unkov004_022f1998 *func_ov004_022817c4(void);
 s32 func_ov004_0228188c(void);
 void func_ov004_02281b04(void);
+
+#ifdef __cplusplus
+}
+#endif

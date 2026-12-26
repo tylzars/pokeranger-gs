@@ -10,7 +10,11 @@ struct Unkov004_022779cc;
 struct Unkov004_02278e54;
 struct Unkov004_022f03c0;
 
-struct Unkov004_022f03c0 {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_022f03c0 {
     /* 00 */ WCMWork *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ WCMConfig *mUnk_08;
@@ -21,7 +25,7 @@ struct Unkov004_022f03c0 {
     /* 1c */ void (*mUnk_1c)(s32, s32);
     /* 20 */ WMBssDesc *mUnk_20;
     /* 24 */ WCMWepDesc *mUnk_24;
-};
+} Unkov004_022f03c0;
 
 extern const u8 WCM_Bssid_Any[];
 extern const u8 WCM_Essid_Any[];
@@ -49,3 +53,7 @@ s32 func_ov004_02279814(void);
 s32 func_ov004_0227984c(void);
 s32 func_ov004_022798a4(WMBssDesc *a0, WCMWepDesc *a1, s32 a2);
 s32 func_ov004_02279928(void (*a0)(s32, s32), s32 a1, s32 a2);
+
+#ifdef __cplusplus
+}
+#endif

@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void func_ov004_02284088(void);
 void func_ov004_022840a8(void);
 void func_ov004_02284110(void);
@@ -22,3 +26,7 @@ void func_ov004_022843cc(void);
 void func_ov004_022843ec(void);
 void func_ov004_022843f0(void);
 void func_ov004_02284418(void);
+
+#ifdef __cplusplus
+}
+#endif

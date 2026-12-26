@@ -4,4 +4,12 @@
 
 struct ApStore;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct ApStore *func_ov004_02290b10(void);
+
+#ifdef __cplusplus
+}
+#endif

@@ -6,7 +6,7 @@
 struct Unkov004_02296dfc;
 struct Unkov004_02297a30;
 
-struct Unkov004_02297a30 {
+typedef struct Unkov004_02297a30 {
     /* 00 */ TaskEntry *mUnk_00;
     /* 04 */ u8 mUnk_04[4];
     /* 08 */ u8 *mUnk_08;
@@ -28,28 +28,23 @@ struct Unkov004_02297a30 {
     /* 45 */ u8 mUnk_45;
     /* 46 */ u8 mUnk_46;
     /* 47 */ u8 mUnk_47;
-};
+} Unkov004_02297a30;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern void *gHlScr;
 extern OamRange **gSelectionObjects;
 extern const u8 data_ov004_022af4f0[][2];
 extern const char *gHlNscNames[];
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
 
 void func_ov004_0227ddc4(void);
 void func_ov004_0227dddc(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_ov004_0227de98(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_ov004_0227df88(void);
 void func_ov004_0227dfc8(void);
-#ifndef __cplusplus
-void func_ov004_0227ddc4(void);
-void func_ov004_0227dddc(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_ov004_0227de98(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_ov004_0227df88(void);
-void func_ov004_0227dfc8(void);
+
+#ifdef __cplusplus
+}
 #endif

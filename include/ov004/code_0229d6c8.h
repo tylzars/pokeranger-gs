@@ -12,9 +12,13 @@ struct Unkov004_0229c5e8Z;
 struct Unkov004_0229d89c;
 struct Unkov004_022f29a8;
 
-struct Unkov004_0229d89c {
+typedef struct Unkov004_0229d89c {
     /* 0 */ u8 mUnk_00[2];
-};
+} Unkov004_0229d89c;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern struct SOCLConfig *SOCLiConfigPtr;
 extern SOCLSocketParam data_ov004_022b3028;
@@ -37,3 +41,7 @@ s32 func_ov004_0229d970(void);
 void func_ov004_0229dacc(void);
 void func_ov004_0229db38(void);
 s32 func_ov004_0229db50(void);
+
+#ifdef __cplusplus
+}
+#endif

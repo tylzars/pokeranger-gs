@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern u8 data_ov004_022f1a40;
 extern u8 gExchangeSearchShowNext;
 
@@ -21,3 +25,7 @@ BOOL func_ov004_0228c22c(void);
 void func_ov004_0228c24c(void);
 s32 func_ov004_0228c2a8(void);
 void func_ov004_0228c350(void);
+
+#ifdef __cplusplus
+}
+#endif

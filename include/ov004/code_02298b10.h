@@ -10,24 +10,28 @@ struct Unkov004_02298de8;
 struct Unkov004_022991e0B;
 struct Unkov004_0229946c;
 
-struct Unkov004_02298b94B {
+typedef struct Unkov004_02298b94B {
     /* 00 */ struct Unkov004_02298b94B *mUnk_00;
     /* 04 */ struct Unkov004_02298b94B *mUnk_04;
     /* 08 */ char *mUnk_08;
     /* 0c */ char *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-};
+} Unkov004_02298b94B;
 
-struct Unkov004_02298cacB {
+typedef struct Unkov004_02298cacB {
     /* 00 */ struct Unkov004_02298cacB *mUnk_00;
     /* 04 */ struct Unkov004_02298cacB *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct Unkov004_02298de8 *volatile mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
+} Unkov004_02298cacB;
 
-struct Unkov004_02298de8 {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unkov004_02298de8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -46,14 +50,18 @@ struct Unkov004_02298de8 {
     /* 3c */ void (*mUnk_3c)(...);
     /* 40 */ s32 mUnk_40;
     /* 44 */ char mUnk_44[0x14];
-};
+} Unkov004_02298de8;
 
-struct Unkov004_022991e0B {
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct Unkov004_022991e0B {
     /* 000 */ struct Unkov004_022991e0B *mUnk_00;
     /* 004 */ char mUnk_04[0x200];
-};
+} Unkov004_022991e0B;
 
-struct Unkov004_0229946c {
+typedef struct Unkov004_0229946c {
     /* 000 */ volatile s32 mUnk_00;
     /* 004 */ volatile s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -63,7 +71,11 @@ struct Unkov004_0229946c {
     /* 018 */ u8 *mUnk_18;
     /* 01c */ struct Unkov004_022991e0B *mUnk_1c;
     /* 020 */ char mUnk_20[0x400];
-};
+} Unkov004_0229946c;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern s32 data_ov004_022f1b30;
 extern s32 (*data_ov004_022f1b34)(...);
@@ -72,21 +84,15 @@ extern s32 data_ov004_022f1b40;
 extern volatile s32 data_ov004_022f1b48;
 extern struct Unkov004_02298cacB *data_ov004_022f1b4c;
 extern OSMutex data_ov004_022f2414;
-struct Unkov004_022f1b50 {
+typedef struct Unkov004_022f1b50 {
     /* 000 */ OSThread mUnk_000;
     /* 0c0 */ u64 mUnk_0c0[0x100];
-};
+} Unkov004_022f1b50;
 
 extern struct Unkov004_022f1b50 data_ov004_022f1b50;
 extern void *data_ov004_022f2410[];
 extern OSMessageQueue data_ov004_022f242c;
 extern OSThread data_ov004_022f244c;
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
 
 void func_ov004_02298b10(void *a0);
 void func_ov004_02298b58(s32 (*a0)(...));
@@ -119,3 +125,7 @@ s32 func_ov004_0229946c(struct Unkov004_0229946c *a0, char *a1, s32 a2, s32 a3);
 s32 func_ov004_02299558(struct Unkov004_0229946c *a0, u32 a1);
 s32 func_ov004_0229956c(struct Unkov004_02298de8 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov004_02299594(struct Unkov004_02298de8 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+
+#ifdef __cplusplus
+}
+#endif

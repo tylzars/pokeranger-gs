@@ -17,12 +17,12 @@ typedef struct BmgSectionHeader {
 } BmgSectionHeader;
 
 // A BMG message file: the section count and the first section header.
-struct Bmg {
+typedef struct Bmg {
     /* 00 */ u8 mUnk_00[0xc];
     /* 0c */ u32 mSectionCount;
     /* 10 */ u8 mUnk_10[0x10];
     /* 20 */ BmgSectionHeader mFirstSection;
-};
+} Bmg;
 
 typedef struct BmgEntryOffsetSection {
     /* 00 */ u32 mTag;

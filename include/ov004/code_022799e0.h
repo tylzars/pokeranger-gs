@@ -12,7 +12,7 @@ struct Unkov004_0227a3d4;
 struct Unkov004_0227a3d4B;
 struct Unkov004_022f0410;
 
-struct Unkov004_022f0410 {
+typedef struct Unkov004_022f0410 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ ExchangeAllocFunc mUnk_04;
@@ -46,20 +46,24 @@ struct Unkov004_022f0410 {
     /* 74 */ s32 mUnk_74;
     /* 78 */ s32 mUnk_78;
     /* 7c */ ExchangeStatusCallback mUnk_7c;
-};
+} Unkov004_022f0410;
 
-struct Unkov004_0227a3d4B {
+typedef struct Unkov004_0227a3d4B {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mUnk_04[0x20];
     /* 24 */ u8 pad_24[0x4];
     /* 28 */ u8 mUnk_28[0x6];
     /* 2e */ u16 mUnk_2e;
-}; /* 30 */
+} Unkov004_0227a3d4B; /* 30 */
 
-struct Unkov004_0227a3d4 {
+typedef struct Unkov004_0227a3d4 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ struct Unkov004_0227a3d4B mUnk_04[1];
-};
+} Unkov004_0227a3d4;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 extern struct Unkov004_022f0410 data_ov004_022f0410;
 extern void (*data_ov004_022f0490)(s32 a0, s32 a1);
@@ -67,14 +71,14 @@ extern s32 data_ov004_022f0494[];
 extern OSMutex data_ov004_022f04a4;
 extern u8 data_ov004_022f08c8[];
 extern u8 data_ov004_022f0900[];
-struct Unkov004_022b1874 {
+typedef struct Unkov004_022b1874 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ void *(*mUnk_04)(s32 a0, s32 a1);
     /* 08 */ void (*mUnk_08)(s32 a0, void *a1, s32 a2);
     /* 0c */ u32 mUnk_0c[15];
     /* 48 */ char *mUnk_48;
     /* 4c */ u32 mUnk_4c[3];
-};
+} Unkov004_022b1874;
 
 extern struct Unkov004_022b1874 data_ov004_022b1874;
 
@@ -99,3 +103,7 @@ s32 func_ov004_0227a1f4(void);
 s32 func_ov004_0227a24c(void);
 void func_ov004_0227a370(void);
 s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *a1, s32 *a2);
+
+#ifdef __cplusplus
+}
+#endif

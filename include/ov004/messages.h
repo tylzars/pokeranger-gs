@@ -11,12 +11,12 @@ typedef struct MessagesPool {
 } MessagesPool;
 
 // A stack of pointers: its slot count, bottom and top index and the stored pointers.
-struct PointerStack {
+typedef struct PointerStack {
     /* 00 */ u16 mSlotCount;
     /* 02 */ u8 mBottomIndex;
     /* 03 */ u8 mTopIndex;
     /* 04 */ void *mPointers[1];
-};
+} PointerStack;
 
 #ifdef __cplusplus
 extern "C" {

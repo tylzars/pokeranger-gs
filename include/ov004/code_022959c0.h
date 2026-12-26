@@ -6,13 +6,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#ifdef __cplusplus
-}
-#endif
 
 extern DwcArchive *gDwcArchive;
 extern const char data_ov004_022afef4[];
 
 void func_ov004_022959c0(void);
-extern "C" void ReleaseDwcArchive(void);
+void ReleaseDwcArchive(void);
 FSResult func_ov004_02295bfc(FSFile *a0, FSCommandType a1);
+
+#ifdef __cplusplus
+}
+#endif
