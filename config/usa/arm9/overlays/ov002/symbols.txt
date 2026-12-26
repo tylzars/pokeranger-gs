@@ -2175,11 +2175,11 @@ __sinit_ov002_02120788 kind:function(arm,size=0x2c) addr:0x02120788
 .p__sinit_ov002_02120724 kind:data(word) addr:0x02120860
 .p__sinit_ov002_02120750 kind:data(word) addr:0x02120864
 .p__sinit_ov002_02120788 kind:data(word) addr:0x02120868
-__FUNCTION__$6415 kind:data(byte[9]) addr:0x02120880 local
+__FUNCTION__$6407 kind:data(byte[9]) addr:0x02120880 local
 _ZTI11CFieldScene kind:data(any) addr:0x0212088c weak
-__FUNCTION__$6224 kind:data(byte[13]) addr:0x02120898 local
+__FUNCTION__$6219 kind:data(byte[13]) addr:0x02120898 local
 _ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8 weak
-__FUNCTION__$6423 kind:data(any) addr:0x021208b8 local
+__FUNCTION__$6415 kind:data(any) addr:0x021208b8 local
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
 @7530 kind:data(byte[15]) addr:0x02120908 local
 @7547 kind:data(byte[13]) addr:0x02120918 local

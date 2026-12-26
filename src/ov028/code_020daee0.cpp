@@ -135,7 +135,7 @@ struct Unkov028_020dae4cY {
     /* 08 */ s32 pad_08[19];
 };
 
-CDemoCloud *CDemoCloud::func_ov028_020daee0() {
+CDemoCloud *CDemoCloud::func_v4() {
     mUnk_10d4 -= 0x333;
     mUnk_10d4 %= 0x100000;
     s32 y = -0xa0000;

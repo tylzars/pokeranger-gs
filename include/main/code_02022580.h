@@ -300,7 +300,6 @@ public:
     virtual void func_v24(s32 a1);
     virtual s32 func_v25(s32 a1, s32 a2);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
-    void func_02029238(IDrawableListener *a1);
     void func_020292c4(struct Unk02029298B *a1);
     void func_020293ec(struct Unk020293ecB *a1, s32 a2);
 

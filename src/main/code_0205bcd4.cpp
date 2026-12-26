@@ -802,7 +802,7 @@ s32 func_0205d860(void) {
     return (func_0205bd10_inline()->mUnk_40[2] << 4) + 0x1c0;
 }
 
-s32 func_0205d884(void) {
+s32 Unk020bd32c::func_0205d884() {
     return data_020bd41c.func_0205f3c4((func_0205bd10_inline()->mUnk_3c ^ func_0205bd10_inline()->mUnk_1dee) & 0xff)
         ->mUnk_00;
 }

@@ -906,14 +906,13 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7d80(s32 a1) {
     mUnk_00->func_ov027_020db608(a1 != 0 ? 0x71 : 0x70, 0);
 }
 
-struct Unkov027_020d7db4 *func_ov027_020d7db4(struct Unkov027_020d7db4 *a0, s32 a1) {
+UnkStruct_ov027_020d7db4::UnkStruct_ov027_020d7db4(CRangerNetScene *a1) {
     s32 v1;
 
-    a0->mUnk_00 = a1;
+    mUnk_00 = a1;
     v1 = func_ov027_020d0c48();
-    a0->mUnk_04 = AllocArray((v1 << 1) - v1);
-    a0->mUnk_08 = AllocArray(0xf000);
-    a0->mUnk_0c = 0;
+    mUnk_04 = AllocArray((v1 << 1) - v1);
+    mUnk_08 = AllocArray(0xf000);
+    mUnk_0c = 0;
     data_ov027_020eacbc.mUnk_00 = 0;
-    return a0;
 }

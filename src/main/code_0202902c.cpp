@@ -457,7 +457,7 @@ s32 CEnvEffectBase::func_v2(s32 a1, struct UnkS32x2 *p2) {
     return mUnk_58;
 }
 
-void CEnvEffectBase::func_02029238(IDrawableListener *a1) {
+void CEnvEffectBase::func_v3(IDrawableListener *a1) {
     s32 v1;
 
     if (mUnk_10 == 1) {

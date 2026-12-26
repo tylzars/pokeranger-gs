@@ -1637,10 +1637,7 @@ void CRangerNetScene::func_v23() {
     }
     v13 = mUnk_2414;
     if (v13 != 0) {
-        if (v13 != 0) {
-            func_ov027_020d7df8((struct Unkov027_020d7df8 *) v13);
-            FreeObject(v13);
-        }
+        delete v13;
         mUnk_2414 = 0;
     }
     v14 = mUnk_241c;

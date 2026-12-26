@@ -200,7 +200,7 @@ void CEnvEffectStormEdge::func_v3(IDrawableListener *a1) {
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    func_02029238(0);
+    CEnvEffectBase::func_v3(0);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);

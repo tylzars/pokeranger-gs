@@ -2082,8 +2082,8 @@ __sinit_ov003_0211a6a8 kind:function(arm,size=0x4) addr:0x0211a6a8
 .p__sinit_ov003_0211a6a8 kind:data(word) addr:0x0211a754
 _ZTI13CCaptureScene kind:data(any) addr:0x0211a760
 _ZTS13CCaptureScene kind:data(any) addr:0x0211a76c
-__FUNCTION__$6002 kind:data(any) addr:0x0211a77c local
-__FUNCTION__$5983 kind:data(byte[17]) addr:0x0211a78c local
+__FUNCTION__$5694 kind:data(any) addr:0x0211a77c local
+data_ov003_0211a78c kind:data(byte[17]) addr:0x0211a78c
 _ZTV13CCaptureScene kind:data(any) addr:0x0211a7a0
 @6207 kind:data(byte[17]) addr:0x0211a7e4 local
 _ZTI25CCaptureCommandManageData kind:data(any) addr:0x0211a7f8

@@ -30,21 +30,20 @@
 #include "code_020d1654.h"
 #include "code_0208e2dc.h"
 
-struct Unkov027_020d7df8 *func_ov027_020d7df8(Unkov027_020d7df8 *a0) {
+UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
     void *v1;
     void *v2;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 != 0) {
         FreeArray(v1);
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    v2 = a0->mUnk_08;
+    v2 = mUnk_08;
     if (v2 != 0) {
         FreeArray(v2);
-        a0->mUnk_08 = 0;
+        mUnk_08 = 0;
     }
-    return a0;
 }
 
 s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
