@@ -32,3 +32,13 @@ void func_ov004_02288fac(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void UpdateJb4ErrorRelease(void);
+
+#ifdef __cplusplus
+}
+#endif
