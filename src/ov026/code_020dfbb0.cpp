@@ -107,15 +107,9 @@ s32 CMultiPlayQuestFailureScene::func_v2() {
     return v1;
 }
 
-struct Unkov026_020dfd88Z {
-    /* 0000 */ s32 pad_00[2289];
-    /* 23c4 */ s32 mUnk_23c4;
-};
-
 void CMultiPlayQuestFailureScene::func_v5() {
-    struct Unkov026_020dfd88Z *a0 = (struct Unkov026_020dfd88Z *) this;
-    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v5();
-    ((UnkStruct_02016094 *) a0->mUnk_23c4)->func_0201831c();
+    CMultiPlayMenuScene::func_v5();
+    mUnk_23c4->func_0201831c();
 }
 
 void CMultiPlayQuestFailureScene::func_v7(s32 a1) {
