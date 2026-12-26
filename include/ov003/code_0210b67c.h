@@ -66,10 +66,21 @@ public:
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mUnk_0c;
-        /* 010 */ struct Unkov003_0210e164B *mUnk_10;
-        /* 014 */ u8 pad_14[0x184];
+        void func_ov003_0210dfd4(s32 a1, s32 a2);
+
+        struct Element {
+            /* 00 */ struct Unkov003_0210e164B *mUnk_00;
+            /* 04 */ s32 mUnk_04;
+            /* 08 */ Vec3 mUnk_08;
+            /* 14 */ s32 mUnk_14;
+        };
+
+        /* 010 */ Element mUnk_10[16];
+        /* 190 */ s32 mUnk_190;
+        /* 194 */ s32 mUnk_194;
         /* 198 */ s32 mUnk_198;
-        /* 19c */ u8 pad_19c[0x8];
+        /* 19c */ s32 mUnk_19c;
+        /* 1a0 */ u8 pad_1a0[0x4];
         /* 1a4 */ s32 mUnk_1a4;
     };
 

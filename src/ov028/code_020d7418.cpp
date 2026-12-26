@@ -39,11 +39,11 @@
 #include "ov028/code_020d6780.h"
 #include "ov028/code_020d9310.h"
 
-static inline void func_ov028_020d7418_inline(struct Unkov028_020d7418B *a0, s16 a1, s16 a2) {
+static inline void func_ov028_020d7418_inline(struct Unkov028_020d7404B *a0, s16 a1, s16 a2) {
     if (a0) {
         do {
-            a0->mUnk_0c = a0->mUnk_08 - a1 - 0x20;
-            a0->mUnk_0e = a0->mUnk_0a - a2 - 0xa0;
+            a0->mUnk_0c = (s16) a0->mUnk_08 - a1 - 0x20;
+            a0->mUnk_0e = (s16) a0->mUnk_0a - a2 - 0xa0;
             a0 = a0->mUnk_10;
         } while (a0);
     }
@@ -56,18 +56,17 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
 s32 MTX_Identity44_(...);
 
 s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
-    struct Unkov028_020d7418 *a0 = (struct Unkov028_020d7418 *) this;
     struct Unk0200d0a8 *p2 = (struct Unk0200d0a8 *) a2;
-    a0->mUnk_10 = a1 + 1;
+    mUnk_10 = a1 + 1;
     Unk020031ac v1 = *(Unk020031ac *) p2;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
-    a0->mUnk_14 = v1.mUnk_00 >> 12;
-    a0->mUnk_16 = v1.mUnk_04 >> 12;
+    mUnk_14 = v1.mUnk_00 >> 12;
+    mUnk_16 = v1.mUnk_04 >> 12;
     G3_MtxMode(1);
     G3_PushMtx();
     G3_Identity();
-    func_ov028_020d7418_inline2(0x80000, 0x60000, a0->mUnk_10);
+    func_ov028_020d7418_inline2(0x80000, 0x60000, mUnk_10);
     if (p2->mUnk_10) {
         G3_RotZ(p2->mUnk_08, p2->mUnk_0c);
     }
@@ -78,7 +77,7 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
     v1.mUnk_04 = p2->mUnk_04 - 0x100000;
     s16 x = v1.mUnk_00 >> 12;
     s16 y = v1.mUnk_04 >> 12;
-    func_ov028_020d7418_inline(a0->mUnk_0c, x, y);
+    func_ov028_020d7418_inline(mUnk_0c, x, y);
     return 1;
 }
 

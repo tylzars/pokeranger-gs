@@ -10,11 +10,11 @@ class IDrawableListener;
 class CDemoLargeBmpMap;
 struct Unk02003040B;
 class CDemoLine;
+struct Unkov028_020d7404B;
 class CDemoLargeBmpMap;
 struct Unkov028_020d6460;
 struct Unkov028_020d76f0;
 struct Unkov028_020d795c;
-struct Unkov028_020d79e8;
 
 struct Unkov028_020d7cacZ {
     /* 0 */ u8 pad_00[0x4];
@@ -95,39 +95,6 @@ struct Unkov028_020d6460 {
 struct Unkov028_020d76f0 {
     /* 0000 */ u8 pad_00[0xc730];
     /* c730 */ s32 *mUnk_c730[1];
-};
-
-struct Unkov028_020d79e8 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0xa08];
-    /* a10 */ s32 mUnk_a10;
-    /* a14 */ u8 pad_a14[0x4];
-    /* a18 */ s32 mUnk_a18;
-    /* a1c */ u16 mUnk_a1c;
-    /* a1e */ u8 pad_a1e[0x6];
-    /* a24 */ s32 mUnk_a24;
-    /* a28 */ u8 pad_a28[0xa];
-    /* a32 */ u16 mUnk_a32;
-    /* a34 */ u8 pad_a34[0x4];
-    /* a38 */ s32 mUnk_a38;
-};
-
-struct Unkov028_020d7418B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ struct Unkov028_020d7418B *mUnk_10;
-};
-
-struct Unkov028_020d7418 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unkov028_020d7418B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
 };
 
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3);

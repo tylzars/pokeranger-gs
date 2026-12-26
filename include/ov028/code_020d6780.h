@@ -52,8 +52,8 @@ public:
 
     /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
+    /* 14 */ s16 mUnk_14;
+    /* 16 */ s16 mUnk_16;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
