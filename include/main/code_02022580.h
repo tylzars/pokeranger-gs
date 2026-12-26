@@ -509,7 +509,7 @@ public:
     /* 494 */ s32 mUnk_494;
     /* 498 */ struct Unk02022c14B mUnk_498[4];
     /* 4e8 */ UnkStruct_02029a00 mUnk_4e8;
-    /* 7e8 */ s32 mUnk_7e8;
+    /* 7e8 */ class CEnvEffectBase *mUnk_7e8;
     /* 7ec */ u8 mUnk_7ec;
     /* 7ed */ u8 mUnk_7ed;
     /* 7ee */ u8 mUnk_7ee;
