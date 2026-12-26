@@ -1171,7 +1171,7 @@ static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
     return func_02003108(a.mUnk_00, a.mUnk_04);
 }
 
-// non-matching: frame, regs, order
+// non-matching: regs, sched
 void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
                                               s32 a7, s32 a8, s32 a9) {
     CFieldContext *g = a2;
@@ -1212,11 +1212,11 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020
             mUnk_08->func_ov002_0210026c(g->mUnk_1df4, &u, a7, d, a9);
             mUnk_08->func_v11();
         } else {
-            mUnk_4c = *p;
             h += a5 * d;
             if (h > a4) {
                 h = a4;
             }
+            mUnk_4c = *p;
             mUnk_08->mUnk_7f8 = h;
 
             struct Unk020031ac *q = mUnk_08->func_v11();
