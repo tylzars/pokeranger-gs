@@ -43,4 +43,3 @@ void CActorG2dCell::func_v2(IDrawableListener *a1, s32 a2) {}
 void CActorG2dCell::func_v3(s32 a1) {}
 
 CActorG2dCell::~CActorG2dCell() {}
-

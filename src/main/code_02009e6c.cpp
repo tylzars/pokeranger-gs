@@ -598,5 +598,5 @@ void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2) {
 }
 
 s32 (*data_020a227c[8])(struct UnkS32x8 *, struct Unk02009e6c *) = {func_0200a084, func_0200a124, func_0200a1bc,
-                                func_0200a324, func_0200a46c, func_0200a504,
-                                func_0200a59c, func_0200a6e4};
+                                                                    func_0200a324, func_0200a46c, func_0200a504,
+                                                                    func_0200a59c, func_0200a6e4};

@@ -563,4 +563,3 @@ s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct UnkS32x2 *a2) {
 CEnvEffectStormSmoke::~CEnvEffectStormSmoke() {}
 
 typedef s32 (*FN)(...);
-

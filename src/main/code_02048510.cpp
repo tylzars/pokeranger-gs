@@ -483,7 +483,7 @@ void CCommuWireless::func_v4() {
                 case 1:
                     func_0204a998(func_02049728());
                     if (WM_SetLifeTime((WirelessMessageCallback) func_02049360, (u32) 0xffff, (u32) 0x14, (u32) 5,
-                                             (u16) 0x14) == 2) {
+                                       (u16) 0x14) == 2) {
                         data_020b99f0 = 2;
                         return;
                     }

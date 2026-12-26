@@ -191,8 +191,7 @@ void CEnvEffMassEmitter::func_v29() {
     struct Unk020398bcC *q = mUnk_428;
     mUnk_418 = q;
     for (s32 i = 0; i < mUnk_3ec; i++) {
-        (this->*((Pmf6ee8 *) data_020a4238)[q->mUnk_41])(&mUnk_418[i],
-                                                                     &mUnk_41c[i]);
+        (this->*((Pmf6ee8 *) data_020a4238)[q->mUnk_41])(&mUnk_418[i], &mUnk_41c[i]);
         q++;
         p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_58.mUnk_00.mUnk_0c) >> 12);
         p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_58.mUnk_00.mUnk_10) >> 12);

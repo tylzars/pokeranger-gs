@@ -230,7 +230,7 @@ void func_0200e418(s32 a0, s32 (*a1)(s32, void **, void **)) {
     if (!data_020b4d88.mUnk_08) {
         v1 = func_02001154();
         func_0200113c(0);
-        data_020b4d88.mUnk_08 = (s32 (**)(s32, void **, void **)) func_020010ec(4, 4);
+        data_020b4d88.mUnk_08 = (s32(**)(s32, void **, void **)) func_020010ec(4, 4);
         func_0200113c(v1);
     }
     *data_020b4d88.mUnk_08 = a1;

@@ -47,7 +47,6 @@ struct Unk020268d4 : public Unk020270cc {
     }
 };
 
-
 struct Unk02030fe4 {
     s32 func_02031148();
     /* 0 */ u8 pad_00[0x1];
@@ -123,4 +122,3 @@ public:
     /* 1c4 */ struct Unk02030ad0B mUnk_1c4;
     /* 1d0 */ struct Unk02031304 mUnk_1d0;
 };
-

@@ -52,7 +52,6 @@
 #include "ov003/code_0210cff4.h"
 #include "main/code_02012214.h"
 
-
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                          0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 s32 data_020a8360[168] = {
@@ -104,8 +103,8 @@ s32 CCaptureStylerLine::func_02052954(struct Unk020031ac *a1) {
     return 1;
 }
 
-void CCaptureStylerLine::func_02052988(Unk020031ac *a1) {
-    func_02052910(a1, CLineBase::mUnk_08 - 1);
+void CLineBase::func_02052988(Unk020031ac *a1) {
+    func_02052910(a1, mUnk_08 - 1);
 }
 
 s32 CLineBase::func_v7() {

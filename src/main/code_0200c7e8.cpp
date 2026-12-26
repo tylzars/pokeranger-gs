@@ -285,4 +285,3 @@ void Unk0200cdd8::func_0200cdec() {
 void Unk0200cdd8::func_0200ce0c(s32 a1) {
     MI_SendGXCommand(3, mUnk_14 + a1, mUnk_1c - (a1 << 2));
 }
-

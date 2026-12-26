@@ -161,8 +161,7 @@ void CSkyEnvEffect::func_v3() {
     mUnk_148.mUnk_28 = (FX_SinCosTable_)[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
     mUnk_1e0->func_ov003_021007a8((Vec3 *) &mUnk_1e4, (s32 *) sp10, (s32 *) spc);
     mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), v4, v5, 1);
-    ((Unkov003_0210f5f0 *) &mUnk_1f4)
-        ->func_ov003_0210f5f0(*(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(), v4, 0);
+    ((Unkov003_0210f5f0 *) &mUnk_1f4)->func_ov003_0210f5f0(*(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(), v4, 0);
     data_020ab4a0.func_0200ce9c(&mUnk_1f4);
 }
 

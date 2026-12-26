@@ -179,5 +179,4 @@ void CSkyDirectionActor::func_ov003_0210ba50() {
 
 CSkyDirectionActor::~CSkyDirectionActor() {}
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
- Unkov003_0210bb3cE;
+typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;

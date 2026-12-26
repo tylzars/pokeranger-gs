@@ -12,7 +12,6 @@
 #include "main/code_02012314.h"
 #include "main/code_02012214.h"
 
-
 struct Unk02063814Z;
 struct Unk01ff8050B;
 struct Unk0200da64C;
@@ -421,7 +420,6 @@ struct Unkov003_020f1a0c {
     /* 45 */ s8 mUnk_45;
     /* 46 */ s8 mUnk_46;
 };
-
 
 struct Unk020643f0;
 struct Unk02063f00Z;

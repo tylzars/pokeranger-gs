@@ -114,8 +114,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                 }
                 ((struct Unk02013018Y *) n)
                     ->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00,
-                                    (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0,
-                                    &v->mUnk_10, w, &t);
+                                    (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0, &v->mUnk_10, w, &t);
                 r += u + sizeof(CActorDLCell);
                 v->mUnk_30 = t;
                 v->mUnk_34 = (a5 & 0x20) != 0;
@@ -128,8 +127,8 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                     }
                     m = a6[c[i].mUnk_04];
                     ((struct Unk02013018Y *) n)
-                        ->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0,
-                                        &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
+                        ->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10,
+                                        (a5 & 8) && f[k2] != 0, &t);
                     r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
                     v->mUnk_34 = 1;

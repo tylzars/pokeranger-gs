@@ -62,4 +62,3 @@ void CActorDLCell::func_v2(IDrawableListener *a1, s32 a2) {
 void CActorDLCell::func_v3(s32 a1) {
     mUnk_10.func_02013568((struct Unk02013568Y *) a1, this, mUnk_34);
 }
-

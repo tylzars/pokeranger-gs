@@ -214,10 +214,8 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
 
     if ((u32) mUnk_c08 >= 2) {
         for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
-            v5 = FX_Atan2Idx(mUnk_0c[v4 + 1].mUnk_04 -
-                                 mUnk_0c[v4].mUnk_04,
-                             mUnk_0c[v4 + 1].mUnk_00 -
-                                 mUnk_0c[v4].mUnk_00);
+            v5 = FX_Atan2Idx(mUnk_0c[v4 + 1].mUnk_04 - mUnk_0c[v4].mUnk_04,
+                             mUnk_0c[v4 + 1].mUnk_00 - mUnk_0c[v4].mUnk_00);
             v1[v4].mUnk_00 = FX_SinCosTable_[(v5 >> 4) * 2];
             v1[v4].mUnk_04 = FX_SinCosTable_[(v5 >> 4) * 2 + 1];
         }
@@ -233,11 +231,9 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         v8 = v1[0].mUnk_00;
         v9 = v1[0].mUnk_04;
         func_0203ed84_inline6(0x20000 >> 8, 0);
-        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc,
-                              (mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
+        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
         func_0203ed84_inline6(0, 0);
-        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc,
-                              (mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
+        func_0203ed84_inline3((mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
         for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
             s32 idx = FX_Atan2Idx(v1[v4].mUnk_04 + v1[v4 + 1].mUnk_04, v1[v4].mUnk_00 + v1[v4 + 1].mUnk_00) >> 4;
             s32 sin = FX_SinCosTable_[idx * 2];
@@ -246,11 +242,9 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
             s32 dy = sin * 4;
             v6 = (v4 & 0x1f) << 12;
             func_0203ed84_inline6(0x20000 >> 8, v6 >> 8);
-            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc,
-                                  (mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
+            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
             func_0203ed84_inline6(0, v6 >> 8);
-            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc,
-                                  (mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
+            func_0203ed84_inline3((mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
         }
         reg_G3_END_VTXS = 0;
     }
@@ -298,10 +292,8 @@ void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
         return;
     }
     for (; v3 < (u32) mUnk_c08; v3++) {
-        func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2] =
-            mUnk_0c[v3].mUnk_00 >> 0xc;
-        func_0205c3a4_inline7()
-            ->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
+        func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2] = mUnk_0c[v3].mUnk_00 >> 0xc;
+        func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
     }
 }
 

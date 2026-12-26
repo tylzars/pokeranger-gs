@@ -819,7 +819,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         s32 mUnk_08;
         s32 mUnk_0c;
     } b0;
-    struct UnkS32x2 b1;
+    Unk020031ac b1;
     struct UnkS32x2 b2;
     s32 v1;
     s32 v2;
@@ -831,7 +831,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         func_v4(a1, a2);
         return 1;
     }
-    func_02052988((Unk020031ac *) &b1);
+    func_02052988(&b1);
     b0.mUnk_00 = b1.mUnk_00;
     b0.mUnk_08 = a1;
     b0.mUnk_0c = a2;
@@ -847,7 +847,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         mUnk_60->func_02052954((Unk020031ac *) &b2);
         func_v4(b2.mUnk_00, b2.mUnk_04);
     }
-    func_02052988((Unk020031ac *) &b1);
+    func_02052988(&b1);
     v1 = ABS(a1 - b1.mUnk_00);
     v2 = ABS(a2 - b1.mUnk_04);
     if (MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2) >= 0x40000) {
@@ -867,7 +867,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
                         mUnk_60 = 0;
                     }
                 }
-                func_02052988((Unk020031ac *) &b1);
+                func_02052988(&b1);
                 func_v4(b1.mUnk_00 + stepX, b1.mUnk_04 + stepY);
             }
         }

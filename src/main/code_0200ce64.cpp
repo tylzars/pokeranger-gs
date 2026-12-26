@@ -53,8 +53,6 @@
 CRenderer data_020ab4a0;
 Unk0200d07c data_020ab48c;
 
-
-
 void CRenderer::func_0200ce64() {
     mUnk_14 = (struct Unk0200d0a8 *) &data_020ab48c;
     mUnk_0c = 1;

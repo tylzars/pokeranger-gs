@@ -72,8 +72,8 @@ struct Unk02002ea8Z {
     };
     /* 014 */ union {
         MIUncompContextLZ mLz;
-        MIUncompContextHuffman mHuffman;
-        MIUncompContextRL mRl;
+        HuffmanDecompressionState mHuffman;
+        RunLengthDecompressionState mRl;
     } mContext;
     /* 230 */ s32 mUnk_230;
 };

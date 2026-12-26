@@ -21,6 +21,7 @@ public:
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a1);
     s32 func_02052910(Unk020031ac *a1, s32 a2);
+    void func_02052988(Unk020031ac *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

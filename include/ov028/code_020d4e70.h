@@ -29,9 +29,7 @@ struct Unkov028_020d59a0Z {
 
 class CDemoTextureDataManage {
 public:
-    CDemoTextureDataManage()
-        : mUnk_04(0), mUnk_08(0) {
-    }
+    CDemoTextureDataManage() : mUnk_04(0), mUnk_08(0) {}
     virtual ~CDemoTextureDataManage();
     void func_ov028_020d576c(s32 a1);
     void func_ov028_020d57a4();

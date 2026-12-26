@@ -220,7 +220,6 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     return 0;
 }
 
-
 s32 func_020646d4(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
@@ -470,8 +469,7 @@ s32 func_02064af0(struct UnkS32x5 *a0) {
 }
 
 s32 func_02064b6c(struct UnkS32x5 *a0) {
-    (((&data_020c15a8)))
-        ->func_020634f4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
+    (((&data_020c15a8)))->func_020634f4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
     return 0;
 }
 
