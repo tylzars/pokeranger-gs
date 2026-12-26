@@ -446,7 +446,7 @@ struct Unkov003_0211de30 *CCaptureContext::func_v20() {
 void CCaptureContext::Term() {
     struct Unkov003_020f8eacT *v2;
     UnkStruct_020d5304 *v3;
-    s32 v5;
+    CCapturePokemon *v5;
 
     mUnk_cc.func_02041adc();
     data_020b617c.func_0202215c();
@@ -483,9 +483,9 @@ void CCaptureContext::Term() {
     data_ov003_0211e230->func_ov003_020e472c();
     data_ov003_0211e22c->func_02012868();
     if (func_ov003_020d4088() == 0) {
-        v5 = (s32) data_ov003_02122164;
+        v5 = data_ov003_02122164;
         if (v5 != 0) {
-            delete[] (CCapturePokemon *) v5;
+            delete[] v5;
             data_ov003_02122164 = 0;
         }
         data_ov003_02122160 = 0;

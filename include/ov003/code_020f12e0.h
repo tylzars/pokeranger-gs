@@ -16,10 +16,8 @@ struct Unk01ff8050B;
 struct Unk0204f71c;
 class CCapturePokemon;
 class CCapturePokemon;
-struct Unkov003_020f0fa4Z;
 struct Unkov003_020f26f4B;
 struct Unkov003_020f0b38F;
-struct Unkov003_020f147c;
 class CCaptureActorDataManage;
 
 struct Unkov003_020f0b38F {

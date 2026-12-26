@@ -213,7 +213,7 @@ void func_ov003_020f8508(Unkov003_020f8508_2 *a0, s32 a1, UnkStruct_020edb9cD *a
     a0->mUnk_2c38->mUnk_0c[a1] = v2->mUnk_02;
 }
 
-void Unkov003_020f8508::func_ov003_020f8588() {
+void CCapturePokemon::func_ov003_020f8588() {
     struct Unkov003_0211c0b4 *v1;
     s32 v2;
 

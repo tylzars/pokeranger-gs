@@ -30,6 +30,8 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02003060.h"
 #include "ov003/code_020f88bc.h"
+#include "ov003/code_020f26f4.h"
+#include "ov003/code_020f26f4.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020f3408.h"
@@ -459,7 +461,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->func_v2(1);
     a->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
-    c = data_020bd37c.func_0205f25c(((struct Unkov003_020f0fa4Z *) b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
+    c = data_020bd37c.func_0205f25c(((CCapturePokemon *) b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
     g = &data_020aa770;
     h = &data_020b797c.mUnk_13c;
     d = g->func_0200918c(0x1000000, h->mUnk_18);
@@ -577,9 +579,9 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     s32 i = 0;
     if (d > 0) {
         for (; i < d; i++) {
-            struct Unkov003_020f0fa4Z *e = (struct Unkov003_020f0fa4Z *) c->func_02012dd0(i);
-            struct Unkov003_020f752cZ *f = e->mUnk_248;
-            struct Unkov003_020f0fa4ZB *g = e->mUnk_24c;
+            CCapturePokemon *e = (CCapturePokemon *) c->func_02012dd0(i);
+            Unkov003_020f26f4B *f = e->mUnk_248;
+            Unkov003_020f26f4C *g = e->mUnk_24c;
             CActor *k;
             s32 h;
 
