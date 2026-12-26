@@ -88,10 +88,13 @@ static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 c
     f->mUnk_00 = value;
     f->mUnk_04 = count;
     f->mUnk_08 = addr;
-    f->mUnk_0c = half ? f->mUnk_08 + (count << 2) : 0;
+    if (half) {
+        f->mUnk_0c = f->mUnk_08 + (count << 2);
+    } else {
+        f->mUnk_0c = 0;
+    }
 }
 
-// non-matching: regs, sched
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9) {
     struct Unk0200fbccG *entries = a2->mUnk_1c;
