@@ -162,15 +162,13 @@ void CMultiPlayMenuScene::func_v17() {
     func_02009e60(&b28);
 }
 
-// non-matching: size, frame
 void CMultiPlayMenuScene::func_v18() {
     UnkS32x8 sp1c;
     struct Unk02009e6c sp0;
 
     func_02009e34(&sp1c);
     func_02009e64(&sp1c, 4);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
@@ -178,8 +176,7 @@ void CMultiPlayMenuScene::func_v18() {
     sp0.mUnk_10 = 0;
     func_02009e6c(&sp1c, &sp0);
     func_02009e64(&sp1c, 5);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
@@ -188,17 +185,15 @@ void CMultiPlayMenuScene::func_v18() {
     func_02009e6c(&sp1c, &sp0);
     func_02009e64(&sp1c, 6);
     sp0.func_02009e6c_inline();
+    sp0.mUnk_10 = 0;
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
     sp0.mUnk_10 = 0;
     func_02009e6c(&sp1c, &sp0);
     func_02009e64(&sp1c, 7);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 3;
