@@ -116,13 +116,12 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
 
 void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
     s32 a1 = (s32) p1;
-    s32 a2 = p2;
     CActorManage *v1;
     u8 sp4[12];
 
-    ProcMain((Unkov003_020fc174B *) a1, a2, data_ov003_0211e234, (u8 *) sp4);
+    ProcMain((Unkov003_020fc174B *) a1, p2, data_ov003_0211e234, (u8 *) sp4);
     v1 = &mUnk_1c;
-    v1->func_v6(a2);
+    v1->func_v6(p2);
 }
 
 Unkov003_020fbf78 data_ov003_021227ac;

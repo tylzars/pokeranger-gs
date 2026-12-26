@@ -127,7 +127,6 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
 }
 
 void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
-    CWaterContext *a1 = param_1;
     s32 v1;
     s32 v2;
 
@@ -154,8 +153,8 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
             if (data_020b61b0.func_02022664(0) != 0) {
                 return;
             }
-            if (a1->mUnk_1858 < 0) {
-                a1->mUnk_1858 = 0x39;
+            if (param_1->mUnk_1858 < 0) {
+                param_1->mUnk_1858 = 0x39;
             }
             break;
     }

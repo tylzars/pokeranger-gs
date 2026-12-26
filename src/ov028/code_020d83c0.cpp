@@ -82,18 +82,17 @@
 CDemoLogoState::CDemoLogoState() {}
 
 void CDemoLogoState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
     s32 v1;
 
     func_ov028_020d8798(1, 0x2566, 0);
     func_ov028_020d8798(1, 0x2563, 1);
     *(vu16 *) 0x5000000 = 0x7fff;
-    a1->mUnk_65c = 0;
-    a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
+    param_1->mUnk_65c = 0;
+    param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
     GXS_SetVisiblePlane(0x2);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
-    func_ov028_020d2924(a1, 1, 0, 1);
+    func_ov028_020d2924(param_1, 1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
     data_020b61b0.func_020224f0(0, 0x1e, v1);
     data_020b61b0.func_020224f0(1, 0x1e, v1);

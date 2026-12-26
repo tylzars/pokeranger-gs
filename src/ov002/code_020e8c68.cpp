@@ -66,11 +66,10 @@ static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, co
 }
 
 void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
-    CFieldContext *p1 = a1;
     struct UnkS32x2 sp8;
 
-    if (p1->func_v11(-1)->mUnk_7f4 == 3) {
-        CFieldPlayer *v1 = (p1->func_v11(-1));
+    if (a1->func_v11(-1)->mUnk_7f4 == 3) {
+        CFieldPlayer *v1 = (a1->func_v11(-1));
         const Unk020031ac &off = *(const Unk020031ac *) &v1->mUnk_834.mUnk_00;
         Unk020031ac *v2 = (v1->func_v11());
         AddPos((struct Unk020031ac *) &sp8, *(const struct Unk020031ac *) v2, off);
@@ -78,9 +77,9 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
             v1->mUnk_7f8 = 0xe00;
         }
         if (v1->func_020109d8(v1->mUnk_84c) != 0) {
-            v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, v1->mUnk_84c, 1, 1);
+            v1->func_ov002_0210026c(a1->mUnk_1df4, (Unk020031ac *) &sp8, v1->mUnk_84c, 1, 1);
         } else {
-            v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, 1, 1, 1);
+            v1->func_ov002_0210026c(a1->mUnk_1df4, (Unk020031ac *) &sp8, 1, 1, 1);
         }
         v1->mUnk_7f4 = 3;
     }
@@ -90,15 +89,15 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     if (data_020b61b0.func_02022664(1) != 0) {
         return;
     }
-    if (p1->mUnk_22b8 == 1 || (p1->func_v11(-1)->mUnk_83c == 2 &&
+    if (a1->mUnk_22b8 == 1 || (a1->func_v11(-1)->mUnk_83c == 2 &&
                                (u32) (((s32 *) data_020bd32c.mUnk_00)[data_020bd32c.mUnk_04] << 0x18) >> 0x1f != 0)) {
-        p1->func_ov002_020d8568((char *) "sGameOverSea", 1, 0);
+        a1->func_ov002_020d8568((char *) "sGameOverSea", 1, 0);
     } else {
-        func_ov002_0210107c(p1->func_v11(-1));
-        p1->func_ov002_020d8568((char *) "sGameOver", 1, 1);
+        func_ov002_0210107c(a1->func_v11(-1));
+        a1->func_ov002_020d8568((char *) "sGameOver", 1, 1);
     }
-    p1->mUnk_1f18 = 7;
-    p1->mUnk_1f1c = 0;
+    a1->mUnk_1f18 = 7;
+    a1->mUnk_1f1c = 0;
 }
 
 void CFieldToGameOverState::func_v3() {}

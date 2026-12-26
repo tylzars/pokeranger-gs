@@ -202,7 +202,6 @@ CTouchPanelDirect::~CTouchPanelDirect() {
 
 s32 CTouchPanelDirect::func_v3(struct UnkU16x4 *a1) {
     CTouchPanelDirect *a0 = this;
-    UnkU16x4 *b1 = a1;
     struct UnkU16x4 *v1 __attribute__((aligned(4)));
     s32 v2;
     struct UnkU16x4 sp0;
@@ -217,29 +216,29 @@ s32 CTouchPanelDirect::func_v3(struct UnkU16x4 *a1) {
             do {
                 TP_RequestSamplingAsync();
             } while (TP_WaitRawResult((TPData *) v1) != 0);
-            TP_GetCalibratedPoint((TPData *) b1, (const TPData *) &sp0);
+            TP_GetCalibratedPoint((TPData *) a1, (const TPData *) &sp0);
         } else {
-            b1->mUnk_00 = 0;
-            b1->mUnk_02 = 0;
-            b1->mUnk_04 = 0;
-            b1->mUnk_06 = 3;
+            a1->mUnk_00 = 0;
+            a1->mUnk_02 = 0;
+            a1->mUnk_04 = 0;
+            a1->mUnk_06 = 3;
         }
     } else {
-        b1->mUnk_00 = 0;
-        b1->mUnk_02 = 0;
-        b1->mUnk_06 = 0;
-        b1->mUnk_04 = 0;
+        a1->mUnk_00 = 0;
+        a1->mUnk_02 = 0;
+        a1->mUnk_06 = 0;
+        a1->mUnk_04 = 0;
         a0->mUnk_40 = a0->mUnk_40 ^ 1;
         if (a0->mUnk_8c != 0 && PM_GetLCDPower() == 1) {
             v2 = a0->mUnk_40;
             if (a0->mUnk_38[v2] != 0) {
-                b1->mUnk_00 = a0->mUnk_18[v2][0].mUnk_00;
-                b1->mUnk_02 = a0->mUnk_18[a0->mUnk_40][0].mUnk_02;
-                b1->mUnk_06 = 0;
-                b1->mUnk_04 = 1;
+                a1->mUnk_00 = a0->mUnk_18[v2][0].mUnk_00;
+                a1->mUnk_02 = a0->mUnk_18[a0->mUnk_40][0].mUnk_02;
+                a1->mUnk_06 = 0;
+                a1->mUnk_04 = 1;
             }
         } else {
-            b1->mUnk_06 = 3;
+            a1->mUnk_06 = 3;
             a0->mUnk_38[a0->mUnk_40] = 0;
         }
         a0->mUnk_8c = 0;
@@ -316,11 +315,10 @@ CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
 s32 CTouchPanelEmulator::func_v3(struct UnkU16x4 *a1) {
     CTouchPanelEmulator *a0 = this;
-    UnkU16x4 *b1 = a1;
-    b1->mUnk_00 = a0->mUnk_42;
-    b1->mUnk_02 = a0->mUnk_44;
-    b1->mUnk_04 = a0->mUnk_46;
-    b1->mUnk_06 = a0->mUnk_48;
+    a1->mUnk_00 = a0->mUnk_42;
+    a1->mUnk_02 = a0->mUnk_44;
+    a1->mUnk_04 = a0->mUnk_46;
+    a1->mUnk_06 = a0->mUnk_48;
     return 1;
 }
 

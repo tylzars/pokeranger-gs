@@ -203,7 +203,6 @@ void CEnvEffectMorpthPrimTri::func_v9() {
 s32 func_0203d128(...);
 
 void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
-    u32 b1 = a1;
     u16 v1;
     s32 v2;
     s32 *v3;
@@ -211,7 +210,7 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     s32 v5;
     s32 v6;
 
-    CEnvEffectPrimTri::func_v8(b1);
+    CEnvEffectPrimTri::func_v8(a1);
     if (mUnk_1e8 == 1) {
         v1 = mUnk_154.mUnk_2a;
         v2 = mUnk_154.mUnk_64 - 1;
@@ -222,7 +221,7 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
         mUnk_100 = (s32) ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
     }
     v5 = 1;
-    if (b1 < 2 && (mUnk_1e4 & 1) != 0) {
+    if (a1 < 2 && (mUnk_1e4 & 1) != 0) {
         v5 = 0;
     }
     if (v5 == 1) {

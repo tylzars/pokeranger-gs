@@ -342,11 +342,10 @@ void UnkStruct_020287f4::func_020232c8(s32 a1) {
     s32 v23;
 
     v1 = 0;
-    s32 v2 = a1;
     data_020b6d0c = 1;
     while (v1 < 0x20) {
         if (o->mUnk_00[v1]) {
-            o->mUnk_00[v1]->func_v8(v2);
+            o->mUnk_00[v1]->func_v8(a1);
             if (o->mUnk_00[v1]->func_v22() == 1) {
                 o->mUnk_00[v1]->func_v9();
                 if (o->mUnk_00[v1]) {
@@ -366,16 +365,16 @@ void UnkStruct_020287f4::func_020232c8(s32 a1) {
         v1++;
     }
     if (o->mUnk_7ed == 0) {
-        v9 = v2;
+        v9 = a1;
     } else if (o->mUnk_7ec == 0) {
         v9 = 0;
     } else {
-        v9 = v2;
+        v9 = a1;
     }
     for (v10 = 0; v10 < 0x14; v10++) {
         v11 = o->mUnk_444[v10];
         if (v11 != 0) {
-            o->mUnk_3f4[v10]->func_v7(v11 == 0x10c ? v9 : v2);
+            o->mUnk_3f4[v10]->func_v7(v11 == 0x10c ? v9 : a1);
             if (o->mUnk_3f4[v10]->func_v13() == 1) {
                 o->mUnk_3f4[v10]->func_v17();
                 o->mUnk_444[v10] = 0;
@@ -383,7 +382,7 @@ void UnkStruct_020287f4::func_020232c8(s32 a1) {
         }
         v15 = o->mUnk_3a0[v10];
         if (v15) {
-            v15->func_v7(v2);
+            v15->func_v7(a1);
         }
     }
     s32 *v16 = o->mUnk_250;
@@ -391,7 +390,7 @@ void UnkStruct_020287f4::func_020232c8(s32 a1) {
         v18 = *v16;
         if (v18 != 0) {
             if (o->mUnk_100[i]) {
-                o->mUnk_100[i]->func_v8(v18 == 0x10b ? v9 : v2);
+                o->mUnk_100[i]->func_v8(v18 == 0x10b ? v9 : a1);
                 v20 = o->mUnk_100[i];
                 if (v20->func_v22() == 1) {
                     struct Unk020232c8D *v21 = (struct Unk020232c8D *) o->mUnk_100[i];

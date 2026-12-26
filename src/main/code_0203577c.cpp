@@ -185,7 +185,6 @@ void CEnvEffectVolcano::func_v29() {
 }
 
 void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk02035dcc_2 *v3;
     s32 v2;
@@ -195,7 +194,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
     s32 v7;
     IDrawableListener *v8;
 
-    v1 = p1;
+    v1 = a1;
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         v2 = 0;
         G3_MtxMode(3);

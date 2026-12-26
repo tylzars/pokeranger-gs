@@ -701,9 +701,8 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
 }
 
 void CFieldActor::func_v20(struct Unk02010a20T *param_1) {
-    Unk02010a20T *a1 = param_1;
 
-    CActor::func_v20(a1);
+    CActor::func_v20(param_1);
     if (!mUnk_5e0.mUnk_04_0) {
         return;
     }
@@ -756,12 +755,11 @@ void CFieldActor::func_v9(s32 a1, s32 a2) {
 }
 
 void CFieldActor::func_v10(struct Unk020031ac *param_1) {
-    Unk020031ac *a1 = param_1;
     s32 v1;
     s32 v2;
 
-    v2 = a1->mUnk_04;
-    v1 = a1->mUnk_00;
+    v2 = param_1->mUnk_04;
+    v1 = param_1->mUnk_00;
     mUnk_b0.mUnk_00 = 0;
     mUnk_b0.mUnk_04.mUnk_00 = v1;
     mUnk_b0.mUnk_04.mUnk_04 = v2;

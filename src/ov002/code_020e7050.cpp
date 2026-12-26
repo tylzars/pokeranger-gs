@@ -69,7 +69,6 @@
 #include "ov002/code_021006d4.h"
 
 void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
-    CFieldContext *a1 = param_1;
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
@@ -91,7 +90,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
             v3++;
         } while (v3 < v1->func_0205cbb4(0));
     }
-    a1->mUnk_1f64 = 0x4bac7;
+    param_1->mUnk_1f64 = 0x4bac7;
     mUnk_04 = 2;
     if (v2 != 0) {
         mUnk_70 = 0;

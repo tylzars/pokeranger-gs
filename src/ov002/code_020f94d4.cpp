@@ -342,12 +342,11 @@ extern class Unkov002_020e8ef8 data_ov002_02129248;
 extern class Unkov002_020e8ef8 data_ov002_02129248;
 
 void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
-    Unk02010668 *p6 = a6;
     CFieldPokemon *a0 = this;
     struct UnkS32x2 sp0;
 
     a0->func_v9(a1, a2);
-    a0->func_02010668(p6, 0);
+    a0->func_02010668(a6, 0);
     a0->func_v6();
     a0->func_v5(a7, 0);
     a0->func_02010968(a3);
@@ -390,20 +389,19 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
 }
 
 s32 func_ov002_020f9ff8(CFieldPokemon *p0) {
-    CFieldPokemon *a0 = p0;
     s32 v1;
     CFieldCompanionState *v2;
 
-    v1 = a0->mUnk_85e;
+    v1 = p0->mUnk_85e;
     if (v1 != 0) {
-        a0->mUnk_85e = 0;
+        p0->mUnk_85e = 0;
         func_ov002_020fa070((s32) p0, (s32) 0);
-        v2 = a0->mUnk_804;
+        v2 = p0->mUnk_804;
         if (v2) {
             v2->func_v8();
         }
-        a0->func_v5(1, 0);
-        a0->mUnk_b0.func_020139a0_inline();
+        p0->func_v5(1, 0);
+        p0->mUnk_b0.func_020139a0_inline();
         return 1;
     }
     func_ov002_020fa070((s32) p0, (s32) v1);

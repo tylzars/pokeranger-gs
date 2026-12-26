@@ -39,23 +39,22 @@ typedef s32 (*FN)(...);
 CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
 void CEnvEffectVolcanoFilter::func_v7(struct Unk02033348B *a1) {
-    Unk02033348B *b1 = a1;
     s32 v1;
 
-    mUnk_e8 = b1->mUnk_24;
-    mUnk_7c = b1->mUnk_28;
-    mUnk_14c = b1->mUnk_2c;
-    mUnk_150 = b1->mUnk_30;
-    mUnk_a8.mUnk_20 = b1->mUnk_34;
-    v1 = b1->mUnk_20;
+    mUnk_e8 = a1->mUnk_24;
+    mUnk_7c = a1->mUnk_28;
+    mUnk_14c = a1->mUnk_2c;
+    mUnk_150 = a1->mUnk_30;
+    mUnk_a8.mUnk_20 = a1->mUnk_34;
+    v1 = a1->mUnk_20;
     mUnk_9c = mUnk_a8.mUnk_18 = v1;
-    CEnvEffectFilterBase::func_v28(b1);
+    CEnvEffectFilterBase::func_v28(a1);
     mUnk_a8.mUnk_08 = 3;
     mUnk_a8.mUnk_0c = 0;
     func_020292c4(&mUnk_a8);
     mUnk_148 = 0;
-    mUnk_14c = b1->mUnk_2c;
-    mUnk_150 = b1->mUnk_30;
+    mUnk_14c = a1->mUnk_2c;
+    mUnk_150 = a1->mUnk_30;
     this->CEnvEffectBase::func_v18(1, -1);
 }
 

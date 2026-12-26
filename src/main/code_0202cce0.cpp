@@ -203,7 +203,6 @@ void CEnvEffectRain::func_v29() {
 }
 
 void CEnvEffectRain::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     Unk0202b3ecA *v2;
     u32 v4;
@@ -218,7 +217,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
     s32 v13;
     IDrawableListener *v14;
 
-    v1 = p1;
+    v1 = a1;
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         G3_MtxMode(3);
         G3_Identity();

@@ -84,7 +84,6 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
 struct Unk02008fb8B;
 
 void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
-    struct CWaterContext *p1 = a1;
     CTouchPanel *v1;
     s32 v2;
     s32 v3;
@@ -115,7 +114,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
         case 3:
             if (v1->mUnk_0c != 0) {
                 data_020b617c.func_0202208c(4);
-                if (p1->mUnk_185c != 0) {
+                if (a1->mUnk_185c != 0) {
                     mUnk_04 = 5;
                 } else {
                     mUnk_274 = 0;
@@ -141,12 +140,12 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             break;
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
-                if (p1->mUnk_185c == 0) {
+                if (a1->mUnk_185c == 0) {
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
                     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
-                    p1->mUnk_1850 = 2;
-                } else if (p1->mUnk_1858 < 0) {
-                    p1->mUnk_1858 = 0x1a;
+                    a1->mUnk_1850 = 2;
+                } else if (a1->mUnk_1858 < 0) {
+                    a1->mUnk_1858 = 0x1a;
                 }
             }
             break;

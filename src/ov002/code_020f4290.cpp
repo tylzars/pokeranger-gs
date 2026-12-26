@@ -590,8 +590,7 @@ static inline u8 func_ov002_020f51d0_inline1(s32 a1) {
 }
 
 static inline u8 func_ov002_020f51d0_inline2(s32 a1) {
-    s32 v1 = a1;
-    u8 *v2 = data_020b874c.mUnk_12c[v1].mUnk_21a.mUnk_02;
+    u8 *v2 = data_020b874c.mUnk_12c[a1].mUnk_21a.mUnk_02;
 
     return v2[1];
 }

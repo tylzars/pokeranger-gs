@@ -178,12 +178,11 @@ struct Unk02063a30 {
 CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {
-    s32 b1 = a1;
     struct UnkU16x4 *v1;
     s32 v2;
     u32 v3;
 
-    CTutorialObject::func_v2(b1);
+    CTutorialObject::func_v2(a1);
     v1 = (struct UnkU16x4 *) &gGameData.mUnk_94.mUnk_42;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;

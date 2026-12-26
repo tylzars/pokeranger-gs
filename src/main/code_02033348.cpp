@@ -354,13 +354,12 @@ extern const u8 data_0209c0e6[];
 
 void CEnvEffectPrimTri::func_v23(s32 a1) {
     CEnvEffectPrimTri *a0 = this;
-    s32 b1 = a1;
     if (a0->mUnk_e8 != 5) {
         return;
     }
     func_02030dc8((struct Unk0209bdb8 *) data_0209c0e6, &a0->mUnk_148);
     a0->CEnvEffectBase::func_v18(1, -1);
-    a0->mUnk_74 = b1;
+    a0->mUnk_74 = a1;
     a0->mUnk_e8 = 6;
 }
 

@@ -82,11 +82,10 @@ void CCommuContext::func_v38(s32 a1) {
 }
 
 void CCommuFieldState::func_v4(CFieldContext *param_1) {
-    CFieldContext *a1 = param_1;
     CFieldPlayer *v1;
 
-    this->CFieldNormalStateBase::func_v4(a1);
-    v1 = a1->func_v11(-1);
+    this->CFieldNormalStateBase::func_v4(param_1);
+    v1 = param_1->func_v11(-1);
     v1->func_v35();
 }
 

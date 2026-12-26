@@ -57,13 +57,12 @@ CFieldMenuState data_ov002_0212901c;
 CFieldMenuState::CFieldMenuState() {}
 
 void CFieldMenuState::func_v0(CFieldContext *param_1) {
-    CFieldContext *a1 = param_1;
-    a1->mUnk_1f48->mUnk_18 = 0;
+    param_1->mUnk_1f48->mUnk_18 = 0;
     data_020b61b0.func_02022538(0, 0x1e, 1);
     if (data_020b61b0.func_02022580(1) != 1) {
         data_020b61b0.func_02022538(1, 0x1e, 1);
     }
-    a1->mUnk_1f64 = 0x82aaa;
+    param_1->mUnk_1f64 = 0x82aaa;
 }
 
 void CFieldMenuState::func_v4(CFieldContext *param_1) {
@@ -72,7 +71,6 @@ void CFieldMenuState::func_v4(CFieldContext *param_1) {
 }
 
 void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
-    CFieldContext *a1 = param_1;
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
@@ -80,8 +78,8 @@ void CFieldMenuState::Proc(CFieldContext *param_1, s32 a2) {
         return;
     }
     data_020bd32c.func_0205c4b0(0, 0);
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x14;
+    if (param_1->mUnk_1f2c < 0) {
+        param_1->mUnk_1f2c = 0x14;
     }
 }
 

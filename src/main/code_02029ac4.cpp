@@ -543,12 +543,11 @@ static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
 }
 
 void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     s32 v5;
     IDrawableListener *v9;
 
-    v1 = p1;
+    v1 = a1;
     if (mUnk_1c != 0 && mUnk_108 && mUnk_f0 != 0) {
         for (v5 = 0; v5 < mUnk_f0; v5++) {
             struct Unk0202a830W *v8 = &mUnk_108[v5];

@@ -916,21 +916,20 @@ void func_ov003_02111408(CSkyEnemyObject *a0, Vec3 *a1, s32 a2) {
 }
 
 void func_ov003_02111480(CSkyEnemyObject *a0, Vec3 *a1, s32 a2, s32 a3) {
-    CSkyEnemyObject *s = a0;
-    s32 x = a1->x - s->func_v11()->mUnk_00;
-    s32 y = a1->y - s->func_v11()->mUnk_04;
+    s32 x = a1->x - a0->func_v11()->mUnk_00;
+    s32 y = a1->y - a0->func_v11()->mUnk_04;
 
-    s->mUnk_74c.x = s->func_v11()->mUnk_00 + (x >> 1);
-    s->mUnk_74c.y = s->func_v11()->mUnk_04 + (y >> 1);
-    s->mUnk_74c.z = s->mUnk_1dc.z;
-    s->mUnk_794 = func_02003108(x, y) >> 1;
-    s->mUnk_798 = a2;
-    s->mUnk_758.x = a1->x;
-    s->mUnk_758.y = a1->y;
-    s->mUnk_758.z = a1->z;
-    s->mUnk_764 = a3;
-    s->mUnk_768 = 0;
-    s->mUnk_1d4 = 0xc;
+    a0->mUnk_74c.x = a0->func_v11()->mUnk_00 + (x >> 1);
+    a0->mUnk_74c.y = a0->func_v11()->mUnk_04 + (y >> 1);
+    a0->mUnk_74c.z = a0->mUnk_1dc.z;
+    a0->mUnk_794 = func_02003108(x, y) >> 1;
+    a0->mUnk_798 = a2;
+    a0->mUnk_758.x = a1->x;
+    a0->mUnk_758.y = a1->y;
+    a0->mUnk_758.z = a1->z;
+    a0->mUnk_764 = a3;
+    a0->mUnk_768 = 0;
+    a0->mUnk_1d4 = 0xc;
 }
 
 class ScriptRunner;

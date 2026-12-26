@@ -340,8 +340,6 @@ struct Unkov002_020e9918X {
 };
 
 void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
-    struct Unkov002_020db5b4Y *p1 = a1;
-    struct Unkov002_020f7764Z *p2 = a2;
     struct Unkov002_020db5b4Y *v1;
     s32 v2;
     s32 v3;
@@ -358,12 +356,12 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
     if (mUnk_12c == 1) {
         return;
     }
-    v1 = p1;
+    v1 = a1;
     v2 = v1->mUnk_1f14;
     if (v2 == 1) {
         v3 = v1->mUnk_1f18;
         if (v3 == 0) {
-            v4 = p1->mUnk_22b8;
+            v4 = a1->mUnk_22b8;
             switch (v4) {
                 case 1:
                     v5 = 1;
@@ -379,43 +377,43 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
                     break;
             }
             if (v5 != 3) {
-                if (((CFieldContext *) p1)->func_v11(-1)->mUnk_7f4 != 0) {
-                    if (((CFieldContext *) p1)->func_v11(-1)->mUnk_7f4 == 1) {
+                if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 != 0) {
+                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 1) {
                         goto l57;
                     }
-                    if (((CFieldContext *) p1)->func_v11(-1)->mUnk_7f4 == 2) {
+                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
-                    if (((CFieldContext *) p1)->func_v11(-1)->mUnk_83c >= 0) {
-                        if (((CFieldContext *) p1)->func_v11(-1)->mUnk_870 == 0) {
+                    if (((CFieldContext *) a1)->func_v11(-1)->mUnk_83c >= 0) {
+                        if (((CFieldContext *) a1)->func_v11(-1)->mUnk_870 == 0) {
                             goto l74;
                         }
                     } else {
                     l74:;
-                        v6 = p2->mUnk_838->mUnk_30;
+                        v6 = a2->mUnk_838->mUnk_30;
                         switch (v6) {
                             case 9:
-                                v7 = p1;
+                                v7 = a1;
                                 v7->mUnk_2334 = v7->mUnk_2334 | 0x10;
-                                v7->mUnk_2338 = p2;
+                                v7->mUnk_2338 = a2;
                                 break;
                             case 0xa:
-                                v8 = p1;
+                                v8 = a1;
                                 v8->mUnk_2334 = v8->mUnk_2334 | 0x20;
-                                v8->mUnk_233c = p2;
+                                v8->mUnk_233c = a2;
                                 break;
                             case 0xb:
-                                v9 = p1;
-                                v10 = p2->mUnk_08;
+                                v9 = a1;
+                                v10 = a2->mUnk_08;
                                 v9->mUnk_2334 = v9->mUnk_2334 | 0x40;
                                 v9->mUnk_2340 = v10;
                                 break;
                             default:
-                                v11 = p1;
+                                v11 = a1;
                                 v11->mUnk_2334 = v11->mUnk_2334 | 0x80;
-                                v11->mUnk_2344 = p2;
+                                v11->mUnk_2344 = a2;
                                 break;
                         }
                     }
@@ -423,10 +421,10 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
             }
         }
     }
-    v12 = p1;
+    v12 = a1;
     if (v12->mUnk_1f14 != 2) {
         return;
     }
-    v12->mUnk_1f20 = p2;
-    func_ov002_020dabcc((s32(****)(...)) p1->mUnk_1df8, 0, this);
+    v12->mUnk_1f20 = a2;
+    func_ov002_020dabcc((s32(****)(...)) a1->mUnk_1df8, 0, this);
 }

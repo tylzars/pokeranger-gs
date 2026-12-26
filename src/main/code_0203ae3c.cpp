@@ -150,7 +150,6 @@ void CEnvEffectPokemonTeleport::func_v29() {
 }
 
 void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0203ad40B *v3;
     struct Unk0203b020Z *v4;
@@ -166,7 +165,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
     s32 v13;
     IDrawableListener *v14;
 
-    v1 = p1;
+    v1 = a1;
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         G3_MtxMode(3);
         v2 = 0;

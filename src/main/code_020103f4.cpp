@@ -797,12 +797,11 @@ void CActor::func_v9(s32 a1, s32 a2) {
 
 void CActor::func_v10(Unk020031ac *a1) {
     CActor *a0 = this;
-    Unk020031ac *p1 = a1;
     s32 v1;
     s32 v2;
 
-    v2 = p1->mUnk_04;
-    v1 = p1->mUnk_00;
+    v2 = a1->mUnk_04;
+    v1 = a1->mUnk_00;
     a0->mUnk_b0.mUnk_00 = 0;
     a0->mUnk_b0.mUnk_04.mUnk_00 = v1;
     a0->mUnk_b0.mUnk_04.mUnk_04 = v2;

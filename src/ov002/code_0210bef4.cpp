@@ -70,13 +70,12 @@ void CCommuPokemon::func_v35(s32 a1) {
 }
 
 void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
-    Unk02010668 *p6 = a6;
     UnkS32x2 sp0;
 
     func_v9(a1, a2);
     mUnk_bac = a1;
     mUnk_bb0 = a2;
-    ((this))->func_02010668(p6, 0);
+    ((this))->func_02010668(a6, 0);
     func_v6();
     func_v5(a7, 0);
     ((this))->func_02010968(a3);

@@ -86,26 +86,25 @@ s32 func_ov028_020d9e38(...);
 CDemoErrorState::CDemoErrorState() {}
 
 void CDemoErrorState::func_v0(CDemoContext *param_1) {
-    CDemoContext *a1 = param_1;
     u8 *p;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    a1->mUnk_17c.func_0200e978();
-    a1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(a1->mUnk_1d8);
-    a1->mUnk_178->func_ov028_020da7e0();
-    a1->mUnk_16c.mUnk_00 &= ~3;
-    a1->mUnk_16c.mUnk_00 &= ~4;
+    param_1->mUnk_17c.func_0200e978();
+    param_1->mUnk_1b4.func_ov028_020d59fc();
+    func_ov028_020d42a8(param_1->mUnk_1d8);
+    param_1->mUnk_178->func_ov028_020da7e0();
+    param_1->mUnk_16c.mUnk_00 &= ~3;
+    param_1->mUnk_16c.mUnk_00 &= ~4;
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
-    a1->mUnk_65c = 0;
-    a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    func_ov028_020d2854(a1, 0x100010e);
-    func_ov028_020d2854(a1, 0x10000e8);
+    param_1->mUnk_65c = 0;
+    param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
+    func_ov028_020d2854(param_1, 0x100010e);
+    func_ov028_020d2854(param_1, 0x10000e8);
     data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
@@ -115,44 +114,44 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
     p = (u8 *) &data_020b4da4;
-    if (a1->mUnk_66c == 1) {
+    if (param_1->mUnk_66c == 1) {
         v1 = 1;
-    } else if (a1->mUnk_670 == 1) {
+    } else if (param_1->mUnk_670 == 1) {
         v1 = 1;
-    } else if (a1->mUnk_660 == 5) {
-        func_ov028_020d2924(a1, 1, 1, v1);
-        if (a1->mUnk_664 != 0) {
+    } else if (param_1->mUnk_660 == 5) {
+        func_ov028_020d2924(param_1, 1, 1, v1);
+        if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
-            a1->mUnk_660 = 1;
+            param_1->mUnk_660 = 1;
             v2 = 0xe;
         }
     } else {
-        func_ov028_020d2924(a1, v1, 1, v1);
-        if (a1->mUnk_664 != 0) {
+        func_ov028_020d2924(param_1, v1, 1, v1);
+        if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
-            func_ov028_020d2924(a1, 0, 0, 0);
-            if (a1->mUnk_664 != 0) {
-                if (a1->mUnk_670 == 1) {
+            func_ov028_020d2924(param_1, 0, 0, 0);
+            if (param_1->mUnk_664 != 0) {
+                if (param_1->mUnk_670 == 1) {
                     v1 = 1;
                 } else {
-                    func_ov028_020d2924(a1, 0, 1, 0);
-                    if (a1->mUnk_664 != 0) {
+                    func_ov028_020d2924(param_1, 0, 1, 0);
+                    if (param_1->mUnk_664 != 0) {
                         v1 = 1;
                     } else {
-                        a1->mUnk_660 = v1;
+                        param_1->mUnk_660 = v1;
                         v2 = 0x10;
                     }
                 }
             } else {
-                a1->mUnk_660 = 4;
+                param_1->mUnk_660 = 4;
                 v2 = 0xf;
             }
         }
     }
     if (v1 == 1) {
-        if (a1->mUnk_66c == 1) {
+        if (param_1->mUnk_66c == 1) {
             v3 = 0x100010e;
             v2 = 0x39;
         } else {

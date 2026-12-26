@@ -38,13 +38,12 @@ CSignMemoRegisterState data_ov030_020f3678;
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
 void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
-    struct Unkov030_020d05e0 *a1 = param_1;
     CActor *v2;
 
-    CSignMemoInputState::func_v0(a1);
-    a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
+    CSignMemoInputState::func_v0(param_1);
+    param_1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
     data_020bd32c.func_0205c43c((s32) 0xf,
-                                data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
+                                data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
     v2 = mUnk_10.func_02012dd0(1);
     v2->func_v7();
     func_ov030_020d4cf4((s32) this);
@@ -54,7 +53,6 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
 }
 
 void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
-    struct Unkov030_020d05e0 *a1 = param_1;
     class UnkStruct_020b61b0 *v1;
     s32 v2;
     s32 v3;
@@ -72,7 +70,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v15;
 
     v1 = &data_020b61b0;
-    CSignMemoInputState::func_v1((a1), a2);
+    CSignMemoInputState::func_v1((param_1), a2);
     v2 = mUnk_04;
     switch (v2) {
         case 5:
@@ -80,7 +78,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             if (v3 != 0) {
                 return;
             }
-            data_020b6d20.func_0203f0f0(a1->mUnk_9c, 0);
+            data_020b6d20.func_0203f0f0(param_1->mUnk_9c, 0);
             v4 = (*&data_020b6d20).mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
             mUnk_40.mUnk_c08 = v4;
@@ -113,7 +111,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             if (v8 != 0) {
                 return;
             }
-            v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
+            v9 = data_ov030_020d5ed0.func_ov030_020d0968(param_1->mUnk_9c);
             if (v9 > 0) {
                 data_020b4da4.func_0201df04(0, (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
                 data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
@@ -143,10 +141,10 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             data_020b617c.func_02021c30(0x14);
-            v2 = a1->mUnk_60;
-            v15 = a1->mUnk_64;
+            v2 = param_1->mUnk_60;
+            v15 = param_1->mUnk_64;
             if (v2 < 0) {
-                a1->mUnk_60 = v15;
+                param_1->mUnk_60 = v15;
             }
             break;
     }

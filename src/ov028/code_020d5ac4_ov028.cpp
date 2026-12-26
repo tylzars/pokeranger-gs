@@ -488,26 +488,25 @@ s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
 }
 
 void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     CDemoLargeBmpMapLayerPlane *v1;
     u32 v3;
     CDemoLargeBmpMapLayerObjects *v4;
 
     v1 = &mUnk_a8;
-    v1->func_v3(p1);
+    v1->func_v3(a1);
     CDemoLargeBmpMapLayerObjects *v2 = mUnk_d208;
     v3 = 0;
     do {
         v4 = v2;
-        v4->func_v3(p1);
+        v4->func_v3(a1);
         v3++;
         v2++;
     } while (v3 < 4);
     func_ov028_020d692c(this);
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    p1->func_v0();
+    a1->func_v0();
 }
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0) {}

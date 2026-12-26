@@ -158,7 +158,6 @@ static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
 }
 
 void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
-    IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -171,7 +170,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     s32 v11;
     IDrawableListener *v12;
 
-    v1 = p1;
+    v1 = a1;
     if (mUnk_10 == 1) {
         if (mUnk_3c[0] != 0) {
             for (v2 = 0; v2 < 2; v2++) {

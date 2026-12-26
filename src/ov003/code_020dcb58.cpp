@@ -1430,22 +1430,21 @@ void func_ov003_020df718(CCapturePlayer *a0) {
     s32 v4;
     s32 v5;
 
-    CCapturePlayer *p = a0;
 
-    v1 = p->mUnk_44b8;
+    v1 = a0->mUnk_44b8;
     if (v1 == 0) {
         return;
     }
-    v2 = (s32) p->mUnk_44b0;
+    v2 = (s32) a0->mUnk_44b0;
     if (v1 >= 0x10) {
         func_0205b3bc((Unk0205b3bc *) v2, 0x1f);
-        p->mUnk_3ce0.mUnk_13c = 0x1f;
+        a0->mUnk_3ce0.mUnk_13c = 0x1f;
     } else {
         func_0205b3bc((Unk0205b3bc *) v2, v1 << 1);
-        p->mUnk_3ce0.mUnk_13c = p->mUnk_44b8 << 1;
+        a0->mUnk_3ce0.mUnk_13c = a0->mUnk_44b8 << 1;
     }
-    ((UnkStruct_0205aec4 *) ((s32) p->mUnk_44b0))->func_0205b16c();
-    p->mUnk_3ce0.func_v3();
+    ((UnkStruct_0205aec4 *) ((s32) a0->mUnk_44b0))->func_0205b16c();
+    a0->mUnk_3ce0.func_v3();
 }
 
 void func_ov003_020df790(CCapturePlayer *a0) {

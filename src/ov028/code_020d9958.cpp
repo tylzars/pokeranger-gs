@@ -109,7 +109,6 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
 }
 
 void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
-    CDemoContext *a1 = param_1;
     s32 v1 __attribute__((aligned(4)));
     class UnkStruct_0201c520 *v2;
     s32 v3;
@@ -150,7 +149,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
                 v2->func_0201cfa4() == 0) {
                 if (v2->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 1;
-                    a1->mUnk_660 = 1;
+                    param_1->mUnk_660 = 1;
                     mUnk_04 = 7;
                 } else {
                     v2->func_0201cccc(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
@@ -159,7 +158,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 7:
-            a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x10 & ~0x20;
+            param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~0x10 & ~0x20;
             ((&data_020b61b0))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
             ((&data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_04 = 8;
@@ -167,27 +166,27 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
         case 8:
             if (data_020b61b0.func_02022664(0) == 0) {
                 if ((mUnk_08 & 1) != 0) {
-                    func_ov028_020d2924(a1, 1, 1, 1);
+                    func_ov028_020d2924(param_1, 1, 1, 1);
                 }
-                a1->mUnk_16c.mUnk_00 = a1->mUnk_16c.mUnk_00 & ~3 & ~4;
+                param_1->mUnk_16c.mUnk_00 = param_1->mUnk_16c.mUnk_00 & ~3 & ~4;
                 GX_SetVisiblePlane(0);
-                func_ov028_020d9e38(a1);
+                func_ov028_020d9e38(param_1);
                 mUnk_0c = 0;
                 mUnk_04 = 6;
             }
             break;
         case 6:
             mUnk_0c = mUnk_0c + 1;
-            v3 = (a1->mUnk_1c8 & 8) != 0;
+            v3 = (param_1->mUnk_1c8 & 8) != 0;
             if (v3 == 0 && mUnk_0c > 1) {
                 if ((mUnk_08 & 2) != 0) {
-                    if (a1->mUnk_664 != 0) {
-                        a1->mUnk_1c4 = 9;
-                    } else if (a1->mUnk_1d0 < 0) {
-                        a1->mUnk_1d0 = 0x36;
+                    if (param_1->mUnk_664 != 0) {
+                        param_1->mUnk_1c4 = 9;
+                    } else if (param_1->mUnk_1d0 < 0) {
+                        param_1->mUnk_1d0 = 0x36;
                     }
                 } else {
-                    a1->mUnk_1c4 = 2;
+                    param_1->mUnk_1c4 = 2;
                 }
             }
             break;
