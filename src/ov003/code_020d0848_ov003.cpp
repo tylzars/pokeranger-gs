@@ -282,7 +282,7 @@ void CCaptureCommandManage::func_ov003_020d0fd4() {
         if (v4) {
             v5 = v4->mUnk_159;
             if (v5 != 0) {
-                func_ov003_020e3610((struct Unkov003_020de9c0_5 *) v4, v3);
+                func_ov003_020e3610((CCapturePlayer *) v4, v3);
             }
         }
         v2++;

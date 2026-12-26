@@ -5,7 +5,7 @@
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020e6140.h"
 
-struct Unkov003_020dd34cX;
+class CCapturePlayer;
 class CCapturePichuSupportBigIcon;
 struct Unkov003_020dcb38;
 
@@ -49,4 +49,3 @@ extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
 
 void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);
 void func_ov003_020dcb54(void);
-void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1);

@@ -5,7 +5,7 @@
 #include "main/code_02010000.h"
 
 struct Unk01ff8050B;
-struct Unkov003_020e9580B;
+class CCapturePlayer;
 struct Unkov003_020e97c8;
 struct Unkov003_020ea56cV;
 class CPokemonSkill;
@@ -86,7 +86,7 @@ struct Unkov003_020e9740 {
 struct Unkov003_020e92ac : public Unkov003_020e9740 {
     Unkov003_020e92ac();
     ~Unkov003_020e92ac();
-    void func_ov003_020e92c8(struct Unkov003_020e9580B *a1);
+    void func_ov003_020e92c8(CCapturePlayer *a1);
     void func_ov003_020e92f4();
     void func_ov003_020e94a0();
     CCapturePokeAssistMaelstrom *func_ov003_020e94d4(s32 a1, s32 a2);
@@ -103,7 +103,7 @@ struct Unkov003_020e92ac : public Unkov003_020e9740 {
     /* c5c */ s32 mUnk_c5c;
     /* c60 */ s32 mUnk_c60;
     /* c64 */ s32 mUnk_c64;
-    /* c68 */ struct Unkov003_020e9580B *mUnk_c68;
+    /* c68 */ CCapturePlayer *mUnk_c68;
 };
 
 struct Unkov003_020e99d0Z {

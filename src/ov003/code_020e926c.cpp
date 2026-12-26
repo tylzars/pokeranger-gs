@@ -73,7 +73,7 @@ Unkov003_020e92ac::~Unkov003_020e92ac() {
     func_ov003_020e92f4();
 }
 
-void Unkov003_020e92ac::func_ov003_020e92c8(Unkov003_020e9580B *a1) {
+void Unkov003_020e92ac::func_ov003_020e92c8(CCapturePlayer *a1) {
     func_ov003_020e92f4();
     mUnk_c68 = a1;
     mUnk_c60 = 0;
@@ -195,7 +195,7 @@ static inline void func_ov003_020e9580_set(Unkov003_020e92ac *a0, s32 i) {
 s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
     func_ov003_020e9580_set(this, a1);
     mUnk_c54->func_v5();
-    struct Unkov003_020e9580B *o = mUnk_c68;
+    CCapturePlayer *o = mUnk_c68;
     struct Unkov003_020e9580D *d = mUnk_c54->mUnk_54;
     if (o->mUnk_159 == 1) {
         s32 n = mUnk_c54->mUnk_04;

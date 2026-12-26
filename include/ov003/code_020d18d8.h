@@ -73,7 +73,7 @@ struct Unkov003_020e0990;
 struct Unkov003_020e3610B;
 struct Unkov003_020e6c58;
 struct UnkStruct_020dce30;
-struct Unkov003_020e9580B;
+class CCapturePlayer;
 struct Unkov003_020e9580D;
 struct Unkov003_020ea02c;
 struct Unkov003_020ea02cB;
@@ -193,16 +193,6 @@ struct Unkov003_020e3610B {
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u8 pad_06[0xfa];
-};
-
-struct Unkov003_020e9580B {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x5];
-    /* 009 */ u8 mUnk_09;
-    /* 00a */ u8 pad_0a[0xc];
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 pad_17[0x142];
-    /* 159 */ u8 mUnk_159;
 };
 
 struct Unkov003_020ec630 {
