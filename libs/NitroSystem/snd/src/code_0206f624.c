@@ -298,7 +298,7 @@ BOOL PrepareStrmEx(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, 
     v6->mStartFlag = 0;
     v6->mFadeOutFlag = 0;
     v6->mCommandCount = 0;
-    v6->mDataCallback = (s32) a6;
+    v6->mDataCallback = (void (*)(s32, s32, u8 **, u32, s32, s32)) a6;
     v6->mDataCallbackArg = a7;
     v6->mNextStrmCallback = a8;
     v6->mNextStrmArg = a9;

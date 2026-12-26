@@ -84,7 +84,7 @@ void StrmWorkerLoop(void *a0) {
                 OS_UnlockMutex(&v1->mLoadMutex);
                 break;
             }
-            ExecLoadCommand((struct Unk020702e4 *) v2);
+            ExecLoadCommand((LoadCommand *) v2);
             FreeCommandBuffer((LoadCommand *) v2);
             OS_UnlockMutex(&v1->mLoadMutex);
         }

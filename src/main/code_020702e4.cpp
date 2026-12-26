@@ -58,8 +58,8 @@ static inline s16 ExecLoadCommand_inline(struct DecoderState *v1, u32 v2) {
     return v4;
 }
 
-void ExecLoadCommand(struct Unk020702e4 *v1) {
-    struct Unk020702e4B *v2;
+void ExecLoadCommand(LoadCommand *v1) {
+    NNSSndStrmPlayer *v2;
     u32 v3;
     unsigned long v4;
     u32 v5;
@@ -212,7 +212,7 @@ void ExecLoadCommand(struct Unk020702e4 *v1) {
             v5 = v5 - v10;
             if (v2->mUnk_110_5) {
                 if (v2->mNextStrmCallback != 0) {
-                    SwitchToNextStrm((NNSSndStrmPlayer *) v2);
+                    SwitchToNextStrm(v2);
                 }
             }
         }

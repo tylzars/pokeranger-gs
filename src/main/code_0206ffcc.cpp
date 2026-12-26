@@ -15,27 +15,27 @@
 
 void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
     NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
-    struct Unk020702e4 *v1;
+    LoadCommand *v1;
     s32 i;
     NNSSndStrmThread *v3;
 
     if (v2->mCommandCount >= 2) {
-        v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, 0);
+        v1 = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, 0);
         while (v1) {
-            if ((void *) v1->mPlayer == v2) {
+            if (v1->mPlayer == v2) {
                 break;
             }
-            v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, v1);
+            v1 = (LoadCommand *) NNS_FndGetNextListObject(&sStrmThread.mCommandList, v1);
         }
         for (i = 0; i < v1->mChannelCount; i++) {
             MI_CpuFill8(v1->mBuffers[i], 0, v1->mLength);
         }
         NNS_FndRemoveListObject(&sStrmThread.mCommandList, v1);
         v2->mCommandCount--;
-        FreeCommandBuffer((LoadCommand *) v1);
+        FreeCommandBuffer(v1);
     }
-    v1 = (struct Unk020702e4 *) AllocLoadCommand();
-    v1->mPlayer = (struct Unk020702e4B *) v2;
+    v1 = (LoadCommand *) AllocLoadCommand();
+    v1->mPlayer = v2;
     v1->mStatus = a0;
     v1->mChannelCount = a1;
     for (i = 0; i < a1; i++) {

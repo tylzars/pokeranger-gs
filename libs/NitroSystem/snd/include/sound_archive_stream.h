@@ -7,11 +7,20 @@
 #include "sound_stream_control.h"
 #include "code_0206ef2c.h"
 
+struct DecoderState {
+    /* 0 */ s16 mSample;
+    /* 2 */ u8 mStepIndex;
+    /* 3 */ u8 pad_03[0x1];
+};
+
 // A command in a list: its link and mPlayer, the stream player it belongs to.
 typedef struct LoadCommand {
     /* 00 */ u8 mLink[8];
-    /* 08 */ void *mPlayer;
-    /* 0c */ u8 pad_0c[0x24];
+    /* 08 */ struct NNSSndStrmPlayer *mPlayer;
+    /* 0c */ s32 mStatus;
+    /* 10 */ s32 mChannelCount;
+    /* 14 */ u8 *mBuffers[6];
+    /* 2c */ u32 mLength;
 } LoadCommand;
 
 // A stream player: its stream, file, fader and the active, play, start and fade out flags.
@@ -26,9 +35,16 @@ typedef struct NNSSndStrmPlayer {
     /* c3 */ u8 mUnk_c3;
     /* c4 */ u16 mSampleRate;
     /* c6 */ u16 mChannelTimer;
-    /* c8 */ u8 mLoopStart[0x20];
+    /* c8 */ u32 mLoopStart;
+    /* cc */ u8 pad_cc[0x4];
+    /* d0 */ u32 mDataOffset;
+    /* d4 */ u32 mBlockCount;
+    /* d8 */ u32 mBlockSize;
+    /* dc */ u32 mBlockSamples;
+    /* e0 */ u32 mLastBlockSize;
+    /* e4 */ u32 mLastBlockSamples;
     /* e8 */ NNSSndFader mFader;
-    /* f8 */ u8 mDecoderState[0x18];
+    /* f8 */ struct DecoderState mDecoderState[6];
     /* 110 */ s32 mActiveFlag : 1;
     /* 110 */ s32 mPlayFlag : 1;
     /* 110 */ s32 mStartFlag : 1;
@@ -46,7 +62,7 @@ typedef struct NNSSndStrmPlayer {
     /* 126 */ u8 mPlayerChannelNo[6];
     /* 12c */ void *mBuffer;
     /* 130 */ u32 mBufferSize;
-    /* 134 */ s32 mDataCallback;
+    /* 134 */ void (*mDataCallback)(s32 status, s32 channelCount, u8 **buffers, u32 length, s32 format, s32 arg);
     /* 138 */ s32 mDataCallbackArg;
     /* 13c */ s32 (*mNextStrmCallback)(s32 a, void *b, void *c, s32 d);
     /* 140 */ s32 mNextStrmArg;
