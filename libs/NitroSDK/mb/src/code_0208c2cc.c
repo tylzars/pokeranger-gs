@@ -40,7 +40,7 @@ int CTRDG_IsExisting(void) {
     CTRDGLockByProc v1;
     CTRDGLockByProc v2;
     s32 v3;
-    struct Unk0208c304 *v4;
+    struct CartridgeHeaderCopy *v4;
     CTRDGModuleInfo *v5;
 
     v3 = 1;
@@ -53,14 +53,14 @@ int CTRDG_IsExisting(void) {
     }
     CTRDGi_LockByProcessor(gCartridgeWork.id, &v1);
     CTRDGi_ChangeLatestAccessCycle(&v2);
-    v4 = (struct Unk0208c304 *) 0x08000000;
-    if (v4->pad_b2[0] == 0x96 && v5->mIdHalfword != v4->mUnk_be) {
+    v4 = (struct CartridgeHeaderCopy *) 0x08000000;
+    if (v4->pad_b2[0] == 0x96 && v5->mIdHalfword != v4->mModuleId) {
         goto bad;
     }
     if (v4->pad_b2[0] != 0x96 && v5->mIdHalfword != *(u16 *) 0x0801fffe) {
         goto bad;
     }
-    if (v5->mIdWord != v4->mUnk_ac && v5->mIsAgbCartridge != 0) {
+    if (v5->mIdWord != v4->mGameCode && v5->mIsAgbCartridge != 0) {
     bad:
         v3 = 0;
         v5->mDetectPullOut = 1;

@@ -22,33 +22,33 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     switch (m.mKind) {
         case 7: {
             u8 k;
-            struct Unk02087b48 q __attribute__((aligned(4)));
+            struct MBCommRequestData q __attribute__((aligned(4)));
             if (s == MULTIBOOT_PARENT_CHILD_CONNECTED) {
                 if (p == 0) {
                     return;
                 }
                 MI_CpuCopy8(p, &q, 0x1d);
-                mbc->mChildggid[child - 1] = q.mUnk_00;
-                mbc->mChildversion[child - 1] = q.mUnk_1a;
-                MI_CpuCopy8(&q.mUnk_04, &mbc->mChildUser[child - 1], sizeof(MBUserInfo));
+                mbc->mChildggid[child - 1] = q.mGgid;
+                mbc->mChildversion[child - 1] = q.mVersion;
+                MI_CpuCopy8(&q.mUserInfo, &mbc->mChildUser[child - 1], sizeof(MBUserInfo));
                 mbc->mChildUser[child - 1].mPlayerNo = child;
-                MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_REQUESTED, &q.mUnk_04);
+                MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_REQUESTED, &q.mUserInfo);
             }
             if (s != MULTIBOOT_PARENT_CHILD_REQUESTED) {
                 return;
             }
-            k = ((struct Unk02087b48 *) p)->mUnk_1c;
+            k = ((struct MBCommRequestData *) p)->mFileId;
             n = 0;
-            if (k >= 16 || mbc->mUnk_1788[k].mUnk_5ca == 0 ||
-                mbc->mChildggid[child - 1] != mbc->mUnk_1788[k].mUnk_5b8->mGgid) {
+            if (k >= 16 || mbc->mFiles[k].mEntryUsed == 0 ||
+                mbc->mChildggid[child - 1] != mbc->mFiles[k].mGameReg->mGgid) {
                 mbc->mReq2child[child - 1] = 4;
             } else {
                 for (i = 0; i < 16; i++) {
-                    if (mbc->mUnk_1788[k].mUnk_5c6 & (1 << i)) {
+                    if (mbc->mFiles[k].mGameinfoChildBmp & (1 << i)) {
                         n++;
                     }
                 }
-                if (n >= mbc->mUnk_1788[k].mUnk_5b8->mMaxPlayerNum) {
+                if (n >= mbc->mFiles[k].mGameReg->mMaxPlayerNum) {
                     mbc->mReq2child[child - 1] = 0;
                     MBi_CommChangeParentState(child, MULTIBOOT_PARENT_ENTRY_FULL, 0);
                     return;
@@ -62,8 +62,8 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                     mbc->mChildNum++;
                     mbc->mChildEntryBmp |= 1 << child;
                     mbc->mChildEntryIndex[child - 1] = k;
-                    mbc->mUnk_1788[k].mUnk_5c6 |= 1 << child;
-                    mbc->mUnk_1788[k].mUnk_5c8 |= 1 << child;
+                    mbc->mFiles[k].mGameinfoChildBmp |= 1 << child;
+                    mbc->mFiles[k].mGameinfoChangedBmp |= 1 << child;
                     mbc->mReq2child[child - 1] = 0;
                     MBi_CommChangeParentState(child, MULTIBOOT_PARENT_CHILD_ENTERED, 0);
                     break;
@@ -87,8 +87,8 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                 return;
             }
             k = mbc->mChildEntryIndex[child - 1];
-            mbc->mUnk_1788[k].mUnk_5c4 |= 1 << child;
-            mbc->mUnk_1788[k].mUnk_5c0 = 0;
+            mbc->mFiles[k].mPollbmp |= 1 << child;
+            mbc->mFiles[k].mCurrentb = 0;
             mbc->mReq2child[child - 1] = 0;
             MBi_CommChangeParentState(child, MULTIBOOT_PARENT_DOWNLOAD_STARTED, 0);
             break;
@@ -102,7 +102,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             if (k == 0xff) {
                 return;
             }
-            mbc->mUnk_1788[k].mUnk_5c2 = MBi_calc_nextsendblock(mbc->mUnk_1788[k].mUnk_5c2, m.mPieceRequest);
+            mbc->mFiles[k].mNextb = MBi_calc_nextsendblock(mbc->mFiles[k].mNextb, m.mPieceRequest);
             gNextSendBlockSetMask |= 1 << k;
             break;
         }
@@ -113,7 +113,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                 if (k == 0xff) {
                     return;
                 }
-                mbc->mUnk_1788[k].mUnk_5c4 &= ~(1 << child);
+                mbc->mFiles[k].mPollbmp &= ~(1 << child);
                 MBi_CommChangeParentState(child, MULTIBOOT_PARENT_DOWNLOAD_DONE, 0);
                 return;
             }
@@ -141,8 +141,8 @@ void MBi_CommParentRecvData(void *header) {
     u16 i;
     u16 *p;
     for (i = 0; i < 16; i++) {
-        if (mbc->mUnk_1788[i].mUnk_5ca != 0) {
-            mbc->mUnk_1788[i].mUnk_5c2 = 0;
+        if (mbc->mFiles[i].mEntryUsed != 0) {
+            mbc->mFiles[i].mNextb = 0;
         }
     }
     gNextSendBlockSetMask = 0;

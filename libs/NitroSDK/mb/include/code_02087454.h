@@ -33,7 +33,8 @@ typedef struct MBiCacheList {
     /* 04 */ u8 mUnk_04[0xc];
     /* 10 */ u8 mArcName[4];
     /* 14 */ s32 mArcNameLen;
-    /* 18 */ u8 mUnk_18[0x18];
+    /* 18 */ struct FSArchive *mArchive;
+    /* 1c */ u8 mUnk_1c[0x14];
     /* 30 */ MBiCacheInfo mList[4];
 } MBiCacheList;
 
@@ -148,62 +149,62 @@ typedef struct MbSegmentInfo {
     /* 0c */ u32 mTarget;
 } MbSegmentInfo;
 
-struct Unk02087454 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 pad_08;
-    /* 0c */ MbSegmentInfo mUnk_0c[3];
-    /* 3c */ u8 mUnk_3c[0x88];
-};
+// The icon, parent, name, introduction, player counts and flags of one multiboot game a parent offers.
+typedef struct GameInfoEntry {
+    /* 000 */ u8 mIcon[0x220];
+    /* 220 */ MBUserInfo mParent;
+    /* 236 */ u8 mMaxPlayerNum;
+    /* 237 */ u8 mUnk_237;
+    /* 238 */ u8 mGameName[0x60];
+    /* 298 */ u8 mGameIntroduction[0xc0];
+    /* 358 */ u8 mNowPlayerNum;
+    /* 359 */ u8 mUnk_359;
+    /* 35a */ u16 mNowPlayerFlag;
+    /* 35c */ u16 mChangePlayerFlag;
+    /* 35e */ MBUserInfo mMember[15];
+    /* 4a8 */ u8 mUserVolatData[8];
+    /* 4b0 */ u16 mBroadcastedPlayerFlag;
+    /* 4b2 */ u8 mDataAttr;
+    /* 4b3 */ u8 mSeqNoFixed;
+    /* 4b4 */ u8 mSeqNoVolat;
+    /* 4b5 */ u8 mFileNo;
+    /* 4b6 */ u8 mPad[2];
+    /* 4b8 */ u32 mGgid;
+    /* 4bc */ struct GameInfoEntry *mNext;
+} GameInfoEntry;
 
-struct Unk02087454B {
-    /* 00 */ s32 mUnk_00[3];
-    /* 0c */ u16 mUnk_0c[4];
-};
+// The download file info of a multiboot file: ARM9 and ARM7 entry addresses, three segments and the auth code.
+typedef struct MBDownloadFileInfo {
+    /* 00 */ u32 mArm9EntryAddr;
+    /* 04 */ u32 mArm7EntryAddr;
+    /* 08 */ u8 mUnk_08[4];
+    /* 0c */ MbSegmentInfo mSeg[3];
+    /* 3c */ u8 mAuthCode[0x88];
+    /* c4 */ u8 mReserved[0x20];
+} MBDownloadFileInfo;
 
-struct Unk02087454C {
-    /* 0 */ u8 pad_00[0x16];
-};
+// The block table made for a multiboot file: three mRangeOffsets and the four mChunkStarts.
+typedef struct MB_BlockInfoTable {
+    /* 00 */ u32 mRangeOffsets[3];
+    /* 0c */ u16 mChunkStarts[4];
+} MB_BlockInfoTable;
 
-struct Unk02087454D {
-    /* 000 */ u8 mUnk_000[0x220];
-    /* 220 */ u8 mUnk_220[0x16];
-    /* 236 */ u8 mUnk_236;
-    /* 237 */ u8 pad_237[0x1];
-    /* 238 */ u8 mUnk_238[0x60];
-    /* 298 */ u8 mUnk_298[0xc0];
-    /* 358 */ u8 mUnk_358;
-    /* 359 */ u8 pad_359[0x1];
-    /* 35a */ u16 mUnk_35a;
-    /* 35c */ u16 mUnk_35c;
-    /* 35e */ struct Unk02087454C mUnk_35e[15];
-    /* 4a8 */ u8 mUnk_4a8[8];
-    /* 4b0 */ u16 mUnk_4b0;
-    /* 4b2 */ u8 mUnk_4b2;
-    /* 4b3 */ u8 mUnk_4b3;
-    /* 4b4 */ u8 mUnk_4b4;
-    /* 4b5 */ u8 mUnk_4b5;
-    /* 4b6 */ u8 pad_4b6[0x2];
-    /* 4b8 */ s32 mUnk_4b8;
-    /* 4bc */ struct Unk02087454D *mUnk_4bc;
-};
-
+// One file a parent has registered for download.
 struct Unk02087454E {
-    /* 000 */ struct Unk02087454 mUnk_000;
-    /* 0c4 */ u8 mUnk_0c4[0x20];
-    /* 0e4 */ struct Unk02087454D mUnk_0e4;
-    /* 5a4 */ struct Unk02087454B mUnk_5a4;
-    /* 5b8 */ MBGameRegistry *mUnk_5b8;
-    /* 5bc */ SegmentBuffer *mUnk_5bc;
-    /* 5c0 */ u16 mUnk_5c0;
-    /* 5c2 */ u16 mUnk_5c2;
-    /* 5c4 */ u16 mUnk_5c4;
-    /* 5c6 */ u16 mUnk_5c6;
-    /* 5c8 */ u16 mUnk_5c8;
-    /* 5ca */ u8 mUnk_5ca;
+    /* 000 */ MBDownloadFileInfo mDownloadInfo;
+    /* 0e4 */ GameInfoEntry mGameInfo;
+    /* 5a4 */ MB_BlockInfoTable mBlockInfoTable;
+    /* 5b8 */ MBGameRegistry *mGameReg;
+    /* 5bc */ SegmentBuffer *mSrcAdr;
+    /* 5c0 */ u16 mCurrentb;
+    /* 5c2 */ u16 mNextb;
+    /* 5c4 */ u16 mPollbmp;
+    /* 5c6 */ u16 mGameinfoChildBmp;
+    /* 5c8 */ u16 mGameinfoChangedBmp;
+    /* 5ca */ u8 mEntryUsed;
     /* 5cb */ u8 mUnk_5cb;
-    /* 5cc */ MBiCacheList *mUnk_5cc;
-    /* 5d0 */ u32 *mUnk_5d0;
+    /* 5cc */ MBiCacheList *mCacheList;
+    /* 5d0 */ u32 *mCardMapping;
 };
 
 typedef struct MB_CommPWork {
@@ -228,29 +229,7 @@ typedef struct MB_CommPWork {
     /* 1538 */ MbRequestPieceBuf mReqDataBuf;
     /* 1754 */ u16 mReq2child[15];
     /* 1772 */ u8 mChildUserBuf[0x16];
-    union {
-        struct {
-            /* 1788 */ u8 mFileInfo[0x1d1f - 0x1788];
-            /* 1d1f */ u8 mSeqNoFixed;
-            /* 1d20 */ u8 mSeqNoVolat;
-            /* 1d21 */ u8 mFileNo;
-            /* 1d22 */ u8 mUnk_1d22[0x1d2c - 0x1d22];
-            /* 1d2c */ u8 mBlockInfoTable[0x14];
-            /* 1d40 */ struct MBGameRegistry *mGameReg;
-            /* 1d44 */ struct SegmentBuffer *mSrcAdr;
-            /* 1d48 */ u16 mCurrentb;
-            /* 1d4a */ u16 mNextb;
-            /* 1d4c */ u16 mPollbmp;
-            /* 1d4e */ u16 mGameinfoChildBmp;
-            /* 1d50 */ u16 mGameinfoChangedBmp;
-            /* 1d52 */ u8 mEntryUsed;
-            /* 1d53 */ u8 mUpdate;
-            /* 1d54 */ MBiCacheList *mCacheList;
-            /* 1d58 */ u32 *mCardMapping;
-            /* 1d5c */ u8 mUnk_1d5c[0x74c8 - 0x1d5c];
-        };
-        /* 1788 */ struct Unk02087454E mUnk_1788[16];
-    };
+    /* 1788 */ struct Unk02087454E mFiles[16];
     /* 74c8 */ s32 mUseWvrFlag;
     /* 74cc */ u8 mPadding2[0x74e0 - 0x74cc];
     /* 74e0 */ WorkerQueue mTaskWork;
@@ -258,10 +237,6 @@ typedef struct MB_CommPWork {
     /* 7ce0 */ DataRangeLoadJob mCurTask;
     /* 7cf8 */ u8 mUnk_7cf8[8];
 } MB_CommPWork;
-
-struct Unk02087454D;
-
-struct Unk02087454C;
 
 #ifdef __cplusplus
 extern "C" {

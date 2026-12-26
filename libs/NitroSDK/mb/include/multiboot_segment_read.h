@@ -19,7 +19,7 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
 extern "C" {
 #endif
 
-void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source);
+void MBi_MakeDownloadFileInfo(MBDownloadFileInfo *record, SegmentBuffer *source);
 s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1);
 
 #ifdef __cplusplus

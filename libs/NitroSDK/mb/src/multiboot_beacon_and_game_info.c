@@ -20,7 +20,7 @@ void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record
     }
     entry->mGgid = params->mGgid;
     if (record != 0) {
-        MIi_CpuCopy16(record, entry->mParent, 22);
+        MIi_CpuCopy16(record, &entry->mParent, 22);
     }
     entry->mMaxPlayerNum = params->mMaxPlayerNum;
     MIi_CpuCopy16(params->mGameNamep, entry->mGameName, (u16) (mystrlen(params->mGameNamep) << 1));

@@ -93,7 +93,7 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
                 }
                 MI_CpuCopy8(v, t->mArcName, i);
                 t->mArcNameLen = i;
-                *(const char **) t->mUnk_18 = v;
+                t->mArchive = (struct FSArchive *) v;
             }
         } else {
             n = 0;
@@ -221,11 +221,11 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
         return 0;
     }
     for (i = 0; i < 16; i++) {
-        if (mbc->mUnk_1788[i].mUnk_5b8 == a0) {
+        if (mbc->mFiles[i].mGameReg == a0) {
             OS_RestoreInterrupts(v2);
             return 0;
         }
-        if (mbc->mUnk_1788[i].mUnk_5ca == 0) {
+        if (mbc->mFiles[i].mEntryUsed == 0) {
             v1 = i;
             break;
         }
@@ -234,31 +234,30 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
         OS_RestoreInterrupts(v2);
         return 0;
     }
-    mbc->mUnk_1788[v1].mUnk_5b8 = a0;
-    v3 = &mbc->mUnk_1788[v1];
-    MBi_MakeDownloadFileInfo((Unk02089030 *) &v3->mUnk_000, a1);
-    MI_CpuCopy8(a0->mUserParam, v3->mUnk_0c4, 0x20);
-    if (MBi_MakeBlockInfoTable((MB_BlockInfoTable *) &mbc->mUnk_1788[v1].mUnk_5a4,
-                               (MBDownloadFileInfo *) &v3->mUnk_000) == 0) {
+    mbc->mFiles[v1].mGameReg = a0;
+    v3 = &mbc->mFiles[v1];
+    MBi_MakeDownloadFileInfo(&v3->mDownloadInfo, a1);
+    MI_CpuCopy8(a0->mUserParam, v3->mDownloadInfo.mReserved, 0x20);
+    if (MBi_MakeBlockInfoTable(&mbc->mFiles[v1].mBlockInfoTable, &v3->mDownloadInfo) == 0) {
         OS_RestoreInterrupts(v2);
         return 0;
     }
-    MBi_MakeGameInfo((GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4, a0, &mbc->mUser);
-    mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b5 = v1;
-    MB_AddGameInfo((struct GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4);
+    MBi_MakeGameInfo(&mbc->mFiles[v1].mGameInfo, a0, &mbc->mUser);
+    mbc->mFiles[v1].mGameInfo.mFileNo = v1;
+    MB_AddGameInfo(&mbc->mFiles[v1].mGameInfo);
     v4 = gNextSeqNoFixed;
     v6 = v4 + 1;
-    mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b3 = v4;
-    mbc->mUnk_1788[v1].mUnk_5c6 = 1;
-    mbc->mUnk_1788[v1].mUnk_5bc = a1;
-    mbc->mUnk_1788[v1].mUnk_5cc = &a1->mCacheList;
-    mbc->mUnk_1788[v1].mUnk_5d0 = a1->mCardMapping;
+    mbc->mFiles[v1].mGameInfo.mSeqNoFixed = v4;
+    mbc->mFiles[v1].mGameinfoChildBmp = 1;
+    mbc->mFiles[v1].mSrcAdr = a1;
+    mbc->mFiles[v1].mCacheList = &a1->mCacheList;
+    mbc->mFiles[v1].mCardMapping = a1->mCardMapping;
     gNextSeqNoFixed = v6;
-    if (mbc->mUnk_1788[v1].mUnk_5cc->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
+    if (mbc->mFiles[v1].mCacheList->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
         MBi_InitTaskInfo(&mbc->mCurTask);
         MBi_InitTaskThread(&mbc->mTaskWork, 0x800);
     }
-    mbc->mUnk_1788[v1].mUnk_5ca = 1;
+    mbc->mFiles[v1].mEntryUsed = 1;
     mbc->mEntryCount++;
     OS_RestoreInterrupts(v2);
     return 1;
@@ -266,7 +265,7 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
 
 extern const u32 MBi_defaultLoadSegList[];
 
-void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source) {
+void MBi_MakeDownloadFileInfo(MBDownloadFileInfo *record, SegmentBuffer *source) {
     const u32 *t;
     u32 limit;
     MbSegmentInfo *s;

@@ -43,10 +43,10 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
                 slot = mbc->mChildEntryIndex[id1];
                 if (slot != -1) {
                     k = slot;
-                    UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
-                    UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
+                    UNK_ENTRY(k).mGameinfoChildBmp &= ~(1 << id);
+                    UNK_ENTRY(k).mGameinfoChangedBmp |= 1 << id;
                     mbc->mChildEntryIndex[id1] = -1;
-                    UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
+                    UNK_ENTRY(k).mPollbmp &= ~(1 << id);
                 }
                 if (mbc->mChildEntryBmp & (1 << eventData->mLength)) {
                     mbc->mChildNum--;
@@ -67,10 +67,10 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
             break;
         case 28:
             for (k = 0; k < 16; k++) {
-                if (mbc->mUnk_1788[k].mUnk_5ca != 0 && mbc->mUnk_1788[k].mUnk_5c8 != 0) {
-                    MB_UpdateGameInfoMember((struct GameInfoEntry *) &mbc->mUnk_1788[k].mUnk_0e4, mbc->mChildUser,
-                                            mbc->mUnk_1788[k].mUnk_5c6, mbc->mUnk_1788[k].mUnk_5c8);
-                    mbc->mUnk_1788[k].mUnk_5c8 = 0;
+                if (mbc->mFiles[k].mEntryUsed != 0 && mbc->mFiles[k].mGameinfoChangedBmp != 0) {
+                    MB_UpdateGameInfoMember(&mbc->mFiles[k].mGameInfo, mbc->mChildUser,
+                                            mbc->mFiles[k].mGameinfoChildBmp, mbc->mFiles[k].mGameinfoChangedBmp);
+                    mbc->mFiles[k].mGameinfoChangedBmp = 0;
                 }
             }
             MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());

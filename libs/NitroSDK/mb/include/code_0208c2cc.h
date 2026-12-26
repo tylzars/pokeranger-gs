@@ -30,16 +30,17 @@ typedef struct CTRDGLockByProc {
     /* 04 */ u32 mCycle2;
 } CTRDGLockByProc;
 
-struct Unk0208c304 {
+// The cartridge header of the device in the GBA slot, as kept in main memory.
+struct CartridgeHeaderCopy {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mUnk_04[0x7c];
+    /* 04 */ u8 mBiosBytes[0x7c];
     /* 80 */ u8 mUnk_80[0x2c];
-    /* ac */ u32 mUnk_ac;
-    /* b0 */ u16 mUnk_b0;
+    /* ac */ u32 mGameCode;
+    /* b0 */ u16 mMakerCode;
     /* b2 */ u8 pad_b2[0x3];
-    /* b5 */ u8 mUnk_b5[0x3];
+    /* b5 */ u8 mExLsiId[0x3];
     /* b8 */ u8 pad_b8[0x6];
-    /* be */ u16 mUnk_be;
+    /* be */ u16 mModuleId;
 };
 
 #define OS_CARTRIDGE_LOCK ((OSLockWord *) 0x27fffe8)

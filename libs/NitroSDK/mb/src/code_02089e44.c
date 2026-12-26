@@ -706,7 +706,7 @@ s32 MBi_StartParentCore(u16 channel) {
         i++;
     } while (i < 15);
     mbc->mEntryCount = 0;
-    MIi_CpuClear16(0, mbc->mUnk_1788, sizeof(mbc->mUnk_1788));
+    MIi_CpuClear16(0, mbc->mFiles, sizeof(mbc->mFiles));
     MI_CpuFill8(mbc->mReq2child, 0, 30);
     gWirelessWork->mMode = 1;
     gWirelessWork->mCallback = (void (*)(s32, void *)) MBi_CommParentCallback;
@@ -802,10 +802,10 @@ void MB_DisconnectChild(u32 childIndex) {
     mbc->mReq2child[slot] = 0;
     entryIndex = mbc->mChildEntryIndex[slot];
     if (entryIndex != -1) {
-        GetEntryWork((u8) entryIndex)->mGameinfoChildBmp &= ~(1 << childIndex);
-        GetEntryWork((u8) entryIndex)->mGameinfoChangedBmp |= 1 << childIndex;
+        GetEntryWork((u8) entryIndex)->mFiles[0].mGameinfoChildBmp &= ~(1 << childIndex);
+        GetEntryWork((u8) entryIndex)->mFiles[0].mGameinfoChangedBmp |= 1 << childIndex;
         mbc->mChildEntryIndex[childIndex - 1] = -1;
-        GetEntryWork((u8) entryIndex)->mPollbmp &= ~(1 << childIndex);
+        GetEntryWork((u8) entryIndex)->mFiles[0].mPollbmp &= ~(1 << childIndex);
     }
     childBit = 1 << childIndex;
     if (mbc->mChildEntryBmp & childBit) {

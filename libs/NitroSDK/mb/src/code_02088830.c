@@ -1,10 +1,11 @@
 #include "code_02088830.h"
+#include "code_020781a8.h"
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
 
 u32 MB_GetSegmentLength(FSFile *file) {
-    Unk02088830 buf;
-    Unk02088830 *hdr;
+    RomHeaderStart buf;
+    RomHeaderStart *hdr;
     u32 r;
     s32 off;
 
@@ -17,10 +18,10 @@ u32 MB_GetSegmentLength(FSFile *file) {
         }
         FS_SeekFile(file, off, 0);
     } else {
-        hdr = (Unk02088830 *) 0x027ffe00;
+        hdr = (RomHeaderStart *) 0x027ffe00;
     }
     if (hdr != 0) {
-        r = hdr->mUnk_2c + 616 + hdr->mUnk_3c;
+        r = hdr->mMainSize + 616 + hdr->mSubSize;
         if (r < 65536) {
             r = 65536;
         }

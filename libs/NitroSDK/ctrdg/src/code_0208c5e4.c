@@ -13,8 +13,8 @@ void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 void WaitByLoop(u32 count);
 
 static CTRDGWork sCtrdgWork;
-struct Unk0208c304 gCartridgeHeaderCopy __attribute__((aligned(32)));
-struct Unk020cf640 data_020cf640;
+struct CartridgeHeaderCopy gCartridgeHeaderCopy __attribute__((aligned(32)));
+CTRDGTaskWork data_020cf640;
 
 void CTRDG_Init(void) {
     if (sCtrdgWork.init != 0) {
@@ -31,7 +31,7 @@ void CTRDG_Init(void) {
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
     sCtrdgWork.cb = 0;
-    CTRDGi_InitTaskThread((CTRDGTaskWork *) (&data_020cf640));
+    CTRDGi_InitTaskThread(&data_020cf640);
     PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) ReceiveCtrdgPxiReply);
     CTRDG_Enable(0);
 }
@@ -45,7 +45,7 @@ void CTRDGi_InitModuleInfo(void) {
     u32 v5;
     s32 v6;
     s32 i;
-    struct Unk0208c304 *v7;
+    struct CartridgeHeaderCopy *v7;
     CTRDGModuleInfo *v8;
 
     if (isInitialized) {
@@ -70,16 +70,16 @@ void CTRDGi_InitModuleInfo(void) {
     if (SYSTEM_WORK_PTR->mUnk_39a[1] != 0 || SYSTEM_WORK_PTR->mUnk_39a[0] == 0) {
         v8 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
         v7 = &gCartridgeHeaderCopy;
-        v8->mIdHalfword = v7->mUnk_be;
+        v8->mIdHalfword = v7->mModuleId;
         for (i = 0; i < 3; i++) {
-            v8->mExLsiId[i] = v7->mUnk_b5[i];
+            v8->mExLsiId[i] = v7->mExLsiId[i];
         }
-        v8->mMakerCode = v7->mUnk_b0;
-        v8->mIdWord = v7->mUnk_ac;
+        v8->mMakerCode = v7->mMakerCode;
+        v8->mIdWord = v7->mGameCode;
         SYSTEM_WORK_PTR->mUnk_39a[1] = CTRDG_IsExisting() ? 1 : 0;
         SYSTEM_WORK_PTR->mUnk_39a[0] = 1;
     }
-    MIi_CpuCopy32((const void *) 0xffff0020, gCartridgeHeaderCopy.mUnk_04, 0x9c);
+    MIi_CpuCopy32((const void *) 0xffff0020, gCartridgeHeaderCopy.mBiosBytes, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((((u32) &gCartridgeHeaderCopy - 0x02000000) >> 5) << 6 | 1);
     while (gCartridgeWork.flag != 1) {

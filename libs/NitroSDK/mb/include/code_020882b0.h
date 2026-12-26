@@ -1,14 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "code_02087454.h"
 
-struct Unk020882b0;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void MBi_ReloadCache(struct Unk020882b0 *a0);
+void MBi_ReloadCache(DataRangeLoadJob *a0);
 
 #ifdef __cplusplus
 }

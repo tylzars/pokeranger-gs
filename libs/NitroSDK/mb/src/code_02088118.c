@@ -41,7 +41,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     v2 = prev_fid;
     for (v3 = 0; v3 < 16; v3++) {
         v2 = (v2 + 1) % 16;
-        if (mbc->mUnk_1788[v2].mUnk_5ca != 0) {
+        if (mbc->mFiles[v2].mEntryUsed != 0) {
             if (b6[v2] != 0) {
                 v4 = v2;
                 break;
@@ -63,67 +63,39 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     b0.mFid = v4;
     v6 = MBi_MakeParentSendBuffer(&b0, mbc->mSendBuffer);
     if (v6 != 0) {
-        MI_CpuCopy8(&mbc->mFileInfo[v4 * 0x5d4], v6, 0xe4);
+        MI_CpuCopy8(&mbc->mFiles[v4].mDownloadInfo, v6, 0xe4);
     }
     return MBi_BlockHeaderEnd(0xea, v5, mbc);
 }
 
-struct Unk020882b0 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk020882b0B *mUnk_10;
-    /* 14 */ struct Unk020882b0C *mUnk_14;
-};
-
-struct Unk0207cc78 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0207cc78 *mUnk_04;
-    /* 08 */ struct Unk0207cc78 *mUnk_08;
-    /* 0c */ u8 pad_0c[0x10];
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020882b0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unk020882b0C {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ u8 mUnk_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-void MBi_ReloadCache(struct Unk020882b0 *a0) {
-    struct Unk020882b0C *v1;
-    struct Unk020882b0B *v2;
-    struct Unk0207cc78 *v3;
+void MBi_ReloadCache(DataRangeLoadJob *a0) {
+    MBiCacheList *v1;
+    MBiCacheInfo *v2;
+    FSArchive *v3;
     void *v4;
     s32 v5;
     u8 sp4[72];
 
-    v1 = a0->mUnk_14;
-    v2 = a0->mUnk_10;
-    v3 = (struct Unk0207cc78 *) FS_FindArchive(v1->mUnk_10, v1->mUnk_14);
+    v1 = a0->mDataRangeTable;
+    v2 = a0->mDataRange;
+    v3 = FS_FindArchive(v1->mArcName, v1->mArcNameLen);
     v4 = sp4;
     if (!v3) {
-        v3 = v1->mUnk_18;
+        v3 = v1->mArchive;
     }
     FS_InitFile(v4);
-    v5 = v2->mUnk_00;
-    if (FS_OpenFileDirect((FSFile *) sp4, (FSArchive *) v3, v5, v5 + v2->mUnk_04, -1) != 0) {
-        if (v2->mUnk_04 == FS_ReadFile((FSFile *) sp4, (void *) v2->mUnk_08, v2->mUnk_04)) {
-            v2->mUnk_0c = 2;
+    v5 = v2->mSrc;
+    if (FS_OpenFileDirect((FSFile *) sp4, v3, v5, v5 + v2->mLen, -1) != 0) {
+        if (v2->mLen == FS_ReadFile((FSFile *) sp4, v2->mPtr, v2->mLen)) {
+            v2->mState = 2;
         }
         FS_CloseFile((FSFile *) sp4);
     }
-    if (v2->mUnk_0c == 2) {
+    if (v2->mState == 2) {
         return;
     }
-    v2->mUnk_00 = 0;
-    v2->mUnk_0c = 2;
+    v2->mSrc = 0;
+    v2->mState = 2;
 }
 
 extern u32 gNextSendBlockSetMask;
@@ -146,7 +118,7 @@ s32 MBi_CommParentSendBlock(void) {
     }
     for (i = 0; i < 16; i++) {
         mbc->mCurFileid = (mbc->mCurFileid + 1) % 16;
-        if (mbc->mUnk_1788[mbc->mCurFileid].mUnk_5ca != 0 && mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c4 != 0) {
+        if (mbc->mFiles[mbc->mCurFileid].mEntryUsed != 0 && mbc->mFiles[mbc->mCurFileid].mPollbmp != 0) {
             break;
         }
     }
@@ -154,21 +126,21 @@ s32 MBi_CommParentSendBlock(void) {
         return 21;
     }
     MBi_calc_sendblock(mbc->mCurFileid);
-    if (MBi_get_blockinfo(&o, &mbc->mUnk_1788[mbc->mCurFileid].mUnk_5a4, mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c0,
-                          &mbc->mUnk_1788[mbc->mCurFileid]) == 0) {
+    if (MBi_get_blockinfo(&o, &mbc->mFiles[mbc->mCurFileid].mBlockInfoTable, mbc->mFiles[mbc->mCurFileid].mCurrentb,
+                          &mbc->mFiles[mbc->mCurFileid]) == 0) {
         return 21;
     }
     m.mKind = PARENT_MESSAGE_BEGIN_SEND;
     m.mFid = mbc->mCurFileid;
-    m.mSeqno = mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c0;
+    m.mSeqno = mbc->mFiles[mbc->mCurFileid].mCurrentb;
     p = MBi_MakeParentSendBuffer(&m, mbc->mSendBuffer);
     addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
-                            ->mUnk_1788[0]
-                            .mUnk_5a4.mUnk_00[o.mSegmentNo]) +
+                            ->mFiles[0]
+                            .mBlockInfoTable.mRangeOffsets[o.mSegmentNo]) +
            ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
-               ->mUnk_1788[0]
-               .mUnk_5d0[o.mSegmentNo];
-    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5cc;
+               ->mFiles[0]
+               .mCardMapping[o.mSegmentNo];
+    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mFiles[0].mCacheList;
     if (MBi_ReadFromCache(q, addr, p, o.mSize) == 0) {
         t = &mbc->mCurTask;
         if (MBi_IsTaskBusy(&t->mTask) == 0) {
@@ -197,7 +169,7 @@ s32 MBi_CommParentSendBlock(void) {
         }
         return 21;
     }
-    return MBi_BlockHeaderEnd(o.mSize + 6, mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c4, mbc);
+    return MBi_BlockHeaderEnd(o.mSize + 6, mbc->mFiles[mbc->mCurFileid].mPollbmp, mbc);
 }
 
 s32 MBi_CommParentSendData(void) {
@@ -255,19 +227,19 @@ void MBi_calc_sendblock(u32 a) {
         return;
     }
     e = (MB_CommPWork *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mUnk_1788[0].mUnk_5ca == 0) {
+    if (e->mFiles[0].mEntryUsed == 0) {
         return;
     }
-    if (e->mUnk_1788[0].mUnk_5c4 == 0) {
+    if (e->mFiles[0].mPollbmp == 0) {
         return;
     }
-    s = e->mUnk_1788[0].mUnk_5c0;
-    t = e->mUnk_1788[0].mUnk_5c2;
+    s = e->mFiles[0].mCurrentb;
+    t = e->mFiles[0].mNextb;
     if (t <= s) {
         if (s <= t + 2) {
-            e->mUnk_1788[0].mUnk_5c0 = s + 1;
+            e->mFiles[0].mCurrentb = s + 1;
             return;
         }
     }
-    e->mUnk_1788[0].mUnk_5c0 = t;
+    e->mFiles[0].mCurrentb = t;
 }

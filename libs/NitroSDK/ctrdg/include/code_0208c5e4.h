@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_0208c93c.h"
 #include "types.h"
 #include "code_0208c2cc.h"
 
@@ -36,19 +37,11 @@ void CTRDG_TerminateForPulledOut(void);
 }
 #endif
 
-struct Unk020cf640;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk020cf640 {
-    /* 00 */ u8 pad_00[0xc0];
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ u8 pad_c4[0x24];
-};
-
-extern struct Unk020cf640 data_020cf640;
+extern CTRDGTaskWork data_020cf640;
 
 void CTRDG_Init(void);
 void CTRDGi_InitModuleInfo(void);
