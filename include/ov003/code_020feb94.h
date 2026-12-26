@@ -91,25 +91,14 @@ struct Unkov003_020f4954_3;
 struct Unk01ff8050B;
 struct Unk0200d080;
 struct Unk0207178c;
-struct Unk02072638;
 class CStaffrollContext;
 struct Unkov003_020ffa44;
-struct Unkov003_02100394;
-struct Unkov003_02100394_2;
-struct Unkov003_0210041c;
-struct Unkov003_021007a8;
 class CSkyContext;
 struct Vec3;
 
-struct Unk02072638 {
-    /* 0 */ struct Unkov003_021007a8 *mUnk_00;
-    /* 4 */ struct Unk01ff8050B **mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unk0207178c {
     /* 0 */ struct Vec3 mUnk_00;
-    /* c */ struct Unk02072638 mUnk_0c;
+    /* c */ struct Vec3 mUnk_0c;
 };
 
 class CCommuCaptureCommandManage : public CCaptureCommandManage {
@@ -158,33 +147,35 @@ struct Unkov003_020ffa44 {
     /* 104 */ s32 mUnk_104;
 };
 
-struct Unkov003_02100394 {
+struct Unkov003_02122cd8 {
+    Unkov003_02122cd8();
+    ~Unkov003_02122cd8();
+    void func_ov003_0210046c(s32 a1, struct Unk0207178c *a2);
+    void func_ov003_02100508(s32 a1);
+    void func_ov003_021005cc();
+    s32 func_ov003_021007a8(struct Unk0207178c *a1, s32 *a2, s32 *a3);
+    void func_ov003_021008d8(struct UnkS32x6 *a1, s32 a2, struct Unk0207178c *a3);
+    s32 func_ov003_02100968(struct Unk0207178c *a1);
+    s32 func_ov003_02100998(struct Unk0207178c *a1);
+    void func_ov003_021009ec(s32 a1, s32 a2);
+
     /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 pad_04[0x18];
+    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;
     /* 024 */ struct Vec3 mUnk_24;
     /* 030 */ struct Unk0207178c mUnk_30;
-    /* 048 */ struct Unk02072638 mUnk_48;
+    /* 048 */ struct Vec3 mUnk_48;
     /* 054 */ s32 mUnk_54;
     /* 058 */ struct Vec3 mUnk_58;
     /* 064 */ MtxFx44 mUnk_64;
-    /* 0a4 */ struct UnkS32x12 mUnk_a4;
+    /* 0a4 */ MtxFx43 mUnk_a4;
     /* 0d4 */ MtxFx43 mUnk_d4;
     /* 104 */ struct Unk0207178c *mUnk_104;
     /* 108 */ struct Vec3 mUnk_108;
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
-};
-
-struct Unkov003_0210041c {
-    Unkov003_0210041c();
-    ~Unkov003_0210041c();
-
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk0200d080 mUnk_04;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x100];
 };
 
 class CSkyContext;
@@ -193,11 +184,10 @@ extern CSkyContext data_ov003_02123158;
 struct Unkov003_02100448 {
     ~Unkov003_02100448();
 
-    /* 000 */ struct Unkov003_0210041c mUnk_00[4];
+    /* 000 */ struct Unkov003_02122cd8 mUnk_00[4];
 };
 
 
 void *func_ov003_020ffa44(CCaptureContext *a0);
 void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
-void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);
-struct Unkov003_02100394_2;
+void func_ov003_02100394(struct Unkov003_02122cd8 *a0, s32 a1);

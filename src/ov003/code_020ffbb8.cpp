@@ -343,57 +343,32 @@ void CSkyScene::func_v7(s32 a1) {
 void CSkyState::func_v4() {}
 
 void func_ov003_02100378(Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3) {
-    func_ov003_0210046c((Unkov003_02100394 *) &a0[a1], a2, (Unk0207178c *) a3);
+    a0[a1].func_ov003_0210046c(a2, (Unk0207178c *) a3);
 }
 
-struct Unkov003_02100394B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_02100394_2 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 pad_04[0x18];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 mUnk_24[0xc];
-    /* 030 */ Unk0207178c mUnk_30;
-    /* 048 */ Unk02072638 mUnk_48;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ struct Unkov003_02100394B mUnk_58;
-    /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct UnkS32x12 mUnk_a4;
-    /* 0d4 */ u8 mUnk_d4[0x30];
-    /* 104 */ Unk0207178c *mUnk_104;
-    /* 108 */ u8 mUnk_108[0xc];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-};
-
 #pragma opt_propagation off
-void func_ov003_02100394(Unkov003_02100394_2 *a0, s32 a1) {
+void func_ov003_02100394(Unkov003_02122cd8 *a0, s32 a1) {
     s32 v5;
-    struct Unkov003_02100394B sp0 = a0->mUnk_58;
-    s32 v2 = sp0.mUnk_00;
-    s32 v3 = sp0.mUnk_04;
-    s32 v4 = sp0.mUnk_08;
+    struct Vec3 sp0 = a0->mUnk_58;
+    s32 v2 = sp0.x;
+    s32 v3 = sp0.y;
+    s32 v4 = sp0.z;
 
     v5 = 0;
     do {
         if ((a0->mUnk_00 & 1) != 0) {
             if (v5 != 0) {
                 if ((a0->mUnk_00 & 2) != 0) {
-                    a0->mUnk_58.mUnk_00 = v2;
+                    a0->mUnk_58.x = v2;
                 }
                 if ((a0->mUnk_00 & 4) != 0) {
-                    a0->mUnk_58.mUnk_04 = v3;
+                    a0->mUnk_58.y = v3;
                 }
                 if ((a0->mUnk_00 & 8) != 0) {
-                    a0->mUnk_58.mUnk_08 = v4;
+                    a0->mUnk_58.z = v4;
                 }
             }
-            func_ov003_02100508((Unkov003_02100394 *) a0, a1);
+            a0->func_ov003_02100508(a1);
         }
         v5++;
         a0++;
@@ -402,6 +377,6 @@ void func_ov003_02100394(Unkov003_02100394_2 *a0, s32 a1) {
 
 #pragma opt_propagation reset
 
-Unkov003_0210041c::Unkov003_0210041c() : mUnk_00(0), mUnk_18(0) {}
+Unkov003_02122cd8::Unkov003_02122cd8() : mUnk_00(0), mUnk_18(0) {}
 
-Unkov003_0210041c::~Unkov003_0210041c() {}
+Unkov003_02122cd8::~Unkov003_02122cd8() {}

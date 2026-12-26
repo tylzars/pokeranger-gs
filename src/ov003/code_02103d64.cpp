@@ -103,24 +103,24 @@ s32 func_ov003_02103ed0(UnkS32x7 *a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - data_ov003_02122cd8[0].mUnk_24),
-                              -(v1->mUnk_1dc.z - data_ov003_02122cd8[0].mUnk_2c)) -
-                  data_ov003_02122cd8[0].mUnk_5c) *
+    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - data_ov003_02122cd8[0].mUnk_24.x),
+                              -(v1->mUnk_1dc.z - data_ov003_02122cd8[0].mUnk_24.z)) -
+                  data_ov003_02122cd8[0].mUnk_58.y) *
                0x168 >>
            0x10;
 }
 
 s32 func_ov003_02103f30(UnkS32x7 *a0, s32 a1) {
     CSkyEnemyObject *v1;
-    struct Unkov003_02103f30 *v2;
+    struct Unk0207178c *v2;
 
     v1 = func_ov003_0210227c(a0->mUnk_00);
     if (!v1) {
         return 0;
     }
     v2 = data_ov003_02122cd8[0].mUnk_104;
-    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - v2->mUnk_00.mUnk_00), -(v1->mUnk_1dc.z - v2->mUnk_00.mUnk_08)) -
-                  data_ov003_02122cd8[0].mUnk_5c) *
+    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - v2->mUnk_00.x), -(v1->mUnk_1dc.z - v2->mUnk_00.z)) -
+                  data_ov003_02122cd8[0].mUnk_58.y) *
                0x168 >>
            0x10;
 }
@@ -511,7 +511,7 @@ s32 func_ov003_02104800(void) {
 }
 
 s32 func_ov003_02104824(void) {
-    return data_ov003_02122cd8[0].mUnk_5c * 0x168 >> 0x10;
+    return data_ov003_02122cd8[0].mUnk_58.y * 0x168 >> 0x10;
 }
 
 s32 func_ov003_02104840(UnkS32x2 *a0) {

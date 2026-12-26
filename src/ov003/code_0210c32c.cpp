@@ -559,7 +559,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     }
     Vec3 a;
 
-    func_ov003_021008d8((Unkov003_02100394 *) mUnk_1d8, (UnkS32x6 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
+    mUnk_1d8->func_ov003_021008d8((UnkS32x6 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
     Vec3 b = a;
 
     mUnk_1dc.x = b.x;
@@ -868,7 +868,7 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
                               -0x100, 5);
     actor->mUnk_1e8 = 0;
     ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);
-    actor->mUnk_1d8 = (Unkov003_021007a8 *) a1;
+    actor->mUnk_1d8 = (Unkov003_02122cd8 *) a1;
     actor->mUnk_20c = 0;
     actor->func_v9(0x80000, 0x78000);
     actor->func_v6();
@@ -963,7 +963,7 @@ s32 CSkyPlayer::func_ov003_0210d9d8(s32 a1) {
         mUnk_262 -= a1;
         mUnk_278 = -a1;
     }
-    mUnk_1d8->mUnk_5c = mUnk_262;
+    mUnk_1d8->mUnk_58.y = mUnk_262;
     return v1;
 }
 

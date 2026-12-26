@@ -112,7 +112,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
     d = 0;
     e = 0;
     j = data_ov003_02122cd8;
-    c = j->mUnk_60;
+    c = j->mUnk_58.z;
     mUnk_04->mUnk_898 = 0;
     if (func_ov003_0210e3a4_inline(b, 8) == TRUE) {
         s32 f = b->mUnk_ce0;
@@ -218,7 +218,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
     }
     mUnk_04->mUnk_20c = (u16) -mUnk_0c;
-    j->mUnk_60 = c;
+    j->mUnk_58.z = c;
     if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;

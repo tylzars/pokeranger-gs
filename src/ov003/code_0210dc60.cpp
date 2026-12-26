@@ -258,8 +258,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = p->mUnk_198 - 1; i >= 1; i--) {
         if (p->mUnk_10[i].mUnk_04 != 0) {
             G3_RestoreMtx(0);
-            func_ov003_021007a8((Unkov003_021007a8 *) *(Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8),
-                                (Unk0207178c *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
+            (*(Unkov003_02122cd8 **) (p->mUnk_0c + 0x1d8))->func_ov003_021007a8((Unk0207178c *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);

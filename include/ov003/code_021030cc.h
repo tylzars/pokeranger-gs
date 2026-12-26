@@ -43,7 +43,7 @@ public:
     s32 func_ov003_021127bc(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ struct Unkov003_021007a8 *mUnk_1d8;
+    /* 1d8 */ struct Unkov003_02122cd8 *mUnk_1d8;
     /* 1dc */ struct Vec3 mUnk_1dc;
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 mUnk_1ec;

@@ -141,9 +141,9 @@ void func_ov003_021180d4(CSkyGamePlayerControl *a0, s32 a1, s32 a2) {
 
 void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) {
     struct Unkov003_02122cd8 *p = data_ov003_02122cd8;
-    s32 v1 = p->mUnk_58;
-    s32 v2 = p->mUnk_5c;
-    s32 v3 = p->mUnk_60;
+    s32 v1 = p->mUnk_58.x;
+    s32 v2 = p->mUnk_58.y;
+    s32 v3 = p->mUnk_58.z;
 
     if (a2 != 0) {
         mUnk_1c++;
@@ -204,9 +204,9 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
             v1 = v7;
         }
     }
-    p->mUnk_58 = v1;
-    p->mUnk_5c = v2;
-    p->mUnk_60 = v3;
+    p->mUnk_58.x = v1;
+    p->mUnk_58.y = v2;
+    p->mUnk_58.z = v3;
 }
 
 s32 CSkyGamePlayerControl::func_ov003_02118410() {

@@ -150,7 +150,7 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
                 }
             }
             ctx->mUnk_18.func_ov003_0210cff4(pos, vel, -0x3c);
-            func_ov003_021009ec((struct Unkov003_02122cd8 *) (s32) ((u8 *) &data_ov003_02122cd8), 0x38e, 0x3c);
+            data_ov003_02122cd8->func_ov003_021009ec(0x38e, 0x3c);
             mUnk_04 = 2;
             break;
         }

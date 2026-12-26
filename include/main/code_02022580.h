@@ -76,7 +76,6 @@ struct Unkov003_020f2674B;
 struct Unkov003_020f4d64C;
 struct Unkov003_020f7efc;
 struct Unkov003_020fd768C;
-struct Unkov003_021007a8;
 struct Unkov003_02100998;
 class CSkyActor;
 struct Unkov003_0210dfd4;
@@ -589,42 +588,6 @@ struct Unkov003_020f7efc {
     /* 00 */ u16 mUnk_00[6];
     /* 0c */ u16 mUnk_0c[6];
     /* 18 */ CPokemonSkill *mUnk_18[1];
-};
-
-struct Unkov003_021007a8 {
-    /* 000 */ s32 pad_00[8];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[1];
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 pad_30[10];
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ s32 pad_6c[1];
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ s32 pad_7c[1];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 pad_8c[1];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 pad_9c[1];
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ struct UnkS32x12 mUnk_a4;
-    /* 0d4 */ s32 pad_d4[12];
-    /* 104 */ struct Unkov003_02100998 *mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 pad_10c[1];
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 pad_114[49];
-    /* 1d8 */ struct Unkov003_021007a8 *mUnk_1d8;
 };
 
 struct Unkov003_02100998 {

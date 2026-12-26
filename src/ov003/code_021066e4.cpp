@@ -503,7 +503,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
                 Unk020031acB w(*(Unk020031ac *) &q->mUnk_6a0);
 
                 q->func_ov003_0210cff4(v, w, 30);
-                func_ov003_021009ec(data_ov003_02122cd8, 0x2aaa, 60);
+                data_ov003_02122cd8->func_ov003_021009ec(0x2aaa, 60);
                 mUnk_18 = 8;
             }
             break;

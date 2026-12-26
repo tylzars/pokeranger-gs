@@ -235,7 +235,7 @@ void Unkov003_0210baec::func_ov003_0210bc98(s32 a1) {
 }
 
 void Unkov003_0210baec::func_ov003_0210bcb4() {
-    Unkov003_021007a8 *v1;
+    Unkov003_02122cd8 *v1;
     s32 v2;
     s32 v3;
     u32 v4;
@@ -247,9 +247,9 @@ void Unkov003_0210baec::func_ov003_0210bcb4() {
 
     v1 = mUnk_00;
     if (v1) {
-        v2 = (u16) v1->mUnk_5c * 0x600;
+        v2 = (u16) v1->mUnk_58.y * 0x600;
         v3 = v2 / 0x10000;
-        s32 w = (u16) (v1->mUnk_58 + 0xaaa);
+        s32 w = (u16) (v1->mUnk_58.x + 0xaaa);
         if (w > 0x3555) {
             w = 0;
         }

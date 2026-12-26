@@ -201,7 +201,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         data_020b6468.func_020232c8(a1);
         mUnk_d24.func_ov003_0210bc98(a1);
         func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
-        func_ov003_02100394((Unkov003_02100394_2 *) data_ov003_02122cd8, a1);
+        func_ov003_02100394((Unkov003_02122cd8 *) data_ov003_02122cd8, a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     if (mUnk_2278 != 0 && mUnk_2278->func_0200937c() == 1) {

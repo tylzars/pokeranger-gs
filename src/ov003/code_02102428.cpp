@@ -552,16 +552,16 @@ s32 func_ov003_021029c4(UnkS32x7 *a0) {
 
 static inline void func_ov003_021029f0_inline(Unkov003_02122cd8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_00 &= ~0xe;
-    a0->mUnk_58 = a1;
-    a0->mUnk_5c = a2;
-    a0->mUnk_60 = a3;
+    a0->mUnk_58.x = a1;
+    a0->mUnk_58.y = a2;
+    a0->mUnk_58.z = a3;
 }
 
 static inline void func_ov003_021029f0_inline_j(Unkov003_02122cd8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_00 &= ~0xe;
-    a0->mUnk_58 = a1;
-    a0->mUnk_5c = a2;
-    a0->mUnk_60 = a3;
+    a0->mUnk_58.x = a1;
+    a0->mUnk_58.y = a2;
+    a0->mUnk_58.z = a3;
 }
 
 // These two entries of data_ov003_02122cd8 are loaded as addresses of their own.
@@ -614,7 +614,7 @@ s32 func_ov003_02102b2c(void) {
 }
 
 s32 func_ov003_02102b44(UnkS32x7 *a0) {
-    func_ov003_021009ec(data_ov003_02122cd8, a0->mUnk_00, a0->mUnk_04);
+    data_ov003_02122cd8->func_ov003_021009ec(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 

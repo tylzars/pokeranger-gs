@@ -28,7 +28,6 @@ struct Unk02012dd0Z;
 struct Unk0207178c;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
-struct Unkov003_021007a8;
 struct Unkov003_0210f5f0;
 struct Unkov003_0210f614B;
 

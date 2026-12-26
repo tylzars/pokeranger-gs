@@ -20,7 +20,6 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk0207178c;
-struct Unk02072638;
 class CDemoScene;
 struct Unkov002_02126138;
 struct Unkov028_020d233c;
@@ -265,7 +264,7 @@ struct Unkov028_020d2e74 {
     /* 020 */ s32 mUnk_20;
     /* 024 */ u8 mUnk_24[0xc];
     /* 030 */ struct Unk0207178c mUnk_30;
-    /* 048 */ struct Unk02072638 mUnk_48;
+    /* 048 */ struct Vec3 mUnk_48;
     /* 054 */ s32 mUnk_54;
     /* 058 */ s32 mUnk_58;
     /* 05c */ s32 mUnk_5c;
