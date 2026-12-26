@@ -38,7 +38,7 @@ struct Unk0200e218 {
 
 struct Unk0200e3c0Z {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ void (**mUnk_08)(s32, void **, void **);
+    /* 8 */ s32 (**mUnk_08)(s32, void **, void **);
     /* c */ CScene *(**mUnk_0c)(s32);
 };
 
@@ -66,8 +66,8 @@ class CGameSystem {
 public:
     CGameSystem();
     void InitSystem(struct Unk020aa0a8 *a1);
-    void func_0200dc38(s32 (*a1)(...), s32 a2);
-    void func_0200dc5c(s32 (*a1)(...));
+    void func_0200dc38(CScene *(*a1)(s32), s32 a2);
+    void func_0200dc5c(s32 (*a1)(s32, void **, void **));
     void func_0200dc70();
     void func_0200da64(s32 a1, s32 a2, s32 a3);
     s32 func_0200de98();

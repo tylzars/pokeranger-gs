@@ -6,5 +6,5 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200d000.h"
 
-void func_0200e3c0(s32 a0, void (*a1)(...));
-void func_0200e418(s32 a0, s32 (*a1)(...));
+void func_0200e3c0(s32 a0, class CScene *(*a1)(s32));
+void func_0200e418(s32 a0, s32 (*a1)(s32, void **, void **));

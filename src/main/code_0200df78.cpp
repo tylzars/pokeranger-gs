@@ -87,7 +87,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
     data_020aa7d4->func_0200ba08();
     data_020aa7d4[1].func_0200ba08();
     lo = 0;
-    void (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
+    s32 (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
     hi = 0;
     if (arenaHook && *arenaHook) {
         (*arenaHook)(a1, &lo, &hi);
@@ -212,7 +212,7 @@ void CSceneManage::func_0200e398() {
     v1->func_v8();
 }
 
-void func_0200e3c0(s32 a0, void (*a1)(...)) {
+void func_0200e3c0(s32 a0, CScene *(*a1)(s32)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_0c) {
@@ -221,17 +221,17 @@ void func_0200e3c0(s32 a0, void (*a1)(...)) {
         data_020b4d88.mUnk_0c = (CScene * (**) (s32)) func_020010ec(4, 4);
         func_0200113c(v1);
     }
-    *data_020b4d88.mUnk_0c = (CScene * (*) (s32)) a1;
+    *data_020b4d88.mUnk_0c = a1;
 }
 
-void func_0200e418(s32 a0, s32 (*a1)(...)) {
+void func_0200e418(s32 a0, s32 (*a1)(s32, void **, void **)) {
     s32 v1;
 
     if (!data_020b4d88.mUnk_08) {
         v1 = func_02001154();
         func_0200113c(0);
-        data_020b4d88.mUnk_08 = (void (**)(s32, void **, void **)) func_020010ec(4, 4);
+        data_020b4d88.mUnk_08 = (s32 (**)(s32, void **, void **)) func_020010ec(4, 4);
         func_0200113c(v1);
     }
-    *data_020b4d88.mUnk_08 = (void (*)(s32, void **, void **)) a1;
+    *data_020b4d88.mUnk_08 = a1;
 }

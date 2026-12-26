@@ -223,12 +223,12 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
     data_020aa0c8.func_02000f64((s32) 2, (s32) v15, (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
 }
 
-void CGameSystem::func_0200dc38(s32 (*a1)(...), s32 a2) {
-    func_0200e3c0((s32) mUnk_97f0, (void (*)(...)) a1);
+void CGameSystem::func_0200dc38(CScene *(*a1)(s32), s32 a2) {
+    func_0200e3c0((s32) mUnk_97f0, a1);
     mUnk_97f4 = a2;
 }
 
-void CGameSystem::func_0200dc5c(s32 (*a1)(...)) {
+void CGameSystem::func_0200dc5c(s32 (*a1)(s32, void **, void **)) {
     func_0200e418((s32) mUnk_97f0, a1);
 }
 

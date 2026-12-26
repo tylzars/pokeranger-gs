@@ -47,8 +47,8 @@ int main(void) {
     func_02000d1c();
     data_020aa0a0.mUnk_00->InitSystem(&data_020aa0a0.mUnk_08);
     func_0200113c(0);
-    data_020aa0a0.mUnk_00->func_0200dc38((s32(*)(...)) func_0203dee0, 0);
-    data_020aa0a0.mUnk_00->func_0200dc5c((s32(*)(...)) func_0203d9bc);
+    data_020aa0a0.mUnk_00->func_0200dc38(func_0203dee0, 0);
+    data_020aa0a0.mUnk_00->func_0200dc5c(func_0203d9bc);
     func_0205f0d0(data_020bd36c);
     func_0200113c(2);
     data_020bd32c.func_0205bd10();
