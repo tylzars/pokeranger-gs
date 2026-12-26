@@ -8,14 +8,8 @@ struct Unk02001fa4;
 class CCaptureUpperResultScreen;
 struct Unkov003_020d7698;
 struct Unkov003_020d7698B;
-struct Unkov003_020d7df0B;
 struct Unkov003_020d8ee0Y;
 class CCapturePlayer;
-
-struct Unkov003_020d7df0B {
-    /* 00 */ u8 pad_00[0x84];
-    /* 84 */ s32 mUnk_84;
-};
 
 struct Unkov003_020d892cB {
     /* 0 */ u8 mUnk_00;
@@ -55,6 +49,7 @@ public:
     void func_ov003_020d8404();
     void func_ov003_020d9518();
     void func_ov003_020d9594();
+    void func_ov003_020d7ff0();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ s32 mUnk_2390;
@@ -91,7 +86,7 @@ public:
     /* 242c */ s32 mUnk_242c;
     /* 2430 */ s32 mUnk_2430;
     /* 2434 */ s32 mUnk_2434;
-    /* 2438 */ struct Unkov003_020d7df0B *mUnk_2438;
+    /* 2438 */ class CCaptureContext *mUnk_2438;
     /* 243c */ class CCapturePlayer *mUnk_243c;
     /* 2440 */ struct Unkov003_020d8ee0Y *mUnk_2440;
     /* 2444 */ Unk0200a910 mUnk_2444;
