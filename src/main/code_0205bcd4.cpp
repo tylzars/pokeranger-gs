@@ -37,6 +37,8 @@
 #include "main/code_020064ac.h"
 #include "main/code_020620e8.h"
 
+Unk020bd32c data_020bd32c;
+
 s8 *data_020a8890[2] = {(s8 *) data_0209c530, (s8 *) data_0209c524};
 
 s32 func_0205bcd4(void) {
