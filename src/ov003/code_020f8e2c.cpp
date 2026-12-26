@@ -308,19 +308,6 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     func_02009e60(b32);
 }
 
-struct Unkov003_020f967cZ;
-
-struct Unkov003_020f967cY {
-    /* 000 */ struct Unkov003_020f967cZ *mUnk_00;
-    /* 004 */ s32 pad_04[8];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[32];
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 pad_ac[1];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0x4c];
-    /* 13c */ s32 mUnk_13c;
-};
 
 struct Unkov003_020f967cX {
     /* 00 */ s32 mUnk_00;
@@ -328,14 +315,14 @@ struct Unkov003_020f967cX {
 };
 
 // non-matching: size
-static inline s32 done967c(Unkov003_020f967cY *p) {
-    return p->mUnk_24 == 0;
+static inline s32 done967c(CActor *p) {
+    return p->mUnk_20.mUnk_04 == 0;
 }
 void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     CCaptureContext *p1 = a1;
     s32 v2;
     s32 v3;
-    struct Unkov003_020f967cY *v4;
+    struct CActor *v4;
     s32 v8;
     s32 v10;
     struct Unkov003_020f967cX sp8;
@@ -359,11 +346,11 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             } else {
                 mUnk_06 = mUnk_06 + 1;
                 if (mUnk_06 >= 0x28) {
-                    v4 = (Unkov003_020f967cY *) func_02012dd0(2);
-                    ((CActor *) v4)->func_v6();
+                    v4 = func_02012dd0(2);
+                    v4->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    ((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_b0.func_020139a0((Unk020031ac *) &sp8, 0xf);
+                    (func_02012dd0(2))->mUnk_b0.func_020139a0((Unk020031ac *) &sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
                     mUnk_06 = 0;
@@ -371,12 +358,12 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             }
             break;
         case 2:
-            if (((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_a8 >= 0x2c000) {
+            if ((func_02012dd0(2))->mUnk_20.mUnk_88 >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
                 ((func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                ((Unkov003_020f967cY *) func_02012dd0(0))->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, 3);
+                (func_02012dd0(0))->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
             }
@@ -403,7 +390,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             (func_02012dd0(1))->mUnk_13c = v10;
             break;
         case 6:
-            if (done967c((Unkov003_020f967cY *) func_02012dd0(2)) == 1) {
+            if (done967c(func_02012dd0(2)) == 1) {
                 CCaptureState::mUnk_04 = 7;
                 mUnk_06 = 0;
             }
