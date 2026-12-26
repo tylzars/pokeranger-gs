@@ -25,6 +25,7 @@
 #include "types.h"
 #include "main/data_020a96b0.h"
 
+struct Unk020c20c8 gScriptTables;
 Unk020c20cc *data_020c20cc[64];
 s8 gScriptNameChars[40] = {0,    0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43,
                            0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
@@ -137,4 +138,36 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
 s32 SetSyscallPage(s32 a0, u8 *a1) {
     data_020c20cc[a0] = (Unk020c20cc *) a1;
     return a0;
+}
+
+void ScriptRunner::func_02065940(u8 *a1, s32 a2) {
+    mStackTop = 0;
+    mCallStackTop = 0;
+    mFramePointer = 0;
+    mResult = 0;
+    mBlock = 0;
+    mWaitTimer = 0;
+    mStackSize = a2;
+    mStack = (s32 *) a1;
+    Reset();
+}
+
+void ScriptRunner::Reset() {
+    mCode = 0;
+    mStackTop = mStack + mStackSize;
+    mCallStackTop = mStack;
+    mWaitTimer = 0;
+}
+
+struct Unk01ff8050B *func_02065998(const char *a0, ...) {
+    struct Unk01ff8050B *v1;
+    struct Unk02065998Z b0;
+
+    v1 = (struct Unk01ff8050B *) data_020c20cc[0];
+    b0.mUnk_00 = (s32) a0;
+    b0.mUnk_04 = (void *) (&a0 + 1);
+    if (!v1) {
+        return v1;
+    }
+    return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
 }

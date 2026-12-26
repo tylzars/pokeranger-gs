@@ -370,5 +370,3 @@ void CEnvEffectVolcano::func_v23(s32 a1) {
 CEnvEffectVolcano::~CEnvEffectVolcano() {}
 
 const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
-
-struct Random32BitState gRandContext;

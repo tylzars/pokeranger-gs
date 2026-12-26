@@ -107,7 +107,6 @@ struct Unk020c1ca8 {
 
 struct Unk020c20c8 {
     /* 0 */ struct ScriptBlock *mUnk_00;
-    /* 4 */ struct Unk01ff8050B *mUnk_04;
 };
 
 struct Unk02064f0cZ {

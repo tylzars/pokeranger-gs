@@ -5696,16 +5696,16 @@ _ZTS15CTouchEmulation kind:data(byte[18]) addr:0x020a9424 weak
 _ZTV15CTouchEmulation kind:data(any) addr:0x020a9438
 data_020a9498 kind:data(any) addr:0x020a9498
 gPrintSettings kind:data(any) addr:0x020a957c
-@3630 kind:data(byte[2]) addr:0x020a9584 local
+@3624 kind:data(byte[2]) addr:0x020a9584 local
 gScriptNameChars kind:data(any) addr:0x020a9588
-@4342 kind:data(byte[25]) addr:0x020a95b0 local
-@4343 kind:data(byte[31]) addr:0x020a95cc local
-@5247 kind:data(byte[25]) addr:0x020a95ec local
-@5512 kind:data(byte[27]) addr:0x020a9608 local
-@5513 kind:data(byte[42]) addr:0x020a9624 local
-@5571 kind:data(byte[34]) addr:0x020a9650 local
-@5581 kind:data(byte[23]) addr:0x020a9674 local
-@5582 kind:data(byte[33]) addr:0x020a968c local
+@4362 kind:data(byte[25]) addr:0x020a95b0 local
+@4363 kind:data(byte[31]) addr:0x020a95cc local
+@4922 kind:data(byte[25]) addr:0x020a95ec local
+@5187 kind:data(byte[27]) addr:0x020a9608 local
+@5188 kind:data(byte[42]) addr:0x020a9624 local
+@5246 kind:data(byte[34]) addr:0x020a9650 local
+@5256 kind:data(byte[23]) addr:0x020a9674 local
+@5257 kind:data(byte[33]) addr:0x020a968c local
 gSyscallPage0 kind:data(any) addr:0x020a96b0
 @3985 kind:data(byte[3]) addr:0x020a97f0 local
 @4128 kind:data(byte[5]) addr:0x020a97f4 local

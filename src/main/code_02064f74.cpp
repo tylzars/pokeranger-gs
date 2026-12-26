@@ -109,11 +109,3 @@ void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {
 void VPrintWrapper(char *a0, struct Unk0206741cB *a1) {
     VPrint(a0, (char *) a1);
 }
-
-void InitRandom(void) {
-    gRandContext.mValue = OS_GetTick();
-    gRandContext.mMultiplier = 0x5d588b65;
-    gRandContext.mIncrement = 0x269ec3;
-}
-
-void func_0206515c(void) {}

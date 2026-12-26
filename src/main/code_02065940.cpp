@@ -29,38 +29,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-void ScriptRunner::func_02065940(u8 *a1, s32 a2) {
-    mStackTop = 0;
-    mCallStackTop = 0;
-    mFramePointer = 0;
-    mResult = 0;
-    mBlock = 0;
-    mWaitTimer = 0;
-    mStackSize = a2;
-    mStack = (s32 *) a1;
-    Reset();
-}
-
-void ScriptRunner::Reset() {
-    mCode = 0;
-    mStackTop = mStack + mStackSize;
-    mCallStackTop = mStack;
-    mWaitTimer = 0;
-}
-
-struct Unk01ff8050B *func_02065998(const char *a0, ...) {
-    struct Unk01ff8050B *v1;
-    struct Unk02065998Z b0;
-
-    v1 = gScriptTables.mUnk_04;
-    b0.mUnk_00 = (s32) a0;
-    b0.mUnk_04 = (void *) (&a0 + 1);
-    if (!v1) {
-        return v1;
-    }
-    return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
-}
-
 struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     struct ScriptImport *v1;
     s32 v2;
