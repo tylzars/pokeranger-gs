@@ -238,7 +238,7 @@ void CCommuCaptureScene::InitGraphics() {
 }
 
 void CCommuCaptureScene::LoadResource() {
-    mUnk_18 = (UnkStruct_0204c1c8 *) data_020b99f4;
+    mUnk_18 = data_020b99f4;
     CCaptureScene::LoadResource();
 }
 

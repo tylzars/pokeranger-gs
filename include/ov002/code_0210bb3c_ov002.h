@@ -22,7 +22,6 @@ class CFieldWildPokemon;
 struct Unkov002_020db5b4Y;
 struct Unkov002_0210dc74Z;
 struct Unkov002_02114490Z;
-struct Unkov002_020f51d0D;
 
 class UnkStruct_020422a4;
 class CCommuPokemon;
@@ -38,24 +37,6 @@ public:
     /* 08 */ CCommuPlayerControl mUnk_08;
     /* 88 */ u8 mUnk_88;
     /* 8c */ s32 mUnk_8c;
-};
-
-class UnkStruct_0204c1c8 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    void func_0204c16c(s32 a1, s32 a2);
-    void func_0204c1c8();
-    void func_0204c244();
-
-    /* 04 */ struct Unkov002_020f51d0D *mUnk_04;
 };
 
 class CCommuContext : public CFieldContext {
@@ -132,7 +113,7 @@ public:
     /* 23a8 */ s32 mUnk_23a8;
     /* 23ac */ s32 mUnk_23ac;
     /* 23b0 */ u8 pad_23b0[0x84];
-    /* 2434 */ UnkStruct_0204c1c8 *mUnk_2434;
+    /* 2434 */ CCommuFieldUpper *mUnk_2434;
     /* 2438 */ struct UnkStruct_020ea1a0 mUnk_2438[4];
     /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
     /* 5168 */ CCommuFieldPartnerPokemonState mUnk_5168[4];

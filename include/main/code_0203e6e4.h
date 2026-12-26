@@ -915,7 +915,7 @@ public:
     virtual void func_v14();
     void func_ov003_020fe888();
 
-    /* 18 */ class UnkStruct_0204c1c8 *mUnk_18;
+    /* 18 */ class CCommuFieldUpper *mUnk_18;
 };
 
 class CSkyScene : public CScene {

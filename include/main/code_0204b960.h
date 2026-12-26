@@ -15,11 +15,6 @@ struct Unk0204b9a8;
 struct Unk0204baecZ;
 struct Unk0204bb00;
 struct Unk0204bf30;
-struct Unk0204c1e4;
-struct Unk0204c1fcZ;
-struct Unk0204c210;
-struct Unk0204c210B;
-struct Unk0204c220Z;
 struct Unk0204c264A;
 class UnkStruct_0204e5d0;
 class UnkStruct_020422a4;
@@ -73,31 +68,6 @@ struct Unk0204bf30 {
     /* 18 */ s32 mUnk_18[1];
 };
 
-struct Unk0204c1e4 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0204c1fcZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0204c210 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk0204c210B *mUnk_04;
-};
-
-struct Unk0204c210B {
-    /* 00 */ u8 pad_00[0xd8];
-    /* d8 */ s32 mUnk_d8;
-};
-
-struct Unk0204c220Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0204c264A {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0x4];
@@ -119,7 +89,14 @@ public:
     virtual void func_v6();
     virtual void func_v7();
     virtual void func_v8();
+    void func_0204c16c(s32 a1, s32 a2);
+    void func_0204c1c8();
+    void func_0204c1e4();
+    struct Unk0204df28 *func_0204c1fc(s32 a1);
+    void func_0204c210(s32 a1);
+    struct Unk0204df28 *func_0204c220(s32 a1);
     void func_0204c234(s32 a1);
+    void func_0204c244();
 
     /* 4 */ class CCommuFieldUpperNormal *mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -211,9 +188,5 @@ public:
 };
 
 void func_0204bf30(struct Unk0204bf30 *a0);
-void func_0204c1e4(struct Unk0204c1e4 *a0);
-s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);
-void func_0204c210(struct Unk0204c210 *a0, s32 a1);
-struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
 
 struct Unk020a4cdc;

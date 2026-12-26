@@ -265,8 +265,8 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
     CFieldTargetObject *v4;
     u16 v5;
     s32 v6;
-    UnkU16x3 *v7;
-    UnkU16x3 *v8;
+    struct Unk0204df28 *v7;
+    struct Unk0204df28 *v8;
     s32 v9;
 
     if (!mUnk_08) {
@@ -274,7 +274,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
     }
     v1 = 0;
     v2 = 0;
-    Unk0204c220Z *v3 = (Unk0204c220Z *) data_020b99f4;
+    CCommuFieldUpper *v3 = data_020b99f4;
     for (; v2 < mUnk_04; v2++) {
         v4 = (CFieldTargetObject *) mUnk_08[v2];
         if (v4 && v4->mUnk_04_0 != 0) {
@@ -282,15 +282,15 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
             v4->func_v29(((UnkStruct_020422a4 *) ((s32) a1))->func_02043e98((s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
-                v7 = func_0204c220(v3, v1);
+                v7 = v3->func_0204c220(v1);
                 v7->mUnk_00 = v4->func_v11()->mUnk_00 >> 0xc;
-                v8 = func_0204c220(v3, v1);
+                v8 = v3->func_0204c220(v1);
                 v8->mUnk_02 = v4->func_v11()->mUnk_04 >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
-                    (func_0204c220(v3, v9))->mUnk_04 = 0x1000;
+                    v3->func_0204c220(v9)->mUnk_04 = 0x1000;
                 } else {
-                    (func_0204c220(v3, v9))->mUnk_04 = v5;
+                    v3->func_0204c220(v9)->mUnk_04 = v5;
                 }
                 v1++;
             }

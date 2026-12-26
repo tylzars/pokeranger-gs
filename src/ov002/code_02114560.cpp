@@ -139,7 +139,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     struct Unk020b8878 *v8;
 
     mUnk_128 = 0;
-    mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4;
+    mUnk_2434 = data_020b99f4;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
     mUnk_1f40 = &data_ov002_0212c838;
@@ -226,7 +226,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     s32 v10;
     CActor *v11;
     u32 v13;
-    UnkStruct_0204c1c8 *v15;
+    CCommuFieldUpper *v15;
     CPlayerGauge *v16;
     s32 v17;
     CPlayerGauge *v18;
@@ -290,7 +290,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
 
 void CCommuWaitingRoomContext::func_v5() {
     u32 v1;
-    UnkStruct_0204c1c8 *v3;
+    CCommuFieldUpper *v3;
 
     CCommuPlayerManage *m = &data_ov002_0212c838;
     m->func_v3();
@@ -318,7 +318,7 @@ void CCommuWaitingRoomContext::func_v17() {
         v2++;
         v1++;
     } while (v2 < 4);
-    UnkStruct_0204c1c8 *v3 = mUnk_2434;
+    CCommuFieldUpper *v3 = mUnk_2434;
     if (!v3) {
         return;
     }
@@ -362,10 +362,10 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     s32 v2;
     struct Unk020422a4B *v4;
     s32 v5;
-    UnkStruct_0204c1c8 *v6;
+    CCommuFieldUpper *v6;
     struct UnkS16x2 *v7;
     UnkStruct_021100d8 *v8;
-    UnkStruct_0204c1c8 *v9;
+    CCommuFieldUpper *v9;
 
     data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) a1);
     mUnk_1f30 = a1->mUnk_54;
@@ -381,7 +381,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
         v5 = (s32) data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
-            func_0204c1e4((struct Unk0204c1e4 *) v6);
+            v6->func_0204c1e4();
         }
         if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((struct Unk02040068 *) v2, 0))) {
             v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
@@ -394,10 +394,11 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v8->mUnk_7f1 = 0;
             v9 = mUnk_2434;
             if (v9 != 0) {
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) v9, 0))->mUnk_00 = v7->mUnk_00;
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, 0))->mUnk_02 = v7->mUnk_02;
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, 0))->mUnk_04 = 2;
-                func_0204c210((struct Unk0204c210 *) mUnk_2434, 1);
+                v9->func_0204c1fc(0)->mUnk_00 = v7->mUnk_00;
+                mUnk_2434->func_0204c1fc(0)->mUnk_02 =
+                    v7->mUnk_02;
+                mUnk_2434->func_0204c1fc(0)->mUnk_04 = 2;
+                mUnk_2434->func_0204c210(1);
             }
         }
     }

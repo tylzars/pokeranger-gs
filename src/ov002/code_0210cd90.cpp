@@ -102,7 +102,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     UnkStruct_020422a4 *b = data_020b99f8;
     mUnk_128 = NULL;
     mUnk_1f48 = NULL;
-    mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4;
+    mUnk_2434 = data_020b99f4;
     mUnk_1f38 = &data_ov002_0212c590;
     mUnk_1f3c = &data_ov002_021298fc;
     mUnk_1f40 = &data_ov002_0212c838;
@@ -485,7 +485,7 @@ void CCommuContext::func_v5() {
     u32 v1;
     struct Unkov002_0210e584Z *v2;
     CFieldPartyManage *v3;
-    UnkStruct_0204c1c8 *v4;
+    CCommuFieldUpper *v4;
     CCommuIcon *v5;
     CFieldTargetObjectManage *v6;
     CActorManage *v7;
@@ -514,7 +514,7 @@ void CCommuContext::func_v5() {
 }
 
 void CCommuContext::func_v17() {
-    UnkStruct_0204c1c8 *v1;
+    CCommuFieldUpper *v1;
 
     v1 = mUnk_2434;
     if (!v1) {
@@ -746,9 +746,6 @@ void *CCommuContext::func_v14(s32 a1) {
 }
 
 struct UnkStruct_0203f8b4;
-struct Unk0204c1e4;
-struct Unk0204c1fcZ;
-struct Unk0204c210;
 struct Unk02040068;
 
 struct Unkov002_0210ec20D {
@@ -789,7 +786,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
         struct Unk02010668 *r3 = (struct Unk02010668 *) data_ov002_021260f0.func_0200e61c(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
-            func_0204c1e4((struct Unk0204c1e4 *) mUnk_2434);
+            mUnk_2434->func_0204c1e4();
         }
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
@@ -841,11 +838,13 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->func_v5(4, 0);
             ((struct Unkov002_0210ec20D *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_00 = u->mUnk_00;
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_02 = u->mUnk_02;
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_04 = type;
+                mUnk_2434->func_0204c1fc(n)->mUnk_00 =
+                    u->mUnk_00;
+                mUnk_2434->func_0204c1fc(n)->mUnk_02 =
+                    u->mUnk_02;
+                mUnk_2434->func_0204c1fc(n)->mUnk_04 = type;
                 n++;
-                func_0204c210((struct Unk0204c210 *) mUnk_2434, n);
+                mUnk_2434->func_0204c210(n);
             }
         }
     }

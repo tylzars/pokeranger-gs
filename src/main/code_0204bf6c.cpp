@@ -76,60 +76,53 @@ void CCommuFieldUpper::func_v8() {
     mUnk_04->func_v10();
 }
 
-struct Unk0204c16cC {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 (*mUnk_30)(...);
-};
-
-void UnkStruct_0204c1c8::func_0204c16c(s32 a1, s32 a2) {
-    struct Unk0204c16cC **v1;
+void CCommuFieldUpper::func_0204c16c(s32 a1, s32 a2) {
+    CCommuFieldUpperNormal *v1;
     s32 v2;
-    struct Unk0204c16cC **v3;
 
-    v1 = (Unk0204c16cC **) mUnk_04;
+    v1 = mUnk_04;
     if (!v1) {
         return;
     }
-    v2 = ((CCommuFieldUpperNormal *) v1)->func_0204df20();
-    v3 = (Unk0204c16cC **) mUnk_04;
-    ((CCommuFieldUpperNormal *) v3)->func_v12(a1 / v2, a2 / v2);
+    v2 = v1->func_0204df20();
+    mUnk_04->func_v12(a1 / v2, a2 / v2);
 }
 
-void UnkStruct_0204c1c8::func_0204c1c8() {
-    s32 v1;
+void CCommuFieldUpper::func_0204c1c8() {
+    CCommuFieldUpperNormal *v1;
 
-    v1 = (s32) mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return;
     }
-    ((CCommuFieldUpperNormal *) v1)->func_0204de5c(-1);
+    v1->func_0204de5c(-1);
 }
 
-void func_0204c1e4(struct Unk0204c1e4 *a0) {
-    s32 v1;
+void CCommuFieldUpper::func_0204c1e4() {
+    CCommuFieldUpperNormal *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return;
     }
-    ((CCommuFieldUpperNormal *) v1)->func_0204df28();
+    v1->func_0204df28();
 }
 
-s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1) {
-    return a1 * 6 + (a0->mUnk_04 + 0x70);
+struct Unk0204df28 *CCommuFieldUpper::func_0204c1fc(s32 a1) {
+    return &mUnk_04->mUnk_70[a1];
 }
 
-void func_0204c210(struct Unk0204c210 *a0, s32 a1) {
-    struct Unk0204c210B *v1;
+void CCommuFieldUpper::func_0204c210(s32 a1) {
+    CCommuFieldUpperNormal *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1) {
         v1->mUnk_d8 = a1;
     }
 }
 
-struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1) {
-    return (struct UnkU16x3 *) (a1 * 6 + (a0->mUnk_04 + 0xa6));
+struct Unk0204df28 *CCommuFieldUpper::func_0204c220(s32 a1) {
+    return &mUnk_04->mUnk_a6[a1];
 }
 
 void CCommuFieldUpper::func_0204c234(s32 a1) {
@@ -141,7 +134,7 @@ void CCommuFieldUpper::func_0204c234(s32 a1) {
     }
 }
 
-void UnkStruct_0204c1c8::func_0204c244() {
+void CCommuFieldUpper::func_0204c244() {
     struct Unk01ff8050B **v1;
 
     v1 = (Unk01ff8050B **) mUnk_04;
