@@ -2150,7 +2150,7 @@ static inline u32 func_ov027_020df994_inline() {
     return data_ov027_020eaaa8;
 }
 
-static inline s32 *func_ov027_020df994_inline2() {
+inline s32 *func_ov027_020df994_inline2() {
     s32 *v1 = (s32 *) operator new(0x400);
 
     if (!v1) {
