@@ -1,3 +1,4 @@
+#include "ov003/code_020edb9c.h"
 #include "unk_plain_types.h"
 #include "main/code_02041f08.h"
 #include "main/code_02001de8.h"
@@ -18,8 +19,8 @@ void UnkStruct_020b7c78::func_02041f4c() {
     mUnk_04.func_02002150();
 }
 
-void *UnkStruct_020b7c78::func_02041f5c(s32 a1) {
-    return mUnk_04.func_02022754(a1);
+struct Unkov003_020f26f4B *UnkStruct_020b7c78::func_02041f5c(s32 a1) {
+    return (struct Unkov003_020f26f4B *) mUnk_04.func_02022754(a1);
 }
 
 s32 func_02041f84(s32 a0, s32 a1) {
@@ -38,7 +39,7 @@ s32 func_02041f84(s32 a0, s32 a1) {
     if (a1 != 0) {
         v2 = a1;
     }
-    v4 = v2 + ((struct Unk02041f84Z *) data_020b7c78.func_02041f5c(a0))->mUnk_4e * 0xa;
+    v4 = v2 + data_020b7c78.func_02041f5c(a0)->mUnk_4e * 0xa;
     v5 = 0;
     if (data_020b7ca4.mUnk_00.func_0202272c() > 0) {
         do {

@@ -93,6 +93,8 @@
 #include "fixed_arctangent.h"
 #include "ov003/code_021198c8.h"
 
+struct Unkov003_020f26f4B;
+
 CCapturePlayer::CCapturePlayer() : mUnk_160(0) {
     mUnk_159 = 0;
     mUnk_33ac = 0;
@@ -1586,13 +1588,6 @@ void CCapturePlayer::func_ov003_020dfdec() {
     v2->func_ov003_020dab1c();
 }
 
-struct Unkov003_02041f5c_13 {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 pad_3e[0xd];
-    /* 4b */ u8 mUnk_4b;
-};
-
 struct Unkov003_020df8ec_13 {
     /* 00 */ u8 pad_00[0x1d];
     /* 1d */ u8 mUnk_1d;
@@ -1626,7 +1621,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         return 0;
     }
     data_020bd37c.func_0205f25c(a1);
-    struct Unkov003_02041f5c_13 *v2 = (struct Unkov003_02041f5c_13 *) data_020b7c78.func_02041f5c(a1 & 0xffff);
+    struct Unkov003_020f26f4B *v2 = data_020b7c78.func_02041f5c(a1 & 0xffff);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v2->mUnk_4b;
     mUnk_20[mUnk_1e].mUnk_0c = v2->mUnk_4b;
@@ -1673,11 +1668,6 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
     return 1;
 }
 
-struct Unkov003_020e00f8Z {
-    /* 00 */ u8 pad_00[0x4b];
-    /* 4b */ u8 mUnk_4b;
-};
-
 s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     struct Unkov003_020ea56cV *v13;
     void *v2;
@@ -1690,7 +1680,7 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     s32 v6;
     s32 *v5;
     s32 v4;
-    struct Unkov003_020e00f8Z *v1;
+    struct Unkov003_020f26f4B *v1;
     s32 v3;
 
     struct Unkov002_02117438_6 {
@@ -1740,12 +1730,12 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     };
 
     data_020bd37c.func_0205f25c(a1);
-    v1 = (struct Unkov003_020e00f8Z *) data_020b7c78.func_02041f5c((u16) a1);
-    mUnk_20[mUnk_1e].mUnk_00 = a1;
-    mUnk_20[mUnk_1e].mUnk_0b = v1->mUnk_4b;
-    mUnk_20[mUnk_1e].mUnk_0c = v1->mUnk_4b;
-    mUnk_20[mUnk_1e].mUnk_02 = 0;
-    mUnk_20[mUnk_1e].mUnk_0d = 0;
+    v1 = data_020b7c78.func_02041f5c((u16) a1);
+    this->mUnk_20[mUnk_1e].mUnk_00 = a1;
+    this->mUnk_20[mUnk_1e].mUnk_0b = v1->mUnk_4b;
+    this->mUnk_20[mUnk_1e].mUnk_0c = v1->mUnk_4b;
+    this->mUnk_20[mUnk_1e].mUnk_02 = 0;
+    this->mUnk_20[mUnk_1e].mUnk_0d = 0;
     v2 = func_ov003_020ffa44(data_ov003_0211e224);
     v3 = data_020bd4c0.mUnk_00.func_0202272c();
     for (v4 = 0; v4 < v3; v4++) {

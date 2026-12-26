@@ -1364,7 +1364,7 @@ void CCapturePokemon::func_ov003_020f7314(u16 a1) {
 }
 
 void CCapturePokemon::func_ov003_020f741c() {
-    s32 v5;
+    Unkov003_020f26f4B *v5;
     s32 v4;
     UnkStruct_020edb9cD *v3;
     Unkov003_020f7d70 *v2;
@@ -1394,9 +1394,9 @@ void CCapturePokemon::func_ov003_020f741c() {
         v3->mUnk_00 = 0xffff;
         v3++;
     } while (v4 < 6);
-    v5 = (s32) data_020b7c78.func_02041f5c(v1);
+    v5 = data_020b7c78.func_02041f5c((s32) v1);
     mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(v1);
-    func_ov003_020f752c((Unkov003_020f26f4B *) v5);
+    func_ov003_020f752c(v5);
     func_ov003_020f7694();
     mUnk_1e0 = 1;
     mUnk_369f = 0;

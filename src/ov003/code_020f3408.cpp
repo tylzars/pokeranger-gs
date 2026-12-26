@@ -38,6 +38,8 @@
 #include "g3_inlines.h"
 #include "main/code_02013730.h"
 
+struct Unkov003_020f26f4B;
+
 CCapturePokemon *data_ov003_02122164;
 s32 data_ov003_02122160;
 
@@ -148,22 +150,17 @@ struct Unkov003_020f360cZ {
     /* 0a */ s16 mUnk_0a;
 };
 
-struct Unkov003_020f360cX {
-    /* 00 */ s32 pad_00[18];
-    /* 48 */ u8 mUnk_48;
-};
-
 typedef s32 (*FN)(...);
 CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2) {
     CCapturePokemon *v1;
-    struct Unkov003_020f360cX *v3;
+    struct Unkov003_020f26f4B *v3;
     s32 v4;
     CCapturePokemon *v5;
     CCapturePokemon *v6;
     CCapturePokemon *v7;
     s32 v8;
 
-    v3 = (Unkov003_020f360cX *) data_020b7c78.func_02041f5c(a1->mUnk_04);
+    v3 = data_020b7c78.func_02041f5c((s32) a1->mUnk_04);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
         if ((u32) (data_ov003_02122164[v4].mUnk_04_0) == 0) {

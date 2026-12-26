@@ -263,6 +263,8 @@ extern UnkStruct_020b7ca4 data_020b7ca4;
 extern UnkStruct_020bcf34 data_020bcf34;
 extern UnkStruct_020bcf5c data_020bcf5c;
 
+struct Unkov003_020f26f4B;
+
 class UnkStruct_020b7c78 {
 public:
     ~UnkStruct_020b7c78() {}
@@ -270,7 +272,7 @@ public:
     void func_02041f08();
     void func_02041f14(s32 a1);
     void func_02041f4c();
-    void *func_02041f5c(s32 a1);
+    struct Unkov003_020f26f4B *func_02041f5c(s32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mUnk_04;

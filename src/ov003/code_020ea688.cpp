@@ -6,6 +6,7 @@
 #include "main/code_02052d68.h"
 #include "main/code_0205f000.h"
 #include "ov003/code_020e9ebc.h"
+#include "ov003/code_020edb9c.h"
 #include "main/code_0201071c.h"
 
 static inline void func_ov003_020ea688_inline(struct Unkov003_020ea56cV *a0) {

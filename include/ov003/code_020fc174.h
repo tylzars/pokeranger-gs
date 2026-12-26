@@ -4,12 +4,13 @@
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020f26f4B;
+
 class CCaptureCheckReleaseState;
 struct CG2DCell;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
 struct Unkov003_020fc174B;
-struct Unkov003_020fc174E;
 struct Unkov003_020fc174F;
 struct Unkov003_020fd260;
 
@@ -49,7 +50,7 @@ public:
     /* 1c */ CActorManage mUnk_1c;
     /* 30 */ CActor *mUnk_30;
     /* 34 */ CActor *mUnk_34;
-    /* 38 */ struct Unkov003_020fc174E *mUnk_38;
+    /* 38 */ struct Unkov003_020f26f4B *mUnk_38;
     /* 3c */ struct Unkov003_020fc174F *mUnk_3c;
 };
 
@@ -85,13 +86,6 @@ struct Unkov003_020fc174C {
 struct Unkov003_020fc174B {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ struct Unkov003_020fc174C *mUnk_08;
-};
-
-struct Unkov003_020fc174E {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x32];
-    /* 40 */ u8 mUnk_40[4];
 };
 
 struct Unkov003_020fc174F {

@@ -44,11 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-struct Unkov003_020e9b44Z {
-    /* 00 */ u8 pad_00[0x4e];
-    /* 4e */ u8 mUnk_4e;
-};
-
 s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     struct Unk0205f25c *v1;
     s32 v2;
@@ -68,7 +63,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     if (a1 != 0) {
         v3 = a1;
     }
-    v4 = v3 + ((Unkov003_020e9b44Z *) data_020b7c78.func_02041f5c(a0))->mUnk_4e * 0xa;
+    v4 = v3 + data_020b7c78.func_02041f5c(a0)->mUnk_4e * 0xa;
     v5 = 0;
     if (((CCsv2BinData *) &data_020b7ca4)->func_0202272c() > 0) {
         do {

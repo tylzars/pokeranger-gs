@@ -60,6 +60,8 @@
 #include "ov003/code_021198c8.h"
 #include "main/code_02010668.h"
 
+struct Unkov003_020f26f4B;
+
 CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
     mUnk_21a = 0;
     mUnk_3c4c.mUnk_128 = 1;
@@ -1155,19 +1157,19 @@ void CCapturePokemon::func_v3() {
 }
 
 void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
-    s32 v1;
+    Unkov003_020f26f4B *v1;
     s32 v2;
 
-    v1 = (s32) data_020b7c78.func_02041f5c(a1);
+    v1 = data_020b7c78.func_02041f5c((s32) a1);
     mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
-        func_ov003_020f752c((Unkov003_020f26f4B *) v1);
+        func_ov003_020f752c(v1);
         data_020aa0c8.func_02000ff0(3);
         func_ov003_020f7694();
         data_020aa0c8.func_02000ff0(2);
     } else {
-        func_ov003_020f10d4((Unkov003_020f26f4B *) v1);
+        func_ov003_020f10d4(v1);
     }
     mUnk_369f = 0;
 }
@@ -1346,18 +1348,10 @@ void CCapturePokemon::func_ov003_020f147c(s32 a1) {
     func_020f147c_set(this, p, d, h);
 }
 
-struct Unkov003_020f14dcZ {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0xa];
-    /* 18 */ u16 mUnk_18[20];
-    /* 40 */ u8 mUnk_40[1];
-};
-
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
-    struct Unkov003_020f14dcZ *v1;
+    struct Unkov003_020f26f4B *v1;
 
-    v1 = (Unkov003_020f14dcZ *) data_020b7c78.func_02041f5c(a0);
+    v1 = data_020b7c78.func_02041f5c((s32) a0);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_40[i] >= 0xf) {

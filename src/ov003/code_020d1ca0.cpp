@@ -96,6 +96,8 @@
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
 
+struct Unkov003_020f26f4B;
+
 struct Unkov003_0211e228 *data_ov003_0211e228;
 CCaptureContext *data_ov003_0211e224;
 class CCapturePokemonManage *data_ov003_0211e22c;
@@ -281,11 +283,6 @@ struct Unkov003_020d2284V {
     /* 20 */ struct Unkov003_020d2284W mUnk_20;
 };
 
-struct Unkov003_020d2284U {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u16 mUnk_0e;
-};
-
 void CCaptureContext::func_ov003_020d2284() {
     Unk020b797c *v1;
     struct Unkov003_020d2284V *v2;
@@ -294,7 +291,7 @@ void CCaptureContext::func_ov003_020d2284() {
     u32 v5;
     s32 v6;
     struct Unkov003_020d2284W *v7;
-    struct Unkov003_020d2284U *v8;
+    struct Unkov003_020f26f4B *v8;
 
     v1 = &data_020b797c;
     v2 = (Unkov003_020d2284V *) (func_v20());
@@ -306,7 +303,7 @@ void CCaptureContext::func_ov003_020d2284() {
         v6 = v1->mUnk_0c[v5].mUnk_04;
         v7 = &v4[v5];
         v7->mUnk_04 = v6;
-        v8 = (struct Unkov003_020d2284U *) data_020b7c78.func_02041f5c(v6);
+        v8 = data_020b7c78.func_02041f5c((s32) v6);
         v4[v5].mUnk_00 = v5;
         v7->mUnk_01 = 0;
         v7->mUnk_02 = 0;

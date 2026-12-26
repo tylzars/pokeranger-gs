@@ -48,11 +48,4 @@ struct Unkov003_020d9b80W {
     /* 020 */ u16 mUnk_20[1];
 };
 
-struct Unkov003_02106744C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x3a];
-    /* 48 */ u8 mUnk_48;
-};
-
 void LoadCapturePokemon(CSkyCaptureContext *a0);

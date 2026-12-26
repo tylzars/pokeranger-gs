@@ -59,7 +59,7 @@ void Unkov003_020ea56cV::func_ov003_020e9ef8(s32 a1, s32 a2, s32 a3) {
     }
     mUnk_02 = v1;
     mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
-    mUnk_4f4 = (struct Unkov003_020e9ef8B *) data_020b7c78.func_02041f5c(mUnk_00);
+    mUnk_4f4 = data_020b7c78.func_02041f5c(mUnk_00);
     mUnk_4f8 = data_020b7ca4.func_02042074(mUnk_02);
     mUnk_04 = 0x100;
     mUnk_27 = mUnk_4f4->mUnk_4d;
@@ -71,7 +71,7 @@ void Unkov003_020ea56cV::func_ov003_020e9fa8(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_00 = a1;
     mUnk_02 = func_ov003_020e9b44(a1, a3);
     mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
-    mUnk_4f4 = (struct Unkov003_020e9ef8B *) data_020b7c78.func_02041f5c(mUnk_00);
+    mUnk_4f4 = data_020b7c78.func_02041f5c(mUnk_00);
     mUnk_4f8 = data_020b7ca4.func_02042074(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
     mUnk_04 = a2;
@@ -84,7 +84,7 @@ void Unkov003_020ea56cV::func_ov003_020ea02c(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_00 = a1;
     mUnk_02 = func_ov003_020e9b44(a1, a3);
     mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
-    mUnk_4f4 = (struct Unkov003_020e9ef8B *) data_020b7c78.func_02041f5c(mUnk_00);
+    mUnk_4f4 = data_020b7c78.func_02041f5c(mUnk_00);
     mUnk_4f8 = data_020b7ca4.func_02042074(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
     mUnk_04 = a2;

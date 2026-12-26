@@ -34,7 +34,7 @@ void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a
 
 void Unkov003_020ea56cV::func_ov003_020ead8c() {
     mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
-    mUnk_4f4 = (struct Unkov003_020e9ef8B *) data_020b7c78.func_02041f5c(mUnk_00);
+    mUnk_4f4 = data_020b7c78.func_02041f5c(mUnk_00);
     mUnk_4f8 = data_020b7ca4.func_02042074(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
 }

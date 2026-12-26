@@ -94,6 +94,8 @@
 #include "main/code_02010000.h"
 #include "main/code_0201071c.h"
 
+struct Unkov003_020f26f4B;
+
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}
 
 static inline struct Unk020bd320A *func_v0_inline(Unk020bd32c *a) {
@@ -182,15 +184,15 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     Unkov003_02126550 *table = &data_ov003_02126550;
     for (s32 k = 0; k < 10; k++) {
         for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
-            a->mUnk_23b0->func_ov003_02117388(((struct Unkov003_02106744C *) data_020b7c78.func_02041f5c(
+            a->mUnk_23b0->func_ov003_02117388((data_020b7c78.func_02041f5c(
                                                    CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mUnk_04))
                                                       ->mUnk_0c +
                                                   0x6b7,
                                               0x4c);
         }
     }
-    struct Unkov003_02106744C *f =
-        (struct Unkov003_02106744C *) data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mUnk_04);
+    struct Unkov003_020f26f4B *f =
+        data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mUnk_04);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
     struct Unkov003_020d1d38W *q = &data_020b797c.mUnk_13c;

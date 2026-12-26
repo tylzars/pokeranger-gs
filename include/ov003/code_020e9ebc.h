@@ -9,27 +9,19 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov003/code_020f88bc.h"
 
+struct Unkov003_020f26f4B;
+
 struct Unk02055e5cV;
 class CPokemonSkill;
-struct Unkov003_020e9ef8B;
 class CCaptureActorDataManage;
 struct Unk0205f25c;
 struct Unkov003_020ea56cV;
-struct Unkov003_020e9ef8B;
 
 struct Unk02055e5cV {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
-};
-
-struct Unkov003_020e9ef8B {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 pad_45[0x7];
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
 };
 
 struct Unkov003_020eb7c4;
@@ -96,7 +88,7 @@ struct Unkov003_020ea56cV {
     /* 4b4 */ CActorDataManage mUnk_4b4;
     /* 4ec */ class CCapturePlayer *mUnk_4ec;
     /* 4f0 */ struct Unk0205f25c *mUnk_4f0;
-    /* 4f4 */ struct Unkov003_020e9ef8B *mUnk_4f4;
+    /* 4f4 */ struct Unkov003_020f26f4B *mUnk_4f4;
     /* 4f8 */ struct Unk02042074 *mUnk_4f8;
     /* 4fc */ u8 pad_4fc[0x4];
 };

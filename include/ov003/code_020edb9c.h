@@ -116,6 +116,7 @@ struct UnkStruct_020edb9cC {
 
 struct Unk020108b8;
 
+/* the data record of a pokemon */
 struct Unkov003_020f26f4B {
     /* 00 */ struct Unk020108b8 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -132,7 +133,7 @@ struct Unkov003_020f26f4B {
     /* 36 */ u16 mUnk_36;
     /* 38 */ u16 mUnk_38;
     /* 3a */ u16 mUnk_3a;
-    /* 3c */ u8 pad_3c[0x2];
+    /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u8 mUnk_40[4];
     /* 44 */ u8 mUnk_44;
@@ -142,7 +143,10 @@ struct Unkov003_020f26f4B {
     /* 48 */ u8 mUnk_48;
     /* 49 */ s8 mUnk_49;
     /* 4a */ u8 mUnk_4a;
-    /* 4b */ u8 pad_4b[0x1];
+    /* 4b */ u8 mUnk_4b;
+    /* 4c */ u8 mUnk_4c;
+    /* 4d */ u8 mUnk_4d;
+    /* 4e */ u8 mUnk_4e;
 };
 
 class CCapturePokemonState;
