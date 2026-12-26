@@ -310,21 +310,6 @@ struct Unkov002_020d337cW;
 class CFieldScene;
 s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2);
 
-class CFieldActorEffectManage : public CActorEffectManage {
-public:
-    virtual ~CFieldActorEffectManage() {}
-    virtual void func_v3(s32 a1);
-    virtual s32 func_02012868();
-    virtual void func_v6(s32 a1);
-    virtual void func_v3();
-    virtual UnkStruct_02051784 *func_v9(s32 a1);
-
-    /* 14 */ s32 *mUnk_14;
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
-};
-
 struct Unkov002_020f4670 {
     /* 000 */ u8 pad_00[0x698];
     /* 698 */ s32 mUnk_698;

@@ -807,20 +807,24 @@ public:
     virtual UnkStruct_02051784 *func_v9(s32 a1);
 };
 
-class UnkStruct_020db248 : public CActorEffectManage {
+class CFieldActorEffectManage : public CActorEffectManage {
 public:
-    UnkStruct_020db248();
-    virtual ~UnkStruct_020db248();
+    CFieldActorEffectManage();
+    virtual ~CFieldActorEffectManage() {}
     virtual void func_v3(s32 a);
-    virtual s32 func_02012868();
+    virtual void func_02012868();
     virtual void func_v6(s32 a);
     virtual void func_v3();
     virtual UnkStruct_02051784 *func_v9(s32 a);
+    void func_ov002_020db248(UnkStruct_02051784 *a1, s32 a2);
+    void func_ov002_020db2ac(UnkStruct_02051784 *a1, s32 a2);
+    void func_ov002_020db310(UnkStruct_02051784 *a1, s32 a2);
+    void func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2);
 
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 14 */ s32 *mUnk_14;
+    /* 18 */ s32 *mUnk_18;
+    /* 1c */ s32 *mUnk_1c;
+    /* 20 */ s32 *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
@@ -1116,7 +1120,7 @@ public:
     /* 22ba */ u16 mUnk_22ba;
     /* 22bc */ struct CFieldPokemonScriptManage mUnk_22bc;
     /* 22c4 */ CActorDataManage mUnk_22c4;
-    /* 22fc */ UnkStruct_020db248 mUnk_22fc;
+    /* 22fc */ CFieldActorEffectManage mUnk_22fc;
     /* 2334 */ struct Unk020d1cecA mUnk_2334;
     /* 2338 */ s32 mUnk_2338;
     /* 233c */ s32 mUnk_233c;

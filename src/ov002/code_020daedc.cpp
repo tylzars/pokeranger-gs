@@ -28,7 +28,7 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-UnkStruct_020db248::UnkStruct_020db248() {
+CFieldActorEffectManage::CFieldActorEffectManage() {
     mUnk_14 = 0;
     mUnk_1c = 0;
     mUnk_18 = 0;
@@ -70,44 +70,34 @@ void CFieldActorEffectManage::func_v3(s32 a1) {
     mUnk_20 = (s32 *) func_020010ec(v5, 4);
 }
 
-struct Unkov002_020dafd4 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
+void CFieldActorEffectManage::func_02012868() {
+    s32 *v1;
+    s32 *v2;
+    s32 *v3;
+    s32 *v4;
 
-s32 func_02012868(...);
-
-void func_ov002_020dafd4(struct Unkov002_020dafd4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    func_02012868(a0);
-    v1 = a0->mUnk_14;
+    CActorManage::func_02012868();
+    v1 = mUnk_14;
     if (v1 != 0) {
-        func_02001124((void *) v1);
-        a0->mUnk_14 = 0;
+        func_02001124(v1);
+        mUnk_14 = 0;
     }
-    v2 = a0->mUnk_1c;
+    v2 = mUnk_1c;
     if (v2 != 0) {
-        func_02001124((void *) v2);
-        a0->mUnk_1c = 0;
+        func_02001124(v2);
+        mUnk_1c = 0;
     }
-    v3 = a0->mUnk_18;
+    v3 = mUnk_18;
     if (v3 != 0) {
-        func_02001124((void *) v3);
-        a0->mUnk_18 = 0;
+        func_02001124(v3);
+        mUnk_18 = 0;
     }
-    v4 = a0->mUnk_20;
+    v4 = mUnk_20;
     if (v4 == 0) {
         return;
     }
-    func_02001124((void *) v4);
-    a0->mUnk_20 = 0;
+    func_02001124(v4);
+    mUnk_20 = 0;
 }
 
 void CFieldActorEffectManage::func_v6(s32 a1) {
@@ -193,19 +183,19 @@ UnkStruct_02051784 *CFieldActorEffectManage::func_v9(s32 a1) {
     return v1;
 }
 
-void func_ov002_020db248(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db248(UnkStruct_02051784 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(a0, (struct Unk02051784Z *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, (struct Unk02051784Z *) a1);
     if (v1 < 0) {
         return;
     }
     v3 = v1 / 0x20;
     v2 = v1 % 0x20;
-    v4 = a0->mUnk_14;
+    v4 = mUnk_14;
     if (a2 != 0) {
         v4[v3] = v4[v3] | (1 << v2);
         return;
@@ -213,19 +203,19 @@ void func_ov002_020db248(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2)
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void func_ov002_020db2ac(struct Unk02012e70 *a0, s32 a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db2ac(UnkStruct_02051784 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(a0, (struct Unk02051784Z *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, (struct Unk02051784Z *) a1);
     if (v1 < 0) {
         return;
     }
     v3 = v1 / 0x20;
     v2 = v1 % 0x20;
-    v4 = a0->mUnk_1c;
+    v4 = mUnk_1c;
     if (a2 != 0) {
         v4[v3] = v4[v3] | (1 << v2);
         return;
@@ -233,19 +223,19 @@ void func_ov002_020db2ac(struct Unk02012e70 *a0, s32 a1, s32 a2) {
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void func_ov002_020db310(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db310(UnkStruct_02051784 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(a0, (struct Unk02051784Z *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, (struct Unk02051784Z *) a1);
     if (v1 < 0) {
         return;
     }
     v3 = v1 / 0x20;
     v2 = v1 % 0x20;
-    v4 = a0->mUnk_18;
+    v4 = mUnk_18;
     if (a2 != 0) {
         v4[v3] = v4[v3] | (1 << v2);
         return;
@@ -253,19 +243,19 @@ void func_ov002_020db310(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2)
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void func_ov002_020db374(struct Unk02012e70 *a0, s32 a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70(a0, (struct Unk02051784Z *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, (struct Unk02051784Z *) a1);
     if (v1 < 0) {
         return;
     }
     v3 = v1 / 0x20;
     v2 = v1 % 0x20;
-    v4 = a0->mUnk_20;
+    v4 = mUnk_20;
     if (a2 != 0) {
         v4[v3] = v4[v3] | (1 << v2);
         return;

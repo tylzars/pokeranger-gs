@@ -324,7 +324,7 @@ public:
     s32 func_ov002_0211d654();
     virtual ~CTutorialManage();
     virtual void func_02012fe4();
-    virtual s32 func_02012868();
+    virtual void func_02012868();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     s32 func_02063894(u8 *a1);

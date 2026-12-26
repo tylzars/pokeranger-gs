@@ -50,8 +50,6 @@ extern struct UnkS32x2 *data_ov002_02120b84[2];
 
 inline CFieldColorFilter::~CFieldColorFilter() {}
 
-inline UnkStruct_020db248::~UnkStruct_020db248() {}
-
 inline CFieldContext::~CFieldContext() {
     if (mUnk_1df4) {
         delete mUnk_1df4;

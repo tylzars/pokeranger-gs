@@ -136,7 +136,7 @@ s32 CTutorialManage::func_020631c4() {
     return v4;
 }
 
-s32 CTutorialManage::func_02012868() {
+void CTutorialManage::func_02012868() {
     func_02063264();
 }
 

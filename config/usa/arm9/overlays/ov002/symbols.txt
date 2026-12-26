@@ -157,16 +157,16 @@ _ZN30CFieldStationedActorDataManageD0Ev kind:function(arm,size=0x1c) addr:0x020d
 _ZN22CFieldEventActorManage7func_v8Ev kind:function(arm,size=0x1c) addr:0x020dae90
 _ZN22CFieldEventActorManageD0Ev kind:function(arm,size=0x1c) addr:0x020daeac
 _ZN22CFieldEventActorManageD1Ev kind:function(arm,size=0x14) addr:0x020daec8
-_ZN18UnkStruct_020db248C1Ev kind:function(arm,size=0x34) addr:0x020daedc
+_ZN23CFieldActorEffectManageC1Ev kind:function(arm,size=0x34) addr:0x020daedc
 _ZN23CFieldActorEffectManage7func_v3Ei kind:function(arm,size=0xc4) addr:0x020daf10
-_Z19func_ov002_020dafd4P17Unkov002_020dafd4 kind:function(arm,size=0x70) addr:0x020dafd4
+_ZN23CFieldActorEffectManage13func_02012868Ev kind:function(arm,size=0x70) addr:0x020dafd4
 _ZN23CFieldActorEffectManage7func_v6Ei kind:function(arm,size=0xd0) addr:0x020db044
 _ZN23CFieldActorEffectManage7func_v3Ev kind:function(arm,size=0xcc) addr:0x020db114
 _ZN23CFieldActorEffectManage7func_v9Ei kind:function(arm,size=0x68) addr:0x020db1e0
-_Z19func_ov002_020db248P11Unk02012e70P18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db248
-_Z19func_ov002_020db2acP11Unk02012e70ii kind:function(arm,size=0x64) addr:0x020db2ac
-_Z19func_ov002_020db310P11Unk02012e70P18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db310
-_Z19func_ov002_020db374P11Unk02012e70ii kind:function(arm,size=0x64) addr:0x020db374
+_ZN23CFieldActorEffectManage19func_ov002_020db248EP18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db248
+_ZN23CFieldActorEffectManage19func_ov002_020db2acEP18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db2ac
+_ZN23CFieldActorEffectManage19func_ov002_020db310EP18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db310
+_ZN23CFieldActorEffectManage19func_ov002_020db374EP18UnkStruct_02051784i kind:function(arm,size=0x64) addr:0x020db374
 _ZN23CFieldActorEffectManageD0Ev kind:function(arm,size=0x1c) addr:0x020db3d8
 _ZN21CFieldNormalStateBaseC2Ev kind:function(arm,size=0x10) addr:0x020db3f4
 _ZN21CFieldNormalStateBase7func_v0EP13CFieldContext kind:function(arm,size=0x8c) addr:0x020db404
@@ -2044,7 +2044,7 @@ _Z19func_ov002_0211f8b4Pi kind:function(arm,size=0x58) addr:0x0211f8b4
 _Z19func_ov002_0211f90cv kind:function(arm,size=0x30) addr:0x0211f90c
 _Z19func_ov002_0211f93cv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z19func_ov002_0211f994Pi kind:function(arm,size=0x4c) addr:0x0211f994
-@6544 kind:data(any) addr:0x0211f9e0 local
+@6542 kind:data(any) addr:0x0211f9e0 local
 data_ov002_0211f9f0 kind:data(any) addr:0x0211f9f0
 @8172 kind:data(any) addr:0x0211fa00 local
 data_ov002_0211fa30 kind:data(any) addr:0x0211fa30 local
@@ -2170,19 +2170,19 @@ __sinit_ov002_02120788 kind:function(arm,size=0x2c) addr:0x02120788
 .p__sinit_ov002_02120724 kind:data(word) addr:0x02120860
 .p__sinit_ov002_02120750 kind:data(word) addr:0x02120864
 .p__sinit_ov002_02120788 kind:data(word) addr:0x02120868
-__FUNCTION__$6424 kind:data(byte[9]) addr:0x02120880 local
-_ZTI11CFieldScene kind:data(any) addr:0x0212088c
-__FUNCTION__$6233 kind:data(byte[13]) addr:0x02120898 local
-_ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8
-__FUNCTION__$6432 kind:data(any) addr:0x021208b8 local
+__FUNCTION__$6422 kind:data(byte[9]) addr:0x02120880 local
+_ZTI11CFieldScene kind:data(any) addr:0x0212088c weak
+__FUNCTION__$6231 kind:data(byte[13]) addr:0x02120898 local
+_ZTS11CFieldScene kind:data(byte[14]) addr:0x021208a8 weak
+__FUNCTION__$6430 kind:data(any) addr:0x021208b8 local
 _ZTV11CFieldScene kind:data(any) addr:0x021208c8
-@7482 kind:data(byte[15]) addr:0x02120908 local
-@7499 kind:data(byte[13]) addr:0x02120918 local
-@7500 kind:data(byte[10]) addr:0x02120928 local
-@7502 kind:data(byte[11]) addr:0x02120934 local
-@7503 kind:data(byte[13]) addr:0x02120940 local
-@7504 kind:data(byte[13]) addr:0x02120950 local
-@7505 kind:data(byte[11]) addr:0x02120960 local
+@7480 kind:data(byte[15]) addr:0x02120908 local
+@7497 kind:data(byte[13]) addr:0x02120918 local
+@7498 kind:data(byte[10]) addr:0x02120928 local
+@7500 kind:data(byte[11]) addr:0x02120934 local
+@7501 kind:data(byte[13]) addr:0x02120940 local
+@7502 kind:data(byte[13]) addr:0x02120950 local
+@7503 kind:data(byte[11]) addr:0x02120960 local
 _ZTI24IFieldTouchInputListener kind:data(any) addr:0x0212096c weak
 _ZTI22CFieldTargetLineHandle kind:data(any) addr:0x02120974 weak
 _ZTS22CFieldTargetLineHandle kind:data(byte[25]) addr:0x02120980 weak

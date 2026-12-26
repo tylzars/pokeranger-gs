@@ -696,7 +696,7 @@ void CActorManage::func_v3(s32 a1) {
     mUnk_0c = 0;
 }
 
-s32 CActorManage::func_02012868() {
+void CActorManage::func_02012868() {
     u32 v1;
     CActor **v2;
     CActor *v3;
@@ -730,7 +730,6 @@ s32 CActorManage::func_02012868() {
         mUnk_10 = 0;
     }
     mUnk_04 = 0;
-    return 0;
 }
 
 CActor *CActorManage::func_02012934(CActor *a1, s32 a2) {

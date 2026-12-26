@@ -222,9 +222,9 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     }
 }
 
-void func_ov028_020db270(Unkov028_020db270 *a0) {
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = -0x1000;
+void CDemoSky::func_ov028_020db270() {
+    mUnk_128 = 1;
+    mUnk_130 = -0x1000;
 }
 
-void func_ov028_020db288(s32 *a0) {}
+void CDemoSky::func_ov028_020db288() {}

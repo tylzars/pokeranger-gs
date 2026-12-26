@@ -208,37 +208,29 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     }
 }
 
-struct Unkov028_020dae4cZ;
-
-struct Unkov028_020dae4cY {
-    /* 00 */ struct Unkov028_020dae4cZ *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[19];
-};
-
-void func_ov028_020dae4c(Unkov028_020dae4cY *a0) {
+void CDemoCloud::func_ov028_020dae4c() {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
     u32 v4;
-    struct Unkov028_020dae4cZ **v5;
+    s32 *v5;
 
     v1 = 0;
-    struct Unkov028_020dae4cY *v2 = a0;
+    u8 *v2 = (u8 *) this;
     do {
         v3 = 0;
         do {
             v4 = MATH_Rand16_i(&gRandContext, 0);
-            v5 = &v2->mUnk_00[v3];
+            v5 = (s32 *) v2 + v3;
             v3++;
             *(s32 *) ((u8 *) v5 + 0x10) = v4;
         } while (v3 <= 0x14);
         v1++;
-        v2++;
+        v2 += 0x54;
     } while (v1 <= 0x10);
-    ((UnkVirtuals *) a0)->func_v4(1);
-    a0->mUnk_04 = -0x1000;
+    ((UnkVirtuals *) this)->func_v4(1);
+    mUnk_04 = -0x1000;
 }
 
-void func_ov028_020daed0(Unkov028_020daed0 *a0) {
-    a0->mUnk_10d0 = 0;
+void CDemoCloud::func_ov028_020daed0() {
+    mUnk_10d0 = 0;
 }
