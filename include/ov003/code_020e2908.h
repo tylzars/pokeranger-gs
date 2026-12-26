@@ -4,10 +4,8 @@
 #include "types.h"
 class CCapturePlayer;
 
-struct Unkov003_020df8bc_4;
 struct Unkov003_020de054_8;
 class CCapturePlayer;
-struct Unkov003_020e2afc;
 class CCapturePlayer;
 struct Unkov003_020e2908Y;
 struct Unkov003_020e2accY;
@@ -32,9 +30,6 @@ struct Unkov003_020e2accZ {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020e3164(struct Unkov003_020df8bc_4 *a0);
-s32 func_ov003_020e3298(struct Unkov003_020df8bc_4 *a0);
 
 struct Unkov003_020e2ec4C {
     /* 00 */ s32 mUnk_00;

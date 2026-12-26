@@ -305,7 +305,7 @@ void Unkov003_020f8084::func_ov003_020f7fe8() {
     }
 }
 
-void Unkov003_020f803c::func_ov003_020f803c(s32 a1, Unkov003_020f803cB *a2, s32 a3, s32 a4) {
+void Unkov003_020f803c::func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
     struct Unkov003_020f803cC *v1;
     struct Unkov003_020f803cC *v2;
 
@@ -320,7 +320,7 @@ void Unkov003_020f803c::func_ov003_020f803c(s32 a1, Unkov003_020f803cB *a2, s32 
     v2->mUnk_00->mUnk_08(v2, a2, a2->mUnk_124);
 }
 
-void Unkov003_020f8084X::func_ov003_020f8084(s32 a1, Unkov003_020f8084W *a2, s32 a3, s32 a4) {
+void Unkov003_020f8084X::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
     struct Unkov003_020f8084Y *v1;
     struct Unkov003_020f8084Y *v2;
 

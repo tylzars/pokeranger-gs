@@ -18,11 +18,9 @@ struct ScriptBlock;
 struct Unkov003_020f7ebc;
 struct Unkov003_020f7ebcB;
 struct Unkov003_020f803c;
-struct Unkov003_020f803cB;
 struct Unkov003_020f803cC;
 struct Unkov003_020f8084;
 struct Unkov003_020f8084B;
-struct Unkov003_020f8084W;
 struct Unkov003_020f8084X;
 struct Unkov003_020f8084Y;
 struct Unkov003_020f8084Z;
@@ -69,15 +67,10 @@ struct Unkov003_020f7ebcB {
 };
 
 struct Unkov003_020f803c {
-    void func_ov003_020f803c(s32 a1, struct Unkov003_020f803cB *a2, s32 a3, s32 a4);
+    void func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ struct Unkov003_020f803cC *mUnk_18[6];
     /* 30 */ struct Unkov003_020f803cC *mUnk_30;
-};
-
-struct Unkov003_020f803cB {
-    /* 000 */ u8 pad_00[0x124];
-    /* 124 */ u16 mUnk_124;
 };
 
 struct Unkov003_020f803cC {
@@ -99,13 +92,8 @@ struct Unkov003_020f8084 {
     /* 030 */ struct Unkov003_020f8084B *mUnk_30;
 };
 
-struct Unkov003_020f8084W {
-    /* 000 */ s32 pad_00[73];
-    /* 124 */ u16 mUnk_124;
-};
-
 struct Unkov003_020f8084X {
-    void func_ov003_020f8084(s32 a1, struct Unkov003_020f8084W *a2, s32 a3, s32 a4);
+    void func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
     /* 00 */ s32 pad_00[6];
     /* 18 */ struct Unkov003_020f8084Y *mUnk_18[6];
     /* 30 */ struct Unkov003_020f8084Y *mUnk_30;

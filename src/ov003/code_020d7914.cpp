@@ -635,7 +635,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 func_ov003_020d8f48();
                 return;
             }
-            v4 = func_ov003_020e3298((Unkov003_020df8bc_4 *) mUnk_243c);
+            v4 = mUnk_243c->func_ov003_020e3298();
             func_ov003_020d8ee0();
             func_ov003_020d8f48();
             if (v4 == 0) {
@@ -871,7 +871,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9744(s32 a1) {
     mUnk_08.func_02016c08(0, 1);
     v1 = mUnk_243c;
     v2 = v1->mUnk_08;
-    func_ov003_020e3164((Unkov003_020df8bc_4 *) v1);
+    v1->func_ov003_020e3164();
     v3 = mUnk_243c->mUnk_08 > v2;
     func_ov003_020d8360();
     mUnk_08.func_02016d6c(0, 4, 0);

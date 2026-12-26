@@ -1467,7 +1467,7 @@ void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
         return;
     }
     pokemon->mUnk_224 = a1;
-    ((Unkov003_020f803c *) pokemon->mUnk_2c38)->func_ov003_020f803c(a1, (Unkov003_020f803cB *) pokemon, a3, a2);
+    ((Unkov003_020f803c *) pokemon->mUnk_2c38)->func_ov003_020f803c(a1, pokemon, a3, a2);
     pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[a1];
     struct Unkov003_020f8084B *skill = pokemon->mUnk_2c38 != 0 ? pokemon->mUnk_2c38->mUnk_30 : 0;
     if (skill == 0) {
@@ -1494,7 +1494,7 @@ void CCapturePokemon::func_ov003_020f1720(s32 a1, s32 a2, s32 a3) {
     }
     v2 = &mUnk_3a78;
     v2->func_v7();
-    ((Unkov003_020f8084X *) mUnk_2c38)->func_ov003_020f8084(a1, (Unkov003_020f8084W *) this, a3, a2);
+    ((Unkov003_020f8084X *) mUnk_2c38)->func_ov003_020f8084(a1, this, a3, a2);
     mUnk_222 = mUnk_2c38->mUnk_0c[a1];
 }
 

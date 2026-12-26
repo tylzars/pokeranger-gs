@@ -11,14 +11,12 @@ struct Unkov003_020d11d4B;
 struct Unk01ff8050B;
 struct Unk0204f2c4;
 class CCaptureContext;
-struct Unkov003_020d0c58;
 struct Unkov003_020d0c58B;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
 struct Unkov003_020d1670Z;
 struct Unkov003_020d6144Y;
 struct Unkov003_020e498cY;
-struct Unkov003_020e4d80Z;
 class CCapturePokemon;
 struct Unkov003_020f24c0;
 struct Unkov003_020f2690;
@@ -88,18 +86,6 @@ public:
     /* c */ u8 mUnk_0c;
     /* d */ u8 pad_0d[0x1];
     /* e */ s16 mUnk_0e;
-};
-
-struct Unkov003_020d0c58 {
-    /* 000 */ u8 pad_00[0x1c];
-    /* 01c */ u8 mUnk_1c;
-    /* 01d */ u8 pad_1d[0x13b];
-    /* 158 */ u8 mUnk_158;
-    /* 159 */ u8 mUnk_159;
-    /* 15a */ u8 pad_15a[0x6];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ u8 pad_164[0x14];
-    /* 178 */ s32 mUnk_178;
 };
 
 struct Unkov003_020d0c58B {
@@ -185,11 +171,6 @@ struct Unkov003_020e498cY {
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ u8 mUnk_04[0x4];
-};
-
-struct Unkov003_020e4d80Z {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
 };
 
 struct Unkov003_020f24c0 {

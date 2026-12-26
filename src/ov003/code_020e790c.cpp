@@ -735,7 +735,7 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Unk020031ac *a2) {
     struct Unk020031ac b0;
     struct Unk020031ac b1;
 
-    if ((u32) func_ov003_020e4d80((Unkov003_020e4d80Z **) v1) <= 2) {
+    if ((u32) func_ov003_020e4d80((CCapturePlayer **) v1) <= 2) {
         return 0xff;
     }
     v2 = func_ov003_020e8f80_inline((s32) v1, a1);
