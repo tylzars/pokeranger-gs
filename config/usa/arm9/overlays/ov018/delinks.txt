@@ -6,46 +6,6 @@
 
 // provisional: file name and boundaries
 src/ov018/code_020d00c0_ov018.cpp:
-    .text       start:0x020d00c0 end:0x020d0a68
+    .text       start:0x020d00c0 end:0x020d5108
+    .rodata     start:0x020d5108 end:0x020d5924
     .data       start:0x020d5940 end:0x020d59e0
-
-// provisional: file name and boundaries
-src/ov018/code_020d0a68.cpp:
-    .text       start:0x020d0a68 end:0x020d1420
-    .rodata     start:0x020d5454 end:0x020d5924
-
-// provisional: file name and boundaries
-src/ov018/code_020d1420.cpp:
-    .text       start:0x020d1420 end:0x020d190c
-
-// provisional: file name and boundaries
-src/ov018/code_020d190c_ov018.cpp:
-    .text       start:0x020d190c end:0x020d1e54
-
-// provisional: file name and boundaries
-src/ov018/code_020d1e54.cpp:
-    .text       start:0x020d1e54 end:0x020d21d4
-
-// provisional: file name and boundaries
-src/ov018/code_020d21d4.cpp:
-    .text       start:0x020d21d4 end:0x020d2a0c
-
-// provisional: file name and boundaries
-src/ov018/code_020d2a0c.cpp:
-    .text       start:0x020d2a0c end:0x020d3128
-
-// provisional: file name and boundaries
-src/ov018/code_020d3128.cpp:
-    .text       start:0x020d3128 end:0x020d3898
-
-// provisional: file name and boundaries
-src/ov018/code_020d3898.cpp:
-    .text       start:0x020d3898 end:0x020d3f70
-
-// provisional: file name and boundaries
-src/ov018/code_020d3f70.cpp:
-    .text       start:0x020d3f70 end:0x020d3ff0
-
-// provisional: file name and boundaries
-src/ov018/code_020d3ff0.cpp:
-    .text       start:0x020d3ff0 end:0x020d5108
