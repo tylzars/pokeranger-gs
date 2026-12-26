@@ -30,8 +30,20 @@ s32 DWC_Http_FinishHeader(struct Http *a0);
 void DWC_Http_StartThread(struct Http *a0, s32 a1);
 extern struct DWCHttpParam gAuthHttpParam;
 extern struct Unkov004_022736a4B gHasServerTime;
+char data_ov004_022b0894[4] = "Jan";
+char data_ov004_022b0890[4] = "Feb";
+char data_ov004_022b088c[4] = "Mar";
+char data_ov004_022b0888[4] = "Apr";
+char data_ov004_022b0884[4] = "May";
+char data_ov004_022b0880[4] = "Oct";
+char data_ov004_022b087c[4] = "Nov";
+char data_ov004_022b0878[4] = "Aug";
+char data_ov004_022b0874[4] = "Sep";
+char data_ov004_022b0870[4] = "Dec";
+char data_ov004_022b086c[4] = "Jul";
+char data_ov004_022b0868[4] = "Jun";
 char *gHttpMonthNames[12] = {
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    data_ov004_022b0894, data_ov004_022b0890, data_ov004_022b088c, data_ov004_022b0888, data_ov004_022b0884, data_ov004_022b0868, data_ov004_022b086c, data_ov004_022b0878, data_ov004_022b0874, data_ov004_022b0880, data_ov004_022b087c, data_ov004_022b0870,
 };
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
