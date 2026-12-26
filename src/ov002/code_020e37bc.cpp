@@ -63,7 +63,6 @@ struct Unkov002_020e3114_109 {
 
 void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
 
-extern u8 data_ov002_0212134c[];
 
 void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;

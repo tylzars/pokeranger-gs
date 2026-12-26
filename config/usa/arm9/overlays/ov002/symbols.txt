@@ -2567,11 +2567,12 @@ _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0
 _ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-data_ov002_02125160 kind:data(any) addr:0x02125160
+data_ov002_0212514c kind:data(any) addr:0x0212514c
+__FUNCTION__$5897 kind:data(byte[5]) addr:0x02125160 local
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168
-_ZTS23CCommuFieldMapJumpState kind:data(any) addr:0x02125174
+_ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-data_ov002_021251b0 kind:data(any) addr:0x021251b0
+@5990 kind:data(byte[27]) addr:0x021251b0 local
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0

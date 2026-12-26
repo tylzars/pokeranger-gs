@@ -59,7 +59,6 @@ struct Unkov002_020e3114_109 {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-extern u8 data_ov002_0212134c[];
 extern u8 data_ov002_02121368[];
 
 CFieldRestartState::CFieldRestartState() {}

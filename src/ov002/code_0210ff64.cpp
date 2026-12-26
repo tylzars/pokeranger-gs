@@ -435,7 +435,6 @@ CActor *CCommuPlayerManage::func_v8() {
 
 void CCommuPlayerManage::func_v6(s32 a1) {}
 
-extern u8 data_ov002_021251b0[];
 
 typedef s32 (*FN)(...);
 

@@ -466,7 +466,6 @@ struct Unk02271ad4 {
     /* 08 */ char *mUnk_08;
 };
 
-
 // non-matching: regs
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize) {
     s32 encodedLength;

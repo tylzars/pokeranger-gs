@@ -166,7 +166,6 @@ void CFieldToSignState::func_v3() {}
 
 CFieldToSignState::~CFieldToSignState() {}
 
-extern u8 data_ov002_0212134c[];
 extern u8 data_ov002_02121368[];
 
 struct Unkov002_020e39b4W {
