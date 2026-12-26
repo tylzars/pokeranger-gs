@@ -64,6 +64,7 @@ public:
 };
 
 struct UnkStruct_020edb9cB {
+    UnkStruct_020edb9cB() {}
     void func_ov003_020f4504(s32 a1, s32 a2, s32 a3);
     void func_ov003_020f4540();
     void func_ov003_020f457c();
