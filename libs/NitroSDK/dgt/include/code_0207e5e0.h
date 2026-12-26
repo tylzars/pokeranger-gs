@@ -5,23 +5,23 @@
 
 struct Unk0207e5e0 {
     /* 00 */ void (*mHashBlockFunc)(DGTHash2Context *ctx, const void *block, s32 length);
-    /* 04 */ const u8 *mUnk_04;
-    /* 08 */ const u8 *mUnk_08;
-    /* 0c */ const u8 *mUnk_0c;
-    /* 10 */ const u8 *mUnk_10;
-    /* 14 */ const u8 *mUnk_14;
-    /* 18 */ const u8 *mUnk_18;
-    /* 1c */ const u8 *mUnk_1c;
-    /* 20 */ const u8 *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 04 */ u8 *mExpected[4];
+    /* 14 */ char *mMessages[4];
+    /* 24 */ s32 mRepeats[4];
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+// the texts of the self test and their SHA-1 digests
+extern char data_020a9a38[4];
+extern u8 data_020a9a3c[21];
+extern u8 data_020a9a54[21];
+extern u8 data_020a9a6c[21];
+extern u8 data_020a9a84[21];
+extern char data_020a9a9c[57];
+extern char data_020a9ad8[65];
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
 void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest);

@@ -2434,6 +2434,11 @@ libs/NitroSDK/dgt/src/code_0207e1dc.c:
 libs/NitroSDK/dgt/src/code_0207e5e0.c:
     .text       start:0x0207e5e0 end:0x0207eb7c
     .rodata     start:0x020a18f4 end:0x020a1948
+    .data       start:0x020a9a00 end:0x020a9a38
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_020a9a38.c:
+    .data       start:0x020a9a38 end:0x020a9b1c
 
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/digest_hash_block.s:

@@ -6,6 +6,17 @@
 #include "code_0207e930.h"
 
 extern struct Unk0207e5e0 data_020a9a04;
+extern char data_020a9a00[2];
+
+void DGTi_hash2_arm4_small(DGTHash2Context *ctx, const void *block, s32 length);
+
+char data_020a9a00[2] = "a";
+struct Unk0207e5e0 data_020a9a04 = {
+    DGTi_hash2_arm4_small,
+    {data_020a9a6c, data_020a9a84, data_020a9a3c, data_020a9a54},
+    {data_020a9a38, data_020a9a9c, data_020a9a00, data_020a9ad8},
+    {1, 1, 1000000, 10},
+};
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *buf;
