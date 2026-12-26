@@ -167,19 +167,19 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
     s32 v7;
     s32 v8;
     s32 v9;
-    struct Unk0203f8f4X b212;
-    u8 b108[104];
-    struct Unk0203f8f4X b4;
+    NNSFndArchive b212;
+    NNSFndArchive b108;
+    NNSFndArchive b4;
     s32 b0;
 
     if (mUnk_00 == 0) {
         v1 = mUnk_0c.mUnk_14 == 5;
         if (v1 != 0) {
-            if (ArchiveLoadFromMemory((NNSFndArchive *) (&b212), "MPK", mUnk_0c.mUnk_0c) != 0) {
+            if (ArchiveLoadFromMemory(&b212, "MPK", mUnk_0c.mUnk_0c) != 0) {
                 v2 = 0;
-                v3 = b212.mUnk_60->mUnk_08;
+                v3 = b212.mFatData->mUnk_08;
                 for (v4 = 0; v4 < v3; v4++) {
-                    v7 = (s32) NNS_FndGetArchiveFileByIndex((NNSFndArchive *) (&b212), v4);
+                    v7 = (s32) NNS_FndGetArchiveFileByIndex(&b212, v4);
                     if (v7 != 0) {
                         MIi_CpuCopyFast((void *) v7, (&b0), 4);
                         if (b0 == 0x52594c) {
@@ -188,22 +188,22 @@ s32 UnkStruct_0203f8b4::func_0203f8f4() {
                     }
                 }
                 if (v2 != 0) {
-                    if (ArchiveLoadFromMemory((NNSFndArchive *) b108, "MLY", v2) != 0) {
-                        if (ArchiveLoadFromMemory((NNSFndArchive *) (&b4), "MLG",
-                                                  NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
-                            v8 = b4.mUnk_60->mUnk_08;
+                    if (ArchiveLoadFromMemory(&b108, "MLY", v2) != 0) {
+                        if (ArchiveLoadFromMemory(&b4, "MLG",
+                                                  NNS_FndGetArchiveFileByIndex(&b108, 0)) != 0) {
+                            v8 = b4.mFatData->mUnk_08;
                             mUnk_08 = v8;
                             mUnk_04 = new class CMapPlacementDataLayerBase *[v8];
                             v9 = 0;
                             for (; v9 < mUnk_08; v9++) {
                                 mUnk_04[v9] =
-                                    func_0203fb18((s32) NNS_FndGetArchiveFileByIndex((NNSFndArchive *) (&b4), v9));
+                                    func_0203fb18((s32) NNS_FndGetArchiveFileByIndex(&b4, v9));
                             }
-                            ArchiveUnload((FSArchive *) (&b4));
+                            ArchiveUnload(&b4.mFsArchive);
                         }
-                        ArchiveUnload((FSArchive *) b108);
+                        ArchiveUnload(&b108.mFsArchive);
                     }
-                    ArchiveUnload((FSArchive *) (&b212));
+                    ArchiveUnload(&b212.mFsArchive);
                 }
             }
             mUnk_00 = 1;

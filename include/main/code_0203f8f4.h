@@ -7,8 +7,6 @@
 #include "main/code_0203f3b8.h"
 
 struct Unk02040268;
-struct Unk0203f8f4X;
-struct Unk0203f8f4Y;
 struct Unk02040068;
 struct Unk02040068B;
 struct Unk020400b0;
@@ -28,17 +26,6 @@ struct Unk0203fb18Z {
 
 struct Unk020401acB {
     /* 00 */ s32 mUnk_00[9];
-};
-
-struct Unk0203f8f4X {
-    /* 00 */ s32 pad_00[24];
-    /* 60 */ struct Unk0203f8f4Y *mUnk_60;
-    /* 64 */ s32 pad_64[1];
-};
-
-struct Unk0203f8f4Y {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
 };
 
 struct Unk02040068 {
