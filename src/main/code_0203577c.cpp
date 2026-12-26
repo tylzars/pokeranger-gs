@@ -25,8 +25,103 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "main/code_02026a44.h"
+#include "main/code_02029ac4.h"
+#include "main/code_0202f9c8.h"
 
 extern const u8 data_0209c130[10];
+
+CEnvEffectVolcano::CEnvEffectVolcano() {
+    mUnk_3d0 = 0;
+    mUnk_3d4 = 0;
+    mUnk_170 = 0;
+    mUnk_e8 = 1;
+}
+
+void CEnvEffectVolcano::func_v30(s32 a1) {
+    mUnk_7c = a1;
+    func_v6();
+}
+
+void CEnvEffectVolcano::func_v6() {
+    s32 v1;
+
+    CEnvEffectBase::func_v6();
+    v1 = 0;
+    mUnk_78 = v1;
+    mUnk_100 = v1;
+    do {
+        mUnk_104[v1] = 0;
+        mUnk_114[v1] = 0;
+        v1++;
+    } while (v1 < 4);
+    mUnk_174 = 0x20;
+    mUnk_3c8.mUnk_04 = 0x20;
+    mUnk_58 = mUnk_174;
+    mUnk_3d0 = (int) (func_020010ec(mUnk_174 * 0xc, 4));
+    mUnk_3d4 = (struct Unk02035dcc_2 *) func_020010ec(mUnk_174 * 0x3c, 4);
+}
+
+void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
+    struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
+    s32 v1 __attribute__((aligned(4)));
+
+    mUnk_100 = p1->mUnk_28;
+    if (p1->mUnk_4e == 5) {
+        mUnk_58 = 0x10;
+        mUnk_174 = 0x10;
+    }
+    for (v1 = 0; v1 < 4; v1++) {
+        mUnk_104[v1] = p1->mUnk_2c[v1];
+        mUnk_114[v1] = p1->mUnk_3c[v1];
+    }
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    mUnk_f8 = p1->mUnk_10;
+    mUnk_fc = p1->mUnk_14;
+    mUnk_74 = mUnk_f8->mUnk_06;
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
+    func_v27(1);
+    mUnk_170 = 0;
+    mUnk_3c8.mUnk_00 = 1;
+    mUnk_180 = 1;
+    mUnk_184 = 1;
+    func_020305c4(mUnk_fc, &mUnk_124);
+    func_02030ad0(mUnk_f8, &mUnk_164, 1);
+    mUnk_f0 = 0;
+    mUnk_f4 = 0;
+    func_02033214();
+    CEnvEffectBase::func_v18(0, -1);
+}
+
+void CEnvEffectVolcano::func_v9() {
+    void *v1;
+    void *v2;
+    s32 v3;
+    void *v4;
+
+    CEnvEffectBase::func_v9();
+    v1 = mUnk_198;
+    if (v1 != 0) {
+        FreeObject(v1);
+        mUnk_198 = 0;
+    }
+    v2 = mUnk_19c;
+    if (v2 != 0) {
+        FreeObject(v2);
+        mUnk_19c = 0;
+    }
+    v3 = mUnk_3d0;
+    if (v3 != 0) {
+        FreeObject((void *) v3);
+        mUnk_3d0 = 0;
+    }
+    v4 = mUnk_3d4;
+    if (v4 != 0) {
+        FreeObject(v4);
+        mUnk_3d4 = 0;
+    }
+    mUnk_70 = 0;
+}
 
 void CEnvEffectVolcano::func_v8(u32 a1) {
     s32 v1;
