@@ -552,16 +552,6 @@ static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     return ret;
 }
 
-struct UnkS32x2 data_ov002_02120bdc[13] = {
-    {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
-    {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
-};
-
-struct UnkS32x2 data_ov002_02120b8c[10] = {
-    {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
-    {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
-};
-
 void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     if (mUnk_1f14 == 0x16) {
         a = 1;
@@ -2812,10 +2802,6 @@ CFieldActor *CFieldContext::func_ov002_020da1b0(s32 a1) {
     return (CFieldActor *) (v1 != 0 ? v1 + a1 * 0xa28 : 0);
 }
 
-struct UnkS32x2 *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
-
-const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
-
 void func_ov002_020da1d0(CFieldContext *a0) {
     s32 v1;
     s32 v2;
@@ -3134,94 +3120,3 @@ void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2) {
     }
     (*(*v1))(v1, a1, a2);
 }
-
-CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
-    mUnk_04 = 0x7fffffff;
-}
-
-void CFieldColorFilter::func_ov002_020dac24(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v2 = mUnk_18;
-        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
-    }
-    v3 = mUnk_24 + a1;
-    mUnk_24 = v3;
-    if (v3 >= mUnk_20) {
-        mUnk_24 = 0;
-        mUnk_20 = 0;
-        mUnk_14 = mUnk_1c;
-    }
-    if (mUnk_14 <= 0) {
-        mUnk_0c = mUnk_0c & ~1;
-    }
-}
-
-void CFieldColorFilter::func_ov002_020daca0() {
-    if ((mUnk_0c & 1) == 0) {
-        return;
-    }
-    data_020ab4a0.func_0200ce9c(this);
-}
-
-s32 CFieldColorFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
-    G3_Identity();
-    G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
-    return 1;
-}
-
-typedef s32 (*FN)(...);
-
-void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
-    CFieldColorFilter *a0 = this;
-    reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
-    reg_G3_COLOR = a0->mUnk_10;
-    G3_Begin(1);
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0xc00000;
-    reg_G3_VTX_XY = 0xc00100;
-    reg_G3_VTX_XY = 0x100;
-    G3_End();
-    G3_RestoreMtx(0);
-    if (!param_1) {
-        return;
-    }
-    param_1->func_v0();
-}
-
-extern const s32 data_ov002_0211fa30[];
-
-void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
-    u32 v1;
-    u32 v3;
-    struct UnkS32x2 *v4;
-    Unk02010668 *v5;
-    s32 v6;
-
-    mUnk_38 = 0;
-    if (a1 < 0) {
-        return;
-    }
-    if (a1 >= 2) {
-        return;
-    }
-    v1 = data_ov002_0211fa30[a1];
-    func_0200e4f0(v1 + 0x14);
-    for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1,
-                           data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
-        if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
-            mUnk_38 = v5;
-        }
-    }
-}
-
-s32 func_02012868(...);
-

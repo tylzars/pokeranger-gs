@@ -1,8 +1,27 @@
+#include "ov002/code_020d3a54.h"
+#include "main/code_02000b98.h"
+#include "main/code_0200910c.h"
+#include "main/code_02013b3c.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_0203f8f4.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020da1d0.h"
+#include "ov002/code_020ebfe0.h"
+#include "main/code_02003060.h"
+#include "fixed_vector_math.h"
+#include "fixed_arctangent.h"
+#include "ov002/code_020f80d0.h"
+#include "main/code_02020bd4.h"
+#include "main/code_02021698.h"
+#include "ov002/code_02105590.h"
+#include "ov002/code_02105bc4.h"
+#include "ov002/code_02105b6c.h"
+#include "ov002/code_020e9be0.h"
+#include "unk_virtuals.h"
+#include "ov002/code_020d6408_types.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020d4140.h"
-#include "ov002/code_020da1d0.h"
 #include "main/code_0200e724.h"
-#include "ov002/code_020e9be0.h"
 #include "main/code_0201071c.h"
 #include "main/code_02058300.h"
 #include "main/code_02059f14.h"
@@ -13,40 +32,28 @@
 #include "main/code_020096fc.h"
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020db61c.h"
-#include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
-#include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_020179ac.h"
-#include "main/code_0203e6e4.h"
-#include "ov002/code_020d2f50.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0204e55c.h"
-#include "unk_virtuals.h"
 #include "array_delete.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02009000.h"
-#include "ov002/code_020d3a54.h"
 #include "ov002/code_020d4f3c.h"
-#include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020ebfe0.h"
 #include "ov002/code_020dcee0.h"
 #include "ov002/code_020d6408.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_02062d28.h"
-#include "ov002/code_02105590.h"
-#include "ov002/code_02105bc4.h"
-#include "ov002/code_02105b6c.h"
 #include "ov002/code_02120384.h"
 #include "ov002/code_020eccb0.h"
-#include "main/code_02013b3c.h"
 #include "main/code_020596a0.h"
 #include "main/code_0205787c.h"
 #include "ov003/code_021018e4.h"
@@ -66,20 +73,17 @@
 #include "main/code_02055f40.h"
 #include "main/code_02023108.h"
 #include "code_020744a4.h"
-#include "main/code_02003060.h"
 #include "ov002/code_020fe19c.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 #include "types.h"
 #include "ov002/code_020f6224.h"
-#include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 #include "main/code_0205ea50.h"
 #include "ov002/code_020f88ac.h"
-#include "ov002/code_020f80d0.h"
 #include "main/code_0205167c.h"
 #include "ov002/code_020daedc.h"
 #include "ov002/code_020fb254.h"
@@ -92,8 +96,6 @@
 #include "ov002/code_02105db8.h"
 #include "ov002/code_02104334.h"
 #include "ov002/code_020e18b4.h"
-#include "main/code_02020bd4.h"
-#include "main/code_02021698.h"
 #include "ov002/code_020e8a64.h"
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020eb434.h"
@@ -132,12 +134,61 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-typedef s32 (*FN)(...);
+CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+    mUnk_04 = 0x7fffffff;
+}
 
-typedef s32 (*FN)(...);
+void CFieldColorFilter::func_ov002_020dac24(s32 a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
 
-typedef s32 (*FN)(...);
+    v1 = mUnk_20;
+    if (v1 != 0) {
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    }
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 >= mUnk_20) {
+        mUnk_24 = 0;
+        mUnk_20 = 0;
+        mUnk_14 = mUnk_1c;
+    }
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
+    }
+}
 
-CFieldStationedActorDataManage::~CFieldStationedActorDataManage() {}
+void CFieldColorFilter::func_ov002_020daca0() {
+    if ((mUnk_0c & 1) == 0) {
+        return;
+    }
+    data_020ab4a0.func_0200ce9c(this);
+}
 
-CFieldStationedActorDataManage data_ov002_021260f0;
+s32 CFieldColorFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    G3_Identity();
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Translate(0, 0, a1 + 1);
+    return 1;
+}
+
+void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
+    CFieldColorFilter *a0 = this;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
+    reg_G3_COLOR = a0->mUnk_10;
+    G3_Begin(1);
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = 0x100;
+    G3_End();
+    G3_RestoreMtx(0);
+    if (!param_1) {
+        return;
+    }
+    param_1->func_v0();
+}
