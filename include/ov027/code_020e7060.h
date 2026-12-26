@@ -4,57 +4,27 @@
 #include "ov027/code_020e3550_ov027.h"
 
 class CRangerNetScene;
-struct Unkov027_020e3becZ;
-struct Unkov027_020e71a0Y;
-struct Unkov027_020e71a0Z;
+class UnkStruct_ov027_020e3984;
 struct Unkov027_020e72f4Z;
-struct Unkov027_020e7710Y;
-struct Unkov027_020e7710Z;
+class UnkStruct_ov027_020e3984;
 struct Unkov027_020e7884Z;
 struct Unkov027_020e7accX;
-struct Unkov027_020e7accY;
-struct Unkov027_020e7accZ;
-
-struct Unkov027_020e71a0Z {
-    /* 0 */ s32 pad_00[21];
-};
-
-struct Unkov027_020e71a0Y {
-    /* 0 */ CRangerNetScene *mUnk_00;
-    /* 4 */ s32 pad_04[2];
-    /* c */ struct Unkov027_020e71a0Z mUnk_0c;
-};
+class UnkStruct_ov027_020e3984;
 
 struct Unkov027_020e72f4Z {
-    /* 0 */ void *mUnk_00[1];
-    /* 4 */ void *mUnk_04;
-    /* 8 */ void *mUnk_08;
-};
-
-struct Unkov027_020e7710Y {
-    /* 0 */ CRangerNetScene *mUnk_00;
-    /* 4 */ s32 pad_04[2];
-    /* c */ struct Unkov027_020e7710Z mUnk_0c;
+    /* 0 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
+    /* 4 */ UnkStruct_ov027_020e3984 *mUnk_04;
+    /* 8 */ UnkStruct_ov027_020e3984 *mUnk_08;
 };
 
 struct Unkov027_020e7884Z {
-    /* 0 */ struct Unkov027_020e3becZ *mUnk_00[1];
-    /* 4 */ void *mUnk_04;
-    /* 8 */ void *mUnk_08;
+    /* 0 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
+    /* 4 */ UnkStruct_ov027_020e3984 *mUnk_04;
+    /* 8 */ UnkStruct_ov027_020e3984 *mUnk_08;
 };
 
 struct Unkov027_020e7accX {
-    /* 0 */ struct Unkov027_020e7accZ *mUnk_00[1];
-    /* 4 */ struct Unkov027_020e7accZ *mUnk_04;
-    /* 8 */ struct Unkov027_020e7accZ *mUnk_08;
-};
-
-struct Unkov027_020e7accZ {
-    /* 0 */ s32 pad_00[21];
-};
-
-struct Unkov027_020e7accY {
-    /* 0 */ CRangerNetScene *mUnk_00;
-    /* 4 */ s32 pad_04[2];
-    /* c */ struct Unkov027_020e7accZ mUnk_0c;
+    /* 0 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
+    /* 4 */ UnkStruct_ov027_020e3984 *mUnk_04;
+    /* 8 */ UnkStruct_ov027_020e3984 *mUnk_08;
 };
