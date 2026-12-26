@@ -89,7 +89,7 @@ CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     v1 = (CSkyCapturePokemon *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
         ((CActor *) v1)
-            ->func_02010668((void *) (s32) func_0200e724(&data_ov023_020d9470.mUnk_1814, a2,
+            ->func_02010668((void *) (s32) data_ov023_020d9470.mUnk_1814.func_0200e724(a2,
                                                          0xff, 5, 0, 0, 0, 0, 0, 0),
                             0);
         v1->func_v6();

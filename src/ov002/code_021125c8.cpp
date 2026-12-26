@@ -210,8 +210,8 @@ struct Unkov002_02112b80B {
 
 void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
-    func_02012ae0(&data_ov002_02126138);
-    func_0200e978(&a1->mUnk_1ea4);
+    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    a1->mUnk_1ea4.func_0200e978();
     (((CFieldContext *) a1)->func_v11(-1))->func_02010a04(0, 0);
 }
 

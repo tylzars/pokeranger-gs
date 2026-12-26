@@ -271,8 +271,8 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_020bd32c.func_0205c4b0(2, 3);
     p1->mUnk_08->func_ov003_020d5c00(5);
     data_ov003_0211e228->func_ov003_020f833c();
-    func_0200e588(&data_ov003_0211e46c);
-    func_0200e588(&data_ov003_0211e4a4);
+    data_ov003_0211e46c.func_0200e588();
+    data_ov003_0211e4a4.func_0200e588();
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.func_02012934(0, 1);
@@ -289,7 +289,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v6 = &data_ov003_0211e4dc;
     v7 = (s32) func_0200e61c((CActorDataManage *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
-        func_0200e920((CActorDataManage *) v6, (UnkS32x3 *) v7);
+        ((CActorDataManage *) v6)->func_0200e920((UnkS32x3 *) v7);
     }
     func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;

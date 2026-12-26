@@ -207,7 +207,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
                 struct Unk02010668 *r =
-                    func_0200e724(&a1->mUnk_1ea4, d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
+                    a1->mUnk_1ea4.func_0200e724(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
                 CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
                                      ->func_02012934(NULL, 1);
                 struct Unk020031acB v((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
@@ -230,7 +230,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s->func_v9(v.mUnk_00 + ((i * 0x10 + 0x20) << 12), v.mUnk_04 - ((i * 8 + 0x40) << 12));
             }
             struct Unk02010668 *r =
-                func_0200e724(&a1->mUnk_1ea4, 0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
+                a1->mUnk_1ea4.func_0200e724(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
             mUnk_14 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
                           ->func_02012934(NULL, 1);
             mUnk_14->func_02010668(r, 0);
@@ -441,7 +441,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 30:
             ((s32(*)(...)) func_02012ae0)(&data_ov002_02126138);
-            func_0200e978(&a1->mUnk_1ea4);
+            a1->mUnk_1ea4.func_0200e978();
             mUnk_6c->func_02010968(0x4000);
             a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x118000, 0xaa000), 0x14);
             a1->func_v11(-1)->mUnk_b0.func_020139a0(&Unk020031acB(0x118000, 0xaa000), 0x14);
@@ -473,7 +473,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                             if (s) {
                                 s->func_ov002_020f99b4();
                                 struct Unk02010668 *r =
-                                    func_0200e724(&a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12,
+                                    a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12,
                                                   a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
                                 s->func_02010668(r, a1->func_ov002_020da3fc(n));
                                 s->mUnk_08 = k;

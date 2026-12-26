@@ -76,7 +76,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
 
     a1->mUnk_1874 = 0;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
-    mUnk_08.func_02010668(func_0200e724(&a1->mUnk_1814, 0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_08.func_02010668(a1->mUnk_1814.func_0200e724(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
     (&mUnk_08)->func_v6();
     func_ov023_020d5f00(&a1->mUnk_994);
     ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);

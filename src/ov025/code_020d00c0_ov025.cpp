@@ -225,7 +225,7 @@ void CDoubleScreenContext::func_ov025_020d0588() {
 
     mUnk_12c.mUnk_1c = &data_ov025_020d2f1c;
     (*(CDoubleScreenContext **) &data_ov025_020d2b00) = this;
-    func_0200e4f0(&mUnk_f4, 0x40);
+    mUnk_f4.func_0200e4f0(0x40);
     v1 = mUnk_12c.mUnk_1c;
     v1->func_v3(0x80);
     func_ov025_020d1ff0(&mUnk_40);
@@ -238,9 +238,9 @@ void CDoubleScreenContext::func_ov025_020d05e4() {
     s32 v1;
 
     for (v1 = 0; v1 <= 0xa; v1++) {
-        func_0200e724(&mUnk_f4, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        mUnk_f4.func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    func_0200e724(&mUnk_f4, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    mUnk_f4.func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov025_020d1404((Unkov025_020d1404Z_2 *) this->mUnk_12c.mUnk_1c);
     func_ov025_020d253c((s32) &mUnk_150, (s32) (data_020bd51c.mUnk_00 + 0x69a));
     func_ov025_020d257c(&mUnk_150);
@@ -252,7 +252,7 @@ void CDoubleScreenContext::func_ov025_020d06a0() {
 
     v1 = mUnk_12c.mUnk_1c;
     v1->func_02012868();
-    func_0200e588(&mUnk_f4);
+    mUnk_f4.func_0200e588();
     func_ov025_020d2570(&mUnk_150);
     func_ov025_020d2028(&mUnk_40);
     v2 = 0;
@@ -505,7 +505,7 @@ s32 func_ov025_020d0bf4(s32 *a0) {
     v1 = *a0;
     v2 = &data_ov025_020d2b10.mUnk_f4;
     if (v2) {
-        func_0200e724(v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

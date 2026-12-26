@@ -136,12 +136,12 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(1);
     v6 = &mUnk_1dfc;
-    mUnk_57ac = func_0200e724(v6, 0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
-    mUnk_57b0 = func_0200e724(v6, 0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
+    mUnk_57ac = v6->func_0200e724(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
+    mUnk_57b0 = v6->func_0200e724(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
     v2 = data_020b99f8->vfunc_74();
     for (v3 = 0; v3 < 4; v3++) {
-        func_0200e4f0(&mUnk_56b8[v3], 1);
+        mUnk_56b8[v3].func_0200e4f0(1);
         mUnk_5798[v3] = 0;
     }
     v7 = &mUnk_1e6c;

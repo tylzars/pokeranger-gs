@@ -202,7 +202,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             c = 3;
                         }
                         struct Unk02010668 *r =
-                            func_0200e724(&a1->mUnk_1e34, d, c, 12, a1->func_ov002_020da150(i),
+                            a1->mUnk_1e34.func_0200e724(d, c, 12, a1->func_ov002_020da150(i),
                                           a1->func_ov002_020da180(i), 0, 0, 0, 0);
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         CFieldActor *s = a1->func_ov002_020da1b0(i);
@@ -232,7 +232,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s32 n = a1->func_ov002_020da32c();
                         Unk0205f25c *d = data_020bd37c.func_0205f25c(mUnk_120[i]);
                         struct Unk02010668 *r =
-                            func_0200e724(&a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12,
+                            a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12,
                                           a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
                         CFieldPokemon *s =
@@ -268,7 +268,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 }
                 for (s32 i = 0; i < 16; i++) {
                     if (mUnk_48[i] != -1) {
-                        struct Unk02010668 *r = func_0200e724(&a1->mUnk_1ea4, mUnk_48[i],
+                        struct Unk02010668 *r = a1->mUnk_1ea4.func_0200e724(mUnk_48[i],
                                                               mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
                         CActor *s = data_ov002_02126138.func_02012934(NULL, 1);
                         s->func_v10(&v);
@@ -516,7 +516,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
         mUnk_88[v1] = 0;
     }
     func_02012ae0((CActorManage *) &data_ov002_02126138);
-    func_0200e978(&a1->mUnk_1ea4);
+    a1->mUnk_1ea4.func_0200e978();
     ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(0, 0);
     func_ov002_02105cac((CFieldActorManage *) a1->mUnk_1f44);
     if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||

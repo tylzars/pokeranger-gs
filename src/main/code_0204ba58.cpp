@@ -57,7 +57,7 @@ void CCommuIcon::func_0204bbf4() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct Unk02010668 *v1 = func_0200e724(mUnk_04, data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        struct Unk02010668 *v1 = mUnk_04->func_0200e724(data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
         if (mUnk_08[i] != 0) {
             delete mUnk_08[i];
             mUnk_08[i] = 0;

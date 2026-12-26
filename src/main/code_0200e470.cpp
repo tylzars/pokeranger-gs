@@ -41,7 +41,7 @@
 #include "ov002/code_020d6408_types.h"
 
 CActorDataManage::~CActorDataManage() {
-    func_0200e588(this);
+    func_0200e588();
 }
 
 struct Unk0200e4f0Z {
@@ -51,8 +51,8 @@ struct Unk0200e4f0Z {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_0200e4f0(CActorDataManage *p, s32 a1) {
-    struct Unk0200e4f0Z *a0 = (struct Unk0200e4f0Z *) p;
+void CActorDataManage::func_0200e4f0(s32 a1) {
+    struct Unk0200e4f0Z *a0 = (struct Unk0200e4f0Z *) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -79,30 +79,30 @@ void func_0200e4f0(CActorDataManage *p, s32 a1) {
         a0->mUnk_0c = v4;
         ((s32(*)(...)) MI_CpuFill8)(v4, 0, a1 * 0x28);
     }
-    func_0200ecd8((CActorDataManage *) a0);
+    ((CActorDataManage *) a0)->func_0200ecd8();
 }
 
-void func_0200e588(CActorDataManage *a0) {
+void CActorDataManage::func_0200e588() {
     void *v1;
     void *v2;
 
-    func_0200e978(a0);
-    v1 = a0->mUnk_04;
+    func_0200e978();
+    v1 = mUnk_04;
     if (v1 != 0) {
         FreeArray(v1);
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    a0->mUnk_08 = 0;
-    func_0200ecd8(a0);
-    v2 = a0->mUnk_0c;
+    mUnk_08 = 0;
+    func_0200ecd8();
+    v2 = mUnk_0c;
     if (v2 == 0) {
         return;
     }
     FreeArray(v2);
-    a0->mUnk_0c = 0;
+    mUnk_0c = 0;
 }
 
-s32 func_0200e5d8(CActorDataManage *a0, struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4) {
+s32 CActorDataManage::func_0200e5d8(struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;

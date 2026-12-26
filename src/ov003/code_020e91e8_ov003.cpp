@@ -103,7 +103,7 @@ Unkov003_020ea56cV::~Unkov003_020ea56cV() {
 void func_ov003_020e9e30(Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2) {
     func_ov003_020e9ebc(a0);
     a0->mUnk_06 = 0;
-    func_0200e4f0(&a0->mUnk_4b4, 0xa);
+    a0->mUnk_4b4.func_0200e4f0(0xa);
     a0->mUnk_4ec = a1;
     a0->mUnk_2e0.mUnk_128 = 1;
     a0->mUnk_2e0.mUnk_130 = 0x849;

@@ -36,7 +36,7 @@ void CStaffrollContext::func_v5() {
     mUnk_e54->func_02012868();
     mUnk_e58->func_02012868();
     mUnk_e5c->func_02012868();
-    func_0200e588(&mUnk_e08);
+    mUnk_e08.func_0200e588();
     mUnk_d24.func_ov003_0210bc7c();
     func_ov003_02105708((s32) &mUnk_1fd0);
     data_020b6468.func_02023108();
@@ -134,7 +134,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     }
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);
-    ((struct Unk02010668 * (*) (...)) func_0200e724)(v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
+    ((CActorDataManage *) v3)->func_0200e724(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
     data_020aa2d4->func_02002960(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -209,7 +209,7 @@ void CStaffrollContext::func_v1(s32 a1) {
     }
     struct Unkov003_0211e4dc *v1 = (Unkov003_0211e4dc *) &mUnk_e08;
     if (func_ov003_02118cf8_inline(v1)) {
-        func_0200eb58((CActorDataManage *) &mUnk_e08);
+        ((CActorDataManage *) &mUnk_e08)->func_0200eb58();
     }
 }
 

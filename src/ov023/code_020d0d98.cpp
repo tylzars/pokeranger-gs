@@ -323,7 +323,7 @@ s32 func_ov023_020d1478(s32 *a0) {
     v1 = *a0;
     v2 = &data_ov023_020d9470.mUnk_1814;
     if (v2) {
-        func_0200e724((CActorDataManage *) v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        ((CActorDataManage *) v2)->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

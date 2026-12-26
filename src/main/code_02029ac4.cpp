@@ -250,7 +250,7 @@ s32 func_0202a09c(UnkStruct_02029a00 *a0, s32 a1) {
             v3 = a0->mUnk_240;
             v3[v2].mUnk_00 = a1;
             v3 += v2;
-            v3->mUnk_04 = func_0200e724(&a0->mUnk_260, a1, 3, 5, 0, 0, 0, 0, 0, 0);
+            v3->mUnk_04 = a0->mUnk_260.func_0200e724(a1, 3, 5, 0, 0, 0, 0, 0, 0);
         } else {
             v1 = 0;
         }
@@ -289,7 +289,7 @@ void func_0202a190(UnkStruct_02029a00 *a0, s32 a1) {
 }
 
 void func_0202a1c0(UnkStruct_02029a00 *a0, struct UnkS32x3 *a1) {
-    func_0200e920(&a0->mUnk_260, a1);
+    a0->mUnk_260.func_0200e920(a1);
 }
 
 void func_0202a1d0(UnkStruct_02029a00 *a0, s32 a1) {

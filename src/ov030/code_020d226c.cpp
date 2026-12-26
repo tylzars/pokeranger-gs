@@ -513,7 +513,7 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
     data_020b7b38.func_02041adc();
     v2 = &mUnk_10;
     v2->func_02012868();
-    func_0200e920((CActorDataManage *) (a1 + 0x18), (struct UnkS32x3 *) mUnk_c80);
+    ((CActorDataManage *) (a1 + 0x18))->func_0200e920((struct UnkS32x3 *) mUnk_c80);
     func_0201da34((s32) &data_020b4da4);
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
@@ -647,7 +647,7 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
     if (v3) {
         v3
             ->func_02010668(
-                (void *) ((s32) func_0200e724((CActorDataManage *) (a1 + 0x18), 0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)),
+                (void *) ((s32) ((CActorDataManage *) (a1 + 0x18))->func_0200e724(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)),
                 0);
         v3->func_v5(1, 0);
         v3->func_v9(0x80000, 0x60000);
@@ -664,7 +664,7 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
     }
     v4
         ->func_02010668(
-            (void *) ((s32) func_0200e724((CActorDataManage *) (a1 + 0x18), 0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
+            (void *) ((s32) ((CActorDataManage *) (a1 + 0x18))->func_0200e724(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
     v4->func_v5(1, 0);
     v4->func_v9(0xe6000, 0x2000);
     v4->func_v6();
@@ -675,7 +675,7 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
 void CSignMemoInputState::func_v11(struct Unkov030_020d44f4Y *a1) {
     struct Unk02010668 *v1;
 
-    v1 = func_0200e724((CActorDataManage *) (((s32) a1) + 0x18), 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = ((CActorDataManage *) (((s32) a1) + 0x18))->func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_40);
     mUnk_40.func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x1000;
@@ -795,7 +795,7 @@ void CSignMemoInputState::func_v14() {
     if (!v4) {
         return;
     }
-    v5 = (Unk02010668 *) func_0200e724(&v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0,
+    v5 = (Unk02010668 *) v1->mUnk_18.func_0200e724(v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0,
                                        0, 0);
     mUnk_c80 = (struct UnkS32x3 *) v5;
     v4->func_02010668(mUnk_c80, 0);

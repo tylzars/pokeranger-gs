@@ -75,6 +75,15 @@ class CActorDataManage {
 public:
     CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}
     virtual ~CActorDataManage();
+    void func_0200e4f0(s32 a1);
+    s32 func_0200e5d8(struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4);
+    void func_0200e920(struct UnkS32x3 *a1);
+    void func_0200e978();
+    void func_0200ecd8();
+    s32 func_0200eb58();
+    void func_0200e588();
+    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                  s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
         return mUnk_14 != 0 || mUnk_34 != 0;
     }

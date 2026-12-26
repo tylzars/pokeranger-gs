@@ -378,7 +378,7 @@ void UnkStruct_02029a00::func_02029808(s32 a1, s32 a2) {
     }
     v9 = &mUnk_298;
     v9->func_v3(0x14);
-    func_0200e4f0(&mUnk_260, 4);
+    mUnk_260.func_0200e4f0(4);
     if (a2 != 1) {
         return;
     }
@@ -416,7 +416,7 @@ void UnkStruct_02029a00::func_02029964() {
     func_02012ae0(&mUnk_298);
     v5 = &mUnk_298;
     v5->func_02012868();
-    func_0200e588(&mUnk_260);
+    mUnk_260.func_0200e588();
 }
 
 s32 UnkStruct_02029a00::func_02029a00(s32 a1) {

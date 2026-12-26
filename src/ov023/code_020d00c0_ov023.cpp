@@ -344,7 +344,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_186c = &data_ov023_020db480;
     func_ov023_020d0e80((s32) this);
     data_ov023_020d9460 = (struct Unkov023_020d0690V *) this;
-    func_0200e4f0(&mUnk_1814, 0x40);
+    mUnk_1814.func_0200e4f0(0x40);
     v1 = mUnk_1864;
     v1->func_v3(0x10);
     v2 = mUnk_1868;
@@ -360,7 +360,7 @@ void CWaterContext::func_ov023_020d0690() {
          0xff) != 0) {
         v4 += 0xb;
     }
-    mUnk_18.func_02010668((void *) (s32) func_0200e724(&mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0),
+    mUnk_18.func_02010668((void *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0),
                           0);
     mUnk_18.mUnk_08 = 0;
     mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
@@ -392,9 +392,9 @@ void CWaterContext::func_ov023_020d08c0() {
     func_ov023_020d800c(&mUnk_1634);
     v2 = &mUnk_1814;
     for (s32 v1 = 0; v1 <= 0xa; v1++) {
-        func_0200e724(v2, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        v2->func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    func_0200e724(v2, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    v2->func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov023_020d33a0((CWaterEnemyObjectManage *) mUnk_1864);
     ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
@@ -424,7 +424,7 @@ void CWaterContext::func_ov023_020d09d8() {
     v3->func_02012868();
     v4 = mUnk_186c;
     v4->func_02012868();
-    func_0200e588(&mUnk_1814);
+    mUnk_1814.func_0200e588();
     func_ov023_020d7ea8((struct Unkov023_020d7dfc *) &mUnk_1878);
     func_ov023_020d5f94(&mUnk_994);
     func_ov023_020d8110((s32) &mUnk_1634);

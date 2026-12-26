@@ -283,7 +283,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_242c.mUnk_00.mUnk_00 = 0;
     mUnk_242c.mUnk_00.mUnk_04 = 0;
     data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_242c);
-    func_0200e4f0(&mUnk_2440, 4);
+    mUnk_2440.func_0200e4f0(4);
     s32 *v4 = mUnk_23e4;
     if (mUnk_23d0 == 2) {
         v4 = mUnk_23e8;
@@ -294,8 +294,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     }
     for (s32 i = 0; i < mUnk_23d0; i++) {
         struct Unk02010668 *v5 =
-            func_0200e724(&mUnk_2440,
-                          mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
+            mUnk_2440.func_0200e724(mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
         mUnk_2478[i] = new CActor();
         mUnk_2478[i]->func_02010668(v5, 0);
         mUnk_2478[i]->func_v5(1, 0);
@@ -327,7 +326,7 @@ void CMultiPlayQuestStartScene::func_v23() {
         delete a0->mUnk_2428;
         a0->mUnk_2428 = 0;
     }
-    func_0200e588(&a0->mUnk_2440);
+    a0->mUnk_2440.func_0200e588();
     for (i = 0; i < 4; i++) {
         if (a0->mUnk_2478[i]) {
             delete a0->mUnk_2478[i];

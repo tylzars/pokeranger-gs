@@ -191,7 +191,7 @@ void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
     data_ov030_020d5e20 = (struct Unkov030_020d1564Y *) a0;
     a0->mUnk_04 = 0x80000;
     a0->mUnk_08 = 0x60000;
-    func_0200e4f0((CActorDataManage *) a0->mUnk_18, 0x10);
+    ((CActorDataManage *) a0->mUnk_18)->func_0200e4f0(0x10);
     a0->mUnk_60 = -1;
     a0->mUnk_58 = 0;
     a0->mUnk_68 = 3;
@@ -211,7 +211,7 @@ void func_ov030_020d0644(s32 a0) {
     if (v1 != 0) {
         v1->func_v5((struct Unkov030_020d05e0 *) a0);
     }
-    func_0200e588((CActorDataManage *) (a0 + 0x18));
+    ((CActorDataManage *) (a0 + 0x18))->func_0200e588();
     data_ov030_020d5e20 = 0;
     for (v2 = 0; v2 < ((CSignMemoContext *) a0)->mUnk_8c; v2++) {
         data_020aa770.func_020091b0(((CSignMemoContext *) a0)->mUnk_6c[v2]);

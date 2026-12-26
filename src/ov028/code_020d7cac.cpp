@@ -590,8 +590,8 @@ void CDemoSignState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
 
 void CDemoSignState::func_v5(Unkov028_020d8fd8Z *a1) {
     data_020c15a8.func_02063264();
-    func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_17c.func_0200e978();
+    func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
 }
 
 void CDemoSignState::func_v3() {
@@ -674,9 +674,9 @@ void CDemoWaterState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoWaterState::func_v5(Unkov028_020d8fd8Z *a1) {
-    mUnk_0c.func_ov028_020d63a8();
-    func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d63a8();
+    a1->mUnk_17c.func_0200e978();
+    func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
 }
 
 void CDemoWaterState::func_v3() {
@@ -781,7 +781,7 @@ void CDemoSkyState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoSkyState::func_v5(Unkov028_020d8fd8Z *a1) {
-    func_0200e978(&a1->mUnk_17c);
+    a1->mUnk_17c.func_0200e978();
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -884,7 +884,7 @@ void CDemoTitleState::func_v3() {}
 void CDemoTitleState::func_v4() {}
 
 void CDemoTitleState::func_ov028_020d91f4(Unkov028_020d8fd8Z *a1) {
-    func_0200e978(&a1->mUnk_17c);
+    a1->mUnk_17c.func_0200e978();
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -1070,7 +1070,7 @@ void CDemoMenuState::func_v4() {
 }
 
 void CDemoMenuState::func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1) {
-    func_0200e978(&a1->mUnk_17c);
+    a1->mUnk_17c.func_0200e978();
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -1331,7 +1331,7 @@ void CDemoContinueState::func_v4() {
 }
 
 void CDemoContinueState::func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1) {
-    func_0200e978(&a1->mUnk_17c);
+    a1->mUnk_17c.func_0200e978();
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -1383,7 +1383,7 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
     s32 v3;
     s32 v4;
 
-    func_0200e978((CActorDataManage *) &a1->mUnk_17c);
+    ((CActorDataManage *) &a1->mUnk_17c)->func_0200e978();
     ((CDemoTextureDataManage *) a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0((s32 *) a1->mUnk_178);
@@ -1512,7 +1512,7 @@ void CDemoErrorState::func_v4() {
 }
 
 void CDemoErrorState::func_ov028_020da254(Unkov028_020d8fd8Z *a1) {
-    func_0200e978(&a1->mUnk_17c);
+    a1->mUnk_17c.func_0200e978();
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
@@ -1574,7 +1574,7 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     a0->mUnk_00 = a0->mUnk_00 | 5;
     v3 = (s32) data_ov028_020dd700;
     for (u32 v2 = 0; v2 < 2; v2++) {
-        func_0200e724((CActorDataManage *) (v3 + 0x17c), data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
+        ((CActorDataManage *) (v3 + 0x17c))->func_0200e724(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     ((CActor *) a0->mUnk_19c8)->func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
@@ -1947,7 +1947,7 @@ void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
     func_02010668(
-        (void *) func_0200e724((CActorDataManage *) data_ov028_020dd700->mUnk_17c, 0x257c,
+        (void *) ((CActorDataManage *) data_ov028_020dd700->mUnk_17c)->func_0200e724(0x257c,
                                -1, 5, 0, 0, 0, 0, 0, 0),
         0);
     func_v6();

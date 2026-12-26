@@ -127,9 +127,9 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_237c->func_v3(9);
     s32 v4 = a->mUnk_80;
     struct CActorDataManage *v5 = &mUnk_1dfc;
-    struct Unk02010668 *v6 = func_0200e724(v5, 0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v7 = func_0200e724(v5, 0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v8 = func_0200e724(v5, 0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v6 = v5->func_0200e724(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v7 = v5->func_0200e724(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v8 = v5->func_0200e724(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct CActorDataManage *v9 = &mUnk_1e6c;
     *v5 = *v9;
     s32 *v10 = &data_020b874c.mUnk_1178;
@@ -838,7 +838,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     s32 m;
     s32 x;
     UnkStruct_020ed510B *o = func_v9_inline();
-    struct Unk02010668 *r = func_0200e724(&mUnk_1e6c, 0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *r = mUnk_1e6c.func_0200e724(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = data_020b874c.mUnk_f88;
     x = a->mUnk_48 + o->mUnk_0c;
     Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(0x10c);
@@ -1104,7 +1104,7 @@ s32 CCommuContext::func_v41(s32 a1) {
 }
 
 struct Unk02010668 *func_ov002_0210f864(CCommuContext *a0, s32 a1, s32 a2, s32 a3) {
-    return func_0200e724((CActorDataManage *) ((s32) a0 + 0x1e34), *(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7,
+    return ((CActorDataManage *) ((s32) a0 + 0x1e34))->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7,
                          a2, a3, 0, 0, 0, 0, 0, 0);
 }
 

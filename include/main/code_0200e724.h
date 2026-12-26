@@ -36,14 +36,8 @@ struct Unk0200ee10C {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk02010668 *func_0200e724(CActorDataManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9);
 s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-void func_0200e920(CActorDataManage *a0, struct UnkS32x3 *a1);
-void func_0200e978(CActorDataManage *a0);
 void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-void func_0200ecd8(CActorDataManage *a0);
-s32 func_0200eb58(CActorDataManage *a0);
 s32 func_0200ed34(struct Unk0200ed34 *a0);
 struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 struct Unk0200ed34 *func_0200eda4(struct Unk0200ed34 *a0);
