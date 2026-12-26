@@ -875,7 +875,7 @@ src/main/code_020528fc.cpp:
     .init       start:0x020962e0 end:0x02096364
     .ctor       start:0x020a1bfc end:0x020a1c00
     .rodata     start:0x0209c49c end:0x0209c4e4
-    .data       start:0x020a8688 end:0x020a8690
+    .data       start:0x020a82cc end:0x020a8690
     .bss        start:0x020bd2b8 end:0x020bd318
 
 // provisional: file name and boundaries

@@ -1979,7 +1979,6 @@ void func_02055e5c(struct Unk02055e5c *a0, struct UnkS32x4 *a1) {
     }
 }
 
-struct CPlayerGauge *data_020bd31c;
 
 inline CCsv2BinData::~CCsv2BinData() {}
 

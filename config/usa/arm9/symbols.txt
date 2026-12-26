@@ -5595,18 +5595,18 @@ _ZTV18CActorEffectManage kind:data(any) addr:0x020a825c
 _ZTI9CLineBase kind:data(any) addr:0x020a828c
 _ZTS9CLineBase kind:data(byte[11]) addr:0x020a8294
 _ZTV9CLineBase kind:data(any) addr:0x020a82a0
-_ZTI13CPokemonSkill kind:data(any) addr:0x020a82cc
-_ZTI25CPokemonSkillScriptManage kind:data(any) addr:0x020a82d4
-_ZTI20CCapturePokemonSkill kind:data(any) addr:0x020a82dc
+_ZTI13CPokemonSkill kind:data(any) addr:0x020a82cc weak
+_ZTI25CPokemonSkillScriptManage kind:data(any) addr:0x020a82d4 weak
+_ZTI20CCapturePokemonSkill kind:data(any) addr:0x020a82dc weak
 _ZTV25CPokemonSkillScriptManage kind:data(any) addr:0x020a82e8
-_ZTS13CPokemonSkill kind:data(any) addr:0x020a82f8
-_ZTS20CCapturePokemonSkill kind:data(any) addr:0x020a8308
-_ZTS25CPokemonSkillScriptManage kind:data(any) addr:0x020a8320
+_ZTS13CPokemonSkill kind:data(any) addr:0x020a82f8 weak
+_ZTS20CCapturePokemonSkill kind:data(any) addr:0x020a8308 weak
+_ZTS25CPokemonSkillScriptManage kind:data(any) addr:0x020a8320 weak
 data_020a833c kind:data(any) addr:0x020a833c
 data_020a8360 kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@9593 kind:data(any) addr:0x020a8688 local
+@9785 kind:data(any) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5957,7 +5957,7 @@ data_020bcf5c kind:bss(size=0x1c) addr:0x020bcf5c
 data_020bcf84 kind:bss(size=0x31c) addr:0x020bcf84
 @1447 kind:bss addr:0x020bd2a0 local
 data_020bd2ac kind:bss(size=0xc) addr:0x020bd2ac
-@8381 kind:bss addr:0x020bd2b8 local
+@8573 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss addr:0x020bd2c4
 data_020bd318 kind:bss(size=0x4) addr:0x020bd318
 data_020bd31c kind:bss addr:0x020bd31c
