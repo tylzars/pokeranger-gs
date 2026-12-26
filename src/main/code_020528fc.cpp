@@ -1678,8 +1678,8 @@ void CPokemonSkill::func_v13(UnkStruct_02053858 *a1) {
     }
 }
 
-s32 func_02055e38(struct Unkov003_020f8084B *a0) {
-    struct Unk02055e38B *v1;
+s32 func_02055e38(CPokemonSkill *a0) {
+    struct Unk02053650 *v1;
 
     v1 = a0->mUnk_180;
     if (v1 && v1->mUnk_17 == 0xa3) {

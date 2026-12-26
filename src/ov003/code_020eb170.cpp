@@ -177,7 +177,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     CCapturePokemonManage *v1;
     CCapturePokemon *v2;
     s32 v3;
-    Unkov003_020f8084X *v5;
+    Unkov003_020f7d70 *v5;
     CPokemonSkill *v6;
     s32 v7;
     s32 v9;
@@ -211,7 +211,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     for (v2 = CCapturePokemonManage::func_02012f54(&sp8); v2; v2 = CCapturePokemonManage::func_02012f54(&sp8)) {
         v3 = 0;
         do {
-            v5 = (Unkov003_020f8084X *) v2->mUnk_2c38;
+            v5 = v2->mUnk_2c38;
             if (!v5) {
                 v6 = 0;
             } else {

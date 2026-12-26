@@ -100,7 +100,7 @@ struct Unkov003_0211e228 {
     void func_ov003_020f83a8();
     struct Unkov003_020f7d70 *func_ov003_020f83d0();
     class CCapturePokemonSkill *func_ov003_020f8424();
-    void func_ov003_020f8478(void *a1);
+    void func_ov003_020f8478(class CPokemonSkill *a1);
     void func_ov003_020f84e0();
 
     /* 000 */ struct Unkov003_020f7d70 mUnk_00[8];

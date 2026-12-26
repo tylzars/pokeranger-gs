@@ -11,7 +11,6 @@
 class CCapturePichuSupport;
 
 class CCaptureActorDataManage;
-struct Unkov003_020f8508_2;
 struct UnkStruct_020edb9cC;
 struct CPokemonSkillScriptManage;
 struct Unkov003_020f7d70;
@@ -75,4 +74,3 @@ struct Unkov003_0211c0b4 {
 
 extern struct Unkov003_0211c0b4 data_ov003_0211c0b4[10];
 
-void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct UnkStruct_020edb9cD *a2);

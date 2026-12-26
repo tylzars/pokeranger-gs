@@ -1043,7 +1043,7 @@ void CCapturePokemon::func_ov003_020f6b94(s32 a1, s32 a2) {
 }
 
 void CCapturePokemon::func_ov003_020f6bdc(u8 a1) {
-    Unkov003_020f8084 *v1;
+    Unkov003_020f7d70 *v1;
     CPokemonSkill *v2;
     s32 v3;
 
@@ -1367,7 +1367,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     s32 v5;
     s32 v4;
     UnkStruct_020edb9cD *v3;
-    Unkov003_020f8084 *v2;
+    Unkov003_020f7d70 *v2;
     s32 v1;
 
     mUnk_241 = 0;

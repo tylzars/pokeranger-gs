@@ -28,7 +28,7 @@ struct Unkov003_020f7744 {
 union Unkov003_020f26f4;
 struct Unkov003_020f26f4B;
 struct Unkov003_020f26f4C;
-struct Unkov003_020f8084;
+struct Unkov003_020f7d70;
 
 class CCapturePokemonHPBar : public CDrawable {
 public:
@@ -167,6 +167,7 @@ public:
     void func_ov003_020f147c(s32 a1);
     void func_ov003_020f1d14();
     void func_ov003_020f8588();
+    void func_ov003_020f8508(s32 a1, struct UnkStruct_020edb9cD *a2);
     void func_ov003_020ef91c(s32 a1);
     void func_ov003_020efebc(s32 a1);
     s32 func_ov003_020f06f8();
@@ -325,7 +326,7 @@ public:
     /* 0714 */ u8 mUnk_714[0x8];
     /* 071c */ void *mUnk_71c;
     /* 0720 */ UnkStruct_020edb9cB mUnk_720;
-    /* 2c38 */ Unkov003_020f8084 *mUnk_2c38;
+    /* 2c38 */ Unkov003_020f7d70 *mUnk_2c38;
     /* 2c3c */ CActor mUnk_2c3c;
     /* 2e10 */ CActor mUnk_2e10;
     /* 2fe4 */ UnkStruct_020edb9cC mUnk_2fe4;

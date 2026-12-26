@@ -8,7 +8,6 @@ struct Unk02055e38B;
 struct Unk02055e5cV;
 class CPokemonSkill;
 class CSkyCapturePokemon;
-struct Unkov003_020f8084B;
 
 struct Unk02055da8C {
     /* 00 */ s16 mUnk_00;
@@ -28,21 +27,4 @@ struct Unk02055da8C {
     /* 23 */ u8 mUnk_23;
 };
 
-struct Unk02055e38B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x15];
-    /* 17 */ u8 mUnk_17;
-};
-
-struct Unkov003_020f8084B {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0xd];
-    /* 011 */ u8 mUnk_11;
-    /* 012 */ u8 pad_12[0x2];
-    /* 014 */ u8 mUnk_14;
-    /* 015 */ u8 pad_15[0x16b];
-    /* 180 */ struct Unk02055e38B *mUnk_180;
-    /* 184 */ u8 pad_184[0x288];
-};
-
-s32 func_02055e38(struct Unkov003_020f8084B *a0);
+s32 func_02055e38(class CPokemonSkill *a0);

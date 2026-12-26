@@ -31,8 +31,7 @@ struct Unkov003_020f1a0c;
 struct Unkov003_020f1e6c;
 struct Unkov003_020f26f4B;
 struct Unkov003_020f26f4C;
-struct Unkov003_020f8084;
-struct Unkov003_020f8084B;
+struct Unkov003_020f7d70;
 struct Unkov003_020f8770;
 
 class CCaptureActorDataManage;
@@ -264,7 +263,7 @@ struct Unk020108b8 {
     /* 1020 */ s32 mUnk_1020;
     /* 1024 */ u8 mUnk_1024;
     /* 1025 */ u8 pad_1025[0x1c13];
-    /* 2c38 */ struct Unkov003_020f8084 *mUnk_2c38;
+    /* 2c38 */ struct Unkov003_020f7d70 *mUnk_2c38;
     /* 2c3c */ struct Unk01ff8050B *mUnk_2c3c;
     /* 2c40 */ s32 mUnk_2c40;
     /* 2c44 */ u8 pad_2c44[0x1cc];

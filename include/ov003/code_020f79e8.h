@@ -8,7 +8,7 @@ class CCapturePokemonScriptManage {
 public:
     CCapturePokemonScriptManage();
     virtual ~CCapturePokemonScriptManage();
-    void *func_ov003_020f7ca8(s32 a1);
+    struct ScriptBlock *func_ov003_020f7ca8(s32 a1);
     s32 func_ov003_020f7ae0();
     void func_ov003_020f7a48();
     s32 func_ov003_020f7b88(s32 a1, s32 a2);
