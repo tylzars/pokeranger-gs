@@ -25,6 +25,9 @@ public:
     void func_02013d90(s32 a1, s32 a2, s32 a3);
     void func_02013e58(s32 a1, s32 a2);
     void func_02013e78(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_02013e24(s32 a1, s32 a2, s32 a3);
+    void func_02013ea8(s32 a1, s32 a2, s32 a3);
+    void func_02013b3c(s32 a1);
 
     BOOL func_ov002_020e71a8_inline() {
         return (mUnk_00 & 0x80000000) != 0;
@@ -38,6 +41,10 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
 };
 
 struct Unk02010cd8D {
@@ -188,10 +195,6 @@ public:
     /* 020 */ UnkStruct_020126e4 mUnk_20;
     /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ UnkStruct_02013d90 mUnk_f0;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ s32 mUnk_11c;
     /* 120 */ s32 mUnk_120;
     /* 124 */ u16 mUnk_124;
     /* 126 */ u8 pad_126[0x2];

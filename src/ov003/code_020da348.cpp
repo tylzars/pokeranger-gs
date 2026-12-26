@@ -285,7 +285,7 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
                 mUnk_04.func_v9(mUnk_1610.func_v11()->mUnk_00, 0xc0000);
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
-                func_02013e24((Unk02013b3c *) &mUnk_04.mUnk_f0, 0x40000, 0, 0x2d);
+                mUnk_04.mUnk_f0.func_02013e24(0x40000, 0, 0x2d);
                 data_020b617c.func_02021c60(data_ov003_0211e538.mUnk_04->mUnk_06, 0x2d);
                 mUnk_04.mUnk_b0.func_020139a0(&b0, 0x2d);
                 mUnk_00 = 3;

@@ -16,26 +16,9 @@ class CFieldWildPokemon;
 struct Unkov002_020f8854;
 struct Unkov002_02105590;
 
-struct Unk02013b3c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
-void func_02013b3c(struct Unk02013b3c *a0, s32 a1);
 void func_02013df8(struct UnkS32x8 *a0);
-void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
-void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 
 #include "main/code_02012314.h"
 

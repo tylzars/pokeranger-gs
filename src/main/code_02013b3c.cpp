@@ -54,7 +54,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "g3_inlines.h"
 
-static inline u16 StepAngle(struct Unk02013b3c *a0, s32 flags) {
+static inline u16 StepAngle(UnkStruct_02013d90 *a0, s32 flags) {
     if (a0->mUnk_10 <= 0) {
         return 0;
     }
@@ -65,7 +65,7 @@ static inline u16 StepAngle(struct Unk02013b3c *a0, s32 flags) {
     }
     return (u32) (a0->mUnk_1c * a0->mUnk_10) / (u32) a0->mUnk_0c;
 }
-void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
+void UnkStruct_02013d90::func_02013b3c(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -89,15 +89,15 @@ void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
     s32 v22;
     s32 v23;
 
-    if (a0->mUnk_0c > 0) {
-        v1 = a0->mUnk_10 + a1;
-        a0->mUnk_10 = v1;
-        v2 = a0->mUnk_0c;
+    if (mUnk_0c > 0) {
+        v1 = mUnk_10 + a1;
+        mUnk_10 = v1;
+        v2 = mUnk_0c;
         if (v1 > v2) {
-            a0->mUnk_10 = v2;
+            mUnk_10 = v2;
         }
     }
-    s32 v3 = a0->mUnk_00;
+    s32 v3 = mUnk_00;
     v4 = v3 & 0xf;
     switch (v4) {
         case 0:
@@ -111,56 +111,56 @@ void func_02013b3c(struct Unk02013b3c *a0, s32 a1) {
         case 7:
             break;
         case 1:
-            v6 = StepAngle(a0, v3);
+            v6 = StepAngle(this, v3);
             v9 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v6 >> 4].mUnk_00;
-            v10 = a0->mUnk_14;
-            a0->mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
-            if ((a0->mUnk_00 & 0x80000000) != 0) {
+            v10 = mUnk_14;
+            mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
+            if ((mUnk_00 & 0x80000000) != 0) {
                 return;
             }
-            a0->mUnk_04 = a0->mUnk_04 + a0->mUnk_08;
-            a0->mUnk_08 = 0;
+            mUnk_04 = mUnk_04 + mUnk_08;
+            mUnk_08 = 0;
             break;
         case 2:
-            v11 = a0->mUnk_10;
+            v11 = mUnk_10;
             if (v11 <= 0) {
-                a0->mUnk_08 = a0->mUnk_14;
+                mUnk_08 = mUnk_14;
                 return;
             }
-            v12 = a0->mUnk_0c;
+            v12 = mUnk_0c;
             if (v11 >= v12) {
-                a0->mUnk_08 = a0->mUnk_18;
-                a0->mUnk_00 = a0->mUnk_00 & -0x80000001;
+                mUnk_08 = mUnk_18;
+                mUnk_00 = mUnk_00 & -0x80000001;
                 return;
             }
-            v13 = a0->mUnk_14;
-            a0->mUnk_08 = v13 + v11 * (a0->mUnk_18 - v13) / v12;
+            v13 = mUnk_14;
+            mUnk_08 = v13 + v11 * (mUnk_18 - v13) / v12;
             break;
         case 4:
-            v14 = a0->mUnk_28 + a0->mUnk_2c;
-            a0->mUnk_28 = v14;
-            v15 = a0->mUnk_08 - v14;
-            a0->mUnk_08 = v15;
-            v16 = a0->mUnk_18;
+            v14 = mUnk_28 + mUnk_2c;
+            mUnk_28 = v14;
+            v15 = mUnk_08 - v14;
+            mUnk_08 = v15;
+            v16 = mUnk_18;
             if (v15 > v16) {
                 return;
             }
-            a0->mUnk_04 = a0->mUnk_04 + v16;
-            a0->mUnk_08 = 0;
-            a0->mUnk_00 = a0->mUnk_00 & -0x80000001;
+            mUnk_04 = mUnk_04 + v16;
+            mUnk_08 = 0;
+            mUnk_00 = mUnk_00 & -0x80000001;
             break;
         case 8:
-            v18 = StepAngle(a0, v3);
-            v21 = a0->mUnk_18;
-            s32 tV86 = a0->mUnk_14;
+            v18 = StepAngle(this, v3);
+            v21 = mUnk_18;
+            s32 tV86 = mUnk_14;
             v22 = 0x1000 - ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v18 >> 4].mUnk_00;
             v23 = tV86 - v21;
-            a0->mUnk_08 = v21 + (s32) (((s64) v22 * v23 + 0x800) >> 12);
-            if ((a0->mUnk_00 & 0x80000000) != 0) {
+            mUnk_08 = v21 + (s32) (((s64) v22 * v23 + 0x800) >> 12);
+            if ((mUnk_00 & 0x80000000) != 0) {
                 return;
             }
-            a0->mUnk_04 = a0->mUnk_04 + a0->mUnk_08;
-            a0->mUnk_08 = 0;
+            mUnk_04 = mUnk_04 + mUnk_08;
+            mUnk_08 = 0;
             break;
     }
 }
@@ -197,15 +197,15 @@ void func_02013df8(struct UnkS32x8 *a0) {
     }
 }
 
-void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_00 &= ~0xf;
-    a0->mUnk_00 |= 0x2;
-    a0->mUnk_00 |= 0x80000000;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = a2;
-    a0->mUnk_10 = 0;
-    a0->mUnk_0c = a3;
-    a0->mUnk_08 = a0->mUnk_14;
+void UnkStruct_02013d90::func_02013e24(s32 a1, s32 a2, s32 a3) {
+    mUnk_00 &= ~0xf;
+    mUnk_00 |= 0x2;
+    mUnk_00 |= 0x80000000;
+    mUnk_14 = a1;
+    mUnk_18 = a2;
+    mUnk_10 = 0;
+    mUnk_0c = a3;
+    mUnk_08 = mUnk_14;
 }
 
 void UnkStruct_02013d90::func_02013e58(s32 a1, s32 a2) {
@@ -214,28 +214,27 @@ void UnkStruct_02013d90::func_02013e58(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02013d90::func_02013e78(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02013b3c *a0 = (struct Unk02013b3c *) this;
-    a0->mUnk_00 &= ~0xf;
-    a0->mUnk_00 |= 0x4;
-    a0->mUnk_00 |= 0x80000000;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = a2;
-    a0->mUnk_28 = a3;
-    a0->mUnk_2c = a4;
-    a0->mUnk_08 = a1;
+    mUnk_00 &= ~0xf;
+    mUnk_00 |= 0x4;
+    mUnk_00 |= 0x80000000;
+    mUnk_14 = a1;
+    mUnk_18 = a2;
+    mUnk_28 = a3;
+    mUnk_2c = a4;
+    mUnk_08 = a1;
 }
 
-void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_00 &= ~0xf;
-    a0->mUnk_00 |= 0x8;
-    a0->mUnk_00 |= 0x80000000;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = a2;
-    a0->mUnk_10 = 0;
-    a0->mUnk_0c = a3;
-    a0->mUnk_08 = a0->mUnk_14;
-    a0->mUnk_04 = 0;
-    a0->mUnk_1c = 0x4000;
+void UnkStruct_02013d90::func_02013ea8(s32 a1, s32 a2, s32 a3) {
+    mUnk_00 &= ~0xf;
+    mUnk_00 |= 0x8;
+    mUnk_00 |= 0x80000000;
+    mUnk_14 = a1;
+    mUnk_18 = a2;
+    mUnk_10 = 0;
+    mUnk_0c = a3;
+    mUnk_08 = mUnk_14;
+    mUnk_04 = 0;
+    mUnk_1c = 0x4000;
 }
 
 CLargeBmpMapBase::CLargeBmpMapBase() {

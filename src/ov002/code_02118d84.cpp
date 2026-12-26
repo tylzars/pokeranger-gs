@@ -359,7 +359,7 @@ struct Unk0201046c_4 {
     /* 018 */ u8 pad_18[0x8];
     /* 020 */ UnkStruct_020126e4 mUnk_20;
     /* b0 */ class UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ struct Unk02013b3c mUnk_f0;
+    /* 0f0 */ UnkStruct_02013d90 mUnk_f0;
     /* 120 */ s32 mUnk_120;
     /* 124 */ u16 mUnk_124;
     /* 126 */ u8 pad_126[0xe];
@@ -853,7 +853,7 @@ s32 func_ov002_021199e0(struct Unkov002_02119644 *a0) {
     if (v1) {
         v3 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
         v1->mUnk_f0.mUnk_04 = 0;
-        func_02013e24((struct Unk02013b3c *) (&v1->mUnk_f0), v3, 0,
+        v1->mUnk_f0.func_02013e24(v3, 0,
                       func_02003228((s32) ((((s64) v3 << 0xc) / (s64) v2)) >> 0xc));
     }
     return 0;

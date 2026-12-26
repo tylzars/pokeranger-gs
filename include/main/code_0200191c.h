@@ -8,7 +8,6 @@
 
 struct Unk02002218;
 struct Unk01ff8050B;
-struct Unk02001854;
 struct Unk02001f6c;
 struct Unk0200200cZ;
 struct Unk02002038Z;
@@ -34,30 +33,6 @@ struct Unk027e0000 {
     /* 3f80 */ struct Unk02076ae4 mUnk_3f80;
     /* 3f81 */ u8 pad_3f81[0x77];
     /* 3ff8 */ s32 mUnk_3ff8;
-};
-
-struct Unk02001854 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 pad_18[0x2a];
-    /* 42 */ u8 mUnk_42[0x50];
-    /* 92 */ u8 mUnk_92;
-    /* 93 */ u8 pad_93[0x1];
-    /* 94 */ struct Unk01ff8050B *mUnk_94;
-    /* 98 */ u8 pad_98[0x48];
-    /* e0 */ struct Unk01ff8050B *mUnk_e0;
 };
 
 struct Unk02001f6c {
@@ -164,7 +139,6 @@ public:
     virtual void func_v2();
     virtual s32 func_v3(struct UnkU16x4 *a1) = 0;
     void func_02001854(s32 a1);
-    void func_02001ab8();
     void func_02001798(s32 a1);
 
     /* 04 */ u16 mUnk_04;
@@ -190,6 +164,7 @@ public:
 class CTouchPanelDirect : public CTouchPanel {
 public:
     CTouchPanelDirect();
+    void func_02001ab8();
     s32 func_02001afc();
     virtual ~CTouchPanelDirect();
     virtual s32 func_v3(struct UnkU16x4 *a1);

@@ -96,7 +96,7 @@ void CActor::func_v2(s32 a1) {
         func_02010980((UnkS32x2 *) v11->func_v11());
     }
     if ((mUnk_f0.mUnk_00 & 0x80000000) != 0) {
-        func_02013b3c((struct Unk02013b3c *) &mUnk_f0, a1);
+        mUnk_f0.func_02013b3c(a1);
     }
     v13 = a1 << 0xc;
     v12 = mUnk_14;
@@ -315,10 +315,10 @@ void CActor::func_v19(struct Unk02010a20T *a1) {
     a1->mUnk_54 = mUnk_f0.mUnk_14;
     a1->mUnk_58 = mUnk_f0.mUnk_18;
     a1->mUnk_5c = mUnk_f0.mUnk_1c;
-    a1->mUnk_60 = mUnk_110;
-    a1->mUnk_64 = mUnk_114;
-    a1->mUnk_68 = mUnk_118;
-    a1->mUnk_6c = mUnk_11c;
+    a1->mUnk_60 = mUnk_f0.mUnk_20;
+    a1->mUnk_64 = mUnk_f0.mUnk_24;
+    a1->mUnk_68 = mUnk_f0.mUnk_28;
+    a1->mUnk_6c = mUnk_f0.mUnk_2c;
     a1->mUnk_00 = mUnk_b0.mUnk_00;
     a1->mUnk_04 = *(struct Unk02010a20Z *) &mUnk_b0.mUnk_04;
     a1->mUnk_0c = *(struct Unk02010a20Y *) &mUnk_b0.mUnk_0c;
@@ -346,10 +346,10 @@ void CActor::func_v20(struct Unk02010a20T *a1) {
     mUnk_f0.mUnk_14 = a1->mUnk_54;
     mUnk_f0.mUnk_18 = a1->mUnk_58;
     mUnk_f0.mUnk_1c = a1->mUnk_5c;
-    mUnk_110 = a1->mUnk_60;
-    mUnk_114 = a1->mUnk_64;
-    mUnk_118 = a1->mUnk_68;
-    mUnk_11c = a1->mUnk_6c;
+    mUnk_f0.mUnk_20 = a1->mUnk_60;
+    mUnk_f0.mUnk_24 = a1->mUnk_64;
+    mUnk_f0.mUnk_28 = a1->mUnk_68;
+    mUnk_f0.mUnk_2c = a1->mUnk_6c;
     mUnk_b0.mUnk_00 = a1->mUnk_00;
     *(struct Unk02010a20Z *) &mUnk_b0.mUnk_04 = a1->mUnk_04;
     *(struct Unk02010a20Y *) &mUnk_b0.mUnk_0c = a1->mUnk_0c;
