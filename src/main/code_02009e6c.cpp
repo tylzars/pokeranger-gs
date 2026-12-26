@@ -483,10 +483,10 @@ Unk0200a910::~Unk0200a910() {
     mUnk_3c.func_02002150();
 }
 
-void func_0200a894(struct Unk0200a910 *a0) {
-    a0->mUnk_04.func_02002150();
-    a0->mUnk_20.func_02002150();
-    a0->mUnk_3c.func_02002150();
+void Unk0200a910::func_0200a894() {
+    mUnk_04.func_02002150();
+    mUnk_20.func_02002150();
+    mUnk_3c.func_02002150();
 }
 
 void Unk0200a910::func_0200a8b8(void *a1, s32 a2, u8 *a3) {

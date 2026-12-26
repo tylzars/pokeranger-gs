@@ -226,7 +226,7 @@ void CMultiPlayToFieldScene::LoadResource() {
         mUnk_68 = 1;
         return;
     }
-    func_0200a894(&mUnk_10);
+    mUnk_10.func_0200a894();
     mUnk_10.mUnk_00 = 4;
     mUnk_10.func_0200a8b8(&mUnk_10.mUnk_04, 0xb72, NULL);
     mUnk_10.func_0200a8b8(&mUnk_10.mUnk_20, 0xb71, NULL);

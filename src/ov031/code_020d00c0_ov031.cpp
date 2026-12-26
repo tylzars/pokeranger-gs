@@ -57,7 +57,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     data_020aa7a0.func_02009db0();
     data_020bd32c.func_0205e43c(0, 0);
     struct Unk0200a910 b0;
-    func_0200a894(&b0);
+    b0.func_0200a894();
     b0.mUnk_00 = 4;
     b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);

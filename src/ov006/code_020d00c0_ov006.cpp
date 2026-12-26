@@ -81,7 +81,7 @@ void CCommuErrorMessageScene::LoadResource() {
     CBinaryFileLoadManage *v1 = data_020aa2d4;
     v2 = (s64) v1->mUnk_08;
     v1->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
-    func_0200a894(&mUnk_14);
+    mUnk_14.func_0200a894();
     mUnk_14.mUnk_00 = 4;
     (&mUnk_14)
         ->func_0200a8b8((void *) &mUnk_14.mUnk_04, 0xb72, 0);

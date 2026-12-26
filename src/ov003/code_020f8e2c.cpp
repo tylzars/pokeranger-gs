@@ -110,7 +110,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     struct Unkov003_020f8eacX *v15;
 
     struct Unk0200a910 b0;
-    func_0200a894(&b0);
+    b0.func_0200a894();
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_04, 0x2546, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x2548, 0);

@@ -72,7 +72,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     data_020aa770.func_0200910c(0x10000f9);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    func_0200a894(&mUnk_18);
+    mUnk_18.func_0200a894();
     mUnk_18.mUnk_00 = 4;
     mUnk_18.func_0200a8b8(&mUnk_18.mUnk_04, 0xb72, 0);
     mUnk_18.func_0200a8b8(&mUnk_18.mUnk_20, 0xb71, 0);

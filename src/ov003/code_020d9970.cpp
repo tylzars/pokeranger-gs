@@ -33,7 +33,6 @@
 #include "main/code_02012214.h"
 
 void CCaptureUpperPokemonScreen::func_v4() {
-    struct Unkov003_020d9970 *a0 = (Unkov003_020d9970 *) this;
     mUnk_08 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x100010c);
     mUnk_0c = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000106);
     mUnk_10 = (struct Unk02009064 *) data_020aa770.func_0200910c(0x1000108);

@@ -141,7 +141,7 @@ void UnkStruct_0201b0f0::func_0201b154() {
     mUnk_178 = -1;
     mUnk_17c = -1;
     for (v1 = 0; v1 < 4; v1++) {
-        func_0200a894(&mUnk_00[v1]);
+        mUnk_00[v1].func_0200a894();
         mUnk_160[v1] = 0;
     }
 }

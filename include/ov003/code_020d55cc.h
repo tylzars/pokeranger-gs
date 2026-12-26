@@ -8,6 +8,7 @@ struct UnkStruct_0200ab40;
 
 class CCaptureContext;
 struct Unk020a1e78;
+struct Unk02009064;
 class CActor;
 
 class CCaptureUpperNormalScreen;
@@ -112,7 +113,9 @@ public:
     /* 2390 */ Unk0200a910 mUnk_2390;
     /* 23e8 */ Unk0200a910 mUnk_23e8;
     /* 2440 */ struct UnkStruct_0200ab40 *mUnk_2440[8];
-    /* 2460 */ u8 pad_2460[0x48];
+    /* 2460 */ u8 pad_2460[0x40];
+    /* 24a0 */ struct Unk02009064 *mUnk_24a0;
+    /* 24a4 */ struct Unk02009064 *mUnk_24a4;
     /* 24a8 */ s32 mUnk_24a8;
     /* 24ac */ s32 mUnk_24ac;
     /* 24b0 */ s32 mUnk_24b0;

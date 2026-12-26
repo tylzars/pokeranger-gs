@@ -49,7 +49,7 @@ void CRetryScene::LoadResource() {
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     struct Unk0200a910 b0;
-    func_0200a894(&b0);
+    b0.func_0200a894();
     b0.mUnk_00 = 4;
     b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);

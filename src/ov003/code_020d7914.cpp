@@ -75,7 +75,6 @@ void CCaptureUpperResultScreen::func_v3() {
 }
 
 void CCaptureUpperResultScreen::func_v4() {
-    struct Unkov003_020d7a90 *a0 = (Unkov003_020d7a90 *) this;
     mUnk_239c = 0;
     mUnk_23a0 = 0;
     mUnk_2394 = (data_020aa770.func_0200910c(0x10000e9));
@@ -83,9 +82,9 @@ void CCaptureUpperResultScreen::func_v4() {
     data_020b617c.func_02021e1c();
     data_020b617c.func_020219b4(0x58);
     data_020b617c.func_02021b1c(0x57, 0);
-    func_0200a894((Unk0200a910 *) &mUnk_2444.mUnk_00);
+    mUnk_2444.func_0200a894();
     mUnk_2444.mUnk_00 = 5;
-    ((Unk0200a910 *) &mUnk_2444.mUnk_00)->func_0200a8b8(&mUnk_2444.mUnk_20, 0x1000271, 0);
+    mUnk_2444.func_0200a8b8(&mUnk_2444.mUnk_20, 0x1000271, 0);
     mUnk_23a8 = 0;
     mUnk_23c8 = 0;
     mUnk_23c9 = 0;

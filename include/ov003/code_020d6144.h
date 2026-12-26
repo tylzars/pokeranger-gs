@@ -7,23 +7,3 @@ class CCaptureUpperNormalScreen;
 struct Unk02009064;
 struct UnkStruct_0200ab40;
 
-struct Unkov003_020d6144Z {
-    /* 0000 */ s32 pad_00[2];
-    /* 08 */ class UnkStruct_02016094 mUnk_08;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ u8 mUnk_2394[0x1c];
-    /* 23b0 */ u8 mUnk_23b0[0x1c];
-    /* 23cc */ u8 mUnk_23cc[0x1c];
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ u8 mUnk_23ec[0x1c];
-    /* 2408 */ u8 mUnk_2408[0x1c];
-    /* 2424 */ u8 mUnk_2424[0x1c];
-    /* 2440 */ struct UnkStruct_0200ab40 *mUnk_2440[8];
-    /* 2460 */ s32 pad_2460[16];
-    /* 24a0 */ struct Unk02009064 *mUnk_24a0;
-    /* 24a4 */ struct Unk02009064 *mUnk_24a4;
-    /* 24a8 */ s32 mUnk_24a8;
-    /* 24ac */ s32 pad_24ac[5];
-    /* 24c0 */ u16 mUnk_24c0[4];
-    /* 24c8 */ u16 mUnk_24c8[4];
-};

@@ -40,55 +40,54 @@
 #include "gx_inlines.h"
 
 void CDownloadMissionEndScene::LoadResource() {
-    struct Unkov032_020d09f4 *a0 = (struct Unkov032_020d09f4 *) this;
     Unk020bd32c *v2 = &data_020bd32c;
 
-    a0->mUnk_14 = v2->func_0205c3a4_inline5();
-    a0->mUnk_18 = v2->func_0205c3a4_inline()->mUnk_38 ^ v2->func_0205c3a4_inline()->mUnk_1dc4;
-    a0->mUnk_1a = v2->func_0205c3a4_inline3();
+    mUnk_14 = v2->func_0205c3a4_inline5();
+    mUnk_18 = v2->func_0205c3a4_inline()->mUnk_38 ^ v2->func_0205c3a4_inline()->mUnk_1dc4;
+    mUnk_1a = v2->func_0205c3a4_inline3();
     for (s32 i = 0; i < 7; i++) {
-        a0->mUnk_1b[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[i];
+        mUnk_1b[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[i];
     }
-    a0->mUnk_22 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
-    a0->mUnk_23 = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
+    mUnk_22 = data_020bd32c.func_0205c3a4_inline()->mUnk_47;
+    mUnk_23 = data_020bd32c.func_0205c3a4_inline()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
         struct UnkU8x2 *v1 = v2->func_0205d9b8(i);
 
-        a0->mUnk_24[i].mUnk_00 = v1->mUnk_00;
-        a0->mUnk_24[i].mUnk_01 = v1->mUnk_01;
+        mUnk_24[i].mUnk_00 = v1->mUnk_00;
+        mUnk_24[i].mUnk_01 = v1->mUnk_01;
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
-            a0->mUnk_40c[i][j] = data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[i][j];
+            mUnk_40c[i][j] = data_020bd32c.func_0205c3a4_inline()->mUnk_1f0c[i][j];
         }
-        a0->mUnk_420c[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[i];
+        mUnk_420c[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[i];
     }
     v2->func_0205e93c();
-    a0->mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
-    a0->mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[0];
-    a0->mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];
-    a0->mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[2];
-    a0->mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
+    mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
+    mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[0];
+    mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];
+    mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[2];
+    mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    a0->mUnk_10 = 0;
+    mUnk_10 = 0;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    func_0200a894(&a0->mUnk_4238);
-    a0->mUnk_4238.mUnk_00 = 4;
-    a0->mUnk_4238.func_0200a8b8(&a0->mUnk_4238.mUnk_04, 0xb72, 0);
-    a0->mUnk_4238.func_0200a8b8(&a0->mUnk_4238.mUnk_20, 0xb71, 0);
-    a0->mUnk_4238.func_0200a8b8(&a0->mUnk_4238.mUnk_3c, 0xb73, 0);
+    mUnk_4238.func_0200a894();
+    mUnk_4238.mUnk_00 = 4;
+    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_04, 0xb72, 0);
+    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_20, 0xb71, 0);
+    mUnk_4238.func_0200a8b8(&mUnk_4238.mUnk_3c, 0xb73, 0);
     DC_StoreAll();
-    a0->mUnk_4238.func_0200a910(0, 0, 0);
-    a0->mUnk_4238.func_0200a988(0, 0, 0);
-    a0->mUnk_4238.func_0200aa00(0, 0, 0);
-    a0->mUnk_4238.func_0200a8e0();
-    a0->mUnk_4238.func_0200a8f0();
-    a0->mUnk_4238.func_0200a900();
+    mUnk_4238.func_0200a910(0, 0, 0);
+    mUnk_4238.func_0200a988(0, 0, 0);
+    mUnk_4238.func_0200aa00(0, 0, 0);
+    mUnk_4238.func_0200a8e0();
+    mUnk_4238.func_0200a8f0();
+    mUnk_4238.func_0200a900();
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
@@ -152,8 +151,8 @@ s32 CDownloadMissionEndScene::func_v2() {
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (v4 = 0; v4 < 0x1f4; v4++) {
-                func_0205da18((s32) v3, v4, mUnk_24[v4][1]);
-                v3->func_0205daf4(v4, mUnk_24[v4][0], 0);
+                func_0205da18((s32) v3, v4, mUnk_24[v4].mUnk_01);
+                v3->func_0205daf4(v4, mUnk_24[v4].mUnk_00, 0);
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {
                 for (s32 v7 = 0; v7 < 0x200; v7++) {
@@ -162,9 +161,9 @@ s32 CDownloadMissionEndScene::func_v2() {
                 func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[v6] = mUnk_420c[v6];
             }
             func_ov032_020d0d84_inline()->mUnk_18c8 = mUnk_422c;
-            func_ov032_020d0d84_inline()->mUnk_18cc = mUnk_4230;
-            func_ov032_020d0d84_inline()->mUnk_18cd = mUnk_4231;
-            func_ov032_020d0d84_inline()->mUnk_18ce = mUnk_4232;
+            func_ov032_020d0d84_inline()->mUnk_18cc = mUnk_4230[0];
+            func_ov032_020d0d84_inline()->mUnk_18cd = mUnk_4230[1];
+            func_ov032_020d0d84_inline()->mUnk_18ce = mUnk_4230[2];
             data_020bd358.func_0205efd8(mUnk_4234, 1);
             switch (mUnk_4234) {
                 case 0:

@@ -74,6 +74,7 @@ struct Unk0200a910 {
     void func_0200a910(s32 a1, s32 a2, s32 a3);
     void func_0200a988(s32 a1, s32 a2, s32 a3);
     void func_0200aa00(s32 a1, s32 a2, s32 a3);
+    void func_0200a894();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CNCGRFile mUnk_04;
@@ -134,6 +135,5 @@ s32 func_0200a59c(s32 a0, struct UnkS32x7 *a1);
 s32 func_0200a6e4(s32 a0, struct UnkS32x7 *a1);
 void *func_0200a82c(void *a0);
 void *func_0200a854(void *a0);
-void func_0200a894(struct Unk0200a910 *a0);
 s32 func_0200aa80(struct Unk0200aa80 *a0);
 void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2);

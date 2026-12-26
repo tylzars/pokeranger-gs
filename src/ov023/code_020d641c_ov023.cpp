@@ -434,18 +434,17 @@ void CWaterPlayer::func_ov023_020d70bc() {
 }
 
 void CWaterPlayer::func_ov023_020d7144(s32 a1) {
-    Unkov023_020d7144Z *a0 = (Unkov023_020d7144Z *) this;
     struct UnkS16x3 *v1;
 
-    if ((a0->mUnk_1d8 & 0x8000000) != 0) {
+    if ((mUnk_1d8 & 0x8000000) != 0) {
         return;
     }
-    v1 = a0->mUnk_20.func_020126e4(0);
+    v1 = mUnk_20.func_020126e4(0);
     if (v1) {
-        a0->mUnk_340.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        mUnk_340.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
-    a0->mUnk_1d8 = a0->mUnk_1d8 | 0x4000000;
-    a0->mUnk_340.func_0204f3a8(a1);
+    mUnk_1d8 = mUnk_1d8 | 0x4000000;
+    mUnk_340.func_0204f3a8(a1);
 }
 
 void CWaterPlayer::func_ov023_020d71b0() {
