@@ -17,6 +17,14 @@ public:
 
     /* 26c */ u8 pad_26c[0x4];
     /* 270 */ u8 mUnk_270;
-    /* 271 */ u8 mUnk_271;
+    union {
+        /* 271 */ u8 mUnk_271;
+        struct {
+            u8 mUnk_271_0 : 1;
+            u8 mUnk_271_1 : 1;
+            u8 mUnk_271_2 : 2;
+            u8 mUnk_271_4 : 1;
+        };
+    };
     /* 272 */ u8 pad_272[0x2];
 };

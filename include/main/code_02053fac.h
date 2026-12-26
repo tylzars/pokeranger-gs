@@ -104,4 +104,3 @@ struct Unkov003_020dbfccX {
 };
 
 s32 func_02054708(struct Unk02054708 *a0);
-void func_02054710(CPokemonSkill *a0, void *a1, void *a2);
