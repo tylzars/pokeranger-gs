@@ -133,6 +133,7 @@ public:
     void func_ov003_020d351c(s32 a1);
     s32 func_ov003_020d382c();
     void func_ov003_020d3a5c();
+    s32 func_ov003_020d40e0();
     s32 func_ov003_020d40fc();
     s32 func_ov003_020d4160();
     s32 func_ov003_020d3d80(s32 a1);

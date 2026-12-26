@@ -72,29 +72,9 @@ typedef s32 (*FN)(...);
 
 const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
 const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
-u8 data_ov003_0211e57c[12];
+struct Unkov003_020e6be4Z data_ov003_0211e57c;
 u8 data_ov003_0211e5d8[128];
 CNCLRFile data_ov003_0211e5a0;
-
-struct Unkov003_020e69f0Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov003_020e69f0X {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov003_020e69f0Z *mUnk_04;
-    /* 008 */ struct Unkov002_02113460Y *mUnk_08;
-    /* 00c */ s32 pad_0c[12];
-    /* 03c */ NNSG2dPaletteData *mUnk_3c;
-    /* 040 */ s32 pad_40[6];
-    /* 058 */ NNSG2dCharacterData *mUnk_58;
-};
 
 extern u8 data_ov003_0211e5d8[];
 
@@ -113,16 +93,17 @@ void func_ov003_020e69f0(void) {
     CBinaryFileLoadManage *v1 = data_020aa2d4;
     v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 =
+    data_ov003_0211e57c.mUnk_04 =
         (struct Unkov003_020e69f0Z *) (&data_020ab014)
-            ->func_0200bff4((*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
-        data_020ab234.func_0200c9e4((*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
+            ->func_0200bff4((struct Unk0200bbbcY *) data_ov003_0211e5bc.mUnk_18, 0,
+                            1);
+    data_ov003_0211e57c.mUnk_08 =
+        data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
     InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
-    v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
+    v2 = data_ov003_0211e57c.mUnk_04;
     func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
                                (u16) v2->mUnk_0c * 0x8);
-    v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
+    v3 = data_ov003_0211e57c.mUnk_08;
     AddCommandListTexPalette(&sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
     AddCommandListBegin(&sp14, 1);
     AddCommandListColor(&sp14, 0x7fff);
@@ -136,27 +117,27 @@ void func_ov003_020e69f0(void) {
     AddCommandListVertexXy(&sp14, 8, -8);
     AddCommandListEnd(&sp14);
     v4 = FinishCommandList(&sp14);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00 = v4;
+    data_ov003_0211e57c.mUnk_00 = v4;
     DC_StoreRange(data_ov003_0211e5d8, v4);
 }
 
 void func_ov003_020e6be4(void) {
-    s32 v1;
+    struct Unkov003_020e69f0Z *v1;
     struct Unkov002_02113460Y *v2;
 
-    v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
+    v1 = data_ov003_0211e57c.mUnk_04;
     if (v1 != 0) {
-        data_020ab014.func_0200c37c(v1);
+        data_020ab014.func_0200c37c((s32) v1);
         data_ov003_0211e5bc.func_02002150();
-        (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04 = 0;
+        data_ov003_0211e57c.mUnk_04 = 0;
     }
-    v2 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08;
+    v2 = data_ov003_0211e57c.mUnk_08;
     if (v2 == 0) {
         return;
     }
     data_020ab234.func_0200cbb0(v2);
     data_ov003_0211e5a0.func_02002150();
-    (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
+    data_ov003_0211e57c.mUnk_08 = 0;
 }
 
 void CCaptureStylerChargePoint::func_ov003_020e6c58(s32 a1) {
@@ -194,8 +175,8 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
 }
 
 void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
-    G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00);
+    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    MI_SendGXCommand(3, data_ov003_0211e5d8, data_ov003_0211e57c.mUnk_00);
     if (!a1) {
         return;
     }

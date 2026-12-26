@@ -1392,7 +1392,7 @@ BOOL CCaptureContext::func_ov003_020d40cc() {
     return mUnk_4f == 0;
 }
 
-s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0) {
+s32 func_ov003_020d40e0(CCaptureContext *a0) {
     return data_020b797c.mUnk_13c.mUnk_10 == 1;
 }
 

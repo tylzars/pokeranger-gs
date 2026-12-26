@@ -9,10 +9,19 @@ class CCapturePlayer;
 class CCapturePichuSupportBigIcon;
 struct Unkov003_020dcb38;
 
+struct Unkov003_021195e8 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
 struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
     ~Unkov003_020dcb38() {}
-    /* 0 */ struct Unkov003_020db71cB *mUnk_00;
+    /* 0 */ const struct Unkov003_021195e8 *mUnk_00;
     /* 4 */ struct UnkU16x4 *mUnk_04;
 };
 
@@ -42,13 +51,6 @@ struct UnkStruct_020dce30 {
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
 };
 
-struct Unkov003_021195e8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
 extern const s16 data_ov003_021195e0[4];
 extern const struct Unkov003_021195e8 data_ov003_021195e8[4];

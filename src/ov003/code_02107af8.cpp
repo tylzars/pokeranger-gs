@@ -167,7 +167,7 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
             break;
         }
         case 2:
-            v3 = ((struct Unkov003_02122cd8 *) &data_ov003_02122cd8)->mUnk_20 != 0;
+            v3 = data_ov003_02122cd8[0].mUnk_20 != 0;
             if (v3 != 0) {
                 return;
             }

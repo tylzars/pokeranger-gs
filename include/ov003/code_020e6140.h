@@ -41,15 +41,25 @@ public:
 
 struct Unkov002_02113460Y;
 
+struct Unkov003_020e69f0Z {
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 pad_10[4];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+};
+
 struct Unkov003_020e6be4Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ struct Unkov003_020e69f0Z *mUnk_04;
     /* 8 */ struct Unkov002_02113460Y *mUnk_08;
 };
 
 extern const s32 data_ov003_0211966c[];
 extern const s32 data_ov003_02119688[];
-extern u8 data_ov003_0211e57c[];
+extern struct Unkov003_020e6be4Z data_ov003_0211e57c;
 class CNCGRFile;
 class CNCLRFile;
 extern class CNCLRFile data_ov003_0211e5a0;

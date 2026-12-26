@@ -12,8 +12,6 @@ class CCapturePichuSupport;
 struct Unkov003_020d1d38W;
 struct Unkov003_020da348;
 struct Unkov003_020da39c;
-struct Unkov003_020db71cB;
-struct Unkov003_020db71cC;
 struct Unkov003_020dcb38;
 
 struct Unk020031ac;
@@ -160,16 +158,6 @@ struct Unkov003_020da39c {
     /* 1804 */ s32 mUnk_1804;
     /* 1808 */ s32 mUnk_1808;
     /* 180c */ s32 mUnk_180c;
-};
-
-struct Unkov003_020db71cC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0xc];
-};
-
-struct Unkov003_020db71cB {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ struct Unkov003_020db71cC mUnk_0c[1];
 };
 
 extern struct Unkov003_020dcb38 data_ov003_0211e538;

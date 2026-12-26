@@ -261,7 +261,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     GX_SetBankForBG(0x10);
     func_ov003_020f99f0(a1);
     func_ov003_020f9aec(a1);
-    func_ov003_020f9fd4((Unkov003_020f93e4Y *) a1);
+    func_ov003_020f9fd4(a1);
     data_020aa2d4->func_02002960(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -527,7 +527,7 @@ static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
     return a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08;
 }
 
-void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
+void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     struct Unk02010668 *b;
     struct Unk02010668 *b2;
     CCapturePokemonManage *c;
@@ -550,7 +550,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     func_ov003_020f9fd4_inline(1)->mUnk_130 = 0x201;
     func_ov003_020f9fd4_inline(1)->func_v9(0xa8000, 0x88000);
     func_ov003_020f9fd4_inline(1)->func_v15(0x7fff);
-    if (func_ov003_020d40e0(a1) != 0) {
+    if (a1->func_ov003_020d40e0() != 0) {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2559 : 0x255a;
     } else {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2557 : 0x2558;

@@ -57,7 +57,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     CSkyContext *v2 = a1;
     UnkStruct_020b617c *v1;
 
-    mUnk_14.func_ov003_02118014(&v2->mUnk_18, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8);
+    mUnk_14.func_ov003_02118014(&v2->mUnk_18, data_ov003_02122cd8);
     v1 = &data_020b617c;
     if (v2->mUnk_18.mUnk_2ac > 0) {
         if (v2->mUnk_222c == 0xf3) {

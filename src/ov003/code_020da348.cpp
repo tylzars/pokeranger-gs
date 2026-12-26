@@ -88,7 +88,7 @@ void func_ov003_020da414(u8 *a0) {
 }
 
 void func_ov003_020da43c(Unkov003_020da348 *a0) {
-    if (func_ov003_020d40e0((Unkov003_020f93e4Y *) data_ov003_0211e224) != 0) {
+    if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
         return;
     }
     if (data_020b797c.mUnk_85 == 0) {

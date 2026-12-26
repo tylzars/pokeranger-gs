@@ -76,6 +76,7 @@ public:
     s32 func_ov003_020e34f8();
     s32 func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2);
     s32 func_ov003_020e3fb4(union Unkov003_020e3874 *a1);
+    struct Unkov003_020ea56cV *func_ov003_020e0978();
     s32 func_ov003_020e413c(Unkov003_020eb170B *a1);
     s32 func_ov003_020e433c(Unkov003_020e433c *a1);
     CCapturePlayer();

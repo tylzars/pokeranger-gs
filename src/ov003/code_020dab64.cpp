@@ -395,7 +395,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             v15 = v14 + 1;
             v16 = mUnk_1f2;
             if (v15 >= v16) {
-                mUnk_1424 = data_ov003_0211e538.mUnk_00->mUnk_0c[v14].mUnk_00;
+                mUnk_1424 = data_ov003_0211e538.mUnk_00[v14].mUnk_0c;
                 mUnk_1f4 = 4;
                 return;
             }
@@ -442,7 +442,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             v5 = v4 + 1;
             v6 = mUnk_1f2;
             if (v5 >= v6) {
-                mUnk_1424 = data_ov003_0211e538.mUnk_00->mUnk_0c[v4].mUnk_00;
+                mUnk_1424 = data_ov003_0211e538.mUnk_00[v4].mUnk_0c;
                 mUnk_1f4 = 4;
                 return;
             }
@@ -489,7 +489,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             v5 = v4 + 1;
             v6 = mUnk_1f2;
             if (v5 >= v6) {
-                mUnk_1424 = data_ov003_0211e538.mUnk_00->mUnk_0c[v4].mUnk_00;
+                mUnk_1424 = data_ov003_0211e538.mUnk_00[v4].mUnk_0c;
                 mUnk_1f4 = 4;
                 return;
             }
@@ -529,7 +529,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 return;
             }
-            mUnk_1424 = data_ov003_0211e538.mUnk_00->mUnk_0c[mUnk_1f0].mUnk_00;
+            mUnk_1424 = data_ov003_0211e538.mUnk_00[mUnk_1f0].mUnk_0c;
             mUnk_1f4 = 4;
             break;
         case 4:
@@ -546,15 +546,6 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
 }
 
 struct Unkov003_020dbd2cW;
-
-struct Unkov003_020dbd2cV {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-};
 
 struct Unkov003_020dbd2cU {
     /* 00 */ u8 pad_00[0x3e];
@@ -623,21 +614,21 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                                 struct Unkov003_020dbd2cT *v20 = (Unkov003_020dbd2cT *) v2->func_ov003_020f3408(k);
                                 s32 v24;
                                 if (v20->mUnk_1e8 == 1) {
-                                    v24 = FX_Mul((*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_08,
-                                                 self->mUnk_1430);
+                                    v24 = func_ov003_020dbd2c_inline(
+                                        data_ov003_0211e538.mUnk_00[i].mUnk_08, self->mUnk_1430);
                                 } else {
-                                    v24 = FX_Mul((*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_04,
-                                                 self->mUnk_1430);
+                                    v24 = func_ov003_020dbd2c_inline(
+                                        data_ov003_0211e538.mUnk_00[i].mUnk_04, self->mUnk_1430);
                                 }
                                 s32 v25 = func_ov003_020edb3c(
-                                    (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
+                                    data_ov003_0211e538.mUnk_00[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
                                 u16 v27 = self->mUnk_142c * (s32) (((s64) v24 * v25 + 0x800) >> 12) >> 0xc;
                                 if (v27 < 1) {
                                     v27 = 1;
                                 }
                                 v4->func_ov003_020d15cc(0, (u8) self->mUnk_3d0[i].mUnk_0c, (u8) (1 << k), v27,
-                                                        (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_01,
-                                                        (*(Unkov003_020dbd2cV **) &data_ov003_0211e538)[i].mUnk_02);
+                                                        data_ov003_0211e538.mUnk_00[i].mUnk_01,
+                                                        data_ov003_0211e538.mUnk_00[i].mUnk_02);
                             }
                         }
                         CActor *icon = &self->mUnk_1fc;
