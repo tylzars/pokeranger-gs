@@ -250,10 +250,10 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
             v4 = (CWaterShotObject *) func_ov023_020d4184((struct Unkov023_020d4184 *) a0, 0);
             if (v4) {
                 v4->mUnk_2a0 = v1;
-                func_02051784((struct Unk02051784Z *) v4, 1, v1->mUnk_00);
+                ((CActorEffect *) v4)->func_02051784(1, (Unk02010668 *) v1->mUnk_00);
                 v5 = v1->mUnk_04;
                 if (v5 != 0) {
-                    func_02051784((struct Unk02051784Z *) v4, 2, (void *) v5);
+                    ((CActorEffect *) v4)->func_02051784(2, (Unk02010668 *) v5);
                 }
                 v4->func_ov023_020d4cd4();
                 v4->mUnk_220 = v1->mUnk_08;

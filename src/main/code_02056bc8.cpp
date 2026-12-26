@@ -28,10 +28,10 @@
 #include "main/code_02050b60.h"
 
 void CActorEffectPokemonSkill::func_v27() {
-    s32 v1;
+    Unk02010668 *v1;
 
     CActorEffect::func_v27();
-    v1 = (s32) mUnk_1c;
+    v1 = mUnk_1c;
     if (v1 == mUnk_260[0]) {
         mUnk_148.mUnk_21 = mUnk_26c->mUnk_16;
         return;

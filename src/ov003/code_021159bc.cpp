@@ -34,6 +34,7 @@
 #include "ov003/code_02113810.h"
 #include "ov003/code_02113aec.h"
 #include "g3_inlines.h"
+#include "main/code_02010668.h"
 
 const s16 data_ov003_0211983c[4] = {7, 7, 6, 4};
 
@@ -60,7 +61,7 @@ void CSkyObjMessage::func_ov003_02115c50() {
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
-    func_02010668(((CActorDataManage *) a1)->func_0200e61c(0x252c, -1, 5), 0);
+    func_02010668((Unk02010668 *) ((CActorDataManage *) a1)->func_0200e61c(0x252c, -1, 5), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x2000;
     mUnk_148.mUnk_8a = 4;

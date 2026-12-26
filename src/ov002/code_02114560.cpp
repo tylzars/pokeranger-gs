@@ -387,7 +387,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
-            v8->func_02010668((void *) v5, 0);
+            ((CActor *) v8)->func_02010668((Unk02010668 *) v5, 0);
             v8->func_v6();
             v8->func_v5(4, 0);
             v8->mUnk_7f0 = 0;
@@ -450,7 +450,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
         return;
     }
     v7 = v2 != a1;
-    mUnk_5798[a1] = (struct UnkS32x3 *) func_ov002_02115308(a1, a2, v7);
+    mUnk_5798[a1] = func_ov002_02115308(a1, a2, v7);
 }
 
 struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2, s32 a3) {
@@ -472,7 +472,7 @@ struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2
         v4 = 0xc;
     }
     if (a3 != 0) {
-        return (struct Unk02010668 *) func_0200e9cc(&v1[a1], mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
+        return func_0200e9cc(&v1[a1], mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
     }
     v5 = ((&v1[a1]))->func_0200e724(v2->mUnk_00 + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
     mUnk_57b5 = mUnk_57b5 & ~(1 << a1);
@@ -502,7 +502,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         c = 12;
     }
 
-    struct UnkS32x3 *r = (struct UnkS32x3 *) p->func_0200e61c(mUnk_57b8[a1], b, c);
+    struct Unk02010668 *r = p->func_0200e61c(mUnk_57b8[a1], b, c);
 
     if (r == NULL) {
         return 0;
@@ -545,7 +545,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         ((CCommuPlayer *) q)->func_ov002_0210b9d0();
     }
 
-    struct UnkS32x3 *e = mUnk_5798[a1];
+    struct Unk02010668 *e = mUnk_5798[a1];
     CFieldPokemon *f = (CFieldPokemon *) func_v13(a1)->mUnk_04[0];
 
     f->func_02010668(e, 0);

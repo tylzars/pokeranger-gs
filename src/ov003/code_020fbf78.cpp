@@ -107,7 +107,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v6 = &data_ov003_0211e4dc;
     v7 = (s32) v6->func_0200e61c(v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
-        v6->func_0200e920((UnkS32x3 *) v7);
+        ((CActorDataManage *) v6)->func_0200e920((struct Unk02010668 *) v7);
     }
     func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;

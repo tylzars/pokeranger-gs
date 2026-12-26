@@ -268,7 +268,7 @@ void UnkStruct_02029a00::func_0202a190(s32 a1) {
     func_0202a290(v1);
 }
 
-void UnkStruct_02029a00::func_0202a1c0(struct UnkS32x3 *a1) {
+void UnkStruct_02029a00::func_0202a1c0(struct Unk02010668 *a1) {
     mUnk_260.func_0200e920(a1);
 }
 
@@ -344,7 +344,7 @@ void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    func_0202a1c0((struct UnkS32x3 *) v2->mUnk_04);
+    func_0202a1c0((struct Unk02010668 *) v2->mUnk_04);
 }
 
 struct Unk01ff8050B **UnkStruct_02029a00::func_0202a30c() {

@@ -41,6 +41,7 @@
 #include "main/code_02010000.h"
 #include "registers.h"
 #include "main/code_02008470.h"
+#include "main/code_02010668.h"
 
 u8 data_ov023_020d93bc[5] = "init";
 
@@ -151,7 +152,8 @@ void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
     ((CActor *) a0)->func_v7();
     ((CActor *) a0)
-        ->func_02010668((void *) data_ov023_020d9470.mUnk_1814.func_0200e724(a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+        ->func_02010668((Unk02010668 *) data_ov023_020d9470.mUnk_1814.func_0200e724(a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
+                        0);
     ((CActor *) a0)->func_v5(1, 0);
     a0->mUnk_128 = 1;
     a0->mUnk_130 = 0x10001;

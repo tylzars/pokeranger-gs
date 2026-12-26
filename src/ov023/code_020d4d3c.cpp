@@ -128,7 +128,7 @@ void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
         self->mUnk_2d64 = 0x10000;
         angle = 0x4000;
     }
-    self->func_02010668(self->mUnk_2d48->mUnk_00, 0);
+    self->func_02010668((Unk02010668 *) self->mUnk_2d48->mUnk_00, 0);
     self->func_02053858_inline2(angle);
     self->mUnk_128 = 1;
     self->mUnk_130 = -0xff;
@@ -137,14 +137,14 @@ void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
     self->mUnk_1d8 |= 2;
     self->mUnk_2d50 = 0;
     for (u32 i = 0; i < 22; i++) {
-        self->mUnk_33c[i].func_02010668(self->mUnk_2d48->mUnk_00, 0);
+        self->mUnk_33c[i].func_02010668((Unk02010668 *) self->mUnk_2d48->mUnk_00, 0);
         self->mUnk_33c[i].func_02053858_inline2(angle);
         self->mUnk_33c[i].mUnk_128 = 1;
         self->mUnk_33c[i].mUnk_130 = -0x100;
         self->mUnk_33c[i].func_v5(2, 0);
         self->mUnk_33c[i].func_v7();
     }
-    self->mUnk_2b74.func_02010668(self->mUnk_2d48->mUnk_00, 0);
+    self->mUnk_2b74.func_02010668((Unk02010668 *) self->mUnk_2d48->mUnk_00, 0);
     self->mUnk_2b74.func_02053858_inline2(angle);
     self->mUnk_2b74.mUnk_128 = 1;
     self->mUnk_2b74.mUnk_130 = -0x100;

@@ -39,10 +39,25 @@ s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3
     return 0;
 }
 
-s32 UnkStruct_020f6224::func_ov002_020f62f8() {
+struct Unkov002_020f6224_3 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ CBinaryFile mUnk_0c;
+    /* 24 */ struct Unk02010668 *mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ CActorDataManage *mUnk_40;
+};
+
+s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk0200ed34 *v3;
+    struct Unk02010668 *v3;
 
     v1 = mUnk_00;
     switch (v1) {
@@ -122,7 +137,7 @@ void CFieldActor::func_v4() {
     mUnk_7cc.mUnk_04 = 0;
     v1 = (s32) data_ov002_021260f0.mUnk_38;
     if (v1 != 0) {
-        mUnk_5e0.func_02010668((void *) v1, 0);
+        mUnk_5e0.func_02010668((Unk02010668 *) v1, 0);
         mUnk_5e0.func_v6();
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mUnk_12c = -0x100;

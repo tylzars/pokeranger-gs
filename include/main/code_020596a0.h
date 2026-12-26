@@ -26,8 +26,17 @@ public:
 struct UnkStruct_0205aec4 {
     UnkStruct_0205aec4() {}
     ~UnkStruct_0205aec4() {}
+    void func_0205aea4(s32 a1);
     void func_0205aec4();
-    BOOL func_0205afe4(s32 a1, struct Unk0200e61cY *a2, s32 a3);
+    BOOL func_0205af14(s32 a1, class CActorDataManage *a2, s32 a3);
+    void func_0205b294(s32 a1);
+    void func_0205b3b4(s32 a1);
+    void func_0205b3bc(s32 a1);
+    void func_0205b3ec(s32 a1, s32 a2);
+    void func_0205b424(s32 a1, s32 a2);
+    void func_0205b46c(s32 a1);
+    void func_0205b4b8(s32 a1);
+    BOOL func_0205afe4(s32 a1, class CActorDataManage *a2, s32 a3);
     void func_0205b08c(s32 a);
     void func_0205b16c();
     void func_0205b1f8(s32 a, s32 b, s32 c);
@@ -116,7 +125,7 @@ struct CPlayerGauge {
     s32 func_0205aab0(struct UnkS32x2 *a1, s32 a2);
 
     /* 0004 */ class CFieldStationedActorDataManage *mUnk_04;
-    /* 0008 */ struct UnkS32x3 *mUnk_08[3];
+    /* 0008 */ struct Unk02010668 *mUnk_08[3];
     /* 0014 */ CActor mUnk_14[10];
     /* 125c */ CActor mUnk_125c;
     /* 1430 */ CActor mUnk_1430;
@@ -161,5 +170,5 @@ struct CPlayerGauge {
     /* 222c */ s32 mUnk_222c;
     /* 2230 */ CActor mUnk_2230[5];
     /* 2b54 */ CActorEffect mUnk_2b54;
-    /* 2dc0 */ void *mUnk_2dc0;
+    /* 2dc0 */ struct Unk02010668 *mUnk_2dc0;
 };

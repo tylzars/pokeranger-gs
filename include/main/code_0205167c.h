@@ -9,7 +9,6 @@ struct Unk0200fe58Y;
 struct Unk020114b8;
 struct Unk0204f71c;
 struct Unk0204f71cB;
-struct Unk02051784Z;
 struct Unkov002_020fb548;
 struct Unkov023_020d5ca0;
 struct Unkov028_020d5238;
@@ -55,17 +54,11 @@ struct Unkov028_020d5238 {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk02051784Z {
-    /* 000 */ s32 pad_00[152];
-    /* 260 */ void *mUnk_260[1];
-};
-
 struct Unkov002_020fb548 {
     /* 00 */ u8 pad_00[0x3f];
     /* 3f */ u8 mUnk_3f;
 };
 
-s32 func_02051784(struct Unk02051784Z *a0, s32 a1, void *a2);
 void func_02051794(s32 a0, void *a1);
 void func_020517b0(s32 a0, void *a1);
 void func_020517cc(s32 a0, void *a1);

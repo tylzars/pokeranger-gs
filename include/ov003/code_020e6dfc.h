@@ -36,7 +36,7 @@ struct Unkov003_020e78b8Z {
 struct Unkov003_020e78c8Z {
     void func_ov003_020e78c8();
     /* 00 */ s32 pad_00[10];
-    /* 28 */ struct UnkS32x3 *mUnk_28;
+    /* 28 */ struct Unk02010668 *mUnk_28;
 };
 
 void func_ov003_020e6fb0(struct Unkov003_020e6fb0_9 *a0, s32 a1);

@@ -18,13 +18,13 @@ class CActorDLCell;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk0200bb78Y;
-struct Unk0200ed34;
+struct Unk02010668;
 struct Unk0200ee10;
 struct Unk0200f478;
 struct Unk0200fe58C;
 struct Unk0200fe58Y;
 struct Unk0200fe6cB;
-struct Unk0201071cB;
+struct Unk0200f448;
 struct Unk0201071cF;
 struct Unk02010a20T;
 struct Unk02010a20V;
@@ -126,7 +126,7 @@ public:
 
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9);
-s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
 void func_0201027c(s32 *a0, struct Unk0200bb78Y *a1, s32 a2);

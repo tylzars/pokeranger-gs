@@ -75,35 +75,34 @@ public:
     ScriptBlock *func_02021700();
 };
 
-struct Unk0200ed34;
 struct Unk0200e9ccZ;
-struct Unk02010668_6;
 class CActorDataManage {
 public:
     CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}
     virtual ~CActorDataManage();
     void func_0200e4f0(s32 a1);
-    s32 func_0200e5d8(struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4);
-    void func_0200e920(struct UnkS32x3 *a1);
+    s32 func_0200e5d8(struct Unk02010668 *a1, s32 a2, s32 a3, s32 a4);
+    void func_0200e920(struct Unk02010668 *a1);
     void func_0200e978();
     void func_0200ecd8();
     s32 func_0200eb58();
     void func_0200e588();
-    struct Unk0200ed34 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    struct Unk02010668_6 *func_0200e61c(s32 a1, s32 a2, s32 a3);
-    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    struct Unk02010668 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    struct Unk02010668 *func_0200e61c(s32 a1, s32 a2, s32 a3);
+    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                  s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
         return mUnk_14 != 0 || mUnk_34 != 0;
     }
 
-    /* 04 */ struct Unk0200ed34 **mUnk_04;
+    /* 04 */ struct Unk02010668 **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ struct Unk0200e9ccZ *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ CBinaryFile mUnk_1c;
-    /* 34 */ struct Unk0200ed34 *mUnk_34;
+    /* 34 */ struct Unk02010668 *mUnk_34;
 };
 
 class CFieldStationedActorDataManage : public CActorDataManage {

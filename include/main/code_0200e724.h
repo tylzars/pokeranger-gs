@@ -3,18 +3,13 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "screen_data_unpack.h"
+#include "main/code_02010668.h"
 
 struct Unk02003040B;
 struct Unk0200bb78;
 class CActorDataManage;
-struct Unk0200ed34;
 struct Unk0200f448;
 struct Unk02010668;
-
-struct Unk0200f448 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
 
 struct Unk0200ee10 {
     /* 00 */ u8 pad_00[0x9];
@@ -36,8 +31,8 @@ struct Unk0200ee10C {
     /* c */ s32 mUnk_0c;
 };
 
-s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_0200f35c(struct Unk0200ed34 *a0);
+struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+struct Unk02010668 *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+struct Unk02010668 *func_0200ed48(struct Unk02010668 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_0200f35c(struct Unk02010668 *a0);
 class CActorDataManage;

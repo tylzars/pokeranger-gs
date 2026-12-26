@@ -6,6 +6,7 @@
 #include "ov023/code_020d4068.h"
 #include "code_0208d024.h"
 #include "ov002/code_020e6f90.h"
+#include "main/code_02010668.h"
 
 struct Unkov023_020d0690V *data_ov023_020d9460;
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
@@ -56,7 +57,8 @@ void CWaterContext::func_ov023_020d0690() {
          0xff) != 0) {
         v4 += 0xb;
     }
-    mUnk_18.func_02010668((void *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_18.func_02010668((Unk02010668 *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0),
+                          0);
     mUnk_18.mUnk_08 = 0;
     mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
     v5 = new CPlayerGauge();

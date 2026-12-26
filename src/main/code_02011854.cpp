@@ -862,7 +862,7 @@ CActor *CActorManage::func_02012e2c(s32 a1) {
     return 0;
 }
 
-s32 func_02012e70(struct Unk02012e70 *a0, struct Unk02051784Z *a1) {
+s32 func_02012e70(struct Unk02012e70 *a0, class CActorEffect *a1) {
     u32 v2;
     s32 v91;
 

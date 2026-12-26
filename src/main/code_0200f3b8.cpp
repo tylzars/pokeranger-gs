@@ -6,7 +6,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
 
-void func_0200f3b8(struct Unk0200ed34 *a0) {
+void func_0200f3b8(struct Unk02010668 *a0) {
     u32 v1;
 
     a0->mUnk_18.func_020102e8();
@@ -24,7 +24,7 @@ void func_0200f3b8(struct Unk0200ed34 *a0) {
     a0->mUnk_38 = 0;
 }
 
-void func_0200f448(struct Unk0200ed34 *a0, struct Unk0200f448 *a1) {
+void func_0200f448(struct Unk02010668 *a0, struct Unk0200f448 *a1) {
     void *v1;
 
     if ((a0->mUnk_08 & 0xa) != 0) {
@@ -38,7 +38,7 @@ void func_0200f448(struct Unk0200ed34 *a0, struct Unk0200f448 *a1) {
     a1->mUnk_04 = 0;
 }
 
-void func_0200f478(struct Unk0200ed34 *a0, struct Unk0200f478 *a1) {
+void func_0200f478(struct Unk02010668 *a0, struct Unk0200f478 *a1) {
     void *v1;
 
     if ((a0->mUnk_08 & 2) != 0) {

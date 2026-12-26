@@ -34,6 +34,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
+#include "main/code_02010668.h"
 
 CWaterEnvEffectManage data_ov023_020db480;
 
@@ -82,7 +83,7 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
     v1 = (s32) ((CActorDataManage *) a1)->func_0200e724(0x24e9, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
-        ((CActor *) a0->mUnk_08[v2])->func_02010668((void *) v1, 0);
+        ((CActor *) a0->mUnk_08[v2])->func_02010668((Unk02010668 *) v1, 0);
         a0->mUnk_08[v2]->mUnk_128 = 1;
         a0->mUnk_08[v2]->mUnk_130 = 0x300;
         a0->mUnk_08[v2]->mUnk_00->mUnk_14(a0->mUnk_08[v2], 1, 0);

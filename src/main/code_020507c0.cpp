@@ -58,6 +58,7 @@
 #include "main/code_020528fc.h"
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
+#include "main/code_02010668.h"
 
 CActorEffect::CActorEffect() {
     mUnk_1e8 = 0;
@@ -245,7 +246,7 @@ s32 CActorEffect::func_02050f2c() {
         }
     }
     v7 = mUnk_1e6;
-    if (v7 != 3 || (v7 = mUnk_260[2]) != 0) {
+    if (v7 != 3 || (v7 = (s32) mUnk_260[2]) != 0) {
         return v7;
     }
     if (mUnk_1e5 == 1) {
@@ -497,8 +498,8 @@ void CActorEffect::func_v3() {
     CActor::func_v3();
 }
 
-s32 func_02051784(struct Unk02051784Z *a0, s32 a1, void *a2) {
-    a0->mUnk_260[a1] = a2;
+s32 CActorEffect::func_02051784(s32 a1, struct Unk02010668 *a2) {
+    mUnk_260[a1] = a2;
     return 1;
 }
 
@@ -597,25 +598,25 @@ void CActorEffect::func_v26() {
     switch (mUnk_1e6) {
         case 1:
             if (mUnk_260[0]) {
-                func_02010668((void *) mUnk_260[0], 0);
+                func_02010668(mUnk_260[0], 0);
                 func_v5(1, 1);
             } else if (mUnk_260[1]) {
-                func_02010668((void *) mUnk_260[1], 0);
+                func_02010668(mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;
         case 2:
-            if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
-                func_02010668((void *) mUnk_260[1], 0);
+            if (mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
+                func_02010668(mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;
         case 3:
             if (mUnk_260[2]) {
-                func_02010668((void *) mUnk_260[2], 0);
+                func_02010668(mUnk_260[2], 0);
                 func_v5(1, 0);
-            } else if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
-                func_02010668((void *) mUnk_260[1], 0);
+            } else if (mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
+                func_02010668(mUnk_260[1], 0);
                 func_v5(1, 1);
             }
             break;
@@ -624,40 +625,40 @@ void CActorEffect::func_v26() {
 
 void CActorEffect::func_v27() {
     s32 v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    void *v6;
+    Unk02010668 *v2;
+    Unk02010668 *v3;
+    Unk02010668 *v4;
+    Unk02010668 *v5;
+    Unk02010668 *v6;
 
     v1 = mUnk_1e6;
     switch (v1) {
         case 1:
-            v2 = (void *) mUnk_260[0];
+            v2 = mUnk_260[0];
             if (v2 != 0) {
                 func_02010668(v2, 0);
                 return;
             }
-            v3 = (void *) mUnk_260[1];
+            v3 = mUnk_260[1];
             if (v3 == 0) {
                 return;
             }
             func_02010668(v3, 0);
             break;
         case 2:
-            v4 = (void *) mUnk_260[1];
+            v4 = mUnk_260[1];
             if (v4 == 0) {
                 return;
             }
             func_02010668(v4, 0);
             break;
         case 3:
-            v5 = (void *) mUnk_260[2];
+            v5 = mUnk_260[2];
             if (v5 != 0) {
                 func_02010668(v5, 0);
                 return;
             }
-            v6 = (void *) mUnk_260[1];
+            v6 = mUnk_260[1];
             if (v6 == 0) {
                 return;
             }

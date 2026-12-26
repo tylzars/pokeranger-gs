@@ -4,7 +4,7 @@
 #include "main/code_0200fbcc.h"
 
 struct Unk02003040B;
-struct Unk0200ed34;
+struct Unk02010668;
 struct Unk0200f4a8X;
 struct Unk0200f4a8Y;
 
@@ -22,5 +22,5 @@ struct Unk0200f4a8Y {
     /* 1c */ struct Unk0200f4a8X *mUnk_1c;
 };
 
-CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
+CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
                              CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8);

@@ -1,3 +1,4 @@
+#include "main/code_020596a0.h"
 #include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
@@ -57,14 +58,14 @@ void Unk0205b1f8::func_ov003_020d4908(s32 a1) {
         }
         if (p->mUnk_00[0].mUnk_00 > 2) {
             if (p->mUnk_1524 > 6) {
-                func_0205b3bc((struct Unk0205b3bc *) &p->mUnk_00[1], (p->mUnk_1524 - 6) * 31 / 6);
+                ((UnkStruct_0205aec4 *) &p->mUnk_00[1])->func_0205b3bc((p->mUnk_1524 - 6) * 31 / 6);
                 p->mUnk_00[1].func_0205b1f8(0xc000, 0xe000, 13);
             } else {
                 p->mUnk_00[1].func_0205b1f8(-0x4a000, 0x2000, 13);
             }
         }
         if (p->mUnk_1524 == 4 && p->mUnk_00[0].mUnk_00 % 5 == 0) {
-            func_0205b3bc((struct Unk0205b3bc *) &p->mUnk_00[2], 31);
+            ((UnkStruct_0205aec4 *) &p->mUnk_00[2])->func_0205b3bc(31);
             p->mUnk_1530 = 16;
         }
     } else if (p->mUnk_1528 != 0) {
@@ -90,8 +91,8 @@ void Unk0205b1f8::func_ov003_020d4908(s32 a1) {
 
         s32 s = (16 - p->mUnk_1530) * 10 / 16 * 0x199 + 0x1000;
 
-        func_0205b3ec((struct Unk0205b3ec *) &p->mUnk_00[2], s, s);
-        func_0205b3bc((struct Unk0205b3bc *) &p->mUnk_00[2], p->mUnk_1530 * 31 / 16);
+        ((UnkStruct_0205aec4 *) &p->mUnk_00[2])->func_0205b3ec(s, s);
+        ((UnkStruct_0205aec4 *) &p->mUnk_00[2])->func_0205b3bc(p->mUnk_1530 * 31 / 16);
         p->mUnk_1530--;
     } else {
         p->mUnk_00[2].func_0205b1f8(-0x4a000, 0xe000, 13);
@@ -147,11 +148,11 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
         a0->mUnk_1000.mUnk_2b8 = 0;
         a0->mUnk_1000.mUnk_524 = 0x18;
         a0->mUnk_1530 = 0;
-        func_0205b3bc((struct Unk0205b3bc *) a0->mUnk_5d4, 0);
+        ((UnkStruct_0205aec4 *) a0->mUnk_5d4)->func_0205b3bc(0);
     } else {
         a0->mUnk_1000.mUnk_2b8 = 0x1f;
         a0->mUnk_1000.mUnk_524 = 0xc;
-        func_0205b3bc((struct Unk0205b3bc *) a0->mUnk_5d4, 0x1f);
+        ((UnkStruct_0205aec4 *) a0->mUnk_5d4)->func_0205b3bc(0x1f);
         ((UnkStruct_0205aec4 *) a0->mUnk_5d4)->func_0205b2d0(a1 - 1, a2);
     }
     ((UnkStruct_0205aec4 *) a0->mUnk_ba8)->func_0205b2d0(a1, a2);

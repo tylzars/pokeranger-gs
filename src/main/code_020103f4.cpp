@@ -108,15 +108,15 @@ Unk020031ac *CActor::func_v11() {
     return &mUnk_b0.mUnk_04;
 }
 
-void CActor::func_02010668(void *p1, s32 a2) {
-    Unk02010668 *a1 = (Unk02010668 *) p1;
+void CActor::func_02010668(Unk02010668 *a1, s32 a2) {
     CDrawImp *v1;
     Unk02010668 *v2;
+    u32 v3;
 
     mUnk_1c = a1;
     v1 = &mUnk_148;
-    if (a1 && (a1 = a1->mUnk_2c)) {
-        v1->func_02011414((struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);
+    if (a1 && (v3 = a1->mUnk_2c)) {
+        v1->func_02011414((struct Unk0200bb78 *) v3, (struct Unk0200bb78 *) a2);
     } else {
         v1->func_02011480();
         if (!mUnk_1c) {
@@ -172,7 +172,7 @@ void CActor::func_v3() {
     s32 v14;
     Unk02010668 *v15;
     u32 v16;
-    Unk0201071cB *v17;
+    Unk0200f448 *v17;
     s32 v18;
 
     v1 = mUnk_1c;
@@ -482,7 +482,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         }
     } else {
         if (mUnk_21 >= 0) {
-            struct Unk02010d78 *p2 = mUnk_0c->mUnk_1c->mUnk_18;
+            struct Unk02010d78 *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
             if (p2 != 0) {
                 func_v3_inline6(p2, mUnk_21);
             }
@@ -540,7 +540,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             }
         } else {
             if (mUnk_21 >= 0) {
-                struct Unk02010d78 *p5 = mUnk_0c->mUnk_1c->mUnk_18;
+                struct Unk02010d78 *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
                 if (p5 != 0) {
                     func_v3_inline6(p5, mUnk_21);
                 }

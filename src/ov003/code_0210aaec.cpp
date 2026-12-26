@@ -105,7 +105,7 @@ void CSkyActorIcon::func_ov003_0210acc8() {
 
 void CSkyActorIcon::func_v0(s32 a1) {
     s32 v1;
-    struct Unk02010668_6 *v2;
+    struct Unk02010668 *v2;
     CSkyActor *v3;
     CSkyActor *v4;
     s32 v14;

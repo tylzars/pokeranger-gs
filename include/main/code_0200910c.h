@@ -8,6 +8,7 @@
 #include "main/code_02013730.h"
 #include "main/code_02008470.h"
 #include "main/code_02012214.h"
+#include "main/code_02010668.h"
 
 struct Unk01ff8050B;
 struct Unk02009064;
@@ -100,52 +101,8 @@ struct Unkov026_020dcfac {
     /* 8b */ u8 pad_8b[0x1];
 };
 
-struct Unk0201071cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-};
-
 struct Unk0200fe58Y;
 struct Unk0200fe58C;
-struct Unk02010668 {
-    struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58Y *a1);
-    s32 func_ov003_0210a200_inline(u32 a1) {
-        if (mUnk_20 != 0 && a1 < mUnk_0c) {
-            return mUnk_20[a1].mUnk_00;
-        }
-        return 0;
-    }
-
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x8];
-    /* 018 */ struct Unk02010d78 *mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ struct Unk0201071cB *mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x4];
-    /* 02c */ struct Unk02010668 *mUnk_2c;
-    /* 030 */ u8 pad_30[0x80];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x24];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x2];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x4];
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ struct Unkov026_020dcfac mUnk_148;
-};
-
 struct Unk020114d4 {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 mUnk_18;

@@ -22,6 +22,7 @@
 #include "main/code_02008470.h"
 #include "main/code_02016094.h"
 #include "gx_inlines.h"
+#include "main/code_02010668.h"
 
 UnkStruct_ov003_02114138::UnkStruct_ov003_02114138() {
     mUnk_cd0 = 0;
@@ -88,12 +89,14 @@ void Unkov003_02114a88::func_ov003_02114ab0(s32 a1, CCaptureActorDataManage *a2)
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    ((CActor *) &mUnk_af8)->func_02010668((void *) (a2)->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-    mUnk_c20 = 1;
-    mUnk_c28 = 0x2000;
-    ((CActor *) &mUnk_af8)->func_v9(0xde000, 0xc0000);
-    ((CActor *) &mUnk_af8)->func_v5(1, 0);
-    ((CActor *) &mUnk_af8)->func_v6();
+    ((CActor *) &a0->mUnk_af8)
+        ->func_02010668(
+            (Unk02010668 *) (a2)->func_0200e724(0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    a0->mUnk_c20 = 1;
+    a0->mUnk_c28 = 0x2000;
+    ((CActor *) &a0->mUnk_af8)->func_v9(0xde000, 0xc0000);
+    ((CActor *) &a0->mUnk_af8)->func_v5(1, 0);
+    ((CActor *) &a0->mUnk_af8)->func_v6();
 }
 
 void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {

@@ -104,7 +104,7 @@ s32 Unkov003_020ed91c::func_ov003_020ed44c() {
         g->mUnk_17c.func_0200b888(0, 0x1000, 0);
         g->mUnk_204.mUnk_00 = &mUnk_08;
         g->mUnk_204.func_0200b888(0, 0x1000, 0);
-        struct UnkS32x3 *h = (struct UnkS32x3 *) data_ov003_0211e4dc.func_0200e61c(0x1000162, 0xf, 0x45);
+        struct Unk02010668 *h = data_ov003_0211e4dc.func_0200e61c(0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {
             g->mUnk_2a4[j].func_02010668(h, 0);
             if (j == 0) {

@@ -538,7 +538,7 @@ static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
 
 void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     struct Unk02010668 *b;
-    struct UnkS32x3 *b2;
+    struct Unk02010668 *b2;
     CCapturePokemonManage *c;
     s32 d;
 
@@ -586,7 +586,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
             CActor *k;
             s32 h;
 
-            b2 = (struct UnkS32x3 *) data_ov003_0211e4dc.func_0200e61c(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
+            b2 = data_ov003_0211e4dc.func_0200e61c(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
             func_ov003_020f9fd4_inline(i + 4)->func_02010668(b2, 0);
             func_ov003_020f9fd4_inline(i + 4)->func_v5(1, 1);
             func_ov003_020f9fd4_inline(i + 4)->func_v9((0xd0 - i * 24) << 12, (0x54 - i) << 12);
@@ -596,7 +596,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
             if (e->mUnk_1e6 == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);
             }
-            b2 = (struct UnkS32x3 *) data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
+            b2 = data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
             func_ov003_020f9fd4_inline(i + 12)->func_02010668(b2, 0);
             func_ov003_020f9fd4_inline(i + 12)->func_v5(1, 1);
             k = func_ov003_020f9fd4_inline(i + 12);

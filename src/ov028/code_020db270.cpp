@@ -78,6 +78,7 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
+#include "main/code_02010668.h"
 
 void CDemoSky::func_ov028_020db270() {
     mUnk_128 = 1;
@@ -141,7 +142,7 @@ void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
     func_02010668(
-        (void *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x257c,
+        (Unk02010668 *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x257c,
                                -1, 5, 0, 0, 0, 0, 0, 0),
         0);
     func_v6();

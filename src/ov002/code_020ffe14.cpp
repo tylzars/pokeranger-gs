@@ -43,6 +43,7 @@
 #include "main/code_02059f14.h"
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210b420.h"
+#include "main/code_02010668.h"
 
 static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
     return !a;
@@ -534,7 +535,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     if (v1 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668((void *) v1, 0);
+    ((CActor *) &mUnk_5e0)->func_02010668((Unk02010668 *) v1, 0);
     v2 = &mUnk_5e0;
     v2->func_v5(1, 0);
 }
@@ -573,7 +574,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     if (v5 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668((void *) v5, 0);
+    ((CActor *) &mUnk_5e0)->func_02010668((Unk02010668 *) v5, 0);
     v6 = &mUnk_5e0;
     v6->func_v5(1, 0);
 }

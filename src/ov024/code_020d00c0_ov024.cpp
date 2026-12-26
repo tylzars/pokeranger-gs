@@ -47,6 +47,7 @@
 #include "main/code_02016094.h"
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
+#include "main/code_02010668.h"
 
 extern u8 data_ov024_020d1230[];
 
@@ -144,9 +145,9 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
-        v3 = (s32) mUnk_24.func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = ((CActorManage *) (((s32) this + 0x10)))->func_02012934(0, 1);
-        v4->func_02010668((void *) v3, 0);
+        v3 = (s32) ((CActorDataManage *) (a0 + 0x24))->func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        v4 = (CActor *) ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
+        ((CActor *) v4)->func_02010668((Unk02010668 *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
         v4->mUnk_130 = v2->mUnk_0c;

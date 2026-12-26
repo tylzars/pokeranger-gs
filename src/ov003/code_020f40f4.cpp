@@ -46,6 +46,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
+#include "main/code_02010668.h"
 
 void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     u32 v1;
@@ -116,7 +117,7 @@ struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
 void UnkStruct_ov003_020ee51c::func_ov003_020f4288() {
     s32 v3 = (s32) data_ov003_0211e4dc.func_0200e61c(0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_10[v2].func_02010668((void *) v3, 0);
+        mUnk_10[v2].func_02010668((Unk02010668 *) v3, 0);
         mUnk_10[v2].func_v7();
         mUnk_10[v2].mUnk_128 = 1;
     }

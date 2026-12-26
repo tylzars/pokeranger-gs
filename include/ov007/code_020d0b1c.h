@@ -53,9 +53,9 @@ public:
     /* 59d8 */ s32 mUnk_59d8;
     /* 59dc */ s32 mUnk_59dc;
     /* 59e0 */ CActorDataManage mUnk_59e0;
-    /* 5a18 */ void *mUnk_5a18;
-    /* 5a1c */ void *mUnk_5a1c;
-    /* 5a20 */ void *mUnk_5a20;
+    /* 5a18 */ struct Unk02010668 *mUnk_5a18;
+    /* 5a1c */ struct Unk02010668 *mUnk_5a1c;
+    /* 5a20 */ struct Unk02010668 *mUnk_5a20;
     /* 5a24 */ CActorManage mUnk_5a24;
     /* 5a38 */ CActor *mUnk_5a38;
     /* 5a3c */ s32 mUnk_5a3c;

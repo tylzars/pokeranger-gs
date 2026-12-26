@@ -6,7 +6,6 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
-struct Unk02051784Z;
 
 Unk020031ac;
 class CActorEffect;

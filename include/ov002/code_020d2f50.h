@@ -33,7 +33,6 @@ struct Unk02018574;
 struct Unk0203fdd8;
 struct Unk020400b0;
 struct Unk0204f2c4;
-struct Unk02051784Z;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CActor;

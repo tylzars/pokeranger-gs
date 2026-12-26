@@ -1,3 +1,4 @@
+#include "main/code_020596a0.h"
 #include "ov003/code_020e9ebc.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020dca10.h"
@@ -167,7 +168,7 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
     mUnk_44c4 = (*(s32 *) &data_ov003_0211e234);
     v4 = (s32) new UnkStruct_0205aec4;
     mUnk_44b0 = (Unk0205b08c *) v4;
-    func_0205aea4((Unk0205aea4 *) v4, 2);
+    ((UnkStruct_0205aec4 *) v4)->func_0205aea4(2);
     if (mUnk_44c8->func_ov003_020d4088() == 0) {
         if (mUnk_44c8->func_ov003_020d40cc() != 0) {
             ((Unkov003_020ed18c *) (s32) func_ov003_020e0518((void *) this))->func_ov003_020ed18c();
@@ -351,8 +352,8 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     }
     mUnk_3938.mUnk_128 = 1;
     mUnk_3938.mUnk_130 = 0x841;
-    ((UnkStruct_0205aec4 *) mUnk_44b0)->func_0205afe4(0x1000161, (struct Unk0200e61cY *) &data_ov003_0211e4dc, 0);
-    func_0205b294((Unk0205b294 *) mUnk_44b0, 0x8a8);
+    ((UnkStruct_0205aec4 *) mUnk_44b0)->func_0205afe4(0x1000161, &data_ov003_0211e4dc, 0);
+    ((UnkStruct_0205aec4 *) mUnk_44b0)->func_0205b294(0x8a8);
     mUnk_3ce0.func_02010668(v1->func_0200e61c(0x1000161, 0x3ff, 0x45), 0);
     mUnk_3ce0.mUnk_128 = 1;
     mUnk_3ce0.mUnk_130 = 0x841;
@@ -1341,10 +1342,10 @@ void CCapturePlayer::func_ov003_020df718() {
     }
     v2 = (Unk0205b3bc *) (s32) mUnk_44b0;
     if (v1 >= 0x10) {
-        func_0205b3bc(v2, 0x1f);
+        ((UnkStruct_0205aec4 *) v2)->func_0205b3bc(0x1f);
         mUnk_3ce0.mUnk_13c = 0x1f;
     } else {
-        func_0205b3bc(v2, v1 << 1);
+        ((UnkStruct_0205aec4 *) v2)->func_0205b3bc(v1 << 1);
         mUnk_3ce0.mUnk_13c = mUnk_44b8 << 1;
     }
     ((UnkStruct_0205aec4 *) ((s32) mUnk_44b0))->func_0205b16c();
@@ -1480,7 +1481,7 @@ void CCapturePlayer::func_ov003_020dfb58(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk02010668_6 *v4;
+    struct Unk02010668 *v4;
     CActor *v5;
     CActor *v6;
     CActor *v7;

@@ -69,6 +69,7 @@
 #include "g3_inlines.h"
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
+#include "main/code_02010668.h"
 
 extern const u8 data_ov003_02119798[];
 
@@ -1224,10 +1225,10 @@ void Unkov003_0210dbccZ::func_ov003_0210de04() {
     if (v1 == 0) {
         return;
     }
-    ((CActor *) &mUnk_6b8)->func_02010668((void *) v1, 0);
-    ((CActor *) &mUnk_6b8)->func_v5(1, 1);
-    ((CActor *) &mUnk_6b8)->func_v10(((CActor *) this)->func_v11());
-    ((CActor *) &mUnk_6b8)->func_v6();
+    ((CActor *) &a0->mUnk_6b8)->func_02010668((Unk02010668 *) v1, 0);
+    ((CActor *) &a0->mUnk_6b8)->func_v5(1, 1);
+    ((CActor *) &a0->mUnk_6b8)->func_v10(((CActor *) a0)->func_v11());
+    ((CActor *) &a0->mUnk_6b8)->func_v6();
 }
 
 void CSkyPlayer::func_ov003_0210dea8() {

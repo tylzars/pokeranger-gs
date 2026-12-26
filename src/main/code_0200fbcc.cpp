@@ -122,7 +122,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
             s32 data = (s32) func_0201025c((struct Unk02003040B **) a1, base + (s32) i);
             if (data != 0) {
                 u16 *bank;
-                ((struct Unk0200ed34 *) a0)->func_0200edb8((s32 *) data, (struct Unk0200bb78 **) cells);
+                ((struct Unk02010668 *) a0)->func_0200edb8((s32 *) data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile((void *) cells, (NNSG2dCellDataBank **) &bank);
                 func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
                 if (a5 & 0x40) {
@@ -147,7 +147,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
 }
 
 struct Unk0200fe58C *Unk02010668::func_0200fe58(struct Unk0200fe58Y *a1) {
-    return (struct Unk0200fe58C *) (a1->mUnk_08 * 0x14 + mUnk_24);
+    return &mUnk_24[a1->mUnk_08];
 }
 
 Unk0200fe6cB *Unk0200fe6c::func_0200fe6c(s32 a1) {
@@ -197,7 +197,7 @@ struct Unk0201009cW {
     /* 24 */ struct Unk0201009cX *mUnk_24;
 };
 
-s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0201009cW *v4;
@@ -215,7 +215,7 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
     s32 v19;
     s32 v20;
     s32 v21;
-    s32 v22;
+    struct Unk02010668 *v22;
     s32 v23;
     struct Unk02003040B *sp20;
 
@@ -270,22 +270,22 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
     v20 = func_0201009c((s32) &sp20, v2, v5, v6, a2, a3);
     if (v3 != 0) {
         v21 = (v20 + 3) & ~3;
-        v22 = v3;
+        v22 = (struct Unk02010668 *) v3;
         a5 -= v21;
         v3 += v21;
     } else {
-        v22 = (s32) func_020010ec(v20, 4);
+        v22 = (struct Unk02010668 *) func_020010ec(v20, 4);
         v7 = 1;
     }
-    v23 = v22 + 0x3c;
+    v23 = (s32) v22 + 0x3c;
     if (v22 != 0) {
-        v22 = (s32) func_0200ed48((struct UnkS32x15 *) v22, v2, v5, v6, v23, v7);
+        v22 = func_0200ed48(v22, v2, v5, v6, v23, v7);
     }
-    ((struct Unk0200ed34 *) v22)->func_0200ee10(&sp20, v1, a2, a3, v3, a5, a6, a7, a8, a9);
+    v22->func_0200ee10(&sp20, v1, a2, a3, v3, a5, a6, a7, a8, a9);
     return v22;
 }
 
-void Unk0200ed34::func_0201006c() {
+void Unk02010668::func_0201006c() {
     s32 v1;
 
     if (this == 0) {
@@ -403,7 +403,7 @@ void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1) {
 void Unk0200f478::func_020102e8() {
     s32 v1;
 
-    v1 = mUnk_00;
+    v1 = (s32) mUnk_00;
     if (v1 == 0) {
         return;
     }

@@ -168,7 +168,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
         data_020bd32c.func_0205ca38(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_64);
-        param_1->mUnk_1e34.func_0200e920((struct UnkS32x3 *) v3);
+        param_1->mUnk_1e34.func_0200e920((struct Unk02010668 *) v3);
     }
     mUnk_64 = 0;
     ((CActorManage *) ((struct Unkov002_02126138B_2 **) ((struct Unkov002_020e3114_109 **) &data_ov002_02126138)))

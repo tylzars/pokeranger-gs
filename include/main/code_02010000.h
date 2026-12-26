@@ -115,7 +115,7 @@ public:
         /* 86 */ u16 mUnk_86;
         /* 88 */ u8 mUnk_88;
         /* 89 */ u8 mUnk_89;
-        /* 8a */ u8 mUnk_8a;
+        /* 8a */ s8 mUnk_8a;
     };
 
     CActor()
@@ -143,7 +143,7 @@ public:
     virtual void func_v19(struct Unk02010a20T *a1);
     virtual void func_v20(struct Unk02010a20T *a1);
     virtual s32 func_v21();
-    void func_02010668(void *a1, s32 a2);
+    void func_02010668(struct Unk02010668 *a1, s32 a2);
     void func_02010938();
     void func_02010968(s32 a1);
     void func_02053858_inline2(u16 a1) {
@@ -296,6 +296,7 @@ public:
     virtual void func_v25();
     virtual void func_v26();
     virtual void func_v27();
+    s32 func_02051784(s32 a1, struct Unk02010668 *a2);
     void func_0205209c();
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -331,7 +332,7 @@ public:
     /* 250 */ s32 mUnk_250[3];
     /* 25c */ u8 mUnk_25c;
     /* 25d */ u8 pad_25d[0x3];
-    /* 260 */ s32 mUnk_260[3];
+    /* 260 */ struct Unk02010668 *mUnk_260[3];
 };
 
 class CActorManage {

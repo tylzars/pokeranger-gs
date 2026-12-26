@@ -8,12 +8,12 @@
 
 #include "main/code_0200b4c0.h"
 #include "main/code_0200d000.h"
+#include "main/code_02010668.h"
 
 class CCaptureActorDataManage;
 
 class CActorDataManage;
 class CActorDataManage;
-struct Unk02010668_6;
 struct Unk0200e018_3;
 struct Unk020a1e78;
 struct Unk01ff8050B;
@@ -26,7 +26,7 @@ class CScene;
 struct Unk0200e61cY;
 class CActorDataManage;
 struct Unk0200e9ccZ;
-struct Unk0200ed34;
+struct Unk02010668;
 struct Unk0200f448;
 struct Unk0200f478;
 struct Unk0200fe58C;
@@ -77,36 +77,7 @@ struct Unk0200e9ccZ {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unk0200f478 {
-    void func_020102e8();
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
 struct Unk02003040B;
-struct Unk0200ed34 {
-    s32 func_0200ed34();
-    struct Unk0200ed34 *func_0200eda4();
-    void func_0200edb8(s32 *a1, struct Unk0200bb78 **a2);
-    void func_0201006c();
-    s32 func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                  s32 a8, s32 a9, s32 a10);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200f478 mUnk_18;
-    /* 20 */ struct Unk0200f448 *mUnk_20;
-    /* 24 */ struct Unk0200fe58C *mUnk_24;
-    /* 28 */ struct Unk0200da64C *mUnk_28;
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unk0200d668 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

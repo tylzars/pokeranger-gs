@@ -94,6 +94,7 @@
 #include "ov002/code_020da1d0.h"
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
+#include "main/code_02010668.h"
 
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
@@ -137,24 +138,24 @@ void func_ov003_020d4774(s32 a0) {
     v1 = 0;
     v2 = a0;
     do {
-        func_0205aea4((struct Unk0205aea4 *) v2, 2);
-        func_0205af14((struct Unk0205af14X *) v2, 0x1000160, (s32) ge4dc, 0);
-        func_0205b294((struct Unk0205b294 *) v2, 0x8a8);
+        ((UnkStruct_0205aec4 *) v2)->func_0205aea4(2);
+        ((UnkStruct_0205aec4 *) v2)->func_0205af14(0x1000160, (CActorDataManage *) ge4dc, 0);
+        ((UnkStruct_0205aec4 *) v2)->func_0205b294(0x8a8);
         ((UnkStruct_0205aec4 *) v2)->func_0205b1f8(0, 0x2000, 0xd);
         v2 += 0x5d4;
         v1++;
     } while (v1 < 3);
-    func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[1]), 0x28, 1);
-    func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[2]), 0x28, 1);
-    func_0205b46c((struct Unk0205b46c *) (&o->mUnk_00[2]), 0x7fff);
+    ((UnkStruct_0205aec4 *) &o->mUnk_00[1])->func_0205b424(0x28, 1);
+    ((UnkStruct_0205aec4 *) &o->mUnk_00[2])->func_0205b424(0x28, 1);
+    ((UnkStruct_0205aec4 *) &o->mUnk_00[2])->func_0205b46c(0x7fff);
     v3 = (s32) ((CActorDataManage *) ge4dc)->func_0200e61c(0x1000160, -1, 0x45);
     if (v3 != 0) {
-        o->mUnk_117c.func_02010668((void *) v3, 0);
+        o->mUnk_117c.func_02010668((Unk02010668 *) v3, 0);
         v4 = &o->mUnk_117c;
         v4->func_v5(0x400, 1);
         o->mUnk_117c.mUnk_128 = 1;
         o->mUnk_117c.mUnk_130 = 0x8ab;
-        o->mUnk_1350.func_02010668((void *) v3, 0);
+        o->mUnk_1350.func_02010668((Unk02010668 *) v3, 0);
         v5 = &o->mUnk_1350;
         v5->func_v5(0x800, 1);
         o->mUnk_1350.mUnk_128 = 1;

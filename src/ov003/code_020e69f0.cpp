@@ -63,6 +63,7 @@
 
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
+#include "main/code_02010668.h"
 
 CNCGRFile data_ov003_0211e5bc;
 
@@ -275,7 +276,7 @@ struct Unkov003_020e6fc4B;
 void func_ov003_020e6f5c(Unkov003_020e6f5c_14 *a0, Unk02010668 *a1) {
     struct Unkov003_020e6fc4B **v1;
 
-    ((CActor *) &a0->mUnk_10)->func_02010668((void *) a1, 0);
+    ((CActor *) &a0->mUnk_10)->func_02010668((Unk02010668 *) a1, 0);
     v1 = &a0->mUnk_10;
     ((CActor *) v1)->func_v5(2, 1);
     a0->mUnk_138 = 1;

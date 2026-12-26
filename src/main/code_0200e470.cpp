@@ -52,8 +52,8 @@ CActorDataManage::~CActorDataManage() {
 }
 
 void CActorDataManage::func_0200e4f0(s32 a1) {
-    struct Unk0200ed34 **v1 __attribute__((aligned(4)));
-    struct Unk0200ed34 **v2;
+    struct Unk02010668 **v1 __attribute__((aligned(4)));
+    struct Unk02010668 **v2;
     struct Unk0200e9ccZ *v3;
     struct Unk0200e9ccZ *v4;
 
@@ -64,7 +64,7 @@ void CActorDataManage::func_0200e4f0(s32 a1) {
     }
     mUnk_08 = a1;
     if (a1 != 0) {
-        v2 = new struct Unk0200ed34 *[a1];
+        v2 = new struct Unk02010668 *[a1];
         mUnk_04 = v2;
         MI_CpuFill8(v2, 0, a1 << 2);
     }
@@ -96,7 +96,7 @@ void CActorDataManage::func_0200e588() {
     mUnk_0c = 0;
 }
 
-s32 CActorDataManage::func_0200e5d8(struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 a4) {
+s32 CActorDataManage::func_0200e5d8(struct Unk02010668 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -114,22 +114,12 @@ s32 CActorDataManage::func_0200e5d8(struct Unk0200ed34 *a1, s32 a2, s32 a3, s32 
     return 0;
 }
 
-struct Unk02010668_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_6 *mUnk_2c;
-};
-
-struct Unk02010668_6 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
-    struct Unk02010668_6 *v1 __attribute__((aligned(4)));
+struct Unk02010668 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
+    struct Unk02010668 *v1 __attribute__((aligned(4)));
     u32 v2;
-    struct Unk02010668_6 **v3;
+    struct Unk02010668 **v3;
     s32 v4;
-    struct Unk02010668_6 *v5;
+    struct Unk02010668 *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -138,7 +128,7 @@ struct Unk02010668_6 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
     v1 = 0;
     v2 = 0;
     if (v2 < mUnk_08) {
-        v3 = (Unk02010668_6 **) (mUnk_04);
+        v3 = mUnk_04;
         v4 = a3 & ~0x10;
         do {
             v5 = v3[v2];
@@ -162,7 +152,7 @@ struct Unk02010668_6 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-struct Unk0200ed34 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+struct Unk02010668 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                                     s32 a8, s32 a9) {
     u32 v2;
 
@@ -175,7 +165,7 @@ struct Unk0200ed34 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32
     }
     if (v2 < mUnk_08) {
         mUnk_04[v2] =
-            (struct Unk0200ed34 *) func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
+            func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
         return mUnk_04[v2];
     }
     return 0;
@@ -183,11 +173,11 @@ struct Unk0200ed34 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32
 
 struct Unk02010668 *CActorDataManage::func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                   s32 a8, s32 a9) {
-    struct Unk0200ed34 *v1;
+    struct Unk02010668 *v1;
     s32 v2;
     u32 v4;
     u32 v6;
-    struct Unk0200ed34 *v7;
+    struct Unk02010668 *v7;
 
     if (a4 != 0) {
     }
@@ -214,17 +204,17 @@ struct Unk02010668 *CActorDataManage::func_0200e724(s32 a1, s32 a2, s32 a3, s32 
         }
     }
     if (v1 == 0) {
-        v1 = (struct Unk0200ed34 *) LoadNewData((s32) this, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
+        v1 = LoadNewData((s32) this, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
                                                 (s32) a7, (s32) a8, (s32) a9);
         mUnk_04[v2] = v1;
     }
-    return (struct Unk02010668 *) v1;
+    return v1;
 }
 
 
-s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     CBinaryFileLoadManage *v1;
-    s32 v2;
+    struct Unk02010668 *v2;
 
     v1 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
     CBinaryFile sp18;
@@ -235,14 +225,14 @@ s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, 
     return v2;
 }
 
-void CActorDataManage::func_0200e920(struct UnkS32x3 *a1) {
+void CActorDataManage::func_0200e920(struct Unk02010668 *a1) {
     u32 v1;
-    void *v2;
+    struct Unk02010668 *v2;
 
     for (v1 = 0; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2 != 0 && v2 == a1) {
-            ((struct Unk0200ed34 *) v2)->func_0201006c();
+            v2->func_0201006c();
             mUnk_04[v1] = 0;
         }
     }
@@ -250,7 +240,7 @@ void CActorDataManage::func_0200e920(struct UnkS32x3 *a1) {
 
 void CActorDataManage::func_0200e978() {
     u32 v1;
-    struct Unk0200ed34 *v2;
+    struct Unk02010668 *v2;
 
     for (v1 = 0; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
@@ -262,10 +252,10 @@ void CActorDataManage::func_0200e978() {
     func_0200ecd8();
 }
 
-void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+struct Unk02010668 *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     CActorDataManage *v12;
     u32 v1;
-    struct Unk0200ed34 *v2;
+    struct Unk02010668 *v2;
     s32 v3;
     s32 v4;
     struct Unk0200e9ccZ *v5;
@@ -309,7 +299,7 @@ void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
 }
 
 s32 CActorDataManage::func_0200eb58() {
-    struct Unk0200ed34 *v1;
+    struct Unk02010668 *v1;
     s32 v2;
     struct Unk0200e9ccZ *v3;
     CBinaryFileLoadManage *v4;
@@ -359,7 +349,7 @@ s32 CActorDataManage::func_0200eb58() {
 
 void CActorDataManage::func_0200ecd8() {
     s32 v3;
-    struct Unk0200ed34 *v4;
+    struct Unk02010668 *v4;
 
     v3 = mUnk_14 != 0 || mUnk_34 != 0;
     if (v3 == 0) {
@@ -377,11 +367,11 @@ void CActorDataManage::func_0200ecd8() {
     mUnk_34 = 0;
 }
 
-s32 Unk0200ed34::func_0200ed34() {
+s32 Unk02010668::func_0200ed34() {
     return (mUnk_30 & 1) != 0;
 }
 
-struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+struct Unk02010668 *func_0200ed48(struct Unk02010668 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
 
     a0->mUnk_00 = -1;
@@ -391,11 +381,11 @@ struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s3
     a0->mUnk_0c = a1;
     a0->mUnk_10 = a2;
     a0->mUnk_14 = a3;
-    a0->mUnk_18 = v1;
-    a0->mUnk_1c = v1;
-    a0->mUnk_20 = v1;
-    a0->mUnk_24 = v1;
-    a0->mUnk_28 = v1;
+    a0->mUnk_18.mUnk_00 = 0;
+    a0->mUnk_18.mUnk_04 = 0;
+    a0->mUnk_20 = 0;
+    a0->mUnk_24 = 0;
+    a0->mUnk_28 = 0;
     a0->mUnk_2c = v1;
     a0->mUnk_30 = v1;
     a0->mUnk_34 = a4;
@@ -407,12 +397,12 @@ struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s3
     return a0;
 }
 
-struct Unk0200ed34 *Unk0200ed34::func_0200eda4() {
+struct Unk02010668 *Unk02010668::func_0200eda4() {
     func_0200f3b8(this);
     return this;
 }
 
-void Unk0200ed34::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
+void Unk02010668::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
     s32 v1;
 
     v1 = *a1 & 0xf0;
@@ -429,7 +419,7 @@ void Unk0200ed34::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
     }
 }
 
-s32 Unk0200ed34::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                   s32 a8, s32 a9, s32 a10) {
     s32 x;
     s32 b;
@@ -553,7 +543,7 @@ s32 Unk0200ed34::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
     return b;
 }
 
-void func_0200f35c(struct Unk0200ed34 *a0) {
+void func_0200f35c(struct Unk02010668 *a0) {
     u32 v1;
 
     if (a0->mUnk_20 != 0) {

@@ -515,7 +515,7 @@ _ZN11Unk0200b91c13func_0200baa8Ev kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN11Unk0200b91c13func_0200badcEv kind:function(arm,size=0x1c) addr:0x0200badc
 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN11Unk0200b91c13func_0200bb40Ev kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5291 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5286 kind:function(arm,size=0x28) addr:0x0200bb50
 _ZN12Unk0200bb78Z13func_0200bb78EP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -669,31 +669,31 @@ _ZN16CActorDataManageD0Ev kind:function(arm,size=0x30) addr:0x0200e498
 _ZN16CActorDataManageD2Ev kind:function(arm,size=0x28) addr:0x0200e4c8
 _ZN16CActorDataManage13func_0200e4f0Ei kind:function(arm,size=0x98) addr:0x0200e4f0
 _ZN16CActorDataManage13func_0200e588Ev kind:function(arm,size=0x50) addr:0x0200e588
-_ZN16CActorDataManage13func_0200e5d8EP11Unk0200ed34iii kind:function(arm,size=0x44) addr:0x0200e5d8
+_ZN16CActorDataManage13func_0200e5d8EP11Unk02010668iii kind:function(arm,size=0x44) addr:0x0200e5d8
 _ZN16CActorDataManage13func_0200e61cEiii kind:function(arm,size=0x6c) addr:0x0200e61c
 _ZN16CActorDataManage13func_0200e688EP11CBinaryFileiiiiiiii kind:function(arm,size=0x9c) addr:0x0200e688
 _ZN16CActorDataManage13func_0200e724Eiiiiiiiii kind:function(arm,size=0x12c) addr:0x0200e724
 _Z11LoadNewDataiiiiiiiiii kind:function(arm,size=0xd0) addr:0x0200e850
-_ZN16CActorDataManage13func_0200e920EP8UnkS32x3 kind:function(arm,size=0x58) addr:0x0200e920
+_ZN16CActorDataManage13func_0200e920EP11Unk02010668 kind:function(arm,size=0x58) addr:0x0200e920
 _ZN16CActorDataManage13func_0200e978Ev kind:function(arm,size=0x54) addr:0x0200e978
 _Z13func_0200e9ccPviiiiiiiii kind:function(arm,size=0x18c) addr:0x0200e9cc
 _ZN16CActorDataManage13func_0200eb58Ev kind:function(arm,size=0x180) addr:0x0200eb58
 _ZN16CActorDataManage13func_0200ecd8Ev kind:function(arm,size=0x5c) addr:0x0200ecd8
-_ZN11Unk0200ed3413func_0200ed34Ev kind:function(arm,size=0x14) addr:0x0200ed34
-_Z13func_0200ed48P9UnkS32x15iiiii kind:function(arm,size=0x5c) addr:0x0200ed48
-_ZN11Unk0200ed3413func_0200eda4Ev kind:function(arm,size=0x14) addr:0x0200eda4
-_ZN11Unk0200ed3413func_0200edb8EPiPP11Unk0200bb78 kind:function(arm,size=0x58) addr:0x0200edb8
-_ZN11Unk0200ed3413func_0200ee10EPP12Unk02003040Biiiiiiiii kind:function(arm,size=0x54c) addr:0x0200ee10
-_Z13func_0200f35cP11Unk0200ed34 kind:function(arm,size=0x5c) addr:0x0200f35c
-_Z13func_0200f3b8P11Unk0200ed34 kind:function(arm,size=0x90) addr:0x0200f3b8
-_Z13func_0200f448P11Unk0200ed34P11Unk0200f448 kind:function(arm,size=0x30) addr:0x0200f448
-_Z13func_0200f478P11Unk0200ed34P11Unk0200f478 kind:function(arm,size=0x30) addr:0x0200f478
-_Z13func_0200f4a8P11Unk0200ed34PP12Unk02003040BP12Unk0200f4a8YPP12CActorDLCelliiPiS9_i kind:function(arm,size=0x724) addr:0x0200f4a8
+_ZN11Unk0201066813func_0200ed34Ev kind:function(arm,size=0x14) addr:0x0200ed34
+_Z13func_0200ed48P11Unk02010668iiiii kind:function(arm,size=0x5c) addr:0x0200ed48
+_ZN11Unk0201066813func_0200eda4Ev kind:function(arm,size=0x14) addr:0x0200eda4
+_ZN11Unk0201066813func_0200edb8EPiPP11Unk0200bb78 kind:function(arm,size=0x58) addr:0x0200edb8
+_ZN11Unk0201066813func_0200ee10EPP12Unk02003040Biiiiiiiii kind:function(arm,size=0x54c) addr:0x0200ee10
+_Z13func_0200f35cP11Unk02010668 kind:function(arm,size=0x5c) addr:0x0200f35c
+_Z13func_0200f3b8P11Unk02010668 kind:function(arm,size=0x90) addr:0x0200f3b8
+_Z13func_0200f448P11Unk02010668P11Unk0200f448 kind:function(arm,size=0x30) addr:0x0200f448
+_Z13func_0200f478P11Unk02010668P11Unk0200f478 kind:function(arm,size=0x30) addr:0x0200f478
+_Z13func_0200f4a8P11Unk02010668PP12Unk02003040BP12Unk0200f4a8YPP12CActorDLCelliiPiS9_i kind:function(arm,size=0x724) addr:0x0200f4a8
 _Z13func_0200fbccP11Unk0200fbcciP12Unk0200fbccBiiiPiS3_P12Unk0200fbccEi kind:function(arm,size=0x28c) addr:0x0200fbcc
 _ZN11Unk0201066813func_0200fe58EP12Unk0200fe58Y kind:function(arm,size=0x14) addr:0x0200fe58
 _ZN11Unk0200fe6c13func_0200fe6cEi kind:function(arm,size=0x40) addr:0x0200fe6c
 _Z13func_0200feaciiiiiiiiii kind:function(arm,size=0x1c0) addr:0x0200feac
-_ZN11Unk0200ed3413func_0201006cEv kind:function(arm,size=0x30) addr:0x0201006c
+_ZN11Unk0201066813func_0201006cEv kind:function(arm,size=0x30) addr:0x0201006c
 _Z13func_0201009ciiiiii kind:function(arm,size=0x1c0) addr:0x0201009c
 _Z13func_0201025cPP12Unk02003040Bj kind:function(arm,size=0x20) addr:0x0201025c
 _Z13func_0201027cPiP12Unk0200bb78Yi kind:function(arm,size=0x20) addr:0x0201027c
@@ -717,7 +717,7 @@ _ZN6CActorD0Ev kind:function(arm,size=0x2c) addr:0x0201041c
 _ZN6CActorD2Ev kind:function(arm,size=0x24) addr:0x02010448
 _ZN6CActor7func_v2Ei kind:function(arm,size=0x1f4) addr:0x0201046c
 _ZN6CActor8func_v11Ev kind:function(arm,size=0x8) addr:0x02010660
-_ZN6CActor13func_02010668EPvi kind:function(arm,size=0x80) addr:0x02010668
+_ZN6CActor13func_02010668EP11Unk02010668i kind:function(arm,size=0x80) addr:0x02010668
 _ZN6CActor8func_v21Ev kind:function(arm,size=0x34) addr:0x020106e8
 _ZN6CActor7func_v3Ev kind:function(arm,size=0x19c) addr:0x0201071c
 _ZN6CActor7func_v5Eii kind:function(arm,size=0x80) addr:0x020108b8
@@ -776,7 +776,7 @@ _ZN12CActorManage7func_v3Ev kind:function(arm,size=0x64) addr:0x02012d6c
 _ZN12CActorManage13func_02012dd0Ej kind:function(arm,size=0x18) addr:0x02012dd0
 _ZN12CActorManage13func_02012de8Ei kind:function(arm,size=0x44) addr:0x02012de8
 _ZN12CActorManage13func_02012e2cEi kind:function(arm,size=0x44) addr:0x02012e2c
-_Z13func_02012e70P11Unk02012e70P12Unk02051784Z kind:function(arm,size=0x44) addr:0x02012e70
+_Z13func_02012e70P11Unk02012e70P12CActorEffect kind:function(arm,size=0x44) addr:0x02012e70
 _Z13func_02012eb4P11Unk02012eb4Pv kind:function(arm,size=0x50) addr:0x02012eb4
 _ZN13Unk02012f04_213func_02012f04EP12CActorManage kind:function(arm,size=0x50) addr:0x02012f04
 _ZN13Unk02012f04_213func_02012f54Ev kind:function(arm,size=0x78) addr:0x02012f54
@@ -1414,7 +1414,7 @@ _ZN18UnkStruct_02029a0013func_0202a09cEi kind:function(arm,size=0x94) addr:0x020
 _ZN18UnkStruct_02029a0013func_0202a130Ei kind:function(arm,size=0x30) addr:0x0202a130
 _ZN18UnkStruct_02029a0013func_0202a160Ei kind:function(arm,size=0x30) addr:0x0202a160
 _ZN18UnkStruct_02029a0013func_0202a190Ei kind:function(arm,size=0x30) addr:0x0202a190
-_ZN18UnkStruct_02029a0013func_0202a1c0EP8UnkS32x3 kind:function(arm,size=0x10) addr:0x0202a1c0
+_ZN18UnkStruct_02029a0013func_0202a1c0EP11Unk02010668 kind:function(arm,size=0x10) addr:0x0202a1c0
 _ZN18UnkStruct_02029a0013func_0202a1d0Ei kind:function(arm,size=0x6c) addr:0x0202a1d0
 _ZN18UnkStruct_02029a0013func_0202a23cEi kind:function(arm,size=0x54) addr:0x0202a23c
 _ZN18UnkStruct_02029a0013func_0202a290Ei kind:function(arm,size=0x50) addr:0x0202a290
@@ -2531,7 +2531,7 @@ _ZN12CActorEffect13func_02050f2cEv kind:function(arm,size=0x110) addr:0x02050f2c
 _ZN12CActorEffect8func_v25Ev kind:function(arm,size=0x640) addr:0x0205103c
 _ZN12CActorEffect13func_0205167cEi kind:function(arm,size=0xe8) addr:0x0205167c
 _ZN12CActorEffect7func_v3Ev kind:function(arm,size=0x20) addr:0x02051764
-_Z13func_02051784P12Unk02051784ZiPv kind:function(arm,size=0x10) addr:0x02051784
+_ZN12CActorEffect13func_02051784EiP11Unk02010668 kind:function(arm,size=0x10) addr:0x02051784
 _Z13func_02051794iPv kind:function(arm,size=0x1c) addr:0x02051794
 _Z13func_020517b0iPv kind:function(arm,size=0x1c) addr:0x020517b0
 _Z13func_020517cciPv kind:function(arm,size=0x1c) addr:0x020517cc
@@ -2768,22 +2768,22 @@ _ZN12CPlayerGauge13func_0205ac44EP8UnkS32x2i kind:function(arm,size=0x170) addr:
 _ZN12CPlayerGauge13func_0205adb4Eiii kind:function(arm,size=0x24) addr:0x0205adb4
 _ZN12CPlayerGauge13func_0205add8Ei kind:function(arm,size=0xb0) addr:0x0205add8
 _ZN12CPlayerGauge13func_0205ae88Ev kind:function(arm,size=0x1c) addr:0x0205ae88
-_Z13func_0205aea4P11Unk0205aea4i kind:function(arm,size=0x20) addr:0x0205aea4
+_ZN18UnkStruct_0205aec413func_0205aea4Ei kind:function(arm,size=0x20) addr:0x0205aea4
 _ZN18UnkStruct_0205aec413func_0205aec4Ev kind:function(arm,size=0x50) addr:0x0205aec4
-_Z13func_0205af14P12Unk0205af14Xiii kind:function(arm,size=0xd0) addr:0x0205af14
-_ZN18UnkStruct_0205aec413func_0205afe4EiP12Unk0200e61cYi kind:function(arm,size=0xa8) addr:0x0205afe4
+_ZN18UnkStruct_0205aec413func_0205af14EiP16CActorDataManagei kind:function(arm,size=0xd0) addr:0x0205af14
+_ZN18UnkStruct_0205aec413func_0205afe4EiP16CActorDataManagei kind:function(arm,size=0xa8) addr:0x0205afe4
 _ZN18UnkStruct_0205aec413func_0205b08cEi kind:function(arm,size=0xe0) addr:0x0205b08c
 _ZN18UnkStruct_0205aec413func_0205b16cEv kind:function(arm,size=0x8c) addr:0x0205b16c
 _ZN18UnkStruct_0205aec413func_0205b1f8Eiii kind:function(arm,size=0x78) addr:0x0205b1f8
 _ZN18UnkStruct_0205aec413func_0205b270E11Unk020031aci kind:function(arm,size=0x24) addr:0x0205b270
-_Z13func_0205b294P11Unk0205b294i kind:function(arm,size=0x3c) addr:0x0205b294
+_ZN18UnkStruct_0205aec413func_0205b294Ei kind:function(arm,size=0x3c) addr:0x0205b294
 _ZN18UnkStruct_0205aec413func_0205b2d0Eii kind:function(arm,size=0xe4) addr:0x0205b2d0
-_Z13func_0205b3b4P11Unk0205b3b4i kind:function(arm,size=0x8) addr:0x0205b3b4
-_Z13func_0205b3bcP11Unk0205b3bci kind:function(arm,size=0x30) addr:0x0205b3bc
-_Z13func_0205b3ecP11Unk0205b3ecii kind:function(arm,size=0x38) addr:0x0205b3ec
-_Z13func_0205b424P12Unk0205b424Zii kind:function(arm,size=0x48) addr:0x0205b424
-_Z13func_0205b46cP11Unk0205b46ci kind:function(arm,size=0x4c) addr:0x0205b46c
-_Z13func_0205b4b8P11Unk0205b3b4i kind:function(arm,size=0x38) addr:0x0205b4b8
+_ZN18UnkStruct_0205aec413func_0205b3b4Ei kind:function(arm,size=0x8) addr:0x0205b3b4
+_ZN18UnkStruct_0205aec413func_0205b3bcEi kind:function(arm,size=0x30) addr:0x0205b3bc
+_ZN18UnkStruct_0205aec413func_0205b3ecEii kind:function(arm,size=0x38) addr:0x0205b3ec
+_ZN18UnkStruct_0205aec413func_0205b424Eii kind:function(arm,size=0x48) addr:0x0205b424
+_ZN18UnkStruct_0205aec413func_0205b46cEi kind:function(arm,size=0x4c) addr:0x0205b46c
+_ZN18UnkStruct_0205aec413func_0205b4b8Ei kind:function(arm,size=0x38) addr:0x0205b4b8
 _Z13func_0205b4f0P17CommandListWriterssss kind:function(arm,size=0x88) addr:0x0205b4f0
 _ZN18CPlayerMapLocationC1Ev kind:function(arm,size=0x38) addr:0x0205b578
 _ZN18CPlayerMapLocationD1Ev kind:function(arm,size=0x20) addr:0x0205b5b0
@@ -4799,8 +4799,8 @@ data_02096b60 kind:data(any) addr:0x02096b60 local
 @2800 kind:data(any) addr:0x02096b7c local
 data_02096bac kind:data(any) addr:0x02096bac
 data_02096c0c kind:data(any) addr:0x02096c0c
-@5785 kind:data(any) addr:0x02096c28 local
-@5556 kind:data(any) addr:0x02096c40 local
+@5780 kind:data(any) addr:0x02096c28 local
+@5551 kind:data(any) addr:0x02096c40 local
 data_02096c58 kind:data(any) addr:0x02096c58
 data_02096c60 kind:data(byte[10]) addr:0x02096c60 local
 data_02096c6a kind:data(any) addr:0x02096c6a
@@ -5183,14 +5183,14 @@ _ZTV10CMenuLabel kind:data(any) addr:0x020a2dfc
 _ZTI11CMenuExtObj kind:data(any) addr:0x020a2e28 weak
 _ZTS11CMenuExtObj kind:data(byte[14]) addr:0x020a2e34 weak
 _ZTV11CMenuExtObj kind:data(any) addr:0x020a2e44
-__FUNCTION__$5480 kind:data(byte[5]) addr:0x020a2e70 local
-__FUNCTION__$5756 kind:data(byte[11]) addr:0x020a2e78 local
-__FUNCTION__$5509 kind:data(byte[13]) addr:0x020a2e84 local
-__FUNCTION__$5769 kind:data(byte[15]) addr:0x020a2e94 local
-__FUNCTION__$5927 kind:data(byte[15]) addr:0x020a2ea4 local
-__FUNCTION__$5903 kind:data(any) addr:0x020a2eb4 local
-__FUNCTION__$5915 kind:data(byte[18]) addr:0x020a2ec4 local
-@6256 kind:data(byte[18]) addr:0x020a2ed8 local
+__FUNCTION__$5475 kind:data(byte[5]) addr:0x020a2e70 local
+__FUNCTION__$5751 kind:data(byte[11]) addr:0x020a2e78 local
+__FUNCTION__$5504 kind:data(byte[13]) addr:0x020a2e84 local
+__FUNCTION__$5764 kind:data(byte[15]) addr:0x020a2e94 local
+__FUNCTION__$5922 kind:data(byte[15]) addr:0x020a2ea4 local
+__FUNCTION__$5898 kind:data(any) addr:0x020a2eb4 local
+__FUNCTION__$5910 kind:data(byte[18]) addr:0x020a2ec4 local
+@6251 kind:data(byte[18]) addr:0x020a2ed8 local
 data_020a2eec kind:data(any) addr:0x020a2eec
 data_020a2ef8 kind:data(byte[13]) addr:0x020a2ef8
 data_020a2f08 kind:data(any) addr:0x020a2f08
@@ -5854,7 +5854,7 @@ data_020ab588 kind:bss(size=0x9800) addr:0x020ab588
 data_020b4d88 kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
-@5799 kind:bss addr:0x020b4d98 local
+@5794 kind:bss addr:0x020b4d98 local
 data_020b4da4 kind:bss(size=0x13b4) addr:0x020b4da4
 data_020b6158 kind:bss(size=0x8) addr:0x020b6158
 data_020b6160 kind:bss addr:0x020b6160

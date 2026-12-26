@@ -57,7 +57,7 @@ void CTutorialObject::func_v2(s32 a1) {
     s32 b1 = (s32) a1;
     CCaptureActorDataManage *v1;
     s32 v2;
-    struct Unk0200ed34 *v3;
+    struct Unk02010668 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -67,7 +67,7 @@ void CTutorialObject::func_v2(s32 a1) {
         v2 = v1->mUnk_14;
         v4 = v2 != 0 || (v3 = v1->mUnk_34) != 0;
         if (v4 == 0) {
-            func_02010668((void *) ((Unk02010668 *) v1->func_0200e61c(mUnk_29c, mUnk_2a0, mUnk_2a4)), 0);
+            func_02010668(v1->func_0200e61c(mUnk_29c, mUnk_2a0, mUnk_2a4), 0);
             func_v5(mUnk_264, 1);
             mUnk_260 = mUnk_260 & ~2;
         }
@@ -291,7 +291,7 @@ void CTutorialObject::func_0206435c(CCaptureActorDataManage *a1, s32 a2, s32 a3,
     mUnk_2a0 = a3;
     mUnk_2a4 = a4;
     v1 = (s32) func_0200e9cc(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
-    func_02010668((void *) v1, 0);
+    func_02010668((Unk02010668 *) v1, 0);
     func_v5(1, 1);
     if (v1 == 0) {
         mUnk_260 = mUnk_260 | 2;

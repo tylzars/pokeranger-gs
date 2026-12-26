@@ -9,63 +9,13 @@ struct CPlayerGauge;
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unk0205b46c;
-struct Unk0205b424Z;
 struct Unk0205b2d0;
 struct Unk0205b1f8_2;
 struct Unk0205b08c_2;
-struct Unk0205af14X;
-struct Unk0205aea4;
 struct Unk0205aec4Y;
-struct Unk0205b294;
-struct Unk0205b3b4;
-struct Unk0205b3bc;
-struct Unk0205b3ec;
 struct Unk0205b624;
 struct Unk020bd31c;
 struct Unkov002_0210d3ecD;
-
-struct Unk0205aea4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x44];
-    /* 54 */ s32 mUnk_54;
-};
-
-struct Unk0205b294 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x180];
-    /* 188 */ s32 mUnk_188;
-    /* 18c */ u8 pad_18c[0x48];
-};
-
-struct Unk0205b3b4 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x1b9];
-    /* 1c1 */ u8 mUnk_1c1;
-    /* 1c2 */ u8 pad_1c2[0x12];
-};
-
-struct Unk0205b3bc {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x18c];
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 pad_198[0x3c];
-};
-
-struct Unk0205b3ec {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x1b0];
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ s32 mUnk_1bc;
-    /* 1c0 */ u8 pad_1c0[0x14];
-};
 
 struct Unk0205b624 {
     void func_0205b624();
@@ -111,14 +61,5 @@ public:
     /* 523 */ u8 pad_523[0x1];
 };
 
-void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);
-s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
-void func_0205b294(struct Unk0205b294 *a0, s32 a1);
-void func_0205b3b4(struct Unk0205b3b4 *a0, s32 a1);
-void func_0205b3bc(struct Unk0205b3bc *a0, s32 a1);
-void func_0205b3ec(struct Unk0205b3ec *a0, s32 a1, s32 a2);
-void func_0205b424(struct Unk0205b424Z *a0, s32 a1, s32 a2);
-void func_0205b46c(struct Unk0205b46c *a0, s32 a1);
-void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4);
 void func_0205b61c(void);

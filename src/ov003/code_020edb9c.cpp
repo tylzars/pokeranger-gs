@@ -58,6 +58,7 @@
 #include "main/code_02003060.h"
 #include "main/code_02012214.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_02010668.h"
 
 CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
     mUnk_21a = 0;
@@ -1085,9 +1086,9 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_3c4c.func_02010668(v7, 0);
                 p->mUnk_3c4c.func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
-                p->mUnk_3a78.func_v6();
-                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4(&data_ov003_0211e4dc);
-                p->mUnk_2c3c.func_02010668((void *) m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
+                ((CActor *) &p->mUnk_3a78)->func_v6();
+                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4((CCaptureActorDataManage *) &data_ov003_0211e4dc);
+                p->mUnk_2c3c.func_02010668((Unk02010668 *) m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
                 v10 = v2->func_ov003_020d4088() != 0 ? (Unk02010668 *) m->func_0200e61c(0x18dd, 1, 0x45)
                                                      : (Unk02010668 *) m->func_0200e61c(0x18dc, 1, 0x45);
                 p->mUnk_2e10.func_02010668(v10, 0);

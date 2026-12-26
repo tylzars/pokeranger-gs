@@ -49,6 +49,7 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 #include "main/code_02012214.h"
+#include "main/code_02010668.h"
 
 class ScriptRunner;
 
@@ -707,7 +708,9 @@ struct Unk020108b8_11 *func_ov025_020d1520(Unk020c15a8_12 *a0, s32 a1, s32 a2) {
     v1 = (Unk020108b8_11 *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
         ((CActor *) v1)
-            ->func_02010668((void *) data_ov025_020d2b10.mUnk_f4.func_0200e724(a2, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+            ->func_02010668((Unk02010668 *) data_ov025_020d2b10.mUnk_f4.func_0200e724(a2,
+                                                                   -1, 5, 0, 0, 0, 0, 0, 0),
+                            0);
         ((CDoubleScreenObject *) v1)->func_v6();
         ((CDoubleScreenObject *) v1)->func_v5(1, 0);
         v1->mUnk_1d4 = 1;
