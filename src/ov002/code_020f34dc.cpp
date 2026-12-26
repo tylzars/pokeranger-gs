@@ -33,7 +33,7 @@ s32 CFieldTargetObjectThrowRock::func_v30(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectThrowRock::func_v50(void *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectThrowRock::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
 void CFieldTargetObjectThrowRock::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;

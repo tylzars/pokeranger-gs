@@ -81,7 +81,7 @@ s32 CFieldTargetObjectSwitchPress::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectSwitchPress::func_v50(void *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectSwitchPress::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
     if (a2 == func_v52()) {
         return;

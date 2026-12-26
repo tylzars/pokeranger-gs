@@ -34,7 +34,7 @@ s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
     return v1;
 }
 
-void CFieldTargetObjectFallIcicle::func_v50(void *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
 static inline void sub020f5834(Unk020031ac &p, CActor *a) {
     Unk020031ac *q = a->func_v11();

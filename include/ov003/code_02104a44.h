@@ -9,6 +9,7 @@ struct Unkov003_02110478_11;
 struct Unkov003_02105838;
 struct Unk01ff8050B;
 struct Unkov003_02104d0cA;
+class S02104bf0;
 
 s32 func_ov003_02104a44(s32 *a0);
 s32 func_ov003_02104af0(void);
@@ -79,7 +80,7 @@ void func_ov003_021056ac(void *a0, s32 a1);
 void func_ov003_02105708(s32 a0);
 s32 func_ov003_02104b60(s32 *a0);
 s32 func_ov003_02104ba8(s32 *a0);
-s32 func_ov003_02104bf0(class S02104bf0 *a0);
+s32 func_ov003_02104bf0(S02104bf0 *a0);
 s32 func_ov003_02104c68(s32 *a0);
 s32 func_ov003_02104cc8(s32 *a0);
 s32 func_ov003_02104dd4(void);

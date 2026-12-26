@@ -92,7 +92,7 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
     }
 }
 
-void CFieldTargetObjectDropItem::func_v50(void *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectDropItem::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
     if (a2 == func_v52()) {
         return;
@@ -134,4 +134,3 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     }
     return v1;
 }
-

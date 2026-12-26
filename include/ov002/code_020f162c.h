@@ -19,7 +19,7 @@ public:
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
     virtual void func_v49(void *a1, s32 a2);
-    virtual void func_v50(void *a1, s32 a2, s32 a3);
+    virtual void func_v50(class CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
     void func_ov002_020f1cb8();
 };

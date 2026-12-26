@@ -222,4 +222,4 @@ s32 CFieldTargetObjectFallRock::func_v30(s32 a1) {
     return v1;
 }
 
-void CFieldTargetObjectFallRock::func_v50(void *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallRock::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}

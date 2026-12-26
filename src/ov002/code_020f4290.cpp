@@ -269,7 +269,7 @@ s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectTreasureBox::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
     s32 v1;
 
@@ -734,4 +734,3 @@ s32 CFieldTargetObjectTreasureBox::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 CFieldTargetObjectTreasureBox::~CFieldTargetObjectTreasureBox() {}
-

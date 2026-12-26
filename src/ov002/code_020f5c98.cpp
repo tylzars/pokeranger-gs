@@ -34,7 +34,7 @@ s32 CFieldTargetObjectFallVertical::func_v30(s32 a1) {
     return v1;
 }
 
-void CFieldTargetObjectFallVertical::func_v50(void *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectFallVertical::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
 static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;

@@ -46,7 +46,7 @@ s32 CFieldTargetObjectElectricFloor::func_v30(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectElectricFloor::func_v50(void *a1, s32 a2, s32 a3) {}
+void CFieldTargetObjectElectricFloor::func_v50(CFieldContext *a1, s32 a2, s32 a3) {}
 
 void CFieldTargetObjectElectricFloor::func_v49(void *a1, s32 a2) {
     func_ov002_020f2fdc((CFieldContext *) a1);

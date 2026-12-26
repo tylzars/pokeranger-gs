@@ -49,7 +49,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 a1) {
     return (this)->CFieldTargetObject::func_v35(-1) != 0;
 }
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(void *a1, s32 a2, s32 a3) {
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(CFieldContext *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
     CFieldTargetObject *obj = this;
     if (a2 == obj->func_v52()) {
