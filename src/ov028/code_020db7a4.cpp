@@ -323,8 +323,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         func_0200abec((s32) &mUnk_04[1]);
         mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
         mUnk_f4[1].mUnk_04.func_0200b888(
-            (u8) ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 31) >> 31),
-            0x1000, 0);
+            (u8) ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 31) >> 31), 0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
         mUnk_f4[1].mUnk_8c = 0x50000;
         mUnk_f4[1].mUnk_90 = 0x20000;

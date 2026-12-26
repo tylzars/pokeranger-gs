@@ -2242,13 +2242,13 @@ __FUNCTION__$7545 kind:data(byte[9]) addr:0x0211c42c local
 _ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
 _ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
-@7693 kind:data(byte[23]) addr:0x0211c47c local
-__FUNCTION__$6870 kind:data(byte[9]) addr:0x0211c494 local
+@7667 kind:data(byte[23]) addr:0x0211c47c local
+__FUNCTION__$6886 kind:data(byte[9]) addr:0x0211c494 local
 _ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
 _ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
-@7054 kind:data(byte[27]) addr:0x0211c4e8 local
-__FUNCTION__$7176 kind:data(byte[9]) addr:0x0211c504 local
+@7070 kind:data(byte[27]) addr:0x0211c4e8 local
+__FUNCTION__$7161 kind:data(byte[9]) addr:0x0211c504 local
 _ZTI25CCaptureCheckReleaseState kind:data(any) addr:0x0211c510 weak
 _ZTS25CCaptureCheckReleaseState kind:data(any) addr:0x0211c51c weak
 _ZTV25CCaptureCheckReleaseState kind:data(any) addr:0x0211c538
@@ -2418,11 +2418,11 @@ _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
 _ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c weak
-__FUNCTION__$7808 kind:data(byte[13]) addr:0x0211dc28 local
-__FUNCTION__$7816 kind:data(any) addr:0x0211dc38 local
+__FUNCTION__$7792 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$7800 kind:data(any) addr:0x0211dc38 local
 _ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48 weak
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-@7946 kind:data(byte[17]) addr:0x0211dc98 local
+@7930 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak
@@ -2493,7 +2493,7 @@ data_ov003_02122538 kind:bss(size=0xc) addr:0x02122538
 data_ov003_02122544 kind:bss(size=0x10) addr:0x02122544
 @7495 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss(size=0x114) addr:0x02122560
-@6832 kind:bss addr:0x02122674 local
+@6848 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss(size=0x120) addr:0x02122680
 @7140 kind:bss addr:0x021227a0 local
 data_ov003_021227ac kind:bss(size=0x40) addr:0x021227ac

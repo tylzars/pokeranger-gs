@@ -562,8 +562,7 @@ s32 func_ov002_0211d584(void) {
 }
 
 s32 func_ov002_0211d5a8(void) {
-    if ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1b) >> 0x1f ==
-            0 &&
+    if ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1b) >> 0x1f == 0 &&
         data_ov002_021260e0->mUnk_22b8 == 0) {
         return 1;
     }

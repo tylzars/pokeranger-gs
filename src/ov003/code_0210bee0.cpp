@@ -1225,7 +1225,7 @@ void CSkyPlayer::func_ov003_0210dd68() {
 }
 
 void CSkyPlayer::func_ov003_0210de04() {
-    Unk02010668_6 *v1;
+    struct Unk02010668 *v1;
 
     v1 = data_ov003_02123148->mUnk_e08.func_0200e61c(0x18d7, -1, 5);
     if (v1 == 0) {

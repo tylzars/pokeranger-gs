@@ -77,6 +77,7 @@ public:
 };
 
 struct Unk0200e9ccZ;
+struct Unk02010668;
 class CActorDataManage {
 public:
     CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}

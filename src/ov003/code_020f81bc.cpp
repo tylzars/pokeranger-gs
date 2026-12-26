@@ -240,7 +240,7 @@ void CActor::func_ov003_020f85e4(CCaptureActorDataManage *a1) {
     CActor *v3;
     CActor *v4;
 
-    v2 = (Unk02010668 *) a1->func_0200e61c(0x18df, 0xff, 0x45);
+    v2 = a1->func_0200e61c(0x18df, 0xff, 0x45);
     v3 = this;
     for (v1 = 0; v1 < 2; v1++) {
         v3->func_02010668(v2, 0);

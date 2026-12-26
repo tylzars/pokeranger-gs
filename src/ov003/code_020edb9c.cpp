@@ -845,7 +845,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
     switch (v1) {
         case 0: {
             m = &data_ov003_0211e4dc;
-            v3 = (Unk02010668 *) m->func_0200e61c(p->mUnk_248->mUnk_0c + 0x6b7, -1, p->mUnk_230);
+            v3 = m->func_0200e61c(p->mUnk_248->mUnk_0c + 0x6b7, -1, p->mUnk_230);
             if (!v3) {
                 return 0;
             }
@@ -864,15 +864,15 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                     p->mUnk_298[0].StartNamedFunction(p->mUnk_294, "proc_AI");
                 }
                 p->mUnk_369f = 1;
-                v7 = (Unk02010668 *) m->func_0200e61c(0x18e2, 0xff, 0x45);
+                v7 = m->func_0200e61c(0x18e2, 0xff, 0x45);
                 p->mUnk_3c4c.func_02010668(v7, 0);
                 p->mUnk_3c4c.func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
                 p->mUnk_3a78.func_v6();
                 ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4(&data_ov003_0211e4dc);
                 p->mUnk_2c3c.func_02010668((Unk02010668 *) m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
-                v10 = v2->func_ov003_020d4088() != 0 ? (Unk02010668 *) m->func_0200e61c(0x18dd, 1, 0x45)
-                                                     : (Unk02010668 *) m->func_0200e61c(0x18dc, 1, 0x45);
+                v10 = v2->func_ov003_020d4088() != 0 ? m->func_0200e61c(0x18dd, 1, 0x45)
+                                                     : m->func_0200e61c(0x18dc, 1, 0x45);
                 p->mUnk_2e10.func_02010668(v10, 0);
                 p->mUnk_2e10.func_v6();
                 p->mUnk_2e10.func_v5(1, 1);

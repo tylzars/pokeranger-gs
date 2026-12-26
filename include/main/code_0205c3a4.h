@@ -129,6 +129,8 @@ struct Unk020bd32cA {
     /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
 };
 
+struct Unk020bd320A;
+
 struct Unkov026_020df464;
 class Unk020bd32c {
 public:

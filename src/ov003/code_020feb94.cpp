@@ -624,8 +624,7 @@ s32 CCommuCaptureContext::func_v14() {
     if (v2 == 0xff) {
         return 0;
     }
-    if ((func_ov003_020ffa44(this))->func_02043d00(v2) == 3 &&
-        func_ov003_020d2ea8(data_ov003_0211e230->mUnk_1c) == 5) {
+    if ((func_ov003_020ffa44(this))->func_02043d00(v2) == 3 && func_ov003_020d2ea8(data_ov003_0211e230->mUnk_1c) == 5) {
         return 1;
     }
     return 0;

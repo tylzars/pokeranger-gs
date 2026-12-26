@@ -168,8 +168,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
             a1->mUnk_b0.mUnk_14 = x;
             a1->mUnk_b0.mUnk_18 = y;
             func_ov002_020e986c(a1, (s32) 2);
-            func_ov002_020e98a4(a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00,
-                                (UnkS32x4 *) &sp10);
+            func_ov002_020e98a4(a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00, (UnkS32x4 *) &sp10);
             return;
         }
         func_ov002_020e986c(a1, (s32) 1);
@@ -342,5 +341,5 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
         return;
     }
     v12->mUnk_1f20 = a2;
-    func_ov002_020dabcc((s32(****)(...)) &a1->mUnk_1df8, 0, this);
+    func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 0, this);
 }

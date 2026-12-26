@@ -26,4 +26,3 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ CSkyPlayerControl mUnk_08;
 };
-

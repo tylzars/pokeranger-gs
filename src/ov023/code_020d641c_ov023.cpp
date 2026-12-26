@@ -419,7 +419,7 @@ void CWaterPlayer::func_ov023_020d70bc() {
     CActor *v3;
     CActor *v4;
 
-    v1 = (Unk02010668 *) data_ov023_020d9470.mUnk_1814.func_0200e61c(0x18d6, -1, 5);
+    v1 = data_ov023_020d9470.mUnk_1814.func_0200e61c(0x18d6, -1, 5);
     if (!v1) {
         return;
     }

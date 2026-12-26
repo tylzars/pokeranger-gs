@@ -21,4 +21,3 @@ struct Unkov002_020ff26c {
 };
 
 extern const s32 data_ov002_0211fae8[];
-

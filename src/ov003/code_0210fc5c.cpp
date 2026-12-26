@@ -86,8 +86,7 @@ void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
     mUnk_780 = 0;
     mUnk_77c = 0x16c;
     mUnk_1d8 = a1;
-    (&mUnk_258)
-        ->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, this, 0, 0, 0x20000);
+    (&mUnk_258)->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, this, 0, 0, 0x20000);
     (&mUnk_258)->func_ov003_0210b3a8(a1);
     mUnk_788 = 0;
     mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);

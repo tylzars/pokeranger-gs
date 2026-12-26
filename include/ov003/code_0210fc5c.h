@@ -8,4 +8,3 @@
 #include "main/code_02012fcc.h"
 
 class CSkyEnemyObject;
-

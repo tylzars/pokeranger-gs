@@ -124,4 +124,3 @@ s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
 }
 
 CFieldTargetObjectClumbleFloor::~CFieldTargetObjectClumbleFloor() {}
-

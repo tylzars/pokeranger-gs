@@ -149,7 +149,7 @@ struct Unk02010668 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
             v2++;
         } while (v2 < mUnk_08);
     }
-    return v1;
+    return (struct Unk02010668 *) v1;
 }
 
 struct Unk02010668 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,

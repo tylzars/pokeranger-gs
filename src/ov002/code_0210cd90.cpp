@@ -781,9 +781,9 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     q->mUnk_01 = (q->mUnk_01 & 0xf0) | (k & 0xf);
 
     if (l != NULL) {
-        struct Unk02010668 *r1 = (struct Unk02010668 *) data_ov002_021260f0.func_0200e61c(0x8a4, -1, 5);
-        struct Unk02010668 *r2 = (struct Unk02010668 *) data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
-        struct Unk02010668 *r3 = (struct Unk02010668 *) data_ov002_021260f0.func_0200e61c(0x8a6, -1, 5);
+        struct Unk02010668 *r1 = data_ov002_021260f0.func_0200e61c(0x8a4, -1, 5);
+        struct Unk02010668 *r2 = data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
+        struct Unk02010668 *r3 = data_ov002_021260f0.func_0200e61c(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
             mUnk_2434->func_0204c1e4();

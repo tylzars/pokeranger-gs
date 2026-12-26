@@ -120,7 +120,7 @@ s32 func_ov003_020dafcc(s32 a0) {
 }
 
 void CCapturePichuSupport::func_ov003_020daff8() {
-    struct UnkS32x3 *v1;
+    struct Unk02010668 *v1;
     s32 v4;
 
     v1 = ((&data_ov003_0211e4dc))->func_0200e61c(0x71a, 0x49b, 0x4c);

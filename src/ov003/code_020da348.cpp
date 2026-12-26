@@ -349,4 +349,3 @@ void Unkov003_020da348::func_ov003_020dab38() {
     }
     func_ov003_020dbd2c((Unkov003_020dbd2cW *) &mUnk_04);
 }
-

@@ -478,4 +478,3 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {
 extern s32 data_ov026_020e6d60;
 
 extern s32 data_ov026_020e6d60;
-

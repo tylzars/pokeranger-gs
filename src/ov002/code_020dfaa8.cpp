@@ -150,7 +150,8 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             }
             if (p->func_ov002_020dfacc_inline() != q->func_ov002_020dfacc_inline()) {
                 ((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_8 = 0;
-                if (((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_9 == 0) {
+                if (((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_9 ==
+                    0) {
                     data_ov002_0212981c.func_ov002_020eb058(0, 1);
                 }
             }
@@ -161,7 +162,9 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             data_020bd32c.func_0205c588(s);
             if (s[0] != 0) {
                 a1->func_ov002_020d8568(
-                    s, ((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_2, 0);
+                    s,
+                    ((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_2,
+                    0);
                 a1->func_ov002_020dfacc_inline(7, 0);
                 mUnk_04 = 6;
                 data_020bd32c.func_0205c5c8();

@@ -190,7 +190,8 @@ s32 func_ov002_0211e8a0(s32 *a0) {
     struct Unkov002_020d8b24 *v2;
 
     v2 = (struct Unkov002_020d8b24 *) func_020400b0(
-        (struct Unk020400b0 *) ((s32) ((UnkStruct_0203f8b4 *) ((*(s32 *) &data_ov002_021260e0) + 0x1f74))->func_0203fdd8(6)),
+        (struct Unk020400b0 *) ((s32) ((UnkStruct_0203f8b4 *) ((*(s32 *) &data_ov002_021260e0) + 0x1f74))
+                                    ->func_0203fdd8(6)),
         (v1 = *a0));
     return (-0x10000 & (v2->mUnk_00 << 0x10)) | v2->mUnk_02;
 }
@@ -257,8 +258,7 @@ void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
     v2 = data_ov002_021260e0;
-    func_0200d16c((struct UnkS32x2 *) &v2->mUnk_b0, (struct UnkS32x2 *) (*a0)->func_v11(),
-                  (*a0)->mUnk_838->mUnk_19);
+    func_0200d16c((struct UnkS32x2 *) &v2->mUnk_b0, (struct UnkS32x2 *) (*a0)->func_v11(), (*a0)->mUnk_838->mUnk_19);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {

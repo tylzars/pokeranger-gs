@@ -162,4 +162,3 @@ void CFieldTargetObjectFallRockPlayer::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, 
     mUnk_92c = 1;
     mUnk_930 = 1;
 }
-

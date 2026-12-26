@@ -38,8 +38,7 @@ void CCaptureUpperPokemonScreen::func_v4() {
     mUnk_10 = data_020aa770.func_0200910c(0x1000108);
     mUnk_14 = data_020aa770.func_0200910c(0x1000109);
     mUnk_18 = data_020aa770.func_0200910c(0x100003d);
-    (&mUnk_54)->func_0201620c(
-        1, data_ov003_0211e224->func_ov003_020d4088());
+    (&mUnk_54)->func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_23e0 = 0;
 }
 
@@ -249,8 +248,7 @@ void CCaptureUpperPartyScreen::func_v3() {
 }
 
 void CCaptureUpperPartyScreen::func_v4() {
-    (&mUnk_15c)
-        ->func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
+    (&mUnk_15c)->func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_24e4 = 0;
 }
 
@@ -288,4 +286,3 @@ void CCaptureUpperPartyScreen::func_v9() {
 void CCaptureUpperPartyScreen::func_v10() {
     mUnk_15c.func_02018320();
 }
-

@@ -20,4 +20,3 @@ struct Unkov002_020f49a0W {
     /* 8 */ s16 mUnk_08;
     /* a */ u8 pad_0a[0x21a];
 };
-

@@ -53,4 +53,3 @@ struct Unkov023_020d83c0 {
 };
 
 extern u8 data_ov023_020d93bc[];
-

@@ -53,4 +53,3 @@ public:
     /* 258 */ CSkyActor *mUnk_258;
     /* 25c */ s32 mUnk_25c;
 };
-

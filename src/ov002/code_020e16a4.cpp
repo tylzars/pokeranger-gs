@@ -330,8 +330,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
                                                         a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                        CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
-                                               ->func_02012934(a1->func_ov002_020da190(n), 0);
+                        CFieldPokemon *s =
+                            (CFieldPokemon *) (&data_ov002_0212981c)->func_02012934(a1->func_ov002_020da190(n), 0);
                         s->func_ov002_020f99b4();
                         s->mUnk_860_1 = 1;
                         s->mUnk_08 = mUnk_148[i];
@@ -406,8 +406,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12, u,
                                                         a1->func_ov002_020da178(), 0, 0, 0, 0);
                             data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                            CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
-                                                   ->func_02012934(a1->func_ov002_020da190(n), 0);
+                            CFieldPokemon *s =
+                                (CFieldPokemon *) (&data_ov002_0212981c)->func_02012934(a1->func_ov002_020da190(n), 0);
                             s->func_ov002_020f99b4();
                             s->mUnk_860_1 = 1;
                             s->mUnk_08 = mUnk_148[i];
