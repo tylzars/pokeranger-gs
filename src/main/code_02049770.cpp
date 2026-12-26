@@ -565,7 +565,7 @@ void func_0204a018(WirelessMessage *a0) {
                           a0->mMacAddress[5]);
         }
         DC_InvalidateRange(&data_020ba760, 0xc0);
-        if (data_020ba64c != 0 && IsScanGameInfoMatch((Unk0208ceac *) &data_020ba760) != 0) {
+        if (data_020ba64c != 0 && IsScanGameInfoMatch(&data_020ba760) != 0) {
             v3 = data_020ba63c;
             if (v3 != 0) {
                 v3("pictochat parent find\n");

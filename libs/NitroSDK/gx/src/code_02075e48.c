@@ -3,7 +3,7 @@
 #include "code_020793dc.h"
 #include "code_02079c48.h"
 #include "code_02075988.h"
-extern struct Unk02076130 gSubBgExtPaletteLoadBankMask;
+extern struct GXExtPlttLoadState gSubBgExtPaletteLoadBankMask;
 
 s32 GX_ResetBankForOBJExtPltt(void);
 void GX_SetBankForBGExtPltt(s32 a0);

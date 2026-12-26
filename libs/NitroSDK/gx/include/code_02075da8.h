@@ -4,9 +4,9 @@
 #include "types.h"
 #include "code_02075ff8.h"
 
-struct Unk02076130;
+struct GXExtPlttLoadState;
 
-struct Unk02076130 {
+struct GXExtPlttLoadState {
     /* 00 */ s32 mSubBgExtPaletteLoadBankMask;
     /* 04 */ s32 mObjExtPaletteLoadBase;
     /* 08 */ s32 mObjExtPaletteLoadBankMask;
@@ -34,7 +34,7 @@ void GX_EndLoadOBJExtPltt(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk02076130 gSubBgExtPaletteLoadBankMask;
+extern struct GXExtPlttLoadState gSubBgExtPaletteLoadBankMask;
 #ifdef __cplusplus
 }
 #endif

@@ -5,13 +5,13 @@
 #include "code_0207e9c4.h"
 #include "code_0207e930.h"
 
-extern struct Unk0207e5e0 data_020a9a04;
+extern struct DGTHash2TestTable data_020a9a04;
 extern char data_020a9a00[2];
 
 void DGTi_hash2_arm4_small(DGTHash2Context *ctx, const void *block, s32 length);
 
 char data_020a9a00[2] = "a";
-struct Unk0207e5e0 data_020a9a04 = {
+struct DGTHash2TestTable data_020a9a04 = {
     DGTi_hash2_arm4_small,
     {data_020a9a6c, data_020a9a84, data_020a9a3c, data_020a9a54},
     {data_020a9a38, data_020a9a9c, data_020a9a00, data_020a9ad8},

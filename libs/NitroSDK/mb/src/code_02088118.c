@@ -134,13 +134,13 @@ s32 MBi_CommParentSendBlock(void) {
     m.mFid = mbc->mCurFileid;
     m.mSeqno = mbc->mFiles[mbc->mCurFileid].mCurrentb;
     p = MBi_MakeParentSendBuffer(&m, mbc->mSendBuffer);
-    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
+    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct MBFileInfo)))
                             ->mFiles[0]
                             .mBlockInfoTable.mRangeOffsets[o.mSegmentNo]) +
-           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))
+           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct MBFileInfo)))
                ->mFiles[0]
                .mCardMapping[o.mSegmentNo];
-    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mFiles[0].mCacheList;
+    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct MBFileInfo)))->mFiles[0].mCacheList;
     if (MBi_ReadFromCache(q, addr, p, o.mSize) == 0) {
         t = &mbc->mCurTask;
         if (MBi_IsTaskBusy(&t->mTask) == 0) {

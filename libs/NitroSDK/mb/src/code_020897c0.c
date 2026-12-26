@@ -5,7 +5,7 @@
 #include "code_02089514.h"
 #include "mi_memory.h"
 
-struct Unk020c9a60 {
+struct MBBeaconSendStatus {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mSendVolatCallbackTimming;
     /* 14 */ s32 (*mSendVolatCallback)();
@@ -45,7 +45,7 @@ struct GameInfoBlock {
     };
 };
 
-struct Unk020c9a60 data_020c9a60;
+struct MBBeaconSendStatus data_020c9a60;
 struct GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 u8 data_020c9b10[0x59f0];
 

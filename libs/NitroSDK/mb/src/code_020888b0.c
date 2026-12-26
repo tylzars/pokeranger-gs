@@ -23,9 +23,9 @@
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 const u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
-const Unk020888b0 data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
+const MBSegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
 
-const Unk020888b0 *data_020a9b5c = data_020a1954;
+const MBSegmentRange *data_020a9b5c = data_020a1954;
 
 u8 data_020a9b60[4] = "rom";
 
@@ -145,15 +145,15 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             FS_CloseFile(&f);
             if (r) {
                 u32 h[4];
-                const Unk020888b0 *q = data_020a9b5c;
+                const MBSegmentRange *q = data_020a9b5c;
 
                 h[0] = a1->mUnk_020;
                 h[1] = a1->mMainRamRange[0] - a1->mUnk_020;
                 h[2] = (u32) t->mList[1].mPtr - a1->mUnk_020;
                 h[3] = a2;
                 MBi_ReadSegmentHeader(h, 0x4000, 0x8000, 1);
-                for (; q->mUnk_04 != 0; q++) {
-                    MBi_ReadSegmentHeader(h, q->mUnk_00, q->mUnk_00 + q->mUnk_04, 0);
+                for (; q->mSize != 0; q++) {
+                    MBi_ReadSegmentHeader(h, q->mOffset, q->mOffset + q->mSize, 0);
                 }
                 {
                     u32 v = a1->mMainRamRange[0];
@@ -209,7 +209,7 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
     u8 i;
     u8 v4;
     u8 v6;
-    struct Unk02087454E *v3;
+    struct MBFileInfo *v3;
 
     v2 = OS_DisableInterrupts();
     if (MBi_IsStarted() == 0) {

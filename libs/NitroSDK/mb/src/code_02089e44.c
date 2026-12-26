@@ -779,7 +779,7 @@ void MB_EndToIdle(void) {
 
 // The work area as seen from one of its file entries.
 static inline MB_CommPWork *GetEntryWork(u32 entryIndex) {
-    return (MB_CommPWork *) ((u8 *) mbc + entryIndex * sizeof(struct Unk02087454E));
+    return (MB_CommPWork *) ((u8 *) mbc + entryIndex * sizeof(struct MBFileInfo));
 }
 
 void MB_DisconnectChild(u32 childIndex) {
