@@ -23,7 +23,7 @@ struct Unk02055da8C {
     /* 1e */ u8 mUnk_1e[2];
     /* 20 */ u8 mUnk_20;
     /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 pad_22[0x1];
+    /* 22 */ u8 mUnk_22;
     /* 23 */ u8 mUnk_23;
 };
 

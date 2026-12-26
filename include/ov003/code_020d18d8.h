@@ -22,8 +22,7 @@ extern class CCapturePokemon *data_ov003_02122164;
 
 void func_ov003_020d1a68(s32 a0);
 
-struct Unkov003_020d1a14;
-void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 *a1);
+void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, class CPokemonSkill *a1);
 
 #include "ov003/code_020f752c.h"
 #include "main/code_0200910c.h"

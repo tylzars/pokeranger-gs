@@ -246,7 +246,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             return v1->func_ov003_020f2674(p1);
         }
         case 38:
-            return func_ov003_020e4f88((struct Unkov003_020e4f88Z **) v2);
+            return func_ov003_020e4f88((CCapturePlayer **) v2);
         case 39: {
             s32 p1 = a0->mUnk_08;
             v1->mUnk_1e0 = p1;

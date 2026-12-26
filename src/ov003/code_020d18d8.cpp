@@ -95,6 +95,8 @@
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_02052d68.h"
+#include "main/code_02055370.h"
 
 void Unkov003_020d18d8::func_ov003_020d18d8(s32 a1) {
     s32 v1;
@@ -146,23 +148,16 @@ void Unkov003_020d18d8::func_ov003_020d19c8() {
     }
 }
 
-struct Unkov003_020d1a14 {
-    /* 000 */ u8 pad_00[0x22];
-    /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 pad_23[0x161];
-    /* 184 */ struct Unkov003_020d1a14 *mUnk_184;
-};
-
-void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 *a1) {
-    struct Unkov003_020d1a14 *v1;
+void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1) {
+    CPokemonSkill *v1;
+    struct Unk02055da8C *v2;
 
     v1 = a1;
-    if (!v1 || !((a1 = v1->mUnk_184))) {
+    if (!v1 || !((v2 = v1->mUnk_184))) {
         return;
     }
-    a0->func_ov003_020d18d8(a1->mUnk_22);
-    ((CPokemonSkill *) v1)
-        ->func_02053168((struct Unk02053168D *) a0->mUnk_00[0], (struct Unk02053168D *) a0->mUnk_00[1],
+    a0->func_ov003_020d18d8(v2->mUnk_22);
+    v1->func_02053168((struct Unk02053168D *) a0->mUnk_00[0], (struct Unk02053168D *) a0->mUnk_00[1],
                         (struct Unk02053168D *) a0->mUnk_00[2]);
 }
 

@@ -78,27 +78,20 @@ s32 CCapturePokeAssistMaelstrom::func_v4() {
     return 0;
 }
 
-struct Unkov003_020e9a88Z {
-    /* 0000 */ s32 pad_00[1];
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 pad_08[4094];
-    /* 4000 */ s32 mUnk_4000;
-};
-
 void CCapturePokeAssistMaelstrom::func_v6() {
-    struct Unkov003_020e9a88Z *v1;
+    struct Unkov003_020e99d0Z *v1;
     Unk02012f04_2 *v2;
     Unk02012f04_2 sp0;
 
     sp0.func_02012f04(data_ov003_0211e22c);
-    v1 = (Unkov003_020e9a88Z *) sp0.func_02012f54();
+    v1 = (Unkov003_020e99d0Z *) sp0.func_02012f54();
     if (v1) {
         v2 = &sp0;
         do {
-            if ((u32) (v1->mUnk_04 << 0x1f) >> 0x1f != 0) {
+            if (v1->mUnk_04_0) {
                 v1->mUnk_4000 = v1->mUnk_4000 & ~1;
             }
-            v1 = (Unkov003_020e9a88Z *) v2->func_02012f54();
+            v1 = (Unkov003_020e99d0Z *) v2->func_02012f54();
         } while (v1);
     }
     data_020b6468.func_020266dc(0xf0, -1);

@@ -39,21 +39,6 @@
 #include "ov003/code_020dd640.h"
 #include "gx_inlines.h"
 
-struct Unkov003_020fd260_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f8eacT *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct CG2DCell *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 i;
     s32 j;
@@ -128,7 +113,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             if (d != 0) {
                 for (j = 0; j < 4; j++) {
                     if ((d & (1 << j)) != 0 && j != data_020b99f8->func_v29()) {
-                        func_ov003_020fd2c8((Unkov003_020fd260_2 *) func_ov003_020fcc84(), j);
+                        func_ov003_020fd2c8(func_ov003_020fcc84(), j);
                     }
                 }
             }
@@ -215,7 +200,7 @@ static inline struct Unk020b8878 *func_ov003_020fd2c8_inline(u8 a) {
     return data_020b874c_inline2(v1);
 }
 
-void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
+void func_ov003_020fd2c8(Unkov003_020fd260 *a0, s32 a1) {
     struct CG2DCell *v7;
     s32 v6;
     s32 v5;
@@ -251,7 +236,7 @@ void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
 }
 
 // non-matching: regs
-void func_ov003_020fd36c(Unkov003_020fd260_2 *a0) {
+void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

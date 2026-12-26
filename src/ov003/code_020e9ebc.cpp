@@ -154,7 +154,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
         v2 = (u16 *) mUnk_4f8;
         if (v2) {
             mUnk_f4->func_020530b4(*v2);
-            func_ov003_020d1a14(&data_ov003_0211e134.mUnk_6c, (struct Unkov003_020d1a14 *) mUnk_f4);
+            func_ov003_020d1a14(&data_ov003_0211e134.mUnk_6c, mUnk_f4);
             mUnk_f4->mUnk_17 |= 0x10;
             mUnk_f4->func_02053650(v1, 0xb, 0);
         }

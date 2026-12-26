@@ -130,7 +130,7 @@ void Unkov003_020ed1d0::func_ov003_020ed870(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
+    Unkov003_020ecb40 *v4;
 
     v1 = mUnk_04;
     switch (v1) {
@@ -154,11 +154,11 @@ void Unkov003_020ed1d0::func_ov003_020ed870(s32 a1) {
     if (v3 <= 0) {
         return;
     }
-    v4 = (s32) &mUnk_190[0];
+    v4 = mUnk_190;
     do {
-        ((Unkov003_020ecb40 *) v4)->func_ov003_020ecba4(a1);
+        v4->func_ov003_020ecba4(a1);
         v2++;
-        v4 += 0x820;
+        v4++;
     } while (v2 < mUnk_3a70);
 }
 
@@ -190,25 +190,25 @@ void Unkov003_020ed1d0::func_ov003_020ed968() {
     s32 v2;
     u8 *v3;
     s32 v5;
-    s32 v4;
+    Unkov003_020ecb40 *v4;
     s32 v6;
 
     v1 = 0;
     v2 = mUnk_3a70;
     if (v2 > 0) {
         v3 = (u8 *) this;
-        v4 = (s32) &mUnk_190[0];
+        v4 = mUnk_190;
         v5 = 5;
         do {
             if (((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_29c != 0) {
                 ((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_298 = v5;
-                ((Unkov003_020ecb40 *) v4)->func_ov003_020ece40(0x100000, 0x94000);
+                v4->func_ov003_020ece40(0x100000, 0x94000);
             }
             v1++;
             v3 += 0x820;
             v6 = mUnk_3a70;
             v5 += 2;
-            v4 += 0x820;
+            v4++;
         } while (v1 < v6);
     }
     reg_G2_BLDCNT = 0;

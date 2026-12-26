@@ -3091,16 +3091,16 @@ s32 data_ov003_0211b2c8[100] = {
     0x5800, 0x5800, 0x5800, 0x5800, 0x5800, 0x5c00, 0x5c00, 0x5c00, 0x5c00};
 
 s32 CCapturePlayer::func_ov003_020e2908(struct Unkov003_020eb170B *a1) {
-    struct Unkov003_020e2908Y *v1;
+    Unk02042074 *v1;
     s32 v2;
-    struct Unkov003_020e2908Y *v3;
+    Unk02042074 *v3;
     s32 v4;
     s32 v5;
     u16 v6;
 
-    v1 = (Unkov003_020e2908Y *) data_020b7ca4.func_02042074(a1->mUnk_00);
+    v1 = data_020b7ca4.func_02042074(a1->mUnk_00);
     v2 = v1->mUnk_07;
-    v3 = (Unkov003_020e2908Y *) data_020b7ca4.func_02042080(v1->mUnk_06, v2 / 0xa * 0xa + 7);
+    v3 = data_020b7ca4.func_02042080(v1->mUnk_06, v2 / 0xa * 0xa + 7);
     v4 = v1->mUnk_07;
     if (v4 == 0x38) {
         v5 = v1->mUnk_06;

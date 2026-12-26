@@ -10,8 +10,6 @@ struct Unkov003_020e45d8;
 struct Unkov003_020e45d8;
 struct Unkov003_020e498cY;
 struct Unkov003_020e4d48Z;
-struct Unkov003_020e4f10Z;
-struct Unkov003_020e4f88Z;
 struct Unkov003_020e45d8;
 
 struct Unkov003_020e4d48Z {
@@ -20,26 +18,12 @@ struct Unkov003_020e4d48Z {
     /* 20 */ struct Unkov003_020e461c *mUnk_20;
 };
 
-struct Unkov003_020e4f10Z {
-    /* 000 */ s32 pad_00[37];
-    /* 094 */ u16 mUnk_94;
-    /* 096 */ u8 pad_96[0xc3];
-    /* 159 */ u8 mUnk_159;
-};
-
-struct Unkov003_020e4f88Z {
-    /* 000 */ s32 pad_00[37];
-    /* 094 */ u16 mUnk_94;
-    /* 096 */ u8 pad_96[0xc3];
-    /* 159 */ u8 mUnk_159;
-};
-
 void func_ov003_020e498c(CCapturePlayer **a0, struct Unkov003_020e498cY *a1, s32 a2);
 void func_ov003_020e49e8(CCapturePlayer **a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_020e4d80(CCapturePlayer **a0);
 s32 func_ov003_020e4ecc(CCapturePlayer **a0);
-s32 func_ov003_020e4f10(struct Unkov003_020e4f10Z **a0);
-s32 func_ov003_020e4f88(struct Unkov003_020e4f88Z **a0);
+s32 func_ov003_020e4f10(CCapturePlayer **a0);
+s32 func_ov003_020e4f88(CCapturePlayer **a0);
 s32 func_ov003_020e5000(struct Unkov003_020e5758B a0, struct Unk020031ac a1);
 s32 func_ov003_020e509c(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);
 s32 func_ov003_020e5194(struct Unkov003_020e5758B a0, struct Unkov003_020e5758B a1);
