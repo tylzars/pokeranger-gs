@@ -143,7 +143,7 @@ fail:
 void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     u32 mode;
     u32 chunk;
-    u32 buf;
+    u8 *buf;
     u32 cmd;
     u32 len;
     u32 retry;
@@ -160,7 +160,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     } else if (cmd == 0xf) {
         chunk = ((CARDiCommon *) (u8 *) &gAccessState)->mCmd->mPageSize;
     }
-    buf = (u32) common->mBackupCachePageBuf;
+    buf = common->mBackupCachePageBuf;
     do {
         len = common->mLen;
         if (chunk < len) {
@@ -176,14 +176,14 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
             case 0:
                 DC_InvalidateRange((void *) buf, len);
                 common->mCmd->mUnk_0c = (u8 *) common->mSrc;
-                common->mCmd->mUnk_10 = (u8 *) buf;
+                common->mCmd->mUnk_10 = buf;
                 break;
             case 1:
             case 2:
                 MI_CpuCopy8((void *) common->mSrc, (void *) buf, len);
                 DC_FlushRange((void *) buf, len);
                 DC_WaitWriteBufferEmpty();
-                common->mCmd->mUnk_0c = (u8 *) buf;
+                common->mCmd->mUnk_0c = buf;
                 common->mCmd->mUnk_10 = common->mDst;
                 break;
             case 3:
