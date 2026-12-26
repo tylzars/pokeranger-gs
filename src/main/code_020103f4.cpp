@@ -116,7 +116,7 @@ void CActor::func_02010668(Unk02010668 *a1, s32 a2) {
     mUnk_1c = a1;
     v1 = &mUnk_148;
     if (a1 && (v3 = a1->mUnk_2c)) {
-        v1->func_02011414((struct Unk0200bb78 *) v3, (struct Unk0200bb78 *) a2);
+        v1->func_02011414(v3, a2);
     } else {
         v1->func_02011480();
         if (!mUnk_1c) {
@@ -580,20 +580,20 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
 }
 
-void CActor::CDrawImp::func_02011414(struct Unk0200bb78 *a1, struct Unk0200bb78 *a2) {
-    struct Unk0200bb78 *v1;
+void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
+    u32 v1;
     s32 v2;
     Unk020ab014 *v3;
 
     v1 = a1;
     v2 = mUnk_89;
     v3 = &data_020ab014;
-    if (v2 != 0 && (a1 = (Unk0200bb78 *) (mUnk_34))) {
-        v3->func_0200c37c((u32) a1);
+    if (v2 != 0 && (a1 = mUnk_34)) {
+        v3->func_0200c37c(a1);
     }
     mUnk_89 = 0;
     if (a2) {
-        mUnk_34 = (int) (a2);
+        mUnk_34 = a2;
         mUnk_89 = 0;
         return;
     }

@@ -390,7 +390,7 @@ UnkStruct_0204b7b4 *UnkStruct_0204b7b4::func_0204b7ec() {
 void UnkStruct_020bcf0c::func_0204b810() {}
 
 void UnkStruct_020bcf0c::func_0204b814() {
-    ((CBinaryFile *) this)->func_02002150();
+    mUnk_00.func_02002150();
 }
 
 void UnkStruct_020bcf0c::func_0204b820(s32 a1) {

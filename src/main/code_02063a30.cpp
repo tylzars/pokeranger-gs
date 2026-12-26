@@ -283,14 +283,14 @@ void CTutorialObject::func_02064308() {
 
 void CTutorialObject::func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
     CTutorialObject *self = this;
-    s32 v1;
+    struct Unk02010668 *v1;
 
     mUnk_298 = a1;
     mUnk_29c = a2;
     mUnk_2a0 = a3;
     mUnk_2a4 = a4;
-    v1 = (s32) func_0200e9cc(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
-    func_02010668((Unk02010668 *) v1, 0);
+    v1 = func_0200e9cc(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    func_02010668(v1, 0);
     func_v5(1, 1);
     if (v1 == 0) {
         mUnk_260 = mUnk_260 | 2;

@@ -71,7 +71,7 @@ public:
             mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
             mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
         }
-        void func_02011414(struct Unk0200bb78 *a1, struct Unk0200bb78 *a2);
+        void func_02011414(u32 a1, s32 a2);
         void func_02011480();
         s32 func_020114b8(void *a1, struct Unk020136c4B *a2);
         void func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4);

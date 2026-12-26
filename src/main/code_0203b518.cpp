@@ -45,7 +45,7 @@ void CEnvEffectEmitPrim::func_v6() {
 
     v1 = 0;
     a0->mUnk_04 = v1;
-    a0->mUnk_08 = (CDrawable *) v1;
+    a0->mUnk_08 = 0;
     a0->mUnk_58 = 1;
     a0->mUnk_50 = v1;
     a0->mUnk_10 = v1;
