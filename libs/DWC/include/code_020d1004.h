@@ -7,9 +7,9 @@ struct Unkov027_020d1004;
 struct Unkov027_020d0ddc;
 
 struct Unkov027_020d1004 {
-    /* 0 */ void (*mUnk_00)(s32 a0, s32 a1, void *a2, s32 a3);
+    /* 0 */ s32 (*mUnk_00)();
     /* 4 */ s32 (*mUnk_04)(void);
-    /* 8 */ void *(*mUnk_08)(s32 a0, s32 a1, s32 a2);
+    /* 8 */ s32 (*mUnk_08)();
 };
 
 struct Unkov027_020d0ddc {
