@@ -1,3 +1,4 @@
+#include "ov003/code_02103d64.h"
 #include "ov003/code_02104a44.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -539,7 +540,7 @@ s32 func_ov003_0210553c(Unkov002_020e98a4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov003_0210227c(a0->mUnk_00);
     if (v4) {
-        pD->func_02028b70(v1, v2, v3, (Unkov003_0210a16c *) v4, -1);
+        pD->func_02028b70(v1, v2, v3, v4, -1);
     }
     return 0;
 }

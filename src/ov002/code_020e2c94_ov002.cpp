@@ -12,6 +12,7 @@
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
 #include "main/code_0205b768.h"
+#include "ov002/code_020d6408_types.h"
 
 void CFieldActor::func_v17(s32 a1) {
     mUnk_7da = a1;
@@ -29,29 +30,6 @@ struct Unkov002_020e2cd0Z {
     /* 00 */ s32 pad_00[1];
 };
 
-struct Unkov002_020e2cd0X {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020e2cd0W {
-    /* 0000 */ struct Unkov002_020e2cd0X *mUnk_00;
-    /* 0004 */ s32 pad_04[1960];
-    /* 1ea4 */ u8 mUnk_1ea4[0xa0];
-    /* 1f44 */ s32 mUnk_1f44;
-    /* 1f48 */ s32 pad_1f48[143];
-    /* 2184 */ s32 mUnk_2184;
-    /* 2188 */ s32 pad_2188[76];
-    /* 22b8 */ u16 mUnk_22b8;
-};
-
-struct Unkov002_020e2cd0U {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 func_ov002_02106860(...);
 
 #include "main/code_0205c3a4.h"
@@ -60,7 +38,7 @@ s32 func_ov002_02106860(...);
 #include "ov002/code_020dcee0.h"
 #include "ov002/code_020e18b4.h"
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
-    struct Unkov002_020e2cd0W *a1 = (struct Unkov002_020e2cd0W *) param_1;
+    CFieldContext *a1 = param_1;
     struct Unkov002_020e2cd0Z *v2;
     Unk020bd32c *v3;
     s32 v4;
@@ -72,14 +50,14 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     s32 v14;
     Unk020bd32c *v16;
     s32 v17;
-    s32 v18;
+    CUpperScreenBase *v18;
 
     for (s32 v1 = 0; v1 < 0x10; v1++) {
         mUnk_48[v1] = -1;
         mUnk_88[v1] = 0;
     }
     func_02012ae0((CActorManage *) &data_ov002_02126138);
-    func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
+    func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     func_ov002_02105cac((CFieldActorManage *) a1->mUnk_1f44);
     if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
@@ -108,10 +86,10 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     if (!p) {
         return;
     }
-    if (((struct Unkov002_020e2cd0U *) p)->mUnk_04 != 1) {
+    if (p->mUnk_04 != 1) {
         return;
     }
-    v18 = ((struct Unkov002_020e2cd0U *) p)->mUnk_0c;
+    v18 = p->mUnk_0c;
     if (v18 == 0) {
         return;
     }

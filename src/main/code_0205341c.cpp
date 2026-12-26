@@ -118,15 +118,15 @@ s32 CPokemonSkill::func_02053768(s32 a1) {
         return 0;
     }
     v4 = v2->mUnk_0e;
-    if (v4 != 0 && (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) v3, v4 + 0x190d, 1, 0x65) == 0) {
+    if (v4 != 0 && (struct Unk0200e61cZ *) func_0200e61c((CActorDataManage *) v3, v4 + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
     if (mUnk_184->mUnk_0c != 0 &&
-        (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) mUnk_194, v2->mUnk_0c + 0x190d, 1, 0x65) == 0) {
+        (struct Unk0200e61cZ *) func_0200e61c((CActorDataManage *) mUnk_194, v2->mUnk_0c + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
     if (mUnk_184->mUnk_10 != 0 &&
-        (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) mUnk_194, v2->mUnk_10 + 0x190d, 1, 0x65) == 0) {
+        (struct Unk0200e61cZ *) func_0200e61c((CActorDataManage *) mUnk_194, v2->mUnk_10 + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
     return 1;

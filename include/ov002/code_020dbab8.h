@@ -12,23 +12,12 @@
 #include "ov002/code_020d9e58.h"
 
 struct Unk02001fa4;
-struct Unk0200e470A;
 struct Unk020a1e78;
 class CFieldTargetObject;
 class CPokemonSkill;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020f6224;
-
-struct Unk0200e470A {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 *mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk020031ac mUnk_10;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk02001fa4 mUnk_1c;
-};
 
 struct Unkov002_020dbab8A {
     /* 00 */ s32 mUnk_00;

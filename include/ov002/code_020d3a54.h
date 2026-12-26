@@ -7,7 +7,6 @@
 struct UnkStruct_020d3894;
 class CActor;
 class CFieldContext;
-struct Unkov002_020d3bb0B;
 
 struct Unk020031ac;
 class IFieldTouchInputListener {
@@ -96,13 +95,6 @@ public:
     /* 70 */ CFieldTargetLine mUnk_70;
     /* 94 */ CFieldTouchable mUnk_94;
     /* a8 */ s32 mUnk_a8;
-};
-
-struct Unkov002_020d3bb0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 extern struct Unkov002_020ec7a8 data_ov002_021298b0;

@@ -37,6 +37,7 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
+#include "ov002/code_020d6408_types.h"
 
 u8 data_ov002_021215dc[13] = "sGameOverSea";
 u8 data_ov002_021215ec[10] = "sGameOver";
@@ -127,22 +128,6 @@ void CFieldToGameOverState::func_v0(CFieldContext *a1) {
 
 void CFieldToGameOverState::func_v4(CFieldContext *a1) {}
 
-struct Unkov002_020e8d18Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020e8d18Y {
-    /* 0000 */ struct Unkov002_020e8d18Z *mUnk_00;
-    /* 0004 */ s32 pad_04[1916];
-    /* 1df4 */ s32 mUnk_1df4;
-    /* 1df8 */ s32 pad_1df8[72];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[230];
-    /* 22b8 */ u16 mUnk_22b8;
-};
-
 struct Unkov002_020e8d18U {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -157,11 +142,11 @@ static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, co
 }
 
 void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
-    struct Unkov002_020e8d18Y *p1 = (struct Unkov002_020e8d18Y *) a1;
+    CFieldContext *p1 = a1;
     struct Unkov002_020e8d18U sp8;
 
-    if (((CFieldContext *) p1)->func_v11(-1)->mUnk_7f4 == 3) {
-        CFieldPlayer *v1 = (((CFieldContext *) p1)->func_v11(-1));
+    if (p1->func_v11(-1)->mUnk_7f4 == 3) {
+        CFieldPlayer *v1 = (p1->func_v11(-1));
         const Unk020031ac &off = *(const Unk020031ac *) &v1->mUnk_834.mUnk_00;
         Unk020031ac *v2 = (v1->func_v11());
         AddPos((struct Unk020031ac *) &sp8, *(const struct Unk020031ac *) v2, off);
@@ -169,9 +154,9 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
             v1->mUnk_7f8 = 0xe00;
         }
         if (func_020109d8((struct Unk020109d8Z *) v1, v1->mUnk_84c) != 0) {
-            v1->func_ov002_0210026c(((CFieldContext *) p1)->mUnk_1df4, (Unk020031ac *) &sp8, v1->mUnk_84c, 1, 1);
+            v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, v1->mUnk_84c, 1, 1);
         } else {
-            v1->func_ov002_0210026c(((CFieldContext *) p1)->mUnk_1df4, (Unk020031ac *) &sp8, 1, 1, 1);
+            v1->func_ov002_0210026c(p1->mUnk_1df4, (Unk020031ac *) &sp8, 1, 1, 1);
         }
         v1->mUnk_7f4 = 3;
     }
@@ -181,11 +166,11 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     if (data_020b61b0.func_02022664(1) != 0) {
         return;
     }
-    if (p1->mUnk_22b8 == 1 || (((CFieldContext *) p1)->func_v11(-1)->mUnk_83c == 2 &&
+    if (p1->mUnk_22b8 == 1 || (p1->func_v11(-1)->mUnk_83c == 2 &&
                                (u32) (((s32 *) data_020bd32c.mUnk_00)[data_020bd32c.mUnk_04] << 0x18) >> 0x1f != 0)) {
         func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) data_ov002_021215dc, 1, 0);
     } else {
-        func_ov002_0210107c(((CFieldContext *) p1)->func_v11(-1));
+        func_ov002_0210107c(p1->func_v11(-1));
         func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) data_ov002_021215ec, 1, 1);
     }
     p1->mUnk_1f18 = 7;

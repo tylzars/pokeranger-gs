@@ -34,29 +34,21 @@
 #include "ov003/code_021018e4.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_02118d84.h"
+#include "ov002/code_020d6408_types.h"
+#include "main/code_02010000.h"
 
 struct Unkov002_0211bfe4Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_0211bfe4W {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unkov002_0211bfe4V {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
 s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov002_0211bfe4W *v5;
-    struct Unkov002_0211bfe4V **v6;
-    s32 v7;
+    CActor *v5;
+    CFieldContext **v6;
+    int *v7;
     s32 v8;
 
     CFieldPartyManage *v1 = &data_ov002_0212981c;
@@ -64,10 +56,10 @@ s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0) {
     v3 = a0->mUnk_04;
     if (v1->mUnk_0c != 0) {
         v4 = func_ov002_020ea8c0(v1, (s32) v2, (s32) v3);
-        if (v4 != -1 && (v5 = (struct Unkov002_0211bfe4W *) ((CActorManage *) v1)->func_02012e2c(v4))) {
-            v6 = (*(struct Unkov002_0211bfe4V ***) &data_ov002_021260e0);
+        if (v4 != -1 && (v5 = (CActor *) ((CActorManage *) v1)->func_02012e2c(v4))) {
+            v6 = (*(CFieldContext ***) &data_ov002_021260e0);
             v7 = v5->mUnk_1c;
-            ((CFieldContext *) v6)->func_v13(-1)->func_ov002_020ea54c((CActor *) v5);
+            ((CFieldContext *) v6)->func_v13(-1)->func_ov002_020ea54c(v5);
             func_0205ca38(&data_020bd32c, v4);
             ((CActorManage *) v1)->func_v5((struct Unk01ff8050B **) v5);
             func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct Unk0200e61cZ *) v7);
@@ -89,19 +81,19 @@ s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0) {
 
 s32 func_ov002_0211c11c(s32 *a0) {
     CFieldPartyManage *v2;
-    struct Unkov002_0211bfe4W *v3;
-    struct Unkov002_0211bfe4V **v4;
-    s32 v5;
+    CActor *v3;
+    CFieldContext **v4;
+    int *v5;
 
     s32 v1 = *a0;
     v2 = &data_ov002_0212981c;
     if (v1 != 0) {
         if (v2->mUnk_0c != 0) {
-            v3 = (struct Unkov002_0211bfe4W *) ((CActorManage *) v2)->func_02012e2c(v1);
+            v3 = (CActor *) ((CActorManage *) v2)->func_02012e2c(v1);
             if (v3) {
-                v4 = (*(struct Unkov002_0211bfe4V ***) &data_ov002_021260e0);
+                v4 = (*(CFieldContext ***) &data_ov002_021260e0);
                 v5 = v3->mUnk_1c;
-                ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c((CActor *) v3);
+                ((CFieldContext *) v4)->func_v13(-1)->func_ov002_020ea54c(v3);
                 func_0205ca38(&data_020bd32c, v1);
                 ((CActorManage *) v2)->func_v5((struct Unk01ff8050B **) v3);
                 func_0200e920((struct Unk0200e724Z *) &data_ov002_021260e0->mUnk_1e34, (struct Unk0200e61cZ *) v5);

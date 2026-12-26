@@ -528,19 +528,19 @@ void func_020532f0(struct Unk020532f0 *a0) {
     v1 = a0->mUnk_184;
     if (v1) {
         v2 = v1->mUnk_0e;
-        if (v2 != 0 && (v3 = (Unk02010668 *) func_0200e61c(a0->mUnk_194, v2 + 0x190d, 1, 0x65))) {
+        if (v2 != 0 && (v3 = (Unk02010668 *) func_0200e61c((CActorDataManage *) a0->mUnk_194, v2 + 0x190d, 1, 0x65))) {
             func_0200e920((struct Unk0200e724Z *) a0->mUnk_194, (struct Unk0200e61cZ *) v3);
         }
         v4 = a0->mUnk_184->mUnk_0c;
-        if (v4 != 0 && (v5 = (Unk02010668 *) func_0200e61c(a0->mUnk_194, v4 + 0x190d, 1, 0x65))) {
+        if (v4 != 0 && (v5 = (Unk02010668 *) func_0200e61c((CActorDataManage *) a0->mUnk_194, v4 + 0x190d, 1, 0x65))) {
             func_0200e920((struct Unk0200e724Z *) a0->mUnk_194, (struct Unk0200e61cZ *) v5);
         }
         v6 = a0->mUnk_184->mUnk_10;
-        if (v6 != 0 && (v7 = (Unk02010668 *) func_0200e61c(a0->mUnk_194, v6 + 0x190d, 1, 0x65))) {
+        if (v6 != 0 && (v7 = (Unk02010668 *) func_0200e61c((CActorDataManage *) a0->mUnk_194, v6 + 0x190d, 1, 0x65))) {
             func_0200e920((struct Unk0200e724Z *) a0->mUnk_194, (struct Unk0200e61cZ *) v7);
         }
         v8 = a0->mUnk_184->mUnk_12;
-        if (v8 != 0 && (v9 = (Unk02010668 *) func_0200e61c(a0->mUnk_194, v8 + 0x190d, 1, 0x65))) {
+        if (v8 != 0 && (v9 = (Unk02010668 *) func_0200e61c((CActorDataManage *) a0->mUnk_194, v8 + 0x190d, 1, 0x65))) {
             func_0200e920((struct Unk0200e724Z *) a0->mUnk_194, (struct Unk0200e61cZ *) v9);
         }
     }

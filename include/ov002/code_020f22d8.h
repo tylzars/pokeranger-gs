@@ -11,13 +11,6 @@ struct Unkov002_020f2584B;
 struct Unkov002_020f246cY;
 struct Unk01ff8050B;
 struct Unkov002_020ee100Y;
-struct Unkov002_020f2584X;
-struct Unkov002_020f2584Y;
-struct Unkov002_020f2584Z;
-struct Unkov002_020f26d8Z;
-struct Unkov002_020f28bcX;
-struct Unkov002_020f28bcY;
-struct Unkov002_020f28bcZ;
 
 class CFieldContext;
 class CFieldTargetObjectDropItem : public CFieldTargetObject {
@@ -107,60 +100,4 @@ public:
     /* 928 */ u32 mUnk_928;
     /* 92c */ u32 mUnk_92c;
     /* 930 */ s32 mUnk_930;
-};
-
-struct Unkov002_020f2584X {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f2584Y {
-    /* 000 */ struct Unkov002_020f2584Z *mUnk_00;
-    /* 004 */ s32 pad_04[519];
-    /* 820 */ s32 mUnk_820;
-    /* 824 */ s32 mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 pad_830[61];
-    /* 924 */ s32 mUnk_924;
-};
-
-struct Unkov002_020f2584Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f26d8Z {
-    /* 000 */ s32 pad_00[535];
-    /* 85c */ s32 mUnk_85c;
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ s32 pad_864[49];
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-};
-
-struct Unkov002_020f28bcX {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f28bcY {
-    /* 000 */ struct Unkov002_020f28bcZ *mUnk_00;
-    /* 004 */ s32 pad_04[8];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 pad_28[34];
-    /* 0b0 */ u8 mUnk_b0[0x7a8];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 pad_85c[1];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ s32 pad_864[49];
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-};
-
-struct Unkov002_020f28bcZ {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ s32 pad_20[45];
-    /* d4 */ s32 (*mUnk_d4)(...);
 };

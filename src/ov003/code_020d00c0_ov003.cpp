@@ -139,7 +139,7 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
 
     data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211a7e4, 0xef, (const char *) data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
-    v1->Init((s32) a0);
+    v1->Init((struct Unk01ff8050B **) a0);
     v2 = data_ov003_0211dde0;
     if (v2->mUnk_4f == 0) {
         if ((v2->mUnk_2d & 1) == 0) {

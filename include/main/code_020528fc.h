@@ -19,7 +19,6 @@ struct Unk02052e78X_2;
 struct Unk02052cc4;
 struct Unk02052954B;
 struct Unk02052954_2;
-struct Unk02052954;
 class CCaptureCircle;
 struct Unk01ff8050B;
 struct Unk020139a0B;

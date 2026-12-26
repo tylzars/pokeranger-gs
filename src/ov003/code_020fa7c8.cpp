@@ -399,7 +399,7 @@ struct Unkov003_020fb09c {
     /* 004 */ u8 mUnk_04;
     /* 005 */ u8 pad_05[0x1];
     /* 006 */ u16 mUnk_06;
-    /* 008 */ struct Unkov003_020de054 *mUnk_08;
+    /* 008 */ CCapturePlayer *mUnk_08;
     /* 00c */ u8 pad_0c[0x104];
     /* 110 */ COBJText *mUnk_110;
 };
@@ -413,7 +413,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     struct Unkov003_020d37d0 *a1 = (Unkov003_020d37d0 *) p1;
     s32 v1;
     Unkov003_020e45d8 *v2;
-    struct Unkov003_020de054 *v3;
+    CCapturePlayer *v3;
     COBJText *v4;
 
     ((CCaptureContext *) a1)->func_v4();
@@ -425,7 +425,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     v1 = 0;
     v2 = (data_ov003_0211e230);
     while (TRUE) {
-        v3 = (Unkov003_020de054 *) (v2->mUnk_00[v1]);
+        v3 = (CCapturePlayer *) (v2->mUnk_00[v1]);
         if (!v3 || v3->mUnk_159 != 1) {
             v1++;
             if (v1 < 4) {
@@ -437,7 +437,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
         break;
     }
     a0->mUnk_08 = v3;
-    func_ov003_020e2fa4((Unkov003_020de054 *) v3);
+    func_ov003_020e2fa4((CCapturePlayer *) v3);
     if (a1->mUnk_ac != 0) {
         data_020bd444.func_0205f40c();
         func_0205f41c(((u8 *) &data_020bd444), 0x9b5);

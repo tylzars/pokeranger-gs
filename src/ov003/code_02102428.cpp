@@ -229,7 +229,7 @@ s32 func_ov003_02102850(Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov003_0210f194 *v4;
+    class CSkyEnvEffectManage *v4;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -243,7 +243,7 @@ s32 func_ov003_02102850(Unkov003_02102e28 *a0) {
 
 s32 func_ov003_0210287c(Unkov003_02102e28 *a0) {
     s32 v1;
-    struct Unkov003_0210f194 *v2;
+    class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
@@ -255,7 +255,7 @@ s32 func_ov003_0210287c(Unkov003_02102e28 *a0) {
 
 s32 func_ov003_021028a4(Unkov003_02102e28 *a0) {
     s32 v1;
-    struct Unkov003_0210f194 *v2;
+    class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
@@ -267,7 +267,7 @@ s32 func_ov003_021028a4(Unkov003_02102e28 *a0) {
 
 s32 func_ov003_021028cc(Unkov003_02102e28 *a0) {
     s32 v1;
-    struct Unkov003_0210f194 *v2;
+    class CSkyEnvEffectManage *v2;
 
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
@@ -278,7 +278,7 @@ s32 func_ov003_021028cc(Unkov003_02102e28 *a0) {
 }
 
 s32 func_ov003_021028f4(void) {
-    struct Unkov003_0210f194 *v1;
+    class CSkyEnvEffectManage *v1;
 
     v1 = data_ov003_02123148->mUnk_e54;
     if (v1 != 0) {
@@ -403,7 +403,7 @@ s32 func_ov003_02102b7c(Unkov003_02102e28 *a0) {
     s32 v3;
     CSkyContext *v4;
     struct Unkov003_0210baec *v5;
-    struct Unkov003_0210f194 *v6;
+    class CSkyEnvEffectManage *v6;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -415,7 +415,7 @@ s32 func_ov003_02102b7c(Unkov003_02102e28 *a0) {
     }
     v6 = v4->mUnk_e54;
     if (v6 != 0) {
-        func_ov003_02102180(&v6->mUnk_4c, v1, v2, v3);
+        func_ov003_02102180((Unkov003_02102180 *) &v6->mUnk_4c, v1, v2, v3);
     }
     data_020b6468.func_02028af4(v2, v3);
     return 0;
@@ -426,20 +426,10 @@ struct Unkov003_02102becZ {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov003_02102becY {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[30];
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-};
-
 s32 func_ov003_02102bec(Unkov003_02102becZ *a0) {
     s32 to = a0->mUnk_00 << 0xc;
     s32 frames = a0->mUnk_04;
-    struct Unkov003_02102becY *v1 = (Unkov003_02102becY *) (data_ov003_02123148->mUnk_e54);
+    CSkyEnvEffectManage *v1 = data_ov003_02123148->mUnk_e54;
     v1->mUnk_ac = 0;
     v1->mUnk_b0 = frames;
     v1->mUnk_b4 = v1->mUnk_30;
@@ -596,7 +586,7 @@ s32 func_ov003_02102eb0(void) {
 }
 
 s32 func_ov003_02102ed0(void) {
-    Unkov003_020dd790 *v3;
+    CCapturePlayer *v3;
     s32 v1;
     Unkov003_020e45d8 *v2;
 
@@ -614,7 +604,7 @@ s32 func_ov003_02102ed0(void) {
         }
         break;
     }
-    return v3->mUnk_170.mUnk_08 != 0;
+    return v3->mUnk_170.CLineBase::mUnk_08 != 0;
 }
 
 s32 func_ov003_02102f1c(Unkov003_02102e28 *a0) {

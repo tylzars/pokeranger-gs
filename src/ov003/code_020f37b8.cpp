@@ -26,6 +26,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
+#include "ov003/code_020edb9c.h"
 
 struct Unkov003_020f37b8T data_ov003_02122194[1];
 
@@ -370,44 +371,39 @@ s32 CCapturePokemonManage::func_ov003_020f3ef4() {
     return v1;
 }
 
-struct Unkov003_020f3f4cZ {
-    /* 000 */ u8 pad_00[0x241];
-    /* 241 */ u8 mUnk_241;
-};
-
 void CCapturePokemonManage::func_ov003_020f3f4c() {
-    struct Unkov003_020f3f4cZ *v1;
+    CCapturePokemon *v1;
     Unk02012f04_2 *v2;
     Unk02012f04_2 sp0;
 
     func_02012f04(&sp0, this);
-    v1 = (Unkov003_020f3f4cZ *) func_02012f54(&sp0);
+    v1 = (CCapturePokemon *) func_02012f54(&sp0);
     if (!v1) {
         return;
     }
     v2 = &sp0;
     do {
         if ((v1->mUnk_241 & 1) != 0) {
-            func_ov003_020f741c((CCapturePokemon *) v1);
+            func_ov003_020f741c(v1);
         }
-        v1 = (Unkov003_020f3f4cZ *) func_02012f54(v2);
+        v1 = (CCapturePokemon *) func_02012f54(v2);
     } while (v1);
 }
 
 s32 CCapturePokemonManage::func_ov003_020f3fa0() {
     s32 v1;
-    struct Unkov003_020f3f4cZ *v2;
+    CCapturePokemon *v2;
     Unk02012f04_2 sp0;
 
     v1 = 0;
     func_02012f04(&sp0, this);
-    v2 = (Unkov003_020f3f4cZ *) func_02012f54(&sp0);
+    v2 = (CCapturePokemon *) func_02012f54(&sp0);
     if (v2) {
         do {
             if ((v2->mUnk_241 & 2) != 0) {
                 v1 = 1;
             }
-            v2 = (Unkov003_020f3f4cZ *) func_02012f54(&sp0);
+            v2 = (CCapturePokemon *) func_02012f54(&sp0);
         } while (v2);
     }
     return v1;
@@ -521,7 +517,7 @@ struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
 }
 
 void func_ov003_020f4288(UnkStruct_ov003_020ee51c *a0) {
-    s32 v3 = (s32) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
+    s32 v3 = (s32) func_0200e61c(&data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
         a0->mUnk_10[v2].func_02010668((void *) v3, 0);
         a0->mUnk_10[v2].func_v7();

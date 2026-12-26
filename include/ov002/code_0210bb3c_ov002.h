@@ -21,13 +21,11 @@ class CFieldWildPokemon;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020fe6f8Z;
-struct Unkov002_020ff504Z;
 struct Unkov002_020ffa38X;
 struct Unkov002_0210c080Z;
 struct Unkov002_0210c0a4Z;
 struct Unkov002_0210c0c0Z;
 struct Unkov002_0210dc74Z;
-struct Unkov002_0210e664Z;
 struct Unkov002_02114490Z;
 struct Unkov002_020f51d0D;
 
@@ -157,15 +155,6 @@ public:
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);
     void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
-};
-
-struct Unkov002_020ff504Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[6];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 pad_34[35];
-    /* c0 */ s32 (*mUnk_c0)(...);
 };
 
 struct Unkov002_020ffa38X {

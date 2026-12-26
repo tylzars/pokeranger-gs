@@ -3,8 +3,6 @@
 #include "types.h"
 #include "ov002/code_020dbab8.h"
 
-struct Unk0200e470A;
-struct Unk02012ae0Y;
 struct Unk020b8a94;
 class CFieldUpper;
 struct Unkov002_020f8854;

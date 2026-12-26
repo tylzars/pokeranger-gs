@@ -1,3 +1,4 @@
+#include "ov003/code_020dd640.h"
 #include "ov003/code_020d74a0.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -369,13 +370,13 @@ struct Unkov003_020d7df0_2 {
     /* 2410 */ s32 mUnk_2410;
     /* 2414 */ u8 pad_2414[0x24];
     /* 2438 */ class CCaptureContext *mUnk_2438;
-    /* 243c */ struct Unkov003_020df8bc *mUnk_243c;
+    /* 243c */ CCapturePlayer *mUnk_243c;
 };
 
 s32 CCaptureUpperResultScreen::func_v7() {
     struct Unkov003_020d7df0_2 *a0 = (Unkov003_020d7df0_2 *) this;
     s32 v1;
-    struct Unkov003_020df8bc *v2;
+    CCapturePlayer *v2;
     class CCaptureContext *v3;
 
     v1 = a0->mUnk_23a8;
@@ -394,7 +395,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
                     ((CCaptureUpperResultScreen *) a0)->func_ov003_020d96ec();
                 }
             }
-            ::func_ov003_020d8628((Unkov003_020d8628 *) a0);
+            ::func_ov003_020d8628((CCaptureUpperResultScreen *) a0);
             break;
         case 2:
             if (v2->mUnk_f0 != 0) {

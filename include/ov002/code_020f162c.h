@@ -10,14 +10,6 @@ struct Unkov002_020ede30Z;
 struct Unkov002_020ee100Y;
 struct Unkov002_020ee290Y;
 struct Unkov002_020ee290Z;
-struct Unkov002_020f162cS;
-struct Unkov002_020f162cT;
-struct Unkov002_020f162cU;
-struct Unkov002_020f162cV;
-struct Unkov002_020f162cW;
-struct Unkov002_020f162cX;
-struct Unkov002_020f162cY;
-struct Unkov002_020f162cZ;
 struct Unkov002_020f19b0Z;
 
 class CFieldTargetObjectPokeSwitch : private CFieldTargetObject {
@@ -58,67 +50,6 @@ struct Unkov002_020ee290Y {
 struct Unkov002_020ee290Z {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);
-};
-
-struct Unkov002_020f162cS {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f162cT {
-    /* 000 */ struct Unkov002_020f162cU *mUnk_00;
-    /* 004 */ s32 pad_04[526];
-    /* 83c */ s8 mUnk_83c;
-    /* 83d */ u8 pad_83d[0x3];
-    /* 840 */ s32 mUnk_840;
-};
-
-struct Unkov002_020f162cU {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f162cW {
-    /* 000 */ s32 pad_00[111];
-    /* 1bc */ s32 mUnk_1bc;
-};
-
-struct Unkov002_020f162cV {
-    /* 0000 */ struct Unkov002_020f162cX *mUnk_00;
-    /* 0004 */ s32 pad_04[1989];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[56];
-    /* 2000 */ struct Unkov002_020f162cW mUnk_2000;
-};
-
-struct Unkov002_020f162cX {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f162cY {
-    /* 000 */ struct Unkov002_020f162cZ *mUnk_00;
-    /* 004 */ s32 pad_04[4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 pad_18[522];
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 pad_850[2];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c;
-    /* 860 */ s32 pad_860[49];
-    /* 924 */ s32 mUnk_924;
-};
-
-struct Unkov002_020f162cZ {
-    /* 00 */ s32 pad_00[33];
-    /* 84 */ s32 (*mUnk_84)(...);
-    /* 88 */ s32 (*mUnk_88)(...);
-    /* 8c */ s32 pad_8c[3];
-    /* 98 */ s32 (*mUnk_98)(...);
 };
 
 struct Unkov002_020f19b0Z {

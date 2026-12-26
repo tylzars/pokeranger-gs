@@ -20,6 +20,7 @@
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
 #include "unk_virtuals.h"
+#include "main/code_02010000.h"
 
 struct Unkov002_0211f2f8 {
     /* 00 */ s32 mUnk_00;
@@ -87,21 +88,16 @@ s32 func_ov002_0211f3a4(void) {
     return v1;
 }
 
-struct Unkov002_0211f3d8 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 s32 func_ov002_0211f3d8(void) {
     UnkStruct_020d3894 *v1;
-    struct Unkov002_0211f3d8 **v2;
+    CActor **v2;
     s32 v3;
     s32 v4;
     Unk020031ac sp0;
 
     v1 = &data_ov002_021260e0->mUnk_b0;
     if (v1) {
-        v2 = (struct Unkov002_0211f3d8 **) func_ov002_0211eb58(-1);
+        v2 = (CActor **) func_ov002_0211eb58(-1);
         if (v2) {
             v3 = ((CActor *) v2)->func_v11()->mUnk_00 >> 0xc;
             v4 = ((CActor *) v2)->func_v11()->mUnk_04 >> 0xc;
@@ -251,8 +247,7 @@ s32 func_ov002_0211f6c4(void) {
     if (!v1) {
         return 0;
     }
-    v2 = (CFieldWildPokemon *) func_02012dd0(
-        (struct Unk02012dd0Z *) ((Unkov002_021260e0 *) data_ov002_021260e0)->mUnk_2fc.mUnk_d04.mUnk_f38, v1->mUnk_85c);
+    v2 = (CFieldWildPokemon *) func_02012dd0((struct Unk02012dd0Z *) data_ov002_021260e0->mUnk_1f38, v1->mUnk_85c);
     ((CActor *) v2)->func_v10(v1->func_v11());
     v2->func_v48(0);
     ((CActor *) v2)->func_v5(0x4000000, 0);
@@ -272,8 +267,7 @@ s32 func_ov002_0211f788(void) {
     if (!v1) {
         return 0;
     }
-    v2 = (Unkov002_020fe6f0Z *) func_02012dd0(
-        (struct Unk02012dd0Z *) ((Unkov002_021260e0 *) data_ov002_021260e0)->mUnk_2fc.mUnk_d04.mUnk_f38, v1->mUnk_85c);
+    v2 = (Unkov002_020fe6f0Z *) func_02012dd0((struct Unk02012dd0Z *) data_ov002_021260e0->mUnk_1f38, v1->mUnk_85c);
     v3 = v2->mUnk_24 == 0;
     if (v3 == 0) {
         return 1;
@@ -305,7 +299,7 @@ s32 func_ov002_0211f850(s32 *a0) {
 
     v1 = *a0;
     v2 = 0;
-    if (((struct Unkov002_0211f3d8 * *(*) (...)) func_ov002_0211eb58)(v1)) {
+    if (((CActor * *(*) (...)) func_ov002_0211eb58)(v1)) {
         v3 = 1;
         if ((((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_1ce8[data_020bd32c.mUnk_04] & (1 << (u16) v1)) == 0) {
             v3 = 0;

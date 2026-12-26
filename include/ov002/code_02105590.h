@@ -5,7 +5,6 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"
 
-struct Unkov002_020ebf08;
 struct Unkov002_02105514;
 struct Unkov002_02105590;
 struct Unkov002_02105a28;
@@ -19,12 +18,6 @@ class CFieldNpcManage : public CFieldActorManage {
 public:
     virtual ~CFieldNpcManage() {}
     virtual s32 func_v8();
-};
-
-struct Unkov002_020ebf08 {
-    /* 000 */ u8 pad_00[0xa1c];
-    /* a1c */ s32 mUnk_a1c;
-    /* a20 */ s32 mUnk_a20;
 };
 
 struct Unkov002_0210575c {

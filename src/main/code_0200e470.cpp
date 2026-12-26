@@ -39,6 +39,7 @@
 #include "code_02076810.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
+#include "ov002/code_020d6408_types.h"
 
 CActorDataManage::~CActorDataManage() {
     func_0200e588((struct Unk0200e724Z *) this);
@@ -130,7 +131,7 @@ struct Unk02010668_6 {
     /* 2c */ struct Unk02010668_6 *mUnk_2c;
 };
 
-struct Unk02010668_6 *func_0200e61c(Unkov003_0211e4dc *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02010668_6 *v1 __attribute__((aligned(4)));
     u32 v2;
     struct Unk02010668_6 **v3;

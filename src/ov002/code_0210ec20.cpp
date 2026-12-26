@@ -60,11 +60,11 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     if (l != NULL) {
         struct Unk02010668 *r1 =
-            (struct Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov002_021260f0, 0x8a4, -1, 5);
+            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a4, -1, 5);
         struct Unk02010668 *r2 =
-            (struct Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov002_021260f0, 0x8a5, -1, 5);
+            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a5, -1, 5);
         struct Unk02010668 *r3 =
-            (struct Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov002_021260f0, 0x8a6, -1, 5);
+            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
             func_0204c1e4((struct Unk0204c1e4 *) mUnk_2434);

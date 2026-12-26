@@ -4,15 +4,12 @@
 #include "main/code_020422a4.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f489cY;
-struct Unkov002_020f489cZ;
 struct Unkov002_020f49a0W;
 struct Unkov002_020f49a0X;
 struct Unkov002_020f49a0Y;
 struct Unkov002_020f49a0Z;
 struct Unkov002_020f4a64Y;
 struct Unkov002_020f4a64Z;
-struct Unkov002_020f4cccZ;
 
 class UnkStruct_020f51d0 : public CFieldTargetObject {
 public:
@@ -20,23 +17,6 @@ public:
 
     /* 924 */ u8 pad_924[0x4];
     /* 928 */ s32 mUnk_928;
-};
-
-struct Unkov002_020f489cY {
-    /* 000 */ struct Unkov002_020f489cZ *mUnk_00;
-    /* 004 */ s32 pad_04[533];
-    /* 858 */ s32 mUnk_858;
-};
-
-struct Unkov002_020f489cZ {
-    /* 00 */ s32 pad_00[33];
-    /* 84 */ s32 (*mUnk_84)(...);
-    /* 88 */ s32 (*mUnk_88)(...);
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 pad_90[16];
-    /* d0 */ s32 (*mUnk_d0)(...);
-    /* d4 */ s32 pad_d4[9];
-    /* f8 */ s32 (*mUnk_f8)(...);
 };
 
 struct Unkov002_020f49a0W {
@@ -83,11 +63,6 @@ struct Unkov002_020f4a64Z {
     /* 1c */ s32 (*mUnk_1c)(...);
     /* 20 */ s32 pad_20[26];
     /* 88 */ s32 (*mUnk_88)(...);
-};
-
-struct Unkov002_020f4cccZ {
-    /* 000 */ s32 pad_00[534];
-    /* 858 */ s32 mUnk_858;
 };
 
 void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1);

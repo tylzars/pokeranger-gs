@@ -3,41 +3,12 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-struct Unk0204f3a8X;
-struct Unk0204f3a8Y;
-struct Unk0204f3a8Z;
 class CFieldPokemon;
 struct Unkov002_020e914c;
 struct Unkov002_020f99b4Z;
 struct Unkov002_020f9f3cB;
 struct Unkov002_020f9ff8;
 struct Unkov002_020fa0f4Z;
-
-struct Unk0204f3a8X {
-    /* 000 */ s32 pad_00[236];
-    /* 3b0 */ struct Unk0204f3a8Y *mUnk_3b0;
-    /* 3b4 */ s32 mUnk_3b4;
-    /* 3b8 */ s32 mUnk_3b8;
-    /* 3bc */ s32 mUnk_3bc;
-    /* 3c0 */ s32 mUnk_3c0;
-    /* 3c4 */ s32 mUnk_3c4;
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-};
-
-struct Unk0204f3a8Y {
-    /* 00 */ struct Unk0204f3a8Z *mUnk_00;
-    /* 04 */ s32 pad_04[60];
-    /* f4 */ s32 mUnk_f4;
-    /* f8 */ s32 mUnk_f8;
-};
-
-struct Unk0204f3a8Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
 
 struct Unkov002_020f99b4Z {
     /* 000 */ s32 pad_00[503];

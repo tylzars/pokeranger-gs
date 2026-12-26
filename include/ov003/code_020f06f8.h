@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_020d0c58.h"
 
 struct Unkov003_020f0fa4Z_2;
 struct Unk020108b8_2;
@@ -13,11 +14,9 @@ struct Unkov003_020f147c;
 struct Unkov003_020f147cB;
 struct Unkov003_020f752cZ;
 struct Unkov003_020f7efc;
-struct Unkov003_020f7efcZ;
 struct Unkov003_020f8084;
 struct Unkov003_020f8508;
 struct Unkov003_020f8508C;
-struct Unkov003_0211e134;
 
 struct Unkov003_020f10d4Z {
     /* 0 */ u16 mUnk_00;
@@ -113,11 +112,6 @@ struct Unkov003_020f752cZ {
     /* 4a */ u8 mUnk_4a;
 };
 
-struct Unkov003_020f7efcZ {
-    /* 00 */ u8 pad_00[0x17];
-    /* 17 */ u8 mUnk_17;
-};
-
 struct Unkov003_020f8508C {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
@@ -134,30 +128,6 @@ struct Unkov003_020f8508 {
     /* 0250 */ struct Unkov003_020f8508C mUnk_250;
     /* 025a */ u8 pad_25a[0x29de];
     /* 2c38 */ struct Unkov003_020f7efc *mUnk_2c38;
-};
-
-struct Unkov003_0211e14c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_0211e1b8 {
-    /* 00 */ u8 pad_00[0x18];
-};
-
-struct Unkov003_0211e134 {
-    void func_ov003_020d1be4(s32 a1);
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unkov003_0211e14c mUnk_18[7];
-    /* 6c */ u8 mUnk_6c[0x18];
-    /* 84 */ struct Unkov003_0211e1b8 mUnk_84[4];
-    /* e4 */ s32 mUnk_e4;
-    /* e8 */ s32 mUnk_e8;
 };
 
 extern struct Unkov003_0211e134 data_ov003_0211e134;

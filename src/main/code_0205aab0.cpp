@@ -281,7 +281,7 @@ s32 func_0205afe4(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         v1 = a3;
     }
-    v2 = (s32) func_0200e61c((Unkov003_0211e4dc *) a2, a1, -1, v1);
+    v2 = (s32) func_0200e61c((CActorDataManage *) a2, a1, -1, v1);
     if (v2 == 0) {
         return 0;
     }

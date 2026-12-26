@@ -852,7 +852,6 @@ struct CFieldActorManage : public CActorManage {
     using CActorManage::func_v3;
     virtual void func_v3();
     CActor *func_02012dd0(u32 a);
-    CActor *func_02012de8(u32 a);
 };
 
 struct UnkStruct_020eb058 : public CFieldActorManage {
@@ -1084,7 +1083,7 @@ public:
     /* 1f34 */ s32 mUnk_1f34;
     /* 1f38 */ struct CFieldActorManage *mUnk_1f38;
     /* 1f3c */ struct UnkStruct_020ed510B *mUnk_1f3c;
-    /* 1f40 */ struct CFieldActorManage *mUnk_1f40;
+    /* 1f40 */ class CActorManage *mUnk_1f40;
     /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
     /* 1f48 */ CFieldUpper *mUnk_1f48;
     /* 1f4c */ CBinaryFile mUnk_1f4c;

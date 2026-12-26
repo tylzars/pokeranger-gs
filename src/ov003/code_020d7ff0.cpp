@@ -177,24 +177,7 @@ void CCaptureUpperResultScreen::func_ov003_020d85b4() {
                   (void *) func_0200918c((void *) &data_020aa770, (Unk02026704Y *) 0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
 }
 
-struct Unkov003_020d8628 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x239c];
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ u8 pad_23b8[0x10];
-    /* 23c8 */ u8 mUnk_23c8;
-    /* 23c9 */ u8 pad_23c9[0x63];
-    /* 242c */ s32 mUnk_242c;
-    /* 2430 */ s32 mUnk_2430;
-    /* 2434 */ u8 pad_2434[0x4];
-    /* 2438 */ struct Unkov003_020d2a30 *mUnk_2438;
-};
-
-void func_ov003_020d8628(Unkov003_020d8628 *a0) {
+void func_ov003_020d8628(CCaptureUpperResultScreen *a0) {
     s32 v1;
     s32 v2;
 
@@ -204,14 +187,14 @@ void func_ov003_020d8628(Unkov003_020d8628 *a0) {
             break;
         case 0:
             a0->mUnk_23a4 = a0->mUnk_23a4 | 8;
-            func_02016c08((Unk02016c08X_2 *) a0->mUnk_08, 0, 1);
-            ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8360();
-            func_02016d6c((Unk02016c84Y *) a0->mUnk_08, 0, 4, 0);
-            func_02016d6c((Unk02016c84Y *) a0->mUnk_08, 0, 2, 0);
-            func_02016d6c((Unk02016c84Y *) a0->mUnk_08, 0, 3, 0);
-            ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8ee0();
+            func_02016c08((Unk02016c08X_2 *) &a0->mUnk_08, 0, 1);
+            a0->func_ov003_020d8360();
+            func_02016d6c((Unk02016c84Y *) &a0->mUnk_08, 0, 4, 0);
+            func_02016d6c((Unk02016c84Y *) &a0->mUnk_08, 0, 2, 0);
+            func_02016d6c((Unk02016c84Y *) &a0->mUnk_08, 0, 3, 0);
+            a0->func_ov003_020d8ee0();
             a0->mUnk_2430 = a0->mUnk_242c;
-            ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8f48();
+            a0->func_ov003_020d8f48();
             a0->mUnk_23a4 = a0->mUnk_23a4 | 1;
             func_ov003_020d41c8((Unkov003_020d41c8Z *) a0->mUnk_2438, 1);
             a0->mUnk_23ac = 1;

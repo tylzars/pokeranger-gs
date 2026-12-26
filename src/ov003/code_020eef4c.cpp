@@ -109,29 +109,19 @@ void CCapturePokemon::func_v26() {
     a0->mUnk_3ff4 = (UnkStruct_020b617c *) (&data_020b617c);
 }
 
-struct Unkov003_020ef3d0 {
-    /* 0000 */ u8 pad_00[0x28c];
-    /* 028c */ class CCapturePokemonScriptManage mUnk_28c;
-    /* 0294 */ u8 pad_294[0x488];
-    /* 071c */ s32 mUnk_71c;
-    /* 0720 */ u8 pad_720[0x2518];
-    /* 2c38 */ s32 mUnk_2c38;
-};
-
 void CCapturePokemon::func_v27() {
-    struct Unkov003_020ef3d0 *a0 = (Unkov003_020ef3d0 *) this;
-    s32 v1;
-    s32 v2;
+    void *v1;
+    Unkov003_020f8084 *v2;
 
-    v1 = a0->mUnk_71c;
+    v1 = mUnk_71c;
     if (v1 != 0) {
         func_0200119c((void *) v1);
-        a0->mUnk_71c = 0;
+        mUnk_71c = 0;
     }
-    ((CCapturePokemonScriptManage *) &a0->mUnk_28c)->func_ov003_020f7ae0();
-    v2 = a0->mUnk_2c38;
+    ((CCapturePokemonScriptManage *) &mUnk_28c)->func_ov003_020f7ae0();
+    v2 = mUnk_2c38;
     if (v2 != 0) {
         func_ov003_020f8188((Unkov003_020f8188 *) v2);
     }
-    a0->mUnk_2c38 = 0;
+    mUnk_2c38 = 0;
 }

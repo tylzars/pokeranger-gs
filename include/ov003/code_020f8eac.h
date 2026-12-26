@@ -15,11 +15,7 @@ struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;
 struct Unkov003_020d2284;
-struct Unkov003_020f91e0;
-struct Unkov003_020f9210;
-struct Unkov003_020f9224;
 struct Unkov003_020f8eacT;
-struct Unkov003_020f953cX;
 struct Unkov003_020f953cY;
 
 class CCaptureBeforeState : public CCaptureState, public CActorManage, public CDrawable {
@@ -43,30 +39,6 @@ public:
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
-};
-
-struct Unkov003_020f9210 {
-    /* 000 */ u8 pad_00[0x258];
-    /* 258 */ u8 mUnk_258;
-    /* 259 */ u8 mUnk_259;
-    /* 25a */ u8 mUnk_25a;
-};
-
-struct Unkov003_020f9224 {
-    /* 000 */ u8 pad_00[0x258];
-    /* 258 */ u8 mUnk_258;
-    /* 259 */ u8 mUnk_259;
-    /* 25a */ u8 mUnk_25a;
-};
-
-struct Unkov003_020f953cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
 };
 
 struct Unkov003_020f953cY {

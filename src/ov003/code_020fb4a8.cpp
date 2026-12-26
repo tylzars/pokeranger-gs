@@ -378,7 +378,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
         }
     }
     v6 = &data_ov003_0211e4dc;
-    v7 = (s32) func_0200e61c((Unkov003_0211e4dc *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
+    v7 = (s32) func_0200e61c((CActorDataManage *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
         func_0200e920((Unk0200e724Z *) v6, (Unk0200e61cZ *) v7);
     }

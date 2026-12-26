@@ -5,10 +5,6 @@
 
 class CActor;
 
-struct Unkov002_020f5808Z;
-struct Unkov002_020f5cdcZ;
-struct Unkov002_020f61b8Z;
-
 class CFieldTargetObjectTreasureEffect : private CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureEffect();
@@ -57,25 +53,6 @@ public:
     /* 930 */ u8 pad_930[0x4];
     /* 934 */ struct Unk020031ac mUnk_934;
     /* 93c */ s32 mUnk_93c;
-};
-
-struct Unkov002_020f5808Z {
-    /* 000 */ s32 pad_00[534];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 pad_85c[51];
-    /* 928 */ s32 mUnk_928;
-};
-
-struct Unkov002_020f5cdcZ {
-    /* 000 */ s32 pad_00[534];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 pad_85c[52];
-    /* 92c */ s32 mUnk_92c;
-};
-
-struct Unkov002_020f61b8Z {
-    /* 000 */ s32 pad_00[534];
-    /* 858 */ s32 mUnk_858;
 };
 
 s32 func_ov002_020f5544(CActor *a0);

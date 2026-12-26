@@ -92,7 +92,7 @@ void func_ov003_020eaf6c(struct Unkov003_020ea56cV *a0) {
 }
 
 struct Unkov003_0211e230_34 {
-    /* 00 */ struct Unkov003_020df7d4Y *mUnk_00[4];
+    /* 00 */ CCapturePlayer *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u16 mUnk_18;
@@ -147,7 +147,7 @@ s32 func_ov003_020eb088(struct Unkov003_020ea56cV *a0) {
     CPokemonSkill *v3;
     s32 v4;
     struct Unkov003_0211e230_34 *v5;
-    struct Unkov003_020df7d4Y *v6;
+    CCapturePlayer *v6;
     s32 v7;
 
     v1 = a0->mUnk_4f8;

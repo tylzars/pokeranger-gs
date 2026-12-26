@@ -1,3 +1,4 @@
+#include "ov003/code_020dca10.h"
 #include "ov003/code_020e6dfc.h"
 #include "ov003/code_020e71e0.h"
 #include "g3_inlines.h"
@@ -98,12 +99,12 @@ void func_ov003_020e6f5c(Unkov003_020e6f5c_14 *a0, Unk02010668 *a1) {
     a0->mUnk_140 = 0x801;
 }
 
-void func_ov003_020e6f9c(Unkov003_020e6f5c *a0, s32 a1) {
+void func_ov003_020e6f9c(UnkStruct_020dce30 *a0, s32 a1) {
     a0->mUnk_0c = a1;
-    a0->mUnk_179 = a1;
+    a0->mUnk_10.mUnk_148.mUnk_21 = a1;
 }
 
-void func_ov003_020e6fa8(Unkov003_020e6f5c *a0, s32 a1, s32 a2) {
+void func_ov003_020e6fa8(UnkStruct_020dce30 *a0, s32 a1, s32 a2) {
     a0->mUnk_04 = a1;
     a0->mUnk_08 = a2;
 }

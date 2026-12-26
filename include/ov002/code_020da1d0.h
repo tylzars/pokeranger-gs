@@ -8,12 +8,10 @@
 #include "main/code_02013b3c.h"
 
 struct Unkov002_020dad98;
-struct Unkov002_021260e0_21;
+class CFieldContext;
 struct UnkStruct_020dad98;
 struct Unk01ff8050B;
 struct Unk020291bcB;
-struct Unkov002_020d4140_117;
-struct Unkov002_020da304Z;
 struct Unkov002_020d94d0;
 struct Unkov002_020db5b4Y;
 
@@ -33,16 +31,6 @@ public:
     virtual s32 func_v8();
 };
 
-struct Unkov002_020d4140_117 {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov002_020da304Z {
-    /* 0000 */ s32 pad_00[2162];
-    /* 21c8 */ s32 mUnk_21c8;
-};
-
 struct Unkov002_020da370B {
     /* 000 */ u8 pad_00[0x864];
 };
@@ -54,8 +42,8 @@ struct Unkov002_020da370 {
     /* 2358 */ u8 mUnk_2358;
 };
 
-void func_ov002_020da1d0(struct Unkov002_021260e0_21 *a0);
-void func_ov002_020da258(struct Unkov002_021260e0_21 *a0);
+void func_ov002_020da1d0(CFieldContext *a0);
+void func_ov002_020da258(CFieldContext *a0);
 s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 
@@ -87,21 +75,10 @@ inline CFieldContext::~CFieldContext() {
 #include "ov002/code_020d3a54.h"
 
 struct Unk02012e70;
-struct Unk0205ae88Z;
 struct Unkov002_020d8568Z;
-struct Unkov002_020db044Y;
-struct Unkov002_020db044Z;
-struct Unkov002_020db114Y;
-struct Unkov002_020db114Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020db5b4Z;
 struct Unkov002_020dfaa8Y;
-struct Unkov002_02115a64B;
-
-struct Unk0205ae88Z {
-    /* 0000 */ u8 pad_00[0x2d3a];
-    /* 2d3a */ u8 mUnk_2d3a;
-};
 
 struct Unk020daeacA {
     /* 00 */ u8 pad_00[0x8];
@@ -137,26 +114,6 @@ public:
     virtual void func_v4(CFieldContext *a1);
 
     /* 8 */ CFieldPlayerControl mUnk_08;
-};
-
-struct Unkov002_020db044Y {
-    /* 0 */ struct Unkov002_020db044Z *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_020db044Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (*mUnk_08)(...);
-};
-
-struct Unkov002_020db114Y {
-    /* 0 */ struct Unkov002_020db114Z *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_020db114Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 (*mUnk_0c)(...);
 };
 
 struct Unkov002_020db5b4Y {

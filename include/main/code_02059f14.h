@@ -6,7 +6,6 @@ struct Unk020b617c_3;
 struct Unk01ff8050B;
 struct Unk0205a38cZ;
 struct Unk0205a3a4Z;
-struct Unk0205a3b0Y;
 struct CPlayerGauge;
 struct Unk0205a7c0Z;
 struct Unk0205a828;

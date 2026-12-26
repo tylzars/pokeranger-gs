@@ -86,7 +86,7 @@ struct Unkov003_020f7efc;
 struct Unkov003_020fd768C;
 struct Unkov003_021007a8;
 struct Unkov003_02100998;
-struct Unkov003_0210a16c;
+class CSkyActor;
 struct Unkov003_0210dfd4;
 struct Unkov003_0210dfd4D;
 struct Unkov003_0211e4dc;
@@ -264,7 +264,7 @@ public:
     /* 72 */ u16 mUnk_72;
     /* 74 */ u16 mUnk_74;
     /* 76 */ u16 mUnk_76;
-    /* 78 */ struct Unkov003_0210a16c *mUnk_78;
+    /* 78 */ class CSkyActor *mUnk_78;
 };
 
 class UnkStruct_02023088 : public UnkStruct_02023088B {
@@ -480,7 +480,7 @@ public:
     void func_02028820(s32 a1, s32 a2);
     void func_020288e4(struct Unk02026704Y *a1, s32 a2);
     s32 func_02028af4(s32 a1, s32 a2);
-    void func_02028b70(s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5);
+    void func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
     void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02028e3c(s32 a1);
     s32 func_02023608(s32 a1, s32 a2);

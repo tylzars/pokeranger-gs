@@ -436,7 +436,7 @@ s32 func_ov003_020e26e8(Unkov003_020e26e8Z *a0, s32 a1) {
     return v2;
 }
 
-void func_ov003_020e2784(Unkov003_020dd790 *a0) {
+void func_ov003_020e2784(CCapturePlayer *a0) {
     CActor *v1;
 
     ((CCapturePlayer *) a0)->func_ov003_020e2d90(0x175);

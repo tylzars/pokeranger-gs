@@ -6,14 +6,8 @@
 struct Unk01ff8050B;
 struct Unk0200e61cY;
 class CSkyActorIcon;
-struct Unkov003_0210aaecB;
 struct Unkov003_02111e08B;
 struct Unkov003_02122df4;
-
-struct Unkov003_0210aaecB {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ u8 pad_04[0x254];
-};
 
 class CSkyActorIcon {
 public:

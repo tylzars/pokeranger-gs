@@ -68,7 +68,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 }
                 if (mUnk_159 == 1 && b != 0) {
                     mUnk_44bc->func_0205a2a8(func_v2(), 1);
-                    mUnk_e0 = 1;
+                    mUnk_98.mUnk_48 = 1;
                     mUnk_8c = 0;
                     if (mUnk_33b0 != 0) {
                         mUnk_33b0->mUnk_17fc |= 2;
@@ -158,8 +158,8 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020ec748((struct Unkov003_020ead48_4 *) mUnk_33ac, (struct Unkov003_020ead48_4 *) b, c);
             if (func_ov003_020d40cc(mUnk_44c8) != 0) {
                 func_ov003_020e0990();
-                if (mUnk_e9 == 1) {
-                    mUnk_e9 = 2;
+                if (mUnk_98.mUnk_51 == 1) {
+                    mUnk_98.mUnk_51 = 2;
                 }
             }
             func_ov003_020e2d90(0x124);

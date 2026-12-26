@@ -49,7 +49,6 @@ public:
     virtual void func_v5(struct Unk01ff8050B **a1);
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
-    s32 func_02012de8(s32 a1);
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

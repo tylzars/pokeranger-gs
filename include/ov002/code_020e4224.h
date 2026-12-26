@@ -142,25 +142,6 @@ struct Unkov003_02113da0_9 {
     /* 428 */ s32 mUnk_428;
 };
 
-struct Unk020020a4_9 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ struct Unk020a1e78 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk020a1e78 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk02018574 *mUnk_38;
-    /* 3c */ struct Unkov003_02113da0_9 mUnk_3c;
-};
-
 extern struct Unkov002_020e4224Z data_ov002_02121444[];
 
 struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0);

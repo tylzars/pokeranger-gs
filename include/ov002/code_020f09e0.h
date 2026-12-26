@@ -3,10 +3,6 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f0db4Z;
-struct Unkov002_020f0e54Z;
-struct Unkov002_020f0f04Z;
-
 class CFieldTargetObjectFallRock : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallRock();
@@ -67,24 +63,6 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 
     /* 924 */ s32 mUnk_924;
-};
-
-struct Unkov002_020f0db4Z {
-    /* 000 */ s32 pad_00[586];
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-    /* 930 */ s32 mUnk_930;
-};
-
-struct Unkov002_020f0e54Z {
-    /* 000 */ s32 pad_00[587];
-    /* 92c */ s32 mUnk_92c;
-};
-
-struct Unkov002_020f0f04Z {
-    /* 000 */ s32 pad_00[587];
-    /* 92c */ s32 mUnk_92c;
-    /* 930 */ s32 mUnk_930;
 };
 
 struct Unkov002_020eef28;

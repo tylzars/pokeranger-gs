@@ -32,9 +32,9 @@ struct Unkov002_020d9e58Y {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov002_020d9e58(Unkov002_021260e0 *a0, struct Unkov002_020d9e58Y a1) {
+s32 func_ov002_020d9e58(CFieldContext *a0, struct Unkov002_020d9e58Y a1) {
     s32 top = a1.mUnk_04;
-    if (a0->mUnk_2fc.mUnk_1fbe == 1) {
+    if (a0->mUnk_22ba == 1) {
         Unk020031ac pos = *((CActor *) a0->mUnk_128)->func_v11();
         pos.mUnk_04 -= 0xc000;
         s32 dist = func_02003108(a1.mUnk_00 - pos.mUnk_00, top - pos.mUnk_04);
@@ -293,7 +293,7 @@ void CFieldTargetObject::func_v7() {
 }
 
 s32 CFieldContext::func_ov002_020da0e0() {
-    CFieldActorManage *v1;
+    CActorManage *v1;
 
     v1 = mUnk_1f40;
     return !v1 ? 1 : v1->mUnk_0c;

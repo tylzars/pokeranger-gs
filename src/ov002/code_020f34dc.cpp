@@ -23,19 +23,6 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_02023108.h"
 
-struct RPoint_150 {
-    s32 x, y;
-};
-struct RRect_150 {
-    s32 x, y, w, h;
-    BOOL has(RPoint_150 *p) {
-        if (p->x >= x && p->x < x + w && p->y >= y && p->y < y + h) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};
-
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
 
 void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
@@ -154,7 +141,3 @@ void CFieldTargetObjectThrowRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a
 }
 
 CFieldTargetObjectThrowRock::~CFieldTargetObjectThrowRock() {}
-
-struct R39b0 {
-    s32 x, y, w, h;
-};

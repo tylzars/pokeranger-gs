@@ -96,13 +96,13 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
 
     v1 = &data_ov003_0211e4dc;
     if (mUnk_00 < 3) {
-        mUnk_44.func_02010668(func_0200e61c((Unkov003_0211e4dc *) v1, 0x18f3, 7, 0x45), 0);
+        mUnk_44.func_02010668(func_0200e61c(v1, 0x18f3, 7, 0x45), 0);
         v2 = &mUnk_44;
         v2->func_v6();
         v3 = &mUnk_44;
         v3->func_v5(1 << mUnk_00, 1);
     } else {
-        mUnk_44.func_02010668(func_0200e61c((Unkov003_0211e4dc *) v1, 0x100016d, 3, 0x45), 0);
+        mUnk_44.func_02010668(func_0200e61c(v1, 0x100016d, 3, 0x45), 0);
         v4 = &mUnk_44;
         v4->func_v6();
         v5 = &mUnk_44;
@@ -110,7 +110,7 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
     }
     mUnk_44.mUnk_128 = 1;
     mUnk_44.mUnk_130 = 0x849;
-    func_0200e61c((Unkov003_0211e4dc *) v1, 0x18f9, 0x3ff, 0x65);
+    func_0200e61c(v1, 0x18f9, 0x3ff, 0x65);
     UnkStruct_ov003_020ee51c *v6 = mUnk_794;
     v7 = 0;
     do {

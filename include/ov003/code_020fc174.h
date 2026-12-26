@@ -5,8 +5,10 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 struct Unkov003_020fc130;
-struct Unkov003_020fc6b8W;
+class CCaptureCheckReleaseState;
 struct CG2DCell;
+struct Unk0200b874;
+struct Unkov003_020fc6b8W;
 class CCaptureContext;
 struct Unkov003_020d2284;
 struct Unkov003_020f92a4Y;
@@ -136,5 +138,5 @@ struct Unkov003_020fd260 {
 extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 
-s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0);
+s32 func_ov003_020fc6b8(CCaptureCheckReleaseState *a0);
 void func_ov003_020fcbec(CCaptureIntrusionState *a0);

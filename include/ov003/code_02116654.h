@@ -9,7 +9,6 @@
 
 struct Unkov003_020d2284;
 struct Unkov003_0211db2cB;
-struct Unkov003_020e94d4X;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e94d4Z;
 struct Unkov003_0210beb8;
@@ -25,7 +24,7 @@ class CSkyCaptureContext : public CCaptureContext {
 public:
     CSkyCaptureContext() : mUnk_204(0) {}
     virtual ~CSkyCaptureContext();
-    virtual void Init(s32 a1);
+    virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void func_v5(s32 a1);
     virtual void func_v8();
@@ -37,14 +36,6 @@ public:
     /* 208 */ struct Unkov003_0211db2cB mUnk_208[32];
     /* 388 */ CSkyRatiButton mUnk_388;
     /* 564 */ CActorDataManage mUnk_564;
-};
-
-struct Unkov003_020e94d4X {
-    /* 000 */ s32 pad_00[775];
-    /* c1c */ struct Unkov003_020e94d4Y *mUnk_c1c[15];
-    /* c58 */ s32 mUnk_c58;
-    /* c5c */ s32 pad_c5c[3];
-    /* c68 */ s32 mUnk_c68;
 };
 
 struct Unkov003_020e94d4Y {

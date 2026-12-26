@@ -15,7 +15,6 @@ class CCaptureDeltaLine;
 struct Unkov003_020e7934C;
 struct Unkov003_020e7934G;
 struct Unkov003_020e7934Z;
-struct Unkov003_020e7fa8;
 
 struct Unk020031ac;
 struct Unkov003_020e8028Z {
@@ -73,10 +72,6 @@ struct Unkov003_020e7934G {
 struct Unkov003_020e7934Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov003_020e7fa8 {
-    virtual void func_v0();
 };
 
 void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0);

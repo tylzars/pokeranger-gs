@@ -21,7 +21,7 @@ struct Unk0202a830;
 struct Unkov003_02102004;
 struct Unkov003_02102248;
 
-struct Unkov003_020f360cV;
+class CCapturePokemon;
 struct Unkov003_020f360cZ;
 class CCapturePokemonState;
 struct Unkov003_0210f230_3;

@@ -50,6 +50,7 @@
 #include "ov002/code_020e9be0.h"
 #include "ov002/code_020e18b4.h"
 #include "main/code_0205c000.h"
+#include "ov002/code_020d6408_types.h"
 
 void CFieldAuthoringEventState::func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2) {
     s32 v1;
@@ -161,15 +162,10 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
 
 CFieldToSignState::CFieldToSignState() {}
 
-struct Unkov002_020e3040Z {
-    /* 00 */ s32 pad_00[35];
-    /* 8c */ s32 (*mUnk_8c)(...);
-};
-
 void CFieldToSignState::func_v0(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     CFieldUpper *v1;
-    struct Unkov002_020e3040Z **v2;
+    CFieldPlayer **v2;
 
     mUnk_04 = 0;
     mUnk_08 = 0;
@@ -182,17 +178,12 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     v1 = a1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
-    v2 = (Unkov002_020e3040Z **) (a1->func_v11(-1));
+    v2 = (CFieldPlayer **) (a1->func_v11(-1));
     ((CFieldPlayer *) v2)->func_v35();
 }
 
-struct Unkov002_020e30ecB {
-    /* 00 */ u8 pad_00[0x50];
-    /* 50 */ s32 (*mUnk_50)(...);
-};
-
 void CFieldToSignState::func_v4(CFieldContext *param_1) {
-    struct Unkov002_020e30ecB **a1 = (struct Unkov002_020e30ecB **) param_1;
+    CFieldContext **a1 = (CFieldContext **) param_1;
     data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
@@ -249,7 +240,7 @@ void CFieldMenuState::func_v0(CFieldContext *param_1) {
 }
 
 void CFieldMenuState::func_v4(CFieldContext *param_1) {
-    struct Unkov002_020e30ecB **a1 = (struct Unkov002_020e30ecB **) param_1;
+    CFieldContext **a1 = (CFieldContext **) param_1;
     data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
@@ -337,7 +328,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
     v2 = func_0205f364(data_020bd3f4, v1);
     data_020bd32c.func_0205c310();
-    ((CFieldContext *) a1)->func_ov002_020d832c(v1);
+    a1->func_ov002_020d832c(v1);
     data_020aa2d4->func_02002960(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf((char *) sp4, (const char *) data_ov002_02121368, v2->mUnk_08);
     func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) sp4, 1, 0);
@@ -476,7 +467,7 @@ struct Unkov002_02126138B_2 {
 };
 
 void CFieldChargeState::func_v4(CFieldContext *param_1) {
-    CFieldContext *a1 = (CFieldContext *) param_1;
+    CFieldContext *a1 = param_1;
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
     s32 v3;

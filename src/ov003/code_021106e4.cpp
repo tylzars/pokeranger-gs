@@ -397,25 +397,7 @@ void func_ov003_02110e2c(CSkyEnemyObject *a0) {
     a0->mUnk_20c = v7;
 }
 
-struct Unkov003_02110f5cZ;
-
-struct Unkov003_02110f5cY {
-    /* 000 */ struct Unkov003_02110f5cZ *mUnk_00;
-    /* 004 */ s32 pad_04[75];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 pad_134[2];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 pad_140[39];
-    /* 1dc */ u8 mUnk_1dc[0xc];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[16];
-    /* 22c */ s32 mUnk_22c;
-    /* 230 */ s32 pad_230[10];
-    /* 258 */ u8 mUnk_258[0x544];
-    /* 79c */ s32 mUnk_79c;
-};
-
-void func_ov003_02110f5c(Unkov003_02110f5cY *a0) {
+void func_ov003_02110f5c(CSkyEnemyObject *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -431,11 +413,11 @@ void func_ov003_02110f5c(Unkov003_02110f5cY *a0) {
     struct Unkov003_021106e4Y sp8;
     struct Unkov003_021106e4Y sp0;
 
-    a0->mUnk_22c = ((CSkyActor *) a0)->func_ov003_0210a67c((Unkov003_0210a67cY *) a0->mUnk_1dc);
+    a0->mUnk_22c = ((CSkyActor *) a0)->func_ov003_0210a67c((Unkov003_0210a67cY *) &a0->mUnk_1dc);
     if ((a0->mUnk_1e8 & 0x2000000) == 0) {
         return;
     }
-    a0->mUnk_79c = ((CSkyEnemyObject *) a0)->func_ov003_0210a658((Unkov003_0210a658Y *) a0->mUnk_1dc);
+    a0->mUnk_79c = a0->func_ov003_0210a658((Unkov003_0210a658Y *) &a0->mUnk_1dc);
     if (data_ov003_02123148->mUnk_2250 == 0) {
         v2 = a0->mUnk_79c >> 0xc;
         if (a0->mUnk_79c < 0) {
@@ -469,14 +451,14 @@ void func_ov003_02110f5c(Unkov003_02110f5cY *a0) {
         v8 = a0->mUnk_1e8;
         if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
             ((CSkyActor *) a0)->func_ov003_0210a704();
-            v9 = (Unkov003_021106e4Y *) (((CSkyEnemyObject *) a0)->func_v11());
+            v9 = (Unkov003_021106e4Y *) (a0->func_v11());
             v10 = v9->mUnk_04;
             sp8.mUnk_00 = v9->mUnk_00;
             sp8.mUnk_04 = v10;
             data_020b6468.func_02025d04(0xfb, &sp8, 0);
             data_020b6468.func_02025d04(0xfc, &sp8, 0);
             data_020b6468.func_02025d04(0xfa, &sp8, 0);
-            v11 = ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_1dc);
+            v11 = ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) &a0->mUnk_1dc);
             sp0.mUnk_00 = v11;
             sp0.mUnk_04 = v11;
             data_020b6468.func_02025ef8(0xfb, (Unk0202bd34B *) &sp0, 0);
@@ -486,7 +468,7 @@ void func_ov003_02110f5c(Unkov003_02110f5cY *a0) {
             data_020b6468.func_02025fc4(0xfb, v12, 0);
             data_020b6468.func_02025fc4(0xfc, v12, 0);
             data_020b6468.func_02025fc4(0xfa, v12, 0);
-            v13 = ((CSkyEnemyObject *) a0)->func_v21();
+            v13 = a0->func_v21();
             data_020b6468.func_020260d0(0xfb, v13 + 1, 0);
             data_020b6468.func_020260d0(0xfc, v13 + 1, 0);
             data_020b6468.func_020260d0(0xfa, v13 + 1, 0);
@@ -494,7 +476,7 @@ void func_ov003_02110f5c(Unkov003_02110f5cY *a0) {
     } else {
         a0->mUnk_130 = 0xc00 - (a0->mUnk_79c >> 0xc);
     }
-    ((CSkyActorIcon *) a0->mUnk_258)->func_ov003_0210b3c4(((CSkyEnemyObject *) a0)->func_v21() + 1);
+    ((CSkyActorIcon *) &a0->mUnk_258)->func_ov003_0210b3c4(a0->func_v21() + 1);
 }
 
 void CSkyEnemyObject::func_v3() {
@@ -551,7 +533,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Unkov003_0210414cZ *a1, s32 a2, s32 a3
     }
     Unk020031ac d;
 
-    func_ov003_0210a74c((Unkov003_0210a74cY *) this, (Unkov003_0210a74cX *) &b, (Unkov003_0210a74cX *) &d);
+    func_ov003_0210a74c(this, (Unkov003_0210a74cX *) &b, (Unkov003_0210a74cX *) &d);
     func_ov003_02111e4c((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c, d, *(Unk020031ac *) a1,
-                        ((CSkyActor *) this)->func_ov003_0210a67c((Unkov003_0210a67cY *) &mUnk_1dc), a3);
+                        (this)->func_ov003_0210a67c((Unkov003_0210a67cY *) &mUnk_1dc), a3);
 }

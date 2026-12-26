@@ -529,8 +529,7 @@ void func_ov003_020f7694(CCapturePokemon *t) {
     func_ov003_020f7b88(&t->mUnk_28c, 0, t->mUnk_6e0);
     for (s32 j = 0; j < 4; j++) {
         if (t->mUnk_248->mUnk_18[j] != 0) {
-            func_ov003_020d1a14((Unkov003_020d18d8 *) &data_ov003_0211e134.mUnk_84[j],
-                                ((Unkov003_020d1a14 **) t->mUnk_2c38->mUnk_18)[j]);
+            func_ov003_020d1a14(&data_ov003_0211e134.mUnk_84[j], ((Unkov003_020d1a14 **) t->mUnk_2c38->mUnk_18)[j]);
         }
     }
 }

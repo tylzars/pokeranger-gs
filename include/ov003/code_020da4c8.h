@@ -5,7 +5,6 @@
 #include "ov003/code_020d18d8.h"
 
 struct Unkov003_020daef8X;
-struct Unk02052d68A;
 class CCapturePichuSupport;
 struct Unkov003_020daff8W;
 struct Unkov003_020daff8X;

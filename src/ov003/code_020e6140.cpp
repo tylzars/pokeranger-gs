@@ -26,7 +26,7 @@
 #include "unk_virtuals.h"
 
 struct Unkov003_0211e230_10 {
-    /* 00 */ struct Unkov003_020de054 *mUnk_00[4];
+    /* 00 */ CCapturePlayer *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u16 mUnk_18;
@@ -468,13 +468,13 @@ void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     ((UnkVirtuals *) a1)->func_v0();
 }
 
-void func_ov003_020e6d94(u8 *a0) {
+void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0) {
     s32 v1;
 
-    *(s32 *) ((u8 *) a0 + 4) = 0x801;
-    *(u16 *) ((u8 *) a0 + 0x1c) += 0x800;
-    *(s32 *) ((u8 *) a0 + 0x14) = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 2];
-    v1 = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 2 + 1];
-    *(s32 *) ((u8 *) a0 + 0x18) = v1;
+    a0->mUnk_04 = 0x801;
+    a0->mUnk_1c += 0x800;
+    a0->mUnk_14 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2];
+    v1 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2 + 1];
+    a0->mUnk_18 = v1;
     ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &FX_SinCosTable_));
 }

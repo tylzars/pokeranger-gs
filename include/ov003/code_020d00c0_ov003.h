@@ -15,14 +15,12 @@ struct Unk020b7c7c;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;
-struct Unkov003_020d0bac;
 struct Unkov003_020d0bac_3;
 struct Unkov003_020d2284;
 struct Unkov003_020d32dcZ;
 struct Unkov003_020e1c74;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
-struct Unkov003_0211dde0B;
 struct Unkov003_0211de30;
 
 struct Unk0200bb78B {
@@ -106,7 +104,7 @@ public:
     BOOL func_ov003_020d4088();
     BOOL func_ov003_020d40cc();
     virtual ~CCaptureContext();
-    virtual void Init(s32 a1);
+    virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void func_v4();
     virtual void func_v5(s32 a1);
@@ -170,7 +168,7 @@ public:
     /* 04d */ u8 mUnk_4d;
     /* 04e */ u8 mUnk_4e;
     /* 04f */ u8 mUnk_4f;
-    /* 050 */ s32 mUnk_50;
+    /* 050 */ struct Unk01ff8050B **mUnk_50;
     /* 054 */ struct Unkov003_020f8eacT *mUnk_54;
     /* 058 */ s32 mUnk_58;
     /* 05c */ u16 mUnk_5c;
@@ -195,28 +193,6 @@ public:
     /* 0c8 */ s32 mUnk_c8;
     /* 0cc */ CCaptureBG mUnk_cc;
     /* 200 */ s32 mUnk_200;
-};
-
-struct Unkov003_020d0bac {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x1a];
-    /* 2e */ u8 mUnk_2e;
-};
-
-struct Unkov003_0211dde0B {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x11];
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u8 pad_2e[0x21];
-    /* 4f */ u8 mUnk_4f;
 };
 
 struct Unkov003_0211de30B {

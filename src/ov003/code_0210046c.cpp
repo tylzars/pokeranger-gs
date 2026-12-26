@@ -1,3 +1,4 @@
+#include "ov003/code_0210eac0.h"
 #include "ov003/code_0210046c.h"
 #include "code_0207178c.h"
 #include "code_02071fe8.h"
@@ -276,12 +277,6 @@ struct Unkov003_02100a38Y {
     /* 04 */ s32 pad_04[1];
 };
 
-struct Unkov003_02100a38X;
-
-struct Unkov003_02100a38W;
-
-struct Unkov003_02100a38V;
-
 struct Unkov003_02100a38U {
     /* 0000 */ struct Unkov003_02100a38Y mUnk_00[83];
     /* 0298 */ u8 mUnk_298[0xa68];
@@ -291,9 +286,9 @@ struct Unkov003_02100a38U {
     /* 0e48 */ s32 mUnk_e48;
     /* 0e4c */ s32 mUnk_e4c;
     /* 0e50 */ s32 mUnk_e50;
-    /* 0e54 */ struct Unkov003_02100a38X **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02100a38W **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02100a38V **mUnk_e5c;
+    /* 0e54 */ CSkyEnvEffectManage *mUnk_e54;
+    /* 0e58 */ CSkyEnemyObjectManage *mUnk_e58;
+    /* 0e5c */ CSkyShotObjectManage *mUnk_e5c;
     /* 0e60 */ s32 pad_e60[1266];
     /* 2228 */ Unkov003_0211617c *mUnk_2228;
     /* 222c */ s32 mUnk_222c;
@@ -319,16 +314,16 @@ struct Unkov003_02100a38T {
     /* 11c */ s32 mUnk_11c;
 };
 
-extern struct Unkov003_02100a38X *data_ov003_02126334;
-extern struct Unkov003_02100a38W *data_ov003_021263fc;
-extern struct Unkov003_02100a38V *data_ov003_02126420;
+extern CSkyEnvEffectManage data_ov003_02126334;
+extern CSkyEnemyObjectManage data_ov003_021263fc;
+extern CSkyShotObjectManage data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
 void CSkyContext::func_v0(s32 a1) {
     struct Unkov003_02100a38U *a0 = (Unkov003_02100a38U *) this;
-    struct Unkov003_02100a38X **v1 __attribute__((aligned(4)));
-    struct Unkov003_02100a38W **v2;
-    struct Unkov003_02100a38V **v3;
+    CSkyEnvEffectManage *v1 __attribute__((aligned(4)));
+    CSkyEnemyObjectManage *v2;
+    CSkyShotObjectManage *v3;
     u32 v4;
 
     func_02065930(7, (u8 *) data_ov003_0211c9c8);
@@ -342,11 +337,11 @@ void CSkyContext::func_v0(s32 a1) {
     (*(Unkov003_02100a38U **) &data_ov003_02123148) = a0;
     func_0200e4f0((Unk0200e724Z *) a0->mUnk_e08, 0x80);
     v1 = a0->mUnk_e54;
-    ((CActorManage *) v1)->func_v3(0x80);
+    v1->func_v3(0x80);
     v2 = a0->mUnk_e58;
-    ((CActorManage *) v2)->func_v3(0x20);
+    v2->func_v3(0x20);
     v3 = a0->mUnk_e5c;
-    ((CActorManage *) v3)->func_v3(0x20);
+    v3->func_v3(0x20);
     a0->mUnk_e48 = 0x4bd;
     a0->mUnk_d00 = -1;
     a0->mUnk_e4c = -1;
@@ -379,9 +374,6 @@ void CSkyContext::func_v0(s32 a1) {
 
 void CSkyContext::func_v5() {
     Unkov003_02125534 *v1;
-    CActorManage *v2;
-    CActorManage *v3;
-    CActorManage *v4;
     CSkyUpper *v5;
     CSkyCaptureContext *v6;
     CSkyCaptureContext *v7;
@@ -391,12 +383,9 @@ void CSkyContext::func_v5() {
     if (v1) {
         v1->func_v5(this);
     }
-    v2 = (CActorManage *) mUnk_e54;
-    v2->func_02012868();
-    v3 = (CActorManage *) mUnk_e58;
-    v3->func_02012868();
-    v4 = (CActorManage *) mUnk_e5c;
-    v4->func_02012868();
+    mUnk_e54->func_02012868();
+    mUnk_e58->func_02012868();
+    mUnk_e5c->func_02012868();
     func_0200e588((Unk0200e724Z *) &mUnk_e08);
     mUnk_d24.func_ov003_0210bc7c();
     v5 = &mUnk_df4;
@@ -440,10 +429,10 @@ void CSkyContext::func_v1(s32 a1) {
             ((CActor *) &mUnk_18)->func_v2(a1);
         }
         if (mUnk_222c & 0x10) {
-            ((CActorManage *) mUnk_e58)->func_v6(a1);
+            mUnk_e58->func_v6(a1);
         }
         if (mUnk_222c & 4) {
-            ((CActorManage *) mUnk_e5c)->func_v6(a1);
+            mUnk_e5c->func_v6(a1);
         }
         if (mUnk_222c & 0x10000) {
             func_ov003_02115748(&mUnk_1f70, a1);
@@ -452,7 +441,7 @@ void CSkyContext::func_v1(s32 a1) {
             mUnk_2228->func_ov003_02116228((Unkov003_02100de4_2 *) this);
         }
         if (mUnk_222c & 0x40) {
-            ((CActorManage *) mUnk_e54)->func_v6(a1);
+            mUnk_e54->func_v6(a1);
         }
         if (mUnk_23b0) {
             mUnk_23b0->func_v5(a1);

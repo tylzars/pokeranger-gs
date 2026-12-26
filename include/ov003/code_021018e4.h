@@ -43,12 +43,14 @@ struct Unkov003_02101ba4;
 struct Unkov003_02102180;
 struct Unkov003_021021f4;
 class CSkyEnemyObject;
-struct Unkov003_0210f194;
 struct Unkov003_02102e28;
 struct Unkov003_02115bac;
 struct Unkov003_0211617c;
 struct Unkov003_02122cd8;
 struct Unkov003_02125534;
+
+class CSkyEnvEffectManage;
+class CSkyShotObjectManage;
 
 class CSkyColorFilter : public CDrawable {
 public:
@@ -142,9 +144,9 @@ public:
     /* 0e48 */ s32 mUnk_e48;
     /* 0e4c */ s32 mUnk_e4c;
     /* 0e50 */ s32 mUnk_e50;
-    /* 0e54 */ struct Unkov003_0210f194 *mUnk_e54;
+    /* 0e54 */ class CSkyEnvEffectManage *mUnk_e54;
     /* 0e58 */ class CSkyEnemyObjectManage *mUnk_e58;
-    /* 0e5c */ struct Unk01ff8050B **mUnk_e5c;
+    /* 0e5c */ class CSkyShotObjectManage *mUnk_e5c;
     /* 0e60 */ UnkStruct_02113da0 mUnk_e60;
     /* 128c */ UnkStruct_ov003_02114138 mUnk_128c;
     /* 1f70 */ struct Unkov003_02115698 mUnk_1f70;

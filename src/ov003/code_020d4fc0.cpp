@@ -1,3 +1,4 @@
+#include "ov003/code_020dd640.h"
 #include "ov003/code_020d4fc0.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d4908_ov003.h"
@@ -29,9 +30,9 @@ s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8
 
 typedef s32 (*FN)(...);
 
-static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {
+static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
     for (s32 i = 0; i < 4; i++) {
-        struct Unkov003_020dd790 *p = ((struct Unkov003_020dd790 **) data_ov003_0211e230)[i];
+        CCapturePlayer *p = ((CCapturePlayer **) data_ov003_0211e230)[i];
         if (p != 0 && p->mUnk_159 == 1) {
             return p;
         }
@@ -42,7 +43,7 @@ static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {
 void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     struct Unkov003_020d4fc0 *a0 = (struct Unkov003_020d4fc0 *) param_1;
     struct Unkov003_020d2284 *g = data_ov003_0211e224.mUnk_00;
-    struct Unkov003_020dd790 *p = func_ov003_020d4fc0_inline();
+    CCapturePlayer *p = func_ov003_020d4fc0_inline();
 
     for (s32 i = 0; i < 8; i++) {
         a0->mUnk_00[i] = 0;

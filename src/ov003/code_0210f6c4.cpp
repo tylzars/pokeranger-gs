@@ -455,8 +455,5 @@ void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
 }
 
 // non-matching: size, frame
-struct P478 {
-    s32 x, y;
-};
 
 CSkyEnemyObjectManage data_ov003_021263fc;

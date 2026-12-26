@@ -208,7 +208,7 @@ void CActor::func_ov003_020f85e4(Unkov003_0211e4dc *a1) {
     CActor *v3;
     CActor *v4;
 
-    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) a1, 0x18df, 0xff, 0x45);
+    v2 = (Unk02010668 *) func_0200e61c((CActorDataManage *) a1, 0x18df, 0xff, 0x45);
     v3 = this;
     for (v1 = 0; v1 < 2; v1++) {
         v3->func_02010668(v2, 0);
@@ -376,12 +376,6 @@ void func_ov003_020f8770(Unkov003_020f8770X *a0, Unkov003_020f8770V *a1, u16 a2)
 void func_ov003_020f88b0(Unkov003_020f8770 *a0) {
     a0->mUnk_534 = 2;
 }
-
-struct Unkov003_020f8d30Z : public Unk020031ac {
-    Unkov003_020f8d30Z(const Unk020031ac &a1) : Unk020031ac(a1) {}
-
-    /* 08 */ s32 mUnk_08;
-};
 
 struct Unkov003_0211c0b4 data_ov003_0211c0b4[10] = {
     {0x54, 4, {0xd6, 0xe, 0x1e, 0xc8, 0xe, 0}},  {0x54, 5, {0xd7, 0x14, 0x1e, 0xc8, 4, 0}},

@@ -13,11 +13,11 @@ struct Unkov003_020e4cf4_2;
 struct Unkov003_020e4cb0;
 struct Unkov003_020e498cB;
 struct Unkov003_0211e230_32;
-struct Unk0205a3b0Y;
 class CCaptureContext;
-struct Unkov003_020e45d8;
 struct Unkov003_020df7d4Y;
 struct Unkov003_020df7d4Z;
+struct Unkov003_020e45d8;
+struct Unkov003_020e45d8;
 struct Unkov003_020dfd7cZ;
 struct Unkov003_020e498cY;
 struct Unkov003_020e49e8Z;
@@ -31,21 +31,6 @@ struct Unkov003_020e4f88Z;
 struct Unkov003_020e5000Z;
 struct Unkov003_020e53e8Z;
 struct Unkov003_020e45d8;
-
-struct Unkov003_020df7d4Y {
-    /* 0000 */ struct Unkov003_020df7d4Z *mUnk_00;
-    /* 0004 */ u8 pad_04[0x155];
-    /* 0159 */ u8 mUnk_159;
-    /* 015a */ u8 pad_15a[0x4362];
-    /* 44bc */ struct Unk0205a3b0Y *mUnk_44bc;
-};
-
-struct Unkov003_020df7d4Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
 
 struct Unkov003_020dfd7cZ {
     /* 0000 */ s32 pad_00[3308];
@@ -121,18 +106,3 @@ s32 func_ov003_020e4e3c(struct Unkov003_0211e230_32 *a0);
 s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1);
 
 struct Unkov003_020de054C;
-
-struct Unkov003_020e53e0 {
-    /* 00 */ struct Unkov003_020de054C *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x3c];
-    /* 48 */ u8 mUnk_48;
-    /* 49 */ u8 pad_49[0x1];
-    /* 4a */ u16 mUnk_4a;
-    /* 4c */ u8 pad_4c[0x8];
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 pad_56[0x2];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};

@@ -7,7 +7,6 @@
 class CFieldToCaptureState;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
-struct Unkov002_020dfa70;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020dfec4Z;
 
@@ -54,11 +53,6 @@ struct Unkov002_020dfeec {
     ~Unkov002_020dfeec();
 
     /* 0 */ CFieldMapJumpState mUnk_00;
-};
-
-struct Unkov002_020dfa70 {
-    /* 0000 */ u8 pad_00[0x1f2c];
-    /* 1f2c */ s32 mUnk_1f2c;
 };
 
 struct Unkov002_020dfaccA {

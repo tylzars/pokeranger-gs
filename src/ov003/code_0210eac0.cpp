@@ -412,7 +412,7 @@ void CSkyEnvEffectManage::func_ov003_0210f150() {
     }
 }
 
-void func_ov003_0210f194(Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_0210f194(CSkyEnvEffectManage *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         a0->mUnk_38 = a1;
         a0->mUnk_3c = a2;

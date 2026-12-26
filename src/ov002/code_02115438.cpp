@@ -60,7 +60,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         c = 12;
     }
 
-    struct Unk0200e61cZ *r = (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) p, mUnk_57b8[a1], b, c);
+    struct Unk0200e61cZ *r = (struct Unk0200e61cZ *) func_0200e61c(p, mUnk_57b8[a1], b, c);
 
     if (r == NULL) {
         return 0;
@@ -174,15 +174,6 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
 
 typedef s32 (*FN)(...);
 
-struct E02115970 {
-    u8 pad_00[0x34];
-    u8 mUnk_34;
-    u8 pad_35[0xb];
-};
-struct E02115970b {
-    u8 mUnk_00[0x34];
-    u8 x[0xc];
-};
 struct D02115970 {
     u8 mUnk_00[0xc];
 };

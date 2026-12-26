@@ -12,22 +12,10 @@ class CFieldPartyNpc;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
-struct Unkov002_020e6f94W;
-struct Unkov002_020e6f94X;
 
 struct Unk02012e2cZ {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mUnk_08;
     /* c */ u8 pad_0c[0x10];
     /* 1c */ struct Unk02010668 *mUnk_1c;
-};
-
-struct Unkov002_020e6f94W {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov002_020e6f94X {
-    /* 0000 */ s32 pad_00[2001];
-    /* 1f44 */ CFieldPartyNpc *mUnk_1f44;
 };

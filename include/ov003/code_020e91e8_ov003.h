@@ -18,7 +18,6 @@ struct Unkov003_020e9580B;
 struct Unkov003_020e97c8;
 struct Unkov003_020ea56cV;
 class CPokemonSkill;
-struct Unkov003_020e94d4X;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e99d0Z;
 

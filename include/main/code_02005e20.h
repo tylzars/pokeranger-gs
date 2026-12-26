@@ -9,7 +9,6 @@
 struct Unk02005e20X;
 struct Unk02005e20Y;
 struct Unk02005fc4Z;
-struct Unk0200650cZ;
 struct Unk0200696cB;
 struct Unk0200747cB;
 struct Unk02008f0c;

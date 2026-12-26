@@ -65,13 +65,13 @@ void func_ov003_020d5610(Unkov003_020d5610 *a0) {
     func_0205afe4((Unk0205af14X *) &a0->mUnk_3a8, (s32) 0x18f9, (s32) &data_ov003_0211e4dc, (s32) 0x65);
     func_0205b4b8((Unk0205b3b4 *) &a0->mUnk_3a8, 1);
     func_0205b294((Unk0205b294 *) &a0->mUnk_3a8, 0x1001);
-    v1 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x1000163, 1, 0x45);
+    v1 = (Unk02010668 *) func_0200e61c(&data_ov003_0211e4dc, 0x1000163, 1, 0x45);
     if (v1) {
         func_02010668(a0, v1, 0);
         a0->mUnk_128 = 1;
         a0->mUnk_130 = 0x1000;
     }
-    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18f9, -1, 0x65);
+    v2 = (Unk02010668 *) func_0200e61c(&data_ov003_0211e4dc, 0x18f9, -1, 0x65);
     if (v2) {
         func_02010668(a0->mUnk_1d4, v2, 0);
         a0->mUnk_33d = 1;
@@ -451,23 +451,5 @@ u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3) {
     } while (v1 < a1);
     return a0;
 }
-
-struct S_ {
-    u8 pad_00[0x24a0];
-    class UnkStruct_020b617c *mUnk_24a0;
-    class UnkStruct_020b617c *mUnk_24a4;
-    s32 mUnk_24a8;
-    s32 mUnk_24ac;
-    s32 mUnk_24b0;
-    s32 mUnk_24b4;
-    u8 pad_24b8[8];
-    u16 mUnk_24c0[8];
-    s32 mUnk_24d0[4];
-    u8 pad_24e0[0x48];
-    u16 mUnk_2528;
-    u16 mUnk_252a;
-    u16 mUnk_252c;
-    u16 mUnk_252e;
-};
 
 CCaptureUpper data_ov003_0211e524;

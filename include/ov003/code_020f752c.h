@@ -12,8 +12,6 @@ class CPokemonSkill;
 class CCapturePokemon;
 struct Unkov003_020f0fa4_9;
 struct Unkov003_020f752c_3;
-struct Unkov003_020f7d28Y;
-struct Unkov003_020f7d28Z;
 struct Unkov003_020f7d70;
 struct Unkov003_020f7ca8;
 struct Unkov003_020f7ca8B;
@@ -35,16 +33,6 @@ struct Unkov003_020f80ccB;
 struct Unkov003_020f8140;
 struct Unkov003_020f8140B;
 struct Unkov003_020f8188;
-
-struct Unkov003_020f7d28Z {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unkov003_020f7d28Y {
-    /* 00 */ struct Unkov003_020f7d28Z mUnk_00[12];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
 
 struct Unkov003_020f7ca8B {
     /* 00 */ s32 mUnk_00;

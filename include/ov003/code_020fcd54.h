@@ -10,7 +10,6 @@ class CCaptureIntrusionState;
 class CCaptureDataChangeState;
 class CCaptureContext;
 struct Unkov003_020d2284;
-struct Unkov003_020f91e0;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
 struct Unkov003_020fd240;
@@ -31,11 +30,6 @@ public:
 
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 mUnk_0a;
-};
-
-struct Unkov003_020f91e0 {
-    /* 000 */ u8 pad_00[0x210];
-    /* 210 */ struct Unk01ff8050B *mUnk_210;
 };
 
 struct Unkov003_020fd240 {

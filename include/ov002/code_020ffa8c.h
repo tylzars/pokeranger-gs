@@ -10,13 +10,7 @@ class CFieldPlayer;
 class UnkStruct_020f80d0;
 
 struct Unk02021700B;
-struct Unkov002_020ffa8cZ;
 struct Unkov002_020ffd3c;
-struct Unkov002_0210026cT;
-struct Unkov002_0210026cU;
-struct Unkov002_0210026cV;
-struct Unkov002_0210026cW;
-struct Unkov002_0210026cX;
 struct Unkov002_02100678Y;
 struct Unkov002_02100678Z;
 
@@ -25,37 +19,6 @@ public:
     using CActorManage::func_v3;
     virtual ~CFieldWildPokemonManage() {}
     virtual void func_v3();
-};
-
-struct Unkov002_020ffa8cZ {
-    /* 00 */ s32 pad_00[48];
-    /* c0 */ s32 (*mUnk_c0)(...);
-};
-
-struct Unkov002_0210026cT {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0210026cU {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov002_0210026cV {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0210026cW {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0210026cX {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov002_02100678Y {

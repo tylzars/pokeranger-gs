@@ -14,24 +14,11 @@ struct Unkov002_020fa5acZ;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
 struct Unkov002_020e914c;
-struct Unkov002_020ea78cC;
 struct Unkov002_020ec2b4;
 struct Unkov002_020faaec;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe7dcD;
-struct Unkov002_021260e0;
-
-struct Unkov002_020fab50C {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
-struct Unkov002_020ea78cC {
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ struct Unkov002_020ec2b4 mUnk_14;
-    /* 12c */ struct Unkov002_021260e0 *mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-};
+class CFieldContext;
 
 struct Unkov002_020fe7dcD {
     /* 0 */ u8 mUnk_00;

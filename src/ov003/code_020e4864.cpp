@@ -25,7 +25,7 @@
 #include "main/code_02022000.h"
 
 struct Unkov003_0211e230_32 {
-    /* 00 */ Unkov003_020dd790 *mUnk_00[4];
+    /* 00 */ CCapturePlayer *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u16 mUnk_18;
@@ -41,7 +41,7 @@ void func_ov003_020e4864(Unkov003_0211e230_32 *a0, s32 a1) {
     UnkStruct_020b617c *v1;
     Unkov003_020d2284 *v2;
     u32 v3;
-    Unkov003_020dd790 *v4;
+    CCapturePlayer *v4;
     s32 v5;
     Unkov003_020e461c *v6;
     s32 v7;
@@ -85,7 +85,7 @@ void func_ov003_020e4864(Unkov003_0211e230_32 *a0, s32 a1) {
 
 void func_ov003_020e4948(Unkov003_0211e230_32 *a0) {
     u32 v1;
-    Unkov003_020dd790 *v2;
+    CCapturePlayer *v2;
     s32 v3;
     Unkov003_020e461c *v4;
 
@@ -145,7 +145,7 @@ void func_ov003_020e49e8(Unkov003_020e49e8Z **a0, s32 a1, s32 a2, s32 a3) {
         if (v2) {
             v3 = v2->mUnk_159;
             if (v3 != 0) {
-                func_ov003_020df7d4((Unkov003_020df7d4Y *) v2, a1, a2, a3);
+                func_ov003_020df7d4((CCapturePlayer *) v2, a1, a2, a3);
             }
         }
     }
@@ -153,7 +153,7 @@ void func_ov003_020e49e8(Unkov003_020e49e8Z **a0, s32 a1, s32 a2, s32 a3) {
 
 void func_ov003_020e4a34(Unkov003_0211e230_32 *a0) {
     s32 v1;
-    Unkov003_020dd790 *v2;
+    CCapturePlayer *v2;
 
     for (v1 = 0; v1 < 4; v1++) {
         v2 = a0->mUnk_00[v1];
@@ -381,7 +381,7 @@ s32 func_ov003_020e4db0(Unkov003_0211e230_32 *a0) {
     s32 v7;
     u32 v6;
     u16 v5;
-    Unkov003_020dd790 *v4;
+    CCapturePlayer *v4;
     s32 v2;
     s32 v1;
     s32 sp0[4];
@@ -404,7 +404,7 @@ s32 func_ov003_020e4db0(Unkov003_0211e230_32 *a0) {
 
 s32 func_ov003_020e4e3c(Unkov003_0211e230_32 *a0) {
     s32 v2;
-    Unkov003_020dd790 *v4;
+    CCapturePlayer *v4;
     u16 v5;
     u32 v6;
     s32 v7;

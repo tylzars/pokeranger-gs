@@ -5,7 +5,6 @@
 
 struct Unk020b8a92;
 class CCommuContext;
-struct Unkov002_0210e664Z;
 struct Unkov002_0210ea5cV;
 struct Unkov002_0210ea5cZ;
 struct Unkov002_02114490Z;
@@ -17,16 +16,6 @@ struct Unk020b8a92 {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x21a];
-};
-
-struct Unkov002_0210e584B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0210e664Z {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 (*mUnk_20)(...);
 };
 
 struct Unkov002_0210ea5cV {

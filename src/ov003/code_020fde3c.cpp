@@ -1,3 +1,4 @@
+#include "ov003/code_020dd640.h"
 #include "ov003/code_020fde3c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02008470.h"
@@ -42,7 +43,7 @@ s32 func_ov003_020fde3c(Unkov003_020fde3c *a0) {
     s32 v10;
     s32 v1;
     Unkov003_020e45d8 *v2;
-    Unkov003_020dd790 *v3;
+    CCapturePlayer *v3;
     struct Unkov003_020eb7a8 *v4;
     struct Unkov003_020fde3cC **v5;
 

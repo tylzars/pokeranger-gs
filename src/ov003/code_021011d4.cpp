@@ -47,7 +47,7 @@ void CSkyContext::InitBase(s32 a1) {
     func_02057a94(0);
     data_020bd2c4.func_020567d0();
     mUnk_23b0 = new CSkyCaptureContext();
-    mUnk_23b0->Init(a1);
+    mUnk_23b0->Init((struct Unk01ff8050B **) a1);
     data_020b6468.func_02022f5c();
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     mUnk_d24.mUnk_00 = (Unkov003_021007a8 *) data_ov003_02122cd8;

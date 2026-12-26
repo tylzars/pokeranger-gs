@@ -5,14 +5,8 @@
 #include "ov003/code_02105720.h"
 
 struct Unkov003_02108dc0;
-struct Unk0200650cZ;
 class CSkyMenuState;
 struct Unkov003_0210884cB;
-
-struct Unk0200650cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ void *mUnk_04;
-};
 
 struct Unkov003_0210884cB {
     /* 0000 */ u8 pad_00[0xcfc];

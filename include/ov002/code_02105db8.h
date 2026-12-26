@@ -10,7 +10,6 @@ struct UnkStruct_0200ab40;
 struct UnkStruct_0200ab40;
 class CFieldUpper;
 struct Unkov002_02106970;
-struct Unkov002_02106cc4Z;
 
 class CUpperScreenBase {
 public:
@@ -141,11 +140,6 @@ public:
     /* 23e8 */ s32 mUnk_23e8;
     /* 23ec */ s32 mUnk_23ec;
     /* 23f0 */ s32 mUnk_23f0;
-};
-
-struct Unkov002_02106cc4Z {
-    /* 00 */ s32 pad_00[44];
-    /* b0 */ u8 mUnk_b0[0x4];
 };
 
 s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);

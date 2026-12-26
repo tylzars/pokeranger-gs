@@ -502,7 +502,7 @@ s32 UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
 
 s32 CEnvEffectBase::func_v25(s32 a1, s32 a2) {}
 
-void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5) {
+void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5) {
     s32 v2;
     s32 v1;
 

@@ -60,8 +60,7 @@ void CCaptureUpperPokemonScreen::func_v4() {
     a0->mUnk_18 = (int) (func_0200910c(&data_020aa770, 0x100003d));
     ((UnkStruct_02016094 *) a0->mUnk_54)
         ->func_0201620c(
-            1, ((CCaptureContext *) ((Unkov003_020d4088Y *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00))
-                   ->func_ov003_020d4088());
+            1, ((CCaptureContext *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00)->func_ov003_020d4088());
     a0->mUnk_23e0 = 0;
 }
 
@@ -82,25 +81,13 @@ struct Unk020601d4_2 {
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unkov003_020d9a10 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ struct Unk020601d4_2 mUnk_1c;
-    /* 0054 */ u8 mUnk_54[0x238c];
-    /* 23e0 */ s32 mUnk_23e0;
-};
-
 s32 CCaptureUpperPokemonScreen::func_v5() {
-    struct Unkov003_020d9a10 *a0 = (Unkov003_020d9a10 *) this;
+    CCaptureUpperPokemonScreen *a0 = this;
     if (a0->mUnk_23e0 == 0) {
         if (func_0200937c((Unk02009370 *) a0->mUnk_08) != 0 && func_0200937c((Unk02009370 *) a0->mUnk_0c) != 0 &&
             func_0200937c((Unk02009370 *) a0->mUnk_10) != 0 && func_0200937c((Unk02009370 *) a0->mUnk_14) != 0 &&
             func_0200937c((Unk02009370 *) a0->mUnk_18) != 0) {
-            func_020601d4((s32 *) &a0->mUnk_1c, (void *) a0->mUnk_54);
+            func_020601d4((s32 *) &a0->mUnk_1c, (void *) &a0->mUnk_54);
             ((UnkStruct_020601cc *) &a0->mUnk_1c)->func_0206038c();
             a0->mUnk_23e0 = 1;
         }

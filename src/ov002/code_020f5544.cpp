@@ -29,7 +29,7 @@ struct Unkov002_020f5544Z {
 
 s32 func_ov002_020f5544(CActor *a0) {
     u32 v1;
-    CFieldActorManage *v2;
+    CActorManage *v2;
     struct Unkov002_020f5544Z *v3;
     s32 v4;
     s32 v5;

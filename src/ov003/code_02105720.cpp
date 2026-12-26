@@ -245,7 +245,7 @@ struct Unk020b617c_46 {
 
 void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     CSkyNormalState *a0 = this;
-    CStaffrollContext *a1 = (CStaffrollContext *) param_1;
+    CStaffrollContext *a1 = param_1;
     struct Unk020b617c_46 *v1;
 
     ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, (Unkov003_0210e2d0X *) a1);
@@ -278,7 +278,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
             }
             break;
     }
-    ((Unkov003_0210f194 *) a1->mUnk_e54)->mUnk_18 = *(s32 *) ((u8 *) a1 + 0x274) * 5 + 0x199;
+    ((CSkyEnvEffectManage *) a1->mUnk_e54)->mUnk_18 = *(s32 *) ((u8 *) a1 + 0x274) * 5 + 0x199;
     ((UnkVirtuals *) &a0->mUnk_08)->func_v0(a1);
 
     struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58;
@@ -295,27 +295,11 @@ CSkyNormalState::~CSkyNormalState() {}
 
 CSkyCaptureState::CSkyCaptureState() {}
 
-struct Unkov003_02105a68B {
-    /* 0000 */ u8 pad_00[0x2c4];
-    /* 02c4 */ s32 mUnk_2c4;
-    /* 02c8 */ u8 pad_2c8[0xb80];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ u8 pad_e4c[0x1404];
-    /* 2250 */ s32 mUnk_2250;
-    /* 2254 */ u8 pad_2254[0x15c];
-    /* 23b0 */ struct Unkov003_02105a68C *mUnk_23b0;
-};
-
-struct Unkov003_02105a68C {
-    /* 00 */ u8 pad_00[0x4e];
-    /* 4e */ u8 mUnk_4e;
-};
-
 extern u8 data_ov003_0211ce70[];
 
 void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     CSkyCaptureState *a0 = this;
-    struct Unkov003_02105a68B *a1 = (Unkov003_02105a68B *) param_1;
+    CStaffrollContext *a1 = param_1;
     struct Unk020b617c_46 *v1 __attribute__((aligned(4)));
     struct Unk020b617c_46 *v2;
 
@@ -353,7 +337,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     a0->mUnk_28 = a0->mUnk_24;
     a0->mUnk_30 = a0->mUnk_2c = 1;
     a0->mUnk_34 = 0;
-    a0->mUnk_38 = a1->mUnk_2c4;
+    a0->mUnk_38 = a1->mUnk_18.mUnk_2ac;
     a0->mUnk_18 = data_ov003_02126550.mUnk_14[a0->mUnk_0c].mUnk_00;
     a0->mUnk_20 = data_ov003_02126550.mUnk_14[a0->mUnk_0c].mUnk_04;
     a1->mUnk_e48 = a1->mUnk_e48 | 0x2000;

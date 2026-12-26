@@ -222,7 +222,7 @@ void CFieldTargetClearState::func_ov002_020dece0(s32 a1) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        CActor *item = (CActor *) data_ov002_0212981c.func_02012de8(i);
+        CActor *item = data_ov002_0212981c.func_02012de8(i);
         if (item) {
             s32 j;
             for (j = 0; j < mUnk_74; j++) {

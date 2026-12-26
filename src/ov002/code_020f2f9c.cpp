@@ -211,7 +211,3 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
 }
 
 CFieldTargetObjectElectricFloor::~CFieldTargetObjectElectricFloor() {}
-
-struct R39b0 {
-    s32 x, y, w, h;
-};

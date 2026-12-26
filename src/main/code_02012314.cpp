@@ -483,7 +483,7 @@ s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1) {
     return a1 >= a0->mUnk_04 ? 0 : a0->mUnk_08[a1];
 }
 
-s32 CFieldPartyManage::func_02012de8(s32 a1) {
+CActor *CActorManage::func_02012de8(s32 a1) {
     s32 v2;
     u32 v3;
 
@@ -491,7 +491,7 @@ s32 CFieldPartyManage::func_02012de8(s32 a1) {
     for (v3 = 0; v3 < mUnk_04; v3++) {
         if (mUnk_08[a1] != 0) {
             if (v2 == a1) {
-                return mUnk_08[a1];
+                return (CActor *) mUnk_08[a1];
             }
             v2++;
         }

@@ -30,46 +30,19 @@
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02016094.h"
 
-struct Unkov003_02118c30 {
-    /* 0000 */ u8 pad_00[0xd24];
-    /* 0d24 */ u8 mUnk_d24[0xe4];
-    /* 0e08 */ u8 mUnk_e08[0x4c];
-    /* 0e54 */ struct Unkov003_02118c30E **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02118c30E **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02118c30E **mUnk_e5c;
-    /* 0e60 */ u8 pad_e60[0x1170];
-    /* 1fd0 */ u8 mUnk_1fd0[0x284];
-    /* 2254 */ s32 mUnk_2254[8];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ u8 pad_2278[0x158];
-    /* 23d0 */ u8 mUnk_23d0[0x4];
-};
-
-struct Unkov003_02118c30E {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 void CStaffrollContext::func_v5() {
-    struct Unkov003_02118c30 *a0 = (Unkov003_02118c30 *) this;
-    struct Unkov003_02118c30E **v1;
-    struct Unkov003_02118c30E **v2;
-    struct Unkov003_02118c30E **v3;
     s32 v4;
 
-    v1 = a0->mUnk_e54;
-    (*v1)->mUnk_10(v1);
-    v2 = a0->mUnk_e58;
-    (*v2)->mUnk_10(v2);
-    v3 = a0->mUnk_e5c;
-    (*v3)->mUnk_10(v3);
-    func_0200e588((Unk0200e724Z *) a0->mUnk_e08);
-    ((Unkov003_0210baec *) a0->mUnk_d24)->func_ov003_0210bc7c();
-    func_ov003_02105708((s32) a0->mUnk_1fd0);
+    mUnk_e54->func_02012868();
+    mUnk_e58->func_02012868();
+    mUnk_e5c->func_02012868();
+    func_0200e588((Unk0200e724Z *) &mUnk_e08);
+    mUnk_d24.func_ov003_0210bc7c();
+    func_ov003_02105708((s32) &mUnk_1fd0);
     data_020b6468.func_02023108();
-    func_ov003_021193dc((s32) a0->mUnk_23d0);
-    for (v4 = 0; v4 < a0->mUnk_2274; v4++) {
-        func_020091b0(&data_020aa770, a0->mUnk_2254[v4]);
+    func_ov003_021193dc((s32) &mUnk_23d0);
+    for (v4 = 0; v4 < mUnk_2274; v4++) {
+        func_020091b0(&data_020aa770, mUnk_2254[v4]);
     }
     data_ov003_02123148 = 0;
 }
@@ -92,41 +65,18 @@ void CStaffrollContext::func_v2() {
     func_v7();
 }
 
-struct Unkov003_02118e48 {
-    /* 0000 */ u8 pad_00[0xcfc];
-    /* 0cfc */ CSkyColorFilter mUnk_cfc;
-    /* 0d24 */ u8 pad_d24[0x130];
-    /* 0e54 */ struct Unkov003_02118e48E **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02118e48E **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02118e48E **mUnk_e5c;
-    /* 0e60 */ u8 pad_e60[0x13cc];
-    /* 222c */ s32 mUnk_222c;
-};
-
-struct Unkov003_02118e48E {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CStaffrollContext::func_v7() {
-    struct Unkov003_02118e48 *a0 = (Unkov003_02118e48 *) this;
-    struct Unkov003_02118e48E **v1;
-    struct Unkov003_02118e48E **v2;
-    struct Unkov003_02118e48E **v3;
 
-    if ((a0->mUnk_222c & 0x80) != 0) {
-        v1 = a0->mUnk_e54;
-        (*v1)->mUnk_1c(v1);
+    if ((mUnk_222c & 0x80) != 0) {
+        mUnk_e54->func_v3();
     }
-    if ((a0->mUnk_222c & 0x20) != 0) {
-        v2 = a0->mUnk_e58;
-        (*v2)->mUnk_1c(v2);
+    if ((mUnk_222c & 0x20) != 0) {
+        mUnk_e58->func_v3();
     }
-    if ((a0->mUnk_222c & 8) != 0) {
-        v3 = a0->mUnk_e5c;
-        (*v3)->mUnk_1c(v3);
+    if ((mUnk_222c & 8) != 0) {
+        mUnk_e5c->func_v3();
     }
-    a0->mUnk_cfc.func_ov003_02101ef8();
+    mUnk_cfc.func_ov003_02101ef8();
 }
 
 void CStaffrollContext::func_v3() {}
@@ -149,12 +99,12 @@ void CStaffrollContext::InitBase(s32 a1) {
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
-    ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0(v5);
-    func_ov003_02111d68((CSkyShotObjectManage *) mUnk_e5c);
+    mUnk_e58->func_ov003_0210f6e0(v5);
+    func_ov003_02111d68(mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
     func_ov003_02105720((u8 *) &mUnk_1fd0);
-    ((CSkyEnvEffectManage *) mUnk_e54)->func_ov003_0210f150();
+    mUnk_e54->func_ov003_0210f150();
     {
         struct Unk0200a910 v2;
         v2.mUnk_00 = 4;
@@ -240,13 +190,13 @@ struct Unkov003_021193f4D;
 void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
         if (mUnk_222c & 0x10) {
-            ((UnkVirtuals *) mUnk_e58)->func_v6(a1);
+            mUnk_e58->func_v6(a1);
         }
         if (mUnk_222c & 4) {
-            ((UnkVirtuals *) mUnk_e5c)->func_v6(a1);
+            mUnk_e5c->func_v6(a1);
         }
         if (mUnk_222c & 0x40) {
-            ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
+            mUnk_e54->func_v6(a1);
         }
         func_020232c8(&data_020b6468, a1);
         ((Unkov003_0210baec *) &mUnk_d24)->func_ov003_0210bc98(a1);

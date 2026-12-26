@@ -105,20 +105,20 @@ s32 func_ov003_020e13e4(CCapturePlayer *a0) {
             v3->func_v2(&sp28, 1);
         }
         if (v2 != 0) {
-            if (a0->mUnk_e4 == 0 || a0->mUnk_e4 > a0->mUnk_90) {
-                a0->mUnk_e4 = a0->mUnk_90;
-                if (a0->mUnk_e4 > 0xe0f) {
-                    a0->mUnk_e4 = 0xe0f;
+            if (a0->mUnk_98.mUnk_4c == 0 || a0->mUnk_98.mUnk_4c > a0->mUnk_90) {
+                a0->mUnk_98.mUnk_4c = a0->mUnk_90;
+                if (a0->mUnk_98.mUnk_4c > 0xe0f) {
+                    a0->mUnk_98.mUnk_4c = 0xe0f;
                 }
             }
-            if (a0->mUnk_d8 < 50) {
-                a0->mUnk_d8++;
+            if (a0->mUnk_98.mUnk_40 < 50) {
+                a0->mUnk_98.mUnk_40++;
             }
             a0->mUnk_90 = 0;
             if (v4) {
                 a0->func_ov003_020e2d90(0x168);
             } else if (a0->mUnk_1d4.mUnk_1c == 2) {
-                func_ov003_020e2784((Unkov003_020dd790 *) a0);
+                func_ov003_020e2784((CCapturePlayer *) a0);
             } else {
                 s32 i = a0->mUnk_92;
 
@@ -195,16 +195,16 @@ s32 CCapturePlayer::func_ov003_020e16d0() {
         w.mUnk_04 = a0->mUnk_1d4.mUnk_1c | 1 << (v8 + 4);
         v2->func_v2(&w, 1);
         if (v4 != 0) {
-            if (a0->mUnk_e4 == 0 || a0->mUnk_e4 > a0->mUnk_90) {
-                a0->mUnk_e4 = a0->mUnk_90;
-                if (a0->mUnk_e4 > 0xe0f) {
-                    a0->mUnk_e4 = 0xe0f;
+            if (a0->mUnk_98.mUnk_4c == 0 || a0->mUnk_98.mUnk_4c > a0->mUnk_90) {
+                a0->mUnk_98.mUnk_4c = a0->mUnk_90;
+                if (a0->mUnk_98.mUnk_4c > 0xe0f) {
+                    a0->mUnk_98.mUnk_4c = 0xe0f;
                 }
             }
             if (v5) {
                 a0->func_ov003_020e2d90(0x168);
             } else if (a0->mUnk_1d4.mUnk_1c == 2) {
-                func_ov003_020e2784((Unkov003_020dd790 *) a0);
+                func_ov003_020e2784((CCapturePlayer *) a0);
             } else {
                 s32 i = a0->mUnk_92;
 
@@ -231,7 +231,7 @@ s32 CCapturePlayer::func_ov003_020e16d0() {
             if (v5) {
                 a0->func_ov003_020e2d90(0x168);
             } else if (a0->mUnk_1d4.mUnk_1c == 2) {
-                func_ov003_020e2784((Unkov003_020dd790 *) a0);
+                func_ov003_020e2784((CCapturePlayer *) a0);
             } else {
                 s32 i = a0->mUnk_92;
 

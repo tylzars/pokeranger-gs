@@ -7,7 +7,6 @@
 
 class CCommuTextPrimitive;
 struct Unkov002_02113304;
-struct Unkov002_0211393cY;
 
 class CCommuFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
@@ -26,11 +25,6 @@ public:
 
     /* 2dcc */ CFieldTouchable mUnk_2dcc;
     /* 2de0 */ CFieldButtonable mUnk_2de0;
-};
-
-struct Unkov002_0211393cY {
-    /* 000 */ u8 pad_00[0x199];
-    /* 199 */ u8 mUnk_199;
 };
 
 void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1);

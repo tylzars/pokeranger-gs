@@ -12,6 +12,7 @@
 #include "main/code_0203e6e4.h"
 
 struct Unk0200a910;
+struct Unk0200d3f4;
 struct Unk0200e470A;
 struct Unk0200e61cZ;
 class UnkStruct_0201fd68;

@@ -181,7 +181,7 @@ s32 CSkyCapturePlayer::func_v15() {
             if (func_v16() != 0) {
                 return 1;
             }
-            if (func_ov003_020e0aa8((struct Unkov003_020dd790 *) this) != 0) {
+            if (func_ov003_020e0aa8((CCapturePlayer *) this) != 0) {
                 return 1;
             }
             v2 = mUnk_44bc;

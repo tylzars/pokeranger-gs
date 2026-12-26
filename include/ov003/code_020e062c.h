@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unkov003_020e0934;
-struct Unkov003_020dd790;
 class CCapturePlayer;
 class CSkyCapturePlayer;
 struct Unkov003_020da348;
@@ -63,10 +62,10 @@ struct Unkov003_020e4d6c {
     /* 18 */ u16 mUnk_18;
 };
 
-s32 func_ov003_020e062c(struct Unkov003_020dd790 *a0, s32 a1);
+s32 func_ov003_020e062c(CCapturePlayer *a0, s32 a1);
 s32 func_ov003_020e0934(struct Unkov003_020e0934 *a0);
 s32 func_ov003_020e0978(struct Unkov003_020e0978Y *a0);
-s32 func_ov003_020e0aa8(struct Unkov003_020dd790 *a0);
+s32 func_ov003_020e0aa8(CCapturePlayer *a0);
 s32 func_ov003_020e0b88(CSkyCapturePlayer *a0);
 s32 func_ov003_020e0bc0(struct Unkov003_020e0bc0Z *a0);
 s32 func_ov003_020e0c80(struct Unkov003_020e0c80Y *a0);

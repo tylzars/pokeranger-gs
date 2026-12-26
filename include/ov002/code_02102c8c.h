@@ -2,18 +2,11 @@
 
 #include "types.h"
 
-struct Unkov002_02102c8cT;
 struct Unkov002_02102c8cU;
 struct Unkov002_02102c8cV;
 struct Unkov002_02102c8cW;
 struct Unkov002_02102c8cX;
 struct Unkov002_02102c8cY;
-struct Unkov002_02102e44Z;
-
-struct Unkov002_02102c8cT {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov002_02102c8cU {
     /* 0 */ s32 mUnk_00;
@@ -63,11 +56,6 @@ struct Unkov002_02102c8cY {
     /* 004 */ s32 pad_04[508];
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ s32 mUnk_7f8;
-};
-
-struct Unkov002_02102e44Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
 };
 
 void func_ov002_02102c8c(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2,

@@ -28,14 +28,10 @@ struct Unkov002_020ee594;
 struct Unkov002_020f7764Z;
 struct Unkov002_0211192cZ;
 struct Unkov002_02111a00Y;
-struct Unkov002_02111fecX;
-struct Unkov002_02111fecY;
-struct Unkov002_02112024;
 struct Unkov002_02112024B;
 struct Unkov002_021120fcU;
 struct Unkov002_021120fcW;
 struct Unkov002_021120fcY;
-struct Unkov002_02112280;
 
 class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
@@ -182,42 +178,6 @@ struct Unkov002_0211192cZ {
 struct Unkov002_02111a00Y {
     /* 0000 */ s32 pad_00[2009];
     /* 1f64 */ s32 mUnk_1f64;
-};
-
-struct Unkov002_02111fecX {
-    /* 00 */ s32 pad_00[37];
-    /* 94 */ u16 mUnk_94;
-};
-
-struct Unkov002_02111fecY {
-    /* 0000 */ s32 pad_00[1918];
-    /* 1df8 */ s32 mUnk_1df8;
-};
-
-struct Unkov002_02112024 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ struct Unkov002_02112024B *mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0xac];
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ struct Unkov002_02112024B *mUnk_c0;
-    /* 0c4 */ s32 mUnk_c4[130];
-    /* 2cc */ s32 mUnk_2cc;
-};
-
-struct Unkov002_02112280 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ struct Unkov002_020dd0dcB *mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x28];
-    /* 038 */ struct Unk01ff8050B **mUnk_38;
-    /* 03c */ s32 mUnk_3c[20];
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ u8 pad_90[0x2c];
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ u8 pad_c0[0x210];
-    /* 2d0 */ s32 mUnk_2d0;
-    /* 2d4 */ s32 mUnk_2d4;
 };
 
 void func_ov002_021119a8(void);

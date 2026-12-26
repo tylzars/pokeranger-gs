@@ -54,7 +54,7 @@ public:
     void func_ov003_020d8404();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
-    /* 2390 */ u8 pad_2390[0x4];
+    /* 2390 */ s32 mUnk_2390;
     /* 2394 */ void *mUnk_2394;
     /* 2398 */ void *mUnk_2398;
     /* 239c */ s32 mUnk_239c;

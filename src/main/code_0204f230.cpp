@@ -238,7 +238,7 @@ void CActorIcon::func_0204f75c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    func_02010668(&mUnk_04[0], func_0200e61c((Unkov003_0211e4dc *) v1, 0x2340, -1, 5), 0);
+    func_02010668(&mUnk_04[0], func_0200e61c((CActorDataManage *) v1, 0x2340, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -276,7 +276,7 @@ void CActorIcon::func_0204f87c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    func_02010668(&mUnk_04[0], func_0200e61c((Unkov003_0211e4dc *) v1, 0x2341, -1, 5), 0);
+    func_02010668(&mUnk_04[0], func_0200e61c((CActorDataManage *) v1, 0x2341, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -309,7 +309,7 @@ void CActorIcon::func_0204f95c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    v3 = func_0200e61c((Unkov003_0211e4dc *) v1, 0x2342, -1, 5);
+    v3 = func_0200e61c((CActorDataManage *) v1, 0x2342, -1, 5);
     func_02010668(&mUnk_04[0], v3, 0);
     v4 = &mUnk_04[0];
     v4->func_v5(1, 0);
@@ -361,7 +361,7 @@ void CActorIcon::func_0204fac0(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    v3 = func_0200e61c((Unkov003_0211e4dc *) v1, 0x2343, -1, 5);
+    v3 = func_0200e61c((CActorDataManage *) v1, 0x2343, -1, 5);
     func_02010668(&mUnk_04[0], v3, 0);
     v4 = &mUnk_04[0];
     v4->func_v5(1, 0);
@@ -415,7 +415,7 @@ void CActorIcon::func_0204fca8(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    func_02010668(&mUnk_04[0], func_0200e61c((Unkov003_0211e4dc *) v1, 0x2344, -1, 5), 0);
+    func_02010668(&mUnk_04[0], func_0200e61c((CActorDataManage *) v1, 0x2344, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -457,7 +457,7 @@ void CActorIcon::func_0204fda8(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    func_02010668(&mUnk_04[0], func_0200e61c((Unkov003_0211e4dc *) v1, 0x2345, -1, 5), 0);
+    func_02010668(&mUnk_04[0], func_0200e61c((CActorDataManage *) v1, 0x2345, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];

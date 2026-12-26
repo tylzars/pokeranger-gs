@@ -9,7 +9,7 @@ class CSkyEnemyObject;
 struct Unkov003_0210a16c_5;
 struct Unkov003_02110ad4Z;
 struct Unkov003_021106e4Z;
-struct Unkov003_02110f5cY;
+class CSkyEnemyObject;
 struct Unkov003_0211099c;
 
 void func_ov003_0211099c(struct Unkov003_0211099c *a0);
@@ -25,4 +25,4 @@ void func_ov003_021112d4(CSkyEnemyObject *a0);
 void func_ov003_021106e4(struct Unkov003_021106e4Z *a0);
 void func_ov003_02110a3c(CSkyEnemyObject *a0);
 void func_ov003_02110ad4(struct Unkov003_02110ad4Z *a0);
-void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0);
+void func_ov003_02110f5c(CSkyEnemyObject *a0);

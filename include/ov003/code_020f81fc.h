@@ -15,10 +15,8 @@ struct Unkov003_0211e4dc;
 struct Unkov003_020f8508_2;
 struct UnkStruct_020edb9cC;
 struct CPokemonSkillScriptManage;
-struct Unk02052d68A;
 struct Unk020a8608;
 struct Unkov003_020f7d70;
-struct Unkov003_020f7efcZ;
 struct Unkov003_020f8508;
 struct Unkov003_020f8508B;
 struct Unkov003_020f8770;
@@ -27,21 +25,8 @@ struct Unkov003_020f8eacU;
 struct Unkov003_020f8eacV;
 struct Unkov003_020f8eacW;
 struct Unkov003_020f8eacX;
-struct Unkov003_020f8eacY;
-struct Unkov003_020f8eacZ;
 struct Unkov003_0211c0b4;
 struct Unkov003_0211e228;
-
-struct Unk02052d68A {
-    /* 000 */ struct Unk020a8608 *mUnk_00;
-    /* 004 */ u8 pad_04[0x7c];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ u8 pad_84[0x4];
-    /* 088 */ struct CPokemonSkillScriptManage mUnk_88;
-    /* 090 */ u8 pad_90[0x10c];
-    /* 19c */ s32 mUnk_19c;
-    /* 1a0 */ u8 mUnk_1a0[0x4];
-};
 
 struct Unk020a8608 {
     /* 00 */ u8 pad_00[0x4];
@@ -61,12 +46,6 @@ struct Unkov003_020f8508B {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u8 mUnk_08;
     /* 9 */ u8 mUnk_09;
-};
-
-struct Unkov003_020f8eacZ {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 pad_04[3];
-    /* 10 */ u8 mUnk_10[0x78];
 };
 
 struct Unkov003_020f8eacT {
@@ -111,13 +90,6 @@ struct Unkov003_020f8eacX {
 
 struct Unkov003_020f8eacW {
     /* 0 */ struct Unkov003_020f8eacX mUnk_00[1];
-};
-
-struct Unkov003_020f8eacY {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 pad_0c[4];
-    /* 1c */ s32 (*mUnk_1c)(...);
 };
 
 struct Unkov003_0211c0b4 {

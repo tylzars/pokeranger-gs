@@ -7,7 +7,6 @@
 
 struct Unk01ff8050B;
 class UnkStruct_020422a4;
-struct Unkov002_02106254W;
 
 class UnkStruct_021100d8 : public CFieldActor {
 public:
@@ -39,14 +38,6 @@ public:
     virtual u16 func_v0(u16 a1);
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
     virtual s32 func_v9(CFieldContext *a1);
-};
-
-struct Unkov002_02106254W {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ s32 pad_04[43];
-    /* 00b0 */ u8 mUnk_b0[0x1e64];
-    /* 1f14 */ s32 mUnk_1f14;
-    /* 1f18 */ s32 mUnk_1f18;
 };
 
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);

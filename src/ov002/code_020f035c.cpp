@@ -104,7 +104,7 @@ void CFieldTargetObjectMine::func_v49(void *a1, s32 a2) {
 
 void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     s32 v1;
-    struct CFieldActorManage *v2;
+    CActorManage *v2;
     s32 v3;
     s32 v5;
     s32 v6;
@@ -117,7 +117,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
             if (v2 == 0) {
                 return;
             }
-            func_02012f04(&sp0, (CActorManage *) v2);
+            func_02012f04(&sp0, v2);
             v3 = sp0.mUnk_04 >= 0;
             if (v3 == 0) {
                 return;

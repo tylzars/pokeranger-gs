@@ -203,7 +203,7 @@ void CStaffrollContext::func_ov003_02101ce0() {
 void CSkyContext::func_ov003_02101d48(s32 a1) {
     struct Unk0200e61cZ *v1;
 
-    v1 = (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) &mUnk_e08, a1, 0, 5);
+    v1 = (Unk0200e61cZ *) func_0200e61c(&mUnk_e08, a1, 0, 5);
     if (v1 == 0) {
         return;
     }

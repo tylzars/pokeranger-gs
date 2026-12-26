@@ -18,7 +18,6 @@ struct Unk020a1e78;
 class CSkyMenuState;
 class CStaffrollContext;
 class CSkyContext;
-struct Unkov003_02108268;
 class CSkyEnemyObject;
 struct Unkov003_0211e228;
 struct Unkov003_02122cd8;
@@ -110,11 +109,6 @@ public:
     /* 970 */ s32 mUnk_970;
     /* 974 */ s32 mUnk_974;
     /* 978 */ s32 mUnk_978;
-};
-
-struct Unkov003_02108268 {
-    /* 000 */ u8 pad_00[0xe48];
-    /* e48 */ s32 mUnk_e48;
 };
 
 class UnkStruct_ov003_021082c8 {

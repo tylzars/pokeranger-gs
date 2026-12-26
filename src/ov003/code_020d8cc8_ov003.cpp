@@ -1,3 +1,4 @@
+#include "ov003/code_020dd640.h"
 #include "ov003/code_020d8cc8_ov003.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -310,11 +311,11 @@ struct Unkov003_020d9744 {
     /* 23b4 */ u8 pad_23b4[0x80];
     /* 2434 */ s32 mUnk_2434;
     /* 2438 */ struct Unkov003_020d2a30 *mUnk_2438;
-    /* 243c */ struct Unkov003_020df8bc *mUnk_243c;
+    /* 243c */ CCapturePlayer *mUnk_243c;
 };
 
 void func_ov003_020d9744(Unkov003_020d9744 *a0, s32 a1) {
-    struct Unkov003_020df8bc *v1;
+    CCapturePlayer *v1;
     s32 v2;
     s32 v3;
 

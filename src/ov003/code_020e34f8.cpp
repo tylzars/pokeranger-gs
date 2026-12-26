@@ -176,7 +176,7 @@ struct Unkov003_020ead48_6 {
     /* 012 */ u8 pad_12[0x2];
     /* 014 */ Unkov003_020ebd18 mUnk_14;
     /* 1e8 */ u8 pad_1e8[0xccc];
-    /* eb4 */ struct Unkov003_020ec814 *mUnk_eb4;
+    /* eb4 */ CCapturePlayer *mUnk_eb4;
     /* eb8 */ u8 pad_eb8[0x4];
     /* ebc */ struct Unkov003_020ec630 *mUnk_ebc;
     /* ec0 */ struct Unkov003_020ec630B *mUnk_ec0;
@@ -263,8 +263,8 @@ void func_ov003_020e3610(Unkov003_020de9c0_5 *a0, Unkov003_020d11d4C *a1) {
                 if (!v13) {
                     a0->mUnk_1b8 = 1;
                     a0->mUnk_1ba = 0;
-                    func_ov003_020e2e08((Unkov003_020dd790 *) a0, 0x218);
-                    func_ov003_020df904((Unkov003_020dd790 *) a0, 1);
+                    func_ov003_020e2e08((CCapturePlayer *) a0, 0x218);
+                    func_ov003_020df904((CCapturePlayer *) a0, 1);
                     v14 = &a0->mUnk_3764;
                     ((UnkVirtuals *) v14)->func_v5(0x10, 1);
                 }

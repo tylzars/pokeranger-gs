@@ -27,7 +27,9 @@ struct UnkStruct_020dce30 {
     UnkStruct_020dce30();
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 pad_04[0xc];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
     /* 010 */ CActor mUnk_10;
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
     /* 200 */ s32 mUnk_200;

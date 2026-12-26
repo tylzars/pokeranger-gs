@@ -84,7 +84,7 @@ u8 data_ov003_0211da4c[216] = {
 
 struct Unkov003_0211e228 *data_ov003_0211e228;
 
-void CSkyCaptureContext::Init(s32 a1) {
+void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     func_02065930(8, (u8 *) data_ov003_0211c608);
     func_02052d50();
     mUnk_50 = a1;

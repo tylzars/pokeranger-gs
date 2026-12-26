@@ -40,11 +40,10 @@ public:
 };
 
 class CCaptureUpperNormalScreen;
+struct Unk0200ac1c;
 struct Unkov003_020d5604;
 struct Unkov003_020d5c54;
-struct Unkov003_020d5eb8A;
 struct Unkov003_020d6144Y;
-struct Unkov003_0211acbc;
 
 class CCaptureUpper {
 public:
@@ -137,36 +136,6 @@ public:
     /* 2530 */ struct Unkov003_020d2284 *mUnk_2530;
     /* 2534 */ class CCapturePokemonManage *mUnk_2534;
     /* 2538 */ struct Unkov003_020d6144Y *mUnk_2538;
-};
-
-struct Unkov003_020d5604 {
-    /* 000 */ u8 pad_00[0x980];
-    /* 980 */ u8 mUnk_980;
-};
-
-struct Unkov003_020d5eb8A {
-    /* 0000 */ struct Unkov003_0211acbc *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 mUnk_08[0x154];
-    /* 015c */ u8 mUnk_15c[0x2234];
-    /* 2390 */ u8 mUnk_2390[0x58];
-    /* 23e8 */ u8 mUnk_23e8[0x5c];
-    /* 2444 */ u8 mUnk_2444[0xa0];
-    /* 24e4 */ s32 mUnk_24e4;
-};
-
-struct Unkov003_0211acbc {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
 };
 
 void func_ov003_020d5c00(struct Unkov003_0211e524 *a0, s32 a1);

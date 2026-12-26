@@ -8,7 +8,6 @@ struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020e1638Y;
-struct Unkov002_020e1638Z;
 
 class CFieldGetoffPokemonState : public CFieldState {
 public:
@@ -30,19 +29,8 @@ public:
     /* 64 */ s32 mUnk_64;
 };
 
-struct Unkov002_020e1684 {
-    ~Unkov002_020e1684();
-
-    /* 0 */ CFieldGetoffPokemonState mUnk_00;
-};
-
 struct Unkov002_020e1638Y {
     /* 000 */ s32 pad_00[510];
     /* 7f8 */ s32 mUnk_7f8;
     /* 7fc */ s32 mUnk_7fc;
-};
-
-struct Unkov002_020e1638Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
 };

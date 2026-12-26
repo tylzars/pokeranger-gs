@@ -237,14 +237,6 @@ void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
     func_02029424(a1, a2);
 }
 
-struct Unk02029424 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unk02029424B *mUnk_20;
-    /* 24 */ u8 pad_24[0x4];
-    /* 28 */ s32 mUnk_28[5];
-    /* 3c */ s32 mUnk_3c[1];
-};
-
 // non-matching: regs
 void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     const struct Unk02029424B *v12;

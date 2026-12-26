@@ -25,7 +25,6 @@ struct Unk020127bc_4;
 struct Unk01ff8050B;
 struct Unk02012214;
 struct Unk02012764Z;
-struct Unk02012ae0Y;
 struct Unk02012dd0Z;
 struct Unk02012e2cZ;
 struct Unk020291bcB;

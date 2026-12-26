@@ -5,7 +5,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 struct Unkov003_020ff4b8Y;
-struct Unkov003_020d2284_2;
+class CCommuCaptureContext;
 struct Unkov003_020fee4c;
 struct Unkov003_0211de04;
 struct Unkov003_0211de30;
@@ -26,7 +26,7 @@ public:
     s32 func_ov003_020ff918();
     void func_ov003_020ff9c4();
     virtual ~CCommuCaptureContext() {}
-    virtual void Init(s32 a1);
+    virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void func_v5(s32 a1);
     virtual void func_v8();
@@ -58,7 +58,7 @@ public:
 extern char data_ov003_0211c778[];
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
-void func_ov003_020fee4c(struct Unkov003_020d2284_2 *a0, struct Unkov003_020fee4c *a1, s32 a2);
+void func_ov003_020fee4c(CCommuCaptureContext *a0, struct Unkov003_020fee4c *a1, s32 a2);
 s32 func_ov003_020ff4a0(s32 a0);
 
 struct Unkov003_020feb94B {
@@ -96,7 +96,6 @@ struct Unkov003_020ffa44;
 struct Unkov003_02100078Z;
 struct Unkov003_02100174W;
 struct Unkov003_02100174X;
-struct Unkov003_02100314Z;
 struct Unkov003_02100394;
 struct Unkov003_02100394_2;
 struct Unkov003_0210041c;
@@ -198,11 +197,6 @@ struct Unkov003_02100174X {
     /* 04 */ s32 (*mUnk_04)(...);
     /* 08 */ s32 pad_08[4];
     /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov003_02100314Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 (*mUnk_0c)(...);
 };
 
 struct Unkov003_02100394 {

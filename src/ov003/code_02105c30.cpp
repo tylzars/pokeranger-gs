@@ -87,7 +87,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
-            func_ov003_020e2fa4((struct Unkov003_020de054 *) func_ov003_02105c30_inline());
+            func_ov003_020e2fa4((CCapturePlayer *) func_ov003_02105c30_inline());
             data_020b617c.func_020219b4(0x57);
             data_020b617c.func_02021b1c(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;

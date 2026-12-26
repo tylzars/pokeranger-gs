@@ -236,7 +236,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     CFieldContext *b;
     s32 f;
     s32 i;
-    CFieldActorManage *e;
+    CActorManage *e;
     CActor *c;
     b = (CFieldContext *) data_ov002_021260e0;
     e = b->mUnk_1f40;

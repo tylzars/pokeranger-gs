@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov002_021260e0;
+class CFieldContext;
 
 struct Unk02012e70;
 struct Unk020517e8;
@@ -13,5 +13,5 @@ struct Unkov002_020d9e58Y {
 };
 
 void func_ov002_020db2ac(struct Unk02012e70 *a0, s32 a1, s32 a2);
-s32 func_ov002_020d9e58(Unkov002_021260e0 *a0, struct Unkov002_020d9e58Y a1);
+s32 func_ov002_020d9e58(CFieldContext *a0, struct Unkov002_020d9e58Y a1);
 void func_020517e8(struct Unk020517e8 *a0, s32 a1);

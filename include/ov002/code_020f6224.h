@@ -10,7 +10,6 @@ struct Unk0204f230;
 class CFieldActor;
 struct Unkov002_020f6224Z;
 struct Unkov002_020f6258Z;
-struct Unkov002_021260f0;
 
 struct Unkov002_020f6224Z {
     /* 00 */ s32 mUnk_00;
@@ -32,11 +31,6 @@ struct Unkov002_020f6258Z {
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ u8 *mUnk_40;
-};
-
-struct Unkov002_021260f0 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ void *mUnk_38;
 };
 
 void func_ov002_020f6224(struct Unkov002_020f6224Z *a0);

@@ -250,24 +250,11 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
     return 0;
 }
 
-struct Unkov003_020dcadc {
-    /* 000 */ class CCapturePichuSupportBigIcon *mUnk_00;
-    /* 004 */ u8 pad_04[0xec];
-    /* 0f0 */ struct Unk02013d90 mUnk_f0;
-    /* 110 */ u8 pad_110[0x50];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x70];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0xc];
-    /* 1e8 */ s32 mUnk_1e8;
-};
-
 void CCapturePichuSupportBigIcon::func_v7() {
-    struct Unkov003_020dcadc *a0 = (Unkov003_020dcadc *) this;
+    CCapturePichuSupportBigIcon *a0 = this;
     ((UnkVirtuals *) a0)->func_v8(0xc0000, 0xf0000, 0);
-    a0->mUnk_160 = 0x1000;
-    a0->mUnk_164 = 0x1000;
+    a0->mUnk_148.mUnk_18 = 0x1000;
+    a0->mUnk_148.mUnk_1c = 0x1000;
     func_02013d90((Unk02013d90 *) &a0->mUnk_f0, 0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;

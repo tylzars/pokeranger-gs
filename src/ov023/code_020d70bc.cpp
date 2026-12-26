@@ -74,7 +74,7 @@ void func_ov023_020d70bc(Unkov023_020d9488_2 *a0) {
     CActor *v3;
     CActor *v4;
 
-    v1 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6, -1, 5);
+    v1 = (Unk02010668 *) func_0200e61c((CActorDataManage *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6, -1, 5);
     if (!v1) {
         return;
     }

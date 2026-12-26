@@ -16,7 +16,6 @@ struct Unk020031ac;
 struct Unkov002_020fe6f0Z;
 struct Unkov002_020fe6f8Z;
 struct Unkov002_020fe7b8Z;
-struct Unkov002_020feb38Y;
 struct Unkov002_0211eaecZ;
 
 struct Unkov002_020fe6f0Z {
@@ -42,16 +41,6 @@ struct Unkov002_020fe7b8Z {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 pad_30[31];
     /* ac */ s32 mUnk_ac;
-};
-
-struct Unkov002_020feb38Y {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 pad_04[513];
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ u8 pad_80c[0x3b9];
-    /* bc5 */ u8 mUnk_bc5;
-    /* bc6 */ u8 pad_bc6[0xa];
-    /* bd0 */ u8 mUnk_bd0;
 };
 
 void func_ov002_020febf0(CFieldWildPokemon *a0, Unk020031ac *a1, s32 a2);

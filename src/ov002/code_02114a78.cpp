@@ -204,7 +204,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     v4 = &data_020b8a92[v1->vfunc_74()];
     v4->mUnk_01[0] = (v4->mUnk_01[0] & 0xf0) | (y & 0xf);
     if (v2 != 0) {
-        v5 = (s32) func_0200e61c((Unkov003_0211e4dc *) &data_ov002_021260f0, 0x8a5, -1, 5);
+        v5 = (s32) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
             func_0204c1e4((struct Unk0204c1e4 *) v6);

@@ -36,7 +36,6 @@ struct Unk020114d4;
 struct Unk02012e2cZ;
 struct Unk0205f25c;
 struct Unk0205f2b4;
-struct Unk02063d28;
 struct Unkov002_02113460U;
 struct Unkov023_020d75f4B;
 

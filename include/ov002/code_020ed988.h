@@ -14,11 +14,8 @@ struct Unk0200327cB;
 struct Unkov002_020eddf0Z;
 struct Unkov002_020ede30Z;
 struct Unkov002_020ede70Z;
-struct Unkov002_020edf08Z;
-struct Unkov002_020ee09c;
 struct Unkov002_020ee100Y;
 struct Unkov002_020ee290Y;
-struct Unkov002_020f10c4D;
 struct Unk020031ac;
 
 class CFieldContext;
@@ -106,40 +103,4 @@ public:
 struct Unkov002_020ede70Z {
     /* 00 */ s32 pad_00[53];
     /* d4 */ s32 (*mUnk_d4)(...);
-};
-
-struct Unkov002_020edf08Z {
-    /* 000 */ s32 pad_00[509];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 mUnk_7f8;
-    /* 7fc */ s32 mUnk_7fc;
-    /* 800 */ s32 mUnk_800;
-};
-
-struct Unkov002_020ee09c {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x81c];
-    /* 820 */ s32 mUnk_820;
-    /* 824 */ s32 mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ u8 pad_830[0x10];
-    /* 840 */ struct Unk0200327cB mUnk_840;
-    /* 850 */ u8 pad_850[0x8];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c;
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ u32 mUnk_864;
-    /* 868 */ s32 mUnk_868;
-    /* 86c */ u8 pad_86c[0xb4];
-    /* 920 */ struct Unkov002_020f10c4D *mUnk_920;
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ u32 mUnk_928;
-    /* 92c */ u32 mUnk_92c;
-    /* 930 */ s32 mUnk_930;
-};
-
-struct Unkov002_020f10c4D {
-    /* 0 */ u8 pad_00[0xd];
-    /* d */ u8 mUnk_0d;
 };

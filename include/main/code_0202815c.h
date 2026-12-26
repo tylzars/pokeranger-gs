@@ -15,7 +15,7 @@ struct Unk02028700;
 class UnkStruct_020287f4;
 struct Unk02029a60;
 struct Unk02096e1c;
-struct Unkov003_0210a16c;
+class CSkyActor;
 
 struct Unk02028700 {
     /* 00 */ s32 mUnk_00;

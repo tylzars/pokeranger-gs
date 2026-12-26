@@ -7,7 +7,6 @@
 class CSkyCaptureState;
 class CStaffrollContext;
 struct Unkov003_020d2284;
-struct Unkov003_021062b0V;
 class CSkyContext;
 
 class CSkyCaptureState : public CSkyState {
@@ -36,9 +35,4 @@ public:
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ u8 pad_3c[0x20];
-};
-
-struct Unkov003_021062b0V {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
 };
