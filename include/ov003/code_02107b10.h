@@ -100,13 +100,6 @@ public:
     /* 978 */ s32 mUnk_978;
 };
 
-class UnkStruct_ov003_021082c8 {
-public:
-    UnkStruct_ov003_021082c8();
-    ~UnkStruct_ov003_021082c8();
-    /* 0 */ u8 pad_00[0x804];
-};
-
 extern struct Unkov003_0211e228 *data_ov003_0211e228;
 
 struct Unkov003_0211e228 *func_ov003_02107e10(void);

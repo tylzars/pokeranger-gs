@@ -53,6 +53,8 @@ typedef s32 (*FN)(...);
 extern u8 data_ov003_0211cde4[];
 extern u8 data_ov003_0211cfc8[];
 
+CSkyMenuState data_ov003_021258dc;
+
 CSkyMenuState::CSkyMenuState() {}
 
 void CSkyMenuState::func_v0(CStaffrollContext *a1) {

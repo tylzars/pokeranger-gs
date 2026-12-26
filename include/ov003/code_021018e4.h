@@ -209,8 +209,8 @@ class CSkyEventFlightState;
 extern class CSkyEventFlightState data_ov003_02125870;
 class CSkyExitState;
 extern class CSkyExitState data_ov003_021258bc;
-class UnkStruct_ov003_021082c8;
-extern class UnkStruct_ov003_021082c8 data_ov003_021258dc;
+class CSkyMenuState;
+extern class CSkyMenuState data_ov003_021258dc;
 struct Unkov003_02109598;
 extern struct Unkov003_02109598 data_ov003_02126264;
 
