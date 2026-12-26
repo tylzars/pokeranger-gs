@@ -16,6 +16,7 @@
 #include "main/code_0204123c.h"
 #include "ov026/code_020d6ee4.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "code_020744a4.h"
 #include "registers.h"
 

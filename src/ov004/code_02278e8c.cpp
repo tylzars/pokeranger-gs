@@ -9,6 +9,7 @@
 #include "ov004/code_02277680.h"
 #include "code_020779a0.h"
 #include "ov004/code_02278204.h"
+#include "ov004/code_02278da4.h"
 #include "types.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"

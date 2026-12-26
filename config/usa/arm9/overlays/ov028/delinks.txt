@@ -53,7 +53,11 @@ src/ov028/code_020d8888.cpp:
 
 // provisional: file name and boundaries
 src/ov028/code_020d9310.cpp:
-    .text       start:0x020d9310 end:0x020d9e90
+    .text       start:0x020d9310 end:0x020d9958
+
+// provisional: file name and boundaries
+src/ov028/code_020d9958.cpp:
+    .text       start:0x020d9958 end:0x020d9e90
 
 // provisional: file name and boundaries
 src/ov028/code_020d9e90.cpp:

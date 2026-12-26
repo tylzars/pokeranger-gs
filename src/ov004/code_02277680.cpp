@@ -2,6 +2,7 @@
 #include "ov004/code_02277680.h"
 #include "ov004/code_02276b58.h"
 #include "ov004/code_02278204.h"
+#include "ov004/code_02278da4.h"
 #include "ov004/code_02278e8c.h"
 #include "types.h"
 

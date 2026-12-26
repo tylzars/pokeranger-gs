@@ -17,6 +17,7 @@
 #include "ov026/code_020d56ac.h"
 #include "ov026/code_020d98fc.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "unk_virtuals.h"
 #include "code_02079d64.h"
 #include "ov026/code_020d6390.h"

@@ -11,6 +11,7 @@
 #include "main/code_02004774.h"
 #include "ov004/code_02276410.h"
 #include "ov004/code_02278204.h"
+#include "ov004/code_02278da4.h"
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229bd28.h"
 #include "ov004/code_0229c9f4.h"

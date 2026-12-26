@@ -160,8 +160,3 @@ s32 func_ov004_02278d0c(u8 *a0);
 s32 func_ov004_02278d20(void);
 void func_ov004_02278d90(struct Unk022a0224Z *a0);
 void func_ov004_02278d9c(s32 a0, struct Unk022a0224Z *a1);
-void func_ov004_02278da4(WMBssDesc *a0, struct Unkov004_02278da4B *a1);
-void func_ov004_02278e30(struct Unkov004_022779cc *a0, WMBssDesc *a1);
-void func_ov004_02278e54(struct Unkov004_02278e54 *a0, WMBssDesc *a1, s32 a2);
-void func_ov004_02278e64(s32 a0, s32 a1);
-void func_ov004_02278e78(void *a0);

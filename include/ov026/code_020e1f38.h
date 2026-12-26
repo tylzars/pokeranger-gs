@@ -13,4 +13,5 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_020620e8.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "types.h"

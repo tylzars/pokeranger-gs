@@ -6,6 +6,7 @@
 #include "ov027/code_020de078.h"
 #include "ov027/code_020e03e4.h"
 #include "ov027/code_020e28a4.h"
+#include "ov027/code_020e30fc.h"
 #include "ov027/code_020e4220.h"
 #include "ov027/code_020db65c_types.h"
 #include "main/code_02062d28.h"

@@ -173,10 +173,3 @@ void func_ov027_020e2bf0(struct Unkov027_020e2ba8 *a0, void *a1, s32 a2, s32 a3)
 void func_ov027_020e2f2c(Unkov027_020e2c8c *a0, s32 a1);
 void func_ov027_020e2f6c(struct Unkov027_020e2f6cZ *a0, s32 a1);
 void func_ov027_020e3000(struct Unkov027_020e3000Z *a0, s32 a1, s32 a2);
-void func_ov027_020e30fc(struct Unkov027_020e30fcZ *a0);
-void func_ov027_020e31c0(struct Unkov027_020e31c0Z *a0);
-s32 func_ov027_020e3254(struct Unkov027_020e3254Z *a0, s32 a1, s32 a2);
-void func_ov027_020e3384(struct Unkov027_020e3384Z *a0, s32 a1, s32 a2);
-struct Unkov027_020e3460 *func_ov027_020e3460(struct Unkov027_020e3460 *a0);
-void func_ov027_020e3488(void *a0);
-void func_ov027_020e348c(struct Unkov027_020e3460 *a0, void *a1, struct Unk02016c84Y *a2);

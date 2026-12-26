@@ -13,6 +13,7 @@
 #include "main/code_020620e8.h"
 #include "ov016/code_020d0b0c.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "main/code_0200148c.h"
 
 void func_ov026_020d1898(struct Unkov026_020d1cd4Z *a0) {

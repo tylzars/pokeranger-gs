@@ -10,6 +10,7 @@
 #include "ov027/code_020dafac.h"
 #include "ov027/code_020db13c.h"
 #include "ov027/code_020e28a4.h"
+#include "ov027/code_020e30fc.h"
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e57a4.h"
 #include "main/code_02019218.h"

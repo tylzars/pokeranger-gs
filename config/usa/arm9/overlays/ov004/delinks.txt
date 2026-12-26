@@ -526,7 +526,11 @@ src/ov004/code_02277680.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02278204.cpp:
-    .text       start:0x02278204 end:0x02278e8c
+    .text       start:0x02278204 end:0x02278da4
+
+// provisional: file name and boundaries
+src/ov004/code_02278da4.cpp:
+    .text       start:0x02278da4 end:0x02278e8c
 
 // provisional: file name and boundaries
 src/ov004/code_02278e8c.cpp:

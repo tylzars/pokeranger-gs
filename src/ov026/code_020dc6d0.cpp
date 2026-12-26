@@ -1,4 +1,5 @@
 #include "ov026/code_020dc6d0.h"
+#include "ov026/code_020de1a8.h"
 #include "code_020731b8.h"
 #include "code_02073478.h"
 #include "code_02073708.h"
@@ -30,6 +31,7 @@
 #include "main/code_0204d88c.h"
 #include "main/code_020620e8.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "main/code_0200fbcc.h"
 #include "types.h"
 #include "main/code_02003ca0.h"
@@ -559,76 +561,4 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
             }
             break;
     }
-}
-
-CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct Unkov026_020d1f9c *v2;
-    struct Unkov026_020d1f9c *v1;
-
-    mUnk_04 = 0;
-    v1 = mUnk_1c;
-    v2 = &mUnk_5c;
-    do {
-        func_ov026_020d1f9c(v1);
-        v1++;
-    } while (v1 < v2);
-    mUnk_5c.mUnk_00 = 0;
-    mUnk_5c.mUnk_04 = -1;
-    mUnk_64 = -1;
-    mUnk_b0 = 0;
-    mUnk_b4 = 0;
-    MI_CpuFill8(mUnk_68, 0, 0x24);
-    MI_CpuFill8(mUnk_8c, 0, 0x24);
-    mUnk_08 = (struct Unk02009064 *) &data_020aa770;
-}
-
-CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
-    func_ov026_020de358(this);
-}
-
-void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
-    mUnk_04 = a1;
-    mUnk_5c.mUnk_00 = a2;
-    func_0200910c((void *) mUnk_08, 0x100010c);
-    func_0200910c((void *) mUnk_08, 0x10000f6);
-    func_02018354((struct Unk02018354Y_2 *) mUnk_04, 1, 0x1387, 0x1500, 0x800, 0, 1, 0);
-    func_ov026_020de3d0();
-    func_ov026_020de3ec();
-    func_ov026_020de4c0();
-    func_ov026_020de60c();
-    if (a2 != 0) {
-        func_ov026_020de66c();
-    }
-    func_ov026_020de84c();
-    func_02016dfc((struct Unk02016c84Y *) mUnk_04, 1, 0, 1);
-    mUnk_0c = 0x48;
-    mUnk_10 = 0xa4;
-    mUnk_14 = 0x70;
-    mUnk_18 = 0x18;
-    mUnk_b4 = 0;
-}
-
-void func_ov026_020de358(CMultiPlayCaptureInfo *a0) {}
-
-void func_ov026_020de35c(struct Unkov026_020de35cY *a0, struct Unkov026_020de35cX a1) {
-    a0->mUnk_1c = a1.mUnk_00;
-}
-
-void func_ov026_020de398(struct Unkov026_020de398 *a0, s32 a1) {
-    a0->mUnk_60 = a1;
-    if (a1 < 0) {
-        a0->mUnk_60 = 0x2a4;
-    }
-}
-
-void func_ov026_020de3ac(struct Unkov026_020de3ac *a0, s32 a1) {
-    a0->mUnk_64 = a1;
-}
-
-s32 func_ov026_020de3b4(s32 a0) {
-    return func_ov026_020d1ff0((struct Unkov026_020d1f9c *) (a0 + 0x1c)) > 0;
-}
-
-void CMultiPlayCaptureInfo::func_ov026_020de3d0() {
-    GXS_SetVisiblePlane(0x17);
 }

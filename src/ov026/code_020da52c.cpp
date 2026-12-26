@@ -24,6 +24,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_02022580.h"
 #include "ov026/code_020d00c0_ov026.h"
+#include "ov026/code_020d0324.h"
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"

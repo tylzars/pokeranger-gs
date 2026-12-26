@@ -3,6 +3,7 @@
 #include "ov004/code_02276c68.h"
 #include "ov004/code_02277680.h"
 #include "ov004/code_02278204.h"
+#include "ov004/code_02278da4.h"
 #include "types.h"
 
 #pragma thumb on
