@@ -410,7 +410,7 @@ void CEnvEffectAvalanche::func_02031c6c() {
         func_02031054(&c->mUnk_30, 0x100);
         c++;
     }
-    func_02030a88(0x1000, (struct Unk02030a88 *) &mUnk_1cc);
+    func_02030a88(0x1000, &mUnk_1cc);
 
     struct Unk020320b8B *d = mUnk_26c;
     struct Unk02032314 *e = mUnk_268;

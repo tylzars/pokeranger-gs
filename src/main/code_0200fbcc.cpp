@@ -220,7 +220,7 @@ struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
 
     v1 = a1;
     v2 = 0;
-    sp20 = (struct Unk02003040B *) v2;
+    sp20 = 0;
     s32 v3 = a4;
     func_02003058(&sp20, (struct Unk02003040B *) a0);
     v4 = (struct Unk0201009cW *) func_02003060(&sp20, v2);

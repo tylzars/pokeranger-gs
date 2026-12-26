@@ -171,7 +171,7 @@ s32 CEnvEffectFilterBase::func_02033ff8() {
 }
 
 void CEnvEffectFilterBase::func_02034048() {
-    func_02030a88(0x1000, (struct Unk02030a88 *) &mUnk_13c);
+    func_02030a88(0x1000, &mUnk_13c);
 }
 
 typedef s32 (*FN)(...);

@@ -44,16 +44,16 @@ s32 func_02003094(struct Unk02003040B **a0, s32 a1) {
 }
 
 s32 func_020030c4(struct Unk02003040B **a0, s32 a1) {
-    s32 v1;
+    struct Unk02003040B *v1;
     s32 v2;
     s32 v3;
 
-    v1 = *(s32 *) ((u8 *) a0);
+    v1 = *a0;
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((struct Unk02003040B *) v1)->mUnk_10 & 1;
-    v3 = v1 + ((s32) a1 * func_02003040(a0) + ((struct Unk02003040B *) v1)->mUnk_04);
+    v2 = v1->mUnk_10 & 1;
+    v3 = (s32) v1 + ((s32) a1 * func_02003040(a0) + v1->mUnk_04);
     if (v2 == 0 || (v3 = *(s32 *) ((u8 *) v3 + 8)) == 0) {
         v3 = 0;
     }

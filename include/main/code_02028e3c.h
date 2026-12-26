@@ -78,7 +78,6 @@ struct Unk0202d274D;
 struct Unk0202dbbcC;
 struct Unk0202dbbcD;
 struct Unk0202dbbcE;
-struct Unk02030a88;
 struct Unk02030ad0B;
 struct Unk020318ecB;
 struct Unk020319ac;
@@ -88,16 +87,6 @@ struct Unk02034d48C;
 struct Unk0203ab90C;
 struct Unk020a1e78;
 class CEnvEffectBase;
-
-struct Unk02030a88 {
-    /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
 
 struct Unk02029290 {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
@@ -142,7 +131,7 @@ struct Unk02029290 {
     /* 114 */ struct Unk0202dbbcC *mUnk_114;
     /* 118 */ u8 pad_118[0x18];
     /* 130 */ struct Unk02030ad0B mUnk_130;
-    /* 13c */ struct Unk02030a88 mUnk_13c;
+    /* 13c */ struct Unk02030ad0B mUnk_13c;
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;

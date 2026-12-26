@@ -507,7 +507,7 @@ s32 CEnvEffMassPrimBase::func_020331c4() {
 }
 
 void CEnvEffMassPrimBase::func_02033214() {
-    func_02030a88(0x1000, (struct Unk02030a88 *) &mUnk_3bc);
+    func_02030a88(0x1000, &mUnk_3bc);
 }
 
 void CEnvEffMassPrimBase::func_v9() {

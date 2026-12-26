@@ -211,21 +211,11 @@ void Unk020ab014::func_0200c530() {
     } while (v1 != 0);
 }
 
-struct Unk0200c54cY {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 extern u8 data_020a2368[];
 
 void Unk020ab014::func_0200c54c(s32 a1) {
     s32 v2;
-    struct Unk0200c54cY sp4;
+    struct Unk0200bbbcY sp4;
 
     GX_SetBankForTex(a1);
     mUnk_0c.func_0200c6c0(a1);
@@ -248,7 +238,7 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     sp4.mUnk_08 = 0;
     sp4.mUnk_0c = 0;
     sp4.mUnk_00 = 2;
-    (*(s32 *) &data_020ab004) = (s32) func_0200bff4((struct Unk0200bbbcY *) &sp4, 1, 1);
+    (*(s32 *) &data_020ab004) = (s32) func_0200bff4(&sp4, 1, 1);
 }
 
 Unk0200c638::Unk0200c638() {

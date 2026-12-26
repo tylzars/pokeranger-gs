@@ -240,12 +240,12 @@ s32 Unk020305c4B::func_02030960() {
     return v1;
 }
 
-void func_02030a88(s32 a0, struct Unk02030a88 *a1) {
+void func_02030a88(s32 a0, struct Unk02030ad0B *a1) {
     a1->mUnk_01 = 0;
-    ((struct Unk02030ad0B *) a1)->mUnk_08 = a0;
+    a1->mUnk_08 = a0;
     a1->mUnk_02 = 0;
     a1->mUnk_0a = 0;
-    a1->mUnk_06 = a0;
+    a1->mUnk_06 = (u16) a0;
     a1->mUnk_04 = FX_Mul_i(a0, 0x1f000) >> 12;
 }
 
