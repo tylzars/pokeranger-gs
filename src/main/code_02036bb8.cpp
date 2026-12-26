@@ -45,8 +45,6 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 typedef s32 (*FN)(...);
 
 extern const struct Unk0209bdb8 data_0209c150[2];

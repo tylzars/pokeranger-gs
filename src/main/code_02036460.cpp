@@ -30,8 +30,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
 
 typedef s32 (*FN)(...);

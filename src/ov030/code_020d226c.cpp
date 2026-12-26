@@ -825,19 +825,3 @@ void CSignMemoInputState::func_v15() {
     v5 = mUnk_10.func_02012dd0(3);
     v5->func_v10(&sp0);
 }
-
-CSignMemoNewState::CSignMemoNewState() {}
-
-void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
-    CSignMemoNewState *a0 = this;
-    Unkov030_020d05e0 *a1 = param_1;
-    GX_ResetBankForSubBG();
-    GX_ResetBankForSubOBJ();
-    GX_SetBankForSubOBJ(8);
-    GXS_SetVisiblePlane(0x10);
-    a0->CSignMemoInputState::func_v0(a1);
-    data_020bd32c.func_0205c43c(0xf, 0);
-    data_020b61b0.func_020224f0(0, 0xf, 1);
-    data_020b61b0.func_020224f0(1, 0xf, 1);
-    a0->mUnk_04 = 1;
-}

@@ -422,7 +422,7 @@ data_ov023_020dafcc kind:bss addr:0x020dafcc
 data_ov023_020dafe8 kind:bss addr:0x020dafe8
 @7002 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss addr:0x020db270
-@7379 kind:bss addr:0x020db2c8 local
+@7152 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss addr:0x020db2d4
 @3686 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss addr:0x020db2f8

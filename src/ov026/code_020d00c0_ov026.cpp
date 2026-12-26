@@ -77,22 +77,4 @@ void CMultiPlayScrollMenuScene::func_v25() {
     ((UnkStruct_02016094 *) ((s32) this + 0x10))->func_02017c64(1);
 }
 
-CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 a1) : CMultiPlayMenuScene(1) {
-    mUnk_23c4 = a1;
-}
-
-CMultiPlayTransmissionMenuScene::~CMultiPlayTransmissionMenuScene() {}
-
-s32 CMultiPlayTransmissionMenuScene::func_v2() {
-    s32 v1;
-    UnkStruct_020422a4 *v2;
-
-    v1 = CMultiPlayMenuScene::func_v2();
-    v2 = data_020b99f8;
-    if (v2 != 0 && (v2)->func_020449d8() != 0) {
-        data_020b874c.mUnk_1194 = mUnk_23c4;
-    }
-    return v1;
-}
-
 extern u8 data_ov026_020e62b0[];

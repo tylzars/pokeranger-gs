@@ -276,22 +276,4 @@ void CCommuPokemonManage::func_v6(s32 a1) {}
 
 CCommuPokemonManage::~CCommuPokemonManage() {}
 
-static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
-    if (a) {
-        a->~CCommuIcon();
-        FreeObject(a);
-    }
-}
-
-CCommuContext::~CCommuContext() {
-    if (mUnk_5698) {
-        delete mUnk_5698;
-        mUnk_5698 = 0;
-    }
-    if (mUnk_569c) {
-        func_ov002_0210cd90_inline(mUnk_569c);
-        mUnk_569c = 0;
-    }
-}
-
 CCommuPokemonManage data_ov002_0212c590;

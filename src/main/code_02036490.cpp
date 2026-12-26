@@ -31,8 +31,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
 void CEnvEffectSnowFilter::func_v7(struct Unk02033348B *a1) {

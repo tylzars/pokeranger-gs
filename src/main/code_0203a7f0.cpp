@@ -44,8 +44,6 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 CEnvEffectEventSign::CEnvEffectEventSign() {}
 
 void CEnvEffectEventSign::func_v6() {

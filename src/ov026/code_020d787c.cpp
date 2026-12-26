@@ -1285,13 +1285,4 @@ void *UnkStruct_ov026_020e6d70::func_ov026_020da454(s32 a1) {
 
 UnkStruct_ov026_020e6d70::~UnkStruct_ov026_020e6d70() {}
 
-CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuScene(0), mUnk_23c4(0xc) {}
-
-CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
-
-void CMultiPlayDeokisisCheckScene::func_v21() {
-    GX_SetVisiblePlane(0x12);
-    GXS_SetVisiblePlane(0x1);
-}
-
 UnkStruct_ov026_020e6d70 data_ov026_020e6d70;

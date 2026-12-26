@@ -26,8 +26,6 @@
 #include "main/code_0200d218.h"
 #include "main/code_02026a44.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 extern const u8 data_0209c130[10];
 
 void CEnvEffectVolcano::func_v8(u32 a1) {

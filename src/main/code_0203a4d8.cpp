@@ -44,8 +44,6 @@
 #include "main/code_02023108.h"
 #include "registers.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 extern const struct Unk0209bdb8 data_0209c260;
 extern const struct Unk0209bdb8 data_0209c26a;
 const struct Unk0209bdb8 data_0209c26a = {2, {0, 0}, 0x4d0, -64, 0};

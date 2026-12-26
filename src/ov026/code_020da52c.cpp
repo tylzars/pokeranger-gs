@@ -292,7 +292,3 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
     }
     return v1;
 }
-
-CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene() : CMultiPlayScrollMenuScene(1), mUnk_23c8(0), mUnk_23cc(0) {}
-
-CMultiPlayQuestSelectScene::~CMultiPlayQuestSelectScene() {}

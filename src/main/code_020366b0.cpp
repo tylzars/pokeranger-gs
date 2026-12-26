@@ -31,8 +31,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
-
 typedef s32 (*FN)(...);
 
 const struct Unk0209bdb8 data_0209c150[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
