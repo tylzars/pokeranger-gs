@@ -89,7 +89,7 @@ void CEnvEffectStorm::func_v6() {
     } while (v1 < 0x40);
 }
 
-void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1) {
+void Unk02029298::func_0202ab18(struct Unk0202ab18 *a1) {
     a1->mUnk_08 = 0;
     a1->mUnk_24 = 1;
     a1->mUnk_28 = 0;
@@ -99,8 +99,8 @@ void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1) {
     a1->mUnk_38 = 0x80;
     a1->mUnk_30 = 0;
     a1->mUnk_04 = 0;
-    func_0202b130(a0, 0, &a1->mUnk_3c, 1);
-    func_0202b204(a0, 0, a1->mUnk_7c);
+    func_0202b130(0, &a1->mUnk_3c, 1);
+    func_0202b204(0, a1->mUnk_7c);
 }
 
 struct Unk0202ab78Y {
@@ -201,7 +201,7 @@ void CEnvEffectStorm::func_v7(void *a1) {
         v6->mUnk_06 = mUnk_10c;
         v6->mUnk_02 = v7 << 2;
         for (v8 = 0; v8 < mUnk_10c; v8++) {
-            func_0202ab18((struct Unk02029298 *) this, &v6->mUnk_08[v8]);
+            ((struct Unk02029298 *) this)->func_0202ab18(&v6->mUnk_08[v8]);
             v6->mUnk_08[v8].mUnk_14 = 0xffff / mUnk_10c * v8 + (v7 % 2 << 0xa);
             v6->mUnk_08[v8].mUnk_16 = v7 + 1 << 7;
             v6->mUnk_08[v8].mUnk_18 = v7 * 0xc + 0x20 << 0xc;
@@ -213,7 +213,7 @@ void CEnvEffectStorm::func_v7(void *a1) {
         v6++;
     }
     func_v5(0xf0);
-    func_0202b048((struct Unk0202b048 *) this);
+    ((struct Unk0202b048 *) this)->func_0202b048();
     mUnk_fc = 0;
 }
 
@@ -276,7 +276,7 @@ void CEnvEffectStorm::func_v20() {
 }
 
 #pragma opt_strength_reduction off
-void func_0202b048(struct Unk0202b048 *a0) {
+void Unk0202b048::func_0202b048() {
     s32 v2;
     s32 v3;
     s32 i;
@@ -298,8 +298,8 @@ void func_0202b048(struct Unk0202b048 *a0) {
             v4 = MUL_FIXED12_ROUNDED(v3, v6) >> 12;
             v5 = MUL_FIXED12_ROUNDED(v3, v7) >> 12;
         }
-        a0->mUnk_234[i].mUnk_00 = v4;
-        a0->mUnk_234[i].mUnk_02 = v5;
+        mUnk_234[i].mUnk_00 = v4;
+        mUnk_234[i].mUnk_02 = v5;
         if (i % 2 == 1) {
             v1 += 0x88;
             if (i % 4 == 3) {
@@ -314,7 +314,7 @@ void func_0202b048(struct Unk0202b048 *a0) {
 extern const s32 data_0209bd84[];
 extern const s32 data_0209bd94[];
 
-void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3) {
+void Unk02029298::func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3) {
     struct Unk0203068c *o = (struct Unk0203068c *) a2;
     u8 v1 = data_0209bd80[a1].mUnk_00;
     u8 v2 = data_0209bd80[a1].mUnk_01;
@@ -333,7 +333,7 @@ void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a
     o->mUnk_08 = (data_0209bd80[a1].mUnk_03 << 4) + (s32) data_0209bd84;
 }
 
-void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2) {}
+void Unk02029298::func_0202b204(s32 a1, u8 *a2) {}
 
 s32 CEnvEffectStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);

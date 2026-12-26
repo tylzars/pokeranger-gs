@@ -88,6 +88,6 @@ s32 CNCGRFile::func_0200d2f8() {
     return v1 ? v1->mUnk_10 : 0;
 }
 
-void func_0200d30c(struct Unk0200d30c *a0) {
-    a0->mUnk_0c += (s32) a0;
+void Unk0200d30c::func_0200d30c() {
+    mUnk_0c += (s32) this;
 }

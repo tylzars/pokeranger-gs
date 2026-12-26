@@ -129,7 +129,7 @@ void CEnvEffectEmitPrim::func_v7(void *a1) {
     mUnk_17c->func_02030fe4(&mUnk_1a8);
     func_02031054(&mUnk_1a8, 0x20);
     func_02029424(&mUnk_cc, 0);
-    func_020305c4(mUnk_180, &mUnk_1b8);
+    mUnk_180->func_020305c4(&mUnk_1b8);
     mUnk_17c->func_02030ad0(&mUnk_1f8, 1);
     if (b1->mUnk_80 == 0xff) {
         mUnk_168 = 1;
@@ -192,7 +192,7 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
                 if (mUnk_7c == 0x28 && v5 == 1) {
                     if (mUnk_180 != mUnk_188[3]) {
                         mUnk_180 = mUnk_188[3];
-                        func_020305c4(mUnk_180, &mUnk_1b8);
+                        mUnk_180->func_020305c4(&mUnk_1b8);
                     }
                 }
                 v7 = mUnk_74;
@@ -201,7 +201,7 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
                     mUnk_164 = 1;
                     mUnk_17c->func_02030ad0(&mUnk_1f8, 0);
                     if (mUnk_17c->mUnk_17 != 0) {
-                        func_020305c4(mUnk_184, &mUnk_1b8);
+                        mUnk_184->func_020305c4(&mUnk_1b8);
                     }
                 } else {
                     mUnk_16c = mUnk_16c + 1;
@@ -261,7 +261,7 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
         if (flag == 1) {
             mUnk_a8.mUnk_18 = mUnk_1f8.mUnk_04;
             func_020292c4(&mUnk_a8);
-            func_02031148(&mUnk_1a8);
+            mUnk_1a8.func_02031148();
             mUnk_cc.mUnk_0a = mUnk_1a8.mUnk_08;
             mUnk_cc.mUnk_08 = mUnk_1a8.mUnk_0a;
             func_02029424(&mUnk_cc, 0);

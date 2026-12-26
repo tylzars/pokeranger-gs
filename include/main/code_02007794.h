@@ -93,6 +93,7 @@ struct Unk02007b08 {
 struct NNSG2dCharCanvas;
 
 struct Unk02008174 {
+    s32 func_02008174();
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ s32 mUnk_74;
     /* 78 */ u8 pad_78[0x24];
@@ -111,18 +112,11 @@ struct Unk02008174 {
 };
 
 struct Unk020081b8 {
+    s32 func_020081b8();
     /* 00 */ u8 pad_00[0x9c];
     /* 9c */ s32 mUnk_9c;
 };
 
 struct NNSG2dCharCanvas;
 
-void func_02007794(struct Unk0200747c *a0);
 void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6);
-void func_020078c8(struct Unk0200747c *a0);
-void func_020078f0(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-u8 *func_02007a30(struct Unk0200747c *a0, struct Unk0200747cB *a1, const s8 *str, s32 target);
-void func_02007ae8(struct Unk0200747c *a0, s32 a1, s32 a2);
-s32 func_02007af4(struct Unk0200747c *a0, s32 a1);
-s32 func_02008174(struct Unk02008174 *a0);
-s32 func_020081b8(struct Unk020081b8 *a0);

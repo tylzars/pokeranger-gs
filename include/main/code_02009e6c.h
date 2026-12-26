@@ -87,6 +87,7 @@ struct Unk0200a910 {
 };
 
 struct Unk0200aa80 {
+    s32 func_0200aa80();
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x38];
     /* 3c */ CNCLRFile mUnk_3c;
@@ -139,5 +140,4 @@ s32 func_0200a59c(s32 a0, struct UnkS32x7 *a1);
 s32 func_0200a6e4(s32 a0, struct UnkS32x7 *a1);
 void *func_0200a82c(void *a0);
 void *func_0200a854(void *a0);
-s32 func_0200aa80(struct Unk0200aa80 *a0);
 void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2);

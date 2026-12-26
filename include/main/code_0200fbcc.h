@@ -126,13 +126,10 @@ public:
 
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9);
-Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c *a0, s32 a1);
 s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-void func_0201006c(struct Unk0200ed34 *a0);
 s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
 void func_0201027c(s32 *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0201029c(s32 *a0);
 void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1);
-void func_020102e8(struct Unk0200f478 *a0);
 void **func_02010448(void **a0);

@@ -48,7 +48,7 @@ CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s
         if (a4 & a2->mUnk_1c[i].mUnk_00) {
             s32 *l = (s32 *) func_0201025c(a1, b + i);
             if (l != 0) {
-                func_0200edb8(a0, l, (struct Unk0200bb78 **) g);
+                a0->func_0200edb8(l, (struct Unk0200bb78 **) g);
                 UnpackCellBankFile(g, &q);
                 e[k] = q;
                 f[k] = 0;
@@ -112,7 +112,7 @@ CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s
                 if ((a5 & 8) && f[k2] != 0) {
                     w = 1;
                 }
-                func_02013018((struct Unk02013018Y *) n, (struct Unk02013018X *) a0->mUnk_20[m].mUnk_00,
+                ((struct Unk02013018Y *) n)->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00,
                               (struct Unk02013018W *) ((a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0),
                               (struct CommandListWriter *) &v->mUnk_10, w, &t);
                 r += u + sizeof(CActorDLCell);
@@ -126,7 +126,7 @@ CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s
                         z->mUnk_0c[j] = v;
                     }
                     m = a6[c[i].mUnk_04];
-                    func_02013018((struct Unk02013018Y *) n, (struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0,
+                    ((struct Unk02013018Y *) n)->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0,
                                   (struct CommandListWriter *) &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
                     r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
@@ -145,12 +145,12 @@ CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s
                         s32 t = 0;
                         u16 *y = x;
                         if (v != 0) {
-                            func_0201366c((struct Unk0201366c *) v, x);
+                            ((struct Unk0201366c *) v)->func_0201366c(x);
                             x += v->mUnk_04;
                             t = 1;
                         }
                         if (w != 0) {
-                            func_0201366c((struct Unk0201366c *) w, y);
+                            ((struct Unk0201366c *) w)->func_0201366c(y);
                             if (t == 0) {
                                 x += v->mUnk_04;
                             }

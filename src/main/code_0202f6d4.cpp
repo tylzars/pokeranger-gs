@@ -156,7 +156,7 @@ void CEnvEfParamPrim::func_v7(void *a1) {
     }
     mUnk_128->func_02030fe4(&mUnk_174);
     func_02029424(&mUnk_cc, 0);
-    func_020305c4(mUnk_12c, &mUnk_184);
+    mUnk_12c->func_020305c4(&mUnk_184);
     mUnk_128->func_02030ad0(&mUnk_1c4, 1);
     CEnvEffectBase::func_v18(0, -1);
 }
@@ -222,7 +222,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                 if (mUnk_7c == 0x28 && d == 1) {
                     if (mUnk_12c != mUnk_134[3]) {
                         mUnk_12c = mUnk_134[3];
-                        func_020305c4(mUnk_12c, &mUnk_184);
+                        mUnk_12c->func_020305c4(&mUnk_184);
                     }
                 }
                 if (mUnk_74 != 0 && mUnk_114 >= mUnk_74) {
@@ -230,7 +230,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                     mUnk_10c = 1;
                     mUnk_128->func_02030ad0(&mUnk_1c4, 0);
                     if (mUnk_128->mUnk_17 != 0) {
-                        func_020305c4(mUnk_130, &mUnk_184);
+                        mUnk_130->func_020305c4(&mUnk_184);
                     }
                 } else {
                     mUnk_114++;
@@ -272,7 +272,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
             mUnk_14c += mUnk_144;
             mUnk_150 += mUnk_148;
             if (mUnk_fc == 1) {
-                func_02031304(&mUnk_1d0, 1);
+                mUnk_1d0.func_02031304(1);
                 mUnk_150 -= mUnk_1d0.mUnk_04;
             }
             if (mUnk_e8 == 1) {
@@ -311,7 +311,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                 a = false;
             }
             func_020292c4(&mUnk_a8);
-            func_02031148(&mUnk_174);
+            mUnk_174.func_02031148();
             mUnk_cc.mUnk_0a = mUnk_174.mUnk_08;
             mUnk_cc.mUnk_08 = mUnk_174.mUnk_0a;
             func_02029424(&mUnk_cc, 0);
@@ -563,17 +563,17 @@ void CEnvEfParamPrim::func_v21(struct Unk02030500B *a1) {
     mUnk_184.mUnk_28 = v6;
 }
 
-void func_020305c4(struct Unk020305c4 *a0, struct Unk020305c4B *a1) {
+void Unk020305c4::func_020305c4(struct Unk020305c4B *a1) {
     a1->mUnk_00.mUnk_00 = 0;
     a1->mUnk_00.mUnk_01 = 2;
-    a1->mUnk_00.mUnk_0c = a0->mUnk_04;
-    a1->mUnk_00.mUnk_10 = a0->mUnk_08;
-    a1->mUnk_00.mUnk_18 = a0->mUnk_10;
-    a1->mUnk_00.mUnk_1c = a0->mUnk_0c;
-    a1->mUnk_20 = a0->mUnk_14;
-    a1->mUnk_28 = a0->mUnk_1c;
-    a1->mUnk_24 = a0->mUnk_18;
-    a1->mUnk_2c = a0->mUnk_20;
+    a1->mUnk_00.mUnk_0c = mUnk_04;
+    a1->mUnk_00.mUnk_10 = mUnk_08;
+    a1->mUnk_00.mUnk_18 = mUnk_10;
+    a1->mUnk_00.mUnk_1c = mUnk_0c;
+    a1->mUnk_20 = mUnk_14;
+    a1->mUnk_28 = mUnk_1c;
+    a1->mUnk_24 = mUnk_18;
+    a1->mUnk_2c = mUnk_20;
     a1->mUnk_00.mUnk_03 = 0;
     a1->mUnk_00.mUnk_02 = 0;
 }

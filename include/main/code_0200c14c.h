@@ -64,16 +64,24 @@ struct Unk0200c988B {
 };
 
 struct Unk0200c6a8 {
+    void func_0200c6a4();
+    void func_0200c6a8();
+    void func_0200c6c0(s32 a1);
     /* 000 */ u8 pad_00[0x200];
     /* 200 */ s32 mUnk_200;
 };
 
 struct Unk0200cd78 {
+    void func_0200cd78();
+    void func_0200cd90();
+    void func_0200cd94(s32 a1);
     /* 000 */ u8 pad_00[0x200];
     /* 200 */ s32 mUnk_200;
 };
 
 struct Unk0200cdd8 {
+    void func_0200cdd8();
+    void func_0200cdec();
     /* 00 */ struct CommandListWriter mUnk_00;
     /* 14 */ void *mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -81,6 +89,7 @@ struct Unk0200cdd8 {
 };
 
 struct Unk0200ce0c {
+    void func_0200ce0c(s32 a1);
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -97,18 +106,9 @@ struct Unkov002_02113460U {
 extern s32 data_020ab224;
 
 void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
-void func_0200c6a4(struct Unk0200c6a8 *a0);
-void func_0200c6a8(struct Unk0200c6a8 *a0);
-void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1);
 void func_0200cd74(s32 a0);
-void func_0200cd78(struct Unk0200cd78 *a0);
-void func_0200cd90(struct Unk0200cd78 *a0);
-void func_0200cd94(struct Unk0200cd78 *a0, s32 a1);
 void func_0200cdcc(s32 a0);
-void func_0200cdd8(struct Unk0200cdd8 *a0);
-void func_0200cdec(struct Unk0200cdd8 *a0);
-void func_0200ce0c(struct Unk0200ce0c *a0, s32 a1);

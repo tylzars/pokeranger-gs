@@ -185,11 +185,11 @@ void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_14) {
         return;
     }
-    func_020078f0(&mUnk_18, &mUnk_04[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
+    mUnk_18.func_020078f0(&mUnk_04[a1].mUnk_18, a2, a3, a4, a5, a6, a7);
 }
 
 void CBGText::func_v5(s32 a1, s32 a2, s32 a3) {
-    func_02007a30(&mUnk_18, &mUnk_04[a1].mUnk_18, (const s8 *) a2, a3);
+    mUnk_18.func_02007a30(&mUnk_04[a1].mUnk_18, (const s8 *) a2, a3);
 }
 
 void CBGText::func_v6(s32 a1, void *a2) {

@@ -1650,7 +1650,7 @@ void *UnkStruct_02016094::func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32
     struct UnkU8x4 b44;
 
     v1 = mUnk_27c[a1].mUnk_00;
-    func_0200baf8((struct Unk0200baf8 *) (a1 == 0 ? data_020aa7d4 : &data_020aa7d4[1]), &b44,
+    ((struct Unk0200baf8 *) (a1 == 0 ? data_020aa7d4 : &data_020aa7d4[1]))->func_0200baf8(&b44,
                   NNSi_G2dCalcRequiredOBJ(a3->mUnk_08 >> 3, a3->mUnk_0c >> 3), 0);
     if (v1 != 0) {
         if (a1 == 0) {

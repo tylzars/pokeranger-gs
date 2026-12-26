@@ -228,7 +228,7 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     struct Unk0200c54cY sp4;
 
     GX_SetBankForTex(a1);
-    func_0200c6c0(&mUnk_0c, a1);
+    mUnk_0c.func_0200c6c0(a1);
     mUnk_08 = 0;
     if (mUnk_04 != 0) {
         delete[] mUnk_04;
@@ -268,13 +268,13 @@ void Unk020ab014::func_0200c664() {
     data_020ab004 = 0;
 }
 
-void func_0200c6a4(struct Unk0200c6a8 *a0) {}
+void Unk0200c6a8::func_0200c6a4() {}
 
-void func_0200c6a8(struct Unk0200c6a8 *a0) {
-    a0->mUnk_200 = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
+void Unk0200c6a8::func_0200c6a8() {
+    mUnk_200 = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
 }
 
-void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1) {
+void Unk0200c6a8::func_0200c6c0(s32 a1) {
     s32 v1;
 
     v1 = 0;
@@ -290,7 +290,7 @@ void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1) {
     if ((a1 & 8) != 0) {
         v1 += 0x20000;
     }
-    NNS_GfdInitLnkTexVramManager(v1, 0, a0, a0->mUnk_200, 1);
+    NNS_GfdInitLnkTexVramManager(v1, 0, this, mUnk_200, 1);
 }
 
 void func_0200c704(s32 a0) {

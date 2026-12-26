@@ -90,7 +90,7 @@ void CEnvEffectSnow::func_v7(void *a1) {
     func_v27(0);
     mUnk_170 = 0;
     mUnk_184 = 1;
-    func_020305c4(mUnk_fc, &mUnk_124);
+    mUnk_fc->func_020305c4(&mUnk_124);
     v4 = mUnk_7c;
     if (v4 == 0x14) {
         mUnk_124.mUnk_00.mUnk_0c = 0x1400;

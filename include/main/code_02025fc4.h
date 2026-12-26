@@ -58,6 +58,7 @@ struct Unk02030500B {
 };
 
 struct Unk02030fe4 {
+    s32 func_02031148();
     /* 0 */ u8 pad_00[0x1];
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
@@ -73,6 +74,7 @@ struct Unk02030fe4 {
 };
 
 struct Unk02031304 {
+    s32 func_02031304(s32 a1);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

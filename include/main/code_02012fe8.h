@@ -33,6 +33,8 @@ struct Unk02013018X {
 };
 
 struct Unk02013018Y {
+    s32 func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
+                  s32 a4, s32 *a5);
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ struct UnkU16x3 *mUnk_04;
@@ -50,12 +52,14 @@ struct Unk02013568Y {
 };
 
 struct Unk02013568Z {
+    void func_02013568(struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3);
     /* 00 */ s32 pad_00[5];
     /* 14 */ u32 *mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
 
 struct Unk0201366c {
+    struct Unk0201366c *func_0201366c(u16 *a1);
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 *mUnk_08;
@@ -65,8 +69,3 @@ struct Unk0201366c {
 #include "fx_sincos.h"
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2);
-s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
-                  s32 a4, s32 *a5);
-void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3);
-struct Unk0201366c *func_0201366c(struct Unk0201366c *a0, u16 *a1);
-s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk0200beb4 *a2);

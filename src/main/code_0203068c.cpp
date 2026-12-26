@@ -456,12 +456,12 @@ void func_02031054(struct Unk02030fe4 *a0, s32 a1) {
     struct Unk02030fe4 b0 = *a0;
     u16 n = MATH_Rand16_i(&gRandContext, a1);
     for (s32 i = 0; i < n; i++) {
-        func_02031148(&b0);
+        b0.func_02031148();
     }
     *a0 = b0;
 }
 
-s32 func_02031148(struct Unk02030fe4 *a0) {
+s32 Unk02030fe4::func_02031148() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -476,32 +476,32 @@ s32 func_02031148(struct Unk02030fe4 *a0) {
         if (v2 == data_020b6d0c) {
             break;
         }
-        if (a0->mUnk_05 == 1) {
+        if (mUnk_05 == 1) {
             v1 = 1;
         } else {
-            v3 = a0->mUnk_02 + 1;
-            a0->mUnk_02 = v3;
-            if (a0->mUnk_03 - 1 < (v3 & 0xff)) {
-                a0->mUnk_02 = 0;
-                v4 = a0->mUnk_04 + 1;
-                a0->mUnk_04 = v4;
-                v5 = a0->mUnk_05 - 1;
+            v3 = mUnk_02 + 1;
+            mUnk_02 = v3;
+            if (mUnk_03 - 1 < (v3 & 0xff)) {
+                mUnk_02 = 0;
+                v4 = mUnk_04 + 1;
+                mUnk_04 = v4;
+                v5 = mUnk_05 - 1;
                 if (v5 < (v4 & 0xff)) {
-                    if ((a0->mUnk_01 & 2) != 0) {
-                        a0->mUnk_04 = 0;
+                    if ((mUnk_01 & 2) != 0) {
+                        mUnk_04 = 0;
                     } else {
                         v1 = 1;
-                        a0->mUnk_04 = v5;
+                        mUnk_04 = v5;
                     }
                 }
-                a0->mUnk_08 = (s16) a0->mUnk_06 * (s16) a0->mUnk_04;
-                v6 = a0->mUnk_08;
+                mUnk_08 = (s16) mUnk_06 * (s16) mUnk_04;
+                v6 = mUnk_08;
                 if (v6 < 0x100) {
-                    a0->mUnk_0a = a0->mUnk_0e;
+                    mUnk_0a = mUnk_0e;
                 } else {
-                    a0->mUnk_0a = a0->mUnk_07 * (v6 >> 8);
-                    v7 = a0->mUnk_08;
-                    a0->mUnk_08 = v7 % 0x100;
+                    mUnk_0a = mUnk_07 * (v6 >> 8);
+                    v7 = mUnk_08;
+                    mUnk_08 = v7 % 0x100;
                 }
             }
         }
@@ -533,28 +533,28 @@ void func_02031234(struct UnkS32x11 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a
     a0->mUnk_18 = (s32) ((((s64) v4 << 0xc) / (s64) v2));
 }
 
-s32 func_02031304(struct Unk02031304 *a0, s32 a1) {
+s32 Unk02031304::func_02031304(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     if (a1 == 0) {
-        v1 = a0->mUnk_00;
+        v1 = mUnk_00;
         if (v1 == 0) {
             return 1;
         }
     }
-    a0->mUnk_04 = a0->mUnk_04 + a0->mUnk_0c;
-    v2 = a0->mUnk_0c - a0->mUnk_08;
-    a0->mUnk_0c = v2;
-    v3 = a0->mUnk_10;
+    mUnk_04 = mUnk_04 + mUnk_0c;
+    v2 = mUnk_0c - mUnk_08;
+    mUnk_0c = v2;
+    v3 = mUnk_10;
     if (v3 > v2) {
-        a0->mUnk_0c = v3;
+        mUnk_0c = v3;
     }
-    v4 = a0->mUnk_00;
+    v4 = mUnk_00;
     if (v4 != 0) {
-        a0->mUnk_00 = v4 - 1;
+        mUnk_00 = v4 - 1;
     }
     return 0;
 }

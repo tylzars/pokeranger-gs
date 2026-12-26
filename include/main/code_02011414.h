@@ -28,6 +28,7 @@ struct Unk02010b3cC {
 };
 
 struct Unk020136c4 {
+    s32 func_020136c4(struct Unk020136c4B *a1, struct Unk0200beb4 *a2);
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 *mUnk_08;

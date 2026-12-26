@@ -636,7 +636,7 @@ void CPlayerGauge::func_02059f14() {
         }
     }
     if (mUnk_2218 != NULL && (mUnk_1604 == 0 || mUnk_1604 == 2)) {
-        func_0205b624((struct Unk0205b624 *) mUnk_2218);
+        ((struct Unk0205b624 *) mUnk_2218)->func_0205b624();
     }
     if (mUnk_1614 == 2) {
         return;
@@ -676,7 +676,7 @@ void CPlayerGauge::func_02059f14() {
         mUnk_1670.func_0205b16c();
         mUnk_1c44.func_0205b16c();
         if (mUnk_2218 != NULL && mUnk_1604 == 1) {
-            func_0205b624((struct Unk0205b624 *) mUnk_2218);
+            ((struct Unk0205b624 *) mUnk_2218)->func_0205b624();
         }
     } else {
         mUnk_14[0].func_v3();

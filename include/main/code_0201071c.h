@@ -18,6 +18,7 @@ struct Unk02056c88Z;
 class CActor;
 
 struct Unk0200fe6c {
+    Unk0200fe6cB *func_0200fe6c(s32 a1);
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ u32 mUnk_14;
     /* 18 */ u8 pad_18[0x10];

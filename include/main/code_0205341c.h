@@ -24,6 +24,7 @@ struct Unk02056878 {
 };
 
 struct Unk02056878B {
+    void func_02056878(struct Unk02056878 *a1);
     /* 000 */ u8 pad_00[0x1e4];
     /* 1e4 */ u8 mUnk_1e4;
     /* 1e5 */ u8 mUnk_1e5;

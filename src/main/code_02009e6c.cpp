@@ -560,12 +560,12 @@ void Unk0200a910::func_0200aa00(s32 a1, s32 a2, s32 a3) {
     func_020098c4((v3 >> 2) & 1, a1 + mUnk_3c.func_0200d3f4(), a2, v2);
 }
 
-s32 func_0200aa80(struct Unk0200aa80 *a0) {
+s32 Unk0200aa80::func_0200aa80() {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     v2 = data_02096c0c[v1];
     v3 = v1 & 3;
     if (v2 != 0 && (*(u16 *) ((u8 *) v2 + 0x4000000) & 0x2000) != 0) {
@@ -592,7 +592,7 @@ void func_0200aab8(struct Unk0200aa80 *a0, s32 a1, s32 a2) {
     if (v2 <= 0 || v2 > a0->mUnk_3c.func_0200d408() - a1) {
         v2 = a0->mUnk_3c.func_0200d408() - a1;
     }
-    v3 = func_0200aa80(a0);
+    v3 = a0->func_0200aa80();
     v4 = a0->mUnk_00;
     func_0200993c((v4 >> 2) & 1, (void *) (a1 + a0->mUnk_3c.func_0200d3f4()), v3, v2);
 }

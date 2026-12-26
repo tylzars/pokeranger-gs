@@ -82,6 +82,7 @@ struct Unk0206a438 {
 };
 
 struct Unk0200baf8 {
+    s32 func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3);
     /* 000 */ u8 pad_00[0x410];
     /* 410 */ s32 mUnk_410;
     /* 414 */ s32 mUnk_414;
@@ -96,6 +97,7 @@ struct Unk0200bb78Y {
 };
 
 struct Unk0200bb78Z {
+    void func_0200bb78(struct Unk0200bb78Y *a1, s32 a2);
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -123,6 +125,7 @@ struct Unk0200bbbcZ {
 };
 
 struct Unk0200beb4 {
+    void func_0200beb4(void *a1, s32 a2, s32 a3);
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mUnk_0c;
 };
@@ -230,9 +233,6 @@ void DC_StoreRange(const void *, u32);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
-s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3);
 void func_0200bb50(void);
-void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2);
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2);
-void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3);

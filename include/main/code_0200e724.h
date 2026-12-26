@@ -38,11 +38,6 @@ struct Unk0200ee10C {
 
 s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 void *func_0200e9cc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-s32 func_0200ed34(struct Unk0200ed34 *a0);
 struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-struct Unk0200ed34 *func_0200eda4(struct Unk0200ed34 *a0);
-void func_0200edb8(struct Unk0200ed34 *a0, s32 *a1, struct Unk0200bb78 **a2);
-s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                  s32 a8, s32 a9, s32 a10);
 void func_0200f35c(struct Unk0200ed34 *a0);
 class CActorDataManage;

@@ -3,11 +3,11 @@
 #include "types.h"
 
 struct Unk020477a8 {
+    void func_020477a8(s32 a1);
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ u8 mUnk_08[1];
 };
 
-void func_020477a8(struct Unk020477a8 *a0, s32 a1);
 #include "main/code_020422a4.h"
 
 struct Unk020474cc;
@@ -15,6 +15,7 @@ struct Unk020477e0;
 struct Unk0204785c;
 
 struct Unk020477e0 {
+    s32 func_020477e0(s32 a1);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 mUnk_08[1];
@@ -35,5 +36,4 @@ void func_020474e0(s32 a0);
 struct Unk020477e0 *func_020474e4(struct Unk020477e0 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0204751c(struct Unk020477e0 *a0);
 void func_02047798(s32 a0);
-s32 func_020477e0(struct Unk020477e0 *a0, s32 a1);
 s32 func_0204785c(struct Unk0204785c *a0);

@@ -235,7 +235,7 @@ void CActor::func_v5(s32 a1, s32 a2) {
     }
     v1 = a0->mUnk_1c;
     if (v1) {
-        a0->mUnk_10 = (int) func_0200fe6c((struct Unk0200fe6c *) v1, a1);
+        a0->mUnk_10 = (int) ((struct Unk0200fe6c *) v1)->func_0200fe6c(a1);
         v2 = (Unk0200fe6cB *) a0->mUnk_10;
         if (v2) {
             a0->mUnk_20.func_02011884(v2);
@@ -288,7 +288,7 @@ BOOL CActor::func_020109d8(u32 a1) {
 
     v1 = (struct Unk0200fe6c *) mUnk_1c;
     if (v1 != 0) {
-        return func_0200fe6c(v1, a1) != 0;
+        return v1->func_0200fe6c(a1) != 0;
     }
     return 0;
 }
@@ -616,7 +616,7 @@ void CActor::CDrawImp::func_02011480() {
 }
 
 s32 CActor::CDrawImp::func_020114b8(void *a1, struct Unk020136c4B *a2) {
-    return func_020136c4((struct Unk020136c4 *) a1, a2, (struct Unk0200beb4 *) mUnk_34);
+    return ((struct Unk020136c4 *) a1)->func_020136c4(a2, (struct Unk0200beb4 *) mUnk_34);
 }
 
 void CActor::CDrawImp::func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4) {

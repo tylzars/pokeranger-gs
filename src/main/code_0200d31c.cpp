@@ -56,7 +56,7 @@ s32 CNCLRFile::func_0200d31c(s32 *a1) {
         *a1 = 0;
         return 0;
     }
-    func_0200d30c((struct Unk0200d30c *) (v1 + 8));
+    ((struct Unk0200d30c *) (v1 + 8))->func_0200d30c();
     *a1 = v1 + 8;
     return 1;
 }

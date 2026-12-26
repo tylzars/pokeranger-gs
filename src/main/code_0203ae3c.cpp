@@ -69,7 +69,7 @@ void CEnvEffectPokemonTeleport::func_v7(void *a1) {
     func_v5(p1->mUnk_74);
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c(p1->mUnk_10);
-    func_020305c4(mUnk_114[0], &mUnk_124);
+    mUnk_114[0]->func_020305c4(&mUnk_124);
     mUnk_104[0]->func_02030ad0(&mUnk_164, 1);
     mUnk_f0 = 0;
     mUnk_f4 = 0;
@@ -118,7 +118,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
             }
             break;
         case 3:
-            func_020305c4(mUnk_114[1], &mUnk_124);
+            mUnk_114[1]->func_020305c4(&mUnk_124);
             mUnk_104[1]->func_02030ad0(&mUnk_164, 1);
             mUnk_f0 = 4;
             break;

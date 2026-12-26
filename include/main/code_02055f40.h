@@ -237,4 +237,3 @@ Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1);
 void func_020564c0(struct Unk020564c0Z *a0, struct UnkU8x2 *a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
 void **func_02056704(void **a0);
-void func_02056878(struct Unk02056878B *a0, struct Unk02056878 *a1);

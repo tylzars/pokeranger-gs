@@ -242,7 +242,7 @@ void CActorDataManage::func_0200e920(struct UnkS32x3 *a1) {
     for (v1 = 0; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2 != 0 && v2 == a1) {
-            func_0201006c((struct Unk0200ed34 *) v2);
+            ((struct Unk0200ed34 *) v2)->func_0201006c();
             mUnk_04[v1] = 0;
         }
     }
@@ -255,7 +255,7 @@ void CActorDataManage::func_0200e978() {
     for (v1 = 0; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2 != 0) {
-            func_0201006c(v2);
+            v2->func_0201006c();
             mUnk_04[v1] = 0;
         }
     }
@@ -377,8 +377,8 @@ void CActorDataManage::func_0200ecd8() {
     mUnk_34 = 0;
 }
 
-s32 func_0200ed34(struct Unk0200ed34 *a0) {
-    return (a0->mUnk_30 & 1) != 0;
+s32 Unk0200ed34::func_0200ed34() {
+    return (mUnk_30 & 1) != 0;
 }
 
 struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -407,12 +407,12 @@ struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s3
     return a0;
 }
 
-struct Unk0200ed34 *func_0200eda4(struct Unk0200ed34 *a0) {
-    func_0200f3b8(a0);
-    return a0;
+struct Unk0200ed34 *Unk0200ed34::func_0200eda4() {
+    func_0200f3b8(this);
+    return this;
 }
 
-void func_0200edb8(struct Unk0200ed34 *a0, s32 *a1, struct Unk0200bb78 **a2) {
+void Unk0200ed34::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
     s32 v1;
 
     v1 = *a1 & 0xf0;
@@ -429,7 +429,7 @@ void func_0200edb8(struct Unk0200ed34 *a0, s32 *a1, struct Unk0200bb78 **a2) {
     }
 }
 
-s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+s32 Unk0200ed34::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                   s32 a8, s32 a9, s32 a10) {
     s32 x;
     s32 b;
@@ -437,13 +437,13 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
     s32 *d;
     NNSG2dBinaryFileHeader *e;
 
-    a0->mUnk_00 = a2;
-    a0->mUnk_04 = a3;
-    a0->mUnk_08 = a4;
-    x = a0->mUnk_34;
-    a0->mUnk_20 = (struct Unk0200f448 *) (a0->mUnk_0c != 0 ? x : 0);
-    b = x + a0->mUnk_0c * 8 + a0->mUnk_10 * 4;
-    b += a0->mUnk_14 * 4;
+    mUnk_00 = a2;
+    mUnk_04 = a3;
+    mUnk_08 = a4;
+    x = mUnk_34;
+    mUnk_20 = (struct Unk0200f448 *) (mUnk_0c != 0 ? x : 0);
+    b = x + mUnk_0c * 8 + mUnk_10 * 4;
+    b += mUnk_14 * 4;
     c = (struct Unk0200ee10 *) func_02003060((s32 *) a1, 0);
     d = (s32 *) func_0201025c(a1, 1);
     if (d != 0) {
@@ -454,17 +454,17 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
         } else {
             e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094((struct Unk0201025c **) a1, 1), -4);
         }
-        func_0200edb8(a0, d, (struct Unk0200bb78 **) e);
+        func_0200edb8(d, (struct Unk0200bb78 **) e);
         GetUnpackedPaletteData((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &f);
         DC_StoreRange(f->mUnk_0c, f->mUnk_08);
-        a0->mUnk_18.mUnk_04 = e;
-        func_020102c8((struct UnkS32x2 **) &a0->mUnk_18, f);
+        mUnk_18.mUnk_04 = e;
+        func_020102c8((struct UnkS32x2 **) &mUnk_18, f);
         if (a4 & 9) {
-            data_020ab234.func_0200cce4((struct Unkov002_02113460Y *) a0->mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
+            data_020ab234.func_0200cce4((struct Unkov002_02113460Y *) mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
         }
         if (!(a4 & 2) && !(a4 & 0x10)) {
             func_02001124(e);
-            a0->mUnk_18.mUnk_04 = 0;
+            mUnk_18.mUnk_04 = 0;
         }
     }
     u32 j;
@@ -483,28 +483,28 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
                 } else {
                     e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094((struct Unk0201025c **) a1, i), -4);
                 }
-                func_0200edb8(a0, k, (struct Unk0200bb78 **) e);
+                func_0200edb8(k, (struct Unk0200bb78 **) e);
                 UnpackBgCharsFile((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &m);
-                a0->mUnk_20[g].mUnk_04 = e;
-                func_0201027c(&a0->mUnk_20[g].mUnk_00, m, 0);
+                mUnk_20[g].mUnk_04 = e;
+                func_0201027c(&mUnk_20[g].mUnk_00, m, 0);
                 if ((a4 & 1) && !(a4 & 8)) {
-                    data_020ab014.func_0200c4c4(a0->mUnk_20[g].mUnk_00, (a4 & 0x10) != 0, a7, a8);
+                    data_020ab014.func_0200c4c4(mUnk_20[g].mUnk_00, (a4 & 0x10) != 0, a7, a8);
                 }
                 if (!(a4 & 0xa) && !(a4 & 0x10)) {
                     func_02001124(e);
-                    a0->mUnk_20[g].mUnk_04 = 0;
+                    mUnk_20[g].mUnk_04 = 0;
                 }
                 h[j] = g++;
             }
         }
         i++;
     }
-    a0->mUnk_2c = 0;
-    if (a0->mUnk_10 != 0) {
-        a0->mUnk_24 = (struct Unk0200fe58C *) b;
-        b += a0->mUnk_10 * sizeof(struct Unk0200fe58C);
-        for (u32 n = 0; n < a0->mUnk_10; n++) {
-            struct Unk0200fe58C *o = &a0->mUnk_24[n];
+    mUnk_2c = 0;
+    if (mUnk_10 != 0) {
+        mUnk_24 = (struct Unk0200fe58C *) b;
+        b += mUnk_10 * sizeof(struct Unk0200fe58C);
+        for (u32 n = 0; n < mUnk_10; n++) {
+            struct Unk0200fe58C *o = &mUnk_24[n];
             if (o != 0) {
                 o->mUnk_00 = 0;
                 o->mUnk_04 = 0;
@@ -514,29 +514,29 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
             }
         }
     } else {
-        a0->mUnk_24 = 0;
+        mUnk_24 = 0;
     }
     s32 *p = (s32 *) func_020010ec(c->mUnk_0a * 4, -4);
     if (a4 & 4) {
-        b = ((s32(*)(...)) func_0200f4a8)(a0, a1, c, b, a3, a4, h, p, a5, a6);
+        b = ((s32(*)(...)) func_0200f4a8)(this, a1, c, b, a3, a4, h, p, a5, a6);
     } else {
-        b = func_0200fbcc((struct Unk0200fbcc *) a0, (s32) a1, (struct Unk0200fbccB *) c, (s32) b, (s32) a3, (s32) a4,
+        b = func_0200fbcc((struct Unk0200fbcc *) this, (s32) a1, (struct Unk0200fbccB *) c, (s32) b, (s32) a3, (s32) a4,
                           (s32 *) h, (s32 *) p, (struct Unk0200fbccE *) a5, (s32) a6);
     }
     struct UnkS32x2 *q = c->mUnk_24;
-    a0->mUnk_28 = (struct Unk0200da64C *) b;
-    b += a0->mUnk_14 * sizeof(struct Unk0200da64C);
+    mUnk_28 = (struct Unk0200da64C *) b;
+    b += mUnk_14 * sizeof(struct Unk0200da64C);
     g = 0;
     i = c->mUnk_20;
     for (u32 t = 0; t < c->mUnk_0b; t++) {
         if (a3 & c->mUnk_24[t].mUnk_00) {
             s32 *u = (s32 *) func_0201025c(a1, i);
             if (u != 0) {
-                func_0200edb8(a0, u, (struct Unk0200bb78 **) b);
+                func_0200edb8(u, (struct Unk0200bb78 **) b);
                 struct Unk0200ee10C *v =
                     (struct Unk0200ee10C *) FindPartByTag((NNSG2dBinaryFileHeader *) b, 0x534d4f43);
                 v->mUnk_0c += (s32) v;
-                struct Unk0200da64C *w = &a0->mUnk_28[g];
+                struct Unk0200da64C *w = &mUnk_28[g];
                 w->mUnk_00 = q[t].mUnk_00;
                 w->mUnk_08 = p[q[t].mUnk_04];
                 w->mUnk_0c = v->mUnk_0c;

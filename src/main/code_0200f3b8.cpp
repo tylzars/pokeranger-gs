@@ -9,7 +9,7 @@
 void func_0200f3b8(struct Unk0200ed34 *a0) {
     u32 v1;
 
-    func_020102e8(&a0->mUnk_18);
+    a0->mUnk_18.func_020102e8();
     func_0200f478(a0, &a0->mUnk_18);
     if (a0->mUnk_20 != 0) {
         for (v1 = 0; v1 < a0->mUnk_0c; v1++) {

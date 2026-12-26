@@ -179,7 +179,7 @@ void CEnvEffectRain::func_v29() {
         if (p->mUnk_04 != 0) {
             p->mUnk_08 = (p->mUnk_20 >> 12) - x;
             p->mUnk_0c = (p->mUnk_24 >> 12) - y;
-            if (func_02031148(&p->mUnk_30) == 1) {
+            if (p->mUnk_30.func_02031148() == 1) {
                 if (p->mUnk_40.func_02030e3c(0) == 1) {
                     p->mUnk_04 = 0;
                 } else {

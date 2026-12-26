@@ -108,10 +108,10 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
+s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
                   s32 a4, s32 *a5) {
-    if (a0 != NULL && a3 != NULL) {
-        func_0200cdd8((struct Unk0200cdd8 *) a3);
+    if (this != NULL && a3 != NULL) {
+        ((struct Unk0200cdd8 *) a3)->func_0200cdd8();
         if (a1 == NULL) {
             AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
         }
@@ -126,10 +126,10 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
         s32 py = 0;
         u32 offset = 0;
 
-        for (u16 i = 0; i < a0->mUnk_00; i++) {
+        for (u16 i = 0; i < mUnk_00; i++) {
             union Unk02013018R oam;
 
-            oam.a = a0->mUnk_04[i];
+            oam.a = mUnk_04[i];
 
             s32 s0 = 0;
             s32 t0 = 0;
@@ -194,7 +194,7 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
             px = x + w;
             py = y;
         }
-        func_0200cdec((struct Unk0200cdd8 *) a3);
+        ((struct Unk0200cdd8 *) a3)->func_0200cdec();
         s32 end = (s32) a3->mCurrent;
         if ((end & 3) != 0) {
             end = (s32) a3->mNextWord;
@@ -204,7 +204,7 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
     return 0;
 }
 
-void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
+void Unk02013568Z::func_02013568(struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
     s32 v10;
     s32 v9;
     s32 v8;
@@ -215,7 +215,7 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     u32 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_14 + 4;
+    v1 = mUnk_14 + 4;
     v2 = 0;
     v3 = a2->mUnk_08;
     v4 = a1->mUnk_0c << 0x10;
@@ -233,34 +233,34 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
             v1 += v6 == 0 ? 0x10 : 0xf;
         }
     }
-    DC_StoreRange(a0->mUnk_14, a0->mUnk_18);
+    DC_StoreRange(mUnk_14, mUnk_18);
 }
 
-struct Unk0201366c *func_0201366c(struct Unk0201366c *a0, u16 *a1) {
+struct Unk0201366c *Unk0201366c::func_0201366c(u16 *a1) {
     s32 v3;
     u16 *v2;
     u32 v1;
 
-    a0->mUnk_08 = a1;
+    mUnk_08 = a1;
     v1 = 0;
-    a0->mUnk_0c = v1;
-    v2 = a0->mUnk_08;
+    mUnk_0c = v1;
+    v2 = mUnk_08;
     if (!v2) {
-        return a0;
+        return this;
     }
-    if (v1 >= a0->mUnk_04) {
-        return a0;
+    if (v1 >= mUnk_04) {
+        return this;
     }
     do {
         v3 = *v2;
         v2++;
         v1++;
-        a0->mUnk_0c = a0->mUnk_0c + (1 << (v3 >> 0xc) + 5);
-    } while (v1 < a0->mUnk_04);
-    return a0;
+        mUnk_0c = mUnk_0c + (1 << (v3 >> 0xc) + 5);
+    } while (v1 < mUnk_04);
+    return this;
 }
 
-s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk0200beb4 *a2) {
+s32 Unk020136c4::func_020136c4(struct Unk020136c4B *a1, struct Unk0200beb4 *a2) {
     u16 *v3;
     s32 v1;
     s32 v5;
@@ -270,13 +270,13 @@ s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk020
 
     v1 = 0;
     v2 = 0;
-    v3 = a0->mUnk_08;
+    v3 = mUnk_08;
     v4 = a1->mUnk_10;
-    for (; v2 < a0->mUnk_04; v2++) {
+    for (; v2 < mUnk_04; v2++) {
         v5 = *v3;
         v3++;
         v6 = (v5 >> 0xc) + 5;
-        func_0200beb4(a2, (void *) (v4 + ((u32) (v5 << 0x14) >> 0xf)), 1 << v6, v1);
+        a2->func_0200beb4((void *) (v4 + ((u32) (v5 << 0x14) >> 0xf)), 1 << v6, v1);
         v1 += 1 << v6;
     }
     return 1;

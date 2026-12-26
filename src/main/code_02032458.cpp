@@ -117,7 +117,7 @@ void CEnvEffectGimickStorm::func_v7(void *a1) {
     func_02032b74(0);
     mUnk_180 = 1;
     mUnk_184 = 1;
-    func_020305c4(mUnk_f8, &mUnk_120);
+    mUnk_f8->func_020305c4(&mUnk_120);
     mUnk_f4->func_02030ad0(&mUnk_160, 1);
     mUnk_ec = 0;
     mUnk_f0 = 0;
@@ -189,7 +189,7 @@ s32 CEnvEffectGimickStorm::func_0203271c() {
                 v10->mUnk_00 = 0;
             }
             func_02030dc8(&data_0209c0d2, &v10->mUnk_08);
-            func_020305c4(mUnk_f8, &v10->mUnk_14);
+            mUnk_f8->func_020305c4(&v10->mUnk_14);
         } else {
             v10->mUnk_08.func_02030e3c(0);
             v10->mUnk_14.func_020307c4(1);
@@ -305,7 +305,7 @@ void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
         v2->mUnk_20 = (v7 % 8 << 0xa) + 0x4000;
         v2++;
         func_02030dc8(&data_0209c0d2, &v3->mUnk_08);
-        func_020305c4(mUnk_f8, &v3->mUnk_14);
+        mUnk_f8->func_020305c4(&v3->mUnk_14);
         v3->mUnk_00 = 1;
         v3++;
         v1++;

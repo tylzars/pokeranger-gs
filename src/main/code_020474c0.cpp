@@ -94,8 +94,8 @@ s32 func_0204751c(struct Unk020477e0 *a0) {
                 v5 = data_020b874c.mUnk_e78[0].mUnk_04;
                 MI_CpuCopy8(&data_020b874c.mUnk_e78[0].mUnk_08, (void *) (v4 * 0x30 + a0->mUnk_34),
                             data_020b874c.mUnk_e78[0].mUnk_01);
-                func_020477a8((struct Unk020477a8 *) a0, v4);
-                if (func_020477e0(a0, v5) == 0) {
+                ((struct Unk020477a8 *) a0)->func_020477a8(v4);
+                if (a0->func_020477e0(v5) == 0) {
                     break;
                 }
             } else {
@@ -114,24 +114,24 @@ void func_02047798(s32 a0) {
     data_020b874c.mUnk_0e = a0;
 }
 
-void func_020477a8(struct Unk020477a8 *a0, s32 a1) {
+void Unk020477a8::func_020477a8(s32 a1) {
     u8 v1;
 
     v1 = a1 % 8;
-    a0->mUnk_08[a1 / 8] |= (u8) (1 << v1);
+    mUnk_08[a1 / 8] |= (u8) (1 << v1);
 }
 
-s32 func_020477e0(struct Unk020477e0 *a0, s32 a1) {
+s32 Unk020477e0::func_020477e0(s32 a1) {
     s32 v2;
     s32 v4;
 
     for (v2 = 0; v2 < a1 / 8; v2++) {
-        if (a0->mUnk_08[v2] != 0xff) {
+        if (mUnk_08[v2] != 0xff) {
             return 0;
         }
     }
     for (v4 = 0; v4 < a1 % 8; v4++) {
-        if ((a0->mUnk_08[v2] & (1 << v4)) == 0) {
+        if ((mUnk_08[v2] & (1 << v4)) == 0) {
             return 0;
         }
     }

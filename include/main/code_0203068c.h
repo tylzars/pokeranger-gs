@@ -125,6 +125,4 @@ void func_02030cc8(s32 a0, struct Unk02030ad0B *a1);
 void func_02030d34(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2);
 void func_02030dc8(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1);
 void func_02031054(struct Unk02030fe4 *a0, s32 a1);
-s32 func_02031148(struct Unk02030fe4 *a0);
-s32 func_02031304(struct Unk02031304 *a0, s32 a1);
 void func_02031234(struct UnkS32x11 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, s32 a4);

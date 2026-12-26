@@ -71,6 +71,7 @@ struct Unk0200d208 {
 };
 
 struct Unk0200d30c {
+    void func_0200d30c();
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mUnk_0c;
 };

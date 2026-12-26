@@ -66,7 +66,7 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
                         func_02007734(a0);
                         break;
                     case 0x4e:
-                        func_02007794(a0);
+                        a0->func_02007794();
                         break;
                 }
             } else {
@@ -120,7 +120,7 @@ void func_02007734(struct Unk0200747c *a0) {
     s32 v1;
 
     a0->mUnk_00++;
-    v1 = func_02007af4(a0, *a0->mUnk_00 & 0xf);
+    v1 = a0->func_02007af4(*a0->mUnk_00 & 0xf);
     a0->mUnk_00++;
     a0->mUnk_00++;
     a0->mUnk_04 = a0->mUnk_00;

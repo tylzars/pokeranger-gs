@@ -68,6 +68,12 @@ struct Unk0205b3ec {
 };
 
 struct Unk0205b624 {
+    void func_0205b624();
+    void func_0205b680();
+    void func_0205b79c(struct CommandListWriter *a1);
+    void func_0205b924(struct CommandListWriter *a1, s32 a2);
+    void func_0205ba6c(struct CommandListWriter *a1, s32 a2);
+    s32 func_0205bcb8();
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ u8 mUnk_0c[0x500];
     /* 50c */ s32 mUnk_50c;
@@ -116,5 +122,3 @@ void func_0205b46c(struct Unk0205b46c *a0, s32 a1);
 void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4);
 void func_0205b61c(void);
-void func_0205b624(struct Unk0205b624 *a0);
-void func_0205b680(struct Unk0205b624 *a0);

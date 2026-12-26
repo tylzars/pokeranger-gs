@@ -86,7 +86,7 @@ void CEnvEffectVolcano::func_v7(void *a1) {
     mUnk_3c8.mUnk_00 = 1;
     mUnk_180 = 1;
     mUnk_184 = 1;
-    func_020305c4(mUnk_fc, &mUnk_124);
+    mUnk_fc->func_020305c4(&mUnk_124);
     mUnk_f8->func_02030ad0(&mUnk_164, 1);
     mUnk_f0 = 0;
     mUnk_f4 = 0;
@@ -169,7 +169,7 @@ void CEnvEffectVolcano::func_v29() {
                 v->mUnk_00 = v->mUnk_30.mUnk_04;
             }
         }
-        func_02031148(&v->mUnk_20);
+        v->mUnk_20.func_02031148();
     }
     mUnk_9e = func_020331c4();
     mUnk_184++;
@@ -272,7 +272,7 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
             mUnk_104[v9]->func_02030fe4(&v1->mUnk_20);
             s32 n = data_020c20bc_inline(0x20);
             for (s32 i = 0; i < n; i++) {
-                func_02031148(&v1->mUnk_20);
+                v1->mUnk_20.func_02031148();
             }
             if (func_v4() != 0x15) {
                 v13 = 0;

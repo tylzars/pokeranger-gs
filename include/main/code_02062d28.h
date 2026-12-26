@@ -436,6 +436,7 @@ struct Unk02064684Y;
 class CTutorialManage;
 
 struct Unk020642e0Z {
+    void func_020642e0(s32 a1, s32 a2);
     /* 000 */ s32 pad_00[79];
     /* 13c */ s32 mUnk_13c;
     /* 140 */ s32 pad_140[82];
@@ -446,6 +447,7 @@ struct Unk020642e0Z {
 };
 
 struct Unk02064434Z {
+    void func_02064434(s32 a1, s32 a2);
     /* 000 */ s32 pad_00[117];
     /* 1d4 */ u8 mUnk_1d4[0x8c];
     /* 260 */ s32 mUnk_260;
@@ -462,9 +464,7 @@ struct Unk02064684Y {
 
 extern CTutorialManage data_020c15a8;
 
-void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2);
 void func_020643f0(struct Unk020643f0 *a0, s32 a1);
-void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2);
 void func_02064558(struct Unk02063a0cB *a0);
 CTutorialObject *func_020645c8(s32 a0);
 s32 func_020645e0(void);

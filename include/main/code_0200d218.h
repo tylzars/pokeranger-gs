@@ -9,4 +9,3 @@ class CNCGRFile;
 #include "main/code_02022000.h"
 
 struct Unk0200d30c;
-void func_0200d30c(struct Unk0200d30c *a0);

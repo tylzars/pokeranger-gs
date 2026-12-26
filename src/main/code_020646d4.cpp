@@ -330,7 +330,7 @@ s32 func_020648e8(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08;
     v3 = (struct Unk020642e0Z *) func_020645c8(a0->mUnk_00);
     if (v3 != 0) {
-        func_020642e0(v3, v1, v2);
+        v3->func_020642e0(v1, v2);
     }
     return 0;
 }
@@ -506,7 +506,7 @@ s32 func_02064bf4(struct UnkS32x2 *a0) {
     v1 = a0->mUnk_04;
     v2 = (struct Unk02064434Z *) func_020645c8(a0->mUnk_00);
     if (v2 != 0) {
-        func_02064434(v2, v1, 0x1000);
+        v2->func_02064434(v1, 0x1000);
     }
     return 0;
 }

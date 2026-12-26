@@ -9,6 +9,7 @@ struct Unk020305c4B;
 struct Unk0209bdd8;
 
 struct Unk020305c4 {
+    void func_020305c4(struct Unk020305c4B *a1);
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -35,5 +36,4 @@ struct Unk0209bdd8 {
 
 extern const struct Unk02029424B data_0209c00c[1];
 
-void func_020305c4(struct Unk020305c4 *a0, struct Unk020305c4B *a1);
 void func_02030620(const struct Unk0209bdd8 *a0, struct Unk020305c4B *a1);

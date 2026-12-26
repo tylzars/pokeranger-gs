@@ -50,7 +50,7 @@ void CDLChainProcessor::func_01ff806c(s32 a1) {
         func_01ff8000(v3, (s32) this, mUnk_1c, 1);
         return;
     }
-    func_0200ce0c(v3, 0);
+    v3->func_0200ce0c(0);
 }
 
 void CDLChainProcessor::func_01ff80ec() {

@@ -44,8 +44,8 @@ Unk020ab234::~Unk020ab234() {
 }
 
 void Unk020ab234::func_0200c840(s32 a1) {
-    func_0200cd78(&mUnk_0c);
-    func_0200cd94(&mUnk_0c, a1);
+    mUnk_0c.func_0200cd78();
+    mUnk_0c.func_0200cd94(a1);
 }
 
 void Unk020ab234::func_0200c864() {
@@ -55,7 +55,7 @@ void Unk020ab234::func_0200c864() {
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
-    func_0200cd90(&mUnk_0c);
+    mUnk_0c.func_0200cd90();
     data_020ab224 = 0;
 }
 
@@ -73,7 +73,7 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     struct Unk0200c8b0Y sp4;
 
     GX_SetBankForTexPltt(a1);
-    func_0200cd94(&mUnk_0c, a1);
+    mUnk_0c.func_0200cd94(a1);
     mUnk_08 = 0;
     if (mUnk_04 != 0) {
         delete[] mUnk_04;
@@ -254,13 +254,13 @@ void Unk020ab234::func_0200cd48() {
 
 void func_0200cd74(s32 a0) {}
 
-void func_0200cd78(struct Unk0200cd78 *a0) {
-    a0->mUnk_200 = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);
+void Unk0200cd78::func_0200cd78() {
+    mUnk_200 = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);
 }
 
-void func_0200cd90(struct Unk0200cd78 *a0) {}
+void Unk0200cd78::func_0200cd90() {}
 
-void func_0200cd94(struct Unk0200cd78 *a0, s32 a1) {
+void Unk0200cd78::func_0200cd94(s32 a1) {
     s32 v1;
 
     v1 = 0;
@@ -273,23 +273,23 @@ void func_0200cd94(struct Unk0200cd78 *a0, s32 a1) {
     if (((s32) a1 & 0x40) != 0) {
         v1 += 0x4000;
     }
-    NNS_GfdInitLnkPlttVramManager(v1, a0, a0->mUnk_200, 1);
+    NNS_GfdInitLnkPlttVramManager(v1, this, mUnk_200, 1);
 }
 
 void func_0200cdcc(s32 a0) {
     SumPlttVramBlockSizes();
 }
 
-void func_0200cdd8(struct Unk0200cdd8 *a0) {
-    InitCommandList(&a0->mUnk_00, a0->mUnk_14, a0->mUnk_18);
+void Unk0200cdd8::func_0200cdd8() {
+    InitCommandList(&mUnk_00, mUnk_14, mUnk_18);
 }
 
-void func_0200cdec(struct Unk0200cdd8 *a0) {
-    a0->mUnk_1c = FinishCommandList(&a0->mUnk_00);
-    DC_FlushRange(a0->mUnk_00.mStart, a0->mUnk_1c);
+void Unk0200cdd8::func_0200cdec() {
+    mUnk_1c = FinishCommandList(&mUnk_00);
+    DC_FlushRange(mUnk_00.mStart, mUnk_1c);
 }
 
-void func_0200ce0c(struct Unk0200ce0c *a0, s32 a1) {
-    MI_SendGXCommand(3, (void *) (a0->mUnk_14 + (a1 << 2)), a0->mUnk_1c - (a1 << 2));
+void Unk0200ce0c::func_0200ce0c(s32 a1) {
+    MI_SendGXCommand(3, (void *) (mUnk_14 + (a1 << 2)), mUnk_1c - (a1 << 2));
 }
 

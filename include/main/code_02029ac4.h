@@ -170,6 +170,9 @@ struct Unk0202a830V {
 };
 
 struct Unk02029298 {
+    void func_0202ab18(struct Unk0202ab18 *a1);
+    void func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3);
+    void func_0202b204(s32 a1, u8 *a2);
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u8 pad_04[0x18];
     /* 01c */ void *mUnk_1c;
@@ -339,11 +342,8 @@ public:
 };
 
 struct Unk0202b048 {
+    void func_0202b048();
     /* 000 */ u8 pad_00[0x234];
     /* 234 */ struct UnkS16x2 mUnk_234[48];
 };
 
-void func_0202b048(struct Unk0202b048 *a0);
-void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1);
-void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3);
-void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2);

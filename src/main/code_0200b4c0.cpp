@@ -268,13 +268,13 @@ void Unk0200b91c::func_0200badc() {
     DC_StoreRange(this, 0x400);
 }
 
-s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3) {
+s32 Unk0200baf8::func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3) {
     a1->mUnk_02 = a2;
     a1->mUnk_03 = a3;
-    a1->mUnk_00 = 0x80 - a0->mUnk_410 - a2;
-    a1->mUnk_01 = 0x20 - a0->mUnk_414 - a3;
-    a0->mUnk_410 = a0->mUnk_410 + a2;
-    a0->mUnk_414 = a0->mUnk_414 + a3;
+    a1->mUnk_00 = 0x80 - mUnk_410 - a2;
+    a1->mUnk_01 = 0x20 - mUnk_414 - a3;
+    mUnk_410 = mUnk_410 + a2;
+    mUnk_414 = mUnk_414 + a3;
     return 1;
 }
 
@@ -285,22 +285,22 @@ void Unk0200b91c::func_0200bb40() {
 
 struct Unk0200b91c data_020aa7d4[2];
 
-void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2) {
+void Unk0200bb78Z::func_0200bb78(struct Unk0200bb78Y *a1, s32 a2) {
     struct Unk020a2368 *v1;
 
     if (a1) {
-        a0->mUnk_04 = a1->mUnk_04;
-        a0->mUnk_10 = (int) (a1->mUnk_14);
+        mUnk_04 = a1->mUnk_04;
+        mUnk_10 = (int) (a1->mUnk_14);
         v1 = (Unk020a2368 *) (a1->mUnk_10);
     } else {
         v1 = 0;
-        a0->mUnk_04 = (int) (v1);
-        a0->mUnk_10 = (int) (v1);
+        mUnk_04 = (int) (v1);
+        mUnk_10 = (int) (v1);
     }
-    a0->mUnk_14 = (int) (v1);
-    a0->mUnk_08 = 1;
-    a0->mUnk_18 = a2;
-    a0->mUnk_1a = 0;
+    mUnk_14 = (int) (v1);
+    mUnk_08 = 1;
+    mUnk_18 = a2;
+    mUnk_1a = 0;
 }
 
 void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2) {
@@ -309,7 +309,7 @@ void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2) {
     s32 v3;
     s32 v4;
 
-    func_0200bb78((struct Unk0200bb78Z *) a0, (struct Unk0200bb78Y *) a1, a2);
+    ((struct Unk0200bb78Z *) a0)->func_0200bb78((struct Unk0200bb78Y *) a1, a2);
     v1 = a1->mUnk_02;
     switch (v1) {
         case 1:
@@ -391,7 +391,7 @@ void CTexture::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
 }
 
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2) {
-    func_0200bb78((struct Unk0200bb78Z *) a0, a1, a2);
+    ((struct Unk0200bb78Z *) a0)->func_0200bb78(a1, a2);
 }
 
 void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
@@ -422,7 +422,7 @@ void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void CTextureVramBlock::func_0200be4c(s32 a1, s32 a2) {
-    func_0200bb78((struct Unk0200bb78Z *) this, 0, a2);
+    ((struct Unk0200bb78Z *) this)->func_0200bb78(0, a2);
     mUnk_20 = a1;
 }
 
@@ -438,8 +438,8 @@ void CTextureVramBlock::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s
     mUnk_1c = 1;
 }
 
-void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3) {
-    NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) a0->mUnk_0c << 3), a1, a2);
+void Unk0200beb4::func_0200beb4(void *a1, s32 a2, s32 a3) {
+    NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) mUnk_0c << 3), a1, a2);
 }
 
 Unk020ab014::Unk020ab014() {
@@ -450,7 +450,7 @@ Unk020ab014::Unk020ab014() {
 }
 
 Unk020ab014::~Unk020ab014() {
-    func_0200c6a4(&mUnk_0c);
+    mUnk_0c.func_0200c6a4();
     mUnk_08 = 0;
     if (mUnk_04 != 0) {
         delete[] mUnk_04;
@@ -460,8 +460,8 @@ Unk020ab014::~Unk020ab014() {
 }
 
 void Unk020ab014::func_0200bf90(s32 a1) {
-    func_0200c6a8(&mUnk_0c);
-    func_0200c6c0(&mUnk_0c, a1);
+    mUnk_0c.func_0200c6a8();
+    mUnk_0c.func_0200c6c0(a1);
 }
 
 void Unk020ab014::func_0200bfb4() {

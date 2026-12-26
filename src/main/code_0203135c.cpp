@@ -241,7 +241,7 @@ void CEnvEffectAvalanche::func_v8(u32 a1) {
     v3 = mUnk_1e0;
     v4 = 0;
     do {
-        func_02031148(&v3->mUnk_30);
+        v3->mUnk_30.func_02031148();
         v4++;
         v3++;
     } while (v4 < 0x40);
@@ -423,7 +423,7 @@ void CEnvEffectAvalanche::func_02031c6c() {
         d->mUnk_00 = 0;
         d->mUnk_04 = i % 0x10 + 0x1f;
         e->mUnk_04 = 0;
-        func_020305c4(mUnk_11c[1], &e->mUnk_4c);
+        mUnk_11c[1]->func_020305c4(&e->mUnk_4c);
         d++;
         e++;
     }
@@ -526,7 +526,7 @@ s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
             v3->mUnk_20.mUnk_04 = (s32) ((((s64) v7 << 0xc) / 0x4000));
             v3->mUnk_28.mUnk_00 = data_020a38f4.mUnk_00;
             v3->mUnk_28.mUnk_04 = data_020a38f4.mUnk_04;
-            func_020305c4(mUnk_11c[1], &v3->mUnk_4c);
+            mUnk_11c[1]->func_020305c4(&v3->mUnk_4c);
             v2->mUnk_14 = v3->mUnk_4c.mUnk_00.mUnk_0c;
             v2->mUnk_18 = v3->mUnk_4c.mUnk_00.mUnk_10;
             mUnk_10c[1]->func_02030ad0(&v3->mUnk_40, 0);

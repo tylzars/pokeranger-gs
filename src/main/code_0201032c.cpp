@@ -56,10 +56,10 @@ void CActorDLCell::func_v2(s32 a1, s32 a2) {
         func_01ff8000(&mUnk_10, a1, v1, 1);
         return;
     }
-    func_0200ce0c(&mUnk_10, v1);
+    mUnk_10.func_0200ce0c(v1);
 }
 
 void CActorDLCell::func_v3(s32 a1) {
-    func_02013568((struct Unk02013568Z *) &mUnk_10, (struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
+    ((struct Unk02013568Z *) &mUnk_10)->func_02013568((struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
 }
 
