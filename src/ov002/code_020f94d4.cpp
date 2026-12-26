@@ -326,9 +326,9 @@ void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
     (*v1)->mUnk_18(v1, a1, a2);
 }
 
-extern u8 data_ov002_02129248[];
+extern class Unkov002_020e8ef8 data_ov002_02129248;
 
-extern u8 data_ov002_02129248[];
+extern class Unkov002_020e8ef8 data_ov002_02129248;
 
 void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
     Unk02010668 *p6 = a6;
@@ -343,7 +343,7 @@ void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
     a0->func_v37((struct Unkov002_020f9f3cB *) &sp0, 0x10000);
-    func_ov002_020e8f80((struct Unkov002_020e8ef8 *) data_ov002_02129248, (struct Unk020bd31c *) this);
+    func_ov002_020e8f80(&data_ov002_02129248, (struct Unk020bd31c *) this);
 }
 
 void CFieldPokemon::func_v37(struct Unkov002_020f9f3cB *a1, s32 a2) {

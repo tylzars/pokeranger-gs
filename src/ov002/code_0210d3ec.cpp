@@ -457,7 +457,7 @@ struct Unkov002_0210e584Z {
 };
 
 s32 data_ov002_0212c5a8;
-extern u8 data_ov002_0212c858[];
+extern class Unkov002_02110f8c data_ov002_0212c858;
 
 void CCommuContext::func_v5() {
     u32 v1;
@@ -711,23 +711,23 @@ s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s3
 void *CCommuContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
-            return data_ov002_0212c4f4;
+            return &data_ov002_0212c4f4;
         case 4:
-            return data_ov002_0212c858;
+            return &data_ov002_0212c858;
         case 0xa:
-            return data_ov002_0212c878;
+            return &data_ov002_0212c878;
         case 0xb:
-            return data_ov002_0212c89c;
+            return &data_ov002_0212c89c;
         case 3:
-            return data_ov002_0212c8c0;
+            return &data_ov002_0212c8c0;
         case 0xc:
-            return data_ov002_0212c8e0;
+            return &data_ov002_0212c8e0;
         case 0x18:
-            return data_ov002_0212c988;
+            return &data_ov002_0212c988;
         case 0x19:
             return &data_ov002_0212cc78;
         case 0x1a:
-            return data_ov002_0212cf00;
+            return &data_ov002_0212cf00;
         default:
             return 0;
     }

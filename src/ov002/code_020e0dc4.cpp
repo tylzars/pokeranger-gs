@@ -28,6 +28,8 @@
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
 
+CFieldGetoffPokemonState data_ov002_02128b94;
+
 static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
     return a->mUnk_7e0 != 0;
 }

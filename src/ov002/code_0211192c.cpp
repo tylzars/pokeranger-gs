@@ -47,6 +47,8 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
+CCommuFieldAreaChangeState data_ov002_0212c8e0;
+
 inline CFieldTargetLine::~CFieldTargetLine() {}
 
 void CCommuFieldToCaptureState::func_v4(CFieldContext *a1) {

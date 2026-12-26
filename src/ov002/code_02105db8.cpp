@@ -74,6 +74,8 @@
 #include "gx_inlines.h"
 #include "main/code_02008470.h"
 
+CFieldUpper data_ov002_02129980;
+
 extern u8 data_ov002_02124614[];
 extern u8 data_ov002_02124620[];
 

@@ -28,12 +28,12 @@ struct Unkov002_02114490Z {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-extern u8 data_ov002_0212c4f4[];
-extern u8 data_ov002_0212c858[];
-extern u8 data_ov002_0212c878[];
-extern u8 data_ov002_0212c89c[];
-extern u8 data_ov002_0212c8c0[];
-extern u8 data_ov002_0212c8e0[];
-extern u8 data_ov002_0212c988[];
+extern class CCommuFieldState data_ov002_0212c4f4;
+extern class Unkov002_02110f8c data_ov002_0212c858;
+extern class Unkov002_02111268 data_ov002_0212c878;
+extern class Unkov002_02111648 data_ov002_0212c89c;
+extern class Unkov002_021119a8 data_ov002_0212c8c0;
+extern class CCommuFieldAreaChangeState data_ov002_0212c8e0;
+extern class CCommuFieldTargetClearState data_ov002_0212c988;
 extern class CCommuFieldAuthoringEventState data_ov002_0212cc78;
-extern u8 data_ov002_0212cf00[];
+extern class CCommuWaitingRoomState data_ov002_0212cf00;

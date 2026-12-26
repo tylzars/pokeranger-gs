@@ -21,6 +21,8 @@
 #include "main/code_02028e3c.h"
 #include "ov002/code_020dcee0.h"
 
+CFieldTeleportState data_ov002_021290c4;
+
 struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
     struct Unkov002_020e4224Z *v1 = 0;
 

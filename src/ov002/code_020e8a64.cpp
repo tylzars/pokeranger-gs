@@ -39,6 +39,8 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
 
+CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
+
 u8 data_ov002_021215dc[13] = "sGameOverSea";
 u8 data_ov002_021215ec[10] = "sGameOver";
 

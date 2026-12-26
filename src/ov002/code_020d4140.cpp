@@ -131,6 +131,8 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
+CFieldEventActorManage data_ov002_02126138;
+
 void CFieldContext::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
     CActorManage *p;
@@ -328,7 +330,7 @@ void func_ov002_020d4ae8(CFieldContext *self, struct Unk020d4140B *info) {
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1e6c, info->mUnk_00[4]);
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1edc, info->mUnk_00[11]);
     data_ov002_021298b0.func_ov002_020ec7d0(info->mUnk_00[6]);
-    func_ov002_020ecc58((struct Unkov002_020ecc58 *) data_ov002_021298dc, info->mUnk_00[7]);
+    func_ov002_020ecc58((struct Unkov002_020ecc58 *) &data_ov002_021298dc, info->mUnk_00[7]);
     v1 = self->mUnk_1f38;
     v1->func_v3(info->mUnk_00[8]);
     v2 = self->mUnk_1f3c;
@@ -483,7 +485,7 @@ void CFieldContext::func_ov002_020d4f3c() {
         v5->func_02012868();
     }
     data_ov002_021298b0.func_ov002_020ec834();
-    func_ov002_020eccb0((void **) data_ov002_021298dc);
+    func_ov002_020eccb0((void **) &data_ov002_021298dc);
     func_ov002_020d8744();
     ((CActorManage *) &data_ov002_0212981c)->func_02012868();
     data_ov002_02129858.func_02012868();
@@ -521,7 +523,7 @@ void CFieldContext::func_ov002_020d5170(s32 a1) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ec92c((CFieldContext *) this);
-    func_ov002_020ecd9c((struct Unkov002_020ecd9cX *) data_ov002_021298dc, (this));
+    func_ov002_020ecd9c((struct Unkov002_020ecd9cX *) &data_ov002_021298dc, (this));
 }
 
 u8 data_ov002_02120b40[11] = "sToCapture";
@@ -1828,7 +1830,7 @@ struct Unkov002_020d7d20_2 {
     /* 237c */ struct Unk02012ae0_31 *mUnk_237c;
 };
 
-extern u8 data_ov002_02129248[];
+extern class Unkov002_020e8ef8 data_ov002_02129248;
 
 void CFieldContext::func_v10() {
     struct Unkov002_020d7d20_2 *a0 = (struct Unkov002_020d7d20_2 *) this;
@@ -1851,7 +1853,7 @@ void CFieldContext::func_v10() {
     }
     func_02012ae0((CActorManage *) a0->mUnk_1f3c);
     func_02012ae0((CActorManage *) a0->mUnk_1f38);
-    func_ov002_020e8f30((struct Unkov002_020e8f30 *) data_ov002_02129248);
+    func_ov002_020e8f30((struct Unkov002_020e8f30 *) &data_ov002_02129248);
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_1e6c);
     v3 = a0->mUnk_1df4;
     if (v3 != 0) {
@@ -1944,7 +1946,7 @@ void CFieldContext::func_ov002_020d7fd4() {
         mUnk_2184->func_0205a6a4(1, 0);
     }
     data_ov002_021298b0.func_ov002_020ec858();
-    func_ov002_020eccd4((struct Unkov002_020eccd4 *) data_ov002_021298dc);
+    func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
 }
 
 void CFieldContext::func_v7(s32 a1, s32 a2, s32 a3) {
@@ -2004,21 +2006,6 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
     func_ov002_020d7fd4();
 }
 
-u8 data_ov002_02128b18[20];
-u8 data_ov002_02128b94[20];
-u8 data_ov002_02128fc0[88];
-u8 data_ov002_02129018[4];
-u8 data_ov002_0212901c[4];
-u8 data_ov002_02129020[4];
-u8 data_ov002_02129024[4];
-u8 data_ov002_02129034[12];
-u8 data_ov002_02129040[4];
-u8 data_ov002_02129050[104];
-u8 data_ov002_021290c4[112];
-u8 data_ov002_02129140[116];
-u8 data_ov002_021291c0[12];
-u8 data_ov002_02129234[16];
-u8 data_ov002_02129244[4];
 
 void *CFieldContext::func_v14(s32 a1) {
     switch (a1) {
@@ -2031,37 +2018,37 @@ void *CFieldContext::func_v14(s32 a1) {
         case 4:
             return &data_ov002_02128afc;
         case 5:
-            return data_ov002_02128b18;
+            return &data_ov002_02128b18;
         case 6:
-            return data_ov002_02128b94;
+            return &data_ov002_02128b94;
         case 7:
             return &data_ov002_02128c10;
         case 8:
-            return data_ov002_02128fc0;
+            return &data_ov002_02128fc0;
         case 9:
-            return data_ov002_02129018;
+            return &data_ov002_02129018;
         case 0xd:
-            return data_ov002_0212901c;
+            return &data_ov002_0212901c;
         case 0xe:
-            return data_ov002_02129020;
+            return &data_ov002_02129020;
         case 0xf:
-            return data_ov002_02129024;
+            return &data_ov002_02129024;
         case 0x10:
-            return data_ov002_02129034;
+            return &data_ov002_02129034;
         case 0x17:
-            return data_ov002_02129040;
+            return &data_ov002_02129040;
         case 0x11:
-            return data_ov002_02129050;
+            return &data_ov002_02129050;
         case 0x12:
-            return data_ov002_021290c4;
+            return &data_ov002_021290c4;
         case 0x13:
-            return data_ov002_02129140;
+            return &data_ov002_02129140;
         case 0x14:
-            return data_ov002_021291c0;
+            return &data_ov002_021291c0;
         case 0x15:
-            return data_ov002_02129234;
+            return &data_ov002_02129234;
         case 0x16:
-            return data_ov002_02129244;
+            return &data_ov002_02129244;
     }
     return 0;
 }

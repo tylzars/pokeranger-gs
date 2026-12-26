@@ -67,6 +67,8 @@
 #include "main/code_0203e6e4.h"
 #include "gx_inlines.h"
 
+CCommuWaitingRoomState data_ov002_0212cf00;
+
 s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;

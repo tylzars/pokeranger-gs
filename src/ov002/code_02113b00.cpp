@@ -165,7 +165,7 @@ void CCommuWaitingRoom::LoadResource() {
     mUnk_20 = data_020b99f8;
     data_020b874c.mUnk_1199 = 1;
     mUnk_14 = data_ov002_021260e0;
-    mUnk_10 = (CFieldState *) data_ov002_0212cf00;
+    mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
     mUnk_14->mUnk_1f14 = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));

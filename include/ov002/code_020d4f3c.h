@@ -28,4 +28,4 @@ struct Unkov002_020ecd9cZ {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-extern u8 data_ov002_021298dc[];
+extern class Unkov002_020ecc38 data_ov002_021298dc;

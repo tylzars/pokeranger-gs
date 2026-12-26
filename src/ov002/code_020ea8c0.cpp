@@ -297,7 +297,7 @@ s32 func_ov002_020eaec8(CFieldPartyManage *a0, Unk020031ac *a1, Unk020031ac *a2,
         }
         s32 o = (s32) func_0203fdd8((struct Unk0203f8f4Z *) &g->mUnk_1f74, 9);
         if (o != 0) {
-            if (((s32(*)(s32, Unk020031ac, s32, s32)) func_020409c4)(o, next, 0, 7) != 0) {
+            if (func_020409c4((CMapPlacementDataLayerWallAttribute *) o, next, 0, 7) != 0) {
                 return 1;
             }
         }

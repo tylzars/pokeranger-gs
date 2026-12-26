@@ -6,7 +6,6 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 
-struct Unk020409c4W;
 struct Unk01ff8050B;
 class CMapPlacementDataLayerWallAttribute;
 class CMapPlacementDataLayerFloorAttribute;
