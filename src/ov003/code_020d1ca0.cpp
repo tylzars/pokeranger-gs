@@ -1503,3 +1503,6 @@ void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0) {
 
 typedef s32 (*FN)(...);
 
+struct Unkov003_020e45d8 *data_ov003_0211e230;
+
+class CCaptureCommandManage *data_ov003_0211e234;

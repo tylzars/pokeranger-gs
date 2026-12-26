@@ -98,10 +98,6 @@
 
 // non-matching: order
 
-struct Unkov003_020e45d8 *data_ov003_0211e230;
-
-class CCaptureCommandManage *data_ov003_0211e234;
-
 void func_ov003_020d18d8(struct Unkov003_020d18d8 *a0, s32 a1) {
     s32 v1;
     s32 v2;
