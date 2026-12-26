@@ -2258,7 +2258,7 @@ _ZTI22CFieldTargetClearState kind:data(any) addr:0x02120f50 weak
 _ZTV22CFieldTargetClearState kind:data(any) addr:0x02120f70
 data_ov002_02120f78 kind:data(any) addr:0x02120f78
 data_ov002_02120fa4 kind:data(any) addr:0x02120fa4
-@8732 kind:data(any) addr:0x02120fa8 local
+@9317 kind:data(any) addr:0x02120fa8 local
 data_ov002_02120fc0 kind:data(any) addr:0x02120fc0
 _ZTI21CFieldToCaptureStateP kind:data(any) addr:0x02120fc4
 _ZTI20CFieldToCaptureState kind:data(any) addr:0x02120fd0
@@ -2330,7 +2330,7 @@ data_ov002_02121498 kind:data(any) addr:0x02121498
 _ZTI19CFieldPokePortState kind:data(any) addr:0x021214a0 weak
 _ZTS19CFieldPokePortState kind:data(any) addr:0x021214ac weak
 _ZTV19CFieldPokePortState kind:data(any) addr:0x021214c4
-@6148 kind:data(any) addr:0x021214e4 local
+@5809 kind:data(any) addr:0x021214e4 local
 _ZTI35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x021214fc weak
 _ZTV35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x02121508
 _ZTS35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x02121528 weak
@@ -2797,7 +2797,7 @@ data_ov002_021257d0 kind:data(any) addr:0x021257d0
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
 data_ov002_021257f8 kind:data(any) addr:0x021257f8
-@7738 kind:data(any) addr:0x02125830 local
+@6619 kind:data(any) addr:0x02125830 local
 data_ov002_02125844 kind:data(any) addr:0x02125844
 data_ov002_02125860 kind:data(any) addr:0x02125860
 data_ov002_02125d00 kind:data(any) addr:0x02125d00

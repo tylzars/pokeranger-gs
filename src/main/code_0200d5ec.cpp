@@ -60,7 +60,7 @@ CGameSystem::CGameSystem() {
 
 CGameSystem::~CGameSystem() {}
 
-void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
+void CGameSystem::InitSystem(struct Unk0200d668 *a1) {
     char v1[64];
     u32 v2;
     s32 v3;

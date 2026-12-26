@@ -146,17 +146,17 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1) {
                 v13 = ((IFieldButtonInputListener *) v12)->func_v0(v10);
                 if (v13 != 0) {
                     if ((v3 & v13) != 0) {
-                        v3 &= ~((IFieldButtonInputListener *) v12)->func_v1((CFieldContext *) a1, v3);
+                        v3 &= ~((IFieldButtonInputListener *) v12)->func_v1(a1, v3);
                     }
                     if ((v7 & v13) != 0) {
-                        v7 = (u16) (v7 & ~((IFieldButtonInputListener *) v12)->func_v2((CFieldContext *) a1, v7));
+                        v7 = (u16) (v7 & ~((IFieldButtonInputListener *) v12)->func_v2(a1, v7));
                     }
                     if ((v8 & v13) != 0) {
-                        ((IFieldButtonInputListener *) v12)->func_v3((CFieldContext *) a1, v7);
+                        ((IFieldButtonInputListener *) v12)->func_v3(a1, v7);
                         v8 = (u16) (v8 & ~v13);
                     }
                     if ((v9 & v13) != 0) {
-                        v9 = (u16) (v9 & ~((IFieldButtonInputListener *) v12)->func_v4((CFieldContext *) a1, v7));
+                        v9 = (u16) (v9 & ~((IFieldButtonInputListener *) v12)->func_v4(a1, v7));
                     }
                 }
                 v10 = v3 | v7 | v8 | v9;
@@ -740,10 +740,6 @@ s32 CFieldTargetObject::func_v0(s32 a1, s32 a2) {
     return v1;
 }
 
-extern u8 data_ov002_02121e80[];
-
-u8 data_ov002_02121e80[12] = {0x54, 0x6f, 0x75, 0x63, 0x68, 0x25, 0x30, 0x33, 0x64, 0, 0, 0};
-
 s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
         (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
@@ -776,7 +772,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     char v4[32];
 
                     *--mUnk_880 = mUnk_08;
-                    OS_SPrintf(v4, (const char *) data_ov002_02121e80, mUnk_878);
+                    OS_SPrintf(v4, "Touch%03d", mUnk_878);
                     RunNamedFunction(mUnk_87c, v5, v4, 1);
                 }
             }
@@ -879,7 +875,7 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
                     if (v3 != 0) {
                         a0->mUnk_880 = (a0->mUnk_880 - 1);
                         *a0->mUnk_880 = a0->mUnk_08;
-                        OS_SPrintf((char *) sp4, (const char *) &data_ov002_02121e80, a0->mUnk_878);
+                        OS_SPrintf((char *) sp4, "Touch%03d", a0->mUnk_878);
                         RunNamedFunction((u8 *) a0->mUnk_87c, (struct Unk02021700B *) v3, (void *) sp4, 1);
                     }
                 }

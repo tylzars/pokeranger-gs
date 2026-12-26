@@ -457,12 +457,7 @@ struct Unkov002_0210e584Z {
 };
 
 s32 data_ov002_0212c5a8;
-u8 data_ov002_0212c858[20];
-u8 data_ov002_0212c878[24];
-u8 data_ov002_0212c89c[24];
-u8 data_ov002_0212c8c0[20];
-u8 data_ov002_0212c8e0[124];
-u8 data_ov002_0212c988[732];
+extern u8 data_ov002_0212c858[];
 
 void CCommuContext::func_v5() {
     u32 v1;
@@ -837,7 +832,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             if (u == NULL) {
                 continue;
             }
-            CActor *p = (CActor *) ((CActorManage *) mUnk_237c)->func_02012934(NULL, (s32) 1);
+            CActor *p = (CActor *) ((CActorManage *) mUnk_237c)->func_02012934(NULL, 1);
             ((struct Unkov002_0210ec20D *) p)->mUnk_7f4 = type;
             p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->func_02010668(r, 0);
@@ -870,7 +865,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == data_020b874c.mUnk_f58[i].mUnk_00) {
-            CFieldTargetObject *p = ((UnkStruct_020ed510B *) o)->func_ov002_020ed510(26);
+            CFieldTargetObject *p = (o)->func_ov002_020ed510(26);
             p->mUnk_08 = x;
             x++;
             p->func_02010668(r, 0);
@@ -1037,7 +1032,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
 
     struct Unk0205f25c *h = g->func_0205f25c(a2);
 
-    ((CFieldPokemon *) f)->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
+    (f)->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
     f->mUnk_f0.mUnk_04 = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
@@ -1250,7 +1245,7 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 }
 
 #pragma opt_propagation off
-// non-matching: regs, order
+// non-matching: regs
 void func_ov002_0210fc08(CCommuContext *a0) {
     struct Unk020b8878 *v6;
     s32 v2;

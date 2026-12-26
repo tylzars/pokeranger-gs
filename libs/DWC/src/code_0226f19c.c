@@ -546,14 +546,10 @@ struct Unkov004_022b01f8B_2 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unkov004_022b01f8 {
-    /* 00 */ struct Unkov004_022b01f8B_2 mUnk_00;
-};
-
 void DWC_Auth_SetCustomNas(char *nasAddress) {
     gAuthHttpParam.mUrl = nasAddress;
 }
 
-s32 func_ov004_0226fc88(void) {
-    return (*(struct Unkov004_022b01f8 *) &gAuthHttpParam).mUnk_00.mUnk_00;
+char *func_ov004_0226fc88(void) {
+    return gAuthHttpParam.mUrl;
 }

@@ -121,15 +121,13 @@ void CCommuWaitingRoom::InitGraphics() {
     data_020b874c.mUnk_1020 = -1;
 }
 
-extern u8 data_ov002_02125620[];
-
 void CCommuWaitingRoom::ReleaseResource() {
     s32 v4;
     CFieldContext *v2;
     CFieldState *v1;
 
     ((CBinaryFileLoadManage *) (data_020aa2d4))->func_020028bc();
-    data_020aa2d4->func_02002960(0, "CommuWaitingRoom.cpp", 0xa5, (const char *) data_ov002_02125620);
+    data_020aa2d4->func_02002960(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
     v1 = mUnk_10;
     if (v1) {
         v1->func_v4(mUnk_14);
@@ -183,7 +181,7 @@ void CCommuWaitingRoom::func_v4() {
     CFieldScene::func_v4();
 }
 
-// non-matching: size
+// non-matching: size, frame
 void CCommuWaitingRoom::func_ov002_02114490() {
     UnkStruct_020422a4 *v1;
     s32 v2;

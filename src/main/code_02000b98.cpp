@@ -46,7 +46,7 @@ int main(void) {
         data_020aa0a0.mUnk_04 |= 1;
     }
     func_02000d1c();
-    ((CGameSystem *) data_020aa0a0.mUnk_00)->func_0200d668((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
+    ((CGameSystem *) data_020aa0a0.mUnk_00)->InitSystem((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
     func_0200113c(0);
     func_0200dc38((struct Unk0200dc38 *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203dee0, 0);
     func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203d9bc);

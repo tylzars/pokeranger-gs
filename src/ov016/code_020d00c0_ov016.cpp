@@ -114,10 +114,6 @@ void CFieldMenuScene::InitGraphics() {
     func_02009e60(b28);
 }
 
-extern u8 data_ov016_020d20f0[];
-
-u8 data_ov016_020d20f0[8] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e};
-
 void CFieldMenuScene::LoadResource() {
     CFieldMenuScene *a0 = this;
     UnkStruct_020aa770 *v1;
@@ -125,7 +121,7 @@ void CFieldMenuScene::LoadResource() {
     Unk020bd32c *v3;
     Unk020bd32c *v4;
 
-    data_020aa2d4->func_02002960(0, (const char *) data_ov016_020d20f0, 0xa1, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "FieldMenuScene.cpp", 0xa1, __FUNCTION__);
     v1 = &data_020aa770;
     v2 = data_020bd32c.func_0205c3a4(0xa);
     a0->mUnk_24e8 = v2 & 1;

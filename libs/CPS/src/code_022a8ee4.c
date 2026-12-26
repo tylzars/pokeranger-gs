@@ -1,9 +1,9 @@
 #include "code_022a8ee4.h"
 #include "code_02079d64.h"
+#include "ov004/code_022a885c.h"
 
 void char_from_long(u8 *bytes, u32 *words, u32 byteCount);
 u8 gSha1PaddingBytes[0x40] = {0x80};
-void _Z15CPSi_sha1_blockP13Hash20ContextPKh(Hash20Context *context, const u8 *block);
 
 void CPSi_sha1_init(Hash20Context *context) {
     MI_CpuFill8(context, 0, sizeof(Hash20Context));

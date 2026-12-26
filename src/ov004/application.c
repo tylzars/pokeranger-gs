@@ -24,6 +24,8 @@
 #include "code_02078b28.h"
 #include "os_reset.h"
 #include "code_02080800.h"
+#include "code_0207f908.h"
+#include "code_0226f19c.h"
 #include "tp.h"
 #include "code_020792f0.h"
 
@@ -37,14 +39,14 @@ ModeAndFlags gModeAndFlags;
 s32 gMenuPairs[4];
 
 s32 RunMainLoop(void *memoryBlock, s32 languageIndex, s32 modeAndFlags) {
-    s32 previousNas;
+    char *previousNas;
 
     gHeapMemoryBlock = memoryBlock;
     if (InitLanguageAndMode(languageIndex, modeAndFlags) == FALSE) {
         return -1;
     }
     previousNas = func_ov004_0226fc88();
-    DWC_Auth_SetCustomNas((s32) gCustomNasUrl);
+    DWC_Auth_SetCustomNas(gCustomNasUrl);
     gQuitFlag = 0;
     InitApplication();
     InitGraphics();

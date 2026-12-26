@@ -41,8 +41,6 @@
 struct Unk02022610;
 s32 func_02022664(Unk02022610 *a0, s32 a1);
 
-u8 data_ov009_020d4920[20] = "DictionaryScene.cpp";
-
 CDictionaryScene::CDictionaryScene() {
     data_020b617c.func_02021d7c();
 }
@@ -57,8 +55,6 @@ struct Unkov009_020d014cY {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
-
-extern u8 data_ov009_020d4920[];
 
 void CDictionaryScene::InitGraphics() {
     u8 sp34[32];
@@ -406,14 +402,14 @@ void CDictionaryScene::func_ov009_020d0e58(s32 a1) {
 }
 
 static inline void func_ov009_020d1218_inline(CDictionaryScene *a0) {
-    ((CDictionaryScene *) a0)->func_ov009_020d0ca8(a0->mUnk_14);
+    (a0)->func_ov009_020d0ca8(a0->mUnk_14);
     a0->mUnk_20.func_02017c1c(a0->mUnk_252c);
     for (s32 i = 0; i < 0x10; i++) {
         a0->mUnk_23a8[i] = 0;
     }
     for (s32 i = 0; i < 8; i++) {
-        ((CDictionaryScene *) a0)->func_ov009_020d0b1c(i, i);
-        ((CDictionaryScene *) a0)->func_ov009_020d0bdc(i, i);
+        (a0)->func_ov009_020d0b1c(i, i);
+        (a0)->func_ov009_020d0bdc(i, i);
     }
 }
 
@@ -754,8 +750,6 @@ struct Unkov009_020d0450_2 {
 
 extern s32 data_ov009_020d37a0[];
 extern s32 data_ov009_020d4238[];
-extern u8 data_ov009_020d4934[];
-u8 data_ov009_020d4934[0xc] = "%d";
 
 void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
     UnkStruct_020aa770 *v1;
@@ -785,13 +779,13 @@ void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
     v5 = v4[v3];
     v6 = 1;
     v8 = a0->mUnk_2534 - v5;
-    s32 count = v8 + 1;
+    s32 v7 = v8 + 1;
     if ((v4[v3 + 1]) != 0) {
         v6 = (v4[v3 + 1]) - v5 + 1;
     }
-    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, count);
+    OS_SPrintf((char *) sp14, "%d", v7);
     ((UnkStruct_02016094 *) a0->mUnk_20)->func_02016750(0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, v6);
+    OS_SPrintf((char *) sp14, "%d", v6);
     ((UnkStruct_02016094 *) a0->mUnk_20)->func_02016750(0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
     ((UnkStruct_02016094 *) a0->mUnk_20)->func_02016878(0, 0x12, 0);
     ((UnkStruct_02016094 *) a0->mUnk_20)
@@ -851,13 +845,13 @@ void CDictionaryScene::func_ov009_020d1dbc() {
     v5 = v3[v4 + 1];
     v7 = 1;
     s32 v8 = mUnk_2534 - v6;
-    s32 count = v8 + 1;
+    s32 v9 = v8 + 1;
     if (v5 != 0) {
         v7 = v5 - v6 + 1;
     }
-    OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov009_020d4934), count);
+    OS_SPrintf((char *) sp14, "%d", v9);
     mUnk_20.func_02016750(0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov009_020d4934), v7);
+    OS_SPrintf((char *) sp14, "%d", v7);
     mUnk_20.func_02016750(0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
     mUnk_20.func_02016878(0, 0x12, 0);
     mUnk_20.func_02016750(0, 0x12, (void *) (s32) v1->func_0200918c(0x10000de, mUnk_2534), 0, 0, 0xb, 0, 0);
@@ -1024,7 +1018,6 @@ void CDictionaryScene::func_ov009_020d2580() {
 }
 
 extern s32 data_ov009_020d3b80[];
-extern u8 data_ov009_020d4934[];
 
 void CDictionaryScene::func_ov009_020d26d0() {
     UnkStruct_020aa770 *v1;
@@ -1052,9 +1045,9 @@ void CDictionaryScene::func_ov009_020d26d0() {
     if (v4 != 0) {
         v5 = v4 - data_ov009_020d3b80[v3] + 1;
     }
-    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, 1);
+    OS_SPrintf((char *) sp14, "%d", 1);
     mUnk_20.func_02016750(0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
-    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, v5);
+    OS_SPrintf((char *) sp14, "%d", v5);
     mUnk_20.func_02016750(0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
     MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
     mUnk_20.func_02016704(0, 0x12, 1, 0x1000115, -1, -1);

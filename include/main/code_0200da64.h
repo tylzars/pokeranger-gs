@@ -134,7 +134,7 @@ struct Unk0200d5ecB {
 class CGameSystem {
 public:
     CGameSystem();
-    void func_0200d668(struct Unk0200d668 *a1);
+    void InitSystem(struct Unk0200d668 *a1);
     void func_0200da64(s32 a1, s32 a2, s32 a3);
     s32 func_0200de98();
     virtual ~CGameSystem();

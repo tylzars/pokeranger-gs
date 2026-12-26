@@ -5,6 +5,7 @@
 #include "code_02273c50.h"
 #include "code_0208e2f0.h"
 #include "ov004/code_02274d3c_2.h"
+#include "ov004/ap_store.h"
 #include "wifi_settings_nvram_backup.h"
 #include "code_02274360.h"
 #include "code_022745c8.h"
@@ -267,133 +268,133 @@ u8 *GetPackedWiFiInfo(void) {
     return gPackedWiFiInfo;
 }
 
-s32 DWC_BM_Init(void *a0) {
-    struct Unkov004_02274e38C *v1;
+s32 DWC_BM_Init(void *work) {
+    struct NvramPages *pages;
     s32 i;
-    s32 v2;
-    u16 v3;
-    s32 b0[4];
+    s32 dropped;
+    u16 crc;
+    s32 valid[4];
 
-    v1 = (struct Unkov004_02274e38C *) a0;
-    MI_CpuFill8(v1, 0, 0x700);
-    if (ReadNvramEntriesOffset((struct Unkov004_02274e38 *) v1) == 0) {
+    pages = (struct NvramPages *) work;
+    MI_CpuFill8(pages, 0, 0x700);
+    if (ReadNvramEntriesOffset((struct Unkov004_02274e38 *) pages) == 0) {
         return -0x2711;
     }
-    MATHi_CRC16InitTableRev(v1->mUnk_500, 0xa001);
-    if (ReadNvramEntries(v1) == 0) {
+    MATHi_CRC16InitTableRev(pages->mCrcTable, 0xa001);
+    if (ReadNvramEntries(pages) == FALSE) {
         return -0x2711;
     }
-    MI_CpuFill8(b0, 0, 0x10);
+    MI_CpuFill8(valid, 0, 0x10);
     for (i = 0; i < 3; i++) {
-        v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[i], 0xfe);
-        if (v3 == v1->mUnk_00[i].mCrc && checkAp(&((struct ApPage *) v1)[i]) != 0) {
-            b0[i] = 1;
+        crc = MATH_CalcCRC16(pages->mCrcTable, &pages->mPages[i], 0xfe);
+        if (crc == pages->mPages[i].mCrc && checkAp(&((ApPage *) pages)[i]) != FALSE) {
+            valid[i] = 1;
         }
     }
-    v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[3], 0xfe);
-    if (v3 == v1->mUnk_00[3].mCrc) {
-        b0[3] = 1;
+    crc = MATH_CalcCRC16(pages->mCrcTable, &pages->mPages[3], 0xfe);
+    if (crc == pages->mPages[3].mCrc) {
+        valid[3] = 1;
     }
-    if (b0[0] != 0 && b0[1] != 0 && b0[2] != 0 && b0[3] != 0) {
-        WritePackedWiFiInfo(v1->mUnk_00[0].mPackedWiFiInfo);
+    if (valid[0] != 0 && valid[1] != 0 && valid[2] != 0 && valid[3] != 0) {
+        WritePackedWiFiInfo(pages->mPages[0].mPackedWiFiInfo);
         return 0;
     }
-    if (b0[0] == 0 && b0[1] == 0 && b0[2] == 0 && b0[3] == 0) {
-        InitNvramEntries(v1->mUnk_00);
-        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? 0 : -0x2710;
+    if (valid[0] == 0 && valid[1] == 0 && valid[2] == 0 && valid[3] == 0) {
+        InitNvramEntries(pages->mPages);
+        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? 0 : -0x2710;
     }
-    if ((b0[0] == 0 || b0[1] == 0) && (b0[2] == 0 || b0[3] == 0)) {
-        InitNvramEntries(v1->mUnk_00);
-        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? 0 : -0x2710;
+    if ((valid[0] == 0 || valid[1] == 0) && (valid[2] == 0 || valid[3] == 0)) {
+        InitNvramEntries(pages->mPages);
+        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? 0 : -0x2710;
     }
-    if (b0[0] == 0 && b0[1] == 0) {
-        InitNvramEntries(v1->mUnk_00);
-        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? -0x2713 : -0x2710;
+    if (valid[0] == 0 && valid[1] == 0) {
+        InitNvramEntries(pages->mPages);
+        return WriteNvramEntriesWithCrc16((u8 *) pages) != FALSE ? -0x2713 : -0x2710;
     }
-    if (b0[0] == 0) {
-        initPage(v1->mUnk_00, 0);
-        MI_CpuCopy8(v1->mUnk_00[1].mPackedWiFiInfo, v1->mUnk_00[0].mPackedWiFiInfo, 0xe);
-        v1->mUnk_00[0].mUnk_ef = v1->mUnk_00[1].mUnk_ef;
-    } else if (b0[1] == 0) {
-        initPage(v1->mUnk_00, 1);
-        MI_CpuCopy8(v1->mUnk_00[0].mPackedWiFiInfo, v1->mUnk_00[1].mPackedWiFiInfo, 0xe);
-        v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef;
+    if (valid[0] == 0) {
+        initPage(pages->mPages, 0);
+        MI_CpuCopy8(pages->mPages[1].mPackedWiFiInfo, pages->mPages[0].mPackedWiFiInfo, 0xe);
+        pages->mPages[0].mEntry.mEntrySetBits = pages->mPages[1].mEntry.mEntrySetBits;
+    } else if (valid[1] == 0) {
+        initPage(pages->mPages, 1);
+        MI_CpuCopy8(pages->mPages[0].mPackedWiFiInfo, pages->mPages[1].mPackedWiFiInfo, 0xe);
+        pages->mPages[1].mEntry.mEntrySetBits = pages->mPages[0].mEntry.mEntrySetBits;
     }
-    WritePackedWiFiInfo(v1->mUnk_00[0].mPackedWiFiInfo);
-    if (b0[2] == 0) {
-        initPage(v1->mUnk_00, 2);
+    WritePackedWiFiInfo(pages->mPages[0].mPackedWiFiInfo);
+    if (valid[2] == 0) {
+        initPage(pages->mPages, 2);
     }
-    if (b0[3] == 0) {
-        MIi_CpuClear16(0, &v1->mUnk_00[3], 0x100);
+    if (valid[3] == 0) {
+        MIi_CpuClear16(0, &pages->mPages[3], 0x100);
     }
-    v2 = 0;
+    dropped = 0;
     for (i = 0; i < 3; i++) {
-        if (b0[i] == 0 && (v1->mUnk_00[0].mUnk_ef & (1 << i)) != 0) {
-            v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef &= ~(1 << i);
-            v2 = 1;
+        if (valid[i] == 0 && (pages->mPages[0].mEntry.mEntrySetBits & (1 << i)) != 0) {
+            pages->mPages[1].mEntry.mEntrySetBits = pages->mPages[0].mEntry.mEntrySetBits &= ~(1 << i);
+            dropped = 1;
         }
     }
-    if (WriteNvramEntriesWithCrc16((u8 *) v1) == 0) {
+    if (WriteNvramEntriesWithCrc16((u8 *) pages) == FALSE) {
         return -0x2710;
     }
-    return v2 != 0 ? -0x2712 : 0;
+    return dropped != 0 ? -0x2712 : 0;
 }
 
-s32 checkAp(struct ApPage *a0) {
-    u32 v1;
-    u32 v2;
-    u8 b0[4];
+BOOL checkAp(ApPage *apPage) {
+    u32 setType;
+    u32 cidr;
+    u8 netmask[4];
 
-    v1 = a0->mUnk_e7;
-    if (v1 == 0xff) {
-        return 1;
+    setType = apPage->mEntry.mSetType;
+    if (setType == AP_SET_TYPE_EMPTY) {
+        return TRUE;
     }
-    if (v1 > 2) {
-        return 0;
+    if (setType > 2) {
+        return FALSE;
     }
-    if (DWC_BACKUPlCheckSsid(&a0->mUnk_40) == 0) {
-        return 0;
+    if (DWC_BACKUPlCheckSsid(apPage->mEntry.mSsids[0]) == FALSE) {
+        return FALSE;
     }
-    if (memcmp(&a0->mUnk_c0, DWCi_SETTING_NONE, 4)) {
-        if (DWC_BACKUPlCheckAddress(&a0->mUnk_c4) == 0) {
-            return 0;
+    if (memcmp(apPage->mEntry.mIp, DWCi_SETTING_NONE, 4)) {
+        if (DWC_BACKUPlCheckAddress(apPage->mEntry.mGateway) == FALSE) {
+            return FALSE;
         }
-        v2 = a0->mUnk_d0;
-        if (v2 > 0x20) {
-            return 0;
+        cidr = apPage->mEntry.mNetmaskCidr;
+        if (cidr > 0x20) {
+            return FALSE;
         }
-        DWCi_BACKUPlConvMaskAddr(v2, b0);
-        if (DWC_BACKUPlCheckIp(&a0->mUnk_c0, b0) == 0) {
-            return 0;
+        DWCi_BACKUPlConvMaskAddr(cidr, netmask);
+        if (DWC_BACKUPlCheckIp(apPage->mEntry.mIp, netmask) == FALSE) {
+            return FALSE;
         }
     }
-    if (memcmp(&a0->mUnk_c8, DWCi_SETTING_NONE, 4) && DWC_BACKUPlCheckAddress(&a0->mUnk_c8) == 0 &&
-        DWC_BACKUPlCheckAddress(&a0->mUnk_cc) == 0) {
-        return 0;
+    if (memcmp(apPage->mEntry.mDns, DWCi_SETTING_NONE, 4) && DWC_BACKUPlCheckAddress(apPage->mEntry.mDns) == 0 &&
+        DWC_BACKUPlCheckAddress(&apPage->mEntry.mDns[4]) == FALSE) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 InitNvramEntries(struct ApPage *a0) {
-    s32 i;
-    u8 *v4;
-    DWCWiFiInfo b0;
+s32 InitNvramEntries(ApPage *pages) {
+    s32 pageIndex;
+    u8 *packed;
+    DWCWiFiInfo info;
 
-    MIi_CpuClear16(0, a0, 0x400);
-    for (i = 0; i < 3; i++) {
-        a0[i].mUnk_e7 = 0xff;
+    MIi_CpuClear16(0, pages, 0x400);
+    for (pageIndex = 0; pageIndex < 3; pageIndex++) {
+        pages[pageIndex].mEntry.mSetType = AP_SET_TYPE_EMPTY;
     }
-    DWCi_AUTH_GetNewWiFiInfo(&b0);
-    v4 = DWCi_BACKUPlConvWifiInfo(&b0);
-    for (i = 0; i < 2; i++) {
-        MI_CpuCopy8(v4, a0[i].mPackedWiFiInfo, 0xe);
+    DWCi_AUTH_GetNewWiFiInfo(&info);
+    packed = DWCi_BACKUPlConvWifiInfo(&info);
+    for (pageIndex = 0; pageIndex < 2; pageIndex++) {
+        MI_CpuCopy8(packed, pages[pageIndex].mPackedWiFiInfo, 0xe);
     }
     return 0;
 }
 
-void initPage(struct ApPage *a0, s32 a1) {
-    MIi_CpuClear16(0, &a0[a1], 0x100);
-    a0[a1].mUnk_e7 = 0xff;
+void initPage(ApPage *pages, s32 page) {
+    MIi_CpuClear16(0, &pages[page], 0x100);
+    pages[page].mEntry.mSetType = AP_SET_TYPE_EMPTY;
 }
 
 u8 data_ov004_022ef434[8];

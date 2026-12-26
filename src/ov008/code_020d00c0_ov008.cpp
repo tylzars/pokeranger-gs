@@ -121,8 +121,6 @@ void CBrowserScene::InitGraphics() {
     func_02009e60((u8 *) &b32);
 }
 
-char data_ov008_020d4440[] = "%03d";
-
 void CBrowserScene::LoadResource() {
     UnkStruct_020aa770 *v1;
     s32 v2;
@@ -229,7 +227,7 @@ void CBrowserScene::LoadResource() {
     } else {
         mUnk_2c.func_02016750(0, 14, v1->func_0200918c(0x1000105, 8), 40, 2, 5, 1, 0);
     }
-    OS_SPrintf(v8, data_ov008_020d4440, mUnk_2b8c);
+    OS_SPrintf(v8, "%03d", mUnk_2b8c);
     mUnk_2c.func_02016750(0, 15, v8, 16, 2, 5, 1, 0);
     mUnk_2c.func_02016dfc(0, 10, 1);
     func_ov008_020d3024();
@@ -806,7 +804,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     s32 v1;
     s32 v5;
     s32 v6;
-    u8 sp14[4];
+    u8 v3[4];
 
     v1 = a0->mUnk_23b4[a2];
     v2 = &data_020aa770;
@@ -830,8 +828,8 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
             ->func_02016750(0, 0x1d, (void *) (s32) ((UnkStruct_020aa770 *) v2)->func_0200918c(0x10000e4, 7), 6, v6, 1,
                             0, 0);
     }
-    OS_SPrintf((char *) sp14, (const char *) &data_ov008_020d4440, v5);
-    ((UnkStruct_02016094 *) a0->mUnk_2c)->func_02016750(0, 0x1d, (void *) sp14, 0x13, v6, 1, 0, 0);
+    OS_SPrintf((char *) v3, "%03d", v5);
+    ((UnkStruct_02016094 *) a0->mUnk_2c)->func_02016750(0, 0x1d, (void *) v3, 0x13, v6, 1, 0, 0);
     v7 = (struct Unkov008_020d260cY *) data_020bd37c.func_0205f25c(v1);
     s32 v8 = *(u8 *) data_020bd32c.func_0205d9b8(v7->mUnk_2e);
     v8 > 0 ? ((UnkStruct_02016094 *) a0->mUnk_2c)
@@ -896,7 +894,7 @@ void CBrowserScene::func_ov008_020d28a4(s32 a1) {
     } else {
         mUnk_2c.func_02016750(0, 0xe, m->func_0200918c(0x1000105, 8), 0x28, 2, 5, 1, 0);
     }
-    OS_SPrintf((char *) b20, (char *) data_ov008_020d4440, mUnk_2b8c);
+    OS_SPrintf((char *) b20, "%03d", mUnk_2b8c);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
     mUnk_2b90 = mUnk_23b4[0];
 }
@@ -1380,6 +1378,6 @@ void CBrowserScene::func_ov008_020d41c8() {
     mUnk_2c.func_02016878(0, 0xe, 0);
     mUnk_2c.func_02016878(0, 0xf, 0);
     mUnk_2c.func_02016750(0, 0xe, data_020aa770.func_0200918c(0x1000105, 6), 0x28, 2, 5, 1, 0);
-    OS_SPrintf((char *) b20, (char *) data_ov008_020d4440, mUnk_2b94);
+    OS_SPrintf((char *) b20, "%03d", mUnk_2b94);
     mUnk_2c.func_02016750(0, 0xf, b20, 0x10, 2, 5, 1, 0);
 }

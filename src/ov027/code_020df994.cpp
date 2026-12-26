@@ -17,8 +17,6 @@ u32 data_ov027_020eaaa8 = 0;
 #pragma explicit_zero_data reset
 
 u8 data_ov027_020eaacc[] = "Memory allocation failure";
-u8 data_ov027_020eab7c[] = "deque:: length error";
-u8 data_ov027_020eab94[] = "cdeque length error";
 
 static inline u32 func_ov027_020df994_inline() {
     s32 v1 = data_ov027_020eadcc;
@@ -63,7 +61,7 @@ void func_ov027_020df994(struct Unkov027_020dfe50 *a0, u32 a1) {
     if (v1 * 0x100 > func_ov027_020df994_inline() ||
         (a0->mUnk_08.mUnk_08 == 0 ? 0 : (a0->mUnk_08.mUnk_08 - 1) * 0x100) >
             func_ov027_020df994_inline() - v1 * 0x100) {
-        func_ov027_020dff90(data_ov027_020eab7c);
+        func_ov027_020dff90((u8 *) "deque:: length error");
     }
     u32 v3 = a0->mUnk_08.func_ov027_020dec64_inline5();
     if (v1 + a0->mUnk_08.mUnk_08 <= v3) {
@@ -127,26 +125,26 @@ void Unkov027_020dfe50::func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2) {
 
 struct Unkov027_020dfef4Tag {};
 
-static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *self, Unkov027_020dfef4Tag tag) {
-    self->mUnk_04 = 0;
-    struct Unkov027_020dec64 *q = &self->mUnk_08;
+static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *v1, Unkov027_020dfef4Tag v2) {
+    v1->mUnk_04 = 0;
+    struct Unkov027_020dec64 *q = &v1->mUnk_08;
     if (q->mUnk_08 != 0) {
-        u32 tail = q->func_ov027_020dec64_inline2();
-        s32 **limit;
-        s32 **base;
+        u32 v3 = q->func_ov027_020dec64_inline2();
+        s32 **v4;
+        s32 **v5;
         s32 **p;
-        s32 **end;
-        base = q->mUnk_00;
-        end = &base[tail];
-        limit = &base[q->mUnk_0c];
-        p = &base[q->mUnk_04];
-        while (p != end) {
+        s32 **v6;
+        v5 = q->mUnk_00;
+        v6 = &v5[v3];
+        v4 = &v5[q->mUnk_0c];
+        p = &v5[q->mUnk_04];
+        while (p != v6) {
             if (*p != 0) {
                 FreeObject(*p);
             }
             p++;
-            if (p == limit) {
-                p = base;
+            if (p == v4) {
+                p = v5;
             }
         }
     }
@@ -194,20 +192,20 @@ static inline void func_ov027_020e00fc_inline4(Unkov027_020dec64 *a) {
 
 void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1) {
     if (a0->mUnk_08 + 1 < a0->mUnk_0c) {
-        s32 **slot = &a0->mUnk_00[(a0->mUnk_04 + a0->mUnk_08) % a0->mUnk_0c];
-        if (slot) {
-            *slot = a1;
+        s32 **v2 = &a0->mUnk_00[(a0->mUnk_04 + a0->mUnk_08) % a0->mUnk_0c];
+        if (v2) {
+            *v2 = a1;
         }
         a0->mUnk_08++;
         return;
     }
     Unkov027_020e03e4 v1(&a0->func_ov027_020dec64_inline18());
-    u32 size = func_ov027_020e02bc(a0, 1);
-    func_ov027_020e00fc_inline2(&v1, size);
+    u32 v3 = func_ov027_020e02bc(a0, 1);
+    func_ov027_020e00fc_inline2(&v1, v3);
     v1.mUnk_04 = a0->mUnk_08;
-    s32 **slot = &v1.mUnk_00[v1.mUnk_04];
-    if (slot) {
-        *slot = a1;
+    s32 **v2 = &v1.mUnk_00[v1.mUnk_04];
+    if (v2) {
+        *v2 = a1;
     }
     v1.mUnk_08++;
     func_ov027_020e00fc_inline3(&v1, a0->func_ov027_020dec64_inline3(), a0->func_ov027_020dec64_inline4());
@@ -243,6 +241,6 @@ u32 func_ov027_020e02bc(struct Unkov027_020dec64 *a0, u32 a1) {
 }
 
 void func_ov027_020e03cc(void) {
-    printf((const char *) data_ov027_020eab94);
+    printf("cdeque length error");
     abort();
 }

@@ -242,8 +242,6 @@ struct Unkov027_020dfef4 : public Unkov027_020dfe50 {
 extern u32 data_ov027_020eaaa0;
 extern u32 data_ov027_020eaaa8;
 extern u8 data_ov027_020eaacc[];
-extern u8 data_ov027_020eab7c[];
-extern u8 data_ov027_020eab94[];
 extern s32 data_ov027_020eadc8;
 extern s32 data_ov027_020eadcc;
 

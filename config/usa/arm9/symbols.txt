@@ -627,7 +627,7 @@ _Z13func_0200d5d4i kind:function(arm,size=0x18) addr:0x0200d5d4
 _ZN11CGameSystemC1Ev kind:function(arm,size=0x44) addr:0x0200d5ec
 _ZN11CGameSystemD1Ev kind:function(arm,size=0x18) addr:0x0200d630
 _ZN11CGameSystemD0Ev kind:function(arm,size=0x20) addr:0x0200d648
-_ZN11CGameSystem13func_0200d668EP11Unk0200d668 kind:function(arm,size=0x3b8) addr:0x0200d668
+_ZN11CGameSystem10InitSystemEP11Unk0200d668 kind:function(arm,size=0x3b8) addr:0x0200d668
 _Z13func_0200da20v kind:function(arm,size=0x44) addr:0x0200da20
 _ZN11CGameSystem13func_0200da64Eiii kind:function(arm,size=0x1d4) addr:0x0200da64
 _Z13func_0200dc38P11Unk0200dc38PFizEi kind:function(arm,size=0x24) addr:0x0200dc38
@@ -5732,7 +5732,7 @@ data_020a8360 kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
 data_020a864c kind:data(any) addr:0x020a864c
-data_020a8688 kind:data(any) addr:0x020a8688
+@9593 kind:data(any) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(any) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5996,7 +5996,7 @@ data_020ab588 kind:bss addr:0x020ab588
 data_020b4d88 kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
-@5150 kind:bss addr:0x020b4d98 local
+@4989 kind:bss addr:0x020b4d98 local
 data_020b4da4 kind:bss addr:0x020b4da4
 data_020b6154 kind:bss addr:0x020b6154
 data_020b6158 kind:bss addr:0x020b6158
@@ -6155,7 +6155,7 @@ data_020bcf5c kind:bss addr:0x020bcf5c
 data_020bcf84 kind:bss addr:0x020bcf84
 @1363 kind:bss addr:0x020bd2a0 local
 data_020bd2ac kind:bss addr:0x020bd2ac
-@7217 kind:bss addr:0x020bd2b8 local
+@8381 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss addr:0x020bd2c4
 data_020bd318 kind:bss addr:0x020bd318
 data_020bd31c kind:bss addr:0x020bd31c

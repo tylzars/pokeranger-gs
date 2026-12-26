@@ -31,7 +31,6 @@
 #include "main/code_0205b768.h"
 #include "ov002/code_020d6408_types.h"
 
-char data_ov002_021211a0[4] = {0, 0, 0, 0};
 struct Unkov002_02128bfc data_ov002_02128bfc;
 
 static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {
@@ -68,7 +67,7 @@ static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
-    data_020aa2d4->func_02002960(a, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021211a0);
+    data_020aa2d4->func_02002960(a, "BinaryFileLoadManage.h", 0x18a, "");
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
@@ -189,7 +188,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 !func_ov002_020e18b4_inline3((*(CBinaryFileLoadManage **) &data_020aa2d4))) {
                 CBinaryFileLoadManage *m = data_020aa2d4;
                 s32 o = m->mUnk_08;
-                m->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021211a0);
+                m->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {
                         s32 c;
@@ -270,7 +269,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (mUnk_48[i] != -1) {
                         struct Unk02010668 *r = func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1ea4, mUnk_48[i],
                                                               mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
-                        CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, (s32) 1);
+                        CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, 1);
                         s->func_v10(&v);
                         s->func_02010668(r, 0);
                         s->mUnk_08 = i | 0x40000000;
@@ -414,7 +413,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     return;
                 }
                 default: {
-                    CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, (s32) 1);
+                    CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, 1);
                     s->func_v10(&v);
                     s->func_02010668(r, 0);
                     s->mUnk_08 = mUnk_170 | 0x40000000;
