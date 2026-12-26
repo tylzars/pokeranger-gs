@@ -9,8 +9,6 @@ struct NNSG2dCharCanvas;
 struct CG2DCell;
 struct Unk01ff8050B;
 struct Unk02007ba8C;
-struct Unk02008174;
-struct Unk020081b8;
 
 struct Unk02007b08 {
     Unk02007b08();
@@ -46,6 +44,8 @@ struct Unk02007b08 {
     void func_02007c28();
     s32 func_02007c64();
     s32 func_02007f78(s32 a1);
+    s32 func_02008174();
+    s32 func_020081b8();
     s32 func_0200810c();
     s32 func_020081c8();
     s32 func_02008230();
@@ -91,31 +91,6 @@ struct Unk02007b08 {
 };
 
 struct NNSG2dCharCanvas;
-
-struct Unk02008174 {
-    s32 func_02008174();
-    /* 00 */ u8 pad_00[0x74];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x24];
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u8 pad_a0[0x4];
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ u8 pad_b0[0x18];
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ u8 pad_d8[0x4];
-    /* dc */ s32 mUnk_dc;
-};
-
-struct Unk020081b8 {
-    s32 func_020081b8();
-    /* 00 */ u8 pad_00[0x9c];
-    /* 9c */ s32 mUnk_9c;
-};
 
 struct NNSG2dCharCanvas;
 

@@ -152,7 +152,6 @@ void DC_FlushAll(void);
 
 struct Unk0202a830W;
 struct Unk01ff8050B;
-struct Unk02029298;
 struct Unk02029298B;
 struct Unk020292c4B;
 struct Unk0202ab18;
@@ -167,62 +166,6 @@ struct Unk0209bd94;
 
 struct Unk0202a830V {
     /* 00 */ s32 mUnk_00[3];
-};
-
-struct Unk02029298 {
-    void func_0202ab18(struct Unk0202ab18 *a1);
-    void func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3);
-    void func_0202b204(s32 a1, u8 *a2);
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x18];
-    /* 01c */ void *mUnk_1c;
-    /* 020 */ u8 pad_20[0x8];
-    /* 028 */ void *mUnk_28;
-    /* 02c */ u8 pad_2c[0x10];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ u8 pad_40[0x18];
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ u8 pad_5c[0x24];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ u8 pad_88[0x8];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ u8 pad_94[0xc];
-    /* 0a0 */ struct Unk020292c4B *mUnk_a0;
-    /* 0a4 */ struct UnkS32x2 *mUnk_a4;
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ u8 pad_cc[0x1c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ struct Unk0202ac50D *mUnk_110;
-    /* 114 */ u16 mUnk_114;
-    /* 116 */ u16 mUnk_116;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ u16 mUnk_11c;
-    /* 11e */ u8 pad_11e[0x2];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u8 mUnk_124;
-    /* 125 */ u8 pad_125[0x1];
-    /* 126 */ u16 mUnk_126;
-    /* 128 */ u16 mUnk_128;
-    /* 12a */ u16 mUnk_12a;
-    /* 12c */ u16 mUnk_12c;
-    /* 12e */ u8 pad_12e[0xa];
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u16 mUnk_144;
-    /* 146 */ u16 mUnk_146;
-    /* 148 */ struct Unk02030ad0B mUnk_148;
-    /* 154 */ s32 mUnk_154;
 };
 
 struct Unk0202b130 {
@@ -292,6 +235,10 @@ public:
     virtual void func_v19();
     virtual void func_v20();
     void func_0202ab78(struct Unk0202ab18 *a1);
+    void func_0202ab18(struct Unk0202ab18 *a1);
+    void func_0202b048();
+    void func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3);
+    void func_0202b204(s32 a1, u8 *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
@@ -339,11 +286,5 @@ public:
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
     /* 104 */ struct Unk0202b684Y *mUnk_104;
-};
-
-struct Unk0202b048 {
-    void func_0202b048();
-    /* 000 */ u8 pad_00[0x234];
-    /* 234 */ struct UnkS16x2 mUnk_234[48];
 };
 

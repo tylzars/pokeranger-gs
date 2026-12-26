@@ -61,7 +61,7 @@ void CEnvEffectWaterGameFilter::func_v7(void *a1) {
     CEnvEffectFilterBase::func_v28(b1);
     mUnk_a8.mUnk_08 = 3;
     mUnk_a8.mUnk_0c = 0;
-    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B *) &mUnk_a8);
+    func_020292c4((struct Unk02029298B *) &mUnk_a8);
     mUnk_e8 = 0;
     ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(0, -1);
     func_02030cc8(1, &mUnk_130);

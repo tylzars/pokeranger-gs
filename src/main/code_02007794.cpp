@@ -351,9 +351,9 @@ s32 Unk02007b08::func_02007f78(s32 a1) {
         case 0x45:
             return func_0200810c();
         case 0x52:
-            return ((struct Unk02008174 *) this)->func_02008174();
+            return func_02008174();
         case 0x51:
-            return ((struct Unk020081b8 *) this)->func_020081b8();
+            return func_020081b8();
         case 0x43:
             return func_020081c8();
         case 0x57:
@@ -407,11 +407,11 @@ s32 Unk02007b08::func_0200810c() {
             mUnk_ac = mUnk_a8;
         }
     }
-    mUnk_74 = mUnk_74 + 1;
+    mUnk_74++;
     return 0;
 }
 
-s32 Unk02008174::func_02008174() {
+s32 Unk02007b08::func_02008174() {
     mUnk_d0 = mUnk_c8;
     mUnk_d4 = mUnk_cc;
     mUnk_dc = 0;
@@ -419,11 +419,11 @@ s32 Unk02008174::func_02008174() {
     if (mUnk_a4 == 1) {
         mUnk_ac = mUnk_a8;
     }
-    mUnk_74 = mUnk_74 + 1;
+    mUnk_74++;
     return 0;
 }
 
-s32 Unk020081b8::func_020081b8() {
+s32 Unk02007b08::func_020081b8() {
     mUnk_9c = 6;
     return 0;
 }
