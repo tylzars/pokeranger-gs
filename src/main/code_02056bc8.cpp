@@ -227,7 +227,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             v2->func_02054e98(a0->mUnk_08);
             break;
         case 4:
-            func_02054fc4((struct Unk02054fc4Z *) v2, a0->mUnk_08);
+            v2->func_02054fc4(a0->mUnk_08);
             break;
         case 0x14:
             v2->func_02054fe4(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
@@ -235,7 +235,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 5:
             b28.mUnk_00 = a0->mUnk_08;
             b28.mUnk_04 = a0->mUnk_0c;
-            func_02055154((struct Unk02055154V *) v2, (struct UnkS32x2 *) (&b28));
+            v2->func_02055154((struct UnkS32x2 *) (&b28));
             break;
         case 0xc:
             v2->func_02054d8c(a0->mUnk_08);
@@ -256,12 +256,12 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0xe:
             b20.mUnk_00 = a0->mUnk_08;
             b20.mUnk_04 = a0->mUnk_0c;
-            func_020551f0((struct Unk020551f0U *) v2, (struct UnkS32x2 *) (&b20), a0->mUnk_10, a0->mUnk_14);
+            v2->func_020551f0((struct UnkS32x2 *) (&b20), a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x16:
             b12.mUnk_00 = a0->mUnk_08;
             b12.mUnk_04 = a0->mUnk_0c;
-            func_020552ac(v2, &b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
+            v2->func_020552ac(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
             v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18, (u16) a0->mUnk_1c);

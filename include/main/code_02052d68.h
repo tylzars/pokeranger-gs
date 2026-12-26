@@ -53,6 +53,11 @@ public:
     s32 func_02053fac();
     void func_02054900(s32 a1);
     void func_02054cbc(s32 a1);
+    void func_02054830(UnkStruct_02053858 *a1);
+    void func_02054fc4(s32 a1);
+    void func_02055154(struct UnkS32x2 *a1);
+    void func_020551f0(struct UnkS32x2 *a1, s32 a2, s32 a3);
+    void func_020552ac(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
 
     void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
         mUnk_42 = 1;
