@@ -445,9 +445,9 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
         GetUnpackedPaletteData(e, (NNSG2dPaletteData **) &f);
         DC_StoreRange(f->mUnk_0c, f->mUnk_08);
         mUnk_18.mUnk_04 = e;
-        func_020102c8((struct UnkS32x2 **) &mUnk_18, f);
+        func_020102c8(&mUnk_18, f);
         if (a4 & 9) {
-            data_020ab234.func_0200cce4((struct Unkov002_02113460Y *) mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
+            data_020ab234.func_0200cce4(mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
         }
         if (!(a4 & 2) && !(a4 & 0x10)) {
             func_02001124(e);

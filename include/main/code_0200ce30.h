@@ -14,8 +14,7 @@ class CDrawable;
 struct Unk0200cef8;
 struct Unk0200d01cB;
 struct Unk0200d080;
-struct Unk0200d208;
-struct Unk0200d30c;
+struct Unk0200d2f8;
 class CNCGRFile;
 class CNCLRFile;
 class CNCERFile;
@@ -61,17 +60,6 @@ struct Unk0200d01cB {
     /* 0 */ struct Unk01ff8050B *mUnk_00;
     /* 4 */ u8 pad_04[0x4];
     /* 8 */ struct Unk0200d01cB *mUnk_08;
-};
-
-struct Unk0200d208 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0200d30c {
-    void func_0200d30c();
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk0200d07c {
@@ -147,7 +135,7 @@ void func_0200d0a8(struct Unk0200d0a8 *a0);
 void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
 void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2);
 s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2);
-void func_0200d208(struct Unk0200d208 *a0);
+void func_0200d208(struct Unk0200d2f8 *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);
 CNCLRFile *func_0200d358(CNCLRFile *a0);

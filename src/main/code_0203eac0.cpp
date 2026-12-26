@@ -173,7 +173,7 @@ struct Unk0203ed84 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unk02010d78 *mUnk_18;
+    /* 18 */ struct Unkov002_02113460Y *mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ struct Unk0203ed84B **mUnk_20;
 };
@@ -190,7 +190,7 @@ static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a2;
 }
 
-static inline u32 func_0203ed84_inline2(struct Unk02010d78 *a0) {
+static inline u32 func_0203ed84_inline2(struct Unkov002_02113460Y *a0) {
     return (u16) a0->mUnk_04 << 3;
 }
 
@@ -224,7 +224,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
         v7 = (struct Unk0203ed84 *) mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
-        struct Unk02010d78 *palette = v7->mUnk_18;
+        struct Unkov002_02113460Y *palette = v7->mUnk_18;
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mUnk_00);
         reg_G3_POLYGON_ATTR = 0x1f00c0;

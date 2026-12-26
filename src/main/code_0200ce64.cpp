@@ -207,6 +207,6 @@ void Unk0200d080::func_0200d1d4(u16 a1) {
     mUnk_0c = FX_SinCosTable_[(v1 << 1) + 1];
 }
 
-void func_0200d208(struct Unk0200d208 *a0) {
+void func_0200d208(struct Unk0200d2f8 *a0) {
     a0->mUnk_14 += (s32) a0;
 }

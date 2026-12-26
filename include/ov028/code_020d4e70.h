@@ -12,6 +12,7 @@ class CDemoActor;
 class CDemoObject;
 class CDemoTextureDataManage;
 struct Unkov028_020d59a0Z;
+struct Unkov002_02113460Y;
 
 struct Unkov028_020d5684B {
     /* 0 */ u8 pad_00[0x4];
@@ -23,7 +24,7 @@ struct Unkov028_020d59a0Z {
     /* 04 */ CNCGRFile mUnk_04;
     /* 20 */ CNCLRFile mUnk_20;
     /* 3c */ CTextureBase *mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ struct Unkov002_02113460Y *mUnk_40;
 };
 
 class CDemoTextureDataManage {

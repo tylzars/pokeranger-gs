@@ -13,6 +13,7 @@ struct Unk020417a4Z;
 class CFieldUpperMap;
 struct Unkov002_02111658D;
 struct Unkov002_02113460U;
+struct Unkov002_02113460Y;
 
 struct Unk020417a4Z {
     /* 0 */ u16 mUnk_00[1024];
@@ -37,7 +38,7 @@ public:
     /* 00c */ CNCGRFile mUnk_0c;
     /* 028 */ CNCLRFile mUnk_28;
     /* 044 */ class CTexture *mUnk_44;
-    /* 048 */ s32 mUnk_48;
+    /* 048 */ struct Unkov002_02113460Y *mUnk_48;
     /* 04c */ s32 mUnk_4c;
     /* 050 */ s32 mUnk_50;
     /* 054 */ u8 mUnk_54[0x50];

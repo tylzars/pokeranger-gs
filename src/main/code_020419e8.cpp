@@ -27,7 +27,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     v2->func_v0(&mUnk_28, a2, 0, 0);
     v3 = 0;
     mUnk_44 = NULL;
-    mUnk_48 = v3;
+    mUnk_48 = 0;
     mUnk_132 = 0x7fff;
     mUnk_12e = v3;
     v4 = mUnk_0c.mUnk_14;
@@ -58,9 +58,9 @@ void CCaptureBG::func_02041adc() {
         mUnk_0c.func_02002150();
         mUnk_44 = 0;
     }
-    v2 = mUnk_48;
-    if (v2 != 0) {
-        data_020ab234.func_0200cbb0(v2);
+    struct Unkov002_02113460Y *v5 = mUnk_48;
+    if (v5 != 0) {
+        data_020ab234.func_0200cbb0(v5);
         mUnk_28.func_02002150();
         mUnk_48 = 0;
     }
@@ -74,7 +74,7 @@ void CCaptureBG::func_02041adc() {
 }
 
 void CCaptureBG::func_02041b64() {
-    struct UnkS32x2 *v1;
+    struct Unkov002_02113460Y *v1;
     CTexture *v2;
     struct CommandListWriter b20;
 
@@ -87,7 +87,7 @@ void CCaptureBG::func_02041b64() {
     mUnk_124 = FinishCommandList(&b20);
     DC_StoreRange(mUnk_54, mUnk_124);
     InitCommandList(&b20, mUnk_a4, 0x80);
-    v1 = (struct UnkS32x2 *) mUnk_48;
+    v1 = mUnk_48;
     AddCommandListTexPalette(&b20, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
     v2 = mUnk_44;
     AddCommandListTexImage(&b20, v2->mUnk_04, 0, v2->mUnk_20, v2->mUnk_24, 3, 0, 0, (u16) v2->mUnk_0c << 3);

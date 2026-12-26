@@ -95,10 +95,11 @@ struct Unkov002_02113460U {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ u16 *mUnk_0c;
+
+    void func_0200d30c();
 };
 
-struct Unk02010d78;
-extern struct Unk02010d78 *data_020ab224;
+extern struct Unkov002_02113460Y *data_020ab224;
 
 void func_0200c4f4(s32 a0, class CTextureBase *a1);
 void func_0200c704(s32 a0);

@@ -88,9 +88,9 @@ struct Unkov003_020e69f0Z {
 struct Unkov003_020e69f0X {
     /* 000 */ s32 mUnk_00;
     /* 004 */ struct Unkov003_020e69f0Z *mUnk_04;
-    /* 008 */ struct UnkS32x2 *mUnk_08;
+    /* 008 */ struct Unkov002_02113460Y *mUnk_08;
     /* 00c */ s32 pad_0c[12];
-    /* 03c */ s32 mUnk_3c;
+    /* 03c */ struct Unkov002_02113460U *mUnk_3c;
     /* 040 */ s32 pad_40[6];
     /* 058 */ s32 mUnk_58;
 };
@@ -104,7 +104,7 @@ static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 
 
 void func_ov003_020e69f0(void) {
     struct Unkov003_020e69f0Z *v2;
-    struct UnkS32x2 *v3;
+    struct Unkov002_02113460Y *v3;
     s32 v4;
     struct CommandListWriter sp14 __attribute__((aligned(4)));
 
@@ -116,7 +116,7 @@ void func_ov003_020e69f0(void) {
         (struct Unkov003_020e69f0Z *) (&data_020ab014)
             ->func_0200bff4((struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
                             1);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 = (struct UnkS32x2 *) data_020ab234.func_0200c9e4(
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 = data_020ab234.func_0200c9e4(
         (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
     InitCommandList(&sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
@@ -142,7 +142,7 @@ void func_ov003_020e69f0(void) {
 
 void func_ov003_020e6be4(void) {
     s32 v1;
-    s32 v2;
+    struct Unkov002_02113460Y *v2;
 
     v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
     if (v1 != 0) {

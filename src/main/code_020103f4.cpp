@@ -436,19 +436,19 @@ u8 data_020a28b0[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
 u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884,
                         data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
 
-static inline u32 func_v3_inline5(struct Unk02010d78 *a) {
+static inline u32 func_v3_inline5(struct Unkov002_02113460Y *a) {
     return (u32) (a->mUnk_04 & 0xffff) << 3;
 }
 
-static inline s32 func_v3_inline7(struct Unk02010d78 *a) {
+static inline s32 func_v3_inline7(struct Unkov002_02113460Y *a) {
     return a->mUnk_00 == 2 ? 1 : 0;
 }
 
-static inline void func_v3_inline(struct Unk02010d78 *a) {
+static inline void func_v3_inline(struct Unkov002_02113460Y *a) {
     reg_G3_TEXPLTT_BASE = func_v3_inline5(a) >> (4 - func_v3_inline7(a));
 }
 
-static inline void func_v3_inline6(struct Unk02010d78 *a, s32 b) {
+static inline void func_v3_inline6(struct Unkov002_02113460Y *a, s32 b) {
     reg_G3_TEXPLTT_BASE = (func_v3_inline5(a) + (b << 5)) >> (4 - func_v3_inline7(a));
 }
 
@@ -476,13 +476,13 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     s32 v3 = v1 + 1 + b1;
     G3_PushMtx();
     if ((mUnk_3c & 0x10) && mUnk_30 != 0) {
-        struct Unk02010d78 *p1 = data_020ab224;
+        struct Unkov002_02113460Y *p1 = data_020ab224;
         if (p1 != 0) {
             func_v3_inline(p1);
         }
     } else {
         if (mUnk_21 >= 0) {
-            struct Unk02010d78 *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
+            struct Unkov002_02113460Y *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
             if (p2 != 0) {
                 func_v3_inline6(p2, mUnk_21);
             }
@@ -504,7 +504,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     G3_PopMtx(1);
     if ((mUnk_3c & 1) && mUnk_30 != 0) {
-        struct Unk02010d78 *p3 = data_020ab224;
+        struct Unkov002_02113460Y *p3 = data_020ab224;
         if (p3 != 0) {
             func_v3_inline(p3);
         }
@@ -534,13 +534,13 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     if (mUnk_3c & 4) {
         if ((mUnk_3c & 8) && mUnk_30 != 0) {
-            struct Unk02010d78 *p4 = data_020ab224;
+            struct Unkov002_02113460Y *p4 = data_020ab224;
             if (p4 != 0) {
                 func_v3_inline(p4);
             }
         } else {
             if (mUnk_21 >= 0) {
-                struct Unk02010d78 *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
+                struct Unkov002_02113460Y *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
                 if (p5 != 0) {
                     func_v3_inline6(p5, mUnk_21);
                 }
@@ -548,7 +548,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         }
         for (i = 0; i < (s8) mUnk_82; i++) {
             G3_PushMtx();
-            struct Unk02010d78 *p6 = data_020ab224;
+            struct Unkov002_02113460Y *p6 = data_020ab224;
             if (p6 != 0) {
                 func_v3_inline(p6);
             }
@@ -567,7 +567,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     }
     if ((mUnk_3c & 2) && mUnk_30 != 0) {
         G3_PushMtx();
-        struct Unk02010d78 *p7 = data_020ab224;
+        struct Unkov002_02113460Y *p7 = data_020ab224;
         if (p7 != 0) {
             func_v3_inline(p7);
         }

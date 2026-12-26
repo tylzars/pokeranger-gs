@@ -18,7 +18,7 @@
 #include "code_02076170.h"
 #include "unk_virtuals.h"
 
-struct Unk02010d78 *data_020ab224;
+struct Unkov002_02113460Y *data_020ab224;
 Unk020ab234 data_020ab234;
 
 u8 data_020a2568[32] = {0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f, 0xff, 0x7f,
@@ -59,18 +59,11 @@ void Unk020ab234::func_0200c864() {
     data_020ab224 = 0;
 }
 
-struct Unk0200c8b0Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-};
-
 extern u8 data_020a2568[];
 
 void Unk020ab234::func_0200c8b0(s32 a1) {
     s32 v2;
-    struct Unk0200c8b0Y sp4;
+    struct Unkov002_02113460U sp4;
 
     GX_SetBankForTexPltt(a1);
     mUnk_0c.func_0200cd94(a1);
@@ -88,9 +81,9 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     mUnk_08 = 1;
     sp4.mUnk_04 = 0;
     sp4.mUnk_00 = 3;
-    sp4.mUnk_0c = data_020a2568;
+    sp4.mUnk_0c = (u16 *) data_020a2568;
     sp4.mUnk_08 = 0x20;
-    data_020ab224 = (struct Unk02010d78 *) func_0200c9e4((s32) &sp4, (s32) 1);
+    data_020ab224 = func_0200c9e4(&sp4, (s32) 1);
 }
 
 Unk0200c988B::Unk0200c988B() {
@@ -99,7 +92,7 @@ Unk0200c988B::Unk0200c988B() {
     MI_CpuFill8(mUnk_608, 0, 8);
 }
 
-static inline s32 func_0200c9e4_inline(struct Unk0200c988B *b) {
+static inline struct Unkov002_02113460Y *func_0200c9e4_inline(struct Unk0200c988B *b) {
     for (s32 i = 0; i < 2; i++) {
         u32 free = ~b->mUnk_608[i];
         if (free != 0) {
@@ -108,7 +101,7 @@ static inline s32 func_0200c9e4_inline(struct Unk0200c988B *b) {
             while (free != 0) {
                 if ((free & 1) != 0) {
                     b->mUnk_608[i] |= bit;
-                    return (s32) p;
+                    return p;
                 }
                 free >>= 1;
                 bit <<= 1;
@@ -129,8 +122,8 @@ static inline struct Unk0200c988B *func_0200c9e4_inline2(struct Unk020ab234 *a0)
     }
     return n;
 }
-s32 Unk020ab234::func_0200c9e4(s32 a1, s32 a2) {
-    s32 r = 0;
+struct Unkov002_02113460Y *Unk020ab234::func_0200c9e4(struct Unkov002_02113460U *a1, s32 a2) {
+    struct Unkov002_02113460Y *r = 0;
     if (a1 != 0) {
         for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
             r = func_0200c9e4_inline(b);
@@ -152,9 +145,9 @@ s32 Unk020ab234::func_0200c9e4(s32 a1, s32 a2) {
             }
         }
         if (r != 0) {
-            func_0200c710((struct Unkov002_02113460Y *) r, (struct Unkov002_02113460U *) a1);
+            func_0200c710(r, a1);
             if (a2 != 0) {
-                func_0200cce4((struct Unkov002_02113460Y *) r, 0, 0, 0);
+                func_0200cce4(r, 0, 0, 0);
             }
         }
     }
@@ -196,12 +189,12 @@ static inline void func_0200cbb0_inline3(struct Unk020ab234 *a0, struct Unk0200c
         }
     }
 }
-s32 Unk020ab234::func_0200cbb0(u32 a1) {
+s32 Unk020ab234::func_0200cbb0(struct Unkov002_02113460Y *a1) {
     s32 r = 0;
     func_0200cd0c((s32) this, (struct Unk0200cd0c *) a1);
     if (a1 != 0) {
         for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
-            if (func_0200cbb0_inline(b, (struct Unkov002_02113460Y *) a1)) {
+            if (func_0200cbb0_inline(b, a1)) {
                 r = 1;
                 if (func_0200cbb0_inline2(b) && b != 0) {
                     func_0200cbb0_inline3(this, b);
@@ -242,9 +235,9 @@ s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1) {
 }
 
 void Unk020ab234::func_0200cd48() {
-    s32 v1;
+    struct Unkov002_02113460Y *v1;
 
-    v1 = (s32) data_020ab224;
+    v1 = data_020ab224;
     if (v1 == 0) {
         return;
     }

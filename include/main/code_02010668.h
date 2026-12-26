@@ -17,7 +17,7 @@ struct Unk0200f448 {
 
 struct Unk0200f478 {
     void func_020102e8();
-    /* 0 */ struct Unk02010d78 *mUnk_00;
+    /* 0 */ struct Unkov002_02113460Y *mUnk_00;
     /* 4 */ void *mUnk_04;
 };
 

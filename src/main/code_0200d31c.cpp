@@ -11,6 +11,7 @@
 #include "main/code_02001de8.h"
 #include "main/code_020023ac.h"
 #include "main/code_02009e6c.h"
+#include "main/code_0200c14c.h"
 #include "code_02072fbc.h"
 #include "code_020778f0.h"
 #include "code_02077350.h"
@@ -48,7 +49,7 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-s32 CNCLRFile::func_0200d31c(s32 *a1) {
+s32 CNCLRFile::func_0200d31c(struct Unkov002_02113460U **a1) {
     s32 v1;
 
     v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
@@ -56,8 +57,8 @@ s32 CNCLRFile::func_0200d31c(s32 *a1) {
         *a1 = 0;
         return 0;
     }
-    ((struct Unk0200d30c *) (v1 + 8))->func_0200d30c();
-    *a1 = v1 + 8;
+    ((struct Unkov002_02113460U *) (v1 + 8))->func_0200d30c();
+    *a1 = (struct Unkov002_02113460U *) (v1 + 8);
     return 1;
 }
 
@@ -76,15 +77,15 @@ s32 CNCLRFile::func_v2() {
 }
 
 s32 CNCLRFile::func_0200d3f4() {
-    struct Unk0200d3f4B *v1;
+    struct Unkov002_02113460U *v1;
 
-    v1 = (struct Unk0200d3f4B *) mUnk_18;
-    return v1 ? v1->mUnk_0c : 0;
+    v1 = mUnk_18;
+    return v1 ? (s32) v1->mUnk_0c : 0;
 }
 
 s32 CNCLRFile::func_0200d408() {
-    struct Unk0200d3f4B *v1;
+    struct Unkov002_02113460U *v1;
 
-    v1 = (struct Unk0200d3f4B *) mUnk_18;
+    v1 = mUnk_18;
     return v1 ? v1->mUnk_08 : 0;
 }

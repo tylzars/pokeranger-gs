@@ -4,7 +4,7 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct Unk02010d78;
+struct Unkov002_02113460Y;
 struct Unk0200cdd8;
 #include "code_0206a700.h"
 #include "code_02072fbc.h"
@@ -25,7 +25,7 @@ struct Unk02013018X {
 };
 
 struct Unk02013018Y {
-    s32 func_02013018(struct Unk02013018X *a1, struct Unk02010d78 *a2, struct Unk0200cdd8 *a3,
+    s32 func_02013018(struct Unk02013018X *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3,
                   s32 a4, s32 *a5);
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];

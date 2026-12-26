@@ -89,7 +89,7 @@ typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
 
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
-    struct UnkU16x3 *v2;
+    struct Unk0200d52cZ *v2;
     s32 v3;
     u32 pl0;
 

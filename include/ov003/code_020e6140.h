@@ -38,10 +38,12 @@ public:
     /* 1e */ u8 pad_1e[0x2];
 };
 
+struct Unkov002_02113460Y;
+
 struct Unkov003_020e6be4Z {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ struct Unkov002_02113460Y *mUnk_08;
 };
 
 extern const s32 data_ov003_0211966c[];

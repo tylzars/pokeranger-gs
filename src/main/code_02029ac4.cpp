@@ -136,7 +136,7 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
             v5 = &v4[v2];
             v6 = new Unkov002_02113460Y;
             v5->mUnk_04 = v6;
-            func_0200c710(v6, (struct Unkov002_02113460U *) mUnk_1c.mUnk_18);
+            func_0200c710(v6, mUnk_1c.mUnk_18);
             func_0200c738(v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
             mUnk_1c.func_02002150();
             if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
@@ -168,7 +168,7 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
         v3[v2].mUnk_00 = a1;
         v6 = new Unkov002_02113460Y;
         v5->mUnk_04 = v6;
-        func_0200c710(v6, (struct Unkov002_02113460U *) mUnk_1c.mUnk_18);
+        func_0200c710(v6, mUnk_1c.mUnk_18);
         func_0200c738(v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 1, 0, 0);
         v1 = v2;
     }

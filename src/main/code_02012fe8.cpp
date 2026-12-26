@@ -108,7 +108,7 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02010d78 *a2, struct Unk0200cdd8 *a3,
+s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3,
                   s32 a4, s32 *a5) {
     if (this != NULL && a3 != NULL) {
         a3->func_0200cdd8();

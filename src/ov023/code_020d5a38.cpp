@@ -194,20 +194,20 @@ s32 CWaterActor::CDrawBlur::func_v2(s32 a1, UnkS32x2 *a2) {
     return v1;
 }
 
-static inline u32 func_ov023_020d5d88_inline(struct Unk02010d78 *a0) {
+static inline u32 func_ov023_020d5d88_inline(struct Unkov002_02113460Y *a0) {
     return (a0->mUnk_04 & 0xffff) << 3;
 }
 
-static inline s32 func_ov023_020d5d88_inline2(struct Unk02010d78 *a0) {
+static inline s32 func_ov023_020d5d88_inline2(struct Unkov002_02113460Y *a0) {
     return a0->mUnk_00 == 2;
 }
 
-static inline void func_ov023_020d5d88_inline3(struct Unk02010d78 *a0) {
+static inline void func_ov023_020d5d88_inline3(struct Unkov002_02113460Y *a0) {
     reg_G3_TEXPLTT_BASE = func_ov023_020d5d88_inline(a0) >> (4 - func_ov023_020d5d88_inline2(a0));
 }
 
 void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
-    struct Unk02010d78 *v2;
+    struct Unkov002_02113460Y *v2;
     s32 i;
 
     if (mUnk_118 <= 1) {

@@ -349,14 +349,14 @@ void func_0201029c(s32 *a0) {
     *a0 = 0;
 }
 
-void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1) {
-    *a0 = (struct UnkS32x2 *) (void *) data_020ab234.func_0200c9e4((s32) a1, (s32) 0);
+void func_020102c8(struct Unk0200f478 *a0, struct Unkov002_02113460U *a1) {
+    a0->mUnk_00 = data_020ab234.func_0200c9e4(a1, (s32) 0);
 }
 
 void Unk0200f478::func_020102e8() {
-    s32 v1;
+    struct Unkov002_02113460Y *v1;
 
-    v1 = (s32) mUnk_00;
+    v1 = mUnk_00;
     if (v1 == 0) {
         return;
     }

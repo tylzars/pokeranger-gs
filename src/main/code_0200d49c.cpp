@@ -65,13 +65,13 @@ s32 CNSCRFile::func_v2() {
 u16 *CNSCRFile::func_0200d52c() {
     struct Unk0200d52cZ *v1;
 
-    v1 = (struct Unk0200d52cZ *) mUnk_18;
+    v1 = mUnk_18;
     return v1 ? &v1->mUnk_0c : 0;
 }
 
 s32 CNSCRFile::func_0200d540() {
-    struct Unk0200d540B *v1;
+    struct Unk0200d52cZ *v1;
 
-    v1 = (struct Unk0200d540B *) mUnk_18;
+    v1 = mUnk_18;
     return v1 ? v1->mUnk_08 : 0;
 }
