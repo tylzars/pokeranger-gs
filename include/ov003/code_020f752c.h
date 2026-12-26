@@ -149,8 +149,6 @@ struct Unkov003_020f8188 {
 
 extern s32 data_ov003_0211be40[];
 
-void func_ov003_020f752c(CCapturePokemon *a0, struct Unkov003_020f26f4B *a1);
-void func_ov003_020f7694(CCapturePokemon *a0);
 s32 func_ov003_020f79d8(s32 a0);
 void func_ov003_020f7a48(CCapturePokemonScriptManage *a0);
 s32 func_ov003_020f7b88(CCapturePokemonScriptManage *a0, s32 a1, s32 a2);
