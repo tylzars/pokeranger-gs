@@ -2544,9 +2544,6 @@ gHasServerTime kind:bss addr:0x022ef404
 gSvcLocWork kind:bss(size=0x4) addr:0x022ef418
 data_ov004_022ef41c kind:bss addr:0x022ef41c
 gPackedWiFiInfo kind:bss addr:0x022ef428
-data_ov004_022ef42d kind:bss addr:0x022ef42d
-data_ov004_022ef42e kind:bss addr:0x022ef42e
-data_ov004_022ef434 kind:bss addr:0x022ef434
 data_ov004_022ef440 kind:bss addr:0x022ef440
 data_ov004_022ef460 kind:bss(size=0x8) addr:0x022ef460
 data_ov004_022ef468 kind:bss(size=0x8) addr:0x022ef468

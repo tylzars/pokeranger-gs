@@ -9,7 +9,7 @@
 #include "code_02274480.h"
 #include "code_022744ac.h"
 
-extern u8 gPackedWiFiInfo[32];
+extern u8 gPackedWiFiInfo[14];
 u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {

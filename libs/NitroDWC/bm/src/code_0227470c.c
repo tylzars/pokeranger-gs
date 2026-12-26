@@ -239,7 +239,7 @@ BOOL writeDisable(void) {
 struct Unkov004_022ef41c data_ov004_022ef41c;
 
 const u8 DWCi_SETTING_NONE[4] = {0, 0, 0, 0};
-u8 data_ov004_022ef42e[6];
+u8 gPackedWiFiInfo[14];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
     data_ov004_022ef41c.mUnk_00 = (u8) data;
@@ -396,5 +396,3 @@ void initPage(ApPage *pages, s32 page) {
     MIi_CpuClear16(0, &pages[page], 0x100);
     pages[page].mEntry.mSetType = AP_SET_TYPE_EMPTY;
 }
-
-u8 data_ov004_022ef434[8];
