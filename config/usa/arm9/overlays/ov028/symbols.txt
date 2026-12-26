@@ -522,5 +522,6 @@ data_ov028_020ecd94 kind:bss(size=0xc) addr:0x020ecd94
 data_ov028_020ecdac kind:bss(size=0x14) addr:0x020ecdac
 @6904 kind:bss addr:0x020ecdc0 local
 data_ov028_020ecdcc kind:bss(size=0x10) addr:0x020ecdcc
-@7169 kind:bss addr:0x020ecddc local
-data_ov028_020ecde8 kind:bss(size=0x1c0c) addr:0x020ecde8
+@6951 kind:bss addr:0x020ecddc local
+data_ov028_020ecde8 kind:bss(size=0x1be8) addr:0x020ecde8
+data_ov028_020ee9d0 kind:bss addr:0x020ee9d0
