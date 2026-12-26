@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "main/code_02024ca4.h"
 #include "main/code_0203135c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -62,19 +63,6 @@ void CEnvEffectAvalanche::func_v6() {
     mUnk_26c = (struct Unk020320b8B *) func_020010ec(mUnk_1dc * 0x2c, 4);
 }
 
-struct Unk02031444W {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020031ac *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[7];
-    /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
-    /* 3c */ struct Unk020305c4 *mUnk_3c[4];
-    /* 4c */ s32 pad_4c[1];
-    /* 50 */ struct Unk020292c4B *mUnk_50[4];
-    /* 60 */ struct Unk020031ac *mUnk_60[4];
-};
-
 s32 func_02031c6c(...);
 
 static inline s32 func_02031444_size(s32 count) {
@@ -82,7 +70,7 @@ static inline s32 func_02031444_size(s32 count) {
 }
 
 void CEnvEffectAvalanche::func_v7(void *a1) {
-    struct Unk02031444W *p1 = (struct Unk02031444W *) a1;
+    struct Unk02024ca4H *p1 = (struct Unk02024ca4H *) a1;
     s32 i;
     i = 0;
     while (i < 2) {

@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "main/code_02024ca4.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_02029ac4.h"
 #include "code_0206933c.h"
@@ -124,20 +125,6 @@ void CEnvEffectStorm::func_0202ab78(struct Unk0202ab18 *a1) {
     a1->mUnk_20 = sp3c.z >> 0xc;
     a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;
 }
-
-struct Unk0202ac50B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x8];
-    /* 2c */ struct Unk020292c4B *mUnk_2c;
-    /* 30 */ struct Unk020031ac *mUnk_30;
-};
 
 static inline s32 func_0202ac50_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;

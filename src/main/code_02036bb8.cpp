@@ -376,7 +376,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
 
     s32 v1 = a1->mUnk_78;
     if (mUnk_3d8 == 5) {
-        mUnk_424 = a1->mUnk_b8 + 0x10;
+        mUnk_424 = (s32) a1->mUnk_b8->mUnk_10;
     }
     mUnk_74 = -1;
     for (s32 v2 = 0; v2 < 1; v2++) {

@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "main/code_02024ca4.h"
 #include "main/code_0202d9c8.h"
 #include "main/code_0202d984.h"
 #include "g3_inlines.h"
@@ -119,7 +120,7 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
 }
 
 void CEnvEffectStormSmoke::func_v7(void *p) {
-    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
+    struct Unk0202d9c8B *a1 = (struct Unk0202d9c8B *) p;
     s32 n;
     struct Unk0202dbbc *v1;
     s32 i;
@@ -127,7 +128,7 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     u16 v2;
     struct Unk020293ecB b0 __attribute__((aligned(4)));
 
-    func_02029678((s32) a1->mUnk_08, a1->mUnk_0c, a1->mUnk_14, a1->mUnk_18, 0);
+    func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_14, a1->mUnk_18, 0);
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mUnk_1c;
     struct Unk020292c4B *v4 = a1->mUnk_00;

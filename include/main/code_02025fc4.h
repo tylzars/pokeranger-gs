@@ -14,7 +14,7 @@ struct Unk020b6468_17;
 class CActor;
 
 struct Unk01ff8050B;
-struct Unk02026a20;
+struct Unk02030ad0;
 class UnkStruct_020287f4;
 struct Unk02029298B;
 struct Unk020292c4B;

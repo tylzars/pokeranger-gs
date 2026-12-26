@@ -6,53 +6,11 @@ struct Unk020031ac;
 
 struct Unk020b6468_3;
 struct Unk020287a0;
-struct Unk02026a20;
-struct Unk02028700;
+struct Unk020374e8B;
 class UnkStruct_020287f4;
 struct Unk02029a60;
 struct Unk02096e1c;
 class CSkyActor;
-
-struct Unk02028700 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x14];
-    /* 1c */ struct Unk02026a20 *mUnk_1c[4];
-    /* 2c */ struct Unk02026a20 *mUnk_2c[4];
-    /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ s32 mUnk_40[4];
-    /* 50 */ s32 mUnk_50[4];
-    /* 60 */ u16 mUnk_60;
-    /* 62 */ u8 pad_62[0x2];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-    /* 6a */ u8 mUnk_6a;
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u16 mUnk_6e;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u8 pad_72[0x2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u16 mUnk_78;
-    /* 7a */ u16 mUnk_7a;
-    /* 7c */ u8 pad_7c[0x8];
-    /* 84 */ u16 mUnk_84;
-    /* 86 */ u16 mUnk_86;
-    /* 88 */ u16 mUnk_88;
-    /* 8a */ u8 mUnk_8a;
-    /* 8b */ u8 mUnk_8b;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ s16 mUnk_a0;
-    /* a2 */ s16 mUnk_a2;
-    /* a4 */ s16 mUnk_a4;
-    /* a6 */ s16 mUnk_a6;
-    /* a8 */ u8 pad_a8[0x10];
-    /* b8 */ struct Unk02029a60 *mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-};
 
 struct Unk02096e1c {
     /* 00 */ u16 mUnk_00;

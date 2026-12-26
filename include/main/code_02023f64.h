@@ -25,45 +25,15 @@ struct Random32BitState {
     /* 8 */ u32 mIncrement;
 };
 
-struct Unk02026a20;
-
-struct Unk020270cc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk02026a20 *mUnk_10;
-    /* 14 */ struct Unk02026a20 *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unk02026a20 *mUnk_2c[4];
-    /* 3c */ struct Unk02026a20 *mUnk_3c[4];
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
-    /* 50 */ s32 mUnk_50[4];
-    /* 60 */ s32 mUnk_60[4];
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u16 mUnk_72;
-    /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ u16 mUnk_82;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ u16 mUnk_88;
-};
-
 struct Unk020292c4B;
+struct UnkS32x2;
 struct Unk02030ad0;
 struct Unk020305c4;
-struct Unk02032f8cB;
+class CActor;
 
-// Unk020270cc as a particle effect reads it.
-struct Unk0202bfd0B {
+// The parameter block of CEnvEffectBase::func_v7 differs from effect to effect. This one is what the particle effects
+// read.
+struct Unk020270cc {
     /* 00 */ struct Unk020292c4B *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -71,40 +41,44 @@ struct Unk0202bfd0B {
     /* 10 */ struct Unk02030ad0 *mUnk_10;
     /* 14 */ struct Unk020305c4 *mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x4];
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u16 mUnk_26;
     /* 28 */ s32 mUnk_28;
     /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
     /* 3c */ struct Unk020305c4 *mUnk_3c[4];
     /* 4c */ u16 mUnk_4c;
     /* 4e */ u16 mUnk_4e;
-    /* 50 */ struct Unk02032f8cB *mUnk_50[4];
-    /* 60 */ s32 mUnk_60[5];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x8];
-    /* 80 */ u16 mUnk_80;
+    /* 50 */ struct Unk020292c4B *mUnk_50[4];
+    /* 60 */ struct UnkS32x2 *mUnk_60[4];
+    /* 70 */ u16 mUnk_70;
+    /* 72 */ u16 mUnk_72;
+    /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
+    /* 78 */ s32 mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+    /* 80 */ s16 mUnk_80;
     /* 82 */ u16 mUnk_82;
     /* 84 */ class CActor *mUnk_84;
     /* 88 */ u16 mUnk_88;
 };
 
-// Unk020270cc as a single-sprite effect reads it.
+// The block of CEnvEffectSpot.
 struct Unk02034400 {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ struct UnkS32x2 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ struct Unk020292c4B *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ struct UnkS32x2 *mUnk_28;
 };
 
-// Unk020270cc as a screen filter effect reads it.
+// The block of the screen filter effects.
 struct Unk02033dd8B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
@@ -123,9 +97,10 @@ struct Unk02033dd8B {
     /* 3c */ struct Unk020031ac *mUnk_3c;
 };
 
+// The block of CEnvEffectEncounter.
 struct Unk0202b244 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ struct UnkS32x2 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

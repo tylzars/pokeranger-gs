@@ -144,7 +144,7 @@ class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
 class CEnvEffectEmitterBase;
 
-struct Unk02026a20;
+struct Unk02030ad0;
 
 struct Unk0202ef24V {
     /* 00 */ struct UnkU16x2 mUnk_00[1];
@@ -159,8 +159,8 @@ struct Unk0202ef24V {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02026a20 *mUnk_34[4];
-    /* 44 */ struct Unk02026a20 *mUnk_44[4];
+    /* 34 */ struct Unk02030ad0 *mUnk_34[4];
+    /* 44 */ struct Unk020305c4 *mUnk_44[4];
     /* 54 */ u16 *mUnk_54[4];
 };
 

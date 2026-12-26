@@ -79,13 +79,12 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
 
 void CEnvEffectFilterBase::func_v27() {}
 
-void CEnvEffectFilterBase::func_v28(void *a1) {
-    struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
+void CEnvEffectFilterBase::func_v28(struct Unk02033dd8B *a1) {
     s32 v1 __attribute__((aligned(4)));
 
-    v1 = b1->mUnk_14;
-    func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10, v1, 0);
-    func_02029624(b1->mUnk_00, b1->mUnk_04);
+    v1 = a1->mUnk_14;
+    func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, v1, 0);
+    func_02029624(a1->mUnk_00, a1->mUnk_04);
     mUnk_a8.mUnk_00 = (mUnk_a0);
     mUnk_a8.mUnk_04 = (mUnk_a4);
     mUnk_a8.mUnk_14 = 0x3f;

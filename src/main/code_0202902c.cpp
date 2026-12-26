@@ -679,26 +679,26 @@ void UnkStruct_02029a00::func_02029964() {
     mUnk_260.func_0200e588();
 }
 
-s32 UnkStruct_02029a00::func_02029a00(s32 a1) {
-    s32 v1;
+struct Unk020292c4B *UnkStruct_02029a00::func_02029a00(s32 a1) {
+    struct Unk020292c4B *v1;
     s32 v2;
 
     v1 = 0;
-    v2 = func_0202a34c(v1, a1);
+    v2 = func_0202a34c(0, a1);
     if (v2 != -1) {
-        v1 = (s32) mUnk_38[v2].mUnk_04;
+        v1 = (struct Unk020292c4B *) mUnk_38[v2].mUnk_04;
     }
     return v1;
 }
 
-s32 UnkStruct_02029a00::func_02029a30(s32 a1) {
-    s32 v1;
+struct UnkS32x2 *UnkStruct_02029a00::func_02029a30(s32 a1) {
+    struct UnkS32x2 *v1;
     s32 v2;
 
     v1 = 0;
     v2 = func_0202a34c(1, a1);
     if (v2 != -1) {
-        v1 = (s32) mUnk_100[v2].mUnk_04;
+        v1 = (struct UnkS32x2 *) mUnk_100[v2].mUnk_04;
     }
     return v1;
 }

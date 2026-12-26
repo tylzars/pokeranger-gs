@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "main/code_02024ca4.h"
 #include "main/code_0202d984.h"
 #include "main/code_0202d9c8.h"
 #include "g3_inlines.h"
@@ -54,7 +55,7 @@ void CEnvEffectStormEdge::func_v6() {
 }
 
 void CEnvEffectStormEdge::func_v7(void *p) {
-    struct Unk02033348B *a1 = (struct Unk02033348B *) p;
+    struct Unk02024ca4G *a1 = (struct Unk02024ca4G *) p;
     Unk020292c4B *v1;
     s32 v3;
     s32 v4;

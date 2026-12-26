@@ -10,7 +10,7 @@ class IDrawableListener;
 struct Unk02033eb0Z;
 struct Unk02029298;
 struct Unk02030ad0B;
-struct Unk02033348B;
+struct Unk02033dd8B;
 class CEnvEffectPrimTri;
 
 class CEnvEffectFilterBase : public CEnvEffectBase {
@@ -21,7 +21,7 @@ public:
     virtual void func_v23(s32 a1);
     virtual void func_v24(s32 a1);
     virtual void func_v27();
-    virtual void func_v28(void *a1);
+    virtual void func_v28(struct Unk02033dd8B *a1);
     s32 func_02033ff8();
     void func_02034048();
     void func_02033eb0(s32 a1, s32 a2);

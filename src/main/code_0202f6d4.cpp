@@ -98,7 +98,7 @@ void CEnvEfParamPrim::func_v6() {
 s32 func_02029298(...);
 
 void CEnvEfParamPrim::func_v7(void *a1) {
-    struct Unk0202bfd0B *b1 = (struct Unk0202bfd0B *) a1;
+    struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
     Unk02030ad0 *v1 __attribute__((aligned(4)));
     Unk020292c4B *v2;
     struct Unk02029298B *v3;

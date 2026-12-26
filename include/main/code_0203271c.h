@@ -10,7 +10,6 @@ struct Unk020305c4B;
 struct Unk02030ad0B;
 struct Unk02032b74;
 struct Unk02032b74B;
-struct Unk02032f8cB;
 struct Unk0209bdb8;
 class CEnvEffMassPrimBase;
 class CEnvEffectRain;
@@ -35,19 +34,6 @@ struct Unk02032b74B {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unk02032f8cB {
-    /* 00 */ u8 pad_00[0xb];
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x5];
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 pad_13[0x1];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0x8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
 };
 
 extern const struct Unk0209bdb8 data_0209c0d2;

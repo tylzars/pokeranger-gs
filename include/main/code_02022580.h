@@ -13,6 +13,7 @@
 #include "main/code_02012314.h"
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
+#include "main/code_0202f9c8.h"
 struct UnkStruct_02004304;
 
 class CCapturePokemon;
@@ -21,11 +22,9 @@ class IDrawableListener;
 class UnkStruct_020b61b0;
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
-struct Unk02032f8cB;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unk02022610;
-struct Unk02026a20;
 struct Unk02027504;
 struct Unk0202815cB;
 struct Unk02029298B;
@@ -50,7 +49,6 @@ class UnkStruct_02023088;
 class UnkStruct_02029a00;
 struct Unk020305c4;
 struct Unk02030ad0;
-struct Unk02033348B;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
 struct Unk0203f4a8;
@@ -79,7 +77,7 @@ struct Vec3;
 class CEnvEffectPrimTri;
 struct Unk02026a44;
 struct Unk02096e1c;
-struct Unk02028700;
+struct Unk020374e8B;
 struct Unk02029a60B {
     /* 0 */ struct Unk02029a60C *mUnk_00;
     /* 4 */ u8 pad_04[0x4];
@@ -101,19 +99,42 @@ struct Unk020228b8 {
     /* 250 */ s32 mUnk_250;
 };
 
-struct Unk02026a20 {
+struct Unk02030ad0B;
+struct Unk02030fe4;
+struct Unk02030ad0 {
+    void func_02030ad0(struct Unk02030ad0B *a1, s32 a2);
+    void func_02030fe4(struct Unk02030fe4 *a1);
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x4];
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 pad_03[0x1];
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 pad_05[0x1];
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x9];
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 mUnk_0e;
+    /* 0f */ u8 mUnk_0f;
+    /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 pad_12[0x2];
+    /* 12 */ u8 mUnk_12;
+    /* 13 */ u8 mUnk_13;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 pad_18[0x10];
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 pad_19[0x5];
+    /* 1e */ s16 mUnk_1e;
+    /* 20 */ s16 mUnk_20;
+    /* 22 */ s16 mUnk_22;
+    /* 24 */ s16 mUnk_24;
+    /* 26 */ u8 mUnk_26;
+    /* 27 */ u8 mUnk_27;
 };
 
 struct Unk02027504 {
@@ -155,7 +176,13 @@ struct Unk02029a00F {
 
 struct Unk0202815cB {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02026a20 mUnk_10[1];
+    /* 10 */ struct Unk02030ad0 mUnk_10[1];
+};
+
+// The second table of each pair.
+struct Unk0202815cC {
+    /* 00 */ u8 pad_00[0x10];
+    /* 10 */ struct Unk020305c4 mUnk_10[1];
 };
 
 struct Unk02029a60 {
@@ -367,8 +394,8 @@ class UnkStruct_02029a00 {
 public:
     UnkStruct_02029a00();
     ~UnkStruct_02029a00();
-    s32 func_02029a00(s32 a1);
-    s32 func_02029a30(s32 a1);
+    struct Unk020292c4B *func_02029a00(s32 a1);
+    struct UnkS32x2 *func_02029a30(s32 a1);
     struct Unk02029a60 *func_02029a60(s32 a1);
     void func_02029808(s32 a1, s32 a2);
     void func_02029958();
@@ -440,7 +467,7 @@ public:
     CEnvEffectPrimTri *func_02026a44(struct Unk02026a44 *a1);
     void SetupEffectTexture(s32 a1, s32 a2);
     s32 func_0202815c(s32 a1, s32 a2, s32 a3);
-    const struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
+    const struct Unk02096e1c *func_02028700(s32 a1, struct Unk020374e8B *a2);
     void func_02028820(s32 a1, s32 a2);
     void func_020288e4(u32 a1, s32 a2);
     void func_02028af4(s32 a1, s32 a2);
@@ -496,7 +523,7 @@ public:
     void *func_02024c78(s32 a1);
     void func_02028fb4(s32 a1);
     void func_0202878c();
-    s32 func_02026a20(struct Unk02026a20 *a1);
+    s32 func_02026a20(struct Unk02030ad0 *a1);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
@@ -519,8 +546,8 @@ public:
     /* 7f8 */ UnkStruct_02023088B mUnk_7f8;
     /* 874 */ struct Unk0202815cB *mUnk_874;
     /* 878 */ struct Unk0202815cB *mUnk_878;
-    /* 87c */ struct Unk0202815cB *mUnk_87c;
-    /* 880 */ struct Unk0202815cB *mUnk_880;
+    /* 87c */ struct Unk0202815cC *mUnk_87c;
+    /* 880 */ struct Unk0202815cC *mUnk_880;
     /* 884 */ struct Unk0202815cB *mUnk_884;
     /* 888 */ s32 mUnk_888;
     /* 88c */ s32 mUnk_88c;
@@ -547,7 +574,7 @@ public:
     s32 func_020331c4();
     void func_02033214();
     void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
-    void func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3);
+    void func_02032f8c(s32 a1, struct Unk020292c4B *a2, struct UnkS32x2 *a3);
     void func_02032e1c(struct Unk02030ad0 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;
@@ -572,8 +599,8 @@ public:
     /* 194 */ s32 mUnk_194;
     /* 198 */ struct Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203ad40B *mUnk_19c;
-    /* 1a0 */ Unk02032f8cB *mUnk_1a0[5];
-    /* 1b4 */ s32 mUnk_1b4[5];
+    /* 1a0 */ struct Unk020292c4B *mUnk_1a0[5];
+    /* 1b4 */ struct UnkS32x2 *mUnk_1b4[5];
     /* 1c8 */ s32 mUnk_1c8[5];
     /* 1dc */ s32 mUnk_1dc[5];
     /* 1f0 */ u8 pad_1f0[0x28];

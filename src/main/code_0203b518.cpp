@@ -78,7 +78,7 @@ s32 data_020a44ec[7] = {0, 1, 1, 2, 2, 3, 3};
 s32 data_020a4508[7] = {0, 0, 3, 0, 3, 0, 3};
 
 void CEnvEffectEmitPrim::func_v7(void *a1) {
-    struct Unk0202bfd0B *b1 = (struct Unk0202bfd0B *) a1;
+    struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
     struct Unk02030ad0 *v1 __attribute__((aligned(4)));
 
     v1 = b1->mUnk_10;
@@ -131,7 +131,7 @@ void CEnvEffectEmitPrim::func_v7(void *a1) {
     func_02029424(&mUnk_cc, 0);
     mUnk_180->func_020305c4(&mUnk_1b8);
     mUnk_17c->func_02030ad0(&mUnk_1f8, 1);
-    if (b1->mUnk_80 == 0xff) {
+    if ((u16) b1->mUnk_80 == 0xff) {
         mUnk_168 = 1;
     }
     if (mUnk_17c->mUnk_20 != 0) {

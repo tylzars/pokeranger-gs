@@ -65,7 +65,7 @@ void CEnvEffectRain::func_v6() {
 }
 
 void CEnvEffectRain::func_v7(void *a1) {
-    struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
+    struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v1 __attribute__((aligned(4)));
     Unk02030ad0 *v2;
     s32 v3;

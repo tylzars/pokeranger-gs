@@ -19,6 +19,7 @@ struct Unk020305c4 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0x4];
 };
 
 struct Unk0209bdd8 {
