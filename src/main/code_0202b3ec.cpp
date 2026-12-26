@@ -58,6 +58,70 @@ struct Unk0202b3ecY {
     /* 18 */ s32 mUnk_18;
 };
 
+extern const struct Unk0209bdb8 data_0209bdb8[3];
+const struct Unk0209bdb8 data_0209bdb8[3] = {
+    {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
+extern const struct Unk0209bdd8 data_0209bdd8[3];
+const struct Unk0209bdd8 data_0209bdd8[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                             {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                             {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
+
+CEnvEffectEncounter::CEnvEffectEncounter() {}
+
+void CEnvEffectEncounter::func_v6() {
+    CEnvEffectBase::func_v6();
+    mUnk_78 = 0;
+}
+
+void CEnvEffectEncounter::func_0202b27c(struct Unk0202b684Z *a1) {
+    s32 v1;
+    u32 v2;
+    s32 v3;
+    s32 v4;
+
+    v1 = 0;
+    a1->mUnk_08 = v1;
+    a1->mUnk_20 = 1;
+    a1->mUnk_28 = v1;
+    a1->mUnk_2c = v1;
+    a1->mUnk_0c = 0x1f;
+    a1->mUnk_04 = (u16) (data_020c20bc_inline(4) << 1);
+    v3 = mUnk_ec;
+    if (v3 == 0xf2 || (u32) (v3 - 0xf5) <= 1) {
+        v1 = 2;
+    }
+    func_02030620(&((Unk0209bdd8 *) data_0209bdd8)[v1], (struct Unk02030620 *) &a1->mUnk_88);
+    func_02030dc8(&((Unk0209bdb8 *) data_0209bdb8)[v1], &a1->mUnk_c8);
+    v4 = mUnk_ec;
+    if (v4 == 0xf7) {
+        a1->mUnk_88.mUnk_3c = 0x800;
+        a1->mUnk_88.mUnk_38 = 0x800;
+        a1->mUnk_88.mUnk_03 = 0xc;
+        a1->mUnk_34 = 4;
+        a1->mUnk_38 = 0x10;
+        a1->mUnk_30 = 0;
+        a1->mUnk_24 = 0x33;
+        return;
+    }
+    if (v4 == 0xf2 || v4 == 0xf6) {
+        a1->mUnk_88.mUnk_3c = 0x800;
+        a1->mUnk_88.mUnk_38 = 0x800;
+        a1->mUnk_88.mUnk_03 = 0xc;
+        a1->mUnk_34 = 2;
+        a1->mUnk_38 = 0x20;
+        a1->mUnk_30 = 0;
+        a1->mUnk_24 = 0x200;
+        return;
+    }
+    a1->mUnk_88.mUnk_3c = 0x399;
+    a1->mUnk_88.mUnk_38 = 0x399;
+    a1->mUnk_88.mUnk_03 = 0xa;
+    a1->mUnk_34 = 0x20;
+    a1->mUnk_38 = 0x80;
+    a1->mUnk_30 = 0;
+    a1->mUnk_24 = 0x800;
+}
+
 void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1 __attribute__((aligned(4)));
