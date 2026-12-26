@@ -25,30 +25,30 @@
 #include "main/code_02010000.h"
 #include "main/code_02006ae4.h"
 
-void func_ov003_02113810(s32 a0) {
+void CSkyUpperFreeFlight::func_ov003_02113810() {
     s32 v1;
     s32 v3;
     u32 v4;
-    s32 v2;
+    UnkStruct_0200ab40 *v2;
 
     DC_StoreAll();
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200a910(0, 0, 0);
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200a988(0, 0, 0);
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200aa00(0, 0, 0);
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200a8e0();
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200a8f0();
-    ((Unk0200a910 *) (a0 + 0x5d8))->func_0200a900();
-    ((Unk0200a910 *) (a0 + 0x580))->func_0200a988(0, 0, 0);
-    ((Unk0200a910 *) (a0 + 0x580))->func_0200a8f0();
+    mUnk_580[1].func_0200a910(0, 0, 0);
+    mUnk_580[1].func_0200a988(0, 0, 0);
+    mUnk_580[1].func_0200aa00(0, 0, 0);
+    mUnk_580[1].func_0200a8e0();
+    mUnk_580[1].func_0200a8f0();
+    mUnk_580[1].func_0200a900();
+    mUnk_580[0].func_0200a988(0, 0, 0);
+    mUnk_580[0].func_0200a8f0();
     v1 = 0;
-    v2 = a0 + 0xc;
+    v2 = mUnk_0c;
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        v1 += func_0200ac1c((UnkStruct_0200ab40 *) v2, 1, 0, v1, 0);
-        v3 += func_0200aca8((UnkStruct_0200ab40 *) v2, 1, 0, v3, 0x20);
+        v1 += func_0200ac1c(v2, 1, 0, v1, 0);
+        v3 += func_0200aca8(v2, 1, 0, v3, 0x20);
         func_0200abe0((void *) v2);
-        func_0200abec(v2);
-        v2 += 0x78;
+        func_0200abec((s32) v2);
+        v2++;
     }
 }
 
@@ -67,8 +67,8 @@ s32 CSkyUpperEventFlight::func_v5() {
             if (func_ov003_02113568() == 0) {
                 break;
             }
-            func_ov003_02113688((s32) this);
-            func_ov003_02113810((s32) this);
+            func_ov003_02113688();
+            func_ov003_02113810();
             mUnk_174[0].mUnk_00 = 1;
             setup02113940(&mUnk_174[0].mUnk_04, &mUnk_0c[0]);
             CSkyContext *data = data_ov003_02123148;

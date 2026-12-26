@@ -89,7 +89,6 @@ void CSkyUpperFreeFlight::func_v4() {
 }
 
 s32 CSkyUpperFreeFlight::func_v5() {
-    s32 a0 = (s32) this;
     switch (mUnk_630) {
         case 0:
             func_ov003_02113450(0x251c);
@@ -99,8 +98,8 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 break;
             }
             {
-                func_ov003_02113688(a0);
-                func_ov003_02113810(a0);
+                func_ov003_02113688();
+                func_ov003_02113810();
                 mUnk_174[0].mUnk_00 = 1;
                 s32 v2 = (s32) &mUnk_0c[0];
                 mUnk_174[0].mUnk_04.mUnk_00 = (struct UnkStruct_0200ab40 *) v2;
@@ -205,99 +204,87 @@ void CSkyUpperFreeFlight::func_ov003_02113450(s32 a1) {
     mUnk_580[1].func_0200a8b8(&mUnk_580[1].mUnk_20, 0x2517, 0);
     mUnk_580[0].mUnk_00 = 4;
     mUnk_580[0].func_0200a8b8(&mUnk_580[0].mUnk_20, 0x2518, 0);
-    func_ov003_02113520((s32) this, 0, a1);
-    func_ov003_02113520((s32) this, 1, 0x2520);
-    func_ov003_02113520((s32) this, 2, 0x2528);
+    func_ov003_02113520(0, a1);
+    func_ov003_02113520(1, 0x2520);
+    func_ov003_02113520(2, 0x2528);
 }
 
-void func_ov003_02113520(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
+void CSkyUpperFreeFlight::func_ov003_02113520(s32 a1, s32 a2) {
+    UnkStruct_0200ab40 *v1 = &mUnk_0c[a1];
 
-    v1 = a1 * 0x78 + (a0 + 0xc);
-    func_0200b0dc((void *) (v1 + 0x54), a2);
-    func_0200b0dc((void *) (v1 + 0x38), a2 + 1);
-    func_0200b0dc((void *) v1, a2 + 2);
-    func_0200b0dc((void *) (v1 + 0x1c), a2 + 3);
+    func_0200b0dc(&v1->mUnk_54, a2);
+    func_0200b0dc(&v1->mUnk_38, a2 + 1);
+    func_0200b0dc(&v1->mUnk_00, a2 + 2);
+    func_0200b0dc(&v1->mUnk_1c, a2 + 3);
 }
 
-struct Unkov003_02113568B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov003_02113568C {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unkov003_02113568B mUnk_08[4];
-};
-
-static inline s32 func_ov003_02113568_inline(struct Unkov003_02113568B *a0) {
-    return a0->mUnk_18 == 5;
+static inline s32 func_ov003_02113568_inline(s32 a0) {
+    return a0 == 5;
 }
 
 s32 CSkyUpperFreeFlight::func_ov003_02113568() {
-    if (!func_ov003_02113568_inline((struct Unkov003_02113568B *) ((u8 *) this + 0x5d8))) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mUnk_04.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline((struct Unkov003_02113568B *) ((u8 *) this + 0x5f4))) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mUnk_20.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline((struct Unkov003_02113568B *) ((u8 *) this + 0x610))) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mUnk_3c.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline((struct Unkov003_02113568B *) ((u8 *) this + 0x59c))) {
+    if (!func_ov003_02113568_inline(mUnk_580[0].mUnk_20.mUnk_14)) {
         return 0;
     }
-    struct Unkov003_02113568C *v1 = (struct Unkov003_02113568C *) this;
 
     for (u32 i = 0; i < 3; i++) {
-        if (!func_ov003_02113568_inline(&v1[i].mUnk_08[0])) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mUnk_00.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(&v1[i].mUnk_08[1])) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mUnk_1c.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(&v1[i].mUnk_08[2])) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mUnk_38.mUnk_14)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(&v1[i].mUnk_08[3])) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mUnk_54.mUnk_14)) {
             return 0;
         }
     }
     return 1;
 }
 
-void func_ov003_02113688(s32 a0) {
+void CSkyUpperFreeFlight::func_ov003_02113688() {
     Unk020bd32c *v1;
 
-    func_0200d52c((struct Unk0200d52c *) (a0 + 0x5a0));
+    func_0200d52c((struct Unk0200d52c *) &mUnk_580[0].mUnk_20);
     v1 = &data_020bd32c;
     if ((v1)->func_0205c3a4(1) == 0) {
-        func_ov003_021137b0(a0, 9, 0x13, 3, 3);
+        func_ov003_021137b0(9, 0x13, 3, 3);
     }
     if ((v1)->func_0205c3a4(2) == 0) {
-        func_ov003_021137b0(a0, 0x18, 4, 4, 4);
+        func_ov003_021137b0(0x18, 4, 4, 4);
     }
     if ((v1)->func_0205c3a4(3) == 0) {
-        func_ov003_021137b0(a0, 3, 0x10, 2, 2);
+        func_ov003_021137b0(3, 0x10, 2, 2);
     }
     if ((v1)->func_0205c3a4(4) == 0) {
-        func_ov003_021137b0(a0, 0xf, 0xb, 1, 1);
+        func_ov003_021137b0(0xf, 0xb, 1, 1);
     }
     if ((v1)->func_0205c3a4(0x1b) == 0) {
-        func_ov003_021137b0(a0, 8, 6, 2, 2);
+        func_ov003_021137b0(8, 6, 2, 2);
     }
     if ((v1)->func_0205c3a4(0x1c) != 0) {
         return;
     }
-    func_ov003_021137b0(a0, 8, 0xa, 2, 1);
+    func_ov003_021137b0(8, 0xa, 2, 1);
 }
 
-void func_ov003_021137b0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void CSkyUpperFreeFlight::func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4) {
     u16 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = &func_0200d52c((struct Unk0200d52c *) (a0 + 0x5a0))[a1 + (a2 << 5)];
+    v1 = &func_0200d52c((struct Unk0200d52c *) &mUnk_580[0].mUnk_20)[a1 + (a2 << 5)];
     v2 = 0;
     if (a4 <= 0) {
         return;

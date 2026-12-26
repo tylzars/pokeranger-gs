@@ -23,6 +23,10 @@ class CSkyUpperFreeFlight : public UnkStruct_02112d98 {
 public:
     CSkyUpperFreeFlight();
     s32 func_ov003_02113568();
+    void func_ov003_02113520(s32 a1, s32 a2);
+    void func_ov003_02113688();
+    void func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov003_02113810();
     virtual ~CSkyUpperFreeFlight();
     virtual void func_v2();
     virtual void func_v3();
@@ -42,6 +46,3 @@ public:
     /* 630 */ s32 mUnk_630;
 };
 
-void func_ov003_02113520(s32 a0, s32 a1, s32 a2);
-void func_ov003_02113688(s32 a0);
-void func_ov003_021137b0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

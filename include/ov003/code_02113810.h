@@ -20,7 +20,6 @@ public:
     virtual s32 func_v7();
 };
 
-void func_ov003_02113810(s32 a0);
 
 class CSkyEnemyObject;
 struct Unkov003_0210de04B;
