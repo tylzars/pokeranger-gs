@@ -5678,7 +5678,7 @@ _ZTS16CSkyToFieldScene kind:data(byte[19]) addr:0x020a9128
 _ZTV16CSkyToFieldScene kind:data(any) addr:0x020a913c
 _ZTI20CCaptureToFieldScene kind:data(any) addr:0x020a917c
 _ZTI21CCaptureToFieldSceneP kind:data(any) addr:0x020a9188
-_ZTS20CCaptureToFieldScene kind:data(any) addr:0x020a9194
+_ZTS20CCaptureToFieldScene kind:data(byte[23]) addr:0x020a9194
 _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204

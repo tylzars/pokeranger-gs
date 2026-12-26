@@ -36,8 +36,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_02009000.h"
 #include "unk_virtuals.h"
-
-#include "main/code_0205c3a4.h"
+#include "unk_plain_types.h"
 
 static inline s32 func_02061940_inline(s32 a) {
     switch (a) {
@@ -165,3 +164,5 @@ s32 CCaptureToFieldSceneP::func_v2() {
     }
     return 1;
 }
+
+CCaptureToFieldSceneP::~CCaptureToFieldSceneP() {}
