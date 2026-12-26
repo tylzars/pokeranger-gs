@@ -16,7 +16,6 @@ struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk020031ac;
 struct Unk02056440;
-struct Unk020564c0Z;
 struct Unk02056878B;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
@@ -32,14 +31,6 @@ struct Unk02056440 {
     /* 18c */ s32 mUnk_18c;
     /* 190 */ u8 pad_190[0x8];
     /* 198 */ struct Unk01ff8050B **mUnk_198;
-};
-
-struct Unk020564c0Z {
-    /* 000 */ s32 pad_00[99];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 pad_194[1];
-    /* 198 */ s32 mUnk_198;
 };
 
 struct Unk02056f20 {
@@ -75,7 +66,6 @@ struct Unk02056f20B {
 
 class CFieldWildPokemon : public CFieldPokemon {
 public:
-    void func_02056440(struct UnkU8x2 *a1);
     void func_0205646c(struct Unkov002_020fe91cU *a1);
     void func_ov002_020fbb40(s32 a1);
     void func_ov002_020fc0fc(s32 a1);
@@ -228,6 +218,5 @@ public:
 };
 
 Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1);
-void func_020564c0(struct Unk020564c0Z *a0, struct UnkU8x2 *a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
 void **func_02056704(void **a0);

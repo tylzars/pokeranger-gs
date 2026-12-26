@@ -905,22 +905,17 @@ void CLargeBmpMapBase::func_020153d4(struct Unk020031ac *a1) {
 
 void CLargeBmpMapBase::func_02015418(s32 a1, s32 a2, s32 a3) {
     s32 v3;
-    s32 v2;
-    s32 v1 __attribute__((aligned(4)));
     s32 v5;
+    struct Unk02015be8B *v2;
 
-    v1 = (s32) this;
-    v2 = (s32) mUnk_1f8;
-    v3 = 0;
-    do {
+    v2 = mUnk_1f8;
+    for (v3 = 0; (u32) v3 < 0xa0; v3++) {
         if ((mUnk_10fc[v3 >> 5] & (1 << (v3 & 0x1f))) != 0) {
-            v5 = ((struct Unk02015be8B *) (v1 + 0x1f8))->mUnk_14;
-            mUnk_148[v5].func_02015be8((struct Unk02015be8B *) v2, v5);
+            v5 = mUnk_1f8[v3].mUnk_14;
+            mUnk_148[v5].func_02015be8(v2, v5);
         }
-        v3++;
-        v2 += 0x18;
-        v1 += 0x18;
-    } while ((u32) v3 < 0xa0);
+        v2++;
+    }
     data_020ab4a0.func_0200ce9c(&mUnk_58);
     data_020ab4a0.func_0200ce9c(&mUnk_148[0]);
     data_020ab4a0.func_0200ce9c(&mUnk_148[1]);

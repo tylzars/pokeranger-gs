@@ -1873,10 +1873,10 @@ struct Unk02053650 *CPokemonSkill::func_v14(s32 a1) {
     data_020bd2c4.func_020567a0(a1, 0);
 }
 
-void CFieldWildPokemon::func_02056440(struct UnkU8x2 *a1) {
+void CPokemonSkill::func_02056440(struct UnkU8x2 *a1) {
     UnkStruct_02053858 *v1;
 
-    v1 = ((CPokemonSkill *) this)->mUnk_18c > 0 ? ((CPokemonSkill *) this)->mUnk_198 : 0;
+    v1 = mUnk_18c > 0 ? mUnk_198 : 0;
     if (!v1) {
         return;
     }
@@ -1904,7 +1904,7 @@ struct Unk020564c0E {
     /* 100 */ u8 mUnk_100;
 };
 
-void func_020564c0(struct Unk020564c0Z *a0, struct UnkU8x2 *a1) {
+void CPokemonSkill::func_020564c0(struct UnkU8x2 *a1) {
     s32 v1;
     struct Unk020564c0E *v2;
     struct Unk02056f20B *v4;
@@ -1912,10 +1912,10 @@ void func_020564c0(struct Unk020564c0Z *a0, struct UnkU8x2 *a1) {
 
     v1 = 0;
     v2 = (struct Unk020564c0E *) a1;
-    v2->mUnk_100 = a0->mUnk_190;
+    v2->mUnk_100 = mUnk_190;
     v4 = v2->mUnk_00;
     do {
-        v3 = v1 < a0->mUnk_18c ? &((CActorEffectPokemonSkill *) a0->mUnk_198)[v1] : 0;
+        v3 = v1 < mUnk_18c ? &((CActorEffectPokemonSkill *) mUnk_198)[v1] : 0;
         if (v3 == 0) {
             return;
         }

@@ -242,15 +242,9 @@ void UnkStruct_0201e44c::func_0201ea34() {
         v6++;
         v5++;
     } while (v6 < 3);
-    v8 = &mUnk_10[0];
-    v7 = this;
-    v9 = 0;
-    do {
-        v9++;
-        v7->mUnk_1f0[0].mUnk_00 = v8;
-        v8++;
-        v7 = (struct UnkStruct_0201e44c *) ((struct CG2DCell *) v7 + 1);
-    } while (v9 < 3);
+    for (v9 = 0; v9 < 3; v9++) {
+        mUnk_1f0[v9].mUnk_00 = &mUnk_10[v9];
+    }
     mUnk_1f0[3].mUnk_00 = &mUnk_10[2];
     mUnk_a70[0].mUnk_00 = 0x108000;
     mUnk_a70[0].mUnk_04 = 0x8000;
