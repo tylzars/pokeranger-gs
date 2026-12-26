@@ -8,12 +8,12 @@
 libs/DWC/src/code_020d00c0.c:
     .text       start:0x020d00c0 end:0x020d0164
     .data       start:0x020ea860 end:0x020ea988
-    .bss        start:0x020eac80 end:0x020eac8c
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d0164.c:
     complete
     .text       start:0x020d0164 end:0x020d0234
+    .bss        start:0x020eac80 end:0x020eac8c
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d0234.c:
@@ -284,7 +284,7 @@ libs/DWC/src/code_020d56f4.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d56fc.c:
     .text       start:0x020d56fc end:0x020d57c4
-    .bss        start:0x020eacb4 end:0x020eacb8
+    .bss        start:0x020eacb4 end:0x020eacbc
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d57c4.c:

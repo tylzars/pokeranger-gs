@@ -24,5 +24,3 @@ char *data_ov027_020ea954[10] = {
     "mywh_SYSSTATE_KEYSHARING", "mywh_SYSSTATE_MEASURECHANNEL", "mywh_SYSSTATE_CONNECT_FAIL",
     "mywh_SYSSTATE_ERROR",
 };
-
-struct Unk020d0164 data_ov027_020eac80;

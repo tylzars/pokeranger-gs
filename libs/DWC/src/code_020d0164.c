@@ -1,8 +1,9 @@
 #include "code_020d0164.h"
 #include "code_020792f0.h"
 
+struct Unk020d0164 data_ov027_020eac80;
+
 void func_ov027_020d00c0(s32 a0);
-extern struct Unk020d0164 data_ov027_020eac80;
 s32 func_ov027_020d0234(void);
 
 s32 func_ov027_020d0164(void) {

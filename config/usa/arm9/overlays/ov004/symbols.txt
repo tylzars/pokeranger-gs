@@ -1842,8 +1842,8 @@ data_ov004_022acb38 kind:data(any) addr:0x022acb38
 data_ov004_022acb40 kind:data(any) addr:0x022acb40
 data_ov004_022acb4c kind:data(any) addr:0x022acb4c
 data_ov004_022acb80 kind:data(any) addr:0x022acb80
-data_ov004_022acbd8 kind:data(any) addr:0x022acbd8
-data_ov004_022acbdb kind:data(any) addr:0x022acbdb
+@80 kind:data(byte[3]) addr:0x022acbd8 local
+@82 kind:data(any) addr:0x022acbdb local
 data_ov004_022acbf4 kind:data(any) addr:0x022acbf4
 data_ov004_022acc04 kind:data(any) addr:0x022acc04
 data_ov004_022acc14 kind:data(any) addr:0x022acc14
@@ -1893,23 +1893,23 @@ gEditKeyboardExtraKeyInputs kind:data(any) addr:0x022af55c
 gEditKeyboardKeyPositions kind:data(any) addr:0x022af564
 gEditKeyboardCursorPositions kind:data(any) addr:0x022af620
 gEditKeyboardCursorMoves kind:data(any) addr:0x022af6f4
-gEditAddrKeyboardRow4HighlightValues kind:data(any) addr:0x022af7c8
-gEditAddrKeyboardExtraKeyImages kind:data(any) addr:0x022af7cc
-gEditAddrKeyboardRow4KeyImages kind:data(any) addr:0x022af7d0
-gEditAddrKeyboardKeyPalettes kind:data(any) addr:0x022af7d4
-gEditAddrKeyboardRow4KeyInputs kind:data(any) addr:0x022af7d8
-gEditAddrKeyboardExtraKeyInputs kind:data(any) addr:0x022af7dc
+gEditAddrKeyboardRow4HighlightValues kind:data(byte[2]) addr:0x022af7c8
+gEditAddrKeyboardExtraKeyImages kind:data(byte[2]) addr:0x022af7cc
+gEditAddrKeyboardRow4KeyImages kind:data(byte[2]) addr:0x022af7d0
+gEditAddrKeyboardKeyPalettes kind:data(byte[2]) addr:0x022af7d4
+gEditAddrKeyboardRow4KeyInputs kind:data(byte[2]) addr:0x022af7d8
+gEditAddrKeyboardExtraKeyInputs kind:data(byte[2]) addr:0x022af7dc
 gEditAddrKeyboardDigitKeySize kind:data(any) addr:0x022af7e0
 gEditAddrKeyboardRowTextAreaSize kind:data(any) addr:0x022af7e4
 gEditAddrKeyboardExtraKeySize kind:data(any) addr:0x022af7e8
 gEditAddrKeyboardRow4KeySize kind:data(any) addr:0x022af7ec
-@756 kind:data(any) addr:0x022af7f0 local
-@752 kind:data(any) addr:0x022af7f5 local
-@754 kind:data(any) addr:0x022af7fa local
+@756 kind:data(byte[5]) addr:0x022af7f0 local
+@752 kind:data(byte[5]) addr:0x022af7f5 local
+@754 kind:data(byte[5]) addr:0x022af7fa local
 @482 kind:data(any) addr:0x022af800 local
 gEditAddrKeyboardExtraKeyPositions kind:data(any) addr:0x022af808
 gEditAddrKeyboardRow4KeyPositions kind:data(any) addr:0x022af810
-gEditAddrKeyboardKeyTexts kind:data(any) addr:0x022af818
+gEditAddrKeyboardKeyTexts kind:data(byte[26]) addr:0x022af818
 gEditAddrKeyboardDigitKeyPositions kind:data(any) addr:0x022af832
 gEditAddrKeyboardCursorPositions kind:data(any) addr:0x022af85a
 gEditAddrKeyboardCursorMoves kind:data(any) addr:0x022af892
@@ -1925,18 +1925,18 @@ gOptMenuOamEntryPosition kind:data(any) addr:0x022af920
 @464 kind:data(byte[23]) addr:0x022af93a local
 gOptMenuRects kind:data(any) addr:0x022af952
 gOptMenuSelectionRects kind:data(any) addr:0x022af96a
-@1146 kind:data(any) addr:0x022af984 local
-@770 kind:data(any) addr:0x022af985 local
-@768 kind:data(any) addr:0x022af99b local
+@1148 kind:data(byte[1]) addr:0x022af984 local
+@772 kind:data(byte[22]) addr:0x022af985 local
+@770 kind:data(byte[25]) addr:0x022af99b local
 gApListRowRects kind:data(any) addr:0x022af9b4
 gApListSelectionRects kind:data(any) addr:0x022af9dc
-gApListRowLeftImageIndices kind:data(any) addr:0x022afa04
+gApListRowLeftImageIndices kind:data(byte[3]) addr:0x022afa04
 gApListRowRightImageIndices kind:data(any) addr:0x022afa08
-@756 kind:data(any) addr:0x022afa0c local
+@758 kind:data(byte[2]) addr:0x022afa0c local
 gEditCharSize kind:data(any) addr:0x022afa0e
-@830 kind:data(any) addr:0x022afa14 local
-@891 kind:data(any) addr:0x022afa1c local
-gEditLineY kind:data(any) addr:0x022afa24
+@832 kind:data(any) addr:0x022afa14 local
+@893 kind:data(any) addr:0x022afa1c local
+gEditLineY kind:data(byte[2]) addr:0x022afa24
 gEditColumnX kind:data(any) addr:0x022afa28
 @889 kind:data(any) addr:0x022afa38 local
 gEditAddrCharSize kind:data(any) addr:0x022afa3c
@@ -1948,28 +1948,26 @@ gEditAddrCharX kind:data(any) addr:0x022afa78
 gJb4ErrorFontIndices kind:data(any) addr:0x022afa84
 gJb4ErrorCodePositions kind:data(any) addr:0x022afa94
 gJb3ListPaletteRows kind:data(any) addr:0x022afab0
-@1348 kind:data(any) addr:0x022afab4 local
+@1350 kind:data(any) addr:0x022afab4 local
 gJb3ListCellRect kind:data(any) addr:0x022afab8 local
 gJb3ListLeftButtonRect kind:data(any) addr:0x022afac0 local
 gJb3ListRightButtonRect kind:data(any) addr:0x022afac8 local
-@1221 kind:data(any) addr:0x022afad0 local
-gJb3ListCellImageIds kind:data(any) addr:0x022afade
-gJb3ListBackNscOffsets kind:data(any) addr:0x022afaee
-data_ov004_022afaf0 kind:data(any) addr:0x022afaf0
-@710 kind:data(any) addr:0x022afb00 local
-@712 kind:data(any) addr:0x022afb15 local
-@708 kind:data(any) addr:0x022afb2b local
+@1223 kind:data(byte[14]) addr:0x022afad0 local
+gJb3ListCellImageIds kind:data(byte[15]) addr:0x022afade
+gJb3ListBackNscOffsets kind:data(byte[18]) addr:0x022afaee
+@712 kind:data(byte[21]) addr:0x022afb00 local
+@714 kind:data(byte[22]) addr:0x022afb15 local
+@710 kind:data(byte[23]) addr:0x022afb2b local
 gJb3ListFixedRects kind:data(any) addr:0x022afb42
-data_ov004_022afb44 kind:data(any) addr:0x022afb44
 gJb3ListSelectionRects kind:data(any) addr:0x022afb5a
 gJb3ListDigitColumns kind:data(any) addr:0x022afb8c
-gJb3ListIdByEntryIndex kind:data(any) addr:0x022afb94
-gJb3ListBg2OffsetByEntry kind:data(any) addr:0x022afba0
-gJb3ListEntryIndexById kind:data(any) addr:0x022afbac
+gJb3ListIdByEntryIndex kind:data(byte[9]) addr:0x022afb94
+gJb3ListBg2OffsetByEntry kind:data(byte[9]) addr:0x022afba0
+gJb3ListEntryIndexById kind:data(byte[11]) addr:0x022afbac
 gApEntryImageIds kind:data(any) addr:0x022afbb8
-@897 kind:data(any) addr:0x022afbbc local
-@899 kind:data(any) addr:0x022afbc0 local
-@656 kind:data(any) addr:0x022afbc4 local
+@899 kind:data(any) addr:0x022afbbc local
+@901 kind:data(any) addr:0x022afbc0 local
+@658 kind:data(byte[22]) addr:0x022afbc4 local
 gApObjectPositions kind:data(any) addr:0x022afbda
 gApTouchRects kind:data(any) addr:0x022afbf2
 gApSelectionRects kind:data(any) addr:0x022afc2a
@@ -1982,8 +1980,8 @@ gWayTouchRects kind:data(any) addr:0x022afcb0
 gWaySelectionRects kind:data(any) addr:0x022afcf0
 gConnectParamsTemplate kind:data(any) addr:0x022afd30
 @500 kind:data(any) addr:0x022afd3c local
-gScrollBarImageIds kind:data(any) addr:0x022afd48
-gScrollBarLengths kind:data(any) addr:0x022afd4c
+gScrollBarImageIds kind:data(byte[3]) addr:0x022afd48
+gScrollBarLengths kind:data(byte[3]) addr:0x022afd4c
 gOtherElementPrefix kind:data(any) addr:0x022afd50
 gApScanEmptyBssid kind:data(byte[6]) addr:0x022afd54
 gApScanParamTemplate kind:data(any) addr:0x022afd5c
@@ -1991,22 +1989,22 @@ gAddressNone kind:data(any) addr:0x022afda0
 gMenuPairObjectImageIds kind:data(byte[15]) addr:0x022afda4
 gMenuPairObjectPaletteIds kind:data(byte[15]) addr:0x022afdb3
 gMenuPairObjectPositions kind:data(any) addr:0x022afdc2
-gUsbScanEmptyBssid kind:data(any) addr:0x022afdd8
-gUsbSsidPrefix kind:data(any) addr:0x022afde0
+gUsbScanEmptyBssid kind:data(byte[6]) addr:0x022afdd8
+gUsbSsidPrefix kind:data(byte[9]) addr:0x022afde0
 gUsbScanParamTemplate kind:data(any) addr:0x022afdec
-@445 kind:data(any) addr:0x022afe30 local
-@447 kind:data(any) addr:0x022afe34 local
+@447 kind:data(any) addr:0x022afe30 local
+@449 kind:data(byte[6]) addr:0x022afe34 local
 gMessageBoxWindowRect kind:data(any) addr:0x022afe3a
-gMessageBoxButtonSlots kind:data(any) addr:0x022afe42
-gMessageBoxKeyResults kind:data(any) addr:0x022afe4c
-gMessageBoxButtonImageIds kind:data(any) addr:0x022afe56
+gMessageBoxButtonSlots kind:data(byte[10]) addr:0x022afe42
+gMessageBoxKeyResults kind:data(byte[10]) addr:0x022afe4c
+gMessageBoxButtonImageIds kind:data(byte[10]) addr:0x022afe56
 gMessageBoxButtonSizes kind:data(any) addr:0x022afe60
 gMessageBoxTextSizes kind:data(any) addr:0x022afe74
 gMessageBoxPositions kind:data(any) addr:0x022afe8c
 gMessageBoxSizes kind:data(any) addr:0x022afea4
 gMessageBoxButtonPositions kind:data(any) addr:0x022afebc
-gMessageBoxImageIds kind:data(any) addr:0x022afee4
-gMessageBoxButtonCounts kind:data(any) addr:0x022afeec
+gMessageBoxImageIds kind:data(byte[6]) addr:0x022afee4
+gMessageBoxButtonCounts kind:data(byte[6]) addr:0x022afeec
 gDwcArchiveName kind:data(any) addr:0x022afef4
 gBlendBrightnessFadeTables kind:data(any) addr:0x022afef8
 gBgTextCanvasCharOffsets kind:data(any) addr:0x022aff04
@@ -2014,7 +2012,7 @@ gBgTextCanvasSizes kind:data(any) addr:0x022aff08
 gTouchScreenRect kind:data(any) addr:0x022aff10
 gTaskListCapacities kind:data(any) addr:0x022aff18
 gHttpBoundaryTemplate kind:data(byte[21]) addr:0x022aff1c
-gHttpFormDataHeader kind:data(any) addr:0x022aff34
+gHttpFormDataHeader kind:data(byte[39]) addr:0x022aff34
 gHttpBinaryHeader kind:data(any) addr:0x022aff5c
 @208 kind:data(any) addr:0x022affa8 local
 gDownloadBase64Chars kind:data(any) addr:0x022affcc
@@ -2024,7 +2022,7 @@ gDownloadActionList kind:data(any) addr:0x022b002c
 gDownloadActionContents kind:data(any) addr:0x022b0038
 gDecimalPlaceValues kind:data(any) addr:0x022b0048
 data_ov004_022b00c8 kind:data(any) addr:0x022b00c8
-WCM_Bssid_Any kind:data(any) addr:0x022b00d0
+WCM_Bssid_Any kind:data(byte[6]) addr:0x022b00d0
 WCM_Essid_Any kind:data(any) addr:0x022b00d8
 __sinit_ov004_022b00f8 kind:function(arm,size=0x50) addr:0x022b00f8
 .p__sinit_ov004_022b00f8 kind:data(word) addr:0x022b0148
@@ -2583,7 +2581,7 @@ gEssidConnectRecord kind:bss addr:0x022f03e0
 gEssidConnectBlock kind:bss addr:0x022f03e4
 gEssidSearchAddressBytes kind:bss addr:0x022f03e8
 gEssidSearchEssidBytes kind:bss(size=0x20) addr:0x022f03f0
-gReceivedTextNonEmpty kind:bss addr:0x022f0410
+gReceivedTextNonEmpty kind:bss(size=0x1) addr:0x022f0410
 gAllocFunction kind:bss addr:0x022f0414
 gExchangeWcmConfig kind:bss addr:0x022f0418
 gFreeFunction kind:bss addr:0x022f041c
@@ -2620,25 +2618,16 @@ gEvents kind:bss addr:0x022f0494
 gAllocMutex kind:bss addr:0x022f04a4
 gExchangeThread kind:bss addr:0x022f04bc
 gExchangeResult kind:bss addr:0x022f057c
-data_ov004_022f0590 kind:bss addr:0x022f0590
-data_ov004_022f05a4 kind:bss addr:0x022f05a4
-data_ov004_022f0624 kind:bss addr:0x022f0624
 gExchangeResultItems kind:bss addr:0x022f0664
-data_ov004_022f0750 kind:bss addr:0x022f0750
-data_ov004_022f0764 kind:bss addr:0x022f0764
-data_ov004_022f0790 kind:bss addr:0x022f0790
-data_ov004_022f0860 kind:bss addr:0x022f0860
-gMacAddress kind:bss addr:0x022f08b8
-gSelectedEntryAddress kind:bss addr:0x022f08c0
+gMacAddress kind:bss(size=0x6) addr:0x022f08b8
+gSelectedEntryAddress kind:bss(size=0x6) addr:0x022f08c0
 gExchangeSearchAddressBytes kind:bss addr:0x022f08c8
 gFirstKey kind:bss addr:0x022f08d0
 gSecondKeyReceivedPart kind:bss addr:0x022f08e0
-data_ov004_022f08e8 kind:bss addr:0x022f08e8
 gExchangeSearchEssidBytes kind:bss addr:0x022f0900
 gSelectedEntryName kind:bss addr:0x022f0920
 gBodyBuffer kind:bss addr:0x022f0944
-data_ov004_022f094c kind:bss addr:0x022f094c
-gPacketBuffer kind:bss addr:0x022f1144
+gPacketBuffer kind:bss(size=0x800) addr:0x022f1144
 gAnimatedIcon kind:bss(size=0x4) addr:0x022f1944
 gSlideButtons kind:bss(size=0x4) addr:0x022f1948
 gSubScreenMessageShown kind:bss(size=0x1) addr:0x022f194c
@@ -2781,7 +2770,7 @@ data_ov004_022f2c7d kind:bss addr:0x022f2c7d
 data_ov004_022f2c7e kind:bss addr:0x022f2c7e
 pingSequence$915 kind:bss addr:0x022f2c80 local
 data_ov004_022f2c82 kind:bss addr:0x022f2c82
-data_ov004_022f2c84 kind:bss addr:0x022f2c84
+data_ov004_022f2c84 kind:bss(size=0x2) addr:0x022f2c84
 data_ov004_022f2c88 kind:bss addr:0x022f2c88
 data_ov004_022f2c8c kind:bss addr:0x022f2c8c
 data_ov004_022f2c90 kind:bss addr:0x022f2c90
@@ -2811,12 +2800,12 @@ data_ov004_022f2dc0 kind:bss addr:0x022f2dc0
 data_ov004_022f2e24 kind:bss addr:0x022f2e24
 gTcpipThread kind:bss addr:0x022f2ee4
 data_ov004_022f2fa4 kind:bss addr:0x022f2fa4
-CPSMyMac kind:bss addr:0x022f3164
+CPSMyMac kind:bss(size=0x6) addr:0x022f3164
 data_ov004_022f316c kind:bss addr:0x022f316c
 data_ov004_022f31a8 kind:bss addr:0x022f31a8
-data_ov004_022f3328 kind:bss addr:0x022f3328
+data_ov004_022f3328 kind:bss(size=0x180) addr:0x022f3328
 data_ov004_022f34c0 kind:bss addr:0x022f34c0
-data_ov004_022f3cc0 kind:bss addr:0x022f3cc0
+data_ov004_022f3cc0 kind:bss(size=0x800) addr:0x022f3cc0
 gRandomByteStateMixed kind:bss addr:0x022f44c0
 gHttpsEntries kind:bss(size=0x170) addr:0x022f44c8
 gRandomByteState kind:bss addr:0x022f4638
