@@ -1,8 +1,21 @@
-#include "types.h"
-#include "ov000/code_020d0bcc.h"
+#include "ov000/code_020d00c0_ov000.h"
+#include "ov000/code_020d0ba4.h"
 
+extern u8 func_ov000_020d0a80[];
+extern u8 func_ov000_020d0abc[];
 extern u8 func_ov000_020d0af8[];
+extern u8 func_ov000_020d0b34[];
+extern u8 func_ov000_020d0ffc[];
+extern u8 func_ov000_020d1038[];
 extern u8 func_ov000_020d1500[];
+extern u8 func_ov000_020d153c[];
+extern u8 func_ov000_020d1590[];
+extern u8 func_ov000_020d15cc[];
+
+const u8 data_ov000_020d1b14[24] = {
+    0x17, 0xfe, 0xdf, 0xe8, 0xde, 0xf0, 0x3d, 0xe4, 0x5c, 0x33, 0xe8, 0x2a,
+    0x26, 0x98, 0xc0, 0x0a, 0xdc, 0x38, 0xa8, 0xe7, 0xfc, 0xa6, 0x91, 0xe8,
+};
 
 s32 func_ov000_020d00c0(s32 a0, s32 a1) {
     s32 *p;
@@ -23,9 +36,6 @@ s32 func_ov000_020d00c0(s32 a0, s32 a1) {
     return sum;
 }
 
-extern u8 func_ov000_020d0b34[];
-extern u8 func_ov000_020d153c[];
-
 s32 func_ov000_020d0160(s32 a0, s32 a1) {
     s32 *p;
     u32 sum;
@@ -44,9 +54,6 @@ s32 func_ov000_020d0160(s32 a0, s32 a1) {
     }
     return sum;
 }
-
-extern u8 func_ov000_020d0a80[];
-extern u8 func_ov000_020d0ffc[];
 
 s32 func_ov000_020d0200(s32 a0, s32 a1) {
     s32 *p;
@@ -67,9 +74,6 @@ s32 func_ov000_020d0200(s32 a0, s32 a1) {
     return sum;
 }
 
-extern u8 func_ov000_020d0abc[];
-extern u8 func_ov000_020d1038[];
-
 s32 func_ov000_020d02a0(s32 a0, s32 a1) {
     s32 *p;
     u32 sum;
@@ -89,8 +93,6 @@ s32 func_ov000_020d02a0(s32 a0, s32 a1) {
     return sum;
 }
 
-extern u8 func_ov000_020d1590[];
-
 s32 func_ov000_020d0340(s32 a0, s32 a1) {
     s32 *p;
     u32 sum;
@@ -108,8 +110,6 @@ s32 func_ov000_020d0340(s32 a0, s32 a1) {
     }
     return sum;
 }
-
-extern u8 func_ov000_020d15cc[];
 
 s32 func_ov000_020d03d0(s32 a0, s32 a1) {
     s32 *p;
@@ -129,208 +129,141 @@ s32 func_ov000_020d03d0(s32 a0, s32 a1) {
     return sum;
 }
 
-s32 func_ov000_020d0610(void) {
-    u8 *p = (u8 *) ((u32) &func_ov000_020d0ffc[0x1600] - 0x2c00);
-
-    if (p[0x1600] != 0xf) {
-        return 0xbd3b;
-    }
-    if (p[0x1601] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x1602] != 0x8f) {
-        return 0xbd3b;
-    }
-    if (p[0x1603] != 0xe1) {
-        return 0xbd3b;
-    }
-    if (p[0x1604] != 0xc) {
-        return 0xbd3b;
-    }
-    if (p[0x1605] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x1606] != 0x1c) {
-        return 0xbd3b;
-    }
-    if (p[0x1607] != 0xe0) {
-        return 0xbd3b;
-    }
-    if (p[0x1608] != 0) {
-        return 0xbd3b;
-    }
-    if (p[0x1609] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x160a] != 0xa0) {
-        return 0xbd3b;
-    }
-    if (p[0x160b] != 3) {
-        return 0xbd3b;
-    }
-    if (p[0x160c] != 0x1c) {
-        return 0xbd3b;
-    }
-    if (p[0x160d] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x160e] != 0x8c) {
-        return 0xbd3b;
-    }
-    return p[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
+// clang-format off
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d0460(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d00c0 + 0x1600
+    dcd DSProt_BSS + 0x168c
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
 }
 
-s32 func_ov000_020d072c(void) {
-    u8 *p = (u8 *) ((u32) &func_ov000_020d1038[0x1600] - 0x2c00);
-
-    if (p[0x1600] != 0xf) {
-        return 0xb5b1;
-    }
-    if (p[0x1601] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x1602] != 0x8f) {
-        return 0xb5b1;
-    }
-    if (p[0x1603] != 0xe1) {
-        return 0xb5b1;
-    }
-    if (p[0x1604] != 0xc) {
-        return 0xb5b1;
-    }
-    if (p[0x1605] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x1606] != 0x1c) {
-        return 0xb5b1;
-    }
-    if (p[0x1607] != 0xe0) {
-        return 0xb5b1;
-    }
-    if (p[0x1608] != 0) {
-        return 0xb5b1;
-    }
-    if (p[0x1609] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x160a] != 0xa0) {
-        return 0xb5b1;
-    }
-    if (p[0x160b] != 3) {
-        return 0xb5b1;
-    }
-    if (p[0x160c] != 0x1c) {
-        return 0xb5b1;
-    }
-    if (p[0x160d] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x160e] != 0x8c) {
-        return 0xb5b1;
-    }
-    return p[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d049c(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d0160 + 0x1600
+    dcd DSProt_BSS + 0x168c
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
 }
 
-s32 func_ov000_020d0848(void) {
-    u8 *p = (u8 *) ((u32) &func_ov000_020d1500[0x1600] - 0x2c00);
-
-    if (p[0x1600] != 0xf) {
-        return 0xbd3b;
-    }
-    if (p[0x1601] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x1602] != 0x8f) {
-        return 0xbd3b;
-    }
-    if (p[0x1603] != 0xe1) {
-        return 0xbd3b;
-    }
-    if (p[0x1604] != 0xc) {
-        return 0xbd3b;
-    }
-    if (p[0x1605] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x1606] != 0x1c) {
-        return 0xbd3b;
-    }
-    if (p[0x1607] != 0xe0) {
-        return 0xbd3b;
-    }
-    if (p[0x1608] != 0) {
-        return 0xbd3b;
-    }
-    if (p[0x1609] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x160a] != 0xa0) {
-        return 0xbd3b;
-    }
-    if (p[0x160b] != 3) {
-        return 0xbd3b;
-    }
-    if (p[0x160c] != 0x1c) {
-        return 0xbd3b;
-    }
-    if (p[0x160d] != 0xc0) {
-        return 0xbd3b;
-    }
-    if (p[0x160e] != 0x8c) {
-        return 0xbd3b;
-    }
-    return p[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d04d8(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d0200 + 0x1600
+    dcd DSProt_BSS + 0x168c
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
 }
 
-s32 func_ov000_020d0964(void) {
-    u8 *p = (u8 *) ((u32) &func_ov000_020d153c[0x1600] - 0x2c00);
-
-    if (p[0x1600] != 0xf) {
-        return 0xb5b1;
-    }
-    if (p[0x1601] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x1602] != 0x8f) {
-        return 0xb5b1;
-    }
-    if (p[0x1603] != 0xe1) {
-        return 0xb5b1;
-    }
-    if (p[0x1604] != 0xc) {
-        return 0xb5b1;
-    }
-    if (p[0x1605] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x1606] != 0x1c) {
-        return 0xb5b1;
-    }
-    if (p[0x1607] != 0xe0) {
-        return 0xb5b1;
-    }
-    if (p[0x1608] != 0) {
-        return 0xb5b1;
-    }
-    if (p[0x1609] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x160a] != 0xa0) {
-        return 0xb5b1;
-    }
-    if (p[0x160b] != 3) {
-        return 0xb5b1;
-    }
-    if (p[0x160c] != 0x1c) {
-        return 0xb5b1;
-    }
-    if (p[0x160d] != 0xc0) {
-        return 0xb5b1;
-    }
-    if (p[0x160e] != 0x8c) {
-        return 0xb5b1;
-    }
-    return p[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d0514(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d02a0 + 0x1600
+    dcd DSProt_BSS + 0x168c
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
 }
+
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d0550(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d0340 + 0x1600
+    dcd DSProt_BSS + 0x1680
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
+}
+
+// Finds its own table, takes the address in its last word and goes there.
+asm void func_ov000_020d058c(void) {
+    orr r12, pc, pc
+    ands r12, r12, r12
+    moveq r12, #0
+    addne r12, r12, #0x1c
+    ldr r12, [r12, #0x14]
+    sub r12, r12, #0x1600
+    stmdb sp!, {r12}
+    orr r12, pc, pc
+    ldmia sp!, {pc}
+    dcd DSProt_BSS + 0x1
+    dcd DSProt_BSS + 0xaa6f
+    dcd func_ov000_020d03d0 + 0x1600
+    dcd DSProt_BSS + 0x1680
+    dcd 0
+    dcd func_ov000_020d0e20 + 0x1600
+}
+
+// Passes the table behind it on.
+asm void func_ov000_020d05c8(void) {
+    orr r0, pc, #0
+    adds r0, r0, #4
+    bne func_ov000_020d0c08
+    dcd func_ov000_020d0460 + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd func_ov000_020d049c + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd func_ov000_020d04d8 + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd func_ov000_020d0514 + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd func_ov000_020d0550 + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd func_ov000_020d058c + 0x1600
+    dcd DSProt_BSS + 0x1624
+    dcd 0
+    dcd 0
+    dcd data_ov000_020d1b14 + 0x1600
+} // clang-format on
 
 u8 DSProt_BSS[0x20] __attribute__((aligned(32)));

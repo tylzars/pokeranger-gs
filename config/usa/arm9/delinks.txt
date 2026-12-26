@@ -17,7 +17,7 @@ src/main/entry.s:
     .text       start:0x02000800 end:0x02000954
 
 // provisional: file name and boundaries
-src/main/code_02000954.cpp:
+src/main/code_02000954.s:
     .text       start:0x02000954 end:0x02000970
 
 // provisional: file name and boundaries
@@ -2846,7 +2846,7 @@ libs/NitroSDK/math/src/code_0208cacc.c:
     .text       start:0x0208cacc end:0x0208cbbc
 
 // provisional: file name and boundaries
-libs/NitroSDK/math/src/code_0208cbbc.c:
+libs/NitroSDK/math/src/code_0208cbbc.s:
     .text       start:0x0208cbbc end:0x0208ceac
 
 // provisional: file name and boundaries
