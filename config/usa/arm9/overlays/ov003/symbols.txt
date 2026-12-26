@@ -2210,18 +2210,22 @@ _ZTS27CCapturePokemonScriptManage kind:data(byte[30]) addr:0x0211be20 weak
 data_ov003_0211be40 kind:data(any) addr:0x0211be40
 data_ov003_0211c0b4 kind:data(any) addr:0x0211c0b4
 _ZTV13CCaptureActor kind:data(any) addr:0x0211c140
-data_ov003_0211c1b0 kind:data(byte[5]) addr:0x0211c1b0
-__FUNCTION__$6478 kind:data(byte[5]) addr:0x0211c1b8 local
+data_ov003_0211c148 kind:data(any) addr:0x0211c148
+data_ov003_0211c1b0 kind:data(any) addr:0x0211c1b0
+__FUNCTION__$6559 kind:data(any) addr:0x0211c1b8 local
 _ZTI13CCaptureState kind:data(any) addr:0x0211c1c0 weak
 _ZTS13CCaptureState kind:data(any) addr:0x0211c1c8 weak
 _ZTS19CCaptureBeforeState kind:data(byte[22]) addr:0x0211c1d8 weak
 _ZTV13CCaptureState kind:data(any) addr:0x0211c1f0 weak
 _ZTI19CCaptureBeforeState kind:data(any) addr:0x0211c210 weak
 _ZTV19CCaptureBeforeState kind:data(any) addr:0x0211c238
-@6899 kind:data(byte[23]) addr:0x0211c2ac local
-@7013 kind:data(byte[11]) addr:0x0211c2c4 local
-@7014 kind:data(byte[2]) addr:0x0211c2d0 local
-@7015 kind:data(byte[3]) addr:0x0211c2d4 local
+data_ov003_0211c240 kind:data(any) addr:0x0211c240
+data_ov003_0211c270 kind:data(any) addr:0x0211c270
+data_ov003_0211c29c kind:data(any) addr:0x0211c29c
+@6980 kind:data(any) addr:0x0211c2ac local
+@7094 kind:data(any) addr:0x0211c2c4 local
+@7095 kind:data(any) addr:0x0211c2d0 local
+@7096 kind:data(any) addr:0x0211c2d4 local
 _ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8 weak
 _ZTS19CCaptureNormalState kind:data(byte[22]) addr:0x0211c2e4 weak
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
@@ -2486,11 +2490,47 @@ data_ov003_02122160 kind:bss addr:0x02122160
 data_ov003_02122164 kind:bss addr:0x02122164
 @5755 kind:bss addr:0x02122168 local
 data_ov003_02122174 kind:bss addr:0x02122174
-data_ov003_02122194 kind:bss(size=0x120) addr:0x02122194
-@5643 kind:bss addr:0x021222b4 local
-data_ov003_021222c0 kind:bss(size=0x1cc) addr:0x021222c0
-@6289 kind:bss addr:0x0212248c local
-data_ov003_02122498 kind:bss(size=0x74) addr:0x02122498
+data_ov003_02122194 kind:bss addr:0x02122194
+data_ov003_0212219c kind:bss addr:0x0212219c
+data_ov003_021221a4 kind:bss addr:0x021221a4
+data_ov003_021221ac kind:bss addr:0x021221ac
+data_ov003_021221b4 kind:bss addr:0x021221b4
+data_ov003_021221bc kind:bss addr:0x021221bc
+data_ov003_021221c4 kind:bss addr:0x021221c4
+data_ov003_021221cc kind:bss addr:0x021221cc
+data_ov003_021221d4 kind:bss addr:0x021221d4
+data_ov003_021221dc kind:bss addr:0x021221dc
+data_ov003_021221e4 kind:bss addr:0x021221e4
+data_ov003_021221ec kind:bss addr:0x021221ec
+data_ov003_021221f4 kind:bss addr:0x021221f4
+data_ov003_021221fc kind:bss addr:0x021221fc
+data_ov003_02122204 kind:bss addr:0x02122204
+data_ov003_0212220c kind:bss addr:0x0212220c
+data_ov003_02122214 kind:bss addr:0x02122214
+data_ov003_0212221c kind:bss addr:0x0212221c
+data_ov003_02122224 kind:bss addr:0x02122224
+data_ov003_0212222c kind:bss addr:0x0212222c
+data_ov003_02122234 kind:bss addr:0x02122234
+data_ov003_0212223c kind:bss addr:0x0212223c
+data_ov003_02122244 kind:bss addr:0x02122244
+data_ov003_0212224c kind:bss addr:0x0212224c
+data_ov003_02122254 kind:bss addr:0x02122254
+data_ov003_0212225c kind:bss addr:0x0212225c
+data_ov003_02122264 kind:bss addr:0x02122264
+data_ov003_0212226c kind:bss addr:0x0212226c
+data_ov003_02122274 kind:bss addr:0x02122274
+data_ov003_0212227c kind:bss addr:0x0212227c
+data_ov003_02122284 kind:bss addr:0x02122284
+data_ov003_0212228c kind:bss addr:0x0212228c
+data_ov003_02122294 kind:bss addr:0x02122294
+data_ov003_0212229c kind:bss addr:0x0212229c
+data_ov003_021222a4 kind:bss addr:0x021222a4
+data_ov003_021222ac kind:bss addr:0x021222ac
+@5654 kind:bss addr:0x021222b4 local
+data_ov003_021222c0 kind:bss addr:0x021222c0
+data_ov003_02122484 kind:bss addr:0x02122484
+@6442 kind:bss addr:0x0212248c local
+data_ov003_02122498 kind:bss addr:0x02122498
 data_ov003_0212250c kind:bss addr:0x0212250c
 data_ov003_02122518 kind:bss(size=0xc) addr:0x02122518
 data_ov003_02122524 kind:bss(size=0x14) addr:0x02122524

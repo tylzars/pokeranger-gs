@@ -176,7 +176,7 @@ void func_ov002_02105850(struct Unkov002_02105514 *a0, s32 a1, s32 a2, s32 a3, s
 
 s32 func_ov002_02105898(Unkov002_02105590 *a0, s8 *a1, s32 a2) {
     if (a2 != 0) {
-        func_02065940((struct Unk02065940 *) a0->mUnk_1c, (u8 *) a0->mUnk_40, 0x40);
+        ((ScriptRunner *) a0->mUnk_1c)->func_02065940((u8 *) a0->mUnk_40, 0x40);
         if (((ScriptRunner *) a0->mUnk_1c)->StartNamedFunction((struct ScriptBlock *) a2, a1) == 0) {
             return 0;
         }

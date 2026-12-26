@@ -55,7 +55,7 @@ s32 func_ov002_02105bc4(struct UnkStruct_02105a74 *a0) {
     if (v1 == 0) {
         return 1;
     }
-    func_02065940((struct Unk02065940 *) a0->mUnk_18, a0->mUnk_3c, 0x40);
+    ((ScriptRunner *) a0->mUnk_18)->func_02065940(a0->mUnk_3c, 0x40);
     return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), data_ov002_02124644, 0);
 }
 

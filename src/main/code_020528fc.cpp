@@ -313,7 +313,7 @@ struct Unk02052e78X_2 {
     /* 086 */ u8 pad_86[0x2];
     /* 88 */ struct CPokemonSkillScriptManage mUnk_88;
     /* 090 */ s32 mUnk_90;
-    /* 94 */ struct Unk02065940 mUnk_94;
+    /* 94 */ class ScriptRunner mUnk_94;
     /* 0b8 */ u8 mUnk_b8[0xd4];
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 mUnk_190;
@@ -345,7 +345,7 @@ void func_02052e78(struct Unk02052e78X_2 *a0, u32 a1, u8 *a2) {
     a0->mUnk_18 = 0;
     ((CActor *) a0->mUnk_1a0)->func_02010668(0, 0);
     a0->mUnk_90 = 0;
-    func_02065940(&a0->mUnk_94, (u8 *) a0->mUnk_b8, 0x30);
+    a0->mUnk_94.func_02065940((u8 *) a0->mUnk_b8, 0x30);
     a0->mUnk_88.func_02052a7c();
     a0->mUnk_85 = 0;
 }

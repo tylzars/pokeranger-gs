@@ -70,7 +70,7 @@ u8 data_ov003_0211cda0[5] = "main";
 class ScriptRunner;
 
 void func_ov003_02105720(u8 *a0) {
-    func_02065940((Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x80);
+    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x80);
     ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
     func_ov003_0210576c(a0, (s8 *) data_ov003_0211cda0);
 }

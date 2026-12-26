@@ -139,16 +139,16 @@ s32 SetSyscallPage(s32 a0, u8 *a1) {
     return a0;
 }
 
-void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2) {
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_18 = a2;
-    a0->mUnk_1c = a1;
-    ((ScriptRunner *) a0)->Reset();
+void ScriptRunner::func_02065940(u8 *a1, s32 a2) {
+    mStackTop = 0;
+    mCallStackTop = 0;
+    mFramePointer = 0;
+    mResult = 0;
+    mBlock = 0;
+    mWaitTimer = 0;
+    mStackSize = a2;
+    mStack = (s32 *) a1;
+    Reset();
 }
 
 void ScriptRunner::Reset() {

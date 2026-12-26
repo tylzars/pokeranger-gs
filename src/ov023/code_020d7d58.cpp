@@ -73,7 +73,7 @@ void func_ov023_020d7e3c(s32 a0, s32 a1) {
     v2 = data_020aa2d4;
     data_020aa2d4->func_v0((void *) a0, a1, 0, 0);
     v2->func_v0((void *) (a0 + 0x18), 0x512, 0, 0);
-    func_02065940((Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x80);
+    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x80);
 }
 
 void func_ov023_020d7ea8(Unkov023_020d7dfc *a0) {

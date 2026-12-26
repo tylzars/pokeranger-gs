@@ -232,7 +232,7 @@ s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
         v3 = func_02021700((CScriptData *) &data_ov025_020d2b10.mUnk_150);
-        func_02065940(&v2->mUnk_5e4, v2->mUnk_608, 0x80);
+        v2->mUnk_5e4.func_02065940(v2->mUnk_608, 0x80);
         ((ScriptRunner *) &v2->mUnk_5e4)->Reset();
         ((ScriptRunner *) &v2->mUnk_5e4)->StartNamedFunction(v3, v1);
     }

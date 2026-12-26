@@ -845,7 +845,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
             if (mUnk_2d0 <= 4) {
                 v4 = func_02021700(v3);
                 if (v4) {
-                    func_02065940((struct Unk02065940 *) mUnk_584, (u8 *) mUnk_5a8, 0x80);
+                    ((ScriptRunner *) mUnk_584)->func_02065940((u8 *) mUnk_5a8, 0x80);
                     ((ScriptRunner *) mUnk_584)->StartNamedFunction(v4, data_ov002_02120f04[mUnk_2d0]);
                     v5 = mUnk_2d0 + 1;
                     mUnk_2d0 = v5;

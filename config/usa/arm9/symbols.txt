@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$4928 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$4927 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -3192,7 +3192,7 @@ _Z20FindFunctionInBlocksP15ScriptNameWordsPP11ScriptBlock kind:function(arm,size
 _Z16FindFunctionCodeP11ScriptBlockPKa kind:function(arm,size=0x5b0) addr:0x020652dc
 _Z13func_0206588ciiii kind:function(arm,size=0xa4) addr:0x0206588c
 _Z14SetSyscallPageiPh kind:function(arm,size=0x10) addr:0x02065930
-_Z13func_02065940P11Unk02065940Phi kind:function(arm,size=0x30) addr:0x02065940
+_ZN12ScriptRunner13func_02065940EPhi kind:function(arm,size=0x30) addr:0x02065940
 _ZN12ScriptRunner5ResetEv kind:function(arm,size=0x28) addr:0x02065970
 _Z13func_02065998PKcz kind:function(arm,size=0x5c) addr:0x02065998
 _ZN12ScriptRunner13func_020659f4Ei kind:function(arm,size=0x8c) addr:0x020659f4

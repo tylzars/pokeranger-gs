@@ -213,7 +213,7 @@ s32 func_ov028_020d37cc(UnkS32x2 *a0) {
     v2 = (s32) func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
         v3 = (s32) func_02021700((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0));
-        func_02065940((Unk02065940 *) (v2 + 0x22c), (u8 *) (v2 + 0x250), 0x80);
+        ((ScriptRunner *) (v2 + 0x22c))->func_02065940((u8 *) (v2 + 0x250), 0x80);
         ((ScriptRunner *) ((v2 + 0x22c)))->Reset();
         ((ScriptRunner *) (v2 + 0x22c))->StartNamedFunction((struct ScriptBlock *) v3, (void *) v1);
     }

@@ -1103,7 +1103,7 @@ void func_ov003_02111a40(Unkov003_0210a90c *a0) {
     CSkyContext *v1;
 
     v1 = data_ov003_02123148;
-    func_02065940((Unk02065940 *) a0->mUnk_7a0, a0->mUnk_7c4, 0x80);
+    ((ScriptRunner *) a0->mUnk_7a0)->func_02065940(a0->mUnk_7c4, 0x80);
     ((ScriptRunner *) a0->mUnk_7a0)->Reset();
     ((ScriptRunner *) a0->mUnk_7a0)->StartNamedFunction(func_02021700((CScriptData *) &v1->mUnk_1fd0), a0->mUnk_9c8);
 }

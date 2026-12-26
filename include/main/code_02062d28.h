@@ -20,7 +20,6 @@ struct Unk020114d4;
 UnkStruct_020139a0;
 struct ScriptBlock;
 struct Unk02063a0cB;
-struct Unk02065940;
 struct Unk02009064;
 class UnkStruct_020b617c;
 class CPokemonSkill;
@@ -292,18 +291,6 @@ struct Unk020108b8 {
 struct Unk02063a0cB {
     /* 000 */ u8 pad_00[0x260];
     /* 260 */ s32 mUnk_260;
-};
-
-struct Unk02065940 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
 };
 
 struct UnkStruct_02062f84 {

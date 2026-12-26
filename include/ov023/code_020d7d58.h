@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02062d28.h"
+#include "main/code_020646d4.h"
 #include "ov002/code_020d6408_types.h"
 struct Unkov023_020d7fc8;
 
@@ -24,7 +25,7 @@ struct Unkov023_020d7dfc {
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;
-    /* 030 */ struct Unk02065940 mUnk_30;
+    /* 030 */ class ScriptRunner mUnk_30;
     /* 054 */ u8 mUnk_54[0x200];
 };
 

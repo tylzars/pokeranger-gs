@@ -213,8 +213,9 @@ struct ScriptImport {
 class ScriptRunner {
 public:
     ScriptRunner() {}
-    ~ScriptRunner();
+    ~ScriptRunner() {}
     void Reset();
+    void func_02065940(u8 *a1, s32 a2);
     struct ScriptImport *func_020659f4(s32 a);
     s32 ExecInstructions(s32 a);
     s32 StartNamedFunction(struct ScriptBlock *a1, const void *a2);
@@ -249,7 +250,6 @@ public:
 
 class ScriptRunner;
 struct Unk01ff8050B;
-struct Unk02065940;
 struct Unk02065998Z;
 
 static inline s32 FindFunctionCode_inline(s8 a0) {
@@ -336,7 +336,6 @@ extern Unk020c20cc *data_020c20cc[];
 s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 SetSyscallPage(s32 a0, u8 *a1);
-void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2);
 struct Unk01ff8050B *func_02065998(const char *a0, ...);
 
 struct Unk01ff8050B;

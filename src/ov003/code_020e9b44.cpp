@@ -126,7 +126,7 @@ void func_ov003_020e9e30(Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2) {
     a0->mUnk_f4 = a2;
     func_02052e78((Unk02052e78X_2 *) a2, 0x10, (u8 *) &a0->mUnk_4b4);
     a0->mUnk_2c = 0;
-    func_02065940((Unk02065940 *) a0->mUnk_30, a0->mUnk_54, 0x20);
+    ((ScriptRunner *) a0->mUnk_30)->func_02065940(a0->mUnk_54, 0x20);
     a0->mUnk_2dc = 0;
     a0->mUnk_28 = 0;
     a0->mUnk_15 = 0;

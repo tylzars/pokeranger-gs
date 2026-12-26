@@ -513,7 +513,7 @@ void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {
 }
 
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0) {
-    func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
+    a0->mUnk_30.func_02065940(a0->mUnk_54, 0x80);
     ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), "init", 0);
     func_ov025_020d25c8(a0, (s8 *) "main");
 }

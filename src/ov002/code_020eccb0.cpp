@@ -409,7 +409,7 @@ CFieldTargetObject::CFieldTargetObject()
     mUnk_81c = this;
     mUnk_83c = this;
     mUnk_7dc &= ~8;
-    func_02065940((struct Unk02065940 *) mUnk_87c, mUnk_8a0, 0x20);
+    ((ScriptRunner *) mUnk_87c)->func_02065940(mUnk_8a0, 0x20);
     mUnk_874_0 = 0;
     mUnk_874_1 = 0;
 }

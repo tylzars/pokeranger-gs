@@ -123,8 +123,8 @@ struct Unkov003_020ef2cc {
     /* 025a */ u8 pad_25a[0x32];
     /* 028c */ struct Unkov003_020f7a48 mUnk_28c;
     /* 0294 */ s32 mUnk_294;
-    /* 298 */ struct Unk02065940 mUnk_298;
-    /* 2bc */ struct Unk02065940 mUnk_2bc;
+    /* 298 */ class ScriptRunner mUnk_298;
+    /* 2bc */ class ScriptRunner mUnk_2bc;
     /* 02e0 */ u8 mUnk_2e0[0x200];
     /* 04e0 */ u8 mUnk_4e0[0x2758];
     /* 2c38 */ s32 mUnk_2c38;
@@ -171,8 +171,8 @@ void CCapturePokemon::func_v26() {
         v1++;
     } while (v2 < 6);
     a0->mUnk_294 = 0;
-    func_02065940(&a0->mUnk_298, (u8 *) a0->mUnk_2e0, 0x80);
-    func_02065940(&a0->mUnk_2bc, (u8 *) a0->mUnk_4e0, 0x80);
+    a0->mUnk_298.func_02065940((u8 *) a0->mUnk_2e0, 0x80);
+    a0->mUnk_2bc.func_02065940((u8 *) a0->mUnk_4e0, 0x80);
     func_ov003_020f7a48((CCapturePokemonScriptManage *) &a0->mUnk_28c);
     a0->mUnk_23f = 0;
     a0->mUnk_240 = 0;

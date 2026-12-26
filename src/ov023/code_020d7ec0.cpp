@@ -46,7 +46,7 @@ u8 data_ov023_020d93bc[5] = "init";
 class ScriptRunner;
 
 void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
-    func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
+    a0->mUnk_30.func_02065940(a0->mUnk_54, 0x80);
     ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
 }
 

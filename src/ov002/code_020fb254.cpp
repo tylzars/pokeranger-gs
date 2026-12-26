@@ -51,7 +51,7 @@ CFieldWildPokemon::~CFieldWildPokemon() {
 void func_ov002_020fb354(CFieldWildPokemon *a0) {
     a0->mUnk_864 = 0;
     a0->mUnk_868 = 0;
-    func_02065940((struct Unk02065940 *) a0->mUnk_86c, a0->mUnk_890, 0x80);
+    ((ScriptRunner *) a0->mUnk_86c)->func_02065940(a0->mUnk_890, 0x80);
     a0->mUnk_bd2 = -1;
     a0->mUnk_838 = data_020bd37c.func_0205f25c(a0->mUnk_85c);
     a0->mUnk_1020 = 0;

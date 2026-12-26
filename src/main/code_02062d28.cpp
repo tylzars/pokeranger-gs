@@ -398,7 +398,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
 
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
     MI_CpuCopy8(a1, &mUnk_69c, GetStringLength(a1));
-    func_02065940((struct Unk02065940 *) mUnk_474, (u8 *) mUnk_498, 0x80);
+    ((ScriptRunner *) mUnk_474)->func_02065940((u8 *) mUnk_498, 0x80);
     ((ScriptRunner *) mUnk_474)->Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
@@ -413,7 +413,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
 void func_0206394c(s32 a0, s8 *a1) {
     CTutorialManage *v1 = (CTutorialManage *) a0;
 
-    func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
+    ((ScriptRunner *) v1->mUnk_474)->func_02065940(v1->mUnk_498, 0x80);
     ((ScriptRunner *) v1->mUnk_474)->Reset();
     ((ScriptRunner *) v1->mUnk_474)->RunNamedFunction(func_02021700(&v1->mUnk_45c), a1, 0);
 }

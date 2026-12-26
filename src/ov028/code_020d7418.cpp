@@ -202,7 +202,7 @@ void Unkov028_020d7844::func_ov028_020d78b8() {
 }
 
 void func_ov028_020d78c4(s32 a0) {
-    func_02065940((struct Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x100);
+    ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x100);
 }
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {

@@ -55,7 +55,7 @@ public:
     /* 5dc */ s32 mUnk_5dc;
     /* 5e0 */ u16 mUnk_5e0;
     /* 5e2 */ u16 mUnk_5e2;
-    /* 5e4 */ struct Unk02065940 mUnk_5e4;
+    /* 5e4 */ class ScriptRunner mUnk_5e4;
     /* 608 */ u8 mUnk_608[0x200];
     /* 808 */ s32 mUnk_808;
     /* 80c */ s32 mUnk_80c;
@@ -85,7 +85,7 @@ struct Unkov025_020d25f8 {
 
     /* 000 */ CScriptData mUnk_00;
     /* 018 */ CScriptData mUnk_18;
-    /* 030 */ struct Unk02065940 mUnk_30;
+    /* 030 */ class ScriptRunner mUnk_30;
     /* 054 */ u8 mUnk_54[0x200];
     /* 254 */ s32 mUnk_254;
     /* 258 */ u8 pad_258[0x10];
