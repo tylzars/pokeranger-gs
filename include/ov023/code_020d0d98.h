@@ -373,3 +373,5 @@ s32 func_ov023_020d184c(s32 *a0);
 s32 func_ov023_020d1894(s32 *a0);
 s32 func_ov023_020d18dc(struct UnkS32x2 *a0);
 s32 func_ov023_020d1910(s32 *a0);
+
+extern Unk020c20cc data_ov023_020d8c80[97];

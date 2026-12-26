@@ -47,110 +47,9 @@
 
 struct Unkov023_020d0690V *data_ov023_020d9460;
 
-Unk020c20cc data_ov023_020d8c80[97] = {
-    (Unk020c20cc) func_ov023_020d12f8,
-    (Unk020c20cc) func_ov023_020d1330,
-    (Unk020c20cc) func_ov023_020d134c,
-    (Unk020c20cc) func_ov023_020d1368,
-    (Unk020c20cc) func_ov023_020d1390,
-    (Unk020c20cc) func_ov023_020d13bc,
-    (Unk020c20cc) func_ov023_020d13e8,
-    (Unk020c20cc) func_ov023_020d1404,
-    (Unk020c20cc) func_ov023_020d141c,
-    (Unk020c20cc) func_ov023_020d1438,
-    (Unk020c20cc) func_ov023_020d1454,
-    (Unk020c20cc) func_ov023_020d1478,
-    (Unk020c20cc) func_ov023_020d14c8,
-    (Unk020c20cc) func_ov023_020d14e0,
-    (Unk020c20cc) func_ov023_020d14fc,
-    (Unk020c20cc) func_ov023_020d1510,
-    (Unk020c20cc) func_ov023_020d1528,
-    (Unk020c20cc) func_ov023_020d1544,
-    (Unk020c20cc) func_ov023_020d1570,
-    (Unk020c20cc) func_ov023_020d1598,
-    (Unk020c20cc) func_ov023_020d15b4,
-    (Unk020c20cc) func_ov023_020d15e0,
-    (Unk020c20cc) func_ov023_020d15fc,
-    (Unk020c20cc) func_ov023_020d163c,
-    (Unk020c20cc) func_ov023_020d16a4,
-    (Unk020c20cc) func_ov023_020d16fc,
-    (Unk020c20cc) func_ov023_020d1754,
-    (Unk020c20cc) func_ov023_020d1788,
-    (Unk020c20cc) func_ov023_020d17ac,
-    (Unk020c20cc) func_ov023_020d17dc,
-    (Unk020c20cc) func_ov023_020d17fc,
-    (Unk020c20cc) func_ov023_020d184c,
-    (Unk020c20cc) func_ov023_020d1894,
-    (Unk020c20cc) func_ov023_020d18dc,
-    (Unk020c20cc) func_ov023_020d1910,
-    (Unk020c20cc) func_ov023_020d194c,
-    (Unk020c20cc) func_ov023_020d19a0,
-    (Unk020c20cc) func_ov023_020d19b4,
-    (Unk020c20cc) func_ov023_020d1a10,
-    (Unk020c20cc) func_ov023_020d1a34,
-    (Unk020c20cc) func_ov023_020d1a58,
-    (Unk020c20cc) func_ov023_020d1a80,
-    (Unk020c20cc) func_ov023_020d1aa8,
-    (Unk020c20cc) func_ov023_020d1ad8,
-    (Unk020c20cc) func_ov023_020d1afc,
-    (Unk020c20cc) func_ov023_020d1b20,
-    (Unk020c20cc) func_ov023_020d1b44,
-    (Unk020c20cc) func_ov023_020d1b68,
-    (Unk020c20cc) func_ov023_020d1b8c,
-    (Unk020c20cc) func_ov023_020d1bb8,
-    (Unk020c20cc) func_ov023_020d1bfc,
-    (Unk020c20cc) func_ov023_020d1c24,
-    (Unk020c20cc) func_ov023_020d1c5c,
-    (Unk020c20cc) func_ov023_020d1c84,
-    (Unk020c20cc) func_ov023_020d1ca4,
-    (Unk020c20cc) func_ov023_020d1cc8,
-    (Unk020c20cc) func_ov023_020d1d98,
-    (Unk020c20cc) func_ov023_020d1df0,
-    (Unk020c20cc) func_ov023_020d1e34,
-    (Unk020c20cc) func_ov023_020d1e60,
-    (Unk020c20cc) func_ov023_020d1e88,
-    (Unk020c20cc) func_ov023_020d1eb8,
-    (Unk020c20cc) func_ov023_020d1ee0,
-    (Unk020c20cc) func_ov023_020d1f04,
-    (Unk020c20cc) func_ov023_020d1f38,
-    (Unk020c20cc) func_ov023_020d1fa8,
-    (Unk020c20cc) func_ov023_020d1fcc,
-    (Unk020c20cc) func_ov023_020d1ff0,
-    (Unk020c20cc) func_ov023_020d2018,
-    (Unk020c20cc) func_ov023_020d2044,
-    (Unk020c20cc) func_ov023_020d205c,
-    (Unk020c20cc) func_ov023_020d2080,
-    (Unk020c20cc) func_ov023_020d2098,
-    (Unk020c20cc) func_ov023_020d20b0,
-    (Unk020c20cc) func_ov023_020d20cc,
-    (Unk020c20cc) func_ov023_020d20e4,
-    (Unk020c20cc) func_ov023_020d20fc,
-    (Unk020c20cc) func_ov023_020d2114,
-    (Unk020c20cc) func_ov023_020d212c,
-    (Unk020c20cc) func_ov023_020d215c,
-    (Unk020c20cc) func_ov023_020d217c,
-    (Unk020c20cc) func_ov023_020d21c8,
-    (Unk020c20cc) func_ov023_020d2204,
-    (Unk020c20cc) func_ov023_020d2220,
-    (Unk020c20cc) func_ov023_020d2240,
-    (Unk020c20cc) func_ov023_020d225c,
-    (Unk020c20cc) func_ov023_020d2278,
-    (Unk020c20cc) func_ov023_020d2294,
-    (Unk020c20cc) func_ov023_020d22ac,
-    (Unk020c20cc) func_ov023_020d22c8,
-    (Unk020c20cc) func_ov023_020d22e4,
-    (Unk020c20cc) func_ov023_020d2300,
-    (Unk020c20cc) func_ov023_020d231c,
-    (Unk020c20cc) func_ov023_020d2338,
-    (Unk020c20cc) func_ov023_020d2354,
-    (Unk020c20cc) func_ov023_020d2374,
-    NULL,
-};
-
 CWaterScene::CWaterScene() {}
 
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
-u8 data_ov023_020d8bfc[16] = {0x57, 0x61, 0x74, 0x65, 0x72, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0};
 CWaterScene::~CWaterScene() {}
 
 void CWaterScene::InitGraphics() {
@@ -186,7 +85,7 @@ void CWaterScene::InitGraphics() {
 }
 
 void CWaterScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (const char *) data_ov023_020d8bfc, 0x90, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "WaterScene.cpp", 0x90, __FUNCTION__);
     mUnk_14 = &data_ov023_020d9470;
     func_ov023_020d0314();
     data_020b61b0.func_020224f0(0, 0x1e, 0);
@@ -208,7 +107,7 @@ void CWaterScene::func_ov023_020d0314() {
 
 void CWaterScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov023_020d8bfc, 0xcc, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "WaterScene.cpp", 0xcc, __FUNCTION__);
     mUnk_14->func_ov023_020d09d8();
     mUnk_14 = 0;
     func_0206515c();
