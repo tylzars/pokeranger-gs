@@ -92,6 +92,7 @@
 #include "main/code_02056bc8.h"
 #include "fixed_arctangent.h"
 #include "ov003/code_021198c8.h"
+#include "ov003/code_020edb9c.h"
 
 struct Unkov003_020f26f4B;
 
@@ -1997,18 +1998,8 @@ Unkov003_020ea56cV *CCapturePlayer::func_ov003_020e0978() {
     return v1 ? v1->mUnk_ed0 : 0;
 }
 
-struct Unkov003_020e0990Z {
-    /* 00 */ u8 pad_00[0x3e];
-    /* 3e */ u8 mUnk_3e;
-};
-
-struct Unkov003_020e0990Y {
-    /* 000 */ s32 pad_00[147];
-    /* 24c */ struct Unkov003_020e0990Z *mUnk_24c;
-};
-
 s32 CCapturePlayer::func_ov003_020e0990() {
-    struct Unkov003_020e0990Y *v4;
+    CCapturePokemon *v4;
     struct Unkov003_020eb7c4 *v1;
     s32 v3;
     struct Unkov003_020ea56cV *v2;
@@ -2020,14 +2011,14 @@ s32 CCapturePlayer::func_ov003_020e0990() {
         if (v2) {
             v3 = v2->mUnk_4f8->mUnk_06;
             v6.func_02012f04(data_ov003_0211e22c);
-            v4 = (struct Unkov003_020e0990Y *) (void *) v6.func_02012f54();
+            v4 = (CCapturePokemon *) v6.func_02012f54();
             if (v4) {
                 do {
                     if (func_ov003_020edb24(v3, v4->mUnk_24c->mUnk_3e) >= 2) {
                         mUnk_98.mUnk_50 = 1;
                         return 1;
                     }
-                    v4 = (struct Unkov003_020e0990Y *) (void *) v6.func_02012f54();
+                    v4 = (CCapturePokemon *) v6.func_02012f54();
                 } while (v4);
             }
         }

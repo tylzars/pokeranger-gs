@@ -65,7 +65,7 @@
 #include "main/code_02056bc8.h"
 #include "ov003/code_020ed44c.h"
 #include "main/code_02001000.h"
-#include "fx_mtx44.h"
+#include "ov003/code_020edb9c.h"
 
 u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
 
@@ -547,18 +547,6 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
 
 struct Unkov003_020dbd2cW;
 
-struct Unkov003_020dbd2cU {
-    /* 00 */ u8 pad_00[0x3e];
-    /* 3e */ u8 mUnk_3e;
-};
-
-struct Unkov003_020dbd2cT {
-    /* 000 */ s32 pad_00[122];
-    /* 1e8 */ u16 mUnk_1e8;
-    /* 1ea */ u8 pad_1ea[0x62];
-    /* 24c */ struct Unkov003_020dbd2cU *mUnk_24c;
-};
-
 struct Unk020dbd2cItem {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ u16 mUnk_0c;
@@ -611,7 +599,7 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                         v9->mUnk_270 = 0x1e;
                         for (s32 k = 0; k < 8; k++) {
                             if ((hit & (1 << k)) != 0) {
-                                struct Unkov003_020dbd2cT *v20 = (Unkov003_020dbd2cT *) v2->func_ov003_020f3408(k);
+                                CCapturePokemon *v20 = (CCapturePokemon *) v2->func_ov003_020f3408(k);
                                 s32 v24;
                                 if (v20->mUnk_1e8 == 1) {
                                     v24 = func_ov003_020dbd2c_inline(

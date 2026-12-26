@@ -55,6 +55,7 @@
 #include "main/code_0200ab40.h"
 #include "ov002/code_020dcee0.h"
 #include "ov003/code_021198c8.h"
+#include "ov003/code_020edb9c.h"
 
 CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
@@ -306,18 +307,6 @@ void CCaptureUpperNormalScreen::func_v10() {
     mUnk_08.func_02018320();
 }
 
-struct Unkov003_020d6958U {
-    /* 00 */ u8 pad_00[0x3e];
-    /* 3e */ u8 mUnk_3e;
-};
-
-struct Unkov003_020d6958V {
-    /* 000 */ u8 pad_00[0x1e6];
-    /* 1e6 */ u16 mUnk_1e6;
-    /* 1e8 */ u8 pad_1e8[0x64];
-    /* 24c */ struct Unkov003_020d6958U *mUnk_24c;
-};
-
 void CCaptureUpperNormalScreen::func_ov003_020d6958() {
     CCaptureUpperNormalScreen *a0 = this;
     s32 v1;
@@ -332,7 +321,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
     }
     sp0.func_02012f04(a0->mUnk_2534);
     for (v3 = sp0.func_02012f54(); v3 != 0; v3 = sp0.func_02012f54()) {
-        u16 v4 = ((Unkov003_020d6958V *) v3)->mUnk_1e6;
+        u16 v4 = ((CCapturePokemon *) v3)->mUnk_1e6;
         v5 = 0;
         for (v6 = 0; v6 < 4; v6++) {
             if (v4 == a0->mUnk_24c0[v6]) {
@@ -346,7 +335,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
                 if (a0->mUnk_24c0[v7] == 0xffff) {
                     a0->mUnk_24c0[v7] = v4;
                     a0->mUnk_24d0[v7]++;
-                    a0->mUnk_24c8[v7] = ((Unkov003_020d6958V *) v3)->mUnk_24c->mUnk_3e;
+                    a0->mUnk_24c8[v7] = ((CCapturePokemon *) v3)->mUnk_24c->mUnk_3e;
                     break;
                 }
             }
@@ -503,7 +492,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6ee8() {
 }
 
 void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
-    struct Unkov003_020d6fdcU *v1;
+    CCapturePokemon *v1;
     s32 v5;
     s32 v4;
     s32 v3;
@@ -514,8 +503,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
         mUnk_24d0[i] = 0;
     }
     b0.func_02012f04(mUnk_2534);
-    for (v1 = (Unkov003_020d6fdcU *) (void *) b0.func_02012f54(); v1 != 0;
-         v1 = (Unkov003_020d6fdcU *) (void *) b0.func_02012f54()) {
+    for (v1 = (CCapturePokemon *) b0.func_02012f54(); v1 != 0;
+         v1 = (CCapturePokemon *) b0.func_02012f54()) {
         v2 = v1->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
             if (v2 == mUnk_24c0[i]) {
