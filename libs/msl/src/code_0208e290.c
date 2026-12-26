@@ -1,4 +1,7 @@
 #include "code_0208e290.h"
+#include "types.h"
+#include "code_0208e2f0.h"
+#include "code_0208e2dc.h"
 
 void *memmove(void *dst, const void *src, u32 count) {
     s8 *dstBytes;
@@ -40,4 +43,9 @@ void *memmove(void *dst, const void *src, u32 count) {
         *dstEnd = backByte;
     } while (remaining != 0);
     return dstStart;
+}
+
+void *memset(void *dst, s32 fillByte, s32 count) {
+    FillBytes(dst, fillByte, count);
+    return dst;
 }

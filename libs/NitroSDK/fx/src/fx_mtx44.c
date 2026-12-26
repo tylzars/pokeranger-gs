@@ -1,5 +1,7 @@
 #include "fx_mtx44.h"
 #include "fx_cp.h"
+#include "code_0207233c.h"
+#include "code_020724c8.h"
 
 s32 FX_Div(s32 numer, s32 denom);
 
@@ -76,4 +78,14 @@ void MTX_OrthoW(fx32 t, fx32 b, fx32 l, fx32 r, fx32 n, fx32 f, fx32 scale, MtxF
     mtx->_[12] = FX_Mul32x64c(-(r + l), widthInv);
     mtx->_[13] = FX_Mul32x64c(-(t + b), heightInv);
     mtx->_[14] = FX_Mul32x64c(f + n, depthInv);
+}
+
+s32 FX_Div(s32 numer, s32 denom) {
+    FX_DivAsync(numer, denom);
+    return FX_GetDivResult();
+}
+
+s32 FX_Inv(s32 denom) {
+    FX_InvAsync(denom);
+    return FX_GetDivResult();
 }

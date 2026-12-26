@@ -4,6 +4,14 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_02274d3c_types.h"
+#include "code_0229ef48.h"
+#include "code_02079d64.h"
+#include "code_0229ddb4.h"
+#include "code_0229f1ec.h"
+#include "code_0229f290.h"
+#include "tcp_ip_stack.h"
+#include "code_02076f40.h"
+#include "code_0229f740.h"
 
 s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
 s32 OS_TryLockMutex(OSMutex *a0);
@@ -155,4 +163,163 @@ s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
         freeSize += ringSize;
     }
     return freeSize;
+}
+
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0);
+s32 CPS_SocGetEport(void);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+
+s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringIn, u16 remotePort, u32 remoteIp,
+                           s32 isBlocking) {
+    SOCLiSocketSendCommandPipe *outPipe = socket->mSendBlock;
+    SOCLiCommandWrite *writePacket;
+    u8 *ringStart;
+    s32 ringSize;
+    s32 ringEnd;
+    u16 savedBufferIn;
+    writePacket = (SOCLiCommandWrite *) SOCLi_CreateCommandPacket(SOCLi_WriteCallBack, outPipe->mExeSocket, isBlocking);
+    if (writePacket == NULL) {
+        return -33;
+    }
+    if ((isBlocking & 1) != 0 && socket->mFlagMode != SOCKET_MODE_DATAGRAM_RECEIVE) {
+        writePacket->mFlagBlock = 3;
+    } else {
+        writePacket->mFlagBlock = 0;
+    }
+    ringStart = outPipe->mBufferArea.mStart;
+    ringSize = outPipe->mBufferArea.mSize;
+    ringEnd = ringIn + length;
+    if (ringEnd < ringSize) {
+        writePacket->mBuffer1 = ringStart + ringIn;
+        writePacket->mBuffer1Len = length;
+        writePacket->mBuffer2 = 0;
+        ringIn = ringEnd;
+        writePacket->mBuffer2Len = 0;
+    } else {
+        writePacket->mBuffer1 = ringStart + ringIn;
+        writePacket->mBuffer1Len = ringSize - ringIn;
+        writePacket->mBuffer2 = ringStart;
+        ringIn = length - writePacket->mBuffer1Len;
+        writePacket->mBuffer2Len = ringIn;
+        MI_CpuCopy8(buffer + writePacket->mBuffer1Len, writePacket->mBuffer2, ringIn);
+    }
+    MI_CpuCopy8(buffer, writePacket->mBuffer1, writePacket->mBuffer1Len);
+    savedBufferIn = outPipe->mBufferIn;
+    writePacket->mWriteBufferAfter = ringIn;
+    outPipe->mBufferIn = writePacket->mWriteBufferAfter;
+    if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
+        if (socket->mLocalPort == 0) {
+            socket->mLocalPort = CPS_SocGetEport();
+            socket->mCps.mLocalPort = socket->mLocalPort;
+        }
+        writePacket->mLocalPort = socket->mLocalPort;
+        if (socket->mRemoteIp == 0 || remoteIp != 0) {
+            writePacket->mRemoteIp = remoteIp;
+            writePacket->mRemotePort = remotePort;
+        } else {
+            writePacket->mRemoteIp = socket->mRemoteIp;
+            writePacket->mRemotePort = socket->mRemotePort;
+        }
+    } else {
+        writePacket->mRemoteIp = 0;
+    }
+    if (SOCLi_ExecCommandPacketInSendPipe(outPipe->mExeSocket, writePacket) != 0) {
+        length = 0;
+        outPipe->mBufferIn = savedBufferIn;
+    }
+    return length;
+}
+
+void CPS_TcpClose(void);
+
+static inline s32 SOCLi_WriteCallBack_inline(SOCLSocket *a0) {
+    BOOL v1 = TRUE;
+    if (a0->mFlagMode != 0 && a0->mFlagMode != 4) {
+        v1 = FALSE;
+    }
+    return v1;
+}
+
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0) {
+    SOCLiCommandWrite *v1 = (SOCLiCommandWrite *) a0;
+    SOCLSocket *v2 = v1->mSocket;
+    SOCLiSocketSendCommandPipe *v8 = v2->mSendBlock;
+    s32 v3;
+    u8 *v4;
+    s32 v5 = 0;
+    s32 v6;
+    s32 v7;
+    if (SOCLi_WriteCallBack_inline(v2) == 0 || (v2->mStatusFlags & 4) != 0) {
+        if (v1->mRemoteIp != 0) {
+            CPS_SocBind(v1->mLocalPort, v1->mRemotePort, v1->mRemoteIp);
+        }
+        if (SOCLi_WriteCallBack_inline(v2) != 0) {
+            v3 = 0x36;
+        } else {
+            v3 = 0x2a;
+        }
+        v4 = v2->mCps.mSendBuffer.mStart + v3;
+        if (v2->mFlagMode == 0 || v2->mFlagMode == 4) {
+            v6 = ((s32(*)(s32)) RoundSendSizeToMss)(v2->mCps.mSendBuffer.mSize - v3);
+        } else {
+            v6 = v2->mCps.mSendBuffer.mSize - v3;
+        }
+        for (;;) {
+            v7 = SOCLi_MemCpy(v4, v6, v1);
+            if (v7 <= 0) {
+                break;
+            }
+            v7 = CPS_SocWrite(v4, v7);
+            if (v7 <= 0) {
+                if (SOCLi_WriteCallBack_inline(v2) != 0) {
+                    v2->mStatusFlags &= ~0xe;
+                    v2->mStatusFlags |= 0x80;
+                    ((void (*)(void)) CPS_TcpClose)();
+                }
+                v5 = -76;
+                break;
+            }
+            v5 += v7;
+        }
+    } else {
+        v5 = -76;
+    }
+    v8->mBufferOut = v1->mWriteBufferAfter;
+    ((void (*)(OSThreadQueue *)) OS_WakeupThread)((OSThreadQueue *) &v8->mBufferWaitingHead);
+    return v5;
+}
+
+CPSConfig SOCLiCPSConfig;
+
+s32 RoundSendSizeToMss(s32 capacity) {
+    CPSSoc *soc = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
+    u32 interruptState;
+    s32 segmentPairSize;
+    s32 v4;
+    s32 remoteWindow;
+    interruptState = OS_DisableInterrupts();
+    if (soc != NULL) {
+        if ((v4 = soc->mRemoteMss) != 0 && (remoteWindow = soc->mRemoteWin) != 0) {
+            s32 myMss = SOCLiCPSConfig.mMyMss;
+            if (v4 > remoteWindow) {
+                v4 = remoteWindow;
+            }
+            if (v4 > myMss) {
+                v4 = myMss;
+            }
+            segmentPairSize = v4 * 2;
+        } else {
+            segmentPairSize = SOCLiCPSConfig.mMyMss * 2;
+        }
+    } else {
+        segmentPairSize = SOCLiCPSConfig.mMyMss * 2;
+    }
+    OS_RestoreInterrupts(interruptState);
+    if (segmentPairSize > 0) {
+        v4 = capacity / segmentPairSize;
+        if (v4 > 0) {
+            return segmentPairSize * v4;
+        }
+    }
+    return capacity;
 }

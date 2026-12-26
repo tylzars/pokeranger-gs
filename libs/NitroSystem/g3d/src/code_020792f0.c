@@ -1,6 +1,9 @@
 #include "code_020792f0.h"
 #include "registers.h"
 #include "code_02078944.h"
+#include "types.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "code_02077a90.h"
 
 vu64 gTickOverflowCount;
 
@@ -22,4 +25,11 @@ void OS_GetLowEntropyData(void *a0) {
     v5->mUnk_14 = (v2->mMicSamplingData << 0x10) ^ v2->mMicLastAddress;
     v5->mUnk_18 = (v2->mTouchPanel[0] << 0x10) | v2->mTouchPanel[1];
     v5->mUnk_1c = reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY | (v2->mUnk_398 << 0x10);
+}
+
+void OS_Terminate(void) {
+    while (1) {
+        OS_DisableInterrupts();
+        OS_Halt();
+    }
 }

@@ -1,5 +1,11 @@
 #include "types.h"
 #include "code_022a5cd0.h"
+#include "code_022a5054.h"
+#include "code_022a5d60.h"
+#include "code_022a5554.h"
+#include "code_02079d64.h"
+#include "code_0208e2f0.h"
+#include "tcp_ip_stack.h"
 
 s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
     s32 textPartLength;
@@ -24,4 +30,108 @@ s32 CompareTextWithWildcard(s8 *text, s8 *pattern) {
         }
         text += textPartLength - patternPartLength;
     }
+}
+
+s32 ComputeParsedItemCheckFlags(struct HttpsState *a0);
+s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
+RTCResult RTC_GetDate(RTCDate *date);
+s32 CompareTextWithWildcard(s8 *a0, s8 *a1);
+
+void ParseAndCheckItemListMessage(HttpsState *httpsState, u8 *cursor) {
+    s32 v2;
+    s32 parseMode;
+    s32 resultCode;
+    s32 itemLength;
+    u32 flags;
+    s32 remainingLength;
+    s32 itemIndex;
+    u8 *nextItem;
+    RTCDate date;
+
+    remainingLength = (((cursor[0] << 8) + cursor[1]) << 8) + cursor[2];
+    cursor += 3;
+    httpsState->mTaggedItemPrefixIndex = -1;
+    RTC_GetDate(&date);
+    httpsState->mCurrentDate = date.day + (((date.year + 0x7d0) << 0x10) + (date.month << 8));
+    httpsState->mCommaSeparatedText[0] = 0;
+    httpsState->mFirstValueLength = httpsState->mSecondValueLength = 0;
+    parseMode = 0;
+    itemIndex = parseMode;
+    for (;;) {
+        itemLength = (((cursor[0] << 8) + cursor[1]) << 8) + cursor[2];
+        cursor += 3;
+        remainingLength -= itemLength + 3;
+        httpsState->mDigestKind = -1;
+        httpsState->mCaptureValues = 0;
+        httpsState->mDatesSeen = 0;
+        httpsState->mDateInRange = 0;
+        httpsState->mCommaSeparatedText[0] = 0;
+        httpsState->mAuthorityName[0] = 0;
+        httpsState->mHostPattern[0] = 0;
+        httpsState->mItemBytes = cursor;
+        httpsState->mItemLength = itemLength;
+        if (ParseTaggedItem(httpsState, &cursor, 0, 0, parseMode) != 0 || httpsState->mFirstValueLength < 0x33 ||
+            httpsState->mSecondValueLength == 0) {
+            httpsState->mSetupState = 9;
+            return;
+        }
+        flags = ComputeParsedItemCheckFlags(httpsState);
+        if (itemIndex == 0 && httpsState->mHost != 0 &&
+            CompareTextWithWildcard(httpsState->mHost, httpsState->mHostPattern) != 0) {
+            flags |= 0x4000;
+        }
+        resultCode = flags & 0xff;
+        if (resultCode == 1 && remainingLength != 0) {
+            nextItem = cursor + 3;
+            httpsState->mCaptureValues = 0;
+            if (ParseTaggedItem(httpsState, &nextItem, 0, 0, 2) != FALSE) {
+                httpsState->mSetupState = 9;
+                return;
+            }
+            flags = (flags & ~0xff) | CheckTransformedBytesHoldPaddedDigest(httpsState, &httpsState->mItemRecord);
+        }
+        if (httpsState->mCheckFlagsCallback != 0) {
+            flags = httpsState->mCheckFlagsCallback(flags, httpsState, itemIndex);
+        }
+        itemIndex++;
+        if (resultCode != 0 && flags == 0 && remainingLength != 0) {
+            parseMode = 1;
+            continue;
+        }
+        break;
+    }
+    if (flags == 0) {
+        httpsState->mSetupState = 3;
+    } else {
+        httpsState->mSetupState = 9;
+    }
+}
+
+void ParseAnswerMessage(HttpsState *httpsState, u8 *cursor) {
+    u8 idLength;
+    u8 reusedEntry;
+    u8 *v3;
+
+    MI_CpuCopy8(cursor + 2, httpsState->mAnswerBlock, 0x20);
+    reusedEntry = httpsState->mReusedEntry;
+    v3 = cursor + 0x22;
+    cursor = (u8 *) cursor + 0x23;
+    idLength = *v3;
+    if (reusedEntry != 0 && idLength == 0x20 && memcmp(httpsState->mDerivedBytes, cursor, 0x20) == 0) {
+        httpsState->mAnswerMatchedEntry = 1;
+    } else {
+        if (reusedEntry != 0) {
+            InvalidateHttpsEntry(httpsState);
+        }
+        if (idLength == 0) {
+            httpsState->mReusedEntry = 0;
+        } else {
+            MI_CpuCopy8(cursor, httpsState->mDerivedBytes, 0x20);
+            httpsState->mReusedEntry = 1;
+        }
+        httpsState->mAnswerMatchedEntry = 0;
+    }
+    v3 = cursor + idLength;
+    httpsState->mCommonValue = (v3[0] << 8) + v3[1];
+    httpsState->mSetupState = 2;
 }

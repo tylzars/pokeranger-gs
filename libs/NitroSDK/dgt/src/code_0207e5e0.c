@@ -1,6 +1,9 @@
 #include "code_0207e5e0.h"
 #include "code_02079d64.h"
 #include "mi_memory.h"
+#include "types.h"
+#include "code_0207e9c4.h"
+#include "code_0207e930.h"
 
 extern struct Unk0207e5e0 data_020a9a04;
 
@@ -130,4 +133,69 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     digest[0x13] = stateWord4;
     ctx->mBufferLen = 0;
     MIi_CpuClear32(0, &ctx, 4);
+}
+
+extern const struct Unk0207e9c4 data_020a18f4[3];
+
+const struct Unk0207e9c4 data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
+
+void DGT_Hash2CalcHmac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    struct Unk0207e9c4B *v1;
+    u8 sp38[104];
+    u8 sp24[20];
+    struct Unk0207e9c4B sp8;
+
+    v1 = &sp8;
+    v1->mDigestLength = data_020a18f4[0];
+    sp8.mDigestLength.mContext = sp38;
+    sp8.mDigestLength.mDigestBuffer = sp24;
+    sp8.mDigestLength.mReset = (void (*)(void *)) DGT_Hash2Reset;
+    sp8.mDigestLength.mSetSource = (void (*)(void *, const void *, s32)) DGT_Hash2SetSource;
+    sp8.mDigestLength.mGetDigest = (void (*)(void *, void *)) DGT_Hash2GetDigest;
+    ComputeHmac((void *) a0, (const void *) a1, a2, (const u8 *) a3, a4, v1);
+}
+
+void ComputeHmac(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, struct Unk0207e9c4B *a5) {
+    s32 v1;
+    const u8 *v2;
+    s32 v3;
+    u8 b128[64];
+    u8 b64[64];
+    u8 b0[64];
+
+    v1 = a4;
+    v2 = a3;
+    if (a0 == 0 || a1 == 0 || a2 == 0 || v2 == 0 || v1 == 0 || a5 == 0) {
+        return;
+    }
+    if (v1 > a5->mDigestLength.mBlockLength) {
+        a5->mDigestLength.mReset(a5->mDigestLength.mContext);
+        a5->mDigestLength.mSetSource(a5->mDigestLength.mContext, v2, v1);
+        a5->mDigestLength.mGetDigest(a5->mDigestLength.mContext, b128);
+        v1 = a5->mDigestLength.mDigestLength;
+        v2 = b128;
+    }
+    for (v3 = 0; v3 < v1; v3++) {
+        b64[v3] = v2[v3] ^ 0x36;
+    }
+    for (; v3 < a5->mDigestLength.mBlockLength; v3++) {
+        b64[v3] = 0x36;
+    }
+    a5->mDigestLength.mReset(a5->mDigestLength.mContext);
+    a5->mDigestLength.mSetSource(a5->mDigestLength.mContext, b64, a5->mDigestLength.mBlockLength);
+    a5->mDigestLength.mSetSource(a5->mDigestLength.mContext, a1, a2);
+    a5->mDigestLength.mGetDigest(a5->mDigestLength.mContext, a5->mDigestLength.mDigestBuffer);
+    for (v3 = 0; v3 < v1; v3++) {
+        b0[v3] = v2[v3] ^ 0x5c;
+    }
+    for (; v3 < a5->mDigestLength.mBlockLength; v3++) {
+        b0[v3] = 0x5c;
+    }
+    a5->mDigestLength.mReset(a5->mDigestLength.mContext);
+    a5->mDigestLength.mSetSource(a5->mDigestLength.mContext, b0, a5->mDigestLength.mBlockLength);
+    a5->mDigestLength.mSetSource(a5->mDigestLength.mContext, a5->mDigestLength.mDigestBuffer,
+                                 a5->mDigestLength.mDigestLength);
+    a5->mDigestLength.mGetDigest(a5->mDigestLength.mContext, a0);
 }

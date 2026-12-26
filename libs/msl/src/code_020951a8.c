@@ -1,7 +1,7 @@
+#include "code_020951a8.h"
 #include "types.h"
 #include "code_0208da10.h"
 #include "code_02095268.h"
-#include "code_020951a8.h"
 
 void func_020951a8(void) {}
 
@@ -60,3 +60,7 @@ void CallTerminateHandlerWrapper(void) {
 }
 
 struct Unk02095268 data_020aa07c = {(s32(*)(...)) DefaultTerminateHandler, (s32(*)(...)) CallTerminateHandlerWrapper};
+
+s32 CallTerminateHandler(void) {
+    return data_020aa07c.mTerminateHandler();
+}

@@ -9,6 +9,8 @@
 #include "code_0207aaf8.h"
 #include "code_0207b2f4.h"
 #include "sound_fader.h"
+#include "code_0206cfc4.h"
+#include "code_0206d05c.h"
 
 const s16 data_020a0ebc[896] = {
     -32768, -421,   -361,   -325,   -300,   -281,   -265,   -252,   -240,   -230,   -221,   -212,   -205,   -198,
@@ -118,4 +120,42 @@ void NNSi_SndPlayerMain(void) {
             seq->mPrepareFlag = 0;
         }
     }
+}
+
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+extern NNSSndPlayer sPlayer[32];
+
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority) {
+    NNSSndPlayer *playerSlot;
+    NNSSndSeqPlayer *lowestSeq;
+    s32 lowestPrio;
+    NNSSndSeqPlayer *seqPlayer;
+
+    playerSlot = &sPlayer[index];
+    if (handle->mPlayer != 0) {
+        NNS_SndHandleReleaseSeq(handle);
+    }
+    if (playerSlot->mPlayerList.mCount >= playerSlot->mPlayableSeqCount) {
+        lowestSeq = NNS_FndGetNextListObject(&playerSlot->mPlayerList, 0);
+        if (lowestSeq == 0) {
+            return 0;
+        }
+        lowestPrio = lowestSeq->mPrio;
+        if (priority < lowestPrio) {
+            return 0;
+        }
+        ForceStopSeq(lowestSeq);
+    }
+    seqPlayer = AllocSeqPlayer(priority);
+    if (seqPlayer == 0) {
+        return 0;
+    }
+    InsertPlayerList(playerSlot, seqPlayer);
+    seqPlayer->mHandle = handle;
+    handle->mPlayer = seqPlayer;
+    return seqPlayer;
+}
+
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq) {
+    ShutdownPlayer(seq);
 }
