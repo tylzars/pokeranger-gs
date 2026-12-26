@@ -148,25 +148,7 @@ struct ScriptBlock *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
     return func_02021700((CScriptData *) v2->mUnk_04);
 }
 
-void CFieldWildPokemonManage::func_v3() {
-    u32 v1;
-    CFieldWildPokemon *v2;
-
-    CFieldActorManage::func_v3();
-    if (!mUnk_08) {
-        return;
-    }
-    v1 = 0;
-    for (; v1 < mUnk_04; v1++) {
-        v2 = (CFieldWildPokemon *) mUnk_08[v1];
-        if (v2 && v2->mUnk_04_0 != 0) {
-            v2->mUnk_c08.func_v12();
-        }
-    }
-}
-
 static inline s32 func_ov002_020fffb4_inline(s32 a) {
     return !a;
 }
 
-CFieldWildPokemonManage data_ov002_0212992c;

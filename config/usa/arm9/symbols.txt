@@ -2393,7 +2393,7 @@ _ZN18UnkStruct_020bcf5c13func_0204b9b4Ei kind:function(arm,size=0x90) addr:0x020
 _ZN18UnkStruct_020bcf5cD1Ev kind:function(arm,size=0x14) addr:0x0204ba44
 _ZN10CCommuIconC1Ev kind:function(arm,size=0x30) addr:0x0204ba58
 _ZN10CCommuIconD1Ev kind:function(arm,size=0x64) addr:0x0204ba88
-_ZN10CCommuIcon13func_0204baecEP18UnkStruct_020dad98 kind:function(arm,size=0x14) addr:0x0204baec
+_ZN10CCommuIcon13func_0204baecEP30CFieldStationedActorDataManage kind:function(arm,size=0x14) addr:0x0204baec
 _ZN10CCommuIcon13func_0204bb00Eii kind:function(arm,size=0x14) addr:0x0204bb00
 _ZN10CCommuIcon13func_0204bb14Ev kind:function(arm,size=0x48) addr:0x0204bb14
 _ZN10CCommuIcon13func_0204bb5cEv kind:function(arm,size=0x98) addr:0x0204bb5c
@@ -2736,7 +2736,7 @@ _ZN12CPlayerGaugeC2Ev kind:function(arm,size=0x394) addr:0x02057b0c
 _ZN18UnkStruct_0205aec4D1Ev kind:function(arm,size=0x28) addr:0x02057ea0
 _ZN12CPlayerGaugeC1Ev kind:function(arm,size=0x394) addr:0x02057ec8
 _ZN12CPlayerGaugeD1Ev kind:function(arm,size=0xa4) addr:0x0205825c
-_ZN12CPlayerGauge13func_02058300EiP18UnkStruct_020dad98i kind:function(arm,size=0x284) addr:0x02058300
+_ZN12CPlayerGauge13func_02058300EiP30CFieldStationedActorDataManagei kind:function(arm,size=0x284) addr:0x02058300
 _ZN12CPlayerGauge13func_02058584Ev kind:function(arm,size=0x144) addr:0x02058584
 _ZN12CPlayerGauge13func_020586c8Ev kind:function(arm,size=0x78) addr:0x020586c8
 _ZN12CPlayerGauge13func_02058740Ev kind:function(arm,size=0x138) addr:0x02058740
@@ -5231,12 +5231,12 @@ _ZTI15CEnvEffectStorm kind:data(any) addr:0x020a33b4 weak
 _ZTS15CEnvEffectStorm kind:data(byte[18]) addr:0x020a33c0 weak
 _ZTV15CEnvEffectStorm kind:data(any) addr:0x020a33d4
 _ZTI19CEnvEffectEncounter kind:data(any) addr:0x020a3448 weak
-_ZTS19CEnvEffectEncounter kind:data(any) addr:0x020a3454 weak
+_ZTS19CEnvEffectEncounter kind:data(byte[22]) addr:0x020a3454 weak
 _ZTV19CEnvEffectEncounter kind:data(any) addr:0x020a346c
 _ZTI19CEnvEffMassPrimBase kind:data(any) addr:0x020a34e0 weak
 _ZTI19CEnvEffectLenzFlare kind:data(any) addr:0x020a34ec weak
-_ZTS19CEnvEffMassPrimBase kind:data(any) addr:0x020a34f8 weak
-_ZTS19CEnvEffectLenzFlare kind:data(any) addr:0x020a3510 weak
+_ZTS19CEnvEffMassPrimBase kind:data(byte[22]) addr:0x020a34f8 weak
+_ZTS19CEnvEffectLenzFlare kind:data(byte[22]) addr:0x020a3510 weak
 _ZTV19CEnvEffectLenzFlare kind:data(any) addr:0x020a3528
 _ZTI14CEnvEffectRain kind:data(any) addr:0x020a35a8 weak
 _ZTS14CEnvEffectRain kind:data(byte[17]) addr:0x020a35b4 weak
@@ -5271,10 +5271,10 @@ _ZTI20CEnvEffectFilterBase kind:data(any) addr:0x020a3b4c
 _ZTS20CEnvEffectFilterBase kind:data(any) addr:0x020a3b58
 _ZTV20CEnvEffectFilterBase kind:data(any) addr:0x020a3b70
 _ZTI16CEnvEffectFilter kind:data(any) addr:0x020a3bec
-_ZTS16CEnvEffectFilter kind:data(any) addr:0x020a3bf8
+_ZTS16CEnvEffectFilter kind:data(byte[19]) addr:0x020a3bf8
 _ZTV16CEnvEffectFilter kind:data(any) addr:0x020a3c0c
 _ZTI14CEnvEffectSpot kind:data(any) addr:0x020a3c88
-_ZTS14CEnvEffectSpot kind:data(any) addr:0x020a3c94
+_ZTS14CEnvEffectSpot kind:data(byte[17]) addr:0x020a3c94
 _ZTV14CEnvEffectSpot kind:data(any) addr:0x020a3ca8
 _ZTI14CEnvEffectSnow kind:data(any) addr:0x020a3d1c weak
 _ZTS14CEnvEffectSnow kind:data(byte[17]) addr:0x020a3d28 weak
@@ -5815,10 +5815,10 @@ data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss(size=0x1c) addr:0x020aa0a0
 @2198 kind:bss addr:0x020aa0bc local
 data_020aa0c8 kind:bss(size=0x20) addr:0x020aa0c8
-@128 kind:bss addr:0x020aa0e8 local
+@2286 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss(size=0x98) addr:0x020aa0f4
 data_020aa18c kind:bss addr:0x020aa18c
-@2530 kind:bss addr:0x020aa190 local
+@2506 kind:bss addr:0x020aa190 local
 gGameData kind:bss(size=0x128) addr:0x020aa19c
 gEventFlags kind:bss addr:0x020aa2c4
 @1622 kind:bss(size=0xc) addr:0x020aa2c8 local

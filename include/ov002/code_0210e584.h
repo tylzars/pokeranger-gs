@@ -18,10 +18,10 @@ struct Unkov002_02114490Z {
 };
 
 extern class CCommuFieldState data_ov002_0212c4f4;
-extern class Unkov002_02110f8c data_ov002_0212c858;
-extern class Unkov002_02111268 data_ov002_0212c878;
-extern class Unkov002_02111648 data_ov002_0212c89c;
-extern class Unkov002_021119a8 data_ov002_0212c8c0;
+extern class CCommuFieldMapJumpState data_ov002_0212c858;
+extern class CCommuFieldClearState data_ov002_0212c878;
+extern class CCommuFieldGameOverState data_ov002_0212c89c;
+extern class CCommuFieldToCaptureState data_ov002_0212c8c0;
 extern class CCommuFieldAreaChangeState data_ov002_0212c8e0;
 extern class CCommuFieldTargetClearState data_ov002_0212c988;
 extern class CCommuFieldAuthoringEventState data_ov002_0212cc78;

@@ -91,6 +91,8 @@
 #include "fixed_arctangent.h"
 #include "ov003/code_021198c8.h"
 
+Unkov003_020dcb38 data_ov003_0211e538;
+
 const s16 data_ov003_021195e0[4] = {1, 20, 180, 50};
 
 const struct Unkov003_021195e8 data_ov003_021195e8[4] = {

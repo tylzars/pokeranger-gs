@@ -103,8 +103,6 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
 
 void CFieldToGameOverState::func_v3() {}
 
-Unkov002_020e8ef8::Unkov002_020e8ef8() : mUnk_00(0) {}
-
 struct Unkov002_020e8f30B {
     /* 00 */ struct Unkov002_020e8f30C *mUnk_00;
     /* 04 */ u8 pad_04[0x28];
@@ -120,19 +118,4 @@ struct Unkov002_020e8f30C {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0) {
-    s32 v2;
-    struct Unkov002_020e8f30B *v3;
-
-    struct Unkov002_020e8f30B *v1 = &a0->mUnk_04;
-    v2 = 0;
-    do {
-        if ((a0->mUnk_00 & (1 << v2)) != 0) {
-            v3 = v1;
-            ((CFieldPokemonState *) v3)->func_v2();
-        }
-        v2++;
-        v1++;
-    } while (v2 < 0x20);
-    a0->mUnk_00 = 0;
-}
+CFieldToGameOverState data_ov002_02129244;

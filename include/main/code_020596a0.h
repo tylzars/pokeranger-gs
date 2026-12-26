@@ -4,7 +4,7 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct UnkStruct_020dad98;
+class CFieldStationedActorDataManage;
 
 class UnkStruct_020596a0B {
 public:
@@ -50,7 +50,7 @@ struct CPlayerGauge {
     void func_020594f0(s32 a);
     void func_020595a0(s32 a);
     void func_0205aa00();
-    void func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c);
+    void func_02058300(s32 a, class CFieldStationedActorDataManage *b, s32 c);
     void func_020586c8();
     void func_02059f14();
     void func_0205a2a8(s32 a, s32 b);

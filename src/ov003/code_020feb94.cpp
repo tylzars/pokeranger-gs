@@ -146,7 +146,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     mUnk_204 = new CCommuIcon;
-    ((CCommuIcon *) mUnk_204)->func_0204baec((struct UnkStruct_020dad98 *) &data_ov003_0211e4dc);
+    ((CCommuIcon *) mUnk_204)->func_0204baec((class CFieldStationedActorDataManage *) &data_ov003_0211e4dc);
     mUnk_204->func_0204bbf4();
     mUnk_204->func_0204bb5c();
     mUnk_21c = 1;

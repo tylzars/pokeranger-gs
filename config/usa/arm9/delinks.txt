@@ -56,7 +56,14 @@ src/main/code_020011e4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02001420.cpp:
-    .text       start:0x02001420 end:0x02001de8
+    .text       start:0x02001420 end:0x020014bc
+    .init       start:0x02095a58 end:0x02095a84
+    .ctor       start:0x020a1b74 end:0x020a1b78
+    .bss        start:0x020aa0e8 end:0x020aa18c
+
+// provisional: file name and boundaries
+src/main/code_020014bc.cpp:
+    .text       start:0x020014bc end:0x02001de8
     .init       start:0x02095a84 end:0x02095ab0
     .ctor       start:0x020a1b78 end:0x020a1b7c
     .data       start:0x020a1d40 end:0x020a1e1c
@@ -465,9 +472,14 @@ src/main/code_0202aa74.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0202b3ec.cpp:
-    .text       start:0x0202b3ec end:0x0202cce0
+    .text       start:0x0202b3ec end:0x0202bd88
+    .data       start:0x020a3448 end:0x020a34e0
+
+// provisional: file name and boundaries
+src/main/code_0202bd88.cpp:
+    .text       start:0x0202bd88 end:0x0202cce0
     .rodata     start:0x0209be50 end:0x0209bf68
-    .data       start:0x020a3448 end:0x020a35a8
+    .data       start:0x020a34e0 end:0x020a35a8
 
 // provisional: file name and boundaries
 src/main/code_0202cce0.cpp:
@@ -525,9 +537,20 @@ src/main/code_0203271c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02033348.cpp:
-    .text       start:0x02033348 end:0x02034a9c
-    .rodata     start:0x0209c0dc end:0x0209c130
-    .data       start:0x020a3ab4 end:0x020a3d1c
+    .text       start:0x02033348 end:0x0203408c
+    .rodata     start:0x0209c0dc end:0x0209c108
+    .data       start:0x020a3ab4 end:0x020a3bec
+
+// provisional: file name and boundaries
+src/main/code_0203408c.cpp:
+    .text       start:0x0203408c end:0x020342e0
+    .rodata     start:0x0209c108 end:0x0209c130
+    .data       start:0x020a3bec end:0x020a3c88
+
+// provisional: file name and boundaries
+src/main/code_020342e0.cpp:
+    .text       start:0x020342e0 end:0x02034a9c
+    .data       start:0x020a3c88 end:0x020a3d1c
 
 // provisional: file name and boundaries
 src/main/code_02034a9c.cpp:
@@ -1012,15 +1035,15 @@ src/main/code_020620e8.cpp:
 src/main/code_02062d28.cpp:
     .text       start:0x02062d28 end:0x02063a30
     .rodata     start:0x0209c8f0 end:0x0209c900
+    .init       start:0x020966bc end:0x020966e8
+    .ctor       start:0x020a1c40 end:0x020a1c44
     .data       start:0x020a9324 end:0x020a9370
+    .bss        start:0x020c159c end:0x020c1c68
 
 // provisional: file name and boundaries
 src/main/code_02063a30.cpp:
     .text       start:0x02063a30 end:0x020644a8
-    .init       start:0x020966bc end:0x020966e8
-    .ctor       start:0x020a1c40 end:0x020a1c44
     .data       start:0x020a9370 end:0x020a9418
-    .bss        start:0x020c159c end:0x020c1c68
 
 // provisional: file name and boundaries
 src/main/code_020644a8.cpp:
@@ -3103,12 +3126,6 @@ libs/msl/src/exception_rethrow.s:
 // provisional: file name and boundaries
 src/main/code_02095618.cpp:
     .text       start:0x02095618 end:0x02095624
-
-// provisional: file name and boundaries
-src/main/code_02095a58.cpp:
-    .init       start:0x02095a58 end:0x02095a84
-    .ctor       start:0x020a1b74 end:0x020a1b78
-    .bss        start:0x020aa0e8 end:0x020aa18c
 
 // provisional: file name and boundaries
 src/main/code_02096684.cpp:

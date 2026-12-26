@@ -168,7 +168,7 @@ void CReleaseScene::LoadResource() {
     v6 = data_020bd32c.func_0205c3a4_inline4();
     v7 = data_020bd32c.func_0205d7a0();
     func_02057a94(0);
-    data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) &mUnk_257c, 0);
+    data_020bd31c->func_02058300(0, (class CFieldStationedActorDataManage *) &mUnk_257c, 0);
     data_020bd31c->func_020586c8();
     data_020bd31c->func_0205a2a8(v6, 0);
     data_020bd31c->func_ov002_020d4140_inline(v7);

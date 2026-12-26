@@ -132,7 +132,6 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
-CFieldEventActorManage data_ov002_02126138;
 
 void CFieldContext::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
@@ -527,7 +526,6 @@ void CFieldContext::func_ov002_020d5170(s32 a1) {
     func_ov002_020ecd9c((struct Unkov002_020ecd9cX *) &data_ov002_021298dc, (this));
 }
 
-
 static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     BOOL ret = TRUE;
     if (a->func_v11(-1)->mUnk_7f4 != 6 && a->func_v11(-1)->mUnk_7f4 != 3) {
@@ -535,6 +533,16 @@ static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     }
     return ret;
 }
+
+struct UnkS32x2 data_ov002_02120bdc[13] = {
+    {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
+    {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
+};
+
+struct UnkS32x2 data_ov002_02120b8c[10] = {
+    {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
+    {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
+};
 
 void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     if (mUnk_1f14 == 0x16) {
@@ -2004,7 +2012,6 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
     func_ov002_020d7fd4();
 }
 
-
 void *CFieldContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
@@ -2792,14 +2799,6 @@ CFieldActor *CFieldContext::func_ov002_020da1b0(s32 a1) {
     return (CFieldActor *) (v1 != 0 ? v1 + a1 * 0xa28 : 0);
 }
 
-struct UnkS32x2 data_ov002_02120b8c[10] = {
-    {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
-    {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
-};
-struct UnkS32x2 data_ov002_02120bdc[13] = {
-    {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
-    {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
-};
 struct UnkS32x2 *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
 
 const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
@@ -2920,6 +2919,7 @@ s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1) {
     }
     return 0;
 }
+
 #pragma opt_common_subs reset
 
 CTextureVramBlock *CFieldContext::func_ov002_020da3d8() {
@@ -3185,7 +3185,7 @@ void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
 
 extern const s32 data_ov002_0211fa30[];
 
-void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
+void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
     u32 v1;
     u32 v3;
     struct UnkS32x2 *v4;
@@ -3200,20 +3200,14 @@ void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
         return;
     }
     v1 = data_ov002_0211fa30[a1];
-    ((CActorDataManage *) this)->func_0200e4f0(v1 + 0x14);
+    func_0200e4f0(v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = ((CActorDataManage *) this)->func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1,
+        v5 = func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1,
                            data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             mUnk_38 = v5;
         }
     }
-}
-
-CFieldStationedActorDataManage::~CFieldStationedActorDataManage() {}
-
-CActor *CFieldEventActorManage::func_v8() {
-    return new CFieldActor();
 }
 
 s32 func_02012868(...);

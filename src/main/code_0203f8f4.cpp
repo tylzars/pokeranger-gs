@@ -22,6 +22,75 @@
 #include "code_02070dfc.h"
 
 
+struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1) {
+    struct Unk0203fb18Y *v1;
+    s32 v2;
+    struct Unk0203fb18Y *v3;
+    struct Unk0203fb18Y *v4;
+    struct Unk0203fb18Y *v5;
+    struct Unk0203fb18Y *v6;
+    struct Unk0203fb18Y *v7;
+    struct Unk0203fb18Y *v9;
+    struct Unk0203fb18Y *v10;
+    struct Unk0203fb18Y *v11;
+    struct Unk0203fb18Y *v12;
+    s32 b0;
+
+    v1 = 0;
+    if (a1 != 0) {
+        MIi_CpuCopyFast((void *) a1, &b0, 4);
+        v2 = b0;
+        switch (v2) {
+            case 2:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerNpc;
+                v3 = v1;
+                ((CMapPlacementDataLayerNpc *) v3)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 1:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEnemy;
+                v4 = v1;
+                ((CMapPlacementDataLayerEnemy *) v4)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 3:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerObject;
+                v5 = v1;
+                ((CMapPlacementDataLayerObject *) v5)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 4:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEventRect;
+                v6 = v1;
+                ((CMapPlacementDataLayerEventRect *) v6)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 5:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerStartPoint;
+                v7 = v1;
+                ((CMapPlacementDataLayerStartPoint *) v7)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 6:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerRunawayPoint;
+                v9 = v1;
+                ((CMapPlacementDataLayerRunawayPoint *) v9)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 9:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerWallAttribute;
+                v10 = v1;
+                ((CMapPlacementDataLayerWallAttribute *) v10)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 8:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerFloorAttribute;
+                v11 = v1;
+                ((CMapPlacementDataLayerFloorAttribute *) v11)->func_v3((u8 *) (a1 + 4));
+                break;
+            case 0xa:
+                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerShadow;
+                v12 = v1;
+                ((CMapPlacementDataLayerShadow *) v12)->func_v3((u8 *) (a1 + 4));
+                break;
+        }
+    }
+    return v1;
+}
+
 s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
     s32 v1;
     s32 v3;
@@ -104,75 +173,6 @@ void func_0203fa74(struct Unk0203f8f4Z *a0) {
     a0->mUnk_00 = 0;
 }
 
-struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1) {
-    struct Unk0203fb18Y *v1;
-    s32 v2;
-    struct Unk0203fb18Y *v3;
-    struct Unk0203fb18Y *v4;
-    struct Unk0203fb18Y *v5;
-    struct Unk0203fb18Y *v6;
-    struct Unk0203fb18Y *v7;
-    struct Unk0203fb18Y *v9;
-    struct Unk0203fb18Y *v10;
-    struct Unk0203fb18Y *v11;
-    struct Unk0203fb18Y *v12;
-    s32 b0;
-
-    v1 = 0;
-    if (a1 != 0) {
-        MIi_CpuCopyFast((void *) a1, &b0, 4);
-        v2 = b0;
-        switch (v2) {
-            case 2:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerNpc;
-                v3 = v1;
-                ((CMapPlacementDataLayerNpc *) v3)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 1:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEnemy;
-                v4 = v1;
-                ((CMapPlacementDataLayerEnemy *) v4)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 3:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerObject;
-                v5 = v1;
-                ((CMapPlacementDataLayerObject *) v5)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 4:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerEventRect;
-                v6 = v1;
-                ((CMapPlacementDataLayerEventRect *) v6)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 5:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerStartPoint;
-                v7 = v1;
-                ((CMapPlacementDataLayerStartPoint *) v7)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 6:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerRunawayPoint;
-                v9 = v1;
-                ((CMapPlacementDataLayerRunawayPoint *) v9)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 9:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerWallAttribute;
-                v10 = v1;
-                ((CMapPlacementDataLayerWallAttribute *) v10)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 8:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerFloorAttribute;
-                v11 = v1;
-                ((CMapPlacementDataLayerFloorAttribute *) v11)->func_v3((u8 *) (a1 + 4));
-                break;
-            case 0xa:
-                v1 = (struct Unk0203fb18Y *) new CMapPlacementDataLayerShadow;
-                v12 = v1;
-                ((CMapPlacementDataLayerShadow *) v12)->func_v3((u8 *) (a1 + 4));
-                break;
-        }
-    }
-    return v1;
-}
-
 void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1) {
     void *v1;
     s32 v2;
@@ -191,12 +191,6 @@ void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1) {
     return v1;
 }
 
-struct Unk020a483c_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 extern struct Unk020a483c_2 data_020a483c;
 
 struct Unk020a483c_2 **func_0203fe58(struct Unk020a483c_2 **a0) {
@@ -205,6 +199,13 @@ struct Unk020a483c_2 **func_0203fe58(struct Unk020a483c_2 **a0) {
     FreeObject(a0);
     return a0;
 }
+
+struct Unk020a483c_2 {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 (*mUnk_0c)(...);
+    /* 10 */ s32 (*mUnk_10)(...);
+};
+
 
 s32 CMapPlacementDataLayerShadow::func_v0() {
     return 0xa;

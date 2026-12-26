@@ -458,7 +458,7 @@ struct Unkov002_0210e584Z {
 };
 
 s32 data_ov002_0212c5a8;
-extern class Unkov002_02110f8c data_ov002_0212c858;
+extern class CCommuFieldMapJumpState data_ov002_0212c858;
 
 void CCommuContext::func_v5() {
     u32 v1;

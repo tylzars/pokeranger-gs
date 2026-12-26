@@ -154,6 +154,8 @@ struct Unkov003_020d18d8 {
 };
 
 struct Unkov003_0211e134 {
+    Unkov003_0211e134();
+    ~Unkov003_0211e134();
     void func_ov003_020d1be4(s32 a1);
     /* 00 */ struct Unkov003_0211e14c mUnk_00;
     /* 0c */ struct Unkov003_0211e14c mUnk_0c;

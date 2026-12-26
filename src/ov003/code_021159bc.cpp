@@ -217,4 +217,3 @@ void CSkyObjMessage::func_v7() {
     mUnk_224 = mUnk_224 & ~1;
 }
 
-Unkov003_0211617c data_ov003_0212653c;

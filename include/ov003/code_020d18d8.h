@@ -8,15 +8,6 @@
 struct Unkov003_020d2284Z;
 struct Unk01ff8050B;
 struct Unkov003_0211e134;
-struct Unkov003_020d1a44;
-
-struct Unkov003_020d1a44 {
-    Unkov003_020d1a44();
-    ~Unkov003_020d1a44();
-    /* 00 */ u8 pad_00[0xe4];
-    /* e4 */ s32 mUnk_e4;
-    /* e8 */ s32 mUnk_e8;
-};
 
 extern void (*data_020a9498[57])(void);
 extern u8 data_ov003_0211a89c[];

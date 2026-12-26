@@ -31,14 +31,14 @@ class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
-struct UnkStruct_020dad98;
+class CFieldStationedActorDataManage;
 
 class CCommuIcon {
 public:
     CCommuIcon();
     ~CCommuIcon();
     virtual void func_v0(s32 a1);
-    void func_0204baec(struct UnkStruct_020dad98 *a);
+    void func_0204baec(class CFieldStationedActorDataManage *a);
     void func_0204bb00(s32 a, s32 b);
     void func_0204bb14();
     void func_0204bb5c();

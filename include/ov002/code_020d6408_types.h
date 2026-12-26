@@ -98,6 +98,14 @@ public:
     /* 34 */ struct Unk0200ed34 *mUnk_34;
 };
 
+class CFieldStationedActorDataManage : public CActorDataManage {
+public:
+    virtual ~CFieldStationedActorDataManage();
+    void func_ov002_020dad98(s32 a1);
+
+    /* 38 */ Unk02010668 *mUnk_38;
+};
+
 struct UnkStruct_020fb4f0B;
 struct UnkStruct_0200c704;
 struct UnkStruct_020f8854;
@@ -909,12 +917,6 @@ struct Unk020d6408G {
 
 struct Unk020d4140B {
     /* 00 */ s32 mUnk_00[12];
-};
-
-struct UnkStruct_020dad98 {
-    void func_ov002_020dad98(s32 a1);
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ struct Unk02010668 *mUnk_38;
 };
 
 struct Unk020d1cecA {

@@ -386,9 +386,9 @@ _ZTS12CWaterPlayer kind:data(byte[15]) addr:0x020d921c weak
 _ZTV12CWaterPlayer kind:data(any) addr:0x020d922c
 _ZTI19CWaterPlayerControl kind:data(any) addr:0x020d928c weak
 _ZTV19CWaterPlayerControl kind:data(any) addr:0x020d9294
-_ZTS19CWaterPlayerControl kind:data(any) addr:0x020d92a0 weak
+_ZTS19CWaterPlayerControl kind:data(byte[22]) addr:0x020d92a0 weak
 _ZTI11CWaterGauge kind:data(any) addr:0x020d92b8 weak
-_ZTS11CWaterGauge kind:data(any) addr:0x020d92c4 weak
+_ZTS11CWaterGauge kind:data(byte[14]) addr:0x020d92c4 weak
 _ZTV11CWaterGauge kind:data(any) addr:0x020d92d4
 _ZTI21CWaterEnvEffectManage kind:data(any) addr:0x020d92ec weak
 _ZTS21CWaterEnvEffectManage kind:data(any) addr:0x020d92f8 weak
@@ -426,5 +426,5 @@ data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
 @3741 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
-@7296 kind:bss addr:0x020db474 local
+@7063 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480

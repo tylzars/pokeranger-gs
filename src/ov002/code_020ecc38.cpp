@@ -74,3 +74,5 @@ void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
     }
     a0->mUnk_10 = 0;
 }
+
+Unkov002_020ecc38 data_ov002_021298dc;

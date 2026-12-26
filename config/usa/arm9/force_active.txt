@@ -13,7 +13,6 @@ data_ov003_0212588c
 data_ov000_020d1b14
 data_ov023_020daf3c
 data_ov028_020ee9d0
-data_ov002_02126128
 data_ov002_021299a0
 data_ov002_0212c958
 data_ov002_0212ccf8

@@ -52,6 +52,8 @@
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408_types.h"
 
+CFieldToSignState data_ov002_02128fc0;
+
 CFieldToSignState::CFieldToSignState() {}
 
 void CFieldToSignState::func_v0(CFieldContext *param_1) {

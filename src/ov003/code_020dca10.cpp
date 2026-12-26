@@ -392,7 +392,6 @@ struct func_ov003_020dd34c_pair {
     s32 x, y;
 };
 
-Unkov003_020dcb38 data_ov003_0211e538;
 
 struct Unkov003_0211e6a4_2;
 

@@ -179,5 +179,4 @@ struct Unkov002_02111a00Y {
     /* 1f64 */ s32 mUnk_1f64;
 };
 
-void func_ov002_021119a8(void);
 s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1);

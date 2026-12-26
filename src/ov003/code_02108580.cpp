@@ -42,7 +42,6 @@
 #include "gx_inlines.h"
 #include "ov003/code_0211a514.h"
 
-Unk0210bec8 data_ov003_02126308;
 
 s8 data_ov003_0211d098[8] = "descent";
 

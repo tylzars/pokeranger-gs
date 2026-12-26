@@ -162,7 +162,7 @@ CPlayerGauge::~CPlayerGauge() {
 typedef s32 (*FN)(...);
 s32 func_0205b578(...);
 
-void CPlayerGauge::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c) {
+void CPlayerGauge::func_02058300(s32 a, class CFieldStationedActorDataManage *b, s32 c) {
     mUnk_1604 = a;
     mUnk_04 = b;
     mUnk_1638 = 1;

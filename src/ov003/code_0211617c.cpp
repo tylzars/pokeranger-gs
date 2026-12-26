@@ -35,6 +35,8 @@
 #include "ov003/code_02113aec.h"
 #include "g3_inlines.h"
 
+Unkov003_0211617c data_ov003_0212653c;
+
 Unkov003_0211617c::Unkov003_0211617c() {
     mUnk_00 = 0;
     mUnk_04 = 0;

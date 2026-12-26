@@ -9,7 +9,7 @@
 #include "main/code_02013b3c.h"
 
 class CFieldContext;
-struct UnkStruct_020dad98;
+class CFieldStationedActorDataManage;
 struct Unk01ff8050B;
 struct Unkov002_020d94d0;
 struct Unkov002_020db5b4Y;
@@ -17,11 +17,6 @@ struct Unkov002_020db5b4Y;
 class CFieldContextP : public CFieldContext {
 public:
     virtual void *func_v14(s32 a1);
-};
-
-class CFieldStationedActorDataManage : public CActorDataManage {
-public:
-    virtual ~CFieldStationedActorDataManage();
 };
 
 class CFieldEventActorManage : public CActorManage {
