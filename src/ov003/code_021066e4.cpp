@@ -459,10 +459,13 @@ struct Unkov003_02107494T {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: regs
+static inline s32 func_ov003_02107494_inline() {
+    return (s32) func_ov003_020d0b9c();
+}
+
 void func_ov003_02107494(s32 a0, CSkyContext *a1) {
     struct Unkov003_02126550 *data = &data_ov003_02126550;
-    CCapturePokemonManage *context = func_ov003_020d0b9c();
+    s32 context = func_ov003_02107494_inline();
     s32 num = data->mUnk_14[0].mUnk_00;
 
     for (s32 i = 0; i < num; i++) {
@@ -473,7 +476,7 @@ void func_ov003_02107494(s32 a0, CSkyContext *a1) {
         sp8.mUnk_08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
-        func_ov003_020f3968((s32) context, i, num, (Unkov003_020f3968Z *) &sp8, (FN **) state, (s32) pokemon);
+        func_ov003_020f3968(context, i, num, (Unkov003_020f3968Z *) &sp8, (FN **) state, (s32) pokemon);
         pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
         struct Unkov003_02107494W *found =
             (Unkov003_02107494W *) ((CActorManage *) a1->mUnk_e58)->func_02012e2c(entry->mUnk_00 | 0x10000000);
