@@ -158,13 +158,12 @@ void CCommuPokemon::func_v64(s32 a1) {
     mUnk_1024 = 0x8a;
 }
 
-void func_ov002_0210c23c(void *a0) {
+void func_ov002_0210c23c(CCommuPokemon *a0) {
     UnkStruct_020422a4 *v1;
 
     v1 = data_020b99f8;
     if (v1->func_02043d00(v1->vfunc_74()) != 2) {
         return;
     }
-    ((CFieldPokemon *) a0)->func_ov002_020fa110();
+    ((CFieldPokemon *) (s32) a0)->func_ov002_020fa110();
 }
-

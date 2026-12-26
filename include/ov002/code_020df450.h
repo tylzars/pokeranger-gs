@@ -95,4 +95,4 @@ struct Unkov002_020dfec4Z {
     /* 1f6e */ u16 mUnk_1f6e;
 };
 
-void func_ov002_020df450(s32 a0, s32 a1, s32 a2);
+void func_ov002_020df450(class CFieldTargetClearState *a0, s32 a1, s32 a2);

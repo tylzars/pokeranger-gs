@@ -227,7 +227,7 @@ void CSignMemoListState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
                     mUnk_1ad0c.func_v3(0, 0x28, 7, 1, v7->func_0200918c(0x1000104, 0x29), 1);
                 }
                 s32 v8 = 3;
-                func_ov030_020d2ad0((s32) this, 0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
+                func_ov030_020d2ad0(this, 0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
                 v1->func_02022538(0, 0xf, 1);
                 v1->func_02022538(1, 0xf, 1);
                 mUnk_04 = v8;
@@ -368,7 +368,7 @@ void CSignMemoListState::func_ov030_020d1564() {
     func_ov030_020d17f8(&mUnk_1ad58);
     v1 = ((*&data_ov030_020d5e20)->mUnk_58 & 8) != 0;
     if (v1 == 0) {
-        func_ov030_020d2ad0((s32) this, 0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
+        func_ov030_020d2ad0(this, 0xb, 0, 0x1b, 0xa, 0x14, 0xc, 3);
     }
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
     b0.mUnk_00 = 1;
@@ -379,7 +379,7 @@ void CSignMemoListState::func_ov030_020d1564() {
         v3 = mUnk_1b1ec;
         v4 = (s16) (v3 & 3) * 6 + 3;
         v5 = v3 >> 2;
-        func_ov030_020d2b4c((s32) this, (s32) &b0, 0x15, 0x38, v4, (s32) (v5 * 7), 6, 7);
+        func_ov030_020d2b4c(this, (s32) &b0, 0x15, 0x38, v4, (s32) (v5 * 7), 6, 7);
     }
     DC_StoreAll();
     b0.func_0200a988(0, 0, 0);
@@ -897,13 +897,13 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     data_020b617c.func_0202208c(0xf2);
 }
 
-void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void func_ov030_020d2ad0(CSignMemoListState *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     u16 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = &func_0200d52c((struct Unk0200d52c *) (a0 + 0x1ad78))[a2 + (a3 << 5)];
+    v1 = &func_0200d52c((struct Unk0200d52c *) ((s32) a0 + 0x1ad78))[a2 + (a3 << 5)];
     v2 = (a5 << 5) + a4 << 1;
     v3 = 0;
     if (a7 <= 0) {
@@ -917,7 +917,7 @@ void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     } while (v3 < a7);
 }
 
-s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+s32 func_ov030_020d2b4c(CSignMemoListState *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v1 = (s32) func_0200d52c((struct Unk0200d52c *) (a1 + 0x20));
     u16 *s = (u16 *) v1 + (a2 + (a3 << 5));
     u16 *d = (u16 *) v1 + ((a5 << 5) + a4);

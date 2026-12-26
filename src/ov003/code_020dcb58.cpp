@@ -3169,7 +3169,7 @@ s32 data_ov003_0211b2c8[100] = {
     0x4c00, 0x4c00, 0x4c00, 0x5000, 0x5000, 0x5000, 0x5000, 0x5000, 0x5400, 0x5400, 0x5400, 0x5400, 0x5400,
     0x5800, 0x5800, 0x5800, 0x5800, 0x5800, 0x5c00, 0x5c00, 0x5c00, 0x5c00};
 
-s32 func_ov003_020e2908(void *a0, struct Unkov003_020eb170B *a1) {
+s32 func_ov003_020e2908(CCapturePlayer *a0, struct Unkov003_020eb170B *a1) {
     struct Unkov003_020e2908Y *v1;
     s32 v2;
     struct Unkov003_020e2908Y *v3;

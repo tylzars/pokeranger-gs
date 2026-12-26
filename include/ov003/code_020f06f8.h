@@ -115,4 +115,4 @@ struct Unkov003_020f8508 {
 
 extern struct Unkov003_0211e134 data_ov003_0211e134;
 
-void func_ov003_020f12bc(void *a0, s32 a1);
+void func_ov003_020f12bc(class Unkov003_020f0fa4Z *a0, s32 a1);

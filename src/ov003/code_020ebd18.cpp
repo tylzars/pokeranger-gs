@@ -176,7 +176,7 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
     mUnk_00 = a1 << 0xc;
     mUnk_04 = a2 << 0xc;
     v1 = 0;
-    v2 = (CActor *) func_ov003_020ec980((s32) this, this);
+    v2 = (CActor *) func_ov003_020ec980(this, this);
     if (v2) {
         v3 = v2->func_v11();
         mUnk_08 = v3->mUnk_00;

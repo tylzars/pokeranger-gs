@@ -47,4 +47,4 @@ struct Unkov023_020d5ed8 {
     /* c9c */ s32 mUnk_c9c;
 };
 
-s32 func_ov023_020d63d4(s32 a0, struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);
+s32 func_ov023_020d63d4(class Unkov023_020d5ed8 *a0, struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);

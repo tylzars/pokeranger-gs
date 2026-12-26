@@ -60,7 +60,7 @@ void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     a2->func_02043cd8();
 }
 
-void func_ov002_0210c520(void *a0, CFieldWildPokemon *a1);
+void func_ov002_0210c520(class CCommuPokemonManage *a0, CFieldWildPokemon *a1);
 
 void CCommuPokemonManage::func_ov002_0210c334(s32 a1, s32 a2) {
     s32 v1;
@@ -125,7 +125,7 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, s32 a2) {
     }
 }
 
-void func_ov002_0210c520(void *a0, CFieldWildPokemon *a1) {
+void func_ov002_0210c520(CCommuPokemonManage *a0, CFieldWildPokemon *a1) {
     if (a1 == 0 || a1->mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }

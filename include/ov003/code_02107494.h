@@ -97,4 +97,4 @@ public:
     /* 27c */ s32 mUnk_27c;
 };
 
-void func_ov003_02107494(s32 a0, CSkyContext *a1);
+void func_ov003_02107494(class CSkyCaptureBeforeState *a0, CSkyContext *a1);

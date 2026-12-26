@@ -274,7 +274,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
             break;
         case 5:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_ov003_02107494((s32) this, a);
+                func_ov003_02107494(this, a);
                 a->mUnk_222c = 0x3000c3;
                 func_ov003_0210fb5c((struct Unk020c15a8_4 *) a->mUnk_e58);
                 data_020b6468.func_020266dc(5, -1);
@@ -462,7 +462,7 @@ static inline s32 func_ov003_02107494_inline() {
     return (s32) func_ov003_020d0b9c();
 }
 
-void func_ov003_02107494(s32 a0, CSkyContext *a1) {
+void func_ov003_02107494(CSkyCaptureBeforeState *a0, CSkyContext *a1) {
     struct Unkov003_02126550 *data = &data_ov003_02126550;
     s32 context = func_ov003_02107494_inline();
     s32 num = data->mUnk_14[0].mUnk_00;

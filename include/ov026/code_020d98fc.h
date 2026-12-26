@@ -57,4 +57,4 @@ public:
 };
 
 s32 func_ov026_020d9bbc(void *a0);
-void func_ov026_020da338(s32 a0, s32 a1);
+void func_ov026_020da338(class CMultiPlayLevelUpScene *a0, s32 a1);

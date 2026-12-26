@@ -232,4 +232,4 @@ s32 func_ov028_020d1b80(s32 (*a0)());
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
 void func_ov028_020d25e4(void);
-void func_ov028_020d2838(s32 a0);
+void func_ov028_020d2838(class CDemoContext *a0);

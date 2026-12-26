@@ -28,4 +28,4 @@ struct Unkov030_020d4cbcB {
     /* 9c */ s32 mUnk_9c;
 };
 
-void func_ov030_020d4cf4(s32 a0);
+void func_ov030_020d4cf4(class CSignMemoRegisterState *a0);

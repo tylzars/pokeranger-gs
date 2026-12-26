@@ -103,5 +103,5 @@ struct Unkov025_020d25f8 {
     /* 258 */ u8 pad_258[0x10];
 };
 
-s32 func_ov025_020d24b4(s32 a0, struct Unkov025_020d24b4Y *a1, s32 a2, s32 a3);
+s32 func_ov025_020d24b4(class Unkov025_020d1fc8 *a0, struct Unkov025_020d24b4Y *a1, s32 a2, s32 a3);
 void func_ov025_020d253c(s32 a0, s32 a1);

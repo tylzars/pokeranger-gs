@@ -42,11 +42,10 @@ void CSignMemoRegisterState::func_v0(Unkov030_020d05e0 *param_1) {
 
     CSignMemoInputState::func_v0(param_1);
     param_1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
-    data_020bd32c.func_0205c43c((s32) 0xf,
-                                data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
+    data_020bd32c.func_0205c43c((s32) 0xf, data_ov030_020d5ed0.func_ov030_020d0a58(param_1->mUnk_9c));
     v2 = mUnk_10.func_02012dd0(1);
     v2->func_v7();
-    func_ov030_020d4cf4((s32) this);
+    func_ov030_020d4cf4(this);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
@@ -159,7 +158,7 @@ void CSignMemoRegisterState::func_v3() {
     CSignMemoInputState::func_v3();
 }
 
-void func_ov030_020d4cf4(s32 a0) {
+void func_ov030_020d4cf4(CSignMemoRegisterState *a0) {
     s32 v1;
 
     struct Unk0200a910 b0;

@@ -157,4 +157,4 @@ public:
 };
 
 extern CCommuPlayerManage data_ov002_0212c838;
-void func_ov002_0210c23c(void *a0);
+void func_ov002_0210c23c(class CCommuPokemon *a0);

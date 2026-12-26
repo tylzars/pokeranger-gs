@@ -30,7 +30,7 @@ struct Unkov003_020ec980B;
 static inline s32 InArea980(const Unk020031ac &p) {
     return p.mUnk_00 >= -0x40000 && p.mUnk_00 < 0x140000 && p.mUnk_04 >= -0x40000 && p.mUnk_04 < 0x140000;
 }
-struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020eb7c4 *a1) {
+struct Unkov003_020ec980B **func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     struct Unkov003_020ec980B **v3;
     struct Unkov003_020ec980B **v1;
     s32 v2;
