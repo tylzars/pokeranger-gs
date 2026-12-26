@@ -55,16 +55,15 @@ s32 func_ov002_02118bec(void);
 s32 func_ov002_02118bf4(void);
 s32 func_ov002_02118c0c(s32 *a0);
 void func_ov002_02118c28(void);
-s32 func_ov002_02118cac(struct UnkS32x2 *a0);
+s32 func_ov002_02118cac(struct Unk020031ac *a0);
 s32 func_ov002_02118cc8(struct Unkov002_02119644 *a0);
 s32 func_ov002_02118d04(struct Unkov002_02119644 *a0);
 s32 func_ov002_02118d44(struct Unkov002_02119644 *a0);
 
-
 /* script system calls */
 s32 func_ov002_0211870c(struct UnkS32x3 *a0);
-s32 func_ov002_0211879c(struct UnkS32x2 *a0);
-s32 func_ov002_02118830(struct UnkS32x2 *a0);
+s32 func_ov002_0211879c(struct Unk020031ac *a0);
+s32 func_ov002_02118830(struct Unk020031ac *a0);
 s32 func_ov002_0211887c(struct UnkS32x3 *a0);
 s32 func_ov002_021188d4(s32 *a0);
 s32 func_ov002_02118bbc(s32 *a0);

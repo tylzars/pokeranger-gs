@@ -34,7 +34,7 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     s32 v2;
     u8 v5[16];
     struct ScriptBlock *v3;
-    struct UnkS32x2 v4;
+    struct Unk020031ac v4;
 
     v1 = &mBlock->mImports[a1];
     if (v1->mFunction != 0) {

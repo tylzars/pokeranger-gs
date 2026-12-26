@@ -48,7 +48,7 @@ void Unkov030_020d4fa0Z::func_ov030_020d4fa0() {
     mUnk_04 = 0x1000;
 }
 
-s32 CSignMemoObject::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CSignMemoObject::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

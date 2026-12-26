@@ -674,7 +674,7 @@ void CFieldAuthoringEventState::func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3) {
 }
 
 CFieldAuthoringEventState data_ov002_02128c10;
-struct UnkS32x2 data_ov002_02128bfc;
+struct Unk020031ac data_ov002_02128bfc;
 
 void CFieldAuthoringEventState::func_ov002_020e2f54(u32 a1, s32 a2) {
     s32 v1;

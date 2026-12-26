@@ -1068,7 +1068,7 @@ struct Unk02046f1cY {
     /* 00 */ s32 mUnk_00[16];
 };
 
-struct Unk02046f1cScore : public UnkS32x2 {
+struct Unk02046f1cScore : public Unk020031ac {
     Unk02046f1cScore() {
         func_ov026_020d1f9c(this);
     }

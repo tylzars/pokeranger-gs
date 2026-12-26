@@ -20,7 +20,7 @@
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
 
-s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct UnkS32x2 *a5, s32 a6) {
+s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk020031ac *a5, s32 a6) {
     MtxFx22 v1;
     MtxFx22 v2;
     s32 v4;
@@ -38,7 +38,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
     v4 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        struct UnkS32x2 v3 = *a5;
+        struct Unk020031ac v3 = *a5;
 
         MTX_Identity22_(&v1);
         v5 = 0;
@@ -177,7 +177,8 @@ void CG2DCell::func_0200b908() {
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3) {
     s32 v1;
 
-    v1 = ((CG2DCell *) a0)->func_0200b300(a1, a2->mUnk_00, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct UnkS32x2 *) a3);
+    v1 =
+        ((CG2DCell *) a0)->func_0200b300(a1, a2->mUnk_00, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct Unk020031ac *) a3);
     a2->func_0200ba70(v1);
     return v1;
 }
@@ -186,7 +187,7 @@ s32 CG2DCell::func_0200b95c(s32 a1, struct Unk0200b91c *a2, void *a3) {
     s32 v1;
     s32 v2;
 
-    v1 = func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct UnkS32x2 *) a3, a2->mUnk_404);
+    v1 = func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct Unk020031ac *) a3, a2->mUnk_404);
     a2->func_0200ba70(v1);
     v2 = mUnk_6b;
     if (v2 != 0) {

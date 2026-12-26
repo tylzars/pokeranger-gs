@@ -126,13 +126,13 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B *v2;
-    struct UnkS32x2 *v3;
+    struct Unk020031ac *v3;
     s32 v4;
     struct Unk0202b684Y *v7;
     s32 v6;
     s32 v8;
     struct Unk0202b684Y *v5;
-    struct UnkS32x2 sp8;
+    struct Unk020031ac sp8;
     struct Unk0202b3ecY sp10;
 
     mUnk_ec = p1->mUnk_28;
@@ -145,7 +145,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     mUnk_98 = v1 / 2;
     mUnk_9a = mUnk_94;
     v2 = p1->mUnk_00;
-    v3 = (UnkS32x2 *) (p1->mUnk_04);
+    v3 = (Unk020031ac *) (p1->mUnk_04);
     mUnk_80 = 8 << v2->mUnk_20;
     mUnk_84 = 8 << v2->mUnk_24;
     mUnk_a8.mUnk_00 = v2;
@@ -383,7 +383,7 @@ void CEnvEffectEncounter::func_v19() {
 
 void CEnvEffectEncounter::func_v20() {}
 
-void CEnvEffectEncounter::func_v10(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEffectEncounter::func_v10(struct Unk020031ac *a1, s32 a2) {
     struct Unk0202b684Y *row = mUnk_104;
 
     if (mUnk_f8 == 0) {
@@ -434,7 +434,7 @@ void CEnvEffectEncounter::func_v10(struct UnkS32x2 *a1, s32 a2) {
     }
 }
 
-void CEnvEffectEncounter::func_v11(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEffectEncounter::func_v11(struct Unk020031ac *a1, s32 a2) {
     mUnk_fc = a1->mUnk_00;
     mUnk_100 = a1->mUnk_04;
 }
@@ -460,4 +460,3 @@ s32 func_02029298(...);
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
-

@@ -44,7 +44,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
-        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
@@ -77,7 +77,7 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c(a1) {}
-        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
@@ -205,7 +205,7 @@ s32 func_ov028_020d382c(s32 *a0);
 s32 func_ov028_020d3850(s32 *a0);
 s32 func_ov028_020d3874(s32 *a0);
 s32 func_ov028_020d389c(s32 *a0);
-s32 func_ov028_020d38c4(struct UnkS32x2 *a0);
+s32 func_ov028_020d38c4(struct Unk020031ac *a0);
 s32 func_ov028_020d38f4(struct UnkS32x5 *a0);
 s32 func_ov028_020d391c(s32 *a0);
 s32 func_ov028_020d3930(struct UnkS32x5 *a0);
@@ -214,7 +214,7 @@ s32 func_ov028_020d3990(struct UnkS32x5 *a0);
 s32 func_ov028_020d39b8(struct UnkS32x5 *a0);
 s32 func_ov028_020d39f0(s32 *a0);
 s32 func_ov028_020d3a18(struct UnkS32x5 *a0);
-s32 func_ov028_020d3a38(struct UnkS32x2 *a0);
+s32 func_ov028_020d3a38(struct Unk020031ac *a0);
 void func_ov028_020d3a64(void);
 s32 func_ov028_020d3a80(struct UnkS32x5 *a0);
 s32 func_ov028_020d3acc(s32 *a0);
@@ -242,7 +242,7 @@ s32 func_ov028_020d34e4(struct UnkS32x5 *a0);
 s32 func_ov028_020d35e4(struct UnkS32x3 *a0);
 s32 func_ov028_020d3624(s32 *a0);
 s32 func_ov028_020d366c(s32 *a0);
-s32 func_ov028_020d36b4(struct UnkS32x2 *a0);
+s32 func_ov028_020d36b4(struct Unk020031ac *a0);
 s32 func_ov028_020d36e8(s32 *a0);
-s32 func_ov028_020d37cc(UnkS32x2 *a0);
-s32 func_ov028_020d3c24(UnkS32x2 *a0);
+s32 func_ov028_020d37cc(Unk020031ac *a0);
+s32 func_ov028_020d3c24(Unk020031ac *a0);

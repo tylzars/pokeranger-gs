@@ -42,7 +42,7 @@ struct Unkov028_020dabd8Z {
 struct Unkov028_020dabd8X {
     /* 00 */ s32 pad_00[15];
     /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
+    /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
 struct Unkov028_020dae4cZ;
@@ -57,7 +57,7 @@ Unkov028_020db374::Unkov028_020db374() {}
 
 Unkov028_020db374::~Unkov028_020db374() {}
 
-void func_ov028_020db37c(UnkS32x2 *a0) {
+void func_ov028_020db37c(Unk020031ac *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
 }

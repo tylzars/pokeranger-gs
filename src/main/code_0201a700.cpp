@@ -8,7 +8,7 @@ CMenuComponent::CMenuComponent() {
 
 CMenuComponent::~CMenuComponent() {}
 
-s32 CMenuComponent::func_v7(struct UnkS32x2 *a1) {
+s32 CMenuComponent::func_v7(struct Unk020031ac *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

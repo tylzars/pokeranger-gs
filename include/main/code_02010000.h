@@ -65,7 +65,7 @@ public:
             func_02011524();
         }
         virtual ~CDrawImp() {}
-        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a200_inline(u16 a1) {
             mUnk_22 = a1;
@@ -171,7 +171,7 @@ public:
         mUnk_148.mUnk_18 = a1;
         mUnk_148.mUnk_1c = a2;
     }
-    void func_02010980(UnkS32x2 *a1);
+    void func_02010980(Unk020031ac *a1);
     void func_ov028_020db290();
     s32 func_ov002_020f5544();
 

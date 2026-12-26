@@ -65,7 +65,7 @@ struct Unk02032f8cB;
 // Unk020270cc as a particle effect reads it.
 struct Unk0202bfd0B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct UnkS32x2 *mUnk_04;
+    /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk02030ad0 *mUnk_10;
@@ -107,7 +107,7 @@ struct Unk02034400 {
 // Unk020270cc as a screen filter effect reads it.
 struct Unk02033dd8B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct UnkS32x2 *mUnk_04;
+    /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -120,7 +120,7 @@ struct Unk02033dd8B {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ struct Unk020292c4B *mUnk_38;
-    /* 3c */ struct UnkS32x2 *mUnk_3c;
+    /* 3c */ struct Unk020031ac *mUnk_3c;
 };
 
 struct Unk0202b244 {

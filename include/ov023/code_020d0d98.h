@@ -55,7 +55,7 @@ class CWaterColorFilter : public CDrawable {
 public:
     CWaterColorFilter();
     virtual ~CWaterColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -330,7 +330,7 @@ s32 func_ov023_020d16a4(struct UnkS32x4 *a0);
 s32 func_ov023_020d1754(struct UnkS32x3 *a0);
 s32 func_ov023_020d1788(s32 *a0);
 s32 func_ov023_020d17ac(s32 *a0);
-s32 func_ov023_020d17dc(struct UnkS32x2 *a0);
+s32 func_ov023_020d17dc(struct Unk020031ac *a0);
 s32 func_ov023_020d194c(s32 *a0);
 s32 func_ov023_020d19a0(void);
 s32 func_ov023_020d19b4(struct Unkov023_020d19b4Z *a0);
@@ -349,7 +349,7 @@ s32 func_ov023_020d16fc(struct UnkS32x5 *a0);
 s32 func_ov023_020d17fc(UnkS32x3 *a0);
 s32 func_ov023_020d184c(s32 *a0);
 s32 func_ov023_020d1894(s32 *a0);
-s32 func_ov023_020d18dc(struct UnkS32x2 *a0);
+s32 func_ov023_020d18dc(struct Unk020031ac *a0);
 s32 func_ov023_020d1910(s32 *a0);
 
 extern Unk020c20cc data_ov023_020d8c80[97];

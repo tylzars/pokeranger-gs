@@ -19,14 +19,14 @@ s32 gBackupIdentified;
 s32 data_020aa6e4;
 u32 data_020aa6e8;
 
-s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
+s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s64 v6;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     v1 = a3->mUnk_08 + a2;
     func_02003a90(&sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
@@ -72,7 +72,7 @@ s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1) {
     return (s8) v8;
 }
 
-s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2) {
+s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2) {
     s32 v14;
     s32 v13;
     s32 v12;

@@ -112,7 +112,7 @@ void CEnvEffectVolcanoFilter::func_v23(s32 a1) {
     func_02033eb0(1, a1);
 }
 
-s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

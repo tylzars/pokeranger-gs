@@ -14,7 +14,7 @@ class CEnvEffectRuinThunderFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectRuinThunderFilter();
     virtual ~CEnvEffectRuinThunderFilter();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(void *a1);
     virtual void func_v19();
@@ -28,7 +28,7 @@ class CEnvEffectVolcanoFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectVolcanoFilter();
     virtual ~CEnvEffectVolcanoFilter();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(void *a1);
     virtual void func_v23(s32 a1);

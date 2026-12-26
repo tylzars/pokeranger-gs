@@ -4,7 +4,7 @@
 
 // clang-format off
 // Encrypts or decrypts r2 bytes from r1 to r3 with a table of bytes. r7, r6 = the two indices, held in the top byte.
-asm void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3) {
+asm void CryptRc4Bytes(void *a0, void *a1, u32 a2, void *a3) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
     ldrb r7, [r0]
     ldrb r6, [r0, #1]

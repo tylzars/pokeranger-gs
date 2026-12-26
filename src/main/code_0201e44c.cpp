@@ -65,7 +65,7 @@ void UnkStruct_0201e44c::func_0201e56c() {
     if (mUnk_af0 == 0) {
         return;
     }
-    struct UnkS32x2 *v1 = mUnk_a70;
+    struct Unk020031ac *v1 = mUnk_a70;
     CG2DCell *v2 = &mUnk_1f0[0];
     v3 = 0;
     gp = data_020aa7d4;

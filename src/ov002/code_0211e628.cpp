@@ -258,7 +258,8 @@ void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
     v2 = data_ov002_021260e0;
-    func_0200d16c((struct UnkS32x2 *) &v2->mUnk_b0, (struct UnkS32x2 *) (*a0)->func_v11(), (*a0)->mUnk_838->mUnk_19);
+    func_0200d16c((struct Unk020031ac *) &v2->mUnk_b0, (struct Unk020031ac *) (*a0)->func_v11(),
+                  (*a0)->mUnk_838->mUnk_19);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
@@ -470,7 +471,7 @@ s32 func_ov002_0211ee1c(void) {
     return 0;
 }
 
-s32 func_ov002_0211ee24(struct UnkS32x2 *a0) {
+s32 func_ov002_0211ee24(struct Unk020031ac *a0) {
     Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
     s32 t0 = a0->mUnk_00;
     s32 t1 = a0->mUnk_04;
@@ -479,7 +480,7 @@ s32 func_ov002_0211ee24(struct UnkS32x2 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211ee40(struct UnkS32x2 *a0) {
+s32 func_ov002_0211ee40(struct Unk020031ac *a0) {
     Unkov002_02126750 *gp = &data_ov002_021261ec.mUnk_350.mUnk_160.mUnk_b4;
     s32 t0 = a0->mUnk_00;
     s32 t1 = a0->mUnk_04;
@@ -643,7 +644,7 @@ s32 func_ov002_0211f1cc(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211f1ec(struct UnkS32x2 *a0) {
+s32 func_ov002_0211f1ec(struct Unk020031ac *a0) {
     data_ov002_021261ec.func_ov002_020de2b0(a0->mUnk_00, (u16) a0->mUnk_04);
     return 0;
 }
@@ -653,12 +654,12 @@ s32 func_ov002_0211f210(struct UnkS32x3 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211f234(struct UnkS32x2 *a0) {
+s32 func_ov002_0211f234(struct Unk020031ac *a0) {
     data_ov002_021261ec.func_ov002_020de38c(a0->mUnk_00, (u16) a0->mUnk_04);
     return 0;
 }
 
-s32 func_ov002_0211f258(struct UnkS32x2 *a0) {
+s32 func_ov002_0211f258(struct Unk020031ac *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

@@ -738,7 +738,7 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
 
     v1 = &mUnk_250[a1];
     v2 = data_ov003_0211e234;
-    v3 = func_ov003_020f4cf0((struct UnkS32x2 *) func_v11());
+    v3 = func_ov003_020f4cf0((struct Unk020031ac *) func_v11());
     v4 = mUnk_124;
     switch (v3) {
         case 1:
@@ -1306,7 +1306,7 @@ void Unkov003_020f727c::func_ov003_020f727c(s32 a1, Unkov003_020f727cB *a2) {
     b0.mUnk_04 = a2;
     a2 = mUnk_2c38 ? mUnk_2c38->mUnk_20 : 0;
     a2->mUnk_0f = 1;
-    ((CPokemonSkill *) (mUnk_2c38 ? mUnk_2c38->mUnk_20 : 0))->func_02055154((UnkS32x2 *) (&b0));
+    ((CPokemonSkill *) (mUnk_2c38 ? mUnk_2c38->mUnk_20 : 0))->func_02055154((Unk020031ac *) (&b0));
 }
 
 s32 Unkov003_020f72cc::func_ov003_020f72cc() {

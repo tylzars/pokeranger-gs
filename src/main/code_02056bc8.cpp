@@ -133,7 +133,7 @@ void CActorEffectPokemonSkill::func_v20(struct Unk02010a20T *a1) {
 }
 
 void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
-    struct UnkS32x2 *v1;
+    struct Unk020031ac *v1;
     s32 v2;
 
     a1->mUnk_00 = mUnk_1d4;
@@ -142,7 +142,7 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_0c = mUnk_1e0;
     a1->mUnk_10 = mUnk_1e6;
     a1->mUnk_11 = mUnk_1e7;
-    v1 = (UnkS32x2 *) (func_v11());
+    v1 = (Unk020031ac *) (func_v11());
     a1->mUnk_14 = v1->mUnk_00;
     a1->mUnk_18 = v1->mUnk_04;
     a1->mUnk_12 = mUnk_271;
@@ -210,9 +210,9 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     CActor *v19;
     CActor *v20;
     CActor *v21;
-    struct UnkS32x2 b28;
-    struct UnkS32x2 b20;
-    struct UnkS32x2 b12;
+    struct Unk020031ac b28;
+    struct Unk020031ac b20;
+    struct Unk020031ac b12;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -457,7 +457,7 @@ s32 func_02057754(void) {
     return 0;
 }
 
-s32 func_02057768(struct UnkS32x2 *a0) {
+s32 func_02057768(struct Unk020031ac *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

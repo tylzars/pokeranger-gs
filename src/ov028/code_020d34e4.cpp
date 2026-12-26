@@ -152,7 +152,7 @@ s32 func_ov028_020d366c(s32 *a0) {
     return w.mUnk_04 >> 0xc;
 }
 
-s32 func_ov028_020d36b4(UnkS32x2 *a0) {
+s32 func_ov028_020d36b4(Unk020031ac *a0) {
     s32 v1;
     CDemoObject *v2;
 
@@ -204,7 +204,7 @@ s32 func_ov028_020d37b4(void) {
     return data_ov028_020dd700->mUnk_1d8->mUnk_14;
 }
 
-s32 func_ov028_020d37cc(UnkS32x2 *a0) {
+s32 func_ov028_020d37cc(Unk020031ac *a0) {
     s32 v1;
     CDemoObject *v2;
     ScriptBlock *v3;
@@ -260,7 +260,7 @@ s32 func_ov028_020d389c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d38c4(UnkS32x2 *a0) {
+s32 func_ov028_020d38c4(Unk020031ac *a0) {
     u16 v1;
     CDemoObject *v2;
 
@@ -366,7 +366,7 @@ s32 func_ov028_020d3a18(UnkS32x5 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d3a38(UnkS32x2 *a0) {
+s32 func_ov028_020d3a38(Unk020031ac *a0) {
     s32 v1;
     CDemoObject *v2;
 
@@ -455,7 +455,7 @@ s32 func_ov028_020d3c10(void) {
     return data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00.mUnk_04;
 }
 
-s32 func_ov028_020d3c24(UnkS32x2 *a0) {
+s32 func_ov028_020d3c24(Unk020031ac *a0) {
     CDemoContext *v1;
     s32 v2;
 

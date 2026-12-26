@@ -73,7 +73,7 @@ void CDrawable::func_ov023_020d76e4() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CWaterGauge::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CWaterGauge::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
 
     reg_G3_MTX_RESTORE = 0;

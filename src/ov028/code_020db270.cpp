@@ -127,7 +127,7 @@ struct Unkov028_020dabd8Z {
 struct Unkov028_020dabd8X {
     /* 00 */ s32 pad_00[15];
     /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
+    /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
 struct Unkov028_020dae4cZ;

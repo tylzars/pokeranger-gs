@@ -45,7 +45,7 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_021198c8.h"
 
-s32 CCaptureDeltaLine::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CCaptureDeltaLine::func_v2(s32 a1, Unk020031ac *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;
@@ -89,7 +89,7 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_020e7934G *v3;
-    struct UnkS32x2 *v4;
+    struct Unk020031ac *v4;
     s32 v7;
     s32 v6;
 
@@ -262,7 +262,7 @@ static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, i
     reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
 }
 
-s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -517,7 +517,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     struct Unkov003_020e45d8 *v6;
     CCapturePlayer *v7;
     u8 sp8[8];
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     if (v2 != 0xff) {
         if (mUnk_0d[a1] != 0xff || a1 < v2) {
@@ -693,7 +693,7 @@ struct Unkov003_020e8eb8Y {
     /* 00 */ struct UnkS32x4 mUnk_00;
 };
 
-s32 Unkov003_020e461c::func_ov003_020e8eb8(UnkS32x2 *a1) {
+s32 Unkov003_020e461c::func_ov003_020e8eb8(Unk020031ac *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -727,12 +727,12 @@ static inline CCapturePlayer *func_ov003_020e8f80_inline(s32 a0, s32 a1) {
     return ((Unkov003_020e45d8 *) a0)->mUnk_00[a1];
 }
 
-s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
+s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Unk020031ac *a2) {
     struct Unkov003_020e45d8 *v1 = data_ov003_0211e230;
     CCapturePlayer *v2;
     CCapturePlayer *v3;
     CCaptureDeltaLine *v4;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
     struct Unk020031ac b1;
 
     if ((u32) func_ov003_020e4d80((Unkov003_020e4d80Z **) v1) <= 2) {
@@ -798,7 +798,7 @@ s32 Unkov003_020e461c::func_ov003_020e90e8(s32 a1) {
     return 0;
 }
 
-void Unkov003_020e461c::func_ov003_020e9164(s32 a1, UnkS32x2 *a2) {
+void Unkov003_020e461c::func_ov003_020e9164(s32 a1, Unk020031ac *a2) {
     s32 v1;
     CCaptureDeltaLine *v2;
 

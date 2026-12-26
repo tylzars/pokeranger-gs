@@ -244,7 +244,7 @@ void CEnvEffectEventSign::func_v27(s32 a1) {
     v1->mUnk_08 = 0x60 - v3 / 2;
 }
 
-s32 CEnvEffectEventSign::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectEventSign::func_v2(s32 a1, struct Unk020031ac *a2) {
     mUnk_3c8.mUnk_00 = a2->mUnk_00;
     mUnk_3c8.mUnk_04 = a2->mUnk_04;
     CEnvEffectBase::func_v2(a1, a2);
@@ -269,4 +269,3 @@ void CEnvEffectEventSign::func_v9() {
 }
 
 CEnvEffectEventSign::~CEnvEffectEventSign() {}
-

@@ -133,7 +133,7 @@ public:
         mUnk_04 = 0x7fffffff;
     }
     virtual ~CFieldTargetLine() {}
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -151,7 +151,7 @@ struct Unk020b7c7c_8 {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk0200bb78 *mUnk_1c;
-    /* 20 */ struct UnkS32x2 *mUnk_20;
+    /* 20 */ struct Unk020031ac *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 mUnk_2c[0xc];

@@ -138,7 +138,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
         v4->func_v10(a1);
         if (v5) {
             v5->mUnk_14.mUnk_100 = 0;
-            v5->mUnk_14.func_ov002_020ec2b4((struct UnkS32x2 *) a1);
+            v5->mUnk_14.func_ov002_020ec2b4((struct Unk020031ac *) a1);
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;
@@ -566,5 +566,5 @@ void CFieldPartyManage::func_v5(CActor *a1) {
     CActorManage::func_v5(a1);
 }
 
-const struct UnkS32x2 data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
-                                                {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};
+const struct Unk020031ac data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
+                                                   {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};

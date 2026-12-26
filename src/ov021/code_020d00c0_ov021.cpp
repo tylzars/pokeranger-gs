@@ -840,7 +840,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct UnkS32x2 *v7;
+    struct Unk020031ac *v7;
     s32 v8;
     u8 sp14[52];
 
@@ -871,9 +871,9 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         mUnk_26d0 = 0xf;
         mUnk_14.func_02016900(0, 2);
         mUnk_14.func_02016900(0, 4);
-        v7 = ((struct UnkS32x2 *) &data_020bd32c);
+        v7 = ((struct Unk020031ac *) &data_020bd32c);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
-        v8 = (((struct UnkS32x2 *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
+        v8 = (((struct Unk020031ac *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4, (s32) v3->func_0200918c(0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.func_02016750(0, 0x53, v3->func_0200918c(0x10000ff, 0xf), 0x20, 0, 1, 1, 0);

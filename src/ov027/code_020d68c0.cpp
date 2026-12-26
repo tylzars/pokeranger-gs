@@ -411,7 +411,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
     }
 }
 
-struct UnkS32x2 data_ov027_020eacbc;
+struct Unk020031ac data_ov027_020eacbc;
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
     s32 v1;
@@ -703,7 +703,6 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             return;
     }
 }
-
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
     const char *chapter = func_ov027_020d0c50();

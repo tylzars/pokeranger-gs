@@ -50,7 +50,7 @@ public:
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ s32 mUnk_23a8;
     /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ struct UnkS32x2 mUnk_23b0[8];
+    /* 23b0 */ struct Unk020031ac mUnk_23b0[8];
     /* 23f0 */ s32 mUnk_23f0;
     /* 23f4 */ s32 mUnk_23f4;
     /* 23f8 */ struct Unkov020_020d1918 mUnk_23f8[4];

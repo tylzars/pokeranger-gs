@@ -116,7 +116,7 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
 void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;
@@ -158,7 +158,7 @@ s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
-s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020031ac *a2) {
     CActor *v1;
     s32 v3;
 

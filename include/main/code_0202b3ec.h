@@ -54,7 +54,7 @@ public:
     void func_0202ca08();
     CEnvEffectLenzFlare();
     virtual ~CEnvEffectLenzFlare();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(void *a1);
@@ -137,7 +137,7 @@ public:
     void func_0202d8d0(s32 a1, s32 a2);
     CEnvEffectRain();
     virtual ~CEnvEffectRain();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(void *a1);

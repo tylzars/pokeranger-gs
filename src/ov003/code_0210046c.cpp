@@ -266,8 +266,8 @@ s32 Unkov003_02122cd8::func_ov003_02100968(Vec3 *a1) {
 }
 
 s32 Unkov003_02122cd8::func_ov003_02100998(Vec3 *a1) {
-    struct UnkS32x2 b8;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b8;
+    struct Unk020031ac b0;
 
     b8.mUnk_00 = a1->x - mUnk_104->x;
     b8.mUnk_04 = a1->z - mUnk_104->z;

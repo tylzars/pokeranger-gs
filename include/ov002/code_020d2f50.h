@@ -254,7 +254,7 @@ struct Unk020161dc {
     /* 1458 */ s32 mUnk_1458;
     /* 145c */ s32 mUnk_145c;
     /* 1460 */ s32 mUnk_1460;
-    /* 1464 */ struct UnkS32x2 mUnk_1464[4];
+    /* 1464 */ struct Unk020031ac mUnk_1464[4];
     /* 1484 */ s32 mUnk_1484;
     /* 1488 */ s32 mUnk_1488;
     /* 148c */ u8 pad_148c[0x78];

@@ -107,7 +107,7 @@ void CSkyEventFlightState::func_v3() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CSkyEventFlightState::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CSkyEventFlightState::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     *(volatile s32 *) 0x400044c = 0;
     *(volatile s32 *) 0x4000440 = 1;

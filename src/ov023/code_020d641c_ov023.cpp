@@ -126,7 +126,7 @@ void CWaterPlayer::func_v3() {
     mUnk_918.func_ov023_020d76e4();
 }
 
-static inline s32 func_ov023_020d69ec_distance(const struct UnkS32x2 *a, const Unk020031ac *b) {
+static inline s32 func_ov023_020d69ec_distance(const struct Unk020031ac *a, const Unk020031ac *b) {
     return a->mUnk_00 - b->mUnk_00;
 }
 
@@ -136,7 +136,7 @@ static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 
     a0->mUnk_b0.mUnk_18 = y;
 }
 
-void CWaterPlayer::func_ov023_020d69ec(struct UnkS32x2 *a1) {
+void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
     Unk020031ac *v1;
     s32 v3;
     s32 v4;
@@ -486,7 +486,7 @@ struct Unkov023_020d7280Y {
 
 void CWaterPlayer::func_ov023_020d7280() {
     CWaterGauge *v1;
-    struct UnkS32x2 *v2 __attribute__((aligned(4)));
+    struct Unk020031ac *v2 __attribute__((aligned(4)));
     struct Unkov023_020d7280Y sp0;
 
     v1 = &mUnk_918;
@@ -494,7 +494,7 @@ void CWaterPlayer::func_ov023_020d7280() {
     mUnk_1d8 |= 0x400000;
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
     sp0.mUnk_02 = 0x1e;
-    v2 = (UnkS32x2 *) (func_v11());
+    v2 = (Unk020031ac *) (func_v11());
     sp0.mUnk_34 = v2->mUnk_00;
     sp0.mUnk_38 = v2->mUnk_04;
     mUnk_950 = data_020b6468.func_020237f0((UnkStruct_02023088 *) &sp0);

@@ -34,7 +34,7 @@ struct Unkov004_022f1a8c {
     /* 30 */ s32 mUnk_30;
     /* 34 */ struct Unk0207d590 mUnk_34;
     /* 70 */ u8 pad_70[0xc];
-    /* 7c */ struct UnkS32x2 mUnk_7c;
+    /* 7c */ struct Unk020031ac mUnk_7c;
     /* 84 */ struct Unk0206deb0B *mUnk_84;
     /* 88 */ void *mUnk_88;
     /* 8c */ struct Unk0206e12c *mUnk_8c;

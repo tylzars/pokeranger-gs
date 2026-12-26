@@ -121,10 +121,10 @@ public:
     void func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
     void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     virtual ~CDemoLargeBmpMap();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
-    void func_ov028_020d6cb0(struct UnkS32x2 *a1);
+    void func_ov028_020d6cb0(struct Unk020031ac *a1);
     void func_ov028_020d5d20(void *a1);
     void func_ov028_020d5e64(s32 a1);
     void func_ov028_020d5ebc(void *a1);

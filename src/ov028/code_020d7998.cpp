@@ -105,8 +105,8 @@ void CDemoLine::func_ov028_020d79e8() {
 }
 
 void CDemoLine::func_ov028_020d7a1c() {
-    mUnk_a38 = (struct Unkov028_020d7cacX *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x18ff, -1, 5, 0,
-                                       0, 0, 0, 0, 0);
+    mUnk_a38 =
+        (struct Unkov028_020d7cacX *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {
@@ -133,7 +133,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
 
 void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
     u32 v1;
-    struct UnkS32x2 *v2;
+    struct Unk020031ac *v2;
     u32 v3;
     s32 v4;
     s32 v5;
@@ -141,7 +141,7 @@ void CDemoLine::func_ov028_020d7b08(s32 a1, s32 a2) {
     u32 v7;
     s16 v8;
     s32 v9;
-    struct UnkS32x2 *v10;
+    struct Unk020031ac *v10;
     s32 v11;
     s32 v12;
     u16 v13;
@@ -195,7 +195,7 @@ void CDemoLine::func_ov028_020d7c40() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CDemoLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CDemoLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
@@ -250,7 +250,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
 void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
-        struct UnkS32x2 *v3 = mUnk_a38->mUnk_18;
+        struct Unk020031ac *v3 = mUnk_a38->mUnk_18;
 
         reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
@@ -386,4 +386,3 @@ s32 func_ov028_020d9e38(...);
 s32 func_ov028_020d9e38(...);
 
 typedef s32 (*FN)(...);
-

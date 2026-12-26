@@ -91,7 +91,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CDoubleScreenColorFilter::func_v2(s32 a1, Unk020031ac *a2) {
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;

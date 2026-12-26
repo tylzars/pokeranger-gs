@@ -106,7 +106,7 @@ s32 CFieldCaptureLine::func_0203eadc(s32 a1, s32 a2) {
 }
 
 s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
-    struct UnkS32x2 v1;
+    struct Unk020031ac v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -150,7 +150,7 @@ void CFieldCaptureLine::func_0203ed2c() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CFieldCaptureLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     u32 v1;
 
     G3_RestoreMtx(0);
@@ -203,7 +203,7 @@ static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
 }
 
 void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
-    struct UnkS32x2 v1[256];
+    struct Unk020031ac v1[256];
     struct Unk0203ed84B *v3;
     u32 v4;
     u16 v5;
@@ -253,7 +253,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     }
 }
 
-s32 CFieldCaptureLine::func_0203f0bc(struct UnkS32x2 *a1) {
+s32 CFieldCaptureLine::func_0203f0bc(struct Unk020031ac *a1) {
     s32 v1;
     Unk020031ac *v2;
     s32 v3;

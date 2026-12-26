@@ -89,7 +89,7 @@ class CDoubleScreenContext;
 struct Unkov002_02117438V;
 struct Unk0203eadc {
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct UnkS32x2 mUnk_0c[255];
+    /* 00c */ struct Unk020031ac mUnk_0c[255];
     /* 804 */ u8 pad_804[0x4];
     /* 808 */ s32 mUnk_808[256];
     /* c08 */ s32 mUnk_c08;
@@ -608,8 +608,8 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct UnkS32x2 mUnk_1c[8];
-    /* 5c */ struct UnkS32x2 mUnk_5c;
+    /* 1c */ struct Unk020031ac mUnk_1c[8];
+    /* 5c */ struct Unk020031ac mUnk_5c;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct UnkStruct_0200ab40 *mUnk_68[9];
     /* 8c */ struct UnkStruct_0200ab40 *mUnk_8c[9];
@@ -818,14 +818,14 @@ public:
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
     void func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3);
-    struct UnkS32x2 *func_ov026_020e2d64();
+    struct Unk020031ac *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
     void func_ov026_020e2d60();
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
     /* 008 */ struct Unk020bd31c *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
-    /* 020 */ struct UnkS32x2 mUnk_20[8];
+    /* 020 */ struct Unk020031ac mUnk_20[8];
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ struct UnkStruct_0200ab40 *mUnk_70[8];

@@ -126,7 +126,7 @@ struct Unkov003_02100a38_2 {
     /* 2304 */ s32 mUnk_2304;
     /* 2308 */ s32 mUnk_2308;
     /* 230c */ s32 mUnk_230c;
-    /* 2310 */ struct UnkS32x2 mUnk_2310[4];
+    /* 2310 */ struct Unk020031ac mUnk_2310[4];
     /* 2330 */ s32 mUnk_2330;
     /* 2334 */ s32 mUnk_2334;
     /* 2338 */ u8 pad_2338[0x78];
@@ -147,4 +147,3 @@ struct Unkov003_02123148_3 {
     /* 04 */ u8 pad_04[0xc];
     /* 10 */ struct Unkov003_0211c94c *mUnk_10;
 };
-

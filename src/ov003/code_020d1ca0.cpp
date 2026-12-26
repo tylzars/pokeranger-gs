@@ -1083,7 +1083,7 @@ void CCaptureContext::func_v19() {
         e->mUnk_04 = func_ov003_020d16d8(v);
         e->mUnk_06 = func_ov003_020d1774(v);
         e->mUnk_01 = func_ov003_020d1700(v);
-        struct UnkS32x2 *q = func_ov003_020d17c8(v);
+        struct Unk020031ac *q = func_ov003_020d17c8(v);
         e->mUnk_08 = ((s32 *) q)[0] >> 0xc;
         e->mUnk_0a = ((s32 *) q)[1] >> 0xc;
     }

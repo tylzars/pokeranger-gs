@@ -186,11 +186,11 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            struct UnkS32x2 v1;
+            struct Unk020031ac v1;
             struct UnkS32x4 v3;
             struct UnkS32x4 v2;
 
-            func_0200d140((struct UnkS32x2 *) &a1->mUnk_b0, (struct UnkS32x2 *) func_v11(), &v1);
+            func_0200d140((struct Unk020031ac *) &a1->mUnk_b0, (struct Unk020031ac *) func_v11(), &v1);
             v3.mUnk_00 = v1.mUnk_00 + (mUnk_7fc << 0xc);
             v3.mUnk_04 = v1.mUnk_04 + (mUnk_7fe << 0xc);
             v3.mUnk_08 = mUnk_800 << 0xc;

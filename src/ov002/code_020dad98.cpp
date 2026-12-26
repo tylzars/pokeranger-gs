@@ -134,24 +134,24 @@
 #include "fixed_vector_math.h"
 #include "fixed_arctangent.h"
 
-struct UnkS32x2 data_ov002_02120bdc[13] = {
+struct Unk020031ac data_ov002_02120bdc[13] = {
     {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
     {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
 };
 
-struct UnkS32x2 data_ov002_02120b8c[10] = {
+struct Unk020031ac data_ov002_02120b8c[10] = {
     {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
     {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
 };
 
-struct UnkS32x2 *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
+struct Unk020031ac *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
 
 const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
 
 void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
     u32 v1;
     u32 v3;
-    struct UnkS32x2 *v4;
+    struct Unk020031ac *v4;
     Unk02010668 *v5;
     s32 v6;
 
@@ -165,8 +165,8 @@ void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
     v1 = data_ov002_0211fa30[a1];
     func_0200e4f0(v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1,
-                           data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
+        v5 = func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1, data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0,
+                           0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             mUnk_38 = v5;
         }

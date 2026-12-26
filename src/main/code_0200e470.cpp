@@ -510,7 +510,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
         b = func_0200fbcc((struct Unk0200fbcc *) this, a1, c, (s32) b, (s32) a3, (s32) a4, h, p,
                           (struct Unk0200fbccE *) a5, (s32) a6);
     }
-    struct UnkS32x2 *q = c->mUnk_24;
+    struct Unk020031ac *q = c->mUnk_24;
     mUnk_28 = (struct Unk0200da64C *) b;
     b += mUnk_14 * sizeof(struct Unk0200da64C);
     g = 0;

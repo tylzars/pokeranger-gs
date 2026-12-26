@@ -357,7 +357,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
-    void func_02064068(struct UnkS32x2 *a1, s32 a2, s32 a3);
+    void func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3);
     void func_02064210(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
     void func_020642e0(s32 a1, s32 a2);
@@ -435,4 +435,4 @@ s32 func_020645f8(void);
 s32 func_02064610(void);
 s32 func_02064628(void);
 s32 func_02064684(struct UnkS32x3 *a0);
-s32 func_02064640(struct UnkS32x2 *a0);
+s32 func_02064640(struct Unk020031ac *a0);

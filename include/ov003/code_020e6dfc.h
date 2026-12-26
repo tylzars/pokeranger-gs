@@ -14,8 +14,8 @@ struct Unkov003_020e78b8Z;
 struct Unkov003_020e78c8Z;
 
 struct Unkov003_020e7488F {
-    /* 0 */ struct UnkS32x2 a;
-    /* 8 */ struct UnkS32x2 b;
+    /* 0 */ struct Unk020031ac a;
+    /* 8 */ struct Unk020031ac b;
 };
 
 struct Unkov003_020e7488C {
@@ -39,5 +39,5 @@ struct Unkov003_020e7380Z {
     /* 00 */ s32 mUnk_00[4];
 };
 
-s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct UnkS32x2 a1);
-s32 func_ov003_020e7130(struct UnkS32x2 a0, struct Unkov003_020e7380Z a1);
+s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct Unk020031ac a1);
+s32 func_ov003_020e7130(struct Unk020031ac a0, struct Unkov003_020e7380Z a1);

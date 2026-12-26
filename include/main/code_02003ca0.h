@@ -180,9 +180,9 @@ extern struct Unk02005054Z *data_020a1f24[9];
 extern s32 gBackupIdentified;
 extern struct Unk020bd358 data_020bd358;
 
-s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3);
+s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3);
 s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
-s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2);
+s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2);
 s32 TryIdentifyBackup(struct Unk020b6208 *a0);
 void *func_020042c0(void);
 struct Unk0205ec58 *func_020042cc(void);

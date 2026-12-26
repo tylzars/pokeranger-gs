@@ -67,7 +67,7 @@ void Unkov003_0211617c::func_ov003_0211621c() {
 void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_0211644c *v4;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     if (!mUnk_04) {
         return;

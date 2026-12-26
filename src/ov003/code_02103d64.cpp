@@ -232,7 +232,7 @@ s32 func_ov003_0210414c(UnkS32x7 *a0) {
     s32 v3;
     s32 v4;
     CSkyEnemyObject *v5;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -348,7 +348,7 @@ s32 func_ov003_02104480(void) {
     return data_ov003_02123148->mUnk_18.mUnk_258 != 3;
 }
 
-s32 func_ov003_021044a0(UnkS32x2 *a0) {
+s32 func_ov003_021044a0(Unk020031ac *a0) {
     CSkyContext *v1;
     CSkyPlayer *v2;
 
@@ -433,7 +433,7 @@ s32 func_ov003_0210464c(s32 *a0) {
     Unk020031ac b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    data_ov003_02123148->mUnk_18.func_ov003_0210d288((UnkS32x2 *) &b0, a0[2] << 0xc, a0[3]);
+    data_ov003_02123148->mUnk_18.func_ov003_0210d288((Unk020031ac *) &b0, a0[2] << 0xc, a0[3]);
     return 0;
 }
 
@@ -513,7 +513,7 @@ s32 func_ov003_02104824(void) {
     return data_ov003_02122cd8[0].mUnk_58.y * 0x168 >> 0x10;
 }
 
-s32 func_ov003_02104840(UnkS32x2 *a0) {
+s32 func_ov003_02104840(Unk020031ac *a0) {
     CSkyContext *v3;
 
     struct Unk020031ac w0;
@@ -527,7 +527,7 @@ s32 func_ov003_02104840(UnkS32x2 *a0) {
     return 0;
 }
 
-s32 func_ov003_02104884(UnkS32x2 *a0) {
+s32 func_ov003_02104884(Unk020031ac *a0) {
     CSkyContext *v3;
 
     struct Unk020031ac w0;

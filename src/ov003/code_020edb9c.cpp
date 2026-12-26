@@ -401,8 +401,8 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
     s32 v9;
     CActor *v10;
     CActor *v11;
-    struct UnkS32x2 sp8;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp8;
+    struct Unk020031ac sp0;
 
     if ((a0->mUnk_212 & 1) != 0) {
         a0->mUnk_2e10.func_v6();
@@ -1570,7 +1570,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     s32 v5;
     s32 v6;
     Unkov003_020f8084 *v8;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     mUnk_218 = 0x3c;
     func_v5(1, 0);

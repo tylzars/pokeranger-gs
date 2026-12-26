@@ -101,7 +101,7 @@ struct Unkov003_020d2a64Y {
 };
 
 struct Unkov003_02117438B {
-    /* 00 */ struct UnkS32x2 mUnk_00[8];
+    /* 00 */ struct Unk020031ac mUnk_00[8];
     /* 40 */ u32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
@@ -230,14 +230,14 @@ public:
     s32 func_ov003_020e7380(struct Unk020031ac *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unkov003_020e7488C *mUnk_10;
-    /* 14 */ struct UnkS32x2 *mUnk_14;
+    /* 14 */ struct Unk020031ac *mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
@@ -252,7 +252,7 @@ class CCaptureDeltaLine : public CDrawable {
 public:
     CCaptureDeltaLine() {}
     virtual ~CCaptureDeltaLine() {}
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
 
@@ -496,5 +496,5 @@ struct Unkov003_020d42f4Z {
 };
 
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
-void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020d43e4(struct Unk020031ac *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2);

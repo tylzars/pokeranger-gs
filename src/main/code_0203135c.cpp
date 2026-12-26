@@ -64,7 +64,7 @@ void CEnvEffectAvalanche::func_v6() {
 
 struct Unk02031444W {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct UnkS32x2 *mUnk_04;
+    /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[7];
@@ -72,7 +72,7 @@ struct Unk02031444W {
     /* 3c */ struct Unk020305c4 *mUnk_3c[4];
     /* 4c */ s32 pad_4c[1];
     /* 50 */ struct Unk020292c4B *mUnk_50[4];
-    /* 60 */ struct UnkS32x2 *mUnk_60[4];
+    /* 60 */ struct Unk020031ac *mUnk_60[4];
 };
 
 s32 func_02031c6c(...);
@@ -540,7 +540,7 @@ s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
     return v5;
 }
 
-s32 CEnvEffectAvalanche::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectAvalanche::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

@@ -180,7 +180,7 @@ void Unkov003_0210f5f0::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, CAct
     mUnk_18 = a5;
 }
 
-s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

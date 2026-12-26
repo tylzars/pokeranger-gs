@@ -615,7 +615,7 @@ void CEnvEffectFlyBoost::func_0202a97c(s32 a1) {
     v3->mUnk_0e = 0x7fff;
 }
 
-s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

@@ -40,12 +40,12 @@ struct Unkov002_02102c8cY {
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
-    virtual struct UnkS32x2 *func_v11();
+    virtual struct Unk020031ac *func_v11();
 
     /* 004 */ s32 pad_04[508];
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ s32 mUnk_7f8;
 };
 
-void func_ov002_02102c8c(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2,
-                         struct UnkS32x2 *a3, s32 a4);
+void func_ov002_02102c8c(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2, struct Unk020031ac *a3,
+                         s32 a4);

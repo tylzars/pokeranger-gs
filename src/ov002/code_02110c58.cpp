@@ -87,8 +87,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     CCommuPlayer *v1;
     UnkStruct_020422a4 *v2;
     s32 v4;
-    struct UnkS32x2 *v5;
-    struct UnkS32x2 *v6;
+    struct Unk020031ac *v5;
+    struct Unk020031ac *v6;
     class CCommuFieldUpper *v7;
     s32 *v8;
 
@@ -112,10 +112,10 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
-            v5 = (UnkS32x2 *) (v1->func_v11());
+            v5 = (Unk020031ac *) (v1->func_v11());
             v1->mUnk_894.mUnk_00 = v5->mUnk_00;
             v1->mUnk_894.mUnk_04 = v5->mUnk_04;
-            v6 = (UnkS32x2 *) (v1->func_v11());
+            v6 = (Unk020031ac *) (v1->func_v11());
             v1->mUnk_b0.mUnk_14 = v6->mUnk_00;
             v1->mUnk_b0.mUnk_18 = v6->mUnk_04;
             v7 = (CCommuFieldUpper *) ((struct Unkov002_0210dc4c *) a1)->mUnk_2434;

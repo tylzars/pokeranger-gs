@@ -687,7 +687,7 @@ void UnkStruct_0201c520::func_0201dd18() {
         mUnk_780[0].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_890);
         mUnk_780[1].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_898);
     }
-    struct UnkS32x2 *v2 = &mUnk_760[0];
+    struct Unk020031ac *v2 = &mUnk_760[0];
     CG2DCell *v3 = &mUnk_540[0];
     v4 = 0;
     for (; v4 < 4; v4++) {

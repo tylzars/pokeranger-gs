@@ -118,7 +118,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     s32 v15;
     CActor *v16;
     CActor *v17;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     v1 = mUnk_ed0;
     if (!v1 || !((v2 = mUnk_ec4))) {

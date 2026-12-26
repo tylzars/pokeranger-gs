@@ -435,7 +435,7 @@ s32 CFieldScene::func_v2() {
     for (i = 0; i < q->mUnk_0c; i++) {
         e = q->func_02012dd0(i);
         if (e) {
-            func_0205cfc8(d, i, (const struct UnkS32x2 *) e->func_v11());
+            func_0205cfc8(d, i, (const struct Unk020031ac *) e->func_v11());
         }
     }
     if (r == 3) {

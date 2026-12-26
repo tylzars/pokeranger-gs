@@ -152,7 +152,7 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
 
 void CEnvEvRecollection::func_v20() {}
 
-s32 CEnvEvRecollection::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEvRecollection::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

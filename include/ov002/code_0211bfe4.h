@@ -17,7 +17,7 @@ struct Unkov002_02119068 {
 
 struct UnkStruct_020eb058;
 
-s32 func_ov002_0211bfe4(struct UnkS32x2 *a0);
+s32 func_ov002_0211bfe4(struct Unk020031ac *a0);
 s32 func_ov002_0211c11c(s32 *a0);
 s32 func_ov002_0211c20c(void);
 s32 func_ov002_0211c270(void);
@@ -46,7 +46,6 @@ s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0);
 s32 func_ov002_0211cc0c(s32 *a0);
 s32 func_ov002_0211cc28(s32 a0);
 s32 func_ov002_0211cc70(s32 a0);
-
 
 /* script system calls */
 s32 func_ov002_0211c1ec(void);

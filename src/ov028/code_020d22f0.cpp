@@ -37,7 +37,7 @@ void CDemoContext::func_ov028_020d233c() {
 void CDemoContext::func_ov028_020d23c0() {
     mUnk_1d8->func_ov028_020d3e2c();
     ((struct Unkov028_020d2e74 *) &mUnk_04)->func_ov028_020d2e74(0x111, 0);
-    func_ov028_020db37c((struct UnkS32x2 *) &mUnk_16c);
+    func_ov028_020db37c((struct Unk020031ac *) &mUnk_16c);
     func_ov028_020db38c((s32) &mUnk_16c);
     mUnk_168.func_ov028_020d5a64();
     func_ov028_020d2854(0x10000e8);

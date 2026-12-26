@@ -102,7 +102,7 @@ void CFieldUpperNormal::func_v3() {
     func_v14();
 }
 
-struct UnkS32x2 data_ov002_021247b4 = {0x42, 0xad};
+struct Unk020031ac data_ov002_021247b4 = {0x42, 0xad};
 
 void CFieldUpperNormal::func_v14() {
     UnkS32x8 sp1c;

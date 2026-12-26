@@ -47,7 +47,7 @@ s32 func_ov023_020d1a80(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1aa8(UnkS32x2 *a0) {
+s32 func_ov023_020d1aa8(Unk020031ac *a0) {
     u16 v1;
     CWaterEnemyObject *v2;
 
@@ -141,7 +141,7 @@ s32 func_ov023_020d1bb8(UnkS32x4 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1bfc(UnkS32x2 *a0) {
+s32 func_ov023_020d1bfc(Unk020031ac *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
@@ -154,7 +154,7 @@ s32 func_ov023_020d1bfc(UnkS32x2 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1c24(UnkS32x2 *a0) {
+s32 func_ov023_020d1c24(Unk020031ac *a0) {
     u16 v1;
     CWaterEnemyObject *v2;
 
@@ -176,7 +176,7 @@ s32 func_ov023_020d1c5c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1c84(UnkS32x2 *a0) {
+s32 func_ov023_020d1c84(Unk020031ac *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
@@ -268,7 +268,7 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -281,7 +281,7 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d1e34(UnkS32x2 *a0) {
+s32 func_ov023_020d1e34(Unk020031ac *a0) {
     s32 v1;
     struct Unk020c15a8_11 *v2;
     s32 v3;
@@ -420,7 +420,7 @@ s32 func_ov023_020d2098(s32 *a0) {
     return 0;
 }
 
-s32 func_ov023_020d20b0(UnkS32x2 *a0) {
+s32 func_ov023_020d20b0(Unk020031ac *a0) {
     data_ov023_020d9470.mUnk_18.func_ov023_020d71d8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

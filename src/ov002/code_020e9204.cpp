@@ -127,12 +127,12 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
 
 void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
     s32 v4;
-    UnkS32x2 *v3;
+    Unk020031ac *v3;
     CFieldActor *v5;
     s32 v13;
     s32 v15;
 
-    v3 = (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
+    v3 = (Unk020031ac *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
     mUnk_14.func_ov002_020ec2b4(v3);
     v4 = func_02003108(mUnk_08, mUnk_0c);
     if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) > v4) {
@@ -148,7 +148,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
                                                     v13) == 0 &&
             data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) v3, &sp10, 0x7000, 0, v13) == 0) {
             mUnk_14.mUnk_100 = 0;
-            mUnk_14.func_ov002_020ec2b4((struct UnkS32x2 *) &sp10);
+            mUnk_14.func_ov002_020ec2b4((struct Unk020031ac *) &sp10);
             mUnk_14.func_ov002_020ec2b4(v3);
             v13 = 0;
         }
@@ -156,7 +156,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04, v3, (struct UnkS32x2 *) &sp10, v4,
+        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04, v3, (struct Unk020031ac *) &sp10, v4,
                                     (v15 + 0x800) * a2, v13);
         s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_00 >> 0xc);
         s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_04 >> 0xc);
@@ -179,19 +179,19 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
 
 void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
     s32 v2;
-    UnkS32x2 *v3;
+    Unk020031ac *v3;
     CFieldContext **v4;
     s32 v5;
-    UnkS32x2 *v6;
+    Unk020031ac *v6;
     s32 v7;
     s32 v8;
-    UnkS32x2 spc;
+    Unk020031ac spc;
 
-    UnkS32x2 *v1 __attribute__((aligned(4))) = (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
+    Unk020031ac *v1 __attribute__((aligned(4))) = (Unk020031ac *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
     mUnk_14.func_ov002_020ec2b4(v1);
     v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v1->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04);
     if (a1->mUnk_0c == 1) {
-        v3 = (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
+        v3 = (Unk020031ac *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
         if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) < v2) {
             func_ov002_020e986c(a1, (s32) 1);
             return;

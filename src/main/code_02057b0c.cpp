@@ -1012,7 +1012,7 @@ void CPlayerGauge::func_0205aa00() {
     }
 }
 
-s32 CPlayerGauge::func_0205aab0(struct UnkS32x2 *a1, s32 a2) {
+s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
@@ -1080,7 +1080,7 @@ s32 CPlayerGauge::func_0205aab0(struct UnkS32x2 *a1, s32 a2) {
     return 0;
 }
 
-s32 CPlayerGauge::func_0205ac44(struct UnkS32x2 *a1, s32 a2) {
+s32 CPlayerGauge::func_0205ac44(struct Unk020031ac *a1, s32 a2) {
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
@@ -1141,7 +1141,7 @@ s32 CPlayerGauge::func_0205ac44(struct UnkS32x2 *a1, s32 a2) {
 }
 
 s32 CPlayerGauge::func_0205adb4(s32 a1, s32 a2, s32 a3) {
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;

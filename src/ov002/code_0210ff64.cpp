@@ -360,7 +360,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                                 CFieldContext *context = data_ov002_021260e0;
                                 data_020b617c.func_0202209c(
                                     29, ((struct Unkov002_020d8a9cZ *) context)
-                                            ->func_ov002_020d8a9c((struct UnkS32x2 *) d->func_v11(), 48, 96, 0x260));
+                                            ->func_ov002_020d8a9c((struct Unk020031ac *) d->func_v11(), 48, 96, 0x260));
                             }
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);

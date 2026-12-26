@@ -215,7 +215,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
     func_ov002_02113778();
 }
 
-s32 CCommuTextPrimitive::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
     reg_G3_MTX_RESTORE = 0;
@@ -290,7 +290,7 @@ void CCommuTextPrimitive::func_v8(s32 a1, s32 a2) {
     mUnk_28 = a2;
 }
 
-void CCommuTextPrimitive::func_v9(struct UnkS32x2 a1) {
+void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
     func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 

@@ -384,11 +384,11 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
 }
 
 void CQuestScene::func_ov015_020d1144() {
-    struct UnkS32x2 *v1;
+    struct Unk020031ac *v1;
     s32 v2;
 
     while (TRUE) {
-        v1 = (struct UnkS32x2 *) mUnk_18.func_02017ca0();
+        v1 = (struct Unk020031ac *) mUnk_18.func_02017ca0();
         if (v1) {
             func_ov015_020d102c(v1->mUnk_00, v1->mUnk_04);
             v1->mUnk_00 = -1;

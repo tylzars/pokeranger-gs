@@ -57,7 +57,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     s32 v6;
     s32 v8;
     CFieldPlayer *v9;
-    struct UnkS32x2 *v12;
+    struct Unk020031ac *v12;
     CFieldContext *v13;
     s32 v14;
 
@@ -100,7 +100,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 mUnk_a20 = mUnk_a20 & ~4;
                 Unk020031acB sp14 = *func_v11();
                 Unk020031ac spc;
-                v12 = (UnkS32x2 *) mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
+                v12 = (Unk020031ac *) mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
                 mUnk_904.func_ov002_020ec2b4(v12);
                 if (func_02003108(v12->mUnk_00 - sp14.mUnk_00, v12->mUnk_04 - sp14.mUnk_04) > 0x1f800) {
                     v13 = data_ov002_021260e0;
@@ -108,9 +108,8 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                     if (v14 == 0) {
                         v14 = 0x1ccc;
                     }
-                    mUnk_904.func_ov002_020ebfe0((struct UnkS32x4 *) &sp14,
-                                        v12, (struct UnkS32x2 *) &spc, 0x20000,
-                                        (v14 + 0x800) * a1, 1);
+                    mUnk_904.func_ov002_020ebfe0((struct UnkS32x4 *) &sp14, v12, (struct Unk020031ac *) &spc, 0x20000,
+                                                 (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
                     if (delta.mUnk_00 != 0 || delta.mUnk_04 != 0) {
                         mUnk_b0.CFieldPartyNpc_func_v2_inline(spc.mUnk_00, spc.mUnk_04);

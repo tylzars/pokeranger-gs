@@ -136,7 +136,7 @@ struct Unk020bd320A {
     /* 1e00 */ s32 mUnk_1e00;
     /* 1e04 */ s32 mUnk_1e04;
     /* 1e08 */ s32 mUnk_1e08;
-    /* 1e0c */ struct UnkS32x2 mUnk_1e0c[0x20];
+    /* 1e0c */ struct Unk020031ac mUnk_1e0c[0x20];
     /* 1f0c */ u8 mUnk_1f0c[0x1f][0x200];
     /* 5d0c */ u8 mUnk_5d0c[0x1f];
     /* 5d2b */ u8 mUnk_5d2b[0x1e];

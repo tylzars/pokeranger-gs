@@ -542,7 +542,7 @@ s32 Unk020bd32c::func_0205cf8c() {
     return v1;
 }
 
-void func_0205cfc8(s32 a0, s32 a1, const struct UnkS32x2 *a2) {
+void func_0205cfc8(s32 a0, s32 a1, const struct Unk020031ac *a2) {
     func_0205c3a4_inline7()->mUnk_1e0c[a1] = *a2;
 }
 

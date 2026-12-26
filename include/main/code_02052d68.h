@@ -61,9 +61,9 @@ public:
     void func_02054cbc(s32 a1);
     void func_02054830(UnkStruct_02053858 *a1);
     void func_02054fc4(s32 a1);
-    void func_02055154(struct UnkS32x2 *a1);
-    void func_020551f0(struct UnkS32x2 *a1, s32 a2, s32 a3);
-    void func_020552ac(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
+    void func_02055154(struct Unk020031ac *a1);
+    void func_020551f0(struct Unk020031ac *a1, s32 a2, s32 a3);
+    void func_020552ac(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
 
     void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
         mUnk_42 = 1;
@@ -72,15 +72,15 @@ public:
         mUnk_40 = a3;
     }
 
-    void func_02054900_inline2(s32 a1, struct UnkS32x2 a2, struct UnkS32x2 a3, s32 a4) {
+    void func_02054900_inline2(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4) {
         mUnk_42 = 2;
         mUnk_24 = a1;
-        *(struct UnkS32x2 *) &mUnk_28 = a3;
+        *(struct Unk020031ac *) &mUnk_28 = a3;
         mUnk_30h[0] = FX_Atan2Idx(a3.mUnk_04 - a2.mUnk_04, a3.mUnk_00 - a2.mUnk_00);
         mUnk_40 = a4;
     }
 
-    void func_02054900_inline3(struct UnkS32x2 a1, s32 a2, s32 a3, s32 a4) {
+    void func_02054900_inline3(struct Unk020031ac a1, s32 a2, s32 a3, s32 a4) {
         mUnk_42 = 8;
         mUnk_24 = a1.mUnk_00;
         mUnk_28 = a1.mUnk_04;
@@ -92,10 +92,10 @@ public:
     virtual ~CPokemonSkill();
     virtual void func_v2(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v3(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v4(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
-    virtual void func_v5(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
+    virtual void func_v4(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
+    virtual void func_v5(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
     virtual void func_v6(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v7(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
+    virtual void func_v7(CSkyCapturePokemon *a1, struct Unk020031ac *a2);
     virtual void func_v8(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);
@@ -204,7 +204,7 @@ public:
     /* 070 */ u8 mUnk_70;
     /* 071 */ u8 mUnk_71;
     /* 072 */ u8 pad_72[0x2];
-    /* 074 */ struct UnkS32x2 mUnk_74;
+    /* 074 */ struct Unk020031ac mUnk_74;
     /* 07c */ s32 mUnk_7c;
     /* 080 */ UnkStruct_02053858 **mUnk_80;
     /* 084 */ u8 mUnk_84;

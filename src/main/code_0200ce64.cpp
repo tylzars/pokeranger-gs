@@ -110,7 +110,7 @@ void CRenderer::func_0200cef8() {
     reg_G3_MTX_PUSH = v1;
     for (v2 = mUnk_04; v2; v2 = v2->mUnk_08) {
         v3 = v2;
-        v1 += v3->func_v2(v1, (struct UnkS32x2 *) mUnk_14);
+        v1 += v3->func_v2(v1, (struct Unk020031ac *) mUnk_14);
         v4 = v2;
         v4->func_v3(0);
     }
@@ -166,20 +166,20 @@ void func_0200d0a8(struct Unk0200d0a8 *a0) {
     G3_Translate(-(a0->mUnk_00 >> 0xc), -v1, 0);
 }
 
-void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
+void func_0200d114(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
     a2->mUnk_00 = a1->mUnk_00 + a0->mUnk_00 - 0x80000;
     a2->mUnk_04 = a1->mUnk_04 + a0->mUnk_04 - 0x60000;
 }
 
-void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2) {
+void func_0200d140(struct Unk020031ac *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
     a2->mUnk_00 = a1->mUnk_00 - a0->mUnk_00 + 0x80000;
     a2->mUnk_04 = a1->mUnk_04 - a0->mUnk_04 + 0x60000;
 }
 
-s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2) {
+s32 func_0200d16c(struct Unk020031ac *a0, struct Unk020031ac *a1, s32 a2) {
     s32 v1;
     s32 v2;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     func_0200d140(a0, a1, &b0);
     v1 = b0.mUnk_00;

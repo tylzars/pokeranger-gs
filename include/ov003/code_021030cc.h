@@ -17,7 +17,7 @@ public:
     class CDrawPers : public CDrawable {
     public:
         CDrawPers(CActor *a1) : mUnk_0c(a1) {}
-        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
 
@@ -39,7 +39,7 @@ public:
     s32 func_ov003_021126e8(CSkyActor *a1);
     s32 func_ov003_021127bc(s32 a1);
     void func_ov003_021113a4();
-    void func_ov003_0210a74c(struct UnkS32x2 *a1, UnkS32x2 *a2);
+    void func_ov003_0210a74c(struct Unk020031ac *a1, Unk020031ac *a2);
     Vec3 func_ov003_021031a8_pos(s32 a1, s32 a2, s32 a3);
     void func_ov003_021031a8_setPos(Vec3 a1);
 
@@ -91,9 +91,9 @@ s32 func_ov003_021034c8(struct UnkS32x7 *a0, s32 a1);
 s32 func_ov003_02103538(s32 *a0);
 s32 func_ov003_02103560(s32 *a0);
 s32 func_ov003_02103584(s32 *a0);
-s32 func_ov003_021035a8(struct UnkS32x2 *a0);
+s32 func_ov003_021035a8(struct Unk020031ac *a0);
 s32 func_ov003_021035d8(s32 *a0);
-s32 func_ov003_02103694(struct UnkS32x2 *a0);
+s32 func_ov003_02103694(struct Unk020031ac *a0);
 s32 func_ov003_021036bc(s32 *a0);
 s32 func_ov003_021036dc(struct UnkS32x7 *a0);
 s32 func_ov003_02103708(struct UnkS32x7 *a0);
@@ -127,6 +127,6 @@ s32 func_ov003_02103d40(s32 *a0);
 struct Unkov003_02103c38;
 s32 func_ov003_021031a8(struct UnkS32x7 *a0);
 s32 func_ov003_0210333c(s32 *a0);
-s32 func_ov003_02103380(struct UnkS32x2 *a0);
+s32 func_ov003_02103380(struct Unk020031ac *a0);
 s32 func_ov003_0210360c(struct UnkS32x3 *a0);
 s32 func_ov003_02103c38(struct UnkS32x7 *a0);

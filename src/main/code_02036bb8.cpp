@@ -582,7 +582,7 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
     } while (v4 < mUnk_3ec);
 }
 
-s32 CEnvEffMassEmitter::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffMassEmitter::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -597,7 +597,7 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk02030ad0 *a2) {
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
 
     v1->mUnk_27c[0].mUnk_00 = (struct Unk020292c4B *) mUnk_1a0[a1];
-    v1->mUnk_27c[0].mUnk_04 = (struct UnkS32x2 *) mUnk_1b4[a1];
+    v1->mUnk_27c[0].mUnk_04 = (struct Unk020031ac *) mUnk_1b4[a1];
     v1->mUnk_27c[0].mUnk_14 = 0x28;
     v1->mUnk_27c[0].mUnk_08 = 0;
     v1->mUnk_27c[0].mUnk_0c = 0;
@@ -1351,7 +1351,7 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     a2->mUnk_58.func_020307c4(1);
 }
 
-void CEnvEffMassEmitter::func_v10(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEffMassEmitter::func_v10(struct Unk020031ac *a1, s32 a2) {
     struct Unk020398bcC *v1;
     s32 v2;
 

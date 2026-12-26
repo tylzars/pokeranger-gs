@@ -68,8 +68,8 @@
 #include "ov026/code_020df074.h"
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct UnkS32x2 *v2;
-    struct UnkS32x2 *v1;
+    struct Unk020031ac *v2;
+    struct Unk020031ac *v1;
 
     mUnk_04 = 0;
     v1 = mUnk_1c;
@@ -132,7 +132,7 @@ void Unkov026_020de3ac::func_ov026_020de3ac(s32 a1) {
 }
 
 s32 func_ov026_020de3b4(s32 a0) {
-    return func_ov026_020d1ff0((struct UnkS32x2 *) (a0 + 0x1c)) > 0;
+    return func_ov026_020d1ff0((struct Unk020031ac *) (a0 + 0x1c)) > 0;
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de3d0() {

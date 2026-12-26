@@ -83,7 +83,7 @@ static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
 
 void CLineBase::func_v4(s32 a1, s32 a2) {
     Unk020031ac v1;
-    UnkS32x2 *p1;
+    Unk020031ac *p1;
     UnkS32x4 *p2;
     s32 v2;
     s32 v3;

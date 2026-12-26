@@ -14,7 +14,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct UnkS32x2 sp8;
+    struct Unk020031ac sp8;
     s16 sp6;
     s16 sp4;
 

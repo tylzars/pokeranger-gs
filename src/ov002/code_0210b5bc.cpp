@@ -118,7 +118,7 @@ void CCommuPlayer::func_v2(s32 a1) {
         return;
     }
     v1 = func_v11();
-    mUnk_1248.func_v9(*(UnkS32x2 *) &v1->mUnk_00);
+    mUnk_1248.func_v9(*(Unk020031ac *) &v1->mUnk_00);
     mUnk_1248.func_v5(a1);
 }
 

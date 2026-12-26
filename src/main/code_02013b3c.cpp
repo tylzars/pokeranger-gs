@@ -713,7 +713,7 @@ void CLargeBmpMapBase::func_02014adc(s32 a1, s32 a2) {
     }
 }
 
-s32 CLargeBmpMapBase::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CLargeBmpMapBase::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v3;
     s32 v5;
     struct Unk02015be8B *v2;
@@ -967,7 +967,7 @@ void CLargeBmpMapLayerPlane::func_020155d8() {
     mUnk_6c = 0;
 }
 
-s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
+s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     MtxFx43 *v3;
     MtxFx43 *v4;
@@ -976,7 +976,7 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     MtxFx43 *v7;
     MtxFx43 spc;
 
-    UnkS32x2 rp = *p2;
+    Unk020031ac rp = *p2;
     rp.mUnk_00 -= 0x80000;
     rp.mUnk_04 -= 0x60000;
     MTX_Identity43_(&mUnk_b8);
@@ -1124,7 +1124,7 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_TRANS = a2;
 }
 
-s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *p2) {
+s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     s16 v2;
     s16 v3;

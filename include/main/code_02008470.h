@@ -61,7 +61,7 @@ struct Unk020b7c7c {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk0200bb78 *mUnk_1c;
-    /* 20 */ struct UnkS32x2 *mUnk_20;
+    /* 20 */ struct Unk020031ac *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 mUnk_2c[0xc];

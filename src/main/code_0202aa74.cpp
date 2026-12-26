@@ -136,7 +136,7 @@ struct Unk0202ac50B {
     /* 20 */ s32 mUnk_20;
     /* 24 */ u8 pad_24[0x8];
     /* 2c */ struct Unk020292c4B *mUnk_2c;
-    /* 30 */ struct UnkS32x2 *mUnk_30;
+    /* 30 */ struct Unk020031ac *mUnk_30;
 };
 
 static inline s32 func_0202ac50_size(s32 count) {
@@ -147,7 +147,7 @@ void CEnvEffectStorm::func_v7(void *a1) {
     struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
     s32 v1;
     struct Unk020292c4B *v3;
-    struct UnkS32x2 *v4;
+    struct Unk020031ac *v4;
     struct Unk0202ac50D *v6;
     s32 v7;
     s32 v8;
@@ -329,7 +329,7 @@ void CEnvEffectStorm::func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3) {
 
 void CEnvEffectStorm::func_0202b204(s32 a1, u8 *a2) {}
 
-s32 CEnvEffectStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectStorm::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

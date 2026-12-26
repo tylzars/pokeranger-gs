@@ -112,7 +112,7 @@ void Unk0205b624::func_0205b624() {
     data_020ab4a0.func_0200ce9c((CDrawable *) this);
 }
 
-s32 CPlayerMapLocation::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return mUnk_51c;

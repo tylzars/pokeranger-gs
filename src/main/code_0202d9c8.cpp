@@ -131,7 +131,7 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mUnk_1c;
     struct Unk020292c4B *v4 = a1->mUnk_00;
-    struct UnkS32x2 *v5 = a1->mUnk_04;
+    struct Unk020031ac *v5 = a1->mUnk_04;
     mUnk_a0 = v4;
     mUnk_a4 = v5;
     n = 8;
@@ -556,7 +556,7 @@ s32 CEnvEffectBase::func_0202e6f0(struct Unk0202ed8c *a1, s32 a2) {
     return v1;
 }
 
-s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

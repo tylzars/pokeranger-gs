@@ -66,7 +66,6 @@ void CEnvEffectLenzFlare::func_v6() {
     func_02032ed8(0x40, 0x40, 0x80, 0x80);
 }
 
-
 const struct Unk0209bdb8 data_0209be7a[3] = {
     {2, {0, 0}, 0x1000, -128, 0}, {1, {0, 0}, 0, 0x80, 0x1000}, {2, {0, 0}, 0x20, -256, 0}};
 
@@ -540,7 +539,7 @@ void CEnvEffectLenzFlare::func_v14(s32 a1) {
     mUnk_40c = (u16) -a1;
 }
 
-s32 CEnvEffectLenzFlare::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectLenzFlare::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -557,4 +556,3 @@ extern const struct Unk0209bdb8 data_0209bf68;
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
-

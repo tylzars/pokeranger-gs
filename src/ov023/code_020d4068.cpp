@@ -317,7 +317,7 @@ void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     v1->mUnk_28 = 0x30000;
 }
 
-void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct UnkS32x2 *a3) {
+void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unk020031ac *a3) {
     struct Unkov023_020d4574Y *v1;
 
     v1 = (struct Unkov023_020d4574Y *) func_ov023_020d45bc(a0, a1);

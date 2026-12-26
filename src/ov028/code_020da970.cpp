@@ -143,7 +143,7 @@ void CDemoWave::func_v5() {
     data_020ab4a0.func_0200ce9c(this);
 }
 
-s32 CDemoWave::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CDemoWave::func_v2(s32 a1, Unk020031ac *a2) {
     func_ov028_020d31b0(mUnk_0c);
     G3_Translate(-0x100, -0x38, -0x80);
     return 1;
@@ -162,7 +162,7 @@ struct Unkov028_020dabd8Z {
 struct Unkov028_020dabd8X {
     /* 00 */ s32 pad_00[15];
     /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
+    /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
 static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
@@ -179,7 +179,7 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     if (!v1) {
         return;
     }
-    struct UnkS32x2 *v2 = v1->mUnk_40;
+    struct Unk020031ac *v2 = v1->mUnk_40;
     reg_G3_TEXPLTT_BASE = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
     struct Unkov028_020dabd8Z *v4 = mUnk_8dc->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |

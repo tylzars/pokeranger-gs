@@ -157,9 +157,9 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     CG2DCell *v3;
     s32 v4;
     s32 v5;
-    struct UnkS32x2 sp10;
-    struct UnkS32x2 sp8;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp10;
+    struct Unk020031ac sp8;
+    struct Unk020031ac sp0;
 
     v1 = ((Unk0200b91c *) &data_020aa7d4);
     v2 = mUnk_294;

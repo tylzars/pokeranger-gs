@@ -171,7 +171,7 @@ s32 func_ov003_0210333c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103380(UnkS32x2 *a0) {
+s32 func_ov003_02103380(Unk020031ac *a0) {
     s32 v1;
     CSkyActor *v2;
 
@@ -275,7 +275,7 @@ s32 func_ov003_02103584(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_021035a8(UnkS32x2 *a0) {
+s32 func_ov003_021035a8(Unk020031ac *a0) {
     u16 v1;
     class CActor *v2;
 
@@ -321,7 +321,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103694(UnkS32x2 *a0) {
+s32 func_ov003_02103694(Unk020031ac *a0) {
     s32 v1;
     class CSkyEnemyObject *v2;
 
@@ -680,7 +680,7 @@ s32 func_ov003_02103c38(struct UnkS32x7 *a0) {
     s32 v3;
     CSkyActor *v4;
     Vec3 sp14;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;

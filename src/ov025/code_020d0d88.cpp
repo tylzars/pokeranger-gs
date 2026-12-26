@@ -280,7 +280,7 @@ s32 func_ov025_020d1088(s32 *a0) {
     return 0;
 }
 
-s32 func_ov025_020d10b0(UnkS32x2 *a0) {
+s32 func_ov025_020d10b0(Unk020031ac *a0) {
     u16 v1;
     CDoubleScreenObject *v2;
 

@@ -728,7 +728,7 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     s32 v13;
 
     v1 = 0;
-    struct UnkS32x2 sp0 = *(UnkS32x2 *) func_v11();
+    struct Unk020031ac sp0 = *(Unk020031ac *) func_v11();
     v4 = mUnk_2a8;
     v5 = v4 < 0 ? -v4 : v4;
     v6 = mUnk_2a4;
@@ -801,7 +801,7 @@ void CSkyPlayer::func_ov003_0210d1f0() {
     mUnk_258 = 0;
 }
 
-void CSkyPlayer::func_ov003_0210d288(UnkS32x2 *a1, s32 a2, s32 a3) {
+void CSkyPlayer::func_ov003_0210d288(Unk020031ac *a1, s32 a2, s32 a3) {
     Unk020031ac *v1;
     s32 v2;
     s32 v3;
@@ -822,7 +822,7 @@ void CSkyPlayer::func_ov003_0210d288(UnkS32x2 *a1, s32 a2, s32 a3) {
 
 // non-matching: regs, sched
 void CSkyPlayer::func_ov003_0210d338() {
-    struct UnkS32x2 pos;
+    struct Unk020031ac pos;
     struct UnkS32x4 mtx;
 
     mUnk_2a4++;
@@ -1328,7 +1328,7 @@ void CSkyPlayer::CDrawBlur::func_ov003_0210dfd4(s32 a1, s32 a2) {
     mUnk_10[0].mUnk_08 = *(Vec3 *) a2;
 }
 
-s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
 

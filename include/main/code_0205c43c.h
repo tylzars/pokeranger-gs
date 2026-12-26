@@ -10,4 +10,4 @@ extern CFieldMapDataManage data_020b7954;
 
 s32 func_0205c90c(void *a0, s32 a1, s32 a2);
 s32 func_0205ce7c(s32 a0, s32 a1);
-void func_0205cfc8(s32 a0, s32 a1, const struct UnkS32x2 *a2);
+void func_0205cfc8(s32 a0, s32 a1, const struct Unk020031ac *a2);

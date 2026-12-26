@@ -13,14 +13,14 @@ public:
         mUnk_04 = 0x7fffffff;
     }
     virtual ~CFieldCaptureLine();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_0203eac0();
     void func_0203ead4(struct Unk02010668 *a1);
     s32 func_0203eb9c(s32 a1, s32 a2);
     void func_0203f0f0(s32 a1, s32 a2);
     s32 func_0203eadc(s32 a1, s32 a2);
-    s32 func_0203f0bc(struct UnkS32x2 *a1);
+    s32 func_0203f0bc(struct Unk020031ac *a1);
     void func_0203ed2c();
 
     /* 00c */ Unk020031ac mUnk_0c[255];

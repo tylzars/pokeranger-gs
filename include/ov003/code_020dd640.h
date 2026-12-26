@@ -195,7 +195,7 @@ public:
     /* 012c */ s32 mUnk_12c;
     /* 0130 */ u8 mUnk_130;
     /* 0131 */ u8 pad_131[0x3];
-    /* 134 */ struct UnkS32x2 mUnk_134;
+    /* 134 */ struct Unk020031ac mUnk_134;
     /* 013c */ s32 mUnk_13c;
     /* 0140 */ s32 mUnk_140;
     /* 0144 */ u32 mUnk_144;

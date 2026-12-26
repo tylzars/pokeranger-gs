@@ -66,7 +66,7 @@ void CEnvEffectPrimTri::func_v7(void *p) {
     s32 v6;
     struct Unk02033348E *v7;
     s16 v8;
-    struct UnkS32x2 *v9;
+    struct Unk020031ac *v9;
     s32 i;
     struct CommandListWriter b0 __attribute__((aligned(4)));
 
@@ -365,7 +365,7 @@ void CEnvEffectPrimTri::func_v23(s32 a1) {
     a0->mUnk_e8 = 6;
 }
 
-s32 CEnvEffectPrimTri::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectPrimTri::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

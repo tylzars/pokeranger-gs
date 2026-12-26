@@ -6,7 +6,6 @@
 class CActorManage;
 class CFieldPartyManage;
 struct Unk020031ac;
-struct Unk020031ac;
 struct CFieldActorManage;
 struct Unkov002_020eb1e8Z;
 struct Unkov002_020eb058Z;
@@ -14,7 +13,7 @@ class CFieldPartyManage;
 struct UnkStruct_020eb058;
 
 extern const s32 data_ov002_0211fa88[];
-extern const struct UnkS32x2 data_ov002_0211faa4[7];
+extern const struct Unk020031ac data_ov002_0211faa4[7];
 
 struct Unkov002_020eaec8Y;
 struct Unkov002_020eaec8Z;

@@ -90,7 +90,7 @@ s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
     return 0;
 }
 
-s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, s32 a6, s32 a7,
+s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, s32 a6, s32 a7,
                                       s32 a8) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -181,8 +181,8 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, str
     return v1;
 }
 
-s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct UnkS32x2 *a5, MtxFx22 *a6, s32 a7,
-                                      s32 a8, s32 a9, s32 a10, s32 a11) {
+s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, GXOamAttr *a3, s32 a4, struct Unk020031ac *a5, MtxFx22 *a6,
+                                      s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     GXOamAttr *v3;
@@ -346,7 +346,7 @@ void CG2DCell::func_0200b2c0() {
     }
 }
 
-s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct UnkS32x2 *a5) {
+s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct Unk020031ac *a5) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -363,7 +363,7 @@ s32 CG2DCell::func_0200b300(s32 a1, GXOamAttr *a2, s32 a3, s32 a4, struct UnkS32
     v1 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        UnkS32x2 sp14 = *a5;
+        Unk020031ac sp14 = *a5;
         v4 = mUnk_04;
         switch (v4) {
             case 1:

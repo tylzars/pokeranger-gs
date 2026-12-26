@@ -37,7 +37,7 @@ struct Unk02052688 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct UnkS32x2 *mUnk_18;
+    /* 18 */ struct Unk020031ac *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
     /* 20 */ struct UnkS32x4 *mUnk_20;
     /* 24 */ struct Unk02052688F *mUnk_24;
@@ -90,13 +90,13 @@ public:
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v6();
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e5ee8(s32 a1, s32 a2);
     void func_ov003_020e5f84(s32 a1);
-    s32 func_ov003_020e5ff8(struct UnkS32x2 *a1);
+    s32 func_ov003_020e5ff8(struct Unk020031ac *a1);
     s32 func_ov003_020e605c();
-    s32 func_ov003_020e6070(struct UnkS32x2 *a1);
+    s32 func_ov003_020e6070(struct Unk020031ac *a1);
     u32 func_ov003_020e5580_wrap();
 
     /* 3c */ u8 pad_3c[0x4];

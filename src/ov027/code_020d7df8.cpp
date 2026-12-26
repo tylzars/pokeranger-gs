@@ -446,7 +446,7 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8860(u8 *ba1, u8 *ba2) {
     } while (v4 < 4);
     v7 = (s32) func_020010ec(0x104, 4);
     InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
-    CryptRc4Bytes((void *) v7, (u8 *) (a1 + 0x50), 0x358, (u8 *) a2);
+    CryptRc4Bytes((void *) v7, (void *) (a1 + 0x50), 0x358, (void *) a2);
     if (v7 == 0) {
         return;
     }

@@ -133,7 +133,7 @@ struct Unkov028_020dabd8Z {
 struct Unkov028_020dabd8X {
     /* 00 */ s32 pad_00[15];
     /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
+    /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
 static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
@@ -185,7 +185,7 @@ static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
     G3_Translate(x, y, z);
 }
 
-s32 CDemoCloud::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CDemoCloud::func_v2(s32 a1, Unk020031ac *a2) {
     G3_RestoreMtx(0);
     func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
@@ -203,7 +203,7 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_MtxMode(1);
     struct Unkov028_020dabd8X *v2 = mUnk_10d0;
     if (v2) {
-        struct UnkS32x2 *v3 = v2->mUnk_40;
+        struct Unk020031ac *v3 = v2->mUnk_40;
         reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
         struct Unkov028_020dabd8Z *v6 = mUnk_10d0->mUnk_3c;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |

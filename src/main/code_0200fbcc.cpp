@@ -165,7 +165,7 @@ struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     struct Unk0200f4a8X *v14;
     s32 v15;
     u32 v17;
-    struct UnkS32x2 *v18;
+    struct Unk020031ac *v18;
     s32 v19;
     s32 v20;
     s32 v21;
@@ -183,7 +183,7 @@ struct Unk02010668 *func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     v5 = v2;
     v4->mUnk_1c = (struct Unk0200f4a8X *) ((s32) v4 + (s32) v4->mUnk_1c);
     v6 = v2;
-    v4->mUnk_24 = (struct UnkS32x2 *) ((s32) v4 + (s32) v4->mUnk_24);
+    v4->mUnk_24 = (struct Unk020031ac *) ((s32) v4 + (s32) v4->mUnk_24);
     v7 = v2;
     u32 v8 = v4->mUnk_09;
     v9 = 0;

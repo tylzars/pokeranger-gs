@@ -1,16 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "unk_plain_types.h"
 
 struct Unkov003_020f26f4B;
-struct Unk020031ac {
-    s32 func_020031ac();
-    s32 func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);
-
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk020031acB : public Unk020031ac {
     Unk020031acB(const Unk020031ac &a1) : Unk020031ac(a1) {}
     Unk020031acB(const Unk020031ac *a1) {

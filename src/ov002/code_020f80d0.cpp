@@ -32,7 +32,7 @@ Unkov002_02129918 data_ov002_02129918;
 UnkStruct_020f80d0 data_ov002_02129914;
 UnkStruct_020f80d0 data_ov002_0212991c;
 
-s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4,
+s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Unk020031ac *a4,
                                             struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
@@ -50,8 +50,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     s32 (***v15)(...);
     s32 (***v16)(...);
     s32 v18;
-    struct UnkS32x2 b16;
-    struct UnkS32x2 b8;
+    struct Unk020031ac b16;
+    struct Unk020031ac b8;
     struct Vec3 b24;
 
     v2 = a2;
@@ -143,16 +143,16 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
     return 0;
 }
 
-static inline s32 func_ov002_020f83c4_len(struct UnkS32x2 v) {
+static inline s32 func_ov002_020f83c4_len(struct Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
-s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct UnkS32x2 *a3) {
+s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3) {
     s32 hit = 0;
     if (a3) {
-        struct UnkS32x2 pt;
-        struct UnkS32x2 acc;
-        struct UnkS32x2 n;
+        struct Unk020031ac pt;
+        struct Unk020031ac acc;
+        struct Unk020031ac n;
         struct Vec3 b32;
         b32.x = a1->mUnk_00;
         b32.y = a1->mUnk_04;

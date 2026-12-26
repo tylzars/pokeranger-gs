@@ -48,5 +48,5 @@ public:
     /* 3a0 */ s32 mUnk_3a0;
 };
 
-extern struct UnkS32x2 data_ov002_02128bfc;
+extern struct Unk020031ac data_ov002_02128bfc;
 extern class CFieldUpper data_ov002_02129980;

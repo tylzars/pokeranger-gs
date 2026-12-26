@@ -829,11 +829,11 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
 void CBrowserScene::func_ov008_020d286c() {
     s32 a0 = (s32) this;
     s32 v1;
-    struct UnkS32x2 *v2;
+    struct Unk020031ac *v2;
 
     v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = (struct UnkS32x2 *) ((UnkStruct_02016094 *) (a0 + 0x2c))->func_02017ca0();
+        v2 = (struct Unk020031ac *) ((UnkStruct_02016094 *) (a0 + 0x2c))->func_02017ca0();
         if (!v2) {
             break;
         }

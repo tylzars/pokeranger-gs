@@ -26,9 +26,9 @@ public:
 
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 
-extern struct UnkS32x2 data_ov002_02120b8c[10];
-extern struct UnkS32x2 data_ov002_02120bdc[13];
-extern struct UnkS32x2 *data_ov002_02120b84[2];
+extern struct Unk020031ac data_ov002_02120b8c[10];
+extern struct Unk020031ac data_ov002_02120bdc[13];
+extern struct Unk020031ac *data_ov002_02120b84[2];
 
 #include "main/code_02012fcc.h"
 #include "ov002/code_020f88ac.h"

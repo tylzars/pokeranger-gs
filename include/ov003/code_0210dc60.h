@@ -109,4 +109,4 @@ struct Unkov003_0210e3a4B {
     /* 34 */ s32 mUnk_34;
 };
 
-void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, class CSkyContext *a1);
+void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, CSkyContext *a1);

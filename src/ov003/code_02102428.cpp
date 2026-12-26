@@ -516,7 +516,7 @@ s32 func_ov003_0210291c(UnkS32x7 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = data_ov003_0211c9c0[a0->mUnk_00];
     v2 = data_020b6468.func_02023648(v1);
@@ -573,7 +573,7 @@ s32 func_ov003_02102a88(UnkS32x7 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -635,7 +635,7 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
     return 0;
 }
 
-s32 func_ov003_02102bec(UnkS32x2 *a0) {
+s32 func_ov003_02102bec(Unk020031ac *a0) {
     s32 to = a0->mUnk_00 << 0xc;
     s32 frames = a0->mUnk_04;
     CSkyEnvEffectManage *v1 = data_ov003_02123148->mUnk_e54;
@@ -717,7 +717,7 @@ s32 func_ov003_02102d28(void) {
     return 0;
 }
 
-s32 func_ov003_02102d48(UnkS32x2 *a0) {
+s32 func_ov003_02102d48(Unk020031ac *a0) {
     s32 v1;
     s32 v2;
     CSkyContext *v7;

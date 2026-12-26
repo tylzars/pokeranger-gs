@@ -96,7 +96,7 @@ void Unkov003_020d52bc::func_ov003_020d4fc0() {
     s32 d = (s32) &data_020bd32c;
     s32 n = 0;
     for (s32 i = 0; i < 8; i++) {
-        struct UnkS32x2 *e = &p->mUnk_98.mUnk_00[i];
+        struct Unk020031ac *e = &p->mUnk_98.mUnk_00[i];
         if (e->mUnk_00 == 0) {
             break;
         }
@@ -134,7 +134,7 @@ void Unkov003_020d52bc::func_ov003_020d4fc0() {
         return;
     }
     for (s32 i = 0; i < 8; i++) {
-        struct UnkS32x2 *e = &p->mUnk_98.mUnk_00[i];
+        struct Unk020031ac *e = &p->mUnk_98.mUnk_00[i];
         if (e->mUnk_00 == 0) {
             break;
         }

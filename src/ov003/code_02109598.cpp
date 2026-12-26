@@ -227,7 +227,7 @@ s32 func_02021b1c(...);
 
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
     Unk0200b91c *pD = (Unk0200b91c *) &data_020aa7d4;
 
     if (mUnk_10 == 0) {

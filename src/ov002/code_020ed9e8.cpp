@@ -264,7 +264,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) data_ov002_021260e0;
-    v2 = v1->func_ov002_020d8a9c((struct UnkS32x2 *) func_v11(), 0x30, 0x60, 0x260);
+    v2 = v1->func_ov002_020d8a9c((struct Unk020031ac *) func_v11(), 0x30, 0x60, 0x260);
     if (v2 <= 0) {
         return;
     }
@@ -355,9 +355,9 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
         (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
         (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-        struct UnkS32x2 v1;
+        struct Unk020031ac v1;
 
-        func_0200d140((struct UnkS32x2 *) &a1->mUnk_b0, (struct UnkS32x2 *) func_v11(), &v1);
+        func_0200d140((struct Unk020031ac *) &a1->mUnk_b0, (struct Unk020031ac *) func_v11(), &v1);
         struct UnkS32x4 v3 = mUnk_7f4;
         v3.mUnk_00 += v1.mUnk_00;
         v3.mUnk_04 += v1.mUnk_04;

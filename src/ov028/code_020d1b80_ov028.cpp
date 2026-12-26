@@ -174,12 +174,12 @@ void CDemoScene::func_ov028_020d21cc() {
     G3X_Reset();
     v1->func_0200ce88();
     v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04.mUnk_04.mUnk_00);
-    UnkS32x2 saved = *(UnkS32x2 *) &v2->mUnk_04.mUnk_04.mUnk_00;
-    UnkS32x2 pos = saved;
+    Unk020031ac saved = *(Unk020031ac *) &v2->mUnk_04.mUnk_04.mUnk_00;
+    Unk020031ac pos = saved;
     if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {
         pos.mUnk_04 += 0xc0000;
     }
-    *(UnkS32x2 *) &v2->mUnk_04.mUnk_04.mUnk_00 = pos;
+    *(Unk020031ac *) &v2->mUnk_04.mUnk_04.mUnk_00 = pos;
     v1->func_0200cf88();
     v2->func_ov028_020d257c();
     CDemoState *v12 = mUnk_10;
@@ -187,7 +187,7 @@ void CDemoScene::func_ov028_020d21cc() {
         v12->func_v3();
     }
     v1->func_0200cef8();
-    *(UnkS32x2 *) &v2->mUnk_04.mUnk_04.mUnk_00 = saved;
+    *(Unk020031ac *) &v2->mUnk_04.mUnk_04.mUnk_00 = saved;
     reg_G3_SWAP_BUFFERS = 1;
 }
 

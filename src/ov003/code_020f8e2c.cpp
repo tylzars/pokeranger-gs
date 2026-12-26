@@ -613,7 +613,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     }
 }
 
-s32 CCaptureBeforeState::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;

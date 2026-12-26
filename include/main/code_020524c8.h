@@ -6,8 +6,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
-
-struct Unk020524c8B : public UnkS32x2 {
+struct Unk020524c8B : public Unk020031ac {
     Unk020524c8B();
 };
 

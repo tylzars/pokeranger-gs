@@ -111,14 +111,14 @@ void CWaterPlayerControl::func_ov023_020d734c(CWaterPlayer *a1) {
 
 void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     CWaterPlayer *v1;
-    struct UnkS32x2 *v2;
+    struct Unk020031ac *v2;
     s32 v3;
     CWaterPlayer *v4;
     s32 v5;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = mUnk_04;
-    v2 = (UnkS32x2 *) v1->func_v11();
+    v2 = (Unk020031ac *) v1->func_v11();
     v3 = v2->mUnk_00;
     b0.mUnk_04 = v2->mUnk_04;
     b0.mUnk_00 = v3;

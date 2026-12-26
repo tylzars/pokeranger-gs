@@ -303,7 +303,7 @@ void CEnvEffectRoar::func_v27(s32 a1) {}
 
 void CEnvEffectRoar::func_v28() {}
 
-s32 CEnvEffectRoar::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectRoar::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

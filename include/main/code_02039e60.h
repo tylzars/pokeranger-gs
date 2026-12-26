@@ -28,7 +28,7 @@ class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectWaterGameFilter();
     virtual ~CEnvEffectWaterGameFilter();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
@@ -45,7 +45,7 @@ class CEnvEffectEventSign : public CEnvEffMassPrimBase {
 public:
     CEnvEffectEventSign();
     virtual ~CEnvEffectEventSign();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(void *a1);

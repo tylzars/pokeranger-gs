@@ -180,7 +180,7 @@ void CSkyActor::func_ov003_0210a704() {
     func_v9(sp4 << 0xc, sp0 << 0xc);
 }
 
-void CSkyActor::func_ov003_0210a74c(UnkS32x2 *a1, UnkS32x2 *a2) {
+void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
     s32 v12;
     s32 v11;
     s32 v10;
@@ -243,7 +243,7 @@ void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, C
     mUnk_18 = a5;
 }
 
-s32 CSkyActor::CDrawPers::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

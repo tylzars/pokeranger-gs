@@ -13,7 +13,7 @@ struct Unkov003_020e4824C;
 
 struct Unkov003_020e4824C {
     /* 000 */ u8 pad_00[0x164];
-    /* 164 */ struct UnkS32x2 mUnk_164;
+    /* 164 */ struct Unk020031ac mUnk_164;
     /* 16c */ u8 mUnk_16c;
 };
 

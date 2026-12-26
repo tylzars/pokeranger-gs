@@ -44,7 +44,7 @@ public:
     virtual void func_v3();
     virtual void func_v5(class CSkyContext *a1);
     virtual ~CSkyEventFlightState();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 10 */ s32 mUnk_10;

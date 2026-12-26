@@ -44,7 +44,7 @@ public:
     CPlayerMapLocation();
     void func_0205b5f8();
     virtual ~CPlayerMapLocation();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 00c */ u8 mUnk_0c[0x500];

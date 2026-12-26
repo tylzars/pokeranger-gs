@@ -228,7 +228,7 @@ public:
 
 struct Unk02029298B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct UnkS32x2 *mUnk_04;
+    /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -297,11 +297,11 @@ public:
     void func_02029290(s32 a1);
     void func_02029298(struct Unk02029298B *a1);
     void func_02029424(struct Unk020293ecB *a1, s32 a2);
-    void func_02029624(struct Unk020292c4B *a1, struct UnkS32x2 *a2);
+    void func_02029624(struct Unk020292c4B *a1, struct Unk020031ac *a2);
     void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual s32 func_v4();
     virtual void func_v5(s32 a1);
@@ -309,8 +309,8 @@ public:
     virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
-    virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
-    virtual void func_v11(struct UnkS32x2 *a1, s32 a2);
+    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
     virtual void func_v12(s32 a1, s32 a2);
     virtual void func_v13(s32 a1, s32 a2);
     virtual void func_v14(s32 a1);
@@ -359,7 +359,7 @@ public:
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u16 mUnk_9e;
     /* a0 */ struct Unk020292c4B *mUnk_a0;
-    /* a4 */ struct UnkS32x2 *mUnk_a4;
+    /* a4 */ struct Unk020031ac *mUnk_a4;
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
 
@@ -469,7 +469,7 @@ public:
     void func_02026468(s32 a1, s32 a2, s32 a3);
     void func_02026704(s32 a1, u32 a2, class UnkStruct_02023088 *a3);
     void func_02025d04(s32 a1, void *a2, s32 a3);
-    void func_02025ef8(s32 a1, struct UnkS32x2 *a2, s32 a3);
+    void func_02025ef8(s32 a1, struct Unk020031ac *a2, s32 a3);
     void func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2);
     void func_02028880(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
     void func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

@@ -249,12 +249,12 @@ s32 func_ov026_020d1f64(struct Unkov026_020d1e50Z *a0, s32 a1) {
     return v2;
 }
 
-void func_ov026_020d1f9c(struct UnkS32x2 *a0) {
+void func_ov026_020d1f9c(struct Unk020031ac *a0) {
     a0->mUnk_00 = -1;
     a0->mUnk_04 = -1;
 }
 
-s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct UnkS32x2 *a1, s32 a2) {
+s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Unk020031ac *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -270,7 +270,7 @@ s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct UnkS32x2 *a1, s32 
     return v2;
 }
 
-s32 func_ov026_020d1ff0(struct UnkS32x2 *a0) {
+s32 func_ov026_020d1ff0(struct Unk020031ac *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

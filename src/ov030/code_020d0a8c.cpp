@@ -598,7 +598,7 @@ void CSignMemoListState::func_ov030_020d21e8() {
     slot = v2->mUnk_c3c;
     Unk020031ac pos = *&v2->mUnk_c34;
     *&mUnk_10.mUnk_c34 = pos;
-    base = (*(UnkS32x2 *) &data_020bd32c).mUnk_00 + ((*(UnkS32x2 *) &data_020bd32c).mUnk_04 << 2);
+    base = (*(Unk020031ac *) &data_020bd32c).mUnk_00 + ((*(Unk020031ac *) &data_020bd32c).mUnk_04 << 2);
     LoadMemoImage(&mUnk_10, base, slot, pos);
 }
 

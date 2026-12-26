@@ -173,7 +173,7 @@ void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 
     p->mUnk_10[0].mUnk_0c = 0x1f;
 }
 
-s32 CWaterActor::CDrawBlur::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

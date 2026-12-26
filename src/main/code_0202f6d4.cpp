@@ -375,7 +375,7 @@ void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
     }
 }
 
-void CEnvEfParamPrim::func_v10(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEfParamPrim::func_v10(struct Unk020031ac *a1, s32 a2) {
     mUnk_14c = a1->mUnk_00;
     mUnk_150 = a1->mUnk_04;
     mUnk_15c = mUnk_14c;
@@ -384,7 +384,7 @@ void CEnvEfParamPrim::func_v10(struct UnkS32x2 *a1, s32 a2) {
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEfParamPrim::func_v11(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEfParamPrim::func_v11(struct Unk020031ac *a1, s32 a2) {
     mUnk_164 = a1->mUnk_00;
     mUnk_168 = a1->mUnk_04;
 }
@@ -396,7 +396,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
 
     func_v5(a1->mUnk_02);
     mUnk_110 = a1->mUnk_2c;
-    func_v10((struct UnkS32x2 *) &a1->mUnk_34, -1);
+    func_v10((struct Unk020031ac *) &a1->mUnk_34, -1);
     v1 = a1->mUnk_30;
     switch (mUnk_110) {
         case 1:
@@ -471,15 +471,15 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     }
     if (mUnk_7c == 0x8e) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34, (struct UnkS32x2 *) &a1->mUnk_34, 8, 194);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 8, 194);
     }
     if (mUnk_7c == 0x90) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34, (struct UnkS32x2 *) &a1->mUnk_34, 16, 20);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 16, 20);
     }
     if (mUnk_7c == 0x91) {
         mUnk_fc = 1;
-        func_02031234(&mUnk_1d0, (struct UnkS32x2 *) &a1->mUnk_34, (struct UnkS32x2 *) &a1->mUnk_34, 10, 337);
+        func_02031234(&mUnk_1d0, (struct Unk020031ac *) &a1->mUnk_34, (struct Unk020031ac *) &a1->mUnk_34, 10, 337);
     }
     mUnk_a8.mUnk_08 = a1->mUnk_54;
     mUnk_a8.mUnk_0c = a1->mUnk_58;
@@ -503,7 +503,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     }
 }
 
-s32 CEnvEfParamPrim::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEfParamPrim::func_v2(s32 a1, struct Unk020031ac *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

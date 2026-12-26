@@ -323,15 +323,15 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void CEnvEffectEmitPrim::func_v10(struct UnkS32x2 *a1, s32 a2) {
+void CEnvEffectEmitPrim::func_v10(struct Unk020031ac *a1, s32 a2) {
     mUnk_1a0 = a1->mUnk_00;
     mUnk_1a4 = a1->mUnk_04;
     mUnk_88 = a1->mUnk_00 >> 0xc;
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct UnkS32x2 *a2) {
-    UnkS32x2 *p2 = a2;
+s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020031ac *a2) {
+    Unk020031ac *p2 = a2;
     struct R6Pair {
         s32 x;
         s32 y;

@@ -85,7 +85,7 @@ public:
 };
 
 struct Unkov002_020d8a9cZ {
-    s32 func_ov002_020d8a9c(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
+    s32 func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4);
     /* 000 */ s32 pad_00[72];
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;

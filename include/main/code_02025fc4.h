@@ -68,14 +68,14 @@ public:
     CEnvEfParamPrim();
     void func_020300d0(UnkStruct_02023088 *a1);
     virtual ~CEnvEfParamPrim() {}
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
-    virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
-    virtual void func_v11(struct UnkS32x2 *a1, s32 a2);
+    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
     virtual void func_v12(s32 a1, s32 a2);
     virtual void func_v13(s32 a1, s32 a2);
     virtual void func_v19();

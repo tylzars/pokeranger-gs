@@ -316,7 +316,7 @@ struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
 
-s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020031ac *a2) {
     Unk02032cb8P v1;
 
     G3_RestoreMtx(0);
@@ -430,7 +430,7 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct Unk02030ad0 *a2) {
     s32 index __attribute__((aligned(4))) = a1;
 
     mUnk_27c[index].mUnk_00 = (struct Unk020292c4B *) mUnk_1a0[index];
-    mUnk_27c[index].mUnk_04 = (struct UnkS32x2 *) mUnk_1b4[index];
+    mUnk_27c[index].mUnk_04 = (struct Unk020031ac *) mUnk_1b4[index];
     mUnk_27c[index].mUnk_14 = 0x10;
     mUnk_27c[index].mUnk_08 = 0;
     mUnk_27c[index].mUnk_0c = 0;

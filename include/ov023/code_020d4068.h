@@ -165,6 +165,6 @@ extern struct Unkov023_020d0690V *data_ov023_020d9460;
 
 s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2);
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct UnkS32x2 *a3);
+void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unk020031ac *a3);
 void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2);
 void *func_ov023_020d45bc(s32 a0, s32 a1);

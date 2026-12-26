@@ -26,8 +26,7 @@ void Unk0200747c::func_02007794() {
     mUnk_08 = 1;
 }
 
-void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6,
-                   s32 a7) {
+void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
     s32 v1;
     NNSG2dFont *v2;
     SplitCharFunc *v3;
@@ -187,7 +186,7 @@ void Unk02007b08::func_02007b08(struct Unk0200696cB *a1, s32 a2, s32 a3) {
     mUnk_7c = 0;
 }
 
-void Unk02007b08::func_02007b9c(struct CG2DCell *a1, struct UnkS32x2 *a2) {
+void Unk02007b08::func_02007b9c(struct CG2DCell *a1, struct Unk020031ac *a2) {
     mUnk_1c = a1;
     mUnk_20 = a2;
 }
@@ -224,7 +223,7 @@ s32 Unk02007b08::func_02007c64() {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct UnkS32x2 *v6;
+    struct Unk020031ac *v6;
     u32 v7;
     s32(*v8)[4];
     u8 *v9;
@@ -463,7 +462,7 @@ s32 Unk02007b08::func_0200827c() {
 
 extern const u8 data_02096b60[];
 
-static inline void func_020082a8_inline(struct UnkS32x2 *pos, s32 i, s32 x, s32 y) {
+static inline void func_020082a8_inline(struct Unk020031ac *pos, s32 i, s32 x, s32 y) {
     pos[i].mUnk_00 = x;
     pos[i].mUnk_04 = y;
 }

@@ -457,7 +457,7 @@ static inline void func_ov028_020d5250_inline(s32 x, s32 y, s32 z) {
     G3_Translate(x, y, z);
 }
 
-s32 CDemoObject::CDraw::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
@@ -473,7 +473,7 @@ s32 CDemoObject::CDraw::func_v2(s32 a1, struct UnkS32x2 *a2) {
 struct Unkov028_020d5294D {
     /* 00 */ u8 pad_00[0x3c];
     /* 3c */ struct Unkov028_020d5294F *mUnk_3c;
-    /* 40 */ struct UnkS32x2 *mUnk_40;
+    /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
 struct Unkov028_020d5294F {
@@ -489,7 +489,7 @@ struct Unkov028_020d5294F {
 // non-matching: regs, sched
 void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d5294D *v1;
-    struct UnkS32x2 *v2;
+    struct Unk020031ac *v2;
     s32 v3;
     struct Unkov028_020d5294F *v5;
     struct Unkov028_020d5294F *v6;

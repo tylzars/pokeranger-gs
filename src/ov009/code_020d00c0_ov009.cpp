@@ -279,7 +279,7 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
-        if (((Q0bdc *) ((*(UnkS32x2 *) &data_020bd32c).mUnk_00 + ((data_020bd32c).mUnk_04 << 2)))->a[v1 - 1] == 1) {
+        if (((Q0bdc *) ((*(Unk020031ac *) &data_020bd32c).mUnk_00 + ((data_020bd32c).mUnk_04 << 2)))->a[v1 - 1] == 1) {
             mUnk_20.func_02016900(0, a1 + 0x10);
             return;
         }
@@ -290,10 +290,10 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {
-    struct UnkS32x2 *p;
+    struct Unk020031ac *p;
 
     for (;;) {
-        p = (UnkS32x2 *) mUnk_20.func_02017ca0();
+        p = (Unk020031ac *) mUnk_20.func_02017ca0();
         if (!p) {
             return;
         }

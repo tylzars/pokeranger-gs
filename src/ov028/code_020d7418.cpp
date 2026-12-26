@@ -55,7 +55,7 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
 
 extern "C" void MTX_Identity44_(void *a0);
 
-s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020031ac *a2) {
     struct Unk0200d0a8 *p2 = (struct Unk0200d0a8 *) a2;
     mUnk_10 = a1 + 1;
     Unk020031ac v1 = *(Unk020031ac *) p2;

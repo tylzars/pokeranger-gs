@@ -637,7 +637,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
 
         d.mUnk_04 -= 0xc000;
         data_020b6468.func_02025d04(0xe8, &d, 0);
-        data_020b6468.func_02025ef8(0xe8, (struct UnkS32x2 *) &e, 0);
+        data_020b6468.func_02025ef8(0xe8, (struct Unk020031ac *) &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;
@@ -2091,7 +2091,7 @@ s32 CFieldContext::func_v20() {
     return v1;
 }
 
-s32 Unkov002_020d8a9cZ::func_ov002_020d8a9c(struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4) {
+s32 Unkov002_020d8a9cZ::func_ov002_020d8a9c(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2495,7 +2495,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
     return mUnk_21c8;
 }
 
-s32 CFieldContext::func_ov002_020d9e58(struct UnkS32x2 a1) {
+s32 CFieldContext::func_ov002_020d9e58(struct Unk020031ac a1) {
     s32 top = a1.mUnk_04;
     if (mUnk_22ba == 1) {
         Unk020031ac pos = *mUnk_128->func_v11();

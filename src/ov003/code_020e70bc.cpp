@@ -30,7 +30,7 @@
 #include "ov003/code_020e6140.h"
 #include "unk_virtuals.h"
 
-s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct UnkS32x2 a1) {
+s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct Unk020031ac a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -52,9 +52,9 @@ s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct UnkS32x2 a1) {
     return v5;
 }
 
-s32 func_ov003_020e7130(struct UnkS32x2 a0, struct Unkov003_020e7380Z a1) {
+s32 func_ov003_020e7130(struct Unk020031ac a0, struct Unkov003_020e7380Z a1) {
     if ((a0.mUnk_04 <= a1.mUnk_00[1]) != (a0.mUnk_04 <= a1.mUnk_00[3])) {
-        struct UnkS32x2 v1;
+        struct Unk020031ac v1;
 
         v1.mUnk_00 = a0.mUnk_00 - 0x100000;
         v1.mUnk_04 = a0.mUnk_04;
@@ -64,4 +64,3 @@ s32 func_ov003_020e7130(struct UnkS32x2 a0, struct Unkov003_020e7380Z a1) {
     }
     return 0;
 }
-

@@ -29,7 +29,7 @@ public:
     void func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4);
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov025_020d0900(s32 a1);
     void func_ov025_020d0994();
@@ -96,7 +96,6 @@ s32 func_ov025_020d0b50(struct UnkS32x5 *a0);
 s32 func_ov025_020d0bf4(s32 *a0);
 s32 func_ov025_020d0c44(struct UnkS32x5 *a0);
 s32 func_ov025_020d0c84(struct UnkS32x5 *a0);
-
 
 /* script system calls */
 s32 func_ov025_020d0ab8(s32 *a0);

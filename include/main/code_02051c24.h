@@ -28,10 +28,10 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct UnkS32x2 *mUnk_18;
+    /* 18 */ struct Unk020031ac *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
     /* 20 */ struct UnkS32x4 *mUnk_20;
-    /* 24 */ struct UnkS32x2 *mUnk_24;
+    /* 24 */ struct Unk020031ac *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };
 

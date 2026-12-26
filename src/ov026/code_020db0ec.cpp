@@ -153,7 +153,7 @@ void CMultiPlayQuestSelectScene::func_ov026_020db6a4() {
 }
 
 void CMultiPlayQuestSelectScene::func_v24() {
-    struct UnkS32x2 *p;
+    struct Unk020031ac *p;
 
     if (mUnk_23cc != 0 || mUnk_23c8 != mUnk_10.func_02017cc0()) {
         mUnk_23c8 = mUnk_10.func_02017cc0();
@@ -163,7 +163,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         func_v33();
         mUnk_23cc = 0;
     }
-    while ((p = (struct UnkS32x2 *) mUnk_10.func_02017ca0()) != 0) {
+    while ((p = (struct Unk020031ac *) mUnk_10.func_02017ca0()) != 0) {
         func_v32(p->mUnk_00, p->mUnk_04);
         p->mUnk_00 = -1;
         p->mUnk_04 = -1;

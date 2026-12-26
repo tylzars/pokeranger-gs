@@ -86,7 +86,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
+s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unk020031ac *a2) {
     s32 v2;
     s32 v3;
     s32 v4;

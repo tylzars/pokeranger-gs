@@ -148,7 +148,7 @@ public:
 
 class CFieldUpperNormal;
 
-extern struct UnkS32x2 data_ov002_021247b4;
+extern struct Unk020031ac data_ov002_021247b4;
 
 struct Unkov002_02107ebcZ;
 class CFieldUpperNormal;

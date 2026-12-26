@@ -339,7 +339,7 @@ static inline void func_0202d824_inline(s32 a, s32 b, s32 c) {
     G3_Translate(a, b, c);
 }
 
-s32 CEnvEffectRain::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020031ac *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
     struct Unk02023f64 *a = (struct Unk02023f64 *) a2;
     s32 x;
@@ -410,4 +410,3 @@ CEnvEffectRain::~CEnvEffectRain() {}
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
-

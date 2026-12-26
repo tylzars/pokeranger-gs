@@ -9,7 +9,7 @@
 
 struct Unk02109980E {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct UnkS32x2 mUnk_04;
+    /* 4 */ struct Unk020031ac mUnk_04;
 };
 
 extern const struct Unk02109980E data_ov002_0211fb88;

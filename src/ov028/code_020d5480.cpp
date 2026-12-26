@@ -89,7 +89,7 @@ void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, class CA
     a0->mUnk_1c = a5;
 }
 
-s32 CDemoActor::CDraw::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

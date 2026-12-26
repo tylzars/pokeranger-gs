@@ -113,7 +113,7 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
 }
 
 void CEnvEffectStormEdge::func_0202ea08() {
-    UnkS32x2 *v1;
+    Unk020031ac *v1;
     Unk020292c4B *v2;
     s32 v3;
     struct UnkS16x2 *v4;

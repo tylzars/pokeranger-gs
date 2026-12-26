@@ -18,7 +18,7 @@ class CEnvEffectFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectFilter();
     virtual ~CEnvEffectFilter();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
@@ -33,15 +33,15 @@ public:
     void func_0203435c(s32 a1, s32 a2, s32 a3, s32 a4);
     CEnvEffectSpot();
     virtual ~CEnvEffectSpot();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual s32 func_v4();
     virtual void func_v6();
     virtual void func_v7(void *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
-    virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
-    virtual void func_v11(struct UnkS32x2 *a1, s32 a2);
+    virtual void func_v10(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v11(struct Unk020031ac *a1, s32 a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
@@ -50,7 +50,7 @@ public:
     /* 0f4 */ u16 mUnk_f4;
     /* 0f6 */ u8 pad_f6[0x2];
     /* 0f8 */ struct Unk020292c4B *mUnk_f8[2];
-    /* 100 */ struct UnkS32x2 *mUnk_100[2];
+    /* 100 */ struct Unk020031ac *mUnk_100[2];
 };
 
 struct Unk02034e8c {
@@ -73,7 +73,7 @@ class CEnvEffectSnow : public CEnvEffMassPrimBase {
 public:
     CEnvEffectSnow();
     virtual ~CEnvEffectSnow();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(void *a1);

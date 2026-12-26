@@ -457,7 +457,7 @@ public:
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
-    virtual void func_v37(struct UnkS32x2 *a1, s32 a2);
+    virtual void func_v37(struct Unk020031ac *a1, s32 a2);
     virtual s32 func_v38();
     virtual void func_v39();
     void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
@@ -528,7 +528,7 @@ public:
     void func_ov002_020dac24(s32 a1);
     void func_ov002_020daca0();
     virtual ~CFieldColorFilter();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -565,7 +565,7 @@ class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_02015534(s32 a1);
     void func_020155d8();
@@ -595,7 +595,7 @@ class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     void func_02015bc4(s32 a1);
@@ -619,7 +619,7 @@ public:
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void func_0201406c(char *a1, s32 a2);
@@ -1085,7 +1085,7 @@ public:
     s32 func_ov002_020d8568(char *a, BOOL b, s32 c);
     void func_ov002_020d8744();
     void func_ov002_020d5b44();
-    s32 func_ov002_020d9e58(struct UnkS32x2 a1);
+    s32 func_ov002_020d9e58(struct Unk020031ac a1);
     void func_ov002_020da1d0();
     void func_ov002_020da258();
 
@@ -1197,13 +1197,13 @@ inline CFieldContext::CFieldContext()
 struct Unk020f88acC;
 
 struct UnkS32x4;
-struct UnkS32x2;
+struct Unk020031ac;
 class UnkStruct_020f80d0 {
 public:
     UnkStruct_020f80d0();
-    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6);
+    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct Unk020031ac *a4, struct UnkS32x4 *a5, s32 *a6);
     void func_ov002_020f8558();
-    s32 func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct UnkS32x2 *a3);
+    s32 func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, struct Unk020031ac *a3);
 
     /* 0 */ s32 mUnk_00;
 };

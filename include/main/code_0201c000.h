@@ -66,7 +66,7 @@ public:
     /* 0538 */ s32 mUnk_538;
     /* 053c */ s32 mUnk_53c;
     /* 0540 */ struct CG2DCell mUnk_540[4];
-    /* 0760 */ struct UnkS32x2 mUnk_760[4];
+    /* 0760 */ struct Unk020031ac mUnk_760[4];
     /* 0780 */ struct CG2DCell mUnk_780[2];
     /* 0890 */ s32 mUnk_890;
     /* 0894 */ s32 mUnk_894;

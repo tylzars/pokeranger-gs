@@ -296,7 +296,7 @@ s32 func_ov023_020d17ac(s32 *a0) {
     return -1;
 }
 
-s32 func_ov023_020d17dc(UnkS32x2 *a0) {
+s32 func_ov023_020d17dc(Unk020031ac *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 
@@ -351,7 +351,7 @@ s32 func_ov023_020d1894(s32 *a0) {
     return w.mUnk_04 >> 0xc;
 }
 
-s32 func_ov023_020d18dc(UnkS32x2 *a0) {
+s32 func_ov023_020d18dc(Unk020031ac *a0) {
     s32 v1;
     CWaterEnemyObject *v2;
 

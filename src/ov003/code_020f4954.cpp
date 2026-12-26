@@ -193,7 +193,7 @@ void CCapturePokemon::func_ov003_020f4cc0() {
     mUnk_240 = 0;
 }
 
-s32 func_ov003_020f4cf0(UnkS32x2 *a0) {
+s32 func_ov003_020f4cf0(Unk020031ac *a0) {
     s32 v1;
     s32 v2;
 

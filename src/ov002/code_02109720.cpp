@@ -204,7 +204,7 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.func_02016c84(1, 15, mUnk_23ec / 100 % 10);
             mUnk_08.func_02016c84(1, 16, mUnk_23ec / 10 % 10);
             mUnk_08.func_02016c84(1, 17, mUnk_23ec % 10);
-            struct UnkS32x2 b = data_ov002_0211fb88.mUnk_04;
+            struct Unk020031ac b = data_ov002_0211fb88.mUnk_04;
             s32 c = mUnk_23e8 * 0x98 / mUnk_23e4;
             s32 e;
             s32 d = 0;

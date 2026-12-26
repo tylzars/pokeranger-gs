@@ -264,7 +264,7 @@ void UnkStruct_02016094::func_02016900(s32 a1, s32 a2) {
 s32 UnkStruct_02016094::func_0201692c(s32 a1) {
     CTouchPanel *v1;
     s32 v2;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = gGameData.func_02001d9c();
     if (mUnk_27c[0].mUnk_fe0 == 0) {
@@ -285,7 +285,7 @@ s32 UnkStruct_02016094::func_0201692c(s32 a1) {
 s32 UnkStruct_02016094::func_020169a8() {
     CTouchPanel *v1;
     s32 v2;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = gGameData.func_02001d9c();
     if (mUnk_27c[0].mUnk_fe0 == 0) {
@@ -302,7 +302,7 @@ s32 UnkStruct_02016094::func_020169a8() {
     return -1;
 }
 
-s32 UnkStruct_02016094::func_02016a28(UnkS32x2 *a1, s32 a2) {
+s32 UnkStruct_02016094::func_02016a28(Unk020031ac *a1, s32 a2) {
     u32 v3;
     CMenuButton *v4;
     s32 v5;

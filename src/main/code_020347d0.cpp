@@ -369,7 +369,7 @@ void CEnvEffectSnow::func_v27(s32 a1) {
     mUnk_170 = 1;
 }
 
-s32 CEnvEffectSnow::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020031ac *a2) {
     reg_G3_MTX_RESTORE = 0;
     volatile Unk020031ac origin;
     s32 px = a2->mUnk_00 >> 12;

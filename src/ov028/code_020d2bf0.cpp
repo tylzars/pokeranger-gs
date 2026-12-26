@@ -65,7 +65,7 @@ void func_ov028_020d2d58(s32 *a0) {
     data_020ab4a0.func_0200ce9c((CDrawable *) (a0 + 12));
 }
 
-s32 CDemoColorFilter::CDraw::func_v2(s32 a1, UnkS32x2 *a2) {
+s32 CDemoColorFilter::CDraw::func_v2(s32 a1, Unk020031ac *a2) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, a1 + 1);

@@ -31,7 +31,7 @@ struct Unk0200ee10 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk0200f4a8X *mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ struct UnkS32x2 *mUnk_24;
+    /* 24 */ struct Unk020031ac *mUnk_24;
 };
 
 struct Unk0200ee10C {

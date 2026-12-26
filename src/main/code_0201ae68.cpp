@@ -73,7 +73,7 @@ void CMenuExtObj::func_v3() {
 }
 
 inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct Unk0200b91c *anim) {
-    struct UnkS32x2 pos;
+    struct Unk020031ac pos;
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;

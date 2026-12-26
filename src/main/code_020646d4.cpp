@@ -191,10 +191,10 @@ struct Unk02012e2c_3 {
     /* 1c */ struct Unk020020a4_7 mUnk_1c;
 };
 
-s32 func_02064640(struct UnkS32x2 *a0) {
+s32 func_02064640(struct Unk020031ac *a0) {
     s32 v1;
     struct Unk02012e2c_3 *v2;
-    struct UnkS32x2 sp0;
+    struct Unk020031ac sp0;
 
     v1 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
@@ -208,7 +208,7 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     CTutorialObject *v3;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = a0->mUnk_04 << 0xc;
     b0.mUnk_00 = a0->mUnk_00 << 0xc;
@@ -239,7 +239,7 @@ s32 func_020646d4(struct UnkS32x3 *a0) {
 s32 func_02064728(struct UnkS32x4 *a0) {
     s32 v1;
     s32 v3;
-    UnkS32x2 sp0;
+    Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
@@ -306,7 +306,7 @@ s32 func_02064890(s32 *a0) {
     return 0;
 }
 
-s32 func_020648b4(struct UnkS32x2 *a0) {
+s32 func_020648b4(struct Unk020031ac *a0) {
     s32 v1;
     CTutorialObject *v2;
 
@@ -354,7 +354,7 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     CTutorialObject *v4;
-    struct UnkS32x2 b0;
+    struct Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -394,7 +394,7 @@ s32 func_02064a08(struct UnkS32x5 *a0) {
     s32 v2;
     s32 v4;
     CTutorialObject *v5;
-    UnkS32x2 sp0;
+    Unk020031ac sp0;
     s32 t0;
     s32 t1;
 
@@ -434,7 +434,7 @@ s32 func_02064a98(s32 *a0) {
     return v1->func_v13();
 }
 
-s32 func_02064ac0(struct UnkS32x2 *a0) {
+s32 func_02064ac0(struct Unk020031ac *a0) {
     u16 v1;
     class CActor *v2;
 
@@ -493,7 +493,7 @@ s32 func_02064bd0(s32 *a0) {
     return 0;
 }
 
-s32 func_02064bf4(struct UnkS32x2 *a0) {
+s32 func_02064bf4(struct Unk020031ac *a0) {
     s32 v1;
     CTutorialObject *v2;
 
@@ -543,7 +543,7 @@ void func_02064c98(struct UnkS32x5 *a0) {
     func_02064a08(a0);
 }
 
-s32 func_02064ca4(struct UnkS32x2 *a0) {
+s32 func_02064ca4(struct Unk020031ac *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

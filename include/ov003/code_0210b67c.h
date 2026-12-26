@@ -61,7 +61,7 @@ public:
             mUnk_198 = 0;
             MI_CpuFill8(&mUnk_10, 0, 0x180);
         }
-        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+        virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mUnk_0c;
@@ -100,7 +100,7 @@ public:
     s32 func_ov003_0210d054();
     void func_ov003_0210d198(struct UnkS32x3 *a1, s32 a2);
     void func_ov003_0210d1f0();
-    void func_ov003_0210d288(struct UnkS32x2 *a1, s32 a2, s32 a3);
+    void func_ov003_0210d288(struct Unk020031ac *a1, s32 a2, s32 a3);
     void func_ov003_0210d338();
     s32 func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov003_0210dbcc(s32 a1);

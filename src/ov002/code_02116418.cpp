@@ -987,7 +987,7 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     return 0;
 }
 
-s32 func_ov002_0211879c(struct UnkS32x2 *a0) {
+s32 func_ov002_0211879c(struct Unk020031ac *a0) {
     s32 v1;
     CActor *v2;
 
@@ -1019,7 +1019,7 @@ s32 func_ov002_02118800(s32 *a0) {
     return v1->func_v11()->mUnk_04 >> 0xc;
 }
 
-s32 func_ov002_02118830(struct UnkS32x2 *a0) {
+s32 func_ov002_02118830(struct Unk020031ac *a0) {
     CFieldContext *v1;
     s32 v2;
     s32 v3;
@@ -1226,7 +1226,7 @@ s32 func_ov002_02118c3c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_02118cac(struct UnkS32x2 *a0) {
+s32 func_ov002_02118cac(struct Unk020031ac *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

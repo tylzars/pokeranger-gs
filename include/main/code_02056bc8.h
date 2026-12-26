@@ -54,7 +54,7 @@ s32 func_020576f8(void);
 void func_02057708(s32 *a0);
 void func_0205773c(s32 *a0);
 s32 func_02057754(void);
-s32 func_02057768(struct UnkS32x2 *a0);
+s32 func_02057768(struct Unk020031ac *a0);
 s32 func_02057784(struct Unk02057784 *a0);
 s32 func_020577c0(struct Unk02057784 *a0);
 s32 func_02057800(struct Unk02057784 *a0);

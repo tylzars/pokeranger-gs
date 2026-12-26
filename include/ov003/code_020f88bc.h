@@ -15,7 +15,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(void *a1);
-    virtual s32 func_v23(class UnkS32x2 *a1);
+    virtual s32 func_v23(class Unk020031ac *a1);
     virtual s32 func_v24(void *a1, s32 a2);
     virtual s32 func_v25(void *a1, void *a2, s32 a3);
 
