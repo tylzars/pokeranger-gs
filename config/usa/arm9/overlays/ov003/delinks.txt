@@ -82,12 +82,22 @@ src/ov003/code_020dbd2c_ov003.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_020dca10.cpp:
-    .text       start:0x020dca10 end:0x020e34f8
+    .text       start:0x020dca10 end:0x020dcb38
     .init       start:0x02119b50 end:0x02119b7c
     .ctor       start:0x0211a6c4 end:0x0211a6c8
-    .rodata     start:0x021195e0 end:0x02119654
-    .data       start:0x0211b21c end:0x0211b458
     .bss        start:0x0211e538 end:0x0211e54c
+
+src/ov003/code_020dcb38.cpp:
+    .text       start:0x020dcb38 end:0x020dcb58
+    .rodata     start:0x021195e0 end:0x02119628
+
+src/ov003/code_020dcb58.cpp:
+    .text       start:0x020dcb58 end:0x020e2ec4
+    .rodata     start:0x02119628 end:0x02119654
+    .data       start:0x0211b21c end:0x0211b458
+
+src/ov003/code_020e2ec4.cpp:
+    .text       start:0x020e2ec4 end:0x020e34f8
 
 // provisional: file name and boundaries
 src/ov003/code_020e34f8.cpp:

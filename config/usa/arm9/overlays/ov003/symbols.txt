@@ -1956,8 +1956,8 @@ _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:
 @8137 kind:data(any) addr:0x021195d0 local
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
-@8539 kind:data(any) addr:0x02119628 local
-@8499 kind:data(any) addr:0x02119638 local
+@8693 kind:data(any) addr:0x02119628 local
+@8653 kind:data(any) addr:0x02119638 local
 data_ov003_02119654 kind:data(any) addr:0x02119654 local
 data_ov003_0211966c kind:data(any) addr:0x0211966c
 data_ov003_02119688 kind:data(any) addr:0x02119688
