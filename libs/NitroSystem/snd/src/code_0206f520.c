@@ -3,7 +3,7 @@
 #include "code_0206df8c.h"
 #include "code_0206f624.h"
 
-struct Unk020c5630 data_020c5630;
+struct StrmPlayerWork data_020c5630;
 
 OSMutex sDecodeMutex;
 

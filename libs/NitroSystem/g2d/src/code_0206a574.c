@@ -21,7 +21,7 @@ void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
 }
 
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
-    union Unk0206a574C *v1;
+    union NNSG2dAnimContent *v1;
     NNSG2dCellDataBank *v2;
     s32 v3;
     NNSG2dVramTransferData *v4;
@@ -188,8 +188,8 @@ u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR
     return numDstOam;
 }
 
-struct Unk0206aa64 data_020c2230;
+struct CellTransferStateManager data_020c2230;
 
 NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 a0) {
-    return data_020c2230.mUnk_08 + a0;
+    return data_020c2230.mStates + a0;
 }

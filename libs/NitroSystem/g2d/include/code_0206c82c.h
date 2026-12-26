@@ -15,10 +15,6 @@ struct SndSystemWork {
     /* 1c */ PMSleepCallbackInfo mPostSleepCallback;
 };
 
-struct Unk020c2280 {
-    /* 000 */ u8 pad_000[0x11e0];
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif

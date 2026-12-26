@@ -4,7 +4,7 @@
 
 s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
 
-void RelocateOffsetTable(struct Unk0206a11cB *table) {
+void RelocateOffsetTable(struct NNSG2dUserExCellAttrBank *table) {
     u16 i;
 
     table->mEntries = OFFSET_PTR(u8 *, table->mEntries, (u32) table);

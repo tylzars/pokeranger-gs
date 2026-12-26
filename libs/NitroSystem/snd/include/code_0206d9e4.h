@@ -4,9 +4,9 @@
 #include "code_020846d0.h"
 #include "code_0206ca58.h"
 
-struct Unk0206d9e4B;
+struct CaptureWork;
 
-struct Unk020c4ffc {
+struct CaptureMessageQueue {
     /* 00 */ OSMessageQueue mQueue;
     /* 20 */ void *mMessages[8];
 };
@@ -34,7 +34,7 @@ typedef struct CaptureParam {
 } CaptureParam;
 
 // The capture state, followed by the rest of its block.
-struct Unk0206d9e4B {
+struct CaptureWork {
     /* 000 */ CaptureParam mParam;
     /* 054 */ u8 pad_54[0x560];
 };

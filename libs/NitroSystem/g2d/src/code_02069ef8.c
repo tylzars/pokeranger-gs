@@ -5,8 +5,8 @@
 #include "code_02069f08.h"
 #include "screen_data_unpack.h"
 
-void RelocateExtendedCellBlock(struct Unk02069f6cB *a0) {
-    RelocateOffsetTable(&a0->mUnk_08);
+void RelocateExtendedCellBlock(struct NNSG2dUserExCellBlock *a0) {
+    RelocateOffsetTable(&a0->mCellAttrBank);
 }
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);

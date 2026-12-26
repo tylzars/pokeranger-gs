@@ -20,12 +20,12 @@ struct LetterCharInfo {
     /* 24 */ u32 mCl;
 };
 
-union Unk0206af0cB {
-    /* 0 */ u32 mUnk_00;
+union NNSiG2dObj1DParam {
+    /* 0 */ u32 mPacked;
     struct {
-        u32 mUnk_00 : 8;
-        u32 mUnk_01 : 8;
-    } mUnk_00_bits;
+        u32 mWidthShift : 8;
+        u32 mHeightShift : 8;
+    } mShifts;
 };
 
 #ifdef __cplusplus

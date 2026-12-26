@@ -24,7 +24,7 @@ typedef struct NNSG2dAnimDataT {
     /* 6 */ s16 mPy;
 } NNSG2dAnimDataT;
 
-union Unk0206a574C {
+union NNSG2dAnimContent {
     NNSG2dAnimDataSRT mSrt;
     NNSG2dAnimDataT mTrans;
 };

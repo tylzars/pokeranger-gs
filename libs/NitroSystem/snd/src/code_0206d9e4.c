@@ -9,8 +9,8 @@
 #include "sound_fader.h"
 
 s32 data_020c4ff4[2];
-struct Unk020c4ffc data_020c4ffc;
-struct Unk0206d9e4B data_020c503c;
+struct CaptureMessageQueue data_020c4ffc;
+struct CaptureWork data_020c503c;
 void NNS_SndUnlockChannel(u32 channels);
 void NNS_SndFreeAlarm(s32 alarm);
 

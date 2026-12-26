@@ -12,8 +12,8 @@ void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0) {
     NNSG2dCellDataWithBR *v3;
     NNSG2dVramTransferData *v5;
     NNSG2dVramTransferData *v6;
-    struct Unk02069f6cB *v7;
-    struct Unk02069f6cB *v8;
+    struct NNSG2dUserExCellBlock *v7;
+    struct NNSG2dUserExCellBlock *v8;
 
     a0->mPCellDataArrayHead += (u32) a0;
     v1 = (s32) GetPtrOamArrayHead_(a0);
@@ -28,11 +28,11 @@ void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0) {
         v6->mPCellTransferDataArray = OFFSET_PTR(NNSG2dCellVramTransferData, v6->mPCellTransferDataArray, (u32) v6);
         a0->mPVramTransferData = v6;
     }
-    v7 = (struct Unk02069f6cB *) a0->mExtendedData;
+    v7 = (struct NNSG2dUserExCellBlock *) a0->mExtendedData;
     if (v7 == 0) {
         return;
     }
-    v8 = OFFSET_PTR(struct Unk02069f6cB, v7, (u32) a0);
+    v8 = OFFSET_PTR(struct NNSG2dUserExCellBlock, v7, (u32) a0);
     a0->mExtendedData = (u32) v8;
     RelocateExtendedCellBlock(v8);
 }

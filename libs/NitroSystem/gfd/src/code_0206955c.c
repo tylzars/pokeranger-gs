@@ -81,9 +81,9 @@ fail:
 }
 
 void func_0206969c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
-    Unk02069360 *v2;
+    VramRange *v2;
     NNSiGfdLnkVramBlock *v1;
-    Unk02069360 sp0;
+    VramRange sp0;
 
     v1 = *a0;
     if (!v1) {
@@ -113,7 +113,7 @@ static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBloc
 s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3) {
     NNSiGfdLnkVramBlock *v1;
     NNSiGfdLnkVramBlock *v2;
-    Unk02069360 sp0;
+    VramRange sp0;
 
     sp0.mStart = a2;
     sp0.mEnd = a2 + a3;

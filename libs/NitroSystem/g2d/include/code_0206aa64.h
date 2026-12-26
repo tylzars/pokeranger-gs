@@ -3,9 +3,9 @@
 #include "types.h"
 #include "code_0206aa7c.h"
 
-struct Unk0206aa64 {
+struct CellTransferStateManager {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ NNSG2dCellTransferState *mUnk_08;
+    /* 8 */ NNSG2dCellTransferState *mStates;
 };
 
 #ifdef __cplusplus

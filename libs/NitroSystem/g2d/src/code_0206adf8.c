@@ -363,7 +363,7 @@ void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, N
     s32 v15;
     u32 v16;
     u32 v17;
-    union Unk0206af0cB v18;
+    union NNSiG2dObj1DParam v18;
     u8 *v19;
     s32 v20;
     u32 v21;
@@ -428,11 +428,11 @@ void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, N
     v1.mSrcBpp = a1->mPRes->mPGlyph->mBpp;
     v1.mDstBpp = a0->mDstBpp;
     v1.mDsrc = v1.mSrcBpp * a1->mPRes->mPGlyph->mCellWidth;
-    v18.mUnk_00 = a0->mParam;
+    v18.mPacked = a0->mParam;
     v25 = a0->mAreaWidth;
     v24 = a0->mAreaHeight;
-    v22 = v18.mUnk_00_bits.mUnk_00;
-    v21 = v18.mUnk_00_bits.mUnk_01;
+    v22 = v18.mShifts.mWidthShift;
+    v21 = v18.mShifts.mHeightShift;
     v17 = v6;
     for (v15 = a3; v15 > v12; v15 -= 8) {
         v1.mOfsY = v15;
@@ -556,7 +556,7 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
 }
 
 void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    union Unk0206af0cB u1;
+    union NNSiG2dObj1DParam u1;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -594,7 +594,7 @@ void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) 
     }
     v4 = a2 & ~7;
     v1 = a3 & ~7;
-    u1.mUnk_00 = v12->mParam;
+    u1.mPacked = v12->mParam;
     v27 = (v2 + 7) & ~7;
     v24 = (v3 + 7) & ~7;
     v26 = (v12->mDstBpp * 0x40) / 8;
@@ -603,8 +603,8 @@ void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) 
     v8 = v12->mAreaWidth;
     v9 = v12->mAreaHeight;
     v5 = v12->mCharBase;
-    v10 = u1.mUnk_00_bits.mUnk_00;
-    v11 = u1.mUnk_00_bits.mUnk_01;
+    v10 = u1.mShifts.mWidthShift;
+    v11 = u1.mShifts.mHeightShift;
     for (; v1 < v24; v1 += 8) {
         if (v1 < a3) {
             v18 = a3 - v1;
@@ -700,7 +700,7 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
 }
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    union Unk0206af0cB v1;
+    union NNSiG2dObj1DParam v1;
     const u8 *v2;
     s32 v3;
     s32 v4;
@@ -716,7 +716,7 @@ void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a
         v3 = 31 - GetCharIndex1D_inline(a3);
     }
     v2 = gObjSizes[v3][v4];
-    v1.mUnk_00_bits.mUnk_00 = v2[0];
-    v1.mUnk_00_bits.mUnk_01 = v2[1];
-    InitCharCanvas(a0, a1, a2, a3, a4, &data_0209ca14, v1.mUnk_00);
+    v1.mShifts.mWidthShift = v2[0];
+    v1.mShifts.mHeightShift = v2[1];
+    InitCharCanvas(a0, a1, a2, a3, a4, &data_0209ca14, v1.mPacked);
 }

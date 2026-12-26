@@ -6,18 +6,18 @@
 #include "code_02069f44.h"
 #include "screen_data_unpack.h"
 
-struct Unk0206a11cB {
+struct NNSG2dUserExCellAttrBank {
     /* 0 */ u16 mNumEntries;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ u8 **mEntries;
 };
 
-struct Unk02069f6cB {
-    /* 00 */ NNSG2dBinaryBlockHeader mUnk_00;
-    /* 08 */ struct Unk0206a11cB mUnk_08;
+struct NNSG2dUserExCellBlock {
+    /* 00 */ NNSG2dBinaryBlockHeader mHeader;
+    /* 08 */ struct NNSG2dUserExCellAttrBank mCellAttrBank;
 };
 
-struct Unk0206a11cB;
+struct NNSG2dUserExCellAttrBank;
 
 #ifdef __cplusplus
 extern "C" {

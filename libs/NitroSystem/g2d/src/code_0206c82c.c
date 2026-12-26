@@ -8,7 +8,7 @@ void EndSleep(void);
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndCaptureInit(void);
 struct SndSystemWork data_020c2240;
-struct Unk020c2280 data_020c2280[2] __attribute__((aligned(32)));
+u8 data_020c2280[2][0x11e0] __attribute__((aligned(32)));
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 
 void NNS_SndInit(void) {

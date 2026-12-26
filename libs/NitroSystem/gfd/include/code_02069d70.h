@@ -4,16 +4,16 @@
 #include "code_020680f0.h"
 #include "code_02069ec0.h"
 
-typedef struct Unk02069d70 {
+typedef struct NNSG2dUserExAnimSequenceAttr {
     /* 0 */ u16 mNumFrames;
     /* 4 */ void *mAttributes;
     /* 8 */ u32 *mFrameAttributes;
-} Unk02069d70;
+} NNSG2dUserExAnimSequenceAttr;
 
-typedef struct Unk02069d70B {
+typedef struct NNSG2dUserExAnimAttrBank {
     /* 0 */ u16 mNumSequences;
-    /* 4 */ Unk02069d70 *mSequenceAttrs;
-} Unk02069d70B;
+    /* 4 */ NNSG2dUserExAnimSequenceAttr *mSequenceAttrs;
+} NNSG2dUserExAnimAttrBank;
 
 #ifdef __cplusplus
 extern "C" {

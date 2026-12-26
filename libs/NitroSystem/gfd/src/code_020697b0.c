@@ -83,14 +83,14 @@ s32 NNS_GfdFreeLnkTexVram(u32 texKey) {
     return 2;
 }
 
-struct Unk02069948Size {
+struct TexVramBankSize {
     /* 0 */ u32 mSzByte;
     /* 4 */ u32 mSzByteNrm;
     /* 8 */ u32 mSzByte4x4;
 };
 
-struct Unk02069948Table {
-    /* 0 */ struct Unk02069948Size mUnk_00[4];
+struct TexVramBankSizes {
+    /* 0 */ struct TexVramBankSize mBanks[4];
 };
 
 NNS_GfdLnkTexVramManager gTexVramManager;
@@ -106,12 +106,12 @@ void NNS_GfdResetLnkTexVramState(void) {
     u32 n;
     u32 z;
     u32 i;
-    struct Unk02069948Table t = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
+    struct TexVramBankSizes t = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
     z = gTexVramManager.mSzByteFor4x4;
     h = z >> 1;
     n = gTexVramManager.mSzByte - (z + (z >> 1));
     {
-        struct Unk02069948Size *p = t.mUnk_00;
+        struct TexVramBankSize *p = t.mBanks;
         for (i = 0; i < 4; i++) {
             if ((i == 0 || i == 2) && p->mSzByte != 0 && z != 0) {
                 u32 v = p->mSzByte > z ? z : p->mSzByte;
@@ -122,9 +122,9 @@ void NNS_GfdResetLnkTexVramState(void) {
             p++;
         }
     }
-    t.mUnk_00[1].mSzByte -= h;
+    t.mBanks[1].mSzByte -= h;
     {
-        struct Unk02069948Size *p = t.mUnk_00;
+        struct TexVramBankSize *p = t.mBanks;
         u32 j;
         for (j = 0; j < 4; j++) {
             if (p->mSzByte != 0 && n != 0) {
@@ -141,17 +141,17 @@ void NNS_GfdResetLnkTexVramState(void) {
     gTexVramManager.mBlockList =
         (void *) NNSi_GfdInitLnkVramBlockPool(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0,
-                                       t.mUnk_00[0].mSzByte4x4);
-    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[0].mSzByte4x4,
-                                       t.mUnk_00[0].mSzByteNrm);
+                                       t.mBanks[0].mSzByte4x4);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mBanks[0].mSzByte4x4,
+                                       t.mBanks[0].mSzByteNrm);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000,
-                                       t.mUnk_00[2].mSzByte4x4);
+                                       t.mBanks[2].mSzByte4x4);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList,
-                                       t.mUnk_00[2].mSzByte4x4 + 0x40000, t.mUnk_00[2].mSzByteNrm);
+                                       t.mBanks[2].mSzByte4x4 + 0x40000, t.mBanks[2].mSzByteNrm);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000,
-                                       t.mUnk_00[3].mSzByteNrm);
+                                       t.mBanks[3].mSzByteNrm);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000,
-                                       t.mUnk_00[1].mSzByteNrm);
+                                       t.mBanks[1].mSzByteNrm);
     func_0206969c(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
     func_0206969c(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

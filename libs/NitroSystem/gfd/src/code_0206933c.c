@@ -18,7 +18,7 @@ void AddVramBlockSize(s32 addr, s32 size, s32 *total) {
     }
 }
 
-s32 func_02069360(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, Unk02069360 *a2) {
+s32 func_02069360(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, VramRange *a2) {
     NNSiGfdLnkVramBlock *v1;
     s32 v3;
     NNSiGfdLnkVramBlock *v4;
