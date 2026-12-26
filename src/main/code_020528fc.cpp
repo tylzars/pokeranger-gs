@@ -1573,42 +1573,31 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
     return (Unk02055da8C *) (v10->func_v22(v9->mUnk_10, v9->mUnk_12, 0));
 }
 
-// non-matching: size
+#pragma opt_propagation off
 void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
-    CPokemonSkill *o = this;
-    s32 v1;
-    u8 *v2;
-    s32 v4;
-    u16 v5;
-    struct Unk02053650 *v6;
-    s32 v7;
-    s32 v8;
-    struct Unk02053650 *v9;
-    struct Unk0205ba6cY sp8;
-    Unk020031ac sp0;
-
-    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
-    v2 = (u8 *) o->mUnk_198;
-    sp8 = *(const struct Unk0205ba6cY *) &data_0209c49c.mUnk_00[8];
-    func_02055f40(&sp0);
-    ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
-    v4 = o->mUnk_188->mUnk_124;
-    v5 = sp8.mUnk_00[v4 >> 0xe] + (u16) ((a1 << 0x10) / 0x168);
-    ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(v4);
-    v6 = o->mUnk_180;
-    v7 = v6->mUnk_18;
-    v8 = v6->mUnk_00;
-    o->mUnk_42 = 4;
-    o->mUnk_24 = v8;
-    o->mUnk_28h = v5;
-    o->mUnk_2a = a2;
-    o->mUnk_40 = v7 == 3;
-    func_02054830((UnkStruct_02053858 *) (v2 + v1));
-    v9 = o->mUnk_180;
-    ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v9->mUnk_10, v9->mUnk_12, v9->mUnk_14);
-    o->func_v13((UnkStruct_02053858 *) (v2 + v1));
-    func_02054710((UnkStruct_02053858 *) (v2 + v1), &sp0);
+    Unk0209c49c angles = data_0209c49c.mUnk_00[8];
+    Unk020031ac pos;
+    UnkStruct_02053858 *actor = &mUnk_198[mUnk_190];
+    func_02055f40(&pos);
+    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
+    s32 dir = mUnk_188->mUnk_124;
+    s32 base = angles.mUnk_00[dir >> 0xe];
+    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    actor->func_02010968(dir);
+    s32 done = mUnk_180->mUnk_18 == 3;
+    s32 anim = mUnk_180->mUnk_00;
+    mUnk_42 = 4;
+    mUnk_24 = anim;
+    mUnk_28h = angle;
+    mUnk_2a = a2;
+    mUnk_40 = done;
+    func_02054830(actor);
+    struct Unk02053650 *data = mUnk_180;
+    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    func_v13(actor);
+    func_02054710(actor, &pos);
 }
+#pragma opt_propagation reset
 
 void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6) {
     CPokemonSkill *o = this;
