@@ -2207,8 +2207,8 @@ _ZTS30CFieldStationedActorDataManage kind:data(byte[33]) addr:0x02120c60
 _ZTI22CFieldEventActorManage kind:data(any) addr:0x02120c84
 _ZTS22CFieldEventActorManage kind:data(byte[25]) addr:0x02120c90
 _ZTV22CFieldEventActorManage kind:data(any) addr:0x02120cac
-_ZTI23CFieldActorEffectManage kind:data(any) addr:0x02120cd8
-_ZTS23CFieldActorEffectManage kind:data(any) addr:0x02120ce4
+_ZTI23CFieldActorEffectManage kind:data(any) addr:0x02120cd8 weak
+_ZTS23CFieldActorEffectManage kind:data(any) addr:0x02120ce4 weak
 _ZTV23CFieldActorEffectManage kind:data(any) addr:0x02120d00
 _ZTI16CFieldButtonable kind:data(any) addr:0x02120d30
 _ZTI15CFieldTouchable kind:data(any) addr:0x02120d38
@@ -2231,7 +2231,7 @@ _ZTV17CFieldNormalState kind:data(any) addr:0x02120e64
 _ZTV21CFieldNormalStateBase kind:data(any) addr:0x02120e84
 data_ov002_02120ea4 kind:data(any) addr:0x02120ea4
 data_ov002_02120eb4 kind:data(byte[5]) addr:0x02120eb4
-_ZTI25IFieldSystemEventListener kind:data(any) addr:0x02120ebc
+_ZTI25IFieldSystemEventListener kind:data(any) addr:0x02120ebc weak
 data_ov002_02120ec4 kind:data(byte[10]) addr:0x02120ec4
 data_ov002_02120ed0 kind:data(byte[10]) addr:0x02120ed0
 data_ov002_02120edc kind:data(byte[11]) addr:0x02120edc
