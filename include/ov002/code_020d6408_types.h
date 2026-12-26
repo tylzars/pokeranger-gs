@@ -1120,7 +1120,7 @@ public:
     /* 1f2c */ s32 mUnk_1f2c;
     /* 1f30 */ s32 mUnk_1f30;
     /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ struct CFieldActorManage *mUnk_1f38;
+    /* 1f38 */ class CFieldWildPokemonManage *mUnk_1f38;
     /* 1f3c */ CFieldTargetObjectManage *mUnk_1f3c;
     /* 1f40 */ class CActorManage *mUnk_1f40;
     /* 1f44 */ struct CFieldActorManage *mUnk_1f44;

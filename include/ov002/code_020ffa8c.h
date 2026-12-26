@@ -18,6 +18,18 @@ public:
     using CActorManage::func_v3;
     virtual ~CFieldWildPokemonManage() {}
     virtual void func_v3();
+    class CFieldWildPokemon *func_02012934(CActor *a1, s32 a2) {
+        return (class CFieldWildPokemon *) CActorManage::func_02012934(a1, a2);
+    }
+    class CFieldWildPokemon *func_02012dd0(u32 a1) {
+        return (class CFieldWildPokemon *) CActorManage::func_02012dd0(a1);
+    }
+    class CFieldWildPokemon *func_02012e2c(s32 a1) {
+        return (class CFieldWildPokemon *) CActorManage::func_02012e2c(a1);
+    }
+    static class CFieldWildPokemon *func_02012f54(Unk02012f04_2 *it) {
+        return (class CFieldWildPokemon *) it->func_02012f54();
+    }
 };
 
 struct Unkov002_02100678Z {

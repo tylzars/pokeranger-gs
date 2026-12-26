@@ -21,6 +21,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020f99b4.h"
+#include "ov002/code_020ffa8c.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "main/code_020023ac.h"
@@ -272,7 +273,7 @@ void CFieldScene::LoadResource() {
     m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
     InitData((s32) m, TRUE);
 
-    CFieldActorManage *n;
+    CFieldWildPokemonManage *n;
     CFieldActorManage *p;
     u32 q;
     CFieldActorManage *o;

@@ -21,6 +21,7 @@
 #include "ov002/code_020dcee0.h"
 #include "ov002/code_020ddb80.h"
 #include "ov002/code_020f99b4.h"
+#include "ov002/code_020ffa8c.h"
 #include "ov002/code_020fe19c.h"
 #include "ov002/code_020feddc.h"
 #include "ov002/code_021006d4.h"
@@ -414,7 +415,7 @@ s32 func_ov002_0211ecd4(void) {
     s32 r = 0;
     CFieldTargetObject *v2 = v1->mUnk_7ac;
     if (v2) {
-        r = v1->func_ov002_020de514((CFieldPokemon *) data_ov002_021260e0->mUnk_1f38->func_02012dd0(v2->mUnk_85c));
+        r = v1->func_ov002_020de514(data_ov002_021260e0->mUnk_1f38->func_02012dd0(v2->mUnk_85c));
     }
     return r;
 }
@@ -424,7 +425,7 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = data_ov002_021261ec.mUnk_7ac;
     if (v1 != 0) {
-        ((CFieldPokemon *) (data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c)))->func_ov002_020fa110();
+        ((data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c)))->func_ov002_020fa110();
     }
     return 0;
 }

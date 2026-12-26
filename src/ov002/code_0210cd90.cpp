@@ -367,7 +367,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     Unk02012f04_2 v9;
     v9.func_02012f04(v6);
     for (j = 0; j < v6->mUnk_0c; j++) {
-        p = (CFieldPokemon *) v6->func_02012dd0(j);
+        p = v6->func_02012dd0(j);
         if (p == NULL) {
             continue;
         }
@@ -890,7 +890,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
     u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
     for (j = 0; j < v6->mUnk_0c; j++) {
-        p = (CFieldWildPokemon *) v6->func_02012dd0(j);
+        p = (CFieldWildPokemon *) v6->CActorManage::func_02012dd0(j);
         if (p == NULL) {
             continue;
         }

@@ -108,7 +108,7 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, s32 a2) {
     sp0.func_02012f04(&data_ov002_0212c590);
     v1 = 0;
     for (; v1 < mUnk_0c; v1++) {
-        v2 = (CFieldWildPokemon *) sp0.func_02012f54();
+        v2 = CFieldWildPokemonManage::func_02012f54(&sp0);
         if (v2) {
             v3 = v2->mUnk_08;
             if (data_020b874c.mUnk_9bc[v3 / 3].mUnk_04 != 0) {

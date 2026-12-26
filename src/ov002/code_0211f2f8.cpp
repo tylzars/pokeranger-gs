@@ -239,7 +239,7 @@ s32 func_ov002_0211f6c4(void) {
     if (!v1) {
         return 0;
     }
-    v2 = (CFieldWildPokemon *) data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
+    v2 = data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
     v2->func_v10(v1->func_v11());
     v2->func_v48(0);
     v2->func_v5(0x4000000, 0);

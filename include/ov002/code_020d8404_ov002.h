@@ -47,6 +47,9 @@ public:
     virtual void func_v5(CActor *a1);
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
+    static class CFieldPokemon *func_02012f54(Unk02012f04_2 *it) {
+        return (class CFieldPokemon *) it->func_02012f54();
+    }
     class CFieldPokemon *func_02012934(CActor *a1, s32 a2) {
         return (class CFieldPokemon *) CActorManage::func_02012934(a1, a2);
     }

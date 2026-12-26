@@ -8,6 +8,7 @@
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020ee594.h"
 #include "ov002/code_020efe14.h"
+#include "ov002/code_020ffa8c.h"
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 #include "main/code_02012314.h"
@@ -148,9 +149,9 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
     if (func_v37() == 0) {
         return;
     }
-    CFieldActorManage *v2 = data_ov002_021260e0->mUnk_1f38;
-    CCommuDataManager *v1 = data_020b99f8;
-    if ((u8) (data_020b874c.mUnk_ec[v1->func_v29()].mUnk_00 >> 24) > 1) {
+    CFieldWildPokemonManage *v2 = data_ov002_021260e0->mUnk_1f38;
+    UnkStruct_020422a4 *v1 = data_020b99f8;
+    if ((u8) (data_020b874c.mUnk_ec[v1->vfunc_74()].mUnk_00 >> 24) > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
