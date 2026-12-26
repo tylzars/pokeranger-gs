@@ -277,14 +277,6 @@ void CFieldUpperLobby::func_v10() {
     mUnk_08.func_02018320();
 }
 
-static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
-    return (struct Unkov002_0210a808D *) (data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
-}
-
-static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline_j() {
-    return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
-}
-
 void CFieldUpperLobby::func_ov002_0210a808() {
     s32 v2;
     struct Unkov002_0210a808E *v3;
@@ -301,11 +293,11 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23b8 = v3->mUnk_32;
     mUnk_23bc = v3->mUnk_30;
     mUnk_23c0 = v3->mUnk_2e;
-    mUnk_23d8 = func_ov002_0210a808_inline_j()->mUnk_1af8 ^ func_ov002_0210a808_inline_j()->mUnk_1db8;
+    mUnk_23d8 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af8 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1db8;
     mUnk_23dc = data_020bd4e8.func_0205f640(mUnk_23d8);
     mUnk_23e0 = data_020bd4e8.func_0205f660(mUnk_23d8);
     mUnk_23e4 = data_020bd4e8.func_0205f698(mUnk_23d8);
-    mUnk_23e8 = func_ov002_0210a808_inline_j()->mUnk_1af4 ^ func_ov002_0210a808_inline_j()->mUnk_1dbc;
+    mUnk_23e8 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af4 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dbc;
     if (mUnk_23e8 >= mUnk_23e4) {
         mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;
     }
@@ -315,14 +307,14 @@ void CFieldUpperLobby::func_ov002_0210a808() {
         mUnk_23e8 = 100;
         mUnk_23ec = 0;
     }
-    mUnk_23f0 = func_ov002_0210a808_inline_j()->mUnk_1af0 ^ func_ov002_0210a808_inline_j()->mUnk_1dc0;
+    mUnk_23f0 = data_020bd32c.func_0205c3a4_inline()->mUnk_1af0 ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1dc0;
     v4 = data_020bd32c.func_0205e3d8();
-    v5 = func_ov002_0210a808_inline_j()->mUnk_18d0;
+    v5 = (struct Unkov002_0210a808B *) data_020bd32c.func_0205c3a4_inline()->mUnk_18d0;
     mUnk_23c4 = v5[v4].mUnk_00_4;
     mUnk_23c8 = v5[v4].mUnk_00_8;
     mUnk_23cc = v5[v4].mUnk_00_c;
     v2 = (s32) data_020bd4c0.func_0205f578(func_02062858(v2));
-    mUnk_23d0 = func_ov002_0210a808_inline_j()->mUnk_18c6;
+    mUnk_23d0 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c6;
     mUnk_23d4 = func_ov002_0210aa40((struct Unkov002_0210aa40 *) v2, mUnk_23c8) * 100 / 60;
     if (mUnk_23d4 > 999) {
         mUnk_23d4 = 999;

@@ -23,16 +23,6 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-struct Unkov002_02108724Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov002_02108724X {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ struct Unkov002_02108724Y mUnk_32[1];
-};
-
 s32 CFieldUpperSingle::func_v7() {
     s32 v1;
     s32 v2;
@@ -57,7 +47,7 @@ s32 CFieldUpperSingle::func_v7() {
                 mUnk_08.func_02016c84(1, mUnk_2398, 2);
             }
             mUnk_23a0 = mUnk_23a0 | (1 << mUnk_2398);
-            v3 = ((struct Unkov002_02108724X *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
+            v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
             if (v3 == 0x21) {
                 v4 = mUnk_23a0;
                 if ((v4 & 0x1f) == 0x1f) {

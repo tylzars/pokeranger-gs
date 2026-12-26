@@ -21,21 +21,6 @@ struct Unkov002_0210a808B {
     /* 0 */ u16 mUnk_00_c : 4;
 };
 
-struct Unkov002_0210a808D {
-    /* 0000 */ u8 pad_00[0x18c6];
-    /* 18c6 */ u16 mUnk_18c6;
-    /* 18c8 */ u8 pad_18c8[0x8];
-    /* 18d0 */ struct Unkov002_0210a808B mUnk_18d0[2];
-    /* 18d4 */ u8 pad_18d4[0x21c];
-    /* 1af0 */ s32 mUnk_1af0;
-    /* 1af4 */ s32 mUnk_1af4;
-    /* 1af8 */ s32 mUnk_1af8;
-    /* 1afc */ u8 pad_1afc[0x2bc];
-    /* 1db8 */ s32 mUnk_1db8;
-    /* 1dbc */ s32 mUnk_1dbc;
-    /* 1dc0 */ s32 mUnk_1dc0;
-};
-
 struct Unkov002_0210a808E {
     /* 00 */ u8 pad_00[0x2e];
     /* 2e */ u16 mUnk_2e;

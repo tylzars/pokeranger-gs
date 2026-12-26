@@ -133,12 +133,8 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
     a1->func_ov002_020da5d4();
 }
 
-static inline Unk020bd320A *func_ov002_020e18b4_inline(Unk020bd32c *a) {
-    return (Unk020bd320A *) ((s32 *) a->mUnk_00 + a->mUnk_04);
-}
-
 static inline u8 func_ov002_020e18b4_inline2(Unk020bd32c *a) {
-    return func_ov002_020e18b4_inline(a)->mUnk_00_0;
+    return a->func_0205c3a4_inline()->mUnk_00_0;
 }
 
 static inline s32 func_ov002_020e18b4_inline3(CBinaryFileLoadManage *a) {
@@ -171,7 +167,7 @@ static inline void func_ov002_020e18b4_inline7(s32 a) {
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
-    func_ov002_020e18b4_inline(a)->mUnk_00_12 = b;
+    a->func_0205c3a4_inline()->mUnk_00_12 = b;
 }
 
 static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
@@ -224,7 +220,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
                 data_ov002_0212981c.func_ov002_020ea78c(a1->func_v11(-1)->func_v11());
                 data_ov002_02129858.func_ov002_020eb454(a1->func_v11(-1)->func_v11());
-                func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_2e = -1;
+                data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
                 *&a1->func_v11(-1)->mUnk_83c = -1;
             }
             a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
@@ -531,7 +527,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_020b61b0.func_020224f0(0, 0x1e, 1);
             a1->mUnk_1f64 = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
-            if (!func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_00_8) {
+            if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 1);
             }
             return;

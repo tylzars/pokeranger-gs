@@ -85,8 +85,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
     switch (mUnk_04) {
         case 0:
             a1->func_v11(-1)->func_02010968(0x4000);
-            if (!((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])
-                     ->func_ov002_020e3114_inline()) {
+            if (!data_020bd32c.func_0205c3a4_inline2()) {
                 mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
                 mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
@@ -113,8 +112,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v11(-1)->func_v7();
             data_020b617c.func_02021d6c(0xea);
             data_020b617c.func_0202208c(0x23);
-            mUnk_08 = !((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04])
-                              ->func_ov002_020e3114_inline()
+            mUnk_08 = !data_020bd32c.func_0205c3a4_inline2()
                           ? 13
                           : 10;
             mUnk_04 = 3;

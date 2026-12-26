@@ -306,26 +306,14 @@ static inline u8 Bit0(s32 v) {
     return (u32) (v << 31) >> 31;
 }
 
-struct Unkov002_0211d084Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov002_0211d084X {
-    /* 00 */ s32 mUnk_00[12];
-    /* 30 */ struct Unkov002_0211d084Y mUnk_30[1];
-};
-
 s32 func_ov002_0211d084(struct Unk020031ac *a0) {
     s32 state = a0->mUnk_04;
-    Unkov002_0211d084X *table = (Unkov002_0211d084X *) (data_020bd32c.mUnk_00);
-    s32 index = data_020bd32c.mUnk_04;
-    s32 *slot = &table->mUnk_00[index];
-    s32 bit = Bit0(*slot);
+    Unk020bd32cA *slot = data_020bd32c.func_0205c3a4_inline();
+    s32 bit = Bit0(*(s32 *) slot);
     s32 id = a0->mUnk_00;
     s32 value = state + bit * 2;
     if (state == 0) {
-        *(u16 *) &slot[12] = 0;
+        slot->mUnk_30 = 0;
     }
     state = value;
     data_020bd508.mUnk_00 = id;
