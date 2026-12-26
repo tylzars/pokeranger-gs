@@ -1,6 +1,6 @@
 #include "code_0206e654.h"
 #include "code_020680f0.h"
-#include "code_02068be4.h"
+#include "code_02068b4c.h"
 #include "code_0206e778.h"
 
 s32 func_0206e4e4(NNSSndHeap *a0);

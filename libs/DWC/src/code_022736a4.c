@@ -6,7 +6,7 @@
 #include "code_02081170.h"
 #include "code_02090f90.h"
 #include "string.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_0208086c.h"
 #include "code_02270ad4.h"
 #include "code_02076f40.h"

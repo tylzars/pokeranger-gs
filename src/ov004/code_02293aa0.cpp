@@ -12,8 +12,6 @@
 #include "code_02085d68.h"
 #include "code_020861fc.h"
 #include "code_02086394.h"
-#include "code_02086c98.h"
-#include "code_0208712c.h"
 #include "code_02087184.h"
 
 s32 func_ov004_02293aa0(void) {

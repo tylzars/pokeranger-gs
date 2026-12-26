@@ -3,7 +3,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_02056bc8.h"
 #include "main/code_0205787c.h"
-#include "code_020731b8.h"
+#include "vertical_and_horizontal_blank_interrupts.h"
 #include "code_0207331c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"

@@ -13,3 +13,27 @@ s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
 #ifdef __cplusplus
 }
 #endif
+
+struct Unkov004_0229e9e4;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 func_ov004_0229e9e4(struct Unkov004_0229e9e4 *a0);
+
+#ifdef __cplusplus
+}
+#endif
+
+#include "code_0206ef2c.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 SOCLi_ConsumeCPSBuffer(SOCLSocket *socket);
+
+#ifdef __cplusplus
+}
+#endif

@@ -3,7 +3,7 @@
 #include "code_020910e0.h"
 #include "code_02274288.h"
 #include "string.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_02270ad4.h"
 #include "code_0226fc98.h"
 

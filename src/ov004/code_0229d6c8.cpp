@@ -15,14 +15,14 @@
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229bd28.h"
 #include "ov004/code_0229c9f4.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "wifi_stack_bridge.h"
 #include "code_022a0814.h"
 #include "code_0229f740.h"
 #include "code_022a0358.h"
 #include "code_022a0ae8.h"
 #include "code_022a4f1c.h"
-#include "code_0226e72c.h"
+#include "access_point_search.h"
 
 #pragma explicit_zero_data on
 struct SOCLConfig *SOCLiConfigPtr = NULL;

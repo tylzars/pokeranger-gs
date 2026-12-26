@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_02068e10.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "types.h"
 #include "code_02077c2c.h"
 #include "code_02084924.h"

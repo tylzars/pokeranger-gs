@@ -2,7 +2,7 @@
 #include "code_0208fc74.h"
 #include "code_0208dc20.h"
 #include "code_02077ff0.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_02084924.h"
 #include "code_02076f40.h"
 

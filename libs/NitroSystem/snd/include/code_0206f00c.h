@@ -6,7 +6,6 @@
 #include "code_0206d068.h"
 #include "sound_archive_open_and_lookup.h"
 #include "code_0206df9c.h"
-#include "code_0206e190.h"
 #include "code_0206e820.h"
 
 typedef struct SNDInstPos {

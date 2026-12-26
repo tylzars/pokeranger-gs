@@ -3,7 +3,6 @@
 #include "code_020776b4.h"
 #include "code_02077ebc.h"
 #include "code_02079d64.h"
-#include "thread_sync_and_console_info.h"
 
 struct Unkov004_022ef364 data_ov004_022ef364;
 

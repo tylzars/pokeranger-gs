@@ -32,7 +32,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_0205ea50.h"
 #include "code_02074110.h"
-#include "code_02073f6c.h"
+#include "code_02073ec4.h"
 #include "main/code_0200148c.h"
 #include "main/code_0201fd68.h"
 #include "main/code_0202068c.h"

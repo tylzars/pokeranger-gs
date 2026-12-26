@@ -23,3 +23,23 @@ s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 func_ov004_0229ed9c(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0);
+
+#ifdef __cplusplus
+}
+#endif

@@ -11,7 +11,6 @@
 #include "code_022a34b4.h"
 #include "code_022a746c.h"
 #include "string.h"
-#include "thread_sync_and_console_info.h"
 #include "code_02076f0c.h"
 #include "code_022a3454.h"
 #include "code_022a4f1c.h"

@@ -1,6 +1,6 @@
 #include "types.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_02079d64.h"
 #include "code_020864a4.h"
 #include "code_022ac8d0.h"

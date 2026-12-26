@@ -14,3 +14,16 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
 #ifdef __cplusplus
 }
 #endif
+
+#include "code_020781a8.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+u32 FS_LoadOverlayImage(FSOverlayInfo *info);
+
+#ifdef __cplusplus
+}
+#endif

@@ -25,7 +25,7 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "code_02073f6c.h"
+#include "code_02073ec4.h"
 #include "main/code_0201d73c.h"
 #include "main/code_0201c47c.h"
 #include "main/code_0201c000.h"

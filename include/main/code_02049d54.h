@@ -4,7 +4,7 @@
 #include "code_02085794.h"
 #include "multiboot_communication.h"
 #include "code_02085554.h"
-#include "code_02086c98.h"
+#include "code_020865dc.h"
 
 struct Unk02049e84;
 struct Unk02086830;

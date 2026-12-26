@@ -1,4 +1,18 @@
 #include "code_0207f908.h"
+#include "code_0207b834.h"
+#include "registers.h"
+#include "processor_interrupt_flags_and_halt.h"
+#include "types.h"
+#include "code_02077a90.h"
+#include "code_02080714.h"
+#include "mi_dma.h"
+#include "code_0207699c.h"
+#include "code_02078934.h"
+#include "code_0207ff84.h"
+#include "code_02080648.h"
+#include "code_0208c2cc.h"
+#include "os_interrupt.h"
+#include "os_reset.h"
 
 // Marks a command as in flight and returns 1; returns 0 when one already is.
 BOOL PMi_Lock(void) {
@@ -7,4 +21,533 @@ BOOL PMi_Lock(void) {
     }
     gPowerCommand.lock = 1;
     return 1;
+}
+
+void func_0207f928(void) {
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
+
+    if (gPowerCommand.lock == 0) {
+        return;
+    }
+    do {
+        if (OS_GetProcMode() == 0x12) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    } while (*l != 0);
+}
+
+void func_0207f968(void) {
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
+
+    if (gPowerCommand.lock == 0) {
+        return;
+    }
+    do {
+        if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    } while (*l != 0);
+}
+
+void func_0207f9b8(void) {
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
+
+    if (gPowerCommand.lock == 0) {
+        return;
+    }
+    do {
+        if (OS_GetCpsrIrqBits() == 0x80 || reg_OS_IME == 0 || OS_GetProcMode() == 0x12) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    } while (*l != 0);
+}
+
+PMWork gPowerCommand;
+
+void WaitByLoop(u32 count);
+void func_0207b828(void);
+
+// Callback of the blocking commands: stores the result through arg.
+void PMi_DummyCallback(u32 result, u32 *p) {
+    if (p != NULL) {
+        *p = result;
+    }
+}
+
+void PMi_CallCallbackAndUnlock(u32 result) {
+    void (*cb)(u32, void *) = gPowerCommand.cb;
+    void *arg = gPowerCommand.cbArg;
+    gPowerCommand.lock = 0;
+    if (cb == NULL) {
+        return;
+    }
+    gPowerCommand.cb = NULL;
+    cb(result, arg);
+}
+
+// Runs once: opens the power-management channel (PXI tag 8), waits for the other processor, installs
+// PMi_CommonCallback as its handler and clears the register buffers.
+void PM_Init(void) {
+    if (gPowerCommand.init) {
+        return;
+    }
+    gPowerCommand.init = 1;
+    gPowerCommand.lock = 0;
+    gPowerCommand.cb = NULL;
+    func_0207b828();
+    if (!PXI_IsCallbackReady(PM_PXI_TAG, 1)) {
+        while (1) {
+            WaitByLoop(100);
+            if (PXI_IsCallbackReady(PM_PXI_TAG, 1)) {
+                break;
+            }
+        }
+    }
+    PXI_SetFifoRecvCallback(PM_PXI_TAG, PMi_CommonCallback);
+    gPowerCommand.mUnk_04 = gPowerCommand.mUnk_08 = *PM_SHARED_FRAME_COUNT;
+}
+
+// Receive handler for the power-management FIFO channel.
+void PMi_CommonCallback(int tag, u32 data, BOOL err) {
+    u16 cmd = (data & 0x7f00) >> 8;
+    u16 arg = data & 0xff;
+    if (err) {
+        switch (cmd) {
+            case 0x61:
+            case 0x62:
+                arg = 1;
+                break;
+            default:
+                arg = 2;
+                break;
+        }
+        PMi_CallCallbackAndUnlock(arg);
+        return;
+    }
+    switch (cmd) {
+        case 0x61:
+            if (gPowerCommand.resultPtr) {
+                *gPowerCommand.resultPtr = arg;
+            }
+            arg = 0;
+            break;
+        case 0x60:
+            arg = 0;
+            break;
+        case 0x62:
+            break;
+        case 0x63:
+            gPowerCommand.mUnk_0c = 1;
+            break;
+    }
+    PMi_CallCallbackAndUnlock(arg);
+}
+
+s32 func_0207fb7c(s32 *a0, s32 a1) {
+    s32 v3;
+    s32 v2;
+    s32 v4;
+    s32 b0;
+
+    while (TRUE) {
+        v2 = OS_DisableInterrupts();
+        if (PMi_Lock() == 0) {
+            OS_RestoreInterrupts(v2);
+            continue;
+        }
+        b0 = -0x10000;
+        gPowerCommand.cb = (void (*)(u32, void *)) PMi_DummyCallback;
+        v3 = 0;
+        gPowerCommand.cbArg = (&b0);
+        if (a1 > 0) {
+            do {
+                PMi_SendPxiData(a0[v3]);
+                v3++;
+            } while (v3 < a1);
+        }
+        OS_RestoreInterrupts(v2);
+        while (b0 == -0x10000) {
+            OS_SpinWait(0xa3a47);
+        }
+        v4 = b0;
+        if (v4 == 0) {
+            break;
+        }
+        OS_SpinWait(0xa3a47);
+    }
+    return v4;
+}
+
+// Locks the command, sends the handshake word and waits for its reply, switches the screens off with the LED set to 2,
+// then sends the sleep word (trigger) and the key word (keyIntrData). Returns 1 when busy.
+int PMi_SendSleepStart(u32 trigger, u32 keyIntrData) {
+    u32 cmd[2];
+    cmd[0] = 0x3006000;
+    func_0207fb7c(cmd, 1);
+    while (PMi_SetLCDPower(0, 2, 0, 1) != 1) {
+    }
+    cmd[0] = (trigger & 0xff) | 0x6200 | 0x2000000;
+    cmd[1] = 0x1010000 | (u16) keyIntrData;
+    func_0207fb7c(cmd, 2);
+    return 0;
+}
+
+int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
+    s32 v1;
+
+    v1 = OS_DisableInterrupts();
+    if (PMi_Lock() == 0) {
+        OS_RestoreInterrupts(v1);
+        return 1;
+    }
+    gPowerCommand.cb = (void (*)(u32, void *)) a3;
+    gPowerCommand.cbArg = ((s32 *) a4);
+    gPowerCommand.resultPtr = a2;
+    PMi_SendPxiData((a0 & 0xff) | 0x6100 | 0x2000000);
+    PMi_SendPxiData(0x1010000 | (u16) a1);
+    OS_RestoreInterrupts(v1);
+    return 0;
+}
+
+int func_0207fd4c(u32 a0, u32 a1, u16 *a2) {
+    s32 v1;
+    s32 b4;
+
+    v1 = func_0207fcc8(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), (u32 *) &b4);
+    if (v1 != 0) {
+        return v1;
+    }
+    data_020a9b1c[0]();
+    return b4;
+}
+
+int func_0207fcc8(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
+
+// status 1, 2, 3 sends utility command 1, 3, 2; any other value returns 0xffff.
+int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg) {
+    u32 utilityCommand;
+    switch (status) {
+        case 1:
+            utilityCommand = 1;
+            break;
+        case 3:
+            utilityCommand = 2;
+            break;
+        case 2:
+            utilityCommand = 3;
+            break;
+        default:
+            utilityCommand = 0;
+            break;
+    }
+    if (utilityCommand == 0) {
+        return 0xffff;
+    }
+    return func_0207fcc8(utilityCommand, 0, 0, cb, arg);
+}
+
+int PMi_SetLED(u32 status) {
+    u32 replyCode;
+    int ret = PMi_SetLEDAsync(status, PMi_DummyCallback, &replyCode);
+    if (ret != 0) {
+        return ret;
+    }
+    data_020a9b1c[0]();
+    return replyCode;
+}
+
+int func_0207fcc8(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
+
+// Switches the light of screen 0, 1, or 2 for both; sw is 1 for on and 0 for off; sends utility command 6/7, 4/5 or
+// 8/9. Returns 0xffff for any other pair.
+int PM_SetBackLightAsync(u32 target, u32 sw, void (*cb)(u32, u32 *), u32 *arg) {
+    u32 utilityCommand = 0;
+    if (target == 0) {
+        if (sw == 1) {
+            utilityCommand = 6;
+        }
+        if (sw == 0) {
+            utilityCommand = 7;
+        }
+    } else if (target == 1) {
+        if (sw == 1) {
+            utilityCommand = 4;
+        }
+        if (sw == 0) {
+            utilityCommand = 5;
+        }
+    } else if (target == 2) {
+        if (sw == 1) {
+            utilityCommand = 8;
+        }
+        if (sw == 0) {
+            utilityCommand = 9;
+        }
+    }
+    if (utilityCommand == 0) {
+        return 0xffff;
+    }
+    return func_0207fcc8(utilityCommand, 0, 0, cb, arg);
+}
+
+int PM_SetBackLight(u32 a0, u32 a1) {
+    u32 replyCode;
+    int ret = PM_SetBackLightAsync(a0, a1, PMi_DummyCallback, &replyCode);
+    if (ret != 0) {
+        return ret;
+    }
+    data_020a9b1c[0]();
+    return replyCode;
+}
+
+s32 func_0207fee4(s32 (*a0)(...), s32 *a1) {
+    s32 (*v1)(...);
+
+    v1 = data_020a9b1c[0];
+    data_020a9b1c[0] = (s32(*)(...)) func_0207f9b8;
+    func_02080774();
+    data_020a9b1c[0] = v1;
+    return func_0207fcc8(0xe, 0, 0, (void (*)(u32, u32 *)) a0, (u32 *) a1);
+}
+
+s32 func_0207ff38(void) {
+    s32 r;
+    s32 v;
+
+    r = func_0207fee4((s32(*)(...)) PMi_DummyCallback, &v);
+    if (r != 0) {
+        return r;
+    }
+    data_020a9b1c[0] = (s32(*)(...)) func_0207f968;
+    data_020a9b1c[0]();
+    data_020a9b1c[0] = (s32(*)(...)) func_0207f928;
+    return v;
+}
+
+u32 PM_ForceToPowerOff(void) {
+    switch (func_0207ff38()) {
+        case 0:
+            break;
+        default:
+            do {
+                OS_SpinWait(0xa3a47);
+            } while (func_0207ff38() != 0);
+            break;
+    }
+    OS_DisableInterrupts();
+    MI_StopAllDma();
+    while (TRUE) {
+        OS_Halt();
+    }
+}
+
+s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) func_0207f928};
+
+int func_0207fd4c(u32 cmd, u32 data, u16 *res);
+
+int PMi_WriteRegister(u32 v) {
+    if (!PM_GetLCDPower()) {
+        return 0;
+    }
+    return func_0207fd4c(0x10, (u16) v, 0);
+}
+
+// Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
+int PM_GetBackLight(u32 *top, u32 *bottom) {
+    u16 registerValue;
+    int ret = func_0207fd4c(0xf, 1, &registerValue);
+    if (ret != 0) {
+        return ret;
+    }
+    if (top) {
+        *top = (registerValue & 8) != 0;
+    }
+    if (bottom) {
+        *bottom = (registerValue & 4) != 0;
+    }
+    return ret;
+}
+
+int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
+
+// Sends one word on tag 8, retrying until the FIFO accepts it.
+void PMi_SendPxiData(u32 data) {
+    while (PXI_SendWordByFifo(8, data, 0) != 0) {
+    }
+}
+
+int PMi_WriteRegister(u32 v);
+int PMi_SetLED(u32 status);
+int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg);
+int PM_SetBackLight(u32 target, u32 sw);
+void OS_Halt(void);
+int PMi_SendSleepStart(u32 trigger, u32 keyIntrData);
+int PM_GetBackLight(u32 *top, u32 *bottom);
+
+// Runs the pre-sleep callbacks, switches both backlights and the screens off, asks the other processor to sleep (wake
+// triggers trigger, key data logic | keyPattern), halts, then restores the screens and runs the post-sleep callbacks.
+// When bit 0x8 of trigger is set and IRQ request bit 0x100000 is pending after the wake, it powers off instead of
+// restoring.
+void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
+    int ok = 0;
+    u32 dispA;
+    u32 led0;
+    u32 e;
+    u32 mask;
+    u32 led1;
+    u32 dispB;
+    u32 lcd;
+    vu32 tick;
+    u32 savedIme;
+    u16 ime;
+    u32 t;
+    PMi_ExecuteList(gPowerCommand.preList);
+    ime = REG_IME;
+    REG_IME = 0;
+    e = OS_DisableInterrupts();
+    mask = OS_DisableIrqMask(PM_IRQ_ALL);
+    OS_SetIrqMask((func_02078934() ? PM_IRQ_VCOUNT : 0) | PM_IRQ_FIFO_RECV);
+    OS_RestoreInterrupts(e);
+    t = REG_IME;
+    REG_IME = 1;
+    if (trigger & 8) {
+        if (*PM_SHARED_WORD_C40 == 2) {
+            trigger &= ~8;
+        }
+    }
+    if (trigger & 0x10) {
+        if (CTRDG_IsExisting() == 0) {
+            trigger &= ~0x10;
+        }
+    }
+    dispA = *REG_DISPCNT_A;
+    dispB = *REG_DISPCNT_B;
+    lcd = PM_GetLCDPower();
+    while (PM_GetBackLight(&led0, &led1)) {
+        OS_SpinWait(PM_RETRY_WAIT);
+    }
+    while (PM_SetBackLight(2, 0)) {
+        OS_SpinWait(PM_RETRY_WAIT);
+    }
+    tick = *PM_SHARED_FRAME_COUNT;
+    do {
+        savedIme = *PM_SHARED_FRAME_COUNT;
+    } while (tick == savedIme);
+    tick = *PM_SHARED_FRAME_COUNT;
+    *REG_DISPCNT_A &= ~0x30000;
+    *REG_DISPCNT_B &= ~0x10000;
+    do {
+        savedIme = *PM_SHARED_FRAME_COUNT;
+    } while (tick == savedIme);
+    tick = *PM_SHARED_FRAME_COUNT;
+    do {
+        savedIme = *PM_SHARED_FRAME_COUNT;
+    } while (tick == savedIme);
+    gPowerCommand.mUnk_0c = 0;
+    PMi_SendSleepStart((u16) (trigger | (led0 ? 0x40 : 0) | (led1 ? 0x80 : 0)), (u16) (logic | keyPattern));
+    while (gPowerCommand.mUnk_0c == 0) {
+        OS_Halt();
+    }
+    if (trigger & 8) {
+        if (REG_IF & PM_IRQ_BIT20) {
+            ok = 1;
+        }
+    }
+    if (!ok) {
+        if (lcd == 1) {
+            while (PMi_SetLCDPower(1, 1, 1, 1) != 1) {
+            }
+        } else {
+            if (PMi_SetLED(1)) {
+                do {
+                    OS_SpinWait(PM_RETRY_WAIT);
+                } while (PMi_SetLED(1));
+            }
+        }
+        *REG_DISPCNT_A = dispA;
+        *REG_DISPCNT_B = dispB;
+    }
+    OS_SpinWait(0x360000);
+    OS_DisableInterrupts();
+    OS_SetIrqMask(mask);
+    OS_RestoreInterrupts(e);
+    t = REG_IME;
+    REG_IME = ime;
+    if (ok) {
+        PM_ForceToPowerOff();
+    }
+    PMi_ExecuteList(gPowerCommand.postList);
+}
+
+BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync) {
+    switch (sw) {
+        case 1:
+            if (skip == 0) {
+                if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mUnk_04 <= 7) {
+                    return 0;
+                }
+            }
+            if (led) {
+                if (isSync) {
+                    if (PMi_SetLED(led)) {
+                        do {
+                            OS_SpinWait(PM_RETRY_WAIT);
+                        } while (PMi_SetLED(led));
+                    }
+                } else {
+                    if (PMi_SetLEDAsync(led, 0, 0)) {
+                        do {
+                            OS_SpinWait(PM_RETRY_WAIT);
+                        } while (PMi_SetLEDAsync(led, 0, 0));
+                    }
+                }
+            }
+            REG_POWCNT |= 1;
+            if (PMi_WriteRegister(gPowerCommand.mUnk_10)) {
+                do {
+                    OS_SpinWait(PM_RETRY_WAIT);
+                } while (PMi_WriteRegister(gPowerCommand.mUnk_10));
+            }
+            break;
+        case 0:
+            if (PMi_WriteRegister(0)) {
+                do {
+                    OS_SpinWait(PM_RETRY_WAIT);
+                } while (PMi_WriteRegister(0));
+            }
+            if (*PM_SHARED_FRAME_COUNT - gPowerCommand.mUnk_08 <= 2) {
+                OS_WaitVBlankIntr();
+                OS_WaitVBlankIntr();
+            }
+            REG_POWCNT &= ~1;
+            gPowerCommand.mUnk_04 = *PM_SHARED_FRAME_COUNT;
+            if (led) {
+                if (isSync) {
+                    if (PMi_SetLED(led)) {
+                        do {
+                            OS_SpinWait(PM_RETRY_WAIT);
+                        } while (PMi_SetLED(led));
+                    }
+                } else {
+                    if (PMi_SetLEDAsync(led, 0, 0)) {
+                        do {
+                            OS_SpinWait(PM_RETRY_WAIT);
+                        } while (PMi_SetLEDAsync(led, 0, 0));
+                    }
+                }
+            }
+            break;
+    }
+    return 1;
+}
+
+BOOL PM_SetLCDPower(u32 sw) {
+    if (sw != POWER_SWITCH_ON) {
+        sw = POWER_SWITCH_OFF;
+    }
+    return PMi_SetLCDPower(sw, 0, 0, 1);
+}
+
+BOOL PM_GetLCDPower(void) {
+    return (reg_GX_POWCNT & 1) != 0;
 }

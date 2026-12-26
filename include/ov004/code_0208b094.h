@@ -2,7 +2,7 @@
 
 #include "ov004/code_02274d3c.h"
 #include "types.h"
-#include "code_02086c98.h"
+#include "code_020865dc.h"
 
 struct Unk02274d3cB;
 struct Unk0208b094B;

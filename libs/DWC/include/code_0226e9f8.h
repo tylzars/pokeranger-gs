@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_0226c6d4.h"
-#include "code_0226e72c.h"
+#include "access_point_search.h"
 
 extern const SOCConfig data_ov004_022acb80;
 

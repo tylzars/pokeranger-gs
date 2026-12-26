@@ -1,7 +1,7 @@
 #include "main/code_020096fc.h"
 #include "registers.h"
 #include "code_02079c48.h"
-#include "code_020731b8.h"
+#include "vertical_and_horizontal_blank_interrupts.h"
 #include "code_02074110.h"
 #include "code_02074328.h"
 #include "code_020757a8.h"

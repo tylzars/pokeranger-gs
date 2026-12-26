@@ -3,7 +3,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "snd_work.h"
 #include "sound_main_init_and_channel_locks.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 
 u32 sFinishedTag;
 u32 sCurrentTag;

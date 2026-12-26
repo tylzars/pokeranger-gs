@@ -21,3 +21,24 @@ extern struct Unk0206c9bc sCaptureLock;
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void NNS_SndUnlockCapture(u32 captures);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 NNS_SndAllocAlarm(void);
+void func_0206ca04(s32 a0);
+
+#ifdef __cplusplus
+}
+#endif

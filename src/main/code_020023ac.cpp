@@ -2,7 +2,7 @@
 #include "registers.h"
 #include "code_02068e10.h"
 #include "code_020776b4.h"
-#include "code_0207a280.h"
+#include "code_0207a20c.h"
 #include "code_0207d6e4.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"

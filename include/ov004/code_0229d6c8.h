@@ -4,9 +4,8 @@
 #include "code_02084924.h"
 #include "code_0229db68.h"
 #include "code_0229de9c.h"
-#include "code_0226e72c.h"
+#include "access_point_search.h"
 #include "code_022a4f1c.h"
-#include "code_0226e72c.h"
 #include "code_022a4f1c.h"
 
 struct Unkov004_0229c4e8Z;

@@ -5,8 +5,7 @@
 #include "code_020792f0.h"
 #include "code_02087454.h"
 #include "ov004/code_02293450.h"
-#include "code_0208b094.h"
-#include "code_0208b2e8.h"
+#include "code_0208b02c.h"
 
 struct Unkov004_022f1aa0 *data_ov004_022f1aa0;
 

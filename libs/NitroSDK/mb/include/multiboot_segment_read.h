@@ -11,3 +11,16 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
 #ifdef __cplusplus
 }
 #endif
+
+#include "code_02087454.h"
+#include "multiboot_parent_callback_and_block_info.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source);
+
+#ifdef __cplusplus
+}
+#endif

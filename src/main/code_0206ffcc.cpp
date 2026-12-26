@@ -12,8 +12,6 @@
 #include "sound_archive_stream.h"
 #include "sound_stream_control.h"
 
-#include "code_0206e12c.h"
-
 void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
     NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
     struct Unk020702e4 *v1;

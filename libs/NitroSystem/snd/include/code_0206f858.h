@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206f804.h"
+#include "sound_archive_stream_player.h"
 
 struct Unk0206f968Z;
 

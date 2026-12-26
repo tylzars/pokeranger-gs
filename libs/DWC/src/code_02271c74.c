@@ -5,7 +5,6 @@
 #include "code_02079d64.h"
 #include "code_02090f90.h"
 #include "string.h"
-#include "thread_sync_and_console_info.h"
 
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 void func_ov004_02272790(void *a0);

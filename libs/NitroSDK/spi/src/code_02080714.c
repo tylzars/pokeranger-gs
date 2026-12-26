@@ -1,10 +1,7 @@
 #include "code_02080714.h"
-#include "code_0207feb0.h"
 #include "code_0207f908.h"
-#include "code_020805a0.h"
 #include "code_02080634.h"
 #include "code_02080648.h"
-#include "code_02080694.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "sound_stream_control.h"
 

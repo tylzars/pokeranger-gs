@@ -2,6 +2,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020790cc.h"
 #include "main/code_020674b8.h"
+#include "main/code_02067948.h"
 #include "code_020d56fc.h"
 
 s32 func_ov027_020d5740(s32 a0);

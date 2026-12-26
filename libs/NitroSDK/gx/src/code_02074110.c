@@ -1,6 +1,6 @@
 #include "code_02074110.h"
 #include "registers.h"
-#include "code_02073fdc.h"
+#include "code_02073ec4.h"
 
 s32 func_02074110(void) {
     return resetBankForX_(&data_020c64a6);

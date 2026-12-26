@@ -11,7 +11,7 @@
 #include "code_02085794.h"
 #include "code_020858dc.h"
 #include "code_02085c18.h"
-#include "code_02086570.h"
+#include "code_020864a4.h"
 #include "code_02087184.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ab284.h"

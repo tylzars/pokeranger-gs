@@ -1,7 +1,7 @@
 #include "types.h"
 #include "code_0229dc6c.h"
 #include "code_0229ddb4.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_02079d64.h"
 #include "code_020776b4.h"
 #include "https_session_upkeep.h"

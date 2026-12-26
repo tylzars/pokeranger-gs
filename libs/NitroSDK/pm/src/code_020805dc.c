@@ -1,5 +1,5 @@
 #include "code_020805dc.h"
-#include "code_0207fcc8.h"
+#include "code_0207f908.h"
 
 u32 func_020805dc(u32 a0) {
     return func_0207fd4c(0x12, (u16) a0, 0);

@@ -1,7 +1,7 @@
 #include "code_0229e848.h"
 #include "code_020779a0.h"
 #include "code_02079d64.h"
-#include "code_0229e9f4.h"
+#include "code_0229e998.h"
 
 void CPS_SocConsume(u32 length);
 s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4);

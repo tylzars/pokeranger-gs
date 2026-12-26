@@ -1,5 +1,5 @@
 #include "code_0206a11c.h"
-#include "code_02068bac.h"
+#include "code_02068b4c.h"
 #include "sprite_animation_control.h"
 
 s32 func_0206a490(struct Unk0206a6e0B *a0);

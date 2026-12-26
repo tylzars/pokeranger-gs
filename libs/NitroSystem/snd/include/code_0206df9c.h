@@ -62,3 +62,134 @@ void func_0206e3d4(FSFileID *a0);
 
 u32 func_0206e2bc(u32 a0);
 s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3);
+
+#include "sound_archive_stream_player.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+StrmInfo *func_0206e12c(s32 a0);
+
+#ifdef __cplusplus
+}
+#endif
+
+// Player entry of the info block: playable sequences, allocatable channels and heap size.
+typedef struct NNSSndArcPlayerInfo {
+    /* 00 */ u8 mSeqMax;
+    /* 02 */ u16 mAllocChBitFlag;
+    /* 04 */ u32 mHeapSize;
+} NNSSndArcPlayerInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
+
+#ifdef __cplusplus
+}
+#endif
+
+typedef struct Unk0206e1f4 {
+    /* 0 */ u32 mUnk_00;
+    /* 4 */ u32 mUnk_04[1];
+} Unk0206e1f4;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *func_0206e1f4(s32 a0);
+
+#ifdef __cplusplus
+}
+#endif
+
+// Item of a group: type (NNSSndArcGroupItemType), load flags and number.
+typedef struct NNSSndArcGroupItem {
+    /* 00 */ u8 mType;
+    /* 01 */ u8 mLoadFlag;
+    /* 04 */ u32 mIndex;
+} NNSSndArcGroupItem;
+
+// Group entry of the info block: mCount items.
+typedef struct NNSSndArcGroupInfo {
+    /* 00 */ u32 mCount;
+    /* 04 */ NNSSndArcGroupItem mItem[1];
+} NNSSndArcGroupInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 NNS_SndArcGetFileSize(u32 fileId);
+
+#ifdef __cplusplus
+}
+#endif
+
+struct Unk0206e30cX;
+struct Unk0206e30cY;
+struct Unk0206e30cZ;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct Unk0206e30cX {
+    /* 00 */ s32 pad_00[13];
+    /* 34 */ u8 mUnk_34[0x48];
+    /* 7c */ FSFileID mUnk_7c;
+    /* 84 */ struct Unk0206e30cY *mUnk_84;
+    /* 88 */ s32 pad_88[2];
+    /* 90 */ s32 mUnk_90;
+};
+
+struct Unk0206e30cZ {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 pad_08[2];
+};
+
+struct Unk0206e30cY {
+    /* 0 */ s32 pad_00[2];
+    /* 8 */ u32 mUnk_08;
+    /* c */ struct Unk0206e30cZ mUnk_0c;
+};
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *NNS_SndArcGetFileAddress(u32 fileId);
+void NNS_SndArcSetFileAddress(u32 fileId, void *address);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+
+#ifdef __cplusplus
+}
+#endif

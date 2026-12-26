@@ -6,7 +6,6 @@
 #include "ov004/code_02299604.h"
 #include "ov004/code_0229bd28.h"
 #include "ov004/code_0229d6c8.h"
-#include "thread_sync_and_console_info.h"
 
 const u8 data_ov004_022b0020[9] = "Y291bnQ*";
 const u8 data_ov004_022b002c[9] = "bGlzdA**";

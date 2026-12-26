@@ -2,7 +2,7 @@
 #include "code_02077ff0.h"
 #include "code_0229e570.h"
 #include "code_0229fcb8.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_022a3454.h"
 
 u32 OS_GetProcMode(void);

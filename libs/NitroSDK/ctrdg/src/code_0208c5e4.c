@@ -2,11 +2,8 @@
 #include "code_0207b828.h"
 #include "code_0207b834.h"
 #include "code_0208c2cc.h"
-#include "code_0208c59c.h"
 #include "code_0208c93c.h"
 #include "os_reset.h"
-#include "code_0208c304.h"
-#include "ctrdg_init.h"
 #include "code_0207699c.h"
 #include "code_020793dc.h"
 

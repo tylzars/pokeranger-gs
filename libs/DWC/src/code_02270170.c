@@ -2,7 +2,7 @@
 #include "code_020779a0.h"
 #include "code_02078944.h"
 #include "ov004/nvram_new_wifi_info.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "wifi_id_and_backup_check.h"
 #include "code_0226fc98.h"
 

@@ -1,6 +1,6 @@
 #include "code_0208dc20.h"
 #include "code_02077ff0.h"
-#include "thread_sync_and_console_info.h"
+#include "code_02077ebc.h"
 #include "code_02076f40.h"
 
 s32 data_020cfc84[9];

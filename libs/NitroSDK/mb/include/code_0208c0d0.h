@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0208bfb8.h"
+#include "multiboot_cache_and_task_info.h"
 
 struct Unk0208c0d0 {
     /* 00 */ u8 mUnk_00;

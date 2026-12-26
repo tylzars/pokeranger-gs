@@ -30,7 +30,7 @@ s32 func_0207b828();
 s32 PXI_IsCallbackReady();
 s32 DC_InvalidateRange();
 s32 MI_DmaFill32();
-s32 WmClearFifoRecvFlag();
+void WmClearFifoRecvFlag(void);
 s32 OS_InitMessageQueue();
 s32 DC_StoreRange();
 s32 OS_SendMessage();

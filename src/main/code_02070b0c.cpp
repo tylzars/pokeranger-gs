@@ -12,7 +12,6 @@
 #include "code_020776b4.h"
 #include "code_02077e40.h"
 #include "code_02068e10.h"
-#include "code_0206e3f4.h"
 #include "code_0206ffa0.h"
 #include "sound_archive_stream.h"
 
@@ -91,4 +90,3 @@ void func_02070ca4(void *a0) {
         }
     }
 }
-

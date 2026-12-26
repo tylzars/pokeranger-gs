@@ -5,7 +5,7 @@
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 #include "mi_memory.h"
-#include "sound_channel_alarm_and_capture_locks.h"
+#include "code_0206c928.h"
 #include "sound_fader.h"
 
 s32 data_020c4ff4[2];
