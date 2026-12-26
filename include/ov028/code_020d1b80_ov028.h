@@ -29,7 +29,7 @@ struct Unkov028_020d25c0;
 struct Unkov028_020d2674;
 struct Unkov028_020d27fcZ;
 struct Unkov028_020d29d4Z;
-struct Unkov028_020d2c7c;
+class CDemoColorFilter;
 struct Unkov028_020d2e74;
 struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
@@ -168,31 +168,13 @@ public:
     /* 000c */ CDemoLargeBmpMap mUnk_0c;
 };
 
-struct Unkov028_020d2c7c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x12];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[0x2];
-};
-
 struct Unkov028_020d233c {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 mUnk_168[0x4];
     /* 16c */ u8 mUnk_16c[0xc];
     /* 178 */ struct Unkov028_020ecde8 *mUnk_178;

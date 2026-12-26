@@ -15,7 +15,6 @@ struct Unk0207178c;
 struct Unkov028_020d233c;
 struct Unkov028_020d29d4Z;
 class CDemoColorFilter;
-struct Unkov028_020d2c7c;
 struct Unkov028_020d2e74;
 struct Unkov028_020d3228;
 
@@ -38,7 +37,10 @@ public:
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x10];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
     /* 18 */ CDraw mUnk_18[2];
 };
 
@@ -106,8 +108,8 @@ void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
 void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0);
 s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0);
 
-void func_ov028_020d2c7c(struct Unkov028_020d2c7c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov028_020d2cb4(struct Unkov028_020d2c7c *a0, s32 a1);
+void func_ov028_020d2c7c(CDemoColorFilter *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov028_020d2cb4(CDemoColorFilter *a0, s32 a1);
 void func_ov028_020d2d58(s32 *a0);
 void func_ov028_020d2e74(struct Unkov028_020d2e74 *a0, s32 a1, struct Unk0207178c *a2);
 void func_ov028_020d2f10(struct Unkov028_020d2e74 *a0, s32 a1);

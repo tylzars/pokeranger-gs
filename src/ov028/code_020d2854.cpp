@@ -214,16 +214,16 @@ CDemoColorFilter::CDemoColorFilter() : mUnk_00(0), mUnk_04(0) {
     mUnk_18[1].mUnk_14 = 0;
 }
 
-void func_ov028_020d2c7c(Unkov028_020d2c7c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_ov028_020d2c7c(CDemoColorFilter *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     a0->mUnk_14 = 0;
     a0->mUnk_10 = a3;
     a0->mUnk_08 = a1 << 0xc;
     a0->mUnk_0c = a2 << 0xc;
-    a0->mUnk_1c = a4;
+    a0->mUnk_18[0].mUnk_04 = a4;
     a0->mUnk_00 = (a0->mUnk_00 | 1) & ~2;
 }
 
-void func_ov028_020d2cb4(Unkov028_020d2c7c *a0, s32 a1) {
+void func_ov028_020d2cb4(CDemoColorFilter *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -247,8 +247,8 @@ void func_ov028_020d2cb4(Unkov028_020d2c7c *a0, s32 a1) {
             a0->mUnk_00 = a0->mUnk_00 & ~1;
         }
     }
-    a0->mUnk_28 = a0->mUnk_04;
-    a0->mUnk_40 = a0->mUnk_04;
+    a0->mUnk_18[0].mUnk_10 = a0->mUnk_04;
+    a0->mUnk_18[1].mUnk_10 = a0->mUnk_04;
 }
 
 void func_ov028_020d2d58(s32 *a0) {
@@ -461,23 +461,23 @@ s32 func_ov028_020d32e0(s32 a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov028_020d2c7c *v5;
+    CDemoColorFilter *v5;
 
     v1 = ((s32 *) a0)[0];
     v2 = ((s32 *) a0)[1];
     v3 = ((s32 *) a0)[2];
     v4 = ((s32 *) a0)[3];
-    v5 = &data_ov028_020dd700->mUnk_120;
+    v5 = &((Unkov028_020d233c *) data_ov028_020dd700)->mUnk_120;
     if (v5 != 0) {
-        *(u16 *) ((u8 *) v5 + 0x2c) = v1;
-        *(u16 *) ((u8 *) v5 + 0x44) = v1;
+        v5->mUnk_18[0].mUnk_14 = v1;
+        v5->mUnk_18[1].mUnk_14 = v1;
         func_ov028_020d2c7c(v5, v2, v3, v4, 0x10000);
     }
     return 0;
 }
 
 s32 func_ov028_020d3324(void) {
-    struct Unkov028_020d2c7c *v1;
+    CDemoColorFilter *v1;
 
     v1 = & data_ov028_020dd700->mUnk_120;
     if (v1 != 0) {

@@ -470,7 +470,7 @@ struct Unkov028_020d2924_5 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
@@ -507,13 +507,13 @@ struct Unkov002_0210d3ecD_6 {
 
 void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d2924_5 *a1 = (Unkov028_020d2924_5 *) param_1;
-    Unkov028_020d2c7c *v1;
+    CDemoColorFilter *v1;
     s32 v2;
 
     a1->mUnk_1dc = 3;
     v1 = &a1->mUnk_120;
-    v1->mUnk_2c = 0;
-    v1->mUnk_44 = 0;
+    v1->mUnk_18[0].mUnk_14 = 0;
+    v1->mUnk_18[1].mUnk_14 = 0;
     func_ov028_020d2c7c(v1, 0x1f, 0x1f, 0, 0x10000);
     if (data_020b61b0.func_02022610(0) != 0) {
         data_020b61b0.func_020224f0(0, 1, 0);
@@ -800,7 +800,7 @@ struct Unkov028_020d9020B_2 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
@@ -822,7 +822,7 @@ static inline void SetVisiblePlane_inline(s32 p) {
 // non-matching: regs, order
 void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9020B_2 *a1 = (Unkov028_020d9020B_2 *) param_1;
-    Unkov028_020d2c7c *v1;
+    CDemoColorFilter *v1;
 
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_08 = 0x80000;
@@ -834,7 +834,7 @@ void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
     data_020b61b0.func_020225d8(0);
     data_020b61b0.func_020225d8(1);
     v1 = &a1->mUnk_120;
-    v1->mUnk_44 = v1->mUnk_2c = 0;
+    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
     func_ov028_020d7910((s32) a1->mUnk_1e0, (s8 *) "init");
@@ -896,7 +896,7 @@ CDemoMenuState::CDemoMenuState() {}
 
 struct Unkov028_020d9248B {
     /* 000 */ u8 pad_00[0x120];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
@@ -905,14 +905,14 @@ struct Unkov028_020d9248B {
 
 void CDemoMenuState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9248B *a1 = (Unkov028_020d9248B *) param_1;
-    Unkov028_020d2c7c *v1;
+    CDemoColorFilter *v1;
 
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
-    v1->mUnk_44 = v1->mUnk_2c = 0;
+    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     mUnk_0c.func_ov028_020db9d8();
     func_ov028_020db9e4(&mUnk_0c);
@@ -1183,7 +1183,7 @@ CDemoContinueState::CDemoContinueState() {}
 
 struct Unkov028_020d9968B_2 {
     /* 000 */ u8 pad_00[0x120];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
@@ -1192,14 +1192,14 @@ struct Unkov028_020d9968B_2 {
 
 void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9968B_2 *a1 = (struct Unkov028_020d9968B_2 *) param_1;
-    Unkov028_020d2c7c *v1;
+    CDemoColorFilter *v1;
 
     GX_ResetBankForTex();
     GX_SetBankForTex(1);
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
-    v1->mUnk_44 = v1->mUnk_2c = 0;
+    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
@@ -1348,7 +1348,7 @@ struct Unkov028_020d2924_3 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ Unkov028_020d2c7c mUnk_120;
+    /* 120 */ CDemoColorFilter mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
