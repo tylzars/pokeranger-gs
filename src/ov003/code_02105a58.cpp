@@ -381,10 +381,10 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             }
             break;
         case 10:
-            ((struct Unkov003_020d41c8Z *) a1->mUnk_23b0)->func_ov003_020d41c8(0);
+            a1->mUnk_23b0->func_ov003_020d41c8(0);
             data_020b617c.func_0202208c(0x16f);
             data_020b797c.mUnk_15c.mUnk_00 = 1;
-            if (a1->mUnk_23b0->mUnk_ac == 0) {
+            if (a1->mUnk_23b0->mUnk_8c.mUnk_20 == 0) {
                 mUnk_04 = 8;
             } else {
                 a1->mUnk_23b0->mUnk_10 = 10;

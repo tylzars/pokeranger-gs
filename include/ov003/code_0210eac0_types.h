@@ -130,7 +130,7 @@ struct Unkov003_02100a38_2 {
     /* 2330 */ s32 mUnk_2330;
     /* 2334 */ s32 mUnk_2334;
     /* 2338 */ u8 pad_2338[0x78];
-    /* 23b0 */ struct Unkov003_02116990B *mUnk_23b0;
+    /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
     /* 23bc */ s32 mUnk_23bc;

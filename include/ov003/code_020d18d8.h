@@ -325,8 +325,6 @@ struct Unkov003_020d3254C {
 struct Unkov003_020d1578B;
 class CCaptureContext;
 class CCaptureContext;
-struct Unkov003_020d41c8Z;
-struct Unkov003_020d42f4Z;
 struct Unkov003_020e45d8;
 
 class CCaptureActorDataManage : public CActorDataManage {
@@ -342,20 +340,6 @@ public:
 class CCapturePokemonSkillActorDataManage : public CActorDataManage {
 public:
     virtual ~CCapturePokemonSkillActorDataManage();
-};
-
-struct Unkov003_020d41c8Z {
-    void func_ov003_020d41c8(s32 a1);
-    s32 func_ov003_020d41dc();
-    /* 00 */ s32 pad_00[19];
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-};
-
-struct Unkov003_020d42f4Z {
-    void func_ov003_020d42f4();
-    /* 00 */ u8 pad_00[0x2d];
-    /* 2d */ u8 mUnk_2d;
 };
 
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);

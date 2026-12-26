@@ -149,6 +149,9 @@ public:
     void func_ov003_02117248();
     void func_ov003_020d4230();
     void func_ov003_020d3fe8();
+    void func_ov003_020d41c8(s32 a1);
+    s32 func_ov003_020d41dc();
+    void func_ov003_020d42f4();
 
     /* 004 */ u32 mUnk_04;
     /* 008 */ class CCaptureUpper *mUnk_08;
@@ -196,10 +199,7 @@ public:
     /* 088 */ u8 mUnk_88;
     /* 089 */ u8 mUnk_89;
     /* 08a */ u8 pad_8a[0x2];
-    /* 08c */ u16 mUnk_8c[8];
-    /* 09c */ u16 mUnk_9c[8];
-    /* 0ac */ u8 mUnk_ac;
-    /* 0ad */ u8 pad_ad[0x3];
+    /* 08c */ struct Unkov003_020fb8a8C mUnk_8c;
     /* 0b0 */ struct UnkStruct_020d5304 *mUnk_b0;
     /* 0b4 */ u16 mUnk_b4;
     /* 0b6 */ u16 mUnk_b6[4];

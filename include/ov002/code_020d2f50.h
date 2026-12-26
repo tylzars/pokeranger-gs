@@ -1,5 +1,7 @@
 #pragma once
 
+class CSkyCaptureContext;
+
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0201e2f0.h"
@@ -46,7 +48,6 @@ class UnkStruct_0204e5d0;
 class CFieldContext;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
-struct Unkov003_02116990B;
 struct Unkov003_02122cd8;
 struct Unkov003_02126334;
 struct Unkov003_0211617c;
@@ -254,7 +255,7 @@ struct Unk020161dc {
     /* 1484 */ s32 mUnk_1484;
     /* 1488 */ s32 mUnk_1488;
     /* 148c */ u8 pad_148c[0x78];
-    /* 1504 */ struct Unkov003_02116990B *mUnk_1504;
+    /* 1504 */ CSkyCaptureContext *mUnk_1504;
     /* 1508 */ s32 mUnk_1508;
     /* 150c */ s32 mUnk_150c;
     /* 1510 */ s32 mUnk_1510;

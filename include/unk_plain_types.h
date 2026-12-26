@@ -267,6 +267,7 @@ struct Unkov003_020eb170B {
 };
 
 struct Unkov003_020fb8a8C {
-    /* 00 */ s16 mUnk_00[16];
+    /* 00 */ u16 mUnk_00[8];
+    /* 10 */ u16 mUnk_10[8];
     /* 20 */ u8 mUnk_20;
 };

@@ -399,7 +399,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8628() {
             mUnk_2430 = mUnk_242c;
             func_ov003_020d8f48();
             mUnk_23a4 = mUnk_23a4 | 1;
-            ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(1);
+            mUnk_2438->func_ov003_020d41c8(1);
             mUnk_23ac = 1;
             mUnk_23b0 = 0;
             break;
@@ -649,7 +649,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                     return;
                 case 2:
                     data_020b617c.func_020220ac(0x156, 0);
-                    ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
+                    mUnk_2438->func_ov003_020d41c8(2);
                     mUnk_23ac = 3;
                     return;
             }
@@ -670,7 +670,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 mUnk_23b0 = 1;
                 return;
             }
-            ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
+            mUnk_2438->func_ov003_020d41c8(2);
             mUnk_23ac = 3;
             break;
         case 3:
@@ -838,7 +838,7 @@ void CCaptureUpperResultScreen::func_ov003_020d9620() {
     if (mUnk_23c9 != 0) {
         return;
     }
-    if (((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41dc() != 0) {
+    if (mUnk_2438->func_ov003_020d41dc() != 0) {
         mUnk_08.func_02016750(0, 5, data_020aa770.func_0200918c(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
         mUnk_08.func_02016d6c(0, 1, 1);
         return;
@@ -889,12 +889,12 @@ void CCaptureUpperResultScreen::func_ov003_020d9744(s32 a1) {
     if (v3 == 1) {
         data_020b617c.func_020219b4(0x59);
         data_020b617c.func_02021b1c(0x58, 0);
-        ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(0);
+        mUnk_2438->func_ov003_020d41c8(0);
         mUnk_23ac = 2;
         mUnk_23b0 = 1;
         return;
     }
-    ((Unkov003_020d41c8Z *) mUnk_2438)->func_ov003_020d41c8(2);
+    mUnk_2438->func_ov003_020d41c8(2);
     mUnk_23ac = 3;
     mUnk_23b0 = 0;
 }

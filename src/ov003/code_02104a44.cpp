@@ -35,6 +35,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_021018e4.h"
+#include "ov003/code_02116654.h"
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_021159bc.h"
 #include "main/code_0205787c.h"
@@ -473,9 +474,9 @@ s32 func_ov003_021053b0(s32 *a0) {
 }
 
 s32 func_ov003_021053d0(void) {
-    struct Unkov003_02116990B *v1;
+    CSkyCaptureContext *v1;
 
-    v1 = (Unkov003_02116990B *) (data_ov003_02123148->mUnk_23b0);
+    v1 = (CSkyCaptureContext *) (data_ov003_02123148->mUnk_23b0);
     v1->mUnk_388.mUnk_1d4 = v1->mUnk_388.mUnk_1d4 | 8;
     return 0;
 }
@@ -491,7 +492,7 @@ s32 func_ov003_02105410(void) {
 }
 
 s32 func_ov003_0210542c(void) {
-    ((Unkov003_020d42f4Z *) data_ov003_0211e224)->func_ov003_020d42f4();
+    data_ov003_0211e224->func_ov003_020d42f4();
     return 0;
 }
 
