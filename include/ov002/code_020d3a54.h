@@ -31,7 +31,7 @@ public:
 class CFieldTouchable {
 public:
     CFieldTouchable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
-    virtual ~CFieldTouchable();
+    virtual ~CFieldTouchable() {}
 
     /* 04 */ IFieldTouchInputListener *mUnk_04;
     /* 08 */ CFieldTouchable *mUnk_08;

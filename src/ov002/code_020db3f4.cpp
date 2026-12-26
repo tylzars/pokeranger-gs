@@ -93,10 +93,6 @@ void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
     a1->func_ov002_020da430();
 }
 
-inline CFieldTouchable::~CFieldTouchable() {}
-
-inline CFieldButtonable::~CFieldButtonable() {}
-
 CFieldNormalState::CFieldNormalState() {
     mUnk_04 = &mUnk_08;
 }
