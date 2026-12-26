@@ -606,7 +606,7 @@ _ZTV18CMultiPlaySealInfo kind:data(any) addr:0x020e6c88
 _ZTS18CMultiPlaySealInfo kind:data(byte[21]) addr:0x020e6c98 weak
 _ZTI20CMultiPlayTradeScene kind:data(any) addr:0x020e6cb0 weak
 _ZTS20CMultiPlayTradeScene kind:data(byte[23]) addr:0x020e6cbc weak
-_ZTV20CMultiPlayTradeScene kind:data(any) addr:0x020e6cd4
+_ZTV20CMultiPlayTradeScene kind:data(byte[120]) addr:0x020e6cd4
 data_ov026_020e6d60 kind:bss(size=0x4) addr:0x020e6d60
-@5526 kind:bss addr:0x020e6d64 local
+@5486 kind:bss addr:0x020e6d64 local
 data_ov026_020e6d70 kind:bss(size=0x1c) addr:0x020e6d70

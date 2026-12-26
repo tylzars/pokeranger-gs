@@ -355,6 +355,10 @@ s32 CFieldUpper::func_v5(s32 a1) {
     return 1;
 }
 
+s32 CUpperScreenBase::func_v7() {
+    return 0;
+}
+
 void CFieldUpper::func_v6() {
     CUpperScreenBase *v1;
 
@@ -363,6 +367,8 @@ void CFieldUpper::func_v6() {
     }
     v1->func_v8();
 }
+
+void CUpperScreenBase::func_v8() {}
 
 void CFieldUpper::func_v7() {
     CUpperScreenBase *v1;
@@ -373,6 +379,8 @@ void CFieldUpper::func_v7() {
     v1->func_v9();
 }
 
+void CUpperScreenBase::func_v9() {}
+
 void CFieldUpper::func_v8() {
     CUpperScreenBase *v1;
 
@@ -381,6 +389,8 @@ void CFieldUpper::func_v8() {
     }
     v1->func_v10();
 }
+
+void CUpperScreenBase::func_v10() {}
 
 void CFieldUpper::func_ov002_02106860() {
     CUpperScreenBase *v1;
@@ -516,6 +526,22 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
             a0->mUnk_10 = 4;
         }
     }
+    return 0;
+}
+
+void CUpperScreenBase::func_v3() {}
+
+void CUpperScreenBase::func_v12() {}
+
+s32 CUpperScreenBase::func_v13() {
+    return 1;
+}
+
+void CUpperScreenBase::func_v2() {}
+
+void CUpperScreenBase::func_v4() {}
+
+s32 CUpperScreenBase::func_v5() {
     return 0;
 }
 

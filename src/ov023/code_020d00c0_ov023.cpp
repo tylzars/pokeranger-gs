@@ -263,6 +263,8 @@ s32 CWaterScene::func_ov023_020d0434(CWaterContext *a1, s32 a2) {
     return v2;
 }
 
+void CWaterState::func_v2(CWaterContext *a1, s32 a2) {}
+
 void CWaterScene::func_v3() {
     func_ov023_020d053c();
 }

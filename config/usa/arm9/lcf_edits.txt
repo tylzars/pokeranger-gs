@@ -10455,3 +10455,4 @@ alias data_020a1e78 _ZTV15CBinaryFileBase 8
 alias data_020a1e9c _ZTV11CBinaryFile 8
 alias data_020a1d18 _ZTV15CPadKeyEmulator 8
 alias data_020a1d30 _ZTV7CPadKey 8
+alias _ZN18CCapturePlayerData7func_v2Ev _Z19func_ov003_020d1658P18CCapturePlayerData 0

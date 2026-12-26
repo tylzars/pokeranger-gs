@@ -31,4 +31,4 @@ _ZTS28CDownloadMissionRestartScene kind:data(byte[31]) addr:0x020d1524 weak
 _ZTV28CDownloadMissionRestartScene kind:data(any) addr:0x020d1544
 _ZTI24CDownloadMissionEndScene kind:data(any) addr:0x020d1584 weak
 _ZTS24CDownloadMissionEndScene kind:data(byte[27]) addr:0x020d1590 weak
-_ZTV24CDownloadMissionEndScene kind:data(any) addr:0x020d15ac
+_ZTV24CDownloadMissionEndScene kind:data(byte[64]) addr:0x020d15ac

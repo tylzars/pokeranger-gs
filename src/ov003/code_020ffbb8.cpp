@@ -296,6 +296,10 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
     return v2;
 }
 
+void CSkyState::func_v6(class CSkyContext *a1, s32 a2) {}
+
+void CSkyState::func_v2(class CSkyContext *a1, s32 a2) {}
+
 void CSkyScene::func_v3() {
     func_ov003_0210029c();
     data_020b4da4.func_0201dd18();
@@ -335,6 +339,8 @@ void CSkyScene::func_v7(s32 a1) {
     }
     mUnk_10->func_v4();
 }
+
+void CSkyState::func_v4() {}
 
 void func_ov003_02100378(Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3) {
     func_ov003_0210046c((Unkov003_02100394 *) &a0[a1], a2, (Unk0207178c *) a3);

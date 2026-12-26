@@ -175,6 +175,10 @@ s32 CCaptureCommandManage::func_ov003_020d10e4() {
     return v1->func_v14();
 }
 
+s32 CCaptureContext::func_v14() {
+    return 1;
+}
+
 void CCaptureCommandManage::func_ov003_020d1110(s32 a1) {
     Unkov003_020d11d4D *v1;
     s32 v2;

@@ -67,33 +67,19 @@ public:
         return mUnk_09;
     }
 
-    virtual void func_v3(s32 a1) {
-        mUnk_09 = a1;
-    }
+    virtual void func_v3(s32 a1);
 
-    virtual s32 func_v4() {
-        return mUnk_0a;
-    }
+    virtual s32 func_v4();
 
-    virtual void func_v5(s32 a1) {
-        mUnk_0a = a1;
-    }
+    virtual void func_v5(s32 a1);
 
-    virtual s32 func_v6() {
-        return mUnk_0b;
-    }
+    virtual s32 func_v6();
 
-    virtual void func_v7(s32 a1) {
-        mUnk_0b = a1;
-    }
+    virtual void func_v7(s32 a1);
 
-    virtual s32 func_v8() {
-        return mUnk_0c;
-    }
+    virtual s32 func_v8();
 
-    virtual void func_v9(s32 a1) {
-        mUnk_0c = a1;
-    }
+    virtual void func_v9(s32 a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ u8 mUnk_08;

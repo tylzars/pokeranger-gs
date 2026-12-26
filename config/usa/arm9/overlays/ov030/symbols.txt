@@ -149,11 +149,11 @@ _ZTV16CSignMemoContext kind:data(any) addr:0x020d5a48
 _ZTS16CSignMemoContext kind:data(any) addr:0x020d5a54
 _ZTI14CSignMemoState kind:data(any) addr:0x020d5a68 weak
 _ZTI18CSignMemoListState kind:data(any) addr:0x020d5a70 weak
-_ZTS14CSignMemoState kind:data(any) addr:0x020d5a7c weak
-_ZTS18CSignMemoListState kind:data(any) addr:0x020d5a90 weak
+_ZTS14CSignMemoState kind:data(byte[17]) addr:0x020d5a7c weak
+_ZTS18CSignMemoListState kind:data(byte[21]) addr:0x020d5a90 weak
 _ZTV18CSignMemoListState kind:data(any) addr:0x020d5aa8
 _ZTI19CSignMemoInputState kind:data(any) addr:0x020d5ac8 weak
-_ZTS19CSignMemoInputState kind:data(any) addr:0x020d5ad4 weak
+_ZTS19CSignMemoInputState kind:data(byte[22]) addr:0x020d5ad4 weak
 _ZTV19CSignMemoInputState kind:data(any) addr:0x020d5aec
 _ZTI17CSignMemoNewState kind:data(any) addr:0x020d5b34 weak
 _ZTS17CSignMemoNewState kind:data(any) addr:0x020d5b40 weak
@@ -174,20 +174,20 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10
 _ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
-__FUNCTION__$4797 kind:data(byte[13]) addr:0x020d5d88 local
+__FUNCTION__$4791 kind:data(byte[13]) addr:0x020d5d88 local
 _ZTS18CSignRegisterScene kind:data(byte[21]) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
-@4815 kind:data(byte[22]) addr:0x020d5dfc local
+@4809 kind:data(byte[22]) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@4857 kind:bss addr:0x020d5e24 local
+@4851 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss(size=0xa0) addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@4857 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7034 kind:bss addr:0x020d5ee0 local
+@4851 kind:bss(size=0xc) addr:0x020d5ed4 local
+@6940 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss(size=0x1b208) addr:0x020d5eec
-@5109 kind:bss addr:0x020f10f4 local
+@5103 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss(size=0xc90) addr:0x020f1100
-@5109 kind:bss addr:0x020f1d90 local
+@5103 kind:bss addr:0x020f1d90 local
 data_ov030_020f1d9c kind:bss(size=0x18d0) addr:0x020f1d9c
-@5110 kind:bss addr:0x020f366c local
+@5104 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss(size=0xc90) addr:0x020f3678

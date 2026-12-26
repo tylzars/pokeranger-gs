@@ -729,6 +729,10 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
     }
 }
 
+s32 CCapturePlayerData::func_v8() {
+    return mUnk_0c;
+}
+
 void func_ov003_020dde30(CCapturePlayer *a0) {
     struct Unk020b79e8_m *v1;
     CCaptureContext *v2;
@@ -761,6 +765,22 @@ void func_ov003_020dde30(CCapturePlayer *a0) {
         a0->mUnk_98.mUnk_52 = 1;
     }
     a0->mUnk_44b4 = (int) (data_020bd41c.func_0205f3c4(a0->mUnk_08));
+}
+
+void CCapturePlayerData::func_v3(s32 a1) {
+    mUnk_09 = a1;
+}
+
+void CCapturePlayerData::func_v5(s32 a1) {
+    mUnk_0a = a1;
+}
+
+void CCapturePlayerData::func_v7(s32 a1) {
+    mUnk_0b = a1;
+}
+
+void CCapturePlayerData::func_v9(s32 a1) {
+    mUnk_0c = a1;
 }
 
 s32 func_ov003_020ddf6c(CCapturePlayer *a0) {

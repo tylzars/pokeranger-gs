@@ -27,12 +27,10 @@ public:
         return 0;
     }
     virtual void func_v6() {}
-    virtual s32 func_v7() {
-        return 0;
-    }
-    virtual void func_v8() {}
-    virtual void func_v9() {}
-    virtual void func_v10() {}
+    virtual s32 func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
     virtual void func_v11() {}
     virtual void func_v12() {}
     virtual s32 func_v13() {

@@ -47,6 +47,11 @@ s32 func_ov003_020d1644(void) {
     return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) &data_ov003_0211e558);
 }
 
+// the class table holds this one as CCapturePlayerData::func_v2, which is inline in the class
+s32 func_ov003_020d1658(CCapturePlayerData *a0) {
+    return a0->mUnk_09;
+}
+
 s32 func_ov003_020d1660(void) {
     return data_ov003_02122174.mUnk_0c;
 }

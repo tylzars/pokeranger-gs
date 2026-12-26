@@ -2524,7 +2524,7 @@ data_ov004_022b30ac kind:data(any) addr:0x022b30ac
 data_ov004_022b30d4 kind:data(any) addr:0x022b30d4
 gMd5PaddingBytes kind:data(any) addr:0x022b3114
 data_ov004_022b3154 kind:data(any) addr:0x022b3154
-gSha1PaddingBytes kind:data(any) addr:0x022b3254
+gSha1PaddingBytes kind:data(byte[64]) addr:0x022b3254
 @286 kind:bss addr:0x022b32a0 local
 @287 kind:bss addr:0x022b32ac local
 data_ov004_022b32b8 kind:bss addr:0x022b32b8

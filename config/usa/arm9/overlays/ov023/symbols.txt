@@ -352,13 +352,13 @@ _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
 @7442 kind:data(any) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
-_ZTS16CWaterEventState kind:data(any) addr:0x020d8e6c weak
+_ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
 _ZTI15CWaterInfoState kind:data(any) addr:0x020d8e9c weak
-_ZTS15CWaterInfoState kind:data(any) addr:0x020d8ea8 weak
+_ZTS15CWaterInfoState kind:data(byte[18]) addr:0x020d8ea8 weak
 _ZTV15CWaterInfoState kind:data(any) addr:0x020d8ebc
 _ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8 weak
-_ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4 weak
+_ZTS19CWaterGameOverState kind:data(byte[22]) addr:0x020d8ee4 weak
 _ZTV19CWaterGameOverState kind:data(any) addr:0x020d8efc
 _ZTI23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f18 weak
 _ZTS23CWaterEnemyObjectManage kind:data(byte[26]) addr:0x020d8f24 weak
@@ -417,14 +417,14 @@ data_ov023_020dace8 kind:bss addr:0x020dace8
 data_ov023_020daf3c kind:bss addr:0x020daf3c
 data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@2332 kind:bss(size=0xc) addr:0x020dafd0 local
-@6949 kind:bss addr:0x020dafdc local
+@2326 kind:bss(size=0xc) addr:0x020dafd0 local
+@6855 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
-@7002 kind:bss addr:0x020db264 local
+@6908 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
-@7152 kind:bss addr:0x020db2c8 local
+@7058 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
-@3686 kind:bss addr:0x020db2ec local
+@3680 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
-@7332 kind:bss addr:0x020db474 local
+@7238 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480

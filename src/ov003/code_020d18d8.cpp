@@ -830,6 +830,14 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
 
 #pragma optimize_for_size reset
 
+s32 CCaptureContext::func_v15() {
+    return 1;
+}
+
+s32 CCaptureContext::func_v18() {
+    return 1;
+}
+
 s32 CCaptureContext::func_ov003_020d2e58() {
     s32 v2;
     s32 v1;
@@ -968,6 +976,10 @@ void CCaptureContext::func_ov003_020d2f6c() {
     if (mUnk_33 == 6) {
         mUnk_2e = 0;
     }
+}
+
+s32 CCaptureContext::func_v13() {
+    return 1;
 }
 
 #pragma opt_propagation off
@@ -1348,6 +1360,14 @@ void CCaptureContext::func_ov003_020d3a5c() {
             d->mUnk_10[i] = 0;
         }
     }
+}
+
+s32 CCapturePlayerData::func_v4() {
+    return mUnk_0a;
+}
+
+s32 CCapturePlayerData::func_v6() {
+    return mUnk_0b;
 }
 
 s32 CCaptureContext::func_v17() {

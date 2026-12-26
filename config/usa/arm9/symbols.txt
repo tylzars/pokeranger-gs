@@ -4916,7 +4916,7 @@ data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(byte[944]) addr:0x0209c53c
 data_0209c8ec kind:data(any) addr:0x0209c8ec
-@6815 kind:data(any) addr:0x0209c8f0 local
+@6727 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -5172,8 +5172,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@7788 kind:data(byte[17]) addr:0x020a2a98 local
-@7871 kind:data(any) addr:0x020a2aac local
+@7706 kind:data(byte[17]) addr:0x020a2a98 local
+@7789 kind:data(any) addr:0x020a2aac local
 data_020a2ab8 kind:data(any) addr:0x020a2ab8
 data_020a2bec kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5396,11 +5396,11 @@ _ZTV17CCommuConnectBase kind:data(any) addr:0x020a4dc0
 @1796 kind:data(byte[19]) addr:0x020a4e14 local
 data_020a4e28 kind:data(any) addr:0x020a4e28
 _ZTI11CCommuScene kind:data(any) addr:0x020a4e2c weak
-__FUNCTION__$5475 kind:data(byte[13]) addr:0x020a4e38 local
+__FUNCTION__$5453 kind:data(byte[13]) addr:0x020a4e38 local
 _ZTS11CCommuScene kind:data(byte[14]) addr:0x020a4e48 weak
 _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
-@6739 kind:data(byte[15]) addr:0x020a4e9c local
-@6810 kind:data(byte[14]) addr:0x020a4eac local
+@6717 kind:data(byte[15]) addr:0x020a4e9c local
+@6788 kind:data(byte[14]) addr:0x020a4eac local
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
@@ -5994,7 +5994,7 @@ data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
 @5210 kind:bss addr:0x020bd520 local
 data_020bd52c kind:bss(size=0x4008) addr:0x020bd52c
 data_020c1534 kind:bss addr:0x020c1534
-@6798 kind:bss addr:0x020c159c local
+@6710 kind:bss addr:0x020c159c local
 data_020c15a8 kind:bss(size=0x6c0) addr:0x020c15a8
 @3456 kind:bss addr:0x020c1c68 local
 data_020c1c74 kind:bss(size=0x34) addr:0x020c1c74

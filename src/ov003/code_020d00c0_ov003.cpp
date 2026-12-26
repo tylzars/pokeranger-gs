@@ -319,6 +319,8 @@ void CCaptureScene::func_v7(s32 a1) {
     data_ov003_0211dde0->func_v7();
 }
 
+s32 CCaptureState::func_v2() {}
+
 void Unkov003_0211de30::func_ov003_020d0838() {
     mUnk_00 = 0;
     mUnk_1c = 0;
