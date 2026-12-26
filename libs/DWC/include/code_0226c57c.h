@@ -15,6 +15,7 @@ BOOL DWC_AC_Destroy(void);
 
 #include "code_02085554.h"
 #include "code_022aa5b0.h"
+#include "code_0229ffdc.h"
 
 // An access point to scan for (a received-beacon flag, a duplicate-match flag, type, channel, SSID length and SSID)
 // kept in the search list.
@@ -89,10 +90,6 @@ enum {
     AC_MEM_NETCHECK = 8,
     AC_MEM_WORK = 0x10,
 };
-
-typedef void *(*SocketAllocFn)(u32 name, u32 size);
-
-typedef void (*SocketFreeFn)(u32 name, void *block, u32 size);
 
 // The access point connection state: allocator, phase, error and end state, beacon flag and access point type.
 typedef struct ACHOLD {

@@ -26,21 +26,19 @@ void FreeFunc_SOCL(void *memory) {
     data_ov004_022f2c04.mFree(0, block, *block);
 }
 
-s32 SOC_Startup(void *a0) {
-    struct Unkov004_0229ffdcB *v1 = a0;
-
-    data_ov004_022f2c04.mSoclConfig.mUseDhcp = v1->mUnk_0c == 1;
-    data_ov004_022f2c04.mSoclConfig.mMyIp = SOC_Startup_inline(v1->mUnk_10);
-    data_ov004_022f2c04.mSoclConfig.mNetMask = SOC_Startup_inline(v1->mUnk_14);
-    data_ov004_022f2c04.mSoclConfig.mGatewayIp = SOC_Startup_inline(v1->mUnk_18);
-    data_ov004_022f2c04.mSoclConfig.mDnsFirstIp = SOC_Startup_inline(v1->mUnk_1c);
-    data_ov004_022f2c04.mSoclConfig.mDnsSecondIp = SOC_Startup_inline(v1->mUnk_20);
+s32 SOC_Startup(const SOCConfig *config) {
+    data_ov004_022f2c04.mSoclConfig.mUseDhcp = config->mFlag == 1;
+    data_ov004_022f2c04.mSoclConfig.mMyIp = SOC_Startup_inline(config->mAddr);
+    data_ov004_022f2c04.mSoclConfig.mNetMask = SOC_Startup_inline(config->mNetmask);
+    data_ov004_022f2c04.mSoclConfig.mGatewayIp = SOC_Startup_inline(config->mRouter);
+    data_ov004_022f2c04.mSoclConfig.mDnsFirstIp = SOC_Startup_inline(config->mDns1);
+    data_ov004_022f2c04.mSoclConfig.mDnsSecondIp = SOC_Startup_inline(config->mDns2);
     data_ov004_022f2c04.mSoclConfig.mAlloc = AllocFunc_SOCL;
     data_ov004_022f2c04.mSoclConfig.mFree = FreeFunc_SOCL;
-    data_ov004_022f2c04.mAlloc = v1->mUnk_04;
-    data_ov004_022f2c04.mFree = v1->mUnk_08;
+    data_ov004_022f2c04.mAlloc = config->mAlloc;
+    data_ov004_022f2c04.mFree = config->mFree;
     data_ov004_022f2c04.mSoclConfig.mCmdPacketMax = 0x40;
-    data_ov004_022f2c04.mSoclConfig.mMtu = v1->mUnk_2c;
-    data_ov004_022f2c04.mSoclConfig.mRwin = v1->mUnk_30;
+    data_ov004_022f2c04.mSoclConfig.mMtu = config->mMtu;
+    data_ov004_022f2c04.mSoclConfig.mRwin = config->mRwin;
     return SOCL_Startup(&data_ov004_022f2c04.mSoclConfig);
 }

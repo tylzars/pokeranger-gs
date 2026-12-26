@@ -96,19 +96,11 @@ u32 WCM_SetRecvDCFCallback(WCMRecvInd callback) {
     return enabled;
 }
 
-struct Unkov004_022ac748Z {
-    /* 0000 */ s32 pad_00[960];
-    /* 0f00 */ u8 mUnk_f00[0x1360];
-    /* 2260 */ s32 mUnk_2260;
-    /* 2264 */ u8 pad_2264[0x7];
-    /* 226b */ u8 mUnk_226b;
-};
-
 s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
     u32 v1;
     s32 v4;
-    struct Unkov004_022ac748Z *v2;
+    WCMWork *v2;
 
     v1 = OS_DisableInterrupts();
     if (WCMi_GetSystemWork() == 0) {
@@ -116,23 +108,23 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return -1;
     }
     OS_LockMutex(&gWcmCpsifWork.mSendMutex);
-    v2 = (struct Unkov004_022ac748Z *) WCMi_GetSystemWork();
+    v2 = WCMi_GetSystemWork();
     if (v2 == 0) {
         OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
         OS_RestoreInterrupts(v1);
         return -1;
     }
-    if (v2->mUnk_2260 != 9 || v2->mUnk_226b == 1) {
+    if (v2->mPhase != 9 || v2->mResetting == 1) {
         OS_UnlockMutex(&gWcmCpsifWork.mSendMutex);
         OS_RestoreInterrupts(v1);
         return -4;
     }
-    ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a1, v2->mUnk_f00, a2);
+    ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a1, v2->mSendBuf, a2);
     if (a4 > 0) {
-        ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a3, v2->mUnk_f00 + a2, a4);
+        ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a3, v2->mSendBuf + a2, a4);
     }
     v4 = a2 + a4;
-    v3 = WM_SetDCFData(WcmCpsifWmCallback, a0, v2->mUnk_f00, (u16) v4);
+    v3 = WM_SetDCFData(WcmCpsifWmCallback, a0, v2->mSendBuf, (u16) v4);
     switch (v3) {
         case 0:
         case 1:

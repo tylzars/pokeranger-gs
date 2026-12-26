@@ -3,33 +3,41 @@
 #include "types.h"
 #include "code_0229db68.h"
 
+typedef void *(*SocketAllocFn)(u32 name, u32 size);
+
+typedef void (*SocketFreeFn)(u32 name, void *block, u32 size);
+
+// The socket library configuration: allocator and free function, IP settings, buffer sizes and host name.
+typedef struct SOCConfig {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ SocketAllocFn mAlloc;
+    /* 08 */ SocketFreeFn mFree;
+    /* 0c */ s32 mFlag;
+    /* 10 */ u32 mAddr;
+    /* 14 */ u32 mNetmask;
+    /* 18 */ u32 mRouter;
+    /* 1c */ u32 mDns1;
+    /* 20 */ u32 mDns2;
+    /* 24 */ s32 mTimeWaitBuffer;
+    /* 28 */ s32 mReassemblyBuffer;
+    /* 2c */ s32 mMtu;
+    /* 30 */ s32 mRwin;
+    /* 34 */ u8 pad_34[0x14];
+    /* 48 */ const char *mHostName;
+    /* 4c */ s32 mRdhcp;
+    /* 50 */ s32 mUdpSendBuff;
+    /* 54 */ s32 mUdpRecvBuff;
+} SOCConfig;
+
 struct Unk0229ffdc;
 
 struct Unk0229ffdc {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ void (*mFree)(u32 name, void *block, s32 size);
+    /* 04 */ SocketFreeFn mFree;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ void *(*mAlloc)(u32 name, s32 size);
+    /* 0c */ SocketAllocFn mAlloc;
     /* 10 */ u8 pad_10[0x30];
     /* 40 */ SOCLConfig mSoclConfig;
-};
-
-struct Unkov004_0229ffdcB;
-
-struct Unkov004_0229ffdcB {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ void *(*mUnk_04)(u32 name, s32 size);
-    /* 08 */ void (*mUnk_08)(u32 name, void *block, s32 size);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
 };
 
 static inline u32 SOC_Startup_inline(u32 a0) {
@@ -42,7 +50,7 @@ extern "C" {
 
 void *AllocFunc_SOCL(u32 size);
 void FreeFunc_SOCL(void *memory);
-s32 SOC_Startup(void *a0);
+s32 SOC_Startup(const SOCConfig *config);
 
 #ifdef __cplusplus
 }
