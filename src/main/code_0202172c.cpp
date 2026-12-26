@@ -787,11 +787,11 @@ void func_020226a8(void) {
     data_020b61b0.mUnk_48 = 0;
 }
 
-void CFaderSub::func_v3(s32 a1) {
+inline void CFaderSub::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a1);
 }
 
-void CFaderMain::func_v3(s32 a1) {
+inline void CFaderMain::func_v3(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
 }
 

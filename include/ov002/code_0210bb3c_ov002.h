@@ -148,8 +148,8 @@ public:
     void func_ov002_0210c334(s32 a1, s32 a2);
     void func_ov002_0210c444(s32 a1, s32 a2);
     void func_ov002_0210c978(s32 a1, CFieldWildPokemon *a2, s32 a3);
-    virtual ~CCommuPokemonManage();
-    virtual void func_v6(s32 a1);
+    virtual ~CCommuPokemonManage() {}
+    virtual void func_v6(s32 a1) {}
     virtual CActor *func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);

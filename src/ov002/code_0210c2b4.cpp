@@ -369,8 +369,4 @@ void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2) {
     ((CFieldWildPokemon *) a2)->func_ov002_020fb938();
 }
 
-void CCommuPokemonManage::func_v6(s32 a1) {}
-
-CCommuPokemonManage::~CCommuPokemonManage() {}
-
 CCommuPokemonManage data_ov002_0212c590;

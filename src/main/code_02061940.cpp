@@ -151,5 +151,3 @@ s32 CCaptureToFieldSceneP::func_v2() {
     }
     return 1;
 }
-
-CCaptureToFieldSceneP::~CCaptureToFieldSceneP() {}

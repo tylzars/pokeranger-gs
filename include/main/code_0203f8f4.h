@@ -94,14 +94,12 @@ struct Unk020403f8Y {
 class CMapPlacementDataLayerObject : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
-    virtual ~CMapPlacementDataLayerObject() {}
     virtual s32 func_v3(u8 *a1);
 };
 
 class CMapPlacementDataLayerStartPoint : public CMapPlacementDataLayerObject {
 public:
     virtual s32 func_v0();
-    virtual ~CMapPlacementDataLayerStartPoint() {}
 };
 
 class CMapPlacementDataLayerWallAttribute : public CMapPlacementDataLayerBase {
@@ -136,20 +134,17 @@ public:
 class CMapPlacementDataLayerShadow : public CMapPlacementDataLayerWallAttribute {
 public:
     virtual s32 func_v0();
-    virtual ~CMapPlacementDataLayerShadow() {}
 };
 
 class CMapPlacementDataLayerNpc : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
-    virtual ~CMapPlacementDataLayerNpc() {}
     virtual s32 func_v3(u8 *a1);
 };
 
 class CMapPlacementDataLayerEnemy : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
-    virtual ~CMapPlacementDataLayerEnemy() {}
     virtual s32 func_v3(u8 *a1);
 };
 

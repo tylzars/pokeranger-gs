@@ -1104,7 +1104,7 @@ public:
 class CStartScene : public CScene {
 public:
     CStartScene();
-    virtual ~CStartScene() {}
+    virtual ~CStartScene();
     virtual s32 func_v2();
     virtual void LoadResource();
     virtual s32 func_v13();

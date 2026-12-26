@@ -758,7 +758,7 @@ void CSkyContext::func_ov003_02101d48(s32 a1) {
     mUnk_e08.func_0200e920(v1);
 }
 
-CSkyContext::~CSkyContext() {}
+inline CSkyContext::~CSkyContext() {}
 
 static inline void func_ov003_021023c8_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
     struct Unk020bd508 *p = &data_020bd508;

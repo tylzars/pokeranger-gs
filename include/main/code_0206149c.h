@@ -145,7 +145,6 @@ struct Unk020b797c {
 
 class CCaptureToFieldSceneP : public CCaptureToFieldScene {
 public:
-    virtual ~CCaptureToFieldSceneP();
     virtual s32 func_v2();
 };
 

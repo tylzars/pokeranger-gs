@@ -7,6 +7,8 @@
 
 CStartScene::CStartScene() : mUnk_10(0) {}
 
+CStartScene::~CStartScene() {}
+
 void CStartScene::LoadResource() {}
 
 s32 CStartScene::func_v2() {
