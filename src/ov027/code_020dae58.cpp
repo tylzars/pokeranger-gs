@@ -1580,166 +1580,143 @@ void CRangerNetScene::func_v22() {
     mUnk_246c = 1;
 }
 
-struct Unkov027_020de7cc {
-    /* 0000 */ u8 pad_00[0x23c4];
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ u8 pad_23c8[0x20];
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ s32 mUnk_23fc;
-    /* 2400 */ s32 mUnk_2400;
-    /* 2404 */ s32 mUnk_2404;
-    /* 2408 */ s32 mUnk_2408;
-    /* 240c */ s32 mUnk_240c;
-    /* 2410 */ s32 mUnk_2410;
-    /* 2414 */ s32 mUnk_2414;
-    /* 2418 */ u8 pad_2418[0x4];
-    /* 241c */ s32 mUnk_241c;
-    /* 2420 */ s32 mUnk_2420;
-    /* 2424 */ s32 mUnk_2424;
-};
-
 void CRangerNetScene::func_v23() {
-    struct Unkov027_020de7cc *a0 = (struct Unkov027_020de7cc *) this;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+    struct Unk02004360 *v1;
+    struct Unkov027_020e2aa8Z *v2;
+    UnkStruct_ov027_020e3748 *v3;
+    UnkStruct_ov027_020e537c *v4;
+    UnkStruct_ov027_020e2ba8 *v5;
+    UnkStruct_ov027_020e2acc *v6;
+    UnkStruct_ov027_020e2634 *v7;
+    UnkStruct_ov027_020e3460 *v8;
+    UnkStruct_ov027_020e1754 *v9;
+    UnkStruct_ov027_020e24d4 *v10;
+    UnkStruct_ov027_020e8268 *v11;
+    UnkStruct_ov027_020e84e0 *v12;
+    UnkStruct_ov027_020d7db4 *v13;
+    UnkStruct_ov027_020e8de0 *v14;
+    UnkStruct_ov027_020d68c0 *v15;
+    UnkStruct_ov027_020d801c *v16;
 
     data_020bd52c.func_0206297c();
-    v1 = a0->mUnk_23c4;
+    v1 = mUnk_23c4;
     if (v1 != 0) {
         delete (UnkStruct_02004304 *) v1;
-        a0->mUnk_23c4 = 0;
+        mUnk_23c4 = 0;
     }
-    v2 = a0->mUnk_23e8;
+    v2 = mUnk_23e8;
     if (v2 != 0) {
         if (v2 != 0) {
-            func_ov027_020e2990((void *) v2);
-            FreeObject((void *) v2);
+            func_ov027_020e2990(v2);
+            FreeObject(v2);
         }
-        a0->mUnk_23e8 = 0;
+        mUnk_23e8 = 0;
     }
-    v3 = a0->mUnk_23ec;
+    v3 = mUnk_23ec;
     if (v3 != 0) {
         if (v3 != 0) {
-            func_ov027_020e3764((void *) v3);
-            FreeObject((void *) v3);
+            func_ov027_020e3764(v3);
+            FreeObject(v3);
         }
-        a0->mUnk_23ec = 0;
+        mUnk_23ec = 0;
     }
-    v4 = a0->mUnk_23f0;
+    v4 = mUnk_23f0;
     if (v4 != 0) {
-        delete (UnkStruct_ov027_020e537c *) v4;
-        a0->mUnk_23f0 = 0;
+        delete v4;
+        mUnk_23f0 = 0;
     }
-    v5 = a0->mUnk_23f4;
+    v5 = mUnk_23f4;
     if (v5 != 0) {
         if (v5 != 0) {
-            func_ov027_020e2bec((void *) v5);
-            FreeObject((void *) v5);
+            func_ov027_020e2bec(v5);
+            FreeObject(v5);
         }
-        a0->mUnk_23f4 = 0;
+        mUnk_23f4 = 0;
     }
-    v6 = a0->mUnk_23f8;
+    v6 = mUnk_23f8;
     if (v6 != 0) {
         if (v6 != 0) {
-            func_ov027_020e2adc((void *) v6);
-            FreeObject((void *) v6);
+            func_ov027_020e2adc(v6);
+            FreeObject(v6);
         }
-        a0->mUnk_23f8 = 0;
+        mUnk_23f8 = 0;
     }
-    v7 = a0->mUnk_23fc;
+    v7 = mUnk_23fc;
     if (v7 != 0) {
         if (v7 != 0) {
-            func_ov027_020e2660((void *) v7);
-            FreeObject((void *) v7);
+            func_ov027_020e2660(v7);
+            FreeObject(v7);
         }
-        a0->mUnk_23fc = 0;
+        mUnk_23fc = 0;
     }
-    v8 = a0->mUnk_2400;
+    v8 = mUnk_2400;
     if (v8 != 0) {
         if (v8 != 0) {
-            func_ov027_020e3488((void *) v8);
-            FreeObject((void *) v8);
+            func_ov027_020e3488(v8);
+            FreeObject(v8);
         }
-        a0->mUnk_2400 = 0;
+        mUnk_2400 = 0;
     }
-    v9 = a0->mUnk_2404;
+    v9 = mUnk_2404;
     if (v9 != 0) {
-        delete (UnkStruct_ov027_020e1754 *) v9;
-        a0->mUnk_2404 = 0;
+        delete v9;
+        mUnk_2404 = 0;
     }
-    v10 = a0->mUnk_2408;
+    v10 = mUnk_2408;
     if (v10 != 0) {
         if (v10 != 0) {
-            func_ov027_020e24e8((void *) v10);
-            FreeObject((void *) v10);
+            func_ov027_020e24e8(v10);
+            FreeObject(v10);
         }
-        a0->mUnk_2408 = 0;
+        mUnk_2408 = 0;
     }
-    v11 = a0->mUnk_240c;
+    v11 = mUnk_240c;
     if (v11 != 0) {
         if (v11 != 0) {
-            func_ov027_020e8290((void *) v11);
-            FreeObject((void *) v11);
+            func_ov027_020e8290(v11);
+            FreeObject(v11);
         }
-        a0->mUnk_240c = 0;
+        mUnk_240c = 0;
     }
-    v12 = a0->mUnk_2410;
+    v12 = mUnk_2410;
     if (v12 != 0) {
         if (v12 != 0) {
-            func_ov027_020e84f4((void *) v12);
-            FreeObject((void *) v12);
+            func_ov027_020e84f4(v12);
+            FreeObject(v12);
         }
-        a0->mUnk_2410 = 0;
+        mUnk_2410 = 0;
     }
-    v13 = a0->mUnk_2414;
+    v13 = mUnk_2414;
     if (v13 != 0) {
         if (v13 != 0) {
             func_ov027_020d7df8((struct Unkov027_020d7df8 *) v13);
-            FreeObject((void *) v13);
+            FreeObject(v13);
         }
-        a0->mUnk_2414 = 0;
+        mUnk_2414 = 0;
     }
-    v14 = a0->mUnk_241c;
+    v14 = mUnk_241c;
     if (v14 != 0) {
         if (v14 != 0) {
-            ((UnkStruct_ov027_020e8de0 *) v14)->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
-            FreeObject((void *) v14);
+            v14->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
+            FreeObject(v14);
         }
-        a0->mUnk_241c = 0;
+        mUnk_241c = 0;
     }
-    v15 = a0->mUnk_2420;
+    v15 = mUnk_2420;
     if (v15 != 0) {
         if (v15 != 0) {
-            ((UnkStruct_ov027_020d68c0 *) v15)->func_ov027_020d6944();
-            FreeObject((void *) v15);
+            v15->func_ov027_020d6944();
+            FreeObject(v15);
         }
-        a0->mUnk_2420 = 0;
+        mUnk_2420 = 0;
     }
-    v16 = a0->mUnk_2424;
+    v16 = mUnk_2424;
     if (v16 != 0) {
         if (v16 != 0) {
-            ((UnkStruct_ov027_020d801c *) v16)->func_ov027_020d8068();
-            FreeObject((void *) v16);
+            v16->func_ov027_020d8068();
+            FreeObject(v16);
         }
-        a0->mUnk_2424 = 0;
+        mUnk_2424 = 0;
     }
     func_ov027_020d1654();
 }
@@ -2138,7 +2115,6 @@ u32 data_ov027_020eaaa8 = 0;
 
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
-
 
 static inline u32 func_ov027_020df994_inline() {
     s32 v1 = data_ov027_020eadcc;
