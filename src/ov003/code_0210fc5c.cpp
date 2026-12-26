@@ -237,7 +237,6 @@ void CSkyEnemyObject::func_ov003_02110028() {
     }
 }
 
-// non-matching: regs, sched
 void CSkyEnemyObject::func_ov003_0211019c() {
     struct UnkS32x2 pos;
     struct UnkS32x4 mtx;
@@ -259,8 +258,15 @@ void CSkyEnemyObject::func_ov003_0211019c() {
     fx32 y = FX_Mul(((s16 *) &FX_SinCosTable_)[phase], mUnk_798);
     s32 angle = FX_Atan2Idx(mUnk_758.y - mUnk_74c.y, mUnk_758.x - mUnk_74c.x) >> 4 << 1;
     func_02070dfc(&mtx, ((s16 *) &FX_SinCosTable_)[angle], ((s16 *) &FX_SinCosTable_)[angle + 1]);
-    pos.mUnk_00 = mUnk_74c.x + (FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y));
-    pos.mUnk_04 = mUnk_74c.y + (FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y));
+    s32 dx = FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y);
+    s32 centreY = mUnk_74c.y;
+    s32 centreX = mUnk_74c.x;
+    centreX += dx;
+    pos.mUnk_00 = centreX;
+    s32 dy = FX_Mul(mtx.mUnk_04, x);
+    dy += FX_Mul(mtx.mUnk_0c, y);
+    centreY += dy;
+    pos.mUnk_04 = centreY;
     func_v10((Unk020031ac *) &pos);
 }
 
