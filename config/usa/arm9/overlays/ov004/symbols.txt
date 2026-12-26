@@ -2559,14 +2559,12 @@ gRequestedEssidList kind:bss addr:0x022ef48c
 gErrorCode kind:bss addr:0x022ef490
 gRequestPacketBuffer kind:bss addr:0x022ef494
 gRandomState kind:bss addr:0x022ef498
-data_ov004_022ef4a0 kind:bss addr:0x022ef4a0
 gRequestState kind:bss addr:0x022ef4a4
 gItemSlots kind:bss addr:0x022ef4c0
 gCrcTable kind:bss addr:0x022ef740
 gParsedItems kind:bss addr:0x022efb40
 gSavedTagBytes kind:bss addr:0x022f01e0
-gKeyStreamKey kind:bss addr:0x022f01e8
-data_ov004_022f01ea kind:bss addr:0x022f01ea
+gKeyStreamKey kind:bss(size=0x78) addr:0x022f01e8
 gEssidAllocFunction kind:bss addr:0x022f0260
 gStateChangeCallback kind:bss addr:0x022f0264
 gEssidWorkBuffer kind:bss addr:0x022f0268
@@ -2574,7 +2572,7 @@ gEssidFreeFunction kind:bss addr:0x022f026c
 gMessageQueueSlots kind:bss addr:0x022f0270
 gMessageQueue kind:bss addr:0x022f0280
 gMelcoRecord kind:bss addr:0x022f02a0
-gMelcoBlock kind:bss addr:0x022f0360
+gMelcoBlock kind:bss(size=0x60) addr:0x022f0360
 gEssidWcmWork kind:bss addr:0x022f03c0
 gEssidSearchOption kind:bss addr:0x022f03c4
 gEssidWcmConfig kind:bss addr:0x022f03c8

@@ -391,12 +391,13 @@ src/ov004/essid_packet_steps.c:
     .text       start:0x02276b78 end:0x02278da4
     .rodata     start:0x022acc34 end:0x022acc38
     .data       start:0x022b17b8 end:0x022b1830
-    .bss        start:0x022ef480 end:0x022f0264
+    .bss        start:0x022ef480 end:0x022f0260
 
 // provisional: file name and boundaries
 src/ov004/essid_wifi_session.c:
     .text       start:0x02278da4 end:0x02279384
     .data       start:0x022b1830 end:0x022b1860
+    .bss        start:0x022f0260 end:0x022f03c0
 
 // provisional: file name and boundaries
 src/ov004/code_02279384.cpp:

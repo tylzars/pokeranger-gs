@@ -52,7 +52,7 @@ s32 gErrorCode;
 u8 gSavedTagBytes[8];
 u32 gRandomState[3];
 RequestState gRequestState;
-u8 gKeyStreamKey[0x7c];
+u8 gKeyStreamKey[0x78];
 u8 gItemSlots[5][0x80];
 u32 gCrcTable[0x100];
 ParsedItems gParsedItems[2];

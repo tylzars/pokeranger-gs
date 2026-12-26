@@ -318,7 +318,7 @@ extern s32 gErrorCode;
 extern u8 gSavedTagBytes[8];
 extern u32 gRandomState[3];
 extern RequestState gRequestState;
-extern u8 gKeyStreamKey[0x7c];
+extern u8 gKeyStreamKey[0x78];
 extern u8 gItemSlots[5][0x80];
 extern u32 gCrcTable[0x100];
 extern ParsedItems gParsedItems[2];
