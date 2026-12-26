@@ -36,12 +36,12 @@ struct Unkov002_02105590B {
 extern u8 data_ov002_02124614[];
 extern u8 data_ov002_02124620[];
 
-u8 data_ov002_02124614[12] = "Enter%03d";
-u8 data_ov002_02124620[12] = "Leave%03d";
-u8 data_ov002_0212462c[8] = "Enter";
-u8 data_ov002_02124634[8] = "Return";
-u8 data_ov002_0212463c[8] = "Leave";
-u8 data_ov002_02124644[8] = "Proc";
+u8 data_ov002_02124614[10] = "Enter%03d";
+u8 data_ov002_02124620[10] = "Leave%03d";
+u8 data_ov002_0212462c[6] = "Enter";
+u8 data_ov002_02124634[7] = "Return";
+u8 data_ov002_0212463c[6] = "Leave";
+u8 data_ov002_02124644[5] = "Proc";
 
 static inline s32 Contains(Unkov002_02105590 *a0, struct Unkov002_02105590B *a2) {
     s32 x0 = a0->mUnk_00;

@@ -36,7 +36,7 @@ CSubMap002Scene::CSubMap002Scene() {
     }
 }
 
-u8 data_ov012_020d11ac[16] = "InitGraphics";
+u8 data_ov012_020d11ac[13] = "InitGraphics";
 CSubMap002Scene::~CSubMap002Scene() {}
 
 void CSubMap002Scene::func_v9() {

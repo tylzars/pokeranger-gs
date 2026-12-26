@@ -20,7 +20,7 @@
 #include "types.h"
 #include "vram_load_2d_graphics.h"
 
-const u8 data_ov004_022afa24[4] = " 1";
+const u8 data_ov004_022afa24[3] = " 1";
 const u8 data_ov004_022afa28[16] = {8,    0x17, 0x26, 0x35, 0x44, 0x53, 0x62, 0x71,
                                     0x80, 0x8f, 0x9e, 0xad, 0xbc, 0xcb, 0xda, 0xe9};
 

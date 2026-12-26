@@ -47,7 +47,7 @@
 #include "ov002/code_020e4224.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-u8 data_ov003_0211dc28[16] = "LoadResource";
+u8 data_ov003_0211dc28[13] = "LoadResource";
 u8 data_ov003_0211dc38[16] = "ReleaseResource";
 u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65,
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};

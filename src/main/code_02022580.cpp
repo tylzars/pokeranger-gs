@@ -94,8 +94,8 @@ const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x3
                                                {0x75, 0x18, 0x2e}, {0x76, 0x18, 0x2f}, {0x76, 0x18, 0x2e},
                                                {0x78, 0x18, 0x2f}, {0x78, 0x18, 0x2e}};
 
-u8 data_020a3020[12] = "savemain";
-u8 data_020a302c[12] = "loadmain";
+u8 data_020a3020[9] = "savemain";
+u8 data_020a302c[9] = "loadmain";
 
 s32 UnkStruct_020b61b0::func_02022580(s32 a1) {
     if (a1 == 0) {

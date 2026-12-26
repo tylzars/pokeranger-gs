@@ -24,9 +24,9 @@ struct Unk02008470 {
     /* 7c */ s32 mUnk_7c;
 };
 
-u8 data_020a2120[4] = "%d";
-u8 data_020a2124[16] = "LoadFontFile";
-u8 data_020a2134[16] = "TextFont.cpp";
+u8 data_020a2120[3] = "%d";
+u8 data_020a2124[13] = "LoadFontFile";
+u8 data_020a2134[13] = "TextFont.cpp";
 
 struct Unk02008470Script {
     /* 00 */ u8 pad_00[0x74];

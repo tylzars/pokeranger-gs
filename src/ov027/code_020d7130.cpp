@@ -20,7 +20,7 @@ struct Unkov027_020eacbc data_ov027_020eacbc;
 extern u16 data_ov027_020ea9e8[];
 
 u8 data_ov027_020ea9f4[12] = {0x82, 0xa9, 0x82, 0xab, 0x82, 0xad, 0x82, 0xaf, 0x82, 0xb1, 0, 0};
-u8 data_ov027_020eaa00[28] = "chapter_archive_%02d.fsa";
+u8 data_ov027_020eaa00[25] = "chapter_archive_%02d.fsa";
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
     s32 v1;

@@ -39,8 +39,8 @@
 #include "ov023/code_020d7d58.h"
 #include "main/code_02006ae4.h"
 
-u8 data_ov023_020d8c34[8] = "clear";
-u8 data_ov023_020d8c3c[12] = "gameover";
+u8 data_ov023_020d8c34[6] = "clear";
+u8 data_ov023_020d8c3c[9] = "gameover";
 u8 data_ov023_020daf94[56];
 u8 data_ov023_020dafcc[4];
 u8 data_ov023_020dafe8[636];

@@ -46,7 +46,7 @@
 #include "main/code_0200ce30.h"
 #include "gx_inlines.h"
 
-u8 data_ov028_020dcddc[16] = "LoadResource";
+u8 data_ov028_020dcddc[13] = "LoadResource";
 u8 data_ov028_020dcdec[16] = "ReleaseResource";
 u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
 u8 data_ov028_020dddb0[24];

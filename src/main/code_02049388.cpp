@@ -14,14 +14,14 @@
 #include "main/code_0204872c.h"
 #include "main/code_02049d20.h"
 
-u8 data_020a57a0[32] = "unknown indicate, state = %d\n";
+u8 data_020a57a0[30] = "unknown indicate, state = %d\n";
 
 u8 data_020a56f4[4] = "N/A";
-u8 data_020a56f8[8] = "%s -> ";
+u8 data_020a56f8[7] = "%s -> ";
 u8 data_020a5700[4] = "%s\n";
-u8 data_020a5704[48] = "StartParent - new child (aid 0x%x) connected\n";
-u8 data_020a5734[48] = "StartParent - child (aid 0x%x) disconnected\n";
-u8 data_020a5764[60] = "StartParent - child (aid 0x%x) disconnected from myself\n";
+u8 data_020a5704[46] = "StartParent - new child (aid 0x%x) connected\n";
+u8 data_020a5734[45] = "StartParent - child (aid 0x%x) disconnected\n";
+u8 data_020a5764[57] = "StartParent - child (aid 0x%x) disconnected from myself\n";
 const char *data_020a5600[34] = {"WH_SYSSTATE_STOP",
                                  "WH_SYSSTATE_IDLE",
                                  "WH_SYSSTATE_SCANNING",

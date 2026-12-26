@@ -35,7 +35,7 @@ struct Unkov023_020d7d58Z {
     /* 04 */ s32 mUnk_04;
 };
 
-u8 data_ov023_020d93bc[8] = "init";
+u8 data_ov023_020d93bc[5] = "init";
 
 void CWaterEnvEffect::func_v2(s32 a1) {
     struct Unkov023_020d7d58Z *v2;

@@ -18,7 +18,7 @@
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
 
-u8 data_ov002_02122e4c[20] = "sFallCrumbledFloor";
+u8 data_ov002_02122e4c[19] = "sFallCrumbledFloor";
 
 static inline s32 func_ov002_020f162c_in(CFieldTargetObject *r, Unk020031ac *p) {
     s32 x0 = r->mUnk_840.mUnk_00;

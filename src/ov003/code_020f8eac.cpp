@@ -61,9 +61,9 @@ struct Unkov003_020f8eacT_2 {
 
 struct Unkov003_020f8eacS;
 
-u8 data_ov003_0211c1b0[8] = "%s%s";
-u8 data_ov003_0211c1b8[8] = "Init";
-u8 data_ov003_0211c2ac[24] = "CaptureBeforeState.cpp";
+u8 data_ov003_0211c1b0[5] = "%s%s";
+u8 data_ov003_0211c1b8[5] = "Init";
+u8 data_ov003_0211c2ac[23] = "CaptureBeforeState.cpp";
 
 void func_ov003_020f8eac(Unkov003_020f8eacT_2 *a0) {
     struct Unkov003_020f8eacS **v1;

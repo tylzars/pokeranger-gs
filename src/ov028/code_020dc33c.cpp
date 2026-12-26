@@ -30,9 +30,9 @@ const u8 data_ov028_020dc998[24] = {0, 0, 0x42, 0, 4, 0, 1, 0, 0, 0, 0x66, 0, 6,
 const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0, 7,    0,    1,   0,
                                     0, 0, 0x69, 0, 4, 0, 1, 0, 0,    0, 0x8d, 0, 6,    0,    1,   0,
                                     0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
-u8 data_ov028_020dd654[16] = "LoadResource";
-u8 data_ov028_020dd6bc[20] = "GameTitleScene.cpp";
-u8 data_ov028_020dd6d0[12] = "title_init";
+u8 data_ov028_020dd654[13] = "LoadResource";
+u8 data_ov028_020dd6bc[19] = "GameTitleScene.cpp";
+u8 data_ov028_020dd6d0[11] = "title_init";
 u8 data_ov028_020dd6dc[36] = {0x74, 0x69, 0x74, 0x6c, 0x65, 0x5f, 0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
 

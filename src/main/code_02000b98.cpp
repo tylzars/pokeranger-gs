@@ -21,7 +21,7 @@
 struct Unk020aa0a0 data_020aa0a0;
 
 const char *data_020a1c60[3] = {"data_game_us", "data_localize_us", NULL};
-u8 data_020a1c90[8] = "data";
+u8 data_020a1c90[5] = "data";
 u8 data_020bd36c[4];
 
 s32 func_02000b98(s32 a0) {

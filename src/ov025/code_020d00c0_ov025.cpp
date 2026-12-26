@@ -60,7 +60,7 @@ Unk020c20cc data_ov025_020d28a8[54] = {
     (Unk020c20cc) func_ov025_020d1358, (Unk020c20cc) func_ov025_020d1374, (Unk020c20cc) func_ov025_020d1390,
     (Unk020c20cc) func_ov025_020d13ac, (Unk020c20cc) func_ov025_020d13cc, NULL,
 };
-u8 data_ov025_020d27ac[16] = "LoadResource";
+u8 data_ov025_020d27ac[13] = "LoadResource";
 u8 data_ov025_020d27bc[16] = "ReleaseResource";
 u8 data_ov025_020d2824[24] = {0x44, 0x6f, 0x75, 0x62, 0x6c, 0x65, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e,
                               0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};

@@ -44,7 +44,7 @@ struct Unkov003_02118c30E {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-u8 data_ov003_0211dd6c[12] = "InitBase";
+u8 data_ov003_0211dd6c[9] = "InitBase";
 void CStaffrollContext::func_v5() {
     struct Unkov003_02118c30 *a0 = (Unkov003_02118c30 *) this;
     struct Unkov003_02118c30E **v1;

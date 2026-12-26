@@ -8,7 +8,7 @@
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
-u8 data_020a97f0[4] = "%s";
+u8 data_020a97f0[3] = "%s";
 
 s32 func_020667e0(void *a0, struct Unk02021700B *a1, void *a2) {
     const s8 *v2 = (const s8 *) a2;

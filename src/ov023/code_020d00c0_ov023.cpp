@@ -150,7 +150,7 @@ CWaterScene::CWaterScene() {}
 
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 u8 data_ov023_020d8bfc[16] = {0x57, 0x61, 0x74, 0x65, 0x72, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0};
-u8 data_ov023_020d8b8c[16] = "LoadResource";
+u8 data_ov023_020d8b8c[13] = "LoadResource";
 u8 data_ov023_020d8bac[16] = "ReleaseResource";
 
 CWaterScene::~CWaterScene() {}

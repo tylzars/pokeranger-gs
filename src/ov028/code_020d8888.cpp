@@ -107,10 +107,10 @@ struct Unkov002_0210d3ecD_6 {
 
 extern u8 data_ov028_020dd354[];
 
-u8 data_ov028_020dd354[12] = "sign_scene";
+u8 data_ov028_020dd354[11] = "sign_scene";
 u8 data_ov028_020dd3a0[12] = "water_scene";
-u8 data_ov028_020dd3e8[12] = "sky_scene";
-u8 data_ov028_020dd434[8] = "init";
+u8 data_ov028_020dd3e8[10] = "sky_scene";
+u8 data_ov028_020dd434[5] = "init";
 u8 data_ov028_020dd43c[12] = "title_scene";
 
 void CDemoSignState::func_v0(Unkov028_020d8fd8Z *param_1) {

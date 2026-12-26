@@ -17,8 +17,8 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-u8 data_020a8898[8] = "Init";
-u8 data_020a88a0[32] = "StationedParamDataManage.cpp";
+u8 data_020a8898[5] = "Init";
+u8 data_020a88a0[29] = "StationedParamDataManage.cpp";
 struct Unk020a88c0 data_020a88c0[60] = {
     {0xe, 0x11, 0x30110002, 0xf},   {0x24, 0xc, 0x300c0003, 2},     {0x2b, 0x10, 0x30100003, 0xc},
     {0x29, 0xc, 0x300c0009, 8},     {0xe, 0x11, 0x30110002, 0xf},   {0x25, 0x24, 0x30240003, 3},

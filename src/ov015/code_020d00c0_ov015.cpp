@@ -21,7 +21,7 @@
 #include "main/code_02000b98.h"
 #include "gx_inlines.h"
 
-u8 data_ov015_020d1aec[16] = "InitGraphics";
+u8 data_ov015_020d1aec[13] = "InitGraphics";
 CQuestScene::CQuestScene() {
     data_020b617c.func_02021d7c();
 }

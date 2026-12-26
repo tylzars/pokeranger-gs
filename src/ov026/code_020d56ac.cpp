@@ -19,7 +19,7 @@
 
 extern u8 data_ov026_020e652c[];
 
-u8 data_ov026_020e652c[8] = "%s%03d";
+u8 data_ov026_020e652c[7] = "%s%03d";
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     Unk020bd32c *v1;

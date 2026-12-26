@@ -21,7 +21,7 @@
 extern "C" s32 func_02072b8c(s32 a0);
 extern "C" s32 func_02072c5c(s32 a0, s32 a1);
 
-u8 data_020a97f4[8] = "Name";
+u8 data_020a97f4[5] = "Name";
 u8 data_020a97fc[4] = "Ptr";
 struct Unk02067818 *data_020c21cc;
 

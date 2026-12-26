@@ -23,7 +23,7 @@
 #include "main/code_02022000.h"
 #include "gx_inlines.h"
 
-u8 data_ov008_020d43cc[16] = "InitGraphics";
+u8 data_ov008_020d43cc[13] = "InitGraphics";
 CBrowserScene::CBrowserScene() {
     data_020b617c.func_02021d7c();
     func_020601d4((s32 *) &mUnk_2b98, &mUnk_2c);

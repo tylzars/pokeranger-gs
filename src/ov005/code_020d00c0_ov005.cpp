@@ -38,7 +38,7 @@ s32 CCommuAreaChangeScene::func_v2() {
 
 void CCommuAreaChangeScene::func_v3() {}
 
-u8 data_ov005_020d0fa0[12] = "FieldInit";
+u8 data_ov005_020d0fa0[10] = "FieldInit";
 static struct Unkov005_020d1040 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
 static struct Unkov005_020d13a0 data_ov005_020d13a0;

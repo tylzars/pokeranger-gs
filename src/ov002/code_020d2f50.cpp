@@ -242,7 +242,7 @@ Unk020c20cc data_ov002_021260c0[8] = {
     NULL,
 };
 
-u8 data_ov002_02120880[12] = "InitData";
+u8 data_ov002_02120880[9] = "InitData";
 u8 data_ov002_021208b8[16] = "ReleaseResource";
 
 void func_ov002_020d2f50(void) {}

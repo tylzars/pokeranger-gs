@@ -116,7 +116,7 @@ extern Unkov003_0211df3c data_ov003_02122ae0;
 
 char data_ov003_0211c784[20] = {'A', 'd', 'd', ' ', 'C', 'h', 'i', 'l', 'd', '!',
                                 '!', ' ', 'n', 'o', ':', '%', 'd', 0xa, 0,   0};
-u8 data_ov003_0211c8b0[16] = "LoadResource";
+u8 data_ov003_0211c8b0[13] = "LoadResource";
 u8 data_ov003_0211c8c0[16] = "ReleaseResource";
 u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 

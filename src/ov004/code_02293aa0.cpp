@@ -17,7 +17,7 @@
 #include "code_02087184.h"
 
 u8 data_ov004_022b2a98[44] = "StartParent - new child (aid %x) connected\n";
-u8 data_ov004_022b2ac4[44] = "StartParent - child (aid %x) disconnected\n";
+u8 data_ov004_022b2ac4[43] = "StartParent - child (aid %x) disconnected\n";
 s32 func_ov004_02293aa0(void) {
     s32 v1;
 

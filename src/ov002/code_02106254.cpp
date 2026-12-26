@@ -54,7 +54,7 @@ struct Unkov002_02106254U {
     /* 0c */ s32 mUnk_0c;
 };
 
-u8 data_ov002_02124798[24] = "BinaryFileLoadManage.h";
+u8 data_ov002_02124798[23] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data on
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data reset

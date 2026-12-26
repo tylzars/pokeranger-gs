@@ -37,7 +37,7 @@
 #include "ov018/code_020d1e54.h"
 #include "ov018/code_020d00c0.h"
 
-u8 data_ov018_020d594c[16] = "InitGraphics";
+u8 data_ov018_020d594c[13] = "InitGraphics";
 CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &data_020b617c;
     mUnk_23bc = &data_020aa770;

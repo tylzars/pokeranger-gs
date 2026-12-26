@@ -45,7 +45,7 @@ struct Unk020b6208 *func_020227d8(void);
 s32 func_02022800(u16 *a0);
 s32 func_020228ec(Unk020228ec *a0, s32 a1);
 
-u8 data_ov016_020d2110[16] = "LoadResource";
+u8 data_ov016_020d2110[13] = "LoadResource";
 void CFieldMenuScene::func_v3() {
     func_020182e8((u8 *) &mUnk_14);
 }

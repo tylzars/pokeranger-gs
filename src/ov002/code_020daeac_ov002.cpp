@@ -22,7 +22,7 @@
 #include "main/code_02003ca0.h"
 #include "main/code_0205c000.h"
 
-u8 data_ov002_02120ea4[16] = "sRideMukuhalk";
+u8 data_ov002_02120ea4[14] = "sRideMukuhalk";
 
 CFieldEventActorManage::~CFieldEventActorManage() {}
 

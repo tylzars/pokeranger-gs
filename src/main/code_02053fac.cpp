@@ -49,7 +49,7 @@ struct Unk02053facV {
     /* 02 */ s16 mUnk_02;
 };
 
-u8 data_020a8688[8] = "proc";
+u8 data_020a8688[5] = "proc";
 
 s32 CPokemonSkill::func_02053fac() {
     struct Unk02053facW_2 *a0 = (struct Unk02053facW_2 *) this;

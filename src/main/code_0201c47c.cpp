@@ -19,8 +19,8 @@
 #include "main/code_0201c000.h"
 #include "main/code_02062d28.h"
 
-u8 data_020a2e70[8] = "Init";
-u8 data_020a2e84[16] = "InitGraphics";
+u8 data_020a2e70[5] = "Init";
+u8 data_020a2e84[13] = "InitGraphics";
 
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
     s32 v1;

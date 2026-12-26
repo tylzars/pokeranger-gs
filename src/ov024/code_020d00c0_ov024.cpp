@@ -42,7 +42,7 @@
 
 extern u8 data_ov024_020d1230[];
 
-u8 data_ov024_020d11e0[16] = "LoadResource";
+u8 data_ov024_020d11e0[13] = "LoadResource";
 CPlayerSelectScene::CPlayerSelectScene() {
     mUnk_68 = -1;
     mUnk_6c = 0;

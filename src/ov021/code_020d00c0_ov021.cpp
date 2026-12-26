@@ -22,7 +22,7 @@
 #include "main/code_02016094.h"
 #include "gx_inlines.h"
 
-u8 data_ov021_020d26ec[16] = "InitGraphics";
+u8 data_ov021_020d26ec[13] = "InitGraphics";
 CNameEntryUsScene::CNameEntryUsScene() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);

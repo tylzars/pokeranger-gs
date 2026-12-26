@@ -34,7 +34,7 @@
 #include "main/code_0205b768.h"
 #include "gx_inlines.h"
 
-u8 data_ov007_020d24fc[16] = "LoadResource";
+u8 data_ov007_020d24fc[13] = "LoadResource";
 CSignScene::CSignScene() {
     UnkStruct_020b617c *a = &data_020b617c;
     a->func_02021d7c();

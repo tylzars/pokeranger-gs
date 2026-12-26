@@ -32,7 +32,7 @@ struct Unkov003_020d00c0Z {
 extern u8 data_ov003_0211de34[];
 
 u8 data_ov003_0211a77c[16] = "ReleaseResource";
-u8 data_ov003_0211a78c[20] = "LoadResourceBase";
+u8 data_ov003_0211a78c[17] = "LoadResourceBase";
 u8 data_ov003_0211a7e4[20] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x53, 0x63, 0x65,
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 u8 data_ov003_0211ddf0[20];

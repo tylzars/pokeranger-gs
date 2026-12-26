@@ -306,9 +306,9 @@ void CFieldToEventSkyState::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-u8 data_ov002_021212fc[8] = "Proc";
+u8 data_ov002_021212fc[5] = "Proc";
 
-u8 data_ov002_0212134c[28] = "FieldChapterJumpState.cpp";
+u8 data_ov002_0212134c[26] = "FieldChapterJumpState.cpp";
 
 u8 data_ov002_02121368[12] = "c%03d_start";
 

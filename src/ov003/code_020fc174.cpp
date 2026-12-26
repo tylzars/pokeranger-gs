@@ -40,8 +40,8 @@
 #include "main/code_0201071c.h"
 #include "main/code_02003060.h"
 
-u8 data_ov003_0211c504[12] = "ProcMain";
-u8 data_ov003_0211c558[32] = "CaptureCheckReleaseState.cpp";
+u8 data_ov003_0211c504[9] = "ProcMain";
+u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 
 static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {

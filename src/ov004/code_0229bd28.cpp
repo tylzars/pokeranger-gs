@@ -18,7 +18,7 @@ u8 data_ov004_022f29a8[0xc];
 
 struct Unkov004_022f2a20 data_ov004_022f2a20;
 
-const s8 data_ov004_022affcc[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
+const s8 data_ov004_022affcc[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 s32 func_ov004_0229bd28(char *a0, s32 a1) {
     s32 v4;
     s32 v1;

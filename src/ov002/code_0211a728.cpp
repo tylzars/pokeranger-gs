@@ -104,7 +104,7 @@ struct Unk0200d1d4_10 {
     /* 70 */ struct Unkov002_020e3c00C_10 mUnk_70;
 };
 
-u8 data_ov002_02125d00[24] = "BinaryFileLoadManage.h";
+u8 data_ov002_02125d00[23] = "BinaryFileLoadManage.h";
 u8 data_ov002_02125d18[4] = {0, 0, 0, 0};
 
 s32 func_ov002_0211a728(s32 *a0) {

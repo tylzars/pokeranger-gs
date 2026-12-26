@@ -22,7 +22,7 @@ struct Unkov004_02275bc0Z {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-u8 data_ov004_022b177c[8] = "0000";
+u8 data_ov004_022b177c[5] = "0000";
 
 void func_ov004_02275bc0(void) {
     struct Unkov004_02275b58 *v1;

@@ -20,7 +20,7 @@
 extern u8 data_020a2ea4[];
 extern u8 data_020a2ed8[];
 
-u8 data_020a2ea4[16] = "LoadSaveButton";
+u8 data_020a2ea4[15] = "LoadSaveButton";
 
 void UnkStruct_0201c520::func_0201e2f0() {
     s32 v1 __attribute__((aligned(4)));

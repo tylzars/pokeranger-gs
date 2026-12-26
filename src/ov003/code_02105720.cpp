@@ -22,9 +22,9 @@
 #include "ov002/code_0210b420.h"
 #include "ov003/code_020e3874.h"
 
-u8 data_ov003_0211cd98[8] = "init";
-u8 data_ov003_0211cda0[8] = "main";
-u8 data_ov003_0211ce70[8] = "main";
+u8 data_ov003_0211cd98[5] = "init";
+u8 data_ov003_0211cda0[5] = "main";
+u8 data_ov003_0211ce70[5] = "main";
 
 class UnkStruct_02065970;
 

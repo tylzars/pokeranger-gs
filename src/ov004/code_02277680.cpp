@@ -8,7 +8,7 @@
 
 #pragma thumb on
 
-u8 data_ov004_022b181c[12] = "ESSID-AOSS";
+u8 data_ov004_022b181c[11] = "ESSID-AOSS";
 u8 data_ov004_022ef4a4[28];
 u8 data_ov004_022ef4c0[640];
 struct Unkov004_02278204 data_ov004_022efb40[2];

@@ -10,8 +10,8 @@
 #include "code_02084568.h"
 #include "code_020858dc.h"
 
-u8 data_ov004_022b2c48[36] = "already DWCi_MOV_WH_SYSSTATE_IDLE\n";
-u8 data_ov004_022b2c6c[36] = "DWCi_MOV_WH_Finalize, state = %d\n";
+u8 data_ov004_022b2c48[35] = "already DWCi_MOV_WH_SYSSTATE_IDLE\n";
+u8 data_ov004_022b2c6c[34] = "DWCi_MOV_WH_Finalize, state = %d\n";
 
 void func_ov004_02294a10(void) {
     WhPrintFunction v2;

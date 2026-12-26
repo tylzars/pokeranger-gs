@@ -40,7 +40,7 @@
 
 typedef s32 (*FN)(...);
 
-u8 data_ov003_0211d00c[12] = "gameover";
+u8 data_ov003_0211d00c[9] = "gameover";
 
 static inline Unkov003_02107494 *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
     Unkov003_02107494 *v1 = a0->mUnk_14[a1].mUnk_08;

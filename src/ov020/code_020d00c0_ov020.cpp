@@ -30,7 +30,7 @@
 #include "main/code_020218b4.h"
 #include "gx_inlines.h"
 
-u8 data_ov020_020d2b4c[16] = "InitGraphics";
+u8 data_ov020_020d2b4c[13] = "InitGraphics";
 CNameEntryScene::CNameEntryScene() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);

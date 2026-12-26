@@ -44,7 +44,7 @@ struct Unkov003_02103d64W {
 
 extern u8 data_ov003_0211cd8c[];
 
-u8 data_ov003_0211cd8c[12] = "enemy%03d";
+u8 data_ov003_0211cd8c[10] = "enemy%03d";
 
 s32 func_ov003_02103d64(Unkov003_02103d64Z *a0) {
     s32 v2;

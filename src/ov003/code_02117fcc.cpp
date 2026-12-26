@@ -48,7 +48,7 @@
 #include "ov003/code_021113a4.h"
 #include "ov002/code_020e2f54.h"
 
-u8 data_ov003_0211dce4[16] = "LoadResource";
+u8 data_ov003_0211dce4[13] = "LoadResource";
 u8 data_ov003_0211dcf4[16] = "ReleaseResource";
 void CSkyGameScene::func_v7(s32 a1) {
     ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();

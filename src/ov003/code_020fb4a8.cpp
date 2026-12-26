@@ -59,8 +59,8 @@ struct Unkov003_020fb218 {
     /* 110 */ COBJText *mUnk_110;
 };
 
-u8 data_ov003_0211c494[12] = "ProcMain";
-u8 data_ov003_0211c4e8[28] = "CaptureAddBrowserState.cpp";
+u8 data_ov003_0211c494[9] = "ProcMain";
+u8 data_ov003_0211c4e8[27] = "CaptureAddBrowserState.cpp";
 
 void func_ov003_020fb4a8(Unkov003_020fb218 *a0) {
     s32 v1;

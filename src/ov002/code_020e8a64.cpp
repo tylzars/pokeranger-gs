@@ -25,8 +25,8 @@
 #include "main/code_02003ca0.h"
 #include "main/code_0205c000.h"
 
-u8 data_ov002_021215dc[16] = "sGameOverSea";
-u8 data_ov002_021215ec[12] = "sGameOver";
+u8 data_ov002_021215dc[13] = "sGameOverSea";
+u8 data_ov002_021215ec[10] = "sGameOver";
 
 void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
     func_02012ae0((struct Unk02012ae0_8 *) (struct Unk02012ae0Y *) ((s32) &data_ov002_02126138));

@@ -30,7 +30,7 @@ extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 
 const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
                                                                 {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
-u8 data_ov002_0212104c[8] = "Proc";
+u8 data_ov002_0212104c[5] = "Proc";
 struct func_ov002_020df450_entry {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;

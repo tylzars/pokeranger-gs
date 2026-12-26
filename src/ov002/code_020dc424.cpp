@@ -36,7 +36,7 @@
 const struct Unkov002_0211fa60 data_ov002_0211fa60[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
                                                           {4, 8375}, {7, 8385}, {6, 8383}, {5, 8387}, {3, 8389}};
 
-u8 data_ov002_02120fc0[4] = "";
+u8 data_ov002_02120fc0[1] = "";
 #pragma explicit_zero_data on
 u8 data_ov002_02120fa8[] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data reset

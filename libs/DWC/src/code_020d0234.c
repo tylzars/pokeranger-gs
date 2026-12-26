@@ -13,7 +13,7 @@ s32 func_ov027_020d05b0(void);
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 #pragma opt_propagation off
-u8 data_ov027_020ea988[32] = "not my parent ggid (%d != %d)\n";
+u8 data_ov027_020ea988[31] = "not my parent ggid (%d != %d)\n";
 
 s32 func_ov027_020d0234(void) {
     u16 v1;

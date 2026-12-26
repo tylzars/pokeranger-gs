@@ -18,7 +18,7 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
-u8 data_ov030_020d5d88[16] = "LoadResource";
+u8 data_ov030_020d5d88[13] = "LoadResource";
 
 CSignRegisterScene::CSignRegisterScene() {}
 

@@ -18,12 +18,12 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_02006cf8.h"
 
-u8 data_020a2ed8[20] = "MessageWindow.cpp";
+u8 data_020a2ed8[18] = "MessageWindow.cpp";
 
-u8 data_020a2e78[12] = "WindowInit";
+u8 data_020a2e78[11] = "WindowInit";
 u8 data_020a2eb4[16] = "LoadYesNoButton";
-u8 data_020a2ec4[20] = "LoadReleaseButton";
-u8 data_020a2e94[16] = "WindowCharInit";
+u8 data_020a2ec4[18] = "LoadReleaseButton";
+u8 data_020a2e94[15] = "WindowCharInit";
 
 void UnkStruct_020b4da4::func_0201d73c(s32 a1) {
     func_020089f0((struct Unk020089f0 *) &mUnk_98[0], a1);

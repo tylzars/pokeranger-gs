@@ -41,7 +41,7 @@
 #include "main/code_0205c43c.h"
 #include "gx_inlines.h"
 
-u8 data_ov017_020d1e8c[16] = "InitGraphics";
+u8 data_ov017_020d1e8c[13] = "InitGraphics";
 CPlayerStatusScene::CPlayerStatusScene() {
     data_020b617c.func_02021d7c();
 }

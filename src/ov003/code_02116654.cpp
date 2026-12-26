@@ -54,7 +54,7 @@
 #include "main/code_020646d4.h"
 #include "main/code_0204123c.h"
 
-u8 data_ov003_0211da08[20] = "LoadCapturePokemon";
+u8 data_ov003_0211da08[19] = "LoadCapturePokemon";
 u8 data_ov003_0211da4c[216] = {
     0xe2, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdf, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0,
     0xd9, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdc, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
@@ -65,7 +65,7 @@ u8 data_ov003_0211da4c[216] = {
     0x6f, 1,    0, 1, 7,    0,    0,    0,    0x45, 0, 0, 0, 0xf3, 0x18, 0, 0, 7,    0,    0,    0,    0x45, 0, 0, 0,
     0x6d, 1,    0, 1, 3,    0,    0,    0,    0x45, 0, 0, 0, 0x61, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0,
     0xf9, 0x18, 0, 0, 0xff, 0xff, 0xff, 0xff, 0x65, 0, 0, 0, 0x60, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0};
-u8 data_ov003_0211db84[24] = "SkyCaptureContext.cpp";
+u8 data_ov003_0211db84[22] = "SkyCaptureContext.cpp";
 
 void func_ov003_02116654(struct Unkov003_02116654 *a0, s32 a1, struct Unkov003_02116654Z a2) {
     a0->mUnk_10 = 1;

@@ -735,9 +735,9 @@ void (*data_020a96b0[80])(void) = {(void (*)(void)) func_020673e0,
                                    0,
                                    0};
 
-u8 data_020a95b0[28] = "fsc:script endian error\n";
-u8 data_020a95cc[32] = "fsc:script block header error\n";
-u8 data_020a95ec[28] = "fsc:symbol not found %s\n";
+u8 data_020a95b0[25] = "fsc:script endian error\n";
+u8 data_020a95cc[31] = "fsc:script block header error\n";
+u8 data_020a95ec[25] = "fsc:symbol not found %s\n";
 
 s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1) {
     Unk020652dcB b0(a1);

@@ -319,7 +319,7 @@ struct RRect_175 {
         return FALSE;
     }
 };
-u8 data_ov002_02123678[20] = "sFallCrumbledFloor";
+u8 data_ov002_02123678[19] = "sFallCrumbledFloor";
 
 void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;

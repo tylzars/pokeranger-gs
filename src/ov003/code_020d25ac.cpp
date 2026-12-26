@@ -46,7 +46,7 @@
 #include "ov003/code_020feb94.h"
 #include "ov003/code_020f12e0.h"
 
-u8 data_ov003_0211a878[8] = "Term";
+u8 data_ov003_0211a878[5] = "Term";
 
 void CCaptureContext::func_v11() {
     func_ov003_020d2320();

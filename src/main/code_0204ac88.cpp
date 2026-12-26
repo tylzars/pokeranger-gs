@@ -503,9 +503,9 @@ void func_0204b234(void) {
     func_0204978c(0xa);
 }
 
-u8 data_020a5a64[28] = "already WH_SYSSTATE_IDLE\n";
+u8 data_020a5a64[26] = "already WH_SYSSTATE_IDLE\n";
 
-u8 data_020a5a80[28] = "WH_Finalize, state = %d\n";
+u8 data_020a5a80[25] = "WH_Finalize, state = %d\n";
 
 void func_0204b27c(void) {
     s32 v1;

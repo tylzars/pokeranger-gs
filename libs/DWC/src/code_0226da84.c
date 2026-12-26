@@ -19,7 +19,7 @@ struct Unkov004_0226da84Z *func_ov004_0226c8c8();
 const u8 data_ov004_022acb30[8] = {0x57, 0x61, 0x79, 0x70, 0x6f, 0x72, 0x74, 0x32};
 const u8 data_ov004_022acb38[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x54};
 const u8 data_ov004_022acb40[12] = "NINTENDOWFC";
-u8 data_ov004_022b0160[12] = "NWCUSBAP";
+u8 data_ov004_022b0160[9] = "NWCUSBAP";
 
 s32 func_ov004_0226da84(s32 a0) {
     s32 v1;

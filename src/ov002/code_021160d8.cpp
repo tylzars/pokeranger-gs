@@ -46,7 +46,7 @@
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
 
-u8 data_ov002_021257d0[16] = "InitGraphics";
+u8 data_ov002_021257d0[13] = "InitGraphics";
 s32 CCommuWaitingRoomState::func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
     s32 v1;
     s32 v2;

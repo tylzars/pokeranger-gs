@@ -44,7 +44,7 @@ CCommuScene::CCommuScene() {
     mUnk_898 = 0;
 }
 
-u8 data_020a4e38[16] = "LoadResource";
+u8 data_020a4e38[13] = "LoadResource";
 u8 data_020bcf5c[28];
 
 CCommuScene::~CCommuScene() {

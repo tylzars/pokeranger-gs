@@ -98,9 +98,9 @@ struct Unk02271ad4 {
 };
 
 u8 data_ov004_022b0580[4] = "%s=";
-u8 data_ov004_022b0584[8] = "&%s=";
+u8 data_ov004_022b0584[5] = "&%s=";
 
-// non-matching: regs: saved registers of the string, the count and the buffer are rotated, 23 words differ
+// non-matching: regs
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *object, char *a1, const void *a2, s32 a3) {
     struct Unkov004_022708c4_2 *a0 = (struct Unkov004_022708c4_2 *) object;
     s32 v2;

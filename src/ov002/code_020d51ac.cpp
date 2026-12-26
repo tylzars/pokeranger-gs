@@ -17,7 +17,7 @@
 #include "main/code_02025778.h"
 #include "ov002/code_020d8404_ov002.h"
 
-u8 data_ov002_02120b40[12] = "sToCapture";
+u8 data_ov002_02120b40[11] = "sToCapture";
 
 static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     BOOL ret = TRUE;

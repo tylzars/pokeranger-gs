@@ -489,8 +489,8 @@ s32 CCommuPlayerControl::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-u8 data_ov002_02125160[8] = "Proc";
-u8 data_ov002_021251b0[28] = "CommuFieldMapJumpState.cpp";
+u8 data_ov002_02125160[5] = "Proc";
+u8 data_ov002_021251b0[27] = "CommuFieldMapJumpState.cpp";
 
 void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
     mUnk_10 = 0;

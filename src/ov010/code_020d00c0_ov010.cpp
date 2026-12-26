@@ -45,7 +45,7 @@ CMapScene::CMapScene() {
     }
 }
 
-u8 data_ov010_020d1ab8[16] = "InitGraphics";
+u8 data_ov010_020d1ab8[13] = "InitGraphics";
 CMapScene::~CMapScene() {}
 
 void CMapScene::func_v9() {

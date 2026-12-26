@@ -33,7 +33,7 @@
 
 u8 data_020a2eec[12] = "LoadPatName";
 s32 (*data_020a2f18[5])(void) = {func_02021658, func_02021660, func_02021668, func_02021670, NULL};
-u8 data_020a2ef8[16] = "LoadPatterns";
+u8 data_020a2ef8[13] = "LoadPatterns";
 u8 data_020a2f08[16] = {0x70, 0x61, 0x74, 0x74, 0x65, 0x72, 0x6e, 0x73, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
 s32 UnkStruct_0201fd68::func_02020bd4() {
