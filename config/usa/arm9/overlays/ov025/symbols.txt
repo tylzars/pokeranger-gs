@@ -135,8 +135,8 @@ __sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
 .p__sinit_ov025_020d2664 kind:data(word) addr:0x020d2788
 .p__sinit_ov025_020d2728 kind:data(word) addr:0x020d278c
 _ZTI18CDoubleScreenScene kind:data(any) addr:0x020d27a0
-__FUNCTION__$5189 kind:data(byte[13]) addr:0x020d27ac local
-__FUNCTION__$5197 kind:data(any) addr:0x020d27bc local
+__FUNCTION__$5130 kind:data(byte[13]) addr:0x020d27ac local
+__FUNCTION__$5138 kind:data(any) addr:0x020d27bc local
 _ZTS18CDoubleScreenScene kind:data(byte[21]) addr:0x020d27cc
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
 @5289 kind:data(byte[22]) addr:0x020d2824 local

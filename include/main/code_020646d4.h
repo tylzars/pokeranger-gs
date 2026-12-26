@@ -95,7 +95,6 @@ struct Unk020c1c74 {
 extern struct Unk02064f0cZ data_020c1c74;
 
 struct Unk02064f0cZ;
-void func_02064f0c(struct Unk02064f0cZ *a0);
 
 struct Unk020c1ca8 {
     /* 00 */ struct Unk02008230C *mUnk_00;

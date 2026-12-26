@@ -255,14 +255,14 @@ struct Unkov027_020eaa60_3 *_Z22GetLinkParentParameterv();
 struct Unkov027_020daba4Z *GetChildTable();
 s32 GetBeaconGameInfoSize();
 s32 WM_SetParentParameter();
-s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8e04();
+s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8();
 void _Z12NopLinkErrori();
 
 void _Z13NopLinkPacketP17Unkov027_020da9fc() {}
 
 s32 _Z19LinkSetDataCallbackP17Unkov027_020d8ca4();
 s32 _Z18EnableLinkCallbackP17Unkov027_020d8cc8();
-s32 _Z19DisableLinkCallbackP17Unkov027_020d8d24();
+s32 _Z19DisableLinkCallbackP17Unkov027_020d8cc8();
 s32 _Z26MeasureLinkChannelCallbackP17Unkov027_020d8d78();
 s32 _Z11GetDataPortv();
 
@@ -284,7 +284,7 @@ s32 _Z17RequestLinkEnablev(void) {
 }
 
 s32 _Z18RequestLinkDisablev(void) {
-    if (WM_Disable((WirelessMessageCallback) _Z19DisableLinkCallbackP17Unkov027_020d8d24) == 2) {
+    if (WM_Disable((WirelessMessageCallback) _Z19DisableLinkCallbackP17Unkov027_020d8cc8) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -310,7 +310,7 @@ s32 RequestLinkSetParentParameter(void) {
     v1->mUnk_32 = GetChildTable()->mUnk_10;
     v1->mUnk_00 = v2;
     v1->mUnk_04 = GetBeaconGameInfoSize();
-    if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP17Unkov027_020d8e04, v1) == 2) {
+    if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP17Unkov027_020d8cc8, v1) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();
@@ -327,13 +327,13 @@ s32 RequestLinkStartParent(void) {
     return 0;
 }
 
-s32 _Z19EndLinkScanCallbackP17Unkov027_020d9358();
+s32 _Z19EndLinkScanCallbackP17Unkov027_020d8cc8();
 
-s32 _Z21StartLinkScanCallbackP17Unkov027_020d9168();
+s32 _Z21StartLinkScanCallbackP15WirelessMessage();
 void *_Z16GetScanParameterv();
 
 s32 _Z20RequestLinkStartScanv(void) {
-    if (WM_StartScan((WirelessMessageCallback) _Z21StartLinkScanCallbackP17Unkov027_020d9168,
+    if (WM_StartScan((WirelessMessageCallback) _Z21StartLinkScanCallbackP15WirelessMessage,
                      (ScanParam *) _Z16GetScanParameterv()) == 2) {
         return 1;
     }
@@ -342,7 +342,7 @@ s32 _Z20RequestLinkStartScanv(void) {
 }
 
 s32 RequestLinkEndScan(void) {
-    if (WM_EndScan((WirelessMessageCallback) _Z19EndLinkScanCallbackP17Unkov027_020d9358) == 2) {
+    if (WM_EndScan((WirelessMessageCallback) _Z19EndLinkScanCallbackP17Unkov027_020d8cc8) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

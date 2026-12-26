@@ -44,7 +44,6 @@
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210b420.h"
 
-extern "C" s32 func_ov002_020f88ac(...);
 
 static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
     return !a;
@@ -205,7 +204,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
     } else {
         if (a1 != 0) {
-            if (func_ov002_020f88ac(a1, v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit, &angle, 0, 2) != 0) {
+            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, (Unk020031ac *) &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, (Unk020031ac *) &hit, (s32 *) &angle, 0, 2) != 0) {
                 target = hit;
                 v1 = 1;
             }

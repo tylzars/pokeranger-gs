@@ -45,7 +45,6 @@
 
 CFieldWildPokemonManage data_ov002_0212992c;
 
-extern "C" s32 func_ov002_020f88ac(...);
 
 void CFieldWildPokemonManage::func_v3() {
     u32 v1;

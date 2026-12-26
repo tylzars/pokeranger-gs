@@ -69,6 +69,8 @@
 #include "ov002/code_0211e628.h"
 #include "ov002/code_0211f2f8.h"
 
+extern "C" void _ZN12Unk02064f0cZC1Ev(void *self);
+
 s32 func_ov002_020d1b80(s32 a0) {
     if (a0 != 0) {
         ((s32(*)(...)) a0)();
@@ -391,7 +393,7 @@ s32 CFieldScene::func_v2() {
         }
     }
     if (r == 3) {
-        func_02064f0c(&data_020c1c74);
+        _ZN12Unk02064f0cZC1Ev(&data_020c1c74);
     }
     if (r != -2) {
         mUnk_14->func_ov002_020da5d4();

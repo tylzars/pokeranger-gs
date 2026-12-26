@@ -177,7 +177,6 @@ void CFieldWildPokemon::func_v48(s32 a1) {
     }
 }
 
-s32 func_ov002_020f88ac(...);
 
 s32 func_ov002_020fe73c(CFieldWildPokemon *a0) {
     s32 v1;
@@ -937,7 +936,6 @@ void CFieldWildPokemon::func_v63(Unk020031ac *a1) {
     func_v48(9);
 }
 
-extern "C" s32 func_ov002_020f88ac(...);
 
 void CFieldWildPokemon::func_v64(s32 a1) {
     func_v48(9);

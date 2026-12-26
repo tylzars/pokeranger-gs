@@ -16,7 +16,7 @@
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 void *operator new(unsigned long a);
-u32 func_ov000_020d0460(void (*a)(), void (*b)(), s32 c);
-u32 func_ov000_020d0514(void (*a)(), void (*b)(), s32 c);
-u32 func_ov000_020d0550(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 func_ov000_020d0460(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 func_ov000_020d0514(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 func_ov000_020d0550(void (*a)(), void (*b)(), s32 c);
 void func_ov002_020d3758();

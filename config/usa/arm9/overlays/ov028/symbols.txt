@@ -491,7 +491,7 @@ _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
 @6908 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648 weak
-__FUNCTION__$6482 kind:data(byte[13]) addr:0x020dd654 local
+__FUNCTION__$6423 kind:data(byte[13]) addr:0x020dd654 local
 _ZTS15CGameTitleScene kind:data(byte[18]) addr:0x020dd664 weak
 _ZTV15CGameTitleScene kind:data(any) addr:0x020dd678
 @6577 kind:data(byte[19]) addr:0x020dd6bc local
