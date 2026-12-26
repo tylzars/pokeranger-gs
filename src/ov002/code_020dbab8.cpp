@@ -105,7 +105,7 @@ void CFieldTargetClearState::func_v0(CFieldContext *a1) {
     CFieldTargetClearState *v1;
 
     func_ov002_020dd878();
-    func_02056818((s32) &data_020bd2c4);
+    data_020bd2c4.func_02056818();
     mUnk_7a8 = a1->mUnk_1f20;
     mUnk_574 = 0;
     v1 = this;

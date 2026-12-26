@@ -105,7 +105,7 @@ void CSkyDirectionActor::func_v3() {
     v14 = spc[0] * v13 + spc[2] * v12 >> 0xc;
     v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    func_02011598((Unk020114b8 *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5, (s32) mUnk_144);
+    func_02011598((Unk020114b8 *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, v5, (s32) mUnk_144);
     func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_148);
 }
 
@@ -222,7 +222,7 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     mUnk_04.func_0200aa00(0, 0, 0);
     mUnk_04.func_0200a8e0();
     mUnk_04.func_0200a8f0();
-    func_ov003_021021f4((Unkov003_021021f4 *) &mUnk_5c, func_0200d3f4((Unk0200d3f4 *) &mUnk_04.mUnk_3c), 0);
+    func_ov003_021021f4((Unkov003_021021f4 *) &mUnk_5c, func_0200d3f4((CNCLRFile *) &mUnk_04.mUnk_3c), 0);
     pl0 = GX_GetVisiblePlane();
     GX_SetVisiblePlane(pl0 | 2);
 }

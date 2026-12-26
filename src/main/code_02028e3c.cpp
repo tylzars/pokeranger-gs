@@ -35,12 +35,6 @@
 #include "registers.h"
 #include "main/code_02026a44.h"
 
-struct Unk02028f20Z {
-    /* 000 */ s32 pad_00[314];
-    /* 4e8 */ u8 mUnk_4e8[0x38c];
-    /* 874 */ s32 mUnk_874;
-};
-
 s32 UnkStruct_020287f4::func_02028e3c(s32 a1) {
     s32 r __attribute__((aligned(4)));
     struct Unk0209745cA *e;
@@ -61,7 +55,6 @@ s32 UnkStruct_020287f4::func_02028e3c(s32 a1) {
 }
 
 s32 UnkStruct_020287f4::func_02028f20(s32 a1) {
-    struct Unk02028f20Z *a0 = (struct Unk02028f20Z *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unk0209745cA *v3;
     s32 v4;
@@ -71,9 +64,8 @@ s32 UnkStruct_020287f4::func_02028f20(s32 a1) {
     v3 = (struct Unk0209745cA *) data_0209745c;
     while (v2 < 0x81) {
         if (v3->mUnk_00 == a1) {
-            v4 = func_02026a20((void *) a0, (struct Unk02026a20 *) (v3->mUnk_04 * 0x28 + (a0->mUnk_874 + 0x10)));
-            if (((UnkStruct_02029a00 *) a0->mUnk_4e8)->func_02029a00(v4) != 0 &&
-                ((UnkStruct_02029a00 *) a0->mUnk_4e8)->func_02029a30(v4 + 1) != 0) {
+            v4 = func_02026a20((void *) this, &mUnk_874->mUnk_10[v3->mUnk_04]);
+            if (mUnk_4e8.func_02029a00(v4) != 0 && mUnk_4e8.func_02029a30(v4 + 1) != 0) {
                 v1 = 1;
                 break;
             }
@@ -101,8 +93,8 @@ void func_02028fb4(struct Unk02028fb4 *a0, s32 a1) {
     while (v2 < 0x81) {
         if (v1->mUnk_00 == a1) {
             v4 = func_02026a20((void *) a0, (struct Unk02026a20 *) (v1->mUnk_04 * 0x28 + (a0->mUnk_874 + 0x10)));
-            func_0202a130((struct Unk0202a34c *) (&a0->mUnk_e8)->mUnk_400, v4);
-            func_0202a160((struct Unk0202a34c *) (&a0->mUnk_e8)->mUnk_400, v4 + 1);
+            func_0202a130((UnkStruct_02029a00 *) (&a0->mUnk_e8)->mUnk_400, v4);
+            func_0202a160((UnkStruct_02029a00 *) (&a0->mUnk_e8)->mUnk_400, v4 + 1);
         }
         v1++;
         v2++;
@@ -411,7 +403,7 @@ void UnkStruct_02029a00::func_02029808(s32 a1, s32 a2) {
         return;
     }
     for (v10 = 0; v10 < 0x14; v10++) {
-        mUnk_2b0[mUnk_2ae] = (s32) mUnk_298.func_02012934(0, 1);
+        mUnk_2b0[mUnk_2ae] = (struct Unk01ff8050B **) mUnk_298.func_02012934(0, 1);
         if (mUnk_2b0[mUnk_2ae] != 0) {
             mUnk_2ae++;
         }
@@ -430,13 +422,13 @@ void UnkStruct_02029a00::func_02029964() {
     CActorManage *v5;
 
     for (v1 = 0; v1 < 0x18; v1++) {
-        func_0202a1d0((struct Unk0202a34c *) this, v1);
+        func_0202a1d0((UnkStruct_02029a00 *) this, v1);
     }
     for (v2 = 0; v2 < 0x18; v2++) {
-        func_0202a23c((struct Unk0202a34c *) this, v2);
+        func_0202a23c((UnkStruct_02029a00 *) this, v2);
     }
     for (v3 = 0; v3 < 0x10; v3++) {
-        func_0202a290((struct Unk0202a34c *) this, v3);
+        func_0202a290((UnkStruct_02029a00 *) this, v3);
     }
     for (v4 = 0; v4 < 4; v4++) {
         func_0202a2e0(v4);

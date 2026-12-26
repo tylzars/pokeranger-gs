@@ -133,3 +133,5 @@ extern u8 data_020a3020[];
 extern u8 data_020a302c[];
 
 extern const struct Unk02022d24X data_02096ce8[11];
+
+Unk020b6208 data_020b6208;

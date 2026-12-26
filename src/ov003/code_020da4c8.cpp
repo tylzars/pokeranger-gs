@@ -30,6 +30,7 @@
 #include "ov003/code_020f81fc.h"
 #include "ov002/code_0211b408.h"
 #include "main/code_02052d68.h"
+#include "ov003/code_020dca10.h"
 
 u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
 

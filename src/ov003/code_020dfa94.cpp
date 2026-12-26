@@ -437,7 +437,7 @@ s32 CCapturePlayer::func_v16() {
     if (mUnk_44c8->mUnk_2a == 0) {
         return 0;
     }
-    v2 = func_0205aab0((struct Unk020b617c_33 *) mUnk_44bc, (struct Unk0205aab0 *) &mUnk_134, 0);
+    v2 = func_0205aab0(mUnk_44bc, (struct Unk0205aab0 *) &mUnk_134, 0);
     if (v2 == 2) {
         if (mUnk_44c8->func_ov003_020d4088() == 0) {
             if (!func_ov003_020e02a8_isClear(mUnk_33ac)) {

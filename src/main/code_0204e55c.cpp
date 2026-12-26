@@ -190,7 +190,7 @@ static inline BOOL i_(u64 f, u64 m) {
 }
 
 void func_0204e9e8(struct Unk0204e9e8Y *a0) {
-    struct Unk020b99f8 *v1;
+    UnkStruct_020422a4 *v1;
     s32 v2;
     s32 v3;
     struct Unk020b8838 *v4;
@@ -204,8 +204,8 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     s32 v13;
     s32 v14;
 
-    v1 = (Unk020b99f8 *) (a0->mUnk_08);
-    v2 = v1->mUnk_00->mUnk_74(v1);
+    v1 = (UnkStruct_020422a4 *) (a0->mUnk_08);
+    v2 = v1->vfunc_74();
     if (func_02043d20(a0->mUnk_08, v2 & 0xff) == 4) {
         if ((a0->mUnk_00 & 0x80) != 0) {
             v3 = 1;
@@ -457,3 +457,5 @@ CActorIcon::CActorIcon() {
 CActorIcon::~CActorIcon() {
     func_0204f340();
 }
+
+UnkStruct_020bd2ac data_020bd2ac;

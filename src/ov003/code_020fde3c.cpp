@@ -41,13 +41,13 @@ struct Unkov003_020fde3cC;
 s32 func_ov003_020fde3c(Unkov003_020fde3c *a0) {
     s32 v10;
     s32 v1;
-    Unkov003_0211e230 *v2;
+    Unkov003_020e45d8 *v2;
     Unkov003_020dd790 *v3;
     struct Unkov003_020eb7a8 *v4;
     struct Unkov003_020fde3cC **v5;
 
     v1 = a0->mUnk_00;
-    v2 = (Unkov003_0211e230 *) data_ov003_0211e230;
+    v2 = (Unkov003_020e45d8 *) data_ov003_0211e230;
     switch (v1) {
         case 0:
             return func_ov003_020e4d80((Unkov003_020e4d80Z **) v2);

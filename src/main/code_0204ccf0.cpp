@@ -143,7 +143,7 @@ s32 func_0204cf2c(CCommuFieldUpperNormal *a0) {
     for (v2 = 0; v2 < 4; v2++) {
         v3 = a0->func_0204e0f8(v2);
         if (v3 != -1) {
-            func_0204dcd0((struct Unk0204cd84_2 *) a0, v3);
+            func_0204dcd0(a0, v3);
         }
     }
     if (a0->mUnk_148 != 0) {
@@ -468,9 +468,8 @@ void func_0204d668(s32 a0, struct Unk0204d668Y **a1) {
 }
 
 void CCommuFieldUpperNormal::func_0204d800(s32 a1, s32 a2, s32 a3) {
-    struct Unk0204d278 *a0 = (struct Unk0204d278 *) this;
     s32 v1;
-    struct Unk0201a5f8 *v2;
+    struct Unk02016fb8X *v2;
 
     v1 = -1;
     switch (a2) {
@@ -490,12 +489,12 @@ void CCommuFieldUpperNormal::func_0204d800(s32 a1, s32 a2, s32 a3) {
     if (v1 < 0) {
         return;
     }
-    v2 = a0->mUnk_0c[a1];
+    v2 = mUnk_0c[a1];
     if (a3 != 0) {
         v1++;
     }
-    func_0201a96c((struct Unk02016fb8X *) v2, v1);
-    a0->mUnk_0c[a1]->mUnk_04 = 1;
+    func_0201a96c(v2, v1);
+    mUnk_0c[a1]->mUnk_04 = 1;
 }
 
 s32 data_020a7d38[4] = {0x15, 0x17, 0x18, 0x19};

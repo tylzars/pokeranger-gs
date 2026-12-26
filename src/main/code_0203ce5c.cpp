@@ -24,28 +24,9 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-struct Unk0203ce5cZ {
-    /* 000 */ s32 pad_00[64];
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ u8 pad_104[0x42];
-    /* 146 */ u16 mUnk_146;
-    /* 148 */ u8 pad_148[0x36];
-    /* 17e */ u16 mUnk_17e;
-    /* 180 */ s32 pad_180[14];
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ s32 pad_1bc[3];
-    /* 1c8 */ s32 *mUnk_1c8;
-    /* 1cc */ s32 pad_1cc[6];
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[1];
-    /* 1f0 */ s32 mUnk_1f0;
-};
-
 s32 func_0203d128(...);
 
 void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
-    struct Unk0203ce5cZ *a0 = (struct Unk0203ce5cZ *) this;
     u32 b1 = (u32) a1;
     u16 v1;
     s32 v2;
@@ -55,60 +36,36 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
     s32 v6;
 
     CEnvEffectPrimTri::func_v8(b1);
-    if (a0->mUnk_1e8 == 1) {
-        v1 = a0->mUnk_17e;
-        v2 = a0->mUnk_1b8 - 1;
-        v3 = a0->mUnk_1c8;
+    if (mUnk_1e8 == 1) {
+        v1 = mUnk_154.mUnk_2a;
+        v2 = mUnk_154.mUnk_64 - 1;
+        v3 = mUnk_154.mUnk_74;
         if (v1 > v2) {
             v1 = v2;
         }
-        a0->mUnk_100 = (s32) ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
+        mUnk_100 = (s32) ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
     }
     v5 = 1;
-    if (b1 < 2 && (a0->mUnk_1e4 & 1) != 0) {
+    if (b1 < 2 && (mUnk_1e4 & 1) != 0) {
         v5 = 0;
     }
     if (v5 == 1) {
-        v6 = a0->mUnk_146;
+        v6 = mUnk_146;
         if (v6 == 0) {
             func_0203d128();
-            if (a0->mUnk_1f0 == 1) {
+            if (mUnk_1f0 == 1) {
                 func_0203d030();
             }
         }
     }
-    a0->mUnk_1e4 = (u16) (a0->mUnk_1e4 + 1);
+    mUnk_1e4 = (u16) (mUnk_1e4 + 1);
 }
 
 void CEnvEffectMorpthPrimTri::func_v19() {}
 
-struct Unk0203cf24 {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x8];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x14];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ u8 pad_40[0x68];
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ u8 pad_cc[0x28];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ u8 pad_104[0x68];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x38];
-    /* 1ac */ s32 mUnk_1ac;
-};
-
 typedef s32 (*FN)(...);
 
 void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
-    struct Unk0203cf24 *a0 = (struct Unk0203cf24 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -117,56 +74,42 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     s32 t0;
     s32 t1;
 
-    if (a0->mUnk_10 != 1) {
+    if (mUnk_10 != 1) {
         return;
     }
-    if (a0->mUnk_a8.mUnk_18 <= 0) {
+    if (mUnk_a8.mUnk_18 <= 0) {
         return;
     }
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
-    v1 = a0->mUnk_a8.mUnk_14;
-    a0->mUnk_a8.mUnk_14 = v1;
-    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
-    MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
+    v1 = mUnk_a8.mUnk_14;
+    mUnk_a8.mUnk_14 = v1;
+    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B *) &mUnk_a8);
+    MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
-    v2 = a0->mUnk_f8;
-    *(volatile s32 *) 0x400046c = a0->mUnk_f4;
+    v2 = mUnk_f8;
+    *(volatile s32 *) 0x400046c = mUnk_f4;
     *(volatile s32 *) 0x400046c = v2;
     *(volatile s32 *) 0x400046c = 0;
-    v3 = a0->mUnk_100;
-    *(volatile s32 *) 0x4000470 = a0->mUnk_fc;
+    v3 = mUnk_100;
+    *(volatile s32 *) 0x4000470 = mUnk_fc;
     *(volatile s32 *) 0x4000470 = v3;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    v4 = a0->mUnk_16c;
-    v5 = a0->mUnk_170;
+    v4 = mUnk_154.mUnk_18;
+    v5 = mUnk_154.mUnk_1c;
     t0 = v4 / 2;
     t1 = v5 / 2;
     *(volatile s32 *) 0x4000470 = t0;
     *(volatile s32 *) 0x4000470 = t1;
     *(volatile s32 *) 0x4000470 = 0;
-    MI_SendGXCommand(3, (const void *) a0->mUnk_1ac, a0->mUnk_3c);
+    MI_SendGXCommand(3, (const void *) mUnk_154.mUnk_58, mUnk_3c[0]);
     if (a1) {
         a1->func_v0();
     }
-    a0->mUnk_a8.mUnk_14 = v1;
+    mUnk_a8.mUnk_14 = v1;
     *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;
 }
-
-struct Unk0203d030 {
-    /* 000 */ u8 pad_00[0x154];
-    /* 154 */ s32 mUnk_154;
-    /* 158 */ s32 mUnk_158;
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ u8 pad_160[0x4];
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ u8 pad_16c[0x38];
-    /* 1a4 */ struct Unk0203d030B_2 *mUnk_1a4;
-    /* 1a8 */ u8 pad_1a8[0x4];
-    /* 1ac */ s32 mUnk_1ac;
-};
 
 struct Unk0203d030B_2 {
     /* 00 */ s16 mUnk_00;
@@ -186,7 +129,6 @@ struct Unk0203d030B_2 {
 
 // non-matching: sched
 void CEnvEffectMorpthPrimTri::func_0203d030() {
-    struct Unk0203d030 *a0 = (struct Unk0203d030 *) this;
     void *v5;
     u8 sp0[20];
     struct Unk0203d030B_2 *v1;
@@ -194,13 +136,13 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_1a4;
-    v2 = a0->mUnk_164;
-    v3 = a0->mUnk_168;
-    func_020765e4((struct Unk0207638cB *) sp0, (void *) a0->mUnk_1ac, a0->mUnk_154);
+    v1 = (struct Unk0203d030B_2 *) mUnk_154.mUnk_50;
+    v2 = mUnk_154.mUnk_10;
+    v3 = mUnk_154.mUnk_14;
+    func_020765e4((struct Unk0207638cB *) sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
     func_02074ea8(sp0, 0);
     v4 = 0;
-    if (a0->mUnk_158 > 0) {
+    if (mUnk_154.mUnk_04 > 0) {
         v5 = sp0;
         do {
             func_02074cec(v5, v1->mUnk_0c << v2, v1->mUnk_0e << v3);
@@ -211,10 +153,10 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
             func_02074d6c(v5, v1->mUnk_08, v1->mUnk_0a);
             v1++;
             v4++;
-        } while (v4 < a0->mUnk_158);
+        } while (v4 < mUnk_154.mUnk_04);
     }
     func_02074ecc(sp0);
-    a0->mUnk_15c = func_02076604((struct Unk0207638cB *) sp0);
+    mUnk_154.mUnk_08 = func_02076604((struct Unk0207638cB *) sp0);
 }
 
 static inline void func_0203d128_inline(struct Unk02030ad0B *a, s16 b) {

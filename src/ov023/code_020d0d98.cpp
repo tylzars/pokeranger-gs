@@ -56,7 +56,6 @@ u8 data_ov023_020d8c3c[9] = "gameover";
 u8 data_ov023_020daf94[56];
 u8 data_ov023_020dafcc[4];
 u8 data_ov023_020dafe8[636];
-u8 data_ov023_020db270[88];
 
 void CWaterContext::func_v0() {
     CWaterContext *a0 = this;
@@ -81,7 +80,7 @@ void *CWaterContext::func_v1(s32 a1) {
         case 3:
             return data_ov023_020dafe8;
         case 4:
-            return data_ov023_020db270;
+            return &data_ov023_020db270;
     }
     return 0;
 }

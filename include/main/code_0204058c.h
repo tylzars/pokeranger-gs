@@ -35,7 +35,7 @@ struct Unk020418ac {
     /* b4 */ s32 mUnk_b4;
 };
 
-struct Unk0204058cRect {
+struct Unk0204058cB {
     /* 0 */ u16 mUnk_00[5];
 };
 
@@ -52,7 +52,7 @@ public:
     virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
 
-    /* 8 */ struct Unk0204058cRect *mUnk_08;
+    /* 8 */ struct Unk0204058cB *mUnk_08;
 };
 
 class CMapPlacementDataLayerFloorAttribute : public CMapPlacementDataLayerBase {

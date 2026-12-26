@@ -12,7 +12,7 @@ struct Unk02005fc4Z;
 struct Unk0200650cZ;
 struct Unk0200696cB;
 struct Unk0200747cB;
-struct Unk02009008;
+struct Unk02008f0c;
 struct Unk0205e8b0Y;
 struct Unk020aa0bc;
 class CBGText;
@@ -83,7 +83,9 @@ struct Unk0200696cB {
 
 struct Unk02008cdcZ;
 
-struct Unk02009008 {
+struct Unk02008f0c {
+    Unk02008f0c();
+    ~Unk02008f0c();
     void func_02008f54(s32 a1);
     void func_02008f9c(s32 a1, s32 a2);
     /* 0 */ s32 mUnk_00;
@@ -135,8 +137,8 @@ public:
 
 extern u8 data_020a2048[];
 extern struct Unk020aa0bc data_020aa6ec;
-extern u8 data_020aa6f8[];
-extern struct Unk02009008 data_020aa750;
+extern class CPowerManage data_020aa6f8;
+extern struct Unk02008f0c data_020aa750;
 
 s32 func_02005f5c(void);
 void func_02005f74(void);

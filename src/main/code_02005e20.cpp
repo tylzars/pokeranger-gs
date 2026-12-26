@@ -45,7 +45,6 @@
 extern "C" void func_0206f7f8(u8 *a0);
 
 u8 data_020a2048[28] = "/data/sound/sound_data.sdat";
-u8 data_020aa6f8[28];
 
 void CPowerManage::func_v1() {
     s32 v1;
@@ -101,12 +100,12 @@ void CPowerManage::func_v1() {
 }
 
 s32 func_02005f5c(void) {
-    ((CPowerManage *) data_020aa6f8)->CPowerManage::func_v0();
+    data_020aa6f8.CPowerManage::func_v0();
     return 1;
 }
 
 void func_02005f74(void) {
-    ((CPowerManage *) data_020aa6f8)->CPowerManage::func_v1();
+    data_020aa6f8.CPowerManage::func_v1();
 }
 
 void func_02005f88(u32 a0) {
@@ -348,3 +347,5 @@ s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {
     }
     return v1;
 }
+
+CPowerManage data_020aa6f8;

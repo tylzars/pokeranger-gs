@@ -54,7 +54,7 @@ static inline Unk020bd32cA *func_ov002_020e58f0_inline5(Unk020bd32c *a) {
 }
 
 void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b4da4 *p = &data_020b4da4;
+    UnkStruct_0201c520 *p = &data_020b4da4;
     struct Unk02001d9c *t = data_020aa19c.func_02001d9c();
 
     switch (mUnk_08) {

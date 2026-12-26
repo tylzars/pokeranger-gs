@@ -28,6 +28,7 @@
 #include "main/code_0205167c.h"
 #include "ov002/code_0211e628.h"
 #include "ov002/code_020fa5ac.h"
+#include "ov002/code_02120384.h"
 
 static inline CFieldContext *GetData_020f7514() {
     return data_ov002_021260e0;
@@ -418,12 +419,12 @@ void CFieldActor::func_ov002_020f7fdc() {
     mUnk_1d8.func_v0(1);
 }
 
-void func_ov002_020f80a4(s32 *a0) {
-    *a0 = 0;
+UnkStruct_020f80d0::UnkStruct_020f80d0() {
+    mUnk_00 = 0;
 }
 
-void func_ov002_020f80b0(s32 *a0) {
-    *a0 = 0;
+Unkov002_02129918::Unkov002_02129918() {
+    mUnk_00 = 0;
 }
 
 void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1) {
@@ -432,3 +433,7 @@ void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB
         a0->mUnk_00 = a1;
     }
 }
+
+Unkov002_02129918 data_ov002_02129918;
+UnkStruct_020f80d0 data_ov002_02129914;
+UnkStruct_020f80d0 data_ov002_0212991c;

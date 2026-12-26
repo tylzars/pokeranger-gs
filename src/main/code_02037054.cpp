@@ -338,52 +338,6 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     func_v27(0);
 }
 
-struct Unk020379e0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x2e];
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s32 pad_48[3];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 pad_58[10];
-};
-
-struct Unk020379e0Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[8];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 pad_40[2];
-    /* 48 */ u8 mUnk_48[0x10];
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 pad_59[0x3f];
-    /* 98 */ u8 mUnk_98[0xc];
-};
-
-struct Unk020379e0X {
-    /* 000 */ s32 pad_00[65];
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 pad_108[3];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 pad_118[181];
-    /* 3ec */ s32 mUnk_3ec;
-    /* 3f0 */ s32 pad_3f0[10];
-    /* 418 */ struct Unk020379e0Z *mUnk_418;
-    /* 41c */ struct Unk020379e0Y *mUnk_41c;
-    /* 420 */ s32 pad_420[2];
-    /* 428 */ struct Unk020379e0Z *mUnk_428;
-    /* 42c */ s32 pad_42c[3];
-    /* 438 */ struct Unk020379e0Y *mUnk_438;
-};
-
 struct Unk020379e0W {
     /* 00 */ s16 mUnk_00[1];
     /* 02 */ s16 mUnk_02[1];
@@ -393,15 +347,14 @@ struct Unk020379e0P {
     s32 x, y;
 };
 
-static inline void func_020379e0_inline(struct Unk020379e0Y *v3, Unk020379e0P p) {
+static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020379e0P p) {
     v3->mUnk_08 = p.x >> 0xc;
     v3->mUnk_0c = p.y >> 0xc;
 }
 
 void CEnvEffMassEmitter::func_v27(s32 a1) {
-    struct Unk020379e0X *a0 = (struct Unk020379e0X *) this;
-    struct Unk020379e0Y *v3;
-    struct Unk020379e0Z *v5;
+    struct Unk02037244X *v3;
+    struct Unk020398bcC *v5;
     s32 v4;
     s32 v1;
     s32 v2;
@@ -417,12 +370,12 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
 
     v1 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_00[0];
     v2 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_02[0];
-    v3 = a0->mUnk_438;
+    v3 = mUnk_438;
     v4 = 0;
-    a0->mUnk_41c = v3;
-    v5 = a0->mUnk_428;
-    a0->mUnk_418 = v5;
-    if (a0->mUnk_3ec <= 0) {
+    mUnk_41c = v3;
+    v5 = mUnk_428;
+    mUnk_418 = v5;
+    if (mUnk_3ec <= 0) {
         return;
     }
     do {
@@ -439,19 +392,19 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         p.y = v5->mUnk_04 + v5->mUnk_14;
         *(Unk020379e0P *) &v3->mUnk_38 = p;
         func_020379e0_inline(v3, *(Unk020379e0P *) &v3->mUnk_38);
-        func_02030fe4((struct Unk02030ad0 *) a0->mUnk_104, (struct Unk02030fe4 *) v3->mUnk_48);
+        func_02030fe4((struct Unk02030ad0 *) mUnk_104[0], (struct Unk02030fe4 *) v3->mUnk_48);
         func_02031054((struct Unk02030fe4 *) v3->mUnk_48, 0x10);
-        func_020305c4((struct Unk020305c4 *) a0->mUnk_114, (struct Unk020305c4B *) &v3->mUnk_58);
-        func_0203068c((struct Unk020305c4B *) &v3->mUnk_58, 0x100);
-        v3->mUnk_58 = 1;
-        func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104, (struct Unk02030ad0B *) v3->mUnk_98, 0);
+        func_020305c4((struct Unk020305c4 *) mUnk_114[0], (struct Unk020305c4B *) v3->mUnk_58);
+        func_0203068c((struct Unk020305c4B *) v3->mUnk_58, 0x100);
+        v3->mUnk_58[0] = 1;
+        func_02030ad0((struct Unk02030ad0 *) mUnk_104[0], &v3->mUnk_98, 0);
         v3->mUnk_30 = v1;
         v3->mUnk_34 = v2;
         v3->mUnk_06 = 0;
         v4++;
         v5++;
         v3++;
-    } while (v4 < a0->mUnk_3ec);
+    } while (v4 < mUnk_3ec);
 }
 
 s32 CEnvEffMassEmitter::func_v2(s32 a1, struct Unk020291bcB *a2) {

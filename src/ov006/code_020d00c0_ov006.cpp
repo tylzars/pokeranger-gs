@@ -146,18 +146,18 @@ s32 CCommuErrorMessageScene::func_v2() {
 
     v1 = &data_020b4da4;
     v2 = &data_020b61b0;
-    ((UnkStruct_020b4da4 *) v1)->func_0201d5b4();
+    ((UnkStruct_0201c520 *) v1)->func_0201d5b4();
     v3 = mUnk_10;
     switch (v3) {
         case 0:
             ((UnkStruct_020b61b0 *) v2)->func_020224f0(0, 0x1e, 1);
             ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0x1e, 1);
-            func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;
             break;
         case 1:
-            if (((UnkStruct_020b4da4 *) v1)->func_0201ceac() == 0) {
-                ((UnkStruct_020b4da4 *) v1)->func_0201cec8();
+            if (((UnkStruct_0201c520 *) v1)->func_0201ceac() == 0) {
+                ((UnkStruct_0201c520 *) v1)->func_0201cec8();
                 mUnk_10 = 2;
                 ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
                 ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);

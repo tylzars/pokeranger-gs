@@ -81,7 +81,7 @@ s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
     return 1;
 }
 
-void UnkStruct_02001d9c::func_02001ab8() {
+void CTouchPanel::func_02001ab8() {
     struct Unk02001854 *a0 = (struct Unk02001854 *) this;
     if (a0->mUnk_92 != 1) {
         func_0207f424(0, 4, (void *) (a0->mUnk_42), 9);
@@ -168,7 +168,7 @@ UnkStruct_02001c9c::UnkStruct_02001c9c() : mUnk_124(0) {}
 
 UnkStruct_02001c9c::~UnkStruct_02001c9c() {}
 
-void UnkStruct_02001d9c::func_02001d10(s32 a1) {
+void UnkStruct_02001c9c::func_02001d10(s32 a1) {
     TPCalibrateParam b0;
 
     TP_Init();
@@ -177,16 +177,19 @@ void UnkStruct_02001d9c::func_02001d10(s32 a1) {
     }
     TP_SetCalibrateParam(&b0);
     if (a1 != 0) {
-        ((UnkStruct_02001d9c *) (((struct Unk02001854 *) this)))->func_02001ab8();
+        mUnk_00.func_02001ab8();
     }
-    ((UnkStruct_02001d9c *) (((struct Unk02001854 *) this)))->func_02001854(-1);
+    mUnk_00.func_02001854(-1);
 }
 
-void UnkStruct_02001d9c::func_02001d64() {
-    Unk02001854 *a0 = (Unk02001854 *) this;
-    ((CTouchPanel *) a0)->func_v2();
-    ((CTouchPanel *) &a0->mUnk_94)->func_v2();
-    ((CTouchPanel *) &a0->mUnk_e0)->func_v2();
+void UnkStruct_02001c9c::func_02001d64() {
+    CTouchPanel *v1 = &mUnk_00;
+    CTouchPanel *v2 = &mUnk_94;
+    CTouchPanel *v3 = &mUnk_e0;
+
+    v1->func_v2();
+    v2->func_v2();
+    v3->func_v2();
 }
 
 s32 func_02001d9c(s32 a0) {
@@ -208,3 +211,5 @@ s32 func_02001d9c(s32 a0) {
 extern Unk020a1e78 data_020a1e9c;
 
 struct Unk020aa18c *data_020aa18c;
+
+UnkStruct_02001c9c data_020aa19c;

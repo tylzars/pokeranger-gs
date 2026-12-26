@@ -160,7 +160,7 @@ Unk02007b08::Unk02007b08() {}
 
 Unk02007b08::~Unk02007b08() {}
 
-void func_02007b08(struct Unk02007b08 *a0, struct Unk02007b08B *a1, s32 a2, s32 a3) {
+void func_02007b08(struct Unk02007b08 *a0, struct Unk0200696cB *a1, s32 a2, s32 a3) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a1;
     a0->mUnk_08 = &a0->mUnk_00->mUnk_18;
@@ -184,13 +184,13 @@ void func_02007b08(struct Unk02007b08 *a0, struct Unk02007b08B *a1, s32 a2, s32 
     a0->mUnk_7c = 0;
 }
 
-void func_02007b9c(struct Unk02007b08 *a0, struct Unk0200b2c0 *a1, struct Unk02007b08D *a2) {
+void func_02007b9c(struct Unk02007b08 *a0, struct CG2DCell *a1, struct Unk02007b08D *a2) {
     a0->mUnk_1c = a1;
     a0->mUnk_20 = a2;
 }
 
 void func_02007ba8(struct Unk02007b08 *a0, s32 a1, s32 a2, s32 a3, void *a4) {
-    struct Unk02007ba8 *v1;
+    struct Unk0200747cB *v1;
 
     if (a0->mUnk_9c != 0) {
         func_02007c28(a0);
@@ -230,9 +230,9 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unk02007b08B *v13;
+    struct Unk0200696cB *v13;
     s32 v14;
-    struct Unk02007ba8 *v15;
+    struct Unk0200747cB *v15;
     SplitCharFunc *v17;
     NNSG2dFont *v16;
     s32 v18;
@@ -274,7 +274,7 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                 }
                 s32 sp8[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
                 v8 = (s32(*)[4]) sp8;
-                v9 = a0->mUnk_04->mUnk_00;
+                v9 = a0->mUnk_04->mUnk_00.mUnk_00;
                 v10 = 0;
                 if (a0->mUnk_10 > 0) {
                     do {
@@ -286,7 +286,7 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                     } while (v10 < a0->mUnk_10);
                 }
                 v13 = a0->mUnk_04;
-                v13->mUnk_14->mUnk_08(v13, a0->mUnk_18, 0, 0x18, a0->mUnk_0c, 8);
+                v13->mUnk_00.mUnk_14->mUnk_08(&v13->mUnk_00, a0->mUnk_18, 0, 0x18, a0->mUnk_0c, 8);
                 return a0->mUnk_9c;
             }
             if (a0->mUnk_9c == 4) {
@@ -484,7 +484,7 @@ s32 func_020082a8(struct Unk02007b08 *a0) {
     for (i = 0; i < 4; i++) {
         if (a0->mUnk_1c[i].mUnk_04 == 0) {
             func_020082a8_inline(a0->mUnk_20, i, (a0->mUnk_d0 + 5) << 0xc, (a0->mUnk_d4 + a0->mUnk_00->mUnk_2c) << 0xc);
-            func_0200b874((struct Unk0200b874 *) &a0->mUnk_1c[i], v + 7);
+            func_0200b874(&a0->mUnk_1c[i], v + 7);
             break;
         }
     }

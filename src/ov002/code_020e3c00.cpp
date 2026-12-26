@@ -21,7 +21,7 @@ static inline BOOL func_ov002_020e3c00_inline3(CFieldContext *a) {
 }
 
 void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b4da4 *p = &data_020b4da4;
+    UnkStruct_0201c520 *p = &data_020b4da4;
 
     switch (mUnk_04) {
         case 0:

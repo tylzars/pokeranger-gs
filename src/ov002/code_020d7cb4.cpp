@@ -42,6 +42,7 @@
 #include "ov002/code_020ed988.h"
 #include "ov002/code_0211ccb8.h"
 #include "main/code_02062d28.h"
+#include "ov002/code_02120384.h"
 
 s32 func_ov002_02105aac(void *a0);
 s32 func_ov002_02105b6c(struct UnkStruct_02105a74 *a0);
@@ -200,7 +201,6 @@ struct Unkov002_020d7d20_2 {
 };
 
 extern u8 data_ov002_02129248[];
-extern s32 data_ov002_02129918;
 
 void CFieldContext::func_v10() {
     struct Unkov002_020d7d20_2 *a0 = (struct Unkov002_020d7d20_2 *) this;
@@ -244,7 +244,7 @@ void CFieldContext::func_v10() {
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fa0);
     ((CLargeBmpMapBase *) &a0->mUnk_c50)->func_02014890();
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
-    data_ov002_02129918 = 0;
+    data_ov002_02129918.mUnk_00 = 0;
     data_ov002_02129914.mUnk_00 = 0;
     data_ov002_0212991c.mUnk_00 = 0;
     data_020b6468.func_02023108();

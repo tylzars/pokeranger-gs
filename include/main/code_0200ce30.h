@@ -9,7 +9,6 @@
 
 struct Unk0200d114;
 struct Unk01ff8050B;
-struct Unk0200ac1c;
 struct Unk0200ce64;
 struct Unk0200cef8;
 struct Unk0200d01cB;
@@ -20,7 +19,6 @@ struct Unk0200d0a8;
 struct Unk0200d140;
 struct Unk0200d140B;
 struct Unk0200d140C;
-struct Unk0200d3f4;
 struct Unk0200d52c;
 struct Unk0200d540;
 class CNCGRFile;

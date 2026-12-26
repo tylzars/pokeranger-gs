@@ -25,8 +25,9 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 #include "main/code_02012fe8.h"
+#include "ov002/code_0210d3ec.h"
 
-void CCommuPokemonManage::func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3) {
+void CCommuPokemonManage::func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3) {
     u16 v2;
     u8 v3;
 
@@ -300,3 +301,5 @@ CCommuContext::~CCommuContext() {
         mUnk_569c = 0;
     }
 }
+
+CCommuPokemonManage data_ov002_0212c590;

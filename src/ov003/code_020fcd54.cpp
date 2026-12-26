@@ -1,5 +1,5 @@
-#include "ov003/code_020f3408.h"
 #include "ov003/code_020fcd54.h"
+#include "ov003/code_020f3408.h"
 #include "ov003/code_020f81fc.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -175,7 +175,7 @@ void func_ov003_020fd240(Unkov003_020fd240 *a0) {
     a0->mUnk_2c = -1;
 }
 
-void func_ov003_020fd260(Unkov003_020fd260 *a0, Unkov003_020f8eacT *a1, s32 a2, Unk0200b874 *a3, Unk020031ac a4,
+void func_ov003_020fd260(Unkov003_020fd260 *a0, Unkov003_020f8eacT *a1, s32 a2, CG2DCell *a3, Unk020031ac a4,
                          Unk020031ac a5) {
     a0->mUnk_04 = (Unkov003_020f92a4Y *) a1;
     a0->mUnk_08 = a2;
@@ -199,7 +199,7 @@ struct Unkov003_020fd260_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0200b874 *mUnk_0c;
+    /* 0c */ struct CG2DCell *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -211,17 +211,17 @@ struct Unkov003_020fd260_2 {
 };
 
 void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
-    struct Unk0200b874 *v7 __attribute__((aligned(4)));
+    struct CG2DCell *v7 __attribute__((aligned(4)));
     s32 v6;
     s32 v5;
     s32 v4;
     s32 v3;
     s32 v2;
-    struct Unk020b99f8 *v1;
+    UnkStruct_020422a4 *v1;
 
     a0->mUnk_2c = a1;
-    v1 = (*(Unk020b99f8 **) &data_020b99f8);
-    v2 = v1->mUnk_00->mUnk_74(v1);
+    v1 = (*(UnkStruct_020422a4 **) &data_020b99f8);
+    v2 = v1->vfunc_74();
     v3 = a0->mUnk_2c;
     if (((Unk020b8878 *) &data_020b8878)[v3 & 0xff].mUnk_0a == 0) {
         v4 = 1;
@@ -236,10 +236,10 @@ void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
     v6 = v3 + -v5;
     v7 = a0->mUnk_0c;
     if (v4 != 0) {
-        func_0200b874((Unk0200b874 *) v7, 0);
+        func_0200b874(v7, 0);
         a0->mUnk_0c->mUnk_7c = v6;
     } else {
-        func_0200b874((Unk0200b874 *) v7, 1);
+        func_0200b874(v7, 1);
         a0->mUnk_0c->mUnk_7c = v6 + 3;
     }
     func_ov003_020fd494((Unkov003_020fd260 *) a0, 1);
@@ -384,7 +384,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                     func_ov003_020e4abc((s32 *) v10);
                 }
                 if (func_ov003_020d1634() != 0) {
-                    ((CCaptureContext *) a1)->func_ov003_020d3d80(1);
+                    (a1)->func_ov003_020d3d80(1);
                     return 1;
                 }
             }
@@ -398,3 +398,5 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
 void CCaptureDataChangeState::func_v4(Unkov003_020f953cY *a1) {}
 
 void CCaptureDataChangeState::func_v3() {}
+
+CCaptureDataChangeState data_ov003_02122810;

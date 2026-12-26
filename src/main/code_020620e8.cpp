@@ -1,5 +1,5 @@
-#include "main/code_02009e6c.h"
 #include "main/code_020620e8.h"
+#include "main/code_02009e6c.h"
 #include "code_02068cc8.h"
 #include "code_02068e10.h"
 #include "code_02076ecc.h"
@@ -543,3 +543,5 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
     ArchiveUnload((FSArchive *) (a0 + 0x4008));
     return v1 >= 0;
 }
+
+Unk020628b4 data_020bd52c;

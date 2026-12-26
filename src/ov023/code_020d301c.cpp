@@ -172,3 +172,5 @@ CWaterGameOverState::~CWaterGameOverState() {}
 s32 CWaterEnemyObjectManage::func_v8() {
     return (s32) new CWaterEnemyObject;
 }
+
+CWaterGameOverState data_ov023_020db270;

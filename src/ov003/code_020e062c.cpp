@@ -282,7 +282,7 @@ s32 func_ov003_020e0aa8(struct Unkov003_020dd790 *a0) {
     if (a0->mUnk_44c8->mUnk_2a == 0) {
         return 0;
     }
-    v1 = func_0205aab0((struct Unk020b617c_33 *) a0->mUnk_44bc, (struct Unk0205aab0 *) &a0->mUnk_134, 0);
+    v1 = func_0205aab0(a0->mUnk_44bc, (struct Unk0205aab0 *) &a0->mUnk_134, 0);
     if (v1 == 1) {
         if (func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
             a0->mUnk_44bc->func_0205add8(1);

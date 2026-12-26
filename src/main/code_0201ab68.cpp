@@ -116,7 +116,7 @@ struct Unk0201aee8B {
 };
 
 void CMenuExtObj::func_v2() {
-    func_0200b2c0((struct Unk0200b2c0_2 *) (((struct Unk0201aee8B **) this) + 13));
+    func_0200b2c0((struct CG2DCell *) (((struct Unk0201aee8B **) this) + 13));
     func_v3();
 }
 
@@ -149,29 +149,12 @@ void CMenuExtObj::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-struct Unk0201af9c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk0201af9cB *mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ struct Unk0200b95c mUnk_34;
-};
-
-struct Unk0201af9cB {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk0201af9cZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-static inline void func_0201af9c_draw(struct Unk0200b95c *cell, s32 x, s32 y, struct Unk0200b91c *anim) {
+static inline void func_0201af9c_draw(struct CG2DCell *cell, s32 x, s32 y, struct Unk0200b91c *anim) {
     struct Unk0201af9cZ pos;
 
     pos.mUnk_00 = x;
@@ -180,19 +163,18 @@ static inline void func_0201af9c_draw(struct Unk0200b95c *cell, s32 x, s32 y, st
 }
 
 void CMenuExtObj::func_v4() {
-    struct Unk0201af9c *a0 = (struct Unk0201af9c *) this;
-    if (a0->mUnk_04 == 0) {
+    if (mUnk_04 == 0) {
         return;
     }
-    func_0201af9c_draw(&a0->mUnk_34, a0->mUnk_14 * 0x1000, a0->mUnk_18 * 0x1000,
-                       a0->mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1]);
+    func_0201af9c_draw(&mUnk_34, mUnk_14 * 0x1000, mUnk_18 * 0x1000,
+                       mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1]);
 }
 
 void CMenuExtObj::func_v8() {}
 
-void func_0201b014(struct Unk0201a5f8 *a0, struct Unk0201eb90 *a1, s32 a2) {
+void func_0201b014(struct Unk0201a5f8 *a0, struct UnkStruct_0200ab40 *a1, s32 a2) {
     a0->mUnk_34.mUnk_00 = a1;
-    func_0200b888((struct Unk0200b888 *) (&a0->mUnk_34), a2, 0x1000, 0);
+    func_0200b888((&a0->mUnk_34), a2, 0x1000, 0);
 }
 
 void func_0201b034(struct Unk0201b034 *a0, s32 a1) {

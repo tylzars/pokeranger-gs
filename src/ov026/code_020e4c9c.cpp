@@ -309,7 +309,7 @@ static inline s32 func_ov026_020e54a8_inl(Unkov026_020e54a8R *r, s32 x, s32 y) {
     return 0;
 }
 s32 func_ov026_020e54a8(Unkov026_020e54a8 *a0) {
-    struct Unk02001d9cT *v1 = (Unk02001d9cT *) func_02001d9c((s32) &data_020aa19c);
+    struct Unk02001d9cT *v1 = (Unk02001d9cT *) data_020aa19c.func_02001d9c();
     if (a0->mUnk_2504 != 3 && v1->mUnk_0c != 0) {
         s32 i;
         s32 x = v1->mUnk_04;

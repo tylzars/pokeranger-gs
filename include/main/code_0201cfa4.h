@@ -19,7 +19,7 @@ struct Unk0206deb0D;
 struct Unk0206e12c;
 struct Unk02070d74;
 struct Unk0207d590;
-class UnkStruct_020b4da4;
+class UnkStruct_0201c520;
 struct Unk020c4664;
 struct Unk020c5ccc;
 struct Unkov004_022f1a8c;

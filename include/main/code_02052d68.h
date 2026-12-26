@@ -43,6 +43,7 @@ struct Unk02053650 {
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
 };
 
 class CPokemonSkill {
@@ -137,7 +138,9 @@ public:
     /* 05c */ u8 mUnk_5c;
     /* 05d */ u8 pad_5d[0x3];
     /* 060 */ u16 mUnk_60;
-    /* 062 */ u8 pad_62[0xa];
+    /* 062 */ u8 pad_62[0x2];
+    /* 064 */ s32 mUnk_64;
+    /* 068 */ s32 mUnk_68;
     /* 06c */ u8 mUnk_6c;
     /* 06d */ u8 mUnk_6d;
     /* 06e */ u16 mUnk_6e;

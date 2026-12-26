@@ -506,7 +506,7 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Unkov003_020de9c0 *a1) {
 
 // non-matching: regs
 s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Unkov003_020de9c0 *a2) {
-    struct Unkov003_0211e230 *v1 = (Unkov003_0211e230 *) data_ov003_0211e230;
+    struct Unkov003_020e45d8 *v1 = (Unkov003_020e45d8 *) data_ov003_0211e230;
     struct Unkov003_020dd790 *v2;
     struct Unkov003_020dd790 *v3;
     CCaptureDeltaLine *v4;

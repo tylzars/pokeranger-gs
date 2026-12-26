@@ -360,3 +360,5 @@ Unkov002_020ed510 *func_ov002_020ed7fc(Unkov002_020ed510 *a0, s32 a1) {
 }
 
 void CFieldTargetObject::func_v51() {}
+
+CFieldTargetObjectManage data_ov002_021298fc;

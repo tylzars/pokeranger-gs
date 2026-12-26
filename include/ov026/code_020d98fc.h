@@ -64,6 +64,10 @@ struct Unkov026_020da128Z {
 class UnkStruct_ov026_020e6d70 {
 public:
     ~UnkStruct_ov026_020e6d70();
+    void func_ov026_020da410();
+    void func_ov026_020da414();
+    void func_ov026_020da420(s32 a1);
+    void *func_ov026_020da454(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
@@ -76,4 +80,3 @@ s32 func_ov026_020d9d1c(s32 a0);
 s32 func_ov026_020da01c(void *a0);
 void func_ov026_020da128(struct Unkov026_020da128Z *a0);
 void func_ov026_020da338(s32 a0, s32 a1);
-void func_ov026_020da410(u8 *a0);

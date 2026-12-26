@@ -33,6 +33,7 @@
 #include "ov026/code_020dbe04.h"
 #include "main/code_02046510.h"
 #include "registers.h"
+#include "main/code_0205f000.h"
 
 CCommuScene::CCommuScene() {
     mUnk_330 = -1;
@@ -127,7 +128,7 @@ void CCommuScene::LoadResource() {
     func_0204b974((s32) ((u8 *) &data_020bcf5c), (s32) 0x24e8);
     func_02046a30();
     func_0200113c(v4);
-    func_0204b810((s32) ((u8 *) &data_020bcf0c));
+    data_020bcf0c.func_0204b810();
     data_020aa2d4->func_02002960(v2, "CommuScene.cpp", 0x113, __FUNCTION__);
 }
 

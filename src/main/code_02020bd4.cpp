@@ -341,3 +341,5 @@ void func_02021678(s32 a0) {
 UnkStruct_02021694::~UnkStruct_02021694() {}
 
 s32 func_02021af8(...);
+
+UnkStruct_02021694 data_020b6160;

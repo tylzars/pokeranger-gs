@@ -392,9 +392,9 @@ s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, UnkStruct_020
         data_020b4da4.func_0201cec8();
         return 0;
     }
-    if (((UnkStruct_020b4da4 *) v2)->func_0201ceac() == 0 && ((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
-        ((UnkStruct_020b4da4 *) v2)->func_0201cec8();
-        if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
+    if (((UnkStruct_0201c520 *) v2)->func_0201ceac() == 0 && ((UnkStruct_0201c520 *) v2)->func_0201cfa4() == 0) {
+        ((UnkStruct_0201c520 *) v2)->func_0201cec8();
+        if (((UnkStruct_0201c520 *) v2)->func_0201d5ac() == 1) {
             ((s32 *) &data_020b98cc)[v1] = 1;
             mUnk_98 = 4;
             (*(struct Unk020b974c_4 *) &data_020b974c).mUnk_198 = a2->vfunc_44();

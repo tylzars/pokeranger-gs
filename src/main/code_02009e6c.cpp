@@ -517,10 +517,10 @@ void Unk0200a910::func_0200a910(s32 a1, s32 a2, s32 a3) {
     if (v1 == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > func_0200d2f8((struct Unk0200ac1c *) &mUnk_04) - a1) {
-        v2 = func_0200d2f8((struct Unk0200ac1c *) &mUnk_04) - a1;
+    if (v2 <= 0 || v2 > func_0200d2f8(&mUnk_04) - a1) {
+        v2 = func_0200d2f8(&mUnk_04) - a1;
     }
-    func_02009834(mUnk_00, a1 + func_0200d2e4((struct Unk0200ac1c *) &mUnk_04), a2, v2);
+    func_02009834(mUnk_00, a1 + func_0200d2e4(&mUnk_04), a2, v2);
 }
 
 void Unk0200a910::func_0200a988(s32 a1, s32 a2, s32 a3) {
@@ -552,11 +552,11 @@ void Unk0200a910::func_0200aa00(s32 a1, s32 a2, s32 a3) {
     if (v1 == 0) {
         return;
     }
-    if (v2 <= 0 || v2 > func_0200d408((struct Unk0200d3f4 *) &mUnk_3c) - a1) {
-        v2 = func_0200d408((struct Unk0200d3f4 *) &mUnk_3c) - a1;
+    if (v2 <= 0 || v2 > func_0200d408((struct CNCLRFile *) &mUnk_3c) - a1) {
+        v2 = func_0200d408((struct CNCLRFile *) &mUnk_3c) - a1;
     }
     v3 = mUnk_00;
-    func_020098c4((v3 >> 2) & 1, a1 + func_0200d3f4((struct Unk0200d3f4 *) &mUnk_3c), a2, v2);
+    func_020098c4((v3 >> 2) & 1, a1 + func_0200d3f4((struct CNCLRFile *) &mUnk_3c), a2, v2);
 }
 
 s32 func_0200aa80(struct Unk0200aa80 *a0) {

@@ -146,3 +146,5 @@ void UnkStruct_020b617c::func_02021850() {
     func_020060c4(mUnk_00);
     func_0200611c(mUnk_00, v1);
 }
+
+UnkStruct_020b617c data_020b617c;

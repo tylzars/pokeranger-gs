@@ -247,7 +247,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df6a0() {
     s32 v6;
 
     if (func_02016db0((struct Unk02016db0Y *) mUnk_08, mUnk_10, 0x28) != 0) {
-        v1 = (struct Unkov026_020df6a0Y *) func_02001d9c((s32) &data_020aa19c);
+        v1 = (struct Unkov026_020df6a0Y *) data_020aa19c.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v4 = v1->mUnk_06;
             v2 = v1->mUnk_04;

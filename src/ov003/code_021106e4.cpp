@@ -167,7 +167,7 @@ void func_ov003_0211099c(Unkov003_0211099c *a0) {
 }
 
 void func_ov003_02110a3c(CSkyEnemyObject *a0) {
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_02025e2c(0xf3, a0->mUnk_c90, a0->func_v21() + 0xa);
+    data_020b6468.func_02025e2c(0xf3, a0->mUnk_c90, a0->func_v21() + 0xa);
     a0->mUnk_790 += 1;
     if (a0->mUnk_790 == 0xf) {
         data_020b617c.func_0202208c(0x1c4);

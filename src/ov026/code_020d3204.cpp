@@ -338,7 +338,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3c14() {
 }
 
 struct Unk0200b8f8_14 {
-    /* 00 */ struct Unk0201eb90 *mUnk_00;
+    /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x1c];

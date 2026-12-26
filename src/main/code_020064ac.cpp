@@ -154,7 +154,7 @@ void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 
         return;
     }
     __typeof__(data_020aa750) *d = &data_020aa750;
-    if (func_02009008((struct Unk02009008 *) d, a10) < 2) {
+    if (func_02009008(d, a10) < 2) {
         mUnk_04[a1].mUnk_38 = 0;
     } else {
         mUnk_04[a1].mUnk_38 = 1;

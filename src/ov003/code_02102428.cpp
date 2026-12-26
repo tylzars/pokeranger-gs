@@ -598,10 +598,10 @@ s32 func_ov003_02102eb0(void) {
 s32 func_ov003_02102ed0(void) {
     Unkov003_020dd790 *v3;
     s32 v1;
-    Unkov003_0211e230 *v2;
+    Unkov003_020e45d8 *v2;
 
     v1 = 0;
-    v2 = (Unkov003_0211e230 *) (data_ov003_0211e230);
+    v2 = (Unkov003_020e45d8 *) (data_ov003_0211e230);
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
         if (!v3 || v3->mUnk_159 != 1) {

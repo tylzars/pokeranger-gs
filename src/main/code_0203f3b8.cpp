@@ -2,7 +2,6 @@
 #include "main/code_0203ed84.h"
 #include "main/code_02012fcc.h"
 #include "ov002/code_020d6408_types.h"
-#include "main/code_02012fcc.h"
 #include "main/code_0203e000.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -202,3 +201,5 @@ s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1) {
     data_020aa2d4->func_v0(a0->mUnk_0c, a1, 0, 0);
     return 1;
 }
+
+CFieldMapDataManage data_020b7954;

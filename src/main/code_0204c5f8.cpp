@@ -121,9 +121,9 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (!func_0204c5f8_inline3(e)) {
                 break;
             }
-            DC_FlushRange((void *) func_0200d3f4((struct Unk0200d3f4 *) e->mUnk_1c),
-                          func_0200d408((struct Unk0200d3f4 *) e->mUnk_1c));
-            MIi_CpuCopy16((void *) func_0200d3f4((struct Unk0200d3f4 *) mUnk_180->mUnk_1c), mUnk_184, 0x100);
+            DC_FlushRange((void *) func_0200d3f4((struct CNCLRFile *) e->mUnk_1c),
+                          func_0200d408((struct CNCLRFile *) e->mUnk_1c));
+            MIi_CpuCopy16((void *) func_0200d3f4((struct CNCLRFile *) mUnk_180->mUnk_1c), mUnk_184, 0x100);
             func_0200abec((s32) mUnk_180);
             if (mUnk_180) {
                 func_0204c5f8_inline2(mUnk_180);

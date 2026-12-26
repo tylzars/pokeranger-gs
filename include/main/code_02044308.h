@@ -4,7 +4,7 @@
 #include "main/code_020422a4.h"
 #include "code_02085554.h"
 
-struct Unk020b99f8_13;
+class UnkStruct_020422a4;
 struct Unk01ff8050B;
 struct Unk0204856c;
 class UnkStruct_020422a4;
@@ -20,6 +20,11 @@ struct Unk0204856c {
     /* 24c */ s32 mUnk_24c;
 };
 
+struct Unk02044c24Z {
+    /* 00 */ s32 pad_00[8];
+    /* 20 */ s32 mUnk_20;
+};
+
 class CCommuMenu {
 public:
     CCommuMenu();
@@ -27,10 +32,11 @@ public:
     virtual s32 func_v2();
 
     /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x2d0];
+    /* 008 */ struct Unk02044c24Z mUnk_08[20];
     /* 2d8 */ s32 mUnk_2d8;
     /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ u8 pad_2e0[0x260];
+    /* 2e0 */ s32 mUnk_2e0;
+    /* 2e4 */ u8 pad_2e4[0x25c];
     /* 540 */ s32 mUnk_540;
     /* 544 */ s32 mUnk_544;
 };
@@ -51,7 +57,7 @@ void *func_02044630(struct Unk0204856c *a0);
 u8 *func_0204467c(void *a0, s32 a1);
 u8 *func_0204463c(s32 a0, s8 *a1);
 void func_02044650(struct Unk0204856c *a0, s8 *a1);
-s32 func_02044694(struct Unk020b99f8_13 *a0);
+s32 func_02044694(UnkStruct_020422a4 *a0);
 s32 func_02044758(void *a0, s32 a1);
 s32 func_02044e28(UnkStruct_020422a4 *a0);
 void func_02044ec8(s32 a0, s32 a1);

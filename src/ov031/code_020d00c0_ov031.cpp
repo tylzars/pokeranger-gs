@@ -172,9 +172,9 @@ s32 CSaveBetweenChaptersScene::func_v2() {
 }
 
 void CSaveBetweenChaptersScene::func_v3() {
-    ((UnkStruct_020b4da4 *) ((struct Unk0201d6b4 *) ((s32) &data_020b4da4)))->func_0201dd18();
+    data_020b4da4.func_0201dd18();
 }
 
 void CSaveBetweenChaptersScene::func_v7(s32 a1) {
-    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
+    data_020b4da4.func_0201d6b4();
 }

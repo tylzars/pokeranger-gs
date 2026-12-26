@@ -27,6 +27,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02018650.h"
+#include "ov003/code_020dca10.h"
 
 struct Unkov003_020d9970 {
     /* 0000 */ u8 pad_00[0x8];
@@ -67,9 +68,9 @@ void CCaptureUpperPokemonScreen::func_v4() {
 struct Unk020601d4_2 {
     /* 00 */ struct Unk02016900 *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0200ac1c *mUnk_08;
-    /* 0c */ struct Unk0200ac1c *mUnk_0c;
-    /* 10 */ struct Unk0200ac1c *mUnk_10;
+    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
+    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
+    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -362,7 +363,7 @@ Unkov003_020da348::~Unkov003_020da348() {
 }
 
 void func_ov003_020da39c(Unkov003_020da39c *a0) {
-    struct Unkov003_0211e538 *v1;
+    struct Unkov003_020dcb38 *v1;
     struct Unk020b7ab8 *v2;
 
     a0->mUnk_00 = 1;

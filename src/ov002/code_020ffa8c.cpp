@@ -382,3 +382,5 @@ void func_ov002_0210069c(CFieldPlayer *a0) {
     a0->mUnk_848 = 0;
     a0->mUnk_84c = 0x10;
 }
+
+CFieldWildPokemonManage data_ov002_0212992c;

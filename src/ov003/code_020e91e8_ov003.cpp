@@ -187,7 +187,7 @@ s32 func_ov003_020e93ac(Unkov003_020e93ac_8 *a0, s32 a1) {
             a0->mUnk_c54 = 0;
             if (a0->mUnk_c68->mUnk_159 == 1) {
                 a0->mUnk_c60 = 1;
-                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 0, (s32) 5, (s32) 2);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 5, 2);
             }
         }
     }
@@ -384,7 +384,7 @@ void func_ov003_020e98b8(Unkov003_020e93ac_8 *a0, s32 a1, s32 a2) {
     }
     v3 = &a0->mUnk_110;
     do {
-        func_0200b2c0((Unk0200b2c0_2 *) v3->mUnk_84);
+        func_0200b2c0((CG2DCell *) v3->mUnk_84);
         v2++;
         v3++;
     } while (v2 < a0->mUnk_108);
@@ -422,7 +422,7 @@ static inline s32 func_ov003_020e9924_inline2() {
     return reg_GX_DISPCNT & 0x300010;
 }
 static inline void func_ov003_020e9924_inline(void *p, void *o, void *t) {
-    func_0200b95c((Unk0200b95c *) o, func_ov003_020e9924_inline2(), (Unk0200b91c *) t, p);
+    func_0200b95c((CG2DCell *) o, func_ov003_020e9924_inline2(), (Unk0200b91c *) t, p);
 }
 // non-matching: sched
 void func_ov003_020e9924(Unkov003_020e94a0_16 *a0) {
@@ -541,7 +541,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     if (a1 != 0) {
         v3 = a1;
     }
-    v4 = v3 + ((Unkov003_020e9b44Z *) func_02041f5c((s32) &data_020b7c78, (s32) a0))->mUnk_4e * 0xa;
+    v4 = v3 + ((Unkov003_020e9b44Z *) func_02041f5c((s32) &data_020b7c78, a0))->mUnk_4e * 0xa;
     v5 = 0;
     if (((UnkStruct_0202272c *) &data_020b7ca4)->func_0202272c() > 0) {
         do {

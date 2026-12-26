@@ -1,5 +1,5 @@
-#include "ov003/code_020f3408.h"
 #include "ov003/code_020d00c0_ov003.h"
+#include "ov003/code_020f3408.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -481,3 +481,5 @@ void CCaptureCommandManage::func_ov003_020d0bac() {
 s32 CCaptureContext::func_v16() {
     return mUnk_1c;
 }
+
+CCaptureCommandManage data_ov003_0211df3c;

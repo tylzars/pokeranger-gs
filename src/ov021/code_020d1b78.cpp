@@ -16,20 +16,7 @@
 #include "ov021/code_020d132c.h"
 #include "registers.h"
 
-struct Unkov021_020d1b78B {
-    /* 00 */ s32 mUnk_00[60];
-};
-
-struct Unkov021_020d1b78 {
-    /* 0000 */ u8 pad_00[0x14];
-    /* 0014 */ u8 mUnk_14[0x2398];
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ u8 pad_23b0[0x48];
-    /* 23f8 */ struct Unkov021_020d1b78B mUnk_23f8[1];
-};
-
 void CNameEntryUsScene::func_ov021_020d1b78() {
-    struct Unkov021_020d1b78 *a0 = (struct Unkov021_020d1b78 *) this;
     UnkStruct_020aa770 *v1;
     s32 v2;
     s32 v3;
@@ -40,29 +27,29 @@ void CNameEntryUsScene::func_ov021_020d1b78() {
     s32 v8;
 
     v1 = &data_020aa770;
-    func_02016878((struct Unk02016750 *) a0->mUnk_14, 0, 0x4f, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_14, 0, 0x4f, 0);
     for (v2 = 0; v2 < 0x3c; v2++) {
-        v3 = (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000ff, a0->mUnk_23ac + 8);
-        v4 = func_02017408((struct Unk02016c84Y *) a0->mUnk_14, 0, v2 + 0xc);
-        func_020167ac((struct Unk020167ac *) a0->mUnk_14, 0, 0x4f, (void *) v3, v4 + 1,
-                      func_020174a8((struct Unk02016c84Y *) a0->mUnk_14, 0, v2 + 0xc) - 0x26, 1, v2 + 1, 1);
-        func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, v2 + 0xc, a0->mUnk_23f8[a0->mUnk_23ac].mUnk_00[v2]);
+        v3 = (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000ff, mUnk_23ac + 8);
+        v4 = func_02017408((struct Unk02016c84Y *) &mUnk_14, 0, v2 + 0xc);
+        func_020167ac((struct Unk020167ac *) &mUnk_14, 0, 0x4f, (void *) v3, v4 + 1,
+                      func_020174a8((struct Unk02016c84Y *) &mUnk_14, 0, v2 + 0xc) - 0x26, 1, v2 + 1, 1);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, v2 + 0xc, mUnk_23f8[mUnk_23ac][v2]);
     }
-    if (a0->mUnk_23ac < 2) {
+    if (mUnk_23ac < 2) {
         v5 = (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000ff, 6);
-        v6 = func_02017408((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x48);
-        func_02016750((struct Unk02016750 *) a0->mUnk_14, 0, 0x4f, (void *) v5, v6 - 5,
-                      func_020174a8((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x48) - 0x26, 1, 0, 0);
+        v6 = func_02017408((struct Unk02016c84Y *) &mUnk_14, 0, 0x48);
+        func_02016750((struct Unk02016750 *) &mUnk_14, 0, 0x4f, (void *) v5, v6 - 5,
+                      func_020174a8((struct Unk02016c84Y *) &mUnk_14, 0, 0x48) - 0x26, 1, 0, 0);
         v7 = (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000ff, 7);
-        v8 = func_02017408((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x49);
-        func_02016750((struct Unk02016750 *) a0->mUnk_14, 0, 0x4f, (void *) v7, v8 - 5,
-                      func_020174a8((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x49) - 0x26, 1, 0, 0);
-        func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x48, 0xb);
-        func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x49, 0xb);
+        v8 = func_02017408((struct Unk02016c84Y *) &mUnk_14, 0, 0x49);
+        func_02016750((struct Unk02016750 *) &mUnk_14, 0, 0x4f, (void *) v7, v8 - 5,
+                      func_020174a8((struct Unk02016c84Y *) &mUnk_14, 0, 0x49) - 0x26, 1, 0, 0);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x48, 0xb);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x49, 0xb);
         return;
     }
-    func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x48, 0x16);
-    func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x49, 0x16);
+    func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x48, 0x16);
+    func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, 0x49, 0x16);
 }
 
 struct Unkov021_020d1d98B {

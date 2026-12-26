@@ -34,10 +34,10 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
+#include "ov002/code_02120384.h"
 
 CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 
-extern s32 data_ov002_02129918;
 
 void func_ov002_020d4ae8(CFieldContext *self, struct Unk020d4140B *info) {
     CActorManage *v1;
@@ -48,7 +48,7 @@ void func_ov002_020d4ae8(CFieldContext *self, struct Unk020d4140B *info) {
     s32 v7;
     s32 v8;
 
-    data_ov002_02129918 = 0;
+    data_ov002_02129918.mUnk_00 = 0;
     data_ov002_02129914.mUnk_00 = 0;
     data_ov002_0212991c.mUnk_00 = 0;
     func_0200e4f0((struct Unk0200e724Z *) &self->mUnk_1dfc, info->mUnk_00[0]);

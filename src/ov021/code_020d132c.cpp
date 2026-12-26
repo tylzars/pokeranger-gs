@@ -202,7 +202,7 @@ s32 CNameEntryUsScene::func_ov021_020d1810() {
     s32 v1;
     s32 v2;
 
-    func_02001d9c((s32) &data_020aa19c);
+    data_020aa19c.func_02001d9c();
     v1 = mUnk_23a8;
     v2 = func_0201692c((struct Unk020169a8Z *) &mUnk_14, 1);
     if (v2 >= 0xc && v2 < 0x4c) {

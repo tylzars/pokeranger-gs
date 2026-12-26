@@ -16,7 +16,7 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
 
-static inline CCapturePlayer *func_ov003_020e3874_inline(struct Unkov003_0211e230 *a0, s32 a1) {
+static inline CCapturePlayer *func_ov003_020e3874_inline(struct Unkov003_020e45d8 *a0, s32 a1) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *b = (CCapturePlayer *) a0->mUnk_00[i];
         if (b != 0 && b->mUnk_159 != 0 && a1 == b->mUnk_158) {

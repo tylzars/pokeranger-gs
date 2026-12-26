@@ -356,7 +356,7 @@ public:
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
     /* 1e4 */ u8 mUnk_1e4;
-    /* 1e5 */ u8 pad_1e5[0x1];
+    /* 1e5 */ u8 mUnk_1e5;
     /* 1e6 */ u8 mUnk_1e6;
     /* 1e7 */ u8 mUnk_1e7;
     /* 1e8 */ u8 mUnk_1e8;

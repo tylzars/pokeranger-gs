@@ -31,7 +31,7 @@ struct Unkov002_0210e664Z;
 struct Unkov002_02114490Z;
 struct Unkov002_020f51d0D;
 
-struct Unk020b99f8;
+class UnkStruct_020422a4;
 class CCommuPokemon;
 struct Unk020bd31c;
 struct Unkov002_0210ea5cZ;
@@ -155,7 +155,7 @@ public:
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
-    void func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3);
+    void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);
     void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
 };
 

@@ -146,7 +146,7 @@ void func_02016f68(struct Unk02016c84Y *a0, s32 a1, s32 a2, void *a3, s32 a4) {
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b014((struct Unk0201a5f8 *) v2, (struct Unk0201eb90 *) a3, a4);
+    func_0201b014((struct Unk0201a5f8 *) v2, (struct UnkStruct_0200ab40 *) a3, a4);
 }
 
 void func_02016fb8(struct Unk02016c84Y *a0, s32 a1, s32 a2, s32 a3) {
@@ -470,7 +470,7 @@ void func_020176a4(struct Unk020176a4Y *a0, s32 a1, s32 a2) {
     }
     v3 = v2->mUnk_0c;
     if (v3 == 1) {
-        func_0200b8f8((struct Unk0200b2c0 *) v2->mUnk_34);
+        func_0200b8f8((struct CG2DCell *) v2->mUnk_34);
         return;
     }
     if (v3 == 2) {
@@ -479,7 +479,7 @@ void func_020176a4(struct Unk020176a4Y *a0, s32 a1, s32 a2) {
     if (v3 != 3) {
         return;
     }
-    func_0200b8f8((struct Unk0200b2c0 *) v2->mUnk_34);
+    func_0200b8f8((struct CG2DCell *) v2->mUnk_34);
 }
 
 void func_02017708(struct Unk02017708Y *a0, s32 a1, s32 a2, s32 a3) {

@@ -336,7 +336,7 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
     ((CTutorialManage *) a0)->func_020639b0(1);
     v1 = (CTutorialObject *) ((CTutorialManage *) a0)->func_020639a4(a1);
-    ((CTutorialObject *) v1)->func_0206435c((Unkov003_0211e4dc *) a0->mUnk_28.mUnk_00, a2, 0xff, 5);
+    (v1)->func_0206435c((Unkov003_0211e4dc *) a0->mUnk_28.mUnk_00, a2, 0xff, 5);
     v1->func_v5(1, 0);
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
@@ -426,8 +426,8 @@ void CTutorialManage::func_02063620() {
     for (u32 i = 0; i < 8; i++) {
         if (p->mUnk_2c[i].mUnk_7c == 1 && p->mUnk_2c[i].mUnk_00[0].done() && p->mUnk_2c[i].mUnk_00[1].done() &&
             p->mUnk_2c[i].mUnk_00[2].done() && p->mUnk_2c[i].mUnk_00[3].done()) {
-            p->mUnk_42c += func_0200ac1c((struct Unk0200ac1c *) &p->mUnk_2c[i], 0, 0, p->mUnk_42c, 0);
-            p->mUnk_430 += func_0200aca8((struct Unk0200aca8Z *) &p->mUnk_2c[i], 0, 0, p->mUnk_430, 0x20);
+            p->mUnk_42c += func_0200ac1c((struct UnkStruct_0200ab40 *) &p->mUnk_2c[i], 0, 0, p->mUnk_42c, 0);
+            p->mUnk_430 += func_0200aca8((struct UnkStruct_0200ab40 *) &p->mUnk_2c[i], 0, 0, p->mUnk_430, 0x20);
             func_0200abe0(&p->mUnk_2c[i]);
             func_0200abec((s32) &p->mUnk_2c[i]);
             p->mUnk_2c[i].mUnk_7c = 0;
@@ -584,14 +584,14 @@ void CTutorialObject::func_v2(s32 a1) {
         }
     }
     if ((mUnk_260 & 8) != 0 && (v5 = func_02063570((s32) &data_020c15a8, (s32) mUnk_2ac)) != 0) {
-        CG2DCell::mUnk_00 = (struct Unk0200ad34 *) v5;
-        func_0200b888((struct Unk0200b888 *) (CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
+        CG2DCell::mUnk_00 = (struct UnkStruct_0200ab40 *) v5;
+        func_0200b888((CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
     func_0201046c(b1);
     func_02064308();
     if ((mUnk_260 & 4) != 0) {
-        func_0200b2c0((struct Unk0200b2c0_2 *) (CG2DCell *) &this->CG2DCell::mUnk_00);
+        func_0200b2c0((CG2DCell *) &this->CG2DCell::mUnk_00);
     }
     v6 = mUnk_25c;
     switch (v6) {
@@ -848,7 +848,7 @@ void func_020643f0(struct Unk020643f0 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_2ac = a1;
-    v1 = func_02063570((s32) &data_020c15a8, (s32) a1);
+    v1 = func_02063570((s32) &data_020c15a8, a1);
     a0->mUnk_1d4 = v1;
     v2 = a0->mUnk_260;
     if (v1 != 0) {
@@ -864,7 +864,7 @@ void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2) {
     if ((a0->mUnk_260 & 0x20) == 0) {
         return;
     }
-    func_0200b888((struct Unk0200b888 *) a0->mUnk_1d4, a0->mUnk_2a8, 0x1000, 0);
+    func_0200b888((struct CG2DCell *) a0->mUnk_1d4, a0->mUnk_2a8, 0x1000, 0);
 }
 
 struct Unk020a20ec_24 {
@@ -1003,7 +1003,7 @@ void CTouchEmulation::func_v2(s32 a1) {
     u32 v3;
 
     CTutorialObject::func_v2(b1);
-    v1 = &data_020aa19c.mUnk_d6;
+    v1 = (struct Unk020aa272 *) &data_020aa19c.mUnk_94.mUnk_42;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;
     v2 = mUnk_260;
@@ -1021,7 +1021,7 @@ void CTouchEmulation::func_v2(s32 a1) {
 }
 
 void func_02064558(struct Unk02063a0cB *a0) {
-    struct Unk020aa272 *gp = &data_020aa19c.mUnk_d6;
+    struct Unk020aa272 *gp = (struct Unk020aa272 *) &data_020aa19c.mUnk_94.mUnk_42;
     s32 t0 = 3;
     s32 t1 = 0;
     gp->mUnk_06 = t0;
@@ -1186,3 +1186,5 @@ s32 func_02064684(struct Unk02064684Z *a0) {
     v3->mUnk_25c = 2;
     return 0;
 }
+
+CTutorialManage data_020c15a8;

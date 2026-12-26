@@ -12,7 +12,6 @@
 #include "main/code_0203e6e4.h"
 
 struct Unk0200a910;
-struct Unk0200d3f4;
 struct Unk0200e470A;
 struct Unk0200e61cZ;
 class UnkStruct_0201fd68;
@@ -210,7 +209,7 @@ struct Unkov030_020d5384 {
     /* 000 */ u8 pad_00[0xcc8];
     /* cc8 */ s32 mUnk_cc8;
     /* ccc */ u8 pad_ccc[0x24];
-    /* cf0 */ struct Unk0200d3f4 mUnk_cf0;
+    /* cf0 */ CNCLRFile mUnk_cf0;
     /* d0c */ u8 pad_d0c[0x44];
 };
 

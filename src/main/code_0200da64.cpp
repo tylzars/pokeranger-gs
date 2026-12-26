@@ -123,7 +123,7 @@ void func_0200dc70(s32 a0) {
         }
         v2 = self->mUnk_97f4;
         if (v2 != -2 && v2 != -1) {
-            data_020aa19c.func_02001854(-1);
+            data_020aa19c.mUnk_00.func_02001854(-1);
             self->mUnk_97f0->func_0200e018(self->mUnk_97f4);
             self->mUnk_97f4 = -2;
         }

@@ -90,7 +90,7 @@ static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a
 
 s32 CStylerCustomScene::func_ov018_020d1be0() {
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
-    struct Unk02001d9c *t = (struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c);
+    struct Unk02001d9c *t = (struct Unk02001d9c *) data_020aa19c.func_02001d9c();
 
     s32 v1 = -1;
     s32 v2 = -1;

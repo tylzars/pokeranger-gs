@@ -164,8 +164,8 @@ void CSkyContext::func_ov003_02101bc8() {
 }
 
 void CSkyContext::func_ov003_02101c00() {
-    func_0200ac1c((Unk0200ac1c *) &mUnk_2338, 0, 0, 0, 0);
-    func_0200aca8((Unk0200aca8Z *) &mUnk_2338, 0, 0, 0, 0x60);
+    func_0200ac1c(&mUnk_2338, 0, 0, 0, 0);
+    func_0200aca8(&mUnk_2338, 0, 0, 0, 0x60);
 }
 
 void CSkyContext::func_ov003_02101c50() {
@@ -180,7 +180,7 @@ void CStaffrollContext::func_ov003_02101c74() {
     if (v1->mUnk_1614 == 2) {
         v1->mUnk_1658.mUnk_04 = 0x20000;
         v1->mUnk_1618 = 0xa;
-        ((CPlayerGauge *) v1)->func_0205a828(1);
+        (v1)->func_0205a828(1);
         v1->func_0205a3a4(5);
         v1->mUnk_161c = 1;
     }
@@ -468,7 +468,7 @@ s32 func_ov003_02102370(void) {
 }
 
 s32 func_ov003_021023a4(Unkov003_02102e28 *a0) {
-    ((CSkyContext *) data_ov003_02123148)->func_ov003_0210199c((void *) a0->mUnk_00);
+    (data_ov003_02123148)->func_ov003_0210199c((void *) a0->mUnk_00);
     return 0;
 }
 

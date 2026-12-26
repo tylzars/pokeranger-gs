@@ -19,6 +19,7 @@
 #include "ov003/code_020dbd2c_ov003.h"
 #include "main/code_02003060.h"
 #include "ov003/code_020e12f8.h"
+#include "ov003/code_020dca10.h"
 
 struct Unk020db134Rect {
     s32 mUnk_00;

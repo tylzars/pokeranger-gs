@@ -476,3 +476,5 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
     }
     CActorManage::func_v6(a1);
 }
+
+CWaterEnvEffectManage data_ov023_020db480;

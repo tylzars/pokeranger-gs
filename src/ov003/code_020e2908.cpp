@@ -170,7 +170,7 @@ s32 func_ov003_020e2afc(Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3) {
     s32 v19;
 
     v1 = 0;
-    if ((Unkov003_0211e230 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
+    if ((Unkov003_020e45d8 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
         v2 = a0->mUnk_44c8;
         if ((v2->mUnk_2d & 1) == 0) {
             switch (a0->mUnk_1b8) {

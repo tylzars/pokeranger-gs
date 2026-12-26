@@ -279,7 +279,7 @@ void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2) {
                 } else if (data_020b874c.mUnk_04 != 0) {
                     a0->func_ov002_0210cd4c(a1, (struct Unk020bd31c *) v6);
                 }
-                a0->func_ov002_0210c5e8((struct Unk020b99f8 *) a2, v6, v8);
+                a0->func_ov002_0210c5e8((UnkStruct_020422a4 *) a2, v6, v8);
             }
             func_ov002_020fb5a0(v6, a1);
         }
@@ -326,3 +326,5 @@ void func_ov002_0210c444(CCommuPokemonManage *a0, s32 a1, s32 a2) {
 s32 CCommuPokemonManage::func_v8() {
     return (s32) new CCommuPokemon();
 }
+
+CCommuFieldState data_ov002_0212c4f4;

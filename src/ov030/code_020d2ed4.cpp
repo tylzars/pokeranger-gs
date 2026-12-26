@@ -62,7 +62,7 @@ void CSignMemoInputState::func_v6(s32 a1) {
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
-            if (((struct Unkov030_020d3334X *) func_02001d9c((s32) &data_020aa19c))->mUnk_0c != 0) {
+            if (((struct Unkov030_020d3334X *) data_020aa19c.func_02001d9c())->mUnk_0c != 0) {
                 data_020b4da4.func_0201cec8();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
@@ -209,7 +209,7 @@ s32 CSignMemoInputState::func_v9() {
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
     if (v2->mUnk_04_0 != 0) {
-        v3 = (struct Unkov030_020d3334X *) func_02001d9c((s32) &data_020aa19c);
+        v3 = (struct Unkov030_020d3334X *) data_020aa19c.func_02001d9c();
         v4 = data_020aa0f4.func_0200148c();
         if (v3->mUnk_0c != 0) {
             v6 = v3->mUnk_06;

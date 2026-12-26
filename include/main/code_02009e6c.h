@@ -9,9 +9,7 @@ struct Unk02009e6c;
 struct Unk0200a084;
 struct Unk0200a910;
 struct Unk0200aa80;
-struct Unk0200ac1c;
 struct Unk0200d2f8;
-struct Unk0200d3f4;
 struct Unk0200d3f4B;
 struct Unk0200d52c;
 struct Unk0200d52cZ;
@@ -47,12 +45,6 @@ struct Unk0200a084 {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0200d3f4 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200d3f4B *mUnk_18;
 };
 
 class CNCGRFile : public CBinaryFile {
@@ -104,24 +96,7 @@ struct Unk0200a910 {
 struct Unk0200aa80 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x38];
-    /* 3c */ struct Unk0200d3f4 mUnk_3c;
-};
-
-struct Unk0200ac1c {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200d2f8 *mUnk_18;
-    /* 1c */ struct Unk0200d3f4 mUnk_1c;
-    /* 38 */ u8 mUnk_38[0x10];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 pad_50[1];
-    /* 54 */ u8 mUnk_54[0x14];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 pad_6c[1];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 3c */ CNCLRFile mUnk_3c;
 };
 
 struct Unk0200d2f8 {

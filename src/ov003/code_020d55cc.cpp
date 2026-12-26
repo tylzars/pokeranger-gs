@@ -469,3 +469,5 @@ struct S_ {
     u16 mUnk_252c;
     u16 mUnk_252e;
 };
+
+CCaptureUpper data_ov003_0211e524;

@@ -300,15 +300,15 @@ s32 CCapturePlayer::func_v15() {
     return 0;
 }
 
-Unkov003_0211e230 *func_ov003_020de60c(Unkov003_020de158 *a0) {
-    Unkov003_0211e230 *v1 __attribute__((aligned(4)));
-    Unkov003_0211e230 *v2;
+Unkov003_020e45d8 *func_ov003_020de60c(Unkov003_020de158 *a0) {
+    Unkov003_020e45d8 *v1 __attribute__((aligned(4)));
+    Unkov003_020e45d8 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    Unkov003_0211e230 *v6;
+    Unkov003_020e45d8 *v6;
 
-    v1 = (Unkov003_0211e230 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8);
+    v1 = (Unkov003_020e45d8 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8);
     if (v1) {
         return v1;
     }
@@ -317,16 +317,16 @@ Unkov003_0211e230 *func_ov003_020de60c(Unkov003_020de158 *a0) {
     v3 = data_020b974c.mUnk_58;
     v4 = (v3 & 2) != 0;
     if (v4 != 0) {
-        v2 = (Unkov003_0211e230 *) (((s32) v2 | 2) & 0xff);
+        v2 = (Unkov003_020e45d8 *) (((s32) v2 | 2) & 0xff);
     }
     v5 = (v3 & 4) != 0;
     if (v5 != 0) {
-        v2 = (Unkov003_0211e230 *) (((s32) v2 | 1) & 0xff);
+        v2 = (Unkov003_020e45d8 *) (((s32) v2 | 1) & 0xff);
     }
-    v6 = (Unkov003_0211e230 *) (a0->mUnk_1a);
+    v6 = (Unkov003_020e45d8 *) (a0->mUnk_1a);
     if (((s32) v6 & 4) != 0) {
-        v6 = (Unkov003_0211e230 *) ((s32) v2 | 4);
-        v2 = (Unkov003_0211e230 *) ((s32) v6 & 0xff);
+        v6 = (Unkov003_020e45d8 *) ((s32) v2 | 4);
+        v2 = (Unkov003_020e45d8 *) ((s32) v6 & 0xff);
     }
     a0->mUnk_1a = (unsigned char) (v2);
     return v6;

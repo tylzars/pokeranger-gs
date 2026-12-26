@@ -64,7 +64,7 @@ struct Unk0202b684Z {
 };
 
 struct Unk0202b684Y {
-    /* 0 */ u8 pad_00[0x2];
+    /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u8 pad_04[0x2];
     /* 6 */ u16 mUnk_06;

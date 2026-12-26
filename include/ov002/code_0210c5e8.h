@@ -6,7 +6,7 @@
 
 class CCommuPokemon;
 struct Unk020bd31c;
-struct Unk020b99f8;
+class UnkStruct_020422a4;
 class CFieldWildPokemon;
 class CCommuPokemonManage;
 

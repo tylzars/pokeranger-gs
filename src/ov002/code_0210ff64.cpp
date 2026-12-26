@@ -479,3 +479,5 @@ s32 func_02043d20(...);
 typedef s32 (*FN)(...);
 extern u8 data_020b8758[];
 extern s32 data_020b9794[];
+
+CCommuPlayerManage data_ov002_0212c838;

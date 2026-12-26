@@ -165,7 +165,7 @@ void func_ov024_020d05a4(s32 a0) {
         v8++;
         v9->mUnk_13c = 0;
     } while (v8 <= 6);
-    func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+    func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
 
 const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {

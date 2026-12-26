@@ -197,7 +197,7 @@ void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
     s32 v4;
     s32 v5;
 
-    v1 = (CCapturePlayer *) ((Unkov003_0211e230 *) func_ov003_020d0fc4())->mUnk_00[0];
+    v1 = (CCapturePlayer *) ((Unkov003_020e45d8 *) func_ov003_020d0fc4())->mUnk_00[0];
     if ((data_020bd508.mUnk_02 & 1) != 0) {
         return;
     }

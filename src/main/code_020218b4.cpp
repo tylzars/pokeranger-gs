@@ -594,3 +594,5 @@ void UnkStruct_020b61b0::func_02022538(s32 a1, s32 a2, s32 a3) {
     }
     ((CFaderBase *) (((s32) this + 0x24)))->func_02022324(a2, a3);
 }
+
+UnkStruct_020b61b0 data_020b61b0;

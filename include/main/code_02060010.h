@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
 
 struct Unk020601d4_2;
-struct Unk0200ac1c;
 struct Unk02016750;
 struct Unk02018354Y;
 struct Unk02018354Z;
@@ -48,7 +48,7 @@ struct Unk02018354Y {
 
 struct Unk02019218B {
     /* 000 */ u8 pad_00[0x3d8];
-    /* 3d8 */ struct Unk0200ac1c mUnk_3d8[24];
+    /* 3d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
     /* f18 */ s32 mUnk_f18[24];
     /* f78 */ s32 mUnk_f78[63];
 };
@@ -70,9 +70,9 @@ struct Unk0206038cZ {
 struct Unk0206084cZ {
     /* 00 */ struct Unk02019218 *mUnk_00;
     /* 04 */ s32 pad_04[1];
-    /* 08 */ struct Unk0200ac1c *mUnk_08;
-    /* 0c */ struct Unk0200ac1c *mUnk_0c;
-    /* 10 */ struct Unk0200ac1c *mUnk_10;
+    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
+    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
+    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[1];
     /* 1c */ s32 mUnk_1c;

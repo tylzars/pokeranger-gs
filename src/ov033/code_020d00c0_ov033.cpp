@@ -74,7 +74,7 @@ void CRetryScene::ReleaseResource() {
 }
 
 s32 CRetryScene::func_v2() {
-    UnkStruct_020b4da4 *v1 = &data_020b4da4;
+    UnkStruct_0201c520 *v1 = &data_020b4da4;
     s32 v2;
 
     v1->func_0201d5b4();

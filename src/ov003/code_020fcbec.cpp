@@ -110,3 +110,5 @@ void CCaptureIntrusionState::func_ov003_020fcd44(s32 a1) {
     mUnk_08 = 0;
     mUnk_0c = a1;
 }
+
+CCaptureIntrusionState data_ov003_021227ec;

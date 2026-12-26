@@ -8,12 +8,12 @@
 #include "main/code_0201d73c.h"
 #include "main/code_02022000.h"
 
-s32 UnkStruct_020b4da4::func_0201d5ac() {
+s32 UnkStruct_0201c520::func_0201d5ac() {
     return mUnk_8b0;
 }
 
-void UnkStruct_020b4da4::func_0201d5b4() {
-    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) this;
+void UnkStruct_0201c520::func_0201d5b4() {
+    UnkStruct_0201c520 *v0 = this;
     s32 v1;
     s32 v2;
     UnkStruct_020b617c *v3;
@@ -50,11 +50,11 @@ void UnkStruct_020b4da4::func_0201d5b4() {
                 break;
         }
     }
-    func_0201dcc0((struct Unk02006d08_2 *) v0);
+    func_0201dcc0(v0);
 }
 
-void UnkStruct_020b4da4::func_0201d6b4() {
-    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) this;
+void UnkStruct_0201c520::func_0201d6b4() {
+    UnkStruct_0201c520 *v0 = this;
     COBJText *v1;
 
     if (v0->mUnk_3d4 == 0) {
@@ -66,13 +66,13 @@ void UnkStruct_020b4da4::func_0201d6b4() {
     v1->func_v10(0);
 }
 
-void UnkStruct_020b4da4::func_0201d6f4() {
+void UnkStruct_0201c520::func_0201d6f4() {
     func_020089d8((struct Unk02007b08 *) &mUnk_98[0]);
     func_020089d8((struct Unk02007b08 *) &mUnk_98[1]);
     func_020089d8((struct Unk02007b08 *) &mUnk_98[2]);
 }
 
-void UnkStruct_020b4da4::func_0201d718() {
+void UnkStruct_0201c520::func_0201d718() {
     func_020089e4(&mUnk_98[0]);
     func_020089e4(&mUnk_98[1]);
     func_020089e4(&mUnk_98[2]);

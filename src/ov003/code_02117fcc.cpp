@@ -52,7 +52,7 @@
 #include "ov002/code_020e2f54.h"
 
 void CSkyGameScene::func_v7(s32 a1) {
-    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
+    data_020b4da4.func_0201d6b4();
     if (mUnk_14 != 0) {
         mUnk_14->func_v4();
     }

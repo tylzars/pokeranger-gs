@@ -548,7 +548,7 @@ s32 func_ov003_020ec7c4(struct Unkov003_020ec748X *a0) {
 
 s32 func_ov003_020ec814(struct Unkov003_020ead48 *a0) {
     CActor *v1;
-    struct Unkov003_0211e230 *v2;
+    struct Unkov003_020e45d8 *v2;
     struct Unkov003_020ec814 *v3;
     s32 v4;
 

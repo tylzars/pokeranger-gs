@@ -46,50 +46,40 @@ struct Unkov027_020d7df8 *func_ov027_020d7df8(Unkov027_020d7df8 *a0) {
     return a0;
 }
 
-struct Unkov027_020d7e38 {
-    /* 00 */ struct Unk02062598 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x1];
-    /* 0e */ u16 mUnk_0e;
-};
-
 s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
 struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
                                                      {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 
 s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
-    Unkov027_020d7e38 *a0 = (Unkov027_020d7e38 *) this;
-    switch (a0->mUnk_0c) {
+    switch (mUnk_0c) {
         case 0:
-            a0->mUnk_0c = 1;
+            mUnk_0c = 1;
             func_ov027_020d1600();
             break;
         case 1:
-            if (func_ov027_020d08a4((u8 *) a0->mUnk_08, (void (*)(s32)) func_ov027_020d7f98, a0->mUnk_04) == 0) {
-                a0->mUnk_0c = 0x19;
+            if (func_ov027_020d08a4((u8 *) mUnk_08, (void (*)(s32)) func_ov027_020d7f98, (u32) mUnk_04) == 0) {
+                mUnk_0c = 0x19;
             } else {
-                a0->mUnk_0c = 3;
-                a0->mUnk_0e = 0x1e;
+                mUnk_0c = 3;
+                mUnk_0e = 0x1e;
             }
             break;
         case 3:
             if (data_ov027_020eacbc.mUnk_00 != 1 && data_ov027_020eacbc.mUnk_00 != 2) {
                 break;
             }
-            a0->mUnk_0c = 4;
+            mUnk_0c = 4;
         case 4:
             if ((u32) (data_ov027_020eacbc.mUnk_00 - 2) <= 1) {
-                ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
-                a0->mUnk_0c = 0x19;
-            } else if (data_ov027_020eacbc.mUnk_00 == 5 || --a0->mUnk_0e == 0) {
-                a0->mUnk_0c = 0x19;
+                ((CRangerNetScene *) mUnk_00)->func_ov027_020db608(0xd7, 0);
+                mUnk_0c = 0x19;
+            } else if (data_ov027_020eacbc.mUnk_00 == 5 || --mUnk_0e == 0) {
+                mUnk_0c = 0x19;
             }
             break;
         case 0x19:
             func_ov027_020d07e8();
-            a0->mUnk_0c = 0x18;
+            mUnk_0c = 0x18;
             break;
         case 0x18:
             switch (data_ov027_020eacbc.mUnk_00) {
@@ -97,7 +87,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
                 case 5:
                 case 6:
                     func_ov027_020d1654();
-                    a0->mUnk_0c = 0x1a;
+                    mUnk_0c = 0x1a;
                     break;
             }
             break;

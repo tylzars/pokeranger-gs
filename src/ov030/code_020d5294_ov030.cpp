@@ -44,11 +44,11 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
     func_0200b0dc(&a0->mUnk_cd4, v3 + 2);
     func_0200b0dc(a0->mUnk_cf0, v3 + 3);
     DC_StoreAll();
-    func_0200ac1c((struct Unk0200ac1c *) (&a0->mUnk_cd4), 0, 0, a1, 0);
+    func_0200ac1c((struct UnkStruct_0200ab40 *) (&a0->mUnk_cd4), 0, 0, a1, 0);
     func_0200abe0(&a0->mUnk_cd4);
     a0->mUnk_cbc = a0->mUnk_cc8 = a2;
     a0->mUnk_c40 = &a0->mUnk_cd4;
-    func_0200b874((struct Unk0200b874 *) (&a0->mUnk_c40), 0);
+    func_0200b874((struct CG2DCell *) (&a0->mUnk_c40), 0);
     a0->mUnk_cc0 = 3;
 }
 

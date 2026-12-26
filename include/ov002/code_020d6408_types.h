@@ -1168,6 +1168,7 @@ struct Unk020f88acC;
 
 class UnkStruct_020f80d0 {
 public:
+    UnkStruct_020f80d0();
     BOOL func_ov002_020f80d0(const struct Unk020f88acC *a, s32 b, s32 c, Unk020031ac *d, Unk020031ac *e, s32 *f);
     void func_ov002_020f8558();
     s32 func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a2, struct Unkov002_020f83c4C *a3);

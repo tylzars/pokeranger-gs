@@ -75,9 +75,9 @@ s32 func_ov028_020d2854(Unkov028_020d2854 *a0, s32 a1) {
 }
 
 s32 func_ov028_020d28c0(s32 a0, s32 a1) {
-    __typeof__(data_020aa19c) *gp;
+    CTouchPanel *gp;
 
-    gp = &data_020aa19c;
+    gp = &data_020aa19c.mUnk_00;
     if ((u16) (data_020aa0f4.mUnk_06 & a1) != 0) {
         data_020b617c.func_0202208c(0xe6);
         return 1;
@@ -185,9 +185,9 @@ void func_ov028_020d2a8c(Unkov028_020d29d4Z *a0) {
 }
 
 s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0) {
-    __typeof__(data_020aa19c) *gp;
+    CTouchPanel *gp;
 
-    gp = &data_020aa19c;
+    gp = &data_020aa19c.mUnk_00;
     a0->mUnk_668 = a0->mUnk_668 + 1;
     if ((u16) (data_020aa0f4.mUnk_04 & 0x2fff) != 0) {
         a0->mUnk_668 = 0;

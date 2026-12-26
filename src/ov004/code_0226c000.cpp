@@ -1,5 +1,5 @@
-#include "types.h"
 #include "ov004/code_0226c000.h"
+#include "types.h"
 #include "main/code_02000b98.h"
 #include "code_020d0ddc.h"
 #include "ov004/code_02298698.h"
@@ -40,3 +40,6 @@ s32 func_ov004_0226c040(void *a0) {
                         (void (*)(u32, void *, u32)) func_ov004_0226c1c0);
     return v2;
 }
+
+Unkov004_0226c034 data_ov004_022b32c4;
+CHeap data_ov004_022b32b8;

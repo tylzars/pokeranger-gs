@@ -362,3 +362,5 @@ struct Unkov003_02109db8_3 {
     /* 2c0 */ u8 mUnk_2c0[0x7c];
     /* 33c */ struct Unkov003_0210bee0_3 mUnk_33c;
 };
+
+CSkyShotObjectManage data_ov003_02126420;

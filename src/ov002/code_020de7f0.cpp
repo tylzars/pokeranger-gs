@@ -143,10 +143,10 @@ void CFieldTargetClearState::func_ov002_020deab0(s32 a1, s32 a2) {
     if (mUnk_54 == 1) {
         v2 = 0x1a;
     } else {
-        func_0201df04((UnkStruct_020b4da4 *) v1, 0, func_ov002_020de514(mUnk_78[0]));
+        func_0201df04((UnkStruct_0201c520 *) v1, 0, func_ov002_020de514(mUnk_78[0]));
         v2 = 0x19;
     }
-    func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x100010e, v2, 0, 1, 0, 1, 1, 0);
+    func_0201cccc(v1, (struct Unk02026704Y *) 0x100010e, v2, 0, 1, 0, 1, 1, 0);
     ks = 0x1e;
     ks += mUnk_74 * 0x3c;
     mUnk_350.mUnk_0a = ks;

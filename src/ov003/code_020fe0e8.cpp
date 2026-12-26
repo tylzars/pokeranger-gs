@@ -128,7 +128,7 @@ s32 func_ov003_020fe2a4(void) {
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
-    Unkov003_0211e230 *v1 = data_ov003_0211e230;
+    Unkov003_020e45d8 *v1 = data_ov003_0211e230;
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -162,7 +162,7 @@ s32 func_ov003_020fe354(s32 *a0) {
 s32 func_ov003_020fe370(void) {
     CCapturePlayer *v3;
     s32 v1;
-    Unkov003_0211e230 *v2;
+    Unkov003_020e45d8 *v2;
 
     v1 = 0;
     v2 = data_ov003_0211e230;

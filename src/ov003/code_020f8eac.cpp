@@ -100,7 +100,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     func_0200b0dc((void *) this, 0x254b);
     func_0200b0dc((void *) &mUnk_00.mUnk_1c, 0x254c);
     DC_StoreAll();
-    func_0200ac1c((Unk0200ac1c *) this, 0, 0, 0x4000, 0);
+    func_0200ac1c((UnkStruct_0200ab40 *) this, 0, 0, 0x4000, 0);
     v1 = (Unkov003_020f8eacS **) data_020b99f8;
     v2 = ((UnkStruct_020422a4 *) v1)->vfunc_74();
     v3 = 7;
@@ -108,7 +108,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     v5 = 0xe0;
     for (; v3 >= 0; v3--) {
         if (v3 != v2 && v3 != v2 + 4) {
-            func_0200aca8((Unk0200aca8Z *) this, 0, v5, v4, 0x20);
+            func_0200aca8((UnkStruct_0200ab40 *) this, 0, v5, v4, 0x20);
             v4 -= 0x20;
         }
         v5 -= 0x20;
@@ -116,9 +116,9 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     func_0200abe0((void *) this);
     func_0200abec((s32) this);
     for (v7 = 0; v7 < 3; v7++) {
-        func_0200b29c((Unk0200b29cZ *) &mUnk_78[v7]);
-        mUnk_78[v7].mUnk_00 = (Unk0200ad34 *) this;
-        func_0200b874((Unk0200b874 *) &mUnk_78[v7], 0);
+        func_0200b29c((CG2DCell *) &mUnk_78[v7]);
+        mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;
+        func_0200b874((CG2DCell *) &mUnk_78[v7], 0);
     }
     v10 = &mUnk_210;
     v10->func_v2(3);
@@ -190,8 +190,8 @@ s32 Unkov003_020f8eacT::func_ov003_020f928c() {
     return 3;
 }
 
-struct Unk0200b874 *Unkov003_020f8eacT::func_ov003_020f9294(s32 a1) {
-    return (Unk0200b874 *) &mUnk_78[a1];
+CG2DCell *Unkov003_020f8eacT::func_ov003_020f9294(s32 a1) {
+    return (CG2DCell *) &mUnk_78[a1];
 }
 
 extern u8 data_ov003_0211c1b0[];
@@ -399,7 +399,7 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
         case 7:
             a0->mUnk_06 = a0->mUnk_06 + 1;
             if (a0->mUnk_06 > 9) {
-                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 0, (s32) 8, (s32) 2);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 8, 2);
                 a0->mUnk_04 = 8;
                 a0->mUnk_06 = 0;
             }

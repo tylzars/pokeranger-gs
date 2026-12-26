@@ -364,7 +364,7 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
                             0x600 | (a0->mUnk_b0 << 2);
             break;
     }
-    a0->mUnk_b0 = a0->mUnk_b0 + (func_0200d2f8((struct Unk0200ac1c *) &b0.mUnk_04) + 0x3fff >> 0xe);
+    a0->mUnk_b0 = a0->mUnk_b0 + (func_0200d2f8(&b0.mUnk_04) + 0x3fff >> 0xe);
     a1 &= 3;
     b0.mUnk_00 = a1 | (a3 << 2);
     b0.func_0200a910(0, 0, 0);

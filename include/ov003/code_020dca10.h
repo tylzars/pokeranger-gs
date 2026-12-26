@@ -11,8 +11,8 @@ struct Unkov003_020dcb38;
 struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
     ~Unkov003_020dcb38();
-    /* 0 */ void *mUnk_00;
-    /* 4 */ void *mUnk_04;
+    /* 0 */ struct Unkov003_020db71cB *mUnk_00;
+    /* 4 */ struct Unkov003_020da39cB *mUnk_04;
 };
 
 class CCaptureLineParticle : public CActor {

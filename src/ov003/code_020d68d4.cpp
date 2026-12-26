@@ -54,7 +54,7 @@ struct Unkov003_020d6958V {
 };
 
 void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
-    CCaptureUpperNormalScreen *a0 = (CCaptureUpperNormalScreen *) p;
+    CCaptureUpperNormalScreen *a0 = p;
     s32 v1;
     void *v3;
     s32 v5;
@@ -133,7 +133,7 @@ void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
         v3 = a0->mUnk_24c0[v2];
         if (v3 != 0xffff) {
             func_02016750((Unk02016750 *) &a0->mUnk_08, 1, v1->mUnk_18,
-                          func_0200918c((void *) v4, (Unk02026704Y *) 0x100010c,
+                          func_0200918c(v4, (Unk02026704Y *) 0x100010c,
                                         ((Unkov002_02117438 *) func_0205f25c(&data_020bd37c, v3))->mUnk_2e),
                           0x20, 1, 1, 1, 1);
         }
@@ -254,11 +254,12 @@ s32 func_ov003_020d6da4(Unkov003_020d6da4W *w) {
         if (!isBusy020d6da4(*(Unkov003_020d6da4V **) &data_020aa2d4)) {
             for (v3 = 0; v3 < 4; v3++) {
                 if (a0->mUnk_24c0[v3] != 0xffff) {
-                    func_0200ac1c((Unk0200ac1c *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_70, 0);
-                    func_0200aca8((Unk0200aca8Z *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
-                    func_0200aca8((Unk0200aca8Z *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
-                    func_0200aca8((Unk0200aca8Z *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
-                    func_0200ac1c((Unk0200ac1c *) a0->mUnk_2440[v3 + 4], 1, 0, a0->mUnk_2440[v3 + 4]->mUnk_70, 0);
+                    func_0200ac1c((UnkStruct_0200ab40 *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_70, 0);
+                    func_0200aca8((UnkStruct_0200ab40 *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    func_0200aca8((UnkStruct_0200ab40 *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    func_0200aca8((UnkStruct_0200ab40 *) a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    func_0200ac1c((UnkStruct_0200ab40 *) a0->mUnk_2440[v3 + 4], 1, 0, a0->mUnk_2440[v3 + 4]->mUnk_70,
+                                  0);
                     ((UnkStruct_02016094 *) a0->mUnk_08)
                         ->func_02016f68(1, v3 + 0x27, (Unk02018cb0Z *) a0->mUnk_2440[v3 + 4], 0);
                 }

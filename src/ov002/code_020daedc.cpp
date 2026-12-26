@@ -368,7 +368,7 @@ void CFieldNormalState::func_v0(CFieldContext *a1) {
     CFieldNormalStateBase::func_v0(a1);
     a1->mUnk_1f64 = 0xffefcfff;
     a1->mUnk_21bc = 2;
-    ((UnkStruct_02001d9c *) (((s32) &data_020aa19c)))->func_02001854(8);
+    data_020aa19c.mUnk_00.func_02001854(8);
     data_020b6468.mUnk_7ec = 1;
 }
 
@@ -580,3 +580,5 @@ s32 IFieldTouchInputListener::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 CFieldNormalState::~CFieldNormalState() {}
+
+CFieldNormalState data_ov002_02126158;

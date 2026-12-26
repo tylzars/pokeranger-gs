@@ -31,6 +31,7 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
+#include "ov002/code_020d6408_types.h"
 
 extern u8 data_ov002_02124614[];
 extern u8 data_ov002_02124620[];
@@ -274,3 +275,5 @@ extern u8 data_ov002_02120e2c[];
 extern u8 data_ov002_021246a0[];
 extern u8 data_ov002_02124710[];
 s32 func_ov002_020f63c8(...);
+
+UnkStruct_02105938 data_ov002_02129940;

@@ -75,16 +75,16 @@ s32 CNCLRFile::func_v2() {
     return 0;
 }
 
-s32 func_0200d3f4(struct Unk0200d3f4 *a0) {
+s32 func_0200d3f4(CNCLRFile *a0) {
     struct Unk0200d3f4B *v1;
 
-    v1 = a0->mUnk_18;
+    v1 = (struct Unk0200d3f4B *) a0->mUnk_18;
     return v1 ? v1->mUnk_0c : 0;
 }
 
-s32 func_0200d408(struct Unk0200d3f4 *a0) {
+s32 func_0200d408(CNCLRFile *a0) {
     struct Unk0200d3f4B *v1;
 
-    v1 = a0->mUnk_18;
+    v1 = (struct Unk0200d3f4B *) a0->mUnk_18;
     return v1 ? v1->mUnk_08 : 0;
 }

@@ -568,7 +568,7 @@ void CTouchPanel::func_v2() {
     a0->mUnk_06 = a0->mUnk_0a;
 }
 
-void UnkStruct_02001d9c::func_02001854(s32 a1) {
+void CTouchPanel::func_02001854(s32 a1) {
     func_02001798_inline((Unk02001798A *) &mUnk_04);
     func_02001798_inline((Unk02001798A *) &mUnk_08);
     mUnk_0c = 0;

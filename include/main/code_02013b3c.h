@@ -135,6 +135,11 @@ struct Unk02015534 {
     /* ee */ u16 mUnk_ee;
 };
 
+struct Unk0201a8c8B {
+    /* 00 */ u8 pad_00[0x2c];
+    /* 2c */ s32 mUnk_2c;
+};
+
 class CMenuComponent {
 public:
     CMenuComponent();
@@ -325,7 +330,6 @@ struct Unk02015bfcB {
     /* 10 */ u16 mUnk_10;
 };
 
-struct Unk0200ac1c;
 struct Unk02018cb0Z;
 void *operator new(unsigned long a);
 void func_0200119c(void *a);

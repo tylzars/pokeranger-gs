@@ -9,9 +9,7 @@ struct Unk02018320;
 struct Unk02018320B;
 struct Unk02019e3c;
 struct Unk0201a5f8;
-struct Unk0204d278;
 struct Unk0204d278B;
-struct Unk0204d88c;
 struct Unk0204e640;
 class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
@@ -33,30 +31,9 @@ struct Unk02019e3c {
     /* 60 */ struct Unk01ff8050B ***mUnk_60;
 };
 
-struct Unk0204d278 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ UnkStruct_020422a4 *mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ struct Unk0201a5f8 *mUnk_0c[4];
-    /* 01c */ struct Unk0201a5f8 *mUnk_1c[4];
-    /* 02c */ struct Unk0204d88c *mUnk_2c[4];
-    /* 03c */ struct Unk0201a5f8 *mUnk_3c[152];
-    /* 29c */ struct Unk0204d278B *mUnk_29c;
-    /* 2a0 */ u8 pad_2a0[0x58];
-    /* 2f8 */ s32 mUnk_2f8;
-};
-
 struct Unk0204d278B {
     /* 0000 */ u8 pad_00[0x22d0];
     /* 22d0 */ s32 mUnk_22d0;
-};
-
-struct Unk0204d88c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
 };
 
 struct Unk0204e640 {

@@ -33,4 +33,4 @@ struct Unk02056878B {
     /* 271 */ u8 mUnk_271;
 };
 
-extern struct Unk020b7c7c data_020bd2c4;
+extern class UnkStruct_020bd2c4 data_020bd2c4;

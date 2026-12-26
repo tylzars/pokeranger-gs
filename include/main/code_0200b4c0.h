@@ -7,15 +7,10 @@
 #include "code_020697b0.h"
 
 struct Unk0200ad34B;
-struct Unk0200b2c0;
-struct CG2DCell;
 struct Unk0200b300B;
 struct Unk0200b4c0B;
-struct Unk0200b874;
-struct Unk0200b888;
-struct Unk0200b888B;
 struct Unk0200b91c;
-struct Unk0200b95c;
+struct CG2DCell;
 struct Unk0200baf8;
 struct Unk0200baf8B;
 struct Unk0200bb78Y;
@@ -58,16 +53,6 @@ struct Unk0200b4c0B {
     /* 1e */ s16 mUnk_1e;
 };
 
-struct Unk0200b874 {
-    /* 00 */ struct Unkov030_020d5294B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x70];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
-};
-
 struct Unk0206a478 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -100,30 +85,6 @@ struct Unk0206a438 {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ struct Unk0206a524 mUnk_3c;
-};
-
-struct Unk0200b888 {
-    /* 00 */ struct Unk0200b888B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk0206a438 mUnk_10;
-    /* 60 */ u8 pad_60[0xc];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x18];
-};
-
-struct Unk0200b888B {
-    /* 00 */ u8 pad_00[0x50];
-    /* 50 */ NNSG2dCellDataBank *mUnk_50;
-    /* 54 */ u8 pad_54[0x18];
-    /* 6c */ AnimBank *mUnk_6c;
-};
-
-struct Unk0200b95c {
-    /* 00 */ u8 pad_00[0x6b];
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ u8 pad_6c[0x1c];
 };
 
 struct Unk0200baf8 {
@@ -275,11 +236,11 @@ void DC_StoreRange(const void *, u32);
 }
 #endif
 
-s32 func_0200b874(struct Unk0200b874 *a0, s32 a1);
-s32 func_0200b888(struct Unk0200b888 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0200b8f8(struct Unk0200b2c0 *a0);
+s32 func_0200b874(struct CG2DCell *a0, s32 a1);
+s32 func_0200b888(struct CG2DCell *a0, s32 a1, s32 a2, s32 a3);
+s32 func_0200b8f8(struct CG2DCell *a0);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
-s32 func_0200b95c(struct Unk0200b95c *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
+s32 func_0200b95c(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
 void func_0200b9f8(struct Unk0200b91c *a0, s32 a1);

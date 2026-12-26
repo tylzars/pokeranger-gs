@@ -20,6 +20,7 @@
 #include "main/code_02004398.h"
 #include "main/code_0200910c.h"
 #include "main/code_02062d28.h"
+#include "ov002/code_02120384.h"
 
 struct Unk02022d24Y_2;
 struct CFieldContext;
@@ -49,7 +50,6 @@ struct Unkov002_020d5f14T {
     /* a4 */ struct Unkov002_020d5f14U *mUnk_a4;
 };
 
-extern s32 data_ov002_02129918;
 s32 func_02021d3c(...);
 
 static inline s32 conv020d5f14(s32 v) {
@@ -102,7 +102,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
 
     v1 = p1->mUnk_a4;
     v2 = 0;
-    data_ov002_02129918 = v2;
+    data_ov002_02129918.mUnk_00 = v2;
     data_ov002_02129914.mUnk_00 = v2;
     data_ov002_0212991c.mUnk_00 = v2;
     v3 = mUnk_22b8;

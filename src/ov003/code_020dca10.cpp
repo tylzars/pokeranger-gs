@@ -275,8 +275,8 @@ void CCapturePichuSupportBigIcon::func_v7() {
 }
 
 Unkov003_020dcb38::Unkov003_020dcb38() {
-    mUnk_00 = (u8 *) data_ov003_021195e8;
-    mUnk_04 = (u8 *) data_ov003_021195e0;
+    mUnk_00 = (struct Unkov003_020db71cB *) data_ov003_021195e8;
+    mUnk_04 = (struct Unkov003_020da39cB *) data_ov003_021195e0;
 }
 
 Unkov003_020dcb38::~Unkov003_020dcb38() {}
@@ -488,3 +488,5 @@ void func_ov003_020dd34c(Unkov003_020dd34cX *a0, s32 a1) {
         a0->mUnk_23d = 0;
     }
 }
+
+Unkov003_020dcb38 data_ov003_0211e538;

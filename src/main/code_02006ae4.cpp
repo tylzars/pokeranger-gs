@@ -189,7 +189,7 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     if (a1 >= v17->mUnk_10) {
         return;
     }
-    struct Unk02009008 *fonts = &data_020aa750;
+    struct Unk02008f0c *fonts = &data_020aa750;
     if (func_02009008(fonts, a12) < 2) {
         v17->mUnk_08[a1].mUnk_38 = 0;
     } else {

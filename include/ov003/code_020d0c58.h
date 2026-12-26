@@ -372,7 +372,7 @@ struct Unkov003_020f7b88B {
     /* 0 */ struct Unkov003_020f7b88C mUnk_00[1];
 };
 
-extern u8 data_ov003_0211e558[];
+extern struct Unkov003_020e45d8 data_ov003_0211e558;
 extern class CCapturePokemonManage data_ov003_02122174;
 
 void *func_ov003_020d0fc4(void);

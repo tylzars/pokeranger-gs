@@ -406,7 +406,7 @@ void CSkyContext::func_v5() {
     func_ov003_021156d8((s32) &mUnk_1f70);
     ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02058584();
     func_02057ad0();
-    func_02056808((s32) &data_020bd2c4);
+    data_020bd2c4.func_02056808();
     func_ov003_02105708((s32) &mUnk_1fd0);
     data_020b6468.func_02023108();
     mUnk_2228->func_ov003_0211621c();

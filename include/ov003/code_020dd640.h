@@ -224,7 +224,7 @@ public:
     /* 44b8 */ u8 mUnk_44b8;
     /* 44b9 */ u8 pad_44b9[0x3];
     /* 44bc */ struct CPlayerGauge *mUnk_44bc;
-    /* 44c0 */ struct Unkov003_0211e230 *mUnk_44c0;
+    /* 44c0 */ struct Unkov003_020e45d8 *mUnk_44c0;
     /* 44c4 */ u8 pad_44c4[0x4];
     /* 44c8 */ CCaptureContext *mUnk_44c8;
 };

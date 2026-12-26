@@ -1,5 +1,6 @@
 #pragma once
 
+struct UnkStruct_0200ab40;
 #include "types.h"
 #include "main/code_020179ac.h"
 #include "ov027/code_020df994.h"
@@ -118,6 +119,8 @@ public:
     /* 4 */ void *mUnk_04;
     /* 8 */ void *mUnk_08;
     /* c */ u8 mUnk_0c;
+    /* d */ u8 pad_0d;
+    /* e */ u16 mUnk_0e;
 };
 
 struct Unkov027_020d8090Z {
@@ -294,7 +297,6 @@ public:
 struct Unk02062598;
 struct Unk02016900;
 struct Unk020b617c;
-struct Unk0200ac1c;
 
 class UnkStruct_ov027_020e8268 {
 public:
@@ -330,7 +332,7 @@ public:
 
     /* 00 */ struct Unk02016900 *mUnk_00;
     /* 04 */ struct Unk020b617c *mUnk_04;
-    /* 08 */ struct Unk0200ac1c *mUnk_08;
+    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
 };
 
 class CRangerNetScene : public CMultiPlayMenuScene {

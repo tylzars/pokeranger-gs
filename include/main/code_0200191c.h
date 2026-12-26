@@ -178,6 +178,8 @@ public:
     virtual ~CTouchPanel();
     virtual void func_v2();
     virtual s32 func_v3(struct Unk02001994X *a1) = 0;
+    void func_02001854(s32 a1);
+    void func_02001ab8();
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -285,6 +287,9 @@ public:
 struct UnkStruct_02001c9c {
     UnkStruct_02001c9c();
     ~UnkStruct_02001c9c();
+    struct Unk02001d9c *func_02001d9c();
+    void func_02001d10(s32 a1);
+    void func_02001d64();
 
     /* 000 */ CTouchPanelDirect mUnk_00;
     /* 094 */ CTouchPanelEmulator mUnk_94;

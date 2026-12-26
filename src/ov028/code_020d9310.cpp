@@ -80,7 +80,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
             break;
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
-                UnkStruct_020b4da4 *v1 = &data_020b4da4;
+                UnkStruct_0201c520 *v1 = &data_020b4da4;
                 if (v1->func_0201ceac() == 0 && v1->func_0201cfa4() == 0) {
                     if (v1->func_0201d5ac() == 1) {
                         mUnk_2e0 = 1;

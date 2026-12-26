@@ -816,3 +816,5 @@ void func_ov025_020d18c8(Unkov025_020d18c8Z *a0) {
     v15 += Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9);
     Unk020d18c8_SetPosition(a0, v14, v15);
 }
+
+CDoubleScreenObjectManage data_ov025_020d2f1c;

@@ -221,9 +221,9 @@ void CReleaseScene::LoadResource() {
     func_ov002_0211734c();
     func_ov002_02117a58();
     if (mUnk_1c > 0) {
-        func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 1, 0, 1, 0, 0, 1, 0);
+        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
-        func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 3, 0, 1, 0, 0, 1, 0);
+        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
     v3 = 0;
     do {

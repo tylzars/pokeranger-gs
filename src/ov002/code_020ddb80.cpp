@@ -373,7 +373,7 @@ void CFieldTargetClearState::func_ov002_020de528() {
     v3 = (s32) func_02024c78((s32) v1, (s32) 0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (CActor *) func_0202a30c((struct Unk0202a30cZ *) &v1->mUnk_4e8);
+        v6 = (CActor *) func_0202a30c((UnkStruct_02029a00 *) &v1->mUnk_4e8);
         func_02010668((void *) v6, (void *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
@@ -481,8 +481,8 @@ void CFieldTargetClearState::func_ov002_020de71c() {
     for (v5 = 0; v5 < 0xa; v5++) {
         if (v4 == data_ov002_0211fa60[v5].mUnk_00) {
             v6 = data_ov002_0211fa60[v5].mUnk_02;
-            func_0202a130((struct Unk0202a34c *) &data_020b6468.mUnk_4e8, v6);
-            func_0202a160((struct Unk0202a34c *) &data_020b6468.mUnk_4e8, v6 + 1);
+            func_0202a130((UnkStruct_02029a00 *) &data_020b6468.mUnk_4e8, v6);
+            func_0202a160((UnkStruct_02029a00 *) &data_020b6468.mUnk_4e8, v6 + 1);
         }
     }
 }

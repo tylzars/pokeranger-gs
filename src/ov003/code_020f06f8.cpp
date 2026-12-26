@@ -418,7 +418,7 @@ void func_ov003_020f0a7c(Unk020108b8_2 *a0, s32 a1) {
     Unkov003_020f8084B *v2;
     struct Unkov003_020f1a0c *v3;
 
-    if (!(Unkov003_0211e230 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
+    if (!(Unkov003_020e45d8 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
         a0->mUnk_148.mUnk_18 = 0x1000;
         a0->mUnk_148.mUnk_1c = 0x1000;
         a0->mUnk_13c = 0x1f;

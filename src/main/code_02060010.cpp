@@ -210,12 +210,12 @@ void func_0206063c(s32 a0) {}
 
 void UnkStruct_020601cc::func_02060640() {
     struct Unk0206084cZ *a0 = (struct Unk0206084cZ *) this;
-    a0->mUnk_08 = (struct Unk0200ac1c *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0x143a, 0x1439, 0x143b,
-                                                       0x143c, 1, 1);
-    a0->mUnk_0c =
-        (struct Unk0200ac1c *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
-    a0->mUnk_10 =
-        (struct Unk0200ac1c *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
+    a0->mUnk_08 = (struct UnkStruct_0200ab40 *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0x143a, 0x1439,
+                                                              0x143b, 0x143c, 1, 1);
+    a0->mUnk_0c = (struct UnkStruct_0200ab40 *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xe02, 0xe01,
+                                                              0xe03, 0xe04, 2, 1);
+    a0->mUnk_10 = (struct UnkStruct_0200ab40 *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xe4a, 0xe49,
+                                                              0xe4b, 0xe4c, 2, 1);
     func_02016f68((struct Unk02016c84Y *) a0->mUnk_00, 1, 0xe, a0->mUnk_08, 0);
     func_02016f68((struct Unk02016c84Y *) a0->mUnk_00, 1, 0xd, a0->mUnk_0c, 0);
     func_02016f68((struct Unk02016c84Y *) a0->mUnk_00, 1, 0xc, a0->mUnk_10, 0);

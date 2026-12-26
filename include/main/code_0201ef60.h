@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0201e4f0;
+struct UnkStruct_0201e44c;
 
-void func_0201ef60(Unk0201e4f0 *a0);
+void func_0201ef60(UnkStruct_0201e44c *a0);

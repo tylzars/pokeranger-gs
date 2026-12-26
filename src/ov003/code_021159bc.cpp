@@ -432,3 +432,5 @@ void Unkov003_0211644c::func_ov003_021165e8(s32 a1, R02104bf0 a2, s32 a3, s32 a4
     mUnk_25c = 2;
     mUnk_260 = 0;
 }
+
+Unkov003_0211617c data_ov003_0212653c;

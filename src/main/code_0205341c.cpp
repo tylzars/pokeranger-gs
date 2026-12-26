@@ -22,6 +22,7 @@
 #include "main/code_02055370.h"
 #include "unk_virtuals.h"
 #include "main/code_02052d68.h"
+#include "main/code_0205f000.h"
 
 void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
     s32 v1;
@@ -32,7 +33,7 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
 
     mUnk_180 = a1;
     mUnk_0f = 0;
-    mUnk_184 = (struct Unk02055da8C *) func_020567c0((s32) &data_020bd2c4, mUnk_180->mUnk_06);
+    mUnk_184 = (struct Unk02055da8C *) data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
     for (v1 = 0; v1 < mUnk_18c; v1++) {
         func_02010668((void *) &mUnk_198[v1], 0, 0);
         func_02056878((struct Unk02056878B *) &mUnk_198[v1], (struct Unk02056878 *) mUnk_184);
@@ -108,7 +109,7 @@ s32 CPokemonSkill::func_02053768(s32 a1) {
     if (!v1) {
         return 0;
     }
-    v2 = (struct Unk02055da8C *) func_020567c0((s32) (&data_020bd2c4), v1->mUnk_06);
+    v2 = (struct Unk02055da8C *) data_020bd2c4.func_020567c0(v1->mUnk_06);
     if (!v2) {
         return 0;
     }

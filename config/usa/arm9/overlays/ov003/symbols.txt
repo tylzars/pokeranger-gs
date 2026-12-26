@@ -1040,7 +1040,7 @@ _ZN22CCaptureIntrusionState19func_ov003_020fcd54EP15CCaptureContextiP21CCaptureC
 _ZN22CCaptureIntrusionState7func_v2Ev kind:function(arm,size=0x1c) addr:0x020fd1d0
 _ZN22CCaptureIntrusionState7func_v3Ev kind:function(arm,size=0x54) addr:0x020fd1ec
 _Z19func_ov003_020fd240P17Unkov003_020fd240 kind:function(arm,size=0x20) addr:0x020fd240
-_Z19func_ov003_020fd260P17Unkov003_020fd260P18Unkov003_020f8eacTiP11Unk0200b87411Unk020031acS5_ kind:function(arm,size=0x54) addr:0x020fd260
+_Z19func_ov003_020fd260P17Unkov003_020fd260P18Unkov003_020f8eacTiP8CG2DCell11Unk020031acS5_ kind:function(arm,size=0x54) addr:0x020fd260
 _Z19func_ov003_020fd2b4Pi kind:function(arm,size=0x14) addr:0x020fd2b4
 _Z19func_ov003_020fd2c8P19Unkov003_020fd260_2i kind:function(arm,size=0xa4) addr:0x020fd2c8
 _Z19func_ov003_020fd36cP19Unkov003_020fd260_2 kind:function(arm,size=0xe8) addr:0x020fd36c

@@ -40,7 +40,7 @@ struct Unkov026_020d7db0Z {
     /* 6 */ u8 mUnk_06;
 };
 
-extern struct Unk0202272c data_ov026_020e6d70;
+extern class UnkStruct_ov026_020e6d70 data_ov026_020e6d70;
 
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0);
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1);

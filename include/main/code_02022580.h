@@ -116,13 +116,8 @@ struct Unk02022610 {
 };
 
 struct Unk0202272c {
-    void func_ov026_020da420(s32 a1);
-    void func_ov026_020da414();
     void func_0204b884(s32 a1);
-    void *func_ov026_020da454(s32 a1);
     s32 func_0204b8c4(s32 a1, s32 a2);
-    void func_0204b820(s32 a1);
-    void func_0204b814();
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ struct Unk0202272cB *mUnk_18;
 };
@@ -364,7 +359,7 @@ public:
     /* 298 */ CActorManage mUnk_298;
     /* 2ac */ u16 mUnk_2ac;
     /* 2ae */ u16 mUnk_2ae;
-    /* 2b0 */ s32 mUnk_2b0[20];
+    /* 2b0 */ struct Unk01ff8050B **mUnk_2b0[20];
 };
 
 struct Unk02022c14B {

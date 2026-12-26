@@ -190,19 +190,16 @@ struct C6ee8 {
     u8 pad_00[0x41];
     u8 mUnk_41;
 };
-struct S6ee8 {
-    void *v;
-};
-typedef void (S6ee8::*Pmf6ee8)(A6ee8 *, B6ee8 *);
+typedef void (CEnvEffMassEmitter::*Pmf6ee8)(A6ee8 *, B6ee8 *);
 void CEnvEffMassEmitter::func_v29() {
     s32 v18;
-    struct S6ee8 *o = (struct S6ee8 *) this;
     B6ee8 *p = (B6ee8 *) mUnk_438;
     mUnk_41c = (struct Unk02037244X *) p;
     u8 *q = (u8 *) mUnk_428;
     mUnk_418 = (struct Unk020398bcC *) q;
     for (s32 i = 0; i < mUnk_3ec; i++) {
-        (o->*((Pmf6ee8 *) data_020a4238)[((C6ee8 *) q)->mUnk_41])(&((A6ee8 *) mUnk_418)[i], &((B6ee8 *) mUnk_41c)[i]);
+        (this->*((Pmf6ee8 *) data_020a4238)[((C6ee8 *) q)->mUnk_41])(&((A6ee8 *) mUnk_418)[i],
+                                                                     &((B6ee8 *) mUnk_41c)[i]);
         q += 0x80;
         p->mUnk_10 = -(MUL_FIXED12_ROUNDED(mUnk_254[0], p->mUnk_64) >> 12);
         p->mUnk_14 = -(MUL_FIXED12_ROUNDED(mUnk_268[0], p->mUnk_68) >> 12);

@@ -57,7 +57,7 @@ s32 CNANRFile::func_v2() {
 
     if (func_02069d64((NNSG2dBinaryFileHeader *) mUnk_0c, (s32 *) &mUnk_18) == 0) {
         v1 = 0;
-        mUnk_18 = v1;
+        mUnk_18 = 0;
     } else {
         v1 = 1;
     }

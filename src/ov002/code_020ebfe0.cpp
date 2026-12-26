@@ -392,7 +392,7 @@ struct Unkov002_020ec92cV {
 };
 
 void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
-    struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) func_02001d9c((s32) &data_020aa19c);
+    struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) data_020aa19c.func_02001d9c();
     s32 v3 = 0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0) {
         mUnk_1c = 1;

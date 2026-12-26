@@ -25,6 +25,7 @@
 #include "unk_virtuals.h"
 #include "ov026/code_020e606c.h"
 #include "gx_inlines.h"
+
 inline CCsv2BinData::~CCsv2BinData() {}
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
@@ -120,7 +121,7 @@ s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
     s32 v2;
     s32 v7;
 
-    v1 = (struct Unkov026_020d9b04X *) func_02001d9c((s32) &data_020aa19c);
+    v1 = (struct Unkov026_020d9b04X *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         v2 = v1->mUnk_06;
         v3 = 0;
@@ -240,7 +241,7 @@ s32 func_ov026_020d9d1c(s32 a0) {
     if (((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9dc4() == 0) {
         return 3;
     }
-    v1 = (struct Unkov026_020d9d1cZ *) func_02001d9c((s32) &data_020aa19c);
+    v1 = (struct Unkov026_020d9d1cZ *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         struct P9d1c pos;
         pos.x = v1->mUnk_04;
@@ -439,22 +440,17 @@ void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
     }
 }
 
-void func_ov026_020da410(u8 *a0) {}
+void UnkStruct_ov026_020e6d70::func_ov026_020da410() {}
 
-void Unk0202272c::func_ov026_020da414() {
+void UnkStruct_ov026_020e6d70::func_ov026_020da414() {
     func_02002150((struct Unk02002150Z *) this);
 }
 
-typedef s32 (*FN)(...);
-
-void Unk0202272c::func_ov026_020da420(s32 a1) {
-    FN **v1;
-
-    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v1)->func_v0(((u8 *) this), a1, 0, 0);
+void UnkStruct_ov026_020e6d70::func_ov026_020da420(s32 a1) {
+    data_020aa2d4->func_v0(this, a1, 0, 0);
 }
 
-void *Unk0202272c::func_ov026_020da454(s32 a1) {
+void *UnkStruct_ov026_020e6d70::func_ov026_020da454(s32 a1) {
     return func_02022754((struct Unk020bcf34 *) this, a1);
 }
 
@@ -468,3 +464,5 @@ void CMultiPlayDeokisisCheckScene::func_v21() {
     GX_SetVisiblePlane(0x12);
     GXS_SetVisiblePlane(0x1);
 }
+
+UnkStruct_ov026_020e6d70 data_ov026_020e6d70;

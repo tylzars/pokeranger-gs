@@ -5,7 +5,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_02062d28.h"
 
-void func_0201ef60(Unk0201e4f0 *a0) {
+void func_0201ef60(UnkStruct_0201e44c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -21,19 +21,19 @@ void func_0201ef60(Unk0201e4f0 *a0) {
     s32 v13;
 
     if (a0->mUnk_af0 == 0) {
-        v1 = a0->mUnk_100.mUnk_14 == 5;
+        v1 = a0->mUnk_10[2].mUnk_00.mUnk_14 == 5;
         if (v1 == 0) {
             return;
         }
-        v2 = a0->mUnk_100.mUnk_30 == 5;
+        v2 = a0->mUnk_10[2].mUnk_1c.mUnk_14 == 5;
         if (v2 == 0) {
             return;
         }
-        v3 = a0->mUnk_100.mUnk_4c == 5;
+        v3 = a0->mUnk_10[2].mUnk_38.mUnk_14 == 5;
         if (v3 == 0) {
             return;
         }
-        v4 = a0->mUnk_100.mUnk_68 == 5;
+        v4 = a0->mUnk_10[2].mUnk_54.mUnk_14 == 5;
         if (v4 == 0) {
             return;
         }
@@ -47,8 +47,8 @@ void func_0201ef60(Unk0201e4f0 *a0) {
             break;
         case 1:
             a0->mUnk_0c = a0->mUnk_0c + 1;
-            a0->mUnk_a84 = a0->mUnk_a84 + 0x4000;
-            a0->mUnk_a8c = a0->mUnk_a8c - 0x4000;
+            a0->mUnk_a70[2].mUnk_04 = a0->mUnk_a70[2].mUnk_04 + 0x4000;
+            a0->mUnk_a70[3].mUnk_04 = a0->mUnk_a70[3].mUnk_04 - 0x4000;
             v6 = a0->mUnk_0c;
             if (v6 != 8) {
                 return;
@@ -58,8 +58,8 @@ void func_0201ef60(Unk0201e4f0 *a0) {
             return;
         case 2:
             a0->mUnk_0c = a0->mUnk_0c + 1;
-            a0->mUnk_a70 = a0->mUnk_a70 - 0x20000;
-            a0->mUnk_a78 = a0->mUnk_a78 + 0x20000;
+            a0->mUnk_a70[0].mUnk_00 = a0->mUnk_a70[0].mUnk_00 - 0x20000;
+            a0->mUnk_a70[1].mUnk_00 = a0->mUnk_a70[1].mUnk_00 + 0x20000;
             v7 = a0->mUnk_0c;
             if (v7 != 8) {
                 return;
@@ -80,8 +80,8 @@ void func_0201ef60(Unk0201e4f0 *a0) {
             return;
         case 4:
             a0->mUnk_0c = a0->mUnk_0c + 1;
-            a0->mUnk_a70 = a0->mUnk_a70 - 0x20000;
-            a0->mUnk_a78 = a0->mUnk_a78 + 0x20000;
+            a0->mUnk_a70[0].mUnk_00 = a0->mUnk_a70[0].mUnk_00 - 0x20000;
+            a0->mUnk_a70[1].mUnk_00 = a0->mUnk_a70[1].mUnk_00 + 0x20000;
             v9 = a0->mUnk_0c;
             if (v9 != 8) {
                 return;
@@ -93,8 +93,8 @@ void func_0201ef60(Unk0201e4f0 *a0) {
             v10 = a0->mUnk_0c;
             if (v10 < 0xa) {
                 a0->mUnk_0c = v10 + 1;
-                a0->mUnk_a84 = a0->mUnk_a84 - 0x4000;
-                a0->mUnk_a8c = a0->mUnk_a8c + 0x4000;
+                a0->mUnk_a70[2].mUnk_04 = a0->mUnk_a70[2].mUnk_04 - 0x4000;
+                a0->mUnk_a70[3].mUnk_04 = a0->mUnk_a70[3].mUnk_04 + 0x4000;
             }
             v11 = a0->mUnk_0c;
             if (v11 != 0xa) {

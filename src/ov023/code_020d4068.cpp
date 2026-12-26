@@ -372,3 +372,5 @@ s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1) {
 }
 
 s32 func_ov023_020d4798(...);
+
+CWaterShotObjectManage data_ov023_020db2f8;

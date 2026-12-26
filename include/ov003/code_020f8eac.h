@@ -11,7 +11,7 @@ struct Unkov003_020f9254;
 struct Unkov003_020f91e0_2;
 struct Unkov003_020f91ac;
 struct Unkov003_020f8eacT_2;
-struct Unk0200b874;
+struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;
 struct Unkov003_020d2284;

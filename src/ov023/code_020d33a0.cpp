@@ -457,3 +457,5 @@ void CWaterEnemyObject::func_ov023_020d3fbc() {
 }
 
 CWaterEnemyObject::~CWaterEnemyObject() {}
+
+CWaterEnemyObjectManage data_ov023_020db2d4;

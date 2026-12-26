@@ -47,6 +47,9 @@
 #include "main/code_0200ab40.h"
 #include "code_020778d4.h"
 #include "g3_inlines.h"
+#include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
 
 void *data_020ab4b8;
 
@@ -147,3 +150,5 @@ void func_0200da20(void) {
 }
 
 OSThread data_020ab4c8;
+
+CGameSystem data_020ab588;

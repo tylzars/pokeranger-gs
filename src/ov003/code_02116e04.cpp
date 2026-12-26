@@ -200,9 +200,9 @@ void func_ov003_02117150(CSkyCaptureContext *a0) {
 void CSkyCaptureContext::func_v10() {
     CSkyCapturePlayer *v1;
 
-    data_ov003_0211e230 = (struct Unkov003_0211e230 *) data_ov003_0211e558;
+    data_ov003_0211e230 = &data_ov003_0211e558;
     v1 = new CSkyCapturePlayer;
-    func_ov003_020e4614((struct Unkov003_0211e230 *) data_ov003_0211e230, 0, (struct Unkov003_020dcb58A *) v1);
+    func_ov003_020e4614((struct Unkov003_020e45d8 *) data_ov003_0211e230, 0, (struct Unkov003_020dcb58A *) v1);
     data_ov003_0211e22c = &data_ov003_02122174;
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;

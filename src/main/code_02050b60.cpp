@@ -219,7 +219,6 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
 }
 
 s32 CActorEffectPokemonSkill::func_02050f2c() {
-    struct Unk02050bd8_2 *a0 = (struct Unk02050bd8_2 *) this;
     s32 v3;
     s32 v4;
     s32 v7;
@@ -229,44 +228,44 @@ s32 CActorEffectPokemonSkill::func_02050f2c() {
     s32 v14;
     s32 v15;
 
-    if (a0->mUnk_1e6 == 1) {
-        if (a0->mUnk_1e4 == 1) {
-            if (a0->mUnk_1e0 >= a0->mUnk_1d4) {
-                a0->mUnk_1f4 = 0x1000;
+    if (mUnk_1e6 == 1) {
+        if (mUnk_1e4 == 1) {
+            if (mUnk_1e0 >= mUnk_1d4) {
+                mUnk_1f4 = 0x1000;
             } else {
-                v3 = a0->mUnk_1e0 << 0xc;
-                v4 = a0->mUnk_1d4 << 0xc;
-                a0->mUnk_1f4 = (s32) ((((s64) v3 << 0xc) / (s64) v4));
+                v3 = mUnk_1e0 << 0xc;
+                v4 = mUnk_1d4 << 0xc;
+                mUnk_1f4 = (s32) ((((s64) v3 << 0xc) / (s64) v4));
             }
         } else {
-            if (a0->mUnk_1e0 >= a0->mUnk_1d4) {
-                a0->mUnk_13c = 0x1f;
+            if (mUnk_1e0 >= mUnk_1d4) {
+                mUnk_13c = 0x1f;
             } else {
-                a0->mUnk_13c = ((a0->mUnk_1e0 << 5) - a0->mUnk_1e0) / a0->mUnk_1d4;
+                mUnk_13c = ((mUnk_1e0 << 5) - mUnk_1e0) / mUnk_1d4;
             }
         }
     }
-    v7 = a0->mUnk_1e6;
-    if (v7 != 3 || (v7 = a0->mUnk_268) != 0) {
+    v7 = mUnk_1e6;
+    if (v7 != 3 || (v7 = mUnk_260[2]) != 0) {
         return v7;
     }
-    if (a0->mUnk_1e5 == 1) {
-        if (a0->mUnk_1e0 >= a0->mUnk_1dc) {
-            a0->mUnk_1f4 = 0x1000;
+    if (mUnk_1e5 == 1) {
+        if (mUnk_1e0 >= mUnk_1dc) {
+            mUnk_1f4 = 0x1000;
             return 0x1000;
         }
-        v10 = a0->mUnk_1dc - a0->mUnk_1e0 << 0xc;
-        v11 = a0->mUnk_1dc << 0xc;
+        v10 = mUnk_1dc - mUnk_1e0 << 0xc;
+        v11 = mUnk_1dc << 0xc;
         v12 = (s32) ((((s64) v10 << 0xc) / (s64) v11));
-        a0->mUnk_1f4 = v12;
+        mUnk_1f4 = v12;
         return v12;
     }
-    if (a0->mUnk_1e0 >= a0->mUnk_1dc) {
-        a0->mUnk_13c = 0;
+    if (mUnk_1e0 >= mUnk_1dc) {
+        mUnk_13c = 0;
         return 0;
     }
-    v14 = a0->mUnk_1dc - a0->mUnk_1e0;
-    v15 = ((v14 << 5) - v14) / a0->mUnk_1dc;
-    a0->mUnk_13c = v15;
+    v14 = mUnk_1dc - mUnk_1e0;
+    v15 = ((v14 << 5) - v14) / mUnk_1dc;
+    mUnk_13c = v15;
     return v15;
 }

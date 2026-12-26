@@ -52,7 +52,6 @@
 #include "gx_inlines.h"
 
 u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
-u8 data_ov028_020dddb0[24];
 u8 data_ov028_020dddd4[12];
 u8 data_ov028_020dddec[12];
 u8 data_ov028_020eca6c[8];
@@ -289,7 +288,7 @@ void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
 }
 
 void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
-    a0->mUnk_1d8 = (CDemoObjectManage *) data_ov028_020dddb0;
+    a0->mUnk_1d8 = &data_ov028_020dddb0;
     a0->mUnk_178 = (struct Unkov028_020ecde8 *) data_ov028_020ecde8;
     data_ov028_020dd700.mUnk_00 = a0;
     func_ov028_020d2838((s32) a0);

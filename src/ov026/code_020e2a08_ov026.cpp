@@ -59,12 +59,12 @@ void CMultiPlayQuestResultScene::func_ov026_020e2b54() {
     func_02016c84((Unk02016c84Y *) &mUnk_10, 0, 0x20, 0);
 }
 
-struct Unk020b99f8;
+class UnkStruct_020422a4;
 
 s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
-    struct Unk020b99f8 *v1;
+    UnkStruct_020422a4 *v1;
 
-    v1 = (*(Unk020b99f8 **) &data_020b99f8);
+    v1 = (*(UnkStruct_020422a4 **) &data_020b99f8);
     if (mUnk_23c8 > 1 && func_ov026_020de3b4((s32) &mUnk_2484) != 0 && v1 &&
         (*(Unk020b974c *) &data_020b974c).mUnk_194 == 0) {
         return 1;

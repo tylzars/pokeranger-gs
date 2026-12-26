@@ -80,7 +80,7 @@ struct Unkov003_020f8eacT {
     void func_ov003_020f9224(s32 a1, s32 a2);
     void func_ov003_020f9254();
     s32 func_ov003_020f928c();
-    struct Unk0200b874 *func_ov003_020f9294(s32 a1);
+    struct CG2DCell *func_ov003_020f9294(s32 a1);
     void func_ov003_020f92a4(s32 a1, s32 a2);
     s32 func_ov003_020f9330();
 

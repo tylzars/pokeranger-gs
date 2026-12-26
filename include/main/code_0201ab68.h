@@ -16,7 +16,7 @@ struct Unk0201b19cY;
 struct Unk0201b19cZ;
 struct Unk0201b470;
 struct Unk0201b5a8;
-struct Unk0201eb90;
+struct UnkStruct_0200ab40;
 class CMenuExtObj;
 
 struct Unk0201adb4 {
@@ -124,7 +124,7 @@ void func_0201ad44(struct Unk0201ad20 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 struct Unk0201ad8c *func_0201ad8c(struct Unk0201ad8c *a0, s32 a1);
 void func_0201ad9c(struct Unk0201ad20 *a0, s32 a1, s32 a2);
 void func_0201adb4(struct Unk0201ad20 *a0, struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4);
-void func_0201b014(struct Unk0201a5f8 *a0, struct Unk0201eb90 *a1, s32 a2);
+void func_0201b014(struct Unk0201a5f8 *a0, struct UnkStruct_0200ab40 *a1, s32 a2);
 void func_0201b034(struct Unk0201b034 *a0, s32 a1);
 void func_0201b03c(struct Unk02016fb8X *a0, s32 a1, s32 a2);
 void func_0201b048(struct Unk02016fb8X *a0);

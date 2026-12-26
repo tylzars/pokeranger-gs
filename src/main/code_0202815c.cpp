@@ -256,21 +256,14 @@ s32 func_02029a60(...);
 s32 func_02029a00(...);
 s32 func_02029a30(...);
 
-struct Unk020287a0 {
-    /* 000 */ u8 pad_00[0x814];
-    /* 814 */ s32 mUnk_814;
-    /* 818 */ s32 mUnk_818;
-};
-
 void UnkStruct_020287f4::func_020287a0(s32 a1, s32 a2) {
-    struct Unk020287a0 *a0 = (struct Unk020287a0 *) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
     v1 = a1 << 0xc;
     v2 = a2 << 0xc;
-    a0->mUnk_814 = (s32) ((((s64) v1 << 0xc) / 0x64000));
-    a0->mUnk_818 = (s32) ((((s64) v2 << 0xc) / 0x64000));
+    mUnk_7f8.mUnk_1c = (s32) ((((s64) v1 << 0xc) / 0x64000));
+    mUnk_7f8.mUnk_20 = (s32) ((((s64) v2 << 0xc) / 0x64000));
 }
 
 void UnkStruct_020287f4::func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2) {

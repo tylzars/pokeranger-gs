@@ -248,7 +248,7 @@ void func_0205f0d0(u8 *a0) {
     func_0205f330(data_020bd3f4, 0x9b3);
     func_0205f384(data_020bd41c);
     func_0205f390(data_020bd41c, 0x9b4);
-    func_02056734(&data_020bd2c4);
+    data_020bd2c4.func_02056734();
     data_020bd2c4.func_02056738();
     data_020bd494.func_0205f4d0();
     data_020bd494.func_0205f4e0();

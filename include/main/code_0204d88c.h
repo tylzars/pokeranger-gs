@@ -1,17 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
 struct Unk01ff8050B;
-struct Unk0200ac1c;
 struct Unk0201973c;
 struct Unk0201973cB;
 struct Unk0202272c;
-struct Unk0204d278;
 struct Unk0204dbd0Z;
 struct Unk020b97ee;
 class CCommuFieldUpperNormal;
@@ -21,7 +20,7 @@ struct Unk0201973cB {
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ u8 pad_3cc[0x8];
     /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk0200ac1c mUnk_3d8[24];
+    /* 3d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
     /* f18 */ s32 mUnk_f18[24];
     /* f78 */ s32 mUnk_f78[63];
 };
@@ -50,6 +49,6 @@ extern struct Unk020b97ee data_020b97ee[];
 extern struct Unk0202272c data_020bcf34;
 
 s32 func_0204decc(struct Unk01ff8050B **a0);
-struct Unk0204cd84_2;
-void func_0204dcd0(struct Unk0204cd84_2 *a0, s32 a1);
+class CCommuFieldUpperNormal;
+void func_0204dcd0(CCommuFieldUpperNormal *a0, s32 a1);
 void func_0204e2d8(CCommuFieldUpperNormal *a0, UnkStruct_020422a4 *a1);

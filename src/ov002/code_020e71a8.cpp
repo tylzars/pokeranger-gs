@@ -30,7 +30,7 @@ static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b
 }
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
-    UnkStruct_020b4da4 *b = &data_020b4da4;
+    UnkStruct_0201c520 *b = &data_020b4da4;
     Unk0205f25c *c = data_020bd37c.func_0205f25c(mUnk_50);
     Unk0205f25c *d = data_020bd37c.func_0205f25c(0xc1);
 

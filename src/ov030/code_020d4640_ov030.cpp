@@ -160,9 +160,9 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
             if (v9 > 0) {
                 data_020b4da4.func_0201df04(0, ((Unkov030_020d4990S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
-                func_0201cccc((void *) &data_020b4da4, (Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
-                func_0201cccc((void *) &data_020b4da4, (Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
             mUnk_04 = 9;
             return;

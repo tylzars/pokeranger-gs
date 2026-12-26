@@ -129,3 +129,5 @@ extern u8 data_ov002_02120e2c[];
 extern u8 data_ov002_021246a0[];
 extern u8 data_ov002_02124710[];
 s32 func_ov002_020f63c8(...);
+
+CFieldNpcManage data_ov002_02129960;

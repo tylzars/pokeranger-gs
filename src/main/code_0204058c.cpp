@@ -22,7 +22,7 @@ s32 CMapPlacementDataLayerEventRect::func_v3(u8 *a1) {
 
     MI_CpuCopy8(a1, &sp0, 4);
     a1 += 4;
-    mUnk_08 = (struct Unk0204058cRect *) func_020010ec(sp0 * 0xa, 4);
+    mUnk_08 = (struct Unk0204058cB *) func_020010ec(sp0 * 0xa, 4);
     v2 = 0;
     mUnk_04 = sp0;
     for (; v2 < sp0; a1 += 0xa, v2++) {

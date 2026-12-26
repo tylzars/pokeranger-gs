@@ -83,41 +83,41 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     switch (v1) {
         case 0:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_0201cccc((void *) v2, (struct Unk02026704Y *) 0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                func_0201cccc(v2, (struct Unk02026704Y *) 0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
                 mUnk_04 = 1;
             }
             break;
         case 1:
-            if (((UnkStruct_020b4da4 *) v2)->func_0201ceac() == 0) {
+            if (((UnkStruct_0201c520 *) v2)->func_0201ceac() == 0) {
                 mUnk_04 = 2;
             }
             break;
         case 2:
-            if (((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
-                if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
+            if (((UnkStruct_0201c520 *) v2)->func_0201cfa4() == 0) {
+                if (((UnkStruct_0201c520 *) v2)->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 3;
-                    func_0201cccc((void *) v2, (struct Unk02026704Y *) 0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
+                    func_0201cccc(v2, (struct Unk02026704Y *) 0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 9;
                 } else {
-                    func_0201cccc((void *) v2, (struct Unk02026704Y *) 0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
+                    func_0201cccc(v2, (struct Unk02026704Y *) 0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 3;
                 }
             }
             break;
         case 9:
-            if (((UnkStruct_020b4da4 *) v2)->func_0201ceac() == 0) {
+            if (((UnkStruct_0201c520 *) v2)->func_0201ceac() == 0) {
                 mUnk_04 = 7;
             }
             break;
         case 3:
-            if (((UnkStruct_020b4da4 *) v2)->func_0201ceac() == 0 &&
-                ((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
-                if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
+            if (((UnkStruct_0201c520 *) v2)->func_0201ceac() == 0 &&
+                ((UnkStruct_0201c520 *) v2)->func_0201cfa4() == 0) {
+                if (((UnkStruct_0201c520 *) v2)->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 1;
                     a1->mUnk_660 = 1;
                     mUnk_04 = 7;
                 } else {
-                    func_0201cccc((void *) v2, (struct Unk02026704Y *) 0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                    func_0201cccc(v2, (struct Unk02026704Y *) 0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 1;
                 }
             }

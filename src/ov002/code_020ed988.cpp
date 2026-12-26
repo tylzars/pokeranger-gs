@@ -22,6 +22,7 @@
 #include "main/code_0201071c.h"
 #include "ov002/code_020d6408.h"
 #include "fx_mtx44.h"
+#include "ov002/code_02120384.h"
 
 CFieldTargetObject::CFieldTargetObject()
     : mUnk_818(0), mUnk_81c(0), mUnk_830(0), mUnk_834(0), mUnk_838(0), mUnk_83c(0), mUnk_850(0), mUnk_854(0),
@@ -166,7 +167,6 @@ void CFieldTargetObject::func_v32(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_7f4.mUnk_0c = (a4 << 0xc);
 }
 
-extern s32 data_ov002_02129918;
 
 void CFieldTargetObject::func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 y;

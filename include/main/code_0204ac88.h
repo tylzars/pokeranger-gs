@@ -92,7 +92,7 @@ extern struct Unk020a5ff4 data_020a5ff4[25];
 extern struct Unk020a7250 data_020a7250[];
 extern WMDataSet data_020ba820;
 extern u8 data_020bc000[];
-extern struct Unk0202272c data_020bcf0c;
+extern class UnkStruct_020bcf0c data_020bcf0c;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -123,8 +123,5 @@ struct Unk020ba700 *func_0204b42c(u8 a0);
 void func_0204b440(s32 (*a0)(...));
 void func_0204b450(void);
 void func_0204b478(s32 a0);
-void func_0204b810(s32 a0);
-void *func_0204b854(struct Unk0202272c *a0, s32 a1);
-s32 func_0204b860(struct Unk0202272c *a0);
 void func_0204b880(struct Unk0202272c *a0);
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);

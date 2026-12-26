@@ -158,7 +158,7 @@ CCaptureWinState::CCaptureWinState() {}
 void CCaptureWinState::Init(CCaptureContext *param_1) {
     CCaptureWinState *a0 = (CCaptureWinState *) this;
     CCaptureContext *a1 = (CCaptureContext *) param_1;
-    if (!(Unkov003_0211e230 *) func_ov003_020d40cc(a1)) {
+    if (!(Unkov003_020e45d8 *) func_ov003_020d40cc(a1)) {
         data_020b617c.func_02021e1c();
         data_020b617c.func_02021d6c(0x137);
     }
@@ -412,7 +412,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     struct Unkov003_020fb09c *a0 = (Unkov003_020fb09c *) this;
     struct Unkov003_020d37d0 *a1 = (Unkov003_020d37d0 *) p1;
     s32 v1;
-    Unkov003_0211e230 *v2;
+    Unkov003_020e45d8 *v2;
     struct Unkov003_020de054 *v3;
     COBJText *v4;
 
@@ -508,7 +508,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
                 v2 = a0->mUnk_06;
                 if (v2 < 0xa) {
                     a0->mUnk_06 = v2 + 1;
-                } else if (func_ov003_020d4110((Unkov003_020d2284 *) a1) != 0) {
+                } else if (func_ov003_020d4110(a1) != 0) {
                     v3 = a0->mUnk_08;
                     if (v3->mUnk_f4 == 0) {
                         v3->mUnk_f0 = 1;
@@ -522,7 +522,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
                             func_0200b0dc(a0->mUnk_64, 0xa56);
                             func_0200b0dc(&a0->mUnk_10, 0xa57);
                             func_0200b0dc(a0->mUnk_2c, 0xa58);
-                            func_0200b29c((Unk0200b29cZ *) &a0->mUnk_88);
+                            func_0200b29c((CG2DCell *) &a0->mUnk_88);
                             a0->mUnk_04 = 1;
                             a0->mUnk_06 = 0;
                         } else {
@@ -538,8 +538,8 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
                 data_020b4da4.func_0201c65c(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
                     ->func_02002960(1, (const char *) data_ov003_0211c47c, 0xdd, (const char *) data_ov003_0211c42c);
-                func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0, a1->mUnk_89);
-                func_0201cccc((void *) &data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                func_0201df04(&data_020b4da4, 0, a1->mUnk_89);
+                func_0201cccc(&data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8((Unkov003_020fb218 *) a0);
                 func_ov003_020d41c8((Unkov003_020d41c8Z *) a1, 2);
                 a0->mUnk_04 = 2;
@@ -561,7 +561,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
     }
     if (a0->mUnk_04 >= 2) {
         a0->mUnk_0c = func_ov003_020d41dc((Unkov003_020d41c8Z *) a1);
-        func_0200b2c0((Unk0200b2c0_2 *) &a0->mUnk_88);
+        func_0200b2c0((CG2DCell *) &a0->mUnk_88);
         v5 = a0->mUnk_110;
         ((COBJText *) v5)->func_v9(0);
     }

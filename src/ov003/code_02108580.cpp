@@ -90,18 +90,18 @@ s32 CSkyMenuState::func_ov003_02108580() {
     }
     b = 0x2000;
     c = 0x100;
-    b += func_0200ac1c((Unk0200ac1c *) &mUnk_100[0], 0, 0, b, 0);
-    c += func_0200aca8((Unk0200aca8Z *) &mUnk_100[0], 0, 0, c, 0x20);
+    b += func_0200ac1c(&mUnk_100[0], 0, 0, b, 0);
+    c += func_0200aca8(&mUnk_100[0], 0, 0, c, 0x20);
     func_0200abe0(&mUnk_100[0]);
     func_0200abec((s32) &mUnk_100[0]);
-    func_0200ac1c((Unk0200ac1c *) &mUnk_100[1], 0, 0, b, 0);
-    func_0200aca8((Unk0200aca8Z *) &mUnk_100[1], 0, 0, c, 0x20);
+    func_0200ac1c(&mUnk_100[1], 0, 0, b, 0);
+    func_0200aca8(&mUnk_100[1], 0, 0, c, 0x20);
     func_0200abe0(&mUnk_100[1]);
     func_0200abec((s32) &mUnk_100[1]);
-    mUnk_1f0[0].mUnk_00 = (Unk0200ad34 *) &mUnk_100[0];
-    func_0200b888((Unk0200b888 *) &mUnk_1f0[0], 0, 0x1000, 0);
-    mUnk_1f0[1].mUnk_00 = (Unk0200ad34 *) &mUnk_100[1];
-    func_0200b888((Unk0200b888 *) &mUnk_1f0[1], 0, 0x1000, 0);
+    mUnk_1f0[0].mUnk_00 = &mUnk_100[0];
+    func_0200b888(&mUnk_1f0[0], 0, 0x1000, 0);
+    mUnk_1f0[1].mUnk_00 = &mUnk_100[1];
+    func_0200b888(&mUnk_1f0[1], 0, 0x1000, 0);
     return 1;
 }
 
@@ -137,7 +137,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
                     mUnk_04 = 7;
                     break;
                 case -1:
-                    func_0200b888((Unk0200b888 *) &mUnk_1f0[0], 1, 0x1000, 0);
+                    func_0200b888(&mUnk_1f0[0], 1, 0x1000, 0);
                     mUnk_978 = 4;
                     mUnk_04 = 5;
                     break;
@@ -177,7 +177,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
         case 7:
             mUnk_978--;
             if (mUnk_978 <= 0) {
-                func_0201df04((UnkStruct_020b4da4 *) a, 0, mUnk_10[mUnk_fc].mUnk_04);
+                func_0201df04((UnkStruct_0201c520 *) a, 0, mUnk_10[mUnk_fc].mUnk_04);
                 func_0201cccc(a, (Unk02026704Y *) 0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
                 mUnk_968 = 0;
                 mUnk_04 = 8;
@@ -185,9 +185,9 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
             break;
         case 8:
             func_ov003_021092d0(mUnk_0c << 4, 16, 10);
-            if (((UnkStruct_020b4da4 *) a)->func_0201ceac() == 0 && ((UnkStruct_020b4da4 *) a)->func_0201cfa4() == 0) {
-                ((UnkStruct_020b4da4 *) a)->func_0201cec8();
-                if (((UnkStruct_020b4da4 *) a)->func_0201d5ac() == 1) {
+            if (((UnkStruct_0201c520 *) a)->func_0201ceac() == 0 && ((UnkStruct_0201c520 *) a)->func_0201cfa4() == 0) {
+                ((UnkStruct_0201c520 *) a)->func_0201cec8();
+                if (((UnkStruct_0201c520 *) a)->func_0201d5ac() == 1) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
                     p1->mUnk_e50 = 0x1a;
@@ -214,7 +214,7 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
         return;
     }
     for (s32 i = 0; i < 2; i++) {
-        func_0200b2c0((Unk0200b2c0_2 *) &mUnk_1f0[i]);
+        func_0200b2c0(&mUnk_1f0[i]);
     }
 }
 
@@ -328,7 +328,7 @@ void CSkyMenuState::func_ov003_02108ee0() {
 
             c = (Unkov003_0210beb8 *) func_ov003_0210beb8((s32) data_ov003_02126308, b);
 
-            if (c->mUnk_0a != 0x20 || ((Unk020bd32c *) d)->func_0205c3a4(0x24)) {
+            if (c->mUnk_0a != 0x20 || (d)->func_0205c3a4(0x24)) {
                 if (d->func_0205c3a4_inline()->mUnk_1830[c->mUnk_0a] == 1) {
                     mUnk_10[mUnk_0c].mUnk_00 = b;
                     mUnk_10[mUnk_0c].mUnk_04 = c->mUnk_00;

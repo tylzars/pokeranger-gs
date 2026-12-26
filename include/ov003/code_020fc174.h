@@ -6,7 +6,7 @@
 
 struct Unkov003_020fc130;
 struct Unkov003_020fc6b8W;
-struct Unk0200b874;
+struct CG2DCell;
 class CCaptureContext;
 struct Unkov003_020d2284;
 struct Unkov003_020f92a4Y;
@@ -122,7 +122,7 @@ struct Unkov003_020fd260 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unkov003_020f92a4Y *mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0200b874 *mUnk_0c;
+    /* 0c */ struct CG2DCell *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

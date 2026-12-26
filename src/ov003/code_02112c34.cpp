@@ -141,17 +141,17 @@ s32 CSkyUpperFreeFlight::func_v5() {
                 func_ov003_02113810(a0);
                 mUnk_174[0].mUnk_00 = 1;
                 s32 v2 = (s32) &mUnk_0c[0];
-                mUnk_174[0].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) v2;
-                func_0200b888((struct Unk0200b888 *) &mUnk_174[0].mUnk_04, 1, 0x1000, 0);
+                mUnk_174[0].mUnk_04.mUnk_00 = (struct UnkStruct_0200ab40 *) v2;
+                func_0200b888(&mUnk_174[0].mUnk_04, 1, 0x1000, 0);
                 mUnk_174[1].mUnk_00 = 1;
-                mUnk_174[1].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[0];
-                func_0200b888((struct Unk0200b888 *) &mUnk_174[1].mUnk_04, 0, 0x1000, 0);
-                mUnk_174[2].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[1];
-                func_0200b888((struct Unk0200b888 *) &mUnk_174[2].mUnk_04, 0, 0x1000, 0);
+                mUnk_174[1].mUnk_04.mUnk_00 = &mUnk_0c[0];
+                func_0200b888(&mUnk_174[1].mUnk_04, 0, 0x1000, 0);
+                mUnk_174[2].mUnk_04.mUnk_00 = &mUnk_0c[1];
+                func_0200b888(&mUnk_174[2].mUnk_04, 0, 0x1000, 0);
                 CSkyContext *d = data_ov003_02123148;
                 for (s32 i = 0; i < 4; i++) {
-                    mUnk_174[3 + i].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_0c[2];
-                    func_0200b888((struct Unk0200b888 *) &mUnk_174[3 + i].mUnk_04, 0, 0x1000, 0);
+                    mUnk_174[3 + i].mUnk_04.mUnk_00 = &mUnk_0c[2];
+                    func_0200b888(&mUnk_174[3 + i].mUnk_04, 0, 0x1000, 0);
                     Unk020031ac p = d->mUnk_2310[i];
                     mUnk_174[3 + i].mUnk_8c = p;
                     if (mUnk_174[3 + i].mUnk_8c.mUnk_00 > 0) {
@@ -202,7 +202,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
     v1 = (data_ov003_02123148);
     if (v1->mUnk_23b4 >= 0) {
         if (mUnk_174[1].mUnk_04.mUnk_04 == 2) {
-            func_0200b874((struct Unk0200b874 *) &mUnk_174[1].mUnk_04, 0);
+            func_0200b874(&mUnk_174[1].mUnk_04, 0);
             mUnk_174[2].mUnk_00 = 1;
         }
         v3 = (struct Unkov003_02113290U *) func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
@@ -210,7 +210,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
         mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;
     } else if (mUnk_174[1].mUnk_04.mUnk_04 == 1) {
-        func_0200b888((struct Unk0200b888 *) &mUnk_174[1].mUnk_04, 0, 0x1000, 0);
+        func_0200b888(&mUnk_174[1].mUnk_04, 0, 0x1000, 0);
         mUnk_174[2].mUnk_00 = 0;
     }
     v5 = mUnk_08->mUnk_104;
@@ -223,10 +223,9 @@ s32 CSkyUpperFreeFlight::func_v7() {
     mUnk_174[1].mUnk_8c.mUnk_00 = v8;
     mUnk_174[1].mUnk_8c.mUnk_04 = v9;
     for (v11 = 0; v11 < 7; v11++) {
-        func_0200b2c0((struct Unk0200b2c0_2 *) &mUnk_174[v11].mUnk_04);
+        func_0200b2c0(&mUnk_174[v11].mUnk_04);
     }
-    func_0200b888((struct Unk0200b888 *) &mUnk_174[0].mUnk_04, (((mUnk_08->mUnk_5c + 0x800) & 0xf000) >> 0xc) + 1,
-                  0x1000, 0);
+    func_0200b888(&mUnk_174[0].mUnk_04, (((mUnk_08->mUnk_5c + 0x800) & 0xf000) >> 0xc) + 1, 0x1000, 0);
     return 0;
 }
 
@@ -316,22 +315,22 @@ void func_ov003_02113688(s32 a0) {
 
     func_0200d52c((struct Unk0200d52c *) (a0 + 0x5a0));
     v1 = &data_020bd32c;
-    if (((Unk020bd32c *) v1)->func_0205c3a4(1) == 0) {
+    if ((v1)->func_0205c3a4(1) == 0) {
         func_ov003_021137b0(a0, 9, 0x13, 3, 3);
     }
-    if (((Unk020bd32c *) v1)->func_0205c3a4(2) == 0) {
+    if ((v1)->func_0205c3a4(2) == 0) {
         func_ov003_021137b0(a0, 0x18, 4, 4, 4);
     }
-    if (((Unk020bd32c *) v1)->func_0205c3a4(3) == 0) {
+    if ((v1)->func_0205c3a4(3) == 0) {
         func_ov003_021137b0(a0, 3, 0x10, 2, 2);
     }
-    if (((Unk020bd32c *) v1)->func_0205c3a4(4) == 0) {
+    if ((v1)->func_0205c3a4(4) == 0) {
         func_ov003_021137b0(a0, 0xf, 0xb, 1, 1);
     }
-    if (((Unk020bd32c *) v1)->func_0205c3a4(0x1b) == 0) {
+    if ((v1)->func_0205c3a4(0x1b) == 0) {
         func_ov003_021137b0(a0, 8, 6, 2, 2);
     }
-    if (((Unk020bd32c *) v1)->func_0205c3a4(0x1c) != 0) {
+    if ((v1)->func_0205c3a4(0x1c) != 0) {
         return;
     }
     func_ov003_021137b0(a0, 8, 0xa, 2, 1);

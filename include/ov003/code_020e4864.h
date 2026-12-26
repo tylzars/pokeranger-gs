@@ -15,7 +15,7 @@ struct Unkov003_020e498cB;
 struct Unkov003_0211e230_32;
 struct Unk0205a3b0Y;
 class CCaptureContext;
-struct Unkov003_0211e230;
+struct Unkov003_020e45d8;
 struct Unkov003_020df7d4Y;
 struct Unkov003_020df7d4Z;
 struct Unkov003_020dfd7cZ;
@@ -30,7 +30,7 @@ struct Unkov003_020e4f10Z;
 struct Unkov003_020e4f88Z;
 struct Unkov003_020e5000Z;
 struct Unkov003_020e53e8Z;
-struct Unkov003_0211e230;
+struct Unkov003_020e45d8;
 
 struct Unkov003_020df7d4Y {
     /* 0000 */ struct Unkov003_020df7d4Z *mUnk_00;
@@ -49,7 +49,7 @@ struct Unkov003_020df7d4Z {
 
 struct Unkov003_020dfd7cZ {
     /* 0000 */ s32 pad_00[3308];
-    /* 33b0 */ struct Unkov003_0211e230 *mUnk_33b0;
+    /* 33b0 */ struct Unkov003_020e45d8 *mUnk_33b0;
     /* 33b4 */ s32 pad_33b4[1093];
     /* 44c8 */ CCaptureContext *mUnk_44c8;
 };

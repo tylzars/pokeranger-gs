@@ -247,7 +247,7 @@ void func_ov002_0210fa18(CCommuContext *a0) {
             data_020b874c.mUnk_14 = 1;
             data_020b874c.mUnk_f90 = 1;
         }
-        if (func_02044694((struct Unk020b99f8_13 *) v1) != 0) {
+        if (func_02044694((UnkStruct_020422a4 *) v1) != 0) {
             data_020b617c.func_0202208c(0x1f8);
             if (v3 >= 0) {
                 v1->func_02044720(v3);

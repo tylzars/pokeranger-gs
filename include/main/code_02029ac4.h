@@ -11,16 +11,12 @@
 class IDrawableListener;
 class UnkStruct_02029a00;
 struct Unk0202a34c_2;
-struct Unk02029ff4Y;
-struct Unk02029e9cX;
-struct Unk02029c04W;
 struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);
 struct Unk0200e61cZ;
 struct Unk020291bcB;
-struct Unk0202a30cZ;
-struct Unk0202a34c;
+class UnkStruct_02029a00;
 struct Unk0202a830;
 struct Unkov003_02102004;
 struct Unkov003_02102248;
@@ -29,14 +25,6 @@ struct Unkov003_020f360cV;
 struct Unkov003_020f360cZ;
 class CCapturePokemonState;
 struct Unkov003_0210f230_3;
-struct Unk0202a30cZ {
-    /* 000 */ s32 pad_00[166];
-    /* 298 */ u8 mUnk_298[0x14];
-    /* 2ac */ u16 mUnk_2ac;
-    /* 2ae */ u16 mUnk_2ae;
-    /* 2b0 */ struct Unk01ff8050B **mUnk_2b0[1];
-};
-
 struct Unk0202a830 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -155,22 +143,22 @@ void DC_FlushAll(void);
 }
 #endif
 
-s32 func_02029ac4(void *a0, s32 a1);
-s32 func_02029c04(struct Unk02029c04W *a0, s32 a1);
-s32 func_02029d1c(void *a0, s32 a1);
-s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1);
-s32 func_02029e9c(struct Unk02029e9cX *a0, s32 a1);
-s32 func_02029f84(void *a0, s32 a1);
-s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1);
-s32 func_0202a09c(struct Unk0202a34c *a0, s32 a1);
-void func_0202a130(struct Unk0202a34c *a0, s32 a1);
-void func_0202a160(struct Unk0202a34c *a0, s32 a1);
-void func_0202a190(struct Unk0202a34c *a0, s32 a1);
-void func_0202a1c0(struct Unk0202a34c *a0, struct Unk0200e61cZ *a1);
-void func_0202a1d0(struct Unk0202a34c *a0, s32 a1);
-void func_0202a23c(struct Unk0202a34c *a0, s32 a1);
-void func_0202a290(struct Unk0202a34c *a0, s32 a1);
-struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0);
+s32 func_02029ac4(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029c04(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029d8c(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029e9c(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029f84(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029ff4(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_0202a09c(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a130(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a160(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a190(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a1c0(UnkStruct_02029a00 *a0, struct Unk0200e61cZ *a1);
+void func_0202a1d0(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1);
+void func_0202a290(UnkStruct_02029a00 *a0, s32 a1);
+struct Unk01ff8050B **func_0202a30c(UnkStruct_02029a00 *a0);
 
 struct Unk0202b27cY;
 struct Unk0202b27cZ;

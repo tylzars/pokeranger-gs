@@ -9,7 +9,7 @@
 
 struct Unk01ff8050B;
 struct Unk02012764Z;
-struct Unk0201e4f0;
+struct UnkStruct_0201e44c;
 struct Unk02021350Y;
 struct Unk02021350Z;
 class UnkStruct_0201fa34;
@@ -67,8 +67,8 @@ public:
     /* 34fc */ u8 pad_34fc[0x4c];
 };
 
-s32 func_0201f814(struct Unk0201e4f0 *a0);
-void func_0201f838(struct Unk0201e4f0 *a0);
+s32 func_0201f814(struct UnkStruct_0201e44c *a0);
+void func_0201f838(struct UnkStruct_0201e44c *a0);
 struct Unk020b6158 {
     /* 0 */ class UnkStruct_0201fd68 *mUnk_00;
     /* 4 */ s32 mUnk_04;

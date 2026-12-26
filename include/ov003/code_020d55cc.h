@@ -1,5 +1,6 @@
 #pragma once
 
+struct UnkStruct_0200ab40;
 #include "types.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02009e6c.h"
@@ -40,7 +41,6 @@ public:
 
 class CCaptureUpperNormalScreen;
 struct Unkov003_020d5604;
-struct Unk0200ac1c;
 struct Unkov003_020d5c54;
 struct Unkov003_020d5eb8A;
 struct Unkov003_020d6144Y;
@@ -111,7 +111,7 @@ public:
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ Unk0200a910 mUnk_2390;
     /* 23e8 */ Unk0200a910 mUnk_23e8;
-    /* 2440 */ struct Unk0200ac1c *mUnk_2440[8];
+    /* 2440 */ struct UnkStruct_0200ab40 *mUnk_2440[8];
     /* 2460 */ u8 pad_2460[0x48];
     /* 24a8 */ s32 mUnk_24a8;
     /* 24ac */ s32 mUnk_24ac;

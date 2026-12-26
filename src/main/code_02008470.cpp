@@ -191,11 +191,11 @@ s32 func_02008910(struct Unk02007b08 *a0) {
 }
 
 void func_02008998(struct Unk02007b08 *a0, s32 a1) {
-    struct Unk02007b08B *v1;
+    struct Unk0200696cB *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
-    v1->mUnk_14->mUnk_04(v1, a1);
+    v1->mUnk_00.mUnk_14->mUnk_04(&v1->mUnk_00, a1);
     for (v2 = 0; v2 < 4; v2++) {
         func_0200b8f8(&a0->mUnk_1c[v2]);
     }
@@ -316,7 +316,7 @@ s32 func_02008b64(Unk02007b08 *a0) {
 }
 
 s32 func_02008bc4(void) {
-    UnkStruct_02001d9c *gp = &data_020aa19c;
+    CTouchPanel *gp = &data_020aa19c.mUnk_00;
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
     if ((u16) (v1->mUnk_06 & 1) || (u16) (v1->mUnk_06 & 0x200) || (u16) (v1->mUnk_06 & 2) || gp->mUnk_0c) {
@@ -326,7 +326,7 @@ s32 func_02008bc4(void) {
 }
 
 s32 func_02008c24(void) {
-    UnkStruct_02001d9c *gp = &data_020aa19c;
+    CTouchPanel *gp = &data_020aa19c.mUnk_00;
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
     if ((u16) (v1->mUnk_04 & 1) || (u16) (v1->mUnk_04 & 0x200) || (u16) (v1->mUnk_04 & 2) || gp->mUnk_0d) {
@@ -426,7 +426,7 @@ Unk02008f0c::~Unk02008f0c() {
     }
 }
 
-void Unk02009008::func_02008f54(s32 a1) {
+void Unk02008f0c::func_02008f54(s32 a1) {
     if (mUnk_04 != 0) {
         return;
     }
@@ -434,11 +434,11 @@ void Unk02009008::func_02008f54(s32 a1) {
     mUnk_00 = a1;
 }
 
-void Unk02009008::func_02008f9c(s32 a1, s32 a2) {
+void Unk02008f0c::func_02008f9c(s32 a1, s32 a2) {
     func_02008cdc(&mUnk_04[a1], a2);
 }
 
-NNSG2dFont *func_02008fb8(struct Unk02009008 *a0, s32 a1) {
+NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1) {
     s32 v2;
     s32 v4;
     s32 v3;
@@ -460,7 +460,7 @@ NNSG2dFont *func_02008fb8(struct Unk02009008 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02009008(struct Unk02009008 *a0, s32 a1) {
+s32 func_02009008(struct Unk02008f0c *a0, s32 a1) {
     s32 v2;
     struct Unk02008cdcZ *v3;
     s32 v1;

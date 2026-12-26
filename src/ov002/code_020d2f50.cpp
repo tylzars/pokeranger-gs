@@ -324,7 +324,7 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     func_02065930(0xa, (u8 *) data_ov002_02125fdc);
     func_02065930(0x10, (u8 *) data_ov002_021260c0);
     if (a2 != 0) {
-        ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201c65c(1, 0, 1);
+        data_020b4da4.func_0201c65c(1, 0, 1);
     }
     data_020b617c.func_02021c8c();
     v1 = (struct Unk020d6408G *) a1;
@@ -529,7 +529,7 @@ void CFieldScene::func_v4() {
 void CFieldScene::func_v7(s32 a1) {
     CFieldContext *v1;
 
-    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
+    data_020b4da4.func_0201d6b4();
     v1 = mUnk_14;
     if (v1 == 0) {
         return;

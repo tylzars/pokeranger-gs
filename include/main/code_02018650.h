@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
 
 class CBGText;
-struct Unk0200ac1c;
 struct Unk02018650X;
 struct Unk02018650Y;
 struct Unk02018a3c;
@@ -18,7 +18,7 @@ struct Unk02018fc4B;
 struct Unk02018650Y {
     /* 000 */ void *mUnk_00;
     /* 004 */ CBGText *mUnk_04;
-    /* 008 */ struct Unk0200ac1c mUnk_08[8];
+    /* 008 */ struct UnkStruct_0200ab40 mUnk_08[8];
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 mUnk_3d0;
@@ -47,7 +47,7 @@ struct Unk02018a3c {
 
 struct Unk02018cb0Z {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0200d3f4 mUnk_1c;
+    /* 1c */ CNCLRFile mUnk_1c;
     /* 38 */ u8 mUnk_38[0x10];
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
@@ -80,7 +80,7 @@ struct Unk02018fc4B {
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ u8 pad_3cc[0x8];
     /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk0200ac1c mUnk_3d8[24];
+    /* 3d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
     /* f18 */ s32 mUnk_f18[24];
     /* f78 */ s32 mUnk_f78[63];
 };
@@ -94,7 +94,7 @@ struct Unk02018fc4 {
     /* 27c */ struct Unk02018fc4B mUnk_27c;
 };
 
-struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+struct UnkStruct_0200ab40 *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_020188bc(struct Unk020188bc *a0);
 void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
 CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);

@@ -422,3 +422,5 @@ void UnkStruct_02023088B::func_02023088() {
     mUnk_78 = 0;
     mUnk_02 = 3;
 }
+
+UnkStruct_020287f4 data_020b6468;

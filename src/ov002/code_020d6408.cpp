@@ -23,6 +23,7 @@
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020ffa8c.h"
 #include "main/code_0201071c.h"
+#include "ov002/code_02120384.h"
 
 const s32 data_ov002_0211f9f0[4] = {0x41a, -1, 0x41b, 0x416};
 
@@ -114,7 +115,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     s32 x1;
     s32 y1;
 
-    data_ov002_0212991c.mUnk_00 = data_ov002_02129914.mUnk_00 = data_ov002_02129918 = 0;
+    data_ov002_0212991c.mUnk_00 = data_ov002_02129914.mUnk_00 = data_ov002_02129918.mUnk_00 = 0;
     mUnk_22b8 = a->mUnk_72;
     mUnk_22ba = a->mUnk_74;
     if (a->mUnk_62 != 0xffff) {

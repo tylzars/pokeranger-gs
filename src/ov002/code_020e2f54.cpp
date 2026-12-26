@@ -422,15 +422,15 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     v2 = (CFieldPokemon *) mUnk_64;
     v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
     mUnk_08 = v3;
-    func_0201df04((UnkStruct_020b4da4 *) d, 0, a1->mUnk_1f1c->mUnk_838->mUnk_2e);
+    func_0201df04((UnkStruct_0201c520 *) d, 0, a1->mUnk_1f1c->mUnk_838->mUnk_2e);
     v4 = ((CFieldContext *) a1)->func_v22(-1);
     v5 = ((CFieldContext *) a1)->func_v21(-1);
     v6 = 1;
     if (v4 >= v5) {
-        func_0201cccc((void *) d, (struct Unk02026704Y *) 0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
+        func_0201cccc(d, (struct Unk02026704Y *) 0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
         v7 = 0;
     } else {
-        func_0201cccc((void *) d, (struct Unk02026704Y *) 0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
+        func_0201cccc(d, (struct Unk02026704Y *) 0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
         v7 = 1;
     }
     mUnk_04 = v7;

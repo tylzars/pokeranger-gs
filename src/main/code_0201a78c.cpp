@@ -25,7 +25,7 @@
 
 CMenuButton::CMenuButton() {
     mUnk_0c = 1;
-    func_0200b29c((struct Unk0200b29cZ *) &mUnk_34);
+    func_0200b29c(&mUnk_34);
     mUnk_c0 = 0;
 }
 
@@ -37,7 +37,7 @@ struct Unk0201a814B {
 };
 
 void CMenuButton::func_v2() {
-    func_0200b2c0((struct Unk0200b2c0_2 *) (((struct Unk0201a814B **) this) + 13));
+    func_0200b2c0((struct CG2DCell *) (((struct Unk0201a814B **) this) + 13));
     func_v3();
 }
 
@@ -79,7 +79,7 @@ struct Unk0201a8c8 {
     /* 1c */ u8 pad_1c[0x10];
     /* 2c */ struct Unk0201a8c8B_2 *mUnk_2c;
     /* 30 */ u8 pad_30[0x4];
-    /* 34 */ struct Unk0200b95c mUnk_34;
+    /* 34 */ struct CG2DCell mUnk_34;
 };
 
 struct Unk0201a8c8B_2 {
@@ -102,14 +102,14 @@ void CMenuButton::func_v8() {}
 
 void func_0201a940(struct Unk0201a940 *a0, s32 a1, s32 a2) {
     a0->mUnk_34 = a0->mUnk_2c->mUnk_3c[a1];
-    func_0200b888((struct Unk0200b888 *) (&a0->mUnk_34), a2, 0x1000, 0);
+    func_0200b888((struct CG2DCell *) (&a0->mUnk_34), a2, 0x1000, 0);
 }
 
 void func_0201a96c(struct Unk02016fb8X *a0, s32 a1) {
     if (a1 == a0->mUnk_3c) {
         return;
     }
-    func_0200b888((struct Unk0200b888 *) a0->mUnk_34, a1, 0x1000, 0);
+    func_0200b888((struct CG2DCell *) a0->mUnk_34, a1, 0x1000, 0);
 }
 
 void func_0201a990(struct Unk0201a990 *a0, s32 a1, s32 a2) {

@@ -18,7 +18,7 @@
 extern const s32 data_ov002_0211f9f0[];
 extern UnkStruct_020f80d0 data_ov002_02129914;
 extern CFieldContext *data_ov002_021260e0;
-extern s32 data_ov002_02129918;
+extern struct Unkov002_02129918 data_ov002_02129918;
 extern UnkStruct_020f80d0 data_ov002_0212991c;
 
 void func_0200119c(void *a);

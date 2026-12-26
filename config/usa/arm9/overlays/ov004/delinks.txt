@@ -8,7 +8,9 @@
 // provisional: file name and boundaries
 src/ov004/code_0226c000.cpp:
     .text       start:0x0226c000 end:0x0226c0a4
-    .bss        start:0x022b3340 end:0x022ef340
+    .init       start:0x022b00f8 end:0x022b0148
+    .ctor       start:0x022b0148 end:0x022b014c
+    .bss        start:0x022b32a0 end:0x022ef340
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226c0a4.c:
@@ -2310,9 +2312,3 @@ libs/NitroWiFi/src/code_022ac910.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac924.c:
     .text       start:0x022ac924 end:0x022acb30
-
-// provisional: file name and boundaries
-src/ov004/code_022b00f8.cpp:
-    .init       start:0x022b00f8 end:0x022b0148
-    .ctor       start:0x022b0148 end:0x022b014c
-    .bss        start:0x022b32a0 end:0x022b3340

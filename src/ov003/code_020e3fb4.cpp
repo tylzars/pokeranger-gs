@@ -1,5 +1,5 @@
-#include "ov003/code_020f3408.h"
 #include "ov003/code_020e3fb4.h"
+#include "ov003/code_020f3408.h"
 #include "code_02094ec4.h"
 #include "main/code_02010000.h"
 #include "main/code_02000b98.h"
@@ -340,7 +340,7 @@ Unkov003_020e45d8::~Unkov003_020e45d8() {
     func_ov003_020e472c((Unkov003_020e472cY *) this);
 }
 
-void func_ov003_020e4614(Unkov003_0211e230 *a0, s32 a1, Unkov003_020dcb58A *a2) {
+void func_ov003_020e4614(Unkov003_020e45d8 *a0, s32 a1, Unkov003_020dcb58A *a2) {
     a0->mUnk_00[a1] = (Unkov003_020dd790 *) a2;
 }
 
@@ -441,3 +441,5 @@ void func_ov003_020e4824(Unkov003_020e4824C **a0, s32 a1, Unkov003_020e4824B *a2
     }
     func_ov003_020d43e4(&v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
 }
+
+Unkov003_020e45d8 data_ov003_0211e558;

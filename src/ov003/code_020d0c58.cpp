@@ -241,7 +241,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
     s32 v3;
     s32 v4;
     Unkov003_020d11d4C *v8;
-    struct Unkov003_0211e230 *v9;
+    struct Unkov003_020e45d8 *v9;
 
     if (v1->mUnk_01 < 0x80) {
         v2 = &mUnk_38[v1->mUnk_00];
@@ -435,11 +435,11 @@ void CCaptureCommandManage::func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, 
 }
 
 struct Unkov003_020d1634 *func_ov003_020d1634(void) {
-    return (*(struct Unkov003_020d1634Z *) data_ov003_0211e558).mUnk_14;
+    return (struct Unkov003_020d1634 *) data_ov003_0211e558.mUnk_14;
 }
 
 s32 func_ov003_020d1644(void) {
-    return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) data_ov003_0211e558);
+    return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) &data_ov003_0211e558);
 }
 
 s32 CCapturePlayerData::func_v2() {

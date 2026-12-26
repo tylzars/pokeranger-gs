@@ -61,7 +61,7 @@ extern Unk020c20cc data_ov003_0211c610[27];
 extern Unk020c20cc data_ov003_0211c9c8[241];
 extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
 extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
-extern struct Unk01ff8050B *data_ov003_0211e524;
+extern class CCaptureUpper data_ov003_0211e524;
 extern void *data_ov003_0211e658[];
 struct Unkov003_020f360cY {
     /* 00 */ s32 pad_00[1];
@@ -100,7 +100,7 @@ struct Unk020b7988 {
 
 struct Unkov003_020d273c;
 struct Unk01ff8050B;
-struct Unk0200b95c;
+struct CG2DCell;
 struct Unk02010668;
 struct Unk02010938;
 struct Unk02011884;
@@ -152,7 +152,7 @@ struct Unkov003_0211de30;
 class CCaptureCommandManage;
 struct Unkov003_0211e224;
 struct Unkov003_0211e228;
-struct Unkov003_0211e230;
+struct Unkov003_020e45d8;
 struct Unkov003_0211e4dc;
 
 struct Unk02010938 {
@@ -382,7 +382,7 @@ struct Unkov003_020dd8c8 {
 
 struct Unkov003_020e9924B {
     /* 000 */ u8 pad_00[0x84];
-    /* 084 */ struct Unk0200b95c mUnk_84;
+    /* 084 */ struct CG2DCell mUnk_84;
     /* 10c */ u8 pad_10c[0x88];
 };
 
@@ -611,7 +611,7 @@ struct Unkov003_020dd790 {
     /* 44ba */ u8 mUnk_44ba;
     /* 44bb */ u8 mUnk_44bb;
     /* 44bc */ struct CPlayerGauge *mUnk_44bc;
-    /* 44c0 */ struct Unkov003_0211e230 *mUnk_44c0;
+    /* 44c0 */ struct Unkov003_020e45d8 *mUnk_44c0;
     /* 44c4 */ u8 pad_44c4[0x4];
     /* 44c8 */ struct Unkov003_020de9c0C *mUnk_44c8;
 };
@@ -776,7 +776,7 @@ struct Unkov003_0211e224 {
     /* 00 */ struct Unkov003_020d2284 *mUnk_00;
     /* 04 */ struct Unkov003_0211e228 *mUnk_04;
     /* 08 */ class CCapturePokemonManage *mUnk_08;
-    /* 0c */ struct Unkov003_0211e230 *mUnk_0c;
+    /* 0c */ struct Unkov003_020e45d8 *mUnk_0c;
     /* 10 */ class CCaptureCommandManage *mUnk_10;
     /* 14 */ u8 pad_14[0xc];
     /* 20 */ struct Unkov003_0211aa30A *mUnk_20;
@@ -844,7 +844,10 @@ struct Unkov003_0211e228 {
     /* 1c9 */ u8 pad_1c9[0x3];
 };
 
-struct Unkov003_0211e230 {
+struct Unkov003_020e45d8 {
+    Unkov003_020e45d8();
+    ~Unkov003_020e45d8();
+
     /* 00 */ struct Unkov003_020dd790 *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -857,7 +860,7 @@ struct Unkov003_0211e230 {
 
 extern struct Unkov003_0211de30 data_ov003_0211de30;
 extern struct Unkov003_0211e224 data_ov003_0211e224;
-extern struct Unkov003_0211e230 *data_ov003_0211e230;
+extern struct Unkov003_020e45d8 *data_ov003_0211e230;
 
 void func_ov003_020d29a0(s32 a0);
 s32 func_ov003_020d2e58(struct Unkov003_020d2e58Z *a0);
@@ -1298,7 +1301,7 @@ struct Unkov003_020d4088Z;
 struct Unkov003_020d41c8Z;
 struct Unkov003_020d42f4Z;
 struct Unkov003_020d43e4;
-struct Unkov003_0211e230;
+struct Unkov003_020e45d8;
 
 class CCaptureBeforeEventActorDataManage : public CActorDataManage {
 public:
@@ -1344,7 +1347,7 @@ struct Unkov003_020d43e4 {
 s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B *a1);
 void func_ov003_020d3fd8(struct Unkov003_020d2284 *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
-struct Unkov003_0211e230 *func_ov003_020d40cc(CCaptureContext *a0);
+struct Unkov003_020e45d8 *func_ov003_020d40cc(CCaptureContext *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
 s32 func_ov003_020d4110(struct Unkov003_020d2284 *a0);
 void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);

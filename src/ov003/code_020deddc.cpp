@@ -462,7 +462,7 @@ void func_ov003_020df11c(Unkov003_020de158_4 *a0, s32 a1) {
 }
 
 void func_ov003_020df1a8(Unkov003_020dd790 *a0) {
-    struct Unkov003_0211e230 *v1;
+    struct Unkov003_020e45d8 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
