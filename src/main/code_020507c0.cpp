@@ -206,7 +206,7 @@ void CActorEffect::func_02050c00(s32 a1) {
         mUnk_21c = func_v11()->mUnk_04 - v12;
     }
     func_02050f2c();
-    ((UnkVirtuals *) this)->func_v25(a1);
+    func_v25(a1);
     func_0205167c(a1);
     if (mUnk_242 == 7) {
         return;
@@ -301,7 +301,7 @@ static inline void func_0205103c_inline4(CActorEffect *a, CActorEffect *b, u16 c
     a->func_v9(b->mUnk_200.mUnk_00 + FX_Mul(e, d), b->mUnk_200.mUnk_04 + FX_Mul(f, d));
 }
 
-void CActorEffect::func_v25() {
+void CActorEffect::func_v25(s32 a1) {
     CActorEffect *a = this;
 
     if (a->mUnk_240 == 0 && a->mUnk_1ec != 0) {
