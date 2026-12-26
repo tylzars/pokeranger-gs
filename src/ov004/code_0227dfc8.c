@@ -19,35 +19,35 @@ const char *gHlNscNames[20] = {
     "char/jb4HlMask.nsc.l",   "char/jb4HlGateway.nsc.l", "char/jb4HlDns0.nsc.l",  "char/jb4HlDns1.nsc.l",
     "char/jb5HlOption.nsc.l", "char/jb5HlInfo.nsc.l",    "char/jb5HlErase.nsc.l", "char/jb5HlMove.nsc.l"};
 
-void func_ov004_0227df88(void);
+void ReleaseSelectionObjectSlots(void);
 
-void *func_ov004_022975e8(u32 a0, s32 a1);
-void func_ov004_022960bc(OamRange *a0);
-void func_ov004_02296274(OamRange *a0, s32 a1, u32 a2, u32 a3);
-void func_ov004_02296364(OamRange *a0, s32 a1, u32 a2);
-u32 func_ov004_02281bf4(void);
+void *AllocZeroedExpHeapBlock(u32 a0, s32 a1);
+void DeleteOamRange(OamRange *a0);
+void SetOamRangePosition(OamRange *a0, s32 a1, u32 a2, u32 a3);
+void SetOamRangePriority(OamRange *a0, s32 a1, u32 a2);
+u32 GetMode(void);
 
-void func_ov004_0227dfc8(void) {
-    gHlScr = func_ov004_022975e8(0xc0, 4);
-    LoadFileToVram("char/jbBgHl.ncg.l", func_02075b68);
-    switch (func_ov004_02281bf4()) {
+void InitHlScr(void) {
+    gHlScr = AllocZeroedExpHeapBlock(0xc0, 4);
+    LoadFileToVram("char/jbBgHl.ncg.l", GX_LoadBG1Char);
+    switch (GetMode()) {
         case 0:
-            LoadFileToVram(gHlNscNames[0], func_02075868);
+            LoadFileToVram(gHlNscNames[0], GX_LoadBG1Scr);
             break;
         case 1:
-            LoadFileToVram(gHlNscNames[1], func_02075868);
+            LoadFileToVram(gHlNscNames[1], GX_LoadBG1Scr);
             break;
     }
 }
 
 void *gHlScr;
 
-void func_ov004_0227e040(void) {
+void ReleaseHlScr(void) {
     FreeExpHeapBlockAndClearPointer(&gHlScr);
 }
 
-TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
-void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void RequestTaskRemoval(u32 a0, TaskEntry *a1);
 
 extern void *gHlScr;
 ApWorkCopy *GetApWorkCopy(void);
@@ -63,7 +63,7 @@ void LoadHlScr(int scrIndex) {
     file = LoadFile(BuildFilePathWithLanguage(gHlNscNames[scrIndex]), NULL, 4);
     MIi_CpuCopyFast(file, gHlScr, 0xc0);
     DeleteLoadedFile(file);
-    func_ov004_022988b4(1, UploadHlScr, NULL, 0x78);
+    AddTask(1, UploadHlScr, NULL, 0x78);
 }
 
 void LoadHlSetScr(void) {
@@ -82,6 +82,6 @@ void LoadHlListScr(void) {
 
 void UploadHlScr(TaskEntry *entry, void *arg) {
     DC_FlushRange(gHlScr, 0xc0);
-    func_02075868(gHlScr, 0, 0xc0);
-    func_ov004_0229895c(1, entry);
+    GX_LoadBG1Scr(gHlScr, 0, 0xc0);
+    RequestTaskRemoval(1, entry);
 }

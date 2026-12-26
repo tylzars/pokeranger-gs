@@ -4,8 +4,8 @@
 
 class Rc4State {
 public:
-    void func_02067d74(const u8 *a1, u32 a2);
-    void func_02067e9c(u8 *a, u32 b, u8 *c);
+    void Init(const u8 *a1, u32 a2);
+    void Crypt(u8 *a, u32 b, u8 *c);
 
     /* 000 */ s32 mFirstIndex;
     /* 004 */ s32 mSecondIndex;
@@ -20,7 +20,7 @@ struct Rc4ByteState {
 };
 
 extern "C" {
-void func_02068078(void *a0, u8 *a1, u32 a2, u8 *a3);
+void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3);
 }
 
-void func_02067e0c(struct Rc4ByteState *a0, u8 *a1, u32 a2);
+void InitRc4ByteState(struct Rc4ByteState *a0, u8 *a1, u32 a2);

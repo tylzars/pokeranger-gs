@@ -6,144 +6,144 @@
 #include "ov027/code_020da458.h"
 #include "ov027/code_020d8ad8.h"
 
-extern u8 data_ov027_020eaa60[];
-extern u8 data_ov027_020eacdc[];
+extern u8 gLinkParentParameter[];
+extern u8 gWirelessLink[];
 
-u8 data_ov027_020eaa60[64] = {0, 0, 0,    0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0,
-                              0, 0, 0xc8, 0, 0, 0, 0, 0, 0,    0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              0, 0, 0,    0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 data_ov027_020eacdc[236];
+u8 gLinkParentParameter[64] = {0, 0, 0,    0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0,
+                               0, 0, 0xc8, 0, 0, 0, 0, 0, 0,    0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                               0, 0, 0,    0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 gWirelessLink[236];
 
-void func_ov027_020da458(void) {
+void EndWirelessLink(void) {
     WirelessLink *v2;
 
-    func_ov027_020da510(0xc);
-    switch (func_ov027_020da4dc()) {
+    SetRequestedState(0xc);
+    switch (GetWirelessState()) {
         case 0:
         case 1:
-            func_020848b4();
-            func_ov027_020da604(1);
+            WM_Finish();
+            SetWirelessFinished(1);
             break;
         case 9:
-            if (func_ov027_020da5cc() != 0) {
+            if (IsWirelessConnected() != 0) {
                 return;
             }
-            v2 = (WirelessLink *) func_ov027_020da4d0();
-            func_ov027_020dae00();
+            v2 = (WirelessLink *) GetWirelessLink();
+            RequestLinkReset();
             v2->mResetRequested = 1;
             break;
     }
 }
 
-s32 func_ov027_020da4b4(void) {
-    return func_ov027_020da4d0()->mEnded;
+s32 IsLinkEnded(void) {
+    return GetWirelessLink()->mEnded;
 }
 
-ParentParameter *func_ov027_020da4c4(void) {
-    return (ParentParameter *) data_ov027_020eaa60;
+ParentParameter *GetLinkParentParameter(void) {
+    return (ParentParameter *) gLinkParentParameter;
 }
 
-struct WirelessLink *func_ov027_020da4d0(void) {
-    return (struct WirelessLink *) data_ov027_020eacdc;
+struct WirelessLink *GetWirelessLink(void) {
+    return (struct WirelessLink *) gWirelessLink;
 }
 
-u32 func_ov027_020da4dc(void) {
-    return *(u8 *) func_ov027_020da4d0();
+u32 GetWirelessState(void) {
+    return *(u8 *) GetWirelessLink();
 }
 
-WirelessLink *func_ov027_020da4ec(s32 a0) {
+WirelessLink *SetWirelessState(s32 a0) {
     WirelessLink *v1;
 
-    v1 = (WirelessLink *) func_ov027_020da4d0();
+    v1 = (WirelessLink *) GetWirelessLink();
     v1->mState = a0;
     return v1;
 }
 
 u8 DWCi_GetConnectionAID(void) {
-    return ((u8 *) func_ov027_020da4d0())[1];
+    return ((u8 *) GetWirelessLink())[1];
 }
 
-WirelessLink *func_ov027_020da510(s32 a0) {
+WirelessLink *SetRequestedState(s32 a0) {
     WirelessLink *v1;
 
-    v1 = (WirelessLink *) func_ov027_020da4d0();
+    v1 = (WirelessLink *) GetWirelessLink();
     v1->mRequestedState = a0;
     return v1;
 }
 
-s32 func_ov027_020da524(void) {
-    return func_ov027_020da4d0()->mRole;
+s32 GetWirelessRole(void) {
+    return GetWirelessLink()->mRole;
 }
 
-struct WirelessLink *func_ov027_020da534(s32 a0) {
-    struct WirelessLink *p = func_ov027_020da4d0();
+struct WirelessLink *SetWirelessRole(s32 a0) {
+    struct WirelessLink *p = GetWirelessLink();
 
     ((WirelessLink *) p)->mRole = a0;
     return p;
 }
 
-s32 func_ov027_020da548(void) {
-    return func_ov027_020da4d0()->mPort;
+s32 GetDataPort(void) {
+    return GetWirelessLink()->mPort;
 }
 
-Unkov027_020da558 *func_ov027_020da558(void) {
-    return (Unkov027_020da558 *) (func_ov027_020da4d0()->mScanParam);
+Unkov027_020da558 *GetScanParameter(void) {
+    return (Unkov027_020da558 *) (GetWirelessLink()->mScanParam);
 }
 
-s32 func_ov027_020da568(void) {
-    return func_ov027_020da4d0()->mSendBufferSize;
+s32 GetSendBufferSize(void) {
+    return GetWirelessLink()->mSendBufferSize;
 }
 
-s32 func_ov027_020da578(void) {
-    return func_ov027_020da4d0()->mReceiveBufferSize;
+s32 GetRecvBufferSize(void) {
+    return GetWirelessLink()->mReceiveBufferSize;
 }
 
-s32 func_ov027_020da588(void) {
-    return func_ov027_020da4d0()->mSendBuffer;
+s32 GetSendBuffer(void) {
+    return GetWirelessLink()->mSendBuffer;
 }
 
-s32 func_ov027_020da598(void) {
-    return func_ov027_020da4d0()->mReceiveBuffer;
+s32 GetRecvBuffer(void) {
+    return GetWirelessLink()->mReceiveBuffer;
 }
 
-Unkov027_020da5a8 *func_ov027_020da5a8(void) {
-    return (Unkov027_020da5a8 *) (func_ov027_020da4d0()->mScanBuf);
+Unkov027_020da5a8 *GetBeaconBuffer(void) {
+    return (Unkov027_020da5a8 *) (GetWirelessLink()->mScanBuf);
 }
 
-struct WirelessLink *func_ov027_020da5b8(s32 a0) {
-    struct WirelessLink *p = func_ov027_020da4d0();
+struct WirelessLink *SetOwnAid(s32 a0) {
+    struct WirelessLink *p = GetWirelessLink();
 
     ((WirelessLink *) p)->mAid = a0;
     return p;
 }
 
-s32 func_ov027_020da5cc(void) {
-    return func_ov027_020da4d0()->mConnected;
+s32 IsWirelessConnected(void) {
+    return GetWirelessLink()->mConnected;
 }
 
-void func_ov027_020da5dc(s32 a0) {
-    func_ov027_020da4d0()->mConnected = a0;
+void SetWirelessConnected(s32 a0) {
+    GetWirelessLink()->mConnected = a0;
 }
 
-struct WirelessLink *func_ov027_020da5f0(s32 a0) {
-    struct WirelessLink *p = func_ov027_020da4d0();
+struct WirelessLink *SetWirelessWasDisconnected(s32 a0) {
+    struct WirelessLink *p = GetWirelessLink();
 
     ((WirelessLink *) p)->mWasDisconnected = a0;
     return p;
 }
 
-void func_ov027_020da604(s32 a0) {
-    func_ov027_020da4d0()->mEnded = a0;
+void SetWirelessFinished(s32 a0) {
+    GetWirelessLink()->mEnded = a0;
 }
 
-s32 func_ov027_020da618(void) {
-    return (s32) ((u8 *) func_ov027_020da4d0() + 0x90);
+s32 GetRoleTableArea(void) {
+    return (s32) ((u8 *) GetWirelessLink() + 0x90);
 }
 
-struct LinkChildWork *func_ov027_020da628(void) {
-    return (struct LinkChildWork *) func_ov027_020da618();
+struct LinkChildWork *GetParentTable(void) {
+    return (struct LinkChildWork *) GetRoleTableArea();
 }
 
-struct Unkov027_020d8b60Z *func_ov027_020da634(void) {
-    return (struct Unkov027_020d8b60Z *) func_ov027_020da618();
+struct Unkov027_020d8b60Z *GetChildTable(void) {
+    return (struct Unkov027_020d8b60Z *) GetRoleTableArea();
 }

@@ -9,10 +9,10 @@
 extern "C" {
 #endif
 
-s32 func_0206cc18(s32 a0, s32 a1);
-void func_0206cc78(NNSSndSeqPlayer **a0, int a1);
-void func_0206cc8c(NNSSndHandle *a0, s32 a1);
-void func_0206cca0(NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+s32 CountSeqArcPlayers(s32 a0, s32 a1);
+void NNS_SndPlayerSetVolume(NNSSndSeqPlayer **a0, int a1);
+void NNS_SndPlayerSetInitialVolume(NNSSndHandle *a0, s32 a1);
+void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }

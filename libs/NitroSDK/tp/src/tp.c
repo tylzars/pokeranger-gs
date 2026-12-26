@@ -5,10 +5,10 @@ OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 TPWork gTouchPanelState;
 int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
-void func_0207b828(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(int fifotag, int proc);
-void func_020793c0(void);
+void OS_Terminate(void);
 
 // Handles a word from the other processor: stores automatic samples, finishes requests and reports errors.
 void TPi_TpCallback(int tag, u32 data, BOOL err) {
@@ -91,7 +91,7 @@ void TPi_TpCallback(int tag, u32 data, BOOL err) {
         return;
     }
 term:
-    func_020793c0();
+    OS_Terminate();
 }
 
 // Sets up the touch panel channel on the first call only.
@@ -100,7 +100,7 @@ void TP_Init(void) {
         return;
     }
     gTouchPanelState.initialized = 1;
-    func_0207b828();
+    PXI_Init();
     gTouchPanelState.index = 0;
     gTouchPanelState.callback = NULL;
     gTouchPanelState.buf = NULL;

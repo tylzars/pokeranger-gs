@@ -15,7 +15,7 @@ struct Unk02087b48 {
 extern "C" {
 #endif
 
-void func_02087b48(u8 *childData, u32 child);
+void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child);
 
 #ifdef __cplusplus
 }

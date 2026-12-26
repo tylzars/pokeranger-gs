@@ -14,15 +14,15 @@ void OS_InitLock(void) {
     }
     v1 = TRUE;
     lockp->mLockFlag = 0;
-    ((void (*)()) func_02076c30)(0x7e, lockp, 0);
+    ((void (*)()) OS_LockByWord)(0x7e, lockp, 0);
     while (lockp->mExtension != 0) {
         WaitByLoop(0x400);
     }
     *(volatile s32 *) 0x27fffb0 = -1;
     *(volatile s32 *) 0x27fffb4 = -0x10000;
-    func_02079c2c(0, (void *) 0x27fffc0, 0x28);
+    MIi_CpuClear32(0, (void *) 0x27fffc0, 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
-    func_02076cb4(0x7e, lockp, 0);
-    ((void (*)()) func_02076c30)(0x7f, lockp, 0);
+    OS_UnlockByWord(0x7e, lockp, 0);
+    ((void (*)()) OS_LockByWord)(0x7f, lockp, 0);
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-WMStatus *func_02084f80(void);
+WMStatus *WMi_GetStatusAddress(void);
 
 #ifdef __cplusplus
 }

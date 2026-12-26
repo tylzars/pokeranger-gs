@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern u8 data_0209ca40[];
+extern u8 gObjShapes[];
 
 #ifdef __cplusplus
 }

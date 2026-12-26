@@ -7,7 +7,7 @@
 void FillStrmBuffer(NNSSndStrm *stream, s32 status);
 extern NNSFndList sStrmList;
 extern NNSSndStrmChannel sStrmChannel[16];
-void func_0206d868(NNSSndStrm *stream);
+void StrmAlarmCallback(NNSSndStrm *stream);
 s32 NNS_SndAllocAlarm(void);
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.
@@ -40,7 +40,7 @@ BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32
         SND_SetupChannelPcm(ch, format, sStrmChannel[ch].mBuffer, 1, 0, stream->mChBufLen >> 2, 0x7f, 0, timer << 5,
                             0x40);
     }
-    SND_SetupAlarm(stream->mAlarmNo, tick, tick, (SNDAlarmHandler) func_0206d868, stream);
+    SND_SetupAlarm(stream->mAlarmNo, tick, tick, (SNDAlarmHandler) StrmAlarmCallback, stream);
     NNS_FndAppendListObject(&sStrmList, stream);
     stream->mFormat = format;
     stream->mInterval = interval;

@@ -128,8 +128,8 @@ void CWaterInfoState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
     s32 v5;
     CActor *v6;
 
-    v1 = data_020aa19c.func_02001d9c();
-    data_020aa0f4.func_0200148c();
+    v1 = gGameData.func_02001d9c();
+    gChapterProgress.func_0200148c();
     v2 = mUnk_04;
     switch (v2) {
         case 1:
@@ -211,7 +211,7 @@ struct Unk0206abb0;
 s32 func_ov023_020d2f28(s32 a0, Unk0206abb0 *a1, s32 a2) {
     s32 v1;
 
-    return 0x60 - ((v1 = func_0206ac44((NNSG2dFont *) a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
+    return 0x60 - ((v1 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
 }
 
 void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3) {

@@ -14,9 +14,9 @@ void UpdateTimedMessageFadeIn(void);
 extern "C" {
 #endif
 
-void func_ov004_02284910(void);
-void func_ov004_02284920(void);
-void func_ov004_02284924(void);
+void UpdateTimedMessage(void);
+void UpdateTimedMessageNop(void);
+void StartTimedMessageFadeOut(void);
 
 #ifdef __cplusplus
 }
@@ -38,9 +38,9 @@ void UpdateTimedMessageRelease(void);
 extern "C" {
 #endif
 
-void func_ov004_022849c4(void);
-void func_ov004_022849f8(void);
-void func_ov004_02284a34(void);
+void UpdateTimedMessageFrames(void);
+void SetupChildWaitMessage(void);
+void LoadChildWaitMessageFileAndSetBgCnt(void);
 
 #ifdef __cplusplus
 }

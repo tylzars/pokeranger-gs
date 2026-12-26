@@ -32,7 +32,7 @@ struct Unk0206ce60Z {
     /* 20 */ u8 mUnk_20;
 };
 
-void func_0206ce60(void);
+void NNSi_SndPlayerMain(void);
 
 #ifdef __cplusplus
 }

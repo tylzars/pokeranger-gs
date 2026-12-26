@@ -10,7 +10,7 @@
 #include "code_0207699c.h"
 #include "os_interrupt.h"
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 ObjCharRanges *gObjCharRanges;
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
 extern struct OamBuffers *gOamBuffers;
@@ -19,18 +19,18 @@ void PushPointerStack(PointerStack *stack, void *pointer);
 void InitObjCharRanges(void) {
     s32 screen;
 
-    gObjCharRanges = func_ov004_022975e8(0x340, 4);
+    gObjCharRanges = AllocZeroedExpHeapBlock(0x340, 4);
     for (screen = 0; screen < 2; screen++) {
         gObjCharRanges[screen].mFreeRanges = CreateFilledPointerStack(0x20, &gObjCharRanges[screen], 0xc);
         gObjCharRanges[screen].mList = CreateNodeList();
         gObjCharRanges[screen].mListStart.mStart = OBJ_CHAR_RANGE_FIRST_UNIT;
         gObjCharRanges[screen].mListEnd.mStart = OBJ_CHAR_RANGE_END_UNIT;
-        func_ov004_02297fb4(gObjCharRanges[screen].mList, &gObjCharRanges[screen].mListStart);
-        func_ov004_02297fa4(gObjCharRanges[screen].mList, &gObjCharRanges[screen].mListEnd);
+        AddNodeToListFront(gObjCharRanges[screen].mList, &gObjCharRanges[screen].mListStart);
+        AddNodeToListBack(gObjCharRanges[screen].mList, &gObjCharRanges[screen].mListEnd);
     }
 }
 
-ObjCharRange *func_ov004_02298218(s32 a0, s32 a1, s32 a2, s32 *a3) {
+ObjCharRange *CreateObjCharRange(s32 a0, s32 a1, s32 a2, s32 *a3) {
     ObjCharRange *v1;
     ObjCharRange *v2;
     ObjCharRange *v3;
@@ -59,7 +59,7 @@ ObjCharRange *func_ov004_02298218(s32 a0, s32 a1, s32 a2, s32 *a3) {
             } while (v2 != &v4[a0].mListEnd);
         }
         if (v2 == &gObjCharRanges[a0].mListEnd) {
-            func_020793c0();
+            OS_Terminate();
         }
     } else {
         v4 = gObjCharRanges;
@@ -77,7 +77,7 @@ ObjCharRange *func_ov004_02298218(s32 a0, s32 a1, s32 a2, s32 *a3) {
             } while (v2 != &v4[a0].mListStart);
         }
         if (v2 == &gObjCharRanges[a0].mListStart) {
-            func_020793c0();
+            OS_Terminate();
         }
     }
     *a3 = v1->mStart;

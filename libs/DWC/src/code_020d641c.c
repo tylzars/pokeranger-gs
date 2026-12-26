@@ -60,7 +60,7 @@ s32 func_ov027_020d641c(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = ((s32(*)()) func_02085854)((*(struct Unkov027_020eacb4B_3 **) &data_ov027_020eacb4), func_ov027_020d6464, 2);
+    v1 = ((s32(*)()) WM_Initialize)((*(struct Unkov027_020eacb4B_3 **) &data_ov027_020eacb4), func_ov027_020d6464, 2);
     if (v1 == 2) {
         return 1;
     }

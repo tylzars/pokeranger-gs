@@ -14,20 +14,20 @@
 #include "ov004/code_0229768c.h"
 #include "ov004/sound_data.h"
 
-void func_ov004_0228ebbc(void) {
+void SetupXb3Multi(void) {
     gXb3MultiChosen = 0;
-    func_ov004_0228ec0c();
+    LoadXb3MultiFilesAndSetBgCnt();
     LoadHlScr(8);
-    func_ov004_0227da28(0x38, -1, 0);
-    func_ov004_0227dbd4(1);
-    func_ov004_0227dc5c(0x27);
-    func_ov004_02281b5c(func_ov004_0228ecb4);
+    ShowSubScreenMessage(0x38, -1, 0);
+    CreateObjectsForMenuPair(1);
+    PrintMessage(0x27);
+    SetUpdateFunction(StartXb3MultiFadeIn);
 }
 
-void func_ov004_0228ec0c(void) {
-    LoadFileToVram("char/jbBgStep2.ncg.l", func_02075c28);
+void LoadXb3MultiFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep2.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
-    LoadFileToVram("char/xb3Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb3Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -35,60 +35,60 @@ void func_ov004_0228ec0c(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228ecb4(void) {
+void StartXb3MultiFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateXb3MultiFadeIn);
+    SetUpdateFunction(UpdateXb3MultiFadeIn);
 }
 
 u8 gXb3MultiChosen;
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0227dc24(u32 variant);
-void func_ov004_0228ed44(void);
+void CreateSlideButtonsForMenuPair(u32 variant);
+void UpdateXb3MultiButtonsIn(void);
 
 void UpdateXb3MultiFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
     if ((fadeSlotBusy == 0) && (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(0), fadeSlotBusy == 0)) {
-        func_ov004_0227dc24(6);
-        func_ov004_02281b5c(func_ov004_0228ed44);
+        CreateSlideButtonsForMenuPair(6);
+        SetUpdateFunction(UpdateXb3MultiButtonsIn);
     }
 }
 
-void func_ov004_0228ed44(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateXb3MultiButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_0228ed6c);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateXb3Multi);
 }
 
-void func_ov004_0228ed6c(void) {
-    func_ov004_0228ed80();
-    func_ov004_0228edb8();
-    func_ov004_0228edbc();
+void UpdateXb3Multi(void) {
+    UpdateXb3MultiInput();
+    UpdateXb3MultiNop();
+    UpdateXb3MultiResult();
 }
 
-void func_ov004_0228ed80(void) {
+void UpdateXb3MultiInput(void) {
     BOOL v1;
 
     if (AreKeysPressed(1)) {
-        func_ov004_0227d4dc(1);
+        SetButtonResultIfNone(1);
     }
     v1 = AreKeysPressed(2);
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_0228edb8(void) {}
+void UpdateXb3MultiNop(void) {}
 
-void func_ov004_0228edbc(void) {
-    switch (func_ov004_0227d4c8()) {
+void UpdateXb3MultiResult(void) {
+    switch (GetButtonResult()) {
         default:
             return;
         case 0:
@@ -99,55 +99,55 @@ void func_ov004_0228edbc(void) {
             gXb3MultiChosen = 1;
             break;
     }
-    func_ov004_02281b5c(func_ov004_0228ee0c);
+    SetUpdateFunction(StartXb3MultiClose);
 }
 
-void func_ov004_0228ee0c(void) {
-    func_ov004_0227d554();
+void StartXb3MultiClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_0228ee2c);
+    SetUpdateFunction(UpdateXb3MultiFadeOut);
 }
 
-void func_ov004_0228ee2c(void) {
+void UpdateXb3MultiFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
+    StartSlideButtonsOut();
     if (gXb3MultiChosen == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(UpdateXb3MultiRelease);
+    SetUpdateFunction(UpdateXb3MultiRelease);
 }
 
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0228ef68(void);
+void SetupUsb(void);
 extern u8 gXb3MultiChosen;
-void func_ov004_02281b6c(u32 first, u32 second);
-BOOL func_ov004_0227d510(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
+BOOL IsSlideButtonsNotSlidingOut(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_0228cba4(void);
-void func_ov004_02296e60(u32 index);
+void CreateAp(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 
 void UpdateXb3MultiRelease(void) {
     int queryResult;
     queryResult = IsBlendBrightnessFadeSlotBusy(0);
     if ((queryResult == 0) &&
         (((gXb3MultiChosen != 0 || (queryResult = IsBlendBrightnessFadeSlotBusy(1), queryResult == 0)) &&
-          (queryResult = func_ov004_0227d510(), queryResult != 0)))) {
-        func_ov004_02296e60(0);
+          (queryResult = IsSlideButtonsNotSlidingOut(), queryResult != 0)))) {
+        ReleaseBgTextCanvasOfScreen(0);
         if (gXb3MultiChosen == 0) {
             HideSubScreenMessage();
             ClearDispcntBits(1, 1);
         }
         ClearDispcntBits(0, 0x15);
         if (gXb3MultiChosen == 0) {
-            func_ov004_02281b6c(2, 1);
-            func_ov004_02281b5c(func_ov004_0228cba4);
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(CreateAp);
             return;
         }
-        func_ov004_02281b6c(2, 1);
-        func_ov004_02281b5c(func_ov004_0228ef68);
+        SetPrimaryMenuPair(2, 1);
+        SetUpdateFunction(SetupUsb);
     }
 }

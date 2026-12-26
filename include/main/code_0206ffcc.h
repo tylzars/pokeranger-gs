@@ -8,4 +8,4 @@ struct Unk020701a0Z {
     /* 4 */ u32 mUnk_04;
 };
 
-void func_020701a0(NNSSndStrmPlayer *a0);
+void SwitchToNextStrm(NNSSndStrmPlayer *a0);

@@ -122,7 +122,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             mUnk_40.mUnk_c08 = v4;
             func_ov030_020d5088((Unkov030_020d5088 *) &mUnk_40);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
-            func_020741e4();
+            GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(8);
             v5 = mUnk_08 | 1;
             mUnk_08 = v5;
@@ -133,7 +133,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             if (v6 != 0) {
                 return;
             }
-            func_02073f6c(8);
+            GX_SetBankForSubOBJ(8);
             v7 = mUnk_10.func_02012dd0(1);
             v7->func_v7();
             func_v14();
@@ -163,8 +163,8 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             if (v10 != 0) {
                 return;
             }
-            v11 = data_020aa19c.func_02001d9c();
-            v12 = data_020aa0f4.func_0200148c();
+            v11 = gGameData.func_02001d9c();
+            v12 = gChapterProgress.func_0200148c();
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
                 return;
             }

@@ -35,7 +35,7 @@ static inline s32 *func_ov027_020df994_inline2() {
 
     if (!v1) {
         printf((const char *) data_ov027_020eaacc);
-        func_0208da10();
+        abort();
     }
     return v1;
 }
@@ -108,7 +108,7 @@ void Unkov027_020dfe50::func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2) {
     if (v1 >= 0x200) {
         v2 = &b0;
         do {
-            func_0200119c(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
+            FreeObject(mUnk_08.mUnk_00[mUnk_08.mUnk_04]);
             *v2 = 0;
             v3 = mUnk_08.mUnk_04 + 1;
             mUnk_08.mUnk_04 = v3;
@@ -142,7 +142,7 @@ static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *self, Un
         p = &base[q->mUnk_04];
         while (p != end) {
             if (*p != 0) {
-                func_0200119c(*p);
+                FreeObject(*p);
             }
             p++;
             if (p == limit) {
@@ -159,7 +159,7 @@ Unkov027_020dfef4::~Unkov027_020dfef4() {
 
 void func_ov027_020dff90(u8 *a0) {
     printf((const char *) a0);
-    func_0208da10();
+    abort();
 }
 
 void func_ov027_020dffa0(struct Unkov027_020dec64 *a0, u32 a1) {
@@ -244,5 +244,5 @@ u32 func_ov027_020e02bc(struct Unkov027_020dec64 *a0, u32 a1) {
 
 void func_ov027_020e03cc(void) {
     printf((const char *) data_ov027_020eab94);
-    func_0208da10();
+    abort();
 }

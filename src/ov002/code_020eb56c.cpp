@@ -302,7 +302,7 @@ s32 CFieldPartyNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 void CFieldActor::func_ov002_020ebef0(char *a1) {
-    func_0208cfc4((char *) this + 0x8e4, a1, 0x20);
+    CopyStringUpToSize((char *) this + 0x8e4, a1, 0x20);
 }
 
 void CFieldPartyNpc::func_v4() {

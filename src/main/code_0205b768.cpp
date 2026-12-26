@@ -39,8 +39,8 @@ void func_0205b79c(struct Unk0205b624 *a0, u8 *a1) {
 
     x = func_0205bcb8(a0) + (a0->mUnk_510 >> 0xc);
     y = (a0->mUnk_514 >> 0xc) + 0xb;
-    func_02074ddc(a1, 0, 0, 3, 0x27, 0x12, 0);
-    func_02074cc8(a1, 0x421);
+    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListColor(a1, 0x421);
     x2 = x - 1;
     func_0205b4f0(a1, (s16) x2, y, 1, 7);
     func_0205b4f0(a1, (s16) x2, (s16) (y - 1), (s16) ((a0->mUnk_51c - 1) * 0xa + 1), 1);
@@ -59,15 +59,15 @@ void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     v1 = (a0->mUnk_514 >> 0xc) + 0xb;
     v2 = a0->mUnk_521;
     if (a2 == v2 || a2 == a0->mUnk_51c - 1) {
-        func_02074ddc(a1, 0, 0, 3, 0x26, 0x12, 0);
-        func_02074cc8(a1, 0x80c);
+        AddCommandListPolygonAttr(a1, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListColor(a1, 0x80c);
     } else {
-        func_02074ddc(a1, 0, 0, 3, 0x26, 0x12, 0);
-        func_02074cc8(a1, 0x2108);
+        AddCommandListPolygonAttr(a1, 0, 0, 3, 0x26, 0x12, 0);
+        AddCommandListColor(a1, 0x2108);
     }
     func_0205b4f0(a1, v3, v1, 9, 7);
-    func_02074ddc(a1, 0, 0, 3, 0x27, 0x12, 0);
-    func_02074cc8(a1, 0x421);
+    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
+    AddCommandListColor(a1, 0x421);
     func_0205b4f0(a1, (s16) (v3 + 9), v1, 1, 7);
 }
 
@@ -104,13 +104,13 @@ void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     point[0] = 5;
     s32 v10 = v4 >> 0x10;
     v11 = v7 >> 0x10;
-    func_02074ddc(a1, 0, 0, 3, 0x27, 0x1f, 0);
-    func_02074cc8(a1, b12.mUnk_00[a2]);
+    AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x1f, 0);
+    AddCommandListColor(a1, b12.mUnk_00[a2]);
     func_0205b4f0(a1, (s16) (pos[a2][0] + (v7 >> 0x10)), (s16) (pos[a2][1] + (v4 >> 0x10)), 3, 2);
     if (a2 != a0->mUnk_51d) {
         return;
     }
-    func_02074cc8(a1, 0x77bd);
+    AddCommandListColor(a1, 0x77bd);
     func_0205b4f0(a1, (s16) (v11 - 1), v10, 1, 7);
     func_0205b4f0(a1, (s16) (v11 + 9), v10, 1, 7);
     v12 = v11 - 1;

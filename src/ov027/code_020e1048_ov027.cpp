@@ -71,7 +71,7 @@ struct Unkov027_020dec64 *func_ov027_020e1254(struct Unkov027_020dec64 *a0) {
     if (a0->mUnk_00 != 0) {
         u32 v1 = a0->func_ov027_020dec64_inline6();
         a0->func_ov027_020dec64_inline7(v1, Unkov027_020dfe50C());
-        func_0200119c(a0->mUnk_00);
+        FreeObject(a0->mUnk_00);
     }
     return a0;
 }
@@ -176,7 +176,7 @@ void func_ov027_020e161c(struct Unkov027_020dec64 *a0, u32 a1, struct Unkov027_0
     v2 = (s32 **) operator new(a1 + 1 << 2);
     if (v2 == 0) {
         printf((const char *) data_ov027_020eaae8);
-        func_0208da10();
+        abort();
     }
     a0->mUnk_00 = v2;
     a0->mUnk_0c = a1 + 1;

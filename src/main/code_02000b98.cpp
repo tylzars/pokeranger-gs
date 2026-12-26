@@ -32,11 +32,11 @@ const char *data_020a1c60[3] = {"data_game_us", "data_localize_us", NULL};
 u8 data_020a1c90[5] = "data";
 u8 data_020bd36c[4];
 
-s32 func_02000b98(s32 a0) {
+s32 NitroStartUp(s32 a0) {
     return a0;
 }
 
-const void *func_02000b9c(const void *a0) {
+const void *OSi_ReferSymbol(const void *a0) {
     return a0;
 }
 
@@ -94,7 +94,7 @@ s32 CHeap::func_02000dec() {
     if (v1 == 0) {
         return 0;
     }
-    func_0206891c((NNSFndHeapHandle) v1);
+    NNS_FndDestroyExpHeap((NNSFndHeapHandle) v1);
     mUnk_04 = 0;
     mUnk_08 = 0;
     return 1;
@@ -300,15 +300,15 @@ void *operator new(unsigned long a0) {
     return data_020aa0c8.func_02000edc(a0, 4);
 }
 
-void *func_02001180(s32 a0) {
+void *AllocArray(s32 a0) {
     return data_020aa0c8.func_02000edc(a0, 4);
 }
 
-void func_0200119c(void *a0) {
+void FreeObject(void *a0) {
     data_020aa0c8.func_02000ef8(a0);
 }
 
-void func_020011b4(void *a0) {
+void FreeArray(void *a0) {
     data_020aa0c8.func_02000ef8(a0);
 }
 

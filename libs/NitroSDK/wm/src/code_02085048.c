@@ -1,7 +1,7 @@
 #include "code_02085048.h"
 
 void DC_InvalidateRange(void *addr, u32 size);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 asm void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
 s32 WMi_CheckInitialized(void);
@@ -22,7 +22,7 @@ s32 WM_SetIndCallback(WirelessMessageCallback callback) {
         OS_RestoreInterrupts(e);
         return r;
     }
-    func_02084ab0()->mUnk_0c8 = callback;
+    GetSystemWork()->mUnk_0c8 = callback;
     OS_RestoreInterrupts(e);
     return 0;
 }
@@ -52,7 +52,7 @@ int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
         OS_RestoreInterrupts(e);
         return r;
     }
-    w = func_02084ab0();
+    w = GetSystemWork();
     w->indCb[port] = callback;
     w->indArg[port] = arg;
     if (callback != 0) {
@@ -66,7 +66,7 @@ int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
 
 // Copies the status area into statusBuf.
 int WM_ReadStatus(void *statusBuf) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     int r = WMi_CheckInitialized();
     if (r != 0) {
         return r;
@@ -80,7 +80,7 @@ int WM_ReadStatus(void *statusBuf) {
 }
 
 int WM_GetMPSendBufferSize(void) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
@@ -93,7 +93,7 @@ int WM_GetMPSendBufferSize(void) {
 }
 
 int WM_GetMPReceiveBufferSize(void) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     u32 r, t;
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;

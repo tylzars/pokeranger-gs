@@ -1,7 +1,7 @@
 #include "code_02077350.h"
 #include "os_thread.h"
 
-void func_020793c0(void);
+void OS_Terminate(void);
 u32 OS_EnableScheduler(void);
 u32 OS_DisableScheduler(void);
 void OSi_UnlockAllMutex(OSThread *thread);
@@ -12,7 +12,7 @@ void OS_RescheduleThread(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_LoadContext(OSThread *context);
 u32 OSi_GetUnusedThreadId(void);
-asm void func_02079c2c(u32 data, void *dest, u32 size);
+asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OSi_InsertThreadToList(OSThread *thread);
 void OS_SetThreadDestructor(OSThread *thread, void (*destructor)(void *));
@@ -37,14 +37,14 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     OS_InitContext(thread, (u32) func, (u32) stack - 4);
     thread->mR0 = (u32) arg;
     thread->mLr = OS_ExitThread;
-    func_02079c2c(0, (void *) (stackTop + 4), stackSize - 8);
+    MIi_CpuClear32(0, (void *) (stackTop + 4), stackSize - 8);
     thread->mMutex = NULL;
     thread->mMutexQueue.mHead = NULL;
     thread->mMutexQueue.mTail = NULL;
     OS_SetThreadDestructor(thread, NULL);
     thread->mQueue = NULL;
     thread->mLink.mPrev = thread->mLink.mNext = NULL;
-    func_02079c2c(0, thread->mSpecific, 0xc);
+    MIi_CpuClear32(0, thread->mSpecific, 0xc);
     thread->mSpecific[3] = NULL;
     OS_RestoreInterrupts(enabled);
 }
@@ -92,5 +92,5 @@ void OSi_ExitThread_Destroy(void) {
     OS_WakeupThread(&current->mExitQueue);
     OS_EnableScheduler();
     OS_RescheduleThread();
-    func_020793c0();
+    OS_Terminate();
 }

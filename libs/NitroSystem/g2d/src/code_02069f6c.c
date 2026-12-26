@@ -3,7 +3,7 @@
 #include "code_02069f44.h"
 #include "code_02069ef8.h"
 
-void func_02069f6c(NNSG2dCellDataBank *a0) {
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0) {
     s32 v1;
     u16 v2;
     NNSG2dCellDataWithBR *v3;
@@ -31,5 +31,5 @@ void func_02069f6c(NNSG2dCellDataBank *a0) {
     }
     v8 = OFFSET_PTR(struct Unk02069f6cB, v7, (u32) a0);
     a0->mExtendedData = (u32) v8;
-    func_02069ef8(v8);
+    RelocateExtendedCellBlock(v8);
 }

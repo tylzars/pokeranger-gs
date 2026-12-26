@@ -1,6 +1,6 @@
 #include "code_020694a0.h"
 
-NNSiGfdLnkVramBlock *func_020694a0(NNSiGfdLnkVramBlock *a0, s32 a1) {
+NNSiGfdLnkVramBlock *NNSi_GfdInitLnkVramBlockPool(NNSiGfdLnkVramBlock *a0, s32 a1) {
     u32 v1;
     s32 v2;
     NNSiGfdLnkVramBlock *v3;

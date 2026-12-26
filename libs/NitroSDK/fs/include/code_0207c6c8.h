@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_0207c6c8(void);
+s32 FSi_CloseFileCommand(void);
 
 #ifdef __cplusplus
 }

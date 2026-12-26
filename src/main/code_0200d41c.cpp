@@ -72,7 +72,7 @@ struct Unk02069ed8_2 {
 struct Unk02069ed8_2 *func_0200d474(struct Unk0200d474 *a0) {
     struct Unk02069ed8_2 *v1;
 
-    if (func_02069f08((void *) a0->mUnk_0c, (NNSG2dCellDataBank **) &a0->mUnk_18) == 0) {
+    if (UnpackCellBankFile((void *) a0->mUnk_0c, (NNSG2dCellDataBank **) &a0->mUnk_18) == 0) {
         v1 = 0;
         a0->mUnk_18 = v1;
     } else {

@@ -1,7 +1,7 @@
 #include "code_0229dc6c.h"
 #include "code_0229db68.h"
 
-SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler a0, SOCLSocket *a1, s32 a2) {
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler a0, SOCLSocket *a1, s32 a2) {
     SOCLiCommandPacket *v1;
 
     v1 = SOCLi_AllocCommandPacket(a2);

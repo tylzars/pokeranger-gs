@@ -3,9 +3,9 @@
 #include "types.h"
 #include "linked_vram_block_pool.h"
 
-extern s32 (*data_020a980c)(u32);
+extern s32 (*NNS_GfdDefaultFuncFreePlttVram)(u32);
 
-extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
+extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
 typedef struct NNS_GfdLnkPlttVramManager {
     /* 00 */ NNSiGfdLnkVramBlock *mMgr;
@@ -33,7 +33,7 @@ s32 NNS_GfdFreeLnkPlttVram(u32 plttKey);
 extern "C" {
 #endif
 
-void func_02069b44(void);
+void SumPlttVramBlockSizes(void);
 
 #ifdef __cplusplus
 }
@@ -46,8 +46,8 @@ void func_02069b44(void);
 extern "C" {
 #endif
 
-void func_02069ccc(void);
-s32 func_02069d64(NNSG2dBinaryFileHeader *a0, s32 *a1);
+void NNS_GfdResetLnkPlttVramState(void);
+s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, s32 *a1);
 
 #ifdef __cplusplus
 }

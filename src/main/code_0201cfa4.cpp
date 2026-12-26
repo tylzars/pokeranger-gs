@@ -39,8 +39,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
     u32 v17;
     s32 v20;
 
-    v1 = data_020aa0f4.func_0200148c();
-    v2 = data_020aa19c.func_02001d9c();
+    v1 = gChapterProgress.func_0200148c();
+    v2 = gGameData.func_02001d9c();
     v3 = mUnk_8a8;
     if (v3 == 1) {
         v4 = mUnk_8b8 - 1;

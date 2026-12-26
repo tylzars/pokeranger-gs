@@ -99,19 +99,19 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_28[0] = func_020010ec(v8, 4);
     struct Unk02033348D *d = a1->mUnk_08;
     v7 = &d->mUnk_10;
-    func_020765e4(&b0, mUnk_28[0], v8);
-    func_02074ea8(&b0, 0);
+    InitCommandList(&b0, mUnk_28[0], v8);
+    AddCommandListBegin(&b0, 0);
     for (i = 0; i < v4; i++) {
-        func_02074cec(&b0, v7->mUnk_0c << v2, v7->mUnk_0e << v3);
-        func_02074d30(&b0, (s16) (v7->mUnk_00 + v5 / 2), (s16) (v7->mUnk_02 + v6 / 2), 0);
-        func_02074cec(&b0, v7->mUnk_10 << v2, v7->mUnk_12 << v3);
-        func_02074d6c(&b0, (s16) (v7->mUnk_04 + v5 / 2), (s16) (v7->mUnk_06 + v6 / 2));
-        func_02074cec(&b0, v7->mUnk_14 << v2, v7->mUnk_16 << v3);
-        func_02074d6c(&b0, (s16) (v7->mUnk_08 + v5 / 2), (s16) (v7->mUnk_0a + v6 / 2));
+        AddCommandListTexCoord(&b0, v7->mUnk_0c << v2, v7->mUnk_0e << v3);
+        AddCommandListVertex(&b0, (s16) (v7->mUnk_00 + v5 / 2), (s16) (v7->mUnk_02 + v6 / 2), 0);
+        AddCommandListTexCoord(&b0, v7->mUnk_10 << v2, v7->mUnk_12 << v3);
+        AddCommandListVertexXy(&b0, (s16) (v7->mUnk_04 + v5 / 2), (s16) (v7->mUnk_06 + v6 / 2));
+        AddCommandListTexCoord(&b0, v7->mUnk_14 << v2, v7->mUnk_16 << v3);
+        AddCommandListVertexXy(&b0, (s16) (v7->mUnk_08 + v5 / 2), (s16) (v7->mUnk_0a + v6 / 2));
         v7++;
     }
-    func_02074ecc(&b0);
-    mUnk_3c[0] = func_02076604(&b0);
+    AddCommandListEnd(&b0);
+    mUnk_3c[0] = FinishCommandList(&b0);
     func_02033c28();
     mUnk_e8 = 0;
 }

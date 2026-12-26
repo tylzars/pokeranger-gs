@@ -5,14 +5,14 @@ void SND_SetChannelVolume(u32 chBitMask, u32 volume, u32 shift);
 u16 SND_CalcChannelVolume(s32 dB);
 void ForceStopStrm(NNSSndStrm *stream);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void func_02080714(PMSleepCallbackInfo *info);
-void func_0208072c(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 
 void NNS_SndStrmStart(NNSSndStrm *stream) {
     SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
     if (stream->mStartFlag == 0) {
-        func_02080714(&stream->mPreSleepInfo);
-        func_0208072c(&stream->mPostSleepInfo);
+        PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
+        PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
         stream->mStartFlag = 1;
     }
 }

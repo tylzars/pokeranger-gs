@@ -216,11 +216,11 @@ public:
         return mUnk_1ea != 0;
     }
     void func_ov003_020f26f4_inline() {
-        mUnk_298[1].func_02065970();
-        Unk02065970B *v1 = mUnk_298[1].func_02065970_inline();
+        mUnk_298[1].Reset();
+        Unk02065970B *v1 = mUnk_298[1].Reset_inline();
         v1->mUnk_00 = this;
         v1->mUnk_04 = mUnk_702;
-        mUnk_298[1].func_020667e0(mUnk_294, data_ov003_0211bc7c);
+        mUnk_298[1].StartNamedFunction(mUnk_294, data_ov003_0211bc7c);
     }
     void func_ov003_020f12e0(s32 a1, s32 a2);
     void func_ov003_020f217c(s32 a1, s32 a2);

@@ -151,9 +151,9 @@ s32 func_0200b888(struct CG2DCell *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_04 = 2;
     a0->mUnk_08 = a1;
     v1 = a0->mUnk_00;
-    func_0206a68c((struct NNSG2dCellAnimation *) &a0->mUnk_10,
-                  (NNSG2dAnimSequenceData *) NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
-                  v1->mUnk_38.mUnk_18);
+    NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &a0->mUnk_10,
+                             (NNSG2dAnimSequenceData *) NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
+                             v1->mUnk_38.mUnk_18);
     if (a2 >= 0) {
         a0->mUnk_18 = 0;
         a0->mUnk_6c = a2;
@@ -371,7 +371,7 @@ void CTexture::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
     if (a3 != 0) {
         a0->mUnk_1c = 0;
     } else {
-        a3 = (*(s32(**)(...)) & data_020a9800)(a0->mUnk_14, 0, 0);
+        a3 = (*(s32(**)(...)) & NNS_GfdDefaultFuncAllocTexVram)(a0->mUnk_14, 0, 0);
         a0->mUnk_1c = 1;
     }
     if (a3 != 0) {
@@ -379,12 +379,12 @@ void CTexture::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
         if (a2 != 0) {
             NNS_GfdRegisterNewVramTransferTask(0, (u16) a3 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
         } else {
-            func_02076170();
-            func_020761cc((const void *) a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
-            func_0207630c();
+            GX_BeginLoadTex();
+            GX_LoadTex((const void *) a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
+            GX_EndLoadTex();
         }
     } else {
-        func_020793c0();
+        OS_Terminate();
     }
     a0->mUnk_0c = a3;
 }
@@ -404,7 +404,7 @@ void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) 
     if (v1 != 0) {
         a0->mUnk_1c = 0;
     } else {
-        v1 = data_020a9800(a0->mUnk_14, 0, 0);
+        v1 = NNS_GfdDefaultFuncAllocTexVram(a0->mUnk_14, 0, 0);
         a0->mUnk_1c = 1;
     }
     if (v1 != 0) {
@@ -412,9 +412,9 @@ void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) 
         if (a2 != 0) {
             NNS_GfdRegisterNewVramTransferTask(0, (u16) v1 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
         } else {
-            func_02076170();
-            func_020761cc((const void *) a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
-            func_0207630c();
+            GX_BeginLoadTex();
+            GX_LoadTex((const void *) a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
+            GX_EndLoadTex();
         }
     }
     a0->mUnk_0c = v1;
@@ -433,7 +433,7 @@ void CTextureVramBlock::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s
     if (mUnk_0c != 0) {
         return;
     }
-    mUnk_0c = data_020a9800(mUnk_20, 0, 0);
+    mUnk_0c = NNS_GfdDefaultFuncAllocTexVram(mUnk_20, 0, 0);
     mUnk_1c = 1;
 }
 
@@ -463,7 +463,7 @@ Unk020ab014::~Unk020ab014() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -480,7 +480,7 @@ void func_0200bfb4(struct Unk020ab014 *a0) {
     a0->mUnk_08 = 0;
     v1 = a0->mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         a0->mUnk_04 = 0;
     }
     a0->mUnk_00 = 0;

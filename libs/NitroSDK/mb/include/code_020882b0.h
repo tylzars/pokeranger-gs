@@ -8,7 +8,7 @@ struct Unk020882b0;
 extern "C" {
 #endif
 
-void func_020882b0(struct Unk020882b0 *a0);
+void MBi_ReloadCache(struct Unk020882b0 *a0);
 
 #ifdef __cplusplus
 }

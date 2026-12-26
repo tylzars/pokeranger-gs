@@ -13,17 +13,17 @@
 #include "display_blend_affine_setup.h"
 #include "ov004/code_0227d1c8.h"
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
-void func_020793c0(void);
+void OS_Terminate(void);
 
 void InitBlendBrightnessFadeSlotsFaded(void) {
-    gBlendBrightnessFadeSlots = func_ov004_022975e8(0x18, 4);
+    gBlendBrightnessFadeSlots = AllocZeroedExpHeapBlock(0x18, 4);
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0x10);
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, 0x10);
 }
 
-void func_ov004_022966dc(void) {
+void FreeBlendBrightnessFadeSlots(void) {
     FreeExpHeapBlockAndClearPointer(&gBlendBrightnessFadeSlots);
 }
 
@@ -41,11 +41,11 @@ u8 IsBlendBrightnessFadeSlotBusy(int screen) {
 
 BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
-const struct BlendBrightnessFadeTables data_ov004_022afef8 = {
+const struct BlendBrightnessFadeTables gBlendBrightnessFadeTables = {
     {{0, -16, 0, 0x10}}, {{0x11, 0x10, 1, 0}}, {{-16, 0, 0x10, 0}}};
 
 u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
-    BlendFadeKindValues b0 = data_ov004_022afef8.mStartLevels;
+    BlendFadeKindValues b0 = gBlendBrightnessFadeTables.mStartLevels;
     BlendBrightnessFadeSlot *v1;
 
     if (a1 == 1) {
@@ -61,7 +61,7 @@ u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
     } else {
         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mByKind[a0]);
     }
-    v1->mTask = func_ov004_022988b4(1, func_ov004_022967ec, (void *) v1, 0xc8);
+    v1->mTask = AddTask(1, AdvanceBlendBrightnessFade, (void *) v1, 0xc8);
     v1->mFrames = 0;
     v1->mKind = a0;
     v1->mFrameCount = a3;
@@ -69,12 +69,12 @@ u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
     return 1;
 }
 
-void func_ov004_022967ec(TaskEntry *a0, void *arg) {
+void AdvanceBlendBrightnessFade(TaskEntry *a0, void *arg) {
     BlendBrightnessFadeSlot *a1 = arg;
     s32 v11;
     s32 v12;
-    BlendFadeKindValues b4 = data_ov004_022afef8.mBitsByKind;
-    BlendFadeKindValues b0 = data_ov004_022afef8.mFinalLevels;
+    BlendFadeKindValues b4 = gBlendBrightnessFadeTables.mBitsByKind;
+    BlendFadeKindValues b0 = gBlendBrightnessFadeTables.mFinalLevels;
 
     a1->mFrames++;
     v11 = FX_DivS32(a1->mFrames << 4, a1->mFrameCount);
@@ -99,11 +99,11 @@ void func_ov004_022967ec(TaskEntry *a0, void *arg) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, b0.mByKind[a1->mKind]);
     }
     a1->mEnabled = 0;
-    func_ov004_0229895c(1, a0);
+    RequestTaskRemoval(1, a0);
 }
 
-TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
-void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void RequestTaskRemoval(u32 a0, TaskEntry *a1);
 
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
@@ -113,7 +113,7 @@ u32 StartBlendBrightnessFadeWait(u16 frameCount) {
     if (slot->mEnabled != 0) {
         return 0;
     }
-    slot->mTask = func_ov004_022988b4(1, AdvanceBlendBrightnessFadeWait, (void *) slot, 200);
+    slot->mTask = AddTask(1, AdvanceBlendBrightnessFadeWait, (void *) slot, 200);
     slot->mFrames = 0;
     slot->mFrameCount = frameCount;
     slot->mEnabled = 1;
@@ -125,6 +125,6 @@ void AdvanceBlendBrightnessFadeWait(TaskEntry *task, void *arg) {
     slot->mFrames++;
     if (slot->mFrames >= slot->mFrameCount) {
         slot->mEnabled = 0;
-        func_ov004_0229895c(1, task);
+        RequestTaskRemoval(1, task);
     }
 }

@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 func_0206a490(struct NNSG2dAnimController *a0);
-void func_0206a4f0(struct NNSG2dAnimController *a0, NNSG2dAnimSequenceData *a1);
+s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
+void NNS_G2dBindAnimCtrl(struct NNSG2dAnimController *a0, NNSG2dAnimSequenceData *a1);
 
 #ifdef __cplusplus
 }

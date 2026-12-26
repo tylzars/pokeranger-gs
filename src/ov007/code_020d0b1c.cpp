@@ -15,7 +15,7 @@
 #include "gx_inlines.h"
 
 s32 CSignScene::func_v2() {
-    CTouchPanel *p = data_020aa19c.func_02001d9c();
+    CTouchPanel *p = gGameData.func_02001d9c();
     UnkStruct_020b617c *q = &data_020b617c;
 
     mUnk_3558.func_02017f4c(0x1000);

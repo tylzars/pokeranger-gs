@@ -6,7 +6,7 @@
 #include "main/code_02274d3c_types.h"
 #include "mi_memory.h"
 
-void func_02073038(void) {
+void GX_Init(void) {
     s32 v1;
 
     reg_GX_POWCNT |= 0x8000;
@@ -16,7 +16,7 @@ void func_02073038(void) {
     while (gVramLockId == 0) {
         v1 = OS_GetLockID();
         if (v1 == -3) {
-            func_020793c0();
+            OS_Terminate();
         }
         gVramLockId = v1;
     }
@@ -27,9 +27,9 @@ void func_02073038(void) {
         reg_GX_MASTER_BRIGHT = 0;
         MI_DmaFill32(GXi_DmaId, (void *) &reg_GXS_DB_DISPCNT, 0, 0x70);
     } else {
-        func_02079c2c(0, (void *) &reg_G2_BG0CNT, 0x60);
+        MIi_CpuClear32(0, (void *) &reg_G2_BG0CNT, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        func_02079c2c(0, (void *) &reg_GXS_DB_DISPCNT, 0x70);
+        MIi_CpuClear32(0, (void *) &reg_GXS_DB_DISPCNT, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;
@@ -53,7 +53,7 @@ u32 GX_HBlankIntr(s32 enable) {
     return prevEnable;
 }
 
-u16 data_020a9810 = 1;
+u16 gDispOn = 1;
 u32 GXi_DmaId = 3;
 u16 gVramLockId;
 u16 gSavedDispMode;
@@ -71,14 +71,14 @@ u16 GX_VBlankIntr(BOOL enable) {
 // Switches the displays off, remembering the display mode for GX_DispOn.
 void GX_DispOff(void) {
     u32 cnt = reg_GX_DISPCNT;
-    data_020a9810 = 0;
+    gDispOn = 0;
     gSavedDispMode = (cnt & GX_DISPCNT_MODE_MASK) >> GX_DISPCNT_MODE_SHIFT;
     reg_GX_DISPCNT = cnt & ~GX_DISPCNT_MODE_MASK;
 }
 
 void GX_DispOn(void) {
     u16 mode;
-    data_020a9810 = 1;
+    gDispOn = 1;
     mode = gSavedDispMode;
     if (mode != 0) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~GX_DISPCNT_MODE_MASK) | (mode << GX_DISPCNT_MODE_SHIFT);
@@ -88,7 +88,7 @@ void GX_DispOn(void) {
 }
 
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
-    u16 isDispOn = data_020a9810;
+    u16 isDispOn = gDispOn;
     u32 cur = reg_GX_DISPCNT;
     gSavedDispMode = (u16) dispMode;
     if (isDispOn == 0) {
@@ -96,7 +96,7 @@ void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     }
     reg_GX_DISPCNT = (cur & GX_DISPCNT_KEEP_MASK) | (dispMode << GX_DISPCNT_MODE_SHIFT) | bgMode | (bg0As << 3);
     if (gSavedDispMode == 0) {
-        data_020a9810 = 0;
+        gDispOn = 0;
     }
 }
 

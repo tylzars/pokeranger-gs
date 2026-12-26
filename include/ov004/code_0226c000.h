@@ -142,7 +142,7 @@ extern "C" {
 extern struct CHeap data_ov004_022b32b8;
 extern u8 data_ov004_022b3340[];
 extern struct Unkov004_022ef340 data_ov004_022ef340;
-void func_ov004_0226c7a4(void);
+void DWCi_AC_FreeAll(void);
 
 void func_ov004_0226c034(struct Unkov004_0226c034 *a0);
 s32 func_ov004_0226c040(void *a0);

@@ -23,7 +23,7 @@ struct Unk0206a11cB;
 extern "C" {
 #endif
 
-void func_02069f6c(NNSG2dCellDataBank *a0);
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);
 
 #ifdef __cplusplus
 }

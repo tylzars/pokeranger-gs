@@ -37,9 +37,9 @@ void CBrowserScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
     func_02009e34(&b32);

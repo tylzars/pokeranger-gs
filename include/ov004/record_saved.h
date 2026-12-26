@@ -15,8 +15,8 @@ extern "C" {
 #endif
 
 void LoadRecordSavedFilesAndSetBgCnt(void);
-void func_ov004_0228b650(void);
-void func_ov004_0228b6a4(void);
+void StartRecordSavedFadeIn(void);
+void UpdateRecordSavedFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -36,8 +36,8 @@ void UpdateRecordSaved(void);
 extern "C" {
 #endif
 
-void func_ov004_0228b71c(void);
-void func_ov004_0228b720(void);
+void UpdateRecordSavedInputNop(void);
+void UpdateRecordSavedNop(void);
 
 #ifdef __cplusplus
 }

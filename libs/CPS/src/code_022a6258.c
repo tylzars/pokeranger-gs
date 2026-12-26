@@ -23,9 +23,9 @@ struct Unkov004_022a6258 {
     /* 2c */ s32 mCoefficient;
 };
 
-void func_ov004_022a9d08(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
+void CPSi_big_montpower(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
 
-void func_ov004_022a6258(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
+void decrypt_premaster_secret(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
     s32 n;
     u16 *p0;
     u16 *p1;
@@ -55,27 +55,27 @@ void func_ov004_022a6258(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2) {
     CPSi_big_from_char(p1, a2->mExponent1, a2->mExponent1Length, n);
     CPSi_big_from_char(p5, a2->mPrime1, a2->mPrime1Length, n);
     {
-        s32 v = func_ov004_022a5334();
+        s32 v = LowerSslThreadPriority();
 
-        func_ov004_022a9d08(p3, p0, p1, n, p5);
+        CPSi_big_montpower(p3, p0, p1, n, p5);
         CPSi_big_from_char(p1, a2->mExponent2, a2->mExponent2Length, n);
         CPSi_big_from_char(p5, a2->mPrime2, a2->mPrime2Length, n);
-        func_ov004_022a9d08(p4, p0, p1, n, p5);
-        func_ov004_022a5380(v);
+        CPSi_big_montpower(p4, p0, p1, n, p5);
+        RestoreSslThreadPriority(v);
     }
     CPSi_big_sub(p0, p3, p4, n);
     CPSi_big_from_char(p1, a2->mCoefficient, a2->mCoefficientLength, n);
-    func_ov004_022a947c(p2, p0, p1, n);
+    CPSi_big_mult(p2, p0, p1, n);
     CPSi_big_from_char(p1, a2->mPrime2, a2->mPrime2Length, n);
-    func_ov004_022a947c(p0, p2, p1, n);
+    CPSi_big_mult(p0, p2, p1, n);
     CPSi_big_add(p2, p0, p4, n);
     CPSi_big_from_char(p1, a2->mModulus, a2->mModulusLength, n);
     if (CPSi_big_sign(p2, n) < 0) {
         CPSi_big_negate(p2, n);
-        func_ov004_022a9720(NULL, p2, p1, p6, n, p7);
+        CPSi_big_div(NULL, p2, p1, p6, n, p7);
         CPSi_big_sub(p6, p1, p6, n);
     } else {
-        func_ov004_022a9720(NULL, p2, p1, p6, n, p7);
+        CPSi_big_div(NULL, p2, p1, p6, n, p7);
     }
     CPSi_char_from_big(a0, p6, 0x30, n);
     data_ov004_022f2cbc(p0);

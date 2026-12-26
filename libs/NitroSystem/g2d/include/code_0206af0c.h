@@ -32,16 +32,16 @@ union Unk0206af0cB {
 extern "C" {
 #endif
 
-void func_0206af0c(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6);
-void func_0206b044(struct LetterCharInfo *a0);
-void func_0206b284(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5);
-void func_0206b41c(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5);
-void func_0206b62c(NNSG2dCharCanvas *v2, u32 a1);
-void func_0206b67c(NNSG2dCharCanvas *v6, u32 a1);
-void func_0206b6fc(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_0206b898(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_0206ba8c(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6);
-s32 func_0206bab4(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5);
+void ClearChar(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6);
+void LetterChar(struct LetterCharInfo *a0);
+void DrawGlyphLine(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5);
+void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5);
+void ClearContinuous(NNSG2dCharCanvas *v2, u32 a1);
+void FillCharCanvas(NNSG2dCharCanvas *v6, u32 a1);
+void ClearAreaLine(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void InitCharCanvas(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6);
+s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5);
 
 #ifdef __cplusplus
 }

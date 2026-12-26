@@ -8,9 +8,9 @@
 #include "code_02274288.h"
 #include "ov004/code_022752ec_ov004.h"
 
-RTCResult func_020808dc(RTCDate *date);
+RTCResult RTC_GetDate(RTCDate *date);
 
-BOOL func_ov004_022756e0(DWCWiFiInfo *a0) {
+BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0) {
     u8 b;
     u32 v1;
     u8 v2[6] = {0, 0, 0, 0, 0, 0};
@@ -20,17 +20,17 @@ BOOL func_ov004_022756e0(DWCWiFiInfo *a0) {
     u32 v6;
     DWCi_BM_GetWiFiInfo(a0);
     RTC_Init();
-    if (func_020808dc(&v3) != 0) {
+    if (RTC_GetDate(&v3) != 0) {
         return 0;
     }
-    if (func_02080988(&v4) != 0) {
+    if (RTC_GetTime(&v4) != 0) {
         return 0;
     }
     v5 = RTC_ConvertDateTimeToSecond(&v3, &v4);
     if (v5 < 0) {
         return 0;
     }
-    if (func_02078934() != 0) {
+    if (OS_IsTickAvailable() != 0) {
         v5 += (u32) OS_GetTick;
     }
     v6 = v5;
@@ -47,7 +47,7 @@ BOOL func_ov004_022756e0(DWCWiFiInfo *a0) {
             v6 = v6 * 0x5d588b65 + 0x269ec3;
         }
         a0->mRandomHistory = v6;
-        a0->mNotAttestedId = func_ov004_022752ec(a0->mRandomHistory, v1, b, 0);
+        a0->mNotAttestedId = DWCi_Util_WiFiId_scrambleUid(a0->mRandomHistory, v1, b, 0);
     }
     return 1;
 }

@@ -59,7 +59,7 @@ void WcmSetPhase(u32 phase) {
         gWcmWork->mPhase = phase;
     }
     if (phase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) func_ov004_022ab16c, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) WcmKeepAliveAlarm, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }
@@ -70,7 +70,7 @@ void WCMi_ResetKeepAliveAlarm(void) {
     savedInterrupts = OS_DisableInterrupts();
     OS_CancelAlarm(&gWcmWork->mKeepAliveAlarm);
     if (gWcmWork->mPhase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) func_ov004_022ab16c, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void (*)(void *)) WcmKeepAliveAlarm, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }

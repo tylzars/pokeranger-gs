@@ -11,10 +11,10 @@ BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0);
 void WCMi_CpsifSendNullPacket(void) {
     WCMWork *work;
 
-    work = ((WCMWork * (*) ()) func_ov004_022aac50)();
+    work = ((WCMWork * (*) ()) WCMi_GetSystemWork)();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting != 1) {
         if (WcmCpsifTryLockMutexInIRQ(&gWcmCpsifWork.mSendMutex) != 0) {
-            if (WM_SetDCFData((void (*)(WirelessMessage *)) func_ov004_022ac910, work->mBssDesc.mBssid, work->mSendBuf,
+            if (WM_SetDCFData((void (*)(WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid, work->mSendBuf,
                               0) != 2) {
                 WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
             }
@@ -27,7 +27,7 @@ u8 *WCM_GetApMacAddress(void) {
     WCMWork *work;
     u32 savedInterrupts;
 
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     savedInterrupts = OS_DisableInterrupts();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting == 0) {
         mac = work->mBssDesc.mBssid;
@@ -42,7 +42,7 @@ u8 *WCM_GetApEssid(u16 *length) {
     WCMWork *work;
     u32 savedInterrupts;
 
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     savedInterrupts = OS_DisableInterrupts();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting == 0) {
         ssidBytes = work->mBssDesc.mSsid;

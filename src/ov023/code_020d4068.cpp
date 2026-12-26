@@ -26,7 +26,7 @@
 #include "fx_sincos.h"
 
 CWaterShotObjectManage::CWaterShotObjectManage() {
-    func_02079c2c(0, mUnk_18, 0x160);
+    MIi_CpuClear32(0, mUnk_18, 0x160);
     mUnk_178 = 0;
 }
 

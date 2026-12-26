@@ -1,6 +1,6 @@
 #include "code_02068690.h"
 
-void *func_02068510(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
+void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
                                   u32 size, u16 direction);
 
 // Takes size bytes from the start of a free block, aligned to alignment, and returns them or NULL. In the first-fit
@@ -44,5 +44,5 @@ void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment) {
     if (bestBlock == 0) {
         return 0;
     }
-    return func_02068510(expHeap, bestBlock, (void *) bestStart, size, 0);
+    return AllocUsedBlockFromFreeBlock(expHeap, bestBlock, (void *) bestStart, size, 0);
 }

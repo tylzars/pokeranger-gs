@@ -75,7 +75,7 @@ struct Unk02096b44 {
     /* 0 */ struct Unk02096b44B mUnk_00;
 };
 
-s32 func_0206bdf4(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+s32 NNS_G2dArrangeOBJ1D(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
 void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void **func_02006cf8(void **a0);

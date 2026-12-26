@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param);
+SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param);
 
 #ifdef __cplusplus
 }

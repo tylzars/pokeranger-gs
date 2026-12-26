@@ -4,7 +4,7 @@
 
 void CpuSet(const void *src, void *dst, u32 control);
 CTRDGState gCartridgeWork;
-u32 data_020cf558;
+u32 gCtrdgEnabled;
 
 void CTRDGi_InitCommon(void) {
     u32 v1;
@@ -89,7 +89,7 @@ void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
         if (info->mCycle1) {
             return;
         }
-        if (func_02076d5c(lockID) == 0) {
+        if (OS_TryLockCartridge(lockID) == 0) {
             return;
         }
         OS_RestoreInterrupts(info->mCycle2);
@@ -121,7 +121,7 @@ int CTRDG_IsOptionCartridge(void);
 
 void CTRDG_Enable(u32 v) {
     u32 e = OS_DisableInterrupts();
-    data_020cf558 = v;
+    gCtrdgEnabled = v;
     if (CTRDG_IsOptionCartridge() == 0) {
         OS_SetDPermissionsForProtectionRegion(0xf000, v ? 0x1000 : 0x5000);
     }

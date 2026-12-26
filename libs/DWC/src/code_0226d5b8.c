@@ -5,9 +5,9 @@
 #include "code_0226ccd0.h"
 #include "code_0226d5b8.h"
 
-void func_ov004_0226ecb8();
+void DWCi_AC_GetNintendoUSBWepKey();
 
-u32 func_ov004_0226d5b8(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
+u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     DWCMemPage *userInfo;
 
     userInfo = work->mUserInfo;
@@ -30,7 +30,7 @@ u32 func_ov004_0226d5b8(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
             break;
         case AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID:
             wepKey->mMode = AP_WEP_MODE_KEY_13_BYTES;
-            func_ov004_0226ecb8(work->mBssDesc[work->mConnectNo].mSsid, wepKey->mKey);
+            DWCi_AC_GetNintendoUSBWepKey(work->mBssDesc[work->mConnectNo].mSsid, wepKey->mKey);
             break;
         case AUTO_CONNECT_AP_TYPE_NDWCSHAP_SSID_PREFIX:
             wepKey->mMode = AP_WEP_MODE_KEY_13_BYTES;

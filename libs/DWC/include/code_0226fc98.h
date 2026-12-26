@@ -27,13 +27,13 @@ struct DWCAuth {
 extern "C" {
 #endif
 
-s32 func_ov004_0226fc98(struct AuthCreateParams *a0, struct Http *a1);
-void func_ov004_0226fdbc(void);
-void func_ov004_0226fe70(void);
-void func_ov004_0226fefc(void);
-void func_ov004_0226ff54(void);
-s32 func_ov004_0226ff84(void);
-void func_ov004_0226ffd0(s32 *a0);
+s32 DWC_Auth_Create(struct AuthCreateParams *a0, struct Http *a1);
+void DWCi_Auth_StartThread(void);
+void DWC_Auth_Abort(void);
+void DWC_Auth_Destroy(void);
+void DWC_Auth_Join(void);
+s32 DWC_Auth_GetError(void);
+void DWC_Auth_GetResult(s32 *a0);
 
 #ifdef __cplusplus
 }

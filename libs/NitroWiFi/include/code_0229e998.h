@@ -20,7 +20,7 @@ struct Unkov004_0229e9e4;
 extern "C" {
 #endif
 
-s32 func_ov004_0229e9e4(struct Unkov004_0229e9e4 *a0);
+s32 SOCLi_ConsumeCallBack(struct Unkov004_0229e9e4 *a0);
 
 #ifdef __cplusplus
 }

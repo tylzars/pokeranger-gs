@@ -24,7 +24,7 @@ s32 func_0208086c(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
     return RTCi_ReadRawDateAsync() != 0 ? 0 : 3;
 }
 
-RTCResult func_020808dc(RTCDate *a0) {
+RTCResult RTC_GetDate(RTCDate *a0) {
     s32 v1;
 
     v1 = func_0208086c((struct Unk020811d4 *) ((void *) a0), (s32(*)(...)) func_02081034, 0);
@@ -53,7 +53,7 @@ s32 func_02080914(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2) {
     return RTCi_ReadRawTimeAsync() != 0 ? 0 : 3;
 }
 
-RTCResult func_02080988(RTCTime *a0) {
+RTCResult RTC_GetTime(RTCTime *a0) {
     s32 v1;
 
     v1 = func_02080914((struct Unk020811d4 *) ((void *) a0), (s32(*)(...)) func_02081034, 0);
@@ -83,7 +83,7 @@ s32 func_020809c0(struct Unk020811d4 *a0, struct Unk02080a74 *a1, s32 (*a2)(...)
     return SendReadDateTimeCommand() != 0 ? 0 : 3;
 }
 
-s32 func_02080a3c(struct Unk020811d4 *a0, struct Unk02080a74 *a1) {
+s32 GetDateAndTime(struct Unk020811d4 *a0, struct Unk02080a74 *a1) {
     s32 v1;
 
     v1 = func_020809c0(a0, a1, (s32(*)(...)) func_02081034, 0);

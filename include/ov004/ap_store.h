@@ -21,7 +21,7 @@ extern "C" {
 
 extern ApStore *gApStore;
 
-void func_ov004_022902f8(void);
+void ReleaseApStore(void);
 
 #ifdef __cplusplus
 }
@@ -79,7 +79,7 @@ typedef struct Unkov004_02290730 {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afda0[];
+extern const u8 gAddressNone[];
 
 void CopyApEntryToWorkCopy(s32 a0);
 
@@ -103,7 +103,7 @@ void WriteApWorkCopy(void);
 extern "C" {
 #endif
 
-void func_ov004_022908ec(const ExchangeResult *a0);
+void WriteApWorkFromExchangeResult(const ExchangeResult *a0);
 
 #ifdef __cplusplus
 }
@@ -125,7 +125,7 @@ struct ApStore;
 extern "C" {
 #endif
 
-struct ApStore *func_ov004_02290b10(void);
+struct ApStore *GetApStore(void);
 
 #ifdef __cplusplus
 }
@@ -151,7 +151,7 @@ void ResetApEntry(int entryIndex);
 extern "C" {
 #endif
 
-void func_ov004_02290b5c(void);
+void ResetApEntries(void);
 
 #ifdef __cplusplus
 }

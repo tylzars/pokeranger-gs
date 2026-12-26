@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-void func_020779a0(u32 a0);
+void OS_Sleep(u32 a0);
 
 #ifdef __cplusplus
 }
@@ -21,7 +21,7 @@ void func_020779a0(u32 a0);
 extern "C" {
 #endif
 
-void func_02077a48(OSThread **a0);
+void OSi_SleepAlarmCallback(OSThread **a0);
 
 #ifdef __cplusplus
 }

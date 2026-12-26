@@ -61,7 +61,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 
                     *--mUnk_880 = mUnk_08;
                     OS_SPrintf(v4, (const char *) data_ov002_02121e80, mUnk_878);
-                    func_02066e08(mUnk_87c, v5, v4, 1);
+                    RunNamedFunction(mUnk_87c, v5, v4, 1);
                 }
             }
         }
@@ -164,7 +164,7 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
                         a0->mUnk_880 = (a0->mUnk_880 - 1);
                         *a0->mUnk_880 = a0->mUnk_08;
                         OS_SPrintf((char *) sp4, (const char *) &data_ov002_02121e80, a0->mUnk_878);
-                        func_02066e08((u8 *) a0->mUnk_87c, (struct Unk02021700B *) v3, (void *) sp4, 1);
+                        RunNamedFunction((u8 *) a0->mUnk_87c, (struct Unk02021700B *) v3, (void *) sp4, 1);
                     }
                 }
                 return 1;

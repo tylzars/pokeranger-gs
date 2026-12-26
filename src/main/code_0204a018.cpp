@@ -378,7 +378,7 @@ s32 func_0204a7f4(void) {
         return 0;
     }
     func_0204978c(3);
-    v1 = func_02087178((u8 *) &gWhKeySharing);
+    v1 = WM_EndKeySharing((u8 *) &gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;
@@ -583,7 +583,7 @@ s32 func_0204ac28(void) {
     s32 (*v1)(...);
 
     if (data_020ba620.mUnk_20 != 7) {
-        func_020793c0();
+        OS_Terminate();
     }
     func_0204978c(1);
     data_020ba620.mUnk_06 = func_0204ac88(data_020ba620.mUnk_0c);

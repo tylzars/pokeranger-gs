@@ -3,7 +3,7 @@
 u32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);
 void SND_WaitForCommandProc(u32 tag);
-void func_0206e768(NNSSndHeapSection *section);
+void InitHeapSection(NNSSndHeapSection *section);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 void NNS_FndInitList(NNSFndList *list, u16 offset);
@@ -21,7 +21,7 @@ BOOL NewSection(NNSSndHeap *heap) {
     if (newSection == 0) {
         return 0;
     }
-    func_0206e768(newSection);
+    InitHeapSection(newSection);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
     return 1;
 }

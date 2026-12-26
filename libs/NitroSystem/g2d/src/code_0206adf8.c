@@ -12,17 +12,17 @@ struct Unk0209ca40 {
     /* 00 */ s32 mShape[4];
 };
 
-const struct Unk0209ca20 data_0209ca20[4][4] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
-                                                {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
-                                                {{0, 2}, {1, 2}, {2, 2}, {3, 2}},
-                                                {{0, 2}, {1, 2}, {2, 3}, {3, 3}}};
+const struct Unk0209ca20 gObjSizes[4][4] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
+                                            {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
+                                            {{0, 2}, {1, 2}, {2, 2}, {3, 2}},
+                                            {{0, 2}, {1, 2}, {2, 3}, {3, 3}}};
 
-const struct Unk0209ca40 data_0209ca40[4] = {{{0, 0x4000, 0x40004000, 0}},
-                                             {{0x8000, 0x40000000, -2147467264, 0}},
-                                             {{0x40008000, -2147450880, -2147483648, -1073725440}},
-                                             {{0, 0, -1073709056, -1073741824}}};
+const struct Unk0209ca40 gObjShapes[4] = {{{0, 0x4000, 0x40004000, 0}},
+                                          {{0x8000, 0x40000000, -2147467264, 0}},
+                                          {{0x40008000, -2147450880, -2147483648, -1073725440}},
+                                          {{0, 0, -1073709056, -1073741824}}};
 
-s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v3;
     s32 h;
     u32 v4;
@@ -74,19 +74,19 @@ s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         if (a2 >= 8) {
             h = 3;
         } else {
-            h = 31 - func_0206adf8_inline(a2);
+            h = 31 - GetCharIndex1D_inline(a2);
         }
         if (a3 >= 8) {
             w = 3;
         } else {
-            w = 31 - func_0206adf8_inline(a3);
+            w = 31 - GetCharIndex1D_inline(a3);
         }
-        p = &data_0209ca20[w][h];
+        p = &gObjSizes[w][h];
         a4 = w = p->mWidthShift;
         a5 = h = p->mHeightShift;
     }
 }
 
-s32 func_0206aef0(struct Unk0206aef0 *a0) {
-    return data_0209ca40[a0->mHeightShift].mShape[a0->mWidthShift];
+s32 OBJSizeToShape(struct Unk0206aef0 *a0) {
+    return gObjShapes[a0->mHeightShift].mShape[a0->mWidthShift];
 }

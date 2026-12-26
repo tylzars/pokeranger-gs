@@ -6,18 +6,18 @@
 #include "code_02273c50.h"
 
 extern u8 gPackedWiFiInfo[32];
-u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0);
+u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
 
-BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work) {
+BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;
     u32 v1;
 
     v1 = data_ov004_022ef41c.mUnk_08;
-    func_ov004_02274d6c(info);
+    DWCi_BACKUPlConvWifiInfo(info);
     MATHi_CRC16InitTableRev(work + 0x200, 0xa001);
     for (i = 0; i < 2; i++) {
         if (readNvram(v1, 0x100, work) == 0) {
-            func_020793c0();
+            OS_Terminate();
             return 0;
         }
         MI_CpuCopy8(gPackedWiFiInfo, work + 0xf0, 0xe);

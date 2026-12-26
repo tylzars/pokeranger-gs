@@ -76,10 +76,10 @@ struct Unkov027_020d5e0cB_2 {
     /* 338 */ s32 (*mUnk_338)();
 };
 
-struct Unk02084f80 *func_02084f80();
+struct Unk02084f80 *WMi_GetStatusAddress();
 struct Unk02078118_9 *DC_InvalidateRange();
 s32 DC_FlushRange();
-s32 func_02085adc();
+s32 WM_StartParent();
 
 s32 func_ov027_020d57fc(void) {
     struct Unk02084f80 *v1;
@@ -88,11 +88,11 @@ s32 func_ov027_020d57fc(void) {
     if ((u32) (data_ov027_020eacb4->mUnk_1330 - 4) <= 2) {
         return 1;
     }
-    v1 = func_02084f80();
+    v1 = WMi_GetStatusAddress();
     DC_InvalidateRange(&v1->mUnk_198, 4);
     v1->mUnk_198 = 0;
     DC_FlushRange(&v1->mUnk_198, 4);
-    v2 = func_02085adc(func_ov027_020d5894);
+    v2 = WM_StartParent(func_ov027_020d5894);
     if (v2 != 2) {
         func_ov027_020d5758(v2);
         return 0;

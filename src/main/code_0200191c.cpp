@@ -50,7 +50,7 @@ s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
             v1->mUnk_06 = 0;
             do {
                 TP_RequestSamplingAsync();
-            } while (func_0207f3d4((TPData *) v1) != 0);
+            } while (TP_WaitRawResult((TPData *) v1) != 0);
             TP_GetCalibratedPoint((TPData *) b1, (const TPData *) &sp0);
         } else {
             b1->mUnk_00 = 0;
@@ -84,18 +84,18 @@ s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
 void CTouchPanel::func_02001ab8() {
     struct Unk02001854 *a0 = (struct Unk02001854 *) this;
     if (a0->mUnk_92 != 1) {
-        func_0207f424(0, 4, (void *) (a0->mUnk_42), 9);
+        TP_RequestAutoSamplingStartAsync(0, 4, (void *) (a0->mUnk_42), 9);
         TP_WaitBusy(2);
-        func_0207f8f4(2);
+        TP_CheckError(2);
     }
     a0->mUnk_92 = 1;
 }
 
 s32 CTouchPanelDirect::func_02001afc() {
     if (mUnk_92 == 1) {
-        func_0207f524();
+        TP_RequestAutoSamplingStopAsync();
         TP_WaitBusy(4);
-        func_0207f8f4(4);
+        TP_CheckError(4);
     }
     mUnk_92 = 0;
     return 1;
@@ -123,7 +123,7 @@ void func_02001b34(void) {
     if (v1->mUnk_8c == 0) {
         v1->func_02001798(v2);
     }
-    v4 = func_0207f5bc();
+    v4 = TP_GetLatestIndexInAuto();
     v3 = 0;
     v6 = v1->mUnk_18[v2];
     for (v5 = 0; v5 < 4; v5++) {
@@ -171,7 +171,7 @@ void UnkStruct_02001c9c::func_02001d10(s32 a1) {
 
     TP_Init();
     if (TP_GetUserInfo(&b0) == 0) {
-        func_020793c0();
+        OS_Terminate();
     }
     TP_SetCalibrateParam(&b0);
     if (a1 != 0) {
@@ -207,4 +207,4 @@ extern Unk020a1e78 data_020a1e9c;
 
 CTouchPanelDirect *data_020aa18c;
 
-UnkStruct_02001c9c data_020aa19c;
+UnkStruct_02001c9c gGameData;

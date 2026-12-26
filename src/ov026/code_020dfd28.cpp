@@ -101,11 +101,11 @@ void CMultiPlayQuestFailureScene::func_v16() {
     data_020aa7a0.func_02009dd0(1);
     data_020aa7a0.func_02009de4(0x60);
     GX_SetBankForBG(2);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(0x180);
-    func_02073f6c(8);
+    GX_SetBankForSubOBJ(8);
     GXS_SetOBJVRamModeChar(0x10);
 }
 

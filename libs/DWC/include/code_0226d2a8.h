@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-u32 func_ov004_0226d2a8(ACWORK *a0);
+u32 ConnectAP(ACWORK *a0);
 
 #ifdef __cplusplus
 }

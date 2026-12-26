@@ -4,7 +4,7 @@
 #include "ov004/code_0227ce7c.h"
 #include "types.h"
 
-const u32 data_ov004_022aec68[256] = {
+const u32 gReversedTableByte3[256] = {
     0x51f4a750, 0x7e416553, 0x1a17a4c3, 0x3a275e96, 0x3bab6bcb, 0x1f9d45f1, 0xacfa58ab, 0x4be30393, 0x2030fa55,
     0xad766df6, 0x88cc7691, 0xf5024c25, 0x4fe5d7fc, 0xc52acbd7, 0x26354480, 0xb562a38f, 0xdeb15a49, 0x25ba1b67,
     0x45ea0e98, 0x5dfec0e1, 0xc32f7502, 0x814cf012, 0x8d4697a3, 0x6bd3f9c6, 0x38f5fe7,  0x15929c95, 0xbf6d7aeb,
@@ -34,7 +34,7 @@ const u32 data_ov004_022aec68[256] = {
     0x1814ce79, 0x73c737bf, 0x53f7cdea, 0x5ffdaa5b, 0xdf3d6f14, 0x7844db86, 0xcaaff381, 0xb968c43e, 0x3824342c,
     0xc2a3405f, 0x161dc372, 0xbce2250c, 0x283c498b, 0xff0d9541, 0x39a80171, 0x80cb3de,  0xd8b4e49c, 0x6456c190,
     0x7bcb8461, 0xd532b670, 0x486c5c74, 0xd0b85742};
-const u32 data_ov004_022ae868[256] = {
+const u32 gSubstitutionTable[256] = {
     0x63636363, 0x7c7c7c7c, 0x77777777, 0x7b7b7b7b, 0xf2f2f2f2, 0x6b6b6b6b, 0x6f6f6f6f, 0xc5c5c5c5, 0x30303030,
     0x01010101, 0x67676767, 0x2b2b2b2b, 0xfefefefe, 0xd7d7d7d7, 0xabababab, 0x76767676, 0xcacacaca, 0x82828282,
     0xc9c9c9c9, 0x7d7d7d7d, 0xfafafafa, 0x59595959, 0x47474747, 0xf0f0f0f0, 0xadadadad, 0xd4d4d4d4, 0xa2a2a2a2,
@@ -65,7 +65,7 @@ const u32 data_ov004_022ae868[256] = {
     0x0d0d0d0d, 0xbfbfbfbf, 0xe6e6e6e6, 0x42424242, 0x68686868, 0x41414141, 0x99999999, 0x2d2d2d2d, 0x0f0f0f0f,
     0xb0b0b0b0, 0x54545454, 0xbbbbbbbb, 0x16161616,
 };
-const u32 data_ov004_022ae468[256] = {
+const u32 gTransformTableByte0[256] = {
     0x6363a5c6, 0x7c7c84f8, 0x777799ee, 0x7b7b8df6, 0xf2f20dff, 0x6b6bbdd6, 0x6f6fb1de, 0xc5c55491, 0x30305060,
     0x1010302,  0x6767a9ce, 0x2b2b7d56, 0xfefe19e7, 0xd7d762b5, 0xababe64d, 0x76769aec, 0xcaca458f, 0x82829d1f,
     0xc9c94089, 0x7d7d87fa, 0xfafa15ef, 0x5959ebb2, 0x4747c98e, 0xf0f00bfb, 0xadadec41, 0xd4d467b3, 0xa2a2fd5f,
@@ -95,7 +95,7 @@ const u32 data_ov004_022ae468[256] = {
     0x87879215, 0xe9e920c9, 0xcece4987, 0x5555ffaa, 0x28287850, 0xdfdf7aa5, 0x8c8c8f03, 0xa1a1f859, 0x89898009,
     0xd0d171a,  0xbfbfda65, 0xe6e631d7, 0x4242c684, 0x6868b8d0, 0x4141c382, 0x9999b029, 0x2d2d775a, 0xf0f111e,
     0xb0b0cb7b, 0x5454fca8, 0xbbbbd66d, 0x16163a2c};
-const u32 data_ov004_022ad068[256] = {
+const u32 gReversedTableByte0[256] = {
     0xf4a75051, 0x4165537e, 0x17a4c31a, 0x275e963a, 0xab6bcb3b, 0x9d45f11f, 0xfa58abac, 0xe303934b, 0x30fa5520,
     0x766df6ad, 0xcc769188, 0x24c25f5,  0xe5d7fc4f, 0x2acbd7c5, 0x35448026, 0x62a38fb5, 0xb15a49de, 0xba1b6725,
     0xea0e9845, 0xfec0e15d, 0x2f7502c3, 0x4cf01281, 0x4697a38d, 0xd3f9c66b, 0x8f5fe703, 0x929c9515, 0x6d7aebbf,
@@ -125,7 +125,7 @@ const u32 data_ov004_022ad068[256] = {
     0x14ce7918, 0xc737bf73, 0xf7cdea53, 0xfdaa5b5f, 0x3d6f14df, 0x44db8678, 0xaff381ca, 0x68c43eb9, 0x24342c38,
     0xa3405fc2, 0x1dc37216, 0xe2250cbc, 0x3c498b28, 0xd9541ff,  0xa8017139, 0xcb3de08,  0xb4e49cd8, 0x56c19064,
     0xcb84617b, 0x32b670d5, 0x6c5c7448, 0xb85742d0};
-const u32 data_ov004_022adc68[256] = {
+const u32 gTransformTableByte2[256] = {
     0xa5c66363, 0x84f87c7c, 0x99ee7777, 0x8df67b7b, 0xdfff2f2,  0xbdd66b6b, 0xb1de6f6f, 0x5491c5c5, 0x50603030,
     0x3020101,  0xa9ce6767, 0x7d562b2b, 0x19e7fefe, 0x62b5d7d7, 0xe64dabab, 0x9aec7676, 0x458fcaca, 0x9d1f8282,
     0x4089c9c9, 0x87fa7d7d, 0x15effafa, 0xebb25959, 0xc98e4747, 0xbfbf0f0,  0xec41adad, 0x67b3d4d4, 0xfd5fa2a2,
@@ -155,7 +155,7 @@ const u32 data_ov004_022adc68[256] = {
     0x92158787, 0x20c9e9e9, 0x4987cece, 0xffaa5555, 0x78502828, 0x7aa5dfdf, 0x8f038c8c, 0xf859a1a1, 0x80098989,
     0x171a0d0d, 0xda65bfbf, 0x31d7e6e6, 0xc6844242, 0xb8d06868, 0xc3824141, 0xb0299999, 0x775a2d2d, 0x111e0f0f,
     0xcb7bb0b0, 0xfca85454, 0xd66dbbbb, 0x3a2c1616};
-const u32 data_ov004_022ad868[256] = {
+const u32 gTransformTableByte3[256] = {
     0xc66363a5, 0xf87c7c84, 0xee777799, 0xf67b7b8d, 0xfff2f20d, 0xd66b6bbd, 0xde6f6fb1, 0x91c5c554, 0x60303050,
     0x2010103,  0xce6767a9, 0x562b2b7d, 0xe7fefe19, 0xb5d7d762, 0x4dababe6, 0xec76769a, 0x8fcaca45, 0x1f82829d,
     0x89c9c940, 0xfa7d7d87, 0xeffafa15, 0xb25959eb, 0x8e4747c9, 0xfbf0f00b, 0x41adadec, 0xb3d4d467, 0x5fa2a2fd,
@@ -185,7 +185,7 @@ const u32 data_ov004_022ad868[256] = {
     0x15878792, 0xc9e9e920, 0x87cece49, 0xaa5555ff, 0x50282878, 0xa5dfdf7a, 0x38c8c8f,  0x59a1a1f8, 0x9898980,
     0x1a0d0d17, 0x65bfbfda, 0xd7e6e631, 0x844242c6, 0xd06868b8, 0x824141c3, 0x299999b0, 0x5a2d2d77, 0x1e0f0f11,
     0x7bb0b0cb, 0xa85454fc, 0x6dbbbbd6, 0x2c16163a};
-const u32 data_ov004_022ad468[256] = {
+const u32 gReversedSubstitutionTable[256] = {
     0x52525252, 0x9090909,  0x6a6a6a6a, 0xd5d5d5d5, 0x30303030, 0x36363636, 0xa5a5a5a5, 0x38383838, 0xbfbfbfbf,
     0x40404040, 0xa3a3a3a3, 0x9e9e9e9e, 0x81818181, 0xf3f3f3f3, 0xd7d7d7d7, 0xfbfbfbfb, 0x7c7c7c7c, 0xe3e3e3e3,
     0x39393939, 0x82828282, 0x9b9b9b9b, 0x2f2f2f2f, 0xffffffff, 0x87878787, 0x34343434, 0x8e8e8e8e, 0x43434343,
@@ -215,7 +215,7 @@ const u32 data_ov004_022ad468[256] = {
     0xbbbbbbbb, 0x3c3c3c3c, 0x83838383, 0x53535353, 0x99999999, 0x61616161, 0x17171717, 0x2b2b2b2b, 0x4040404,
     0x7e7e7e7e, 0xbabababa, 0x77777777, 0xd6d6d6d6, 0x26262626, 0xe1e1e1e1, 0x69696969, 0x14141414, 0x63636363,
     0x55555555, 0x21212121, 0xc0c0c0c,  0x7d7d7d7d};
-const u32 data_ov004_022ae068[256] = {
+const u32 gTransformTableByte1[256] = {
     0x63a5c663, 0x7c84f87c, 0x7799ee77, 0x7b8df67b, 0xf20dfff2, 0x6bbdd66b, 0x6fb1de6f, 0xc55491c5, 0x30506030,
     0x1030201,  0x67a9ce67, 0x2b7d562b, 0xfe19e7fe, 0xd762b5d7, 0xabe64dab, 0x769aec76, 0xca458fca, 0x829d1f82,
     0xc94089c9, 0x7d87fa7d, 0xfa15effa, 0x59ebb259, 0x47c98e47, 0xf00bfbf0, 0xadec41ad, 0xd467b3d4, 0xa2fd5fa2,
@@ -245,7 +245,7 @@ const u32 data_ov004_022ae068[256] = {
     0x87921587, 0xe920c9e9, 0xce4987ce, 0x55ffaa55, 0x28785028, 0xdf7aa5df, 0x8c8f038c, 0xa1f859a1, 0x89800989,
     0xd171a0d,  0xbfda65bf, 0xe631d7e6, 0x42c68442, 0x68b8d068, 0x41c38241, 0x99b02999, 0x2d775a2d, 0xf111e0f,
     0xb0cb7bb0, 0x54fca854, 0xbbd66dbb, 0x163a2c16};
-const u32 data_ov004_022acc68[256] = {
+const u32 gReversedTableByte1[256] = {
     0xa75051f4, 0x65537e41, 0xa4c31a17, 0x5e963a27, 0x6bcb3bab, 0x45f11f9d, 0x58abacfa, 0x3934be3,  0xfa552030,
     0x6df6ad76, 0x769188cc, 0x4c25f502, 0xd7fc4fe5, 0xcbd7c52a, 0x44802635, 0xa38fb562, 0x5a49deb1, 0x1b6725ba,
     0xe9845ea,  0xc0e15dfe, 0x7502c32f, 0xf012814c, 0x97a38d46, 0xf9c66bd3, 0x5fe7038f, 0x9c951592, 0x7aebbf6d,
@@ -275,7 +275,7 @@ const u32 data_ov004_022acc68[256] = {
     0xce791814, 0x37bf73c7, 0xcdea53f7, 0xaa5b5ffd, 0x6f14df3d, 0xdb867844, 0xf381caaf, 0xc43eb968, 0x342c3824,
     0x405fc2a3, 0xc372161d, 0x250cbce2, 0x498b283c, 0x9541ff0d, 0x17139a8,  0xb3de080c, 0xe49cd8b4, 0xc1906456,
     0x84617bcb, 0xb670d532, 0x5c74486c, 0x5742d0b8};
-const u32 data_ov004_022af068[256] = {
+const u32 gReversedTableByte2[256] = {
     0x5051f4a7, 0x537e4165, 0xc31a17a4, 0x963a275e, 0xcb3bab6b, 0xf11f9d45, 0xabacfa58, 0x934be303, 0x552030fa,
     0xf6ad766d, 0x9188cc76, 0x25f5024c, 0xfc4fe5d7, 0xd7c52acb, 0x80263544, 0x8fb562a3, 0x49deb15a, 0x6725ba1b,
     0x9845ea0e, 0xe15dfec0, 0x2c32f75,  0x12814cf0, 0xa38d4697, 0xc66bd3f9, 0xe7038f5f, 0x9515929c, 0xebbf6d7a,
@@ -305,13 +305,13 @@ const u32 data_ov004_022af068[256] = {
     0x791814ce, 0xbf73c737, 0xea53f7cd, 0x5b5ffdaa, 0x14df3d6f, 0x867844db, 0x81caaff3, 0x3eb968c4, 0x2c382434,
     0x5fc2a340, 0x72161dc3, 0xcbce225,  0x8b283c49, 0x41ff0d95, 0x7139a801, 0xde080cb3, 0x9cd8b4e4, 0x906456c1,
     0x617bcb84, 0x70d532b6, 0x74486c5c, 0x42d0b857};
-u8 data_ov004_022b18e0[64] = {0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 gHashPadding[64] = {0x80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                       0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                       0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 #pragma thumb on
 
-void func_ov004_0227bdc8(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
+void TransformBlock(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
     u32 s0, s1, s2, s3, t0, t1, t2, t3;
     s32 r;
 
@@ -321,54 +321,54 @@ void func_ov004_0227bdc8(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
     s3 = (a2[12] << 24) ^ (a2[13] << 16) ^ (a2[14] << 8) ^ (a2[15]) ^ a0[3];
     r = a1 >> 1;
     for (;;) {
-        t0 = data_ov004_022ad868[s0 >> 24] ^ data_ov004_022adc68[(s1 >> 16) & 0xff] ^
-             data_ov004_022ae068[(s2 >> 8) & 0xff] ^ data_ov004_022ae468[s3 & 0xff] ^ a0[4];
-        t1 = data_ov004_022ad868[s1 >> 24] ^ data_ov004_022adc68[(s2 >> 16) & 0xff] ^
-             data_ov004_022ae068[(s3 >> 8) & 0xff] ^ data_ov004_022ae468[s0 & 0xff] ^ a0[5];
-        t2 = data_ov004_022ad868[s2 >> 24] ^ data_ov004_022adc68[(s3 >> 16) & 0xff] ^
-             data_ov004_022ae068[(s0 >> 8) & 0xff] ^ data_ov004_022ae468[s1 & 0xff] ^ a0[6];
-        t3 = data_ov004_022ad868[s3 >> 24] ^ data_ov004_022adc68[(s0 >> 16) & 0xff] ^
-             data_ov004_022ae068[(s1 >> 8) & 0xff] ^ data_ov004_022ae468[s2 & 0xff] ^ a0[7];
+        t0 = gTransformTableByte3[s0 >> 24] ^ gTransformTableByte2[(s1 >> 16) & 0xff] ^
+             gTransformTableByte1[(s2 >> 8) & 0xff] ^ gTransformTableByte0[s3 & 0xff] ^ a0[4];
+        t1 = gTransformTableByte3[s1 >> 24] ^ gTransformTableByte2[(s2 >> 16) & 0xff] ^
+             gTransformTableByte1[(s3 >> 8) & 0xff] ^ gTransformTableByte0[s0 & 0xff] ^ a0[5];
+        t2 = gTransformTableByte3[s2 >> 24] ^ gTransformTableByte2[(s3 >> 16) & 0xff] ^
+             gTransformTableByte1[(s0 >> 8) & 0xff] ^ gTransformTableByte0[s1 & 0xff] ^ a0[6];
+        t3 = gTransformTableByte3[s3 >> 24] ^ gTransformTableByte2[(s0 >> 16) & 0xff] ^
+             gTransformTableByte1[(s1 >> 8) & 0xff] ^ gTransformTableByte0[s2 & 0xff] ^ a0[7];
         a0 += 8;
         if (--r == 0) {
             break;
         }
-        s0 = data_ov004_022ad868[t0 >> 24] ^ data_ov004_022adc68[(t1 >> 16) & 0xff] ^
-             data_ov004_022ae068[(t2 >> 8) & 0xff] ^ data_ov004_022ae468[t3 & 0xff] ^ a0[0];
-        s1 = data_ov004_022ad868[t1 >> 24] ^ data_ov004_022adc68[(t2 >> 16) & 0xff] ^
-             data_ov004_022ae068[(t3 >> 8) & 0xff] ^ data_ov004_022ae468[t0 & 0xff] ^ a0[1];
-        s2 = data_ov004_022ad868[t2 >> 24] ^ data_ov004_022adc68[(t3 >> 16) & 0xff] ^
-             data_ov004_022ae068[(t0 >> 8) & 0xff] ^ data_ov004_022ae468[t1 & 0xff] ^ a0[2];
-        s3 = data_ov004_022ad868[t3 >> 24] ^ data_ov004_022adc68[(t0 >> 16) & 0xff] ^
-             data_ov004_022ae068[(t1 >> 8) & 0xff] ^ data_ov004_022ae468[t2 & 0xff] ^ a0[3];
+        s0 = gTransformTableByte3[t0 >> 24] ^ gTransformTableByte2[(t1 >> 16) & 0xff] ^
+             gTransformTableByte1[(t2 >> 8) & 0xff] ^ gTransformTableByte0[t3 & 0xff] ^ a0[0];
+        s1 = gTransformTableByte3[t1 >> 24] ^ gTransformTableByte2[(t2 >> 16) & 0xff] ^
+             gTransformTableByte1[(t3 >> 8) & 0xff] ^ gTransformTableByte0[t0 & 0xff] ^ a0[1];
+        s2 = gTransformTableByte3[t2 >> 24] ^ gTransformTableByte2[(t3 >> 16) & 0xff] ^
+             gTransformTableByte1[(t0 >> 8) & 0xff] ^ gTransformTableByte0[t1 & 0xff] ^ a0[2];
+        s3 = gTransformTableByte3[t3 >> 24] ^ gTransformTableByte2[(t0 >> 16) & 0xff] ^
+             gTransformTableByte1[(t1 >> 8) & 0xff] ^ gTransformTableByte0[t2 & 0xff] ^ a0[3];
     }
-    s0 = (data_ov004_022ae868[t0 >> 24] & 0xff000000) ^ (data_ov004_022ae868[(t1 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ae868[(t2 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ae868[t3 & 0xff] & 0x000000ff) ^ a0[0];
+    s0 = (gSubstitutionTable[t0 >> 24] & 0xff000000) ^ (gSubstitutionTable[(t1 >> 16) & 0xff] & 0x00ff0000) ^
+         (gSubstitutionTable[(t2 >> 8) & 0xff] & 0x0000ff00) ^ (gSubstitutionTable[t3 & 0xff] & 0x000000ff) ^ a0[0];
     a3[0] = s0 >> 24;
     a3[1] = s0 >> 16;
     a3[2] = s0 >> 8;
     a3[3] = s0;
-    s1 = (data_ov004_022ae868[t1 >> 24] & 0xff000000) ^ (data_ov004_022ae868[(t2 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ae868[(t3 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ae868[t0 & 0xff] & 0x000000ff) ^ a0[1];
+    s1 = (gSubstitutionTable[t1 >> 24] & 0xff000000) ^ (gSubstitutionTable[(t2 >> 16) & 0xff] & 0x00ff0000) ^
+         (gSubstitutionTable[(t3 >> 8) & 0xff] & 0x0000ff00) ^ (gSubstitutionTable[t0 & 0xff] & 0x000000ff) ^ a0[1];
     a3[4] = s1 >> 24;
     a3[5] = s1 >> 16;
     a3[6] = s1 >> 8;
     a3[7] = s1;
-    s2 = (data_ov004_022ae868[t2 >> 24] & 0xff000000) ^ (data_ov004_022ae868[(t3 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ae868[(t0 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ae868[t1 & 0xff] & 0x000000ff) ^ a0[2];
+    s2 = (gSubstitutionTable[t2 >> 24] & 0xff000000) ^ (gSubstitutionTable[(t3 >> 16) & 0xff] & 0x00ff0000) ^
+         (gSubstitutionTable[(t0 >> 8) & 0xff] & 0x0000ff00) ^ (gSubstitutionTable[t1 & 0xff] & 0x000000ff) ^ a0[2];
     a3[8] = s2 >> 24;
     a3[9] = s2 >> 16;
     a3[10] = s2 >> 8;
     a3[11] = s2;
-    s3 = (data_ov004_022ae868[t3 >> 24] & 0xff000000) ^ (data_ov004_022ae868[(t0 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ae868[(t1 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ae868[t2 & 0xff] & 0x000000ff) ^ a0[3];
+    s3 = (gSubstitutionTable[t3 >> 24] & 0xff000000) ^ (gSubstitutionTable[(t0 >> 16) & 0xff] & 0x00ff0000) ^
+         (gSubstitutionTable[(t1 >> 8) & 0xff] & 0x0000ff00) ^ (gSubstitutionTable[t2 & 0xff] & 0x000000ff) ^ a0[3];
     a3[12] = s3 >> 24;
     a3[13] = s3 >> 16;
     a3[14] = s3 >> 8;
     a3[15] = s3;
 }
 
-void func_ov004_0227c184(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
+void TransformBlockReversed(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
     u32 s0, s1, s2, s3, t0, t1, t2, t3;
     s32 r;
 
@@ -378,54 +378,62 @@ void func_ov004_0227c184(const u32 *a0, s32 a1, const u8 *a2, u8 *a3) {
     s3 = (a2[12] << 24) ^ (a2[13] << 16) ^ (a2[14] << 8) ^ (a2[15]) ^ a0[3];
     r = a1 >> 1;
     for (;;) {
-        t0 = data_ov004_022aec68[s0 >> 24] ^ data_ov004_022af068[(s3 >> 16) & 0xff] ^
-             data_ov004_022acc68[(s2 >> 8) & 0xff] ^ data_ov004_022ad068[s1 & 0xff] ^ a0[4];
-        t1 = data_ov004_022aec68[s1 >> 24] ^ data_ov004_022af068[(s0 >> 16) & 0xff] ^
-             data_ov004_022acc68[(s3 >> 8) & 0xff] ^ data_ov004_022ad068[s2 & 0xff] ^ a0[5];
-        t2 = data_ov004_022aec68[s2 >> 24] ^ data_ov004_022af068[(s1 >> 16) & 0xff] ^
-             data_ov004_022acc68[(s0 >> 8) & 0xff] ^ data_ov004_022ad068[s3 & 0xff] ^ a0[6];
-        t3 = data_ov004_022aec68[s3 >> 24] ^ data_ov004_022af068[(s2 >> 16) & 0xff] ^
-             data_ov004_022acc68[(s1 >> 8) & 0xff] ^ data_ov004_022ad068[s0 & 0xff] ^ a0[7];
+        t0 = gReversedTableByte3[s0 >> 24] ^ gReversedTableByte2[(s3 >> 16) & 0xff] ^
+             gReversedTableByte1[(s2 >> 8) & 0xff] ^ gReversedTableByte0[s1 & 0xff] ^ a0[4];
+        t1 = gReversedTableByte3[s1 >> 24] ^ gReversedTableByte2[(s0 >> 16) & 0xff] ^
+             gReversedTableByte1[(s3 >> 8) & 0xff] ^ gReversedTableByte0[s2 & 0xff] ^ a0[5];
+        t2 = gReversedTableByte3[s2 >> 24] ^ gReversedTableByte2[(s1 >> 16) & 0xff] ^
+             gReversedTableByte1[(s0 >> 8) & 0xff] ^ gReversedTableByte0[s3 & 0xff] ^ a0[6];
+        t3 = gReversedTableByte3[s3 >> 24] ^ gReversedTableByte2[(s2 >> 16) & 0xff] ^
+             gReversedTableByte1[(s1 >> 8) & 0xff] ^ gReversedTableByte0[s0 & 0xff] ^ a0[7];
         a0 += 8;
         if (--r == 0) {
             break;
         }
-        s0 = data_ov004_022aec68[t0 >> 24] ^ data_ov004_022af068[(t3 >> 16) & 0xff] ^
-             data_ov004_022acc68[(t2 >> 8) & 0xff] ^ data_ov004_022ad068[t1 & 0xff] ^ a0[0];
-        s1 = data_ov004_022aec68[t1 >> 24] ^ data_ov004_022af068[(t0 >> 16) & 0xff] ^
-             data_ov004_022acc68[(t3 >> 8) & 0xff] ^ data_ov004_022ad068[t2 & 0xff] ^ a0[1];
-        s2 = data_ov004_022aec68[t2 >> 24] ^ data_ov004_022af068[(t1 >> 16) & 0xff] ^
-             data_ov004_022acc68[(t0 >> 8) & 0xff] ^ data_ov004_022ad068[t3 & 0xff] ^ a0[2];
-        s3 = data_ov004_022aec68[t3 >> 24] ^ data_ov004_022af068[(t2 >> 16) & 0xff] ^
-             data_ov004_022acc68[(t1 >> 8) & 0xff] ^ data_ov004_022ad068[t0 & 0xff] ^ a0[3];
+        s0 = gReversedTableByte3[t0 >> 24] ^ gReversedTableByte2[(t3 >> 16) & 0xff] ^
+             gReversedTableByte1[(t2 >> 8) & 0xff] ^ gReversedTableByte0[t1 & 0xff] ^ a0[0];
+        s1 = gReversedTableByte3[t1 >> 24] ^ gReversedTableByte2[(t0 >> 16) & 0xff] ^
+             gReversedTableByte1[(t3 >> 8) & 0xff] ^ gReversedTableByte0[t2 & 0xff] ^ a0[1];
+        s2 = gReversedTableByte3[t2 >> 24] ^ gReversedTableByte2[(t1 >> 16) & 0xff] ^
+             gReversedTableByte1[(t0 >> 8) & 0xff] ^ gReversedTableByte0[t3 & 0xff] ^ a0[2];
+        s3 = gReversedTableByte3[t3 >> 24] ^ gReversedTableByte2[(t2 >> 16) & 0xff] ^
+             gReversedTableByte1[(t1 >> 8) & 0xff] ^ gReversedTableByte0[t0 & 0xff] ^ a0[3];
     }
-    s0 = (data_ov004_022ad468[t0 >> 24] & 0xff000000) ^ (data_ov004_022ad468[(t3 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ad468[(t2 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ad468[t1 & 0xff] & 0x000000ff) ^ a0[0];
+    s0 = (gReversedSubstitutionTable[t0 >> 24] & 0xff000000) ^
+         (gReversedSubstitutionTable[(t3 >> 16) & 0xff] & 0x00ff0000) ^
+         (gReversedSubstitutionTable[(t2 >> 8) & 0xff] & 0x0000ff00) ^
+         (gReversedSubstitutionTable[t1 & 0xff] & 0x000000ff) ^ a0[0];
     a3[0] = s0 >> 24;
     a3[1] = s0 >> 16;
     a3[2] = s0 >> 8;
     a3[3] = s0;
-    s1 = (data_ov004_022ad468[t1 >> 24] & 0xff000000) ^ (data_ov004_022ad468[(t0 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ad468[(t3 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ad468[t2 & 0xff] & 0x000000ff) ^ a0[1];
+    s1 = (gReversedSubstitutionTable[t1 >> 24] & 0xff000000) ^
+         (gReversedSubstitutionTable[(t0 >> 16) & 0xff] & 0x00ff0000) ^
+         (gReversedSubstitutionTable[(t3 >> 8) & 0xff] & 0x0000ff00) ^
+         (gReversedSubstitutionTable[t2 & 0xff] & 0x000000ff) ^ a0[1];
     a3[4] = s1 >> 24;
     a3[5] = s1 >> 16;
     a3[6] = s1 >> 8;
     a3[7] = s1;
-    s2 = (data_ov004_022ad468[t2 >> 24] & 0xff000000) ^ (data_ov004_022ad468[(t1 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ad468[(t0 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ad468[t3 & 0xff] & 0x000000ff) ^ a0[2];
+    s2 = (gReversedSubstitutionTable[t2 >> 24] & 0xff000000) ^
+         (gReversedSubstitutionTable[(t1 >> 16) & 0xff] & 0x00ff0000) ^
+         (gReversedSubstitutionTable[(t0 >> 8) & 0xff] & 0x0000ff00) ^
+         (gReversedSubstitutionTable[t3 & 0xff] & 0x000000ff) ^ a0[2];
     a3[8] = s2 >> 24;
     a3[9] = s2 >> 16;
     a3[10] = s2 >> 8;
     a3[11] = s2;
-    s3 = (data_ov004_022ad468[t3 >> 24] & 0xff000000) ^ (data_ov004_022ad468[(t2 >> 16) & 0xff] & 0x00ff0000) ^
-         (data_ov004_022ad468[(t1 >> 8) & 0xff] & 0x0000ff00) ^ (data_ov004_022ad468[t0 & 0xff] & 0x000000ff) ^ a0[3];
+    s3 = (gReversedSubstitutionTable[t3 >> 24] & 0xff000000) ^
+         (gReversedSubstitutionTable[(t2 >> 16) & 0xff] & 0x00ff0000) ^
+         (gReversedSubstitutionTable[(t1 >> 8) & 0xff] & 0x0000ff00) ^
+         (gReversedSubstitutionTable[t0 & 0xff] & 0x000000ff) ^ a0[3];
     a3[12] = s3 >> 24;
     a3[13] = s3 >> 16;
     a3[14] = s3 >> 8;
     a3[15] = s3;
 }
 
-void func_ov004_0227c540(struct HashContext *a0) {
+void ResetHashContext(struct HashContext *a0) {
     a0->mBitCountHigh = 0;
     a0->mBitCountLow = 0;
     a0->mHashWords = 0x67452301;
@@ -434,7 +442,7 @@ void func_ov004_0227c540(struct HashContext *a0) {
     a0->mUnk_0c = 0x10325476;
 }
 
-void func_ov004_0227c568(struct HashContext *a0, u8 *a1, u32 a2) {
+void AddBytesToHash(struct HashContext *a0, u8 *a1, u32 a2) {
     s32 v2;
     u32 v4;
 
@@ -446,31 +454,31 @@ void func_ov004_0227c568(struct HashContext *a0, u8 *a1, u32 a2) {
     a0->mBitCountHigh += a2 >> 0x1d;
     v4 = 0x40 - v2;
     if (a2 >= v4) {
-        func_ov004_0227ced4(&a0->mBuffer[v2], a1, v4);
-        func_ov004_0227c634(a0, a0->mBuffer);
+        CopyBytesWithLoop(&a0->mBuffer[v2], a1, v4);
+        ProcessHashBlock(a0, a0->mBuffer);
         while ((v4 + 0x3f) < a2) {
-            func_ov004_0227c634(a0, a1 + v4);
+            ProcessHashBlock(a0, a1 + v4);
             v4 += 0x40;
         }
         v2 = 0;
     } else {
         v4 = 0;
     }
-    func_ov004_0227ced4(&a0->mBuffer[v2], a1 + v4, a2 - v4);
+    CopyBytesWithLoop(&a0->mBuffer[v2], a1 + v4, a2 - v4);
 }
 
-void func_ov004_0227c5e0(u8 *a0, struct HashContext *a1) {
+void FinishHash(u8 *a0, struct HashContext *a1) {
     u32 v1;
     s32 v2;
     u8 b0[8];
 
-    func_ov004_0227ce7c(b0, &a1->mBitCountLow, 8);
+    CopyWordsToBytesLittleEndian(b0, &a1->mBitCountLow, 8);
     v1 = (a1->mBitCountLow >> 3) & 0x3f;
     v2 = v1 < 0x38 ? 0x38 - v1 : 0x78 - v1;
-    func_ov004_0227c568(a1, data_ov004_022b18e0, v2);
-    func_ov004_0227c568(a1, b0, 8);
-    func_ov004_0227ce7c(a0, &a1->mHashWords, 0x10);
-    func_ov004_0227ceec(a1, 0, sizeof(struct HashContext));
+    AddBytesToHash(a1, gHashPadding, v2);
+    AddBytesToHash(a1, b0, 8);
+    CopyWordsToBytesLittleEndian(a0, &a1->mHashWords, 0x10);
+    FillBytesWithLoop(a1, 0, sizeof(struct HashContext));
 }
 
 #pragma thumb off

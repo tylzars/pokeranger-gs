@@ -12,23 +12,23 @@ struct Unkov004_0227aca0B;
 extern "C" {
 #endif
 
-extern OSThread data_ov004_022f04bc;
+extern OSThread gExchangeThread;
 
-void func_ov004_0227ce7c(u8 *a0, u32 *a1, u32 a2);
-void func_ov004_0227cea8(struct HashBlockWords *a0, u8 *a1, u32 a2);
-void func_ov004_0227ced4(u8 *a0, u8 *a1, u32 a2);
-void func_ov004_0227ceec(void *a0, s32 a1, u32 a2);
-void func_ov004_0227cf04(u8 *a0, u8 *a1, s32 a2);
-s32 func_ov004_0227cf2c(void);
-s32 func_ov004_0227cf7c(char *a0, s32 a1);
-s32 func_ov004_0227cfb0(char *a0, struct Unkov004_0227aca0B *a1);
-s32 func_ov004_0227d160(ExchangeStatus *a0);
-void func_ov004_0227d1ac(void);
-void *func_ov004_0227cf48(s32 a0, size_t a1);
-void func_ov004_0227cf6c(void *a0);
-s32 func_ov004_0227cfe4(u32 a0, s32 a1, ExchangeStatusCallback a2, ExchangeAllocFunc a3, ExchangeFreeFunc a4, u32 a5);
-s32 func_ov004_0227d0cc(void);
-s32 func_ov004_0227d198(ExchangeResult *a0);
+void CopyWordsToBytesLittleEndian(u8 *a0, u32 *a1, u32 a2);
+void CopyBytesToWordsLittleEndian(struct HashBlockWords *a0, u8 *a1, u32 a2);
+void CopyBytesWithLoop(u8 *a0, u8 *a1, u32 a2);
+void FillBytesWithLoop(void *a0, s32 a1, u32 a2);
+void ComputeHash(u8 *a0, u8 *a1, s32 a2);
+s32 GetTickMilliseconds(void);
+s32 FormatByteAsHex(char *a0, s32 a1);
+s32 FormatMacAddress(char *a0, struct Unkov004_0227aca0B *a1);
+s32 GetExchangeStatus(ExchangeStatus *a0);
+void CallStatusCallback(void);
+void *CallAllocFunctionAndClear(s32 a0, size_t a1);
+void CallFreeFunction(void *a0);
+s32 StartExchange(u32 a0, s32 a1, ExchangeStatusCallback a2, ExchangeAllocFunc a3, ExchangeFreeFunc a4, u32 a5);
+s32 StopExchange(void);
+s32 CopyExchangeResult(ExchangeResult *a0);
 
 #ifdef __cplusplus
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02069ef8(s32 a0);
+void RelocateExtendedCellBlock(s32 a0);
 
 #ifdef __cplusplus
 }

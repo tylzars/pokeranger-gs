@@ -8,7 +8,7 @@ void DC_StoreRange(const void *addr, u32 size);
 
 int WM_SetMPDataToPortEx(WMCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6) {
     u16 ok = 1;
-    WMStatus *st = func_02084ab0()->st;
+    WMStatus *st = GetSystemWork()->st;
     int r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;

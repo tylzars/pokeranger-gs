@@ -101,7 +101,7 @@ u8 data_ov004_022b0580[4] = "%s=";
 u8 data_ov004_022b0584[5] = "&%s=";
 
 // non-matching: regs
-s32 func_ov004_02271ad4(struct Http *object, char *a1, const void *a2, s32 a3) {
+s32 DWC_Http_Add_PostBase64Item(struct Http *object, char *a1, const void *a2, s32 a3) {
     struct Unkov004_022708c4_2 *a0 = (struct Unkov004_022708c4_2 *) object;
     s32 v2;
     struct Unk02271ad4 *v1 = (struct Unk02271ad4 *) &a0->mUnk_1f8.mUnk_1800;
@@ -110,18 +110,18 @@ s32 func_ov004_02271ad4(struct Http *object, char *a1, const void *a2, s32 a3) {
     s32 v5;
 
     a0->mUnk_1f8.mUnk_17fc++;
-    v2 = ((s32(*)(const u8 *, u32, char *, u32)) func_ov004_02273f6c)((const u8 *) a2, a3, 0, 0);
+    v2 = ((s32(*)(const u8 *, u32, char *, u32)) DWC_Auth_Base64Encode)((const u8 *) a2, a3, 0, 0);
     v5 = v2 + (strlen(v3) - 2 + strlen(a1));
     v4 = v1->mUnk_08 - v1->mUnk_04;
     if (v5 > v4) {
-        if (func_ov004_02271d0c((struct Http *) a0, (struct HttpBuffer *) v1, v5 - v4 + 1) == 0) {
+        if (GrowHttpBuffer((struct Http *) a0, (struct HttpBuffer *) v1, v5 - v4 + 1) == 0) {
             return 1;
         }
         v4 = v1->mUnk_08 - v1->mUnk_04;
     }
-    v1->mUnk_04 += ((s32(*)(char *, s32, const char *, ...)) func_02076f0c)(v1->mUnk_04, v4, v3, a1);
-    if (((s32(*)(const u8 *, u32, char *, u32)) func_ov004_02273f6c)((const u8 *) a2, a3, v1->mUnk_04,
-                                                                     v1->mUnk_08 - v1->mUnk_04 - 1) < 0) {
+    v1->mUnk_04 += ((s32(*)(char *, s32, const char *, ...)) OS_SNPrintf)(v1->mUnk_04, v4, v3, a1);
+    if (((s32(*)(const u8 *, u32, char *, u32)) DWC_Auth_Base64Encode)((const u8 *) a2, a3, v1->mUnk_04,
+                                                                       v1->mUnk_08 - v1->mUnk_04 - 1) < 0) {
         return 1;
     }
     v1->mUnk_04 += v2;

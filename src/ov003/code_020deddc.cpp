@@ -210,7 +210,7 @@ void func_ov003_020df1a8(CCapturePlayer *a0) {
     func_ov003_020e53e8((Unkov003_020e53e8Z *) &a0->mUnk_170, v3);
     if (a0->mUnk_170.CLineBase::mUnk_08 != 0) {
         if (a0->mUnk_159 == 1) {
-            data_020aa19c.func_02001d9c();
+            gGameData.func_02001d9c();
         } else {
             a0->mUnk_33bc.mUnk_148.mUnk_18 = 0x800;
             a0->mUnk_33bc.mUnk_148.mUnk_1c = 0x800;

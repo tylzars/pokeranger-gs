@@ -140,7 +140,7 @@ void COBJText::func_v2(s32 a1) {
         return;
     }
     mUnk_08 = (struct Unk0200696cB *) func_02094f20(a1, 0x3c, 8, 0, 0);
-    mUnk_0c = (struct Unk0200724cB *) func_02001180(a1 << 5);
+    mUnk_0c = (struct Unk0200724cB *) AllocArray(a1 << 5);
     mUnk_10 = a1;
 }
 
@@ -157,7 +157,7 @@ void func_02006d98(COBJText *a0) {
     if (!v2) {
         return;
     }
-    func_020011b4(v2);
+    FreeArray(v2);
     a0->mUnk_0c = 0;
 }
 
@@ -222,11 +222,13 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     v17->mUnk_0c[a1].mUnk_10 = a8;
     s32 base = v17->mUnk_0c[a1].mUnk_08 == 0 ? 0x6400000 : 0x6600000;
     v17->mUnk_0c[a1].mUnk_04 = a14;
-    func_0206bc04(&v17->mUnk_08[a1].mUnk_00, base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5),
-                  v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, 4);
+    NNS_G2dCharCanvasInitForOBJ1D(&v17->mUnk_08[a1].mUnk_00,
+                                  base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5),
+                                  v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, 4);
     struct Unk0200696cB *line = &v17->mUnk_08[a1];
-    v17->mUnk_0c[a1].mUnk_0c = func_0206bdf4(v17->mUnk_0c[a1].mUnk_00, line->mUnk_30, line->mUnk_34, line->mUnk_28,
-                                             line->mUnk_2c, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
+    v17->mUnk_0c[a1].mUnk_0c =
+        NNS_G2dArrangeOBJ1D(v17->mUnk_0c[a1].mUnk_00, line->mUnk_30, line->mUnk_34, line->mUnk_28, line->mUnk_2c, 0,
+                            v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
     func_02006c4c(v17->mUnk_0c[a1].mUnk_00, v17->mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, v17->mUnk_0c[a1].mUnk_1c, 0);
     SetCanvas(&v17->mUnk_08[a1], v17->mUnk_04, a9, a10);
     v17->func_v7(a1, v17->mUnk_0c[a1].mUnk_18);
@@ -278,7 +280,7 @@ void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 COBJText::func_v6(s32 a1, void *a2) {
-    return func_0206ac44(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
+    return NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
 }
 
 void COBJText::func_02007228(s32 a1, s32 a2, s32 a3) {
@@ -312,8 +314,8 @@ static inline void Unk02006c4c_inline(struct Unk02006c4c *oam, s32 pa, s32 pb, s
 void COBJText::func_v10(s32 a1) {
     struct Unk0200696cB *v1 = &mUnk_08[a1];
 
-    mUnk_0c[a1].mUnk_0c = func_0206bdf4(mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34, v1->mUnk_28, v1->mUnk_2c, 0,
-                                        mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
+    mUnk_0c[a1].mUnk_0c = NNS_G2dArrangeOBJ1D(mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34, v1->mUnk_28, v1->mUnk_2c,
+                                              0, mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
     if (mUnk_0c[a1].mUnk_14 == 1) {
         struct Unk0200726cZ widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
         s32 x = 0;
@@ -362,7 +364,7 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
     a0->mUnk_08 = 0;
     a0->mUnk_0c = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed - 4;
     if (a7 != 0) {
-        v2 -= (v3 = func_0206ac44(a1->mUnk_04, a1->mUnk_08, a0->mUnk_00, 0)) % 2 + v3 / 2;
+        v2 -= (v3 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, a0->mUnk_00, 0)) % 2 + v3 / 2;
     }
     a0->mUnk_10 = v2;
     a0->mUnk_14 = a4;
@@ -396,8 +398,8 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
                         break;
                 }
             } else {
-                a0->mUnk_18 +=
-                    func_0206bab4(a1->mUnk_00, v4, (s32) a0->mUnk_18, (s32) a0->mUnk_1c, (u32) a0->mUnk_20, v6);
+                a0->mUnk_18 += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, (s32) a0->mUnk_18, (s32) a0->mUnk_1c,
+                                                         (u32) a0->mUnk_20, v6);
                 a0->mUnk_18 += v1;
             }
             continue;

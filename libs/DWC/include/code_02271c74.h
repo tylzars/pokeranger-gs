@@ -128,22 +128,22 @@ struct Http {
 extern "C" {
 #endif
 
-u32 func_ov004_02271c74(struct Http *a0, struct HttpBuffer *a1, s32 a2);
-void func_ov004_02271ccc(struct Http *a0, struct HttpBuffer *a1);
-s32 func_ov004_02271d0c(struct Http *a0, struct HttpBuffer *a1, s32 a2);
-s32 func_ov004_02271db4(struct Http *a0, const char *a1);
-s32 func_ov004_02271f08(struct Http *a0, struct DWCHttpParseResult *a1, const char *a2, const char *a3);
-s32 func_ov004_0227205c(struct Http *a0, s32 a1);
-char *func_ov004_022722fc(struct Http *a0, const char *a1);
-s32 func_ov004_02272354(struct Http *a0, const char *a1, char *a2, u32 a3);
-s32 func_ov004_022723a8(struct Http *a0, const char *a1, char *a2, s32 a3);
-void func_ov004_022723e8(struct Http *a0, struct DWCHttpLabelValue *a1, s32 a2);
-u32 func_ov004_02272470(DWCNetcheckParam *a0);
-void func_ov004_02272550(void);
-void func_ov004_02272648(void);
-u32 func_ov004_022726b0(void);
-u32 func_ov004_022726f0(void);
-void func_ov004_02272708(void);
+u32 InitHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
+void FreeHttpBuffer(struct Http *a0, struct HttpBuffer *a1);
+s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
+s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
+s32 DWCi_Http_AddResult(struct Http *a0, struct DWCHttpParseResult *a1, const char *a2, const char *a3);
+s32 DWC_Http_ParseResult(struct Http *a0, s32 a1);
+char *DWC_Http_GetResult(struct Http *a0, const char *a1);
+s32 DWC_Http_GetBase64DecodedResult(struct Http *a0, const char *a1, char *a2, u32 a3);
+s32 DWC_Http_GetRawResult(struct Http *a0, const char *a1, char *a2, s32 a3);
+void FreeHttpLabelValues(struct Http *a0, struct DWCHttpLabelValue *a1, s32 a2);
+u32 DWC_Netcheck_Create(DWCNetcheckParam *a0);
+void DWC_Netcheck_Destroy(void);
+void DWC_Netcheck_Abort(void);
+u32 DWC_Netcheck_GetError(void);
+u32 DWC_Netcheck_GetReturnCode(void);
+void DWCi_Netcheck_StartThread(void);
 
 #ifdef __cplusplus
 }

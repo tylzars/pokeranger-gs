@@ -19,7 +19,7 @@ s32 func_02049d54(void) {
     s32 v1;
     s32 (*v2)(...);
 
-    v1 = func_02087178((u8 *) &gWhKeySharing);
+    v1 = WM_EndKeySharing((u8 *) &gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;
@@ -90,7 +90,7 @@ void func_02049e60(WirelessMessage *a0) {
 }
 
 s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2) {
-    data_020ba620.mUnk_20 == 1 || (func_020793c0(), 0);
+    data_020ba620.mUnk_20 == 1 || (OS_Terminate(), 0);
     func_0204978c(2);
     data_020ba620.mUnk_14 = a0;
     data_020ba620.mUnk_04 = a2;
@@ -113,7 +113,7 @@ s32 func_02049f08(void) {
     u32 v3;
     s32 v4;
 
-    data_020ba620.mUnk_20 == 2 || (func_020793c0(), 0);
+    data_020ba620.mUnk_20 == 2 || (OS_Terminate(), 0);
     v1 = WM_GetAllowedChannel();
     if (v1 == 0x8000) {
         func_020497f0(3);
@@ -137,10 +137,10 @@ s32 func_02049f08(void) {
     } else {
         data_020ba620.mUnk_84 = v2;
     }
-    v3 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    v3 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     data_020ba620.mUnk_80 = &data_020ba760;
     data_020ba620.mUnk_86 = (u16) ((u32) ((v3 >> 0x10) * 0x1e) >> 0x10) + 0xf;
-    data_020c20bc.mValue = v3;
+    gRandContext.mValue = v3;
     v4 = WM_StartScan(func_0204a018, &data_020ba6a0);
     if (v4 == 2) {
         return 1;

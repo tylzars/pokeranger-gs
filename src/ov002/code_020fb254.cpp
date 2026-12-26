@@ -281,7 +281,7 @@ void func_ov002_020fb938(CFieldWildPokemon *a0) {
     if (a0->mUnk_864 == 0) {
         return;
     }
-    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) != 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff) != 2) {
         return;
     }
     v1 = a0->mUnk_ba8;
@@ -316,8 +316,8 @@ void func_ov002_020fb938(CFieldWildPokemon *a0) {
             break;
     }
     *--a0->mUnk_870 = (s32) a0;
-    func_020667e0((void *) a0->mUnk_86c, v2, (void *) v3);
-    ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
+    StartNamedFunction((void *) a0->mUnk_86c, v2, (void *) v3);
+    ((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff);
 }
 
 s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
@@ -326,13 +326,13 @@ s32 func_ov002_020fba30(CFieldWildPokemon *a0) {
     if (a0->mUnk_864 == 0) {
         return 0;
     }
-    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff) == 2) {
         v2 = a0->mUnk_864;
         *--a0->mUnk_870 = (s32) a0;
-        if (func_020667e0((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
+        if (StartNamedFunction((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
             return 0;
         }
-        ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
+        ((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff);
         return 1;
     }
     return 0;
@@ -344,13 +344,13 @@ s32 func_ov002_020fbab8(CFieldWildPokemon *a0) {
     if (a0->mUnk_868 == 0) {
         return 0;
     }
-    if (((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
+    if (((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff) == 2) {
         v2 = a0->mUnk_868;
         *--a0->mUnk_870 = (s32) a0;
-        if (func_020667e0((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
+        if (StartNamedFunction((void *) a0->mUnk_86c, v2, (void *) "init") == 0) {
             return 0;
         }
-        ((ScriptRunner *) a0->mUnk_86c)->func_02065a80(0xfffff);
+        ((ScriptRunner *) a0->mUnk_86c)->ExecInstructions(0xfffff);
         return 1;
     }
     return 0;
@@ -1488,7 +1488,7 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                         func_020400b0(c, e->mUnk_16);
                         h++;
                     }
-                    u16 i = MATH_Rand16_i(&data_020c20bc, h);
+                    u16 i = MATH_Rand16_i(&gRandContext, h);
                     d = f[i];
                 }
                 if (mUnk_bd2 != d) {

@@ -1,6 +1,6 @@
 #include "code_020906a0.h"
 
-int func_020906a0(void *a0, int a1, int a2) {
+int ScanStringSourceOp(void *a0, int a1, int a2) {
     const char *v1;
     ScanStringSource *v3 = a0;
     s32 v2;

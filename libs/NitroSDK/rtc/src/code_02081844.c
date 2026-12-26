@@ -335,13 +335,13 @@ void func_02081d64(struct Unk02081684B *a0) {
             s16 v20;
 
             v16 += a0->mUnk_10[i];
-            v20 = func_0207233c(v16, a0->mUnk_1c[v17]);
+            v20 = FX_Div(v16, a0->mUnk_1c[v17]);
             a0->mUnk_14[i] = v20 - v14;
             v14 = v20;
             if (v19->mUnk_00 != -1) {
                 if (v18) {
                     v15 += a0->mUnk_1c[v17];
-                    v20 = func_0207233c(v15, a0->mUnk_24);
+                    v20 = FX_Div(v15, a0->mUnk_24);
                     a0->mUnk_20[v17] = v20 - v13;
                     v13 = v20;
                     v18 = 0;

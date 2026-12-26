@@ -19,7 +19,7 @@ typedef struct Unk02069d70B {
 extern "C" {
 #endif
 
-void func_02069d70(AnimBank *v1);
+void NNS_G2dUnpackNAN(AnimBank *v1);
 
 #ifdef __cplusplus
 }

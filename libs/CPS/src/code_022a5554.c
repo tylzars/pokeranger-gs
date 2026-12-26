@@ -13,7 +13,7 @@ u8 data_ov004_022b30ac[12] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x
 const u8 *data_ov004_022b3074[6] = {data_ov004_022b3068, data_ov004_022b3094, data_ov004_022b308c,
                                     data_ov004_022b30a0, data_ov004_022b30ac, data_ov004_022b3064};
 
-BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
+BOOL ParseTaggedItem(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
     u8 *p;
     s32 n;
     s32 i;
@@ -76,7 +76,7 @@ BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
             }
             if (a0->mCaptureValues != 0) {
                 p++;
-                if (func_ov004_022a5554(a0, &p, a2, 0, a4)) {
+                if (ParseTaggedItem(a0, &p, a2, 0, a4)) {
                     return TRUE;
                 }
                 a0->mCaptureValues = 0;
@@ -156,7 +156,7 @@ BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
             i = 0;
             e = p + n;
             while (p < e) {
-                if (func_ov004_022a5554(a0, &p, a2 + 1, i++, a4)) {
+                if (ParseTaggedItem(a0, &p, a2 + 1, i++, a4)) {
                     return TRUE;
                 }
             }
@@ -167,7 +167,7 @@ BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
         case ITEM_TAG_SET:
             e = p + n;
             while (p < e) {
-                if (func_ov004_022a5554(a0, &p, a2 + 1, 0, a4)) {
+                if (ParseTaggedItem(a0, &p, a2 + 1, 0, a4)) {
                     return TRUE;
                 }
             }
@@ -176,7 +176,7 @@ BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
             if (b == 0xa0) {
                 e = p + n;
                 while (p < e) {
-                    if (func_ov004_022a5554(a0, &p, a2 + 1, 0, a4)) {
+                    if (ParseTaggedItem(a0, &p, a2 + 1, 0, a4)) {
                         return TRUE;
                     }
                 }

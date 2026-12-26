@@ -218,8 +218,8 @@ s32 func_ov028_020d37cc(Unkov028_020d36b4 *a0) {
     if (v2 != 0) {
         v3 = (s32) func_02021700((CScriptData *) ((*(s32 *) &data_ov028_020dd700) + 0x1e0));
         func_02065940((Unk02065940 *) (v2 + 0x22c), (u8 *) (v2 + 0x250), 0x80);
-        ((ScriptRunner *) ((v2 + 0x22c)))->func_02065970();
-        func_020667e0((void *) (v2 + 0x22c), (Unk02021700B *) v3, (void *) v1);
+        ((ScriptRunner *) ((v2 + 0x22c)))->Reset();
+        StartNamedFunction((void *) (v2 + 0x22c), (Unk02021700B *) v3, (void *) v1);
     }
     return 0;
 }
@@ -597,7 +597,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
             if (v11 && v11->mUnk_04_0) {
                 CActor *v12 = func_02012dd0(v5 + 5);
                 if (v12->func_v11()->mUnk_04 < limit) {
-                    s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
+                    s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
                     func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v12->func_v21(), v5);
                 } else {
@@ -605,7 +605,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
                         CActor *v18 = func_02012dd0(v5 + v17);
                         v18->func_v2(a1);
                         if (v18->func_v11()->mUnk_04 < limit) {
-                            s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
+                            s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                             s32 x = pos.mUnk_00 + (r << 0xc);
                             func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v18->func_v21(), -1);
                         }

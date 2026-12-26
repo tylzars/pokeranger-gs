@@ -118,7 +118,7 @@ void CFieldAuthoringEventState::func_ov002_020e2ef0(s32 a1, s32 a2, s8 *a3) {
     mUnk_d0[v1] = a2;
     mUnk_118[v1] = a1;
     if (a3 != 0) {
-        func_0208cfc4((char *) mUnk_d8[v1], (const char *) a3, 0x20);
+        CopyStringUpToSize((char *) mUnk_d8[v1], (const char *) a3, 0x20);
     } else {
         mUnk_d8[v1][0] = 0;
     }

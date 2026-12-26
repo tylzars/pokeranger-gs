@@ -410,7 +410,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     if (mUnk_bc != 1) {
         return;
     }
-    if (data_020aa19c.func_02001d9c()->mUnk_0d == 1) {
+    if (gGameData.func_02001d9c()->mUnk_0d == 1) {
         return;
     }
     v1 = mUnk_08;

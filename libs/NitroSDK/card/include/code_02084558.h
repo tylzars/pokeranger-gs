@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-BOOL func_02084558(void);
+BOOL CARD_IsPulledOut(void);
 
 #ifdef __cplusplus
 }

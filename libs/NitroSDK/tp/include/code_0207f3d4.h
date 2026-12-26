@@ -8,10 +8,10 @@
 extern "C" {
 #endif
 
-s32 func_0207f3d4(TPData *a0);
-void func_0207f424(u16 a0, u16 a1, void *a2, u16 a3);
-void func_0207f524(void);
-u32 func_0207f5bc(void);
+s32 TP_WaitRawResult(TPData *a0);
+void TP_RequestAutoSamplingStartAsync(u16 a0, u16 a1, void *a2, u16 a3);
+void TP_RequestAutoSamplingStopAsync(void);
+u32 TP_GetLatestIndexInAuto(void);
 
 #ifdef __cplusplus
 }

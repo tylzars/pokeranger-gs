@@ -1,13 +1,13 @@
     .text
     .arm
     .extern SDK_AUTOLOAD_DTCM_START
-    .extern func_01ff8418
+    .extern OSi_CpuClear32
 
 // Turns interrupts off, waits on the register at boot_sync_reg, clears the work memory blocks, then loads r0 to sl
 // from the cleared memory and jumps to the address read through boot_header.
-    .global func_01ff834c
-    .type func_01ff834c, @function
-func_01ff834c:
+    .global OSi_DoBoot
+    .type OSi_DoBoot, @function
+OSi_DoBoot:
     // write the register base address to IME: bit 0 is 0, interrupts off
     mov ip, #67108864
     str ip, [ip, #520]
@@ -32,17 +32,17 @@ boot_wait_for_1:
     ldr r4, [r3]
     ldr r1, boot_block_a
     mov r2, #128
-    bl func_01ff8418
+    bl OSi_CpuClear32
     str r4, [r3]
     // clear the second block: 0x18 bytes, a halfword, 0x64 bytes
     ldr r1, boot_block_b
     mov r2, #24
-    bl func_01ff8418
+    bl OSi_CpuClear32
     ldr r1, boot_block_b_half
     strh r0, [r1]
     ldr r1, boot_block_b_rest
     mov r2, #100
-    bl func_01ff8418
+    bl OSi_CpuClear32
     // wait until the low 4 bits read are no longer 1, then write 0
     ldr r1, boot_sync_reg
 boot_wait_while_1:
@@ -77,4 +77,4 @@ boot_block_b_rest:
     .word 0x027fff9c
 boot_header:
     .word 0x027ffe00
-    .size func_01ff834c, . - func_01ff834c
+    .size OSi_DoBoot, . - OSi_DoBoot

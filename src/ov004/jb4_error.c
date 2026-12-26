@@ -14,22 +14,22 @@
 #include "ov004/sound_data.h"
 #include "types.h"
 
-void func_ov004_02288aa0(void);
-void func_ov004_02288b20(void);
-void func_ov004_02288e94(void);
+void LoadJb4ErrorFileAndSetBgCnt(void);
+void PrintJb4Error(void);
+void StartJb4ErrorFadeIn(void);
 
 void SetupJb4Error(void) {
-    func_ov004_02288aa0();
-    func_ov004_02288b20();
-    func_ov004_02281b5c(func_ov004_02288e94);
+    LoadJb4ErrorFileAndSetBgCnt();
+    PrintJb4Error();
+    SetUpdateFunction(StartJb4ErrorFadeIn);
 }
 
 const u8 data_ov004_022afa84[16] = {0, 1, 1, 1, 1, 1, 0, 0, 0xd, 0, 0x3c, 0, 0xe6, 0, 0x5e, 0};
 const struct Unkov004_022afa94 data_ov004_022afa94[7] = {{0x62, 0x22}, {0x62, 0x22}, {0x3d, 0x22}, {0x65, 0x22},
                                                          {0x6c, 0x22}, {0x34, 0x22}, {0x4e, 0x22}};
 
-void func_ov004_02288aa0(void) {
-    LoadFileToVram("char/jb4Error.nsc.l", (void *) func_02075928);
+void LoadJb4ErrorFileAndSetBgCnt(void) {
+    LoadFileToVram("char/jb4Error.nsc.l", (void *) GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -37,7 +37,7 @@ void func_ov004_02288aa0(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02288b20(void) {
+void PrintJb4Error(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -48,8 +48,8 @@ void func_ov004_02288b20(void) {
     u16 v6[8];
     u8 v7[8];
 
-    func_ov004_02281bbc(0, &v2);
-    v1 = data_ov004_022f1a28;
+    GetSecondaryMenuPair(0, &v2);
+    v1 = gJb4ErrorCode;
     if (v1 >= -20099) {
         v3 = 0;
     } else if (v1 >= -20100) {
@@ -121,124 +121,124 @@ void func_ov004_02288b20(void) {
     } else {
         v3 = 0;
     }
-    v4 = func_ov004_02296bfc(0, data_ov004_022afa84[func_ov004_02281be4()]);
-    v5 = GetMessageEntry(data_ov004_022f19d8, v3);
-    func_02076f0c(v7, 8, (u8 *) "%d", -data_ov004_022f1a28);
+    v4 = InitBgTextCanvas(0, data_ov004_022afa84[GetLanguageIndex()]);
+    v5 = GetMessageEntry(gMessages, v3);
+    OS_SNPrintf(v7, 8, (u8 *) "%d", -gJb4ErrorCode);
     func_ov004_022983fc(v6, v7, 8);
-    v8 = data_ov004_022afa94[func_ov004_02281be4()].mUnk_02;
-    v9 = data_ov004_022afa94[func_ov004_02281be4()].mUnk_00;
-    func_ov004_02296f70(v4, v9, v8, 2, 0xa, v6, 0);
+    v8 = data_ov004_022afa94[GetLanguageIndex()].mUnk_02;
+    v9 = data_ov004_022afa94[GetLanguageIndex()].mUnk_00;
+    DrawCharsCentered(v4, v9, v8, 2, 0xa, v6, 0);
     if (v3 != 0) {
-        func_ov004_0229701c(v4, 0xd, 0x3c, 0xe6, 0x5e, 2, func_ov004_0227dd8c(), v5);
+        DrawCanvasTextRect(v4, 0xd, 0x3c, 0xe6, 0x5e, 2, GetLanguageTextFlags(), v5);
     }
-    func_ov004_02297188((Unkov004_02296dfc *) v4);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) v4);
 }
 
-void func_ov004_02288e94(void) {
+void StartJb4ErrorFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02288ec8);
+    SetUpdateFunction(UpdateJb4ErrorFadeIn);
 }
 
-void func_ov004_02288ec8(void) {
+void UpdateJb4ErrorFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(4);
-    func_ov004_02281b5c(func_ov004_02288f04);
+    CreateSlideButtonsForMenuPair(4);
+    SetUpdateFunction(UpdateJb4ErrorButtonsIn);
 }
 
-void func_ov004_02288f04(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateJb4ErrorButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_02288f2c);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateJb4Error);
 }
 
-void func_ov004_02288f2c(void) {
-    func_ov004_02288f60(func_ov004_02288f40());
-    func_ov004_02288f64();
+void UpdateJb4Error(void) {
+    UpdateJb4ErrorNop(UpdateJb4ErrorInput());
+    UpdateJb4ErrorResult();
 }
 
-s32 func_ov004_02288f40(void) {
+s32 UpdateJb4ErrorInput(void) {
     s32 v1;
 
     v1 = AreKeysPressed(1);
     if (!v1) {
         return v1;
     }
-    return ((s32(*)(...)) func_ov004_0227d4dc)(0);
+    return ((s32(*)(...)) SetButtonResultIfNone)(0);
 }
 
-s32 func_ov004_02288f60(s32 a0) {
+s32 UpdateJb4ErrorNop(s32 a0) {
     return a0;
 }
 
-void func_ov004_02288f64(void) {
-    if (func_ov004_0227d4c8()) {
+void UpdateJb4ErrorResult(void) {
+    if (GetButtonResult()) {
         return;
     }
     StartSoundSeq(6);
-    func_ov004_02281b5c(func_ov004_02288f8c);
+    SetUpdateFunction(StartJb4ErrorClose);
 }
 
-void func_ov004_02288f8c(void) {
-    func_ov004_0227d554();
+void StartJb4ErrorClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_02288fac);
+    SetUpdateFunction(UpdateJb4ErrorFadeOut);
 }
 
-void func_ov004_02288fac(void) {
+void UpdateJb4ErrorFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
+    StartSlideButtonsOut();
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(UpdateJb4ErrorRelease);
+    SetUpdateFunction(UpdateJb4ErrorRelease);
 }
 
-void func_ov004_022890c0(void);
+void CreateJb3List(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281ba8(u32 third, u32 fourth);
+void SetSecondaryMenuPair(u32 third, u32 fourth);
 void ClearDispcntBits(int screen, u32 bits);
-void func_ov004_02281bbc(s32 *first, s32 *second);
-void func_ov004_02281b6c(u32 first, u32 second);
+void GetSecondaryMenuPair(s32 *first, s32 *second);
+void SetPrimaryMenuPair(u32 first, u32 second);
 void SetJb3ListMode(u8 mode);
 BOOL HideSubScreenMessage(void);
-BOOL func_ov004_0227d510(void);
-void func_ov004_0228cba4(void);
-void func_ov004_02296e60(u32 index);
+BOOL IsSlideButtonsNotSlidingOut(void);
+void CreateAp(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 
 void UpdateJb4ErrorRelease(void) {
     int checkResult;
     int secondaryPair[1];
     checkResult = IsBlendBrightnessFadeSlotBusy(1);
     if (((checkResult == 0) && (checkResult = IsBlendBrightnessFadeSlotBusy(0), checkResult == 0)) &&
-        (checkResult = func_ov004_0227d510(), checkResult != 0)) {
-        func_ov004_02296e60(0);
+        (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)) {
+        ReleaseBgTextCanvasOfScreen(0);
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
-        func_ov004_02281bbc(NULL, secondaryPair);
+        GetSecondaryMenuPair(NULL, secondaryPair);
         if (secondaryPair[0] != 0) {
-            func_ov004_02281b6c(2, 1);
-            func_ov004_02281b5c(func_ov004_0228cba4);
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(CreateAp);
             return;
         }
-        func_ov004_02281b6c(2, 0);
-        func_ov004_02281ba8(0, 0);
+        SetPrimaryMenuPair(2, 0);
+        SetSecondaryMenuPair(0, 0);
         SetJb3ListMode(0);
-        func_ov004_02281b5c(func_ov004_022890c0);
+        SetUpdateFunction(CreateJb3List);
     }
 }
 
-s32 data_ov004_022f1a28;
+s32 gJb4ErrorCode;
 
-void func_ov004_022890b0(u32 a0) {
-    data_ov004_022f1a28 = a0;
+void SetJb4ErrorCode(u32 a0) {
+    gJb4ErrorCode = a0;
 }

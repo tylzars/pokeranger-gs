@@ -140,7 +140,7 @@ void func_02038a0c(s32 a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2) {
 }
 
 static inline u16 rand02038bcc(s32 a) {
-    return MATH_Rand16_i(&data_020c20bc, a);
+    return MATH_Rand16_i(&gRandContext, a);
 }
 void func_02038bcc(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     if (a1->mUnk_40 != 0) {
@@ -247,7 +247,7 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a2->mUnk_3c = py + dz;
         if (a1->mUnk_68 == 1) {
             if (func_02030e3c((struct Unk02030ad0B *) a2->mUnk_98, 0) == 1) {
-                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&data_020c20bc, a1->mUnk_43);
+                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&gRandContext, a1->mUnk_43);
                 a1->mUnk_68 = 0;
                 a2->mUnk_9c = 0;
             }

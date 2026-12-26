@@ -208,12 +208,12 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
 void WmDataSharingReceiveCallback_Parent(WMInd *m);
 void WmDataSharingReceiveCallback_Child(WMInd *m);
 u16 WM_GetAID(void);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 
 // Send result callback of the data sharing sends: records the sequence number on success and the retry or error state
 // otherwise.
 void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     WMCallback cb = work->indCb[callback->mUnk_0a];
     WMDataSharing *share = work->indArg[callback->mUnk_0a];
     u16 aid;

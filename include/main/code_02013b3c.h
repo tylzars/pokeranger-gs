@@ -30,7 +30,7 @@ struct Unk02013b3c {
     /* 2c */ s32 mUnk_2c;
 };
 
-extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
+extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
 void func_02013b3c(struct Unk02013b3c *a0, s32 a1);
 void func_02013df8(struct Unk02013d90 *a0);
@@ -329,7 +329,7 @@ struct Unk02015bfcB {
 
 struct UnkStruct_0200ab40;
 void *operator new(unsigned long a);
-void func_0200119c(void *a);
+void FreeObject(void *a);
 
 struct UnkStruct_02016148B {
     /* 00 */ s32 mUnk_00;
@@ -411,7 +411,7 @@ public:
         return ::operator new(a1);
     }
     static void operator delete(void *a1) {
-        func_0200119c(a1);
+        FreeObject(a1);
     }
     void func_02016e8c(s32 a1, s32 a2);
     void func_02016ed0(s32 a1, s32 a2);

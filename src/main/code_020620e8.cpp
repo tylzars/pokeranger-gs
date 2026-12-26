@@ -539,7 +539,7 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
         ArchiveUnload((FSArchive *) (a0 + 0x4008));
         return 0;
     }
-    v1 = func_0207d6e4(&b0, (void *) a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
+    v1 = FS_ReadFile(&b0, (void *) a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
     ArchiveUnload((FSArchive *) (a0 + 0x4008));
     return v1 >= 0;
 }

@@ -306,7 +306,7 @@ s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
     s32 *v5;
 
     if ((a0->mUnk_1d4 & 2) != 0) {
-        v1 = data_020aa19c.func_02001d9c();
+        v1 = gGameData.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v2 = v1->mUnk_06 << 0xc;
             v3 = v1->mUnk_04 << 0xc;
@@ -337,14 +337,14 @@ CSkyGameScene::CSkyGameScene() {}
 CSkyGameScene::~CSkyGameScene() {}
 
 void CSkyGameScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(7);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
-    func_02073858(0x40);
-    func_02073708(0x10);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x500;
@@ -353,7 +353,7 @@ void CSkyGameScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     GX_SetVisiblePlane(0x15);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;

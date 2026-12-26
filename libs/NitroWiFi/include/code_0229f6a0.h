@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-void func_ov004_0229f6a0(SOCLiSocketCommandPipe *a0);
+void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0);
 
 #ifdef __cplusplus
 }

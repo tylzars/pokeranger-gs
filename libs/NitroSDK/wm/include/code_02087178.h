@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02087178(u8 *a0);
+s32 WM_EndKeySharing(u8 *a0);
 
 #ifdef __cplusplus
 }

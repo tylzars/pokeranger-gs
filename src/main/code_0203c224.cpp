@@ -279,19 +279,19 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_28[1] = func_020010ec(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct Unk0207638cB b __attribute__((aligned(4)));
-    func_020765e4(&b, mUnk_28[1], i);
-    func_02074ea8(&b, 0);
+    InitCommandList(&b, mUnk_28[1], i);
+    AddCommandListBegin(&b, 0);
     for (s32 j = 0; j < c; j++) {
-        func_02074cec(&b, d->mUnk_0c[0].mUnk_00 << g, d->mUnk_0c[0].mUnk_02 << h);
-        func_02074d30(&b, (s16) (d->mUnk_00[0].mUnk_00 + e / 2), d->mUnk_00[0].mUnk_02 + f / 2, 0);
-        func_02074cec(&b, d->mUnk_0c[1].mUnk_00 << g, d->mUnk_0c[1].mUnk_02 << h);
-        func_02074d6c(&b, (s16) (d->mUnk_00[1].mUnk_00 + e / 2), d->mUnk_00[1].mUnk_02 + f / 2);
-        func_02074cec(&b, d->mUnk_0c[2].mUnk_00 << g, d->mUnk_0c[2].mUnk_02 << h);
-        func_02074d6c(&b, (s16) (d->mUnk_00[2].mUnk_00 + e / 2), d->mUnk_00[2].mUnk_02 + f / 2);
+        AddCommandListTexCoord(&b, d->mUnk_0c[0].mUnk_00 << g, d->mUnk_0c[0].mUnk_02 << h);
+        AddCommandListVertex(&b, (s16) (d->mUnk_00[0].mUnk_00 + e / 2), d->mUnk_00[0].mUnk_02 + f / 2, 0);
+        AddCommandListTexCoord(&b, d->mUnk_0c[1].mUnk_00 << g, d->mUnk_0c[1].mUnk_02 << h);
+        AddCommandListVertexXy(&b, (s16) (d->mUnk_00[1].mUnk_00 + e / 2), d->mUnk_00[1].mUnk_02 + f / 2);
+        AddCommandListTexCoord(&b, d->mUnk_0c[2].mUnk_00 << g, d->mUnk_0c[2].mUnk_02 << h);
+        AddCommandListVertexXy(&b, (s16) (d->mUnk_00[2].mUnk_00 + e / 2), d->mUnk_00[2].mUnk_02 + f / 2);
         d++;
     }
-    func_02074ecc(&b);
-    mUnk_3c[1] = func_02076604(&b);
+    AddCommandListEnd(&b);
+    mUnk_3c[1] = FinishCommandList(&b);
     mUnk_154.mUnk_58 = 0;
     mUnk_154.mUnk_5c = 0;
     mUnk_154.mUnk_4c = 0;
@@ -349,27 +349,27 @@ void CEnvEffectMorpthPrimTri::func_v9() {
 
     v1 = mUnk_154.mUnk_58;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_154.mUnk_58 = 0;
     }
     v2 = mUnk_154.mUnk_5c;
     if (v2 != 0) {
-        func_0200119c(v2);
+        FreeObject(v2);
         mUnk_154.mUnk_5c = 0;
     }
     v3 = mUnk_154.mUnk_4c;
     if (v3 != 0) {
-        func_0200119c(v3);
+        FreeObject(v3);
         mUnk_154.mUnk_4c = 0;
     }
     v4 = mUnk_154.mUnk_48;
     if (v4 != 0) {
-        func_0200119c(v4);
+        FreeObject(v4);
         mUnk_154.mUnk_48 = 0;
     }
     v5 = mUnk_154.mUnk_50;
     if (v5 != 0) {
-        func_0200119c(v5);
+        FreeObject(v5);
         mUnk_154.mUnk_50 = 0;
     }
     CEnvEffectPrimTri::func_v9();

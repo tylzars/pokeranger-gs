@@ -37,7 +37,7 @@ void CLineBase::func_v2(s32 a1) {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
-    mUnk_1c = (s32 *) func_02001180(a1 << 2);
+    mUnk_1c = (s32 *) AllocArray(a1 << 2);
     mUnk_20 = (struct Unk02052688B *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
     mUnk_24 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
 }
@@ -54,22 +54,22 @@ void CLineBase::func_v3() {
 
     v1 = mUnk_24;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_24 = 0;
     }
     v2 = mUnk_20;
     if (v2 != 0) {
-        func_020011b4(v2);
+        FreeArray(v2);
         mUnk_20 = 0;
     }
     v3 = mUnk_1c;
     if (v3 != 0) {
-        func_020011b4(v3);
+        FreeArray(v3);
         mUnk_1c = 0;
     }
     v4 = mUnk_18;
     if (v4 != 0) {
-        func_020011b4(v4);
+        FreeArray(v4);
         mUnk_18 = 0;
     }
     mUnk_10 = 0;

@@ -1,7 +1,7 @@
 #include "code_02085554.h"
 
 u32 tgid_bak = 0x10000;
-RTCResult func_02080988(RTCTime *a0);
+RTCResult RTC_GetTime(RTCTime *a0);
 void RTC_Init(void);
 
 WMOtherElements WM_GetOtherElements(const WMBssDesc *bssDesc) {
@@ -47,7 +47,7 @@ u16 WM_GetNextTgid(void) {
 
     if (tgid_bak == 0x10000) {
         RTC_Init();
-        if (func_02080988(&time) == 0) {
+        if (RTC_GetTime(&time) == 0) {
             tgid_bak = (u16) (time.mSecond + (time.mMinute << 8));
         }
     }

@@ -12,7 +12,7 @@ struct Unk0206a524_2 {
     /* 12 */ u16 mSRTEnableFlag;
 };
 
-void func_0206a564(struct Unk0206a524_2 *a0, s32 a1) {
+void NNSi_G2dSrtcInitControl(struct Unk0206a524_2 *a0, s32 a1) {
     a0->mType = a1;
-    func_0206a574((NNSG2dSRTControl *) a0);
+    NNSi_G2dSrtcSetInitialValue((NNSG2dSRTControl *) a0);
 }

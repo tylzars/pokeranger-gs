@@ -102,7 +102,7 @@ void func_0204ae08(WirelessMessage *a0) {
         return;
     }
     func_0204978c(9);
-    func_020793c0();
+    OS_Terminate();
 }
 
 u8 data_020bc000[3840];
@@ -126,7 +126,7 @@ s32 func_0204ae28(void) {
 s32 func_0204ae78(void) {
     s32 v1;
 
-    v1 = func_02085720(func_0204aea8);
+    v1 = WM_Enable(func_0204aea8);
     if (v1 == 2) {
         return 1;
     }
@@ -391,7 +391,7 @@ s32 func_0204af64(s32 a0, s32 a1, s32 a2) {
     s32 v4;
     s32 (*v5)(...);
 
-    data_020ba620.mUnk_20 == 1 || (func_020793c0(), 0);
+    data_020ba620.mUnk_20 == 1 || (OS_Terminate(), 0);
     data_020ba620.mUnk_24 = 0x300;
     data_020ba620.mUnk_28 = 0x1c0;
     v1 = data_020ba620.mUnk_1c;
@@ -433,7 +433,7 @@ s32 func_0204b0a4(s32 a0, WMBssDesc *a1) {
     s32 (*v2)(...);
     s32 (*v3)(...);
 
-    data_020ba620.mUnk_20 == 1 || (func_020793c0(), 0);
+    data_020ba620.mUnk_20 == 1 || (OS_Terminate(), 0);
     data_020ba620.mUnk_24 = 0x3c0;
     data_020ba620.mUnk_28 = 0x80;
     v1 = data_020ba620.mUnk_1c;
@@ -583,7 +583,7 @@ void func_0204b27c(void) {
 
 s32 func_0204b3c0(void) {
     if (data_020ba620.mUnk_20 != 1) {
-        func_020793c0();
+        OS_Terminate();
     }
     func_0204978c(3);
     if (WM_End((WMCallback) func_0204a970) != 2) {
@@ -853,7 +853,7 @@ s32 UnkStruct_020bcf34::func_0204b8c4(s32 a1, s32 a2) {
         v4 = v1->mUnk_28[a2].mUnk_00[v3];
         v2 += v4;
     }
-    v9 = MATH_Rand16_i(&data_020c20bc, v2);
+    v9 = MATH_Rand16_i(&gRandContext, v2);
     v8 = 0;
     for (v10 = 0; v10 < 7; v10++) {
         v8 += v1->mUnk_28[a2].mUnk_00[v10];

@@ -290,7 +290,7 @@ void func_02019ba4(struct Unk02019ba4 *a0, u32 a1) {
     if (a1 == 0) {
         return;
     }
-    a0->mUnk_60 = (s32 *) func_02001180(a1 << 2);
+    a0->mUnk_60 = (s32 *) AllocArray(a1 << 2);
     for (v1 = 0; v1 < a1; v1++) {
         a0->mUnk_60[v1] = 0;
     }
@@ -341,7 +341,7 @@ void func_02019c38(struct Unk02019c38 *a0) {
         }
         v3 = a0->mUnk_60;
         if (v3) {
-            func_020011b4(v3);
+            FreeArray(v3);
             a0->mUnk_60 = 0;
         }
     }

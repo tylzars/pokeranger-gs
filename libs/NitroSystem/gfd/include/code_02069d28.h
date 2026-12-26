@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_02069d28(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
+s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *a0, AnimBank **a1);
 
 #ifdef __cplusplus
 }

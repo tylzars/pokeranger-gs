@@ -6,8 +6,8 @@
     .extern do_autoload
     .extern OS_IrqHandler
     .extern func_02000954
-    .extern func_02000b98
-    .extern func_02093930
+    .extern NitroStartUp
+    .extern NopStartup
     .extern init_cp15
     .extern main
     .arm
@@ -110,8 +110,8 @@ Entry_flush_line:
     ldr r0, Entry_irq_handler
     str r0, [r1]
     // three start-up calls
-    bl func_02093930
-    bl func_02000b98
+    bl NopStartup
+    bl NitroStartUp
     bl __call_static_initializers
     // r1 = main, lr = the return-address word
     ldr r1, Entry_main

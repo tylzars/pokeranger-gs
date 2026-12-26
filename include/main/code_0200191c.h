@@ -291,7 +291,7 @@ struct UnkStruct_02001c9c {
     /* 124 */ s32 mUnk_124;
 };
 
-extern CIrqControl data_020aa2c4;
+extern CIrqControl gEventFlags;
 extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
 void func_02001b34(void);

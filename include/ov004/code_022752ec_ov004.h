@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022acc1c[];
-extern const u8 data_ov004_022acc24[];
+extern const u8 DWCi_util_wifiid_exctable[];
+extern const u8 DWCi_util_wifiid_ttable[];
 
-u64 func_ov004_022752ec(u16 a0, u32 a1, u8 a2, u8 a3);
-BOOL func_ov004_02275470(DWCWiFiInfo *a0);
+u64 DWCi_Util_WiFiId_scrambleUid(u16 a0, u32 a1, u8 a2, u8 a3);
+BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *a0);
 
 #ifdef __cplusplus
 }

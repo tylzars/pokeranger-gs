@@ -55,7 +55,7 @@ void CNameEntryScene::func_ov020_020d2178() {
             v5++;
         } while (v5 < mUnk_23a0);
     }
-    func_0208cfc4(data_020bd32c.func_0205c3a4_inline()->mUnk_04, (const char *) b4, 0x1f);
+    CopyStringUpToSize(data_020bd32c.func_0205c3a4_inline()->mUnk_04, (const char *) b4, 0x1f);
 }
 
 struct Unkov020_020d2328X {

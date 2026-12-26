@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022759ec(void);
+void DWC_ClearError(void);
 
 #ifdef __cplusplus
 }

@@ -98,8 +98,8 @@
 extern "C" {
 #endif
 
-void func_020792f0(void *a0);
-void func_020793c0(void);
+void OS_GetLowEntropyData(void *a0);
+void OS_Terminate(void);
 
 #ifdef __cplusplus
 }

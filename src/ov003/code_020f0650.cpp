@@ -6,7 +6,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d0c58.h"
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 void CSkyCapturePokemon::func_ov003_020f0650(s32 a1) {
     s32 v1;
@@ -34,12 +34,12 @@ void CCapturePokemon::func_v29() {
     if (mUnk_294 == 0) {
         return;
     }
-    func_02065a80(((u8 *) &mUnk_298[1]), 0xfffff);
+    ExecInstructions(((u8 *) &mUnk_298[1]), 0xfffff);
     if ((mUnk_212 & 4) == 0) {
         return;
     }
     if (!func_ov003_020d1634()) {
         return;
     }
-    func_02065a80(((u8 *) &mUnk_298[0]), 0xfffff);
+    ExecInstructions(((u8 *) &mUnk_298[0]), 0xfffff);
 }

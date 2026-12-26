@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0229dd44(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1);
+s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1);
 
 #ifdef __cplusplus
 }

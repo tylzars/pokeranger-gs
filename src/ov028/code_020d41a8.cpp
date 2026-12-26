@@ -122,7 +122,7 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
     return (CDemoObject *) v1;
 }
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 CDemoObjectManage::~CDemoObjectManage() {}
 
@@ -153,7 +153,7 @@ void CDemoObject::func_v2(s32 a1) {
     s32 v3;
 
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        func_02065a80(pad_22c, 0xfffff);
+        ExecInstructions(pad_22c, 0xfffff);
     }
     v1 = mUnk_1d4;
     switch (v1) {

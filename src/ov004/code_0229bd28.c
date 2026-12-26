@@ -10,8 +10,8 @@
 #include "wifi_settings_nvram_backup.h"
 #include "ov004/code_02298698.h"
 
-const s8 data_ov004_022affcc[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
-s32 func_ov004_0229bd28(char *a0, s32 a1) {
+const s8 gDownloadBase64Chars[65] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
+s32 ReadDecimalIgnoringOthers(char *a0, s32 a1) {
     s32 v4;
     s32 v1;
     s32 v2;
@@ -35,7 +35,7 @@ s32 func_ov004_0229bd28(char *a0, s32 a1) {
     return v2;
 }
 
-s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3) {
+s32 FindByteSequence(s8 *a0, s32 a1, char *a2, s32 a3) {
     s32 v2;
     s32 v4;
     s8 *v5;
@@ -69,58 +69,59 @@ s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3) {
     return -1;
 }
 
-s32 func_ov004_0229be1c(void) {
+s32 FreeDownloadAttrs(void) {
     s32 v1;
     s32 v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = (s32) data_ov004_022f299c[v1];
+        v2 = (s32) gDownloadEncodedAttrs[v1];
         if (v2 != 0) {
-            v2 = data_ov004_022f2994(v2);
-            data_ov004_022f299c[v1] = 0;
+            v2 = gDownloadFree(v2);
+            gDownloadEncodedAttrs[v1] = 0;
         }
     }
     return v2;
 }
 
-s32 func_ov004_0229be60(s32 a0, s8 *a1) {
+s32 SetEncodedDownloadAttr(s32 a0, s8 *a1) {
     s32 v1;
     u8 *v2;
 
     if (*a1 != 0) {
-        if (func_ov004_0229d768(a1) > 0xa) {
-            data_ov004_022f2990 = 7;
+        if (GetDownloadStringLength(a1) > 0xa) {
+            gDownloadError = 7;
             return 0;
         }
-        v1 = func_ov004_0229d768(a1);
+        v1 = GetDownloadStringLength(a1);
         if (v1 > 0xa) {
-            data_ov004_022f2990 = 7;
+            gDownloadError = 7;
             return 0;
         }
-        v2 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v1) + 1, 4);
-        data_ov004_022f299c[a0] = v2;
+        v2 = (u8 *) gDownloadAlloc(GetBase64EncodedSize(v1) + 1, 4);
+        gDownloadEncodedAttrs[a0] = v2;
         if (!v2) {
-            data_ov004_022f2990 = 1;
+            gDownloadError = 1;
             return 0;
         }
-        data_ov004_022f299c[a0][func_ov004_0229c068((struct Unkov004_022f29a8 *) v2, a1, v1)] = 0;
+        gDownloadEncodedAttrs[a0][EncodeDownloadBase64((struct Unkov004_022f29a8 *) v2, a1, v1)] = 0;
     }
     return 1;
 }
 
-s32 func_ov004_0229bf30(s8 *a0, s8 *a1, s8 *a2) {
-    func_ov004_0229d62c();
-    func_ov004_0229be1c();
-    if (func_ov004_0229be60(0, a0) != 0 && func_ov004_0229be60(1, a1) != 0 && func_ov004_0229be60(2, a2) != 0) {
-        func_ov004_0229d640();
+s32 SetEncodedDownloadAttrs(s8 *a0, s8 *a1, s8 *a2) {
+    LockDownloadMutex();
+    FreeDownloadAttrs();
+    if (SetEncodedDownloadAttr(0, a0) != 0 && SetEncodedDownloadAttr(1, a1) != 0 &&
+        SetEncodedDownloadAttr(2, a2) != 0) {
+        UnlockDownloadMutex();
         return 1;
     }
-    func_ov004_0229be1c();
-    func_ov004_0229d640();
+    FreeDownloadAttrs();
+    UnlockDownloadMutex();
     return 0;
 }
 
-s32 func_ov004_0229bfa0(u8 *a0, s8 *a1, s32 a2) {
+s32 CopyBase64Group(u8 *a0, s8 *a1, s32 a2) {
     s32 v2;
     s32 v1;
 
@@ -136,7 +137,7 @@ s32 func_ov004_0229bfa0(u8 *a0, s8 *a1, s32 a2) {
     return v1;
 }
 
-s32 func_ov004_0229bfe8(u32 a0) {
+s32 GetBase64CharValue(u32 a0) {
     if (a0 >= 0x41 && a0 <= 0x5a) {
         return a0 - 0x41;
     }
@@ -152,28 +153,28 @@ s32 func_ov004_0229bfe8(u32 a0) {
     return a0 == 0x2d ? 0x3f : -1;
 }
 
-s32 func_ov004_0229c040(s32 a0) {
+s32 GetBase64DecodedSize(s32 a0) {
     s32 v1;
 
     v1 = a0 >> 2;
     return v1 + (v1 << 1);
 }
 
-s32 func_ov004_0229c04c(s32 a0) {
+s32 GetBase64EncodedSize(s32 a0) {
     s32 v1;
 
     v1 = a0 + 2;
     return v1 / 3 << 2;
 }
 
-s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
+s32 EncodeDownloadBase64(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
     s32 v4;
     s32 v5;
     u8 b0[3];
     s8 *v2 = (s8 *) a1;
 
     v4 = 0;
-    for (v5 = func_ov004_0229bfa0(b0, v2, a2 > 3 ? 3 : a2); v5 > 0; v5 = func_ov004_0229bfa0(b0, v2, a2 > 3 ? 3 : a2)) {
+    for (v5 = CopyBase64Group(b0, v2, a2 > 3 ? 3 : a2); v5 > 0; v5 = CopyBase64Group(b0, v2, a2 > 3 ? 3 : a2)) {
         if (a2 < 3) {
             b0[2] = 0;
         }
@@ -185,10 +186,10 @@ s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
             s32 i1 = ((b0[0] << 4) | (b0[1] >> 4)) & 0x3f;
             s32 i2 = ((b0[1] << 2) | (b0[2] >> 6)) & 0x3f;
             s32 i3 = b0[2] & 0x3f;
-            a0->mUnk_00 = data_ov004_022affcc[i0];
-            a0->mUnk_01 = data_ov004_022affcc[i1];
-            a0->mUnk_02 = v5 > 1 ? data_ov004_022affcc[i2] : 0x2a;
-            a0->mUnk_03 = v5 > 2 ? data_ov004_022affcc[i3] : 0x2a;
+            a0->mUnk_00 = gDownloadBase64Chars[i0];
+            a0->mUnk_01 = gDownloadBase64Chars[i1];
+            a0->mUnk_02 = v5 > 1 ? gDownloadBase64Chars[i2] : 0x2a;
+            a0->mUnk_03 = v5 > 2 ? gDownloadBase64Chars[i3] : 0x2a;
         }
         v2 += v5;
         a0++;
@@ -202,7 +203,7 @@ s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
     return v4;
 }
 
-s32 func_ov004_0229c160(u8 *a0, s8 *a1, s32 a2) {
+s32 DecodeDownloadBase64(u8 *a0, s8 *a1, s32 a2) {
     s32 v6;
     s32 v5;
     s32 v3;
@@ -211,24 +212,24 @@ s32 func_ov004_0229c160(u8 *a0, s8 *a1, s32 a2) {
     s8 b0[3];
 
     v3 = 0;
-    v5 = func_ov004_0229bfa0(b3, a1, 4);
+    v5 = CopyBase64Group(b3, a1, 4);
     v6 = 0;
     while (v5 > 0 && v6 >= 0) {
         b0[0] = 0;
         b0[1] = 0;
         b0[2] = 0;
-        v6 = func_ov004_0229bfe8(b3[0]);
+        v6 = GetBase64CharValue(b3[0]);
         if (v6 >= 0) {
             b0[0] = v6 << 2;
-            v6 = func_ov004_0229bfe8(b3[1]);
+            v6 = GetBase64CharValue(b3[1]);
             if (v6 >= 0) {
                 b0[0] |= v6 >> 4;
                 b0[1] = v6 << 4;
-                v6 = func_ov004_0229bfe8(b3[2]);
+                v6 = GetBase64CharValue(b3[2]);
                 if (v6 >= 0) {
                     b0[1] |= v6 >> 2;
                     b0[2] = v6 << 6;
-                    v6 = func_ov004_0229bfe8(b3[3]);
+                    v6 = GetBase64CharValue(b3[3]);
                     if (v6 >= 0) {
                         b0[2] |= v6;
                     }
@@ -244,7 +245,7 @@ s32 func_ov004_0229c160(u8 *a0, s8 *a1, s32 a2) {
         if (a2 <= 0) {
             break;
         }
-        v5 = func_ov004_0229bfa0(b3, a1, 4);
+        v5 = CopyBase64Group(b3, a1, 4);
     }
     return v3;
 }
@@ -265,8 +266,8 @@ typedef struct Unkov004_0229c2d4Z {
     /* 30 */ s32 mUnk_30;
 } Unkov004_0229c2d4Z;
 
-extern u8 data_ov004_022f29b4[];
-extern u8 data_ov004_022f29c8[];
+extern u8 gDownloadEncodedMacAddress[];
+extern u8 gDownloadEncodedApInfo[];
 
 typedef struct Unkov004_0229c698_2 {
     /* 00 */ u8 pad_00[0x4];
@@ -280,4 +281,4 @@ typedef struct Unkov004_0229c698_2 {
     /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698_2;
 
-extern s32 data_ov004_022f2998;
+extern s32 gDownloadHttpId;

@@ -27,7 +27,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
     UnkStruct_020aa0f4 *v2;
 
     v1 = 1;
-    v2 = data_020aa0f4.func_0200148c();
+    v2 = gChapterProgress.func_0200148c();
     if ((u16) (v2->mUnk_06 & 2)) {
         func_ov026_020d4f2c(0);
     } else if ((u16) (v2->mUnk_06 & 0x200)) {

@@ -10,13 +10,13 @@
 #include "code_0207699c.h"
 #include "os_interrupt.h"
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
-void func_ov004_0229644c(u32 slot, u32 imageIndex, OamEntry *destination);
-OamRange *func_ov004_02295f60(u32 screen, s32 entryCount, s32 fromFront);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
+void CopyNceImageToOamEntries(u32 slot, u32 imageIndex, OamEntry *destination);
+OamRange *CreateOamRange(u32 screen, s32 entryCount, s32 fromFront);
 OamEntry *GetOamRangeEntry(OamRange *range, int index);
 
 PointerStack *CreatePointerStack(u32 count) {
-    PointerStack *list = func_ov004_022975e8((count + 1) * 4 + 8, 4);
+    PointerStack *list = AllocZeroedExpHeapBlock((count + 1) * 4 + 8, 4);
 
     list->mSlotCount = count + 1;
     list->mBottomIndex = 0;
@@ -37,20 +37,20 @@ PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride) {
     return list;
 }
 
-void func_ov004_022965c8(PointerStack *a0, ...) {
+void DeletePointerStack(PointerStack *a0, ...) {
     FreeExpHeapBlockAndClearPointer(&a0);
 }
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
-void func_020793c0(void);
+void OS_Terminate(void);
 
 void PushPointerStack(PointerStack *stack, void *pointer) {
     u32 interrupts = OS_DisableIrqMask(1);
     u32 newTop = FX_ModS32(stack->mTopIndex + 1, stack->mSlotCount);
 
     if (newTop == stack->mBottomIndex) {
-        func_020793c0();
+        OS_Terminate();
     }
     stack->mPointers[stack->mTopIndex] = pointer;
     stack->mTopIndex = newTop;

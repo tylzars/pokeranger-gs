@@ -41,8 +41,8 @@ void func_ov026_020d1898(struct Unkov026_020d1cd4Z *a0) {
             }
             break;
         case 3: {
-            UnkStruct_020aa0f4 *a = data_020aa0f4.func_0200148c();
-            CTouchPanel *b = data_020aa19c.func_02001d9c();
+            UnkStruct_020aa0f4 *a = gChapterProgress.func_0200148c();
+            CTouchPanel *b = gGameData.func_02001d9c();
             if (a0->mUnk_28 == 3) {
                 if (a->func_ov016_020d0b0c_inline(1)) {
                     func_ov026_020d1ce4(a0, 1);
@@ -364,8 +364,8 @@ s32 func_ov026_020d2158(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z
     if (v2 == v1) {
         v3 = a0->mUnk_01;
         v4 = a1->mUnk_01;
-        if (v3 == v4 && func_0208d04c((const char *) a0->mUnk_02, (const char *) a1->mUnk_02) == 0 &&
-            func_0208d04c((const char *) a0->mUnk_21, (const char *) a1->mUnk_21) == 0) {
+        if (v3 == v4 && CompareStrings((const char *) a0->mUnk_02, (const char *) a1->mUnk_02) == 0 &&
+            CompareStrings((const char *) a0->mUnk_21, (const char *) a1->mUnk_21) == 0) {
             return 1;
         }
     }

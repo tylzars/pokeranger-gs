@@ -28,4 +28,4 @@ struct Unk02089f38W {
     /* 8 */ u16 *mUnk_08;
     /* c */ s32 mUnk_0c;
 };
-extern struct Unk02089f38W data_020a9b64;
+extern struct Unk02089f38W mbi_life_frame;

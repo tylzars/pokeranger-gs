@@ -19,7 +19,7 @@ u32 MBi_GetBeaconPeriodDispersion(void);
 extern "C" {
 #endif
 
-s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4);
+s32 MB_Init(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4);
 
 #ifdef __cplusplus
 }
@@ -39,17 +39,17 @@ u32 MBi_IsCommSizeValid(u32 sendDataSize, u32 receiveDataSize, u32 maxChildren);
 extern "C" {
 #endif
 
-s32 func_0208b2e8(u16 a0, u16 a1);
-s32 func_0208b380(void);
-s32 func_0208b454(u16 a0);
-s32 func_0208b65c(void);
-void func_0208b694(void);
-s32 func_0208b6a0(void);
+s32 MB_SetParentCommParam(u16 a0, u16 a1);
+s32 MBi_StartCommon(void);
+s32 MBi_StartParentCore(u16 a0);
+s32 MBi_CallReset(void);
+void MBi_OnReset(void);
+s32 MBi_CommEnd(void);
 
-void func_0208b770(u32 a0);
+void MB_DisconnectChild(u32 a0);
 void MB_EndToIdle(void);
 s32 MB_StartParentFromIdle(u16 a0);
-void func_0208b8fc(u16 a0);
+void MBi_SetMaxScanTime(u16 a0);
 #ifdef __cplusplus
 }
 #endif
@@ -131,7 +131,7 @@ struct Unk0208b958C {
     /* 20 */ ScanParam mUnk_20;
 };
 
-extern struct Unk0208b958C data_020cf500
+extern struct Unk0208b958C gWirelessDmaNo
 #ifndef __cplusplus
     __attribute__((aligned(32)))
 #endif

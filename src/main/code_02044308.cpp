@@ -147,7 +147,7 @@ char *UnkStruct_020422a4::func_020445fc(s32 a1) {
 }
 
 void UnkStruct_020422a4::func_02044610(s32 a1, void *a2) {
-    func_0208cf44(&data_020b9820[(a1 << 5) - a1], (const void *) a2);
+    CopyString(&data_020b9820[(a1 << 5) - a1], (const void *) a2);
 }
 
 void *func_02044630(struct Unk0204856c *a0) {
@@ -155,11 +155,11 @@ void *func_02044630(struct Unk0204856c *a0) {
 }
 
 u8 *func_0204463c(s32 a0, s8 *a1) {
-    return (u8 *) func_0208cf44(data_020b989c, (const void *) a1);
+    return (u8 *) CopyString(data_020b989c, (const void *) a1);
 }
 
 void func_02044650(struct Unk0204856c *a0, s8 *a1) {
-    func_0208cf44((void *) (data_020b97fc), (const void *) a1);
+    CopyString((void *) (data_020b97fc), (const void *) a1);
 }
 
 UserGameInfo *CCommuDataManager::func_v22(s32 a1) {
@@ -485,7 +485,7 @@ s32 CCommuMenu::func_v2() {
     s32 v8;
 
     if (mUnk_540 != 0 && &mUnk_08[0] != 0 && mUnk_2d8 > 0) {
-        v1 = data_020aa0f4.func_0200148c();
+        v1 = gChapterProgress.func_0200148c();
         if ((u16) (v1->mUnk_06 & 4) != 0) {
             return -3;
         }
@@ -512,7 +512,7 @@ s32 CCommuMenu::func_v2() {
             mUnk_2e0 = -1;
             return -1;
         }
-        v5 = data_020aa19c.func_02001d9c();
+        v5 = gGameData.func_02001d9c();
         if (v5->mUnk_0c != 0) {
             v6 = v5->mUnk_06;
             v7 = v5->mUnk_04;
@@ -554,7 +554,7 @@ void CCommuConnectBase::func_v3() {
     u8 b0[84];
 
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
-    func_0206797c(4, (s32(*)()) func_02044ec8, 0);
+    WVR_StartUpAsync(4, (s32(*)()) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
 }
 
@@ -564,7 +564,7 @@ s32 CCommuConnectBase::func_v18(s32 a1) {
 
 void func_02044ec8(s32 a0, s32 a1) {
     if (a1 != 0) {
-        func_020793c0();
+        OS_Terminate();
     } else {
         func_020474c0("WVR Trans VRAM-C.\n");
     }

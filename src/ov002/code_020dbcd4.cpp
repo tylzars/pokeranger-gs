@@ -75,7 +75,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_7a8 == 0) {
                 return;
             }
-            if (mUnk_74 > 0 && (u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2)) {
+            if (mUnk_74 > 0 && (u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2)) {
                 mUnk_7a8->mUnk_148.func_02011558();
                 func_ov002_020dea04();
                 mUnk_4c = 5;
@@ -159,7 +159,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         }
         case 11:
-            if (mUnk_74 > 0 && (u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2)) {
+            if (mUnk_74 > 0 && (u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2)) {
                 func_ov002_020dea04();
                 mUnk_4c = 5;
             } else if (func_ov002_020de9e8() == 1) {

@@ -8,7 +8,7 @@ struct Unk020c4640;
 extern "C" {
 #endif
 
-struct Unk020c4640 *func_0206ca24(void);
+struct Unk020c4640 *NNSi_SndInitResourceMgr(void);
 
 #ifdef __cplusplus
 }

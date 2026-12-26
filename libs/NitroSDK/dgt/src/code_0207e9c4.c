@@ -1,6 +1,6 @@
 #include "code_0207e9c4.h"
 
-void func_0207e9c4(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, struct Unk0207e9c4B *a5) {
+void ComputeHmac(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, struct Unk0207e9c4B *a5) {
     s32 v1;
     const u8 *v2;
     s32 v3;

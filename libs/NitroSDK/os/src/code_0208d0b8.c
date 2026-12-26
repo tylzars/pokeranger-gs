@@ -47,7 +47,7 @@ void string_put_string(dst_string *str, const char *src, int len) {
     str->mCur = str->mCur + len;
 }
 
-int func_0208d194(char *v1, size_t v2, const char *v3, char *v4) {
+int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
     int v5;
     int v6;
     int v7;

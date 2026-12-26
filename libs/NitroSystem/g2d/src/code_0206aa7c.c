@@ -1,11 +1,11 @@
 #include "code_0206aa7c.h"
 
-NNSG2dCellTransferState *func_0206aa64(u32 handle);
+NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle);
 
 void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 srcOffset, u32 szByte) {
     NNSG2dCellTransferState *state;
 
-    state = func_0206aa64(handle);
+    state = NNSi_G2dGetCellTransferState(handle);
     state->mTransferRequested = ~0;
     state->mSrcOffset = srcOffset;
     state->mSzByte = szByte;

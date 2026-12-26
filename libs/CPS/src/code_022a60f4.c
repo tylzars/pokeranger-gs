@@ -2,9 +2,9 @@
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
 
-s32 func_ov004_022a6084(u8 *a0, s32 a1, s32 a2);
+s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
 
-void func_ov004_022a60f4(HttpsState *a0, u8 *a1) {
+void ParseOfferMessageWithThreeByteValues(HttpsState *a0, u8 *a1) {
     s32 v1;
     u16 v2;
     s32 v3;
@@ -12,7 +12,7 @@ void func_ov004_022a60f4(HttpsState *a0, u8 *a1) {
 
     if (IsFirstArgumentThree(a1[0], a1[1]) != 0) {
         v1 = (a1[2] << 8) + a1[3];
-        v2 = func_ov004_022a6084(a1 + 8, v1 / 3, 3);
+        v2 = FindOfferedValueInList(a1 + 8, v1 / 3, 3);
         if (v2 != 0) {
             a0->mCommonValue = v2;
             v3 = (a1[4] << 8) + a1[5];

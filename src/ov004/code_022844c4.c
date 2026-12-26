@@ -16,17 +16,17 @@
 #include "ov004/code_0227da14.h"
 #include "ov004/code_02284810.h"
 
-void func_ov004_022844c4(void) {
-    data_ov004_022f19f8 = 0;
-    func_ov004_0228450c();
+void SetupOptMenuMessage(void) {
+    gOptMenuMessageShowNext = 0;
+    LoadOptMenuMessageFileAndSetBgCnt();
     LoadHlScr(0x13);
-    func_ov004_0227da28(0x3c, -1, 0);
-    func_ov004_0227dc5c(0x1b);
-    func_ov004_02281b5c(func_ov004_0228458c);
+    ShowSubScreenMessage(0x3c, -1, 0);
+    PrintMessage(0x1b);
+    SetUpdateFunction(StartOptMenuMessageFadeIn);
 }
 
-void func_ov004_0228450c(void) {
-    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
+void LoadOptMenuMessageFileAndSetBgCnt(void) {
+    LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -34,92 +34,92 @@ void func_ov004_0228450c(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228458c(void) {
+void StartOptMenuMessageFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateOptMenuMessageFadeIn);
+    SetUpdateFunction(UpdateOptMenuMessageFadeIn);
 }
 
-u8 data_ov004_022f19f8;
+u8 gOptMenuMessageShowNext;
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0227dc24(u32 variant);
-void func_ov004_0228460c(void);
+void CreateSlideButtonsForMenuPair(u32 variant);
+void UpdateOptMenuMessageButtonsIn(void);
 
 void UpdateOptMenuMessageFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(0);
     if (fadeSlotBusy == 0) {
-        func_ov004_0227dc24(3);
-        func_ov004_02281b5c(func_ov004_0228460c);
+        CreateSlideButtonsForMenuPair(3);
+        SetUpdateFunction(UpdateOptMenuMessageButtonsIn);
     }
 }
 
-void func_ov004_0228460c(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateOptMenuMessageButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_02284634);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateOptMenuMessage);
 }
 
-void func_ov004_02284634(void) {
-    func_ov004_02284648();
-    func_ov004_02284680();
-    func_ov004_02284684();
+void UpdateOptMenuMessage(void) {
+    UpdateOptMenuMessageInput();
+    UpdateOptMenuMessageNop();
+    UpdateOptMenuMessageResult();
 }
 
-void func_ov004_02284648(void) {
+void UpdateOptMenuMessageInput(void) {
     BOOL v1;
 
     if (AreKeysPressed(1)) {
-        func_ov004_0227d4dc(1);
+        SetButtonResultIfNone(1);
     }
     v1 = AreKeysPressed(2);
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_02284680(void) {}
+void UpdateOptMenuMessageNop(void) {}
 
-void func_ov004_02284684(void) {
-    switch (func_ov004_0227d4c8()) {
+void UpdateOptMenuMessageResult(void) {
+    switch (GetButtonResult()) {
         case 0:
             StartSoundSeq(7);
             break;
         case 1:
             StartSoundSeq(6);
-            data_ov004_022f19f8 = 1;
+            gOptMenuMessageShowNext = 1;
             break;
         default:
             return;
     }
-    func_ov004_02281b5c(func_ov004_022846d4);
+    SetUpdateFunction(StartOptMenuMessageClose);
 }
 
-void func_ov004_022846d4(void) {
-    func_ov004_0227d554();
+void StartOptMenuMessageClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_022846f4);
+    SetUpdateFunction(UpdateOptMenuMessageFadeOut);
 }
 
-void func_ov004_022846f4(void) {
+void UpdateOptMenuMessageFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
-    if (data_ov004_022f19f8 == 0) {
+    StartSlideButtonsOut();
+    if (gOptMenuMessageShowNext == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(func_ov004_02284758);
+    SetUpdateFunction(UpdateOptMenuMessageRelease);
 }
 
-void func_ov004_02284758(void) {
+void UpdateOptMenuMessageRelease(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -128,24 +128,24 @@ void func_ov004_02284758(void) {
     if (v1 != 0) {
         return;
     }
-    if (data_ov004_022f19f8 == 0 && (v2 = IsBlendBrightnessFadeSlotBusy(1)) != 0) {
+    if (gOptMenuMessageShowNext == 0 && (v2 = IsBlendBrightnessFadeSlotBusy(1)) != 0) {
         return;
     }
-    v3 = func_ov004_0227d510();
+    v3 = IsSlideButtonsNotSlidingOut();
     if (v3 == 0) {
         return;
     }
-    func_ov004_02296e60(0);
-    if (data_ov004_022f19f8 == 0) {
+    ReleaseBgTextCanvasOfScreen(0);
+    if (gOptMenuMessageShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
     }
     ClearDispcntBits(0, 0x15);
-    if (data_ov004_022f19f8 == 0) {
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(func_ov004_022836f8);
+    if (gOptMenuMessageShowNext == 0) {
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupOptMenu);
         return;
     }
-    func_ov004_02281b6c(0, 1);
-    func_ov004_02281b5c(func_ov004_02284298);
+    SetPrimaryMenuPair(0, 1);
+    SetUpdateFunction(SetupOptMenuMessageNext);
 }

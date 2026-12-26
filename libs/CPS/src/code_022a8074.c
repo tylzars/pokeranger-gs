@@ -131,7 +131,7 @@ struct Unkov004_022a6a50_2 {
     /* 05 */ struct Unkov004_022a90fcB_2 mUnk_05;
 };
 
-s32 func_ov004_022a8074(struct Unkov004_022a6e84_3 *a0) {
+s32 ResetHttpsState(struct Unkov004_022a6e84_3 *a0) {
     struct Unkov004_022a6e84_3 *v1;
     struct Unkov004_022a6a50_2 *v2;
 
@@ -203,12 +203,12 @@ struct Unk020c6594_10 {
     /* c4 */ struct Unk0208bdf4_6 mUnk_c4;
 };
 
-s32 _Z13func_02000b9cPKv();
+s32 _Z15OSi_ReferSymbolPKv();
 
-void func_ov004_022a80ac(s32 a0) {
+void CPS_SetSsl(s32 a0) {
     struct Unkov004_022a6e84_3 *v1;
 
-    _Z13func_02000b9cPKv(0x2000c5c);
+    _Z15OSi_ReferSymbolPKv(0x2000c5c);
     v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v1) {
         v1->mUnk_09 = a0;
@@ -254,7 +254,7 @@ struct Unkov004_022a3f04 {
     /* a4 */ struct Unkov004_022f2dc0_3 *mUnk_a4;
 };
 
-void func_ov004_022a80dc(s32 a0) {
+void CPSi_SslPeriodical(s32 a0) {
     s32 v1;
     s32 v2;
     struct HttpsEntry *v3;

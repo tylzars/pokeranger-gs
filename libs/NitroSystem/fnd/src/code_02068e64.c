@@ -2,24 +2,26 @@
 #include "code_020697b0.h"
 #include "code_02069b44.h"
 
-s32 func_02068e64(void) {
+s32 NopAlwaysZeroAllocTexVramKey(void) {
     return 0;
 }
 
-s32 func_02068e6c(void) {
+s32 NopAlwaysMinusOneFreeTexVramKey(void) {
     return -1;
 }
 
-s32 func_02068e74(void) {
+s32 NopAlwaysZeroAllocPlttVramKey(void) {
     return 0;
 }
 
-s32 func_02068e7c(void) {
+s32 NopAlwaysMinusOneFreePlttVramKey(void) {
     return -1;
 }
 
 // The managers installed until one of the linked-list managers takes over.
-u32 (*data_020a9800)(s32 szByte, s32 is4x4comp, s32 opt) = (u32(*)(s32, s32, s32)) func_02068e64;
-s32 (*data_020a9804)(u32) = (s32(*)(u32)) func_02068e6c;
-u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt) = (u32(*)(s32, s32, s32)) func_02068e74;
-s32 (*data_020a980c)(u32) = (s32(*)(u32)) func_02068e7c;
+u32 (*NNS_GfdDefaultFuncAllocTexVram)(s32 szByte, s32 is4x4comp,
+                                      s32 opt) = (u32(*)(s32, s32, s32)) NopAlwaysZeroAllocTexVramKey;
+s32 (*NNS_GfdDefaultFuncFreeTexVram)(u32) = (s32(*)(u32)) NopAlwaysMinusOneFreeTexVramKey;
+u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt,
+                                       s32 opt) = (u32(*)(s32, s32, s32)) NopAlwaysZeroAllocPlttVramKey;
+s32 (*NNS_GfdDefaultFuncFreePlttVram)(u32) = (s32(*)(u32)) NopAlwaysMinusOneFreePlttVramKey;

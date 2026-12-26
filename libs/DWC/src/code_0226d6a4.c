@@ -7,9 +7,9 @@ void DWCi_AC_SetError(u32 error);
 u32 WCM_GetPhase(void);
 s32 WCM_TerminateAsync(void);
 s32 WCM_EndSearchAsync(void);
-void func_ov004_02272550(void);
-void func_ov004_02272648(void);
-BOOL func_ov004_0226d7bc(void);
+void DWC_Netcheck_Destroy(void);
+void DWC_Netcheck_Abort(void);
+BOOL CleanupSocketApi(void);
 
 u32 DWCi_AC_CloseNetwork(u8 *phase) {
     u8 phaseValue;
@@ -26,10 +26,10 @@ u32 DWCi_AC_CloseNetwork(u8 *phase) {
             return 1;
         }
     } else if (phaseValue == AC_PHASE_TEST_PROCESS) {
-        func_ov004_02272648();
-        func_ov004_02272550();
+        DWC_Netcheck_Abort();
+        DWC_Netcheck_Destroy();
         *phase = AC_PHASE_TEST_GET_IP;
-    } else if ((phaseValue < AC_PHASE_END) && (result = func_ov004_0226d7bc(), result == 1)) {
+    } else if ((phaseValue < AC_PHASE_END) && (result = CleanupSocketApi(), result == 1)) {
         *phase = AC_PHASE_TEST_START;
     }
     return 0;

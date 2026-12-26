@@ -15,18 +15,18 @@ typedef struct Unkov004_022f19dc {
 extern "C" {
 #endif
 
-extern const Rect data_ov004_022af8e6[];
-extern const Rect data_ov004_022af8f6[];
-extern struct Unkov004_022f19dc data_ov004_022f19dc;
+extern const Rect gJb2MenuRects[];
+extern const Rect gJb2MenuSelectionRects[];
+extern struct Unkov004_022f19dc gJb2MenuSelectedIndex;
 
-void func_ov004_022826c0(void);
-void func_ov004_0228273c(void);
-void func_ov004_02282828(void);
-void func_ov004_0228287c(void);
-void func_ov004_022828b8(void);
-void func_ov004_022828e0(void);
-void func_ov004_022828f4(void);
-void func_ov004_02282a20(void);
+void SetupJb2Menu(void);
+void LoadJb2MenuFilesAndSetBgCnt(void);
+void StartJb2MenuFadeIn(void);
+void UpdateJb2MenuFadeIn(void);
+void UpdateJb2MenuButtonsIn(void);
+void UpdateJb2Menu(void);
+void UpdateJb2MenuInput(void);
+void UpdateJb2MenuNop(void);
 
 #ifdef __cplusplus
 }
@@ -50,20 +50,20 @@ extern u8 gYb5MultiShowNext;
 
 void RequestJb2MenuPaletteRowCopy(void);
 
-void func_ov004_02282a74(void);
-void func_ov004_02282a94(void);
-void func_ov004_02282ae0(void);
-void func_ov004_02282b88(s32 a0);
-void func_ov004_02282c38(void);
-void func_ov004_02282c80(void);
-void func_ov004_02282d00(void);
-void func_ov004_02282d54(void);
-void func_ov004_02282d90(void);
-void func_ov004_02282db8(void);
-void func_ov004_02282dcc(void);
-void func_ov004_02282e04(void);
-void func_ov004_02282e08(void);
-void func_ov004_02282e70(void);
+void StartJb2MenuClose(void);
+void UpdateJb2MenuFadeOut(void);
+void UpdateJb2MenuRelease(void);
+void MoveJb2MenuSelection(s32 a0);
+void SetupYb5Multi(void);
+void LoadYb5MultiFileAndSetBgCnt(void);
+void StartYb5MultiFadeIn(void);
+void UpdateYb5MultiFadeIn(void);
+void UpdateYb5MultiButtonsIn(void);
+void UpdateYb5Multi(void);
+void UpdateYb5MultiInput(void);
+void UpdateYb5MultiNop(void);
+void UpdateYb5MultiResult(void);
+void StartYb5MultiClose(void);
 
 #ifdef __cplusplus
 }

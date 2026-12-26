@@ -4,7 +4,7 @@
 #include "code_02085004.h"
 #include "multiboot_parent_state_machine_2.h"
 
-WMMpRecvData *func_0208529c(WMMpRecvHeader *a0, u32 a1) {
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     s32 v2;
     struct Unk02084ab0 *v1;
     struct Unk0208529cB *v4;
@@ -12,7 +12,7 @@ WMMpRecvData *func_0208529c(WMMpRecvHeader *a0, u32 a1) {
     struct Unk0208529c *v5;
 
     v5 = (struct Unk0208529c *) a0;
-    v1 = (struct Unk02084ab0 *) ((void *) func_02084ab0());
+    v1 = (struct Unk02084ab0 *) ((void *) GetSystemWork());
     if (WMi_CheckInitialized() != 0) {
         return (WMMpRecvData *) (0);
     }

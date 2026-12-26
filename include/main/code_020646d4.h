@@ -215,11 +215,11 @@ struct Unk02064f0cZ {
 };
 
 extern u8 data_020a9584[];
-extern s8 data_020a9588[];
-extern void (*data_020a96b0[80])(void);
-extern struct PrintOutputState data_020c1ca8;
-extern u8 data_020c1cbc[];
-extern struct Unk020c20c8 data_020c20c8;
+extern s8 gScriptNameChars[];
+extern void (*gSyscallPage0[80])(void);
+extern struct PrintOutputState gPrintOutputState;
+extern u8 gPrintFileBuffer[];
+extern struct Unk020c20c8 gScriptTables;
 
 s32 func_02064774(void);
 void func_020647a4(void);
@@ -264,22 +264,22 @@ void func_02064e64(void);
 void func_02064e78(void);
 s32 func_02064e8c(s32 *a0);
 s32 func_02064ec4(struct Unk02064640 *a0);
-struct Unk020c1ca8 *func_02064f74(struct Unk020c1ca8 *a0);
-struct Unk020c1ca8 *func_02064f78(struct Unk020c1ca8 *a0);
-void func_02064f7c(void);
-void func_0206502c(struct Unk020c1ca8 *a0);
-void func_02065098(char *a0, void *a1);
-void func_020650d4(char *a0, char *a1);
-void func_02065100(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_02065120(char *a0, struct Unk0206741cB *a1);
-void func_0206512c(void);
+struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0);
+struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0);
+void FlushPrintFile(void);
+void PrintString(struct Unk020c1ca8 *a0);
+void VPrintLine(char *a0, void *a1);
+void VPrint(char *a0, char *a1);
+void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3);
+void VPrintWrapper(char *a0, struct Unk0206741cB *a1);
+void InitRandom(void);
 void func_0206515c(void);
-s32 func_02065160(struct Unk02065160 *a0, u32 a1);
-void func_02065204(void);
-struct ScriptFunction *func_02065228(struct Unk02065228 *a0, struct ScriptNameWords *a1);
+s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1);
+void InitScriptTables(void);
+struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNameWords *a1);
 
-struct ScriptFunction *func_02065288(ScriptNameWords *a0, struct Unk02065228 **a1);
-void func_020651c8(s32 *a0, s32 a1);
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065228 **a1);
+void UnpackScriptName(s32 *a0, s32 a1);
 s32 func_020646d4(struct Unk020646d4 *a0);
 s32 func_02064728(struct Unk02064728 *a0);
 s32 func_020647c0(struct Unk02064728 *a0);
@@ -315,21 +315,21 @@ class ScriptRunner {
 public:
     ScriptRunner() {}
     ~ScriptRunner();
-    void func_02065970();
+    void Reset();
     struct ScriptImport *func_020659f4(s32 a);
-    s32 func_02065a80(s32 a);
-    s32 func_020667e0(void *a1, const char *a2);
+    s32 ExecInstructions(s32 a);
+    s32 StartNamedFunction(void *a1, const char *a2);
 
-    Unk02065970B *func_02065970_inline() {
+    Unk02065970B *Reset_inline() {
         mStackTop -= 2;
         return (Unk02065970B *) mStackTop;
     }
 
-    inline void func_02065a80_inline(s32 a) {
+    inline void ExecInstructions_inline(s32 a) {
         *mCallStackTop++ = a;
     }
 
-    inline void func_02065a80_inline2(s32 a) {
+    inline void ExecInstructions_inline2(s32 a) {
         *--mStackTop = a;
     }
 
@@ -349,7 +349,7 @@ struct Unk01ff8050B;
 struct Unk02065940;
 struct Unk02065998Z;
 
-static inline s32 func_020652dc_inline(s8 a0) {
+static inline s32 FindFunctionCode_inline(s8 a0) {
     if (a0 >= '0' && a0 <= '9') {
         return a0 - '0' + 1;
     }
@@ -371,44 +371,44 @@ static inline s32 func_020652dc_inline(s8 a0) {
     return 0;
 }
 
-static inline s32 func_020652dc_inline2(const s8 *&a0) {
+static inline s32 FindFunctionCode_inline2(const s8 *&a0) {
     s32 v1;
 
-    v1 = func_020652dc_inline(*a0);
+    v1 = FindFunctionCode_inline(*a0);
     if (v1 != 0) {
         a0++;
     }
     return v1;
 }
 
-static inline s32 func_020652dc_inline3(const s8 *&a0) {
+static inline s32 FindFunctionCode_inline3(const s8 *&a0) {
     s32 v1;
 
-    v1 = func_020652dc_inline2(a0);
+    v1 = FindFunctionCode_inline2(a0);
     v1 *= 0x28;
-    v1 += func_020652dc_inline2(a0);
+    v1 += FindFunctionCode_inline2(a0);
     v1 *= 0x28;
-    v1 += func_020652dc_inline2(a0);
+    v1 += FindFunctionCode_inline2(a0);
     v1 *= 0x28;
-    v1 += func_020652dc_inline2(a0);
+    v1 += FindFunctionCode_inline2(a0);
     v1 *= 0x28;
-    v1 += func_020652dc_inline2(a0);
+    v1 += FindFunctionCode_inline2(a0);
     v1 *= 0x28;
-    v1 += func_020652dc_inline2(a0);
+    v1 += FindFunctionCode_inline2(a0);
     return v1;
 }
 
 struct ScriptNameWords {
     ScriptNameWords(const s8 *a1) {
-        func_020652dc_inline4(a1);
+        FindFunctionCode_inline4(a1);
     }
 
-    void func_020652dc_inline4(const s8 *a1) {
+    void FindFunctionCode_inline4(const s8 *a1) {
         s32 *v1;
 
         v1 = &mFirstWord;
-        *v1++ = func_020652dc_inline3(a1);
-        *v1 = func_020652dc_inline3(a1);
+        *v1++ = FindFunctionCode_inline3(a1);
+        *v1 = FindFunctionCode_inline3(a1);
     }
 
     /* 0 */ s32 mFirstWord;
@@ -440,9 +440,9 @@ typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
 
 extern Unk020c20cc *data_020c20cc[];
 
-s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1);
+s32 FindFunctionCode(struct Unk02065228 *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02065930(s32 a0, u8 *a1);
+s32 SetSyscallPage(s32 a0, u8 *a1);
 void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2);
 struct Unk01ff8050B *func_02065998(const char *a0, ...);
 

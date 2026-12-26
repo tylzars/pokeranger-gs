@@ -24,7 +24,7 @@ struct Unk0208529c {
     /* a */ struct Unk0208529cB mUnk_0a;
 };
 
-WMMpRecvData *func_0208529c(WMMpRecvHeader *a0, u32 a1);
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1);
 
 #ifdef __cplusplus
 }

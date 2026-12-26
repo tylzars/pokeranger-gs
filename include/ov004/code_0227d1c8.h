@@ -65,33 +65,33 @@ typedef struct SlideButtons {
 extern "C" {
 #endif
 
-extern const u16 data_ov004_022af470[];
-extern const struct ObjectPosition data_ov004_022af474[2];
-extern const struct Unkov004_022af47c data_ov004_022af47c[];
-extern const struct Unkov004_022af48a data_ov004_022af48a[];
-extern const u8 data_ov004_022af498[];
-extern struct SlideButtons *data_ov004_022f1948;
-extern MessageFile *data_ov004_022f19d8;
+extern const u16 gSlideButtonSize[];
+extern const struct ObjectPosition gSlideButtonOrigins[2];
+extern const struct Unkov004_022af47c gSlideButtonImages[];
+extern const struct Unkov004_022af48a gSlideButtonPositionIndices[];
+extern const u8 gSlideButtonCounts[];
+extern struct SlideButtons *gSlideButtons;
+extern MessageFile *gMessages;
 extern u8 gSubScreenMessageShown;
 
-void func_ov004_0227d2d4(TaskEntry *a0, void *a1);
-void func_ov004_0227d3a0(s32 a0);
-void func_ov004_0227d498(void);
-int func_ov004_0227d4c8(void);
-void func_ov004_0227d4dc(s32 a0);
-void func_ov004_0227d4fc(s32 a0);
-BOOL func_ov004_0227d510(void);
-void func_ov004_0227d53c(void);
-void func_ov004_0227d554(void);
-void func_ov004_0227d56c(s32 a0);
-void func_ov004_0227d600(TaskEntry *a0, void *a1);
-void func_ov004_0227d66c(TaskEntry *a0, void *a1);
-void func_ov004_0227d6bc(TaskEntry *a0, void *a1);
-void func_ov004_0227d848(TaskEntry *a0, void *a1);
-void func_ov004_0227d8ac(TaskEntry *a0, void *a1);
-void func_ov004_0227d924(TaskEntry *a0, void *a1);
-void func_ov004_0227da14(void);
-s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2);
+void AdvanceAnimatedIcon(TaskEntry *a0, void *a1);
+void CreateSlideButtons(s32 a0);
+void StartSlideButtonsOut(void);
+int GetButtonResult(void);
+void SetButtonResultIfNone(s32 a0);
+void SetButtonResult(s32 a0);
+BOOL IsSlideButtonsNotSlidingOut(void);
+void EnableButtonTouch(void);
+void DisableButtonTouch(void);
+void SetSlideButtonsY(s32 a0);
+void AdvanceSlideButtonsIn(TaskEntry *a0, void *a1);
+void AdvanceSlideButtonsWait(TaskEntry *a0, void *a1);
+void AdvanceButtonTouch(TaskEntry *a0, void *a1);
+void AdvanceSlideButtonsOut(TaskEntry *a0, void *a1);
+void ReleaseSlideButtons(TaskEntry *a0, void *a1);
+void AdvanceButtonReset(TaskEntry *a0, void *a1);
+void ClearSubScreenMessageShown(void);
+s32 ShowSubScreenMessage(s32 a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -118,10 +118,10 @@ typedef struct AnimatedIcon {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022af468[];
-extern struct AnimatedIcon *data_ov004_022f1944;
+extern const u8 gAnimatedIconPalettes[];
+extern struct AnimatedIcon *gAnimatedIcon;
 
-TaskEntry *func_ov004_0227d1c8(s32 a0);
+TaskEntry *CreateAnimatedIcon(s32 a0);
 
 void ReleaseAnimatedIcon(void);
 

@@ -74,13 +74,13 @@ CDemoScene::CDemoScene() {}
 CDemoScene::~CDemoScene() {}
 
 void CDemoScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(3);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(0x10);
-    func_02073708(0x40);
+    GX_SetBankForOBJ(0x40);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc | 0xa000;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
@@ -92,7 +92,7 @@ void CDemoScene::InitGraphics() {
     GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
@@ -142,7 +142,7 @@ void CDemoScene::LoadResource() {
 }
 
 void CDemoScene::func_v14() {
-    func_02065930(0xe, ((u8 *) &data_ov028_020dceb4));
+    SetSyscallPage(0xe, ((u8 *) &data_ov028_020dceb4));
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fb);
     data_020b617c.func_02021d6c(0x14f);
@@ -411,15 +411,15 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
     a0->mUnk_65c = v1;
     if (v1 != 0) {
         reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-        func_020741d0();
-        func_02073f6c(8);
+        GX_ResetBankForSubBG();
+        GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
         GXS_SetVisiblePlane(0x10);
         return;
     }
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_020741e4();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80330010;

@@ -2,18 +2,18 @@
 #include "code_02076f40.h"
 #include "code_02083370.h"
 
-s32 func_020842f4(void);
+s32 CARDi_GetRomAccessor(void);
 void CARD_InitPulledOutCallback(void);
-u8 data_020c8cc0[0x20];
+u8 gRomBaseOffset[0x20];
 void CARDi_InitCommon(void);
 void MI_StopDma(u32 dmaNo);
 void CARDi_SetTask(void (*task)(CARDiCommon *));
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void func_020842e8(void);
-void func_020832fc(void);
+void CARD_WaitRomAsync(void);
+void CARD_CheckEnabled(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
-CARDRomStat data_020c8ce0 __attribute__((aligned(32)));
+CARDRomStat gRomReadState __attribute__((aligned(32)));
 void OS_WakeupThreadDirect(OSThread *thread);
 void CARDi_CheckPulledOutCore(u32 id);
 void OS_WakeupThread(OSThreadQueue *queue);
@@ -69,7 +69,7 @@ void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
 // Starts a DMA of one ROM page into CARDiCommon.mDst and the read command for CARDiCommon.mSrc.
 void CARDi_SetCardDma(void) {
     CARDiCommon *common = &gAccessState;
-    CARDRomStat *r = &data_020c8ce0;
+    CARDRomStat *r = &gRomReadState;
     MIi_CardDmaCopy32(common->mDma, (const void *) CARD_ROMDATA_ADDR, common->mDst, 0x200);
     CARDi_SetRomOp((common->mSrc >> 8) | 0xb7000000, common->mSrc << 24);
     reg_MI_MCCNT1 = r->mCtrl;
@@ -236,7 +236,7 @@ u32 CARDi_ReadRomIDCore(void) {
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     CARDiCommon *common;
-    CARDRomStat *r = &data_020c8ce0;
+    CARDRomStat *r = &gRomReadState;
     void (*fn)(void *);
     void *arg;
     u32 e;
@@ -261,10 +261,10 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
 }
 
 void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a5, int a6) {
-    CARDRomStat *r = &data_020c8ce0;
+    CARDRomStat *r = &gRomReadState;
     CARDiCommon *common = &gAccessState;
     u32 e;
-    func_020832fc();
+    CARD_CheckEnabled();
     e = OS_DisableInterrupts();
     while (common->mFlag & ACCESS_FLAG_BUSY) {
         OS_SleepThread(&common->mBusyQ);
@@ -275,7 +275,7 @@ void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a
     OS_RestoreInterrupts(e);
     common->mDma = a0;
     common->mDst = a2;
-    common->mSrc = a1 + *(u32 *) data_020c8cc0;
+    common->mSrc = a1 + *(u32 *) gRomBaseOffset;
     common->mLen = a3;
     if (a0 <= 3) {
         MI_StopDma(a0);
@@ -284,7 +284,7 @@ void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a
         if (a6) {
             return;
         }
-        func_020842e8();
+        CARD_WaitRomAsync();
         return;
     }
     if (a6) {
@@ -307,8 +307,8 @@ void CARD_Init(void) {
     common->mDma = -1;
     common->mCallback = 0;
     common->mCallbackArg = 0;
-    *(u32 *) data_020c8cc0 = 0;
+    *(u32 *) gRomBaseOffset = 0;
     CARDi_InitCommon();
-    ((CARDRomStat *) (data_020c8cc0 + 0x20))->mFunc = (void (*)(CARDRomStat *)) func_020842f4();
+    ((CARDRomStat *) (gRomBaseOffset + 0x20))->mFunc = (void (*)(CARDRomStat *)) CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }

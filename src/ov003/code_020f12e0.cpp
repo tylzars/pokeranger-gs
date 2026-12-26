@@ -152,7 +152,7 @@ void func_ov003_020f158c(Unkov003_020f158cZ *a0, CCapturePokemonState *a1) {
 
     v1 = a0->mUnk_71c;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         a0->mUnk_71c = 0;
     }
     a0->mUnk_71c = a1;

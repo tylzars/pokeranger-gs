@@ -83,10 +83,10 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
     func_ov028_020da7e0((s32 *) a1->mUnk_178);
     a1->mUnk_16c &= ~3;
     a1->mUnk_16c &= ~4;
-    func_02074180();
+    GX_ResetBankForTex();
     GX_SetBankForTex(1);
-    func_02074124();
-    func_02073708(2);
+    GX_ResetBankForOBJ();
+    GX_SetBankForOBJ(2);
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     func_ov028_020d2854((Unkov028_020d2854 *) a1, 0x100010e);
@@ -398,8 +398,8 @@ void func_ov028_020da8f4(Unkov028_020da8f4Z *a0) {
     a0->mUnk_8e4 = 0;
     a0->mUnk_8e8 = 0;
     a0->mUnk_0c = (*(s32 *) &data_ov028_020dd700) + 4;
-    a0->mUnk_14 = MATH_Rand16_i(&data_020c20bc, 0);
-    func_02079c2c(0, a0->mUnk_18, 0x8c4);
+    a0->mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
+    MIi_CpuClear32(0, a0->mUnk_18, 0x8c4);
     a0->mUnk_04 = 0x10001;
 }
 

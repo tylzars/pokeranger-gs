@@ -2,16 +2,16 @@
 #include "code_02079d64.h"
 #include "code_0226c980.h"
 
-u32 func_ov004_0226d5b8(struct ACWORK *object, u32 type, WCMWepDesc *out);
+u32 FillApWepKey(struct ACWORK *object, u32 type, WCMWepDesc *out);
 u8 GetConnectType(ACWORK *work);
-u32 func_ov004_0226d2a8(ACWORK *work);
-void *func_ov004_0226c8c8(u32 name);
-void func_ov004_0226cb64(WMBssDesc *bssdesc);
+u32 ConnectAP(ACWORK *work);
+void *DWCi_AC_GetMemPtr(u32 name);
+void DWCi_AC_GetBeacon(WMBssDesc *bssdesc);
 
 void DWCi_AC_CallBackWCM(WifiReportArgument *notice) {
     ACWORK *work;
 
-    work = func_ov004_0226c8c8(AC_MEM_WORK);
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     if (notice->mNotify == WIFI_NOTIFY_CONNECT_REQUEST) {
         if (notice->mResult != WIFI_REPORT_SUCCEEDED) {
             switch (notice->mReportCode) {
@@ -30,7 +30,7 @@ void DWCi_AC_CallBackWCM(WifiReportArgument *notice) {
             }
         }
     } else if (notice->mNotify == WIFI_NOTIFY_SEARCH_FOUND) {
-        func_ov004_0226cb64(notice->mBssDesc);
+        DWCi_AC_GetBeacon(notice->mBssDesc);
     }
 }
 
@@ -38,14 +38,14 @@ u32 DWCi_AC_ConnectAP(void) {
     u32 phase;
     ACWORK *work;
 
-    phase = func_ov004_0226c980();
-    work = func_ov004_0226c8c8(AC_MEM_WORK);
+    phase = DWCi_AC_GetPhase();
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     switch (phase) {
         case AC_PHASE_CONNECT_START:
             phase = ConnectStart(work);
             break;
         case AC_PHASE_CONNECT_AP:
-            phase = func_ov004_0226d2a8(work);
+            phase = ConnectAP(work);
             break;
     }
     return phase;
@@ -57,7 +57,7 @@ u32 ConnectStart(ACWORK *work) {
     bssDesc = &work->mBssDesc[work->mConnectNo];
     work->mConnectApType = GetConnectType(work);
     MI_CpuFill8(&work->mWepKey, 0, sizeof(WCMWepDesc));
-    if (func_ov004_0226d5b8(work, work->mConnectApType, &work->mWepKey) != 0) {
+    if (FillApWepKey(work, work->mConnectApType, &work->mWepKey) != 0) {
         work->mAuthMode = 1;
         if (((bssDesc->mCapaInfo >> 4) & 1) == 0) {
             work->mFindList[work->mConnectNo].mState = AUTO_CONNECT_FIND_ERROR_51100;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_0208d04c(const char *a0, const char *a1);
+s32 CompareStrings(const char *a0, const char *a1);
 
 #ifdef __cplusplus
 }
@@ -16,7 +16,7 @@ s32 func_0208d04c(const char *a0, const char *a1);
 extern "C" {
 #endif
 
-s32 func_0208d078(const void *a0, const void *a1, s32 a2);
+s32 CompareMemoryBytes(const void *a0, const void *a1, s32 a2);
 
 #ifdef __cplusplus
 }

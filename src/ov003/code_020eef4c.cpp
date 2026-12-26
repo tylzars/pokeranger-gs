@@ -115,7 +115,7 @@ void CCapturePokemon::func_v27() {
 
     v1 = mUnk_71c;
     if (v1 != 0) {
-        func_0200119c((void *) v1);
+        FreeObject((void *) v1);
         mUnk_71c = 0;
     }
     ((CCapturePokemonScriptManage *) &mUnk_28c)->func_ov003_020f7ae0();

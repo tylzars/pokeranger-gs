@@ -276,7 +276,7 @@ struct Unk020127bc_2 {
 
 struct Unk020127bc_2 *func_ov002_0210cd5c(struct Unk020127bc_2 *a0) {
     func_020127bc((struct Unk020127bc_4 *) a0);
-    func_0200119c(a0);
+    FreeObject(a0);
     return a0;
 }
 
@@ -287,7 +287,7 @@ CCommuPokemonManage::~CCommuPokemonManage() {}
 static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
     if (a) {
         a->~CCommuIcon();
-        func_0200119c(a);
+        FreeObject(a);
     }
 }
 

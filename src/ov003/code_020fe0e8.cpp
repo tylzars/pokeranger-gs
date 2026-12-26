@@ -226,7 +226,7 @@ CCommuCaptureScene::CCommuCaptureScene() {
 CCommuCaptureScene::~CCommuCaptureScene() {}
 
 void CCommuCaptureScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009bb0(0);
     data_020aa7a0.func_02009dd0(0xb);
     data_020aa7a0.func_02009de4(0x40);

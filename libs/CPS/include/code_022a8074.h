@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022a80dc(s32 a0);
+void CPSi_SslPeriodical(s32 a0);
 
 #ifdef __cplusplus
 }

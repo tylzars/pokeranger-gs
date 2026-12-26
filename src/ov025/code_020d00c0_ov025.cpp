@@ -73,14 +73,14 @@ CDoubleScreenScene::CDoubleScreenScene() {}
 CDoubleScreenScene::~CDoubleScreenScene() {}
 
 void CDoubleScreenScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(1);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(2);
-    func_02073858(0x40);
-    func_02073708(0x10);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     GX_SetBankForLCDC(8);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
@@ -113,7 +113,7 @@ void CDoubleScreenScene::LoadResource() {
 }
 
 void CDoubleScreenScene::func_ov025_020d0310() {
-    func_02065930(0xc, (u8 *) data_ov025_020d28a8);
+    SetSyscallPage(0xc, (u8 *) data_ov025_020d28a8);
     data_020b617c.func_02021c8c();
     ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d0588();
     ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d05e4();
@@ -193,14 +193,14 @@ void CDoubleScreenScene::func_v7(s32 a1) {
     mUnk_18 = v1;
     if (v1 != 0) {
         reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-        func_020741d0();
-        func_02073f6c(8);
+        GX_ResetBankForSubBG();
+        GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
     } else {
         reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-        func_020741e4();
+        GX_ResetBankForSubOBJ();
         GX_SetBankForSubBG(4);
         GX_SetBankForLCDC(8);
         *(volatile s32 *) 0x4000064 = 0x80330010;
@@ -413,7 +413,7 @@ s32 func_ov025_020d0ab8(s32 *a0) {
     s32 v4;
 
     v3 = *a0;
-    v4 = MATH_Rand16_i(&data_020c20bc, v3);
+    v4 = MATH_Rand16_i(&gRandContext, v3);
     return v4;
 }
 

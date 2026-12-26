@@ -301,8 +301,8 @@ extern "C" {
 }
 #endif
 
-s32 func_02000b98(s32 a0);
-const void *func_02000b9c(const void *a0);
+s32 NitroStartUp(s32 a0);
+const void *OSi_ReferSymbol(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
 s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
@@ -311,9 +311,9 @@ void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);
 s32 func_02001154(void);
 void *operator new(unsigned long a0);
-void *func_02001180(s32 a0);
-void func_0200119c(void *a0);
-void func_020011b4(void *a0);
+void *AllocArray(s32 a0);
+void FreeObject(void *a0);
+void FreeArray(void *a0);
 s32 func_020011cc(s32 a0);
 
 extern u8 data_020bd36c[];

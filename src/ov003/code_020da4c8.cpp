@@ -207,7 +207,7 @@ s32 Unkov003_020da348::func_ov003_020da8bc() {
         if (v4 < 1) {
             v4 = 1;
         }
-        if (MATH_Rand16_i(&data_020c20bc, v4) < v3) {
+        if (MATH_Rand16_i(&gRandContext, v4) < v3) {
             mUnk_1804 = mUnk_1800;
             return 1;
         }

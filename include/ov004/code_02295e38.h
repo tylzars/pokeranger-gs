@@ -11,8 +11,8 @@ extern "C" {
 extern OamRanges *gOamRanges;
 
 void ReleaseOamRanges(void);
-OamRange *func_ov004_02295f60(u32 a0, s32 a1, s32 a2);
-void func_ov004_022960bc(OamRange *a0);
+OamRange *CreateOamRange(u32 a0, s32 a1, s32 a2);
+void DeleteOamRange(OamRange *a0);
 
 #ifdef __cplusplus
 }
@@ -32,11 +32,11 @@ OamEntry *GetOamRangeEntry(OamRange *range, int index);
 extern "C" {
 #endif
 
-u8 func_ov004_02296148(OamRange *a0);
-void func_ov004_02296150(OamRange *a0, s32 a1, u32 a2, u32 a3);
-void func_ov004_022961f4(OamRange *a0, s32 a1, u32 a2, u32 a3);
-void func_ov004_02296274(OamRange *a0, s32 a1, u32 a2, u32 a3);
-void func_ov004_02296364(OamRange *a0, s32 a1, u32 a2);
+u8 GetOamRangeEntryCount(OamRange *a0);
+void SetOamRangeEffect(OamRange *a0, s32 a1, u32 a2, u32 a3);
+void SetOamRangeMode(OamRange *a0, s32 a1, u32 a2, u32 a3);
+void SetOamRangePosition(OamRange *a0, s32 a1, u32 a2, u32 a3);
+void SetOamRangePriority(OamRange *a0, s32 a1, u32 a2);
 
 #ifdef __cplusplus
 }

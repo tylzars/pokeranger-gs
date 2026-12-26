@@ -7,8 +7,8 @@
 #include "main/code_02016d6c.h"
 
 void CStylerCustomScene::func_ov018_020d21d4() {
-    UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
-    CTouchPanel *v2 = data_020aa19c.func_02001d9c();
+    UnkStruct_020aa0f4 *v1 = &gChapterProgress;
+    CTouchPanel *v2 = gGameData.func_02001d9c();
     s32 v3;
 
     if (mUnk_23f8 == 1) {

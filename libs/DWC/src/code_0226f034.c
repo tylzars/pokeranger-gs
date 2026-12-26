@@ -1,7 +1,7 @@
 #include "code_0226f034.h"
 #include "code_0226efc4.h"
 
-s32 func_ov004_0226f034(const u8 *a0, u8 *a1, s32 a2, u32 a3) {
+s32 DecodeBase64(const u8 *a0, u8 *a1, s32 a2, u32 a3) {
     s32 v1;
     u32 v4;
     s32 v2;

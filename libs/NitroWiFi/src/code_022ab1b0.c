@@ -4,7 +4,7 @@
 #include "code_022ab284.h"
 #include "code_022aad80.h"
 
-void func_ov004_022ab1b0(void) {
+void WcmWmReset(void) {
     WCMWork *v1;
 
     v1 = gWcmWork;
@@ -12,7 +12,7 @@ void func_ov004_022ab1b0(void) {
         return;
     }
     v1->mResetting = 1;
-    if (WM_Reset(func_ov004_022abdf4) == 2) {
+    if (WM_Reset(WcmWmcbReset) == 2) {
         return;
     }
     WcmSetPhase(0xb);

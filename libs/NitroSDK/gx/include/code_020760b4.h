@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_020760b4(void);
+void GXS_BeginLoadOBJExtPltt(void);
 
 #ifdef __cplusplus
 }

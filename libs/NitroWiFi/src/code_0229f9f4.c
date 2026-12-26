@@ -5,11 +5,11 @@
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0);
-s32 func_ov004_0229fbac(SOCLSocket *socket);
+s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket);
 extern u32 SOCLiRequestedIP;
 u32 SOCLiDhcpState;
 u32 OS_GetProcMode(void);
-u32 func_ov004_022a4f1c(const char *name);
+u32 CPS_Resolve(const char *name);
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();
@@ -18,7 +18,7 @@ s32 SOCL_InetAtoH(const char *hostname) {
     s32 resolvedAddr;
     CPSDnsIp[0] = 0;
     CPSDnsIp[1] = 0;
-    resolvedAddr = func_ov004_022a4f1c(hostname);
+    resolvedAddr = CPS_Resolve(hostname);
     CPSDnsIp[0] = savedFirstDns;
     CPSDnsIp[1] = savedSecondDns;
     OS_RestoreInterrupts(interruptState);
@@ -38,7 +38,7 @@ s32 SOCL_GetHostID(void) {
     if (CPSMyIp == 0) {
         if ((SOCLiDhcpState & 3) == 1) {
             if (OS_GetProcMode() != 0x12) {
-                func_020779a0(10);
+                OS_Sleep(10);
             }
         }
     } else if (SOCLiRequestedIP == 0) {
@@ -62,7 +62,7 @@ u32 SOCL_GetStatus(SOCLSocket *socket) {
         if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE ||
             (volatileSocket->mStatusFlags & SOCKET_STATUS_CONNECTED) != 0) {
             interruptState = OS_DisableInterrupts();
-            if (func_ov004_0229fbac(socket) > 0) {
+            if (SOCLi_GetReadBufferOccpiedSize(socket) > 0) {
                 status |= 1;
             }
             if (SOCLi_GetWriteBufferFreeSize(socket) > 0) {

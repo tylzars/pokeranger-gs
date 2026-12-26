@@ -306,7 +306,7 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
             e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094((struct Unk0201025c **) a1, 1), -4);
         }
         func_0200edb8(a0, d, (struct Unk0200bb78 **) e);
-        func_0206a054((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &f);
+        GetUnpackedPaletteData((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &f);
         DC_StoreRange(f->mUnk_0c, f->mUnk_08);
         a0->mUnk_18.mUnk_04 = e;
         func_020102c8((struct Unk0200c9e4 **) &a0->mUnk_18, (struct Unkov002_02113460U *) f);
@@ -335,7 +335,7 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
                     e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094((struct Unk0201025c **) a1, i), -4);
                 }
                 func_0200edb8(a0, k, (struct Unk0200bb78 **) e);
-                func_0206a008((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &m);
+                UnpackBgCharsFile((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &m);
                 a0->mUnk_20[g].mUnk_04 = e;
                 func_0201027c(&a0->mUnk_20[g].mUnk_00, m, 0);
                 if ((a4 & 1) && !(a4 & 8)) {

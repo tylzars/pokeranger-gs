@@ -27,7 +27,7 @@ void NNSi_G2dFontGetTextRect(NNSG2dTextRect *pRect, NNSG2dFont *pFont, s32 hSpac
 
     lineCount = 1;
     while (txt != 0) {
-        width = func_0206ac44(pFont, hSpace, txt, &txt);
+        width = NNSi_G2dFontGetStringWidth(pFont, hSpace, txt, &txt);
         if (width > rect.mWidth) {
             rect.mWidth = width;
         }

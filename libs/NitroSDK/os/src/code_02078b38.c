@@ -2,7 +2,7 @@
 
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void func_020793c0(void);
+void OS_Terminate(void);
 OSTick OS_GetTick(void);
 void OSi_SetTimer(OSAlarm *alarm);
 
@@ -54,7 +54,7 @@ void OS_SetAlarm(OSAlarm *alarm, OSTick tick, void (*handler)(void *), void *arg
     OSIntrMode enabled;
 
     if (alarm == NULL || alarm->handler != NULL) {
-        func_020793c0();
+        OS_Terminate();
     }
     enabled = OS_DisableInterrupts();
     alarm->period = 0;

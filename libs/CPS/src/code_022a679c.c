@@ -4,7 +4,7 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 
-void func_ov004_022a679c(HttpsState *a0, u8 *a1, u32 a2) {
+void ComputeLabeledMessageDigest16(HttpsState *a0, u8 *a1, u32 a2) {
     u8 b0[0x30];
 
     if ((a0->mReceivesOfferRecord ^ a2) != 0) {
@@ -24,7 +24,7 @@ void func_ov004_022a679c(HttpsState *a0, u8 *a1, u32 a2) {
     CPSi_md5_result(&a0->mMessageHash16, a1);
 }
 
-void func_ov004_022a6878(HttpsState *a0, u8 *a1, u32 a2) {
+void ComputeLabeledMessageDigest20(HttpsState *a0, u8 *a1, u32 a2) {
     u8 b0[0x28];
 
     if ((a0->mReceivesOfferRecord ^ a2) != 0) {
@@ -44,18 +44,18 @@ void func_ov004_022a6878(HttpsState *a0, u8 *a1, u32 a2) {
     CPSi_sha1_result(&a0->mMessageHash20, a1);
 }
 
-void func_ov004_022a6954(HttpsState *a0, u8 *a1) {
+void CheckMessageDigestsAndSetState(HttpsState *a0, u8 *a1) {
     u8 b0[0x14];
 
     MI_CpuCopy8(&a0->mMessageHash16, &a0->mScratchHash16, 0x58);
-    func_ov004_022a679c(a0, b0, 1);
+    ComputeLabeledMessageDigest16(a0, b0, 1);
     MI_CpuCopy8(&a0->mScratchHash16, &a0->mMessageHash16, 0x58);
     if (memcmp(a1, b0, 0x10) != 0) {
         a0->mSetupState = 9;
         return;
     }
     MI_CpuCopy8(&a0->mMessageHash20, &a0->mScratchHash20, 0x5c);
-    func_ov004_022a6878(a0, b0, 1);
+    ComputeLabeledMessageDigest20(a0, b0, 1);
     MI_CpuCopy8(&a0->mScratchHash20, &a0->mMessageHash20, 0x5c);
     if (memcmp(a1 + 0x10, b0, 0x14) != 0) {
         a0->mSetupState = 9;
@@ -64,7 +64,7 @@ void func_ov004_022a6954(HttpsState *a0, u8 *a1) {
     }
 }
 
-void func_ov004_022a6a14(u8 *a0) {
+void IncrementBigEndianBytes(u8 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -80,18 +80,18 @@ void func_ov004_022a6a14(u8 *a0) {
     }
 }
 
-s32 func_ov004_022a6a38(HttpsState *a0, u8 *a1, s32 a2) {
+s32 XorReceivedBytesWithKeyStream(HttpsState *a0, u8 *a1, s32 a2) {
     CPSi_rc4_crypt(a0->mReceiveKeyStreamState, a1, a2);
     return a2;
 }
 
-s32 func_ov004_022a6a50(HttpsState *a0, u8 *a1) {
+s32 XorReceivedRecordWithKeyStreamAndCheckDigest(HttpsState *a0, u8 *a1) {
     u8 b1[0x14];
     u8 b0[0x30];
     s32 n;
     u32 m;
 
-    n = func_ov004_022a6a38(a0, a1 + 5, (a1[3] << 8) + a1[4]);
+    n = XorReceivedBytesWithKeyStream(a0, a1 + 5, (a1[3] << 8) + a1[4]);
     switch (a0->mCommonValue) {
         case 4:
             n -= 0x10;
@@ -137,11 +137,11 @@ s32 func_ov004_022a6a50(HttpsState *a0, u8 *a1) {
     if (memcmp(a1 + 5 + n, b1, m) != 0) {
         a0->mSetupState = 9;
     }
-    func_ov004_022a6a14(a0->mReceiveRecordCount + sizeof(a0->mReceiveRecordCount));
+    IncrementBigEndianBytes(a0->mReceiveRecordCount + sizeof(a0->mReceiveRecordCount));
     return n + 5;
 }
 
-s32 func_ov004_022a6c80(HttpsState *a0, u8 *a1) {
+s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *a0, u8 *a1) {
     u8 *p;
     s32 n;
     u8 b0[0x30];
@@ -187,6 +187,6 @@ s32 func_ov004_022a6c80(HttpsState *a0, u8 *a1) {
     a1[3] = n >> 8;
     a1[4] = n;
     CPSi_rc4_crypt(a0->mSendKeyStreamState, a1 + 5, n);
-    func_ov004_022a6a14(a0->mSendRecordCount + sizeof(a0->mSendRecordCount));
+    IncrementBigEndianBytes(a0->mSendRecordCount + sizeof(a0->mSendRecordCount));
     return n + 5;
 }

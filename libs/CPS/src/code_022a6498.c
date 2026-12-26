@@ -7,7 +7,7 @@
 #include "code_022a6258.h"
 #include "tcp_ip_stack.h"
 
-void func_ov004_022a6498(u8 *a0, u8 *a1, HttpsState *a2) {
+void ComputeLabeledDigest16(u8 *a0, u8 *a1, HttpsState *a2) {
     u8 b0[20];
 
     CPSi_sha1_init(&a2->mScratchHash20);
@@ -21,18 +21,18 @@ void func_ov004_022a6498(u8 *a0, u8 *a1, HttpsState *a2) {
     CPSi_md5_result(&a2->mScratchHash16, a0);
 }
 
-void func_ov004_022a6534(HttpsState *a0) {
+void DeriveMasterSecret(HttpsState *a0) {
     u8 b2[0x10];
     u8 b1[0x10];
     u8 b0[0x10];
 
-    func_ov004_022a6498(b0, (u8 *) "A", a0);
-    func_ov004_022a6498(b1, "BB", a0);
-    func_ov004_022a6498(b2, "CCC", a0);
+    ComputeLabeledDigest16(b0, (u8 *) "A", a0);
+    ComputeLabeledDigest16(b1, "BB", a0);
+    ComputeLabeledDigest16(b2, "CCC", a0);
     MI_CpuCopy8(b0, a0->mMasterSecret, 0x30);
 }
 
-void func_ov004_022a6594(HttpsState *a0) {
+void DeriveBytesAndInitKeyStreamStates(HttpsState *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -95,10 +95,10 @@ void func_ov004_022a6594(HttpsState *a0) {
     CPSi_rc4_init(a0->mSendKeyStreamState, a0->mSendKeyStreamBytes, 0x10);
 }
 
-void func_ov004_022a6760(HttpsState *a0, u8 *a1) {
-    func_ov004_022a6258((u8 *) a0->mMasterSecret, (u8 *) a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
-    func_ov004_022a6534(a0);
-    func_ov004_022a5188((HttpsState *) a0, 0, 0);
-    func_ov004_022a6594(a0);
+void rcv_client_key_exchange(HttpsState *a0, u8 *a1) {
+    decrypt_premaster_secret((u8 *) a0->mMasterSecret, (u8 *) a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
+    DeriveMasterSecret(a0);
+    AddEntryOrReplaceLongestUnused((HttpsState *) a0, 0, 0);
+    DeriveBytesAndInitKeyStreamStates(a0);
     a0->mSetupState = 5;
 }

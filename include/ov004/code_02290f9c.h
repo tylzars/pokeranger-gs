@@ -15,11 +15,11 @@ typedef struct MenuPairObjects {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afda4[][5];
-extern const u8 data_ov004_022afdb3[][5];
-extern const u16 data_ov004_022afdc2[][2];
+extern const u8 gMenuPairObjectImageIds[][5];
+extern const u8 gMenuPairObjectPaletteIds[][5];
+extern const u16 gMenuPairObjectPositions[][2];
 
-void func_ov004_02290fa8(s32 a0);
+void CreateMenuPairObjects(s32 a0);
 
 #ifdef __cplusplus
 }

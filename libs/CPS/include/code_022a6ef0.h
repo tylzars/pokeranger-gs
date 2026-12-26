@@ -10,10 +10,10 @@ extern "C" {
 
 extern u8 gRandomByteStateMixed;
 
-void func_ov004_022a6ef0(HttpsState *a0, u8 *a1, s32 a2);
-void func_ov004_022a6f1c(HttpsState *a0, u8 *a1);
-u8 func_ov004_022a719c(CPSSoc *a0);
-void func_ov004_022a733c(u8 *a0, s32 a1);
+void UpdateMessageHashes(HttpsState *a0, u8 *a1, s32 a2);
+void ProcessHttpsRecord(HttpsState *a0, u8 *a1);
+u8 ReadHttpsRecordAndSetState(CPSSoc *a0);
+void FillNonzeroRandomBytes(u8 *a0, s32 a1);
 
 #ifdef __cplusplus
 }

@@ -8,11 +8,11 @@ extern "C" {
 
 struct Unk020897c0;
 
-void func_020897c0(struct Unk020897c0 *a0);
-void func_02089804(void);
-void func_02089830(void);
-void func_02089980(void);
-void func_02089b38(void);
+void MB_AddGameInfo(struct Unk020897c0 *a0);
+void MB_InitSendGameInfoStatus(void);
+void MBi_ClearSendStatus(void);
+void MBi_InitSendFixedBeacon(void);
+void MBi_InitSendVolatBeacon(void);
 
 #ifdef __cplusplus
 }

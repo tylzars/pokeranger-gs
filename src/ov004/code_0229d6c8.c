@@ -29,54 +29,54 @@ const u64 data_ov004_022b0048[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af310
                                      0x5f5e100,        0x989680,        0xf4240,        0x186a0,
                                      0x2710,           0x3e8,           0x64,           0xa};
 
-void func_ov004_0229d6c8(void) {
-    OS_LockMutex(&data_ov004_022f2b60);
-    data_ov004_022f2b5c = 0;
-    OS_UnlockMutex(&data_ov004_022f2b60);
+void ClearDownloadBusy(void) {
+    OS_LockMutex(&gDownloadBusyMutex);
+    gDownloadBusy = 0;
+    OS_UnlockMutex(&gDownloadBusyMutex);
 }
 
-void func_ov004_0229d6f4(OSMessageQueue *a0) {
+void SendDownloadDoneMessage(OSMessageQueue *a0) {
     OS_SendMessage(a0, 0, 0);
 }
 
-void func_ov004_0229d708(struct Unkov004_022f29a8 *a0) {
+void EncodeDownloadMacAddress(struct Unkov004_022f29a8 *a0) {
     s32 v1;
     u8 b0[6];
     u8 b6[14];
 
     OS_GetMacAddress(b0);
     for (v1 = 0; v1 < 6; v1++) {
-        func_ov004_0229d89c((struct Unkov004_0229d89c *) &b6[v1 * 2], b0[v1], 2);
+        WriteHexDigits((struct Unkov004_0229d89c *) &b6[v1 * 2], b0[v1], 2);
     }
-    func_ov004_0229c068(a0, b6, 0xc);
+    EncodeDownloadBase64(a0, b6, 0xc);
 }
 
-s32 func_ov004_0229d768(s8 *a0) {
+s32 GetDownloadStringLength(s8 *a0) {
     return GetStringLength(a0);
 }
 
-s32 func_ov004_0229d774(u8 *a0, u8 *a1, s32 a2) {
-    return func_0208d078(a0, a1, a2);
+s32 CompareDownloadBytes(u8 *a0, u8 *a1, s32 a2) {
+    return CompareMemoryBytes(a0, a1, a2);
 }
 
-void func_ov004_0229d780(struct Unkov004_0229c5e8Z *a0, s32 a1) {
+void ClearDownloadMemory(struct Unkov004_0229c5e8Z *a0, s32 a1) {
     MI_CpuFill8(a0, 0, a1);
 }
 
-void func_ov004_0229d794(u8 *a0, u8 *a1, s32 a2) {
+void CopyDownloadData(u8 *a0, u8 *a1, s32 a2) {
     MI_CpuCopy8(a1, a0, a2);
 }
 
-s32 func_ov004_0229d7ac(s8 *a0, s32 a1) {
-    return func_ov004_0229bb50(a0, a1);
+s32 ReadDownloadDecimal(s8 *a0, s32 a1) {
+    return ReadDecimalNumber(a0, a1);
 }
 
-s32 func_ov004_0229d7b8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
-    return func_ov004_0229bbe8(a0, a1);
+s32 WriteDownloadDecimal(struct Unkov004_0229c4e8Z *a0, s32 a1) {
+    return WriteDecimalNumber(a0, a1);
 }
 
 // non-matching: size
-s32 func_ov004_0229d7c4(u8 *a0, u64 a1, s32 a2) {
+s32 WriteDecimalU64(u8 *a0, u64 a1, s32 a2) {
     s32 i;
     s32 v1 = 0;
     s32 v2;
@@ -101,7 +101,7 @@ s32 func_ov004_0229d7c4(u8 *a0, u64 a1, s32 a2) {
     return v1 + 1;
 }
 
-s32 func_ov004_0229d89c(struct Unkov004_0229d89c *a0, u32 a1, s32 a2) {
+s32 WriteHexDigits(struct Unkov004_0229d89c *a0, u32 a1, s32 a2) {
     u32 v3;
     s32 v2;
     s32 v1;
@@ -121,14 +121,14 @@ s32 func_ov004_0229d89c(struct Unkov004_0229d89c *a0, u32 a1, s32 a2) {
     return v1;
 }
 
-s32 func_ov004_0229d8f4(SOCLConfig *a0) {
-    func_02000b9c((const void *) 0x2000c1c);
+s32 SOCL_Startup(SOCLConfig *a0) {
+    OSi_ReferSymbol((const void *) 0x2000c1c);
     if (SOCLiConfigPtr) {
         return 0;
     }
     SOCLiConfigPtr = a0;
-    func_ov004_0229d970();
-    return func_ov004_0229d930();
+    SOCLi_StartupCPS();
+    return SOCLi_StartupSOCL();
 }
 
 typedef struct Unkov004_022b3010 {

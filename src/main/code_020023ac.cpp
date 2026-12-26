@@ -64,7 +64,7 @@ s32 func_020023ac(struct Unk020023ac *p0, struct Unk02001fa4_11 *p1, u32 a2, s32
         MIi_CpuCopyFast((const void *) (v9 + v3 * v8), &sp4, 0xc);
     } else {
         FS_SeekFile((FSFile *) &v2->mUnk_08, v3 * v8 + v2->mUnk_54, 0);
-        func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) &sp4, 0xc);
+        FS_ReadFile((FSFile *) &v2->mUnk_08, (void *) &sp4, 0xc);
     }
     if (v4 == 0) {
         sp4.mUnk_08 = 0;
@@ -102,7 +102,7 @@ s32 func_020023ac(struct Unk020023ac *p0, struct Unk02001fa4_11 *p1, u32 a2, s32
             }
         }
         FS_SeekFile((FSFile *) &v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) v5, sp4.mUnk_04);
+        FS_ReadFile((FSFile *) &v2->mUnk_08, (void *) v5, sp4.mUnk_04);
     }
     func_0200200c((struct Unk0200200cZ *) a1, (struct Unk0200bb78 **) v5, sp4.mUnk_04, v6);
     v12 = a1;
@@ -169,7 +169,7 @@ s32 CBinaryFileLoadManage::func_v0(void *p1, s32 p2, s32 a3, s32 a4) {
             MIi_CpuCopyFast((const void *) (v10 + v5 * v7), &spc, 0xc);
         } else {
             FS_SeekFile((FSFile *) &v2->mUnk_08, v5 * v7 + v2->mUnk_54, 0);
-            func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) &spc, 0xc);
+            FS_ReadFile((FSFile *) &v2->mUnk_08, (void *) &spc, 0xc);
         }
         if (v6 == 0) {
             spc.mUnk_08 = 0;
@@ -453,7 +453,7 @@ void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a3;
     a0->mUnk_08 = a4;
-    func_0207d6e4(a0->mUnk_00, &a0->mUnk_10, 4);
+    FS_ReadFile(a0->mUnk_00, &a0->mUnk_10, 4);
     v1 = a0->mUnk_10 & 0xf0;
     a0->mUnk_0c = v1;
     switch (v1) {
@@ -473,7 +473,7 @@ void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb
 void func_02002f38(struct Unk02002ea8Z *a0) {
     s32 v1;
 
-    v1 = func_0207d6e4(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
+    v1 = FS_ReadFile(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
     if (v1 <= 0) {
         a0->mUnk_230 = 0;
     }
@@ -489,7 +489,7 @@ void func_02002f80(struct Unk02002ea8Z *a0) {
 void func_02002f8c(struct Unk02002ea8Z *a0) {
     s32 v1;
 
-    v1 = func_0207d6e4(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
+    v1 = FS_ReadFile(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
     if (v1 <= 0) {
         a0->mUnk_230 = 0;
         return;
@@ -508,7 +508,7 @@ void func_02002fe0(struct Unk02002ea8Z *a0) {
 void func_02002fec(struct Unk02002ea8Z *a0) {
     s32 v1;
 
-    v1 = func_0207d6e4(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
+    v1 = FS_ReadFile(a0->mUnk_00, &data_020aa2e0, a0->mUnk_08);
     if (v1 <= 0) {
         a0->mUnk_230 = 0;
     }

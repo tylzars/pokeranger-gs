@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 
-void func_ov004_0227e040(void);
+void ReleaseHlScr(void);
 
 #ifdef __cplusplus
 }

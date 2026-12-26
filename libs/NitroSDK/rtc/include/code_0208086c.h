@@ -46,7 +46,7 @@ struct Unk020c85d8 {
 s32 func_0208086c(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2);
 s32 func_02080914(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2);
 s32 func_020809c0(struct Unk020811d4 *a0, struct Unk02080a74 *a1, s32 (*a2)(...), s32 a3);
-s32 func_02080a3c(struct Unk020811d4 *a0, struct Unk02080a74 *a1);
+s32 GetDateAndTime(struct Unk020811d4 *a0, struct Unk02080a74 *a1);
 
 #ifdef __cplusplus
 }

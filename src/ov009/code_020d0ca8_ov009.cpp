@@ -140,7 +140,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             mUnk_20.func_02017c64(0);
             return -2;
     }
-    UnkStruct_020aa0f4 *b = data_020aa0f4.func_0200148c();
+    UnkStruct_020aa0f4 *b = gChapterProgress.func_0200148c();
     if (b->func_ov016_020d0b0c_inline(2)) {
         a->func_0202208c(0xe7);
         mUnk_20.func_02016c84(0, 0, 1);
@@ -188,7 +188,7 @@ void CDictionaryScene::func_ov009_020d168c() {
         mUnk_25a4 = 1;
         return;
     }
-    if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 1) == 0) {
+    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) == 0) {
         return;
     }
     if (mUnk_20.func_02017a6c(0) != 0) {

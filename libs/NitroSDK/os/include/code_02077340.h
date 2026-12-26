@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02077340(void);
+s32 OS_IsThreadAvailable(void);
 
 #ifdef __cplusplus
 }

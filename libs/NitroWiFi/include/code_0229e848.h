@@ -5,7 +5,7 @@
 #include "code_0229db68.h"
 #include "socket_runtime.h"
 
-static inline s32 func_ov004_0229e848_inline(SOCLSocket *a0) {
+static inline s32 SOCLi_ReadCallBack_inline(SOCLSocket *a0) {
     s32 v1 = 1;
 
     if (a0->mFlagMode != 0 && a0->mFlagMode != 4) {
@@ -18,7 +18,7 @@ static inline s32 func_ov004_0229e848_inline(SOCLSocket *a0) {
 extern "C" {
 #endif
 
-s32 func_ov004_0229e848(SOCLiCommandPacket *packet);
+s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet);
 
 #ifdef __cplusplus
 }

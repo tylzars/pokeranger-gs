@@ -73,7 +73,7 @@ UnkStruct_020b617c::~UnkStruct_020b617c() {
     if (v1 != 0) {
         if (v1 != 0) {
             func_02005fb0(v1);
-            func_0200119c(v1);
+            FreeObject(v1);
         }
         mUnk_00 = 0;
     }

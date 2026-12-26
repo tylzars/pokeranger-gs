@@ -16,10 +16,10 @@
 #include "ov004/messages.h"
 #include "ov004/code_0228727c.h"
 
-void func_ov004_02298804(int listIndex);
+void RunTasksAndRemoveRequested(int listIndex);
 
 ListNode *CreateNodeList(void) {
-    ListNode *list = (ListNode *) func_ov004_022975e8(sizeof(ListNode) * 2, 4);
+    ListNode *list = (ListNode *) AllocZeroedExpHeapBlock(sizeof(ListNode) * 2, 4);
     list[0].mPrev = 0;
     list[0].mNext = &list[1];
     list[1].mPrev = list;
@@ -27,7 +27,7 @@ ListNode *CreateNodeList(void) {
     return list;
 }
 
-void func_ov004_02297f20(void *a0, ...) {
+void DeleteNodeList(void *a0, ...) {
     FreeExpHeapBlockAndClearPointer(&a0);
 }
 
@@ -54,23 +54,23 @@ void AddNodeBefore(void *node, void *newNode) {
     OS_EnableIrqMask(savedIrqMask);
 }
 
-void func_ov004_02297fa4(ListNode *a0, void *a1) {
+void AddNodeToListBack(ListNode *a0, void *a1) {
     AddNodeBefore(&a0[1], a1);
 }
 
-void func_ov004_02297fb4(ListNode *a0, void *a1) {
+void AddNodeToListFront(ListNode *a0, void *a1) {
     AddNodeBefore(a0->mNext, a1);
 }
 
-void func_ov004_02297fc4(void) {
+void InitOamBuffers(void) {
     s32 i;
 
-    gOamBuffers = (OamBuffers *) func_ov004_022975e8(sizeof(OamBuffers), 4);
+    gOamBuffers = (OamBuffers *) AllocZeroedExpHeapBlock(sizeof(OamBuffers), 4);
     MIi_CpuClearFast(0x200, gOamBuffers, 0x800);
     for (i = 0; i < 2; i++) {
         gOamBuffers->mFreeEntries[i] = CreateFilledPointerStack(0x40, gOamBuffers->mBuffers[i], sizeof(OamEntry));
     }
-    gOamBuffers->mUploadTask = func_ov004_022988b4(1, UploadOamBuffers, NULL, 0xc8);
+    gOamBuffers->mUploadTask = AddTask(1, UploadOamBuffers, NULL, 0xc8);
 }
 
 extern struct OamBuffers *gOamBuffers;
@@ -84,15 +84,15 @@ void UploadOamBuffers(TaskEntry *task, void *arg) {
 OamBuffers *gOamBuffers;
 
 void ReleaseOamBuffers(void) {
-    func_ov004_0229897c(1, gOamBuffers->mUploadTask);
+    RemoveTaskEntryWrapper(1, gOamBuffers->mUploadTask);
     FreeExpHeapBlockAndClearPointer(&gOamBuffers);
 }
 
-OamEntry *func_ov004_022980d4(s32 a0) {
+OamEntry *CreateOamEntry(s32 a0) {
     return (OamEntry *) PopPointerStack(gOamBuffers->mFreeEntries[a0]);
 }
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
 extern struct OamBuffers *gOamBuffers;

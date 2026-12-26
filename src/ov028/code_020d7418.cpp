@@ -206,16 +206,16 @@ void func_ov028_020d78c4(s32 a0) {
 }
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {
-    ((ScriptRunner *) ((a0 + 0x30)))->func_02065970();
-    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) ((a0 + 0x30)))->Reset();
+    StartNamedFunction((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov028_020d7910(s32 a0, s8 *a1) {
-    func_02066e08((u8 *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
+    RunNamedFunction((u8 *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov028_020d7938(s32 a0, s8 *a1) {
-    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    StartNamedFunction((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
@@ -226,7 +226,7 @@ s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((ScriptRunner *) a0->mUnk_30)->func_02065a80(0xfffff);
+    v2 = ((ScriptRunner *) a0->mUnk_30)->ExecInstructions(0xfffff);
     a0->mUnk_454 = v2;
     return v2;
 }
@@ -259,7 +259,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
     s32 v5;
 
     v1 = 2;
-    v2 = data_020aa19c.func_02001d9c();
+    v2 = gGameData.func_02001d9c();
     if (v2->mUnk_0d != 0) {
         func_ov028_020d7b08((struct Unkov028_020d7b08Y *) this, v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
         v1 = 1;

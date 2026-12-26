@@ -23,7 +23,7 @@ struct Unkov004_0226c210B_5 {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-s32 func_ov004_0226c980(void) {
+s32 DWCi_AC_GetPhase(void) {
     struct Unkov004_0226c210B_5 *v1;
 
     v1 = (*(struct Unkov004_022ef340_7 *) &data_ov004_022ef340).mUnk_0c;

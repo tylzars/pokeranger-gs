@@ -1,7 +1,7 @@
 #include "code_0207769c.h"
 #include "code_02078ce0.h"
 
-void func_0207769c(OSThread *a0) {
+void OSi_CancelThreadAlarmForSleep(OSThread *a0) {
     OSAlarm *v1;
 
     v1 = a0->mSpecific[3];

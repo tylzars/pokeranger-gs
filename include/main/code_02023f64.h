@@ -139,14 +139,14 @@ struct Unk0202b244 {
     /* 2c */ u8 pad_2c[8];
 };
 
-extern struct Random32BitState data_020c20bc;
+extern struct Random32BitState gRandContext;
 
 static inline u16 data_020c20bc_inline(u16 a0) {
-    data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     if (a0 == 0) {
-        return data_020c20bc.mValue >> 16;
+        return gRandContext.mValue >> 16;
     }
-    return (data_020c20bc.mValue >> 16) * a0 >> 16;
+    return (gRandContext.mValue >> 16) * a0 >> 16;
 }
 
 // MATH_Rand16: the context comes in as a pointer (one ldm of the three words)

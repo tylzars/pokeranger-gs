@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022ab1b0(void);
+void WcmWmReset(void);
 
 #ifdef __cplusplus
 }

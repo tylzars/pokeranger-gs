@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022a6084(u8 *a0, s32 a1, s32 a2);
+s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }

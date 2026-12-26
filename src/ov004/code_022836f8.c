@@ -30,31 +30,32 @@
 #include "ov004/code_0227da14.h"
 #include "code_020724c8.h"
 
-struct Unkov004_022f19e8 data_ov004_022f19e8;
+struct Unkov004_022f19e8 gOptMenuSelectedIndex;
 
-const Rect data_ov004_022af952[3] = {{8, 0x24, 0xf8, 0x44}, {8, 0x50, 0xf8, 0x70}, {8, 0x7c, 0xf8, 0x9c}};
+const Rect gOptMenuRects[3] = {{8, 0x24, 0xf8, 0x44}, {8, 0x50, 0xf8, 0x70}, {8, 0x7c, 0xf8, 0x9c}};
 
-void func_ov004_022836f8(void) {
+void SetupOptMenu(void) {
     OamEntry *v1;
     OamEntry *v2;
 
-    data_ov004_022f19e8.mUnk_01 = 0;
-    func_ov004_022837c0();
+    gOptMenuSelectedIndex.mUnk_01 = 0;
+    LoadOptMenuFilesAndSetBgCnt();
     LoadHlScr(0x10);
     LoadMenuPairScreenMap(3);
-    func_ov004_0227da28(0x39, -1, 0);
-    v1 = func_ov004_022964e0(0, 0x5b);
-    data_ov004_022f19e8.mUnk_08 = v1;
+    ShowSubScreenMessage(0x39, -1, 0);
+    v1 = CreateOamEntryFromNceImage(0, 0x5b);
+    gOptMenuSelectedIndex.mUnk_08 = v1;
     v1->mAttr01 = (v1->mAttr01 & 0xfe00ff00) | 0x84 | 0xe00000;
-    v2 = data_ov004_022f19e8.mUnk_08;
+    v2 = gOptMenuSelectedIndex.mUnk_08;
     v2->mAttr2 = (v2->mAttr2 & ~0xc00) | 0xc00;
-    func_ov004_0227de98(
-        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mX, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mRight,
-        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mY, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mBottom);
-    func_ov004_02281b5c(func_ov004_0228395c);
+    PlaceSelectionCorners(gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mX,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mRight,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mY,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mBottom);
+    SetUpdateFunction(StartOptMenuFadeIn);
 }
 
-void func_ov004_022837c0(void) {
+void LoadOptMenuFilesAndSetBgCnt(void) {
     char b43[] = "char/ybBgOption.ncl.l";
     char b20[] = "char/ybBgOption1.ncl.l";
     DWCWiFiInfo b0;
@@ -63,9 +64,9 @@ void func_ov004_022837c0(void) {
     s32 v12;
     u8 *v11;
 
-    LoadFileToVram("char/jbBgOption.ncg.l", func_02075c28);
-    LoadFileToVram("char/jb5OptMenu.nsc.l", func_02075928);
-    data_ov004_022f19e8.mUnk_04 = LoadFile(BuildFilePathWithLanguage(b20), 0, 4);
+    LoadFileToVram("char/jbBgOption.ncg.l", GX_LoadBG2Char);
+    LoadFileToVram("char/jb5OptMenu.nsc.l", GX_LoadBG2Scr);
+    gOptMenuSelectedIndex.mUnk_04 = LoadFile(BuildFilePathWithLanguage(b20), 0, 4);
     v11 = (u8 *) LoadFile(BuildFilePathWithLanguage(b43), 0, 4);
     DWCi_BM_GetWiFiInfo(&b0);
     if (b0.mAttestedUserId == 0) {
@@ -84,114 +85,114 @@ void func_ov004_022837c0(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228395c(void) {
+void StartOptMenuFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x14, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x14);
-    func_ov004_02281b5c(func_ov004_022839b0);
+    SetUpdateFunction(UpdateOptMenuFadeIn);
 }
 
-void func_ov004_022839b0(void) {
+void UpdateOptMenuFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(0);
-    func_ov004_02281b5c(func_ov004_022839ec);
+    CreateSlideButtonsForMenuPair(0);
+    SetUpdateFunction(UpdateOptMenuButtonsIn);
 }
 
-void func_ov004_022839ec(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateOptMenuButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_02283a14);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateOptMenu);
 }
 
-void func_ov004_02283a14(void) {
-    func_ov004_02283b1c(func_ov004_02283a28());
-    func_ov004_02283b20();
+void UpdateOptMenu(void) {
+    UpdateOptMenuNop(UpdateOptMenuInput());
+    UpdateOptMenuResult();
 }
 
-s32 func_ov004_02283a28(void) {
+s32 UpdateOptMenuInput(void) {
     u32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (IsTouchPressedInRect(&data_ov004_022af952[v1])) {
-            func_ov004_0227d4dc(1);
-            data_ov004_022f19e8.mUnk_00 = v1;
-            func_ov004_0227de98(data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mX,
-                                data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mRight,
-                                data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mY,
-                                data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mBottom);
+        if (IsTouchPressedInRect(&gOptMenuRects[v1])) {
+            SetButtonResultIfNone(1);
+            gOptMenuSelectedIndex.mUnk_00 = v1;
+            PlaceSelectionCorners(gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mX,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mRight,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mY,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mBottom);
             return;
         }
     }
     if (AreKeysPressed(1)) {
-        func_ov004_0227d4dc(1);
+        SetButtonResultIfNone(1);
     } else if (AreKeysPressed(2)) {
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
     } else if (AreKeysPressedOrRepeated(0x40)) {
-        func_ov004_02283d54(1);
+        MoveOptMenuSelection(1);
     } else if (AreKeysPressedOrRepeated(0x80)) {
-        func_ov004_02283d54(3);
+        MoveOptMenuSelection(3);
     }
 }
 
-s32 func_ov004_02283b1c(s32 a0) {
+s32 UpdateOptMenuNop(s32 a0) {
     return a0;
 }
 
-void func_ov004_02283b20(void) {
+void UpdateOptMenuResult(void) {
     DWCWiFiInfo b0;
 
-    switch (func_ov004_0227d4c8()) {
+    switch (GetButtonResult()) {
         case 0:
             StartSoundSeq(7);
             break;
         case 1:
             DWCi_BM_GetWiFiInfo(&b0);
-            if (data_ov004_022f19e8.mUnk_00 != 0 && b0.mAttestedUserId == 0) {
+            if (gOptMenuSelectedIndex.mUnk_00 != 0 && b0.mAttestedUserId == 0) {
                 StartSoundSeq(9);
-                func_ov004_0227d4fc(-1);
+                SetButtonResult(-1);
                 return;
             }
             StartSoundSeq(6);
-            func_ov004_02283de4();
-            data_ov004_022f19e8.mUnk_01 = 1;
+            RequestOptMenuPaletteRowCopy();
+            gOptMenuSelectedIndex.mUnk_01 = 1;
             break;
         default:
             return;
     }
-    func_ov004_02281b5c(func_ov004_02283bc4);
+    SetUpdateFunction(StartOptMenuClose);
 }
 
-void func_ov004_02283bc4(void) {
-    func_ov004_0227d554();
+void StartOptMenuClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_02283be4);
+    SetUpdateFunction(UpdateOptMenuFadeOut);
 }
 
-void func_ov004_02283be4(void) {
+void UpdateOptMenuFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    if (data_ov004_022f19e8.mUnk_01 != 0) {
-        func_ov004_0227d498();
+    if (gOptMenuSelectedIndex.mUnk_01 != 0) {
+        StartSlideButtonsOut();
     }
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x14, 8);
-    func_ov004_02281b5c(func_ov004_02283c48);
+    SetUpdateFunction(UpdateOptMenuRelease);
 }
 
-const Rect data_ov004_022af96a[3] = {{0x6, 0x22, 0xea, 0x36}, {0x6, 0x4e, 0xea, 0x62}, {0x6, 0x7a, 0xea, 0x8e}};
+const Rect gOptMenuSelectionRects[3] = {{0x6, 0x22, 0xea, 0x36}, {0x6, 0x4e, 0xea, 0x62}, {0x6, 0x7a, 0xea, 0x8e}};
 
-const Unkov004_022af91c data_ov004_022af91c = {{1, 2, 3}, {0xe0, 0x84}};
+const Unkov004_022af91c gOptMenuPaletteRows = {{1, 2, 3}, {0xe0, 0x84}};
 
-void func_ov004_02283c48(void) {
+void UpdateOptMenuRelease(void) {
     s32 v1;
 
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
@@ -200,54 +201,55 @@ void func_ov004_02283c48(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    if (func_ov004_0227d510() == 0) {
+    if (IsSlideButtonsNotSlidingOut() == 0) {
         return;
     }
-    DeleteOamEntry(data_ov004_022f19e8.mUnk_08);
-    func_ov004_0227df88();
+    DeleteOamEntry(gOptMenuSelectedIndex.mUnk_08);
+    ReleaseSelectionObjectSlots();
     HideSubScreenMessage();
-    DeleteLoadedFile(data_ov004_022f19e8.mUnk_04);
+    DeleteLoadedFile(gOptMenuSelectedIndex.mUnk_04);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x14);
-    if (data_ov004_022f19e8.mUnk_01 == 0) {
-        func_ov004_02281b6c(0, 0);
-        func_ov004_02281b5c(func_ov004_022826c0);
+    if (gOptMenuSelectedIndex.mUnk_01 == 0) {
+        SetPrimaryMenuPair(0, 0);
+        SetUpdateFunction(SetupJb2Menu);
         return;
     }
-    v1 = data_ov004_022f19e8.mUnk_00;
+    v1 = gOptMenuSelectedIndex.mUnk_00;
     switch (v1) {
         default:
             return;
         case 0:
-            func_ov004_02281b6c(0, 1);
-            func_ov004_02281b5c(func_ov004_02283248);
+            SetPrimaryMenuPair(0, 1);
+            SetUpdateFunction(SetupJb5Info);
             return;
         case 1:
-            func_ov004_02281b6c(0, 1);
-            func_ov004_02281b5c(func_ov004_02282c38);
+            SetPrimaryMenuPair(0, 1);
+            SetUpdateFunction(SetupYb5Multi);
             return;
         case 2:
-            func_ov004_02281b6c(0, 1);
-            func_ov004_02281b5c(func_ov004_022844c4);
+            SetPrimaryMenuPair(0, 1);
+            SetUpdateFunction(SetupOptMenuMessage);
             return;
     }
 }
 
-void func_ov004_02283d54(s32 a0) {
+void MoveOptMenuSelection(s32 a0) {
     if (a0 == 1) {
-        data_ov004_022f19e8.mUnk_00 = FX_ModS32(data_ov004_022f19e8.mUnk_00 + 2, 3);
+        gOptMenuSelectedIndex.mUnk_00 = FX_ModS32(gOptMenuSelectedIndex.mUnk_00 + 2, 3);
     } else {
-        data_ov004_022f19e8.mUnk_00 = FX_ModS32(data_ov004_022f19e8.mUnk_00 + 1, 3);
+        gOptMenuSelectedIndex.mUnk_00 = FX_ModS32(gOptMenuSelectedIndex.mUnk_00 + 1, 3);
     }
     StartSoundSeq(8);
-    func_ov004_0227de98(
-        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mX, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mRight,
-        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mY, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mBottom);
+    PlaceSelectionCorners(gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mX,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mRight,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mY,
+                          gOptMenuSelectionRects[gOptMenuSelectedIndex.mUnk_00].mBottom);
 }
 
-void func_ov004_02283de4(void) {
+void RequestOptMenuPaletteRowCopy(void) {
     s32 v1;
 
-    v1 = data_ov004_022af91c.mUnk_00[data_ov004_022f19e8.mUnk_00];
-    func_ov004_0228f694(data_ov004_022f19e8.mUnk_04, v1, v1);
+    v1 = gOptMenuPaletteRows.mUnk_00[gOptMenuSelectedIndex.mUnk_00];
+    RequestBgPaletteRowCopy(gOptMenuSelectedIndex.mUnk_04, v1, v1);
 }

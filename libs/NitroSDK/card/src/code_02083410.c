@@ -18,7 +18,7 @@ struct Unk02083abc_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-void func_02083410(s32 id) {
+void CARDi_IdentifyBackupCore(s32 id) {
     CardCommandArg *commandArg = gAccessState.mCmd;
     u32 size;
     u32 type;
@@ -145,7 +145,7 @@ fail:
     gAccessState.mCmd->mResult = 3;
 }
 
-void func_02083794(CARDiCommon *common) {
+void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     u32 mode;
     u32 chunk;
     u32 buf;
@@ -159,7 +159,7 @@ void func_02083794(CARDiCommon *common) {
     mode = common->mReqMode;
     retry = common->mReqRetry;
     chunk = 0x100;
-    func_02000b9c(BuildInfo.mBackup);
+    OSi_ReferSymbol(BuildInfo.mBackup);
     if (cmd == 0xb) {
         chunk = CARD_GetBackupSectorSize();
     } else if (cmd == 0xf) {

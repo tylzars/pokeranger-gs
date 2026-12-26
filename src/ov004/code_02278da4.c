@@ -21,13 +21,13 @@
 #include "code_02085554.h"
 #include "tcp_ip_stack.h"
 
-struct Unkov004_022b1830 data_ov004_022b1830[12] = {{1, 2},        {2, 4},        {4, 0xb},      {8, 0xc},
-                                                    {0x10, 0x12},  {0x20, 0x16},  {0x40, 0x18},  {0x80, 0x24},
-                                                    {0x100, 0x30}, {0x200, 0x48}, {0x400, 0x60}, {0x800, 0x6c}};
+struct Unkov004_022b1830 gMaskCodeTable[12] = {{1, 2},        {2, 4},        {4, 0xb},      {8, 0xc},
+                                               {0x10, 0x12},  {0x20, 0x16},  {0x40, 0x18},  {0x80, 0x24},
+                                               {0x100, 0x30}, {0x200, 0x48}, {0x400, 0x60}, {0x800, 0x6c}};
 
 #pragma thumb on
 
-void func_ov004_02278da4(WMBssDesc *a0, struct EssidEntry *a1) {
+void ConvertRecordToEssidEntry(WMBssDesc *a0, struct EssidEntry *a1) {
     s32 v4;
     s32 v3;
     s32 v1;
@@ -38,7 +38,7 @@ void func_ov004_02278da4(WMBssDesc *a0, struct EssidEntry *a1) {
     a1->mChannel = a0->mChannel;
     MIi_CpuCopy16(a0->mBssid, a1->mAddress, 6);
     v1 = 0;
-    v2 = data_ov004_022b1830;
+    v2 = gMaskCodeTable;
     v3 = 0;
     do {
         if (a0->mRateSet.mSupport & v2->mUnk_00) {
@@ -65,23 +65,23 @@ void func_ov004_02278da4(WMBssDesc *a0, struct EssidEntry *a1) {
     a1->mMode = 0;
 }
 
-void func_ov004_02278e30(struct EssidMelcoRequest *a0, WMBssDesc *a1) {
+void SetRecordEssidFromRequest(struct EssidMelcoRequest *a0, WMBssDesc *a1) {
     MIi_CpuClear16(0, a1->mSsid, 0x20);
     a1->mSsidLength = a0->mEssidLength;
     MI_CpuCopy8(&a0->mEssid, a1->mSsid, a1->mSsidLength);
 }
 
-void func_ov004_02278e54(struct EssidEntryList *a0, WMBssDesc *a1, s32 a2) {
+void FillEssidEntryListFromRecord(struct EssidEntryList *a0, WMBssDesc *a1, s32 a2) {
     a0->mCount = a2;
-    func_ov004_02278da4(a1, a0->mEntries);
+    ConvertRecordToEssidEntry(a1, a0->mEntries);
 }
 
-void func_ov004_02278e64(s32 a0, s32 a1) {
-    OS_SendMessage(&data_ov004_022f0280, (void *) a0, 0);
+void SendQueueMessage(s32 a0, s32 a1) {
+    OS_SendMessage(&gMessageQueue, (void *) a0, 0);
 }
 
-void func_ov004_02278e78(void *a0) {
-    OS_SendMessage(&data_ov004_022f0280, a0, 0);
+void AlarmSendQueueMessage(void *a0) {
+    OS_SendMessage(&gMessageQueue, a0, 0);
 }
 
 #pragma thumb off

@@ -22,4 +22,4 @@ public:
     /* 94 */ s32 mUnk_94;
 };
 
-extern UnkStruct_020aa0f4 data_020aa0f4;
+extern UnkStruct_020aa0f4 gChapterProgress;

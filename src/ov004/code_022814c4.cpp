@@ -60,12 +60,12 @@ struct Unkov004_022814c4_2 {
     /* 117 */ u8 mUnk_117[0x4];
 };
 
-extern const u8 data_ov004_022af8d8[];
-extern struct Unkov004_022f19a4 data_ov004_022f19a4;
+extern const u8 gNintendoDsItemBytes[];
+extern struct Unkov004_022f19a4 gValueRecordsRequestSucceeded;
 
-const u8 data_ov004_022af8d8[12] = "NINTENDO-DS";
+const u8 gNintendoDsItemBytes[12] = "NINTENDO-DS";
 
-void func_ov004_022814c4(void) {
+void InitValueRecordsRequest(void) {
     u32 v3;
     s32 v5;
     struct Unkov004_022814c4B_2 *v4;
@@ -74,15 +74,15 @@ void func_ov004_022814c4(void) {
     struct Unkov004_022814c4B_2 sp0;
     u8 sp4[256];
 
-    data_ov004_022f19a4.mUnk_04 = (Unkov004_022814c4_2 *) func_ov004_022975e8(0x26c, 4);
-    data_ov004_022f19a4.mUnk_00 = 0;
+    gValueRecordsRequestSucceeded.mUnk_04 = (Unkov004_022814c4_2 *) AllocZeroedExpHeapBlock(0x26c, 4);
+    gValueRecordsRequestSucceeded.mUnk_00 = 0;
     MIi_CpuClear16(0, &sp0, 0x104);
     *(u8 *) &sp0.mUnk_00 = 0x50;
     sp0.mUnk_02 = 0xc;
-    MI_CpuCopy8(data_ov004_022af8d8, sp4, 0xc);
+    MI_CpuCopy8(gNintendoDsItemBytes, sp4, 0xc);
     v1 = &sp0;
-    data_ov004_022f19a4.mUnk_04->mUnk_00 = 3;
-    struct Unkov004_022814c4_2 *v2 = data_ov004_022f19a4.mUnk_04;
+    gValueRecordsRequestSucceeded.mUnk_04->mUnk_00 = 3;
+    struct Unkov004_022814c4_2 *v2 = gValueRecordsRequestSucceeded.mUnk_04;
     v3 = 0x41;
     v4 = &v2->mUnk_02;
     do {
@@ -95,49 +95,49 @@ void func_ov004_022814c4(void) {
         v4++;
     } while (v3 != 0);
     v2->mUnk_106 = 1;
-    data_ov004_022f19a4.mUnk_04->mUnk_108 = -1;
-    data_ov004_022f19a4.mUnk_04->mUnk_10a = 1;
-    data_ov004_022f19a4.mUnk_04->mUnk_10c = -1;
-    data_ov004_022f19a4.mUnk_04->mUnk_10e = -1;
-    OS_GetMacAddress(data_ov004_022f19a4.mUnk_04->mUnk_110);
-    if (func_ov004_02278e8c(func_ov004_02281684, func_ov004_02281694) == 0) {
+    gValueRecordsRequestSucceeded.mUnk_04->mUnk_108 = -1;
+    gValueRecordsRequestSucceeded.mUnk_04->mUnk_10a = 1;
+    gValueRecordsRequestSucceeded.mUnk_04->mUnk_10c = -1;
+    gValueRecordsRequestSucceeded.mUnk_04->mUnk_10e = -1;
+    OS_GetMacAddress(gValueRecordsRequestSucceeded.mUnk_04->mUnk_110);
+    if (InitEssidWiFi(EssidAllocExpHeapBlockWrapper, EssidFreeExpHeapBlockWrapper) == 0) {
         return;
     }
-    func_020793c0();
+    OS_Terminate();
 }
 
 void ReleaseValueRecordsRequest(s32 a0) {
     struct Unkov004_022814c4_2 *v1;
 
-    func_ov004_02278f50();
+    ReleaseEssidWiFi();
     if (a0 != 0) {
-        v1 = data_ov004_022f19a4.mUnk_04;
-        if (v1->mUnk_116 == 0 && data_ov004_022f19a4.mUnk_00 == 1) {
+        v1 = gValueRecordsRequestSucceeded.mUnk_04;
+        if (v1->mUnk_116 == 0 && gValueRecordsRequestSucceeded.mUnk_00 == 1) {
             WriteApWorkFromAossResult(v1->mUnk_117);
         }
     }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a4.mUnk_04);
+    FreeExpHeapBlockAndClearPointer(&gValueRecordsRequestSucceeded.mUnk_04);
 }
 
-s32 func_ov004_02281624(void) {
+s32 RunValueRecordsRequestForStatus(void) {
     s32 v1;
 
-    if (func_ov004_02276b78((ValueRecordsRequest *) data_ov004_022f19a4.mUnk_04) == 0) {
-        data_ov004_022f19a4.mUnk_00 = 1;
+    if (RunValueRecordsRequest((ValueRecordsRequest *) gValueRecordsRequestSucceeded.mUnk_04) == 0) {
+        gValueRecordsRequestSucceeded.mUnk_00 = 1;
         return 1;
     }
-    v1 = data_ov004_022f19a4.mUnk_04->mUnk_116;
+    v1 = gValueRecordsRequestSucceeded.mUnk_04->mUnk_116;
     if (v1 == 1 || (u32) ((v1 + 0xfd) & 0xff) <= 2) {
         return 0;
     }
     return 2;
 }
 
-void *func_ov004_02281684(u32 a0) {
-    return func_ov004_022975e8(a0, 0x20);
+void *EssidAllocExpHeapBlockWrapper(u32 a0) {
+    return AllocZeroedExpHeapBlock(a0, 0x20);
 }
 
-void func_ov004_02281694(void *a0) {
+void EssidFreeExpHeapBlockWrapper(void *a0) {
     FreeExpHeapBlock(a0);
 }
 

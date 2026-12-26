@@ -142,10 +142,10 @@ struct Unkov027_020eaa60 {
     /* 261e */ u8 pad_261e[0x2];
 };
 
-s32 func_0208ba38(void);
-u16 func_0208ba4c(void);
-u8 func_0208ba60(void);
-s32 func_0208bac0(void);
+s32 MBi_GetGgid(void);
+u16 MBi_GetTgid(void);
+u8 MBi_GetAttribute(void);
+s32 MBi_IsStarted(void);
 
 #ifdef __cplusplus
 }

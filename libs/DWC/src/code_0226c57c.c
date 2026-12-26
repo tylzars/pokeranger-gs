@@ -5,15 +5,15 @@
 #include "code_02079c48.h"
 
 u32 DWCi_AC_CloseNetwork(u8 *phase);
-void func_ov004_0226c7a4(void);
+void DWCi_AC_FreeAll(void);
 void DWCi_AC_SetPhase(u8 phase);
 
 BOOL DWC_AC_Destroy(void) {
     u8 phase;
 
-    phase = func_ov004_0226c980();
+    phase = DWCi_AC_GetPhase();
     if (phase == 0 || phase == AC_PHASE_END) {
-        func_ov004_0226c7a4();
+        DWCi_AC_FreeAll();
         return 1;
     }
     DWCi_AC_CloseNetwork(&phase);
@@ -21,13 +21,13 @@ BOOL DWC_AC_Destroy(void) {
     return 0;
 }
 
-void *func_ov004_0226c8c8(u32 name);
+void *DWCi_AC_GetMemPtr(u32 name);
 void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2);
 
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     ACHOLD *v1;
 
-    v1 = func_ov004_0226c8c8(AC_MEM_HOLD);
+    v1 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (a3 != 0) {
         MI_CpuCopy8((void *) a3, v1->mUnk_18, 0xa);
     } else {
@@ -42,7 +42,7 @@ void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    v1 = func_ov004_0226c8c8(AC_MEM_WORK);
+    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     v1->mConnectType = 1;
     MI_CpuFill8(v1, 0, 0xf0);
     for (v2 = 0; v2 < 0x20; v2++) {
@@ -66,18 +66,18 @@ void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2) {
     v1->mUserInfo[0].mWepMode = a2;
 }
 
-void *func_ov004_0226c8c8(u32 name);
+void *DWCi_AC_GetMemPtr(u32 name);
 
 void DWCi_AC_InsertApInfo(int slotIndex, void *info) {
     ACWORK *work;
-    work = func_ov004_0226c8c8(AC_MEM_WORK);
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     MIi_CpuCopy32(info, &work->mUserInfo[slotIndex], 0xf0);
 }
 
 void *DWCi_AC_Alloc(u8 name, u32 size) {
     ACHOLD *hold;
     void *block;
-    hold = func_ov004_0226c8c8(AC_MEM_HOLD);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if ((hold->mAllocState & name) == 0) {
         hold->mAllocState = hold->mAllocState | name;
         block = hold->mAlloc(name, size);

@@ -1,9 +1,9 @@
 #include "code_0206c0ec.h"
 #include "code_0206ac44.h"
 
-s32 func_0206bab4(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, s32 a5);
+s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, s32 a5);
 
-void func_0206c0ec(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u8 *a4, u8 **a5, TextDirection a6) {
+void NNSi_G2dTextCanvasDrawString(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u8 *a4, u8 **a5, TextDirection a6) {
     s32 v2;
     NNSG2dFont *v3;
     u8 *v4;
@@ -21,7 +21,7 @@ void func_0206c0ec(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u8 *a4, u8 **a5, Text
             if (v6 == 10) {
                 break;
             }
-            v1 = v2 + func_0206bab4(a0->mCharCanvas, v3, a1, a2, a3, v6);
+            v1 = v2 + NNS_G2dCharCanvasDrawChar(a0->mCharCanvas, v3, a1, a2, a3, v6);
             a1 += v1 * a6.mX;
             a2 += v1 * a6.mY;
             v6 = v5(&v4);
@@ -32,7 +32,7 @@ void func_0206c0ec(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u8 *a4, u8 **a5, Text
     }
 }
 
-void func_0206c1a0(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, TextDirection a7) {
+void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a6, TextDirection a7) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -62,15 +62,15 @@ void func_0206c1a0(TextCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u8 *a
         v6 = a1 + v11;
         v7 = a2 + v12;
         if (v8 != 0) {
-            v1 = a3 - func_0206ac44(a0->mFont, a0->mCharSpacing, v5, 0);
+            v1 = a3 - NNSi_G2dFontGetStringWidth(a0->mFont, a0->mCharSpacing, v5, 0);
             v6 += v1 * a7.mX;
             v7 += v1 * a7.mY;
         } else if (v9 != 0) {
-            v1 = v10 - (func_0206ac44(a0->mFont, a0->mCharSpacing, v5, 0) + 1) / 2;
+            v1 = v10 - (NNSi_G2dFontGetStringWidth(a0->mFont, a0->mCharSpacing, v5, 0) + 1) / 2;
             v6 += v1 * a7.mX;
             v7 += v1 * a7.mY;
         }
-        func_0206c0ec(a0, v6, v7, a4, v5, &v5, a7);
+        NNSi_G2dTextCanvasDrawString(a0, v6, v7, a4, v5, &v5, a7);
         v11 += v3;
         v12 += v4;
     } while (v5 != 0);

@@ -7,11 +7,11 @@
 SOCLSocket *SOCLiSocketListTrash;
 
 extern struct SOCLSocket *SOCLiUDPSendSocket;
-s32 func_ov004_0229f438(SOCLSocket *a0);
+s32 SOCL_Close(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;
 s32 SOCLi_CleanupCommandPacketQueue(void);
-void func_ov004_022a07cc(void);
-s32 func_ov004_0229f8c8(void);
+void CPS_Cleanup(void);
+s32 SOCL_CalmDown(void);
 extern struct SOCLConfig *SOCLiConfigPtr;
 void SOCLi_CleanupSocket(SOCLSocket *a0);
 
@@ -29,17 +29,17 @@ s32 SOCL_Cleanup(void) {
     if (SOCLiRequestedIP == 0) {
         SOCLiRequestedIP = CPSMyIp;
     }
-    result = func_ov004_0229f8c8();
+    result = SOCL_CalmDown();
     inProgressCode = -0x1a;
     if (result == inProgressCode) {
         do {
-            func_020779a0(100);
-        } while (func_ov004_0229f8c8() == inProgressCode);
+            OS_Sleep(100);
+        } while (SOCL_CalmDown() == inProgressCode);
     }
     result = SOCLi_CleanupCommandPacketQueue();
     if (result >= 0) {
-        func_ov004_022a07cc();
-        func_ov004_022a07bc(NULL);
+        CPS_Cleanup();
+        CPS_SetScavengerCallback(NULL);
         if (SOCLiConfigPtr->mLanBuf == NULL) {
             SOCLiConfigPtr->mFree(SOCLiCPSConfig.mLanBuf);
         }
@@ -68,7 +68,7 @@ s32 SOCL_CloseAll(void) {
         if (sockObj == NULL) {
             break;
         }
-        func_ov004_0229f438(sockObj);
+        SOCL_Close(sockObj);
     }
     if (SOCLiSocketList == NULL || (SOCLiSocketList == SOCLiUDPSendSocket && SOCLiSocketList->mNext == NULL)) {
         if (SOCLiSocketListTrash == NULL) {

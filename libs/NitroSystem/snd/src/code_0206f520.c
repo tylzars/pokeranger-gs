@@ -7,7 +7,7 @@ NNSFndList sFreeCommandList;
 
 struct Unk020c5630 data_020c5630;
 
-NNSSndStrmPlayer data_020c5ccc[4];
+NNSSndStrmPlayer sStrmPlayer[4];
 
 struct Unk020cfca8_7 {
     /* 00 */ s32 mUnk_00;
@@ -22,37 +22,37 @@ struct Unk020c5660 {
     /* 00 */ u8 pad_00[0x30];
 };
 
-extern struct Unk020c5660 data_020c5660[8];
-extern u8 data_020c62a0[];
-s32 func_0206f624();
+extern struct Unk020c5660 sCommandPool[8];
+extern u8 sDecodeBufferStorage[];
+s32 SetupStrmPlayers();
 struct Unk020cfca8_7 *OS_InitMutex();
 s32 FS_InitFile();
 s32 InitStrm();
-s32 func_0206fe40();
+s32 StartStrmThread();
 
 #pragma optimization_level 2
 
-struct Unk020c5660 data_020c5660[8];
-u8 data_020c62a0[512];
+struct Unk020c5660 sCommandPool[8];
+u8 sDecodeBufferStorage[512];
 
-void func_0206f520(s32 a0, s32 a1) {
+void InitStrmPlayers(s32 a0, s32 a1) {
     s32 i;
     s32 j;
     NNSSndStrmPlayer *v3;
 
     if (data_020c5630.mStrmInitialized != 0) {
-        func_0206f624(a1);
+        SetupStrmPlayers(a1);
         return;
     }
     data_020c5630.mStrmInitialized = 1;
     NNS_FndInitList(&sFreeCommandList, 0);
     for (i = 0; i < 8; i++) {
-        NNS_FndAppendListObject(&sFreeCommandList, &data_020c5660[i]);
+        NNS_FndAppendListObject(&sFreeCommandList, &sCommandPool[i]);
     }
-    OS_InitMutex(&data_020c5648);
-    data_020c5630.mDecodeBuffer = data_020c62a0;
+    OS_InitMutex(&sDecodeMutex);
+    data_020c5630.mDecodeBuffer = sDecodeBufferStorage;
     for (j = 0; j < 4; j++) {
-        v3 = &data_020c5ccc[j];
+        v3 = &sStrmPlayer[j];
         v3->mActiveFlag = 0;
         FS_InitFile(&v3->mFile);
         InitStrm(v3);
@@ -62,8 +62,8 @@ void func_0206f520(s32 a0, s32 a1) {
         v3->mBufferSize = 0;
         v3->mAllocChannelCount = 0;
     }
-    func_0206f624(a1);
-    func_0206fe40(&data_020c57e0, a0);
+    SetupStrmPlayers(a1);
+    StartStrmThread(&sStrmThread, a0);
 }
 
-NNSSndStrmThread data_020c57e0;
+NNSSndStrmThread sStrmThread;

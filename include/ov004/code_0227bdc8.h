@@ -18,18 +18,18 @@ typedef struct HashContext {
 extern "C" {
 #endif
 
-extern const u32 data_ov004_022ad468[];
-extern const u32 data_ov004_022ad868[];
-extern const u32 data_ov004_022adc68[];
-extern const u32 data_ov004_022ae068[];
-extern const u32 data_ov004_022ae468[];
-extern u8 data_ov004_022b18e0[];
+extern const u32 gReversedSubstitutionTable[];
+extern const u32 gTransformTableByte3[];
+extern const u32 gTransformTableByte2[];
+extern const u32 gTransformTableByte1[];
+extern const u32 gTransformTableByte0[];
+extern u8 gHashPadding[];
 
-void func_ov004_0227bdc8(const u32 *a0, s32 a1, const u8 *a2, u8 *a3);
-void func_ov004_0227c184(const u32 *a0, s32 a1, const u8 *a2, u8 *a3);
-void func_ov004_0227c540(struct HashContext *a0);
-void func_ov004_0227c568(struct HashContext *a0, u8 *a1, u32 a2);
-void func_ov004_0227c5e0(u8 *a0, struct HashContext *a1);
+void TransformBlock(const u32 *a0, s32 a1, const u8 *a2, u8 *a3);
+void TransformBlockReversed(const u32 *a0, s32 a1, const u8 *a2, u8 *a3);
+void ResetHashContext(struct HashContext *a0);
+void AddBytesToHash(struct HashContext *a0, u8 *a1, u32 a2);
+void FinishHash(u8 *a0, struct HashContext *a1);
 
 #ifdef __cplusplus
 }

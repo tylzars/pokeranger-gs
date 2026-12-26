@@ -135,13 +135,13 @@ CBackupBase::CBackupBase() {
 }
 
 CBackupBase::~CBackupBase() {
-    func_v3();
+    Close();
 }
 
 s32 CBackupBase::func_v2() {
     s32 v1;
 
-    if (data_020aa6e0.x == 0) {
+    if (gBackupIdentified.x == 0) {
         return 0;
     }
     if (mIsOpen == 0) {
@@ -153,14 +153,14 @@ s32 CBackupBase::func_v2() {
         }
         mIsOpen = 1;
     }
-    if (func_02004148() != 0) {
+    if (TryReadByte() != 0) {
         return 1;
     }
-    func_v3();
+    Close();
     return 0;
 }
 
-s32 CBackupBase::func_v3() {
+s32 CBackupBase::Close() {
     if (mIsOpen != 0) {
         func_02076e84((u16) mLockId);
         mIsOpen = 0;
@@ -169,19 +169,19 @@ s32 CBackupBase::func_v3() {
     return 1;
 }
 
-s32 CBackupBase::func_02004148() {
+s32 CBackupBase::TryReadByte() {
     s32 v1;
     s32 v2;
     s32 v3;
     u8 b20[4];
 
     v1 = 0;
-    func_020833d8((u16) mLockId);
-    v2 = (func_02083a6c() & 0xff) == 1;
+    CARD_LockBackup((u16) mLockId);
+    v2 = (GetCardCommandType() & 0xff) == 1;
     if (v2 != 0) {
         v1 = CARDi_RequestStreamCommand(0, b20, 1, 0, 0, 0, 6, 1, 0);
     } else {
-        v3 = (func_02083a6c() & 0xff) == 2;
+        v3 = (GetCardCommandType() & 0xff) == 2;
         if (v3 != 0) {
             v1 = CARDi_RequestStreamCommand(0, b20, 1, 0, 0, 0, 6, 1, 0);
         }
@@ -191,27 +191,27 @@ s32 CBackupBase::func_02004148() {
     return v1;
 }
 
-s32 func_02004228(struct Unk020b6208 *a0) {
+s32 TryIdentifyBackup(struct Unk020b6208 *a0) {
     s32 v1;
     s32 v2;
 
     v1 = OS_GetLockID();
-    data_020aa6e0.x = 0;
+    gBackupIdentified.x = 0;
     if (v1 == -3) {
         return 0;
     }
     CARD_Init();
-    func_020833d8((u16) v1);
-    func_02083abc(0x1202);
+    CARD_LockBackup((u16) v1);
+    CARD_IdentifyBackup(0x1202);
     v2 = CARD_GetResultCode();
     CARD_UnlockBackup((u16) v1);
     if (v2 == 0) {
-        data_020aa6e0.y = func_02083aa8();
-        data_020aa6e0.z = CARD_GetBackupTotalSize();
-        data_020aa6e0.x = 1;
+        gBackupIdentified.y = GetBackupPageSize();
+        gBackupIdentified.z = CARD_GetBackupTotalSize();
+        gBackupIdentified.x = 1;
     }
     func_02076e84((u16) v1);
-    return data_020aa6e0.x;
+    return gBackupIdentified.x;
 }
 
 void *func_020042c0(void) {

@@ -18,9 +18,9 @@
 
 #pragma thumb on
 
-OSThread data_ov004_022f04bc;
+OSThread gExchangeThread;
 
-void func_ov004_0227ce7c(u8 *a0, u32 *a1, u32 a2) {
+void CopyWordsToBytesLittleEndian(u8 *a0, u32 *a1, u32 a2) {
     u32 v1;
 
     for (v1 = 0; v1 < a2; v1 += 4) {
@@ -31,7 +31,7 @@ void func_ov004_0227ce7c(u8 *a0, u32 *a1, u32 a2) {
     }
 }
 
-void func_ov004_0227cea8(struct HashBlockWords *a0, u8 *a1, u32 a2) {
+void CopyBytesToWordsLittleEndian(struct HashBlockWords *a0, u8 *a1, u32 a2) {
     u32 v1;
     s32 *v2;
 
@@ -41,7 +41,7 @@ void func_ov004_0227cea8(struct HashBlockWords *a0, u8 *a1, u32 a2) {
     }
 }
 
-void func_ov004_0227ced4(u8 *a0, u8 *a1, u32 a2) {
+void CopyBytesWithLoop(u8 *a0, u8 *a1, u32 a2) {
     u32 i;
 
     for (i = 0; i < a2; i++) {
@@ -49,7 +49,7 @@ void func_ov004_0227ced4(u8 *a0, u8 *a1, u32 a2) {
     }
 }
 
-void func_ov004_0227ceec(void *a0, s32 a1, u32 a2) {
+void FillBytesWithLoop(void *a0, s32 a1, u32 a2) {
     char *v2 = (char *) a0;
     u32 v1;
 
@@ -58,35 +58,35 @@ void func_ov004_0227ceec(void *a0, s32 a1, u32 a2) {
     }
 }
 
-void func_ov004_0227cf04(u8 *a0, u8 *a1, s32 a2) {
+void ComputeHash(u8 *a0, u8 *a1, s32 a2) {
     struct HashContext b0;
 
-    func_ov004_0227c540(&b0);
-    func_ov004_0227c568(&b0, a1, a2);
-    func_ov004_0227c5e0(a0, &b0);
+    ResetHashContext(&b0);
+    AddBytesToHash(&b0, a1, a2);
+    FinishHash(a0, &b0);
 }
 
-s32 func_ov004_0227cf2c(void) {
+s32 GetTickMilliseconds(void) {
     return (OS_GetTick() * 64) / 0x82ea;
 }
 
-void *func_ov004_0227cf48(s32 a0, size_t a1) {
+void *CallAllocFunctionAndClear(s32 a0, size_t a1) {
     s32 v1;
     void *v2;
 
     v1 = a0 * a1;
-    v2 = data_ov004_022f0410.mUnk_04(v1);
+    v2 = gReceivedTextNonEmpty.mUnk_04(v1);
     if (v2 != NULL) {
-        func_0208e2dc(v2, 0, v1);
+        memset(v2, 0, v1);
     }
     return v2;
 }
 
-void func_ov004_0227cf6c(void *a0) {
-    data_ov004_022f0410.mUnk_0c(a0);
+void CallFreeFunction(void *a0) {
+    gReceivedTextNonEmpty.mUnk_0c(a0);
 }
 
-s32 func_ov004_0227cf7c(char *a0, s32 a1) {
+s32 FormatByteAsHex(char *a0, s32 a1) {
     u8 v1;
     s32 v2;
     char *v3;
@@ -110,7 +110,7 @@ s32 func_ov004_0227cf7c(char *a0, s32 a1) {
     return v3 - a0;
 }
 
-s32 func_ov004_0227cfb0(char *a0, struct Unkov004_0227aca0B *a1) {
+s32 FormatMacAddress(char *a0, struct Unkov004_0227aca0B *a1) {
     char *v1;
     const s8 *v2;
     char *v3;
@@ -121,7 +121,7 @@ s32 func_ov004_0227cfb0(char *a0, struct Unkov004_0227aca0B *a1) {
     v2 = (const s8 *) a1->mUnk_00;
     v3 = a0;
     for (v4 = 0; v4 < 6; v4++) {
-        v6 = v3 + func_ov004_0227cf7c(v3, *v2++);
+        v6 = v3 + FormatByteAsHex(v3, *v2++);
         v3 = v6;
         if (v4 < 5) {
             v3 = v6 + 1;
@@ -132,99 +132,99 @@ s32 func_ov004_0227cfb0(char *a0, struct Unkov004_0227aca0B *a1) {
     return v3 - v1;
 }
 
-s32 func_ov004_0227cfe4(u32 a0, s32 a1, ExchangeStatusCallback a2, ExchangeAllocFunc a3, ExchangeFreeFunc a4, u32 a5) {
+s32 StartExchange(u32 a0, s32 a1, ExchangeStatusCallback a2, ExchangeAllocFunc a3, ExchangeFreeFunc a4, u32 a5) {
     s32 v1;
 
-    if (data_ov004_022f0410.mUnk_38 >= 1 && data_ov004_022f0410.mUnk_38 <= 5) {
+    if (gReceivedTextNonEmpty.mUnk_38 >= 1 && gReceivedTextNonEmpty.mUnk_38 <= 5) {
         return -10;
     }
-    data_ov004_022b1860.mUnk_10 = a1;
-    *(volatile s32 *) &data_ov004_022f0410.mUnk_38 = 7;
-    data_ov004_022f0410.mUnk_7c = a2;
-    data_ov004_022f0410.mUnk_04 = a3;
-    data_ov004_022f0410.mUnk_0c = a4;
-    data_ov004_022b1860.mUnk_08 = a5;
-    v1 = func_ov004_0227a150(a1);
-    data_ov004_022f0410.mUnk_74 = 1;
+    gFirstReplyItemBuffer.mUnk_10 = a1;
+    *(volatile s32 *) &gReceivedTextNonEmpty.mUnk_38 = 7;
+    gReceivedTextNonEmpty.mUnk_7c = a2;
+    gReceivedTextNonEmpty.mUnk_04 = a3;
+    gReceivedTextNonEmpty.mUnk_0c = a4;
+    gFirstReplyItemBuffer.mUnk_08 = a5;
+    v1 = InitExchangeWiFi(a1);
+    gReceivedTextNonEmpty.mUnk_74 = 1;
     if (v1 < 0) {
-        data_ov004_022f0410.mUnk_78 = v1;
+        gReceivedTextNonEmpty.mUnk_78 = v1;
         return v1;
     }
-    data_ov004_022f0410.mUnk_30 = data_ov004_022f0410.mUnk_04(data_ov004_022b1860.mUnk_08);
-    if (data_ov004_022f0410.mUnk_30 == 0) {
-        data_ov004_022f0410.mUnk_78 = -1;
+    gReceivedTextNonEmpty.mUnk_30 = gReceivedTextNonEmpty.mUnk_04(gFirstReplyItemBuffer.mUnk_08);
+    if (gReceivedTextNonEmpty.mUnk_30 == 0) {
+        gReceivedTextNonEmpty.mUnk_78 = -1;
         return -1;
     }
-    if (func_02077340() != 1) {
-        data_ov004_022f0410.mUnk_78 = -9;
+    if (OS_IsThreadAvailable() != 1) {
+        gReceivedTextNonEmpty.mUnk_78 = -9;
         return -9;
     }
-    OS_CreateThread(&data_ov004_022f04bc, func_ov004_0227b590, 0,
-                    (u8 *) data_ov004_022f0410.mUnk_30 + (data_ov004_022b1860.mUnk_08 & ~7),
-                    data_ov004_022b1860.mUnk_08, a0);
-    data_ov004_022f0410.mUnk_38 = 1;
-    data_ov004_022b1860.mUnk_0c = func_ov004_0227cf2c() + 60000;
-    data_ov004_022f0410.mUnk_10 = 0;
-    __builtin__clear(&data_ov004_022f057c, sizeof(ExchangeResult));
-    func_ov004_0227d1ac();
-    OS_WakeupThreadDirect(&data_ov004_022f04bc);
-    data_ov004_022f0410.mUnk_64 = 1;
+    OS_CreateThread(&gExchangeThread, RunExchangeThread, 0,
+                    (u8 *) gReceivedTextNonEmpty.mUnk_30 + (gFirstReplyItemBuffer.mUnk_08 & ~7),
+                    gFirstReplyItemBuffer.mUnk_08, a0);
+    gReceivedTextNonEmpty.mUnk_38 = 1;
+    gFirstReplyItemBuffer.mUnk_0c = GetTickMilliseconds() + 60000;
+    gReceivedTextNonEmpty.mUnk_10 = 0;
+    __builtin__clear(&gExchangeResult, sizeof(ExchangeResult));
+    CallStatusCallback();
+    OS_WakeupThreadDirect(&gExchangeThread);
+    gReceivedTextNonEmpty.mUnk_64 = 1;
     return 1;
 }
 
-s32 func_ov004_0227d0cc(void) {
+s32 StopExchange(void) {
     s32 v1;
     s32 v2;
 
-    if (data_ov004_022f0410.mUnk_64 != 0) {
-        v1 = data_ov004_022f0410.mUnk_38;
-        data_ov004_022f0410.mUnk_10 = 1;
-        while (data_ov004_022f0410.mUnk_38 >= 1 && data_ov004_022f0410.mUnk_38 <= 5) {
-            func_020779a0(100);
+    if (gReceivedTextNonEmpty.mUnk_64 != 0) {
+        v1 = gReceivedTextNonEmpty.mUnk_38;
+        gReceivedTextNonEmpty.mUnk_10 = 1;
+        while (gReceivedTextNonEmpty.mUnk_38 >= 1 && gReceivedTextNonEmpty.mUnk_38 <= 5) {
+            OS_Sleep(100);
         }
-        func_020779a0(500);
-        while (!OS_IsThreadTerminated(&data_ov004_022f04bc)) {
-            OS_WakeupThreadDirect(&data_ov004_022f04bc);
-            OS_JoinThread(&data_ov004_022f04bc);
+        OS_Sleep(500);
+        while (!OS_IsThreadTerminated(&gExchangeThread)) {
+            OS_WakeupThreadDirect(&gExchangeThread);
+            OS_JoinThread(&gExchangeThread);
         }
-        if (data_ov004_022f0410.mUnk_30 != 0) {
-            data_ov004_022f0410.mUnk_0c(data_ov004_022f0410.mUnk_30);
-            data_ov004_022f0410.mUnk_30 = 0;
+        if (gReceivedTextNonEmpty.mUnk_30 != 0) {
+            gReceivedTextNonEmpty.mUnk_0c(gReceivedTextNonEmpty.mUnk_30);
+            gReceivedTextNonEmpty.mUnk_30 = 0;
         }
-        data_ov004_022f0410.mUnk_64 = 0;
-        if (v1 != data_ov004_022f0410.mUnk_38) {
-            func_ov004_0227d1ac();
+        gReceivedTextNonEmpty.mUnk_64 = 0;
+        if (v1 != gReceivedTextNonEmpty.mUnk_38) {
+            CallStatusCallback();
         }
     }
-    if (data_ov004_022f0410.mUnk_74 > 0) {
-        v2 = func_ov004_0227a1f4();
-        data_ov004_022f0410.mUnk_74 = 0;
+    if (gReceivedTextNonEmpty.mUnk_74 > 0) {
+        v2 = ReleaseExchangeWiFi();
+        gReceivedTextNonEmpty.mUnk_74 = 0;
         return v2;
     }
     return -10;
 }
 
-s32 func_ov004_0227d160(ExchangeStatus *a0) {
-    a0->mStatus = data_ov004_022f0410.mUnk_38;
-    if (data_ov004_022b1860.mUnk_0c == -1) {
+s32 GetExchangeStatus(ExchangeStatus *a0) {
+    a0->mStatus = gReceivedTextNonEmpty.mUnk_38;
+    if (gFirstReplyItemBuffer.mUnk_0c == -1) {
         a0->mTimeoutMillisecondsRemaining = -1;
     } else {
-        a0->mTimeoutMillisecondsRemaining = data_ov004_022b1860.mUnk_0c - func_ov004_0227cf2c();
+        a0->mTimeoutMillisecondsRemaining = gFirstReplyItemBuffer.mUnk_0c - GetTickMilliseconds();
     }
-    a0->mResultCode = data_ov004_022f0410.mUnk_78;
+    a0->mResultCode = gReceivedTextNonEmpty.mUnk_78;
     return 1;
 }
 
-s32 func_ov004_0227d198(ExchangeResult *a0) {
-    memcpy(a0, &data_ov004_022f057c, sizeof(ExchangeResult));
+s32 CopyExchangeResult(ExchangeResult *a0) {
+    memcpy(a0, &gExchangeResult, sizeof(ExchangeResult));
     return 1;
 }
 
-void func_ov004_0227d1ac(void) {
+void CallStatusCallback(void) {
     ExchangeStatus b0;
 
-    func_ov004_0227d160(&b0);
-    data_ov004_022f0410.mUnk_7c(&b0);
+    GetExchangeStatus(&b0);
+    gReceivedTextNonEmpty.mUnk_7c(&b0);
 }
 
 #pragma thumb off

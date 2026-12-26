@@ -15,15 +15,15 @@ extern "C" {
 }
 #endif
 
-s32 func_ov027_020daa80(s32 a0);
-void func_ov027_020daa84(s32 a0);
-void func_ov027_020daaa0(struct Unkov027_020da9fc *a0);
-s32 func_ov027_020daaa4(void *a0, s32 a1, u16 a2);
-s32 func_ov027_020dab10(void);
-s32 func_ov027_020dab38(void);
-s32 func_ov027_020dab64(s32 a0);
-s32 func_ov027_020dac20(void);
-s32 func_ov027_020dadd4(void);
-s32 func_ov027_020dae00(void);
-s32 func_ov027_020dae2c(void);
-ParentParameter *func_ov027_020da4c4(void);
+s32 NopLinkError(s32 a0);
+void NopLinkState(s32 a0);
+void NopLinkPacket(struct Unkov027_020da9fc *a0);
+s32 RequestLinkSetData(void *a0, s32 a1, u16 a2);
+s32 RequestLinkEnable(void);
+s32 RequestLinkDisable(void);
+s32 RequestLinkMeasureChannel(s32 a0);
+s32 RequestLinkStartScan(void);
+s32 RequestLinkPowerOff(void);
+s32 RequestLinkReset(void);
+s32 RequestLinkEnd(void);
+ParentParameter *GetLinkParentParameter(void);

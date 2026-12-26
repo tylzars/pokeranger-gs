@@ -32,7 +32,7 @@ void func_ov027_020d070c(WirelessMessage *a0) {
 
 s32 func_ov027_020d0770(void) {
     if (data_ov027_020eac80.mUnk_04->mUnk_1150 != 1) {
-        func_020793c0();
+        OS_Terminate();
     }
     func_ov027_020d00c0(3);
     if (WM_End(func_ov027_020d05fc) != 2) {

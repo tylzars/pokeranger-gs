@@ -27,4 +27,4 @@ void func_ov027_020d7f98(s32 a0);
 void func_ov027_020d86c0(void);
 void func_ov027_020d86d4(void);
 void func_ov027_020d8860(s32 a0, s32 a1, s32 a2);
-s32 func_ov027_020d8a84(s32 a0);
+s32 ReadMacAddressHead(s32 a0);

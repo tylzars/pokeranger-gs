@@ -113,7 +113,7 @@ s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
     s32 v2;
     s32 v7;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         v2 = v1->mUnk_06;
         v3 = 0;
@@ -225,7 +225,7 @@ s32 func_ov026_020d9d1c(s32 a0) {
     if (((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9dc4() == 0) {
         return 3;
     }
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         struct P9d1c pos;
         pos.x = v1->mUnk_04;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void *func_0206abf8(void *a0, u32 a1);
+void *NNS_G2dFontGetCharWidthsFromIndex(void *a0, u32 a1);
 
 #ifdef __cplusplus
 }

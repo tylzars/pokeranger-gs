@@ -65,12 +65,12 @@ typedef struct EntrySummaryList {
 extern "C" {
 #endif
 
-extern struct Unkov004_022f0410 data_ov004_022f0410;
-extern void (*data_ov004_022f0490)(s32 a0, s32 a1);
-extern s32 data_ov004_022f0494[];
-extern OSMutex data_ov004_022f04a4;
-extern u8 data_ov004_022f08c8[];
-extern u8 data_ov004_022f0900[];
+extern struct Unkov004_022f0410 gReceivedTextNonEmpty;
+extern void (*gExchangeEventCallback)(s32 a0, s32 a1);
+extern s32 gEvents[];
+extern OSMutex gAllocMutex;
+extern u8 gExchangeSearchAddressBytes[];
+extern u8 gExchangeSearchEssidBytes[];
 typedef struct Unkov004_022b1874 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ void *(*mAlloc)(s32 a0, s32 a1);
@@ -80,29 +80,29 @@ typedef struct Unkov004_022b1874 {
     /* 4c */ u32 mRdhcp[3];
 } Unkov004_022b1874;
 
-extern struct Unkov004_022b1874 data_ov004_022b1874;
+extern struct Unkov004_022b1874 gExchangeSocketConfig;
 
-void func_ov004_022799e0(WCMNotice *a0);
-s32 func_ov004_02279cec(void);
-s32 func_ov004_02279d54(WMBssDesc *a0, s32 a1);
-void func_ov004_0227a144(void *a0);
-s32 func_ov004_02279d98(const u8 *a0, const u8 *a1, s32 a2, s32 a3);
-s32 func_ov004_02279e80(void);
-s32 func_ov004_02279eb8(void);
-s32 func_ov004_02279f10(WMBssDesc *a0, WCMWepDesc *a1, s32 a2);
-s32 func_ov004_02279f94(void (*a0)(s32, s32), s32 a1, s32 a2);
-s32 func_ov004_0227a050(void);
-void *func_ov004_0227a05c(s32 a0, s32 a1);
-void func_ov004_0227a08c(s32 a0, void *a1, s32 a2);
-void func_ov004_0227a0b4(void);
-s32 func_ov004_0227a0dc(void);
-void func_ov004_0227a114(s32 a0, s32 a1);
-void func_ov004_0227a144(void *a0);
-s32 func_ov004_0227a150(s32 a0);
-s32 func_ov004_0227a1f4(void);
-s32 func_ov004_0227a24c(void);
-void func_ov004_0227a370(void);
-s32 func_ov004_0227a3d4(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2);
+void ExchangeWcmNotifyCallback(WCMNotice *a0);
+s32 StartExchangeReturnToIdle(void);
+s32 CopyExchangeScanRecords(WMBssDesc *a0, s32 a1);
+void EnqueueEvent(void *a0);
+s32 StartExchangeSearch(const u8 *a0, const u8 *a1, s32 a2, s32 a3);
+s32 DisconnectExchange(void);
+s32 CleanupExchangeWcm(void);
+s32 ConnectExchangeToEntry(WMBssDesc *a0, WCMWepDesc *a1, s32 a2);
+s32 InitExchangeWcm(void (*a0)(s32, s32), s32 a1, s32 a2);
+s32 GetExchangeWcmState(void);
+void *CallAllocFunctionWithMutex(s32 a0, s32 a1);
+void CallFreeFunctionWithMutex(s32 a0, void *a1, s32 a2);
+void ClearEventQueue(void);
+s32 DequeueEvent(void);
+void EnqueueEventEx(s32 a0, s32 a1);
+void EnqueueEvent(void *a0);
+s32 InitExchangeWiFi(s32 a0);
+s32 ReleaseExchangeWiFi(void);
+s32 ConnectExchangeAndStartSockets(void);
+void DisconnectExchangeAndStopSockets(void);
+s32 FindEntryWithBit4NewlyCleared(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2);
 
 #ifdef __cplusplus
 }

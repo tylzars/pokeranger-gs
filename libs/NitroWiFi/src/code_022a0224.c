@@ -2,7 +2,7 @@
 #include "code_0229f9f4.h"
 #include "code_020779a0.h"
 
-s32 func_022a0224(struct Unk022a0224Z *a0, u32 a1, s64 a2) {
+s32 SOC_Poll(struct Unk022a0224Z *a0, u32 a1, s64 a2) {
     struct Unk022a0224Z *v1;
     u32 v2;
     s32 v3;
@@ -28,7 +28,7 @@ s32 func_022a0224(struct Unk022a0224Z *a0, u32 a1, s64 a2) {
         if (v4 && a2 <= 0) {
             break;
         }
-        func_020779a0(1);
+        OS_Sleep(1);
         a2 -= 0x20b;
     }
     return v3;

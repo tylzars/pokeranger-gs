@@ -4,14 +4,14 @@
 #include "code_020680f0.h"
 
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 
 void InitMessagesPool(void) {
-    gMessagesPool = func_ov004_022975e8(sizeof(MessagesPool), 4);
+    gMessagesPool = AllocZeroedExpHeapBlock(sizeof(MessagesPool), 4);
     gMessagesPool->mFreeList = CreateFilledPointerStack(8, gMessagesPool, 12);
 }
 
-void func_ov004_02281cb8(void) {
+void FreeMessagesPool(void) {
     FreeExpHeapBlockAndClearPointer(&gMessagesPool);
 }
 

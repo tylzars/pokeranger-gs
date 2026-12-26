@@ -385,7 +385,7 @@ void CMultiPlayLevelUpScene::func_v23() {
     if (v8 != 0) {
         if (v8 != 0) {
             func_ov026_020d178c((void *) v8);
-            func_0200119c((void *) v8);
+            FreeObject((void *) v8);
         }
         a0->mUnk_249c = 0;
     }
@@ -444,7 +444,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
     UnkStruct_020aa0f4 *v2;
 
     v1 = 1;
-    v2 = data_020aa0f4.func_0200148c();
+    v2 = gChapterProgress.func_0200148c();
     if ((u16) (v2->mUnk_06 & 1)) {
         if (mUnk_251c != 9) {
             func_ov026_020da380(mUnk_251c);
@@ -778,7 +778,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9468() {
     CTouchPanel *v1;
     s32 v4;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (v1->mUnk_0c != 0) {
         s32 v2 = v1->mUnk_04;
         s32 v3 = v1->mUnk_06;

@@ -15,8 +15,8 @@
 s32 CNameEntryUsScene::func_v2() {
     UnkStruct_020b617c *t = &data_020b617c;
     UnkStruct_020aa770 *r = &data_020aa770;
-    UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();
-    CTouchPanel *q = data_020aa19c.func_02001d9c();
+    UnkStruct_020aa0f4 *p = gChapterProgress.func_0200148c();
+    CTouchPanel *q = gGameData.func_02001d9c();
 
     mUnk_14.func_02017f4c(0x1000);
     if (mUnk_10 == 0 && !data_020b61b0.func_02022664(0)) {

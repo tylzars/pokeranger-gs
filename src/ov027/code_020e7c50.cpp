@@ -705,8 +705,8 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
             if (data_ov027_020eac38 == 5 || (data_ov027_020eac38 == 6 && mUnk_8b4 != 0)) {
                 mUnk_8c0 = 0;
             }
-            data_ov027_020eadd8.mEndDone = 0;
-            if ((BOOL) func_ov004_02276a08((s32(*)(...)) func_ov027_020e9d44)) {
+            gMissionDownloadFlags.mEndDone = 0;
+            if ((BOOL) EndDownload((s32(*)(...)) MissionDownloadEndCallback)) {
                 mUnk_00 = 9;
             } else {
                 func_ov004_02276018();
@@ -715,7 +715,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
             break;
         case 9:
             mUnk_8c0++;
-            if (data_ov027_020eadd8.mEndDone == 0) {
+            if (gMissionDownloadFlags.mEndDone == 0) {
                 break;
             }
             func_ov004_02276018();

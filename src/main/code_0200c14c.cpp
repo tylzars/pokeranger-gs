@@ -195,7 +195,7 @@ void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1) {
         return;
     }
     if (a1->mUnk_1c != 0) {
-        data_020a9804(a0);
+        NNS_GfdDefaultFuncFreeTexVram(a0);
     }
     a1->mUnk_0c = 0;
 }
@@ -233,7 +233,7 @@ void Unk020ab014::func_0200c54c(s32 a1) {
     mUnk_08 = 0;
     void *v1 = mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -274,7 +274,7 @@ void Unk020ab014::func_0200c664() {
 void func_0200c6a4(struct Unk0200c6a8 *a0) {}
 
 void func_0200c6a8(struct Unk0200c6a8 *a0) {
-    a0->mUnk_200 = func_020697e4(0x20);
+    a0->mUnk_200 = NNS_GfdGetLnkTexVramManagerWorkSize(0x20);
 }
 
 void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1) {
@@ -297,7 +297,7 @@ void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1) {
 }
 
 void func_0200c704(s32 a0) {
-    func_020697b0();
+    SumTexVramBlockSizes();
 }
 
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1) {
@@ -315,7 +315,7 @@ void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4
     if (a3 != 0) {
         a0->mUnk_14 = 0;
     } else {
-        a3 = data_020a9808(a0->mUnk_0c, 0, 0);
+        a3 = NNS_GfdDefaultFuncAllocPlttVram(a0->mUnk_0c, 0, 0);
         a0->mUnk_14 = 1;
     }
     if (a3 != 0) {
@@ -323,9 +323,9 @@ void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4
         if (a2 != 0) {
             NNS_GfdRegisterNewVramTransferTask(1, (u16) a3 << 3, a0->mUnk_08, a0->mUnk_0c);
         } else {
-            func_02076358();
-            func_0207638c(a0->mUnk_08, (u16) a3 << 3, a0->mUnk_0c);
-            func_020763f8();
+            GX_BeginLoadTexPltt();
+            GX_LoadTexPltt(a0->mUnk_08, (u16) a3 << 3, a0->mUnk_0c);
+            GX_EndLoadTexPltt();
         }
     }
     a0->mUnk_04 = a3;
@@ -345,7 +345,7 @@ Unk020ab234::~Unk020ab234() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -362,7 +362,7 @@ void Unk020ab234::func_0200c864() {
     mUnk_08 = 0;
     v1 = mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -383,12 +383,12 @@ void Unk020ab234::func_0200c8b0(s32 a1) {
     s32 v2;
     struct Unk0200c8b0Y sp4;
 
-    func_02073bdc(a1);
+    GX_SetBankForTexPltt(a1);
     func_0200cd94(&mUnk_0c, a1);
     mUnk_08 = 0;
     void *v1 = mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_04 = 0;
     }
     mUnk_00 = 0;
@@ -559,7 +559,7 @@ s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1) {
         a0 = a1->mUnk_04;
         if (a0 != 0) {
             if (a1->mUnk_14 != 0) {
-                data_020a980c(a0);
+                NNS_GfdDefaultFuncFreePlttVram(a0);
             }
             a1->mUnk_04 = 0;
             return 0;
@@ -582,7 +582,7 @@ void Unk020ab234::func_0200cd48() {
 void func_0200cd74(s32 a0) {}
 
 void func_0200cd78(struct Unk0200cd78 *a0) {
-    a0->mUnk_200 = func_02069b60(0x20);
+    a0->mUnk_200 = NNS_GfdGetLnkPlttVramManagerWorkSize(0x20);
 }
 
 void func_0200cd90(struct Unk0200cd78 *a0) {}
@@ -604,15 +604,15 @@ void func_0200cd94(struct Unk0200cd78 *a0, s32 a1) {
 }
 
 void func_0200cdcc(s32 a0) {
-    func_02069b44();
+    SumPlttVramBlockSizes();
 }
 
 void func_0200cdd8(struct Unk0200cdd8 *a0) {
-    func_020765e4(&a0->mUnk_00, a0->mUnk_14, a0->mUnk_18);
+    InitCommandList(&a0->mUnk_00, a0->mUnk_14, a0->mUnk_18);
 }
 
 void func_0200cdec(struct Unk0200cdd8 *a0) {
-    a0->mUnk_1c = func_02076604(&a0->mUnk_00);
+    a0->mUnk_1c = FinishCommandList(&a0->mUnk_00);
     DC_FlushRange(a0->mUnk_00.mStart, a0->mUnk_1c);
 }
 

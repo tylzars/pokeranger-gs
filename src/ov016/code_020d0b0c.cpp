@@ -10,7 +10,7 @@
 #include "main/code_0205c43c.h"
 
 s32 CFieldMenuScene::func_v2() {
-    CTouchPanel *p = data_020aa19c.func_02001d9c();
+    CTouchPanel *p = gGameData.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
     UnkStruct_020b617c *t = &data_020b617c;
 
@@ -28,7 +28,7 @@ s32 CFieldMenuScene::func_v2() {
         s32 c[9] = {2, 3, 4, 5, 6, 7, 8, 8, -1};
         s32 d[9] = {-1, 0, -1, 2, -1, 4, -1, 6, -1};
         s32 e[9] = {1, -1, 3, -1, 5, -1, 7, -1, -1};
-        UnkStruct_020aa0f4 *k = &data_020aa0f4;
+        UnkStruct_020aa0f4 *k = &gChapterProgress;
         if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
             a = b[mUnk_2508];
             if (a == 6 && (mUnk_250c == 6 || mUnk_250c == 7)) {
@@ -73,9 +73,9 @@ s32 CFieldMenuScene::func_v2() {
         if (!mUnk_14.func_0201692c(1)) {
             mUnk_2504 = 9;
         }
-        if (data_020aa0f4.func_ov016_020d0b0c_inline(2)) {
+        if (gChapterProgress.func_ov016_020d0b0c_inline(2)) {
             mUnk_2504 = 9;
-        } else if (data_020aa0f4.func_ov016_020d0b0c_inline(1)) {
+        } else if (gChapterProgress.func_ov016_020d0b0c_inline(1)) {
             mUnk_2504 = mUnk_2508;
         }
         switch (mUnk_2504) {

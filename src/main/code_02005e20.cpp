@@ -42,7 +42,7 @@
 #include "code_0206cccc.h"
 #include "gx_inlines.h"
 
-extern "C" void func_0206f7f8(u8 *a0);
+extern "C" void InitStrmHandle(u8 *a0);
 
 u8 data_020a2048[28] = "/data/sound/sound_data.sdat";
 
@@ -64,8 +64,8 @@ void CPowerManage::func_v1() {
             case 0:
                 data_020bd32c.func_0205e43c(0, 0);
                 PM_GoSleepMode(0xc, 0, 0);
-                func_02080988((RTCTime *) &b16);
-                func_020808dc((RTCDate *) &b0);
+                RTC_GetTime((RTCTime *) &b16);
+                RTC_GetDate((RTCDate *) &b0);
                 data_020bd32c.mUnk_20 = b16.mUnk_00;
                 data_020bd32c.mUnk_24 = b16.mUnk_04;
                 data_020bd32c.mUnk_28 = b16.mUnk_08;
@@ -128,7 +128,7 @@ struct Unk02005fc4Z *func_02005fb0(struct Unk02005fc4Z *a0) {
 }
 
 void func_02005fc4(struct Unk02005fc4Z *a0) {
-    func_0206c82c();
+    NNS_SndInit();
     a0->mUnk_00 = func_020010ec(0x50000, 4);
     a0->mUnk_04 = func_020010ec(0x1b800, 4);
     a0->mUnk_08 = func_020010ec(0xf000, 4);
@@ -136,11 +136,11 @@ void func_02005fc4(struct Unk02005fc4Z *a0) {
     a0->mUnk_a4 = NNS_SndHeapCreate(a0->mUnk_04, 0x1b800);
     a0->mUnk_a8 = NNS_SndHeapCreate(a0->mUnk_08, 0xf000);
     func_0206dc58((struct Unkov004_022f1a8c_4 *) a0->mUnk_0c, (void *) data_020a2048, (void *) a0->mUnk_a8, 0);
-    func_0206f520((s32) 0xa, (s32) a0->mUnk_a8);
-    func_0206f7f8((u8 *) &a0->mUnk_ac);
-    func_0206cb98((struct Unk020c4664_3 **) &a0->mUnk_b0);
-    func_0206cb98((struct Unk020c4664_3 **) &a0->mUnk_b4);
-    func_0206cb98((struct Unk020c4664_3 **) &a0->mUnk_cc);
+    InitStrmPlayers((s32) 0xa, (s32) a0->mUnk_a8);
+    InitStrmHandle((u8 *) &a0->mUnk_ac);
+    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_b0);
+    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_b4);
+    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_cc);
     func_020060c4(a0);
     func_020060fc(a0);
     a0->mUnk_c8 = 0;
@@ -158,7 +158,7 @@ void func_020060b8(s32 a0) {
 }
 
 void func_020060c4(struct Unk02005fc4Z *a0) {
-    func_0206e4e4((NNSSndHeap *) (a0->mUnk_a4));
+    NNS_SndHeapClear((NNSSndHeap *) (a0->mUnk_a4));
     func_02006390(a0);
     a0->mUnk_b8 = -1;
     a0->mUnk_bc = -1;
@@ -167,7 +167,7 @@ void func_020060c4(struct Unk02005fc4Z *a0) {
 }
 
 void func_020060fc(struct Unk02005fc4Z *a0) {
-    func_0206e4e4((NNSSndHeap *) (a0->mUnk_a0));
+    NNS_SndHeapClear((NNSSndHeap *) (a0->mUnk_a0));
     func_02006210(a0, 0);
 }
 
@@ -192,7 +192,7 @@ s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
         a0->mUnk_bc = -1;
     } else {
         if (a2 != 0) {
-            func_0206cca0(&a0->mUnk_b0, 0x7f, a2);
+            NNS_SndPlayerMoveVolume(&a0->mUnk_b0, 0x7f, a2);
         }
         a0->mUnk_bc = a1;
     }
@@ -200,22 +200,22 @@ s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
 }
 
 void func_020061a0(struct Unk02005fc4Z *a0, s32 a1) {
-    func_0206cb24((s32 *) &a0->mUnk_b0, a1);
+    NNS_SndPlayerStopSeq((s32 *) &a0->mUnk_b0, a1);
     a0->mUnk_bc = -1;
 }
 
 void func_020061bc(struct Unk02005fc4Z *a0, s32 a1) {
     a0->mUnk_c0 = a1;
-    func_0206cd3c((struct Unk020c4664_2 **) &a0->mUnk_b0, a1);
+    NNS_SndPlayerSetTempoRatio((struct Unk020c4664_2 **) &a0->mUnk_b0, a1);
 }
 
 void func_020061d0(struct Unk02005fc4Z *a0, s32 a1) {
     a0->mUnk_c4 = a1;
-    func_0206cc78(&a0->mUnk_b0, a1);
+    NNS_SndPlayerSetVolume(&a0->mUnk_b0, a1);
 }
 
 void func_020061e4(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
-    func_0206cca0(&a0->mUnk_b0, a1, a2);
+    NNS_SndPlayerMoveVolume(&a0->mUnk_b0, a1, a2);
 }
 
 s32 func_020061f4(struct Unk02005fc4Z *a0, s32 a1) {
@@ -238,7 +238,7 @@ s32 func_02006250(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
     s32 v1;
 
     v1 = NNS_SndArcPlayerStartSeqArc(&a0->mUnk_b4, 0, a1);
-    func_0206cc78(&a0->mUnk_b4, a2);
+    NNS_SndPlayerSetVolume(&a0->mUnk_b4, a2);
     return v1;
 }
 
@@ -263,17 +263,17 @@ void func_020062bc(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
     s32 v1;
 
     StartStrm(&a0->mUnk_ac, a0->mUnk_c8, -1, a1, 0);
-    func_0206f7dc(&a0->mUnk_ac, 0, a2);
+    SetStrmHandleChannelPan(&a0->mUnk_ac, 0, a2);
     v1 = a0->mUnk_c8 == 0;
     a0->mUnk_c8 = v1;
 }
 
 void func_0200630c(struct Unk02005fc4Z *a0, s32 a1) {
-    func_0206f7c0(&a0->mUnk_ac, a1);
+    StopStrmHandle(&a0->mUnk_ac, a1);
 }
 
 s32 func_0200631c(struct Unk02005fc4Z *a0) {
-    return func_0206f81c(&a0->mUnk_ac) != 0;
+    return GetStrmPlayPositionMs(&a0->mUnk_ac) != 0;
 }
 
 s32 func_02006338(struct Unk02005fc4Z *a0) {
@@ -288,7 +288,7 @@ void func_0200635c(struct Unk02005fc4Z *a0, s32 a1) {
     if (NNS_SndHeapGetCurrentLevel(a0->mUnk_a0) < a1) {
         return;
     }
-    func_0206e654(a0->mUnk_a0, a1);
+    NNS_SndHeapLoadState(a0->mUnk_a0, a1);
     func_020063ac(a0);
 }
 
@@ -315,11 +315,11 @@ void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
         a1 = 0;
     }
     a0->mUnk_d4 = a1;
-    func_0206cd1c(&a0->mUnk_cc, (u32) 0xffff, a0->mUnk_d4);
+    NNS_SndPlayerSetTrackPitch(&a0->mUnk_cc, (u32) 0xffff, a0->mUnk_d4);
 }
 
 void func_02006434(struct Unk02005fc4Z *a0) {
-    func_0206cb24((s32 *) &a0->mUnk_cc, 0);
+    NNS_SndPlayerStopSeq((s32 *) &a0->mUnk_cc, 0);
 }
 
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {

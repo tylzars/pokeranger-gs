@@ -28,7 +28,7 @@ union Unk0206a574C {
     struct Unk0206a574B mUnk_00_t;
 };
 
-static inline BOOL func_0206a59c_inline(const struct NNSG2dCellAnimation *a0) {
+static inline BOOL ApplyCurrentAnimResult__inline(const struct NNSG2dCellAnimation *a0) {
     return a0->mCellTransferStateHandle != -1;
 }
 
@@ -36,9 +36,9 @@ static inline BOOL func_0206a59c_inline(const struct NNSG2dCellAnimation *a0) {
 extern "C" {
 #endif
 
-void func_0206a574(NNSG2dSRTControl *a0);
-void func_0206a59c(struct NNSG2dCellAnimation *a0);
-void func_0206a68c(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2);
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *a0);
+void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0);
+void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2);
 
 #ifdef __cplusplus
 }

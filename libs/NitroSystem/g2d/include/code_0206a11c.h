@@ -20,14 +20,14 @@ struct NNSG2dAnimController {
     /* 20 */ NNSG2dCallBackFunctor mCallbackFunctor;
 };
 
-static inline BOOL func_0206a284_inline(struct NNSG2dAnimController *a0) {
+static inline BOOL NNS_G2dTickAnimCtrl_inline(struct NNSG2dAnimController *a0) {
     if (a0->mActive != 0 && a0->mCurrentTime >= a0->mPCurrent->mFrames << 12) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_0206a284_inline2(struct NNSG2dAnimController *a0) {
+static inline BOOL NNS_G2dTickAnimCtrl_inline2(struct NNSG2dAnimController *a0) {
     NNSG2dAnimFrameData *v1;
 
     v1 = a0->mPCurrent;
@@ -41,11 +41,11 @@ static inline BOOL func_0206a284_inline2(struct NNSG2dAnimController *a0) {
 extern "C" {
 #endif
 
-void func_0206a11c(struct Unk0206a11cB *a0);
-void func_0206a164(struct NNSG2dAnimController *a0);
-void *func_0206a278(struct NNSG2dAnimController *a0);
-s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1);
-void func_0206a438(struct NNSG2dAnimController *a0);
+void RelocateOffsetTable(struct Unk0206a11cB *a0);
+void SequenceEdgeHandle_(struct NNSG2dAnimController *a0);
+void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0);
+s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
+void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0);
 
 #ifdef __cplusplus
 }

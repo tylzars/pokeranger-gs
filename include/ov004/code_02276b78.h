@@ -92,10 +92,10 @@ typedef struct Unkov004_022ef480 {
 extern "C" {
 #endif
 
-extern struct Unkov004_022b17bc data_ov004_022b17bc;
-extern struct Unkov004_022ef480 data_ov004_022ef480;
+extern struct Unkov004_022b17bc gSocketDescriptor;
+extern struct Unkov004_022ef480 gUseKeyStream;
 
-s32 func_ov004_02276b78(struct ValueRecordsRequest *a0);
+s32 RunValueRecordsRequest(struct ValueRecordsRequest *a0);
 
 #ifdef __cplusplus
 }

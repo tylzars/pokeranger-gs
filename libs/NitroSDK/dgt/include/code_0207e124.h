@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0207e124(void *digest, DGTHash1Context *ctx);
+void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx);
 
 #ifdef __cplusplus
 }

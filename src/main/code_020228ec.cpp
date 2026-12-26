@@ -93,7 +93,7 @@ void (*data_020a87b4[31])(void) = {(void (*)(void)) func_02057a58,
                                    (void (*)(void)) func_020578b8,
                                    NULL};
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
                                                {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
@@ -115,8 +115,8 @@ s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((ScriptRunner *) a0->mUnk_0c)->func_02065970();
-    v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a3020);
+    ((ScriptRunner *) a0->mUnk_0c)->Reset();
+    v2 = StartNamedFunction((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a3020);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -135,8 +135,8 @@ s32 func_02022944(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((ScriptRunner *) a0->mUnk_0c)->func_02065970();
-    v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a302c);
+    ((ScriptRunner *) a0->mUnk_0c)->Reset();
+    v2 = StartNamedFunction((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a302c);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -258,11 +258,11 @@ s32 func_02022bd0(u16 *a0) {
 }
 
 void func_02022be4(void) {
-    func_02065930(0xb, (u8 *) data_020a8738);
+    SetSyscallPage(0xb, (u8 *) data_020a8738);
 }
 
 void func_02022bfc(void) {
-    func_02065930(0xb, (u8 *) data_020a87b4);
+    SetSyscallPage(0xb, (u8 *) data_020a87b4);
 }
 
 UnkStruct_020287f4::UnkStruct_020287f4() {

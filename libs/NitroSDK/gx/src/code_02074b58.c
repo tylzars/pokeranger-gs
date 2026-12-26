@@ -1,6 +1,6 @@
 #include "code_02074b58.h"
 
-void func_02074b58(struct Unk02074ddc *a0, s32 a1) {
+void AdvanceCommandList(struct Unk02074ddc *a0, s32 a1) {
     u8 *v1;
 
     a0->mNextWord += a1;

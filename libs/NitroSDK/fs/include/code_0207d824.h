@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-FSResult func_0207d824(FSArchive *a0, const void *a1, u32 a2, u32 a3);
+FSResult FSi_WriteDummyCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 
 #ifdef __cplusplus
 }

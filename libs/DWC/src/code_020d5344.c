@@ -3,7 +3,7 @@
 #include "code_020d4d08.h"
 #include "code_020d2f00.h"
 
-RTCResult func_020808dc(RTCDate *date);
+RTCResult RTC_GetDate(RTCDate *date);
 void func_ov027_020d1e70(void);
 s32 func_ov027_020d52f0(void);
 s32 func_ov027_020d1e48(void);
@@ -37,8 +37,8 @@ void func_ov027_020d53b8(struct Unkov027_020d1f44B *a0) {
     RTCDate v1;
     RTCTime v2;
 
-    func_020808dc(&v1);
-    func_02080988(&v2);
+    RTC_GetDate(&v1);
+    RTC_GetTime(&v2);
     a0->mUnk_00 =
         (((((((((u32) v1.month + ((u64) (u32) v1.year << 4)) << 5) + (u32) v1.day) << 5) + v2.mHour) << 6) + v2.mMinute)
          << 6) +

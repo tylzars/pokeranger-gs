@@ -10,4 +10,4 @@ struct Unk020aa272 {
     /* 06 */ u16 mUnk_06;
 };
 
-extern UnkStruct_02001c9c data_020aa19c;
+extern UnkStruct_02001c9c gGameData;

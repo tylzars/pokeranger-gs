@@ -5,7 +5,7 @@
 #include "ov004/code_02276410.h"
 #include "main/code_020620e8.h"
 
-MissionDownloadFlags data_ov027_020eadd8;
+MissionDownloadFlags gMissionDownloadFlags;
 
 s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
     if (mUnk_8d4 != 0) {
@@ -20,16 +20,16 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 23:
             mUnk_8b4 = 0;
             mUnk_8b2 = 23;
-            data_ov027_020eadd8.mError = 0;
-            data_ov027_020eadd8.mRequestDone = 0;
-            if (!func_ov004_02276410()) {
+            gMissionDownloadFlags.mError = 0;
+            gMissionDownloadFlags.mRequestDone = 0;
+            if (!StartDownloadAuth()) {
                 return 8;
             }
             mUnk_8b0 = 24;
             mUnk_8c4 = 7200;
             break;
         case 24:
-            switch (func_ov004_022764d4()) {
+            switch (UpdateDownloadAuth()) {
                 case 2:
                     return 3;
                 case 3:
@@ -40,21 +40,21 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             break;
         case 0:
-            data_ov027_020eadd8.mError = 0;
-            data_ov027_020eadd8.mRequestDone = 0;
-            if (!(BOOL) func_ov004_022768f0((s32(*)()) func_ov027_020e9d28, (s32) "B3RE", (s32) "wTsHgjBDqKmdyNhW")) {
+            gMissionDownloadFlags.mError = 0;
+            gMissionDownloadFlags.mRequestDone = 0;
+            if (!(BOOL) StartDownload((s32(*)()) MissionDownloadCallback, (s32) "B3RE", (s32) "wTsHgjBDqKmdyNhW")) {
                 return 8;
             }
             mUnk_8b0 = 1;
             break;
         case 1:
-            if (func_ov004_02276300() != 0) {
+            if (ReportIfDisconnected() != 0) {
                 return 8;
             }
-            if (func_ov027_020e9d58() == 0) {
+            if (IsDownloadRequestDone() == 0) {
                 break;
             }
-            if (data_ov027_020eadd8.mError == 1) {
+            if (gMissionDownloadFlags.mError == 1) {
                 return 8;
             }
         case 2:
@@ -62,25 +62,25 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             mUnk_8b2 = 2;
             mUnk_8b0 = 3;
         case 3:
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
-            func_ov027_020e9d68();
-            data_ov027_020eadd8.mError = 0;
-            data_ov027_020eadd8.mRequestDone = 0;
-            if (!(BOOL) func_ov004_02276a88((struct Unkov004_022f29a8 *) &mUnk_8ac)) {
+            ClearAttrs();
+            gMissionDownloadFlags.mError = 0;
+            gMissionDownloadFlags.mRequestDone = 0;
+            if (!(BOOL) RequestDownloadFileCount((struct Unkov004_022f29a8 *) &mUnk_8ac)) {
                 return 8;
             }
             mUnk_8b0 = 4;
             break;
         case 4:
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
-            if (func_ov027_020e9d58() == 0) {
+            if (IsDownloadRequestDone() == 0) {
                 break;
             }
-            if (data_ov027_020eadd8.mError == 1) {
+            if (gMissionDownloadFlags.mError == 1) {
                 return 8;
             }
             if (mUnk_8ac == 0) {
@@ -88,12 +88,12 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             mUnk_8b0 = 5;
         case 5:
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
-            data_ov027_020eadd8.mError = 0;
-            data_ov027_020eadd8.mRequestDone = 0;
-            if (!func_ov004_02276aac(mUnk_0c, 0, 12)) {
+            gMissionDownloadFlags.mError = 0;
+            gMissionDownloadFlags.mRequestDone = 0;
+            if (!RequestDownloadFileList(mUnk_0c, 0, 12)) {
                 return 8;
             }
             mUnk_8b0 = 6;
@@ -102,13 +102,13 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             BOOL k;
             char v[40];
 
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
-            if (func_ov027_020e9d58() == 0) {
+            if (IsDownloadRequestDone() == 0) {
                 break;
             }
-            if (data_ov027_020eadd8.mError == 1) {
+            if (gMissionDownloadFlags.mError == 1) {
                 return 8;
             }
             if (mUnk_8ac == 0 || mUnk_8ac > 12) {
@@ -129,7 +129,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 if (n > 0) {
                     p = mUnk_0c;
                     do {
-                        if (func_020909b8(v, p->mUnk_00) == 0) {
+                        if (strcmp(v, p->mUnk_00) == 0) {
                             mUnk_87c[j] = i;
                             break;
                         }
@@ -158,7 +158,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 8: {
             s32 i;
 
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
             if (mUnk_8f4 != 0) {
@@ -182,7 +182,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             mUnk_8b0 = 10;
         }
         case 10:
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
             if (mUnk_8bc != NULL) {
@@ -193,8 +193,8 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             if (mUnk_8bc == NULL) {
                 return 8;
             }
-            data_ov027_020eadd8.mError = 0;
-            data_ov027_020eadd8.mRequestDone = 0;
+            gMissionDownloadFlags.mError = 0;
+            gMissionDownloadFlags.mRequestDone = 0;
             if (!(BOOL) func_ov004_02276af4((s8 *) &mUnk_0c[mUnk_8b8], (u8 *) mUnk_8bc, mUnk_0c[mUnk_8b8].mUnk_ac)) {
                 return 8;
             }
@@ -206,7 +206,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             mUnk_8b0 = 12;
             mUnk_8b2 = 11;
         case 12:
-            if (func_ov027_020e9dc4()) {
+            if (HasError()) {
                 return 8;
             }
             if (mUnk_8f4 != 0) {
@@ -216,11 +216,11 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 mUnk_8d8 = 0;
                 return 5;
             }
-            if (data_ov027_020eadd8.mRequestDone == 0) {
+            if (gMissionDownloadFlags.mRequestDone == 0) {
                 s32 v0;
                 s32 v1;
 
-                if ((BOOL) func_ov004_02276b2c((s32) &v0, (s32) &v1) == TRUE && mUnk_8d0 != v0) {
+                if ((BOOL) GetDownloadProgress((s32) &v0, (s32) &v1) == TRUE && mUnk_8d0 != v0) {
                     mUnk_8d0 = v0;
                     mUnk_8cc = 0;
                 } else {
@@ -245,14 +245,14 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             if (mUnk_8c0 <= 0) {
                 mUnk_8b0 = 16;
                 mUnk_8c0 = 120;
-                data_ov027_020eadd8.mEndDone = 0;
-                if (!(BOOL) func_ov004_02276a08((s32(*)(...)) func_ov027_020e9d44)) {
-                    data_ov027_020eadd8.mEndDone = 1;
+                gMissionDownloadFlags.mEndDone = 0;
+                if (!(BOOL) EndDownload((s32(*)(...)) MissionDownloadEndCallback)) {
+                    gMissionDownloadFlags.mEndDone = 1;
                 }
             }
             break;
         case 16:
-            if (data_ov027_020eadd8.mEndDone == 0) {
+            if (gMissionDownloadFlags.mEndDone == 0) {
                 break;
             }
             if (mUnk_8c0 > 0) {
@@ -320,12 +320,12 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             mUnk_8f0->func_ov027_020db608(70, 0);
             return 0;
         case 22:
-            if (func_ov027_020e9d58() != 0) {
+            if (IsDownloadRequestDone() != 0) {
                 return 2;
             }
             break;
         case 9:
-            return func_ov027_020e9dc4() ? 8 : 6;
+            return HasError() ? 8 : 6;
     }
-    return data_ov027_020eadd8.mError == 1 ? 8 : 3;
+    return gMissionDownloadFlags.mError == 1 ? 8 : 3;
 }

@@ -31,14 +31,14 @@ struct Unk0207638cB {
 extern "C" {
 #endif
 
-void func_0207638c(const void *a0, u32 a1, u32 a2);
-void func_020763f8(void);
-void func_0207643c(void);
-void func_020764cc(const void *a0, u32 a1);
-void func_02076534(const void *a0, u32 a1);
-void func_020765a0(void);
-void func_020765e4(struct Unk0207638cB *a0, void *a1, s32 a2);
-s32 func_02076604(struct Unk0207638cB *a0);
+void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2);
+void GX_EndLoadTexPltt(void);
+void GX_BeginLoadClearImage(void);
+void GX_LoadClearImageColor(const void *a0, u32 a1);
+void GX_LoadClearImageDepth(const void *a0, u32 a1);
+void GX_EndLoadClearImage(void);
+void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2);
+s32 FinishCommandList(struct Unk0207638cB *a0);
 
 #ifdef __cplusplus
 }

@@ -10,7 +10,7 @@
 #include "code_02075988.h"
 #include "types.h"
 
-void func_ov004_0228b650(void);
+void StartRecordSavedFadeIn(void);
 void LoadHlSetScr(void);
 void LoadRecordSavedFilesAndSetBgCnt(void);
 void WriteApWorkCopy(void);
@@ -19,68 +19,68 @@ void SetupRecordSaved(void) {
     LoadRecordSavedFilesAndSetBgCnt();
     LoadHlSetScr();
     WriteApWorkCopy();
-    func_ov004_02281b5c(func_ov004_0228b650);
+    SetUpdateFunction(StartRecordSavedFadeIn);
 }
 
 void LoadRecordSavedFilesAndSetBgCnt(void) {
-    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    LoadFileToVram("char/xb4None.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4None.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228b650(void) {
+void StartRecordSavedFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x14, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x14);
-    func_ov004_02281b5c(func_ov004_0228b6a4);
+    SetUpdateFunction(UpdateRecordSavedFadeIn);
 }
 
-void func_ov004_0228b6a4(void) {
+void UpdateRecordSavedFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_022921c8(0x44, 5, 1, -1, 0);
-    func_ov004_02281b5c(UpdateRecordSaved);
+    CreateMessageBox(0x44, 5, 1, -1, 0);
+    SetUpdateFunction(UpdateRecordSaved);
 }
 
-BOOL func_ov004_0229254c(void);
-void func_ov004_0228b71c(void);
+BOOL IsMessageBoxOpen(void);
+void UpdateRecordSavedInputNop(void);
 void StartRecordSavedFadeOut(void);
-void func_ov004_0228b720(void);
+void UpdateRecordSavedNop(void);
 
 void UpdateRecordSaved(void) {
     int messageOpen;
-    func_ov004_0228b71c();
-    func_ov004_0228b720();
-    messageOpen = func_ov004_0229254c();
+    UpdateRecordSavedInputNop();
+    UpdateRecordSavedNop();
+    messageOpen = IsMessageBoxOpen();
     if (messageOpen == 0) {
-        func_ov004_02281b5c(StartRecordSavedFadeOut);
+        SetUpdateFunction(StartRecordSavedFadeOut);
     }
 }
 
-void func_ov004_0228b71c(void) {}
+void UpdateRecordSavedInputNop(void) {}
 
-void func_ov004_0228b720(void) {}
+void UpdateRecordSavedNop(void) {}
 
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b6c(u32 first, u32 second);
+void SetPrimaryMenuPair(u32 first, u32 second);
 BOOL HideSubScreenMessage(void);
-void func_ov004_0228cba4(void);
+void CreateAp(void);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 
 void StartRecordSavedFadeOut(void) {
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x14, 8);
-    func_ov004_02281b5c(UpdateRecordSavedRelease);
+    SetUpdateFunction(UpdateRecordSavedRelease);
 }
 
 void UpdateRecordSavedRelease(void) {
@@ -90,7 +90,7 @@ void UpdateRecordSavedRelease(void) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x14);
-        func_ov004_02281b6c(2, 1);
-        func_ov004_02281b5c(func_ov004_0228cba4);
+        SetPrimaryMenuPair(2, 1);
+        SetUpdateFunction(CreateAp);
     }
 }

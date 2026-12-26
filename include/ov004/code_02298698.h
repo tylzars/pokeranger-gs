@@ -25,13 +25,13 @@ typedef struct Unkov004_022f1b2c {
     /* 20 */ s32 mUnk_20;
 } Unkov004_022f1b2c;
 
-extern struct Unkov004_022f1b2c data_ov004_022f1b2c;
+extern struct Unkov004_022f1b2c gHttpClientInitialized;
 
-TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
-void func_ov004_02298954(TaskEntry *a0, TaskCallback a1);
-void func_ov004_0229895c(u32 a0, TaskEntry *a1);
-void func_ov004_0229897c(s32 a0, TaskEntry *a1);
-void func_ov004_022989cc(s32 a0, s32 a1);
+TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void SetTaskCallback(TaskEntry *a0, TaskCallback a1);
+void RequestTaskRemoval(u32 a0, TaskEntry *a1);
+void RemoveTaskEntryWrapper(s32 a0, TaskEntry *a1);
+void SetTaskListEnabled(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }
@@ -55,16 +55,16 @@ typedef struct TaskList {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022aff18[];
-extern struct TaskList *data_ov004_022f1b28;
-void func_ov004_02298698(void);
-void func_ov004_022986a8(void);
-struct Unkov004_022f1998_4 *func_ov004_022987bc(void);
-void func_ov004_02298804(int a0);
-TaskEntry *func_ov004_022988c8(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4);
-void func_ov004_02298988(s32 a0, TaskEntry *a1);
-s32 func_ov004_022989e4(void *a0);
-s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2);
+extern const u8 gTaskListCapacities[];
+extern struct TaskList *gTaskLists;
+void SendLedPatternOn(void);
+void InitTasks(void);
+struct Unkov004_022f1998_4 *ReleaseTasks(void);
+void RunTasksAndRemoveRequested(int a0);
+TaskEntry *AddTaskEx(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4);
+void RemoveTaskEntry(s32 a0, TaskEntry *a1);
+s32 DWC_Init(void *a0);
+s32 InitHttpClient(s32 (*a0)(), s32 (*a1)(), s32 a2);
 
 #ifdef __cplusplus
 }

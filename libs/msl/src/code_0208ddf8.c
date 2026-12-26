@@ -3,9 +3,9 @@
 #include "code_0208e190.h"
 #include "code_0208e2f0.h"
 
-int func_0209106c(FILE *a0, int a1);
+int fwide(FILE *a0, int a1);
 
-u32 func_0208ddf8(const char *a0, u32 a1, u32 a2, FILE *a3) {
+u32 FwriteBody(const char *a0, u32 a1, u32 a2, FILE *a3) {
     u8 *v1;
     u32 v2;
     u32 v3;
@@ -24,8 +24,8 @@ u32 func_0208ddf8(const char *a0, u32 a1, u32 a2, FILE *a3) {
 
     v1 = (u8 *) a0;
     v2 = a1;
-    if (func_0209106c(a3, 0) == 0) {
-        func_0209106c(a3, -1);
+    if (fwide(a3, 0) == 0) {
+        fwide(a3, -1);
     }
     v3 = v2 * a2;
     if (v3 == 0 || a3->mFailed != 0 || a3->mKind == 0) {

@@ -1,7 +1,7 @@
 #include "code_0226e114.h"
 #include "code_02078944.h"
 
-u8 func_ov004_0226d9f0(u32 type);
+u8 DWCi_AC_MakeSearchList(u32 type);
 extern const u8 WCM_Bssid_Any[];
 u32 NextSearchCheck(ACWORK *work, u32 phase);
 extern const u8 WCM_Essid_Any[];
@@ -30,7 +30,7 @@ u32 SearchAround(ACWORK *work) {
 u32 SearchAround2ndLap(ACWORK *work) {
     work->mCount = 0;
     work->mAroundCount = work->mAroundCount + 1;
-    func_ov004_0226d9f0(AC_SEARCH_LIST_AROUND);
+    DWCi_AC_MakeSearchList(AC_SEARCH_LIST_AROUND);
     work->mSearchChannel = 1;
     return AC_PHASE_SEARCH_AROUND;
 }

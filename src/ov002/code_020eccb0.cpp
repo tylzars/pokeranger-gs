@@ -31,7 +31,7 @@ void func_ov002_020eccb0(void **a0) {
     if (v1 == 0) {
         return;
     }
-    func_020011b4(v1);
+    FreeArray(v1);
     *a0 = 0;
 }
 
@@ -100,7 +100,7 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8c
     struct Unkov002_020ecd9cX *v14;
 
     v1 = a0;
-    v2 = (struct Unkov002_020ecd9cW *) data_020aa0f4.func_0200148c();
+    v2 = (struct Unkov002_020ecd9cW *) gChapterProgress.func_0200148c();
     v3 = v2->mUnk_06 & 0x2fff;
     v7 = v2->mUnk_04 & 0x2fff;
     v8 = v2->mUnk_08 & 0x2fff;

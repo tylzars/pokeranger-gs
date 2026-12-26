@@ -10,22 +10,22 @@
 u8 gRandomByteStateMixed;
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
-u8 *func_ov004_022a3798(u32 *length, CPSSoc *socket);
-void func_ov004_022a60f4(struct HttpsState *a0, u8 *a1);
-void func_ov004_022a3878(u32 length, CPSSoc *socket);
-void func_ov004_022a6760(struct HttpsState *a0, u8 *a1);
-void func_ov004_022a6954(struct HttpsState *a0, u8 *a1);
-void func_ov004_022a61bc(struct HttpsState *a0, u8 *a1);
-void func_ov004_022a5d60(HttpsState *a0, u8 *a1);
-void func_ov004_022a5f84(HttpsState *a0, u8 *a1);
-s32 func_ov004_022a6a50(struct HttpsState *a0, u8 *a1);
+u8 *CPSi_TcpReadRaw(u32 *length, CPSSoc *socket);
+void ParseOfferMessageWithThreeByteValues(struct HttpsState *a0, u8 *a1);
+void CPSi_SocConsumeRaw(u32 length, CPSSoc *socket);
+void rcv_client_key_exchange(struct HttpsState *a0, u8 *a1);
+void CheckMessageDigestsAndSetState(struct HttpsState *a0, u8 *a1);
+void ParseOfferMessage(struct HttpsState *a0, u8 *a1);
+void ParseAndCheckItemListMessage(HttpsState *a0, u8 *a1);
+void ParseAnswerMessage(HttpsState *a0, u8 *a1);
+s32 XorReceivedRecordWithKeyStreamAndCheckDigest(struct HttpsState *a0, u8 *a1);
 
-void func_ov004_022a6ef0(HttpsState *a0, u8 *a1, s32 a2) {
+void UpdateMessageHashes(HttpsState *a0, u8 *a1, s32 a2) {
     CPSi_sha1_calc(&a0->mMessageHash20, a1, a2);
     CPSi_md5_calc(&a0->mMessageHash16, a1, a2);
 }
 
-void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
+void ProcessHttpsRecord(HttpsState *a0, u8 *a1) {
     u8 *v1 = a1;
     u8 *v3;
     u32 v2;
@@ -40,7 +40,7 @@ void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
     v2 = ((v1[3] << 8) + v1[4]) + 5;
     v4 = v1[0];
     if (((u8) (a0->mSetupState + 0xf9) <= 1 && v4 != 0x15) || (v4 == 0x15 && v2 > 7)) {
-        v2 = func_ov004_022a6a50(a0, v1);
+        v2 = XorReceivedRecordWithKeyStreamAndCheckDigest(a0, v1);
         if (a0->mSetupState == 9) {
             data_ov004_022f2cbc(v1);
             return;
@@ -70,17 +70,17 @@ void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
                 switch (v5) {
                     case 1:
                         if (a0->mReceivesOfferRecord != 0 && a0->mSetupState == 0) {
-                            func_ov004_022a61bc(a0, v3);
+                            ParseOfferMessage(a0, v3);
                         }
                         break;
                     case 0x10:
-                        func_ov004_022a6760(a0, v3);
+                        rcv_client_key_exchange(a0, v3);
                         break;
                     case 2:
-                        func_ov004_022a5f84(a0, v3);
+                        ParseAnswerMessage(a0, v3);
                         break;
                     case 0xb:
-                        func_ov004_022a5d60(a0, v3);
+                        ParseAndCheckItemListMessage(a0, v3);
                         a0->mDatesSeen = 0;
                         break;
                     case 0xd:
@@ -90,13 +90,13 @@ void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
                         a0->mSetupState = 4;
                         break;
                     case 0x14:
-                        func_ov004_022a6954(a0, v3);
+                        CheckMessageDigestsAndSetState(a0, v3);
                         break;
                     default:
                         a0->mSetupState = 9;
                         break;
                 }
-                func_ov004_022a6ef0(a0, v3 - 4, v6 + 4);
+                UpdateMessageHashes(a0, v3 - 4, v6 + 4);
                 v3 += v6;
                 v2 -= v6 + 4;
                 if (v2 == 0) {
@@ -117,14 +117,14 @@ void func_ov004_022a6f1c(HttpsState *a0, u8 *a1) {
     data_ov004_022f2cbc(v1);
 }
 
-u8 func_ov004_022a719c(CPSSoc *a0) {
+u8 ReadHttpsRecordAndSetState(CPSSoc *a0) {
     HttpsState *v1 = a0->mHttpsState;
     u32 v2;
     u8 *v3;
     u8 *v4;
 
     do {
-        v3 = func_ov004_022a3798(&v2, a0);
+        v3 = CPSi_TcpReadRaw(&v2, a0);
         if (v2 == 0) {
             v1->mSetupState = 9;
             return v1->mSetupState;
@@ -133,18 +133,18 @@ u8 func_ov004_022a719c(CPSSoc *a0) {
     if (v3[0] == 0x80) {
         if (v1->mReceivesOfferRecord != 0 && v1->mSetupState == 0) {
             v2 = v3[1];
-            func_ov004_022a3878(2, a0);
+            CPSi_SocConsumeRaw(2, a0);
             v4 = data_ov004_022f2c90(v2);
             if (v4 == NULL) {
                 v1->mSetupState = 9;
                 return v1->mSetupState;
             }
             if (ReadExactReceivedBytes(v4, v2, a0) == 0 && v4[0] == 1) {
-                func_ov004_022a60f4(v1, v4 + 1);
+                ParseOfferMessageWithThreeByteValues(v1, v4 + 1);
             } else {
                 v1->mSetupState = 9;
             }
-            func_ov004_022a6ef0(v1, v4, v2);
+            UpdateMessageHashes(v1, v4, v2);
             data_ov004_022f2cbc(v4);
         } else {
             v1->mSetupState = 9;
@@ -165,12 +165,12 @@ u8 func_ov004_022a719c(CPSSoc *a0) {
             v1->mSetupState = 9;
             return v1->mSetupState;
         }
-        func_ov004_022a6f1c(v1, v4);
+        ProcessHttpsRecord(v1, v4);
     }
     return v1->mSetupState;
 }
 
-void func_ov004_022a733c(u8 *a0, s32 a1) {
+void FillNonzeroRandomBytes(u8 *a0, s32 a1) {
     u8 b4[20];
     Hash20Context b24;
     u32 b0;

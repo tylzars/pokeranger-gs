@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_02083a6c(void);
+s32 GetCardCommandType(void);
 
 #ifdef __cplusplus
 }

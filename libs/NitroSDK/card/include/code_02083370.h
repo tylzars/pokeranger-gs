@@ -86,7 +86,7 @@ void CARD_UnlockRom(u16 lockId);
 extern "C" {
 #endif
 
-void func_020833d8(s32 a0);
+void CARD_LockBackup(s32 a0);
 
 #ifdef __cplusplus
 }

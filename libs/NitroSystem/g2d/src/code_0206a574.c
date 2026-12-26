@@ -6,16 +6,16 @@
 #include "code_0206a564.h"
 #include "code_0206a6c8.h"
 
-void func_0206a438(struct NNSG2dAnimController *a0);
-void *func_0206a278(struct NNSG2dAnimController *a0);
+void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0);
+void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0);
 
-void func_0206a574(NNSG2dSRTControl *a0) {
+void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *a0) {
     MIi_CpuClear16(0, &a0->mScaleX, 0x18);
     a0->mScaleX = 0x1000;
     a0->mScaleY = 0x1000;
 }
 
-void func_0206a59c(struct NNSG2dCellAnimation *a0) {
+void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
     union Unk0206a574C *v1;
     NNSG2dCellDataBank *v2;
     s32 v3;
@@ -26,12 +26,12 @@ void func_0206a59c(struct NNSG2dCellAnimation *a0) {
     if (a0->mAnimCtrl.mShownFrame->mFrames == 0) {
         return;
     }
-    func_0206a278(&a0->mAnimCtrl);
-    v1 = func_0206a278(&a0->mAnimCtrl);
+    NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
+    v1 = NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
     v2 = a0->mPCellDataBank;
     a0->mPCurrentCell = NNS_G2dGetCellDataByIdx(v2, v1->mUnk_00.mIndex);
     v3 = a0->mAnimCtrl.mPAnimSequence->mAnimType & 0xff;
-    func_0206a564((struct Unk0206a524_2 *) &a0->mSrtCtrl, 1);
+    NNSi_G2dSrtcInitControl((struct Unk0206a524_2 *) &a0->mSrtCtrl, 1);
     if (v3 != 0) {
         if (v3 == 2) {
             NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mUnk_00_t.mUnk_04, v1->mUnk_00_t.mUnk_06);
@@ -46,7 +46,7 @@ void func_0206a59c(struct NNSG2dCellAnimation *a0) {
     if (v5 == 0) {
         return;
     }
-    v5 = func_0206a59c_inline(a0);
+    v5 = ApplyCurrentAnimResult__inline(a0);
     if (v5 == 0) {
         return;
     }
@@ -54,10 +54,10 @@ void func_0206a59c(struct NNSG2dCellAnimation *a0) {
     NNS_G2dSetCellTransferStateRequested(a0->mCellTransferStateHandle, v7->mSrcDataOffset, v7->mSzByte);
 }
 
-void func_0206a68c(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2) {
+void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2) {
     a0->mPCellDataBank = a2;
     a0->mCellTransferStateHandle = -1;
-    func_0206a564((struct Unk0206a524_2 *) &a0->mSrtCtrl, 1);
-    func_0206a438(&a0->mAnimCtrl);
-    func_0206a6c8(a0, a1);
+    NNSi_G2dSrtcInitControl((struct Unk0206a524_2 *) &a0->mSrtCtrl, 1);
+    NNS_G2dInitAnimCtrl(&a0->mAnimCtrl);
+    NNS_G2dSetCellAnimationSequence(a0, a1);
 }

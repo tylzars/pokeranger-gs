@@ -113,7 +113,7 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 CFieldTargetClearState::func_ov002_020df634(s32 a1) {
-    return (s8) (MATH_Rand16_i(&data_020c20bc, a1) - a1 / 2);
+    return (s8) (MATH_Rand16_i(&gRandContext, a1) - a1 / 2);
 }
 
 CFieldTargetClearState::~CFieldTargetClearState() {}

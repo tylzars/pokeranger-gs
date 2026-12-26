@@ -26,14 +26,14 @@ typedef struct Unkov004_0229c4e8Z {
 extern "C" {
 #endif
 
-s32 func_ov004_0229b970(s8 *a0);
-s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1);
-s32 func_ov004_0229bb50(s8 *a0, s32 a1);
-s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1);
+s32 GetUrlEncodedLength(s8 *a0);
+s32 EncodeUrlChar(struct Unkov004_0229b9d8 *a0, s32 a1);
+s32 ReadDecimalNumber(s8 *a0, s32 a1);
+s32 WriteDecimalNumber(struct Unkov004_0229c4e8Z *a0, s32 a1);
 
-s32 func_ov004_0229ba68(char *a0, s32 a1);
-s32 func_ov004_0229bca4(char *a0, char *a1);
-s32 func_ov004_0229bd28(char *a0, s32 a1);
+s32 ReadHexNumber(char *a0, s32 a1);
+s32 CompareHttpFieldName(char *a0, char *a1);
+s32 ReadDecimalIgnoringOthers(char *a0, s32 a1);
 
 #ifdef __cplusplus
 }

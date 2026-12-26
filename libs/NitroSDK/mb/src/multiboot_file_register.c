@@ -1,6 +1,6 @@
 #include "multiboot_file_register.h"
 
-void func_020793c0(void);
+void OS_Terminate(void);
 
 void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 outOfBounds;
@@ -18,7 +18,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInf
                 range->mTarget &= ~1;
                 return;
             }
-            func_020793c0();
+            OS_Terminate();
             return;
         case MULTIBOOT_SEGMENT_SUB_RAM:
             outOfBounds = 0;
@@ -43,7 +43,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, const u32 *kindWord, MbSegmentInf
                 outOfBounds = 1;
             }
             if (outOfBounds == 1) {
-                func_020793c0();
+                OS_Terminate();
             }
             range->mSize = pair[1];
             range->mLoadAddr = pair[0];

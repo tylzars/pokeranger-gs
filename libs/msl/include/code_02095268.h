@@ -13,7 +13,7 @@ struct Unk02095268 {
 extern "C" {
 #endif
 
-s32 func_02095268(void);
+s32 CallTerminateHandler(void);
 
 #ifdef __cplusplus
 }

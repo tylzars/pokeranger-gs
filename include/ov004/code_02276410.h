@@ -26,24 +26,24 @@ typedef struct DownloadAuthWork {
     /* 1c5c */ u8 pad_1c5c[0x1c4];
 } DownloadAuthWork;
 
-extern struct DownloadAuthWork *data_ov004_022ef478;
-extern struct Unkov004_022ef47c *data_ov004_022ef47c;
-s32 func_ov004_02275a0c(void);
+extern struct DownloadAuthWork *gDownloadAuthWork;
+extern struct Unkov004_022ef47c *gDownloadWork;
+s32 DWCi_IsError(void);
 
-s32 func_ov004_02276410(void);
-s32 func_ov004_022764d4(void);
-void *func_ov004_022765cc(s32 a0, s32 a1);
-void func_ov004_022765e4(struct Unkov004_022ef47c *a0);
-void func_ov004_022765fc(s32 a0, s32 a1, s32 a2);
-void func_ov004_022766f4(void);
-void func_ov004_02276738(void);
-s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2);
-s32 func_ov004_02276a08(s32 (*a0)(...));
-s32 func_ov004_02276a54(u8 *a0, u8 *a1, u8 *a2);
-s32 func_ov004_02276a88(struct Unkov004_022f29a8 *a0);
-s32 func_ov004_02276aac(void *a0, s32 a1, s32 a2);
+s32 StartDownloadAuth(void);
+s32 UpdateDownloadAuth(void);
+void *DownloadAlloc(s32 a0, s32 a1);
+void DownloadFree(struct Unkov004_022ef47c *a0);
+void ReportDownloadResult(s32 a0, s32 a1, s32 a2);
+void ReleaseDownloadWork(void);
+void DownloadThreadMain(void);
+s32 StartDownload(s32 (*a0)(), s32 a1, s32 a2);
+s32 EndDownload(s32 (*a0)(...));
+s32 SetDownloadAttrs(u8 *a0, u8 *a1, u8 *a2);
+s32 RequestDownloadFileCount(struct Unkov004_022f29a8 *a0);
+s32 RequestDownloadFileList(void *a0, s32 a1, s32 a2);
 s32 func_ov004_02276af4(s8 *a0, u8 *a1, s32 a2);
-s32 func_ov004_02276b2c(s32 a0, s32 a1);
+s32 GetDownloadProgress(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }

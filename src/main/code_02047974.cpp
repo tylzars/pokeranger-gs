@@ -175,7 +175,7 @@ void CCommuWirelessScene::func_02047974() {
                     func_02047974_inline9(&p->mUnk_28_K.mUnk_0a, 7, data_020b874c.mUnk_1180[m] & 1);
                     p->mUnk_28_K.mUnk_2c = data_020b874c.mUnk_10a0[m].mUnk_00;
                     p->mUnk_28_K.mUnk_0b = data_020b874c.mUnk_10a0[m].mUnk_02;
-                    func_0208cf44(p->mUnk_28_K.mUnk_0c, data_020b99f8->func_020445fc(m));
+                    CopyString(p->mUnk_28_K.mUnk_0c, data_020b99f8->func_020445fc(m));
                     if (mUnk_340 == 0) {
                         p->mUnk_28_K.mUnk_2e.mUnk_00 = (p->mUnk_28_K.mUnk_2e.mUnk_00 & 0x80) | 2;
                     } else {

@@ -30,10 +30,10 @@ struct Unk02094a24Z {
 extern "C" {
 #endif
 
-struct CatchRecord *func_020948d0(ThrowState *a0, UnwindInfo *a1);
-s32 func_02094a24(u8 *a0, struct ExceptionSpec *a1);
-void func_02094aa8(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3);
-u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2);
+struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1);
+s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1);
+void EnterUnexpectedBlock(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3);
+u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2);
 
 #ifdef __cplusplus
 }

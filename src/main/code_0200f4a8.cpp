@@ -48,7 +48,7 @@ CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s
             s32 *l = (s32 *) func_0201025c(a1, b + i);
             if (l != 0) {
                 func_0200edb8(a0, l, (struct Unk0200bb78 **) g);
-                func_02069f08(g, &q);
+                UnpackCellBankFile(g, &q);
                 e[k] = q;
                 f[k] = 0;
                 s32 m = a6[c[i].mUnk_04];

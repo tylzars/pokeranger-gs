@@ -28,10 +28,10 @@ typedef struct Unkov004_0229c2d4Z {
     /* 30 */ s32 mUnk_30;
 } Unkov004_0229c2d4Z;
 
-extern u8 data_ov004_022f29b4[];
-extern u8 data_ov004_022f29c8[];
+extern u8 gDownloadEncodedMacAddress[];
+extern u8 gDownloadEncodedApInfo[];
 
-s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
+s32 EncodeDownloadApInfo(struct Unkov004_022f29a8 *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
@@ -42,7 +42,7 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
         if (v6 >= 0 && v6 < 0xa) {
             b0.mUnk_00[1] = v6 + 0x30;
         } else if (v6 >= 0xa && v6 < 0x64) {
-            func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) &b0, v6);
+            WriteDownloadDecimal((struct Unkov004_0229c4e8Z *) &b0, v6);
         }
         v7 = data_ov004_022f2a20.mUnk_00;
         if (v7 == 4 || v7 == 8) {
@@ -50,35 +50,35 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
             if (v8 >= 0 && v8 < 0xa) {
                 b0.mUnk_00[3] = v8 + 0x30;
             }
-            func_ov004_0229d794((u8 *) &b0.mUnk_00[4], data_ov004_022f2a20.mUnk_08, 9);
+            CopyDownloadData((u8 *) &b0.mUnk_00[4], data_ov004_022f2a20.mUnk_08, 9);
         }
-        func_ov004_0229c068(a0, &b0, 0xd);
+        EncodeDownloadBase64(a0, &b0, 0xd);
         return 1;
     }
     return 0;
 }
 
-s32 func_ov004_0229c5e8(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *a1) {
+s32 EncodeDownloadUserAndRhGameCode(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *a1) {
     u64 v1;
     DWCWiFiInfo b16;
     u8 b0[16];
 
-    func_ov004_0229d780((struct Unkov004_0229c5e8Z *) &b16, sizeof(DWCWiFiInfo));
+    ClearDownloadMemory((struct Unkov004_0229c5e8Z *) &b16, sizeof(DWCWiFiInfo));
     DWCi_BM_GetWiFiInfo(&b16);
     v1 = b16.mAttestedUserId;
     if (v1 == 0) {
         return 0;
     }
-    if (func_ov004_0229d7c4(b0, v1, 0xd) < 0) {
+    if (WriteDecimalU64(b0, v1, 0xd) < 0) {
         return 0;
     }
-    func_ov004_0229c068(a1, b0, 0xd);
-    func_ov004_0229c068(a0, (void *) 0x27ffe0c, 4);
+    EncodeDownloadBase64(a1, b0, 0xd);
+    EncodeDownloadBase64(a0, (void *) 0x27ffe0c, 4);
     return 1;
 }
 
-void func_ov004_0229c674(u8 *a0) {
-    func_02076f0c(a0, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
+void WriteDownloadUserAgent(u8 *a0) {
+    OS_SNPrintf(a0, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
 }
 
 typedef struct Unkov004_0229c698_2 {
@@ -93,4 +93,4 @@ typedef struct Unkov004_0229c698_2 {
     /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698_2;
 
-extern s32 data_ov004_022f2998;
+extern s32 gDownloadHttpId;

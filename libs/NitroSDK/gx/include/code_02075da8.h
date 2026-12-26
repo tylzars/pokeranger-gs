@@ -20,12 +20,12 @@ struct Unk02076130 {
 extern "C" {
 #endif
 
-void func_02075da8(void);
-void func_02075e48(const void *a0, u32 a1, u32 a2);
-void func_02075eb8(void);
-void func_02075f00(void);
-void func_02075f48(const void *a0, u32 a1, u32 a2);
-void func_02075fb4(void);
+void GX_BeginLoadBGExtPltt(void);
+void GX_LoadBGExtPltt(const void *a0, u32 a1, u32 a2);
+void GX_EndLoadBGExtPltt(void);
+void GX_BeginLoadOBJExtPltt(void);
+void GX_LoadOBJExtPltt(const void *a0, u32 a1, u32 a2);
+void GX_EndLoadOBJExtPltt(void);
 
 #ifdef __cplusplus
 }

@@ -21,26 +21,26 @@ extern "C" {
 #endif
 
 extern struct SOCLConfig *SOCLiConfigPtr;
-extern SOCLSocketParam data_ov004_022b3028;
+extern SOCLSocketParam gUdpSendSocketParam;
 
-void func_ov004_0229d6c8(void);
-void func_ov004_0229d6f4(OSMessageQueue *a0);
-void func_ov004_0229d708(struct Unkov004_022f29a8 *a0);
-s32 func_ov004_0229d768(s8 *a0);
-s32 func_ov004_0229d774(u8 *a0, u8 *a1, s32 a2);
-void func_ov004_0229d780(struct Unkov004_0229c5e8Z *a0, s32 a1);
-void func_ov004_0229d794(u8 *a0, u8 *a1, s32 a2);
-s32 func_ov004_0229d7ac(s8 *a0, s32 a1);
-s32 func_ov004_0229d7b8(struct Unkov004_0229c4e8Z *a0, s32 a1);
-s32 func_ov004_0229d7c4(u8 *a0, u64 a1, s32 a2);
+void ClearDownloadBusy(void);
+void SendDownloadDoneMessage(OSMessageQueue *a0);
+void EncodeDownloadMacAddress(struct Unkov004_022f29a8 *a0);
+s32 GetDownloadStringLength(s8 *a0);
+s32 CompareDownloadBytes(u8 *a0, u8 *a1, s32 a2);
+void ClearDownloadMemory(struct Unkov004_0229c5e8Z *a0, s32 a1);
+void CopyDownloadData(u8 *a0, u8 *a1, s32 a2);
+s32 ReadDownloadDecimal(s8 *a0, s32 a1);
+s32 WriteDownloadDecimal(struct Unkov004_0229c4e8Z *a0, s32 a1);
+s32 WriteDecimalU64(u8 *a0, u64 a1, s32 a2);
 extern const u64 data_ov004_022b0048[];
-s32 func_ov004_0229d89c(struct Unkov004_0229d89c *a0, u32 a1, s32 a2);
-s32 func_ov004_0229d8f4(SOCLConfig *a0);
-s32 func_ov004_0229d930(void);
-s32 func_ov004_0229d970(void);
-void func_ov004_0229dacc(void);
-void func_ov004_0229db38(void);
-s32 func_ov004_0229db50(void);
+s32 WriteHexDigits(struct Unkov004_0229d89c *a0, u32 a1, s32 a2);
+s32 SOCL_Startup(SOCLConfig *a0);
+s32 SOCLi_StartupSOCL(void);
+s32 SOCLi_StartupCPS(void);
+void SOCLi_SetMyIP(void);
+void SOCLi_DhcpTimeout(void);
+s32 SOCL_LinkIsOn(void);
 
 #ifdef __cplusplus
 }

@@ -93,7 +93,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     v4 = b12;
     v4[0] = v3;
     v4[1] = v3;
-    func_0207d6e4(&b632, p, 4);
+    FS_ReadFile(&b632, p, 4);
     v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
     func_0207a2f0((struct Unk0207a2f0_3 *) b92, (void *) v6, (struct Unk020aa2e0_3 *) b20[0]);
     readNext(&b632, b20, b12, v3, v12 - 4);
@@ -107,7 +107,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
             continue;
         }
         if (v11 == -1) {
-            func_020793c0();
+            OS_Terminate();
         }
         if (func_0207a570(b92, b20[v5], b12[v5]) != 0) {
             continue;
@@ -240,8 +240,8 @@ void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     v2 = a5;
     OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
     ((CDemoLargeBmpMap *) this)->func_ov028_020d5d20(sp4);
-    mUnk_e1f8 = data_020a9800(mUnk_e1e8, 0, 0);
-    v3 = data_020a9808(mUnk_e1ec, 0, 0);
+    mUnk_e1f8 = NNS_GfdDefaultFuncAllocTexVram(mUnk_e1e8, 0, 0);
+    v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_e1ec, 0, 0);
     mUnk_e1fc = v3;
     mUnk_e1e0 = (u16) mUnk_e1f8 << 3;
     mUnk_e1e4 = (u16) v3 << 3;
@@ -287,11 +287,11 @@ void CDemoLargeBmpMap::func_ov028_020d62ac() {
     mUnk_e1ec = 0;
     v2 = mUnk_e1f8;
     if (v2 != -1) {
-        data_020a9804(v2);
+        NNS_GfdDefaultFuncFreeTexVram(v2);
     }
     v3 = mUnk_e1fc;
     if (v3 != -1) {
-        data_020a980c(v3);
+        NNS_GfdDefaultFuncFreePlttVram(v3);
     }
     mUnk_e1f8 = -1;
     mUnk_e1fc = -1;
@@ -369,9 +369,9 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
         v10 = (s32) func_020010ec(v9, -4);
         func_ov028_020d776c(1, (void *) v10);
         DC_StoreRange((const void *) v10, v9);
-        func_02076358();
-        func_0207638c((const void *) (v10 + 0x10), mUnk_e1e4, mUnk_e1ec);
-        func_020763f8();
+        GX_BeginLoadTexPltt();
+        GX_LoadTexPltt((const void *) (v10 + 0x10), mUnk_e1e4, mUnk_e1ec);
+        GX_EndLoadTexPltt();
         if (v10 == 0) {
             return;
         }
@@ -380,9 +380,9 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     }
     data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
-    func_02076358();
-    func_0207638c((const u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_e1e4, mUnk_e1ec);
-    func_020763f8();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt((const u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_e1e4, mUnk_e1ec);
+    GX_EndLoadTexPltt();
     mUnk_0c.func_02002150();
 }
 

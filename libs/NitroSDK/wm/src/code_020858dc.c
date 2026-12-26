@@ -2,7 +2,7 @@
 
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WMCallback callback);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 void DC_StoreRange(const void *addr, u32 size);
 int WMi_CheckIdle(void);
@@ -88,7 +88,7 @@ int WMi_StartParentEx(WMCallback callback, BOOL powerSave) {
     if (result != 0) {
         return result;
     }
-    w = func_02084ab0();
+    w = GetSystemWork();
     w->mUnk_150 = 0;
     w->bitmap = 0;
     WMi_SetCallbackTable(8, callback);

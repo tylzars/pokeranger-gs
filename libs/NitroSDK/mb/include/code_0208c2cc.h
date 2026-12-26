@@ -11,7 +11,7 @@ typedef struct CTRDGState {
 extern "C" {
 #endif
 
-extern u32 data_020cf558;
+extern u32 gCtrdgEnabled;
 extern CTRDGState gCartridgeWork;
 
 void CTRDGi_InitCommon(void);

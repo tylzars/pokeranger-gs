@@ -112,10 +112,10 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
     if (a0 != NULL && a3 != NULL) {
         func_0200cdd8((struct Unk0200cdd8 *) a3);
         if (a1 == NULL) {
-            func_02074e1c(a3, 0, 0, 0, 0, 0, 0, 1, 0);
+            AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
         }
-        func_02074ddc(a3, 0, 0, 3, 0, 0x1f, 0);
-        func_02074cc8(a3, 0x7fff);
+        AddCommandListPolygonAttr(a3, 0, 0, 3, 0, 0x1f, 0);
+        AddCommandListColor(a3, 0x7fff);
         func_02013018_inline6(a3);
         if (a5 != NULL) {
             *a5 = (a3->mUnk_00 - a3->mUnk_08) / 4;
@@ -168,25 +168,27 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
                     addr = (oam.b.mUnk_04_0 + (oam.b.mUnk_04_10 << 10)) << 5;
                     addr += (u16) base << 3;
                 }
-                func_02074e1c(a3, a1->mUnk_04, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1, addr);
+                AddCommandListTexImage(a3, a1->mUnk_04, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1,
+                                       addr);
                 if (a2 != NULL) {
-                    func_02074e70(a3, (((oam.a.mUnk_04 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3), a1->mUnk_04);
+                    AddCommandListTexPalette(a3, (((oam.a.mUnk_04 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3),
+                                             a1->mUnk_04);
                 }
             }
-            func_02074ea8(a3, 1);
-            func_02074cec(a3, s0, t0);
+            AddCommandListBegin(a3, 1);
+            AddCommandListTexCoord(a3, s0, t0);
             if (i == 0) {
-                func_02074d30(a3, (s16) x, y, 0);
+                AddCommandListVertex(a3, (s16) x, y, 0);
             } else {
                 func_02074da0(a3, x - px, y - py, -0x1000 >> 12);
             }
-            func_02074cec(a3, s0, t1);
-            func_02074d6c(a3, x, y + h);
-            func_02074cec(a3, s1, t1);
-            func_02074d6c(a3, x + w, y + h);
-            func_02074cec(a3, s1, t0);
-            func_02074d6c(a3, x + w, y);
-            func_02074ecc(a3);
+            AddCommandListTexCoord(a3, s0, t1);
+            AddCommandListVertexXy(a3, x, y + h);
+            AddCommandListTexCoord(a3, s1, t1);
+            AddCommandListVertexXy(a3, x + w, y + h);
+            AddCommandListTexCoord(a3, s1, t0);
+            AddCommandListVertexXy(a3, x + w, y);
+            AddCommandListEnd(a3);
             func_02013018_inline6(a3);
             px = x + w;
             py = y;

@@ -102,7 +102,7 @@ s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1) {
     v1 = 0;
     v2 = a0->func_0202a34c(v1, a1);
     if (v2 != -1) {
-        if (func_0206933c() == 0) {
+        if (GetVramTransferTotalSize() == 0) {
             a0->mUnk_00.func_02002150();
             if (((CTextureBase *) a0->mUnk_38[v2].mUnk_04)->mUnk_0c == 0) {
                 func_0202a1d0(a0, v2);
@@ -199,7 +199,7 @@ s32 func_02029f84(UnkStruct_02029a00 *a0, s32 a1) {
     v1 = 0;
     v2 = a0->func_0202a34c(1, a1);
     if (v2 != -1) {
-        if (func_0206933c() == 0) {
+        if (GetVramTransferTotalSize() == 0) {
             a0->mUnk_1c.func_02002150();
             if (((struct Unkov002_02113460Y *) a0->mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
                 func_0202a23c(a0, v2);
@@ -301,7 +301,7 @@ void func_0202a1d0(UnkStruct_02029a00 *a0, s32 a1) {
     }
     v3 = ((CTextureBase *) v2->mUnk_04)->mUnk_0c;
     if (v3 != 0) {
-        data_020a9804(v3);
+        NNS_GfdDefaultFuncFreeTexVram(v3);
     }
     v2->mUnk_00 = -1;
     if (v2->mUnk_04 == 0) {
@@ -331,7 +331,7 @@ void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1) {
     if (v4 == 0) {
         return;
     }
-    func_0200119c(v4);
+    FreeObject(v4);
     v2->mUnk_04 = 0;
 }
 
@@ -450,7 +450,7 @@ void CEnvEffectFlyBoost::func_v6() {
         mUnk_104[v1].mUnk_04 = mUnk_fe;
     }
     v4 = 0;
-    v5 = MATH_Rand16_i(&data_020c20bc, 0xc);
+    v5 = MATH_Rand16_i(&gRandContext, 0xc);
     while (v4 < mUnk_ec) {
         v6 = mUnk_104;
         v7 = &v6[v4];
@@ -483,12 +483,12 @@ void CEnvEffectFlyBoost::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_104;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_104 = 0;
     }
     v2 = mUnk_108;
     if (v2 != 0) {
-        func_0200119c(v2);
+        FreeObject(v2);
         mUnk_108 = 0;
     }
     mUnk_70 = 0;
@@ -654,13 +654,13 @@ void func_0202a97c(CEnvEffectFlyBoost *a0, s32 a1) {
     s32 v6;
 
     v2 = a0->mUnk_104;
-    v1 = MATH_Rand16_i(&data_020c20bc, 0xc);
+    v1 = MATH_Rand16_i(&gRandContext, 0xc);
     v3 = &v2[a1];
     v3->mUnk_02 = v1 + 4;
     v2[a1].mUnk_00 = 0;
     v3->mUnk_04 = a0->mUnk_fe;
     v3->mUnk_06 = a0->mUnk_100 * a1;
-    v3->mUnk_06 = v3->mUnk_06 + MATH_Rand16_i2(&data_020c20bc, a0->mUnk_100);
+    v3->mUnk_06 = v3->mUnk_06 + MATH_Rand16_i2(&gRandContext, a0->mUnk_100);
     v3->mUnk_06 = v3->mUnk_06;
     v3->mUnk_0e = 0x7fff;
 }
@@ -844,7 +844,7 @@ void CEnvEffectStorm::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_110;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_110 = 0;
     }
     mUnk_70 = 0;

@@ -35,7 +35,7 @@ void CNameEntryScene::func_ov020_020d1214() {
     if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
         return;
     }
-    v4 = data_020aa0f4.func_0200148c()->mUnk_06;
+    v4 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v4 & 0x200) != 0) {
         v5 = mUnk_23ac;
         if (v5 == 0) {

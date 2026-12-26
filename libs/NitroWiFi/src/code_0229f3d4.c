@@ -2,11 +2,11 @@
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 BOOL SOCL_SocketIsInTrash(SOCLSocket *node);
-void func_ov004_022a3680(void);
+void CPS_TcpShutdown(void);
 
 s32 SOCLi_ShutdownCallBack(SOCLiCommandPacket *command) {
     if (SOCL_SocketIsTCP(command->mSocket) != 0) {
-        func_ov004_022a3680();
+        CPS_TcpShutdown();
     }
     return 0;
 }

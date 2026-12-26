@@ -63,17 +63,17 @@ void CEnvEffectVolcano::func_v29() {
         v->mUnk_0c = (v->mUnk_14 >> 0xc) - top;
         if (i % 8 == phase) {
             if (v->mUnk_0c < -8) {
-                v->mUnk_14 = y + ((MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
+                v->mUnk_14 = y + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
                 ::func_02035dcc(this, &mUnk_3d4[i], 0);
             } else if (v->mUnk_0c > 0xc8) {
-                v->mUnk_14 = y + (-8 - (MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10) << 0xc;
+                v->mUnk_14 = y + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
                 ::func_02035dcc(this, &mUnk_3d4[i], 0);
             }
             if (v->mUnk_08 < -8) {
-                v->mUnk_10 = x + ((MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
+                v->mUnk_10 = x + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
                 ::func_02035dcc(this, &mUnk_3d4[i], 0);
             } else if (v->mUnk_08 > 0x108) {
-                v->mUnk_10 = x + (-8 - (MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10) << 0xc;
+                v->mUnk_10 = x + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
                 ::func_02035dcc(this, &mUnk_3d4[i], 0);
             }
             if (v->mUnk_04 != 0) {
@@ -225,9 +225,9 @@ void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
     } else {
         a1->mUnk_00 = 0x1f;
         if (((CEnvEffectBase *) a0)->func_v4() == 0x17) {
-            a1->mUnk_04 = MATH_Rand16_i(&data_020c20bc, 0x18) + 0xc;
+            a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x18) + 0xc;
         } else {
-            a1->mUnk_04 = MATH_Rand16_i(&data_020c20bc, 0x14) + 2;
+            a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x14) + 2;
         }
     }
     func_02030dc8((struct Unk0209bdb8 *) data_0209c130, &a1->mUnk_30);
@@ -281,4 +281,4 @@ extern const u8 data_0209c146[];
 
 const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 
-struct Random32BitState data_020c20bc;
+struct Random32BitState gRandContext;

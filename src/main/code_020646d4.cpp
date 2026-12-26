@@ -32,11 +32,11 @@ struct Unk020646d4 {
 Unk020c20cc *data_020c20cc[64];
 
 u8 data_020a9584[4] = {0xa, 0, 0, 0};
-s8 data_020a9588[40] = {0,    0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43,
-                        0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
-                        0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5f, 0x2d, 0x2f};
-struct PrintOutputState data_020c1ca8;
-u8 data_020c1cbc[1024];
+s8 gScriptNameChars[40] = {0,    0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43,
+                           0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
+                           0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5f, 0x2d, 0x2f};
+struct PrintOutputState gPrintOutputState;
+u8 gPrintFileBuffer[1024];
 
 s32 func_020646d4(struct Unk020646d4 *a0) {
     s32 v1;
@@ -493,97 +493,97 @@ s32 Unk02064f0cZ::func_02064f40(s32 a1) {
 
 Unk02064f0cZ::~Unk02064f0cZ() {}
 
-struct Unk020c1ca8 *func_02064f74(struct Unk020c1ca8 *a0) {
+struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0) {
     return a0;
 }
 
-struct Unk020c1ca8 *func_02064f78(struct Unk020c1ca8 *a0) {
+struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0) {
     return a0;
 }
 
-void func_02064f7c(void) {
+void FlushPrintFile(void) {
     void *v1;
     s32 v2;
 
-    v1 = data_020c1ca8.mFile;
+    v1 = gPrintOutputState.mFile;
     if (v1 == 0) {
         return;
     }
-    v2 = (s32) data_020c1ca8.mBufferPos - (s32) data_020c1cbc;
+    v2 = (s32) gPrintOutputState.mBufferPos - (s32) gPrintFileBuffer;
     if (v2 != 0) {
-        fwrite(data_020c1cbc, v2, 1, (FILE *) v1);
-        fflush(data_020c1ca8.mFile);
+        fwrite(gPrintFileBuffer, v2, 1, (FILE *) v1);
+        fflush(gPrintOutputState.mFile);
     }
-    data_020c1ca8.mBufferPos = data_020c1cbc;
+    gPrintOutputState.mBufferPos = gPrintFileBuffer;
 }
 
-void func_02064fcc(s32 a0) {
+void WritePrintFile(s32 a0) {
     char *v1;
 
     v1 = (char *) a0;
-    if (data_020c1ca8.mFile == 0 || *v1 == 0) {
+    if (gPrintOutputState.mFile == 0 || *v1 == 0) {
         return;
     }
     do {
-        *data_020c1ca8.mBufferPos++ = *v1++;
-        if (data_020c1ca8.mBufferPos >= (u8 *) &data_020c20bc) {
-            func_02064f7c();
+        *gPrintOutputState.mBufferPos++ = *v1++;
+        if (gPrintOutputState.mBufferPos >= (u8 *) &gRandContext) {
+            FlushPrintFile();
         }
     } while (*v1 != 0);
 }
 
-struct Unk020648b4 data_020a957c = {0, 3};
+struct Unk020648b4 gPrintSettings = {0, 3};
 
-void func_0206502c(struct Unk020c1ca8 *a0) {
+void PrintString(struct Unk020c1ca8 *a0) {
     s32 v2;
 
-    v2 = data_020a957c.mUnk_04;
+    v2 = gPrintSettings.mUnk_04;
     if ((v2 & 4) != 0) {
-        func_02064fcc((s32) a0);
+        WritePrintFile((s32) a0);
     }
     if ((v2 & 2) != 0) {
-        func_02064f74(a0);
+        NopPrintWrapper(a0);
     }
     if ((v2 & 8) != 0) {
-        func_02064f78(a0);
+        NopPrintOutput(a0);
     }
-    if ((v2 & 0x10) != 0 && data_020c1ca8.mCallback != 0) {
-        data_020c1ca8.mCallback(a0, data_020c1ca8.mUnk_0c, data_020c1ca8.mUnk_08);
+    if ((v2 & 0x10) != 0 && gPrintOutputState.mCallback != 0) {
+        gPrintOutputState.mCallback(a0, gPrintOutputState.mUnk_0c, gPrintOutputState.mUnk_08);
     }
 }
 
-void func_02065098(char *a0, void *a1) {
+void VPrintLine(char *a0, void *a1) {
     u8 b0[512];
 
     vsprintf((char *) b0, a0, (char *) a1);
-    func_02090988((char *) b0, (char *) (s32) data_020a9584);
-    func_0206502c((struct Unk020c1ca8 *) b0);
+    strcat((char *) b0, (char *) (s32) data_020a9584);
+    PrintString((struct Unk020c1ca8 *) b0);
 }
 
-void func_020650d4(char *a0, char *a1) {
+void VPrint(char *a0, char *a1) {
     u8 b0[512];
 
     vsprintf((char *) b0, a0, a1);
-    func_0206502c((struct Unk020c1ca8 *) b0);
+    PrintString((struct Unk020c1ca8 *) b0);
 }
 
-void func_02065100(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_02065098((char *) a0, (void *) (&a0 + 1));
+void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {
+    VPrintLine((char *) a0, (void *) (&a0 + 1));
 }
 
-void func_02065120(char *a0, struct Unk0206741cB *a1) {
-    func_020650d4(a0, (char *) a1);
+void VPrintWrapper(char *a0, struct Unk0206741cB *a1) {
+    VPrint(a0, (char *) a1);
 }
 
-void func_0206512c(void) {
-    data_020c20bc.mValue = OS_GetTick();
-    data_020c20bc.mMultiplier = 0x5d588b65;
-    data_020c20bc.mIncrement = 0x269ec3;
+void InitRandom(void) {
+    gRandContext.mValue = OS_GetTick();
+    gRandContext.mMultiplier = 0x5d588b65;
+    gRandContext.mIncrement = 0x269ec3;
 }
 
 void func_0206515c(void) {}
 
-s32 func_02065160(struct Unk02065160 *a0, u32 a1) {
+s32 UnpackScriptNameWord(struct Unk02065160 *a0, u32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -591,7 +591,7 @@ s32 func_02065160(struct Unk02065160 *a0, u32 a1) {
 
     v1 = 1;
     for (v2 = 5; v2 >= 0; v2--) {
-        v3 = data_020a9588[a1 % 0x28];
+        v3 = gScriptNameChars[a1 % 0x28];
         a0->mUnk_00[v2] = v3;
         v4 = a1;
         if (v3 == 0) {
@@ -603,39 +603,39 @@ s32 func_02065160(struct Unk02065160 *a0, u32 a1) {
     return v1;
 }
 
-void func_020651c8(s32 *a0, s32 a1) {
+void UnpackScriptName(s32 *a0, s32 a1) {
     s32 v2;
 
-    for (v2 = 0; v2 < 2 && func_02065160((struct Unk02065160 *) a1, a0[v2]); v2++, a1 += 6) {
+    for (v2 = 0; v2 < 2 && UnpackScriptNameWord((struct Unk02065160 *) a1, a0[v2]); v2++, a1 += 6) {
     }
 }
 
-void func_02065204(void) {
-    data_020c20c8.mUnk_00 = 0;
-    func_02065930(0, (u8 *) data_020a96b0);
+void InitScriptTables(void) {
+    gScriptTables.mUnk_00 = 0;
+    SetSyscallPage(0, (u8 *) gSyscallPage0);
 }
 
-static inline BOOL func_02065228_inline(const struct ScriptNameWords *a0, const struct ScriptNameWords *a1) {
+static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, const struct ScriptNameWords *a1) {
     return a0->mFirstWord == a1->mFirstWord && a0->mSecondWord == a1->mSecondWord;
 }
 
-struct ScriptFunction *func_02065228(struct Unk02065228 *a0, struct ScriptNameWords *a1) {
+struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNameWords *a1) {
     struct ScriptFunction *v1;
 
     for (v1 = a0->mFunctions; v1 < ((struct ScriptFunction **) a0)[2]; v1++) {
-        if (func_02065228_inline(a1, (struct ScriptNameWords *) v1)) {
+        if (FindFunctionEntry_inline(a1, (struct ScriptNameWords *) v1)) {
             return v1;
         }
     }
     return 0;
 }
 
-struct ScriptFunction *func_02065288(ScriptNameWords *a0, struct Unk02065228 **a1) {
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065228 **a1) {
     struct Unk02065228 *v1;
     struct ScriptFunction *v2;
 
-    for (v1 = (struct Unk02065228 *) data_020c20c8.mUnk_00; v1 != 0; v1 = v1->mNext) {
-        v2 = func_02065228((struct Unk02065228 *) v1, a0);
+    for (v1 = (struct Unk02065228 *) gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
+        v2 = FindFunctionEntry((struct Unk02065228 *) v1, a0);
         if (v2 != 0) {
             if (a1 != 0) {
                 *a1 = v1;
@@ -646,10 +646,10 @@ struct ScriptFunction *func_02065288(ScriptNameWords *a0, struct Unk02065228 **a
     return 0;
 }
 
-void (*data_020a96b0[80])(void) = {(void (*)(void)) func_020673e0,
-                                   (void (*)(void)) func_020673e8,
+void (*gSyscallPage0[80])(void) = {(void (*)(void)) NopSyscall0,
+                                   (void (*)(void)) PrintLineSyscall,
                                    (void (*)(void)) func_02067404,
-                                   (void (*)(void)) func_0206741c,
+                                   (void (*)(void)) PrintTwinSyscall,
                                    0,
                                    0,
                                    0,
@@ -678,35 +678,35 @@ void (*data_020a96b0[80])(void) = {(void (*)(void)) func_020673e0,
                                    0,
                                    0,
                                    0,
-                                   (void (*)(void)) func_02067434,
-                                   (void (*)(void)) func_02067454,
-                                   (void (*)(void)) func_020674b8,
-                                   (void (*)(void)) func_020674d0,
-                                   (void (*)(void)) func_020674e8,
-                                   (void (*)(void)) func_020675bc,
-                                   (void (*)(void)) func_020675cc,
-                                   (void (*)(void)) func_020675dc,
-                                   (void (*)(void)) func_02067468,
-                                   (void (*)(void)) func_0206748c,
-                                   (void (*)(void)) func_02067520,
-                                   (void (*)(void)) func_0206756c,
-                                   (void (*)(void)) func_020675ec,
+                                   (void (*)(void)) MulFixedSyscall,
+                                   (void (*)(void)) DivFixedSyscall,
+                                   (void (*)(void)) SinRadiansSyscall,
+                                   (void (*)(void)) CosRadiansSyscall,
+                                   (void (*)(void)) RandomSyscall,
+                                   (void (*)(void)) SqrtFixedSyscall,
+                                   (void (*)(void)) InvFixedSyscall,
+                                   (void (*)(void)) InvSqrtFixedSyscall,
+                                   (void (*)(void)) SinSyscall,
+                                   (void (*)(void)) CosSyscall,
+                                   (void (*)(void)) RandomFixedSyscall,
+                                   (void (*)(void)) RandomFixedCenteredSyscall,
+                                   (void (*)(void)) DegreesToRadiansSyscall,
                                    (void (*)(void)) func_02067608,
-                                   (void (*)(void)) func_02067634,
-                                   (void (*)(void)) func_0206764c,
-                                   (void (*)(void)) func_02067654,
-                                   (void (*)(void)) func_0206765c,
-                                   (void (*)(void)) func_02067664,
-                                   (void (*)(void)) func_0206766c,
-                                   (void (*)(void)) func_02067674,
-                                   (void (*)(void)) func_02067684,
-                                   (void (*)(void)) func_02067698,
-                                   (void (*)(void)) func_020676a0,
-                                   (void (*)(void)) func_020676a8,
-                                   (void (*)(void)) func_020676b0,
-                                   (void (*)(void)) func_020676c4,
-                                   (void (*)(void)) func_020676d4,
-                                   (void (*)(void)) func_020676e0,
+                                   (void (*)(void)) DegreesToAngleSyscall,
+                                   (void (*)(void)) NopSyscall47,
+                                   (void (*)(void)) NopSyscall48,
+                                   (void (*)(void)) NopSyscall49,
+                                   (void (*)(void)) NopSyscall50,
+                                   (void (*)(void)) NopSyscall51,
+                                   (void (*)(void)) AtanSyscall,
+                                   (void (*)(void)) Atan2Syscall,
+                                   (void (*)(void)) NopSyscall54,
+                                   (void (*)(void)) NopSyscall55,
+                                   (void (*)(void)) NopSyscall56,
+                                   (void (*)(void)) FloorFixedSyscall,
+                                   (void (*)(void)) AbsSyscall,
+                                   (void (*)(void)) IntToFixedSyscall,
+                                   (void (*)(void)) FixedToIntSyscall,
                                    0,
                                    0,
                                    0,
@@ -718,7 +718,7 @@ void (*data_020a96b0[80])(void) = {(void (*)(void)) func_020673e0,
                                    0,
                                    0,
                                    0,
-                                   (void (*)(void)) func_020676ec,
+                                   (void (*)(void)) StringLengthSyscall,
                                    (void (*)(void)) func_02067708,
                                    (void (*)(void)) func_0206771c,
                                    (void (*)(void)) func_02067730,
@@ -731,11 +731,11 @@ u8 data_020a95b0[25] = "fsc:script endian error\n";
 u8 data_020a95cc[31] = "fsc:script block header error\n";
 u8 data_020a95ec[25] = "fsc:symbol not found %s\n";
 
-s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1) {
+s32 FindFunctionCode(struct Unk02065228 *a0, const s8 *a1) {
     ScriptNameWords b0(a1);
     struct ScriptFunction *v1;
 
-    v1 = func_02065228(a0, &b0);
+    v1 = FindFunctionEntry(a0, &b0);
     return v1 ? v1->mCode : 0;
 }
 
@@ -750,11 +750,11 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v1 = v0->mUnk_00;
     if (v1 == 0x20000000) {
-        func_02065100((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     if (v1 != 0x20) {
-        func_02065100((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     v0->mUnk_00 = v1 + a0;
@@ -772,7 +772,7 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     } while (v2 < (u32) v0->mUnk_08);
 }
 
-s32 func_02065930(s32 a0, u8 *a1) {
+s32 SetSyscallPage(s32 a0, u8 *a1) {
     data_020c20cc[a0] = (Unk020c20cc *) a1;
     return a0;
 }
@@ -786,10 +786,10 @@ void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2) {
     a0->mUnk_20 = 0;
     a0->mUnk_18 = a2;
     a0->mUnk_1c = a1;
-    ((ScriptRunner *) a0)->func_02065970();
+    ((ScriptRunner *) a0)->Reset();
 }
 
-void ScriptRunner::func_02065970() {
+void ScriptRunner::Reset() {
     mCode = 0;
     mStackTop = mStack + mStackSize;
     mCallStackTop = mStack;
@@ -800,7 +800,7 @@ struct Unk01ff8050B *func_02065998(const char *a0, ...) {
     struct Unk01ff8050B *v1;
     struct Unk02065998Z b0;
 
-    v1 = data_020c20c8.mUnk_04;
+    v1 = gScriptTables.mUnk_04;
     b0.mUnk_00 = (s32) a0;
     b0.mUnk_04 = (void *) (&a0 + 1);
     if (!v1) {
@@ -838,18 +838,18 @@ struct Unk02064728 *func_020659f4(struct Unk020659f4W *a0, s32 a1) {
     }
     v4.mUnk_00 = v1->mUnk_00;
     v4.mUnk_04 = v1->mUnk_04;
-    v2 = (s32) func_02065288((ScriptNameWords *) &v4, (struct Unk02065228 **) &v3);
+    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, (struct Unk02065228 **) &v3);
     if (v2 != 0) {
         v1->mUnk_0c = v2;
         v1->mUnk_08 = v3;
         return v1;
     }
-    func_020651c8((s32 *) &v4, (s32) v5);
+    UnpackScriptName((s32 *) &v4, (s32) v5);
     func_02065998((const char *) data_020a95ec, v5);
     return 0;
 }
 
-s32 ScriptRunner::func_02065a80(s32 a) {
+s32 ScriptRunner::ExecInstructions(s32 a) {
     union Unk02065a80A w;
 
     if (mWaitTimer != 0) {
@@ -872,7 +872,7 @@ s32 ScriptRunner::func_02065a80(s32 a) {
                     case 1:
                         return 1;
                     case 2:
-                        func_02065970();
+                        Reset();
                         break;
                     case 3:
                         mWaitTimer = *mStackTop++;
@@ -964,26 +964,26 @@ s32 ScriptRunner::func_02065a80(s32 a) {
             }
             case 4: {
                 s32 b = *mCode++;
-                func_02065a80_inline((s32) mCode);
-                func_02065a80_inline((s32) mFramePointer);
-                func_02065a80_inline((s32) mBlock);
+                ExecInstructions_inline((s32) mCode);
+                ExecInstructions_inline((s32) mFramePointer);
+                ExecInstructions_inline((s32) mBlock);
                 mFramePointer = mStackTop;
                 mCode += b;
                 break;
             }
             case 3:
-                func_02065a80_inline((s32) mCode);
-                func_02065a80_inline((s32) mFramePointer);
-                func_02065a80_inline((s32) mBlock);
+                ExecInstructions_inline((s32) mCode);
+                ExecInstructions_inline((s32) mFramePointer);
+                ExecInstructions_inline((s32) mBlock);
                 mFramePointer = mStackTop;
                 mCode += w.mUnk_00_B.mUnk_02;
                 break;
             case 5: {
                 struct ScriptImport *b = func_020659f4(w.mUnk_00_B.mUnk_02);
                 if (b != NULL) {
-                    func_02065a80_inline((s32) mCode);
-                    func_02065a80_inline((s32) mFramePointer);
-                    func_02065a80_inline((s32) mBlock);
+                    ExecInstructions_inline((s32) mCode);
+                    ExecInstructions_inline((s32) mFramePointer);
+                    ExecInstructions_inline((s32) mBlock);
                     mCode = b->mFunction->mUnk_08;
                     mBlock = b->mBlock;
                     mFramePointer = mStackTop;
@@ -1033,7 +1033,7 @@ s32 ScriptRunner::func_02065a80(s32 a) {
                 *--mStackTop = w.mUnk_00_B.mUnk_02;
                 break;
             case 17:
-                func_02065a80_inline2(*mCode++);
+                ExecInstructions_inline2(*mCode++);
                 break;
             case 25:
                 *--mStackTop = (s32) (mCode + (w.mUnk_00_W >> 8));

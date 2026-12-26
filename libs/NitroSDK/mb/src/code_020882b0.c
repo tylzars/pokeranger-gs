@@ -34,7 +34,7 @@ struct Unk020882b0C {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_020882b0(struct Unk020882b0 *a0) {
+void MBi_ReloadCache(struct Unk020882b0 *a0) {
     struct Unk020882b0C *v1;
     struct Unk020882b0B *v2;
     struct Unk0207cc78 *v3;
@@ -51,8 +51,8 @@ void func_020882b0(struct Unk020882b0 *a0) {
     }
     FS_InitFile(v4);
     v5 = v2->mUnk_00;
-    if (func_0207d490((FSFile *) sp4, (FSArchive *) v3, v5, v5 + v2->mUnk_04, -1) != 0) {
-        if (v2->mUnk_04 == func_0207d6e4((FSFile *) sp4, (void *) v2->mUnk_08, v2->mUnk_04)) {
+    if (FS_OpenFileDirect((FSFile *) sp4, (FSArchive *) v3, v5, v5 + v2->mUnk_04, -1) != 0) {
+        if (v2->mUnk_04 == FS_ReadFile((FSFile *) sp4, (void *) v2->mUnk_08, v2->mUnk_04)) {
             v2->mUnk_0c = 2;
         }
         FS_CloseFile((FSFile *) sp4);

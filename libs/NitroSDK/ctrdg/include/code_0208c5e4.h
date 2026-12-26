@@ -51,7 +51,7 @@ struct Unk020cf640 {
 extern struct Unk020cf640 data_020cf640;
 
 void CTRDG_Init(void);
-void func_0208c698(void);
+void CTRDGi_InitModuleInfo(void);
 
 #ifdef __cplusplus
 }
@@ -61,7 +61,7 @@ void func_0208c698(void);
 extern "C" {
 #endif
 
-void func_0208c928(void);
+void ReceiveCtrdgPxiReply(void);
 
 #ifdef __cplusplus
 }

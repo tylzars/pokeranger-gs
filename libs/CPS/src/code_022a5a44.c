@@ -41,7 +41,7 @@ struct Unk02078118_7 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-s32 func_ov004_022a5a44(HttpsState *a0, CPSCaInfo *a1) {
+s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *a0, CPSCaInfo *a1) {
     u16 *v2;
     s32 v1;
     u16 *v3;
@@ -67,9 +67,9 @@ s32 func_ov004_022a5a44(HttpsState *a0, CPSCaInfo *a1) {
     CPSi_big_from_char(v3, a0->mCheckedBytes, a0->mCheckedBytesLength, v1);
     CPSi_big_from_char(v4, a1->mExponent, a1->mExponentLen, v1);
     CPSi_big_from_char(v5, a1->mModulus, a1->mModulusLen, v1);
-    v6 = func_ov004_022a5334();
+    v6 = LowerSslThreadPriority();
     CPSi_big_power(v2, v3, v4, v1, v5);
-    func_ov004_022a5380(v6);
+    RestoreSslThreadPriority(v6);
     CPSi_char_from_big((u8 *) v3, v2, a1->mModulusLen, v1);
     v7 = 0;
     if (((u8 *) v3)[0] != 0 || ((u8 *) v3)[1] != 1) {

@@ -113,14 +113,14 @@ typedef struct Unkov004_022af7e0 {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022af7cc[];
-extern const u8 data_ov004_022af7d0[];
-extern const struct Unkov004_022af7e0 data_ov004_022af7e0;
-extern const u16 data_ov004_022af818[];
+extern const u8 gEditAddrKeyboardExtraKeyImages[];
+extern const u8 gEditAddrKeyboardRow4KeyImages[];
+extern const struct Unkov004_022af7e0 gEditAddrKeyboardDigitKeySize;
+extern const u16 gEditAddrKeyboardKeyTexts[];
 extern EditAddrKeyboard *gEditAddrKeyboard;
 
-void func_ov004_0227fe90(TaskEntry *a0, void *a1);
-void func_ov004_0227ff70(void);
+void ReleaseEditKeyboard(TaskEntry *a0, void *a1);
+void CreateEditAddrKeyboard(void);
 
 #ifdef __cplusplus
 }
@@ -130,8 +130,8 @@ void func_ov004_0227ff70(void);
 extern "C" {
 #endif
 
-s32 func_ov004_02280330(void);
-void func_ov004_0228034c(TaskEntry *a0, void *a1);
+s32 HasEditAddrKeyboard(void);
+void AdvanceEditAddrKeyboardSlideInRow0(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }
@@ -145,23 +145,23 @@ struct ObjectPosition;
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022af7d8[];
-extern const u8 data_ov004_022af7dc[];
-extern const u16 data_ov004_022af7e8[];
-extern const u16 data_ov004_022af7ec[];
-extern const struct ObjectPosition data_ov004_022af808[];
-extern const struct ObjectPosition data_ov004_022af810[];
-extern const struct ObjectPosition data_ov004_022af832[];
-extern const char data_ov004_022af8cc[];
+extern const u8 gEditAddrKeyboardRow4KeyInputs[];
+extern const u8 gEditAddrKeyboardExtraKeyInputs[];
+extern const u16 gEditAddrKeyboardExtraKeySize[];
+extern const u16 gEditAddrKeyboardRow4KeySize[];
+extern const struct ObjectPosition gEditAddrKeyboardExtraKeyPositions[];
+extern const struct ObjectPosition gEditAddrKeyboardRow4KeyPositions[];
+extern const struct ObjectPosition gEditAddrKeyboardDigitKeyPositions[];
+extern const char gEditAddrKeyboardDigitInputs[];
 
-void func_ov004_022803d0(TaskEntry *a0, void *a1);
-void func_ov004_02280454(TaskEntry *a0, void *a1);
-void func_ov004_022804d8(TaskEntry *a0, void *a1);
-void func_ov004_0228055c(TaskEntry *a0, void *a1);
-void func_ov004_022805d0(TaskEntry *task, void *arg);
-void func_ov004_022805e8(void);
-void func_ov004_022807c4(void);
-void func_ov004_02280994(void);
+void AdvanceEditAddrKeyboardSlideInRow1(TaskEntry *a0, void *a1);
+void AdvanceEditAddrKeyboardSlideInRow2(TaskEntry *a0, void *a1);
+void AdvanceEditAddrKeyboardSlideInRow3(TaskEntry *a0, void *a1);
+void AdvanceEditAddrKeyboardSlideInRow4(TaskEntry *a0, void *a1);
+void AdvanceEditAddrKeyboardInput(TaskEntry *task, void *arg);
+void AdvanceEditAddrKeyboardTouchPressed(void);
+void AdvanceEditAddrKeyboardTouchReleased(void);
+void AdvanceEditAddrKeyboardTouchDown(void);
 
 #ifdef __cplusplus
 }
@@ -210,11 +210,11 @@ typedef struct Unkov004_02297a70 {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022af7c8[];
-extern const u8 data_ov004_022af7d4[];
+extern const u8 gEditAddrKeyboardRow4HighlightValues[];
+extern const u8 gEditAddrKeyboardKeyPalettes[];
 
-void func_ov004_02280bd0(void);
-void func_ov004_02280d6c(int a0, u32 a1);
+void AdvanceEditAddrKeyboardKeys(void);
+void SetEditAddrKeyboardRowY(int a0, u32 a1);
 void SetEditAddrKeyboardKeyHighlight(int a0, int a1);
 
 #ifdef __cplusplus
@@ -231,11 +231,11 @@ typedef struct Unkov004_022af892 {
 extern "C" {
 #endif
 
-extern const struct ObjectPosition data_ov004_022af85a[14];
-extern const struct Unkov004_022af892 data_ov004_022af892[];
+extern const struct ObjectPosition gEditAddrKeyboardCursorPositions[14];
+extern const struct Unkov004_022af892 gEditAddrKeyboardCursorMoves[];
 
-void func_ov004_02281094(void);
-void func_ov004_02281120(s32 a0);
+void PlaceEditAddrKeyboardCursor(void);
+void MoveEditAddrKeyboardCursor(s32 a0);
 
 #ifdef __cplusplus
 }

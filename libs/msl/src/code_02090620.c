@@ -6,29 +6,29 @@
 #include "code_020846d0.h"
 #include "code_02076f40.h"
 
-int func_0209106c(FILE *a0, int a1);
+int fwide(FILE *a0, int a1);
 
 int printf(const char *format, ...) {
     va_list args;
     int result;
-    if (func_0209106c(&gStdioFiles[1], -1) >= 0) {
+    if (fwide(&gStdioFiles[1], -1) >= 0) {
         return -1;
     }
-    if (OS_TryLockMutex(&data_020cfca8[3]) == 0) {
-        data_020cfc60[3] = OSi_ThreadInfo.mCurrentThread->mId;
-        data_020cfc84[3] = 1;
-    } else if (data_020cfc60[3] == OSi_ThreadInfo.mCurrentThread->mId) {
-        data_020cfc84[3] = data_020cfc84[3] + 1;
+    if (OS_TryLockMutex(&gLockMutexes[3]) == 0) {
+        gLockOwnerThreadIds[3] = OSi_ThreadInfo.mCurrentThread->mId;
+        gLockHoldCounts[3] = 1;
+    } else if (gLockOwnerThreadIds[3] == OSi_ThreadInfo.mCurrentThread->mId) {
+        gLockHoldCounts[3] = gLockHoldCounts[3] + 1;
     } else {
-        OS_LockMutex(&data_020cfca8[3]);
-        data_020cfc60[3] = OSi_ThreadInfo.mCurrentThread->mId;
-        data_020cfc84[3] = 1;
+        OS_LockMutex(&gLockMutexes[3]);
+        gLockOwnerThreadIds[3] = OSi_ThreadInfo.mCurrentThread->mId;
+        gLockHoldCounts[3] = 1;
     }
     va_start(args, format);
     result = FormatOutput(FormatPutFwrite, &gStdioFiles[1], format, args);
-    data_020cfc84[3] = data_020cfc84[3] - 1;
-    if (data_020cfc84[3] == 0) {
-        OS_UnlockMutex(&data_020cfca8[3]);
+    gLockHoldCounts[3] = gLockHoldCounts[3] - 1;
+    if (gLockHoldCounts[3] == 0) {
+        OS_UnlockMutex(&gLockMutexes[3]);
     }
     return result;
 }

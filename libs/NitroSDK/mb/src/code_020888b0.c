@@ -18,7 +18,7 @@ const Unk020888b0 *data_020a9b5c = data_020a1954;
 
 u8 data_020a9b60[4] = "rom";
 
-BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
+BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
     BOOL r = FALSE;
 
     if (a2 >= 0x164) {
@@ -35,7 +35,7 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
         n -= 0x160;
         if (a0 != NULL) {
             b = a0->mPosition - a0->mProp.w.mUnk_04;
-            if (func_0207d6e4(a0, a1, 0x160) < 0x160) {
+            if (FS_ReadFile(a0, a1, 0x160) < 0x160) {
                 n = 0;
             }
             c = a1->mUnk_080;
@@ -51,7 +51,7 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             }
             o = TRUE;
             FS_InitFile(&f);
-            func_0207d490(&f, FS_FindArchive(data_020a9b60, 3), 0, c + 0x88, -1);
+            FS_OpenFileDirect(&f, FS_FindArchive(data_020a9b60, 3), 0, c + 0x88, -1);
             a0 = &f;
             b = f.mPosition - f.mProp.w.mUnk_04;
             MI_CpuCopy8(w, a1, 0x160);
@@ -61,7 +61,7 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             n = 0;
         } else {
             FS_SeekFile(a0, b + c, 0);
-            func_0207d6e4(a0, p, 0x88);
+            FS_ReadFile(a0, p, 0x88);
             p += 0x88;
             n -= 0x88;
         }
@@ -101,11 +101,11 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             u32 s = a0->mProp.w.mUnk_04;
 
             FS_SeekFile(a0, m[1] - s, 0);
-            func_0207d6e4(a0, p, a1->mMainRamRange[1]);
+            FS_ReadFile(a0, p, a1->mMainRamRange[1]);
             MBi_AttachCacheBuffer(t, m[1], a1->mMainRamRange[1], p, MULTIBOOT_CACHE_FIXED);
             p += a1->mMainRamRange[1];
             FS_SeekFile(a0, m[2] - s, 0);
-            func_0207d6e4(a0, p, a1->mSubRamRange[1]);
+            FS_ReadFile(a0, p, a1->mSubRamRange[1]);
             MBi_AttachCacheBuffer(t, m[2], a1->mSubRamRange[1], p, MULTIBOOT_CACHE_FIXED);
             r = TRUE;
         } else if (n >= 0x4400 * 3) {
@@ -115,17 +115,17 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             s = a0->mProp.w.mUnk_04;
             v = m[1];
             FS_SeekFile(a0, v - s, 0);
-            func_0207d6e4(a0, p, 0x4400);
+            FS_ReadFile(a0, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_FIXED);
             v += 0x4400;
             p += 0x4400;
             FS_SeekFile(a0, v - s, 0);
-            func_0207d6e4(a0, p, 0x4400);
+            FS_ReadFile(a0, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_LOADED);
             v += 0x4400;
             p += 0x4400;
             FS_SeekFile(a0, v - s, 0);
-            func_0207d6e4(a0, p, 0x4400);
+            FS_ReadFile(a0, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_LOADED);
             r = TRUE;
         }

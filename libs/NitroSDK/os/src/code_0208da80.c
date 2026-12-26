@@ -83,10 +83,10 @@ struct Unk020cfc84 {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern s32 (*volatile data_020cfb60[])();
-s32 _Z13func_02095618i();
+extern s32 (*volatile gExitFunctions[])();
+s32 _Z9ExitBySwii();
 
-s32 func_0208da80(s32 a0) {
+s32 ExitTail(s32 a0) {
     s32 *v1;
     s32 v3;
     s32 (*v4)();
@@ -94,35 +94,35 @@ s32 func_0208da80(s32 a0) {
     s32 v6;
     void (*v7)(void);
 
-    if (OS_TryLockMutex(data_020cfca8) == 0) {
-        data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
-        data_020cfc84[0] = 1;
-    } else if (data_020cfc60[0] == OSi_ThreadInfo.mCurrentThread->mId) {
-        v1 = data_020cfc84;
+    if (OS_TryLockMutex(gLockMutexes) == 0) {
+        gLockOwnerThreadIds[0] = OSi_ThreadInfo.mCurrentThread->mId;
+        gLockHoldCounts[0] = 1;
+    } else if (gLockOwnerThreadIds[0] == OSi_ThreadInfo.mCurrentThread->mId) {
+        v1 = gLockHoldCounts;
         v1[0] = v1[0] + 1;
     } else {
-        OS_LockMutex(data_020cfca8);
-        data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
-        data_020cfc84[0] = 1;
+        OS_LockMutex(gLockMutexes);
+        gLockOwnerThreadIds[0] = OSi_ThreadInfo.mCurrentThread->mId;
+        gLockHoldCounts[0] = 1;
     }
     while (data_020cfb50.mExitFunctionCount > 0) {
         v3 = data_020cfb50.mExitFunctionCount - 1;
-        v4 = data_020cfb60[v3];
+        v4 = gExitFunctions[v3];
         data_020cfb50.mExitFunctionCount = v3;
         v4();
     }
-    v5 = data_020cfc84;
+    v5 = gLockHoldCounts;
     v6 = v5[0] - 1;
     v5[0] = v6;
     if (v6 == 0) {
-        OS_UnlockMutex(data_020cfca8);
+        OS_UnlockMutex(gLockMutexes);
     }
     v7 = data_020cfb50.mExitTailCallback;
     if (v7 != 0) {
         v7();
         data_020cfb50.mExitTailCallback = 0;
     }
-    return _Z13func_02095618i(fflush(0));
+    return _Z9ExitBySwii(fflush(0));
 }
 
-s32 data_020cfc60[9];
+s32 gLockOwnerThreadIds[9];

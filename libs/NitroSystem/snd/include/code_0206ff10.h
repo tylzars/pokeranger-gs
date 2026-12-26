@@ -23,7 +23,7 @@ struct Unk0206ff10Z {
     /* 11c */ s32 mUnk_11c;
 };
 
-struct Unk0206ff10 *func_0206ff10(struct Unk02068134_3 *a0);
+struct Unk0206ff10 *PopLoadCommand(struct Unk02068134_3 *a0);
 
 #ifdef __cplusplus
 }

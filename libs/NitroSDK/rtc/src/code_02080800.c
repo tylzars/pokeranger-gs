@@ -1,7 +1,7 @@
 #include "code_02080800.h"
 #include "code_0207b834.h"
 
-void func_0207b828(void);
+void PXI_Init(void);
 void RtcCommonCallback(int tag, u32 data, BOOL err);
 
 // Sets up the clock channel on the first call only.
@@ -15,7 +15,7 @@ void RTC_Init(void) {
     gClockRequest.alarmCb = 0;
     gClockRequest.buffer = 0;
     gClockRequest.secondBuffer = 0;
-    func_0207b828();
+    PXI_Init();
     while (!PXI_IsCallbackReady(RTC_PXI_TAG, 1)) {
     }
     PXI_SetFifoRecvCallback(RTC_PXI_TAG, RtcCommonCallback);

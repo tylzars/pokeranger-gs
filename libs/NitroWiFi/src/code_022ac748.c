@@ -28,12 +28,12 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unkov004_022ac748Z *v2;
 
     v1 = OS_DisableInterrupts();
-    if (func_ov004_022aac50() == 0) {
+    if (WCMi_GetSystemWork() == 0) {
         OS_RestoreInterrupts(v1);
         return -1;
     }
     OS_LockMutex(&data_ov004_022f465c);
-    v2 = (struct Unkov004_022ac748Z *) func_ov004_022aac50();
+    v2 = (struct Unkov004_022ac748Z *) WCMi_GetSystemWork();
     if (v2 == 0) {
         OS_UnlockMutex(&data_ov004_022f465c);
         OS_RestoreInterrupts(v1);

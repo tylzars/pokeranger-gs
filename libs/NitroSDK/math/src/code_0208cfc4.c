@@ -1,7 +1,7 @@
 #include "code_0208cfc4.h"
 #include "code_0208d024.h"
 
-s32 func_0208cfc4(char *a0, const char *a1, s32 a2) {
+s32 CopyStringUpToSize(char *a0, const char *a1, s32 a2) {
     s32 v1;
     s32 v3;
     s8 *v2;

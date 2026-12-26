@@ -10,8 +10,8 @@
 #include "ov004/code_0227e120.h"
 #include "mi_memory.h"
 
-void func_ov004_02281d94(void (*a0)(s32)) {
-    gChildWaitSession = (ChildWaitSession *) func_ov004_022975e8(0x1e2a4, 0x20);
+void CreateChildWaitSession(void (*a0)(s32)) {
+    gChildWaitSession = (ChildWaitSession *) AllocZeroedExpHeapBlock(0x1e2a4, 0x20);
     gChildWaitSession->mCallback = a0;
     gChildWaitSession->mEventPending = 0;
     gChildWaitSession->mStopRequested = 0;
@@ -19,35 +19,35 @@ void func_ov004_02281d94(void (*a0)(s32)) {
         ChildWaitParams b0 = {
             "dwc:/move/child.srl", 0, 0, "dwc:/move/banner.char", "dwc:/move/banner.plt", 345, 0,
         };
-        b0.mGameNamep = GetMessageEntry(data_ov004_022f19d8, 0);
-        b0.mGameIntroductionp = GetMessageEntry(data_ov004_022f19d8, 1);
-        b0.mHandshakeByte = func_ov004_02281c3c();
+        b0.mGameNamep = GetMessageEntry(gMessages, 0);
+        b0.mGameIntroductionp = GetMessageEntry(gMessages, 1);
+        b0.mHandshakeByte = GetHandshakeByte();
         InitChildWaitSession(&gChildWaitSession->mSessionView, &b0);
         if (StartChildWaitSession() == 0) {
-            func_020793c0();
+            OS_Terminate();
         }
-        gChildWaitSession->mStepTask = func_ov004_022988b4(0, func_ov004_02281f34, NULL, 0x78);
+        gChildWaitSession->mStepTask = AddTask(0, AdvanceChildWaitSession, NULL, 0x78);
     }
 }
 
 ChildWaitSession *gChildWaitSession;
 
-TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
-void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void RequestTaskRemoval(u32 a0, TaskEntry *a1);
 
 extern ChildWaitSession *gChildWaitSession;
-BOOL func_ov004_02294c58(void);
+BOOL StopChildWaitSession(void);
 
 void StartChildWaitStop(void) {
-    func_ov004_022988b4(0, AdvanceChildWaitStop, NULL, 0x78);
+    AddTask(0, AdvanceChildWaitStop, NULL, 0x78);
 }
 
 void AdvanceChildWaitStop(TaskEntry *task, void *arg) {
     int result;
-    result = func_ov004_02294c58();
+    result = StopChildWaitSession();
     if (result != 0) {
         gChildWaitSession->mStopRequested = 1;
-        func_ov004_0229895c(0, task);
+        RequestTaskRemoval(0, task);
     }
 }
 
@@ -62,7 +62,7 @@ void SetChildWaitCallback(void *callback) {
     gChildWaitSession->mCallback = callback;
 }
 
-void func_ov004_02281f10(void) {
+void ConfirmChildWaitUser(void) {
     StartChildWaitDownload();
 }
 
@@ -74,7 +74,7 @@ u8 *GetChildUserBuffer(void) {
 
 ChildWaitSession *gChildWaitSession;
 
-void func_ov004_02281f34(TaskEntry *a0, void *a1) {
+void AdvanceChildWaitSession(TaskEntry *a0, void *a1) {
     u8 v1;
     u8 v2;
 
@@ -99,7 +99,7 @@ void func_ov004_02281f34(TaskEntry *a0, void *a1) {
             }
             {
                 u8 *v3 = gChildWaitSession->mChildUser;
-                void *v4 = func_ov004_022951f8();
+                void *v4 = GetChildWaitChildUser();
                 MIi_CpuCopy16(v4, v3, 0x16);
             }
             if (gChildWaitSession->mCallback == 0) {
@@ -151,7 +151,7 @@ void func_ov004_02281f34(TaskEntry *a0, void *a1) {
             gChildWaitSession->mCallback(2);
             return;
         case CHILD_WAIT_STATE_ENDED:
-            func_ov004_0229895c(0, a0);
+            RequestTaskRemoval(0, a0);
             FreeExpHeapBlockAndClearPointer(&gChildWaitSession);
             return;
     }

@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_0207f424(u16 a0, u16 a1, void *a2, u16 a3);
-void func_0207f524(void);
+void TP_RequestAutoSamplingStartAsync(u16 a0, u16 a1, void *a2, u16 a3);
+void TP_RequestAutoSamplingStopAsync(void);
 
 #ifdef __cplusplus
 }

@@ -39,15 +39,15 @@ struct LinkLevelImageRow {
     /* 00 */ u8 mImages[4];
 };
 
-u16 *data_ov004_022b1b7c[3] = {data_ov004_022b1c28, data_ov004_022b1c8c, data_ov004_022b1cf0};
+u16 *gEditKeyboardPageKeyTexts[3] = {data_ov004_022b1c28, data_ov004_022b1c8c, data_ov004_022b1cf0};
 
-const u8 data_ov004_022af50c[2] = {0x3c, 0x3d};
-const u8 data_ov004_022af514[4] = {0x3a, 0x3b, 0x35, 0x39};
+const u8 gEditKeyboardRow4KeyImages[2] = {0x3c, 0x3d};
+const u8 gEditKeyboardExtraKeyImages[4] = {0x3a, 0x3b, 0x35, 0x39};
 
-void func_ov004_0227e21c(TaskEntry *task, void *arg);
+void UpdateLinkLevel(TaskEntry *task, void *arg);
 
 // non-matching: sched
-void func_ov004_0227e2c4(void) {
+void CreateEditKeyboard(void) {
     EditKeyboard *v2;
     s32 v3;
     OamEntry *v4;
@@ -72,7 +72,7 @@ void func_ov004_0227e2c4(void) {
 
     b28.mUnk_04 = 0x11;
     b28.mUnk_06 = 0x12;
-    v2 = func_ov004_022975e8(0x128, 4);
+    v2 = AllocZeroedExpHeapBlock(0x128, 4);
     gEditKeyboard = v2;
     v2->mInput = 0xff;
     v3 = 0;
@@ -80,7 +80,7 @@ void func_ov004_0227e2c4(void) {
     gEditKeyboard->mRemoveCharEnabled = 1;
     gEditKeyboard->mAddCharEnabled = 1;
     do {
-        gEditKeyboard->mKeys[v3] = func_ov004_022964e0(0, 0x34);
+        gEditKeyboard->mKeys[v3] = CreateOamEntryFromNceImage(0, 0x34);
         v4 = gEditKeyboard->mKeys[v3];
         v4->mAttr01 = (v4->mAttr01 & 0xc1fffcff) | 0x200;
         v5 = gEditKeyboard->mKeys[v3];
@@ -88,12 +88,12 @@ void func_ov004_0227e2c4(void) {
         v5->mAttr2 = (v5->mAttr2 & ~0xc00) | 0xc00;
     } while (v3 < 0x2f);
     v3 = 0;
-    v7 = data_ov004_022af514;
+    v7 = gEditKeyboardExtraKeyImages;
     v8 = 0;
     do {
         v9 = *v7;
         v7++;
-        gEditKeyboard->mExtraKeys[v3] = func_ov004_022964e0(v8, v9);
+        gEditKeyboard->mExtraKeys[v3] = CreateOamEntryFromNceImage(v8, v9);
         v10 = gEditKeyboard->mExtraKeys[v3];
         v10->mAttr01 = (v10->mAttr01 & 0xc1fffcff) | 0x200;
         v11 = gEditKeyboard->mExtraKeys[v3];
@@ -101,15 +101,15 @@ void func_ov004_0227e2c4(void) {
         v11->mAttr2 = (v11->mAttr2 & ~0xc00) | 0xc00;
     } while (v3 < 4);
     v17 = 0;
-    v13 = data_ov004_022af50c;
+    v13 = gEditKeyboardRow4KeyImages;
     v14 = 0;
     v15 = 0;
     do {
         v16 = *v13;
         v13++;
         gEditKeyboard->mRow4Keys[v17] = CreateOamRangeFromNceImage(v14, v16, 1);
-        func_ov004_02296150(gEditKeyboard->mRow4Keys[v17], -1, 0x200, v15);
-        func_ov004_02296364(gEditKeyboard->mRow4Keys[v17], -1, 3);
+        SetOamRangeEffect(gEditKeyboard->mRow4Keys[v17], -1, 0x200, v15);
+        SetOamRangePriority(gEditKeyboard->mRow4Keys[v17], -1, 3);
         v17++;
     } while (v17 < 2);
     v17 = 0;
@@ -118,20 +118,20 @@ void func_ov004_0227e2c4(void) {
         v18 = 0;
         v19 = 0;
         do {
-            gEditKeyboard->mRowTexts[v17][v18] = func_ov004_02296af4(0, 0x1c, 2, 0, &b24, 0);
+            gEditKeyboard->mRowTexts[v17][v18] = CreateObjTextCanvas(0, 0x1c, 2, 0, &b24, 0);
             v20 = v19;
             b28.mUnk_00 = 0;
             v21 = 0;
             do {
-                b20.mUnk_00 = data_ov004_022b1b7c[v17][v20];
-                func_ov004_0229701c(gEditKeyboard->mRowTexts[v17][v18], b28.mUnk_00, b28.mUnk_02, b28.mUnk_04,
-                                    b28.mUnk_06, 2, 0x480, &b20);
+                b20.mUnk_00 = gEditKeyboardPageKeyTexts[v17][v20];
+                DrawCanvasTextRect(gEditKeyboard->mRowTexts[v17][v18], b28.mUnk_00, b28.mUnk_02, b28.mUnk_04,
+                                   b28.mUnk_06, 2, 0x480, &b20);
                 v21++;
                 v20++;
                 b28.mUnk_00 = b28.mUnk_00 + 0x12;
             } while (v21 < 0xc);
             if (v17 == 0) {
-                gEditKeyboard->mRowTextRanges[v18] = (func_ov004_02295f60(0, b24, 1));
+                gEditKeyboard->mRowTextRanges[v18] = (CreateOamRange(0, b24, 1));
             }
             v19 += 0xc;
             v18++;
@@ -139,20 +139,20 @@ void func_ov004_0227e2c4(void) {
         v17++;
     } while (v17 < 3);
     gEditKeyboard->mCursor = CreateOamRangeFromNceImage(0, 0x40, 1);
-    func_ov004_02296150(gEditKeyboard->mCursor, -1, 0x200, 0);
-    func_ov004_02296364(gEditKeyboard->mCursor, -1, 2);
-    gEditKeyboard->mStepTask = func_ov004_022988b4(0, func_ov004_0227e6b4, NULL, 0x78);
-    func_ov004_0227f360(gEditKeyboard->mPage, 0, 0xc0);
+    SetOamRangeEffect(gEditKeyboard->mCursor, -1, 0x200, 0);
+    SetOamRangePriority(gEditKeyboard->mCursor, -1, 2);
+    gEditKeyboard->mStepTask = AddTask(0, AdvanceEditKeyboardSlideInRow0, NULL, 0x78);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 0, 0xc0);
 }
 
-void func_ov004_02298954(TaskEntry *a0, TaskCallback a1);
+void SetTaskCallback(TaskEntry *a0, TaskCallback a1);
 
 void AdvanceEditKeyboardSlideOutRow4(TaskEntry *task, void *arg);
-void func_ov004_022960bc(OamRange *range);
+void DeleteOamRange(OamRange *range);
 
 void StartEditKeyboardSlideOut(void) {
-    func_ov004_022960bc(gEditKeyboard->mCursor);
-    func_ov004_02298954(gEditKeyboard->mStepTask, AdvanceEditKeyboardSlideOutRow4);
+    DeleteOamRange(gEditKeyboard->mCursor);
+    SetTaskCallback(gEditKeyboard->mStepTask, AdvanceEditKeyboardSlideOutRow4);
 }
 
 u8 GetEditKeyboardInput(void) {
@@ -167,13 +167,13 @@ void SetEditKeyboardAddCharEnabled(u8 canAdd) {
     gEditKeyboard->mAddCharEnabled = canAdd;
 }
 
-const u16 data_ov004_022af51c[2] = {0x78, 0x12};
-const u16 data_ov004_022af520[2] = {0x11, 0x12};
-const struct ObjectPosition data_ov004_022af534[2] = {{4, 0xaa}, {0x84, 0xaa}};
+const u16 gEditKeyboardRow4KeySize[2] = {0x78, 0x12};
+const u16 gEditKeyboardKeySize[2] = {0x11, 0x12};
+const struct ObjectPosition gEditKeyboardRow4KeyPositions[2] = {{4, 0xaa}, {0x84, 0xaa}};
 
-s32 data_ov004_022b1b88[4] = {0, 0, 0, 2};
+s32 gEditKeyboardExtraKeySoundSeqs[4] = {0, 0, 0, 2};
 
-s32 func_ov004_0227e698(void) {
+s32 HasEditKeyboard(void) {
     s32 v1;
 
     if (gEditKeyboard) {
@@ -184,89 +184,89 @@ s32 func_ov004_0227e698(void) {
     return v1;
 }
 
-void func_ov004_0227e6b4(TaskEntry *a0, void *a1) {
+void AdvanceEditKeyboardSlideInRow0(TaskEntry *a0, void *a1) {
     s32 b4;
     s32 b0;
 
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[0], (u32 *) &b4, (u32 *) &b0);
     b0 -= 0xc;
     if (b0 > 0x51) {
-        func_ov004_0227f360(gEditKeyboard->mPage, 0, b0);
+        SetEditKeyboardRowY(gEditKeyboard->mPage, 0, b0);
         return;
     }
-    func_ov004_0227f360(gEditKeyboard->mPage, 0, 0x51);
-    func_ov004_0227f360(gEditKeyboard->mPage, 1, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e748);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 0, 0x51);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 1, 0xc0);
+    SetTaskCallback(a0, AdvanceEditKeyboardSlideInRow1);
 }
 
-void func_ov004_0227e748(TaskEntry *a0, void *a1) {
+void AdvanceEditKeyboardSlideInRow1(TaskEntry *a0, void *a1) {
     s32 b4;
     s32 b0;
 
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[12], (u32 *) &b4, (u32 *) &b0);
     b0 -= 0xc;
     if (b0 > 0x67) {
-        func_ov004_0227f360(gEditKeyboard->mPage, 1, b0);
+        SetEditKeyboardRowY(gEditKeyboard->mPage, 1, b0);
         return;
     }
-    func_ov004_0227f360(gEditKeyboard->mPage, 1, 0x67);
-    func_ov004_0227f360(gEditKeyboard->mPage, 2, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e7dc);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 1, 0x67);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 2, 0xc0);
+    SetTaskCallback(a0, AdvanceEditKeyboardSlideInRow2);
 }
 
-void func_ov004_0227e7dc(TaskEntry *a0, void *a1) {
+void AdvanceEditKeyboardSlideInRow2(TaskEntry *a0, void *a1) {
     s32 b4;
     s32 b0;
 
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[24], (u32 *) &b4, (u32 *) &b0);
     b0 -= 0xc;
     if (b0 > 0x7d) {
-        func_ov004_0227f360(gEditKeyboard->mPage, 2, b0);
+        SetEditKeyboardRowY(gEditKeyboard->mPage, 2, b0);
         return;
     }
-    func_ov004_0227f360(gEditKeyboard->mPage, 2, 0x7d);
-    func_ov004_0227f360(gEditKeyboard->mPage, 3, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e870);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 2, 0x7d);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 3, 0xc0);
+    SetTaskCallback(a0, AdvanceEditKeyboardSlideInRow3);
 }
 
-void func_ov004_0227e870(TaskEntry *a0, void *a1) {
+void AdvanceEditKeyboardSlideInRow3(TaskEntry *a0, void *a1) {
     s32 b4;
     s32 b0;
 
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[36], (u32 *) &b4, (u32 *) &b0);
     b0 -= 0xc;
     if (b0 > 0x93) {
-        func_ov004_0227f360(gEditKeyboard->mPage, 3, b0);
+        SetEditKeyboardRowY(gEditKeyboard->mPage, 3, b0);
         return;
     }
-    func_ov004_0227f360(gEditKeyboard->mPage, 3, 0x93);
-    func_ov004_0227f360(gEditKeyboard->mPage, 4, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e904);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 3, 0x93);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 4, 0xc0);
+    SetTaskCallback(a0, AdvanceEditKeyboardSlideInRow4);
 }
 
-void func_ov004_0227e904(TaskEntry *a0, void *a1) {
+void AdvanceEditKeyboardSlideInRow4(TaskEntry *a0, void *a1) {
     s32 b4;
     s32 b0;
 
     GetOamRangeEntryPosition(gEditKeyboard->mRow4Keys[0], 0, &b4, &b0);
     b0 -= 0xc;
     if (b0 > 0xaa) {
-        func_ov004_0227f360(gEditKeyboard->mPage, 4, b0);
+        SetEditKeyboardRowY(gEditKeyboard->mPage, 4, b0);
         return;
     }
-    func_ov004_0227f360(gEditKeyboard->mPage, 4, 0xaa);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 4, 0xaa);
     PlaceEditKeyboardCursor();
-    func_ov004_02298954(a0, func_ov004_0227e990);
+    SetTaskCallback(a0, AdvanceEditKeyboardInput);
 }
 
-void func_ov004_0227e990(TaskEntry *a0, void *a1) {
-    func_ov004_0227e9a8();
-    func_ov004_0227eb90();
-    func_ov004_0227eed8();
+void AdvanceEditKeyboardInput(TaskEntry *a0, void *a1) {
+    AdvanceEditKeyboardTouchPressed();
+    AdvanceEditKeyboardTouchReleased();
+    AdvanceEditKeyboardTouchDown();
     UpdateEditKeyboardPad();
 }
 
-void func_ov004_0227e9a8(void) {
+void AdvanceEditKeyboardTouchPressed(void) {
     BOOL v1;
     const struct ObjectPosition *v2;
     s32 v3;
@@ -275,15 +275,15 @@ void func_ov004_0227e9a8(void) {
     BOOL v14;
     Rect b0;
 
-    v1 = IsTouchPressedInRect(&data_ov004_022aff10);
+    v1 = IsTouchPressedInRect(&gTouchScreenRect);
     if (!v1) {
         return;
     }
     gEditKeyboard->mPressedKeyIndex = -1;
-    v2 = data_ov004_022af564;
+    v2 = gEditKeyboardKeyPositions;
     v3 = 0;
     do {
-        ComputeRectFromOriginAndSize(&v2->mX, data_ov004_022af520, &b0);
+        ComputeRectFromOriginAndSize(&v2->mX, gEditKeyboardKeySize, &b0);
         if (IsTouchPressedInRect(&b0)) {
             if (gEditKeyboard->mAddCharEnabled == 0) {
                 StartSoundSeq(9);
@@ -297,8 +297,8 @@ void func_ov004_0227e9a8(void) {
         v3++;
         v2++;
     } while (v3 < 0x2f);
-    v6 = data_ov004_022af54c;
-    v2 = data_ov004_022af53c;
+    v6 = gEditKeyboardExtraKeySizes;
+    v2 = gEditKeyboardExtraKeyPositions;
     v3 = 0;
     do {
         ComputeRectFromOriginAndSize(&v2->mX, &v6->mWidth, &b0);
@@ -308,7 +308,7 @@ void func_ov004_0227e9a8(void) {
                 StartSoundSeq(9);
                 return;
             }
-            StartSoundSeq(data_ov004_022b1b88[v3]);
+            StartSoundSeq(gEditKeyboardExtraKeySoundSeqs[v3]);
             v5 = gEditKeyboard;
             v5->mPressedKeyIndex = v3 + 0x2f;
             return;
@@ -317,10 +317,10 @@ void func_ov004_0227e9a8(void) {
         v6++;
         v2++;
     } while (v3 < 4);
-    v2 = data_ov004_022af534;
+    v2 = gEditKeyboardRow4KeyPositions;
     v3 = 0;
     do {
-        ComputeRectFromOriginAndSize(&v2->mX, data_ov004_022af51c, &b0);
+        ComputeRectFromOriginAndSize(&v2->mX, gEditKeyboardRow4KeySize, &b0);
         v14 = IsTouchPressedInRect(&b0);
         if (v14) {
             StartSoundSeq(0);
@@ -333,23 +333,23 @@ void func_ov004_0227e9a8(void) {
     } while (v3 < 2);
 }
 
-void func_ov004_0227eb90(void) {
+void AdvanceEditKeyboardTouchReleased(void) {
     Rect b0;
     s32 i;
 
     gEditKeyboard->mInput = 0;
-    if (!func_ov004_02297c48(&data_ov004_022aff10)) {
+    if (!IsTouchReleasedInRect(&gTouchScreenRect)) {
         return;
     }
     for (i = 0; i < 0x2f; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mX, data_ov004_022af520, &b0);
-        if (func_ov004_02297c48(&b0)) {
+        ComputeRectFromOriginAndSize(&gEditKeyboardKeyPositions[i].mX, gEditKeyboardKeySize, &b0);
+        if (IsTouchReleasedInRect(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i) {
                 return;
             }
             gEditKeyboard->mInput = ((u8 *) gEditKeyboardPageInputs[gEditKeyboard->mPage])[i];
             if (gEditKeyboard->mPage == 1) {
-                func_ov004_0227f5dc(0);
+                ChangeEditKeyboardPage(0);
             }
             gEditKeyboard->mCursorKeyIndex = i;
             PlaceEditKeyboardCursor();
@@ -357,14 +357,14 @@ void func_ov004_0227eb90(void) {
         }
     }
     for (i = 2; i < 4; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mX, &data_ov004_022af54c[i].mWidth, &b0);
-        if (func_ov004_02297c48(&b0)) {
+        ComputeRectFromOriginAndSize(&gEditKeyboardExtraKeyPositions[i].mX, &gEditKeyboardExtraKeySizes[i].mWidth, &b0);
+        if (IsTouchReleasedInRect(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i + 0x2f) {
                 return;
             }
             gEditKeyboard->mInput = gEditKeyboardExtraKeyInputs[i];
             if (gEditKeyboard->mPage == 1) {
-                func_ov004_0227f5dc(0);
+                ChangeEditKeyboardPage(0);
             }
             gEditKeyboard->mCursorKeyIndex = i + 0x2f;
             PlaceEditKeyboardCursor();
@@ -372,8 +372,8 @@ void func_ov004_0227eb90(void) {
         }
     }
     for (i = 0; i < 2; i++) {
-        ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mX, data_ov004_022af51c, &b0);
-        if (func_ov004_02297c48(&b0)) {
+        ComputeRectFromOriginAndSize(&gEditKeyboardRow4KeyPositions[i].mX, gEditKeyboardRow4KeySize, &b0);
+        if (IsTouchReleasedInRect(&b0)) {
             if (gEditKeyboard->mPressedKeyIndex != i + 0x33) {
                 return;
             }
@@ -383,8 +383,8 @@ void func_ov004_0227eb90(void) {
             return;
         }
     }
-    ComputeRectFromOriginAndSize(&data_ov004_022af53c[0].mX, &data_ov004_022af54c[0].mWidth, &b0);
-    if (func_ov004_02297c48(&b0)) {
+    ComputeRectFromOriginAndSize(&gEditKeyboardExtraKeyPositions[0].mX, &gEditKeyboardExtraKeySizes[0].mWidth, &b0);
+    if (IsTouchReleasedInRect(&b0)) {
         if (gEditKeyboard->mPressedKeyIndex != 0x2f) {
             return;
         }
@@ -393,8 +393,8 @@ void func_ov004_0227eb90(void) {
         PlaceEditKeyboardCursor();
         return;
     }
-    ComputeRectFromOriginAndSize(&data_ov004_022af53c[1].mX, &data_ov004_022af54c[1].mWidth, &b0);
-    if (func_ov004_02297c48(&b0)) {
+    ComputeRectFromOriginAndSize(&gEditKeyboardExtraKeyPositions[1].mX, &gEditKeyboardExtraKeySizes[1].mWidth, &b0);
+    if (IsTouchReleasedInRect(&b0)) {
         if (gEditKeyboard->mPressedKeyIndex != 0x30) {
             return;
         }
@@ -404,8 +404,8 @@ void func_ov004_0227eb90(void) {
     }
 }
 
-const struct ObjectPosition data_ov004_022af53c[4] = {{0x4, 0x67}, {0x4, 0x7d}, {0x4, 0x93}, {0xdc, 0x51}};
-const struct ObjectSize data_ov004_022af54c[4] = {{0x1b, 0x12}, {0x20, 0x12}, {0x28, 0x12}, {0x20, 0x12}};
+const struct ObjectPosition gEditKeyboardExtraKeyPositions[4] = {{0x4, 0x67}, {0x4, 0x7d}, {0x4, 0x93}, {0xdc, 0x51}};
+const struct ObjectSize gEditKeyboardExtraKeySizes[4] = {{0x1b, 0x12}, {0x20, 0x12}, {0x28, 0x12}, {0x20, 0x12}};
 
 const u8 gEditKeyboardExtraKeyInputs[5] = {0xff, 0xff, 0x20, 0x80, 0x0};
 
@@ -414,7 +414,7 @@ char *gEditKeyboardPageInputs[3] = {"1234567890-=qwertyuiop[]asdfghjkl;'`zxcvbnm
                                     "1234567890-=QWERTYUIOP[]ASDFGHJKL;'`ZXCVBNM,./\\"};
 
 void StartSoundSeq(u32 index);
-void func_ov004_0227f5dc(int page);
+void ChangeEditKeyboardPage(int page);
 
 void ToggleEditKeyboardPage2(void) {
     u32 page;
@@ -423,22 +423,22 @@ void ToggleEditKeyboardPage2(void) {
     } else {
         page = EDIT_KEYBOARD_PAGE2;
     }
-    func_ov004_0227f5dc(page);
+    ChangeEditKeyboardPage(page);
     StartSoundSeq(1);
 }
 
 void ToggleEditKeyboardPage1(void) {
-    func_ov004_0227f5dc((gEditKeyboard->mPage != EDIT_KEYBOARD_PAGE1));
+    ChangeEditKeyboardPage((gEditKeyboard->mPage != EDIT_KEYBOARD_PAGE1));
     StartSoundSeq(1);
 }
 
-void func_ov004_0227eed8(void) {
+void AdvanceEditKeyboardTouchDown(void) {
     Rect b0;
     s32 i;
 
-    if (IsTouchDownInRect(&data_ov004_022aff10)) {
+    if (IsTouchDownInRect(&gTouchScreenRect)) {
         for (i = 0; i < 0x2f; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af564[i].mX, data_ov004_022af520, &b0);
+            ComputeRectFromOriginAndSize(&gEditKeyboardKeyPositions[i].mX, gEditKeyboardKeySize, &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i) {
                     goto l1;
@@ -448,7 +448,8 @@ void func_ov004_0227eed8(void) {
             }
         }
         for (i = 2; i < 4; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af53c[i].mX, &data_ov004_022af54c[i].mWidth, &b0);
+            ComputeRectFromOriginAndSize(&gEditKeyboardExtraKeyPositions[i].mX, &gEditKeyboardExtraKeySizes[i].mWidth,
+                                         &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + 0x2f) {
                     goto l1;
@@ -471,7 +472,7 @@ void func_ov004_0227eed8(void) {
             }
         }
         for (i = 0; i < 2; i++) {
-            ComputeRectFromOriginAndSize(&data_ov004_022af534[i].mX, data_ov004_022af51c, &b0);
+            ComputeRectFromOriginAndSize(&gEditKeyboardRow4KeyPositions[i].mX, gEditKeyboardRow4KeySize, &b0);
             if (IsTouchDownInRect(&b0)) {
                 if (gEditKeyboard->mPressedKeyIndex != i + 0x33) {
                     goto l1;
@@ -487,7 +488,7 @@ l2:
     gEditKeyboard->mRepeatCalls = 0;
 }
 
-void func_ov004_0227f5dc(int page);
+void ChangeEditKeyboardPage(int page);
 BOOL AreKeysReleased(u32 keys);
 void MoveEditKeyboardCursor(int direction);
 void ToggleEditKeyboardPage1(void);
@@ -531,7 +532,7 @@ void UpdateEditKeyboardPad(void) {
             }
             gEditKeyboard->mInput = ((u8 *) gEditKeyboardPageInputs[gEditKeyboard->mPage])[cursorKeyIndex];
             if (gEditKeyboard->mPage == EDIT_KEYBOARD_PAGE1) {
-                func_ov004_0227f5dc(EDIT_KEYBOARD_PAGE0);
+                ChangeEditKeyboardPage(EDIT_KEYBOARD_PAGE0);
             }
             return;
         }
@@ -557,7 +558,7 @@ void UpdateEditKeyboardPad(void) {
                     break;
             }
             if (gEditKeyboard->mPage == EDIT_KEYBOARD_PAGE1) {
-                func_ov004_0227f5dc(EDIT_KEYBOARD_PAGE0);
+                ChangeEditKeyboardPage(EDIT_KEYBOARD_PAGE0);
             }
             gEditKeyboard->mInput = gEditKeyboardExtraKeyInputs[cursorKeyIndex - EDIT_KEY_MAIN_COUNT];
             return;
@@ -585,7 +586,7 @@ void UpdateEditKeyboardPad(void) {
     }
 }
 
-const struct ObjectPosition data_ov004_022af564[47] = {
+const struct ObjectPosition gEditKeyboardKeyPositions[47] = {
     {4, 81},    {22, 81},   {40, 81},   {58, 81},   {76, 81},   {94, 81},   {112, 81},  {130, 81},
     {148, 81},  {166, 81},  {184, 81},  {202, 81},  {32, 103},  {50, 103},  {68, 103},  {86, 103},
     {104, 103}, {122, 103}, {140, 103}, {158, 103}, {176, 103}, {194, 103}, {212, 103}, {230, 103},
@@ -593,26 +594,26 @@ const struct ObjectPosition data_ov004_022af564[47] = {
     {181, 125}, {199, 125}, {217, 125}, {235, 125}, {45, 147},  {63, 147},  {81, 147},  {99, 147},
     {117, 147}, {135, 147}, {153, 147}, {171, 147}, {189, 147}, {207, 147}, {225, 147}};
 
-static inline void func_ov004_0227f360_inline(OamEntry *a) {
+static inline void SetEditKeyboardRowY_inline(OamEntry *a) {
     a->mAttr01 = a->mAttr01 & 0xc1fffcff;
 }
 
-static inline void func_ov004_0227f360_inline2(OamEntry *a, s32 x, s32 y) {
+static inline void SetEditKeyboardRowY_inline2(OamEntry *a, s32 x, s32 y) {
     a->mAttr01 = (a->mAttr01 & 0xfe00ff00) | (y & 0xff) | ((u32) (x << 23) >> 7);
 }
 
-static inline void func_ov004_0227f360_inline3(s32 j, s32 x, s32 y) {
-    func_ov004_0227f360_inline(gEditKeyboard->mKeys[j]);
-    func_ov004_0227f360_inline2(gEditKeyboard->mKeys[j], x, y);
+static inline void SetEditKeyboardRowY_inline3(s32 j, s32 x, s32 y) {
+    SetEditKeyboardRowY_inline(gEditKeyboard->mKeys[j]);
+    SetEditKeyboardRowY_inline2(gEditKeyboard->mKeys[j], x, y);
 }
 
-static inline void func_ov004_0227f360_inline4(s32 j, s32 x, s32 y) {
-    func_ov004_0227f360_inline(gEditKeyboard->mExtraKeys[j]);
-    func_ov004_0227f360_inline2(gEditKeyboard->mExtraKeys[j], x, y);
+static inline void SetEditKeyboardRowY_inline4(s32 j, s32 x, s32 y) {
+    SetEditKeyboardRowY_inline(gEditKeyboard->mExtraKeys[j]);
+    SetEditKeyboardRowY_inline2(gEditKeyboard->mExtraKeys[j], x, y);
 }
 
 // non-matching: order
-void func_ov004_0227f360(u32 a0, s32 a1, u32 a2) {
+void SetEditKeyboardRowY(u32 a0, s32 a1, u32 a2) {
     s32 k = a1 * 12;
     Unk0227f360 b18 = {{12, 12, 12, 11, 0}};
     Unk0227f360 b13 = {{1, 1, 1, 1, 0}};
@@ -622,23 +623,24 @@ void func_ov004_0227f360(u32 a0, s32 a1, u32 a2) {
 
     j = k;
     for (i = 0; i < b18.mUnk_00[a1]; i++, j++) {
-        func_ov004_0227f360_inline3(j, data_ov004_022af564[j].mX, a2);
+        SetEditKeyboardRowY_inline3(j, gEditKeyboardKeyPositions[j].mX, a2);
     }
     if (a1 < 4) {
-        func_ov004_022970f0((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[a0][a1], data_ov004_022af564[k].mX, a2,
-                            (OamRange *) gEditKeyboard->mRowTextRanges[a1], 2);
+        ArrangeObjTextCanvasRange((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[a0][a1],
+                                  gEditKeyboardKeyPositions[k].mX, a2, (OamRange *) gEditKeyboard->mRowTextRanges[a1],
+                                  2);
     }
     j = FX_ModS32(a1 + 3, 4);
     for (i = 0; i < b13.mUnk_00[a1]; i++) {
-        func_ov004_0227f360_inline4(j, data_ov004_022af53c[j].mX, a2);
+        SetEditKeyboardRowY_inline4(j, gEditKeyboardExtraKeyPositions[j].mX, a2);
     }
     for (i = 0; i < b8.mUnk_00[a1]; i++) {
-        func_ov004_02296150(gEditKeyboard->mRow4Keys[i], -1, 0, 0);
-        func_ov004_02296274(gEditKeyboard->mRow4Keys[i], -1, data_ov004_022af534[i].mX, a2);
+        SetOamRangeEffect(gEditKeyboard->mRow4Keys[i], -1, 0, 0);
+        SetOamRangePosition(gEditKeyboard->mRow4Keys[i], -1, gEditKeyboardRow4KeyPositions[i].mX, a2);
     }
 }
 
-void func_ov004_0227f5dc(int a0) {
+void ChangeEditKeyboardPage(int a0) {
     s32 v3;
     s32 v1;
     s32 v2;
@@ -647,7 +649,7 @@ void func_ov004_0227f5dc(int a0) {
     v2 = 0;
     gEditKeyboard->mPage = a0;
     for (v3 = 0; v3 < 4; v3++) {
-        func_ov004_0227f360(a0, v3, data_ov004_022af564[v3 * 0xc].mY);
+        SetEditKeyboardRowY(a0, v3, gEditKeyboardKeyPositions[v3 * 0xc].mY);
     }
     if (a0 == 2) {
         v1 = 1;
@@ -658,10 +660,10 @@ void func_ov004_0227f5dc(int a0) {
     SetEditKeyboardKeyHighlight(0x30, v2);
 }
 
-void func_ov004_02298954(TaskEntry *a0, TaskCallback a1);
+void SetTaskCallback(TaskEntry *a0, TaskCallback a1);
 
-void func_ov004_0227f360(u32 page, s32 row, u32 yPos);
-void func_ov004_0227fe90(TaskEntry *task, void *arg);
+void SetEditKeyboardRowY(u32 page, s32 row, u32 yPos);
+void ReleaseEditKeyboard(TaskEntry *task, void *arg);
 OamEntry *GetOamRangeEntry(OamRange *range, int index);
 const s8 gEditKeyboardCursorMoves[53][4] = {
     {50, 51, 1, 47},  {0, 51, 2, 12},   {1, 51, 3, 13},   {2, 51, 4, 14},   {3, 51, 5, 15},   {4, 51, 6, 16},
@@ -683,10 +685,10 @@ const u16 gEditKeyboardCursorPositions[53][2] = {
     {43, 145},  {61, 145},  {79, 145},  {97, 145},  {115, 145}, {133, 145}, {151, 145}, {169, 145}, {187, 145},
     {205, 145}, {223, 145}, {2, 101},   {2, 123},   {2, 145},   {218, 79},  {2, 168},   {130, 168},
 };
-void func_ov004_02296364(OamRange *range, s32 index, u32 priority);
-void func_ov004_0229644c(u32 slot, u32 imageIndex, OamEntry *destination);
-void func_ov004_02296274(OamRange *range, s32 index, u32 xPos, u32 yPos);
-void func_ov004_022961f4(OamRange *range, s32 index, u32 mode, u32 colorParam);
+void SetOamRangePriority(OamRange *range, s32 index, u32 priority);
+void CopyNceImageToOamEntries(u32 slot, u32 imageIndex, OamEntry *destination);
+void SetOamRangePosition(OamRange *range, s32 index, u32 xPos, u32 yPos);
+void SetOamRangeMode(OamRange *range, s32 index, u32 mode, u32 colorParam);
 const u8 gEditKeyboardKeyPalettes[2] = {2, 3};
 const u8 gEditKeyboardRow4HighlightValues[2] = {4, 5};
 
@@ -709,8 +711,8 @@ void SetEditKeyboardKeyHighlight(int keyIndex, int highlight) {
         key->mAttr2 = (key->mAttr2 & OAM_ENTRY_NOT_PALETTE_MASK) | (gEditKeyboardKeyPalettes[highlight] << 12);
         return;
     }
-    func_ov004_022961f4(gEditKeyboard->mRow4Keys[keyIndex - EDIT_KEY_BOTTOM_LEFT], -1, 0,
-                        gEditKeyboardRow4HighlightValues[highlight]);
+    SetOamRangeMode(gEditKeyboard->mRow4Keys[keyIndex - EDIT_KEY_BOTTOM_LEFT], -1, 0,
+                    gEditKeyboardRow4HighlightValues[highlight]);
 }
 
 void PlaceEditKeyboardCursor(void) {
@@ -736,9 +738,9 @@ void PlaceEditKeyboardCursor(void) {
             imageIndex = 0x40;
             break;
     }
-    func_ov004_0229644c(0, imageIndex, GetOamRangeEntry(gEditKeyboard->mCursor, 0));
-    func_ov004_02296364(gEditKeyboard->mCursor, -1, 2);
-    func_ov004_02296274(gEditKeyboard->mCursor, -1, gEditKeyboardCursorPositions[gEditKeyboard->mCursorKeyIndex][0],
+    CopyNceImageToOamEntries(0, imageIndex, GetOamRangeEntry(gEditKeyboard->mCursor, 0));
+    SetOamRangePriority(gEditKeyboard->mCursor, -1, 2);
+    SetOamRangePosition(gEditKeyboard->mCursor, -1, gEditKeyboardCursorPositions[gEditKeyboard->mCursorKeyIndex][0],
                         gEditKeyboardCursorPositions[gEditKeyboard->mCursorKeyIndex][1]);
 }
 
@@ -881,9 +883,9 @@ void AdvanceEditKeyboardSlideOutRow4(TaskEntry *task, void *arg) {
     s32 yPos;
     EditKeyboardOutG2_GetOBJPosition(GetOamRangeEntry(gEditKeyboard->mRow4Keys[0], 0), &xPos, &yPos);
     yPos += 12;
-    func_ov004_0227f360(gEditKeyboard->mPage, 4, yPos);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 4, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow3);
+        SetTaskCallback(task, AdvanceEditKeyboardSlideOutRow3);
     }
 }
 
@@ -892,9 +894,9 @@ void AdvanceEditKeyboardSlideOutRow3(TaskEntry *task, void *arg) {
     s32 yPos;
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[36], &xPos, &yPos);
     yPos += 12;
-    func_ov004_0227f360(gEditKeyboard->mPage, 3, yPos);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 3, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow2);
+        SetTaskCallback(task, AdvanceEditKeyboardSlideOutRow2);
     }
 }
 
@@ -903,9 +905,9 @@ void AdvanceEditKeyboardSlideOutRow2(TaskEntry *task, void *arg) {
     s32 yPos;
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[24], &xPos, &yPos);
     yPos += 12;
-    func_ov004_0227f360(gEditKeyboard->mPage, 2, yPos);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 2, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow1);
+        SetTaskCallback(task, AdvanceEditKeyboardSlideOutRow1);
     }
 }
 
@@ -914,9 +916,9 @@ void AdvanceEditKeyboardSlideOutRow1(TaskEntry *task, void *arg) {
     s32 yPos;
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[12], &xPos, &yPos);
     yPos += 12;
-    func_ov004_0227f360(gEditKeyboard->mPage, 1, yPos);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 1, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow0);
+        SetTaskCallback(task, AdvanceEditKeyboardSlideOutRow0);
     }
 }
 
@@ -925,32 +927,32 @@ void AdvanceEditKeyboardSlideOutRow0(TaskEntry *task, void *arg) {
     s32 yPos;
     EditKeyboardOutG2_GetOBJPosition(gEditKeyboard->mKeys[0], &xPos, &yPos);
     yPos += 12;
-    func_ov004_0227f360(gEditKeyboard->mPage, 0, yPos);
+    SetEditKeyboardRowY(gEditKeyboard->mPage, 0, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, func_ov004_0227fe90);
+        SetTaskCallback(task, ReleaseEditKeyboard);
     }
 }
 
 EditKeyboard *gEditKeyboard;
 
-void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
+void ReleaseEditKeyboard(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    func_ov004_0229895c(0, a0);
+    RequestTaskRemoval(0, a0);
     for (v1 = 0; v1 < 3; v1++) {
         for (v2 = 0; v2 < 4; v2++) {
-            func_ov004_02296bd0((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[v1][v2]);
+            DeleteObjTextCanvas((struct ObjTextCanvas *) gEditKeyboard->mRowTexts[v1][v2]);
             if (v1 == 0) {
-                func_ov004_022960bc((OamRange *) gEditKeyboard->mRowTextRanges[v2]);
+                DeleteOamRange((OamRange *) gEditKeyboard->mRowTextRanges[v2]);
             }
         }
     }
     for (v3 = 0; v3 < 2; v3++) {
-        func_ov004_022960bc(gEditKeyboard->mRow4Keys[v3]);
+        DeleteOamRange(gEditKeyboard->mRow4Keys[v3]);
     }
     for (v4 = 0; v4 < 4; v4++) {
         DeleteOamEntry(gEditKeyboard->mExtraKeys[v4]);
@@ -961,31 +963,31 @@ void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
     FreeExpHeapBlockAndClearPointer(&gEditKeyboard);
 }
 
-void func_ov004_02298954(TaskEntry *a0, TaskCallback a1);
+void SetTaskCallback(TaskEntry *a0, TaskCallback a1);
 
 extern struct EditAddrKeyboard *gEditAddrKeyboard;
 void AdvanceEditAddrKeyboardSlideOutRow4(TaskEntry *task, void *arg);
-void func_ov004_022960bc(OamRange *range);
+void DeleteOamRange(OamRange *range);
 
 extern struct EditAddrKeyboard *gEditAddrKeyboard;
 void SetEditAddrKeyboardKeyHighlight(int keyIndex, int highlight);
 
-static inline void func_ov004_02280d6c_inline(OamEntry *a) {
+static inline void SetEditAddrKeyboardRowY_inline(OamEntry *a) {
     a->mAttr01 = a->mAttr01 & 0xc1fffcff;
 }
 
-static inline void func_ov004_02280d6c_inline2(OamEntry *a, s32 x, s32 y) {
+static inline void SetEditAddrKeyboardRowY_inline2(OamEntry *a, s32 x, s32 y) {
     a->mAttr01 = (a->mAttr01 & 0xfe00ff00) | (y & 0xff) | ((u32) (x << 23) >> 7);
 }
 
-static inline void func_ov004_02280d6c_inline3(s32 j, s32 x, s32 y) {
-    func_ov004_02280d6c_inline(gEditAddrKeyboard->mDigitKeys[j]);
-    func_ov004_02280d6c_inline2(gEditAddrKeyboard->mDigitKeys[j], x, y);
+static inline void SetEditAddrKeyboardRowY_inline3(s32 j, s32 x, s32 y) {
+    SetEditAddrKeyboardRowY_inline(gEditAddrKeyboard->mDigitKeys[j]);
+    SetEditAddrKeyboardRowY_inline2(gEditAddrKeyboard->mDigitKeys[j], x, y);
 }
 
-static inline void func_ov004_02280d6c_inline4(s32 j, s32 x, s32 y) {
-    func_ov004_02280d6c_inline(gEditAddrKeyboard->mExtraKeys[j]);
-    func_ov004_02280d6c_inline2(gEditAddrKeyboard->mExtraKeys[j], x, y);
+static inline void SetEditAddrKeyboardRowY_inline4(s32 j, s32 x, s32 y) {
+    SetEditAddrKeyboardRowY_inline(gEditAddrKeyboard->mExtraKeys[j]);
+    SetEditAddrKeyboardRowY_inline2(gEditAddrKeyboard->mExtraKeys[j], x, y);
 }
 
 static inline void SetEditAddrKeyboardKeyHighlight_inline(OamEntry *a, int b) {

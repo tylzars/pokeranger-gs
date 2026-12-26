@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-s32 func_02089e44(void);
-void func_02089ea4(void);
-void func_02089ef4(void *a0);
+s32 MBi_IsSendEnabled(void);
+void MBi_OnInitializeDone(void);
+void ReportMbEnded(void *a0);
 
 #ifdef __cplusplus
 }

@@ -1,14 +1,14 @@
 #include "code_022a7e44.h"
 
-void func_ov004_022a7d00(CPSSoc *a0);
+void ReadBufferedHttpsRecord(CPSSoc *a0);
 
-s32 func_ov004_022a7e44(CPSSoc *a0) {
+s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *a0) {
     HttpsState *v1;
     u8 *v4;
 
     v1 = a0->mHttpsState;
     if (!v1->mReceivedBlock || v1->mReceivedBlockReady == 0) {
-        func_ov004_022a7d00(a0);
+        ReadBufferedHttpsRecord(a0);
     }
     v4 = v1->mReceivedBlock;
     if (v4 && v1->mReceivedBlockReady != 0) {

@@ -432,7 +432,7 @@ void func_ov003_020f741c(CCapturePokemon *a0) {
     v1 = a0->mUnk_242;
     data_020aa0c8.func_02000ff0(3);
     if (func_ov003_020d1634() != 0) {
-        a0->mUnk_298->func_02065970();
+        a0->mUnk_298->Reset();
     }
     func_ov003_020f7c28(&a0->mUnk_28c);
     v2 = a0->mUnk_2c38;

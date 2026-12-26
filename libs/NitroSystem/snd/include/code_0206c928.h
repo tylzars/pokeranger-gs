@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 s32 NNS_SndLockChannel(s32 a0);
-void func_0206c970(u32 a0);
+void NNS_SndUnlockChannel(u32 a0);
 
 #ifdef __cplusplus
 }
@@ -37,7 +37,7 @@ extern "C" {
 #endif
 
 s32 NNS_SndAllocAlarm(void);
-void func_0206ca04(s32 a0);
+void NNS_SndFreeAlarm(s32 a0);
 
 #ifdef __cplusplus
 }

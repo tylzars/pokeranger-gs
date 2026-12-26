@@ -59,7 +59,7 @@ void func_ov027_020d5e84(WirelessMessage *a0) {
         func_ov027_020d5740(0xa);
         return;
     }
-    func_02067bb8(0, 0);
+    WVR_TerminateAsync(0, 0);
     func_ov027_020d5740(0);
 }
 

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02076764(void);
+void OS_IrqDummy(void);
 
 #ifdef __cplusplus
 }

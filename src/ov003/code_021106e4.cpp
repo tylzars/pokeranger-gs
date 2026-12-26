@@ -365,7 +365,7 @@ void func_ov003_02110e2c(CSkyEnemyObject *a0) {
         if (v2 != 0) {
             return;
         }
-        if (MATH_Rand16_i(&data_020c20bc, 2) != 0) {
+        if (MATH_Rand16_i(&gRandContext, 2) != 0) {
             a0->mUnk_788 = -1;
             return;
         }
@@ -379,7 +379,7 @@ void func_ov003_02110e2c(CSkyEnemyObject *a0) {
     v5 = v4 + 1;
     if (v5 >= 0xf0) {
         v7 = 0;
-        a0->mUnk_78c = MATH_Rand16_i(&data_020c20bc, 0xf0);
+        a0->mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
     } else if (v5 <= 0x78) {
         v6 = v5 * 0xe38;
         v7 = v6 / 0x78;

@@ -23,12 +23,12 @@ struct Unkov004_022a0358Z {
     /* 10 */ s32 mUnk_10;
 };
 
-s32 func_ov004_022a0394();
+s32 RunSetSocketSslCommand();
 
-s32 func_ov004_022a0358(s32 a0, s32 a1) {
+s32 ExecSetSocketSslCommand(s32 a0, s32 a1) {
     struct Unkov004_022a0358Z *v1;
 
-    v1 = (struct Unkov004_022a0358Z *) func_ov004_0229dc6c(func_ov004_022a0394, (SOCLSocket *) a0, 1);
+    v1 = (struct Unkov004_022a0358Z *) SOCLi_CreateCommandPacket(RunSetSocketSslCommand, (SOCLSocket *) a0, 1);
     if (!v1) {
         return -0x21;
     }
@@ -71,9 +71,9 @@ struct Unkov004_022a0394D {
     /* 0c */ s32 mUnk_0c;
 };
 
-s32 func_ov004_022a80ac();
+s32 CPS_SetSsl();
 
-s32 func_ov004_022a0394(struct Unkov004_022a0394 *a0) {
+s32 RunSetSocketSslCommand(struct Unkov004_022a0394 *a0) {
     struct Unkov004_022a0394B *v1;
     struct Unkov004_022a0394C *v2;
     struct Unkov004_022a0394D *v3;
@@ -86,11 +86,11 @@ s32 func_ov004_022a0394(struct Unkov004_022a0394 *a0) {
     v4 = a0->mUnk_10;
     if (v4 != 0) {
         v3->mUnk_0c = v4;
-        func_ov004_022a80ac(1);
+        CPS_SetSsl(1);
         v1->mUnk_73 = 4;
     } else {
         v1->mUnk_73 = 0;
-        func_ov004_022a80ac(0);
+        CPS_SetSsl(0);
         v3->mUnk_0c = 0;
     }
     OS_UnlockMutex((OSMutex *) &v2->mUnk_e0);

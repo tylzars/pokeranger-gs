@@ -38,16 +38,16 @@ void func_ov004_02275bc0(void) {
         v2 = data_ov004_022ef470.mUnk_04;
         sp0.mUnk_08 = v2->mUnk_08;
         sp0.mUnk_09 = v2->mUnk_0a;
-        sp0.mUnk_00 = (int (*)(...))(func_ov004_02275a74);
-        sp0.mUnk_04 = (int (*)(...))(func_ov004_02275ab8);
+        sp0.mUnk_00 = (int (*)(...))(DWC_Alloc);
+        sp0.mUnk_04 = (int (*)(...))(DWC_Free);
         v2->mUnk_04 = 2;
         if (func_ov004_0226c210((struct Unkov004_0226c210 *) &sp0) != 0) {
             return;
         }
-        func_ov004_02275a28(9, 0xffff3be9);
+        DWCi_SetError(9, 0xffff3be9);
         return;
     }
-    func_ov004_02275a28(9, 0xffff3be9);
+    DWCi_SetError(9, 0xffff3be9);
 }
 
 void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -167,7 +167,7 @@ s32 func_ov004_02275e44(void) {
             return 2;
         case 3:
             func_ov004_02275d28();
-            func_ov004_02275a28(5, data_ov004_022ef470.mUnk_00);
+            DWCi_SetError(5, data_ov004_022ef470.mUnk_00);
             data_ov004_022ef470.mUnk_04->mUnk_04 = 7;
             data_ov004_022ef470.mUnk_04->mUnk_10 = 4;
             return 7;
@@ -190,7 +190,7 @@ s32 func_ov004_02275e44(void) {
     if (v4 < 0) {
         if (v4 >= -0xa) {
             data_ov004_022ef470.mUnk_04->mUnk_0c = 1;
-            func_ov004_02275a28(9, 0xffff3be9);
+            DWCi_SetError(9, 0xffff3be9);
             data_ov004_022ef470.mUnk_04->mUnk_04 = 8;
             return 8;
         }
@@ -200,7 +200,7 @@ s32 func_ov004_02275e44(void) {
             v7 = func_ov004_022a5314();
             data_ov004_022ef470.mUnk_00 = v4;
             func_ov004_02276018();
-            func_ov004_02275af4(v5, v6, 1, (u16) v7);
+            DWC_InitInetEx(v5, v6, 1, (u16) v7);
             func_ov004_0226f7c0(data_ov004_022ef470.mUnk_04->mUnk_14, 1);
             data_ov004_022ef470.mUnk_04->mUnk_10 = 1;
             data_ov004_022ef470.mUnk_04->mUnk_00 = 0;
@@ -210,7 +210,7 @@ s32 func_ov004_02275e44(void) {
         if (v8 < v4) {
             v4 = v8;
         }
-        func_ov004_02275a28(5, v4);
+        DWCi_SetError(5, v4);
         data_ov004_022ef470.mUnk_04->mUnk_04 = 7;
         return 7;
     }
@@ -237,7 +237,7 @@ void func_ov004_02276018(void) {
         return;
     }
     while (DWC_AC_Destroy() == 0) {
-        func_020779a0(0xa);
+        OS_Sleep(0xa);
     }
     data_ov004_022ef470.mUnk_04 = 0;
 }
@@ -347,7 +347,7 @@ s32 func_ov004_022761a0(struct Unkov004_022f2a20 *a0) {
     return 1;
 }
 
-s32 func_ov004_02276300(void) {
+s32 ReportIfDisconnected(void) {
     u32 v1;
 
     func_ov004_02275d28();
@@ -357,37 +357,36 @@ s32 func_ov004_02276300(void) {
             v1 = 0x63;
         }
         if (WCM_GetPhase() == 0xb) {
-            func_ov004_02275a28(9, 0xffff298c - v1);
+            DWCi_SetError(9, 0xffff298c - v1);
         } else {
-            func_ov004_02275a28(8, 0xffff2d10 - v1);
+            DWCi_SetError(8, 0xffff2d10 - v1);
         }
         return 1;
     }
     return 0;
 }
 
-s32 func_ov004_02276378(char *a0, s32 a1) {
+s32 StartServiceLocate(char *a0, s32 a1) {
     s32 v1;
 
-    if (func_ov004_02273904((void *(*) (char *, s32)) func_ov004_02275a74,
-                            (void (*)(char *, void *, s32)) func_ov004_02275ab8) == 0) {
+    if (CreateSvcLoc((void *(*) (char *, s32)) DWC_Alloc, (void (*)(char *, void *, s32)) DWC_Free) == 0) {
         return 0;
     }
-    v1 = (s32) strlen((const char *) a0) == 0 ? func_ov004_022739e8((const char *) &data_ov004_022b177c, (void *) a1)
-                                              : func_ov004_022739e8((const char *) a0, (void *) a1);
+    v1 = (s32) strlen((const char *) a0) == 0 ? StartSvcLocRequest((const char *) &data_ov004_022b177c, (void *) a1)
+                                              : StartSvcLocRequest((const char *) a0, (void *) a1);
     if (v1 != 0) {
         return 1;
     }
-    func_ov004_0227399c();
+    ReleaseSvcLoc();
     return 0;
 }
 
-s32 func_ov004_022763ec(void) {
+s32 UpdateServiceLocate(void) {
     s32 v1;
 
-    v1 = func_ov004_02273c50();
+    v1 = UpdateSvcLoc();
     if ((u32) (v1 - 3) <= 2) {
-        func_ov004_0227399c();
+        ReleaseSvcLoc();
     }
     return v1;
 }

@@ -1,6 +1,6 @@
 #include "code_02069d70.h"
 
-void func_02069d70(AnimBank *v1) {
+void NNS_G2dUnpackNAN(AnimBank *v1) {
     s32 v9;
     u16 i;
     u16 j;

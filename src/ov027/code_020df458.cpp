@@ -41,7 +41,7 @@ s32 CRangerNetScene::func_ov027_020df480() {
     s32 v3;
 
     v1 = 1;
-    v2 = data_020aa0f4.func_0200148c()->mUnk_06;
+    v2 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v2 & 2) != 0) {
         func_ov027_020df6ac(4);
     } else if ((u16) (v2 & 1) != 0) {

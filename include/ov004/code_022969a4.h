@@ -14,19 +14,19 @@ struct Unkov004_02296dfc;
 extern "C" {
 #endif
 
-void func_ov004_022969a4(void);
-struct Unkov004_022f1998_2 *func_ov004_02296aa8(void);
-struct ObjTextCanvas *func_ov004_02296af4(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4, s32 a5);
-void func_ov004_02296bd0(struct ObjTextCanvas *a0);
-struct Unkov004_02296dfc *func_ov004_02296bfc(s32 a0, s32 a1);
-void func_ov004_02296dfc(struct Unkov004_02296dfc *a0);
-void func_ov004_02296e60(u32 a0);
-void func_ov004_02296e84(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5);
-void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
-void func_ov004_0229701c(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, void *a7);
-void func_ov004_022970dc(struct Unkov004_02296dfc *a0, s32 a1);
-void func_ov004_022970f0(struct ObjTextCanvas *a0, s32 a1, s32 a2, OamRange *a3, s32 a4);
-void func_ov004_02297188(struct Unkov004_02296dfc *a0);
+void InitTextCanvases(void);
+struct Unkov004_022f1998_2 *ReleaseTextCanvases(void);
+struct ObjTextCanvas *CreateObjTextCanvas(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4, s32 a5);
+void DeleteObjTextCanvas(struct ObjTextCanvas *a0);
+struct Unkov004_02296dfc *InitBgTextCanvas(s32 a0, s32 a1);
+void ReleaseBgTextCanvas(struct Unkov004_02296dfc *a0);
+void ReleaseBgTextCanvasOfScreen(u32 a0);
+void DrawCanvasText(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5);
+void DrawCharsCentered(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
+void DrawCanvasTextRect(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, void *a7);
+void ClearBgTextCanvas(struct Unkov004_02296dfc *a0, s32 a1);
+void ArrangeObjTextCanvasRange(struct ObjTextCanvas *a0, s32 a1, s32 a2, OamRange *a3, s32 a4);
+void RequestBgTextCanvasUpload(struct Unkov004_02296dfc *a0);
 
 #ifdef __cplusplus
 }
@@ -52,11 +52,11 @@ typedef struct Unkov004_02296d74Z {
 extern "C" {
 #endif
 
-extern struct Unkov004_02296d74Z *data_ov004_022f1ac4;
-void func_ov004_02296d74(TaskEntry *task, void *arg);
-void func_ov004_02296f34(struct Unk0206bab4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5);
-extern const u16 data_ov004_022aff04[];
-extern const u16 data_ov004_022aff08[][2];
+extern struct Unkov004_02296d74Z *gTextCanvases;
+void AdvanceBgTextCanvasUpload(TaskEntry *task, void *arg);
+void DrawCanvasChar(struct Unk0206bab4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5);
+extern const u16 gBgTextCanvasCharOffsets[];
+extern const u16 gBgTextCanvasSizes[][2];
 
 #ifdef __cplusplus
 }

@@ -453,7 +453,7 @@ void func_02030fe4(struct Unk02030ad0 *a0, struct Unk02030fe4 *a1) {
 
 void func_02031054(struct Unk02030fe4 *a0, s32 a1) {
     struct Unk02030fe4 b0 = *a0;
-    u16 n = MATH_Rand16_i(&data_020c20bc, a1);
+    u16 n = MATH_Rand16_i(&gRandContext, a1);
     for (s32 i = 0; i < n; i++) {
         func_02031148(&b0);
     }

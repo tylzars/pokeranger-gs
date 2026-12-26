@@ -14,7 +14,7 @@ extern OSThread data_ov004_022f2e24;
 
 extern u32 data_ov004_022b3040;
 
-void func_ov004_022a0814(s32 a0);
+void CPS_SetThreadPriority(s32 a0);
 
 #ifdef __cplusplus
 }
@@ -136,9 +136,9 @@ extern "C" {
 
 extern u8 CPSMyMac[];
 
-void func_ov004_022a0ae8(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_ov004_022a0d38(void *a0, void *a1, void *a2, u16 a3);
-s32 func_ov004_022a0d90(s32 *a0);
+void send_packet(s32 a0, s32 a1, s32 a2, s32 a3);
+void CPSi_RecvCallbackFunc(void *a0, void *a1, void *a2, u16 a3);
+s32 receive_packet(s32 *a0);
 
 #ifdef __cplusplus
 }
@@ -197,10 +197,10 @@ struct Unkov004_022a15fc;
 extern "C" {
 #endif
 
-void func_ov004_022a15fc(s32 a0, s32 a1, struct Unkov004_022a15fc *a2);
-void func_ov004_022a16ac(void *a0, s32 a1, struct Unkov004_022a16acX *a2);
-void func_ov004_022a17e8(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
-void func_ov004_022a1b04(struct Unkov004_022a1a5c *a0, u32 a1);
+void send_ping(s32 a0, s32 a1, struct Unkov004_022a15fc *a2);
+void send_udp(void *a0, s32 a1, struct Unkov004_022a16acX *a2);
+void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
+void dispatch_arp(struct Unkov004_022a1a5c *a0, u32 a1);
 
 #ifdef __cplusplus
 }
@@ -209,7 +209,7 @@ void func_ov004_022a1b04(struct Unkov004_022a1a5c *a0, u32 a1);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u8 data_ov004_022b304c[12];
+extern u8 gIpv4LlcSnapHeader[12];
 #ifdef __cplusplus
 }
 #endif
@@ -236,7 +236,7 @@ typedef struct IcmpHeader {
 extern "C" {
 #endif
 
-void func_ov004_022a1e4c(IpHeader *a0, IcmpHeader *a1, s32 a2);
+void dispatch_icmp(IpHeader *a0, IcmpHeader *a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -296,7 +296,7 @@ struct Unkov004_022a24f4_3;
 extern "C" {
 #endif
 
-void func_ov004_022a2244(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f4B *a1, s32 a2, s32 a3);
+void tcp_send_rst(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f4B *a1, s32 a2, s32 a3);
 
 #ifdef __cplusplus
 }
@@ -308,8 +308,8 @@ void func_ov004_022a2244(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f
 extern "C" {
 #endif
 
-void func_ov004_022a2380(IpHeader *a0, TcpHeader *a1, CPSSoc *a2);
-BOOL func_ov004_022a246c(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
+void dt_syn_listen(IpHeader *a0, TcpHeader *a1, CPSSoc *a2);
+BOOL find_specific_socket(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
 
 #ifdef __cplusplus
 }
@@ -350,8 +350,8 @@ void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 extern "C" {
 #endif
 
-void func_ov004_022a1c48(IpHeader *v1, IcmpHeader *v2, u32 v3);
-void func_ov004_022a1d2c(IpHeader *v1, IcmpHeader *v2, u32 v3);
+void reply_icmp(IpHeader *v1, IcmpHeader *v2, u32 v3);
+void process_icmp_reply(IpHeader *v1, IcmpHeader *v2, u32 v3);
 
 #ifdef __cplusplus
 }
@@ -361,9 +361,9 @@ void func_ov004_022a1d2c(IpHeader *v1, IcmpHeader *v2, u32 v3);
 extern "C" {
 #endif
 
-void func_ov004_022a25cc(IpHeader *v1, TcpHeader *v2, u32 v3);
-void func_ov004_022a26c4(IpHeader *v1, TcpHeader *v2, u32 v3);
-void func_ov004_022a29dc(IpHeader *v1, TcpHeader *v2, u32 v3);
+void dt_synack(IpHeader *v1, TcpHeader *v2, u32 v3);
+void dt_ack(IpHeader *v1, TcpHeader *v2, u32 v3);
+void dt_fin(IpHeader *v1, TcpHeader *v2, u32 v3);
 
 #ifdef __cplusplus
 }
@@ -380,8 +380,8 @@ typedef struct UdpHeader {
 extern "C" {
 #endif
 
-void func_ov004_022a2ae4(IpHeader *a0, TcpHeader *a1, s32 a2);
-void func_ov004_022a2c04(IpHeader *a0, UdpHeader *a1, u32 a2);
+void dispatch_tcp(IpHeader *a0, TcpHeader *a1, s32 a2);
+void dispatch_udp(IpHeader *a0, UdpHeader *a1, u32 a2);
 
 #ifdef __cplusplus
 }
@@ -443,7 +443,7 @@ void CPS_SocDatagramMode(void);
 extern "C" {
 #endif
 
-void func_ov004_022a3454(s32 a0, s32 a1, s32 a2);
+void CPS_SocBind(s32 a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -468,7 +468,7 @@ struct Unkov004_022a353cZ;
 extern "C" {
 #endif
 
-s32 func_ov004_022a353c(struct Unkov004_022a353cZ *a0);
+s32 CPSi_TcpConnectRaw(struct Unkov004_022a353cZ *a0);
 
 #ifdef __cplusplus
 }
@@ -478,7 +478,7 @@ s32 func_ov004_022a353c(struct Unkov004_022a353cZ *a0);
 extern "C" {
 #endif
 
-s32 func_ov004_022a35f0(void);
+s32 CPS_TcpConnect(void);
 
 #ifdef __cplusplus
 }
@@ -498,7 +498,7 @@ void CPSi_TcpShutdownRaw(CPSSoc *socket);
 extern "C" {
 #endif
 
-void func_ov004_022a3680(void);
+void CPS_TcpShutdown(void);
 
 #ifdef __cplusplus
 }
@@ -508,10 +508,10 @@ void func_ov004_022a3680(void);
 extern "C" {
 #endif
 
-u8 *func_ov004_022a3744(u32 *a0, CPSSoc *a1);
-u8 *func_ov004_022a3798(u32 *a0, CPSSoc *a1);
-const u8 *func_ov004_022a3814(s32 *a0);
-void func_ov004_022a3878(u32 a0, CPSSoc *a1);
+u8 *udp_read_raw(u32 *a0, CPSSoc *a1);
+u8 *CPSi_TcpReadRaw(u32 *a0, CPSSoc *a1);
+const u8 *CPS_SocRead(s32 *a0);
+void CPSi_SocConsumeRaw(u32 a0, CPSSoc *a1);
 void CPS_SocConsume(u32 a0);
 
 #ifdef __cplusplus
@@ -533,10 +533,10 @@ void tcp_write_do2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 sec
 extern "C" {
 #endif
 
-s32 func_ov004_022a3c48(const u8 *v2, s32 v3, const u8 *v4, s32 v5);
-s32 func_ov004_022a3d1c(const void *a0, s32 a1);
-s32 func_ov004_022a3db4(void);
-void func_ov004_022a3e24(void);
+s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5);
+s32 CPS_SocWrite(const void *a0, s32 a1);
+s32 CPS_SocGetLength(void);
+void CPS_SocFlush(void);
 
 #ifdef __cplusplus
 }
@@ -546,7 +546,7 @@ void func_ov004_022a3e24(void);
 extern "C" {
 #endif
 
-void func_ov004_022a3f04(void);
+void scavenger(void);
 
 #ifdef __cplusplus
 }
@@ -566,7 +566,7 @@ u8 *pad_mem(u8 pattern, u32 minimum, u8 *position, u32 currentLength);
 extern "C" {
 #endif
 
-s32 func_ov004_022a4434(void);
+s32 dhcp_send_discover(void);
 
 #ifdef __cplusplus
 }
@@ -588,7 +588,7 @@ BOOL dhcp_discover_server(void);
 extern "C" {
 #endif
 
-s32 func_ov004_022a4aa4(void);
+s32 dhcp_release_server(void);
 
 #ifdef __cplusplus
 }
@@ -608,7 +608,7 @@ u8 *dns_skipname(u8 *name);
 extern "C" {
 #endif
 
-s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4);
+s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4);
 
 #ifdef __cplusplus
 }
@@ -618,8 +618,8 @@ s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4);
 extern "C" {
 #endif
 
-s32 func_ov004_022a4de8(u8 *a0, u8 **a1);
-s32 func_ov004_022a4e1c(u8 *a0, u32 *a1);
+s32 strtol10(u8 *a0, u8 **a1);
+s32 rawip(u8 *a0, u32 *a1);
 
 #ifdef __cplusplus
 }
@@ -629,7 +629,7 @@ s32 func_ov004_022a4e1c(u8 *a0, u32 *a1);
 extern "C" {
 #endif
 
-s32 func_ov004_022a4eb8(const u8 *a0, s32 a1, s32 a2);
+s32 resolve_sub(const u8 *a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -646,7 +646,7 @@ extern u32 CPSDnsIp[2];
 
 extern u32 CPSMyIp;
 
-u32 func_ov004_022a4f1c(const char *name);
+u32 CPS_Resolve(const char *name);
 
 #ifdef __cplusplus
 }
@@ -656,8 +656,8 @@ u32 func_ov004_022a4f1c(const char *name);
 extern "C" {
 #endif
 extern void *(*data_ov004_022f2c90)(u32 size);
-extern s32 data_ov004_022f2c98;
-extern s32 data_ov004_022f2ca8;
+extern s32 CPSNetMask;
+extern s32 CPSGatewayIp;
 extern void (*data_ov004_022f2cbc)(void *block);
 extern MATHRandContext32 data_ov004_022f2ce4;
 #ifdef __cplusplus

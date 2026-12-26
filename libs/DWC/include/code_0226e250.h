@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-u32 func_ov004_0226e250(ACWORK *work);
+u32 SearchDifferChannel(ACWORK *work);
 
 #ifdef __cplusplus
 }

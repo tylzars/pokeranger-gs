@@ -44,10 +44,10 @@ typedef struct Unkov004_022afd5c {
 extern "C" {
 #endif
 
-extern const struct Unkov004_022afd5c data_ov004_022afd5c;
+extern const struct Unkov004_022afd5c gApScanParamTemplate;
 
 void ReleaseApScan(void);
-s32 func_ov004_0228fe84(void);
+s32 InitApScan(void);
 
 #ifdef __cplusplus
 }
@@ -59,8 +59,8 @@ s32 func_ov004_0228fe84(void);
 extern "C" {
 #endif
 
-s32 func_ov004_02290020(ApScanEntry **a0);
-void func_ov004_0229007c(WirelessMessage *a0);
+s32 CountApScanEntries(ApScanEntry **a0);
+void ApScanCallback(WirelessMessage *a0);
 
 #ifdef __cplusplus
 }

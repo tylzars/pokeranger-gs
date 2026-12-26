@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0208bde0(s32 a0);
+void MBi_InitTaskInfo(s32 a0);
 
 #ifdef __cplusplus
 }

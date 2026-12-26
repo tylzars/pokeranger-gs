@@ -260,9 +260,9 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
     }
     if (a0->mUnk_08 != 0) {
         a0->mUnk_2c = 2;
-        a0->mUnk_30 = func_02001180(a0->mUnk_2c * 4);
+        a0->mUnk_30 = AllocArray(a0->mUnk_2c * 4);
         MI_CpuFill8(a0->mUnk_30, 0, a0->mUnk_2c * 4);
-        a0->mUnk_34 = func_02001180(a0->mUnk_2c * 4);
+        a0->mUnk_34 = AllocArray(a0->mUnk_2c * 4);
         MI_CpuFill8(a0->mUnk_34, 0, a0->mUnk_2c * 4);
     } else {
         a0->mUnk_2c = 0;
@@ -276,15 +276,15 @@ void func_ov002_020f8850(void) {}
 
 UnkStruct_020f8854::~UnkStruct_020f8854() {
     if (mUnk_34) {
-        func_020011b4(mUnk_34);
+        FreeArray(mUnk_34);
         mUnk_34 = 0;
     }
     if (mUnk_30) {
-        func_020011b4(mUnk_30);
+        FreeArray(mUnk_30);
         mUnk_30 = 0;
     }
     if (mUnk_0c) {
-        func_020011b4(mUnk_0c);
+        FreeArray(mUnk_0c);
         mUnk_0c = 0;
     }
 }

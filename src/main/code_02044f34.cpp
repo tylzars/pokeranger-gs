@@ -62,13 +62,13 @@ void CCommuScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 0);
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(4);
-    func_02074328();
+    GX_DisableBankForBG();
     GX_SetBankForBG(3);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForSubBG(0x180);
-    func_02073f6c(0);
+    GX_SetBankForSubOBJ(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e34((struct Unk02009e34 *) sp1c);
     func_02009e64((struct Unk02009e34 *) sp1c, 2);
@@ -102,7 +102,7 @@ void CCommuScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02001e44((s32) &data_020aa2c4, (s32) func_02046510);
+    func_02001e44((s32) &gEventFlags, (s32) func_02046510);
     func_02009e60(sp1c);
 }
 
@@ -147,7 +147,7 @@ struct Unk020b9a00 data_020b9a00;
 void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
-    func_02001e44((s32) ((u8 *) &data_020aa2c4), (s32) func_0200de38);
+    func_02001e44((s32) ((u8 *) &gEventFlags), (s32) func_0200de38);
     func_020775d8((struct Unk020c6594_11 *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4.mUnk_00;
@@ -167,7 +167,7 @@ s32 CCommuScene::func_v2() {
     UnkStruct_020422a4 *v7;
 
     mUnk_88c = 0;
-    data_020aa0f4.func_0200148c();
+    gChapterProgress.func_0200148c();
     mUnk_894 = 0;
     v1 = data_020b99f4.mUnk_04;
     if (v1->vfunc_40() == 0) {

@@ -42,12 +42,12 @@ void CARDi_InitCommon(void);
 extern "C" {
 #endif
 
-extern s32 data_020c8620;
+extern s32 gCardEnabled;
 
-s32 func_020832ec(void);
-void func_020832fc(void);
-void func_02083314(u32 a0);
-s32 func_02083324(void);
+s32 CARD_IsEnabled(void);
+void CARD_CheckEnabled(void);
+void CARD_Enable(u32 a0);
+s32 CARDi_WaitAsync(void);
 
 #ifdef __cplusplus
 }

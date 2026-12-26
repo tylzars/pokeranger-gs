@@ -241,7 +241,7 @@ void CCommuScene::func_0204601c() {
             v8 = (struct Unk0204601cSrc *) v7->vfunc_58(v4);
             *(u8 *) ((u8 *) v6) = v8->mUnk_1f;
             *(u8 *) ((u8 *) v6 + 1) = v8->mUnk_20;
-            func_0208cf44((void *) (v6 + 2), (const void *) v8);
+            CopyString((void *) (v6 + 2), (const void *) v8);
             v9 = (s32) func_0204467c(data_020b99f4.mUnk_04, v4);
             v10 = 0;
             do {

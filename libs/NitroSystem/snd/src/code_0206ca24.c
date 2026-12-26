@@ -8,7 +8,7 @@ struct Unk020c4640 {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk020c4640 *func_0206ca24(void) {
+struct Unk020c4640 *NNSi_SndInitResourceMgr(void) {
     (*(struct Unk020c4640 *) &sCaptureLock).mUnk_08 = 0;
     (*(struct Unk020c4640 *) &sCaptureLock).mUnk_00 = 0;
     (*(struct Unk020c4640 *) &sCaptureLock).mUnk_04 = 0;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_02077c24(void);
+u32 OS_IsRunOnEmulator(void);
 
 #ifdef __cplusplus
 }

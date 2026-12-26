@@ -4,9 +4,9 @@
 extern "C" {
 #endif
 
-void func_ov004_0228e75c(void);
-void func_ov004_0228e7b4(void);
-void func_ov004_0228e820(void);
+void SetupConnectMessage(void);
+void LoadConnectMessageFileAndSetBgCnt(void);
+void StartConnectMessageFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -34,8 +34,8 @@ void UpdateConnectMessage(void);
 extern "C" {
 #endif
 
-void func_ov004_0228e938(void);
-void func_ov004_0228e93c(void);
+void UpdateConnectMessageInputNop(void);
+void UpdateConnectMessageNop(void);
 
 #ifdef __cplusplus
 }

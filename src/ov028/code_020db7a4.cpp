@@ -218,10 +218,10 @@ static inline s32 func_ov028_020dbc7c_inline3(Unkov028_020dbef0C *a0) {
 }
 
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
-    CTouchPanel *t = data_020aa19c.func_02001d9c();
+    CTouchPanel *t = gGameData.func_02001d9c();
     s32 v1 = func_ov028_020dbc7c_inline2(this);
     UnkStruct_020b617c *v3 = &data_020b617c;
-    UnkStruct_020aa0f4 *v4 = &data_020aa0f4;
+    UnkStruct_020aa0f4 *v4 = &gChapterProgress;
     s32 v2 = 0;
 
     if (t->mUnk_0c) {

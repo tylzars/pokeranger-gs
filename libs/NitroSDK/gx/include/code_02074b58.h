@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02074b58(struct Unk02074ddc *a0, s32 a1);
+void AdvanceCommandList(struct Unk02074ddc *a0, s32 a1);
 
 #ifdef __cplusplus
 }

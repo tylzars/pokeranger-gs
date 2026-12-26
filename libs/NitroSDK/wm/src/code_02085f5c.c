@@ -2,14 +2,14 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 
-s32 func_02085f5c(WirelessMessageCallback a0, s32 a1) {
+s32 WM_DisconnectChildren(WirelessMessageCallback a0, s32 a1) {
     WMArm9Buf *v1;
     s32 v2;
     s32 v3;
 
-    v1 = func_02084ab0();
+    v1 = GetSystemWork();
     v2 = WMi_CheckStateEx(2, 7, 9);
     if (v2 != 0) {
         return v2;

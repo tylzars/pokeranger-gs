@@ -5,16 +5,16 @@
 #include "ov027/code_020da640.h"
 #include "ov027/code_020da458.h"
 
-void func_ov027_020da640(void) {
-    MI_CpuFill8(func_ov027_020da634(), 0, 0x14);
+void ClearChildTable(void) {
+    MI_CpuFill8(GetChildTable(), 0, 0x14);
 }
 
-struct LinkTransfer *func_ov027_020da658(void) {
-    return (struct LinkTransfer *) ((u8 *) func_ov027_020da4d0() + 0xcc);
+struct LinkTransfer *GetTransfer(void) {
+    return (struct LinkTransfer *) ((u8 *) GetWirelessLink() + 0xcc);
 }
 
-struct LinkTransfer *func_ov027_020da668(void) {
-    struct LinkTransfer *p = func_ov027_020da658();
+struct LinkTransfer *ClearTransferMode(void) {
+    struct LinkTransfer *p = GetTransfer();
 
     ((u8 *) p)[0x18] = 0;
     return p;
@@ -48,30 +48,30 @@ struct Unk020da68c {
     u32 mUnk_00_0 : 8;
 };
 
-s32 func_ov027_020da67c(void) {
-    return func_ov027_020da4d0()->mGgid;
+s32 GetWirelessGgid(void) {
+    return GetWirelessLink()->mGgid;
 }
 
-s32 func_ov027_020da68c(void) {
-    return ((struct Unk020da68c *) &func_ov027_020da4d0()->mGameInfo)->mUnk_00_0;
+s32 GetLinkTagProtocolId(void) {
+    return ((struct Unk020da68c *) &GetWirelessLink()->mGameInfo)->mUnk_00_0;
 }
 
-s32 func_ov027_020da6a4(void) {
-    return (u32) (((struct Unkov027_020eacdc_5 *) func_ov027_020da4d0())->mUnk_40 << 0x14) >> 0x1c;
+s32 GetLinkTagVersion(void) {
+    return (u32) (((struct Unkov027_020eacdc_5 *) GetWirelessLink())->mUnk_40 << 0x14) >> 0x1c;
 }
 
-s32 func_ov027_020da6bc(void) {
-    return ((struct Unkov027_020eacdc_5 *) func_ov027_020da4d0())->mUnk_44 >> 0x10;
+s32 GetGameTagMatchId(void) {
+    return ((struct Unkov027_020eacdc_5 *) GetWirelessLink())->mUnk_44 >> 0x10;
 }
 
-s32 func_ov027_020da6d0(void) {
+s32 GetBeaconGameInfoSize(void) {
     return 0x38;
 }
 
-s32 func_ov027_020da6d8(void) {
-    return (s32) ((u8 *) func_ov027_020da4d0() + 0x40);
+s32 GetBeaconTags(void) {
+    return (s32) ((u8 *) GetWirelessLink() + 0x40);
 }
 
-s32 func_ov027_020da6e8(void) {
-    return (s32) ((u8 *) func_ov027_020da4d0() + 0x78);
+s32 GetConnectSsid(void) {
+    return (s32) ((u8 *) GetWirelessLink() + 0x78);
 }

@@ -1,13 +1,13 @@
 #include "code_020873dc.h"
 #include "code_020846d0.h"
 
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 
 s32 WM_MeasureChannel(WMCallback a, s32 b, s32 c, s32 d, u16 e) {
     Unk02071f88 m;
     s32 r;
 
-    func_02084ab0();
+    GetSystemWork();
     r = WMi_CheckStateEx(1, 2);
     if (r != 0) {
         return r;

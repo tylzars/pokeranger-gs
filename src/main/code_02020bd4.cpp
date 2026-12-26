@@ -113,7 +113,7 @@ void func_02020d98(UnkStruct_0201fd68 *a0) {
     func_02081290();
     a0->mUnk_3370 = (s32) data_020aa0c8.func_02000edc(func_02081344((struct Unk02081344 *) &a0->mUnk_1c, -1, 0, 0), 4);
     if (((s32(*)(...)) func_02081384)(a0->mUnk_32e8, a0->mUnk_3370, &a0->mUnk_1c, -1, 0, 0) == 0) {
-        func_020793c0();
+        OS_Terminate();
     }
     a0->mUnk_3374 = (s32) data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
     a0->mUnk_3378 =
@@ -334,8 +334,8 @@ s32 func_02021670(void) {
 }
 
 void func_02021678(s32 a0) {
-    func_02065204();
-    func_02065930(2, (u8 *) data_020a2f18);
+    InitScriptTables();
+    SetSyscallPage(2, (u8 *) data_020a2f18);
 }
 
 UnkStruct_02021694::~UnkStruct_02021694() {}

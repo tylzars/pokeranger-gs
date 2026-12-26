@@ -133,7 +133,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
             v1 = 2;
             break;
         case 11:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             a0->mUnk_58 = 12;
             a0->mUnk_68 = 0;
             v1 = 1;
@@ -142,7 +142,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
             v1 = 1;
             break;
         case 13:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             v1 = (a0->mUnk_68 | 0x80) & 0xff;
             break;
         default:
@@ -200,16 +200,16 @@ s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
-    func_02083aa8();
+    GetBackupPageSize();
     CARD_GetBackupTotalSize();
     mUnk_10 = a4;
-    func_020833d8((u16) mLockId);
-    v1 = (func_02083a6c() & 0xff) == 1;
+    CARD_LockBackup((u16) mLockId);
+    v1 = (GetCardCommandType() & 0xff) == 1;
     if (v1 != 0) {
         CARDi_RequestStreamCommand((u32) p2, (u8 *) a1, (u32) a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1,
                                    (u32) 8, (u32) 0xa, (u32) 2);
     } else {
-        v2 = (func_02083a6c() & 0xff) == 2;
+        v2 = (GetCardCommandType() & 0xff) == 2;
         if (v2 != 0) {
             CARDi_RequestStreamCommand((u32) p2, (u8 *) a1, (u32) a3, (CARDCallback) func_020059fc, (void *) this,
                                        (u32) 1, (u32) 7, (u32) 0xa, (u32) 2);
@@ -237,16 +237,16 @@ s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     if (mIsOpen == 0 && func_v2() == 0) {
         return 0;
     }
-    func_02083aa8();
+    GetBackupPageSize();
     CARD_GetBackupTotalSize();
     mUnk_10 = a4;
-    func_020833d8((u16) mLockId);
-    v1 = (func_02083a6c() & 0xff) == 1;
+    CARD_LockBackup((u16) mLockId);
+    v1 = (GetCardCommandType() & 0xff) == 1;
     if (v1 != 0) {
         CARDi_RequestStreamCommand((u32) a1, (u8 *) p2, (u32) a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1,
                                    (u32) 6, (u32) 1, (u32) 0);
     } else {
-        v2 = (func_02083a6c() & 0xff) == 2;
+        v2 = (GetCardCommandType() & 0xff) == 2;
         if (v2 != 0) {
             CARDi_RequestStreamCommand((u32) a1, (u8 *) p2, (u32) a3, (CARDCallback) func_020059fc, (void *) this,
                                        (u32) 1, (u32) 6, (u32) 1, (u32) 0);
@@ -265,7 +265,7 @@ s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
 
 s32 CBackup::func_v6(s32 a1) {
     if (a1 != 0) {
-        func_02083bf4();
+        CARD_WaitBackupAsync();
         return 1;
     }
     return mUnk_14 == 0;

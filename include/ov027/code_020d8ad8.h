@@ -17,5 +17,5 @@ struct Unkov027_020da558 {
     /* d */ u8 mUnk_0d;
 };
 
-s32 func_ov027_020d8c10(void);
-void func_ov027_020d8c7c(struct Unkov027_020d8c7c *a0);
+s32 SetNextLinkScanChannel(void);
+void LinkIndicationCallback(struct Unkov027_020d8c7c *a0);

@@ -18,29 +18,29 @@
 #include "code_02075988.h"
 #include "ov004/code_022921c8.h"
 
-s32 func_ov004_02285530(void) {
+s32 ValueRecordsPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0;
 }
 
-void func_ov004_02285550(void) {
+void SetupValueRecords(void) {
     gValueRecordsShowNext.mUnk_02 = 0;
-    func_ov004_022855b0();
+    LoadValueRecordsFilesAndSetBgCnt();
     LoadHlSetScr();
-    func_ov004_0227da28(0x36, -1, 0);
-    func_ov004_0227dbd4(2);
-    func_ov004_0227dc5c(0x22);
-    func_ov004_0227d1c8(0);
-    func_ov004_022814c4();
+    ShowSubScreenMessage(0x36, -1, 0);
+    CreateObjectsForMenuPair(2);
+    PrintMessage(0x22);
+    CreateAnimatedIcon(0);
+    InitValueRecordsRequest();
     StartSoundSeq(0xb);
-    func_ov004_02281b5c(func_ov004_02285658);
+    SetUpdateFunction(StartValueRecordsFadeIn);
 }
 
-s32 func_ov004_022855b0(void) {
+s32 LoadValueRecordsFilesAndSetBgCnt(void) {
     s32 v1;
 
-    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -50,38 +50,38 @@ s32 func_ov004_022855b0(void) {
     return v1;
 }
 
-void func_ov004_02285658(void) {
+void StartValueRecordsFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_022856ac);
+    SetUpdateFunction(UpdateValueRecordsFadeIn);
 }
 
-void func_ov004_022856ac(void) {
+void UpdateValueRecordsFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(1);
-    func_ov004_02281b5c(func_ov004_022856e8);
+    CreateSlideButtonsForMenuPair(1);
+    SetUpdateFunction(UpdateValueRecordsButtonsIn);
 }
 
-void func_ov004_022856e8(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateValueRecordsButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    gValueRecordsShowNext.mUnk_04 = func_ov004_022988b4(1, UpdateValueRecordsDuringRequest, NULL, 0x78);
-    func_ov004_02281b5c(func_ov004_02285730);
+    gValueRecordsShowNext.mUnk_04 = AddTask(1, UpdateValueRecordsDuringRequest, NULL, 0x78);
+    SetUpdateFunction(UpdateValueRecords);
 }
 
-void func_ov004_02285730(void) {
-    func_ov004_02285804();
-    func_ov004_0228583c();
-    func_ov004_02285840();
-    switch (func_ov004_02281624()) {
+void UpdateValueRecords(void) {
+    UpdateValueRecordsInput();
+    UpdateValueRecordsNop();
+    UpdateValueRecordsResult();
+    switch (RunValueRecordsRequestForStatus()) {
         case 0:
             return;
         case 1:
@@ -89,148 +89,148 @@ void func_ov004_02285730(void) {
                 return;
             }
             gValueRecordsShowNext.mUnk_00 = 1;
-            func_ov004_0229897c(1, gValueRecordsShowNext.mUnk_04);
+            RemoveTaskEntryWrapper(1, gValueRecordsShowNext.mUnk_04);
             gValueRecordsShowNext.mUnk_04 = 0;
-            func_ov004_02281b5c(func_ov004_02285a70);
+            SetUpdateFunction(UpdateValueRecordsFrames);
             break;
         case 2:
             if (gValueRecordsShowNext.mUnk_04 == 0) {
                 return;
             }
             StopSoundSeq();
-            func_ov004_022921c8(0xc, 1, 1, -1, 0);
+            CreateMessageBox(0xc, 1, 1, -1, 0);
             StartSoundSeq(9);
-            func_ov004_0227d554();
-            func_ov004_0229897c(1, gValueRecordsShowNext.mUnk_04);
+            DisableButtonTouch();
+            RemoveTaskEntryWrapper(1, gValueRecordsShowNext.mUnk_04);
             gValueRecordsShowNext.mUnk_04 = 0;
-            func_ov004_02281b5c(func_ov004_02285a24);
+            SetUpdateFunction(UpdateValueRecordsMessageResult);
             break;
     }
 }
 
-void func_ov004_02285804(void) {
+void UpdateValueRecordsInput(void) {
     if (AreKeysPressed(2) != 0) {
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
         return;
     }
-    if (func_ov004_02285530() == 0) {
+    if (ValueRecordsPAD_DetectFold() == 0) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_0228583c(void) {}
+void UpdateValueRecordsNop(void) {}
 
-void func_ov004_02285840(void) {
+void UpdateValueRecordsResult(void) {
     TaskEntry *v1;
 
-    if (func_ov004_0227d4c8() != 0) {
+    if (GetButtonResult() != 0) {
         return;
     }
     v1 = gValueRecordsShowNext.mUnk_04;
     if (v1 == 0) {
         return;
     }
-    func_ov004_0229895c(1, v1);
+    RequestTaskRemoval(1, v1);
     gValueRecordsShowNext.mUnk_04 = 0;
-    func_ov004_0227d554();
-    func_ov004_02281b5c(StartValueRecordsCloseWithoutNext);
+    DisableButtonTouch();
+    SetUpdateFunction(StartValueRecordsCloseWithoutNext);
 }
 
 void StartValueRecordsClose(void) {
-    func_ov004_0227d554();
+    DisableButtonTouch();
     if (gValueRecordsShowNext.mUnk_04 != 0) {
-        func_ov004_0229897c(1, gValueRecordsShowNext.mUnk_04);
+        RemoveTaskEntryWrapper(1, gValueRecordsShowNext.mUnk_04);
     }
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_022858c8);
+    SetUpdateFunction(UpdateValueRecordsFadeOut);
 }
 
-void func_ov004_022858c8(void) {
+void UpdateValueRecordsFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
+    StartSlideButtonsOut();
     if (gValueRecordsShowNext.mUnk_00 == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(UpdateValueRecordsRelease);
+    SetUpdateFunction(UpdateValueRecordsRelease);
 }
 
 struct Unkov004_022f1a0c gValueRecordsShowNext;
 
-void func_ov004_02297740(void);
-void func_ov004_02285840(void);
-void func_ov004_02285804(void);
-void func_ov004_02298804(int listIndex);
+void UpdateKeyTouchInput(void);
+void UpdateValueRecordsResult(void);
+void UpdateValueRecordsInput(void);
+void RunTasksAndRemoveRequested(int listIndex);
 void ReleaseAnimatedIcon(void);
 void ReleaseValueRecordsRequest(int succeeded);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void ClearDispcntBits(int screen, u32 bits);
-void func_ov004_02285aec(void);
-void func_ov004_0228d8e4(void);
-void func_ov004_02281b6c(u32 first, u32 second);
-BOOL func_ov004_0227d510(void);
+void SetupValueRecordsNext(void);
+void SetupWay(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
+BOOL IsSlideButtonsNotSlidingOut(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_02296e60(u32 index);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 
 void UpdateValueRecordsRelease(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(0);
     if ((checkResult == 0) &&
         (((gValueRecordsShowNext.mUnk_00 != 0 || (checkResult = IsBlendBrightnessFadeSlotBusy(1), checkResult == 0)) &&
-          (checkResult = func_ov004_0227d510(), checkResult != 0)))) {
+          (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)))) {
         ReleaseValueRecordsRequest((gValueRecordsShowNext.mUnk_00 != 0));
         ReleaseAnimatedIcon();
-        func_ov004_02296e60(0);
+        ReleaseBgTextCanvasOfScreen(0);
         if (gValueRecordsShowNext.mUnk_00 == 0) {
             HideSubScreenMessage();
             ClearDispcntBits(1, 1);
         }
         ClearDispcntBits(0, 0x15);
         if (gValueRecordsShowNext.mUnk_00 == 0) {
-            func_ov004_02281b6c(2, 1);
-            func_ov004_02281b5c(func_ov004_0228d8e4);
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(SetupWay);
             return;
         }
-        func_ov004_02281b6c(0, 0);
-        func_ov004_02281b5c(func_ov004_02285aec);
+        SetPrimaryMenuPair(0, 0);
+        SetUpdateFunction(SetupValueRecordsNext);
     }
 }
 
 void UpdateValueRecordsDuringRequest(TaskEntry *task, void *arg) {
-    func_ov004_02297740();
-    func_ov004_02298804(0);
-    func_ov004_02285804();
-    func_ov004_02285840();
+    UpdateKeyTouchInput();
+    RunTasksAndRemoveRequested(0);
+    UpdateValueRecordsInput();
+    UpdateValueRecordsResult();
 }
 
-void func_ov004_02285a24(void) {
+void UpdateValueRecordsMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02285a50));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateValueRecordsMessageClose));
 }
 
-void func_ov004_02285a50(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateValueRecordsMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) StartValueRecordsClose));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) StartValueRecordsClose));
 }
 
-void func_ov004_02285a70(void) {
-    func_ov004_02285804();
-    func_ov004_0228583c();
-    func_ov004_02285840();
+void UpdateValueRecordsFrames(void) {
+    UpdateValueRecordsInput();
+    UpdateValueRecordsNop();
+    UpdateValueRecordsResult();
     if (++gValueRecordsShowNext.mUnk_02 < 0x438u) {
         return;
     }
     StopSoundSeq();
-    func_ov004_02281b5c(StartValueRecordsClose);
+    SetUpdateFunction(StartValueRecordsClose);
 }
 
 void StopSoundSeq(void);
@@ -241,5 +241,5 @@ void StartValueRecordsCloseWithoutNext(void) {
     StopSoundSeq();
     StartSoundSeq(7);
     gValueRecordsShowNext.mUnk_00 = 0;
-    func_ov004_02281b5c(StartValueRecordsClose);
+    SetUpdateFunction(StartValueRecordsClose);
 }

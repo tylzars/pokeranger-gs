@@ -88,11 +88,11 @@ struct Unkov004_022a74dcZ {
     /* 1f */ u8 mUnk_1f[0x4];
 };
 
-s32 func_ov004_022a3a40(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
 const u8 data_ov004_022b00c8[8] = {0x15, 3, 0, 0, 2, 1, 0x29, 0};
 
-void func_ov004_022a74dc(struct Unkov004_022a74dc *a0) {
+void SendOneByteRecordAndMessageDigests(struct Unkov004_022a74dc *a0) {
     struct Unkov004_022a6c80 *v1;
     struct Unkov004_022a74dcZ *v2;
 
@@ -119,14 +119,15 @@ void func_ov004_022a74dc(struct Unkov004_022a74dc *a0) {
     v2->mUnk_0d = 0;
     v2->mUnk_0e = 0x24;
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(v1->mUnk_3a4, &v1->mUnk_3fc, 0x58);
-    func_ov004_022a679c((HttpsState *) v1, (u8 *) v2->mUnk_0f, 0);
+    ComputeLabeledMessageDigest16((HttpsState *) v1, (u8 *) v2->mUnk_0f, 0);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(&v1->mUnk_3fc, v1->mUnk_3a4, 0x58);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(v1->mUnk_2ec, &v1->mUnk_348, 0x5c);
-    func_ov004_022a6878((HttpsState *) v1, (u8 *) v2->mUnk_1f, 0);
+    ComputeLabeledMessageDigest20((HttpsState *) v1, (u8 *) v2->mUnk_1f, 0);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(&v1->mUnk_348, v1->mUnk_2ec, 0x5c);
-    func_ov004_022a6ef0((HttpsState *) v1, (u8 *) &v2->mUnk_0b, 0x28);
-    func_ov004_022a3a40((const u8 *) v2, func_ov004_022a6c80((HttpsState *) v1, (u8 *) &v2->mUnk_06) + 6, 0, 0,
-                        (CPSSoc *) a0);
+    UpdateMessageHashes((HttpsState *) v1, (u8 *) &v2->mUnk_0b, 0x28);
+    CPSi_TcpWrite2Raw((const u8 *) v2,
+                      AppendDigestAndXorSentRecordWithKeyStream((HttpsState *) v1, (u8 *) &v2->mUnk_06) + 6, 0, 0,
+                      (CPSSoc *) a0);
     (*(s32(**)()) & data_ov004_022f2cbc)(v2);
 }
 
@@ -183,7 +184,7 @@ struct Unkov004_022a7634X {
     /* 4c */ struct Unkov004_022a7634Y mUnk_4c;
 };
 
-void func_ov004_022a7634(CPSSoc *a0) {
+void SendOfferRecord(CPSSoc *a0) {
     HttpsState *v1 = a0->mHttpsState;
     u8 *v2;
     u8 *v3;
@@ -205,9 +206,9 @@ void func_ov004_022a7634(CPSSoc *a0) {
     v1->mOfferBlock[1] = v5 >> 16;
     v1->mOfferBlock[2] = v5 >> 8;
     v1->mOfferBlock[3] = v5;
-    func_ov004_022a733c(&v1->mOfferBlock[4], 0x1c);
+    FillNonzeroRandomBytes(&v1->mOfferBlock[4], 0x1c);
     MI_CpuCopy8(v1->mOfferBlock, v3 + 2, sizeof(v1->mOfferBlock));
-    func_ov004_022a50e8((HttpsState *) v1, a0->mRemoteIp, a0->mRemotePort);
+    ReuseHttpsEntryByAddress((HttpsState *) v1, a0->mRemoteIp, a0->mRemotePort);
     if (v1->mReusedEntry != 0) {
         v3[0x22] = 0x20;
         MI_CpuCopy8(v1->mDerivedBytes, v3 + 0x23, 0x20);
@@ -241,14 +242,14 @@ void func_ov004_022a7634(CPSSoc *a0) {
     v2[6] = (v6 - 4) >> 16;
     v2[7] = (v6 - 4) >> 8;
     v2[8] = v6 - 4;
-    func_ov004_022a3a40(v2, v6 + 5, 0, 0, a0);
-    func_ov004_022a6ef0(v1, v2 + 5, v6);
+    CPSi_TcpWrite2Raw(v2, v6 + 5, 0, 0, a0);
+    UpdateMessageHashes(v1, v2 + 5, v6);
     data_ov004_022f2cbc(v2);
 }
 
 extern const u8 data_ov004_022b00c8[];
 
-void func_ov004_022a77c8(CPSSoc *a0) {
+void send_client_key_exchange(CPSSoc *a0) {
     HttpsState *v1 = a0->mHttpsState;
     u16 *v4;
     u8 *v12;
@@ -264,11 +265,11 @@ void func_ov004_022a77c8(CPSSoc *a0) {
     u16 *v6;
 
     if (v1->mDatesSeen != 0) {
-        func_ov004_022a3a40(data_ov004_022b00c8, 7, 0, 0, a0);
+        CPSi_TcpWrite2Raw(data_ov004_022b00c8, 7, 0, 0, a0);
     }
     v1->mMasterSecret[0] = 3;
     v1->mMasterSecret[1] = 0;
-    func_ov004_022a733c(&v1->mMasterSecret[2], 0x2e);
+    FillNonzeroRandomBytes(&v1->mMasterSecret[2], 0x2e);
     v2 = v1->mFirstValueLength;
     v3 = (v2 * 2) / 2;
     v8 = data_ov004_022f2c90(v2);
@@ -278,7 +279,7 @@ void func_ov004_022a77c8(CPSSoc *a0) {
     }
     v8[0] = 0;
     v8[1] = 2;
-    func_ov004_022a733c(v8 + 2, v2 - 0x33);
+    FillNonzeroRandomBytes(v8 + 2, v2 - 0x33);
     v8[v2 - 0x31] = 0;
     MI_CpuCopy8(v1->mMasterSecret, v8 + v2 - 0x30, sizeof(v1->mMasterSecret));
     v4 = (u16 *) data_ov004_022f2c90(v3 * 8);
@@ -293,9 +294,9 @@ void func_ov004_022a77c8(CPSSoc *a0) {
     CPSi_big_from_char(v5, v8, v2, v3);
     CPSi_big_from_char(v6, v1->mSecondValue, v1->mSecondValueLength, v3);
     CPSi_big_from_char(v7, v1->mFirstValue, v2, v3);
-    v10 = func_ov004_022a5334();
+    v10 = LowerSslThreadPriority();
     CPSi_big_power(v4, v5, v6, v3, v7);
-    func_ov004_022a5380(v10);
+    RestoreSslThreadPriority(v10);
     v9 = data_ov004_022f2c90(v2 + 0x49);
     if (v9 == NULL) {
         data_ov004_022f2cbc(v8);
@@ -322,8 +323,8 @@ void func_ov004_022a77c8(CPSSoc *a0) {
         v11 += 2;
         *v12 = v4[v13];
     }
-    func_ov004_022a3a40(v9, v2 + 9, 0, 0, a0);
-    func_ov004_022a6ef0(v1, v9 + 5, v2 + 4);
+    CPSi_TcpWrite2Raw(v9, v2 + 9, 0, 0, a0);
+    UpdateMessageHashes(v1, v9 + 5, v2 + 4);
     data_ov004_022f2cbc(v9);
     data_ov004_022f2cbc(v4);
     data_ov004_022f2cbc(v8);

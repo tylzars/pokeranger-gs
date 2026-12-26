@@ -1,6 +1,6 @@
 #include "code_02090b3c.h"
 
-char *func_02090b3c(const char *a0, const char *a1) {
+char *strstr(const char *a0, const char *a1) {
     const u8 *v3;
     u32 v1;
     u32 v2;

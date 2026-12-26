@@ -4,7 +4,7 @@
 
 extern struct Unk0207e5e0 data_020a9a04;
 
-void func_0207e5e0(DGTHash2Context *v1, const u8 *v2, u32 v3) {
+void DGT_Hash2SetSource(DGTHash2Context *v1, const u8 *v2, u32 v3) {
     u8 *d;
     u32 e;
     u32 f;
@@ -54,7 +54,7 @@ void func_0207e5e0(DGTHash2Context *v1, const u8 *v2, u32 v3) {
     }
 }
 
-void func_0207e734(DGTHash2Context *a0, u8 *a1) {
+void DGT_Hash2GetDigest(DGTHash2Context *a0, u8 *a1) {
     s32 v3;
     u32 *v4;
     s32 v5;
@@ -129,5 +129,5 @@ void func_0207e734(DGTHash2Context *a0, u8 *a1) {
     a1[0x12] = v15 >> 8;
     a1[0x13] = v15;
     a0->mBufferLen = 0;
-    func_02079c2c(0, &a0, 4);
+    MIi_CpuClear32(0, &a0, 4);
 }

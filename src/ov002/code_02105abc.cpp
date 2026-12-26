@@ -38,7 +38,7 @@ extern u8 data_ov002_02124620[];
 u8 data_ov002_0212462c[6] = "Enter";
 u8 data_ov002_02124634[7] = "Return";
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 typedef s32 (*FN)(...);
 
@@ -52,7 +52,7 @@ s32 func_ov002_02105abc(struct UnkStruct_02105a74 *a0) {
         return 1;
     }
     func_02065940((struct Unk02065940 *) a0->mUnk_18, a0->mUnk_3c, 0x40);
-    return func_02066e08(a0->mUnk_18, (func_02021700(&a0->mUnk_00)), (void *) data_ov002_0212462c, 0);
+    return RunNamedFunction(a0->mUnk_18, (func_02021700(&a0->mUnk_00)), (void *) data_ov002_0212462c, 0);
 }
 
 extern u8 data_ov002_02124634[];
@@ -65,7 +65,7 @@ s32 func_ov002_02105b14(struct UnkStruct_02105a74 *a0) {
         return 1;
     }
     func_02065940((struct Unk02065940 *) a0->mUnk_18, a0->mUnk_3c, 0x40);
-    return func_02066e08(a0->mUnk_18, (func_02021700(&a0->mUnk_00)), (void *) data_ov002_02124634, 0);
+    return RunNamedFunction(a0->mUnk_18, (func_02021700(&a0->mUnk_00)), (void *) data_ov002_02124634, 0);
 }
 
 extern u8 data_ov002_0212463c[];

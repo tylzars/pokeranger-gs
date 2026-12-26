@@ -242,7 +242,7 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             mUnk_b0.func_020139a0_inline();
             func_ov003_020f0a7c(1);
             func_ov003_020f1720(a2->mUnk_00_3[4], a2->mUnk_00_3[5], a2->mUnk_00_3[6]);
-            mUnk_298[1].func_02065970();
+            mUnk_298[1].Reset();
             return TRUE;
         case 25:
             func_ov003_020f6bdc(a2->mUnk_00_2[0]);

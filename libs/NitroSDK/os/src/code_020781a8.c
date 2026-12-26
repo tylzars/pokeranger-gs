@@ -2,7 +2,7 @@
 
 ArenaState sArenaState;
 
-s32 func_020783a8(s32 a0);
+s32 OS_GetInitArenaHi(s32 a0);
 
 asm void OS_SetProtectionRegion1(u32 param);
 void OS_SetArenaLo(OSArenaId id, void *newLo);
@@ -12,14 +12,14 @@ u32 OS_GetConsoleType(void);
 asm void OS_SetProtectionRegion2(u32 param);
 void OS_InitLock(void);
 void OS_InitVAlarm(void);
-void func_020771f8(void);
+void OS_InitThread(void);
 void CARD_Init(void);
 void PM_Init(void);
 void OS_InitIrqTable(void);
 void OSi_InitVramExclusive(void);
 void OS_InitReset(void);
 void OS_InitException(void);
-void func_0207b828(void);
+void PXI_Init(void);
 void OS_SetIrqStackChecker(void);
 void MI_Init(void);
 void CTRDG_Init(void);
@@ -43,7 +43,7 @@ waitCounterZero:
 // management.
 void OS_Init(void) {
     OS_InitArena();
-    func_0207b828();
+    PXI_Init();
     OS_InitLock();
     OS_InitArenaEx();
     OS_InitIrqTable();
@@ -52,7 +52,7 @@ void OS_Init(void) {
     MI_Init();
     OS_InitVAlarm();
     OSi_InitVramExclusive();
-    func_020771f8();
+    OS_InitThread();
     OS_InitReset();
     CTRDG_Init();
     CARD_Init();
@@ -66,23 +66,23 @@ void OS_InitArena(void) {
         return;
     }
     sArenaState.initialized = TRUE;
-    OS_SetArenaHi(ARENA_SLOT_MAIN_RAM, func_020783a8(ARENA_SLOT_MAIN_RAM));
+    OS_SetArenaHi(ARENA_SLOT_MAIN_RAM, OS_GetInitArenaHi(ARENA_SLOT_MAIN_RAM));
     OS_SetArenaLo(ARENA_SLOT_MAIN_RAM, OS_GetInitArenaLo(ARENA_SLOT_MAIN_RAM));
     OS_SetArenaLo(ARENA_SLOT_MAIN_RAM_EXTRA, NULL);
     OS_SetArenaHi(ARENA_SLOT_MAIN_RAM_EXTRA, NULL);
-    OS_SetArenaHi(ARENA_SLOT_ITCM, func_020783a8(ARENA_SLOT_ITCM));
+    OS_SetArenaHi(ARENA_SLOT_ITCM, OS_GetInitArenaHi(ARENA_SLOT_ITCM));
     OS_SetArenaLo(ARENA_SLOT_ITCM, OS_GetInitArenaLo(ARENA_SLOT_ITCM));
-    OS_SetArenaHi(ARENA_SLOT_DTCM, func_020783a8(ARENA_SLOT_DTCM));
+    OS_SetArenaHi(ARENA_SLOT_DTCM, OS_GetInitArenaHi(ARENA_SLOT_DTCM));
     OS_SetArenaLo(ARENA_SLOT_DTCM, OS_GetInitArenaLo(ARENA_SLOT_DTCM));
-    OS_SetArenaHi(ARENA_SLOT_SHARED, func_020783a8(ARENA_SLOT_SHARED));
+    OS_SetArenaHi(ARENA_SLOT_SHARED, OS_GetInitArenaHi(ARENA_SLOT_SHARED));
     OS_SetArenaLo(ARENA_SLOT_SHARED, OS_GetInitArenaLo(ARENA_SLOT_SHARED));
-    OS_SetArenaHi(ARENA_SLOT_WRAM, func_020783a8(ARENA_SLOT_WRAM));
+    OS_SetArenaHi(ARENA_SLOT_WRAM, OS_GetInitArenaHi(ARENA_SLOT_WRAM));
     OS_SetArenaLo(ARENA_SLOT_WRAM, OS_GetInitArenaLo(ARENA_SLOT_WRAM));
 }
 
 // Sets up the extra main memory arena, and the memory protection regions when that arena is off.
 void OS_InitArenaEx(void) {
-    OS_SetArenaHi(ARENA_SLOT_MAIN_RAM_EXTRA, func_020783a8(ARENA_SLOT_MAIN_RAM_EXTRA));
+    OS_SetArenaHi(ARENA_SLOT_MAIN_RAM_EXTRA, OS_GetInitArenaHi(ARENA_SLOT_MAIN_RAM_EXTRA));
     OS_SetArenaLo(ARENA_SLOT_MAIN_RAM_EXTRA, OS_GetInitArenaLo(ARENA_SLOT_MAIN_RAM_EXTRA));
     if (sArenaState.exArena) {
         if ((OS_GetConsoleType() & 3) != 1) {

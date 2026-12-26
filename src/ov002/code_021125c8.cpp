@@ -70,7 +70,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
     b->func_v11(-1)->func_v11();
-    if (mUnk_48 >= 2 && mUnk_48 < 6 && ((ScriptRunner *) mUnk_58)->func_02065a80(0xfffff) == 2) {
+    if (mUnk_48 >= 2 && mUnk_48 < 6 && ((ScriptRunner *) mUnk_58)->ExecInstructions(0xfffff) == 2) {
         if (mUnk_48 != 9) {
             mUnk_48 = 8;
         }
@@ -119,7 +119,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
             struct Unk02021700B *e = func_02021700(&b->mUnk_56a0);
-            if ((e == NULL || !func_020667e0(mUnk_58, e, func_ov002_020d85b0((s32) b))) &&
+            if ((e == NULL || !StartNamedFunction(mUnk_58, e, func_ov002_020d85b0((s32) b))) &&
                 data_020b61b0.func_02022610(0)) {
                 data_020b61b0.func_020224f0(0, 16, 1);
             }
@@ -178,7 +178,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_020b617c.func_02021b1c(0x54, 0);
             struct Unk02021700B *e = func_02021700(&b->mUnk_2000);
             if (e != NULL) {
-                func_020667e0(mUnk_58, e, (void *) "sToCapture");
+                StartNamedFunction(mUnk_58, e, (void *) "sToCapture");
             }
             mUnk_50 = 0;
             mUnk_48 = 5;
@@ -191,7 +191,7 @@ void CCommuFieldAuthoringEventState::func_v3() {}
 
 typedef s32 (*FN)(...);
 extern u8 data_020b9718[];
-s32 func_02065a80(...);
+s32 ExecInstructions(...);
 s32 func_020219b4(...);
 s32 func_02021b1c(...);
 

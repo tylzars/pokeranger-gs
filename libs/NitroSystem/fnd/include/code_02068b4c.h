@@ -15,10 +15,10 @@ void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode);
 }
 #endif
 
-s32 func_0208dc10(s32 a);
+s32 Abs(s32 a);
 
 static inline s32 func_020567f4_inline(s32 a) {
-    return func_0208dc10(a);
+    return Abs(a);
 }
 
 #ifdef __cplusplus

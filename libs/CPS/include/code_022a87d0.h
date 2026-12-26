@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022a87d0(u8 *a0, u32 *a1, u32 a2);
+void char_from_long(u8 *a0, u32 *a1, u32 a2);
 
 #ifdef __cplusplus
 }

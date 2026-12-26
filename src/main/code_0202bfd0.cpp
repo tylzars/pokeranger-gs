@@ -97,7 +97,7 @@ void CEnvEffectLenzFlare::func_v9() {
     if (v1 == 0) {
         return;
     }
-    func_0200119c(v1);
+    FreeObject(v1);
     mUnk_4c8 = 0;
 }
 

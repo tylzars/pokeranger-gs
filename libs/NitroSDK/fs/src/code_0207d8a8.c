@@ -1,7 +1,7 @@
 #include "lock_id_allocate.h"
 #include "code_0207d8a8.h"
 
-FSResult func_0207d824(FSArchive *archive, const void *src, u32 dst, u32 len);
+FSResult FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len);
 FSArchive fsi_arc_rom;
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
@@ -9,10 +9,10 @@ BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt
 BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);
 void FS_InitArchive(FSArchive *archive);
 void CARD_Init(void);
-FSResult func_0207d898(FSArchive *archive, void *dst, u32 src, u32 len);
+FSResult FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void FS_SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
-FSResult func_0207d8a0(FSFile *file, FSCommandType command);
+FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
 char gRomArchiveLabel[] = "rom";
 
 // Registers the "rom" archive and loads its tables as the card header describes them.
@@ -36,8 +36,8 @@ void FSi_InitRom(u32 dmaNo) {
         data_020c84fc.mFat.mLength = 0;
         data_020c84fc.mFnt.mOffset = -1;
         data_020c84fc.mFnt.mLength = 0;
-        FS_SetArchiveProc(&fsi_arc_rom, func_0207d8a0, -1);
-        FS_LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, func_0207d898, func_0207d824);
+        FS_SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
+        FS_LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, FSi_ReadDummyCallback, FSi_WriteDummyCallback);
     } else {
         FS_SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc,
                           (1 << FS_COMMAND_WRITE) | (1 << ARCHIVE_COMMAND_START_RUN) | (1 << ARCHIVE_COMMAND_STOP_RUN));
@@ -46,7 +46,7 @@ void FSi_InitRom(u32 dmaNo) {
             fat = header->fat;
             if (fat != -1 && fat != 0) {
                 FS_LoadArchive(&fsi_arc_rom, 0, fat, header->fat_size, fnt, header->fnt_size, FSi_ReadRomCallback,
-                               func_0207d824);
+                               FSi_WriteDummyCallback);
             }
         }
     }

@@ -19,32 +19,32 @@
 #include "registers.h"
 #include "fx_mtx44.h"
 
-extern "C" s32 func_02072b8c(s32 a0);
-extern "C" s32 func_02072c5c(s32 a0, s32 a1);
+extern "C" s32 LookUpArctan(s32 a0);
+extern "C" s32 FX_Atan2(s32 a0, s32 a1);
 
 u8 data_020a97f4[5] = "Name";
 
 struct Unk02067818 *data_020c21cc;
 
-s32 func_020674b8(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return (s32) (func_02072a60(*a0) >> 20);
+s32 SinRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    return (s32) (ComputeSine64(*a0) >> 20);
 }
 
-s32 func_020674d0(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return (s32) (func_02072af8(*a0) >> 20);
+s32 CosRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    return (s32) (ComputeCosine64(*a0) >> 20);
 }
 
-s32 func_020674e8(s32 *a0) {
+s32 RandomSyscall(s32 *a0) {
     u32 v1;
     u16 v3;
     s32 v4;
 
     v3 = *a0;
-    v4 = MATH_Rand16_i(&data_020c20bc, v3);
+    v4 = MATH_Rand16_i(&gRandContext, v3);
     return v4;
 }
 
-s32 func_02067520(s32 *a0) {
+s32 RandomFixedSyscall(s32 *a0) {
     s32 v2;
     s32 v3;
     s64 v4;
@@ -55,29 +55,29 @@ s32 func_02067520(s32 *a0) {
     return (s32) (v4 >> 12);
 }
 
-s32 func_0206756c(s32 *a0) {
+s32 RandomFixedCenteredSyscall(s32 *a0) {
     s32 v2;
     s32 v3;
 
     v2 = *a0;
-    v3 = (0x7fff & (u16) ((data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement) >> 0x10)) >> 3;
-    data_020c20bc.mValue = (data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement);
+    v3 = (0x7fff & (u16) ((gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement) >> 0x10)) >> 3;
+    gRandContext.mValue = (gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement);
     return FX_Mul(v3, v2) - (v2 >> 1);
 }
 
-void func_020675bc(s32 *a0) {
+void SqrtFixedSyscall(s32 *a0) {
     FX_Sqrt(*a0);
 }
 
-void func_020675cc(s32 *a0) {
-    func_0207234c(*a0);
+void InvFixedSyscall(s32 *a0) {
+    FX_Inv(*a0);
 }
 
-void func_020675dc(s32 *a0) {
+void InvSqrtFixedSyscall(s32 *a0) {
     ComputeInverseSqrt(*a0);
 }
 
-s32 func_020675ec(s32 *a0) {
+s32 DegreesToRadiansSyscall(s32 *a0) {
     return (*a0 >> 6) * 0x11de >> 0xc;
 }
 
@@ -88,55 +88,55 @@ s32 func_02067608(s32 *a0) {
     return FX_Mul(v1, 0x394cd);
 }
 
-void func_02067634(s32 *a0) {
-    func_0207233c(*a0 << 4, 0x168000);
+void DegreesToAngleSyscall(s32 *a0) {
+    FX_Div(*a0 << 4, 0x168000);
 }
 
-s32 func_0206764c(void) {
+s32 NopSyscall47(void) {
     return 0;
 }
 
-s32 func_02067654(void) {
+s32 NopSyscall48(void) {
     return 0;
 }
 
-s32 func_0206765c(void) {
+s32 NopSyscall49(void) {
     return 0;
 }
 
-s32 func_02067664(void) {
+s32 NopSyscall50(void) {
     return 0;
 }
 
-s32 func_0206766c(void) {
+s32 NopSyscall51(void) {
     return 0;
 }
 
-void func_02067674(s32 *a0) {
-    func_02072b8c(*a0);
+void AtanSyscall(s32 *a0) {
+    LookUpArctan(*a0);
 }
 
-void func_02067684(struct MulFixedArgs *a0) {
-    func_02072c5c((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
+void Atan2Syscall(struct MulFixedArgs *a0) {
+    FX_Atan2((s32) a0->mFirstFactor, (s32) a0->mSecondFactor);
 }
 
-s32 func_02067698(void) {
+s32 NopSyscall54(void) {
     return 0;
 }
 
-s32 func_020676a0(void) {
+s32 NopSyscall55(void) {
     return 0;
 }
 
-s32 func_020676a8(void) {
+s32 NopSyscall56(void) {
     return 0;
 }
 
-s32 func_020676b0(s32 *a0) {
+s32 FloorFixedSyscall(s32 *a0) {
     return *a0 & ~0xfff;
 }
 
-s32 func_020676c4(s32 *a0) {
+s32 AbsSyscall(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
@@ -146,15 +146,15 @@ s32 func_020676c4(s32 *a0) {
     return v1;
 }
 
-s32 func_020676d4(s32 *a0) {
+s32 IntToFixedSyscall(s32 *a0) {
     return *a0 << 0xc;
 }
 
-s32 func_020676e0(s32 *a0) {
+s32 FixedToIntSyscall(s32 *a0) {
     return *a0 >> 0xc;
 }
 
-s32 func_020676ec(s32 *a0) {
+s32 StringLengthSyscall(s32 *a0) {
     char *v1;
 
     v1 = (char *) (*a0);
@@ -165,7 +165,7 @@ s32 func_020676ec(s32 *a0) {
 }
 
 void func_02067708(struct MulFixedArgs *a0) {
-    func_020909b8(a0->mFirstFactor, a0->mSecondFactor);
+    strcmp(a0->mFirstFactor, a0->mSecondFactor);
 }
 
 void func_0206771c(struct MulFixedArgs *a0) {
@@ -181,7 +181,7 @@ void func_02067748(s32 *a0) {
     func_02067948(data_020c21cc, *a0);
 }
 
-// the object behind the handle the table functions data_020a96b0[17..22] are given
+// the object behind the handle the table functions gSyscallPage0[17..22] are given
 struct IUnk02067768 {
     virtual void func_v0() = 0;
     virtual void func_v1(void *a1, s32 a2) = 0;
@@ -232,7 +232,7 @@ struct Unk02067818B *func_02067818(struct Unk02067818 *a0, s32 a1) {
             do {
                 v4 = &v3[v2 + (v1 >> 1)];
                 v5 = v1 >> 1;
-                v6 = func_020909b8((const char *) v4->mUnk_04, (const char *) a1);
+                v6 = strcmp((const char *) v4->mUnk_04, (const char *) a1);
                 if (v6 > 0) {
                     v1 = v5;
                 } else {
@@ -245,7 +245,7 @@ struct Unk02067818B *func_02067818(struct Unk02067818 *a0, s32 a1) {
             } while (v1 > 1);
         }
         v7 = &a0->mUnk_00[v2];
-        if (func_020909b8((const char *) v7->mUnk_04, (const char *) a1) == 0) {
+        if (strcmp((const char *) v7->mUnk_04, (const char *) a1) == 0) {
             return v7;
         }
     }
@@ -270,7 +270,7 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
             do {
                 p = &t[i + (n >> 1)];
                 h = n >> 1;
-                r = func_020909b8((const char *) p->mUnk_04 + base, (const char *) a1);
+                r = strcmp((const char *) p->mUnk_04 + base, (const char *) a1);
                 if (r > 0) {
                     n = h;
                 } else {
@@ -283,7 +283,7 @@ struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
             } while (n > 1);
         }
         q = &a0->mUnk_0c[i];
-        if (func_020909b8((const char *) q->mUnk_04 + base, (const char *) a1) == 0) {
+        if (strcmp((const char *) q->mUnk_04 + base, (const char *) a1) == 0) {
             return q;
         }
     }
@@ -297,4 +297,4 @@ struct WvrState {
     /* 08 */ s32 (*mCallback)(...);
 };
 
-extern struct WvrState data_020c21d0;
+extern struct WvrState gWvrState;

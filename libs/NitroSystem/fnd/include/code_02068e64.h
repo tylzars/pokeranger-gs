@@ -6,10 +6,10 @@
 extern "C" {
 #endif
 
-s32 func_02068e64(void);
-s32 func_02068e6c(void);
-s32 func_02068e74(void);
-s32 func_02068e7c(void);
+s32 NopAlwaysZeroAllocTexVramKey(void);
+s32 NopAlwaysMinusOneFreeTexVramKey(void);
+s32 NopAlwaysZeroAllocPlttVramKey(void);
+s32 NopAlwaysMinusOneFreePlttVramKey(void);
 
 #ifdef __cplusplus
 }

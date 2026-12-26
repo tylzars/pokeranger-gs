@@ -6,10 +6,10 @@
 extern "C" {
 #endif
 
-void func_ov004_02288848(void);
-s32 func_ov004_022888c0(void);
-void func_ov004_02288a14(void);
-void func_ov004_02288a40(void);
+void WriteEditAddrGroupPadding(void);
+s32 IsEditAddrTextValid(void);
+void UpdateEditAddrInvalidMessageResult(void);
+void UpdateEditAddrInvalidMessageClose(void);
 
 #ifdef __cplusplus
 }

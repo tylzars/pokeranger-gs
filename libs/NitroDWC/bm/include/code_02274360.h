@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-BOOL func_ov004_02274534(u8 *a0);
+BOOL WriteNvramEntriesWithCrc16(u8 *a0);
 
 #ifdef __cplusplus
 }
@@ -21,7 +21,7 @@ struct Unkov011_02169d6c;
 extern "C" {
 #endif
 
-BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work);
+BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work);
 
 #ifdef __cplusplus
 }

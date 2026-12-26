@@ -23,14 +23,14 @@
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
-SOCLSocketParam data_ov004_022b3028 = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
+SOCLSocketParam gUdpSendSocketParam = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
 
-s32 func_ov004_0229d930(void) {
+s32 SOCLi_StartupSOCL(void) {
     s32 v1;
 
     v1 = SOCLi_StartupCommandPacketQueue(SOCLiConfigPtr->mCmdPacketMax);
     if (v1 >= 0) {
-        SOCLiYieldWait.mUnk_0c = SOCL_CreateSocket(&data_ov004_022b3028);
+        SOCLiYieldWait.mUnk_0c = SOCL_CreateSocket(&gUdpSendSocketParam);
     }
     return v1;
 }
@@ -75,7 +75,7 @@ typedef struct Unkov004_022b2ff0B {
 } Unkov004_022b2ff0B;
 
 // non-matching: size
-s32 func_ov004_0229d970(void) {
+s32 SOCLi_StartupCPS(void) {
     void *buf;
     CPSConfig *v1;
     struct Unkov004_022b2ff0B *v2;
@@ -91,7 +91,7 @@ s32 func_ov004_0229d970(void) {
     MI_CpuFill8(v1, 0, 0x30);
     (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_14 = v2->mUnk_18;
     (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_18 = (int) (v2->mUnk_1c);
-    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_20 = (int (*)(...))(func_ov004_0229db50);
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_20 = (int (*)(...))(SOCL_LinkIsOn);
     (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_24 = 0;
     (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_28 = 0;
     (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_3c =
@@ -122,41 +122,41 @@ s32 func_ov004_0229d970(void) {
     (*(s32 *) &CPSMyIp) = 0;
     if (v2->mUnk_00 != 0) {
         v1->mMode = 0;
-        v1->mDhcpCallback = (void (*)(void))(func_ov004_0229db38);
+        v1->mDhcpCallback = (void (*)(void))(SOCLi_DhcpTimeout);
         (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_08 = 1;
         v1->mRequestedIp = (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_04;
     } else {
         (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_08 = 0;
         v1->mMode = 1;
-        v1->mDhcpCallback = (void (*)(void))(func_ov004_0229dacc);
+        v1->mDhcpCallback = (void (*)(void))(SOCLi_SetMyIP);
     }
     v11 = v2->mUnk_2c;
     if (v11 == 0) {
         v11 = 0xb;
     }
-    func_ov004_022a0814(v11);
-    WCM_SetRecvDCFCallback(func_ov004_022a0d38);
-    func_ov004_022a07bc((s32(*)()) SOCLi_TrashSocket);
-    return ((s32(*)(...)) func_ov004_022a0530)(v1);
+    CPS_SetThreadPriority(v11);
+    WCM_SetRecvDCFCallback(CPSi_RecvCallbackFunc);
+    CPS_SetScavengerCallback((s32(*)()) SOCLi_TrashSocket);
+    return ((s32(*)(...)) CPS_Startup)(v1);
 }
 
-void func_ov004_0229dacc(void) {
+void SOCLi_SetMyIP(void) {
     SOCLConfig *v1;
 
     v1 = SOCLiConfigPtr;
     CPSMyIp = v1->mMyIp;
-    data_ov004_022f2c98 = v1->mNetMask;
-    data_ov004_022f2ca8 = v1->mGatewayIp;
+    CPSNetMask = v1->mNetMask;
+    CPSGatewayIp = v1->mGatewayIp;
     CPSDnsIp[0] = v1->mDnsFirstIp;
     CPSDnsIp[1] = v1->mDnsSecondIp;
     SOCLiYieldWait.mUnk_08 = SOCLiYieldWait.mUnk_08 | 2;
 }
 
-void func_ov004_0229db38(void) {
+void SOCLi_DhcpTimeout(void) {
     SOCLiYieldWait.mUnk_08 = SOCLiYieldWait.mUnk_08 | 2;
 }
 
-s32 func_ov004_0229db50(void) {
+s32 SOCL_LinkIsOn(void) {
     s32 v1;
 
     if (WCM_GetApMacAddress()) {

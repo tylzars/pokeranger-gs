@@ -221,7 +221,7 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
     s32 v2;
 
     v1 = 1;
-    v2 = data_020aa0f4.func_0200148c()->mUnk_06;
+    v2 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v2 & 2) != 0) {
         ((CMultiPlayModeSelectScene *) this)->func_ov026_020dafbc(0);
     } else if ((u16) (v2 & 1) != 0) {

@@ -1,6 +1,6 @@
 #include "code_0226dd24.h"
 
-u8 func_ov004_0226dd24(ACWORK *a0) {
+u8 MarkSkipSearchEntries(ACWORK *a0) {
     int i;
     u8 n;
 
@@ -16,7 +16,7 @@ u8 func_ov004_0226dd24(ACWORK *a0) {
     return n;
 }
 
-u8 func_ov004_0226ddb4(ACWORK *a0) {
+u8 GetFirstSearchIndex(ACWORK *a0) {
     u8 i;
     u8 r;
 

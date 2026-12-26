@@ -85,7 +85,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(0xf);
     data_020aa7a0.func_02009de4(0x40);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     func_0205f6dc((s32) &mUnk_2398);

@@ -68,8 +68,8 @@ s32 Unk020628b4::func_02062d28(void **a1) {
     struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
                               0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
     u8 work[1032];
-    ((Rc4State *) work)->func_02067d74((const u8 *) &key, 0x10);
-    ((Rc4State *) work)->func_02067e9c((u8 *) this, 0x4000, (u8 *) this);
+    ((Rc4State *) work)->Init((const u8 *) &key, 0x10);
+    ((Rc4State *) work)->Crypt((u8 *) this, 0x4000, (u8 *) this);
     s32 len = mUnk_00;
     if (len <= 0 || (u32) len >= 0x3ffc || len % 4 != 0) {
         return 3;
@@ -133,7 +133,7 @@ void CTutorialManage::func_02012fe4() {
     Unk0200e724Z *v2;
     Unk0200e724Z *v3;
 
-    func_02065930(0xd, (u8 *) data_020a9498);
+    SetSyscallPage(0xd, (u8 *) data_020a9498);
     ((CTutorialManage *) a0)->func_020639b0(1);
     ((CTutorialManage *) ((s32) a0))->func_02063264();
     ((CActorManage *) a0)->CActorManage::func_v3(8);
@@ -194,7 +194,7 @@ s32 func_020631c4(struct Unk02063180 *a0) {
         if (v2 == 0) {
             return v2;
         }
-        func_020667e0(a0->mUnk_474, func_02021700((CScriptData *) &a0->mUnk_45c), &a0->mUnk_69c);
+        StartNamedFunction(a0->mUnk_474, func_02021700((CScriptData *) &a0->mUnk_45c), &a0->mUnk_69c);
         v3 = a0->mUnk_20 & ~8;
         a0->mUnk_20 = v3;
         return v3;
@@ -202,7 +202,7 @@ s32 func_020631c4(struct Unk02063180 *a0) {
     if ((v1 & 4) == 0) {
         return v1;
     }
-    v4 = ((ScriptRunner *) a0->mUnk_474)->func_02065a80(0xfffff);
+    v4 = ((ScriptRunner *) a0->mUnk_474)->ExecInstructions(0xfffff);
     a0->mUnk_698 = v4;
     if (v4 == 2) {
         v4 = a0->mUnk_20 & ~4;
@@ -270,8 +270,8 @@ void CTutorialManage::func_02063360() {
     struct Unk01ff8050B **v1;
 
     func_020633ec();
-    data_020aa19c.mUnk_124 = 1;
-    data_020aa0f4.mUnk_94 = 2;
+    gGameData.mUnk_124 = 1;
+    gChapterProgress.mUnk_94 = 2;
     func_02064558(mUnk_14);
     v1 = (struct Unk01ff8050B **) mUnk_14;
     (*v1)->mUnk_18(v1);
@@ -289,13 +289,13 @@ void CTutorialManage::func_020633b4() {
 }
 
 void CTutorialManage::func_020633ec() {
-    mUnk_18 = data_020aa19c.mUnk_124;
-    mUnk_1c = data_020aa0f4.mUnk_94;
+    mUnk_18 = gGameData.mUnk_124;
+    mUnk_1c = gChapterProgress.mUnk_94;
 }
 
 void CTutorialManage::func_02063410() {
-    data_020aa19c.mUnk_124 = mUnk_18;
-    data_020aa0f4.mUnk_94 = mUnk_1c;
+    gGameData.mUnk_124 = mUnk_18;
+    gChapterProgress.mUnk_94 = mUnk_1c;
 }
 
 struct Unk020c15a8_26 {
@@ -480,10 +480,10 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
     MI_CpuCopy8(a1, &mUnk_69c, GetStringLength((const void *) a1));
     func_02065940((struct Unk02065940 *) mUnk_474, (u8 *) mUnk_498, 0x80);
-    ((ScriptRunner *) mUnk_474)->func_02065970();
+    ((ScriptRunner *) mUnk_474)->Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        func_020667e0((void *) mUnk_474, (func_02021700(&mUnk_45c)), (void *) &mUnk_69c);
+        StartNamedFunction((void *) mUnk_474, (func_02021700(&mUnk_45c)), (void *) &mUnk_69c);
         mUnk_20 = mUnk_20 & ~8;
     }
     v2 = mUnk_20 | 4;
@@ -495,8 +495,8 @@ void func_0206394c(s32 a0, s8 *a1) {
     CTutorialManage *v1 = (CTutorialManage *) a0;
 
     func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
-    ((ScriptRunner *) v1->mUnk_474)->func_02065970();
-    func_02066e08(v1->mUnk_474, func_02021700(&v1->mUnk_45c), a1, 0);
+    ((ScriptRunner *) v1->mUnk_474)->Reset();
+    RunNamedFunction(v1->mUnk_474, func_02021700(&v1->mUnk_45c), a1, 0);
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {
@@ -974,7 +974,7 @@ void CTouchEmulation::func_v2(s32 a1) {
     u32 v3;
 
     CTutorialObject::func_v2(b1);
-    v1 = (struct Unk020aa272 *) &data_020aa19c.mUnk_94.mUnk_42;
+    v1 = (struct Unk020aa272 *) &gGameData.mUnk_94.mUnk_42;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;
     v2 = mUnk_260;
@@ -992,7 +992,7 @@ void CTouchEmulation::func_v2(s32 a1) {
 }
 
 void func_02064558(struct Unk02063a0cB *a0) {
-    struct Unk020aa272 *gp = (struct Unk020aa272 *) &data_020aa19c.mUnk_94.mUnk_42;
+    struct Unk020aa272 *gp = (struct Unk020aa272 *) &gGameData.mUnk_94.mUnk_42;
     s32 t0 = 3;
     s32 t1 = 0;
     gp->mUnk_06 = t0;

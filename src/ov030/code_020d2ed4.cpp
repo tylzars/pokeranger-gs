@@ -54,7 +54,7 @@ void CSignMemoInputState::func_v6(s32 a1) {
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
-            if ((data_020aa19c.func_02001d9c())->mUnk_0c != 0) {
+            if ((gGameData.func_02001d9c())->mUnk_0c != 0) {
                 data_020b4da4.func_0201cec8();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
@@ -160,7 +160,7 @@ s32 CSignMemoInputState::func_v7(s32 a1) {
         v3 = mUnk_0c->func_02020bd4();
         mUnk_38 = v3;
         if (v3 == 2) {
-            if (func_0206cc18(0, 0xed) == 0) {
+            if (CountSeqArcPlayers(0, 0xed) == 0) {
                 ((UnkStruct_020b617c *) v1)->func_0202208c(0xed);
             }
         } else if (v3 == 4) {
@@ -201,8 +201,8 @@ s32 CSignMemoInputState::func_v9() {
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
     if (v2->mUnk_04_0 != 0) {
-        v3 = data_020aa19c.func_02001d9c();
-        v4 = data_020aa0f4.func_0200148c();
+        v3 = gGameData.func_02001d9c();
+        v4 = gChapterProgress.func_0200148c();
         if (v3->mUnk_0c != 0) {
             v6 = (s16) v3->mUnk_06;
             if ((s16) v3->mUnk_04 >= 0xe6 && (s16) v3->mUnk_04 < 0xfe && v6 >= 2 && v6 < 0x1a) {
@@ -426,9 +426,9 @@ CSignMemoNewState::CSignMemoNewState() {}
 void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
     CSignMemoNewState *a0 = this;
     Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
-    func_020741d0();
-    func_020741e4();
-    func_02073f6c(8);
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_SetBankForSubOBJ(8);
     GXS_SetVisiblePlane(0x10);
     ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0(a1);
     data_020bd32c.func_0205c43c(0xf, 0);

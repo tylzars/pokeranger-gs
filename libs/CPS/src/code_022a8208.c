@@ -16,7 +16,7 @@ u8 data_ov004_022b30d4[64] = {
     5, 8, 11, 14, 1, 4, 7, 10, 13, 0, 3,  6,  9,  12, 15, 2,  0, 7, 14, 5, 12, 3,  10, 1, 8, 15, 6, 13, 4,  11, 2, 9,
 };
 
-void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1) {
+void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1) {
     u32 b[16];
     u32 v1;
     u32 v2;
@@ -29,7 +29,7 @@ void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1) {
     v2 = a0->mStateB;
     v3 = a0->mStateC;
     v4 = a0->mStateD;
-    func_ov004_022a81f0((s32) b, (s32) a1, (s32) 0x40);
+    Md5BlockCopyBytes((s32) b, (s32) a1, (s32) 0x40);
     v5 = 0;
     for (i = 0; i < 4; i++) {
         v1 += (v4 ^ (v2 & (v3 ^ v4))) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];

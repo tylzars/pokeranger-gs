@@ -8,14 +8,14 @@ struct Unkov027_020da9fc_2;
 extern "C" {
 #endif
 
-s32 func_ov027_020daa4c(struct Unkov027_020da9fc_2 *a0);
-s32 func_ov027_020daba4(void);
-s32 func_ov027_020dabf8(void);
-s32 func_ov027_020dac50(void);
-s32 func_ov027_020dac78(void);
-s32 func_ov027_020dacf8(void);
-s32 func_ov027_020dadac(void);
-s32 _Z19func_ov027_020dae00v(void);
+s32 IsPacketCrcOk(struct Unkov027_020da9fc_2 *a0);
+s32 RequestLinkSetParentParameter(void);
+s32 RequestLinkStartParent(void);
+s32 RequestLinkEndScan(void);
+s32 RequestLinkConnect(void);
+s32 RequestLinkStartMP(void);
+s32 RequestLinkPowerOn(void);
+s32 _Z16RequestLinkResetv(void);
 
 #ifdef __cplusplus
 }

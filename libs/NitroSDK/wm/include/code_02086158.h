@@ -21,8 +21,8 @@ struct Unk02086158 {
 extern "C" {
 #endif
 
-s32 func_02086158(WirelessMessageCallback a0, s32 a1, s32 a2, u8 *a3, u16 a4, u16 a5, u16 a6, s32 a7, s32 a8, s32 a9,
-                  s32 a10);
+s32 WM_StartMPEx(WirelessMessageCallback a0, s32 a1, s32 a2, u8 *a3, u16 a4, u16 a5, u16 a6, s32 a7, s32 a8, s32 a9,
+                 s32 a10);
 
 #ifdef __cplusplus
 }

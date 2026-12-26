@@ -2,7 +2,7 @@
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-s32 func_0208bb94(MBiCacheList *a0, s32 a1, void *a2, u32 a3) {
+s32 MBi_ReadFromCache(MBiCacheList *a0, s32 a1, void *a2, u32 a3) {
     s32 v1;
     u32 v2;
     MBiCacheInfo *v4;

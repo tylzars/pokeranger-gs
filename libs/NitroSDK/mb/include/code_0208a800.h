@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0208a800(WirelessMessage *a0);
+void MBi_ChildCallback(WirelessMessage *a0);
 
 #ifdef __cplusplus
 }

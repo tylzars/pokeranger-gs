@@ -17,8 +17,8 @@ s32 DwcArchiveReadCallback(FSArchive *archive, void *dst, u32 offset, u32 length
 extern "C" {
 #endif
 
-void func_ov004_02295ca0(void *a0);
-FSResult func_ov004_02295cb0(FSArchive *a0, const void *a1, u32 a2, u32 a3);
+void DwcArchiveReadEndCallback(void *a0);
+FSResult DwcArchiveWriteCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 
 #ifdef __cplusplus
 }
@@ -65,11 +65,11 @@ extern "C" {
 #endif
 
 extern DwcArchive *gDwcArchive;
-extern const char data_ov004_022afef4[];
+extern const char gDwcArchiveName[];
 
-void func_ov004_022959c0(void);
+void InitDwcArchive(void);
 void ReleaseDwcArchive(void);
-FSResult func_ov004_02295bfc(FSFile *a0, FSCommandType a1);
+FSResult DwcArchiveProc(FSFile *a0, FSCommandType a1);
 
 #ifdef __cplusplus
 }

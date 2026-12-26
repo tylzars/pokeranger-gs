@@ -10,7 +10,7 @@ extern "C" {
 
 extern NNSFndList sFreeCommandList;
 
-NNSSndArc *func_0206df8c(void);
+NNSSndArc *NNS_SndArcGetCurrent(void);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@ struct Unkov004_022a74dc;
 extern "C" {
 #endif
 
-void func_ov004_022a74dc(struct Unkov004_022a74dc *a0);
+void SendOneByteRecordAndMessageDigests(struct Unkov004_022a74dc *a0);
 
 #ifdef __cplusplus
 }

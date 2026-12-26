@@ -2,7 +2,7 @@
 #include "code_02075988.h"
 
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
-asm void func_02079c2c(u32 data, void *dest, u32 size);
+asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 void MI_DmaFill32Async(u32 dmaNo, void *dest, u32 data, u32 size, void (*callback)(void *), void *arg);
 void GXi_NopClearFifo128_(volatile void *fifo);
 
@@ -116,8 +116,8 @@ void G3X_InitTable(void) {
         MI_DmaFill32Async(GXi_DmaId, &reg_G3X_EDGE_COLOR_0, 0, 0x10, 0, 0);
         MI_DmaFill32(GXi_DmaId, &reg_G3X_FOG_TABLE_0, 0, 0x60);
     } else {
-        func_02079c2c(0, &reg_G3X_EDGE_COLOR_0, 0x10);
-        func_02079c2c(0, &reg_G3X_FOG_TABLE_0, 0x60);
+        MIi_CpuClear32(0, &reg_G3X_EDGE_COLOR_0, 0x10);
+        MIi_CpuClear32(0, &reg_G3X_FOG_TABLE_0, 0x60);
     }
     for (writeIndex = 0; writeIndex < 32; writeIndex++) {
         reg_G3_SHININESS = 0;

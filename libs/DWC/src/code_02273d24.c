@@ -14,7 +14,7 @@ struct Unkov004_02273d24Z {
     /* 45 */ u8 mUnk_45[0x4];
 };
 
-s32 func_ov004_02273d24(void) {
+s32 ParseSvcLocResponse(void) {
     struct Unkov004_022736a4D *v1;
     s32 v2;
     s32 v3;
@@ -22,51 +22,51 @@ s32 func_ov004_02273d24(void) {
     s32 v5;
     s8 sp0;
 
-    v1 = data_ov004_022ef418;
-    if (func_ov004_0227205c(&v1->mHttp, 0) == 0) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+    v1 = gSvcLocWork;
+    if (DWC_Http_ParseResult(&v1->mHttp, 0) == 0) {
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    v2 = (s32) func_ov004_022722fc(&v1->mHttp, (const char *) "Date");
+    v2 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "Date");
     if (v2 != 0) {
-        func_ov004_022736e8(v2);
+        ParseServerDate(v2);
     }
-    v3 = (s32) func_ov004_022722fc(&v1->mHttp, (const char *) "httpresult");
+    v3 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "httpresult");
     if (v3 == 0) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
     v4 = StrtolBase10(v3);
     if ((*(s32 *) &gLibErrorCode) == 0x22) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
     if (v4 != 0xc8) {
-        func_ov004_02275a28(0x10, 0xffff9e58 - v4);
+        DWCi_SetError(0x10, 0xffff9e58 - v4);
         return 0;
     }
-    if (func_ov004_02272354(&v1->mHttp, (const char *) "returncd", (char *) &sp0, 4) <= 0) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "returncd", (char *) &sp0, 4) <= 0) {
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
     v5 = StrtolBase10(&sp0);
     if ((*(s32 *) &gLibErrorCode) == 0x22) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
     if (v5 >= 0x64) {
-        func_ov004_02275a28(0x10, 0xffffa240 - v5);
+        DWCi_SetError(0x10, 0xffffa240 - v5);
         return 0;
     }
-    if (func_ov004_02272354(&v1->mHttp, (const char *) "svchost", (char *) ((u8 *) data_ov004_022ef418->mResult + 4),
-                            0x40) < 0 ||
-        func_ov004_02272354(&v1->mHttp, (const char *) "servicetoken",
-                            (char *) data_ov004_022ef418->mResult->mServiceToken, 0x12c) < 0 ||
-        func_ov004_02272354(&v1->mHttp, (const char *) "statusdata", (char *) &sp0, 1) < 0) {
-        func_ov004_02275a28(0x10, 0xffff9df3);
+    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "svchost",
+                                        (char *) ((u8 *) gSvcLocWork->mResult + 4), 0x40) < 0 ||
+        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "servicetoken",
+                                        (char *) gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||
+        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "statusdata", (char *) &sp0, 1) < 0) {
+        DWCi_SetError(0x10, 0xffff9df3);
         return 0;
     }
-    data_ov004_022ef418->mResult->mStatusData = sp0 == 0x59;
+    gSvcLocWork->mResult->mStatusData = sp0 == 0x59;
     return 1;
 }
 
@@ -90,9 +90,9 @@ struct Unkov004_02273f6cZ {
     /* 03 */ u8 pad_03[0x1];
 };
 
-const char *data_ov004_022b0980 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
+const char *gBase64Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 
-s32 func_ov004_02273f6c(const u8 *a0, u32 a1, char *a2, u32 a3) {
+s32 DWC_Auth_Base64Encode(const u8 *a0, u32 a1, char *a2, u32 a3) {
     s32 v2;
     u32 v3;
     s32 v4;
@@ -119,19 +119,19 @@ s32 func_ov004_02273f6c(const u8 *a0, u32 a1, char *a2, u32 a3) {
         }
         MI_CpuFill8(v7, 0, 3);
         MI_CpuCopy8(a0, v7, v5);
-        v6[0] = data_ov004_022b0980[v7[0] >> 2];
+        v6[0] = gBase64Alphabet[v7[0] >> 2];
         if (v4 >= 2) {
-            v6[1] = data_ov004_022b0980[(v7[0] << 4 & 0x3f) | v7[1] >> 4];
+            v6[1] = gBase64Alphabet[(v7[0] << 4 & 0x3f) | v7[1] >> 4];
         } else {
             v6[1] = '*';
         }
         if (v4 >= 3) {
-            v6[2] = data_ov004_022b0980[(v7[1] << 2 & 0x3f) | v7[2] >> 6];
+            v6[2] = gBase64Alphabet[(v7[1] << 2 & 0x3f) | v7[2] >> 6];
         } else {
             v6[2] = '*';
         }
         if (v4 >= 4) {
-            v6[3] = data_ov004_022b0980[v7[2] & 0x3f];
+            v6[3] = gBase64Alphabet[v7[2] & 0x3f];
         } else {
             v6[3] = '*';
         }
@@ -151,7 +151,7 @@ struct Unkov004_02272354 {
     /* 02 */ u8 mUnk_02;
 };
 
-s32 func_ov004_022740f4(const s8 *a0, u32 a1, char *a2, u32 a3) {
+s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3) {
     s32 v1;
     s32 v2;
     u32 v3;

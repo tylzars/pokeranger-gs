@@ -318,11 +318,11 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     struct Unk020d6408G *v1;
     CFieldContext *v3;
 
-    func_02065930(3, (u8 *) data_ov002_02125860);
-    func_02065930(4, (u8 *) data_ov002_02125d3c);
-    func_02065930(6, (u8 *) data_ov002_02125e74);
-    func_02065930(0xa, (u8 *) data_ov002_02125fdc);
-    func_02065930(0x10, (u8 *) data_ov002_021260c0);
+    SetSyscallPage(3, (u8 *) data_ov002_02125860);
+    SetSyscallPage(4, (u8 *) data_ov002_02125d3c);
+    SetSyscallPage(6, (u8 *) data_ov002_02125e74);
+    SetSyscallPage(0xa, (u8 *) data_ov002_02125fdc);
+    SetSyscallPage(0x10, (u8 *) data_ov002_021260c0);
     if (a2 != 0) {
         data_020b4da4.func_0201c65c(1, 0, 1);
     }

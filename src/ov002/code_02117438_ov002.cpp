@@ -96,7 +96,7 @@ void CReleaseScene::func_ov002_021175d4() {
         return;
     }
     UnkStruct_020b617c *b1 = &data_020b617c;
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (v1->mUnk_0c == 0) {
         return;
     }
@@ -155,7 +155,7 @@ s32 CReleaseScene::func_ov002_02117838() {
     if (mUnk_25fc[16].mUnk_04 == 1 || mUnk_20 == 0) {
         return 0;
     }
-    v7 = data_020aa19c.func_02001d9c();
+    v7 = gGameData.func_02001d9c();
     if (v7->mUnk_0c != 0) {
         s32 v8 = v7->mUnk_04;
         s32 v9 = b0.mUnk_00;
@@ -181,7 +181,7 @@ s32 CReleaseScene::func_ov002_0211791c() {
     if (mUnk_25fc[19].mUnk_00->mUnk_04_0 == 0) {
         return 0;
     }
-    v3 = data_020aa19c.func_02001d9c();
+    v3 = gGameData.func_02001d9c();
     if (v3->mUnk_0c != 0) {
         s32 v4 = v3->mUnk_04;
         s32 v5 = b0.mUnk_00;
@@ -196,7 +196,7 @@ s32 CReleaseScene::func_ov002_0211791c() {
             return 1;
         }
     }
-    if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) == 0) {
+    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) == 0) {
         return 0;
     }
     b1->func_0202208c(0xe7);

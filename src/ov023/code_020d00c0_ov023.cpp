@@ -153,14 +153,14 @@ u8 data_ov023_020d8bfc[16] = {0x57, 0x61, 0x74, 0x65, 0x72, 0x53, 0x63, 0x65, 0x
 CWaterScene::~CWaterScene() {}
 
 void CWaterScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(3);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(0xc);
-    func_02073858(0x40);
-    func_02073708(0x10);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -168,7 +168,7 @@ void CWaterScene::InitGraphics() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0);
     GXS_SetGraphicsMode(0);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
@@ -193,7 +193,7 @@ void CWaterScene::LoadResource() {
 }
 
 void CWaterScene::func_ov023_020d0314() {
-    func_02065930(5, (u8 *) data_ov023_020d8c80);
+    SetSyscallPage(5, (u8 *) data_ov023_020d8c80);
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0xb0);
     data_020b617c.func_02021c30(0);
@@ -291,7 +291,7 @@ void CWaterScene::func_ov023_020d053c() {
     MTX_OrthoW(0, 0x100000, 0, 0xc0000, -0x1000, 0x1000, 0x18000, (MtxFx44 *) sp50);
     func_02071960(sp10, -0x1000, 0);
     v4 = sp50;
-    func_02071984((const MtxFx44 *) v4, (const MtxFx44 *) sp10, (MtxFx44 *) v4);
+    MTX_Concat44((const MtxFx44 *) v4, (const MtxFx44 *) sp10, (MtxFx44 *) v4);
     G3_MtxMode(0);
     G3_LoadMtx44(sp50);
     reg_G3_MTX_STORE = 0;

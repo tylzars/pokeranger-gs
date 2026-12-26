@@ -1,6 +1,6 @@
 #include "code_0207b600.h"
 
-u32 func_0207b600(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
+u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
     u32 v1;
     Unk0207b600 *v2;
     Unk0207b600B *v3;

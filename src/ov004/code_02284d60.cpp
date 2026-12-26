@@ -19,29 +19,29 @@
 #include "types.h"
 #include "mi_memory.h"
 
-struct Jb5MoveState data_ov004_022f1a04;
+struct Jb5MoveState gJb5MoveState;
 
-void func_ov004_02284d60(void) {
+void SetupJb5Move(void) {
     struct Unkov004_02281f1c *v1;
     struct Unkov004_02296dfc *v2;
     u16 b16[12];
 
     v1 = (struct Unkov004_02281f1c *) GetChildUserBuffer();
-    v2 = func_ov004_02296bfc(0, 0);
-    data_ov004_022f1a04.mShowNext = 0;
-    data_ov004_022f1a04.mChildWaitEvent = 0;
-    func_ov004_02284e30();
+    v2 = InitBgTextCanvas(0, 0);
+    gJb5MoveState.mShowNext = 0;
+    gJb5MoveState.mChildWaitEvent = 0;
+    LoadJb5MoveFileAndSetBgCnt();
     MIi_CpuClear16(0, b16, 0x16);
     MIi_CpuCopy16(v1->mUnk_02, b16, v1->mUnk_01 << 1);
-    func_ov004_0229701c(v2, 8, 0x35, 0xf0, 0x1c, 2, 0x480, b16);
-    func_ov004_02297188((Unkov004_02296dfc *) v2);
-    SetChildWaitCallback(func_ov004_02285124);
-    func_ov004_022921c8(0x1d, 4, 0, -1, 0);
-    func_ov004_02281b5c(func_ov004_02284eb0);
+    DrawCanvasTextRect(v2, 8, 0x35, 0xf0, 0x1c, 2, 0x480, b16);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) v2);
+    SetChildWaitCallback(Jb5MoveChildWaitCallback);
+    CreateMessageBox(0x1d, 4, 0, -1, 0);
+    SetUpdateFunction(StartJb5MoveFadeIn);
 }
 
-void func_ov004_02284e30(void) {
-    LoadFileToVram("char/jb5Move.nsc.l", func_02075928);
+void LoadJb5MoveFileAndSetBgCnt(void) {
+    LoadFileToVram("char/jb5Move.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -49,36 +49,36 @@ void func_ov004_02284e30(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02284eb0(void) {
+void StartJb5MoveFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02284ee4);
+    SetUpdateFunction(UpdateJb5MoveFadeIn);
 }
 
-void func_ov004_02284ee4(void) {
+void UpdateJb5MoveFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_02284f08);
+    SetUpdateFunction(UpdateJb5MoveMessageIn);
 }
 
-void func_ov004_02284f08(void) {
+void UpdateJb5MoveMessageIn(void) {
     if (GetMessageBoxResult() == -2) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_02284f2c);
+    SetUpdateFunction(UpdateJb5MoveMessage);
 }
 
-void func_ov004_02284f2c(void) {
-    func_ov004_02284f9c();
-    func_ov004_02284fa0();
+void UpdateJb5MoveMessage(void) {
+    UpdateJb5MoveMessageInputNop();
+    UpdateJb5MoveMessageNop();
     switch (GetMessageBoxResult()) {
         case 0:
-            data_ov004_022f1a04.mShowNext = 0;
+            gJb5MoveState.mShowNext = 0;
             StartSoundSeq(7);
             break;
         case 1:
-            data_ov004_022f1a04.mShowNext = 1;
+            gJb5MoveState.mShowNext = 1;
             StartSoundSeq(0xe);
             break;
         default:
@@ -86,65 +86,65 @@ void func_ov004_02284f2c(void) {
     }
     SetChildWaitCallback(0);
     CloseMessageBox();
-    func_ov004_02281b5c(func_ov004_02284fa4);
+    SetUpdateFunction(UpdateJb5MoveMessageClose);
 }
 
-void func_ov004_02284f9c(void) {}
+void UpdateJb5MoveMessageInputNop(void) {}
 
-void func_ov004_02284fa0(void) {}
+void UpdateJb5MoveMessageNop(void) {}
 
-void func_ov004_02284fa4(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateJb5MoveMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    if (data_ov004_022f1a04.mShowNext == 0) {
+    if (gJb5MoveState.mShowNext == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
     }
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(func_ov004_02285000);
+    SetUpdateFunction(UpdateJb5MoveFadeOut);
 }
 
-void func_ov004_02285000(void) {
+void UpdateJb5MoveFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    if (data_ov004_022f1a04.mChildWaitEvent == 0 && data_ov004_022f1a04.mShowNext == 1) {
-        func_ov004_02281f10();
+    if (gJb5MoveState.mChildWaitEvent == 0 && gJb5MoveState.mShowNext == 1) {
+        ConfirmChildWaitUser();
     } else {
         StartChildWaitStop();
     }
-    func_ov004_02281b5c(func_ov004_0228505c);
+    SetUpdateFunction(UpdateJb5MoveRelease);
 }
 
-void func_ov004_0228505c(void) {
+void UpdateJb5MoveRelease(void) {
     s32 v1;
 
-    if ((data_ov004_022f1a04.mChildWaitEvent != 0 || data_ov004_022f1a04.mShowNext == 0) &&
+    if ((gJb5MoveState.mChildWaitEvent != 0 || gJb5MoveState.mShowNext == 0) &&
         (v1 = IsChildWaitSessionReleased()) == 0) {
         return;
     }
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     ClearDispcntBits(0, 0x15);
-    if (data_ov004_022f1a04.mShowNext == 0) {
+    if (gJb5MoveState.mShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
     }
-    func_ov004_02281b6c(0, 1);
-    if (data_ov004_022f1a04.mChildWaitEvent != 0) {
-        func_ov004_02281b5c(func_ov004_022849f8);
+    SetPrimaryMenuPair(0, 1);
+    if (gJb5MoveState.mChildWaitEvent != 0) {
+        SetUpdateFunction(SetupChildWaitMessage);
         return;
     }
-    if (data_ov004_022f1a04.mShowNext == 0) {
+    if (gJb5MoveState.mShowNext == 0) {
         ClearDispcntBits(1, 1);
-        func_ov004_02281b5c(func_ov004_022836f8);
+        SetUpdateFunction(SetupOptMenu);
         return;
     }
-    func_ov004_02281b5c(func_ov004_02283e10);
+    SetUpdateFunction(SetupLinkMessage);
 }
 
-void func_ov004_02285124(void) {
-    data_ov004_022f1a04.mChildWaitEvent = 1;
+void Jb5MoveChildWaitCallback(void) {
+    gJb5MoveState.mChildWaitEvent = 1;
 }

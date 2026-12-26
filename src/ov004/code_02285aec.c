@@ -38,19 +38,19 @@
 #include "code_02074f54.h"
 #include "code_02079d64.h"
 
-void func_ov004_02285aec(void) {
-    data_ov004_022f1a14 = 0;
-    func_ov004_02285b28();
+void SetupValueRecordsNext(void) {
+    gValueRecordsNextFrames = 0;
+    LoadValueRecordsNextFileAndSetBgCnt();
     LoadHlSetScr();
-    func_ov004_0227dc5c(0x23);
+    PrintMessage(0x23);
     StartSoundSeq(0x10);
-    func_ov004_02281b5c(func_ov004_02285b94);
+    SetUpdateFunction(StartValueRecordsNextFadeIn);
 }
 
-s32 func_ov004_02285b28(void) {
+s32 LoadValueRecordsNextFileAndSetBgCnt(void) {
     s32 v1;
 
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -59,57 +59,57 @@ s32 func_ov004_02285b28(void) {
     return v1;
 }
 
-void func_ov004_02285b94(void) {
+void StartValueRecordsNextFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02285bc8);
+    SetUpdateFunction(UpdateValueRecordsNextFadeIn);
 }
 
-void func_ov004_02285bc8(void) {
+void UpdateValueRecordsNextFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_02285bec);
+    SetUpdateFunction(UpdateValueRecordsNext);
 }
 
-void func_ov004_02285bec(void) {
-    func_ov004_02285cac();
-    func_ov004_02285bfc();
+void UpdateValueRecordsNext(void) {
+    UpdateValueRecordsNextFrames();
+    UpdateValueRecordsNextNop();
 }
 
-void func_ov004_02285bfc(void) {}
+void UpdateValueRecordsNextNop(void) {}
 
-void func_ov004_02285c00(void) {
+void StartValueRecordsNextFadeOut(void) {
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(func_ov004_02285c3c);
+    SetUpdateFunction(UpdateValueRecordsNextRelease);
 }
 
-u8 data_ov004_022f1a14;
+u8 gValueRecordsNextFrames;
 
-void func_ov004_02285c3c(void) {
+void UpdateValueRecordsNextRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     HideSubScreenMessage();
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x15);
-    func_ov004_02281b6c(0, 0);
-    func_ov004_02281ba8(0, 1);
-    func_ov004_02281b5c(func_ov004_0228e75c);
+    SetPrimaryMenuPair(0, 0);
+    SetSecondaryMenuPair(0, 1);
+    SetUpdateFunction(SetupConnectMessage);
 }
 
-void func_ov004_02285cac(void) {
+void UpdateValueRecordsNextFrames(void) {
     s32 v1;
 
-    v1 = data_ov004_022f1a14 + 1;
-    data_ov004_022f1a14 = v1;
+    v1 = gValueRecordsNextFrames + 1;
+    gValueRecordsNextFrames = v1;
     if ((u32) (v1 & 0xff) < 0x78) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_02285c00);
+    SetUpdateFunction(StartValueRecordsNextFadeOut);
 }

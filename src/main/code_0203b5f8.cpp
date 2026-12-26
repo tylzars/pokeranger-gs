@@ -409,24 +409,24 @@ void CEnvEffectRoar::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = (s32) mUnk_198;
     if (v1 != 0) {
-        func_0200119c((void *) v1);
+        FreeObject((void *) v1);
         mUnk_198 = 0;
     }
     v2 = (s32) mUnk_19c;
     if (v2 != 0) {
-        func_0200119c((void *) v2);
+        FreeObject((void *) v2);
         mUnk_19c = 0;
     }
     v3 = mUnk_3c8;
     if (v3 != 0) {
-        func_0200119c((void *) v3);
+        FreeObject((void *) v3);
         mUnk_3c8 = 0;
     }
     v4 = mUnk_3cc;
     if (v4 == 0) {
         return;
     }
-    func_0200119c((void *) v4);
+    FreeObject((void *) v4);
     mUnk_3cc = 0;
 }
 

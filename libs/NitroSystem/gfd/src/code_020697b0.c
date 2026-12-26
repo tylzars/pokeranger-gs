@@ -7,21 +7,21 @@
 #include "linked_vram_block_pool.h"
 #include "code_02069494.h"
 
-void func_02069444(NNSiGfdLnkVramBlock *a0, u32 a1);
+void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1);
 
-void func_020697b0(void) {
-    func_02069444(gTexVramManager.mMgrNrm, gTexVramManager.mSzByte);
+void SumTexVramBlockSizes(void) {
+    SumVramBlockSizes(gTexVramManager.mMgrNrm, gTexVramManager.mSzByte);
     if (gTexVramManager.mSzByteFor4x4 == 0) {
         return;
     }
-    func_02069444(gTexVramManager.mMgr4x4, gTexVramManager.mSzByteFor4x4);
+    SumVramBlockSizes(gTexVramManager.mMgr4x4, gTexVramManager.mSzByteFor4x4);
 }
 
-s32 func_020697e4(s32 a0) {
+s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 a0) {
     return a0 << 4;
 }
 
-void func_02069948(void);
+void NNS_GfdResetLnkTexVramState(void);
 
 void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagementWork, u32 szByteManagementWork,
                                   int useAsDefault) {
@@ -29,10 +29,10 @@ void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagemen
     gTexVramManager.mSzByteFor4x4 = szByteFor4x4;
     gTexVramManager.mWorkHead = pManagementWork;
     gTexVramManager.mSzByteManagementWork = szByteManagementWork;
-    func_02069948();
+    NNS_GfdResetLnkTexVramState();
     if (useAsDefault != 0) {
-        data_020a9800 = (u32(*)(s32, s32, s32)) NNS_GfdAllocLnkTexVram;
-        data_020a9804 = NNS_GfdFreeLnkTexVram;
+        NNS_GfdDefaultFuncAllocTexVram = (u32(*)(s32, s32, s32)) NNS_GfdAllocLnkTexVram;
+        NNS_GfdDefaultFuncFreeTexVram = NNS_GfdFreeLnkTexVram;
     }
 }
 
@@ -50,9 +50,9 @@ u32 NNS_GfdAllocLnkTexVram(u32 szByte, s32 is4x4comp, u32 opt) {
         return 0;
     }
     if (is4x4comp != 0) {
-        result = func_02069548(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, &addr, size);
+        result = NNSi_GfdAllocLnkVram(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, &addr, size);
     } else {
-        result = func_02069548(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, &addr, size);
+        result = NNSi_GfdAllocLnkVram(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, &addr, size);
     }
     if (result == 0) {
         return 0;
@@ -71,9 +71,9 @@ s32 NNS_GfdFreeLnkTexVram(u32 texKey) {
     is4x4 = (texKey & 0x80000000) >> 31;
     if (size != 0) {
         if (is4x4 != 0) {
-            result = func_02069720(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, addr, size);
+            result = NNSi_GfdFreeLnkVram(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, addr, size);
         } else {
-            result = func_02069720(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, addr, size);
+            result = NNSi_GfdFreeLnkVram(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, addr, size);
         }
         if (result != 0) {
             return 0;
@@ -105,13 +105,13 @@ struct Unk02069948W {
 };
 
 // non-matching: size, frame
-static inline void func_02069948_inline(void *mgr, void *list, u32 offset, u32 szByte) {
+static inline void NNS_GfdResetLnkTexVramState_inline(void *mgr, void *list, u32 offset, u32 szByte) {
     if (szByte != 0) {
         NNSi_GfdAddNewFreeBlock(mgr, list, offset, szByte);
     }
 }
 
-void func_02069948(void) {
+void NNS_GfdResetLnkTexVramState(void) {
     u32 h;
     u32 n;
     u32 z;
@@ -146,18 +146,22 @@ void func_02069948(void) {
             p++;
         }
     }
-    func_02069494(&gTexVramManager.mMgrNrm);
-    func_02069494(&gTexVramManager.mMgr4x4);
+    NNSi_GfdInitLnkVramMan(&gTexVramManager.mMgrNrm);
+    NNSi_GfdInitLnkVramMan(&gTexVramManager.mMgr4x4);
     gTexVramManager.mBlockList =
-        (void *) func_020694a0(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
-    func_02069948_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0, t.mUnk_00[0].mSzByte4x4);
-    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[0].mSzByte4x4,
-                         t.mUnk_00[0].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000, t.mUnk_00[2].mSzByte4x4);
-    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[2].mSzByte4x4 + 0x40000,
-                         t.mUnk_00[2].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000, t.mUnk_00[3].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000, t.mUnk_00[1].mSzByteNrm);
+        (void *) NNSi_GfdInitLnkVramBlockPool(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0,
+                                       t.mUnk_00[0].mSzByte4x4);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[0].mSzByte4x4,
+                                       t.mUnk_00[0].mSzByteNrm);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000,
+                                       t.mUnk_00[2].mSzByte4x4);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList,
+                                       t.mUnk_00[2].mSzByte4x4 + 0x40000, t.mUnk_00[2].mSzByteNrm);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000,
+                                       t.mUnk_00[3].mSzByteNrm);
+    NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000,
+                                       t.mUnk_00[1].mSzByteNrm);
     func_0206969c(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
     func_0206969c(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

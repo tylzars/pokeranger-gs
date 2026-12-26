@@ -56,7 +56,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     u8 sp4[0x20];
 
     v1 = a2;
-    func_020792f0(sp4);
+    OS_GetLowEntropyData(sp4);
     v2 = 0;
     u8 *v3 = sp4;
     v4 = 0;
@@ -68,7 +68,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     v6 = 0;
     while (v6 < v2) {
         v6++;
-        data_020c20bc.mValue = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+        gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     }
     func_020785c8(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {
@@ -116,14 +116,14 @@ void func_0200dc70(s32 a0) {
     func_02005f74();
     if (self->mUnk_97f8 == 0) {
         if (self->mUnk_97fc.mUnk_00_0) {
-            data_020aa0f4.func_02001474();
-            data_020aa19c.func_02001d64();
+            gChapterProgress.func_02001474();
+            gGameData.func_02001d64();
         } else {
             self->mUnk_97fc.mUnk_00_0 = 1;
         }
         v2 = self->mUnk_97f4;
         if (v2 != -2 && v2 != -1) {
-            data_020aa19c.mUnk_00.func_02001854(-1);
+            gGameData.mUnk_00.func_02001854(-1);
             self->mUnk_97f0->func_0200e018(self->mUnk_97f4);
             self->mUnk_97f4 = -2;
         }
@@ -146,7 +146,7 @@ void func_0200dc70(s32 a0) {
     func_020224d8((s32) &data_020b61b0);
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
-        func_02069250(data_020aa7a0.mUnk_00, 0xc0);
+        NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
         func_0200baa8((struct Unk0200b91c *) &data_020aa7d4);
         func_0200baa8(&data_020aa7d4[1]);
     }
@@ -185,7 +185,7 @@ s32 CGameSystem::func_0200de98() {
 void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
-        func_02069250(data_020aa7a0.mUnk_00, 0xc0);
+        NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
         func_0200baa8((struct Unk0200b91c *) data_020aa7d4);
         func_0200baa8(&data_020aa7d4[1]);
         OS_SleepThread(0);

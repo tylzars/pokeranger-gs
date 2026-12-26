@@ -65,7 +65,7 @@ void func_0207f9b8(void) {
 PMWork gPowerCommand;
 
 void WaitByLoop(u32 count);
-void func_0207b828(void);
+void PXI_Init(void);
 
 // Callback of the blocking commands: stores the result through arg.
 void PMi_DummyCallback(u32 result, u32 *p) {
@@ -94,7 +94,7 @@ void PM_Init(void) {
     gPowerCommand.init = 1;
     gPowerCommand.lock = 0;
     gPowerCommand.cb = NULL;
-    func_0207b828();
+    PXI_Init();
     if (!PXI_IsCallbackReady(PM_PXI_TAG, 1)) {
         while (1) {
             WaitByLoop(100);
@@ -406,7 +406,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     REG_IME = 0;
     e = OS_DisableInterrupts();
     mask = OS_DisableIrqMask(PM_IRQ_ALL);
-    OS_SetIrqMask((func_02078934() ? PM_IRQ_VCOUNT : 0) | PM_IRQ_FIFO_RECV);
+    OS_SetIrqMask((OS_IsTickAvailable() ? PM_IRQ_VCOUNT : 0) | PM_IRQ_FIFO_RECV);
     OS_RestoreInterrupts(e);
     t = REG_IME;
     REG_IME = 1;

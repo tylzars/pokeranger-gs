@@ -225,7 +225,7 @@ void CWaterPlayerControl::func_v0(Unkov023_020d7374B *a1) {
 }
 
 s32 CWaterPlayerControl::func_ov023_020d7408() {
-    CTouchPanel *v1 __attribute__((aligned(4))) = data_020aa19c.func_02001d9c();
+    CTouchPanel *v1 __attribute__((aligned(4))) = gGameData.func_02001d9c();
     s32 moved = 0;
     if (v1->mUnk_0d != 0) {
         Unk020031ac pos = *((CActor *) mUnk_04)->func_v11();
@@ -253,7 +253,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
     CTouchPanel *v1;
     struct Unkov023_020d74a4W b0;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
         if (v1->mUnk_0d != 0) {
             v2 = v1->mUnk_06 << 0xc;
@@ -450,7 +450,7 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
 void CWaterEnvEffectManage::func_v6(s32 a1) {
     if (--mUnk_14 <= 0) {
         CWaterEnvEffect *v2 = 0;
-        mUnk_14 = MATH_Rand16_i(&data_020c20bc, 8);
+        mUnk_14 = MATH_Rand16_i(&gRandContext, 8);
         for (u32 i = 0; i < mUnk_04; i++) {
             if (!((CActor *) mUnk_08[i])->mUnk_04_0) {
                 v2 = (CWaterEnvEffect *) mUnk_08[i];
@@ -459,11 +459,11 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
         }
         if (v2) {
             s32 y = mUnk_18 > 0 ? -0x8000 : 0x108000;
-            s32 x = (MATH_Rand16_i(&data_020c20bc, 0xb8) << 12) + 0x4000;
+            s32 x = (MATH_Rand16_i(&gRandContext, 0xb8) << 12) + 0x4000;
             v2->func_v6();
             v2->func_v9(x, y);
             v2->mUnk_1f0 = mUnk_18;
-            v2->func_v5(1 << MATH_Rand16_i(&data_020c20bc, 3), 0);
+            v2->func_v5(1 << MATH_Rand16_i(&gRandContext, 3), 0);
             v2->mUnk_1e4 = 0x4000;
         }
     }

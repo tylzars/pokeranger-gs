@@ -172,7 +172,7 @@ void CSkyPlayer::func_ov003_0210c534() {
     if (mUnk_228 != 0x100000) {
         return;
     }
-    if (func_0206cc18(0, 0x1c6) != 0) {
+    if (CountSeqArcPlayers(0, 0x1c6) != 0) {
         return;
     }
     data_020b617c.func_0202208c(0x1c6);

@@ -24,8 +24,8 @@ struct Unkov004_0226e9f8 {
     /* 30 */ s32 mUnk_30;
 };
 
-s32 func_022a0034(void *a0);
-s32 func_022a01a8(void);
+s32 SOC_Startup(void *a0);
+s32 SOC_Cleanup(void);
 
 #ifdef __cplusplus
 }

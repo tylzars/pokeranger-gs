@@ -21,19 +21,19 @@ struct Unk020c5630 {
 };
 
 extern struct Unk020c5630 data_020c5630;
-extern NNSSndStrmPlayer data_020c5ccc[];
-extern NNSSndStrmThread data_020c57e0;
+extern NNSSndStrmPlayer sStrmPlayer[];
+extern NNSSndStrmThread sStrmThread;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_0206fce8(NNSSndStrmPlayer *a0);
+void ForceStopStrm_(NNSSndStrmPlayer *a0);
 
-void func_0206ffcc(void *a0, u32 a1, void *a2, u32 a3);
-void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5);
-void func_02070b0c(NNSSndStrmPlayer *a0, s32 a1);
-void func_02070ca4(void *a0);
+void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3);
+void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5);
+void SetStrmSourceFuncs(NNSSndStrmPlayer *a0, s32 a1);
+void StrmWorkerLoop(void *a0);
 
 #ifdef __cplusplus
 }
@@ -48,7 +48,7 @@ typedef struct Unk0205e63c {
 extern "C" {
 #endif
 
-BOOL func_0206f624(NNSSndHeap *v1);
+BOOL SetupStrmPlayers(NNSSndHeap *v1);
 
 #ifdef __cplusplus
 }

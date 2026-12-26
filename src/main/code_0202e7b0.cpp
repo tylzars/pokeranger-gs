@@ -81,7 +81,7 @@ void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
     v1 = p1->mUnk_00;
     mUnk_a0 = v1;
     mUnk_a4 = (struct Unk020292c4C *) (p1->mUnk_04);
-    mUnk_ec = MATH_Rand16_i(&data_020c20bc, 0x20) << 11;
+    mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
     mUnk_70 = 0;
     mUnk_80 = 8 << v1->mUnk_20;
     mUnk_84 = 8 << v1->mUnk_24;
@@ -142,31 +142,32 @@ void CEnvEffectStormEdge::func_0202ea08() {
     s16 sp14;
     u8 sp18[20];
 
-    func_020765e4((struct Unk0207638cB *) sp18, mUnk_28[0], mUnk_f8);
-    func_02074ddc(sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
-    func_02074cc8(sp18, 0x7fff);
+    InitCommandList((struct Unk0207638cB *) sp18, mUnk_28[0], mUnk_f8);
+    AddCommandListPolygonAttr(sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
+    AddCommandListColor(sp18, 0x7fff);
     v1 = mUnk_a4;
-    func_02074e70(sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
+    AddCommandListTexPalette(sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
     v2 = mUnk_a0;
-    func_02074e1c(sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
-    func_02074ea8(sp18, 3);
-    func_02074cec(sp18, 0, 0);
+    AddCommandListTexImage(sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
+    AddCommandListBegin(sp18, 3);
+    AddCommandListTexCoord(sp18, 0, 0);
     v3 = (s32) ((((s64) (mUnk_84 << 0xc) << 0xc) / (s64) (mUnk_f4 / 2)));
     v4 = mUnk_f0;
     func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
-    func_02074d30(sp18, sp16, sp14, 0);
+    AddCommandListVertex(sp18, sp16, sp14, 0);
     v5 = 1;
     if (mUnk_f4 > 1) {
         do {
-            func_02074cec(sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0, MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
+            AddCommandListTexCoord(sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0,
+                                   MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
             v9 = mUnk_f0;
             func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
-            func_02074d6c(sp18, sp16, sp14);
+            AddCommandListVertexXy(sp18, sp16, sp14);
             v5++;
         } while (v5 < mUnk_f4);
     }
-    func_02074ecc(sp18);
-    mUnk_3c[0] = func_02076604((struct Unk0207638cB *) sp18);
+    AddCommandListEnd(sp18);
+    mUnk_3c[0] = FinishCommandList((struct Unk0207638cB *) sp18);
 }
 
 void CEnvEffectStormEdge::func_v9() {

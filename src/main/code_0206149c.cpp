@@ -324,13 +324,13 @@ void CMultiPlayMenuScene::func_v15() {
 
 void CMultiPlayMenuScene::func_v16() {
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
-    func_02073708(0x70);
+    GX_SetBankForOBJ(0x70);
     GX_SetBankForLCDC(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     GX_SetBankForSubBG(0x180);
-    func_02073f6c(8);
+    GX_SetBankForSubOBJ(8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 

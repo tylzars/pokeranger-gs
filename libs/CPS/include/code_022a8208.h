@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1);
+void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1);
 
 #ifdef __cplusplus
 }

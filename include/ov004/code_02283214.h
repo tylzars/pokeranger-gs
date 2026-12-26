@@ -6,10 +6,10 @@
 extern "C" {
 #endif
 
-void func_ov004_02283214(void);
-void func_ov004_0228327c(void);
-void func_ov004_022832fc(void);
-void func_ov004_02283500(void);
+void UpdateYb5MultiNextPowerOff(void);
+void LoadJb5InfoFileAndSetBgCnt(void);
+void PrintJb5Info(void);
+void StartJb5InfoFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -29,8 +29,8 @@ void UpdateJb5InfoFadeIn(void);
 extern "C" {
 #endif
 
-void func_ov004_02283590(void);
-void func_ov004_022835b8(void);
+void UpdateJb5InfoButtonsIn(void);
+void UpdateJb5Info(void);
 
 #ifdef __cplusplus
 }
@@ -50,7 +50,7 @@ s32 UpdateJb5InfoInput(void);
 extern "C" {
 #endif
 
-s32 func_ov004_022835ec(s32 a0);
+s32 UpdateJb5InfoNop(s32 a0);
 
 #ifdef __cplusplus
 }
@@ -70,8 +70,8 @@ void UpdateJb5InfoResult(void);
 extern "C" {
 #endif
 
-void func_ov004_02283618(void);
-void func_ov004_02283638(void);
+void StartJb5InfoClose(void);
+void UpdateJb5InfoFadeOut(void);
 
 #ifdef __cplusplus
 }

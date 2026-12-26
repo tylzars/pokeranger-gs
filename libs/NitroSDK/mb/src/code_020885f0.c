@@ -11,7 +11,7 @@
 #include "code_020882b0.h"
 
 extern u32 gNextSendBlockSetMask;
-s32 func_02088118(void);
+s32 MBi_CommParentSendDLFileInfo(void);
 
 s32 MBi_CommParentSendBlock(void) {
     ParentMessage m;
@@ -53,7 +53,7 @@ s32 MBi_CommParentSendBlock(void) {
                ->mUnk_1788[0]
                .mUnk_5d0[o.mSegmentNo];
     q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5cc;
-    if (func_0208bb94(q, addr, p, o.mSize) == 0) {
+    if (MBi_ReadFromCache(q, addr, p, o.mSize) == 0) {
         t = &mbc->mCurTask;
         if (MBi_IsTaskBusy(&t->mTask) == 0) {
             if (q->mLifetime != 0) {
@@ -69,14 +69,14 @@ s32 MBi_CommParentSendBlock(void) {
                     }
                 }
                 if (best == 0) {
-                    func_020793c0();
+                    OS_Terminate();
                 }
                 q->mLifetime = 2;
                 best->mState = 1;
                 best->mSrc = addr & ~31;
                 t->mDataRange = best;
                 t->mDataRangeTable = q;
-                func_0208be0c(&t->mTask, func_020882b0, 0, 4);
+                MBi_SetTask(&t->mTask, MBi_ReloadCache, 0, 4);
             }
         }
         return 21;
@@ -120,7 +120,7 @@ s32 MBi_CommParentSendData(void) {
     } else if (f[2] != 0) {
         r = MBi_CommParentSendMsg(2, f[2]);
     } else if (f[1] != 0) {
-        r = func_02088118();
+        r = MBi_CommParentSendDLFileInfo();
     } else {
         r = MBi_CommParentSendBlock();
     }

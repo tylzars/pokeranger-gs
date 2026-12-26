@@ -176,7 +176,7 @@ void CReleaseScene::InitGraphics() {
     data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(8);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x600;
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetVisiblePlane(0x3);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);

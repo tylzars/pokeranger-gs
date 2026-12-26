@@ -33,31 +33,33 @@ u8 data_ov003_0211ce70[5] = "main";
 
 class ScriptRunner;
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 void func_ov003_02105720(u8 *a0) {
     func_02065940((Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x80);
-    func_02066e08((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
+    RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
     func_ov003_0210576c(a0, (s8 *) data_ov003_0211cda0);
 }
 
 void func_ov003_0210576c(u8 *a0, s8 *a1) {
-    ((ScriptRunner *) ((a0 + 0x30)))->func_02065970();
-    func_020667e0((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) ((a0 + 0x30)))->Reset();
+    StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov003_0210579c(s32 a0, s8 *a1) {
-    if (func_02066e08((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1, 0) != -1) {
+    if (RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1, 0) !=
+        -1) {
         return;
     }
-    func_02066e08((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
+    RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov003_021057f0(s32 a0, s8 *a1) {
-    if (func_020667e0((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1) != 0) {
+    if (StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1) !=
+        0) {
         return;
     }
-    func_020667e0((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov003_02105838(Unkov003_02105838 *a0) {
@@ -68,7 +70,7 @@ s32 func_ov003_02105838(Unkov003_02105838 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = func_02065a80(a0->mUnk_30, 0xfffff);
+    v2 = ExecInstructions(a0->mUnk_30, 0xfffff);
     a0->mUnk_254 = v2;
     return v2;
 }

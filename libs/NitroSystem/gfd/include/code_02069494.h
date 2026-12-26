@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02069494(NNSiGfdLnkVramBlock **a0);
+void NNSi_GfdInitLnkVramMan(NNSiGfdLnkVramBlock **a0);
 
 #ifdef __cplusplus
 }

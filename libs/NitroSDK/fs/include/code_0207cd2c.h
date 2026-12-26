@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_0207cd2c(FSArchive *a0);
+void FS_ReleaseArchiveName(FSArchive *a0);
 
 #ifdef __cplusplus
 }

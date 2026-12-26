@@ -13,12 +13,12 @@ struct Unkov004_02275a28B {
 extern "C" {
 #endif
 
-void func_ov004_02275a28(s32 a0, s32 a1);
-void *func_ov004_02275a40(struct Unkov004_02275a28B *a0);
-void *func_ov004_02275a48(struct Unkov004_02275a28B *a0, u32 a1);
-void func_ov004_02275a60(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32));
-void *func_ov004_02275a74(u32 a0, u32 a1);
-void *func_ov004_02275a84(u32 a0, u32 a1, s32 a2);
+void DWCi_SetError(s32 a0, s32 a1);
+void *GetDwcAllocHeader(struct Unkov004_02275a28B *a0);
+void *WriteDwcAllocHeader(struct Unkov004_02275a28B *a0, u32 a1);
+void DWC_SetMemFunc(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32));
+void *DWC_Alloc(u32 a0, u32 a1);
+void *DWC_AllocEx(u32 a0, u32 a1, s32 a2);
 
 #ifdef __cplusplus
 }

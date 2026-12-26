@@ -4,21 +4,21 @@
 void CPS_SocDup(OSThread *thread);
 void CPS_SocDatagramMode(void);
 void CPS_SocRegister(void *socket);
-s32 func_ov004_0229eb74(void *data, u32 length, SOCLSocket *socket);
+s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket);
 void CPS_SocUse(void);
 void CPS_SetUdpCallback(ConnectionReceiveFn callback);
-SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param);
-SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
 s32 SOCL_CreateSocket(SOCLSocketParam *param) {
     SOCLSocket *sockObj;
     SOCLiCommandPacket *cmdPacket;
-    sockObj = func_ov004_0229df4c(param);
+    sockObj = SOCLi_StartupSocket(param);
     if (sockObj == NULL) {
         return -0x31;
     }
-    cmdPacket = func_ov004_0229dc6c(SOCLi_CreateSocketCallBack, sockObj, 1);
-    func_ov004_0229ddd4(sockObj, cmdPacket);
+    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_CreateSocketCallBack, sockObj, 1);
+    SOCLi_ExecCommandPacketInCtrlPipe(sockObj, cmdPacket);
     return (s32) sockObj;
 }
 
@@ -38,7 +38,7 @@ s32 SOCLi_CreateSocketCallBack(SOCLiCommandPacket *command) {
         case SOCKET_MODE_DATAGRAM_RECEIVE:
             CPS_SocUse();
             CPS_SocDatagramMode();
-            CPS_SetUdpCallback((ConnectionReceiveFn) func_ov004_0229eb74);
+            CPS_SetUdpCallback((ConnectionReceiveFn) SOCLi_UdpRecvCallback);
             break;
         case SOCKET_MODE_DATAGRAM_SEND:
             CPS_SocDatagramMode();

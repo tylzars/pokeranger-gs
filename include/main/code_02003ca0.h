@@ -108,11 +108,11 @@ struct Unk020bd358 {
 
 class CBackupBase {
 public:
-    s32 func_02004148();
+    s32 TryReadByte();
     CBackupBase();
     virtual ~CBackupBase();
     virtual s32 func_v2();
-    virtual s32 func_v3();
+    virtual s32 Close();
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
 
@@ -220,7 +220,7 @@ extern struct Unk02005054Z data_020a1f14[2];
 extern struct Unk02005054Z data_020a1f48[5];
 extern struct Unk02005054Z data_020a1f70[5];
 extern struct Unk02005054Z *data_020a1f24[9];
-extern struct Vec3 data_020aa6e0 __attribute__((aligned(32)));
+extern struct Vec3 gBackupIdentified __attribute__((aligned(32)));
 extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
 extern u8 data_020bd35c[];
@@ -228,7 +228,7 @@ extern u8 data_020bd35c[];
 s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90B *a3);
 s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1);
 s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2);
-s32 func_02004228(struct Unk020b6208 *a0);
+s32 TryIdentifyBackup(struct Unk020b6208 *a0);
 void *func_020042c0(void);
 struct Unk0205ec58 *func_020042cc(void);
 void *func_020042dc(void);

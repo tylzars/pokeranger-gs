@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_0208bd44(WorkerQueue *a0, u32 a1);
+void MBi_InitTaskThread(WorkerQueue *a0, u32 a1);
 
 #ifdef __cplusplus
 }

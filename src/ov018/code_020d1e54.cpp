@@ -26,8 +26,8 @@ static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
     return 0;
 }
 s32 CStylerCustomScene::func_ov018_020d1e54() {
-    u16 *p = (u16 *) &data_020aa0f4;
-    CTouchPanel *c = data_020aa19c.func_02001d9c();
+    u16 *p = (u16 *) &gChapterProgress;
+    CTouchPanel *c = gGameData.func_02001d9c();
     if (mUnk_2428 == 0) {
         if ((u16) (p[3] & 1)) {
             if (mUnk_18 < 7) {

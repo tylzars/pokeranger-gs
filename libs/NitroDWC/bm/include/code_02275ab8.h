@@ -8,7 +8,7 @@ struct Unkov004_02275b58;
 extern "C" {
 #endif
 
-void func_ov004_02275af4(struct Unkov004_02275b58 *a0, s32 a1, s32 a2, s32 a3);
+void DWC_InitInetEx(struct Unkov004_02275b58 *a0, s32 a1, s32 a2, s32 a3);
 
 #ifdef __cplusplus
 }

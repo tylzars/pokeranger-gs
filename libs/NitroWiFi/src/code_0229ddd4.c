@@ -8,8 +8,8 @@
 #include "code_0229dcac.h"
 #include "code_0229ddd4.h"
 
-s32 func_ov004_0229ddd4(s32 a0, s32 a1) {
-    return func_ov004_0229dd44(func_ov004_0229dccc(a0), a1);
+s32 SOCLi_ExecCommandPacketInCtrlPipe(s32 a0, s32 a1) {
+    return SOCLi_ExecCommandPacket(GetSocketCtrlPipe(a0), a1);
 }
 
 struct Unk02077c44_2 {
@@ -40,13 +40,13 @@ struct Unkov004_0229ddecY {
     /* 08 */ s32 mUnk_08;
 };
 
-void func_ov004_0229ddec(struct Unk02077c44_2 *a0) {
+void SOCLi_CommandPacketHandler(struct Unk02077c44_2 *a0) {
     struct Unkov004_0229ddecY *v2;
     u32 v4;
     s32 v3;
 
     while (TRUE) {
-        func_02077e40((OSMessageQueue *) a0, (OSMessage *) &v2, 1);
+        OS_ReadMessage((OSMessageQueue *) a0, (OSMessage *) &v2, 1);
         if (!v2) {
             break;
         }

@@ -1,6 +1,6 @@
 #include "code_0208e290.h"
 
-void *func_0208e290(void *a0, const void *a1, u32 a2) {
+void *memmove(void *a0, const void *a1, u32 a2) {
     s8 *v1;
     s32 v2;
     s8 *v3;

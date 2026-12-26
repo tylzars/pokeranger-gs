@@ -55,7 +55,7 @@ CDLChainProcessor::~CDLChainProcessor() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_08 = 0;
     }
 }

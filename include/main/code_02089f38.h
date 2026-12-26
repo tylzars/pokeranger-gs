@@ -19,7 +19,7 @@ struct Unk02089f38Z {
 extern "C" {
 #endif
 
-void func_02089f38(struct Unk02089f38Z *a0);
+void MBi_ParentCallback(struct Unk02089f38Z *a0);
 
 #ifdef __cplusplus
 }

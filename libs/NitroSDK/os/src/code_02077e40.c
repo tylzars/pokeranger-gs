@@ -2,7 +2,7 @@
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-BOOL func_02077e40(OSMessageQueue *v1, OSMessage *v2, s32 v3) {
+BOOL OS_ReadMessage(OSMessageQueue *v1, OSMessage *v2, s32 v3) {
     OSIntrMode v4 = OS_DisableInterrupts();
 
     if (v1->usedCount == 0) {

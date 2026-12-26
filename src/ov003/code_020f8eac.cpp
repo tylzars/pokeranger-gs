@@ -231,8 +231,8 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     mUnk_68 = GX_GetVisiblePlane();
     mUnk_60 = func_02074474();
     mUnk_64 = func_02074484();
-    func_02074110();
-    func_02074124();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_SetBankForBG(0x10);
     func_ov003_020f99f0(a1);
     func_ov003_020f9aec(a1);
@@ -254,10 +254,10 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     a1->mUnk_28 = a1->mUnk_28 | 4;
     func_0200e588((Unk0200e724Z *) &mUnk_28);
     CActorManage::func_02012868();
-    func_02074110();
-    func_02074124();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_SetBankForBG(mUnk_60);
-    func_02073708(mUnk_64);
+    GX_SetBankForOBJ(mUnk_64);
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mUnk_68 << 8);

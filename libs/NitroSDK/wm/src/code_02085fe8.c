@@ -1,17 +1,17 @@
 #include "code_02085fe8.h"
 
 int WMi_SendCommandDirect(void *src, u32 len);
-asm void func_02079c2c(u32 data, void *dest, u32 size);
+asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 int WM_GetMPSendBufferSize(void);
 asm void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 int WMi_CheckStateEx(int paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WMCallback callback);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 void DC_InvalidateRange(void *addr, u32 size);
 int WM_GetMPReceiveBufferSize(void);
 
 int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
-    WMArm9Buf *w = func_02084ab0();
+    WMArm9Buf *w = GetSystemWork();
     WMStatus *st = w->st;
     struct {
         u16 mUnk_00;
@@ -47,13 +47,13 @@ int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
         }
     }
     WMi_SetCallbackTable(0xe, cb);
-    func_02079c2c(0, &buf, 0x40);
+    MIi_CpuClear32(0, &buf, 0x40);
     buf.mUnk_00 = 0xe;
     buf.mUnk_04[0] = a;
     buf.mUnk_04[1] = (u32) b >> 1;
     buf.mUnk_04[2] = c;
     buf.mUnk_04[3] = e;
-    func_02079c2c(0, &buf.mUnk_04[4], 0x1c);
+    MIi_CpuClear32(0, &buf.mUnk_04[4], 0x1c);
     MIi_CpuCopy32(f, &buf.mUnk_04[11], 0x10);
     r = WMi_SendCommandDirect(&buf, 0x40);
     if (r == 0) {

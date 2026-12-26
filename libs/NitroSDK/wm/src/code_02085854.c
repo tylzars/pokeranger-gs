@@ -3,7 +3,7 @@
 #include "code_020846d0.h"
 #include "code_02085720.h"
 
-s32 func_02085854(void *a0, s32 (*a1)(...), u16 a2) {
+s32 WM_Initialize(void *a0, s32 (*a1)(...), u16 a2) {
     return func_0208587c(((struct Unkov027_020eacb4B *) a0), (s32(*)(...))((void (*)(...)) a1), a2, 0);
 }
 
@@ -27,7 +27,7 @@ s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
         return v1;
     }
     WMi_SetCallbackTable(0, (WMCallback) a1);
-    v2 = (struct Unk02085730Z *) ((void *) func_02084ab0());
+    v2 = (struct Unk02085730Z *) ((void *) GetSystemWork());
     v3 = WMi_SendCommand(0, 4, v2->mUnk_00, v2->mUnk_04, v2->mUnk_10, a3);
     if (v3 == 0) {
         v3 = 2;

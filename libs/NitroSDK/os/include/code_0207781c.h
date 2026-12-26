@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_0207781c(void);
+void OS_YieldThread(void);
 
 #ifdef __cplusplus
 }

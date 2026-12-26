@@ -59,7 +59,7 @@ s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     return 1;
 }
 
-s32 CBackupSync::func_v6() {
+s32 CBackupSync::AdvanceRequest() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -82,12 +82,12 @@ s32 CBackupSync::func_v6() {
             if (v4 >= 0x800) {
                 v4 = 0x800;
             }
-            func_020833d8(v5);
-            v6 = (func_02083a6c() & 0xff) == 1;
+            CARD_LockBackup(v5);
+            v6 = (GetCardCommandType() & 0xff) == 1;
             if (v6 != 0) {
                 v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
             } else {
-                v7 = (func_02083a6c() & 0xff) == 2;
+                v7 = (GetCardCommandType() & 0xff) == 2;
                 if (v7 != 0) {
                     v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
                 }
@@ -111,12 +111,12 @@ s32 CBackupSync::func_v6() {
             if (v8 >= 0x800) {
                 v8 = 0x800;
             }
-            func_020833d8(v9);
-            v10 = (func_02083a6c() & 0xff) == 1;
+            CARD_LockBackup(v9);
+            v10 = (GetCardCommandType() & 0xff) == 1;
             if (v10 != 0) {
                 v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 8, 0xa, 1);
             } else {
-                v11 = (func_02083a6c() & 0xff) == 2;
+                v11 = (GetCardCommandType() & 0xff) == 2;
                 if (v11 != 0) {
                     v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 7, 0xa, 1);
                 }

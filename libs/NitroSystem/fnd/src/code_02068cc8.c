@@ -50,6 +50,6 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) 
                        0)) {
         return 1;
     }
-    func_0207cd2c(&archive->mFsArchive);
+    FS_ReleaseArchiveName(&archive->mFsArchive);
     return 0;
 }

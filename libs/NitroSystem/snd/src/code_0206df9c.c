@@ -74,7 +74,7 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     return func_0205d034_inline(arc->mInfo, table->mUnk_04[waveArcNo]);
 }
 
-StrmInfo *func_0206e12c(s32 a0) {
+StrmInfo *GetStrmInfo(s32 a0) {
     NNSSndArc *a = sCurrent;
     Unk0206e258 *t;
 
@@ -108,7 +108,7 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     return func_0205d034_inline(arc->mInfo, table->mUnk_04[playerNo]);
 }
 
-void *func_0206e1f4(s32 a0) {
+void *GetStrmPlayerInfo(s32 a0) {
     NNSSndArc *v1 = sCurrent;
     Unk0206e1f4 *v2;
 
@@ -142,7 +142,7 @@ NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     return func_0205d034_inline(arc->mInfo, table->mUnk_04[groupNo]);
 }
 
-u32 _Z13func_0206e2bcj(u32 a0) {
+u32 _Z16GetArcFileOffsetj(u32 a0) {
     NNSSndArcFat *f = sCurrent->mFat;
 
     if (a0 >= f->mCount) {
@@ -160,7 +160,7 @@ s32 NNS_SndArcGetFileSize(u32 fileId) {
     return fat->mFiles[fileId].mSize;
 }
 
-s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
+s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
     struct Unk0206e30cX *v1;
     s32 v2;
     s32 v8;
@@ -203,7 +203,7 @@ s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
                 if (FS_SeekFile((FSFile *) v1->mUnk_34, v7->mUnk_00 + v4, 0) == 0) {
                     return -1;
                 }
-                v12 = func_0207d6e4((FSFile *) (v1->mUnk_34), (void *) v2, v10);
+                v12 = FS_ReadFile((FSFile *) (v1->mUnk_34), (void *) v2, v10);
                 if (v12 < 0) {
                     return v12;
                 }
@@ -218,7 +218,7 @@ s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
     return v8;
 }
 
-void func_0206e3d4(FSFileID *a0) {
+void GetArcFileId(FSFileID *a0) {
     *a0 = ((struct Unk0206e30cX *) sCurrent)->mUnk_7c;
 }
 

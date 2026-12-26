@@ -33,7 +33,7 @@ CSkyUpperFreeMap::~CSkyUpperFreeMap() {}
 
 void CSkyUpperFreeMap::func_v3() {
     GXS_SetGraphicsMode(0);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;

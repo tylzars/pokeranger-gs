@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void *func_ov004_02282364(u32 a0);
-void func_ov004_02282374(void *a0);
+void *AllocZeroedExpHeapBlockWrapper(u32 a0);
+void FreeExpHeapBlockWrapper(void *a0);
 
 #ifdef __cplusplus
 }
@@ -27,10 +27,10 @@ void StartMainFadeOut(void);
 extern "C" {
 #endif
 
-extern const char *data_ov004_022b1e44[7];
+extern const char *gLanguageBmgNames[7];
 
-void func_ov004_022823bc(void);
-void func_ov004_02282430(void);
+void ReleaseMainAndQuit(void);
+void LoadMainFilesAndSetBgCnt(void);
 
 #ifdef __cplusplus
 }

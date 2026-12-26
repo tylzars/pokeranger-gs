@@ -3,12 +3,12 @@
 #include "ov027/code_020da458.h"
 #include "ov027/code_020da180.h"
 
-void func_ov027_020da180(s32 a0) {
+void DisconnectOtherLinkMembers(s32 a0) {
     struct LinkMember *v1;
     s32 v2;
     s32 v3;
 
-    v1 = func_ov027_020da634()->mUnk_00;
+    v1 = GetChildTable()->mUnk_00;
     v3 = 0;
     for (v2 = 0; v2 < 1; v2++, v1++) {
         if (v1->mMacAddressTail != 0 && a0 != v1->mMacAddressTail && v1->mConnected != 0) {
@@ -18,53 +18,53 @@ void func_ov027_020da180(s32 a0) {
     if (v3 == 0) {
         return;
     }
-    func_ov027_020daccc((u16) v3);
+    RequestLinkDisconnectChildren((u16) v3);
 }
 
-s32 func_ov027_020da1c8(void) {
+s32 CountLinkPeers(void) {
     s32 v1;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     switch (v1) {
         case 1:
-            return func_ov027_020d9ff8();
+            return CountFoundParents();
         case 2:
-            return func_ov027_020da064();
+            return CountConnectedMembers();
         default:
             return 0;
     }
 }
 
-s32 func_ov027_020da1fc(void) {
+s32 CountMembersWithNoticeByRole(void) {
     s32 v1;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     switch (v1) {
         case 1:
             return 0;
         case 2:
-            return func_ov027_020da0b4();
+            return CountMembersWithNotice();
         default:
             return 0;
     }
 }
 
-s32 func_ov027_020da230(s32 a0) {
+s32 GetLinkPeerMacTail(s32 a0) {
     s32 v1;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     switch (v1) {
         case 1:
-            return func_ov027_020da048(a0);
+            return GetFoundParentMacTail(a0);
         case 2:
-            return func_ov027_020da164(a0);
+            return GetLinkMemberMacTail(a0);
         default:
             return 0;
     }
 }
 
-s32 func_ov027_020da270(s32 a0) {
-    return func_ov027_020da230(func_ov027_020da10c(a0));
+s32 GetMacTailOfMemberWithNotice(s32 a0) {
+    return GetLinkPeerMacTail(FindMemberWithNotice(a0));
 }
 
 struct Unkov027_020da658_2 {
@@ -81,10 +81,10 @@ struct Unkov027_020da658_2 {
     /* 1c */ u8 mUnk_1c;
 };
 
-void func_ov027_020da280(void *a0, s32 a1, s32 a2) {
+void StartLinkSend(void *a0, s32 a1, s32 a2) {
     struct Unkov027_020da658_2 *v1;
 
-    v1 = (Unkov027_020da658_2 *) (func_ov027_020da658());
+    v1 = (Unkov027_020da658_2 *) (GetTransfer());
     if (a2 > 0xf0) {
         return;
     }
@@ -99,11 +99,11 @@ void func_ov027_020da280(void *a0, s32 a1, s32 a2) {
     v1->mUnk_1c = a2;
 }
 
-void func_ov027_020da2d0(void) {
+void StartLinkNoticeWait(void) {
     struct LinkTransfer *v1;
 
-    v1 = func_ov027_020da658();
-    if (func_ov027_020da524() != 2) {
+    v1 = GetTransfer();
+    if (GetWirelessRole() != 2) {
         return;
     }
     v1->mDirection = 2;
@@ -117,10 +117,10 @@ void func_ov027_020da2d0(void) {
     v1->mPacketType = 0xfd;
 }
 
-void func_ov027_020da324(s32 a0) {
+void StartLinkReceive(s32 a0) {
     struct Unkov027_020da658_2 *v1;
 
-    v1 = (Unkov027_020da658_2 *) (func_ov027_020da658());
+    v1 = (Unkov027_020da658_2 *) (GetTransfer());
     v1->mUnk_18 = 2;
     v1->mUnk_19 = 3;
     v1->mUnk_00 = a0;
@@ -132,14 +132,14 @@ void func_ov027_020da324(s32 a0) {
     v1->mUnk_1c = 0xfe;
 }
 
-s32 func_ov027_020da370(void) {
-    switch (func_ov027_020da524()) {
+s32 IsLinkSendDone(void) {
+    switch (GetWirelessRole()) {
         case 1:
         case 2:
-            switch (func_ov027_020da4dc()) {
+            switch (GetWirelessState()) {
                 case 10:
                 case 11:
-                    if (func_ov027_020da658()->mState == 2) {
+                    if (GetTransfer()->mState == 2) {
                         return 1;
                     }
                     break;
@@ -149,14 +149,14 @@ s32 func_ov027_020da370(void) {
     return 0;
 }
 
-s32 func_ov027_020da3b0(void) {
-    switch (func_ov027_020da524()) {
+s32 IsLinkReceiveDone(void) {
+    switch (GetWirelessRole()) {
         case 1:
         case 2:
-            switch (func_ov027_020da4dc()) {
+            switch (GetWirelessState()) {
                 case 10:
                 case 11:
-                    if (func_ov027_020da658()->mState == 2) {
+                    if (GetTransfer()->mState == 2) {
                         return 1;
                     }
                     break;
@@ -166,14 +166,14 @@ s32 func_ov027_020da3b0(void) {
     return 0;
 }
 
-s32 func_ov027_020da3f0(void) {
+s32 IsLinkConnected(void) {
     struct LinkMember *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (func_ov027_020da524() == 2) {
-        v1 = func_ov027_020da634()->mUnk_00;
+    if (GetWirelessRole() == 2) {
+        v1 = GetChildTable()->mUnk_00;
         v2 = 0;
         do {
             v3 = v1->mMacAddressTail;
@@ -188,9 +188,9 @@ s32 func_ov027_020da3f0(void) {
         } while (v2 < 1);
         return 0;
     }
-    return func_ov027_020da5cc();
+    return IsWirelessConnected();
 }
 
-s32 func_ov027_020da440(void) {
-    return func_ov027_020da1fc() != 0;
+s32 HasMemberWithNotice(void) {
+    return CountMembersWithNoticeByRole() != 0;
 }

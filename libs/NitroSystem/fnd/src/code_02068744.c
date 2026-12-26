@@ -1,9 +1,9 @@
 #include "code_02068744.h"
 
-void *func_02068510(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock, u32 size,
-                    u16 direction);
+void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
+                                  u32 size, u16 direction);
 
-void *func_02068744(NNSiFndHeapHead *a0, u32 a1, int a2) {
+void *AllocFromTail(NNSiFndHeapHead *a0, u32 a1, int a2) {
     int v1;
     u32 v2;
     u32 v3;
@@ -46,5 +46,5 @@ void *func_02068744(NNSiFndHeapHead *a0, u32 a1, int a2) {
     if (v5 == 0) {
         return 0;
     }
-    return func_02068510(v7, v5, (void *) v9, a1, 1);
+    return AllocUsedBlockFromFreeBlock(v7, v5, (void *) v9, a1, 1);
 }

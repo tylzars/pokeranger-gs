@@ -81,7 +81,7 @@ void func_020775fc(OSThread *a0, void *a1, u32 a2) {
     if (a0 == data_020c6560.ti.mCurrentThread) {
         OSi_ExitThread_ArgSpecified(a0, a1);
     }
-    func_0207769c(a0);
+    OSi_CancelThreadAlarmForSleep(a0);
     v2 = data_020c6560.exitStack;
     if (v2 == 0) {
         v2 = (u32) a0->mStackTop - 4;

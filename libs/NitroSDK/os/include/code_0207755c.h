@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_0207755c(OSThread *v1);
+void OS_DestroyThread(OSThread *v1);
 
 #ifdef __cplusplus
 }

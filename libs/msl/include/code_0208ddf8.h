@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-u32 func_0208ddf8(const char *a0, u32 a1, u32 a2, FILE *a3);
+u32 FwriteBody(const char *a0, u32 a1, u32 a2, FILE *a3);
 
 #ifdef __cplusplus
 }

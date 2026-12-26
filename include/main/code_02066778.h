@@ -21,5 +21,5 @@ struct Unk02066778B {
     /* 4 */ u8 mUnk_04[0x4];
 };
 
-void func_02066778(struct Unk02066778 *a0, s32 a1, s32 a2);
-void func_020667d4(struct Unk02066778 *a0, s32 a1, s32 a2);
+void PushCall(struct Unk02066778 *a0, s32 a1, s32 a2);
+void PushCallWrapper(struct Unk02066778 *a0, s32 a1, s32 a2);

@@ -47,9 +47,9 @@ typedef struct Unkov004_022afa0c {
 extern const struct Unkov004_022afa0c data_ov004_022afa0c;
 extern Edit *gEdit;
 
-void func_ov004_0228727c(void);
-void func_ov004_022873b0(void);
-void func_ov004_0228746c(void);
+void CreateEdit(void);
+void LoadEditFilesAndSetBgCnt(void);
+void StartEditFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -59,7 +59,7 @@ void func_ov004_0228746c(void);
 extern "C" {
 #endif
 
-void func_ov004_0228755c(void);
+void UpdateEdit(void);
 
 #ifdef __cplusplus
 }
@@ -96,9 +96,9 @@ void UpdateEditInput(void);
 extern "C" {
 #endif
 
-void func_ov004_0228772c(void);
-void func_ov004_02287730(void);
-void func_ov004_0228774c(void);
+void UpdateEditNop(void);
+void StartEditClose(void);
+void UpdateEditFadeOut(void);
 
 #ifdef __cplusplus
 }
@@ -108,11 +108,11 @@ void func_ov004_0228774c(void);
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afa24[];
-extern const u8 data_ov004_022afa28[];
+extern const u8 gEditLineY[];
+extern const u8 gEditColumnX[];
 
-void func_ov004_0228777c(void);
-void func_ov004_02287854(void);
+void UpdateEditKeyboardOut(void);
+void UpdateEditRelease(void);
 void PrintEditText(void);
 void PlaceEditTextCursor(void);
 
@@ -163,16 +163,16 @@ void UpdateEditAddrKeyboardIn(void);
 extern "C" {
 #endif
 
-extern u8 data_ov004_022b21c8[];
+extern u8 gEditAddrZeroGroupText[];
 extern EditAddr *gEditAddr;
 
-void func_ov004_02287b10(void);
-BOOL func_ov004_02287bc0(void);
-void func_ov004_02287d4c(void);
-void func_ov004_02287d78(void);
-void func_ov004_02287dbc(void);
-void func_ov004_02287f30(void);
-void func_ov004_02287fec(void);
+void UpdateEditMessageClose(void);
+BOOL IsEditTextValid(void);
+void UpdateEditInvalidMessageResult(void);
+void UpdateEditInvalidMessageClose(void);
+void CreateEditAddr(void);
+void LoadEditAddrFilesAndSetBgCnt(void);
+void StartEditAddrFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -182,8 +182,8 @@ void func_ov004_02287fec(void);
 extern "C" {
 #endif
 
-void func_ov004_022880ec(void);
-void func_ov004_022880fc(void);
+void UpdateEditAddr(void);
+void UpdateEditAddrInput(void);
 
 #ifdef __cplusplus
 }
@@ -203,10 +203,10 @@ BOOL IsEditAddrGroupFull(s32 groupLimit);
 extern "C" {
 #endif
 
-void func_ov004_022884a0(void);
-void func_ov004_022884a4(void);
-void func_ov004_022884c0(void);
-void func_ov004_022884f0(void);
+void UpdateEditAddrNop(void);
+void StartEditAddrClose(void);
+void UpdateEditAddrSlideOut(void);
+void UpdateEditAddrResult(void);
 
 #ifdef __cplusplus
 }
@@ -216,11 +216,11 @@ void func_ov004_022884f0(void);
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afa78[4][3];
+extern const u8 gEditAddrCharX[4][3];
 
 void ReleaseEditAddr(void);
-void func_ov004_02288620(void);
-void func_ov004_022886e4(void);
+void PrintEditAddrText(void);
+void PlaceEditAddrGroupOam(void);
 
 #ifdef __cplusplus
 }

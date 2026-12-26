@@ -17,8 +17,8 @@ typedef struct DigestKey {
 extern "C" {
 #endif
 
-u32 func_0207dcf4(const OverlayDigest *v1, const u8 *v2, u32 v3);
-void func_0207dd88(FSOverlayInfo *info);
+u32 FSi_CompareDigest(const OverlayDigest *v1, const u8 *v2, u32 v3);
+void FS_StartOverlay(FSOverlayInfo *info);
 
 #ifdef __cplusplus
 }

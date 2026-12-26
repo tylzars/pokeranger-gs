@@ -1,6 +1,6 @@
 #include "code_0208d04c.h"
 
-s32 func_0208d04c(const char *a0, const char *a1) {
+s32 CompareStrings(const char *a0, const char *a1) {
     const char *v3;
     const char *v4;
     v3 = a0;
@@ -13,7 +13,7 @@ s32 func_0208d04c(const char *a0, const char *a1) {
     return *v3 - *v4;
 }
 
-s32 func_0208d078(const void *a0, const void *a1, s32 a2) {
+s32 CompareMemoryBytes(const void *a0, const void *a1, s32 a2) {
     const u8 *v4 = a0;
     const u8 *v5 = a1;
     s32 v1;

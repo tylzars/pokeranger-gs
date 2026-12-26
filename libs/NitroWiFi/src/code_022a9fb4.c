@@ -20,18 +20,18 @@
 WCMWork *gWcmWork;
 
 void WcmSetPhase(u32 phase);
-s32 func_020848b4(void);
-void func_ov004_022ab284(WirelessMessage *a0);
-WMStatus *func_02084f80(void);
-void func_ov004_022abcd8(WirelessMessage *callback);
-void func_ov004_022ab540(WMStartScanExCallback *callback);
+s32 WM_Finish(void);
+void WcmWmcbCommon(WirelessMessage *a0);
+WMStatus *WMi_GetStatusAddress(void);
+void WcmWmcbEndDCF(WirelessMessage *callback);
+void WcmWmcbScanEx(WMStartScanExCallback *callback);
 void WcmEditScanExParam(const void *bssid, const u8 *essid, u32 option);
 void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *));
 void WcmWmcbIndication(WirelessMessage *callback);
-s32 func_02085720(WirelessMessageCallback callback);
+s32 WM_Enable(WirelessMessageCallback callback);
 void WCMi_InitCpsif(void);
 void WcmInitOption(void);
-u32 func_02078b28(void);
+u32 OS_IsAlarmAvailable(void);
 
 s32 WCM_Init(WCMWork *buf, u32 len) {
     u32 savedInterrupts;
@@ -63,10 +63,10 @@ s32 WCM_Init(WCMWork *buf, u32 len) {
     gWcmWork->mWlStatusOnConnectFail = 0;
     WcmInitOption();
     WCMi_InitCpsif();
-    if (func_02078934() == 0) {
+    if (OS_IsTickAvailable() == 0) {
         OS_InitTick();
     }
-    if (func_02078b28() == 0) {
+    if (OS_IsAlarmAvailable() == 0) {
         OS_InitAlarm();
     }
     OS_CreateAlarm(&gWcmWork->mKeepAliveAlarm);
@@ -138,7 +138,7 @@ s32 WCM_StartupAsync(WCMConfig *config, void (*notify)(WCMNotice *)) {
             break;
     }
     if (WM_GetAllowedChannel() == 0) {
-        if (func_020848b4() != WIRELESS_RESULT_SUCCEEDED) {
+        if (WM_Finish() != WIRELESS_RESULT_SUCCEEDED) {
             WcmSetPhase(WIFI_LINK_PHASE_FAILED);
             OS_RestoreInterrupts(savedInterrupts);
             return 7;
@@ -151,7 +151,7 @@ s32 WCM_StartupAsync(WCMConfig *config, void (*notify)(WCMNotice *)) {
         OS_RestoreInterrupts(savedInterrupts);
         return 7;
     }
-    result = func_02085720(func_ov004_022ab284);
+    result = WM_Enable(WcmWmcbCommon);
     switch (result) {
         case WIRELESS_CALL_QUEUED:
             WcmSetPhase(WIFI_LINK_PHASE_STARTING);
@@ -193,7 +193,7 @@ s32 WCM_CleanupAsync(void) {
             OS_RestoreInterrupts(savedInterrupts);
             return 1;
         case WIFI_LINK_PHASE_READY:
-            result = WM_PowerOff(func_ov004_022ab284);
+            result = WM_PowerOff(WcmWmcbCommon);
             switch (result) {
                 case WIRELESS_CALL_QUEUED:
                     WcmSetPhase(WIFI_LINK_PHASE_STOPPING);
@@ -247,7 +247,7 @@ s32 WCM_BeginSearchAsync(const void *bssid, const u8 *essid, u32 option) {
             WcmEditScanExParam(bssid, essid, option);
             DC_InvalidateRange(gWcmWork->mScanExParam.mScanBuf, gWcmWork->mScanExParam.mScanBufSize);
             gWcmWork->mScanCount++;
-            result = func_02085c18((WirelessMessageCallback) func_ov004_022ab540, &gWcmWork->mScanExParam);
+            result = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
             switch (result) {
                 case WIRELESS_CALL_QUEUED:
                     WcmSetPhase(WIFI_LINK_PHASE_SEARCH_STARTING);
@@ -346,7 +346,7 @@ s32 WCM_ConnectAsync(WMBssDesc *bssDesc, WCMWepDesc *wepDesc, u32 option) {
             OS_RestoreInterrupts(savedInterrupts);
             return 1;
     }
-    result = WM_SetLifeTime(func_ov004_022ab284, 0xffff, 0x50, 0xffff, 0xffff);
+    result = WM_SetLifeTime(WcmWmcbCommon, 0xffff, 0x50, 0xffff, 0xffff);
     switch (result) {
         case WIRELESS_CALL_QUEUED:
             WcmSetPhase(WIFI_LINK_PHASE_CONNECTING);
@@ -393,7 +393,7 @@ s32 WCM_DisconnectAsync(void) {
         WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
         gWcmWork->mNotifyId = WIFI_NOTIFY_DISCONNECT_REQUEST;
     } else {
-        result = WM_EndDCF(func_ov004_022abcd8);
+        result = WM_EndDCF(WcmWmcbEndDCF);
         switch (result) {
             case WIRELESS_CALL_QUEUED:
                 WcmSetPhase(WIFI_LINK_PHASE_DISCONNECTING);
@@ -449,11 +449,11 @@ s32 WCM_TerminateAsync(void) {
         WcmSetPhase(WIFI_LINK_PHASE_TERMINATING);
         gWcmWork->mNotifyId = WIFI_NOTIFY_TERMINATE_REQUEST;
     } else {
-        d = func_02084f80();
+        d = WMi_GetStatusAddress();
         DC_InvalidateRange(d, 2);
         switch (d->mUnk_000) {
             case WIRELESS_UNIT_STATE_DISABLED:
-                b = func_020848b4();
+                b = WM_Finish();
                 if (b == 0) {
                     WcmSetPhase(WIFI_LINK_PHASE_STOPPED);
                     gWcmWork->mNotifyId = WIFI_NOTIFY_NONE;
@@ -462,14 +462,14 @@ s32 WCM_TerminateAsync(void) {
                 }
                 break;
             case WIRELESS_UNIT_STATE_ENABLED:
-                b = WM_Disable(func_ov004_022ab284);
+                b = WM_Disable(WcmWmcbCommon);
                 break;
             case WIRELESS_UNIT_STATE_POWERED_ON:
-                b = WM_PowerOff(func_ov004_022ab284);
+                b = WM_PowerOff(WcmWmcbCommon);
                 break;
             default:
                 gWcmWork->mResetting = 1;
-                b = WM_Reset(func_ov004_022abdf4);
+                b = WM_Reset(WcmWmcbReset);
                 break;
         }
         switch (b) {

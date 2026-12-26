@@ -65,7 +65,7 @@ void InitChildWaitSession(ChildWaitSessionView *session, ChildWaitParams *params
 extern "C" {
 #endif
 
-BOOL func_ov004_02294c58(void);
+BOOL StopChildWaitSession(void);
 
 #ifdef __cplusplus
 }
@@ -96,7 +96,7 @@ void GetChildWaitStateChange(u8 *stateOut, u8 *changedOut);
 extern "C" {
 #endif
 
-void *func_ov004_022951f8(void);
+void *GetChildWaitChildUser(void);
 
 #ifdef __cplusplus
 }

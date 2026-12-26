@@ -1,8 +1,8 @@
 #include "code_0229e1f4.h"
 
 s32 SOCLi_ExecCommandPacketInRecvPipe(SOCLSocket *socket, SOCLiCommandPacket *packet);
-s32 func_ov004_0229e3a4(SOCLiCommandPacket *packet);
-SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 u32 SOCLiResultCodeInConnecting = -26;
 
@@ -76,7 +76,7 @@ s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr) {
 s32 SOCLi_ExecBindCommand(SOCLSocket *socket) {
     SOCLiCommandPacket *cmdPacket;
 
-    cmdPacket = func_ov004_0229dc6c(func_ov004_0229e3a4, socket, socket->mFlagBlock);
+    cmdPacket = SOCLi_CreateCommandPacket(SOCLi_BindCallBack, socket, socket->mFlagBlock);
     if (cmdPacket == NULL) {
         return -33;
     }

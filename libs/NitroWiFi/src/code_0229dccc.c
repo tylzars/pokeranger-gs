@@ -2,7 +2,7 @@
 #include "code_02077c6c.h"
 #include "code_0229dcac.h"
 
-SOCLiSocketCommandPipe *func_ov004_0229dccc(SOCLSocket *a0) {
+SOCLiSocketCommandPipe *GetSocketCtrlPipe(SOCLSocket *a0) {
     SOCLiSocketCommandPipe *v1;
 
     v1 = &a0->mReceiveBlock->mCommandPipe;
@@ -12,7 +12,7 @@ SOCLiSocketCommandPipe *func_ov004_0229dccc(SOCLSocket *a0) {
     return v1;
 }
 
-s32 func_ov004_0229dce0(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1) {
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *a0, SOCLiCommandPacket *a1) {
     s32 v1;
     s32 v2;
 

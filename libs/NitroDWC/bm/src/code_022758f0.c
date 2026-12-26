@@ -4,7 +4,7 @@
 
 struct Unkov004_022ef460_2 data_ov004_022ef460;
 
-s32 func_ov004_022758f0(s32 *a0, s32 *a1) {
+s32 GetLastErrorAndType(s32 *a0, s32 *a1) {
     s32 v1;
 
     if (a0) {

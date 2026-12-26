@@ -18,11 +18,11 @@ SNDCommand *sWaitingCommandListQueue[9];
 SNDSharedWork sSharedWork __attribute__((aligned(32)));
 SNDCommand sCommandArray[256] __attribute__((aligned(32)));
 
-void func_0207aaf8(void) {
+void SNDi_LockMutex(void) {
     OS_LockMutex(&sSndMutex);
 }
 
-void func_0207ab0c(void) {
+void SNDi_UnlockMutex(void) {
     OS_UnlockMutex(&sSndMutex);
 }
 
@@ -94,7 +94,7 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
 }
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-u32 func_02077c24(void);
+u32 OS_IsRunOnEmulator(void);
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 void OS_SpinWait(u32 n);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
@@ -333,7 +333,7 @@ SNDCommand *AllocCommand(void) {
 BOOL IsCommandAvailable(void) {
     u32 v;
     OSIntrMode e;
-    if (func_02077c24() == 0) {
+    if (OS_IsRunOnEmulator() == 0) {
         return TRUE;
     }
     e = OS_DisableInterrupts();

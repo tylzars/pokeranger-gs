@@ -1,9 +1,9 @@
 #include "code_022a9900.h"
 #include "code_02079d64.h"
 
-void func_ov004_022a95a0(u16 *a0, const u16 *a1, s32 a2);
-void func_ov004_022a9720(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work);
-void func_ov004_022a947c(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
+void CPSi_big_sqr(u16 *a0, const u16 *a1, s32 a2);
+void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work);
+void CPSi_big_mult(u16 *a0, const u16 *a1, const u16 *a2, s32 a3);
 s32 count_digits(const u16 *digits, s32 digitCount);
 
 void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus) {
@@ -26,16 +26,16 @@ void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *
             }
         }
         for (; bitIndex < (u32) (digitCount << 4); bitIndex++) {
-            func_ov004_022a95a0(scratch, result, digitCount);
+            CPSi_big_sqr(scratch, result, digitCount);
             MI_CpuCopy8(scratch, result, digitCount * 2);
             if (modulus != NULL) {
-                func_ov004_022a9720(NULL, result, modulus, result, digitCount, divisionWork);
+                CPSi_big_div(NULL, result, modulus, result, digitCount, divisionWork);
             }
             if (((0x8000u >> (bitIndex & 0xf)) & exponent[digitCount - (bitIndex >> 4) - 1]) != 0) {
-                func_ov004_022a947c(scratch, result, base, digitCount);
+                CPSi_big_mult(scratch, result, base, digitCount);
                 MI_CpuCopy8(scratch, result, digitCount * 2);
                 if (modulus != NULL) {
-                    func_ov004_022a9720(NULL, result, modulus, result, digitCount, divisionWork);
+                    CPSi_big_div(NULL, result, modulus, result, digitCount, divisionWork);
                 }
             }
         }

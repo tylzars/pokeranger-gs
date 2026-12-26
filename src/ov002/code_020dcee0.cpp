@@ -189,11 +189,11 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
 
 extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
-s32 func_02065a80(...);
+s32 ExecInstructions(...);
 
 extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
-s32 func_02065a80(...);
+s32 ExecInstructions(...);
 
 s32 CFieldTargetClearState::func_ov002_020dd3bc() {
     s32 v1;
@@ -206,7 +206,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
     v1 = 1;
     v2 = mUnk_2e4.mUnk_14 == 5;
     if (v2 != 0) {
-        if (((ScriptRunner *) mUnk_584)->func_02065a80(0xfffff) == 2) {
+        if (((ScriptRunner *) mUnk_584)->ExecInstructions(0xfffff) == 2) {
             if (mUnk_2d0 >= 4 && func_ov002_020ddfac() == 0) {
                 return 1;
             }
@@ -215,7 +215,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
                 v4 = func_02021700((CScriptData *) v3);
                 if (v4) {
                     func_02065940((struct Unk02065940 *) mUnk_584, (u8 *) mUnk_5a8, 0x80);
-                    func_020667e0((void *) mUnk_584, v4, (void *) data_ov002_02120f04[mUnk_2d0]);
+                    StartNamedFunction((void *) mUnk_584, v4, (void *) data_ov002_02120f04[mUnk_2d0]);
                     v5 = mUnk_2d0 + 1;
                     mUnk_2d0 = v5;
                     if (v5 == 5) {

@@ -18,32 +18,32 @@ void CreateExpHeapOverBuffer(void *buffer) {
     MI_CpuFill8(buffer, 0, EXP_HEAP_BYTES);
     gExpHeap = NNS_FndCreateExpHeapEx(buffer, EXP_HEAP_BYTES, 0);
     if (gExpHeap == NULL) {
-        func_020793c0();
+        OS_Terminate();
     }
 }
 
 void ReleaseExpHeap(void) {
-    func_0206891c(gExpHeap);
+    NNS_FndDestroyExpHeap(gExpHeap);
     gExpHeap = NULL;
 }
 
-void *func_ov004_0229759c(s32 a0, s32 a1) {
+void *AllocExpHeapBlock(s32 a0, s32 a1) {
     void *v2;
     OSIrqMask v1 = OS_DisableIrqMask(1);
 
     v2 = NNS_FndAllocFromExpHeapEx(gExpHeap, a0, a1);
 
     if (v2 == NULL) {
-        func_020793c0();
+        OS_Terminate();
     }
     OS_EnableIrqMask(v1);
     return v2;
 }
 
-void *func_ov004_022975e8(u32 a0, s32 a1) {
+void *AllocZeroedExpHeapBlock(u32 a0, s32 a1) {
     void *v1;
 
-    v1 = func_ov004_0229759c(a0, a1);
+    v1 = AllocExpHeapBlock(a0, a1);
     MI_CpuFill8(v1, 0, a0);
     return v1;
 }

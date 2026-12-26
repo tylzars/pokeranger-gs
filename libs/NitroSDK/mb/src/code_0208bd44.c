@@ -8,14 +8,14 @@
 
 WorkerQueue *mbi_task_work;
 
-void func_0208bd44(WorkerQueue *a0, u32 a1) {
+void MBi_InitTaskThread(WorkerQueue *a0, u32 a1) {
     u32 v1;
     u32 v2;
 
     v1 = OS_DisableInterrupts();
     if (mbi_task_work == 0) {
         mbi_task_work = a0;
-        func_0208bde0(&a0->mStopTask);
+        MBi_InitTaskInfo(&a0->mStopTask);
         a0->mFirstTask = 0;
         v2 = (a1 - 0xe4) & ~3;
         OS_CreateThread(&a0->mThread, (void (*)(void *)) MBi_TaskThread, a0, a0->mUnk_d4 + 0x10 + v2, v2, 0);

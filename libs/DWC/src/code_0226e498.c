@@ -1,17 +1,17 @@
 #include "code_0226e498.h"
 
 s8 DWCi_AC_GetStealthChannel(s32 index);
-u8 func_ov004_0226d9f0(u32 type);
+u8 DWCi_AC_MakeSearchList(u32 type);
 u32 SearchAround2ndLap(ACWORK *work);
 void DWCi_AC_SetError(u32 error);
 s32 WCM_EndSearchAsync(void);
-void func_ov004_0226e034(u32 phase);
+void DWCi_AC_SearchReStart(u32 phase);
 
 u32 NextSearchCheck(ACWORK *work, u32 phase) {
     switch (phase) {
         case AC_PHASE_SEARCH_AROUND:
             if (work->mFindListNum != 0 || work->mStealthChannel != 0) {
-                if (func_ov004_0226d9f0(AC_SEARCH_LIST_DIFFER_CHANNEL) != 0) {
+                if (DWCi_AC_MakeSearchList(AC_SEARCH_LIST_DIFFER_CHANNEL) != 0) {
                     phase = AC_PHASE_SEARCH_DIFFER_CHANNEL;
                 } else {
                     phase = CheckStartStealthSearch(work);
@@ -33,7 +33,7 @@ u32 NextSearchCheck(ACWORK *work, u32 phase) {
             }
             break;
     }
-    func_ov004_0226e034(phase);
+    DWCi_AC_SearchReStart(phase);
     return phase;
 }
 
@@ -83,7 +83,7 @@ u32 CheckStartStealthSearch(ACWORK *work) {
     u8 channel;
     int listNum;
     u32 nextPhase;
-    if ((work->mStealthChannel != 0) && (listNum = func_ov004_0226d9f0(AC_SEARCH_LIST_STEALTH), listNum != 0)) {
+    if ((work->mStealthChannel != 0) && (listNum = DWCi_AC_MakeSearchList(AC_SEARCH_LIST_STEALTH), listNum != 0)) {
         channel = DWCi_AC_GetStealthChannel(0);
         work->mSearchChannel = channel;
         return AC_PHASE_SEARCH_STEALTH;

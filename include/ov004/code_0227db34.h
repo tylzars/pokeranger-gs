@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022af4e8[];
-extern u8 data_ov004_022f1950[];
+extern const u8 gLanguagePathLetters[];
+extern u8 gLanguagePathBuffer[];
 
 u8 *BuildFilePathWithLanguage(const char *a0);
 
@@ -31,14 +31,14 @@ u32 LoadFileToVram(const char *path, void *loader);
 extern "C" {
 #endif
 
-extern const s32 data_ov004_022af4b0[7];
-extern const struct ObjectPosition data_ov004_022af4cc[7];
+extern const s32 gLanguageTextFlags[7];
+extern const struct ObjectPosition gPrintMessageTextPositions[7];
 
-void func_ov004_0227dbd4(s32 a0);
-void func_ov004_0227dc24(u32 a0);
-void func_ov004_0227dc5c(s32 a0);
-void func_ov004_0227dcd0(u8 *a0, s32 a1);
-s32 func_ov004_0227dd8c(void);
+void CreateObjectsForMenuPair(s32 a0);
+void CreateSlideButtonsForMenuPair(u32 a0);
+void PrintMessage(s32 a0);
+void PrintMessageAndText(u8 *a0, s32 a1);
+s32 GetLanguageTextFlags(void);
 
 #ifdef __cplusplus
 }

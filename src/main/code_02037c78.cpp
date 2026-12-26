@@ -76,11 +76,11 @@ void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         return;
     }
     if (a1->mUnk_6c == 0) {
-        if (MATH_Rand16_i2(&data_020c20bc, 0x18) >= 0x14) {
-            a1->mUnk_40 = MATH_Rand16_i2(&data_020c20bc, 0x30) + 0x40;
+        if (MATH_Rand16_i2(&gRandContext, 0x18) >= 0x14) {
+            a1->mUnk_40 = MATH_Rand16_i2(&gRandContext, 0x30) + 0x40;
         }
     }
-    a1->mUnk_54 = a1->mUnk_50 + (u16) MATH_Rand16_i2(&data_020c20bc, a1->mUnk_52 - a1->mUnk_50) << 0xc;
+    a1->mUnk_54 = a1->mUnk_50 + (u16) MATH_Rand16_i2(&gRandContext, a1->mUnk_52 - a1->mUnk_50) << 0xc;
 }
 
 s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
@@ -123,7 +123,7 @@ s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020
         return v16;
     }
     a1->mUnk_40 = 0xff;
-    v21 = a1->mUnk_50 + (u16) MATH_Rand16_i2(&data_020c20bc, a1->mUnk_52 - a1->mUnk_50) << 0xc;
+    v21 = a1->mUnk_50 + (u16) MATH_Rand16_i2(&gRandContext, a1->mUnk_52 - a1->mUnk_50) << 0xc;
     a1->mUnk_54 = v21;
     return v21;
 }
@@ -204,7 +204,7 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v15 = a1->mUnk_68;
         if (v15 == 1) {
             if (func_02030e3c(&a2->mUnk_98, 0) == 1) {
-                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&data_020c20bc, a1->mUnk_43);
+                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&gRandContext, a1->mUnk_43);
                 a1->mUnk_68 = 0;
             }
         } else {
@@ -219,7 +219,7 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
             a1->mUnk_70 = 1;
             a1->mUnk_00 = a1->mUnk_08;
             a1->mUnk_04 = a1->mUnk_0c;
-            a1->mUnk_44 = MATH_Rand16_i2(&data_020c20bc, 0x20) << 7;
+            a1->mUnk_44 = MATH_Rand16_i2(&gRandContext, 0x20) << 7;
             v22 = a1->mUnk_4e;
             a1->mUnk_50 = v22;
             a1->mUnk_54 = v22 << 0xc;
@@ -302,18 +302,18 @@ void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk0
                 a2->mUnk_9c = 1;
                 a1->mUnk_40 = a1->mUnk_40 - 1;
             } else {
-                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&data_020c20bc, a1->mUnk_43);
+                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&gRandContext, a1->mUnk_43);
                 s32 w = a1->mUnk_7c;
                 s32 h = a1->mUnk_7e;
-                s32 rx = MATH_Rand16_i2(&data_020c20bc, w);
-                s32 ry = MATH_Rand16_i2(&data_020c20bc, h);
+                s32 rx = MATH_Rand16_i2(&gRandContext, w);
+                s32 ry = MATH_Rand16_i2(&gRandContext, h);
                 a1->mUnk_10 = a1->mUnk_78 + rx - w / 2 << 0xc;
                 a1->mUnk_14 = a1->mUnk_7a + ry - h / 2 << 0xc;
                 Unk020031ac p __attribute__((aligned(4)));
                 p.mUnk_00 = a1->mUnk_00 + a1->mUnk_10;
                 p.mUnk_04 = a1->mUnk_04 + a1->mUnk_14;
                 *(Unk020031ac *) &a2->mUnk_38 = p;
-                s32 v19 = MATH_Rand16_i2(&data_020c20bc, 4);
+                s32 v19 = MATH_Rand16_i2(&gRandContext, 4);
                 func_02030fe4((struct Unk02030ad0 *) a0->mUnk_104[v19], (struct Unk02030fe4 *) a2->mUnk_48);
                 func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104[v19], (struct Unk02030ad0B *) a2->mUnk_98, 0);
                 a2->mUnk_00 = a2->mUnk_9c;
@@ -321,8 +321,8 @@ void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk0
                 a2->mUnk_06 = v19;
                 a1->mUnk_68 = a0->mUnk_104[v19]->mUnk_06 + 4;
                 if (a1->mUnk_48 != 0) {
-                    s32 v24 = MATH_Rand16_i2(&data_020c20bc, a1->mUnk_48);
-                    if (MATH_Rand16_i2(&data_020c20bc, 3) > 1) {
+                    s32 v24 = MATH_Rand16_i2(&gRandContext, a1->mUnk_48);
+                    if (MATH_Rand16_i2(&gRandContext, 3) > 1) {
                         v24 = (u16) (v24 + 0x8000);
                     }
                     a2->mUnk_30 = FX_SinIdx(v24);

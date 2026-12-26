@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0229f1ec(s32 a0);
+s32 RoundSendSizeToMss(s32 a0);
 
 #ifdef __cplusplus
 }

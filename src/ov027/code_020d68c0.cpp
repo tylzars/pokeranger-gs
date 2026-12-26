@@ -20,12 +20,12 @@ UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d68c0(s32 a1) 
     mUnk_160 = 0;
     mUnk_164 = 0;
     mUnk_168 = 0;
-    mUnk_28 = (s32) func_02001180(func_ov027_020d9b4c());
+    mUnk_28 = (s32) AllocArray(GetLinkWorkSize());
     mUnk_2c = (s32) operator new(0x30);
     mUnk_30 = (struct Unkov027_020d7130B *) operator new(0x30);
     v1 = func_ov027_020d0c48();
-    mUnk_18 = (s32) func_02001180((v1 << 1) - v1);
-    mUnk_1c = (s32) func_02001180(0xf000);
+    mUnk_18 = (s32) AllocArray((v1 << 1) - v1);
+    mUnk_1c = (s32) AllocArray(0xf000);
     func_ov027_020d74e8(0);
     return this;
 }
@@ -39,23 +39,23 @@ UnkStruct_ov027_020d68c0 *UnkStruct_ov027_020d68c0::func_ov027_020d6944() {
 
     v1 = mUnk_28;
     if (v1 != 0) {
-        func_020011b4((void *) v1);
+        FreeArray((void *) v1);
     }
     v2 = mUnk_2c;
     if (v2 != 0) {
-        func_0200119c((void *) v2);
+        FreeObject((void *) v2);
     }
     v3 = (s32) mUnk_30;
     if (v3 != 0) {
-        func_0200119c((void *) v3);
+        FreeObject((void *) v3);
     }
     v4 = mUnk_1c;
     if (v4 != 0) {
-        func_020011b4((void *) v4);
+        FreeArray((void *) v4);
     }
     v5 = mUnk_18;
     if (v5 != 0) {
-        func_020011b4((void *) v5);
+        FreeArray((void *) v5);
     }
     return this;
 }
@@ -97,7 +97,7 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
                 break;
             default:
                 if (mUnk_38 != 0) {
-                    func_ov027_020da458();
+                    EndWirelessLink();
                 }
                 func_ov027_020d74e8(0x12);
                 break;
@@ -105,8 +105,8 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
         return mUnk_11c;
     }
     if (mUnk_38 != 0) {
-        func_ov027_020d9f7c();
-        if (func_ov027_020da4b4() != 0) {
+        UpdateWirelessLink();
+        if (IsLinkEnded() != 0) {
             mUnk_38 = 0;
         }
     }
@@ -122,7 +122,7 @@ s32 UnkStruct_ov027_020d68c0::func_ov027_020d69e0() {
             func_ov027_020d7130();
             break;
         case 0x12:
-            if (mUnk_38 == 0 || func_ov027_020da4b4() != 0) {
+            if (mUnk_38 == 0 || IsLinkEnded() != 0) {
                 ((CRangerNetScene *) mUnk_00)->func_ov027_020db608(mUnk_08, 0);
                 return 0xa;
             }
@@ -192,7 +192,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
             mUnk_110 = 0x1c20;
             mUnk_11f = 1;
             func_ov027_020d7534();
-            func_ov027_020d9fe0();
+            StartLinkParent();
             mUnk_38 = 1;
             break;
         case 7:
@@ -203,9 +203,9 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                 case 3:
                     break;
                 case 1:
-                    if (func_ov027_020da1c8() != 0) {
+                    if (CountLinkPeers() != 0) {
                         mUnk_11f = 2;
-                        func_ov027_020da2d0();
+                        StartLinkNoticeWait();
                         mUnk_110 = 0x1c20;
                         mUnk_11f = 4;
                         return;
@@ -219,37 +219,37 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                     if (mUnk_38 == 0) {
                         return;
                     }
-                    func_ov027_020da458();
+                    EndWirelessLink();
                     return;
                 case 4:
                     mUnk_110 = mUnk_110 - 1;
-                    if (mUnk_110 == 0 || func_ov027_020da3f0() == 0) {
+                    if (mUnk_110 == 0 || IsLinkConnected() == 0) {
                         mUnk_11f = 7;
                         mUnk_110 = 0x3c;
                         if (mUnk_38 == 0) {
                             return;
                         }
-                        func_ov027_020da458();
+                        EndWirelessLink();
                         return;
                     }
-                    if (func_ov027_020da1fc() == 0) {
+                    if (CountMembersWithNoticeByRole() == 0) {
                         return;
                     }
                     mUnk_110 = 0x1e;
                     mUnk_11f = 5;
                     return;
                 case 5:
-                    if (func_ov027_020da440() != 0) {
+                    if (HasMemberWithNotice() != 0) {
                         v3 = mUnk_110;
                         if (v3 != 0) {
                             mUnk_110 = v3 - 1;
                             return;
                         }
-                        if (func_ov027_020da1fc() < 1) {
+                        if (CountMembersWithNoticeByRole() < 1) {
                             return;
                         }
                         mUnk_34 = 0;
-                        func_ov027_020da180(func_ov027_020da270(0));
+                        DisconnectOtherLinkMembers(GetMacTailOfMemberWithNotice(0));
                         mUnk_11e = 8;
                         ((CRangerNetScene *) mUnk_00)->func_ov027_020db608(0xba, 0);
                         ((UnkStruct_ov027_020d68c0 *) this)->func_ov027_020d69c8();
@@ -260,7 +260,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                     if (mUnk_38 == 0) {
                         return;
                     }
-                    func_ov027_020da458();
+                    EndWirelessLink();
                     return;
                 case 6:
                     v4 = mUnk_110;
@@ -287,7 +287,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                 return;
             }
             MIi_CpuClear16(0, (void *) mUnk_2c, 4);
-            func_ov027_020da324(mUnk_2c);
+            StartLinkReceive(mUnk_2c);
             mUnk_11e = 0xa;
             break;
         case 0xa:
@@ -338,8 +338,8 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             mUnk_160 = 0;
             mUnk_164 = 0;
             mUnk_168 = 0;
-            if (func_ov027_020da440() != 0) {
-                if (func_ov027_020da3b0() != 0) {
+            if (HasMemberWithNotice() != 0) {
+                if (IsLinkReceiveDone() != 0) {
                     mUnk_110 = 0x1e;
                     mUnk_11e = 1;
                 }
@@ -354,7 +354,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             }
             break;
         case 4:
-            if (func_ov027_020da440() == 0) {
+            if (HasMemberWithNotice() == 0) {
                 mUnk_11e = 0x14;
             } else {
                 mUnk_11e = 5;
@@ -362,7 +362,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             break;
         case 5:
             mUnk_11e = 8;
-            func_ov027_020da76c(func_ov027_020da270(0), &mUnk_160, &mUnk_164);
+            SplitPeerId(GetMacTailOfMemberWithNotice(0), &mUnk_160, &mUnk_164);
             mUnk_168 = func_ov027_020d76a0((u16 *) (mUnk_2c + 0x18));
             ((CRangerNetScene *) mUnk_00)->func_ov027_020db608(0xc4, 0);
             ((UnkStruct_ov027_020d68c0 *) this)->func_ov027_020d69c8();
@@ -370,7 +370,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             break;
         case 0x14:
             if (mUnk_38 != 0) {
-                func_ov027_020da458();
+                EndWirelessLink();
             }
             mUnk_11e = 0x15;
             break;
@@ -382,7 +382,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             mUnk_11e = 0x19;
             break;
         case 8:
-            if (func_ov027_020da440() == 0) {
+            if (HasMemberWithNotice() == 0) {
                 mUnk_11e = 0x14;
                 return;
             }
@@ -395,7 +395,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             ((UnkStruct_ov027_020d68c0 *) this)->func_ov027_020d69c8();
             break;
         case 9:
-            if (func_ov027_020da440() == 0) {
+            if (HasMemberWithNotice() == 0) {
                 mUnk_11e = 0x14;
                 return;
             }
@@ -408,7 +408,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             break;
         case 0xb:
             if (mUnk_38 != 0) {
-                func_ov027_020da458();
+                EndWirelessLink();
             }
             mUnk_11e = 0xc;
             break;

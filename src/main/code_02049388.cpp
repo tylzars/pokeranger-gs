@@ -232,7 +232,7 @@ s32 func_02049948(void) {
     if ((u32) (data_020ba620.mUnk_20 - 4) <= 2) {
         return 1;
     }
-    v1 = func_02085adc((void (*)(...)) func_020499a0);
+    v1 = WM_StartParent((void (*)(...)) func_020499a0);
     if (v1 != 2) {
         func_020497f0(v1);
         return 0;

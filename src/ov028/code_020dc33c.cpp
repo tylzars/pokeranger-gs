@@ -129,7 +129,9 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         } else {
             v11 = (s32) data_020aa770.func_0200918c(0x10000e8, v9);
         }
-        v12 = (func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
+        v12 =
+            (NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10
+            << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
             ((CBGText *) a1)
@@ -170,7 +172,7 @@ void CGameTitleScene::LoadResource() {
 }
 
 void CGameTitleScene::func_v14() {
-    func_02065930(0xe, (u8 *) ((s32) data_ov028_020dceb4));
+    SetSyscallPage(0xe, (u8 *) ((s32) data_ov028_020dceb4));
     data_020b617c.func_02021d6c(0xfb);
     func_ov028_020d233c(mUnk_14);
     mUnk_10->func_v0((struct Unkov028_020d8fd8Z *) mUnk_14);

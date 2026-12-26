@@ -56,13 +56,13 @@ CStaffrollScene::CStaffrollScene() {}
 CStaffrollScene::~CStaffrollScene() {}
 
 void CStaffrollScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(3);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -70,7 +70,7 @@ void CStaffrollScene::InitGraphics() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1500;
     GXS_SetGraphicsMode(0);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubBGExtPltt(0x80);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;

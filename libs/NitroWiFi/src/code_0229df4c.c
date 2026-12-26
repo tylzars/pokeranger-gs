@@ -7,7 +7,7 @@
 
 extern struct SOCLConfig *SOCLiConfigPtr;
 
-SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param) {
+SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param) {
     s32 v1;
     SOCLSocket *v3;
     u32 v2;
@@ -18,7 +18,7 @@ SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param) {
     if (v3 != NULL) {
         MI_CpuFill8(v3, 0, v1);
         SOCLi_InitSocket(v3, param);
-        func_ov004_0229fc00(v3);
+        SOCLi_SocketRegister(v3);
     }
     OS_RestoreInterrupts(v2);
     return v3;

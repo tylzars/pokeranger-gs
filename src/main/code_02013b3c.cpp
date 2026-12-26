@@ -291,7 +291,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     s32 *p = result;
     p[0] = idx;
     p[1] = idx;
-    func_0207d6e4(&file, data, 4);
+    FS_ReadFile(&file, data, 4);
     dest = func_020010ec(buf[0]->mUnk_00 >> 8, -4);
     func_0207a2f0((struct Unk0207a2f0_3 *) context, dest, (struct Unk020aa2e0_3 *) buf[0]);
     result[idx] = FS_ReadFileAsync(&file, buf[idx], size - 4);
@@ -304,7 +304,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
             continue;
         }
         if (result[other] == -1) {
-            func_020793c0();
+            OS_Terminate();
         }
         if (func_0207a570(context, buf[other], result[other]) == 0) {
             break;
@@ -328,8 +328,8 @@ void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
         v1++;
     }
     if (a2 != 0) {
-        mUnk_40 = (u8 **) func_02001180(0x30);
-        mUnk_44 = (u8 **) func_02001180(0x30);
+        mUnk_40 = (u8 **) AllocArray(0x30);
+        mUnk_44 = (u8 **) AllocArray(0x30);
         mUnk_48 = 0xc;
         mUnk_4c = 0xc;
         mUnk_50 = 0x180;
@@ -337,8 +337,8 @@ void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
         mUnk_54 = 0x18;
         mUnk_56 = 0x18;
     } else {
-        mUnk_40 = (u8 **) func_02001180(0x30);
-        mUnk_44 = (u8 **) func_02001180(0x28);
+        mUnk_40 = (u8 **) AllocArray(0x30);
+        mUnk_44 = (u8 **) AllocArray(0x28);
         mUnk_48 = 0xc;
         mUnk_4c = 0xa;
         mUnk_50 = 0x180;
@@ -473,8 +473,8 @@ void CLargeBmpMapBase::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 
     OS_SPrintf(b4, "%c%03d_%02d", a1 + 0x6d, a2, a3);
     func_0201406c(b4, a6);
-    mUnk_1158 = data_020a9800(mUnk_1148, 0, 0);
-    v3 = data_020a9808(mUnk_114c, 0, 0);
+    mUnk_1158 = NNS_GfdDefaultFuncAllocTexVram(mUnk_1148, 0, 0);
+    v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_114c, 0, 0);
     mUnk_115c = v3;
     mUnk_1140 = (u16) mUnk_1158 << 3;
     mUnk_1144 = (u16) v3 << 3;
@@ -524,11 +524,11 @@ void CLargeBmpMapBase::func_02014748() {
     mUnk_114c = 0;
     v2 = mUnk_1158;
     if (v2 != -1) {
-        data_020a9804(v2);
+        NNS_GfdDefaultFuncFreeTexVram(v2);
     }
     v3 = mUnk_115c;
     if (v3 != -1) {
-        (*(s32(**)(...)) & data_020a980c)(v3);
+        (*(s32(**)(...)) & NNS_GfdDefaultFuncFreePlttVram)(v3);
     }
     mUnk_1158 = -1;
     mUnk_115c = -1;
@@ -544,12 +544,12 @@ void CLargeBmpMapBase::func_02014748() {
     }
     v6 = (s32) mUnk_40;
     if (v6 != 0) {
-        func_020011b4((void *) v6);
+        FreeArray((void *) v6);
         mUnk_40 = 0;
     }
     v7 = (s32) mUnk_44;
     if (v7 != 0) {
-        func_020011b4((void *) v7);
+        FreeArray((void *) v7);
         mUnk_44 = 0;
     }
     v8 = mUnk_148;
@@ -628,9 +628,9 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
         v10 = (s32) func_020010ec(v9, -4);
         func_02015f6c(1, (void *) v10);
         DC_StoreRange((const void *) v10, v9);
-        func_02076358();
-        func_0207638c((const void *) (v10 + 0x10), mUnk_1144, mUnk_114c);
-        func_020763f8();
+        GX_BeginLoadTexPltt();
+        GX_LoadTexPltt((const void *) (v10 + 0x10), mUnk_1144, mUnk_114c);
+        GX_EndLoadTexPltt();
         if (v10 == 0) {
             return;
         }
@@ -639,9 +639,9 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     }
     data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
-    func_02076358();
-    func_0207638c((const void *) ((u8 *) mUnk_0c.mUnk_0c + 0x10), mUnk_1144, mUnk_114c);
-    func_020763f8();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt((const void *) ((u8 *) mUnk_0c.mUnk_0c + 0x10), mUnk_1144, mUnk_114c);
+    GX_EndLoadTexPltt();
     mUnk_0c.func_02002150();
 }
 
@@ -818,7 +818,7 @@ void CLargeBmpMapBase::func_02014fb0(s32 a1, s32 a2, u8 **a3, s32 a4) {
                 u32 dest = base + (slot << 9);
 
                 if (a4) {
-                    func_020761cc(data, dest, 0x200);
+                    GX_LoadTex(data, dest, 0x200);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
                 }
@@ -842,7 +842,7 @@ void CLargeBmpMapBase::func_02014fb0(s32 a1, s32 a2, u8 **a3, s32 a4) {
             u32 src = bytes * ((k << 1) + i);
 
             if (a4) {
-                func_020761cc(head->mUnk_10 + src, mUnk_1140 + dest, bytes);
+                GX_LoadTex(head->mUnk_10 + src, mUnk_1140 + dest, bytes);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0, mUnk_1140 + dest, head->mUnk_10 + src, bytes);
             }
@@ -867,7 +867,7 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     i = a1 < 0 ? -a1 : 0;
     end = a1 + mUnk_48 >= (s32) ((u32) v1->mUnk_00 >> 5) ? (s32) ((u32) v1->mUnk_00 >> 5) - a1 : mUnk_48;
     if (a3 != 0) {
-        func_02076170();
+        GX_BeginLoadTex();
     }
     for (; i < end; i++) {
         func_02014fb0(a1 + i, a2, mUnk_40 + i, a3);
@@ -875,7 +875,7 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_0207630c();
+    GX_EndLoadTex();
 }
 
 void CLargeBmpMapBase::func_02015308(s32 a1, s32 a2, s32 a3) {
@@ -893,7 +893,7 @@ void CLargeBmpMapBase::func_02015308(s32 a1, s32 a2, s32 a3) {
     i = a2 < 0 ? -a2 : 0;
     end = a2 + mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? (s32) ((u32) v1->mUnk_02 >> 5) - a2 : mUnk_4c;
     if (a3 != 0) {
-        func_02076170();
+        GX_BeginLoadTex();
     }
     for (; i < end; i++) {
         func_02014fb0(a1, a2 + i, mUnk_44 + i, a3);
@@ -901,7 +901,7 @@ void CLargeBmpMapBase::func_02015308(s32 a1, s32 a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_0207630c();
+    GX_EndLoadTex();
 }
 
 void CLargeBmpMapBase::func_020153b8(s32 a1, s32 a2, s32 a3) {
@@ -1073,7 +1073,7 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_74 = 0;
     mUnk_7c = mUnk_78 = 0;
     mUnk_80 = v1;
-    func_020765e4((struct Unk0207638cB *) &sp5c, mUnk_0c, 0x60);
+    InitCommandList((struct Unk0207638cB *) &sp5c, mUnk_0c, 0x60);
     func_02074eec(&sp5c, 0, 0, 0xff, 0xbf);
     func_02074bd4(&sp5c, 1);
     func_02074c1c(&sp5c);
@@ -1084,7 +1084,7 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_84[4] = sp5c.mUnk_10;
     MTX_Identity43_(mUnk_b8);
     func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) mUnk_b8);
-    func_02074cc8(&sp5c, 0x7fff);
+    AddCommandListColor(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);
     func_02074bd4(&sp5c, 3);
     func_02074c1c(&sp5c);
@@ -1095,34 +1095,34 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_98[4] = sp5c.mUnk_10;
     func_02074c90(&sp5c, 0, 0, 0);
     func_02074bd4(&sp5c, 1);
-    func_02074ddc(&sp5c, 0, 0, 3, a4, a5, 0);
-    mUnk_74 = func_02076604((struct Unk0207638cB *) &sp5c);
+    AddCommandListPolygonAttr(&sp5c, 0, 0, 3, a4, a5, 0);
+    mUnk_74 = FinishCommandList((struct Unk0207638cB *) &sp5c);
     DC_StoreRange(mUnk_0c, mUnk_74);
-    func_020765e4((struct Unk0207638cB *) &sp5c, mUnk_6c, mUnk_70);
+    InitCommandList((struct Unk0207638cB *) &sp5c, mUnk_6c, mUnk_70);
     v5 = a3 == 3 ? 0x80 : 0x100;
     v6 = mUnk_b4;
     for (v7 = 0; v7 < mUnk_ec; v7++) {
         for (v8 = 0; v8 < mUnk_ee; v8++) {
             *v6 = (s32 *) sp5c.mUnk_04;
             v6++;
-            func_02074e70((&sp5c), v1, a3);
-            func_02074e1c((&sp5c), a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * mUnk_ee));
-            func_02074ea8((&sp5c), 1);
-            func_02074cec((&sp5c), 0, 0);
-            func_02074d30((&sp5c), 0, 0, 0);
-            func_02074cec((&sp5c), 0, 0x10000);
-            func_02074d6c((&sp5c), 0, 0x10);
-            func_02074cec((&sp5c), 0x10000, 0x10000);
-            func_02074d6c((&sp5c), 0x10, 0x10);
-            func_02074cec((&sp5c), 0x10000, 0);
-            func_02074d6c((&sp5c), 0x10, 0);
-            func_02074ecc((&sp5c));
+            AddCommandListTexPalette((&sp5c), v1, a3);
+            AddCommandListTexImage((&sp5c), a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * mUnk_ee));
+            AddCommandListBegin((&sp5c), 1);
+            AddCommandListTexCoord((&sp5c), 0, 0);
+            AddCommandListVertex((&sp5c), 0, 0, 0);
+            AddCommandListTexCoord((&sp5c), 0, 0x10000);
+            AddCommandListVertexXy((&sp5c), 0, 0x10);
+            AddCommandListTexCoord((&sp5c), 0x10000, 0x10000);
+            AddCommandListVertexXy((&sp5c), 0x10, 0x10);
+            AddCommandListTexCoord((&sp5c), 0x10000, 0);
+            AddCommandListVertexXy((&sp5c), 0x10, 0);
+            AddCommandListEnd((&sp5c));
             func_02074bd4((&sp5c), 1);
             func_02074c90((&sp5c), 0, 0x10, 0);
         }
         func_02074c90(&sp5c, 0x10, -mUnk_ea, 0);
     }
-    mUnk_78 = func_02076604((struct Unk0207638cB *) &sp5c);
+    mUnk_78 = FinishCommandList((struct Unk0207638cB *) &sp5c);
     DC_StoreRange(mUnk_6c, mUnk_78);
 }
 

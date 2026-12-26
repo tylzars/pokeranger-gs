@@ -492,7 +492,7 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
 }
 
 void *memcpy(void *dst, const void *s, size_t count);
-u32 func_0208ddf8(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
+u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 size_t strlen(const char *string);
 size_t wcstombs(char *dst, const wchar_t *src, size_t count);
 char *FormatHexFloat(double x, char *end, FmtSpec spec);
@@ -760,7 +760,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
 }
 
 void *FormatPutFwrite(void *file, const char *text, size_t count) {
-    if (count != func_0208ddf8(text, 1, count, file)) {
+    if (count != FwriteBody(text, 1, count, file)) {
         file = 0;
     }
     return file;

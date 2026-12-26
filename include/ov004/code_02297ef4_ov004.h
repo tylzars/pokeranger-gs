@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 
-void func_ov004_02297f20(void *a0, ...);
+void DeleteNodeList(void *a0, ...);
 
 #ifdef __cplusplus
 }
@@ -20,8 +20,8 @@ extern "C" {
 #endif
 
 void RemoveNodeFromList(void *node);
-void func_ov004_02297fa4(ListNode *a0, void *a1);
-void func_ov004_02297fb4(ListNode *a0, void *a1);
+void AddNodeToListBack(ListNode *a0, void *a1);
+void AddNodeToListFront(ListNode *a0, void *a1);
 void AddNodeBefore(void *node, void *newNode);
 
 #ifdef __cplusplus
@@ -46,7 +46,7 @@ void UploadOamBuffers(TaskEntry *task, void *arg);
 extern "C" {
 #endif
 
-OamEntry *func_ov004_022980d4(s32 a0);
+OamEntry *CreateOamEntry(s32 a0);
 void ReleaseOamBuffers(void);
 
 #ifdef __cplusplus
@@ -102,7 +102,7 @@ extern "C" {
 
 extern OamBuffers *gOamBuffers;
 
-void func_ov004_02297fc4(void);
+void InitOamBuffers(void);
 
 #ifdef __cplusplus
 }

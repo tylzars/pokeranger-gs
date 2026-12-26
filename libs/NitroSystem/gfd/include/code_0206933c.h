@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 func_0206933c(void);
+s32 GetVramTransferTotalSize(void);
 
 #ifdef __cplusplus
 }

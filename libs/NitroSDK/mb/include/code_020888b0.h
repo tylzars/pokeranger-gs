@@ -16,7 +16,7 @@ extern const Unk020888b0 data_020a1954[3];
 extern const Unk020888b0 *data_020a9b5c;
 extern u8 data_020a9b60[];
 
-BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2);
+BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2);
 
 #ifdef __cplusplus
 }

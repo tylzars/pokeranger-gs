@@ -71,27 +71,27 @@ extern "C" {
 #endif
 
 extern struct Unkov004_0227b1ac data_ov004_022f0750;
-extern s32 data_ov004_022f0460[];
-extern struct Unkov004_0227aca0C data_ov004_022f08d0;
-extern struct Unkov004_0227b5c8 data_ov004_022f08e0;
+extern s32 gReplyIncludesMacAddress[];
+extern struct Unkov004_0227aca0C gFirstKey;
+extern struct Unkov004_0227b5c8 gSecondKeyReceivedPart;
 extern u8 data_ov004_022f08e8[];
-extern u8 data_ov004_022f1144[];
-extern const u32 data_ov004_022acc40[];
-extern const u32 data_ov004_022acc68[];
-extern const u32 data_ov004_022ad068[];
-extern const u32 data_ov004_022ae868[256];
-extern const u32 data_ov004_022aec68[];
-extern const u32 data_ov004_022af068[];
+extern u8 gPacketBuffer[];
+extern const u32 gKeyRoundConstants[];
+extern const u32 gReversedTableByte1[];
+extern const u32 gReversedTableByte0[];
+extern const u32 gSubstitutionTable[256];
+extern const u32 gReversedTableByte3[];
+extern const u32 gReversedTableByte2[];
 extern u8 data_ov004_022f094c[];
-extern struct Unkov004_022b1860 data_ov004_022b1860;
+extern struct Unkov004_022b1860 gFirstReplyItemBuffer;
 
-s32 func_ov004_0227b1ac(void);
-void func_ov004_0227b590(void *a0);
-s32 func_ov004_0227b5c8(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
-s32 func_ov004_0227b780(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
-void func_ov004_0227b938(u8 *a0, u8 *a1, u8 *a2);
-s32 func_ov004_0227b980(u32 *a0, struct KeyBytes *a1, s32 a2);
-s32 func_ov004_0227bc38(u32 *a0, struct KeyBytes *a1, s32 a2);
+s32 RunExchange(void);
+void RunExchangeThread(void *a0);
+s32 TransformBodyWithKey(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
+s32 TransformBodyReversedWithKey(u8 *a0, u8 *a1, u32 a2, void *a3, u32 a4);
+void XorEightBytes(u8 *a0, u8 *a1, u8 *a2);
+s32 ExpandKey(u32 *a0, struct KeyBytes *a1, s32 a2);
+s32 ExpandKeyReversedWithTables(u32 *a0, struct KeyBytes *a1, s32 a2);
 
 #ifdef __cplusplus
 }

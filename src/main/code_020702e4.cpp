@@ -7,8 +7,8 @@
 #include "code_02077e40.h"
 #include "sound_archive_stream.h"
 
-const s8 data_0209ca80[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-const s16 data_0209ca90[90] = {
+const s8 sStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+const s16 sStepSizes[90] = {
     7,      8,      9,      0xa,    0xb,    0xc,    0xd,    0xe,    0x10,   0x11,   0x13,   0x15,   0x17,
     0x19,   0x1c,   0x1f,   0x22,   0x25,   0x29,   0x2d,   0x32,   0x37,   0x3c,   0x42,   0x49,   0x50,
     0x58,   0x61,   0x6b,   0x76,   0x82,   0x8f,   0x9d,   0xad,   0xbe,   0xd1,   0xe6,   0xfd,   0x117,
@@ -17,7 +17,7 @@ const s16 data_0209ca90[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-static inline s16 func_020702e4_inline(struct DecoderState *v1, u32 v2) {
+static inline s16 ExecLoadCommand_inline(struct DecoderState *v1, u32 v2) {
     s32 v3;
     s32 v4;
     s32 v5;
@@ -25,7 +25,7 @@ static inline s16 func_020702e4_inline(struct DecoderState *v1, u32 v2) {
 
     v4 = v1->mSample;
     v5 = v1->mStepIndex;
-    v3 = data_0209ca90[v5];
+    v3 = sStepSizes[v5];
     v6 = v3 >> 3;
     if (v2 & 4) {
         v6 += v3;
@@ -47,7 +47,7 @@ static inline s16 func_020702e4_inline(struct DecoderState *v1, u32 v2) {
             v4 = 0x7fff;
         }
     }
-    v5 += data_0209ca80[v2];
+    v5 += sStepIndexDeltas[v2];
     if (v5 < 0) {
         v5 = 0;
     } else if (v5 > 88) {
@@ -58,7 +58,7 @@ static inline s16 func_020702e4_inline(struct DecoderState *v1, u32 v2) {
     return v4;
 }
 
-void func_020702e4(struct Unk020702e4 *v1) {
+void ExecLoadCommand(struct Unk020702e4 *v1) {
     struct Unk020702e4B *v2;
     u32 v3;
     unsigned long v4;
@@ -154,7 +154,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
                 u32 v18;
                 u32 v19 = v7 + v9;
                 if (v2->mSampleFormat == 2) {
-                    OS_LockMutex(&data_020c5648);
+                    OS_LockMutex(&sDecodeMutex);
                     v16 = data_020c5630.mDecodeBuffer;
                 }
                 v18 = v2->mReadFunc(v2, v16, v11, v8 + i * v6);
@@ -164,7 +164,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
                     v3 = 0;
                     v2->mUnk_110_5 = 1;
                     if (v2->mSampleFormat == 2) {
-                        OS_UnlockMutex(&data_020c5648);
+                        OS_UnlockMutex(&sDecodeMutex);
                     }
                     break;
                 }
@@ -178,21 +178,21 @@ void func_020702e4(struct Unk020702e4 *v1) {
                     }
                     v22 = v7;
                     if (v7 & 1) {
-                        *v17++ = func_020702e4_inline(v15, (*v21 >> 4) & 15);
+                        *v17++ = ExecLoadCommand_inline(v15, (*v21 >> 4) & 15);
                         v22++;
                         v21++;
                     }
                     while (v22 < (v19 & ~1)) {
-                        *v17++ = func_020702e4_inline(v15, *v21 & 15);
+                        *v17++ = ExecLoadCommand_inline(v15, *v21 & 15);
                         v22++;
-                        *v17++ = func_020702e4_inline(v15, (*v21 >> 4) & 15);
+                        *v17++ = ExecLoadCommand_inline(v15, (*v21 >> 4) & 15);
                         v22++;
                         v21++;
                     }
                     if (v22 < v19) {
-                        *v17 = func_020702e4_inline(v15, *v21 & 15);
+                        *v17 = ExecLoadCommand_inline(v15, *v21 & 15);
                     }
-                    OS_UnlockMutex(&data_020c5648);
+                    OS_UnlockMutex(&sDecodeMutex);
                 }
             } else if (v2->mUnk_110_6) {
                 MI_CpuFill8(v16, 0, v10);
@@ -212,7 +212,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
             v5 = v5 - v10;
             if (v2->mUnk_110_5) {
                 if (v2->mNextStrmCallback != 0) {
-                    func_020701a0((NNSSndStrmPlayer *) v2);
+                    SwitchToNextStrm((NNSSndStrmPlayer *) v2);
                 }
             }
         }
@@ -229,4 +229,4 @@ void func_020702e4(struct Unk020702e4 *v1) {
     }
 }
 
-OSMutex data_020c5648;
+OSMutex sDecodeMutex;

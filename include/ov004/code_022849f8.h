@@ -14,7 +14,7 @@ void StartChildWaitMessageFadeIn(void);
 extern "C" {
 #endif
 
-void func_ov004_02284b1c(void);
+void UpdateChildWaitMessageFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -34,11 +34,11 @@ void UpdateChildWaitMessageButtonsIn(void);
 extern "C" {
 #endif
 
-void func_ov004_02284b8c(void);
-void func_ov004_02284ba0(void);
-void func_ov004_02284bd8(void);
-void func_ov004_02284bdc(void);
-void func_ov004_02284c34(void);
+void UpdateChildWaitMessage(void);
+void UpdateChildWaitMessageInput(void);
+void UpdateChildWaitMessageNop(void);
+void UpdateChildWaitMessageResult(void);
+void StartChildWaitMessageClose(void);
 
 #ifdef __cplusplus
 }
@@ -64,33 +64,33 @@ typedef struct Jb5MoveState {
 extern "C" {
 #endif
 
-extern struct Jb5MoveState data_ov004_022f1a04;
+extern struct Jb5MoveState gJb5MoveState;
 extern u8 gChildWaitResult;
 
-void func_ov004_02284c54(void);
-void func_ov004_02284cb8(void);
-void func_ov004_02284d60(void);
-void func_ov004_02284e30(void);
-void func_ov004_02284eb0(void);
-void func_ov004_02284ee4(void);
-void func_ov004_02284f08(void);
-void func_ov004_02284f2c(void);
-void func_ov004_02284f9c(void);
-void func_ov004_02284fa0(void);
-void func_ov004_02284fa4(void);
-void func_ov004_02285000(void);
-void func_ov004_0228505c(void);
-void func_ov004_02285124(void);
-BOOL func_ov004_02285138(void);
-void func_ov004_02285158(void);
-void func_ov004_022851a4(void);
-void func_ov004_02285224(void);
-void func_ov004_02285258(void);
-void func_ov004_02285284(void);
-void func_ov004_022852a8(void);
-void func_ov004_022852bc(void);
-void func_ov004_022852f4(void);
-void func_ov004_022852f8(void);
+void UpdateChildWaitMessageFadeOut(void);
+void UpdateChildWaitMessageRelease(void);
+void SetupJb5Move(void);
+void LoadJb5MoveFileAndSetBgCnt(void);
+void StartJb5MoveFadeIn(void);
+void UpdateJb5MoveFadeIn(void);
+void UpdateJb5MoveMessageIn(void);
+void UpdateJb5MoveMessage(void);
+void UpdateJb5MoveMessageInputNop(void);
+void UpdateJb5MoveMessageNop(void);
+void UpdateJb5MoveMessageClose(void);
+void UpdateJb5MoveFadeOut(void);
+void UpdateJb5MoveRelease(void);
+void Jb5MoveChildWaitCallback(void);
+BOOL ChildWaitPAD_DetectFold(void);
+void SetupChildWait(void);
+void LoadChildWaitFileAndSetBgCnt(void);
+void StartChildWaitFadeIn(void);
+void UpdateChildWaitFadeIn(void);
+void UpdateChildWaitButtonsIn(void);
+void UpdateChildWait(void);
+void UpdateChildWaitInput(void);
+void UpdateChildWaitNop(void);
+void UpdateChildWaitResult(void);
 
 #ifdef __cplusplus
 }

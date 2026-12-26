@@ -94,7 +94,7 @@ typedef struct InputPowerState {
 extern "C" {
 #endif
 
-extern struct Unkov004_022f19ac data_ov004_022f19ac;
+extern struct Unkov004_022f19ac gLanguageIndex;
 
 #ifdef __cplusplus
 }
@@ -109,14 +109,14 @@ extern "C" {
 void ReleaseEditAddrKeyboard(TaskEntry *a0, void *a1);
 void ReleaseValueRecordsRequest(s32 a0);
 
-void func_ov004_022814c4(void);
-s32 func_ov004_02281624(void);
+void InitValueRecordsRequest(void);
+s32 RunValueRecordsRequestForStatus(void);
 
-void *func_ov004_02281684(u32 a0);
-void func_ov004_02281694(void *a0);
+void *EssidAllocExpHeapBlockWrapper(u32 a0);
+void EssidFreeExpHeapBlockWrapper(void *a0);
 s32 func_ov004_022816a0(void *a0, s32 a1, s32 a2);
 s32 func_ov004_02281748(s32 a0, u32 a1);
-struct Unkov004_022f1998 *func_ov004_022817c4(void);
+struct Unkov004_022f1998 *InitApplication(void);
 s32 func_ov004_0228188c(void);
 void func_ov004_02281b04(void);
 

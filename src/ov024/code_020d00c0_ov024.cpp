@@ -59,13 +59,13 @@ extern u8 data_ov024_020d1230[];
 CPlayerSelectScene::~CPlayerSelectScene() {}
 
 void CPlayerSelectScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(3);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0x400;
@@ -80,7 +80,7 @@ void CPlayerSelectScene::InitGraphics() {
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -349,9 +349,9 @@ static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
 }
 s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
-    CTouchPanel *v1 = data_020aa19c.func_02001d9c();
+    CTouchPanel *v1 = gGameData.func_02001d9c();
     UnkStruct_020b617c *v5 = &data_020b617c;
-    UnkStruct_020aa0f4 *v2 = data_020aa0f4.func_0200148c();
+    UnkStruct_020aa0f4 *v2 = gChapterProgress.func_0200148c();
     s32 v3 = func_ov024_020d0d18_inline2(this);
     s32 v4 = 0;
 

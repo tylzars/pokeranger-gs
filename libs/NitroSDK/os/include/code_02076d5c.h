@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02076d5c(s32 a0);
+s32 OS_TryLockCartridge(s32 a0);

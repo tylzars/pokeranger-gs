@@ -38,9 +38,9 @@ struct Unk0204b9a8 *UnkStruct_020bcf5c::func_0204b9a8(s32 a1) {
 }
 
 static inline u32 data_020c20bc_inline_swapped(u16 m) {
-    u32 v = data_020c20bc.mValue * data_020c20bc.mMultiplier + data_020c20bc.mIncrement;
+    u32 v = gRandContext.mValue * gRandContext.mMultiplier + gRandContext.mIncrement;
 
-    data_020c20bc.mValue = v;
+    gRandContext.mValue = v;
     v >>= 0x10;
     if (m != 0) {
         v = (u32) (v * m) >> 0x10;
@@ -62,7 +62,7 @@ s32 UnkStruct_020bcf5c::func_0204b9b4(s32 a1) {
     for (s32 i = 0; i < 3; i++) {
         sum += v1->mUnk_04[i];
     }
-    u16 r = MATH_Rand16_i(&data_020c20bc, sum);
+    u16 r = MATH_Rand16_i(&gRandContext, sum);
     v8 = 0;
     for (v10 = 0; v10 < 2; v10++) {
         v8 += v1->mUnk_04[v10];
@@ -384,7 +384,7 @@ void CCommuFieldUpperNormal::func_v1() {
 
     GXS_SetGraphicsMode(0);
     ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
-    ((s32(*)(...)) func_02073f6c)(0x100);
+    ((s32(*)(...)) GX_SetBankForSubOBJ)(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     ((s32(*)(...)) func_02009e34)(sp1c);
     ((s32(*)(...)) func_02009e64)(sp1c, 4);

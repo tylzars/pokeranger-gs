@@ -2,13 +2,13 @@
 #include "code_0226c9c0.h"
 #include "code_0226d8e0.h"
 
-void *func_ov004_0226c8c8(u32 name);
+void *DWCi_AC_GetMemPtr(u32 name);
 u32 DWCi_AC_CloseNetwork(u8 *phase);
 
 u8 DWCi_AC_Error(void) {
     ACHOLD *hold;
     int status;
-    hold = func_ov004_0226c8c8(AC_MEM_HOLD);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     status = DWCi_AC_CloseNetwork(&hold->mErrorPhase);
     if (status == 1) {
         return AC_PHASE_END;
@@ -19,8 +19,8 @@ u8 DWCi_AC_Error(void) {
 u32 DWCi_AC_GetResult(void) {
     ACHOLD *hold;
     int error;
-    hold = func_ov004_0226c8c8(AC_MEM_HOLD);
-    error = func_ov004_0226c9c0();
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
+    error = DWCi_AC_GetError();
     if (error < 4) {
         return GetProgramaError(error);
     }
@@ -30,7 +30,7 @@ u32 DWCi_AC_GetResult(void) {
     if (error == 5) {
         return GetNotFoundAP(hold);
     }
-    return func_ov004_0226d8e0((struct Unkov004_0226d8e0 *) hold);
+    return GetNotFoundInet((struct Unkov004_0226d8e0 *) hold);
 }
 
 s32 GetProgramaError(u32 error) {

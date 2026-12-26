@@ -49,14 +49,14 @@ void CSignScene::InitGraphics() {
     u8 b32[32];
     struct Unk02009e6c b4;
 
-    func_0206512c();
+    InitRandom();
     func_02009e34((struct Unk02009e34 *) b32);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
     data_020aa7a0.func_02009dd0(7);
     data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(8);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x204 | 0xc00;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x600;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x308 | 0x4400;
@@ -71,7 +71,7 @@ void CSignScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) b32, 4);
     b4.func_02009e6c_inline();

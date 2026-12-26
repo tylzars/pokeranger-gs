@@ -134,7 +134,7 @@ void func_ov028_020dae4c(Unkov028_020dae4cY *a0) {
     do {
         v3 = 0;
         do {
-            v4 = MATH_Rand16_i(&data_020c20bc, 0);
+            v4 = MATH_Rand16_i(&gRandContext, 0);
             v5 = &v2->mUnk_00[v3];
             v3++;
             *(s32 *) ((u8 *) v5 + 0x10) = v4;

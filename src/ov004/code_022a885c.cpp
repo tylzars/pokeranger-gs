@@ -4,7 +4,7 @@
 #include "types.h"
 #include "code_02274d3c_types.h"
 
-void func_022a885c(Hash20Context *context, const u8 *block) {
+void CPSi_sha1_block(Hash20Context *context, const u8 *block) {
     u32 v1[16];
     u32 v2;
     u32 v3;

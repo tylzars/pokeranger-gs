@@ -265,7 +265,7 @@ Unk02021700B *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
 }
 
 void func_02052d50(void) {
-    func_02065930(9, (u8 *) data_020a8730);
+    SetSyscallPage(9, (u8 *) data_020a8730);
 }
 
 CPokemonSkill::CPokemonSkill() : mUnk_80(0), mUnk_19c(0) {}
@@ -317,7 +317,7 @@ void func_02052e78(struct Unk02052e78X_2 *a0, u32 a1, u8 *a2) {
     a0->mUnk_18c = a1;
     a0->mUnk_190 = 0;
     a0->mUnk_198 = (struct Unk02052e78Y_2 *) new UnkStruct_02053858[a1];
-    a0->mUnk_80 = (s32 *) func_02001180(a1 << 2);
+    a0->mUnk_80 = (s32 *) AllocArray(a1 << 2);
     v1 = 0;
     a0->mUnk_84 = v1;
     for (; v1 < a1; v1++) {
@@ -352,7 +352,7 @@ void CPokemonSkill::func_02052f98() {
     ((CPokemonSkillScriptManage *) &mUnk_88)->func_02052b14();
     v1 = (s32 *) mUnk_80;
     if (v1) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_80 = 0;
     }
     v2 = mUnk_19c;

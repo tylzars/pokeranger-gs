@@ -16,12 +16,12 @@ struct Unkov004_022ef340_2 {
 
 s32 func_ov004_0226c740();
 
-void func_ov004_0226ca8c(void) {
+void FreeDisused(void) {
     func_ov004_0226c740(8, data_ov004_022ef340.mUnk_08, 0xc);
     func_ov004_0226c740(0x10, data_ov004_022ef340.mUnk_10, 0xd18);
 }
 
-s32 func_ov004_0226cac4(void) {
+s32 CheckDuplicate(void) {
     u8 v4;
     u32 v3;
     ACWORK *v1;
@@ -38,7 +38,7 @@ s32 func_ov004_0226cac4(void) {
     for (v4 = 0, v5 = v1->mFindListNum; v4 < v5; v4++) {
         if (v4 != v3) {
             if (v1->mFindList[v4].mApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
-                if (func_02090acc(v2, v1->mBssDesc[v4].mBssid, v1->mBssDesc[v4].mSsidLength) == 0) {
+                if (strncmp(v2, v1->mBssDesc[v4].mBssid, v1->mBssDesc[v4].mSsidLength) == 0) {
                     return 2;
                 }
             }
@@ -47,19 +47,19 @@ s32 func_ov004_0226cac4(void) {
     return 1;
 }
 
-s32 func_ov004_0226c8c8();
+s32 DWCi_AC_GetMemPtr();
 
-void func_ov004_0226cb64(WMBssDesc *a0) {
+void DWCi_AC_GetBeacon(WMBssDesc *a0) {
     s32 v3;
     u8 v4;
     ACHOLD *v2;
     ACWORK *v1;
 
     v3 = -1;
-    v1 = func_ov004_0226c8c8(AC_MEM_WORK);
-    v2 = func_ov004_0226c8c8(AC_MEM_HOLD);
+    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
+    v2 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     v2->mBeaconReceived = 1;
-    switch (func_ov004_0226c980()) {
+    switch (DWCi_AC_GetPhase()) {
         case 3:
             v4 = v1->mSearchChannel;
             if (a0->mSsidLength == 0 || a0->mSsid[0] == 0) {
@@ -73,7 +73,7 @@ void func_ov004_0226cb64(WMBssDesc *a0) {
             break;
         case 4:
             v4 = v1->mBssDesc[v1->mSearchListNo].mChannel - 1;
-            v3 = func_ov004_0226cde0(a0, v1);
+            v3 = FindApTypeBySsid(a0, v1);
             if (v3 >= 0) {
                 v1->mFindList[v1->mSearchListNo].mUnk_03_7 = 1;
             }
@@ -89,6 +89,6 @@ void func_ov004_0226cb64(WMBssDesc *a0) {
             return;
     }
     if (v3 >= 0) {
-        func_ov004_0226cff0(func_ov004_0226ce70(v3, a0, v4, v1), v1);
+        SortList(AddList(v3, a0, v4, v1), v1);
     }
 }

@@ -7,19 +7,19 @@
 extern "C" {
 #endif
 
-void func_ov004_02291188(TaskEntry *a0, void *a1);
-void func_ov004_0229126c(TaskEntry *a0, void *a1);
-void func_ov004_02291350(TaskEntry *a0, void *a1);
-void func_ov004_02291434(TaskEntry *a0, void *a1);
-void func_ov004_022914d4(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideIn1(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideIn2(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideIn3(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideIn4(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectsSlideInEnd(TaskEntry *a0, void *a1);
 void StartMenuPairObjectsSlideOut(void);
-void func_ov004_0229153c(s32 a0);
+void ChangeMenuPairObjectImages(s32 a0);
 BOOL IsMenuPairObjectsSliding(void);
-void func_ov004_02291624(TaskEntry *a0, void *a1);
-void func_ov004_022916b8(TaskEntry *a0, void *a1);
-void func_ov004_02291794(TaskEntry *a0, void *a1);
-void func_ov004_02291870(TaskEntry *a0, void *a1);
-void func_ov004_0229194c(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideOut4(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideOut3(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideOut2(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideOut1(TaskEntry *a0, void *a1);
+void AdvanceMenuPairObjectSlideOut0(TaskEntry *a0, void *a1);
 BOOL IsMenuPairObjectsNotSlidingOut(void);
 
 #ifdef __cplusplus

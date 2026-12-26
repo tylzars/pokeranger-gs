@@ -211,7 +211,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
                 a0->mUnk_f8.func_02010668((void *) v2, 0);
             }
             a0->mUnk_2c = (s32) (struct Unk02021700B *) func_02021700((CScriptData *) a0->mUnk_d8);
-            ((ScriptRunner *) a0->mUnk_30)->func_02065970();
+            ((ScriptRunner *) a0->mUnk_30)->Reset();
             v7 = (s32) (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, 0x18e3, 1, 0x45);
             if (v7 != 0) {
                 a0->mUnk_2e0.func_02010668((void *) v7, 0);
@@ -264,7 +264,7 @@ void func_ov003_020ea56c(struct Unkov003_020ea56cV *a0, s32 a1) {
         func_02055e5c((struct Unk02055e5c *) a0->mUnk_f4, (struct Unk02055e5cB *) &v1);
     }
     func_ov003_020eb088(a0);
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     switch (a0->mUnk_22) {
         case 1:
             if (func_ov003_020ea378(a0) == 0) {

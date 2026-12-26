@@ -31,7 +31,7 @@ struct Unk0206c9bc;
 extern "C" {
 #endif
 
-void func_0206c82c(void);
+void NNS_SndInit(void);
 
 #ifdef __cplusplus
 }

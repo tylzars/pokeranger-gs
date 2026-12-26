@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_02069f08(void *a0, NNSG2dCellDataBank **a1);
+s32 UnpackCellBankFile(void *a0, NNSG2dCellDataBank **a1);
 
 #ifdef __cplusplus
 }

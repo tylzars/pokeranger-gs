@@ -5,10 +5,10 @@
 #include "code_02075988.h"
 #include "code_02076170.h"
 
-s32 func_020741a8(void);
-void func_02073bdc(s32 a0);
+s32 GX_ResetBankForClearImage(void);
+void GX_SetBankForTexPltt(s32 a0);
 
-void func_0207638c(const void *a0, u32 a1, u32 a2) {
+void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2) {
     u32 v1 = data_020c64dc->mTexturePaletteLoadBase + a1;
 
     if (GXi_DmaId != -1) {
@@ -18,22 +18,22 @@ void func_0207638c(const void *a0, u32 a1, u32 a2) {
     }
 }
 
-void func_020763f8(void) {
+void GX_EndLoadTexPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
     if (v1 != -1) {
         MI_WaitDma(v1);
     }
-    func_02073bdc(data_020c64dc->mTexturePaletteLoadBankMask);
+    GX_SetBankForTexPltt(data_020c64dc->mTexturePaletteLoadBankMask);
     data_020c64dc->mTexturePaletteLoadBankMask = 0;
     data_020c64dc->mTexturePaletteLoadBase = 0;
 }
 
-void func_0207643c(void) {
+void GX_BeginLoadClearImage(void) {
     s32 v1;
 
-    v1 = func_020741a8();
+    v1 = GX_ResetBankForClearImage();
     data_020c64dc->mClearImageLoadBankMask = v1;
     switch (v1) {
         case 0:
@@ -67,7 +67,7 @@ void func_0207643c(void) {
     }
 }
 
-void func_020764cc(const void *a0, u32 a1) {
+void GX_LoadClearImageColor(const void *a0, u32 a1) {
     u32 v1 = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
@@ -77,7 +77,7 @@ void func_020764cc(const void *a0, u32 a1) {
     }
 }
 
-void func_02076534(const void *a0, u32 a1) {
+void GX_LoadClearImageDepth(const void *a0, u32 a1) {
     u32 v1 = data_020c64dc->mClearImageLoadBase;
 
     if (GXi_DmaId != -1) {
@@ -87,7 +87,7 @@ void func_02076534(const void *a0, u32 a1) {
     }
 }
 
-void func_020765a0(void) {
+void GX_EndLoadClearImage(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -99,7 +99,7 @@ void func_020765a0(void) {
     data_020c64dc->mClearImageLoadBase = 0;
 }
 
-void func_020765e4(struct Unk0207638cB *a0, void *a1, s32 a2) {
+void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2) {
     a0->mLength = a2;
     a0->mStart = a1;
     a0->mCurrent = a1;
@@ -107,7 +107,7 @@ void func_020765e4(struct Unk0207638cB *a0, void *a1, s32 a2) {
     a0->mNeedsZeroParam = FALSE;
 }
 
-s32 func_02076604(struct Unk0207638cB *a0) {
+s32 FinishCommandList(struct Unk0207638cB *a0) {
     if (a0->mStart == a0->mCurrent) {
         return 0;
     }

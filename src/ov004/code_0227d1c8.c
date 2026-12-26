@@ -15,9 +15,9 @@
 #include "ov004/code_0229768c.h"
 #include "code_020724c8.h"
 
-struct AnimatedIcon *data_ov004_022f1944;
+struct AnimatedIcon *gAnimatedIcon;
 
-TaskEntry *func_ov004_0227d1c8(s32 a0) {
+TaskEntry *CreateAnimatedIcon(s32 a0) {
     struct AnimatedIcon *v1;
     s32 v2;
     OamEntry *v3;
@@ -25,48 +25,48 @@ TaskEntry *func_ov004_0227d1c8(s32 a0) {
     OamEntry *v5;
     TaskEntry *v6;
 
-    v1 = (struct AnimatedIcon *) func_ov004_022975e8(0xc, 4);
-    data_ov004_022f1944 = v1;
+    v1 = (struct AnimatedIcon *) AllocZeroedExpHeapBlock(0xc, 4);
+    gAnimatedIcon = v1;
     v1->mPaletteIndex = a0;
-    v2 = data_ov004_022af468[a0];
-    data_ov004_022f1944->mOamEntry = func_ov004_022964e0(0, 0x47);
-    v3 = data_ov004_022f1944->mOamEntry;
+    v2 = gAnimatedIconPalettes[a0];
+    gAnimatedIcon->mOamEntry = CreateOamEntryFromNceImage(0, 0x47);
+    v3 = gAnimatedIcon->mOamEntry;
     v3->mAttr2 = (v3->mAttr2 & ~0xc00) | 0x400;
-    v4 = data_ov004_022f1944->mOamEntry;
+    v4 = gAnimatedIcon->mOamEntry;
     v4->mAttr01 = v4->mAttr01 & ~0xc00;
     v4->mAttr2 = (v4->mAttr2 & ~0xf000) | (v2 << 0xc);
-    v5 = data_ov004_022f1944->mOamEntry;
+    v5 = gAnimatedIcon->mOamEntry;
     v5->mAttr01 = (v5->mAttr01 & 0xfe00ff00) | 0x8b | 0xe60000;
-    v6 = func_ov004_022988b4(1, func_ov004_0227d2d4, NULL, 0x78);
-    data_ov004_022f1944->mTask = v6;
+    v6 = AddTask(1, AdvanceAnimatedIcon, NULL, 0x78);
+    gAnimatedIcon->mTask = v6;
     return v6;
 }
 
 void ReleaseAnimatedIcon(void) {
-    func_ov004_0229897c(1, data_ov004_022f1944->mTask);
-    DeleteOamEntry(data_ov004_022f1944->mOamEntry);
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1944);
+    RemoveTaskEntryWrapper(1, gAnimatedIcon->mTask);
+    DeleteOamEntry(gAnimatedIcon->mOamEntry);
+    FreeExpHeapBlockAndClearPointer(&gAnimatedIcon);
 }
 
-const u8 data_ov004_022af468[8] = {0xe, 0x4, 0x5, 0x0, 0x0, 0x0, 0xa8, 0x0};
+const u8 gAnimatedIconPalettes[8] = {0xe, 0x4, 0x5, 0x0, 0x0, 0x0, 0xa8, 0x0};
 
-void func_ov004_0227d2d4(TaskEntry *a0, void *a1) {
+void AdvanceAnimatedIcon(TaskEntry *a0, void *a1) {
     OamEntry *v1;
     struct AnimatedIcon *v2;
     OamEntry *v3;
     s32 v4;
     OamEntry *v5;
 
-    data_ov004_022f1944->mStepFrames = FX_ModS32(data_ov004_022f1944->mStepFrames + 1, 0x28);
-    v4 = FX_DivS32(data_ov004_022f1944->mStepFrames, 5) + 0x47;
-    func_ov004_0229644c(0, v4, data_ov004_022f1944->mOamEntry);
-    v1 = data_ov004_022f1944->mOamEntry;
+    gAnimatedIcon->mStepFrames = FX_ModS32(gAnimatedIcon->mStepFrames + 1, 0x28);
+    v4 = FX_DivS32(gAnimatedIcon->mStepFrames, 5) + 0x47;
+    CopyNceImageToOamEntries(0, v4, gAnimatedIcon->mOamEntry);
+    v1 = gAnimatedIcon->mOamEntry;
     v1->mAttr2 = (v1->mAttr2 & ~0xc00) | 0x400;
-    v2 = data_ov004_022f1944;
-    v4 = data_ov004_022af468[v2->mPaletteIndex];
+    v2 = gAnimatedIcon;
+    v4 = gAnimatedIconPalettes[v2->mPaletteIndex];
     v3 = v2->mOamEntry;
     v3->mAttr01 = v3->mAttr01 & ~0xc00;
     v3->mAttr2 = (v3->mAttr2 & ~0xf000) | (v4 << 0xc);
-    v5 = data_ov004_022f1944->mOamEntry;
+    v5 = gAnimatedIcon->mOamEntry;
     v5->mAttr01 = (v5->mAttr01 & 0xfe00ff00) | 0x8b | 0xe60000;
 }

@@ -23,9 +23,9 @@ u32 FS_UnloadArchive(FSArchive *archive);
 extern "C" {
 #endif
 
-u32 func_0207cee0(FSArchive *a0, void *a1, u32 a2);
-s32 func_0207d004(FSArchive *a0);
-u32 func_0207d090(FSArchive *a0);
+u32 FS_LoadArchiveTables(FSArchive *a0, void *a1, u32 a2);
+s32 FS_UnloadArchiveTables(FSArchive *a0);
+u32 FS_SuspendArchive(FSArchive *a0);
 
 #ifdef __cplusplus
 }

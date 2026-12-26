@@ -17,18 +17,18 @@ void UpdateApButtonsIn(void);
 extern "C" {
 #endif
 
-extern const Rect data_ov004_022afbf2[];
-extern const Rect data_ov004_022afc2a[7];
-extern const s8 data_ov004_022afc64[];
+extern const Rect gApTouchRects[];
+extern const Rect gApSelectionRects[7];
+extern const s8 gApMessageDigitColumns[];
 
-void func_ov004_0228cee0(void);
-void func_ov004_0228cef4(void);
-void func_ov004_0228cfe8(void);
-void func_ov004_0228cfec(void);
-void func_ov004_0228d120(void);
-void func_ov004_0228d15c(void);
-void func_ov004_0228d1e0(void);
-void func_ov004_0228d384(void);
+void UpdateAp(void);
+void UpdateApInput(void);
+void UpdateApNop(void);
+void UpdateApResult(void);
+void StartApClose(void);
+void UpdateApFadeOut(void);
+void UpdateApRelease(void);
+void PlaceApSelection(void);
 
 #ifdef __cplusplus
 }
@@ -48,31 +48,31 @@ typedef struct WayState {
 extern "C" {
 #endif
 
-extern const s8 data_ov004_022afc86[][4][4];
-extern const Rect data_ov004_022afcb0[][4];
-extern const Rect data_ov004_022afcf0[][4];
-extern const s8 data_ov004_022afca8[];
-extern struct WayState data_ov004_022f1a54;
+extern const s8 gWayMoveTargets[][4][4];
+extern const Rect gWayTouchRects[][4];
+extern const Rect gWaySelectionRects[][4];
+extern const s8 gWayMessageDigitColumns[];
+extern struct WayState gWayState;
 
-void func_ov004_0228d400(s32 a0);
-void func_ov004_0228d5f4(void);
-void func_ov004_0228d684(void);
-void func_ov004_0228d7f0(void);
-void func_ov004_0228d814(void);
-void func_ov004_0228d8e4(void);
-void func_ov004_0228da08(void);
-void func_ov004_0228daf4(void);
-void func_ov004_0228db48(void);
-void func_ov004_0228db84(void);
-void func_ov004_0228dbac(void);
-void func_ov004_0228dbc0(void);
-void func_ov004_0228dd44(void);
-void func_ov004_0228dd48(void);
-void func_ov004_0228dd9c(void);
-void func_ov004_0228ddbc(void);
-void func_ov004_0228de20(void);
-void func_ov004_0228df50(s32 a0);
-void func_ov004_0228e044(void);
+void MoveApSelection(s32 a0);
+void SetApSelectedButtonImage(void);
+void UpdateApMessageResult(void);
+void UpdateApMessageClose(void);
+void RequestApSelectionPalette(void);
+void SetupWay(void);
+void LoadWayFilesAndSetBgCnt(void);
+void StartWayFadeIn(void);
+void UpdateWayFadeIn(void);
+void UpdateWayButtonsIn(void);
+void UpdateWay(void);
+void UpdateWayInput(void);
+void UpdateWayNop(void);
+void UpdateWayResult(void);
+void StartWayClose(void);
+void UpdateWayFadeOut(void);
+void UpdateWayRelease(void);
+void MoveWaySelection(s32 a0);
+void RequestWayPaletteRowCopy(void);
 
 #ifdef __cplusplus
 }

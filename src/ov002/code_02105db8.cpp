@@ -77,7 +77,7 @@
 extern u8 data_ov002_02124614[];
 extern u8 data_ov002_02124620[];
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 typedef s32 (*FN)(...);
 
@@ -252,7 +252,7 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
             if (v1) {
                 *--mUnk_844 = mUnk_08;
                 OS_SPrintf(v2, "Touch%03d", mUnk_83c);
-                func_02066e08((u8 *) &mUnk_840, v1, v2, 1);
+                RunNamedFunction((u8 *) &mUnk_840, v1, v2, 1);
             }
         }
     }
@@ -633,7 +633,7 @@ void CFieldUpperNormal::func_v14() {
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
     func_02009e34((struct Unk02009e34 *) (sp1c));
@@ -722,7 +722,7 @@ s32 CFieldUpperNormal::func_v5() {
             if (p != 0) {
                 if (p != 0) {
                     p->Unk02019b54Z::~Unk02019b54Z();
-                    func_0200119c(p);
+                    FreeObject(p);
                 }
                 mUnk_23fc = 0;
             }
@@ -1223,7 +1223,7 @@ void CFieldUpperSingle::func_v3() {
     func_02009e34(&b28);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&b28, 7);
     b0.mUnk_08 = 0xc;

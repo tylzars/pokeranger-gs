@@ -77,8 +77,8 @@ s32 func_ov028_020d2854(Unkov028_020d2854 *a0, s32 a1) {
 s32 func_ov028_020d28c0(s32 a0, s32 a1) {
     CTouchPanel *gp;
 
-    gp = &data_020aa19c.mUnk_00;
-    if ((u16) (data_020aa0f4.mUnk_06 & a1) != 0) {
+    gp = &gGameData.mUnk_00;
+    if ((u16) (gChapterProgress.mUnk_06 & a1) != 0) {
         data_020b617c.func_0202208c(0xe6);
         return 1;
     }
@@ -171,7 +171,7 @@ void func_ov028_020d2a8c(Unkov028_020d29d4Z *a0) {
     } else if ((a0->mUnk_1c8 & 0x50) == 0) {
         v1->func_020220ec(0xf);
     }
-    if (func_0206cc18(0, 0xcb) == 0) {
+    if (CountSeqArcPlayers(0, 0xcb) == 0) {
         if ((a0->mUnk_1c8 & 0x20) == 0) {
             return;
         }
@@ -187,9 +187,9 @@ void func_ov028_020d2a8c(Unkov028_020d29d4Z *a0) {
 s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0) {
     CTouchPanel *gp;
 
-    gp = &data_020aa19c.mUnk_00;
+    gp = &gGameData.mUnk_00;
     a0->mUnk_668 = a0->mUnk_668 + 1;
-    if ((u16) (data_020aa0f4.mUnk_04 & 0x2fff) != 0) {
+    if ((u16) (gChapterProgress.mUnk_04 & 0x2fff) != 0) {
         a0->mUnk_668 = 0;
     } else if (gp->mUnk_0d != 0) {
         a0->mUnk_668 = 0;
@@ -431,7 +431,7 @@ s32 func_ov028_020d3248(s32 *a0) {
     s32 v4;
 
     v3 = *a0;
-    v4 = MATH_Rand16_i(&data_020c20bc, v3);
+    v4 = MATH_Rand16_i(&gRandContext, v3);
     return v4;
 }
 

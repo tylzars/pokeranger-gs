@@ -5,7 +5,7 @@
 #include "code_0226c57c.h"
 #include "code_020788a0.h"
 
-// Values of the type argument of func_ov004_0226d9f0: which access points the scan list is made from.
+// Values of the type argument of DWCi_AC_MakeSearchList: which access points the scan list is made from.
 enum {
     AC_SEARCH_LIST_AROUND,
     AC_SEARCH_LIST_DIFFER_CHANNEL,

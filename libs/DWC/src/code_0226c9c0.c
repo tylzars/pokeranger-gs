@@ -28,7 +28,7 @@ struct Unkov004_0226c210B_3 {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-s32 func_ov004_0226c9c0(void) {
+s32 DWCi_AC_GetError(void) {
     return data_ov004_022ef340.mUnk_0c->mUnk_0c;
 }
 
@@ -37,7 +37,7 @@ struct Unkov004_0226c9d4Z {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_ov004_0226c9d4(s32 a0) {
+void SetAcHoldApType(s32 a0) {
     s32 v6;
     s32 v1;
     s32 v2;

@@ -4,7 +4,7 @@
 #include "exception_record_header_skip.h"
 #include "code_02094020.h"
 
-void func_02093b74(u32 a0, struct Unk020954ac *a1) {
+void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1) {
     Unk020952a0D *p;
     u8 *q;
     u32 c;

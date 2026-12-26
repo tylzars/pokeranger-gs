@@ -25,7 +25,7 @@ struct Unk02080694B {
     /* 8 */ struct Unk02080694B *mUnk_08;
 };
 
-void func_02080694(struct Unk02080694B **a0, struct Unk02080694B *a1);
+void PMi_DeleteList(struct Unk02080694B **a0, struct Unk02080694B *a1);
 
 #ifdef __cplusplus
 }

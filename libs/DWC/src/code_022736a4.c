@@ -12,31 +12,31 @@
 #include "code_02076f40.h"
 #include "code_022705fc.h"
 
-struct Unkov004_022736a4D *data_ov004_022ef418;
+struct Unkov004_022736a4D *gSvcLocWork;
 
-void func_ov004_02271884(struct Http *a0);
-void func_ov004_02275a28(s32 a0, s32 a1);
-s32 func_ov004_02273d24(void);
-s32 func_ov004_02270aac(struct Unkov004_022705fcB *a0);
-s32 func_ov004_02271ad4(struct Http *a0, char *a1, const void *a2, s32 a3);
-s32 func_ov004_022710d0(struct Http *a0, struct DWCHttpParam *a1);
-s32 func_020909b8(const char *a0, const char *a1);
-s32 func_ov004_022711ec(struct Http *a0);
-void func_ov004_02271284(struct Http *a0, s32 a1);
-extern struct DWCHttpParam data_ov004_022b01f8;
-extern struct Unkov004_022736a4B data_ov004_022ef404;
-char *data_ov004_022b0898[12] = {
+void ReleaseHttp(struct Http *a0);
+void DWCi_SetError(s32 a0, s32 a1);
+s32 ParseSvcLocResponse(void);
+s32 GetWiFiInfoAndFillAuthPostData(struct Unkov004_022705fcB *a0);
+s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
+s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
+s32 strcmp(const char *a0, const char *a1);
+s32 DWC_Http_FinishHeader(struct Http *a0);
+void DWC_Http_StartThread(struct Http *a0, s32 a1);
+extern struct DWCHttpParam gAuthHttpParam;
+extern struct Unkov004_022736a4B gHasServerTime;
+char *gHttpMonthNames[12] = {
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 };
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
-void func_ov004_022736a4(s32 a0) {
+void DWCi_Netcheck_SetError(s32 a0) {
     OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
     data_ov004_022ef388.mNetcheck->mError = a0;
     OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
 }
 
-s32 func_ov004_022736e8(char *a0) {
+s32 ParseServerDate(char *a0) {
     RTCDate v3;
     RTCTime v2;
     char v1[0x20];
@@ -49,7 +49,7 @@ s32 func_ov004_022736e8(char *a0) {
         a0[19] != ':' || a0[22] != ':' || a0[25] != ' ') {
         goto fail;
     }
-    if ((RTCResult) func_02080a3c((struct Unk020811d4 *) &v3, (struct Unk02080a74 *) &v2) != 0) {
+    if ((RTCResult) GetDateAndTime((struct Unk020811d4 *) &v3, (struct Unk02080a74 *) &v2) != 0) {
         goto fail;
     }
     v4 = RTC_ConvertDateTimeToSecond(&v3, &v2);
@@ -70,9 +70,9 @@ s32 func_ov004_022736e8(char *a0) {
     }
     v3.year -= 2000;
     v3.month = 13;
-    t = data_ov004_022b0898;
+    t = gHttpMonthNames;
     for (i = 0; i < 12; i++) {
-        if (func_020909b8(t[i], v1 + 8) == 0) {
+        if (strcmp(t[i], v1 + 8) == 0) {
             v3.month = i + 1;
             break;
         }
@@ -104,96 +104,95 @@ s32 func_ov004_022736e8(char *a0) {
     if (v5 == -1) {
         goto fail;
     }
-    data_ov004_022ef404.mUnk_0c = v4 - v5;
-    data_ov004_022ef404.mUnk_04 = v4;
-    data_ov004_022ef404.mUnk_00 = 1;
+    gHasServerTime.mUnk_0c = v4 - v5;
+    gHasServerTime.mUnk_04 = v4;
+    gHasServerTime.mUnk_00 = 1;
     return 1;
 fail:
     return 0;
 }
 
-s32 func_ov004_02273904(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32)) {
-    if (data_ov004_022ef418 != NULL) {
-        func_ov004_02275a28(9, 0xffffa1dc);
+s32 CreateSvcLoc(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32)) {
+    if (gSvcLocWork != NULL) {
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    data_ov004_022ef418 = a0("ALLOC intwork", 0x1c20);
-    if (data_ov004_022ef418 == NULL) {
-        func_ov004_02275a28(9, 0xffffa1dc);
+    gSvcLocWork = a0("ALLOC intwork", 0x1c20);
+    if (gSvcLocWork == NULL) {
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    MI_CpuFill8(data_ov004_022ef418, 0, 0x1c20);
-    data_ov004_022ef418->mAlloc = a0;
-    data_ov004_022ef418->mFree = a1;
+    MI_CpuFill8(gSvcLocWork, 0, 0x1c20);
+    gSvcLocWork->mAlloc = a0;
+    gSvcLocWork->mFree = a1;
     return 1;
 }
 
-void func_ov004_0227399c(void) {
-    if (data_ov004_022ef418 == NULL) {
+void ReleaseSvcLoc(void) {
+    if (gSvcLocWork == NULL) {
         return;
     }
-    func_ov004_02271884(&data_ov004_022ef418->mHttp);
-    data_ov004_022ef418->mFree("FREE intwork", data_ov004_022ef418, 0);
-    data_ov004_022ef418 = NULL;
+    ReleaseHttp(&gSvcLocWork->mHttp);
+    gSvcLocWork->mFree("FREE intwork", gSvcLocWork, 0);
+    gSvcLocWork = NULL;
 }
 
-s32 func_ov004_022739e8(const char *a0, void *a1) {
+s32 StartSvcLocRequest(const char *a0, void *a1) {
     struct DWCHttpParam v1;
     struct Unkov004_022705fcB v2;
     struct Unkov004_022736a4D *v3;
 
-    data_ov004_022ef418->mResult = a1;
+    gSvcLocWork->mResult = a1;
     MI_CpuFill8(a1, 0, 0x174);
-    if (data_ov004_022ef418->mHttp.mThread.mId != 0 &&
-        OS_IsThreadTerminated(&data_ov004_022ef418->mHttp.mThread) == 0) {
-        func_020793c0();
+    if (gSvcLocWork->mHttp.mThread.mId != 0 && OS_IsThreadTerminated(&gSvcLocWork->mHttp.mThread) == 0) {
+        OS_Terminate();
     }
-    v3 = data_ov004_022ef418;
-    v1.mUrl = data_ov004_022b01f8.mUrl;
+    v3 = gSvcLocWork;
+    v1.mUrl = gAuthHttpParam.mUrl;
     v1.mAction = 0;
     v1.mReceiveBufferSize = 0x1000;
     v1.mAlloc = v3->mAlloc;
     v1.mFree = v3->mFree;
-    if (func_020909b8(data_ov004_022b01f8.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
+    if (strcmp(gAuthHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
         v1.mIgnoreCa = 1;
     } else {
         v1.mIgnoreCa = 0;
     }
     v1.mTimeoutMillis = 20000;
-    if (func_ov004_022710d0(&v3->mHttp, &v1) != 0) {
-        func_ov004_02275a28(9, 0xffffa1dc);
+    if (DWC_Http_Create(&v3->mHttp, &v1) != 0) {
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mHttp,
-                                                             (struct Unkov004_022705fcB *) &v2, 0) == 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mHttp);
-        func_ov004_02275a28(9, 0xffffa1dc);
+    if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 ||
+        AddAuthPostItems((struct Unkov004_022708c4 *) &gSvcLocWork->mHttp, (struct Unkov004_022705fcB *) &v2, 0) == 0) {
+        ReleaseHttp(&gSvcLocWork->mHttp);
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02271ad4(&data_ov004_022ef418->mHttp, "action", "SVCLOC", 6) != 0 ||
-        func_ov004_02271ad4(&data_ov004_022ef418->mHttp, "svc", a0, 4) != 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mHttp);
-        func_ov004_02275a28(9, 0xffffa1dc);
+    if (DWC_Http_Add_PostBase64Item(&gSvcLocWork->mHttp, "action", "SVCLOC", 6) != 0 ||
+        DWC_Http_Add_PostBase64Item(&gSvcLocWork->mHttp, "svc", a0, 4) != 0) {
+        ReleaseHttp(&gSvcLocWork->mHttp);
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_022711ec(&data_ov004_022ef418->mHttp) != 0) {
-        func_ov004_02271884(&data_ov004_022ef418->mHttp);
-        func_ov004_02275a28(9, 0xffffa1dc);
+    if (DWC_Http_FinishHeader(&gSvcLocWork->mHttp) != 0) {
+        ReleaseHttp(&gSvcLocWork->mHttp);
+        DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    func_ov004_02271284(&data_ov004_022ef418->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
-    if (data_ov004_022ef418->mHttp.mThread.mId != 0) {
+    DWC_Http_StartThread(&gSvcLocWork->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+    if (gSvcLocWork->mHttp.mThread.mId != 0) {
         return 1;
     }
-    func_ov004_02271884(&data_ov004_022ef418->mHttp);
-    func_ov004_02275a28(9, 0xffffa1dc);
+    ReleaseHttp(&gSvcLocWork->mHttp);
+    DWCi_SetError(9, 0xffffa1dc);
     return 0;
 }
 
-s32 func_ov004_02273c50(void) {
+s32 UpdateSvcLoc(void) {
     struct Unkov004_022736a4D *v1;
 
-    v1 = data_ov004_022ef418;
+    v1 = gSvcLocWork;
     if (v1 == NULL) {
         return 0;
     }
@@ -201,21 +200,21 @@ s32 func_ov004_02273c50(void) {
         return 1;
     }
     if (OS_IsThreadTerminated(&v1->mHttp.mThread) == 1) {
-        v1 = data_ov004_022ef418;
+        v1 = gSvcLocWork;
         switch (v1->mHttp.mResult) {
             case 8:
-                if (func_ov004_02273d24() == 0) {
-                    func_ov004_02271884(&data_ov004_022ef418->mHttp);
+                if (ParseSvcLocResponse() == 0) {
+                    ReleaseHttp(&gSvcLocWork->mHttp);
                     return 4;
                 }
-                func_ov004_02271884(&data_ov004_022ef418->mHttp);
+                ReleaseHttp(&gSvcLocWork->mHttp);
                 return 3;
             case 7:
-                func_ov004_02271884(&v1->mHttp);
+                ReleaseHttp(&v1->mHttp);
                 return 5;
             default:
-                func_ov004_02271884(&v1->mHttp);
-                func_ov004_02275a28(0x11, 0xffffa1db);
+                ReleaseHttp(&v1->mHttp);
+                DWCi_SetError(0x11, 0xffffa1db);
                 return 4;
         }
     }

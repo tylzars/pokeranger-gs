@@ -5,11 +5,11 @@
 #include "code_020952a0.h"
 #include "exception_frame_record_parse.h"
 
-static inline u32 func_02094020_inline(const u8 *a) {
+static inline u32 RunUnwindActions_inline(const u8 *a) {
     return a[0] | (a[1] << 8) | (a[2] << 0x10) | (a[3] << 0x18);
 }
 
-void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
+void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
 #pragma exception_terminate
     u8 *q;
     u32 f;
@@ -22,10 +22,10 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
     while (TRUE) {
         p = b->mAction;
         if (p == NULL) {
-            func_02093b74(RestoreFrameRegistersFromStack((Unk020954acC *) a, (Unk020954acD *) b, p),
-                          (struct Unk020954ac *) b);
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack((Unk020954acC *) a, (Unk020954acD *) b, p),
+                                          (struct Unk020954ac *) b);
             if (b->mFrameHeader == NULL) {
-                func_02095268();
+                CallTerminateHandler();
             }
             ParseExceptionFrameRecord((Unk020954acC *) a, (Unk020954acD *) b);
             p = b->mAction;
@@ -46,7 +46,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
 
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                ((void (*)(void *, s32)) func_02094020_inline(s))(a->mFramePointer + b0, -1);
+                ((void (*)(void *, s32)) RunUnwindActions_inline(s))(a->mFramePointer + b0, -1);
                 b->mAction = s + 4;
                 break;
             }
@@ -55,7 +55,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x40;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if ((e ? (u8) a->mFrame.mRegisters[b0] : *(u8 *) (a->mFramePointer + b0)) != 0) {
                     ((void (*)(void *, s32)) f)(a->mFramePointer + b1, -1);
@@ -67,7 +67,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 ((void (*)(void *, s32)) f)(e ? (void *) a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0),
                                             -1);
@@ -80,7 +80,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 s = ReadUnsignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 q = a->mFramePointer + b0 + b1 * b2;
                 for (n = b1; n > 0; n--) {
@@ -95,7 +95,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, 0);
@@ -107,7 +107,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, s32)) f)(q + b1, -1);
@@ -121,7 +121,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 g = d & 0x20;
                 s = ReadSignedVariableLengthValue(
                     ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if (((d & 0x40) ? (s16) a->mFrame.mRegisters[b0] : *(s16 *) (a->mFramePointer + b0)) != 0) {
                     q = g ? (u8 *) a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
@@ -141,7 +141,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                     ReadUnsignedVariableLengthValue(
                         ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2),
                     &b3);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if (e) {
                     q = (u8 *) a->mFrame.mRegisters[b0] + b1;
@@ -160,7 +160,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 ((void (*)(void *)) f)(e ? (void *) a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0));
                 b->mAction = p;
@@ -172,7 +172,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 g = d & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if (((d & 0x40) ? (u8) a->mFrame.mRegisters[b0] : *(u8 *) (a->mFramePointer + b0)) != 0) {
                     ((void (*)(void *)) f)(g ? (void *) a->mFrame.mRegisters[b1] : *(void **) (a->mFramePointer + b1));
@@ -225,9 +225,9 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s32 b0;
                 e = b->mAction[0] & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                b3 = func_02094020_inline(s);
+                b3 = RunUnwindActions_inline(s);
                 s = ReadSignedVariableLengthValue(s + 4, &b2);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 ((void (*)(void *, u32)) f)(q + b1, b3 + b2);
@@ -243,7 +243,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b2);
                 g = *s++ & 0x20;
                 s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b3);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 q = e ? (u8 *) a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
                 u8 *r = g ? (u8 *) a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
@@ -260,7 +260,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 s = ReadSignedVariableLengthValue(p + 1, &b0);
                 g = *s++ & 0x20;
                 s = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b2);
-                f = func_02094020_inline(s);
+                f = RunUnwindActions_inline(s);
                 p = s + 4;
                 if (e) {
                     q = (u8 *) a->mFrame.mRegisters[b0];
@@ -283,7 +283,7 @@ void func_02094020(ThrowState *a, UnwindInfo *b, u8 *c) {
                 break;
             }
             default:
-                func_02095268();
+                CallTerminateHandler();
                 break;
         }
         if (d & 0x80) {

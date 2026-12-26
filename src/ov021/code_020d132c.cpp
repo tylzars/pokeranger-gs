@@ -40,7 +40,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
     if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
         return;
     }
-    v4 = data_020aa0f4.func_0200148c()->mUnk_06;
+    v4 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v4 & 0x200) != 0) {
         if (mUnk_23ac == 0) {
             mUnk_23ac = 2;
@@ -124,7 +124,7 @@ void func_ov021_020d14ec(CNameEntryUsScene *a0, s32 a1) {
 s32 CNameEntryUsScene::func_ov021_020d1598() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
-    UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();
+    UnkStruct_020aa0f4 *p = gChapterProgress.func_0200148c();
 
     if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
         func_ov021_020d1934(mUnk_23a8 + 12);
@@ -202,7 +202,7 @@ s32 CNameEntryUsScene::func_ov021_020d1810() {
     s32 v1;
     s32 v2;
 
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     v1 = mUnk_23a8;
     v2 = mUnk_14.func_0201692c(1);
     if (v2 >= 0xc && v2 < 0x4c) {

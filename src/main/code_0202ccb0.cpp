@@ -92,22 +92,22 @@ void CEnvEffectRain::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_198 = 0;
     }
     v2 = mUnk_19c;
     if (v2 != 0) {
-        func_0200119c(v2);
+        FreeObject(v2);
         mUnk_19c = 0;
     }
     v3 = mUnk_3dc;
     if (v3 != 0) {
-        func_0200119c(v3);
+        FreeObject(v3);
         mUnk_3dc = 0;
     }
     v4 = mUnk_3e4;
     if (v4 != 0) {
-        func_0200119c(v4);
+        FreeObject(v4);
         mUnk_3e4 = 0;
     }
     mUnk_70 = 0;
@@ -129,7 +129,7 @@ void CEnvEffectRain::func_v8(u32 a1) {
 extern const struct Unk0209bdb8 data_0209bf68;
 
 static inline s32 func_0202cf6c_inline() {
-    return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
+    return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }
 
 typedef s32 (*FN)(...);
@@ -218,9 +218,9 @@ void CEnvEffectRain::func_v28() {
     s32 v2;
 
     mUnk_cc.mUnk_08 = 0;
-    v1 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
+    v1 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     v2 = 0x7fff & (u16) (v1 >> 0x10);
-    data_020c20bc.mValue = v1;
+    gRandContext.mValue = v1;
     mUnk_cc.mUnk_0a = mUnk_90 * (v2 % 2);
     func_02029424(&mUnk_cc, 0);
 }

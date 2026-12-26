@@ -37,13 +37,13 @@ public:
     void func_ov027_020e939c(s32 a);
     void func_ov027_020e93a4(s32 *a, s32 b);
     s32 func_ov027_020e940c();
-    void func_ov027_020e9d68();
+    void ClearAttrs();
     void func_ov027_020e9d90();
     void func_ov027_020e9d9c();
     s32 func_ov027_020e9da8();
     s32 func_ov027_020e9db0();
     s32 func_ov027_020e9db8();
-    BOOL func_ov027_020e9dc4();
+    BOOL HasError();
     void func_ov027_020e9dc0();
     void func_ov027_020e9e30();
 

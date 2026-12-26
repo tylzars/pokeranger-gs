@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_0207d9f0(FSOverlayInfo *a0);
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
 
 #ifdef __cplusplus
 }

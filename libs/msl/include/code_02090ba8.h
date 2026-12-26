@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-// The text func_020906a0 reads from: mNextChar, the next byte, and mAtEnd, set once the end 0 was read.
+// The text ScanStringSourceOp reads from: mNextChar, the next byte, and mAtEnd, set once the end 0 was read.
 typedef struct ScanStringSource {
     /* 00 */ const char *mNextChar;
     /* 04 */ int mAtEnd;
@@ -23,7 +23,7 @@ long StrtolBase10(const char *string);
 
 #include "print_memory_multibyte_write.h"
 
-static inline s32 func_0209106c_inline(FILE *a0, s32 a1) {
+static inline s32 fwide_inline(FILE *a0, s32 a1) {
     switch (a0->mWideMode) {
         case 0:
             if (a1 > 0) {
@@ -46,7 +46,7 @@ static inline s32 func_0209106c_inline(FILE *a0, s32 a1) {
 extern "C" {
 #endif
 
-s32 func_0209106c(FILE *a0, s32 a1);
+s32 fwide(FILE *a0, s32 a1);
 
 #ifdef __cplusplus
 }
@@ -111,7 +111,7 @@ struct Unk02091d38 {
     /* 5 */ u8 mUnk_05;
 };
 
-void func_020914b8(DecDigits *a0, int a1);
+void RoundUpDigits(DecDigits *a0, int a1);
 
 #ifdef __cplusplus
 }
@@ -152,7 +152,6 @@ void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *d);
 #ifdef __cplusplus
 }
 #endif
-
 
 #define DIGIT_RECORD_MAX_DIGITS 32
 #define DOUBLE_HIGH_MANTISSA_MASK 0xfffff

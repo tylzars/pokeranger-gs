@@ -25,7 +25,7 @@ struct Unk02093b74Z {
     /* 10 */ s32 mTableEnd;
 };
 
-void func_02093b74(u32 a0, struct Unk020954ac *a1);
+void FindExceptionRecordForAddress(u32 a0, struct Unk020954ac *a1);
 
 #ifdef __cplusplus
 }

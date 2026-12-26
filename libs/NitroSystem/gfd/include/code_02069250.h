@@ -19,7 +19,7 @@ struct Unk020c21ec {
     /* 10 */ s32 mUnk_10;
 };
 
-void func_02069250(void *a0, s32 a1);
+void NNS_GfdInitVramTransferManager(void *a0, s32 a1);
 
 #ifdef __cplusplus
 }

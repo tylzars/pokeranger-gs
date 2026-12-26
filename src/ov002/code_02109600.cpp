@@ -73,7 +73,7 @@ void CFieldUpperLobby::func_v3() {
     func_02009e34((struct Unk02009e34 *) (sp1c));
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) (sp1c), 4);
     sp0.func_02009e6c_inline();

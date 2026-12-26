@@ -26,14 +26,14 @@ void func_0206969c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
     } while (v1);
 }
 
-static inline NNSiGfdLnkVramBlock *func_02069720_inline(NNSiGfdLnkVramBlock **p) {
+static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBlock **p) {
     NNSiGfdLnkVramBlock *v = *p;
     if (v) {
         *p = v->mPBlkNext;
     }
     return v;
 }
-s32 func_02069720(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3) {
+s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3) {
     NNSiGfdLnkVramBlock *v1;
     NNSiGfdLnkVramBlock *v2;
     Unk02069360 sp0;
@@ -41,7 +41,7 @@ s32 func_02069720(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u3
     sp0.mStart = a2;
     sp0.mEnd = a2 + a3;
     func_02069360(a0, a1, &sp0);
-    v1 = func_02069720_inline(a1);
+    v1 = NNSi_GfdFreeLnkVram_inline(a1);
     if (!v1) {
         return 0;
     }

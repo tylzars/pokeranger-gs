@@ -24,9 +24,9 @@ struct Unkov004_022a7ec0Z {
     /* 05 */ u8 mUnk_05[0x4];
 };
 
-s32 func_ov004_022a3a40(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
-s32 func_ov004_022a7ec0(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4) {
+s32 SendHttpsBytesInChunks(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4) {
     HttpsState *v1;
     u8 *v5;
     s32 v2;
@@ -64,8 +64,8 @@ s32 func_ov004_022a7ec0(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4) 
         v5[3] = v4 >> 8;
         a2 += v7;
         v5[4] = v4;
-        v6 = func_ov004_022a6c80(v1, v5);
-        if (func_ov004_022a3a40(v5, v6, 0, 0, a4) < v6) {
+        v6 = AppendDigestAndXorSentRecordWithKeyStream(v1, v5);
+        if (CPSi_TcpWrite2Raw(v5, v6, 0, 0, a4) < v6) {
             v4 = 0;
         }
         data_ov004_022f2cbc(v5);

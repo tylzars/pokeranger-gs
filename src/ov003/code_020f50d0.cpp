@@ -643,7 +643,7 @@ struct Unkov003_020f6304Z {
 };
 
 static inline u16 rand020f6304(s32 n) {
-    return MATH_Rand16_i(&data_020c20bc, n);
+    return MATH_Rand16_i(&gRandContext, n);
 }
 static inline u16 dir020f6304(u16 base) {
     return rand020f6304(0x4000) + base;
@@ -683,7 +683,7 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
     sp0.mUnk_08 = a1;
     sp0.mUnk_06 = v1->mUnk_04;
     sp0.mUnk_04 = v4;
-    sp0.mUnk_09 = MATH_Rand16_i(&data_020c20bc, 0x100);
+    sp0.mUnk_09 = MATH_Rand16_i(&gRandContext, 0x100);
     sp0.mUnk_0a = a2;
     v2->func_v2(&sp0, 1);
 }
@@ -701,12 +701,12 @@ void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
     sp0.mUnk_08 = a1;
     sp0.mUnk_01 = 0xe;
     sp0.mUnk_00 = v2;
-    v3 = data_020c20bc.mValue;
+    v3 = gRandContext.mValue;
     sp0.mUnk_06 = mUnk_250[a1].mUnk_04;
     sp0.mUnk_04 = v1;
-    v4 = data_020c20bc.mMultiplier * v3 + data_020c20bc.mIncrement;
+    v4 = gRandContext.mMultiplier * v3 + gRandContext.mIncrement;
     sp0.mUnk_0a = a2;
-    data_020c20bc.mValue = v4;
+    gRandContext.mValue = v4;
     v5 = data_ov003_0211e234;
     sp0.mUnk_09 = (u16) ((v4 >> 0x10) * 0x100 >> 0x10);
     v5->func_v2(&sp0, 1);

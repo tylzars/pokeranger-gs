@@ -22,25 +22,25 @@
 #include "ov004/code_022963c4.h"
 #include "ov004/code_02297538.h"
 
-void func_ov004_0228c6c0(void) {
+void SetupApScan(void) {
     gApScanKind.mFrames = 0;
     gApScanKind.mKind = 0;
-    func_ov004_0228c728();
-    func_ov004_0227da28(0x33, -1, 0);
+    LoadApScanFilesAndSetBgCnt();
+    ShowSubScreenMessage(0x33, -1, 0);
     LoadHlSetScr();
-    func_ov004_0227dbd4(2);
-    func_ov004_0227dc5c(0x33);
-    func_ov004_0227d1c8(0);
+    CreateObjectsForMenuPair(2);
+    PrintMessage(0x33);
+    CreateAnimatedIcon(0);
     CreateApScan();
-    func_ov004_0228fe84();
+    InitApScan();
     StartSoundSeq(0xa);
-    func_ov004_02281b5c(func_ov004_0228c7d0);
+    SetUpdateFunction(StartApScanFadeIn);
 }
 
-void func_ov004_0228c728(void) {
-    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+void LoadApScanFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -48,41 +48,41 @@ void func_ov004_0228c728(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228c7d0(void) {
+void StartApScanFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_0228c824);
+    SetUpdateFunction(UpdateApScanFadeIn);
 }
 
-void func_ov004_0228c824(void) {
+void UpdateApScanFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(1);
-    func_ov004_02281b5c(func_ov004_0228c860);
+    CreateSlideButtonsForMenuPair(1);
+    SetUpdateFunction(UpdateApScanButtonsIn);
 }
 
-void func_ov004_0228c860(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateApScanButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_0228c888);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateApScan);
 }
 
-void func_ov004_0228c888(void) {
+void UpdateApScan(void) {
     UpdateApScanInput();
-    func_ov004_0228c9ec();
-    func_ov004_0228c9f0();
-    func_ov004_0228c8a0();
+    UpdateApScanNop();
+    UpdateApScanResult();
+    UpdateApScanFrames();
 }
 
-void func_ov004_0228c8a0(void) {
+void UpdateApScanFrames(void) {
     s32 v1;
     s32 v2;
     ApScanEntry *b4;
@@ -92,13 +92,13 @@ void func_ov004_0228c8a0(void) {
         return;
     }
     StopSoundSeq();
-    v1 = func_ov004_02290020(&b4);
+    v1 = CountApScanEntries(&b4);
     if (v1 == 0) {
         gApScanKind.mKind = 2;
-        func_ov004_022921c8(0xf, 1, 1, -1, 0);
+        CreateMessageBox(0xf, 1, 1, -1, 0);
         StartSoundSeq(0x12);
-        func_ov004_0227d554();
-        func_ov004_02281b5c(func_ov004_0228cb58);
+        DisableButtonTouch();
+        SetUpdateFunction(UpdateApScanMessageResult);
         return;
     }
     for (v2 = 0; v2 < v1; v2++) {
@@ -108,21 +108,21 @@ void func_ov004_0228c8a0(void) {
     }
     if (v2 == v1) {
         gApScanKind.mKind = 3;
-        func_ov004_022921c8(0xe, 1, 1, -1, 0);
+        CreateMessageBox(0xe, 1, 1, -1, 0);
         StartSoundSeq(0x12);
-        func_ov004_0227d554();
-        func_ov004_02281b5c(func_ov004_0228cb58);
+        DisableButtonTouch();
+        SetUpdateFunction(UpdateApScanMessageResult);
         return;
     }
     gApScanKind.mKind = 1;
     StartSoundSeq(0xf);
-    func_ov004_02281b5c(func_ov004_0228ca1c);
+    SetUpdateFunction(StartApScanClose);
 }
 
 struct ApScanState gApScanKind;
 
 void StopSoundSeq(void);
-void func_ov004_0227d4dc(s32 result);
+void SetButtonResultIfNone(s32 result);
 BOOL AreKeysPressed(u32 keys);
 
 void UpdateApScanInput(void) {
@@ -130,93 +130,93 @@ void UpdateApScanInput(void) {
     keysPressed = AreKeysPressed(2);
     if (keysPressed != 0) {
         StopSoundSeq();
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
     }
 }
 
-void func_ov004_0228c9ec(void) {}
+void UpdateApScanNop(void) {}
 
-void func_ov004_0228c9f0(void) {
+void UpdateApScanResult(void) {
     s32 v1;
 
-    v1 = func_ov004_0227d4c8();
+    v1 = GetButtonResult();
     if (v1) {
         return;
     }
     StopSoundSeq();
     StartSoundSeq(7);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228ca1c));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) StartApScanClose));
 }
 
-void func_ov004_0228ca1c(void) {
-    func_ov004_0227d554();
+void StartApScanClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228ca3c));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateApScanFadeOut));
 }
 
-void func_ov004_0228ca3c(void) {
+void UpdateApScanFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
+    StartSlideButtonsOut();
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateApScanRelease));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateApScanRelease));
 }
 
-BOOL func_ov004_0228ff84(void);
+BOOL StopApScan(void);
 ApWorkCopy *GetApWorkCopy(void);
-void func_ov004_02296e60(u32 index);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 void ReleaseAnimatedIcon(void);
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0228d8e4(void);
-void func_ov004_02281b6c(u32 first, u32 second);
+void SetupWay(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
 void ReleaseApScan(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_02285ce0(void);
-void func_ov004_02281ba8(u32 third, u32 fourth);
-BOOL func_ov004_0227d510(void);
+void CreateApList(void);
+void SetSecondaryMenuPair(u32 third, u32 fourth);
+BOOL IsSlideButtonsNotSlidingOut(void);
 void CopyApEntryToWorkCopy(s32 entryIndex);
 
 void UpdateApScanRelease(void) {
     int result;
     result = IsBlendBrightnessFadeSlotBusy(1);
     if (((result == 0) && (result = IsBlendBrightnessFadeSlotBusy(0), result == 0)) &&
-        (result = func_ov004_0227d510(), result != 0)) {
+        (result = IsSlideButtonsNotSlidingOut(), result != 0)) {
         do {
-            result = func_ov004_0228ff84();
+            result = StopApScan();
         } while (result == 0);
         ReleaseAnimatedIcon();
-        func_ov004_02296e60(0);
+        ReleaseBgTextCanvasOfScreen(0);
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
         if (gApScanKind.mKind != 1) {
             ReleaseApScan();
             CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
-            func_ov004_02281b6c(2, 1);
-            func_ov004_02281b5c(func_ov004_0228d8e4);
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(SetupWay);
             return;
         }
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281ba8(0, 0);
-        func_ov004_02281b5c(func_ov004_02285ce0);
+        SetPrimaryMenuPair(0, 1);
+        SetSecondaryMenuPair(0, 0);
+        SetUpdateFunction(CreateApList);
     }
 }
 
-void func_ov004_0228cb58(void) {
+void UpdateApScanMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c(func_ov004_0228cb84);
+    SetUpdateFunction(UpdateApScanMessageClose);
 }
 
-void func_ov004_0228cb84(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateApScanMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228ca1c);
+    SetUpdateFunction(StartApScanClose);
 }

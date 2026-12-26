@@ -54,7 +54,7 @@ void func_ov003_0210fc8c(Unkov003_02111e08B *a0, void *a1) {
         ->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, a0, 0, 0, 0x20000);
     ((CSkyActorIcon *) (&((CSkyEnemyObject *) a0)->mUnk_258))->func_ov003_0210b3a8(a1);
     ((CSkyEnemyObject *) a0)->mUnk_788 = 0;
-    ((CSkyEnemyObject *) a0)->mUnk_78c = MATH_Rand16_i(&data_020c20bc, 0xf0);
+    ((CSkyEnemyObject *) a0)->mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
     ((CSkyEnemyObject *) a0)->mUnk_784 = 0;
     ((CSkyEnemyObject *) a0)->mUnk_790 = 0;
     ((CSkyEnemyObject *) a0)->mUnk_9ec = 0;
@@ -192,7 +192,7 @@ struct Unkov003_0210a16cB_2;
 
 void CSkyEnemyObject::func_v2(s32 a1) {
     if ((mUnk_1e8 & 0x10000000) && !(mUnk_1e8 & 0x8200000)) {
-        ((ScriptRunner *) mUnk_7a0)->func_02065a80(0xfffff);
+        ((ScriptRunner *) mUnk_7a0)->ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
         case 7:

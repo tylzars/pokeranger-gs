@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_022a01a8(void);
+s32 SOC_Cleanup(void);
 
 #ifdef __cplusplus
 }

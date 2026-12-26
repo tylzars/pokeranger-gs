@@ -35,8 +35,8 @@ typedef struct Unkov004_0229644cZ {
 extern "C" {
 #endif
 
-void func_ov004_0229644c(u32 a0, u32 a1, OamEntry *a2);
-OamEntry *func_ov004_022964e0(s32 a0, s32 a1);
+void CopyNceImageToOamEntries(u32 a0, u32 a1, OamEntry *a2);
+OamEntry *CreateOamEntryFromNceImage(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }

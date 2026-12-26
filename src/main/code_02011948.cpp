@@ -261,7 +261,7 @@ s32 func_02011948(struct Unk02012214 *a0, s32 a1, s32 a2) {
                 a0->mUnk_04 += v31 >> 0xc;
                 break;
             default:
-                func_020793c0();
+                OS_Terminate();
                 break;
         }
     } while (v28 == 0);

@@ -113,7 +113,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
     v2 = 1;
     switch (v1) {
         case 0:
-            v3 = data_020aa0f4.func_0200148c()->mUnk_06;
+            v3 = gChapterProgress.func_0200148c()->mUnk_06;
             if ((u16) (v3 & 1) != 0) {
                 if (mUnk_23e4[mUnk_23cc] > 0) {
                     func_ov026_020d3530(4);
@@ -131,7 +131,7 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
             }
             break;
         case 1:
-            v4 = data_020aa0f4.func_0200148c()->mUnk_06;
+            v4 = gChapterProgress.func_0200148c()->mUnk_06;
             if ((u16) (v4 & 2) != 0) {
                 func_ov026_020d3530(0);
             } else if ((u16) (v4 & 0x20) != 0) {

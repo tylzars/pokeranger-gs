@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_ov004_0229fc28(s32 a0);
-void func_ov004_0229fc40(s32 a0);
+void SOCLi_SocketRegisterTrash(s32 a0);
+void SOCLi_SocketUnregister(s32 a0);
 
 #ifdef __cplusplus
 }

@@ -4,10 +4,10 @@
 #include "code_0229e998.h"
 
 void CPS_SocConsume(u32 length);
-s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4);
-const u8 *func_ov004_022a3814(s32 *a0);
+s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4);
+const u8 *CPS_SocRead(s32 *a0);
 
-s32 func_ov004_0229e848(SOCLiCommandPacket *packet) {
+s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     SOCLiCommandRead *v1 = (SOCLiCommandRead *) packet;
     SOCLSocket *v2 = v1->mSocket;
     SOCLiSocketRecvCommandPipe *v3 = v2->mReceiveBlock;
@@ -22,18 +22,18 @@ s32 func_ov004_0229e848(SOCLiCommandPacket *packet) {
 
     v8 = v3->mConsumed;
     for (;;) {
-        v9 = func_ov004_022a3814(&v10);
+        v9 = CPS_SocRead(&v10);
         if (v9 == 0) {
             break;
         }
         if (v10 - v8 > 0) {
             break;
         }
-        if (func_ov004_0229e848_inline(v2) != 0 && v2->mCps.mState != 4) {
+        if (SOCLi_ReadCallBack_inline(v2) != 0 && v2->mCps.mState != 4) {
             v9 = 0;
             break;
         }
-        func_020779a0(10);
+        OS_Sleep(10);
     }
     if ((v2->mStatusFlags & 0x80) != 0) {
         return -0xf;
@@ -50,7 +50,7 @@ s32 func_ov004_0229e848(SOCLiCommandPacket *packet) {
         return v5;
     }
     if (v9 != 0) {
-        v11 = func_ov004_0229e680(v2, v4, v5, v6, v7);
+        v11 = SOCLi_CopyCPSBuffer(v2, v4, v5, v6, v7);
     } else {
         v11 = 0;
     }

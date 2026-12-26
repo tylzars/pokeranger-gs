@@ -14,7 +14,7 @@ typedef struct Unkov004_0228f640 {
 extern "C" {
 #endif
 
-void func_ov004_0228f5a4(void);
+void ReleaseBg2ScrBuffer(void);
 
 #ifdef __cplusplus
 }
@@ -55,8 +55,8 @@ void AdvanceBg2ScrUpload(TaskEntry *task, void *arg);
 extern "C" {
 #endif
 
-TaskEntry *func_ov004_0228f694(void *a0, s32 a1, s32 a2);
-void func_ov004_0228f6d0(TaskEntry *a0, void *a1);
+TaskEntry *RequestBgPaletteRowCopy(void *a0, s32 a1, s32 a2);
+void AdvanceBgPaletteRowCopy(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }
@@ -77,12 +77,12 @@ typedef struct Unkov004_02297d38 {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afd48[];
+extern const u8 gScrollBarImageIds[];
 
-void func_ov004_0228f6fc(void *a0);
-void func_ov004_0228f728(TaskEntry *a0, void *a1);
-void func_ov004_0228f758(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4);
-void func_ov004_0228f830(void);
+void RequestBgPaletteCopy(void *a0);
+void AdvanceBgPaletteCopy(TaskEntry *a0, void *a1);
+void CreateScrollBar(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4);
+void ReleaseScrollBar(void);
 
 #ifdef __cplusplus
 }

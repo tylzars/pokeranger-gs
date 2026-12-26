@@ -5,20 +5,20 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "sound_stream_control.h"
 
-void func_02080714(PMSleepCallbackInfo *a0) {
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0) {
     PMi_PrependList(&gPowerCommand.preList, (PMSleepCallbackInfo *) ((void *) a0));
 }
 
-void func_0208072c(PMSleepCallbackInfo *a0) {
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0) {
     PMi_AppendList(&gPowerCommand.postList, (PMSleepCallbackInfo *) ((void *) a0));
 }
 
-void func_02080744(PMSleepCallbackInfo *a0) {
-    func_02080694((struct Unk02080694B **) &gPowerCommand.preList, ((struct Unk02080694B *) a0));
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0) {
+    PMi_DeleteList((struct Unk02080694B **) &gPowerCommand.preList, ((struct Unk02080694B *) a0));
 }
 
-void func_0208075c(PMSleepCallbackInfo *a0) {
-    func_02080694((struct Unk02080694B **) &gPowerCommand.postList, ((struct Unk02080694B *) a0));
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0) {
+    PMi_DeleteList((struct Unk02080694B **) &gPowerCommand.postList, ((struct Unk02080694B *) a0));
 }
 
 void func_02080774(void) {

@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_0207d68c(FSFile *a0);
+void FS_CancelFile(FSFile *a0);
 
 #ifdef __cplusplus
 }

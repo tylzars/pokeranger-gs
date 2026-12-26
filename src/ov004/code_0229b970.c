@@ -1,6 +1,6 @@
 #include "ov004/code_0229b970.h"
 
-s32 func_ov004_0229b970(s8 *a0) {
+s32 GetUrlEncodedLength(s8 *a0) {
     s32 n = 0;
     s32 c;
 
@@ -14,7 +14,7 @@ s32 func_ov004_0229b970(s8 *a0) {
     return n;
 }
 
-s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1) {
+s32 EncodeUrlChar(struct Unkov004_0229b9d8 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -34,7 +34,7 @@ s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1) {
     return 3;
 }
 
-s32 func_ov004_0229ba68(char *a0, s32 a1) {
+s32 ReadHexNumber(char *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -82,7 +82,7 @@ s32 func_ov004_0229ba68(char *a0, s32 a1) {
     return v2;
 }
 
-s32 func_ov004_0229bb50(s8 *a0, s32 a1) {
+s32 ReadDecimalNumber(s8 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -118,7 +118,7 @@ s32 func_ov004_0229bb50(s8 *a0, s32 a1) {
     return v2;
 }
 
-s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
+s32 WriteDecimalNumber(struct Unkov004_0229c4e8Z *a0, s32 a1) {
     u32 v2;
     s32 v4;
     s32 v3;
@@ -154,7 +154,7 @@ s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
     return v3 + 1;
 }
 
-static inline BOOL func_ov004_0229bca4_inline(s32 a0) {
+static inline BOOL CompareHttpFieldName_inline(s32 a0) {
     BOOL v1 = FALSE;
 
     if (a0 >= 0x41 && a0 <= 0x5a) {
@@ -163,17 +163,17 @@ static inline BOOL func_ov004_0229bca4_inline(s32 a0) {
     return v1;
 }
 
-static inline s32 func_ov004_0229bca4_inline3(s32 a0) {
+static inline s32 CompareHttpFieldName_inline3(s32 a0) {
     char v1 = a0;
 
-    return func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1;
+    return CompareHttpFieldName_inline(v1) ? v1 + 0x20 : v1;
 }
 
 // non-matching: order
-s32 func_ov004_0229bca4(char *a0, char *a1) {
+s32 CompareHttpFieldName(char *a0, char *a1) {
     char v1;
 
-    while (v1 = *a0, func_ov004_0229bca4_inline3(*a1) == (func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1)) {
+    while (v1 = *a0, CompareHttpFieldName_inline3(*a1) == (CompareHttpFieldName_inline(v1) ? v1 + 0x20 : v1)) {
         if (v1 == 0 || v1 == ' ') {
             return 0;
         }

@@ -1,7 +1,7 @@
 #include "code_0206cba4.h"
 
-void func_0206cba4(NNSSndHandle *a0) {
-    if (!func_0206cc78_inline(&a0->mPlayer)) {
+void NNS_SndHandleReleaseSeq(NNSSndHandle *a0) {
+    if (!NNS_SndPlayerSetVolume_inline(&a0->mPlayer)) {
         return;
     }
     a0->mPlayer->mHandle = 0;

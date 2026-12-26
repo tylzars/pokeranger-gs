@@ -8,10 +8,10 @@ struct Unkov004_022f2d06_25 {
     /* 08 */ struct Unkov004_022f2d06_25 *mUnk_08;
 };
 
-void func_ov004_022a81d8(s32 a0, s32 a1, s32 a2) {
+void Md5ResultCopyBytes(s32 a0, s32 a1, s32 a2) {
     MI_CpuCopy8(a1, a0, a2);
 }
 
-void func_ov004_022a81f0(s32 a0, s32 a1, s32 a2) {
+void Md5BlockCopyBytes(s32 a0, s32 a1, s32 a2) {
     MI_CpuCopy8(a1, a0, a2);
 }

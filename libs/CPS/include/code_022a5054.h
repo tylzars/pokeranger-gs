@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void func_ov004_022a5054(HttpsState *a0);
-void func_ov004_022a50e8(HttpsState *a0, s32 a1, s32 a2);
-void func_ov004_022a5188(HttpsState *a0, s32 a1, s32 a2);
-s32 func_ov004_022a5274(HttpsState *a0);
+void ReuseHttpsEntryBySessionId(HttpsState *a0);
+void ReuseHttpsEntryByAddress(HttpsState *a0, s32 a1, s32 a2);
+void AddEntryOrReplaceLongestUnused(HttpsState *a0, s32 a1, s32 a2);
+s32 InvalidateHttpsEntry(HttpsState *a0);
 
 #ifdef __cplusplus
 }

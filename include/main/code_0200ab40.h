@@ -118,7 +118,7 @@ struct Unk02016fb8X {
 class CNCERFile : public CBinaryFile {
 public:
     CNCERFile();
-    s32 func_02069f08(NNSG2dCellDataBank **a1);
+    s32 UnpackCellBankFile(NNSG2dCellDataBank **a1);
     virtual ~CNCERFile();
     virtual s32 func_v2();
 

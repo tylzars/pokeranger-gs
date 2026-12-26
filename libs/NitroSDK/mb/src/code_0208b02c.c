@@ -36,7 +36,7 @@ u32 MBi_GetBeaconPeriodDispersion(void) {
 }
 
 // non-matching: order
-s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
+s32 MB_Init(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0208b958B *v1;
     MB_CommPWork *v2;
     u32 v3;
@@ -46,7 +46,7 @@ s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
     u16 *v6;
     s32 j;
 
-    if (data_020cf500.mUnk_0c != NULL && data_020cf500.mUnk_0c->mIsMbInitialized != 0) {
+    if (gWirelessDmaNo.mUnk_0c != NULL && gWirelessDmaNo.mUnk_0c->mIsMbInitialized != 0) {
         return 2;
     }
     v1 = (struct Unk0208b958B *) (((u32) a0 + 31) & ~31);
@@ -55,15 +55,15 @@ s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
         a3 = WM_GetNextTgid();
     }
     v3 = OS_DisableInterrupts();
-    data_020a9b64.mUnk_06 = 0xffff;
-    data_020a9b64.mUnk_00 = 5;
-    data_020a9b64.mUnk_02 = 40;
-    data_020a9b64.mUnk_04 = 40;
-    data_020a9b64.mUnk_0c = 1;
-    data_020cf500.mUnk_00 = a4;
-    data_020cf500.mUnk_08 = v1;
-    data_020cf500.mUnk_0c = v2;
-    func_02079c2c(0, v1, sizeof(struct Unk0208b958B));
+    mbi_life_frame.mUnk_06 = 0xffff;
+    mbi_life_frame.mUnk_00 = 5;
+    mbi_life_frame.mUnk_02 = 40;
+    mbi_life_frame.mUnk_04 = 40;
+    mbi_life_frame.mUnk_0c = 1;
+    gWirelessDmaNo.mUnk_00 = a4;
+    gWirelessDmaNo.mUnk_08 = v1;
+    gWirelessDmaNo.mUnk_0c = v2;
+    MIi_CpuClear32(0, v1, sizeof(struct Unk0208b958B));
     MIi_CpuClear16(0, v2, 0x1340);
     v5 = v1->mUnk_530;
     i = 0;
@@ -76,11 +76,11 @@ s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
     v6 = v1->mUnk_538;
     j = 0;
     do {
-        v4 = *data_020a9b64.mUnk_08;
+        v4 = *mbi_life_frame.mUnk_08;
         if (v4 == 0) {
             break;
         }
-        data_020a9b64.mUnk_08++;
+        mbi_life_frame.mUnk_08++;
         j++;
         *v6 = v4;
         v6++;
@@ -285,13 +285,13 @@ struct Unk0208b454 {
     /* 7d1f */ u8 mUnk_7d1f[0x4];
 };
 
-void func_0208b8fc(u16 a0);
+void MBi_SetMaxScanTime(u16 a0);
 
-s32 func_0208b2e8(u16 a0, u16 a1) {
+s32 MB_SetParentCommParam(u16 a0, u16 a1) {
     u32 e;
 
     e = OS_DisableInterrupts();
-    if (data_020cf500.mUnk_08->mUnk_50d) {
+    if (gWirelessDmaNo.mUnk_08->mUnk_50d) {
         OS_RestoreInterrupts(e);
         return 0;
     }
@@ -299,40 +299,40 @@ s32 func_0208b2e8(u16 a0, u16 a1) {
         OS_RestoreInterrupts(e);
         return 0;
     }
-    data_020cf500.mUnk_08->mUnk_10 = a1;
-    data_020cf500.mUnk_08->mUnk_500 = a0;
-    data_020cf500.mUnk_08->mUnk_502 = 8;
+    gWirelessDmaNo.mUnk_08->mUnk_10 = a1;
+    gWirelessDmaNo.mUnk_08->mUnk_500 = a0;
+    gWirelessDmaNo.mUnk_08->mUnk_502 = 8;
     OS_RestoreInterrupts(e);
     return 1;
 }
 
-s32 func_0208b380(void) {
+s32 MBi_StartCommon(void) {
     s32 r;
 
-    data_020cf500.mUnk_08->mUnk_528 = 0;
-    data_020cf500.mUnk_08->mUnk_52a = 0;
-    data_020cf500.mUnk_08->mUnk_526 = 0;
-    data_020cf500.mUnk_08->mUnk_538[8] = 0;
-    func_0208b8fc(0xa);
-    if (data_020cf500.mUnk_0c->mIsStartedEx == 0) {
+    gWirelessDmaNo.mUnk_08->mUnk_528 = 0;
+    gWirelessDmaNo.mUnk_08->mUnk_52a = 0;
+    gWirelessDmaNo.mUnk_08->mUnk_526 = 0;
+    gWirelessDmaNo.mUnk_08->mUnk_538[8] = 0;
+    MBi_SetMaxScanTime(0xa);
+    if (gWirelessDmaNo.mUnk_0c->mIsStartedEx == 0) {
         do {
-            r = func_02085854(data_020cf500.mUnk_04, (s32(*)(...)) data_020cf500.mUnk_08->mUnk_508,
-                              data_020cf500.mUnk_00);
+            r = WM_Initialize(gWirelessDmaNo.mUnk_04, (s32(*)(...)) gWirelessDmaNo.mUnk_08->mUnk_508,
+                              gWirelessDmaNo.mUnk_00);
         } while (r == 4);
         if (r != 2) {
             return 8;
         }
-        WM_SetIndCallback((WirelessMessageCallback) data_020cf500.mUnk_08->mUnk_508);
-        data_020cf500.mUnk_08->mUnk_50d = 1;
+        WM_SetIndCallback((WirelessMessageCallback) gWirelessDmaNo.mUnk_08->mUnk_508);
+        gWirelessDmaNo.mUnk_08->mUnk_50d = 1;
         return 0;
     }
-    WM_SetIndCallback((WirelessMessageCallback) data_020cf500.mUnk_08->mUnk_508);
-    data_020cf500.mUnk_08->mUnk_50d = 1;
-    func_02089ea4();
+    WM_SetIndCallback((WirelessMessageCallback) gWirelessDmaNo.mUnk_08->mUnk_508);
+    gWirelessDmaNo.mUnk_08->mUnk_50d = 1;
+    MBi_OnInitializeDone();
     return 0;
 }
 
-s32 func_0208b454(u16 a0) {
+s32 MBi_StartParentCore(u16 a0) {
     u32 e;
     s32 r;
     s32 i;
@@ -341,80 +341,80 @@ s32 func_0208b454(u16 a0) {
     struct Unk0208b958B *q;
 
     e = OS_DisableInterrupts();
-    data_020cf500.mUnk_08->mUnk_32 = a0;
-    p = data_020cf500.mUnk_0c;
-    data_020cf500.mUnk_04 = (void *) (((u32) p + 0x7d1f) & ~0x1f);
+    gWirelessDmaNo.mUnk_08->mUnk_32 = a0;
+    p = gWirelessDmaNo.mUnk_0c;
+    gWirelessDmaNo.mUnk_04 = (void *) (((u32) p + 0x7d1f) & ~0x1f);
     cb = p->mParentCallback;
     MIi_CpuClear16(0, p->mChildUser, 0x69c0);
     MB_CommSetParentStateCallback(cb);
-    data_020cf500.mUnk_0c->mBlockSizeMax = data_020cf500.mUnk_08->mUnk_500 - 6;
-    func_0208bfb8(data_020cf500.mUnk_08->mUnk_502);
-    func_0208bfe8(&data_020cf500.mUnk_0c->mReqDataBuf);
+    gWirelessDmaNo.mUnk_0c->mBlockSizeMax = gWirelessDmaNo.mUnk_08->mUnk_500 - 6;
+    MBi_SetChildMPMaxSize(gWirelessDmaNo.mUnk_08->mUnk_502);
+    MBi_SetParentPieceBuffer(&gWirelessDmaNo.mUnk_0c->mReqDataBuf);
     i = 0;
     do {
-        data_020cf500.mUnk_0c->mPCommState[i] = 0;
-        data_020cf500.mUnk_0c->mChildEntryIndex[i] = -1;
+        gWirelessDmaNo.mUnk_0c->mPCommState[i] = 0;
+        gWirelessDmaNo.mUnk_0c->mChildEntryIndex[i] = -1;
         i++;
     } while (i < 15);
-    data_020cf500.mUnk_0c->mEntryCount = 0;
-    MIi_CpuClear16(0, data_020cf500.mUnk_0c->mUnk_1788, 0x5d40);
-    MI_CpuFill8(data_020cf500.mUnk_0c->mReq2child, 0, sizeof(data_020cf500.mUnk_0c->mReq2child));
-    data_020cf500.mUnk_08->mUnk_524 = 1;
-    data_020cf500.mUnk_08->mUnk_51c = (void (*)(u32, void *)) MBi_CommParentCallback;
-    data_020cf500.mUnk_08->mUnk_508 = (WMCallback) func_02089f38;
-    q = data_020cf500.mUnk_08;
+    gWirelessDmaNo.mUnk_0c->mEntryCount = 0;
+    MIi_CpuClear16(0, gWirelessDmaNo.mUnk_0c->mUnk_1788, 0x5d40);
+    MI_CpuFill8(gWirelessDmaNo.mUnk_0c->mReq2child, 0, sizeof(gWirelessDmaNo.mUnk_0c->mReq2child));
+    gWirelessDmaNo.mUnk_08->mUnk_524 = 1;
+    gWirelessDmaNo.mUnk_08->mUnk_51c = (void (*)(u32, void *)) MBi_CommParentCallback;
+    gWirelessDmaNo.mUnk_08->mUnk_508 = (WMCallback) MBi_ParentCallback;
+    q = gWirelessDmaNo.mUnk_08;
     q->mUnk_34 = q->mUnk_500;
-    q = data_020cf500.mUnk_08;
+    q = gWirelessDmaNo.mUnk_08;
     q->mUnk_518 = (q->mUnk_34 + 0x23) & ~0x1f;
-    q = data_020cf500.mUnk_08;
+    q = gWirelessDmaNo.mUnk_08;
     q->mUnk_36 = q->mUnk_502;
-    q = data_020cf500.mUnk_08;
+    q = gWirelessDmaNo.mUnk_08;
     q->mUnk_51a = (((q->mUnk_36 + 0xe) * 15 + 0x29) & ~0x1f) << 1;
-    func_02089804();
-    r = func_0208b380();
+    MB_InitSendGameInfoStatus();
+    r = MBi_StartCommon();
     OS_RestoreInterrupts(e);
-    data_020cf500.mUnk_0c->mUseWvrFlag = PXI_IsCallbackReady(0xf, 1);
+    gWirelessDmaNo.mUnk_0c->mUseWvrFlag = PXI_IsCallbackReady(0xf, 1);
     return r;
 }
 
 s32 MB_StartParentFromIdle(u16 a0) {
-    data_020cf500.mUnk_0c->mIsStartedEx = 1;
-    return func_0208b454(a0);
+    gWirelessDmaNo.mUnk_0c->mIsStartedEx = 1;
+    return MBi_StartParentCore(a0);
 }
 
-s32 func_0208b65c(void) {
+s32 MBi_CallReset(void) {
     s32 r;
 
-    r = WM_Reset(data_020cf500.mUnk_08->mUnk_508);
-    func_0208bae0(1, r);
+    r = WM_Reset(gWirelessDmaNo.mUnk_08->mUnk_508);
+    MBi_CheckWmErrcode(1, r);
     if (r == 2) {
         r = 0;
     }
     return r;
 }
 
-void func_0208b694(void) {
-    func_0208b65c();
+void MBi_OnReset(void) {
+    MBi_CallReset();
 }
 
-s32 func_0208bdc4();
+s32 MBi_IsTaskAvailable();
 
-s32 func_0208b6a0(void) {
+s32 MBi_CommEnd(void) {
     u32 e;
     s32 r;
 
     r = 1;
     e = OS_DisableInterrupts();
-    if (!data_020cf500.mUnk_08->mUnk_50d) {
-        func_02089ef4(0);
-    } else if (!data_020cf500.mUnk_08->mUnk_526) {
-        data_020cf500.mUnk_08->mUnk_5e4 = 0;
-        data_020cf500.mUnk_08->mUnk_526 = 1;
-        if (func_0208bdc4()) {
-            MBi_EndTaskThread(func_0208b694);
+    if (!gWirelessDmaNo.mUnk_08->mUnk_50d) {
+        ReportMbEnded(0);
+    } else if (!gWirelessDmaNo.mUnk_08->mUnk_526) {
+        gWirelessDmaNo.mUnk_08->mUnk_5e4 = 0;
+        gWirelessDmaNo.mUnk_08->mUnk_526 = 1;
+        if (MBi_IsTaskAvailable()) {
+            MBi_EndTaskThread(MBi_OnReset);
             r = 0;
         } else {
-            r = func_0208b65c();
+            r = MBi_CallReset();
         }
     }
     OS_RestoreInterrupts(e);
@@ -425,14 +425,14 @@ void MB_EndToIdle(void) {
     u32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (data_020cf500.mUnk_0c->mIsStartedEx == 0) {
-        func_020793c0();
+    if (gWirelessDmaNo.mUnk_0c->mIsStartedEx == 0) {
+        OS_Terminate();
     }
-    func_0208b6a0();
+    MBi_CommEnd();
     OS_RestoreInterrupts(v1);
 }
 
-void func_0208b770(u32 a0) {
+void MB_DisconnectChild(u32 a0) {
     u32 i;
     s32 n;
     u32 v1;
@@ -440,17 +440,17 @@ void func_0208b770(u32 a0) {
     u16 v4;
     u32 v5;
 
-    WM_Disconnect((WMCallback) func_02089f38, a0);
+    WM_Disconnect((WMCallback) MBi_ParentCallback, a0);
     if (a0 == 0 || a0 >= 16) {
         return;
     }
     i = a0 - 1;
-    data_020cf500.mUnk_0c->mChildversion[i] = 0;
-    MI_CpuFill8(&data_020cf500.mUnk_0c->mChildggid[i], 0, sizeof(u32));
-    MI_CpuFill8(&data_020cf500.mUnk_0c->mChildUser[i], 0, sizeof(MBUserInfo));
+    gWirelessDmaNo.mUnk_0c->mChildversion[i] = 0;
+    MI_CpuFill8(&gWirelessDmaNo.mUnk_0c->mChildggid[i], 0, sizeof(u32));
+    MI_CpuFill8(&gWirelessDmaNo.mUnk_0c->mChildUser[i], 0, sizeof(MBUserInfo));
     MBi_ClearParentPieceBuffer(a0);
-    data_020cf500.mUnk_0c->mReq2child[i] = 0;
-    n = data_020cf500.mUnk_0c->mChildEntryIndex[i];
+    gWirelessDmaNo.mUnk_0c->mReq2child[i] = 0;
+    n = gWirelessDmaNo.mUnk_0c->mChildEntryIndex[i];
     if (n != -1) {
         s32 v7;
         const s32 v8 = -1;
@@ -458,23 +458,23 @@ void func_0208b770(u32 a0) {
         f = (u8) n;
         v7 = 1;
         v5 = ~(v7 << a0);
-        v4 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6;
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6 = v4 & v5;
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 | v7 << a0;
-        data_020cf500.mUnk_0c->mChildEntryIndex[a0 - 1] = v8;
-        v4 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4;
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4 = v4 & v5;
+        v4 = gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c6;
+        gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c6 = v4 & v5;
+        gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c8 = gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c8 | v7 << a0;
+        gWirelessDmaNo.mUnk_0c->mChildEntryIndex[a0 - 1] = v8;
+        v4 = gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c4;
+        gWirelessDmaNo.mUnk_0c->mUnk_1788[f].mUnk_5c4 = v4 & v5;
     }
     v1 = 1 << a0;
-    if (data_020cf500.mUnk_0c->mChildEntryBmp & v1) {
-        data_020cf500.mUnk_0c->mChildNum--;
-        data_020cf500.mUnk_0c->mChildEntryBmp &= ~v1;
+    if (gWirelessDmaNo.mUnk_0c->mChildEntryBmp & v1) {
+        gWirelessDmaNo.mUnk_0c->mChildNum--;
+        gWirelessDmaNo.mUnk_0c->mChildEntryBmp &= ~v1;
     }
-    data_020cf500.mUnk_0c->mPCommState[i] = 0;
+    gWirelessDmaNo.mUnk_0c->mPCommState[i] = 0;
 }
 
-void func_0208b8fc(u16 a0) {
-    data_020cf500.mUnk_20.mMaxChannelTime = a0;
+void MBi_SetMaxScanTime(u16 a0) {
+    gWirelessDmaNo.mUnk_20.mMaxChannelTime = a0;
 }
 
 int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
@@ -483,7 +483,7 @@ s32 MBi_SetMPData(WirelessMessageCallback callback, void *data, u16 dataSize, u1
     s32 f;
 
     f = WM_SetMPDataToPortEx((WMCallback) callback, NULL, data, dataSize, childMask, 1, 3);
-    func_0208bae0(15, f);
+    MBi_CheckWmErrcode(15, f);
     return f;
 }
 
@@ -493,7 +493,7 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
     u16 v3 = size;
     u16 v4 = childMask;
 
-    v1 = data_020cf500.mUnk_08;
+    v1 = gWirelessDmaNo.mUnk_08;
     if (v1->mUnk_528 == 0 || v1->mUnk_526 == 1) {
         return 1;
     }
@@ -501,13 +501,13 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
         case 1:
             v2 = MBi_SetMPData(v1->mUnk_508, data, v3, v1->mUnk_52c == 0 ? 1000 : 0, v4);
             if (v2 == 2) {
-                data_020cf500.mUnk_08->mUnk_50c = 1;
+                gWirelessDmaNo.mUnk_08->mUnk_50c = 1;
             }
             return v2 == 2 ? 0 : v2;
         case 2:
-            v2 = MBi_SetMPData((WMCallback) func_0208a800, data, v3, 0, v4);
+            v2 = MBi_SetMPData((WMCallback) MBi_ChildCallback, data, v3, 0, v4);
             if (v2 == 2) {
-                data_020cf500.mUnk_08->mUnk_50c = 1;
+                gWirelessDmaNo.mUnk_08->mUnk_50c = 1;
             }
             return v2 == 2 ? 0 : v2;
     }

@@ -1,15 +1,15 @@
 #include "code_02069444.h"
 
-void func_0206934c(s32 a0, s32 a1, s32 *a2);
+void AddVramBlockSize(s32 a0, s32 a1, s32 *a2);
 
-void func_02069444(NNSiGfdLnkVramBlock *a0, u32 a1) {
+void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1) {
     s32 b0;
 
     b0 = 0;
-    func_02069464(a0, (s32(*)(...)) func_0206934c, &b0);
+    ForEachVramBlock(a0, (s32(*)(...)) AddVramBlockSize, &b0);
 }
 
-void func_02069464(NNSiGfdLnkVramBlock *a0, s32 (*a1)(...), s32 *a2) {
+void ForEachVramBlock(NNSiGfdLnkVramBlock *a0, s32 (*a1)(...), s32 *a2) {
     NNSiGfdLnkVramBlock *v1;
 
     v1 = a0;

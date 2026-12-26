@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
+BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
 
 #ifdef __cplusplus
 }

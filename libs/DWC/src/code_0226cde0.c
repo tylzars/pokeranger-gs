@@ -3,9 +3,9 @@
 #include "code_0226ccd0.h"
 #include "mi_memory.h"
 
-int func_02090acc(const char *left, const char *right, u32 count);
+int strncmp(const char *left, const char *right, u32 count);
 
-s32 func_ov004_0226cde0(WMBssDesc *a0, ACWORK *a1) {
+s32 FindApTypeBySsid(WMBssDesc *a0, ACWORK *a1) {
     s32 v1;
     s32 v3;
     u16 v4;
@@ -22,7 +22,7 @@ s32 func_ov004_0226cde0(WMBssDesc *a0, ACWORK *a1) {
         v4 = a0->mSsidLength;
         do {
             if (v4 == a1->mBssDesc[v1].mSsidLength) {
-                if (func_02090acc(a0->mSsid, a1->mBssDesc[v1].mSsid, v4) == 0) {
+                if (strncmp(a0->mSsid, a1->mBssDesc[v1].mSsid, v4) == 0) {
                     return a1->mFindList[v1].mApType;
                 }
             }
@@ -32,7 +32,7 @@ s32 func_ov004_0226cde0(WMBssDesc *a0, ACWORK *a1) {
     return -1;
 }
 
-s32 func_ov004_0226ce70(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
+s32 AddList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
     s32 v1;
     s32 v2;
     u8 *v3;
@@ -54,18 +54,18 @@ s32 func_ov004_0226ce70(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
         } while (v1 < a3->mFindListNum);
     }
     if (v2 == -1) {
-        func_ov004_0226cf38(a0, a1, a2, a3);
+        SetDataListTail(a0, a1, a2, a3);
         if (a3->mFindListNum < 10) {
             a3->mFindListNum++;
         }
         v2 = 10;
     } else {
-        func_ov004_0226cf84(v2, a1, a2, a3);
+        UpDateList(v2, a1, a2, a3);
     }
     return v2;
 }
 
-void func_ov004_0226cf38(u8 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
+void SetDataListTail(u8 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
     ACFL *v1;
     WMBssDesc *v2;
     u16 v3;
@@ -79,7 +79,7 @@ void func_ov004_0226cf38(u8 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
     MIi_CpuCopy32(a1, v2, 0xc0);
 }
 
-void func_ov004_0226cf84(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
+void UpDateList(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
     ACFL *v1;
     WMBssDesc *v2;
     u16 v3;
@@ -98,7 +98,7 @@ void func_ov004_0226cf84(u32 a0, WMBssDesc *a1, u8 a2, ACWORK *a3) {
     MIi_CpuCopy32(a1, v2, 0xc0);
 }
 
-void func_ov004_0226cff0(u32 a0, ACWORK *a1) {
+void SortList(u32 a0, ACWORK *a1) {
     s32 v3;
     WMBssDesc v4;
     ACFL *v1;
@@ -121,6 +121,6 @@ void func_ov004_0226cff0(u32 a0, ACWORK *a1) {
         a0 = v3;
     }
     v1 += 10;
-    func_02079c2c(0, v1, 4);
-    func_02079c2c(0, v2 + 10, 0xc0);
+    MIi_CpuClear32(0, v1, 4);
+    MIi_CpuClear32(0, v2 + 10, 0xc0);
 }

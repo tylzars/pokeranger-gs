@@ -3,6 +3,6 @@
 #include "lock_word_and_bus_ownership.h"
 #include "code_02076d5c.h"
 
-s32 func_02076d5c(s32 a0) {
+s32 OS_TryLockCartridge(s32 a0) {
     return ((s32(*)(...)) OSi_DoTryLockByWord)(a0, 0x27fffe8, OSi_AllocateCartridgeBus, 1);
 }

@@ -135,7 +135,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     mUnk_25a4 = 4;
                     return -2;
                 default:
-                    v4 = data_020aa0f4.func_0200148c();
+                    v4 = gChapterProgress.func_0200148c();
                     v5 = v4->mUnk_06;
                     if ((u16) (v5 & 2) != 0) {
                         ((UnkStruct_020b617c *) v2)->func_0202208c(0xe7);

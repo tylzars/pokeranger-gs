@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-RTCResult func_02080988(RTCTime *a0);
+RTCResult RTC_GetTime(RTCTime *a0);
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,7 @@ struct Unk0209ca20 {
 extern "C" {
 #endif
 
-void func_0206bc04(NNSG2dCharCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 
 #ifdef __cplusplus
 }

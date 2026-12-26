@@ -2,15 +2,15 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 void DC_StoreRange(const void *addr, u32 size);
 
-s32 func_02086404(WirelessMessageCallback a0, void *a1, u32 a2) {
+s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2) {
     WMArm9Buf *v1;
     s32 v2;
     s32 v3;
 
-    v1 = func_02084ab0();
+    v1 = GetSystemWork();
     v2 = WMi_CheckStateEx(1, 8);
     if (v2 != 0) {
         return v2;

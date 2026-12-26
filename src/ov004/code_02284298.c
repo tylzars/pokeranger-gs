@@ -12,13 +12,13 @@
 #include "registers.h"
 #include "types.h"
 
-void func_ov004_02284298(void) {
-    func_ov004_022842b8();
-    func_ov004_0227dc5c(0x1a);
-    func_ov004_02281b5c(func_ov004_02284320);
+void SetupOptMenuMessageNext(void) {
+    OptMenuMessageNextSetBgPriorities();
+    PrintMessage(0x1a);
+    SetUpdateFunction(StartOptMenuMessageNextFadeIn);
 }
 
-void func_ov004_022842b8(void) {
+void OptMenuMessageNextSetBgPriorities(void) {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -26,89 +26,89 @@ void func_ov004_022842b8(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02284320(void) {
+void StartOptMenuMessageNextFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02284354);
+    SetUpdateFunction(UpdateOptMenuMessageNextFadeIn);
 }
 
-void func_ov004_02284354(void) {
+void UpdateOptMenuMessageNextFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(4);
-    func_ov004_02281b5c(func_ov004_02284390);
+    CreateSlideButtonsForMenuPair(4);
+    SetUpdateFunction(UpdateOptMenuMessageNextButtonsIn);
 }
 
-void func_ov004_02284390(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateOptMenuMessageNextButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_022843b8);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateOptMenuMessageNext);
 }
 
-void func_ov004_022843b8(void) {
-    func_ov004_022843cc();
-    func_ov004_022843ec();
-    func_ov004_022843f0();
+void UpdateOptMenuMessageNext(void) {
+    UpdateOptMenuMessageNextInput();
+    UpdateOptMenuMessageNextNop();
+    UpdateOptMenuMessageNextResult();
 }
 
-void func_ov004_022843cc(void) {
+void UpdateOptMenuMessageNextInput(void) {
     BOOL v1;
 
     v1 = AreKeysPressed(1);
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_022843ec(void) {}
+void UpdateOptMenuMessageNextNop(void) {}
 
-void func_ov004_022843f0(void) {
-    if (func_ov004_0227d4c8()) {
+void UpdateOptMenuMessageNextResult(void) {
+    if (GetButtonResult()) {
         return;
     }
     StartSoundSeq(6);
-    func_ov004_02281b5c(func_ov004_02284418);
+    SetUpdateFunction(StartOptMenuMessageNextClose);
 }
 
-void func_ov004_02284418(void) {
-    func_ov004_0227d554();
+void StartOptMenuMessageNextClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(UpdateOptMenuMessageNextFadeOut);
+    SetUpdateFunction(UpdateOptMenuMessageNextFadeOut);
 }
 
-void func_ov004_02285158(void);
+void SetupChildWait(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void ClearDispcntBits(int screen, u32 bits);
-void func_ov004_02281b6c(u32 first, u32 second);
-BOOL func_ov004_0227d510(void);
-void func_ov004_02296e60(u32 index);
+void SetPrimaryMenuPair(u32 first, u32 second);
+BOOL IsSlideButtonsNotSlidingOut(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_0227d498(void);
+void StartSlideButtonsOut(void);
 
 void UpdateOptMenuMessageNextFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
     if (fadeSlotBusy == 0) {
-        func_ov004_0227d498();
+        StartSlideButtonsOut();
         StartBlendBrightnessFade(3, 0, 0x15, 8);
-        func_ov004_02281b5c(UpdateOptMenuMessageNextRelease);
+        SetUpdateFunction(UpdateOptMenuMessageNextRelease);
     }
 }
 
 void UpdateOptMenuMessageNextRelease(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(0);
-    if ((checkResult == 0) && (checkResult = func_ov004_0227d510(), checkResult != 0)) {
-        func_ov004_02296e60(0);
+    if ((checkResult == 0) && (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)) {
+        ReleaseBgTextCanvasOfScreen(0);
         ClearDispcntBits(0, 0x15);
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(func_ov004_02285158);
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupChildWait);
     }
 }

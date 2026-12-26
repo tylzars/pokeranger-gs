@@ -13,7 +13,7 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     }
     g = e - f;
     if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        func_02079c2c(0, f, g);
+        MIi_CpuClear32(0, f, g);
     }
     a->mHeadAllocator = e;
     return d;

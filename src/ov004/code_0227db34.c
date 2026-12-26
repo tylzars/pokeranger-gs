@@ -12,20 +12,20 @@
 u8 *BuildFilePathWithLanguage(const char *a0) {
     s32 v1;
 
-    strncpy((char *) data_ov004_022f1950, a0, 0x3f);
+    strncpy((char *) gLanguagePathBuffer, a0, 0x3f);
     if (((const u8 *) a0)[5] == 'x') {
-        return data_ov004_022f1950;
+        return gLanguagePathBuffer;
     }
-    v1 = func_ov004_02281be4();
+    v1 = GetLanguageIndex();
     if (((const u8 *) a0)[5] == 'y' && v1 != 0) {
-        return data_ov004_022f1950;
+        return gLanguagePathBuffer;
     }
-    data_ov004_022f1950[5] = data_ov004_022af4e8[v1];
-    return data_ov004_022f1950;
+    gLanguagePathBuffer[5] = gLanguagePathLetters[v1];
+    return gLanguagePathBuffer;
 }
 
-const u8 data_ov004_022af4e8[8] = "jefgisk";
-u8 data_ov004_022f1950[64];
+const u8 gLanguagePathLetters[8] = "jefgisk";
+u8 gLanguagePathBuffer[64];
 
 u8 *BuildFilePathWithLanguage(const char *path);
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
@@ -41,53 +41,54 @@ u32 LoadFileToVram(const char *path, void *loader) {
     DeleteLoadedFile(data);
 }
 
-const s32 data_ov004_022af4b0[7] = {0x480, 0x280, 0x280, 0x280, 0x280, 0x280, 0x280};
-const struct ObjectPosition data_ov004_022af4cc[7] = {{0x6b, 0x22}, {0x6c, 0x22}, {0x7c, 0x22}, {0x5d, 0x22},
-                                                      {0x5f, 0x22}, {0x7d, 0x22}, {0x50, 0x22}};
+const s32 gLanguageTextFlags[7] = {0x480, 0x280, 0x280, 0x280, 0x280, 0x280, 0x280};
+const struct ObjectPosition gPrintMessageTextPositions[7] = {{0x6b, 0x22}, {0x6c, 0x22}, {0x7c, 0x22}, {0x5d, 0x22},
+                                                             {0x5f, 0x22}, {0x7d, 0x22}, {0x50, 0x22}};
 
-void func_ov004_0227dbd4(s32 a0) {
+void CreateObjectsForMenuPair(s32 a0) {
     s32 v1;
 
-    func_ov004_02281b80(&v1, 0);
+    GetPrimaryMenuPair(&v1, 0);
     if (v1 == 1) {
-        func_ov004_02290fa8(a0);
+        CreateMenuPairObjects(a0);
     } else if (v1 == 2) {
-        func_ov004_0229153c(a0);
+        ChangeMenuPairObjectImages(a0);
     }
 }
 
-void func_ov004_0227dc24(u32 a0) {
+void CreateSlideButtonsForMenuPair(u32 a0) {
     s32 v1;
 
-    func_ov004_02281b80(0, &v1);
+    GetPrimaryMenuPair(0, &v1);
     if (v1 == 1) {
-        func_ov004_0227d3a0(a0);
+        CreateSlideButtons(a0);
     }
 }
 
-void func_ov004_0227dc5c(s32 a0) {
+void PrintMessage(s32 a0) {
     struct Unkov004_02296dfc *v1;
     void *v2;
 
-    v1 = func_ov004_02296bfc(0, 0);
-    v2 = GetMessageEntry(data_ov004_022f19d8, a0);
-    func_ov004_0229701c(v1, 0xd, 0x28, 0xe6, 0x70, 2, func_ov004_0227dd8c(), v2);
-    func_ov004_02297188((Unkov004_02296dfc *) v1);
+    v1 = InitBgTextCanvas(0, 0);
+    v2 = GetMessageEntry(gMessages, a0);
+    DrawCanvasTextRect(v1, 0xd, 0x28, 0xe6, 0x70, 2, GetLanguageTextFlags(), v2);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) v1);
 }
 
-void func_ov004_0227dcd0(u8 *a0, s32 a1) {
+void PrintMessageAndText(u8 *a0, s32 a1) {
     struct Unkov004_02296dfc *v1;
     void *v2;
     s32 v3;
 
-    v1 = func_ov004_02296bfc(0, 0);
-    v2 = GetMessageEntry(data_ov004_022f19d8, a1);
-    func_ov004_0229701c(v1, 0xd, 0x3c, 0xe6, 0x5e, 2, func_ov004_0227dd8c(), v2);
-    v3 = func_ov004_02281be4();
-    func_ov004_02296e84(v1, data_ov004_022af4cc[v3].mX, data_ov004_022af4cc[func_ov004_02281be4()].mY, 2, 0x209, a0);
-    func_ov004_02297188((Unkov004_02296dfc *) v1);
+    v1 = InitBgTextCanvas(0, 0);
+    v2 = GetMessageEntry(gMessages, a1);
+    DrawCanvasTextRect(v1, 0xd, 0x3c, 0xe6, 0x5e, 2, GetLanguageTextFlags(), v2);
+    v3 = GetLanguageIndex();
+    DrawCanvasText(v1, gPrintMessageTextPositions[v3].mX, gPrintMessageTextPositions[GetLanguageIndex()].mY, 2, 0x209,
+                   a0);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) v1);
 }
 
-s32 func_ov004_0227dd8c(void) {
-    return data_ov004_022af4b0[func_ov004_02281be4()];
+s32 GetLanguageTextFlags(void) {
+    return gLanguageTextFlags[GetLanguageIndex()];
 }

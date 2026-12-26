@@ -23,21 +23,21 @@
 
 char data_ov004_022b1920[5] = "WARP";
 
-struct Unkov004_022f0664 data_ov004_022f0664;
+struct Unkov004_022f0664 gExchangeResultItems;
 
 #pragma thumb on
 
-struct Unkov004_0227aca0B data_ov004_022f08b8;
-struct Unkov004_0227aca0B data_ov004_022f08c0;
-char data_ov004_022f0920[36];
+struct Unkov004_0227aca0B gMacAddress;
+struct Unkov004_0227aca0B gSelectedEntryAddress;
+char gSelectedEntryName[36];
 
-static inline u16 func_ov004_0227a5a0_inline(u16 a0) {
+static inline u16 SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(u16 a0) {
     return (u8) (a0 >> 8) | (0xff00 & (a0 << 8));
 }
 
 #pragma push
 #pragma opt_dead_assignments off
-s32 func_ov004_0227a5a0(void) {
+s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void) {
     s32 v4;
     s32 v6;
     s32 v11;
@@ -56,43 +56,43 @@ s32 func_ov004_0227a5a0(void) {
     v4 = -1;
     v2 = 0;
     v7 = 0;
-    v3 = data_ov004_022f0410.mUnk_70 * 0x30 + 0x34;
-    v1 = (struct EntrySummaryList *) func_ov004_0227cf48(1, v3);
+    v3 = gReceivedTextNonEmpty.mUnk_70 * 0x30 + 0x34;
+    v1 = (struct EntrySummaryList *) CallAllocFunctionAndClear(1, v3);
     if (v1 == 0) {
         goto L1;
     }
-    v2 = (struct EntrySummaryList *) func_ov004_0227cf48(1, v3);
+    v2 = (struct EntrySummaryList *) CallAllocFunctionAndClear(1, v3);
     if (v2 == 0) {
         goto L1;
     }
-    for (v6 = 0; v6 < 30 && data_ov004_022f0410.mUnk_10 == 0; v6++) {
-        if (func_ov004_0227cf2c() >= data_ov004_022b1860.mUnk_0c) {
+    for (v6 = 0; v6 < 30 && gReceivedTextNonEmpty.mUnk_10 == 0; v6++) {
+        if (GetTickMilliseconds() >= gFirstReplyItemBuffer.mUnk_0c) {
             break;
         }
-        if (func_ov004_02279d98(0, 0, 0, 0x30bffe) == 0) {
+        if (StartExchangeSearch(0, 0, 0, 0x30bffe) == 0) {
             v4 = -2;
             goto L1;
         }
         OS_CreateAlarm(&b0);
-        OS_SetAlarm(&b0, 0xffb10, func_ov004_0227a144, (void *) 0x13);
+        OS_SetAlarm(&b0, 0xffb10, EnqueueEvent, (void *) 0x13);
         v5 = 1;
         v4 = 0;
         do {
-            func_020779a0(0xa);
-            if (func_ov004_0227cf2c() >= data_ov004_022b1860.mUnk_0c || data_ov004_022f0410.mUnk_10 != 0) {
+            OS_Sleep(0xa);
+            if (GetTickMilliseconds() >= gFirstReplyItemBuffer.mUnk_0c || gReceivedTextNonEmpty.mUnk_10 != 0) {
                 break;
             }
-            while ((v8 = func_ov004_0227a0dc()) != 0) {
+            while ((v8 = DequeueEvent()) != 0) {
                 switch (v8) {
                     case 19:
                         v5 = 0;
                         break;
                     case 5:
-                        v8 = func_ov004_02279d54(data_ov004_022f0410.mUnk_5c, data_ov004_022f0410.mUnk_70);
+                        v8 = CopyExchangeScanRecords(gReceivedTextNonEmpty.mUnk_5c, gReceivedTextNonEmpty.mUnk_70);
                         if (v8 > v4) {
                             v4 = v8;
                             OS_CancelAlarm(&b0);
-                            OS_SetAlarm(&b0, 0xffb10, func_ov004_0227a144, (void *) 0x13);
+                            OS_SetAlarm(&b0, 0xffb10, EnqueueEvent, (void *) 0x13);
                         }
                         break;
                     case 10:
@@ -123,18 +123,18 @@ s32 func_ov004_0227a5a0(void) {
             }
         } while (v5 != 0);
         OS_CancelAlarm(&b0);
-        while (func_ov004_0227a0dc() != 0) {
+        while (DequeueEvent() != 0) {
         }
-        if (data_ov004_022f0410.mUnk_10 != 0) {
+        if (gReceivedTextNonEmpty.mUnk_10 != 0) {
             break;
         }
         v9 = 0;
-        if (v4 >= data_ov004_022f0410.mUnk_70) {
+        if (v4 >= gReceivedTextNonEmpty.mUnk_70) {
             v4 = -6;
             goto L1;
         }
         v11 = 0;
-        v10 = data_ov004_022f0410.mUnk_5c;
+        v10 = gReceivedTextNonEmpty.mUnk_5c;
         if (v4 > 0) {
             for (; v11 < v4; v11++) {
                 memcpy(v1->mEntries[v9].mSsid, v10->mSsid, 0x20);
@@ -147,37 +147,37 @@ s32 func_ov004_0227a5a0(void) {
             }
         }
         v1->mCount = v4;
-        if (data_ov004_022f0410.mUnk_38 != 1 && func_ov004_0227a3d4(v1, v2, &v7) != 0) {
+        if (gReceivedTextNonEmpty.mUnk_38 != 1 && FindEntryWithBit4NewlyCleared(v1, v2, &v7) != 0) {
             v12 = &v1->mEntries[v7];
-            data_ov004_022f0410.mUnk_18 = v7;
-            strcpy(data_ov004_022f0920, (char *) v12->mSsid);
-            __memcpy(&data_ov004_022f08c0, v12->mAddress, 6);
-            func_ov004_0227cfb0(b1, &data_ov004_022f08c0);
+            gReceivedTextNonEmpty.mUnk_18 = v7;
+            strcpy(gSelectedEntryName, (char *) v12->mSsid);
+            __memcpy(&gSelectedEntryAddress, v12->mAddress, 6);
+            FormatMacAddress(b1, &gSelectedEntryAddress);
             break;
         }
         memcpy(v2, v1, v3);
-        data_ov004_022f0410.mUnk_38 = 2;
-        func_ov004_0227d1ac();
+        gReceivedTextNonEmpty.mUnk_38 = 2;
+        CallStatusCallback();
     }
-    if (v6 >= 30 || func_ov004_0227cf2c() > data_ov004_022b1860.mUnk_0c) {
+    if (v6 >= 30 || GetTickMilliseconds() > gFirstReplyItemBuffer.mUnk_0c) {
         v4 = -3;
-    } else if (data_ov004_022f0410.mUnk_10 != 0) {
+    } else if (gReceivedTextNonEmpty.mUnk_10 != 0) {
         v4 = -8;
     } else {
         v4 = 1;
     }
 L1:
     if (v1 != 0) {
-        func_ov004_0227cf6c(v1);
+        CallFreeFunction(v1);
     }
     if (v2 != 0) {
-        func_ov004_0227cf6c(v2);
+        CallFreeFunction(v2);
     }
     return v4;
 }
 #pragma pop
 
-s32 func_ov004_0227a834(s32 a0, SOCSockAddrIn *a1, u8 *a2, void *a3, s32 a4) {
+s32 SendBytesToAddress(s32 a0, SOCSockAddrIn *a1, u8 *a2, void *a3, s32 a4) {
     void *v1;
     s32 v2;
 
@@ -189,7 +189,7 @@ s32 func_ov004_0227a834(s32 a0, SOCSockAddrIn *a1, u8 *a2, void *a3, s32 a4) {
     return v2;
 }
 
-s32 func_ov004_0227a84c(s32 a0, void *a1, s32 a2) {
+s32 SendBytesToAllOnesAddress(s32 a0, void *a1, s32 a2) {
     SOCSockAddrIn b1;
     u8 b0[4];
 
@@ -198,32 +198,32 @@ s32 func_ov004_0227a84c(s32 a0, void *a1, s32 a2) {
     b1.mAddr = -1;
     b1.mPort = 0x1e6;
     SOC_U32to4U8(SOCL_GetHostID(), b0);
-    return func_ov004_0227a834(a0, &b1, b0, a1, a2);
+    return SendBytesToAddress(a0, &b1, b0, a1, a2);
 }
 
-s32 func_ov004_0227a888(s32 a0, void *a1, void *a2, s32 a3) {
-    return func_ov004_0227a84c(a0, a2, a3);
+s32 SendBytesToAllOnesAddressWrapper(s32 a0, void *a1, void *a2, s32 a3) {
+    return SendBytesToAllOnesAddress(a0, a2, a3);
 }
 
-u8 *func_ov004_0227a894(u8 *a0, s32 *a1, s32 *a2) {
+u8 *ReadExchangePacketAndCheckSum(u8 *a0, s32 *a1, s32 *a2) {
     u32 v1;
     u8 *v2;
     u8 *v3;
 
     v1 = 0;
-    *a1 = func_ov004_0227a5a0_inline(((struct Unkov004_0227a894 *) a0)->mUnk_00);
-    *a2 = func_ov004_0227a5a0_inline(((struct Unkov004_0227a894 *) a0)->mUnk_02);
+    *a1 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(((struct Unkov004_0227a894 *) a0)->mUnk_00);
+    *a2 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(((struct Unkov004_0227a894 *) a0)->mUnk_02);
     v2 = a0 + 6 + *a2;
     for (v3 = a0; v3 < v2; v3++) {
         v1 += *v3;
     }
-    if ((u16) v1 != func_ov004_0227a5a0_inline(*(u16 *) v2)) {
+    if ((u16) v1 != SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v2)) {
         return 0;
     }
     return a0 + 6;
 }
 
-u8 *func_ov004_0227a904(u8 **a0, u8 *a1, s32 *a2, s32 *a3) {
+u8 *ReadNextItem(u8 **a0, u8 *a1, s32 *a2, s32 *a3) {
     u8 *v1;
     u16 v2;
 
@@ -231,15 +231,15 @@ u8 *func_ov004_0227a904(u8 **a0, u8 *a1, s32 *a2, s32 *a3) {
     if (v1 >= a1) {
         return 0;
     }
-    *a2 = func_ov004_0227a5a0_inline(((struct Unkov004_0227a894 *) v1)->mUnk_00);
+    *a2 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(((struct Unkov004_0227a894 *) v1)->mUnk_00);
     v2 = ((struct Unkov004_0227a894 *) v1)->mUnk_02;
     v1 += 4;
-    *a3 = func_ov004_0227a5a0_inline(v2);
+    *a3 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(v2);
     *a0 = v1 + (((*a3 + 0xb) & ~7) - 4);
     return v1;
 }
 
-u8 *func_ov004_0227a954(u8 *a0, s32 *a1, s32 *a2) {
+u8 *ReadFirstItem(u8 *a0, s32 *a1, s32 *a2) {
     u8 *v1;
     s32 v2;
     u8 *b0;
@@ -247,10 +247,10 @@ u8 *func_ov004_0227a954(u8 *a0, s32 *a1, s32 *a2) {
     v1 = a0 + 8;
     b0 = v1;
     v2 = ((struct Unkov004_0227a894 *) a0)->mUnk_00;
-    return func_ov004_0227a904(&b0, v1 + (u16) ((u8) (v2 >> 8) | (0xff00 & (v2 << 8))), a1, a2);
+    return ReadNextItem(&b0, v1 + (u16) ((u8) (v2 >> 8) | (0xff00 & (v2 << 8))), a1, a2);
 }
 
-s32 func_ov004_0227a988(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4) {
+s32 BuildExchangePacket(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4) {
     u8 *v2;
     u32 v1;
     u8 *v3;
@@ -267,9 +267,9 @@ s32 func_ov004_0227a988(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4) {
     a2[6] = 0;
     a2[7] = 0;
     v2 = a0;
-    *(u16 *) a2 = func_ov004_0227a5a0_inline(v5);
+    *(u16 *) a2 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(v5);
     if (a4 != 0) {
-        func_ov004_0227b5c8(a0 + 6, a2, a3, a4, 0x10);
+        TransformBodyWithKey(a0 + 6, a2, a3, a4, 0x10);
         a3 += 8;
     } else {
         memcpy(a0 + 6, a2, a3);
@@ -280,34 +280,34 @@ s32 func_ov004_0227a988(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4) {
     a0[3] = 0;
     a0[4] = 0;
     a0[5] = 0;
-    ((struct Unkov004_0227a894 *) a0)->mUnk_00 = func_ov004_0227a5a0_inline(a1);
-    ((struct Unkov004_0227a894 *) a0)->mUnk_02 = func_ov004_0227a5a0_inline(a3);
+    ((struct Unkov004_0227a894 *) a0)->mUnk_00 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(a1);
+    ((struct Unkov004_0227a894 *) a0)->mUnk_02 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(a3);
     v2 += 6;
     v2 += a3;
     for (v3 = a0; v3 < v2; v3++) {
         v1 += *v3;
     }
-    *(u16 *) v2 = func_ov004_0227a5a0_inline(v1);
+    *(u16 *) v2 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(v1);
     return v2 + 2 - a0;
 }
 
-u8 *func_ov004_0227aa4c(u8 *a0, s32 a1, void *a2, s32 a3) {
+u8 *AppendItem(u8 *a0, s32 a1, void *a2, s32 a3) {
     s32 v1;
 
     a0[0] = 0;
     a0[1] = 0;
     a0[2] = 0;
     a0[3] = 0;
-    ((struct Unkov004_0227a894 *) a0)->mUnk_00 = func_ov004_0227a5a0_inline(a1);
+    ((struct Unkov004_0227a894 *) a0)->mUnk_00 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(a1);
     v1 = ((a3 + 0xb) & ~7) - 4;
-    ((struct Unkov004_0227a894 *) a0)->mUnk_02 = func_ov004_0227a5a0_inline(a3);
+    ((struct Unkov004_0227a894 *) a0)->mUnk_02 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(a3);
     a0 = (u8 *) &((struct Unkov004_0227a894 *) a0)[1];
-    func_0208e2dc(a0, 0, v1);
+    memset(a0, 0, v1);
     memcpy(a0, a2, a3);
     return a0 + v1;
 }
 
-s32 func_ov004_0227aaac(u8 *a0, s32 a1, void *a2, s32 a3) {
+s32 BuildSingleItemBody(u8 *a0, s32 a1, void *a2, s32 a3) {
     s32 v1;
 
     a0[0] = 0;
@@ -318,14 +318,14 @@ s32 func_ov004_0227aaac(u8 *a0, s32 a1, void *a2, s32 a3) {
     a0[5] = 0;
     a0[6] = 0;
     a0[7] = 0;
-    v1 = func_ov004_0227aa4c(a0 + 8, a1, a2, a3) - a0;
+    v1 = AppendItem(a0 + 8, a1, a2, a3) - a0;
     ((struct Unkov004_0227a894 *) a0)->mUnk_00 = v1 - 8;
     return v1;
 }
 
 enum func_ov004_0227aad4_inline_enum { func_ov004_0227aad4_inline_enum_0, func_ov004_0227aad4_inline_enum_1 };
 
-s32 func_ov004_0227aad4(u8 *a0, s32 *a1) {
+s32 ParseAndCheckFirstExchangePacket(u8 *a0, s32 *a1) {
     s32 v1;
     s32 v2;
     s32 v10;
@@ -338,7 +338,7 @@ s32 func_ov004_0227aad4(u8 *a0, s32 *a1) {
     s32 v8;
     enum func_ov004_0227aad4_inline_enum v9;
 
-    v3 = func_ov004_0227a894(a0, &v1, &v2);
+    v3 = ReadExchangePacketAndCheckSum(a0, &v1, &v2);
     v6 = 0;
     v8 = 0;
     v4 = v3;
@@ -351,16 +351,16 @@ s32 func_ov004_0227aad4(u8 *a0, s32 *a1) {
     }
     v9 = (enum func_ov004_0227aad4_inline_enum) v2;
     v4 = v3 + 8;
-    while ((v5 = func_ov004_0227a904(&v4, v3 + v9, &v10, &v11)) != 0) {
+    while ((v5 = ReadNextItem(&v4, v3 + v9, &v10, &v11)) != 0) {
         switch (v10) {
             case 1:
-                v6 = func_ov004_0227a5a0_inline(*(u16 *) v5);
+                v6 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v5);
                 break;
             case 2:
-                v7 = func_ov004_0227a5a0_inline(*(u16 *) v5);
+                v7 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v5);
                 break;
             case 5:
-                v8 = func_ov004_0227a5a0_inline(*(u16 *) v5);
+                v8 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v5);
                 break;
         }
     }
@@ -375,12 +375,12 @@ s32 func_ov004_0227aad4(u8 *a0, s32 *a1) {
     return 1;
 }
 
-s32 func_ov004_0227aba8(u8 *a0, s32 a1, u8 *a2, void *a3) {
+s32 ReadExchangePacketPayloadOfKind(u8 *a0, s32 a1, u8 *a2, void *a3) {
     s32 v1;
     s32 v2;
     u8 *v3;
 
-    v3 = func_ov004_0227a894(a0, &v1, &v2);
+    v3 = ReadExchangePacketAndCheckSum(a0, &v1, &v2);
     if (v3 == 0) {
         return 0;
     }
@@ -388,7 +388,7 @@ s32 func_ov004_0227aba8(u8 *a0, s32 a1, u8 *a2, void *a3) {
         return 0;
     }
     if (a3 != 0) {
-        func_ov004_0227b780(a2, v3, v2, a3, 0x10);
+        TransformBodyReversedWithKey(a2, v3, v2, a3, 0x10);
         v2 -= 8;
     } else {
         memcpy(a2, v3, v2);
@@ -396,29 +396,29 @@ s32 func_ov004_0227aba8(u8 *a0, s32 a1, u8 *a2, void *a3) {
     return v2;
 }
 
-s32 func_ov004_0227abf8(u8 *a0) {
+s32 BuildFirstReplyPacket(u8 *a0) {
     u16 b4 = 0x100;
     u8 b6[7] = {6, 0, 1, 2, 3, 4, 5};
     u8 *v1;
 
-    v1 = func_ov004_0227aa4c(data_ov004_022b1860.mUnk_00, 1, &b4, 2);
-    v1 = func_ov004_0227aa4c(v1, 2, &b4, 2);
-    if (data_ov004_022f0410.mUnk_50 != 0) {
-        v1 = func_ov004_0227aa4c(v1, 5, &b4, 2);
+    v1 = AppendItem(gFirstReplyItemBuffer.mUnk_00, 1, &b4, 2);
+    v1 = AppendItem(v1, 2, &b4, 2);
+    if (gReceivedTextNonEmpty.mUnk_50 != 0) {
+        v1 = AppendItem(v1, 5, &b4, 2);
     }
-    v1 = func_ov004_0227aa4c(v1, 3, b6, 7);
-    if (data_ov004_022f0410.mUnk_50 != 0) {
-        v1 = func_ov004_0227aa4c(v1, 4, &data_ov004_022f08b8, 6);
+    v1 = AppendItem(v1, 3, b6, 7);
+    if (gReceivedTextNonEmpty.mUnk_50 != 0) {
+        v1 = AppendItem(v1, 4, &gMacAddress, 6);
     }
-    return func_ov004_0227a988(a0, 2, data_ov004_022f0944, v1 - data_ov004_022b1860.mUnk_00 + 8, 0);
+    return BuildExchangePacket(a0, 2, gBodyBuffer, v1 - gFirstReplyItemBuffer.mUnk_00 + 8, 0);
 }
 
-s32 func_ov004_0227ac94(void *a0) {
+s32 GetMacAddress(void *a0) {
     OS_GetMacAddress(a0);
     return 1;
 }
 
-s32 func_ov004_0227aca0(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1) {
+s32 StoreMacAddressAndBuildKey(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1) {
     struct Unkov004_0227aca0B b1;
     struct Unkov004_0227aca0B b0;
     char b3[0x20];
@@ -426,10 +426,10 @@ s32 func_ov004_0227aca0(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1) {
     struct Unkov004_0227aca0B *v1;
 
     __memcpy(&a0->mUnk_0c, &data_ov004_022b1920, 4);
-    __memcpy(&b1, &data_ov004_022f08c0, 6);
+    __memcpy(&b1, &gSelectedEntryAddress, 6);
     b1.mUnk_00[0] &= 0xfd;
-    func_ov004_0227ac94(&b0);
-    __memcpy(&data_ov004_022f08b8, &b0, 6);
+    GetMacAddress(&b0);
+    __memcpy(&gMacAddress, &b0, 6);
     if (memcmp(b1.mUnk_00, b0.mUnk_00, 6) <= 0) {
         __memcpy(&a0->mUnk_00, &b0, 6);
         v1 = &b1;
@@ -438,14 +438,14 @@ s32 func_ov004_0227aca0(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1) {
         v1 = &b0;
     }
     __memcpy(&a0->mUnk_06, v1, 6);
-    if (data_ov004_022b1860.mUnk_04 != 0) {
-        func_ov004_0227cfb0(b3, &b0);
-        func_ov004_0227cfb0(b2, &b1);
+    if (gFirstReplyItemBuffer.mUnk_04 != 0) {
+        FormatMacAddress(b3, &b0);
+        FormatMacAddress(b2, &b1);
     }
     return 1;
 }
 
-s32 func_ov004_0227ad9c(u8 *a0) {
+s32 ParseExchangeResultPacketItems(u8 *a0) {
     s32 v1;
     u8 *v2;
     s32 v3;
@@ -459,22 +459,23 @@ s32 func_ov004_0227ad9c(u8 *a0) {
     v2 = a0 + 8;
     v4 = v2;
     v1 = 0;
-    v3 = func_ov004_0227a5a0_inline(((struct Unkov004_0227a894 *) a0)->mUnk_00);
-    while ((v5 = func_ov004_0227a904(&v4, v2 + v3, &v6, &v7)) != 0) {
+    v3 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(((struct Unkov004_0227a894 *) a0)->mUnk_00);
+    while ((v5 = ReadNextItem(&v4, v2 + v3, &v6, &v7)) != 0) {
         switch (v6) {
             case 0x201:
-                __builtin__clear(data_ov004_022f0664.mUnk_100, 0x20);
-                memcpy(data_ov004_022f0664.mUnk_100, v5, v7);
+                __builtin__clear(gExchangeResultItems.mUnk_100, 0x20);
+                memcpy(gExchangeResultItems.mUnk_100, v5, v7);
                 v1 = 1;
                 break;
             case 0x202:
-                data_ov004_022f0790.mUnk_00 = func_ov004_0227a5a0_inline(*(u16 *) v5);
+                data_ov004_022f0790.mUnk_00 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v5);
                 break;
             case 0x203: {
                 u16 v9 = *(u16 *) v5;
 
                 for (v8 = 0; v8 < 4; v8++) {
-                    data_ov004_022f0664.mUnk_12c.mUnk_30[v8].mUnk_00 = func_ov004_0227a5a0_inline(v9);
+                    gExchangeResultItems.mUnk_12c.mUnk_30[v8].mUnk_00 =
+                        SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(v9);
                 }
                 break;
             }
@@ -482,37 +483,38 @@ s32 func_ov004_0227ad9c(u8 *a0) {
                 u16 v9 = *(u16 *) v5;
 
                 for (v8 = 0; v8 < 4; v8++) {
-                    data_ov004_022f0664.mUnk_12c.mUnk_30[v8].mUnk_04 = func_ov004_0227a5a0_inline(v9);
+                    gExchangeResultItems.mUnk_12c.mUnk_30[v8].mUnk_04 =
+                        SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(v9);
                 }
                 break;
             }
             case 0x205:
-                data_ov004_022f0790.mUnk_04 = func_ov004_0227a5a0_inline(*(u16 *) v5);
+                data_ov004_022f0790.mUnk_04 = SearchEntriesAndStoreEntryWithBit4NewlyCleared_inline(*(u16 *) v5);
                 break;
             case 0x206:
             case 0x207:
             case 0x208:
             case 0x209:
-                func_0208e2dc(data_ov004_022f0790.mUnk_30[v6 - 0x206].mUnk_08, 0, 0x20);
+                memset(data_ov004_022f0790.mUnk_30[v6 - 0x206].mUnk_08, 0, 0x20);
                 if (data_ov004_022f0790.mUnk_30[0].mUnk_00 == 1) {
                     v11 = data_ov004_022f0790.mUnk_30[v6 - 0x206].mUnk_08;
                     for (v8 = 0; v8 < v7; v8++) {
-                        v11 += func_ov004_0227cf7c(v11, *(s8 *) v5++);
+                        v11 += FormatByteAsHex(v11, *(s8 *) v5++);
                     }
                 } else {
                     memcpy(data_ov004_022f0790.mUnk_30[v6 - 0x206].mUnk_08, v5, v7);
                 }
                 break;
             case 0x20a:
-                __builtin__clear(&data_ov004_022f0664.mUnk_1fc, 0x48);
-                memcpy(&data_ov004_022f0664.mUnk_1fc, v5, v7);
+                __builtin__clear(&gExchangeResultItems.mUnk_1fc, 0x48);
+                memcpy(&gExchangeResultItems.mUnk_1fc, v5, v7);
                 break;
         }
     }
     return v1;
 }
 
-s32 func_ov004_0227af70(u8 *a0, char *a1, s32 a2) {
+s32 ParseHexText(u8 *a0, char *a1, s32 a2) {
     s32 v3;
     s32 v1;
     s32 v2;
@@ -563,12 +565,12 @@ s32 func_ov004_0227af70(u8 *a0, char *a1, s32 a2) {
     return 1;
 }
 
-s32 func_ov004_0227b024(void) {
+s32 FillExchangeResultFromItems(void) {
     s32 v1;
     s32 v2;
 
     v1 = 1;
-    strcpy(data_ov004_022f057c.mText, (char *) data_ov004_022f0664.mUnk_100);
+    strcpy(gExchangeResult.mText, (char *) gExchangeResultItems.mUnk_100);
     switch (data_ov004_022f0790.mUnk_00) {
         case 0:
             data_ov004_022f0590.mUnk_0c = 0;
@@ -590,30 +592,30 @@ s32 func_ov004_0227b024(void) {
                         break;
                     case 5:
                         data_ov004_022f0590.mUnk_0c = 1;
-                        *(struct Unkov004_0227b024 *) data_ov004_022f057c.mValueBytes[v2] =
+                        *(struct Unkov004_0227b024 *) gExchangeResult.mValueBytes[v2] =
                             *(struct Unkov004_0227b024 *) v3;
                         break;
                     case 10:
                         data_ov004_022f0590.mUnk_0c = 1;
-                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 10);
+                        ParseHexText(gExchangeResult.mValueBytes[v2], v3, 10);
                         break;
                     case 13:
                         data_ov004_022f0590.mUnk_0c = 2;
-                        *(struct Unkov004_0227b024B *) data_ov004_022f057c.mValueBytes[v2] =
+                        *(struct Unkov004_0227b024B *) gExchangeResult.mValueBytes[v2] =
                             *(struct Unkov004_0227b024B *) v3;
                         break;
                     case 26:
                         data_ov004_022f0590.mUnk_0c = 2;
-                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 26);
+                        ParseHexText(gExchangeResult.mValueBytes[v2], v3, 26);
                         break;
                     case 16:
                         data_ov004_022f0590.mUnk_0c = 3;
-                        *(struct Unkov004_0227b024C *) data_ov004_022f057c.mValueBytes[v2] =
+                        *(struct Unkov004_0227b024C *) gExchangeResult.mValueBytes[v2] =
                             *(struct Unkov004_0227b024C *) v3;
                         break;
                     case 32:
                         data_ov004_022f0590.mUnk_0c = 3;
-                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 32);
+                        ParseHexText(gExchangeResult.mValueBytes[v2], v3, 32);
                         break;
                     default:
                         v1 = -7;
@@ -623,11 +625,11 @@ s32 func_ov004_0227b024(void) {
             break;
         case 2:
             data_ov004_022f0590.mUnk_0c = 4;
-            __memcpy(&data_ov004_022f057c.mItem20aWords, &data_ov004_022f0664.mUnk_1fc, 0x40);
+            __memcpy(&gExchangeResult.mItem20aWords, &gExchangeResultItems.mUnk_1fc, 0x40);
             break;
         case 3:
             data_ov004_022f0590.mUnk_0c = 5;
-            __memcpy(&data_ov004_022f057c.mItem20aWords, &data_ov004_022f0664.mUnk_1fc, 0x40);
+            __memcpy(&gExchangeResult.mItem20aWords, &gExchangeResultItems.mUnk_1fc, 0x40);
             break;
         default:
             v1 = -7;
@@ -638,5 +640,5 @@ s32 func_ov004_0227b024(void) {
 
 #pragma thumb off
 
-ExchangeResult data_ov004_022f057c;
-u8 data_ov004_022f0944[8];
+ExchangeResult gExchangeResult;
+u8 gBodyBuffer[8];

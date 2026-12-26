@@ -3,9 +3,9 @@
 #include "code_02068b4c.h"
 #include "code_0206e778.h"
 
-s32 func_0206e4e4(NNSSndHeap *a0);
+s32 NNS_SndHeapClear(NNSSndHeap *a0);
 
-s32 func_0206e654(NNSSndHeap *a0, s32 a1) {
+s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1) {
     s32 (*v4)(...);
     NNSSndHeapSection *v3;
     s32 v2;
@@ -14,7 +14,7 @@ s32 func_0206e654(NNSSndHeap *a0, s32 a1) {
     v1 = 0;
     v2 = 0;
     if (a1 == 0) {
-        return func_0206e4e4(a0);
+        return NNS_SndHeapClear(a0);
     }
     while (a1 < a0->mSectionList.mCount) {
         v3 = NNS_FndGetPrevListObject(&a0->mSectionList, 0);

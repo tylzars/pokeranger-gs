@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0229f438(SOCLSocket *a0);
+s32 SOCL_Close(SOCLSocket *a0);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@
 #include "code_020788a0.h"
 #include "code_02068e10.h"
 
-static inline void func_ov004_02270170_inline(struct Http *a0) {
+static inline void DWCi_Auth_Thread_inline(struct Http *a0) {
     if (a0->mThread.mId != 0) {
         OS_JoinThread(&a0->mThread);
     }
@@ -18,8 +18,8 @@ static inline void func_ov004_02270170_inline(struct Http *a0) {
 extern "C" {
 #endif
 
-void func_ov004_02270170(void *a0);
-s32 func_ov004_02270424(void);
+void DWCi_Auth_Thread(void *a0);
+s32 ParseAuthHttpResult(void);
 
 #ifdef __cplusplus
 }

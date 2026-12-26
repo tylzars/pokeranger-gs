@@ -6,62 +6,62 @@
 #include "wifi_id_and_backup_check.h"
 #include "code_0226fc98.h"
 
-s32 func_ov004_022705fc(void);
-BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
-s32 func_ov004_0227205c(struct Http *a0, s32 a1);
-void func_ov004_02270a68(s32 a0);
-s32 func_ov004_02270060(s32 a0);
-void func_ov004_02271884(struct Http *a0);
+s32 DWCi_Auth_FillResult(void);
+BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
+s32 DWC_Http_ParseResult(struct Http *a0, s32 a1);
+void DWCi_Auth_SetError(s32 a0);
+s32 DWCi_Auth_Start(s32 a0);
+void ReleaseHttp(struct Http *a0);
 
-void func_ov004_02270170(void *a0) {
+void DWCi_Auth_Thread(void *a0) {
     s32 n = 0;
     s32 x;
     s32 r;
     OSTick t;
 
     while (1) {
-        func_ov004_02270170_inline(data_ov004_022ef364.mAuth->mHttp);
+        DWCi_Auth_Thread_inline(data_ov004_022ef364.mAuth->mHttp);
         if (data_ov004_022ef364.mAuth->mHttp->mResult != 8) {
             data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
             r = data_ov004_022ef364.mAuth->mHttp->mResult;
             if (r == 7) {
-                func_ov004_02270a68(20);
+                DWCi_Auth_SetError(20);
                 return;
             }
             if (n > 2) {
                 if (r == 2) {
-                    func_ov004_02270a68(9);
+                    DWCi_Auth_SetError(9);
                     return;
                 }
                 if (r == 3) {
-                    func_ov004_02270a68(11);
+                    DWCi_Auth_SetError(11);
                     return;
                 }
-                func_ov004_02270a68(13);
+                DWCi_Auth_SetError(13);
                 return;
             }
             x = 1;
             n++;
         } else {
-            r = func_ov004_02270424();
+            r = ParseAuthHttpResult();
             switch (r) {
                 case 21:
-                    func_ov004_02270a68(21);
+                    DWCi_Auth_SetError(21);
                     return;
                 case 16:
                     if (n > 2) {
-                        func_ov004_02270a68(16);
+                        DWCi_Auth_SetError(16);
                         return;
                     }
                     x = 0;
                     n++;
                     break;
                 case 17:
-                    func_ov004_02270a68(r);
+                    DWCi_Auth_SetError(r);
                     return;
                 default:
                     if (n >= 2) {
-                        func_ov004_02270a68(r);
+                        DWCi_Auth_SetError(r);
                         return;
                     }
                     x = 1;
@@ -75,15 +75,15 @@ void func_ov004_02270170(void *a0) {
             if (data_ov004_022ef364.mAuth->mAbort == 1) {
                 data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
                 OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
-                func_ov004_02270a68(20);
+                DWCi_Auth_SetError(20);
                 return;
             }
             OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
-            func_020779a0(5000);
+            OS_Sleep(5000);
         }
-        func_ov004_02271884(data_ov004_022ef364.mAuth->mHttp);
+        ReleaseHttp(data_ov004_022ef364.mAuth->mHttp);
         OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
-        data_ov004_022ef364.mAuth->mError = func_ov004_02270060(x);
+        data_ov004_022ef364.mAuth->mError = DWCi_Auth_Start(x);
         if (data_ov004_022ef364.mAuth->mError != 0) {
             data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
             OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
@@ -93,16 +93,16 @@ void func_ov004_02270170(void *a0) {
     }
 }
 
-s32 func_ov004_02270424(void) {
+s32 ParseAuthHttpResult(void) {
     void *(*f)(char *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mAlloc;
     void (*g)(char *, void *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mFree;
     void *p;
 
-    if (func_ov004_0227205c(data_ov004_022ef364.mAuth->mHttp, 0) != 1) {
+    if (DWC_Http_ParseResult(data_ov004_022ef364.mAuth->mHttp, 0) != 1) {
         data_ov004_022ef364.mAuth->mReturncode = 0x4e84;
         return 14;
     }
-    if (func_ov004_022705fc() != 0) {
+    if (DWCi_Auth_FillResult() != 0) {
         return 14;
     }
     if (data_ov004_022ef364.mAuth->mReturncode < 0x4e84) {
@@ -123,7 +123,7 @@ s32 func_ov004_02270424(void) {
     } else {
         switch (data_ov004_022ef364.mAuth->mReturncode) {
             case 0x4e88:
-                func_ov004_022756e0(&data_ov004_022ef364.mWiFiInfo);
+                DWCi_AUTH_RemakeWiFiID(&data_ov004_022ef364.mWiFiInfo);
                 data_ov004_022ef364.mAuth->mReturncode = 0x4e88;
                 return 16;
             case 0x4e8c:

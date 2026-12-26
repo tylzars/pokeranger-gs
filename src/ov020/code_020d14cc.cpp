@@ -15,7 +15,7 @@
 s32 CNameEntryScene::func_ov020_020d14cc() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
-    UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();
+    UnkStruct_020aa0f4 *p = gChapterProgress.func_0200148c();
 
     if (p->func_ov016_020d0b0c_inline(1) && mUnk_23f0 == -1) {
         func_ov020_020d1918(mUnk_23a8 + 12);
@@ -117,7 +117,7 @@ s32 CNameEntryScene::func_ov020_020d17f4() {
     s32 v1;
     s32 v2;
 
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     v1 = mUnk_23a8;
     v2 = mUnk_14.func_0201692c(1);
     if (v2 >= 0xc && v2 < 0x4c) {

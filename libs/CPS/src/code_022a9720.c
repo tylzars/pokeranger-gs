@@ -4,12 +4,12 @@
 #include "code_022a8ee4.h"
 
 u64 func_ov004_022a96e0(u16 *a0);
-void *func_0208e290(void *dst, const void *src, u32 count);
+void *memmove(void *dst, const void *src, u32 count);
 u64 func_ov004_022a9704(u16 *a0);
 u64 func_ov004_022a96d4(u16 *a0);
 u64 func_ov004_022a96f0(u16 *a0);
 
-void func_ov004_022a9720(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
+void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
     s32 a;
     s32 b;
     s32 i;
@@ -36,7 +36,7 @@ void func_ov004_022a9720(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remain
                 d = func_ov004_022a96d4(divisor + b - 1);
             }
             for (; i < digitCount; i++) {
-                func_0208e290(q + 1, q, (digitCount * 2 - 1) * 2);
+                memmove(q + 1, q, (digitCount * 2 - 1) * 2);
                 t = func_ov004_022a9704(r + b) / d;
                 if (t > 0xffff) {
                     t = 0xffff;

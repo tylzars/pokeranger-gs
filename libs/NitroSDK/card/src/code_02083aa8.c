@@ -7,14 +7,14 @@
 #include "code_02076f40.h"
 #include "code_02083370.h"
 
-s32 func_02083aa8(void) {
+s32 GetBackupPageSize(void) {
     return gAccessState.mCmd->mAddrWidth;
 }
 
-s32 _Z13func_02000b9cPKv();
-s32 func_02083410();
+s32 _Z15OSi_ReferSymbolPKv();
+s32 CARDi_IdentifyBackupCore();
 
-s32 func_02083abc(s32 a0) {
+s32 CARD_IdentifyBackup(s32 a0) {
     s32 v5;
     CARDiCommon *v1;
     s32 v4;
@@ -22,11 +22,11 @@ s32 func_02083abc(s32 a0) {
     s32 (*v3)();
 
     v1 = &gAccessState;
-    _Z13func_02000b9cPKv(0x2000bc4);
+    _Z15OSi_ReferSymbolPKv(0x2000bc4);
     if (a0 == 0) {
-        func_020793c0();
+        OS_Terminate();
     }
-    func_020832fc();
+    CARD_CheckEnabled();
     v2 = OS_DisableInterrupts();
     while ((v1->mFlag & 4) != 0) {
         OS_SleepThread(&v1->mBusyQ);
@@ -35,7 +35,7 @@ s32 func_02083abc(s32 a0) {
     v1->mCallback = 0;
     v1->mCallbackArg = 0;
     OS_RestoreInterrupts(v2);
-    func_02083410(a0);
+    CARDi_IdentifyBackupCore(a0);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrentThread;
     CARDi_Request(v1, 2, 1);
     v1->mCmd->mUnk_0c = 0;
@@ -57,10 +57,10 @@ s32 func_02083abc(s32 a0) {
     return v1->mCmd->mResult == 0;
 }
 
-s32 func_02083bf4(void) {
-    return func_02083324();
+s32 CARD_WaitBackupAsync(void) {
+    return CARDi_WaitAsync();
 }
 
-s32 func_02083c00(void) {
+s32 CARD_TryWaitBackupAsync(void) {
     return CARDi_TryWaitAsync();
 }

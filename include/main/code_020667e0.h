@@ -27,14 +27,14 @@ struct MulFixedArgs {
 
 extern u8 data_020a97f0[];
 
-s32 func_020667e0(void *a0, struct Unk02021700B *a1, void *a2);
-s32 func_02066db4(struct Unk02066778 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02066e08(u8 *a0, struct Unk02021700B *a1, void *a2, s32 a3);
-s32 func_020673e0(void);
-s32 func_020673e8(s32 *a0, s32 a1, s32 a2, s32 a3);
+s32 StartNamedFunction(void *a0, struct Unk02021700B *a1, void *a2);
+s32 RunFunction(struct Unk02066778 *a0, s32 a1, s32 a2, s32 a3);
+s32 RunNamedFunction(u8 *a0, struct Unk02021700B *a1, void *a2, s32 a3);
+s32 NopSyscall0(void);
+s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02067404(struct MulFixedArgs *a0);
-s32 func_0206741c(struct ScriptPrintArgs *a0);
-s32 func_02067434(struct MulFixedArgs *a0);
-void func_02067454(struct MulFixedArgs *a0);
-s32 func_02067468(s32 *a0);
-s32 func_0206748c(s32 *a0);
+s32 PrintTwinSyscall(struct ScriptPrintArgs *a0);
+s32 MulFixedSyscall(struct MulFixedArgs *a0);
+void DivFixedSyscall(struct MulFixedArgs *a0);
+s32 SinSyscall(s32 *a0);
+s32 CosSyscall(s32 *a0);

@@ -2,10 +2,10 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 
-s32 func_ov004_022a5a44(struct HttpsState *a0, struct CPSCaInfo *a1);
-CPSCaInfo *func_ov004_022a53cc(HttpsState *a0, const char *a1);
+s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
+CPSCaInfo *FindAuthorityByName(HttpsState *a0, const char *a1);
 
-s32 func_ov004_022a5bec(HttpsState *a0) {
+s32 ComputeParsedItemCheckFlags(HttpsState *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -37,9 +37,9 @@ s32 func_ov004_022a5bec(HttpsState *a0) {
         default:
             return v2 | 3;
     }
-    v6 = func_ov004_022a53cc(a0, a0->mAuthorityName);
+    v6 = FindAuthorityByName(a0, a0->mAuthorityName);
     if (v6 == 0) {
         return v2 | 1;
     }
-    return v2 | func_ov004_022a5a44(a0, v6);
+    return v2 | CheckTransformedBytesHoldPaddedDigest(a0, v6);
 }

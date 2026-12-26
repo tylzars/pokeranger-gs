@@ -398,7 +398,7 @@ s32 func_ov003_020e4db0(Unkov003_0211e230_32 *a0) {
     if (v1 == 0) {
         return -1;
     }
-    v7 = MATH_Rand16_i(&data_020c20bc, v1);
+    v7 = MATH_Rand16_i(&gRandContext, v1);
     return sp0[v7];
 }
 
@@ -422,7 +422,7 @@ s32 func_ov003_020e4e3c(Unkov003_0211e230_32 *a0) {
     if (v1 == 0) {
         return -1;
     }
-    v7 = MATH_Rand16_i(&data_020c20bc, v1);
+    v7 = MATH_Rand16_i(&gRandContext, v1);
     return sp0[v7];
 }
 

@@ -10,7 +10,7 @@ void SND_SetPlayerVolume(int playerNo, int volume);
 void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
 void NNSi_SndFaderInit(NNSSndFader *fader);
 void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-s32 func_0206e4e4(NNSSndHeap *a0);
+s32 NNS_SndHeapClear(NNSSndHeap *a0);
 extern NNSSndPlayer sPlayer[32];
 void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority);
 void SND_PrepareSeq(int playerNo, const void *base, u32 offset, const void *bank);
@@ -59,7 +59,7 @@ void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
     NNS_FndRemoveListObject(&g->mHeapList, p);
     p->mPlayer = seq;
     seq->mHeap = p;
-    func_0206e4e4(p->mHeap);
+    NNS_SndHeapClear(p->mHeap);
     return p->mHeap;
 }
 

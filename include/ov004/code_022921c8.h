@@ -36,7 +36,7 @@ int GetMessageBoxResult(void);
 extern "C" {
 #endif
 
-BOOL func_ov004_0229254c(void);
+BOOL IsMessageBoxOpen(void);
 
 #ifdef __cplusplus
 }
@@ -79,13 +79,13 @@ typedef struct MessageBoxButtonOrder {
 extern "C" {
 #endif
 
-extern const struct MessageBoxButtonOrder data_ov004_022afe42[];
-extern const struct MessageBoxKeyResult data_ov004_022afe4c[];
-extern const u16 data_ov004_022afe60[][2];
-extern const struct MessageBoxButtonLayout data_ov004_022afebc[];
+extern const struct MessageBoxButtonOrder gMessageBoxButtonSlots[];
+extern const struct MessageBoxKeyResult gMessageBoxKeyResults[];
+extern const u16 gMessageBoxButtonSizes[][2];
+extern const struct MessageBoxButtonLayout gMessageBoxButtonPositions[];
 
 void AdvanceMessageBoxSlideIn(TaskEntry *a0, void *a1);
-void func_ov004_0229269c(TaskEntry *a0, void *a1);
+void AdvanceMessageBoxInput(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }
@@ -109,8 +109,8 @@ extern "C" {
 
 void PlaceMessageBox(s32 a0);
 
-extern const u16 data_ov004_022afe8c[][2];
-extern const u16 data_ov004_022afea4[][2];
+extern const u16 gMessageBoxPositions[][2];
+extern const u16 gMessageBoxSizes[][2];
 
 #ifdef __cplusplus
 }
@@ -130,7 +130,7 @@ void ClipOamRangeAboveY(OamRange *range, s32 minY);
 extern "C" {
 #endif
 
-void func_ov004_02292a98(s32 a0);
+void ShowMessageBoxButtonPressed(s32 a0);
 
 #ifdef __cplusplus
 }

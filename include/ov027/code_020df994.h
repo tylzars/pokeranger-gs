@@ -258,7 +258,7 @@ static inline const u32 &func_ov027_020e02bc_inline(const u32 &a, const u32 &b) 
 static inline s32 **func_ov027_020e0ce8_inline2(s32 *const *a, s32 *const *b, s32 **c) {
     s32 d = b - a;
 
-    func_0208e290(c, a, d * 4);
+    memmove(c, a, d * 4);
     return c + d;
 }
 
@@ -270,7 +270,7 @@ static inline s32 **func_ov027_020e0b54_inline(s32 *const *a, s32 *const *b, s32
     s32 d = b - a;
 
     c -= d;
-    func_0208e290(c, a, d * 4);
+    memmove(c, a, d * 4);
     return c;
 }
 

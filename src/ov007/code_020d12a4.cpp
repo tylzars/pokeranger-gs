@@ -52,12 +52,12 @@ s32 CSignScene::func_ov007_020d12a4() {
     s32 v9;
     CActor *v10;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     v2 = &data_020b617c;
     if (mUnk_5900 == 1) {
         v3 = mUnk_591c;
         if (v3 != 1 && v3 != 2 && v3 != 5) {
-            if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0) {
+            if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0) {
                 mUnk_5a44 = 1;
                 v4 = mUnk_5a40;
                 v4->func_v5(1 << mUnk_5a44, 0);
@@ -115,7 +115,7 @@ s32 CSignScene::func_ov007_020d12a4() {
 void CSignScene::func_ov007_020d1554() {
     UnkStruct_0201fd68 *a = (UnkStruct_0201fd68 *) &mUnk_10;
 
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     UnkStruct_020b617c *d = &data_020b617c;
     if (mUnk_5900 != 1) {
         return;

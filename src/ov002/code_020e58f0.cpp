@@ -55,7 +55,7 @@ static inline Unk020bd32cA *func_ov002_020e58f0_inline5(Unk020bd32c *a) {
 
 void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_0201c520 *p = &data_020b4da4;
-    CTouchPanel *t = data_020aa19c.func_02001d9c();
+    CTouchPanel *t = gGameData.func_02001d9c();
 
     switch (mUnk_08) {
         case 0:
@@ -228,7 +228,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 17;
             return;
         case 17: {
-            if (data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(2)) {
+            if (gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(2)) {
                 data_020b617c.func_0202208c(3);
                 mUnk_14->func_v5(2, 0);
                 mUnk_08 = 27;

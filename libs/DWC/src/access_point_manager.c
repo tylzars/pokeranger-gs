@@ -4,12 +4,12 @@
 
 u32 DWCi_AC_GetResult(void);
 u8 DWCi_AC_Error(void);
-s32 func_ov004_0226cac4(void);
+s32 CheckDuplicate(void);
 u32 DWCi_AC_ConnectTest(void);
 u32 DWCi_AC_ConnectAP(void);
 u32 DWCi_AC_SearchAP(void);
 void DWCi_AC_SetPhase(u8 phase);
-void func_ov004_0226ca8c(void);
+void FreeDisused(void);
 u32 DWCi_AC_ConnectRetryAP(void);
 u8 DWCi_AC_Start(void);
 
@@ -18,7 +18,7 @@ s32 DWC_AC_Process(void) {
     u32 interruptState;
     s32 duplicateResult;
 
-    phase = ((u8(*)()) func_ov004_0226c980)();
+    phase = ((u8(*)()) DWCi_AC_GetPhase)();
     if (phase == AC_PHASE_START) {
         phase = DWCi_AC_Start();
     } else if (phase < AC_PHASE_CONNECT_START) {
@@ -37,12 +37,12 @@ s32 DWC_AC_Process(void) {
     }
     DWCi_AC_SetPhase(phase);
     if (phase == AC_PHASE_COMPLETE) {
-        duplicateResult = func_ov004_0226cac4();
-        func_ov004_0226ca8c();
+        duplicateResult = CheckDuplicate();
+        FreeDisused();
         return duplicateResult;
     }
     if (phase == AC_PHASE_END) {
-        func_ov004_0226ca8c();
+        FreeDisused();
         return -1;
     }
     return 0;
@@ -51,7 +51,7 @@ s32 DWC_AC_Process(void) {
 u32 DWC_AC_GetStatus(void) {
     u32 phase;
 
-    phase = func_ov004_0226c980();
+    phase = DWCi_AC_GetPhase();
     if (phase <= AC_PHASE_START) {
         return 0;
     }

@@ -15,13 +15,13 @@ struct Unkov004_0226c740Z {
     /* 08 */ u8 mUnk_08;
 };
 
-void *func_ov004_0226c8c8(u32 name);
+void *DWCi_AC_GetMemPtr(u32 name);
 
 void func_ov004_0226c740(s32 a0, s32 a1, s32 a2) {
     struct Unkov004_0226c740Z *v1;
     s32 v2;
 
-    v1 = func_ov004_0226c8c8(1);
+    v1 = DWCi_AC_GetMemPtr(1);
     if (!v1) {
         return;
     }
@@ -42,7 +42,7 @@ struct Unkov004_0226c7a4Z {
     /* 08 */ u8 mUnk_08;
 };
 
-void func_ov004_0226c7a4(void) {
+void DWCi_AC_FreeAll(void) {
     struct Unkov004_0226c7a4Z *v1;
     struct Unkov004_0226c7a4Z *v2;
     struct Unkov004_0226c7a4Z *v3;
@@ -50,27 +50,27 @@ void func_ov004_0226c7a4(void) {
     struct Unkov004_0226c7a4Z *v5;
     s32 v6;
 
-    v1 = ((struct Unkov004_0226c7a4Z * (*) ()) func_ov004_0226c8c8)(1);
+    v1 = ((struct Unkov004_0226c7a4Z * (*) ()) DWCi_AC_GetMemPtr)(1);
     if (!v1) {
         return;
     }
     if ((v1->mUnk_08 & 0x10) != 0) {
-        v2 = ((struct Unkov004_0226c7a4Z * (*) ()) func_ov004_0226c8c8)(0x10);
+        v2 = ((struct Unkov004_0226c7a4Z * (*) ()) DWCi_AC_GetMemPtr)(0x10);
         v1->mUnk_08 = v1->mUnk_08 & ~0x10;
         v1->mUnk_04(0x10, v2, 0xd18);
     }
     if ((v1->mUnk_08 & 8) != 0) {
-        v3 = ((struct Unkov004_0226c7a4Z * (*) ()) func_ov004_0226c8c8)(8);
+        v3 = ((struct Unkov004_0226c7a4Z * (*) ()) DWCi_AC_GetMemPtr)(8);
         v1->mUnk_08 = v1->mUnk_08 & ~8;
         v1->mUnk_04(8, v3, 0xc);
     }
     if ((v1->mUnk_08 & 4) != 0) {
-        v4 = ((struct Unkov004_0226c7a4Z * (*) ()) func_ov004_0226c8c8)(4);
+        v4 = ((struct Unkov004_0226c7a4Z * (*) ()) DWCi_AC_GetMemPtr)(4);
         v1->mUnk_08 = v1->mUnk_08 & ~4;
         v1->mUnk_04(4, v4, 0x58);
     }
     if ((v1->mUnk_08 & 2) != 0) {
-        v5 = ((struct Unkov004_0226c7a4Z * (*) ()) func_ov004_0226c8c8)(2);
+        v5 = ((struct Unkov004_0226c7a4Z * (*) ()) DWCi_AC_GetMemPtr)(2);
         v1->mUnk_08 = v1->mUnk_08 & ~2;
         v1->mUnk_04(2, v5, 0x2300);
     }
@@ -83,7 +83,7 @@ void func_ov004_0226c7a4(void) {
     (*(struct Unkov004_022ef340_4 *) &data_ov004_022ef340).mUnk_0c = 0;
 }
 
-void *func_ov004_0226c8c8(u32 name) {
+void *DWCi_AC_GetMemPtr(u32 name) {
     if (name & 1) {
         return data_ov004_022ef340.mUnk_0c;
     }

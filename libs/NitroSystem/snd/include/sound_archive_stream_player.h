@@ -21,7 +21,7 @@ BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strm
 }
 #endif
 
-static inline BOOL func_0206f81c_inline(NNSSndStrmPlayer *const *v1) {
+static inline BOOL GetStrmPlayPositionMs_inline(NNSSndStrmPlayer *const *v1) {
     return *v1 != 0;
 }
 
@@ -29,7 +29,7 @@ static inline BOOL func_0206f81c_inline(NNSSndStrmPlayer *const *v1) {
 extern "C" {
 #endif
 
-void func_0206f764(NNSSndStrmPlayer **v1);
+void StartPreparedStrm(NNSSndStrmPlayer **v1);
 
 #ifdef __cplusplus
 }
@@ -51,8 +51,8 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
 extern "C" {
 #endif
 
-void func_0206f7c0(NNSSndStrmPlayer **v1, s32 a1);
-void func_0206f7dc(NNSSndStrmPlayer **v1, s32 a1, s32 a2);
+void StopStrmHandle(NNSSndStrmPlayer **v1, s32 a1);
+void SetStrmHandleChannelPan(NNSSndStrmPlayer **v1, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }
@@ -64,10 +64,10 @@ void func_0206f7dc(NNSSndStrmPlayer **v1, s32 a1, s32 a2);
 extern "C" {
 #endif
 
-void func_0206f804(NNSSndStrmPlayer **v1);
-s32 func_0206f81c(NNSSndStrmPlayer **v1);
-void func_0206f858(void);
-NNSSndStrmPlayer *func_0206f968(NNSSndStrmPlayer **v1, s32 v2, s32 v3);
+void ReleaseStrmHandle(NNSSndStrmPlayer **v1);
+s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **v1);
+void NNSi_SndArcStrmMain(void);
+NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **v1, s32 v2, s32 v3);
 
 #ifdef __cplusplus
 }
@@ -91,12 +91,12 @@ void FreePlayer(NNSSndStrmPlayer *player);
 extern "C" {
 #endif
 
-BOOL func_0206fa20(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, u32 v5, void (*a6)(...), s32 a7,
+BOOL PrepareStrmEx(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, u32 v5, void (*a6)(...), s32 a7,
                    s32 (*a8)(s32 a, void *b, void *c, s32 d), s32 a9);
-void func_0206fc90(NNSSndStrmPlayer *v1, s32 a1);
-void func_0206fce8(NNSSndStrmPlayer *v1);
-void func_0206fd80(NNSSndStrmPlayer *v1);
-BOOL func_0206fde4(NNSSndStrmPlayer *v1, s32 a1, u8 *a2);
+void StopStrmPlayer(NNSSndStrmPlayer *v1, s32 a1);
+void ForceStopStrm_(NNSSndStrmPlayer *v1);
+void ShutdownPlayer_(NNSSndStrmPlayer *v1);
+BOOL AllocStrmPlayerChannels(NNSSndStrmPlayer *v1, s32 a1, u8 *a2);
 
 #ifdef __cplusplus
 }

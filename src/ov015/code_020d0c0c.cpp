@@ -96,7 +96,7 @@ s32 CQuestScene::func_v2() {
                 mUnk_18.func_02017c64(0);
                 return -2;
         }
-        v5 = data_020aa0f4.func_0200148c()->mUnk_06;
+        v5 = gChapterProgress.func_0200148c()->mUnk_06;
         if ((u16) (v5 & 2) != 0) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             mUnk_18.func_02016c84(0, 3, 1);

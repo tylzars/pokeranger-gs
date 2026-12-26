@@ -73,20 +73,20 @@ struct Unkov004_022705fcB_2 {
 
 struct Unkov004_022ef370 data_ov004_022ef370;
 
-struct DWCHttpParam data_ov004_022b01f8 = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
+struct DWCHttpParam gAuthHttpParam = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
 
-s32 func_ov004_02270060(s32 a0) {
+s32 DWCi_Auth_Start(s32 a0) {
     struct Unkov004_022705fcB_2 *v1;
     struct Unkov004_022705fcB_2 *v2;
     struct Unkov004_022705fcB_2 *v3;
 
-    if (func_020909b8(data_ov004_022b01f8.mUrl, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
-        data_ov004_022b01f8.mIgnoreCa = 1;
+    if (strcmp(gAuthHttpParam.mUrl, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
+        gAuthHttpParam.mIgnoreCa = 1;
     }
     v1 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
-    data_ov004_022b01f8.mAlloc = (void *(*) (char *, s32)) v1->mUnk_120c;
-    data_ov004_022b01f8.mFree = (void (*)(char *, void *, s32)) v1->mUnk_1210;
-    if (((s32(*)()) func_ov004_022710d0)(v1->mUnk_1314, &data_ov004_022b01f8) != 0) {
+    gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) v1->mUnk_120c;
+    gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) v1->mUnk_1210;
+    if (((s32(*)()) DWC_Http_Create)(v1->mUnk_1314, &gAuthHttpParam) != 0) {
         return 4;
     }
     if (a0 == 1) {
@@ -94,14 +94,14 @@ s32 func_ov004_02270060(s32 a0) {
     }
     v2 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
     ((struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth)->mUnk_1004 =
-        ((s32(*)()) func_ov004_022708c4)(v2->mUnk_1314, v2->mUnk_1200, v2->mUnk_11cc);
+        ((s32(*)()) DWCi_Auth_Prepare_FirstPost)(v2->mUnk_1314, v2->mUnk_1200, v2->mUnk_11cc);
     v3 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
     if (v3->mUnk_1004 != 0) {
         return 4;
     }
-    if (((s32(*)()) func_ov004_022711ec)(v3->mUnk_1314) != 0) {
+    if (((s32(*)()) DWC_Http_FinishHeader)(v3->mUnk_1314) != 0) {
         return 4;
     }
-    func_ov004_02271284(data_ov004_022ef364.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
+    DWC_Http_StartThread(data_ov004_022ef364.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
     return 0;
 }

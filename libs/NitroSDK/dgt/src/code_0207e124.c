@@ -3,9 +3,9 @@
 #include "code_0207e01c.h"
 #include "code_0207e1dc.h"
 
-u8 data_020a983c[4] = {0x80, 0, 0, 0};
+u8 gHash1Padding[4] = {0x80, 0, 0, 0};
 
-void func_0207e124(void *digest, DGTHash1Context *ctx) {
+void DGT_Hash1GetDigest_R(void *digest, DGTHash1Context *ctx) {
     u64 e;
     u32 b;
     u32 a;
@@ -15,7 +15,7 @@ void func_0207e124(void *digest, DGTHash1Context *ctx) {
     e = ctx->mLength << 3;
     a = e;
     b = e >> 32;
-    DGT_Hash1SetSource(ctx, data_020a983c, 1);
+    DGT_Hash1SetSource(ctx, gHash1Padding, 1);
     c = ctx->mLength & 0x3f;
     d = 0x40 - c;
     if (d < 8) {

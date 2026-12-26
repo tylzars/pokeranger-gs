@@ -19,22 +19,22 @@
 #include "types.h"
 #include "mi_memory.h"
 
-BOOL func_ov004_02285138(void) {
+BOOL ChildWaitPAD_DetectFold(void) {
     return ((*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0);
 }
 
-void func_ov004_02285158(void) {
-    func_ov004_02281d94(ChildWaitResultCallback);
+void SetupChildWait(void) {
+    CreateChildWaitSession(ChildWaitResultCallback);
     gChildWaitResult = 0;
-    func_ov004_022851a4();
-    func_ov004_0227dc5c(0x1c);
-    func_ov004_0227d1c8(0);
+    LoadChildWaitFileAndSetBgCnt();
+    PrintMessage(0x1c);
+    CreateAnimatedIcon(0);
     StartSoundSeq(0xb);
-    func_ov004_02281b5c(func_ov004_02285224);
+    SetUpdateFunction(StartChildWaitFadeIn);
 }
 
-void func_ov004_022851a4(void) {
-    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
+void LoadChildWaitFileAndSetBgCnt(void) {
+    LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -42,56 +42,56 @@ void func_ov004_022851a4(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02285224(void) {
+void StartChildWaitFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02285258);
+    SetUpdateFunction(UpdateChildWaitFadeIn);
 }
 
-void func_ov004_02285258(void) {
+void UpdateChildWaitFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(1);
-    func_ov004_02281b5c(func_ov004_02285284);
+    CreateSlideButtonsForMenuPair(1);
+    SetUpdateFunction(UpdateChildWaitButtonsIn);
 }
 
-void func_ov004_02285284(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateChildWaitButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_022852a8);
+    SetUpdateFunction(UpdateChildWait);
 }
 
-void func_ov004_022852a8(void) {
-    func_ov004_022852bc();
-    func_ov004_022852f4();
-    func_ov004_022852f8();
+void UpdateChildWait(void) {
+    UpdateChildWaitInput();
+    UpdateChildWaitNop();
+    UpdateChildWaitResult();
 }
 
-void func_ov004_022852bc(void) {
+void UpdateChildWaitInput(void) {
     BOOL v1;
 
     if (AreKeysPressed(2) != 0) {
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
         return;
     }
-    v1 = func_ov004_02285138();
+    v1 = ChildWaitPAD_DetectFold();
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_022852f4(void) {}
+void UpdateChildWaitNop(void) {}
 
-void func_ov004_022852f8(void) {
-    if (func_ov004_0227d4c8()) {
+void UpdateChildWaitResult(void) {
+    if (GetButtonResult()) {
         return;
     }
     StopSoundSeq();
     StartSoundSeq(7);
-    func_ov004_02281b5c(StartChildWaitClose);
+    SetUpdateFunction(StartChildWaitClose);
 }
 
 void StopSoundSeq(void);
@@ -100,28 +100,28 @@ void SetChildWaitCallback(void *callback);
 u8 gChildWaitResult;
 void ClearDispcntBits(int screen, u32 bits);
 void ReleaseAnimatedIcon(void);
-void func_ov004_022849f8(void);
+void SetupChildWaitMessage(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 BOOL IsChildWaitSessionReleased(void);
-void func_ov004_02281b6c(u32 first, u32 second);
-void func_ov004_02284d60(void);
-BOOL func_ov004_0227d510(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
+void SetupJb5Move(void);
+BOOL IsSlideButtonsNotSlidingOut(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_022836f8(void);
-void func_ov004_02296e60(u32 index);
+void SetupOptMenu(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_0227d498(void);
+void StartSlideButtonsOut(void);
 u32 StartBlendBrightnessFadeWait(u16 frameCount);
 void StartChildWaitStop(void);
-void func_ov004_0227d554(void);
+void DisableButtonTouch(void);
 
 void StartChildWaitClose(void) {
     if (gChildWaitResult == 0) {
         StartChildWaitStop();
     }
-    func_ov004_0227d554();
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(UpdateChildWaitFadeOut);
+    SetUpdateFunction(UpdateChildWaitFadeOut);
 }
 
 void UpdateChildWaitFadeOut(void) {
@@ -129,12 +129,12 @@ void UpdateChildWaitFadeOut(void) {
     checkResult = IsBlendBrightnessFadeSlotBusy(1);
     if ((checkResult == 0) &&
         ((gChildWaitResult != 0 || (checkResult = IsChildWaitSessionReleased(), checkResult != 0)))) {
-        func_ov004_0227d498();
+        StartSlideButtonsOut();
         if (gChildWaitResult == 0) {
             StartBlendBrightnessFade(3, 1, 1, 8);
         }
         StartBlendBrightnessFade(3, 0, 0x15, 8);
-        func_ov004_02281b5c(UpdateChildWaitRelease);
+        SetUpdateFunction(UpdateChildWaitRelease);
     }
 }
 
@@ -143,27 +143,27 @@ void UpdateChildWaitRelease(void) {
     checkResult = IsBlendBrightnessFadeSlotBusy(0);
     if (((checkResult == 0) &&
          (((gChildWaitResult != 0 || (checkResult = IsBlendBrightnessFadeSlotBusy(1), checkResult == 0)) &&
-           (checkResult = func_ov004_0227d510(), checkResult != 0)))) &&
+           (checkResult = IsSlideButtonsNotSlidingOut(), checkResult != 0)))) &&
         ((gChildWaitResult != 0 || (checkResult = IsChildWaitSessionReleased(), checkResult != 0)))) {
         ReleaseAnimatedIcon();
-        func_ov004_02296e60(0);
+        ReleaseBgTextCanvasOfScreen(0);
         if (gChildWaitResult == 0) {
             HideSubScreenMessage();
             ClearDispcntBits(1, 1);
         }
         ClearDispcntBits(0, 0x15);
         if (gChildWaitResult == 0) {
-            func_ov004_02281b6c(0, 1);
-            func_ov004_02281b5c(func_ov004_022836f8);
+            SetPrimaryMenuPair(0, 1);
+            SetUpdateFunction(SetupOptMenu);
             return;
         }
         if (gChildWaitResult == 2) {
-            func_ov004_02281b6c(0, 1);
-            func_ov004_02281b5c(func_ov004_022849f8);
+            SetPrimaryMenuPair(0, 1);
+            SetUpdateFunction(SetupChildWaitMessage);
             return;
         }
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(func_ov004_02284d60);
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupJb5Move);
     }
 }
 
@@ -177,5 +177,5 @@ void ChildWaitResultCallback(int eventCode) {
         StartSoundSeq(0x12);
     }
     SetChildWaitCallback(NULL);
-    func_ov004_02281b5c(StartChildWaitClose);
+    SetUpdateFunction(StartChildWaitClose);
 }

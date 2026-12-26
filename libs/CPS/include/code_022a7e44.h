@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022a7e44(CPSSoc *a0);
+s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *a0);
 
 #ifdef __cplusplus
 }

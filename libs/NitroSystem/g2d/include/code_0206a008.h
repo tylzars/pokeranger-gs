@@ -9,8 +9,8 @@ struct Unk0206bab4B;
 extern "C" {
 #endif
 
-s32 func_0206a008(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1);
-s32 func_0206a054(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1);
+s32 UnpackBgCharsFile(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1);
+s32 GetUnpackedPaletteData(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1);
 
 #ifdef __cplusplus
 }

@@ -78,8 +78,8 @@ void GX_SetBankForBG(s32 bg);
 extern "C" {
 #endif
 
-void func_02073708(s32 a0);
-void func_02073858(s32 a0);
+void GX_SetBankForOBJ(s32 a0);
+void GX_SetBankForBGExtPltt(s32 a0);
 
 #ifdef __cplusplus
 }
@@ -100,7 +100,7 @@ void GX_SetBankForTex(s32 tex);
 extern "C" {
 #endif
 
-void func_02073bdc(s32 a0);
+void GX_SetBankForTexPltt(s32 a0);
 
 #ifdef __cplusplus
 }
@@ -131,7 +131,7 @@ void GX_SetBankForSubBG(s32 subBg);
 extern "C" {
 #endif
 
-void func_02073f6c(u32 a0);
+void GX_SetBankForSubOBJ(u32 a0);
 
 #ifdef __cplusplus
 }
@@ -153,18 +153,18 @@ u32 resetBankForX_(u16 *group);
 extern "C" {
 #endif
 
-s32 func_02074110(void);
-s32 func_02074124(void);
-s32 func_02074138(void);
-s32 func_0207415c(void);
-s32 func_02074180(void);
-s32 func_02074194(void);
-s32 func_020741a8(void);
-void func_020741bc(void);
-s32 func_020741d0(void);
-s32 func_020741e4(void);
-s32 func_020741f8(void);
-s32 func_02074220(void);
+s32 GX_ResetBankForBG(void);
+s32 GX_ResetBankForOBJ(void);
+s32 GX_ResetBankForBGExtPltt(void);
+s32 GX_ResetBankForOBJExtPltt(void);
+s32 GX_ResetBankForTex(void);
+s32 GX_ResetBankForTexPltt(void);
+s32 GX_ResetBankForClearImage(void);
+void SetArm7VramBanksToLcdc(void);
+s32 GX_ResetBankForSubBG(void);
+s32 GX_ResetBankForSubOBJ(void);
+s32 GX_ResetBankForSubBGExtPltt(void);
+s32 GX_ResetBankForSubOBJExtPltt(void);
 
 #ifdef __cplusplus
 }
@@ -195,19 +195,19 @@ s32 func_02074494(void);
 extern "C" {
 #endif
 
-s32 func_02074328(void);
-s32 func_0207433c(void);
-s32 func_02074350(void);
-s32 func_02074374(void);
-s32 func_02074398(void);
-s32 func_020743ac(void);
-s32 func_020743c0(void);
-s32 func_020743d4(void);
-s32 func_020743e8(void);
-s32 func_020743fc(void);
-s32 func_02074410(void);
-s32 func_02074424(void);
-s32 func_0207444c(void);
+s32 GX_DisableBankForBG(void);
+s32 GX_DisableBankForOBJ(void);
+s32 GX_DisableBankForBGExtPltt(void);
+s32 GX_DisableBankForOBJExtPltt(void);
+s32 GX_DisableBankForTex(void);
+s32 GX_DisableBankForTexPltt(void);
+s32 GX_DisableBankForClearImage(void);
+s32 GX_DisableBankForARM7(void);
+s32 GX_DisableBankForLCDC(void);
+s32 GX_DisableBankForSubBG(void);
+s32 GX_DisableBankForSubOBJ(void);
+s32 GX_DisableBankForSubBGExtPltt(void);
+s32 GX_DisableBankForSubOBJExtPltt(void);
 s32 func_02074474(void);
 
 #ifdef __cplusplus

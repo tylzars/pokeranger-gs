@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022965c8(PointerStack *a0, ...);
+void DeletePointerStack(PointerStack *a0, ...);
 
 #ifdef __cplusplus
 }

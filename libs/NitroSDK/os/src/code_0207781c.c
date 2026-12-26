@@ -2,7 +2,7 @@
 #include "code_02076f40.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void func_0207781c(void) {
+void OS_YieldThread(void) {
     OSThread *v1;
     OSThread *v2;
     OSThread *v4;

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "linked_vram_block_pool.h"
 
-extern s32 (*data_020a9804)(u32);
+extern s32 (*NNS_GfdDefaultFuncFreeTexVram)(u32);
 
-extern u32 (*data_020a9800)(s32 szByte, s32 is4x4comp, s32 opt);
+extern u32 (*NNS_GfdDefaultFuncAllocTexVram)(s32 szByte, s32 is4x4comp, s32 opt);
 
 typedef struct NNS_GfdLnkTexVramManager {
     /* 00 */ NNSiGfdLnkVramBlock *mMgrNrm;
@@ -36,7 +36,7 @@ s32 NNS_GfdFreeLnkTexVram(u32 texKey);
 extern "C" {
 #endif
 
-void func_020697b0(void);
+void SumTexVramBlockSizes(void);
 
 #ifdef __cplusplus
 }
@@ -78,8 +78,8 @@ struct Unk02069948Y {
 extern u8 data_020c2204[];
 extern u8 data_020c2208[];
 
-void func_02069948(void);
-s32 func_02069b60(s32 a0);
+void NNS_GfdResetLnkTexVramState(void);
+s32 NNS_GfdGetLnkPlttVramManagerWorkSize(s32 a0);
 
 #ifdef __cplusplus
 }

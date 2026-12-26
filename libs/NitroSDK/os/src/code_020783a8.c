@@ -7,7 +7,7 @@
 extern char SDK_IRQ_STACKSIZE[];
 extern char SDK_SYS_STACKSIZE[];
 
-s32 func_020783a8(s32 a0) {
+s32 OS_GetInitArenaHi(s32 a0) {
     switch (a0) {
         case 0:
             return (s32) (0x23e0000);

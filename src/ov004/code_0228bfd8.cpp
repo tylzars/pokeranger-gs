@@ -20,37 +20,37 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-u8 data_ov004_022f1a40;
+u8 gExchangeResultFrames;
 
-void func_ov004_0228bfd8(void) {
+void UpdateExchangeKeyMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c(func_ov004_0228c004);
+    SetUpdateFunction(UpdateExchangeKeyMessageClose);
 }
 
-void func_ov004_0228c004(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateExchangeKeyMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228bdc0);
+    SetUpdateFunction(StartExchangeKeyClose);
 }
 
-void func_ov004_0228c024(void) {
-    data_ov004_022f1a40 = 0;
-    func_ov004_0228c060();
+void SetupExchangeResult(void) {
+    gExchangeResultFrames = 0;
+    LoadExchangeResultFileAndSetBgCnt();
     LoadHlSetScr();
-    func_ov004_0227dc5c(0x26);
+    PrintMessage(0x26);
     StartSoundSeq(0x10);
-    func_ov004_02281b5c(func_ov004_0228c0e0);
+    SetUpdateFunction(StartExchangeResultFadeIn);
 }
 
-s32 func_ov004_0228c060(void) {
+s32 LoadExchangeResultFileAndSetBgCnt(void) {
     s32 v1;
 
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -60,55 +60,55 @@ s32 func_ov004_0228c060(void) {
     return v1;
 }
 
-void func_ov004_0228c0e0(void) {
+void StartExchangeResultFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_0228c114);
+    SetUpdateFunction(UpdateExchangeResultFadeIn);
 }
 
-void func_ov004_0228c114(void) {
+void UpdateExchangeResultFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228c138);
+    SetUpdateFunction(UpdateExchangeResult);
 }
 
-void func_ov004_0228c138(void) {
-    func_ov004_0228c1f8();
-    func_ov004_0228c148();
+void UpdateExchangeResult(void) {
+    UpdateExchangeResultFrames();
+    UpdateExchangeResultNop();
 }
 
-void func_ov004_0228c148(void) {}
+void UpdateExchangeResultNop(void) {}
 
-void func_ov004_0228c14c(void) {
+void StartExchangeResultFadeOut(void) {
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(func_ov004_0228c188);
+    SetUpdateFunction(UpdateExchangeResultRelease);
 }
 
-void func_ov004_0228c188(void) {
+void UpdateExchangeResultRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     HideSubScreenMessage();
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x15);
-    func_ov004_02281b6c(0, 0);
-    func_ov004_02281ba8(0, 1);
-    func_ov004_02281b5c(func_ov004_0228e75c);
+    SetPrimaryMenuPair(0, 0);
+    SetSecondaryMenuPair(0, 1);
+    SetUpdateFunction(SetupConnectMessage);
 }
 
-void func_ov004_0228c1f8(void) {
+void UpdateExchangeResultFrames(void) {
     s32 v1;
 
-    v1 = data_ov004_022f1a40 + 1;
-    data_ov004_022f1a40 = v1;
+    v1 = gExchangeResultFrames + 1;
+    gExchangeResultFrames = v1;
     if ((u32) (v1 & 0xff) < 0x78) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228c14c);
+    SetUpdateFunction(StartExchangeResultFadeOut);
 }

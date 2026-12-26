@@ -5,7 +5,7 @@
 
 extern TPWork gTouchPanelState;
 
-s32 func_0207f3d4(TPData *a0) {
+s32 TP_WaitRawResult(TPData *a0) {
     TP_WaitBusy(1);
     if ((gTouchPanelState.err & 1) != 0) {
         return 1;
@@ -14,7 +14,7 @@ s32 func_0207f3d4(TPData *a0) {
     return 0;
 }
 
-void func_0207f424(u16 a0, u16 a1, void *a2, u16 a3) {
+void TP_RequestAutoSamplingStartAsync(u16 a0, u16 a1, void *a2, u16 a3) {
     u32 v1;
     OSIntrMode v2;
     u32 v3;
@@ -51,7 +51,7 @@ void func_0207f424(u16 a0, u16 a1, void *a2, u16 a3) {
     }
 }
 
-void func_0207f524(void) {
+void TP_RequestAutoSamplingStopAsync(void) {
     s32 v1;
     s32 v2;
     void (*v3)(u32 cmd, u32 arg, u32 sampleIndex);
@@ -73,6 +73,6 @@ void func_0207f524(void) {
     OS_RestoreInterrupts(v1);
 }
 
-u32 func_0207f5bc(void) {
+u32 TP_GetLatestIndexInAuto(void) {
     return gTouchPanelState.index;
 }

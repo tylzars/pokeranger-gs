@@ -25,31 +25,31 @@
 #include "ov004/code_02297538.h"
 #include "ov004/code_0228e4e8.h"
 
-void func_ov004_0228e09c(void) {
+void SetupConnect(void) {
     s32 sp0;
 
-    data_ov004_022f1a5c.mUnk_00 = 0;
-    func_ov004_0228e128();
-    func_ov004_02281bbc(0, &sp0);
+    gConnectSucceeded.mUnk_00 = 0;
+    LoadConnectFilesAndSetBgCnt();
+    GetSecondaryMenuPair(0, &sp0);
     if (sp0 == 0) {
-        func_ov004_0227da28(0x31, -1, 0);
+        ShowSubScreenMessage(0x31, -1, 0);
     }
-    func_ov004_0227dbd4(2);
+    CreateObjectsForMenuPair(2);
     if (sp0 == 0) {
         LoadHlSetScr();
     }
-    func_ov004_0227dc5c(0x2c);
-    func_ov004_0227d1c8(0);
-    func_ov004_0228e1d0();
-    func_ov004_0227e120(0);
+    PrintMessage(0x2c);
+    CreateAnimatedIcon(0);
+    StartConnectRequest();
+    CreateLinkLevel(0);
     StartSoundSeq(0xc);
-    func_ov004_02281b5c(StartConnectFadeIn);
+    SetUpdateFunction(StartConnectFadeIn);
 }
 
-void func_ov004_0228e128(void) {
-    LoadFileToVram("char/jbBgStep3.ncg.l", (void *) func_02075c28);
+void LoadConnectFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep3.ncg.l", (void *) GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", (void *) GX_LoadBGPltt);
-    LoadFileToVram("char/xb4Multi.nsc.l", (void *) func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", (void *) GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -69,9 +69,10 @@ typedef struct Unkov004_022afd30 {
     /* 8 */ u32 mUnk_08;
 } Unkov004_022afd30;
 
-const struct Unkov004_022afd30 data_ov004_022afd30 = {ConnectAllocExpHeapBlockWrapper, func_ov004_0228e4d8, 0x103};
+const struct Unkov004_022afd30 data_ov004_022afd30 = {ConnectAllocExpHeapBlockWrapper, ConnectFreeExpHeapBlockWrapper,
+                                                      0x103};
 
-void func_ov004_0228e1d0(void) {
+void StartConnectRequest(void) {
     ApWorkCopy *v1;
     s32 v2;
     s32 sp0;
@@ -79,90 +80,90 @@ void func_ov004_0228e1d0(void) {
 
     v1 = GetApWorkCopy();
     MIi_CpuCopy32(&data_ov004_022afd30, &sp4, 0xc);
-    func_ov004_02281bbc(0, &sp0);
+    GetSecondaryMenuPair(0, &sp0);
     if (sp0 == 2) {
         sp4.mUnk_0a = 4;
     } else {
         sp4.mUnk_0a = v1->mEntryIndex + 1;
     }
     v2 = func_ov004_0226c210((struct Unkov004_0226c210 *) &sp4);
-    data_ov004_022f1a5c.mUnk_04 = v2;
+    gConnectSucceeded.mUnk_04 = v2;
     if (v2 != 0 && sp0 == 0) {
         DWCi_AC_InsertApInfo(v1->mEntryIndex, v1);
     }
-    func_ov004_022988b4(0, func_ov004_0228e420, NULL, 0x78);
+    AddTask(0, func_ov004_0228e420, NULL, 0x78);
 }
 
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_02281bbc(s32 *first, s32 *second);
+void GetSecondaryMenuPair(s32 *first, s32 *second);
 void CombineDispcntBits(int screen, u32 bits);
-void func_ov004_0228e2dc(void);
+void UpdateConnectFadeIn(void);
 
 void StartConnectFadeIn(void) {
     int secondaryPairSecond[1];
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281bbc(NULL, secondaryPairSecond);
+    GetSecondaryMenuPair(NULL, secondaryPairSecond);
     if (secondaryPairSecond[0] == 0) {
         StartBlendBrightnessFade(2, 1, 1, 8);
         CombineDispcntBits(1, 1);
     }
-    func_ov004_02281b5c(func_ov004_0228e2dc);
+    SetUpdateFunction(UpdateConnectFadeIn);
 }
 
-void func_ov004_0228e2dc(void) {
+void UpdateConnectFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228e310);
+    SetUpdateFunction(UpdateConnect);
 }
 
-void func_ov004_0228e310(void) {
-    func_ov004_0228e324();
-    func_ov004_0228e328();
-    func_ov004_0228e32c();
+void UpdateConnect(void) {
+    UpdateConnectInputNop();
+    UpdateConnectNop();
+    UpdateConnectResultNop();
 }
 
-void func_ov004_0228e324(void) {}
+void UpdateConnectInputNop(void) {}
 
-void func_ov004_0228e328(void) {}
+void UpdateConnectNop(void) {}
 
-void func_ov004_0228e32c(void) {}
+void UpdateConnectResultNop(void) {}
 
-void func_ov004_0228e330(void) {
+void StartConnectFadeOut(void) {
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(func_ov004_0228e358);
+    SetUpdateFunction(UpdateConnectFadeOut);
 }
 
-void func_ov004_0228e358(void) {
+void UpdateConnectFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(UpdateConnectRelease);
+    SetUpdateFunction(UpdateConnectRelease);
 }
 
-struct Unkov004_022f1a5c data_ov004_022f1a5c;
+struct Unkov004_022f1a5c gConnectSucceeded;
 
 void UpdateConnectRelease(void) {
-    struct ApStore *v1 = func_ov004_02290b10();
+    struct ApStore *v1 = GetApStore();
 
-    if (data_ov004_022f1a5c.mUnk_04 != 0 && !DWC_AC_Destroy()) {
+    if (gConnectSucceeded.mUnk_04 != 0 && !DWC_AC_Destroy()) {
         return;
     }
-    MI_CpuCopy8(func_ov004_02274e2c(), v1->mPages[0].mPackedWiFiInfo, 0xe);
-    MI_CpuCopy8(func_ov004_02274e2c(), v1->mPages[1].mPackedWiFiInfo, 0xe);
+    MI_CpuCopy8(GetPackedWiFiInfo(), v1->mPages[0].mPackedWiFiInfo, 0xe);
+    MI_CpuCopy8(GetPackedWiFiInfo(), v1->mPages[1].mPackedWiFiInfo, 0xe);
     ReleaseAnimatedIcon();
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     ClearDispcntBits(0, 0x15);
-    if (data_ov004_022f1a5c.mUnk_00 == 0) {
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(SetupJb4Error);
+    if (gConnectSucceeded.mUnk_00 == 0) {
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupJb4Error);
     } else {
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(func_ov004_0228e4e8);
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupConnectDone);
     }
 }
 
@@ -171,25 +172,25 @@ void func_ov004_0228e420(TaskEntry *task, void *arg) {
     s32 v2;
     s32 v3;
 
-    if (data_ov004_022f1a5c.mUnk_04 != 0 && (v1 = DWC_AC_Process()) == 0) {
+    if (gConnectSucceeded.mUnk_04 != 0 && (v1 = DWC_AC_Process()) == 0) {
         return;
     }
     ReleaseLinkLevel();
     StopSoundSeq();
-    v2 = data_ov004_022f1a5c.mUnk_04;
+    v2 = gConnectSucceeded.mUnk_04;
     if (v2 != 0 && v1 > 0) {
-        data_ov004_022f1a5c.mUnk_00 = 1;
+        gConnectSucceeded.mUnk_00 = 1;
         StartSoundSeq(0x11);
     } else {
         v3 = v2 == 0 ? 0xffff3be9 : DWC_AC_GetStatus();
         if (v3 >= -0xa) {
             v3 = 0xffff3be9;
         }
-        func_ov004_022890b0(v3);
+        SetJb4ErrorCode(v3);
         StartSoundSeq(0x12);
     }
-    func_ov004_02281b5c(func_ov004_0228e330);
-    func_ov004_0229895c(0, task);
+    SetUpdateFunction(StartConnectFadeOut);
+    RequestTaskRemoval(0, task);
 }
 
 u32 ConnectAllocExpHeapBlockWrapper(u32 unused, u32 size) {
@@ -198,11 +199,11 @@ u32 ConnectAllocExpHeapBlockWrapper(u32 unused, u32 size) {
     u32 allocFunctionAddress;
     allocatedBlock = (sizeThenAlignment) + (0u);
     sizeThenAlignment = 32u;
-    allocFunctionAddress = (u32) &func_ov004_022975e8;
-    allocatedBlock = (u32) func_ov004_022975e8(allocatedBlock, sizeThenAlignment);
+    allocFunctionAddress = (u32) &AllocZeroedExpHeapBlock;
+    allocatedBlock = (u32) AllocZeroedExpHeapBlock(allocatedBlock, sizeThenAlignment);
     return allocatedBlock;
 }
 
-void func_ov004_0228e4d8(s32 a0, void *a1) {
+void ConnectFreeExpHeapBlockWrapper(s32 a0, void *a1) {
     FreeExpHeapBlock(a1);
 }

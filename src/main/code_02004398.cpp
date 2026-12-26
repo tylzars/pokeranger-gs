@@ -74,10 +74,10 @@ s32 func_02004404(struct Unk02004304 *a0, u32 a1) {
     v2 = 0;
     if (a1 != 0) {
         do {
-            v3 = func_02083aa8();
+            v3 = GetBackupPageSize();
             v4 = func_020044a8(a0, v2);
             v5 = v2 + 1 << 0x10;
-            v1 += ~(v3 - 1) & (v4 + (func_02083aa8() - 1));
+            v1 += ~(v3 - 1) & (v4 + (GetBackupPageSize() - 1));
             v2 = v5 >> 0x10;
         } while (a1 > (u32) (v5 >> 0x10));
     }
@@ -89,7 +89,7 @@ s32 func_0200446c(struct Unk02004304 *a0, s32 a1) {
     s32 v2;
     s32 v3;
 
-    v1 = func_02083aa8();
+    v1 = GetBackupPageSize();
     v2 = v1 - 1;
     v3 = ~v2;
     return a0->mUnk_64 + ((v1 + 0x1b) & v3) + (v3 & (v2 + a1 * a0->mUnk_60));
@@ -100,7 +100,7 @@ s32 func_020044a8(struct Unk02004304 *a0, s32 a1) {
     s32 v2;
     s32 v1;
 
-    v1 = func_02083aa8();
+    v1 = GetBackupPageSize();
     v2 = ~(v1 - 1);
     v3 = v2 & (v1 - 1 + func_020043c4(a0, a1));
     return v3 * func_02004398(a0, a1) + ((v1 + 0x1b) & v2);

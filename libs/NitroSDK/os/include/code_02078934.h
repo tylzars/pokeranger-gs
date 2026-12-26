@@ -18,7 +18,7 @@ struct Unk020c6894 {
 
 extern struct Unk020c6894 sTickState;
 
-u32 func_02078934(void);
+u32 OS_IsTickAvailable(void);
 
 #ifdef __cplusplus
 }

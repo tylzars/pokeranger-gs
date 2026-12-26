@@ -5,26 +5,26 @@
 #include "tcp_ip_stack.h"
 #include "wifi_stack_bridge.h"
 
-u32 func_ov004_022a4f1c(const char *name);
+u32 CPS_Resolve(const char *name);
 extern struct SOCLConfig *SOCLiConfigPtr;
-s32 func_ov004_022a076c(void);
-s32 func_ov004_0229f438(SOCLSocket *a0);
+s32 CPS_CalmDown(void);
+s32 SOCL_Close(SOCLSocket *a0);
 SOCLSocket *SOCLiUDPSendSocket;
 
-s32 func_ov004_0229f8c8(void) {
+s32 SOCL_CalmDown(void) {
     s32 v1;
 
     if (SOCLiUDPSendSocket != 0) {
         v1 = SOCL_CloseAll();
         if (v1 == 0) {
-            func_ov004_0229f438(SOCLiUDPSendSocket);
+            SOCL_Close(SOCLiUDPSendSocket);
             if (SOCL_IsClosed(SOCLiUDPSendSocket) != 0) {
                 SOCLiUDPSendSocket = 0;
             }
             v1 = -0x1a;
         }
         SOCLi_TrashSocket();
-    } else if (func_ov004_022a076c() == 0) {
+    } else if (CPS_CalmDown() == 0) {
         v1 = -0x1a;
     } else {
         WCM_SetRecvDCFCallback(0);
@@ -33,7 +33,7 @@ s32 func_ov004_0229f8c8(void) {
     return v1;
 }
 
-s32 func_0229f944(const char *a0) {
+s32 SOCL_Resolve(const char *a0) {
     CPSSoc v1;
     u8 *v2;
     s32 v3;
@@ -50,7 +50,7 @@ s32 func_0229f944(const char *a0) {
     v1.mSendBuffer.mStart = v2 + 0xb68;
     v1.mSendBuffer.mSize = 0x466;
     CPS_SocRegister(&v1);
-    v3 = func_ov004_022a4f1c(a0);
+    v3 = CPS_Resolve(a0);
     CPS_SocUnRegister();
     SOCLiConfigPtr->mFree(v2);
     return v3;

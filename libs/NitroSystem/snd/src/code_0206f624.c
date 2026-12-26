@@ -1,18 +1,18 @@
 #include "code_0206f624.h"
 #include "code_0206e5a0.h"
 
-void *func_0206e1f4(s32 a0);
+void *GetStrmPlayerInfo(s32 a0);
 
-BOOL func_0206f624(NNSSndHeap *v1) {
+BOOL SetupStrmPlayers(NNSSndHeap *v1) {
     s32 i;
     s32 j;
     u32 v2;
     Unk0205e63c *v3;
     void *v4;
-    NNSSndStrmPlayer *v5 = data_020c5ccc;
+    NNSSndStrmPlayer *v5 = sStrmPlayer;
 
     for (i = 0; i < 4; i++, v5++) {
-        v3 = func_0206e1f4(i);
+        v3 = GetStrmPlayerInfo(i);
         if (v3 == 0) {
             continue;
         }
@@ -24,11 +24,11 @@ BOOL func_0206f624(NNSSndHeap *v1) {
             continue;
         }
         v2 = v5->mChannelCapacity << 11;
-        v4 = NNS_SndHeapAlloc(v1, v2, func_0206ffcc, v5, 0);
+        v4 = NNS_SndHeapAlloc(v1, v2, StrmBufferDisposeCallback, v5, 0);
         if (v4 == 0) {
             return FALSE;
         }
-        func_0206fce8(v5);
+        ForceStopStrm_(v5);
         v5->mBuffer = v4;
         v5->mBufferSize = v2;
     }

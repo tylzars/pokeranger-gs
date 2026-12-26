@@ -2,7 +2,7 @@
 #include "code_02079d64.h"
 #include "code_020846d0.h"
 
-s32 func_02085c18(WirelessMessageCallback a0, ScanExParam *a1) {
+s32 WM_StartScanEx(WirelessMessageCallback a0, ScanExParam *a1) {
     s32 v1;
     u16 v2;
     s32 v3;

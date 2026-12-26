@@ -23,211 +23,214 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-struct Unkov004_022b1874 data_ov004_022b1874 = {
-    0x01000000,          func_ov004_0227a05c,
-    func_ov004_0227a08c, {0, 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0, 0, 0x1000, 0x1000},
-    "NINTENDO-DS",       {4, 0, 0}};
+struct Unkov004_022b1874 gExchangeSocketConfig = {
+    0x01000000,
+    CallAllocFunctionWithMutex,
+    CallFreeFunctionWithMutex,
+    {0, 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0, 0, 0x1000, 0x1000},
+    "NINTENDO-DS",
+    {4, 0, 0}};
 #include "code_022a9fb4.h"
 
 u8 data_ov004_022f094c[0x7f8];
 
 #pragma thumb on
 
-void (*data_ov004_022f0490)(s32 a0, s32 a1);
-s32 data_ov004_022f0494[4];
-OSMutex data_ov004_022f04a4;
-u8 data_ov004_022f08c8[8];
-u8 data_ov004_022f0900[32];
+void (*gExchangeEventCallback)(s32 a0, s32 a1);
+s32 gEvents[4];
+OSMutex gAllocMutex;
+u8 gExchangeSearchAddressBytes[8];
+u8 gExchangeSearchEssidBytes[32];
 
-void func_ov004_022799e0(WCMNotice *a0) {
+void ExchangeWcmNotifyCallback(WCMNotice *a0) {
     if (a0 == NULL) {
         return;
     }
     switch (a0->mNotify) {
         case 1:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 4) {
-                    data_ov004_022f0410.mUnk_2c = 3;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(6, 0);
+                if (gReceivedTextNonEmpty.mUnk_2c == 4) {
+                    gReceivedTextNonEmpty.mUnk_2c = 3;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(6, 0);
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 6) {
-                    if (WCM_SearchAsync(data_ov004_022f0410.mUnk_44, data_ov004_022f0410.mUnk_48,
-                                        data_ov004_022f0410.mUnk_60) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 6) {
+                    if (WCM_SearchAsync(gReceivedTextNonEmpty.mUnk_44, gReceivedTextNonEmpty.mUnk_48,
+                                        gReceivedTextNonEmpty.mUnk_60) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 8) {
-                    if (WCM_ConnectAsync(data_ov004_022f0410.mUnk_4c, data_ov004_022f0410.mUnk_28,
-                                         data_ov004_022f0410.mUnk_58) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 8) {
+                    if (WCM_ConnectAsync(gReceivedTextNonEmpty.mUnk_4c, gReceivedTextNonEmpty.mUnk_28,
+                                         gReceivedTextNonEmpty.mUnk_58) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 1;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(2, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 1;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(2, 0);
                 }
             }
             break;
         case 3:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 6) {
-                    data_ov004_022f0410.mUnk_2c = 5;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(8, 0);
+                if (gReceivedTextNonEmpty.mUnk_2c == 6) {
+                    gReceivedTextNonEmpty.mUnk_2c = 5;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(8, 0);
                     }
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 3;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(9, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 3;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(9, 0);
                 }
             }
             break;
         case 5:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 8) {
-                    data_ov004_022f0410.mUnk_2c = 7;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(12, 0);
+                if (gReceivedTextNonEmpty.mUnk_2c == 8) {
+                    gReceivedTextNonEmpty.mUnk_2c = 7;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(12, 0);
                     }
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 3;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(13, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 3;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(13, 0);
                 }
             }
             break;
         case 4:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 4) {
-                    data_ov004_022f0410.mUnk_2c = 3;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(10, 0);
+                if (gReceivedTextNonEmpty.mUnk_2c == 4) {
+                    gReceivedTextNonEmpty.mUnk_2c = 3;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(10, 0);
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 6) {
-                    if (WCM_SearchAsync(data_ov004_022f0410.mUnk_44, data_ov004_022f0410.mUnk_48,
-                                        data_ov004_022f0410.mUnk_60) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 6) {
+                    if (WCM_SearchAsync(gReceivedTextNonEmpty.mUnk_44, gReceivedTextNonEmpty.mUnk_48,
+                                        gReceivedTextNonEmpty.mUnk_60) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 2) {
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 2) {
                     if (WCM_CleanupAsync() != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 8) {
-                    if (WCM_ConnectAsync(data_ov004_022f0410.mUnk_4c, data_ov004_022f0410.mUnk_28,
-                                         data_ov004_022f0410.mUnk_58) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 8) {
+                    if (WCM_ConnectAsync(gReceivedTextNonEmpty.mUnk_4c, gReceivedTextNonEmpty.mUnk_28,
+                                         gReceivedTextNonEmpty.mUnk_58) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 3;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(11, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 3;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(11, 0);
                 }
             }
             break;
         case 6:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 4) {
-                    data_ov004_022f0410.mUnk_2c = 3;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(14, 0);
+                if (gReceivedTextNonEmpty.mUnk_2c == 4) {
+                    gReceivedTextNonEmpty.mUnk_2c = 3;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(14, 0);
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 6) {
-                    if (WCM_SearchAsync(data_ov004_022f0410.mUnk_44, data_ov004_022f0410.mUnk_48,
-                                        data_ov004_022f0410.mUnk_60) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 6) {
+                    if (WCM_SearchAsync(gReceivedTextNonEmpty.mUnk_44, gReceivedTextNonEmpty.mUnk_48,
+                                        gReceivedTextNonEmpty.mUnk_60) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 2) {
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 2) {
                     if (WCM_CleanupAsync() != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 8) {
-                    if (WCM_ConnectAsync(data_ov004_022f0410.mUnk_4c, data_ov004_022f0410.mUnk_28,
-                                         data_ov004_022f0410.mUnk_58) != 3) {
-                        data_ov004_022f0410.mUnk_2c = 3;
-                        if (data_ov004_022f0490 != NULL) {
-                            data_ov004_022f0490(2, 0);
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 8) {
+                    if (WCM_ConnectAsync(gReceivedTextNonEmpty.mUnk_4c, gReceivedTextNonEmpty.mUnk_28,
+                                         gReceivedTextNonEmpty.mUnk_58) != 3) {
+                        gReceivedTextNonEmpty.mUnk_2c = 3;
+                        if (gExchangeEventCallback != NULL) {
+                            gExchangeEventCallback(2, 0);
                         }
                     }
-                } else if (data_ov004_022f0410.mUnk_2c == 7) {
-                    data_ov004_022f0410.mUnk_2c = 3;
+                } else if (gReceivedTextNonEmpty.mUnk_2c == 7) {
+                    gReceivedTextNonEmpty.mUnk_2c = 3;
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 3;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(15, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 3;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(15, 0);
                 }
             }
             break;
         case 2:
             if (a0->mResult == 0) {
-                if (data_ov004_022f0410.mUnk_2c == 2) {
+                if (gReceivedTextNonEmpty.mUnk_2c == 2) {
                     WCM_Finish();
-                    data_ov004_022f0410.mUnk_2c = 0;
-                    if (data_ov004_022f0490 != NULL) {
-                        data_ov004_022f0490(20, 0);
+                    gReceivedTextNonEmpty.mUnk_2c = 0;
+                    if (gExchangeEventCallback != NULL) {
+                        gExchangeEventCallback(20, 0);
                     }
                 }
             } else {
-                data_ov004_022f0410.mUnk_2c = 3;
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(2, 0);
+                gReceivedTextNonEmpty.mUnk_2c = 3;
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(2, 0);
                 }
             }
             break;
         case 7:
-            if (data_ov004_022f0410.mUnk_2c == 5) {
-                if (data_ov004_022f0490 != NULL) {
-                    data_ov004_022f0490(5, 0);
+            if (gReceivedTextNonEmpty.mUnk_2c == 5) {
+                if (gExchangeEventCallback != NULL) {
+                    gExchangeEventCallback(5, 0);
                 }
             }
             break;
         case 8:
-            if (data_ov004_022f0490 != NULL) {
-                data_ov004_022f0490(4, 0);
+            if (gExchangeEventCallback != NULL) {
+                gExchangeEventCallback(4, 0);
             }
             break;
         case 9:
-            data_ov004_022f0410.mUnk_2c = 0;
-            if (data_ov004_022f0490 != NULL) {
-                data_ov004_022f0490(3, 0);
+            gReceivedTextNonEmpty.mUnk_2c = 0;
+            if (gExchangeEventCallback != NULL) {
+                gExchangeEventCallback(3, 0);
             }
             break;
         case 0:
         default:
-            if (data_ov004_022f0490 != NULL) {
-                data_ov004_022f0490(1, 0);
+            if (gExchangeEventCallback != NULL) {
+                gExchangeEventCallback(1, 0);
             }
             break;
     }
 }
 
-s32 func_ov004_02279cec(void) {
-    switch (data_ov004_022f0410.mUnk_2c) {
+s32 StartExchangeReturnToIdle(void) {
+    switch (gReceivedTextNonEmpty.mUnk_2c) {
         case 5:
             if (WCM_SearchAsync(NULL, NULL, 0) == 3) {
                 break;
@@ -239,7 +242,7 @@ s32 func_ov004_02279cec(void) {
             }
             return 0;
         case 1:
-            if (WCM_StartupAsync(data_ov004_022f0410.mUnk_08, func_ov004_022799e0) == 3) {
+            if (WCM_StartupAsync(gReceivedTextNonEmpty.mUnk_08, ExchangeWcmNotifyCallback) == 3) {
                 break;
             }
             return 0;
@@ -255,7 +258,7 @@ s32 func_ov004_02279cec(void) {
     return 1;
 }
 
-s32 func_ov004_02279d54(WMBssDesc *a0, s32 a1) {
+s32 CopyExchangeScanRecords(WMBssDesc *a0, s32 a1) {
     WMBssDesc *v1;
     s32 v2;
     s32 v3;
@@ -280,44 +283,45 @@ s32 func_ov004_02279d54(WMBssDesc *a0, s32 a1) {
     return v2;
 }
 
-s32 func_ov004_02279d98(const u8 *a0, const u8 *a1, s32 a2, s32 a3) {
+s32 StartExchangeSearch(const u8 *a0, const u8 *a1, s32 a2, s32 a3) {
     OSIntrMode v1;
     s32 i;
     u8 *d;
 
     v1 = OS_DisableInterrupts();
-    data_ov004_022f0410.mUnk_60 = a3;
-    data_ov004_022f0410.mUnk_44 = data_ov004_022f08c8;
+    gReceivedTextNonEmpty.mUnk_60 = a3;
+    gReceivedTextNonEmpty.mUnk_44 = gExchangeSearchAddressBytes;
     if (a0 != NULL) {
-        d = data_ov004_022f08c8;
+        d = gExchangeSearchAddressBytes;
         for (i = 0; i < 6; i++) {
             *d++ = *a0++;
         }
     } else {
-        MI_CpuFill8(data_ov004_022f08c8, 0xff, 6);
-        data_ov004_022f0410.mUnk_44 = (u8 *) WCM_Bssid_Any;
+        MI_CpuFill8(gExchangeSearchAddressBytes, 0xff, 6);
+        gReceivedTextNonEmpty.mUnk_44 = (u8 *) WCM_Bssid_Any;
     }
-    data_ov004_022f0410.mUnk_48 = data_ov004_022f0900;
+    gReceivedTextNonEmpty.mUnk_48 = gExchangeSearchEssidBytes;
     if (a1 != NULL && a2 > 0 && a2 < 0x20) {
-        d = data_ov004_022f0900;
+        d = gExchangeSearchEssidBytes;
         for (i = 0; i < a2; i++) {
             *d++ = *a1++;
         }
         for (; i < 0x20; i++) {
-            data_ov004_022f0900[i] = 0;
+            gExchangeSearchEssidBytes[i] = 0;
         }
     } else {
-        MI_CpuFill8(data_ov004_022f0900, 0xff, 0x20);
-        data_ov004_022f0410.mUnk_48 = (u8 *) WCM_Essid_Any;
+        MI_CpuFill8(gExchangeSearchEssidBytes, 0xff, 0x20);
+        gReceivedTextNonEmpty.mUnk_48 = (u8 *) WCM_Essid_Any;
     }
-    if (data_ov004_022f0410.mUnk_2c == 3) {
-        if (WCM_SearchAsync(data_ov004_022f08c8, data_ov004_022f0410.mUnk_48, data_ov004_022f0410.mUnk_60) == 3) {
-            data_ov004_022f0410.mUnk_2c = 6;
+    if (gReceivedTextNonEmpty.mUnk_2c == 3) {
+        if (WCM_SearchAsync(gExchangeSearchAddressBytes, gReceivedTextNonEmpty.mUnk_48,
+                            gReceivedTextNonEmpty.mUnk_60) == 3) {
+            gReceivedTextNonEmpty.mUnk_2c = 6;
             OS_RestoreInterrupts(v1);
             return 1;
         }
-    } else if (func_ov004_02279cec() == 1) {
-        data_ov004_022f0410.mUnk_2c = 6;
+    } else if (StartExchangeReturnToIdle() == 1) {
+        gReceivedTextNonEmpty.mUnk_2c = 6;
         OS_RestoreInterrupts(v1);
         return 1;
     }
@@ -325,13 +329,13 @@ s32 func_ov004_02279d98(const u8 *a0, const u8 *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 func_ov004_02279e80(void) {
+s32 DisconnectExchange(void) {
     OSIntrMode v1;
 
     v1 = OS_DisableInterrupts();
-    if (data_ov004_022f0410.mUnk_2c == 7) {
+    if (gReceivedTextNonEmpty.mUnk_2c == 7) {
         if (WCM_DisconnectAsync() == 3) {
-            data_ov004_022f0410.mUnk_2c = 4;
+            gReceivedTextNonEmpty.mUnk_2c = 4;
             OS_RestoreInterrupts(v1);
             return 1;
         }
@@ -340,21 +344,21 @@ s32 func_ov004_02279e80(void) {
     return 0;
 }
 
-s32 func_ov004_02279eb8(void) {
+s32 CleanupExchangeWcm(void) {
     OSIntrMode v1;
 
     v1 = OS_DisableInterrupts();
-    if (data_ov004_022f0410.mUnk_2c == 3) {
+    if (gReceivedTextNonEmpty.mUnk_2c == 3) {
         if (WCM_CleanupAsync() != 3) {
             OS_RestoreInterrupts(v1);
             return 0;
         }
-        data_ov004_022f0410.mUnk_2c = 2;
+        gReceivedTextNonEmpty.mUnk_2c = 2;
         OS_RestoreInterrupts(v1);
         return 1;
     }
-    if (func_ov004_02279cec() == 1) {
-        data_ov004_022f0410.mUnk_2c = 2;
+    if (StartExchangeReturnToIdle() == 1) {
+        gReceivedTextNonEmpty.mUnk_2c = 2;
         OS_RestoreInterrupts(v1);
         return 1;
     }
@@ -362,26 +366,26 @@ s32 func_ov004_02279eb8(void) {
     return 0;
 }
 
-s32 func_ov004_02279f10(WMBssDesc *a0, WCMWepDesc *a1, s32 a2) {
+s32 ConnectExchangeToEntry(WMBssDesc *a0, WCMWepDesc *a1, s32 a2) {
     OSIntrMode v1;
 
     v1 = OS_DisableInterrupts();
-    data_ov004_022f0410.mUnk_58 = a2;
+    gReceivedTextNonEmpty.mUnk_58 = a2;
     if (a1 != NULL) {
-        MI_CpuCopy8(a1, data_ov004_022f0410.mUnk_28, 0x60);
+        MI_CpuCopy8(a1, gReceivedTextNonEmpty.mUnk_28, 0x60);
     } else {
-        MI_CpuFill8(data_ov004_022f0410.mUnk_28, 0, 0x60);
+        MI_CpuFill8(gReceivedTextNonEmpty.mUnk_28, 0, 0x60);
     }
-    MIi_CpuCopy32(a0, data_ov004_022f0410.mUnk_4c, 0xc0);
-    if (func_ov004_02279cec() == 1) {
-        data_ov004_022f0410.mUnk_2c = 8;
+    MIi_CpuCopy32(a0, gReceivedTextNonEmpty.mUnk_4c, 0xc0);
+    if (StartExchangeReturnToIdle() == 1) {
+        gReceivedTextNonEmpty.mUnk_2c = 8;
         OS_RestoreInterrupts(v1);
         return 1;
     }
-    if (data_ov004_022f0410.mUnk_2c == 3) {
-        if (WCM_ConnectAsync(data_ov004_022f0410.mUnk_4c, data_ov004_022f0410.mUnk_28, data_ov004_022f0410.mUnk_58) ==
-            3) {
-            data_ov004_022f0410.mUnk_2c = 8;
+    if (gReceivedTextNonEmpty.mUnk_2c == 3) {
+        if (WCM_ConnectAsync(gReceivedTextNonEmpty.mUnk_4c, gReceivedTextNonEmpty.mUnk_28,
+                             gReceivedTextNonEmpty.mUnk_58) == 3) {
+            gReceivedTextNonEmpty.mUnk_2c = 8;
             OS_RestoreInterrupts(v1);
             return 1;
         }
@@ -390,32 +394,32 @@ s32 func_ov004_02279f10(WMBssDesc *a0, WCMWepDesc *a1, s32 a2) {
     return 0;
 }
 
-s32 func_ov004_02279f94(void (*a0)(s32, s32), s32 a1, s32 a2) {
+s32 InitExchangeWcm(void (*a0)(s32, s32), s32 a1, s32 a2) {
     OSIntrMode v1;
 
     v1 = OS_DisableInterrupts();
-    data_ov004_022f0410.mUnk_28 = (WCMWepDesc *) a1;
-    data_ov004_022f0410.mUnk_08 = (WCMConfig *) ((a1 + 0x63) & ~3);
-    data_ov004_022f0410.mUnk_3c = (WCMWork *) (((s32) data_ov004_022f0410.mUnk_08 + 0x2f) & ~0x1f);
-    data_ov004_022f0410.mUnk_4c = (WMBssDesc *) (((s32) data_ov004_022f0410.mUnk_3c + 0x231f) & ~0x1f);
-    data_ov004_022f0410.mUnk_08->mPbdBuffer = (u8 *) (((s32) data_ov004_022f0410.mUnk_4c + 0xdf) & ~0x1f);
-    data_ov004_022f0410.mUnk_08->mNbdBuffer = a1 + a2 - (s32) data_ov004_022f0410.mUnk_08->mPbdBuffer;
-    data_ov004_022f0410.mUnk_08->mNbdMode = 0;
-    data_ov004_022f0410.mUnk_08->mDmaNo = 3;
-    data_ov004_022f0490 = a0;
-    if (data_ov004_022f0410.mUnk_2c == 0) {
-        if (WCM_Init(data_ov004_022f0410.mUnk_3c, 0x2300) != 0) {
+    gReceivedTextNonEmpty.mUnk_28 = (WCMWepDesc *) a1;
+    gReceivedTextNonEmpty.mUnk_08 = (WCMConfig *) ((a1 + 0x63) & ~3);
+    gReceivedTextNonEmpty.mUnk_3c = (WCMWork *) (((s32) gReceivedTextNonEmpty.mUnk_08 + 0x2f) & ~0x1f);
+    gReceivedTextNonEmpty.mUnk_4c = (WMBssDesc *) (((s32) gReceivedTextNonEmpty.mUnk_3c + 0x231f) & ~0x1f);
+    gReceivedTextNonEmpty.mUnk_08->mPbdBuffer = (u8 *) (((s32) gReceivedTextNonEmpty.mUnk_4c + 0xdf) & ~0x1f);
+    gReceivedTextNonEmpty.mUnk_08->mNbdBuffer = a1 + a2 - (s32) gReceivedTextNonEmpty.mUnk_08->mPbdBuffer;
+    gReceivedTextNonEmpty.mUnk_08->mNbdMode = 0;
+    gReceivedTextNonEmpty.mUnk_08->mDmaNo = 3;
+    gExchangeEventCallback = a0;
+    if (gReceivedTextNonEmpty.mUnk_2c == 0) {
+        if (WCM_Init(gReceivedTextNonEmpty.mUnk_3c, 0x2300) != 0) {
             OS_RestoreInterrupts(v1);
             return 0;
         }
-        data_ov004_022f0410.mUnk_2c = 1;
+        gReceivedTextNonEmpty.mUnk_2c = 1;
     }
-    if (data_ov004_022f0410.mUnk_2c == 1) {
-        if (WCM_StartupAsync(data_ov004_022f0410.mUnk_08, func_ov004_022799e0) != 3) {
+    if (gReceivedTextNonEmpty.mUnk_2c == 1) {
+        if (WCM_StartupAsync(gReceivedTextNonEmpty.mUnk_08, ExchangeWcmNotifyCallback) != 3) {
             OS_RestoreInterrupts(v1);
             return 0;
         }
-        data_ov004_022f0410.mUnk_2c = 4;
+        gReceivedTextNonEmpty.mUnk_2c = 4;
         OS_RestoreInterrupts(v1);
         return 1;
     }
@@ -423,85 +427,85 @@ s32 func_ov004_02279f94(void (*a0)(s32, s32), s32 a1, s32 a2) {
     return 0;
 }
 
-s32 func_ov004_0227a050(void) {
-    return data_ov004_022f0410.mUnk_2c;
+s32 GetExchangeWcmState(void) {
+    return gReceivedTextNonEmpty.mUnk_2c;
 }
 
-void *func_ov004_0227a05c(s32 a0, s32 a1) {
+void *CallAllocFunctionWithMutex(s32 a0, s32 a1) {
     void *v1;
 
     if (a1 > 0) {
-        OS_LockMutex(&data_ov004_022f04a4);
-        v1 = data_ov004_022f0410.mUnk_04(a1);
-        OS_UnlockMutex(&data_ov004_022f04a4);
+        OS_LockMutex(&gAllocMutex);
+        v1 = gReceivedTextNonEmpty.mUnk_04(a1);
+        OS_UnlockMutex(&gAllocMutex);
         return v1;
     }
     return 0;
 }
 
-void func_ov004_0227a08c(s32 a0, void *a1, s32 a2) {
+void CallFreeFunctionWithMutex(s32 a0, void *a1, s32 a2) {
     if (a1 != NULL && a2 > 0) {
-        OS_LockMutex(&data_ov004_022f04a4);
-        data_ov004_022f0410.mUnk_0c(a1);
-        OS_UnlockMutex(&data_ov004_022f04a4);
+        OS_LockMutex(&gAllocMutex);
+        gReceivedTextNonEmpty.mUnk_0c(a1);
+        OS_UnlockMutex(&gAllocMutex);
     }
 }
 
-void func_ov004_0227a0b4(void) {
+void ClearEventQueue(void) {
     s32 v1;
     s32 i;
 
     v1 = OS_DisableInterrupts();
-    data_ov004_022f0410.mUnk_68 = 0;
-    data_ov004_022f0410.mUnk_6c = 0;
+    gReceivedTextNonEmpty.mUnk_68 = 0;
+    gReceivedTextNonEmpty.mUnk_6c = 0;
     for (i = 0; i < 4; i++) {
-        data_ov004_022f0494[i] = 0;
+        gEvents[i] = 0;
     }
     OS_RestoreInterrupts(v1);
 }
 
-s32 func_ov004_0227a0dc(void) {
+s32 DequeueEvent(void) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     v1 = OS_DisableInterrupts();
-    v2 = data_ov004_022f0410.mUnk_6c;
-    if (data_ov004_022f0410.mUnk_68 == v2) {
+    v2 = gReceivedTextNonEmpty.mUnk_6c;
+    if (gReceivedTextNonEmpty.mUnk_68 == v2) {
         v3 = 0;
     } else {
-        v3 = data_ov004_022f0494[v2];
+        v3 = gEvents[v2];
         v4 = v2 + 1;
-        data_ov004_022f0410.mUnk_6c = v4;
+        gReceivedTextNonEmpty.mUnk_6c = v4;
         if (v4 >= 4) {
-            data_ov004_022f0410.mUnk_6c = 0;
+            gReceivedTextNonEmpty.mUnk_6c = 0;
         }
     }
     OS_RestoreInterrupts(v1);
     return v3;
 }
 
-void func_ov004_0227a114(s32 a0, s32 a1) {
+void EnqueueEventEx(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = data_ov004_022f0410.mUnk_68;
-    v2 = data_ov004_022f0410.mUnk_6c;
+    v1 = gReceivedTextNonEmpty.mUnk_68;
+    v2 = gReceivedTextNonEmpty.mUnk_6c;
     if (v1 + 1 != v2 && v1 != v2 + 3) {
-        data_ov004_022f0494[v1] = a0;
-        data_ov004_022f0410.mUnk_68 = v1 + 1;
+        gEvents[v1] = a0;
+        gReceivedTextNonEmpty.mUnk_68 = v1 + 1;
         if (v1 + 1 >= 4) {
-            data_ov004_022f0410.mUnk_68 = 0;
+            gReceivedTextNonEmpty.mUnk_68 = 0;
         }
     }
 }
 
-void func_ov004_0227a144(void *a0) {
-    func_ov004_0227a114((s32) a0, 0);
+void EnqueueEvent(void *a0) {
+    EnqueueEventEx((s32) a0, 0);
 }
 
-s32 func_ov004_0227a150(s32 a0) {
+s32 InitExchangeWiFi(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -509,22 +513,22 @@ s32 func_ov004_0227a150(s32 a0) {
     s32 v5;
 
     v1 = 1;
-    data_ov004_022f0410.mUnk_70 = a0;
-    func_ov004_0227a0b4();
+    gReceivedTextNonEmpty.mUnk_70 = a0;
+    ClearEventQueue();
     v4 = a0 * 0xd0;
-    data_ov004_022f0410.mUnk_54 = data_ov004_022f0410.mUnk_04(v4 + 0x24d0 + a0 * 0xc0);
-    if (data_ov004_022f0410.mUnk_54 == 0) {
+    gReceivedTextNonEmpty.mUnk_54 = gReceivedTextNonEmpty.mUnk_04(v4 + 0x24d0 + a0 * 0xc0);
+    if (gReceivedTextNonEmpty.mUnk_54 == 0) {
         return -1;
     }
-    data_ov004_022f0410.mUnk_40 = ((s32) data_ov004_022f0410.mUnk_54 + 31LL) & ~31LL;
+    gReceivedTextNonEmpty.mUnk_40 = ((s32) gReceivedTextNonEmpty.mUnk_54 + 31LL) & ~31LL;
     v5 = v4 + 0x2490;
-    data_ov004_022f0410.mUnk_5c = (WMBssDesc *) (u32) ((data_ov004_022f0410.mUnk_40 + v5 + 31LL) & ~31LL);
-    if (func_ov004_02279f94(func_ov004_0227a114, data_ov004_022f0410.mUnk_40, v5) == 0) {
+    gReceivedTextNonEmpty.mUnk_5c = (WMBssDesc *) (u32) ((gReceivedTextNonEmpty.mUnk_40 + v5 + 31LL) & ~31LL);
+    if (InitExchangeWcm(EnqueueEventEx, gReceivedTextNonEmpty.mUnk_40, v5) == 0) {
         return -2;
     }
     do {
-        func_020779a0(10);
-        while ((v3 = func_ov004_0227a0dc()) != 0) {
+        OS_Sleep(10);
+        while ((v3 = DequeueEvent()) != 0) {
             switch (v3) {
                 case 4:
                 case 5:
@@ -543,15 +547,15 @@ s32 func_ov004_0227a150(s32 a0) {
     return v2;
 }
 
-s32 func_ov004_0227a1f4(void) {
+s32 ReleaseExchangeWiFi(void) {
     s32 v1;
     s32 v2;
 
     v1 = 1;
-    if (func_ov004_02279eb8() != 0) {
+    if (CleanupExchangeWcm() != 0) {
         do {
-            func_020779a0(10);
-            while ((v2 = func_ov004_0227a0dc()) != 0) {
+            OS_Sleep(10);
+            while ((v2 = DequeueEvent()) != 0) {
                 switch (v2) {
                     case 4:
                     case 5:
@@ -566,14 +570,14 @@ s32 func_ov004_0227a1f4(void) {
             }
         } while (v1 != 0);
     }
-    if (data_ov004_022f0410.mUnk_54 != 0) {
-        data_ov004_022f0410.mUnk_0c(data_ov004_022f0410.mUnk_54);
-        data_ov004_022f0410.mUnk_54 = 0;
+    if (gReceivedTextNonEmpty.mUnk_54 != 0) {
+        gReceivedTextNonEmpty.mUnk_0c(gReceivedTextNonEmpty.mUnk_54);
+        gReceivedTextNonEmpty.mUnk_54 = 0;
     }
     return 1;
 }
 
-s32 func_ov004_0227a24c(void) {
+s32 ConnectExchangeAndStartSockets(void) {
     s32 v1;
     s32 v2;
     WMBssDesc *v3;
@@ -582,26 +586,26 @@ s32 func_ov004_0227a24c(void) {
 
     v1 = 1;
     v2 = -2;
-    v3 = data_ov004_022f0410.mUnk_5c + data_ov004_022f0410.mUnk_18;
+    v3 = gReceivedTextNonEmpty.mUnk_5c + gReceivedTextNonEmpty.mUnk_18;
     if (v3 == 0) {
         return 0;
     }
-    if (func_ov004_02279f10(v3, NULL, 0x30000) == 0) {
+    if (ConnectExchangeToEntry(v3, NULL, 0x30000) == 0) {
         return -2;
     }
     OS_CreateAlarm(&v5);
-    OS_SetAlarm(&v5, 0x3fec42, func_ov004_0227a144, (void *) 0x12);
+    OS_SetAlarm(&v5, 0x3fec42, EnqueueEvent, (void *) 0x12);
     do {
-        if (func_ov004_0227cf2c() >= data_ov004_022b1860.mUnk_0c) {
+        if (GetTickMilliseconds() >= gFirstReplyItemBuffer.mUnk_0c) {
             v2 = -3;
             break;
         }
-        if (data_ov004_022f0410.mUnk_10 != 0) {
+        if (gReceivedTextNonEmpty.mUnk_10 != 0) {
             v2 = -8;
             break;
         }
-        func_020779a0(10);
-        while ((v4 = func_ov004_0227a0dc()) != 0) {
+        OS_Sleep(10);
+        while ((v4 = DequeueEvent()) != 0) {
             switch (v4) {
                 case 4:
                 case 5:
@@ -613,10 +617,10 @@ s32 func_ov004_0227a24c(void) {
                     v2 = 1;
                     break;
                 case 13:
-                    if (data_ov004_022f0410.mUnk_10 != 0) {
+                    if (gReceivedTextNonEmpty.mUnk_10 != 0) {
                         v1 = 0;
                         v2 = -8;
-                    } else if (func_ov004_02279f10(v3, NULL, 0x30000) == 0) {
+                    } else if (ConnectExchangeToEntry(v3, NULL, 0x30000) == 0) {
                         return v2;
                     }
                     break;
@@ -627,29 +631,29 @@ s32 func_ov004_0227a24c(void) {
         }
     } while (v1 != 0);
     OS_CancelAlarm(&v5);
-    while (func_ov004_0227a0dc() != 0) {
+    while (DequeueEvent() != 0) {
     }
     if (v2 > 0) {
-        data_ov004_022f0410.mUnk_20 = 1;
-        if (func_022a0034((u8 *) &data_ov004_022b1874) < 0) {
+        gReceivedTextNonEmpty.mUnk_20 = 1;
+        if (SOC_Startup((u8 *) &gExchangeSocketConfig) < 0) {
             v2 = -2;
         } else {
-            data_ov004_022f0410.mUnk_24 = 1;
+            gReceivedTextNonEmpty.mUnk_24 = 1;
         }
     }
     return v2;
 }
 
-void func_ov004_0227a370(void) {
+void DisconnectExchangeAndStopSockets(void) {
     s32 v1;
     s32 v2;
 
     v1 = 1;
-    if (data_ov004_022f0410.mUnk_20 != 0) {
-        if (func_ov004_02279e80() != 0) {
+    if (gReceivedTextNonEmpty.mUnk_20 != 0) {
+        if (DisconnectExchange() != 0) {
             do {
-                func_020779a0(10);
-                while ((v2 = func_ov004_0227a0dc()) != 0) {
+                OS_Sleep(10);
+                while ((v2 = DequeueEvent()) != 0) {
                     switch (v2) {
                         case 4:
                         case 5:
@@ -664,15 +668,15 @@ void func_ov004_0227a370(void) {
                 }
             } while (v1 != 0);
         }
-        data_ov004_022f0410.mUnk_20 = 0;
+        gReceivedTextNonEmpty.mUnk_20 = 0;
     }
-    if (data_ov004_022f0410.mUnk_24 != 0) {
-        data_ov004_022f0410.mUnk_24 = 0;
-        func_022a01a8();
+    if (gReceivedTextNonEmpty.mUnk_24 != 0) {
+        gReceivedTextNonEmpty.mUnk_24 = 0;
+        SOC_Cleanup();
     }
 }
 
-s32 func_ov004_0227a3d4(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2) {
+s32 FindEntryWithBit4NewlyCleared(struct EntrySummaryList *a0, struct EntrySummaryList *a1, s32 *a2) {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -757,4 +761,4 @@ s32 func_ov004_0227a3d4(struct EntrySummaryList *a0, struct EntrySummaryList *a1
 
 #pragma thumb off
 
-struct Unkov004_022b1860 data_ov004_022b1860 = {data_ov004_022f094c, 1, 0x800, 0xffffffff, 0x40};
+struct Unkov004_022b1860 gFirstReplyItemBuffer = {data_ov004_022f094c, 1, 0x800, 0xffffffff, 0x40};

@@ -20,9 +20,9 @@ struct Unk022a0530 {
 extern "C" {
 #endif
 
-s32 func_ov004_022a0358(s32 a0, s32 a1);
-void func_ov004_022a0530(struct Unk022a0530 *a0);
-void func_ov004_022a07bc(s32 (*a0)());
+s32 ExecSetSocketSslCommand(s32 a0, s32 a1);
+void CPS_Startup(struct Unk022a0530 *a0);
+void CPS_SetScavengerCallback(s32 (*a0)());
 
 #ifdef __cplusplus
 }

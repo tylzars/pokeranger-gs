@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022a5bec(HttpsState *a0);
+s32 ComputeParsedItemCheckFlags(HttpsState *a0);
 
 #ifdef __cplusplus
 }

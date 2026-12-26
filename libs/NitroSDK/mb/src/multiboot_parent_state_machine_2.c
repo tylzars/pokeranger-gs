@@ -3,7 +3,7 @@
 #include "code_020892e8.h"
 
 extern u32 gNextSendBlockSetMask;
-WMMpRecvData *func_0208529c(WMMpRecvHeader *header, u32 aid);
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 
 void MBi_CommParentRecvData(void *header) {
     u16 i;
@@ -15,9 +15,9 @@ void MBi_CommParentRecvData(void *header) {
     }
     gNextSendBlockSetMask = 0;
     for (i = 1; i <= 15; i++) {
-        p = (u16 *) func_0208529c(header, i);
+        p = (u16 *) WM_ReadMPData(header, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
-            func_02087b48((u8 *) p, i);
+            MBi_CommParentRecvDataPerChild((u8 *) p, i);
         }
     }
 }

@@ -15,11 +15,11 @@ extern "C" {
 struct EssidEntry;
 struct EssidMelcoRequest;
 struct EssidEntryList;
-void func_ov004_02278da4(WMBssDesc *a0, struct EssidEntry *a1);
-void func_ov004_02278e30(struct EssidMelcoRequest *a0, WMBssDesc *a1);
-void func_ov004_02278e54(struct EssidEntryList *a0, WMBssDesc *a1, s32 a2);
-void func_ov004_02278e64(s32 a0, s32 a1);
-void func_ov004_02278e78(void *a0);
+void ConvertRecordToEssidEntry(WMBssDesc *a0, struct EssidEntry *a1);
+void SetRecordEssidFromRequest(struct EssidMelcoRequest *a0, WMBssDesc *a1);
+void FillEssidEntryListFromRecord(struct EssidEntryList *a0, WMBssDesc *a1, s32 a2);
+void SendQueueMessage(s32 a0, s32 a1);
+void AlarmSendQueueMessage(void *a0);
 
 #ifdef __cplusplus
 }

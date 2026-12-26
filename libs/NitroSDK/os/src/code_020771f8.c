@@ -17,7 +17,7 @@ u8 data_020c656c[24];
 u8 data_020c6588[12];
 u8 data_020c6654[392];
 
-void func_020771f8(void) {
+void OS_InitThread(void) {
     s32 v1;
 
     if (data_020c6560.initialized != 0) {
@@ -48,14 +48,14 @@ void func_020771f8(void) {
     data_020c6560.ti.mIrqDepth = 0;
     *(volatile s32 *) 0x27fffa0 = (s32) &OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&data_020c6560.ti.mIdleThread, (void (*)(void *)) func_02077a90, 0,
+    OS_CreateThread(&data_020c6560.ti.mIdleThread, (void (*)(void *)) OSi_IdleThreadProc, 0,
                     data_020c6560.mIdleStack + sizeof(data_020c6560.mIdleStack), sizeof(data_020c6560.mIdleStack),
                     0x1f);
     data_020c6560.ti.mIdleThread.mPriority = 0x20;
     data_020c6560.ti.mIdleThread.mState = 1;
 }
 
-s32 func_02077340(void) {
+s32 OS_IsThreadAvailable(void) {
     return *(s32 *) ((u8 *) data_020c656c);
 }
 

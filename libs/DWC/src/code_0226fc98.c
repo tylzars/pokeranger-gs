@@ -6,12 +6,12 @@
 
 struct Unkov004_022ef364 data_ov004_022ef364;
 
-void func_ov004_02271884(struct Http *a0);
-void func_ov004_02271340(struct Http *a0);
-void func_ov004_02270170(void *a0);
-s32 func_ov004_02270060(s32 a0);
+void ReleaseHttp(struct Http *a0);
+void DWC_Http_Abort(struct Http *a0);
+void DWCi_Auth_Thread(void *a0);
+s32 DWCi_Auth_Start(s32 a0);
 
-s32 func_ov004_0226fc98(struct AuthCreateParams *a0, struct Http *a1) {
+s32 DWC_Auth_Create(struct AuthCreateParams *a0, struct Http *a1) {
     void *(*v1)(char *, s32);
     struct DWCAuth *v2;
     s32 v6;
@@ -34,34 +34,34 @@ s32 func_ov004_0226fc98(struct AuthCreateParams *a0, struct Http *a1) {
     v2->mCreateParams = *a0;
     v2->mCreateParams.mUnk_32 = 0;
     data_ov004_022ef364.mAuth->mCreateParams.mUnk_35[0xa] = 0;
-    data_ov004_022ef364.mAuth->mError = func_ov004_02270060(1);
+    data_ov004_022ef364.mAuth->mError = DWCi_Auth_Start(1);
     v6 = data_ov004_022ef364.mAuth->mError;
     if (v6 != 0) {
         return v6;
     }
     data_ov004_022ef364.mIsWfc = 0;
-    func_ov004_0226fdbc();
+    DWCi_Auth_StartThread();
     return 0;
 }
 
-void func_ov004_0226fdbc(void) {
+void DWCi_Auth_StartThread(void) {
     OS_InitMutex(&data_ov004_022ef364.mAuth->mMutex);
     data_ov004_022ef364.mAuth->mAbort = 0;
     if (data_ov004_022ef364.mAuth->mThread.mId == 0 ||
         OS_IsThreadTerminated(&data_ov004_022ef364.mAuth->mThread) != 0) {
-        OS_CreateThread(&data_ov004_022ef364.mAuth->mThread, func_ov004_02270170, &data_ov004_022ef364.mAuth,
+        OS_CreateThread(&data_ov004_022ef364.mAuth->mThread, DWCi_Auth_Thread, &data_ov004_022ef364.mAuth,
                         data_ov004_022ef364.mAuth->mStack + 0x1000, 0x1000, 0x10);
         OS_WakeupThreadDirect(&data_ov004_022ef364.mAuth->mThread);
     }
 }
 
-void func_ov004_0226fe70(void) {
+void DWC_Auth_Abort(void) {
     if (data_ov004_022ef364.mAuth != NULL) {
         OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
         data_ov004_022ef364.mAuth->mAbort = 1;
         OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
         if (data_ov004_022ef364.mAuth->mHttp != NULL) {
-            func_ov004_02271340(data_ov004_022ef364.mAuth->mHttp);
+            DWC_Http_Abort(data_ov004_022ef364.mAuth->mHttp);
         }
         if (data_ov004_022ef364.mAuth->mThread.mId != 0) {
             OS_JoinThread(&data_ov004_022ef364.mAuth->mThread);
@@ -69,25 +69,25 @@ void func_ov004_0226fe70(void) {
     }
 }
 
-void func_ov004_0226fefc(void) {
+void DWC_Auth_Destroy(void) {
     if (data_ov004_022ef364.mAuth != NULL) {
         void (*v1)(char *, void *, s32) = data_ov004_022ef364.mAuth->mCreateParams.mFree;
 
         if (data_ov004_022ef364.mAuth->mHttp != NULL) {
-            func_ov004_02271884(data_ov004_022ef364.mAuth->mHttp);
+            ReleaseHttp(data_ov004_022ef364.mAuth->mHttp);
         }
         v1("FREE DWCauth", data_ov004_022ef364.mAuth, 0);
         data_ov004_022ef364.mAuth = NULL;
     }
 }
 
-void func_ov004_0226ff54(void) {
+void DWC_Auth_Join(void) {
     if (data_ov004_022ef364.mAuth->mThread.mId != 0) {
         OS_JoinThread(&data_ov004_022ef364.mAuth->mThread);
     }
 }
 
-s32 func_ov004_0226ff84(void) {
+s32 DWC_Auth_GetError(void) {
     s32 v1;
 
     if (data_ov004_022ef364.mAuth == NULL) {
@@ -99,7 +99,7 @@ s32 func_ov004_0226ff84(void) {
     return v1;
 }
 
-void func_ov004_0226ffd0(s32 *a0) {
+void DWC_Auth_GetResult(s32 *a0) {
     s32 v1;
 
     if (data_ov004_022ef364.mAuth == NULL) {

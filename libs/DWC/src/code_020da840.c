@@ -16,7 +16,7 @@
 #include "ov027/code_020da640.h"
 
 struct Unkov027_020da5a8;
-struct Unkov027_020da5a8 *func_ov027_020da5a8(void);
+struct Unkov027_020da5a8 *GetBeaconBuffer(void);
 
 struct Unkov004_022f2d06_15 {
     /* 00 */ u16 mUnk_00;
@@ -52,22 +52,22 @@ struct Unkov027_020da9fc {
     /* 10 */ s32 mBody;
 };
 
-s32 func_ov027_020da7bc();
+s32 MakeScrambleSeed();
 u32 GetCRC16();
-s32 func_ov027_020da7b4();
+s32 GetPacketHeaderSize();
 void *MI_CpuCopy8();
-void _Z19func_ov027_020daaa0P17Unkov027_020da9fc();
-s32 func_ov027_020da7e0(u32 a0, u32 a1, s32 *a2);
+void _Z13NopLinkPacketP17Unkov027_020da9fc();
+s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
-void func_ov027_020da840(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4) {
+void BuildPacket(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk020da840C *v1;
     u8 v2;
 
-    v1 = func_ov027_020da6d8();
+    v1 = GetBeaconTags();
     a0->mHeader.mUnk_00_0 = v1->mUnk_00.mUnk_00_0;
     a0->mHeader.mUnk_00_8 = v1->mUnk_00.mUnk_00_8;
     a0->mHeader.mUnk_00_12 = v1->mUnk_00.mUnk_00_12;
-    a0->mHeader.mUnk_00_16 = (u16) func_ov027_020da7bc();
+    a0->mHeader.mUnk_00_16 = (u16) MakeScrambleSeed();
     a0->mCallerHeader.mUnk_00_0 = v1->mUnk_04.mUnk_00_0;
     a0->mCallerHeader.mUnk_00_8 = v1->mUnk_04.mUnk_00_8;
     v2 = a4;
@@ -76,26 +76,26 @@ void func_ov027_020da840(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3,
     a0->mType = v2;
     a0->mStatus = a3;
     a0->mCrc = GetCRC16(0, a1, a2);
-    a0->mHeaderSize = func_ov027_020da7b4();
+    a0->mHeaderSize = GetPacketHeaderSize();
     a0->mDataSize = a2;
     if (a2 != 0) {
         MI_CpuCopy8(a1, (u8 *) a0 + a0->mHeaderSize, a2);
     }
-    _Z19func_ov027_020daaa0P17Unkov027_020da9fc(a0);
+    _Z13NopLinkPacketP17Unkov027_020da9fc(a0);
     if (v1->mUnk_00.mUnk_00_12 == 1) {
-        func_ov027_020da7e0(a0->mHeader.mUnk_00_16, a2 + a0->mHeaderSize - 4, (s32 *) &a0->mCallerHeader);
+        ScramblePacketWords(a0->mHeader.mUnk_00_16, a2 + a0->mHeaderSize - 4, (s32 *) &a0->mCallerHeader);
     }
 }
 
-void func_ov027_020da9fc(struct Unkov027_020da9fc *a0) {
+void UnscrambleWirelessPacket(struct Unkov027_020da9fc *a0) {
     u32 v1;
 
-    func_ov027_020da6d8();
+    GetBeaconTags();
     if (a0->mHeader.mUnk_00_12 != 1) {
         return;
     }
-    v1 = func_ov027_020da7e0(a0->mHeader.mUnk_00_16, 0xc, (s32 *) &a0->mCallerHeader);
-    func_ov027_020da7e0(v1, a0->mHeaderSize + a0->mDataSize - 0x10, &a0->mBody);
+    v1 = ScramblePacketWords(a0->mHeader.mUnk_00_16, 0xc, (s32 *) &a0->mCallerHeader);
+    ScramblePacketWords(v1, a0->mHeaderSize + a0->mDataSize - 0x10, &a0->mBody);
 }
 
 struct Unkov027_020da9fc_2 {
@@ -106,7 +106,7 @@ struct Unkov027_020da9fc_2 {
     /* 10 */ s32 mBody;
 };
 
-s32 func_ov027_020daa4c(struct Unkov027_020da9fc_2 *a0) {
+s32 IsPacketCrcOk(struct Unkov027_020da9fc_2 *a0) {
     u32 v1;
 
     v1 = a0->mHeaderSize;
@@ -149,17 +149,17 @@ struct Unk02078118_6 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-void _Z19func_ov027_020daa80i() {}
+void _Z12NopLinkErrori() {}
 
-void _Z19func_ov027_020daa84i() {}
+void _Z12NopLinkStatei() {}
 
-void func_ov027_020daa88(struct Unkov027_020da5a8 *a0) {
+void InvalidateLinkScanBuffer(struct Unkov027_020da5a8 *a0) {
     DC_InvalidateRange(a0, 0xc0);
 }
 
-void func_ov027_020daa98(void) {}
+void NopLinkScanResult(void) {}
 
-void func_ov027_020daa9c(void) {}
+void NopLinkParentEvent(void) {}
 
 struct Unk02086830_3 {
     /* 000 */ u8 pad_00[0x1f];
@@ -279,100 +279,101 @@ struct Unkov027_020daba4Z {
     /* 10 */ u8 mUnk_10;
 };
 
-struct Unkov027_020eaa60_3 *_Z19func_ov027_020da4c4v();
-struct Unkov027_020daba4Z *func_ov027_020da634();
-s32 func_ov027_020da6d0();
+struct Unkov027_020eaa60_3 *_Z22GetLinkParentParameterv();
+struct Unkov027_020daba4Z *GetChildTable();
+s32 GetBeaconGameInfoSize();
 s32 WM_SetParentParameter();
-s32 _Z19func_ov027_020d8e04P17Unkov027_020d8e04();
-void _Z19func_ov027_020daa80i();
+s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8e04();
+void _Z12NopLinkErrori();
 
-void _Z19func_ov027_020daaa0P17Unkov027_020da9fc() {}
+void _Z13NopLinkPacketP17Unkov027_020da9fc() {}
 
-s32 _Z19func_ov027_020d8ca4P17Unkov027_020d8ca4();
-s32 _Z19func_ov027_020d8cc8P17Unkov027_020d8cc8();
-s32 _Z19func_ov027_020d8d24P17Unkov027_020d8d24();
-s32 _Z19func_ov027_020d8d78P17Unkov027_020d8d78();
-s32 _Z19func_ov027_020da548v();
+s32 _Z19LinkSetDataCallbackP17Unkov027_020d8ca4();
+s32 _Z18EnableLinkCallbackP17Unkov027_020d8cc8();
+s32 _Z19DisableLinkCallbackP17Unkov027_020d8d24();
+s32 _Z26MeasureLinkChannelCallbackP17Unkov027_020d8d78();
+s32 _Z11GetDataPortv();
 
-s32 _Z19func_ov027_020daaa4Pvit(void *a0, s32 a1, u16 a2) {
-    if (WM_SetMPDataToPortEx((WMCallback) _Z19func_ov027_020d8ca4P17Unkov027_020d8ca4, 0, a0, a1, a2,
-                             _Z19func_ov027_020da548v(), 2) == 2) {
+s32 _Z18RequestLinkSetDataPvit(void *a0, s32 a1, u16 a2) {
+    if (WM_SetMPDataToPortEx((WMCallback) _Z19LinkSetDataCallbackP17Unkov027_020d8ca4, 0, a0, a1, a2,
+                             _Z11GetDataPortv(), 2) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020dab10v(void) {
-    if (func_02085720((WirelessMessageCallback) _Z19func_ov027_020d8cc8P17Unkov027_020d8cc8) == 2) {
+s32 _Z17RequestLinkEnablev(void) {
+    if (WM_Enable((WirelessMessageCallback) _Z18EnableLinkCallbackP17Unkov027_020d8cc8) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020dab38v(void) {
-    if (WM_Disable((WirelessMessageCallback) _Z19func_ov027_020d8d24P17Unkov027_020d8d24) == 2) {
+s32 _Z18RequestLinkDisablev(void) {
+    if (WM_Disable((WirelessMessageCallback) _Z19DisableLinkCallbackP17Unkov027_020d8d24) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
-    func_020793c0();
+    _Z12NopLinkErrori();
+    OS_Terminate();
     return 0;
 }
 
-s32 _Z19func_ov027_020dab64i(s32 a0) {
-    if (WM_MeasureChannel((WMCallback) _Z19func_ov027_020d8d78P17Unkov027_020d8d78, 3, 0x11, (u16) a0, 0x1e) == 2) {
+s32 _Z25RequestLinkMeasureChanneli(s32 a0) {
+    if (WM_MeasureChannel((WMCallback) _Z26MeasureLinkChannelCallbackP17Unkov027_020d8d78, 3, 0x11, (u16) a0, 0x1e) ==
+        2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 func_ov027_020daba4(void) {
+s32 RequestLinkSetParentParameter(void) {
     struct Unkov027_020eaa60_3 *v1;
     struct Unkov027_020da6d8_2 *v2;
 
-    v1 = _Z19func_ov027_020da4c4v();
-    v2 = func_ov027_020da6d8();
-    v1->mUnk_32 = func_ov027_020da634()->mUnk_10;
+    v1 = _Z22GetLinkParentParameterv();
+    v2 = GetBeaconTags();
+    v1->mUnk_32 = GetChildTable()->mUnk_10;
     v1->mUnk_00 = v2;
-    v1->mUnk_04 = func_ov027_020da6d0();
-    if (WM_SetParentParameter(_Z19func_ov027_020d8e04P17Unkov027_020d8e04, v1) == 2) {
+    v1->mUnk_04 = GetBeaconGameInfoSize();
+    if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP17Unkov027_020d8e04, v1) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d8e40P17Unkov027_020d8e40();
+s32 _Z23StartLinkParentCallbackP17Unkov027_020d8e40();
 
-s32 func_ov027_020dabf8(void) {
-    if (func_02085adc((void (*)(...)) _Z19func_ov027_020d8e40P17Unkov027_020d8e40) == 2) {
+s32 RequestLinkStartParent(void) {
+    if (WM_StartParent((void (*)(...)) _Z23StartLinkParentCallbackP17Unkov027_020d8e40) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d9358P17Unkov027_020d9358();
+s32 _Z19EndLinkScanCallbackP17Unkov027_020d9358();
 
-s32 _Z19func_ov027_020d92b8P17Unkov027_020d9168();
-void *_Z19func_ov027_020da558v();
+s32 _Z21StartLinkScanCallbackP17Unkov027_020d9168();
+void *_Z16GetScanParameterv();
 
-s32 _Z19func_ov027_020dac20v(void) {
-    if (WM_StartScan((WirelessMessageCallback) _Z19func_ov027_020d92b8P17Unkov027_020d9168,
-                     (ScanParam *) _Z19func_ov027_020da558v()) == 2) {
+s32 _Z20RequestLinkStartScanv(void) {
+    if (WM_StartScan((WirelessMessageCallback) _Z21StartLinkScanCallbackP17Unkov027_020d9168,
+                     (ScanParam *) _Z16GetScanParameterv()) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 func_ov027_020dac50(void) {
-    if (WM_EndScan((WirelessMessageCallback) _Z19func_ov027_020d9358P17Unkov027_020d9358) == 2) {
+s32 RequestLinkEndScan(void) {
+    if (WM_EndScan((WirelessMessageCallback) _Z19EndLinkScanCallbackP17Unkov027_020d9358) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
@@ -384,98 +385,99 @@ struct Unkov027_020da5a8_3 {
     /* 54 */ u32 mUnk_54;
 };
 
-s32 func_ov027_020da6e8();
-s32 _Z19func_ov027_020d93ccP17Unkov027_020d93cc();
+s32 GetConnectSsid();
+s32 _Z19ConnectLinkCallbackP17Unkov027_020d93cc();
 
-s32 func_ov027_020dac78(void) {
+s32 RequestLinkConnect(void) {
     s32 v1;
 
-    v1 = func_ov027_020da6e8();
-    if ((s32) WM_StartConnectEx((WMCallback) _Z19func_ov027_020d93ccP17Unkov027_020d93cc,
-                                (u16 *) (struct Unkov027_020da5a8_3 *) func_ov027_020da5a8(), (void *) v1, (BOOL) 1,
+    v1 = GetConnectSsid();
+    if ((s32) WM_StartConnectEx((WMCallback) _Z19ConnectLinkCallbackP17Unkov027_020d93cc,
+                                (u16 *) (struct Unkov027_020da5a8_3 *) GetBeaconBuffer(), (void *) v1, (BOOL) 1,
                                 (u16) 0) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d9514P15WirelessMessage();
+s32 _Z30DisconnectLinkChildrenCallbackP15WirelessMessage();
 
-s32 func_ov027_020daccc(s32 a0) {
-    if (func_02085f5c((WirelessMessageCallback) _Z19func_ov027_020d9514P15WirelessMessage, (s32) a0) == 2) {
+s32 RequestLinkDisconnectChildren(s32 a0) {
+    if (WM_DisconnectChildren((WirelessMessageCallback) _Z30DisconnectLinkChildrenCallbackP15WirelessMessage,
+                              (s32) a0) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d98b8P15WirelessMessage();
-s32 func_ov027_020da598();
-s32 func_ov027_020da578();
-s32 func_ov027_020da588();
-s32 _Z19func_ov027_020d9568P15WirelessMessage();
-s32 func_ov027_020da568();
+s32 _Z16LinkPortCallbackP15WirelessMessage();
+s32 GetRecvBuffer();
+s32 GetRecvBufferSize();
+s32 GetSendBuffer();
+s32 _Z19StartLinkMPCallbackP15WirelessMessage();
+s32 GetSendBufferSize();
 
-s32 func_ov027_020dacf8(void) {
+s32 RequestLinkStartMP(void) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if ((s32) WM_SetPortCallback((u32) 4, (WMCallback) _Z19func_ov027_020d98b8P15WirelessMessage, 0) != 0) {
-        _Z19func_ov027_020daa80i();
+    if ((s32) WM_SetPortCallback((u32) 4, (WMCallback) _Z16LinkPortCallbackP15WirelessMessage, 0) != 0) {
+        _Z12NopLinkErrori();
         return 0;
     }
-    v1 = ((struct Unkov027_020eaa60_3 * (*) ()) _Z19func_ov027_020da4c4v)()->mUnk_16 == 0;
-    v2 = func_ov027_020da598();
-    v3 = func_ov027_020da578();
-    v4 = func_ov027_020da588();
-    if ((s32) WM_StartMP((WMCallback) _Z19func_ov027_020d9568P15WirelessMessage, (u32) v2, (u32) (u16) v3, (u32) v4,
-                         (u16) (u16) func_ov027_020da568(), (u16) (u16) v1) == 2) {
+    v1 = ((struct Unkov027_020eaa60_3 * (*) ()) _Z22GetLinkParentParameterv)()->mUnk_16 == 0;
+    v2 = GetRecvBuffer();
+    v3 = GetRecvBufferSize();
+    v4 = GetSendBuffer();
+    if ((s32) WM_StartMP((WMCallback) _Z19StartLinkMPCallbackP15WirelessMessage, (u32) v2, (u32) (u16) v3, (u32) v4,
+                         (u16) (u16) GetSendBufferSize(), (u16) (u16) v1) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d998cP15WirelessMessage();
+s32 _Z19PowerOnLinkCallbackP15WirelessMessage();
 
-s32 func_ov027_020dadac(void) {
-    if (WM_PowerOn((WirelessMessageCallback) _Z19func_ov027_020d998cP15WirelessMessage) == 2) {
+s32 RequestLinkPowerOn(void) {
+    if (WM_PowerOn((WirelessMessageCallback) _Z19PowerOnLinkCallbackP15WirelessMessage) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
+    _Z12NopLinkErrori();
     return 0;
 }
 
-s32 _Z19func_ov027_020d99c4P15WirelessMessage();
-s32 _Z19func_ov027_020d9a00P15WirelessMessage();
-s32 _Z19func_ov027_020d9a78P15WirelessMessage();
+s32 _Z20PowerOffLinkCallbackP15WirelessMessage();
+s32 _Z17ResetLinkCallbackP15WirelessMessage();
+s32 _Z15EndLinkCallbackP15WirelessMessage();
 
-s32 _Z19func_ov027_020dadd4v(void) {
-    if (WM_PowerOff((WirelessMessageCallback) _Z19func_ov027_020d99c4P15WirelessMessage) == 2) {
+s32 _Z19RequestLinkPowerOffv(void) {
+    if (WM_PowerOff((WirelessMessageCallback) _Z20PowerOffLinkCallbackP15WirelessMessage) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
-    func_020793c0();
+    _Z12NopLinkErrori();
+    OS_Terminate();
     return 0;
 }
 
-s32 _Z19func_ov027_020dae00v(void) {
-    if (WM_Reset((WMCallback) _Z19func_ov027_020d9a00P15WirelessMessage) == 2) {
+s32 _Z16RequestLinkResetv(void) {
+    if (WM_Reset((WMCallback) _Z17ResetLinkCallbackP15WirelessMessage) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
-    func_020793c0();
+    _Z12NopLinkErrori();
+    OS_Terminate();
     return 0;
 }
 
-s32 _Z19func_ov027_020dae2cv(void) {
-    if (WM_End((WMCallback) _Z19func_ov027_020d9a78P15WirelessMessage) == 2) {
+s32 _Z14RequestLinkEndv(void) {
+    if (WM_End((WMCallback) _Z15EndLinkCallbackP15WirelessMessage) == 2) {
         return 1;
     }
-    _Z19func_ov027_020daa80i();
-    func_020793c0();
+    _Z12NopLinkErrori();
+    OS_Terminate();
     return 0;
 }

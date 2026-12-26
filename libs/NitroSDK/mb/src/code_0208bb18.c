@@ -2,7 +2,7 @@
 
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-void func_020793c0(void);
+void OS_Terminate(void);
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 
 void MBi_InitCache(void *a) {
@@ -17,7 +17,7 @@ void MBi_AttachCacheBuffer(MBiCacheList *table, u32 offset, u32 size, u8 *data, 
     range = table->mList;
     for (;;) {
         if (range >= table->mList + 4) {
-            func_020793c0();
+            OS_Terminate();
         }
         if (range->mState == MULTIBOOT_CACHE_EMPTY) {
             range->mSrc = offset;

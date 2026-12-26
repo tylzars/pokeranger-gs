@@ -77,7 +77,7 @@ static inline u16 func_ov002_020d6408_inline7(struct Random32BitState *a, u16 b)
 }
 
 static inline s32 func_ov002_020d6408_inline9(s32 a) {
-    return func_ov002_020d6408_inline7(&data_020c20bc, a);
+    return func_ov002_020d6408_inline7(&gRandContext, a);
 }
 
 static inline void func_ov002_020d6408_inline10(struct UnkStruct_020f8854 **a) {

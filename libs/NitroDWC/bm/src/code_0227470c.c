@@ -25,7 +25,7 @@ void WaitByLoop(u32 count);
 
 u8 data_ov004_022ef440[32];
 
-static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
+static inline BOOL NVRAMm_ExecuteCommand_inline(u32 a0, u16 a1, u8 *a2) {
     u32 w;
 
     w = a0 >> 16;
@@ -67,7 +67,7 @@ static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
     return TRUE;
 }
 
-static inline BOOL func_ov004_0227470c_inline2(u32 a0, u32 a1, const u8 *a2) {
+static inline BOOL NVRAMm_ExecuteCommand_inline2(u32 a0, u32 a1, const u8 *a2) {
     u32 w;
 
     w = a0 >> 16;
@@ -101,7 +101,7 @@ static inline BOOL func_ov004_0227470c_inline2(u32 a0, u32 a1, const u8 *a2) {
     return TRUE;
 }
 
-static inline BOOL func_ov004_0227470c_inline3(u8 *a0) {
+static inline BOOL NVRAMm_ExecuteCommand_inline3(u8 *a0) {
     u32 w;
 
     w = (u32) a0;
@@ -127,7 +127,7 @@ static inline BOOL func_ov004_0227470c_inline3(u8 *a0) {
     return TRUE;
 }
 
-static inline u64 func_ov004_0227470c_inline4(u64 a0) {
+static inline u64 NVRAMm_ExecuteCommand_inline4(u64 a0) {
     u64 v0;
 
     v0 = 64;
@@ -136,7 +136,7 @@ static inline u64 func_ov004_0227470c_inline4(u64 a0) {
 }
 
 // non-matching: size
-BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
+BOOL NVRAMm_ExecuteCommand(u32 a0, u32 a1, u16 a2, u8 *a3) {
     BOOL v1 = FALSE;
     u64 v2;
 
@@ -145,7 +145,7 @@ BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
             data_ov004_022ef41c.mUnk_04 = 0;
             switch (a0) {
                 case NVRAM_STATE_READ:
-                    v1 = func_ov004_0227470c_inline(a1, a2, a3);
+                    v1 = NVRAMm_ExecuteCommand_inline(a1, a2, a3);
                     break;
                 case NVRAM_STATE_WRITE_ENABLE:
                     if (PXI_SendWordByFifo(4, 0x03002000, 0) < 0) {
@@ -155,12 +155,12 @@ BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
                     }
                     break;
                 case NVRAM_STATE_PAGE_WRITE:
-                    v1 = func_ov004_0227470c_inline2(a1, a2, a3);
+                    v1 = NVRAMm_ExecuteCommand_inline2(a1, a2, a3);
                     v2 = OS_GetTick();
                     break;
                 case NVRAM_STATE_CHECK_WRITE_ENABLED:
                 case NVRAM_STATE_WAIT_WRITE_DONE:
-                    v1 = func_ov004_0227470c_inline3(data_ov004_022ef440);
+                    v1 = NVRAMm_ExecuteCommand_inline3(data_ov004_022ef440);
                     break;
                 case NVRAM_STATE_WRITE_FAILED:
                     if (PXI_SendWordByFifo(4, 0x03002d00, 0) < 0) {
@@ -204,7 +204,8 @@ BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
                         if (!(data_ov004_022ef440[0] & 1)) {
                             return TRUE;
                         }
-                        if ((data_ov004_022ef440[0] & 0x20) || func_ov004_0227470c_inline4(OS_GetTick() - v2) > 4000) {
+                        if ((data_ov004_022ef440[0] & 0x20) ||
+                            NVRAMm_ExecuteCommand_inline4(OS_GetTick() - v2) > 4000) {
                             a0 = NVRAM_STATE_WRITE_FAILED;
                         } else {
                             WaitByLoop(0x4000);
@@ -233,7 +234,7 @@ BOOL readNvram(u32 address, u32 size, void *buf) {
     PXI_SetFifoRecvCallback(4, (PXIFifoCallback) Callback_NVRAM);
     tag = NVRAM_STATE_READ;
     while (1) {
-        if (func_ov004_0227470c(tag, address, size, buf) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, address, size, buf) == 1) {
             break;
         }
         WaitByLoop(0x40000);
@@ -251,7 +252,7 @@ void writeNvram(u32 address, u16 size, void *data) {
     DC_StoreRange(data, size);
     tag = NVRAM_STATE_WRITE_ENABLE;
     while (1) {
-        if (func_ov004_0227470c(tag, address, size, data) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, address, size, data) == 1) {
             break;
         }
         WaitByLoop(0x40000);
@@ -282,7 +283,7 @@ BOOL writeDisable(void) {
     tag = NVRAM_STATE_WRITE_DISABLE;
     zero = 0;
     while (1) {
-        if (func_ov004_0227470c(tag, zero, zero, (u8 *) zero) == 1) {
+        if (NVRAMm_ExecuteCommand(tag, zero, zero, (u8 *) zero) == 1) {
             break;
         }
         WaitByLoop(delay);
@@ -292,7 +293,7 @@ BOOL writeDisable(void) {
 
 struct Unkov004_022ef41c data_ov004_022ef41c;
 
-const u8 data_ov004_022acc18[4] = {0, 0, 0, 0};
+const u8 DWCi_SETTING_NONE[4] = {0, 0, 0, 0};
 u8 data_ov004_022ef42e[6];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
@@ -304,7 +305,7 @@ u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
     return data_ov004_022ef41c.mUnk_00;
 }
 
-u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0) {
+u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0) {
     u64 b0;
 
     b0 = a0->mNotAttestedId;
@@ -318,11 +319,11 @@ u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0) {
     return gPackedWiFiInfo;
 }
 
-u8 *func_ov004_02274e2c(void) {
+u8 *GetPackedWiFiInfo(void) {
     return gPackedWiFiInfo;
 }
 
-s32 func_ov004_02274e38(void *a0) {
+s32 DWC_BM_Init(void *a0) {
     struct Unkov004_02274e38C *v1;
     s32 i;
     s32 v2;
@@ -331,7 +332,7 @@ s32 func_ov004_02274e38(void *a0) {
 
     v1 = (struct Unkov004_02274e38C *) a0;
     MI_CpuFill8(v1, 0, 0x700);
-    if (func_ov004_0227443c((struct Unkov004_02274e38 *) v1) == 0) {
+    if (ReadNvramEntriesOffset((struct Unkov004_02274e38 *) v1) == 0) {
         return -0x2711;
     }
     MATHi_CRC16InitTableRev(v1->mUnk_500, 0xa001);
@@ -341,7 +342,7 @@ s32 func_ov004_02274e38(void *a0) {
     MI_CpuFill8(b0, 0, 0x10);
     for (i = 0; i < 3; i++) {
         v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[i], 0xfe);
-        if (v3 == v1->mUnk_00[i].mCrc && func_ov004_02275140(&((struct ApPage *) v1)[i]) != 0) {
+        if (v3 == v1->mUnk_00[i].mCrc && checkAp(&((struct ApPage *) v1)[i]) != 0) {
             b0[i] = 1;
         }
     }
@@ -354,29 +355,29 @@ s32 func_ov004_02274e38(void *a0) {
         return 0;
     }
     if (b0[0] == 0 && b0[1] == 0 && b0[2] == 0 && b0[3] == 0) {
-        func_ov004_02275240(v1->mUnk_00);
-        return func_ov004_02274534((u8 *) v1) != 0 ? 0 : -0x2710;
+        InitNvramEntries(v1->mUnk_00);
+        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? 0 : -0x2710;
     }
     if ((b0[0] == 0 || b0[1] == 0) && (b0[2] == 0 || b0[3] == 0)) {
-        func_ov004_02275240(v1->mUnk_00);
-        return func_ov004_02274534((u8 *) v1) != 0 ? 0 : -0x2710;
+        InitNvramEntries(v1->mUnk_00);
+        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? 0 : -0x2710;
     }
     if (b0[0] == 0 && b0[1] == 0) {
-        func_ov004_02275240(v1->mUnk_00);
-        return func_ov004_02274534((u8 *) v1) != 0 ? -0x2713 : -0x2710;
+        InitNvramEntries(v1->mUnk_00);
+        return WriteNvramEntriesWithCrc16((u8 *) v1) != 0 ? -0x2713 : -0x2710;
     }
     if (b0[0] == 0) {
-        func_ov004_022752c0(v1->mUnk_00, 0);
+        initPage(v1->mUnk_00, 0);
         MI_CpuCopy8(v1->mUnk_00[1].mPackedWiFiInfo, v1->mUnk_00[0].mPackedWiFiInfo, 0xe);
         v1->mUnk_00[0].mUnk_ef = v1->mUnk_00[1].mUnk_ef;
     } else if (b0[1] == 0) {
-        func_ov004_022752c0(v1->mUnk_00, 1);
+        initPage(v1->mUnk_00, 1);
         MI_CpuCopy8(v1->mUnk_00[0].mPackedWiFiInfo, v1->mUnk_00[1].mPackedWiFiInfo, 0xe);
         v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef;
     }
     WritePackedWiFiInfo(v1->mUnk_00[0].mPackedWiFiInfo);
     if (b0[2] == 0) {
-        func_ov004_022752c0(v1->mUnk_00, 2);
+        initPage(v1->mUnk_00, 2);
     }
     if (b0[3] == 0) {
         MIi_CpuClear16(0, &v1->mUnk_00[3], 0x100);
@@ -388,13 +389,13 @@ s32 func_ov004_02274e38(void *a0) {
             v2 = 1;
         }
     }
-    if (func_ov004_02274534((u8 *) v1) == 0) {
+    if (WriteNvramEntriesWithCrc16((u8 *) v1) == 0) {
         return -0x2710;
     }
     return v2 != 0 ? -0x2712 : 0;
 }
 
-s32 func_ov004_02275140(struct ApPage *a0) {
+s32 checkAp(struct ApPage *a0) {
     u32 v1;
     u32 v2;
     u8 b0[4];
@@ -409,7 +410,7 @@ s32 func_ov004_02275140(struct ApPage *a0) {
     if (DWC_BACKUPlCheckSsid(&a0->mUnk_40) == 0) {
         return 0;
     }
-    if (memcmp(&a0->mUnk_c0, data_ov004_022acc18, 4)) {
+    if (memcmp(&a0->mUnk_c0, DWCi_SETTING_NONE, 4)) {
         if (DWC_BACKUPlCheckAddress(&a0->mUnk_c4) == 0) {
             return 0;
         }
@@ -417,19 +418,19 @@ s32 func_ov004_02275140(struct ApPage *a0) {
         if (v2 > 0x20) {
             return 0;
         }
-        func_ov004_02274624(v2, b0);
-        if (func_ov004_0227467c(&a0->mUnk_c0, b0) == 0) {
+        DWCi_BACKUPlConvMaskAddr(v2, b0);
+        if (DWC_BACKUPlCheckIp(&a0->mUnk_c0, b0) == 0) {
             return 0;
         }
     }
-    if (memcmp(&a0->mUnk_c8, data_ov004_022acc18, 4) && DWC_BACKUPlCheckAddress(&a0->mUnk_c8) == 0 &&
+    if (memcmp(&a0->mUnk_c8, DWCi_SETTING_NONE, 4) && DWC_BACKUPlCheckAddress(&a0->mUnk_c8) == 0 &&
         DWC_BACKUPlCheckAddress(&a0->mUnk_cc) == 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_ov004_02275240(struct ApPage *a0) {
+s32 InitNvramEntries(struct ApPage *a0) {
     s32 i;
     u8 *v4;
     DWCWiFiInfo b0;
@@ -438,15 +439,15 @@ s32 func_ov004_02275240(struct ApPage *a0) {
     for (i = 0; i < 3; i++) {
         a0[i].mUnk_e7 = 0xff;
     }
-    func_ov004_02275470(&b0);
-    v4 = func_ov004_02274d6c(&b0);
+    DWCi_AUTH_GetNewWiFiInfo(&b0);
+    v4 = DWCi_BACKUPlConvWifiInfo(&b0);
     for (i = 0; i < 2; i++) {
         MI_CpuCopy8(v4, a0[i].mPackedWiFiInfo, 0xe);
     }
     return 0;
 }
 
-void func_ov004_022752c0(struct ApPage *a0, s32 a1) {
+void initPage(struct ApPage *a0, s32 a1) {
     MIi_CpuClear16(0, &a0[a1], 0x100);
     a0[a1].mUnk_e7 = 0xff;
 }

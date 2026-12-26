@@ -117,7 +117,7 @@ void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6
                 s32 v10 = v9 + v8 * 0x200;
 
                 if (a4) {
-                    func_020761cc(v6, v10, 0x200);
+                    GX_LoadTex(v6, v10, 0x200);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0, v10, v6, 0x200);
                 }
@@ -141,7 +141,7 @@ void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6
             s32 v15 = v12 * mUnk_e1d4 * 0x200 + v20 * mUnk_e1d4 * 16;
 
             if (a4) {
-                func_020761cc(v4->mUnk_10 + v19, mUnk_e1e0 + v15, mUnk_e1d4 * 16);
+                GX_LoadTex(v4->mUnk_10 + v19, mUnk_e1e0 + v15, mUnk_e1d4 * 16);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, mUnk_e1d4 * 16);
             }
@@ -171,7 +171,7 @@ void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
     v5 = v3 >> 5;
     v6 = a1 + 0xa >= v5 ? v5 - a1 : 0xa;
     if (a3 != 0) {
-        func_02076170();
+        GX_BeginLoadTex();
     }
     for (; v4 < v6; v4++) {
         func_ov028_020d6930(a1 + v4, a2, &mUnk_40[v4], a3);
@@ -179,7 +179,7 @@ void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_0207630c();
+    GX_EndLoadTex();
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -291,48 +291,48 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     mUnk_c6f4 = 0;
     mUnk_c6f8 = 0;
     mUnk_c6fc = a2;
-    func_020765e4(&v6, mUnk_0c, 0x60);
+    InitCommandList(&v6, mUnk_0c, 0x60);
     func_02074eec(&v6, 0, 0, 0xff, 0xbf);
     func_02074bd4(&v6, 1);
     func_02074c1c(&v6);
     mUnk_c700 = v6;
     MTX_Identity43_(mUnk_d130);
     func_02074c3c((struct Unk02074b2c_2 *) &v6, (const void *) mUnk_d130);
-    func_02074cc8(&v6, 0x7fff);
+    AddCommandListColor(&v6, 0x7fff);
     MTX_Identity44_(v7);
     func_02074bd4(&v6, 3);
     func_02074c1c(&v6);
     mUnk_c714 = v6;
     func_02074c90(&v6, 0, 0, 0);
     func_02074bd4(&v6, 1);
-    func_02074ddc(&v6, 0, 0, 3, a4, a5, 0);
-    mUnk_c6f0 = func_02076604(&v6);
+    AddCommandListPolygonAttr(&v6, 0, 0, 3, a4, a5, 0);
+    mUnk_c6f0 = FinishCommandList(&v6);
     DC_StoreRange(mUnk_0c, mUnk_c6f0);
-    func_020765e4(&v6, mUnk_6c, 0xc684);
+    InitCommandList(&v6, mUnk_6c, 0xc684);
     v2 = mUnk_c730[0];
     v3 = a3 == 3 ? 0x80 : 0x100;
     for (s32 v4 = 0; v4 < 0x14; v4++) {
         for (s32 v5 = 0; v5 < 0x20; v5++) {
             *v2 = v6.mNextWord;
             v2++;
-            func_02074e70(&v6, a2, a3);
-            func_02074e1c(&v6, a3, 1, 1, 1, 0, 0, v1, a1 + v3 * (v5 + v4 * 0x20));
-            func_02074ea8(&v6, 1);
-            func_02074cec(&v6, 0, 0);
-            func_02074d30(&v6, 0, 0, 0);
-            func_02074cec(&v6, 0, 0x10000);
-            func_02074d6c(&v6, 0, 0x10);
-            func_02074cec(&v6, 0x10000, 0x10000);
-            func_02074d6c(&v6, 0x10, 0x10);
-            func_02074cec(&v6, 0x10000, 0);
-            func_02074d6c(&v6, 0x10, 0);
-            func_02074ecc(&v6);
+            AddCommandListTexPalette(&v6, a2, a3);
+            AddCommandListTexImage(&v6, a3, 1, 1, 1, 0, 0, v1, a1 + v3 * (v5 + v4 * 0x20));
+            AddCommandListBegin(&v6, 1);
+            AddCommandListTexCoord(&v6, 0, 0);
+            AddCommandListVertex(&v6, 0, 0, 0);
+            AddCommandListTexCoord(&v6, 0, 0x10000);
+            AddCommandListVertexXy(&v6, 0, 0x10);
+            AddCommandListTexCoord(&v6, 0x10000, 0x10000);
+            AddCommandListVertexXy(&v6, 0x10, 0x10);
+            AddCommandListTexCoord(&v6, 0x10000, 0);
+            AddCommandListVertexXy(&v6, 0x10, 0);
+            AddCommandListEnd(&v6);
             func_02074bd4(&v6, 1);
             func_02074c90(&v6, 0, 0x10, 0);
         }
         func_02074c90(&v6, 0x10, -0x200, 0);
     }
-    mUnk_c6f4 = func_02076604(&v6);
+    mUnk_c6f4 = FinishCommandList(&v6);
     DC_StoreRange(mUnk_6c, mUnk_c6f4);
 }
 

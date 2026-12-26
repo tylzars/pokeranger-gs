@@ -2,9 +2,9 @@
 #include "registers.h"
 #include "code_02078944.h"
 
-vu64 data_020c689c;
+vu64 gTickOverflowCount;
 
-void func_020792f0(void *a0) {
+void OS_GetLowEntropyData(void *a0) {
     u16 v1;
     OSSystemWork *v2;
     u8 *v4;
@@ -14,8 +14,8 @@ void func_020792f0(void *a0) {
     v4 = v2->mNvramUserInfo.mMacAddress;
     v1 = reg_GX_VCOUNT;
     v5->mUnk_00 = OS_GetTickLo() | (v1 << 0x10);
-    v5->mUnk_04 = (*(u16 *) (v4 + 4) << 0x10) ^ (u32) data_020c689c;
-    v5->mUnk_08 = *(u32 *) &v2->mVblankCount ^ ((data_020c689c >> 32) ^ *(u32 *) v4);
+    v5->mUnk_04 = (*(u16 *) (v4 + 4) << 0x10) ^ (u32) gTickOverflowCount;
+    v5->mUnk_08 = *(u32 *) &v2->mVblankCount ^ ((gTickOverflowCount >> 32) ^ *(u32 *) v4);
     v5->mUnk_08 = v5->mUnk_08 ^ reg_G3X_GXSTAT;
     v5->mUnk_0c = v2->mRealTimeClock.mWords[0];
     v5->mUnk_10 = v2->mRealTimeClock.mWords[1];

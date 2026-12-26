@@ -355,7 +355,7 @@ extern u8 data_ov003_0211e5d8[];
 
 static inline void func_ov003_020e69f0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                               u32 a8) {
-    func_02074e1c(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
 void func_ov003_020e69f0(void) {
@@ -374,24 +374,24 @@ void func_ov003_020e69f0(void) {
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct Unkov003_020e69f0Y * (*) (...))
              func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
-    func_020765e4((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
+    InitCommandList((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
     func_ov003_020e69f0_inline(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
                                (u16) v2->mUnk_0c * 0x8);
     v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
-    func_02074e70(sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
-    func_02074ea8(sp14, 1);
-    func_02074cc8(sp14, 0x7fff);
-    func_02074cec(sp14, 0, 0);
-    func_02074d30(sp14, -8, -8, 0);
-    func_02074cec(sp14, 0, 0x10000);
-    func_02074d6c(sp14, -8, 8);
-    func_02074cec(sp14, 0x10000, 0x10000);
-    func_02074d6c(sp14, 8, 8);
-    func_02074cec(sp14, 0x10000, 0);
-    func_02074d6c(sp14, 8, -8);
-    func_02074ecc(sp14);
-    v4 = func_02076604((struct Unk0207638cB *) sp14);
+    AddCommandListTexPalette(sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
+    AddCommandListBegin(sp14, 1);
+    AddCommandListColor(sp14, 0x7fff);
+    AddCommandListTexCoord(sp14, 0, 0);
+    AddCommandListVertex(sp14, -8, -8, 0);
+    AddCommandListTexCoord(sp14, 0, 0x10000);
+    AddCommandListVertexXy(sp14, -8, 8);
+    AddCommandListTexCoord(sp14, 0x10000, 0x10000);
+    AddCommandListVertexXy(sp14, 8, 8);
+    AddCommandListTexCoord(sp14, 0x10000, 0);
+    AddCommandListVertexXy(sp14, 8, -8);
+    AddCommandListEnd(sp14);
+    v4 = FinishCommandList((struct Unk0207638cB *) sp14);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00 = v4;
     DC_StoreRange(data_ov003_0211e5d8, v4);
 }

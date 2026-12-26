@@ -211,13 +211,13 @@ void CEnvEffectEventSign::func_v9() {
 
     CEnvEffectBase::func_v9();
     if (mUnk_198 != 0) {
-        func_0200119c(mUnk_198);
+        FreeObject(mUnk_198);
         mUnk_198 = 0;
     }
     if (mUnk_19c == 0) {
         return;
     }
-    func_0200119c(mUnk_19c);
+    FreeObject(mUnk_19c);
     mUnk_19c = 0;
 }
 
@@ -469,13 +469,13 @@ void CEnvEffectPokemonTeleport::func_v9() {
 
     CEnvEffectBase::func_v9();
     if (mUnk_198 != 0) {
-        func_0200119c(mUnk_198);
+        FreeObject(mUnk_198);
         mUnk_198 = 0;
     }
     if (mUnk_19c == 0) {
         return;
     }
-    func_0200119c(mUnk_19c);
+    FreeObject(mUnk_19c);
     mUnk_19c = 0;
 }
 

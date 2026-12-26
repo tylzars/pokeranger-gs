@@ -1,7 +1,7 @@
 #include "code_0208e190.h"
 
 char *strncpy(char *dst, const char *src, size_t count);
-extern Locale data_020a9d80;
+extern Locale sLocale;
 
 int mbtowc(wchar_t *dst, const char *src, size_t n) {
     if (src == 0) {
@@ -29,7 +29,7 @@ int wctomb(char *dst, wchar_t wc) {
 
 /* wide char to multibyte through the active locale's converter */
 int WcToMbLocale(char *s, wchar_t wc) {
-    return data_020a9d80.conv->wctomb(s, wc);
+    return sLocale.conv->wctomb(s, wc);
 }
 
 size_t wcstombs(char *dst, const wchar_t *src, size_t count) {
@@ -109,4 +109,4 @@ LocaleTime data_020a9c94 = {
 };
 LocaleCollate data_020a9c84 = {0x20, 0x6e, 0, data_020a9cb4};
 extern CharConv data_020a9c7c;
-Locale data_020a9d80 = {&data_020a9c94, &data_020a9c84, &data_020a9c7c};
+Locale sLocale = {&data_020a9c94, &data_020a9c84, &data_020a9c7c};

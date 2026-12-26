@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-s32 func_02083aa8(void);
-s32 func_02083abc(s32 a0);
-int func_02083bf4(void);
+s32 GetBackupPageSize(void);
+s32 CARD_IdentifyBackup(s32 a0);
+int CARD_WaitBackupAsync(void);
 
 #ifdef __cplusplus
 }

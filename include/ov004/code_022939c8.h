@@ -36,17 +36,17 @@ typedef struct Unkov004_02293e58 {
 extern "C" {
 #endif
 
-s32 func_ov004_02293aa0(void);
-void func_ov004_02293ae4(struct Unkov004_02293ae4 *a0);
-s32 func_ov004_02293b50(void);
-void func_ov004_02293bb4(struct Unkov004_02293bb4 *a0);
-s32 func_ov004_02293bec(void);
-void func_ov004_02293c50(struct Unkov004_02293c50 *a0);
-s32 func_ov004_02293dc0(void);
-void func_ov004_02293e58(struct Unkov004_02293e58 *a0);
-s32 func_ov004_02293f84(void);
-s32 func_ov004_02293fc0(void);
-s32 func_ov004_02293ff0(void);
+s32 SetWhParentParameter(void);
+void SetWhParentParameterCallback(struct Unkov004_02293ae4 *a0);
+s32 SetWhWepKey(void);
+void SetWhWepKeyCallback(struct Unkov004_02293bb4 *a0);
+s32 StartWhParent(void);
+void StartWhParentCallback(struct Unkov004_02293c50 *a0);
+s32 StartWhMP(void);
+void StartWhMPCallback(struct Unkov004_02293e58 *a0);
+s32 StartWhKeySharing(void);
+s32 EndWhKeySharing(void);
+s32 EndWhMP(void);
 
 #ifdef __cplusplus
 }
@@ -94,14 +94,14 @@ typedef struct Unkov004_0229409c {
 extern "C" {
 #endif
 
-s32 func_ov004_02294110(void);
+s32 EndWhMPBeforeDisconnect(void);
 
-BOOL func_ov004_02294074(void);
-s32 func_ov004_022940c0(void);
-void func_ov004_0229409c(struct Unkov004_0229409c *a0);
+BOOL EndWhParent(void);
+s32 EndActiveWhKeySharing(void);
+void EndWhParentCallback(struct Unkov004_0229409c *a0);
 
 struct Unkov004_02294140;
-void func_ov004_02294140(struct Unkov004_02294140 *a0);
+void EndWhMPBeforeDisconnectCallback(struct Unkov004_02294140 *a0);
 
 #ifdef __cplusplus
 }
@@ -124,10 +124,10 @@ typedef struct Unkov004_02294200 {
 extern "C" {
 #endif
 
-s32 func_ov004_02294174(void);
-void func_ov004_022941ac(struct Unkov004_022941ac *a0);
-BOOL func_ov004_022941d0(void);
-void func_ov004_02294200(struct Unkov004_02294200 *a0);
+s32 DisconnectWh(void);
+void DisconnectWhCallback(struct Unkov004_022941ac *a0);
+BOOL StartWhReset(void);
+void StartWhResetCallback(struct Unkov004_02294200 *a0);
 
 #ifdef __cplusplus
 }
@@ -169,13 +169,13 @@ void SetWhGgid(u32 a0);
 u16 GetWhConnectedMask(void);
 u32 GetWhState(void);
 
-BOOL func_ov004_02294298(void);
-s32 func_ov004_02294370(s32 a0);
-void func_ov004_0229440c(struct Unkov004_0229440cZ *a0);
-s32 func_ov004_022944e4(s32 (*a0)(...), s32 a1);
-u16 func_ov004_02294504(void);
-s32 func_ov004_0229457c(s32 a0);
-BOOL func_ov004_02294664(void);
+BOOL StartWhChannelSearch(void);
+s32 MeasureNextWhChannel(s32 a0);
+void StartWhMeasureChannelCallback(struct Unkov004_0229440cZ *a0);
+s32 StartWhMeasureChannel(s32 (*a0)(...), s32 a1);
+u16 DecideWhChannel(void);
+s32 PickWhChannel(s32 a0);
+BOOL ClearWhAndInitialize(void);
 
 #ifdef __cplusplus
 }
@@ -216,9 +216,9 @@ typedef struct Unkov004_02294748 {
 extern "C" {
 #endif
 
-void func_ov004_02294748(struct Unkov004_02294748 *a0);
+void StartWhInitializeCallback(struct Unkov004_02294748 *a0);
 
-s32 func_ov004_022946fc(void);
+s32 StartWhInitialize(void);
 
 #ifdef __cplusplus
 }
@@ -228,10 +228,10 @@ s32 func_ov004_022946fc(void);
 extern "C" {
 #endif
 
-BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2);
-void func_ov004_02294910(u32 (*a0)(WirelessMessage *));
-u8 *func_ov004_02294924(u32 a0);
-BOOL func_ov004_0229494c(void *a0);
+BOOL StartWhParentConnect(u32 a0, u16 a1, u16 a2);
+void SetWhConnectCallback(u32 (*a0)(WirelessMessage *));
+u8 *GetWhSharedDataAddress(u32 a0);
+BOOL StepWhDataSharing(void *a0);
 
 #ifdef __cplusplus
 }
@@ -254,8 +254,8 @@ extern "C" {
 extern u8 data_ov004_022b2c48[];
 extern u8 data_ov004_022b2c6c[];
 
-void func_ov004_02294a10(void);
-BOOL func_ov004_02294b18(void);
+void FinalizeWh(void);
+BOOL EndWh(void);
 
 #ifdef __cplusplus
 }

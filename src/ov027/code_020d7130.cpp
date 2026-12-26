@@ -50,7 +50,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
                 mUnk_30->mUnk_18[7 - i] = v2 % 10 + 0xa2;
                 v2 /= 10;
             }
-            func_ov027_020da280(mUnk_30, 4, 1);
+            StartLinkSend(mUnk_30, 4, 1);
             mUnk_110 = 0xe10;
             mUnk_11e = 4;
             mUnk_00->func_ov027_020de0ac();
@@ -62,16 +62,16 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
                 mUnk_11e = 0x16;
                 return;
             }
-            if (func_ov027_020da370() != 0) {
+            if (IsLinkSendDone() != 0) {
                 mUnk_11e = 0xd;
                 return;
             }
             mUnk_110--;
-            if (mUnk_110 != 0 && func_ov027_020da440() != 0) {
+            if (mUnk_110 != 0 && HasMemberWithNotice() != 0) {
                 return;
             }
             if (mUnk_38 != 0) {
-                func_ov027_020da458();
+                EndWirelessLink();
             }
             mUnk_11e = 0x14;
             break;
@@ -88,7 +88,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
                 return;
             }
             if (v1 == 2) {
-                func_ov027_020da280(mUnk_30, 4, 2);
+                StartLinkSend(mUnk_30, 4, 2);
                 mUnk_11e = 0x11;
                 mUnk_110 = 0xe10;
             } else if ((v1 & 0x80) != 0) {
@@ -96,9 +96,9 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             }
             break;
         case 0x11:
-            if (func_ov027_020da370() != 0) {
+            if (IsLinkSendDone() != 0) {
                 if (mUnk_38 != 0) {
-                    func_ov027_020da458();
+                    EndWirelessLink();
                 }
                 mUnk_11e = 0x12;
                 mUnk_00->func_ov027_020de13c();
@@ -109,7 +109,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
                 return;
             }
             if (mUnk_38 != 0) {
-                func_ov027_020da458();
+                EndWirelessLink();
             }
             mUnk_11e = 0x14;
             break;
@@ -227,7 +227,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
     struct Unkov027_020d7534V params = data_ov027_020e9fcc;
     params.mUnk_04 = digits;
     params.mUnk_08 = name;
-    func_ov027_020d9b6c((struct LinkParams *) &params, (void *) mUnk_28);
+    InitWirelessLink((struct LinkParams *) &params, (void *) mUnk_28);
 }
 
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2) {
@@ -331,7 +331,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
             mUnk_158 = -1;
             for (i = 0; i < 0xc; i++) {
                 OS_SPrintf(name, (const char *) data_ov027_020eaa00, i + 1);
-                if (func_020909b8(name, chapter) == 0) {
+                if (strcmp(name, chapter) == 0) {
                     mUnk_158 = i;
                     break;
                 }
@@ -505,8 +505,8 @@ struct Unkov027_020d7db4 *func_ov027_020d7db4(struct Unkov027_020d7db4 *a0, s32 
 
     a0->mUnk_00 = a1;
     v1 = func_ov027_020d0c48();
-    a0->mUnk_04 = func_02001180((v1 << 1) - v1);
-    a0->mUnk_08 = func_02001180(0xf000);
+    a0->mUnk_04 = AllocArray((v1 << 1) - v1);
+    a0->mUnk_08 = AllocArray(0xf000);
     a0->mUnk_0c = 0;
     data_ov027_020eacbc.mUnk_00 = 0;
     return a0;

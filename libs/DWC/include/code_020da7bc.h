@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 func_ov027_020da7bc(void);
-s32 func_ov027_020da7e0(u32 a0, u32 a1, s32 *a2);
+s32 MakeScrambleSeed(void);
+s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
 #ifdef __cplusplus
 }

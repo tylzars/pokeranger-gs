@@ -2,17 +2,17 @@
 #include "ov004/nvram_new_wifi_info.h"
 #include "types.h"
 
-BOOL func_ov004_02275470(DWCWiFiInfo *info);
-BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work);
+BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *info);
+BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work);
 
 u32 WriteNewWiFiInfoToNvram(void *work) {
     int result;
     DWCWiFiInfo wifiInfo;
-    result = func_ov004_02275470(&wifiInfo);
+    result = DWCi_AUTH_GetNewWiFiInfo(&wifiInfo);
     if (result == 0) {
         return 0;
     }
-    result = func_ov004_02274360(&wifiInfo, work);
+    result = DWCi_BM_SetWiFiInfo(&wifiInfo, work);
     if (result != 0) {
         return 1;
     }

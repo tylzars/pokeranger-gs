@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_020939f0(void);
+s32 SwiCloseFile(void);
 
 #ifdef __cplusplus
 }

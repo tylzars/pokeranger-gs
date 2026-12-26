@@ -60,8 +60,8 @@ struct Unk0207ad8c {
 
 extern OSMutex sSndMutex;
 
-void func_0207aaf8(void);
-void func_0207ab0c(void);
+void SNDi_LockMutex(void);
+void SNDi_UnlockMutex(void);
 void SND_CommandInit(void);
 const SNDCommand *SND_RecvCommandReply(u32 a0);
 

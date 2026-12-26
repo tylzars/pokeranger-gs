@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void func_0206cd1c(NNSSndSeqPlayer **a0, u32 a1, int a2);
+void NNS_SndPlayerSetTrackPitch(NNSSndSeqPlayer **a0, u32 a1, int a2);
 
 #ifdef __cplusplus
 }

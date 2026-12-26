@@ -1,8 +1,8 @@
 #include "sound_bank_wave_archive.h"
 
 void DC_StoreRange(const void *addr, u32 size);
-void func_0207ab0c(void);
-void func_0207aaf8(void);
+void SNDi_UnlockMutex(void);
+void SNDi_LockMutex(void);
 
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArc *oldArc;
@@ -11,11 +11,11 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArcLink *top;
     SNDWaveArcLink *next;
 
-    func_0207aaf8();
+    SNDi_LockMutex();
     oldArc = bank->mWaveArcLink[index].mWaveArc;
     if (oldArc != 0) {
         if (waveArc == oldArc) {
-            func_0207ab0c();
+            SNDi_UnlockMutex();
             return;
         }
         cur = oldArc->mTopLink;
@@ -39,7 +39,7 @@ void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     waveArc->mTopLink = &bank->mWaveArcLink[index];
     bank->mWaveArcLink[index].mNext = top;
     bank->mWaveArcLink[index].mWaveArc = waveArc;
-    func_0207ab0c();
+    SNDi_UnlockMutex();
     DC_StoreRange(bank, 0x3c);
     DC_StoreRange(waveArc, 0x3c);
 }
@@ -52,7 +52,7 @@ void SND_DestroyBank(SNDBankData *bank) {
     SNDWaveArcLink *link;
     SNDWaveArcLink *next;
 
-    func_0207aaf8();
+    SNDi_LockMutex();
     link = &bank->mWaveArcLink[0];
     for (linkIndex = 0; linkIndex < 4; linkIndex++) {
         waveArchive = bank->mWaveArcLink[linkIndex].mWaveArc;
@@ -75,7 +75,7 @@ void SND_DestroyBank(SNDBankData *bank) {
         }
         link++;
     }
-    func_0207ab0c();
+    SNDi_UnlockMutex();
 }
 
 // Clears every entry in the list of waveArc.
@@ -83,7 +83,7 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
     SNDWaveArcLink *cur;
     SNDWaveArcLink *next;
 
-    func_0207aaf8();
+    SNDi_LockMutex();
     cur = waveArc->mTopLink;
     if (cur != 0) {
         do {
@@ -94,7 +94,7 @@ void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
             cur = next;
         } while (next != 0);
     }
-    func_0207ab0c();
+    SNDi_UnlockMutex();
 }
 
 // Sets pos to the start of the instrument entries.

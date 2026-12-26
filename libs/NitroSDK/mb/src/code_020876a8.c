@@ -8,11 +8,11 @@
 
 void MBi_ClearParentPieceBuffer(s32 child);
 s32 MBi_CommParentSendData(void);
-s32 func_0208ba38(void);
-u16 func_0208ba4c(void);
+s32 MBi_GetGgid(void);
+u16 MBi_GetTgid(void);
 void MBi_CommParentRecvData(void *header);
-u8 func_0208ba60(void);
-void func_02089854(u32 ggid, u16 tgid, u8 attr);
+u8 MBi_GetAttribute(void);
+void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr);
 
 void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
     s32 i;
@@ -73,7 +73,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
                     mbc->mUnk_1788[k].mUnk_5c8 = 0;
                 }
             }
-            func_02089854(func_0208ba38(), func_0208ba4c(), func_0208ba60());
+            MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
             break;
         case 17:
             break;

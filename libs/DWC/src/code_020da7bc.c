@@ -1,14 +1,14 @@
 #include "code_020da7bc.h"
 #include "code_02078944.h"
 
-s32 func_ov027_020da7bc(void) {
+s32 MakeScrambleSeed(void) {
     u16 v1 = reg_GX_VCOUNT;
     OSTick v2 = OS_GetTick();
 
     return ((u32) (v2 + v1) & ~1) + 1;
 }
 
-s32 func_ov027_020da7e0(u32 a0, u32 a1, s32 *a2) {
+s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2) {
     u32 v2;
     u32 v1;
     u16 v3;

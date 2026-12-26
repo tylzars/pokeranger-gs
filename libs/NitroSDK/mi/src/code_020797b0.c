@@ -1,6 +1,6 @@
 #include "code_020797b0.h"
 
-void func_020793c0(void);
+void OS_Terminate(void);
 
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     int channel;
@@ -26,7 +26,7 @@ void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
         }
         if (cnt == 0x18000000 || cnt == 0x20000000 || cnt == 0x28000000 || cnt == 0x30000000 || cnt == 0x38000000 ||
             cnt == 0x8000000 || cnt == 0x10000000) {
-            func_020793c0();
+            OS_Terminate();
         }
     }
 }
@@ -47,6 +47,6 @@ void MIi_CheckDma0SourceAddress(u32 dmaNo, u32 src, u32 size, u32 dir) {
     }
     endHi = src & 0xff000000;
     if (srcHi == 0x4000000 || srcHi >= 0x8000000 || endHi == 0x4000000 || endHi >= 0x8000000) {
-        func_020793c0();
+        OS_Terminate();
     }
 }

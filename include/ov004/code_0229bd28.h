@@ -43,32 +43,32 @@ typedef struct Unkov004_022f2974 {
     /* 30 */ s32 mUnk_30;
 } Unkov004_022f2974;
 
-extern const s8 data_ov004_022affcc[];
-extern struct Unkov004_022f2974 data_ov004_022f2974;
-extern s32 (*data_ov004_022f2980)(...);
-extern s32 data_ov004_022f2990;
-extern s32 (*data_ov004_022f2994)(...);
-extern u8 *data_ov004_022f299c[];
+extern const s8 gDownloadBase64Chars[];
+extern struct Unkov004_022f2974 gDownloadEndCallback;
+extern s32 (*gDownloadAlloc)(...);
+extern s32 gDownloadError;
+extern s32 (*gDownloadFree)(...);
+extern u8 *gDownloadEncodedAttrs[];
 extern struct Unkov004_022f2a20 data_ov004_022f2a20;
 
-s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3);
-s32 func_ov004_0229be1c(void);
-s32 func_ov004_0229be60(s32 a0, s8 *a1);
-s32 func_ov004_0229bf30(s8 *a0, s8 *a1, s8 *a2);
-s32 func_ov004_0229bfa0(u8 *a0, s8 *a1, s32 a2);
-s32 func_ov004_0229bfe8(u32 a0);
-s32 func_ov004_0229c040(s32 a0);
-s32 func_ov004_0229c04c(s32 a0);
-s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2);
-s32 func_ov004_0229c160(u8 *a0, s8 *a1, s32 a2);
-u8 *func_ov004_0229c288(void *a0);
-s32 func_ov004_0229c2d4(s32 a0, s32 (*a1)(), s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_ov004_0229c4c0(s32 (*a0)());
-s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0);
-void func_ov004_0229c9c8(s32 a0, s32 a1);
-s32 func_ov004_0229c5e8(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *a1);
-void func_ov004_0229c674(u8 *a0);
-void func_ov004_0229c698(s32 a0, struct HttpResponse *a1, struct Unkov004_0229c698_2 *a2);
+s32 FindByteSequence(s8 *a0, s32 a1, char *a2, s32 a3);
+s32 FreeDownloadAttrs(void);
+s32 SetEncodedDownloadAttr(s32 a0, s8 *a1);
+s32 SetEncodedDownloadAttrs(s8 *a0, s8 *a1, s8 *a2);
+s32 CopyBase64Group(u8 *a0, s8 *a1, s32 a2);
+s32 GetBase64CharValue(u32 a0);
+s32 GetBase64DecodedSize(s32 a0);
+s32 GetBase64EncodedSize(s32 a0);
+s32 EncodeDownloadBase64(struct Unkov004_022f29a8 *a0, void *a1, s32 a2);
+s32 DecodeDownloadBase64(u8 *a0, s8 *a1, s32 a2);
+u8 *CreateDownloadString(void *a0);
+s32 InitDownloadClient(s32 a0, s32 (*a1)(), s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void EndDownloadClient(s32 (*a0)());
+s32 EncodeDownloadApInfo(struct Unkov004_022f29a8 *a0);
+void DeleteDownloadRequest(s32 a0, s32 a1);
+s32 EncodeDownloadUserAndRhGameCode(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *a1);
+void WriteDownloadUserAgent(u8 *a0);
+void FinishDownloadRequest(s32 a0, struct HttpResponse *a1, struct Unkov004_0229c698_2 *a2);
 
 #ifdef __cplusplus
 }

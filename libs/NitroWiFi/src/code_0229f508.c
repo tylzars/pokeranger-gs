@@ -5,10 +5,10 @@
 #include "code_0229fca0.h"
 
 extern struct SOCLConfig *SOCLiConfigPtr;
-void func_ov004_0229f6a0(SOCLiSocketCommandPipe *a0);
-void func_ov004_022a36bc(void);
-void func_ov004_022a3680(void);
-s32 func_ov004_0229dce0(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
+void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0);
+void CPS_TcpClose(void);
+void CPS_TcpShutdown(void);
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 void CPS_SocRelease(void);
 void CPS_SocUnRegister(void);
 
@@ -18,8 +18,8 @@ s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     u32 interruptState;
     if (SOCL_SocketIsTCP(sockObj) != 0) {
         OS_JoinThread(&sockObj->mSendBlock->mCommandPipe.mThread);
-        func_ov004_022a3680();
-        func_ov004_022a36bc();
+        CPS_TcpShutdown();
+        CPS_TcpClose();
         CPS_SocRelease();
     }
     CPS_SocUnRegister();
@@ -29,10 +29,10 @@ s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     } else {
         block = sockObj->mReceiveBlock;
     }
-    func_ov004_0229dce0(block, NULL);
+    SOCLi_SendCommandPacket(block, NULL);
     interruptState = OS_DisableInterrupts();
-    func_ov004_0229fc40(sockObj);
-    func_ov004_0229fc28(sockObj);
+    SOCLi_SocketUnregister(sockObj);
+    SOCLi_SocketRegisterTrash(sockObj);
     OS_RestoreInterrupts(interruptState);
     sockObj->mStatusFlags |= SOCKET_STATUS_TRASHED;
     return 0;
@@ -45,8 +45,8 @@ void SOCLi_CleanupSocket(SOCLSocket *a0) {
     if (a0 != NULL) {
         a0->mStatusFlags = 0;
         if (SOCL_SocketIsTCP(a0) != 0) {
-            func_ov004_0229f6a0(&a0->mSendBlock->mCommandPipe);
-            func_ov004_0229f6a0(&a0->mReceiveBlock->mCommandPipe);
+            SOCLi_FreeCommandPipe(&a0->mSendBlock->mCommandPipe);
+            SOCLi_FreeCommandPipe(&a0->mReceiveBlock->mCommandPipe);
         } else if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
             v1 = a0->mReceiveBlock->mUdpDataOut;
             while (v1 != NULL) {
@@ -58,13 +58,13 @@ void SOCLi_CleanupSocket(SOCLSocket *a0) {
             a0->mReceiveBlock->mUdpDataIn = NULL;
             a0->mReceiveBlock->mUdpDataOut = NULL;
             OS_WakeupThread(&a0->mReceiveBlock->mUdpDataWaiting);
-            func_ov004_0229f6a0(&a0->mReceiveBlock->mCommandPipe);
+            SOCLi_FreeCommandPipe(&a0->mReceiveBlock->mCommandPipe);
         } else if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_SEND) {
-            func_ov004_0229f6a0(&a0->mSendBlock->mCommandPipe);
+            SOCLi_FreeCommandPipe(&a0->mSendBlock->mCommandPipe);
         }
         v3 = OS_DisableInterrupts();
-        func_ov004_0229fc40(a0);
-        func_ov004_0229fca0(a0);
+        SOCLi_SocketUnregister(a0);
+        SOCLi_SocketUnregisterTrash(a0);
         SOCLiConfigPtr->mFree(a0);
         OS_RestoreInterrupts(v3);
     }

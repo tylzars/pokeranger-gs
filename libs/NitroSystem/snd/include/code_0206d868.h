@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0206d868(NNSSndStrm *a0);
+void StrmAlarmCallback(NNSSndStrm *a0);
 
 #ifdef __cplusplus
 }

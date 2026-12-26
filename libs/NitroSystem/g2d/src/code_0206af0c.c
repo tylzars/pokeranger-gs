@@ -4,9 +4,9 @@
 #include "code_02079c48.h"
 #include "code_0206abf8.h"
 
-s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
-void func_0206af0c(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {
+void ClearChar(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {
     u32 v1;
     u32 *v2;
     u32 *v3;
@@ -66,7 +66,7 @@ void func_0206af0c(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {
     }
 }
 
-void func_0206b044(struct LetterCharInfo *a0) {
+void LetterChar(struct LetterCharInfo *a0) {
     s32 v12;
     u32 v4;
     u32 v16;
@@ -169,7 +169,7 @@ void func_0206b044(struct LetterCharInfo *a0) {
     }
 }
 
-void func_0206b284(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
+void DrawGlyphLine(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
     struct LetterCharInfo v1;
     s32 v2;
     s32 v3;
@@ -255,14 +255,14 @@ void func_0206b284(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4,
         for (v5 = a2; v5 > v14; v5 -= 8) {
             v1.mDst = (u32 *) v18;
             v1.mOfsX = v5;
-            func_0206b044(&v1);
+            LetterChar(&v1);
             v18 += v19;
         }
         v18 += v3;
     }
 }
 
-void func_0206b41c(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
+void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
     struct LetterCharInfo v1;
     u32 v8;
     u32 v3;
@@ -355,17 +355,17 @@ void func_0206b41c(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4,
         v1.mOfsY = v15;
         v16 = v5;
         for (v13 = a2; v13 > v14; v13 -= 8) {
-            v23 = func_0206adf8(v16, v17, v25, v24, v22, v21);
+            v23 = GetCharIndex1D(v16, v17, v25, v24, v22, v21);
             v1.mDst = (u32 *) (v19 + v23 * v20);
             v1.mOfsX = v13;
-            func_0206b044(&v1);
+            LetterChar(&v1);
             v16++;
         }
         v17++;
     }
 }
 
-void func_0206b62c(NNSG2dCharCanvas *v2, u32 a1) {
+void ClearContinuous(NNSG2dCharCanvas *v2, u32 a1) {
     s32 v1;
 
     if (v2->mDstBpp == 4) {
@@ -381,7 +381,7 @@ void func_0206b62c(NNSG2dCharCanvas *v2, u32 a1) {
     MIi_CpuClearFast(a1, v2->mCharBase, v1);
 }
 
-void func_0206b67c(NNSG2dCharCanvas *v6, u32 a1) {
+void FillCharCanvas(NNSG2dCharCanvas *v6, u32 a1) {
     s32 v5;
     s32 v2;
     s32 v3;
@@ -406,7 +406,7 @@ void func_0206b67c(NNSG2dCharCanvas *v6, u32 a1) {
     }
 }
 
-void func_0206b6fc(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void ClearAreaLine(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -465,14 +465,14 @@ void func_0206b6fc(NNSG2dCharCanvas *v17, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5
                 v16 = 8;
             }
             v16 -= v15;
-            func_0206af0c(v14, v15, v11, v16, v10, a1, v7);
+            ClearChar(v14, v15, v11, v16, v10, a1, v7);
             v14 += v8;
         }
         v5 += v9;
     }
 }
 
-void func_0206b898(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     union Unk0206af0cB u1;
     s32 v1;
     s32 v2;
@@ -535,7 +535,7 @@ void func_0206b898(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5
         }
         v25 = v13 - v18;
         for (v21 = v4; v21 < v27; v21 += 8) {
-            v23 = func_0206adf8(v17, v16, v8, v9, v10, v11);
+            v23 = GetCharIndex1D(v17, v16, v8, v9, v10, v11);
             if (v21 < a2) {
                 v22 = a2 - v21;
             } else {
@@ -545,14 +545,14 @@ void func_0206b898(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5
             if (v19 > 8) {
                 v19 = 8;
             }
-            func_0206af0c(v5 + v23 * v26, v22, v18, v19 - v22, v25, a1, v7);
+            ClearChar(v5 + v23 * v26, v22, v18, v19 - v22, v25, a1, v7);
             v17++;
         }
         v16++;
     }
 }
 
-void func_0206ba8c(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6) {
+void InitCharCanvas(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const struct CharCanvasVtable *a5, u32 a6) {
     v1->mAreaWidth = a2;
     v1->mAreaHeight = a3;
     v1->mDstBpp = a4;
@@ -561,7 +561,7 @@ void func_0206ba8c(NNSG2dCharCanvas *v1, u8 *a1, s32 a2, s32 a3, s32 a4, const s
     v1->mParam = a6;
 }
 
-s32 func_0206bab4(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5) {
+s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, s32 a5) {
     NNSG2dGlyph v1;
     u32 v2;
     FontGlyph *v3;
@@ -570,7 +570,7 @@ s32 func_0206bab4(NNSG2dCharCanvas *v4, NNSG2dFont *v5, s32 a2, s32 a3, u32 a4, 
     if (v2 == 0xffff) {
         v2 = v5->mPRes->mAlterCharIndex;
     }
-    v1.mPWidths = func_0206abf8(v5, v2);
+    v1.mPWidths = NNS_G2dFontGetCharWidthsFromIndex(v5, v2);
     v3 = v5->mPRes->mPGlyph;
     v1.mImage = &v3->mGlyphTable[v2 * v3->mCellSize];
     switch (v5->mPRes->mPGlyph->mFlags) {

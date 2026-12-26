@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0226c980(void);
+s32 DWCi_AC_GetPhase(void);
 
 #ifdef __cplusplus
 }

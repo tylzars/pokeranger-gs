@@ -3,7 +3,7 @@
 #include "code_020680f0.h"
 
 // non-matching: size, frame
-void func_02068078(void *a0, u8 *a1, u32 a2, u8 *a3) {
+void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3) {
     u32 v1;
     u32 v2;
     u32 v3;
@@ -34,7 +34,7 @@ void func_02068078(void *a0, u8 *a1, u32 a2, u8 *a3) {
     v7->mSecondIndex = v2 >> 24;
 }
 
-static inline void func_02067e9c_inline(s32 *v6, u32 &v1, u32 &v2, u32 &v3, u8 *&a, u8 *&c, u32 v8) {
+static inline void Crypt_inline(s32 *v6, u32 &v1, u32 &v2, u32 &v3, u8 *&a, u8 *&c, u32 v8) {
     u32 v4;
     u32 v5;
     u32 v7;
@@ -53,7 +53,7 @@ static inline void func_02067e9c_inline(s32 *v6, u32 &v1, u32 &v2, u32 &v3, u8 *
 }
 
 // non-matching: size, frame
-void Rc4State::func_02067e9c(u8 *a, u32 b, u8 *c) {
+void Rc4State::Crypt(u8 *a, u32 b, u8 *c) {
     u32 v1;
     u32 v2;
     u32 v3;
@@ -69,24 +69,24 @@ void Rc4State::func_02067e9c(u8 *a, u32 b, u8 *c) {
     v1 += v8;
     v3 = *OFFSET_PTR(u32, v6, (v1 >> 22));
     for (v5 = b - 8; v5 >= 0; v5 -= 8) {
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
     }
     for (v5 += 8; v5 > 0; v5--) {
-        func_02067e9c_inline(v6, v1, v2, v3, a, c, v8);
+        Crypt_inline(v6, v1, v2, v3, a, c, v8);
     }
     v1 -= v8;
     mSecondIndex = v2;
     mFirstIndex = v1 & 0xff000000;
 }
 
-void func_02067e0c(struct Rc4ByteState *a0, u8 *a1, u32 a2) {
+void InitRc4ByteState(struct Rc4ByteState *a0, u8 *a1, u32 a2) {
     s32 i;
     u8 *v2;
     u8 k;
@@ -118,7 +118,7 @@ void func_02067e0c(struct Rc4ByteState *a0, u8 *a1, u32 a2) {
     }
 }
 
-void Rc4State::func_02067d74(const u8 *a1, u32 a2) {
+void Rc4State::Init(const u8 *a1, u32 a2) {
     s32 *v2;
     s32 i;
     s32 k;

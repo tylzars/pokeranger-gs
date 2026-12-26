@@ -80,7 +80,7 @@ typedef struct ACWORK {
     /* d16 */ u16 mStealthChannel;
 } ACWORK;
 
-// Names of the memory blocks of the automatic connect (bits of ACHOLD.mAllocState, the argument of func_ov004_0226c8c8
+// Names of the memory blocks of the automatic connect (bits of ACHOLD.mAllocState, the argument of DWCi_AC_GetMemPtr
 // and the first argument of DWCi_AC_Alloc and of the free function).
 enum {
     AC_MEM_HOLD = 1,

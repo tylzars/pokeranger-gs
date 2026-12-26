@@ -4,8 +4,8 @@
 extern "C" {
 #endif
 
-void func_ov004_02282e90(void);
-void func_ov004_02282ef4(void);
+void UpdateYb5MultiFadeOut(void);
+void UpdateYb5MultiRelease(void);
 
 #ifdef __cplusplus
 }
@@ -27,19 +27,19 @@ void UpdateYb5MultiMessageResult(void);
 extern "C" {
 #endif
 
-void func_ov004_02283040(void);
-s32 func_ov004_0228317c(s32 a0);
+void LoadYb5MultiNextFileAndSetBgCnt(void);
+s32 UpdateYb5MultiNextNop(s32 a0);
 
-void func_ov004_0228301c(void);
-void func_ov004_02283248(void);
-void func_ov004_022830c0(void);
-void func_ov004_022830f4(void);
-void func_ov004_02283120(void);
-void func_ov004_02283148(void);
-s32 func_ov004_0228315c(void);
-void func_ov004_02283180(void);
-void func_ov004_022831a8(void);
-void func_ov004_022831c8(void);
+void SetupYb5MultiNext(void);
+void SetupJb5Info(void);
+void StartYb5MultiNextFadeIn(void);
+void UpdateYb5MultiNextFadeIn(void);
+void UpdateYb5MultiNextButtonsIn(void);
+void UpdateYb5MultiNext(void);
+s32 UpdateYb5MultiNextInput(void);
+void UpdateYb5MultiNextResult(void);
+void StartYb5MultiNextClose(void);
+void UpdateYb5MultiNextFadeOut(void);
 
 #ifdef __cplusplus
 }

@@ -229,7 +229,7 @@ void func_ov002_0210b950(CCommuPlayer *a0) {
 }
 
 void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
-    func_0208cfc4((char *) a0->mUnk_12c0, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
+    CopyStringUpToSize((char *) a0->mUnk_12c0, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
     a0->mUnk_12bc = GetStringLength(a0->mUnk_12c0);
 }
 

@@ -5,7 +5,7 @@
 #include "code_020776b4.h"
 #include "code_02274d3c_types.h"
 
-s32 func_ov004_0229ed9c(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
+s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
 s32 OS_TryLockMutex(OSMutex *a0);
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 
@@ -42,15 +42,15 @@ s32 SOCL_WriteTo(u32 a0, void *a1, u32 a2, u16 a3, u32 a4, u32 a5) {
         OS_LockMutex(&v3->mCommandPipe.mInUse);
         v6 = 1;
     }
-    v5 = func_ov004_0229ed9c(v2, a1, a2, a3, a4, v6);
+    v5 = SOCLi_WriteBuffer(v2, a1, a2, a3, a4, v6);
     OS_UnlockMutex(&v3->mCommandPipe.mInUse);
     return v5;
 }
 
-s32 func_ov004_0229ef48(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
-s32 func_ov004_0229eea0(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4);
+s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
+s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4);
 
-s32 func_ov004_0229ed9c(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5) {
+s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5) {
     s32 v1;
     s32 v3;
     s32 v2;
@@ -70,9 +70,9 @@ s32 func_ov004_0229ed9c(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5) 
         }
     }
     while (a2 > 0) {
-        v3 = func_ov004_0229eea0(a0, a2, v1, &v4, a5);
+        v3 = SOCLi_AllocWriteBuffer(a0, a2, v1, &v4, a5);
         if (v3 > 0) {
-            if (func_ov004_0229ef48(a0, a1, v3, v4, a3, a4, a5) <= 0) {
+            if (SOCLi_ExecWriteCommand(a0, a1, v3, v4, a3, a4, a5) <= 0) {
                 return -6;
             }
             a1 += v3;
@@ -118,7 +118,7 @@ struct Unkov004_0229ef24 {
     /* 10c */ struct Unkov004_022f2bfc *mUnk_10c;
 };
 
-s32 func_ov004_0229eea0(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4) {
+s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4) {
     SOCLiSocketSendCommandPipe *v3 = a0->mSendBlock;
     s32 v1;
     u32 v2;

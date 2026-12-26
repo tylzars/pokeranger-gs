@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0207b828(void);
+void PXI_Init(void);
 
 #ifdef __cplusplus
 }

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 func_020848b4(void);
+s32 WM_Finish(void);
 
 #ifdef __cplusplus
 }
@@ -26,7 +26,7 @@ struct Unk02084f80Z {
     /* 4 */ s32 mUnk_04;
 };
 
-s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2);
+s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2);
 
 #ifdef __cplusplus
 }
@@ -66,7 +66,7 @@ int WMi_SendCommandDirect(void *src, u32 len);
 extern "C" {
 #endif
 
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 
 #ifdef __cplusplus
 }
@@ -120,7 +120,7 @@ struct Unk02084bb8B {
 extern "C" {
 #endif
 
-void func_02084bb8(int a0, u32 a1, int a2);
+void ReceiveWirelessFifo(int a0, u32 a1, int a2);
 
 #ifdef __cplusplus
 }

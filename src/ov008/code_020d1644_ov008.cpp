@@ -53,7 +53,7 @@ s32 CBrowserScene::func_ov008_020d164c() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
         ((UnkStruct_020b617c *) v2)->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);
@@ -101,7 +101,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
         ((UnkStruct_020b617c *) v2)->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);
@@ -166,7 +166,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
         mUnk_28 = 0xa;
         return 1;
     }
-    if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 1) != 0) {
+    if ((u16) (gChapterProgress.func_0200148c()->mUnk_06 & 1) != 0) {
         pS->func_0202208c(0xe6);
         mUnk_2c.func_02016c84(0, 0xa, 1);
         v6 = mUnk_2c.func_02017408(0, 0x11);

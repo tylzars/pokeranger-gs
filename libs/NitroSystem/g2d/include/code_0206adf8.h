@@ -8,7 +8,7 @@ struct Unk0206aef0;
 extern "C" {
 #endif
 
-s32 func_0206aef0(struct Unk0206aef0 *a0);
+s32 OBJSizeToShape(struct Unk0206aef0 *a0);
 
 #ifdef __cplusplus
 }

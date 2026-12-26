@@ -217,7 +217,7 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
     s32 dx;
     s32 dy;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (v1->mUnk_0d != 0) {
         v2 = mUnk_04;
         Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();
@@ -241,7 +241,7 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
 s32 CSkyGamePlayerControl::func_ov003_021184d4() {
     u16 v1;
 
-    v1 = data_020aa0f4.func_0200148c()->mUnk_04 & 0xf0;
+    v1 = gChapterProgress.func_0200148c()->mUnk_04 & 0xf0;
     if (v1 != 0) {
         Unk020031ac pos = *((CActor *) mUnk_04)->func_v11();
         Unk020031ac to = *((CActor *) mUnk_04)->func_v11();

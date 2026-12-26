@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02072fbc(void);
+void NopSystemInit(void);
 s32 func_02072fc0(s32 a0, s32 a1);
 
 #ifdef __cplusplus

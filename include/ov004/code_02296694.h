@@ -8,7 +8,7 @@ extern "C" {
 
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
-void func_ov004_022966dc(void);
+void FreeBlendBrightnessFadeSlots(void);
 
 #ifdef __cplusplus
 }
@@ -44,10 +44,10 @@ typedef struct BlendBrightnessFadeTables {
 extern "C" {
 #endif
 
-extern const struct BlendBrightnessFadeTables data_ov004_022afef8;
+extern const struct BlendBrightnessFadeTables gBlendBrightnessFadeTables;
 
 u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3);
-void func_ov004_022967ec(TaskEntry *a0, void *a1);
+void AdvanceBlendBrightnessFade(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }

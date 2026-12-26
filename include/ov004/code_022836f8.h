@@ -18,21 +18,21 @@ typedef struct Unkov004_022f19e8 {
 extern "C" {
 #endif
 
-extern const Rect data_ov004_022af952[];
-extern const Rect data_ov004_022af96a[];
-extern struct Unkov004_022f19e8 data_ov004_022f19e8;
+extern const Rect gOptMenuRects[];
+extern const Rect gOptMenuSelectionRects[];
+extern struct Unkov004_022f19e8 gOptMenuSelectedIndex;
 
-void func_ov004_022836f8(void);
-void func_ov004_022837c0(void);
-void func_ov004_0228395c(void);
-void func_ov004_022839b0(void);
-void func_ov004_022839ec(void);
-void func_ov004_02283a14(void);
-s32 func_ov004_02283a28(void);
-s32 func_ov004_02283b1c(s32 a0);
-void func_ov004_02283b20(void);
-void func_ov004_02283bc4(void);
-void func_ov004_02283be4(void);
+void SetupOptMenu(void);
+void LoadOptMenuFilesAndSetBgCnt(void);
+void StartOptMenuFadeIn(void);
+void UpdateOptMenuFadeIn(void);
+void UpdateOptMenuButtonsIn(void);
+void UpdateOptMenu(void);
+s32 UpdateOptMenuInput(void);
+s32 UpdateOptMenuNop(s32 a0);
+void UpdateOptMenuResult(void);
+void StartOptMenuClose(void);
+void UpdateOptMenuFadeOut(void);
 
 #ifdef __cplusplus
 }
@@ -47,14 +47,14 @@ typedef struct Unkov004_022af91c {
 extern "C" {
 #endif
 
-extern const struct Unkov004_022af91c data_ov004_022af91c;
+extern const struct Unkov004_022af91c gOptMenuPaletteRows;
 
-void func_ov004_02283c48(void);
-void func_ov004_02283d54(s32 a0);
-void func_ov004_02283de4(void);
-void func_ov004_02283e10(void);
-void func_ov004_02283e48(void);
-void func_ov004_02283ec8(void);
+void UpdateOptMenuRelease(void);
+void MoveOptMenuSelection(s32 a0);
+void RequestOptMenuPaletteRowCopy(void);
+void SetupLinkMessage(void);
+void LoadLinkMessageFileAndSetBgCnt(void);
+void StartLinkMessageFadeIn(void);
 
 #ifdef __cplusplus
 }

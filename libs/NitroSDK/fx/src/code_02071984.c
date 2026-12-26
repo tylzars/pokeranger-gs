@@ -1,6 +1,6 @@
 #include "code_02071984.h"
 
-void func_02071984(const MtxFx44 *a0, const MtxFx44 *a1, MtxFx44 *a2) {
+void MTX_Concat44(const MtxFx44 *a0, const MtxFx44 *a1, MtxFx44 *a2) {
     MtxFx44 v1;
     MtxFx44 *v2;
     s32 v3;

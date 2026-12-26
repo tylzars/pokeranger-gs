@@ -10,13 +10,13 @@
 #include "code_022ac924.h"
 #include "code_022aad80.h"
 
-void func_ov004_022ab1b0(void);
-s32 func_02086404(WirelessMessageCallback a0, void *a1, u32 a2);
+void WcmWmReset(void);
+s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2);
 s32 func_ov004_022ab17c(s32 a0, s32 a1);
 s32 func_ov004_022ab1a8(s32 a0);
-s32 func_020848b4(void);
+s32 WM_Finish(void);
 
-void func_ov004_022ab284(WirelessMessage *a0) {
+void WcmWmcbCommon(WirelessMessage *a0) {
     s32 v1;
     WCMWork *v2;
     WCMWork *v3;
@@ -27,10 +27,10 @@ void func_ov004_022ab284(WirelessMessage *a0) {
         case 0:
             switch (a0->mCommand) {
                 case 3:
-                    v1 = WM_PowerOn((WirelessMessageCallback) func_ov004_022ab284);
+                    v1 = WM_PowerOn((WirelessMessageCallback) WcmWmcbCommon);
                     break;
                 case 4:
-                    switch (func_020848b4()) {
+                    switch (WM_Finish()) {
                         case 0:
                             WcmSetPhase(1);
                             WcmNotify(0, 0, 0, 0x663);
@@ -47,14 +47,14 @@ void func_ov004_022ab284(WirelessMessage *a0) {
                     WcmNotify(0, 0, 0, 0x673);
                     return;
                 case 6:
-                    v1 = WM_Disable((WirelessMessageCallback) func_ov004_022ab284);
+                    v1 = WM_Disable((WirelessMessageCallback) WcmWmcbCommon);
                     break;
                 case 0x1d:
-                    v1 = WM_SetBeaconIndication((WirelessMessageCallback) func_ov004_022ab284, 0);
+                    v1 = WM_SetBeaconIndication((WirelessMessageCallback) WcmWmcbCommon, 0);
                     break;
                 case 0x19:
                     v2 = gWcmWork;
-                    v1 = WM_SetWEPKeyEx((WirelessMessageCallback) func_ov004_022ab284, v2->mWepMode, v2->mWepKeyId,
+                    v1 = WM_SetWEPKeyEx((WirelessMessageCallback) WcmWmcbCommon, v2->mWepMode, v2->mWepKeyId,
                                         v2->mWepKey);
                     break;
                 case 0x27:
@@ -63,7 +63,7 @@ void func_ov004_022ab284(WirelessMessage *a0) {
                     {
                         u16 v5 = (v4 & 0xc0000) == 0xc0000 ? 1 : 0;
                         BOOL v6 = (v4 & 0x30000) == 0x30000 ? 0 : 1;
-                        v1 = WM_StartConnectEx(func_ov004_022ab89c, &v3->mBssDesc.mLength, 0, v6, v5);
+                        v1 = WM_StartConnectEx(WcmWmcbConnect, &v3->mBssDesc.mLength, 0, v6, v5);
                     }
                     break;
             }
@@ -92,7 +92,7 @@ void func_ov004_022ab284(WirelessMessage *a0) {
     WcmNotify(7, gWcmWork->mNotifyId == 5 ? &gWcmWork->mBssDesc : 0, 0, 0x6e8);
 }
 
-void func_ov004_022ab540(WMStartScanExCallback *a0) {
+void WcmWmcbScanEx(WMStartScanExCallback *a0) {
     s32 v1;
     s32 v2;
     WCMWork *v3;
@@ -139,13 +139,13 @@ void func_ov004_022ab540(WMStartScanExCallback *a0) {
                     DC_InvalidateRange(v10->mScanExParam.mScanBuf, v10->mScanExParam.mScanBufSize);
                     v11 = gWcmWork;
                     v11->mScanCount = v11->mScanCount + 1;
-                    v2 = func_02085c18((WirelessMessageCallback) func_ov004_022ab540, &gWcmWork->mScanExParam);
+                    v2 = WM_StartScanEx((WirelessMessageCallback) WcmWmcbScanEx, &gWcmWork->mScanExParam);
                     break;
                 case 7:
-                    v2 = WM_EndScan((WirelessMessageCallback) func_ov004_022ab824);
+                    v2 = WM_EndScan((WirelessMessageCallback) WcmWmcbEndScan);
                     break;
                 case 0xd:
-                    func_ov004_022ab1b0();
+                    WcmWmReset();
                     return;
             }
             switch (v2) {
@@ -162,7 +162,7 @@ void func_ov004_022ab540(WMStartScanExCallback *a0) {
                     return;
             }
         case 1:
-            func_ov004_022ab1b0();
+            WcmWmReset();
             return;
         case 2:
         case 3:
@@ -174,7 +174,7 @@ void func_ov004_022ab540(WMStartScanExCallback *a0) {
     WcmNotify(7, 0, 0, 0x76d);
 }
 
-void func_ov004_022ab824(WirelessMessage *a0) {
+void WcmWmcbEndScan(WirelessMessage *a0) {
     s32 v1;
 
     v1 = a0->mResultCode;
@@ -184,7 +184,7 @@ void func_ov004_022ab824(WirelessMessage *a0) {
             WcmNotify(0, 0, 0, 0x783);
             return;
         case 1:
-            func_ov004_022ab1b0();
+            WcmWmReset();
             return;
         case 2:
         case 3:
@@ -196,7 +196,7 @@ void func_ov004_022ab824(WirelessMessage *a0) {
     WcmNotify(7, 0, 0, 0x793);
 }
 
-void func_ov004_022ab89c(WirelessMessage *a0) {
+void WcmWmcbConnect(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
     WCMWork *v3;
@@ -224,7 +224,7 @@ void func_ov004_022ab89c(WirelessMessage *a0) {
                             v6->mAuthId = 0;
                             gWcmWork->mNotifyId = 6;
                         case 4:
-                            func_ov004_022ab1b0();
+                            WcmWmReset();
                             break;
                     }
                     break;
@@ -234,13 +234,13 @@ void func_ov004_022ab89c(WirelessMessage *a0) {
                     v3 = gWcmWork;
                     if (v3->mPhase == 0xc) {
                         WcmSetPhase(8);
-                        func_ov004_022ab1b0();
+                        WcmWmReset();
                         return;
                     }
                     v4 = a0->mOwnAid;
                     if (v4 >= 1 && v4 <= 0x7d7) {
                         v3->mAuthId = v4;
-                        v5 = func_02086404(func_ov004_022abbc8, gWcmWork->mRecvBuf, 0x620);
+                        v5 = WM_StartDCF(WcmWmcbStartDCF, gWcmWork->mRecvBuf, 0x620);
                         switch (v5) {
                             case 2:
                                 return;
@@ -255,7 +255,7 @@ void func_ov004_022ab89c(WirelessMessage *a0) {
                                 return;
                         }
                     }
-                    func_ov004_022ab1b0();
+                    WcmWmReset();
                     return;
                 case 0x1a:
                     break;
@@ -271,7 +271,7 @@ void func_ov004_022ab89c(WirelessMessage *a0) {
         case 0xb:
         case 0xc:
             WcmSetPhase(8);
-            func_ov004_022ab1b0();
+            WcmWmReset();
             return;
         case 2:
         case 3:
@@ -288,7 +288,7 @@ void func_ov004_022ab89c(WirelessMessage *a0) {
     }
 }
 
-void func_ov004_022abb00(WirelessMessage *a0) {
+void WcmWmcbDisconnect(WirelessMessage *a0) {
     s32 v1;
     WCMWork *v2;
 
@@ -298,7 +298,7 @@ void func_ov004_022abb00(WirelessMessage *a0) {
             v2 = gWcmWork;
             if (v2->mPhase == 0xc) {
                 WcmSetPhase(0xa);
-                func_ov004_022ab1b0();
+                WcmWmReset();
                 return;
             }
             v2->mAuthId = 0;
@@ -308,7 +308,7 @@ void func_ov004_022abb00(WirelessMessage *a0) {
         case 1:
         case 3:
             WcmSetPhase(0xa);
-            func_ov004_022ab1b0();
+            WcmWmReset();
             return;
         case 2:
         case 4:
@@ -319,7 +319,7 @@ void func_ov004_022abb00(WirelessMessage *a0) {
     }
 }
 
-void func_ov004_022abbc8(WirelessMessage *a0) {
+void WcmWmcbStartDCF(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
 
@@ -331,7 +331,7 @@ void func_ov004_022abbc8(WirelessMessage *a0) {
                 case 0xe:
                     if (gWcmWork->mPhase == 0xc) {
                         WcmSetPhase(8);
-                        func_ov004_022ab1b0();
+                        WcmWmReset();
                         return;
                     }
                     WcmSetPhase(9);
@@ -359,7 +359,7 @@ void func_ov004_022abbc8(WirelessMessage *a0) {
     }
 }
 
-void func_ov004_022abcd8(WirelessMessage *a0) {
+void WcmWmcbEndDCF(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
 
@@ -368,10 +368,10 @@ void func_ov004_022abcd8(WirelessMessage *a0) {
         case 0:
             if (gWcmWork->mPhase == 0xc) {
                 WcmSetPhase(0xa);
-                func_ov004_022ab1b0();
+                WcmWmReset();
                 return;
             }
-            v2 = WM_Disconnect(func_ov004_022abb00, 0);
+            v2 = WM_Disconnect(WcmWmcbDisconnect, 0);
             switch (v2) {
                 case 2:
                     return;
@@ -381,7 +381,7 @@ void func_ov004_022abcd8(WirelessMessage *a0) {
                     return;
                 case 3:
                     WcmSetPhase(0xa);
-                    func_ov004_022ab1b0();
+                    WcmWmReset();
                     return;
                 default:
                     WcmSetPhase(0xb);
@@ -391,7 +391,7 @@ void func_ov004_022abcd8(WirelessMessage *a0) {
         case 1:
         case 3:
             WcmSetPhase(0xa);
-            func_ov004_022ab1b0();
+            WcmWmReset();
             return;
         case 2:
         case 4:
@@ -402,7 +402,7 @@ void func_ov004_022abcd8(WirelessMessage *a0) {
     }
 }
 
-void func_ov004_022abdf4(WirelessMessage *a0) {
+void WcmWmcbReset(WirelessMessage *a0) {
     s32 v10;
     s32 v4;
     s32 v13;
@@ -445,7 +445,7 @@ void func_ov004_022abdf4(WirelessMessage *a0) {
                         }
                         v12 = v2;
                         v8 = (v10 & 0x30000) != 0x30000;
-                        v13 = WM_StartConnectEx(func_ov004_022ab89c, &v9->mBssDesc.mLength, 0, v8, v12);
+                        v13 = WM_StartConnectEx(WcmWmcbConnect, &v9->mBssDesc.mLength, 0, v8, v12);
                         if (v13 == 2) {
                             return;
                         }
@@ -472,7 +472,7 @@ void func_ov004_022abdf4(WirelessMessage *a0) {
                 WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x93c);
                 return;
             case 0xd:
-                v14 = WM_PowerOff((WirelessMessageCallback) func_ov004_022ab284);
+                v14 = WM_PowerOff((WirelessMessageCallback) WcmWmcbCommon);
                 if (v14 == 2) {
                     return;
                 }

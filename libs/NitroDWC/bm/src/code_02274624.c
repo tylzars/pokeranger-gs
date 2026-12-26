@@ -1,6 +1,6 @@
 #include "code_02274624.h"
 
-void func_ov004_02274624(s32 a0, u8 *a1) {
+void DWCi_BACKUPlConvMaskAddr(s32 a0, u8 *a1) {
     u32 v1;
     s32 i;
 

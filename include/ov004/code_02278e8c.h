@@ -30,29 +30,29 @@ typedef struct Unkov004_022f03c0 {
 extern const u8 WCM_Bssid_Any[];
 extern const u8 WCM_Essid_Any[];
 extern struct EssidEntryList *data_ov004_022ef484;
-extern void *data_ov004_022f0270[];
-extern WMBssDesc data_ov004_022f02a0;
-extern WCMWepDesc data_ov004_022f0360;
-extern struct Unkov004_022f03c0 data_ov004_022f03c0;
-extern u8 data_ov004_022f03e8[];
-extern u8 data_ov004_022f03f0[];
+extern void *gMessageQueueSlots[];
+extern WMBssDesc gMelcoRecord;
+extern WCMWepDesc gMelcoBlock;
+extern struct Unkov004_022f03c0 gEssidWcmWork;
+extern u8 gEssidSearchAddressBytes[];
+extern u8 gEssidSearchEssidBytes[];
 
-s32 func_ov004_02278e8c(void *(*a0)(u32), void (*a1)(void *));
-s32 func_ov004_02278f50(void);
-s32 func_ov004_02278fe8(void);
-s32 func_ov004_02279020(struct EssidEntryList **a0);
-s32 func_ov004_02279198(struct EssidMelcoRequest *a0, struct EssidEntryList *a1);
-void func_ov004_02279368(s32 a0);
-s32 func_ov004_02279370(s32 a0);
-void func_ov004_02279384(WCMNotice *a0);
-s32 func_ov004_0227963c(void);
-s32 func_ov004_022796a4(WMBssDesc *a0, s32 a1);
-s32 func_ov004_022796e8(const u8 *a0, const u8 *a1, s32 a2, s32 a3);
-s32 func_ov004_022797d8(void);
-s32 func_ov004_02279814(void);
-s32 func_ov004_0227984c(void);
-s32 func_ov004_022798a4(WMBssDesc *a0, WCMWepDesc *a1, s32 a2);
-s32 func_ov004_02279928(void (*a0)(s32, s32), s32 a1, s32 a2);
+s32 InitEssidWiFi(void *(*a0)(u32), void (*a1)(void *));
+s32 ReleaseEssidWiFi(void);
+s32 DisconnectEssidAndWait(void);
+s32 ScanEssidEntries(struct EssidEntryList **a0);
+s32 RunEssidMelcoRequest(struct EssidMelcoRequest *a0, struct EssidEntryList *a1);
+void EssidSleepWrapper(s32 a0);
+s32 CallStateChangeCallback(s32 a0);
+void EssidWcmNotifyCallback(WCMNotice *a0);
+s32 StartEssidReturnToIdle(void);
+s32 CopyEssidScanRecords(WMBssDesc *a0, s32 a1);
+s32 StartEssidSearch(const u8 *a0, const u8 *a1, s32 a2, s32 a3);
+s32 EndEssidSearch(void);
+s32 DisconnectEssid(void);
+s32 CleanupEssidWcm(void);
+s32 ConnectEssidToEntry(WMBssDesc *a0, WCMWepDesc *a1, s32 a2);
+s32 InitEssidWcm(void (*a0)(s32, s32), s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }

@@ -23,9 +23,9 @@ struct ChildMessage;
 extern "C" {
 #endif
 
-u8 *func_0208c0d0(u8 *a0, struct ChildMessage *a1, u32 a2);
-u8 *func_0208c1ec(struct ChildMessage *a0, s32 a1);
-s32 func_0208c278(s32 a0);
+u8 *MBi_SetRecvBufferFromChild(u8 *a0, struct ChildMessage *a1, u32 a2);
+u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1);
+s32 IsGetAllRequestData(s32 a0);
 
 #ifdef __cplusplus
 }

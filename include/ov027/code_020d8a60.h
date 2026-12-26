@@ -97,10 +97,10 @@ extern "C" {
 }
 #endif
 
-s32 func_ov027_020d8a60(void);
-s32 func_ov027_020d8a74(u8 *a0);
-s32 func_ov027_020d8a98(void);
-struct LinkMember *func_ov027_020d8ad8(s32 a0);
-s32 func_ov027_020d8b08(void);
-s32 func_ov027_020d8b60(void);
-s32 func_ov027_020d8bc8(void);
+s32 ResetLinkOnError(void);
+s32 ReadMacAddressTail(u8 *a0);
+s32 ResetLinkIfEndRequested(void);
+struct LinkMember *DisconnectLinkMember(s32 a0);
+s32 TakeNextLinkChannel(void);
+s32 InitLinkChannelSearch(void);
+s32 InitLinkScanParam(void);

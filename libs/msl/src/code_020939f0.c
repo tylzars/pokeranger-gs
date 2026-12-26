@@ -1,5 +1,5 @@
 #include "code_020939f0.h"
 
-s32 func_020939f0(void) {
+s32 SwiCloseFile(void) {
     return 0;
 }

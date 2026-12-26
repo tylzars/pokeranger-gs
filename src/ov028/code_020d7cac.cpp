@@ -246,9 +246,9 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
 
     u32 v1 = mUnk_04;
     if (v1 < 6) {
-        gp = &data_020aa19c.mUnk_00;
+        gp = &gGameData.mUnk_00;
         v2 = 0;
-        if ((u16) (data_020aa0f4.mUnk_06 & 0x2fff) != 0) {
+        if ((u16) (gChapterProgress.mUnk_06 & 0x2fff) != 0) {
             v2 = 1;
         } else if (gp->mUnk_0c != 0) {
             v2 = 1;

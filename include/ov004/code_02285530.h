@@ -29,18 +29,18 @@ void UpdateValueRecordsDuringRequest(TaskEntry *task, void *arg);
 extern "C" {
 #endif
 
-s32 func_ov004_02285530(void);
-void func_ov004_02285550(void);
-s32 func_ov004_022855b0(void);
-void func_ov004_02285658(void);
-void func_ov004_022856ac(void);
-void func_ov004_022856e8(void);
-void func_ov004_02285730(void);
-void func_ov004_02285804(void);
-void func_ov004_0228583c(void);
-void func_ov004_02285840(void);
+s32 ValueRecordsPAD_DetectFold(void);
+void SetupValueRecords(void);
+s32 LoadValueRecordsFilesAndSetBgCnt(void);
+void StartValueRecordsFadeIn(void);
+void UpdateValueRecordsFadeIn(void);
+void UpdateValueRecordsButtonsIn(void);
+void UpdateValueRecords(void);
+void UpdateValueRecordsInput(void);
+void UpdateValueRecordsNop(void);
+void UpdateValueRecordsResult(void);
 void StartValueRecordsClose(void);
-void func_ov004_022858c8(void);
+void UpdateValueRecordsFadeOut(void);
 
 #ifdef __cplusplus
 }
@@ -50,9 +50,9 @@ void func_ov004_022858c8(void);
 extern "C" {
 #endif
 
-void func_ov004_02285a24(void);
-void func_ov004_02285a50(void);
-void func_ov004_02285a70(void);
+void UpdateValueRecordsMessageResult(void);
+void UpdateValueRecordsMessageClose(void);
+void UpdateValueRecordsFrames(void);
 
 #ifdef __cplusplus
 }

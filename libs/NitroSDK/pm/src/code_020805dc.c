@@ -1,11 +1,11 @@
 #include "code_020805dc.h"
 #include "code_0207f908.h"
 
-u32 func_020805dc(u32 a0) {
+u32 PMi_SendLEDPatternCommand(u32 a0) {
     return func_0207fd4c(0x12, (u16) a0, 0);
 }
 
-u32 func_020805f8(u32 *a0) {
+u32 PM_GetLEDPattern(u32 *a0) {
     s32 v1;
     u16 b0;
     s32 *v2;

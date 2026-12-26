@@ -49,7 +49,7 @@ u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
         FS_CloseFile(&d);
         return 0;
     }
-    func_0207d6e4(&d, buffer, e);
+    FS_ReadFile(&d, buffer, e);
     FS_CloseFile(&d);
     return 1;
 }

@@ -7,7 +7,7 @@
 #include "code_02094ce4.h"
 #include "main/code_02093c98.h"
 
-struct CatchRecord *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
+struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1) {
     UnwindWalk b4;
     s32 b0;
     struct CatchRecord *v1;
@@ -15,7 +15,7 @@ struct CatchRecord *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
 
     b4.mInfo = *a1;
     b4.mState = *a0;
-    for (v2 = GetCurrentCode(&b4);; v2 = func_02093c98(&b4)) {
+    for (v2 = GetCurrentCode(&b4);; v2 = StepUnwindWalk(&b4)) {
         switch (v2) {
             case 13:
                 break;
@@ -52,7 +52,7 @@ struct CatchRecord *func_020948d0(ThrowState *a0, UnwindInfo *a1) {
     return v1;
 }
 
-s32 func_02094a24(u8 *a0, struct ExceptionSpec *a1) {
+s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1) {
     struct Unk02094a24Z b0;
     struct Unk02094a24 *v1;
 
@@ -67,11 +67,11 @@ s32 func_02094a24(u8 *a0, struct ExceptionSpec *a1) {
     return FALSE;
 }
 
-void func_02094aa8(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3) {
+void EnterUnexpectedBlock(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 *a3) {
 #pragma exception_terminate
     struct CatchRecord *v1;
 
-    func_02094020(a0, a1, a3);
+    RunUnwindActions(a0, a1, a3);
     v1 = (struct CatchRecord *) (a0->mFramePointer + a2->mRecordOffset);
     v1->mObject = a0->mObject;
     v1->mTypeName = a0->mTypeName;
@@ -80,7 +80,7 @@ void func_02094aa8(ThrowState *a0, UnwindInfo *a1, struct ExceptionSpec *a2, u8 
     func_0209559c(a0, a1, a1->mFunction + a2->mCodeOffset);
 }
 
-u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
+u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
     u8 *v1;
     struct Unk02094d40W b10;
     struct ExceptionSpec b0;
@@ -89,7 +89,7 @@ u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
 
     v3.mInfo = *a1;
     v3.mState = *a0;
-    for (v2 = GetCurrentCode(&v3);; v2 = func_02093c98(&v3)) {
+    for (v2 = GetCurrentCode(&v3);; v2 = StepUnwindWalk(&v3)) {
         switch (v2) {
             case 12:
                 v1 = v3.mInfo.mAction;
@@ -104,8 +104,8 @@ u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
                     ReadUnsignedVariableLengthValue(
                         ReadUnsignedVariableLengthValue(v3.mInfo.mAction + 1, &b0.mTypeCount), &b0.mCodeOffset),
                     &b0.mRecordOffset);
-                if (!func_02094a24((u8 *) a0->mTypeName, &b0)) {
-                    func_02094aa8(a0, a1, &b0, v3.mInfo.mAction);
+                if (!IsTypeListed((u8 *) a0->mTypeName, &b0)) {
+                    EnterUnexpectedBlock(a0, a1, &b0, v3.mInfo.mAction);
                 }
                 continue;
             case 0:
@@ -128,7 +128,7 @@ u8 *func_02094b08(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
             case 1:
             case 14:
             default:
-                func_02095268();
+                CallTerminateHandler();
                 break;
         }
         break;

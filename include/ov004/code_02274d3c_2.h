@@ -37,18 +37,18 @@ typedef struct Unkov004_02274e38C {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022acc18[];
+extern const u8 DWCi_SETTING_NONE[];
 extern u8 data_ov004_022ef42e[];
 extern u8 data_ov004_022ef434[];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err);
 
-u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0);
-u8 *func_ov004_02274e2c(void);
-s32 func_ov004_02274e38(void *a0);
-s32 func_ov004_02275140(struct ApPage *a0);
-s32 func_ov004_02275240(struct ApPage *a0);
-void func_ov004_022752c0(struct ApPage *a0, s32 a1);
+u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
+u8 *GetPackedWiFiInfo(void);
+s32 DWC_BM_Init(void *a0);
+s32 checkAp(struct ApPage *a0);
+s32 InitNvramEntries(struct ApPage *a0);
+void initPage(struct ApPage *a0, s32 a1);
 
 #ifdef __cplusplus
 }

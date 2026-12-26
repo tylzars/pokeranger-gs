@@ -9,7 +9,7 @@ struct Unkov004_022744acZ {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov004_022744ac(s32 a0, s32 *a1, s32 a2) {
+s32 WriteFlaggedNvramEntries(s32 a0, s32 *a1, s32 a2) {
     s32 v3;
     s32 v2;
     s32 v1;
@@ -40,7 +40,7 @@ struct Unkov004_02274534X {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov004_02274534(u8 *a0) {
+s32 WriteNvramEntriesWithCrc16(u8 *a0) {
     s32 i;
     u32 v1;
     u8 *p;

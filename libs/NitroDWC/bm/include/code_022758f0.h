@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022758f0(s32 *a0, s32 *a1);
+s32 GetLastErrorAndType(s32 *a0, s32 *a1);
 
 #ifdef __cplusplus
 }

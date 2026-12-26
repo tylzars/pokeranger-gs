@@ -19,10 +19,10 @@ typedef struct Jb3ListState {
 extern "C" {
 #endif
 
-extern const s8 data_ov004_022afb8c[];
-extern struct Jb3ListState data_ov004_022f1a2c;
+extern const s8 gJb3ListDigitColumns[];
+extern struct Jb3ListState gJb3ListState;
 
-void func_ov004_022890c0(void);
+void CreateJb3List(void);
 
 #ifdef __cplusplus
 }
@@ -32,12 +32,12 @@ void func_ov004_022890c0(void);
 extern "C" {
 #endif
 
-void func_ov004_022892bc(void);
-void func_ov004_022894d0(void);
-void func_ov004_0228950c(void);
-void func_ov004_02289594(void);
-void func_ov004_02289560(void);
-struct Unkov004_02297a30_2 *func_ov004_022895a4(void);
+void LoadJb3ListFilesAndSetBgCnt(void);
+void ResetJb3ListScrollAndSelection(void);
+void StartJb3ListFadeIn(void);
+void UpdateJb3List(void);
+void UpdateJb3ListFadeIn(void);
+struct Unkov004_02297a30_2 *UpdateJb3ListInput(void);
 
 #ifdef __cplusplus
 }
@@ -67,13 +67,13 @@ BOOL UpdateJb3ListHit(void);
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afbac[];
+extern const u8 gJb3ListEntryIndexById[];
 
-void func_ov004_022898a8(u32 a0);
-void func_ov004_02289a28(s32 a0);
-void func_ov004_02289a94(s32 a0);
-void func_ov004_02289acc(void);
-void func_ov004_02289d28(void);
+void StartJb3ListIdAction(u32 a0);
+void SetJb3ListIpNone(s32 a0);
+void SetJb3ListDnsNone(s32 a0);
+void UpdateJb3ListScrollInput(void);
+void StartJb3ListClose(void);
 
 #ifdef __cplusplus
 }
@@ -93,9 +93,9 @@ void UpdateJb3ListFadeOut(void);
 extern "C" {
 #endif
 
-void func_ov004_0228a088(void);
-void func_ov004_0228a148(s32 a0, s32 a1);
-void func_ov004_0228a2e4(s32 a0, s32 a1);
+void RefreshJb3List(void);
+void PrintJb3ListEntryText(s32 a0, s32 a1);
+void SetupJb3ListEntryCells(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }
@@ -129,10 +129,10 @@ BOOL IsJb3ListIdEnabled(u32 listId);
 extern "C" {
 #endif
 
-void func_ov004_0228a4cc(s32 a0, s32 a1, s32 a2);
-void func_ov004_0228a5d0(u8 *a0, s32 a1);
-void func_ov004_0228a724(u8 *a0, s32 a1);
-void func_ov004_0228a7bc(void);
+void SetupJb3ListCell(s32 a0, s32 a1, s32 a2);
+void PrintJb3ListEntryString(u8 *a0, s32 a1);
+void PrintJb3ListEntryBytes(u8 *a0, s32 a1);
+void RefreshJb3ListRowPositions(void);
 
 #ifdef __cplusplus
 }
@@ -158,26 +158,26 @@ typedef struct Unkov004_022afab4B {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afab0[];
-extern const Rect data_ov004_022afb42[];
-extern const u8 data_ov004_022afbac[];
-extern const struct Unkov004_022afb5a data_ov004_022afb5a[6];
-extern const u8 data_ov004_022afb94[];
-extern const u8 data_ov004_022afba0[];
+extern const u8 gJb3ListPaletteRows[];
+extern const Rect gJb3ListFixedRects[];
+extern const u8 gJb3ListEntryIndexById[];
+extern const struct Unkov004_022afb5a gJb3ListSelectionRects[6];
+extern const u8 gJb3ListIdByEntryIndex[];
+extern const u8 gJb3ListBg2OffsetByEntry[];
 
-u32 func_ov004_0228a9cc(void);
-s32 func_ov004_0228ac40(s32 a0);
-s32 func_ov004_0228ac84(s32 a0);
-void func_ov004_0228aca8(TaskEntry *a0, void *a1);
-void func_ov004_0228ad70(TaskEntry *a0, void *a1);
-void func_ov004_0228ae14(TaskEntry *task, void *arg);
-void func_ov004_0228ae98(void);
-void func_ov004_0228af70(void);
+u32 GetJb3ListHitId(void);
+s32 GetJb3ListRowOfEntryIndex(s32 a0);
+s32 GetJb3ListEntryIndexOfRow(s32 a0);
+void AdvanceJb3ListScrollYDecrease(TaskEntry *a0, void *a1);
+void AdvanceJb3ListScrollYIncrease(TaskEntry *a0, void *a1);
+void WriteJb3ListBgOffset(TaskEntry *task, void *arg);
+void PlaceJb3ListSelectionPair(void);
+void SetJb3ListSelectedIdFromRow(void);
 void SetJb3ListSelectedId(u32 a0);
-void func_ov004_0228b050(s32 a0);
-TaskEntry *func_ov004_0228b340(void);
-void func_ov004_0228b374(TaskEntry *task, void *arg);
-void func_ov004_0228b3c8(void);
+void MoveJb3ListSelection(s32 a0);
+TaskEntry *RequestJb3ListPaletteRowCopy(void);
+void AdvanceJb3ListIdTimers(TaskEntry *task, void *arg);
+void StartJb3ListIdTimer(void);
 
 #ifdef __cplusplus
 }
@@ -197,8 +197,8 @@ BOOL IsJb3ListRecordValid(void);
 extern "C" {
 #endif
 
-void func_ov004_0228b52c(void);
-void func_ov004_0228b56c(void);
+void UpdateJb3ListMessageResult(void);
+void UpdateJb3ListMessageClose(void);
 void SetJb3ListMode(u8 a0);
 
 #ifdef __cplusplus

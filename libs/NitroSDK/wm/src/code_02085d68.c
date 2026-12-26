@@ -2,7 +2,7 @@
 
 void DC_InvalidateRange(void *addr, u32 size);
 void WMi_SetCallbackTable(u32 id, WMCallback callback);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
@@ -38,7 +38,7 @@ int WM_StartConnectEx(WMCallback callback, u16 *pInfo, void *ssid, BOOL powerSav
         return 6;
     }
     DC_StoreRange(pInfo, pInfo[0] * 2);
-    w = func_02084ab0();
+    w = GetSystemWork();
     w->mUnk_150 = 0;
     w->bitmap = 0;
     WMi_SetCallbackTable(12, callback);
@@ -60,7 +60,7 @@ int WM_StartConnectEx(WMCallback callback, u16 *pInfo, void *ssid, BOOL powerSav
 
 // Disconnects the station aid (command 13): a child from a parent, or the parent itself when aid is 0 on a child.
 int WM_Disconnect(WMCallback callback, u32 aid) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     int r = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
     if (r != 0) {
         return r;

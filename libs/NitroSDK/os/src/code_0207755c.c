@@ -6,9 +6,9 @@
 #include "code_02077fb4.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void func_0207769c(OSThread *a0);
+void OSi_CancelThreadAlarmForSleep(OSThread *a0);
 
-void func_0207755c(OSThread *v1) {
+void OS_DestroyThread(OSThread *v1) {
     OSIntrMode v2 = OS_DisableInterrupts();
 
     if (data_020c6560.ti.mCurrentThread == v1) {
@@ -16,7 +16,7 @@ void func_0207755c(OSThread *v1) {
     }
     OS_DisableScheduler();
     OSi_UnlockAllMutex(v1);
-    func_0207769c(v1);
+    OSi_CancelThreadAlarmForSleep(v1);
     if (v1->mQueue != NULL) {
         OSi_RemoveSpecifiedLinkFromQueue(v1->mQueue, v1);
     }

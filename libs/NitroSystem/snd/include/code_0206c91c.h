@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0206c91c(void);
+void EndSleep(void);
 
 #ifdef __cplusplus
 }

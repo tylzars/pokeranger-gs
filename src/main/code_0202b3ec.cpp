@@ -128,7 +128,7 @@ void CEnvEffectEncounter::func_v9() {
     CEnvEffectBase::func_v9();
     v1 = mUnk_104;
     if (v1 != 0) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_104 = 0;
     }
     mUnk_70 = 0;

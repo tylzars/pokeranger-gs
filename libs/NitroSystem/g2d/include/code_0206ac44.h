@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_0206ac44(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **a3);
+s32 NNSi_G2dFontGetStringWidth(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **a3);
 
 #ifdef __cplusplus
 }

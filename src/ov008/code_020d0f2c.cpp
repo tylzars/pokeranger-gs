@@ -132,7 +132,7 @@ s32 CBrowserScene::func_v2() {
                 mUnk_2c.func_02017c64(0);
                 return -2;
         }
-        e = data_020aa0f4.func_0200148c()->mUnk_06;
+        e = gChapterProgress.func_0200148c()->mUnk_06;
         if ((u16) (e & 2)) {
             a->func_0202208c(0xe7);
             mUnk_2c.func_02016c84(0, 5, 1);

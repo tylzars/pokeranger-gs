@@ -61,21 +61,22 @@ void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) 
     struct Unkov002_02113460Y *v2;
     u8 sp14[20];
 
-    func_020765e4((struct Unk0207638cB *) sp14, (void *) a0->mUnk_10, 0x20);
-    func_02074cc8(sp14, a1->mUnk_20);
+    InitCommandList((struct Unk0207638cB *) sp14, (void *) a0->mUnk_10, 0x20);
+    AddCommandListColor(sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
-        func_02074e1c(sp14, v1->mUnk_04, 1, v1->mUnk_20, v1->mUnk_24, a1->mUnk_08, a1->mUnk_0c, 1,
-                      (u16) v1->mUnk_0c * 0x8);
+        AddCommandListTexImage(sp14, v1->mUnk_04, 1, v1->mUnk_20, v1->mUnk_24, a1->mUnk_08, a1->mUnk_0c, 1,
+                               (u16) v1->mUnk_0c * 0x8);
         v2 = a1->mUnk_04;
-        func_02074e70(sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3), v2->mUnk_00);
+        AddCommandListTexPalette(sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
+                                 v2->mUnk_00);
     } else {
-        func_02074e1c(sp14, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddCommandListTexImage(sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    func_02074ddc(sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
-    func_02074cc8(sp14, a1->mUnk_20);
-    func_02074ecc(sp14);
-    a0->mUnk_14 = func_02076604((struct Unk0207638cB *) sp14);
+    AddCommandListPolygonAttr(sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
+    AddCommandListColor(sp14, a1->mUnk_20);
+    AddCommandListEnd(sp14);
+    a0->mUnk_14 = FinishCommandList((struct Unk0207638cB *) sp14);
     DC_FlushRange((const void *) a0->mUnk_10, 0x20);
 }
 
@@ -89,31 +90,31 @@ void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) 
     u8 sp0[20];
 
     a0->mUnk_18 = (s32) func_020010ec(a1->mUnk_04, 4);
-    func_020765e4((struct Unk0207638cB *) sp0, (void *) a0->mUnk_18, a1->mUnk_04);
+    InitCommandList((struct Unk0207638cB *) sp0, (void *) a0->mUnk_18, a1->mUnk_04);
     v2 = a1->mUnk_0a;
     v3 = a1->mUnk_08;
     v4 = v2 << 0xc;
     v5 = v2 + a1->mUnk_0c << 0xc;
     v6 = v3 << 0xc;
     v7 = v3 + a1->mUnk_0e << 0xc;
-    func_02074ea8(sp0, 1);
-    func_02074cec(sp0, v4, v6);
-    func_02074d30(sp0, 0, 0, 0);
-    func_02074cec(sp0, v4, v7);
-    func_02074d6c(sp0, 0, a1->mUnk_0e);
-    func_02074cec(sp0, v5, v7);
-    func_02074d6c(sp0, a1->mUnk_0c, a1->mUnk_0e);
-    func_02074cec(sp0, v5, v6);
-    func_02074d6c(sp0, a1->mUnk_0c, 0);
-    func_02074ecc(sp0);
-    a0->mUnk_1c = func_02076604((struct Unk0207638cB *) sp0);
+    AddCommandListBegin(sp0, 1);
+    AddCommandListTexCoord(sp0, v4, v6);
+    AddCommandListVertex(sp0, 0, 0, 0);
+    AddCommandListTexCoord(sp0, v4, v7);
+    AddCommandListVertexXy(sp0, 0, a1->mUnk_0e);
+    AddCommandListTexCoord(sp0, v5, v7);
+    AddCommandListVertexXy(sp0, a1->mUnk_0c, a1->mUnk_0e);
+    AddCommandListTexCoord(sp0, v5, v6);
+    AddCommandListVertexXy(sp0, a1->mUnk_0c, 0);
+    AddCommandListEnd(sp0);
+    a0->mUnk_1c = FinishCommandList((struct Unk0207638cB *) sp0);
 }
 
 void func_ov002_02113408(CCommuTextPrimitive *a0) {
     struct Unkov002_02113408 *v1;
     void *v2;
 
-    func_0206bbd8(&a0->mUnk_d4, a0->mUnk_104, 0x10, 2, 4);
+    NNS_G2dCharCanvasInitForBG(&a0->mUnk_d4, a0->mUnk_104, 0x10, 2, 4);
     v1 = &a0->mUnk_d4;
     v2 = a0->mUnk_d0;
     a0->mUnk_ec = v1;
@@ -170,7 +171,7 @@ void func_ov002_02113460(CCommuTextPrimitive *a0) {
     func_0200c710(v4, &sp4);
     func_0200c738(v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
     a0->mUnk_100 = v4;
-    func_020697b0();
+    SumTexVramBlockSizes();
 }
 
 struct Unk02113628 {
@@ -207,7 +208,7 @@ void func_ov002_02113628(CCommuTextPrimitive *a0, s32 a1) {
                 d.mUnk_01 = -1;
                 break;
         }
-        ((s32(*)(...)) func_0206c308)(&a0->mUnk_ec, 0x40, 0, 1, 0x411, a1, d);
+        ((s32(*)(...)) NNSi_G2dTextCanvasDrawText)(&a0->mUnk_ec, 0x40, 0, 1, 0x411, a1, d);
     }
     for (v5 = 0; v5 < 2; v5++) {
         for (v6 = 0; v6 < 0x80; v6++) {

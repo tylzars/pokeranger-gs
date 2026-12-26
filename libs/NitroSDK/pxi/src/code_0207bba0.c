@@ -37,7 +37,7 @@ FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
         result = ARCHIVE_RESULT_USE_DEFAULT;
     }
     if (result == ARCHIVE_RESULT_USE_DEFAULT) {
-        result = data_020a1890[command](file);
+        result = fsi_default_command[command](file);
     }
     if (result == ARCHIVE_RESULT_RUNNING_IN_BACKGROUND) {
         if (((file->mStat & FILE_STAT_SYNC) ? TRUE : FALSE) != 0) {
@@ -62,10 +62,10 @@ FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
     return result;
 }
 
-FSResult (*const data_020a1890[9])(FSFile *) = {
+FSResult (*const fsi_default_command[9])(FSFile *) = {
     FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,
     FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
-    FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (FSResult(*)(FSFile *)) func_0207c6c8};
+    FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (FSResult(*)(FSFile *)) FSi_CloseFileCommand};
 
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);

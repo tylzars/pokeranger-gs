@@ -3,7 +3,7 @@
 #include "code_02070cf4.h"
 #include "code_0206cb98.h"
 
-s32 func_0206cc18(s32 a0, s32 a1) {
+s32 CountSeqArcPlayers(s32 a0, s32 a1) {
     s32 v1;
     NNSSndSeqPlayer *v2;
 
@@ -16,20 +16,20 @@ s32 func_0206cc18(s32 a0, s32 a1) {
     return v1;
 }
 
-void func_0206cc78(NNSSndSeqPlayer **a0, int a1) {
-    if (func_0206cc78_inline(a0)) {
+void NNS_SndPlayerSetVolume(NNSSndSeqPlayer **a0, int a1) {
+    if (NNS_SndPlayerSetVolume_inline(a0)) {
         (*a0)->mExtVolume = a1;
     }
 }
 
-void func_0206cc8c(NNSSndHandle *a0, s32 a1) {
-    if (func_0206cc78_inline(&a0->mPlayer)) {
+void NNS_SndPlayerSetInitialVolume(NNSSndHandle *a0, s32 a1) {
+    if (NNS_SndPlayerSetVolume_inline(&a0->mPlayer)) {
         a0->mPlayer->mInitVolume = a1;
     }
 }
 
-void func_0206cca0(NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
-    if (!func_0206cc78_inline(a0) || (*a0)->mStatus == 2) {
+void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+    if (!NNS_SndPlayerSetVolume_inline(a0) || (*a0)->mStatus == 2) {
         return;
     }
     NNSi_SndFaderSet(&(*a0)->mFader, a1 << 8, a2);

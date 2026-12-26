@@ -2,9 +2,9 @@
 #include "code_02068b4c.h"
 #include "sprite_animation_control.h"
 
-s32 func_0206a490(struct NNSG2dAnimController *a0);
+s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *a0);
 
-void func_0206a11c(struct Unk0206a11cB *a0) {
+void RelocateOffsetTable(struct Unk0206a11cB *a0) {
     u16 v1;
 
     a0->mEntries = OFFSET_PTR(u8 *, a0->mEntries, (u32) a0);
@@ -13,7 +13,7 @@ void func_0206a11c(struct Unk0206a11cB *a0) {
     }
 }
 
-void func_0206a164(struct NNSG2dAnimController *a0) {
+void SequenceEdgeHandle_(struct NNSG2dAnimController *a0) {
     s32 v1;
     NNSG2dAnimSequenceData *v2;
     s32 v3;
@@ -43,7 +43,7 @@ void func_0206a164(struct NNSG2dAnimController *a0) {
                 if (v3 != 2 && v3 != 4) {
                     a0->mActive = 0;
                 } else {
-                    func_0206a490(a0);
+                    NNS_G2dResetAnimCtrlState(a0);
                 }
             }
             break;
@@ -58,7 +58,7 @@ void func_0206a164(struct NNSG2dAnimController *a0) {
             if (v4 != 2 && v4 != 4) {
                 a0->mActive = 0;
             } else {
-                func_0206a490(a0);
+                NNS_G2dResetAnimCtrlState(a0);
             }
             break;
     }
@@ -75,11 +75,11 @@ void func_0206a164(struct NNSG2dAnimController *a0) {
     }
 }
 
-void *func_0206a278(struct NNSG2dAnimController *a0) {
+void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0) {
     return (void *) a0->mShownFrame->mPContent;
 }
 
-s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1) {
+s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1) {
     BOOL v1;
     u16 v2;
     NNSG2dCallBackFunctor *v3;
@@ -88,8 +88,8 @@ s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1) {
     if (a0->mActive != 1) {
         return FALSE;
     }
-    a0->mCurrentTime += func_0208dc10((s32) (((s64) a0->mSpeed * a1 + 0x800) >> 12));
-    while (func_0206a284_inline(a0)) {
+    a0->mCurrentTime += Abs((s32) (((s64) a0->mSpeed * a1 + 0x800) >> 12));
+    while (NNS_G2dTickAnimCtrl_inline(a0)) {
         v1 = TRUE;
         a0->mCurrentTime -= a0->mPCurrent->mFrames << 12;
         if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
@@ -97,8 +97,8 @@ s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1) {
         } else {
             a0->mPCurrent--;
         }
-        if (func_0206a284_inline2(a0)) {
-            func_0206a164(a0);
+        if (NNS_G2dTickAnimCtrl_inline2(a0)) {
+            SequenceEdgeHandle_(a0);
         }
         if (a0->mPCurrent->mFrames != 0) {
             a0->mShownFrame = a0->mPCurrent;
@@ -121,7 +121,7 @@ s32 func_0206a284(struct NNSG2dAnimController *a0, s32 a1) {
     return v1;
 }
 
-void func_0206a438(struct NNSG2dAnimController *a0) {
+void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0) {
     NNS_G2dInitAnimCallBackFunctor(&a0->mCallbackFunctor);
     a0->mPCurrent = 0;
     a0->mShownFrame = 0;

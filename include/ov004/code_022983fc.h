@@ -38,7 +38,7 @@ void func_ov004_022984f8(void);
 extern "C" {
 #endif
 
-void func_ov004_022985e8(void);
+void ResetVramOamAndPalettes(void);
 
 #ifdef __cplusplus
 }

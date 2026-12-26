@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0207769c(OSThread *a0);
+void OSi_CancelThreadAlarmForSleep(OSThread *a0);
 
 #ifdef __cplusplus
 }

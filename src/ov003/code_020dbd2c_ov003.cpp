@@ -398,7 +398,7 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
         v1 = 0;
     }
     if (v1 == 0) {
-        v2 = data_020aa19c.func_02001d9c();
+        v2 = gGameData.func_02001d9c();
         if (v2->mUnk_0c != 0) {
             v5 = v2->mUnk_06 << 0xc;
             v3 = v2->mUnk_04 << 0xc;

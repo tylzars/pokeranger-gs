@@ -5,7 +5,7 @@
 #include "code_0229dcac.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-void func_ov004_0229f6a0(SOCLiSocketCommandPipe *a0) {
+void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0) {
     SOCLiCommandPacket *v1;
     u32 v2;
     if (a0 != NULL) {

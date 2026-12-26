@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02085adc(void (*a0)(...));
+s32 WM_StartParent(void (*a0)(...));
 
 #ifdef __cplusplus
 }

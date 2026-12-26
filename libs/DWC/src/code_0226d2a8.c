@@ -2,10 +2,10 @@
 #include "code_02078944.h"
 #include "code_022a9fb4.h"
 
-s32 func_ov004_0226d59c(ACWORK *a0);
-s32 func_ov004_0226d580(ACWORK *a0);
+s32 GetAuthMode(ACWORK *a0);
+s32 GetPowerMode(ACWORK *a0);
 
-u32 func_ov004_0226d2a8(ACWORK *a0) {
+u32 ConnectAP(ACWORK *a0) {
     s32 v1;
     WMBssDesc *v2;
     s32 v4;
@@ -14,7 +14,7 @@ u32 func_ov004_0226d2a8(ACWORK *a0) {
     v1 = WCM_GetPhase();
     v2 = &a0->mBssDesc[a0->mConnectNo];
     if (v1 == 3) {
-        v4 = func_ov004_0226d580(a0);
+        v4 = GetPowerMode(a0);
         if (++a0->mCount > 3) {
             a0->mCount = 0;
             a0->mFindList[a0->mConnectNo].mState = 1;
@@ -36,7 +36,7 @@ u32 func_ov004_0226d2a8(ACWORK *a0) {
                 a0->mAuthMode = 0;
             }
         }
-        WCM_ConnectAsync(v2, &a0->mWepKey, v4 | func_ov004_0226d59c(a0));
+        WCM_ConnectAsync(v2, &a0->mWepKey, v4 | GetAuthMode(a0));
     } else if (v1 == 9) {
         a0->mCount = 0;
         a0->mTimeOut = OS_GetTick();

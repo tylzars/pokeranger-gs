@@ -9,7 +9,7 @@ struct Unkov004_022f2d06_20 {
     /* 08 */ struct Unkov004_022f2d06_20 *mUnk_08;
 };
 
-s32 func_ov004_0227467c(u8 *a0, const u8 *a1) {
+s32 DWC_BACKUPlCheckIp(u8 *a0, const u8 *a1) {
     s32 sp4;
     s32 sp0;
 

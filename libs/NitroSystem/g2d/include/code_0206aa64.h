@@ -12,7 +12,7 @@ struct Unk0206aa64 {
 extern "C" {
 #endif
 
-NNSG2dCellTransferState *func_0206aa64(u32 a0);
+NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 a0);
 
 #ifdef __cplusplus
 }

@@ -48,7 +48,7 @@ u32 WCM_GetLinkLevel(void) {
     u32 level;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     level = 0;
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED) {
         level = WcmGetLinkLevel();

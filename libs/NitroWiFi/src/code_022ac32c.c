@@ -29,7 +29,7 @@ struct Unkov004_022ac32cY {
 
 #pragma push
 #pragma opt_strength_reduction off
-struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
+struct Unkov004_022ac4e4 *WcmAllocApList(void) {
     struct Unkov004_022ac32cY *v1;
     struct Unkov004_022ac32cZ *v2;
     struct Unkov004_022ac4e4 *v3;
@@ -40,7 +40,7 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
     struct Unkov004_022ac4e4 *v8;
     struct Unkov004_022ac4e4 *v9;
 
-    v1 = (struct Unkov004_022ac32cY *) func_ov004_022aac50();
+    v1 = (struct Unkov004_022ac32cY *) WCMi_GetSystemWork();
     v2 = v1->mUnk_2270;
     v3 = 0;
     if (!v2) {

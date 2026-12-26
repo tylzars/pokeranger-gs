@@ -164,7 +164,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         return;
     }
     func_ov026_020dbbc0(mUnk_10.func_0201692c(1));
-    if ((data_020aa19c.func_02001d9c())->mUnk_0c) {
+    if ((gGameData.func_02001d9c())->mUnk_0c) {
         func_v34();
     }
 }
@@ -248,7 +248,7 @@ s32 CMultiPlayQuestSelectScene::func_v35() {
     s32 v2;
 
     v1 = 1;
-    v2 = data_020aa0f4.func_0200148c()->mUnk_06;
+    v2 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v2 & 2) != 0) {
         func_ov026_020dbbc0(0);
     } else if ((u16) (v2 & 1) != 0) {
@@ -316,7 +316,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v23() {
     data_020bd52c.func_0206297c();
     v1 = mUnk_2414;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_2414 = 0;
     }
     CMultiPlayMenuScene::func_v23();

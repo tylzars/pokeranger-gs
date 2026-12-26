@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_02093930(s32 a0);
+s32 NopStartup(s32 a0);
 
 #ifdef __cplusplus
 }

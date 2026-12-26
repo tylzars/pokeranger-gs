@@ -105,7 +105,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
             if (data != 0) {
                 u16 *bank;
                 func_0200edb8((struct Unk0200ed34 *) a0, (s32 *) data, (struct Unk0200bb78 **) cells);
-                func_02069f08((void *) cells, (NNSG2dCellDataBank **) &bank);
+                UnpackCellBankFile((void *) cells, (NNSG2dCellDataBank **) &bank);
                 func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
                 if (a5 & 0x40) {
                     a3 += *bank << 2;

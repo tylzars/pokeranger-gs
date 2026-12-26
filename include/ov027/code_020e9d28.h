@@ -6,6 +6,6 @@
 
 struct Vec3;
 
-void func_ov027_020e9d28(s32 a0, s32 a1);
-void func_ov027_020e9d44(void);
-s32 func_ov027_020e9d58(void);
+void MissionDownloadCallback(s32 a0, s32 a1);
+void MissionDownloadEndCallback(void);
+s32 IsDownloadRequestDone(void);

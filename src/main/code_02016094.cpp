@@ -97,7 +97,7 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
     v3 = a1 << 2;
     for (; v1 < 2; v1++) {
         if (a1 != 0) {
-            v2->mUnk_fdc = (s32 *) func_02001180(v3);
+            v2->mUnk_fdc = (s32 *) AllocArray(v3);
             for (v4 = 0; v4 < a1; v4++) {
                 v2->mUnk_fdc[v4] = 0;
             }
@@ -280,7 +280,7 @@ s32 UnkStruct_02016094::func_0201692c(s32 a1) {
     s32 v2;
     struct Unk0201692cX b0;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (a0->mUnk_125c == 0) {
         return -1;
     }
@@ -301,7 +301,7 @@ s32 func_020169a8(struct Unk020169a8Z *a0) {
     s32 v2;
     struct Unk020169a8X b0;
 
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     if (a0->mUnk_125c == 0) {
         return -1;
     }

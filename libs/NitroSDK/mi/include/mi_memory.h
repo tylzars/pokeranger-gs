@@ -13,4 +13,4 @@ asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 }
 #endif
 
-asm void func_02079c2c(u32 data, void *dest, u32 size);
+asm void MIi_CpuClear32(u32 data, void *dest, u32 size);

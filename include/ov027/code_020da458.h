@@ -38,18 +38,18 @@ struct Unkov027_020daa4cZ {
 
 extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
 
-void func_ov027_020da458(void);
-s32 func_ov027_020da4b4(void);
-struct WirelessLink *func_ov027_020da4d0(void);
-u32 func_ov027_020da4dc(void);
-WirelessLink *func_ov027_020da4ec(s32 a0);
-WirelessLink *func_ov027_020da510(s32 a0);
-Unkov027_020da558 *func_ov027_020da558(void);
-Unkov027_020da5a8 *func_ov027_020da5a8(void);
-s32 func_ov027_020da618(void);
-s32 func_ov027_020da6d0(void);
-void func_ov027_020da76c(u32 a0, s32 *a1, s32 *a2);
-void func_ov027_020daa88(struct Unkov027_020da5a8 *a0);
-void func_ov027_020daa98(void);
-void func_ov027_020daa9c(void);
-s32 func_ov027_020daccc(s32 a0);
+void EndWirelessLink(void);
+s32 IsLinkEnded(void);
+struct WirelessLink *GetWirelessLink(void);
+u32 GetWirelessState(void);
+WirelessLink *SetWirelessState(s32 a0);
+WirelessLink *SetRequestedState(s32 a0);
+Unkov027_020da558 *GetScanParameter(void);
+Unkov027_020da5a8 *GetBeaconBuffer(void);
+s32 GetRoleTableArea(void);
+s32 GetBeaconGameInfoSize(void);
+void SplitPeerId(u32 a0, s32 *a1, s32 *a2);
+void InvalidateLinkScanBuffer(struct Unkov027_020da5a8 *a0);
+void NopLinkScanResult(void);
+void NopLinkParentEvent(void);
+s32 RequestLinkDisconnectChildren(s32 a0);

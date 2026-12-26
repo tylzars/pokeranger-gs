@@ -1,6 +1,6 @@
 #include "code_020da6f8.h"
 
-s32 func_ov027_020da6f8(u8 *a0) {
+s32 ReadMacTail(u8 *a0) {
     u32 v1;
     union {
         s32 v3;
@@ -14,7 +14,7 @@ s32 func_ov027_020da6f8(u8 *a0) {
     return v2.v3;
 }
 
-s16 func_ov027_020da734(u8 *a0) {
+s16 ReadMacHead(u8 *a0) {
     u32 v1;
     union {
         s16 v3;

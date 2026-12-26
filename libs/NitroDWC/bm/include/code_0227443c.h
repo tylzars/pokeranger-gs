@@ -8,7 +8,7 @@ struct Unkov004_02274e38;
 extern "C" {
 #endif
 
-s32 func_ov004_0227443c(struct Unkov004_02274e38 *a0);
+s32 ReadNvramEntriesOffset(struct Unkov004_02274e38 *a0);
 
 #ifdef __cplusplus
 }

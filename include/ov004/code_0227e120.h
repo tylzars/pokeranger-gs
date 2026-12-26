@@ -122,7 +122,7 @@ typedef struct ObjTextCanvas {
 extern "C" {
 #endif
 
-void func_ov004_0227e120(s32 a0);
+void CreateLinkLevel(s32 a0);
 
 void ReleaseLinkLevel(void);
 
@@ -145,23 +145,23 @@ typedef struct ObjectSize {
 extern "C" {
 #endif
 
-extern const u16 data_ov004_022af51c[];
-extern const u16 data_ov004_022af520[];
-extern const struct ObjectPosition data_ov004_022af534[];
-extern const struct ObjectPosition data_ov004_022af53c[];
-extern const struct ObjectSize data_ov004_022af54c[];
-extern const struct ObjectPosition data_ov004_022af564[];
-extern const Rect data_ov004_022aff10;
-extern s32 data_ov004_022b1b88[];
+extern const u16 gEditKeyboardRow4KeySize[];
+extern const u16 gEditKeyboardKeySize[];
+extern const struct ObjectPosition gEditKeyboardRow4KeyPositions[];
+extern const struct ObjectPosition gEditKeyboardExtraKeyPositions[];
+extern const struct ObjectSize gEditKeyboardExtraKeySizes[];
+extern const struct ObjectPosition gEditKeyboardKeyPositions[];
+extern const Rect gTouchScreenRect;
+extern s32 gEditKeyboardExtraKeySoundSeqs[];
 
-s32 func_ov004_0227e698(void);
-void func_ov004_0227e6b4(TaskEntry *a0, void *a1);
-void func_ov004_0227e748(TaskEntry *a0, void *a1);
-void func_ov004_0227e7dc(TaskEntry *a0, void *a1);
-void func_ov004_0227e870(TaskEntry *a0, void *a1);
-void func_ov004_0227e904(TaskEntry *a0, void *a1);
-void func_ov004_0227e990(TaskEntry *a0, void *a1);
-void func_ov004_0227e9a8(void);
+s32 HasEditKeyboard(void);
+void AdvanceEditKeyboardSlideInRow0(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardSlideInRow1(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardSlideInRow2(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardSlideInRow3(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardSlideInRow4(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardInput(TaskEntry *a0, void *a1);
+void AdvanceEditKeyboardTouchPressed(void);
 
 #ifdef __cplusplus
 }
@@ -175,7 +175,7 @@ extern char *gEditKeyboardPageInputs[3];
 extern const u8 gEditKeyboardExtraKeyInputs[5];
 extern const u8 gEditKeyboardRow4Inputs[2];
 
-void func_ov004_0227eb90(void);
+void AdvanceEditKeyboardTouchReleased(void);
 
 #ifdef __cplusplus
 }
@@ -198,7 +198,7 @@ void ToggleEditKeyboardPage1(void);
 extern "C" {
 #endif
 
-void func_ov004_0227eed8(void);
+void AdvanceEditKeyboardTouchDown(void);
 
 #ifdef __cplusplus
 }
@@ -239,8 +239,8 @@ typedef struct Unk0227f360 {
 extern "C" {
 #endif
 
-void func_ov004_0227f360(u32 a0, s32 a1, u32 a2);
-void func_ov004_0227f5dc(int a0);
+void SetEditKeyboardRowY(u32 a0, s32 a1, u32 a2);
+void ChangeEditKeyboardPage(int a0);
 
 #ifdef __cplusplus
 }

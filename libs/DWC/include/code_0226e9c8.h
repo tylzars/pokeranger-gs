@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0226e9c8(void);
+s32 ConnectTestRetry(void);
 
 #ifdef __cplusplus
 }

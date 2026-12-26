@@ -45,9 +45,9 @@
 #include "code_0227467c.h"
 #include "ov004/code_022921c8.h"
 
-const s8 data_ov004_022afb8c[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
+const s8 gJb3ListDigitColumns[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 
-void func_ov004_022890c0(void) {
+void CreateJb3List(void) {
     ApWorkCopy *v1;
     struct Jb3List *v2;
     s32 v3;
@@ -58,64 +58,64 @@ void func_ov004_022890c0(void) {
     s32 v4;
 
     v1 = GetApWorkCopy();
-    v2 = (struct Jb3List *) func_ov004_022975e8(0x48, 4);
-    data_ov004_022f1a2c.mList = v2;
+    v2 = (struct Jb3List *) AllocZeroedExpHeapBlock(0x48, 4);
+    gJb3ListState.mList = v2;
     v2->mDnsNoneCopy = v1->mDnsNone;
-    data_ov004_022f1a2c.mList->mReturnId = 0xc;
-    func_ov004_022894d0();
-    func_ov004_022892bc();
-    if (data_ov004_022f1a2c.mMode == 0) {
-        func_ov004_0227da28(0x30, data_ov004_022afb8c[func_ov004_02281be4()], v1->mEntryIndex + 1);
+    gJb3ListState.mList->mReturnId = 0xc;
+    ResetJb3ListScrollAndSelection();
+    LoadJb3ListFilesAndSetBgCnt();
+    if (gJb3ListState.mMode == 0) {
+        ShowSubScreenMessage(0x30, gJb3ListDigitColumns[GetLanguageIndex()], v1->mEntryIndex + 1);
     } else {
-        func_ov004_0227da28(0x45, -1, 0);
+        ShowSubScreenMessage(0x45, -1, 0);
     }
-    func_ov004_0227dbd4(1);
+    CreateObjectsForMenuPair(1);
     LoadHlListScr();
-    v3 = data_ov004_022f1a2c.mScrollY * 0x37;
-    func_ov004_0228f758(2, 0x55, 0xf1, 0x41, v3 / 0x91);
-    data_ov004_022f1a2c.mList->mBgTextCanvas = func_ov004_02296bfc(0, 1);
+    v3 = gJb3ListState.mScrollY * 0x37;
+    CreateScrollBar(2, 0x55, 0xf1, 0x41, v3 / 0x91);
+    gJb3ListState.mList->mBgTextCanvas = InitBgTextCanvas(0, 1);
     v5 = 0;
     for (v4 = 0; v4 < 7; v4++) {
-        (&data_ov004_022f1a2c.mList->mFirstCellOamEntry)[v4] = func_ov004_022964e0(v5, 0x29);
+        (&gJb3ListState.mList->mFirstCellOamEntry)[v4] = CreateOamEntryFromNceImage(v5, 0x29);
     }
     v7 = v1->mEntry.mSetType;
     switch (v7) {
         case 1:
-            data_ov004_022f1a2c.mList->mSetTypeOamEntry = func_ov004_022964e0(0, 0x50);
-            v8 = data_ov004_022f1a2c.mList->mSetTypeOamEntry;
+            gJb3ListState.mList->mSetTypeOamEntry = CreateOamEntryFromNceImage(0, 0x50);
+            v8 = gJb3ListState.mList->mSetTypeOamEntry;
             v8->mAttr2 = (v8->mAttr2 & ~0xc00) | 0xc00;
             break;
         case 2:
-            data_ov004_022f1a2c.mList->mSetTypeOamEntry = func_ov004_022964e0(0, 0x51);
-            v9 = data_ov004_022f1a2c.mList->mSetTypeOamEntry;
+            gJb3ListState.mList->mSetTypeOamEntry = CreateOamEntryFromNceImage(0, 0x51);
+            v9 = gJb3ListState.mList->mSetTypeOamEntry;
             v9->mAttr2 = (v9->mAttr2 & ~0xc00) | 0xc00;
             break;
     }
-    data_ov004_022f1a2c.mList->mBgOffsetTask = func_ov004_022988b4(1, func_ov004_0228ae14, NULL, 0x6e);
-    data_ov004_022f1a2c.mList->mIdTimerTask = func_ov004_022988b4(0, func_ov004_0228b374, NULL, 0x78);
-    func_ov004_0228a088();
-    func_ov004_0228ae98();
-    func_ov004_02281b5c(func_ov004_0228950c);
+    gJb3ListState.mList->mBgOffsetTask = AddTask(1, WriteJb3ListBgOffset, NULL, 0x6e);
+    gJb3ListState.mList->mIdTimerTask = AddTask(0, AdvanceJb3ListIdTimers, NULL, 0x78);
+    RefreshJb3List();
+    PlaceJb3ListSelectionPair();
+    SetUpdateFunction(StartJb3ListFadeIn);
 }
 
-struct Jb3ListState data_ov004_022f1a2c;
+struct Jb3ListState gJb3ListState;
 
-void func_ov004_022892bc(void) {
+void LoadJb3ListFilesAndSetBgCnt(void) {
     char s1[] = "char/jb3ListBack.nsc.l";
     char s2[] = "char/ybBgStep2.ncl.l";
     char s3[] = "char/ybBgStep21.ncl.l";
 
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x218 | 0xc00;
     LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
-    LoadFileToVram("char/jbBgStep2.ncg.l", func_02075ce8);
-    LoadFileToVram("char/jbBgStep21.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep2.ncg.l", GX_LoadBG3Char);
+    LoadFileToVram("char/jbBgStep21.ncg.l", GX_LoadBG2Char);
     LoadFileToVram(s2, GX_LoadBGPltt);
-    LoadFileToVram("char/jb3List.nsc.l", func_020759e8);
-    data_ov004_022f1a2c.mList->mJb3ListBackNsc = (u8 *) LoadFile(BuildFilePathWithLanguage(s1), 0, 4);
-    CreateBg2ScrBuffer(data_ov004_022f1a2c.mList->mJb3ListBackNsc);
+    LoadFileToVram("char/jb3List.nsc.l", GX_LoadBG3Scr);
+    gJb3ListState.mList->mJb3ListBackNsc = (u8 *) LoadFile(BuildFilePathWithLanguage(s1), 0, 4);
+    CreateBg2ScrBuffer(gJb3ListState.mList->mJb3ListBackNsc);
     RequestBg2ScrUpload();
-    data_ov004_022f1a2c.mList->mYbBgStep2Ncl = LoadFile(BuildFilePathWithLanguage(s2), 0, 4);
-    data_ov004_022f1a2c.mList->mYbBgStep21Ncl = LoadFile(BuildFilePathWithLanguage(s3), 0, 4);
+    gJb3ListState.mList->mYbBgStep2Ncl = LoadFile(BuildFilePathWithLanguage(s2), 0, 4);
+    gJb3ListState.mList->mYbBgStep21Ncl = LoadFile(BuildFilePathWithLanguage(s3), 0, 4);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -124,40 +124,40 @@ void func_ov004_022892bc(void) {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
 }
 
-void func_ov004_022894d0(void) {
+void ResetJb3ListScrollAndSelection(void) {
     s32 sp0;
 
     GetApWorkCopy();
-    func_ov004_02281bbc(0, &sp0);
+    GetSecondaryMenuPair(0, &sp0);
     if (sp0 != 0) {
         return;
     }
-    data_ov004_022f1a2c.mScrollY = 0;
-    data_ov004_022f1a2c.mSelectedId = 0;
-    data_ov004_022f1a2c.mSelectedRow = 0;
+    gJb3ListState.mScrollY = 0;
+    gJb3ListState.mSelectedId = 0;
+    gJb3ListState.mSelectedRow = 0;
 }
 
-void func_ov004_0228950c(void) {
+void StartJb3ListFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x1d, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x1d);
-    func_ov004_02281b5c(func_ov004_02289560);
+    SetUpdateFunction(UpdateJb3ListFadeIn);
 }
 
-void func_ov004_02289560(void) {
+void UpdateJb3ListFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_02289594);
+    SetUpdateFunction(UpdateJb3List);
 }
 
-void func_ov004_02289594(void) {
-    func_ov004_022895a4();
-    func_ov004_02289acc();
+void UpdateJb3List(void) {
+    UpdateJb3ListInput();
+    UpdateJb3ListScrollInput();
 }
 
 typedef struct Unkov004_022f1a2c_2 {
@@ -196,7 +196,7 @@ typedef struct Unkov004_02297a30_2 {
     /* 47 */ u8 mUnk_47;
 } Unkov004_02297a30_2;
 
-struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
+struct Unkov004_02297a30_2 *UpdateJb3ListInput(void) {
     struct Unkov004_02297a30_2 *v1;
     struct Unkov004_02297a30_2 *v2;
     struct Unkov004_02297a30_2 *v3;
@@ -212,7 +212,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     struct Unkov004_02297a30_2 *v13;
     struct Unkov004_02297a30_2 *v14;
 
-    v1 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+    v1 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
     v2 = v1->mUnk_38;
     if (v2 || (v2 = (Unkov004_02297a30_2 *) (v1->mUnk_45))) {
         return v2;
@@ -222,93 +222,93 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v3;
     }
     if (AreKeysPressed(1) != 0) {
-        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_022898a8)(data_ov004_022f1a2c.mSelectedId);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) StartJb3ListIdAction)(gJb3ListState.mSelectedId);
     }
     if (AreKeysPressed(2) != 0) {
         StartSoundSeq(7);
-        data_ov004_022f1a2c.mList->mChosenId = 0xd;
-        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_02281b5c)(func_ov004_02289d28);
+        gJb3ListState.mList->mChosenId = 0xd;
+        return ((struct Unkov004_02297a30_2 * (*) (...)) SetUpdateFunction)(StartJb3ListClose);
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x200)) {
-        if (data_ov004_022f1a2c.mScrollY == 0x91) {
-            v4 = (Unkov004_02297a30_2 *) (data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed);
+        if (gJb3ListState.mScrollY == 0x91) {
+            v4 = (Unkov004_02297a30_2 *) (gJb3ListState.mList->mKeyLimitSoundPlayed);
             if (v4) {
                 return v4;
             }
             StartSoundSeq(9);
-            v5 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+            v5 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
             v5->mUnk_47 = (unsigned char) ((struct Unkov004_02297a30_2 *) 0x1);
             return v5;
         }
         StartSoundSeq(0x13);
-        v6 = (struct Unkov004_02297a30_2 *) func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
-        (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v6;
+        v6 = (struct Unkov004_02297a30_2 *) AddTask(0, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
+        (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08->mUnk_38 = v6;
         return v6;
     }
     if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x200)) {
-        v7 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+        v7 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
         v7->mUnk_47 = 0;
         return v7;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x100)) {
-        if (data_ov004_022f1a2c.mScrollY == 0) {
-            v8 = (Unkov004_02297a30_2 *) (data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed);
+        if (gJb3ListState.mScrollY == 0) {
+            v8 = (Unkov004_02297a30_2 *) (gJb3ListState.mList->mKeyLimitSoundPlayed);
             if (v8) {
                 return v8;
             }
             StartSoundSeq(9);
-            v9 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+            v9 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
             v9->mUnk_47 = (unsigned char) ((struct Unkov004_02297a30_2 *) 0x1);
             return v9;
         }
         StartSoundSeq(0x13);
-        v10 = (struct Unkov004_02297a30_2 *) func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
-        (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v10;
+        v10 = (struct Unkov004_02297a30_2 *) AddTask(0, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
+        (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08->mUnk_38 = v10;
         return v10;
     }
     if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x100)) {
-        v11 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+        v11 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
         v11->mUnk_47 = 0;
         return v11;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x40)) {
-        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(1);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) MoveJb3ListSelection)(1);
     }
     if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x40)) {
-        v12 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+        v12 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
         v12->mUnk_47 = 0;
         return v12;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x80)) {
-        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(3);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) MoveJb3ListSelection)(3);
     }
     if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x80)) {
-        v13 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
+        v13 = (*(struct Unkov004_022f1a2c_2 *) &gJb3ListState).mUnk_08;
         v13->mUnk_47 = 0;
         return v13;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x20)) {
-        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(0);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) MoveJb3ListSelection)(0);
     }
     v14 = ((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x10);
     if (!v14) {
         return v14;
     }
-    return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(2);
+    return ((struct Unkov004_02297a30_2 * (*) (...)) MoveJb3ListSelection)(2);
 }
 
 void StartSoundSeq(u32 index);
-u32 func_ov004_0228a9cc(void);
+u32 GetJb3ListHitId(void);
 BOOL IsJb3ListIdEnabled(u32 listId);
 void SetJb3ListSelectedId(u32 listId);
-void func_ov004_0228b3c8(void);
+void StartJb3ListIdTimer(void);
 ApWorkCopy *GetApWorkCopy(void);
 
 BOOL UpdateJb3ListHit(void) {
     int hitId;
     int idEnabled;
     GetApWorkCopy();
-    hitId = func_ov004_0228a9cc();
+    hitId = GetJb3ListHitId();
     if (hitId == JB3_ID_NONE) {
         return 0;
     }
@@ -323,15 +323,15 @@ BOOL UpdateJb3ListHit(void) {
         case JB3_ID_IP_NOT_NONE:
         case JB3_ID_DNS_NONE:
         case JB3_ID_DNS_NOT_NONE:
-            func_ov004_0228b3c8();
+            StartJb3ListIdTimer();
     }
-    func_ov004_022898a8(hitId);
+    StartJb3ListIdAction(hitId);
     return 1;
 }
 
-const u8 data_ov004_022afbac[11] = {0x0, 0x1, 0x2, 0x2, 0x3, 0x4, 0x5, 0x6, 0x6, 0x7, 0x8};
+const u8 gJb3ListEntryIndexById[11] = {0x0, 0x1, 0x2, 0x2, 0x3, 0x4, 0x5, 0x6, 0x6, 0x7, 0x8};
 
-void func_ov004_022898a8(u32 a0) {
+void StartJb3ListIdAction(u32 a0) {
     if (!IsJb3ListIdEnabled(a0)) {
         StartSoundSeq(9);
         return;
@@ -340,21 +340,21 @@ void func_ov004_022898a8(u32 a0) {
         case 2:
         case 3:
             StartSoundSeq(6);
-            func_ov004_02289a28(((a0 - 2) ^ 1) != 0);
+            SetJb3ListIpNone(((a0 - 2) ^ 1) != 0);
             return;
         case 7:
         case 8:
             StartSoundSeq(6);
-            func_ov004_02289a94(((a0 - 7) ^ 1) != 0);
+            SetJb3ListDnsNone(((a0 - 7) ^ 1) != 0);
             return;
     }
-    data_ov004_022f1a2c.mList->mChosenId = a0;
+    gJb3ListState.mList->mChosenId = a0;
     if (a0 == 0xb || a0 == 0xc) {
-        func_ov004_0228b340();
+        RequestJb3ListPaletteRowCopy();
         if (!IsJb3ListRecordValid()) {
             StartSoundSeq(9);
-            func_ov004_022921c8(6, 1, 1, -1, 0);
-            func_ov004_02281b5c(func_ov004_0228b52c);
+            CreateMessageBox(6, 1, 1, -1, 0);
+            SetUpdateFunction(UpdateJb3ListMessageResult);
             return;
         }
         if (a0 == 0xb) {
@@ -363,18 +363,18 @@ void func_ov004_022898a8(u32 a0) {
             StartSoundSeq(0xe);
         }
     } else if (a0 == 0xd) {
-        func_ov004_0228b340();
+        RequestJb3ListPaletteRowCopy();
         StartSoundSeq(7);
     } else {
         StartSoundSeq(6);
-        func_ov004_0228a4cc(0, 1, func_ov004_0228ac40(data_ov004_022afbac[a0]));
-        func_ov004_0228a7bc();
+        SetupJb3ListCell(0, 1, GetJb3ListRowOfEntryIndex(gJb3ListEntryIndexById[a0]));
+        RefreshJb3ListRowPositions();
     }
     DisableScrollBarInput();
-    func_ov004_02281b5c(func_ov004_02289d28);
+    SetUpdateFunction(StartJb3ListClose);
 }
 
-void func_ov004_02289a28(s32 a0) {
+void SetJb3ListIpNone(s32 a0) {
     ApWorkCopy *v1;
     s32 v2;
 
@@ -383,29 +383,29 @@ void func_ov004_02289a28(s32 a0) {
         return;
     }
     if (a0 != 0) {
-        v2 = data_ov004_022f1a2c.mList->mDnsNoneCopy != 0;
+        v2 = gJb3ListState.mList->mDnsNoneCopy != 0;
     } else {
         v2 = 0;
-        data_ov004_022f1a2c.mList->mDnsNoneCopy = v1->mDnsNone;
+        gJb3ListState.mList->mDnsNoneCopy = v1->mDnsNone;
     }
     SetApWorkIpNone(a0);
     SetApWorkDnsNone(v2);
-    func_ov004_0228a088();
+    RefreshJb3List();
 }
 
-void func_ov004_02289a94(s32 a0) {
+void SetJb3ListDnsNone(s32 a0) {
     s32 v1;
 
     v1 = GetApWorkCopy()->mDnsNone;
     if (v1 == a0) {
         return;
     }
-    data_ov004_022f1a2c.mList->mDnsNoneCopy = a0;
+    gJb3ListState.mList->mDnsNoneCopy = a0;
     SetApWorkDnsNone(a0);
-    func_ov004_0228a088();
+    RefreshJb3List();
 }
 
-void func_ov004_02289acc(void) {
+void UpdateJb3ListScrollInput(void) {
     struct Jb3List *v1;
     s32 v2;
     s32 v3;
@@ -413,7 +413,7 @@ void func_ov004_02289acc(void) {
     s32 v5;
     s32 v6;
 
-    v1 = data_ov004_022f1a2c.mList;
+    v1 = gJb3ListState.mList;
     if (v1->mScrollTask != 0) {
         return;
     }
@@ -428,70 +428,70 @@ void func_ov004_02289acc(void) {
         case 0:
             break;
         case 1:
-            data_ov004_022f1a2c.mList->mScrollBarDragging = 1;
+            gJb3ListState.mList->mScrollBarDragging = 1;
             break;
         case 2:
-            if (data_ov004_022f1a2c.mList->mScrollTimer != 0) {
+            if (gJb3ListState.mList->mScrollTimer != 0) {
                 break;
             }
-            func_ov004_0227df88();
+            ReleaseSelectionObjectSlots();
             v4 = GetScrollBarOffset() * 0x91;
-            data_ov004_022f1a2c.mScrollY = v4 / 0x37;
-            func_ov004_0228a088();
-            data_ov004_022f1a2c.mList->mScrollTimer = 4;
+            gJb3ListState.mScrollY = v4 / 0x37;
+            RefreshJb3List();
+            gJb3ListState.mList->mScrollTimer = 4;
             break;
         case 3:
-            data_ov004_022f1a2c.mList->mScrollBarDragging = 0;
+            gJb3ListState.mList->mScrollBarDragging = 0;
             v5 = GetScrollBarOffset() * 0x91;
-            data_ov004_022f1a2c.mScrollY = v5 / 0x37;
+            gJb3ListState.mScrollY = v5 / 0x37;
             StartSoundSeq(0x13);
-            func_ov004_0228a088();
-            v6 = FX_ModS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+            RefreshJb3List();
+            v6 = FX_ModS32(gJb3ListState.mScrollY, 0x1d);
             if (v6 == 0) {
-                func_ov004_0228af70();
+                SetJb3ListSelectedIdFromRow();
                 break;
             }
             if (v6 < 0x10) {
-                data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+                gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
                 break;
             }
-            data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+            gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
             break;
         case 4:
-            if (data_ov004_022f1a2c.mScrollY == 0) {
-                if (data_ov004_022f1a2c.mList->mScrollBarLimitSoundPlayed != 0) {
+            if (gJb3ListState.mScrollY == 0) {
+                if (gJb3ListState.mList->mScrollBarLimitSoundPlayed != 0) {
                     break;
                 }
                 StartSoundSeq(9);
-                data_ov004_022f1a2c.mList->mScrollBarLimitSoundPlayed = 1;
+                gJb3ListState.mList->mScrollBarLimitSoundPlayed = 1;
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+            gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
             break;
         case 6:
-            if (data_ov004_022f1a2c.mScrollY == 0x91) {
-                if (data_ov004_022f1a2c.mList->mScrollBarLimitSoundPlayed != 0) {
+            if (gJb3ListState.mScrollY == 0x91) {
+                if (gJb3ListState.mList->mScrollBarLimitSoundPlayed != 0) {
                     break;
                 }
                 StartSoundSeq(9);
-                data_ov004_022f1a2c.mList->mScrollBarLimitSoundPlayed = 1;
+                gJb3ListState.mList->mScrollBarLimitSoundPlayed = 1;
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+            gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
             break;
         case 5:
         case 7:
-            data_ov004_022f1a2c.mList->mScrollBarLimitSoundPlayed = 0;
+            gJb3ListState.mList->mScrollBarLimitSoundPlayed = 0;
             break;
     }
 }
 
-void func_ov004_02289d28(void) {
+void StartJb3ListClose(void) {
     DisableScrollBarInput();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(UpdateJb3ListFadeOut);
+    SetUpdateFunction(UpdateJb3ListFadeOut);
 }
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
@@ -504,11 +504,11 @@ void UpdateJb3ListFadeOut(void) {
     if (fadeSlotBusy == 0) {
         StartBlendBrightnessFade(3, 1, 1, 8);
         StartBlendBrightnessFade(3, 0, 0x1d, 8);
-        func_ov004_02281b5c(UpdateJb3ListRelease);
+        SetUpdateFunction(UpdateJb3ListRelease);
     }
 }
 
-const u16 data_ov004_022afaee[9] = {0, 0x60, 0xe0, 0x140, 0x1c0, 0x240, 0x2a0, 0x320, 0x3a0};
+const u16 gJb3ListBackNscOffsets[9] = {0, 0x60, 0xe0, 0x140, 0x1c0, 0x240, 0x2a0, 0x320, 0x3a0};
 
 void UpdateJb3ListRelease(void) {
     s32 i;
@@ -521,24 +521,24 @@ void UpdateJb3ListRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0229897c(0, data_ov004_022f1a2c.mList->mIdTimerTask);
-    func_ov004_0229897c(1, data_ov004_022f1a2c.mList->mBgOffsetTask);
+    RemoveTaskEntryWrapper(0, gJb3ListState.mList->mIdTimerTask);
+    RemoveTaskEntryWrapper(1, gJb3ListState.mList->mBgOffsetTask);
     for (i = 0; i < 7; i++) {
-        DeleteOamEntry((&data_ov004_022f1a2c.mList->mFirstCellOamEntry)[i]);
+        DeleteOamEntry((&gJb3ListState.mList->mFirstCellOamEntry)[i]);
     }
-    if (data_ov004_022f1a2c.mList->mSetTypeOamEntry) {
-        DeleteOamEntry(data_ov004_022f1a2c.mList->mSetTypeOamEntry);
+    if (gJb3ListState.mList->mSetTypeOamEntry) {
+        DeleteOamEntry(gJb3ListState.mList->mSetTypeOamEntry);
     }
-    func_ov004_0228f830();
-    func_ov004_02296e60(0);
-    func_ov004_0227df88();
-    if (data_ov004_022f1a2c.mList->mChosenId != 0xc) {
+    ReleaseScrollBar();
+    ReleaseBgTextCanvasOfScreen(0);
+    ReleaseSelectionObjectSlots();
+    if (gJb3ListState.mList->mChosenId != 0xc) {
         HideSubScreenMessage();
     }
-    func_ov004_0228f5a4();
-    DeleteLoadedFile(data_ov004_022f1a2c.mList->mJb3ListBackNsc);
+    ReleaseBg2ScrBuffer();
+    DeleteLoadedFile(gJb3ListState.mList->mJb3ListBackNsc);
     for (i = 0; i < 2; i++) {
-        DeleteLoadedFile((&data_ov004_022f1a2c.mList->mYbBgStep2Ncl)[i]);
+        DeleteLoadedFile((&gJb3ListState.mList->mYbBgStep2Ncl)[i]);
     }
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
@@ -546,13 +546,13 @@ void UpdateJb3ListRelease(void) {
     reg_G2_BG0OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xe10;
-    v2 = data_ov004_022f1a2c.mList->mChosenId;
+    v2 = gJb3ListState.mList->mChosenId;
     switch (v2) {
         case 0:
         case 1:
-            func_ov004_02281ba8(v2, 0);
-            func_ov004_02281b6c(2, 0);
-            func_ov004_02281b5c(func_ov004_0228727c);
+            SetSecondaryMenuPair(v2, 0);
+            SetPrimaryMenuPair(2, 0);
+            SetUpdateFunction(CreateEdit);
             break;
         case 4:
         case 5:
@@ -563,9 +563,9 @@ void UpdateJb3ListRelease(void) {
             if ((u32) v2 >= 9) {
                 i -= 2;
             }
-            func_ov004_02281b6c(2, 0);
-            func_ov004_02281ba8(i, 0);
-            func_ov004_02281b5c(func_ov004_02287dbc);
+            SetPrimaryMenuPair(2, 0);
+            SetSecondaryMenuPair(i, 0);
+            SetUpdateFunction(CreateEditAddr);
             break;
         case 11:
             v1 = GetApWorkCopy();
@@ -579,56 +579,56 @@ void UpdateJb3ListRelease(void) {
             if (v1->mDnsNone != 0) {
                 MI_CpuFill8(v1->mEntry.mDns, 0, 8);
             }
-            func_ov004_02281b6c(2, 0);
-            func_ov004_02281ba8(0, 0);
-            func_ov004_02281b5c(func_ov004_0228e09c);
+            SetPrimaryMenuPair(2, 0);
+            SetSecondaryMenuPair(0, 0);
+            SetUpdateFunction(SetupConnect);
             break;
         case 12:
-            func_ov004_02281b6c(0, 0);
-            func_ov004_02281b5c(SetupRecordSaved);
+            SetPrimaryMenuPair(0, 0);
+            SetUpdateFunction(SetupRecordSaved);
             break;
         case 13:
-            if (data_ov004_022f1a2c.mMode == 0) {
-                func_ov004_02281b6c(2, 1);
-                func_ov004_02281b5c(func_ov004_0228cba4);
+            if (gJb3ListState.mMode == 0) {
+                SetPrimaryMenuPair(2, 1);
+                SetUpdateFunction(CreateAp);
             } else {
                 CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
-                func_ov004_02281b6c(0, 1);
-                func_ov004_02281b5c(func_ov004_0228d8e4);
+                SetPrimaryMenuPair(0, 1);
+                SetUpdateFunction(SetupWay);
             }
             break;
     }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1a2c.mList);
+    FreeExpHeapBlockAndClearPointer(&gJb3ListState.mList);
 }
 
-void func_ov004_0228a088(void) {
+void RefreshJb3List(void) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
-    func_ov004_022970dc(data_ov004_022f1a2c.mList->mBgTextCanvas, 0);
+    v1 = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
+    ClearBgTextCanvas(gJb3ListState.mList->mBgTextCanvas, 0);
     v2 = v1;
     v3 = 0;
     do {
-        func_ov004_0228a148(v2, v3);
+        PrintJb3ListEntryText(v2, v3);
         v3++;
         v2++;
     } while (v3 < 5);
-    CopyBg2ScrBufferRect(data_ov004_022f1a2c.mList->mJb3ListBackNsc + (data_ov004_022afaee[v1] << 1), 0, 0x1e, 0x13);
+    CopyBg2ScrBufferRect(gJb3ListState.mList->mJb3ListBackNsc + (gJb3ListBackNscOffsets[v1] << 1), 0, 0x1e, 0x13);
     v4 = 0;
     do {
-        func_ov004_0228a2e4(v1, v4);
+        SetupJb3ListEntryCells(v1, v4);
         v4++;
         v1++;
     } while (v4 < 5);
     RequestBg2ScrUpload();
-    func_ov004_02297188((Unkov004_02296dfc *) data_ov004_022f1a2c.mList->mBgTextCanvas);
-    func_ov004_0228a7bc();
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) gJb3ListState.mList->mBgTextCanvas);
+    RefreshJb3ListRowPositions();
 }
 
-void func_ov004_0228a148(s32 a0, s32 a1) {
+void PrintJb3ListEntryText(s32 a0, s32 a1) {
     ApWorkCopy *v1;
     s32 v2;
     s32 v3;
@@ -637,7 +637,7 @@ void func_ov004_0228a148(s32 a0, s32 a1) {
     v1 = GetApWorkCopy();
     switch (a0) {
         case 0:
-            func_ov004_0228a5d0(v1->mEntry.mSsids[0], a1);
+            PrintJb3ListEntryString(v1->mEntry.mSsids[0], a1);
             return;
         case 1:
             v2 = v1->mEntry.mWepMode;
@@ -658,38 +658,38 @@ void func_ov004_0228a148(s32 a0, s32 a1) {
                 v3 = v3 / 2;
             }
             MI_CpuFill8(b0, 0, 0x21);
-            func_0208e2dc(b0, 0x2a, v3);
-            func_ov004_0228a5d0(b0, a1);
+            memset(b0, 0x2a, v3);
+            PrintJb3ListEntryString(b0, a1);
             return;
         case 3:
             if (v1->mIpNone != 0) {
                 return;
             }
-            func_ov004_0228a724(v1->mEntry.mIp, a1);
+            PrintJb3ListEntryBytes(v1->mEntry.mIp, a1);
             return;
         case 4:
             if (v1->mIpNone != 0) {
                 return;
             }
-            func_ov004_0228a724(v1->mNetmask, a1);
+            PrintJb3ListEntryBytes(v1->mNetmask, a1);
             return;
         case 5:
             if (v1->mIpNone != 0) {
                 return;
             }
-            func_ov004_0228a724(v1->mEntry.mGateway, a1);
+            PrintJb3ListEntryBytes(v1->mEntry.mGateway, a1);
             return;
         case 7:
             if (v1->mDnsNone != 0) {
                 return;
             }
-            func_ov004_0228a724(v1->mEntry.mDns, a1);
+            PrintJb3ListEntryBytes(v1->mEntry.mDns, a1);
             return;
         case 8:
             if (v1->mDnsNone != 0) {
                 return;
             }
-            func_ov004_0228a724(&v1->mEntry.mDns[4], a1);
+            PrintJb3ListEntryBytes(&v1->mEntry.mDns[4], a1);
             return;
         case 2:
         case 6:
@@ -698,7 +698,7 @@ void func_ov004_0228a148(s32 a0, s32 a1) {
     }
 }
 
-void func_ov004_0228a2e4(s32 a0, s32 a1) {
+void SetupJb3ListEntryCells(s32 a0, s32 a1) {
     struct Jb3List *v11;
     s32 v10;
     s32 v9;
@@ -729,14 +729,14 @@ void func_ov004_0228a2e4(s32 a0, s32 a1) {
                 v2 = 2;
                 v7 = 3;
             }
-            v4 = data_ov004_022f1a2c.mList;
+            v4 = gJb3ListState.mList;
             if (v4->mIdTimer[0] != 0) {
                 v3 = 1;
             }
             if (v4->mIdTimer[1] != 0) {
                 v5 = 1;
             }
-            func_ov004_0228a4cc(v7, v5, a1);
+            SetupJb3ListCell(v7, v5, a1);
             break;
         case 3:
         case 4:
@@ -757,14 +757,14 @@ void func_ov004_0228a2e4(s32 a0, s32 a1) {
                 v2 = 2;
                 v10 = 3;
             }
-            v11 = data_ov004_022f1a2c.mList;
+            v11 = gJb3ListState.mList;
             if (v11->mIdTimer[2] != 0) {
                 v3 = 1;
             }
             if (v11->mIdTimer[3] != 0) {
                 v9 = 1;
             }
-            func_ov004_0228a4cc(v10, v9, a1);
+            SetupJb3ListCell(v10, v9, a1);
             break;
         case 7:
         case 8:
@@ -776,7 +776,7 @@ void func_ov004_0228a2e4(s32 a0, s32 a1) {
             v3 = 2;
             break;
     }
-    func_ov004_0228a4cc(v2, v3, a1);
+    SetupJb3ListCell(v2, v3, a1);
 }
 
 ApWorkCopy *GetApWorkCopy(void);
@@ -815,23 +815,23 @@ BOOL IsJb3ListIdEnabled(u32 listId) {
     return enabled;
 }
 
-void func_ov004_0229644c(u32 a0, u32 a1, OamEntry *a2);
-s32 func_ov004_0228ac84(s32 a0);
-const u8 data_ov004_022afade[5][3] = {
+void CopyNceImageToOamEntries(u32 a0, u32 a1, OamEntry *a2);
+s32 GetJb3ListEntryIndexOfRow(s32 a0);
+const u8 gJb3ListCellImageIds[5][3] = {
     {0, 0x29, 0x2c}, {0x52, 0x53, 0x30}, {0, 0x2a, 0x30}, {0x54, 0x55, 0}, {0, 0x2b, 0}};
 u8 data_ov004_022b22c8[16] = "%3d.%3d.%3d.%3d";
 
-void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
+void DrawCharsCentered(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
 s32 func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
 
-extern const u8 data_ov004_022afade[][3];
+extern const u8 gJb3ListCellImageIds[][3];
 extern u8 data_ov004_022b22c8[];
 
-static inline void func_ov004_0228a4cc_inline2(OamEntry *a0, s32 a1, s32 a2) {
+static inline void SetupJb3ListCell_inline2(OamEntry *a0, s32 a1, s32 a2) {
     a0->mAttr01 = (a0->mAttr01 & 0xfe00ff00) | (a2 & 0xff) | ((u32) (a1 << 23) >> 7);
 }
 
-void func_ov004_0228a4cc(s32 a0, s32 a1, s32 a2) {
+void SetupJb3ListCell(s32 a0, s32 a1, s32 a2) {
     u16 sp0[5];
     OamEntry **v1;
 
@@ -840,24 +840,24 @@ void func_ov004_0228a4cc(s32 a0, s32 a1, s32 a2) {
     sp0[2] = 0xc0;
     sp0[3] = 0x8f;
     sp0[4] = 0x8f;
-    v1 = &(&data_ov004_022f1a2c.mList->mFirstCellOamEntry)[a2];
+    v1 = &(&gJb3ListState.mList->mFirstCellOamEntry)[a2];
     if (a0 == 1 || a0 == 2) {
-        if (func_ov004_0228ac84(a2) == 2) {
-            v1 = &data_ov004_022f1a2c.mList->mIpModeCellOamEntry;
+        if (GetJb3ListEntryIndexOfRow(a2) == 2) {
+            v1 = &gJb3ListState.mList->mIpModeCellOamEntry;
         } else {
-            v1 = &data_ov004_022f1a2c.mList->mDnsModeCellOamEntry;
+            v1 = &gJb3ListState.mList->mDnsModeCellOamEntry;
         }
     }
-    if (data_ov004_022afade[a0][a1] != 0) {
-        func_ov004_0229644c(0, data_ov004_022afade[a0][a1], *v1);
-        func_ov004_0228a4cc_inline2(*v1, sp0[a0], 0);
+    if (gJb3ListCellImageIds[a0][a1] != 0) {
+        CopyNceImageToOamEntries(0, gJb3ListCellImageIds[a0][a1], *v1);
+        SetupJb3ListCell_inline2(*v1, sp0[a0], 0);
         (*v1)->mAttr2 = ((*v1)->mAttr2 & ~0xc00) | 0xc00;
     } else {
-        func_ov004_0228a4cc_inline2(*v1, 0x100, 0);
+        SetupJb3ListCell_inline2(*v1, 0x100, 0);
     }
 }
 
-void func_ov004_0228a5d0(u8 *a0, s32 a1) {
+void PrintJb3ListEntryString(u8 *a0, s32 a1) {
     u16 sp0[17];
     s32 n;
     s32 m;
@@ -878,7 +878,7 @@ void func_ov004_0228a5d0(u8 *a0, s32 a1) {
     if (n <= 0x10) {
         y += 5;
     }
-    func_ov004_02296f70(data_ov004_022f1a2c.mList->mBgTextCanvas, 0x48, y, 2, 8, sp0, 1);
+    DrawCharsCentered(gJb3ListState.mList->mBgTextCanvas, 0x48, y, 2, 8, sp0, 1);
     if (n <= 0x10) {
         return;
     }
@@ -891,28 +891,28 @@ void func_ov004_0228a5d0(u8 *a0, s32 a1) {
             sp0[i] = a0[i + 0x10];
         }
     }
-    func_ov004_02296f70(data_ov004_022f1a2c.mList->mBgTextCanvas, 0x48, y + 0xc, 2, 8, sp0, 1);
+    DrawCharsCentered(gJb3ListState.mList->mBgTextCanvas, 0x48, y + 0xc, 2, 8, sp0, 1);
 }
 
-void func_ov004_0228a724(u8 *a0, s32 a1) {
+void PrintJb3ListEntryBytes(u8 *a0, s32 a1) {
     u16 sp1c[16];
     u8 spc[16];
 
-    func_02076f0c(spc, 0x10, data_ov004_022b22c8, a0[0], a0[1], a0[2], a0[3]);
+    OS_SNPrintf(spc, 0x10, data_ov004_022b22c8, a0[0], a0[1], a0[2], a0[3]);
     func_ov004_022983fc(sp1c, spc, 0x10);
-    func_ov004_02296f70(data_ov004_022f1a2c.mList->mBgTextCanvas, 0x5f, a1 * 29 + 8, 2, 7, sp1c, 1);
+    DrawCharsCentered(gJb3ListState.mList->mBgTextCanvas, 0x5f, a1 * 29 + 8, 2, 7, sp1c, 1);
 }
 
-static inline void func_ov004_0228a7bc_inline2(OamEntry *v1, u32 x, u32 y) {
+static inline void RefreshJb3ListRowPositions_inline2(OamEntry *v1, u32 x, u32 y) {
     v1->mAttr01 = (v1->mAttr01 & 0xfe00ff00) | (y & 0xff) | (u32) (x << 0x17) >> 7;
 }
 
-static inline void func_ov004_0228a7bc_inline(const OamEntry *v1, u32 *x, u32 *y) {
+static inline void RefreshJb3ListRowPositions_inline(const OamEntry *v1, u32 *x, u32 *y) {
     *x = (v1->mAttr01 & 0x1ff0000) >> 16;
     *y = v1->mAttr01 & 0xff;
 }
 
-void func_ov004_0228a7bc(void) {
+void RefreshJb3ListRowPositions(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -920,68 +920,68 @@ void func_ov004_0228a7bc(void) {
     s32 v8;
     s32 v5;
 
-    v1 = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
-    v2 = 0x34 - FX_ModS32(data_ov004_022f1a2c.mScrollY, 0x1d);
-    if (data_ov004_022f1a2c.mList->mSetTypeOamEntry != 0) {
+    v1 = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
+    v2 = 0x34 - FX_ModS32(gJb3ListState.mScrollY, 0x1d);
+    if (gJb3ListState.mList->mSetTypeOamEntry != 0) {
         if (v1 == 0) {
             v3 = 0x26;
         } else {
             v3 = 0x100;
         }
-        func_ov004_0228a7bc_inline2(data_ov004_022f1a2c.mList->mSetTypeOamEntry, v3, v2);
+        RefreshJb3ListRowPositions_inline2(gJb3ListState.mList->mSetTypeOamEntry, v3, v2);
     }
     for (v5 = 0, v8 = v2; v5 < 5; v5++, v8 += 0x1d) {
-        OamEntry *v6 = (&data_ov004_022f1a2c.mList->mFirstCellOamEntry)[v5];
-        func_ov004_0228a7bc_inline(v6, (u32 *) &v3, (u32 *) &v4);
-        func_ov004_0228a7bc_inline2(v6, v3, v8);
+        OamEntry *v6 = (&gJb3ListState.mList->mFirstCellOamEntry)[v5];
+        RefreshJb3ListRowPositions_inline(v6, (u32 *) &v3, (u32 *) &v4);
+        RefreshJb3ListRowPositions_inline2(v6, v3, v8);
     }
     if (v1 <= 2) {
-        func_ov004_0228a7bc_inline(data_ov004_022f1a2c.mList->mIpModeCellOamEntry, (u32 *) &v3, (u32 *) &v4);
-        func_ov004_0228a7bc_inline2(data_ov004_022f1a2c.mList->mIpModeCellOamEntry, v3, v2 + (2 - v1) * 0x1d);
+        RefreshJb3ListRowPositions_inline(gJb3ListState.mList->mIpModeCellOamEntry, (u32 *) &v3, (u32 *) &v4);
+        RefreshJb3ListRowPositions_inline2(gJb3ListState.mList->mIpModeCellOamEntry, v3, v2 + (2 - v1) * 0x1d);
     } else {
-        data_ov004_022f1a2c.mList->mIpModeCellOamEntry->mAttr01 =
-            (data_ov004_022f1a2c.mList->mIpModeCellOamEntry->mAttr01 & 0xfe00ff00) | 0x1000000;
+        gJb3ListState.mList->mIpModeCellOamEntry->mAttr01 =
+            (gJb3ListState.mList->mIpModeCellOamEntry->mAttr01 & 0xfe00ff00) | 0x1000000;
     }
     if (v1 >= 2 && v1 <= 6) {
-        func_ov004_0228a7bc_inline(data_ov004_022f1a2c.mList->mDnsModeCellOamEntry, (u32 *) &v3, (u32 *) &v4);
-        func_ov004_0228a7bc_inline2(data_ov004_022f1a2c.mList->mDnsModeCellOamEntry, v3, v2 + (6 - v1) * 0x1d);
+        RefreshJb3ListRowPositions_inline(gJb3ListState.mList->mDnsModeCellOamEntry, (u32 *) &v3, (u32 *) &v4);
+        RefreshJb3ListRowPositions_inline2(gJb3ListState.mList->mDnsModeCellOamEntry, v3, v2 + (6 - v1) * 0x1d);
     } else {
-        data_ov004_022f1a2c.mList->mDnsModeCellOamEntry->mAttr01 =
-            (data_ov004_022f1a2c.mList->mDnsModeCellOamEntry->mAttr01 & 0xfe00ff00) | 0x1000000;
+        gJb3ListState.mList->mDnsModeCellOamEntry->mAttr01 =
+            (gJb3ListState.mList->mDnsModeCellOamEntry->mAttr01 & 0xfe00ff00) | 0x1000000;
     }
-    data_ov004_022f1a2c.mList->mBgOffsetPending = 1;
+    gJb3ListState.mList->mBgOffsetPending = 1;
 }
 
-const u8 data_ov004_022afb94[9] = {0, 1, 14, 4, 5, 6, 14, 9, 10};
-const Rect data_ov004_022afb42[3] = {{0x84, 0x1b, 0xfc, 0x2c}, {0x84, 0xac, 0xfc, 0xbd}, {4, 0xac, 0x7c, 0xbd}};
+const u8 gJb3ListIdByEntryIndex[9] = {0, 1, 14, 4, 5, 6, 14, 9, 10};
+const Rect gJb3ListFixedRects[3] = {{0x84, 0x1b, 0xfc, 0x2c}, {0x84, 0xac, 0xfc, 0xbd}, {4, 0xac, 0x7c, 0xbd}};
 
-const u8 data_ov004_022afba0[9] = {0, 5, 2, 7, 4, 1, 6, 3, 0};
+const u8 gJb3ListBg2OffsetByEntry[9] = {0, 5, 2, 7, 4, 1, 6, 3, 0};
 const struct Unkov004_022afab4B data_ov004_022afab8 = {{0xcc, 0x34, 0x1c, 0x18}};
 const struct Unkov004_022afab4B data_ov004_022afac8 = {{0xc0, 0x34, 0x2c, 0x18}};
 const struct Unkov004_022afab4B data_ov004_022afac0 = {{0x8f, 0x34, 0x2c, 0x18}};
 
-u32 func_ov004_0228a9cc(void) {
+u32 GetJb3ListHitId(void) {
     s32 v;
     s32 i;
     struct Unkov004_022afab4B b;
 
-    if (!IsTouchPressedInRect(&data_ov004_022aff10)) {
+    if (!IsTouchPressedInRect(&gTouchScreenRect)) {
         return JB3_ID_NONE;
     }
-    v = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     {
         b = data_ov004_022afab8;
         for (i = 0; i < 4; i++) {
             if (v != 2 && v != 6) {
                 if (IsTouchPressedInOriginSizeRect((OriginSizeRect *) &b)) {
-                    return data_ov004_022afb94[v];
+                    return gJb3ListIdByEntryIndex[v];
                 }
             }
             b.mUnk_00[1] += 0x1d;
             v++;
         }
     }
-    v = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     for (i = 0; i < 4; i++) {
         if (v == 2) {
             {
@@ -1002,7 +1002,7 @@ u32 func_ov004_0228a9cc(void) {
         }
         v++;
     }
-    v = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     for (i = 0; i < 4; i++) {
         if (v == 6) {
             {
@@ -1024,18 +1024,18 @@ u32 func_ov004_0228a9cc(void) {
         v++;
     }
     for (i = 0; i < 3; i++) {
-        if (IsTouchPressedInRect(&data_ov004_022afb42[i])) {
+        if (IsTouchPressedInRect(&gJb3ListFixedRects[i])) {
             return i + 0xb;
         }
     }
     return JB3_ID_NONE;
 }
 
-s32 func_ov004_0228ac40(s32 a0) {
+s32 GetJb3ListRowOfEntryIndex(s32 a0) {
     s32 v1;
     s32 v2;
 
-    v1 = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v1 = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     v2 = 0;
     do {
         if (v1 == a0) {
@@ -1047,134 +1047,135 @@ s32 func_ov004_0228ac40(s32 a0) {
     return -1;
 }
 
-s32 func_ov004_0228ac84(s32 a0) {
-    s32 v1 = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+s32 GetJb3ListEntryIndexOfRow(s32 a0) {
+    s32 v1 = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     v1 += a0;
     return v1;
 }
 
-void func_ov004_0228aca8(TaskEntry *a0, void *a1) {
+void AdvanceJb3ListScrollYDecrease(TaskEntry *a0, void *a1) {
     s32 v4;
     s32 v7;
 
     DisableScrollBarInput();
-    func_ov004_0227df88();
-    if (data_ov004_022f1a2c.mScrollY > 6) {
-        data_ov004_022f1a2c.mScrollY -= 6;
+    ReleaseSelectionObjectSlots();
+    if (gJb3ListState.mScrollY > 6) {
+        gJb3ListState.mScrollY -= 6;
     } else {
-        data_ov004_022f1a2c.mScrollY = 0;
+        gJb3ListState.mScrollY = 0;
     }
-    v4 = FX_ModS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v4 = FX_ModS32(gJb3ListState.mScrollY, 0x1d);
     if (v4 == 0x17) {
-        func_ov004_0228a088();
+        RefreshJb3List();
         return;
     }
     if (v4 > 0x17) {
-        data_ov004_022f1a2c.mScrollY += 0x1d - v4;
+        gJb3ListState.mScrollY += 0x1d - v4;
         v4 = 0;
     }
-    func_ov004_0228a7bc();
+    RefreshJb3ListRowPositions();
     if (v4 != 0) {
         return;
     }
-    v7 = data_ov004_022f1a2c.mScrollY * 0x37;
-    func_ov004_0228f894(v7 / 0x91);
+    v7 = gJb3ListState.mScrollY * 0x37;
+    PlaceScrollBarWrapper(v7 / 0x91);
     EnableScrollBarInput();
-    func_ov004_0228af70();
-    data_ov004_022f1a2c.mList->mScrollTask = 0;
-    func_ov004_0229895c(0, a0);
+    SetJb3ListSelectedIdFromRow();
+    gJb3ListState.mList->mScrollTask = 0;
+    RequestTaskRemoval(0, a0);
 }
 
-void func_ov004_0228ad70(TaskEntry *a0, void *a1) {
+void AdvanceJb3ListScrollYIncrease(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 v2;
 
     DisableScrollBarInput();
-    func_ov004_0227df88();
-    data_ov004_022f1a2c.mScrollY = data_ov004_022f1a2c.mScrollY + 6;
-    v1 = FX_ModS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    ReleaseSelectionObjectSlots();
+    gJb3ListState.mScrollY = gJb3ListState.mScrollY + 6;
+    v1 = FX_ModS32(gJb3ListState.mScrollY, 0x1d);
     if (v1 >= 6) {
-        func_ov004_0228a7bc();
+        RefreshJb3ListRowPositions();
         return;
     }
-    data_ov004_022f1a2c.mScrollY = data_ov004_022f1a2c.mScrollY - v1;
-    func_ov004_0228a088();
-    v2 = data_ov004_022f1a2c.mScrollY * 0x37;
-    func_ov004_0228f894(v2 / 0x91);
+    gJb3ListState.mScrollY = gJb3ListState.mScrollY - v1;
+    RefreshJb3List();
+    v2 = gJb3ListState.mScrollY * 0x37;
+    PlaceScrollBarWrapper(v2 / 0x91);
     EnableScrollBarInput();
-    func_ov004_0228af70();
-    data_ov004_022f1a2c.mList->mScrollTask = 0;
-    func_ov004_0229895c(0, a0);
+    SetJb3ListSelectedIdFromRow();
+    gJb3ListState.mList->mScrollTask = 0;
+    RequestTaskRemoval(0, a0);
 }
 
-void func_ov004_0228ae14(TaskEntry *task, void *arg) {
+void WriteJb3ListBgOffset(TaskEntry *task, void *arg) {
     s32 v1;
     s32 v2;
 
-    if (data_ov004_022f1a2c.mList->mBgOffsetPending == 0) {
+    if (gJb3ListState.mList->mBgOffsetPending == 0) {
         return;
     }
-    v1 = FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
-    v2 = FX_ModS32(data_ov004_022f1a2c.mScrollY, 0x1d) - 0x33;
-    v1 = data_ov004_022afba0[v1];
+    v1 = FX_DivS32(gJb3ListState.mScrollY, 0x1d);
+    v2 = FX_ModS32(gJb3ListState.mScrollY, 0x1d) - 0x33;
+    v1 = gJb3ListBg2OffsetByEntry[v1];
     reg_G2_BG0OFS = (v2 << 0x10) & 0x1ff0000;
     reg_G2_BG2OFS = ((v2 + v1) << 0x10) & 0x1ff0000;
-    data_ov004_022f1a2c.mList->mBgOffsetPending = 0;
+    gJb3ListState.mList->mBgOffsetPending = 0;
 }
 
-void func_ov004_0228ae98(void) {
+void PlaceJb3ListSelectionPair(void) {
     u8 b8[14] = {0, 0, 1, 2, 0, 0, 0, 1, 2, 0, 0, 3, 4, 5};
-    s32 v6 = b8[data_ov004_022f1a2c.mSelectedId];
+    s32 v6 = b8[gJb3ListState.mSelectedId];
 
     if (v6 >= 3) {
-        func_ov004_0227dddc(3, data_ov004_022afb5a[v6].mX, data_ov004_022afb5a[v6].mRight, data_ov004_022afb5a[v6].mY);
+        PlaceSelectionPair(3, gJb3ListSelectionRects[v6].mX, gJb3ListSelectionRects[v6].mRight,
+                           gJb3ListSelectionRects[v6].mY);
     } else {
-        struct Unkov004_022afb5a b0 = data_ov004_022afb5a[v6];
+        struct Unkov004_022afb5a b0 = gJb3ListSelectionRects[v6];
 
-        b0.mY += data_ov004_022f1a2c.mSelectedRow * 0x1d;
-        func_ov004_0227dddc(1, b0.mX, b0.mRight, b0.mY);
+        b0.mY += gJb3ListState.mSelectedRow * 0x1d;
+        PlaceSelectionPair(1, b0.mX, b0.mRight, b0.mY);
     }
 }
 
-void func_ov004_0228af70(void) {
+void SetJb3ListSelectedIdFromRow(void) {
     ApWorkCopy *v1;
     s32 v2;
 
-    if ((u32) ((data_ov004_022f1a2c.mSelectedId + 0xf5) & 0xff) <= 2) {
-        func_ov004_0228ae98();
+    if ((u32) ((gJb3ListState.mSelectedId + 0xf5) & 0xff) <= 2) {
+        PlaceJb3ListSelectionPair();
         return;
     }
     v1 = GetApWorkCopy();
-    v2 = data_ov004_022f1a2c.mSelectedRow + FX_DivS32(data_ov004_022f1a2c.mScrollY, 0x1d);
+    v2 = gJb3ListState.mSelectedRow + FX_DivS32(gJb3ListState.mScrollY, 0x1d);
     switch (v2) {
         case 2:
             if (v1->mIpNone != 0) {
-                data_ov004_022f1a2c.mSelectedId = 2;
+                gJb3ListState.mSelectedId = 2;
             } else {
-                data_ov004_022f1a2c.mSelectedId = 3;
+                gJb3ListState.mSelectedId = 3;
             }
             break;
         case 6:
             if (v1->mDnsNone != 0) {
-                data_ov004_022f1a2c.mSelectedId = 7;
+                gJb3ListState.mSelectedId = 7;
             } else {
-                data_ov004_022f1a2c.mSelectedId = 8;
+                gJb3ListState.mSelectedId = 8;
             }
             break;
         default:
-            data_ov004_022f1a2c.mSelectedId = data_ov004_022afb94[v2];
+            gJb3ListState.mSelectedId = gJb3ListIdByEntryIndex[v2];
             break;
     }
-    func_ov004_0228ae98();
+    PlaceJb3ListSelectionPair();
 }
 
 void SetJb3ListSelectedId(u32 a0) {
-    data_ov004_022f1a2c.mSelectedId = a0;
-    data_ov004_022f1a2c.mSelectedRow = func_ov004_0228ac40(data_ov004_022afbac[a0]);
-    func_ov004_0228ae98();
+    gJb3ListState.mSelectedId = a0;
+    gJb3ListState.mSelectedRow = GetJb3ListRowOfEntryIndex(gJb3ListEntryIndexById[a0]);
+    PlaceJb3ListSelectionPair();
 }
 
-void func_ov004_0228b050(s32 a0) {
+void MoveJb3ListSelection(s32 a0) {
     ApWorkCopy *v1;
     s32 v2;
     s32 v3;
@@ -1182,7 +1183,7 @@ void func_ov004_0228b050(s32 a0) {
 
     v1 = GetApWorkCopy();
     v2 = 0;
-    v3 = data_ov004_022f1a2c.mSelectedId;
+    v3 = gJb3ListState.mSelectedId;
     if (v3 == 8) {
         v4 = v1->mIpNone;
         if (v4 == 0 && (a0 == 0 || a0 == 2)) {
@@ -1192,98 +1193,98 @@ void func_ov004_0228b050(s32 a0) {
     switch (v3) {
         case 0:
             if (a0 == 1) {
-                data_ov004_022f1a2c.mSelectedId = 0xb;
+                gJb3ListState.mSelectedId = 0xb;
             } else if (a0 != 3) {
                 v2 = 2;
             } else {
-                data_ov004_022f1a2c.mSelectedRow = data_ov004_022f1a2c.mSelectedRow + 1;
+                gJb3ListState.mSelectedRow = gJb3ListState.mSelectedRow + 1;
             }
             break;
         case 0xa:
             if (a0 == 1) {
-                data_ov004_022f1a2c.mSelectedRow = data_ov004_022f1a2c.mSelectedRow - 1;
+                gJb3ListState.mSelectedRow = gJb3ListState.mSelectedRow - 1;
             } else if (a0 != 3) {
                 v2 = 2;
             } else {
-                data_ov004_022f1a2c.mSelectedId = data_ov004_022f1a2c.mList->mReturnId;
+                gJb3ListState.mSelectedId = gJb3ListState.mList->mReturnId;
             }
             break;
         case 0xb:
             if (a0 == 1) {
-                if (data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed != 0) {
+                if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                     return;
                 }
                 StartSoundSeq(9);
-                data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed = 1;
+                gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
                 return;
             }
             if (a0 != 3) {
                 v2 = 2;
             } else {
-                data_ov004_022f1a2c.mSelectedId = 0;
-                data_ov004_022f1a2c.mSelectedRow = 0;
-                data_ov004_022f1a2c.mScrollY = 0;
-                func_ov004_0228a088();
-                func_ov004_0228f894(0);
+                gJb3ListState.mSelectedId = 0;
+                gJb3ListState.mSelectedRow = 0;
+                gJb3ListState.mScrollY = 0;
+                RefreshJb3List();
+                PlaceScrollBarWrapper(0);
             }
             break;
         case 0xc:
         case 0xd:
-            data_ov004_022f1a2c.mList->mReturnId = v3;
+            gJb3ListState.mList->mReturnId = v3;
             if (a0 == 1) {
-                data_ov004_022f1a2c.mSelectedId = 0xa;
-                data_ov004_022f1a2c.mSelectedRow = 3;
-                data_ov004_022f1a2c.mScrollY = 0x91;
-                func_ov004_0228a088();
-                func_ov004_0228f894(0x37);
+                gJb3ListState.mSelectedId = 0xa;
+                gJb3ListState.mSelectedRow = 3;
+                gJb3ListState.mScrollY = 0x91;
+                RefreshJb3List();
+                PlaceScrollBarWrapper(0x37);
             } else {
                 if (a0 == 3) {
-                    if (data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed != 0) {
+                    if (gJb3ListState.mList->mKeyLimitSoundPlayed != 0) {
                         return;
                     }
                     StartSoundSeq(9);
-                    data_ov004_022f1a2c.mList->mKeyLimitSoundPlayed = 1;
+                    gJb3ListState.mList->mKeyLimitSoundPlayed = 1;
                     return;
                 }
                 if (v3 == 0xc) {
-                    data_ov004_022f1a2c.mSelectedId = 0xd;
+                    gJb3ListState.mSelectedId = 0xd;
                 } else {
-                    data_ov004_022f1a2c.mSelectedId = 0xc;
+                    gJb3ListState.mSelectedId = 0xc;
                 }
             }
             break;
         default:
             if (a0 == 1) {
-                if (data_ov004_022f1a2c.mSelectedRow != 0) {
-                    data_ov004_022f1a2c.mSelectedRow--;
+                if (gJb3ListState.mSelectedRow != 0) {
+                    gJb3ListState.mSelectedRow--;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228aca8, NULL, 0x78);
+                    gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYDecrease, NULL, 0x78);
                     return;
                 }
             } else if (a0 == 3) {
-                if (data_ov004_022f1a2c.mSelectedRow < 3) {
-                    data_ov004_022f1a2c.mSelectedRow++;
+                if (gJb3ListState.mSelectedRow < 3) {
+                    gJb3ListState.mSelectedRow++;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mList->mScrollTask = func_ov004_022988b4(0, func_ov004_0228ad70, NULL, 0x78);
+                    gJb3ListState.mList->mScrollTask = AddTask(0, AdvanceJb3ListScrollYIncrease, NULL, 0x78);
                     return;
                 }
             } else {
                 v2 = 2;
                 if (v3 == 2) {
-                    data_ov004_022f1a2c.mSelectedId = 3;
+                    gJb3ListState.mSelectedId = 3;
                 } else if (v3 == 3) {
-                    data_ov004_022f1a2c.mSelectedId = v2;
+                    gJb3ListState.mSelectedId = v2;
                 } else if (v3 == 7) {
-                    data_ov004_022f1a2c.mSelectedId = 8;
+                    gJb3ListState.mSelectedId = 8;
                 } else if (v3 == 8) {
-                    data_ov004_022f1a2c.mSelectedId = 7;
+                    gJb3ListState.mSelectedId = 7;
                 } else {
                     break;
                 }
                 StartSoundSeq(8);
-                func_ov004_0228ae98();
+                PlaceJb3ListSelectionPair();
             }
             break;
     }
@@ -1294,41 +1295,41 @@ void func_ov004_0228b050(s32 a0) {
     if (v2 != 0) {
         return;
     }
-    func_ov004_0228af70();
+    SetJb3ListSelectedIdFromRow();
 }
 
-TaskEntry *func_ov004_0228b340(void) {
+TaskEntry *RequestJb3ListPaletteRowCopy(void) {
     s32 v1;
 
-    v1 = data_ov004_022afab0[data_ov004_022f1a2c.mSelectedId - 0xb];
-    return func_ov004_0228f694(data_ov004_022f1a2c.mList->mYbBgStep21Ncl, v1, v1);
+    v1 = gJb3ListPaletteRows[gJb3ListState.mSelectedId - 0xb];
+    return RequestBgPaletteRowCopy(gJb3ListState.mList->mYbBgStep21Ncl, v1, v1);
 }
 
-void func_ov004_0228b374(TaskEntry *task, void *arg) {
+void AdvanceJb3ListIdTimers(TaskEntry *task, void *arg) {
     s32 v1;
 
     for (v1 = 0; v1 < 4; v1++) {
-        if (data_ov004_022f1a2c.mList->mIdTimer[v1] != 0) {
-            data_ov004_022f1a2c.mList->mIdTimer[v1]--;
-            if (data_ov004_022f1a2c.mList->mIdTimer[v1] == 0) {
-                func_ov004_0228a088();
+        if (gJb3ListState.mList->mIdTimer[v1] != 0) {
+            gJb3ListState.mList->mIdTimer[v1]--;
+            if (gJb3ListState.mList->mIdTimer[v1] == 0) {
+                RefreshJb3List();
             }
         }
     }
 }
 
-void func_ov004_0228b3c8(void) {
+void StartJb3ListIdTimer(void) {
     s32 i;
     u8 b[4] = {2, 3, 7, 8};
 
     for (i = 0; i < 4; i++) {
-        if (data_ov004_022f1a2c.mSelectedId == b[i]) {
-            data_ov004_022f1a2c.mList->mIdTimer[i] = 0x14;
+        if (gJb3ListState.mSelectedId == b[i]) {
+            gJb3ListState.mList->mIdTimer[i] = 0x14;
             if (i & 1) {
-                data_ov004_022f1a2c.mList->mIdTimer[i - 1] = 0;
+                gJb3ListState.mList->mIdTimer[i - 1] = 0;
                 return;
             }
-            data_ov004_022f1a2c.mList->mIdTimer[i + 1] = 0;
+            gJb3ListState.mList->mIdTimer[i + 1] = 0;
             return;
         }
     }
@@ -1355,30 +1356,30 @@ BOOL IsJb3ListRecordValid(void) {
         if (DWC_BACKUPlCheckAddress(record->mEntry.mGateway) == 0) {
             return 0;
         }
-        if (func_ov004_0227467c(record->mEntry.mIp, record->mNetmask) == 0) {
+        if (DWC_BACKUPlCheckIp(record->mEntry.mIp, record->mNetmask) == 0) {
             return 0;
         }
     }
     return 1;
 }
 
-void func_ov004_0228b52c(void) {
+void UpdateJb3ListMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_0228f6fc(data_ov004_022f1a2c.mList->mYbBgStep2Ncl);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228b56c));
+    RequestBgPaletteCopy(gJb3ListState.mList->mYbBgStep2Ncl);
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateJb3ListMessageClose));
 }
 
-void func_ov004_0228b56c(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateJb3ListMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02289594));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateJb3List));
 }
 
 void SetJb3ListMode(u8 a0) {
-    data_ov004_022f1a2c.mMode = a0;
+    gJb3ListState.mMode = a0;
 }

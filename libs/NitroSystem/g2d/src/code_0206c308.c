@@ -3,20 +3,20 @@
 #include "code_0206c0ec.h"
 #include "code_0206c308.h"
 
-static inline NNSG2dTextRect func_0206c308_inline(TextCanvas *a0, u8 *a1) {
+static inline NNSG2dTextRect NNSi_G2dTextCanvasDrawText_inline(TextCanvas *a0, u8 *a1) {
     NNSG2dTextRect v1;
 
     NNSi_G2dFontGetTextRect(&v1, a0->mFont, a0->mCharSpacing, a0->mLineSpacing, a1);
     return v1;
 }
 
-static inline NNSG2dTextRect func_0206c308_inline2(TextCanvas *a0, u8 *a1) {
-    return func_0206c308_inline(a0, a1);
+static inline NNSG2dTextRect NNSi_G2dTextCanvasDrawText_inline2(TextCanvas *a0, u8 *a1) {
+    return NNSi_G2dTextCanvasDrawText_inline(a0, a1);
 }
 
 #pragma optimization_level 2
-void func_0206c308(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 *a5, TextDirection a6) {
-    NNSG2dTextRect v2 = func_0206c308_inline2(a0, a5);
+void NNSi_G2dTextCanvasDrawText(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 *a5, TextDirection a6) {
+    NNSG2dTextRect v2 = NNSi_G2dTextCanvasDrawText_inline2(a0, a5);
     s32 v1;
 
     if (a4 & 0x10) {
@@ -37,5 +37,5 @@ void func_0206c308(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 *a5, TextD
         a1 += v1 * -a6.mY;
         a2 += v1 * a6.mX;
     }
-    func_0206c1a0(a0, a1, a2, v2.mWidth, a3, a4, a5, a6);
+    NNSi_G2dTextCanvasDrawTextAlign(a0, a1, a2, v2.mWidth, a3, a4, a5, a6);
 }

@@ -45,7 +45,7 @@ const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
 typedef s32 (*FN)(...);
 extern u8 data_020b9718[];
-s32 func_02065a80(...);
+s32 ExecInstructions(...);
 s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
@@ -83,15 +83,15 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_34 = 0x1000;
     v1 = data_ov002_0211fbc4[0];
     mUnk_30 = 0x1000;
-    func_0208cf44(mUnk_78, (const void *) (s32) data_020aa770.func_0200918c(0x1000112, v1));
+    CopyString(mUnk_78, (const void *) (s32) data_020aa770.func_0200918c(0x1000112, v1));
     mUnk_d0 = func_02008fb8(&data_020aa750, (s32) 0x1000115);
     func_ov002_02113408(this);
     func_ov002_02113460(this);
     ::func_ov002_02113628(this, 0);
     mUnk_3c.mUnk_00 = mUnk_fc;
     mUnk_3c.mUnk_04 = mUnk_100;
-    v2 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
-    data_020c20bc.mValue = v2;
+    v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    gRandContext.mValue = v2;
     mUnk_3c.mUnk_14 = (u16) (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
     mUnk_3c.mUnk_08 = 0;
     mUnk_3c.mUnk_0c = 0;
@@ -120,7 +120,7 @@ void CCommuTextPrimitive::func_v6() {
 
     v1 = mUnk_fc->mUnk_0c;
     if (v1 != 0) {
-        data_020a9804(v1);
+        NNS_GfdDefaultFuncFreeTexVram(v1);
     }
     v2 = mUnk_100->mUnk_04;
     if (v2 != 0) {

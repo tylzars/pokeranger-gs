@@ -296,12 +296,12 @@ void Unkov002_020ec7a8::func_ov002_020ec7d0(s32 a1) {
 
     v1 = mUnk_00;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_00 = 0;
     }
     mUnk_04 = a1;
     if (a1 != 0) {
-        mUnk_00 = (CFieldTouchable **) func_02001180(a1 << 2);
+        mUnk_00 = (CFieldTouchable **) AllocArray(a1 << 2);
         mUnk_08 = 0;
         mUnk_0c = a1 - 1;
     }
@@ -318,7 +318,7 @@ void Unkov002_020ec7a8::func_ov002_020ec834() {
     if (v1 == 0) {
         return;
     }
-    func_020011b4(v1);
+    FreeArray(v1);
     mUnk_00 = 0;
 }
 
@@ -392,7 +392,7 @@ struct Unkov002_020ec92cV {
 };
 
 void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
-    struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) data_020aa19c.func_02001d9c();
+    struct Unkov002_020ec92cW *v1 = (struct Unkov002_020ec92cW *) gGameData.func_02001d9c();
     s32 v3 = 0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0d != 0) {
         mUnk_1c = 1;
@@ -486,12 +486,12 @@ void func_ov002_020ecc58(struct Unkov002_020ecc58 *a0, s32 a1) {
 
     v1 = a0->mUnk_00;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         a0->mUnk_00 = 0;
     }
     a0->mUnk_04 = a1;
     if (a1 != 0) {
-        a0->mUnk_00 = func_02001180(a1 << 2);
+        a0->mUnk_00 = AllocArray(a1 << 2);
         a0->mUnk_08 = 0;
         a0->mUnk_0c = a1 - 1;
     }

@@ -35,11 +35,11 @@ struct Unk0206d9e4B {
 extern "C" {
 #endif
 
-void func_0206d9e4(void);
-void func_0206d9fc(void);
-void func_0206da84(void);
-void func_0206db74(void);
-void func_0206dbd4(void);
+void NNSi_SndCaptureInit(void);
+void NNSi_SndCaptureMain(void);
+void NNSi_SndCaptureStop(void);
+void NNSi_SndCaptureBeginSleep(void);
+void NNSi_SndCaptureEndSleep(void);
 
 #ifdef __cplusplus
 }

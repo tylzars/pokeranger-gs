@@ -3,13 +3,13 @@
 
 extern struct PieceState data_020cf544;
 
-u8 *func_0208c0d0(u8 *a0, struct ChildMessage *a1, u32 a2) {
+u8 *MBi_SetRecvBufferFromChild(u8 *a0, struct ChildMessage *a1, u32 a2) {
     u8 *v1;
 
     a1->mKind = a0[0];
     switch (a1->mKind) {
         case 7:
-            if (func_0208c278(a2) != 0) {
+            if (IsGetAllRequestData(a2) != 0) {
                 return data_020cf544.mPieceBuffer->mDataBuf + (a2 - 1) * 32;
             }
             a1->mUnk_02_b = a0[1];
@@ -17,7 +17,7 @@ u8 *func_0208c0d0(u8 *a0, struct ChildMessage *a1, u32 a2) {
                 return 0;
             }
             MI_CpuCopy8(a0 + 2, a1->mPieceData, data_020cf544.mPieceSize);
-            v1 = func_0208c1ec(a1, a2);
+            v1 = MBi_ReceiveRequestDataPiece(a1, a2);
             break;
         case 8:
             v1 = a0 + 3;
@@ -37,7 +37,7 @@ u8 *func_0208c0d0(u8 *a0, struct ChildMessage *a1, u32 a2) {
     return v1;
 }
 
-u8 *func_0208c1ec(struct ChildMessage *a0, s32 a1) {
+u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1) {
     u8 v1;
     s32 v2;
 
@@ -52,13 +52,13 @@ u8 *func_0208c1ec(struct ChildMessage *a0, s32 a1) {
     MI_CpuCopy8(a0->mPieceData, data_020cf544.mPieceBuffer->mDataBuf + v2 * 32 + v1 * data_020cf544.mPieceSize,
                 data_020cf544.mPieceSize);
     data_020cf544.mPieceBuffer->mDataBmp[v2] |= 1 << v1;
-    if (func_0208c278(a1) != 0) {
+    if (IsGetAllRequestData(a1) != 0) {
         return data_020cf544.mPieceBuffer->mDataBuf + v2 * 32;
     }
     return 0;
 }
 
-s32 func_0208c278(s32 a0) {
+s32 IsGetAllRequestData(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;

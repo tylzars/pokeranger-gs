@@ -2,7 +2,7 @@
 
 // Fills size bytes at dest with the word data, one word at a time.
 // clang-format off
-asm void func_02079c2c(u32 data, void *dest, u32 size) {
+asm void MIi_CpuClear32(u32 data, void *dest, u32 size) {
     // ip = the end of dest
     add ip, r1, r2
     // while dest < end: store the word; each step sits behind its own branch pair

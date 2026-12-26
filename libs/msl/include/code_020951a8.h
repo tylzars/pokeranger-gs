@@ -10,8 +10,8 @@ extern "C" {
 extern struct Unk02095268 data_020aa07c;
 
 void func_020951a8(void);
-void func_02095250(void);
-void func_0209525c(void);
+void DefaultTerminateHandler(void);
+void CallTerminateHandlerWrapper(void);
 
 #ifdef __cplusplus
 }

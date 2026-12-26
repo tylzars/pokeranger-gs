@@ -2,7 +2,7 @@
 #include "code_0226da84.h"
 
 s32 DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc);
-int func_02090acc(const char *left, const char *right, u32 count);
+int strncmp(const char *left, const char *right, u32 count);
 
 u8 GetConnectType(ACWORK *work) {
     WMBssDesc *bssDesc;
@@ -22,7 +22,7 @@ u8 GetConnectType(ACWORK *work) {
                 apType = 0;
             }
         } else if (bssDesc->mSsidLength == 8) {
-            apType = func_ov004_0226da84(bssDesc);
+            apType = DWCi_AC_CheckFreespot(bssDesc);
             if (apType != 0) {
                 matchCount++;
             } else {
@@ -31,7 +31,7 @@ u8 GetConnectType(ACWORK *work) {
         }
         for (searchIndex = 0; searchIndex < work->mSearchListNum; searchIndex++) {
             if (bssDesc->mSsidLength == work->mSearchList[searchIndex].mSsidLength &&
-                func_02090acc(bssDesc->mSsid, work->mSearchList[searchIndex].mSsid, bssDesc->mSsidLength) == 0) {
+                strncmp(bssDesc->mSsid, work->mSearchList[searchIndex].mSsid, bssDesc->mSsidLength) == 0) {
                 if (matchCount == 0) {
                     apType = work->mSearchList[searchIndex].mApType;
                 } else {

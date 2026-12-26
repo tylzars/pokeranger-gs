@@ -3,13 +3,13 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_runtime.h"
 
-s32 func_ov004_0229e60c(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
+s32 SOCLi_ReadBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
     s32 v1;
 
     if (a0->mFlagMode == 4) {
         return SOCLi_ExecReadCommand(a0, a1, a2, a3, a4);
     }
-    v1 = func_ov004_0229e680(a0, a1, a2, a3, a4);
+    v1 = SOCLi_CopyCPSBuffer(a0, a1, a2, a3, a4);
     if (v1 != -6) {
         return v1;
     }
@@ -19,7 +19,7 @@ s32 func_ov004_0229e60c(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5
     return SOCLi_ExecReadCommand(a0, a1, a2, a3, a4);
 }
 
-s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
+s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
     u32 v1 = OS_DisableInterrupts();
     u16 v2;
     u16 v3;
@@ -29,7 +29,7 @@ s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
     s32 v7;
     SOCLiSocketRecvCommandPipe *v8;
 
-    v6 = func_ov004_0229e788(a0, &v4, &v2, &v3, &v5);
+    v6 = SOCLi_ReadCPSBuffer(a0, &v4, &v2, &v3, &v5);
     if (v6 != 0) {
         s32 v9 = v4;
         if (v9 == 0) {
@@ -38,7 +38,7 @@ s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
             if (a2 > v9) {
                 a2 = v9;
             }
-            if (func_ov004_0229e680_inline(a0) != 0) {
+            if (SOCLi_CopyCPSBuffer_inline(a0) != 0) {
                 v9 = a2;
             }
             MI_CpuCopy8(v6, a1, a2);
@@ -69,7 +69,7 @@ s32 func_ov004_0229e680(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
     return v7;
 }
 
-void *func_ov004_0229e788(SOCLSocket *a0, s32 *a1, u16 *a2, u16 *a3, s32 *a4) {
+void *SOCLi_ReadCPSBuffer(SOCLSocket *a0, s32 *a1, u16 *a2, u16 *a3, s32 *a4) {
     SOCLiSocketRecvCommandPipe *v1;
     CPSSoc *v2;
     s32 v3;

@@ -1,6 +1,6 @@
 #include "code_020728ac.h"
 
-u64 func_020728ac(u64 a0) {
+u64 SinePolynomial(u64 a0) {
     u64 v1;
     u64 v2;
 
@@ -15,7 +15,7 @@ u64 func_020728ac(u64 a0) {
     return (v2 * a0) >> 32;
 }
 
-u64 func_02072994(u64 a0) {
+u64 CosinePolynomial(u64 a0) {
     u64 v1;
     u64 v2;
 
@@ -29,14 +29,14 @@ u64 func_02072994(u64 a0) {
     return 0x100000000LL - ((v2 * ((v1 * 0x4ef4f327) >> 32)) >> 32);
 }
 
-s64 func_02072a60(s32 a0) {
+s64 ComputeSine64(s32 a0) {
     s64 v1;
     u64 v2;
     s32 v3;
     s64 v4;
 
     if (a0 < 0) {
-        return -func_02072a60(-a0);
+        return -ComputeSine64(-a0);
     }
     v1 = (s64) a0 * 0x145f306ddLL;
     v3 = (s32) (v1 >> 44);
@@ -45,9 +45,9 @@ s64 func_02072a60(s32 a0) {
         v2 = 0x100000000LL - v2;
     }
     if ((v3 + 1) & 2) {
-        v4 = func_02072994(v2);
+        v4 = CosinePolynomial(v2);
     } else {
-        v4 = func_020728ac(v2);
+        v4 = SinePolynomial(v2);
     }
     if ((v3 & 7) > 3) {
         return -v4;
@@ -55,14 +55,14 @@ s64 func_02072a60(s32 a0) {
     return v4;
 }
 
-s64 func_02072af8(s32 a0) {
+s64 ComputeCosine64(s32 a0) {
     s64 v1;
     u64 v2;
     s32 v3;
     s64 v4;
 
     if (a0 < 0) {
-        return func_02072af8(-a0);
+        return ComputeCosine64(-a0);
     }
     v1 = (s64) a0 * 0x145f306ddLL;
     v3 = (s32) (v1 >> 44);
@@ -71,9 +71,9 @@ s64 func_02072af8(s32 a0) {
         v2 = 0x100000000LL - v2;
     }
     if ((v3 + 1) & 2) {
-        v4 = func_020728ac(v2);
+        v4 = SinePolynomial(v2);
     } else {
-        v4 = func_02072994(v2);
+        v4 = CosinePolynomial(v2);
     }
     if (((v3 + 2) & 7) > 3) {
         return -v4;

@@ -38,10 +38,10 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
     }
 }
 
-u8 data_020c9a44;
-s32 func_0208bdc4(void);
+u8 gNextSeqNoFixed;
+s32 MBi_IsTaskAvailable(void);
 
-s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {
+s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
     u8 v1 = 0xff;
     u32 v2;
     u8 i;
@@ -50,7 +50,7 @@ s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {
     struct Unk02087454E *v3;
 
     v2 = OS_DisableInterrupts();
-    if (func_0208bac0() == 0) {
+    if (MBi_IsStarted() == 0) {
         OS_RestoreInterrupts(v2);
         return 0;
     }
@@ -83,18 +83,18 @@ s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {
     }
     MBi_MakeGameInfo((GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4, a0, &mbc->mUser);
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b5 = v1;
-    func_020897c0((struct Unk020897c0 *) &mbc->mUnk_1788[v1].mUnk_0e4);
-    v4 = data_020c9a44;
+    MB_AddGameInfo((struct Unk020897c0 *) &mbc->mUnk_1788[v1].mUnk_0e4);
+    v4 = gNextSeqNoFixed;
     v6 = v4 + 1;
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b3 = v4;
     mbc->mUnk_1788[v1].mUnk_5c6 = 1;
     mbc->mUnk_1788[v1].mUnk_5bc = a1;
     mbc->mUnk_1788[v1].mUnk_5cc = &a1->mCacheList;
     mbc->mUnk_1788[v1].mUnk_5d0 = a1->mCardMapping;
-    data_020c9a44 = v6;
-    if (mbc->mUnk_1788[v1].mUnk_5cc->mList[3].mState != 0 && func_0208bdc4() == 0) {
-        func_0208bde0(&mbc->mCurTask);
-        func_0208bd44(&mbc->mTaskWork, 0x800);
+    gNextSeqNoFixed = v6;
+    if (mbc->mUnk_1788[v1].mUnk_5cc->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
+        MBi_InitTaskInfo(&mbc->mCurTask);
+        MBi_InitTaskThread(&mbc->mTaskWork, 0x800);
     }
     mbc->mUnk_1788[v1].mUnk_5ca = 1;
     mbc->mEntryCount++;

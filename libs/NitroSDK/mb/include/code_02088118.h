@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_02088118(void);
+s32 MBi_CommParentSendDLFileInfo(void);
 
 #ifdef __cplusplus
 }

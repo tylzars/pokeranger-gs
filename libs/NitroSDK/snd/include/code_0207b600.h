@@ -25,7 +25,7 @@ typedef struct Unk0207b600C {
 extern "C" {
 #endif
 
-u32 func_0207b600(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
+u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 
 #ifdef __cplusplus
 }

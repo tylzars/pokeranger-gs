@@ -31,14 +31,14 @@ s32 data_020a7d98[9] = {0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x22};
 static inline void func_0204c5f8_inline(struct Unk0204e640 *a) {
     if (a) {
         func_0204e5d4((struct Unk02016704 *) a);
-        func_0200119c(a);
+        FreeObject(a);
     }
 }
 
 static inline void func_0204c5f8_inline2(struct Unk02016704 *a) {
     if (a) {
         func_0200ab6c((s32) a);
-        func_0200119c(a);
+        FreeObject(a);
     }
 }
 

@@ -2,7 +2,7 @@
 #include "code_022a6038.h"
 #include "code_022a5324.h"
 
-s32 func_ov004_022a6084(u8 *a0, s32 a1, s32 a2) {
+s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2) {
     u32 v1;
 
     for (v1 = 0; v1 < 2; v1++) {

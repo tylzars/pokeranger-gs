@@ -22,7 +22,7 @@ void CCaptureUpperNormalScreen::func_v6() {
     data_020aa770.func_020091b0(0x100010c);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetVisiblePlane(0x1);
 }
 

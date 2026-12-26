@@ -17,16 +17,16 @@
 #include "code_02079d64.h"
 #include "code_02085554.h"
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
-void func_ov004_02296274(OamRange *range, s32 index, u32 xPos, u32 yPos);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
+void SetOamRangePosition(OamRange *range, s32 index, u32 xPos, u32 yPos);
 
 void CreateApScan(void) {
     if (gApScan == NULL) {
-        gApScan = func_ov004_022975e8(0x1e60, HEAP_ALIGN_CACHE_LINE);
+        gApScan = AllocZeroedExpHeapBlock(0x1e60, HEAP_ALIGN_CACHE_LINE);
     }
 }
 
-const struct Unkov004_022afd5c data_ov004_022afd5c = {
+const struct Unkov004_022afd5c gApScanParamTemplate = {
     {0, 0x3fff0400, 0xffff0000, 0xffffffff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
 
 ApScan *gApScan;
@@ -39,33 +39,33 @@ void ReleaseApScan(void) {
     }
 }
 
-s32 func_ov004_0228fe84(void) {
+s32 InitApScan(void) {
     MIi_CpuClear16(0, gApScan->mEntries, 0x348);
-    if (func_02085854(gApScan, (s32(*)(...)) func_ov004_0229007c, 3) != 2) {
+    if (WM_Initialize(gApScan, (s32(*)(...)) ApScanCallback, 3) != 2) {
         return 0;
     }
     do {
         WM_ReadStatus(&gApScan->mStatus);
     } while (gApScan->mStatus.mUnk_000 != 2);
-    *(struct Unkov004_022afd5c *) ((u8 *) gApScan + 0x1648) = data_ov004_022afd5c;
+    *(struct Unkov004_022afd5c *) ((u8 *) gApScan + 0x1648) = gApScanParamTemplate;
     gApScan->mScanParam.mScanBuf = gApScan->mScanBuf;
     gApScan->mScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
     return StartApScan() != 0;
 }
 
-void func_ov004_0229007c(WirelessMessage *message);
-s32 func_02085c18(WirelessMessageCallback callback, ScanExParam *param);
+void ApScanCallback(WirelessMessage *message);
+s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param);
 
 BOOL StartApScan(void) {
     int startResult;
-    startResult = func_02085c18(func_ov004_0229007c, &gApScan->mScanParam);
+    startResult = WM_StartScanEx(ApScanCallback, &gApScan->mScanParam);
     if (startResult == 2) {
         return 1;
     }
     return 0;
 }
 
-void func_ov004_0229007c(WirelessMessage *a0);
+void ApScanCallback(WirelessMessage *a0);
 
 struct Unkov004_0228fe84 {
     /* 00 */ u8 pad_00[0x1];
@@ -90,44 +90,44 @@ struct Unkov004_0228fe84B {
     /* 00 */ struct Unkov004_022afd5cB mUnk_00;
 };
 
-extern const u8 data_ov004_022afd54[];
+extern const u8 gApScanEmptyBssid[];
 s32 WM_ReadStatus();
 s32 WM_Reset();
 s32 WM_End();
 
-const u8 data_ov004_022afd50[4] = {0, 0x50, 0xf2, 1};
-const u8 data_ov004_022afd54[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+const u8 gOtherElementPrefix[4] = {0, 0x50, 0xf2, 1};
+const u8 gApScanEmptyBssid[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 
-s32 func_ov004_0228ff84(void) {
+s32 StopApScan(void) {
     gApScan->mStopRequested = 1;
     WM_ReadStatus(&gApScan->mStatus);
     if (gApScan->mStatus.mUnk_000 != 2) {
-        if (WM_Reset(func_ov004_0229007c) != 2) {
+        if (WM_Reset(ApScanCallback) != 2) {
             return 0;
         }
         do {
             WM_ReadStatus(&gApScan->mStatus);
         } while (gApScan->mStatus.mUnk_000 != 2);
     }
-    if (WM_End(func_ov004_0229007c) != 2) {
+    if (WM_End(ApScanCallback) != 2) {
         return 0;
     }
     return 1;
 }
 
-extern const u8 data_ov004_022afd50[];
+extern const u8 gOtherElementPrefix[];
 
 struct Unkov004_022900e0Msg;
-void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0);
+void StoreApScanEntries(struct Unkov004_022900e0Msg *a0);
 
-s32 func_ov004_02290020(ApScanEntry **a0) {
+s32 CountApScanEntries(ApScanEntry **a0) {
     s32 n = 0;
     s32 i;
     ApScanEntry *e = (ApScanEntry *) &gApScan->mEntries;
 
     *a0 = e;
     for (i = 0; i < 0x14; i++) {
-        if (memcmp(e->mBssid, data_ov004_022afd54, 6) != 0) {
+        if (memcmp(e->mBssid, gApScanEmptyBssid, 6) != 0) {
             n++;
         }
         e++;
@@ -135,7 +135,7 @@ s32 func_ov004_02290020(ApScanEntry **a0) {
     return n;
 }
 
-void func_ov004_0229007c(WirelessMessage *a0) {
+void ApScanCallback(WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         return;
     }
@@ -144,14 +144,14 @@ void func_ov004_0229007c(WirelessMessage *a0) {
     }
     switch (a0->mUnk_08_h[0]) {
         case 5:
-            func_ov004_022900e0((struct Unkov004_022900e0Msg *) a0);
+            StoreApScanEntries((struct Unkov004_022900e0Msg *) a0);
             StartApScan();
             break;
         case 4:
             StartApScan();
             break;
         default:
-            func_020793c0();
+            OS_Terminate();
             break;
     }
 }
@@ -195,7 +195,7 @@ struct Unkov004_022900e0Msg {
     /* 50 */ u16 mLinkLevel[1];
 };
 
-void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
+void StoreApScanEntries(struct Unkov004_022900e0Msg *a0) {
     struct Unkov004_022900e0Entry *v1 = (struct Unkov004_022900e0Entry *) ((u8 *) gApScan + 0x1300);
     struct Unkov004_022900e0Elems v2;
     struct Unkov004_022900e0Desc *v3;
@@ -215,8 +215,7 @@ void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
             }
             if (v6 == 20) {
                 for (v6 = 0; v6 < 20; v6++) {
-                    if (((s32(*)(const void *, const void *, u32)) memcmp)(v1[v6].mBssid, data_ov004_022afd54, 6) ==
-                        0) {
+                    if (((s32(*)(const void *, const void *, u32)) memcmp)(v1[v6].mBssid, gApScanEmptyBssid, 6) == 0) {
                         break;
                     }
                 }
@@ -239,7 +238,7 @@ void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
                         break;
                     }
                     if (v2.mUnk_04[v7].mUnk_00 == 0xdd && v2.mUnk_04[v7].mUnk_01 >= 4 &&
-                        ((s32(*)(const void *, const void *, u32)) memcmp)(v2.mUnk_04[v7].mUnk_04, data_ov004_022afd50,
+                        ((s32(*)(const void *, const void *, u32)) memcmp)(v2.mUnk_04[v7].mUnk_04, gOtherElementPrefix,
                                                                            4) == 0) {
                         v1[v6].mCapaLevel = 2;
                         break;

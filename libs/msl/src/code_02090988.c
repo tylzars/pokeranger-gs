@@ -1,6 +1,6 @@
 #include "code_02090988.h"
 
-char *func_02090988(char *a0, char *a1) {
+char *strcat(char *a0, char *a1) {
     char *v1;
     s32 v2;
     char *v3;
@@ -25,7 +25,7 @@ char *func_02090988(char *a0, char *a1) {
     return a0;
 }
 
-s32 func_020909b8(const char *a0, const char *a1) {
+s32 strcmp(const char *a0, const char *a1) {
     const u8 *v1 = (const u8 *) a0;
     const u8 *v2 = (const u8 *) a1;
     u32 v3;
@@ -106,7 +106,7 @@ slow:
     return 0;
 }
 
-int func_02090acc(const char *a0, const char *a1, u32 a2) {
+int strncmp(const char *a0, const char *a1, u32 a2) {
     s32 v1;
     s32 v2;
     u8 *v3;

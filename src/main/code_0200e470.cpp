@@ -61,22 +61,22 @@ void func_0200e4f0(struct Unk0200e724Z *p, s32 a1) {
 
     v1 = a0->mUnk_04;
     if (v1 != 0) {
-        func_020011b4((void *) v1);
+        FreeArray((void *) v1);
         a0->mUnk_04 = 0;
     }
     a0->mUnk_08 = a1;
     if (a1 != 0) {
-        v2 = (s32) func_02001180(a1 << 2);
+        v2 = (s32) AllocArray(a1 << 2);
         a0->mUnk_04 = v2;
         ((s32(*)(...)) MI_CpuFill8)(v2, 0, a1 << 2);
     }
     v3 = a0->mUnk_0c;
     if (v3 != 0) {
-        func_0200119c((void *) v3);
+        FreeObject((void *) v3);
         a0->mUnk_0c = 0;
     }
     if (a0->mUnk_08 != 0) {
-        v4 = (s32) func_02001180(a1 * 0x28);
+        v4 = (s32) AllocArray(a1 * 0x28);
         a0->mUnk_0c = v4;
         ((s32(*)(...)) MI_CpuFill8)(v4, 0, a1 * 0x28);
     }
@@ -90,7 +90,7 @@ void func_0200e588(struct Unk0200e724Z *a0) {
     func_0200e978(a0);
     v1 = a0->mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         a0->mUnk_04 = 0;
     }
     a0->mUnk_08 = 0;
@@ -99,7 +99,7 @@ void func_0200e588(struct Unk0200e724Z *a0) {
     if (v2 == 0) {
         return;
     }
-    func_020011b4(v2);
+    FreeArray(v2);
     a0->mUnk_0c = 0;
 }
 

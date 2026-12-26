@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_ov004_0226e034(u32 phase);
+void DWCi_AC_SearchReStart(u32 phase);
 
 #ifdef __cplusplus
 }

@@ -53,14 +53,14 @@ void CCaptureCircle::func_ov003_020e72c4() {
 
     v1 = mUnk_10;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_10 = 0;
     }
     v2 = mUnk_14;
     if (v2 == 0) {
         return;
     }
-    func_020011b4(v2);
+    FreeArray(v2);
     mUnk_14 = 0;
 }
 

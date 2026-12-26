@@ -9,7 +9,7 @@
 #include "code_0207d490.h"
 #include "code_0207c77c.h"
 
-u32 func_0207d090(FSArchive *a0);
+u32 FS_SuspendArchive(FSArchive *a0);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 u32 FS_ResumeArchive(FSArchive *a0);
@@ -41,7 +41,7 @@ u32 FS_UnloadArchive(FSArchive *archive) {
     v1 = OS_DisableInterrupts();
     if (((archive->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) != 0) {
         archive->mFlag;
-        v4 = func_0207d090(archive);
+        v4 = FS_SuspendArchive(archive);
         archive->mFlag |= ARCHIVE_FLAG_UNLOADING;
         v2 = archive->mList.mNext;
         if (v2 != 0) {
@@ -68,7 +68,7 @@ u32 FS_UnloadArchive(FSArchive *archive) {
     return 1;
 }
 
-u32 func_0207cee0(FSArchive *a0, void *a1, u32 a2) {
+u32 FS_LoadArchiveTables(FSArchive *a0, void *a1, u32 a2) {
     FSFile v1;
     u32 v2;
 
@@ -76,16 +76,16 @@ u32 func_0207cee0(FSArchive *a0, void *a1, u32 a2) {
     if (v2 <= a2) {
         u8 *v3 = (u8 *) (((u32) a1 + 31) & ~31);
         FS_InitFile(&v1);
-        if (func_0207d490(&v1, a0, a0->mFat, a0->mFat + a0->mFatSize, -1) != 0) {
-            if (func_0207d6e4(&v1, v3, a0->mFatSize) < 0) {
+        if (FS_OpenFileDirect(&v1, a0, a0->mFat, a0->mFat + a0->mFatSize, -1) != 0) {
+            if (FS_ReadFile(&v1, v3, a0->mFatSize) < 0) {
                 MI_CpuFill8(v3, 0, a0->mFatSize);
             }
             FS_CloseFile(&v1);
         }
         a0->mFat = (u32) v3;
         v3 += a0->mFatSize;
-        if (func_0207d490(&v1, a0, a0->mFnt, a0->mFnt + a0->mFntSize, -1) != 0) {
-            if (func_0207d6e4(&v1, v3, a0->mFntSize) < 0) {
+        if (FS_OpenFileDirect(&v1, a0, a0->mFnt, a0->mFnt + a0->mFntSize, -1) != 0) {
+            if (FS_ReadFile(&v1, v3, a0->mFntSize) < 0) {
                 MI_CpuFill8(v3, 0, a0->mFntSize);
             }
             FS_CloseFile(&v1);
@@ -98,7 +98,7 @@ u32 func_0207cee0(FSArchive *a0, void *a1, u32 a2) {
     return v2;
 }
 
-s32 func_0207d004(FSArchive *a0) {
+s32 FS_UnloadArchiveTables(FSArchive *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -107,7 +107,7 @@ s32 func_0207d004(FSArchive *a0) {
     v1 = 0;
     v2 = (a0->mFlag & 2) != 0;
     if (v2 != 0) {
-        v3 = func_0207d090(a0);
+        v3 = FS_SuspendArchive(a0);
         v4 = (a0->mFlag & 4) != 0;
         if (v4 != 0) {
             a0->mFlag = a0->mFlag & ~4;
@@ -124,7 +124,7 @@ s32 func_0207d004(FSArchive *a0) {
     return v1;
 }
 
-u32 func_0207d090(FSArchive *a0) {
+u32 FS_SuspendArchive(FSArchive *a0) {
     u32 v1 = OS_DisableInterrupts();
     u32 v2 = ((a0->mFlag & FS_ARCHIVE_STOPPED) ? TRUE : FALSE) == 0;
     if (v2) {

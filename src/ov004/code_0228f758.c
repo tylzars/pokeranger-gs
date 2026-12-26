@@ -17,26 +17,26 @@
 
 ScrollBar *gScrollBar;
 
-const u8 data_ov004_022afd48[4] = {0x10, 0xf, 0xe, 0};
+const u8 gScrollBarImageIds[4] = {0x10, 0xf, 0xe, 0};
 
-void func_ov004_0228f758(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4) {
+void CreateScrollBar(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4) {
     ScrollBar *v1;
 
-    v1 = (ScrollBar *) func_ov004_022975e8(0x20, 4);
+    v1 = (ScrollBar *) AllocZeroedExpHeapBlock(0x20, 4);
     gScrollBar = v1;
     v1->mSizeIndex = a0;
     gScrollBar->mTrackLength = a1;
     gScrollBar->mOffset = a4;
     SetPosition(a2, a3, &gScrollBar->mX);
-    gScrollBar->mResource = CreateOamRangeFromNceImage(0, data_ov004_022afd48[a0], 1);
-    func_ov004_02296274(gScrollBar->mResource, -1, a2, a3 + a4);
-    func_ov004_02296364(gScrollBar->mResource, -1, 1);
-    gScrollBar->mTask = func_ov004_022988b4(0, AdvanceScrollBar, NULL, 0x80);
+    gScrollBar->mResource = CreateOamRangeFromNceImage(0, gScrollBarImageIds[a0], 1);
+    SetOamRangePosition(gScrollBar->mResource, -1, a2, a3 + a4);
+    SetOamRangePriority(gScrollBar->mResource, -1, 1);
+    gScrollBar->mTask = AddTask(0, AdvanceScrollBar, NULL, 0x80);
 }
 
-void func_ov004_0228f830(void) {
-    func_ov004_0229897c(0, gScrollBar->mTask);
-    func_ov004_022960bc(gScrollBar->mResource);
+void ReleaseScrollBar(void) {
+    RemoveTaskEntryWrapper(0, gScrollBar->mTask);
+    DeleteOamRange(gScrollBar->mResource);
     FreeExpHeapBlockAndClearPointer(&gScrollBar);
 }
 
@@ -48,7 +48,7 @@ u8 GetScrollBarEvent(void) {
     return gScrollBar->mEvent;
 }
 
-void func_ov004_0228f894(s32 a0) {
+void PlaceScrollBarWrapper(s32 a0) {
     PlaceScrollBar(a0);
 }
 
@@ -56,7 +56,7 @@ int GetPressedScrollBarPart(void);
 void MoveScrollBarToTouch(void);
 void AdvanceScrollBarDrag(void);
 void StartScrollBarArrowHold(int arrow);
-BOOL func_ov004_02297d38(u16 *output);
+BOOL GetTouchPoint(u16 *output);
 int GetTouchedScrollBarArrow(int unusedArg);
 
 void EnableScrollBarInput(void) {
@@ -78,7 +78,7 @@ void AdvanceScrollBar(TaskEntry *task, void *arg) {
                             StartSoundSeq(0x16);
                             SetSoundSeqVolume(0);
                             gScrollBar->mEvent = SCROLL_BAR_EVENT_THUMB_PRESSED;
-                            func_ov004_02297d38(gScrollBar->mDragStartTouch);
+                            GetTouchPoint(gScrollBar->mDragStartTouch);
                             gScrollBar->mDragStartOffset = gScrollBar->mOffset;
                             gScrollBar->mState = SCROLL_BAR_STATE_DRAG;
                         }
@@ -118,15 +118,15 @@ void AdvanceScrollBar(TaskEntry *task, void *arg) {
 }
 
 void AdvanceScrollBarDrag(void) {
-    if (IsTouchDownInRect(&data_ov004_022aff10)) {
+    if (IsTouchDownInRect(&gTouchScreenRect)) {
         u16 v1[2];
-        func_ov004_02297d38(v1);
+        GetTouchPoint(v1);
         if (v1[0] >= gScrollBar->mX - 30) {
             s32 v2 = gScrollBar->mDragStartOffset + (v1[1] - gScrollBar->mDragStartTouch[1]);
             if (v2 < 0) {
                 v2 = 0;
             } else {
-                s32 v3 = gScrollBar->mTrackLength - data_ov004_022afd4c[gScrollBar->mSizeIndex];
+                s32 v3 = gScrollBar->mTrackLength - gScrollBarLengths[gScrollBar->mSizeIndex];
                 if (v2 >= v3) {
                     v2 = v3;
                 }
@@ -142,7 +142,7 @@ void AdvanceScrollBarDrag(void) {
     gScrollBar->mEvent = 3;
 }
 
-const u8 data_ov004_022afd4c[3] = {0x55, 0x36, 0x1e};
+const u8 gScrollBarLengths[3] = {0x55, 0x36, 0x1e};
 
 void SetScrollBarDragSound(s32 targetOffset) {
     s32 distance = gScrollBar->mOffset - targetOffset;
@@ -184,8 +184,8 @@ void MoveScrollBarToTouch(void) {
     u16 v1[2];
     s32 v2;
     s32 v3;
-    func_ov004_02297d38(v1);
-    v2 = data_ov004_022afd4c[gScrollBar->mSizeIndex];
+    GetTouchPoint(v1);
+    v2 = gScrollBarLengths[gScrollBar->mSizeIndex];
     v3 = v1[1] - gScrollBar->mY - ((u32) v2 >> 1);
     if (v3 < 0) {
         v3 = 0;
@@ -253,7 +253,7 @@ void GetScrollBarPartRect(s32 part, Rect *rect) {
     switch (part) {
         case 1:
             rect->mY = gScrollBar->mY + gScrollBar->mOffset;
-            rect->mBottom = rect->mY + data_ov004_022afd4c[gScrollBar->mSizeIndex];
+            rect->mBottom = rect->mY + gScrollBarLengths[gScrollBar->mSizeIndex];
             break;
         case 2:
             rect->mY = gScrollBar->mY - 13;
@@ -271,11 +271,11 @@ void GetScrollBarPartRect(s32 part, Rect *rect) {
     }
 }
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
-void func_ov004_02296274(OamRange *range, s32 index, u32 xPos, u32 yPos);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
+void SetOamRangePosition(OamRange *range, s32 index, u32 xPos, u32 yPos);
 
 void PlaceScrollBar(s32 offset) {
     ScrollBar *scrollBar = gScrollBar;
-    func_ov004_02296274(scrollBar->mResource, -1, scrollBar->mX, offset + scrollBar->mY);
+    SetOamRangePosition(scrollBar->mResource, -1, scrollBar->mX, offset + scrollBar->mY);
     gScrollBar->mOffset = offset;
 }

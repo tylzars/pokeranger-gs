@@ -15,11 +15,11 @@ typedef struct Unkov004_022f0260 {
     /* c */ void (*mUnk_0c)(void *);
 } Unkov004_022f0260;
 
-extern struct Unkov004_022f0260 data_ov004_022f0260;
-extern s32 (*data_ov004_022f026c)(...);
+extern struct Unkov004_022f0260 gEssidAllocFunction;
+extern s32 (*gEssidFreeFunction)(...);
 
-u8 *func_ov004_02276b58(s32 a0);
-s32 func_ov004_02276b68(void *a0);
+u8 *CallEssidAllocFunction(s32 a0);
+s32 CallEssidFreeFunction(void *a0);
 
 #ifdef __cplusplus
 }

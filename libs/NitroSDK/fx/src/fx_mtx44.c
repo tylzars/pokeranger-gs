@@ -1,13 +1,13 @@
 #include "fx_mtx44.h"
 #include "fx_cp.h"
 
-s32 func_0207233c(s32 numer, s32 denom);
+s32 FX_Div(s32 numer, s32 denom);
 
 void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx) {
     fx32 cot;
     fx64 val;
     fx32 tmp;
-    cot = func_0207233c(cosFov, sinFov);
+    cot = FX_Div(cosFov, sinFov);
     REG_DIV_NUMER = (u64) 0x1000 << 32;
     REG_DIV_DENOM = (u32) (n - f);
     if (scale != 0x1000) {

@@ -5,7 +5,7 @@
 
 CPSConfig SOCLiCPSConfig;
 
-s32 func_ov004_0229f1ec(s32 a0) {
+s32 RoundSendSizeToMss(s32 a0) {
     CPSSoc *v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     u32 v2;
     s32 v3;

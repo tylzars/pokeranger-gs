@@ -307,7 +307,8 @@ s32 func_0205ce7c(s32 a0, s32 a1) {
             for (v3 = v2; v3 < 1; v3++) {
                 func_0205bd10_inline()->mUnk_160[v3] = func_0205bd10_inline()->mUnk_160[v3 + 1];
                 func_0205bd10_inline()->mUnk_15c[v3] = func_0205bd10_inline()->mUnk_15c[v3 + 1];
-                func_0208cfc4(func_0205bd10_inline()->mUnk_168[v3], func_0205bd10_inline()->mUnk_168[v3 + 1], 0x20);
+                CopyStringUpToSize(func_0205bd10_inline()->mUnk_168[v3], func_0205bd10_inline()->mUnk_168[v3 + 1],
+                                   0x20);
             }
             func_0205bd10_inline()->mUnk_160[1] = 0;
             func_0205bd10_inline()->mUnk_15c[1] = -1;

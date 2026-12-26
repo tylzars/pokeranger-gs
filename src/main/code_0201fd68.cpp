@@ -37,7 +37,7 @@ void UnkStruct_0201fd68::func_0201fd68() {
     if (mUnk_3470 == 0) {
         return;
     }
-    v1 = data_020aa19c.func_02001d9c();
+    v1 = gGameData.func_02001d9c();
     mUnk_3468 = 0;
     mUnk_346c = 0;
     if (v1->mUnk_0c != 0 && mUnk_3470 == 1) {

@@ -120,13 +120,13 @@ void CCommuField::InitGraphics() {
     struct Unk02009e6c v1;
     u32 v2;
 
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009bb0(0);
     GX_SetGraphicsMode(1, 0, 1);
     GX_SetBankForBG(0x20);
     data_020aa7a0.func_02009dd0(0xb);
     data_020aa7a0.func_02009de4(0x40);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);

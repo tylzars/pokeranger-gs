@@ -19,15 +19,15 @@ typedef struct SavedVBlankIrq {
     /* 04 */ s32 mIrqMask;
 } SavedVBlankIrq;
 
-struct SavedVBlankIrq data_ov004_022f1ae4;
+struct SavedVBlankIrq gSavedVBlankIrq;
 
-s32 func_ov004_02297e1c(void) {
+s32 EnableTaskVBlankIrq(void) {
     s32 v1;
 
-    data_ov004_022f1ae4.mIrqMask = reg_OS_IE;
+    gSavedVBlankIrq.mIrqMask = reg_OS_IE;
     OS_SetIrqMask(0x40018);
     OS_EnableIrqMask(1);
-    data_ov004_022f1ae4.mIrqFunction = (int) (OS_GetIrqFunction(1));
+    gSavedVBlankIrq.mIrqFunction = (int) (OS_GetIrqFunction(1));
     OS_SetIrqFunction(1, TaskVBlankIrqHandler);
     OS_ResetRequestIrqMask(1);
     v1 = reg_OS_IME;
@@ -35,16 +35,16 @@ s32 func_ov004_02297e1c(void) {
     return OS_EnableInterrupts(1, v1);
 }
 
-s32 func_ov004_02297e90(void) {
+s32 RestoreTaskVBlankIrq(void) {
     u16 r6old = reg_OS_IME;
     reg_OS_IME = 0;
-    OS_SetIrqMask((*(struct SavedVBlankIrq *) &data_ov004_022f1ae4).mIrqMask);
-    return ((s32(*)(...)) OS_SetIrqFunction)(1, (*(struct SavedVBlankIrq *) &data_ov004_022f1ae4).mIrqFunction);
+    OS_SetIrqMask((*(struct SavedVBlankIrq *) &gSavedVBlankIrq).mIrqMask);
+    return ((s32(*)(...)) OS_SetIrqFunction)(1, (*(struct SavedVBlankIrq *) &gSavedVBlankIrq).mIrqFunction);
 }
 
-void func_ov004_02298804(int listIndex);
+void RunTasksAndRemoveRequested(int listIndex);
 
 void TaskVBlankIrqHandler(void) {
-    func_ov004_02298804(1);
+    RunTasksAndRemoveRequested(1);
     IRQ_CHECK_FLAGS |= 1;
 }

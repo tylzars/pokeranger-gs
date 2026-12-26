@@ -11,18 +11,18 @@
 extern "C" {
 #endif
 
-s32 func_ov004_022710d0(struct Http *a0, struct DWCHttpParam *a1);
-s32 func_ov004_022711ec(struct Http *a0);
-void func_ov004_02271284(struct Http *a0, s32 a1);
-void func_ov004_02271340(struct Http *a0);
-s32 func_ov004_0227139c(struct Http *a0);
-void func_ov004_02271414(struct Http *a0);
-s32 func_ov004_0227146c(struct Http *a0);
-s32 func_ov004_02271480(struct Http *a0);
-void func_ov004_02271568(void *a0);
-void func_ov004_02271884(struct Http *a0);
-s32 func_ov004_02271938(struct Http *a0);
-s32 func_ov004_022719f8(struct Http *a0, const char *a1, const char *a2);
+s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
+s32 DWC_Http_FinishHeader(struct Http *a0);
+void DWC_Http_StartThread(struct Http *a0, s32 a1);
+void DWC_Http_Abort(struct Http *a0);
+s32 SleepUnlessHttpAborted(struct Http *a0);
+void RegisterHttpSocket(struct Http *a0);
+s32 ResolveHttpHostAddress(struct Http *a0);
+s32 ParseHttpContentLength(struct Http *a0);
+void DWCi_Http_Thread(void *a0);
+void ReleaseHttp(struct Http *a0);
+s32 DWCi_Http_WriteBasicHeader(struct Http *a0);
+s32 DWC_Http_Add_HeaderItem(struct Http *a0, const char *a1, const char *a2);
 
 #ifdef __cplusplus
 }

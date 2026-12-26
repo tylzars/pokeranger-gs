@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_02275b70(s32 a0);
+void DWC_SetAuthServer(s32 a0);
 
 #ifdef __cplusplus
 }

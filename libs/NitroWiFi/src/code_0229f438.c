@@ -3,10 +3,10 @@
 #include "code_0229fcb8.h"
 #include "code_0229dd2c.h"
 
-s32 func_ov004_0229dce0(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
-SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
-s32 func_ov004_0229f438(SOCLSocket *a0) {
+s32 SOCL_Close(SOCLSocket *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -39,10 +39,10 @@ s32 func_ov004_0229f438(SOCLSocket *a0) {
         v2 = 0;
     }
     if (v2 != 0) {
-        func_ov004_0229dce0(&a0->mSendBlock->mCommandPipe, 0);
+        SOCLi_SendCommandPacket(&a0->mSendBlock->mCommandPipe, 0);
     }
-    v4 = func_ov004_0229dc6c(SOCLi_CloseCallBack, a0, 1);
+    v4 = SOCLi_CreateCommandPacket(SOCLi_CloseCallBack, a0, 1);
     v4->mResponse = 0;
-    func_ov004_0229dd2c(a0, (struct Unkov004_0229dce0 *) v4);
+    SendSocketCommandPacketInCtrlPipe(a0, (struct Unkov004_0229dce0 *) v4);
     return 0;
 }

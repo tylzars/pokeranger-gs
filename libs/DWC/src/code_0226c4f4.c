@@ -29,7 +29,7 @@ s32 func_ov004_0226c4f4(void) {
     u32 v2;
 
     v1 = 0xff;
-    v2 = func_ov004_0226c980();
+    v2 = DWCi_AC_GetPhase();
     if (v2 >= 0xa && v2 <= 0x10) {
         v1 = data_ov004_022ef340.mUnk_0c->mUnk_17;
     }
@@ -49,7 +49,7 @@ s32 func_ov004_0226c524(u8 *a0) {
     s32 v4;
 
     v1 = 0;
-    v2 = func_ov004_0226c980();
+    v2 = DWCi_AC_GetPhase();
     if (v2 >= 0xa && v2 <= 0x10) {
         v3 = (*(struct Unkov004_022ef340_6 *) &data_ov004_022ef340).mUnk_0c;
         v4 = v3->mUnk_17;

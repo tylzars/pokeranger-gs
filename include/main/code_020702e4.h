@@ -64,8 +64,8 @@ struct Unk020702e4 {
     /* 2c */ u32 mLength;
 };
 
-extern const s8 data_0209ca80[];
-extern const s16 data_0209ca90[];
-extern OSMutex data_020c5648;
+extern const s8 sStepIndexDeltas[];
+extern const s16 sStepSizes[];
+extern OSMutex sDecodeMutex;
 
-void func_020702e4(struct Unk020702e4 *a0);
+void ExecLoadCommand(struct Unk020702e4 *a0);

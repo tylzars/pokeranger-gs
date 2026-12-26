@@ -317,7 +317,7 @@ void CActorManage::func_v3(s32 a1) {
 
     func_02012868();
     if (a1 != 0) {
-        mUnk_08 = (s32 *) func_02001180(a1 << 2);
+        mUnk_08 = (s32 *) AllocArray(a1 << 2);
         MI_CpuFill8(mUnk_08, 0, a1 * sizeof(*mUnk_08));
         v1 = (u32) (a1 + 31) >> 5;
         mUnk_04 = a1;
@@ -351,7 +351,7 @@ s32 CActorManage::func_02012868() {
         }
         v4 = (CActor **) mUnk_08;
         if (v4) {
-            func_020011b4(v4);
+            FreeArray(v4);
             mUnk_08 = 0;
         }
         mUnk_08 = 0;

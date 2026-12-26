@@ -16,7 +16,7 @@ struct Unkov004_02274360B {
 extern "C" {
 #endif
 
-s32 func_ov004_0227425c(DWCMemPage *a0);
+s32 ReadNvramFirstThreeEntries(DWCMemPage *a0);
 
 #ifdef __cplusplus
 }

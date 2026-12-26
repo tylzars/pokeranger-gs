@@ -2,18 +2,18 @@
 #include "code_02079d64.h"
 #include "code_0229ddb4.h"
 
-s32 func_ov004_0229f0bc(SOCLiCommandPacket *a0);
-s32 func_ov004_022a3310(void);
-SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0);
+s32 CPS_SocGetEport(void);
+SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
-s32 func_ov004_0229ef48(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6) {
+s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6) {
     SOCLiSocketSendCommandPipe *v6 = a0->mSendBlock;
     SOCLiCommandWrite *v1;
     u8 *v2;
     s32 v3;
     s32 v4;
     u16 v5;
-    v1 = (SOCLiCommandWrite *) func_ov004_0229dc6c(func_ov004_0229f0bc, v6->mExeSocket, a6);
+    v1 = (SOCLiCommandWrite *) SOCLi_CreateCommandPacket(SOCLi_WriteCallBack, v6->mExeSocket, a6);
     if (v1 == NULL) {
         return -33;
     }
@@ -45,7 +45,7 @@ s32 func_ov004_0229ef48(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, 
     v6->mBufferIn = v1->mWriteBufferAfter;
     if (a0->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
         if (a0->mLocalPort == 0) {
-            a0->mLocalPort = func_ov004_022a3310();
+            a0->mLocalPort = CPS_SocGetEport();
             a0->mCps.mLocalPort = a0->mLocalPort;
         }
         v1->mLocalPort = a0->mLocalPort;

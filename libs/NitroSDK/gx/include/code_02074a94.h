@@ -15,9 +15,9 @@ struct Unk02074ddc {
 extern "C" {
 #endif
 
-void func_02074a94(struct Unk02074ddc *a0, s32 a1);
-void func_02074ab8(struct Unk02074ddc *a0, s32 a1, s32 a2);
-void func_02074ad4(struct Unk02074ddc *a0, s32 a1, s32 a2, s32 a3);
+void WriteCommandListCommand(struct Unk02074ddc *a0, s32 a1);
+void WriteCommandListParam(struct Unk02074ddc *a0, s32 a1, s32 a2);
+void WriteCommandListTwoParams(struct Unk02074ddc *a0, s32 a1, s32 a2, s32 a3);
 
 #ifdef __cplusplus
 }

@@ -13,7 +13,7 @@ s32 NNS_SndLockChannel(s32 a0) {
     return 1;
 }
 
-void func_0206c970(u32 a0) {
+void NNS_SndUnlockChannel(u32 a0) {
     if (a0 == 0) {
         return;
     }
@@ -46,6 +46,6 @@ s32 NNS_SndAllocAlarm(void) {
     return -1;
 }
 
-void func_0206ca04(s32 a0) {
+void NNS_SndFreeAlarm(s32 a0) {
     sCaptureLock.mUnk_04 = sCaptureLock.mUnk_04 & ~(1 << a0);
 }

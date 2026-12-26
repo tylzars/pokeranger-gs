@@ -3,7 +3,7 @@
 void OS_GetMacAddress(void *macAddress);
 void DC_InvalidateRange(void *addr, u32 size);
 s32 WMi_CheckInitialized(void);
-WMArm9Buf *func_02084ab0(void);
+WMArm9Buf *GetSystemWork(void);
 
 u16 WM_GetAllowedChannel(void) {
     if (WMi_CheckInitialized() != 0) {
@@ -14,7 +14,7 @@ u16 WM_GetAllowedChannel(void) {
 
 // Returns the signal strength of the link, 0 when there is no link.
 u32 WM_GetLinkLevel(void) {
-    WMArm9Buf *work = func_02084ab0();
+    WMArm9Buf *work = GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }

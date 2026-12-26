@@ -32,12 +32,12 @@ struct Unk020c4664_2 {
     /* 42 */ u8 pad_42[0x2];
 };
 
-static inline BOOL func_0206cd3c_inline(struct Unk020c4664_2 *const *a0) {
+static inline BOOL NNS_SndPlayerSetTempoRatio_inline(struct Unk020c4664_2 *const *a0) {
     return *a0 != 0;
 }
 
-void func_0206cd3c(struct Unk020c4664_2 **a0, s32 a1) {
-    if (!func_0206cd3c_inline(a0)) {
+void NNS_SndPlayerSetTempoRatio(struct Unk020c4664_2 **a0, s32 a1) {
+    if (!NNS_SndPlayerSetTempoRatio_inline(a0)) {
         return;
     }
     SND_SetPlayerTempoRatio((*a0)->mPlayerNo, a1);

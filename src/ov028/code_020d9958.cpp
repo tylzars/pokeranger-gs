@@ -53,10 +53,10 @@ void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9968B_2 *a1 = (struct Unkov028_020d9968B_2 *) param_1;
     Unkov028_020d2c7c *v1;
 
-    func_02074180();
+    GX_ResetBankForTex();
     GX_SetBankForTex(1);
-    func_02074124();
-    func_02073708(2);
+    GX_ResetBankForOBJ();
+    GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);

@@ -12,13 +12,13 @@
 #include "registers.h"
 #include "types.h"
 
-void func_ov004_02284088(void) {
-    func_ov004_022840a8();
-    func_ov004_0227dc5c(0x1f);
-    func_ov004_02281b5c(func_ov004_02284110);
+void SetupLinkMessageNext(void) {
+    SetBgPriorities();
+    PrintMessage(0x1f);
+    SetUpdateFunction(StartLinkMessageNextFadeIn);
 }
 
-void func_ov004_022840a8(void) {
+void SetBgPriorities(void) {
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -26,70 +26,70 @@ void func_ov004_022840a8(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02284110(void) {
+void StartLinkMessageNextFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_02284144);
+    SetUpdateFunction(UpdateLinkMessageNextFadeIn);
 }
 
-void func_ov004_02284144(void) {
+void UpdateLinkMessageNextFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(5);
-    func_ov004_02281b5c(func_ov004_02284170);
+    CreateSlideButtonsForMenuPair(5);
+    SetUpdateFunction(UpdateLinkMessageNextButtonsIn);
 }
 
-void func_ov004_02284170(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateLinkMessageNextButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_02284198);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateLinkMessageNext);
 }
 
-void func_ov004_02284198(void) {
-    func_ov004_022841ac();
-    func_ov004_022841cc();
-    func_ov004_022841d0();
+void UpdateLinkMessageNext(void) {
+    UpdateLinkMessageNextInput();
+    UpdateLinkMessageNextNop();
+    UpdateLinkMessageNextResult();
 }
 
-void func_ov004_022841ac(void) {
+void UpdateLinkMessageNextInput(void) {
     BOOL v1;
 
     v1 = AreKeysPressed(1);
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_022841cc(void) {}
+void UpdateLinkMessageNextNop(void) {}
 
-void func_ov004_022841d0(void) {
-    if (func_ov004_0227d4c8()) {
+void UpdateLinkMessageNextResult(void) {
+    if (GetButtonResult()) {
         return;
     }
     StartSoundSeq(6);
-    func_ov004_02281b5c(func_ov004_022841f8);
+    SetUpdateFunction(StartLinkMessageNextClose);
 }
 
-void func_ov004_022841f8(void) {
-    func_ov004_0227d554();
+void StartLinkMessageNextClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_02284218);
+    SetUpdateFunction(UpdateLinkMessageNextFadeOut);
 }
 
-void func_ov004_02284218(void) {
+void UpdateLinkMessageNextFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     StartBlendBrightnessFade(3, 1, 0x3f, 0x40);
     StartBlendBrightnessFade(3, 0, 0x3f, 0x40);
-    func_ov004_02281b5c(func_ov004_02284264);
+    SetUpdateFunction(UpdateLinkMessageNextPowerOff);
 }
 
-void func_ov004_02284264(void) {
+void UpdateLinkMessageNextPowerOff(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }

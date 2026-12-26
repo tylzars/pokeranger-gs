@@ -4,7 +4,7 @@ void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
 NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region);
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
-void *func_02068744(NNSiFndHeapHead *heap, u32 size, int alignment);
+void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.
@@ -16,7 +16,7 @@ void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
     if (alignment >= 0) {
         return AllocFromHead(heap, size, alignment);
     }
-    return func_02068744(heap, size, -alignment);
+    return AllocFromTail(heap, size, -alignment);
 }
 
 void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {

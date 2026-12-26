@@ -48,12 +48,12 @@ struct Unkov004_022736a4C {
 extern "C" {
 #endif
 
-void func_ov004_022736a4(s32 a0);
-s32 func_ov004_022736e8(char *a0);
-s32 func_ov004_02273904(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32));
-void func_ov004_0227399c(void);
-s32 func_ov004_022739e8(const char *a0, void *a1);
-s32 func_ov004_02273c50(void);
+void DWCi_Netcheck_SetError(s32 a0);
+s32 ParseServerDate(char *a0);
+s32 CreateSvcLoc(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32));
+void ReleaseSvcLoc(void);
+s32 StartSvcLocRequest(const char *a0, void *a1);
+s32 UpdateSvcLoc(void);
 
 #ifdef __cplusplus
 }
@@ -71,7 +71,7 @@ struct Unkov004_022736a4D {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov004_022736a4D *data_ov004_022ef418;
+extern struct Unkov004_022736a4D *gSvcLocWork;
 #ifdef __cplusplus
 }
 #endif

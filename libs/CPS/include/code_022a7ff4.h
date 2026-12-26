@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022a7ff4(CPSSoc *a0);
+void CPSi_SslShutdown(CPSSoc *a0);
 
 #ifdef __cplusplus
 }

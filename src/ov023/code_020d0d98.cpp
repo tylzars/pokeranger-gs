@@ -245,7 +245,7 @@ s32 func_ov023_020d12f8(s32 *a0) {
     s32 v4;
 
     v3 = *a0;
-    v4 = MATH_Rand16_i(&data_020c20bc, v3);
+    v4 = MATH_Rand16_i(&gRandContext, v3);
     return v4;
 }
 
@@ -657,8 +657,8 @@ s32 func_ov023_020d19b4(Unkov023_020d19b4Z *a0) {
     if (v2) {
         v3 = (Unk02021700B *) func_02021700((CScriptData *) &data_ov023_020d9470.mUnk_1878);
         func_02065940((Unk02065940 *) v2->mUnk_720, v2->mUnk_744, 0x80);
-        ((ScriptRunner *) v2->mUnk_720)->func_02065970();
-        func_020667e0(v2->mUnk_720, v3, v1);
+        ((ScriptRunner *) v2->mUnk_720)->Reset();
+        StartNamedFunction(v2->mUnk_720, v3, v1);
     }
     return 0;
 }

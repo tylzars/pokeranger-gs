@@ -9,8 +9,8 @@ struct Unkov004_022a7bd8Y;
 extern "C" {
 #endif
 
-s32 func_ov004_022a7bd8(s32 *a0, struct Unkov004_022a7bd8Y *a1);
-void func_ov004_022a7cb0(u32 a0, struct Unkov004_022a6e84 *a1);
+s32 ReadHttpsRecordsUntilBytesReceived(s32 *a0, struct Unkov004_022a7bd8Y *a1);
+void SkipHttpsReceivedBytes(u32 a0, struct Unkov004_022a6e84 *a1);
 
 #ifdef __cplusplus
 }

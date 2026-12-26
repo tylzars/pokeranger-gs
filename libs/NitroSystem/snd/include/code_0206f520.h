@@ -31,7 +31,7 @@ struct Unk0206f624Z {
     /* 126 */ u8 mUnk_126;
 };
 
-void func_0206f520(s32 a0, s32 a1);
+void InitStrmPlayers(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }

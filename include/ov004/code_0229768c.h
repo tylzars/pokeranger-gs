@@ -9,13 +9,13 @@ struct InputPowerState;
 extern "C" {
 #endif
 
-extern struct InputPowerState data_ov004_022f1acc;
-extern u8 data_ov004_022f1ad4[];
+extern struct InputPowerState gInputPowerState;
+extern u8 gKeyRepeatFrames[];
 
-void func_ov004_0229768c(void);
+void InitKeyTouchInput(void);
 void ReleaseKeyTouchInput(void);
-void func_ov004_02297740(void);
-void func_ov004_02297750(void);
+void UpdateKeyTouchInput(void);
+void UpdateMenuKeyInput(void);
 
 #ifdef __cplusplus
 }
@@ -29,17 +29,17 @@ struct InputPowerState;
 extern "C" {
 #endif
 
-void func_ov004_02297854(void);
+void UpdateTouchInput(void);
 BOOL AreKeysPressed(u32 a0);
 BOOL AreKeysPressedOrRepeated(u32 a0);
 BOOL AreKeysReleased(u32 a0);
 BOOL IsTouchDownInRect(const Rect *rect);
 BOOL IsTouchPressedInRect(const Rect *rect);
-BOOL func_ov004_02297c48(const Rect *a0);
-BOOL func_ov004_02297d38(u16 *a0);
-void func_ov004_02297da0(void);
-s32 func_ov004_02297e1c(void);
-s32 func_ov004_02297e90(void);
+BOOL IsTouchReleasedInRect(const Rect *a0);
+BOOL GetTouchPoint(u16 *a0);
+void UpdateLcdPower(void);
+s32 EnableTaskVBlankIrq(void);
+s32 RestoreTaskVBlankIrq(void);
 BOOL IsTouchPressedOrRepeatedInRect(const Rect *rect);
 
 #ifdef __cplusplus
@@ -58,7 +58,7 @@ typedef struct Unk02076ae4 {
 extern "C" {
 #endif
 
-BOOL func_ov004_02297d38(u16 *a0);
+BOOL GetTouchPoint(u16 *a0);
 
 #ifdef __cplusplus
 }

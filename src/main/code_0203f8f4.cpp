@@ -58,7 +58,7 @@ s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
                                                   NNS_FndGetArchiveFileByIndex((NNSFndArchive *) b108, 0)) != 0) {
                             v8 = b4.mUnk_60->mUnk_08;
                             a0->mUnk_08 = v8;
-                            a0->mUnk_04 = (struct Unk0203fb18Y **) func_02001180(v8 * 0x4);
+                            a0->mUnk_04 = (struct Unk0203fb18Y **) AllocArray(v8 * 0x4);
                             v9 = 0;
                             for (; v9 < a0->mUnk_08; v9++) {
                                 a0->mUnk_04[v9] =
@@ -98,7 +98,7 @@ void func_0203fa74(struct Unk0203f8f4Z *a0) {
     }
     v4 = a0->mUnk_04;
     if (v4) {
-        func_020011b4(v4);
+        FreeArray(v4);
         a0->mUnk_04 = 0;
     }
     a0->mUnk_08 = 0;
@@ -204,7 +204,7 @@ extern struct Unk020a483c_2 data_020a483c;
 struct Unk020a483c_2 **func_0203fe58(struct Unk020a483c_2 **a0) {
     *a0 = (Unk020a483c_2 *) (&data_020a483c);
     ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
+    FreeObject(a0);
     return a0;
 }
 
@@ -296,10 +296,10 @@ s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
     }
     v1 = mUnk_0c;
     if (v1) {
-        func_0200119c(v1);
+        FreeObject(v1);
         mUnk_0c = 0;
     }
-    mUnk_0c = (struct Unk020401acB *) func_02001180(mUnk_04 * sizeof(struct Unk020401acB));
+    mUnk_0c = (struct Unk020401acB *) AllocArray(mUnk_04 * sizeof(struct Unk020401acB));
     for (v2 = 0; v2 < mUnk_04; v2++) {
         func_02040360(v2);
     }
@@ -349,7 +349,7 @@ CMapPlacementDataLayerRunawayPoint::~CMapPlacementDataLayerRunawayPoint() {
 
     v1 = mUnk_0c;
     if (v1 != 0) {
-        func_0200119c((void *) v1);
+        FreeObject((void *) v1);
         mUnk_0c = 0;
     }
 }
@@ -409,7 +409,7 @@ void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
     if (a2 == 0) {
         return;
     }
-    v3 = (a2 - 1) * 0x2d + MATH_Rand16_i(&data_020c20bc, 0x28);
+    v3 = (a2 - 1) * 0x2d + MATH_Rand16_i(&gRandContext, 0x28);
     u16 r = (v3 << 0x10) / 0x168;
     func_02070dfc(&b0, FX_SinCosTable_[(r >> 4) * 2], FX_SinCosTable_[(r >> 4) * 2 + 1]);
     *a3 += FX_Mul(b0.mUnk_00, 0x10000) >> 12;

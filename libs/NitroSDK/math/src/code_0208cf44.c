@@ -1,6 +1,6 @@
 #include "code_0208cf44.h"
 
-s32 func_0208cf44(void *a0, const void *a1) {
+s32 CopyString(void *a0, const void *a1) {
     u8 *v1;
     u8 *v2;
     s8 *v3;

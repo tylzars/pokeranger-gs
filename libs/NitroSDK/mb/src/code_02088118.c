@@ -4,9 +4,9 @@
 #include "multiboot_data_pieces.h"
 #include "code_020892e8.h"
 
-u8 data_020a9b58 = 0xff;
+u8 prev_fid = 0xff;
 
-s32 func_02088118(void) {
+s32 MBi_CommParentSendDLFileInfo(void) {
     ParentMessage b0;
     u8 b6[16];
     u16 v1;
@@ -24,7 +24,7 @@ s32 func_02088118(void) {
             b6[mbc->mChildEntryIndex[v1 - 1]]++;
         }
     }
-    v2 = data_020a9b58;
+    v2 = prev_fid;
     for (v3 = 0; v3 < 16; v3++) {
         v2 = (v2 + 1) % 16;
         if (mbc->mUnk_1788[v2].mUnk_5ca != 0) {
@@ -37,7 +37,7 @@ s32 func_02088118(void) {
     if (v4 == -1) {
         return 0x15;
     }
-    data_020a9b58 = v4;
+    prev_fid = v4;
     for (v1 = 1; v1 <= 15; v1++) {
         if (mbc->mPCommState[v1 - 1] == 5) {
             if (v4 == mbc->mChildEntryIndex[v1 - 1]) {

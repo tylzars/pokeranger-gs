@@ -52,7 +52,8 @@ void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
             }
         } else {
             {
-                s32 x = a0->mUnk_1c + func_0206bab4(a1->mUnk_00, v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
+                s32 x =
+                    a0->mUnk_1c + NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
                 x += v1;
                 a0->mUnk_1c = x;
             }
@@ -101,7 +102,7 @@ void func_020078f0(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
     }
     a0->mUnk_20 = a4;
     if (a7 != 0) {
-        v2 = func_0206ac44(a1->mUnk_04, a1->mUnk_08, b0, 0);
+        v2 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, b0, 0);
         a2 -= v2 / 2 + v2 % 2;
     }
     a0->mUnk_00 = b0;
@@ -112,7 +113,7 @@ void func_020078f0(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
         if (c == 0) {
             return;
         }
-        func_0206bab4(a1->mUnk_00, v5, a0->mUnk_10, a0->mUnk_14, a0->mUnk_20, c);
+        NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v5, a0->mUnk_10, a0->mUnk_14, a0->mUnk_20, c);
     }
 }
 
@@ -316,8 +317,8 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                 again = func_02007f78(a0, v17(&a0->mUnk_74));
                 goto check;
             default:
-                v20 =
-                    a0->mUnk_d0 + func_0206bab4(a0->mUnk_08->mUnk_00, v16, a0->mUnk_d0, a0->mUnk_d4, a0->mUnk_d8, v18);
+                v20 = a0->mUnk_d0 +
+                      NNS_G2dCharCanvasDrawChar(a0->mUnk_08->mUnk_00, v16, a0->mUnk_d0, a0->mUnk_d4, a0->mUnk_d8, v18);
                 a0->mUnk_d0 = v20;
                 a0->mUnk_d0 = v20 + a0->mUnk_08->mUnk_08;
                 goto next;

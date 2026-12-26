@@ -29,80 +29,80 @@
 #include "code_02085554.h"
 #include "code_0208e2f0.h"
 
-const struct Unk02291ae4B data_ov004_022afdec = {
+const struct Unk02291ae4B gUsbScanParamTemplate = {
     {0, 0x3fff0400, 0xffff0000, 0xffffffff, 0x200002, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0}};
 
-struct UsbScan *data_ov004_022f1a98;
+struct UsbScan *gUsbScan;
 
-BOOL func_ov004_02291ae4(void (*a0)(u32)) {
+BOOL InitUsbScan(void (*a0)(u32)) {
     OSOwnerInfo b0;
 
-    data_ov004_022f1a98 = (struct UsbScan *) func_ov004_022975e8(0x1ba0, 0x20);
-    data_ov004_022f1a98->mResultCallback = a0;
-    data_ov004_022f1a98->mStartTick = OS_GetTick();
-    if (func_02085854(*(struct UsbScan *volatile *) &data_ov004_022f1a98, (s32(*)(...)) func_ov004_02291d98, 3) == 2) {
+    gUsbScan = (struct UsbScan *) AllocZeroedExpHeapBlock(0x1ba0, 0x20);
+    gUsbScan->mResultCallback = a0;
+    gUsbScan->mStartTick = OS_GetTick();
+    if (WM_Initialize(*(struct UsbScan *volatile *) &gUsbScan, (s32(*)(...)) UsbScanCallback, 3) == 2) {
         do {
-            WM_ReadStatus(&data_ov004_022f1a98->mWmStatus);
-        } while (data_ov004_022f1a98->mWmStatus != 2);
-        *(struct Unk02291ae4B *) ((u8 *) data_ov004_022f1a98 + 0x1374) = data_ov004_022afdec;
-        data_ov004_022f1a98->mScanParam.mScanBuf = data_ov004_022f1a98->mScanBuf;
-        data_ov004_022f1a98->mScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
+            WM_ReadStatus(&gUsbScan->mWmStatus);
+        } while (gUsbScan->mWmStatus != 2);
+        *(struct Unk02291ae4B *) ((u8 *) gUsbScan + 0x1374) = gUsbScanParamTemplate;
+        gUsbScan->mScanParam.mScanBuf = gUsbScan->mScanBuf;
+        gUsbScan->mScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
         OS_GetOwnerInfo(&b0);
-        MI_CpuCopy8(data_ov004_022afde0, data_ov004_022f1a98->mScanParam.mSsid, 8);
-        data_ov004_022f1a98->mScanParam.mSsid[9] = 1;
-        MI_CpuCopy8(b0.nickName, &data_ov004_022f1a98->mScanParam.mSsid[12], b0.nickNameLength << 1);
-        if (func_ov004_02291c68()) {
-            data_ov004_022f1a98->mReportTask = func_ov004_022988b4(0, func_ov004_0229208c, NULL, 0x78);
+        MI_CpuCopy8(gUsbSsidPrefix, gUsbScan->mScanParam.mSsid, 8);
+        gUsbScan->mScanParam.mSsid[9] = 1;
+        MI_CpuCopy8(b0.nickName, &gUsbScan->mScanParam.mSsid[12], b0.nickNameLength << 1);
+        if (StartUsbScan()) {
+            gUsbScan->mReportTask = AddTask(0, AdvanceUsbScanReport, NULL, 0x78);
             return 1;
         }
     }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1a98);
+    FreeExpHeapBlockAndClearPointer(&gUsbScan);
     return 0;
 }
 
-s32 func_ov004_02291c68(void) {
-    return func_02085c18((WirelessMessageCallback) func_ov004_02291d98, &data_ov004_022f1a98->mScanParam) == 2;
+s32 StartUsbScan(void) {
+    return WM_StartScanEx((WirelessMessageCallback) UsbScanCallback, &gUsbScan->mScanParam) == 2;
 }
 
-BOOL func_ov004_02291c9c(void) {
+BOOL ReleaseUsbScan(void) {
     TaskEntry *v1;
     struct UsbScan *v2;
 
-    data_ov004_022f1a98->mReleaseProgress = 1;
-    WM_ReadStatus(&data_ov004_022f1a98->mWmStatus);
-    if (data_ov004_022f1a98->mWmStatus != 2) {
-        if (WM_Reset((WMCallback) func_ov004_02291d98) != 2) {
+    gUsbScan->mReleaseProgress = 1;
+    WM_ReadStatus(&gUsbScan->mWmStatus);
+    if (gUsbScan->mWmStatus != 2) {
+        if (WM_Reset((WMCallback) UsbScanCallback) != 2) {
             return 0;
         }
         do {
-            WM_ReadStatus(&data_ov004_022f1a98->mWmStatus);
-        } while (data_ov004_022f1a98->mWmStatus != 2);
+            WM_ReadStatus(&gUsbScan->mWmStatus);
+        } while (gUsbScan->mWmStatus != 2);
     }
-    if (WM_End((WMCallback) func_ov004_02291d98) != 2) {
+    if (WM_End((WMCallback) UsbScanCallback) != 2) {
         return 0;
     }
-    v1 = data_ov004_022f1a98->mReportTask;
+    v1 = gUsbScan->mReportTask;
     if (v1 != 0) {
-        func_ov004_0229897c(0, v1);
+        RemoveTaskEntryWrapper(0, v1);
     }
-    v2 = data_ov004_022f1a98;
+    v2 = gUsbScan;
     while (v2->mReleaseProgress != 2) {
     }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1a98);
+    FreeExpHeapBlockAndClearPointer(&gUsbScan);
     return 1;
 }
 
 void SetUsbScanCallback(void (*a0)(u32)) {
-    data_ov004_022f1a98->mResultCallback = a0;
+    gUsbScan->mResultCallback = a0;
 }
 
-void func_ov004_02291d98(struct Unkov004_02291d98Z *a0) {
+void UsbScanCallback(struct Unkov004_02291d98Z *a0) {
     struct UsbScan *v1;
 
     if (a0->mErrcode != 0) {
         return;
     }
-    v1 = data_ov004_022f1a98;
+    v1 = gUsbScan;
     if (v1->mReleaseProgress != 0) {
         if (a0->mUnk_00 == 2) {
             v1->mReleaseProgress = 2;
@@ -115,24 +115,24 @@ void func_ov004_02291d98(struct Unkov004_02291d98Z *a0) {
     switch (a0->mState) {
         case 5:
             if (v1->mScanTimeUp != 0) {
-                func_ov004_02291f80(a0);
+                CheckUsbScanEntries(a0);
             } else {
-                func_ov004_02291e28(a0);
+                StoreUsbScanEntries(a0);
             }
-            func_ov004_02291c68();
+            StartUsbScan();
             return;
         case 4:
-            func_ov004_02291c68();
+            StartUsbScan();
             return;
         default:
-            func_020793c0();
+            OS_Terminate();
             return;
     }
 }
 
-const u8 data_ov004_022afdd8[6] = {0};
+const u8 gUsbScanEmptyBssid[6] = {0};
 
-void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
+void StoreUsbScanEntries(struct Unkov004_02291d98Z *a0) {
     UsbScan *v1;
     WMBssDesc *v2;
     s32 i;
@@ -141,8 +141,8 @@ void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
     for (i = 0; i < a0->mBssDescCount; i++) {
         v2 = a0->mBssDesc[i];
         DC_InvalidateRange(v2, 0xc0);
-        if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0) {
-            v1 = data_ov004_022f1a98;
+        if (memcmp(v2->mSsid, gUsbSsidPrefix, 8) == 0) {
+            v1 = gUsbScan;
             for (j = 0; j < 16; j++) {
                 if (memcmp(v2->mBssid, v1->mEntries[j].mBssid, 6) == 0) {
                     if (v1->mEntries[j].mFlag == 0 && (v2->mSsid[9] & 1)) {
@@ -155,9 +155,9 @@ void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
                 }
             }
             for (j = 0; j < 16; j++) {
-                if (memcmp(v1->mEntries[j].mBssid, data_ov004_022afdd8, 6) == 0) {
+                if (memcmp(v1->mEntries[j].mBssid, gUsbScanEmptyBssid, 6) == 0) {
                     MI_CpuCopy8(v2->mBssid, v1->mEntries[j].mBssid, 6);
-                    data_ov004_022f1a98->mEntries[j].mFlag = (v2->mSsid[9] & 1) ? 1 : 0;
+                    gUsbScan->mEntries[j].mFlag = (v2->mSsid[9] & 1) ? 1 : 0;
                     break;
                 }
             }
@@ -166,7 +166,7 @@ void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
     }
 }
 
-void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
+void CheckUsbScanEntries(struct Unkov004_02291d98Z *a0) {
     UsbScan *v1;
     WMBssDesc *v2;
     s32 i;
@@ -174,7 +174,7 @@ void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
     s32 j;
     UsbScan *v4;
 
-    v1 = data_ov004_022f1a98;
+    v1 = gUsbScan;
     if (v1->mPendingResult != 0) {
         if (v1->mResultCallback) {
             v1->mResultCallback(v1->mPendingResult);
@@ -185,10 +185,10 @@ void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
     v3 = a0->mBssDescCount;
     i = 0;
     if (v3 > 0) {
-        v4 = v1 = data_ov004_022f1a98;
+        v4 = v1 = gUsbScan;
         do {
             v2 = a0->mBssDesc[i];
-            if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0 && (v2->mSsid[9] & 1)) {
+            if (memcmp(v2->mSsid, gUsbSsidPrefix, 8) == 0 && (v2->mSsid[9] & 1)) {
                 for (j = 0; j < 16; j++) {
                     if (memcmp(v2->mBssid, v4->mEntries[j].mBssid, 6) == 0) {
                         if (v4->mEntries[j].mFlag != 0) {
@@ -208,7 +208,7 @@ void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
     }
 }
 
-void func_ov004_0229208c(TaskEntry *a0, void *a1) {
+void AdvanceUsbScanReport(TaskEntry *a0, void *a1) {
     UsbScan *v1;
     OSTick v2;
     s32 i;
@@ -216,14 +216,14 @@ void func_ov004_0229208c(TaskEntry *a0, void *a1) {
     s32 v4;
 
     v2 = OS_GetTick();
-    v1 = data_ov004_022f1a98;
+    v1 = gUsbScan;
     if (v2 < v1->mStartTick + 0x17f898) {
         return;
     }
     v4 = 0;
     v3 = 0;
     for (i = 0; i < 16; i++) {
-        if (memcmp(v1->mEntries[i].mBssid, data_ov004_022afdd8, 6) != 0) {
+        if (memcmp(v1->mEntries[i].mBssid, gUsbScanEmptyBssid, 6) != 0) {
             if (v1->mEntries[i].mFlag != 0) {
                 v3 = 1;
             } else {
@@ -244,9 +244,9 @@ void func_ov004_0229208c(TaskEntry *a0, void *a1) {
             v1->mResultCallback(0);
         }
     }
-    data_ov004_022f1a98->mReportTask = 0;
-    data_ov004_022f1a98->mScanTimeUp = 1;
-    func_ov004_0229895c(0, a0);
+    gUsbScan->mReportTask = 0;
+    gUsbScan->mScanTimeUp = 1;
+    RequestTaskRemoval(0, a0);
 }
 
-const char data_ov004_022afde0[] = "NWCUSBAP";
+const char gUsbSsidPrefix[] = "NWCUSBAP";

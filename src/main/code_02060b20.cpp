@@ -180,7 +180,7 @@ void func_020612e8(u8 *a0) {
     func_02009e34(&b32);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e64(&b32, 4);
     b4.func_02009e6c_inline();

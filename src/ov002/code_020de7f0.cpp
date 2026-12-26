@@ -295,7 +295,7 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
             pos.mUnk_00 = mUnk_7ac->func_v11()->mUnk_00 + x;
             s32 base = mUnk_7ac->mUnk_f0.mUnk_04 + mUnk_7ac->mUnk_f0.mUnk_08;
             pos.mUnk_04 = mUnk_7ac->func_v11()->mUnk_04 - base + y;
-            pos.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, 0xc) - 6) << 0xc;
+            pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
             func_ov002_020df30c(this, sub[i].mUnk_00, pos, 0);
         }
         mask <<= 1;
@@ -312,7 +312,7 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
     pos.mUnk_00 = mUnk_7ac->func_v11()->mUnk_00 + x;
     s32 base = mUnk_7ac->mUnk_f0.mUnk_04 + mUnk_7ac->mUnk_f0.mUnk_08;
     pos.mUnk_04 = mUnk_7ac->func_v11()->mUnk_04 - base + y;
-    pos.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, 0xc) - 6) << 0xc;
+    pos.mUnk_00 += (MATH_Rand16_i(&gRandContext, 0xc) - 6) << 0xc;
     mUnk_350.mUnk_160.mUnk_bc = pos.mUnk_00;
     mUnk_350.mUnk_160.mUnk_c0 = pos.mUnk_04;
 }

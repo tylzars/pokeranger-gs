@@ -13,17 +13,17 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-void func_ov004_0228e9b0(void) {
-    data_ov004_022f1a68 = 0;
-    func_ov004_0228e9f0();
+void SetupUsbNext(void) {
+    gUsbNextFrames = 0;
+    LoadUsbNextFileAndSetBgCnt();
     LoadHlScr(8);
-    func_ov004_0227dc5c(0x29);
+    PrintMessage(0x29);
     StartSoundSeq(0x10);
-    func_ov004_02281b5c(func_ov004_0228ea70);
+    SetUpdateFunction(StartUsbNextFadeIn);
 }
 
-void func_ov004_0228e9f0(void) {
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+void LoadUsbNextFileAndSetBgCnt(void) {
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -31,63 +31,63 @@ void func_ov004_0228e9f0(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_0228ea70(void) {
+void StartUsbNextFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_0228eaa4);
+    SetUpdateFunction(UpdateUsbNextFadeIn);
 }
 
-void func_ov004_0228eaa4(void) {
+void UpdateUsbNextFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228eac8);
+    SetUpdateFunction(UpdateUsbNext);
 }
 
-void func_ov004_0228eac8(void) {
-    func_ov004_0228eb88();
-    func_ov004_0228ead8();
+void UpdateUsbNext(void) {
+    UpdateUsbNextFrames();
+    UpdateUsbNextNop();
 }
 
-void func_ov004_0228ead8(void) {}
+void UpdateUsbNextNop(void) {}
 
-void func_ov004_0228eadc(void) {
+void StartUsbNextFadeOut(void) {
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c(UpdateUsbNextRelease);
+    SetUpdateFunction(UpdateUsbNextRelease);
 }
 
-u8 data_ov004_022f1a68;
+u8 gUsbNextFrames;
 
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281ba8(u32 third, u32 fourth);
-void func_ov004_02281b6c(u32 first, u32 second);
-void func_ov004_0228e75c(void);
+void SetSecondaryMenuPair(u32 third, u32 fourth);
+void SetPrimaryMenuPair(u32 first, u32 second);
+void SetupConnectMessage(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_02296e60(u32 index);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 
 void UpdateUsbNextRelease(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
     if ((fadeSlotBusy == 0) && (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(0), fadeSlotBusy == 0)) {
-        func_ov004_02296e60(0);
+        ReleaseBgTextCanvasOfScreen(0);
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
-        func_ov004_02281b6c(0, 0);
-        func_ov004_02281ba8(0, 2);
-        func_ov004_02281b5c(func_ov004_0228e75c);
+        SetPrimaryMenuPair(0, 0);
+        SetSecondaryMenuPair(0, 2);
+        SetUpdateFunction(SetupConnectMessage);
     }
 }
 
-void func_ov004_0228eb88(void) {
+void UpdateUsbNextFrames(void) {
     s32 v1;
 
-    v1 = data_ov004_022f1a68 + 1;
-    data_ov004_022f1a68 = v1;
+    v1 = gUsbNextFrames + 1;
+    gUsbNextFrames = v1;
     if ((u32) (v1 & 0xff) < 0x78) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228eadc);
+    SetUpdateFunction(StartUsbNextFadeOut);
 }

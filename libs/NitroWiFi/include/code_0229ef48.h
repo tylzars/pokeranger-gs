@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0229ef48(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
+s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
 
 #ifdef __cplusplus
 }

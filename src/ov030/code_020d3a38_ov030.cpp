@@ -77,7 +77,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             a0->func_v16();
             a0->func_v17();
             GX_SetVisiblePlane(0x7);
-            func_020741e4();
+            GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(8);
             a0->mUnk_08 |= 1;
             a0->mUnk_04 = 7;
@@ -87,7 +87,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             if (v6 != 0) {
                 return;
             }
-            func_02073f6c(8);
+            GX_SetBankForSubOBJ(8);
             v7 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 1);
             v7->func_v7();
             ((CSignMemoInputState *) a0)->func_v14();
@@ -118,8 +118,8 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             if (v10 != 0) {
                 return;
             }
-            v11 = data_020aa19c.func_02001d9c();
-            v12 = data_020aa0f4.func_0200148c();
+            v11 = gGameData.func_02001d9c();
+            v12 = gChapterProgress.func_0200148c();
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
                 return;
             }
@@ -209,9 +209,9 @@ CSignMemoNewState::~CSignMemoNewState() {}
 CSignMemoOverwriteState::CSignMemoOverwriteState() {}
 
 void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
-    func_020741d0();
-    func_020741e4();
-    func_02073f6c(8);
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_SetBankForSubOBJ(8);
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
@@ -245,7 +245,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             func_v16();
             func_v17();
             GX_SetVisiblePlane(0x7);
-            func_020741d0();
+            GX_ResetBankForSubBG();
             GX_SetBankForLCDC(4);
             mUnk_08 |= 1;
             mUnk_04 = 7;

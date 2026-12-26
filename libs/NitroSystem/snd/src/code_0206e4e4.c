@@ -3,7 +3,7 @@
 #include "code_02068b4c.h"
 #include "code_0206e778.h"
 
-s32 func_0206e4e4(NNSSndHeap *a0) {
+s32 NNS_SndHeapClear(NNSSndHeap *a0) {
     s32 (*v4)(...);
     NNSSndHeapSection *v2;
     s32 v1;

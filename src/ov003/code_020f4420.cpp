@@ -241,7 +241,7 @@ s32 UnkStruct_020edb9cB::func_ov003_020f492c() {
 }
 
 s32 func_ov003_020f4940(s32 a0) {
-    func_0200119c((void *) a0);
+    FreeObject((void *) a0);
     return a0;
 }
 
@@ -473,7 +473,7 @@ s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2
     s32 h = (0xc0 - v5) << 0xc;
     if (Unkov003_020f4d64InRectRef(a1->mUnk_00, a1->mUnk_04, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (v11 = 0; v11 < 4; v11++) {
-            v13 = MATH_Rand16_i(&data_020c20bc, 0) >> 4 << 1;
+            v13 = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
             v14 = FX_SinCosTable_[v13 + 1];
             v15 = FX_SinCosTable_[v13];
             v16 = a1->mUnk_00 + (s32) (((s64) v14 * v1 + 0x800) >> 12);
@@ -486,8 +486,8 @@ s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2
         }
     } else {
         for (v21 = 0; v21 < 4; v21++) {
-            s32 tx = MATH_Rand16_i(&data_020c20bc, 0x80) + 0x40;
-            s32 ty = MATH_Rand16_i(&data_020c20bc, 0x40) + 0x40;
+            s32 tx = MATH_Rand16_i(&gRandContext, 0x80) + 0x40;
+            s32 ty = MATH_Rand16_i(&gRandContext, 0x40) + 0x40;
             v26 = FX_Atan2Idx((ty << 0xc) - a1->mUnk_04, (tx << 0xc) - a1->mUnk_00) >> 4 << 1;
             v27 = FX_SinCosTable_[v26 + 1];
             v28 = FX_SinCosTable_[v26];

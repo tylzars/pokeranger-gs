@@ -1,7 +1,7 @@
 #include "types.h"
 #include "code_02072fbc.h"
 
-void func_02072fbc(void) {}
+void NopSystemInit(void) {}
 
 s32 func_02072fc0(s32 a0, s32 a1) {
     s32 v1;

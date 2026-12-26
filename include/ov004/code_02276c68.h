@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 struct ValueRecordsRequest;
-s32 func_ov004_02276c68(struct ValueRecordsRequest *a0);
+s32 RunValueRecordsRequestSteps(struct ValueRecordsRequest *a0);
 
 #ifdef __cplusplus
 }

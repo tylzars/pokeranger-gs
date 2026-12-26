@@ -24,11 +24,11 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-const char data_ov004_022afef4[4] = "dwc";
+const char gDwcArchiveName[4] = "dwc";
 
 DwcArchive *gDwcArchive;
 
-void func_ov004_022959c0(void) {
+void InitDwcArchive(void) {
     FSFile v6;
     char v1[0x80];
     u32 v2[2];
@@ -36,38 +36,38 @@ void func_ov004_022959c0(void) {
     u32 v4;
     u32 v5;
 
-    gDwcArchive = (DwcArchive *) func_ov004_022975e8(sizeof(DwcArchive), 4);
+    gDwcArchive = (DwcArchive *) AllocZeroedExpHeapBlock(sizeof(DwcArchive), 4);
     FS_InitFile(&v6);
     if (FS_OpenFile(&v6, "rom:/dwc/utility.bin") == 0) {
-        func_020793c0();
+        OS_Terminate();
     }
     gDwcArchive->mLockId = OS_GetLockID();
     v4 = v6.mProp.w.mUnk_04;
-    func_0207d6e4(&v6, v2, sizeof(v2));
-    func_0207d6e4(&v6, v3, sizeof(v3));
+    FS_ReadFile(&v6, v2, sizeof(v2));
+    FS_ReadFile(&v6, v3, sizeof(v3));
     FS_CloseFile(&v6);
     FS_InitArchive(&gDwcArchive->mArchive);
-    if (FS_RegisterArchiveName(&gDwcArchive->mArchive, data_ov004_022afef4, 3) == 0) {
-        func_020793c0();
+    if (FS_RegisterArchiveName(&gDwcArchive->mArchive, gDwcArchiveName, 3) == 0) {
+        OS_Terminate();
     }
-    FS_SetArchiveProc(&gDwcArchive->mArchive, func_ov004_02295bfc, 0x602);
+    FS_SetArchiveProc(&gDwcArchive->mArchive, DwcArchiveProc, 0x602);
     if (FS_LoadArchive(&gDwcArchive->mArchive, (u8 *) v4, v3[0], v3[1], v2[0], v2[1], DwcArchiveReadCallback,
-                       func_ov004_02295cb0) == 0) {
-        func_020793c0();
+                       DwcArchiveWriteCallback) == 0) {
+        OS_Terminate();
     }
-    v5 = func_0207cee0(&gDwcArchive->mArchive, NULL, 0);
-    gDwcArchive->mTables = func_ov004_022975e8(v5, 4);
-    func_0207cee0(&gDwcArchive->mArchive, gDwcArchive->mTables, v5);
+    v5 = FS_LoadArchiveTables(&gDwcArchive->mArchive, NULL, 0);
+    gDwcArchive->mTables = AllocZeroedExpHeapBlock(v5, 4);
+    FS_LoadArchiveTables(&gDwcArchive->mArchive, gDwcArchive->mTables, v5);
     gDwcArchive->mStack = CreateFilledPointerStack(0x20, gDwcArchive->mStackStorage, 4);
-    OS_SPrintf(v1, "%s:/", data_ov004_022afef4);
+    OS_SPrintf(v1, "%s:/", gDwcArchiveName);
     FS_ChangeDir(v1);
 }
 
 void ReleaseDwcArchive(void) {
     FS_ChangeDir("rom:/");
-    func_0207d004(&gDwcArchive->mArchive);
+    FS_UnloadArchiveTables(&gDwcArchive->mArchive);
     FS_UnloadArchive(&gDwcArchive->mArchive);
-    func_0207cd2c(&gDwcArchive->mArchive);
+    FS_ReleaseArchiveName(&gDwcArchive->mArchive);
     func_02076e84(gDwcArchive->mLockId);
     gDwcArchive->mLockId = 0;
     FreeExpHeapBlockAndClearPointer(&gDwcArchive->mTables);
@@ -75,7 +75,7 @@ void ReleaseDwcArchive(void) {
     FreeExpHeapBlockAndClearPointer(&gDwcArchive);
 }
 
-FSResult func_ov004_02295bfc(FSFile *a0, FSCommandType a1) {
+FSResult DwcArchiveProc(FSFile *a0, FSCommandType a1) {
     switch (a1) {
         case 9:
             CARD_LockRom(gDwcArchive->mLockId);
@@ -90,32 +90,32 @@ FSResult func_ov004_02295bfc(FSFile *a0, FSCommandType a1) {
     }
 }
 
-void func_ov004_02295ca0(void *arg);
+void DwcArchiveReadEndCallback(void *arg);
 
 s32 DwcArchiveReadCallback(FSArchive *archive, void *dst, u32 offset, u32 length) {
-    CARDi_ReadRom(0xffffffff, offset + (u32) archive->mBase, dst, length, func_ov004_02295ca0, archive, 1);
+    CARDi_ReadRom(0xffffffff, offset + (u32) archive->mBase, dst, length, DwcArchiveReadEndCallback, archive, 1);
     return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
 }
 
-void func_ov004_02295ca0(void *a0) {
+void DwcArchiveReadEndCallback(void *a0) {
     FS_NotifyArchiveAsyncEnd((FSArchive *) a0, 0);
 }
 
-FSResult func_ov004_02295cb0(FSArchive *a0, const void *a1, u32 a2, u32 a3) {
+FSResult DwcArchiveWriteCallback(FSArchive *a0, const void *a1, u32 a2, u32 a3) {
     return 1;
 }
 
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 OamEntry *GetOamBufferEntry(int screen, int index);
-void func_ov004_02297fa4(ListNode *list, void *node);
-void func_ov004_02297fb4(ListNode *list, void *node);
+void AddNodeToListBack(ListNode *list, void *node);
+void AddNodeToListFront(ListNode *list, void *node);
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
 extern OamRanges *gOamRanges;
 void PushPointerStack(PointerStack *stack, void *pointer);
 extern DwcArchive *gDwcArchive;
 void FreeExpHeapBlockAndClearPointer(void *storage);
 void *PopPointerStack(PointerStack *stack);
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     FSFile file;
@@ -126,7 +126,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     PopPointerStack(gDwcArchive->mStack);
     FS_InitFile(&file);
     if (FS_OpenFile(&file, path) == 0) {
-        func_020793c0();
+        OS_Terminate();
     }
     size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
     if (outSize != NULL) {
@@ -137,8 +137,8 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     } else {
         readAlignment = alignment;
     }
-    fileData = func_ov004_022975e8(size, readAlignment);
-    func_0207d6e4(&file, fileData, size);
+    fileData = AllocZeroedExpHeapBlock(size, readAlignment);
+    FS_ReadFile(&file, fileData, size);
     FS_CloseFile(&file);
     if (readAlignment > 0) {
         return fileData;
@@ -148,7 +148,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
         *outSize = size;
     }
     {
-        void *uncompressed = func_ov004_022975e8(size, alignment);
+        void *uncompressed = AllocZeroedExpHeapBlock(size, alignment);
 
         func_02079fa8(fileData, uncompressed);
         FreeExpHeapBlockAndClearPointer(&fileData);

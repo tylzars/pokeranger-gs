@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-extern struct DWCHttpParam data_ov004_022b01f8;
+extern struct DWCHttpParam gAuthHttpParam;
 extern char *data_ov004_022b06b4;
 extern char data_ov004_022b0710[];
 extern char data_ov004_022b072c[];
@@ -38,9 +38,9 @@ extern char data_ov004_022b085c[];
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 extern struct DWCHttpParam data_ov004_022ef3a0;
 extern struct AuthCreateParams data_ov004_022ef3bc;
-s32 func_ov004_02271ad4(struct Http *a0, char *a1, const void *a2, s32 a3);
+s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
 
-void func_ov004_02272790(void *a0);
+void DWCi_Netcheck_Thread(void *a0);
 
 #ifdef __cplusplus
 }

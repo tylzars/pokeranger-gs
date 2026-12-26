@@ -191,7 +191,7 @@ static inline BOOL func_ov003_020fb8a8_inline2(UnkStruct_0200ab40 *a0) {
 
 s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 a2, CCaptureCommandManage *a3,
                         Unkov003_020fb8a8B *a4) {
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     switch (a0->mUnk_04) {
         case 0:
             if (func_ov003_020fb8a8_inline(&a0->mUnk_1c) && func_ov003_020fb8a8_inline2(&a0->mUnk_1c)) {

@@ -10,7 +10,7 @@ struct Unk0206a524_2;
 extern "C" {
 #endif
 
-void func_0206a564(struct Unk0206a524_2 *a0, s32 a1);
+void NNSi_G2dSrtcInitControl(struct Unk0206a524_2 *a0, s32 a1);
 
 #ifdef __cplusplus
 }

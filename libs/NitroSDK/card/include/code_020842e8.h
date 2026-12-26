@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_020842e8(void);
-s32 func_020842f4(void);
+void CARD_WaitRomAsync(void);
+s32 CARDi_GetRomAccessor(void);
 
 #ifdef __cplusplus
 }

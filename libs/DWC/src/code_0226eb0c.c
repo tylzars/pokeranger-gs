@@ -3,7 +3,7 @@
 #include "code_0226ca7c.h"
 #include "code_0229ff38.h"
 
-s32 func_ov004_0226eb0c(s32 a0) {
+s32 ConvNetMask(s32 a0) {
     s32 v3;
     u32 v2;
     s32 v1;
@@ -20,7 +20,7 @@ s32 func_ov004_0226eb0c(s32 a0) {
     return (v2 << 0x18) & 0xff000000 | ((v2 << 8) & 0xff0000 | ((v2 >> 0x18) & 0xff | (v2 >> 8) & 0xff00));
 }
 
-void func_ov004_0226eb60(ACWORK *a0) {
+void CheckSetDNS(ACWORK *a0) {
     DWCMemPage *v1;
     s32 v2;
     u32 v3;

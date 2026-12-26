@@ -348,7 +348,7 @@ static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
 // non-matching: regs
 s32 CSkyMenuState::func_ov003_02109000() {
     s32 a = 0;
-    CTouchPanel *b = data_020aa19c.func_02001d9c();
+    CTouchPanel *b = gGameData.func_02001d9c();
 
     if (b->mUnk_0c != 0) {
         s16 e = 0x10;
@@ -366,7 +366,7 @@ s32 CSkyMenuState::func_ov003_02109000() {
             }
         }
     } else {
-        UnkStruct_020aa0f4 *f = data_020aa0f4.func_0200148c();
+        UnkStruct_020aa0f4 *f = gChapterProgress.func_0200148c();
 
         if (func_ov003_02109000_inline2(f->mUnk_06, 1)) {
             a = 1;

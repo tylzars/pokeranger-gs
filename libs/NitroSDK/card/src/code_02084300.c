@@ -3,9 +3,9 @@
 
 CardPullout data_020c8f00;
 
-void func_020793c0(void);
+void OS_Terminate(void);
 void CARD_TerminateForPulledOut(void);
-void func_0207b828(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
 void DC_FlushRange(const void *addr, u32 size);
 void OS_SpinWait(u32 n);
@@ -87,13 +87,13 @@ int CARDi_Request(CARDiCommon *common, u32 reqType, int tries) {
 
 // Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.
 void CARD_InitPulledOutCallback(void) {
-    func_0207b828();
+    PXI_Init();
     PXI_SetFifoRecvCallback(CARD_PULLOUT_PXI_TAG, CARDi_PulledOutCallback);
     data_020c8f00.callback = NULL;
 }
 
 // Tag 14 callback: the first pulled-out command sets the pulledOut flag, calls the user callback and ends the program
-// when there is none or it returns non-zero. Any other command ends in func_020793c0.
+// when there is none or it returns non-zero. Any other command ends in OS_Terminate.
 void CARDi_PulledOutCallback(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == CARD_PULLOUT_MESSAGE) {
         BOOL terminate;
@@ -110,6 +110,6 @@ void CARDi_PulledOutCallback(int tag, u32 data, BOOL err) {
         }
         CARD_TerminateForPulledOut();
     } else {
-        func_020793c0();
+        OS_Terminate();
     }
 }

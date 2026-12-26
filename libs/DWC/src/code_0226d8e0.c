@@ -11,7 +11,7 @@ struct Unkov004_0226d8e0 {
     /* 22 */ u8 mUnk_22;
 };
 
-s32 func_ov004_0226d8e0(struct Unkov004_0226d8e0 *a0) {
+s32 GetNotFoundInet(struct Unkov004_0226d8e0 *a0) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
     s32 v3;

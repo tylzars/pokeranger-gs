@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 func_0208bb94(MBiCacheList *a0, s32 a1, void *a2, u32 a3);
+s32 MBi_ReadFromCache(MBiCacheList *a0, s32 a1, void *a2, u32 a3);
 
 #ifdef __cplusplus
 }

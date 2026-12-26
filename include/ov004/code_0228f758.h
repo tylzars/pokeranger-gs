@@ -38,7 +38,7 @@ u8 GetScrollBarEvent(void);
 extern "C" {
 #endif
 
-void func_ov004_0228f894(s32 a0);
+void PlaceScrollBarWrapper(s32 a0);
 
 #ifdef __cplusplus
 }
@@ -79,7 +79,7 @@ void AdvanceScrollBar(TaskEntry *task, void *arg);
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afd4c[];
+extern const u8 gScrollBarLengths[];
 
 void AdvanceScrollBarDrag(void);
 

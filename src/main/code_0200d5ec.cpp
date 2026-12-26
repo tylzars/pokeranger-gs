@@ -67,11 +67,11 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     void *v4;
 
     OS_Init();
-    func_02072fbc();
+    NopSystemInit();
     OS_InitTick();
     FS_Init(3);
     RTC_Init();
-    func_0206512c();
+    InitRandom();
     v3 = 0x2d67901;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     v3 += (~(u32) func_02022be4 == func_ov000_020d058c((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x8c294;
@@ -85,14 +85,14 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     data_020aa0c8.func_02000ff0(0);
     data_020aa7a0.func_0200998c();
-    data_020aa2c4.func_02001e10();
-    func_02001e44((s32) &data_020aa2c4, (s32) func_0200de38);
+    gEventFlags.func_02001e10();
+    func_02001e44((s32) &gEventFlags, (s32) func_0200de38);
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
     func_0200b9f8(&data_020aa7d4[1], 1);
-    data_020aa19c.func_02001d10(1);
+    gGameData.func_02001d10(1);
     func_02021678((s32) &data_020b6160);
     mUnk_97f8 = 0;
     ((CBinaryFileLoadManage *) &mUnk_04)->func_02002218();

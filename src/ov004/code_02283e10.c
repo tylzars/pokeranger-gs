@@ -20,17 +20,17 @@
 #include "types.h"
 #include "code_020724c8.h"
 
-void func_ov004_02283e10(void) {
-    func_ov004_02283e48();
-    func_ov004_0227dc5c(0x1e);
-    func_ov004_0227d1c8(0);
-    func_ov004_0227e120(1);
+void SetupLinkMessage(void) {
+    LoadLinkMessageFileAndSetBgCnt();
+    PrintMessage(0x1e);
+    CreateAnimatedIcon(0);
+    CreateLinkLevel(1);
     StartSoundSeq(0xb);
-    func_ov004_02281b5c(func_ov004_02283ec8);
+    SetUpdateFunction(StartLinkMessageFadeIn);
 }
 
-void func_ov004_02283e48(void) {
-    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
+void LoadLinkMessageFileAndSetBgCnt(void) {
+    LoadFileToVram("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -38,54 +38,54 @@ void func_ov004_02283e48(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02283ec8(void) {
+void StartLinkMessageFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateLinkMessageFadeIn);
+    SetUpdateFunction(UpdateLinkMessageFadeIn);
 }
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void SetChildWaitCallback(void *callback);
 void LinkMessageResultCallback(int callbackResult);
-void func_ov004_02283f2c(void);
+void UpdateLinkMessage(void);
 
 void UpdateLinkMessageFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) == 0) {
         SetChildWaitCallback(LinkMessageResultCallback);
-        func_ov004_02281b5c(func_ov004_02283f2c);
+        SetUpdateFunction(UpdateLinkMessage);
     }
 }
 
-void func_ov004_02283f2c(void) {
-    func_ov004_02283f3c();
-    func_ov004_02283f40();
+void UpdateLinkMessage(void) {
+    UpdateLinkMessageInputNop();
+    UpdateLinkMessageNop();
 }
 
-void func_ov004_02283f3c(void) {}
+void UpdateLinkMessageInputNop(void) {}
 
-void func_ov004_02283f40(void) {}
+void UpdateLinkMessageNop(void) {}
 
-void func_ov004_02283f44(void) {
+void StartLinkMessageFadeOut(void) {
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateLinkMessageRelease));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateLinkMessageRelease));
 }
 
 void StopSoundSeq(void);
 void StartSoundSeq(u32 index);
-void func_ov004_02290b5c(void);
+void ResetApEntries(void);
 void SetChildWaitCallback(void *callback);
-void func_ov004_02283f44(void);
+void StartLinkMessageFadeOut(void);
 void StartChildWaitStop(void);
 u8 gLinkMessageResult;
 void ClearDispcntBits(int screen, u32 bits);
 void ReleaseAnimatedIcon(void);
-void func_ov004_022849f8(void);
+void SetupChildWaitMessage(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 BOOL IsChildWaitSessionReleased(void);
-void func_ov004_02281b6c(u32 first, u32 second);
-void func_ov004_02284088(void);
-void func_ov004_02284810(void);
-void func_ov004_02296e60(u32 index);
+void SetPrimaryMenuPair(u32 first, u32 second);
+void SetupLinkMessageNext(void);
+void SetupTimedMessage(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 void ReleaseLinkLevel(void);
 
 void UpdateLinkMessageRelease(void) {
@@ -94,24 +94,24 @@ void UpdateLinkMessageRelease(void) {
     if ((queryResult == 0) && (queryResult = IsChildWaitSessionReleased(), queryResult != 0)) {
         ReleaseLinkLevel();
         ReleaseAnimatedIcon();
-        func_ov004_02296e60(0);
+        ReleaseBgTextCanvasOfScreen(0);
         ClearDispcntBits(0, 0x15);
-        func_ov004_02281b6c(0, 1);
+        SetPrimaryMenuPair(0, 1);
         if (gLinkMessageResult == 0) {
-            func_ov004_02281b5c(func_ov004_022849f8);
+            SetUpdateFunction(SetupChildWaitMessage);
             return;
         }
         if (gLinkMessageResult == 2) {
-            func_ov004_02281b5c(func_ov004_02284810);
+            SetUpdateFunction(SetupTimedMessage);
             return;
         }
-        func_ov004_02281b5c(func_ov004_02284088);
+        SetUpdateFunction(SetupLinkMessageNext);
     }
 }
 
 void LinkMessageResultCallback(int callbackResult) {
     if (callbackResult == 2) {
-        func_ov004_02290b5c();
+        ResetApEntries();
         gLinkMessageResult = 1;
         StopSoundSeq();
         StartSoundSeq(0x10);
@@ -126,5 +126,5 @@ void LinkMessageResultCallback(int callbackResult) {
     }
     SetChildWaitCallback(NULL);
     StartChildWaitStop();
-    func_ov004_02281b5c(func_ov004_02283f44);
+    SetUpdateFunction(StartLinkMessageFadeOut);
 }

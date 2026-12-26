@@ -4,9 +4,9 @@
 #include "code_022a60e4.h"
 #include "tcp_ip_stack.h"
 
-s32 func_ov004_022a6084(u8 *a0, s32 a1, s32 a2);
+s32 FindOfferedValueInList(u8 *a0, s32 a1, s32 a2);
 
-void func_ov004_022a61bc(HttpsState *a0, u8 *a1) {
+void ParseOfferMessage(HttpsState *a0, u8 *a1) {
     u8 n;
     u16 v;
 
@@ -18,10 +18,10 @@ void func_ov004_022a61bc(HttpsState *a0, u8 *a1) {
             a0->mReusedEntry = 0;
         } else {
             MI_CpuCopy8(a1, a0->mDerivedBytes, 0x20);
-            func_ov004_022a5054((HttpsState *) a0);
+            ReuseHttpsEntryBySessionId((HttpsState *) a0);
         }
         a1 += n;
-        v = func_ov004_022a6084(a1 + 2, ((a1[0] << 8) + a1[1]) / 2, 2);
+        v = FindOfferedValueInList(a1 + 2, ((a1[0] << 8) + a1[1]) / 2, 2);
         a0->mCommonValue = v;
         if (v != 0) {
             a0->mSetupState = 1;

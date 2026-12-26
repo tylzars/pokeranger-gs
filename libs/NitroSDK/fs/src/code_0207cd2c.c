@@ -3,7 +3,7 @@
 
 extern UnkStruct_020c84e8 arc_list;
 
-void func_0207cd2c(FSArchive *a0) {
+void FS_ReleaseArchiveName(FSArchive *a0) {
     s32 v1;
     FSArchive *v2;
     FSArchive *v3;

@@ -143,7 +143,7 @@ s32 CPokemonSkill::func_02053fac() {
 
 class ScriptRunner;
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 s32 CPokemonSkill::func_v11(s32 a1) {
     s32 v1;
@@ -151,7 +151,7 @@ s32 CPokemonSkill::func_v11(s32 a1) {
     if (mUnk_90 == 0) {
         return 0;
     }
-    if (func_02065a80(mUnk_94, 0xfffff) == 2) {
+    if (ExecInstructions(mUnk_94, 0xfffff) == 2) {
         v1 = 0;
         mUnk_85 = v1;
     } else {
@@ -514,14 +514,14 @@ void CPokemonSkill::func_v9() {
     if ((mUnk_17 & 8) != 0) {
         ((UnkStruct_020b617c *) v1)->func_020220ac(mUnk_180->mUnk_0e, 0);
     }
-    ((ScriptRunner *) mUnk_94)->func_02065970();
+    ((ScriptRunner *) mUnk_94)->Reset();
     mUnk_85 = 0;
     mUnk_1c = 0;
     mUnk_0f = 0;
 }
 
 void func_02054620(struct Unk02054620 *a0) {
-    ((ScriptRunner *) a0->mUnk_94)->func_02065970();
+    ((ScriptRunner *) a0->mUnk_94)->Reset();
     a0->mUnk_85 = 0;
     a0->mUnk_1c = 0;
 }
@@ -555,9 +555,9 @@ extern u8 data_020a8688[];
 void CPokemonSkill::func_020546c4() {
     u8 *d = data_020a8688;
 
-    ((ScriptRunner *) mUnk_94)->func_02065970();
+    ((ScriptRunner *) mUnk_94)->Reset();
     *--mUnk_98 = this;
-    func_020667e0(mUnk_94, mUnk_90, d);
+    StartNamedFunction(mUnk_94, mUnk_90, d);
     mUnk_85 = 1;
 }
 #pragma opt_propagation reset

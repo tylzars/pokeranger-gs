@@ -153,7 +153,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     s32 v1;
 
-    return func_0206ac44(func_02008fb8(&data_020aa750, mUnk_220), (v1 = mUnk_230), a1, 0);
+    return NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
 s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020291bcB *a2) {
@@ -396,9 +396,9 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
                     ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
                     func_02065940((Unk02065940 *) mUnk_2c, (u8 *) mUnk_50, 0x80);
-                    func_020667e0((void *) mUnk_2c,
-                                  (Unk02021700B *) ((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0))),
-                                  (void *) mUnk_254);
+                    StartNamedFunction((void *) mUnk_2c,
+                                       (Unk02021700B *) ((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0))),
+                                       (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -407,7 +407,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
                 break;
             }
         case 3:
-            v2 = ((ScriptRunner *) mUnk_2c)->func_02065a80(0xfffff);
+            v2 = ((ScriptRunner *) mUnk_2c)->ExecInstructions(0xfffff);
             mUnk_250 = v2;
             if (v2 == 2) {
                 mUnk_14 = 2;

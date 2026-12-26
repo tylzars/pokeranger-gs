@@ -1,7 +1,7 @@
 #include "code_0206e444.h"
 
-s32 func_0206e4e4(NNSSndHeap *a0);
-void func_02068b40(NNSFndHeapHandle a0);
+s32 NNS_SndHeapClear(NNSSndHeap *a0);
+void NNS_FndDestroyFrmHeap(NNSFndHeapHandle a0);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
 
@@ -39,11 +39,11 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     if (InitHeap(heap, handle) != 0) {
         return heap;
     }
-    func_02068b40(handle);
+    NNS_FndDestroyFrmHeap(handle);
     return 0;
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {
-    func_0206e4e4(heap);
-    func_02068b40(heap->mHandle);
+    NNS_SndHeapClear(heap);
+    NNS_FndDestroyFrmHeap(heap->mHandle);
 }

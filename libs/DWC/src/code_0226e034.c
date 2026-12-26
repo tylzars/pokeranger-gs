@@ -1,15 +1,15 @@
 #include "code_0226e034.h"
 #include "code_02078944.h"
 
-void *func_ov004_0226c8c8(u32 name);
+void *DWCi_AC_GetMemPtr(u32 name);
 extern const u8 WCM_Bssid_Any[];
 extern const u8 WCM_Essid_Any[];
 void ScanStart(const u8 *bssid, const u8 *essid, s32 channel, u32 mode);
 
-void func_ov004_0226e034(u32 phase) {
+void DWCi_AC_SearchReStart(u32 phase) {
     ACWORK *v1;
 
-    v1 = func_ov004_0226c8c8(AC_MEM_WORK);
+    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
     switch (phase) {
         case AC_PHASE_SEARCH_AROUND:
             v1->mTimeOut = OS_GetTick();

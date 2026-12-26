@@ -73,7 +73,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
     if (func_ov003_0210e3a4_inline(b, 0x18) == TRUE && func_ov003_0210e3a4_inline(b, 0x20) == TRUE) {
         if (mUnk_10 == 1) {
             mUnk_10 = 0;
-            if (func_0206cc18(0, 0x1c7) == 0) {
+            if (CountSeqArcPlayers(0, 0x1c7) == 0) {
                 data_020b617c.func_0202208c(0x1c7);
             }
         }

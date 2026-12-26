@@ -6,7 +6,7 @@
 #include "code_020689cc.h"
 
 static inline void func_02056940_inline(s32 a, void *b, u32 c) {
-    func_02079c2c(a, b, c);
+    MIi_CpuClear32(a, b, c);
 }
 
 #ifdef __cplusplus

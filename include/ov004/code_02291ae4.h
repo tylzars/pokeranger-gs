@@ -51,15 +51,15 @@ typedef struct Unkov004_02291d98Z {
 extern "C" {
 #endif
 
-extern const char data_ov004_022afde0[];
-extern const struct Unk02291ae4B data_ov004_022afdec;
-extern struct UsbScan *data_ov004_022f1a98;
+extern const char gUsbSsidPrefix[];
+extern const struct Unk02291ae4B gUsbScanParamTemplate;
+extern struct UsbScan *gUsbScan;
 
-BOOL func_ov004_02291ae4(void (*a0)(u32));
-s32 func_ov004_02291c68(void);
-BOOL func_ov004_02291c9c(void);
+BOOL InitUsbScan(void (*a0)(u32));
+s32 StartUsbScan(void);
+BOOL ReleaseUsbScan(void);
 void SetUsbScanCallback(void (*a0)(u32));
-void func_ov004_02291d98(struct Unkov004_02291d98Z *a0);
+void UsbScanCallback(struct Unkov004_02291d98Z *a0);
 
 #ifdef __cplusplus
 }
@@ -76,19 +76,19 @@ struct ObjTextCanvas;
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afdd8[];
-extern const char data_ov004_022afde0[];
+extern const u8 gUsbScanEmptyBssid[];
+extern const char gUsbSsidPrefix[];
 extern u8 data_ov004_022afe30[];
-extern const u16 data_ov004_022afe3a[];
-extern const u8 data_ov004_022afe56[5][2];
-extern const u16 data_ov004_022afe74[][2];
-extern const u8 data_ov004_022afee4[];
-extern const u8 data_ov004_022afeec[];
+extern const u16 gMessageBoxWindowRect[];
+extern const u8 gMessageBoxButtonImageIds[5][2];
+extern const u16 gMessageBoxTextSizes[][2];
+extern const u8 gMessageBoxImageIds[];
+extern const u8 gMessageBoxButtonCounts[];
 
-void func_ov004_02291e28(struct Unkov004_02291d98Z *a0);
-void func_ov004_02291f80(struct Unkov004_02291d98Z *a0);
-void func_ov004_0229208c(TaskEntry *a0, void *a1);
-void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4);
+void StoreUsbScanEntries(struct Unkov004_02291d98Z *a0);
+void CheckUsbScanEntries(struct Unkov004_02291d98Z *a0);
+void AdvanceUsbScanReport(TaskEntry *a0, void *a1);
+void CreateMessageBox(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4);
 
 #ifdef __cplusplus
 }

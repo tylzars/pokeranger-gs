@@ -11,8 +11,8 @@ extern "C" {
 
 void func_ov004_02290e18(void);
 struct Unkov004_022f1998_3 *func_ov004_02290ee8(void);
-void func_ov004_02290f9c(TaskEntry *task, void *arg);
-void func_ov004_022910a4(TaskEntry *task, void *arg);
+void UpdateSound(TaskEntry *task, void *arg);
+void AdvanceMenuPairObjectSlideIn0(TaskEntry *task, void *arg);
 
 #ifdef __cplusplus
 }

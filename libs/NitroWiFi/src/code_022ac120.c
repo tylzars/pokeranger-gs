@@ -15,7 +15,7 @@ void WCM_ClearApList(void) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
         return;
@@ -32,7 +32,7 @@ u32 WCM_CountApList(void) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     count = 0;
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
@@ -50,7 +50,7 @@ u32 WCM_LockApList(u32 lock) {
     WCMWork *work;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     if (work == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
         return 0;
@@ -71,7 +71,7 @@ u8 *WCM_PointApList(u16 index) {
     WCMApList *apNode;
 
     savedInterrupts = OS_DisableInterrupts();
-    if (func_ov004_022aac50() == NULL) {
+    if (WCMi_GetSystemWork() == NULL) {
         OS_RestoreInterrupts(savedInterrupts);
         return NULL;
     }
@@ -88,11 +88,11 @@ void WCMi_EntryApList(WMBssDesc *bssDesc, u16 linkLevel) {
     WCMWork *work;
     WCMApList *entry;
 
-    work = (WCMWork *) func_ov004_022aac50();
+    work = (WCMWork *) WCMi_GetSystemWork();
     if (work != NULL && work->mApListLock == 0 && bssDesc->mGameInfoLength == 0) {
         entry = WcmSearchApList(bssDesc->mBssid);
         if (entry == NULL) {
-            entry = (WCMApList *) func_ov004_022ac32c();
+            entry = (WCMApList *) WcmAllocApList();
         }
         if (entry == NULL && work->mNbdMode == 1) {
             entry = WcmGetOldestApList();

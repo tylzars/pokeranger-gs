@@ -8,7 +8,7 @@ struct Unkov004_022ac4e4;
 extern "C" {
 #endif
 
-struct Unkov004_022ac4e4 *func_ov004_022ac32c(void);
+struct Unkov004_022ac4e4 *WcmAllocApList(void);
 
 #ifdef __cplusplus
 }

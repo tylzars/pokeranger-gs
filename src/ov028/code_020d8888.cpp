@@ -212,14 +212,14 @@ void CDemoSignState::func_v4() {
         return;
     }
     mUnk_a4c = 0;
-    func_02074124();
-    func_02073708(0x40);
-    func_02074180();
+    GX_ResetBankForOBJ();
+    GX_SetBankForOBJ(0x40);
+    GX_ResetBankForTex();
     GX_SetBankForTex(3);
-    func_020741d0();
-    func_020741e4();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetVisiblePlane(0x1);
     GXS_SetVisiblePlane(0x11);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -522,10 +522,10 @@ void CDemoMenuState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9248B *a1 = (Unkov028_020d9248B *) param_1;
     Unkov028_020d2c7c *v1;
 
-    func_02074180();
+    GX_ResetBankForTex();
     GX_SetBankForTex(1);
-    func_02074124();
-    func_02073708(2);
+    GX_ResetBankForOBJ();
+    GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);

@@ -3,13 +3,13 @@
 #include "code_0208e2f0.h"
 
 char gShopSsidPrefix[] = "NDWCSHAP";
-void func_ov004_0226ecc8(const u8 *ssid, u8 *decoded);
+void DecodeSsid(const u8 *ssid, u8 *decoded);
 void MakeShopWepKey(const u8 *decoded, u8 *wepKey);
 
 BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid) {
     int compare;
     u8 decoded[24];
-    func_ov004_0226ecc8(ssid, decoded);
+    DecodeSsid(ssid, decoded);
     compare = memcmp(decoded, gShopSsidPrefix, 8);
     if (compare == 0) {
         return 1;
@@ -19,13 +19,13 @@ BOOL DWCi_AC_CheckNintendoShopAP(const u8 *ssid) {
 
 void DWCi_AC_GetNintendoShopWepKey(const u8 *ssid, u8 *wepKey) {
     u8 decoded[24];
-    func_ov004_0226ecc8(ssid, decoded);
+    DecodeSsid(ssid, decoded);
     MakeShopWepKey(decoded, wepKey);
 }
 
 void DWCi_AC_GetPostalCode(const u8 *ssid, char *postalCode) {
     u8 decoded[24];
-    func_ov004_0226ecc8(ssid, decoded);
+    DecodeSsid(ssid, decoded);
     if (memcmp(decoded, gShopSsidPrefix, 8) == 0) {
         MI_CpuCopy8(decoded + 8, postalCode, 10);
     }

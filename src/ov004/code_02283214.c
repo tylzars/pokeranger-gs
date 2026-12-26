@@ -16,7 +16,7 @@
 #include "ov004/code_022971ac.h"
 #include "types.h"
 
-void func_ov004_02283214(void) {
+void UpdateYb5MultiNextPowerOff(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
@@ -27,16 +27,16 @@ void func_ov004_02283214(void) {
     PM_ForceToPowerOff();
 }
 
-void func_ov004_02283248(void) {
-    func_ov004_0228327c();
+void SetupJb5Info(void) {
+    LoadJb5InfoFileAndSetBgCnt();
     LoadHlScr(0x11);
-    func_ov004_0227da28(0x3a, -1, 0);
-    func_ov004_022832fc();
-    func_ov004_02281b5c(func_ov004_02283500);
+    ShowSubScreenMessage(0x3a, -1, 0);
+    PrintJb5Info();
+    SetUpdateFunction(StartJb5InfoFadeIn);
 }
 
-void func_ov004_0228327c(void) {
-    LoadFileToVram("char/jb5Info.nsc.l", (void *) func_02075928);
+void LoadJb5InfoFileAndSetBgCnt(void) {
+    LoadFileToVram("char/jb5Info.nsc.l", (void *) GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -56,7 +56,7 @@ typedef struct Unkov004_022832fcX {
     /* 08 */ s32 pad_08[3];
 } Unkov004_022832fcX;
 
-void func_ov004_022832fc(void) {
+void PrintJb5Info(void) {
     Unkov004_02296dfc *v1;
     s32 v2;
     s32 v3;
@@ -72,11 +72,11 @@ void func_ov004_022832fc(void) {
     u8 sp1a[20];
     u64 time;
 
-    v1 = (Unkov004_02296dfc *) func_ov004_02296bfc(0, 0);
+    v1 = (Unkov004_02296dfc *) InitBgTextCanvas(0, 0);
     OS_GetMacAddress(mac);
-    func_02076f0c(sp1a, 0x14, (u8 *) "%02X-%02X-%02X-%02X-%02X-%02X", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+    OS_SNPrintf(sp1a, 0x14, (u8 *) "%02X-%02X-%02X-%02X-%02X-%02X", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
-    func_ov004_0229701c(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    DrawCanvasTextRect(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
     time = sp68.mUnk_00;
     if (time != 0) {
@@ -87,113 +87,113 @@ void func_ov004_022832fc(void) {
             sp58.mUnk_00[2 - v6] = time % 10000;
             time /= 10000;
         }
-        func_02076f0c(sp1a, 0x14, (u8 *) "%04d-%04d-%04d-%04d", sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
-                      sp58.mUnk_0c);
+        OS_SNPrintf(sp1a, 0x14, (u8 *) "%04d-%04d-%04d-%04d", sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
+                    sp58.mUnk_0c);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     } else {
-        func_02076f0c(sp1a, 0x14, (u8 *) "-------------------", 0);
+        OS_SNPrintf(sp1a, 0x14, (u8 *) "-------------------", 0);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     }
-    func_ov004_0229701c(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
-    func_ov004_02297188((Unkov004_02296dfc *) v1);
+    DrawCanvasTextRect(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) v1);
 }
 
-void func_ov004_02283500(void) {
+void StartJb5InfoFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateJb5InfoFadeIn);
+    SetUpdateFunction(UpdateJb5InfoFadeIn);
 }
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0227dc24(u32 variant);
-void func_ov004_02283590(void);
+void CreateSlideButtonsForMenuPair(u32 variant);
+void UpdateJb5InfoButtonsIn(void);
 
 void UpdateJb5InfoFadeIn(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
     if ((fadeSlotBusy == 0) && (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(0), fadeSlotBusy == 0)) {
-        func_ov004_0227dc24(2);
-        func_ov004_02281b5c(func_ov004_02283590);
+        CreateSlideButtonsForMenuPair(2);
+        SetUpdateFunction(UpdateJb5InfoButtonsIn);
     }
 }
 
-void func_ov004_02283590(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateJb5InfoButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_022835b8));
+    EnableButtonTouch();
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateJb5Info));
 }
 
-void func_ov004_022835b8(void) {
-    func_ov004_022835ec(UpdateJb5InfoInput());
+void UpdateJb5Info(void) {
+    UpdateJb5InfoNop(UpdateJb5InfoInput());
     UpdateJb5InfoResult();
 }
 
-void func_ov004_0227d4dc(s32 result);
+void SetButtonResultIfNone(s32 result);
 BOOL AreKeysPressed(u32 keys);
 
 s32 UpdateJb5InfoInput(void) {
     int allKeysPressed;
     allKeysPressed = AreKeysPressed(2);
     if (allKeysPressed != 0) {
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
     }
 }
 
-s32 func_ov004_022835ec(s32 a0) {
+s32 UpdateJb5InfoNop(s32 a0) {
     return a0;
 }
 
-int func_ov004_0227d4c8(void);
+int GetButtonResult(void);
 void StartSoundSeq(u32 index);
-void func_ov004_02283618(void);
+void StartJb5InfoClose(void);
 
 void UpdateJb5InfoResult(void) {
     int buttonResult;
-    buttonResult = func_ov004_0227d4c8();
+    buttonResult = GetButtonResult();
     if (buttonResult == 0) {
         StartSoundSeq(7);
-        func_ov004_02281b5c(func_ov004_02283618);
+        SetUpdateFunction(StartJb5InfoClose);
     }
 }
 
-void func_ov004_02283618(void) {
-    func_ov004_0227d554();
+void StartJb5InfoClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02283638));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateJb5InfoFadeOut));
 }
 
-void func_ov004_02283638(void) {
+void UpdateJb5InfoFadeOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    func_ov004_0227d498();
+    StartSlideButtonsOut();
     StartBlendBrightnessFade(3, 1, 1, 8);
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateJb5InfoRelease));
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateJb5InfoRelease));
 }
 
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b6c(u32 first, u32 second);
-BOOL func_ov004_0227d510(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
+BOOL IsSlideButtonsNotSlidingOut(void);
 BOOL HideSubScreenMessage(void);
-void func_ov004_022836f8(void);
-void func_ov004_02296e60(u32 index);
+void SetupOptMenu(void);
+void ReleaseBgTextCanvasOfScreen(u32 index);
 
 void UpdateJb5InfoRelease(void) {
     int queryResult;
     queryResult = IsBlendBrightnessFadeSlotBusy(1);
     if (((queryResult == 0) && (queryResult = IsBlendBrightnessFadeSlotBusy(0), queryResult == 0)) &&
-        (queryResult = func_ov004_0227d510(), queryResult != 0)) {
-        func_ov004_02296e60(0);
+        (queryResult = IsSlideButtonsNotSlidingOut(), queryResult != 0)) {
+        ReleaseBgTextCanvasOfScreen(0);
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
-        func_ov004_02281b6c(0, 1);
-        func_ov004_02281b5c(func_ov004_022836f8);
+        SetPrimaryMenuPair(0, 1);
+        SetUpdateFunction(SetupOptMenu);
     }
 }

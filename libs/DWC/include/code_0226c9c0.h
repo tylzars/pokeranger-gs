@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0226c9c0(void);
-void func_ov004_0226c9d4(s32 a0);
+s32 DWCi_AC_GetError(void);
+void SetAcHoldApType(s32 a0);
 
 #ifdef __cplusplus
 }

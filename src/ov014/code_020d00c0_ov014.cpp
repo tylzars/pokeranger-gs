@@ -20,7 +20,7 @@ void CMissionScene::LoadResource() {}
 void CMissionScene::ReleaseResource() {}
 
 s32 CMissionScene::func_v2() {
-    return (u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0 ? 1 : -2;
+    return (u16) (gChapterProgress.func_0200148c()->mUnk_06 & 2) != 0 ? 1 : -2;
 }
 
 void CMissionScene::func_v3() {}

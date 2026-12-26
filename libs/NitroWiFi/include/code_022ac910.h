@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_ov004_022ac910(s32 a0);
+void WcmCpsifKACallback(s32 a0);
 
 #ifdef __cplusplus
 }

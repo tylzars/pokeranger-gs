@@ -20,9 +20,9 @@ s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, void *buffer, s32 length, u16
         inPipe->mNoConsume = 1;
     }
     if (socket->mFlagMode == SOCKET_MODE_DATAGRAM_RECEIVE) {
-        result = func_ov004_0229ea30(socket, buffer, length, remotePort, remoteIp, isBlocking);
+        result = SOCLi_ReadUdpBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
     } else {
-        result = func_ov004_0229e60c(socket, buffer, length, remotePort, remoteIp, isBlocking);
+        result = SOCLi_ReadBuffer(socket, buffer, length, remotePort, remoteIp, isBlocking);
         if (result >= 0) {
             SOCLi_ConsumeBuffer(socket);
         }

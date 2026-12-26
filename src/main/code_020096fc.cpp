@@ -85,26 +85,26 @@ void func_020098e8(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_0200990c(void *a0, s32 a1, s32 a2) {
-    func_02075a48(a0, a1, a2);
+    GXS_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_02009918(void *a0, s32 a1, s32 a2) {
-    func_02075988(a0, a1, a2);
+    GXS_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_02009924(void *a0, s32 a1, s32 a2) {
-    func_020759e8(a0, a1, a2);
+    GX_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_02009930(void *a0, s32 a1, s32 a2) {
-    func_02075928(a0, a1, a2);
+    GX_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
     if (a0 == 0) {
-        func_02075da8();
-        func_02075e48(a1, a2, a3);
-        func_02075eb8();
+        GX_BeginLoadBGExtPltt();
+        GX_LoadBGExtPltt(a1, a2, a3);
+        GX_EndLoadBGExtPltt();
         return;
     }
     GXS_BeginLoadBGExtPltt();
@@ -114,7 +114,7 @@ void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
 
 void UnkStruct_02009df8::func_0200998c() {
     (*(s32 *) &GXi_DmaId) = 3;
-    func_02073038();
+    GX_Init();
     G3X_Init();
     GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0x10);
     GXx_SetMasterBrightness_((vu16 *) 0x400106c, 0x10);
@@ -123,7 +123,7 @@ void UnkStruct_02009df8::func_0200998c() {
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
-    func_02069250(mUnk_00, 0xc0);
+    NNS_GfdInitVramTransferManager(mUnk_00, 0xc0);
     data_020ab014.func_0200bf90(0xf);
     data_020ab234.func_0200c840(0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
@@ -137,21 +137,21 @@ s32 UnkStruct_02009df8::func_02009aa0() {
     s32 v2;
     s32 v3;
 
-    func_02074110();
-    func_02074124();
-    func_02074138();
-    func_0207415c();
-    func_02074180();
-    func_02074194();
-    func_020741a8();
-    func_020741d0();
-    func_020741e4();
-    func_020741f8();
-    func_02074220();
-    func_020741bc();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
+    GX_ResetBankForTex();
+    GX_ResetBankForTexPltt();
+    GX_ResetBankForClearImage();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_ResetBankForSubBGExtPltt();
+    GX_ResetBankForSubOBJExtPltt();
+    SetArm7VramBanksToLcdc();
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *) 0x6800000, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *) 0x7000000, 0x400);
     MIi_CpuClearFast(0, (void *) 0x5000000, 0x400);
     v1 = 0;
@@ -182,44 +182,44 @@ void UnkStruct_02009df8::func_02009bb0(s32 a1) {
     s32 v5;
     s32 v6;
 
-    func_02074110();
-    func_02074124();
-    func_02074138();
-    func_0207415c();
-    func_02074180();
-    func_02074194();
-    func_020741a8();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
+    GX_ResetBankForTex();
+    GX_ResetBankForTexPltt();
+    GX_ResetBankForClearImage();
     if (a1 != 0) {
-        func_020741d0();
-        func_020741e4();
-        func_020741f8();
-        func_02074220();
+        GX_ResetBankForSubBG();
+        GX_ResetBankForSubOBJ();
+        GX_ResetBankForSubBGExtPltt();
+        GX_ResetBankForSubOBJExtPltt();
     }
     GX_SetBankForLCDC(1);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     GX_SetBankForLCDC(2);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     GX_SetBankForLCDC(8);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     GX_SetBankForLCDC(0x10);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     GX_SetBankForLCDC(0x20);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     GX_SetBankForLCDC(0x40);
     MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-    func_020743e8();
+    GX_DisableBankForLCDC();
     if (a1 != 0) {
         GX_SetBankForLCDC(0x80);
         MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-        func_020743e8();
+        GX_DisableBankForLCDC();
         GX_SetBankForLCDC(0x100);
         MIi_CpuClearFast(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
-        func_020743e8();
+        GX_DisableBankForLCDC();
         MIi_CpuClearFast(0xc0, (void *) HW_OAM, 0x400);
         MIi_CpuClearFast(0, (void *) HW_BG_PLTT, 0x400);
     }
@@ -309,16 +309,17 @@ s32 (*data_020a216c[2])(...) = {(s32(*)(...)) GX_LoadOBJ, (s32(*)(...)) GXS_Load
 s32 (*data_020a2174[2])(...) = {(s32(*)(...)) GX_LoadOAM, (s32(*)(...)) GXS_LoadOAM};
 
 s32 (*data_020a217c[16])(...) = {
-    (s32(*)(...)) func_02075aa8,     (s32(*)(...)) func_02075b68,     (s32(*)(...)) func_02075c28,
-    (s32(*)(...)) func_02075ce8,     (s32(*)(...)) func_02075b08,     (s32(*)(...)) func_02075bc8,
-    (s32(*)(...)) func_02075c88,     (s32(*)(...)) func_02075d48,     (s32(*)(...)) G2_GetBG0CharPtr,
+    (s32(*)(...)) GX_LoadBG0Char,    (s32(*)(...)) GX_LoadBG1Char,    (s32(*)(...)) GX_LoadBG2Char,
+    (s32(*)(...)) GX_LoadBG3Char,    (s32(*)(...)) GXS_LoadBG0Char,   (s32(*)(...)) GXS_LoadBG1Char,
+    (s32(*)(...)) GXS_LoadBG2Char,   (s32(*)(...)) GXS_LoadBG3Char,   (s32(*)(...)) G2_GetBG0CharPtr,
     (s32(*)(...)) G2_GetBG1CharPtr,  (s32(*)(...)) G2_GetBG2CharPtr,  (s32(*)(...)) G2_GetBG3CharPtr,
     (s32(*)(...)) G2S_GetBG0CharPtr, (s32(*)(...)) G2S_GetBG1CharPtr, (s32(*)(...)) G2S_GetBG2CharPtr,
     (s32(*)(...)) G2S_GetBG3CharPtr};
 
-s32 (*data_020a21bc[8])(...) = {(s32(*)(...)) func_020757a8, (s32(*)(...)) func_02075868, (s32(*)(...)) func_02075928,
-                                (s32(*)(...)) func_020759e8, (s32(*)(...)) func_02075808, (s32(*)(...)) func_020758c8,
-                                (s32(*)(...)) func_02075988, (s32(*)(...)) func_02075a48};
+s32 (*data_020a21bc[8])(...) = {(s32(*)(...)) GX_LoadBG0Scr,  (s32(*)(...)) GX_LoadBG1Scr,
+                                (s32(*)(...)) GX_LoadBG2Scr,  (s32(*)(...)) GX_LoadBG3Scr,
+                                (s32(*)(...)) GXS_LoadBG0Scr, (s32(*)(...)) GXS_LoadBG1Scr,
+                                (s32(*)(...)) GXS_LoadBG2Scr, (s32(*)(...)) GXS_LoadBG3Scr};
 
 s32 (*data_020a21dc[24])(...) = {
     (s32(*)(...)) func_0200979c,        (s32(*)(...)) func_02009774,    (s32(*)(...)) func_0200974c,

@@ -6,9 +6,9 @@
 #include "tcp_ip_stack.h"
 
 u32 OS_GetProcMode(void);
-s32 func_ov004_022a35f0(void);
+s32 CPS_TcpConnect(void);
 
-s32 func_ov004_0229e3a4(SOCLiCommandPacket *a0) {
+s32 SOCLi_BindCallBack(SOCLiCommandPacket *a0) {
     SOCLSocket *v1;
     SOCLiSocketRecvCommandPipe *v3;
     s32 v2;
@@ -19,11 +19,11 @@ s32 func_ov004_0229e3a4(SOCLiCommandPacket *a0) {
     v2 = 0;
     v3 = v1->mReceiveBlock;
     OS_LockMutex(&v3->mCommandPipe.mInUse);
-    func_ov004_022a3454(a0->mLocalPort, a0->mRemotePort, a0->mRemoteIp);
+    CPS_SocBind(a0->mLocalPort, a0->mRemotePort, a0->mRemoteIp);
     v3->mConsumed = v2;
     v4 = a0->mFlagMode;
     if (v4 == 0 || v4 == 4) {
-        v2 = func_ov004_022a35f0();
+        v2 = CPS_TcpConnect();
     }
     OS_UnlockMutex(&v3->mCommandPipe.mInUse);
     v5 = v1;
@@ -35,7 +35,7 @@ s32 func_ov004_0229e3a4(SOCLiCommandPacket *a0) {
     return 0;
 }
 
-s32 func_ov004_0229e428(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5) {
+s32 SOCL_ReadFrom(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5) {
     s32 v2;
     s32 v3;
     s32 v4;

@@ -35,9 +35,9 @@ void CNameEntryUsScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
     func_02009e34(&b32);
@@ -81,7 +81,7 @@ void CNameEntryUsScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&b32, 4);
     b4.func_02009e6c_inline();

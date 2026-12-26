@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_0206955c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 *a2, u32 a3, u32 a4);
+s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 *a2, u32 a3, u32 a4);
 
 #ifdef __cplusplus
 }

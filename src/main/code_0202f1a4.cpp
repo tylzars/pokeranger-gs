@@ -118,8 +118,8 @@ struct Unk02023088_12 {
 static inline u16 func_0202f304_inline(u16 a0) {
     u32 v1;
 
-    v1 = data_020c20bc.mMultiplier * data_020c20bc.mValue + data_020c20bc.mIncrement;
-    data_020c20bc.mValue = v1;
+    v1 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    gRandContext.mValue = v1;
     if (a0 == 0) {
         return v1 >> 0x10;
     }
@@ -177,10 +177,10 @@ void CEnvEffectEmitter::func_v8() {
                     v6 = 0;
                     v7 = 0;
                     if (v4) {
-                        v6 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_06) - v4) << 12;
+                        v6 = (MATH_Rand16_i(&gRandContext, v1->mUnk_06) - v4) << 12;
                     }
                     if (v5) {
-                        v7 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_08) - v5) << 12;
+                        v7 = (MATH_Rand16_i(&gRandContext, v1->mUnk_08) - v5) << 12;
                     }
                     v2.mUnk_34.mUnk_00 = mUnk_70 + v6;
                     v2.mUnk_34.mUnk_04 = mUnk_74 + v7;
@@ -204,7 +204,7 @@ void CEnvEffectEmitter::func_v8() {
                     data_020b6468.func_020238cc(&v2, 0);
                 }
                 if (v2.mUnk_00 == 0x20) {
-                    mUnk_18 = (u16) (MATH_Rand16_i(&data_020c20bc, 4) + 4);
+                    mUnk_18 = (u16) (MATH_Rand16_i(&gRandContext, 4) + 4);
                 }
             }
         }

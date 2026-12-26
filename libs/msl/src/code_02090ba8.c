@@ -23,8 +23,8 @@ const u8 data_020a19ec[128] = {
     0x5f, 0x60, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
     0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f};
 
-u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
-                  int *negative, int *overflow) {
+u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
+              int *negative, int *overflow) {
     int v1;
     int v2;
     int v3;
@@ -144,9 +144,9 @@ u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringS
 
 int gLibErrorCode;
 
-int func_020906a0(void *context, int character, int operation);
-u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
-                  int *negative, int *overflow);
+int ScanStringSourceOp(void *context, int character, int operation);
+u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
+              int *negative, int *overflow);
 
 long strtol(const char *string, const char **end, int base) {
     int usedCount;
@@ -157,7 +157,7 @@ long strtol(const char *string, const char **end, int base) {
 
     st.mNextChar = string;
     st.mAtEnd = 0;
-    value = func_02090ba8(base, 0x7fffffff, func_020906a0, &st, &usedCount, &neg, &ovf);
+    value = ScanInt32(base, 0x7fffffff, ScanStringSourceOp, &st, &usedCount, &neg, &ovf);
     if (end != 0) {
         *end = string + usedCount;
     }
@@ -176,11 +176,11 @@ long StrtolBase10(const char *string) {
     return strtol(string, 0, 10);
 }
 
-s32 func_0209106c(FILE *a0, s32 a1) {
+s32 fwide(FILE *a0, s32 a1) {
     if (!a0 || a0->mKind == 0) {
         return 0;
     }
-    return func_0209106c_inline(a0, a1);
+    return fwide_inline(a0, a1);
 }
 
 // Number of u16 elements before the 0 terminator.
@@ -295,7 +295,7 @@ int GetRoundDirection(const DecDigits *d, int n) {
     return (d->text[n - 1] & 1) ? 1 : -1;
 }
 
-void func_020914b8(DecDigits *a0, int a1) {
+void RoundUpDigits(DecDigits *a0, int a1) {
     u8 *v1;
     u8 *v2;
     u32 v3;
@@ -320,7 +320,7 @@ void func_020914b8(DecDigits *a0, int a1) {
     }
 }
 
-void func_020914b8(DecDigits *a0, int a1);
+void RoundUpDigits(DecDigits *a0, int a1);
 int GetRoundDirection(const DecDigits *d, int n);
 
 // Rounds the digit string to n digits (n must be below the current length).
@@ -337,7 +337,7 @@ void RoundDigits(DecDigits *d, int n) {
         if (r < 0) {
             return;
         }
-        func_020914b8(d, n);
+        RoundUpDigits(d, n);
     }
 }
 
@@ -367,7 +367,7 @@ void DigitsFromU64(DecDigits *out, u64 value) {
     out->exp = out->len - 1;
 }
 
-void func_020914b8(DecDigits *a0, int a1);
+void RoundUpDigits(DecDigits *a0, int a1);
 
 // Multiplies two digit strings and keeps up to 32 digits, rounded to nearest even.
 void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b) {
@@ -433,7 +433,7 @@ void MultiplyDigits(DecDigits *res, const DecDigits *a, const DecDigits *b) {
         }
     }
 up:
-    func_020914b8(res, res->len);
+    RoundUpDigits(res, res->len);
 }
 
 // Fills a digit string from the characters of s (at most 32, rounded) with the given exponent.
@@ -463,7 +463,7 @@ void SetDigitsFromString(DecDigits *d, const char *s, short exp) {
         }
     }
 up:
-    func_020914b8(d, d->len);
+    RoundUpDigits(d, d->len);
 }
 
 void SetDigitsPow2(DecDigits *d, int n) {

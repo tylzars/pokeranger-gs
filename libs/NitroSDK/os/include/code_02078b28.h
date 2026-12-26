@@ -19,7 +19,7 @@ struct Unk020c68a4 {
     /* 8 */ struct VAlarmState *mUnk_08;
 };
 
-u32 func_02078b28(void);
+u32 OS_IsAlarmAvailable(void);
 
 #ifdef __cplusplus
 }

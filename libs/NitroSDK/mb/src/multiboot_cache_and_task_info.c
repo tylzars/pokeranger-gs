@@ -4,21 +4,21 @@
 #include "code_02087454.h"
 #include "code_02079d64.h"
 
-s32 func_0208bdc4(void);
+s32 MBi_IsTaskAvailable(void);
 
 void MBi_EndTaskThread(void (*a)(void)) {
     u32 b;
 
     b = OS_DisableInterrupts();
-    if (func_0208bdc4() != 0) {
-        func_0208be0c(&mbi_task_work->mStopTask, 0, a, 0);
+    if (MBi_IsTaskAvailable() != 0) {
+        MBi_SetTask(&mbi_task_work->mStopTask, 0, a, 0);
     }
     OS_RestoreInterrupts(b);
 }
 
 struct PieceState data_020cf544;
 
-void func_0208bfb8(s32 a0) {
+void MBi_SetChildMPMaxSize(s32 a0) {
     s32 v1;
 
     v1 = a0 - 2;
@@ -27,7 +27,7 @@ void func_0208bfb8(s32 a0) {
     data_020cf544.mBufSize = 0x1e;
 }
 
-void func_0208bfe8(MbRequestPieceBuf *a0) {
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *a0) {
     data_020cf544.mPieceBuffer = a0;
     MI_CpuFill8(a0, 0, sizeof(MbRequestPieceBuf));
 }

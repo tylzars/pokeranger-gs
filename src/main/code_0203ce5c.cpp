@@ -139,24 +139,24 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     v1 = (struct Unk0203d030B_2 *) mUnk_154.mUnk_50;
     v2 = mUnk_154.mUnk_10;
     v3 = mUnk_154.mUnk_14;
-    func_020765e4((struct Unk0207638cB *) sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
-    func_02074ea8(sp0, 0);
+    InitCommandList((struct Unk0207638cB *) sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
+    AddCommandListBegin(sp0, 0);
     v4 = 0;
     if (mUnk_154.mUnk_04 > 0) {
         v5 = sp0;
         do {
-            func_02074cec(v5, v1->mUnk_0c << v2, v1->mUnk_0e << v3);
-            func_02074d30(v5, v1->mUnk_00, v1->mUnk_02, 0);
-            func_02074cec(v5, v1->mUnk_10 << v2, v1->mUnk_12 << v3);
-            func_02074d6c(v5, v1->mUnk_04, v1->mUnk_06);
-            func_02074cec(v5, v1->mUnk_14 << v2, v1->mUnk_16 << v3);
-            func_02074d6c(v5, v1->mUnk_08, v1->mUnk_0a);
+            AddCommandListTexCoord(v5, v1->mUnk_0c << v2, v1->mUnk_0e << v3);
+            AddCommandListVertex(v5, v1->mUnk_00, v1->mUnk_02, 0);
+            AddCommandListTexCoord(v5, v1->mUnk_10 << v2, v1->mUnk_12 << v3);
+            AddCommandListVertexXy(v5, v1->mUnk_04, v1->mUnk_06);
+            AddCommandListTexCoord(v5, v1->mUnk_14 << v2, v1->mUnk_16 << v3);
+            AddCommandListVertexXy(v5, v1->mUnk_08, v1->mUnk_0a);
             v1++;
             v4++;
         } while (v4 < mUnk_154.mUnk_04);
     }
-    func_02074ecc(sp0);
-    mUnk_154.mUnk_08 = func_02076604((struct Unk0207638cB *) sp0);
+    AddCommandListEnd(sp0);
+    mUnk_154.mUnk_08 = FinishCommandList((struct Unk0207638cB *) sp0);
 }
 
 static inline void func_0203d128_inline(struct Unk02030ad0B *a, s16 b) {
@@ -416,7 +416,7 @@ void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk02
     a0->mUnk_dc = a0->mUnk_de;
     v5 = v4 / 2;
     if (v5 != 0) {
-        a0->mUnk_dc -= MATH_Rand16_i(&data_020c20bc, v5);
+        a0->mUnk_dc -= MATH_Rand16_i(&gRandContext, v5);
     }
     a0->mUnk_b8 = 0;
     a0->mUnk_bc = 0;
@@ -501,10 +501,10 @@ void CEnvEffectEmitterMap::func_v8() {
                 v6 = 0;
                 v7 = 0;
                 if (v4) {
-                    v6 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_06) - v4) << 12;
+                    v6 = (MATH_Rand16_i(&gRandContext, v1->mUnk_06) - v4) << 12;
                 }
                 if (v5) {
-                    v7 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_08) - v5) << 12;
+                    v7 = (MATH_Rand16_i(&gRandContext, v1->mUnk_08) - v5) << 12;
                 }
                 v2.mUnk_34.mUnk_00 = mUnk_70 + v6;
                 v2.mUnk_34.mUnk_04 = mUnk_74 + v7;
@@ -526,7 +526,7 @@ void CEnvEffectEmitterMap::func_v8() {
             v8 = mUnk_e0 / 2;
             mUnk_dc = mUnk_de;
             if (v8 != 0) {
-                mUnk_dc -= MATH_Rand16_i(&data_020c20bc, v8);
+                mUnk_dc -= MATH_Rand16_i(&gRandContext, v8);
             }
         }
     }

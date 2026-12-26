@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-s32 func_ov004_0229e3a4(SOCLiCommandPacket *a0);
-s32 func_ov004_0229e428(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5);
+s32 SOCLi_BindCallBack(SOCLiCommandPacket *a0);
+s32 SOCL_ReadFrom(SOCLSocket *a0, void *a1, unsigned int a2, u16 *a3, u32 *a4, unsigned int a5);
 
 #ifdef __cplusplus
 }

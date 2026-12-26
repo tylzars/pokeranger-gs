@@ -20,7 +20,7 @@ s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
                 return 1;
             }
             DWC_InitInet(&a0->mUnk_04);
-            func_ov004_02275b70(2);
+            DWC_SetAuthServer(2);
             func_ov004_02275bc0();
             a0->mUnk_00 = 1;
             break;
@@ -85,7 +85,7 @@ s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0) {
     s32 v4;
 
     data_ov004_022ef340.mUnk_0c = (struct Unkov004_0226c210B *) a0->mUnk_00(1, 0x24);
-    func_02079c2c(0, data_ov004_022ef340.mUnk_0c, 0x24);
+    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_0c, 0x24);
     v1 = (ACHOLD *) data_ov004_022ef340.mUnk_0c;
     v1->mAlloc = (SocketAllocFn) a0->mUnk_00;
     v1->mFree = (SocketFreeFn) a0->mUnk_04;
@@ -96,10 +96,10 @@ s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0) {
     data_ov004_022ef340.mUnk_00 = DWCi_AC_Alloc(2, 0x2300);
     data_ov004_022ef340.mUnk_04 = DWCi_AC_Alloc(4, 0x58);
     data_ov004_022ef340.mUnk_08 = DWCi_AC_Alloc(8, 0xc);
-    func_02079c2c(0, data_ov004_022ef340.mUnk_10, 0xd18);
-    func_02079c2c(0, data_ov004_022ef340.mUnk_00, 0x2300);
-    func_02079c2c(0, data_ov004_022ef340.mUnk_04, 0x58);
-    func_02079c2c(0, data_ov004_022ef340.mUnk_08, 0xc);
+    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_10, 0xd18);
+    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_00, 0x2300);
+    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_04, 0x58);
+    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_08, 0xc);
     v2 = (ACWORK *) data_ov004_022ef340.mUnk_10;
     v2->mDmaNo = a0->mUnk_08;
     v2->mPowerMode = a0->mUnk_09;
@@ -109,10 +109,10 @@ s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0) {
     *(s32 *) &v3->mUnk_08 = 0;
     v2->mConnectType = a0->mUnk_0a;
     v2->mSkipNetCheck = a0->mUnk_0b;
-    func_ov004_0227425c(v2->mUserInfo);
+    ReadNvramFirstThreeEntries(v2->mUserInfo);
     v4 = WCM_Init((WCMWork *) data_ov004_022ef340.mUnk_00, 0x2300);
     if (v4 == 1 || v4 > 4) {
-        func_ov004_0226c7a4();
+        DWCi_AC_FreeAll();
         return 0;
     }
     return 1;

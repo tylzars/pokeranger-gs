@@ -1,6 +1,6 @@
 #include "code_0229fbac.h"
 
-s32 func_ov004_0229fbac(SOCLSocket *a0) {
+s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *a0) {
     SOCLiSocketRecvCommandPipe *v1;
     s32 v2;
     s32 v3;

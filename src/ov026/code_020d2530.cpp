@@ -24,13 +24,13 @@
 
 void CMultiPlayQuestDictionaryScene::func_v16() {
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
-    func_02073708(0x70);
+    GX_SetBankForOBJ(0x70);
     GX_SetBankForLCDC(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     GX_SetBankForSubBG(4);
-    func_02073f6c(8);
+    GX_SetBankForSubOBJ(8);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 
@@ -89,7 +89,7 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
     func_02062474(0x31, 0x30);
-    mUnk_23d8 = (s32 **) func_02001180(8);
+    mUnk_23d8 = (s32 **) AllocArray(8);
     mUnk_2398->func_0200910c(0x10000ec);
     mUnk_2398->func_0200910c(0x10000ed);
     mUnk_2398->func_0200910c(0x10000ee);
@@ -119,13 +119,13 @@ void CMultiPlayQuestDictionaryScene::func_v23() {
     for (v1 = 0; v1 < 2; v1++) {
         v2 = mUnk_23d8[v1];
         if (v2 != 0) {
-            func_020011b4(v2);
+            FreeArray(v2);
             mUnk_23d8[v1] = 0;
         }
     }
     v3 = mUnk_23d8;
     if (v3) {
-        func_020011b4(v3);
+        FreeArray(v3);
         mUnk_23d8 = 0;
     }
     v4 = mUnk_2474;

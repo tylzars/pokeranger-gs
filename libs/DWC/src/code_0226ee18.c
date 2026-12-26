@@ -8,7 +8,7 @@ extern const u8 data_ov004_022acc04[];
 const u8 data_ov004_022acbf4[16] = {5, 1, 0xc, 4, 2, 3, 0xa, 0, 0xb, 7, 9, 8, 6, 0, 0, 0};
 const u8 data_ov004_022acc04[16] = {0xa, 0xd, 0xe, 8, 9, 3, 6, 0, 0xc, 5, 2, 7, 0xb, 1, 0xf, 4};
 
-void func_ov004_0226ee18(const u8 *a0, u8 *a1) {
+void MakeUsbWepKey(const u8 *a0, u8 *a1) {
     u8 v1[13];
     u8 *v2;
     const u8 *v3;

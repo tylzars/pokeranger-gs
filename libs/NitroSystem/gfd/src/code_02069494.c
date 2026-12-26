@@ -1,5 +1,5 @@
 #include "code_02069494.h"
 
-void func_02069494(NNSiGfdLnkVramBlock **a0) {
+void NNSi_GfdInitLnkVramMan(NNSiGfdLnkVramBlock **a0) {
     *a0 = 0;
 }

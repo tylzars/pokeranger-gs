@@ -183,7 +183,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d453c() {
         case 4:
             break;
     }
-    v4 = data_020aa19c.func_02001d9c();
+    v4 = gGameData.func_02001d9c();
     if (v4->mUnk_0c != 0) {
         v5 = v4->mUnk_04;
         v6 = v4->mUnk_06;
@@ -230,7 +230,7 @@ void CMultiPlayPartnerSelectScene::func_v23() {
     ((CMultiPlayPartnerInfo *) &mUnk_25f4)->func_ov026_020d6a10();
     v1 = mUnk_23e0;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         mUnk_23e0 = 0;
     }
     data_ov026_020e6d70.func_ov026_020da414();

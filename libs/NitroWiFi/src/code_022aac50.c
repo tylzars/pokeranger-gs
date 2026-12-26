@@ -75,6 +75,6 @@ struct Unkov004_022f464c_3 {
     /* 22f8 */ u16 mUnk_22f8;
 };
 
-WCMWork *func_ov004_022aac50(void) {
+WCMWork *WCMi_GetSystemWork(void) {
     return gWcmWork;
 }

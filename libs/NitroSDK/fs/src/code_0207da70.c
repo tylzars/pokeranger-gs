@@ -26,10 +26,10 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
         return 0;
     }
     FS_InitFile(&file);
-    if (func_0207d490(&file, archive, (u32) (base + offset), (u32) (base + size), -1) == 0) {
+    if (FS_OpenFileDirect(&file, archive, (u32) (base + offset), (u32) (base + size), -1) == 0) {
         return 0;
     }
-    if (func_0207d6e4(&file, info, 0x20) != 0x20) {
+    if (FS_ReadFile(&file, info, 0x20) != 0x20) {
         FS_CloseFile(&file);
         return 0;
     }
@@ -45,12 +45,12 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
     return 1;
 }
 
-s32 func_0207d6e4(FSFile *a0, void *a1, s32 a2);
+s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 void FS_ClearOverlayImage(FSOverlayInfo *info);
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
 u32 FS_CloseFile(FSFile *file);
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID);
-s32 func_0207d9f0(FSOverlayInfo *a0);
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
 void FS_InitFile(FSFile *file);
 extern FSArchive fsi_arc_rom;
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
@@ -98,9 +98,9 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
     if (FS_OpenFileFast(&file, fileID) == 0) {
         return 0;
     }
-    size = func_0207d9f0(info);
+    size = FSi_GetOverlayBinarySize(info);
     FS_ClearOverlayImage(info);
-    if (size != func_0207d6e4(&file, info->mRamAddress, size)) {
+    if (size != FS_ReadFile(&file, info->mRamAddress, size)) {
         FS_CloseFile(&file);
         return 0;
     }

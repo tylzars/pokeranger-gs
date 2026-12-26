@@ -30,7 +30,7 @@
 #include "main/code_02005188.h"
 #include "main/code_02022000.h"
 
-extern "C" s32 func_02065a80(void *a0, s32 a1);
+extern "C" s32 ExecInstructions(void *a0, s32 a1);
 
 s32 CCsv2BinData::func_v2() {
     mUnk_18 = (struct Unk02022754B *) mUnk_0c;
@@ -79,7 +79,7 @@ s32 func_02022800(u16 *a0) {
     s32 v1;
 
     v1 = *a0;
-    if (v1 != 0 && v1 == 1 && func_02065a80(a0 + 6, 0xfffff) == 2) {
+    if (v1 != 0 && v1 == 1 && ExecInstructions(a0 + 6, 0xfffff) == 2) {
         *a0 = 0;
         return 0;
     }
@@ -97,7 +97,7 @@ struct Unk02022848Z {
 };
 
 void func_02022848(struct Unk02022848Z *a0) {
-    func_02004228((struct Unk020b6208 *) a0);
+    TryIdentifyBackup((struct Unk020b6208 *) a0);
     a0->mUnk_00 = 0;
     func_02065940((struct Unk02065940 *) a0->mUnk_0c, (u8 *) a0->mUnk_30, 0x80);
     data_020aa2d4->func_v0(a0->mUnk_230, 0x699, 0, 0);

@@ -57,9 +57,9 @@ void CDictionaryScene::InitGraphics() {
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
-    func_02073bdc(0);
+    GX_SetBankForTexPltt(0);
     GX_SetBankForBG(3);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e34((Unk02009e34 *) (sp34));
     func_02009e64((Unk02009e34 *) (sp34), 0);
@@ -102,7 +102,7 @@ void CDictionaryScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(3);
     GX_SetBankForSubBG(4);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e64((Unk02009e34 *) (sp34), 7);
     sp18.mUnk_10 = 0;

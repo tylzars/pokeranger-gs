@@ -1,7 +1,7 @@
 #include "types.h"
 #include "code_022a5cd0.h"
 
-s32 func_ov004_022a5cf4(s8 *a0, s8 *a1) {
+s32 CompareTextWithWildcard(s8 *a0, s8 *a1) {
     s32 v1;
     s32 v2;
     s8 v3;

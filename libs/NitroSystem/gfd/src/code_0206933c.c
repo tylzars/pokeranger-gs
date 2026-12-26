@@ -12,6 +12,6 @@ struct Unk020c21ec_2 {
     /* 10 */ s32 mUnk_10;
 };
 
-s32 func_0206933c(void) {
+s32 GetVramTransferTotalSize(void) {
     return s_VramTransferManager.mTotalSize;
 }

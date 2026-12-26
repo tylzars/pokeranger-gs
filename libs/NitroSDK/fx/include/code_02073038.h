@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02073038(void);
+void GX_Init(void);
 
 #ifdef __cplusplus
 }

@@ -32,7 +32,7 @@ struct Unkov004_0229ffdcB {
     /* 30 */ s32 mUnk_30;
 };
 
-static inline u32 func_022a0034_inline(u32 a0) {
+static inline u32 SOC_Startup_inline(u32 a0) {
     return (a0 << 0x18) & 0xff000000 | ((a0 << 8) & 0xff0000 | ((a0 >> 0x18) & 0xff | (a0 >> 8) & 0xff00));
 }
 
@@ -40,9 +40,9 @@ static inline u32 func_022a0034_inline(u32 a0) {
 extern "C" {
 #endif
 
-void *func_ov004_0229ffdc(u32 v3);
-void func_ov004_022a0008(void *v2);
-s32 func_022a0034(void *a0);
+void *AllocFunc_SOCL(u32 v3);
+void FreeFunc_SOCL(void *v2);
+s32 SOC_Startup(void *a0);
 
 #ifdef __cplusplus
 }

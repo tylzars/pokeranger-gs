@@ -20,15 +20,15 @@ struct Unkov004_022b2ff0B_2 {
     /* 34 */ s32 mUnk_34;
 };
 
-s32 func_ov004_0226d7bc(void) {
+s32 CleanupSocketApi(void) {
     s32 v1;
 
     if (!SOCLiConfigPtr) {
         return 1;
     }
-    if (func_ov004_0229f8c8() != 0) {
+    if (SOCL_CalmDown() != 0) {
         return 0;
     }
-    v1 = func_022a01a8();
+    v1 = SOC_Cleanup();
     return v1 == 0 || v1 == -0x27;
 }

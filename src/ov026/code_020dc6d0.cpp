@@ -238,7 +238,7 @@ void CMultiPlayQuestStartScene::func_v16() {
     data_020aa7a0.func_02009dd0(1);
     data_020aa7a0.func_02009de4(0x60);
     GX_SetBankForBG(2);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(0);
     GX_SetOBJVRamModeChar(0x10);
 }
@@ -507,7 +507,8 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                 } else {
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                 }
-                mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
+                mUnk_241c =
+                    NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 mUnk_10.func_020175b4(0, 7, mUnk_241c, 0xc4, 1);
                 mUnk_10.func_020175b4(0, 9, mUnk_241c, 0xc4, 1);
                 OS_SPrintf(a1, "%s", b1);
@@ -525,13 +526,15 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     s32 v4;
 
                     OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
-                    v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
+                    v4 = NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
                     OS_SPrintf(b2, "%s", v1);
-                    mUnk_241c =
-                        v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
+                    mUnk_241c = v4 / 2 + 0x60 -
+                                NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
-                    mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
+                    mUnk_241c =
+                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 +
+                        0x60;
                 }
                 mUnk_10.func_020175b4(0, 7, mUnk_241c, 0xc4, 1);
                 mUnk_10.func_020175b4(0, 9, mUnk_241c, 0xc4, 1);
@@ -549,13 +552,15 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     s32 v4;
 
                     OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
-                    v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
+                    v4 = NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
                     OS_SPrintf(b2, "%s", v1);
-                    mUnk_241c =
-                        v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
+                    mUnk_241c = v4 / 2 + 0x60 -
+                                NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
                     OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
-                    mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
+                    mUnk_241c =
+                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 +
+                        0x60;
                 }
                 mUnk_10.func_020175b4(0, 7, mUnk_241c, 0xc4, 1);
                 mUnk_10.func_020175b4(0, 9, mUnk_241c, 0xc4, 1);

@@ -74,10 +74,10 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     s32 v2;
     s32 v3;
 
-    func_02074110();
-    func_02074124();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_SetBankForBG(2);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;

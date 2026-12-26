@@ -71,7 +71,7 @@ void CRangerNetScene::func_v23() {
     if (v2 != 0) {
         if (v2 != 0) {
             func_ov027_020e2990((void *) v2);
-            func_0200119c((void *) v2);
+            FreeObject((void *) v2);
         }
         a0->mUnk_23e8 = 0;
     }
@@ -79,7 +79,7 @@ void CRangerNetScene::func_v23() {
     if (v3 != 0) {
         if (v3 != 0) {
             func_ov027_020e3764((void *) v3);
-            func_0200119c((void *) v3);
+            FreeObject((void *) v3);
         }
         a0->mUnk_23ec = 0;
     }
@@ -92,7 +92,7 @@ void CRangerNetScene::func_v23() {
     if (v5 != 0) {
         if (v5 != 0) {
             func_ov027_020e2bec((void *) v5);
-            func_0200119c((void *) v5);
+            FreeObject((void *) v5);
         }
         a0->mUnk_23f4 = 0;
     }
@@ -100,7 +100,7 @@ void CRangerNetScene::func_v23() {
     if (v6 != 0) {
         if (v6 != 0) {
             func_ov027_020e2adc((void *) v6);
-            func_0200119c((void *) v6);
+            FreeObject((void *) v6);
         }
         a0->mUnk_23f8 = 0;
     }
@@ -108,7 +108,7 @@ void CRangerNetScene::func_v23() {
     if (v7 != 0) {
         if (v7 != 0) {
             func_ov027_020e2660((void *) v7);
-            func_0200119c((void *) v7);
+            FreeObject((void *) v7);
         }
         a0->mUnk_23fc = 0;
     }
@@ -116,7 +116,7 @@ void CRangerNetScene::func_v23() {
     if (v8 != 0) {
         if (v8 != 0) {
             func_ov027_020e3488((void *) v8);
-            func_0200119c((void *) v8);
+            FreeObject((void *) v8);
         }
         a0->mUnk_2400 = 0;
     }
@@ -129,7 +129,7 @@ void CRangerNetScene::func_v23() {
     if (v10 != 0) {
         if (v10 != 0) {
             func_ov027_020e24e8((void *) v10);
-            func_0200119c((void *) v10);
+            FreeObject((void *) v10);
         }
         a0->mUnk_2408 = 0;
     }
@@ -137,7 +137,7 @@ void CRangerNetScene::func_v23() {
     if (v11 != 0) {
         if (v11 != 0) {
             func_ov027_020e8290((void *) v11);
-            func_0200119c((void *) v11);
+            FreeObject((void *) v11);
         }
         a0->mUnk_240c = 0;
     }
@@ -145,7 +145,7 @@ void CRangerNetScene::func_v23() {
     if (v12 != 0) {
         if (v12 != 0) {
             func_ov027_020e84f4((void *) v12);
-            func_0200119c((void *) v12);
+            FreeObject((void *) v12);
         }
         a0->mUnk_2410 = 0;
     }
@@ -153,7 +153,7 @@ void CRangerNetScene::func_v23() {
     if (v13 != 0) {
         if (v13 != 0) {
             func_ov027_020d7df8((struct Unkov027_020d7df8 *) v13);
-            func_0200119c((void *) v13);
+            FreeObject((void *) v13);
         }
         a0->mUnk_2414 = 0;
     }
@@ -161,7 +161,7 @@ void CRangerNetScene::func_v23() {
     if (v14 != 0) {
         if (v14 != 0) {
             ((UnkStruct_ov027_020e8de0 *) v14)->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
-            func_0200119c((void *) v14);
+            FreeObject((void *) v14);
         }
         a0->mUnk_241c = 0;
     }
@@ -169,7 +169,7 @@ void CRangerNetScene::func_v23() {
     if (v15 != 0) {
         if (v15 != 0) {
             ((UnkStruct_ov027_020d68c0 *) v15)->func_ov027_020d6944();
-            func_0200119c((void *) v15);
+            FreeObject((void *) v15);
         }
         a0->mUnk_2420 = 0;
     }
@@ -177,7 +177,7 @@ void CRangerNetScene::func_v23() {
     if (v16 != 0) {
         if (v16 != 0) {
             ((UnkStruct_ov027_020d801c *) v16)->func_ov027_020d8068();
-            func_0200119c((void *) v16);
+            FreeObject((void *) v16);
         }
         a0->mUnk_2424 = 0;
     }

@@ -31,6 +31,6 @@ struct Unk020c4664_3 {
     /* 42 */ u8 pad_42[0x2];
 };
 
-void func_0206cb98(struct Unk020c4664_3 **a0) {
+void NNS_SndHandleInit(struct Unk020c4664_3 **a0) {
     *a0 = 0;
 }

@@ -586,10 +586,10 @@ void CCaptureContext::func_ov003_020d1d38() {
     struct Unkov003_020d1d38T *v3 = &data_020b7ad8;
     s32 v1;
 
-    func_02065930(8, (u8 *) data_ov003_0211c608);
-    func_02065930(7, (u8 *) data_ov003_0211c9c8);
-    func_02065930(0xf, (u8 *) data_ov003_0211c610);
-    func_02065930(0xd, (u8 *) data_020a9498);
+    SetSyscallPage(8, (u8 *) data_ov003_0211c608);
+    SetSyscallPage(7, (u8 *) data_ov003_0211c9c8);
+    SetSyscallPage(0xf, (u8 *) data_ov003_0211c610);
+    SetSyscallPage(0xd, (u8 *) data_020a9498);
     func_02052d50();
     if (!func_ov003_020d4088()) {
         data_020bd2c4.func_020567d0();
@@ -1338,7 +1338,7 @@ void func_ov003_020d3198(s32 a0) {
     if ((((CCaptureContext *) a0)->mUnk_28 & 2) == 0) {
         return;
     }
-    CTouchPanel *link = data_020aa19c.func_02001d9c();
+    CTouchPanel *link = gGameData.func_02001d9c();
     s32 count = 1;
     struct Unkov003_020e45d8 *manager = data_ov003_0211e224.mUnk_0c;
     if (link->mUnk_0d == 0) {
@@ -2126,8 +2126,8 @@ s32 func_ov003_020d4110(struct Unkov003_020d2284 *a0) {
     CTouchPanel *v1;
     UnkStruct_020aa0f4 *v2;
 
-    v1 = data_020aa19c.func_02001d9c();
-    v2 = data_020aa0f4.func_0200148c();
+    v1 = gGameData.func_02001d9c();
+    v2 = gChapterProgress.func_0200148c();
     if (v1->mUnk_0c != 0 || (u16) (v2->mUnk_06 & 1) != 0) {
         return 1;
     }
@@ -2211,7 +2211,7 @@ CCapturePokemonSkillActorDataManage::~CCapturePokemonSkillActorDataManage() {}
 
 void func_ov003_020d43e4(struct Unkov003_020d43e4 *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 1) {
-        func_020793c0();
+        OS_Terminate();
     }
     a0[a3].mUnk_00 = a1;
     a0[a3].mUnk_04 = a2;

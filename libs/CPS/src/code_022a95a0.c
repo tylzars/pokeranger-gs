@@ -2,9 +2,9 @@
 #include "code_02079d64.h"
 #include "code_022a8ee4.h"
 
-void func_ov004_022a9448(u16 *a0, u32 a1, s32 a2, s32 a3);
+void CPSi_big_add_part(u16 *a0, u32 a1, s32 a2, s32 a3);
 
-void func_ov004_022a95a0(u16 *a0, const u16 *a1, s32 a2) {
+void CPSi_big_sqr(u16 *a0, const u16 *a1, s32 a2) {
     s32 i;
     s32 j;
     s32 n;
@@ -33,10 +33,10 @@ void func_ov004_022a95a0(u16 *a0, const u16 *a1, s32 a2) {
         for (j = i + 1; j < v1 && (n = i + j) < a2; j++) {
             v2 = a1[j] * a1[i];
             if (v2 <= 0x7fff8000) {
-                func_ov004_022a9448(a0, v2 * 2, n, a2);
+                CPSi_big_add_part(a0, v2 * 2, n, a2);
             } else {
-                func_ov004_022a9448(a0, v2, n, a2);
-                func_ov004_022a9448(a0, v2, n, a2);
+                CPSi_big_add_part(a0, v2, n, a2);
+                CPSi_big_add_part(a0, v2, n, a2);
             }
         }
     }

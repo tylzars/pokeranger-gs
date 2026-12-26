@@ -17,75 +17,75 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-void *func_ov004_02282364(u32 a0) {
-    return func_ov004_022975e8(a0, 0x20);
+void *AllocZeroedExpHeapBlockWrapper(u32 a0) {
+    return AllocZeroedExpHeapBlock(a0, 0x20);
 }
 
-void func_ov004_02282374(void *a0) {
+void FreeExpHeapBlockWrapper(void *a0) {
     FreeExpHeapBlock(a0);
 }
 
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_022823bc(void);
+void ReleaseMainAndQuit(void);
 
 void StartMainFadeOut(void) {
     StartBlendBrightnessFade(3, 1, 0x3f, 0x14);
     StartBlendBrightnessFade(3, 0, 0x3f, 0x14);
-    func_ov004_02281b5c(func_ov004_022823bc);
+    SetUpdateFunction(ReleaseMainAndQuit);
 }
 
-const char *data_ov004_022b1e44[7] = {"msg/jap.bmg.l", "msg/eng.bmg.l", "msg/fre.bmg.l", "msg/ger.bmg.l",
-                                      "msg/ita.bmg.l", "msg/spa.bmg.l", "msg/kor.bmg.l"};
+const char *gLanguageBmgNames[7] = {"msg/jap.bmg.l", "msg/eng.bmg.l", "msg/fre.bmg.l", "msg/ger.bmg.l",
+                                    "msg/ita.bmg.l", "msg/spa.bmg.l", "msg/kor.bmg.l"};
 
-void func_ov004_022823bc(void) {
+void ReleaseMainAndQuit(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_022989cc(0, 0);
-    func_ov004_022989cc(1, 0);
+    SetTaskListEnabled(0, 0);
+    SetTaskListEnabled(1, 0);
     FreeNceFile(1);
     FreeNceFile(0);
-    func_ov004_0227e040();
-    func_ov004_0227ddc4();
-    ReleaseMessages(data_ov004_022f19d8);
-    func_ov004_02281cb8();
-    func_ov004_022902f8();
-    func_ov004_02281c28();
+    ReleaseHlScr();
+    ReleaseSelectionObjects();
+    ReleaseMessages(gMessages);
+    FreeMessagesPool();
+    ReleaseApStore();
+    SetQuitFlag();
 }
 
-void func_ov004_02282430(void) {
+void LoadMainFilesAndSetBgCnt(void) {
     s32 v1;
 
     CreateApStore();
     InitMessagesPool();
     InitSelectionObjects();
-    func_ov004_0227dfc8();
-    func_ov004_0227da14();
-    if (func_ov004_02281be4() == 1 && func_ov004_02281c0c(2) != 0) {
-        data_ov004_022f19d8 = LoadMessages("msg/usa.bmg.l");
+    InitHlScr();
+    ClearSubScreenMessageShown();
+    if (GetLanguageIndex() == 1 && HasModeFlag(2) != 0) {
+        gMessages = LoadMessages("msg/usa.bmg.l");
     } else {
-        data_ov004_022f19d8 = LoadMessages(data_ov004_022b1e44[func_ov004_02281be4()]);
+        gMessages = LoadMessages(gLanguageBmgNames[GetLanguageIndex()]);
     }
     LoadNceFile(1, BuildFilePathWithLanguage("char/jtMain.nce.l"));
     LoadNceFile(0, BuildFilePathWithLanguage("char/jbMain.nce.l"));
-    LoadFileToVram("char/jtBgMain.ncg.l", func_02075bc8);
+    LoadFileToVram("char/jtBgMain.ncg.l", GXS_LoadBG1Char);
     LoadFileToVram("char/jtBgMain.ncl.l", GXS_LoadBGPltt);
     LoadFileToVram("char/jtObjMain.ncg.l", GXS_LoadOBJ);
     LoadFileToVram("char/xtObjMain.ncl.l", GXS_LoadOBJPltt);
-    LoadFileToVram("char/jbBgStep1.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep1.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/jbBgStep1.ncl.l", GX_LoadBGPltt);
     LoadFileToVram("char/jbObjMain.ncg.l", GX_LoadOBJ);
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
-    v1 = func_ov004_02281bf4();
+    v1 = GetMode();
     switch (v1) {
         case 0:
-            LoadFileToVram("char/jtTop.nsc.l", func_020758c8);
+            LoadFileToVram("char/jtTop.nsc.l", GXS_LoadBG1Scr);
             break;
         case 1:
-            LoadFileToVram("char/jtStep1.nsc.l", func_020758c8);
+            LoadFileToVram("char/jtStep1.nsc.l", GXS_LoadBG1Scr);
             break;
     }
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
@@ -93,34 +93,34 @@ void func_ov004_02282430(void) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     CombineDispcntBits(1, 2);
     CombineDispcntBits(0, 2);
-    func_ov004_02281b5c(StartMainFadeIn);
+    SetUpdateFunction(StartMainFadeIn);
 }
 
-MessageFile *data_ov004_022f19d8;
+MessageFile *gMessages;
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b6c(u32 first, u32 second);
-u32 func_ov004_02281bf4(void);
-void func_ov004_0228cba4(void);
-void func_ov004_022826c0(void);
+void SetPrimaryMenuPair(u32 first, u32 second);
+u32 GetMode(void);
+void CreateAp(void);
+void SetupJb2Menu(void);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 
 void StartMainFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 2, 0x14);
     StartBlendBrightnessFade(2, 0, 2, 0x14);
-    func_ov004_02281b5c(SelectFirstScreenByMode);
+    SetUpdateFunction(SelectFirstScreenByMode);
 }
 
 void SelectFirstScreenByMode(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) == 0 && IsBlendBrightnessFadeSlotBusy(0) == 0) {
-        switch (func_ov004_02281bf4()) {
+        switch (GetMode()) {
             case 0:
-                func_ov004_02281b6c(0, 1);
-                func_ov004_02281b5c(func_ov004_022826c0);
+                SetPrimaryMenuPair(0, 1);
+                SetUpdateFunction(SetupJb2Menu);
                 break;
             case 1:
-                func_ov004_02281b6c(1, 1);
-                func_ov004_02281b5c(func_ov004_0228cba4);
+                SetPrimaryMenuPair(1, 1);
+                SetUpdateFunction(CreateAp);
                 break;
         }
     }

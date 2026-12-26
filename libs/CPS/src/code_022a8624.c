@@ -3,7 +3,7 @@
 #include "code_022a81d8.h"
 
 u8 gMd5PaddingBytes[64] = {0x80};
-void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1);
+void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1);
 
 void CPSi_md5_init(CPSMd5Ctx *context) {
     MI_CpuFill8(context, 0, sizeof(CPSMd5Ctx));
@@ -27,9 +27,9 @@ void CPSi_md5_calc(void *rawContext, const u8 *input, u32 inputLength) {
     if (inputLength >= inputOffset) {
         MI_CpuCopy8(input, &context->mBuffer[bufferIndex], inputOffset);
         bufferIndex = 0;
-        func_ov004_022a8208(context, context->mBuffer);
+        CPSi_md5_block(context, context->mBuffer);
         for (; inputOffset + 63 < inputLength; inputOffset += 64) {
-            func_ov004_022a8208(context, input + inputOffset);
+            CPSi_md5_block(context, input + inputOffset);
         }
     } else {
         inputOffset = 0;
@@ -40,7 +40,7 @@ void CPSi_md5_calc(void *rawContext, const u8 *input, u32 inputLength) {
 void CPSi_md5_result(CPSMd5Ctx *context, u8 *digest) {
     int bufferIndex;
     int paddingLength;
-    func_ov004_022a81d8(digest, &context->mBitCountLow, 8);
+    Md5ResultCopyBytes(digest, &context->mBitCountLow, 8);
     bufferIndex = context->mBitCountLow >> 3 & 0x3f;
     if (bufferIndex < 0x38) {
         paddingLength = 0x38 - bufferIndex;
@@ -49,7 +49,7 @@ void CPSi_md5_result(CPSMd5Ctx *context, u8 *digest) {
     }
     CPSi_md5_calc(context, gMd5PaddingBytes, paddingLength);
     CPSi_md5_calc(context, digest, 8);
-    func_ov004_022a81d8(digest, context, 0x10);
+    Md5ResultCopyBytes(digest, context, 0x10);
 }
 
 u32 ComputeSha1ScheduleWord(u32 index, u32 *words) {

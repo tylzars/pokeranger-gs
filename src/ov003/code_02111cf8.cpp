@@ -62,7 +62,7 @@
 #include "ov003/code_020feb94.h"
 
 CSkyShotObjectManage::CSkyShotObjectManage() {
-    func_02079c2c(0, mUnk_18, 0x100);
+    MIi_CpuClear32(0, mUnk_18, 0x100);
     mUnk_118 = 0;
 }
 

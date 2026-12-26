@@ -7,7 +7,7 @@
 
 struct HttpsEntry gHttpsEntries[4];
 
-void func_ov004_022a5054(HttpsState *a0) {
+void ReuseHttpsEntryBySessionId(HttpsState *a0) {
     s32 v3;
     s32 v2;
     struct HttpsEntry *v1;
@@ -27,7 +27,7 @@ void func_ov004_022a5054(HttpsState *a0) {
     OS_RestoreInterrupts(v2);
 }
 
-void func_ov004_022a50e8(HttpsState *a0, s32 a1, s32 a2) {
+void ReuseHttpsEntryByAddress(HttpsState *a0, s32 a1, s32 a2) {
     s32 v2;
     struct HttpsEntry *v1;
     s32 v3;
@@ -49,7 +49,7 @@ void func_ov004_022a50e8(HttpsState *a0, s32 a1, s32 a2) {
     OS_RestoreInterrupts(v2);
 }
 
-void func_ov004_022a5188(HttpsState *a0, s32 a1, s32 a2) {
+void AddEntryOrReplaceLongestUnused(HttpsState *a0, s32 a1, s32 a2) {
     s64 v2;
     struct HttpsEntry *v3;
     s32 v5;
@@ -96,7 +96,7 @@ void func_ov004_022a5188(HttpsState *a0, s32 a1, s32 a2) {
     OS_RestoreInterrupts(v1);
 }
 
-s32 func_ov004_022a5274(HttpsState *a0) {
+s32 InvalidateHttpsEntry(HttpsState *a0) {
     s32 v3;
     s32 v2;
     struct HttpsEntry *v1;

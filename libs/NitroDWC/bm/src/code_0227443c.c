@@ -44,7 +44,7 @@ struct Unkov004_022ef41c_2 {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov004_0227443c(struct Unkov004_02274e38 *a0) {
+s32 ReadNvramEntriesOffset(struct Unkov004_02274e38 *a0) {
     if (readNvram(0x20, 0x20, a0) == 0) {
         return 0;
     }

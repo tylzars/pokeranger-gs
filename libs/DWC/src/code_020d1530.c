@@ -23,7 +23,7 @@ void func_ov027_020d1530(struct Unkov027_020d1530 *a0) {
 
 void func_ov027_020d15c8(s32 a0, s32 a1) {
     if (a1 != 0) {
-        func_020793c0();
+        OS_Terminate();
     }
     data_ov027_020eac94.mUnk_04 = 2;
 }

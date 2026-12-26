@@ -2,8 +2,8 @@
 
 struct OSResetState sResetState;
 
-void func_020793c0(void);
-void func_0207b828(void);
+void OS_Terminate(void);
+void PXI_Init(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(int fifotag, int proc);
 void WaitByLoop(u32 count);
@@ -19,7 +19,7 @@ void OS_InitReset(void) {
         return;
     }
     sResetState.mIsInitReset = 1;
-    func_0207b828();
+    PXI_Init();
     while (!PXI_IsCallbackReady(12, 1)) {
     }
     PXI_SetFifoRecvCallback(12, ResetFifoReceive);
@@ -29,6 +29,6 @@ void ResetFifoReceive(int tag, u32 data, BOOL err) {
     if ((((data & 0x7f00) << 8) >> 16) == 0x10) {
         sResetState.mIsResetOccurred = 1;
     } else {
-        func_020793c0();
+        OS_Terminate();
     }
 }

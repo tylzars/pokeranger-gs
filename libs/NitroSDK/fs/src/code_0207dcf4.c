@@ -4,7 +4,7 @@
 #include "code_02079d64.h"
 #include "code_0207e930.h"
 
-s32 func_0207d9f0(FSOverlayInfo *a0);
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
 extern OverlayDigest data_020aa084_end[];
 extern OverlayDigest data_020aa084[];
 void MIi_UncompressBackward(void *bottom);
@@ -17,7 +17,7 @@ const u8 data_020a18b4[0x40] = {
 };
 DigestKey data_020a9834 = {data_020a18b4, sizeof(data_020a18b4)};
 
-u32 func_0207dcf4(const OverlayDigest *v1, const u8 *v2, u32 v3) {
+u32 FSi_CompareDigest(const OverlayDigest *v1, const u8 *v2, u32 v3) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
@@ -25,7 +25,7 @@ u32 func_0207dcf4(const OverlayDigest *v1, const u8 *v2, u32 v3) {
 
     MI_CpuFill8(d, 0, sizeof(d));
     MI_CpuCopy8(data_020a9834.mBytes, e, data_020a9834.mLength);
-    func_0207e930((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mLength);
+    DGT_Hash2CalcHmac((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mLength);
     f = 0;
     g = d;
     do {
@@ -38,23 +38,23 @@ u32 func_0207dcf4(const OverlayDigest *v1, const u8 *v2, u32 v3) {
     return f == 0x14;
 }
 
-void func_0207dd88(FSOverlayInfo *info) {
+void FS_StartOverlay(FSOverlayInfo *info) {
     s32 b;
     u32 c;
     void (**d)(void);
     void (**e)(void);
 
-    b = func_0207d9f0(info);
+    b = FSi_GetOverlayBinarySize(info);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         c = 0;
         if (info->mCompressedSizeAndFlags.f.mFlag & 2) {
             if (info->mId < (data_020aa084_end - data_020aa084)) {
-                c = func_0207dcf4(&data_020aa084[info->mId], info->mRamAddress, b);
+                c = FSi_CompareDigest(&data_020aa084[info->mId], info->mRamAddress, b);
             }
         }
         if (c == 0) {
             MI_CpuFill8(info->mRamAddress, 0, b);
-            func_020793c0();
+            OS_Terminate();
             return;
         }
     }

@@ -83,8 +83,8 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
     s32 v31;
     s32 v33;
 
-    v1 = data_020aa19c.func_02001d9c();
-    v2 = (struct Unk02044c24X *) data_020aa0f4.func_0200148c();
+    v1 = gGameData.func_02001d9c();
+    v2 = (struct Unk02044c24X *) gChapterProgress.func_0200148c();
     v3 = 0;
     v6 = mUnk_1b1f0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0f != 0) {

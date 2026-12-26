@@ -2,10 +2,10 @@
 #include "code_020830cc.h"
 #include "code_02083c0c.h"
 
-void func_020842e8(void) {
-    func_02083324();
+void CARD_WaitRomAsync(void) {
+    CARDi_WaitAsync();
 }
 
-s32 func_020842f4(void) {
+s32 CARDi_GetRomAccessor(void) {
     return (s32) CARDi_ReadCard;
 }

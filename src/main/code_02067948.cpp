@@ -19,12 +19,12 @@
 #include "registers.h"
 #include "fx_mtx44.h"
 
-extern "C" s32 func_02072b8c(s32 a0);
-extern "C" s32 func_02072c5c(s32 a0, s32 a1);
+extern "C" s32 LookUpArctan(s32 a0);
+extern "C" s32 FX_Atan2(s32 a0, s32 a1);
 
 u8 data_020a97fc[4] = "Ptr";
 
-// the object behind the handle the table functions data_020a96b0[17..22] are given
+// the object behind the handle the table functions gSyscallPage0[17..22] are given
 
 s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
     struct Unk020678a4 *v1;
@@ -43,55 +43,55 @@ struct WvrState {
     /* 08 */ s32 (*mCallback)(...);
 };
 
-extern struct WvrState data_020c21d0;
+extern struct WvrState gWvrState;
 
-s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
+s32 WVR_StartUpAsync(s32 a0, s32 (*a1)(), s32 a2) {
     s32 v1;
     s32 v2;
 
-    func_0207b828();
+    PXI_Init();
     if (PXI_IsCallbackReady(0xf, 1) == 0) {
         return 2;
     }
-    while (data_020c21d0.mLockId == 0) {
+    while (gWvrState.mLockId == 0) {
         v1 = OS_GetLockID();
         if (v1 == -3) {
             return 7;
         }
-        data_020c21d0.mLockId = v1;
+        gWvrState.mLockId = v1;
     }
     v2 = OS_DisableInterrupts();
-    if (data_020c21d0.mCallback != 0) {
+    if (gWvrState.mCallback != 0) {
         OS_RestoreInterrupts(v2);
         return 5;
     }
-    if (data_020c21d0.mVRam != 0) {
+    if (gWvrState.mVRam != 0) {
         OS_RestoreInterrupts(v2);
         return 5;
     }
     switch (a0) {
         case 4:
-            if (OSi_TryLockVram(4, data_020c21d0.mLockId) == 0) {
+            if (OSi_TryLockVram(4, gWvrState.mLockId) == 0) {
                 OS_RestoreInterrupts(v2);
                 return 6;
             }
-            data_020c21d0.mVRam = 4;
+            gWvrState.mVRam = 4;
             reg_GX_VRAMCNT_C = 0x82;
             break;
         case 8:
-            if (OSi_TryLockVram(8, data_020c21d0.mLockId) == 0) {
+            if (OSi_TryLockVram(8, gWvrState.mLockId) == 0) {
                 OS_RestoreInterrupts(v2);
                 return 6;
             }
-            data_020c21d0.mVRam = 8;
+            gWvrState.mVRam = 8;
             reg_GX_VRAMCNT_D = 0x82;
             break;
         case 0xc:
-            if (OSi_TryLockVram(0xc, data_020c21d0.mLockId) == 0) {
+            if (OSi_TryLockVram(0xc, gWvrState.mLockId) == 0) {
                 OS_RestoreInterrupts(v2);
                 return 6;
             }
-            data_020c21d0.mVRam = 0xc;
+            gWvrState.mVRam = 0xc;
             reg_GX_VRAMCNT_C = 0x82;
             reg_GX_VRAMCNT_D = 0x8a;
             break;
@@ -100,18 +100,18 @@ s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
             return 3;
     }
     if (PXI_IsCallbackReady(0xf, 0) == 0) {
-        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) func_02067c98);
+        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
     if (a1 == 0) {
-        data_020c21d0.mCallback = (int (*)(...))(func_02067d70);
+        gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
     } else {
-        data_020c21d0.mCallback = (int (*)(...))(a1);
+        gWvrState.mCallback = (int (*)(...))(a1);
     }
-    data_020c21d0.mArg = a2;
+    gWvrState.mArg = a2;
     if (PXI_SendWordByFifo(0xf, 0x10000, 0) < 0) {
-        OSi_UnlockVram(data_020c21d0.mVRam, data_020c21d0.mLockId);
-        data_020c21d0.mVRam = 0;
-        data_020c21d0.mCallback = 0;
+        OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
+        gWvrState.mVRam = 0;
+        gWvrState.mCallback = 0;
         OS_RestoreInterrupts(v2);
         return 4;
     }
@@ -119,29 +119,29 @@ s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
     return 1;
 }
 
-s32 func_02067bb8(s32 (*a0)(), s32 a1) {
+s32 WVR_TerminateAsync(s32 (*a0)(), s32 a1) {
     s32 v1;
 
-    func_0207b828();
+    PXI_Init();
     if (PXI_IsCallbackReady(0xf, 1) == 0) {
         return 2;
     }
     v1 = OS_DisableInterrupts();
-    if (data_020c21d0.mCallback != 0) {
+    if (gWvrState.mCallback != 0) {
         OS_RestoreInterrupts(v1);
         return 5;
     }
     if (PXI_IsCallbackReady(0xf, 0) == 0) {
-        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) func_02067c98);
+        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
     if (a0 == 0) {
-        data_020c21d0.mCallback = (int (*)(...))(func_02067d70);
+        gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
     } else {
-        data_020c21d0.mCallback = (int (*)(...))(a0);
+        gWvrState.mCallback = (int (*)(...))(a0);
     }
-    data_020c21d0.mArg = a1;
+    gWvrState.mArg = a1;
     if (PXI_SendWordByFifo(0xf, 0x20000, 0) < 0) {
-        data_020c21d0.mCallback = 0;
+        gWvrState.mCallback = 0;
         OS_RestoreInterrupts(v1);
         return 4;
     }
@@ -149,7 +149,7 @@ s32 func_02067bb8(s32 (*a0)(), s32 a1) {
     return 1;
 }
 
-void func_02067c98(s32 a0, s32 a1) {
+void WvrReceiveCallback(s32 a0, s32 a1) {
     s32 (*v3)(...);
     s32 v1;
     s32 v4;
@@ -157,22 +157,22 @@ void func_02067c98(s32 a0, s32 a1) {
 
     v1 = a1 & ~0xffff;
     v2 = a1 & 0xff;
-    v3 = data_020c21d0.mCallback;
-    v4 = data_020c21d0.mArg;
+    v3 = gWvrState.mCallback;
+    v4 = gWvrState.mArg;
     switch (v1) {
         case 0x10000:
             if (v2 == 7) {
-                if (data_020c21d0.mVRam != 0 && data_020c21d0.mLockId != 0) {
-                    OSi_UnlockVram(data_020c21d0.mVRam, data_020c21d0.mLockId);
-                    data_020c21d0.mVRam = 0;
+                if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
+                    OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
+                    gWvrState.mVRam = 0;
                 }
             }
             break;
         case 0x20000:
             if (v2 == 0) {
-                if (data_020c21d0.mVRam != 0 && data_020c21d0.mLockId != 0) {
-                    OSi_UnlockVram(data_020c21d0.mVRam, data_020c21d0.mLockId);
-                    data_020c21d0.mVRam = 0;
+                if (gWvrState.mVRam != 0 && gWvrState.mLockId != 0) {
+                    OSi_UnlockVram(gWvrState.mVRam, gWvrState.mLockId);
+                    gWvrState.mVRam = 0;
                 }
             }
             PXI_SetFifoRecvCallback(0xf, 0);
@@ -181,9 +181,9 @@ void func_02067c98(s32 a0, s32 a1) {
     if (v3 == 0) {
         return;
     }
-    data_020c21d0.mCallback = 0;
-    data_020c21d0.mArg = 0;
-    v3(v4, v2, &data_020c21d0, 0);
+    gWvrState.mCallback = 0;
+    gWvrState.mArg = 0;
+    v3(v4, v2, &gWvrState, 0);
 }
 
-void func_02067d70(void) {}
+void WvrDummyAsyncCallback(void) {}

@@ -2,7 +2,7 @@
 #include "code_020680f0.h"
 #include "code_0206d068.h"
 
-void func_0206cba4(NNSSndHandle *handle);
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
 extern NNSSndPlayer sPlayer[32];
 
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority) {
@@ -10,7 +10,7 @@ NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s
     NNSSndSeqPlayer *p;
 
     if (handle->mPlayer != 0) {
-        func_0206cba4(handle);
+        NNS_SndHandleReleaseSeq(handle);
     }
     if (g->mPlayerList.mCount >= g->mPlayableSeqCount) {
         p = NNS_FndGetNextListObject(&g->mPlayerList, 0);

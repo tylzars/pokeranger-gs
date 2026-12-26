@@ -76,7 +76,7 @@ s32 func_ov002_0211dab4(CFieldWildPokemon **a0) {
     v2 = v1->mUnk_48;
     v3 = v1->mUnk_46;
     if (v2 != 0) {
-        v2 = MATH_Rand16_i(&data_020c20bc, v2);
+        v2 = MATH_Rand16_i(&gRandContext, v2);
     }
     return v3 + v2;
 }
@@ -286,15 +286,15 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0) {
     u16 v15;
 
     CFieldWildPokemon *v1 = *a0;
-    if (MATH_Rand16_i(&data_020c20bc, 2) == 1) {
+    if (MATH_Rand16_i(&gRandContext, 2) == 1) {
         v1->func_v50(func_ov002_0211dab4(a0));
         return 0;
     }
     s32 v5 = v1->mUnk_838->mUnk_14;
     Unk020031acB sp0(*(Unk020031ac *) &v1->mUnk_7f4);
     if (v5 != 0) {
-        sp0.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;
-        sp0.mUnk_04 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;
+        sp0.mUnk_00 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
+        sp0.mUnk_04 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
     }
     v14 = v1->func_v11();
     v15 = FX_Atan2Idx(sp0.mUnk_04 - v14->mUnk_04, sp0.mUnk_00 - v14->mUnk_00);

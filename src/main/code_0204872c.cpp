@@ -506,7 +506,7 @@ void CCommuWireless::func_v4() {
                 }
                 return;
             }
-            func_02067bb8((s32(*)()) func_02049374, 0);
+            WVR_TerminateAsync((s32(*)()) func_02049374, 0);
             (*(s32 *) &data_020b99f0) = 8;
             break;
     }

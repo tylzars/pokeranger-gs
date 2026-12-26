@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0208a790(WirelessMessage *a0);
+void ProcessMultiBootChildPortMessage(WirelessMessage *a0);
 
 #ifdef __cplusplus
 }

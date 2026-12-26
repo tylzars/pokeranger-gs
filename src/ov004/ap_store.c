@@ -20,17 +20,17 @@
 #include "code_022744ac.h"
 
 ApStore *gApStore;
-void *func_ov004_022975e8(u32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 
 void CreateApStore(void) {
     ApStore *store;
-    store = func_ov004_022975e8(0x6f8, HEAP_ALIGN_CACHE_LINE);
+    store = AllocZeroedExpHeapBlock(0x6f8, HEAP_ALIGN_CACHE_LINE);
     gApStore = store;
     MATHi_CRC16InitTableRev(&store->mWorkCopy.mCrcTable, 0xa001);
     ReadNvramEntries(gApStore);
 }
 
-void func_ov004_022902f8(void) {
+void ReleaseApStore(void) {
     FreeExpHeapBlockAndClearPointer(&gApStore);
 }
 
@@ -179,7 +179,7 @@ u8 GetApEntrySetType(int entryIndex) {
     return gApStore->mPages[entryIndex].mEntry.mSetType;
 }
 
-const u8 data_ov004_022afda0[4] = {0, 0, 0, 0};
+const u8 gAddressNone[4] = {0, 0, 0, 0};
 
 void CopyApEntryToWorkCopy(s32 a0) {
     ApStore *v1 = gApStore;
@@ -187,17 +187,17 @@ void CopyApEntryToWorkCopy(s32 a0) {
 
     *(struct Unkov004_02290730 *) &v1->mWorkCopy.mEntry = *(struct Unkov004_02290730 *) v2;
     v1->mWorkCopy.mEntryIndex = a0;
-    if (memcmp(v2->mIp, data_ov004_022afda0, 4)) {
+    if (memcmp(v2->mIp, gAddressNone, 4)) {
         gApStore->mWorkCopy.mIpNone = 0;
     } else {
         gApStore->mWorkCopy.mIpNone = 1;
     }
-    if (memcmp(v2->mDns, data_ov004_022afda0, 4) || memcmp(v2->mDns + 4, data_ov004_022afda0, 4)) {
+    if (memcmp(v2->mDns, gAddressNone, 4) || memcmp(v2->mDns + 4, gAddressNone, 4)) {
         gApStore->mWorkCopy.mDnsNone = 0;
     } else {
         gApStore->mWorkCopy.mDnsNone = 1;
     }
-    func_ov004_02274624(v2->mNetmaskCidr, gApStore->mWorkCopy.mNetmask);
+    DWCi_BACKUPlConvMaskAddr(v2->mNetmaskCidr, gApStore->mWorkCopy.mNetmask);
 }
 
 extern struct ApStore *gApStore;
@@ -224,7 +224,7 @@ void WriteApWorkCopy(void) {
     WriteApEntryToNvram(workCopy->mEntryIndex);
 }
 
-void func_ov004_022908ec(const ExchangeResult *a0) {
+void WriteApWorkFromExchangeResult(const ExchangeResult *a0) {
     ApStore *const v1 = gApStore;
     s32 v3;
     s32 v6;
@@ -287,7 +287,7 @@ void WriteApWorkFromAossResult(const u8 *response) {
     WriteApWorkCopy();
 }
 
-struct ApStore *func_ov004_02290b10(void) {
+struct ApStore *GetApStore(void) {
     return gApStore;
 }
 
@@ -302,7 +302,7 @@ void ResetApEntry(int entryIndex) {
     WriteApEntryToNvram(entryIndex);
 }
 
-void func_ov004_02290b5c(void) {
+void ResetApEntries(void) {
     s32 i;
     u8 *v4;
     s32 v5;
@@ -312,8 +312,8 @@ void func_ov004_02290b5c(void) {
     for (i = 0; i < 3; i++) {
         gApStore->mPages[i].mEntry.mSetType = 0xff;
     }
-    func_ov004_02275470(&b0);
-    v4 = func_ov004_02274d6c(&b0);
+    DWCi_AUTH_GetNewWiFiInfo(&b0);
+    v4 = DWCi_BACKUPlConvWifiInfo(&b0);
     for (i = 0; i < 2; i++) {
         MI_CpuCopy8(v4, gApStore->mPages[i].mPackedWiFiInfo, 0xe);
     }
@@ -357,8 +357,8 @@ void WriteApEntryToNvram(s32 entryIndex) {
                 MATH_CalcCRC16(&gApStore->mWorkCopy.mCrcTable, gApStore->mPages[slotIndex].mEntry.mIspId, 0xfe);
         }
     }
-    workBuffer = func_ov004_022975e8(0x100, HEAP_ALIGN_CACHE_LINE);
-    func_ov004_022744ac(gApStore, entryFlags, workBuffer);
+    workBuffer = AllocZeroedExpHeapBlock(0x100, HEAP_ALIGN_CACHE_LINE);
+    WriteFlaggedNvramEntries(gApStore, entryFlags, workBuffer);
     FreeExpHeapBlockAndClearPointer(&workBuffer);
 }
 

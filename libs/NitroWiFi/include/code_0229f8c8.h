@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 func_0229f944(const char *a0);
+s32 SOCL_Resolve(const char *a0);
 
 #ifdef __cplusplus
 }
@@ -19,7 +19,7 @@ s32 func_0229f944(const char *a0);
 extern "C" {
 #endif
 
-s32 func_ov004_0229f8c8(void);
+s32 SOCL_CalmDown(void);
 
 #ifdef __cplusplus
 }

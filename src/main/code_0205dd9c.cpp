@@ -203,11 +203,11 @@ void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct Unk0205e8b0Y *a2) {
         return;
     }
     if (!a1) {
-        func_02080988((RTCTime *) &b36);
+        RTC_GetTime((RTCTime *) &b36);
         a1 = &b36;
     }
     if (!a2) {
-        func_020808dc((RTCDate *) &b20);
+        RTC_GetDate((RTCDate *) &b20);
         a2 = &b20;
     }
     if (func_0205bd10_inline()->mUnk_18ce == 0) {
@@ -315,8 +315,8 @@ void Unk020bd32c::func_0205e8b0() {
     struct Vec3 b16;
     struct Unk0205e8b0Y b0;
 
-    func_02080988((RTCTime *) &b16);
-    func_020808dc((RTCDate *) &b0);
+    RTC_GetTime((RTCTime *) &b16);
+    RTC_GetDate((RTCDate *) &b0);
     if (mUnk_08 << 0x1d >> 0x1f == 0) {
         mUnk_08 |= 4;
         mUnk_20 = b16.x;

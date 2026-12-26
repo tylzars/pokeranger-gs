@@ -7,19 +7,19 @@
 
 struct Unk020c64dc data_020c64dc[1];
 
-extern const u16 data_020a0d5c[16][3];
+extern const u16 gTextureBlockTable[16][3];
 
-s32 func_02076170(void) {
+s32 GX_BeginLoadTex(void) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = func_02074180();
-    v2 = data_020a0d5c[v1][0];
-    v3 = data_020a0d5c[v1][1];
-    v4 = data_020a0d5c[v1][2];
+    v1 = GX_ResetBankForTex();
+    v2 = gTextureBlockTable[v1][0];
+    v3 = gTextureBlockTable[v1][1];
+    v4 = gTextureBlockTable[v1][2];
     data_020c64dc->mTextureLoadBankMask = v1;
     data_020c64dc->mTextureLoadFirstBase = v2 << 0xc;
     data_020c64dc->mTextureLoadSecondBase = v3 << 0xc;
@@ -28,13 +28,13 @@ s32 func_02076170(void) {
     return v5;
 }
 
-const u16 data_020a0d5c[16][3] = {
+const u16 gTextureBlockTable[16][3] = {
     {0, 0, 0},      {0x6800, 0, 0},         {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0},
     {0x6860, 0, 0}, {0x6800, 0x6860, 0x20}, {0x6820, 0x6860, 0x20}, {0x6800, 0x6860, 0x40},
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0}};
 
-void func_020761cc(const void *a0, u32 a1, u32 a2) {
+void GX_LoadTex(const void *a0, u32 a1, u32 a2) {
     u32 v1;
     u32 v2;
     u32 v3;
@@ -73,7 +73,7 @@ void func_020761cc(const void *a0, u32 a1, u32 a2) {
     }
 }
 
-void func_0207630c(void) {
+void GX_EndLoadTex(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -87,16 +87,16 @@ void func_0207630c(void) {
     data_020c64dc->mTextureLoadBankMask = 0;
 }
 
-extern const u16 data_020a0d4c[];
+extern const u16 gTexturePaletteBaseTable[];
 
-const u16 data_020a0d4c[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
+const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
-void func_02076358(void) {
+void GX_BeginLoadTexPltt(void) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02074194();
-    v2 = data_020a0d4c[v1 >> 4];
+    v1 = GX_ResetBankForTexPltt();
+    v2 = gTexturePaletteBaseTable[v1 >> 4];
     data_020c64dc[0].mTexturePaletteLoadBankMask = v1;
     data_020c64dc[0].mTexturePaletteLoadBase = v2 << 0xc;
 }

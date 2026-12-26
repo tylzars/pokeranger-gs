@@ -239,7 +239,7 @@ void CCommuCaptureContext::Term() {
     if (v1 != 0) {
         if (v1 != 0) {
             v1->~CCommuIcon();
-            func_0200119c(v1);
+            FreeObject(v1);
         }
         mUnk_204 = 0;
     }
@@ -253,7 +253,7 @@ static inline UnkStruct_020422a4 *func_ov003_020fefb4_inline(CCommuCaptureContex
 
 void CCommuCaptureContext::func_v5(s32 a1) {
     if (func_ov003_020ff4b8() != 0 && (mUnk_28 & 2) != 0) {
-        CTouchPanel *a = data_020aa19c.func_02001d9c();
+        CTouchPanel *a = gGameData.func_02001d9c();
 
         BOOL d;
         u8 *p = (u8 *) &data_020b874c.mUnk_cb8[0].mUnk_08.mUnk_08;
@@ -876,14 +876,14 @@ CSkyScene::CSkyScene() {}
 CSkyScene::~CSkyScene() {}
 
 void CSkyScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(7);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
-    func_02073858(0x40);
-    func_02073708(0x10);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x104 | 0x400;
@@ -892,7 +892,7 @@ void CSkyScene::InitGraphics() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     GX_SetVisiblePlane(0x15);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;

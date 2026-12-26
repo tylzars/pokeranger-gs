@@ -49,13 +49,13 @@ CSignMemoScene::CSignMemoScene() {}
 CSignMemoScene::~CSignMemoScene() {}
 
 void CSignMemoScene::InitGraphics() {
-    func_0206512c();
+    InitRandom();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(1);
     data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(2);
-    func_02073708(0x10);
+    GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
@@ -66,7 +66,7 @@ void CSignMemoScene::InitGraphics() {
     GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(4);
-    func_02073f6c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
@@ -256,15 +256,15 @@ void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
     a0->mUnk_90 = v1;
     if (v1 != 0) {
         reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-        func_020741d0();
-        func_02073f6c(8);
+        GX_ResetBankForSubBG();
+        GX_SetBankForSubOBJ(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
         GXS_SetVisiblePlane(0x10);
         return;
     }
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_020741e4();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80330010;

@@ -8,10 +8,10 @@ extern "C" {
 
 extern u8 gUsbExitKind;
 
-BOOL func_ov004_0228ef48(void);
-void func_ov004_0228ef68(void);
-void func_ov004_0228effc(void);
-void func_ov004_0228f0a4(void);
+BOOL UsbPAD_DetectFold(void);
+void SetupUsb(void);
+void LoadUsbFilesAndSetBgCnt(void);
+void StartUsbFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -31,10 +31,10 @@ void UpdateUsbFadeIn(void);
 extern "C" {
 #endif
 
-void func_ov004_0228f104(void);
-void func_ov004_0228f12c(void);
-void func_ov004_0228f140(void);
-void func_ov004_0228f178(void);
+void UpdateUsbButtonsIn(void);
+void UpdateUsb(void);
+void UpdateUsbInput(void);
+void UpdateUsbNop(void);
 
 #ifdef __cplusplus
 }
@@ -54,7 +54,7 @@ void UpdateUsbResult(void);
 extern "C" {
 #endif
 
-void func_ov004_0228f1c8(void);
+void StartUsbClose(void);
 
 #ifdef __cplusplus
 }
@@ -75,9 +75,9 @@ void UpdateUsbRelease(void);
 extern "C" {
 #endif
 
-void func_ov004_0228f348(u32 a0);
-void func_ov004_0228f434(void);
-void func_ov004_0228f460(void);
+void UsbEventCallback(u32 a0);
+void UpdateUsbMessageResult(void);
+void UpdateUsbMessageClose(void);
 
 #ifdef __cplusplus
 }

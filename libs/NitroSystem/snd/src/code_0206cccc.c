@@ -7,12 +7,12 @@ struct Unk0206ccccB {
     /* 3c */ u8 mUnk_3c;
 };
 
-static inline BOOL func_0206cccc_inline(struct Unk0206ccccB *const *a0) {
+static inline BOOL NNS_SndPlayerSetChannelPriority_inline(struct Unk0206ccccB *const *a0) {
     return *a0 != 0;
 }
 
-void func_0206cccc(struct Unk0206ccccB **a0, s32 a1) {
-    if (!func_0206cccc_inline(a0)) {
+void NNS_SndPlayerSetChannelPriority(struct Unk0206ccccB **a0, s32 a1) {
+    if (!NNS_SndPlayerSetChannelPriority_inline(a0)) {
         return;
     }
     SND_SetPlayerChannelPriority((*a0)->mUnk_3c, a1);

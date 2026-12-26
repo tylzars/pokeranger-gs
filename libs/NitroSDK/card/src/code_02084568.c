@@ -1,6 +1,6 @@
 #include "code_02084568.h"
 
-s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2);
+s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2);
 
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 void WaitByLoop(u32 count);
@@ -9,7 +9,7 @@ OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void CARDi_PulledOutCallback(int tag, u32 data, BOOL err);
 void OS_SpinWait(u32 n);
 void MI_StopDma(u32 dmaNo);
-void func_020793c0(void);
+void OS_Terminate(void);
 u32 PM_ForceToPowerOff(void);
 
 void CARD_TerminateForPulledOut(void) {
@@ -33,7 +33,7 @@ void CARD_TerminateForPulledOut(void) {
     if (doit) {
         CARDi_SendtoPxi(1, 1);
     }
-    func_020793c0();
+    OS_Terminate();
 }
 
 void CARDi_CheckPulledOutCore(u32 id) {
@@ -67,7 +67,7 @@ void CARDi_SendtoPxi(u32 data, u32 wait) {
 s32 WM_Init(void *a0, u16 a1) {
     s32 v1;
 
-    v1 = func_020846d0(a0, a1, 0xf00);
+    v1 = InitWirelessCore(a0, a1, 0xf00);
     if (v1 != 0) {
         return v1;
     }

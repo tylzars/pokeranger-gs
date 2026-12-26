@@ -70,7 +70,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
     BOOL b;
     struct Unkov003_020d1d38T *c;
 
-    data_020aa19c.func_02001d9c();
+    gGameData.func_02001d9c();
     a = func_ov003_020fc174_inline();
     switch (mUnk_16) {
         case 0:

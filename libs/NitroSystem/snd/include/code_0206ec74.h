@@ -11,11 +11,11 @@ struct Unk0206e3f4;
 extern "C" {
 #endif
 
-NNSSndSeqData *func_0206ec74(u32 a0, NNSSndHeap *a1, BOOL a2);
-NNSSndSeqArc *func_0206ece0(u32 a0, NNSSndHeap *a1, BOOL a2);
-SNDBankData *func_0206ed4c(u32 a0, NNSSndHeap *a1, BOOL a2);
-SNDWaveArc *func_0206edb8(u32 a0, NNSSndHeap *a1, BOOL a2);
-struct Unk0206e3f4 *func_0206ee24(s32 fileId, s32 heap, s32 bSetAddr);
+NNSSndSeqData *LoadSeq(u32 a0, NNSSndHeap *a1, BOOL a2);
+NNSSndSeqArc *LoadSeqArc(u32 a0, NNSSndHeap *a1, BOOL a2);
+SNDBankData *LoadBank(u32 a0, NNSSndHeap *a1, BOOL a2);
+SNDWaveArc *LoadWaveArc(u32 a0, NNSSndHeap *a1, BOOL a2);
+struct Unk0206e3f4 *LoadWaveArcTable(s32 fileId, s32 heap, s32 bSetAddr);
 
 #ifdef __cplusplus
 }

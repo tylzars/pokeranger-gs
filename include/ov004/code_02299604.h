@@ -38,32 +38,31 @@ typedef struct Unkov004_0229cd9c {
     /* 20 */ u8 *mEncodedCount;
 } Unkov004_0229cd9c;
 
-extern const char data_ov004_022aff1c[];
-extern struct HttpQueueEntry *data_ov004_022f1b3c;
-extern u8 data_ov004_022f250c[];
+extern const char gHttpBoundaryTemplate[];
+extern struct HttpQueueEntry *gHttpCurrentEntry;
+extern u8 gHttpEntropy[];
 
-struct HttpRequest *func_ov004_02299604(char *a0, s32 a1, u8 *a2, s32 a3, void (*a4)(...),
-                                        struct Unkov004_0229cd9c *a5);
-s32 func_ov004_02299b68(struct HttpRequest *a0);
-void func_ov004_02299b90(struct HttpField *a0);
-s32 func_ov004_02299be4(struct HttpRequest *a0);
-s32 func_ov004_02299c5c(struct HttpRequest *a0);
-void func_ov004_02299ce8(void);
-s32 func_ov004_02299d3c(struct HttpRequest *a0);
-void func_ov004_02299dd4(struct HttpResponse *a0);
-s32 func_ov004_02299e4c(struct HttpResponse *a0, const char *a1, s32 *a2);
-s32 func_ov004_02299f58(struct HttpResponse *a0, char *a1, char **a2);
-s32 func_ov004_0229a05c(struct HttpResponse *a0, char **a1);
-s32 func_ov004_0229a080(s32 a0);
-void func_ov004_0229a08c(void);
-s32 func_ov004_0229a0ac(struct HttpRequest *a0);
-s32 func_ov004_0229a12c(struct HttpRequest *a0, s32 a1);
-void func_ov004_0229a13c(s32 a0, s32 a1);
-s32 func_ov004_0229a178(struct HttpRequest *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov004_0229a1f4(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
-s32 func_ov004_0229a240(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
-struct HttpRequest *func_ov004_0229a28c(struct HttpRequest *a0, s32 a1);
-s32 func_ov004_0229a2a8(const char *a0, const char *a1);
+struct HttpRequest *CreateHttpRequest(char *a0, s32 a1, u8 *a2, s32 a3, void (*a4)(...), struct Unkov004_0229cd9c *a5);
+s32 DeleteHttpRequestAndResponse(struct HttpRequest *a0);
+void FreeHttpFields(struct HttpField *a0);
+s32 DeleteHttpRequest(struct HttpRequest *a0);
+s32 StartHttpRequest(struct HttpRequest *a0);
+void CancelHttpRequests(void);
+s32 ResolveHttpHost(struct HttpRequest *a0);
+void DeleteHttpResponse(struct HttpResponse *a0);
+s32 LocateHttpHeaderValue(struct HttpResponse *a0, const char *a1, s32 *a2);
+s32 GetHttpHeaderValue(struct HttpResponse *a0, char *a1, char **a2);
+s32 GetHttpBody(struct HttpResponse *a0, char **a1);
+s32 IgnoreHttpCertDate(s32 a0);
+void MixHttpRandomEntropy(void);
+s32 OpenHttpSocket(struct HttpRequest *a0);
+s32 CloseHttpSocket(struct HttpRequest *a0, s32 a1);
+void FinishCloseHttpSocket(s32 a0, s32 a1);
+s32 ConnectHttpSocket(struct HttpRequest *a0, s32 a1, s32 a2, s32 a3);
+s32 ReceiveHttpData(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
+s32 SendHttpData(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
+struct HttpRequest *ShutdownHttpSocket(struct HttpRequest *a0, s32 a1);
+s32 CompareHttpString(const char *a0, const char *a1);
 
 #ifdef __cplusplus
 }

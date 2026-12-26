@@ -9,7 +9,7 @@ extern "C" {
 
 s32 func_0206e734(s32 a0);
 s32 func_0206e744(s32 a0);
-void func_0206e768(NNSSndHeapSection *a0);
+void InitHeapSection(NNSSndHeapSection *a0);
 
 #ifdef __cplusplus
 }

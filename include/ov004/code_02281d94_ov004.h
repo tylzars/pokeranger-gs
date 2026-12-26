@@ -161,7 +161,7 @@ typedef struct Unkov004_022f19d0 {
 
 extern ChildWaitSession *gChildWaitSession;
 
-void func_ov004_02281d94(void (*a0)(s32));
+void CreateChildWaitSession(void (*a0)(s32));
 
 #ifdef __cplusplus
 }
@@ -171,7 +171,7 @@ void func_ov004_02281d94(void (*a0)(s32));
 extern "C" {
 #endif
 
-void func_ov004_02281f10(void);
+void ConfirmChildWaitUser(void);
 
 #ifdef __cplusplus
 }
@@ -191,7 +191,7 @@ u8 *GetChildUserBuffer(void);
 extern "C" {
 #endif
 
-void func_ov004_02281f34(TaskEntry *a0, void *a1);
+void AdvanceChildWaitSession(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@
 #include "code_02094020.h"
 #include "code_020948c8.h"
 
-void func_02094ce4(ThrowState *a0, s32 a1, s32 a2) {
+void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2) {
     struct CatchRecord *v1;
 
     v1 = (struct CatchRecord *) (a0->mFramePointer + a1);
@@ -23,29 +23,29 @@ void func_02094ce4(ThrowState *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_02094d40(ThrowState *a0) {
+void DispatchThrow(ThrowState *a0) {
     u8 *v1;
     UnwindInfo b16;
     struct Unk02094d40W b4;
     u32 b0;
 
-    func_02093b74(a0->mReturnAddress, (struct Unk020954ac *) &b16);
+    FindExceptionRecordForAddress(a0->mReturnAddress, (struct Unk020954ac *) &b16);
     if (b16.mFrameHeader == NULL) {
-        func_02095268();
+        CallTerminateHandler();
     }
     ParseExceptionFrameRecord((Unk020954acC *) a0, (Unk020954acD *) &b16);
     if (a0->mTypeName != NULL) {
         a0->mCatchRecord = NULL;
     } else {
-        a0->mCatchRecord = func_020948d0(a0, &b16);
+        a0->mCatchRecord = FindActiveCatch(a0, &b16);
         if (a0->mCatchRecord == NULL) {
-            func_02095268();
+            CallTerminateHandler();
         }
     }
-    v1 = func_02094b08(a0, &b16, &b0);
+    v1 = FindMatchingCatch(a0, &b16, &b0);
     b4.mUnk_00 = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
     ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mUnk_04), &b4.mUnk_08);
-    func_02094020(a0, &b16, v1);
-    func_02094ce4(a0, b4.mUnk_08, b0);
+    RunUnwindActions(a0, &b16, v1);
+    StoreCaughtException(a0, b4.mUnk_08, b0);
     func_0209559c(a0, &b16, b16.mFunction + b4.mUnk_04);
 }

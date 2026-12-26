@@ -37,7 +37,7 @@ extern BuildInfoLayout BuildInfo;
 #ifdef __cplusplus
 extern "C" {
 #endif
-const void *func_02000b9c(const void *symbol);
+const void *OSi_ReferSymbol(const void *symbol);
 #ifdef __cplusplus
 }
 #endif

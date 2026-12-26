@@ -7,7 +7,7 @@ s32 func_ov027_020d0234(void);
 
 s32 func_ov027_020d0164(void) {
     if (data_ov027_020eac80.mUnk_04->mUnk_1150 == 4) {
-        func_020793c0();
+        OS_Terminate();
     }
     func_ov027_020d00c0(2);
     *(u16 *) &data_ov027_020eac80.mUnk_04->mUnk_fc0.mBssid[4] = 0xffff;

@@ -6,7 +6,7 @@
 
 extern u32 gNextSendBlockSetMask;
 
-void func_02087b48(u8 *childData, u32 child) {
+void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     struct ChildMessage m;
     s32 s;
     u8 *p;
@@ -16,7 +16,7 @@ void func_02087b48(u8 *childData, u32 child) {
     if (child == 0 || child > 15) {
         return;
     }
-    p = func_0208c0d0(childData + 10, &m, child);
+    p = MBi_SetRecvBufferFromChild(childData + 10, &m, child);
     s = mbc->mPCommState[child - 1];
     switch (m.mKind) {
         case 7: {

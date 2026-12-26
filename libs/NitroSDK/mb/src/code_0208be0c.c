@@ -4,9 +4,9 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02087454.h"
 
-s32 func_0208bdc4(void);
+s32 MBi_IsTaskAvailable(void);
 
-void func_0208be0c(WorkerTask *a0, void *a1, void *a2, s32 a3) {
+void MBi_SetTask(WorkerTask *a0, void *a1, void *a2, s32 a3) {
     WorkerQueue *v1;
     u32 v2;
     u32 v3;
@@ -17,7 +17,7 @@ void func_0208be0c(WorkerTask *a0, void *a1, void *a2, s32 a3) {
 
     v1 = mbi_task_work;
     v2 = a3;
-    if (func_0208bdc4() == 0) {
+    if (MBi_IsTaskAvailable() == 0) {
         return;
     }
     if (a0->mInUse != 0) {

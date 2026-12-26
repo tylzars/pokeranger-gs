@@ -31,9 +31,9 @@ u8 data_ov004_022f2adc[0x80];
 
 u8 data_ov004_022f2a80[0x5c];
 
-u8 data_ov004_022f29c8[0x18];
+u8 gDownloadEncodedApInfo[0x18];
 
-u8 data_ov004_022f29b4[0x14];
+u8 gDownloadEncodedMacAddress[0x14];
 
 s32 data_ov004_022f2978;
 
@@ -42,87 +42,87 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct HttpRequest **a1, 
     struct HttpRequest *v2;
     s32 v3;
 
-    if (func_ov004_0229c5e8((struct Unkov004_022f29a8 *) data_ov004_022f2a5c,
-                            (struct Unkov004_022f29a8 *) data_ov004_022f2a68) == 0) {
-        data_ov004_022f2990 = 8;
+    if (EncodeDownloadUserAndRhGameCode((struct Unkov004_022f29a8 *) data_ov004_022f2a5c,
+                                        (struct Unkov004_022f29a8 *) data_ov004_022f2a68) == 0) {
+        gDownloadError = 8;
         return 0;
     }
-    v1 = (struct Unkov004_0229cd9c *) data_ov004_022f2980(sizeof(struct Unkov004_0229cd9c), 4);
+    v1 = (struct Unkov004_0229cd9c *) gDownloadAlloc(sizeof(struct Unkov004_0229cd9c), 4);
     if (v1 == 0) {
-        data_ov004_022f2990 = 1;
+        gDownloadError = 1;
         return 0;
     }
     v1->mCallback = data_ov004_022f298c;
     v1->mDoneQueue = 0;
-    if (func_ov004_0229d680() == 0) {
-        data_ov004_022f2994(v1);
-        data_ov004_022f2990 = 2;
+    if (TrySetDownloadBusy() == 0) {
+        gDownloadFree(v1);
+        gDownloadError = 2;
         return 0;
     }
-    v2 = func_ov004_02299604(data_ov004_022f2984, 1, a3, a4, (void (*)(...)) func_ov004_0229c698, v1);
+    v2 = CreateHttpRequest(data_ov004_022f2984, 1, a3, a4, (void (*)(...)) FinishDownloadRequest, v1);
     if (v2 == 0) {
-        func_ov004_0229d6c8();
-        data_ov004_022f2994(v1);
-        data_ov004_022f2990 = 3;
+        ClearDownloadBusy();
+        gDownloadFree(v1);
+        gDownloadError = 3;
         return 0;
     }
     *a0 = v1;
     *a1 = v2;
-    if (func_ov004_02298e5c(v2, (u8 *) data_ov004_022b2f30, 1) == 0 ||
-        func_ov004_02298dc4(v2, "User-Agent", data_ov004_022f29fc) == 0 ||
-        func_ov004_02298de8(v2, "gamecd", data_ov004_022f29a8) == 0 ||
-        func_ov004_02298de8(v2, "rhgamecd", data_ov004_022f2a5c) == 0 ||
-        func_ov004_02298de8(v2, "passwd", data_ov004_022f29e0) == 0 ||
-        func_ov004_02298de8(v2, "token", data_ov004_022f297c) == 0 ||
-        func_ov004_02298de8(v2, "userid", data_ov004_022f2a68) == 0 ||
-        func_ov004_02298de8(v2, "macadr", data_ov004_022f29b4) == 0 || func_ov004_02298de8(v2, "action", a2) == 0 ||
-        (data_ov004_022f299c[0] != 0 && func_ov004_02298de8(v2, "attr1", data_ov004_022f299c[0]) == 0) ||
-        (data_ov004_022f299c[1] != 0 && func_ov004_02298de8(v2, "attr2", data_ov004_022f299c[1]) == 0) ||
-        (data_ov004_022f299c[2] != 0 && func_ov004_02298de8(v2, "attr3", data_ov004_022f299c[2]) == 0) ||
-        (data_ov004_022f2978 != 0 && func_ov004_02298de8(v2, "apinfo", data_ov004_022f29c8) == 0)) {
+    if (SetHttpAuthorities(v2, (u8 *) data_ov004_022b2f30, 1) == 0 ||
+        SetHttpHeader(v2, "User-Agent", gDownloadUserAgent) == 0 ||
+        SetHttpPostField(v2, "gamecd", gDownloadEncodedGameCode) == 0 ||
+        SetHttpPostField(v2, "rhgamecd", data_ov004_022f2a5c) == 0 ||
+        SetHttpPostField(v2, "passwd", gDownloadEncodedPassword) == 0 ||
+        SetHttpPostField(v2, "token", data_ov004_022f297c) == 0 ||
+        SetHttpPostField(v2, "userid", data_ov004_022f2a68) == 0 ||
+        SetHttpPostField(v2, "macadr", gDownloadEncodedMacAddress) == 0 || SetHttpPostField(v2, "action", a2) == 0 ||
+        (gDownloadEncodedAttrs[0] != 0 && SetHttpPostField(v2, "attr1", gDownloadEncodedAttrs[0]) == 0) ||
+        (gDownloadEncodedAttrs[1] != 0 && SetHttpPostField(v2, "attr2", gDownloadEncodedAttrs[1]) == 0) ||
+        (gDownloadEncodedAttrs[2] != 0 && SetHttpPostField(v2, "attr3", gDownloadEncodedAttrs[2]) == 0) ||
+        (data_ov004_022f2978 != 0 && SetHttpPostField(v2, "apinfo", gDownloadEncodedApInfo) == 0)) {
         goto fail;
     }
     if (a5 != 0) {
-        v3 = func_ov004_0229d768(a5);
+        v3 = GetDownloadStringLength(a5);
         if (v3 > 0x40) {
-            data_ov004_022f2990 = 7;
-            func_ov004_0229c9c8((s32) v1, (s32) v2);
+            gDownloadError = 7;
+            DeleteDownloadRequest((s32) v1, (s32) v2);
             return 0;
         }
-        func_ov004_0229d780((struct Unkov004_0229c5e8Z *) data_ov004_022f2a80, 0x59);
-        func_ov004_0229c068((struct Unkov004_022f29a8 *) data_ov004_022f2a80, a5, v3);
-        if (func_ov004_02298de8(v2, "optionallogdata", data_ov004_022f2a80) == 0) {
+        ClearDownloadMemory((struct Unkov004_0229c5e8Z *) data_ov004_022f2a80, 0x59);
+        EncodeDownloadBase64((struct Unkov004_022f29a8 *) data_ov004_022f2a80, a5, v3);
+        if (SetHttpPostField(v2, "optionallogdata", data_ov004_022f2a80) == 0) {
             goto fail;
         }
     }
     return 1;
 fail:
-    ((s32(*)(...)) func_ov004_0229c9c8)(v1, v2);
-    data_ov004_022f2990 = 1;
+    ((s32(*)(...)) DeleteDownloadRequest)(v1, v2);
+    gDownloadError = 1;
     return 0;
 }
 
-extern s32 data_ov004_022f2998;
+extern s32 gDownloadHttpId;
 
 extern s32 (*data_ov004_022f298c)(...);
 
-s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, s32 a1) {
+s32 StartDownloadRequest(struct Unkov004_0229cd9c *a0, s32 a1) {
     s32 v1;
 
-    func_ov004_0229d62c();
-    v1 = func_ov004_02299c5c((struct HttpRequest *) a1);
+    LockDownloadMutex();
+    v1 = StartHttpRequest((struct HttpRequest *) a1);
     a0->mHttpId = v1;
-    data_ov004_022f2998 = v1;
-    func_ov004_0229d640();
+    gDownloadHttpId = v1;
+    UnlockDownloadMutex();
     if (a0->mHttpId >= 0) {
         return 1;
     }
-    func_ov004_0229c9c8((s32) a0, a1);
-    (*(s32 *) &data_ov004_022f2990) = 3;
+    DeleteDownloadRequest((s32) a0, a1);
+    (*(s32 *) &gDownloadError) = 3;
     return 0;
 }
 
-s32 func_ov004_0229cdfc(struct Unkov004_022f29a8 *a0) {
+s32 SendDownloadCountRequest(struct Unkov004_022f29a8 *a0) {
     struct Unkov004_0229cd9c *b12;
     struct HttpRequest *b8;
 
@@ -131,10 +131,10 @@ s32 func_ov004_0229cdfc(struct Unkov004_022f29a8 *a0) {
     }
     b12->mKind = 1;
     b12->mData = a0;
-    return func_ov004_0229cd9c((struct Unkov004_0229cd9c *) b12, (s32) b8) != 0;
+    return StartDownloadRequest((struct Unkov004_0229cd9c *) b12, (s32) b8) != 0;
 }
 
-s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
+s32 SendDownloadListRequest(void *a0, s32 a1, s32 a2) {
     struct Unkov004_0229cd9c *v1;
     s32 v2;
     u8 v3[12];
@@ -147,62 +147,62 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
     if (v4 < 0x80) {
         v4 = 0x80;
     }
-    v5 = (u8 *) data_ov004_022f2980(v4, 4);
+    v5 = (u8 *) gDownloadAlloc(v4, 4);
     if (v5 == 0) {
-        data_ov004_022f2990 = 1;
+        gDownloadError = 1;
         return 0;
     }
-    v6 = func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) v3, a1);
-    v7 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
+    v6 = WriteDownloadDecimal((struct Unkov004_0229c4e8Z *) v3, a1);
+    v7 = (u8 *) gDownloadAlloc(GetBase64EncodedSize(v6) + 1, 4);
     if (v7 == 0) {
-        data_ov004_022f2994(v5);
-        data_ov004_022f2990 = 1;
+        gDownloadFree(v5);
+        gDownloadError = 1;
         return 0;
     }
-    v7[func_ov004_0229c068((struct Unkov004_022f29a8 *) v7, v3, v6)] = 0;
-    v6 = func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) v3, a2);
-    v8 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
+    v7[EncodeDownloadBase64((struct Unkov004_022f29a8 *) v7, v3, v6)] = 0;
+    v6 = WriteDownloadDecimal((struct Unkov004_0229c4e8Z *) v3, a2);
+    v8 = (u8 *) gDownloadAlloc(GetBase64EncodedSize(v6) + 1, 4);
     if (v8 == 0) {
-        data_ov004_022f2994(v7);
-        data_ov004_022f2994(v5);
-        data_ov004_022f2990 = 1;
+        gDownloadFree(v7);
+        gDownloadFree(v5);
+        gDownloadError = 1;
         return 0;
     }
-    v8[func_ov004_0229c068((struct Unkov004_022f29a8 *) v8, v3, v6)] = 0;
+    v8[EncodeDownloadBase64((struct Unkov004_022f29a8 *) v8, v3, v6)] = 0;
     if (func_ov004_0229c9f4((struct Unkov004_0229cd9c **) &v1, (struct HttpRequest **) &v2, (u8 *) data_ov004_022b002c,
                             (u8 *) v5, v4, 0) == 0) {
-        data_ov004_022f2994(v8);
-        data_ov004_022f2994(v7);
-        data_ov004_022f2994(v5);
+        gDownloadFree(v8);
+        gDownloadFree(v7);
+        gDownloadFree(v5);
         return 0;
     }
-    if (func_ov004_02298de8((struct HttpRequest *) v2, (char *) "offset", v7) != 0 &&
-        func_ov004_02298de8((struct HttpRequest *) v2, (char *) "num", v8) != 0) {
+    if (SetHttpPostField((struct HttpRequest *) v2, (char *) "offset", v7) != 0 &&
+        SetHttpPostField((struct HttpRequest *) v2, (char *) "num", v8) != 0) {
         v1->mKind = 2;
         v1->mData = a0;
         v1->mEncodedOffset = v7;
         v1->mEncodedCount = v8;
         v1->mRequestedAmount = a2;
         v1->mListBuffer = v5;
-        if (func_ov004_0229cd9c(v1, v2) != 0) {
+        if (StartDownloadRequest(v1, v2) != 0) {
             return 1;
         }
-        data_ov004_022f2994(v8);
-        data_ov004_022f2994(v7);
-        data_ov004_022f2994(v5);
+        gDownloadFree(v8);
+        gDownloadFree(v7);
+        gDownloadFree(v5);
         return 0;
     }
-    data_ov004_022f2994(v8);
-    data_ov004_022f2994(v7);
-    data_ov004_022f2994(v5);
-    func_ov004_0229c9c8((s32) v1, v2);
-    data_ov004_022f2990 = 1;
+    gDownloadFree(v8);
+    gDownloadFree(v7);
+    gDownloadFree(v5);
+    DeleteDownloadRequest((s32) v1, v2);
+    gDownloadError = 1;
     return 0;
 }
 
 static inline s32 func_ov004_0229d13c_inline(s32 *a0, s8 *a1, u8 *a2, s32 a3) {
-    a2[func_ov004_0229c068((struct Unkov004_022f29a8 *) a2, a1, a3)] = 0;
-    return func_ov004_02298de8((struct HttpRequest *) *a0, (char *) "contents", a2);
+    a2[EncodeDownloadBase64((struct Unkov004_022f29a8 *) a2, a1, a3)] = 0;
+    return SetHttpPostField((struct HttpRequest *) *a0, (char *) "contents", a2);
 }
 
 s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
@@ -213,43 +213,43 @@ s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
     u8 *v5;
 
     if (a2 < ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac) {
-        data_ov004_022f2990 = 7;
+        gDownloadError = 7;
         return 0;
     }
-    v3 = func_ov004_0229d768(a0);
+    v3 = GetDownloadStringLength(a0);
     if (v3 > 0x20) {
-        data_ov004_022f2990 = 7;
+        gDownloadError = 7;
         return 0;
     }
-    v4 = v3 <= 0 ? 0 : func_ov004_0229c04c(v3);
-    v5 = (u8 *) data_ov004_022f2980(v4 + 1, 4);
+    v4 = v3 <= 0 ? 0 : GetBase64EncodedSize(v3);
+    v5 = (u8 *) gDownloadAlloc(v4 + 1, 4);
     if (v5 == 0) {
-        data_ov004_022f2990 = 1;
+        gDownloadError = 1;
         return 0;
     }
     if (func_ov004_0229c9f4(&v1, (struct HttpRequest **) &v2, (u8 *) data_ov004_022b0038, a1,
                             ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac, a3) == 0) {
-        data_ov004_022f2994(v5);
+        gDownloadFree(v5);
         return 0;
     }
     if (v4 <= 0 || func_ov004_0229d13c_inline(&v2, a0, v5, v3) != 0) {
         v1->mKind = 3;
         v1->mData = v5;
         v1->mRequestedAmount = ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac;
-        if (func_ov004_0229cd9c(v1, v2) != 0) {
+        if (StartDownloadRequest(v1, v2) != 0) {
             return 1;
         }
-        data_ov004_022f2994(v5);
+        gDownloadFree(v5);
         return 0;
     }
-    func_ov004_0229c9c8((s32) v1, v2);
-    data_ov004_022f2994(v5);
-    data_ov004_022f2990 = 1;
+    DeleteDownloadRequest((s32) v1, v2);
+    gDownloadFree(v5);
+    gDownloadError = 1;
     return 0;
 }
 
-s32 func_ov004_0229d300(s32 a0, s32 a1) {
-    return func_ov004_0229a354((s32 *) a0, (s32 *) a1);
+s32 GetDownloadHttpProgress(s32 a0, s32 a1) {
+    return GetHttpProgress((s32 *) a0, (s32 *) a1);
 }
 
 typedef struct Unkov004_0229c698 {
@@ -264,22 +264,22 @@ typedef struct Unkov004_0229c698 {
     /* 20 */ s32 mEncodedCount;
 } Unkov004_0229c698;
 
-s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1) {
+s32 ReadDownloadFileCount(s32 a0, struct Unkov004_0229c698 *a1) {
     s32 v1;
     s32 sp0;
 
-    v1 = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) &sp0);
+    v1 = GetHttpBody((struct HttpResponse *) a0, (char **) &sp0);
     if (v1 >= 0) {
-        *a1->mData = func_ov004_0229d7ac((s8 *) sp0, v1);
+        *a1->mData = ReadDownloadDecimal((s8 *) sp0, v1);
         return *a1->mData >= 0;
     }
     return 0;
 }
 
-s32 func_ov004_0229d360(s32 a0, struct Unkov004_0229c698 *a1) {
+s32 IsDownloadContentsComplete(s32 a0, struct Unkov004_0229c698 *a1) {
     u8 sp0[4];
 
-    s32 v1 = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) sp0);
+    s32 v1 = GetHttpBody((struct HttpResponse *) a0, (char **) sp0);
     return v1 == a1->mRequestedAmount;
 }
 
@@ -294,19 +294,19 @@ typedef struct Unkov004_0229d38cX {
     /* 01 */ s8 mUnk_01;
 } Unkov004_0229d38cX;
 
-s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
+s32 ReadDownloadFileList(s32 a0, struct Unkov004_0229d38cY *a1) {
     s32 ok = 0;
     s8 *text;
     struct Unkov004_0229d38cX *header;
     s32 len;
 
-    func_ov004_0229d780((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
-    if (func_ov004_02299f58((struct HttpResponse *) a0, (char *) "Content-Length", (char **) &header) > 0) {
+    ClearDownloadMemory((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
+    if (GetHttpHeaderValue((struct HttpResponse *) a0, (char *) "Content-Length", (char **) &header) > 0) {
         if (header->mUnk_00 == 0x30 && header->mUnk_01 == 0) {
             return 1;
         }
     }
-    len = func_ov004_0229a05c((struct HttpResponse *) a0, (char **) &text);
+    len = GetHttpBody((struct HttpResponse *) a0, (char **) &text);
     if (len > 0) {
         s32 pos = 0;
         s32 i;
@@ -335,7 +335,7 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                         if (field == 5) {
                             s32 size = pos - 1 - start;
                             s32 value;
-                            if (size > 8 || (value = func_ov004_0229d7ac(&text[start], size)) < 0) {
+                            if (size > 8 || (value = ReadDownloadDecimal(&text[start], size)) < 0) {
                                 goto done;
                             }
                             record->mUnk_ac = value;
@@ -351,15 +351,15 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                             if (size > 0x20) {
                                 goto done;
                             }
-                            func_ov004_0229d794((u8 *) record, (u8 *) &text[start], size);
+                            CopyDownloadData((u8 *) record, (u8 *) &text[start], size);
                             break;
                         }
                         case 1: {
                             s32 size = pos - start;
-                            if ((u32) func_ov004_0229c040(size) > 0x66) {
+                            if ((u32) GetBase64DecodedSize(size) > 0x66) {
                                 goto done;
                             }
-                            func_ov004_0229c160(record->mUnk_22, &text[start], size);
+                            DecodeDownloadBase64(record->mUnk_22, &text[start], size);
                             record->mUnk_86 = 0;
                             break;
                         }
@@ -368,7 +368,7 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                             if (size > 0xa) {
                                 goto done;
                             }
-                            func_ov004_0229d794((u8 *) record->mUnk_88, (u8 *) &text[start], size);
+                            CopyDownloadData((u8 *) record->mUnk_88, (u8 *) &text[start], size);
                             break;
                         }
                         case 3: {
@@ -376,7 +376,7 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                             if (size > 0xa) {
                                 goto done;
                             }
-                            func_ov004_0229d794((u8 *) record->mUnk_93, (u8 *) &text[start], size);
+                            CopyDownloadData((u8 *) record->mUnk_93, (u8 *) &text[start], size);
                             break;
                         }
                         case 4: {
@@ -384,13 +384,13 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                             if (size > 0xa) {
                                 goto done;
                             }
-                            func_ov004_0229d794((u8 *) record->mUnk_9e, (u8 *) &text[start], size);
+                            CopyDownloadData((u8 *) record->mUnk_9e, (u8 *) &text[start], size);
                             break;
                         }
                         case 5: {
                             s32 size = pos - start;
                             s32 value;
-                            if (size > 8 || (value = func_ov004_0229d7ac(&text[start], size)) < 0) {
+                            if (size > 8 || (value = ReadDownloadDecimal(&text[start], size)) < 0) {
                                 goto done;
                             }
                             record->mUnk_ac = value;

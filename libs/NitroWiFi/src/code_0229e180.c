@@ -12,7 +12,7 @@ u8 *SOCLi_InitCommandPipe(u8 *messages, SOCLiSocketCommandPipe *pipe, SOCLSocket
     stackBottom = messages + SOCLi_GetSizeCommandPipe(param);
     OS_InitMessageQueue(&pipe->mQueue, (void **) messages, param->mQueueMax);
     OS_InitMutex(&pipe->mInUse);
-    OS_CreateThread(&pipe->mThread, (void (*)(void *)) func_ov004_0229ddec, pipe, stackBottom, param->mStackSize,
+    OS_CreateThread(&pipe->mThread, (void (*)(void *)) SOCLi_CommandPacketHandler, pipe, stackBottom, param->mStackSize,
                     param->mPriority);
     OS_WakeupThreadDirect(&pipe->mThread);
     return stackBottom;

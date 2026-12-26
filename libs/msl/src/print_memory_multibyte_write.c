@@ -32,7 +32,7 @@ FILE gStdioFiles[3] = {
      0,
      (FileReadFunc) SwiReadBytes,
      SwiWriteBytes,
-     (FileCloseFunc) func_020939f0,
+     (FileCloseFunc) SwiCloseFile,
      0},
     {1,
      0,
@@ -58,7 +58,7 @@ FILE gStdioFiles[3] = {
      0,
      (FileReadFunc) SwiReadBytes,
      SwiWriteBytes,
-     (FileCloseFunc) func_020939f0,
+     (FileCloseFunc) SwiCloseFile,
      0},
     {2,
      0,
@@ -84,7 +84,7 @@ FILE gStdioFiles[3] = {
      0,
      (FileReadFunc) SwiReadBytes,
      SwiWriteBytes,
-     (FileCloseFunc) func_020939f0,
+     (FileCloseFunc) SwiCloseFile,
      0},
 };
 

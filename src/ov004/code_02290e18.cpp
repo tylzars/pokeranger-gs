@@ -53,25 +53,25 @@ void func_ov004_02290e18(void) {
     s32 v2;
     u8 sp0[4];
 
-    data_ov004_022f1a8c = (Unkov004_022f1a8c_2 *) func_ov004_022975e8(0xa0, 4);
+    data_ov004_022f1a8c = (Unkov004_022f1a8c_2 *) AllocZeroedExpHeapBlock(0xa0, 4);
     data_ov004_022f1a8c->mUnk_98 = (int) LoadFile((const u8 *) data_ov004_022b25ac, (u32 *) sp0, 0x20);
-    func_0206c82c();
+    NNS_SndInit();
     v1 = data_ov004_022f1a8c;
     func_0206deb0((Unkov004_022f1a8c_3 *) v1, (void *) v1->mUnk_98);
     NNS_SndArcPlayerSetup(0);
-    func_0206cb98((Unk020c4664_3 **) &data_ov004_022f1a8c->mUnk_94);
+    NNS_SndHandleInit((Unk020c4664_3 **) &data_ov004_022f1a8c->mUnk_94);
     for (v2 = 0; v2 < 0x20; v2++) {
         NNS_SndPlayerSetPlayerVolume(v2, 0x7f);
         NNS_SndPlayerSetPlayableSeqCount(v2, 1);
         NNS_SndPlayerSetAllocatableChannel(v2, 0);
     }
-    data_ov004_022f1a8c->mUnk_9c = (s32) func_ov004_022988b4(0, func_ov004_02290f9c, NULL, 0xc8);
+    data_ov004_022f1a8c->mUnk_9c = (s32) AddTask(0, UpdateSound, NULL, 0xc8);
 }
 
 struct Unkov004_022f1998_3;
 
 struct Unkov004_022f1998_3 *func_ov004_02290ee8(void) {
-    func_ov004_0229895c(0, (TaskEntry *) (*(Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c)->mUnk_9c);
+    RequestTaskRemoval(0, (TaskEntry *) (*(Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c)->mUnk_9c);
     return ((struct Unkov004_022f1998_3 * (*) (...))
                 FreeExpHeapBlockAndClearPointer)(((Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c));
 }
@@ -81,17 +81,17 @@ void StartSoundSeq(u32 index) {
 }
 
 void SetSoundSeqVolume(u32 volume) {
-    func_0206cc78(&data_ov004_022f1a8c->mUnk_94, volume);
+    NNS_SndPlayerSetVolume(&data_ov004_022f1a8c->mUnk_94, volume);
 }
 
 void SetSoundSeqTrackPitch(u32 tracks, u32 pitch) {
-    func_0206cd1c(&data_ov004_022f1a8c->mUnk_94, tracks, pitch);
+    NNS_SndPlayerSetTrackPitch(&data_ov004_022f1a8c->mUnk_94, tracks, pitch);
 }
 
 void StopSoundSeq(void) {
-    func_0206cb24((s32 *) &data_ov004_022f1a8c->mUnk_94, 0);
+    NNS_SndPlayerStopSeq((s32 *) &data_ov004_022f1a8c->mUnk_94, 0);
 }
 
-void func_ov004_02290f9c(TaskEntry *task, void *arg) {
+void UpdateSound(TaskEntry *task, void *arg) {
     NNS_SndMain();
 }

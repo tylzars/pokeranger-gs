@@ -80,34 +80,34 @@ extern "C" {
 #endif
 
 extern char data_ov004_022b1920[5];
-extern ExchangeResult data_ov004_022f057c;
+extern ExchangeResult gExchangeResult;
 extern struct Unkov004_022f0590 data_ov004_022f0590;
 extern struct Unkov004_0227ad9cB data_ov004_022f0790;
-extern struct Unkov004_022f0664 data_ov004_022f0664;
-extern struct Unkov004_0227aca0B data_ov004_022f08b8;
-extern struct Unkov004_0227aca0B data_ov004_022f08c0;
-extern char data_ov004_022f0920[];
-extern u8 data_ov004_022f0944[];
+extern struct Unkov004_022f0664 gExchangeResultItems;
+extern struct Unkov004_0227aca0B gMacAddress;
+extern struct Unkov004_0227aca0B gSelectedEntryAddress;
+extern char gSelectedEntryName[];
+extern u8 gBodyBuffer[];
 
-s32 func_ov004_0227a5a0(void);
-s32 func_ov004_0227a834(s32 a0, SOCSockAddrIn *a1, u8 *a2, void *a3, s32 a4);
-s32 func_ov004_0227a84c(s32 a0, void *a1, s32 a2);
-s32 func_ov004_0227a888(s32 a0, void *a1, void *a2, s32 a3);
-u8 *func_ov004_0227a894(u8 *a0, s32 *a1, s32 *a2);
-u8 *func_ov004_0227a904(u8 **a0, u8 *a1, s32 *a2, s32 *a3);
-u8 *func_ov004_0227a954(u8 *a0, s32 *a1, s32 *a2);
-s32 func_ov004_0227a988(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4);
-u8 *func_ov004_0227aa4c(u8 *a0, s32 a1, void *a2, s32 a3);
-s32 func_ov004_0227aaac(u8 *a0, s32 a1, void *a2, s32 a3);
-s32 func_ov004_0227aad4(u8 *a0, s32 *a1);
-s32 func_ov004_0227aba8(u8 *a0, s32 a1, u8 *a2, void *a3);
-s32 func_ov004_0227abf8(u8 *a0);
-s32 func_ov004_0227ac94(void *a0);
-s32 func_ov004_0227ad9c(u8 *a0);
-s32 func_ov004_0227af70(u8 *a0, char *a1, s32 a2);
-s32 func_ov004_0227b024(void);
+s32 SearchEntriesAndStoreEntryWithBit4NewlyCleared(void);
+s32 SendBytesToAddress(s32 a0, SOCSockAddrIn *a1, u8 *a2, void *a3, s32 a4);
+s32 SendBytesToAllOnesAddress(s32 a0, void *a1, s32 a2);
+s32 SendBytesToAllOnesAddressWrapper(s32 a0, void *a1, void *a2, s32 a3);
+u8 *ReadExchangePacketAndCheckSum(u8 *a0, s32 *a1, s32 *a2);
+u8 *ReadNextItem(u8 **a0, u8 *a1, s32 *a2, s32 *a3);
+u8 *ReadFirstItem(u8 *a0, s32 *a1, s32 *a2);
+s32 BuildExchangePacket(u8 *a0, s32 a1, u8 *a2, s32 a3, void *a4);
+u8 *AppendItem(u8 *a0, s32 a1, void *a2, s32 a3);
+s32 BuildSingleItemBody(u8 *a0, s32 a1, void *a2, s32 a3);
+s32 ParseAndCheckFirstExchangePacket(u8 *a0, s32 *a1);
+s32 ReadExchangePacketPayloadOfKind(u8 *a0, s32 a1, u8 *a2, void *a3);
+s32 BuildFirstReplyPacket(u8 *a0);
+s32 GetMacAddress(void *a0);
+s32 ParseExchangeResultPacketItems(u8 *a0);
+s32 ParseHexText(u8 *a0, char *a1, s32 a2);
+s32 FillExchangeResultFromItems(void);
 
-s32 func_ov004_0227aca0(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1);
+s32 StoreMacAddressAndBuildKey(Unkov004_0227aca0C *a0, SOCSockAddrIn *a1);
 
 #ifdef __cplusplus
 }

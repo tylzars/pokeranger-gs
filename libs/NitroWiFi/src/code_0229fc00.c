@@ -5,6 +5,6 @@
 
 SOCLSocket *SOCLiSocketList;
 
-void func_ov004_0229fc00(s32 a0) {
+void SOCLi_SocketRegister(s32 a0) {
     SOCLi_SocketRegisterList((SOCLSocket **) &SOCLiSocketList, (SOCLSocket *) a0);
 }

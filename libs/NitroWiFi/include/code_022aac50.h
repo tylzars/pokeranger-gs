@@ -8,7 +8,7 @@ struct Unkov004_022f464c_3;
 extern "C" {
 #endif
 
-struct WCMWork *func_ov004_022aac50(void);
+struct WCMWork *WCMi_GetSystemWork(void);
 
 #ifdef __cplusplus
 }

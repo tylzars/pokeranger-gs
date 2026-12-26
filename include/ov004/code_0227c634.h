@@ -28,7 +28,7 @@ typedef struct HashBlockWords {
 extern "C" {
 #endif
 
-void func_ov004_0227c634(struct HashContext *a0, u8 *a1);
+void ProcessHashBlock(struct HashContext *a0, u8 *a1);
 
 #ifdef __cplusplus
 }

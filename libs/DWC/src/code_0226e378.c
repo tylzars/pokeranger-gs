@@ -6,7 +6,7 @@
 
 extern const u8 WCM_Bssid_Any[];
 
-u32 func_ov004_0226e378(ACWORK *work) {
+u32 SearchStealth(ACWORK *work) {
     if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 ||
         work->mSearchList[work->mSearchListNo].mBeaconReceived == 1) {
         work->mSearchList[work->mSearchListNo].mBeaconReceived = 0;

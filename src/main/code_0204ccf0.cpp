@@ -52,7 +52,7 @@ void CCommuFieldUpperNormal::func_v6() {
     if (v3 != 0) {
         if (v3 != 0) {
             func_0204e5d4((struct Unk02016704 *) v3);
-            func_0200119c((void *) v3);
+            FreeObject((void *) v3);
         }
         mUnk_16c = 0;
     }

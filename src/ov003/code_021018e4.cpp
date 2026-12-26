@@ -417,7 +417,7 @@ s32 func_ov003_0210229c(s32 *a0) {
     s32 v4;
 
     v3 = *a0;
-    v4 = MATH_Rand16_i(&data_020c20bc, v3);
+    v4 = MATH_Rand16_i(&gRandContext, v3);
     return v4;
 }
 

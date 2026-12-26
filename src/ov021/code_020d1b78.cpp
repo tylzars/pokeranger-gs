@@ -188,7 +188,8 @@ void func_ov021_020d1f2c(s32 a0) {
             } while (i < self->n);
         }
     }
-    func_0208cfc4((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), (const char *) sp4, 0x1f);
+    CopyStringUpToSize((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), (const char *) sp4,
+                       0x1f);
 }
 
 struct Unkov021_020d20f8Z {

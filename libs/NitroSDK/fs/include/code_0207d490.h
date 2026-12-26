@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_0207d490(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4);
+s32 FS_OpenFileDirect(FSFile *a0, FSArchive *a1, s32 a2, s32 a3, s32 a4);
 
 #ifdef __cplusplus
 }

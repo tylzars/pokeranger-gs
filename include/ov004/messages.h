@@ -34,7 +34,7 @@ void InitMessagesPool(void);
 extern "C" {
 #endif
 
-void func_ov004_02281cb8(void);
+void FreeMessagesPool(void);
 
 #ifdef __cplusplus
 }

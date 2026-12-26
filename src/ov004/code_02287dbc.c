@@ -30,43 +30,43 @@
 #include "ov004/task_input.h"
 #include "code_022746e0.h"
 
-u8 data_ov004_022b21c8[4] = "  0";
+u8 gEditAddrZeroGroupText[4] = "  0";
 
 // non-matching: order
-void func_ov004_02287dbc(void) {
+void CreateEditAddr(void) {
     EditAddr *a;
     void (*b12[5])(char *) = {FormatApWorkIpText, FormatApWorkNetmaskText, FormatApWorkGatewayText,
                               FormatApWorkDnsFirstText, FormatApWorkDnsSecondText};
     u8 b4[5] = {0x3f, 0x40, 0x41, 0x42, 0x43};
     s32 b0;
 
-    gEditAddr = (EditAddr *) func_ov004_022975e8(0x18, 4);
-    func_ov004_02281bbc(&b0, 0);
+    gEditAddr = (EditAddr *) AllocZeroedExpHeapBlock(0x18, 4);
+    GetSecondaryMenuPair(&b0, 0);
     b12[b0]((char *) gEditAddr->mText);
     a = gEditAddr;
-    if (memcmp(a->mText, data_ov004_022b21c8, 3) != 0) {
+    if (memcmp(a->mText, gEditAddrZeroGroupText, 3) != 0) {
         a->mGroupIndex = 3;
     } else {
         MI_CpuFill8(a->mText, 0, 0xc);
         gEditAddr->mGroupIndex = 0;
     }
-    func_ov004_02287f30();
+    LoadEditAddrFilesAndSetBgCnt();
     LoadHlScr(b0 + 0xb);
-    func_ov004_0227da28(b4[b0], -1, 0);
-    func_ov004_0227dbd4(2);
-    gEditAddr->mBgTextCanvas = func_ov004_02296bfc(0, 0);
-    gEditAddr->mOamEntry = func_ov004_022964e0(0, 0x3f);
+    ShowSubScreenMessage(b4[b0], -1, 0);
+    CreateObjectsForMenuPair(2);
+    gEditAddr->mBgTextCanvas = InitBgTextCanvas(0, 0);
+    gEditAddr->mOamEntry = CreateOamEntryFromNceImage(0, 0x3f);
     gEditAddr->mOamEntry->mAttr2 = (gEditAddr->mOamEntry->mAttr2 & ~0xc00) | 0xc00;
-    func_ov004_022886e4();
-    func_ov004_02288620();
-    func_ov004_02281b5c(func_ov004_02287fec);
+    PlaceEditAddrGroupOam();
+    PrintEditAddrText();
+    SetUpdateFunction(StartEditAddrFadeIn);
 }
 
-void func_ov004_02287f30(void) {
+void LoadEditAddrFilesAndSetBgCnt(void) {
     LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
-    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
     LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    LoadFileToVram("char/xb4EditAddr.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4EditAddr.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -74,32 +74,32 @@ void func_ov004_02287f30(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-void func_ov004_02287fec(void) {
+void StartEditAddrFadeIn(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(1, 1);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateEditAddrFadeIn);
+    SetUpdateFunction(UpdateEditAddrFadeIn);
 }
 
 EditAddr *gEditAddr;
 
 u8 GetEditAddrKeyboardInput(void);
-void func_ov004_022880ec(void);
+void UpdateEditAddr(void);
 void SetEditAddrKeyboardAddCharEnabled(u8 canAdd);
 void StartSoundSeq(u32 index);
 void SetEditAddrKeyboardRemoveCharEnabled(u8 canRemove);
 BOOL IsEditAddrGroupFull(s32 groupLimit);
 void SetEditAddrKeyboardNextGroupEnabled(u8 canNextGroup);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_0227ff70(void);
+void CreateEditAddrKeyboard(void);
 extern struct EditAddr *gEditAddr;
 
 void UpdateEditAddrFadeIn(void) {
     int checkResult;
     checkResult = IsBlendBrightnessFadeSlotBusy(1);
     if ((checkResult == 0) && (checkResult = IsBlendBrightnessFadeSlotBusy(0), checkResult == 0)) {
-        func_ov004_0227ff70();
+        CreateEditAddrKeyboard();
         StartSoundSeq(0x14);
         if (gEditAddr->mGroupIndex == 0) {
             SetEditAddrKeyboardRemoveCharEnabled(0);
@@ -111,22 +111,22 @@ void UpdateEditAddrFadeIn(void) {
             }
             SetEditAddrKeyboardNextGroupEnabled(0);
         }
-        func_ov004_02281b5c(UpdateEditAddrKeyboardIn);
+        SetUpdateFunction(UpdateEditAddrKeyboardIn);
     }
 }
 
 void UpdateEditAddrKeyboardIn(void) {
     if (GetEditAddrKeyboardInput() != EDIT_ADDR_KEYBOARD_INPUT_NOT_READY) {
-        func_ov004_02281b5c(func_ov004_022880ec);
+        SetUpdateFunction(UpdateEditAddr);
     }
 }
 
-void func_ov004_022880ec(void) {
-    func_ov004_022880fc();
-    func_ov004_022884a0();
+void UpdateEditAddr(void) {
+    UpdateEditAddrInput();
+    UpdateEditAddrNop();
 }
 
-void func_ov004_022880fc(void) {
+void UpdateEditAddrInput(void) {
     s32 v1;
 
     v1 = GetEditAddrKeyboardInput();
@@ -157,10 +157,10 @@ void func_ov004_022880fc(void) {
         case 0x12:
             gEditAddr->mResult = 0;
             StartSoundSeq(7);
-            func_ov004_02281b5c(func_ov004_022884a4);
+            SetUpdateFunction(StartEditAddrClose);
             return;
         case 0x13:
-            if (func_ov004_022888c0() != 0) {
+            if (IsEditAddrTextValid() != 0) {
                 StartSoundSeq(6);
                 gEditAddr->mResult = 1;
             } else {
@@ -169,9 +169,9 @@ void func_ov004_022880fc(void) {
             }
             gEditAddr->mGroupIndex = 3;
             gEditAddr->mOamEntry->mAttr01 = (gEditAddr->mOamEntry->mAttr01 & 0xc1fffcff) | 0x200;
-            func_ov004_022886e4();
-            func_ov004_02288848();
-            func_ov004_02281b5c(func_ov004_022884a4);
+            PlaceEditAddrGroupOam();
+            WriteEditAddrGroupPadding();
+            SetUpdateFunction(StartEditAddrClose);
             return;
         default:
             if (gEditAddr->mGroupIndex != 3 || IsEditAddrGroupFull(0x1a) == 0) {
@@ -208,8 +208,8 @@ void func_ov004_022880fc(void) {
             }
             break;
     }
-    func_ov004_02288620();
-    func_ov004_022886e4();
+    PrintEditAddrText();
+    PlaceEditAddrGroupOam();
 }
 
 extern struct EditAddr *gEditAddr;
@@ -242,45 +242,45 @@ BOOL IsEditAddrGroupFull(s32 groupLimit) {
     return 0;
 }
 
-void func_ov004_022884a0(void) {}
+void UpdateEditAddrNop(void) {}
 
-void func_ov004_022884a4(void) {
+void StartEditAddrClose(void) {
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(func_ov004_022884c0);
+    SetUpdateFunction(UpdateEditAddrSlideOut);
 }
 
-void func_ov004_022884c0(void) {
+void UpdateEditAddrSlideOut(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
     StartEditAddrKeyboardSlideOut();
     StartSoundSeq(0x15);
-    func_ov004_02281b5c(func_ov004_022884f0);
+    SetUpdateFunction(UpdateEditAddrResult);
 }
 
-void func_ov004_022884f0(void) {
+void UpdateEditAddrResult(void) {
     s32 v1;
     s32 v2;
 
-    v1 = func_ov004_02280330();
+    v1 = HasEditAddrKeyboard();
     if (v1 != 0) {
         return;
     }
     v2 = gEditAddr->mResult;
     if (v2 == 0) {
-        func_ov004_02281b5c(ReleaseEditAddr);
+        SetUpdateFunction(ReleaseEditAddr);
         return;
     }
     if (v2 == 2) {
-        func_ov004_022921c8(6, 3, 1, -1, 0);
-        func_ov004_02281b5c(func_ov004_02288a14);
+        CreateMessageBox(6, 3, 1, -1, 0);
+        SetUpdateFunction(UpdateEditAddrInvalidMessageResult);
         return;
     }
-    func_ov004_022921c8(0x47, 2, 1, -1, 0);
-    func_ov004_02281b5c(UpdateEditAddrMessageResult);
+    CreateMessageBox(0x47, 2, 1, -1, 0);
+    SetUpdateFunction(UpdateEditAddrMessageResult);
 }
 
-const u8 data_ov004_022afa78[4][3] = {{0x31, 0x3d, 0x49}, {0x5a, 0x66, 0x72}, {0x83, 0x8f, 0x9b}, {0xac, 0xb8, 0xc4}};
+const u8 gEditAddrCharX[4][3] = {{0x31, 0x3d, 0x49}, {0x5a, 0x66, 0x72}, {0x83, 0x8f, 0x9b}, {0xac, 0xb8, 0xc4}};
 
 EditAddr *gEditAddr;
 
@@ -289,22 +289,22 @@ void ReleaseEditAddr(void) {
 
     HideSubScreenMessage();
     DeleteOamEntry(gEditAddr->mOamEntry);
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x15);
-    func_ov004_02281bbc(&b0, 0);
+    GetSecondaryMenuPair(&b0, 0);
     if (b0 >= 3) {
         b0++;
     }
-    func_ov004_02281b6c(2, 1);
-    func_ov004_02281ba8(0, b0 + 3);
-    func_ov004_02281b5c(func_ov004_022890c0);
+    SetPrimaryMenuPair(2, 1);
+    SetSecondaryMenuPair(0, b0 + 3);
+    SetUpdateFunction(CreateJb3List);
     FreeExpHeapBlockAndClearPointer(&gEditAddr);
 }
 
 // non-matching: order
-void func_ov004_02288620(void) {
+void PrintEditAddrText(void) {
     s32 w = 0xb;
     s32 h = 0x10;
     OriginSizeRect b20 = {0, 0x29, w, h};
@@ -315,36 +315,36 @@ void func_ov004_02288620(void) {
     const u8 *v2;
 
     v4 = gEditAddr->mBgTextCanvas;
-    func_ov004_022970dc(v4, 0);
-    v2 = data_ov004_022afa78[0];
+    ClearBgTextCanvas(v4, 0);
+    v2 = gEditAddrCharX[0];
     b16[1] = 0;
     for (v1 = 0; v1 < 0xc; v1++) {
         b16[0] = gEditAddr->mText[v1];
         v3 = *v2++;
         b20.mX = v3;
-        func_ov004_0229701c(gEditAddr->mBgTextCanvas, v3, b20.mY, b20.mWidth, b20.mHeight, 2, 0x480, b16);
+        DrawCanvasTextRect(gEditAddr->mBgTextCanvas, v3, b20.mY, b20.mWidth, b20.mHeight, 2, 0x480, b16);
     }
-    func_ov004_02297188((Unkov004_02296dfc *) gEditAddr->mBgTextCanvas);
+    RequestBgTextCanvasUpload((Unkov004_02296dfc *) gEditAddr->mBgTextCanvas);
 }
 
-static inline void func_ov004_022886e4_inline(OamEntry *a0, s32 a1, s32 a2) {
+static inline void PlaceEditAddrGroupOam_inline(OamEntry *a0, s32 a1, s32 a2) {
     a0->mAttr01 = (a0->mAttr01 & 0xfe00ff00) | (a2 & 0xff) | ((a1 & 0x1ff) << 16);
 }
 
-void func_ov004_022886e4(void) {
+void PlaceEditAddrGroupOam(void) {
     s32 v1;
 
     v1 = gEditAddr->mGroupIndex;
     if (v1 > 3) {
         v1 = 3;
     }
-    func_ov004_022886e4_inline(gEditAddr->mOamEntry, data_ov004_022afa78[0][v1 * 3 + 2], 0x28);
+    PlaceEditAddrGroupOam_inline(gEditAddr->mOamEntry, gEditAddrCharX[0][v1 * 3 + 2], 0x28);
 }
 
 extern struct EditAddr *gEditAddr;
 void ReleaseEditAddr(void);
-void func_ov004_02281bbc(s32 *first, s32 *second);
-BOOL func_ov004_0229254c(void);
+void GetSecondaryMenuPair(s32 *first, s32 *second);
+BOOL IsMessageBoxOpen(void);
 void UpdateEditAddrFadeIn(void);
 void StartSoundSeq(u32 index);
 int GetMessageBoxResult(void);
@@ -363,7 +363,7 @@ void UpdateEditAddrMessageResult(void) {
             return;
     }
     CloseMessageBox();
-    func_ov004_02281b5c(UpdateEditAddrMessageClose);
+    SetUpdateFunction(UpdateEditAddrMessageClose);
 }
 
 void UpdateEditAddrMessageClose(void) {
@@ -371,19 +371,19 @@ void UpdateEditAddrMessageClose(void) {
                                      (void (*)(u8 *)) StoreApWorkGatewayText, (void (*)(u8 *)) StoreApWorkDnsFirstText,
                                      (void (*)(u8 *)) StoreApWorkDnsSecondText}};
     s32 secondaryPairFirst;
-    if (func_ov004_0229254c() == 0) {
+    if (IsMessageBoxOpen() == 0) {
         if (gEditAddr->mResult == EDIT_RESULT_CANCELED) {
             gEditAddr->mOamEntry->mAttr01 = gEditAddr->mOamEntry->mAttr01 & OAM_ENTRY_NOT_EFFECT_AND_AFFINE_INDEX_MASK;
-            func_ov004_02281b5c(UpdateEditAddrFadeIn);
+            SetUpdateFunction(UpdateEditAddrFadeIn);
             return;
         }
-        func_ov004_02281bbc(&secondaryPairFirst, NULL);
+        GetSecondaryMenuPair(&secondaryPairFirst, NULL);
         storeFuncs.mUnk_00[secondaryPairFirst](gEditAddr->mText);
-        func_ov004_02281b5c(ReleaseEditAddr);
+        SetUpdateFunction(ReleaseEditAddr);
     }
 }
 
-void func_ov004_02288848(void) {
+void WriteEditAddrGroupPadding(void) {
     u8 *v3;
     s32 v1;
     s32 v2;
@@ -397,10 +397,10 @@ void func_ov004_02288848(void) {
             v3[v2] = v2 == 2 ? 0x30 : 0x20;
         }
     }
-    func_ov004_02288620();
+    PrintEditAddrText();
 }
 
-s32 func_ov004_022888c0(void) {
+s32 IsEditAddrTextValid(void) {
     s32 v1 = 0;
     s32 v3;
     u8 b8[4] = "255";
@@ -423,7 +423,7 @@ s32 func_ov004_022888c0(void) {
         }
     }
     ParseAddressText((char *) gEditAddr->mText, b0);
-    func_ov004_02281bbc(&b4, 0);
+    GetSecondaryMenuPair(&b4, 0);
     if (b4 == 1) {
         v3 = 0;
         for (v1 = 0; v1 < 4; v1++) {
@@ -442,22 +442,22 @@ s32 func_ov004_022888c0(void) {
     return DWC_BACKUPlCheckAddress(b0) != 0;
 }
 
-void func_ov004_02288a14(void) {
+void UpdateEditAddrInvalidMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c(func_ov004_02288a40);
+    SetUpdateFunction(UpdateEditAddrInvalidMessageClose);
 }
 
-void func_ov004_02288a40(void) {
+void UpdateEditAddrInvalidMessageClose(void) {
     OamEntry *v1;
 
-    if (func_ov004_0229254c() != 0) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
     v1 = gEditAddr->mOamEntry;
     v1->mAttr01 = v1->mAttr01 & 0xc1fffcff;
-    func_ov004_02281b5c(UpdateEditAddrFadeIn);
+    SetUpdateFunction(UpdateEditAddrFadeIn);
 }

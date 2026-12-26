@@ -53,10 +53,10 @@ void CFieldUpperMap::func_v5(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_c8 = mUnk_c0 * v5;
     v6 = mUnk_9c;
     if (v6 != 0) {
-        func_0200119c(v6);
+        FreeObject(v6);
         mUnk_9c = 0;
     }
-    mUnk_9c = (u16 *) func_02001180(mUnk_c8 << 1);
+    mUnk_9c = (u16 *) AllocArray(mUnk_c8 << 1);
 }
 
 static inline s32 isDone02040ff8(s32 x) {
@@ -124,7 +124,7 @@ void CFieldUpperMap::func_v4() {
     if (v1 == 0) {
         return;
     }
-    func_0200119c(v1);
+    FreeObject(v1);
     mUnk_9c = 0;
 }
 

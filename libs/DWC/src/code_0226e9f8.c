@@ -36,7 +36,7 @@ void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config) {
     if (v1->mIp[0] != 0) {
         config->mFlag = 0;
         config->mAddr = ConvAddress(v1->mIp);
-        config->mNetmask = func_ov004_0226eb0c(v1->mNetmaskCidr);
+        config->mNetmask = ConvNetMask(v1->mNetmaskCidr);
         config->mRouter = ConvAddress(v1->mGateway);
         config->mDns1 = ConvAddress(v1->mDns1);
         config->mDns2 = ConvAddress(v1->mDns2);

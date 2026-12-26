@@ -28,9 +28,9 @@ struct Unk0206a0d4B {
 };
 
 struct Unk0206a0d4B *FindPartByTag();
-void func_0206a044(struct Unk0206bab4B *a0);
+void NNS_G2dUnpackBGNCG(struct Unk0206bab4B *a0);
 
-s32 func_0206a008(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
+s32 UnpackBgCharsFile(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     struct Unk0206a0d4B *v1;
 
     v1 = FindPartByTag(a0, 0x43484152);
@@ -38,18 +38,18 @@ s32 func_0206a008(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
         *a1 = 0;
         return 0;
     }
-    func_0206a044(&v1->mUnk_08);
+    NNS_G2dUnpackBGNCG(&v1->mUnk_08);
     *a1 = &v1->mUnk_08;
     return 1;
 }
 
-void func_0206a090(struct Unk0206bab4B *a0);
+void NNS_G2dUnpackNCL(struct Unk0206bab4B *a0);
 
-void func_0206a044(struct Unk0206bab4B *a0) {
+void NNS_G2dUnpackBGNCG(struct Unk0206bab4B *a0) {
     a0->mUnk_14 += (u32) a0;
 }
 
-s32 func_0206a054(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
+s32 GetUnpackedPaletteData(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     struct Unk0206a0d4B *v1;
 
     v1 = FindPartByTag(a0, 0x504c5454);
@@ -57,11 +57,11 @@ s32 func_0206a054(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
         *a1 = 0;
         return 0;
     }
-    func_0206a090(&v1->mUnk_08);
+    NNS_G2dUnpackNCL(&v1->mUnk_08);
     *a1 = &v1->mUnk_08;
     return 1;
 }
 
-void func_0206a090(struct Unk0206bab4B *a0) {
+void NNS_G2dUnpackNCL(struct Unk0206bab4B *a0) {
     a0->mUnk_0c += (u32) a0;
 }

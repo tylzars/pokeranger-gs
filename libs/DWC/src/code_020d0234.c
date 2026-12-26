@@ -4,7 +4,7 @@
 #include "code_02085380.h"
 #include "cache_flush_and_invalidate.h"
 
-s32 func_020793c0();
+s32 OS_Terminate();
 s32 WM_StartScan();
 s32 func_ov027_020d05b0(void);
 
@@ -21,7 +21,7 @@ s32 func_ov027_020d0234(void) {
     s32 i;
 
     if (data_ov027_020eac80.mUnk_04->mUnk_1150 != 2) {
-        func_020793c0();
+        OS_Terminate();
         {
             u8 z = 0;
             if (z) {

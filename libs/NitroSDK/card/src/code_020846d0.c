@@ -14,11 +14,11 @@
 
 WMState wmInitialized;
 OSMessageQueue bufMsgQ;
-OSMessage data_020c8f48[10];
-WMInd data_020c8f70;
-u16 data_020c8fc0[10][0x80] __attribute__((aligned(32)));
+OSMessage gWirelessRequestSlots[10];
+WMInd gWirelessPortEvent;
+u16 gWirelessRequestBuffers[10][0x80] __attribute__((aligned(32)));
 
-s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2) {
+s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2) {
     u32 e;
     int j;
     int i;
@@ -40,7 +40,7 @@ s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2) {
         OS_RestoreInterrupts(e);
         return 6;
     }
-    func_0207b828();
+    PXI_Init();
     if (PXI_IsCallbackReady(0xa, 1) == 0) {
         OS_RestoreInterrupts(e);
         return 4;
@@ -60,19 +60,19 @@ s32 func_020846d0(WMArm9Buf *a0, u16 a1, u32 a2) {
         wmInitialized.work->indCb[i] = 0;
         wmInitialized.work->indArg[i] = 0;
     }
-    OS_InitMessageQueue(&bufMsgQ, data_020c8f48, 10);
+    OS_InitMessageQueue(&bufMsgQ, gWirelessRequestSlots, 10);
     for (j = 0; j < 10; j++) {
-        data_020c8fc0[j][0] = 0x8000;
-        DC_StoreRange(data_020c8fc0[j], 2);
-        OS_SendMessage(&bufMsgQ, data_020c8fc0[j], 1);
+        gWirelessRequestBuffers[j][0] = 0x8000;
+        DC_StoreRange(gWirelessRequestBuffers[j], 2);
+        OS_SendMessage(&bufMsgQ, gWirelessRequestBuffers[j], 1);
     }
-    PXI_SetFifoRecvCallback(0xa, func_02084bb8);
+    PXI_SetFifoRecvCallback(0xa, ReceiveWirelessFifo);
     wmInitialized.init = 1;
     OS_RestoreInterrupts(e);
     return 0;
 }
 
-s32 func_020848b4(void) {
+s32 WM_Finish(void) {
     s32 v1;
     s32 v2;
 
@@ -149,7 +149,7 @@ int WMi_SendCommandDirect(void *src, u32 len) {
     return r < 0 ? 8 : 2;
 }
 
-WMArm9Buf *func_02084ab0(void) {
+WMArm9Buf *GetSystemWork(void) {
     return wmInitialized.work;
 }
 
@@ -196,7 +196,7 @@ int WMi_CheckStateEx(int paramNum, ...) {
     return result;
 }
 
-void func_02084bb8(int a0, u32 a1, int a2) {
+void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
     WirelessMessage *v1 = (WirelessMessage *) a1;
     u32 l;
     WMArm9Buf *p = wmInitialized.work;
@@ -225,7 +225,7 @@ void func_02084bb8(int a0, u32 a1, int a2) {
     if (d >= 0x2c) {
         if (d == 0x80) {
             if (v1->mResultCode == 0x13) {
-                func_020793c0();
+                OS_Terminate();
             }
             e = p->mUnk_0c8;
             if (e != 0) {
@@ -257,7 +257,7 @@ void func_02084bb8(int a0, u32 a1, int a2) {
         d = v1->mCommand;
         if (d == 2 && v1->mResultCode == 0) {
             e = p->cbTable[d];
-            func_020848b4();
+            WM_Finish();
             if (e == 0) {
                 return;
             }
@@ -299,31 +299,31 @@ void func_02084bb8(int a0, u32 a1, int a2) {
                     p->bitmap &= ~(1 << j);
                 }
                 p->mUnk_150 = m;
-                MI_CpuFill8(&data_020c8f70, 0, sizeof(data_020c8f70));
-                data_020c8f70.id = 0x82;
-                data_020c8f70.mUnk_02 = 0;
-                data_020c8f70.mUnk_04 = i;
-                data_020c8f70.mUnk_08 = 0;
-                data_020c8f70.mUnk_0c = 0;
-                data_020c8f70.mUnk_10 = 0;
-                data_020c8f70.mUnk_12 = j;
-                data_020c8f70.mUnk_20 = m;
-                data_020c8f70.mUnk_22 = p->bitmap;
-                data_020c8f70.mUnk_1a = 0xffff;
-                data_020c8f70.mUnk_3c = k;
-                MI_CpuCopy8(g, data_020c8f70.mac, 6);
+                MI_CpuFill8(&gWirelessPortEvent, 0, sizeof(gWirelessPortEvent));
+                gWirelessPortEvent.id = 0x82;
+                gWirelessPortEvent.mUnk_02 = 0;
+                gWirelessPortEvent.mUnk_04 = i;
+                gWirelessPortEvent.mUnk_08 = 0;
+                gWirelessPortEvent.mUnk_0c = 0;
+                gWirelessPortEvent.mUnk_10 = 0;
+                gWirelessPortEvent.mUnk_12 = j;
+                gWirelessPortEvent.mUnk_20 = m;
+                gWirelessPortEvent.mUnk_22 = p->bitmap;
+                gWirelessPortEvent.mUnk_1a = 0xffff;
+                gWirelessPortEvent.mUnk_3c = k;
+                MI_CpuCopy8(g, gWirelessPortEvent.mac, 6);
                 if (f != 0) {
-                    MIi_CpuCopy16(f, data_020c8f70.mUnk_24, 0x18);
+                    MIi_CpuCopy16(f, gWirelessPortEvent.mUnk_24, 0x18);
                 } else {
-                    MIi_CpuClear16(0, data_020c8f70.mUnk_24, 0x18);
+                    MIi_CpuClear16(0, gWirelessPortEvent.mUnk_24, 0x18);
                 }
-                data_020c8f70.mUnk_40 = m == 0 ? h : l;
-                data_020c8f70.mUnk_42 = m == 0 ? l : h;
+                gWirelessPortEvent.mUnk_40 = m == 0 ? h : l;
+                gWirelessPortEvent.mUnk_42 = m == 0 ? l : h;
                 for (d = 0; d < 16; d++) {
-                    data_020c8f70.mUnk_06 = d;
+                    gWirelessPortEvent.mUnk_06 = d;
                     if (p->indCb[d] != 0) {
-                        data_020c8f70.mUnk_1c = p->indArg[d];
-                        p->indCb[d](&data_020c8f70);
+                        gWirelessPortEvent.mUnk_1c = p->indArg[d];
+                        p->indCb[d](&gWirelessPortEvent);
                     }
                 }
             }

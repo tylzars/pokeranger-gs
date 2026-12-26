@@ -15,8 +15,8 @@ struct Unk02094d40W {
 extern "C" {
 #endif
 
-void func_02094ce4(ThrowState *a0, s32 a1, s32 a2);
-void func_02094d40(ThrowState *a0);
+void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2);
+void DispatchThrow(ThrowState *a0);
 
 #ifdef __cplusplus
 }

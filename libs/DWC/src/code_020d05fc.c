@@ -30,5 +30,5 @@ void func_ov027_020d067c(WirelessMessage *a0) {
     if (data_ov027_020eac80.mUnk_04->mUnk_117c != NULL) {
         data_ov027_020eac80.mUnk_04->mUnk_117c(4);
     }
-    func_020793c0();
+    OS_Terminate();
 }

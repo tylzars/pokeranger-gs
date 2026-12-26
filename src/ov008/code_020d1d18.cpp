@@ -10,7 +10,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
     s32 c[18] = {24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184};
     s32 d[18] = {56, 56, 56, 56, 56, 56, 80, 80, 80, 80, 80, 80, 104, 104, 104, 104, 104, 104};
     mUnk_24 = mUnk_20;
-    CTouchPanel *p = data_020aa19c.func_02001d9c();
+    CTouchPanel *p = gGameData.func_02001d9c();
     if (p->mUnk_0c) {
         s32 e = p->mUnk_04;
         s32 f = p->mUnk_06;
@@ -59,7 +59,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                 break;
         }
     }
-    UnkStruct_020aa0f4 *q = data_020aa0f4.func_0200148c();
+    UnkStruct_020aa0f4 *q = gChapterProgress.func_0200148c();
     switch (mUnk_1c) {
         case 1:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 4) {

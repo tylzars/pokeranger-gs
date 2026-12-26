@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_020767f0(void);
-void func_02076800(void);
+void IrqDma0(void);
+void OSi_IrqDma1(void);
 
 #ifdef __cplusplus
 }

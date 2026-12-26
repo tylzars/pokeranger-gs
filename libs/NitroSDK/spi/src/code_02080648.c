@@ -24,7 +24,7 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     last->mNext = info;
 }
 
-void func_02080694(struct Unk02080694B **a0, struct Unk02080694B *a1) {
+void PMi_DeleteList(struct Unk02080694B **a0, struct Unk02080694B *a1) {
     s32 v1;
     struct Unk02080694B *v2;
     struct Unk02080694B *v3;

@@ -47,26 +47,26 @@ class ScriptRunner;
 
 void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
+    RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
 }
 
 void func_ov023_020d7efc(Unkov023_020d7dfc *a0, s8 *a1) {
-    ((ScriptRunner *) &a0->mUnk_30)->func_02065970();
-    func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) &a0->mUnk_30)->Reset();
+    StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov023_020d7f2c(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1, 0) != -1) {
+    if (RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1, 0) != -1) {
         return;
     }
-    func_02066e08((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
+    RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov023_020d7f80(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1) != 0) {
+    if (StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1) != 0) {
         return;
     }
-    func_020667e0(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
@@ -77,7 +77,7 @@ s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((ScriptRunner *) a0->mUnk_30)->func_02065a80(0xfffff);
+    v2 = ((ScriptRunner *) a0->mUnk_30)->ExecInstructions(0xfffff);
     a0->mUnk_254 = v2;
     return v2;
 }
@@ -235,7 +235,7 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
 
     v1 = (Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, 0x1000114);
     v2 = (s32) data_020aa770.func_0200918c(0x100010f, a5);
-    v4 = 0x60 - ((v3 = func_0206ac44((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
+    v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
     ((CBGText *) a1)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a1->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
     ((CBGText *) a2)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);

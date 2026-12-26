@@ -1,8 +1,8 @@
     .text
-    .extern func_02094d40
+    .extern DispatchThrow
     .arm
 
-// Saves r4-r11, sp and the return address in a block on the stack and continues in func_02094d40 with its address.
+// Saves r4-r11, sp and the return address in a block on the stack and continues in DispatchThrow with its address.
     .global __rethrow
     .type __rethrow, @function
 __rethrow:
@@ -29,5 +29,5 @@ __rethrow:
     str ip, [sp, #8]
     // go on with the saved block as the argument; the block stays on the stack
     mov r0, sp
-    b func_02094d40
+    b DispatchThrow
     .size __rethrow, . - __rethrow

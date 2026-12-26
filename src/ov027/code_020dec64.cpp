@@ -17,7 +17,7 @@
 #include "main/code_020620e8.h"
 
 static inline BOOL func_ov027_020dec64_inline() {
-    return data_020aa19c.func_02001d9c()->mUnk_0c || data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1);
+    return gGameData.func_02001d9c()->mUnk_0c || gChapterProgress.func_0200148c()->func_ov016_020d0b0c_inline(1);
 }
 
 void CRangerNetScene::func_v24() {
@@ -82,9 +82,9 @@ void CRangerNetScene::func_v24() {
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
                 func_v23();
-                func_0207f524();
+                TP_RequestAutoSamplingStopAsync();
                 TP_WaitBusy(4);
-                func_0207f8f4(4);
+                TP_CheckError(4);
                 func_ov027_020d1600();
                 OS_InitAlarm();
                 OSIrqMask b = reg_OS_IE;

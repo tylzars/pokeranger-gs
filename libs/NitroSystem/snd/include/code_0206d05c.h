@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0206d05c(NNSSndSeqPlayer *a0);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *a0);
 
 #ifdef __cplusplus
 }

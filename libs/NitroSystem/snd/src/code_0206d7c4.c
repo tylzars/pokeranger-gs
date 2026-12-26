@@ -2,12 +2,12 @@
 
 extern NNSFndList sStrmList;
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-void func_0206ca04(s32 alarm);
+void NNS_SndFreeAlarm(s32 alarm);
 u32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);
-void func_02080744(PMSleepCallbackInfo *info);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void func_0208075c(PMSleepCallbackInfo *info);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
 void SND_WaitForCommandProc(u32 tag);
 
 // Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.
@@ -16,8 +16,8 @@ void ForceStopStrm(NNSSndStrm *stream) {
 
     if (stream->mStartFlag) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-        func_02080744(&stream->mPreSleepInfo);
-        func_0208075c(&stream->mPostSleepInfo);
+        PM_DeletePreSleepCallback(&stream->mPreSleepInfo);
+        PM_DeletePostSleepCallback(&stream->mPostSleepInfo);
         stream->mStartFlag = 0;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -27,7 +27,7 @@ void ForceStopStrm(NNSSndStrm *stream) {
 }
 
 void ShutdownStrm(NNSSndStrm *stream) {
-    func_0206ca04(stream->mAlarmNo);
+    NNS_SndFreeAlarm(stream->mAlarmNo);
     NNS_FndRemoveListObject(&sStrmList, stream);
     stream->mActiveFlag = 0;
 }

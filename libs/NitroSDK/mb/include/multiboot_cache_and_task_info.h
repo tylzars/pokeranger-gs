@@ -35,8 +35,8 @@ struct PieceState {
 extern "C" {
 #endif
 
-void func_0208bfb8(s32 a0);
-void func_0208bfe8(MbRequestPieceBuf *a0);
+void MBi_SetChildMPMaxSize(s32 a0);
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *a0);
 void MBi_ClearParentPieceBuffer(s32 a0);
 
 #ifdef __cplusplus

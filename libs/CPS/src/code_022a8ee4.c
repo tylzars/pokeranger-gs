@@ -1,9 +1,9 @@
 #include "code_022a8ee4.h"
 #include "code_02079d64.h"
 
-void func_ov004_022a87d0(u8 *bytes, u32 *words, u32 byteCount);
+void char_from_long(u8 *bytes, u32 *words, u32 byteCount);
 u8 gSha1PaddingBytes[0x40] = {0x80};
-void _Z13func_022a885cP13Hash20ContextPKh(Hash20Context *context, const u8 *block);
+void _Z15CPSi_sha1_blockP13Hash20ContextPKh(Hash20Context *context, const u8 *block);
 
 void CPSi_sha1_init(Hash20Context *context) {
     MI_CpuFill8(context, 0, sizeof(Hash20Context));
@@ -28,9 +28,9 @@ void CPSi_sha1_calc(void *rawContext, const u8 *input, u32 inputLength) {
     if (inputLength >= inputOffset) {
         MI_CpuCopy8(input, &context->mBuffer[bufferIndex], inputOffset);
         bufferIndex = 0;
-        _Z13func_022a885cP13Hash20ContextPKh(context, context->mBuffer);
+        _Z15CPSi_sha1_blockP13Hash20ContextPKh(context, context->mBuffer);
         for (; inputOffset + 63 < inputLength; inputOffset += 64) {
-            _Z13func_022a885cP13Hash20ContextPKh(context, input + inputOffset);
+            _Z15CPSi_sha1_blockP13Hash20ContextPKh(context, input + inputOffset);
         }
     } else {
         inputOffset = 0;
@@ -41,7 +41,7 @@ void CPSi_sha1_calc(void *rawContext, const u8 *input, u32 inputLength) {
 void CPSi_sha1_result(Hash20Context *context, u8 *digest) {
     int bufferIndex;
     int paddingLength;
-    func_ov004_022a87d0(digest, &context->mBitCountHigh, 8);
+    char_from_long(digest, &context->mBitCountHigh, 8);
     bufferIndex = context->mBitCountLow >> 3 & 0x3f;
     if (bufferIndex < 0x38) {
         paddingLength = 0x38 - bufferIndex;
@@ -50,12 +50,12 @@ void CPSi_sha1_result(Hash20Context *context, u8 *digest) {
     }
     CPSi_sha1_calc(context, gSha1PaddingBytes, paddingLength);
     CPSi_sha1_calc(context, digest, 8);
-    func_ov004_022a87d0(digest, &context->mStateA, 0x14);
+    char_from_long(digest, &context->mStateA, 0x14);
 }
 
 void CPSi_sha1_result_prng(Hash20Context *context, u8 *digest) {
     CPSi_sha1_calc(context, gSha1PaddingBytes + 1, 0x2c);
-    func_ov004_022a87d0(digest, &context->mStateA, 0x14);
+    char_from_long(digest, &context->mStateA, 0x14);
 }
 
 void CPSi_rc4_init(u8 *context, const u8 *key, s32 keyLength) {

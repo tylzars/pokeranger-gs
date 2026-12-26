@@ -35,12 +35,12 @@ struct Unkov027_020d7df8 *func_ov027_020d7df8(Unkov027_020d7df8 *a0) {
 
     v1 = a0->mUnk_04;
     if (v1 != 0) {
-        func_020011b4(v1);
+        FreeArray(v1);
         a0->mUnk_04 = 0;
     }
     v2 = a0->mUnk_08;
     if (v2 != 0) {
-        func_020011b4(v2);
+        FreeArray(v2);
         a0->mUnk_08 = 0;
     }
     return a0;
@@ -136,7 +136,7 @@ UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d801c(CRangerN
 
 UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d8068() {
     if (mUnk_00 != NULL) {
-        func_0200119c(mUnk_00);
+        FreeObject(mUnk_00);
         mUnk_00 = NULL;
     }
     return this;
@@ -144,7 +144,7 @@ UnkStruct_ov027_020d801c *UnkStruct_ov027_020d801c::func_ov027_020d8068() {
 
 void UnkStruct_ov027_020d801c::func_ov027_020d8090() {
     mUnk_00 = (Unkov027_020d8090Z *) func_020010ec(0x1e24, 4);
-    func_0208e2dc(mUnk_00, 0, 0x1e24);
+    memset(mUnk_00, 0, 0x1e24);
     mUnk_00->mUnk_1ac0 = 1;
     mUnk_00->mUnk_1ac4 = 0;
 }
@@ -401,9 +401,9 @@ s32 func_ov027_020d876c(s32 a0, s32 a1) {
     data_020aa2d4->func_v0(&sp14, a1, 0, 1);
     memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
-    ((Rc4State *) sp2c)->func_02067d74((const u8 *) &sp4, 0x10);
+    ((Rc4State *) sp2c)->Init((const u8 *) &sp4, 0x10);
     v7 = a0 + 4;
-    ((Rc4State *) sp2c)->func_02067e9c((u8 *) v7, 0x3a8, (u8 *) v7);
+    ((Rc4State *) sp2c)->Crypt((u8 *) v7, 0x3a8, (u8 *) v7);
     return a0 + 4;
 }
 
@@ -451,8 +451,8 @@ void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
         v3 = ((u16 *) &sp0)[v6];
     } while (v4 < 4);
     v7 = (s32) func_020010ec(0x104, 4);
-    func_02067e0c((Rc4ByteState *) v7, (u8 *) &sp0, 8);
-    func_02068078((void *) v7, (u8 *) (a1 + 0x50), 0x358, (u8 *) a2);
+    InitRc4ByteState((Rc4ByteState *) v7, (u8 *) &sp0, 8);
+    CryptRc4Bytes((void *) v7, (u8 *) (a1 + 0x50), 0x358, (u8 *) a2);
     if (v7 == 0) {
         return;
     }
@@ -502,31 +502,31 @@ void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
     dst[2] = 0;
 }
 
-s32 func_ov027_020d8a60(void) {
-    func_ov027_020da4ec(4);
-    return func_ov027_020dae00();
+s32 ResetLinkOnError(void) {
+    SetWirelessState(4);
+    return RequestLinkReset();
 }
 
-s32 func_ov027_020d8a74(u8 *a0) {
+s32 ReadMacAddressTail(u8 *a0) {
     volatile s32 b0;
 
-    b0 = func_ov027_020da6f8(a0);
+    b0 = ReadMacTail(a0);
 }
 
-s32 func_ov027_020d8a84(s32 a0) {
+s32 ReadMacAddressHead(s32 a0) {
     volatile s16 b0;
 
-    b0 = func_ov027_020da734((u8 *) a0);
+    b0 = ReadMacHead((u8 *) a0);
     return b0;
 }
 
-s32 func_ov027_020d8a98(void) {
+s32 ResetLinkIfEndRequested(void) {
     struct WirelessLink *v1;
 
     if (DWCi_GetConnectionAID() == 0xc) {
-        v1 = (WirelessLink *) (func_ov027_020da4d0());
+        v1 = (WirelessLink *) (GetWirelessLink());
         if (v1->mResetRequested == 0) {
-            func_ov027_020dae00();
+            RequestLinkReset();
             v1->mResetRequested = 1;
         }
         return 1;

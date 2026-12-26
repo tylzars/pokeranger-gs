@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_02069444(NNSiGfdLnkVramBlock *a0, u32 a1);
-void func_02069464(NNSiGfdLnkVramBlock *a0, s32 (*a1)(...), s32 *a2);
+void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1);
+void ForEachVramBlock(NNSiGfdLnkVramBlock *a0, s32 (*a1)(...), s32 *a2);
 
 #ifdef __cplusplus
 }

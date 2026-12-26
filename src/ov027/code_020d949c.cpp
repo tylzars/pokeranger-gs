@@ -18,29 +18,29 @@
 #include "code_020da840.h"
 #include "ov027/code_020d8ad8.h"
 
-s32 func_ov027_020d949c(void) {
+s32 StartLinkByRole(void) {
     s32 v1;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     switch (v1) {
         default:
             return v1;
         case 2:
-            if (func_ov027_020d8b60() != 0 && func_ov027_020dab64(func_ov027_020d8b08()) != 0) {
-                func_ov027_020da634()->mUnk_0c = 1;
-                return (s32) func_ov027_020da4ec(3);
+            if (InitLinkChannelSearch() != 0 && RequestLinkMeasureChannel(TakeNextLinkChannel()) != 0) {
+                GetChildTable()->mUnk_0c = 1;
+                return (s32) SetWirelessState(3);
             }
-            return func_ov027_020d8a60();
+            return ResetLinkOnError();
         case 1:
-            func_ov027_020d8bc8();
-            if (func_ov027_020dac20() == 0) {
-                return func_ov027_020d8a60();
+            InitLinkScanParam();
+            if (RequestLinkStartScan() == 0) {
+                return ResetLinkOnError();
             }
-            return (s32) func_ov027_020da4ec(3);
+            return (s32) SetWirelessState(3);
     }
 }
 
-void func_ov027_020d9514(WirelessMessage *a0) {
+void DisconnectLinkChildrenCallback(WirelessMessage *a0) {
     u32 v3;
     s32 v2;
 
@@ -48,80 +48,80 @@ void func_ov027_020d9514(WirelessMessage *a0) {
         v2 = a0->mAidBitmap;
         for (v3 = 1; v3 < 0x10; v3++) {
             if ((v2 & (1 << v3)) != 0) {
-                func_ov027_020d8ad8(v3);
+                DisconnectLinkMember(v3);
             }
         }
-        if (func_ov027_020d8a98() != 0) {
+        if (ResetLinkIfEndRequested() != 0) {
             return;
         }
         return;
     }
-    func_ov027_020daa80(a0->mResultCode);
-    func_ov027_020d8a60();
+    NopLinkError(a0->mResultCode);
+    ResetLinkOnError();
 }
 
-void func_ov027_020d9568(WirelessMessage *a0) {
+void StartLinkMPCallback(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
 
-    func_ov027_020daa84(a0->mState);
+    NopLinkState(a0->mState);
     v1 = a0->mResultCode;
     if (v1 == 0) {
-        if (a0->mCommand == 0xe && func_ov027_020d8a98() != 0) {
+        if (a0->mCommand == 0xe && ResetLinkIfEndRequested() != 0) {
             return;
         }
-        v2 = func_ov027_020da524();
+        v2 = GetWirelessRole();
         switch (v2) {
             default:
                 return;
             case 2:
-                func_ov027_020da4ec(0xa);
+                SetWirelessState(0xa);
                 return;
             case 1:
-                func_ov027_020da4ec(0xb);
+                SetWirelessState(0xb);
                 return;
         }
     }
     if (v1 == 9 || v1 == 0xd || v1 == 0xf) {
         return;
     }
-    func_ov027_020d8a60();
+    ResetLinkOnError();
 }
 
 enum func_ov027_020d95e0_inline_enum { func_ov027_020d95e0_inline_enum_0, func_ov027_020d95e0_inline_enum_1 };
 
-void func_ov027_020d95e0(WirelessMessage *a0) {
+void ReceiveLinkReply(WirelessMessage *a0) {
     struct LinkTransfer *v1;
     struct Unkov027_020da9fc *v2;
     enum func_ov027_020d95e0_inline_enum a;
 
-    v1 = func_ov027_020da658();
+    v1 = GetTransfer();
     if (v1->mState != 1) {
         return;
     }
     v2 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
     MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (func_ov027_020da68c() != v2->mHeader.mMagic) {
+    if (GetLinkTagProtocolId() != v2->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v2->mHeader.mVersion) {
+    if (GetLinkTagVersion() < v2->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mReceivePacket);
+    UnscrambleWirelessPacket(v1->mReceivePacket);
     a = (enum func_ov027_020d95e0_inline_enum) v2->mType;
     if (v1->mPacketType != a) {
         return;
     }
-    func_ov027_020daaa0(v1->mReceivePacket);
-    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0 && v2->mStatus != 1) {
+    NopLinkPacket(v1->mReceivePacket);
+    if (IsPacketCrcOk((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0 && v2->mStatus != 1) {
         v1->mState = 2;
         return;
     }
     v1->mState = 0;
 }
 
-void func_ov027_020d96a0(WirelessMessage *a0) {
+void ReceiveLinkNotice(WirelessMessage *a0) {
     struct LinkMember *v7;
     s32 v6;
     struct LinkMember *v5;
@@ -130,8 +130,8 @@ void func_ov027_020d96a0(WirelessMessage *a0) {
     struct Unkov027_020da9fc *v2;
     struct LinkTransfer *v1;
 
-    v1 = func_ov027_020da658();
-    if (func_ov027_020da524() != 2) {
+    v1 = GetTransfer();
+    if (GetWirelessRole() != 2) {
         return;
     }
     if (v1->mState == 2) {
@@ -140,17 +140,17 @@ void func_ov027_020d96a0(WirelessMessage *a0) {
     v2 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
     MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (func_ov027_020da68c() != v2->mHeader.mMagic) {
+    if (GetLinkTagProtocolId() != v2->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v2->mHeader.mVersion) {
+    if (GetLinkTagVersion() < v2->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mReceivePacket);
+    UnscrambleWirelessPacket(v1->mReceivePacket);
     if (v2->mType != 0xfd) {
         return;
     }
-    v3 = func_ov027_020da634()->mUnk_00;
+    v3 = GetChildTable()->mUnk_00;
     v4 = a0->mAid;
     v5 = v3;
     for (v6 = 0; v6 < 1; v6++, v5++) {
@@ -165,13 +165,13 @@ void func_ov027_020d96a0(WirelessMessage *a0) {
     }
 }
 
-void func_ov027_020d9788(WirelessMessage *a0) {
+void ReceiveLinkData(WirelessMessage *a0) {
     struct LinkTransfer *v1;
     struct Unkov027_020da9fc *v4;
 
-    v1 = func_ov027_020da658();
+    v1 = GetTransfer();
     if (v1->mPacketType == 0xfd) {
-        func_ov027_020d96a0(a0);
+        ReceiveLinkNotice(a0);
         return;
     }
     if (v1->mState != 1 && *(volatile u8 *) &v1->mState != 3) {
@@ -183,21 +183,21 @@ void func_ov027_020d9788(WirelessMessage *a0) {
     v4 = v1->mReceivePacket;
     DC_FlushRange(a0->mData, a0->mLength);
     MI_CpuCopy8(a0->mData, v1->mReceivePacket, a0->mLength);
-    if (func_ov027_020da68c() != v4->mHeader.mMagic) {
+    if (GetLinkTagProtocolId() != v4->mHeader.mMagic) {
         return;
     }
-    if (func_ov027_020da6a4() < v4->mHeader.mVersion) {
+    if (GetLinkTagVersion() < v4->mHeader.mVersion) {
         return;
     }
-    func_ov027_020da9fc(v1->mReceivePacket);
+    UnscrambleWirelessPacket(v1->mReceivePacket);
     if (v4->mType != v1->mPacketType) {
         return;
     }
-    func_ov027_020daaa0(v1->mReceivePacket);
+    NopLinkPacket(v1->mReceivePacket);
     v1->mState = 0;
-    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0) {
+    if (IsPacketCrcOk((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0) {
         if (v4->mType == 0xfd) {
-            func_ov027_020d96a0(a0);
+            ReceiveLinkNotice(a0);
         } else {
             MI_CpuCopy8((u8 *) v1->mReceivePacket + v4->mHeaderSize, v1->mData, v4->mDataSize);
         }
@@ -208,13 +208,13 @@ void func_ov027_020d9788(WirelessMessage *a0) {
     }
 }
 
-void func_ov027_020d98b8(WirelessMessage *a0) {
+void LinkPortCallback(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    func_ov027_020daa84(a0->mState);
+    NopLinkState(a0->mState);
     if (a0->mResultCode != 0) {
         return;
     }
@@ -223,147 +223,147 @@ void func_ov027_020d98b8(WirelessMessage *a0) {
         default:
             return;
         case 0x15:
-            v2 = func_ov027_020da4dc();
+            v2 = GetWirelessState();
             if (v2 != 0xa && v2 != 0xb) {
                 return;
             }
-            v3 = func_ov027_020da658()->mDirection;
+            v3 = GetTransfer()->mDirection;
             switch (v3) {
                 default:
                     return;
                 case 1:
-                    func_ov027_020d95e0(a0);
+                    ReceiveLinkReply(a0);
                     return;
                 case 2:
-                    func_ov027_020d9788(a0);
+                    ReceiveLinkData(a0);
                     return;
             }
             break;
         case 7:
-            func_ov027_020da5dc(1);
-            func_ov027_020da5f0(0);
+            SetWirelessConnected(1);
+            SetWirelessWasDisconnected(0);
             return;
         case 9:
-            if (func_ov027_020da5cc()) {
-                func_ov027_020da5f0(1);
+            if (IsWirelessConnected()) {
+                SetWirelessWasDisconnected(1);
             }
-            v4 = func_ov027_020da4dc();
+            v4 = GetWirelessState();
             switch (v4) {
                 default:
                     return;
                 case 0xa:
-                    func_ov027_020d8ad8(a0->mAid);
+                    DisconnectLinkMember(a0->mAid);
                     return;
                 case 0xb:
-                    func_ov027_020da5dc(0);
+                    SetWirelessConnected(0);
                     return;
             }
             break;
     }
 }
 
-void func_ov027_020d998c(WirelessMessage *a0) {
+void PowerOnLinkCallback(WirelessMessage *a0) {
     if (a0->mResultCode == 0) {
-        if (func_ov027_020d8a98() == 0) {
-            func_ov027_020d949c();
+        if (ResetLinkIfEndRequested() == 0) {
+            StartLinkByRole();
         }
         return;
     }
-    func_ov027_020daa80(a0->mResultCode);
-    func_ov027_020da4ec(4);
-    func_020793c0();
+    NopLinkError(a0->mResultCode);
+    SetWirelessState(4);
+    OS_Terminate();
 }
 
-void func_ov027_020d99c4(WirelessMessage *a0) {
+void PowerOffLinkCallback(WirelessMessage *a0) {
     if (a0->mResultCode == 0) {
-        if (func_ov027_020dab38() == 0) {
-            func_020793c0();
+        if (RequestLinkDisable() == 0) {
+            OS_Terminate();
             return;
         }
-        func_ov027_020da4ec(2);
+        SetWirelessState(2);
         return;
     }
-    func_ov027_020daa80(a0->mResultCode);
-    func_ov027_020d8a60();
+    NopLinkError(a0->mResultCode);
+    ResetLinkOnError();
 }
 
-void func_ov027_020d9a00(WirelessMessage *a0) {
+void ResetLinkCallback(WirelessMessage *a0) {
     if (a0->mResultCode == 0) {
-        func_ov027_020da5b8(0);
+        SetOwnAid(0);
         if (DWCi_GetConnectionAID() == 0xc) {
-            if (func_ov027_020dae2c() == 0) {
-                func_020793c0();
+            if (RequestLinkEnd() == 0) {
+                OS_Terminate();
                 return;
             }
-            func_ov027_020da4ec(3);
+            SetWirelessState(3);
             return;
         }
-        if (func_ov027_020dadd4() == 0) {
-            func_020793c0();
+        if (RequestLinkPowerOff() == 0) {
+            OS_Terminate();
             return;
         }
-        func_ov027_020da4ec(3);
+        SetWirelessState(3);
         return;
     }
-    func_ov027_020daa80(a0->mResultCode);
-    func_ov027_020da4ec(4);
-    func_020793c0();
+    NopLinkError(a0->mResultCode);
+    SetWirelessState(4);
+    OS_Terminate();
 }
 
-void func_ov027_020d9a78(WirelessMessage *a0) {
+void EndLinkCallback(WirelessMessage *a0) {
     if (a0->mResultCode == 0) {
-        func_ov027_020da4ec(0xc);
-        func_ov027_020da604(1);
+        SetWirelessState(0xc);
+        SetWirelessFinished(1);
         return;
     }
-    func_ov027_020daa80(a0->mResultCode);
-    func_ov027_020da4ec(4);
-    func_020793c0();
+    NopLinkError(a0->mResultCode);
+    SetWirelessState(4);
+    OS_Terminate();
 }
 
-s32 func_ov027_020d9ab0(void) {
-    if (WM_SetIndCallback((void (*)(WirelessMessage *)) func_ov027_020d8c7c) == 0) {
+s32 SetLinkIndicationCallback(void) {
+    if (WM_SetIndCallback((void (*)(WirelessMessage *)) LinkIndicationCallback) == 0) {
         return 1;
     }
-    func_ov027_020da4ec(4);
+    SetWirelessState(4);
     return 0;
 }
 
-void func_ov027_020d9adc(void) {
-    switch (func_ov027_020da4dc()) {
+void EnableLink(void) {
+    switch (GetWirelessState()) {
         case 0:
         case 1:
         case 2:
-            func_ov027_020dab10();
+            RequestLinkEnable();
             break;
     }
 }
 
-void func_ov027_020d9afc(void *a0, u32 a1, u16 a2) {
-    if (a1 > func_ov027_020da4c4()->mParentMaxSize) {
+void SendLinkData(void *a0, u32 a1, u16 a2) {
+    if (a1 > GetLinkParentParameter()->mParentMaxSize) {
         return;
     }
     DC_FlushRange(a0, a1);
-    func_ov027_020daaa4(a0, a1, a2);
+    RequestLinkSetData(a0, a1, a2);
 }
 
-s32 func_ov027_020d9b3c(void) {
+s32 GetLinkSendBufferSize(void) {
     return 0x5c0;
 }
 
-s32 func_ov027_020d9b44(void) {
+s32 GetLinkReceiveBufferSize(void) {
     return 0x5c0;
 }
 
-s32 func_ov027_020d9b4c(void) {
+s32 GetLinkWorkSize(void) {
     s32 v1;
 
     v1 = 0xf00;
-    v1 += func_ov027_020d9b3c() << 1;
-    return v1 + (func_ov027_020d9b44() << 1) + 0x100;
+    v1 += GetLinkSendBufferSize() << 1;
+    return v1 + (GetLinkReceiveBufferSize() << 1) + 0x100;
 }
 
-void func_ov027_020d9b6c(struct LinkParams *a0, void *a1) {
+void InitWirelessLink(struct LinkParams *a0, void *a1) {
     s32 v1;
     struct WirelessLink *v2;
     s32 v3;
@@ -381,8 +381,8 @@ void func_ov027_020d9b6c(struct LinkParams *a0, void *a1) {
     u8 b0[8];
 
     v1 = (s32) a1;
-    ((s32(*)(...)) func_ov027_020da4c4)(v10);
-    v2 = func_ov027_020da4d0();
+    ((s32(*)(...)) GetLinkParentParameter)(v10);
+    v2 = GetWirelessLink();
     v3 = v1 & 0x1f;
     if (v3 != 0) {
         v1 += 0x20 - v3;
@@ -397,19 +397,19 @@ void func_ov027_020d9b6c(struct LinkParams *a0, void *a1) {
     v2->mWmBuffer = (void *) v1;
     v4 = v1 + 0xf00;
     v2->mSendBuffer = v4;
-    v5 = func_ov027_020d9b3c();
+    v5 = GetLinkSendBufferSize();
     v2->mSendBufferSize = v5;
     v4 += v5;
     v6 = v4;
     v2->mReceiveBuffer = v6;
-    v7 = func_ov027_020d9b44();
+    v7 = GetLinkReceiveBufferSize();
     v8 = v6 + v7;
     v2->mReceiveBufferSize = v7;
     v2->mScanBuf = (struct Unkov027_020da5a8 *) v8;
     v2->mScanParam = (ScanParam *) (v8 + 0xc0);
     v9 = v8 + 0xe0;
     WM_Init(v2->mWmBuffer, 2);
-    v2->mIsCallbackSet = func_ov027_020d9ab0();
+    v2->mIsCallbackSet = SetLinkIndicationCallback();
     v10 = 0;
     v2->mConnected = v10;
     v2->mWasDisconnected = v10;
@@ -430,19 +430,19 @@ void func_ov027_020d9b6c(struct LinkParams *a0, void *a1) {
         v10++;
     }
     v2->mSsid = v2->mGameInfo;
-    func_ov027_020da668();
-    func_ov027_020da658()->mSendPacket = (struct Unkov027_020da9fc *) v9;
+    ClearTransferMode();
+    GetTransfer()->mSendPacket = (struct Unkov027_020da9fc *) v9;
     v9 += v2->mSendBufferSize;
-    func_ov027_020da658()->mReceivePacket = (struct Unkov027_020da9fc *) v9;
+    GetTransfer()->mReceivePacket = (struct Unkov027_020da9fc *) v9;
     WM_GetNextTgid();
 }
 
-void func_ov027_020d9d24(void) {
+void UpdateLinkSend(void) {
     struct LinkTransfer *v1;
     s32 v2;
     s32 v3;
 
-    v1 = func_ov027_020da658();
+    v1 = GetTransfer();
     if (v1->mState == 1) {
         v2 = v1->mTimer - 1;
         v1->mTimer = v2;
@@ -454,14 +454,14 @@ void func_ov027_020d9d24(void) {
     if (v1->mState != 0) {
         return;
     }
-    v3 = 0x40 - func_ov027_020da7b4();
-    func_ov027_020da840(v1->mSendPacket, v1->mData, v3, 3, v1->mPacketType);
-    func_ov027_020d9afc(v1->mSendPacket, v3 + func_ov027_020da7b4(), 0xffff);
+    v3 = 0x40 - GetPacketHeaderSize();
+    BuildPacket(v1->mSendPacket, v1->mData, v3, 3, v1->mPacketType);
+    SendLinkData(v1->mSendPacket, v3 + GetPacketHeaderSize(), 0xffff);
     v1->mState = 1;
     v1->mTimer = 0x3c;
 }
 
-void func_ov027_020d9db8(void) {
+void UpdateLinkReceive(void) {
     struct LinkTransfer *v1;
     s32 v2;
     s32 v3;
@@ -471,19 +471,19 @@ void func_ov027_020d9db8(void) {
     u16 v7;
     s32 v9;
 
-    v1 = func_ov027_020da658();
+    v1 = GetTransfer();
     if (v1->mState != 0) {
         return;
     }
     if (v1->mPacketType == 0xfd) {
-        v4 = func_ov027_020da634();
+        v4 = GetChildTable();
         v5 = v4->mUnk_00;
         v6 = 0;
         do {
             if (v5->mRepliesRemaining != 0) {
                 v7 = 1 << v4->mUnk_00[v6].mAid;
-                func_ov027_020da840(v1->mSendPacket, v1->mData, 0, 0, 0xfd);
-                func_ov027_020d9afc(v1->mSendPacket, func_ov027_020da7b4(), v7);
+                BuildPacket(v1->mSendPacket, v1->mData, 0, 0, 0xfd);
+                SendLinkData(v1->mSendPacket, GetPacketHeaderSize(), v7);
                 v4->mUnk_00[v6].mRepliesRemaining--;
                 return;
             }
@@ -496,8 +496,8 @@ void func_ov027_020d9db8(void) {
             v1->mState = 2;
         }
     } else {
-        func_ov027_020da7b4();
-        func_ov027_020d9b3c();
+        GetPacketHeaderSize();
+        GetLinkSendBufferSize();
         v2 = v1->mReceivePacket->mStatus;
         if (v2 == 0) {
             v3 = v1->mRepliesRemaining;
@@ -507,34 +507,34 @@ void func_ov027_020d9db8(void) {
             }
             v1->mRepliesRemaining = v3 - 1;
         }
-        func_ov027_020da840(v1->mSendPacket, v1->mData, 0, v2, v1->mPacketType);
-        func_ov027_020d9afc(v1->mSendPacket, func_ov027_020da7b4(), 0xffff);
+        BuildPacket(v1->mSendPacket, v1->mData, 0, v2, v1->mPacketType);
+        SendLinkData(v1->mSendPacket, GetPacketHeaderSize(), 0xffff);
     }
 }
 
-void func_ov027_020d9ef4(void) {
+void UpdateLinkTransfer(void) {
     s32 v1;
 
-    v1 = func_ov027_020da658()->mDirection;
+    v1 = GetTransfer()->mDirection;
     switch (v1) {
         default:
             return;
         case 1:
-            func_ov027_020d9d24();
+            UpdateLinkSend();
             return;
         case 2:
-            func_ov027_020d9db8();
+            UpdateLinkReceive();
             return;
     }
 }
 
-void func_ov027_020d9f24(void) {
+void UpdateLinkChild(void) {
     struct LinkChildWork *v1;
     s32 v2;
     s32 v3;
 
-    v1 = func_ov027_020da628();
-    v2 = func_ov027_020da4dc();
+    v1 = GetParentTable();
+    v2 = GetWirelessState();
     switch (v2) {
         default:
             return;
@@ -545,59 +545,59 @@ void func_ov027_020d9f24(void) {
             }
             return;
         case 0xb:
-            func_ov027_020d9ef4();
+            UpdateLinkTransfer();
             return;
     }
 }
 
-void func_ov027_020d9f64(void) {
-    if (func_ov027_020da4dc() == 0xa) {
-        func_ov027_020d9ef4();
+void UpdateLinkParent(void) {
+    if (GetWirelessState() == 0xa) {
+        UpdateLinkTransfer();
     }
 }
 
-void func_ov027_020d9f7c(void) {
-    if (func_ov027_020da4dc() == 0xc) {
+void UpdateWirelessLink(void) {
+    if (GetWirelessState() == 0xc) {
         return;
     }
     if (DWCi_GetConnectionAID() == 0xc) {
-        if (func_ov027_020da4dc() == 7) {
-            func_ov027_020dae00();
+        if (GetWirelessState() == 7) {
+            RequestLinkReset();
         }
         return;
     }
-    switch (func_ov027_020da524()) {
+    switch (GetWirelessRole()) {
         case 1:
-            func_ov027_020d9f24();
+            UpdateLinkChild();
             break;
         case 2:
-            func_ov027_020d9f64();
+            UpdateLinkParent();
             break;
         default:
-            func_ov027_020da4d0();
-            func_ov027_020da4dc();
+            GetWirelessLink();
+            GetWirelessState();
             break;
     }
 }
 
-void func_ov027_020d9fe0(void) {
-    func_ov027_020da640();
-    func_ov027_020da534(2);
-    func_ov027_020d9adc();
+void StartLinkParent(void) {
+    ClearChildTable();
+    SetWirelessRole(2);
+    EnableLink();
 }
 
-s32 func_ov027_020d9ff8(void) {
+s32 CountFoundParents(void) {
     s32 v1;
     s32 v2;
     struct LinkChildWork *v3;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     v2 = 0;
     if (v1 != 1) {
-        func_020793c0();
+        OS_Terminate();
     }
     if (v1 == 1) {
-        v3 = func_ov027_020da628();
+        v3 = GetParentTable();
         if (v3->mUnk_3b_4 == 1 && v3->mParents[0].mMacAddressTail != 0) {
             v2++;
         }
@@ -605,24 +605,24 @@ s32 func_ov027_020d9ff8(void) {
     return v2;
 }
 
-s32 func_ov027_020da048(s32 a0) {
-    return func_ov027_020da628()->mParents[a0].mMacAddressTail;
+s32 GetFoundParentMacTail(s32 a0) {
+    return GetParentTable()->mParents[a0].mMacAddressTail;
 }
 
-s32 func_ov027_020da064(void) {
+s32 CountConnectedMembers(void) {
     s32 v1;
     s32 v2;
     struct Unkov027_020d8b60Z *v3;
     s32 v4;
     s32 v5;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     v2 = 0;
     if (v1 != 2) {
-        func_020793c0();
+        OS_Terminate();
     }
     if (v1 == 2) {
-        v3 = func_ov027_020da634();
+        v3 = GetChildTable();
         if (v3->mUnk_0c == 2) {
             v4 = v3->mUnk_00[0].mMacAddressTail;
             if (v4 != 0) {
@@ -636,7 +636,7 @@ s32 func_ov027_020da064(void) {
     return v2;
 }
 
-s32 func_ov027_020da0b4(void) {
+s32 CountMembersWithNotice(void) {
     s32 v1;
     s32 v2;
     struct Unkov027_020d8b60Z *v3;
@@ -644,13 +644,13 @@ s32 func_ov027_020da0b4(void) {
     s32 v5;
     s32 v6;
 
-    v1 = func_ov027_020da524();
+    v1 = GetWirelessRole();
     v2 = 0;
     if (v1 != 2) {
-        func_020793c0();
+        OS_Terminate();
     }
     if (v1 == 2) {
-        v3 = func_ov027_020da634();
+        v3 = GetChildTable();
         if (v3->mUnk_0c == 2) {
             v4 = v3->mUnk_00[0].mMacAddressTail;
             if (v4 != 0) {
@@ -667,7 +667,7 @@ s32 func_ov027_020da0b4(void) {
     return v2;
 }
 
-s32 func_ov027_020da10c(s32 a0) {
+s32 FindMemberWithNotice(s32 a0) {
     struct LinkMember *v1;
     s32 v2;
     u32 v3;
@@ -675,7 +675,7 @@ s32 func_ov027_020da10c(s32 a0) {
     s32 v5;
     s32 v6;
 
-    v1 = func_ov027_020da634()->mUnk_00;
+    v1 = GetChildTable()->mUnk_00;
     v2 = 0;
     v3 = 0;
     do {
@@ -698,6 +698,6 @@ s32 func_ov027_020da10c(s32 a0) {
     return 0;
 }
 
-s32 func_ov027_020da164(s32 a0) {
-    return func_ov027_020da634()->mUnk_00[a0].mMacAddressTail;
+s32 GetLinkMemberMacTail(s32 a0) {
+    return GetChildTable()->mUnk_00[a0].mMacAddressTail;
 }

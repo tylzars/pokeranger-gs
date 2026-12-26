@@ -8,7 +8,7 @@ struct Unkov004_022a6258;
 extern "C" {
 #endif
 
-void func_ov004_022a6258(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2);
+void decrypt_premaster_secret(u8 *a0, u8 *a1, struct Unkov004_022a6258 *a2);
 
 #ifdef __cplusplus
 }

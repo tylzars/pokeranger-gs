@@ -19,25 +19,25 @@
 #include "ov004/exchange_status_record.h"
 #include "ov004/code_0227da14.h"
 
-BOOL func_ov004_0228b7bc(void) {
+BOOL ExchangeEntryPAD_DetectFold(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0;
 }
 
-void func_ov004_0228b7dc(void) {
+void SetupExchangeEntry(void) {
     gExchangeEntryShowNext = 0;
-    func_ov004_0228b818();
+    LoadExchangeEntryFileAndSetBgCnt();
     LoadHlSetScr();
-    func_ov004_0227dc5c(0x25);
-    func_ov004_0227d1c8(1);
-    func_ov004_02281b5c(func_ov004_0228b898);
+    PrintMessage(0x25);
+    CreateAnimatedIcon(1);
+    SetUpdateFunction(StartExchangeEntryFadeIn);
 }
 
 u8 gExchangeEntryShowNext;
 
-s32 func_ov004_0228b818(void) {
+s32 LoadExchangeEntryFileAndSetBgCnt(void) {
     s32 v1;
 
-    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -47,100 +47,100 @@ s32 func_ov004_0228b818(void) {
     return v1;
 }
 
-void func_ov004_0228b898(void) {
+void StartExchangeEntryFadeIn(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);
     CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(func_ov004_0228b8cc);
+    SetUpdateFunction(UpdateExchangeEntryFadeIn);
 }
 
-void func_ov004_0228b8cc(void) {
+void UpdateExchangeEntryFadeIn(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_0227dc24(1);
-    func_ov004_02281b5c(func_ov004_0228b8f8);
+    CreateSlideButtonsForMenuPair(1);
+    SetUpdateFunction(UpdateExchangeEntryButtonsIn);
 }
 
-void func_ov004_0228b8f8(void) {
-    if (func_ov004_0227d4c8() == -2) {
+void UpdateExchangeEntryButtonsIn(void) {
+    if (GetButtonResult() == -2) {
         return;
     }
-    func_ov004_0227d53c();
-    func_ov004_02281b5c(func_ov004_0228b920);
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateExchangeEntry);
 }
 
-void func_ov004_0228b920(void) {
-    func_020779a0(10);
-    func_ov004_0228bb04();
-    func_ov004_0228b940();
-    func_ov004_0228b978();
-    func_ov004_0228b97c();
+void UpdateExchangeEntry(void) {
+    OS_Sleep(10);
+    UpdateExchangeEntryOutcome();
+    UpdateExchangeEntryInput();
+    UpdateExchangeEntryNop();
+    UpdateExchangeEntryResult();
 }
 
-void func_ov004_0228b940(void) {
+void UpdateExchangeEntryInput(void) {
     BOOL v1;
 
     if (AreKeysPressed(2) != 0) {
-        func_ov004_0227d4dc(0);
+        SetButtonResultIfNone(0);
         return;
     }
-    v1 = func_ov004_0228b7bc();
+    v1 = ExchangeEntryPAD_DetectFold();
     if (!v1) {
         return;
     }
-    func_ov004_0227d4dc(0);
+    SetButtonResultIfNone(0);
 }
 
-void func_ov004_0228b978(void) {}
+void UpdateExchangeEntryNop(void) {}
 
-void func_ov004_0228b97c(void) {
-    if (func_ov004_0227d4c8()) {
+void UpdateExchangeEntryResult(void) {
+    if (GetButtonResult()) {
         return;
     }
     StopSoundSeq();
     StartSoundSeq(7);
-    func_ov004_02281b5c(func_ov004_0228b9a8);
+    SetUpdateFunction(StartExchangeEntryClose);
 }
 
-void func_ov004_0228b9a8(void) {
-    func_ov004_0227d554();
+void StartExchangeEntryClose(void) {
+    DisableButtonTouch();
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c(UpdateExchangeEntryFadeOut);
+    SetUpdateFunction(UpdateExchangeEntryFadeOut);
 }
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_0228ba3c(void);
+void UpdateExchangeEntryRelease(void);
 extern u8 gExchangeEntryShowNext;
-void func_ov004_0227d498(void);
+void StartSlideButtonsOut(void);
 
 void UpdateExchangeEntryFadeOut(void) {
     int fadeSlotBusy;
     fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(1);
     if (fadeSlotBusy == 0) {
         if (gExchangeEntryShowNext == 0) {
-            func_ov004_0227d498();
+            StartSlideButtonsOut();
         }
         if (gExchangeEntryShowNext == 0) {
             StartBlendBrightnessFade(3, 1, 1, 8);
         }
         StartBlendBrightnessFade(3, 0, 0x15, 8);
-        func_ov004_02281b5c(func_ov004_0228ba3c);
+        SetUpdateFunction(UpdateExchangeEntryRelease);
     }
 }
 
-void func_ov004_0228ba3c(void) {
+void UpdateExchangeEntryRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
     if (gExchangeEntryShowNext == 0 && IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
     }
-    if (func_ov004_0227d510() == 0) {
+    if (IsSlideButtonsNotSlidingOut() == 0) {
         return;
     }
     ReleaseAnimatedIcon();
-    func_ov004_02296e60(0);
+    ReleaseBgTextCanvasOfScreen(0);
     if (gExchangeEntryShowNext == 0) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
@@ -148,15 +148,15 @@ void func_ov004_0228ba3c(void) {
     ClearDispcntBits(0, 0x15);
     if (gExchangeEntryShowNext == 0) {
         StopExchangeWithStatusRecord();
-        func_ov004_02281b6c(2, 1);
-        func_ov004_02281b5c(func_ov004_0228d8e4);
+        SetPrimaryMenuPair(2, 1);
+        SetUpdateFunction(SetupWay);
         return;
     }
-    func_ov004_02281b6c(0, 0);
-    func_ov004_02281b5c(func_ov004_0228bbf4);
+    SetPrimaryMenuPair(0, 0);
+    SetUpdateFunction(SetupExchangeKey);
 }
 
-void func_ov004_0228bb04(void) {
+void UpdateExchangeEntryOutcome(void) {
     s32 v1;
 
     v1 = GetExchangeOutcome();
@@ -165,31 +165,31 @@ void func_ov004_0228bb04(void) {
             return;
         case 2:
             gExchangeEntryShowNext = 1;
-            func_ov004_02281b5c(func_ov004_0228b9a8);
+            SetUpdateFunction(StartExchangeEntryClose);
             return;
         case 4:
             gExchangeEntryShowNext = 0;
             StopSoundSeq();
             StartSoundSeq(9);
-            func_ov004_022921c8(0xd, 1, 1, -1, 0);
-            func_ov004_0227d554();
-            func_ov004_02281b5c(func_ov004_0228bb88);
+            CreateMessageBox(0xd, 1, 1, -1, 0);
+            DisableButtonTouch();
+            SetUpdateFunction(UpdateExchangeEntryMessageResult);
             return;
     }
 }
 
-void func_ov004_0228bb88(void) {
+void UpdateExchangeEntryMessageResult(void) {
     if (GetMessageBoxResult() != 0) {
         return;
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c(func_ov004_0228bbb4);
+    SetUpdateFunction(UpdateExchangeEntryMessageClose);
 }
 
-void func_ov004_0228bbb4(void) {
-    if (func_ov004_0229254c() != 0) {
+void UpdateExchangeEntryMessageClose(void) {
+    if (IsMessageBoxOpen() != 0) {
         return;
     }
-    func_ov004_02281b5c(func_ov004_0228b9a8);
+    SetUpdateFunction(StartExchangeEntryClose);
 }

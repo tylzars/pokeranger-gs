@@ -8,7 +8,7 @@ void UnkStruct_ov027_020e8de0::func_ov027_020e9e30() {
     s32 b0;
 
     b0 = 0;
-    func_ov004_022758f0(&mUnk_8e4, &b0);
+    GetLastErrorAndType(&mUnk_8e4, &b0);
     v1 = mUnk_8e4;
     if (v1 < 0) {
         mUnk_8e4 = -v1;

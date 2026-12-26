@@ -1,9 +1,9 @@
 #include "code_02077c2c.h"
 
-u32 data_020a9828 = 0xffffffff;
+u32 gConsoleType = 0xffffffff;
 
 u32 OS_GetConsoleType(void) {
-    data_020a9828 = 0x82000001;
+    gConsoleType = 0x82000001;
     return 0x82000001;
 }
 

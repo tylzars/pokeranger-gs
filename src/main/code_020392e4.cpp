@@ -47,7 +47,7 @@ void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v11 = a1->mUnk_68;
         if (v11 == 1) {
             if (func_02030e3c((struct Unk02030ad0B *) a2->mUnk_98, 0) == 1) {
-                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&data_020c20bc, a1->mUnk_43);
+                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&gRandContext, a1->mUnk_43);
                 a1->mUnk_68 = 0;
                 a2->mUnk_9c = 0;
             }
@@ -59,7 +59,7 @@ void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_70 = 1;
         a1->mUnk_00 = a1->mUnk_08;
         a1->mUnk_04 = a1->mUnk_0c;
-        a1->mUnk_44 = MATH_Rand16_i2(&data_020c20bc, 0x20) << 7;
+        a1->mUnk_44 = MATH_Rand16_i2(&gRandContext, 0x20) << 7;
         v17 = a1->mUnk_4e;
         a1->mUnk_50 = v17;
         a1->mUnk_54 = v17 << 0xc;
@@ -114,7 +114,7 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v4 = a1->mUnk_68;
         if (v4 == 1) {
             if (func_02030e3c((struct Unk02030ad0B *) a2->mUnk_98, 0) == 1) {
-                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&data_020c20bc, a1->mUnk_43);
+                a1->mUnk_40 = a1->mUnk_42 + MATH_Rand16_i2(&gRandContext, a1->mUnk_43);
                 a1->mUnk_68 = 0;
             }
         } else {
@@ -125,7 +125,7 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_70 = 1;
         a1->mUnk_00 = a1->mUnk_08;
         a1->mUnk_04 = a1->mUnk_0c;
-        a1->mUnk_44 = MATH_Rand16_i2(&data_020c20bc, 4) << 8;
+        a1->mUnk_44 = MATH_Rand16_i2(&gRandContext, 4) << 8;
         v10 = a1->mUnk_4e;
         a1->mUnk_50 = v10;
         a1->mUnk_54 = v10 << 0xc;

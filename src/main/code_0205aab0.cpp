@@ -560,14 +560,14 @@ void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     s32 v1;
     s32 v2;
 
-    func_02074ea8((void *) a0, 1);
-    ((s32(*)(...)) func_02074d30)(a0, a1, a2, 0);
+    AddCommandListBegin((void *) a0, 1);
+    ((s32(*)(...)) AddCommandListVertex)(a0, a1, a2, 0);
     v1 = a1 + a3;
-    ((s32(*)(...)) func_02074d6c)(a0, (s16) v1, a2);
+    ((s32(*)(...)) AddCommandListVertexXy)(a0, (s16) v1, a2);
     v2 = a2 + a4;
-    func_02074d6c(a0, (s16) v1, (s16) v2);
-    ((s32(*)(...)) func_02074d6c)(a0, a1, (s16) v2);
-    func_02074ecc((void *) a0);
+    AddCommandListVertexXy(a0, (s16) v1, (s16) v2);
+    ((s32(*)(...)) AddCommandListVertexXy)(a0, a1, (s16) v2);
+    AddCommandListEnd((void *) a0);
 }
 
 CPlayerMapLocation::CPlayerMapLocation() {
@@ -614,8 +614,8 @@ void func_0205b680(struct Unk0205b624 *a0) {
     void *v3;
     u8 sp14[20];
 
-    func_020765e4((struct Unk0207638cB *) sp14, (void *) a0->mUnk_0c, 0x500);
-    func_02074e1c(sp14, 0, 1, 0, 0, 0, 0, 0, 0);
+    InitCommandList((struct Unk0207638cB *) sp14, (void *) a0->mUnk_0c, 0x500);
+    AddCommandListTexImage(sp14, 0, 1, 0, 0, 0, 0, 0, 0);
     func_0205b79c(a0, sp14);
     s32 v1 = 0;
     v2 = a0->mUnk_51c;
@@ -633,6 +633,6 @@ void func_0205b680(struct Unk0205b624 *a0) {
     }
     a0->mUnk_51f = 0;
     func_02074bf8(sp14, 0);
-    a0->mUnk_50c = func_02076604((struct Unk0207638cB *) sp14);
+    a0->mUnk_50c = FinishCommandList((struct Unk0207638cB *) sp14);
     DC_StoreRange(a0->mUnk_0c, a0->mUnk_50c);
 }

@@ -6,13 +6,13 @@
 extern "C" {
 #endif
 
-void func_ov004_0228c6c0(void);
-void func_ov004_0228c728(void);
-void func_ov004_0228c7d0(void);
-void func_ov004_0228c824(void);
-void func_ov004_0228c860(void);
-void func_ov004_0228c888(void);
-void func_ov004_0228c8a0(void);
+void SetupApScan(void);
+void LoadApScanFilesAndSetBgCnt(void);
+void StartApScanFadeIn(void);
+void UpdateApScanFadeIn(void);
+void UpdateApScanButtonsIn(void);
+void UpdateApScan(void);
+void UpdateApScanFrames(void);
 
 #ifdef __cplusplus
 }
@@ -48,10 +48,10 @@ void UpdateApScanInput(void);
 extern "C" {
 #endif
 
-void func_ov004_0228c9ec(void);
-void func_ov004_0228c9f0(void);
-void func_ov004_0228ca1c(void);
-void func_ov004_0228ca3c(void);
+void UpdateApScanNop(void);
+void UpdateApScanResult(void);
+void StartApScanClose(void);
+void UpdateApScanFadeOut(void);
 
 #ifdef __cplusplus
 }
@@ -126,17 +126,17 @@ typedef struct ApState {
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afbb8[];
-extern const struct Unkov004_022afbda data_ov004_022afbda[];
-extern struct ApState data_ov004_022f1a4c;
+extern const u8 gApEntryImageIds[];
+extern const struct Unkov004_022afbda gApObjectPositions[];
+extern struct ApState gApState;
 
-void func_ov004_0228cb58(void);
-void func_ov004_0228cb84(void);
-void func_ov004_0228cba4(void);
-void func_ov004_0228cc04(void);
-void func_ov004_0228cd14(void);
-void func_ov004_0228ce1c(void);
-void func_ov004_0228ce70(void);
+void UpdateApScanMessageResult(void);
+void UpdateApScanMessageClose(void);
+void CreateAp(void);
+void LoadApFilesAndSetBgCnt(void);
+void CreateApEntryObjects(void);
+void StartApFadeIn(void);
+void UpdateApFadeIn(void);
 
 #ifdef __cplusplus
 }

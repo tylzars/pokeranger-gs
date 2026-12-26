@@ -6,8 +6,8 @@
 #include "main/code_0205d0e8.h"
 
 s32 CReleaseScene::func_v2() {
-    data_020aa0f4.func_0200148c();
-    data_020aa19c.func_02001d9c();
+    gChapterProgress.func_0200148c();
+    gGameData.func_02001d9c();
     UnkStruct_020b617c *t = &data_020b617c;
 
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0)) {

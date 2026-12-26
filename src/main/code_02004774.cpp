@@ -17,7 +17,7 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
                 a0->mUnk_68 = 1;
                 break;
             }
-            s32 a = func_02083aa8();
+            s32 a = GetBackupPageSize();
             if (((a + 0x1b) & ~(a - 1)) + ((a0->mUnk_60 + (a - 1)) & ~(a - 1)) > data_020aa6e8) {
                 a0->mUnk_58 = 13;
                 a0->mUnk_68 = 0;
@@ -41,7 +41,7 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
                     if (func_0200516c(a0, a0->mUnk_3c, 0x18, a0->mUnk_54) == 0) {
                         c = 1;
                     } else {
-                        a0->mUnk_44[0] = a0->mUnk_64 + ((func_02083aa8() + 0x1b) & ~(func_02083aa8() - 1));
+                        a0->mUnk_44[0] = a0->mUnk_64 + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
                     }
                     if (a1 == 0 && c == 0) {
                         a0->mUnk_50 = (a0->mUnk_50 + 1) % func_02004398(a0, a0->mUnk_6a);
@@ -149,11 +149,11 @@ s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
             }
             break;
         case 11:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             v1 = 1;
             break;
         case 13:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             v1 = (a0->mUnk_68 | 0x80) & 0xff;
             break;
         default:
@@ -173,7 +173,7 @@ s32 func_02004cf0(struct Unk02004304 *a0) {
                 a0->mUnk_68 = 1;
                 break;
             }
-            s32 a = func_02083aa8();
+            s32 a = GetBackupPageSize();
             s32 b = a - 1;
             if (a0->mUnk_64 + ((a + 0x1b) & ~b) + ((a0->mUnk_60 + b) & ~b) > data_020aa6e8) {
                 a0->mUnk_58 = 13;
@@ -247,11 +247,11 @@ s32 func_02004cf0(struct Unk02004304 *a0) {
             }
             break;
         case 20:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             v1 = 1;
             break;
         case 21:
-            a0->mUnk_00->func_v3();
+            a0->mUnk_00->Close();
             v1 = (a0->mUnk_68 | 0x80) & 0xff;
             break;
         default:

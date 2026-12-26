@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-extern u8 data_ov004_022f19f8;
+extern u8 gOptMenuMessageShowNext;
 
-void func_ov004_022844c4(void);
-void func_ov004_0228450c(void);
-void func_ov004_0228458c(void);
+void SetupOptMenuMessage(void);
+void LoadOptMenuMessageFileAndSetBgCnt(void);
+void StartOptMenuMessageFadeIn(void);
 
 #ifdef __cplusplus
 }
@@ -30,19 +30,19 @@ void UpdateOptMenuMessageFadeIn(void);
 extern "C" {
 #endif
 
-extern u8 data_ov004_022f19fc;
+extern u8 gTimedMessageFrames;
 
-void func_ov004_0228460c(void);
-void func_ov004_02284634(void);
-void func_ov004_02284648(void);
-void func_ov004_02284680(void);
-void func_ov004_02284684(void);
-void func_ov004_022846d4(void);
-void func_ov004_022846f4(void);
-void func_ov004_02284758(void);
-void func_ov004_02284810(void);
-void func_ov004_02284840(void);
-void func_ov004_022848ac(void);
+void UpdateOptMenuMessageButtonsIn(void);
+void UpdateOptMenuMessage(void);
+void UpdateOptMenuMessageInput(void);
+void UpdateOptMenuMessageNop(void);
+void UpdateOptMenuMessageResult(void);
+void StartOptMenuMessageClose(void);
+void UpdateOptMenuMessageFadeOut(void);
+void UpdateOptMenuMessageRelease(void);
+void SetupTimedMessage(void);
+void LoadTimedMessageFileAndSetBgCnt(void);
+void StartTimedMessageFadeIn(void);
 
 #ifdef __cplusplus
 }

@@ -232,8 +232,8 @@ s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, CSkyContext *a1, s32 a2,
     CTouchPanel *a;
     UnkStruct_020aa0f4 *b;
 
-    a = data_020aa19c.func_02001d9c();
-    b = &data_020aa0f4;
+    a = gGameData.func_02001d9c();
+    b = &gChapterProgress;
     switch (a0->mUnk_17) {
         case 0:
             if (func_ov003_02109744_inline(&a0->mUnk_18) && func_ov003_02109744_inline2(&a0->mUnk_18)) {

@@ -208,7 +208,7 @@ void UnkStruct_02016094::func_02017d5c() {
                 }
             }
             if (v1->mUnk_fdc) {
-                func_020011b4(v1->mUnk_fdc);
+                FreeArray(v1->mUnk_fdc);
                 v1->mUnk_fdc = 0;
             }
         }
@@ -245,7 +245,7 @@ void UnkStruct_02016094::func_02017d5c() {
     if (v13 != 0) {
         if (v13 != 0) {
             func_0201b620((void *) v13);
-            func_0200119c((void *) v13);
+            FreeObject((void *) v13);
         }
         mUnk_2364 = 0;
     }
@@ -288,7 +288,7 @@ void func_02017f7c(struct Unk02017f7cY *a0, s32 a1) {
         }
         v1++;
     }
-    if (data_020aa19c.func_02001d9c()->mUnk_0e == 1) {
+    if (gGameData.func_02001d9c()->mUnk_0e == 1) {
         a0->mUnk_00 = -1;
     }
     func_0201803c((s32) a0);
@@ -307,7 +307,7 @@ void func_02017fe0(struct Unk02017fe0Y *a0) {
         }
         v1++;
     }
-    if (data_020aa19c.func_02001d9c()->mUnk_0e == 1) {
+    if (gGameData.func_02001d9c()->mUnk_0e == 1) {
         a0->mUnk_00 = -1;
     }
     func_02018248((s32) a0);

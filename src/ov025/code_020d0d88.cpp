@@ -209,8 +209,8 @@ s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
     if (v2 != 0) {
         v3 = (Unk02021700B *) func_02021700((CScriptData *) &data_ov025_020d2b10.mUnk_150);
         func_02065940(&v2->mUnk_5e4, v2->mUnk_608, 0x80);
-        ((ScriptRunner *) &v2->mUnk_5e4)->func_02065970();
-        func_020667e0(&v2->mUnk_5e4, v3, v1);
+        ((ScriptRunner *) &v2->mUnk_5e4)->Reset();
+        StartNamedFunction(&v2->mUnk_5e4, v3, v1);
     }
     return 0;
 }
@@ -710,7 +710,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
     s32 v3;
 
     if (mUnk_1d8 & 0x20000000) {
-        ((ScriptRunner *) ((u8 *) this + 0x5e4))->func_02065a80(0xfffff);
+        ((ScriptRunner *) ((u8 *) this + 0x5e4))->ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
         case 4:

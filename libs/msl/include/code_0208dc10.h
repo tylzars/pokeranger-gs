@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0208dc1c(u8 *a0, u32 *a1);
+void ConvertNewlinesNop(u8 *a0, u32 *a1);
 
 #ifdef __cplusplus
 }

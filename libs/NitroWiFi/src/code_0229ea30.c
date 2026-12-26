@@ -7,7 +7,7 @@
 extern struct SOCLConfig *SOCLiConfigPtr;
 u32 data_ov004_022f2bf4[2];
 
-s32 func_ov004_0229ea30(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
+s32 SOCLi_ReadUdpBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
     SOCLiSocketRecvCommandPipe *v2 = a0->mReceiveBlock;
     u32 v3;
     SOCLiSocketUdpData *v5;
@@ -22,7 +22,7 @@ s32 func_ov004_0229ea30(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5
             break;
         }
         OS_SleepThread(&v2->mUdpDataWaiting);
-        if (SOCL_SocketIsInvalid(a0) != 0 || func_ov004_0229ea30_inline(a0) == 0) {
+        if (SOCL_SocketIsInvalid(a0) != 0 || SOCLi_ReadUdpBuffer_inline(a0) == 0) {
             v4 = -0x38;
             break;
         }
@@ -53,7 +53,7 @@ s32 func_ov004_0229ea30(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5
     return v4;
 }
 
-s32 func_ov004_0229eb74(void *data, u32 length, SOCLSocket *socket) {
+s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket) {
     SOCLiSocketRecvCommandPipe *v1 = socket->mReceiveBlock;
     SOCLiSocketUdpData *v3;
     u32 v2 = OS_DisableInterrupts();

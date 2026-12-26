@@ -17,7 +17,7 @@ struct Unk0208bdf4_10 {
     /* 14 */ struct Unk0208bb94 *mUnk_14;
 };
 
-s32 func_0208bdc4(void) {
+s32 MBi_IsTaskAvailable(void) {
     s32 v1;
 
     if (mbi_task_work) {
@@ -28,6 +28,6 @@ s32 func_0208bdc4(void) {
     return v1;
 }
 
-void func_0208bde0(s32 a0) {
+void MBi_InitTaskInfo(s32 a0) {
     MI_CpuFill8(a0, 0, 0x20);
 }

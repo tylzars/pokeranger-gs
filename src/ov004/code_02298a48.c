@@ -14,33 +14,33 @@
 #include "ov004/nvram_new_wifi_info.h"
 #include "ov004/code_02298b10.h"
 
-s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2) {
+s32 InitHttpClient(s32 (*a0)(), s32 (*a1)(), s32 a2) {
     s32 v1;
 
-    data_ov004_022f1b2c.mUnk_08 = (int (*)(...))(a0);
-    data_ov004_022f1b2c.mUnk_0c = (int (*)(...))(a1);
-    data_ov004_022f1b2c.mUnk_04 = 0;
-    data_ov004_022f1b2c.mUnk_1c = 0;
-    data_ov004_022f1b2c.mUnk_20 = 0;
-    data_ov004_022f1b2c.mUnk_10 = 0;
-    data_ov004_022f1b2c.mUnk_14 = 0;
-    if (func_ov004_02299068() == 0) {
-        data_ov004_022f1b2c.mUnk_04 = 9;
+    gHttpClientInitialized.mUnk_08 = (int (*)(...))(a0);
+    gHttpClientInitialized.mUnk_0c = (int (*)(...))(a1);
+    gHttpClientInitialized.mUnk_04 = 0;
+    gHttpClientInitialized.mUnk_1c = 0;
+    gHttpClientInitialized.mUnk_20 = 0;
+    gHttpClientInitialized.mUnk_10 = 0;
+    gHttpClientInitialized.mUnk_14 = 0;
+    if (InitHttpMutex() == 0) {
+        gHttpClientInitialized.mUnk_04 = 9;
         return 0;
     }
-    v1 = data_ov004_022f1b2c.mUnk_08(0x2000, 8);
-    data_ov004_022f1b2c.mUnk_18 = v1;
+    v1 = gHttpClientInitialized.mUnk_08(0x2000, 8);
+    gHttpClientInitialized.mUnk_18 = v1;
     if (v1 == 0) {
-        data_ov004_022f1b2c.mUnk_04 = 1;
-        func_ov004_02299080();
+        gHttpClientInitialized.mUnk_04 = 1;
+        NopHttpClient();
         return 0;
     }
-    if (func_ov004_022990ac(a2, v1) == 0) {
-        data_ov004_022f1b2c.mUnk_04 = 9;
-        data_ov004_022f1b2c.mUnk_0c(data_ov004_022f1b2c.mUnk_18);
-        func_ov004_02299080();
+    if (StartHttpThread(a2, v1) == 0) {
+        gHttpClientInitialized.mUnk_04 = 9;
+        gHttpClientInitialized.mUnk_0c(gHttpClientInitialized.mUnk_18);
+        NopHttpClient();
         return 0;
     }
-    data_ov004_022f1b2c.mUnk_00 = 1;
+    gHttpClientInitialized.mUnk_00 = 1;
     return 1;
 }

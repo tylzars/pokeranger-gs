@@ -29,8 +29,8 @@ extern const u8 data_ov004_022acc14[];
 extern u8 data_ov004_022ef354[];
 s32 DC_InvalidateRange();
 s32 MI_CpuCopy8();
-s32 _Z13func_02067e0cP12Rc4ByteStatePhj();
-s32 func_02068078();
+s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
+s32 CryptRc4Bytes();
 s32 MI_CpuFill8();
 
 struct Unk02067e0c_3 {
@@ -148,8 +148,8 @@ void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
                 MI_CpuCopy8(entry->mUnk_50, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70);
                 MI_CpuCopy8(data_ov004_022acc14, key, 4);
                 MI_CpuCopy8(a0->mUnk_10[i]->mUnk_06, mac, 4);
-                _Z13func_02067e0cP12Rc4ByteStatePhj(&WORK->mUnk_1c96, key, 8);
-                func_02068078(&WORK->mUnk_1c96, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70,
+                _Z16InitRc4ByteStateP12Rc4ByteStatePhj(&WORK->mUnk_1c96, key, 8);
+                CryptRc4Bytes(&WORK->mUnk_1c96, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70,
                               &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c]);
                 data = (u16 *) &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c];
                 MATHi_CRC16UpdateRev(&WORK->mUnk_1a96, &WORK->mUnk_1a94, data, 0x6e);
@@ -228,8 +228,8 @@ s32 func_ov004_0226f580(void (*a0)()) {
     MI_CpuFill8((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_0a, 0xff, 6);
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1344 = (s32(*)()) a0;
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 1;
-    v1 = func_02085c18((WirelessMessageCallback) func_ov004_0226f1b0,
-                       (ScanExParam *) &(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300);
+    v1 = WM_StartScanEx((WirelessMessageCallback) func_ov004_0226f1b0,
+                        (ScanExParam *) &(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -305,8 +305,8 @@ extern struct Unkov004_0226f7c0Y data_ov004_022ef358;
 s32 func_ov004_0226f7c0(u8 *a0, s32 a1) {
     struct Unkov004_0226f7c0Z *v1;
 
-    data_ov004_022ef358.mUnk_04 = func_ov004_02275a74(1, func_ov004_0226f49c());
-    v1 = func_ov004_02275a74(1, 0x794);
+    data_ov004_022ef358.mUnk_04 = DWC_Alloc(1, func_ov004_0226f49c());
+    v1 = DWC_Alloc(1, 0x794);
     data_ov004_022ef358.mUnk_00 = v1;
     MI_CpuFill8(v1, 0, 0x794);
     data_ov004_022ef358.mUnk_00->mUnk_00 = a0;
@@ -483,7 +483,7 @@ struct Unkov004_0226f830 {
     /* 790 */ s32 mUnk_790;
 };
 
-s32 func_ov004_02275ab8();
+s32 DWC_Free();
 
 struct Unkov004_022ef358 *func_ov004_0226fb84(void) {
     s32 v1;
@@ -491,14 +491,14 @@ struct Unkov004_022ef358 *func_ov004_0226fb84(void) {
 
     v1 = (*(struct Unkov004_022ef358 *) &data_ov004_022ef358).mUnk_04;
     if (v1 != 0) {
-        func_ov004_02275ab8(1, v1, 0);
+        DWC_Free(1, v1, 0);
         (*(struct Unkov004_022ef358 *) &data_ov004_022ef358).mUnk_04 = 0;
     }
     v2 = (*(struct Unkov004_022ef358 *) &data_ov004_022ef358).mUnk_00;
     if (!v2) {
         return ((struct Unkov004_022ef358 *) &data_ov004_022ef358);
     }
-    func_ov004_02275ab8(1, v2, 0);
+    DWC_Free(1, v2, 0);
     (*(struct Unkov004_022ef358 *) &data_ov004_022ef358).mUnk_00 = 0;
     return ((struct Unkov004_022ef358 *) &data_ov004_022ef358);
 }
@@ -550,10 +550,10 @@ struct Unkov004_022b01f8 {
     /* 00 */ struct Unkov004_022b01f8B_2 mUnk_00;
 };
 
-void func_ov004_0226fc78(s32 a0) {
-    (*(struct Unkov004_022b01f8 *) &data_ov004_022b01f8).mUnk_00.mUnk_00 = a0;
+void DWC_Auth_SetCustomNas(s32 a0) {
+    (*(struct Unkov004_022b01f8 *) &gAuthHttpParam).mUnk_00.mUnk_00 = a0;
 }
 
 s32 func_ov004_0226fc88(void) {
-    return (*(struct Unkov004_022b01f8 *) &data_ov004_022b01f8).mUnk_00.mUnk_00;
+    return (*(struct Unkov004_022b01f8 *) &gAuthHttpParam).mUnk_00.mUnk_00;
 }
