@@ -485,14 +485,6 @@ void StartLinkParentCallback(Unkov027_020d8e40 *a) {
     ResetLinkOnError();
 }
 
-void ScanNextLinkChannel(void) {
-    SetNextLinkScanChannel();
-    if (RequestLinkStartScan() != 0) {
-        return;
-    }
-    ResetLinkOnError();
-}
-
 struct Unkov027_020d9030A {
     s32 mUnk_00;
 };
@@ -536,6 +528,14 @@ s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
         }
     }
     return 0;
+}
+
+void ScanNextLinkChannel(void) {
+    SetNextLinkScanChannel();
+    if (RequestLinkStartScan() != 0) {
+        return;
+    }
+    ResetLinkOnError();
 }
 
 s32 ProcessLinkScanResult(WirelessMessage *a0) {

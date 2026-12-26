@@ -37,9 +37,20 @@
 #include "main/code_0204b960.h"
 #include "ov003/code_021198c8.h"
 
-s32 CCaptureIntrusionState::func_v2() {
-    data_ov003_0211e224->mUnk_54->func_ov003_020f91e0();
-}
+struct Unkov003_020fd260_2 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ struct CG2DCell *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+};
 
 s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 i;
@@ -156,6 +167,10 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
     return 0;
 }
 
+s32 CCaptureIntrusionState::func_v2() {
+    data_ov003_0211e224->mUnk_54->func_ov003_020f91e0();
+}
+
 s32 func_ov003_020fcd44(...);
 s32 func_ov003_020fcc84(...);
 
@@ -194,21 +209,6 @@ void func_ov003_020fd260(Unkov003_020fd260 *a0, Unkov003_020f8eacT *a1, s32 a2, 
 s32 func_ov003_020fd2b4(s32 *a0) {
     return *a0 == 0;
 }
-
-struct Unkov003_020fd260_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct CG2DCell *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
 
 static inline struct Unk020b8878 *func_ov003_020fd2c8_inline(u8 a) {
     s32 v1 = a;

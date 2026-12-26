@@ -99,23 +99,6 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3160() {
     return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 - mUnk_924;
 }
 
-void CFieldTargetObjectElectricFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-
-    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    v1 = mUnk_860 + 0x1e;
-    mUnk_928 = v1;
-    mUnk_92c = v1 + mUnk_85c;
-    mUnk_930 = 0;
-}
-
-s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
-    if (mUnk_858 != a1) {
-        mUnk_858 = a1;
-    }
-    return 0;
-}
-
 struct RRect_150 {
     s32 x, y, w, h;
     BOOL has(Unk020fa76c *p) {
@@ -125,6 +108,7 @@ struct RRect_150 {
         return FALSE;
     }
 };
+
 s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 a2) {
     s32 v1;
     CFieldPlayer *v2;
@@ -149,6 +133,23 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
             }
         }
         return 1;
+    }
+    return 0;
+}
+
+void CFieldTargetObjectElectricFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    s32 v1;
+
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    v1 = mUnk_860 + 0x1e;
+    mUnk_928 = v1;
+    mUnk_92c = v1 + mUnk_85c;
+    mUnk_930 = 0;
+}
+
+s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
+    if (mUnk_858 != a1) {
+        mUnk_858 = a1;
     }
     return 0;
 }

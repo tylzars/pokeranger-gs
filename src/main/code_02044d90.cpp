@@ -30,16 +30,16 @@ s32 UnkStruct_020422a4::func_02044e28() {
     return v1;
 }
 
+s32 CCommuConnectBase::func_v18(s32 a1) {
+    return (func_v17() & (1 << a1)) ? 1 : 0;
+}
+
 void CCommuConnectBase::func_v3() {
     u8 b0[84];
 
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
     WVR_StartUpAsync(4, (s32(*)()) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
-}
-
-s32 CCommuConnectBase::func_v18(s32 a1) {
-    return (func_v17() & (1 << a1)) ? 1 : 0;
 }
 
 void func_02044ec8(s32 a0, s32 a1) {

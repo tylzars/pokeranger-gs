@@ -13,6 +13,38 @@
 #include "sound_archive_stream.h"
 #include "sound_stream_control.h"
 
+static inline void StrmBufferDisposeCallback_inline(void) {
+    OS_LockMutex(&sStrmThread.mLoadMutex);
+    if (data_020c5630.mPrepareThread) {
+        OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    }
+}
+
+static inline void StrmBufferDisposeCallback_inline2(void) {
+    OS_UnlockMutex(&sStrmThread.mLoadMutex);
+    if (data_020c5630.mPrepareThread) {
+        OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
+    }
+}
+
+void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3) {
+    NNSSndStrmPlayer *v1 = (NNSSndStrmPlayer *) a2;
+
+    if (a0 != v1->mBuffer) {
+        return;
+    }
+    StrmBufferDisposeCallback_inline();
+    ForceStopStrm_(v1);
+    v1->mBuffer = 0;
+    v1->mBufferSize = 0;
+    v1->mChannelCapacity = 0;
+    if (v1->mAllocChannelCount > 0) {
+        NNS_SndStrmFreeChannel(&v1->mStream);
+        v1->mAllocChannelCount = 0;
+    }
+    StrmBufferDisposeCallback_inline2();
+}
+
 void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
     NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
     LoadCommand *v1;
@@ -93,36 +125,4 @@ void SwitchToNextStrm(NNSSndStrmPlayer *a0) {
         a0->mUnk_110_4 = FALSE;
     }
     a0->mUnk_110_5 = FALSE;
-}
-
-static inline void StrmBufferDisposeCallback_inline(void) {
-    OS_LockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread) {
-        OS_LockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
-    }
-}
-
-static inline void StrmBufferDisposeCallback_inline2(void) {
-    OS_UnlockMutex(&sStrmThread.mLoadMutex);
-    if (data_020c5630.mPrepareThread) {
-        OS_UnlockMutex(&data_020c5630.mPrepareThread->mLoadMutex);
-    }
-}
-
-void StrmBufferDisposeCallback(void *a0, u32 a1, void *a2, u32 a3) {
-    NNSSndStrmPlayer *v1 = (NNSSndStrmPlayer *) a2;
-
-    if (a0 != v1->mBuffer) {
-        return;
-    }
-    StrmBufferDisposeCallback_inline();
-    ForceStopStrm_(v1);
-    v1->mBuffer = 0;
-    v1->mBufferSize = 0;
-    v1->mChannelCapacity = 0;
-    if (v1->mAllocChannelCount > 0) {
-        NNS_SndStrmFreeChannel(&v1->mStream);
-        v1->mAllocChannelCount = 0;
-    }
-    StrmBufferDisposeCallback_inline2();
 }

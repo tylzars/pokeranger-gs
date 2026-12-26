@@ -268,6 +268,13 @@ void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
+void CEnvEffectStorm::func_v19() {}
+
+void CEnvEffectStorm::func_v20() {
+    mUnk_100 = 2;
+    mUnk_74 = 0x3c;
+}
+
 #pragma opt_strength_reduction off
 void func_0202b048(struct Unk0202b048 *a0) {
     s32 v2;
@@ -303,13 +310,6 @@ void func_0202b048(struct Unk0202b048 *a0) {
     }
 }
 #pragma opt_strength_reduction reset
-
-void CEnvEffectStorm::func_v19() {}
-
-void CEnvEffectStorm::func_v20() {
-    mUnk_100 = 2;
-    mUnk_74 = 0x3c;
-}
 
 extern const s32 data_0209bd84[];
 extern const s32 data_0209bd94[];
