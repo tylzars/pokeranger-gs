@@ -207,17 +207,3 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
         a1->func_v0();
     }
 }
-
-void CDemoCloud::func_ov028_020dae4c() {
-    for (s32 i = 0; i <= 0x10; i++) {
-        for (s32 j = 0; j <= 0x14; j++) {
-            mUnk_10[i][j] = MATH_Rand16_i(&gRandContext, 0);
-        }
-    }
-    ((UnkVirtuals *) this)->func_v4(1);
-    mUnk_04 = -0x1000;
-}
-
-void CDemoCloud::func_ov028_020daed0() {
-    mUnk_10d0 = 0;
-}

@@ -135,10 +135,6 @@ void CFieldTargetObjectStayRockExplosion::func_v49(void *a1, s32 a2) {
     v1->func_v34(rp.x, rp.y, 0x14, mUnk_85c, 0x1e, 0x10);
 }
 
-CFieldTargetObjectStayRockForAction::~CFieldTargetObjectStayRockForAction() {}
-
-CFieldTargetObjectStayRockExplosion::~CFieldTargetObjectStayRockExplosion() {}
-
 CFieldTargetObjectClumbleFloor::CFieldTargetObjectClumbleFloor() : mUnk_924(0) {}
 
 s32 CFieldTargetObjectClumbleFloor::func_v30(s32 a1) {

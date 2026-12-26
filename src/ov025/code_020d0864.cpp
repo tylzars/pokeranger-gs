@@ -123,80 +123,10 @@ void CDoubleScreenColorFilter::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-CDoubleScreenObject *func_ov025_020d0a98(s32 a0) {
-    return (CDoubleScreenObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov025_020d2b10.mUnk_12c.mUnk_1c)
-        ->func_02012e2c(a0 | 0x10000000);
-}
-
-s32 func_ov025_020d0ab8(s32 *a0) {
-    u32 v1;
-    u16 v3;
-    s32 v4;
-
-    v3 = *a0;
-    v4 = MATH_Rand16_i(&gRandContext, v3);
-    return v4;
-}
-
-s32 func_ov025_020d0af0(UnkS32x5 *a0) {
-    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
-    return 0;
-}
-
-s32 func_ov025_020d0b0c(UnkS32x5 *a0) {
-    ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
-    return 0;
-}
-
-s32 func_ov025_020d0b28(s32 *a0) {
-    class UnkStruct_020b61b0 *v1;
-
-    v1 = &data_020b61b0;
-    if (!v1) {
-        return 0;
-    }
-    return v1->func_02022664(*a0);
-}
-
-s32 func_ov025_020d0b50(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    class CDoubleScreenColorFilter *v4;
-
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = &data_ov025_020d2b10.mUnk_18;
-    if (v4) {
-        v4->func_ov025_020d08c8(v1, v2, v3, 0x10000);
-    }
-    return 0;
-}
-
 struct Unkov025_020d2b28_2 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
 };
-
-s32 func_ov025_020d0b7c(void) {
-    struct Unkov025_020d2b28_2 *v1;
-
-    v1 = (Unkov025_020d2b28_2 *) (&data_ov025_020d2b10.mUnk_18);
-    if (v1) {
-        return (v1->mUnk_0c & 2) == 0;
-    }
-    return 0;
-}
-
-s32 func_ov025_020d0ba8(s32 *a0) {
-    s32 v1;
-
-    v1 = *a0;
-    data_ov025_020d2b10.mUnk_12c.mUnk_10 = 0x1a;
-    (*&data_020bd518) = v1;
-    return 0;
-}
 
 struct Unk020bd32c_28 {
     /* 00 */ struct Unkov026_020df464 *mUnk_00;
@@ -212,107 +142,7 @@ struct Unk020bd32c_28 {
     /* 28 */ s32 mUnk_28;
 };
 
-s32 func_ov025_020d0bd0(void) {
-    return (u32) ((*(Unk020bd32c_28 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff;
-}
-
-s32 func_ov025_020d0bf4(s32 *a0) {
-    s32 v1;
-    class CActorDataManage *v2;
-
-    v1 = *a0;
-    v2 = (CActorDataManage *) &data_ov025_020d2b10.mUnk_f4;
-    if (v2) {
-        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
-    }
-    return 0;
-}
-
-s32 func_ov025_020d0c44(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
-
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(a0->mUnk_00);
-    if (v4) {
-        if (v3 == 0xc000) {
-            v2 = -v2;
-        }
-        v4->mUnk_1dc = v2 / v1;
-        v4->mUnk_1e0 = v1;
-        v4->mUnk_1d4 = 6;
-    }
-    return 0;
-}
-
-s32 func_ov025_020d0c84(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
-    struct UnkS32x2 b0;
-
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
-    b0.mUnk_04 = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(v1);
-    if (v4) {
-        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
-        v4->mUnk_1d4 = 4;
-    }
-    return 0;
-}
-
 struct Unkov025_020d0a98_2;
-
-s32 func_ov025_020d0cdc(UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDoubleScreenObject *v4;
-    struct Unk020031ac sp0;
-
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_04 << 0xc;
-    sp0.mUnk_04 = v2;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov025_020d0a98(v1);
-    if (v4) {
-        v4->func_v12(&sp0, v3);
-    }
-    return 0;
-}
-
-s32 func_ov025_020d0d30(UnkS32x5 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    struct Unkov025_020d0a98_2 *v5;
-    struct UnkS32x2 sp0;
-    s32 t0;
-    s32 t1;
-
-    v2 = a0->mUnk_04 << 0xc;
-    v1 = a0->mUnk_00;
-    t0 = a0->mUnk_08 << 0xc;
-    t1 = v2;
-    sp0.mUnk_00 = t1;
-    sp0.mUnk_04 = t0;
-    s32 v3 = a0->mUnk_10;
-    v4 = a0->mUnk_0c << 0xc;
-    v5 = (Unkov025_020d0a98_2 *) (func_ov025_020d0a98(v1));
-    if (v5) {
-        ((CDoubleScreenObject *) v5)->func_ov025_020d1bf4((Unk020031ac *) &sp0, v4, v3);
-    }
-    return 0;
-}
 
 Unk020c20cc data_ov025_020d28a8[54] = {
     (Unk020c20cc) func_ov025_020d0ab8, (Unk020c20cc) func_ov025_020d0af0, (Unk020c20cc) func_ov025_020d0b0c,
