@@ -596,7 +596,6 @@ void CEnvEffectBase::func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
 }
 
 void CEnvEffectBase::func_v26(s32 a1, s32 a2, s32 a3) {
-    struct Unk020296f4 *a0 = (struct Unk020296f4 *) this;
     if (a1 > 31 || a1 < 0) {
         a1 = 31;
     }
@@ -606,8 +605,8 @@ void CEnvEffectBase::func_v26(s32 a1, s32 a2, s32 a3) {
     if (a3 > 31 || a3 < 0) {
         a3 = 31;
     }
-    a0->mUnk_a8.mUnk_20 = a1 | (a2 << 5) | (a3 << 10);
-    func_020292c4(&a0->mUnk_a8);
+    mUnk_a8.mUnk_20 = a1 | (a2 << 5) | (a3 << 10);
+    func_020292c4(&mUnk_a8);
 }
 
 void CEnvEffectBase::func_v17(s32 a1) {

@@ -58,7 +58,6 @@ public:
     virtual void func_v27(s32 a1);
     void func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
@@ -306,7 +305,6 @@ public:
     virtual void func_v20();
     void func_0202ab78(struct Unk0202ab18 *a1);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0xc];
@@ -344,7 +342,6 @@ public:
     virtual void func_v19();
     virtual void func_v20();
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x20];
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;

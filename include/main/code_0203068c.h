@@ -78,7 +78,6 @@ public:
     virtual void func_v21(struct Unk02030500B *a1);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;

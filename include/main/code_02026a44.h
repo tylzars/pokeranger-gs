@@ -233,7 +233,6 @@ public:
     virtual void func_v27();
     s32 func_02033c38(s32 a1);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;

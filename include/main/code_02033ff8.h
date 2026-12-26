@@ -43,7 +43,6 @@ public:
     virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
     virtual void func_v11(struct UnkS32x2 *a1, s32 a2);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;

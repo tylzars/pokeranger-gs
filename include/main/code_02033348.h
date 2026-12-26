@@ -27,7 +27,6 @@ public:
     void func_02034048();
     void func_02033eb0(s32 a1, s32 a2);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;

@@ -106,7 +106,6 @@ public:
     void func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3);
     void func_0202e69c(s32 a1, struct Unk0202ed8c *a2);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
@@ -181,7 +180,7 @@ public:
     virtual void func_v9();
     s32 func_0202ede0(struct Unk0202ed8c *a1, s32 a2);
 
-    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ struct UnkS16x2 *mUnk_f0;

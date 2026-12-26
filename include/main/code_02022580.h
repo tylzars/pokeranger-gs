@@ -332,6 +332,7 @@ public:
     /* 9e */ u16 mUnk_9e;
     /* a0 */ struct Unk020292c4B *mUnk_a0;
     /* a4 */ struct UnkS32x2 *mUnk_a4;
+    /* a8 */ struct Unk02029298B mUnk_a8;
 };
 
 class UnkStruct_02029a00 {
@@ -487,7 +488,6 @@ public:
     s32 func_020331c4();
     void func_02033214();
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;

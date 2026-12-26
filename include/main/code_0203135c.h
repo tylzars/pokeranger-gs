@@ -76,7 +76,6 @@ public:
     void func_020320b8();
     s32 func_02032314(s32 a1, s32 a2, s32 a3);
 
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ u8 pad_e8[0x4];
     /* 0ec */ s32 mUnk_ec;
