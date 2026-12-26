@@ -90,15 +90,18 @@ public:
     virtual void func_v10() {}
 };
 
-struct Unkov003_020d5eb8B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 pad_04[0x4];
+struct Unkov003_020d7698B {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ u8 mUnk_04;
+    /* 5 */ u8 pad_05[0x1];
+    /* 6 */ u16 mUnk_06;
 };
 
 class CCaptureUpperNormalScreen : public UnkStruct_02112d98 {
 public:
+    s32 func_ov003_020d6da4();
+    void func_ov003_020d7670();
+    void func_ov003_020d7698(s32 a1);
     CCaptureUpperNormalScreen();
     void func_ov003_020d6fdc();
     virtual ~CCaptureUpperNormalScreen();
@@ -134,9 +137,8 @@ public:
     /* 24e4 */ s32 mUnk_24e4;
     /* 24e8 */ u16 mUnk_24e8;
     /* 24ea */ u8 mUnk_24ea;
-    /* 24eb */ u8 pad_24eb[0x5];
-    /* 24f0 */ struct Unkov003_020d5eb8B mUnk_24f0[2];
-    /* 2500 */ u8 pad_2500[0xc];
+    /* 24eb */ u8 pad_24eb[0x1];
+    /* 24ec */ struct Unkov003_020d7698B mUnk_24ec[4];
     /* 250c */ s32 mUnk_250c[7];
     /* 2528 */ u16 mUnk_2528;
     /* 252a */ s16 mUnk_252a;
