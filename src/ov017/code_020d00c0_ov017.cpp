@@ -53,7 +53,7 @@ void CPlayerStatusScene::InitGraphics() {
     struct UnkS32x8 b32;
     struct Unk02009e6c b4;
 
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = func_020aa2d4_inline()->mUnk_08;
     data_020aa2d4->func_02002960(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);

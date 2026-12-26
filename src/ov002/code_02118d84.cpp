@@ -2987,7 +2987,7 @@ void _syscall_debug_message_load(s32 *a0) {
     s32 v2;
 
     v1 = *a0;
-    v2 = (data_020aa2d4)->mUnk_08;
+    v2 = func_020aa2d4_inline()->mUnk_08;
     (((data_020aa2d4)))
         ->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, __FUNCTION__);
     data_020aa770.func_0200910c(v1);

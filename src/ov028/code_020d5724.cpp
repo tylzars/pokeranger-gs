@@ -89,7 +89,6 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d57d8(s32 a1) {
     return v7;
 }
 
-// non-matching: regs
 struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     struct Unkov028_020d59a0Z *v1;
     CBinaryFileLoadManage *v3;
@@ -97,7 +96,7 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
 
     v1 = new Unkov028_020d59a0Z();
     v1->mUnk_00 = a1;
-    v3 = data_020aa2d4;
+    v3 = func_020aa2d4_inline();
     data_020aa2d4->func_v0(&v1->mUnk_04, a1, 0, 0);
     v3->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();

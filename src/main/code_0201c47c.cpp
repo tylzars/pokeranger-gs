@@ -78,7 +78,7 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     s32 i;
     s32 j;
 
-    v2 = data_020aa2d4->mUnk_08;
+    v2 = func_020aa2d4_inline()->mUnk_08;
     func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xe, 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000116);
     data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
@@ -120,7 +120,7 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     s32 v1;
 
     mUnk_434 = a1;
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = func_020aa2d4_inline()->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
     mUnk_3dc.mUnk_00 = mUnk_434;
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_04, 0x1902, 0);
@@ -548,7 +548,7 @@ void UnkStruct_0201c520::WindowInit() {
     struct UnkStruct_0200ab40 *v5;
 
     WindowCharInit();
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = func_020aa2d4_inline()->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_38, 0x1000167);
     func_0200b0dc(&mUnk_438.mUnk_54, 0x1000168);
@@ -577,7 +577,7 @@ void UnkStruct_0201c520::WindowInit() {
 void UnkStruct_0201c520::WindowCharInit() {
     s32 v1;
 
-    v1 = data_020aa2d4->mUnk_08;
+    v1 = func_020aa2d4_inline()->mUnk_08;
     data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
     func_0200b0dc(&mUnk_438.mUnk_00, 0x1000165);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1000166);

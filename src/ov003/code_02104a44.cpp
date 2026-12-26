@@ -585,7 +585,7 @@ Unkov003_0210566c::~Unkov003_0210566c() {
 void func_ov003_021056ac(void *a0, s32 a1) {
     CBinaryFileLoadManage *v2;
 
-    v2 = data_020aa2d4;
+    v2 = func_020aa2d4_inline();
     data_020aa2d4->func_v0(a0, a1, 0, 0);
     v2->func_v0((void *) ((s32) a0 + 0x18), 0x513, 0, 0);
 }

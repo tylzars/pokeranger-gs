@@ -21,7 +21,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     s32 v5;
 
     func_02041adc();
-    v2 = data_020aa2d4;
+    v2 = func_020aa2d4_inline();
     data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
     v2->func_v0(&mUnk_28, a2, 0, 0);
     v3 = 0;

@@ -182,7 +182,7 @@ void CBinaryFileLoadManage::func_0200236c() {
     } while (v1 < 8);
 }
 
-CBinaryFileLoadManage *volatile data_020aa2d4;
+CBinaryFileLoadManage *data_020aa2d4;
 
 struct Unk020023ac;
 struct Unk02002a34B;

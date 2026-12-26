@@ -259,7 +259,12 @@ struct UnkStruct_02001c9c {
 };
 
 extern CIrqControl gEventFlags;
-extern CBinaryFileLoadManage *volatile data_020aa2d4;
+extern CBinaryFileLoadManage *data_020aa2d4;
+
+static inline CBinaryFileLoadManage *func_020aa2d4_inline() {
+    CBinaryFileLoadManage *const &v1 = data_020aa2d4;
+    return v1;
+}
 
 void func_02001b34(void);
 struct Unk020b7c7c *func_020020a4(struct Unk020b7c7c *a0);

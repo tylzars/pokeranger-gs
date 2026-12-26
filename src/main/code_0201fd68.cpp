@@ -717,7 +717,6 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
 
 extern u8 data_020a2eec[];
 
-// non-matching: regs, sched
 void UnkStruct_0201fa34::func_020215a8(s32 a1) {
     s8 *v4;
     s32 v2;

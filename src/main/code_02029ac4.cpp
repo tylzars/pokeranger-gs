@@ -119,7 +119,7 @@ s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1) {
 s32 func_02029d8c(UnkStruct_02029a00 *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    CBinaryFileLoadManage *v3;
+    CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
     struct Unk02029a00E *v4;
     struct Unk02029a00E *v5;
     struct Unkov002_02113460Y *v6;
@@ -163,12 +163,12 @@ s32 func_02029e9c(UnkStruct_02029a00 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     struct Unk02029a00E *v3;
-    CBinaryFileLoadManage *v4;
+    CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
     struct Unk02029a00E *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = -1;
-    if (a0->func_0202a34c(1, a1) == -1 && (v2 = a0->func_0202a34c(1, -1)) != v1) {
+    if (a0->func_0202a34c(1, a1) == -1 && (v2 = a0->func_0202a34c(1, -1)) != -1) {
         v3 = a0->mUnk_100;
         v4 = data_020aa2d4;
         v5 = &v3[v2];
