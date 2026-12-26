@@ -252,7 +252,7 @@ void CSignScene::ReleaseResource() {
         v1->func_020091b0(0x100010b);
     }
     mUnk_10.func_0201fd58();
-    func_0201fcec((UnkStruct_0201fd68 *) &mUnk_10);
+    mUnk_10.func_0201fcec();
     mUnk_3558.func_02017d5c();
     data_020b7b38.func_02041adc();
     ((UnkVirtuals *) &mUnk_5a24)->func_v4();
@@ -514,7 +514,7 @@ s32 CSignScene::func_ov007_020d12a4() {
 }
 
 void CSignScene::func_ov007_020d1554() {
-    UnkStruct_0201fd68 *a = (UnkStruct_0201fd68 *) &mUnk_10;
+    UnkStruct_0201fa34 *a = &mUnk_10;
 
     gGameData.func_02001d9c();
     UnkStruct_020b617c *d = &data_020b617c;
@@ -579,8 +579,6 @@ void CSignScene::func_ov007_020d1554() {
     data_020b6d20.func_0203f0f0(mUnk_58f8, 0);
 }
 
-struct Unk02020b80_2;
-
 void CSignScene::func_v3() {
     CActorManage *v1;
 
@@ -590,7 +588,7 @@ void CSignScene::func_v3() {
     G3_PushMtx();
     v1 = &mUnk_5a24;
     v1->func_v3();
-    func_02020b80((Unk02020b80_2 *) &mUnk_10);
+    mUnk_10.func_02020b80();
     mUnk_3558.func_020182e8();
     data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
