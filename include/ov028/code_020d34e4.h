@@ -20,7 +20,6 @@ struct Unkov028_020d4268Z;
 struct Unkov028_020d5168Y;
 struct Unkov028_020d548cY;
 struct Unkov028_020d548cZ;
-struct Unkov028_020d82a0;
 
 class CDemoObjectManage : public CActorManage {
 public:
@@ -192,26 +191,6 @@ struct Unkov028_020d548cZ {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);
 };
-
-struct Unkov028_020d82a0 {
-    void func_ov028_020d82a0(s32 a1, s32 a2);
-    void func_ov028_020d8324(s32 a1, s32 a2);
-    /* 000 */ u8 pad_00[0xa18];
-    /* a18 */ s32 mUnk_a18;
-    /* a1c */ s16 mUnk_a1c;
-    /* a1e */ u8 pad_a1e[0x2];
-    /* a20 */ s32 mUnk_a20;
-    /* a24 */ s32 mUnk_a24;
-    /* a28 */ s32 mUnk_a28;
-    /* a2c */ s32 mUnk_a2c;
-    /* a30 */ u16 mUnk_a30;
-    /* a32 */ u16 mUnk_a32;
-    /* a34 */ u16 mUnk_a34;
-    /* a36 */ u16 mUnk_a36;
-    /* a38 */ u8 pad_a38[0xc];
-};
-
-extern struct Unkov028_020d82a0 data_ov028_020dddf8;
 
 s32 func_ov028_020d353c(struct UnkS32x5 *a0);
 s32 func_ov028_020d3570(s32 *a0);

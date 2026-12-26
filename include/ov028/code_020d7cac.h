@@ -5,7 +5,6 @@
 
 class CDemoContext;
 class CDemoLogoState;
-struct Unkov028_020d82a0;
 struct Unkov028_020d84ccB;
 
 class CDemoLogoState : public CDemoState {

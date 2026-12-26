@@ -39,7 +39,9 @@ public:
     void func_ov028_020d7a74(s32 a1);
     void func_ov028_020d7b08(s32 a1, s32 a2);
     void func_ov028_020d7c40();
+    void func_ov028_020d82a0(s32 a1, s32 a2);
     void func_ov028_020d82c8();
+    void func_ov028_020d8324(s32 a1, s32 a2);
     void func_ov028_020d8350();
     virtual ~CDemoLine();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);

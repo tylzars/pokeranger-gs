@@ -315,7 +315,7 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void Unkov028_020d82a0::func_ov028_020d82a0(s32 a1, s32 a2) {
+void CDemoLine::func_ov028_020d82a0(s32 a1, s32 a2) {
     if (a2 == 0) {
         mUnk_a18 = a1;
         return;
@@ -348,7 +348,7 @@ void CDemoLine::func_ov028_020d82c8() {
     mUnk_a18 = v3;
 }
 
-void Unkov028_020d82a0::func_ov028_020d8324(s32 a1, s32 a2) {
+void CDemoLine::func_ov028_020d8324(s32 a1, s32 a2) {
     if (a2 == 0) {
         mUnk_a1c = a1;
         return;

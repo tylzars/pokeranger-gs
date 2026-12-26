@@ -253,6 +253,4 @@ s32 func_ov028_020d9e38(...);
 
 s32 func_ov028_020d9e38(...);
 
-struct Unkov028_020d82a0 data_ov028_020dddf8;
-
 CDemoSignState data_ov028_020dddec;

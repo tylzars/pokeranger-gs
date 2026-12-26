@@ -1,5 +1,6 @@
 #include "ov028/code_020dab74.h"
 #include "ov028/code_020d34e4.h"
+#include "ov028/code_020d7418.h"
 #include "unk_plain_types.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -438,12 +439,12 @@ s32 func_ov028_020d3b34(UnkS32x5 *a0) {
 }
 
 s32 func_ov028_020d3bb0(UnkS32x5 *a0) {
-    data_ov028_020dddf8.func_ov028_020d82a0(a0->mUnk_00, a0->mUnk_04);
+    data_ov028_020dddec.mUnk_0c.func_ov028_020d82a0(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov028_020d3bcc(UnkS32x5 *a0) {
-    data_ov028_020dddf8.func_ov028_020d8324((s16) a0->mUnk_00, (s16) a0->mUnk_04);
+    data_ov028_020dddec.mUnk_0c.func_ov028_020d8324((s16) a0->mUnk_00, (s16) a0->mUnk_04);
     return 0;
 }
 
