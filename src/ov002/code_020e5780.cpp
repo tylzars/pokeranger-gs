@@ -58,7 +58,7 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     CFieldPlayer *v3;
 
     mUnk_0c = data_020bd32c.func_0205dd38();
-    v1 = (CFieldActor *) (CFieldActor **) a1->mUnk_1f44->func_02012e2c(0x30d10002);
+    v1 = (CFieldActor *) a1->mUnk_1f44->func_02012e2c(0x30d10002);
     mUnk_70 = v1;
     mUnk_6c = v1;
     if (mUnk_0c != 0) {
