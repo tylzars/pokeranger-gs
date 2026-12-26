@@ -1160,9 +1160,9 @@ void CCaptureContext::func_ov003_020d3a5c() {
         return;
     }
     CCapturePlayer *p;
-    struct Unkov003_020d1d38T *b = &data_020b797c.mUnk_15c;
+    struct Unkov003_020d1d38T *b = &data_020b7ad8;
     struct Unk020b797c *c = &data_020b797c;
-    struct Unkov003_020d3254D *d = &b->mUnk_28;
+    struct Unkov003_020d3254D *d = &((struct Unkov003_020d1d38T *) b)->mUnk_28;
     p = func_ov003_020d3a5c_inline(data_ov003_0211e230);
     if (p == 0) {
         return;
