@@ -1180,58 +1180,59 @@ s32 UnkStruct_02016094::func_02017d3c() {
     return func_0201c518(v1);
 }
 
-// non-matching: regs
-void UnkStruct_02016094::func_02017d5c() {
-    s32 v2;
-    struct UnkStruct_02016148 *v1;
+static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
     u32 v3;
     s32 v4;
     u32 v6;
     u32 v8;
+
+    if (v1->mUnk_fdc) {
+        for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
+            v4 = (s32) v1->mUnk_fdc[v3];
+            if (v4 != 0) {
+                delete (CMenu *) v4;
+                v1->mUnk_fdc[v3] = 0;
+            }
+        }
+        if (v1->mUnk_fdc) {
+            FreeArray(v1->mUnk_fdc);
+            v1->mUnk_fdc = 0;
+        }
+    }
+    v1->mUnk_fe0 = 0;
+    v1->mUnk_fd8 = 0;
+    for (v6 = 0; v6 < 8; v6++) {
+        func_0200abb8((s32) &v1->mUnk_08[v6]);
+    }
+    for (v8 = 0; v8 < 0x18; v8++) {
+        func_0200abb8((s32) &v1->mUnk_3d8[v8]);
+        v1->mUnk_f18[v8] = 0;
+        v1->mUnk_f78[v8] = 0;
+    }
+    v1->mUnk_3c8 = 0;
+    v1->mUnk_3cc = 0;
+    v1->mUnk_3d0 = 0x20;
+    v1->mUnk_3d4 = 0;
+    if (v1->mUnk_00) {
+        if (v1->mUnk_00) {
+            (*(struct Unk02017d5cZ **) v1->mUnk_00)->mUnk_04(v1->mUnk_00);
+        }
+        v1->mUnk_00 = 0;
+    }
+    if (v1->mUnk_04) {
+        if (v1->mUnk_04) {
+            (*(struct Unk02017d5cY **) v1->mUnk_04)->mUnk_04(v1->mUnk_04);
+        }
+        v1->mUnk_04 = 0;
+    }
+}
+
+void UnkStruct_02016094::func_02017d5c() {
+    s32 v2;
     s32 v13;
 
-    v1 = mUnk_27c;
     for (v2 = 0; v2 < 2; v2++) {
-        if (v1->mUnk_fdc) {
-            for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
-                v4 = (s32) v1->mUnk_fdc[v3];
-                if (v4 != 0) {
-                    delete (CMenu *) v4;
-                    v1->mUnk_fdc[v3] = 0;
-                }
-            }
-            if (v1->mUnk_fdc) {
-                operator delete[](v1->mUnk_fdc);
-                v1->mUnk_fdc = 0;
-            }
-        }
-        v1->mUnk_fe0 = 0;
-        v1->mUnk_fd8 = 0;
-        for (v6 = 0; v6 < 8; v6++) {
-            func_0200abb8((s32) &v1->mUnk_08[v6]);
-        }
-        for (v8 = 0; v8 < 0x18; v8++) {
-            func_0200abb8((s32) &v1->mUnk_3d8[v8]);
-            v1->mUnk_f18[v8] = 0;
-            v1->mUnk_f78[v8] = 0;
-        }
-        v1->mUnk_3c8 = 0;
-        v1->mUnk_3cc = 0;
-        v1->mUnk_3d0 = 0x20;
-        v1->mUnk_3d4 = 0;
-        if (v1->mUnk_00) {
-            if (v1->mUnk_00) {
-                (*(struct Unk02017d5cZ **) v1->mUnk_00)->mUnk_04(v1->mUnk_00);
-            }
-            v1->mUnk_00 = 0;
-        }
-        if (v1->mUnk_04) {
-            if (v1->mUnk_04) {
-                (*(struct Unk02017d5cY **) v1->mUnk_04)->mUnk_04(v1->mUnk_04);
-            }
-            v1->mUnk_04 = 0;
-        }
-        v1++;
+        func_02017d5c_inline((struct UnkStruct_02016148 *) (s32) &mUnk_27c[v2]);
     }
     MIi_CpuClearFast(0, mUnk_2368, 0x20);
     v13 = (s32) mUnk_2364;
