@@ -1,3 +1,4 @@
+#include "code_0206d868.h"
 #include "code_0206d518.h"
 #include "code_020680f0.h"
 #include "code_0206d6b8.h"
@@ -7,7 +8,6 @@
 void FillStrmBuffer(NNSSndStrm *stream, s32 status);
 extern NNSFndList sStrmList;
 extern NNSSndStrmChannel sStrmChannel[16];
-void StrmAlarmCallback(NNSSndStrm *stream);
 s32 NNS_SndAllocAlarm(void);
 
 // Sets up the channels, alarm and buffers of a stream and fills the first blocks.

@@ -1,3 +1,4 @@
+#include "code_020842e8.h"
 #include "code_02083c0c.h"
 #include "code_02076f40.h"
 #include "code_02083370.h"
@@ -9,7 +10,6 @@ void CARDi_InitCommon(void);
 void MI_StopDma(u32 dmaNo);
 void CARDi_SetTask(void (*task)(CARDiCommon *));
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void CARD_WaitRomAsync(void);
 void CARD_CheckEnabled(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);

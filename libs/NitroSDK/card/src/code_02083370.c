@@ -1,9 +1,8 @@
+#include "code_02076dac.h"
 #include "code_02083370.h"
 #include "code_020830cc.h"
 
-void OS_UnlockCard(u16 a0);
 void CARDi_UnlockResource(u32 id, u32 target);
-void OS_LockCard(u16 a0);
 void CARDi_LockResource(u32 id, u32 target);
 
 // Returns 1 when no transfer is running.

@@ -1,7 +1,7 @@
+#include "code_02072484.h"
 #include "fixed_divide_and_square_root.h"
 #include "fx_cp.h"
 
-void FX_SqrtAsync(s32 value);
 
 s32 ComputeInverseSqrt(s32 radicand) {
     s64 inverse;

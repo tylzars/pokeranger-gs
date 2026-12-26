@@ -1,8 +1,8 @@
+#include "code_020783a8.h"
 #include "code_020781a8.h"
 
 ArenaState sArenaState;
 
-s32 OS_GetInitArenaHi(s32 a0);
 
 asm void OS_SetProtectionRegion1(u32 param);
 void OS_SetArenaLo(OSArenaId id, void *newLo);
