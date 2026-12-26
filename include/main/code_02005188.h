@@ -4,7 +4,6 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 
-struct Unk02004304;
 struct Unk020059fc;
 
 struct Unk020059fc {
@@ -40,19 +39,46 @@ public:
 struct UnkStruct_02004304 {
     UnkStruct_02004304(s32 a1);
     ~UnkStruct_02004304();
+    s32 func_020043c4(s32 a1);
+    s32 func_020043f8(s32 a1);
+    s32 func_02004404(u32 a1);
+    s32 func_0200446c(s32 a1);
+    s32 func_020044a8(s32 a1);
+    void func_020044f8(s32 a1);
+    s32 func_02004560(s32 a1);
+    void func_020045e8(s32 a1);
+    s32 func_020045fc(s32 a1);
+    s32 func_0200468c(s32 a1);
+    void func_02004718(s32 a1);
+    s32 func_0200472c();
+    s32 func_02004774(s32 a1);
+    s32 func_02004cf0();
+    s32 func_02005044();
+    void func_02005054(s32 a1);
+    void func_020050b8();
+    s32 func_020050fc();
+    s32 func_02005188();
+    s32 func_0200565c(s32 a1);
+    s32 func_020056e4();
 
     /* 00 */ CBackupBase *mUnk_00;
     /* 04 */ CBackup mUnk_04;
     /* 1c */ CBackupSync mUnk_1c;
-    /* 3c */ u8 pad_3c[0x1c];
+    /* 3c */ u8 mUnk_3c[0x8];
+    /* 44 */ s32 mUnk_44[2];
+    /* 4c */ u16 mUnk_4c[2];
+    /* 50 */ u16 mUnk_50;
+    /* 52 */ u16 mUnk_52;
+    /* 54 */ u16 mUnk_54;
+    /* 56 */ u16 mUnk_56;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ void *mUnk_5c;
+    /* 5c */ u8 *mUnk_5c;
     /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x4];
+    /* 64 */ s32 mUnk_64;
     /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 pad_69[0x1];
+    /* 69 */ u8 mUnk_69;
     /* 6a */ u16 mUnk_6a;
-    /* 6c */ s32 mUnk_6c;
+    /* 6c */ struct Unk02005054Z *mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
 };
@@ -69,7 +95,4 @@ public:
     /* c */ s32 (*mUnk_0c)(...);
 };
 
-s32 func_02005188(struct Unk02004304 *a0);
-s32 func_0200565c(struct Unk02004304 *a0, s32 a1);
-s32 func_020056e4(struct Unk02004304 *a0);
 void func_020059fc(struct Unk020059fc *a0);

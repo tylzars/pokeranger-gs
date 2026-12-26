@@ -1408,7 +1408,7 @@ void CRangerNetScene::func_ov027_020de0ac() {
     s32 v1;
     void *v2;
 
-    func_0200565c((struct Unk02004304 *) mUnk_23c4, 0);
+    mUnk_23c4->func_0200565c(0);
     v1 = mUnk_2428;
     v2 = &data_020bd358;
     if (v1 == 3) {
@@ -1422,11 +1422,11 @@ void CRangerNetScene::func_ov027_020de0ac() {
 }
 
 s32 CRangerNetScene::func_ov027_020de128() {
-    return func_02005188((struct Unk02004304 *) mUnk_23c4);
+    return mUnk_23c4->func_02005188();
 }
 
 void CRangerNetScene::func_ov027_020de13c() {
-    func_020056e4((struct Unk02004304 *) mUnk_23c4);
+    mUnk_23c4->func_020056e4();
 }
 
 void CRangerNetScene::func_ov027_020de150(s32 a1) {
@@ -1487,8 +1487,8 @@ void CRangerNetScene::func_v22() {
     }
     mUnk_10.func_02016d6c(0, 25, 0);
     func_ov027_020df73c(0);
-    struct Unk02004304 *v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
-    mUnk_23c4 = (struct Unk02004360 *) v2;
+    struct UnkStruct_02004304 *v2 = new UnkStruct_02004304(1);
+    mUnk_23c4 = v2;
     mUnk_23e8 = new UnkStruct_ov027_020e2978();
     mUnk_23e8->func_ov027_020e2994(&mUnk_10);
     mUnk_23ec = new UnkStruct_ov027_020e3748();
@@ -1552,12 +1552,12 @@ void CRangerNetScene::func_v22() {
 }
 
 void CRangerNetScene::func_v23() {
-    struct Unk02004360 *v1;
+    struct UnkStruct_02004304 *v1;
 
     data_020bd52c.func_0206297c();
     v1 = mUnk_23c4;
     if (v1 != 0) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_23c4 = 0;
     }
     if (mUnk_23e8 != 0) {

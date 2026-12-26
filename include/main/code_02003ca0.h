@@ -6,12 +6,10 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
 #include "main/code_020620e8.h"
+struct UnkStruct_02004304;
 
-struct Unk02004304;
 struct Unk02005054Z;
 class CBackup;
-struct Unk02004304B;
-struct Unk02004360;
 struct Unk0205ec58;
 struct Unk020b6208;
 struct Unk020bd358;
@@ -27,45 +25,9 @@ struct Unkov027_020db0c4;
 struct Unkov028_020dbf40;
 struct Vec3;
 
-struct Unk02004304B {
-    /* 0 */ u8 pad_00[0x1];
-};
-
 struct Unk02005054Z {
     /* 0 */ void *(*mUnk_00)(...);
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02004304 {
-    /* 00 */ CBackup *mUnk_00;
-    /* 04 */ struct Unk02004304B mUnk_04;
-    /* 05 */ u8 pad_05[0x17];
-    /* 1c */ struct Unk02004304B mUnk_1c;
-    /* 1d */ u8 pad_1d[0x1f];
-    /* 3c */ u8 mUnk_3c[0x8];
-    /* 44 */ s32 mUnk_44[2];
-    /* 4c */ u16 mUnk_4c[2];
-    /* 50 */ u16 mUnk_50;
-    /* 52 */ u16 mUnk_52;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u16 mUnk_56;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 *mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ struct Unk02005054Z *mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-};
-
-struct Unk02004360 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mUnk_04[0x18];
-    /* 1c */ u8 mUnk_1c[0x40];
-    /* 5c */ void *mUnk_5c;
 };
 
 struct Unk0205ec58 {
@@ -93,7 +55,7 @@ struct Unk020b6208 {
 
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ struct Unk02004304 *mUnk_04;
+    /* 004 */ struct UnkStruct_02004304 *mUnk_04;
     /* 008 */ struct ScriptBlock *mUnk_08;
     /* 00c */ ScriptRunner mUnk_0c;
     /* 030 */ u8 mUnk_30[0x200];

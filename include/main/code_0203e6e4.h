@@ -34,7 +34,6 @@ class CSignMemoContext;
 
 class CActor;
 struct Unk01ff8050B;
-struct Unk02004360;
 struct Unk02009064;
 struct Unk0200a910;
 struct CG2DCell;

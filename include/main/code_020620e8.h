@@ -3,9 +3,9 @@
 #include "types.h"
 #include "main/code_02022000.h"
 #include "mi_memory.h"
+struct UnkStruct_02004304;
 
 class CMultiPlayMenuScene;
-struct Unk02004360;
 struct Unk020626e8Z;
 struct Unk020628b4;
 struct Unk020628c4;
@@ -21,7 +21,7 @@ struct Unk020626e8Z {
 
 struct Unk020628c4 {
     /* 0000 */ u8 pad_00[0x4004];
-    /* 4004 */ struct Unk02004360 *mUnk_4004;
+    /* 4004 */ struct UnkStruct_02004304 *mUnk_4004;
 };
 
 struct Unk02062d28C {
@@ -63,7 +63,7 @@ struct Unk020628b4 {
     /* 0034 */ u8 pad_34[0x3fcc];
     /* 4000 */ u16 mUnk_4000;
     /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ struct Unk02004360 *mUnk_4004;
+    /* 4004 */ struct UnkStruct_02004304 *mUnk_4004;
 };
 
 extern Unk020628b4 data_020bd52c;

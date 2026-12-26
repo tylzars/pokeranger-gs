@@ -114,72 +114,72 @@ s32 Unk020b6208::func_02022944(s32 a1) {
 }
 
 void Unk020b6208::func_0202299c(s32 a1) {
-    struct Unk02004304 *v1;
-    struct Unk02004304 *v2;
+    struct UnkStruct_02004304 *v1;
+    struct UnkStruct_02004304 *v2;
 
     func_02005f88(1);
     v1 = mUnk_04;
     if (v1) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_04 = 0;
     }
-    v2 = (struct Unk02004304 *) new UnkStruct_02004304(mUnk_24c);
+    v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    func_02004560(v2, (u16) a1);
+    v2->func_02004560((u16) a1);
 }
 
 void Unk020b6208::func_02022a04(s32 a1) {
-    struct Unk02004304 *v1;
-    struct Unk02004304 *v2;
+    struct UnkStruct_02004304 *v1;
+    struct UnkStruct_02004304 *v2;
 
     func_02005f88(1);
     v1 = mUnk_04;
     if (v1) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_04 = 0;
     }
-    v2 = (struct Unk02004304 *) new UnkStruct_02004304(mUnk_24c);
+    v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    func_020045e8(v2, (u16) a1);
+    v2->func_020045e8((u16) a1);
 }
 
 void Unk020b6208::func_02022a6c(s32 a1) {
-    struct Unk02004304 *v1;
-    struct Unk02004304 *v2;
+    struct UnkStruct_02004304 *v1;
+    struct UnkStruct_02004304 *v2;
 
     func_02005f88(1);
     v1 = mUnk_04;
     if (v1) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_04 = 0;
     }
-    v2 = (struct Unk02004304 *) new UnkStruct_02004304(mUnk_24c);
+    v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    func_0200468c(v2, (u16) a1);
+    v2->func_0200468c((u16) a1);
 }
 
 void Unk020b6208::func_02022ad4(s32 a1) {
-    struct Unk02004304 *v1;
-    struct Unk02004304 *v2;
+    struct UnkStruct_02004304 *v1;
+    struct UnkStruct_02004304 *v2;
 
     func_02005f88(1);
     v1 = mUnk_04;
     if (v1) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_04 = 0;
     }
-    v2 = (struct Unk02004304 *) new UnkStruct_02004304(mUnk_24c);
+    v2 = new UnkStruct_02004304(mUnk_24c);
     mUnk_04 = v2;
-    func_02004718(v2, (u16) a1);
+    v2->func_02004718((u16) a1);
 }
 
 s32 Unk020b6208::func_02022b3c() {
-    s32 v1;
+    struct UnkStruct_02004304 *v1;
     s32 v2;
 
-    v1 = (s32) mUnk_04;
+    v1 = mUnk_04;
     if (v1 != 0) {
-        v2 = func_0200472c((struct Unk02004304 *) v1);
+        v2 = v1->func_0200472c();
         if (v2 != 0) {
             if ((v2 & 0x80) != 0) {
                 mUnk_250 = 2;
@@ -194,13 +194,13 @@ s32 Unk020b6208::func_02022b3c() {
 }
 
 void Unk020b6208::func_02022b84() {
-    struct Unk02004360 *v1;
+    struct UnkStruct_02004304 *v1;
 
-    v1 = (struct Unk02004360 *) mUnk_04;
+    v1 = mUnk_04;
     if (v1 == 0) {
         return;
     }
-    delete (UnkStruct_02004304 *) v1;
+    delete v1;
     mUnk_04 = 0;
 }
 

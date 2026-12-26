@@ -10,138 +10,138 @@
 #include "code_02083a80.h"
 #include "unk_virtuals.h"
 
-s32 func_02005188(struct Unk02004304 *a0) {
+s32 UnkStruct_02004304::func_02005188() {
     s32 v1 = 0;
 
-    switch (a0->mUnk_58) {
+    switch (mUnk_58) {
         case 1: {
-            if (a0->mUnk_00->func_v2() == 0) {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 1;
+            if (mUnk_00->func_v2() == 0) {
+                mUnk_58 = 13;
+                mUnk_68 = 1;
                 break;
             }
             s32 a = data_020aa6e4;
             s32 d = a - 1;
             s32 b = ~d;
-            s32 e = a0->mUnk_60 + d;
-            if (a0->mUnk_64 + ((a + 0x1b) & b) + (e & b) > data_020aa6e8) {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 0;
+            s32 e = mUnk_60 + d;
+            if (mUnk_64 + ((a + 0x1b) & b) + (e & b) > data_020aa6e8) {
+                mUnk_58 = 13;
+                mUnk_68 = 0;
                 break;
             }
-            if (a0->mUnk_00->func_v5(a0->mUnk_64, a0->mUnk_3c, 0x1c, 0) == 0) {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 2;
+            if (mUnk_00->func_v5(mUnk_64, mUnk_3c, 0x1c, 0) == 0) {
+                mUnk_58 = 13;
+                mUnk_68 = 2;
                 break;
             }
-            a0->mUnk_58 = 2;
-            a0->mUnk_68 = 0;
+            mUnk_58 = 2;
+            mUnk_68 = 0;
             break;
         }
         case 2:
-            if (a0->mUnk_00->func_v6(0) == 0) {
+            if (mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mResultCode == 0) {
+            if (mUnk_00->mResultCode == 0) {
                 u32 c;
-                if (func_020050fc(a0) != 0) {
-                    if (func_0200516c(a0, a0->mUnk_3c, 0x18, a0->mUnk_54) != 0) {
-                        a0->mUnk_44[0] = a0->mUnk_64 + ((data_020aa6e4 + 0x1b) & ~(data_020aa6e4 - 1));
+                if (func_020050fc() != 0) {
+                    if (func_0200516c(this, mUnk_3c, 0x18, mUnk_54) != 0) {
+                        mUnk_44[0] = mUnk_64 + ((data_020aa6e4 + 0x1b) & ~(data_020aa6e4 - 1));
                     } else {
-                        a0->mUnk_58 = 13;
-                        a0->mUnk_68 = 3;
+                        mUnk_58 = 13;
+                        mUnk_68 = 3;
                     }
-                    a0->mUnk_50 = (a0->mUnk_50 + 1) % func_02004398(a0, a0->mUnk_6a);
+                    mUnk_50 = (mUnk_50 + 1) % func_02004398(this, mUnk_6a);
                 } else {
                     for (s32 i = 0; i < 8; i++) {
-                        a0->mUnk_3c[i] = data_020a1f10[i];
+                        mUnk_3c[i] = data_020a1f10[i];
                     }
-                    u32 b = func_02004398(a0, a0->mUnk_6a);
+                    u32 b = func_02004398(this, mUnk_6a);
                     for (u32 j = 0; j < b; j++) {
-                        a0->mUnk_44[j] = -2;
-                        a0->mUnk_4c[j] = 0;
+                        mUnk_44[j] = -2;
+                        mUnk_4c[j] = 0;
                     }
-                    a0->mUnk_50 = 0;
-                    a0->mUnk_52 = 0;
-                    a0->mUnk_56 = 0;
+                    mUnk_50 = 0;
+                    mUnk_52 = 0;
+                    mUnk_56 = 0;
                 }
                 c = data_020aa6e8;
-                if (a0->mUnk_60 + func_0200446c(a0, a0->mUnk_50) > c) {
-                    a0->mUnk_58 = 13;
-                    a0->mUnk_68 = 0;
+                if (mUnk_60 + func_0200446c(mUnk_50) > c) {
+                    mUnk_58 = 13;
+                    mUnk_68 = 0;
                 } else {
-                    a0->mUnk_58 = 3;
-                    a0->mUnk_68 = 0;
+                    mUnk_58 = 3;
+                    mUnk_68 = 0;
                 }
             } else {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 3;
+                mUnk_58 = 13;
+                mUnk_68 = 3;
             }
             break;
         case 3:
-            func_02005054(a0, 0);
-            if (a0->mUnk_00->func_v4(func_0200446c(a0, a0->mUnk_50), a0->mUnk_5c, a0->mUnk_60, 0) == 0) {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 4;
+            func_02005054(0);
+            if (mUnk_00->func_v4(func_0200446c(mUnk_50), mUnk_5c, mUnk_60, 0) == 0) {
+                mUnk_58 = 13;
+                mUnk_68 = 4;
                 break;
             }
-            a0->mUnk_58 = 4;
-            a0->mUnk_68 = 0;
+            mUnk_58 = 4;
+            mUnk_68 = 0;
         case 4:
-            if (a0->mUnk_00->func_v6(0) == 0) {
+            if (mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mResultCode == 0) {
-                a0->mUnk_58 = 7;
-                a0->mUnk_68 = 0;
+            if (mUnk_00->mResultCode == 0) {
+                mUnk_58 = 7;
+                mUnk_68 = 0;
             } else {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 5;
+                mUnk_58 = 13;
+                mUnk_68 = 5;
             }
             break;
         case 7:
-            a0->mUnk_44[a0->mUnk_50] = func_0200446c(a0, a0->mUnk_50);
-            a0->mUnk_4c[a0->mUnk_50] = func_0200513c(a0, a0->mUnk_5c, a0->mUnk_60);
-            a0->mUnk_54 = func_0200513c(a0, a0->mUnk_3c, 0x18);
-            a0->mUnk_58 = 10;
-            a0->mUnk_68 = 0;
+            mUnk_44[mUnk_50] = func_0200446c(mUnk_50);
+            mUnk_4c[mUnk_50] = func_0200513c(this, mUnk_5c, mUnk_60);
+            mUnk_54 = func_0200513c(this, mUnk_3c, 0x18);
+            mUnk_58 = 10;
+            mUnk_68 = 0;
             v1 = 2;
             break;
         case 8:
-            if (a0->mUnk_00->func_v4(a0->mUnk_64, a0->mUnk_3c, 0x1c, 0) == 0) {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 6;
+            if (mUnk_00->func_v4(mUnk_64, mUnk_3c, 0x1c, 0) == 0) {
+                mUnk_58 = 13;
+                mUnk_68 = 6;
                 break;
             }
-            a0->mUnk_58 = 9;
-            a0->mUnk_68 = 0;
+            mUnk_58 = 9;
+            mUnk_68 = 0;
         case 9:
-            if (a0->mUnk_00->func_v6(0) == 0) {
+            if (mUnk_00->func_v6(0) == 0) {
                 break;
             }
-            if (a0->mUnk_00->mResultCode == 0) {
-                a0->mUnk_58 = 11;
-                a0->mUnk_68 = 0;
+            if (mUnk_00->mResultCode == 0) {
+                mUnk_58 = 11;
+                mUnk_68 = 0;
             } else {
-                a0->mUnk_58 = 13;
-                a0->mUnk_68 = 7;
+                mUnk_58 = 13;
+                mUnk_68 = 7;
             }
             break;
         case 10:
             v1 = 2;
             break;
         case 11:
-            a0->mUnk_00->Close();
-            a0->mUnk_58 = 12;
-            a0->mUnk_68 = 0;
+            mUnk_00->Close();
+            mUnk_58 = 12;
+            mUnk_68 = 0;
             v1 = 1;
             break;
         case 12:
             v1 = 1;
             break;
         case 13:
-            a0->mUnk_00->Close();
-            v1 = (a0->mUnk_68 | 0x80) & 0xff;
+            mUnk_00->Close();
+            v1 = (mUnk_68 | 0x80) & 0xff;
             break;
         default:
             v1 = 0x80;
@@ -152,9 +152,9 @@ s32 func_02005188(struct Unk02004304 *a0) {
 
 extern s32 data_020aa6e4;
 
-s32 func_0200565c(struct Unk02004304 *a0, s32 a1) {
-    func_020044f8(a0, a1);
-    switch (a0->mUnk_58) {
+s32 UnkStruct_02004304::func_0200565c(s32 a1) {
+    func_020044f8(a1);
+    switch (mUnk_58) {
         case 0:
         case 0xb:
         case 0xd:
@@ -162,21 +162,21 @@ s32 func_0200565c(struct Unk02004304 *a0, s32 a1) {
         case 0x15:
         case 0x18:
         case 0x19:
-            a0->mUnk_69 = 1;
-            a0->mUnk_68 = 0;
-            a0->mUnk_58 = 1;
-            a0->mUnk_68 = 0;
+            mUnk_69 = 1;
+            mUnk_68 = 0;
+            mUnk_58 = 1;
+            mUnk_68 = 0;
             return 1;
     }
     return 0;
 }
 
-s32 func_020056e4(struct Unk02004304 *a0) {
-    if (a0->mUnk_58 != 0xa) {
+s32 UnkStruct_02004304::func_020056e4() {
+    if (mUnk_58 != 0xa) {
         return 0;
     }
-    a0->mUnk_58 = 8;
-    a0->mUnk_68 = 0;
+    mUnk_58 = 8;
+    mUnk_68 = 0;
     return 1;
 }
 

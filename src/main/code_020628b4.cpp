@@ -67,38 +67,38 @@ Unk020628b4::Unk020628b4() {
 }
 
 Unk020628b4::~Unk020628b4() {
-    struct Unk02004360 *v1;
+    struct UnkStruct_02004304 *v1;
 
     v1 = mUnk_4004;
     if (v1 != 0) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_4004 = 0;
     }
 }
 
 void Unk020628b4::func_02062904() {
-    struct Unk02004304 *v1;
-    struct Unk02004304 *v2;
+    struct UnkStruct_02004304 *v1;
+    struct UnkStruct_02004304 *v2;
 
     MI_CpuFill8(&data_020bd52c, 0, 0x4000);
-    v1 = (struct Unk02004304 *) mUnk_4004;
+    v1 = mUnk_4004;
     if (v1) {
-        delete (UnkStruct_02004304 *) v1;
+        delete v1;
         mUnk_4004 = 0;
     }
-    v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
-    mUnk_4004 = (struct Unk02004360 *) v2;
+    v2 = new UnkStruct_02004304(1);
+    mUnk_4004 = v2;
     func_020629b8();
 }
 
 void Unk020628b4::func_0206297c() {
-    struct Unk02004360 *v1;
+    struct UnkStruct_02004304 *v1;
 
     v1 = mUnk_4004;
     if (v1 == 0) {
         return;
     }
-    delete (UnkStruct_02004304 *) v1;
+    delete v1;
     mUnk_4004 = 0;
 }
 
@@ -113,11 +113,11 @@ s32 Unk020628b4::func_020629c8(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            func_02004560((struct Unk02004304 *) mUnk_4004, (u16) (a1 + 2));
+            mUnk_4004->func_02004560((u16) (a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
+            v2 = mUnk_4004->func_0200472c();
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
                     mUnk_4000 = 2;
@@ -139,11 +139,11 @@ s32 Unk020628b4::func_02062a58(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            func_020045e8((struct Unk02004304 *) mUnk_4004, (u16) (a1 + 2));
+            mUnk_4004->func_020045e8((u16) (a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
+            v2 = mUnk_4004->func_0200472c();
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
                     func_020629b8();
@@ -173,11 +173,11 @@ s32 Unk020628b4::func_02062b04(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            func_0200468c((struct Unk02004304 *) mUnk_4004, (u16) (a1 + 2));
+            mUnk_4004->func_0200468c((u16) (a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
+            v2 = mUnk_4004->func_0200472c();
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
                     func_020629b8();
@@ -199,11 +199,11 @@ s32 Unk020628b4::func_02062b88(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            func_02004718((struct Unk02004304 *) mUnk_4004, (u16) (a1 + 2));
+            mUnk_4004->func_02004718((u16) (a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
+            v2 = mUnk_4004->func_0200472c();
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
                     func_020629b8();

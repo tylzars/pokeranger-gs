@@ -13,6 +13,7 @@
 #include "main/code_02012314.h"
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
+struct UnkStruct_02004304;
 
 class CCapturePokemon;
 
@@ -22,7 +23,6 @@ struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
 struct Unk02032f8cB;
 struct Unk01ff8050B;
-struct Unk02004304;
 struct ScriptBlock;
 struct Unk02022610;
 struct Unk02026a20;
@@ -92,7 +92,7 @@ struct Unk02029a30 {
 
 struct Unk020228b8 {
     /* 000 */ u8 pad_00[0x4];
-    /* 004 */ struct Unk02004304 *mUnk_04;
+    /* 004 */ struct UnkStruct_02004304 *mUnk_04;
     /* 008 */ u8 pad_08[0x228];
     /* 230 */ u8 mUnk_230[0x14];
     /* 244 */ s32 mUnk_244;
