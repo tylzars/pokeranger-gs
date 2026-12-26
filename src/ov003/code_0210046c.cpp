@@ -92,6 +92,9 @@
 #include "code_02069274.h"
 #include "registers.h"
 
+CSkyContext *data_ov003_02123148;
+CSkyContext data_ov003_02123158;
+
 void func_ov003_0210046c(Unkov003_02100394 *a0, s32 a1, Unk0207178c *a2) {
     a0->mUnk_00 = a0->mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &a0->mUnk_64);
