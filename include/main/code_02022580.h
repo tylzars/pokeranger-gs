@@ -524,6 +524,8 @@ public:
     void func_020330b8(s32 a1, s32 a2);
     s32 func_020331c4();
     void func_02033214();
+    void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
+    void func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3);
     void func_02032e1c(struct Unk02030ad0 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;

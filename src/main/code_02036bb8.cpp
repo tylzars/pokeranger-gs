@@ -106,9 +106,8 @@ void CEnvEffMassEmitter::func_v7(void *a1) {
     func_02036c80();
     for (v4 = 0; v4 < 4; v4++) {
         if (mUnk_104[v4]) {
-            ((CEnvEffectRain *) this)
-                ->func_02032ed8(v4, mUnk_104[v4]->mUnk_0b, mUnk_104[v4]->mUnk_0c, mUnk_104[v4]->mUnk_12);
-            ((CEnvEffectRain *) this)->func_02032f8c(v4, mUnk_1a0[v4], mUnk_1b4[v4]);
+            func_02032ed8(v4, mUnk_104[v4]->mUnk_0b, mUnk_104[v4]->mUnk_0c, mUnk_104[v4]->mUnk_12);
+            func_02032f8c(v4, mUnk_1a0[v4], mUnk_1b4[v4]);
             func_02037b38(v4, mUnk_104[v4]);
         }
     }
@@ -271,11 +270,11 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             } else {
                 draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = life;
             }
-            ((CEnvEffectBase *) self)->func_020292c4((struct Unk02029298B *) &draw->mUnk_27c[*(u16 *) (particle + 6)]);
+            self->func_020292c4(&draw->mUnk_27c[*(u16 *) (particle + 6)]);
             MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
             draw->mUnk_330[group].mUnk_0a = *(u16 *) (particle + 0x50);
             draw->mUnk_330[group].mUnk_08 = *(u16 *) (particle + 0x52);
-            ((CEnvEffectBase *) self)->func_02029424(&draw->mUnk_330[group], 0);
+            self->func_02029424(&draw->mUnk_330[group], 0);
             func_02037054_inline2(*(s32 *) (particle + 8), *(s32 *) (particle + 0xc), 0);
             G3_RotZ(*(s32 *) (particle + 0x30), *(s32 *) (particle + 0x34));
             func_02037054_inline2(*(s32 *) (particle + 0x10), *(s32 *) (particle + 0x14), 0);

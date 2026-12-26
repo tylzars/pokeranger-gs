@@ -389,7 +389,7 @@ void CEnvEffMassPrimBase::func_02032e1c(struct Unk02030ad0 *a1) {
     func_020293ec(&mUnk_cc, 0);
 }
 
-void CEnvEffectRain::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
+void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
     s32 v1;
     s32 v3;
 
@@ -413,7 +413,7 @@ void CEnvEffectRain::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_268[a1] = mUnk_24a[a1] << 0xc;
 }
 
-void CEnvEffectRain::func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3) {
+void CEnvEffMassPrimBase::func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3) {
     if (a2) {
         mUnk_1a0[a1] = a2;
         mUnk_1b4[a1] = a3;

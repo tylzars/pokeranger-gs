@@ -63,7 +63,7 @@ void CEnvEffectLenzFlare::func_v6() {
     mUnk_454 = 0;
     mUnk_458 = 0;
     mUnk_41c = mUnk_41e = mUnk_420 = 0x1f;
-    ((CEnvEffectRain *) this)->func_02032ed8(0x40, 0x40, 0x80, 0x80);
+    func_02032ed8(0x40, 0x40, 0x80, 0x80);
 }
 
 
@@ -173,9 +173,8 @@ void CEnvEffectLenzFlare::func_v7(void *a1) {
             mUnk_114[v3] = p1->mUnk_3c[v3];
             mUnk_1a0[v3] = p1->mUnk_50[v3];
             mUnk_1b4[v3] = p1->mUnk_60[v3];
-            ((CEnvEffectRain *) this)
-                ->func_02032ed8(v3, mUnk_104[v3]->mUnk_0b, mUnk_104[v3]->mUnk_0c, mUnk_104[v3]->mUnk_12);
-            ((CEnvEffectRain *) this)->func_02032f8c(v3, mUnk_1a0[v3], mUnk_1b4[v3]);
+            func_02032ed8(v3, mUnk_104[v3]->mUnk_0b, mUnk_104[v3]->mUnk_0c, mUnk_104[v3]->mUnk_12);
+            func_02032f8c(v3, mUnk_1a0[v3], mUnk_1b4[v3]);
             func_02032fe8(v3, mUnk_104[v3]);
         }
     }

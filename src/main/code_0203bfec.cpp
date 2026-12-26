@@ -73,8 +73,8 @@ void CEnvEffectRoar::func_v7(void *a1) {
             mUnk_1a0[v1] = (p1->mUnk_50[v1]);
             mUnk_1b4[v1] = p1->mUnk_60[v1];
             v3 = mUnk_104[v1]->mUnk_12;
-            ((CEnvEffectRain *) this)->func_02032ed8(v1, mUnk_104[v1]->mUnk_0b, mUnk_104[v1]->mUnk_0c, v3);
-            ((CEnvEffectRain *) this)->func_02032f8c(v1, mUnk_1a0[v1], mUnk_1b4[v1]);
+            func_02032ed8(v1, mUnk_104[v1]->mUnk_0b, mUnk_104[v1]->mUnk_0c, v3);
+            func_02032f8c(v1, mUnk_1a0[v1], mUnk_1b4[v1]);
             func_02032fe8(v1, mUnk_104[v1]);
         }
     }
