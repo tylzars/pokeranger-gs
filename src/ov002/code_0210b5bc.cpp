@@ -1,0 +1,336 @@
+#include "unk_plain_types.h"
+#include "ov002/code_02108724.h"
+#include "main/code_02000b98.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_020179ac.h"
+#include "main/code_02018650.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_0204ccf0.h"
+#include "main/code_02060010.h"
+#include "main/code_0206149c.h"
+#include "ov002/code_02105db8.h"
+#include "main/code_020096fc.h"
+#include "code_02073038.h"
+#include "graphics_hardware_startup.h"
+#include "main/code_02009488.h"
+#include "main/code_02041f14.h"
+#include "main/code_0205ea50.h"
+#include "main/code_0205c43c.h"
+#include "main/code_0205b768.h"
+#include "main/code_02016d6c.h"
+#include "main/code_0205c3a4.h"
+#include "main/code_0205f000.h"
+#include "main/code_0205c000.h"
+#include "gx_inlines.h"
+#include "ov002/code_02108eac.h"
+#include "ov002/code_02109600.h"
+#include "main/code_0200ab40.h"
+#include "ov002/code_0210a808.h"
+#include "main/code_0201ab68.h"
+#include "ov002/code_02109980.h"
+#include "ov002/code_0210a7b0.h"
+#include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
+#include "main/code_020023ac.h"
+#include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
+#include "main/code_0200ce30.h"
+#include "main/code_0200d5ec.h"
+#include "main/code_0200d554.h"
+#include "main/code_0200d49c.h"
+#include "main/code_0200d31c.h"
+#include "main/code_0200d218.h"
+#include "main/code_02019e94.h"
+#include "main/code_0201a78c.h"
+#include "main/code_0201cfa4.h"
+#include "main/code_0201d73c.h"
+#include "main/code_020218b4.h"
+#include "main/code_02056bc8.h"
+#include "main/code_020646d4.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020d3a54.h"
+#include "code_020744a4.h"
+#include "code_02074f54.h"
+#include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
+#include "main/code_0205dd9c.h"
+#include "main/code_020620e8.h"
+#include "ov002/code_020d1b80_ov002.h"
+#include "ov002/code_020d2f50_types.h"
+#include "ov002/code_020d6408_types.h"
+#include "registers.h"
+#include "types.h"
+#include "main/code_02028e3c.h"
+#include "main/code_02022000.h"
+#include "main/code_020422a4.h"
+#include "ov002/code_020f489c.h"
+#include "ov002/code_0210bb3c_ov002.h"
+#include "ov002/code_0210e584.h"
+#include "main/code_0204d88c.h"
+#include "main/code_0204ac88.h"
+#include "code_02094ec4.h"
+#include "code_02079c48.h"
+#include "ov002/code_020d6408.h"
+#include "ov002/code_0210b420.h"
+#include "ov002/code_020db61c.h"
+#include "ov002/code_0211192c.h"
+#include "code_0208cf44.h"
+#include "code_0208d024.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02011414.h"
+#include "main/code_0201d5ac.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "main/code_02044308.h"
+#include "main/code_02045bb4.h"
+#include "main/code_02046f1c.h"
+#include "main/code_0204f230.h"
+#include "main/code_0205167c.h"
+#include "ov002/code_020dc424.h"
+#include "ov002/code_020f7514.h"
+#include "ov002/code_020f99b4.h"
+#include "ov002/code_020ffa8c.h"
+#include "ov002/code_021006d4.h"
+#include "ov002/code_021125c8.h"
+#include "ov002/code_02112bc8.h"
+#include "ov002/code_020f94d4.h"
+#include "main/code_02047974.h"
+#include "main/code_02012fe8.h"
+#include "main/code_0204e55c.h"
+#include "unk_virtuals.h"
+#include "main/code_02062d28.h"
+
+struct Unkov002_0210adb0P {
+    void func_ov002_0210adb0_inline(s32 a, s32 b) {
+        mUnk_08 = a;
+        mUnk_0c = b;
+    }
+
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 pad_01[0x3];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+struct Unkov002_0210adb0G {
+    /* 00 */ struct Unkov002_0210adb0P mUnk_00[4];
+    /* 40 */ void *mUnk_40;
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ u16 mUnk_54;
+    /* 56 */ u8 mUnk_56;
+    /* 57 */ u8 mUnk_57;
+    /* 58 */ u8 mUnk_58;
+    /* 59 */ u8 pad_59[0x5];
+    /* 5e */ u16 mUnk_5e;
+    /* 60 */ u16 mUnk_60;
+    /* 62 */ u16 mUnk_62;
+    /* 64 */ u16 mUnk_64;
+    /* 66 */ u16 mUnk_66;
+    /* 68 */ u16 mUnk_68;
+    /* 6a */ u16 mUnk_6a;
+    /* 6c */ u16 mUnk_6c;
+    /* 6e */ u16 mUnk_6e;
+    /* 70 */ u16 mUnk_70;
+    /* 72 */ u16 mUnk_72;
+    /* 74 */ u16 mUnk_74;
+    /* 76 */ u8 pad_76[0x6];
+    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
+    /* 80 */ u8 mUnk_80;
+    /* 81 */ u8 pad_81[0x3];
+};
+
+extern s32 data_ov002_0212c264;
+
+void *operator new(unsigned long a);
+void func_020226a8(void);
+
+struct Unkov002_0210b420 {
+    /* 00 */ Unk020a1e78 *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
+extern Unk020a1e78 data_ov002_02121764;
+
+CCommuPlayer::CCommuPlayer() {
+    func_ov002_020f7724(0x1cc, 0x18);
+    mUnk_7dc |= 0x200;
+    mUnk_1248.func_v4();
+}
+
+void CCommuPlayer::func_v2(s32 a1) {
+    Unk020031ac *v1;
+
+    CFieldPlayer::func_ov002_02100188(a1);
+    if (!mUnk_04_0) {
+        return;
+    }
+    v1 = func_v11();
+    ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(UnkS32x2 *) &v1->mUnk_00);
+    mUnk_1248.func_v5(a1);
+}
+
+void CCommuPlayer::func_v3() {
+    CFieldActor::func_v3();
+    if (!mUnk_04_0) {
+        return;
+    }
+    func_ov002_02113020((struct Unk0200cef8 *) &mUnk_1248);
+}
+
+void func_ov002_0210b72c(struct Unkov002_02100678Y *a0) {
+    func_ov002_02100678(a0);
+    if (((CFieldActor *) a0)->mUnk_1d8.mUnk_3b4 == 4) {
+        return;
+    }
+    ((CActorIcon *) (&((CFieldActor *) a0)->mUnk_1d8))->func_0204f3a8(4);
+    data_020b617c.func_0202208c(0);
+}
+
+void func_ov002_0210b764(s32 a0) {
+    ((CActorIcon *) ((a0 + 0x1d8)))->func_0204f508();
+}
+
+void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1) {
+    a0->mUnk_7f4 = 9;
+    a0->mUnk_8a4 = a1;
+}
+
+static inline BOOL func_ov002_0210b784_inline() {
+    return (data_020b874c.mUnk_1058 & 2) != 0;
+}
+
+s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    CCommuPlayer *a0 = this;
+    UnkStruct_020422a4 *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v8;
+    CCommuContext *v9;
+    CFieldState *v10;
+
+    v1 = data_020b99f8;
+    v2 = a0->mUnk_8aa;
+    if (v2 != v1->vfunc_74()) {
+        return 0;
+    }
+    v3 = a0->mUnk_7f4;
+    switch (v3) {
+        case 3:
+        case 4:
+        case 5:
+        case 8:
+            return 0;
+    }
+    v4 = a4;
+    if (func_ov002_0210b784_inline()) {
+        v4 *= 25;
+        v4 /= 10;
+        v8 = v4 % 10;
+        if (v8 > 0) {
+            v4 = v4 - v8 + 10;
+        }
+        v4 = a4 - v4 / 10;
+        if (v4 < 1) {
+            v4 = 1;
+        }
+    }
+    if (a0->CFieldPlayer::func_v34(a1, a2, a3, v4, a5, a6) != 0) {
+        v9 = (CCommuContext *) data_ov002_021260e0;
+        v10 = data_020b99fc->mUnk_10;
+        if (v10 == v9->func_v14(0x18)) {
+            v9->mUnk_1f18 = 1;
+            v9->mUnk_1f1c = 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
+    CCommuPlayer *a0 = this;
+    Unk020031ac *a1 = param_1;
+    a0->mUnk_b0.func_020139d8(a1, a2);
+    a0->func_v5(2, 0);
+    a0->mUnk_7f4 = 0xa;
+}
+
+void func_ov002_0210b950(CCommuPlayer *a0) {
+    a0->mUnk_82c = 0;
+    a0->mUnk_848 = 0;
+    a0->func_v17(0x7fff);
+    a0->mUnk_13c = 0x1f;
+    a0->func_v16();
+}
+
+void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
+    CopyStringUpToSize((char *) a0->mUnk_12c0, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
+    a0->mUnk_12bc = GetStringLength(a0->mUnk_12c0);
+}
+
+void func_ov002_0210b9d0(CCommuPlayer *a0) {
+    a0->mUnk_1248.func_v7(3, 0);
+}
+
+void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0) {
+    a0->mUnk_1254 = 1;
+}
+
+void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0) {
+    a0->mUnk_1254 = 0;
+}
+
+void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {
+    s32 v1;
+
+    switch (a1) {
+        case 0:
+            v1 = 4;
+            break;
+        case 1:
+            v1 = 5;
+            break;
+        case 2:
+            v1 = 6;
+            break;
+        case 3:
+            v1 = 7;
+            break;
+        default:
+            v1 = 8;
+            break;
+    }
+    a0->mUnk_1248.func_v7(v1, 0);
+}
+
+void CCommuPlayer::func_v35() {
+    CCommuPlayer *a0 = this;
+    s32 v1;
+
+    a0->mUnk_82c = 0;
+    a0->mUnk_848 = 0;
+    a0->func_v17(0x7fff);
+    a0->mUnk_13c = 0x1f;
+    a0->mUnk_1d8.func_0204f508();
+    a0->func_v16();
+    v1 = a0->mUnk_7f4;
+    if (v1 == 3 || v1 == 8) {
+        a0->mUnk_7f4 = 0;
+    }
+}
+
+s32 CCommuPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+    return 1;
+}

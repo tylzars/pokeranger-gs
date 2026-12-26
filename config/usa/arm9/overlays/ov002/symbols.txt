@@ -2063,7 +2063,7 @@ data_ov002_0211fb68 kind:data(any) addr:0x0211fb68
 data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
 @8113 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
-@7339 kind:data(any) addr:0x0211fbcc local
+@7344 kind:data(any) addr:0x0211fbcc local
 data_ov002_0211fbfc kind:data(any) addr:0x0211fbfc
 data_ov002_0211fc24 kind:data(any) addr:0x0211fc24
 data_ov002_0211fc30 kind:data(any) addr:0x0211fc30
@@ -2537,9 +2537,9 @@ _ZTS16CFieldUpperLobby kind:data(byte[19]) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
 _ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
-__FUNCTION__$6122 kind:data(any) addr:0x02124cc0 local
+__FUNCTION__$6484 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
-@6287 kind:data(byte[15]) addr:0x02124d14 local
+@6710 kind:data(byte[15]) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24
 _ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
@@ -2724,6 +2724,6 @@ data_ov002_0212cc64 kind:bss addr:0x0212cc64
 @5784 kind:bss addr:0x0212cc6c local
 data_ov002_0212cc78 kind:bss(size=0x80) addr:0x0212cc78
 data_ov002_0212ccf8 kind:bss addr:0x0212ccf8
-@7536 kind:bss addr:0x0212cef4 local
+@7541 kind:bss addr:0x0212cef4 local
 data_ov002_0212cf00 kind:bss(size=0xa0) addr:0x0212cf00
 data_ov002_0212cfa0 kind:bss(size=0x4) addr:0x0212cfa0
