@@ -17,7 +17,7 @@ struct Unkov003_02115f94 {
 
 struct Unkov003_0211644c {
     s32 func_ov003_0211644c(s32 a1, UnkS32x2 *a2);
-    void func_ov003_021165e8(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4);
+    void func_ov003_021165e8(s32 a1, Unk020f4380 a2, s32 a3, s32 a4);
     void func_ov003_02116654(s32 a1, Vec3 a2, s32 a3, s32 a4);
     void func_ov003_021166b8(s32 a1, s32 a2, s32 a3);
 
@@ -48,7 +48,7 @@ struct Unkov003_0211617c {
     void func_ov003_021161e0();
     void func_ov003_0211621c();
     void func_ov003_02116228(CSkyContext *a1);
-    s32 func_ov003_021162cc(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4);
+    s32 func_ov003_021162cc(s32 a1, Unk020f4380 a2, s32 a3, s32 a4);
     s32 func_ov003_02116348(s32 a1, Vec3 a2, s32 a3, s32 a4);
     s32 func_ov003_021163c4(s32 a1, s32 a2, s32 a3);
 

@@ -557,16 +557,13 @@ _ZTS30CAnimatedQuadrupleDigitCounter kind:data(any) addr:0x020e63b4
 _ZTI30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e63d8 weak
 _ZTS30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e63e4 weak
 _ZTV30CMultiPlayQuestDictionaryScene kind:data(any) addr:0x020e6408
-data_ov026_020e6410 kind:data(any) addr:0x020e6410
-@5899 kind:data(any) addr:0x020e6480 local
+@5670 kind:data(any) addr:0x020e6480 local
 _ZTI28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e6488 weak
 _ZTS28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e6494 weak
 _ZTV28CMultiPlayPartnerSelectScene kind:data(any) addr:0x020e64b4
-data_ov026_020e64bc kind:data(any) addr:0x020e64bc
-@6175 kind:data(any) addr:0x020e652c local
+@5959 kind:data(any) addr:0x020e652c local
 _ZTI21CMultiPlayPartnerInfo kind:data(any) addr:0x020e6534 weak
 _ZTV21CMultiPlayPartnerInfo kind:data(any) addr:0x020e653c
-data_ov026_020e6544 kind:data(any) addr:0x020e6544
 _ZTS21CMultiPlayPartnerInfo kind:data(any) addr:0x020e654c weak
 _ZTI22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6564 weak
 data_ov026_020e6570 kind:data(any) addr:0x020e6570
@@ -588,12 +585,10 @@ data_ov026_020e6788 kind:data(any) addr:0x020e6788
 _ZTI32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e681c weak
 _ZTS32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e6828 weak
 _ZTV32CMultiPlayQuestSelectLeaderScene kind:data(any) addr:0x020e684c
-data_ov026_020e6854 kind:data(any) addr:0x020e6854
 _ZTI32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e68e8 weak
 _ZTS32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e68f4 weak
 _ZTV32CMultiPlayQuestSelectMemberScene kind:data(any) addr:0x020e6918
-data_ov026_020e6920 kind:data(any) addr:0x020e6920
-@5091 kind:data(any) addr:0x020e69b4 local
+@4869 kind:data(any) addr:0x020e69b4 local
 _ZTI25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69b8 weak
 data_ov026_020e69c4 kind:data(any) addr:0x020e69c4
 _ZTS25CMultiPlayQuestStartScene kind:data(any) addr:0x020e69e0 weak
@@ -624,10 +619,8 @@ data_ov026_020e6b60 kind:data(any) addr:0x020e6b60
 _ZTI26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6bdc weak
 _ZTS26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6be8 weak
 _ZTV26CMultiPlayQuestResultScene kind:data(any) addr:0x020e6c08
-data_ov026_020e6c10 kind:data(any) addr:0x020e6c10
 _ZTI18CMultiPlaySealInfo kind:data(any) addr:0x020e6c80 weak
 _ZTV18CMultiPlaySealInfo kind:data(any) addr:0x020e6c88
-data_ov026_020e6c90 kind:data(any) addr:0x020e6c90
 _ZTS18CMultiPlaySealInfo kind:data(any) addr:0x020e6c98 weak
 _ZTI20CMultiPlayTradeScene kind:data(any) addr:0x020e6cb0 weak
 _ZTS20CMultiPlayTradeScene kind:data(any) addr:0x020e6cbc weak

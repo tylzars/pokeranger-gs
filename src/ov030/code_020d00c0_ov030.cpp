@@ -191,7 +191,7 @@ void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
     data_ov030_020d5e20 = (struct Unkov030_020d1564Y *) a0;
     a0->mUnk_04 = 0x80000;
     a0->mUnk_08 = 0x60000;
-    ((CActorDataManage *) a0->mUnk_18)->func_0200e4f0(0x10);
+    a0->mUnk_18.func_0200e4f0(0x10);
     a0->mUnk_60 = -1;
     a0->mUnk_58 = 0;
     a0->mUnk_68 = 3;

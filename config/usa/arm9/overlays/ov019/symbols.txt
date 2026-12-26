@@ -11,4 +11,3 @@ _ZN17CSCustomTutoScene7func_v7Ei kind:function(arm,size=0x4) addr:0x020d0104
 _ZTI17CSCustomTutoScene kind:data(any) addr:0x020d0120 weak
 _ZTS17CSCustomTutoScene kind:data(any) addr:0x020d012c weak
 _ZTV17CSCustomTutoScene kind:data(any) addr:0x020d0140
-data_ov019_020d0148 kind:data(any) addr:0x020d0148

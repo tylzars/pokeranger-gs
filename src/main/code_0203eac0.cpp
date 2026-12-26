@@ -163,7 +163,7 @@ void func_0203ed2c(struct Unk0200cef8 *a0) {
     if (a0->mUnk_c08 < 2) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CFieldCaptureLine::func_v2(s32 a1, struct UnkS32x2 *a2) {

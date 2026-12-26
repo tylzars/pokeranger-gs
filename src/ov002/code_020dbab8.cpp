@@ -1500,10 +1500,10 @@ struct Unk020de5fcObj {
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual struct Unk020fa76cPos *v11();
+    virtual struct Unk020fa76c *v11();
 };
 struct Unk020de5fcEl {
-    struct Unk020fa76cPos p0, p1, p2;
+    struct Unk020fa76c p0, p1, p2;
     u8 pad[0x10];
 };
 struct Unk020de5fcSub {
@@ -1518,14 +1518,14 @@ struct Unk020de5fcThis {
     u8 pad88[0x2c8];
     struct Unk020de5fcSub mUnk_350;
     u8 pad450[0x56c - 0x350 - sizeof(struct Unk020de5fcSub)];
-    struct Unk020fa76cPos mUnk_56c;
+    struct Unk020fa76c mUnk_56c;
     u8 pad574[0x238];
     struct Unk020de5fcObj *mUnk_7ac;
 };
 void func_ov002_020de5fc(s32 a0) {
     struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
     struct Unk020de5fcSub *s = &t->mUnk_350;
-    struct Unk020fa76cPos v1 = *t->mUnk_7ac->v11();
+    struct Unk020fa76c v1 = *t->mUnk_7ac->v11();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (t->mUnk_78[i]) {

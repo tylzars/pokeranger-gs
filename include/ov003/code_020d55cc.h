@@ -1,6 +1,5 @@
 #pragma once
 
-#include "ov002/code_02105db8.h"
 struct UnkStruct_0200ab40;
 #include "types.h"
 #include "main/code_02013b3c.h"
@@ -15,6 +14,33 @@ class CCaptureUpperNormalScreen;
 struct Unk0200ac1c;
 struct Unkov003_020d5604;
 struct Unkov003_020d6144Y;
+
+// The type name in the data is CUpperScreenBase: overlay 2 holds a class of the same name and body, and both cannot be linked under one name.
+class UnkStruct_02112d98 {
+public:
+    UnkStruct_02112d98() : mUnk_04(0) {}
+    virtual ~UnkStruct_02112d98() {}
+    virtual void func_v2() {}
+    virtual void func_v3() {}
+    virtual void func_v4() {}
+    virtual s32 func_v5() {
+        return 0;
+    }
+    virtual void func_v6() {}
+    virtual s32 func_v7() {
+        return 0;
+    }
+    virtual void func_v8() {}
+    virtual void func_v9() {}
+    virtual void func_v10() {}
+    virtual void func_v11() {}
+    virtual void func_v12() {}
+    virtual s32 func_v13() {
+        return 1;
+    }
+
+    /* 04 */ s32 mUnk_04;
+};
 
 class CCaptureUpper {
 public:
@@ -36,11 +62,11 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ CUpperScreenBase *mUnk_0c;
+    /* 0c */ UnkStruct_02112d98 *mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
-class CCaptureUpperClearScreen : public CUpperScreenBase {
+class CCaptureUpperClearScreen : public UnkStruct_02112d98 {
 public:
     virtual ~CCaptureUpperClearScreen() {}
     virtual void func_v2() {}
@@ -67,7 +93,7 @@ struct Unkov003_020d5eb8B {
     /* 4 */ u8 pad_04[0x4];
 };
 
-class CCaptureUpperNormalScreen : public CUpperScreenBase {
+class CCaptureUpperNormalScreen : public UnkStruct_02112d98 {
 public:
     CCaptureUpperNormalScreen();
     void func_ov003_020d6fdc();

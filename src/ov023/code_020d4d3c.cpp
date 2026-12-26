@@ -219,13 +219,13 @@ void CWaterLaser::func_ov023_020d5680() {
     }
 }
 
-static inline struct Unk020fa76cPos mk_(s32 x, s32 y) {
-    struct Unk020fa76cPos r;
+static inline struct Unk020fa76c mk_(s32 x, s32 y) {
+    struct Unk020fa76c r;
     r.x = x;
     r.y = y;
     return r;
 }
-static inline void func_ov023_020d57e8_put(CWaterLaser *a0, struct Unk020fa76cPos q) {
+static inline void func_ov023_020d57e8_put(CWaterLaser *a0, struct Unk020fa76c q) {
     a0->mUnk_1dc = q.x;
     a0->mUnk_1e0 = q.y + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
 }
@@ -239,7 +239,7 @@ void CWaterLaser::func_ov023_020d57e8() {
         y = g->mUnk_1e0;
         func_ov023_020d57e8_put(this, mk_(func_v11()->mUnk_00, y));
     } else {
-        func_ov023_020d57e8_put(this, *(struct Unk020fa76cPos *) &mUnk_2d54);
+        func_ov023_020d57e8_put(this, *(struct Unk020fa76c *) &mUnk_2d54);
     }
     if (func_ov023_020d5a7c((struct UnkS32x3 *) &g->mUnk_1dc) != 1) {
         return;

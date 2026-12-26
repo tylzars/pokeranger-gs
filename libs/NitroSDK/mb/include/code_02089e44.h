@@ -82,6 +82,7 @@ s32 MBi_GetGgid(void);
 u16 MBi_GetTgid(void);
 u8 MBi_GetAttribute(void);
 s32 MBi_IsStarted(void);
+s32 MBi_IsTaskAvailable(void);
 void MBi_CheckWmErrcode(s32 command, s32 resultCode);
 
 #ifdef __cplusplus

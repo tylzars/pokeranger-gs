@@ -1048,12 +1048,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {
 // non-matching: size, frame
 struct B9d1c {
     u8 pad[0x2438];
-    struct Unk020f4380Box r[2];
+    struct Unk020f4380 r[2];
 };
 struct P9d1c {
     s32 x, y;
 };
-static inline s32 in9d1c(struct P9d1c *p, struct Unk020f4380Box *r) {
+static inline s32 in9d1c(struct P9d1c *p, struct Unk020f4380 *r) {
     if (p->x >= r->x && p->x < r->x + r->w) {
         if (p->y >= r->y && p->y < r->y + r->h) {
             return 1;

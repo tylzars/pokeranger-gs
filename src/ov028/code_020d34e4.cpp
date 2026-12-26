@@ -645,7 +645,7 @@ void *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
 
     v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
-        v2 = ((CActorDataManage *) data_ov028_020dd700->mUnk_17c)->func_0200e724(a2, a3, a4, 0, 0, 0, 0, 0, 0);
+        v2 = data_ov028_020dd700->mUnk_17c.func_0200e724(a2, a3, a4, 0, 0, 0, 0, 0, 0);
         ((CDemoObject *) v1)->func_ov028_020d4788();
         v1->func_02010668(v2, 0);
         v1->func_v6();

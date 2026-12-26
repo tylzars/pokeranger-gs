@@ -684,9 +684,9 @@ s32 CStylerCustomScene::func_ov018_020d1be0() {
 }
 
 struct T020d1e54 {
-    Unk020f4380Box r[8][2];
+    Unk020f4380 r[8][2];
 };
-static inline s32 hit020d1e54(Unk020f4380Box *r, s32 x, s32 y) {
+static inline s32 hit020d1e54(Unk020f4380 *r, s32 x, s32 y) {
     if (x >= r->x && x < r->x + r->w && y >= r->y && y < r->y + r->h) {
         return 1;
     }

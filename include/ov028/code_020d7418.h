@@ -10,7 +10,7 @@ class CDemoLargeBmpMap;
 struct Unkov028_020d7b08Y;
 struct Unk02003040B;
 class CDemoLine;
-struct Unkov028_020d5e64;
+class CDemoLargeBmpMap;
 struct Unkov028_020d6460;
 struct Unkov028_020d76f0;
 struct Unkov028_020d795c;

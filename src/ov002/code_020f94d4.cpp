@@ -637,7 +637,7 @@ void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
     }
 }
 
-static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76cPos &a, const struct Unk020fa76cPos &b) {
+static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76c &a, const struct Unk020fa76c &b) {
     a0->mUnk_854 = (b.x - a.x) / 0x20;
     a0->mUnk_858 = (b.y - a.y) / 0x20;
     a0->mUnk_844 = 1;
@@ -649,8 +649,8 @@ static inline void move020fa76c(Unk020108b8 *a0, const struct Unk020fa76cPos &a,
     ((CActor *) a0)->CActor::func_v5(2, 1);
 }
 void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1) {
-    struct Unk020fa76cPos cur = *(struct Unk020fa76cPos *) &a0->mUnk_83c;
-    struct Unk020fa76cPos dst = *(struct Unk020fa76cPos *) &a0->mUnk_b0.mUnk_04;
+    struct Unk020fa76c cur = *(struct Unk020fa76c *) &a0->mUnk_83c;
+    struct Unk020fa76c dst = *(struct Unk020fa76c *) &a0->mUnk_b0.mUnk_04;
 
     switch (a0->mUnk_844) {
         default:
@@ -673,7 +673,7 @@ void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1) {
             a0->mUnk_848 -= a1;
             a0->mUnk_84c += a0->mUnk_854 * a1;
             a0->mUnk_850 += a0->mUnk_858 * a1;
-            *(struct Unk020fa76cPos *) &a0->mUnk_83c = *(struct Unk020fa76cPos *) &a0->mUnk_84c;
+            *(struct Unk020fa76c *) &a0->mUnk_83c = *(struct Unk020fa76c *) &a0->mUnk_84c;
             if (a0->mUnk_848 > 0) {
                 return;
             }
@@ -681,7 +681,7 @@ void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1) {
                 s32 dx = (a0->mUnk_84c >> 0xc) - (dst.x >> 0xc);
                 s32 dy = (a0->mUnk_850 >> 0xc) - (dst.y >> 0xc);
                 if (dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1) {
-                    *(struct Unk020fa76cPos *) &a0->mUnk_83c = dst;
+                    *(struct Unk020fa76c *) &a0->mUnk_83c = dst;
                     a0->mUnk_844 = 0;
                     a0->mUnk_3f4.mUnk_3e8 = a0->mUnk_3f4.mUnk_3e8 & ~4;
                     ((CActor *) a0)->CActor::func_v5(1, 0);

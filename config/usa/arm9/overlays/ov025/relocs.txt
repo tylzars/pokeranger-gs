@@ -290,13 +290,13 @@ from:0x020d270c kind:load to:0x020d2b00 module:overlay(25)
 from:0x020d2710 kind:load to:0x020d2b10 add:0x4 module:overlay(25)
 from:0x020d2714 kind:load to:0x020d2b10 module:overlay(25)
 from:0x020d2718 kind:load to:0x020d2b10 add:0x18 module:overlay(25)
-from:0x020d271c kind:load to:0x020a27b4 module:main
+from:0x020d271c kind:load to:0x020a27ac add:0x8 module:main
 from:0x020d2720 kind:load to:0x020d0868 module:overlay(25)
 from:0x020d2724 kind:load to:0x020d2b04 module:overlay(25)
 from:0x020d2768 kind:arm_call to:0x02095280 module:main
 from:0x020d2770 kind:load to:0x020a29bc module:main
 from:0x020d2774 kind:load to:0x020d2f10 module:overlay(25)
-from:0x020d2778 kind:load to:0x020d29b0 module:overlay(25)
+from:0x020d2778 kind:load to:0x020d29a8 add:0x8 module:overlay(25)
 from:0x020d277c kind:load to:0x020d2f1c module:overlay(25)
 from:0x020d2780 kind:load to:0x020d15e8 module:overlay(25)
 from:0x020d2784 kind:load to:0x020d2f10 module:overlay(25)

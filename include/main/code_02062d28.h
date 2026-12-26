@@ -434,7 +434,7 @@ struct Unkov003_020f1a0c {
     /* 46 */ s8 mUnk_46;
 };
 
-s32 func_02063570(class CTutorialManage *a0, s32 a1);
+s32 func_02063570(CTutorialManage *a0, s32 a1);
 void func_0206394c(s32 a0, s8 *a1);
 
 struct Unk020643f0;

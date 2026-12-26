@@ -66,7 +66,7 @@ static inline BOOL FindFunctionEntry_inline(const struct ScriptNameWords *a0, co
     return a0->mFirstWord == a1->mFirstWord && a0->mSecondWord == a1->mSecondWord;
 }
 
-struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNameWords *a1) {
+struct ScriptFunction *FindFunctionEntry(struct ScriptBlock *a0, struct ScriptNameWords *a1) {
     struct ScriptFunction *v1;
 
     for (v1 = a0->mFunctions; v1 < ((struct ScriptFunction **) a0)[2]; v1++) {
@@ -77,12 +77,12 @@ struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNa
     return 0;
 }
 
-struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065228 **a1) {
-    struct Unk02065228 *v1;
+struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct ScriptBlock **a1) {
+    struct ScriptBlock *v1;
     struct ScriptFunction *v2;
 
-    for (v1 = (struct Unk02065228 *) gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
-        v2 = FindFunctionEntry((struct Unk02065228 *) v1, a0);
+    for (v1 = (struct ScriptBlock *) gScriptTables.mUnk_00; v1 != 0; v1 = v1->mNext) {
+        v2 = FindFunctionEntry((struct ScriptBlock *) v1, a0);
         if (v2 != 0) {
             if (a1 != 0) {
                 *a1 = v1;
@@ -93,7 +93,7 @@ struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065
     return 0;
 }
 
-s32 FindFunctionCode(struct Unk02065228 *a0, const s8 *a1) {
+s32 FindFunctionCode(struct ScriptBlock *a0, const s8 *a1) {
     ScriptNameWords b0(a1);
     struct ScriptFunction *v1;
 
@@ -176,7 +176,7 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     struct ScriptImport *v1;
     s32 v2;
     u8 v5[16];
-    struct Unk02065a80B *v3;
+    struct ScriptBlock *v3;
     struct UnkS32x2 v4;
 
     v1 = &mBlock->mImports[a1];
@@ -185,7 +185,7 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     }
     v4.mUnk_00 = v1->mFirstNameWord;
     v4.mUnk_04 = v1->mSecondNameWord;
-    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, (struct Unk02065228 **) &v3);
+    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, (struct ScriptBlock **) &v3);
     if (v2 != 0) {
         v1->mFunction = (struct Unk020659f4A *) v2;
         v1->mBlock = v3;
@@ -338,7 +338,7 @@ s32 ScriptRunner::ExecInstructions(s32 a) {
                 break;
             }
             case 6:
-                mBlock = (struct Unk02065a80B *) *--mCallStackTop;
+                mBlock = (struct ScriptBlock *) *--mCallStackTop;
                 mFramePointer = (s32 *) *--mCallStackTop;
                 mCode = (s32 *) *--mCallStackTop;
                 if (w.mUnk_00_B.mUnk_01) {

@@ -563,13 +563,13 @@ CWaterNormalState::CWaterNormalState() {}
 
 void CWaterNormalState::func_v0(CWaterContext *a1) {
     a1->mUnk_1874 = 0x7fff;
-    mUnk_04.func_ov023_020d734c(&a1->mUnk_18);
+    mUnk_04.func_ov023_020d734c((Unkov023_020d734cB *) &a1->mUnk_18);
     mUnk_28 = 0;
     mUnk_30 = 0x100;
     mUnk_34 = 0;
     a1->mUnk_18.mUnk_71c = a1->mUnk_1ad4;
     a1->mUnk_1854 = a1->mUnk_1854 | 0x10;
-    func_ov023_020d7efc(&a1->mUnk_1878, (s8 *) data_ov023_020d8e58);
+    func_ov023_020d7efc(&a1->mUnk_1878, (s8 *) "main");
 }
 
 void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {

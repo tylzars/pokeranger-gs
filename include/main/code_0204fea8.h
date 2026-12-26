@@ -4,10 +4,8 @@
 #include "types.h"
 #include "main/code_0200910c.h"
 
-struct Unk0204f550;
 struct Unk0200e61cY;
 class CActorEffect;
-struct Unk0204fea8;
 
 struct Unk020507c0C {
     /* 00 */ struct Unk020a1e78 *mUnk_00[1];

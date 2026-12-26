@@ -20,7 +20,7 @@ struct Unkov030_020d4494B {
 
 struct Unkov030_020d44f4Y {
     /* 00 */ s32 pad_00[6];
-    /* 18 */ struct Unk0200e724Z mUnk_18;
+    /* 18 */ class CActorDataManage mUnk_18;
     /* 50 */ u8 mUnk_50[0x4c];
     /* 9c */ s32 mUnk_9c;
 };

@@ -275,7 +275,7 @@ public:
     /* 804 */ s32 mUnk_804;
     /* 808 */ CFieldTouchable mUnk_808;
     /* 81c */ struct Unk02010668 *mUnk_81c;
-    /* 820 */ struct UnkS32x3 *mUnk_820;
+    /* 820 */ struct Unk02010668 *mUnk_820;
     /* 824 */ struct Unk02010668 *mUnk_824;
     /* 828 */ s32 mUnk_828;
     /* 82c */ s32 mUnk_82c;

@@ -158,7 +158,7 @@ struct Unk020b61d4 {
 void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);
 struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0);
-void func_0200ce9c(struct Unk0200ce64 *a0, class CDrawable *a1);
+void func_0200ce9c(struct Unk0200ce64 *a0, CDrawable *a1);
 void func_0200cef8(struct Unk0200ce64 *a0);
 void func_0200cf88(struct Unk0200ce64 *a0);
 void func_0200d018(struct Unk0200ce64 *a0);

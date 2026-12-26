@@ -141,12 +141,12 @@ s32 func_ov025_020d0bd0(void) {
 
 s32 func_ov025_020d0bf4(s32 *a0) {
     s32 v1;
-    struct Unk0200e724Z *v2;
+    class CActorDataManage *v2;
 
     v1 = *a0;
-    v2 = (Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4;
+    v2 = (CActorDataManage *) &data_ov025_020d2b10.mUnk_f4;
     if (v2) {
-        func_0200e724(v2, v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }

@@ -7,7 +7,6 @@
 
 class IDrawableListener;
 
-struct Unk02001fa4_46;
 struct Unk02029624B;
 struct Unk02029424;
 

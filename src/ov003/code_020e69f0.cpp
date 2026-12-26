@@ -186,7 +186,7 @@ struct Unkov003_020e69f0X {
 
 extern u8 data_ov003_0211e5d8[];
 
-static inline void func_ov003_020e69f0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                               u32 a8) {
     AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
 }
@@ -195,7 +195,7 @@ void func_ov003_020e69f0(void) {
     struct Unkov003_020e69f0Z *v2;
     struct UnkS32x2 *v3;
     s32 v4;
-    u8 sp14[20] __attribute__((aligned(4)));
+    struct CommandListWriter sp14 __attribute__((aligned(4)));
 
     func_ov003_020e6be4();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
@@ -207,24 +207,24 @@ void func_ov003_020e69f0(void) {
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct UnkS32x2 * (*) (...))
              func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
-    InitCommandList((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
+    InitCommandList(&sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
-    func_ov003_020e69f0_inline(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
+    func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
                                (u16) v2->mUnk_0c * 0x8);
     v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
-    AddCommandListTexPalette(sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
-    AddCommandListBegin(sp14, 1);
-    AddCommandListColor(sp14, 0x7fff);
-    AddCommandListTexCoord(sp14, 0, 0);
-    AddCommandListVertex(sp14, -8, -8, 0);
-    AddCommandListTexCoord(sp14, 0, 0x10000);
-    AddCommandListVertexXy(sp14, -8, 8);
-    AddCommandListTexCoord(sp14, 0x10000, 0x10000);
-    AddCommandListVertexXy(sp14, 8, 8);
-    AddCommandListTexCoord(sp14, 0x10000, 0);
-    AddCommandListVertexXy(sp14, 8, -8);
-    AddCommandListEnd(sp14);
-    v4 = FinishCommandList((struct Unk0207638cB *) sp14);
+    AddCommandListTexPalette(&sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
+    AddCommandListBegin(&sp14, 1);
+    AddCommandListColor(&sp14, 0x7fff);
+    AddCommandListTexCoord(&sp14, 0, 0);
+    AddCommandListVertex(&sp14, -8, -8, 0);
+    AddCommandListTexCoord(&sp14, 0, 0x10000);
+    AddCommandListVertexXy(&sp14, -8, 8);
+    AddCommandListTexCoord(&sp14, 0x10000, 0x10000);
+    AddCommandListVertexXy(&sp14, 8, 8);
+    AddCommandListTexCoord(&sp14, 0x10000, 0);
+    AddCommandListVertexXy(&sp14, 8, -8);
+    AddCommandListEnd(&sp14);
+    v4 = FinishCommandList(&sp14);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00 = v4;
     DC_StoreRange(data_ov003_0211e5d8, v4);
 }
@@ -263,7 +263,7 @@ void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
     } else if (a1 >= 2) {
         a0->mUnk_18 = data_ov003_02119688[a0->mUnk_1c];
     }
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct UnkS32x2 *a2) {

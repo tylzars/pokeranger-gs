@@ -129,7 +129,6 @@ _Z19func_ov025_020d257cP17Unkov025_020d25f8 kind:function(arm,size=0x4c) addr:0x
 _Z19func_ov025_020d25c8P17Unkov025_020d25f8Pa kind:function(arm,size=0x30) addr:0x020d25c8
 _Z19func_ov025_020d25f8P17Unkov025_020d25f8 kind:function(arm,size=0x3c) addr:0x020d25f8
 data_ov025_020d2634 kind:data(any) addr:0x020d2634 local
-data_ov025_020d2638 kind:data(any) addr:0x020d2638 ambiguous
 data_ov025_020d264c kind:data(any) addr:0x020d264c local
 __sinit_ov025_020d2664 kind:function(arm,size=0xc4) addr:0x020d2664
 __sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
@@ -154,7 +153,6 @@ data_ov025_020d28a8 kind:data(any) addr:0x020d28a8
 _ZTI25CDoubleScreenObjectManage kind:data(any) addr:0x020d2980 weak
 _ZTS25CDoubleScreenObjectManage kind:data(any) addr:0x020d298c weak
 _ZTV25CDoubleScreenObjectManage kind:data(any) addr:0x020d29a8
-data_ov025_020d29b0 kind:data(any) addr:0x020d29b0
 _ZTI18CDoubleScreenActor kind:data(any) addr:0x020d29d4 weak
 _ZTI19CDoubleScreenObject kind:data(any) addr:0x020d29e0 weak
 _ZTS18CDoubleScreenActor kind:data(any) addr:0x020d29ec weak
@@ -166,7 +164,7 @@ data_ov025_020d2a84 kind:data(any) addr:0x020d2a84
 @3992 kind:data(any) addr:0x020d2adc local
 @3993 kind:data(any) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
-@4869 kind:bss addr:0x020d2b04 local
+@4898 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss addr:0x020d2ef0
 @4048 kind:bss addr:0x020d2f10 local

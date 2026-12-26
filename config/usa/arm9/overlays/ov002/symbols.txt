@@ -2044,7 +2044,7 @@ _Z19func_ov002_0211f8b4Pi kind:function(arm,size=0x58) addr:0x0211f8b4
 _Z19func_ov002_0211f90cv kind:function(arm,size=0x30) addr:0x0211f90c
 _Z19func_ov002_0211f93cv kind:function(arm,size=0x58) addr:0x0211f93c
 _Z19func_ov002_0211f994Pi kind:function(arm,size=0x4c) addr:0x0211f994
-@6597 kind:data(any) addr:0x0211f9e0 local
+@6369 kind:data(any) addr:0x0211f9e0 local
 data_ov002_0211f9f0 kind:data(any) addr:0x0211f9f0
 data_ov002_0211fa00 kind:data(any) addr:0x0211fa00
 data_ov002_0211fa30 kind:data(any) addr:0x0211fa30
@@ -2061,9 +2061,9 @@ data_ov002_0211fb30 kind:data(any) addr:0x0211fb30
 data_ov002_0211fb4c kind:data(any) addr:0x0211fb4c
 data_ov002_0211fb68 kind:data(any) addr:0x0211fb68
 data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
-@7819 kind:data(any) addr:0x0211fb94 local
+@7820 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(any) addr:0x0211fbc4 local
-@6524 kind:data(any) addr:0x0211fbcc local
+@6534 kind:data(any) addr:0x0211fbcc local
 data_ov002_0211fbfc kind:data(any) addr:0x0211fbfc
 data_ov002_0211fc24 kind:data(any) addr:0x0211fc24
 data_ov002_0211fc30 kind:data(any) addr:0x0211fc30
@@ -2280,7 +2280,6 @@ _ZTV22CFieldRidePokemonState kind:data(any) addr:0x021210d8
 _ZTI24CFieldGetoffPokemonState kind:data(any) addr:0x021210f8 weak
 _ZTS24CFieldGetoffPokemonState kind:data(any) addr:0x02121104 weak
 _ZTV24CFieldGetoffPokemonState kind:data(any) addr:0x02121120
-data_ov002_02121128 kind:data(any) addr:0x02121128
 _ZTI25CFieldAuthoringEventState kind:data(any) addr:0x02121140 weak
 _ZTS25CFieldAuthoringEventState kind:data(any) addr:0x0212114c weak
 _ZTV25CFieldAuthoringEventState kind:data(any) addr:0x02121168
@@ -2323,7 +2322,6 @@ data_ov002_021213f8 kind:data(any) addr:0x021213f8
 _ZTI19CFieldTeleportState kind:data(any) addr:0x02121400 weak
 _ZTS19CFieldTeleportState kind:data(any) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
-data_ov002_0212142c kind:data(any) addr:0x0212142c
 data_ov002_02121444 kind:data(any) addr:0x02121444
 data_ov002_02121480 kind:data(any) addr:0x02121480
 data_ov002_02121498 kind:data(any) addr:0x02121498
@@ -2358,7 +2356,6 @@ data_ov002_021216c4 kind:data(any) addr:0x021216c4
 _ZTI25CFieldPartnerPokemonState kind:data(any) addr:0x021216e8 weak
 _ZTS25CFieldPartnerPokemonState kind:data(any) addr:0x021216f4 weak
 _ZTV25CFieldPartnerPokemonState kind:data(any) addr:0x02121710
-data_ov002_02121718 kind:data(any) addr:0x02121718
 _ZTI17CFieldPartyManage kind:data(any) addr:0x0212173c
 _ZTS17CFieldPartyManage kind:data(any) addr:0x02121748
 _ZTV17CFieldPartyManage kind:data(any) addr:0x0212175c
@@ -2414,39 +2411,21 @@ data_ov002_02121e80 kind:data(any) addr:0x02121e80
 _ZTI28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121e8c
 _ZTS28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121ea4
 _ZTV28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121ec4
-data_ov002_02121ecc kind:data(any) addr:0x02121ecc
-data_ov002_02121f3c kind:data(any) addr:0x02121f3c
-data_ov002_02121fac kind:data(any) addr:0x02121fac
 _ZTI29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fc4
 _ZTS29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fdc
 _ZTV29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121ffc
-data_ov002_02122004 kind:data(any) addr:0x02122004
-data_ov002_02122074 kind:data(any) addr:0x02122074
-data_ov002_021220e4 kind:data(any) addr:0x021220e4
 _ZTI39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x021220fc
 _ZTS39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x02122114
 _ZTV39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x02122140
-data_ov002_02122148 kind:data(any) addr:0x02122148
-data_ov002_021221b8 kind:data(any) addr:0x021221b8
-data_ov002_02122228 kind:data(any) addr:0x02122228
 _ZTI26CFieldTargetObjectBossZone kind:data(any) addr:0x02122240
 _ZTS26CFieldTargetObjectBossZone kind:data(any) addr:0x02122258
 _ZTV26CFieldTargetObjectBossZone kind:data(any) addr:0x02122278
-data_ov002_02122280 kind:data(any) addr:0x02122280
-data_ov002_021222f0 kind:data(any) addr:0x021222f0
-data_ov002_02122360 kind:data(any) addr:0x02122360
 _ZTI28CFieldTargetObjectThunderBar kind:data(any) addr:0x02122378
 _ZTS28CFieldTargetObjectThunderBar kind:data(any) addr:0x02122390
 _ZTV28CFieldTargetObjectThunderBar kind:data(any) addr:0x021223b0
-data_ov002_021223b8 kind:data(any) addr:0x021223b8
-data_ov002_02122428 kind:data(any) addr:0x02122428
-data_ov002_02122498 kind:data(any) addr:0x02122498
 _ZTI22CFieldTargetObjectMine kind:data(any) addr:0x021224b0
 _ZTS22CFieldTargetObjectMine kind:data(any) addr:0x021224c8
 _ZTV22CFieldTargetObjectMine kind:data(any) addr:0x021224e4
-data_ov002_021224ec kind:data(any) addr:0x021224ec
-data_ov002_0212255c kind:data(any) addr:0x0212255c
-data_ov002_021225cc kind:data(any) addr:0x021225cc
 _ZTI32CFieldTargetObjectFallRockPlayer kind:data(any) addr:0x021225e4
 _ZTI32CFieldTargetObjectFallRockGround kind:data(any) addr:0x021225f0
 _ZTI26CFieldTargetObjectFallRock kind:data(any) addr:0x021225fc
@@ -2535,52 +2514,28 @@ data_ov002_02123678 kind:data(any) addr:0x02123678
 _ZTI31CFieldTargetObjectElectricFloor kind:data(any) addr:0x0212368c
 _ZTS31CFieldTargetObjectElectricFloor kind:data(any) addr:0x02123698
 _ZTV31CFieldTargetObjectElectricFloor kind:data(any) addr:0x021236bc
-data_ov002_021236c4 kind:data(any) addr:0x021236c4
-data_ov002_02123734 kind:data(any) addr:0x02123734
-data_ov002_021237a4 kind:data(any) addr:0x021237a4
 _ZTI27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237bc
 _ZTS27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237c8
 _ZTV27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237e8
-data_ov002_021237f0 kind:data(any) addr:0x021237f0
-data_ov002_02123860 kind:data(any) addr:0x02123860
-data_ov002_021238d0 kind:data(any) addr:0x021238d0
 _ZTI28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x021238e8
 _ZTS28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x021238f4
 _ZTV28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x02123914
-data_ov002_0212391c kind:data(any) addr:0x0212391c
-data_ov002_0212398c kind:data(any) addr:0x0212398c
-data_ov002_021239fc kind:data(any) addr:0x021239fc
 _ZTI23CFieldTargetObjectSpout kind:data(any) addr:0x02123a14 weak
 _ZTS23CFieldTargetObjectSpout kind:data(any) addr:0x02123a20 weak
 _ZTV23CFieldTargetObjectSpout kind:data(any) addr:0x02123a3c
-data_ov002_02123a44 kind:data(any) addr:0x02123a44
-data_ov002_02123ab4 kind:data(any) addr:0x02123ab4
-data_ov002_02123b24 kind:data(any) addr:0x02123b24
 _ZTI29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b3c weak
 _ZTS29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b54 weak
 _ZTV29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b74
-data_ov002_02123b7c kind:data(any) addr:0x02123b7c
-data_ov002_02123bec kind:data(any) addr:0x02123bec
-data_ov002_02123c5c kind:data(any) addr:0x02123c5c
 _ZTI32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123c78
 data_ov002_02123c90 kind:data(any) addr:0x02123c90
 _ZTS32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123cac
 _ZTV32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123cd0
-data_ov002_02123cd8 kind:data(any) addr:0x02123cd8
-data_ov002_02123d48 kind:data(any) addr:0x02123d48
-data_ov002_02123db8 kind:data(any) addr:0x02123db8
 _ZTI28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123dd0
 _ZTS28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123de8
 _ZTV28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123e08
-data_ov002_02123e10 kind:data(any) addr:0x02123e10
-data_ov002_02123e80 kind:data(any) addr:0x02123e80
-data_ov002_02123ef0 kind:data(any) addr:0x02123ef0
 _ZTI30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f08
 _ZTS30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f20
 _ZTV30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f44
-data_ov002_02123f4c kind:data(any) addr:0x02123f4c
-data_ov002_02123fbc kind:data(any) addr:0x02123fbc
-data_ov002_0212402c kind:data(any) addr:0x0212402c
 _ZTV23IFieldCollisionListener kind:data(any) addr:0x02124044
 data_ov002_0212404c kind:data(any) addr:0x0212404c
 _ZTV11CFieldActor kind:data(any) addr:0x02124050
@@ -2589,9 +2544,6 @@ data_ov002_021240c8 kind:data(any) addr:0x021240c8
 _ZTS13CFieldPokemon kind:data(any) addr:0x021240cc weak
 _ZTI13CFieldPokemon kind:data(any) addr:0x021240dc weak
 _ZTV13CFieldPokemon kind:data(any) addr:0x021240fc
-data_ov002_02124104 kind:data(any) addr:0x02124104
-data_ov002_02124174 kind:data(any) addr:0x02124174
-data_ov002_021241ac kind:data(any) addr:0x021241ac
 data_ov002_021241c4 kind:data(any) addr:0x021241c4
 _ZTI17CFieldWildPokemon kind:data(any) addr:0x021241cc weak
 _ZTS17CFieldWildPokemon kind:data(any) addr:0x021241d8 weak
@@ -2619,8 +2571,6 @@ data_ov002_021243b8 kind:data(any) addr:0x021243b8
 _ZTS12CFieldPlayer kind:data(any) addr:0x021243dc weak
 _ZTI12CFieldPlayer kind:data(any) addr:0x021243ec weak
 _ZTV12CFieldPlayer kind:data(any) addr:0x0212440c
-data_ov002_02124484 kind:data(any) addr:0x02124484
-data_ov002_021244b0 kind:data(any) addr:0x021244b0
 data_ov002_021244c8 kind:data(any) addr:0x021244c8
 data_ov002_021244e4 kind:data(any) addr:0x021244e4
 data_ov002_021244fc kind:data(any) addr:0x021244fc
@@ -2630,9 +2580,6 @@ data_ov002_02124554 kind:data(any) addr:0x02124554
 _ZTS17CFieldPlayerGauge kind:data(any) addr:0x02124568 weak
 _ZTI17CFieldPlayerGauge kind:data(any) addr:0x0212457c weak
 _ZTV17CFieldPlayerGauge kind:data(any) addr:0x021245a4
-data_ov002_021245ac kind:data(any) addr:0x021245ac
-data_ov002_021245e0 kind:data(any) addr:0x021245e0
-data_ov002_02124600 kind:data(any) addr:0x02124600
 data_ov002_02124614 kind:data(any) addr:0x02124614
 data_ov002_02124620 kind:data(any) addr:0x02124620
 data_ov002_0212462c kind:data(any) addr:0x0212462c
@@ -2642,7 +2589,6 @@ data_ov002_02124644 kind:data(any) addr:0x02124644
 _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(any) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
-data_ov002_02124674 kind:data(any) addr:0x02124674
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
 data_ov002_021246a0 kind:data(any) addr:0x021246a0
 data_ov002_02124710 kind:data(any) addr:0x02124710
@@ -2677,15 +2623,12 @@ data_ov002_02124b48 kind:data(any) addr:0x02124b48
 _ZTI18CFieldUpperPokemon kind:data(any) addr:0x02124b80 weak
 _ZTS18CFieldUpperPokemon kind:data(any) addr:0x02124b8c weak
 _ZTV18CFieldUpperPokemon kind:data(any) addr:0x02124ba4
-data_ov002_02124bac kind:data(any) addr:0x02124bac
 _ZTI17CFieldUpperTarget kind:data(any) addr:0x02124be4 weak
 _ZTS17CFieldUpperTarget kind:data(any) addr:0x02124bf0 weak
 _ZTV17CFieldUpperTarget kind:data(any) addr:0x02124c04
-data_ov002_02124c0c kind:data(any) addr:0x02124c0c
 _ZTI16CFieldUpperLobby kind:data(any) addr:0x02124c44 weak
 _ZTS16CFieldUpperLobby kind:data(any) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
-data_ov002_02124c6c kind:data(any) addr:0x02124c6c
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
 _ZTS11CCommuField kind:data(any) addr:0x02124cb0 weak
 __FUNCTION__$6076 kind:data(any) addr:0x02124cc0 local
@@ -2695,18 +2638,12 @@ data_ov002_02124cd8 kind:data(any) addr:0x02124cd8
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24
 _ZTS12CCommuPlayer kind:data(any) addr:0x02124d30
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
-data_ov002_02124db8 kind:data(any) addr:0x02124db8
-data_ov002_02124de4 kind:data(any) addr:0x02124de4
 _ZTI16CCommuFieldState kind:data(any) addr:0x02124dfc weak
 _ZTS16CCommuFieldState kind:data(any) addr:0x02124e08 weak
 _ZTV16CCommuFieldState kind:data(any) addr:0x02124e1c
 _ZTI13CCommuPokemon kind:data(any) addr:0x02124e3c weak
 _ZTS13CCommuPokemon kind:data(any) addr:0x02124e48 weak
 _ZTV13CCommuPokemon kind:data(any) addr:0x02124e58
-data_ov002_02124e60 kind:data(any) addr:0x02124e60
-data_ov002_02124ed0 kind:data(any) addr:0x02124ed0
-data_ov002_02124f08 kind:data(any) addr:0x02124f08
-data_ov002_02124f30 kind:data(any) addr:0x02124f30
 _ZTI19CCommuPokemonManage kind:data(any) addr:0x02124f64 weak
 _ZTS19CCommuPokemonManage kind:data(any) addr:0x02124f70 weak
 _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
@@ -2720,7 +2657,6 @@ data_ov002_02125094 kind:data(any) addr:0x02125094
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(any) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
-data_ov002_021250c8 kind:data(any) addr:0x021250c8
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0
 _ZTS19CCommuPlayerControl kind:data(any) addr:0x021250fc
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
@@ -2772,26 +2708,20 @@ _ZTS30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254d8 weak
 _ZTI19CCommuTextPrimitive kind:data(any) addr:0x02125508 weak
 _ZTS19CCommuTextPrimitive kind:data(any) addr:0x02125514 weak
 _ZTV19CCommuTextPrimitive kind:data(any) addr:0x0212552c
-data_ov002_02125534 kind:data(any) addr:0x02125534
 _ZTS22CCommuFieldPlayerGauge kind:data(any) addr:0x02125560
 _ZTI22CCommuFieldPlayerGauge kind:data(any) addr:0x0212557c
 _ZTV22CCommuFieldPlayerGauge kind:data(any) addr:0x021255a4
-data_ov002_021255ac kind:data(any) addr:0x021255ac
-data_ov002_021255e0 kind:data(any) addr:0x021255e0
-data_ov002_02125600 kind:data(any) addr:0x02125600
 _ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614 weak
-__FUNCTION__$6518 kind:data(any) addr:0x02125620 local
+__FUNCTION__$6528 kind:data(any) addr:0x02125620 local
 _ZTS17CCommuWaitingRoom kind:data(any) addr:0x02125630 weak
 _ZTV17CCommuWaitingRoom kind:data(any) addr:0x02125644
-data_ov002_0212564c kind:data(any) addr:0x0212564c
-@6784 kind:data(any) addr:0x02125688 local
+@6797 kind:data(any) addr:0x02125688 local
 _ZTI24CCommuWaitingRoomContext kind:data(any) addr:0x021256a0 weak
 _ZTS24CCommuWaitingRoomContext kind:data(any) addr:0x021256ac weak
 _ZTV24CCommuWaitingRoomContext kind:data(any) addr:0x021256c8
 _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(any) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
-data_ov002_021257ac kind:data(any) addr:0x021257ac
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
 data_ov002_021257d0 kind:data(any) addr:0x021257d0
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
@@ -2808,58 +2738,48 @@ data_ov002_02125e74 kind:data(any) addr:0x02125e74
 data_ov002_02125fdc kind:data(any) addr:0x02125fdc
 data_ov002_021260c0 kind:data(any) addr:0x021260c0
 data_ov002_021260e0 kind:bss addr:0x021260e0
-@4839 kind:bss addr:0x021260e4 local
+@4536 kind:bss addr:0x021260e4 local
 data_ov002_021260f0 kind:bss addr:0x021260f0
 data_ov002_02126128 kind:bss addr:0x02126128
-@4839 kind:bss addr:0x0212612c local
+@8090 kind:bss addr:0x0212612c local
 data_ov002_02126138 kind:bss addr:0x02126138
-@5529 kind:bss addr:0x0212614c local
+@5298 kind:bss addr:0x0212614c local
 data_ov002_02126158 kind:bss addr:0x02126158
-@4747 kind:bss addr:0x021261e0 local
+@6488 kind:bss addr:0x021261e0 local
 data_ov002_021261ec kind:bss addr:0x021261ec
 data_ov002_02128ae0 kind:bss addr:0x02128ae0
-@4783 kind:bss addr:0x02128af0 local
+@4478 kind:bss addr:0x02128af0 local
 data_ov002_02128afc kind:bss addr:0x02128afc
-@4688 kind:bss addr:0x02128b0c local
+@5041 kind:bss addr:0x02128b0c local
 data_ov002_02128b18 kind:bss addr:0x02128b18
-data_ov002_02128b2c kind:bss addr:0x02128b2c
-@4693 kind:bss addr:0x02128b88 local
+@5013 kind:bss addr:0x02128b88 local
 data_ov002_02128b94 kind:bss addr:0x02128b94
-data_ov002_02128ba8 kind:bss addr:0x02128ba8
 data_ov002_02128bfc kind:bss addr:0x02128bfc
-@1256 kind:bss addr:0x02128c04 local
+@5489 kind:bss addr:0x02128c04 local
 data_ov002_02128c10 kind:bss addr:0x02128c10
-@5464 kind:bss addr:0x02128fb4 local
+@5495 kind:bss addr:0x02128fb4 local
 data_ov002_02128fc0 kind:bss addr:0x02128fc0
 data_ov002_02129018 kind:bss addr:0x02129018
 data_ov002_0212901c kind:bss addr:0x0212901c
 data_ov002_02129020 kind:bss addr:0x02129020
 data_ov002_02129024 kind:bss addr:0x02129024
-@4712 kind:bss addr:0x02129028 local
+@5495 kind:bss addr:0x02129028 local
 data_ov002_02129034 kind:bss addr:0x02129034
 data_ov002_02129040 kind:bss addr:0x02129040
-@4716 kind:bss addr:0x02129044 local
+@4883 kind:bss addr:0x02129044 local
 data_ov002_02129050 kind:bss addr:0x02129050
-@4689 kind:bss addr:0x021290b8 local
+@5035 kind:bss addr:0x021290b8 local
 data_ov002_021290c4 kind:bss addr:0x021290c4
-@1089 kind:bss addr:0x02129134 local
+@4995 kind:bss addr:0x02129134 local
 data_ov002_02129140 kind:bss addr:0x02129140
-@4710 kind:bss addr:0x021291b4 local
+@4885 kind:bss addr:0x021291b4 local
 data_ov002_021291c0 kind:bss addr:0x021291c0
-data_ov002_021291cc kind:bss addr:0x021291cc
 data_ov002_02129234 kind:bss addr:0x02129234
 data_ov002_02129244 kind:bss addr:0x02129244
 data_ov002_02129248 kind:bss addr:0x02129248
-_ZGVdata_ov002_021297d0$5544 kind:bss addr:0x021297cc local
-data_ov002_021297d0$5544 kind:bss addr:0x021297d0 local
-data_ov002_021297d8 kind:bss addr:0x021297d8
-data_ov002_021297e0 kind:bss addr:0x021297e0
-data_ov002_021297e8 kind:bss addr:0x021297e8
-data_ov002_021297f0 kind:bss addr:0x021297f0
-data_ov002_021297f8 kind:bss addr:0x021297f8
-data_ov002_02129800 kind:bss addr:0x02129800
-data_ov002_02129808 kind:bss addr:0x02129808
-@4763 kind:bss addr:0x02129810 local
+_ZGVdata_ov002_021297d0$5218 kind:bss addr:0x021297cc local
+data_ov002_021297d0$5218 kind:bss addr:0x021297d0 local
+@4940 kind:bss addr:0x02129810 local
 data_ov002_0212981c kind:bss addr:0x0212981c
 data_ov002_02129848 kind:bss addr:0x02129848
 @4763 kind:bss addr:0x0212984c local
@@ -2871,56 +2791,56 @@ data_ov002_02129884 kind:bss addr:0x02129884
 data_ov002_0212988c kind:bss addr:0x0212988c
 data_ov002_02129894 kind:bss addr:0x02129894
 data_ov002_0212989c kind:bss addr:0x0212989c
-@378 kind:bss addr:0x021298a4 local
+@4783 kind:bss addr:0x021298a4 local
 data_ov002_021298b0 kind:bss addr:0x021298b0
-@378 kind:bss addr:0x021298d0 local
+@397 kind:bss addr:0x021298d0 local
 data_ov002_021298dc kind:bss addr:0x021298dc
-@6432 kind:bss addr:0x021298f0 local
+@6207 kind:bss addr:0x021298f0 local
 data_ov002_021298fc kind:bss addr:0x021298fc
 data_ov002_02129914 kind:bss addr:0x02129914
 data_ov002_02129918 kind:bss addr:0x02129918
 data_ov002_0212991c kind:bss addr:0x0212991c
-@5703 kind:bss addr:0x02129920 local
+@5737 kind:bss addr:0x02129920 local
 data_ov002_0212992c kind:bss addr:0x0212992c
 data_ov002_02129940 kind:bss addr:0x02129940
-@6919 kind:bss addr:0x02129948 local
-@6813 kind:bss addr:0x02129954 local
+@6753 kind:bss addr:0x02129948 local
+@6647 kind:bss addr:0x02129954 local
 data_ov002_02129960 kind:bss addr:0x02129960
-@1075 kind:bss addr:0x02129974 local
+@7324 kind:bss addr:0x02129974 local
 data_ov002_02129980 kind:bss addr:0x02129980
 data_ov002_021299a0 kind:bss addr:0x021299a0
-@2398 kind:bss addr:0x021299a4 local
+@2108 kind:bss addr:0x021299a4 local
 data_ov002_021299b0 kind:bss addr:0x021299b0
 data_ov002_0212c264 kind:bss addr:0x0212c264
 data_ov002_0212c268 kind:bss addr:0x0212c268
-@6341 kind:bss addr:0x0212c4e8 local
+@6377 kind:bss addr:0x0212c4e8 local
 data_ov002_0212c4f4 kind:bss addr:0x0212c4f4
-@6394 kind:bss addr:0x0212c584 local
+@6203 kind:bss addr:0x0212c584 local
 data_ov002_0212c590 kind:bss addr:0x0212c590
 data_ov002_0212c5a4 kind:bss addr:0x0212c5a4
 data_ov002_0212c5a8 kind:bss addr:0x0212c5a8
 data_ov002_0212c5ac kind:bss addr:0x0212c5ac
-@6337 kind:bss addr:0x0212c82c local
+@6156 kind:bss addr:0x0212c82c local
 data_ov002_0212c838 kind:bss addr:0x0212c838
-@4799 kind:bss addr:0x0212c84c local
+@4494 kind:bss addr:0x0212c84c local
 data_ov002_0212c858 kind:bss addr:0x0212c858
-@4799 kind:bss addr:0x0212c86c local
+@4494 kind:bss addr:0x0212c86c local
 data_ov002_0212c878 kind:bss addr:0x0212c878
-@4799 kind:bss addr:0x0212c890 local
+@4494 kind:bss addr:0x0212c890 local
 data_ov002_0212c89c kind:bss addr:0x0212c89c
-@4799 kind:bss addr:0x0212c8b4 local
+@4494 kind:bss addr:0x0212c8b4 local
 data_ov002_0212c8c0 kind:bss addr:0x0212c8c0
-@5756 kind:bss addr:0x0212c8d4 local
+@5790 kind:bss addr:0x0212c8d4 local
 data_ov002_0212c8e0 kind:bss addr:0x0212c8e0
 data_ov002_0212c958 kind:bss addr:0x0212c958
-@4754 kind:bss addr:0x0212c95c local
+@4458 kind:bss addr:0x0212c95c local
 data_ov002_0212c968 kind:bss addr:0x0212c968
-@4754 kind:bss addr:0x0212c97c local
+@4458 kind:bss addr:0x0212c97c local
 data_ov002_0212c988 kind:bss addr:0x0212c988
 data_ov002_0212cc64 kind:bss addr:0x0212cc64
-@4709 kind:bss addr:0x0212cc6c local
+@5593 kind:bss addr:0x0212cc6c local
 data_ov002_0212cc78 kind:bss addr:0x0212cc78
 data_ov002_0212ccf8 kind:bss addr:0x0212ccf8
-@5394 kind:bss addr:0x0212cef4 local
+@6622 kind:bss addr:0x0212cef4 local
 data_ov002_0212cf00 kind:bss addr:0x0212cf00
 data_ov002_0212cfa0 kind:bss addr:0x0212cfa0

@@ -111,7 +111,7 @@ struct S02104bf0 {
     s32 mUnk_00, mUnk_04, mUnk_08, mUnk_0c, mUnk_10, mUnk_14, mUnk_18;
 };
 
-static inline void func_ov003_02104bf0_inline(Unk020f4380Box *r, s32 x, s32 y, s32 w, s32 h) {
+static inline void func_ov003_02104bf0_inline(Unk020f4380 *r, s32 x, s32 y, s32 w, s32 h) {
     r->x = x - (w >> 1);
     r->y = y - (h >> 1);
     r->w = w;
@@ -120,7 +120,7 @@ static inline void func_ov003_02104bf0_inline(Unk020f4380Box *r, s32 x, s32 y, s
 
 s32 func_ov003_02104bf0(s32 a0) {
     struct S02104bf0 *t = (S02104bf0 *) a0;
-    Unk020f4380Box r;
+    Unk020f4380 r;
     func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
     data_ov003_02123148->mUnk_2228->func_ov003_021162cc(t->mUnk_00, r, t->mUnk_14, t->mUnk_18);
     return 0;

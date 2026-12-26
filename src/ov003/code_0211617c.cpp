@@ -85,7 +85,7 @@ void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     }
 }
 
-s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4) {
+s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, Unk020f4380 a2, s32 a3, s32 a4) {
     if (a1 >= mUnk_00) {
         return -1;
     }
@@ -111,13 +111,13 @@ s32 Unkov003_0211617c::func_ov003_021163c4(s32 a1, s32 a2, s32 a3) {
 
 void func_ov003_021163f4(s32 a0) {
     s32 v1;
-    struct Unk020f4380Box b0;
+    struct Unk020f4380 b0;
 
     v1 = (s32) &b0;
-    ((Unk020f4380Box *) v1)->x = 0;
-    ((Unk020f4380Box *) v1)->y = 0;
-    ((Unk020f4380Box *) v1)->w = 0;
-    ((Unk020f4380Box *) v1)->h = 0;
+    ((Unk020f4380 *) v1)->x = 0;
+    ((Unk020f4380 *) v1)->y = 0;
+    ((Unk020f4380 *) v1)->w = 0;
+    ((Unk020f4380 *) v1)->h = 0;
     ((Unkov003_0211644c *) a0)->mUnk_00 = 0;
     ((Unkov003_0211644c *) a0)->mUnk_04 = b0.y;
     ((Unkov003_0211644c *) a0)->mUnk_08 = b0.w;
@@ -172,7 +172,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
                 } else {
                     func_02065940((Unk02065940 *) mUnk_2c, (u8 *) mUnk_50, 0x80);
                     ((ScriptRunner *) mUnk_2c)
-                        ->StartNamedFunction((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0)),
+                        ->StartNamedFunction(func_02021700((CScriptData *) (a1 + 0x1fd0)),
                                              (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
@@ -192,7 +192,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
     return 0;
 }
 
-void Unkov003_0211644c::func_ov003_021165e8(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4) {
+void Unkov003_0211644c::func_ov003_021165e8(s32 a1, Unk020f4380 a2, s32 a3, s32 a4) {
     mUnk_10 = 1;
     mUnk_00 = a2.x;
     mUnk_04 = a2.y;

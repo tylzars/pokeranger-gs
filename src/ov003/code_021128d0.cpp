@@ -56,8 +56,8 @@ void CSkyUpper::func_v4() {
 }
 
 void CSkyUpper::func_ov003_02112940() {
-    CUpperScreenBase *v1;
-    CUpperScreenBase *v2;
+    UnkStruct_02112d98 *v1;
+    UnkStruct_02112d98 *v2;
 
     v1 = mUnk_0c;
     if (!v1) {

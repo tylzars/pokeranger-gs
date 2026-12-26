@@ -272,7 +272,7 @@ void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
     a0->mUnk_178 = (struct Unkov028_020ecde8 *) &data_ov028_020ecde8;
     data_ov028_020dd700 = a0;
     func_ov028_020d2838((s32) a0);
-    ((CActorDataManage *) a0->mUnk_17c)->func_0200e4f0(0x20);
+    a0->mUnk_17c.func_0200e4f0(0x20);
     ((CDemoTextureDataManage *) (&((CDemoContext *) a0)->mUnk_1b4))->func_ov028_020d576c(0x10);
     ((CActorManage *) a0->mUnk_1d8)->func_v3(0x44);
     a0->mUnk_1d0 = -1;
@@ -303,7 +303,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
     data_020b617c.func_020220ec(0);
     v2 = a0->mUnk_1d8;
     v2->func_02012868();
-    ((CActorDataManage *) a0->mUnk_17c)->func_0200e588();
+    a0->mUnk_17c.func_0200e588();
     ((CDemoTextureDataManage *) a0->mUnk_1b4)->func_ov028_020d57a4();
     ((Unkov028_020d7844 *) a0->mUnk_1e0)->func_ov028_020d78b8();
     func_ov028_020d5a68((s32) a0->mUnk_168);

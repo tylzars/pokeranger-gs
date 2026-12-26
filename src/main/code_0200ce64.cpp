@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_0200ce30.h"
+#include "main/code_02012000.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"
 #include "main/code_0200d49c.h"
@@ -69,9 +70,9 @@ struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0) {
     return a0;
 }
 
-void func_0200ce9c(struct Unk0200ce64 *a0, struct Unk0200cef8 *a1) {
-    struct Unk0200cef8 *v1;
-    struct Unk0200cef8 *v2;
+void func_0200ce9c(struct Unk0200ce64 *a0, CDrawable *a1) {
+    CDrawable *v1;
+    CDrawable *v2;
 
     v1 = a0->mUnk_04;
     v2 = 0;
@@ -100,9 +101,9 @@ void Unk0200ce64::func_0200cee4(struct Unk0200d0a8 *a1) {
 }
 
 void func_0200cef8(struct Unk0200ce64 *a0) {
-    struct Unk0200cef8 *v2;
-    struct Unk0200cef8 *v3;
-    struct Unk0200cef8 *v4;
+    CDrawable *v2;
+    CDrawable *v3;
+    CDrawable *v4;
 
     if (!a0->mUnk_04) {
         return;
@@ -111,9 +112,9 @@ void func_0200cef8(struct Unk0200ce64 *a0) {
     reg_G3_MTX_PUSH = v1;
     for (v2 = a0->mUnk_04; v2; v2 = v2->mUnk_08) {
         v3 = v2;
-        v1 += ((UnkVirtuals *) v3)->func_v2(v1, a0->mUnk_14);
+        v1 += v3->func_v2(v1, (struct UnkS32x2 *) a0->mUnk_14);
         v4 = v2;
-        ((UnkVirtuals *) v4)->func_v3(0);
+        v4->func_v3(0);
     }
     G3_PopMtx(1);
 }

@@ -42,7 +42,7 @@
 
 CWaterEventState::CWaterEventState() {}
 
-void CWaterEventState::func_v0(Unkov023_020d2654 *a1) {
+void CWaterEventState::func_v0(CWaterContext *a1) {
     struct Unkov023_020d5ed8 *v1;
 
     a1->mUnk_1874 = 0x7fff;
@@ -52,12 +52,12 @@ void CWaterEventState::func_v0(Unkov023_020d2654 *a1) {
             func_ov023_020d5f00(v1);
             func_ov023_020d5f58(v1);
         }
-        func_ov023_020d7ec0((Unkov023_020d7dfc *) a1->mUnk_1878);
+        func_ov023_020d7ec0(&a1->mUnk_1878);
     }
-    func_ov023_020d7efc((Unkov023_020d7dfc *) a1->mUnk_1878, func_ov023_020d0e74((s32) a1));
+    func_ov023_020d7efc(&a1->mUnk_1878, func_ov023_020d0e74((s32) a1));
 }
 
-void CWaterEventState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
+void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
     struct Unkov023_020d0ff8 *p1 = (Unkov023_020d0ff8 *) a1;
     s32 v1;
 
@@ -89,7 +89,7 @@ void CWaterEventState::func_v1(Unkov023_020d2654 *a1, s32 a2) {
     }
 }
 
-void CWaterEventState::func_v4(Unkov023_020d2654 *a1) {}
+void CWaterEventState::func_v4(CWaterContext *a1) {}
 
 void CWaterEventState::func_v3() {}
 

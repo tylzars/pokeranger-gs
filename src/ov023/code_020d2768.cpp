@@ -30,44 +30,6 @@
 
 CWaterInfoState data_ov023_020dafe8;
 
-void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
-    struct Unkov023_020d0ff8 *p1 = (Unkov023_020d0ff8 *) a1;
-    s32 v1;
-
-    v1 = p1->mUnk_185c;
-    switch (v1) {
-        default:
-            break;
-        case 1:
-            break;
-        case 0:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
-                return;
-            }
-            p1->mUnk_1850 = 1;
-            break;
-        case 2:
-        case 4:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
-                return;
-            }
-            func_ov023_020d0ff8((Unkov023_020d0ff8 *) p1);
-            p1->mUnk_1850 = 3;
-            break;
-        case 3:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) == 2) {
-                p1->mUnk_1850 = 4;
-            }
-            break;
-    }
-}
-
-void CWaterEventState::func_v4(CWaterContext *a1) {}
-
-void CWaterEventState::func_v3() {}
-
-CWaterEventState::~CWaterEventState() {}
-
 CWaterInfoState::CWaterInfoState() {}
 
 void CWaterInfoState::func_v0(CWaterContext *a1) {
@@ -122,7 +84,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
 struct Unk02008fb8B;
 
 void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
-    CWaterContext *p1 = a1;
+    struct CWaterContext *p1 = a1;
     CTouchPanel *v1;
     s32 v2;
     s32 v3;

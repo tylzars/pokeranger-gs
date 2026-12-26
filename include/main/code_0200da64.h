@@ -11,7 +11,7 @@
 
 class CCaptureActorDataManage;
 
-struct Unk0200e688B_6;
+class CActorDataManage;
 class CActorDataManage;
 struct Unk02010668_6;
 struct Unk0200e018_3;

@@ -732,7 +732,7 @@ data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
 @7 kind:data(any) addr:0x020e9f94 local
 data_ov027_020e9fb0 kind:data(any) addr:0x020e9fb0
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
-@3744 kind:data(any) addr:0x020e9fd8 local
+@3815 kind:data(any) addr:0x020e9fd8 local
 data_ov027_020e9fe8 kind:data(any) addr:0x020e9fe8
 data_ov027_020ea004 kind:data(any) addr:0x020ea004
 data_ov027_020ea01c kind:data(any) addr:0x020ea01c local
@@ -768,7 +768,7 @@ data_ov027_020ea9c8 kind:data(any) addr:0x020ea9c8
 data_ov027_020ea9d0 kind:data(any) addr:0x020ea9d0
 data_ov027_020ea9d8 kind:data(any) addr:0x020ea9d8
 data_ov027_020ea9e0 kind:data(any) addr:0x020ea9e0
-@230 kind:data(any) addr:0x020ea9e4 local
+@227 kind:data(any) addr:0x020ea9e4 local
 data_ov027_020ea9e8 kind:data(any) addr:0x020ea9e8
 data_ov027_020ea9f4 kind:data(any) addr:0x020ea9f4
 data_ov027_020eaa00 kind:data(any) addr:0x020eaa00
@@ -786,7 +786,7 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 data_ov027_020eab0c kind:data(any) addr:0x020eab0c
 data_ov027_020eab7c kind:data(any) addr:0x020eab7c
 data_ov027_020eab94 kind:data(any) addr:0x020eab94
-@4080 kind:data(any) addr:0x020eaba8 local
+@4124 kind:data(any) addr:0x020eaba8 local
 @3589 kind:data(any) addr:0x020eabb8 local
 @3590 kind:data(any) addr:0x020eabc8 local
 @3595 kind:data(any) addr:0x020eabcc local

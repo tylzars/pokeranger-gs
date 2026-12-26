@@ -561,7 +561,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     func_v27(0);
 }
 
-static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020fa76cPos p) {
+static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020fa76c p) {
     v3->mUnk_08 = p.x >> 0xc;
     v3->mUnk_0c = p.y >> 0xc;
 }
@@ -601,11 +601,11 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         v10 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_02[v6];
         v11 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
         v5->mUnk_14 = v11;
-        Unk020fa76cPos p;
+        Unk020fa76c p;
         p.x = v5->mUnk_00 + v5->mUnk_10;
         p.y = v5->mUnk_04 + v5->mUnk_14;
-        *(Unk020fa76cPos *) &v3->mUnk_38 = p;
-        func_020379e0_inline(v3, *(Unk020fa76cPos *) &v3->mUnk_38);
+        *(Unk020fa76c *) &v3->mUnk_38 = p;
+        func_020379e0_inline(v3, *(Unk020fa76c *) &v3->mUnk_38);
         func_02030fe4((struct Unk02030ad0 *) mUnk_104[0], &v3->mUnk_48);
         func_02031054(&v3->mUnk_48, 0x10);
         func_020305c4(mUnk_114[0], (struct Unk020305c4B *) v3->mUnk_58);

@@ -15,7 +15,7 @@ struct Unkov027_020e17ec {
     /* 00 */ s32 mUnk_00;
     /* 04 */ UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 mUnk_08[5];
-    /* 1c */ struct Unk0200e724Z mUnk_1c;
+    /* 1c */ class CActorDataManage mUnk_1c;
     /* 54 */ CActor *mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ CActor *mUnk_5c[7];
@@ -25,7 +25,7 @@ extern const s32 data_ov027_020e9fe8[];
 
 struct Unkov027_020e1bd4X {
     /* 00 */ s32 pad_00[7];
-    /* 1c */ struct Unk0200e724Z mUnk_1c;
+    /* 1c */ class CActorDataManage mUnk_1c;
     /* 54 */ struct Unkov027_020e1bd4Z **mUnk_54;
     /* 58 */ s32 pad_58[1];
     /* 5c */ struct Unkov027_020e1bd4Y **mUnk_5c[1];

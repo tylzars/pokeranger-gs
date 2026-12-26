@@ -23,7 +23,7 @@ struct Unkov003_020d892cB {
     /* 2 */ u16 mUnk_02;
 };
 
-class CCaptureUpperResultScreen : public CUpperScreenBase {
+class CCaptureUpperResultScreen : public UnkStruct_02112d98 {
 public:
     CCaptureUpperResultScreen();
     void func_ov003_020d7fc0();

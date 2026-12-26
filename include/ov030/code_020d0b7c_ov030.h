@@ -65,7 +65,7 @@ struct Unkov030_020d05e0 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ struct Unk0200e724Z mUnk_18;
+    /* 18 */ class CActorDataManage mUnk_18;
     /* 50 */ u8 mUnk_50[0x4];
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;

@@ -8,7 +8,7 @@ from:0x020d0160 kind:arm_call to:0x02021d7c module:main
 from:0x020d016c kind:arm_call to:0x02021d6c module:main
 from:0x020d0178 kind:arm_call to:0x02021d6c module:main
 from:0x020d0184 kind:load to:0x020d2514 module:overlay(7)
-from:0x020d0188 kind:load to:0x020a27b4 module:main
+from:0x020d0188 kind:load to:0x020a27ac add:0x8 module:main
 from:0x020d018c kind:load to:0x020a29bc module:main
 from:0x020d0190 kind:load to:0x020b617c module:main
 from:0x020d01a4 kind:arm_call to:0x02012764 module:main

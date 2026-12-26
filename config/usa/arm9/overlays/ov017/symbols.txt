@@ -15,7 +15,7 @@ _ZN18CPlayerStatusScene19func_ov017_020d1ab8Ev kind:function(arm,size=0x7c) addr
 _ZN18CPlayerStatusScene19func_ov017_020d1b34Ev kind:function(arm,size=0x2c4) addr:0x020d1b34
 _ZN18CPlayerStatusScene19func_ov017_020d1df8Eii kind:function(arm,size=0x3c) addr:0x020d1df8
 _ZN18CPlayerStatusScene19func_ov017_020d1e34Eii kind:function(arm,size=0x40) addr:0x020d1e34
-@5052 kind:data(any) addr:0x020d1e74 local
+@4644 kind:data(any) addr:0x020d1e74 local
 _ZTI18CPlayerStatusScene kind:data(any) addr:0x020d1e80 weak
 __FUNCTION__$5002 kind:data(any) addr:0x020d1e8c local
 _ZTS18CPlayerStatusScene kind:data(any) addr:0x020d1e9c weak

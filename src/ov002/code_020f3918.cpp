@@ -49,7 +49,7 @@ void CFieldTargetObjectMagmaFloor::func_ov002_020f3998(CFieldContext *a1) {
     func_ov002_020f39b0(a1);
 }
 
-static inline s32 in39b0(Unk020031ac *p, struct Unk020f4380Box *r) {
+static inline s32 in39b0(Unk020031ac *p, struct Unk020f4380 *r) {
     if (p->mUnk_00 >= r->x && p->mUnk_00 < r->x + r->w) {
         if (p->mUnk_04 >= r->y && p->mUnk_04 < r->y + r->h) {
             return 1;
@@ -68,7 +68,7 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
         return 0;
     }
     v2 = v1->func_v11();
-    if (in39b0(v2, (struct Unk020f4380Box *) &mUnk_820)) {
+    if (in39b0(v2, (struct Unk020f4380 *) &mUnk_820)) {
         Unk020031ac pos = *v1->func_v11();
         Unk020031ac *own = func_v11();
         pos.mUnk_00 -= own->mUnk_00;
