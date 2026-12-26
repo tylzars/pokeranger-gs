@@ -8,6 +8,7 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 #include "main/code_02016094.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 #include "main/code_02022580.h"
@@ -56,19 +57,19 @@ void CSingleDigitCounter::func_ov026_020d0390(UnkStruct_02016094 *a1, s32 a2, s3
 
 void CSingleDigitCounter::func_ov026_020d03c8(s32 a1) {
     if (mUnk_14 != 0 && a1 >= mUnk_18) {
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, mUnk_1c);
+        mUnk_04->func_02016c84(mUnk_08, mUnk_0c, mUnk_1c);
         return;
     }
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, mUnk_10 + a1);
+    mUnk_04->func_02016c84(mUnk_08, mUnk_0c, mUnk_10 + a1);
 }
 
 void CSingleDigitCounter::func_ov026_020d040c(s32 a1) {
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016d6c(mUnk_08, mUnk_0c, a1);
+    mUnk_04->func_02016d6c(mUnk_08, mUnk_0c, a1);
 }
 
 void CSingleDigitCounter::func_ov026_020d0424(s32 a1) {
     func_ov026_020d040c(1);
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016c84(mUnk_08, mUnk_0c, a1);
+    mUnk_04->func_02016c84(mUnk_08, mUnk_0c, a1);
 }
 
 CDoubleDigitCounter::CDoubleDigitCounter() {
@@ -488,8 +489,8 @@ CButtonStamper::CButtonStamper(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s
     mUnk_28 = a6;
     mUnk_2c = a7;
     mUnk_30 = a8;
-    mUnk_1c = ((UnkStruct_02016094 *) mUnk_04)->func_02017408(mUnk_08, mUnk_0c);
-    mUnk_20 = ((UnkStruct_02016094 *) mUnk_04)->func_020174a8(mUnk_08, mUnk_0c);
+    mUnk_1c = mUnk_04->func_02017408(mUnk_08, mUnk_0c);
+    mUnk_20 = mUnk_04->func_020174a8(mUnk_08, mUnk_0c);
     func_ov026_020d1674();
 }
 
@@ -497,16 +498,16 @@ CButtonStamper::~CButtonStamper() {}
 
 static inline void Unkov026_020d1544SetScale(CButtonStamper *a0, s32 x, s32 y) {
     if (a0->mUnk_30 != 0) {
-        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016ffc(a0->mUnk_08, a0->mUnk_0c, x, y);
+        a0->mUnk_04->func_02016ffc(a0->mUnk_08, a0->mUnk_0c, x, y);
     } else {
-        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d1c(a0->mUnk_08, a0->mUnk_0c, x, y);
+        a0->mUnk_04->func_02016d1c(a0->mUnk_08, a0->mUnk_0c, x, y);
     }
 }
 static inline void Unkov026_020d1544SetMode(CButtonStamper *a0, s32 m) {
     if (a0->mUnk_30 != 0) {
-        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(a0->mUnk_08, a0->mUnk_0c, m);
+        a0->mUnk_04->func_02016fb8(a0->mUnk_08, a0->mUnk_0c, m);
     } else {
-        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d6c(a0->mUnk_08, a0->mUnk_0c, m);
+        a0->mUnk_04->func_02016d6c(a0->mUnk_08, a0->mUnk_0c, m);
     }
 }
 void CButtonStamper::func_ov026_020d1544() {
@@ -515,7 +516,7 @@ void CButtonStamper::func_ov026_020d1544() {
     }
     if (mUnk_10 >= mUnk_14) {
         Unkov026_020d1544SetScale(this, 0x1000, 0x1000);
-        ((UnkStruct_02016094 *) mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
+        mUnk_04->func_0201734c(mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
         mUnk_18 = 1;
         return;
     }
@@ -527,7 +528,7 @@ void CButtonStamper::func_ov026_020d1544() {
     Unkov026_020d1544SetScale(this, v, v);
     s32 x = mUnk_1c - (((v * mUnk_28) >> 0xc) - mUnk_28) / 2;
     s32 y = mUnk_20 - (((v * mUnk_2c) >> 0xc) - mUnk_2c) / 2;
-    ((UnkStruct_02016094 *) mUnk_04)->func_0201734c(mUnk_08, mUnk_0c, x, y);
+    mUnk_04->func_0201734c(mUnk_08, mUnk_0c, x, y);
     mUnk_10++;
 }
 
@@ -539,12 +540,12 @@ void CButtonStamper::func_ov026_020d1674() {
     mUnk_18 = 0;
     mUnk_10 = 0;
     if (mUnk_30 != 0) {
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016ffc(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-        ((UnkStruct_02016094 *) mUnk_04)->func_02016fb8(mUnk_08, mUnk_0c, 0);
+        mUnk_04->func_02016ffc(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+        mUnk_04->func_02016fb8(mUnk_08, mUnk_0c, 0);
         return;
     }
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016d1c(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-    ((UnkStruct_02016094 *) mUnk_04)->func_02016d6c(mUnk_08, mUnk_0c, 0);
+    mUnk_04->func_02016d1c(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+    mUnk_04->func_02016d6c(mUnk_08, mUnk_0c, 0);
 }
 
 void CButtonStamper::func_ov026_020d16d8() {
@@ -556,7 +557,7 @@ void CButtonStamper::func_ov026_020d16d8() {
         return;
     }
     v3 = mUnk_0c;
-    v1 = (UnkStruct_02016094 *) (s32) mUnk_04;
+    v1 = mUnk_04;
     v2 = mUnk_08;
     if (mUnk_30 != 0) {
         v1->func_02016fb8(v2, v3, 1);

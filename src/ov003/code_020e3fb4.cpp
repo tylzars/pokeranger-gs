@@ -56,7 +56,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
         ((CCapturePlayer *) (s32) this)->func_ov003_020e26e8((u16) (v6 + 1));
         v7 = p->mUnk_92;
         if (v6 < 0x63) {
-            func_ov003_020d4d38((Unkov003_020d4d38 *) p->mUnk_33a8, v7, 0);
+            p->mUnk_33a8->func_ov003_020d4d38(v7, 0);
         }
     }
     if (func_ov003_020d1634() == 0) {

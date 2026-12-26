@@ -150,7 +150,7 @@ public:
     virtual ~CButtonStamper();
     CButtonStamper(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
-    /* 04 */ void *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

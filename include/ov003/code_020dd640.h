@@ -13,8 +13,8 @@ class CCaptureContext;
 struct Unkov003_020e2ec4U;
 struct Unk01ff8050B;
 struct Unk02010668;
-struct Unk0205b08c;
-struct Unk0205b1f8;
+struct UnkStruct_0205aec4;
+struct UnkStruct_020d4908;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CCapturePlayer;
@@ -230,7 +230,7 @@ public:
     /* 2734 */ s32 mUnk_2734;
     /* 2738 */ s32 mUnk_2738;
     /* 273c */ struct Unkov003_020e92ac mUnk_273c;
-    /* 33a8 */ struct Unk0205b1f8 *mUnk_33a8;
+    /* 33a8 */ struct UnkStruct_020d4908 *mUnk_33a8;
     /* 33ac */ struct Unkov003_020eb7c4 *mUnk_33ac;
     /* 33b0 */ struct Unkov003_020da348 *mUnk_33b0;
     /* 33b4 */ struct Unk02010668 *mUnk_33b4;
@@ -245,7 +245,7 @@ public:
     /* 4088 */ UnkStruct_020dce30 mUnk_4088;
     /* 428c */ UnkStruct_020dce30 mUnk_428c;
     /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
-    /* 44b0 */ struct Unk0205b08c *mUnk_44b0;
+    /* 44b0 */ struct UnkStruct_0205aec4 *mUnk_44b0;
     /* 44b4 */ s32 mUnk_44b4;
     /* 44b8 */ u8 mUnk_44b8;
     /* 44b9 */ u8 mUnk_44b9;

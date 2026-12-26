@@ -8,9 +8,6 @@
 #include "main/code_020596a0.h"
 
 class IDrawableListener;
-struct Unkov003_020d4d38;
-struct Unkov003_020d4d38B_2;
-struct Unk0205b1f8;
 struct Unkov003_020d4d38B;
 struct Unkov003_020d52bc;
 
@@ -38,6 +35,13 @@ public:
 struct UnkStruct_020d4908 {
     UnkStruct_020d4908();
     ~UnkStruct_020d4908();
+    void func_ov003_020d4774();
+    void func_ov003_020d48fc(s32 a1);
+    void func_ov003_020d4908(s32 a1);
+    void func_ov003_020d4cd4();
+    void func_ov003_020d4d38(s32 a1, s32 a2);
+    void func_ov003_020d4e48(s32 a1);
+    void func_ov003_020d4e5c();
 
     /* 0000 */ struct UnkStruct_0205aec4 mUnk_00[3];
     /* 117c */ CActor mUnk_117c;
@@ -79,4 +83,3 @@ struct Unkov003_020d4fc0 {
 
 extern s32 data_ov003_0211abac[];
 
-struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2);
