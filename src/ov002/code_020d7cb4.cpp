@@ -238,7 +238,7 @@ void CFieldContext::func_v10() {
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fe8);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fb8);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fa0);
-    func_02014890((struct CLargeBmpMapBase *) &a0->mUnk_c50);
+    ((CLargeBmpMapBase *) &a0->mUnk_c50)->func_02014890();
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
     data_ov002_02129918 = 0;
     data_ov002_02129914.mUnk_00 = 0;

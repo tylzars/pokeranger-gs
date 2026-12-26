@@ -575,12 +575,6 @@ s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1) {
     return a1 >= a0->mUnk_04 ? 0 : a0->mUnk_08[a1];
 }
 
-struct Unk02012de8Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-};
-
 s32 CFieldPartyManage::func_02012de8(s32 a1) {
     s32 v2;
     u32 v3;

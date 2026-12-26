@@ -20,41 +20,18 @@
 
 extern s32 data_020b9794[];
 
-struct Unk02045bb4Z {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
-struct Unk0204537c {
-    /* 000 */ struct Unk02045518 *mUnk_00;
-    /* 004 */ u8 pad_04[0x32c];
-    /* 330 */ s32 mUnk_330;
-    /* 334 */ struct Unk0200e018 mUnk_334;
-    /* 33c */ struct Unkov026_020dc350 *mUnk_33c;
-    /* 340 */ struct Unkov026_020dc350 *mUnk_340;
-    /* 344 */ u8 pad_344[0x548];
-    /* 88c */ s32 mUnk_88c;
-    /* 890 */ u8 pad_890[0x4];
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-    /* 89c */ s32 mUnk_89c;
-    /* 8a0 */ s32 mUnk_8a0;
-    /* 8a4 */ s32 mUnk_8a4;
-};
-
-void func_02045bb4(struct Unk02045bb4Y *a0, s32 a1) {
-    struct Unk0204537c *obj = (struct Unk0204537c *) a0;
+void CCommuScene::func_02045bb4(s32 a1) {
     void *v1;
     UnkStruct_020422a4 *v2;
     UnkStruct_020422a4 *v3;
     UnkStruct_020422a4 *v4;
-    struct Unk02045bb4Z **v6;
+    CScene *v6;
     s32 v7;
     s32 v8;
     UnkStruct_020422a4 *v10;
 
     v1 = &data_020b61b0;
-    if (obj->mUnk_894 != 0) {
+    if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
     }
     v2 = data_020b99f4.mUnk_04;
@@ -75,34 +52,32 @@ void func_02045bb4(struct Unk02045bb4Y *a0, s32 a1) {
         return;
     }
     if (data_020b974c.mUnk_178 == 2) {
-        v6 = (struct Unk02045bb4Z **) obj->mUnk_334.mUnk_04;
+        v6 = mUnk_334.mUnk_04;
         if (v6) {
-            v7 = (*v6)->mUnk_34(v6);
+            v7 = v6->func_v13();
             if (v7 == 4) {
-                v8 = obj->mUnk_330;
+                v8 = mUnk_330;
                 if (v8 == -2) {
                     data_020b874c.mUnk_f94++;
                 }
             }
         }
-        obj->mUnk_330 = 5;
+        mUnk_330 = 5;
         data_020b974c.mUnk_194 = 2;
-        func_02045a3c((struct Unk02045bb4 *) a0, 3);
+        func_02045a3c(3);
         return;
     }
     data_020b974c.mUnk_16f = 0xa;
     data_020b974c.mUnk_20 = -2;
-    obj->mUnk_330 = 0x2f;
+    mUnk_330 = 0x2f;
     v10 = data_020b99f4.mUnk_04;
     data_020b9794[v10->vfunc_74()] = 0;
-    func_02045a3c((struct Unk02045bb4 *) a0, 2);
+    func_02045a3c(2);
 }
 
-typedef s32 (*FN)(...);
 extern u8 data_020b9718[];
 
-void func_02045d2c(s32 a0, s32 a1) {
-    struct Unk0204537c *obj = (struct Unk0204537c *) a0;
+void CCommuScene::func_02045d2c(s32 a1) {
     UnkStruct_020422a4 *v1;
     UnkStruct_020422a4 *v2;
     UnkStruct_020422a4 *v3;
@@ -116,7 +91,7 @@ void func_02045d2c(s32 a0, s32 a1) {
     s32 v11;
     u8 *pD = (u8 *) &data_020b61b0;
 
-    if (obj->mUnk_894 != 0) {
+    if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
     }
     v1 = data_020b99f4.mUnk_04;
@@ -137,7 +112,7 @@ void func_02045d2c(s32 a0, s32 a1) {
         return;
     }
     data_020b974c.mUnk_16f = 0xa;
-    obj->mUnk_330 = 0x38;
+    mUnk_330 = 0x38;
     v4 = data_020b99f4.mUnk_04;
     data_020b9794[v4->vfunc_74()] = 0;
     v5 = data_020b99f4.mUnk_04;
@@ -148,116 +123,65 @@ void func_02045d2c(s32 a0, s32 a1) {
         data_020b874c.mUnk_fb4[v6].mUnk_10[v7] = v6;
     }
     data_020b874c.mUnk_fb4[v6].mUnk_18 = n;
-    func_02045a3c((struct Unk02045bb4 *) a0, 2);
+    func_02045a3c(2);
 }
 
-struct Unk020b99f8_8 {
-    /* 000 */ struct Unk020a4cdc_10 *mUnk_00;
-    /* 004 */ u8 pad_04[0x1c];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x58];
-    /* 07c */ s32 mUnk_7c[22];
-    /* 0d4 */ s32 mUnk_d4[10];
-    /* 0fc */ Unk0204b7b4 mUnk_fc;
-    /* 118 */ u8 pad_118[0xb0];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x8];
-    /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
-};
+void CCommuScene::func_02045ea8(s32 a1) {
+    UnkStruct_020422a4 *v1;
+    UnkStruct_020422a4 *v2;
+    UnkStruct_020422a4 *v3;
 
-struct Unk020b99f4_3 {
-    /* 00 */ struct Unk02046a30 *mUnk_00;
-    /* 04 */ struct Unk020b99f8_8 *mUnk_04;
-    /* 08 */ struct Unkov026_020dc350 *mUnk_08;
-};
-
-struct Unk020a4cdc_10 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 (*mUnk_20)(...);
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ u8 pad_38[0x8];
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ s32 (*mUnk_48)(...);
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ s32 (*mUnk_54)(...);
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ u8 pad_5c[0x14];
-    /* 70 */ s32 (*mUnk_70)(...);
-    /* 74 */ s32 (*mUnk_74)(...);
-    /* 78 */ u8 pad_78[0x4];
-    /* 7c */ s32 (*mUnk_7c)(...);
-    /* 80 */ s32 (*mUnk_80)(...);
-    /* 84 */ s32 (*mUnk_84)(...);
-    /* 88 */ s32 (*mUnk_88)(...);
-};
-
-void func_02045ea8(struct Unk0204537c *a0, s32 a1) {
-    struct Unk020b99f8_8 *v1;
-    struct Unk020b99f8_8 *v2;
-    struct Unk020b99f8_8 *v3;
-
-    if (a0->mUnk_894 != 0) {
+    if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
     }
-    v1 = (*(struct Unk020b99f4_3 *) &data_020b99f4).mUnk_04;
-    if (v1->mUnk_00->mUnk_30(v1) == 0 && data_020b974c.mUnk_28 != 0) {
-        v2 = (*(struct Unk020b99f4_3 *) &data_020b99f4).mUnk_04;
-        if (v2->mUnk_00->mUnk_34(v2) != 0) {
+    v1 = data_020b99f4.mUnk_04;
+    if (v1->vfunc_30() == 0 && data_020b974c.mUnk_28 != 0) {
+        v2 = data_020b99f4.mUnk_04;
+        if (v2->vfunc_34() != 0) {
             return;
         }
-        v3 = (*(struct Unk020b99f4_3 *) &data_020b99f4).mUnk_04;
-        v3->mUnk_00->mUnk_2c(v3);
+        v3 = data_020b99f4.mUnk_04;
+        v3->vfunc_2c();
         return;
     }
-    a0->mUnk_898 = 1;
-    func_02046c64((struct Unk02045bb4_2 *) a0);
+    mUnk_898 = 1;
+    func_02046c64();
 }
 
-void func_02045f44(struct Unk0204537c *a0) {
-    a0->mUnk_330 = func_0200e2a4(&a0->mUnk_334);
+void CCommuScene::func_02045f44() {
+    mUnk_330 = mUnk_334.func_0200e2a4();
 }
 
-void func_02045f5c(struct Unk0204537c *a0) {
+void CCommuScene::func_02045f5c() {
     s32 v1;
     Unkov026_020dc350 *v2;
-    struct Unk020b99f8_8 *v3;
-    struct Unk020b99f8_8 *v4;
+    UnkStruct_020422a4 *v3;
+    UnkStruct_020422a4 *v4;
 
-    v1 = func_0200e2a4(&a0->mUnk_334);
+    v1 = mUnk_334.func_0200e2a4();
     switch (v1) {
         default:
             if (v1 == 0x22) {
-                a0->mUnk_330 = v1;
+                mUnk_330 = v1;
             }
             break;
         case -3:
-            func_02046a30((struct Unk02046a30Z *) a0);
+            func_02046a30();
             break;
         case -4:
-            v2 = a0->mUnk_334.mUnk_04;
+            v2 = (Unkov026_020dc350 *) mUnk_334.mUnk_04;
             if (!v2) {
-                func_02046a30((struct Unk02046a30Z *) a0);
+                func_02046a30();
                 return;
             }
             data_020b874c.mUnk_20 = v2->mUnk_00->mUnk_70(v2);
-            func_0200e218(&a0->mUnk_334);
-            v3 = (*(struct Unk020b99f4_3 *) &data_020b99f4).mUnk_04;
-            v3->mUnk_00->mUnk_0c(v3);
-            v4 = (*(struct Unk020b99f4_3 *) &data_020b99f4).mUnk_04;
-            v4->mUnk_00->mUnk_18(v4);
+            mUnk_334.func_0200e218();
+            v3 = data_020b99f4.mUnk_04;
+            v3->vfunc_0c();
+            v4 = data_020b99f4.mUnk_04;
+            v4->vfunc_18();
             data_020b974c.mUnk_198 = 1;
-            func_02046b28((struct Unk02045bb4_2 *) a0);
+            func_02046b28();
             break;
     }
 }
@@ -268,8 +192,7 @@ struct Unk0204601cSrc {
     /* 20 */ u8 mUnk_20;
 };
 
-void func_0204601c(s32 a0) {
-    struct Unk0204537c *obj = (struct Unk0204537c *) a0;
+void CCommuScene::func_0204601c() {
     s32 v1 __attribute__((aligned(4)));
     u32 v3;
     s32 v4;
@@ -293,9 +216,9 @@ void func_0204601c(s32 a0) {
     Unkov026_020d20e0Z sp0;
     Unkov026_020d20e0Z sp27[14];
 
-    v1 = (s32) obj->mUnk_334.mUnk_04;
+    v1 = (s32) mUnk_334.mUnk_04;
     if (v1 == 0) {
-        func_02046a30((struct Unk02046a30Z *) a0);
+        func_02046a30();
         return;
     }
     u32 v2 = (s32) sp27;
@@ -329,19 +252,19 @@ void func_0204601c(s32 a0) {
         } while (v4 < v13->vfunc_28());
     }
     ((CCapturePichuSupportBigIcon *) v1)->CCapturePichuSupportBigIcon::func_v2((s32) sp27);
-    v14 = func_0200e2a4((&obj->mUnk_334));
+    v14 = mUnk_334.func_0200e2a4();
     switch (v14) {
         case -3:
             if (data_020b974c.mUnk_28 != 0) {
                 v15 = data_020b99f4.mUnk_04;
                 v15->vfunc_2c();
             }
-            func_02046a30((struct Unk02046a30Z *) a0);
+            func_02046a30();
             break;
         case -4:
-            v16 = (s32) obj->mUnk_334.mUnk_04;
+            v16 = (s32) mUnk_334.mUnk_04;
             if (v16 == 0) {
-                func_02046a30((struct Unk02046a30Z *) a0);
+                func_02046a30();
                 return;
             }
             func_ov026_020dc368(&sp0, (struct Unkov026_020dc368Z *) v16);
@@ -356,40 +279,40 @@ void func_0204601c(s32 a0) {
             func_0204b450();
             v21 = data_020b99f4.mUnk_04;
             if (v21->vfunc_20((s32) sp0.mUnk_21) != 0) {
-                func_0200e218((&obj->mUnk_334));
-                func_02046b28((struct Unk02045bb4_2 *) a0);
+                mUnk_334.func_0200e218();
+                func_02046b28();
                 return;
             }
             data_020b974c.mUnk_194 = 4;
-            func_020462dc((struct Unk0204537c *) a0);
+            func_020462dc();
             break;
     }
 }
 
-s32 func_0204625c(struct Unk0204537c *a0) {
+s32 CCommuScene::func_0204625c() {
     s32 v1;
 
-    v1 = func_0200e2a4(&a0->mUnk_334);
+    v1 = mUnk_334.func_0200e2a4();
     switch (v1) {
         default:
             return v1;
         case -3:
             return -3;
         case 0x20:
-            ((s32(*)(...)) func_020459d8)(a0);
-            a0->mUnk_330 = v1;
+            func_020459d8();
+            mUnk_330 = v1;
             data_020b974c.mUnk_194 = 0;
-            func_02045a3c((struct Unk02045bb4 *) a0, 5);
+            func_02045a3c(5);
             break;
         case 0x23:
-            a0->mUnk_898 = 0;
-            func_02046c64((struct Unk02045bb4_2 *) a0);
+            mUnk_898 = 0;
+            func_02046c64();
             break;
     }
     return -2;
 }
 
-s32 func_020462dc(struct Unk0204537c *a0) {
+s32 CCommuScene::func_020462dc() {
     s32 v1;
 
     switch (data_020b974c.mUnk_178) {
@@ -401,7 +324,7 @@ s32 func_020462dc(struct Unk0204537c *a0) {
         case 1:
             data_020b61b0.func_02022538(0, 0x1e, 1);
             ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
-            func_02045a3c((struct Unk02045bb4 *) a0, 9);
+            func_02045a3c(9);
             return 1;
         case 2:
             if (func_020463cc() != 0) {
@@ -411,10 +334,10 @@ s32 func_020462dc(struct Unk0204537c *a0) {
         case 3:
             data_020b61b0.func_02022538(0, 0x1e, 1);
             ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
-            func_02045a3c((struct Unk02045bb4 *) a0, 0xa);
+            func_02045a3c(0xa);
             return 1;
         case 4:
-            func_02045a3c((struct Unk02045bb4 *) a0, 0xb);
+            func_02045a3c(0xb);
             return 1;
     }
     return 0;
@@ -437,53 +360,53 @@ s32 func_020463cc(void) {
     return 0;
 }
 
-s32 func_02046444(struct Unk0204537c *a0, s32 a1) {
+s32 CCommuScene::func_02046444(s32 a1) {
     s32 v2;
     s32 v1;
 
-    v1 = a0->mUnk_89c;
+    v1 = mUnk_89c;
     v2 = -2;
     switch (v1) {
         case 0:
-            v2 = func_0204625c(a0);
+            v2 = func_0204625c();
             break;
         case 5:
-            func_02045f5c(a0);
+            func_02045f5c();
             break;
         case 7:
-            func_02046b28((struct Unk02045bb4_2 *) a0);
+            func_02046b28();
             break;
         case 6:
-            func_02045a74((struct Unk02045bb4 *) a0);
+            func_02045a74();
             break;
         case 3:
-            func_02045acc((struct Unk02045bb4 *) a0);
+            func_02045acc();
             break;
         case 1:
-            func_0204601c((s32) a0);
+            func_0204601c();
             break;
         case 8:
-            func_02045b08((struct Unk02045bb4 *) a0);
+            func_02045b08();
             break;
         case 0xb:
-            func_02045ea8(a0, a1);
+            func_02045ea8(a1);
             break;
         case 9:
-            func_02045bb4((struct Unk02045bb4Y *) a0, a1);
+            func_02045bb4(a1);
             break;
         case 0xa:
-            func_02045d2c((s32) a0, a1);
+            func_02045d2c(a1);
             break;
         case 2:
-            func_02045f44(a0);
+            func_02045f44();
             break;
     }
-    if (v1 == a0->mUnk_89c) {
-        a0->mUnk_8a0 = 1;
+    if (v1 == mUnk_89c) {
+        mUnk_8a0 = 1;
     }
     return v2;
 }
 
-void func_02046500(s32 a0, s32 a1) {
-    func_0200e370((struct Unk0200e018_3 *) (a0 + 0x334), a1);
+void CCommuScene::func_02046500(s32 a1) {
+    func_0200e370((struct Unk0200e018_3 *) &mUnk_334, a1);
 }

@@ -74,19 +74,6 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
 
 void CEnvEffectMorpthPrimTri::func_v19() {}
 
-struct Unk02029298B_4 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
 struct Unk0203cf24 {
     /* 000 */ u8 pad_00[0x10];
     /* 010 */ s32 mUnk_10;
@@ -97,7 +84,7 @@ struct Unk0203cf24 {
     /* 028 */ u8 pad_28[0x14];
     /* 03c */ s32 mUnk_3c;
     /* 040 */ u8 pad_40[0x68];
-    /* 0a8 */ struct Unk02029298B_4 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x28];
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

@@ -1087,17 +1087,6 @@ void func_02027cac(struct Unk02022d24Z *a0, s32 a1) {
     }
 }
 
-struct Unk02033cd0 {
-    /* 00 */ struct Unk020a3b78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk020a3b78 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 struct Unk02096d40 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 mUnk_02;

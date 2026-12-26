@@ -91,6 +91,3 @@ struct Unk0200e61cY {
     /* 4 */ struct Unk0200e61cZ **mUnk_04;
     /* 8 */ u32 mUnk_08;
 };
-
-void func_0204fea8(struct Unk0204fea8 *a0, s32 a1);
-void func_0204ff24(struct Unk0204f550 *a0, s32 a1);

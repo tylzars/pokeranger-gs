@@ -434,19 +434,6 @@ void CEnvEfParamPrim::func_v6() {
     a0->mUnk_20 = 0;
 }
 
-struct Unk02029298B_16 {
-    /* 00 */ Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
 struct Unk0202f7dc {
     /* 000 */ u8 pad_00[0x1c];
     /* 01c */ s32 mUnk_1c;
@@ -463,7 +450,7 @@ struct Unk0202f7dc {
     /* 098 */ u8 pad_98[0x8];
     /* 0a0 */ Unk020292c4B *mUnk_a0;
     /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B_16 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ Unk020293ecB mUnk_cc;
     /* 0e8 */ u8 pad_e8[0x3c];
     /* 124 */ s32 mUnk_124;
@@ -501,7 +488,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     struct Unk0202f7dcB *b1 = (struct Unk0202f7dcB *) a1;
     Unk02030ad0 *v1 __attribute__((aligned(4)));
     Unk020292c4B *v2;
-    struct Unk02029298B_16 *v3;
+    struct Unk02029298B *v3;
     Unk020293ecB *v4;
 
     v1 = b1->mUnk_10;

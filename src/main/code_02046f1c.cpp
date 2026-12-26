@@ -4,6 +4,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
+#include "main/code_02044f34.h"
 #include "main/code_02047974.h"
 #include "main/code_0204d88c.h"
 #include "ov026/code_020e08a0.h"
@@ -49,7 +50,7 @@ static inline u8 func_02046f1c_inline(Unk020b874c *a0, u8 a1) {
     return a0->mUnk_12c[a1].mUnk_0a;
 }
 
-void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
+void CCommuScene::func_02046f1c(CMultiPlayQuestResultScene *a1) {
     s32 n;
     s32 v1;
     s32 v2;
@@ -128,7 +129,7 @@ void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
             }
         }
     }
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0f8c(names);
+    a1->func_ov026_020e0f8c(names);
     for (; n < 8; n++) {
         scores.mUnk_00[n].mUnk_00 = -1;
         scores.mUnk_00[n].mUnk_04 = 0;
@@ -136,7 +137,7 @@ void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
     ((s32(*)(...)) func_ov026_020e1048)(a1, *(struct Unk02046f1cY *) &scores);
 }
 
-s32 func_02047264(s32 a0, s32 a1) {
+s32 CCommuScene::func_02047264(CMultiPlayTradeScene *a1) {
     UnkStruct_020422a4 *v1;
     s32 v2;
 
@@ -144,13 +145,13 @@ s32 func_02047264(s32 a0, s32 a1) {
         return 0;
     }
     v1 = data_020b99f4.mUnk_04;
-    if (((UnkStruct_020422a4 *) v1)->func_020449d8() != 0) {
+    if (v1->func_020449d8() != 0) {
         data_020b974c.mUnk_194 = 3;
         return 0;
     }
     v2 = v1->vfunc_44();
-    ((CMultiPlayTradeScene *) a1)->func_ov026_020e3774(v2, v1->vfunc_74());
-    ((CMultiPlayTradeScene *) a1)->func_ov026_020e5b24();
+    a1->func_ov026_020e3774(v2, v1->vfunc_74());
+    a1->func_ov026_020e5b24();
     return 1;
 }
 
@@ -160,7 +161,7 @@ struct Unk020472ecW {
 };
 
 // non-matching: pool, regs, order
-void func_020472ec(class CCommuScene *a0) {
+void CCommuScene::func_020472ec() {
     s32 v1;
     s32 v2;
     s32 v3;

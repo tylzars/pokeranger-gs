@@ -111,7 +111,7 @@ void CActorIcon::func_0204f3a8(s32 a1) {
             func_02050008(v4);
             break;
         case 6:
-            func_0204fea8((struct Unk0204fea8 *) this, v4);
+            func_0204fea8(v4);
             break;
         default:
             if (a1 >= 0x64 && a1 < 0xc8) {
@@ -186,7 +186,7 @@ void CActorIcon::func_v0(s32 a1) {
             func_02050084(a1);
             break;
         case 6:
-            func_0204ff24((struct Unk0204f550 *) this, a1);
+            func_0204ff24(a1);
             break;
         default:
             if (v4 >= 0x64 && v4 < 0xc8) {

@@ -37,7 +37,7 @@ struct UnkStruct_0205aec4 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ UnkStruct_020139a0 mUnk_10;
-    /* 50 */ u8 pad_50[0x4];
+    /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ CActor mUnk_58[3];
 };

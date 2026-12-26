@@ -18,6 +18,7 @@
 #include "main/code_020596a0.h"
 #include "g3_inlines.h"
 #include "main/code_02062d28.h"
+#include "ov002/code_0210b420.h"
 
 struct Unk020a20ec_23 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -42,23 +43,6 @@ struct Unk020a20ec_23 {
     /* 74 */ s32 mUnk_74;
 };
 
-struct Unkov002_0210b5bc_33 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x100];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x4];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov003_020e3874B_34 {
     /* 000 */ u8 pad_00[0x14];
     /* 014 */ s32 mUnk_14;
@@ -66,7 +50,7 @@ struct Unkov003_020e3874B_34 {
     /* 01c */ u8 pad_1c[0x6c];
     /* 088 */ struct Unk02058a20_22 *mUnk_88;
     /* 08c */ u8 pad_8c[0x84];
-    /* 110 */ struct Unkov002_0210b5bc_33 mUnk_110;
+    /* 110 */ struct Unkov002_0210b5bc mUnk_110;
     /* 244 */ u8 pad_244[0x4];
     /* 248 */ struct Unkov002_0210b698 *mUnk_248;
     /* 24c */ u8 pad_24c[0x8];
@@ -826,18 +810,7 @@ void func_0205b294(struct Unk0205b294 *a0, s32 a1) {
     } while (v2 < v1);
 }
 
-struct Unk0205b2d0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x44];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ CActor mUnk_58[1];
-};
-
 void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
-    struct Unk0205b2d0 *a0 = (struct Unk0205b2d0 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -849,16 +822,16 @@ void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
     s32 v9;
 
     v1 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_00 = v1;
-    v2 = a0->mUnk_04;
+    mUnk_08 = a2;
+    mUnk_00 = v1;
+    v2 = mUnk_04;
     v3 = 0;
     if (v2 > 0) {
-        v4 = a0->mUnk_58;
+        v4 = mUnk_58;
         do {
             v5 = v4;
-            v5->func_v5(1 << a0->mUnk_50, 0);
-            v2 = a0->mUnk_04;
+            v5->func_v5(1 << mUnk_50, 0);
+            v2 = mUnk_04;
             v3++;
             v4++;
         } while (v3 < v2);
@@ -867,10 +840,10 @@ void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
     if (v2 <= 0) {
         return;
     }
-    v7 = a0->mUnk_58;
+    v7 = mUnk_58;
     do {
         v8 = v7;
-        v8->func_v5(1 << v1 % 0xa + a0->mUnk_50, 0);
+        v8->func_v5(1 << v1 % 0xa + mUnk_50, 0);
         v9 = v1;
         v1 = v9 / 0xa;
         if (v1 == 0) {
@@ -878,7 +851,7 @@ void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
         }
         v6++;
         v7++;
-    } while (v6 < a0->mUnk_04);
+    } while (v6 < mUnk_04);
 }
 
 void func_0205b3b4(struct Unk0205b3b4 *a0, s32 a1) {

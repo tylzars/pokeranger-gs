@@ -363,34 +363,6 @@ void CEnvEffectAvalanche::func_v8(u32 a1) {
     mUnk_fc = mUnk_fc + 1;
 }
 
-struct Unk02029298B_8 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
-struct Unk020293ecB_6 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk020318ec {
     /* 000 */ u8 pad_00[0x10];
     /* 010 */ s32 mUnk_10;
@@ -406,34 +378,25 @@ struct Unk020318ec {
     /* 040 */ u8 pad_40[0x4];
     /* 044 */ s32 mUnk_44;
     /* 048 */ u8 pad_48[0x60];
-    /* 0a8 */ struct Unk02029298B_8 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_6 mUnk_cc;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ u8 pad_e8[0xe8];
     /* 1d0 */ u16 mUnk_1d0;
     /* 1d2 */ u8 pad_1d2[0xa];
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unk02031afcB *mUnk_1e0;
-    /* 1e4 */ struct Unk020318ecB_2 *mUnk_1e4;
-    /* 1e8 */ struct Unk02029298B_8 mUnk_1e8;
-    /* 20c */ struct Unk020293ecB_6 mUnk_20c;
-    /* 228 */ struct Unk02029298B_8 mUnk_228;
-    /* 24c */ struct Unk020293ecB_6 mUnk_24c;
+    /* 1e4 */ struct Unk020318ecB *mUnk_1e4;
+    /* 1e8 */ struct Unk02029298B mUnk_1e8;
+    /* 20c */ struct Unk020293ecB mUnk_20c;
+    /* 228 */ struct Unk02029298B mUnk_228;
+    /* 24c */ struct Unk020293ecB mUnk_24c;
     /* 268 */ u8 pad_268[0x4];
     /* 26c */ struct Unk020319ac *mUnk_26c;
 };
 
-struct Unk020318ecB_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-};
-
 void func_020318ec(struct Unk020318ec *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unk020318ecB_2 *v2;
+    struct Unk020318ecB *v2;
     s32 v3;
     s32 v4;
 
@@ -460,20 +423,8 @@ void func_020318ec(struct Unk020318ec *a0, s32 a1, s32 a2) {
     *(volatile s32 *) 0x4000440 = 1;
 }
 
-struct Unk020319ac_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-};
-
 void func_020319ac(struct Unk020318ec *a0) {
-    struct Unk020319ac_2 *v1 = (Unk020319ac_2 *) a0->mUnk_26c;
+    struct Unk020319ac *v1 = (Unk020319ac *) a0->mUnk_26c;
     s32 i __attribute__((aligned(4)));
 
     func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB *) &a0->mUnk_24c, 2);
@@ -501,20 +452,14 @@ void func_020319ac(struct Unk020318ec *a0) {
     G3_MtxMode(1);
 }
 
-struct Unk02031afcB_2 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-};
-
 typedef s32 (*FN)(...);
 
 void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
     struct Unk020318ec *a0 = (struct Unk020318ec *) this;
-    struct Unk02031afcB_2 *v1;
+    struct Unk02031afcB *v1;
     s32 v2;
 
-    v1 = (Unk02031afcB_2 *) (a0->mUnk_1e0);
+    v1 = (Unk02031afcB *) (a0->mUnk_1e0);
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = a0->mUnk_1d0;
         a0->mUnk_1e8.mUnk_18 = v2;

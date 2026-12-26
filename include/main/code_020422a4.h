@@ -360,7 +360,7 @@ public:
     virtual void vfunc_18();
     virtual void vfunc_1c();
     virtual s32 vfunc_20(s32 a);
-    virtual void vfunc_24();
+    virtual void vfunc_24(s32 a);
     virtual s32 vfunc_28();
     virtual s32 vfunc_2c();
     virtual s32 vfunc_30();

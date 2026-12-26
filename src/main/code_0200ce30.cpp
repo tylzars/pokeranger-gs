@@ -418,7 +418,7 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     func_0200da64(a1->mUnk_00, a1->mUnk_04, v3);
     data_020aa0c8.func_02000ff0(0);
-    mUnk_97f0 = (struct Unk0200de98B *) new CSceneManage();
+    mUnk_97f0 = new CSceneManage();
     func_02078624();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     data_020aa0c8.func_02000ff0(0);

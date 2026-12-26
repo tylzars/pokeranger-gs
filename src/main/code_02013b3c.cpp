@@ -46,6 +46,11 @@
 #include "ov002/code_020d6408_types.h"
 #include "g3_inlines.h"
 
+struct Unk0209cb44_7 {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02[1];
+};
+
 struct Unk02013b3c_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -58,11 +63,6 @@ struct Unk02013b3c_2 {
     /* 20 */ u8 pad_20[0x8];
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-};
-
-struct Unk0209cb44_7 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
 };
 
 static inline u16 StepAngle(struct Unk02013b3c_2 *a0, s32 flags) {
@@ -279,11 +279,11 @@ CLargeBmpMapBase::CLargeBmpMapBase() {
 }
 
 CLargeBmpMapBase::~CLargeBmpMapBase() {
-    func_02014748((struct Unk02013fc4_2 *) this);
+    func_02014748();
 }
 
 #pragma opt_propagation off
-void func_0201406c(struct Unk020141a8Y *a0, char *a1, s32 a2) {
+void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     s32 other;
     void *dest;
     s32 size;
@@ -326,107 +326,49 @@ void func_0201406c(struct Unk020141a8Y *a0, char *a1, s32 a2) {
         }
     }
     FS_CloseFile(&file);
-    func_020141a8((struct Unk020141a8 *) a0, dest, a2);
+    func_020141a8(dest, a2);
 }
 
 #pragma opt_propagation reset
 
-struct Unk02015534_2 {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u8 pad_72[0x42];
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[0x30];
-    /* e8 */ u16 mUnk_e8;
-    /* ea */ u16 mUnk_ea;
-    /* ec */ u16 mUnk_ec;
-    /* ee */ u16 mUnk_ee;
-};
-
-struct Unk02015bc4_2 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unk020141a8 {
-    /* 0000 */ u8 pad_00[0xc];
-    /* 000c */ u8 mUnk_0c[0x4];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ u8 pad_14[0x4];
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ u8 pad_1c[0x20];
-    /* 003c */ struct Unk02014944 *mUnk_3c;
-    /* 0040 */ s32 mUnk_40;
-    /* 0044 */ s32 mUnk_44;
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ u16 mUnk_54;
-    /* 0056 */ u16 mUnk_56;
-    /* 0058 */ struct Unk02015534_2 mUnk_58;
-    /* 0148 */ struct Unk02015bc4_2 mUnk_148;
-    /* 0174 */ u8 pad_174[0xfb4];
-    /* 1128 */ s32 mUnk_1128;
-    /* 112c */ s32 mUnk_112c;
-    /* 1130 */ u8 pad_1130[0x10];
-    /* 1140 */ s32 mUnk_1140;
-    /* 1144 */ s32 mUnk_1144;
-    /* 1148 */ s32 mUnk_1148;
-    /* 114c */ s32 mUnk_114c;
-    /* 1150 */ u8 pad_1150[0x8];
-    /* 1158 */ s32 mUnk_1158;
-    /* 115c */ s32 mUnk_115c;
-    /* 1160 */ s32 mUnk_1160;
-    /* 1164 */ s32 mUnk_1164;
-    /* 1168 */ s32 mUnk_1168;
-    /* 116c */ s32 mUnk_116c;
-    /* 1170 */ s32 mUnk_1170;
-    /* 1174 */ s32 mUnk_1174;
-    /* 1178 */ s32 mUnk_1178;
-};
-
-void func_020141a8(struct Unk020141a8 *a0, void *a1, s32 a2) {
+void CLargeBmpMapBase::func_020141a8(void *a1, s32 a2) {
     u32 v2;
 
-    a0->mUnk_1178 = a2;
-    func_02015534((struct Unk02015534 *) &a0->mUnk_58, a2);
-    struct Unk02015bc4_2 *v1 = &a0->mUnk_148;
+    mUnk_1178 = a2;
+    mUnk_58.func_02015534(a2);
+    CLargeBmpMapLayerObjects *v1 = mUnk_148;
     v2 = 0;
     for (; v2 < 4; v2++) {
-        func_02015bc4((struct Unk02015bc4 *) v1, a2);
+        v1->func_02015bc4(a2);
         v1++;
     }
     if (a2 != 0) {
-        a0->mUnk_40 = (s32) func_02001180(0x30);
-        a0->mUnk_44 = (s32) func_02001180(0x30);
-        a0->mUnk_48 = 0xc;
-        a0->mUnk_4c = 0xc;
-        a0->mUnk_50 = 0x180;
-        a0->mUnk_52 = 0x180;
-        a0->mUnk_54 = 0x18;
-        a0->mUnk_56 = 0x18;
+        mUnk_40 = (u8 **) func_02001180(0x30);
+        mUnk_44 = (u8 **) func_02001180(0x30);
+        mUnk_48 = 0xc;
+        mUnk_4c = 0xc;
+        mUnk_50 = 0x180;
+        mUnk_52 = 0x180;
+        mUnk_54 = 0x18;
+        mUnk_56 = 0x18;
     } else {
-        a0->mUnk_40 = (s32) func_02001180(0x30);
-        a0->mUnk_44 = (s32) func_02001180(0x28);
-        a0->mUnk_48 = 0xc;
-        a0->mUnk_4c = 0xa;
-        a0->mUnk_50 = 0x180;
-        a0->mUnk_52 = 0x140;
-        a0->mUnk_54 = 0x18;
-        a0->mUnk_56 = 0x14;
+        mUnk_40 = (u8 **) func_02001180(0x30);
+        mUnk_44 = (u8 **) func_02001180(0x28);
+        mUnk_48 = 0xc;
+        mUnk_4c = 0xa;
+        mUnk_50 = 0x180;
+        mUnk_52 = 0x140;
+        mUnk_54 = 0x18;
+        mUnk_56 = 0x14;
     }
-    a0->mUnk_116c = (s32) a1;
-    a0->mUnk_1170 = (s32) func_020010ec(func_02015f20((struct Unk02015f20Z *) a0, 0), 4);
-    func_02015f6c((struct Unk02015f6cZ *) a0, 0, (void *) a0->mUnk_1170);
-    func_020142d0((struct Unk020141a8Y *) a0, (struct Unk0201461cZ *) a0->mUnk_1170, a2);
-    a0->mUnk_1174 = 1;
+    mUnk_116c = a1;
+    mUnk_1170 = (void *) func_020010ec(func_02015f20(0), 4);
+    func_02015f6c(0, mUnk_1170);
+    func_020142d0((struct Unk020d6408D *) mUnk_1170, a2);
+    mUnk_1174 = 1;
 }
 
-void func_020142d0(struct Unk020141a8Y *a0, struct Unk0201461cZ *a1, s32 a2) {
+void CLargeBmpMapBase::func_020142d0(struct Unk020d6408D *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -445,114 +387,112 @@ void func_020142d0(struct Unk020141a8Y *a0, struct Unk0201461cZ *a1, s32 a2) {
     s32 v20;
     s32 v21;
 
-    for (v1 = 0; v1 < a0->mUnk_48; v1++) {
-        a0->mUnk_40[v1] = 0;
+    for (v1 = 0; v1 < mUnk_48; v1++) {
+        mUnk_40[v1] = 0;
     }
-    for (v2 = 0; v2 < a0->mUnk_4c; v2++) {
-        a0->mUnk_44[v2] = 0;
+    for (v2 = 0; v2 < mUnk_4c; v2++) {
+        mUnk_44[v2] = 0;
     }
-    a0->mUnk_3c = a1;
+    mUnk_3c = a1;
     v3 = 0;
-    a0->mUnk_1148 = v3;
-    a0->mUnk_114c = v3;
+    mUnk_1148 = v3;
+    mUnk_114c = v3;
     do {
-        a0->mUnk_10fc[v3] = 0;
+        mUnk_10fc[v3] = 0;
         v3++;
     } while (v3 < 5);
-    v5 = a0->mUnk_3c->mUnk_08[0];
+    v5 = mUnk_3c->mUnk_08[0];
     switch (v5) {
         default:
             if (v5 == 4) {
-                a0->mUnk_1148 = a0->mUnk_50 * a0->mUnk_52 + a0->mUnk_1148;
+                mUnk_1148 = mUnk_50 * mUnk_52 + mUnk_1148;
             }
             break;
         case 3:
-            v6 = a0->mUnk_50 * a0->mUnk_52;
-            a0->mUnk_1148 += v6 / 2;
+            v6 = mUnk_50 * mUnk_52;
+            mUnk_1148 += v6 / 2;
             break;
         case 2:
-            v7 = a0->mUnk_50 * a0->mUnk_52;
-            a0->mUnk_1148 += v7 / 4;
+            v7 = mUnk_50 * mUnk_52;
+            mUnk_1148 += v7 / 4;
             break;
     }
     v8 = 0;
     v10 = 1;
     do {
-        if (a0->mUnk_3c->mUnk_08[v10] != 0) {
+        if (mUnk_3c->mUnk_08[v10] != 0) {
             v8 = 1;
             break;
         }
         v10++;
     } while (v10 < 5);
     if (v8 != 0) {
-        a0->mUnk_1148 += 0x14000;
+        mUnk_1148 += 0x14000;
     }
     v11 = 0;
     do {
-        v14 = a0->mUnk_3c->mUnk_08[v11];
+        v14 = mUnk_3c->mUnk_08[v11];
         switch (v14) {
             default:
                 if (v14 == 4) {
-                    a0->mUnk_114c += 0x200;
+                    mUnk_114c += 0x200;
                 }
                 break;
             case 3:
-                a0->mUnk_114c += a0->mUnk_3c->mUnk_0e[v11] << 5;
+                mUnk_114c += mUnk_3c->mUnk_0e[v11] << 5;
                 break;
             case 2:
-                a0->mUnk_114c += 0x20;
+                mUnk_114c += 0x20;
                 break;
         }
         v11++;
     } while (v11 < 5);
-    a0->mUnk_10f8 = (u8 *) func_020010ec(a0->mUnk_3c->mUnk_04 * (a0->mUnk_48 + a0->mUnk_4c), 4);
-    for (v15 = 0; v15 < a0->mUnk_48; v15++) {
-        a0->mUnk_40[v15] = a0->mUnk_3c->mUnk_04 * v15 + a0->mUnk_10f8;
+    mUnk_10f8 = (u8 *) func_020010ec(mUnk_3c->mUnk_04 * (mUnk_48 + mUnk_4c), 4);
+    for (v15 = 0; v15 < mUnk_48; v15++) {
+        mUnk_40[v15] = mUnk_3c->mUnk_04 * v15 + mUnk_10f8;
     }
-    v16 = a0->mUnk_4c;
+    v16 = mUnk_4c;
     for (v17 = 0; v17 < v16; v17++) {
-        a0->mUnk_44[v17] = a0->mUnk_3c->mUnk_04 * (v16 + v17) + a0->mUnk_10f8;
-        v16 = a0->mUnk_4c;
+        mUnk_44[v17] = mUnk_3c->mUnk_04 * (v16 + v17) + mUnk_10f8;
+        v16 = mUnk_4c;
     }
-    v18 = a0->mUnk_3c->mUnk_00 + 0xf;
-    a0->mUnk_1110 = v18 / 0x10;
-    v19 = a0->mUnk_3c->mUnk_02 + 0xf;
-    a0->mUnk_1114 = v19 / 0x10;
-    v20 = a0->mUnk_3c->mUnk_00 + 0x1f;
-    a0->mUnk_1118 = v20 / 0x20;
-    v21 = a0->mUnk_3c->mUnk_02 + 0x1f;
-    a0->mUnk_111c = v21 / 0x20;
-    if (a0->mUnk_3c->mUnk_08[0] == 3) {
-        a0->mUnk_1134 = 8;
-        a0->mUnk_1138 = (u32) a0->mUnk_3c->mUnk_00 >> 1;
-        a0->mUnk_113c = (u32) a0->mUnk_50 >> 1;
+    v18 = mUnk_3c->mUnk_00 + 0xf;
+    mUnk_1110 = v18 / 0x10;
+    v19 = mUnk_3c->mUnk_02 + 0xf;
+    mUnk_1114 = v19 / 0x10;
+    v20 = mUnk_3c->mUnk_00 + 0x1f;
+    mUnk_1118 = v20 / 0x20;
+    v21 = mUnk_3c->mUnk_02 + 0x1f;
+    mUnk_111c = v21 / 0x20;
+    if (mUnk_3c->mUnk_08[0] == 3) {
+        mUnk_1134 = 8;
+        mUnk_1138 = (u32) mUnk_3c->mUnk_00 >> 1;
+        mUnk_113c = (u32) mUnk_50 >> 1;
     } else {
-        a0->mUnk_1134 = 0x10;
-        a0->mUnk_1138 = a0->mUnk_3c->mUnk_00;
-        a0->mUnk_113c = a0->mUnk_50;
+        mUnk_1134 = 0x10;
+        mUnk_1138 = mUnk_3c->mUnk_00;
+        mUnk_113c = mUnk_50;
     }
-    a0->mUnk_1120 = 0;
-    a0->mUnk_1124 = 0;
-    a0->mUnk_1128 = 0;
-    a0->mUnk_112c = 0;
-    a0->mUnk_1130 = 0;
+    mUnk_1120 = 0;
+    mUnk_1124 = 0;
+    mUnk_1128 = 0;
+    mUnk_112c = 0;
+    mUnk_1130 = 0;
 }
 
 void CLargeBmpMapBase::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk020141a8Y *v6;
     char b4[32];
 
-    v6 = (struct Unk020141a8Y *) this;
     OS_SPrintf(b4, "%c%03d_%02d", a1 + 0x6d, a2, a3);
-    func_0201406c(v6, b4, a6);
-    v6->mUnk_1158 = data_020a9800(v6->mUnk_1148, 0, 0);
-    v3 = data_020a9808(v6->mUnk_114c, 0, 0);
-    v6->mUnk_115c = v3;
-    v6->mUnk_1140 = (u16) v6->mUnk_1158 << 3;
-    v6->mUnk_1144 = (u16) v3 << 3;
+    func_0201406c(b4, a6);
+    mUnk_1158 = data_020a9800(mUnk_1148, 0, 0);
+    v3 = data_020a9808(mUnk_114c, 0, 0);
+    mUnk_115c = v3;
+    mUnk_1140 = (u16) mUnk_1158 << 3;
+    mUnk_1144 = (u16) v3 << 3;
     if (a4 < 0x80) {
         a4 = 0x80;
     } else {
@@ -571,82 +511,14 @@ void CLargeBmpMapBase::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
     }
     func_0201489c(0, 0x1f);
     func_02014944(a4, a5);
-    v6->mUnk_1160 = a1;
-    v6->mUnk_1164 = a2;
-    v6->mUnk_1168 = a3;
+    mUnk_1160 = a1;
+    mUnk_1164 = a2;
+    mUnk_1168 = a3;
 }
 
-struct Unk02002330_4 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
-struct Unk02002190B_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x58];
-};
-
-struct Unk02002190_3 {
-    /* 0000 */ u8 pad_00[0x3fc];
-    /* 03fc */ u16 mUnk_3fc;
-    /* 03fe */ u16 mUnk_3fe;
-    /* 0400 */ struct Unk02002190B_3 mUnk_400;
-    /* 0460 */ u8 pad_460[0x5fa0];
-    /* 6400 */ struct Unk02002190B_3 mUnk_6400;
-};
-
-struct Unk020aa2d4_3 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330_4 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_3 mUnk_26c;
-};
-
-struct Unk020154ec_3 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ u8 pad_04[0x68];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x44];
-    /* b4 */ s32 mUnk_b4;
-};
-
-struct Unk02014748_2 {
-    /* 00 */ u8 pad_00[0x2c];
-};
-
-struct Unk02013fc4_2 {
-    /* 0000 */ struct Unk020a1e78 *mUnk_00;
-    /* 0004 */ u8 pad_04[0x20];
-    /* 0024 */ u8 mUnk_24[0x18];
-    /* 003c */ s32 mUnk_3c;
-    /* 0040 */ s32 mUnk_40;
-    /* 0044 */ s32 mUnk_44;
-    /* 0048 */ u8 pad_48[0x10];
-    /* 0058 */ struct Unk020154ec_3 mUnk_58;
-    /* 0110 */ u8 pad_110[0x38];
-    /* 0148 */ struct Unk02014748_2 mUnk_148;
-    /* 0174 */ u8 pad_174[0xf84];
-    /* 10f8 */ s32 mUnk_10f8;
-    /* 10fc */ u8 pad_10fc[0x4c];
-    /* 1148 */ s32 mUnk_1148;
-    /* 114c */ s32 mUnk_114c;
-    /* 1150 */ u8 pad_1150[0x8];
-    /* 1158 */ s32 mUnk_1158;
-    /* 115c */ s32 mUnk_115c;
-    /* 1160 */ u8 pad_1160[0xc];
-    /* 116c */ s32 mUnk_116c;
-    /* 1170 */ s32 mUnk_1170;
-};
-
-void func_02014748(struct Unk02013fc4_2 *a0) {
+void CLargeBmpMapBase::func_02014748() {
     u32 v9;
-    struct Unk02014748_2 *v8;
+    CLargeBmpMapLayerObjects *v8;
     s32 v7;
     s32 v6;
     s32 v5;
@@ -655,115 +527,83 @@ void func_02014748(struct Unk02013fc4_2 *a0) {
     s32 v2;
     s32 v1;
 
-    a0->mUnk_3c = 0;
-    func_02002150((struct Unk02002150Z *) a0->mUnk_24);
-    v1 = a0->mUnk_10f8;
+    mUnk_3c = 0;
+    func_02002150((struct Unk02002150Z *) &mUnk_24);
+    v1 = (s32) mUnk_10f8;
     if (v1 != 0) {
         func_02001124((void *) v1);
-        a0->mUnk_10f8 = 0;
+        mUnk_10f8 = 0;
     }
-    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_3 **) &data_020aa2d4)))->func_02002330(2);
-    a0->mUnk_1148 = 0;
-    a0->mUnk_114c = 0;
-    v2 = a0->mUnk_1158;
+    data_020aa2d4->func_02002330(2);
+    mUnk_1148 = 0;
+    mUnk_114c = 0;
+    v2 = mUnk_1158;
     if (v2 != -1) {
         data_020a9804(v2);
     }
-    v3 = a0->mUnk_115c;
+    v3 = mUnk_115c;
     if (v3 != -1) {
         (*(s32(**)(...)) & data_020a980c)(v3);
     }
-    a0->mUnk_1158 = -1;
-    a0->mUnk_115c = -1;
-    v4 = a0->mUnk_116c;
+    mUnk_1158 = -1;
+    mUnk_115c = -1;
+    v4 = (s32) mUnk_116c;
     if (v4 != 0) {
         func_02001124((void *) v4);
-        a0->mUnk_116c = 0;
+        mUnk_116c = 0;
     }
-    v5 = a0->mUnk_1170;
+    v5 = (s32) mUnk_1170;
     if (v5 != 0) {
         func_02001124((void *) v5);
-        a0->mUnk_1170 = 0;
+        mUnk_1170 = 0;
     }
-    v6 = a0->mUnk_40;
+    v6 = (s32) mUnk_40;
     if (v6 != 0) {
         func_020011b4((void *) v6);
-        a0->mUnk_40 = 0;
+        mUnk_40 = 0;
     }
-    v7 = a0->mUnk_44;
+    v7 = (s32) mUnk_44;
     if (v7 != 0) {
         func_020011b4((void *) v7);
-        a0->mUnk_44 = 0;
+        mUnk_44 = 0;
     }
-    v8 = &a0->mUnk_148;
+    v8 = mUnk_148;
     v9 = 0;
     do {
-        func_02015be4((CLargeBmpMapLayerObjects *) v8);
+        v8->func_02015be4();
         v9++;
         v8++;
     } while (v9 < 4);
-    func_020155d8((struct Unk020154ec *) &a0->mUnk_58);
+    mUnk_58.func_020155d8();
 }
 
-void func_02014890(struct CLargeBmpMapBase *a0) {
-    func_02014748((struct Unk02013fc4_2 *) a0);
+void CLargeBmpMapBase::func_02014890() {
+    func_02014748();
 }
 
-void func_0201489c(struct CLargeBmpMapBase *a0, s32 a1, s32 a2) {
+void CLargeBmpMapBase::func_0201489c(s32 a1, s32 a2) {
     s32 v1;
     s32 i;
 
-    func_0201582c((struct Unk0201582c *) &a0->mUnk_58, a0->mUnk_1140, a0->mUnk_1144,
-                  ((struct Unk0201489cB *) a0->mUnk_3c)->mUnk_08[0], a1, a2,
-                  ((struct Unk0201489cB *) a0->mUnk_3c)->mUnk_08[4] != 0);
+    mUnk_58.func_0201582c(mUnk_1140, mUnk_1144, mUnk_3c->mUnk_08[0], a1, a2, mUnk_3c->mUnk_08[4] != 0);
     v1 = 0;
     for (i = 0; i < 4; i++) {
-        struct Unk0201489cB *v2 = (struct Unk0201489cB *) a0->mUnk_3c;
+        struct Unk020d6408D *v2 = mUnk_3c;
 
         if (v2->mUnk_08[i] == 4) {
             v1 += 0x200;
         } else {
             v1 += v2->mUnk_0e[i] << 5;
         }
-        a0->mUnk_148[i].mUnk_18 = v2->mUnk_08[i + 1];
-        a0->mUnk_148[i].mUnk_20 = a0->mUnk_1144 + v1;
-        a0->mUnk_148[i].mUnk_1c = 5;
-        a0->mUnk_148[i].mUnk_1d = 0x1f;
+        mUnk_148[i].mUnk_18 = v2->mUnk_08[i + 1];
+        mUnk_148[i].mUnk_20 = mUnk_1144 + v1;
+        mUnk_148[i].mUnk_1c = 5;
+        mUnk_148[i].mUnk_1d = 0x1f;
     }
 }
 
-struct Unk02014944Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unk02014944Y {
-    /* 0000 */ s32 pad_00[3];
-    /* 000c */ u8 mUnk_0c[0x4];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 pad_14[1];
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 pad_1c[8];
-    /* 003c */ struct Unk02014944Z *mUnk_3c;
-    /* 0040 */ s32 pad_40[3];
-    /* 004c */ s32 mUnk_4c;
-    /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ s32 pad_54[1077];
-    /* 1128 */ s32 mUnk_1128;
-    /* 112c */ s32 mUnk_112c;
-    /* 1130 */ s32 pad_1130[5];
-    /* 1144 */ s32 mUnk_1144;
-    /* 1148 */ s32 pad_1148[1];
-    /* 114c */ s32 mUnk_114c;
-    /* 1150 */ s32 pad_1150[7];
-    /* 116c */ s32 mUnk_116c;
-};
-
-typedef s32 (*FN)(...);
-
-void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
-    struct Unk02014944Z *v1;
+void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
+    struct Unk020d6408D *v1;
     s32 v2;
     s32 v3;
     s32 v6;
@@ -774,10 +614,10 @@ void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
     s32 v9;
     s32 v10;
 
-    v1 = a0->mUnk_3c;
+    v1 = mUnk_3c;
     v2 = v1->mUnk_00;
-    v3 = a1 - ((u32) a0->mUnk_50 >> 1);
-    v4 = a2 - ((u32) a0->mUnk_52 >> 1);
+    v3 = a1 - ((u32) mUnk_50 >> 1);
+    v4 = a2 - ((u32) mUnk_52 >> 1);
     if (v3 <= v2) {
         if (v3 < 0) {
             v3 = 0;
@@ -793,18 +633,18 @@ void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
         v5 = v4;
     }
     v7 = v5 / 0x20;
-    for (v8 = 0; v8 < a0->mUnk_4c; v8++) {
-        ((CLargeBmpMapBase *) a0)->func_02015258(v6, v7 + v8, 1);
+    for (v8 = 0; v8 < mUnk_4c; v8++) {
+        func_02015258(v6, v7 + v8, 1);
     }
-    a0->mUnk_1128 = v6 * 0x20;
-    a0->mUnk_112c = v7 * 0x20;
-    if (a0->mUnk_116c != 0) {
-        v9 = func_02015f20((struct Unk02015f20Z *) a0, 1);
+    mUnk_1128 = v6 * 0x20;
+    mUnk_112c = v7 * 0x20;
+    if (mUnk_116c != 0) {
+        v9 = func_02015f20(1);
         v10 = (s32) func_020010ec(v9, -4);
-        func_02015f6c((struct Unk02015f6cZ *) a0, 1, (void *) v10);
+        func_02015f6c(1, (void *) v10);
         DC_StoreRange((const void *) v10, v9);
         func_02076358();
-        func_0207638c((const void *) (v10 + 0x10), a0->mUnk_1144, a0->mUnk_114c);
+        func_0207638c((const void *) (v10 + 0x10), mUnk_1144, mUnk_114c);
         func_020763f8();
         if (v10 == 0) {
             return;
@@ -812,12 +652,12 @@ void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
         func_02001124((void *) v10);
         return;
     }
-    data_020aa2d4->func_v0(a0->mUnk_0c, 0x2000001, 0, 0);
-    DC_StoreRange((const void *) a0->mUnk_18, a0->mUnk_10);
+    data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
+    DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
     func_02076358();
-    func_0207638c((const void *) (a0->mUnk_18 + 0x10), a0->mUnk_1144, a0->mUnk_114c);
+    func_0207638c((const void *) ((u8 *) mUnk_0c.mUnk_0c + 0x10), mUnk_1144, mUnk_114c);
     func_020763f8();
-    func_02002150((struct Unk02002150Z *) a0->mUnk_0c);
+    func_02002150((struct Unk02002150Z *) &mUnk_0c);
 }
 
 static inline s32 func_02014adc_clamp(s32 v, s32 max) {
@@ -830,75 +670,73 @@ static inline s32 func_02014adc_clamp(s32 v, s32 max) {
     return v;
 }
 
-void func_02014adc(CLargeBmpMapBase *a0, s32 a1, s32 a2) {
-    a0->mUnk_1120 = func_02014adc_clamp(a1, a0->mUnk_3c->mUnk_00);
-    a0->mUnk_1124 = func_02014adc_clamp(a2, a0->mUnk_3c->mUnk_02);
+void CLargeBmpMapBase::func_02014adc(s32 a1, s32 a2) {
+    mUnk_1120 = func_02014adc_clamp(a1, mUnk_3c->mUnk_00);
+    mUnk_1124 = func_02014adc_clamp(a2, mUnk_3c->mUnk_02);
     s32 i;
     s32 k;
-    if (++a0->mUnk_1130 & 1) {
+    if (++mUnk_1130 & 1) {
         s32 edge;
         s32 d;
         s32 i;
         s32 j;
-        d = a0->mUnk_1120 - a0->mUnk_1128;
+        d = mUnk_1120 - mUnk_1128;
         func_02003228(d);
         edge = -1;
         if (d >= 0x20) {
             d = d / 0x20 << 5;
-            edge = a0->mUnk_1128 + a0->mUnk_50;
-            a0->mUnk_1128 += d;
+            edge = mUnk_1128 + mUnk_50;
+            mUnk_1128 += d;
             for (i = 0; (u32) i < 0xa0; i++) {
-                if ((a0->mUnk_10fc[i >> 5] & (1 << (i & 31))) && a0->mUnk_1f8[i].mUnk_08 < a0->mUnk_1128) {
-                    a0->mUnk_10fc[i >> 5] &= ~(1 << (i & 31));
+                if ((mUnk_10fc[i >> 5] & (1 << (i & 31))) && mUnk_1f8[i].mUnk_08 < mUnk_1128) {
+                    mUnk_10fc[i >> 5] &= ~(1 << (i & 31));
                 }
             }
         } else if (d <= edge - 0x1f) {
-            edge = a0->mUnk_1128 - (-d / 0x20 << 5);
-            a0->mUnk_1128 = edge;
+            edge = mUnk_1128 - (-d / 0x20 << 5);
+            mUnk_1128 = edge;
             for (j = 0; (u32) j < 0xa0; j++) {
-                if ((a0->mUnk_10fc[j >> 5] & (1 << (j & 31))) &&
-                    a0->mUnk_1f8[j].mUnk_08 >= a0->mUnk_1128 + a0->mUnk_50) {
-                    a0->mUnk_10fc[j >> 5] &= ~(1 << (j & 31));
+                if ((mUnk_10fc[j >> 5] & (1 << (j & 31))) && mUnk_1f8[j].mUnk_08 >= mUnk_1128 + mUnk_50) {
+                    mUnk_10fc[j >> 5] &= ~(1 << (j & 31));
                 }
             }
         }
         if (edge < 0) {
             return;
         }
-        if (edge >= a0->mUnk_3c->mUnk_00) {
+        if (edge >= mUnk_3c->mUnk_00) {
             return;
         }
-        func_02015308((struct Unk02015308 *) a0, edge / 0x20, a0->mUnk_112c / 0x20, 0);
+        func_02015308(edge / 0x20, mUnk_112c / 0x20, 0);
     } else {
         s32 edge;
         s32 d;
-        d = a0->mUnk_1124 - a0->mUnk_112c;
+        d = mUnk_1124 - mUnk_112c;
         edge = -1;
         if (d >= 0x20) {
-            edge = a0->mUnk_112c + a0->mUnk_52;
-            a0->mUnk_112c += d / 0x20 << 5;
+            edge = mUnk_112c + mUnk_52;
+            mUnk_112c += d / 0x20 << 5;
             for (k = 0; (u32) k < 0xa0; k++) {
-                if ((a0->mUnk_10fc[k >> 5] & (1 << (k & 31))) && a0->mUnk_1f8[k].mUnk_0a < a0->mUnk_112c) {
-                    a0->mUnk_10fc[k >> 5] &= ~(1 << (k & 31));
+                if ((mUnk_10fc[k >> 5] & (1 << (k & 31))) && mUnk_1f8[k].mUnk_0a < mUnk_112c) {
+                    mUnk_10fc[k >> 5] &= ~(1 << (k & 31));
                 }
             }
         } else if (d <= edge - 0x1f) {
-            edge = a0->mUnk_112c - (-d / 0x20 << 5);
-            a0->mUnk_112c = edge;
+            edge = mUnk_112c - (-d / 0x20 << 5);
+            mUnk_112c = edge;
             for (i = 0; (u32) i < 0xa0; i++) {
-                if ((a0->mUnk_10fc[i >> 5] & (1 << (i & 31))) &&
-                    a0->mUnk_1f8[i].mUnk_0a >= a0->mUnk_112c + a0->mUnk_52) {
-                    a0->mUnk_10fc[i >> 5] &= ~(1 << (i & 31));
+                if ((mUnk_10fc[i >> 5] & (1 << (i & 31))) && mUnk_1f8[i].mUnk_0a >= mUnk_112c + mUnk_52) {
+                    mUnk_10fc[i >> 5] &= ~(1 << (i & 31));
                 }
             }
         }
         if (edge < 0) {
             return;
         }
-        if (edge >= a0->mUnk_3c->mUnk_02) {
+        if (edge >= mUnk_3c->mUnk_02) {
             return;
         }
-        a0->func_02015258(a0->mUnk_1128 / 0x20, edge / 0x20, 0);
+        func_02015258(mUnk_1128 / 0x20, edge / 0x20, 0);
     }
 }
 
@@ -913,7 +751,7 @@ s32 CLargeBmpMapBase::func_v2(s32 a1, struct Unk020291bcB *a2) {
     for (v3 = 0; (u32) v3 < 0xa0; v3++) {
         if ((mUnk_10fc[v3 >> 5] & (1 << (v3 & 0x1f))) != 0) {
             v5 = mUnk_1f8[v3].mUnk_14;
-            func_02015be8((struct Unk02015be8 *) &mUnk_148[v5], v2, v5);
+            mUnk_148[v5].func_02015be8(v2, v5);
         }
         v2++;
     }
@@ -925,52 +763,29 @@ s32 CLargeBmpMapBase::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return mUnk_1150;
 }
 
-struct Unk02014f40D {
-    /* 00 */ struct Unk02014f40G *mUnk_00;
-    /* 04 */ u8 pad_04[0x28];
-};
-
-struct Unk02014f40 {
-    /* 000 */ u8 pad_00[0x58];
-    /* 058 */ struct Unk02014f40F *mUnk_58;
-    /* 05c */ u8 pad_5c[0xec];
-    /* 148 */ struct Unk02014f40D mUnk_148;
-};
-
-struct Unk02014f40F {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unk02014f40G {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 void CLargeBmpMapBase::func_v3(IDrawableListener *a1) {
-    struct Unk02014f40 *a0 = (struct Unk02014f40 *) this;
-    struct Unk02014f40F **v1;
+    CDrawable *v1;
     u32 v3;
-    struct Unk02014f40D *v4;
+    CDrawable *v4;
 
-    v1 = &a0->mUnk_58;
-    ((UnkVirtuals *) v1)->func_v3(a1);
-    struct Unk02014f40D *v2 = &a0->mUnk_148;
+    v1 = &mUnk_58;
+    v1->func_v3(a1);
+    CLargeBmpMapLayerObjects *v2 = mUnk_148;
     v3 = 0;
     do {
         v4 = v2;
-        ((UnkVirtuals *) v4)->func_v3(a1);
+        v4->func_v3(a1);
         v3++;
         v2++;
     } while (v3 < 4);
-    func_02014fac((struct CLargeBmpMapBase *) a0);
+    func_02014fac();
     if (!a1) {
         return;
     }
-    ((IDrawableListener *) a1)->func_v0();
+    a1->func_v0();
 }
 
-void func_02014fac(struct CLargeBmpMapBase *a0) {}
+void CLargeBmpMapBase::func_02014fac() {}
 
 struct Unk02014fb0 {
     union {
@@ -983,21 +798,20 @@ struct Unk02014fb0 {
     /* 10 */ u8 mUnk_10[1];
 };
 
-void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    CLargeBmpMapBase *v1 = (CLargeBmpMapBase *) a0;
+void CLargeBmpMapBase::func_02014fb0(s32 a1, s32 a2, u8 **a3, s32 a4) {
     struct Unk02014fb0 **chunk = (struct Unk02014fb0 **) a3;
-    s32 col = a1 % v1->mUnk_48;
-    s32 row = a2 % v1->mUnk_4c;
+    s32 col = a1 % mUnk_48;
+    s32 row = a2 % mUnk_4c;
 
-    u32 id = a2 * v1->mUnk_1118 + a1 + 2 + 0x2000000;
-    if (!v1->mUnk_116c) {
+    u32 id = a2 * mUnk_1118 + a1 + 2 + 0x2000000;
+    if (!mUnk_116c) {
         return;
     }
-    func_02015f6c((struct Unk02015f6cZ *) v1, id & 0xffffff, *chunk);
+    func_02015f6c(id & 0xffffff, *chunk);
     u32 flags = (*chunk)->mUnk_00;
     u8 *data = (*chunk)->mUnk_10;
     struct Unk02014fb0 *head = *chunk;
-    s32 size = v1->mUnk_3c->mUnk_08 == 3 ? 0x80 : 0x100;
+    s32 size = mUnk_3c->mUnk_08[0] == 3 ? 0x80 : 0x100;
     for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << i)) {
             data += size;
@@ -1007,8 +821,8 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << (i + 4))) {
             s32 slot = -1;
-            u32 *bits = v1->mUnk_10fc;
-            u32 base = v1->mUnk_1140 + v1->mUnk_1148 - 0x14000;
+            u32 *bits = mUnk_10fc;
+            u32 base = mUnk_1140 + mUnk_1148 - 0x14000;
             for (s32 j = 0; j < 160; j++) {
                 if (!(bits[j >> 5] & (1 << (j & 0x1f)))) {
                     slot = j;
@@ -1024,7 +838,7 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                     NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
                 }
                 bits[slot >> 5] |= 1 << (slot & 0x1f);
-                Unk02015be8B *entry = &v1->mUnk_1f8[slot];
+                Unk02015be8B *entry = &mUnk_1f8[slot];
                 entry->mUnk_00 = dest;
                 entry->mUnk_04 = index[i + 4];
                 entry->mUnk_08 = a1 << 5;
@@ -1038,18 +852,17 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         for (s32 i = 0; i < 2; i++) {
             s32 x = i + (col << 1);
             s32 y = (row << 1) + k;
-            u32 bytes = v1->mUnk_1134 << 4;
-            u32 dest = v1->mUnk_52 * (x * v1->mUnk_1134) + (y * v1->mUnk_1134) * 16;
+            u32 bytes = mUnk_1134 << 4;
+            u32 dest = mUnk_52 * (x * mUnk_1134) + (y * mUnk_1134) * 16;
             u32 src = bytes * ((k << 1) + i);
 
             if (a4) {
-                func_020761cc(head->mUnk_10 + src, v1->mUnk_1140 + dest, bytes);
+                func_020761cc(head->mUnk_10 + src, mUnk_1140 + dest, bytes);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, v1->mUnk_1140 + dest, head->mUnk_10 + src, bytes);
+                NNS_GfdRegisterNewVramTransferTask(0, mUnk_1140 + dest, head->mUnk_10 + src, bytes);
             }
             u32 n = k * 2 + i + 4;
-            func_02015ef4((struct Unk02015ef4 *) &v1->mUnk_58, x * v1->mUnk_56 + y,
-                          v1->mUnk_1144 + (head->bytes[n] << 5), v1->mUnk_3c->mUnk_08);
+            mUnk_58.func_02015ef4(x * mUnk_56 + y, mUnk_1144 + (head->bytes[n] << 5), mUnk_3c->mUnk_08[0]);
         }
     }
 }
@@ -1057,12 +870,12 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;
-    struct Unk02015258Z *v1;
+    struct Unk020d6408D *v1;
 
     if (a2 < 0) {
         return;
     }
-    v1 = (struct Unk02015258Z *) mUnk_3c;
+    v1 = mUnk_3c;
     if (a2 >= (s32) ((u32) v1->mUnk_02 >> 5)) {
         return;
     }
@@ -1072,7 +885,7 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
         func_02076170();
     }
     for (; i < end; i++) {
-        func_02014fb0(this, a1 + i, a2, (s32) mUnk_40 + i * 4, a3);
+        func_02014fb0(a1 + i, a2, mUnk_40 + i, a3);
     }
     if (a3 == 0) {
         return;
@@ -1080,25 +893,25 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     func_0207630c();
 }
 
-void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3) {
+void CLargeBmpMapBase::func_02015308(s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;
-    struct Unk02015308B *v1;
+    struct Unk020d6408D *v1;
 
     if (a1 < 0) {
         return;
     }
-    v1 = a0->mUnk_3c;
+    v1 = mUnk_3c;
     if (a1 >= (s32) ((u32) v1->mUnk_00 >> 5)) {
         return;
     }
     i = a2 < 0 ? -a2 : 0;
-    end = a2 + a0->mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? (s32) ((u32) v1->mUnk_02 >> 5) - a2 : a0->mUnk_4c;
+    end = a2 + mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? (s32) ((u32) v1->mUnk_02 >> 5) - a2 : mUnk_4c;
     if (a3 != 0) {
         func_02076170();
     }
     for (; i < end; i++) {
-        func_02014fb0(a0, a1, a2 + i, a0->mUnk_44 + i * 4, a3);
+        func_02014fb0(a1, a2 + i, mUnk_44 + i, a3);
     }
     if (a3 == 0) {
         return;
@@ -1107,237 +920,146 @@ void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void CLargeBmpMapBase::func_020153b8(s32 a1, s32 a2, s32 a3) {
-    func_02014adc(this, a2 - ((u32) mUnk_50 >> 1), a3 - ((u32) mUnk_52 >> 1));
+    func_02014adc(a2 - ((u32) mUnk_50 >> 1), a3 - ((u32) mUnk_52 >> 1));
 }
 
-void func_020153d4(struct Unk020153d4 *a0, struct Unk020153d4B *a1) {
+void CLargeBmpMapBase::func_020153d4(struct Unk020031ac *a1) {
     struct R6Pair {
         s32 x;
         s32 y;
     };
-    R6Pair rp = *(R6Pair *) &a1->mUnk_00;
-    rp.x -= ((u32) a0->mUnk_50 >> 1 << 0xc);
-    rp.y -= ((u32) a0->mUnk_52 >> 1 << 0xc);
-    func_02015418((CLargeBmpMapBase *) a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    R6Pair rp = *(R6Pair *) a1;
+    rp.x -= ((u32) mUnk_50 >> 1 << 0xc);
+    rp.y -= ((u32) mUnk_52 >> 1 << 0xc);
+    func_02015418(rp.x >> 0xc, rp.y >> 0xc, rp.y);
 }
 
-void func_02015418(struct CLargeBmpMapBase *a0, s32 a1, s32 a2, s32 a3) {
+void CLargeBmpMapBase::func_02015418(s32 a1, s32 a2, s32 a3) {
     s32 v3;
     s32 v2;
     s32 v1 __attribute__((aligned(4)));
     s32 v5;
 
-    v1 = (s32) a0;
-    v2 = (s32) a0->mUnk_1f8;
+    v1 = (s32) this;
+    v2 = (s32) mUnk_1f8;
     v3 = 0;
     do {
-        if ((a0->mUnk_10fc[v3 >> 5] & (1 << (v3 & 0x1f))) != 0) {
+        if ((mUnk_10fc[v3 >> 5] & (1 << (v3 & 0x1f))) != 0) {
             v5 = ((struct Unk02015be8B *) (v1 + 0x1f8))->mUnk_14;
-            func_02015be8((struct Unk02015be8 *) &a0->mUnk_148[v5], (struct Unk02015be8B *) v2, v5);
+            mUnk_148[v5].func_02015be8((struct Unk02015be8B *) v2, v5);
         }
         v3++;
         v2 += 0x18;
         v1 += 0x18;
     } while ((u32) v3 < 0xa0);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_58);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[0]);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[1]);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[2]);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[3]);
-    func_02014fac(a0);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_58);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148[0]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148[1]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148[2]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148[3]);
+    func_02014fac();
 }
 
 CLargeBmpMapLayerPlane::CLargeBmpMapLayerPlane() : mUnk_b4(0) {}
 
 CLargeBmpMapLayerPlane::~CLargeBmpMapLayerPlane() {
-    func_020155d8((struct Unk020154ec *) this);
+    func_020155d8();
 }
 
-void func_02015534(struct Unk02015534 *a0, s32 a1) {
+void CLargeBmpMapLayerPlane::func_02015534(s32 a1) {
     if (a1 != 0) {
-        a0->mUnk_b4 = func_020010ec(0x900, 4);
-        a0->mUnk_6c = func_020010ec(0xb2f8, 4);
-        a0->mUnk_70 = 0xb2f8;
-        a0->mUnk_e8 = 0x180;
-        a0->mUnk_ea = 0x180;
-        a0->mUnk_ec = 0x18;
-        a0->mUnk_ee = 0x18;
+        mUnk_b4 = (s32 **) func_020010ec(0x900, 4);
+        mUnk_6c = func_020010ec(0xb2f8, 4);
+        mUnk_70 = 0xb2f8;
+        mUnk_e8 = 0x180;
+        mUnk_ea = 0x180;
+        mUnk_ec = 0x18;
+        mUnk_ee = 0x18;
         return;
     }
-    a0->mUnk_b4 = func_020010ec(0x780, 4);
-    a0->mUnk_6c = func_020010ec(0x9560, 4);
-    a0->mUnk_70 = 0x9560;
-    a0->mUnk_e8 = 0x180;
-    a0->mUnk_ea = 0x140;
-    a0->mUnk_ec = 0x18;
-    a0->mUnk_ee = 0x14;
+    mUnk_b4 = (s32 **) func_020010ec(0x780, 4);
+    mUnk_6c = func_020010ec(0x9560, 4);
+    mUnk_70 = 0x9560;
+    mUnk_e8 = 0x180;
+    mUnk_ea = 0x140;
+    mUnk_ec = 0x18;
+    mUnk_ee = 0x14;
 }
 
-void func_020155d8(struct Unk020154ec *a0) {
+void CLargeBmpMapLayerPlane::func_020155d8() {
     void *v1;
     void *v2;
 
-    v1 = a0->mUnk_b4;
+    v1 = mUnk_b4;
     if (v1 != 0) {
         func_02001124(v1);
-        a0->mUnk_b4 = 0;
+        mUnk_b4 = 0;
     }
-    v2 = a0->mUnk_6c;
+    v2 = mUnk_6c;
     if (v2 == 0) {
         return;
     }
     func_02001124(v2);
-    a0->mUnk_6c = 0;
+    mUnk_6c = 0;
 }
-
-struct Unk02079d24B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk02079d24 {
-    /* 00 */ struct Unk02079d24B mUnk_00;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
-struct Unk02074b2c {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk02015614 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u8 mUnk_0c[0x68];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0xc];
-    /* 84 */ struct Unk02074b2c mUnk_84;
-    /* 98 */ u8 pad_98[0x20];
-    /* b8 */ struct Unk02079d24 mUnk_b8;
-    /* e8 */ u16 mUnk_e8;
-    /* ea */ u16 mUnk_ea;
-};
-
-struct Unk02015614B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
 
 struct R6Pair_360 {
     s32 x;
     s32 y;
 };
 s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *p2) {
-    struct Unk02015614 *a0 = (struct Unk02015614 *) this;
-    struct Unk02015614B *a2 = (struct Unk02015614B *) p2;
-    struct Unk02079d24 *v3;
-    struct Unk02079d24 *v4;
-    struct Unk02079d24 *v5;
-    struct Unk02079d24 *v6;
-    struct Unk02079d24 *v7;
+    struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
+    MtxFx43 *v3;
+    MtxFx43 *v4;
+    MtxFx43 *v5;
+    MtxFx43 *v6;
+    MtxFx43 *v7;
     u8 spc[48];
 
     R6Pair_360 rp = *(R6Pair_360 *) &a2->mUnk_00;
     rp.x -= 0x80000;
     rp.y -= 0x60000;
-    MTX_Identity43_(&a0->mUnk_b8);
+    MTX_Identity43_((MtxFx43 *) mUnk_b8);
     if (a2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, a2->mUnk_08, a2->mUnk_0c);
-        v3 = &a0->mUnk_b8;
+        v3 = (MtxFx43 *) mUnk_b8;
         func_02070fdc((struct Unk02070fdcZ *) v3, (struct Unk02070fdcZ *) v3, 0x80000, 0x60000, 0);
-        v4 = &a0->mUnk_b8;
-        func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) v4, (MtxFx43 *) v4);
-        v5 = &a0->mUnk_b8;
-        func_02070fdc((struct Unk02070fdcZ *) v5, (struct Unk02070fdcZ *) v5,
-                      -((rp.x >> 0xc) % a0->mUnk_e8 + 0x80 << 0xc), -((rp.y >> 0xc) % a0->mUnk_ea + 0x60 << 0xc),
-                      a1 + 1);
+        v4 = (MtxFx43 *) mUnk_b8;
+        func_020714b8((const MtxFx43 *) spc, v4, v4);
+        v5 = (MtxFx43 *) mUnk_b8;
+        func_02070fdc((struct Unk02070fdcZ *) v5, (struct Unk02070fdcZ *) v5, -((rp.x >> 0xc) % mUnk_e8 + 0x80 << 0xc),
+                      -((rp.y >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
-        v6 = &a0->mUnk_b8;
-        func_02070fdc((struct Unk02070fdcZ *) v6, (struct Unk02070fdcZ *) v6, -((rp.x >> 0xc) % a0->mUnk_e8 << 0xc),
-                      -((rp.y >> 0xc) % a0->mUnk_ea << 0xc), a1 + 1);
+        v6 = (MtxFx43 *) mUnk_b8;
+        func_02070fdc((struct Unk02070fdcZ *) v6, (struct Unk02070fdcZ *) v6, -((rp.x >> 0xc) % mUnk_e8 << 0xc),
+                      -((rp.y >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
-    v7 = &a0->mUnk_b8;
-    MTX_ScaleApply43((const MtxFx43 *) v7, (MtxFx43 *) v7, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c((struct Unk02074b2c_3 *) &a0->mUnk_84, (s32) &a0->mUnk_b8);
-    DC_StoreRange(a0->mUnk_0c, a0->mUnk_74);
+    v7 = (MtxFx43 *) mUnk_b8;
+    MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);
+    func_02074b2c((struct Unk02074b2c_3 *) &mUnk_84, (s32) mUnk_b8);
+    DC_StoreRange(mUnk_0c, mUnk_74);
     return 1;
 }
 
-struct Unk0201576c {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u8 mUnk_0c[0x60];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x4];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ u8 pad_7c[0x6c];
-    /* e8 */ u16 mUnk_e8;
-    /* ea */ u16 mUnk_ea;
-};
-
-typedef s32 (*FN)(...);
-
 void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
-    struct Unk0201576c *a0 = (struct Unk0201576c *) this;
     s32 v1;
 
     reg_G3_MTX_PUSH = 0;
-    MI_SendGXCommand(3, a0->mUnk_0c, a0->mUnk_74);
-    MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
-    MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
-    v1 = a0->mUnk_ea;
-    reg_G3_MTX_TRANS = -(a0->mUnk_e8 << 1);
+    MI_SendGXCommand(3, mUnk_0c, mUnk_74);
+    MI_SendGXCommand(3, mUnk_6c, mUnk_78);
+    MI_SendGXCommand(3, mUnk_6c, mUnk_78);
+    v1 = mUnk_ea;
+    reg_G3_MTX_TRANS = -(mUnk_e8 << 1);
     reg_G3_MTX_TRANS = v1;
     reg_G3_MTX_TRANS = 0;
-    MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
-    MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
+    MI_SendGXCommand(3, mUnk_6c, mUnk_78);
+    MI_SendGXCommand(3, mUnk_6c, mUnk_78);
     reg_G3_MTX_POP = 1;
     if (!a1) {
         return;
     }
     a1->func_v0();
 }
-
-struct Unk0201582c {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u8 mUnk_0c[0x60];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u8 pad_72[0x2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ u8 pad_ac[0x8];
-    /* b4 */ s32 *mUnk_b4;
-    /* b8 */ u8 mUnk_b8[0x32];
-    /* ea */ u16 mUnk_ea;
-    /* ec */ u16 mUnk_ec;
-    /* ee */ u16 mUnk_ee;
-};
 
 struct Unk0201582cZ {
     /* 00 */ s32 mUnk_00;
@@ -1349,12 +1071,12 @@ struct Unk0201582cZ {
 
 s32 MTX_Identity44_(...);
 
-void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v5;
-    s32 *v6;
+    s32 **v6;
     s32 v7;
     s32 v8;
     struct Unk0201582cZ sp5c;
@@ -1363,43 +1085,43 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     v1 = a2;
     v3 = a6 != 0;
     v2 = a1;
-    a0->mUnk_74 = 0;
-    a0->mUnk_7c = a0->mUnk_78 = 0;
-    a0->mUnk_80 = v1;
-    func_020765e4((struct Unk0207638cB *) &sp5c, (void *) a0->mUnk_0c, 0x60);
+    mUnk_74 = 0;
+    mUnk_7c = mUnk_78 = 0;
+    mUnk_80 = v1;
+    func_020765e4((struct Unk0207638cB *) &sp5c, mUnk_0c, 0x60);
     func_02074eec(&sp5c, 0, 0, 0xff, 0xbf);
     func_02074bd4(&sp5c, 1);
     func_02074c1c(&sp5c);
-    a0->mUnk_84 = sp5c.mUnk_00;
-    a0->mUnk_88 = sp5c.mUnk_04;
-    a0->mUnk_8c = sp5c.mUnk_08;
-    a0->mUnk_90 = sp5c.mUnk_0c;
-    a0->mUnk_94 = sp5c.mUnk_10;
-    MTX_Identity43_(a0->mUnk_b8);
-    func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) a0->mUnk_b8);
+    mUnk_84[0] = sp5c.mUnk_00;
+    mUnk_84[1] = sp5c.mUnk_04;
+    mUnk_84[2] = sp5c.mUnk_08;
+    mUnk_84[3] = sp5c.mUnk_0c;
+    mUnk_84[4] = sp5c.mUnk_10;
+    MTX_Identity43_(mUnk_b8);
+    func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) mUnk_b8);
     func_02074cc8(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);
     func_02074bd4(&sp5c, 3);
     func_02074c1c(&sp5c);
-    a0->mUnk_98 = sp5c.mUnk_00;
-    a0->mUnk_9c = sp5c.mUnk_04;
-    a0->mUnk_a0 = sp5c.mUnk_08;
-    a0->mUnk_a4 = sp5c.mUnk_0c;
-    a0->mUnk_a8 = sp5c.mUnk_10;
+    mUnk_98[0] = sp5c.mUnk_00;
+    mUnk_98[1] = sp5c.mUnk_04;
+    mUnk_98[2] = sp5c.mUnk_08;
+    mUnk_98[3] = sp5c.mUnk_0c;
+    mUnk_98[4] = sp5c.mUnk_10;
     func_02074c90(&sp5c, 0, 0, 0);
     func_02074bd4(&sp5c, 1);
     func_02074ddc(&sp5c, 0, 0, 3, a4, a5, 0);
-    a0->mUnk_74 = func_02076604((struct Unk0207638cB *) &sp5c);
-    DC_StoreRange(a0->mUnk_0c, a0->mUnk_74);
-    func_020765e4((struct Unk0207638cB *) &sp5c, (void *) a0->mUnk_6c, a0->mUnk_70);
+    mUnk_74 = func_02076604((struct Unk0207638cB *) &sp5c);
+    DC_StoreRange(mUnk_0c, mUnk_74);
+    func_020765e4((struct Unk0207638cB *) &sp5c, mUnk_6c, mUnk_70);
     v5 = a3 == 3 ? 0x80 : 0x100;
-    v6 = a0->mUnk_b4;
-    for (v7 = 0; v7 < a0->mUnk_ec; v7++) {
-        for (v8 = 0; v8 < a0->mUnk_ee; v8++) {
-            *v6 = sp5c.mUnk_04;
+    v6 = mUnk_b4;
+    for (v7 = 0; v7 < mUnk_ec; v7++) {
+        for (v8 = 0; v8 < mUnk_ee; v8++) {
+            *v6 = (s32 *) sp5c.mUnk_04;
             v6++;
             func_02074e70((&sp5c), v1, a3);
-            func_02074e1c((&sp5c), a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * a0->mUnk_ee));
+            func_02074e1c((&sp5c), a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * mUnk_ee));
             func_02074ea8((&sp5c), 1);
             func_02074cec((&sp5c), 0, 0);
             func_02074d30((&sp5c), 0, 0, 0);
@@ -1413,42 +1135,35 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
             func_02074bd4((&sp5c), 1);
             func_02074c90((&sp5c), 0, 0x10, 0);
         }
-        func_02074c90(&sp5c, 0x10, -a0->mUnk_ea, 0);
+        func_02074c90(&sp5c, 0x10, -mUnk_ea, 0);
     }
-    a0->mUnk_78 = func_02076604((struct Unk0207638cB *) &sp5c);
-    DC_StoreRange((const void *) a0->mUnk_6c, a0->mUnk_78);
+    mUnk_78 = func_02076604((struct Unk0207638cB *) &sp5c);
+    DC_StoreRange(mUnk_6c, mUnk_78);
 }
 
 CLargeBmpMapLayerObjects::CLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
 
 CLargeBmpMapLayerObjects::~CLargeBmpMapLayerObjects() {
-    func_02015be4(this);
+    func_02015be4();
 }
 
-struct Unk02015bc4 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-};
-
-void func_02015bc4(struct Unk02015bc4 *a0, s32 a1) {
+void CLargeBmpMapLayerObjects::func_02015bc4(s32 a1) {
     if (a1 != 0) {
-        a0->mUnk_24 = 0x180;
-        a0->mUnk_26 = 0x180;
+        mUnk_24 = 0x180;
+        mUnk_26 = 0x180;
     } else {
-        a0->mUnk_24 = 0x180;
-        a0->mUnk_26 = 0x140;
+        mUnk_24 = 0x180;
+        mUnk_26 = 0x140;
     }
-    a0->mUnk_28 = a1;
+    mUnk_28 = a1;
 }
 
-void func_02015be4(CLargeBmpMapLayerObjects *a0) {}
+void CLargeBmpMapLayerObjects::func_02015be4() {}
 
-void func_02015be8(struct Unk02015be8 *a0, struct Unk02015be8B *a1, s32 a2) {
+void CLargeBmpMapLayerObjects::func_02015be8(struct Unk02015be8B *a1, s32 a2) {
     if (a1) {
-        a1->mUnk_10 = a0->mUnk_0c;
-        a0->mUnk_0c = a1;
+        a1->mUnk_10 = mUnk_0c;
+        mUnk_0c = a1;
     }
 }
 
@@ -1459,23 +1174,22 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
-    struct Unk02015bfc *a0 = (struct Unk02015bfc *) this;
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
-    struct Unk020153d4B v1 __attribute__((aligned(4)));
+    struct Unk020031ac v1 __attribute__((aligned(4)));
     s16 v2;
     s16 v3;
-    struct Unk02015bfcC *v4;
+    struct Unk02015be8B *v4;
 
-    a0->mUnk_10 = a1 + 1;
-    v1 = *(struct Unk020153d4B *) a2;
+    mUnk_10 = a1 + 1;
+    v1 = *(struct Unk020031ac *) a2;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
-    a0->mUnk_14 = v1.mUnk_00 >> 12;
-    a0->mUnk_16 = v1.mUnk_04 >> 12;
+    mUnk_14 = v1.mUnk_00 >> 12;
+    mUnk_16 = v1.mUnk_04 >> 12;
     reg_G3_MTX_MODE = 1;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_IDENTITY = 0;
-    func_02015bfc_inline(0x80000, 0x60000, a0->mUnk_10);
+    func_02015bfc_inline(0x80000, 0x60000, mUnk_10);
     if (a2->mUnk_10 != 0) {
         G3_RotZ(a2->mUnk_08, a2->mUnk_0c);
     }
@@ -1484,15 +1198,15 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000;
     reg_G3_COLOR = 0x7fff;
-    v1.mUnk_00 = a2->mUnk_00 - (((u32) a0->mUnk_24 >> 1) << 12);
-    v1.mUnk_04 = a2->mUnk_04 - (((u32) a0->mUnk_26 >> 1) << 12);
+    v1.mUnk_00 = a2->mUnk_00 - (((u32) mUnk_24 >> 1) << 12);
+    v1.mUnk_04 = a2->mUnk_04 - (((u32) mUnk_26 >> 1) << 12);
     v2 = v1.mUnk_00 >> 12;
     v3 = v1.mUnk_04 >> 12;
-    v4 = a0->mUnk_0c;
+    v4 = mUnk_0c;
     if (v4) {
         do {
             v4->mUnk_0c = v4->mUnk_08 - v2 - 0x40;
-            v4->mUnk_0e = a0->mUnk_28 ? v4->mUnk_0a - v3 - 0x60 : v4->mUnk_0a - v3 - 0x40;
+            v4->mUnk_0e = mUnk_28 ? v4->mUnk_0a - v3 - 0x60 : v4->mUnk_0a - v3 - 0x40;
             v4 = v4->mUnk_10;
         } while (v4);
     }
@@ -1518,7 +1232,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 1;
     G3_PolygonAttr(0, 0, 3, mUnk_1c, mUnk_1d, 0);
-    v2 = (struct Unk02015be8B *) mUnk_0c;
+    v2 = mUnk_0c;
     switch ((s32) v2) {
         case 0:
             break;
@@ -1555,11 +1269,11 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void func_02015ef4(struct Unk02015ef4 *a0, s32 a1, s32 a2, s32 a3) {
+void CLargeBmpMapLayerPlane::func_02015ef4(s32 a1, s32 a2, s32 a3) {
     s32 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_b4[a1];
+    v1 = mUnk_b4[a1];
     if (!v1) {
         return;
     }
@@ -1567,26 +1281,26 @@ void func_02015ef4(struct Unk02015ef4 *a0, s32 a1, s32 a2, s32 a3) {
     *v1 = a2 >> 4 - v2;
 }
 
-s32 func_02015f20(struct Unk02015f20Z *a0, s32 a1) {
+s32 CLargeBmpMapBase::func_02015f20(s32 a1) {
     s32 b0;
 
-    if (a0->mUnk_116c == 0) {
+    if (mUnk_116c == 0) {
         return 0;
     }
     b0 = 0;
-    func_02003058((struct Unk02003040B **) (&b0), a0->mUnk_116c);
+    func_02003058((struct Unk02003040B **) (&b0), (struct Unk02003040B *) mUnk_116c);
     return func_02003094((struct Unk0201025c **) (&b0), a1);
 }
 
-s32 func_02015f6c(struct Unk02015f6cZ *a0, s32 a1, void *a2) {
+s32 CLargeBmpMapBase::func_02015f6c(s32 a1, void *a2) {
     s32 *v1;
     s32 v2;
     s32 v3;
     s32 b0;
 
-    if (a0->mUnk_116c != 0) {
+    if (mUnk_116c != 0) {
         b0 = 0;
-        func_02003058((struct Unk02003040B **) (&b0), a0->mUnk_116c);
+        func_02003058((struct Unk02003040B **) (&b0), (struct Unk02003040B *) mUnk_116c);
         v1 = (s32 *) func_02003060(&b0, a1);
         v2 = func_020030c4(&b0, a1);
         v3 = func_02003094((struct Unk0201025c **) (&b0), a1);

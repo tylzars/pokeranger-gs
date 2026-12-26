@@ -263,7 +263,7 @@ void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1) {
             }
         }
     }
-    func_0204c234((struct Unk02046a30 *) v3, v1);
+    func_0204c234((CCommuFieldUpper *) v3, v1);
 }
 
 struct Unkov002_020ed6c0 {

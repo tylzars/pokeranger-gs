@@ -503,8 +503,10 @@ public:
 struct Unk020d6408D {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u8 mUnk_08;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ u8 mUnk_08[6];
+    /* 0e */ u8 mUnk_0e[6];
 };
 
 struct Unk02015be8B {
@@ -524,10 +526,28 @@ public:
     virtual ~CLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_02015534(s32 a1);
+    void func_020155d8();
+    void func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_02015ef4(s32 a1, s32 a2, s32 a3);
 
-    /* 0c */ u8 pad_0c[0xa8];
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[0x38];
+    /* 0c */ u8 mUnk_0c[0x60];
+    /* 6c */ void *mUnk_6c;
+    /* 70 */ u16 mUnk_70;
+    /* 72 */ u8 pad_72[0x2];
+    /* 74 */ s32 mUnk_74;
+    /* 78 */ s32 mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+    /* 80 */ s32 mUnk_80;
+    /* 84 */ s32 mUnk_84[5];
+    /* 98 */ s32 mUnk_98[5];
+    /* ac */ u8 pad_ac[0x8];
+    /* b4 */ s32 **mUnk_b4;
+    /* b8 */ u8 mUnk_b8[0x30];
+    /* e8 */ u16 mUnk_e8;
+    /* ea */ u16 mUnk_ea;
+    /* ec */ u16 mUnk_ec;
+    /* ee */ u16 mUnk_ee;
 };
 
 class CLargeBmpMapLayerObjects : public CDrawable {
@@ -537,7 +557,11 @@ public:
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    /* 0c */ s32 mUnk_0c;
+    void func_02015bc4(s32 a1);
+    void func_02015be4();
+    void func_02015be8(struct Unk02015be8B *a1, s32 a2);
+
+    /* 0c */ struct Unk02015be8B *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
@@ -546,7 +570,9 @@ public:
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x8];
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u16 mUnk_26;
+    /* 28 */ s32 mUnk_28;
 };
 
 struct CLargeBmpMapBase : public CDrawable {
@@ -556,18 +582,30 @@ struct CLargeBmpMapBase : public CDrawable {
     virtual void func_v3(IDrawableListener *a1);
     s32 func_0200d1d4(s32 a1);
     void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_0201489c(s32 a1, s32 a2);
+    void func_0201406c(char *a1, s32 a2);
+    void func_020141a8(void *a1, s32 a2);
+    void func_020142d0(struct Unk020d6408D *a1, s32 a2);
+    void func_02014748();
+    void func_02014890();
+    void func_0201489c(s32 a1, s32 a2);
+    void func_02014adc(s32 a1, s32 a2);
+    void func_02014fac();
+    void func_02014fb0(s32 a1, s32 a2, u8 **a3, s32 a4);
+    void func_02015308(s32 a1, s32 a2, s32 a3);
+    void func_020153d4(struct Unk020031ac *a1);
+    void func_02015418(s32 a1, s32 a2, s32 a3);
+    s32 func_02015f20(s32 a1);
+    s32 func_02015f6c(s32 a1, void *a2);
     void func_02014944(s32 a1, s32 a2);
     void func_02015258(s32 a1, s32 a2, s32 a3);
     void func_020153b8(s32 a1, s32 a2, s32 a3);
-    void func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
     /* 000c */ CBinaryFile mUnk_0c;
     /* 0024 */ CBinaryFile mUnk_24;
     /* 003c */ struct Unk020d6408D *mUnk_3c;
-    /* 0040 */ void *mUnk_40;
-    /* 0044 */ void *mUnk_44;
+    /* 0040 */ u8 **mUnk_40;
+    /* 0044 */ u8 **mUnk_44;
     /* 0048 */ s32 mUnk_48;
     /* 004c */ s32 mUnk_4c;
     /* 0050 */ u16 mUnk_50;
@@ -577,18 +615,20 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 0058 */ CLargeBmpMapLayerPlane mUnk_58;
     /* 0148 */ CLargeBmpMapLayerObjects mUnk_148[4];
     /* 01f8 */ struct Unk02015be8B mUnk_1f8[0xa0];
-    /* 10f8 */ void *mUnk_10f8;
+    /* 10f8 */ u8 *mUnk_10f8;
     /* 10fc */ u32 mUnk_10fc[5];
-    /* 1110 */ u8 pad_1110[0x8];
+    /* 1110 */ s32 mUnk_1110;
+    /* 1114 */ s32 mUnk_1114;
     /* 1118 */ s32 mUnk_1118;
-    /* 111c */ u8 pad_111c[0x4];
+    /* 111c */ s32 mUnk_111c;
     /* 1120 */ s32 mUnk_1120;
     /* 1124 */ s32 mUnk_1124;
     /* 1128 */ s32 mUnk_1128;
     /* 112c */ s32 mUnk_112c;
     /* 1130 */ s32 mUnk_1130;
     /* 1134 */ s32 mUnk_1134;
-    /* 1138 */ u8 pad_1138[0x8];
+    /* 1138 */ s32 mUnk_1138;
+    /* 113c */ s32 mUnk_113c;
     /* 1140 */ s32 mUnk_1140;
     /* 1144 */ s32 mUnk_1144;
     /* 1148 */ s32 mUnk_1148;
@@ -597,11 +637,13 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1154 */ s32 mUnk_1154;
     /* 1158 */ s32 mUnk_1158;
     /* 115c */ s32 mUnk_115c;
-    /* 1160 */ u8 pad_1160[0xc];
+    /* 1160 */ s32 mUnk_1160;
+    /* 1164 */ s32 mUnk_1164;
+    /* 1168 */ s32 mUnk_1168;
     /* 116c */ void *mUnk_116c;
     /* 1170 */ void *mUnk_1170;
     /* 1174 */ s32 mUnk_1174;
-    /* 1178 */ u8 pad_1178[0x4];
+    /* 1178 */ s32 mUnk_1178;
 };
 
 struct Unk020d6408K {

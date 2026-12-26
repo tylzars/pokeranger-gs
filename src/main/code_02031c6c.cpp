@@ -91,16 +91,6 @@ void CEnvEffectAvalanche::func_02031c6c() {
     }
 }
 
-struct Unk02030ad0B_7 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
 struct Unk020317d4_2 {
     /* 000 */ u8 pad_00[0xec];
     /* 0ec */ s32 mUnk_ec;
@@ -113,7 +103,7 @@ struct Unk020317d4_2 {
     /* 114 */ u8 pad_114[0xc];
     /* 120 */ s32 mUnk_120;
     /* 124 */ u8 pad_124[0xa8];
-    /* 1cc */ struct Unk02030ad0B_7 mUnk_1cc;
+    /* 1cc */ struct Unk02030ad0B mUnk_1cc;
     /* 1d8 */ u8 pad_1d8[0x4];
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unk020320b8_2 *mUnk_1e0;
@@ -121,20 +111,6 @@ struct Unk020317d4_2 {
     /* 1e8 */ u8 pad_1e8[0x80];
     /* 268 */ struct Unk02032314_2 *mUnk_268;
     /* 26c */ struct Unk02032314B_2 *mUnk_26c;
-};
-
-struct Unk0203068c_5 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk020320b8_2 {
@@ -159,18 +135,6 @@ struct Unk020320b8B_2 {
     /* 24 */ u8 pad_24[0x8];
 };
 
-struct Unk020305c4B_5 {
-    /* 00 */ struct Unk0203068c_5 mUnk_00;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 struct Unk02032314_2 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -178,8 +142,8 @@ struct Unk02032314_2 {
     /* 20 */ struct Unk020031ac mUnk_20;
     /* 28 */ struct Unk020031ac mUnk_28;
     /* 30 */ u8 pad_30[0x10];
-    /* 40 */ struct Unk02030ad0B_7 mUnk_40;
-    /* 4c */ struct Unk020305c4B_5 mUnk_4c;
+    /* 40 */ struct Unk02030ad0B mUnk_40;
+    /* 4c */ struct Unk020305c4B mUnk_4c;
 };
 
 struct Unk02032314B_2 {

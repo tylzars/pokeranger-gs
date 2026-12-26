@@ -5,7 +5,9 @@
 #include "main/code_0200da64.h"
 #include "main/code_02044308.h"
 
-struct Unk02045bb4;
+class CMultiPlayQuestFailureScene;
+class CMultiPlayQuestResultScene;
+class CMultiPlayTradeScene;
 struct Unk02047974F;
 
 class CCommuScene : public CScene {
@@ -22,6 +24,31 @@ public:
     virtual void ReleaseResource();
     virtual void func_02047974() = 0;
     s32 func_02046d68();
+    s32 func_020456b4();
+    void func_020459d8();
+    s32 func_02045a3c(s32 a1);
+    void func_02045a74();
+    void func_02045acc();
+    void func_02045b08();
+    void func_02045bb4(s32 a1);
+    void func_02045d2c(s32 a1);
+    void func_02045ea8(s32 a1);
+    void func_02045f44();
+    void func_02045f5c();
+    void func_0204601c();
+    s32 func_0204625c();
+    s32 func_020462dc();
+    s32 func_02046444(s32 a1);
+    void func_02046500(s32 a1);
+    void func_02046a30();
+    void func_02046b28();
+    void func_02046c64();
+    void func_02046cc4();
+    void func_02046dac(CScene *a1);
+    void func_02046e7c(CMultiPlayQuestFailureScene *a1);
+    void func_02046f1c(CMultiPlayQuestResultScene *a1);
+    s32 func_02047264(CMultiPlayTradeScene *a1);
+    void func_020472ec();
 
     /* 010 */ s32 mUnk_10;
     /* 014 */ UnkStruct_0200ab40 mUnk_14[2];
@@ -29,8 +56,8 @@ public:
     /* 324 */ u8 pad_324[0xc];
     /* 330 */ s32 mUnk_330;
     /* 334 */ CSceneManage mUnk_334;
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ s32 mUnk_340;
+    /* 33c */ CScene *mUnk_33c;
+    /* 340 */ CScene *mUnk_340;
     /* 344 */ CCommuMenu mUnk_344;
     /* 88c */ s32 mUnk_88c;
     /* 890 */ s32 mUnk_890;
@@ -41,10 +68,3 @@ public:
     /* 8a4 */ s32 mUnk_8a4;
     /* 8a8 */ u8 pad_8a8[0x4];
 };
-
-s32 func_020456b4(struct Unk02045bb4 *a0);
-void func_020459d8(void);
-s32 func_02045a3c(struct Unk02045bb4 *a0, s32 a1);
-void func_02045a74(struct Unk02045bb4 *a0);
-void func_02045acc(struct Unk02045bb4 *a0);
-void func_02045b08(struct Unk02045bb4 *a0);

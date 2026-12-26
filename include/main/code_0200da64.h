@@ -17,7 +17,6 @@ struct Unk01ff8050B;
 struct Unk0200dc38;
 struct Unk0200dc5c;
 struct Unk0200d668;
-struct Unk0200de98B;
 struct Unk0200e018;
 struct Unk0200e3c0Z;
 class CScene;
@@ -49,11 +48,6 @@ struct Unk0200dc38 {
 struct Unk0200dc5c {
     /* 0000 */ u8 pad_00[0x97f0];
     /* 97f0 */ s32 mUnk_97f0;
-};
-
-struct Unk0200de98B {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk01ff8050B **mUnk_04;
 };
 
 struct Unk0200e018 {
@@ -145,7 +139,7 @@ public:
     virtual ~CGameSystem();
 
     /* 0004 */ CBinaryFileLoadManage mUnk_04;
-    /* 97f0 */ struct Unk0200de98B *mUnk_97f0;
+    /* 97f0 */ class CSceneManage *mUnk_97f0;
     /* 97f4 */ s32 mUnk_97f4;
     /* 97f8 */ s32 mUnk_97f8;
     /* 97fc */ struct Unk0200d5ecB mUnk_97fc;
@@ -177,6 +171,15 @@ public:
     CSceneManage();
     virtual ~CSceneManage();
 
+    CScene *func_0200e018(s32 a1);
+    void func_0200e218();
+    s32 func_0200e2a4();
+    void func_0200e2d0();
+    void func_0200e2f8();
+    void func_0200e320();
+    void func_0200e348();
+    void func_0200e398();
+
     /* 4 */ CScene *mUnk_04;
 };
 
@@ -198,14 +201,7 @@ void func_0200de38(void);
 void func_0200dc70(s32 a0);
 void func_0200dec4(void);
 extern struct Unk02009dfc data_020aa7b0;
-CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1);
-void func_0200e218(struct Unk0200e018 *a0);
 s32 func_0200e270(struct Unk0200e018 *a0);
-s32 func_0200e2a4(struct Unk0200e018 *a0);
-void func_0200e2d0(struct Unk0200e018_3 *a0);
-void func_0200e2f8(struct Unk0200e018_3 *a0);
-void func_0200e320(struct Unk0200e018_3 *a0);
-void func_0200e348(struct Unk0200e018_3 *a0);
 void func_0200e370(struct Unk0200e018_3 *a0, s32 a1);
 void func_0200e3c0(s32 a0, void (*a1)(...));
 void func_0200e418(s32 a0, s32 (*a1)(...));

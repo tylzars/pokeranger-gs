@@ -215,8 +215,8 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
 }
 
 struct Unk02029298B_15 {
-    /* 00 */ struct Unk020292c4B_5 *mUnk_00;
-    /* 04 */ struct Unk020292c4C_5 *mUnk_04;
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ struct Unk020292c4C *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -227,25 +227,10 @@ struct Unk02029298B_15 {
     /* 22 */ u8 pad_22[0x2];
 };
 
-struct Unk020292c4B_5 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unk020292c4C_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 // non-matching: regs
 void CEnvEffectBase::func_020292c4(struct Unk02029298B_15 *a1) {
-    struct Unk020292c4B_5 *v1 __attribute__((aligned(4)));
-    struct Unk020292c4C_5 *v2;
+    struct Unk020292c4B *v1 __attribute__((aligned(4)));
+    struct Unk020292c4C *v2;
     u8 sp14[20];
 
     func_020765e4((struct Unk0207638cB *) sp14, mUnk_1c, 0x40);

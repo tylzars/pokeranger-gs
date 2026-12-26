@@ -29,60 +29,25 @@ CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
-struct Unk02033dd8_4 {
-    /* 000 */ u8 pad_00[0x7c];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ u8 pad_88[0x8];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ u8 pad_94[0x8];
-    /* 09c */ u16 mUnk_9c;
-    /* 09e */ u8 pad_9e[0x2];
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B mUnk_130;
-    /* 13c */ struct Unk02030a88 mUnk_13c;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ s32 mUnk_154[2];
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030ad0B mUnk_174;
-    /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620 mUnk_18c[1];
-};
-
 void CEnvEffectSnowFilter::func_v7(struct Unk02033348B *a1) {
-    struct Unk02033dd8_4 *a0 = (struct Unk02033dd8_4 *) this;
     Unk02033348B *b1 = a1;
     s32 v1;
 
-    a0->mUnk_e8 = b1->mUnk_24;
-    a0->mUnk_7c = b1->mUnk_28;
-    a0->mUnk_14c = b1->mUnk_2c;
-    a0->mUnk_150 = b1->mUnk_30;
-    a0->mUnk_a8.mUnk_20 = b1->mUnk_34;
+    mUnk_e8 = b1->mUnk_24;
+    mUnk_7c = b1->mUnk_28;
+    mUnk_14c = b1->mUnk_2c;
+    mUnk_150 = b1->mUnk_30;
+    mUnk_a8.mUnk_20 = b1->mUnk_34;
     v1 = b1->mUnk_20;
-    a0->mUnk_9c = a0->mUnk_a8.mUnk_18 = v1;
+    mUnk_9c = mUnk_a8.mUnk_18 = v1;
     CEnvEffectFilterBase::func_v28(b1);
-    a0->mUnk_a8.mUnk_08 = 3;
-    a0->mUnk_a8.mUnk_0c = 0;
-    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
-    a0->mUnk_148 = 0;
-    a0->mUnk_14c = b1->mUnk_2c;
-    a0->mUnk_150 = b1->mUnk_30;
-    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
+    mUnk_a8.mUnk_08 = 3;
+    mUnk_a8.mUnk_0c = 0;
+    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B_15 *) &mUnk_a8);
+    mUnk_148 = 0;
+    mUnk_14c = b1->mUnk_2c;
+    mUnk_150 = b1->mUnk_30;
+    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(1, -1);
 }
 
 void CEnvEffectSnowFilter::func_v27() {

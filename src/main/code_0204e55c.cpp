@@ -22,6 +22,7 @@
 #include "main/code_020422a4.h"
 #include "main/code_0204d88c.h"
 #include "main/code_02022580.h"
+#include "main/code_0204b960.h"
 
 struct Unk0202272c;
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);
@@ -134,20 +135,6 @@ void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-struct Unk020b99f8_2 {
-    /* 000 */ struct Unk020a4cdc *mUnk_00;
-    /* 004 */ u8 pad_04[0x1c];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x58];
-    /* 07c */ s32 mUnk_7c[22];
-    /* 0d4 */ s32 mUnk_d4[10];
-    /* 0fc */ Unk0204b7b4 mUnk_fc;
-    /* 118 */ u8 pad_118[0xb0];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x8];
-    /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
-};
-
 struct Unk020a4cdc {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
@@ -197,7 +184,7 @@ static inline BOOL i_(u64 f, u64 m) {
 }
 
 void func_0204e9e8(struct Unk0204e9e8Y *a0) {
-    struct Unk020b99f8_2 *v1;
+    struct Unk020b99f8 *v1;
     s32 v2;
     s32 v3;
     struct Unk020b8838 *v4;
@@ -211,7 +198,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     s32 v13;
     s32 v14;
 
-    v1 = (Unk020b99f8_2 *) (a0->mUnk_08);
+    v1 = (Unk020b99f8 *) (a0->mUnk_08);
     v2 = v1->mUnk_00->mUnk_74(v1);
     if (func_02043d20(a0->mUnk_08, v2 & 0xff) == 4) {
         if ((a0->mUnk_00 & 0x80) != 0) {

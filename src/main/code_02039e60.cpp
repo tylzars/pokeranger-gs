@@ -173,108 +173,6 @@ void CEnvEffMassEmitter::func_v28() {}
 
 CEnvEffectWaterGameFilter::CEnvEffectWaterGameFilter() {}
 
-struct Unk02030ad0B_16 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unk02029298B_19 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
-struct Unk020293ecB_15 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk02030620_7 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
-};
-
-struct Unk02030a88_6 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
-struct Unk02033dd8_5 {
-    /* 000 */ u8 pad_00[0x7c];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ u8 pad_88[0x8];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ u8 pad_94[0x8];
-    /* 09c */ u16 mUnk_9c;
-    /* 09e */ u8 pad_9e[0x2];
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B_19 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_15 mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B_16 mUnk_130;
-    /* 13c */ struct Unk02030a88_6 mUnk_13c;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ s32 mUnk_154[2];
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030ad0B_16 mUnk_174;
-    /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620_7 mUnk_18c[1];
-};
-
 struct Unk02033dd8B_5 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -294,25 +192,24 @@ struct Unk02033dd8B_5 {
 };
 
 void CEnvEffectWaterGameFilter::func_v7(struct Unk02033348B *a1) {
-    struct Unk02033dd8_5 *a0 = (struct Unk02033dd8_5 *) this;
     struct Unk02033dd8B_5 *b1 = (struct Unk02033dd8B_5 *) a1;
-    a0->mUnk_7c = b1->mUnk_28;
-    a0->mUnk_148 = b1->mUnk_2c;
-    a0->mUnk_14c = b1->mUnk_30;
-    a0->mUnk_a8.mUnk_20 = b1->mUnk_34;
-    a0->mUnk_a8.mUnk_18 = b1->mUnk_20;
+    mUnk_7c = b1->mUnk_28;
+    mUnk_148 = b1->mUnk_2c;
+    mUnk_14c = b1->mUnk_30;
+    mUnk_a8.mUnk_20 = b1->mUnk_34;
+    mUnk_a8.mUnk_18 = b1->mUnk_20;
     CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
-    a0->mUnk_a8.mUnk_08 = 3;
-    a0->mUnk_a8.mUnk_0c = 0;
-    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
-    a0->mUnk_e8 = 0;
-    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
-    func_02030cc8(1, (struct Unk02030ad0B *) &a0->mUnk_130);
-    func_02030a88(1, (struct Unk02030a88 *) &a0->mUnk_13c);
-    a0->mUnk_ec = 0;
-    a0->mUnk_150 = 0;
-    a0->mUnk_148 = b1->mUnk_2c;
-    a0->mUnk_14c = b1->mUnk_30;
+    mUnk_a8.mUnk_08 = 3;
+    mUnk_a8.mUnk_0c = 0;
+    ((CEnvEffectBase *) this)->func_020292c4((struct Unk02029298B_15 *) &mUnk_a8);
+    mUnk_e8 = 0;
+    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(0, -1);
+    func_02030cc8(1, (struct Unk02030ad0B *) &mUnk_130);
+    func_02030a88(1, (struct Unk02030a88 *) &mUnk_13c);
+    mUnk_ec = 0;
+    mUnk_150 = 0;
+    mUnk_148 = b1->mUnk_2c;
+    mUnk_14c = b1->mUnk_30;
 }
 
 void CEnvEffectWaterGameFilter::func_v8(u32 a1) {
@@ -328,12 +225,12 @@ void CEnvEffectWaterGameFilter::func_v8(u32 a1) {
 
 struct Unk0203a5cc {
     /* 000 */ u8 pad_00[0xa8];
-    /* 0a8 */ struct Unk02029298B_19 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B_16 mUnk_130;
+    /* 130 */ struct Unk02030ad0B mUnk_130;
     /* 13c */ u8 pad_13c[0x4];
     /* 140 */ u16 mUnk_140;
     /* 142 */ u8 pad_142[0xe];
@@ -401,7 +298,7 @@ struct Unk0203a750 {
     /* 000 */ u8 pad_00[0xe8];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0x44];
-    /* 130 */ struct Unk02030ad0B_16 mUnk_130;
+    /* 130 */ struct Unk02030ad0B mUnk_130;
     /* 13c */ u8 pad_13c[0x4];
     /* 140 */ u16 mUnk_140;
 };
@@ -416,19 +313,11 @@ void CEnvEffectWaterGameFilter::func_v19() {
     a0->mUnk_e8 = 1;
 }
 
-struct Unk0203a790 {
-    /* 000 */ u8 pad_00[0xe8];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x44];
-    /* 130 */ struct Unk02030ad0B_16 mUnk_130;
-};
-
 extern const struct Unk0209bdb8 data_0209c26a;
 
 void CEnvEffectWaterGameFilter::func_v20() {
-    struct Unk0203a790 *a0 = (struct Unk0203a790 *) this;
-    func_02030dc8((struct Unk0209bdb8 *) &data_0209c26a, (struct Unk02030ad0B *) &a0->mUnk_130);
-    a0->mUnk_e8 = 2;
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c26a, (struct Unk02030ad0B *) &mUnk_130);
+    mUnk_e8 = 2;
 }
 
 s32 CEnvEffectWaterGameFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
@@ -436,12 +325,6 @@ s32 CEnvEffectWaterGameFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
 }
 
 CEnvEffectWaterGameFilter::~CEnvEffectWaterGameFilter() {}
-
-struct Unk02009064_77 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_77 *mUnk_28;
-    /* 2c */ struct Unk02009064_77 *mUnk_2c;
-};
 
 CEnvEffectEventSign::CEnvEffectEventSign() {}
 

@@ -29,6 +29,8 @@ public:
     void func_0204fd24(s32 a1);
     void func_0204fda8(s32 a1);
     void func_0204fe24(s32 a1);
+    void func_0204fea8(s32 a1);
+    void func_0204ff24(s32 a1);
     void func_0204ff58(s32 a1);
     void func_0204ffd4(s32 a1);
     void func_02050008(s32 a1);
