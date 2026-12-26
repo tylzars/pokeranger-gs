@@ -326,10 +326,10 @@ void CFieldActor::func_v2(s32 a1) {
                 break;
             case 0:
             default:
-                func_020517e8((struct Unk020517e8 *) mUnk_5b0[i], (u16) (mUnk_124 + *(u16 *) &mUnk_7bc));
+                func_020517e8(mUnk_5b0[i], (u16) (mUnk_124 + *(u16 *) &mUnk_7bc));
                 break;
         }
-        ((UnkVirtuals *) mUnk_5b0[i])->func_v2(a1);
+        mUnk_5b0[i]->func_v2(a1);
     }
     i = 0;
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {

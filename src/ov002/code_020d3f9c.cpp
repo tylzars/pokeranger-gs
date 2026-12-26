@@ -1325,7 +1325,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     p->mUnk_5e0.func_v7();
                 }
                 if (mUnk_22ba == 1 && (d->mUnk_12 & 0x10) != 0) {
-                    UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
+                    CActorEffect *t = mUnk_22fc.func_v9(0);
 
                     ((CActorEffect *) t)->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                     p->mUnk_5b0[0] = t;
@@ -1437,7 +1437,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     case 6:
                     case 7: {
                         s32 f = 0x18e6;
-                        UnkStruct_02051784 *t;
+                        CActorEffect *t;
 
                         if (p->mUnk_bc0 == 7) {
                             f++;
@@ -1528,7 +1528,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                         case 0xf1:
                         case 0x17d: {
                             struct UnkS16x3 *w1;
-                            UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
+                            CActorEffect *t = mUnk_22fc.func_v9(0);
 
                             ((CActorEffect *) t)
                                 ->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1554,7 +1554,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                         case 0x6a: {
                             for (s32 i1 = 0; i1 < 2; i1++) {
                                 struct UnkS16x3 *w1;
-                                UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
+                                CActorEffect *t = mUnk_22fc.func_v9(0);
 
                                 ((CActorEffect *) t)
                                     ->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1804,7 +1804,7 @@ void CFieldContext::func_ov002_020d7fd4() {
     data_ov002_021298dc.func_ov002_020eccd4();
 }
 
-void CFieldContext::func_v7(s32 a1, s32 a2, s32 a3) {
+void CFieldContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     Unk0203f4a8 *v1;
     s32 v2;
 
@@ -2557,7 +2557,7 @@ void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
 }
 
 void CFieldTargetObject::func_v7() {
-    UnkStruct_02051784 *v2;
+    CActorEffect *v2;
 
     mUnk_04_0 = 0;
     for (s32 v1 = 0; v1 < 4; v1++) {

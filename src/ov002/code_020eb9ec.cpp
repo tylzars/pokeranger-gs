@@ -135,7 +135,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
 
 void CFieldNpc::func_v7() {
     s32 v1;
-    UnkStruct_02051784 *v2;
+    CActorEffect *v2;
 
     v1 = 0;
     mUnk_834 = mUnk_834 & ~2;

@@ -47,7 +47,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     s32 v4;
     s32 v5;
 
-    v1 = *(s32 *) ((u8 *) ((UnkVirtuals *) this)->func_v11(-1) + 0x848) != 0;
+    v1 = this->func_v11(-1)->mUnk_848 != 0;
     if (v1 != 0) {
         return v1;
     }

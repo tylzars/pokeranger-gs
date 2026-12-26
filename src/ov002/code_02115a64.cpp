@@ -29,10 +29,10 @@ void CCommuWaitingRoomState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_02115d40(a1, v2);
             break;
         case 5:
-            func_ov002_02115ffc((struct Unkov002_02115ffc *) a1, v2);
+            func_ov002_02115ffc(a1, v2);
             break;
         case 7:
-            func_ov002_021160d8((struct Unkov002_021160d8 *) a1, (struct Unk01ff8050B **) v2);
+            func_ov002_021160d8(a1, v2);
             break;
         case 3:
             func_ov002_02115e64(a1, v2);
@@ -205,7 +205,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
     return 1;
 }
 
-s32 CCommuWaitingRoomState::func_ov002_02115ffc(struct Unkov002_02115ffc *a1, CCommuDataManager *a2) {
+s32 CCommuWaitingRoomState::func_ov002_02115ffc(CFieldContext *a1, CCommuDataManager *a2) {
     class UnkStruct_020b61b0 *v1;
     s32 v2;
 
@@ -231,13 +231,13 @@ l1:
     return 1;
 }
 
-s32 CCommuWaitingRoomState::func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
+s32 CCommuWaitingRoomState::func_ov002_021160d8(CFieldContext *a1, CCommuDataManager *a2) {
     s32 v1;
     s32 v2;
 
-    if (((UnkVirtuals *) a2)->func_v12(a1) == 0) {
-        if (((UnkVirtuals *) a2)->func_v13() == 0) {
-            ((UnkVirtuals *) a2)->func_v11();
+    if (a2->func_v12() == 0) {
+        if (a2->func_v13() == 0) {
+            a2->func_v11();
         }
         return 0;
     }

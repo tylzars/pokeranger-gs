@@ -28,9 +28,9 @@ CActor *CActorEffectManage::func_v8() {
     return new CActorEffect;
 }
 
-UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
+CActorEffect *CActorEffectManage::func_v9(s32 a1) {
     u32 i;
-    UnkStruct_02051784 *v1;
+    CActorEffect *v1;
 
     v1 = 0;
     if (!mUnk_08) {
@@ -39,7 +39,7 @@ UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
     for (i = 0; i < mUnk_04; i++) {
         if (!mUnk_08[i]) {
             mUnk_08[i] = func_020523b8(a1);
-            v1 = (UnkStruct_02051784 *) mUnk_08[i];
+            v1 = (CActorEffect *) mUnk_08[i];
             mUnk_0c++;
             break;
         }

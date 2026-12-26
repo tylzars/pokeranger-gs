@@ -495,18 +495,13 @@ void func_020517cc(s32 a0, void *a1) {
     MIi_CpuCopyFast(a1, (void *) (a0 + 0x250), 0x10);
 }
 
-static inline void setAngle020517e8(struct Unk020517e8 *a0, u16 ang) {
-    a0->mUnk_16a = ang;
-    a0->mUnk_16c = (FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2];
-    a0->mUnk_170 = (FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
-}
-void func_020517e8(struct Unk020517e8 *a0, s32 a1) {
-    ((CActor *) a0)->func_02010968(a1);
-    if (a0->mUnk_240 != 0 && a0->mUnk_28 == 0) {
-        setAngle020517e8(a0, a1 - 0x4000);
+void func_020517e8(CActorEffect *a0, s32 a1) {
+    a0->func_02010968(a1);
+    if (a0->mUnk_240 != 0 && a0->mUnk_20.mUnk_08 == 0) {
+        a0->func_02053858_inline2(a1 - 0x4000);
         return;
     }
-    setAngle020517e8(a0, 0);
+    a0->func_02053858_inline2(0);
 }
 
 s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {

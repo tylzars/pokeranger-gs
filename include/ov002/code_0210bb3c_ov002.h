@@ -59,7 +59,7 @@ public:
     virtual void func_v3();
     virtual void func_v4(s32 a1, CCommuDataManager *a2);
     virtual void func_v5();
-    virtual void func_v7(s32 a1, s32 a2, s32 a3);
+    virtual void func_v7(s32 a1, s32 a2, class CCommuDataManager *a3);
     virtual void func_v9(struct Unk02022d24Y *a1);
     virtual void func_v10();
     virtual CFieldPlayer *func_v11(s32 a1);

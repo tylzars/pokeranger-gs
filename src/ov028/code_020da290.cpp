@@ -147,8 +147,6 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
 
 s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
     s32 v1;
-    UnkVirtuals *v2;
-    UnkVirtuals *v3;
     s32 v4;
     UnkStruct_020da2ac *a0 = this;
 
@@ -157,10 +155,8 @@ s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
         return v1;
     }
     mUnk_04.mUnk_8e0 = func_ov028_020da8ac(&a0->mUnk_1be8);
-    v2 = (UnkVirtuals *) &mUnk_04;
-    v2->func_v4(a1);
-    v3 = (UnkVirtuals *) &mUnk_8f0;
-    v3->func_v4(a1);
+    (&mUnk_04)->func_v4(a1);
+    (&mUnk_8f0)->func_v4(a1);
     a0->mUnk_1c08 = func_ov028_020da8ac(&a0->mUnk_1bf8);
     v4 = (mUnk_00 & 8) != 0;
     if (v4 != 1) {

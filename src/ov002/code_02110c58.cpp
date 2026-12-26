@@ -109,7 +109,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
         case 2:
             data_020aa2d4->func_020028bc();
             data_020aa2d4->func_02002960(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
-            ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
+            a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
             v5 = (v1->func_v11());

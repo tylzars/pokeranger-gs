@@ -10,6 +10,8 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
 #include "types.h"
+
+class CActorEffect;
 #include "ov002/field_follow_trail.h"
 #include "code_02074a94.h"
 #include "main/code_0200d080.h"
@@ -123,40 +125,6 @@ class CTextureVramBlock;
 class CFieldPartyNpc;
 struct Unk020d4140B;
 
-class UnkStruct_02051784 {
-public:
-    virtual ~UnkStruct_02051784();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10(struct Unk020031ac *a);
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17(s32 a);
-    virtual void func_v18();
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21();
-    virtual void func_v22(s32 a, s32 b, s32 c);
-    virtual void func_v23(s32 a);
-
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-};
-
 class CFieldActor : public CActor, public IFieldCollisionListener {
 public:
     CFieldActor();
@@ -203,7 +171,7 @@ public:
     void func_ov002_020f7a40(s32 a1, s32 a2);
 
     /* 1d8 */ CActorIcon mUnk_1d8;
-    /* 5b0 */ UnkStruct_02051784 *mUnk_5b0[4];
+    /* 5b0 */ CActorEffect *mUnk_5b0[4];
     /* 5c0 */ s32 mUnk_5c0[4];
     /* 5d0 */ s32 mUnk_5d0[4];
     /* 5e0 */ CActor mUnk_5e0;
@@ -827,7 +795,7 @@ public:
     CActorEffectManage();
     virtual ~CActorEffectManage();
     virtual CActor *func_v8();
-    virtual UnkStruct_02051784 *func_v9(s32 a1);
+    virtual CActorEffect *func_v9(s32 a1);
 };
 
 class CFieldActorEffectManage : public CActorEffectManage {
@@ -838,11 +806,11 @@ public:
     virtual void func_02012868();
     virtual void func_v6(s32 a);
     virtual void func_v3();
-    virtual UnkStruct_02051784 *func_v9(s32 a);
-    void func_ov002_020db248(UnkStruct_02051784 *a1, s32 a2);
-    void func_ov002_020db2ac(UnkStruct_02051784 *a1, s32 a2);
-    void func_ov002_020db310(UnkStruct_02051784 *a1, s32 a2);
-    void func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2);
+    virtual CActorEffect *func_v9(s32 a);
+    void func_ov002_020db248(CActorEffect *a1, s32 a2);
+    void func_ov002_020db2ac(CActorEffect *a1, s32 a2);
+    void func_ov002_020db310(CActorEffect *a1, s32 a2);
+    void func_ov002_020db374(CActorEffect *a1, s32 a2);
 
     /* 14 */ s32 *mUnk_14;
     /* 18 */ s32 *mUnk_18;
@@ -911,7 +879,7 @@ public:
     class CFieldTargetObject *GetUnk08(s32 i) {
         return (class CFieldTargetObject *) mUnk_08[i];
     }
-    void func_ov002_020ed57c(struct Unk01ff8050B **a1);
+    void func_ov002_020ed57c(class CCommuDataManager *a1);
     void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
     void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
     void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
@@ -1021,7 +989,7 @@ public:
     virtual void func_v4(s32 a, CCommuDataManager *b);
     virtual void func_v5();
     virtual void func_v6();
-    virtual void func_v7(s32 a, s32 b, s32 c);
+    virtual void func_v7(s32 a, s32 b, class CCommuDataManager *c);
     virtual void func_v8(s32 a, s32 b, s32 c, u16 d, s32 e);
     virtual void func_v9(struct Unk02022d24Y *a);
     virtual void func_v10();

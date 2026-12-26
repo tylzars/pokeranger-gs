@@ -238,7 +238,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
 }
 
 void CFieldContext::func_ov002_0210dc4c(CCommuDataManager *a1) {
-    mUnk_1f3c->func_ov002_020ed57c((struct Unk01ff8050B **) a1);
+    mUnk_1f3c->func_ov002_020ed57c(a1);
     mUnk_1f3c->func_ov002_020ed7fc(&mUnk_b0);
 }
 
@@ -624,8 +624,7 @@ struct Unkov002_0210e89cY {
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
-void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
-    CCommuDataManager *a3 = (CCommuDataManager *) param_3;
+void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     CFieldPlayer *v7;
     CFieldPartyManage *v6;
     s32 v5;

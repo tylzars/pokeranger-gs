@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class CTextureBase;
+class CActorEffect;
 
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200fbcc.h"
@@ -25,4 +25,3 @@ struct Unk020136c4 {
 
 struct Unk0205f25c;
 struct Unk0205f2b4;
-class UnkStruct_02051784;

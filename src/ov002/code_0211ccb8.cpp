@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "ov002/code_0211ccb8.h"
+#include "ov002/code_020ed988.h"
 #include "main/code_02096684.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -460,13 +461,13 @@ s32 func_ov002_0211d34c(s32 *a0) {
 }
 
 s32 func_ov002_0211d3ac(s32 *a0) {
-    struct Unk01ff8050B **v1;
+    CFieldTargetObject *v1;
 
-    v1 = (struct Unk01ff8050B **) data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.func_02012e2c(*a0);
     if (!v1) {
         return 0;
     }
-    return (*v1)->mUnk_d0(v1);
+    return v1->func_v52();
 }
 
 s32 func_ov002_0211d3dc(void) {
@@ -488,33 +489,33 @@ s32 func_ov002_0211d434(void) {
 }
 
 s32 func_ov002_0211d454(s32 *a0) {
-    struct Unk01ff8050B **v1;
+    CFieldTargetObject *v1;
 
-    v1 = (struct Unk01ff8050B **) data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.func_02012e2c(*a0);
     if (!v1) {
         return 0;
     }
-    return (*v1)->mUnk_84(v1, -1);
+    return v1->func_v33(-1);
 }
 
 s32 func_ov002_0211d488(s32 *a0) {
-    struct Unk01ff8050B **v1;
+    CFieldTargetObject *v1;
 
-    v1 = (struct Unk01ff8050B **) data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.func_02012e2c(*a0);
     if (!v1) {
         return 0;
     }
-    return (*v1)->mUnk_88(v1, -1);
+    return v1->func_v34(-1);
 }
 
 s32 func_ov002_0211d4bc(s32 *a0) {
-    struct Unk01ff8050B **v1;
+    CFieldTargetObject *v1;
 
-    v1 = (struct Unk01ff8050B **) data_ov002_021298fc.func_02012e2c(*a0);
+    v1 = data_ov002_021298fc.func_02012e2c(*a0);
     if (!v1) {
         return 0;
     }
-    return (*v1)->mUnk_8c(v1, -1);
+    return v1->func_v35(-1);
 }
 
 s32 func_ov002_0211d4f0(void) {

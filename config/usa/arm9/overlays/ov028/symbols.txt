@@ -322,14 +322,14 @@ _ZN18UnkStruct_020da2ac19func_ov028_020da88cEP8UnkS32x4iii kind:function(arm,siz
 _ZN18UnkStruct_020da2ac19func_ov028_020da8acEP8UnkS32x4 kind:function(arm,size=0x48) addr:0x020da8ac
 _ZN9CDemoWave19func_ov028_020da8f4Ev kind:function(arm,size=0x70) addr:0x020da8f4
 _ZN9CDemoWave19func_ov028_020da964Ev kind:function(arm,size=0xc) addr:0x020da964
-_ZN9CDemoWave7func_v4Ev kind:function(arm,size=0x204) addr:0x020da970
+_ZN9CDemoWave7func_v4Ei kind:function(arm,size=0x204) addr:0x020da970
 _ZN9CDemoWave7func_v5Ev kind:function(arm,size=0x30) addr:0x020dab74
 _ZN9CDemoWave7func_v2EiP11Unk020031ac kind:function(arm,size=0x34) addr:0x020daba4
 _ZN9CDemoWave7func_v3EP17IDrawableListener kind:function(arm,size=0x260) addr:0x020dabd8
 _ZN9CDemoWaveD0Ev kind:function(arm,size=0x14) addr:0x020dae38
 _ZN10CDemoCloud19func_ov028_020dae4cEv kind:function(arm,size=0x84) addr:0x020dae4c
 _ZN10CDemoCloud19func_ov028_020daed0Ev kind:function(arm,size=0x10) addr:0x020daed0
-_ZN10CDemoCloud7func_v4Ev kind:function(arm,size=0xc4) addr:0x020daee0
+_ZN10CDemoCloud7func_v4Ei kind:function(arm,size=0xc4) addr:0x020daee0
 _ZN10CDemoCloud7func_v5Ev kind:function(arm,size=0x30) addr:0x020dafa4
 _ZN10CDemoCloud7func_v2EiP11Unk020031ac kind:function(arm,size=0x48) addr:0x020dafd4
 _ZN10CDemoCloud7func_v3EP17IDrawableListener kind:function(arm,size=0x240) addr:0x020db01c

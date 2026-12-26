@@ -85,7 +85,7 @@ void CDemoCloud::func_ov028_020dae4c() {
             mUnk_10[i][j] = MATH_Rand16_i(&gRandContext, 0);
         }
     }
-    ((UnkVirtuals *) this)->func_v4(1);
+    this->func_v4(1);
     mUnk_04 = -0x1000;
 }
 
@@ -109,7 +109,12 @@ struct Unkov028_020dabd8X {
     /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
-CDemoCloud *CDemoCloud::func_v4() {
+static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
+CDemoCloud *CDemoCloud::func_v4(s32 a1) {
     mUnk_10d4 -= 0x333;
     mUnk_10d4 %= 0x100000;
     s32 y = -0xa0000;

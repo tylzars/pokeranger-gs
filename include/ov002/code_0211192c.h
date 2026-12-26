@@ -74,7 +74,7 @@ public:
     s32 func_ov002_021124b0();
 
     /* 008 */ class CFieldPokemon *mUnk_08;
-    /* 00c */ class CActor *mUnk_0c;
+    /* 00c */ class CFieldTargetObject *mUnk_0c;
     /* 010 */ CFieldTargetLineHandle mUnk_10;
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s32 mUnk_c0;

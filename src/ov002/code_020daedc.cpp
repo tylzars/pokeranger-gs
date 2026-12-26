@@ -134,8 +134,8 @@ void CFieldActorEffectManage::func_v3() {
     } while (v6 < (u32) ((u32) (mUnk_04 + 0x1f) >> 5));
 }
 
-UnkStruct_02051784 *CFieldActorEffectManage::func_v9(s32 a1) {
-    UnkStruct_02051784 *v1;
+CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {
+    CActorEffect *v1;
     s32 v2;
     s32 *v3;
     s32 v4;
@@ -143,7 +143,7 @@ UnkStruct_02051784 *CFieldActorEffectManage::func_v9(s32 a1) {
     s32 *v6;
 
     v1 = CActorEffectManage::func_v9(a1);
-    v2 = func_02012e70((struct Unk02012e70 *) this, (class CActorEffect *) v1);
+    v2 = func_02012e70((struct Unk02012e70 *) this, v1);
     if (v2 >= 0) {
         v3 = mUnk_14;
         v4 = v2 / 0x20;
@@ -155,13 +155,13 @@ UnkStruct_02051784 *CFieldActorEffectManage::func_v9(s32 a1) {
     return v1;
 }
 
-void CFieldActorEffectManage::func_ov002_020db248(UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db248(CActorEffect *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70((struct Unk02012e70 *) this, (class CActorEffect *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, a1);
     if (v1 < 0) {
         return;
     }
@@ -175,13 +175,13 @@ void CFieldActorEffectManage::func_ov002_020db248(UnkStruct_02051784 *a1, s32 a2
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void CFieldActorEffectManage::func_ov002_020db2ac(UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db2ac(CActorEffect *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70((struct Unk02012e70 *) this, (class CActorEffect *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, a1);
     if (v1 < 0) {
         return;
     }
@@ -195,13 +195,13 @@ void CFieldActorEffectManage::func_ov002_020db2ac(UnkStruct_02051784 *a1, s32 a2
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void CFieldActorEffectManage::func_ov002_020db310(UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db310(CActorEffect *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70((struct Unk02012e70 *) this, (class CActorEffect *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, a1);
     if (v1 < 0) {
         return;
     }
@@ -215,13 +215,13 @@ void CFieldActorEffectManage::func_ov002_020db310(UnkStruct_02051784 *a1, s32 a2
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-void CFieldActorEffectManage::func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2) {
+void CFieldActorEffectManage::func_ov002_020db374(CActorEffect *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 *v4;
 
-    v1 = func_02012e70((struct Unk02012e70 *) this, (class CActorEffect *) a1);
+    v1 = func_02012e70((struct Unk02012e70 *) this, a1);
     if (v1 < 0) {
         return;
     }

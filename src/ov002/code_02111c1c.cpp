@@ -1,4 +1,5 @@
 #include "ov002/code_0211192c.h"
+#include "ov002/code_020ed988.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -233,7 +234,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
     Unk020031ac *v8;
     CFieldPokemon *v9;
     s32 v10;
-    CActor *v11;
+    CFieldTargetObject *v11;
     CFieldPokemon *v12;
     CFieldPokemon *v13;
 
@@ -263,7 +264,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
         case 2:
             ((struct Unkov002_0210b774 *) a1->func_v11(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
-            if (((UnkVirtuals *) v11)->func_v37() != 0 || mUnk_0c->mUnk_04_0 == 0) {
+            if (v11->func_v37() != 0 || mUnk_0c->mUnk_04_0 == 0) {
                 mUnk_2cc = 5;
                 v12 = mUnk_08;
                 v12->mUnk_860_0 = 0;
@@ -300,7 +301,7 @@ void CCommuFieldTargetClearState::func_v0(s32 a1, s32 a2) {
             if (!mUnk_08) {
                 return;
             }
-            mUnk_0c = (CActor *) a2;
+            mUnk_0c = (CFieldTargetObject *) a2;
             mUnk_2d4 = 0x801;
             func_ov002_021120e0();
             mUnk_08->func_ov002_020f7764(0x21f, -1);

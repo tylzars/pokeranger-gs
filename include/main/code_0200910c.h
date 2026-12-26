@@ -4,6 +4,8 @@
 #include "ov003/code_020eb170.h"
 #include "unk_plain_types.h"
 #include "types.h"
+
+class CActorEffect;
 #include "main/script_block.h"
 #include "main/code_02013730.h"
 #include "main/code_02008470.h"
@@ -20,7 +22,6 @@ struct Unk020114d4;
 struct Unk0204f2c4;
 struct Unk0204f3a8;
 struct Unk0204f508;
-struct Unk020517e8;
 struct Unk02056300;
 struct Unk02056c28;
 struct Unk02056c70;
@@ -150,20 +151,6 @@ struct Unk0204f3a8 {
     /* 04 */ u8 pad_04[0xf0];
     /* f4 */ s32 mUnk_f4;
     /* f8 */ s32 mUnk_f8;
-};
-
-struct Unk020517e8 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x24];
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x13e];
-    /* 16a */ u16 mUnk_16a;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x72];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x59];
-    /* 240 */ u16 mUnk_240;
 };
 
 struct Unk02056300 {
@@ -444,7 +431,7 @@ struct Unk020bd31c {
     /* 01d3 */ u8 pad_1d3[0x1];
     /* 01d4 */ void *mUnk_1d4;
     /* 01d8 */ struct Unk0204f2c4 mUnk_1d8;
-    /* 05b0 */ struct Unk020517e8 *mUnk_5b0[4];
+    /* 05b0 */ CActorEffect *mUnk_5b0[4];
     /* 05c0 */ s32 mUnk_5c0[4];
     /* 05d0 */ s32 mUnk_5d0[4];
     /* 05e0 */ struct Unk01ff8050B *mUnk_5e0;

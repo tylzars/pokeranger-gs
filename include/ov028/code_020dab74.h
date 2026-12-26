@@ -19,7 +19,7 @@ public:
     virtual ~CDemoWave() {}
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v4();
+    virtual void func_v4(s32 a1);
     virtual void func_v5();
     void func_ov028_020da8f4();
     void func_ov028_020da964();
@@ -40,7 +40,7 @@ public:
     virtual ~CDemoCloud() {}
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual CDemoCloud *func_v4();
+    virtual CDemoCloud *func_v4(s32 a1);
     virtual void func_v5();
     void func_ov028_020dae4c();
     void func_ov028_020daed0();
