@@ -259,12 +259,12 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     v7 = 8 << v6->mUnk_20;
     v9 = 8 << v6->mUnk_24;
     G3_Begin(1);
+    reg_G3_TEXCOORD = 0;
     v13 = (s16) - (v7 >> 1);
     v12 = (s16) - (v9 >> 1);
     v14 = (s16) (v7 >> 1);
     v16 = (s16) (v9 >> 1);
     v11 = v7 << 0x14 >> 0x10;
-    reg_G3_TEXCOORD = 0;
     G3_Vtx(v13, v12, 0);
     v15 = v9 << 0x14 >> 0x10;
     reg_G3_TEXCOORD = v11;
@@ -305,7 +305,6 @@ struct Unk0200fe58C_7 {
     /* 0c */ s32 *mUnk_0c;
 };
 
-// non-matching: regs
 static inline Unk0201071cF *func_ov028_020d54d8_inline2(struct Unk0200fe58C_7 *a0, s32 a1) {
     return a0->mUnk_08[a1];
 }
