@@ -44,6 +44,8 @@
 #include "g3_inlines.h"
 #include "gx_inlines.h"
 
+struct Unkov023_020d0690V *data_ov023_020d9460;
+
 Unk020c20cc data_ov023_020d8c80[97] = {
     (Unk020c20cc) func_ov023_020d12f8,
     (Unk020c20cc) func_ov023_020d1330,
@@ -519,3 +521,5 @@ void CWaterContext::func_ov023_020d0ca8() {
 }
 
 void func_ov023_020d0d94(CWaterContext *a0) {}
+
+CWaterContext data_ov023_020d9470;

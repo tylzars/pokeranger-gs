@@ -92,27 +92,3 @@ void func_ov004_02283de4(void) {
     v1 = data_ov004_022af91c.mUnk_00[data_ov004_022f19e8.mUnk_00];
     func_ov004_0228f694(data_ov004_022f19e8.mUnk_04, v1, v1);
 }
-
-void func_ov004_02283e10(void) {
-    func_ov004_02283e48();
-    func_ov004_0227dc5c(0x1e);
-    func_ov004_0227d1c8(0);
-    func_ov004_0227e120(1);
-    StartSoundSeq(0xb);
-    func_ov004_02281b5c(func_ov004_02283ec8);
-}
-
-void func_ov004_02283e48(void) {
-    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
-    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
-    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
-}
-
-void func_ov004_02283ec8(void) {
-    StartBlendBrightnessFade(2, 0, 0x15, 8);
-    CombineDispcntBits(0, 0x15);
-    func_ov004_02281b5c(UpdateLinkMessageFadeIn);
-}

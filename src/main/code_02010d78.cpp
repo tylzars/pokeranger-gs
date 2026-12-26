@@ -168,5 +168,3 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         G3_PopMtx(1);
     }
 }
-
-s32 data_020ab224;

@@ -54,11 +54,3 @@ void UpdateUsbChoiceMessageClose(void) {
         func_ov004_02281b5c(func_ov004_0228f12c);
     }
 }
-
-void CreateBg2ScrBuffer(const void *scr) {
-    Bg2ScrBuffer *bg2ScrBuffer = func_ov004_022975e8(0x608, 4);
-    gBg2ScrBuffer.mUnk_00 = bg2ScrBuffer;
-    MIi_CpuCopyFast(scr, bg2ScrBuffer->mScr, 0x600);
-    gBg2ScrBuffer.mUnk_00->mTask =
-        func_ov004_022988b4(1, AdvanceBg2ScrUpload, NULL, 0x78);
-}

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "tp.h"
+#include "ov004/code_0227d2d4.h"
 
 struct Unkov004_022f1998;
 struct Unkov004_022971ac;

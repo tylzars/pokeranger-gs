@@ -81,17 +81,3 @@ BOOL AreStringEndsEqual(const u8 *first, const char *second, s32 endLength) {
     }
     return 0;
 }
-
-void InitOamRanges(void) {
-    s32 bufferIndex;
-
-    gOamRanges = func_ov004_022975e8(0x450, 4);
-    for (bufferIndex = 0; bufferIndex < 2; bufferIndex++) {
-        gOamRanges[bufferIndex].mFreeRanges = CreateFilledPointerStack(0x20, &gOamRanges[bufferIndex], 0x10);
-        gOamRanges[bufferIndex].mNodeList = CreateNodeList();
-        gOamRanges[bufferIndex].mListStart.mEntries = GetOamBufferEntry(bufferIndex, 0x40);
-        gOamRanges[bufferIndex].mListEnd.mEntries = GetOamBufferEntry(bufferIndex, 0x7f) + 1;
-        func_ov004_02297fb4(gOamRanges[bufferIndex].mNodeList, &gOamRanges[bufferIndex].mListStart);
-        func_ov004_02297fa4(gOamRanges[bufferIndex].mNodeList, &gOamRanges[bufferIndex].mListEnd);
-    }
-}

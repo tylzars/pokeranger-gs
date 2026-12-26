@@ -25,8 +25,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unkov023_020d0690V *data_ov023_020d9460;
-
 struct Unkov023_020d4d58 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;

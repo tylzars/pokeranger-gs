@@ -13,9 +13,3 @@ void PlaceScrollBar(s32 offset) {
     func_ov004_02296274(scrollBar->mResource, -1, scrollBar->mX, offset + scrollBar->mY);
     gScrollBar->mOffset = offset;
 }
-
-void CreateApScan(void) {
-    if (gApScan == NULL) {
-        gApScan = func_ov004_022975e8(0x1e60, HEAP_ALIGN_CACHE_LINE);
-    }
-}

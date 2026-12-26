@@ -35,9 +35,3 @@ void *PopPointerStack(PointerStack *stack) {
     OS_EnableIrqMask(interrupts);
     return pointer;
 }
-
-void InitBlendBrightnessFadeSlotsFaded(void) {
-    gBlendBrightnessFadeSlots = func_ov004_022975e8(0x18, 4);
-    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0x10);
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, 0x10);
-}
