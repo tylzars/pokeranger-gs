@@ -523,12 +523,12 @@ src/ov002/code_0210aac8.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_0210b5bc.cpp:
-    .text       start:0x0210b5bc end:0x0210bb3c
+    .text       start:0x0210b5bc end:0x0210bba4
     .data       start:0x02124d24 end:0x02124dfc
 
 // provisional: file name and boundaries
 src/ov002/code_0210bb3c_ov002.cpp:
-    .text       start:0x0210bb3c end:0x0210bef4
+    .text       start:0x0210bba4 end:0x0210bef4
     .init       start:0x021204e4 end:0x02120510
     .ctor       start:0x0212083c end:0x02120840
     .data       start:0x02124dfc end:0x02124e3c
