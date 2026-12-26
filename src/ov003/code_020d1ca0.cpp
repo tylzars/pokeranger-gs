@@ -266,37 +266,20 @@ void CCaptureContext::func_ov003_020d1d38() {
     mUnk_18 = -1;
 }
 
-struct Unkov003_020d2284W {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
-struct Unkov003_020d2284V {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2284W mUnk_20;
-};
-
 void CCaptureContext::func_ov003_020d2284() {
     Unk020b797c *v1;
-    struct Unkov003_020d2284V *v2;
+    struct Unkov003_0211de30 *v2;
     u32 v3;
-    struct Unkov003_020d2284W *v4;
+    struct Unkov003_0211de30B *v4;
     u32 v5;
     s32 v6;
-    struct Unkov003_020d2284W *v7;
+    struct Unkov003_0211de30B *v7;
     struct Unkov003_020f26f4B *v8;
 
     v1 = &data_020b797c;
-    v2 = (Unkov003_020d2284V *) (func_v20());
+    v2 = func_v20();
     v3 = data_020b797c.mUnk_00;
-    v4 = &v2->mUnk_20;
+    v4 = v2->mUnk_20;
     v5 = 0;
     v2->mUnk_1c = v3;
     while (v5 < v2->mUnk_1c) {
@@ -389,38 +372,28 @@ void CCaptureContext::func_v11() {
 
 struct Unkov003_020edb9c;
 
-struct Unkov003_020d2644Z {
-    /* 00 */ s32 pad_00[3];
-};
-
-struct Unkov003_020d2644Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d2644Z mUnk_20;
-};
-
 void CCaptureContext::func_ov003_020d2644() {
-    struct Unkov003_020d2644Z *a;
-    struct Unkov003_020d2644Y *v1;
+    struct Unkov003_0211de30B *a;
+    struct Unkov003_0211de30 *v1;
     u32 v2;
     Unk02061940B *v3;
-    struct Unkov003_020d2644Z *v4;
+    struct Unkov003_0211de30B *v4;
     struct Unkov003_020edb9c *v5;
     struct Unkov003_020edb9c *v6;
     struct Unkov003_020edb9c *v7;
 
     func_ov003_020d2284();
-    v1 = (Unkov003_020d2644Y *) (func_v20());
+    v1 = func_v20();
     v2 = 0;
     if (v2 < v1->mUnk_1c) {
         v3 = data_020b797c.mUnk_0c;
-        v4 = &v1->mUnk_20;
+        v4 = v1->mUnk_20;
         do {
             if (func_ov003_020d40cc()) {
                 v5 = (Unkov003_020edb9c *) new CCapturePokemonNormalState;
                 data_ov003_0211e22c->func_ov003_020f37b8(v2, v1->mUnk_1c, v3, (FN **) v5);
             } else {
-                a = &v1->mUnk_20;
+                a = v1->mUnk_20;
                 v7 = (Unkov003_020edb9c *) new CCapturePokemonNormalState;
                 func_ov003_020d37a4((s32) &a[v2], v7);
             }
@@ -569,12 +542,12 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
                 mUnk_54->func_ov003_020f9224(0, mUnk_34);
             }
         } else if (func_v15() != 0) {
-            struct Unkov003_020d2a64Y *p = (Unkov003_020d2a64Y *) func_v20();
+            struct Unkov003_0211de30 *p = func_v20();
 
             if (p->mUnk_00 == 3) {
                 mUnk_37 = 0;
                 for (enum Unkov003_020d2a64E i = UNKOV003_020D2A64E_0; i < 4; i = (enum Unkov003_020d2a64E)(i + 1)) {
-                    if (p->mUnk_05[i].mUnk_00 == 0) {
+                    if (p->mUnk_04[i].mUnk_01 == 0) {
                         mUnk_37 = 1 << i;
                     }
                 }
@@ -1011,7 +984,7 @@ void func_ov003_020d3724(void *a0, s32 a1) {
 
 void CCaptureContext::func_ov003_020d3754(s32 a1) {
     CCapturePlayer *p = data_ov003_0211e230->mUnk_00[a1];
-    struct Unkov003_020d3254C *r = (Unkov003_020d3254C *) func_v20();
+    struct Unkov003_0211de30 *r = func_v20();
 
     if (p != 0) {
         p->func_v12((u8) a1, r->mUnk_04[a1].mUnk_01);
@@ -1055,21 +1028,21 @@ s32 CCaptureContext::func_ov003_020d382c() {
 }
 
 void CCaptureContext::func_v19() {
-    struct Unkov003_020d3254C *r = (Unkov003_020d3254C *) func_v20();
+    struct Unkov003_0211de30 *r = func_v20();
 
     r->mUnk_00 = func_ov003_020d1644();
     if (r->mUnk_00 == 0) {
         r->mUnk_00 = 1;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct Unkov003_020d3254A *e = &r->mUnk_04[i];
+        struct Unkov003_0211de30A *e = &r->mUnk_04[i];
         CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
         if (e != 0 && p != 0 && (e->mUnk_01 = p->mUnk_159) != 0) {
             e->mUnk_04 = p->func_v2();
         }
     }
     u32 i;
-    struct Unkov003_020d3254B *e;
+    struct Unkov003_0211de30B *e;
     r->mUnk_1c = func_ov003_020d1660();
     e = r->mUnk_20;
     for (i = 0; i < r->mUnk_1c; ++i, ++e) {

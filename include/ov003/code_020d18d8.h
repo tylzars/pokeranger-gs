@@ -56,17 +56,6 @@ class CCaptureActorDataManage;
 
 enum Unkov003_020d2a64E { UNKOV003_020D2A64E_0 };
 
-struct Unkov003_020d2a64Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
-};
-
-struct Unkov003_020d2a64Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x1];
-    /* 05 */ struct Unkov003_020d2a64Z mUnk_05[4];
-};
-
 struct Unkov003_02117438B {
     /* 00 */ struct Unk020031ac mUnk_00[8];
     /* 40 */ u32 mUnk_40;
@@ -292,30 +281,6 @@ extern class CCaptureCommandManage data_ov003_0211df3c;
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
 void func_ov003_020d3724(void *a0, s32 a1);
-
-struct Unkov003_020d3254A {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unkov003_020d3254B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unkov003_020d3254C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020d3254A mUnk_04[4];
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_020d3254B mUnk_20[1];
-};
 
 #include "ov002/code_020da1d0.h"
 

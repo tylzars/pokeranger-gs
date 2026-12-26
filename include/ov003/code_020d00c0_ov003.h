@@ -218,6 +218,13 @@ public:
     /* 200 */ s32 mUnk_200;
 };
 
+struct Unkov003_0211de30A {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ u16 mUnk_04;
+};
+
 struct Unkov003_0211de30B {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -232,7 +239,7 @@ struct Unkov003_0211de30B {
 struct Unkov003_0211de30 {
     void func_ov003_020d0838();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x18];
+    /* 04 */ struct Unkov003_0211de30A mUnk_04[4];
     /* 1c */ u32 mUnk_1c;
     /* 20 */ struct Unkov003_0211de30B mUnk_20[18];
     /* f8 */ u8 pad_f8[0x8];
