@@ -5016,14 +5016,15 @@ _ZTI15CPadKeyEmulator kind:data(any) addr:0x020a1cf0
 _ZTS15CPadKeyEmulator kind:data(any) addr:0x020a1cfc
 _ZTV15CPadKeyEmulator kind:data(any) addr:0x020a1d10
 _ZTV7CPadKey kind:data(any) addr:0x020a1d28
-_ZTI11CTouchPanel kind:data(any) addr:0x020a1d40
-_ZTI15CTouchPanelNone kind:data(any) addr:0x020a1d48
-_ZTI17CTouchPanelDirect kind:data(any) addr:0x020a1d54
-_ZTI19CTouchPanelEmulator kind:data(any) addr:0x020a1d60
-_ZTS11CTouchPanel kind:data(any) addr:0x020a1d6c
-_ZTS15CTouchPanelNone kind:data(any) addr:0x020a1d7c
-_ZTS17CTouchPanelDirect kind:data(any) addr:0x020a1d90
-_ZTS19CTouchPanelEmulator kind:data(any) addr:0x020a1da4
+data_020a1d30 kind:data(any) addr:0x020a1d30
+_ZTI11CTouchPanel kind:data(any) addr:0x020a1d40 weak
+_ZTI15CTouchPanelNone kind:data(any) addr:0x020a1d48 weak
+_ZTI17CTouchPanelDirect kind:data(any) addr:0x020a1d54 weak
+_ZTI19CTouchPanelEmulator kind:data(any) addr:0x020a1d60 weak
+_ZTS11CTouchPanel kind:data(any) addr:0x020a1d6c weak
+_ZTS15CTouchPanelNone kind:data(any) addr:0x020a1d7c weak
+_ZTS17CTouchPanelDirect kind:data(any) addr:0x020a1d90 weak
+_ZTS19CTouchPanelEmulator kind:data(any) addr:0x020a1da4 weak
 _ZTV17CTouchPanelDirect kind:data(any) addr:0x020a1dbc
 _ZTV15CTouchPanelNone kind:data(any) addr:0x020a1dd4
 _ZTV11CTouchPanel kind:data(any) addr:0x020a1dec
@@ -5820,7 +5821,7 @@ data_020aa0c8 kind:bss addr:0x020aa0c8
 @116 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss addr:0x020aa0f4
 data_020aa18c kind:bss addr:0x020aa18c
-@1652 kind:bss addr:0x020aa190 local
+@2494 kind:bss addr:0x020aa190 local
 gGameData kind:bss addr:0x020aa19c
 data_020aa272 kind:bss addr:0x020aa272
 gEventFlags kind:bss addr:0x020aa2c4

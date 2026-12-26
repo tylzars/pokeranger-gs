@@ -10446,3 +10446,7 @@ alias data_ov003_0211b498 _ZTV18CCaptureStylerLine 8
 
 alias data_020a26fc _ZTV11CGameSystem 8
 alias data_ov003_0211bd64 _ZTV26CCapturePokemonNormalState 8
+alias data_020a1dc4 _ZTV17CTouchPanelDirect 8
+alias data_020a1ddc _ZTV15CTouchPanelNone 8
+alias data_020a1df4 _ZTV11CTouchPanel 8
+alias data_020a1e0c _ZTV19CTouchPanelEmulator 8
