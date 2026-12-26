@@ -4,8 +4,8 @@
 #include "code_02090ba8.h"
 #include "ov004/exp_heap.h"
 #include "code_022744ac.h"
+#include "ov004/code_0229759c.h"
 
-void *_Z19func_ov004_022975e8ji(u32 size, s32 alignment);
 extern struct ApStore *gApStore;
 
 void WriteApEntryToNvram(s32 entryIndex) {
@@ -41,7 +41,7 @@ void WriteApEntryToNvram(s32 entryIndex) {
                 MATH_CalcCRC16(&gApStore->mWorkCopy.mCrcTable, gApStore->mPages[slotIndex].mEntry.mIspId, 0xfe);
         }
     }
-    workBuffer = _Z19func_ov004_022975e8ji(0x100, HEAP_ALIGN_CACHE_LINE);
+    workBuffer = func_ov004_022975e8(0x100, HEAP_ALIGN_CACHE_LINE);
     func_ov004_022744ac(gApStore, entryFlags, workBuffer);
     FreeExpHeapBlockAndClearPointer(&workBuffer);
 }

@@ -6,8 +6,8 @@
 #include "code_02080988.h"
 #include "code_02081170.h"
 #include "code_02274288.h"
+#include "ov004/code_022752ec_ov004.h"
 
-u64 _Z19func_ov004_022752ectjhh(u16 a0, u32 a1, u8 a2, u8 a3);
 RTCResult func_020808dc(RTCDate *date);
 
 BOOL func_ov004_022756e0(DWCWiFiInfo *a0) {
@@ -47,7 +47,7 @@ BOOL func_ov004_022756e0(DWCWiFiInfo *a0) {
             v6 = v6 * 0x5d588b65 + 0x269ec3;
         }
         a0->mRandomHistory = v6;
-        a0->mNotAttestedId = _Z19func_ov004_022752ectjhh(a0->mRandomHistory, v1, b, 0);
+        a0->mNotAttestedId = func_ov004_022752ec(a0->mRandomHistory, v1, b, 0);
     }
     return 1;
 }

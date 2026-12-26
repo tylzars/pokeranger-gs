@@ -7,7 +7,7 @@
 #include "code_02085554.h"
 #include "ov004/ap_scan.h"
 
-void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0);
+void func_ov004_0229007c(WirelessMessage *a0);
 
 struct Unkov004_0228fe84 {
     /* 00 */ u8 pad_00[0x1];
@@ -44,14 +44,14 @@ s32 func_ov004_0228ff84(void) {
     gApScan->mStopRequested = 1;
     WM_ReadStatus(&gApScan->mStatus);
     if (gApScan->mStatus.mUnk_000 != 2) {
-        if (WM_Reset(_Z19func_ov004_0229007cP15WirelessMessage) != 2) {
+        if (WM_Reset(func_ov004_0229007c) != 2) {
             return 0;
         }
         do {
             WM_ReadStatus(&gApScan->mStatus);
         } while (gApScan->mStatus.mUnk_000 != 2);
     }
-    if (WM_End(_Z19func_ov004_0229007cP15WirelessMessage) != 2) {
+    if (WM_End(func_ov004_0229007c) != 2) {
         return 0;
     }
     return 1;
@@ -62,7 +62,7 @@ extern const u8 data_ov004_022afd50[];
 struct Unkov004_022900e0Msg;
 void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0);
 
-s32 _Z19func_ov004_02290020PP11ApScanEntry(ApScanEntry **a0) {
+s32 func_ov004_02290020(ApScanEntry **a0) {
     s32 n = 0;
     s32 i;
     ApScanEntry *e = (ApScanEntry *) &gApScan->mEntries;
@@ -77,7 +77,7 @@ s32 _Z19func_ov004_02290020PP11ApScanEntry(ApScanEntry **a0) {
     return n;
 }
 
-void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0) {
+void func_ov004_0229007c(WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         return;
     }

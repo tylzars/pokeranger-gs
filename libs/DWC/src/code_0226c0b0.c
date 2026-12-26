@@ -50,7 +50,7 @@ s32 _ZN5CHeap7func_v1Eii();
 s32 _Z13func_02000e38P5CHeapPv();
 void *_Z13func_020010ecii();
 void _Z13func_02001124Pv();
-s32 _Z19func_ov004_022816a0Pvii();
+s32 func_ov004_022816a0();
 
 void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2) {
     OSIntrMode v1;
@@ -70,7 +70,7 @@ void func_ov004_0226c1d4(u8 *a0) {
     void *v1;
 
     v1 = _Z13func_020010ecii(0x40000, 4);
-    _Z19func_ov004_022816a0Pvii(v1, func_ov004_0226c208(), 0);
+    func_ov004_022816a0(v1, func_ov004_0226c208(), 0);
     _Z13func_02001124Pv(v1);
 }
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov004/edit_keyboard_create.h"
 #include "ov004/code_0228ca8c.h"
 #include "types.h"
 
@@ -20,7 +21,7 @@ extern "C" {
 
 void UpdateConnectRelease(void);
 
-void func_ov004_0228e420(s32 a0);
+void func_ov004_0228e420(TaskEntry *task, void *arg);
 
 #ifdef __cplusplus
 }

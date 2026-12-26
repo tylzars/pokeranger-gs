@@ -61,7 +61,7 @@ void func_ov004_02286c70(s32 a0, s32 a1);
 void func_ov004_02286cfc(void);
 void func_ov004_02286db8(TaskEntry *a0, void *a1);
 void func_ov004_02286e74(TaskEntry *a0, void *a1);
-void func_ov004_02286f0c(void);
+void func_ov004_02286f0c(TaskEntry *task, void *arg);
 void func_ov004_02286f68(void);
 void func_ov004_02286fb4(s32 a0);
 void func_ov004_02287100(void);

@@ -23,7 +23,7 @@ extern "C" {
 extern const struct Unkov004_022afef8 data_ov004_022afef8;
 
 u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3);
-void func_ov004_022967ec(TaskEntry *a0, BlendBrightnessFadeSlot *a1);
+void func_ov004_022967ec(TaskEntry *a0, void *a1);
 
 #ifdef __cplusplus
 }

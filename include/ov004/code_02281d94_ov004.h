@@ -8,7 +8,6 @@
 struct Unkov004_02293480B;
 struct Unkov004_02294d34;
 struct Unkov004_022958c4;
-struct Unkov004_02297f74;
 struct Unkov004_02274d3cTF;
 struct Unkov004_022f19d0;
 struct Unkov004_022f1aa0;
@@ -88,7 +87,7 @@ typedef struct Unkov004_022f19d0 {
     /* 00b00 */ struct Unkov004_022f1aa0 mUnk_b00;
     /* 1da80 */ u8 pad_1da80[0x818];
     /* 1e298 */ s32 (*mUnk_1e298)(...);
-    /* 1e29c */ struct Unkov004_02297f74 *mUnk_1e29c;
+    /* 1e29c */ TaskEntry *mUnk_1e29c;
     /* 1e2a0 */ u8 mUnk_1e2a0;
     /* 1e2a1 */ u8 mUnk_1e2a1;
 } Unkov004_022f19d0;

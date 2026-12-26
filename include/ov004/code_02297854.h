@@ -17,7 +17,7 @@ BOOL IsTouchDownInRect(const Rect *rect);
 BOOL IsTouchPressedInRect(const Rect *rect);
 BOOL func_ov004_02297c48(const Rect *a0);
 BOOL func_ov004_02297d38(u16 *a0);
-Unkov004_022f1acc *func_ov004_02297da0(void);
+struct Unkov004_022f1acc *func_ov004_02297da0(void);
 s32 func_ov004_02297e1c(void);
 s32 func_ov004_02297e90(void);
 BOOL IsTouchPressedOrRepeatedInRect(const Rect *rect);

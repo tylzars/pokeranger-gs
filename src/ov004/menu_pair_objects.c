@@ -6,7 +6,7 @@
 #include "ov004/code_02290f9c.h"
 #include "ov004/code_0227d1c8.h"
 
-struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
 void DeleteLoadedFile(void *block, ...);
@@ -18,7 +18,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 
 void LoadMenuPairScreenMap(u32 pathIndex) {
     gMenuPairScreenMap.mUnk_00 = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
-    func_ov004_022988b4((u32) 1, (s32) AdvanceUploadMenuPairScreenMap, NULL, (u32) 0x78);
+    func_ov004_022988b4(1, AdvanceUploadMenuPairScreenMap, NULL, 0x78);
 }
 
 void AdvanceUploadMenuPairScreenMap(TaskEntry *task, void *arg) {

@@ -72,7 +72,7 @@ void func_ov004_02290e18(void) {
         NNS_SndPlayerSetPlayableSeqCount(v2, 1);
         NNS_SndPlayerSetAllocatableChannel(v2, 0);
     }
-    data_ov004_022f1a8c->mUnk_9c = (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_02290f9c, 0, (u32) 0xc8);
+    data_ov004_022f1a8c->mUnk_9c = (s32) func_ov004_022988b4(0, func_ov004_02290f9c, NULL, 0xc8);
 }
 
 struct Unkov004_022f1998_3;
@@ -99,7 +99,7 @@ void StopSoundSeq(void) {
     func_0206cb24((s32 *) &data_ov004_022f1a8c->mUnk_94, 0);
 }
 
-void func_ov004_02290f9c(void) {
+void func_ov004_02290f9c(TaskEntry *task, void *arg) {
     NNS_SndMain();
 }
 
@@ -132,7 +132,7 @@ void func_ov004_02290fa8(s32 a0) {
                             ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
     }
     (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
-        (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_022910a4, 0, (u32) 0x78);
+        (s32) func_ov004_022988b4(0, func_ov004_022910a4, NULL, 0x78);
     LoadMenuPairScreenMap(a0);
     StartSoundSeq(0xd);
 }
@@ -142,7 +142,7 @@ struct Unkov004_022910a4Y {
     /* 04 */ s32 *mUnk_04;
 };
 
-void func_ov004_022910a4(s32 a0) {
+void func_ov004_022910a4(TaskEntry *task, void *arg) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -165,5 +165,5 @@ void func_ov004_022910a4(s32 a0) {
         func_ov004_02296274((OamRange *) (*(Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v3], -1, sp4,
                             ((Unkov004_02290fa8Z *) &data_ov004_022afdc2)[v3].mUnk_02);
     }
-    func_ov004_02298954((Unkov004_02298954 *) a0, (s32) func_ov004_02291188);
+    func_ov004_02298954(task, func_ov004_02291188);
 }

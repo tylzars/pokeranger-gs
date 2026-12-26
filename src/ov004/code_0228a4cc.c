@@ -6,15 +6,15 @@
 #include "code_020724c8.h"
 #include "code_02076f0c.h"
 
-void _Z19func_ov004_0229644cjjP8OamEntry(u32 a0, u32 a1, OamEntry *a2);
-s32 _Z19func_ov004_0228ac84i(s32 a0);
+void func_ov004_0229644c(u32 a0, u32 a1, OamEntry *a2);
+s32 func_ov004_0228ac84(s32 a0);
 const u8 data_ov004_022afade[5][3] = {
     {0, 0x29, 0x2c}, {0x52, 0x53, 0x30}, {0, 0x2a, 0x30}, {0x54, 0x55, 0}, {0, 0x2b, 0}};
 u8 data_ov004_022b22c8[16] = "%3d.%3d.%3d.%3d";
 
-void _Z19func_ov004_02296f70P17Unkov004_02296dfciiiiPti(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4,
+void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4,
                                                         u16 *a5, s32 a6);
-void _Z19func_ov004_022983fcPtPhi(u16 *a0, u8 *a1, s32 a2);
+void func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
 
 extern const u8 data_ov004_022afade[][3];
 extern u8 data_ov004_022b22c8[];
@@ -23,7 +23,7 @@ static inline void func_ov004_0228a4cc_inline2(OamEntry *a0, s32 a1, s32 a2) {
     a0->mAttr01 = (a0->mAttr01 & 0xfe00ff00) | (a2 & 0xff) | ((u32) (a1 << 23) >> 7);
 }
 
-void _Z19func_ov004_0228a4cciii(s32 a0, s32 a1, s32 a2) {
+void func_ov004_0228a4cc(s32 a0, s32 a1, s32 a2) {
     u16 sp0[5];
     OamEntry **v1;
 
@@ -34,14 +34,14 @@ void _Z19func_ov004_0228a4cciii(s32 a0, s32 a1, s32 a2) {
     sp0[4] = 0x8f;
     v1 = &(&data_ov004_022f1a2c.mUnk_08->mUnk_18)[a2];
     if (a0 == 1 || a0 == 2) {
-        if (_Z19func_ov004_0228ac84i(a2) == 2) {
+        if (func_ov004_0228ac84(a2) == 2) {
             v1 = &data_ov004_022f1a2c.mUnk_08->mUnk_2c;
         } else {
             v1 = &data_ov004_022f1a2c.mUnk_08->mUnk_30;
         }
     }
     if (data_ov004_022afade[a0][a1] != 0) {
-        _Z19func_ov004_0229644cjjP8OamEntry(0, data_ov004_022afade[a0][a1], *v1);
+        func_ov004_0229644c(0, data_ov004_022afade[a0][a1], *v1);
         func_ov004_0228a4cc_inline2(*v1, sp0[a0], 0);
         (*v1)->mAttr2 = ((*v1)->mAttr2 & ~0xc00) | 0xc00;
     } else {
@@ -49,7 +49,7 @@ void _Z19func_ov004_0228a4cciii(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-void _Z19func_ov004_0228a5d0Phi(u8 *a0, s32 a1) {
+void func_ov004_0228a5d0(u8 *a0, s32 a1) {
     u16 sp0[17];
     s32 n;
     s32 m;
@@ -70,7 +70,7 @@ void _Z19func_ov004_0228a5d0Phi(u8 *a0, s32 a1) {
     if (n <= 0x10) {
         y += 5;
     }
-    _Z19func_ov004_02296f70P17Unkov004_02296dfciiiiPti(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y, 2, 8, sp0, 1);
+    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y, 2, 8, sp0, 1);
     if (n <= 0x10) {
         return;
     }
@@ -83,17 +83,17 @@ void _Z19func_ov004_0228a5d0Phi(u8 *a0, s32 a1) {
             sp0[i] = a0[i + 0x10];
         }
     }
-    _Z19func_ov004_02296f70P17Unkov004_02296dfciiiiPti(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y + 0xc, 2, 8, sp0,
+    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x48, y + 0xc, 2, 8, sp0,
                                                        1);
 }
 
-void _Z19func_ov004_0228a724Phi(u8 *a0, s32 a1) {
+void func_ov004_0228a724(u8 *a0, s32 a1) {
     u16 sp1c[16];
     u8 spc[16];
 
     func_02076f0c(spc, 0x10, data_ov004_022b22c8, a0[0], a0[1], a0[2], a0[3]);
-    _Z19func_ov004_022983fcPtPhi(sp1c, spc, 0x10);
-    _Z19func_ov004_02296f70P17Unkov004_02296dfciiiiPti(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x5f, a1 * 29 + 8, 2, 7,
+    func_ov004_022983fc(sp1c, spc, 0x10);
+    func_ov004_02296f70(data_ov004_022f1a2c.mUnk_08->mUnk_14, 0x5f, a1 * 29 + 8, 2, 7,
                                                        sp1c, 1);
 }
 
@@ -106,7 +106,7 @@ static inline void func_ov004_0228a7bc_inline(const OamEntry *v1, u32 *x, u32 *y
     *y = v1->mAttr01 & 0xff;
 }
 
-void _Z19func_ov004_0228a7bcv(void) {
+void func_ov004_0228a7bc(void) {
     s32 v1;
     s32 v2;
     s32 v3;

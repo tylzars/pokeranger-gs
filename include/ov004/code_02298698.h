@@ -6,7 +6,6 @@
 #include "ov004/messages.h"
 #include "ov004/oam_buffers.h"
 
-struct Unkov004_02298954;
 struct Unkov004_022f1998_4;
 struct Unkov004_022f1b2c;
 
@@ -28,10 +27,10 @@ typedef struct Unkov004_022f1b2c {
 
 extern struct Unkov004_022f1b2c data_ov004_022f1b2c;
 
-struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
-void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
+void func_ov004_02298954(TaskEntry *a0, TaskCallback a1);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
-void func_ov004_0229897c(s32 a0, void *a1);
+void func_ov004_0229897c(s32 a0, TaskEntry *a1);
 void func_ov004_022989cc(s32 a0, s32 a1);
 
 #ifdef __cplusplus
@@ -62,7 +61,7 @@ void func_ov004_02298698(void);
 void func_ov004_022986a8(void);
 struct Unkov004_022f1998_4 *func_ov004_022987bc(void);
 void func_ov004_02298804(int a0);
-TaskEntry *func_ov004_022988c8(s32 a0, s32 a1, s32 a2, u32 a3, u8 a4);
+TaskEntry *func_ov004_022988c8(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4);
 void func_ov004_02298988(s32 a0, TaskEntry *a1);
 s32 func_ov004_022989e4(void *a0);
 s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2);

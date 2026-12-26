@@ -33,13 +33,13 @@ s32 func_ov004_0228ac40(s32 a0);
 s32 func_ov004_0228ac84(s32 a0);
 void func_ov004_0228aca8(TaskEntry *a0, void *a1);
 void func_ov004_0228ad70(TaskEntry *a0, void *a1);
-void func_ov004_0228ae14(void);
+void func_ov004_0228ae14(TaskEntry *task, void *arg);
 void func_ov004_0228ae98(void);
 void func_ov004_0228af70(void);
 void SetJb3ListSelectedId(u32 a0);
 void func_ov004_0228b050(s32 a0);
 TaskEntry *func_ov004_0228b340(void);
-void func_ov004_0228b374(void);
+void func_ov004_0228b374(TaskEntry *task, void *arg);
 void func_ov004_0228b3c8(void);
 
 #ifdef __cplusplus

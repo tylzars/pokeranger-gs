@@ -68,12 +68,12 @@ void func_ov004_0227d3a0(s32 a0) {
     data_ov004_022f1948->mUnk_08 = CreateOamRangeFromNceImage(0, 1, 1);
     func_ov004_02296364(data_ov004_022f1948->mUnk_08, -1, 1);
     func_ov004_0227d56c(0xc0);
-    data_ov004_022f1948->mUnk_0c = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0227d600, 0, (u32) 0x78);
+    data_ov004_022f1948->mUnk_0c = func_ov004_022988b4(0, func_ov004_0227d600, NULL, 0x78);
 }
 
 void func_ov004_0227d498(void) {
     data_ov004_022f1948->mUnk_19 = 1;
-    func_ov004_02298954((struct Unkov004_02298954 *) data_ov004_022f1948->mUnk_0c, (s32) func_ov004_0227d848);
+    func_ov004_02298954(data_ov004_022f1948->mUnk_0c, func_ov004_0227d848);
 }
 
 int func_ov004_0227d4c8(void) {
@@ -149,7 +149,7 @@ void func_ov004_0227d600(TaskEntry *a0, void *a1) {
         return;
     }
     func_ov004_0227d56c(0xa8);
-    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227d66c);
+    func_ov004_02298954(a0, func_ov004_0227d66c);
 }
 
 void func_ov004_0227d66c(TaskEntry *a0, void *a1) {
@@ -164,7 +164,7 @@ void func_ov004_0227d66c(TaskEntry *a0, void *a1) {
         return;
     }
     v2->mUnk_14 = 0;
-    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227d6bc);
+    func_ov004_02298954(a0, func_ov004_0227d6bc);
 }
 
 void func_ov004_0227d6bc(TaskEntry *a0, void *a1) {
@@ -204,7 +204,7 @@ void func_ov004_0227d6bc(TaskEntry *a0, void *a1) {
                                         data_ov004_022af474[v8].mUnk_02);
                     func_ov004_02296364(data_ov004_022f1948->mUnk_00[v3], -1, 1);
                     data_ov004_022f1948->mUnk_10 =
-                        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0227d924, 0, (u32) 0x6e);
+                        func_ov004_022988b4(0, func_ov004_0227d924, NULL, 0x6e);
                     v9 = data_ov004_022f1948;
                     v9->mUnk_16 = v3;
                     return;
@@ -227,7 +227,7 @@ void func_ov004_0227d848(TaskEntry *a0, void *a1) {
     if (y < 0xc0) {
         return;
     }
-    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227d8ac);
+    func_ov004_02298954(a0, func_ov004_0227d8ac);
 }
 
 void func_ov004_0227d8ac(TaskEntry *a0, void *a1) {

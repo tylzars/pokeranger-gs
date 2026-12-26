@@ -180,7 +180,7 @@ BOOL RegisterMultiBootFile(MBGameRegistry *a0) {
     return result;
 }
 
-void _Z19func_ov004_02292faci(s32 a0) {
+void func_ov004_02292fac(s32 a0) {
     if (MB_CommResponseRequest(a0, 1) != 0) {
         return;
     }
@@ -188,7 +188,7 @@ void _Z19func_ov004_02292faci(s32 a0) {
     func_0208b770(a0);
 }
 
-void _Z19func_ov004_0229304ci(s32 a0) {
+void func_ov004_0229304c(s32 a0) {
     if (MB_CommResponseRequest(a0, 0) == 0) {
         func_ov004_02292fac_inline(a0);
         func_0208b770(a0);
@@ -202,7 +202,7 @@ void _Z19func_ov004_0229304ci(s32 a0) {
     }
 }
 
-void _Z19func_ov004_02293124i(s32 a0) {
+void func_ov004_02293124(s32 a0) {
     if (MB_CommResponseRequest(a0, 2) == 0) {
         func_ov004_02292fac_inline(a0);
         func_0208b770(a0);
@@ -230,7 +230,7 @@ void StartMultiBootDownloads(void) {
             func_ov004_02292fac_inline(i);
             func_0208b770(i);
         } else {
-            _Z19func_ov004_02293124i(i);
+            func_ov004_02293124(i);
         }
     }
 }

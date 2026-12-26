@@ -73,7 +73,7 @@ u8 data_ov004_022b1d54[32] = "https://nas.nintendowifi.net/ac";
 
 EditAddrKeyboard *gEditAddrKeyboard;
 
-void ReleaseEditAddrKeyboard(TaskEntry *a0) {
+void ReleaseEditAddrKeyboard(TaskEntry *a0, void *a1) {
     s32 i;
 
     func_ov004_0229895c(0, a0);

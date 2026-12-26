@@ -23,7 +23,7 @@ void func_ov004_022803d0(TaskEntry *a0, void *a1);
 void func_ov004_02280454(TaskEntry *a0, void *a1);
 void func_ov004_022804d8(TaskEntry *a0, void *a1);
 void func_ov004_0228055c(TaskEntry *a0, void *a1);
-void func_ov004_022805d0(void);
+void func_ov004_022805d0(TaskEntry *task, void *arg);
 void func_ov004_022805e8(void);
 void func_ov004_022807c4(void);
 void func_ov004_02280994(void);

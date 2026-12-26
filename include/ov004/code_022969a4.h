@@ -54,7 +54,7 @@ extern "C" {
 #endif
 
 extern struct Unkov004_02296d74Z *data_ov004_022f1ac4;
-void func_ov004_02296d74(s32 a0, u8 *a1);
+void func_ov004_02296d74(TaskEntry *task, void *arg);
 void func_ov004_02296f34(struct Unk0206bab4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5);
 extern const u16 data_ov004_022aff04[];
 extern const u16 data_ov004_022aff08[][2];

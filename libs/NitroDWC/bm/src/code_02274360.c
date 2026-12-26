@@ -6,14 +6,14 @@
 #include "code_02273c50.h"
 
 extern u8 gPackedWiFiInfo[32];
-struct Unkov011_02169d6c *_Z19func_ov004_02274d6cPK11DWCWiFiInfo(const DWCWiFiInfo *a0);
+u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0);
 
 BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work) {
     s32 i;
     u32 v1;
 
     v1 = data_ov004_022ef41c.mUnk_08;
-    _Z19func_ov004_02274d6cPK11DWCWiFiInfo(info);
+    func_ov004_02274d6c(info);
     MATHi_CRC16InitTableRev(work + 0x200, 0xa001);
     for (i = 0; i < 2; i++) {
         if (readNvram(v1, 0x100, work) == 0) {

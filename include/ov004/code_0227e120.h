@@ -45,6 +45,8 @@ extern "C" {
 
 void func_ov004_0227e120(s32 a0);
 
+void ReleaseLinkLevel(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -7,7 +7,7 @@
 #include "code_02079c48.h"
 #include "ov004/code_0227d1c8.h"
 
-struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
 extern void *gHlScr;
@@ -24,7 +24,7 @@ void LoadHlScr(int scrIndex) {
     file = LoadFile(BuildFilePathWithLanguage(gHlNscNames[scrIndex]), NULL, 4);
     MIi_CpuCopyFast(file, gHlScr, 0xc0);
     DeleteLoadedFile(file);
-    func_ov004_022988b4((u32) 1, (s32) UploadHlScr, NULL, (u32) 0x78);
+    func_ov004_022988b4(1, UploadHlScr, NULL, 0x78);
 }
 
 void LoadHlSetScr(void) {

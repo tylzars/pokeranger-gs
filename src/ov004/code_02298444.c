@@ -1,10 +1,10 @@
 #include "ov004/code_02298444.h"
 #include "graphics_hardware_startup.h"
 #include "ov004/code_022984f8.h"
+#include "ov004/code_022985e8.h"
 
 u32 gSavedBankSettings[13];
 
-void _Z19func_ov004_022985e8v(void);
 void GX_SetBankForARM7(s32 arm7);
 
 void SaveBankSettingsAndClearVram(void) {
@@ -22,5 +22,5 @@ void SaveBankSettingsAndClearVram(void) {
     gSavedBankSettings[11] = func_020743d4();
     gSavedBankSettings[12] = func_020743e8();
     GX_SetBankForARM7(gSavedBankSettings[11]);
-    _Z19func_ov004_022985e8v();
+    func_ov004_022985e8();
 }

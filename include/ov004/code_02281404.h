@@ -83,7 +83,7 @@ struct TaskEntry;
 extern "C" {
 #endif
 
-void ReleaseEditAddrKeyboard(TaskEntry *a0);
+void ReleaseEditAddrKeyboard(TaskEntry *a0, void *a1);
 void ReleaseValueRecordsRequest(s32 a0);
 
 void func_ov004_022814c4(void);

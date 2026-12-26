@@ -6,7 +6,7 @@
 #include "ov004/code_0228f5a4.h"
 #include "ov004/code_0227d1c8.h"
 
-struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3);
 
 void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
 void AdvanceBg2ScrUpload(TaskEntry *task, void *arg);
@@ -60,5 +60,5 @@ void CreateBg2ScrBuffer(const void *scr) {
     gBg2ScrBuffer.mUnk_00 = bg2ScrBuffer;
     MIi_CpuCopyFast(scr, bg2ScrBuffer->mScr, 0x600);
     gBg2ScrBuffer.mUnk_00->mTask =
-        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceBg2ScrUpload, NULL, (u32) 0x78);
+        func_ov004_022988b4(1, AdvanceBg2ScrUpload, NULL, 0x78);
 }

@@ -83,18 +83,18 @@ void func_ov004_02298804(int a0) {
     }
 }
 
-Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3) {
-    return (Unkov004_02297f74 *) (func_ov004_022988c8(a0, a1, (s32) a2, a3, 0));
+TaskEntry *func_ov004_022988b4(u32 a0, TaskCallback a1, void *a2, u32 a3) {
+    return func_ov004_022988c8(a0, a1, a2, a3, 0);
 }
 
-TaskEntry *func_ov004_022988c8(s32 a0, s32 a1, s32 a2, u32 a3, u8 a4) {
+TaskEntry *func_ov004_022988c8(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4) {
     TaskEntry *v1;
     s32 v2;
     TaskEntry *v3;
 
     v1 = (TaskEntry *) PopPointerStack(data_ov004_022f1b28[a0].mUnk_00);
-    v1->mCallback = (TaskCallback) a1;
-    v1->mArg = (void *) a2;
+    v1->mCallback = a1;
+    v1->mArg = a2;
     v1->mPriority = a3;
     v1->mFreesArg = a4;
     v2 = OS_DisableIrqMask(1);
@@ -108,21 +108,16 @@ TaskEntry *func_ov004_022988c8(s32 a0, s32 a1, s32 a2, u32 a3, u8 a4) {
     return v1;
 }
 
-struct Unkov004_02298954 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
-void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1) {
-    a0->mUnk_08 = a1;
+void func_ov004_02298954(TaskEntry *a0, TaskCallback a1) {
+    a0->mCallback = a1;
 }
 
 void func_ov004_0229895c(u32 a0, TaskEntry *a1) {
     PushPointerStack((PointerStack *) data_ov004_022f1b28[a0].mUnk_04, (void *) a1);
 }
 
-void func_ov004_0229897c(s32 a0, void *a1) {
-    func_ov004_02298988(a0, (TaskEntry *) a1);
+void func_ov004_0229897c(s32 a0, TaskEntry *a1) {
+    func_ov004_02298988(a0, a1);
 }
 
 void func_ov004_02298988(s32 a0, TaskEntry *a1) {

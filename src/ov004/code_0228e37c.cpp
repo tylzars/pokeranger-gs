@@ -40,7 +40,7 @@ void UpdateConnectRelease(void) {
     }
 }
 
-void func_ov004_0228e420(s32 a0) {
+void func_ov004_0228e420(TaskEntry *task, void *arg) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -63,5 +63,5 @@ void func_ov004_0228e420(s32 a0) {
         StartSoundSeq(0x12);
     }
     func_ov004_02281b5c(func_ov004_0228e330);
-    func_ov004_0229895c(0, (TaskEntry *) a0);
+    func_ov004_0229895c(0, task);
 }
