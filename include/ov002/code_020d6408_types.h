@@ -176,7 +176,6 @@ public:
     virtual s32 func_v25();
 
     void func_ov002_020ebef0(char *a1);
-    void func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4);
     void func_ov002_020f7724(s32 a1, s32 a2);
     void func_ov002_020f7764(s32 a1, s32 a2);
     void func_ov002_020f79e4(s32 a1, s32 a2);
@@ -336,6 +335,7 @@ struct UnkStruct_02105db8B {
 class CFieldNpc : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
+    void func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4);
     CFieldNpc();
     s32 func_ov002_021063d8(CFieldContext *a1);
     virtual s32 func_v0(s32 a1, s32 a2);

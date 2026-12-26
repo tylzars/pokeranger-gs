@@ -7455,7 +7455,7 @@ alias func_ov002_02105cac _ZN17CFieldActorManage19func_ov002_02105cacEv 0
 alias func_ov002_02105db8 _ZN9CFieldNpcC2Ev 0
 alias func_ov002_02105eac _ZN9CFieldNpcC1Ev 0
 alias func_ov002_02106054 _ZN9CFieldNpc7func_v2Ei 0
-alias func_ov002_02106158 _ZN11CFieldActor19func_ov002_02106158Eiiss 0
+alias func_ov002_02106158 _ZN9CFieldNpc19func_ov002_02106158Eiiss 0
 alias func_ov002_021061a4 _ZN9CFieldNpc7func_v0Eii 0
 alias func_ov002_02106254 _ZN9CFieldNpc7func_v1EP13CFieldContextii 0
 alias func_ov002_021064fc _ZN9CFieldNpcD0Ev 0

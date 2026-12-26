@@ -2318,7 +2318,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             p->func_v5(1, 0);
             p->func_02010a04(1, 0);
             p->func_02010968(0x4000);
-            p->func_ov002_02106158(-0x10, -0x20, 0x20, 0x30);
+            ((CFieldNpc *) p)->func_ov002_02106158(-0x10, -0x20, 0x20, 0x30);
             p->mUnk_148.mUnk_8a = 3;
             p->mUnk_814.mUnk_00 = 0x7000;
             if (a == 1) {
@@ -2492,7 +2492,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 a->func_v5(1, 0);
                 a->func_02010a04(1, 0);
                 a->func_02010968(0x4000);
-                a->func_ov002_02106158(-16, -32, 32, 48);
+                ((CFieldNpc *) a)->func_ov002_02106158(-16, -32, 32, 48);
                 a->mUnk_148.mUnk_8a = 3;
                 a->func_ov002_020f6cf8();
                 mUnk_21cc++;
