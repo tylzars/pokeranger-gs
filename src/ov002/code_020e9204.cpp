@@ -146,9 +146,9 @@ void CFieldCompanionState::func_ov002_020e946c(CActor *a1, s32 a2) {
         sp10.mUnk_00 = v3->mUnk_00 + x;
         sp10.mUnk_04 = v3->mUnk_04 + y;
         v13 = 1;
-        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) &a1->mUnk_b0.mUnk_04.mUnk_00, (Unk020031ac *) &sp10, 0x7000, 0,
-                                v13) == 0 &&
-            data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) v3, (Unk020031ac *) &sp10, 0x7000, 0, v13) == 0) {
+        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) &a1->mUnk_b0.mUnk_04.mUnk_00, &sp10, 0x7000, 0,
+                                                    v13) == 0 &&
+            data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) v3, &sp10, 0x7000, 0, v13) == 0) {
             mUnk_14.mUnk_100 = 0;
             mUnk_14.func_ov002_020ec2b4((struct UnkS32x2 *) &sp10);
             mUnk_14.func_ov002_020ec2b4(v3);
@@ -158,8 +158,8 @@ void CFieldCompanionState::func_ov002_020e946c(CActor *a1, s32 a2) {
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04, v3,
-                            (struct UnkS32x2 *) &sp10, v4, (v15 + 0x800) * a2, v13);
+        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04, v3, (struct UnkS32x2 *) &sp10, v4,
+                                    (v15 + 0x800) * a2, v13);
         s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_00 >> 0xc);
         s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_04 >> 0xc);
         if (dx != 0 || dy != 0) {
@@ -170,8 +170,8 @@ void CFieldCompanionState::func_ov002_020e946c(CActor *a1, s32 a2) {
             a1->mUnk_b0.mUnk_14 = x;
             a1->mUnk_b0.mUnk_18 = y;
             func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 2);
-            func_ov002_020e98a4((struct Unk020bd31c *) a1,
-                                (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00, (UnkS32x4 *) &sp10);
+            func_ov002_020e98a4((struct Unk020bd31c *) a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04.mUnk_00,
+                                (UnkS32x4 *) &sp10);
             return;
         }
         func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);
@@ -190,8 +190,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
     s32 v8;
     UnkS32x2 spc;
 
-    UnkS32x2 *v1 __attribute__((aligned(4))) =
-        (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
+    UnkS32x2 *v1 __attribute__((aligned(4))) = (UnkS32x2 *) mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_10c);
     mUnk_14.func_ov002_020ec2b4(v1);
     v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v1->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04);
     if (a1->mUnk_0c == 1) {
@@ -208,8 +207,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
         if (v5 == 0) {
             v5 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04,
-                            (struct UnkS32x2 *) v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
+        mUnk_14.func_ov002_020ebfe0((struct UnkS32x4 *) &a1->mUnk_b0.mUnk_04, v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
         s32 dy = (spc.mUnk_04 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_04 >> 0xc);
         s32 dx = (spc.mUnk_00 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_00 >> 0xc);
         if (dx != 0 || dy != 0) {
@@ -219,8 +217,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CActor *a1, s32 a2) {
             a1->mUnk_b0.mUnk_14 = v8;
             a1->mUnk_b0.mUnk_18 = v7;
             func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 2);
-            func_ov002_020e98a4((struct Unk020bd31c *) a1,
-                                (UnkS32x4 *) &a1->mUnk_b0.mUnk_04, (UnkS32x4 *) &spc);
+            func_ov002_020e98a4((struct Unk020bd31c *) a1, (UnkS32x4 *) &a1->mUnk_b0.mUnk_04, (UnkS32x4 *) &spc);
             return;
         }
         func_ov002_020e986c((struct Unk020bd31c *) a1, (s32) 1);

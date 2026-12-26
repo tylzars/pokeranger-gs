@@ -165,7 +165,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     }
     v8 = (s32) (data_ov003_0211e4dc.mUnk_14 != 0 || data_ov003_0211e4dc.mUnk_34 != 0);
     if (v8 != 0) {
-        (&data_ov003_0211e4dc)->func_0200eb58();
+        data_ov003_0211e4dc.func_0200eb58();
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
         func_ov003_02117248();
@@ -174,7 +174,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     if (v11 == 0) {
         return;
     }
-    (&mUnk_564)->func_0200eb58();
+    mUnk_564.func_0200eb58();
 }
 
 void CSkyCaptureContext::func_v8() {
@@ -191,24 +191,10 @@ void CSkyCaptureContext::func_v8() {
 }
 
 struct UnkS32x3 data_ov003_0211da4c[18] = {
-    {0x18e2, 255, 0x45},
-    {0x18df, 255, 0x45},
-    {0x18d9, 255, 0x45},
-    {0x18dc, 1, 0x45},
-    {0x18dd, 1, 0x45},
-    {0x18fb, 31, 0x45},
-    {0x18fd, 15, 0x45},
-    {0x18ff, 255, 0x65},
-    {0x18e0, 1, 0x45},
-    {0x18d5, 1, 0x45},
-    {0x18d6, 1, 0x45},
-    {0x18d8, 1, 0x45},
-    {0x100016f, 7, 0x45},
-    {0x18f3, 7, 0x45},
-    {0x100016d, 3, 0x45},
-    {0x1000161, -1, 0x45},
-    {0x18f9, -1, 0x65},
-    {0x1000160, -1, 0x45},
+    {0x18e2, 255, 0x45},   {0x18df, 255, 0x45}, {0x18d9, 255, 0x45},   {0x18dc, 1, 0x45}, {0x18dd, 1, 0x45},
+    {0x18fb, 31, 0x45},    {0x18fd, 15, 0x45},  {0x18ff, 255, 0x65},   {0x18e0, 1, 0x45}, {0x18d5, 1, 0x45},
+    {0x18d6, 1, 0x45},     {0x18d8, 1, 0x45},   {0x100016f, 7, 0x45},  {0x18f3, 7, 0x45}, {0x100016d, 3, 0x45},
+    {0x1000161, -1, 0x45}, {0x18f9, -1, 0x65},  {0x1000160, -1, 0x45},
 };
 
 struct UnkS32x3 data_ov003_0211da34[2] = {
@@ -232,7 +218,7 @@ void CSkyCaptureContext::func_v10() {
 
     data_ov003_0211e230 = &data_ov003_0211e558;
     v1 = new CSkyCapturePlayer;
-    ((struct Unkov003_020e45d8 *) data_ov003_0211e230)->func_ov003_020e4614(0, (struct Unkov003_020dcb58A *) v1);
+    data_ov003_0211e230->func_ov003_020e4614(0, (struct Unkov003_020dcb58A *) v1);
     data_ov003_0211e22c = &data_ov003_02122174;
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;
@@ -384,4 +370,3 @@ void func_ov003_02117438(Unkov003_02117438Y *a0) {
     ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176e4();
     ((CSkyRatiButton *) a0->mUnk_388)->func_ov003_021176f8();
 }
-

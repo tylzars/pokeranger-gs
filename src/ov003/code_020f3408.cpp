@@ -196,7 +196,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
         v8 = v7->mUnk_1ea;
         v7->mUnk_720.func_ov003_020f4504(4, v8, v7->func_ov003_020f1e60());
     }
-    if (func_ov003_020d40e0((Unkov003_020f93e4Y *) ((CCaptureContext *) data_ov003_0211e224)) != 0) {
+    if (func_ov003_020d40e0((Unkov003_020f93e4Y *) (data_ov003_0211e224)) != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;
     }
     return v7;
@@ -206,14 +206,18 @@ CCapturePokemonManage data_ov003_02122174;
 
 // The screen positions of one, then two, then three Pokemon and so on up to eight.
 Unk020031acB data_ov003_02122194[36] = {
-    Unk020031acB(0x80000, 0x60000),
-    Unk020031acB(0x48000, 0x60000), Unk020031acB(0xb8000, 0x60000),
+    Unk020031acB(0x80000, 0x60000), Unk020031acB(0x48000, 0x60000), Unk020031acB(0xb8000, 0x60000),
     Unk020031acB(0x80000, 0x30000), Unk020031acB(0x48000, 0x70000), Unk020031acB(0xb8000, 0x70000),
-    Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x48000, 0x90000), Unk020031acB(0xb8000, 0x90000),
-    Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x48000, 0x90000), Unk020031acB(0xb8000, 0x90000), Unk020031acB(0x80000, 0x60000),
-    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000), Unk020031acB(0xd8000, 0x62000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000),
-    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000), Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000), Unk020031acB(0x80000, 0x60000),
-    Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x28000, 0x60000), Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x48000, 0x90000), Unk020031acB(0xbc000, 0x90000), Unk020031acB(0x80000, 0x48000), Unk020031acB(0x80000, 0x78000),
+    Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x48000, 0x90000),
+    Unk020031acB(0xb8000, 0x90000), Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000),
+    Unk020031acB(0x48000, 0x90000), Unk020031acB(0xb8000, 0x90000), Unk020031acB(0x80000, 0x60000),
+    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000),
+    Unk020031acB(0xd8000, 0x62000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000),
+    Unk020031acB(0x58000, 0x30000), Unk020031acB(0xa8000, 0x30000), Unk020031acB(0x28000, 0x60000),
+    Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x58000, 0x90000), Unk020031acB(0xa8000, 0x90000),
+    Unk020031acB(0x80000, 0x60000), Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000),
+    Unk020031acB(0x28000, 0x60000), Unk020031acB(0xd8000, 0x60000), Unk020031acB(0x48000, 0x90000),
+    Unk020031acB(0xbc000, 0x90000), Unk020031acB(0x80000, 0x48000), Unk020031acB(0x80000, 0x78000),
 };
 
 static inline struct Unkov003_020f360cY *func_ov003_020f37b8_inline() {
@@ -250,7 +254,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     v6->func_ov003_020f158c((CCapturePokemonState *) a4);
     v6->mUnk_1ea = v6->func_ov003_020f1e60();
     v6->func_ov003_020f217c(0, 0);
-    ((CActor *) v6)->func_v6();
+    v6->func_v6();
     v8 = v6->mUnk_1ea;
     v6->mUnk_720.func_ov003_020f4504(v7->mUnk_48, v8, v6->func_ov003_020f1e60());
     v9 = 0;
@@ -259,8 +263,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     }
     v11 = v9 + a1;
     Unk020031ac p = data_ov003_02122194[v11];
-    ((CActor *) v6)->func_v9(p.mUnk_00, p.mUnk_04);
-    ((CActor *) v6)->func_02010968(0x6000);
+    v6->func_v9(p.mUnk_00, p.mUnk_04);
+    v6->func_02010968(0x6000);
     if (func_ov003_020d40e0((Unkov003_020f93e4Y *) data_ov003_0211e224) != 0) {
         v6->mUnk_212 = v6->mUnk_212 & ~1;
     }
@@ -620,4 +624,3 @@ void CCapturePokemonManage::func_ov003_020f404c(s32 a1, Unkov003_020f727cB *a2) 
         v1 = v2->func_02012f54();
     } while (v1 != 0);
 }
-

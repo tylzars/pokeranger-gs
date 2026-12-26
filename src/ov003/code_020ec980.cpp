@@ -84,7 +84,7 @@ s32 func_ov003_020ecadc(Unkov003_020eb7c4 *a0) {
         if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && ((Unkov003_020ea56cV *) a0->mUnk_ed0)->func_ov003_020eb4f4() != 0) {
+        if (b && a0->mUnk_ed0->func_ov003_020eb4f4() != 0) {
             func_ov003_020ec814(a0);
             return 1;
         }

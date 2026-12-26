@@ -385,7 +385,7 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
         ((CPokemonSkill *) v8)->func_0205651c((s32) p1->mUnk_b0);
         return;
     }
-    ((CPokemonSkill *) &mUnk_c08)->func_0205646c((s32) p1->mUnk_b0);
+    mUnk_c08.func_0205646c((s32) p1->mUnk_b0);
 }
 
 s32 CFieldWildPokemon::func_ov002_020feb38() {
@@ -481,8 +481,7 @@ void CFieldWildPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
 const s32 data_ov002_0211fae8[18] = {0x41f, 0x422, 0x411, 0x423, 0x412, 0x418, 0x424, 0x424, 0x424,
                                      0x414, 0x41c, 0x41d, 0x41e, 0x419, 0x415, 0x421, 0x413, 0x420};
 
-s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 spread, UnkS32x2 *center,
-                        s32 radius) {
+s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 spread, UnkS32x2 *center, s32 radius) {
     CFieldContext *v1;
     CFieldContext *v4;
     s32 v9;
@@ -720,7 +719,7 @@ void CFieldWildPokemon::func_ov002_020ff3d0() {
     if (func_ov002_020ff2dc()) {
         return;
     }
-    v1 = (CActor *) func_ov002_020ff450();
+    v1 = func_ov002_020ff450();
     if (!v1) {
         return;
     }
@@ -932,7 +931,6 @@ void CFieldWildPokemon::func_v63(Unk020031ac *a1) {
     mUnk_bb0 = a1->mUnk_04;
     func_v48(9);
 }
-
 
 void CFieldWildPokemon::func_v64(s32 a1) {
     func_v48(9);

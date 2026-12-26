@@ -115,7 +115,7 @@ void CCapturePokemon::func_v26() {
     mUnk_294 = 0;
     mUnk_298[0].func_02065940((u8 *) mUnk_2e0, 0x80);
     mUnk_298[1].func_02065940((u8 *) mUnk_4e0, 0x80);
-    ((CCapturePokemonScriptManage *) &mUnk_28c)->func_ov003_020f7a48();
+    mUnk_28c.func_ov003_020f7a48();
     mUnk_23f = 0;
     mUnk_240 = 0;
     mUnk_3ff4 = (&data_020b617c);
@@ -151,14 +151,14 @@ void CCapturePokemon::func_v28() {
     mUnk_148.mUnk_1c = 0x1000;
     mUnk_13c = 0x1f;
     if (mUnk_2c38 != 0) {
-        func_ov003_020f8114((Unkov003_020f8084 *) mUnk_2c38);
+        func_ov003_020f8114(mUnk_2c38);
     }
     if (mUnk_2c3c.mUnk_04_0 != 0) {
         mUnk_2c3c.func_v7();
     }
     if (func_ov003_020d1634() != 0) {
         if (mUnk_369f != 0) {
-            ((ScriptRunner *) &mUnk_298[0])->Reset();
+            mUnk_298[0].Reset();
             mUnk_298[0].ExecInstructions_inline2((s32) this);
             mUnk_298[0].StartNamedFunction(mUnk_294, "proc_AI");
         }
@@ -518,7 +518,7 @@ void CSkyCapturePokemon::func_ov003_020ef63c(u32 a1) {
         if ((mUnk_213 & 1) != 0) {
             ((CSkyCapturePokemon *) this)->func_ov003_020efd88();
         } else if (mUnk_21d == 0) {
-            ((CCaptureActor *) this)->CCaptureActor::func_v2(a1);
+            CCaptureActor::func_v2(a1);
             v1 = (Unkov003_020ef63cB *) mUnk_248;
             ((CCapturePichuSupport *) this)->func_ov003_020f8dd4(v1->mUnk_45 << 0xc, v1->mUnk_46 << 0xc);
             if ((mUnk_213 & 4) == 0) {
@@ -531,7 +531,7 @@ void CSkyCapturePokemon::func_ov003_020ef63c(u32 a1) {
                 } else {
                     mUnk_6e4 = v2 - a1;
                 }
-                ((CCapturePokemon *) this)->func_ov003_020efebc(a1);
+                func_ov003_020efebc(a1);
                 v4 = (Unkov003_020ef63cD **) mUnk_71c;
                 (*v4)->mUnk_04(v4, a1, this);
             }
@@ -1085,8 +1085,8 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_3c4c.func_02010668(v7, 0);
                 p->mUnk_3c4c.func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
-                ((CActor *) &p->mUnk_3a78)->func_v6();
-                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4((CCaptureActorDataManage *) &data_ov003_0211e4dc);
+                p->mUnk_3a78.func_v6();
+                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4(&data_ov003_0211e4dc);
                 p->mUnk_2c3c.func_02010668((void *) m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
                 v10 = v2->func_ov003_020d4088() != 0 ? (Unk02010668 *) m->func_0200e61c(0x18dd, 1, 0x45)
                                                      : (Unk02010668 *) m->func_0200e61c(0x18dc, 1, 0x45);
@@ -1097,8 +1097,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_2e10.mUnk_148.mUnk_8a = 0xb;
                 p->mUnk_2e10.mUnk_13c = 0x10;
                 p->mUnk_2e10.func_v9(-0x80000, -0x80000);
-                ((CActorIcon *) &p->mUnk_36a0)
-                    ->func_0204f230((s32) &data_ov003_0211e4dc, (CActor *) p, (s32) 0, (s32) 0, (s32) 0x20000);
+                (&p->mUnk_36a0)->func_0204f230((s32) &data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:
@@ -1453,9 +1452,9 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
-        ((CCapturePokemon *) this)->func_ov003_020f752c((Unkov003_020f26f4B *) v1);
+        func_ov003_020f752c((Unkov003_020f26f4B *) v1);
         data_020aa0c8.func_02000ff0(3);
-        ((CCapturePokemon *) this)->func_ov003_020f7694();
+        func_ov003_020f7694();
         data_020aa0c8.func_02000ff0(2);
     } else {
         func_ov003_020f10d4((Unkov003_020f0fa4Z *) this, (Unkov003_020f752cZ *) v1);
@@ -1718,7 +1717,7 @@ void CCapturePokemon::func_ov003_020f1720(s32 a1, s32 a2, s32 a3) {
 
 void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
     CCapturePokemon *pokemon = (CCapturePokemon *) (s32) this;
-    Unk020031ac *pos = (Unk020031ac *) a2;
+    Unk020031ac *pos = a2;
 
     pokemon->mUnk_3a78.func_v7();
     if (!pokemon->mUnk_2c38) {

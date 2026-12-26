@@ -399,8 +399,7 @@ s32 func_ov028_020d3a80(UnkS32x5 *a0) {
 }
 
 s32 func_ov028_020d3acc(s32 *a0) {
-    data_ov028_020dd700->mUnk_1d8
-        ->func_ov028_020d4300(a0[0] << 0xc, a0[1] << 0xc, a0[2], -1);
+    data_ov028_020dd700->mUnk_1d8->func_ov028_020d4300(a0[0] << 0xc, a0[1] << 0xc, a0[2], -1);
     return 0;
 }
 
@@ -586,7 +585,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
             }
         }
         CDemoContext *v6 = data_ov028_020dd700;
-        Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_04.mUnk_04.mUnk_00;
+        Unk020031ac pos = *&v6->mUnk_04.mUnk_04.mUnk_00;
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             CActor *v11 = (mUnk_08)[v5];
@@ -628,7 +627,7 @@ void CDemoObjectManage::func_v3() {
     }
     v1 = (data_ov028_020dd700);
     v2 = mUnk_04;
-    struct Unk020031ac w = *(Unk020031ac *) &v1->mUnk_04.mUnk_04.mUnk_00;
+    struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mUnk_00;
     for (v7 = 0; v7 < mUnk_04; v7++) {
         v8 = (mUnk_08)[v7];
         if (v8 && v8->mUnk_04_0 && func_02003228(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {
@@ -646,7 +645,7 @@ void *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_17c.func_0200e724(a2, a3, a4, 0, 0, 0, 0, 0, 0);
-        ((CDemoObject *) v1)->func_ov028_020d4788();
+        v1->func_ov028_020d4788();
         v1->func_02010668(v2, 0);
         v1->func_v6();
         v1->func_v5(1, 0);
@@ -717,7 +716,7 @@ CDemoObject *func_ov028_020d44ec(class CDemoObjectManage *a0, s32 a1, s32 a2) {
     Unkov028_020d59a0Z *v2;
     s32 v3;
 
-    v1 = (CDemoObject *) ((CDemoObjectManage *) a0)->func_02012dd0(a1);
+    v1 = (CDemoObject *) a0->func_02012dd0(a1);
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();

@@ -155,8 +155,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 3;
             break;
         case 3:
-            mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                          ->func_02012934(NULL, 1);
+            mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
             mUnk_10->func_v10(a->func_v11(-1)->func_v11());
             mUnk_10->func_02010668(mUnk_0c, 0);
             mUnk_10->func_ov002_020e71a8_inline(mUnk_60);
@@ -304,3 +303,5 @@ void CFieldGetoffPokemonState::func_v4(CFieldContext *a1) {
 }
 
 void CFieldGetoffPokemonState::func_v3() {}
+
+CFieldGetoffPokemonState::~CFieldGetoffPokemonState() {}

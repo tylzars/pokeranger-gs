@@ -147,7 +147,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             struct Unk02010668 *e = mUnk_0c.mUnk_24;
-            CFieldPokemon *f = (CFieldPokemon *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_0212981c)
+            CFieldPokemon *f = (CFieldPokemon *) (struct Unk01ff8050B **) (&data_ov002_0212981c)
                                    ->func_02012934((CActor *) a->func_ov002_020da190(mUnk_64), 0);
             f->func_ov002_020f99b4();
             f->mUnk_860_1 = 1;
@@ -209,8 +209,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             mUnk_54 = mUnk_0c.mUnk_24;
-            mUnk_58 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                          ->func_02012934(NULL, 1);
+            mUnk_58 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
             struct Unk020031ac e = *a->func_v11(-1)->func_v11();
             switch (mUnk_71) {
                 case 0:
@@ -256,8 +255,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             mUnk_5c = mUnk_0c.mUnk_24;
-            mUnk_60 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                          ->func_02012934(NULL, 1);
+            mUnk_60 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
             struct Unk020031ac e = *a->func_v11(-1)->func_v11();
             s32 f = ((c->mUnk_19 / 2) << 12) + 0x10000;
             if (mUnk_70 != 0) {
@@ -616,3 +614,5 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
 }
 
 void CMultiPlayPartnerAddFieldPartyState::func_v3() {}
+
+CMultiPlayPartnerAddFieldPartyState::~CMultiPlayPartnerAddFieldPartyState() {}

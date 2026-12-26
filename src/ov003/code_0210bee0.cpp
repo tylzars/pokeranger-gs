@@ -72,8 +72,7 @@
 
 extern const u8 data_ov003_02119798[];
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
- Unkov003_0210bb3cE;
+typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
 
 typedef s32 (*FN)(...);
 
@@ -167,14 +166,14 @@ const struct UnkU8x2 data_ov003_021197dc[3] = {{2, 0}, {21, 3}, {20, 0}};
 const struct UnkU8x2 data_ov003_02119800[3] = {{2, 0}, {23, 3}, {24, 3}};
 const struct UnkU8x2 data_ov003_02119806[3] = {{2, 0}, {23, 3}, {19, 0}};
 const struct UnkU8x2 data_ov003_02119824[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
-const struct UnkU8x2 *data_ov003_0211d350[11] = {
-    data_ov003_021197b0, data_ov003_021197b8, data_ov003_021197d6, data_ov003_02119812,
-    data_ov003_021197c0, data_ov003_021197d0, data_ov003_021197b4, data_ov003_021197e2,
-    data_ov003_021197f4, data_ov003_021197c4, data_ov003_021197ee};
-const struct UnkU8x2 *data_ov003_0211d324[11] = {
-    data_ov003_021197e8, data_ov003_021197ca, data_ov003_021197bc, data_ov003_02119824,
-    data_ov003_0211981e, data_ov003_02119818, data_ov003_021197dc, data_ov003_0211980c,
-    data_ov003_021197fa, data_ov003_02119800, data_ov003_02119806};
+const struct UnkU8x2 *data_ov003_0211d350[11] = {data_ov003_021197b0, data_ov003_021197b8, data_ov003_021197d6,
+                                                 data_ov003_02119812, data_ov003_021197c0, data_ov003_021197d0,
+                                                 data_ov003_021197b4, data_ov003_021197e2, data_ov003_021197f4,
+                                                 data_ov003_021197c4, data_ov003_021197ee};
+const struct UnkU8x2 *data_ov003_0211d324[11] = {data_ov003_021197e8, data_ov003_021197ca, data_ov003_021197bc,
+                                                 data_ov003_02119824, data_ov003_0211981e, data_ov003_02119818,
+                                                 data_ov003_021197dc, data_ov003_0211980c, data_ov003_021197fa,
+                                                 data_ov003_02119800, data_ov003_02119806};
 
 void CSkyPlayer::func_ov003_0210c32c() {
     switch (mUnk_258) {
@@ -921,7 +920,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!((v1 & 0x10) != 0) || !(!(!(!((v1 = (s32) mUnk_1c) == 0 || (v2 = mUnk_10) == 0))))) {
         return;
     }
-    v3 = (Unk0200fe58C *) ((Unk02010668 *) v1)->func_0200fe58((Unk0200fe58Y *) v2);
+    v3 = ((Unk02010668 *) v1)->func_0200fe58((Unk0200fe58Y *) v2);
     if (!v3) {
         return;
     }
@@ -965,11 +964,10 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
 
     actor->mUnk_890 = (data_020bd508.mUnk_02 & 1) != 0;
     ((CSkyShadow *) actor)
-        ->func_ov003_0210a90c((CCaptureActorDataManage *) a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02],
-                              -0x100, 5);
+        ->func_ov003_0210a90c(a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02], -0x100, 5);
     actor->mUnk_1e8 = 0;
     ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);
-    actor->mUnk_1d8 = (Unkov003_02122cd8 *) a1;
+    actor->mUnk_1d8 = a1;
     actor->mUnk_20c = 0;
     actor->func_v9(0x80000, 0x78000);
     actor->func_v6();
@@ -981,18 +979,17 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
-        ((CSkyShadow *) &actor->mUnk_8b4)->func_ov003_0210b448((Unkov003_02111e08B *) actor, a1);
+        actor->mUnk_8b4.func_ov003_0210b448((Unkov003_02111e08B *) actor, a1);
     } else {
         actor->mUnk_280.x = 0;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = 0;
-        ((CSkyShadow *) &actor->mUnk_8b4)
-            ->func_ov003_0210b448((Unkov003_02111e08B *) actor, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[1]);
+        (&actor->mUnk_8b4)->func_ov003_0210b448((Unkov003_02111e08B *) actor, &data_ov003_02122cd8[1]);
         actor->mUnk_8b4.mUnk_1e8 |= 0x80000000;
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
     actor->mUnk_1e8 |= 0x80;
-    ((CActorIcon *) actor->mUnk_2c0)->func_0204f230((s32) &v2->mUnk_e08, (CActor *) actor, 0, 0, 0x20000);
+    ((CActorIcon *) actor->mUnk_2c0)->func_0204f230((s32) &v2->mUnk_e08, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = actor->GetIconActor(i);
         p->mUnk_128 = 1;

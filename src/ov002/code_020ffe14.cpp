@@ -93,12 +93,12 @@ void CFieldPlayer::func_v2(s32 a1) {
     }
     if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
         if ((void *) mUnk_5e0.mUnk_1c != mUnk_824) {
-            ((CActor *) &mUnk_5e0)->func_02010668(mUnk_824, 0);
+            mUnk_5e0.func_02010668(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
         if ((void *) mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
-            ((CActor *) &mUnk_5e0)->func_02010668(data_ov002_021260f0.mUnk_38, 0);
+            mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     }
@@ -204,9 +204,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
     } else {
         if (a1 != 0) {
-            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, (Unk020031ac *) &target,
-                                        mUnk_828 != 0 ? 0xe000 : 0x7000, 2, (Unk020031ac *) &hit, (s32 *) &angle, 0,
-                                        2) != 0) {
+            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &hit,
+                                        (s32 *) &angle, 0, 2) != 0) {
                 target = hit;
                 v1 = 1;
             }
@@ -261,7 +260,7 @@ s32 CFieldPlayer::func_ov002_021005e0() {
 
 void CCommuPlayer::func_ov002_02100678() {
     mUnk_7f4 = 4;
-    ((CActor *) this)->func_v5(1, 0);
+    func_v5(1, 0);
 }
 
 void CFieldPlayer::func_ov002_0210069c() {
@@ -357,7 +356,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             data_020b617c.func_0202208c(0x25);
         }
         if (d > 0) {
-            ((CActorIcon *) &mUnk_1d8)->func_0204f3a8(d + 100);
+            mUnk_1d8.func_0204f3a8(d + 100);
         }
         mUnk_f0.mUnk_04 = 0;
         CMapPlacementDataLayerFloorAttribute *m =
@@ -443,8 +442,8 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
             v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - func_v11()->mUnk_00;
             a6 = v7 >= 0 ? v7 : -v7;
         }
-        v12 = (Unk020031ac *) func_v11();
-        v13 = (Unk020031ac *) func_v11();
+        v12 = func_v11();
+        v13 = func_v11();
         a7 = (v10 * ((a7 + v12->mUnk_04 >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mUnk_04;
     }
     mUnk_850 = v1;
@@ -535,7 +534,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     if (v1 == 0) {
         return;
     }
-    ((CActor *) &mUnk_5e0)->func_02010668((void *) v1, 0);
+    mUnk_5e0.func_02010668((void *) v1, 0);
     v2 = &mUnk_5e0;
     v2->func_v5(1, 0);
 }
@@ -574,7 +573,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     if (v5 == 0) {
         return;
     }
-    ((CActor *) &mUnk_5e0)->func_02010668((void *) v5, 0);
+    mUnk_5e0.func_02010668((void *) v5, 0);
     v6 = &mUnk_5e0;
     v6->func_v5(1, 0);
 }

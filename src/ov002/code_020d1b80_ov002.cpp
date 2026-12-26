@@ -353,9 +353,54 @@ struct Unk020d6408G *CFieldContext::func_v31() {
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_00[data_020bd32c.mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
+}
+
+s32 CFieldScene::func_v2() {
+    s32 r;
+    s32 d;
+    CFieldContext *v;
+    CActorManage *q;
+    CActor *e;
+    s32 i;
+    s32 t;
+    u16 c;
+
+    r = -2;
+    d = (s32) &data_020bd32c;
+    mUnk_14->mUnk_21c0++;
+    v = mUnk_14;
+    if (v->mUnk_21bc == 1 || !(v->mUnk_21c0 & 1)) {
+        func_ov002_020d31d4_inline_j(*v->func_v11(-1)->func_v11());
+        t = mUnk_14->func_v11(-1)->mUnk_124 >> 8;
+        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_2f = t;
+        c = mUnk_14->mUnk_1f30;
+        ((struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_2c = c;
+        data_020b4da4.func_0201d5b4();
+        r = func_ov002_020d337c(mUnk_14, 0);
+    } else {
+        data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
+    }
+    q = mUnk_14->mUnk_1f3c;
+    for (i = 0; i < q->mUnk_0c; i++) {
+        e = q->func_02012dd0(i);
+        if (e) {
+            func_0205cfc8(d, i, (const struct UnkS32x2 *) e->func_v11());
+        }
+    }
+    if (r == 3) {
+        _ZN12Unk02064f0cZC1Ev(&data_020c1c74);
+    }
+    if (r != -2) {
+        mUnk_14->func_ov002_020da5d4();
+    }
+    return r;
+}
+
+struct Unk020d6408G *CFieldContext::func_v31() {
+    return &mUnk_04;
 }
 
 void CFieldScene::InitData(s32 a1, s32 a2) {
@@ -454,7 +499,7 @@ s32 CFieldScene::func_v2() {
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_00[data_020bd32c.mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
 }
@@ -495,7 +540,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2) 
     if (v4) {
         v4->Proc(a1, v1);
     }
-    a1->func_v4(v1, (UnkStruct_020422a4 *) a2);
+    a1->func_v4(v1, a2);
     v5 = mUnk_10;
     if (v5) {
         v5->func_v2(a1, v1);
@@ -582,7 +627,7 @@ void CFieldScene::func_ov002_020d3660() {
     G3X_Reset();
     v1->func_0200ce88();
     v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_b0);
-    ((CLargeBmpMapBase *) &v2->mUnk_c50)->func_020153d4((struct Unk020031ac *) &v2->mUnk_b0);
+    v2->mUnk_c50.func_020153d4((struct Unk020031ac *) &v2->mUnk_b0);
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {
@@ -685,7 +730,7 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     s32 v15;
 
     if (mUnk_14) {
-        Unk020031ac *q = (Unk020031ac *) &mUnk_40;
+        Unk020031ac *q = &mUnk_40;
         v3 = mUnk_38 - mUnk_40.mUnk_00;
         v4 = mUnk_3c - mUnk_40.mUnk_04;
         func_ov002_020d3894_approach(&q->mUnk_00, v3, mUnk_38, mUnk_48);

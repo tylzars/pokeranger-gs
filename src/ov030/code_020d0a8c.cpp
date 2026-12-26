@@ -421,9 +421,9 @@ void CSignMemoListState::func_ov030_020d1864() {
     s32 v3;
     CBGText *v4;
 
-    func_ov030_020d08a8((Unkov030_020d05e0 *) (*(Unkov030_020d1564Y *) &data_ov030_020d5e20).mUnk_00, 0x1000104);
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    func_ov030_020d08a8((*(Unkov030_020d1564Y *) &data_ov030_020d5e20).mUnk_00, 0x1000104);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     mUnk_1acc0.func_02006544(2, 4, 3);
     v1 = &mUnk_1acc0;
     v1->func_v2(1);
@@ -554,8 +554,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
         if (v4 == 0) {
             v4 = data_020bd32c.func_0205e3b0();
         }
-        v2 = v1
-                 ->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
+        v2 = v1->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
         mUnk_1ad0c.func_v7(2, 0);
         func_02006448((s8 *) v2, v5, -1);
         mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);
@@ -582,8 +581,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
 }
 
 static inline void LoadMemoImage(CSignMemoObject *view, s32 base, s32 slot, Unk020031ac pos) {
-    view->func_ov030_020d5038((UnkU8x2 *) (base + 0x1f0c + (slot << 9)),
-                        *(u8 *) ((u8 *) base + slot + 0x5d0c));
+    view->func_ov030_020d5038((UnkU8x2 *) (base + 0x1f0c + (slot << 9)), *(u8 *) ((u8 *) base + slot + 0x5d0c));
 }
 
 void CSignMemoListState::func_ov030_020d21e8() {

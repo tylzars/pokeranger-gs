@@ -330,9 +330,9 @@ void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, s32 a3) {
     for (u32 v1 = 0; v1 < 4; v1++) {
         if (mUnk_00[v1]) {
             if (((CCaptureContext *) a3)->func_ov003_020d40cc() && v1 != 0) {
-                ((CCapturePlayer *) mUnk_00[v1])->func_ov003_020dd34c(0);
+                mUnk_00[v1]->func_ov003_020dd34c(0);
             } else {
-                ((CCapturePlayer *) mUnk_00[v1])->func_ov003_020dd34c(1);
+                mUnk_00[v1]->func_ov003_020dd34c(1);
             }
         }
     }

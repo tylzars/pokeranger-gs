@@ -58,15 +58,14 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     CFieldPlayer *v3;
 
     mUnk_0c = data_020bd32c.func_0205dd38();
-    v1 = (CFieldActor **) (struct Unk02012e2cZ *) ((CActorManage *) a1->mUnk_1f44)->func_02012e2c(0x30d10002);
+    v1 = (CFieldActor **) a1->mUnk_1f44->func_02012e2c(0x30d10002);
     mUnk_70 = (CFieldActor *) v1;
     mUnk_6c = (CFieldActor *) v1;
     if (mUnk_0c != 0) {
         mUnk_08 = 0;
         mUnk_18 = (struct Unkov002_020e58f0 *) func_020010ec(mUnk_0c * 0x1c, 4);
         v2 = mUnk_6c;
-        (&a1->mUnk_b0)
-            ->func_ov002_020d3800(*(const Unk020031ac *) v2->func_v11(), 0x14);
+        (&a1->mUnk_b0)->func_ov002_020d3800(*(const Unk020031ac *) v2->func_v11(), 0x14);
     } else {
         mUnk_08 = 0x23;
         mUnk_18 = 0;
@@ -75,7 +74,8 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     mUnk_24 = 0;
     mUnk_10 = mUnk_0c;
     func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_28);
-    func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_28, (u8 *) &a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
+    func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_28, (u8 *) &a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0,
+                        0);
     data_020b617c.func_02021d6c(0x17a);
     v3 = a1->func_v11(-1);
     v3->func_v35();
@@ -138,8 +138,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (!func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &mUnk_28)) {
                 return;
             }
-            CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                                 ->func_02012934(NULL, 1);
+            CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
             s->func_02010668(mUnk_28.mUnk_24, 0);
             s->func_v10(mUnk_6c->func_v11());
             s->func_v5(1, 0);
@@ -192,10 +191,9 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s32 k = data_020bd32c.func_0205dd58(i);
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
-                struct Unk02010668 *r =
-                    a1->mUnk_1ea4.func_0200e724(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
-                CFieldActor *s = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                                     ->func_02012934(NULL, 1);
+                struct Unk02010668 *r = a1->mUnk_1ea4.func_0200e724(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
+                CFieldActor *s =
+                    (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
                 struct Unk020031acB v((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
                 s->func_02010668(r, 0);
                 s->func_v10(&v);
@@ -215,10 +213,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_18[i].mUnk_1a = -1;
                 s->func_v9(v.mUnk_00 + ((i * 0x10 + 0x20) << 12), v.mUnk_04 - ((i * 8 + 0x40) << 12));
             }
-            struct Unk02010668 *r =
-                a1->mUnk_1ea4.func_0200e724(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_14 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
-                          ->func_02012934(NULL, 1);
+            struct Unk02010668 *r = a1->mUnk_1ea4.func_0200e724(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
+            mUnk_14 = (CFieldActor *) (struct Unk01ff8050B **) data_ov002_02126138.func_02012934(NULL, 1);
             mUnk_14->func_02010668(r, 0);
             mUnk_14->func_v9(0x200000, 0x1c000);
             mUnk_14->func_v5(1, 0);
@@ -242,8 +238,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
         case 12:
             data_020b61b0.func_020224f0(0, 0x1e, 1);
             for (s32 i = 0; i < mUnk_0c; i++) {
-                CFieldActor *s = (CFieldActor *) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_02126138)
-                                     ->func_02012e2c(i + 0x80);
+                CFieldActor *s =
+                    (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
                 s->func_v12(&Unk020031acB((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12),
                             0x2000);
             }
@@ -256,8 +252,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 14:
             for (s32 i = 0; i < mUnk_0c; i++) {
-                CFieldActor *s = (CFieldActor *) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_02126138)
-                                     ->func_02012e2c(i + 0x80);
+                CFieldActor *s =
+                    (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
                 if (!s->func_v13()) {
                     s->func_v5(1, 0);
                     if (i == mUnk_0c - 1) {
@@ -301,12 +297,11 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             struct Unk020031ac w;
             struct Unk020031acB v(t->mUnk_04 << 12, t->mUnk_06 << 12);
-            func_0200d114((struct UnkS32x2 *) &a1->mUnk_b0, (struct Unk020031ac *) &v, (struct Unk020031ac *) &w);
+            func_0200d114((struct UnkS32x2 *) &a1->mUnk_b0, &v, &w);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;
-                    mUnk_20 = (CFieldActor *) (struct Unk02012e2cZ *) ((CActorManage *) &data_ov002_02126138)
-                                  ->func_02012e2c(i + 0x80);
+                    mUnk_20 = (CFieldActor *) (struct Unk02012e2cZ *) data_ov002_02126138.func_02012e2c(i + 0x80);
                     data_020bd32c.func_0205c4b0(0, mUnk_18[mUnk_1c].mUnk_16);
                     data_020bd32c.func_0205c4b0(1, 0);
                     a1->mUnk_1f48->mUnk_18 = 1;
@@ -426,7 +421,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 30:
-            ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
+            data_ov002_02126138.func_02012ae0();
             a1->mUnk_1ea4.func_0200e978();
             mUnk_6c->func_02010968(0x4000);
             a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x118000, 0xaa000), 0x14);
@@ -450,17 +445,16 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
                             s32 n = a1->func_ov002_020da32c();
-                            CFieldPokemon *s =
-                                (CFieldPokemon *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_0212981c)
-                                    ->func_02012934((CActor *) a1->func_ov002_020da190(n), 0);
+                            CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) (&data_ov002_0212981c)
+                                                   ->func_02012934((CActor *) a1->func_ov002_020da190(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
                             Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
                             if (s) {
                                 s->func_ov002_020f99b4();
                                 struct Unk02010668 *r =
-                                    a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12,
-                                                  a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
+                                    a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
+                                                                a1->func_ov002_020da178(), 0, 0, 0, 0);
                                 s->func_02010668(r, a1->func_ov002_020da3fc(n));
                                 s->mUnk_08 = k;
                                 s->mUnk_838 = d;
@@ -468,8 +462,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                                 s->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
                                 s->func_v5(1, 0);
                                 s->func_02010a04(1, 0);
-                                s
-                                    ->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                                s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
                                 s->mUnk_85c = m;
                                 s->mUnk_148.mUnk_8a = 4;
                                 s->mUnk_824.mUnk_0c = 0x4000;

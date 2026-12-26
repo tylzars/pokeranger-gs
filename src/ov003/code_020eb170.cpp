@@ -80,14 +80,12 @@ s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
                         if (pos.mUnk_08 <= 0x8000) {
-                            func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac,
-                                                &pos);
+                            func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, &pos);
                         } else {
                             CCaptureActor *v10 = func_ov003_020eb170_inline((s32) v2, v9);
                             if (v10 != 0) {
                                 struct Unk020031ac b04 = v10->func_1d4_inline();
-                                func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac,
-                                                    &b04);
+                                func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, &b04);
                             }
                         }
                     }
@@ -128,8 +126,7 @@ s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if (((u32) v7 & (1 << v11)) != 0) {
-                        func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac,
-                                            b24);
+                        func_ov003_020ec8dc(a0->mUnk_4ec->mUnk_33ac, b24);
                     }
                 }
                 if (a0->mUnk_4ec->mUnk_159 == 1) {
@@ -199,7 +196,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     s32 v24;
     Unk02012f04_2 sp8;
 
-    if (((CCapturePlayer *) mUnk_4ec)->mUnk_159 != 1) {
+    if (mUnk_4ec->mUnk_159 != 1) {
         return 0;
     }
     v1 = data_ov003_0211e22c;
@@ -382,13 +379,13 @@ s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
         return 0;
     }
     for (v4 = 0; v4 < 8; v4++) {
-        ((CActor *) &mUnk_14[v4])->func_02010668((void *) v3, 0);
+        mUnk_14[v4].func_02010668((void *) v3, 0);
         mUnk_14[v4].mUnk_128 = 1;
         mUnk_14[v4].mUnk_130 = 0x841;
     }
     v7 = mUnk_ec4;
     if (v7) {
-        ((CActor *) v7)->func_02010668((void *) v2, 0);
+        v7->func_02010668((void *) v2, 0);
         v8 = mUnk_ec4;
         v8->func_v5(1, 0);
         mUnk_ec4->mUnk_12c = -0x100;

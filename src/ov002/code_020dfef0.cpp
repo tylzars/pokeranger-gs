@@ -152,12 +152,12 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             }
             break;
         case 3:
-            mUnk_0c[0] = (CFieldActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(0, 1);
+            mUnk_0c[0] = (CFieldActor *) data_ov002_02126138.func_02012934(0, 1);
             v3 = param_1->func_v11(-1);
             v4 = v3->func_v11();
             v5 = param_1->func_v11(-1);
             mUnk_0c[0]->func_v9(v4->mUnk_00, v5->func_v11()->mUnk_04);
-            ((CActor *) mUnk_0c[0])->func_02010668((void *) mUnk_04[0], 0);
+            mUnk_0c[0]->func_02010668((void *) mUnk_04[0], 0);
             v7 = mUnk_64;
             v8 = mUnk_0c[0];
             v8->mUnk_7c4 = v7;
@@ -180,13 +180,13 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             }
             break;
         case 6:
-            mUnk_0c[1] = (CFieldActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(0, 1);
+            mUnk_0c[1] = (CFieldActor *) data_ov002_02126138.func_02012934(0, 1);
             v10 = param_1->func_v11(-1);
             v11 = v10->func_v11();
             v12 = param_1->func_v11(-1);
             mUnk_0c[1]->func_v9(v11->mUnk_00, v12->func_v11()->mUnk_04);
             mUnk_0c[1]->mUnk_f0.mUnk_04 = mUnk_6e << 0xc;
-            ((CActor *) mUnk_0c[1])->func_02010668((void *) mUnk_04[1], 0);
+            mUnk_0c[1]->func_02010668((void *) mUnk_04[1], 0);
             mUnk_0c[1]->func_02010968(0);
             mUnk_0c[1]->func_02010a04(1, 0);
             mUnk_68 = 7;
@@ -253,8 +253,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 0x10;
             break;
         case 0x10:
-            (&data_ov002_02126138)->func_v5((struct Unk01ff8050B **) mUnk_0c[0]);
-            (&data_ov002_02126138)->func_v5((struct Unk01ff8050B **) mUnk_0c[1]);
+            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_0c[0]);
+            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_0c[1]);
             param_1->mUnk_1ea4.func_0200e978();
             mUnk_68 = 0x11;
             break;

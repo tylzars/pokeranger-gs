@@ -45,7 +45,8 @@
 #include "ov002/code_020f7514.h"
 #include "ov002/code_0211e628.h"
 
-s32 UnkStruct_020f8854::func_ov002_020f94d4(struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, struct UnkS32x2 *a4, s32 *a5, struct UnkS32x2 *a6) {
+s32 UnkStruct_020f8854::func_ov002_020f94d4(struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, struct UnkS32x2 *a4,
+                                            s32 *a5, struct UnkS32x2 *a6) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -88,8 +89,8 @@ static inline struct Unkov002_020f95cc func_ov002_020f95cc_inline(const struct U
     return c;
 }
 
-s32 func_ov002_020f95cc(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2,
-                        struct UnkS32x2 *a3, s32 a4, s32 a5, struct UnkS32x2 *a6) {
+s32 func_ov002_020f95cc(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, struct UnkS32x2 *a3, s32 a4, s32 a5,
+                        struct UnkS32x2 *a6) {
     s32 v1 = a2->mUnk_00;
     s32 v2 = a2->mUnk_04;
     s32 v3 = a1->mUnk_00 - a3->mUnk_00;
@@ -196,7 +197,6 @@ void CFieldPokemon::func_v4() {
     CFieldActor::func_v4();
     func_ov002_020f99b4();
 }
-
 
 void CFieldPokemon::func_v2(s32 a1) {
     CFieldCompanionState *v1 __attribute__((aligned(4)));
@@ -848,7 +848,8 @@ void CFieldPokemon::func_v39() {
     struct UnkS32x2 *v3;
 
     v1 = 0;
-    v2 = (CMapPlacementDataLayerFloorAttribute *) ((UnkStruct_0203f8b4 *) ((u8 *) data_ov002_021260e0 + 0x1f74))->func_0203fdd8(8);
+    v2 = (CMapPlacementDataLayerFloorAttribute *) ((UnkStruct_0203f8b4 *) ((u8 *) data_ov002_021260e0 + 0x1f74))
+             ->func_0203fdd8(8);
     if (v2 != 0) {
         v1 = (v2)->func_02040d1c(v2->func_02040df8(func_v11()));
     }
@@ -905,8 +906,7 @@ void CFieldPokemon::func_v39() {
 }
 
 void CFieldPokemon::func_v5(s32 a1, s32 a2) {
-    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 &&
-        (((Unkov002_020fae00B *) mUnk_838)->mUnk_3f == 5 || ((Unkov002_020fae00B *) mUnk_838)->mUnk_3f == 2) &&
+    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 && (mUnk_838->mUnk_3f == 5 || mUnk_838->mUnk_3f == 2) &&
         mUnk_844 != 0 && (u32) (a1 - 1) <= 1 && mUnk_0c != 0) {
         return;
     }

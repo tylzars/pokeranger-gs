@@ -56,8 +56,7 @@ void CWaterContext::func_ov023_020d0690() {
          0xff) != 0) {
         v4 += 0xb;
     }
-    mUnk_18.func_02010668((void *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0),
-                          0);
+    mUnk_18.func_02010668((void *) (s32) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_18.mUnk_08 = 0;
     mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
     v5 = new CPlayerGauge();
@@ -89,8 +88,8 @@ void CWaterContext::func_ov023_020d08c0() {
         v2->func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     v2->func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    ((CWaterEnemyObjectManage *) mUnk_1864)->func_ov023_020d33a0();
-    ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();
+    mUnk_1864->func_ov023_020d33a0();
+    mUnk_1868->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) &mUnk_1878, (s32) (v3 + 0x508));
@@ -119,7 +118,7 @@ void CWaterContext::func_ov023_020d09d8() {
     v4 = mUnk_186c;
     v4->func_02012868();
     mUnk_1814.func_0200e588();
-    ((struct Unkov023_020d7dfc *) &mUnk_1878)->func_ov023_020d7ea8();
+    mUnk_1878.func_ov023_020d7ea8();
     mUnk_994.func_ov023_020d5f94();
     func_ov023_020d8110((s32) &mUnk_1634);
     func_ov023_020d8718((s32) &mUnk_1810);

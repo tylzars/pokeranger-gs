@@ -378,16 +378,16 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     v4 = &data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
     if (v2 != 0) {
-        v5 = (s32) ((CActorDataManage *) &data_ov002_021260f0)->func_0200e61c(0x8a5, -1, 5);
+        v5 = (s32) data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
         v6 = mUnk_2434;
         if (v6 != 0) {
             func_0204c1e4((struct Unk0204c1e4 *) v6);
         }
         if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((struct Unk02040068 *) v2, 0))) {
-            v8 = (UnkStruct_021100d8 *) (void *) ((CActorManage *) mUnk_237c)->func_02012934(0, 1);
+            v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
-            ((CActor *) v8)->func_02010668((void *) v5, 0);
+            v8->func_02010668((void *) v5, 0);
             v8->func_v6();
             v8->func_v5(4, 0);
             v8->mUnk_7f0 = 0;
@@ -395,8 +395,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v9 = mUnk_2434;
             if (v9 != 0) {
                 ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) v9, 0))->mUnk_00 = v7->mUnk_00;
-                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, 0))->mUnk_02 =
-                    v7->mUnk_02;
+                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, 0))->mUnk_02 = v7->mUnk_02;
                 ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, 0))->mUnk_04 = 2;
                 func_0204c210((struct Unk0204c210 *) mUnk_2434, 1);
             }
@@ -435,13 +434,13 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
     ((func_v13(a1)))->func_ov002_020ea354();
     v4 = func_v13(a1);
-    ((UnkStruct_020ea1a0 *) v4)->func_ov002_020ea29c(v3, (CFieldCompanionState *) func_v41(a1));
+    v4->func_ov002_020ea29c(v3, (CFieldCompanionState *) func_v41(a1));
     v5 = func_v39(a1);
     v5->func_v3(1);
     if (a2 < 0) {
         return;
     }
-    v6 = (struct Unkov002_0211518cV *) ((CActorManage *) v5)->func_02012934(0, 1);
+    v6 = (struct Unkov002_0211518cV *) v5->func_02012934(0, 1);
     if (v6) {
         func_v13(a1)->func_ov002_020ea39c((CActor *) v6);
         func_v13(a1)->func_ov002_020ea380((CFieldActor *) v6);

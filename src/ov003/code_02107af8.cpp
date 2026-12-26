@@ -74,8 +74,8 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     data_020bd31c->func_0205a6a4(1, 0);
     data_020bd31c->func_0205a6a4(2, 0);
     data_ov003_0211e22c->func_ov003_020f3e28();
-    ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_02117324();
-    ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_021173fc();
+    param_1->mUnk_23b0->func_ov003_02117324();
+    param_1->mUnk_23b0->func_ov003_021173fc();
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
     param_1->mUnk_18.mUnk_20c = 0;
     CActor *actor = &sub->mUnk_1d4;
@@ -84,30 +84,30 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     param_1->mUnk_e48 |= 0x400;
     param_1->mUnk_e48 &= ~0x2000;
     struct Unkov003_020d1d38T *save = &data_020b797c.mUnk_15c;
-    Unk020bd32c *player = (Unk020bd32c *) &data_020bd32c;
+    Unk020bd32c *player = &data_020bd32c;
     Unkov003_02126550 *table = &data_ov003_02126550;
     if (save->mUnk_00 == 1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 Unk0205f25c *pokemon =
                     data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04);
-                ((Unk020bd32c *) player)->func_0205da58(pokemon->mUnk_2e, 1);
-                if (save->mUnk_28.mUnk_09 == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
-                    ((Unk020bd32c *) player)->func_0205d4d0(1);
+                player->func_0205da58(pokemon->mUnk_2e, 1);
+                if (save->mUnk_28.mUnk_09 == 6 && player->func_0205dac4(pokemon->mUnk_2e) != 6) {
+                    player->func_0205d4d0(1);
                 }
                 player->func_0205daf4(pokemon->mUnk_2e, save->mUnk_28.mUnk_09, 0);
             }
         }
-        ((Unk020bd32c *) player)->func_0205eaf0(save->mUnk_28.mUnk_04);
-        ((Unk020bd32c *) player)->func_0205eaa0(save->mUnk_28.mUnk_00);
-        ((Unk020bd32c *) player)->func_0205db34(save->mUnk_28.mUnk_0a);
+        player->func_0205eaf0(save->mUnk_28.mUnk_04);
+        player->func_0205eaa0(save->mUnk_28.mUnk_00);
+        player->func_0205db34(save->mUnk_28.mUnk_0a);
         if (param_1->mUnk_2250 == 0) {
             CActor *partner = (CActor *) param_1->mUnk_18.mUnk_2bc;
             partner->func_v7();
-            ((Unk020bd32c *) player)->func_0205db50(((struct Unkov003_0210a90c *) partner)->mUnk_9c4 & 0xff);
+            player->func_0205db50(((struct Unkov003_0210a90c *) partner)->mUnk_9c4 & 0xff);
         }
     } else {
-        ((Unk020bd32c *) player)->func_0205db34(0);
+        player->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 player->func_0205daf4(
@@ -183,3 +183,5 @@ void CSkyCaptureAfterState::Proc(class CSkyContext *param_1, s32 a2) {
 void CSkyCaptureAfterState::func_v5(CSkyContext *a1) {}
 
 void CSkyCaptureAfterState::func_v3() {}
+
+CSkyCaptureAfterState::~CSkyCaptureAfterState() {}

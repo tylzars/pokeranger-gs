@@ -228,23 +228,23 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     struct Unk020b617c_46 *v2;
 
     if (a1->mUnk_2250 == 0) {
-        ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(1, 1);
+        data_020bd31c->func_0205a6a4(1, 1);
     }
     if ((data_020bd508.mUnk_02 & 1) == 0) {
-        ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(2, 1);
+        data_020bd31c->func_0205a6a4(2, 1);
     }
     v1 = (*(Unk020b617c_46 **) &data_020bd31c);
     v1->mUnk_1000.mUnk_618 = 0;
     ((CPlayerGauge *) v1)->func_0205a3a4(1);
     ((CPlayerGauge *) v1)->func_0205a828(0);
-    ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
+    data_020bd31c->func_0205a3a4(2);
     v2 = (*(Unk020b617c_46 **) &data_020bd31c);
     if (v2->mUnk_1000.mUnk_614 == 2) {
         v2->mUnk_1000.mUnk_618 = 0;
         ((CPlayerGauge *) v2)->func_0205a3a4(4);
     }
-    ((CPlayerGauge *) data_020bd31c)->func_0205a68c(2);
-    ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(2, 0);
+    data_020bd31c->func_0205a68c(2);
+    data_020bd31c->func_0205a6a4(2, 0);
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
@@ -327,9 +327,9 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             break;
         case 3:
             if (data_020b617c.func_02021c7c(0x56) == 0) {
-                ((CCaptureContext *) data_ov003_0211e224)->func_v4();
+                data_ov003_0211e224->func_v4();
                 data_ov003_0211e228->func_ov003_020f84e0();
-                func_ov003_020d4fc0(&((CCaptureContext *) a1->mUnk_23b0)->mUnk_60);
+                func_ov003_020d4fc0(&a1->mUnk_23b0->mUnk_60);
                 a1->mUnk_df4.func_ov003_02112b74(5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
@@ -355,7 +355,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                         if (v5 > 0) {
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_23b0->mUnk_88 = 1;
-                            ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
+                            data_020bd31c->func_0205a3a4(2);
                             mUnk_1c = 0;
                             mUnk_04 = 11;
                         } else {
@@ -406,17 +406,17 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
                 s32 v3 = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
-                ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
+                (*(CBinaryFileLoadManage **) &data_020aa2d4)
                     ->func_02002960(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
                 CSkyUpper *v9 = &a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
-                    ((CSkyUpper *) v9)->func_ov003_02112be4(1);
+                    v9->func_ov003_02112be4(1);
                 } else if (a1->mUnk_2330 != 0) {
-                    ((CSkyUpper *) v9)->func_ov003_02112be4(3);
+                    v9->func_ov003_02112be4(3);
                 } else {
-                    ((CSkyUpper *) v9)->func_ov003_02112be4(2);
+                    v9->func_ov003_02112be4(2);
                 }
-                ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
+                (*(CBinaryFileLoadManage **) &data_020aa2d4)
                     ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
                 func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, (s8 *) "gameover");
                 a1->mUnk_e44 = 4;
@@ -609,7 +609,7 @@ void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {
     s32 v4;
     s32 v5;
 
-    v1 = (CCapturePlayer *) ((Unkov003_020e45d8 *) func_ov003_020d0fc4())->mUnk_00[0];
+    v1 = ((Unkov003_020e45d8 *) func_ov003_020d0fc4())->mUnk_00[0];
     if ((data_020bd508.mUnk_02 & 1) != 0) {
         return;
     }

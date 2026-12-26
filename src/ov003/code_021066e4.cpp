@@ -141,10 +141,10 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     a->mUnk_e54->mUnk_18 = 0x1000;
     CActorManage::func_v3(4);
     struct Unk0200e61cY *o = &a->mUnk_e08;
-    void *b = (struct UnkS32x3 *) ((CActorDataManage *) o)->func_0200e61c(0x100011b, -1, 5);
+    void *b = ((CActorDataManage *) o)->func_0200e61c(0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
-        ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934((CActor *) c, 1);
+        (&(CActorManage &) *this)->func_02012934(c, 1);
         c->func_02010668(b, 0);
         c->func_v5(1, 0);
         c->mUnk_128 = 1;
@@ -164,13 +164,13 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     Unk020bd32c *h = &data_020bd32c;
     struct Unkov003_020d9b80W *e = (struct Unkov003_020d9b80W *) &data_020b797c.mUnk_6c;
     e->mUnk_00 = func_v0_inline2(h);
-    e->mUnk_04 = ((Unk020bd32c *) ((s32) h))->func_0205d804();
+    e->mUnk_04 = h->func_0205d804();
     e->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(h);
     e->mUnk_08 = func_v0_inline3(h);
     e->mUnk_09 = a->mUnk_2c4;
     e->mUnk_0a = a->mUnk_2c8;
     e->mUnk_0b = func_v0_inline4(h);
-    e->mUnk_0c = ((Unk020bd32c *) h)->func_0205d7fc();
+    e->mUnk_0c = h->func_0205d7fc();
     e->mUnk_0d = func_v0_inline5(h);
     struct Unk020bd320A *w = func_v0_inline(h);
     for (s32 j = 0; j < 7; j++) {
@@ -361,7 +361,7 @@ void CSkyCaptureBeforeState::Proc(class CSkyContext *a, s32 b) {
         case 12:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() &&
                 !IsActorSlotActive(data_ov003_02122cd8)) {
-                ((CCaptureContext *) a->mUnk_23b0)->func_ov003_020d351c(data_ov003_02126550.mUnk_0c);
+                a->mUnk_23b0->func_ov003_020d351c(data_ov003_02126550.mUnk_0c);
                 a->mUnk_e44 = 2;
             }
             break;

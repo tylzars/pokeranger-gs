@@ -74,7 +74,7 @@ void Unkov003_0211e228::func_ov003_020f8228(void *a1) {
     mUnk_1c8 = 0x18;
     mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
     for (v2 = 0; v2 < mUnk_1c8; v2++) {
-        ((CPokemonSkill *) &mUnk_1c0[v2])->func_02052e78(0x10, (u8 *) a1);
+        mUnk_1c0[v2].func_02052e78(0x10, (u8 *) a1);
     }
     v3 = 0;
     mUnk_1c4 = v3;
@@ -224,7 +224,7 @@ void func_ov003_020f8588(Unkov003_020f8508 *a0) {
             break;
         }
         if (v2 == a0->mUnk_1e6) {
-            func_ov003_020f8508((Unkov003_020f8508_2 *) a0, v1->mUnk_02, (UnkStruct_020edb9cD *) &v1->mUnk_04);
+            func_ov003_020f8508((Unkov003_020f8508_2 *) a0, v1->mUnk_02, &v1->mUnk_04);
         }
         v1++;
     }

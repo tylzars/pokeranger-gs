@@ -145,23 +145,23 @@ void func_ov024_020d05a4(s32 a0) {
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
         v3 = (s32) ((CActorDataManage *) (a0 + 0x24))->func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = (CActor *) ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
-        ((CActor *) v4)->func_02010668((void *) v3, 0);
+        v4 = ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
+        v4->func_02010668((void *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
         v4->mUnk_130 = v2->mUnk_0c;
         v4->func_v9(v2->mUnk_04, v2->mUnk_08);
         v2++;
     }
-    v5 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(0);
+    v5 = ((CActorManage *) (a0 + 0x10))->func_02012dd0(0);
     v5->func_v6();
-    v6 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(1);
+    v6 = ((CActorManage *) (a0 + 0x10))->func_02012dd0(1);
     v6->func_v6();
-    v7 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(2);
+    v7 = ((CActorManage *) (a0 + 0x10))->func_02012dd0(2);
     v7->func_v15(0x7fff);
     v8 = 3;
     do {
-        v9 = (CActor *) ((CActorManage *) (a0 + 0x10))->func_02012dd0(v8);
+        v9 = ((CActorManage *) (a0 + 0x10))->func_02012dd0(v8);
         v9->func_v15(0x7f20);
         v8++;
         v9->mUnk_13c = 0;
@@ -170,11 +170,9 @@ void func_ov024_020d05a4(s32 a0) {
 }
 
 const struct UnkS32x5 data_ov024_020d1118[9] = {
-    {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2},
-    {0x253f, 0x80000, 0x54000, 0x2000, 1}, {0x253f, 0x7e000, 0x54000, 0, 1},
-    {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
-    {0x253f, 0x80000, 0x56000, 0, 1},      {0x6a1, 0x80000, 0x64000, 0, 1},
-    {0x6ac, 0x80000, 0x64000, 0, 1},
+    {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2}, {0x253f, 0x80000, 0x54000, 0x2000, 1},
+    {0x253f, 0x7e000, 0x54000, 0, 1},      {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
+    {0x253f, 0x80000, 0x56000, 0, 1},      {0x6a1, 0x80000, 0x64000, 0, 1},       {0x6ac, 0x80000, 0x64000, 0, 1},
 };
 
 void CPlayerSelectScene::ReleaseResource() {

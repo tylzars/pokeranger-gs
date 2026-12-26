@@ -39,10 +39,10 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     a1->mUnk_1874 = 0;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     mUnk_08.func_02010668(a1->mUnk_1814.func_0200e724(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
-    (&mUnk_08)->func_v6();
+    mUnk_08.func_v6();
     a1->mUnk_994.func_ov023_020d5f00();
-    ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    a1->func_ov023_020d0f40(0x100010f);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     ((CBGText *) &mUnk_1dc)->func_02006544(1, 2, 5);
     ((CBGText *) &mUnk_1dc)->func_v2(1);
     ((CBGText *) &mUnk_1dc)->func_02006818(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
@@ -58,8 +58,8 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x50, 1, v2, 1);
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
-        (&mUnk_08)->func_v5(2, 0);
-        (&mUnk_08)->func_v9(0x50000, 0x80000);
+        mUnk_08.func_v5(2, 0);
+        mUnk_08.func_v9(0x50000, 0x80000);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
         mUnk_278 = 5;
     } else {
@@ -69,8 +69,8 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x10, 1, v2, 1);
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);
-        (&mUnk_08)->func_v5(1, 0);
-        (&mUnk_08)->func_v9(0x60000, 0x70000);
+        mUnk_08.func_v5(1, 0);
+        mUnk_08.func_v9(0x60000, 0x70000);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x500;
         mUnk_278 = 3;
     }

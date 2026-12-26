@@ -96,8 +96,8 @@ struct Unkov003_020e69f0X {
 
 extern u8 data_ov003_0211e5d8[];
 
-static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                              u32 a8) {
+static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
+                                              s32 a6, s32 a7, u32 a8) {
     AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
@@ -112,7 +112,7 @@ void func_ov003_020e69f0(void) {
     v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 =
-        (struct Unkov003_020e69f0Z *) ((struct Unk020ab014 *) &data_020ab014)
+        (struct Unkov003_020e69f0Z *) (&data_020ab014)
             ->func_0200bff4((struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
                             1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 = (struct UnkS32x2 *) data_020ab234.func_0200c9e4(
@@ -146,7 +146,7 @@ void func_ov003_020e6be4(void) {
     v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
-        ((CBinaryFile *) &data_ov003_0211e5bc)->func_02002150();
+        data_ov003_0211e5bc.func_02002150();
         (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04 = 0;
     }
     v2 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08;
@@ -154,7 +154,7 @@ void func_ov003_020e6be4(void) {
         return;
     }
     data_020ab234.func_0200cbb0(v2);
-    ((CBinaryFile *) &data_ov003_0211e5a0)->func_02002150();
+    data_ov003_0211e5a0.func_02002150();
     (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
 }
 
@@ -209,7 +209,7 @@ void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
     mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
     v1 = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
     mUnk_18 = v1;
-    data_020ab4a0.func_0200ce9c((CDrawable *) this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, UnkS32x2 *a2) {

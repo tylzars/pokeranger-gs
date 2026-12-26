@@ -334,7 +334,7 @@ void CFieldUpperNormal::func_v10() {
     if (v1 == 0) {
         return;
     }
-    ((CFieldUpperMap *) v1)->func_020411b8();
+    v1->func_020411b8();
 }
 
 void CFieldUpperNormal::func_v18(s32 a1) {
@@ -500,12 +500,10 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     mUnk_08.func_02016878(1, 0, 0);
     mUnk_08.func_02016878(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
-        mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x100010a, v3), 0x38, 0,
-                              7, 1, 0);
+        mUnk_08.func_02016750(1, 0, v1->func_0200918c(0x100010a, v3), 0x38, 0, 7, 1, 0);
     }
     if (v4 != 0 && v4 >= 0) {
-        mUnk_08.func_02016750(1, 1, (v1->func_0200918c(0x100010a, v4 + 0xd)),
-                              0x38, 0, 1, 1, 0);
+        mUnk_08.func_02016750(1, 1, (v1->func_0200918c(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
     }
     func_ov002_02107ebc();
 }
@@ -589,7 +587,6 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
 }
 /* nothing reads it */
 s32 data_ov002_021299a0;
-
 
 typedef s32 (*FN)(...);
 

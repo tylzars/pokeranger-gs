@@ -663,7 +663,7 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     }
     v6 = (s32) CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
-    v7 = & ((Sg5_ *) v6)[v3];
+    v7 = &((Sg5_ *) v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
     v7->b.x = a1;
     v7->b.y = a2;
@@ -844,7 +844,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         func_ov003_020e5758(a3);
         *a4 = 1;
         CLineBase::func_v6();
-        ((CCaptureStylerLine *) mUnk_60)->func_02052954((Unk020031ac *) &b2);
+        mUnk_60->func_02052954((Unk020031ac *) &b2);
         func_v4(b2.mUnk_00, b2.mUnk_04);
     }
     func_02052988((Unk020031ac *) &b1);
@@ -1378,4 +1378,3 @@ s32 CCaptureStylerLine::func_v7() {
     v1 = CLineBase::mUnk_08;
     return v1 > 0 ? v1 - 1 << 0xf : 0;
 }
-

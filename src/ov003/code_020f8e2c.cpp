@@ -155,8 +155,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     v13 = 0x10c;
     v14 = 0x60;
     for (v11 = 0; v11 < 3; v11++) {
-        func_02006de4(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf,
-                      0x1000115, 0, 0);
+        func_02006de4(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf, 0x1000115, 0, 0);
         v12 += ((Unkov003_020f8eacU *) mUnk_210.mUnk_0c)->mUnk_0c[v11].mUnk_00;
         v15 = &((Unkov003_020f8eacW *) mUnk_210.mUnk_08)->mUnk_00[v11];
         v16 = &mUnk_210;
@@ -298,7 +297,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     b4.mUnk_08 = 6;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((UnkS32x8 *) b32, (Unk02009e6c *) &b4);
+    func_02009e6c((UnkS32x8 *) b32, &b4);
     reg_G2_BG1OFS = 0;
     data_020aa770.func_020091b0(0x1000000);
     data_020aa770.func_020091b0(0x100010c);
@@ -307,7 +306,6 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     }
     func_02009e60(b32);
 }
-
 
 struct Unkov003_020f967cX {
     /* 00 */ s32 mUnk_00;

@@ -110,8 +110,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
 
     ((CCaptureContext *) a1)->func_v4();
     data_ov003_0211e228->func_ov003_020f84e0();
-    (((*&data_020aa2d4)))
-        ->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
+    (((*&data_020aa2d4)))->func_02002960(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     func_ov003_020d37d0((Unkov003_020d37d0Z *) a1);
     a1->mUnk_08->func_ov003_020d5c00(2);
     v1 = 0;
@@ -157,8 +156,7 @@ void CCaptureResultState::func_v1(CCaptureContext *a1, s32 a2) {
     ProcMain((CCaptureContext *) a1, a2, data_ov003_0211e234, (Unkov003_020fb218B *) b4);
 }
 
-s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
-                                             Unkov003_020fb218B *a4) {
+s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb218B *a4) {
     s32 v1;
     u32 v2;
     CCapturePlayer *v3;
@@ -181,12 +179,12 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                         if (v4 > 0) {
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_88 = 1;
-                            ((CPlayerGauge *) data_020bd31c)->func_0205a3a4(2);
+                            data_020bd31c->func_0205a3a4(2);
                             func_0200b0dc((u8 *) &mUnk_10 + 0x38, 0xa55);
                             func_0200b0dc((u8 *) &mUnk_10 + 0x54, 0xa56);
                             func_0200b0dc(&mUnk_10, 0xa57);
                             func_0200b0dc((u8 *) &mUnk_10 + 0x1c, 0xa58);
-                            ((CG2DCell *) &mUnk_88)->func_0200b29c();
+                            mUnk_88.func_0200b29c();
                             mUnk_04 = 1;
                             mUnk_06 = 0;
                         } else {
@@ -218,7 +216,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
         case 3:
             if (data_020b61b0.func_02022664(0) == 0) {
                 a4->mUnk_01 = 0xc8;
-                a3->func_v2((Unkov003_020e1c74 *) a4, 1);
+                a3->func_v2(a4, 1);
                 return 1;
             }
             break;
@@ -307,4 +305,3 @@ void CCaptureResultState::func_v3() {
 }
 
 CCaptureResultState::~CCaptureResultState() {}
-

@@ -33,8 +33,6 @@
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f06f8.h"
 
-
-
 void func_ov003_020ebd18(struct Unkov003_020eb7c4 *a0, s32 a1) {
     s32 v1;
     CActor *v4;
@@ -96,7 +94,6 @@ void func_ov003_020ebd18(struct Unkov003_020eb7c4 *a0, s32 a1) {
     }
     func_ov003_020ebe90(a0, a1);
 }
-
 
 static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
     return a0->mUnk_20.mUnk_2c;
@@ -179,7 +176,7 @@ void func_ov003_020ec010(struct Unkov003_020eb7c4 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = a1 << 0xc;
     a0->mUnk_04 = a2 << 0xc;
     v1 = 0;
-    v2 = (CActor *) func_ov003_020ec980((s32) a0, (Unkov003_020eb7c4 *) a0);
+    v2 = (CActor *) func_ov003_020ec980((s32) a0, a0);
     if (v2) {
         v3 = v2->func_v11();
         a0->mUnk_08 = v3->mUnk_00;
@@ -221,7 +218,6 @@ void func_ov003_020ec0f0(struct Unkov003_020eb7c4 *a0, s32 a1) {
     v2->mUnk_148.mUnk_18 = _ffix(_fmul(0x45800000, _fmul(0x3dcccccd, _fflt(v3))));
     v2->mUnk_148.mUnk_1c = _ffix(_fmul(0x45800000, _fadd(0x3f800000, _fmul(0x3dcccccd, _fflt(0xa - v3)))));
 }
-
 
 void func_ov003_020ec190(struct Unkov003_020eb7c4 *a0) {
     s32 v2;
@@ -338,7 +334,6 @@ s32 func_ov003_020ec3b4(struct Unkov003_020eb7c4 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_ed5 = a0->mUnk_ed5 + 1;
     return 1;
 }
-
 
 s32 func_ov003_020ec528(struct Unkov003_020eb7c4 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -499,7 +494,6 @@ void func_ov003_020ec8a8(struct Unkov003_020eb7c4 *a0) {
     a0->mUnk_ed9 = 0;
     a0->mUnk_ed6 = -1;
 }
-
 
 void func_ov003_020ec8dc(struct Unkov003_020eb7c4 *a0, struct Unk020031ac *a1) {
     CActor *v1;

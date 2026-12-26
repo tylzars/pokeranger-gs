@@ -258,7 +258,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     return 0x800;
                 }
             } else if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                       a1->mUnk_22b8 != 11 && ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->mUnk_0c != 0) {
+                       a1->mUnk_22b8 != 11 && data_ov002_0212981c.mUnk_0c != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
                     case 1:
@@ -307,13 +307,11 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
     s32 e = 0;
     s32 f = a->mUnk_21bc;
     s32 g = 0xffff;
-    CMapPlacementDataLayerFloorAttribute *h =
-        (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.func_0203fdd8(8);
+    CMapPlacementDataLayerFloorAttribute *h = (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.func_0203fdd8(8);
     if (h != NULL) {
         e = h->func_02040d1c(h->func_02040df8(mUnk_08->func_v11()));
     }
-    CMapPlacementDataLayerWallAttribute *i =
-        (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.func_0203fdd8(9);
+    CMapPlacementDataLayerWallAttribute *i = (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.func_0203fdd8(9);
     if (i != NULL) {
         i->func_02040834(i->func_02040910(mUnk_08->func_v11()));
     }
@@ -1397,8 +1395,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 }
                 Unk020031ac e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-                ((UnkStruct_020d3894 *) &a->mUnk_b0)
-                    ->func_ov002_020d3bb0(*(const struct Unk020031ac *) &e, (s32) 0x200000);
+                (&a->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &e, (s32) 0x200000);
                 return;
             }
         }

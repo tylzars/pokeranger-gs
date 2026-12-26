@@ -259,8 +259,7 @@ void CFieldActor::func_v2(s32 a1) {
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && v6->mUnk_1df4 != 0) {
         Unk020031ac v2;
-        if (((UnkStruct_020f8854 *) v6->mUnk_1df4)
-                ->func_ov002_020f88ac(&v1, &mUnk_b0.mUnk_04, 0x7000, 0, &v2, 0, 0, 1)) {
+        if ((v6->mUnk_1df4)->func_ov002_020f88ac(&v1, &mUnk_b0.mUnk_04, 0x7000, 0, &v2, 0, 0, 1)) {
             func_v10(&v2);
             mUnk_7dc |= 0x10;
         }
@@ -275,10 +274,9 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
         v7 = mUnk_20.func_020126e4(0);
         if (v7) {
-            ((CActorIcon *) &mUnk_1d8)
-                ->func_0204f2c4(((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
+            mUnk_1d8.func_0204f2c4(((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
         } else {
-            ((CActorIcon *) &mUnk_1d8)->func_0204f2c4(0, 0, 0x20000);
+            mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
         }
         mUnk_1d8.func_v0(a1);
     }
@@ -329,10 +327,10 @@ void CFieldActor::func_v2(s32 a1) {
             }
         }
         mUnk_5b0[i]->func_v10(&v5);
-        v6->mUnk_22fc.func_ov002_020db2ac((UnkStruct_02051784 *) mUnk_5b0[i], 1);
+        v6->mUnk_22fc.func_ov002_020db2ac(mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
-                if (((CFieldContext *) v6)->func_ov002_020d9e58(*(struct UnkS32x2 *) &v5)) {
+                if (v6->func_ov002_020d9e58(*(struct UnkS32x2 *) &v5)) {
                     if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         mUnk_5b0[i]->func_v22(v9, -1, 0);
                     }
@@ -353,8 +351,7 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
         v8 = (CMapPlacementDataLayerWallAttribute *) v6->mUnk_1f74.func_0203fdd8(10);
         if (v8) {
-            v9 = v8
-                     ->func_02040834(v8->func_02040910(func_v11()));
+            v9 = v8->func_02040834(v8->func_02040910(func_v11()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }
@@ -418,7 +415,7 @@ void CFieldActor::func_v3() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_5b0[i]) {
-            v1->mUnk_22fc.func_ov002_020db374((UnkStruct_02051784 *) mUnk_5b0[i], 1);
+            v1->mUnk_22fc.func_ov002_020db374(mUnk_5b0[i], 1);
         }
     }
 }

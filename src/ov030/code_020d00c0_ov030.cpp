@@ -118,7 +118,7 @@ void CSignMemoScene::func_v16() {
     v1 = &data_020ab4a0;
     G3X_Reset();
     v1->func_0200ce88();
-    ((CRenderer *) v1)->func_0200cee4((struct Unk0200d0a8 *) ((s32) mUnk_14 + 4));
+    v1->func_0200cee4((struct Unk0200d0a8 *) ((s32) mUnk_14 + 4));
     func_ov030_020d06d8((s32) mUnk_14);
     if (mUnk_10) {
         mUnk_10->func_v3();

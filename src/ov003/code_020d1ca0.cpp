@@ -111,37 +111,15 @@ UnkS32x3 data_ov003_0211a89c[4] = {
     {0x71a, 0x49b, 0x4c},
 };
 UnkS32x3 data_ov003_0211a8cc[6] = {
-    {0x18da, 1, 0x45},
-    {0x18fe, 0xff, 0x45},
-    {0x1000163, 1, 0x45},
-    {0x1000164, 1, 0x45},
-    {0x1921, 1, 0x65},
-    {0x197c, 1, 0x65},
+    {0x18da, 1, 0x45},    {0x18fe, 0xff, 0x45}, {0x1000163, 1, 0x45},
+    {0x1000164, 1, 0x45}, {0x1921, 1, 0x65},    {0x197c, 1, 0x65},
 };
 UnkS32x3 data_ov003_0211a914[23] = {
-    {0x18e2, 0xff, 0x45},
-    {0x18df, 0xff, 0x45},
-    {0x18d9, 0xff, 0x45},
-    {0x18dc, 1, 0x45},
-    {0x18dd, 1, 0x45},
-    {0x18fb, 0x1f, 0x45},
-    {0x18fd, 0xf, 0x45},
-    {0x18ff, 0xff, 0x65},
-    {0x18e0, 1, 0x45},
-    {0x18d5, 1, 0x45},
-    {0x18d6, 1, 0x45},
-    {0x18d8, 1, 0x45},
-    {0x18f3, 7, 0x45},
-    {0x100016d, 3, 0x45},
-    {0x1000161, -1, 0x45},
-    {0x18f9, -1, 0x65},
-    {0x1000162, 0xf, 0x45},
-    {0x18e3, 1, 0x45},
-    {0x19c9, 1, 0x45},
-    {0x18e1, 1, 0x45},
-    {0x18e4, 1, 0x65},
-    {0x190e, 1, 0x45},
-    {0x190f, 1, 0x45},
+    {0x18e2, 0xff, 0x45}, {0x18df, 0xff, 0x45},   {0x18d9, 0xff, 0x45}, {0x18dc, 1, 0x45},    {0x18dd, 1, 0x45},
+    {0x18fb, 0x1f, 0x45}, {0x18fd, 0xf, 0x45},    {0x18ff, 0xff, 0x65}, {0x18e0, 1, 0x45},    {0x18d5, 1, 0x45},
+    {0x18d6, 1, 0x45},    {0x18d8, 1, 0x45},      {0x18f3, 7, 0x45},    {0x100016d, 3, 0x45}, {0x1000161, -1, 0x45},
+    {0x18f9, -1, 0x65},   {0x1000162, 0xf, 0x45}, {0x18e3, 1, 0x45},    {0x19c9, 1, 0x45},    {0x18e1, 1, 0x45},
+    {0x18e4, 1, 0x65},    {0x190e, 1, 0x45},      {0x190f, 1, 0x45},
 };
 
 void CCaptureContext::Init(struct Unk01ff8050B **a1) {
@@ -171,7 +149,7 @@ void CCaptureContext::func_ov003_020d1d38() {
         data_020bd2c4.func_020567d0();
     }
     data_020b7c78.func_02041f08();
-    data_020b7c78.func_02041f14((s32)func_ov003_020d40cc());
+    data_020b7c78.func_02041f14((s32) func_ov003_020d40cc());
     func_ov003_020e9210(&data_ov003_0211e658);
     func_ov003_020e921c(&data_ov003_0211e658);
     data_020b7ca4.func_02042030();
@@ -213,7 +191,7 @@ void CCaptureContext::func_ov003_020d1d38() {
         data_ov003_02122160 = 1;
         data_ov003_0211e22c->func_v3(1);
     }
-    ((struct Unk0200b91c *) data_020aa7d4)->func_0200ba08();
+    data_020aa7d4->func_0200ba08();
     data_020aa7d4[1].func_0200ba08();
     data_020aa770.func_0200910c(0x1000001);
     data_020aa770.func_0200910c(0x10000e4);
@@ -355,8 +333,8 @@ void CCaptureContext::func_ov003_020d2320() {
         struct CPlayerGauge *v1 = data_020bd31c;
 
         v1->mUnk_1618 = 0;
-        ((CPlayerGauge *) v1)->func_0205a3a4(1);
-        ((CPlayerGauge *) v1)->func_0205a828(0);
+        v1->func_0205a3a4(1);
+        v1->func_0205a828(0);
     }
     if (func_ov003_020d40cc() == 0) {
         data_020bd31c->mUnk_2228 = 1;
@@ -443,8 +421,7 @@ void CCaptureContext::func_ov003_020d2644() {
         do {
             if (func_ov003_020d40cc()) {
                 v5 = (Unkov003_020edb9c *) new CCapturePokemonNormalState;
-                data_ov003_0211e22c->func_ov003_020f37b8(v2, v1->mUnk_1c, v3,
-                                                                 (FN **) v5);
+                data_ov003_0211e22c->func_ov003_020f37b8(v2, v1->mUnk_1c, v3, (FN **) v5);
             } else {
                 a = &v1->mUnk_20;
                 v7 = (Unkov003_020edb9c *) new CCapturePokemonNormalState;
@@ -498,7 +475,7 @@ void CCaptureContext::Term() {
     }
     data_020b7ca4.func_02042034();
     data_020b7c78.func_02041f4c();
-    if (((CCaptureContext *) this)->func_ov003_020d4088() == 0) {
+    if (func_ov003_020d4088() == 0) {
         data_020bd2c4.func_02056808();
     }
     data_020b6468.func_02023108();
@@ -697,8 +674,7 @@ void CCaptureContext::func_ov003_020d2ec0() {
             return;
         }
         for (i = 0; i < 4; i++) {
-            if (((u8 *) data_ov003_0211e230->mUnk_00[i])[0x159] == 2 &&
-                (data_ov003_0211e234->mUnk_d8[i] & 0xf) != 1) {
+            if (((u8 *) data_ov003_0211e230->mUnk_00[i])[0x159] == 2 && (data_ov003_0211e234->mUnk_d8[i] & 0xf) != 1) {
                 return;
             }
         }
@@ -878,9 +854,9 @@ void CCaptureContext::func_v7() {
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v8();
         data_020b4da4.func_0201d6b4();
-        (&data_ov003_0211e4a4)->func_0200eb58();
+        data_ov003_0211e4a4.func_0200eb58();
     }
-    (&data_ov003_0211e4dc)->func_0200eb58();
+    data_ov003_0211e4dc.func_0200eb58();
     v2 = 0;
     v3 = data_ov003_0211e230;
     while (TRUE) {
@@ -914,7 +890,7 @@ void CCaptureContext::func_v8() {
     if (v1 == 0) {
         v2 = mUnk_48;
         if (v2 == 0 && (mUnk_28 & 4) != 0) {
-            ((UnkStruct_020287f4 *) &data_020b6468)->func_0202359c();
+            data_020b6468.func_0202359c();
             data_020b7b38.func_02041d28();
             if (mUnk_200 != 0) {
                 mUnk_cc.func_02041d28();
@@ -1050,12 +1026,11 @@ void CCaptureContext::func_ov003_020d3754(s32 a1) {
 void CCaptureContext::func_ov003_020d37a4(s32 a1, void *a2) {
     CCapturePokemon *v1;
 
-    v1 = (CCapturePokemon *) data_ov003_0211e22c->func_ov003_020f360c((Unkov003_020f360cZ *) a1,
-                                                                                (CCapturePokemonState *) a2);
+    v1 = data_ov003_0211e22c->func_ov003_020f360c((Unkov003_020f360cZ *) a1, (CCapturePokemonState *) a2);
     if (v1->mUnk_1ea != 0) {
         return;
     }
-    ((CCapturePokemon *) v1)->func_ov003_020f1a0c();
+    v1->func_ov003_020f1a0c();
 }
 
 void func_ov003_020d37d0(Unkov003_020d37d0Z *a0) {
@@ -1072,7 +1047,7 @@ void func_ov003_020d37d0(Unkov003_020d37d0Z *a0) {
 }
 
 s32 CCaptureContext::func_ov003_020d382c() {
-    if ((s32)func_ov003_020d40cc() == 0 || func_ov003_020d4088() != 0) {
+    if ((s32) func_ov003_020d40cc() == 0 || func_ov003_020d4088() != 0) {
         return 0;
     }
     UnkStruct_020b7c78 *v2 = &data_020b7c78;

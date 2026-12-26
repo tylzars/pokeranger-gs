@@ -48,26 +48,26 @@ class ScriptRunner;
 
 void Unkov023_020d7dfc::func_ov023_020d7ec0() {
     mUnk_30.func_02065940(mUnk_54, 0x80);
-    ((ScriptRunner *) &mUnk_30)->RunNamedFunction(((CScriptData *) this)->func_02021700(), data_ov023_020d93bc, 0);
+    mUnk_30.RunNamedFunction(((CScriptData *) this)->func_02021700(), data_ov023_020d93bc, 0);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7efc(s8 *a1) {
-    ((ScriptRunner *) &mUnk_30)->Reset();
-    ((ScriptRunner *) &mUnk_30)->StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
+    mUnk_30.Reset();
+    mUnk_30.StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7f2c(s8 *a1) {
-    if (((ScriptRunner *) &mUnk_30)->RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
+    if (mUnk_30.RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
         return;
     }
-    ((ScriptRunner *) &mUnk_30)->RunNamedFunction(((CScriptData *) this)->func_02021700(), a1, 0);
+    mUnk_30.RunNamedFunction(((CScriptData *) this)->func_02021700(), a1, 0);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7f80(s8 *a1) {
-    if (((ScriptRunner *) &mUnk_30)->StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
+    if (mUnk_30.StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
         return;
     }
-    ((ScriptRunner *) &mUnk_30)->StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
+    mUnk_30.StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
 }
 
 s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
@@ -151,8 +151,7 @@ void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
     ((CActor *) a0)->func_v7();
     ((CActor *) a0)
-        ->func_02010668((void *) (Unk02010668 *) data_ov023_020d9470.mUnk_1814.func_0200e724(a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
-                        0);
+        ->func_02010668((void *) data_ov023_020d9470.mUnk_1814.func_0200e724(a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     ((CActor *) a0)->func_v5(1, 0);
     a0->mUnk_128 = 1;
     a0->mUnk_130 = 0x10001;
@@ -177,11 +176,11 @@ void func_ov023_020d83c8(s32 *a0) {
 
     v2 = new CBGText();
     v4 = new CBGText();
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
-    data_020aa714.func_02008e30(0, 1, 0xf, 0x1000116);
-    ((CBGText *) v2)->func_02006544(3, 0xf, 1);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
+    v2->func_02006544(3, 0xf, 1);
     v2->func_v2(2);
-    ((CBGText *) v4)->func_02006544(7, 0xf, 1);
+    v4->func_02006544(7, 0xf, 1);
     v4->func_v2(2);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
@@ -211,9 +210,9 @@ void func_ov023_020d83c8(s32 *a0) {
     b0.func_0200a8f0();
     b0.func_0200a900();
     func_ov023_020d871c(
-        a0, (CBGText *) v2, (CBGText *) v4, 2, 1, 0xd,
+        a0, v2, v4, 2, 1, 0xd,
         func_ov023_020d871c(
-            a0, (CBGText *) v2, (CBGText *) v4, 4, 1, 0xc,
+            a0, v2, v4, 4, 1, 0xc,
             func_ov023_020d871c(
                 a0, v2, v4, 6, 1, 0xb,
                 func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
