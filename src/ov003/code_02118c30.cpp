@@ -44,7 +44,6 @@ struct Unkov003_02118c30E {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-u8 data_ov003_0211dd6c[9] = "InitBase";
 void CStaffrollContext::func_v5() {
     struct Unkov003_02118c30 *a0 = (Unkov003_02118c30 *) this;
     struct Unkov003_02118c30E **v1;
@@ -180,7 +179,7 @@ void CStaffrollContext::InitBase(s32 a1) {
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);
     ((struct Unk02010668 * (*) (...)) func_0200e724)((Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
-    data_020aa2d4->func_02002960(1, (void *) "StaffrollContext.cpp", 0x106, (void *) data_ov003_0211dd6c);
+    data_020aa2d4->func_02002960(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }

@@ -53,8 +53,6 @@
 
 void *data_ov003_0211e658[1];
 
-u8 data_ov003_0211aa88[] = "CaptureContext.cpp";
-
 Unk020c20cc data_ov003_0211c608[2] = {
     (Unk020c20cc) func_ov003_020fd768,
     (Unk020c20cc) func_ov003_020fde3c,
@@ -569,7 +567,7 @@ void CCaptureContext::Init(s32 a1) {
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
     ((CCaptureContext *) this)->func_ov003_020d1d38();
     func_v11();
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(1, data_ov003_0211aa88, 0xbb, data_ov003_0211a870);
+    data_020aa2d4->func_02002960(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
 }
 
 void CCaptureContext::func_ov003_020d1d38() {

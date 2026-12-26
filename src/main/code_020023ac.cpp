@@ -249,7 +249,7 @@ void CBinaryFileLoadManage::func_020028bc() {
     } while (v1 != a0->mUnk_66a);
 }
 
-s32 CBinaryFileLoadManage::func_02002960(s32 a1, void *a2, s32 a3, void *a4) {
+s32 CBinaryFileLoadManage::func_02002960(s32 a1, const char *file, s32 line, const char *function) {
     CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) this;
     s32 v1;
 

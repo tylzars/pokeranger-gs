@@ -117,7 +117,6 @@ extern Unkov003_0211df3c data_ov003_02122ae0;
 char data_ov003_0211c784[20] = {'A', 'd', 'd', ' ', 'C', 'h', 'i', 'l', 'd', '!',
                                 '!', ' ', 'n', 'o', ':', '%', 'd', 0xa, 0,   0};
 u8 data_ov003_0211c8b0[13] = "LoadResource";
-u8 data_ov003_0211c8c0[16] = "ReleaseResource";
 u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
 void CCommuCaptureContext::func_v10() {
@@ -471,7 +470,7 @@ struct Unkov003_02114138H_3;
 extern u8 data_ov003_0211c8b0[];
 void CSkyScene::LoadResource() {
     struct Unkov003_020fff8c *a0 = (Unkov003_020fff8c *) this;
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211c910, 0x98, __FUNCTION__);
     a0->mUnk_14 = &data_ov003_02123158;
     a0->mUnk_10 = a0->mUnk_14->func_v6(1);
     a0->mUnk_14->mUnk_e40 = 1;
@@ -496,7 +495,7 @@ void CSkyScene::func_ov003_02100078() {
 
 void CSkyScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (void *) data_ov003_0211c910, 0xcf, (void *) data_ov003_0211c8c0);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211c910, 0xcf, __FUNCTION__);
     ((CSkyContext *) mUnk_14)->func_v5();
     mUnk_14 = 0;
     func_0206515c();

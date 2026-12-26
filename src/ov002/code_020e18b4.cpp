@@ -52,7 +52,7 @@ static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
-    data_020aa2d4->func_02002960(a, (void *) "BinaryFileLoadManage.h", 0x18a, (void *) data_ov002_021211a0);
+    data_020aa2d4->func_02002960(a, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021211a0);
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
@@ -173,7 +173,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 !func_ov002_020e18b4_inline3((*(CBinaryFileLoadManage **) &data_020aa2d4))) {
                 CBinaryFileLoadManage *m = data_020aa2d4;
                 s32 o = m->mUnk_08;
-                m->func_02002960(0, (void *) "BinaryFileLoadManage.h", 0x18a, (void *) data_ov002_021211a0);
+                m->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021211a0);
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {
                         s32 c;

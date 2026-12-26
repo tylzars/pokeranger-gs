@@ -195,8 +195,7 @@ void UnkStruct_020287f4::func_02026ee0(s32 a1, s32 a2) {
         return;
     }
     b = (struct Unk02002960Z *) data_020aa2d4;
-    ((CBinaryFileLoadManage *) b)
-        ->func_02002960(0, (void *) "EnvEffectManage.cpp", 0xf1d, (void *) "SetupEffectTexture");
+    ((CBinaryFileLoadManage *) b)->func_02002960(0, "EnvEffectManage.cpp", 0xf1d, "SetupEffectTexture");
     for (e = (struct Unk0209745cA *) data_0209745c, i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
@@ -215,8 +214,7 @@ void UnkStruct_020287f4::func_02026ee0(s32 a1, s32 a2) {
         }
     }
     a = (struct Unk02002960Z *) data_020aa2d4;
-    ((CBinaryFileLoadManage *) a)
-        ->func_02002960(v, (void *) "EnvEffectManage.cpp", 0xf3b, (void *) "SetupEffectTexture");
+    ((CBinaryFileLoadManage *) a)->func_02002960(v, "EnvEffectManage.cpp", 0xf3b, "SetupEffectTexture");
 }
 
 void UnkStruct_020287f4::func_020270cc(s32 a, struct Unk020270cc *b) {

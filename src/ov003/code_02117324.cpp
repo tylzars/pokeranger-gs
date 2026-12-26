@@ -48,7 +48,6 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 u8 data_ov003_0211dc28[13] = "LoadResource";
-u8 data_ov003_0211dc38[16] = "ReleaseResource";
 u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65,
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 
@@ -401,7 +400,7 @@ struct Unkov003_02114138H_2;
 
 extern u8 data_ov003_0211dc28[];
 void CSkyGameScene::LoadResource() {
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211dc98, 0x8f, data_ov003_0211dc28);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0x8f, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
@@ -423,8 +422,7 @@ void CSkyGameScene::func_ov003_02117cb4() {
 
 void CSkyGameScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov003_0211dc98)), 0xc6,
-                                 (void *) ((u8 *) ((s32) data_ov003_0211dc38)));
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0xc6, __FUNCTION__);
     mUnk_14->func_v5();
     mUnk_14 = 0;
     func_0206515c();

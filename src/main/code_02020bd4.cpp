@@ -539,7 +539,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     s32 sp4[64];
 
     v1 = data_020aa2d4;
-    v1->func_02002960(0, data_020a2f08, 0x2d, data_020a2ef8);
+    v1->func_02002960(0, (const char *) data_020a2f08, 0x2d, (const char *) data_020a2ef8);
     v1->func_v0(a0, a1, 0, 0);
     a0->mUnk_24 = a0->mUnk_0c;
     a0->mUnk_28 = a0->mUnk_04 >> 2;
@@ -597,7 +597,7 @@ void UnkStruct_0201fa34::func_020215a8(s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = data_020aa2d4;
-    v1->func_02002960(0, &data_020a2f08, 0x73, data_020a2eec);
+    v1->func_02002960(0, (const char *) data_020a2f08, 0x73, (const char *) data_020a2eec);
     v1->func_v0(a0->mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = a0->mUnk_3c;

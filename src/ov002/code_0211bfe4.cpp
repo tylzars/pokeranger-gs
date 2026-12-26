@@ -616,10 +616,10 @@ void func_ov002_0211cb88(s32 *a0) {
     v1 = *a0;
     v2 = (data_020aa2d4)->mUnk_08;
     ((CBinaryFileLoadManage *) ((data_020aa2d4)))
-        ->func_02002960(0, (u8 *) "syscallFieldAuthoringEvent.cpp", 0x10f5, (u8 *) "_syscall_debug_message_load");
+        ->func_02002960(0, "syscallFieldAuthoringEvent.cpp", 0x10f5, "_syscall_debug_message_load");
     func_0200910c(&data_020aa770, v1);
     ((CBinaryFileLoadManage *) ((data_020aa2d4)))
-        ->func_02002960(v2, (u8 *) "syscallFieldAuthoringEvent.cpp", 0x10f9, (u8 *) "_syscall_debug_message_load");
+        ->func_02002960(v2, "syscallFieldAuthoringEvent.cpp", 0x10f9, "_syscall_debug_message_load");
     func_02009200(&data_020aa770, v1);
 }
 

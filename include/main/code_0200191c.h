@@ -252,7 +252,7 @@ public:
     void func_02002218();
     void func_02002330(s32 a1);
     void func_020028bc();
-    s32 func_02002960(s32 a1, void *a2, s32 a3, void *a4);
+    s32 func_02002960(s32 a1, const char *file, s32 line, const char *function);
     s32 func_02002a34(struct Unk02002a34B *p1);
     s32 func_02002e10();
     s32 func_02002d14(struct Unk02002d14Y *a1);

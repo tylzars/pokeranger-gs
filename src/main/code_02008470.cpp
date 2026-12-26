@@ -26,8 +26,6 @@ struct Unk02008470 {
 
 u8 data_020a2120[3] = "%d";
 u8 data_020a2124[13] = "LoadFontFile";
-u8 data_020a2134[13] = "TextFont.cpp";
-
 struct Unk02008470Script {
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ u8 *mUnk_74;
@@ -479,10 +477,10 @@ void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
     v1 = data_020aa2d4;
     a0->mUnk_00 = a1;
     v2 = v1->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) data_020a2134, 0x31, (void *) data_020a2124);
+    data_020aa2d4->func_02002960(0, "TextFont.cpp", 0x31, (const char *) data_020a2124);
     v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
     func_0206ab68((NNSG2dFont *) a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
-    data_020aa2d4->func_02002960(v2, (void *) data_020a2134, 0x3f, (void *) data_020a2124);
+    data_020aa2d4->func_02002960(v2, "TextFont.cpp", 0x3f, (const char *) data_020a2124);
 }
 
 Unk020aa714::Unk020aa714() : mUnk_38(0) {}

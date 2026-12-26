@@ -201,7 +201,7 @@ s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, Unkov003_020d2284 *a1, s32 
                 data_020bd31c->func_0205a3a4(2);
                 func_0201da34((s32) &data_020b4da4);
                 data_020b4da4.func_0201c65c(1, 0, 1);
-                data_020aa2d4->func_02002960(1, (void *) data_ov003_0211c4e8, 0xb5, (void *) data_ov003_0211c494);
+                data_020aa2d4->func_02002960(1, "CaptureAddBrowserState.cpp", 0xb5, (const char *) data_ov003_0211c494);
                 DC_StoreAll();
                 func_0200ac1c((Unk0200ac1c *) &a0->mUnk_1c, 0, 0, 0x20, 0);
                 func_0200aca8((Unk0200aca8Z *) &a0->mUnk_1c, 0, 0, 0, 0x20);

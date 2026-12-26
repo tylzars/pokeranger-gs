@@ -359,7 +359,6 @@ struct Unkov028_020ecde8 {
 };
 
 extern s32 *data_020b4d90;
-extern u8 data_ov028_020dcdec[];
 extern u8 data_ov028_020dce40[];
 extern struct Unkov028_020dd700 data_ov028_020dd700;
 extern u8 data_ov028_020dddb0[];

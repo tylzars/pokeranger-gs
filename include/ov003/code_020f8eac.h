@@ -74,9 +74,6 @@ struct Unkov003_020f953cY {
     /* 28 */ u16 mUnk_28;
 };
 
-extern u8 data_ov003_0211c1b8[];
-extern u8 data_ov003_0211c2ac[];
-
 void func_ov003_020f91dc(s32 a0);
 void func_ov003_020f91e0(struct Unkov003_020f91e0_2 *a0);
 struct Unkov003_020f9210 *func_ov003_020f9210(struct Unkov003_020f9210 *a0);

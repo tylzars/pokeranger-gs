@@ -135,7 +135,7 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
     CCaptureContext *v5;
     CCaptureContext *v6;
 
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov003_0211a7e4, 0xef, data_ov003_0211a78c);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211a7e4, 0xef, (const char *) data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
     v1->Init((s32) a0);
     v2 = data_ov003_0211dde0;
@@ -183,7 +183,7 @@ void CCaptureScene::ReleaseResource() {
     data_020b617c.func_02021c30(0);
     data_020b617c.func_020220ac(0x152, 0);
     data_020b617c.func_0202215c();
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211a7e4, 0x130, data_ov003_0211a77c);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211a7e4, 0x130, __FUNCTION__);
 }
 
 void CCaptureScene::func_v14() {

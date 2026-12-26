@@ -62,9 +62,6 @@ struct Unkov003_020f8eacT_2 {
 struct Unkov003_020f8eacS;
 
 u8 data_ov003_0211c1b0[5] = "%s%s";
-u8 data_ov003_0211c1b8[5] = "Init";
-u8 data_ov003_0211c2ac[23] = "CaptureBeforeState.cpp";
-
 void func_ov003_020f8eac(Unkov003_020f8eacT_2 *a0) {
     struct Unkov003_020f8eacS **v1;
     s32 v2;
@@ -254,8 +251,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
 
     v1 = (Unk0205f0d0Z *) data_020aa2d4;
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)
-        ->func_02002960(0, (void *) ((void *) data_ov003_0211c2ac), 0x5c, (void *) ((void *) data_ov003_0211c1b8));
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         func_0201da34((s32) &data_020b4da4);
@@ -269,8 +265,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     func_ov003_020f99f0(a1);
     func_ov003_020f9aec(a1);
     func_ov003_020f9fd4((Unkov003_020f93e4Y *) a1);
-    data_020aa2d4->func_02002960(v2, (void *) ((void *) data_ov003_0211c2ac), 0x70,
-                                 (void *) ((void *) data_ov003_0211c1b8));
+    data_020aa2d4->func_02002960(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
     G2x_SetBlendAlpha_((vu16 *) &reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;

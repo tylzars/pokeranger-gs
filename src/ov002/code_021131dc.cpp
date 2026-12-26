@@ -485,8 +485,7 @@ void CCommuWaitingRoom::ReleaseResource() {
     struct Unkov002_02113cf8D **v1;
 
     ((CBinaryFileLoadManage *) ((struct Unk020aa2d4_11 *) data_020aa2d4))->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, (u8 *) "CommuWaitingRoom.cpp", 0xa5, data_ov002_02125620);
+    data_020aa2d4->func_02002960(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
     v1 = a0->mUnk_10;
     if (v1) {
         (*v1)->mUnk_10(v1, a0->mUnk_14);

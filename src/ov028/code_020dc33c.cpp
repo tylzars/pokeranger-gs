@@ -152,8 +152,7 @@ extern u8 data_ov028_020dd6d0[];
 extern u8 data_ov028_020dd6dc[];
 
 void CGameTitleScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (void *) ((void *) data_ov028_020dd6bc), 0x36,
-                                 (void *) ((void *) data_ov028_020dd654));
+    data_020aa2d4->func_02002960(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *gp;
 
     gp = (CDemoContext *) (mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710.mUnk_00);

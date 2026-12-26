@@ -86,8 +86,7 @@ extern u8 data_ov024_020d11e0[];
 
 void CPlayerSelectScene::LoadResource() {
     struct Unk0200a910 b0;
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, (u8 *) "PlayerSelectScene.cpp", 0x8f, data_ov024_020d11e0);
+    data_020aa2d4->func_02002960(0, "PlayerSelectScene.cpp", 0x8f, __FUNCTION__);
     b0.mUnk_00 = 2;
     b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);

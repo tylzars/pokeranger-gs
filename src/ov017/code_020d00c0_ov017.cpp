@@ -41,7 +41,6 @@
 #include "main/code_0205c43c.h"
 #include "gx_inlines.h"
 
-u8 data_ov017_020d1e8c[13] = "InitGraphics";
 CPlayerStatusScene::CPlayerStatusScene() {
     data_020b617c.func_02021d7c();
 }
@@ -54,7 +53,7 @@ void CPlayerStatusScene::InitGraphics() {
     struct Unk02009e6c b4;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) "PlayerStatusScene.cpp", 0x40, (void *) data_ov017_020d1e8c);
+    data_020aa2d4->func_02002960(0, "PlayerStatusScene.cpp", 0x40, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -145,7 +144,7 @@ void CPlayerStatusScene::InitGraphics() {
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, (void *) "PlayerStatusScene.cpp", 0xd6, (void *) data_ov017_020d1e8c);
+    data_020aa2d4->func_02002960(v1, "PlayerStatusScene.cpp", 0xd6, __FUNCTION__);
     func_02009e60((u8 *) &b32);
 }
 

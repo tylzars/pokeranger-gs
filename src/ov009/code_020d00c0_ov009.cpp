@@ -60,7 +60,7 @@ void CDictionaryScene::InitGraphics() {
     struct Unkov009_020d014cY sp8;
 
     ((CBinaryFileLoadManage *) (((*(Unk020aa2d4 **) &data_020aa2d4))))
-        ->func_02002960(0, (void *) ((void *) (data_ov009_020d4920)), 0x48, (void *) ((void *) (data_ov009_020d2d8c)));
+        ->func_02002960(0, "DictionaryScene.cpp", 0x48, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

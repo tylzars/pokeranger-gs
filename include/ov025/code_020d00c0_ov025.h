@@ -95,7 +95,6 @@ struct Unkov025_020d0c84Z {
     /* 4 */ s32 mUnk_04;
 };
 
-extern u8 data_ov025_020d27bc[];
 extern u8 data_ov025_020d2824[];
 extern Unk020c20cc data_ov025_020d28a8[54];
 extern CDoubleScreenContext data_ov025_020d2b10;

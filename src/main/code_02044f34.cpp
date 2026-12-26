@@ -150,7 +150,7 @@ void CCommuScene::LoadResource() {
     func_02005f88(1);
     v1 = (*(struct Unk0204537cY **) &data_020aa2d4);
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(0, (u8 *) "CommuScene.cpp", 0xf3, data_020a4e38);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, "CommuScene.cpp", 0xf3, __FUNCTION__);
     mUnk_8a0 = 0;
     mUnk_8a4 = 0;
     data_020b99f4.mUnk_04->vfunc_4c();
@@ -167,7 +167,7 @@ void CCommuScene::LoadResource() {
     func_0200113c(v4);
     func_0204b810((s32) ((u8 *) &data_020bcf0c));
     ((CBinaryFileLoadManage *) ((*(struct Unk0204537cY **) &data_020aa2d4)))
-        ->func_02002960(v2, (void *) "CommuScene.cpp", 0x113, (void *) data_020a4e38);
+        ->func_02002960(v2, "CommuScene.cpp", 0x113, __FUNCTION__);
 }
 
 struct Unk020b99f4_6 {

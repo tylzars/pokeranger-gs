@@ -251,7 +251,7 @@ void CCaptureContext::Term() {
     func_0200e588((Unk0200e724Z *) data_ov003_0211e46c);
     func_0200e588((Unk0200e724Z *) data_ov003_0211e4a4);
     func_0200e588((Unk0200e724Z *) &data_ov003_0211e4dc);
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov003_0211aa88, 0x2f3, data_ov003_0211a878);
+    data_020aa2d4->func_02002960(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     a0->mUnk_1c = 0;
     ((CPlayerGauge *) (*(UnkStruct_020b617c **) &data_020bd31c))->func_02058584();
     func_02057ad0();

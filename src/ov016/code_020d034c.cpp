@@ -28,8 +28,7 @@ void CFieldMenuScene::LoadResource() {
     Unk020bd32c *v3;
     Unk020bd32c *v4;
 
-    data_020aa2d4->func_02002960(0, (void *) ((void *) data_ov016_020d20f0), 0xa1,
-                                 (void *) ((void *) data_ov016_020d208c));
+    data_020aa2d4->func_02002960(0, (const char *) data_ov016_020d20f0, 0xa1, __FUNCTION__);
     v1 = &data_020aa770;
     v2 = data_020bd32c.func_0205c3a4(0xa);
     a0->mUnk_24e8 = v2 & 1;

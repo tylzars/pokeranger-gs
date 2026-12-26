@@ -49,7 +49,6 @@
 #include "ov002/code_020e2f54.h"
 
 u8 data_ov003_0211dce4[13] = "LoadResource";
-u8 data_ov003_0211dcf4[16] = "ReleaseResource";
 void CSkyGameScene::func_v7(s32 a1) {
     ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
     if (mUnk_14 != 0) {
@@ -366,7 +365,7 @@ void CStaffrollScene::LoadResource() {
     CStaffrollContext *v1;
 
     ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_13 **) &data_020aa2d4)))
-        ->func_02002960(0, (void *) (((u8 *) "StaffrollScene.cpp")), 0x94, (void *) data_ov003_0211dce4);
+        ->func_02002960(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
     v1 = new CStaffrollContext;
     mUnk_14 = v1;
     mUnk_10 = (CSkyState *) v1->func_v6(5);
@@ -385,8 +384,7 @@ void CStaffrollScene::ReleaseResource() {
     CStaffrollContext *v2;
 
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) (u8 *) "StaffrollScene.cpp")), 0xc0,
-                                 (void *) ((u8 *) ((s32) data_ov003_0211dcf4)));
+    data_020aa2d4->func_02002960(0, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
     mUnk_14->func_v5();
     v2 = mUnk_14;
     if (v2 != 0) {

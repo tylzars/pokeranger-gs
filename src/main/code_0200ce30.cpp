@@ -440,7 +440,7 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
             func_02002254((struct Unk02002218 *) &mUnk_04, v2, (char *) v1, 0);
         }
     }
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) "GameSystem.cpp"), 0x145, (void *) ((u8 *) "InitSystem"));
+    data_020aa2d4->func_02002960(0, "GameSystem.cpp", 0x145, "InitSystem");
     data_020aa0c8.func_02000ff0(0);
     func_0205bcd4();
     func_0205eb50();

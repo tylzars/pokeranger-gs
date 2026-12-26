@@ -77,8 +77,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(Unkov003_020fc174B *a1, s32 a
                 func_0201da34((s32) &data_020b4da4);
                 data_020b4da4.func_0201c65c(1, 0, 1);
                 func_0201e190((u8 *) &data_020b4da4);
-                data_020aa2d4->func_02002960(1, (void *) ((void *) data_ov003_0211c558), 0xee,
-                                             (void *) ((void *) data_ov003_0211c504));
+                data_020aa2d4->func_02002960(1, "CaptureCheckReleaseState.cpp", 0xee,
+                                             (const char *) data_ov003_0211c504);
                 mUnk_08 = func_0200910c(&data_020aa770, 0x10000e9);
                 mUnk_0c = func_0200910c(&data_020aa770, 0x100010e);
                 mUnk_10 = 0;

@@ -151,8 +151,6 @@ CWaterScene::CWaterScene() {}
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 u8 data_ov023_020d8bfc[16] = {0x57, 0x61, 0x74, 0x65, 0x72, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0};
 u8 data_ov023_020d8b8c[13] = "LoadResource";
-u8 data_ov023_020d8bac[16] = "ReleaseResource";
-
 CWaterScene::~CWaterScene() {}
 
 void CWaterScene::InitGraphics() {
@@ -190,7 +188,7 @@ void CWaterScene::InitGraphics() {
 extern u8 data_ov023_020d8b8c[];
 
 void CWaterScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (void *) (&data_ov023_020d8bfc), 0x90, (void *) data_ov023_020d8b8c);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov023_020d8bfc, 0x90, __FUNCTION__);
     mUnk_14 = &data_ov023_020d9470;
     func_ov023_020d0314();
     data_020b61b0.func_020224f0(0, 0x1e, 0);
@@ -212,8 +210,7 @@ void CWaterScene::func_ov023_020d0314() {
 
 void CWaterScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov023_020d8bfc)), 0xcc,
-                                 (void *) ((u8 *) ((s32) data_ov023_020d8bac)));
+    data_020aa2d4->func_02002960(0, (const char *) data_ov023_020d8bfc, 0xcc, __FUNCTION__);
     ((CWaterContext *) mUnk_14)->func_ov023_020d09d8();
     mUnk_14 = 0;
     func_0206515c();

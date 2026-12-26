@@ -170,7 +170,6 @@ struct Unkov003_02100448 {
 };
 
 extern char data_ov003_0211c784[];
-extern u8 data_ov003_0211c8c0[];
 extern u8 data_ov003_0211c910[];
 
 void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);

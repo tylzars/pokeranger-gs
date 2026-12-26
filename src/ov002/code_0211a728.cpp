@@ -358,7 +358,7 @@ s32 func_ov002_0211ad20(void) {
             !func_ov002_0211ad20_inline(*(CBinaryFileLoadManage **) &data_020aa2d4)) {
             v6 = (CBinaryFileLoadManage *) data_020aa2d4;
             v7 = v6->mUnk_08;
-            (v6)->func_02002960(0, (void *) data_ov002_02125d00, 0x18a, (void *) data_ov002_02125d18);
+            (v6)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
             func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
             func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
             func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v2->func_v11());
@@ -368,7 +368,7 @@ s32 func_ov002_0211ad20(void) {
                 v8->func_v10(v9->func_v11());
             }
             ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
-                ->func_02002960(v7, (void *) data_ov002_02125d00, 0x18a, (void *) data_ov002_02125d18);
+                ->func_02002960(v7, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02125d18);
         } else {
             func_ov002_020da258((struct Unkov002_021260e0_21 *) v1);
             data_ov002_0212cfa0 = 1;

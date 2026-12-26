@@ -162,8 +162,6 @@ struct Unk0209c53c {
 
 extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
-extern u8 data_020a9250[];
-extern u8 data_020a92f0[];
 extern struct Unk020b797c data_020b797c;
 extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;

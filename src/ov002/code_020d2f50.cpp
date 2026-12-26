@@ -243,8 +243,6 @@ Unk020c20cc data_ov002_021260c0[8] = {
 };
 
 u8 data_ov002_02120880[9] = "InitData";
-u8 data_ov002_021208b8[16] = "ReleaseResource";
-
 void func_ov002_020d2f50(void) {}
 
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
@@ -330,15 +328,14 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
     mUnk_14->func_v9((struct Unk02022d24Y *) v1);
     ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(1, (u8 *) ((s32) data_ov002_02120908), 0x2b5, (u8 *) ((s32) data_ov002_02120880));
+        ->func_02002960(1, "FieldScene.cpp", 0x2b5, (const char *) data_ov002_02120880);
 }
 
 void CFieldScene::ReleaseResource() {
     CFieldState *v1;
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, (u8 *) ((s32) data_ov002_02120908), 0x2c6, (u8 *) ((s32) data_ov002_021208b8));
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, "FieldScene.cpp", 0x2c6, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);

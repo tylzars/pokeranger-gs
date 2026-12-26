@@ -80,7 +80,7 @@ void UnkStruct_020b4da4::func_0201c65c(s32 a1, s32 a2, s32 a3) {
     v2 = data_020aa2d4->mUnk_08;
     func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xe, (s32) 0x1000117);
     func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xf, (s32) 0x1000116);
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(v2, data_020a2ed8, 0x5a, data_020a2e70);
+    data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, (const char *) data_020a2e70);
     v1 = &a0->mUnk_50;
     v1->func_v2(3);
     func_02006de4(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
@@ -122,7 +122,7 @@ void UnkStruct_020b4da4::func_0201c9b0(s32 a1, s32 a2) {
 
     mUnk_434 = a1;
     v1 = data_020aa2d4->mUnk_08;
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_020a2ed8, 0xa2, data_020a2e84);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0xa2, (const char *) data_020a2e84);
     mUnk_3dc.mUnk_00 = mUnk_434;
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_04, 0x1902, 0);
     mUnk_3dc.func_0200a8b8(&mUnk_3dc.mUnk_20, 0x1904, 0);
@@ -134,7 +134,7 @@ void UnkStruct_020b4da4::func_0201c9b0(s32 a1, s32 a2) {
     mUnk_3dc.func_0200a8e0();
     mUnk_3dc.func_0200a8f0();
     mUnk_3dc.func_0200a900();
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(v1, &data_020a2ed8, 0xb3, data_020a2e84);
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0xb3, (const char *) data_020a2e84);
     if (a2 != 0) {
         switch (mUnk_434) {
             case 0:

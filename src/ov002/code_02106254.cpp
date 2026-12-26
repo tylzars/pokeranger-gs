@@ -416,11 +416,11 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
             ((W02106970 *) v4)->f30();
             if (a1 != 0) {
                 v5 = v2->mUnk_08;
-                (v2)->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+                (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
                 do {
                     v6 = a0->mUnk_0c;
                 } while (((W02106970 *) v6)->f34() == 0);
-                (v2)->func_02002960(v5, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+                (v2)->func_02002960(v5, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
                 v7 = a0->mUnk_0c;
                 ((W02106970 *) v7)->f08();
                 if (a0->mUnk_18 == 0) {
@@ -440,11 +440,11 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     ((W02106970 *) v9)->f10();
     if (a1 != 0) {
         v10 = v2->mUnk_08;
-        (v2)->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+        (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
         do {
             v11 = a0->mUnk_0c;
         } while (((W02106970 *) v11)->f14() == 0);
-        (v2)->func_02002960(v10, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+        (v2)->func_02002960(v10, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_021247b0);
         v12 = a0->mUnk_0c;
         ((W02106970 *) v12)->f08();
         if (a0->mUnk_18 == 0) {

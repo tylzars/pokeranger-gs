@@ -4,4 +4,3 @@
 
 class CNameEntryScene;
 struct Unkov020_020d04e4;
-extern u8 data_ov020_020d2b4c[];

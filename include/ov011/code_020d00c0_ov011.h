@@ -13,5 +13,3 @@ struct Unkov011_020d01d8Y {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
-
-extern u8 data_ov011_020d162c[];

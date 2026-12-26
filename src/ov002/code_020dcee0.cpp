@@ -439,8 +439,8 @@ s32 func_ov002_020dd3bc(struct Unkov002_020dc6d4_2 *a0) {
                 }
             } else {
                 func_02002150((struct Unk02002150Z *) v3);
-                (data_020aa2d4)
-                    ->func_02002960(a0->mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                data_020aa2d4->func_02002960(a0->mUnk_2c8, "BinaryFileLoadManage.h", 0x18a,
+                                             (const char *) data_ov002_02120fc0);
                 v1 = 0;
             }
         }

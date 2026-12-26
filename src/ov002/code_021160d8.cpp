@@ -229,7 +229,7 @@ extern u8 data_ov002_021257d0[];
 
 void CReleaseScene::InitGraphics() {
     ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
-        ->func_02002960(0, (void *) "ReleaseScene.cpp", 0x63, (void *) data_ov002_021257d0);
+        ->func_02002960(0, "ReleaseScene.cpp", 0x63, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
     data_020aa7a0.func_02009dd0(7);

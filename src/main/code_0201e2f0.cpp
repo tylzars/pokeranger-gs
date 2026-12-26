@@ -31,7 +31,7 @@ void UnkStruct_0201c520::func_0201e2f0() {
     func_0200abfc((s32) &mUnk_438);
     func_0200ac0c((s32) &mUnk_438);
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) data_020a2ed8, 0x503, (void *) data_020a2ea4);
+    data_020aa2d4->func_02002960(0, "MessageWindow.cpp", 0x503, (const char *) data_020a2ea4);
     func_0200b0dc(&mUnk_438, 0x1905);
     func_0200b0dc(&mUnk_438.mUnk_1c, 0x1906);
     DC_StoreAll();
@@ -52,7 +52,7 @@ void UnkStruct_0201c520::func_0201e2f0() {
     } while (v3 < 4);
     mUnk_780[0].mUnk_00 = (struct Unk0200ad34 *) v2;
     mUnk_780[1].mUnk_00 = (struct Unk0200ad34 *) v2;
-    data_020aa2d4->func_02002960(v1, (void *) data_020a2ed8, 0x520, (void *) data_020a2ea4);
+    data_020aa2d4->func_02002960(v1, "MessageWindow.cpp", 0x520, (const char *) data_020a2ea4);
     *(s32 *) ((u8 *) this + 0x13b0) = 1;
 }
 

@@ -1788,11 +1788,12 @@ void func_ov003_02117258(CSkyCaptureContext *a0) {
 
     v1 = data_020aa2d4;
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(1, (void *) data_ov003_0211db84, 0x11a, (void *) data_ov003_0211da08);
+    ((CBinaryFileLoadManage *) v1)
+        ->func_02002960(1, "SkyCaptureContext.cpp", 0x11a, (const char *) data_ov003_0211da08);
     ge4dc = (u8 *) &data_ov003_0211e4dc;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
         func_0200e9cc(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0, 0,
                       0, 0);
     }
-    data_020aa2d4->func_02002960(v2, (void *) data_ov003_0211db84, 0x123, (void *) data_ov003_0211da08);
+    data_020aa2d4->func_02002960(v2, "SkyCaptureContext.cpp", 0x123, (const char *) data_ov003_0211da08);
 }

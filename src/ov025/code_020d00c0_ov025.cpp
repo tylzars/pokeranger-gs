@@ -61,7 +61,6 @@ Unk020c20cc data_ov025_020d28a8[54] = {
     (Unk020c20cc) func_ov025_020d13ac, (Unk020c20cc) func_ov025_020d13cc, NULL,
 };
 u8 data_ov025_020d27ac[13] = "LoadResource";
-u8 data_ov025_020d27bc[16] = "ReleaseResource";
 u8 data_ov025_020d2824[24] = {0x44, 0x6f, 0x75, 0x62, 0x6c, 0x65, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e,
                               0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};
 
@@ -106,7 +105,7 @@ extern u8 data_ov025_020d27ac[];
 
 void CDoubleScreenScene::LoadResource() {
     ((CBinaryFileLoadManage *) (*(Unk020aa2d4_12 **) &data_020aa2d4))
-        ->func_02002960(0, ((u8 *) &data_ov025_020d2824), 0x81, data_ov025_020d27ac);
+        ->func_02002960(0, (const char *) data_ov025_020d2824, 0x81, __FUNCTION__);
     mUnk_14 = &data_ov025_020d2b10;
     func_ov025_020d0310();
     data_020b61b0.func_020224f0(0, 0x1e, 0);
@@ -122,7 +121,7 @@ void CDoubleScreenScene::func_ov025_020d0310() {
 
 void CDoubleScreenScene::ReleaseResource() {
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov025_020d2824, 0xb2, data_ov025_020d27bc);
+    data_020aa2d4->func_02002960(0, (const char *) data_ov025_020d2824, 0xb2, __FUNCTION__);
     ((CDoubleScreenContext *) mUnk_14)->func_ov025_020d06a0();
     mUnk_14 = 0;
     func_0206515c();

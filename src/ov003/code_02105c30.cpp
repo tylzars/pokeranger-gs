@@ -30,8 +30,6 @@
 #include "ov003/code_020dd640.h"
 #include "ov002/code_020d4a24.h"
 
-u8 data_ov003_0211ce24[5] = "Proc";
-u8 data_ov003_0211ce78[20] = "SkyCaptureState.cpp";
 u8 data_ov003_0211ce8c[9] = "gameover";
 
 static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
@@ -173,7 +171,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
             if (data_020b61b0.func_02022664(0) == 0) {
                 s32 v3 = (*(CBinaryFileLoadManage **) &data_020aa2d4)->mUnk_08;
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
-                    ->func_02002960(0, (void *) data_ov003_0211ce78, 0x13e, (void *) data_ov003_0211ce24);
+                    ->func_02002960(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
                 CSkyUpper *v9 = (CSkyUpper *) a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
                     ((CSkyUpper *) v9)->func_ov003_02112be4(1);
@@ -183,7 +181,7 @@ void CSkyCaptureState::Proc(struct Unkov003_021062b0X *a1, s32 a2) {
                     ((CSkyUpper *) v9)->func_ov003_02112be4(2);
                 }
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
-                    ->func_02002960(v3, (void *) data_ov003_0211ce78, 0x14f, (void *) data_ov003_0211ce24);
+                    ->func_02002960(v3, "SkyCaptureState.cpp", 0x14f, __FUNCTION__);
                 func_ov003_0210576c(a1->mUnk_1fd0, (s8 *) data_ov003_0211ce8c);
                 a1->mUnk_e44 = 4;
             }

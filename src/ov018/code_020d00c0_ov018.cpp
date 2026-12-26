@@ -68,7 +68,7 @@ void CStylerCustomScene::InitGraphics() {
     s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) "StylerCustomScene.cpp", 0x5a, (void *) data_ov018_020d594c);
+    data_020aa2d4->func_02002960(0, "StylerCustomScene.cpp", 0x5a, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -160,7 +160,7 @@ void CStylerCustomScene::InitGraphics() {
     data_020b4da4.func_0201c65c(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, (void *) "StylerCustomScene.cpp", 0xf5, (void *) data_ov018_020d594c);
+    data_020aa2d4->func_02002960(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
     func_02009e60((u8 *) &b32);
 }
 

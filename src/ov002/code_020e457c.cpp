@@ -231,7 +231,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             s32 x;
 
             data_020aa2d4->func_020028bc();
-            data_020aa2d4->func_02002960(0, (void *) "FieldTeleportState.cpp", 0x1f3, (void *) "Proc");
+            data_020aa2d4->func_02002960(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
             func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
             func_0200e978((struct Unk0200e724Z *) &a->mUnk_1ea4);
             a->func_v7(mUnk_5c, mUnk_60, 0);
@@ -290,7 +290,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
                                         a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             data_020b617c.func_02021d6c(0x152);
-            data_020aa2d4->func_02002960(1, (void *) "FieldTeleportState.cpp", 0x251, (void *) "Proc");
+            data_020aa2d4->func_02002960(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mUnk_64 = 0;
             mUnk_04 = 14;
             break;

@@ -203,7 +203,6 @@ struct Unk020b7c7c {
 };
 
 extern u8 data_020a2124[];
-extern u8 data_020a2134[];
 
 s32 func_02008470(struct Unk02008470 *a0);
 s32 func_020084d4(struct Unk020084d4 *a0);

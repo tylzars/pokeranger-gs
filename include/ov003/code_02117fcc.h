@@ -39,5 +39,3 @@ struct Unkov003_0211806cB {
     /* 274 */ u8 pad_274[0xbd4];
     /* e48 */ s32 mUnk_e48;
 };
-
-extern u8 data_ov003_0211dcf4[];

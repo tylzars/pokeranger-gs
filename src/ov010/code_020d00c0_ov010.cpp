@@ -45,7 +45,6 @@ CMapScene::CMapScene() {
     }
 }
 
-u8 data_ov010_020d1ab8[13] = "InitGraphics";
 CMapScene::~CMapScene() {}
 
 void CMapScene::InitGraphics() {
@@ -54,7 +53,7 @@ void CMapScene::InitGraphics() {
     struct Unk02009e6c b4;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) "MapScene.cpp", 0x48, (void *) data_ov010_020d1ab8);
+    data_020aa2d4->func_02002960(0, "MapScene.cpp", 0x48, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -141,7 +140,7 @@ void CMapScene::InitGraphics() {
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, (void *) "MapScene.cpp", 0xe8, (void *) data_ov010_020d1ab8);
+    data_020aa2d4->func_02002960(v1, "MapScene.cpp", 0xe8, __FUNCTION__);
     func_02009e60(b32);
 }
 

@@ -326,14 +326,12 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     u8 sp4[32];
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, (void *) data_ov002_0212134c, 0x21, (void *) data_ov002_021212fc);
+    data_020aa2d4->func_02002960(0, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
     v2 = func_0205f364(data_020bd3f4, v1);
     data_020bd32c.func_0205c310();
     ((CFieldContext *) a1)->func_ov002_020d832c(v1);
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(1, (void *) data_ov002_0212134c, 0x2e, (void *) data_ov002_021212fc);
+    data_020aa2d4->func_02002960(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf((char *) sp4, (const char *) data_ov002_02121368, v2->mUnk_08);
     func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) sp4, 1, 0);
     a1->mUnk_1f18 = 7;

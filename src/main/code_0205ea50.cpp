@@ -18,7 +18,6 @@
 #include "main/code_0205f000.h"
 
 u8 data_020a8898[5] = "Init";
-u8 data_020a88a0[29] = "StationedParamDataManage.cpp";
 struct Unk020a88c0 data_020a88c0[60] = {
     {0xe, 0x11, 0x30110002, 0xf},   {0x24, 0xc, 0x300c0003, 2},     {0x2b, 0x10, 0x30100003, 0xc},
     {0x29, 0xc, 0x300c0009, 8},     {0xe, 0x11, 0x30110002, 0xf},   {0x25, 0x24, 0x30240003, 3},
@@ -234,7 +233,7 @@ void func_0205f0d0(u8 *a0) {
 
     CBinaryFileLoadManage *d = data_020aa2d4;
     v2 = d->mUnk_08;
-    ((CBinaryFileLoadManage *) d)->func_02002960(0, (void *) data_020a88a0, 0x23, (void *) data_020a8898);
+    ((CBinaryFileLoadManage *) d)->func_02002960(0, "StationedParamDataManage.cpp", 0x23, (const char *) data_020a8898);
     func_0205f224(&data_020bd37c);
     data_020bd37c.func_0205f228(0x9b0);
     func_0205f27c(&data_020bd3a4);
@@ -254,7 +253,7 @@ void func_0205f0d0(u8 *a0) {
     func_0205f5f0(data_020bd4e8);
     func_0205f600(data_020bd4e8, 0x9b9);
     data_020b7954.func_0203f420();
-    data_020aa2d4->func_02002960(v2, (void *) data_020a88a0, 0x4b, (void *) data_020a8898);
+    data_020aa2d4->func_02002960(v2, "StationedParamDataManage.cpp", 0x4b, (const char *) data_020a8898);
 }
 
 void func_0205f224(UnkStruct_020bd37c *a0) {}

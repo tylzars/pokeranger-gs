@@ -584,7 +584,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 2:
             data_020aa2d4->func_020028bc();
-            (data_020aa2d4)->func_02002960(0, (void *) data_ov002_021251b0, 0x55, (void *) data_ov002_02125160);
+            data_020aa2d4->func_02002960(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             ((CFieldContext *) a1)->func_ov002_0210dc4c(v2);
@@ -601,7 +601,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                 func_0204c16c((struct Unk0204c16c *) v7, *v8 >> 0xc,
                               *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11() + 4) >> 0xc);
             }
-            (data_020aa2d4)->func_02002960(1, (void *) data_ov002_021251b0, 0x6c, (void *) data_ov002_02125160);
+            data_020aa2d4->func_02002960(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;
             break;
         case 3:

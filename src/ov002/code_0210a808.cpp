@@ -31,7 +31,6 @@
 #include "registers.h"
 #include "ov002/code_02106254.h"
 
-u8 data_ov002_02124cc0[16] = "ReleaseResource";
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
 }
@@ -158,8 +157,7 @@ void CCommuField::ReleaseResource() {
     CFieldContext *v2;
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, (u8 *) ((s32) (u8 *) "CommuField.cpp"), 0xb1, (u8 *) ((s32) data_ov002_02124cc0));
+    data_020aa2d4->func_02002960(0, "CommuField.cpp", 0xb1, __FUNCTION__);
     v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);

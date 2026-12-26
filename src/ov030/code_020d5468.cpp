@@ -18,15 +18,12 @@
 #include "ov030/code_020d00c0_ov030.h"
 #include "ov030/code_020d0b7c_ov030.h"
 
-u8 data_ov030_020d5d88[13] = "LoadResource";
-
 CSignRegisterScene::CSignRegisterScene() {}
 
 CSignRegisterScene::~CSignRegisterScene() {}
 
 void CSignRegisterScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) "SignRegisterScene.cpp"), 0x2f,
-                                 (void *) ((u8 *) data_ov030_020d5d88));
+    data_020aa2d4->func_02002960(0, "SignRegisterScene.cpp", 0x2f, __FUNCTION__);
     mUnk_14 = (CSignMemoContext *) &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(4);
     mUnk_14->mUnk_50 = 4;

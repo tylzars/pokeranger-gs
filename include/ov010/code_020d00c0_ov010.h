@@ -14,8 +14,6 @@ struct Unkov010_020d01a8Y {
     /* 18 */ s32 mUnk_18;
 };
 
-extern u8 data_ov010_020d1ab8[];
-
 #include "main/code_0200d000.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02060000.h"

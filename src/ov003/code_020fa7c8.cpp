@@ -420,7 +420,7 @@ void CCaptureResultState::Init(CCaptureContext *p1) {
     ((CCaptureContext *) a1)->func_v4();
     func_ov003_020f84e0((Unkov003_0211e228 *) (data_ov003_0211e228));
     ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
-        ->func_02002960(1, data_ov003_0211c47c, 0x72, data_ov003_0211c424);
+        ->func_02002960(1, (const char *) data_ov003_0211c47c, 0x72, __FUNCTION__);
     func_ov003_020d37d0((Unkov003_020d37d0Z *) a1);
     func_ov003_020d5c00(a1->mUnk_08, 2);
     v1 = 0;
@@ -538,7 +538,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
             if (a0->mUnk_06 == 0xa) {
                 data_020b4da4.func_0201c65c(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
-                    ->func_02002960(1, (void *) (&data_ov003_0211c47c), 0xdd, (void *) data_ov003_0211c42c);
+                    ->func_02002960(1, (const char *) data_ov003_0211c47c, 0xdd, (const char *) data_ov003_0211c42c);
                 func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0, a1->mUnk_89);
                 func_0201cccc((void *) &data_020b4da4, (Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8((Unkov003_020fb218 *) a0);

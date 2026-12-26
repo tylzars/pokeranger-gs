@@ -14,8 +14,6 @@ struct Unkov002_0210aa40 {
     /* 16 */ u16 mUnk_16;
 };
 
-extern u8 data_ov002_02124cc0[];
-
 struct Unkov002_0210a808B {
     /* 0 */ u16 mUnk_00 : 4;
     /* 0 */ u16 mUnk_00_4 : 4;

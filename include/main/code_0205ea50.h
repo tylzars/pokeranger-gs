@@ -118,7 +118,6 @@ public:
 };
 
 extern u8 data_020a8898[];
-extern u8 data_020a88a0[];
 extern struct Unk020a88c0 data_020a88c0[];
 extern u8 data_020a8c80[];
 extern u8 data_020bd3f4[];

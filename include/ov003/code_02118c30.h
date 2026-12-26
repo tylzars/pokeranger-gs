@@ -22,8 +22,6 @@ struct Unkov003_02119264 {
     /* ac */ s32 mUnk_ac;
 };
 
-extern u8 data_ov003_0211dd6c[];
-
 void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1);
 void func_ov003_021193dc(s32 a0);
 void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1);

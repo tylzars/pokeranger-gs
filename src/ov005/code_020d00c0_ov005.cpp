@@ -184,7 +184,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                     ((CCommuAreaChangeScene *) this)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = data_020aa2d4->mUnk_08;
-            data_020aa2d4->func_02002960(1, (void *) "CommuAreaChangeScene.cpp", 0x125, (void *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, (const char *) data_ov005_020d0fa0);
             data_ov005_020d13a0.mUnk_b4 = 0;
             mUnk_14 = 0;
             mUnk_1c = 0;
@@ -341,8 +341,8 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             party5 = v4->mUnk_01;
             s32 n;
 
-            data_020aa2d4->func_02002960(mUnk_20, (void *) "CommuAreaChangeScene.cpp", 0x224,
-                                         (void *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(mUnk_20, "CommuAreaChangeScene.cpp", 0x224,
+                                         (const char *) data_ov005_020d0fa0);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {

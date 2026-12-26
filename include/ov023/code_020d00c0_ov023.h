@@ -6,7 +6,6 @@
 class CWaterContext;
 class CWaterScene;
 
-extern u8 data_ov023_020d8bac[];
 extern u8 data_ov023_020d8bfc[];
 
 void func_ov023_020d0d94(CWaterContext *a0);

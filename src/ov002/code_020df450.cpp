@@ -307,7 +307,7 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 3: {
             data_020aa2d4->func_020028bc();
-            data_020aa2d4->func_02002960(0, (void *) "FieldMapJumpState.cpp", 0x6a, (void *) data_ov002_0212104c);
+            data_020aa2d4->func_02002960(0, "FieldMapJumpState.cpp", 0x6a, __FUNCTION__);
             if (mUnk_0c != 0) {
                 g->mUnk_1f48->mUnk_18 = 1;
             }
@@ -326,7 +326,7 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                     func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 1);
                 }
             }
-            data_020aa2d4->func_02002960(1, (void *) "FieldMapJumpState.cpp", 0x8d, (void *) data_ov002_0212104c);
+            data_020aa2d4->func_02002960(1, "FieldMapJumpState.cpp", 0x8d, __FUNCTION__);
 
             char s[0x20];
 

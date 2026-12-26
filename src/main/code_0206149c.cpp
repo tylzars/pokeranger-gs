@@ -43,8 +43,6 @@ s32 data_020a8c90[124] = {
     0x7d, 0x42, 0x7d, 0x42, 0xbe, 0xa9, 0x46, 0x62, 0x47, 0x44, 0x1e, 0x92, 0x1e, 0x92, 0x5f, 0xaa, 0xce, 0x3f,
     0xce, 0x3f, 0x83, 0x66, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-u8 data_020a9250[13] = "LoadResource";
-u8 data_020a92f0[18] = "MultiPlayMenu.cpp";
 s32 data_020bd518;
 
 void UnkStruct_0206149c::func_0206149c(s32 a1) {
@@ -304,7 +302,7 @@ void CMultiPlayMenuScene::InitGraphics() {
 
 void CMultiPlayMenuScene::LoadResource() {
     ((CBinaryFileLoadManage *) ((*(s32 *) ((u8 *) &data_020aa2d4))))
-        ->func_02002960(0, (void *) ((u8 *) data_020a92f0), 0x2f, (void *) ((u8 *) data_020a9250));
+        ->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
     ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();

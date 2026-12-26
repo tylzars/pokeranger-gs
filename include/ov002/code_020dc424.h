@@ -46,7 +46,6 @@ struct Unkov002_0211fa60 {
 };
 
 extern const struct Unkov002_0211fa60 data_ov002_0211fa60[];
-extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
 
 void func_ov002_020dc588(CFieldTargetClearState *a0);

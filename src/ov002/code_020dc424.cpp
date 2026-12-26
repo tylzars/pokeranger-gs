@@ -38,7 +38,6 @@ const struct Unkov002_0211fa60 data_ov002_0211fa60[10] = {{1, 8377}, {1, 8377}, 
 
 u8 data_ov002_02120fc0[1] = "";
 #pragma explicit_zero_data on
-u8 data_ov002_02120fa8[] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data reset
 
 typedef s32 (*FN)(...);
@@ -359,7 +358,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             if (func_ov002_020dd574() == 0) {
                 v3 = data_020aa2d4;
                 mUnk_2c8 = v3->mUnk_08;
-                (v3)->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02120fc0);
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 3;
             }
@@ -377,7 +376,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                (v3)->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02120fc0);
                 mUnk_2c4 = 5;
             } else {
                 mUnk_2d8 = v2;
@@ -483,7 +482,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             if (func_ov002_020dcee0(a1) == 1) {
                 v3 = data_020aa2d4;
                 mUnk_2c8 = v3->mUnk_08;
-                (v3)->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02120fc0);
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 14;
             }
@@ -501,7 +500,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                (v3)->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(mUnk_2c8, "BinaryFileLoadManage.h", 0x18a, (const char *) data_ov002_02120fc0);
                 mUnk_2c0 = 0;
                 mUnk_2d0 = 0;
                 mUnk_2c4 = 18;
