@@ -40,6 +40,8 @@
 #include "code_0206ac44.h"
 #include "main/code_0200148c.h"
 
+CWaterEventState data_ov023_020dafcc;
+
 CWaterEventState::CWaterEventState() {}
 
 void CWaterEventState::func_v0(CWaterContext *a1) {

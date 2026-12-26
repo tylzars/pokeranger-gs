@@ -685,20 +685,3 @@ void CWaterNormalState::func_ov023_020d25e8() {
 }
 
 void CWaterNormalState::func_v3() {}
-
-CWaterEventState::CWaterEventState() {}
-
-void CWaterEventState::func_v0(CWaterContext *a1) {
-    struct Unkov023_020d5ed8 *v1;
-
-    a1->mUnk_1874 = 0x7fff;
-    if (a1->mUnk_185c == 0) {
-        v1 = &a1->mUnk_994;
-        if (v1) {
-            func_ov023_020d5f00(v1);
-            func_ov023_020d5f58(v1);
-        }
-        func_ov023_020d7ec0(&a1->mUnk_1878);
-    }
-    func_ov023_020d7efc(&a1->mUnk_1878, func_ov023_020d0e74((s32) a1));
-}
