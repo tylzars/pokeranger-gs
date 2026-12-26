@@ -115,7 +115,7 @@ struct CPlayerGauge {
     s32 func_0205ac44(struct UnkS32x2 *a1, s32 a2);
     s32 func_0205aab0(struct UnkS32x2 *a1, s32 a2);
 
-    /* 0004 */ void *mUnk_04;
+    /* 0004 */ class CFieldStationedActorDataManage *mUnk_04;
     /* 0008 */ struct UnkS32x3 *mUnk_08[3];
     /* 0014 */ CActor mUnk_14[10];
     /* 125c */ CActor mUnk_125c;

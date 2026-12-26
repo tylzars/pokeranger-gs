@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
@@ -345,7 +346,7 @@ public:
     /* 454 */ s32 mUnk_454;
     /* 458 */ struct Unk02009064 *mUnk_458;
     /* 45c */ CScriptData mUnk_45c;
-    /* 474 */ u8 mUnk_474[0x24];
+    /* 474 */ ScriptRunner mUnk_474;
     /* 498 */ u8 mUnk_498[0x200];
     /* 698 */ s32 mUnk_698;
     /* 69c */ s8 mUnk_69c;

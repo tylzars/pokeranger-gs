@@ -8,6 +8,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0201c47c.h"
+#include "ov002/code_020d6408_types.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_0201d5ac.h"
 #include "main/code_0201d73c.h"
@@ -289,51 +290,51 @@ BOOL CPlayerGauge::func_02058ddc() {
         mUnk_221c->mUnk_128 = 1;
         mUnk_221c->mUnk_148.mUnk_8a = 0x26;
     }
-    struct UnkS32x3 *v2 = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18f4, 0xffff, 0x45);
+    struct UnkS32x3 *v2 = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18f4, 0xffff, 0x45);
     if (v2 == NULL) {
         return FALSE;
     }
     switch (mUnk_1604) {
         case 0:
-            mUnk_08[0] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18e8, 0xff, 0x45);
+            mUnk_08[0] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18e8, 0xff, 0x45);
             if (mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18ea, 0xff, 0x45);
+            mUnk_08[1] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18ea, 0xff, 0x45);
             if (mUnk_08[1] == NULL) {
                 return FALSE;
             }
-            mUnk_08[2] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18eb, 0xff, 0x45);
+            mUnk_08[2] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18eb, 0xff, 0x45);
             if (mUnk_08[2] == NULL) {
                 return FALSE;
             }
             break;
         case 2:
-            mUnk_08[0] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18ed, 0xff, 0x45);
+            mUnk_08[0] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18ed, 0xff, 0x45);
             if (mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18ee, 0xff, 0x45);
+            mUnk_08[1] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18ee, 0xff, 0x45);
             if (mUnk_08[1] == NULL) {
                 return FALSE;
             }
             break;
         case 1:
-            mUnk_08[0] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18e9, 0xff, 0x45);
+            mUnk_08[0] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18e9, 0xff, 0x45);
             if (mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18ec, 0xff, 0x45);
+            mUnk_08[1] = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18ec, 0xff, 0x45);
             if (mUnk_08[1] == NULL) {
                 return FALSE;
             }
             break;
     }
-    struct UnkS32x3 *v3 = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18f5, -1, 0x45);
+    struct UnkS32x3 *v3 = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18f5, -1, 0x45);
     if (v3 == NULL) {
         return FALSE;
     }
-    struct UnkS32x3 *v4 = (struct UnkS32x3 *) ((CActorDataManage *) mUnk_04)->func_0200e61c(0x18f8, -1, 0x45);
+    struct UnkS32x3 *v4 = (struct UnkS32x3 *) mUnk_04->func_0200e61c(0x18f8, -1, 0x45);
     if (v4 == NULL) {
         return FALSE;
     }

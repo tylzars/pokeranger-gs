@@ -117,7 +117,7 @@ s32 CTutorialManage::func_020631c4() {
         if (v2 == 0) {
             return v2;
         }
-        ((ScriptRunner *) mUnk_474)->StartNamedFunction(mUnk_45c.func_02021700(), &mUnk_69c);
+        mUnk_474.StartNamedFunction(mUnk_45c.func_02021700(), &mUnk_69c);
         v3 = mUnk_20 & ~8;
         mUnk_20 = v3;
         return v3;
@@ -125,7 +125,7 @@ s32 CTutorialManage::func_020631c4() {
     if ((v1 & 4) == 0) {
         return v1;
     }
-    v4 = ((ScriptRunner *) mUnk_474)->ExecInstructions(0xfffff);
+    v4 = mUnk_474.ExecInstructions(0xfffff);
     mUnk_698 = v4;
     if (v4 == 2) {
         v4 = mUnk_20 & ~4;
@@ -346,11 +346,11 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
 
     MI_CpuFill8(&mUnk_69c, 0, 0x20);
     MI_CpuCopy8(a1, &mUnk_69c, GetStringLength(a1));
-    ((ScriptRunner *) mUnk_474)->func_02065940((u8 *) mUnk_498, 0x80);
-    ((ScriptRunner *) mUnk_474)->Reset();
+    mUnk_474.func_02065940((u8 *) mUnk_498, 0x80);
+    mUnk_474.Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        ((ScriptRunner *) mUnk_474)->StartNamedFunction((mUnk_45c.func_02021700()), &mUnk_69c);
+        mUnk_474.StartNamedFunction((mUnk_45c.func_02021700()), &mUnk_69c);
         mUnk_20 = mUnk_20 & ~8;
     }
     v2 = mUnk_20 | 4;
@@ -361,9 +361,9 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
 void func_0206394c(s32 a0, s8 *a1) {
     CTutorialManage *v1 = (CTutorialManage *) a0;
 
-    ((ScriptRunner *) v1->mUnk_474)->func_02065940(v1->mUnk_498, 0x80);
-    ((ScriptRunner *) v1->mUnk_474)->Reset();
-    ((ScriptRunner *) v1->mUnk_474)->RunNamedFunction(v1->mUnk_45c.func_02021700(), a1, 0);
+    v1->mUnk_474.func_02065940(v1->mUnk_498, 0x80);
+    v1->mUnk_474.Reset();
+    v1->mUnk_474.RunNamedFunction(v1->mUnk_45c.func_02021700(), a1, 0);
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {
