@@ -1,5 +1,5 @@
 #include "code_02075ff8.h"
-#include "code_02073ec4.h"
+#include "graphics_hardware_startup.h"
 #include "code_02075988.h"
 #include "code_02075da8.h"
 

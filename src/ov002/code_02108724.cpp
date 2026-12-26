@@ -11,7 +11,7 @@
 #include "ov002/code_02105db8.h"
 #include "main/code_020096fc.h"
 #include "code_02073038.h"
-#include "code_02073ec4.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
 #include "main/code_02041f14.h"
 #include "main/code_0205ea50.h"

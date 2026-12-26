@@ -32,7 +32,7 @@
 #include "main/code_0200d49c.h"
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
-#include "code_02074484.h"
+#include "graphics_hardware_startup.h"
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"

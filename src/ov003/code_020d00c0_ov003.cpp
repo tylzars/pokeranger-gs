@@ -14,7 +14,7 @@
 #include "ov002/code_0211b408.h"
 #include "ov003/code_020d18d8.h"
 #include "code_02073038.h"
-#include "code_02073478.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_02009488.h"
 #include "code_02074f54.h"
 #include "ov003/code_020d9970.h"

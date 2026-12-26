@@ -4,13 +4,14 @@
 int OS_GetLockID(void);
 void CpuSet(const void *src, void *dst, u32 control);
 CTRDGState gCartridgeWork;
+u32 data_020cf558;
 
 void CTRDGi_InitCommon(void) {
     u32 v1;
 
     v1 = 0;
     CpuSet(&v1, &gCartridgeWork, 0x05000001);
-    data_020cf558.mUnk_06 = OS_GetLockID();
+    gCartridgeWork.id = OS_GetLockID();
 }
 
 void OS_UnLockCartridge(u16 lockID);
@@ -50,7 +51,7 @@ int CTRDG_IsExisting(void) {
     if (v5->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(data_020cf558.mUnk_06, &v1);
+    CTRDGi_LockByProcessor(gCartridgeWork.id, &v1);
     CTRDGi_ChangeLatestAccessCycle(&v2);
     v4 = (struct Unk0208c304 *) 0x08000000;
     if (v4->pad_b2[0] == 0x96 && v5->mIdHalfword != v4->mUnk_be) {
@@ -65,7 +66,7 @@ int CTRDG_IsExisting(void) {
         v5->mDetectPullOut = 1;
     }
     CTRDGi_RestoreAccessCycle(&v2);
-    CTRDGi_UnlockByProcessor(data_020cf558.mUnk_06, &v1);
+    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &v1);
     return v3;
 }
 
@@ -120,7 +121,7 @@ int CTRDG_IsOptionCartridge(void);
 
 void CTRDG_Enable(u32 v) {
     u32 e = OS_DisableInterrupts();
-    data_020cf558.mUnk_00 = v;
+    data_020cf558 = v;
     if (CTRDG_IsOptionCartridge() == 0) {
         OS_SetDPermissionsForProtectionRegion(0xf000, v ? 0x1000 : 0x5000);
     }

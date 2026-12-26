@@ -12,7 +12,7 @@
 #include "main/code_0200b4c0.h"
 #include "mi_dma_itcm.h"
 #include "code_0207638c.h"
-#include "code_02073478.h"
+#include "graphics_hardware_startup.h"
 #include "code_02094ec4.h"
 #include "code_02069274.h"
 #include "code_020761cc.h"

@@ -17,7 +17,7 @@
 #include "main/code_02012fe8.h"
 #include "main/code_0204e55c.h"
 #include "code_02073038.h"
-#include "code_02073ec4.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_020096fc.h"
 #include "main/code_02009488.h"
 #include "os_reset.h"

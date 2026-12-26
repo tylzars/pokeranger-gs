@@ -1,5 +1,5 @@
 #include "types.h"
-#include "code_02074110.h"
+#include "graphics_hardware_startup.h"
 #include "code_02076170.h"
 
 extern const u16 data_020a0d4c[];

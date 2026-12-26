@@ -1,5 +1,5 @@
 #include "ov004/code_02298444.h"
-#include "code_02074328.h"
+#include "graphics_hardware_startup.h"
 #include "ov004/code_022984f8.h"
 
 u32 gSavedBankSettings[13];

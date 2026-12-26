@@ -1,7 +1,5 @@
 #include "ov028/code_020d8888.h"
-#include "code_02073478.h"
-#include "code_02073ec4.h"
-#include "code_02074110.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200da64.h"

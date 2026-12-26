@@ -1,6 +1,6 @@
 #include "ov016/code_020d19b0_ov016.h"
 #include "code_02073038.h"
-#include "code_02073478.h"
+#include "graphics_hardware_startup.h"
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "main/code_02000b98.h"

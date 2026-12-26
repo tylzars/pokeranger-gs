@@ -1,5 +1,5 @@
 #include "types.h"
-#include "code_02074110.h"
+#include "graphics_hardware_startup.h"
 #include "code_02076170.h"
 
 struct Unk020c64dc data_020c64dc[1];

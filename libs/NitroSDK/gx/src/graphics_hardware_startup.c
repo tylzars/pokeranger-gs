@@ -1,5 +1,9 @@
 #include "graphics_hardware_startup.h"
-#include "vram_bank_assign_reset_and_disable.h"
+#include "registers.h"
+#include "code_02073038.h"
+#include "types.h"
+
+VramBankMasks gVramBankMasks;
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
@@ -20,4 +24,561 @@ void GX_InitGXState(void) {
     reg_GX_VRAMCNT_F = 0;
     reg_GX_VRAMCNT_G = 0;
     *(vu16 *) 0x4000248 = 0;
+}
+
+void GX_VRAMCNT_SetLCDC_(u32 lcdc) {
+    if (lcdc & VRAM_BANK_A) {
+        reg_GX_VRAMCNT_A = 0x80;
+    }
+    if (lcdc & VRAM_BANK_B) {
+        reg_GX_VRAMCNT_B = 0x80;
+    }
+    if (lcdc & VRAM_BANK_C) {
+        reg_GX_VRAMCNT_C = 0x80;
+    }
+    if (lcdc & VRAM_BANK_D) {
+        reg_GX_VRAMCNT_D = 0x80;
+    }
+    if (lcdc & VRAM_BANK_E) {
+        reg_GX_VRAMCNT_E = 0x80;
+    }
+    if (lcdc & VRAM_BANK_F) {
+        reg_GX_VRAMCNT_F = 0x80;
+    }
+    if (lcdc & VRAM_BANK_G) {
+        reg_GX_VRAMCNT_G = 0x80;
+    }
+    if (lcdc & VRAM_BANK_H) {
+        reg_GX_VRAMCNT_H = 0x80;
+    }
+    if (lcdc & VRAM_BANK_I) {
+        reg_GX_VRAMCNT_I = 0x80;
+    }
+}
+
+void GX_SetBankForBG(s32 bg) {
+    u16 prevBg = gVramBankMasks.mBg;
+    u16 prevLcdc = gVramBankMasks.mLcdc;
+
+    gVramBankMasks.mLcdc = ~bg & (prevLcdc | prevBg);
+    gVramBankMasks.mBg = bg;
+    switch (bg) {
+        case 8:
+            reg_GX_VRAMCNT_D = 0x81;
+            break;
+        case 12:
+            reg_GX_VRAMCNT_D = 0x89;
+        case 4:
+            reg_GX_VRAMCNT_C = 0x81;
+            break;
+        case 14:
+            reg_GX_VRAMCNT_D = 0x91;
+        case 6:
+            reg_GX_VRAMCNT_C = 0x89;
+        case 2:
+            reg_GX_VRAMCNT_B = 0x81;
+            break;
+        case 15:
+            reg_GX_VRAMCNT_D = 0x99;
+        case 7:
+            reg_GX_VRAMCNT_C = 0x91;
+        case 3:
+            reg_GX_VRAMCNT_B = 0x89;
+        case 1:
+            reg_GX_VRAMCNT_A = 0x81;
+            break;
+        case 11:
+            reg_GX_VRAMCNT_A = 0x81;
+            reg_GX_VRAMCNT_B = 0x89;
+            reg_GX_VRAMCNT_D = 0x91;
+            break;
+        case 13:
+            reg_GX_VRAMCNT_D = 0x91;
+        case 5:
+            reg_GX_VRAMCNT_A = 0x81;
+            reg_GX_VRAMCNT_C = 0x89;
+            break;
+        case 9:
+            reg_GX_VRAMCNT_A = 0x81;
+            reg_GX_VRAMCNT_D = 0x89;
+            break;
+        case 10:
+            reg_GX_VRAMCNT_B = 0x81;
+            reg_GX_VRAMCNT_D = 0x89;
+            break;
+        case 112:
+            reg_GX_VRAMCNT_G = 0x99;
+        case 48:
+            reg_GX_VRAMCNT_F = 0x91;
+        case 16:
+            reg_GX_VRAMCNT_E = 0x81;
+            break;
+        case 80:
+            reg_GX_VRAMCNT_G = 0x91;
+            reg_GX_VRAMCNT_E = 0x81;
+            break;
+        case 96:
+            reg_GX_VRAMCNT_G = 0x89;
+        case 32:
+            reg_GX_VRAMCNT_F = 0x81;
+            break;
+        case 64:
+            reg_GX_VRAMCNT_G = 0x81;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void func_02073708(s32 a0) {
+    gVramBankMasks.mLcdc = ~a0 & (gVramBankMasks.mLcdc | gVramBankMasks.mObj);
+    gVramBankMasks.mObj = a0;
+    switch (a0) {
+        case 0:
+            break;
+        case 3:
+            reg_GX_VRAMCNT_B = 0x8a;
+        case 1:
+            reg_GX_VRAMCNT_A = 0x82;
+            break;
+        case 2:
+            reg_GX_VRAMCNT_B = 0x82;
+            break;
+        case 0x70:
+            reg_GX_VRAMCNT_G = 0x9a;
+        case 0x30:
+            reg_GX_VRAMCNT_F = 0x92;
+        case 0x10:
+            reg_GX_VRAMCNT_E = 0x82;
+            break;
+        case 0x50:
+            reg_GX_VRAMCNT_G = 0x92;
+            reg_GX_VRAMCNT_E = 0x82;
+            break;
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8a;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x82;
+            break;
+        case 0x40:
+            reg_GX_VRAMCNT_G = 0x82;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void func_02073858(s32 a0) {
+    gVramBankMasks.mLcdc = ~a0 & (gVramBankMasks.mLcdc | gVramBankMasks.mBgExtPltt);
+    gVramBankMasks.mBgExtPltt = a0;
+    switch (a0) {
+        case 0x10:
+            reg_GX_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_E = 0x84;
+            break;
+        case 0x40:
+            reg_GX_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_G = 0x8c;
+            break;
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8c;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x84;
+            reg_GX_DISPCNT |= 0x40000000;
+            break;
+        case 0:
+            reg_GX_DISPCNT &= ~0x40000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
+    gVramBankMasks.mLcdc = ~objExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mObjExtPltt);
+    gVramBankMasks.mObjExtPltt = objExtPltt;
+    switch (objExtPltt) {
+        case 0x20:
+            reg_GX_DISPCNT |= 0x80000000;
+            reg_GX_VRAMCNT_F = 0x85;
+            break;
+        case 0x40:
+            reg_GX_DISPCNT |= 0x80000000;
+            reg_GX_VRAMCNT_G = 0x85;
+            break;
+        case 0:
+            reg_GX_DISPCNT &= ~0x80000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForTex(s32 tex) {
+    gVramBankMasks.mLcdc = ~tex & (gVramBankMasks.mLcdc | gVramBankMasks.mTex);
+    gVramBankMasks.mTex = tex;
+    if (tex == 0) {
+        reg_G3X_DISP3DCNT &= 0xcffe;
+    } else {
+        reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 1;
+        switch (tex) {
+            case 5:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_C = 0x8b;
+                break;
+            case 9:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_D = 0x8b;
+                break;
+            case 10:
+                reg_GX_VRAMCNT_B = 0x83;
+                reg_GX_VRAMCNT_D = 0x8b;
+                break;
+            case 11:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_B = 0x8b;
+                reg_GX_VRAMCNT_D = 0x93;
+                break;
+            case 13:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_C = 0x8b;
+                reg_GX_VRAMCNT_D = 0x93;
+                break;
+            case 8:
+                reg_GX_VRAMCNT_D = 0x83;
+                break;
+            case 12:
+                reg_GX_VRAMCNT_D = 0x8b;
+            case 4:
+                reg_GX_VRAMCNT_C = 0x83;
+                break;
+            case 14:
+                reg_GX_VRAMCNT_D = 0x93;
+            case 6:
+                reg_GX_VRAMCNT_C = 0x8b;
+            case 2:
+                reg_GX_VRAMCNT_B = 0x83;
+                break;
+            case 15:
+                reg_GX_VRAMCNT_D = 0x9b;
+            case 7:
+                reg_GX_VRAMCNT_C = 0x93;
+            case 3:
+                reg_GX_VRAMCNT_B = 0x8b;
+            case 1:
+                reg_GX_VRAMCNT_A = 0x83;
+                break;
+        }
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void func_02073bdc(s32 a0) {
+    gVramBankMasks.mLcdc = ~a0 & (gVramBankMasks.mLcdc | gVramBankMasks.mTexPltt);
+    gVramBankMasks.mTexPltt = a0;
+    switch (a0) {
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8b;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x83;
+            break;
+        case 0x40:
+            reg_GX_VRAMCNT_G = 0x83;
+            break;
+        case 0x70:
+            reg_GX_VRAMCNT_G = 0x9b;
+        case 0x30:
+            reg_GX_VRAMCNT_F = 0x93;
+        case 0x10:
+            reg_GX_VRAMCNT_E = 0x83;
+            break;
+        case 0:
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForClearImage(u32 clrImg) {
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mClearImage) & ~clrImg;
+    gVramBankMasks.mClearImage = clrImg;
+    switch (clrImg) {
+        case VRAM_BANK_A | VRAM_BANK_B:
+            reg_GX_VRAMCNT_A = 0x93;
+        case VRAM_BANK_B:
+            reg_GX_VRAMCNT_B = 0x9b;
+            reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_PRI_MASK;
+            break;
+        case VRAM_BANK_C | VRAM_BANK_D:
+            reg_GX_VRAMCNT_C = 0x93;
+        case VRAM_BANK_D:
+            reg_GX_VRAMCNT_D = 0x9b;
+            reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_PRI_MASK;
+            break;
+        case VRAM_BANK_NONE:
+            reg_G3X_DISP3DCNT &= ~REG_G3X_DISP3DCNT_PRI_MASK;
+            break;
+        case VRAM_BANK_A:
+            reg_GX_VRAMCNT_A = 0x9b;
+            reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_PRI_MASK;
+            break;
+        case VRAM_BANK_C:
+            reg_GX_VRAMCNT_C = 0x9b;
+            reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_PRI_MASK;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForARM7(s32 arm7) {
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mUnk_06) & ~arm7;
+    gVramBankMasks.mUnk_06 = arm7;
+    switch (arm7) {
+        case VRAM_BANK_NONE:
+            break;
+        case VRAM_BANK_C | VRAM_BANK_D:
+            reg_GX_VRAMCNT_D = 0x8a;
+            reg_GX_VRAMCNT_C = 0x82;
+            break;
+        case VRAM_BANK_C:
+            reg_GX_VRAMCNT_C = 0x82;
+            break;
+        case VRAM_BANK_D:
+            reg_GX_VRAMCNT_D = 0x82;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_VRAMCNT_SetLCDC_(u32 lcdc);
+
+void GX_SetBankForLCDC(u32 lcdc) {
+    gVramBankMasks.mLcdc |= lcdc;
+    GX_VRAMCNT_SetLCDC_(lcdc);
+}
+
+void GX_SetBankForSubBG(s32 subBg) {
+    gVramBankMasks.mLcdc = ~subBg & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBg);
+    gVramBankMasks.mSubBg = subBg;
+    switch (subBg) {
+        case 0:
+            break;
+        case 4:
+            reg_GX_VRAMCNT_C = 0x84;
+            break;
+        case 0x180:
+            reg_GX_VRAMCNT_I = 0x81;
+        case 0x80:
+            reg_GX_VRAMCNT_H = 0x81;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void func_02073f6c(u32 a0) {
+    gVramBankMasks.mLcdc = ~a0 & (gVramBankMasks.mLcdc | gVramBankMasks.mSubObj);
+    gVramBankMasks.mSubObj = a0;
+    switch (a0) {
+        case 0:
+            break;
+        case 8:
+            reg_GX_VRAMCNT_D = 0x84;
+            break;
+        case 0x100:
+            reg_GX_VRAMCNT_I = 0x82;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
+    gVramBankMasks.mLcdc = ~subBgExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBgExtPltt);
+    gVramBankMasks.mSubBgExtPltt = subBgExtPltt;
+    switch (subBgExtPltt) {
+        case 0x80:
+            reg_GXS_DB_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_H = 0x82;
+            break;
+        case 0:
+            reg_GXS_DB_DISPCNT &= ~0x40000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt) {
+    gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mSubObjExtPltt) & ~subObjExtPltt;
+    gVramBankMasks.mSubObjExtPltt = subObjExtPltt;
+    if (subObjExtPltt != 0) {
+        if (subObjExtPltt == 0x100) {
+            reg_GXS_DB_DISPCNT |= 0x80000000;
+            reg_GX_VRAMCNT_I = 0x83;
+        }
+    } else {
+        reg_GXS_DB_DISPCNT &= ~0x80000000;
+    }
+    GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
+}
+
+u32 resetBankForX_(u16 *group) {
+    u16 banks;
+
+    banks = *group;
+    *group = 0;
+    gVramBankMasks.mLcdc |= banks;
+    GX_VRAMCNT_SetLCDC_(banks);
+    return banks;
+}
+
+s32 func_02074110(void) {
+    return resetBankForX_(&gVramBankMasks.mBg);
+}
+
+s32 func_02074124(void) {
+    return resetBankForX_(&gVramBankMasks.mObj);
+}
+
+s32 func_02074138(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
+    return resetBankForX_(&gVramBankMasks.mBgExtPltt);
+}
+
+s32 func_0207415c(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
+    return resetBankForX_(&gVramBankMasks.mObjExtPltt);
+}
+
+s32 func_02074180(void) {
+    return resetBankForX_(&gVramBankMasks.mTex);
+}
+
+s32 func_02074194(void) {
+    return resetBankForX_(&gVramBankMasks.mTexPltt);
+}
+
+s32 func_020741a8(void) {
+    return resetBankForX_(&gVramBankMasks.mClearImage);
+}
+
+void func_020741bc(void) {
+    resetBankForX_(&gVramBankMasks.mUnk_06);
+}
+
+s32 func_020741d0(void) {
+    return resetBankForX_(&gVramBankMasks.mSubBg);
+}
+
+s32 func_020741e4(void) {
+    return resetBankForX_(&gVramBankMasks.mSubObj);
+}
+
+s32 func_020741f8(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
+    return resetBankForX_(&gVramBankMasks.mSubBgExtPltt);
+}
+
+s32 func_02074220(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
+    return resetBankForX_(&gVramBankMasks.mSubObjExtPltt);
+}
+
+void OSi_UnlockVram(u32 bank, u16 lockId);
+
+u32 disableBankForX_(u16 *group) {
+    u32 mask;
+
+    mask = *group;
+    *group = 0;
+    if (mask & VRAM_BANK_A) {
+        reg_GX_VRAMCNT_A = 0;
+    }
+    if (mask & VRAM_BANK_B) {
+        reg_GX_VRAMCNT_B = 0;
+    }
+    if (mask & VRAM_BANK_C) {
+        reg_GX_VRAMCNT_C = 0;
+    }
+    if (mask & VRAM_BANK_D) {
+        reg_GX_VRAMCNT_D = 0;
+    }
+    if (mask & VRAM_BANK_E) {
+        reg_GX_VRAMCNT_E = 0;
+    }
+    if (mask & VRAM_BANK_F) {
+        reg_GX_VRAMCNT_F = 0;
+    }
+    if (mask & VRAM_BANK_G) {
+        reg_GX_VRAMCNT_G = 0;
+    }
+    if (mask & VRAM_BANK_H) {
+        reg_GX_VRAMCNT_H = 0;
+    }
+    if (mask & VRAM_BANK_I) {
+        reg_GX_VRAMCNT_I = 0;
+    }
+    OSi_UnlockVram((u16) mask, gVramLockId);
+    return mask;
+}
+
+s32 func_02074328(void) {
+    return disableBankForX_(&gVramBankMasks.mBg);
+}
+
+s32 func_0207433c(void) {
+    return disableBankForX_(&gVramBankMasks.mObj);
+}
+
+s32 func_02074350(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
+    return disableBankForX_(&gVramBankMasks.mBgExtPltt);
+}
+
+s32 func_02074374(void) {
+    reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
+    return disableBankForX_(&gVramBankMasks.mObjExtPltt);
+}
+
+s32 func_02074398(void) {
+    return disableBankForX_(&gVramBankMasks.mTex);
+}
+
+s32 func_020743ac(void) {
+    return disableBankForX_(&gVramBankMasks.mTexPltt);
+}
+
+s32 func_020743c0(void) {
+    return disableBankForX_(&gVramBankMasks.mClearImage);
+}
+
+s32 func_020743d4(void) {
+    return disableBankForX_(&gVramBankMasks.mUnk_06);
+}
+
+s32 func_020743e8(void) {
+    return (s32) disableBankForX_((u16 *) &gVramBankMasks);
+}
+
+s32 func_020743fc(void) {
+    return disableBankForX_(&gVramBankMasks.mSubBg);
+}
+
+s32 func_02074410(void) {
+    return disableBankForX_(&gVramBankMasks.mSubObj);
+}
+
+s32 func_02074424(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
+    return disableBankForX_(&gVramBankMasks.mSubBgExtPltt);
+}
+
+s32 func_0207444c(void) {
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
+    return disableBankForX_(&gVramBankMasks.mSubObjExtPltt);
+}
+
+s32 func_02074474(void) {
+    return gVramBankMasks.mBg;
+}
+
+u32 func_02074484(void) {
+    return gVramBankMasks.mObj;
+}
+
+s32 func_02074494(void) {
+    return gVramBankMasks.mBgExtPltt;
 }

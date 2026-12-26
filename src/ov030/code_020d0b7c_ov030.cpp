@@ -1,7 +1,6 @@
 #include "ov030/code_020d0b7c_ov030.h"
 #include "registers.h"
-#include "code_02073478.h"
-#include "code_02074110.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"

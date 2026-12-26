@@ -1,8 +1,5 @@
 #include "ov004/code_022984f8.h"
-#include "code_02073478.h"
-#include "code_02073ec4.h"
-#include "code_02074328.h"
-#include "vram_bank_assign_reset_and_disable.h"
+#include "graphics_hardware_startup.h"
 #include "registers.h"
 #include "ov004/code_022985e8.h"
 

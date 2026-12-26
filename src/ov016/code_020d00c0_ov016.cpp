@@ -1,6 +1,6 @@
 #include "ov016/code_020d00c0_ov016.h"
 #include "code_02073038.h"
-#include "code_02073478.h"
+#include "graphics_hardware_startup.h"
 #include "main/code_02000b98.h"
 #include "main/code_02009488.h"
 #include "main/code_020096fc.h"
@@ -13,7 +13,6 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205f6dc.h"
 #include "os_reset.h"
-#include "vram_bank_assign_reset_and_disable.h"
 #include "main/code_02022000.h"
 #include "gx_inlines.h"
 

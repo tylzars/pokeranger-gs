@@ -1,7 +1,6 @@
-#include "code_02074328.h"
+#include "graphics_hardware_startup.h"
 #include "ov004/code_022985e8.h"
 #include "registers.h"
-#include "vram_bank_assign_reset_and_disable.h"
 #include "code_02079c48.h"
 
 void func_ov004_022985e8(void) {

@@ -21,7 +21,7 @@
 #include "main/code_0200d218.h"
 #include "dma_busy_and_transfer_wait.h"
 #include "main/code_0201ab68.h"
-#include "code_02074484.h"
+#include "graphics_hardware_startup.h"
 #include "unk_virtuals.h"
 #include "main/code_0200c14c.h"
 #include "main/code_02010000.h"
