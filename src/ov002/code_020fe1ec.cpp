@@ -567,7 +567,7 @@ struct Unkov002_020ff078 {
     /* 838 */ struct Unkov002_0211e3ccB *mUnk_838;
 };
 
-void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, Unk020031ac *a3, s32 a4) {
     struct V2 {
         s32 x, y;
     };

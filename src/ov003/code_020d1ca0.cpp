@@ -1482,7 +1482,7 @@ s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0) {
     }
 }
 
-void func_ov003_020d4230(s32 a0) {
+void func_ov003_020d4230(class CCaptureContext *a0) {
     ((CCaptureContext *) a0)->mUnk_2d |= 1;
     data_020b797c.mUnk_00 = 0;
     data_020b797c.mUnk_85 = 4;

@@ -486,7 +486,7 @@ s32 func_ov003_021053f8(void) {
 }
 
 s32 func_ov003_02105410(void) {
-    func_ov003_020d4230((s32) data_ov003_0211e224);
+    func_ov003_020d4230(data_ov003_0211e224);
     return 0;
 }
 

@@ -569,7 +569,7 @@ void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
     v1 = *a0;
     v3 = v1->mUnk_838->mUnk_12;
     v4 = v1->mUnk_838->mUnk_10;
-    func_ov002_020ff078((struct Unkov002_020ff078 *) v1, v4 << 0xc, v3, (s32) v1->func_v11(),
+    func_ov002_020ff078((struct Unkov002_020ff078 *) v1, v4 << 0xc, v3, v1->func_v11(),
                         v1->mUnk_838->mUnk_16 << 0xc);
 }
 

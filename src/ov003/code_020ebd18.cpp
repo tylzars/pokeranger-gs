@@ -409,7 +409,7 @@ s32 func_ov003_020ec528(struct Unkov003_020ec528W *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 *v3;
-    s32 v4;
+    void *v4;
     CActor *v5;
 
     v1 = a0->mUnk_ed5;
@@ -420,9 +420,9 @@ s32 func_ov003_020ec528(struct Unkov003_020ec528W *a0, s32 a1, s32 a2, s32 a3) {
     v3 = (s32 *) data_020bd37c.func_0205f25c(a1);
     data_020b7c78.func_02041f5c(a1);
     ((struct Unkov003_020ea56cV *) v2)->func_ov003_020ea02c(a1, a2, a3, 1);
-    v4 = (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v4 = func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
-        ((CActor *) &a0->mUnk_ebc[a0->mUnk_ed5])->func_02010668((void *) v4, 0);
+        ((CActor *) &a0->mUnk_ebc[a0->mUnk_ed5])->func_02010668(v4, 0);
         v5 = &a0->mUnk_ebc[a0->mUnk_ed5];
         v5->func_v5(1, 1);
     }

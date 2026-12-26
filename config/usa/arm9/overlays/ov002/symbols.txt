@@ -933,7 +933,7 @@ _ZN17CFieldWildPokemon19func_ov002_020fecacEP11Unk020031ac kind:function(arm,siz
 _ZN17CFieldWildPokemon8func_v12EP11Unk020031aci kind:function(arm,size=0x30) addr:0x020fedac
 _Z19func_ov002_020feddci11Unk020031aciijP8UnkS32x2i kind:function(arm,size=0x238) addr:0x020feddc
 _Z19func_ov002_020ff014P11Unk020108b8iiPhi kind:function(arm,size=0x64) addr:0x020ff014
-_Z19func_ov002_020ff078P17Unkov002_020ff078iiii kind:function(arm,size=0x98) addr:0x020ff078
+_Z19func_ov002_020ff078P17Unkov002_020ff078iiP11Unk020031aci kind:function(arm,size=0x98) addr:0x020ff078
 _ZN17CFieldWildPokemon19func_ov002_020ff110Eii kind:function(arm,size=0x124) addr:0x020ff110
 _ZN17CFieldWildPokemon19func_ov002_020ff234Ei kind:function(arm,size=0x38) addr:0x020ff234
 _Z19func_ov002_020ff26cP17Unkov002_020ff26cii kind:function(arm,size=0x2c) addr:0x020ff26c

@@ -670,7 +670,7 @@ void func_ov003_020d3fe8(void *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
 void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);
 s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0);
-void func_ov003_020d4230(s32 a0);
+void func_ov003_020d4230(class CCaptureContext *a0);
 void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0);
 void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020d48fc(struct Unk0205b1f8 *a0, s32 a1);

@@ -116,12 +116,12 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
 }
 
 s32 func_ov003_020fe01c(void) {
-    func_ov003_020d4230((s32) data_ov003_0211e224);
+    func_ov003_020d4230(data_ov003_0211e224);
     return 0;
 }
 
 s32 func_ov003_020fe038(void) {
-    func_ov003_020d4230((s32) data_ov003_0211e224);
+    func_ov003_020d4230(data_ov003_0211e224);
     data_020b797c.mUnk_85 = 1;
     return 0;
 }

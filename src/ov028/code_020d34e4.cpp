@@ -207,15 +207,15 @@ s32 func_ov028_020d37b4(void) {
 s32 func_ov028_020d37cc(UnkS32x2 *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    ScriptBlock *v3;
 
     v1 = a0->mUnk_04;
     v2 = (s32) func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = (s32) ((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0))->func_02021700();
+        v3 = ((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0))->func_02021700();
         ((ScriptRunner *) (v2 + 0x22c))->func_02065940((u8 *) (v2 + 0x250), 0x80);
         ((ScriptRunner *) ((v2 + 0x22c)))->Reset();
-        ((ScriptRunner *) (v2 + 0x22c))->StartNamedFunction((struct ScriptBlock *) v3, (void *) v1);
+        ((ScriptRunner *) (v2 + 0x22c))->StartNamedFunction(v3, (void *) v1);
     }
     return 0;
 }
@@ -409,7 +409,7 @@ s32 func_ov028_020d3b04(s32 *a0) {
     CSkyCapturePokemon *v2;
 
     v1 = a0[2];
-    v2 = (CSkyCapturePokemon *) func_ov028_020d44ec((s32) data_ov028_020dd700->mUnk_1d8, a0[0], a0[1]);
+    v2 = (CSkyCapturePokemon *) func_ov028_020d44ec(data_ov028_020dd700->mUnk_1d8, a0[0], a0[1]);
     if (v2 != 0) {
         v2->mUnk_130 = v1;
     }
@@ -712,14 +712,14 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
+CDemoObject *func_ov028_020d44ec(class CDemoObjectManage *a0, s32 a1, s32 a2) {
     CDemoObject *v1;
-    s32 v2;
+    Unkov028_020d59a0Z *v2;
     s32 v3;
 
     v1 = (CDemoObject *) ((CDemoObjectManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        v2 = (s32) data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
+        v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();
         v1->func_02010668(0, 0);
         v1->mUnk_49c.mUnk_18 = (Unkov028_020d5294D *) v2;
