@@ -213,7 +213,7 @@ s32 CCommuScene::func_020456b4() {
     v1 = mUnk_334.mUnk_04;
     if (v1 && v1->mUnk_08 == 0) {
         mUnk_88c = 1;
-        func_0200e270((struct Unk0200e018 *) &mUnk_334);
+        mUnk_334.func_0200e270();
         return -2;
     }
     v2 = mUnk_330;
@@ -267,7 +267,7 @@ s32 CCommuScene::func_020456b4() {
                     }
                     break;
             }
-            func_0200e270((struct Unk0200e018 *) &mUnk_334);
+            mUnk_334.func_0200e270();
             mUnk_88c = 1;
             goto done;
         }
@@ -777,7 +777,7 @@ s32 CCommuScene::func_02046444(s32 a1) {
 }
 
 void CCommuScene::func_02046500(s32 a1) {
-    func_0200e370((struct Unk0200e018_3 *) &mUnk_334, a1);
+    mUnk_334.func_0200e370(a1);
 }
 
 static inline void func_02046510_inline(u64 *a, u64 b) {
@@ -913,7 +913,7 @@ void CCommuScene::func_02046a30() {
     data_020b874c.mUnk_1198 = v2->vfunc_44();
     mUnk_330 = 6;
     mUnk_334.func_0200e018(6);
-    func_0200e270((struct Unk0200e018 *) &mUnk_334);
+    mUnk_334.func_0200e270();
     func_02046cc4();
     v3 = data_020b99f4;
     if (v3) {

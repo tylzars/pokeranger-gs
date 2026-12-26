@@ -14,13 +14,11 @@ class CCaptureActorDataManage;
 
 class CActorDataManage;
 class CActorDataManage;
-struct Unk0200e018_3;
 struct Unk020a1e78;
 struct Unk01ff8050B;
 struct Unk0200dc38;
 struct Unk0200dc5c;
 struct Unk0200d668;
-struct Unk0200e018;
 struct Unk0200e3c0Z;
 class CScene;
 struct Unk0200e61cY;
@@ -51,11 +49,6 @@ struct Unk0200dc5c {
     void func_0200dc5c(s32 (*a1)(...));
     /* 0000 */ u8 pad_00[0x97f0];
     /* 97f0 */ s32 mUnk_97f0;
-};
-
-struct Unk0200e018 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unkov026_020dc350 *mUnk_04;
 };
 
 struct Unk0200e3c0Z {
@@ -143,6 +136,8 @@ public:
 
     CScene *func_0200e018(s32 a1);
     void func_0200e218();
+    s32 func_0200e270();
+    void func_0200e370(s32 a1);
     s32 func_0200e2a4();
     void func_0200e2d0();
     void func_0200e2f8();

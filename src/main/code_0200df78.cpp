@@ -122,12 +122,12 @@ void CSceneManage::func_0200e218() {
     mUnk_04 = 0;
 }
 
-s32 func_0200e270(struct Unk0200e018 *a0) {
-    struct Unkov026_020dc350 *v1;
+s32 CSceneManage::func_0200e270() {
+    CScene *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 && v1->mUnk_08 == 0) {
-        return v1->mUnk_00->mUnk_2c(v1);
+        return v1->func_v11();
     }
     return 1;
 }
@@ -190,16 +190,11 @@ void CSceneManage::func_0200e348() {
     v1->func_v6();
 }
 
-struct Unk0200e018_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov026_020dc350 *mUnk_04;
-};
-
-void func_0200e370(struct Unk0200e018_3 *a0, s32 a1) {
+void CSceneManage::func_0200e370(s32 a1) {
     struct Unkov026_020dc350 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_04;
+    v1 = (struct Unkov026_020dc350 *) mUnk_04;
     if (!v1 || (v2 = v1->mUnk_08) == 0) {
         return;
     }

@@ -252,7 +252,7 @@ void func_0200dc70(s32 a0) {
             self->mUnk_97f0->func_0200e018(self->mUnk_97f4);
             self->mUnk_97f4 = -2;
         }
-        func_0200e270((struct Unk0200e018 *) self->mUnk_97f0);
+        self->mUnk_97f0->func_0200e270();
         self->mUnk_97f4 = self->mUnk_97f0->func_0200e2a4();
         self->mUnk_97f0->func_0200e2d0();
         self->mUnk_97f0->func_0200e2f8();
@@ -277,7 +277,7 @@ void func_0200dc70(s32 a0) {
     }
     v5 = self->mUnk_97f8;
     if (v5 == 0) {
-        func_0200e370((struct Unk0200e018_3 *) self->mUnk_97f0, v5);
+        self->mUnk_97f0->func_0200e370(v5);
         self->mUnk_97f0->func_0200e398();
         ((struct Unk0200b91c *) &data_020aa7d4)->func_0200ba24(0);
         data_020aa7d4[1].func_0200ba24(0);
@@ -317,7 +317,3 @@ void func_0200dec4(void) {
     }
 }
 
-struct Unk0200e018_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov026_020dc350 *mUnk_04;
-};
