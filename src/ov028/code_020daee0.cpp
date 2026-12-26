@@ -171,12 +171,7 @@ static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
     G3_Translate(x, y, z);
 }
 
-// non-matching: order
 s32 CDemoCloud::func_v2(s32 a1, UnkS32x2 *a2) {
-    s32 a0 = (s32) this;
-    s32 v1;
-    s32 v2;
-
     G3_RestoreMtx(0);
     func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));

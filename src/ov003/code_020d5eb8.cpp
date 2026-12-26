@@ -291,7 +291,7 @@ s32 CCaptureUpperNormalScreen::func_v7() {
             break;
     }
     if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-        func_020097c4(a0->mUnk_23e8, 0, 0);
+        func_020097c4(mUnk_23e8.mUnk_00, 0, 0);
     }
     func_ov003_020d6fdc();
     if ((mUnk_24b0 & 1) != 0) {

@@ -128,7 +128,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
                 mUnk_1d8 |= 2;
                 mUnk_1e0 = 0;
                 mUnk_1dc = 5;
-            } else if (!(data_ov003_0211e224.mUnk_00->mUnk_2d & 1) && func_ov003_020dca70() == 1) {
+            } else if (!(data_ov003_0211e224->mUnk_2d & 1) && func_ov003_020dca70() == 1) {
                 func_ov003_020dc8ac();
                 mUnk_1dc = 0xa;
             }

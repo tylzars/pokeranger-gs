@@ -1455,7 +1455,7 @@ s32 CCaptureContext::func_ov003_020d4160() {
     }
     v3 = mUnk_10;
     if ((v3 == 1 || v3 == 6 || v3 == 0) && v1->func_ov003_020f3ac0() != 0 &&
-        func_ov003_020e4ecc((struct Unkov003_020e45d8 **) data_ov003_0211e230) == 0) {
+        func_ov003_020e4ecc((struct Unkov003_020e4d80Z **) data_ov003_0211e230) == 0) {
         return 1;
     }
     return 0;
@@ -1506,9 +1506,3 @@ void func_ov003_020d4230(s32 a0) {
 void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0) {
     a0->mUnk_2d = a0->mUnk_2d & ~1;
 }
-
-typedef s32 (*FN)(...);
-
-struct Unkov003_020e45d8 *data_ov003_0211e230;
-
-class CCaptureCommandManage *data_ov003_0211e234;

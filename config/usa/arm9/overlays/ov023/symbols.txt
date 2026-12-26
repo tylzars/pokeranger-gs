@@ -339,8 +339,8 @@ data_ov023_020d8bfc kind:data(any) addr:0x020d8bfc
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5774 kind:data(byte[6]) addr:0x020d8c34 local
-@5779 kind:data(byte[9]) addr:0x020d8c3c local
+@5798 kind:data(byte[6]) addr:0x020d8c34 local
+@5803 kind:data(byte[9]) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@7595 kind:data(byte[5]) addr:0x020d8e58 local
+@7620 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
@@ -417,14 +417,14 @@ data_ov023_020dace8 kind:bss addr:0x020dace8
 data_ov023_020daf3c kind:bss addr:0x020daf3c
 data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@7094 kind:bss(size=0xc) addr:0x020dafd0 local
-@6992 kind:bss addr:0x020dafdc local
+@7119 kind:bss(size=0xc) addr:0x020dafd0 local
+@7017 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
-@7045 kind:bss addr:0x020db264 local
+@7070 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
-@7342 kind:bss addr:0x020db2c8 local
+@7367 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
-@3748 kind:bss addr:0x020db2ec local
+@3763 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
-@7108 kind:bss addr:0x020db474 local
+@7133 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480
