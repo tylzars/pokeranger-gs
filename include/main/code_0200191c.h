@@ -199,7 +199,7 @@ struct E02002190 {
 };
 
 // a thread with its stack
-struct Unk02002a34Thread {
+struct Unk02002a34 {
     /* 0000 */ OSThread mUnk_00;
     /* 00c0 */ u8 mUnk_c0[0x1000];
 };
@@ -242,7 +242,7 @@ public:
     /* 066c */ E02002190 mUnk_66c[256];
     /* 666c */ OSThread mUnk_666c;
     /* 672c */ u8 mUnk_672c[0x2000];
-    /* 872c */ struct Unk02002a34Thread mUnk_872c;
+    /* 872c */ struct Unk02002a34 mUnk_872c;
 };
 
 class CTouchPanelNone : public CTouchPanel {

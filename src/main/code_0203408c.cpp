@@ -33,14 +33,12 @@
 #include "registers.h"
 #include "main/code_0202bfd0.h"
 
-const struct Unk0209bdb8 data_0209c112 = {1, {0, 0}, 1, 0x800, 0x1000};
 const struct Unk0209bdb8 data_0209c126 = {1, {0, 0}, 1, 0x30, 0xc00};
+const struct Unk0209bdb8 data_0209c108 = {3, {0, 0}, 0, 0x40, 0x800};
+const struct Unk0209bdb8 data_0209c11c = {2, {0, 0}, 0x1000, -0x800, 0};
+const struct Unk0209bdb8 data_0209c112 = {1, {0, 0}, 1, 0x800, 0x1000};
 
 typedef s32 (*FN)(...);
-
-const struct Unk0209bdb8 data_0209c11c = {2, {0, 0}, 0x1000, -0x800, 0};
-
-const struct Unk0209bdb8 data_0209c108 = {3, {0, 0}, 0, 0x40, 0x800};
 
 CEnvEffectFilter::CEnvEffectFilter() {}
 
