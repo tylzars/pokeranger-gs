@@ -1,5 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_0204123c.h"
+#include "main/code_0200b4c0.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0203e6e4.h"
@@ -25,7 +26,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
     v2->func_v0(&mUnk_28, a2, 0, 0);
     v3 = 0;
-    mUnk_44 = v3;
+    mUnk_44 = NULL;
     mUnk_48 = v3;
     mUnk_132 = 0x7fff;
     mUnk_12e = v3;
@@ -40,7 +41,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     if (v5 == 0) {
         return v5;
     }
-    mUnk_44 = (s32) data_020ab014.func_0200bff4((struct Unk0200bbbcY *) (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+    mUnk_44 = data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
     mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
     func_02041b64();
     mUnk_12e = 3;
@@ -51,7 +52,7 @@ void CCaptureBG::func_02041adc() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_44;
+    v1 = (s32) mUnk_44;
     if (v1 != 0) {
         data_020ab014.func_0200c37c(v1);
         mUnk_0c.func_02002150();
@@ -74,7 +75,7 @@ void CCaptureBG::func_02041adc() {
 
 void CCaptureBG::func_02041b64() {
     struct UnkS32x2 *v1;
-    struct Unk02041b64Z *v2;
+    CTexture *v2;
     struct CommandListWriter b20;
 
     InitCommandList(&b20, mUnk_54, 0x50);
@@ -88,7 +89,7 @@ void CCaptureBG::func_02041b64() {
     InitCommandList(&b20, mUnk_a4, 0x80);
     v1 = (struct UnkS32x2 *) mUnk_48;
     AddCommandListTexPalette(&b20, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
-    v2 = (struct Unk02041b64Z *) mUnk_44;
+    v2 = mUnk_44;
     AddCommandListTexImage(&b20, v2->mUnk_04, 0, v2->mUnk_20, v2->mUnk_24, 3, 0, 0, (u16) v2->mUnk_0c << 3);
     AddCommandListBegin(&b20, 1);
     AddCommandListColor(&b20, mUnk_132);
@@ -123,7 +124,7 @@ void CCaptureBG::func_02041d28() {
             if (!v3) {
                 return;
             }
-            mUnk_44 = (s32) data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+            mUnk_44 = data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
             mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
             mUnk_12e = 2;
             return;

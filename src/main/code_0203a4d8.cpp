@@ -139,14 +139,12 @@ void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
     }
 }
 
-
 void CEnvEffectWaterGameFilter::func_v19() {
     func_02030dc8(&data_0209c260, &mUnk_130);
     mUnk_13c.mUnk_04 = 0x1f;
     CEnvEffectBase::func_v18(1, -1);
     mUnk_e8 = 1;
 }
-
 
 void CEnvEffectWaterGameFilter::func_v20() {
     func_02030dc8(&data_0209c26a, &mUnk_130);

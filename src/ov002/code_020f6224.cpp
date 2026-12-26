@@ -39,22 +39,7 @@ s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3
     return 0;
 }
 
-struct Unkov002_020f6224_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CBinaryFile mUnk_0c;
-    /* 24 */ struct Unk02010668 *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ CActorDataManage *mUnk_40;
-};
-
-s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
+s32 UnkStruct_020f6224::func_ov002_020f62f8() {
     s32 v1;
     s32 v2;
     struct Unk02010668 *v3;
@@ -71,7 +56,7 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
             }
             break;
         case 2:
-            v3 = (Unk0200ed34 *) mUnk_24;
+            v3 = mUnk_24;
             if (v3 != 0) {
                 func_0200f35c(v3);
             }

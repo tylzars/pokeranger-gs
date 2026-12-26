@@ -74,7 +74,6 @@
 
 typedef s32 (*FN)(...);
 
-
 struct Unkov003_020f508cZ {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;

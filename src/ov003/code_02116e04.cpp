@@ -253,9 +253,8 @@ void CSkyCaptureContext::func_ov003_02117324() {
 
     for (v1 = 0; v1 < mUnk_204; v1++) {
         ((CActorDataManage *) ge4dc)
-            ->func_0200e920(
-                ((CActorDataManage *) ge4dc)
-                                  ->func_0200e61c(mUnk_208[v1].mUnk_00, mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08));
+            ->func_0200e920(((CActorDataManage *) ge4dc)
+                                ->func_0200e61c(mUnk_208[v1].mUnk_00, mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08));
     }
     mUnk_204 = 0;
 }

@@ -18,16 +18,6 @@ struct Unk020417a4Z {
     /* 0 */ u16 mUnk_00[1024];
 };
 
-struct Unk02041b64Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 class CCaptureBG;
 struct Unk020b797c;
 
@@ -46,7 +36,7 @@ public:
 
     /* 00c */ CNCGRFile mUnk_0c;
     /* 028 */ CNCLRFile mUnk_28;
-    /* 044 */ s32 mUnk_44;
+    /* 044 */ class CTexture *mUnk_44;
     /* 048 */ s32 mUnk_48;
     /* 04c */ s32 mUnk_4c;
     /* 050 */ s32 mUnk_50;

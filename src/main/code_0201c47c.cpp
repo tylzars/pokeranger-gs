@@ -373,8 +373,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                     mUnk_8b8 = 5;
                     mUnk_8ac = 0x14;
                     mUnk_8b4 = 0;
-                } else if (v8 == 2 && (v10 = v2->mUnk_04) >= 0x98 && v10 < 0x100 &&
-                           (v11 = v2->mUnk_06) >= 0x40 && v11 < 0x80) {
+                } else if (v8 == 2 && (v10 = v2->mUnk_04) >= 0x98 && v10 < 0x100 && (v11 = v2->mUnk_06) >= 0x40 &&
+                           v11 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
                     }
@@ -684,7 +684,7 @@ void UnkStruct_0201c520::func_0201dd18() {
     if (mUnk_3d4 == 0) {
         return;
     }
-    v1 = ((Unk0200b91c *) &data_020aa7d4);
+    v1 = data_020aa7d4;
     if (mUnk_8a8 != 0) {
         mUnk_780[0].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_890);
         mUnk_780[1].func_0200b95c(GetObjCharVramMode(), v1, &mUnk_898);

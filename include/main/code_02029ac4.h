@@ -287,4 +287,3 @@ public:
     /* 100 */ s32 mUnk_100;
     /* 104 */ struct Unk0202b684Y *mUnk_104;
 };
-

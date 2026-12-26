@@ -677,8 +677,7 @@ static inline s32 func_0205d3ac_inline(Unk020bd32c *a0, s32 a1) {
 
 s32 Unk020bd32c::func_0205d3ac(s32 a1) {
     func_0205bd10_inline()->mUnk_1ded = func_02003234(0xff);
-    func_0205bd10_inline()->mUnk_3d =
-        func_0205bd10_inline()->mUnk_1ded ^ func_0205d3ac_inline(this, a1);
+    func_0205bd10_inline()->mUnk_3d = func_0205bd10_inline()->mUnk_1ded ^ func_0205d3ac_inline(this, a1);
     return (u8) (func_0205bd10_inline()->mUnk_3d ^ func_0205bd10_inline()->mUnk_1ded);
 }
 

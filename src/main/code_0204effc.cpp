@@ -775,4 +775,3 @@ void CActorIcon::func_020506b4(s32 a1) {
         func_0204f508();
     }
 }
-

@@ -229,14 +229,12 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (mUnk_04) {
                 for (i = 0; i < 4; i++) {
                     if (i > 0) {
-                        mUnk_0c[i] =
-                            (CMenuButton *) c->func_0201a5f8(data_020a7ce4[i - 1]);
+                        mUnk_0c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7ce4[i - 1]);
                         mUnk_0c[i]->mUnk_04 = 0;
                     }
                     mUnk_170[i] = 0;
                     mUnk_1c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2]);
-                    mUnk_2c[i] =
-                        (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2 + 1]);
+                    mUnk_2c[i] = (CMenuButton *) c->func_0201a5f8(data_020a7d78[i * 2 + 1]);
                     mUnk_1c[i]->mUnk_34.mUnk_80 = 2;
                     mUnk_2c[i]->mUnk_34.mUnk_80 = 2;
                     mUnk_29c->func_02016704(1, data_020a7d38[i], i, 0x1000115, -1, -1);
@@ -823,12 +821,8 @@ void CCommuFieldUpperNormal::func_0204daa0(s32 a1, s32 a2) {
 void CCommuFieldUpperNormal::func_0204dbd0() {
     s32 v1;
 
-    v1 = (data_020bd37c.func_0205f25c(
-              data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_08))
-             ->mUnk_3c
-         << 2;
-    mUnk_f0[4] =
-        mUnk_29c->func_02019348(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
+    v1 = (data_020bd37c.func_0205f25c(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_08))->mUnk_3c << 2;
+    mUnk_f0[4] = mUnk_29c->func_02019348(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
 }
 
 s32 CCommuFieldUpperNormal::func_0204dc60() {

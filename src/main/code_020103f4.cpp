@@ -552,8 +552,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             if (p6 != 0) {
                 func_v3_inline(p6);
             }
-            func_v3_inline2(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14,
-                            -((i + v3) * func_v3_inline8(mUnk_2c)));
+            func_v3_inline2(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14, -((i + v3) * func_v3_inline8(mUnk_2c)));
             G3_RotZ(mUnk_24, mUnk_28);
             func_v3_inline3(mUnk_18, mUnk_1c, 0x1000);
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, data_020a2904[(s8) mUnk_82 - 1][i], 0);

@@ -90,8 +90,7 @@ public:
     void func_0200e588();
     struct Unk02010668 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     struct Unk02010668 *func_0200e61c(s32 a1, s32 a2, s32 a3);
-    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9);
+    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
         return mUnk_14 != 0 || mUnk_34 != 0;
     }

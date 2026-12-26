@@ -616,8 +616,8 @@ s32 UnkStruct_020287f4::func_020238cc(UnkStruct_02023088 *a, s32 b) {
 }
 
 struct UnkU16x2 data_020a304c[17] = {{1, 0x27},   {2, 0x28},   {3, 0x2a},   {4, 0x2c},    {5, 0x2d},   {6, 0x8a},
-                                        {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
-                                        {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
+                                     {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
+                                     {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
 
 BOOL UnkStruct_020287f4::func_02023a98(UnkStruct_02023088 *a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -3221,8 +3221,7 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
             mUnk_4e8.func_02029ff4(v26);
             v27 = (&mUnk_4e8)->func_02029a60(v26);
             if (v27) {
-                func_02027a38((struct Unk02027a38B *) v25,
-                              (struct UnkS16x2 *) &v27->mUnk_10[0]);
+                func_02027a38((struct Unk02027a38B *) v25, (struct UnkS16x2 *) &v27->mUnk_10[0]);
             }
             mUnk_4e8.func_0202a190(v26);
         }

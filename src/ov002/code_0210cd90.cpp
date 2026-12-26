@@ -838,10 +838,8 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->func_v5(4, 0);
             ((struct Unkov002_0210ec20D *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
-                mUnk_2434->func_0204c1fc(n)->mUnk_00 =
-                    u->mUnk_00;
-                mUnk_2434->func_0204c1fc(n)->mUnk_02 =
-                    u->mUnk_02;
+                mUnk_2434->func_0204c1fc(n)->mUnk_00 = u->mUnk_00;
+                mUnk_2434->func_0204c1fc(n)->mUnk_02 = u->mUnk_02;
                 mUnk_2434->func_0204c1fc(n)->mUnk_04 = type;
                 n++;
                 mUnk_2434->func_0204c210(n);

@@ -19,7 +19,6 @@
 #include "main/code_02001de8.h"
 #include "registers.h"
 
-
 #pragma optimization_level 3
 
 CMenuButton::CMenuButton() {
@@ -68,7 +67,7 @@ void CMenuButton::func_v4() {
     if (mUnk_04 == 0) {
         return;
     }
-    Unk0200b91c *d = mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1];
+    Unk0200b91c *d = mUnk_2c->mUnk_2c == 0 ? data_020aa7d4 : &data_020aa7d4[1];
     Unk020031acB sp0(mUnk_14 << 0xc, mUnk_18 << 0xc);
     s32 m = reg_GX_DISPCNT & 0x300010;
     mUnk_34.func_0200b95c(m, d, &sp0);

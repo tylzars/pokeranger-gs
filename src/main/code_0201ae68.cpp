@@ -27,7 +27,6 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
-
 #pragma optimization_level 3
 
 #pragma optimization_level 4
@@ -86,7 +85,7 @@ void CMenuExtObj::func_v4() {
         return;
     }
     mUnk_34.func_0201af9c_draw(mUnk_14 * 0x1000, mUnk_18 * 0x1000,
-                               mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1]);
+                               mUnk_2c->mUnk_2c == 0 ? data_020aa7d4 : &data_020aa7d4[1]);
 }
 
 void CMenuExtObj::func_v8(s32 a1, s32 a2) {}
@@ -301,8 +300,7 @@ void Unk0201b440::func_0201b5a8() {
     }
     do {
         NNS_GfdRegisterNewVramTransferTask(mUnk_00, (mUnk_12 + v1 << 6) + (mUnk_10 << 1),
-                                           (void *) (mUnk_04 + ((mUnk_0a + v1 << 6) + (mUnk_08 << 1))),
-                                           mUnk_0c << 1);
+                                           (void *) (mUnk_04 + ((mUnk_0a + v1 << 6) + (mUnk_08 << 1))), mUnk_0c << 1);
         v1++;
     } while (v1 < mUnk_0e);
 }
@@ -313,8 +311,8 @@ Unk0201b7f8Y::Unk0201b7f8Y() {
 
 Unk0201b7f8Y::~Unk0201b7f8Y() {}
 
-void Unk0201b7f8Y::func_0201b624(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                   s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
+void Unk0201b7f8Y::func_0201b624(class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+                                 s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
     s32 v1;
     s32 v3;
     s32 v6;

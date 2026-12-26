@@ -315,4 +315,3 @@ void CWaterLaser::func_ov023_020d58a8() {
 }
 
 CWaterLaser::~CWaterLaser() {}
-

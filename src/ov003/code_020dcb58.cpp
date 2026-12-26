@@ -1331,7 +1331,7 @@ typedef s32 (*FN)(...);
 
 void CCapturePlayer::func_ov003_020df718() {
     u32 v1;
-    Unk0205b3bc *v2;
+    UnkStruct_0205aec4 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -1340,12 +1340,12 @@ void CCapturePlayer::func_ov003_020df718() {
     if (v1 == 0) {
         return;
     }
-    v2 = (Unk0205b3bc *) (s32) mUnk_44b0;
+    v2 = (UnkStruct_0205aec4 *) (s32) mUnk_44b0;
     if (v1 >= 0x10) {
-        ((UnkStruct_0205aec4 *) v2)->func_0205b3bc(0x1f);
+        v2->func_0205b3bc(0x1f);
         mUnk_3ce0.mUnk_13c = 0x1f;
     } else {
-        ((UnkStruct_0205aec4 *) v2)->func_0205b3bc(v1 << 1);
+        v2->func_0205b3bc(v1 << 1);
         mUnk_3ce0.mUnk_13c = mUnk_44b8 << 1;
     }
     ((UnkStruct_0205aec4 *) ((s32) mUnk_44b0))->func_0205b16c();

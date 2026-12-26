@@ -64,4 +64,3 @@ void func_02000d1c(void) {
     data_020aa0a0.mUnk_08.mUnk_0c = data_020a1c60;
     data_020aa0a0.mUnk_08.mUnk_10 = (u8 *) "data";
 }
-

@@ -120,8 +120,7 @@ void CTutorialObject::func_v3() {
         return;
     }
     struct UnkS32x2 sp0 = *(struct UnkS32x2 *) func_v11();
-    func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(), (struct Unk0200b91c *) &data_020aa7d4,
-                  (void *) &sp0);
+    func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(), data_020aa7d4, (void *) &sp0);
 }
 
 void CTutorialObject::func_02063f00() {

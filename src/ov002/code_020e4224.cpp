@@ -226,8 +226,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             func_ov002_020e457c_inline(1);
             data_020b6468.SetupEffectTexture(0x7e, 1);
             func_ov002_020f6224(&mUnk_0c);
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4,
-                                    mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
             data_020b617c.func_02021d6c(0x152);

@@ -376,5 +376,3 @@ s32 UnkStruct_020edb9cB::func_ov003_020f492c() {
     v1 = mUnk_10;
     return (v1 << 8) - v1 >> 0xc & 0xff;
 }
-
-

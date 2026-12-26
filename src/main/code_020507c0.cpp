@@ -750,8 +750,7 @@ void CActorEffect::func_02051c24() {
             s32 v2 = v1->mUnk_04;
             b16.mUnk_00 = v1->mUnk_00;
             b16.mUnk_04 = v2;
-            mUnk_b0.func_02013af8(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18,
-                                  v1->mUnk_1a);
+            mUnk_b0.func_02013af8(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
             break;
         }
         case 10:

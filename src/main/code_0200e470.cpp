@@ -164,15 +164,14 @@ struct Unk02010668 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32
         v2++;
     }
     if (v2 < mUnk_08) {
-        mUnk_04[v2] =
-            func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
+        mUnk_04[v2] = func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
         return mUnk_04[v2];
     }
     return 0;
 }
 
-struct Unk02010668 *CActorDataManage::func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9) {
+struct Unk02010668 *CActorDataManage::func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+                                                    s32 a9) {
     struct Unk02010668 *v1;
     s32 v2;
     u32 v4;
@@ -204,13 +203,12 @@ struct Unk02010668 *CActorDataManage::func_0200e724(s32 a1, s32 a2, s32 a3, s32 
         }
     }
     if (v1 == 0) {
-        v1 = LoadNewData((s32) this, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
-                                                (s32) a7, (s32) a8, (s32) a9);
+        v1 = LoadNewData((s32) this, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6, (s32) a7, (s32) a8,
+                         (s32) a9);
         mUnk_04[v2] = v1;
     }
     return v1;
 }
-
 
 struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     CBinaryFileLoadManage *v1;
@@ -218,8 +216,7 @@ struct Unk02010668 *LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, 
 
     v1 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
     CBinaryFile sp18;
-    (((*&data_020aa2d4)))
-        ->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
+    (((*&data_020aa2d4)))->func_02002960(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     v1->func_v0(&sp18, a1, 0, 1);
     v2 = func_0200feac((s32) sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     return v2;
@@ -419,8 +416,8 @@ void Unk02010668::func_0200edb8(s32 *a1, struct Unk0200bb78 **a2) {
     }
 }
 
-s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                  s32 a8, s32 a9, s32 a10) {
+s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
+                               s32 a10) {
     s32 x;
     s32 b;
     struct Unk0200ee10 *c;

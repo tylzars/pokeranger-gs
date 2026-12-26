@@ -140,7 +140,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     data_020b61b0.func_020225d8(1);
     func_02005f5c();
     func_02005f88(0);
-    func_02005f98((s32 (*)(...)) func_0200da20);
+    func_02005f98((s32(*)(...)) func_0200da20);
     OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
                     0x200, 2);
     func_020778d4((struct Unk020778d4 *) &data_020ab4c8, 0x40);
@@ -259,7 +259,7 @@ void CGameSystem::func_0200dc70() {
         self->mUnk_97f0->func_0200e320();
     }
     data_020b61b0.func_020224ac(1);
-    ((struct Unk0200b91c *) &data_020aa7d4)->func_0200badc();
+    data_020aa7d4->func_0200badc();
     data_020aa7d4[1].func_0200badc();
     self->mUnk_97f0->func_0200e348();
     if (self->mUnk_97fc.mUnk_00_1) {
@@ -272,14 +272,14 @@ void CGameSystem::func_0200dc70() {
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        ((struct Unk0200b91c *) &data_020aa7d4)->func_0200baa8();
+        data_020aa7d4->func_0200baa8();
         data_020aa7d4[1].func_0200baa8();
     }
     v5 = self->mUnk_97f8;
     if (v5 == 0) {
         self->mUnk_97f0->func_0200e370(v5);
         self->mUnk_97f0->func_0200e398();
-        ((struct Unk0200b91c *) &data_020aa7d4)->func_0200ba24(0);
+        data_020aa7d4->func_0200ba24(0);
         data_020aa7d4[1].func_0200ba24(0);
     }
     data_020b617c.func_02021840();
@@ -316,4 +316,3 @@ void func_0200dec4(void) {
         OS_SleepThread(0);
     }
 }
-

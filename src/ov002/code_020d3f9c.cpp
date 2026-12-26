@@ -1534,8 +1534,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                             struct UnkS16x3 *w1;
                             UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
 
-                            ((CActorEffect *) t)->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0,
-                                                                 0, 0, 0, 0));
+                            ((CActorEffect *) t)
+                                ->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                             p->mUnk_5b0[0] = t;
                             p->mUnk_5d0[0] = 1;
                             p->mUnk_5c0[0] = 1;
@@ -1560,8 +1560,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                                 struct UnkS16x3 *w1;
                                 UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
 
-                                ((CActorEffect *) t)->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5,
-                                                                     0, 0, 0, 0, 0, 0));
+                                ((CActorEffect *) t)
+                                    ->func_02051784(1, mUnk_22c4.func_0200e724(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                                 p->mUnk_5b0[i1] = t;
                                 p->mUnk_5d0[i1] = 1;
                                 p->mUnk_5c0[i1] = i1 + 1;

@@ -117,10 +117,9 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = (s32) func_0206a700(v3, (u16) a4,
-                                  (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), 0,
-                                  (const s32 *) a5, 0, 0)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700(
+                        v3, (u16) a4, (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                        0, (const s32 *) a5, 0, 0)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -209,10 +208,9 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 &&
-        (v1 = (s32) func_0206a700(v3, (u16) a4,
-                                  (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                                  (const struct Unk0206a700V *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700(
+                        v3, (u16) a4, (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                        (const struct Unk0206a700V *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
         func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
         v4 = mUnk_70;
         if (v4 > 0) {
@@ -273,7 +271,6 @@ s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
     }
     return v1;
 }
-
 
 s32 func_0200b0dc(void *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
@@ -383,8 +380,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0206a700Y *a2, s32 a3, s32 a4, str
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = mUnk_00->func_0200ad34(a1, v5, v6, a4 - a3, &sp14, mUnk_7c,
-                                    mUnk_80, mUnk_84);
+        v1 = mUnk_00->func_0200ad34(a1, v5, v6, a4 - a3, &sp14, mUnk_7c, mUnk_80, mUnk_84);
         mUnk_6b = 0;
         mUnk_6a = v1;
         v7 = 0;

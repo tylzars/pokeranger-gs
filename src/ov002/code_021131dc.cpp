@@ -303,4 +303,3 @@ u16 CCommuFieldPlayerGauge::func_v3(CFieldContext *a1, u16 a2) {
 u16 CCommuFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
     return 0;
 }
-

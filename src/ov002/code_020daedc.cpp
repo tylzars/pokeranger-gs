@@ -234,4 +234,3 @@ void CFieldActorEffectManage::func_ov002_020db374(UnkStruct_02051784 *a1, s32 a2
     }
     v4[v3] = v4[v3] & ~(1 << v2);
 }
-

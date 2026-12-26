@@ -68,7 +68,7 @@ void UnkStruct_0201e44c::func_0201e56c() {
     struct UnkS32x2 *v1 = mUnk_a70;
     CG2DCell *v2 = &mUnk_1f0[0];
     v3 = 0;
-    gp = (Unk0200b91c *) &data_020aa7d4;
+    gp = data_020aa7d4;
     for (; v3 < 0x10; v3++) {
         v2->func_0200b95c(reg_GX_DISPCNT & 0x300010, gp, v1);
         v1++;

@@ -141,10 +141,7 @@ struct Unkov028_020dae4cY {
 void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
-    func_02010668(
-        (Unk02010668 *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x257c,
-                               -1, 5, 0, 0, 0, 0, 0, 0),
-        0);
+    func_02010668((Unk02010668 *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x257c, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     func_v6();
     func_v5(1, 0);
     func_v9(0x80000, 0x60000);

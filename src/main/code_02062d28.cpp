@@ -291,8 +291,9 @@ void CTutorialManage::func_02063620() {
         (v1)->func_0200eb58();
     }
     for (u32 i = 0; i < 8; i++) {
-        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mUnk_00) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_1c) &&
-            isDone(p->mUnk_2c[i].mUnk_00.mUnk_38) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_54)) {
+        if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mUnk_00) &&
+            isDone(p->mUnk_2c[i].mUnk_00.mUnk_1c) && isDone(p->mUnk_2c[i].mUnk_00.mUnk_38) &&
+            isDone(p->mUnk_2c[i].mUnk_00.mUnk_54)) {
             p->mUnk_42c += p->mUnk_2c[i].mUnk_00.func_0200ac1c(0, 0, p->mUnk_42c, 0);
             p->mUnk_430 += p->mUnk_2c[i].mUnk_00.func_0200aca8(0, 0, p->mUnk_430, 0x20);
             func_0200abe0(&p->mUnk_2c[i]);

@@ -95,8 +95,8 @@ static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 c
     }
 }
 
-s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
-                  struct Unk0200fbccE *a8, s32 a9) {
+s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5,
+                  s32 *a6, s32 *a7, struct Unk0200fbccE *a8, s32 a9) {
     struct Unk0200fbccG *entries = a2->mUnk_1c;
     s32 base = a2->mUnk_18;
     s32 size = 0;
@@ -136,8 +136,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
                     new (cell) CActorG2dCell(data);
                     cell++;
                 }
-                cells =
-                    (struct Unk0200fbccE *) ((u8 *) cells + func_02003094(a1, base + (s32) i));
+                cells = (struct Unk0200fbccE *) ((u8 *) cells + func_02003094(a1, base + (s32) i));
                 a7[i] = n;
                 n++;
             }
@@ -364,8 +363,7 @@ s32 func_0201009c(struct Unk02003040B **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
     s32 v15 = v1->mUnk_20;
     if (v16 < v1->mUnk_0b) {
         do {
-            if ((a4 & v1->mUnk_24->mUnk_00[v16].mUnk_00) != 0 &&
-                (s32) func_0201025c(a0, v15 + v16) != 0) {
+            if ((a4 & v1->mUnk_24->mUnk_00[v16].mUnk_00) != 0 && (s32) func_0201025c(a0, v15 + v16) != 0) {
                 v5 += func_02003094(a0, v15 + v16);
             }
             v16++;
@@ -410,4 +408,3 @@ void Unk0200f478::func_020102e8() {
     data_020ab234.func_0200cbb0(v1);
     mUnk_00 = 0;
 }
-

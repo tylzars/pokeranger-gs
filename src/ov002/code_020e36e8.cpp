@@ -87,4 +87,3 @@ void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldToFreeSkyState::func_v3() {}
-

@@ -387,7 +387,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v8 = (UnkStruct_021100d8 *) (void *) mUnk_237c->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
-            ((CActor *) v8)->func_02010668((Unk02010668 *) v5, 0);
+            v8->func_02010668((Unk02010668 *) v5, 0);
             v8->func_v6();
             v8->func_v5(4, 0);
             v8->mUnk_7f0 = 0;
@@ -395,8 +395,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             v9 = mUnk_2434;
             if (v9 != 0) {
                 v9->func_0204c1fc(0)->mUnk_00 = v7->mUnk_00;
-                mUnk_2434->func_0204c1fc(0)->mUnk_02 =
-                    v7->mUnk_02;
+                mUnk_2434->func_0204c1fc(0)->mUnk_02 = v7->mUnk_02;
                 mUnk_2434->func_0204c1fc(0)->mUnk_04 = 2;
                 mUnk_2434->func_0204c210(1);
             }

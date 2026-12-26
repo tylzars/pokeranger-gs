@@ -12,7 +12,6 @@ struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
 struct Unk0200baf8;
-struct Unk0200bb78Z;
 struct Unk0200bbbcY;
 struct Unk0200beb4;
 struct Unk0206a438;

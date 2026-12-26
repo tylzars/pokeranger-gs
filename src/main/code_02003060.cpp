@@ -30,8 +30,7 @@ void *func_02003060(struct Unk02003040B **a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return (u8 *) v1 +
-           (v1->mUnk_08 + *(s32 *) ((u8 *) v1 + (a1 * func_02003040(a0) + v1->mUnk_04)));
+    return (u8 *) v1 + (v1->mUnk_08 + *(s32 *) ((u8 *) v1 + (a1 * func_02003040(a0) + v1->mUnk_04)));
 }
 
 s32 func_02003094(struct Unk02003040B **a0, s32 a1) {
@@ -319,7 +318,7 @@ s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
 
     if (func_02003228(a1->mUnk_08 - a1->mUnk_0c) < 0x2000) {
         struct UnkS32x3 v1 = {a1->mUnk_00 + (a1->mUnk_08 >> 1), a1->mUnk_04 + (a1->mUnk_0c >> 1),
-                                   a1->mUnk_08 >= a1->mUnk_0c ? a1->mUnk_08 / 2 : a1->mUnk_0c / 2};
+                              a1->mUnk_08 >= a1->mUnk_0c ? a1->mUnk_08 / 2 : a1->mUnk_0c / 2};
 
         return func_02003908(a0, v1, a2, (struct UnkS32x2 *) a3);
     }

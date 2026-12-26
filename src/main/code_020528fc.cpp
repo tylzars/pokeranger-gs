@@ -55,7 +55,6 @@
 extern "C" CActor *_ZN6CActorC1Ev(CActor *self);
 extern "C" void **_ZN6CActorD1Ev(void **self);
 
-
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                          0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 s32 data_020a8360[168] = {
@@ -514,7 +513,8 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
         return;
     }
     if (!mUnk_19c) {
-        mUnk_19c = (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
+        mUnk_19c =
+            (CActor *) __cxa_vec_new(mUnk_18c, 0x1d4, 8, (s32(*)(...)) _ZN6CActorC1Ev, (s32(*)(...)) _ZN6CActorD1Ev);
     }
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     mUnk_20 = v2;
@@ -778,10 +778,8 @@ s32 CPokemonSkill::func_02053fac() {
                     v13 = &mUnk_198[v12];
                     v12++;
                     v13->mUnk_148.mUnk_22 = 0;
-                    v13->mUnk_148.mUnk_24 =
-                        ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_00;
-                    v13->mUnk_148.mUnk_28 =
-                        ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_02;
+                    v13->mUnk_148.mUnk_24 = ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_00;
+                    v13->mUnk_148.mUnk_28 = ((struct UnkS16x2 *) &FX_SinCosTable_)[v13->mUnk_148.mUnk_22 >> 4].mUnk_02;
                 } while (v12 < mUnk_18c);
             }
             v14 = mUnk_184;
@@ -1065,14 +1063,14 @@ void CActorEffectPokemonSkill::func_v24() {
 }
 
 const UnkStruct_0209c49c data_0209c49c = {{{3, 0x201, 3, 0x201},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800},
-                                 {0x1800, 0x6800, 0x9800, 0xe800}}};
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800},
+                                           {0x1800, 0x6800, 0x9800, 0xe800}}};
 
 static inline void SetBits0c(u8 *flags, BOOL set4, BOOL set8) {
     *flags &= ~0xc;
@@ -1983,13 +1981,12 @@ void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
     s32 v4;
     s32 v5;
 
-    v2 = data_020bd2c4.func_020567c0(
-        (s32) ((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
+    v2 = data_020bd2c4.func_020567c0((s32) ((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
     if (v2) {
         v1 = v2->mUnk_12;
         if (v1) {
-            (s32) func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0,
-                                (s32) 0, (s32) 0, (s32) 0);
+            (s32) func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0,
+                                (s32) 0);
         }
     }
     v3 = v2->mUnk_0e;

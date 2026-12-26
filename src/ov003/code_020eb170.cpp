@@ -380,13 +380,13 @@ s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
         return 0;
     }
     for (v4 = 0; v4 < 8; v4++) {
-        ((CActor *) &mUnk_14[v4])->func_02010668((Unk02010668 *) v3, 0);
+        mUnk_14[v4].func_02010668((Unk02010668 *) v3, 0);
         mUnk_14[v4].mUnk_128 = 1;
         mUnk_14[v4].mUnk_130 = 0x841;
     }
     v7 = mUnk_ec4;
     if (v7) {
-        ((CActor *) v7)->func_02010668((Unk02010668 *) v2, 0);
+        v7->func_02010668((Unk02010668 *) v2, 0);
         v8 = mUnk_ec4;
         v8->func_v5(1, 0);
         mUnk_ec4->mUnk_12c = -0x100;

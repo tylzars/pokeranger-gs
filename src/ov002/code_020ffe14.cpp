@@ -535,7 +535,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     if (v1 == 0) {
         return;
     }
-    ((CActor *) &mUnk_5e0)->func_02010668((Unk02010668 *) v1, 0);
+    mUnk_5e0.func_02010668((Unk02010668 *) v1, 0);
     v2 = &mUnk_5e0;
     v2->func_v5(1, 0);
 }
@@ -574,7 +574,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     if (v5 == 0) {
         return;
     }
-    ((CActor *) &mUnk_5e0)->func_02010668((Unk02010668 *) v5, 0);
+    mUnk_5e0.func_02010668((Unk02010668 *) v5, 0);
     v6 = &mUnk_5e0;
     v6->func_v5(1, 0);
 }

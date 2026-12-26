@@ -8,4 +8,3 @@
 #include "main/code_0205c43c.h"
 
 struct Unk020d6408G;
-

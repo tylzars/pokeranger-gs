@@ -688,8 +688,8 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
     } else if (!mUnk_29c[v1]) {
         if (mUnk_08.func_ov002_020f62f8() == 1) {
             v3 = (s32) mUnk_08.mUnk_24;
-            v4 = (CFieldPokemon *) ((CActorManage *) (((u8 *) &data_ov002_02126138)))->func_02012934((CActor *) v2, 1);
-            ((CActor *) v4)->func_02010668((Unk02010668 *) v3, v2);
+            v4 = (CFieldPokemon *) data_ov002_02126138.func_02012934((CActor *) v2, 1);
+            v4->func_02010668((Unk02010668 *) v3, v2);
             v4->mUnk_08 = v1 | 0x40000000;
             v4->func_02010a04(0, 0);
             v4->func_v6();
@@ -1468,7 +1468,7 @@ void CFieldTargetClearState::func_ov002_020de528() {
     v3 = (s32) v1->func_02024c78(0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (CActor *) ((UnkStruct_02029a00 *) &v1->mUnk_4e8)->func_0202a30c();
+        v6 = (CActor *) v1->mUnk_4e8.func_0202a30c();
         (v6)->func_02010668((Unk02010668 *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
