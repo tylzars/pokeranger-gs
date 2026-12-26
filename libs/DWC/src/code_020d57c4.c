@@ -2,16 +2,14 @@
 #include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
 #include "code_020d57c4.h"
+#include "code_02084f80.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_02085794.h"
 
-struct Unkov027_020d57c4_2 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-};
-
-void func_ov027_020d57c4(struct Unkov027_020d57c4_2 *a0) {
+void func_ov027_020d57c4(struct WirelessMessage *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_02;
+    v1 = a0->mResultCode;
     if (v1 != 0) {
         func_ov027_020d5758(v1);
         func_ov027_020d5740(9);
@@ -23,55 +21,10 @@ void func_ov027_020d57c4(struct Unkov027_020d57c4_2 *a0) {
     func_ov027_020d5740(9);
 }
 
-struct Unk02084f80 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x196];
-    /* 198 */ s32 mUnk_198;
-};
-
-struct Unkov004_02291f80_8 {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u8 mUnk_06[1];
-};
-
-struct Unkov004_022afdecB_9 {
-    /* 00 */ struct UsbScanEntry *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-};
-
-struct Unkov004_02291ae4_9 {
-    /* 00 */ struct Unkov004_022afdecB_9 mUnk_00;
-};
-
-struct Unk02078118_9 {
-    /* 000 */ u8 pad_00[0x300];
-    /* 300 */ struct Unkov004_02291f80_8 mUnk_300;
-    /* 307 */ u8 pad_307[0x69];
-    /* 370 */ s32 (*mUnk_370)();
-    /* 374 */ struct Unkov004_02291ae4_9 mUnk_374;
-    /* 384 */ u8 pad_384[0x4];
-    /* 388 */ u8 mUnk_388[0x9];
-    /* 391 */ u8 mUnk_391;
-    /* 392 */ u8 pad_392[0x2];
-    /* 394 */ u8 mUnk_394[0x24];
-    /* 3b8 */ u16 mUnk_3b8;
-    /* 3ba */ u8 pad_3ba[0x7ce];
-    /* b88 */ s64 mUnk_b88;
-    /* b90 */ s32 mUnk_b90;
-    /* b94 */ u8 mUnk_b94;
-    /* b95 */ u8 mUnk_b95;
-    /* b96 */ u8 pad_b96[0x2];
-};
-
-struct Unk02084f80 *WMi_GetStatusAddress();
-struct Unk02078118_9 *DC_InvalidateRange();
-s32 DC_FlushRange();
 s32 WM_StartParent();
 
 s32 func_ov027_020d57fc(void) {
-    struct Unk02084f80 *v1;
+    WMStatus *v1;
     s32 v2;
 
     if ((u32) (data_ov027_020eacb4.mWork->mSysState - 4) <= 2) {

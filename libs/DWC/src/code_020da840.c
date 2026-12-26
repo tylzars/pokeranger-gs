@@ -1,4 +1,6 @@
 #include "types.h"
+#include "code_020858dc.h"
+#include "ov027/code_020d8a60.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02085adc.h"
 #include "code_02085d68.h"
@@ -18,11 +20,6 @@
 
 struct Unkov027_020da5a8;
 struct Unkov027_020da5a8 *GetBeaconBuffer(void);
-
-struct Unkov027_020da6d8_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 struct Unk020da840C {
     struct LinkHeader mUnk_00;
@@ -91,126 +88,8 @@ void NopLinkScanResult(void) {}
 
 void NopLinkParentEvent(void) {}
 
-struct Unk02086830_3 {
-    /* 000 */ u8 pad_00[0x1f];
-    /* 01f */ u8 mUnk_1f[0x7ef];
-    /* 80e */ u16 mUnk_80e;
-    /* 810 */ u8 pad_810[0x6];
-    /* 816 */ u16 mUnk_816;
-    /* 818 */ u8 pad_818[0x4];
-    /* 81c */ u16 mUnk_81c;
-};
-
-struct Unk0208a800G_3 {
-    /* 00 */ u8 pad_00[0x10];
-};
-
-struct Unk0208a800F {
-    /* 00 */ struct Unk0208a800G_3 mUnk_00;
-};
-
-struct Unk0208a800C_3 {
-    /* 000 */ u8 mUnk_00[0xca];
-    /* 0ca */ u8 mUnk_ca;
-    /* 0cb */ u8 mUnk_cb;
-    /* 0cc */ u8 mUnk_cc;
-    /* 0cd */ u8 mUnk_cd;
-    /* 0ce */ u8 mUnk_ce;
-    /* 0cf */ u8 mUnk_cf;
-    /* 0d0 */ u8 pad_d0[0x26];
-    /* 0f6 */ u16 mUnk_f6;
-    /* 0f8 */ struct Unk0208a800F mUnk_f8;
-    /* 108 */ u8 pad_108[0x78];
-};
-
-struct Unk0208a800B_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov027_020eaa60_3 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ u16 mUnk_04;
-    /* 0006 */ u8 pad_06[0x2];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u16 mUnk_0c;
-    /* 000e */ u16 mUnk_0e;
-    /* 0010 */ u16 mUnk_10;
-    /* 0012 */ u16 mUnk_12;
-    /* 0014 */ u16 mUnk_14;
-    /* 0016 */ u16 mUnk_16;
-    /* 0018 */ u16 mUnk_18;
-    /* 001a */ u8 pad_1a[0x18];
-    /* 0032 */ u16 mUnk_32;
-    /* 0034 */ u16 mUnk_34;
-    /* 0036 */ u16 mUnk_36;
-    /* 0038 */ u8 pad_38[0x8];
-    /* 0040 */ s32 mUnk_40;
-    /* 0044 */ s32 mUnk_44;
-    /* 0048 */ s32 mUnk_48;
-    /* 004c */ s32 (*mUnk_4c)();
-    /* 0050 */ u16 mUnk_50;
-    /* 0052 */ u16 mUnk_52;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 mUnk_58;
-    /* 005c */ u16 mUnk_5c;
-    /* 005e */ u16 mUnk_5e;
-    /* 0060 */ u16 mUnk_60;
-    /* 0062 */ u8 pad_62[0x3de];
-    /* 0440 */ struct Unk0208a800B_2 mUnk_440;
-    /* 0441 */ u8 pad_441[0xbf];
-    /* 0500 */ u16 mUnk_500;
-    /* 0502 */ u16 mUnk_502;
-    /* 0504 */ struct Unk0208b094B *mUnk_504;
-    /* 0508 */ s32 (*mUnk_508)();
-    /* 050c */ u8 mUnk_50c;
-    /* 050d */ u8 mUnk_50d;
-    /* 050e */ u8 pad_50e[0xa];
-    /* 0518 */ u16 mUnk_518;
-    /* 051a */ u16 mUnk_51a;
-    /* 051c */ s32 (*mUnk_51c)();
-    /* 0520 */ u16 *mUnk_520;
-    /* 0524 */ u16 mUnk_524;
-    /* 0526 */ u16 mUnk_526;
-    /* 0528 */ u16 mUnk_528;
-    /* 052a */ u16 mUnk_52a;
-    /* 052c */ u16 mUnk_52c;
-    /* 052e */ u8 pad_52e[0x2];
-    /* 0530 */ u16 mUnk_530;
-    /* 0532 */ u8 pad_532[0x6];
-    /* 0538 */ u16 mUnk_538;
-    /* 053a */ u8 pad_53a[0xe];
-    /* 0548 */ u16 mUnk_548;
-    /* 054a */ u8 pad_54a[0x96];
-    /* 05e0 */ u16 mUnk_5e0;
-    /* 05e2 */ u16 mUnk_5e2;
-    /* 05e4 */ s32 mUnk_5e4;
-    /* 05e8 */ s32 mUnk_5e8;
-    /* 05ec */ s32 mUnk_5ec;
-    /* 05f0 */ u8 pad_5f0[0x10];
-    /* 0600 */ struct Unk0208a800C_3 mUnk_600;
-    /* 0780 */ u8 pad_780[0x800];
-    /* 0f80 */ u8 mUnk_f80[0xe0];
-    /* 1060 */ u8 mUnk_1060[0x240];
-    /* 12a0 */ s32 mUnk_12a0;
-    /* 12a4 */ s32 mUnk_12a4;
-    /* 12a8 */ u8 pad_12a8[0x100];
-    /* 13a8 */ s32 mUnk_13a8;
-    /* 13ac */ s32 (*mUnk_13ac)();
-    /* 13b0 */ s32 mUnk_13b0;
-    /* 13b4 */ u8 pad_13b4[0xc];
-    /* 13c0 */ u8 mUnk_13c0[0x20];
-    /* 13e0 */ u8 mUnk_13e0[0xa20];
-    /* 1e00 */ struct Unk02086830_3 mUnk_1e00;
-    /* 261e */ u8 pad_261e[0x2];
-};
-
-struct Unkov027_020daba4Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u8 mUnk_10;
-};
-
-struct Unkov027_020eaa60_3 *_Z22GetLinkParentParameterv();
-struct Unkov027_020daba4Z *GetChildTable();
+ParentParameter *_Z22GetLinkParentParameterv();
+struct Unkov027_020d8b60Z *GetChildTable();
 s32 GetBeaconGameInfoSize();
 s32 WM_SetParentParameter();
 s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8();
@@ -260,14 +139,14 @@ s32 _Z25RequestLinkMeasureChanneli(s32 a0) {
 }
 
 s32 RequestLinkSetParentParameter(void) {
-    struct Unkov027_020eaa60_3 *v1;
-    struct Unkov027_020da6d8_2 *v2;
+    ParentParameter *v1;
+    struct UserGameInfo *v2;
 
     v1 = _Z22GetLinkParentParameterv();
-    v2 = GetBeaconTags();
-    v1->mUnk_32 = GetChildTable()->mUnk_10;
-    v1->mUnk_00 = v2;
-    v1->mUnk_04 = GetBeaconGameInfoSize();
+    v2 = (struct UserGameInfo *) GetBeaconTags();
+    v1->mChannel = GetChildTable()->mUnk_10;
+    v1->mUserGameInfo = v2;
+    v1->mUserGameInfoLength = GetBeaconGameInfoSize();
     if (WM_SetParentParameter(_Z27LinkParentParameterCallbackP17Unkov027_020d8cc8, v1) == 2) {
         return 1;
     }
@@ -307,14 +186,6 @@ s32 RequestLinkEndScan(void) {
     return 0;
 }
 
-struct Unkov027_020da5a8_3 {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x8];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u32 mUnk_54;
-};
-
 s32 GetConnectSsid();
 s32 _Z19ConnectLinkCallbackP17Unkov027_020d93cc();
 
@@ -323,7 +194,7 @@ s32 RequestLinkConnect(void) {
 
     v1 = GetConnectSsid();
     if (WM_StartConnectEx((WirelessMessageCallback) _Z19ConnectLinkCallbackP17Unkov027_020d93cc,
-                                (u16 *) (struct Unkov027_020da5a8_3 *) GetBeaconBuffer(), (void *) v1, (BOOL) 1,
+                                (u16 *) GetBeaconBuffer(), (void *) v1, (BOOL) 1,
                                 0) == 2) {
         return 1;
     }
@@ -359,7 +230,7 @@ s32 RequestLinkStartMP(void) {
         _Z12NopLinkErrori();
         return 0;
     }
-    v1 = ((struct Unkov027_020eaa60_3 * (*) ()) _Z22GetLinkParentParameterv)()->mUnk_16 == 0;
+    v1 = _Z22GetLinkParentParameterv()->mCsFlag == 0;
     v2 = GetRecvBuffer();
     v3 = GetRecvBufferSize();
     v4 = GetSendBuffer();
