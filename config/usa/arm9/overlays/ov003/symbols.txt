@@ -2370,9 +2370,9 @@ _ZTI22CSkyCaptureBeforeState kind:data(any) addr:0x0211ceb4 weak
 _ZTV22CSkyCaptureBeforeState kind:data(any) addr:0x0211ced4
 data_ov003_0211cedc kind:data(any) addr:0x0211cedc
 data_ov003_0211cf08 kind:data(any) addr:0x0211cf08
-@6764 kind:data(any) addr:0x0211cf2c local
-@6765 kind:data(any) addr:0x0211cf38 local
-@6766 kind:data(any) addr:0x0211cf3c local
+@7879 kind:data(any) addr:0x0211cf2c local
+@7880 kind:data(any) addr:0x0211cf38 local
+@7881 kind:data(any) addr:0x0211cf3c local
 _ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40 weak
 _ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c weak
 _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
@@ -2653,7 +2653,7 @@ data_ov003_02123158 kind:bss addr:0x02123158
 @6972 kind:bss addr:0x02125528 local
 data_ov003_02125534 kind:bss addr:0x02125534
 data_ov003_02125564 kind:bss addr:0x02125564
-@6560 kind:bss addr:0x021255c0 local
+@7323 kind:bss addr:0x021255c0 local
 data_ov003_021255cc kind:bss addr:0x021255cc
 @6734 kind:bss addr:0x0212584c local
 data_ov003_02125858 kind:bss addr:0x02125858
