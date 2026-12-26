@@ -429,11 +429,6 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
 
 struct UnkS32x2 data_ov027_020eacbc;
 
-extern u16 data_ov027_020ea9e8[];
-
-u8 data_ov027_020ea9f4[12] = {0x82, 0xa9, 0x82, 0xab, 0x82, 0xad, 0x82, 0xaf, 0x82, 0xb1, 0, 0};
-u8 data_ov027_020eaa00[25] = "chapter_archive_%02d.fsa";
-
 void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
     s32 v1;
     s32 i;
@@ -454,7 +449,8 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             }
             MIi_CpuClear16(0, mUnk_30, 4);
             v2 = 0x457;
-            v3 = data_ov027_020ea9e8;
+            // the first five kana, a i u e o
+            v3 = (const u16 *) "\x82\xa0\x82\xa2\x82\xa4\x82\xa6\x82\xa8";
             for (i = 0; v3[i] != 0; i++) {
                 mUnk_30->mUnk_00[i] = v3[i];
             }
@@ -616,7 +612,6 @@ struct Unkov027_020d7534V {
 
 extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
 const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
-extern u8 data_ov027_020ea9f4[];
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
     u16 digits[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -624,7 +619,8 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7534() {
     u32 high;
     s32 i;
 
-    u8 *name = data_ov027_020ea9f4;
+    // the kana ka ki ku ke ko
+    u8 *name = (u8 *) "\x82\xa9\x82\xab\x82\xad\x82\xaf\x82\xb1";
     func_ov027_020d7658(0x458, (s32 *) &low, (s32 *) &high);
     for (i = 3; i >= 0; i--) {
         digits[i] = low % 10 + 0xa2;
@@ -724,7 +720,6 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
     }
 }
 
-extern u8 data_ov027_020eaa00[];
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
     const char *chapter = func_ov027_020d0c50();
@@ -741,7 +736,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
         case 4:
             mUnk_158 = -1;
             for (i = 0; i < 0xc; i++) {
-                OS_SPrintf(name, (const char *) data_ov027_020eaa00, i + 1);
+                OS_SPrintf(name, "chapter_archive_%02d.fsa", i + 1);
                 if (strcmp(name, chapter) == 0) {
                     mUnk_158 = i;
                     break;

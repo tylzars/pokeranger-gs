@@ -79,9 +79,14 @@ src/main/code_02001de8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02001efc.cpp:
-    .text       start:0x02001efc end:0x02003060
+    .text       start:0x02001efc end:0x02002ea8
     .data       start:0x020a1e44 end:0x020a1ed4
-    .bss        start:0x020aa2d4 end:0x020aa6e0
+    .bss        start:0x020aa2d4 end:0x020aa2d8
+
+// provisional: file name and boundaries
+src/main/code_02002ea8.cpp:
+    .text       start:0x02002ea8 end:0x02003060
+    .bss        start:0x020aa2e0 end:0x020aa6e0
 
 // provisional: file name and boundaries
 src/main/code_02003060.cpp:

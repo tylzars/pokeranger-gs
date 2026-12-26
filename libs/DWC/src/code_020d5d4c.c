@@ -12,7 +12,7 @@ s32 func_ov027_020d6068(s32 a0);
 s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {
     struct Unkov027_020d63ec *v1;
 
-    v1 = data_ov027_020eacb4;
+    v1 = data_ov027_020eacb4.mWork;
     DC_FlushRange(v1->mUnk_f60, v1->mUnk_1324);
     return WM_SetMPDataToPortEx((WirelessMessageCallback) func_ov027_020d5dcc, a3, a0, a1, 0xffff, a2, 2) == 2;
 }
@@ -40,17 +40,17 @@ void func_ov027_020d5e0c(struct WirelessMessage *a0) {
         func_ov027_020d5758(a0->mResultCode);
         return;
     }
-    if (data_ov027_020eacb4->mUnk_1338 == 0 || a0->mState == 0x19) {
+    if (data_ov027_020eacb4.mWork->mUnk_1338 == 0 || a0->mState == 0x19) {
         return;
     }
     if (a0->mState == 0x15) {
-        data_ov027_020eacb4->mUnk_1338(a0->mAid, a0->mData, a0->mLength);
+        data_ov027_020eacb4.mWork->mUnk_1338(a0->mAid, a0->mData, a0->mLength);
         return;
     }
     if (a0->mState != 9) {
         return;
     }
-    data_ov027_020eacb4->mUnk_1338(a0->mAid, 0, 0);
+    data_ov027_020eacb4.mWork->mUnk_1338(a0->mAid, 0, 0);
 }
 
 void func_ov027_020d5e84(struct WirelessMessage *a0) {
@@ -63,22 +63,22 @@ void func_ov027_020d5e84(struct WirelessMessage *a0) {
 }
 
 void func_ov027_020d5eb8(s32 a0) {
-    data_ov027_020eacb4->mUnk_f20.mGgid = a0;
+    data_ov027_020eacb4.mWork->mUnk_f20.mGgid = a0;
 }
 
 void func_ov027_020d5ecc(void *a0, s32 a1) {
-    data_ov027_020eacb4->mUnk_f20.mUserGameInfo = a0;
-    data_ov027_020eacb4->mUnk_f20.mUserGameInfoLength = a1;
+    data_ov027_020eacb4.mWork->mUnk_f20.mUserGameInfo = a0;
+    data_ov027_020eacb4.mWork->mUnk_f20.mUserGameInfoLength = a1;
 }
 
 s32 func_ov027_020d5eec(void) {
-    return data_ov027_020eacb4->mUnk_134a;
+    return data_ov027_020eacb4.mWork->mUnk_134a;
 }
 
 s32 func_ov027_020d5f04(void) {
     u16 v1 = 0;
     u16 i;
-    u16 v3 = data_ov027_020eacb4->mUnk_134a;
+    u16 v3 = data_ov027_020eacb4.mWork->mUnk_134a;
 
     for (i = 0; i < 0x10; i++) {
         if ((v3 & 1) != 0) {
@@ -90,11 +90,11 @@ s32 func_ov027_020d5f04(void) {
 }
 
 s32 func_ov027_020d5f50(void) {
-    return data_ov027_020eacb4->mUnk_1330;
+    return data_ov027_020eacb4.mWork->mUnk_1330;
 }
 
 s32 func_ov027_020d5f68(void) {
-    return data_ov027_020eacb4->mUnk_134c;
+    return data_ov027_020eacb4.mWork->mUnk_134c;
 }
 
 s32 func_ov027_020d5f80(void) {
@@ -105,10 +105,10 @@ s32 func_ov027_020d5f80(void) {
     OS_GetMacAddress(b0);
     v3 = SYSTEM_WORK_PTR->mVblankCount;
     v3 = b0[0] + v3 + b0[1] + b0[2];
-    data_ov027_020eacb4->mUnk_1354 = v3;
-    data_ov027_020eacb4->mUnk_1354 = data_ov027_020eacb4->mUnk_1354 * 0x10dcd + 0x3039;
-    data_ov027_020eacb4->mUnk_1358 = 0;
-    data_ov027_020eacb4->mUnk_135a = 0x65;
+    data_ov027_020eacb4.mWork->mUnk_1354 = v3;
+    data_ov027_020eacb4.mWork->mUnk_1354 = data_ov027_020eacb4.mWork->mUnk_1354 * 0x10dcd + 0x3039;
+    data_ov027_020eacb4.mWork->mUnk_1358 = 0;
+    data_ov027_020eacb4.mWork->mUnk_135a = 0x65;
     func_ov027_020d5740(3);
     v2 = func_ov027_020d6068(1);
     if (v2 == 0x18) {

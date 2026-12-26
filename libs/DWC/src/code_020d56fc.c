@@ -14,14 +14,14 @@ s32 func_ov027_020d5738(void) {
 }
 
 s32 func_ov027_020d5740(s32 a0) {
-    data_ov027_020eacb4->mUnk_1330 = a0;
+    data_ov027_020eacb4.mWork->mUnk_1330 = a0;
     return a0;
 }
 
 s32 func_ov027_020d5758(s32 a0) {
     struct Unkov027_020d63ec *v1;
 
-    v1 = data_ov027_020eacb4;
+    v1 = data_ov027_020eacb4.mWork;
     if ((u32) (v1->mUnk_1330 - 9) > 1) {
         v1->mUnk_134c = a0;
     }
@@ -32,7 +32,7 @@ s32 func_ov027_020d577c(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = WM_SetParentParameter((void (*)(struct WirelessMessage *)) func_ov027_020d57c4, &data_ov027_020eacb4->mUnk_f20);
+    v1 = WM_SetParentParameter((void (*)(struct WirelessMessage *)) func_ov027_020d57c4, &data_ov027_020eacb4.mWork->mUnk_f20);
     if (v1 == 2) {
         return 1;
     }
@@ -41,4 +41,4 @@ s32 func_ov027_020d577c(void) {
     return 0;
 }
 
-struct Unkov027_020d63ec *data_ov027_020eacb4;
+struct Unkov027_020eacb4 data_ov027_020eacb4;

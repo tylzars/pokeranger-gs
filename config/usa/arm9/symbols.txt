@@ -5049,7 +5049,7 @@ data_020a1f14 kind:data(any) addr:0x020a1f14
 data_020a1f24 kind:data(any) addr:0x020a1f24
 data_020a1f48 kind:data(any) addr:0x020a1f48
 data_020a1f70 kind:data(any) addr:0x020a1f70
-@2176 kind:data(byte[7]) addr:0x020a1f98 local
+@2176 kind:data(byte[9]) addr:0x020a1f98 local
 _ZTS7CBackup kind:data(byte[9]) addr:0x020a1fa4
 _ZTI7CBackup kind:data(any) addr:0x020a1fb0
 _ZTV7CBackup kind:data(any) addr:0x020a1fbc
@@ -5816,7 +5816,7 @@ gGameData kind:bss(size=0x128) addr:0x020aa19c
 gEventFlags kind:bss addr:0x020aa2c4
 @1831 kind:bss(size=0xc) addr:0x020aa2c8 local
 data_020aa2d4 kind:bss(size=0x4) addr:0x020aa2d4
-data_020aa2e0 kind:bss addr:0x020aa2e0
+data_020aa2e0 kind:bss(size=0x400) addr:0x020aa2e0
 gBackupIdentified kind:bss addr:0x020aa6e0
 data_020aa6e4 kind:bss addr:0x020aa6e4
 data_020aa6e8 kind:bss(size=0x4) addr:0x020aa6e8

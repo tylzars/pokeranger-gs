@@ -85,7 +85,7 @@ s32 func_ov027_020d57fc(void) {
     struct Unk02084f80 *v1;
     s32 v2;
 
-    if ((u32) (data_ov027_020eacb4->mUnk_1330 - 4) <= 2) {
+    if ((u32) (data_ov027_020eacb4.mWork->mUnk_1330 - 4) <= 2) {
         return 1;
     }
     v1 = WMi_GetStatusAddress();
@@ -97,7 +97,7 @@ s32 func_ov027_020d57fc(void) {
         func_ov027_020d5758(v2);
         return 0;
     }
-    data_ov027_020eacb4->mUnk_1348 = 0;
-    data_ov027_020eacb4->mUnk_134a = 1;
+    data_ov027_020eacb4.mWork->mUnk_1348 = 0;
+    data_ov027_020eacb4.mWork->mUnk_134a = 1;
     return 1;
 }

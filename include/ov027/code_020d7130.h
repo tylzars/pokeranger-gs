@@ -39,7 +39,6 @@ struct Unkov027_020d7db4 {
     /* c */ u8 mUnk_0c;
 };
 
-extern u16 data_ov027_020ea9e8[];
 extern struct UnkS32x2 data_ov027_020eacbc;
 
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2);

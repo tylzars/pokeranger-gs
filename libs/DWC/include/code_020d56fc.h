@@ -40,6 +40,11 @@ struct Unkov027_020d63ec {
     /* 1362 */ u8 pad_1362[0x2];
 };
 
+struct Unkov027_020eacb4 {
+    /* 0 */ struct Unkov027_020d63ec *mWork;
+    /* 4 */ s32 mUnk_4;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,7 +62,7 @@ s32 func_ov027_020d577c(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d63ec *data_ov027_020eacb4;
+extern struct Unkov027_020eacb4 data_ov027_020eacb4;
 #ifdef __cplusplus
 }
 #endif

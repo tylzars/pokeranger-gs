@@ -377,14 +377,10 @@ libs/DWC/src/code_020d6668.c:
     .text       start:0x020d6668 end:0x020d68c0
 
 // provisional: file name and boundaries
-src/ov027/data_020ea9e8.cpp:
-    .data       start:0x020ea9e8 end:0x020ea9f4
-
-// provisional: file name and boundaries
 src/ov027/code_020d68c0.cpp:
     .text       start:0x020d68c0 end:0x020d7df8
     .rodata     start:0x020e9fcc end:0x020e9fd8
-    .data       start:0x020ea9f4 end:0x020eaa1c
+    .data       start:0x020ea9e8 end:0x020eaa1c
     .bss        start:0x020eacbc end:0x020eacc4
 
 // provisional: file name and boundaries

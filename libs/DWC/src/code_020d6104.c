@@ -18,12 +18,12 @@ void func_ov027_020d6104(struct WirelessMessage *a0) {
     }
     v2 = a0->mBusyRatio;
     v1 = a0->mReplyState;
-    p = &data_ov027_020eacb4->mUnk_135a;
-    if (data_ov027_020eacb4->mUnk_135a > v2) {
+    p = &data_ov027_020eacb4.mWork->mUnk_135a;
+    if (data_ov027_020eacb4.mWork->mUnk_135a > v2) {
         *p = v2;
-        data_ov027_020eacb4->mUnk_135c = 1 << (v1 - 1);
-    } else if (data_ov027_020eacb4->mUnk_135a == v2) {
-        data_ov027_020eacb4->mUnk_135c = data_ov027_020eacb4->mUnk_135c | (1 << (v1 - 1));
+        data_ov027_020eacb4.mWork->mUnk_135c = 1 << (v1 - 1);
+    } else if (data_ov027_020eacb4.mWork->mUnk_135a == v2) {
+        data_ov027_020eacb4.mWork->mUnk_135c = data_ov027_020eacb4.mWork->mUnk_135c | (1 << (v1 - 1));
     }
     v7 = func_ov027_020d6068((u16) (v1 + 1));
     if (v7 == 0x18) {

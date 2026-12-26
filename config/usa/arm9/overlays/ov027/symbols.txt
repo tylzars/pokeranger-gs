@@ -769,9 +769,9 @@ data_ov027_020ea9d0 kind:data(byte[6]) addr:0x020ea9d0
 data_ov027_020ea9d8 kind:data(byte[6]) addr:0x020ea9d8
 data_ov027_020ea9e0 kind:data(byte[2]) addr:0x020ea9e0
 @227 kind:data(byte[3]) addr:0x020ea9e4 local
-data_ov027_020ea9e8 kind:data(any) addr:0x020ea9e8
-data_ov027_020ea9f4 kind:data(any) addr:0x020ea9f4
-data_ov027_020eaa00 kind:data(byte[25]) addr:0x020eaa00
+@4609 kind:data(byte[11]) addr:0x020ea9e8 local
+@4638 kind:data(byte[11]) addr:0x020ea9f4 local
+@4691 kind:data(byte[25]) addr:0x020eaa00 local
 data_ov027_020eaa1c kind:data(any) addr:0x020eaa1c
 data_ov027_020eaa34 kind:data(any) addr:0x020eaa34
 gLinkParentParameter kind:data(any) addr:0x020eaa60
@@ -810,7 +810,7 @@ data_ov027_020eaca0 kind:bss(size=0x4) addr:0x020eaca0
 data_ov027_020eaca4 kind:bss(size=0x4) addr:0x020eaca4
 data_ov027_020eaca8 kind:bss(size=0x8) addr:0x020eaca8
 data_ov027_020eacb0 kind:bss(size=0x4) addr:0x020eacb0
-data_ov027_020eacb4 kind:bss(size=0x4) addr:0x020eacb4
+data_ov027_020eacb4 kind:bss(size=0x8) addr:0x020eacb4
 data_ov027_020eacbc kind:bss(size=0x8) addr:0x020eacbc
 data_ov027_020eacc4 kind:bss(size=0x4) addr:0x020eacc4
 data_ov027_020eacc8 kind:bss addr:0x020eacc8

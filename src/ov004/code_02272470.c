@@ -142,6 +142,12 @@ void DWCi_Netcheck_Thread(void *a0) {
     void (*v5)(char *, void *, s32) = data_ov004_022ef388.mNetcheck->mParam.mFree;
     u32 v6 = 0;
     u32 v7 = 40000;
+    char *body302Tag = "ALLOC DWCnetcheck->body_302";
+    char *urlTag = "ALLOC url";
+    char *dataTag = "ALLOC data_len";
+    char *waitTag = "ALLOC wait_len";
+    char *wayportTag = "ALLOC DWCnetcheck->body_wayport";
+    char *resultLabel = "httpresult";
     char *v1;
     char *v3;
     s32 v11;
@@ -187,7 +193,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             DWCi_Netcheck_SetError(2);
             break;
         }
-        v8 = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, "httpresult"));
+        v8 = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, resultLabel));
         if (gLibErrorCode == 0x22) {
             DWCi_Netcheck_SetError(2);
             break;
@@ -253,7 +259,7 @@ void DWCi_Netcheck_Thread(void *a0) {
                         DWCi_Netcheck_SetError(2);
                         goto end;
                     }
-                    data_ov004_022ef388.mNetcheck->mBody302 = (char *) v4("ALLOC DWCnetcheck->body_302", strlen(s) + 1);
+                    data_ov004_022ef388.mNetcheck->mBody302 = (char *) v4(body302Tag, strlen(s) + 1);
                     if (data_ov004_022ef388.mNetcheck->mBody302 == NULL) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(4);
@@ -361,7 +367,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             DWCi_Netcheck_SetError(2);
             break;
         }
-        v8 = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, "httpresult"));
+        v8 = StrtolBase10(DWC_Http_GetResult(data_ov004_022ef388.mHttp, resultLabel));
         if (gLibErrorCode == 0x22) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(2);
@@ -411,20 +417,20 @@ void DWCi_Netcheck_Thread(void *a0) {
             break;
         }
         v11 = DWC_Http_GetBase64DecodedResult(data_ov004_022ef388.mHttp, "wait", 0, 0);
-        v1 = (char *) v4("ALLOC url", v9 + 1);
+        v1 = (char *) v4(urlTag, v9 + 1);
         if (v1 == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
-        v2 = (char *) v4("ALLOC data_len", v10 + 1);
+        v2 = (char *) v4(dataTag, v10 + 1);
         if (v2 == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);
             break;
         }
         if (v11 > 0) {
-            v3 = (char *) v4("ALLOC wait_len", v11 + 1);
+            v3 = (char *) v4(waitTag, v11 + 1);
             if (v3 == NULL) {
                 ReleaseHttp(data_ov004_022ef388.mHttp);
                 DWCi_Netcheck_SetError(4);
@@ -506,7 +512,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             DWCi_Netcheck_SetError(2);
             break;
         }
-        data_ov004_022ef388.mNetcheck->mBodyWayport = (char *) v4("ALLOC DWCnetcheck->body_wayport", strlen(s2) + 1);
+        data_ov004_022ef388.mNetcheck->mBodyWayport = (char *) v4(wayportTag, strlen(s2) + 1);
         if (data_ov004_022ef388.mNetcheck->mBodyWayport == NULL) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(4);
