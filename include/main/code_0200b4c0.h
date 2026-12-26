@@ -12,13 +12,9 @@ struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
 struct Unk0200baf8;
-struct Unk0200bb78Y;
 struct Unk0200bb78Z;
 struct Unk0200bbbcY;
-struct Unk0200bbbcZ;
 struct Unk0200beb4;
-struct Unk0200bff4Z;
-struct Unk0200c0a4Z;
 struct Unk0206a438;
 struct Unk0206a478;
 struct Unk0206a524;
@@ -88,25 +84,19 @@ struct Unk0200baf8 {
     /* 414 */ s32 mUnk_414;
 };
 
-struct Unk0200bb78Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct Unk0200beb4 {
+    void func_0200beb4(void *a1, s32 a2, s32 a3);
+    /* 0 */ u8 pad_00[0xc];
+    /* c */ s32 mUnk_0c;
 };
 
-struct Unk0200bb78Z {
-    void func_0200bb78(struct Unk0200bb78Y *a1, s32 a2);
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+struct Unk020aa7d4 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u8 pad_06[0x2];
 };
+
+struct UnkStruct_0200c704;
 
 struct Unk0200bbbcY {
     /* 0 */ u16 mUnk_00;
@@ -118,56 +108,11 @@ struct Unk0200bbbcY {
     /* 14 */ u8 *mUnk_14;
 };
 
-struct Unk0200bbbcZ {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unk0200beb4 {
-    void func_0200beb4(void *a1, s32 a2, s32 a3);
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk0200bff4Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unk0200c0a4Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020aa7d4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
-};
-
-struct UnkStruct_0200c704;
-
 class CTextureBase {
 public:
     CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
     virtual ~CTextureBase();
+    void func_0200bb78(struct Unk0200bbbcY *a1, s32 a2);
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v3() {
         return mUnk_14;
@@ -234,5 +179,5 @@ s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
 void func_0200bb50(void);
-void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2);
-void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2);
+void func_0200bbbc(class CTexture *a0, struct Unk0200bbbcY *a1, s32 a2);
+void func_0200bd90(class CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2);

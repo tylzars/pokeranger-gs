@@ -44,8 +44,8 @@ const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00E *v4;
-    struct Unk02029a00E *v5;
+    struct Unk02029a00Tex *v4;
+    struct Unk02029a00Tex *v5;
     CTexture *v6;
 
     v1 = 1;
@@ -58,10 +58,10 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
             v5 = &v4[v2];
             v6 = ::new CTexture;
             v5->mUnk_04 = v6;
-            func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
-            ((CTexture *) v5->mUnk_04)->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
+            func_0200bbbc(v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
+            v5->mUnk_04->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
             mUnk_00.func_02002150();
-            if (((CTextureBase *) mUnk_38[v2].mUnk_04)->mUnk_0c == 0) {
+            if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
                 func_0202a1d0(v2);
                 v1 = 0;
             }
@@ -75,8 +75,8 @@ s32 UnkStruct_02029a00::func_02029ac4(s32 a1) {
 s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
     s32 v1;
     u32 v2;
-    struct Unk02029a00E *v4;
-    struct Unk02029a00E *v5;
+    struct Unk02029a00Tex *v4;
+    struct Unk02029a00Tex *v5;
     CTexture *v6;
 
     v1 = -1;
@@ -88,8 +88,8 @@ s32 UnkStruct_02029a00::func_02029c04(s32 a1) {
         v4[v2].mUnk_00 = a1;
         v6 = ::new CTexture;
         v5->mUnk_04 = v6;
-        func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
-        v6 = (CTexture *) v5->mUnk_04;
+        func_0200bbbc(v6, (struct Unk0200bbbcY *) mUnk_00.mUnk_18, 0);
+        v6 = v5->mUnk_04;
         v6->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 1, 0, 0);
         v1 = v2;
     }
@@ -105,7 +105,7 @@ s32 UnkStruct_02029a00::func_02029d1c(s32 a1) {
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mUnk_00.func_02002150();
-            if (((CTextureBase *) mUnk_38[v2].mUnk_04)->mUnk_0c == 0) {
+            if (mUnk_38[v2].mUnk_04->mUnk_0c == 0) {
                 func_0202a1d0(v2);
             }
             v1 = 1;
@@ -120,8 +120,8 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
     s32 v1;
     s32 v2;
     CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
-    struct Unk02029a00E *v4;
-    struct Unk02029a00E *v5;
+    struct Unk02029a00Pltt *v4;
+    struct Unk02029a00Pltt *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = 1;
@@ -137,9 +137,9 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
             v6 = new Unkov002_02113460Y;
             v5->mUnk_04 = v6;
             func_0200c710(v6, (struct Unkov002_02113460U *) mUnk_1c.mUnk_18);
-            func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
+            func_0200c738(v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
             mUnk_1c.func_02002150();
-            if (((struct Unkov002_02113460Y *) mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
+            if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
                 func_0202a23c(v2);
                 v1 = 0;
             }
@@ -153,9 +153,9 @@ s32 UnkStruct_02029a00::func_02029d8c(s32 a1) {
 s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00E *v3;
+    struct Unk02029a00Pltt *v3;
     CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
-    struct Unk02029a00E *v5;
+    struct Unk02029a00Pltt *v5;
     struct Unkov002_02113460Y *v6;
 
     v1 = -1;
@@ -169,7 +169,7 @@ s32 UnkStruct_02029a00::func_02029e9c(s32 a1) {
         v6 = new Unkov002_02113460Y;
         v5->mUnk_04 = v6;
         func_0200c710(v6, (struct Unkov002_02113460U *) mUnk_1c.mUnk_18);
-        func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 1, 0, 0);
+        func_0200c738(v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 1, 0, 0);
         v1 = v2;
     }
     return v1;
@@ -184,7 +184,7 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
     if (v2 != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mUnk_1c.func_02002150();
-            if (((struct Unkov002_02113460Y *) mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
+            if (mUnk_100[v2].mUnk_04->mUnk_04 == 0) {
                 func_0202a23c(v2);
             }
             v1 = 1;
@@ -198,8 +198,8 @@ s32 UnkStruct_02029a00::func_02029f84(s32 a1) {
 s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00E *v3;
-    struct Unk02029a00E *v4;
+    struct Unk02029a00File *v3;
+    struct Unk02029a00File *v4;
 
     v1 = 1;
     if (func_0202a34c(2, a1) == -1) {
@@ -221,7 +221,7 @@ s32 UnkStruct_02029a00::func_02029ff4(s32 a1) {
 s32 UnkStruct_02029a00::func_0202a09c(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02029a00E *v3;
+    struct Unk02029a00Res *v3;
 
     v1 = 1;
     if (func_0202a34c(3, a1) == -1) {
@@ -273,8 +273,8 @@ void UnkStruct_02029a00::func_0202a1c0(struct Unk02010668 *a1) {
 }
 
 void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
-    struct Unk02029a00E *v1;
-    struct Unk02029a00E *v2;
+    struct Unk02029a00Tex *v1;
+    struct Unk02029a00Tex *v2;
     u32 v3;
 
     v1 = mUnk_38;
@@ -282,7 +282,7 @@ void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
     if (v1[a1].mUnk_00 == -1) {
         return;
     }
-    v3 = ((CTextureBase *) v2->mUnk_04)->mUnk_0c;
+    v3 = v2->mUnk_04->mUnk_0c;
     if (v3 != 0) {
         NNS_GfdDefaultFuncFreeTexVram(v3);
     }
@@ -290,13 +290,13 @@ void UnkStruct_02029a00::func_0202a1d0(s32 a1) {
     if (v2->mUnk_04 == 0) {
         return;
     }
-    delete (CTextureBase *) v2->mUnk_04;
+    delete v2->mUnk_04;
     v2->mUnk_04 = 0;
 }
 
 void UnkStruct_02029a00::func_0202a23c(s32 a1) {
-    struct Unk02029a00E *v1;
-    struct Unk02029a00E *v2;
+    struct Unk02029a00Pltt *v1;
+    struct Unk02029a00Pltt *v2;
     s32 v3;
 
     v1 = mUnk_100;
@@ -304,7 +304,7 @@ void UnkStruct_02029a00::func_0202a23c(s32 a1) {
     if (v1[a1].mUnk_00 == -1) {
         return;
     }
-    v3 = ((struct Unkov002_02113460Y *) v2->mUnk_04)->mUnk_04;
+    v3 = v2->mUnk_04->mUnk_04;
     if (v3 != 0) {
         NNS_GfdFreeLnkPlttVram(v3);
     }
@@ -317,8 +317,8 @@ void UnkStruct_02029a00::func_0202a23c(s32 a1) {
 }
 
 void UnkStruct_02029a00::func_0202a290(s32 a1) {
-    struct Unk02029a00E *v1;
-    struct Unk02029a00E *v2;
+    struct Unk02029a00File *v1;
+    struct Unk02029a00File *v2;
 
     v1 = mUnk_1c0;
     v2 = &v1[a1];
@@ -326,17 +326,17 @@ void UnkStruct_02029a00::func_0202a290(s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    ((CBinaryFile *) v2->mUnk_04)->func_02002150();
+    v2->mUnk_04->func_02002150();
     if (v2->mUnk_04 == 0) {
         return;
     }
-    delete (CBinaryFileBase *) v2->mUnk_04;
+    delete v2->mUnk_04;
     v2->mUnk_04 = 0;
 }
 
 void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
-    struct Unk02029a00E *v1;
-    struct Unk02029a00E *v2;
+    struct Unk02029a00Res *v1;
+    struct Unk02029a00Res *v2;
 
     v1 = mUnk_240;
     v2 = &v1[a1];
@@ -344,7 +344,7 @@ void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    func_0202a1c0((struct Unk02010668 *) v2->mUnk_04);
+    func_0202a1c0(v2->mUnk_04);
 }
 
 struct Unk01ff8050B **UnkStruct_02029a00::func_0202a30c() {
@@ -367,19 +367,19 @@ s32 UnkStruct_02029a00::func_0202a34c(s32 a1, s32 a2) {
 
     switch (a1) {
         case 0:
-            v1 = mUnk_38;
+            v1 = (struct Unk02029a00E *) mUnk_38;
             v2 = 0x18;
             break;
         case 1:
-            v1 = mUnk_100;
+            v1 = (struct Unk02029a00E *) mUnk_100;
             v2 = 0x18;
             break;
         case 2:
-            v1 = mUnk_1c0;
+            v1 = (struct Unk02029a00E *) mUnk_1c0;
             v2 = 0x10;
             break;
         case 3:
-            v1 = mUnk_240;
+            v1 = (struct Unk02029a00E *) mUnk_240;
             v2 = 4;
             break;
     }

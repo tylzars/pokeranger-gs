@@ -42,6 +42,7 @@ struct Unk02029424B {
     /* 0e */ s16 mUnk_0e;
 };
 struct Unk02029a00E;
+struct Unk02029a00Tex;
 struct Unk02029a60;
 struct Unk02029a60C;
 class UnkStruct_020287f4;
@@ -127,9 +128,30 @@ struct Unk02027504 {
     /* 1c */ s32 mUnk_1c;
 };
 
+// The key and value of one pool slot; each pool gives the value its own type.
 struct Unk02029a00E {
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
+};
+
+struct Unk02029a00Tex {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ class CTexture *mUnk_04;
+};
+
+struct Unk02029a00Pltt {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ struct Unkov002_02113460Y *mUnk_04;
+};
+
+struct Unk02029a00File {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ class CBinaryFile *mUnk_04;
+};
+
+struct Unk02029a00Res {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ struct Unk02010668 *mUnk_04;
 };
 
 struct Unk0202815cB {
@@ -374,11 +396,11 @@ public:
 
     /* 000 */ CNCGRFile mUnk_00;
     /* 01c */ CNCLRFile mUnk_1c;
-    /* 038 */ struct Unk02029a00E mUnk_38[24];
+    /* 038 */ struct Unk02029a00Tex mUnk_38[24];
     /* 0f8 */ u8 pad_f8[0x8];
-    /* 100 */ struct Unk02029a00E mUnk_100[24];
-    /* 1c0 */ struct Unk02029a00E mUnk_1c0[16];
-    /* 240 */ struct Unk02029a00E mUnk_240[4];
+    /* 100 */ struct Unk02029a00Pltt mUnk_100[24];
+    /* 1c0 */ struct Unk02029a00File mUnk_1c0[16];
+    /* 240 */ struct Unk02029a00Res mUnk_240[4];
     /* 260 */ CActorDataManage mUnk_260;
     /* 298 */ CActorManage mUnk_298;
     /* 2ac */ u16 mUnk_2ac;
