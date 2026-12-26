@@ -25,16 +25,17 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "main/code_02026a44.h"
+#include "main/code_0202bfd0.h"
 
-const u8 data_0209c146[10] = {3, 0, 0, 0, 0, 1, 0, 4, 0, 0xc};
-const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
+const struct Unk0209bdb8 data_0209c146 = {3, {0, 0}, 0x100, 0x400, 0xc00};
+const struct Unk0209bdb8 data_0209c13c = {3, {0, 0}, 0x100, 0x200, 0x400};
 
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 
 void CEnvEffectRuinThunderFilter::func_v7(void *p) {
     struct Unk02033348B *a1 = (struct Unk02033348B *) p;
     mUnk_7c = a1->mUnk_28;
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c13c, &mUnk_130);
+    func_02030dc8(&data_0209c13c, &mUnk_130);
     mUnk_a8.mUnk_18 = 1;
     mUnk_a8.mUnk_20 = 0x7fff;
     CEnvEffectFilterBase::func_v28(a1);
@@ -45,7 +46,7 @@ void CEnvEffectRuinThunderFilter::func_v7(void *p) {
     }
 }
 
-extern const u8 data_0209c146[];
+extern const struct Unk0209bdb8 data_0209c146;
 
 void CEnvEffectRuinThunderFilter::func_v27() {
     CEnvEffectRuinThunderFilter *a0 = this;
@@ -66,7 +67,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             break;
         case 4:
             if (a0->mUnk_14c == 0) {
-                func_02030dc8((struct Unk0209bdb8 *) data_0209c146, &a0->mUnk_130);
+                func_02030dc8(&data_0209c146, &a0->mUnk_130);
                 a0->mUnk_a8.mUnk_20 = 0x7fff;
                 a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
                 a0->mUnk_e8 = 5;
@@ -89,7 +90,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             if (v3 != 0) {
                 a0->mUnk_14c = v3 - 1;
             } else {
-                func_02030dc8((struct Unk0209bdb8 *) &data_0209c13c, &a0->mUnk_130);
+                func_02030dc8(&data_0209c13c, &a0->mUnk_130);
                 a0->mUnk_a8.mUnk_20 = 0x7fff;
                 a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
                 a0->mUnk_e8 = 2;

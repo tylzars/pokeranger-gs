@@ -25,7 +25,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-const u8 data_0209c27e[10] = {0, 0, 0, 0, 0, 0xf, 0, 0, 0, 0};
+const struct Unk0209bdb8 data_0209c27e = {0, {0, 0}, 0xf00, 0, 0};
 const struct Unk0209bdd8 data_0209c288[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0},
                                              {0x10cc, 0x10cc, 0, 0x5, 0x1333, 0x1000, 0x1333, 0x1000, 0, 0}};
 
@@ -91,7 +91,7 @@ void CEnvEffectPokemonTeleport::func_v8(u32 a1) {
 }
 
 extern const struct Unk0209bdd8 data_0209c288[2];
-const u8 data_0209c274[10] = {0, 0, 0, 0, 0, 8, 0, 0, 0, 0};
+const struct Unk0209bdb8 data_0209c274 = {0, {0, 0}, 0x800, 0, 0};
 
 void CEnvEffectPokemonTeleport::func_v29() {
     s32 v1 __attribute__((aligned(4)));
@@ -111,7 +111,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
                 mUnk_f0 = 2;
                 v2 = mUnk_198;
                 for (v3 = 0; v3 < 2; v3++) {
-                    func_02030620((struct Unk0209bdd8 *) &data_0209c288[v3], (struct Unk02030620 *) &v2->mUnk_20);
+                    func_02030620(&data_0209c288[v3], (struct Unk02030620 *) &v2->mUnk_20);
                     v2->mUnk_20 = 1;
                     v2++;
                 }
@@ -246,11 +246,11 @@ void CEnvEffectPokemonTeleport::func_v27(s32 a1) {
         if (v1 == 0) {
             v3->mUnk_10 = 0;
             v3->mUnk_12 = 0x80;
-            func_02030dc8((struct Unk0209bdb8 *) data_0209c27e, &v3->mUnk_54);
+            func_02030dc8(&data_0209c27e, &v3->mUnk_54);
         } else {
             v3->mUnk_10 = 0x4000;
             v3->mUnk_12 = 0x110;
-            func_02030dc8((struct Unk0209bdb8 *) data_0209c274, &v3->mUnk_54);
+            func_02030dc8(&data_0209c274, &v3->mUnk_54);
         }
         v3++;
         v2->mUnk_0c = v1 + ((mUnk_78 << 1) + 0x30);

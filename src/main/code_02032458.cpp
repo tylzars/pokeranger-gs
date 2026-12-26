@@ -188,7 +188,7 @@ s32 CEnvEffectGimickStorm::func_0203271c() {
             if (mUnk_14 == 0) {
                 v10->mUnk_00 = 0;
             }
-            func_02030dc8((struct Unk0209bdb8 *) &data_0209c0d2, &v10->mUnk_08);
+            func_02030dc8(&data_0209c0d2, &v10->mUnk_08);
             func_020305c4(mUnk_f8, &v10->mUnk_14);
         } else {
             func_02030e3c(&v10->mUnk_08, 0);
@@ -304,7 +304,7 @@ void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
         v7 = 0x7fff & MATH_Rand16_i(&gRandContext, 0);
         v2->mUnk_20 = (v7 % 8 << 0xa) + 0x4000;
         v2++;
-        func_02030dc8((struct Unk0209bdb8 *) &data_0209c0d2, &v3->mUnk_08);
+        func_02030dc8(&data_0209c0d2, &v3->mUnk_08);
         func_020305c4(mUnk_f8, &v3->mUnk_14);
         v3->mUnk_00 = 1;
         v3++;
@@ -346,7 +346,7 @@ void CEnvEffectGimickStorm::func_v19() {
 }
 
 void CEnvEffectGimickStorm::func_v20() {
-    func_02030dc8((struct Unk0209bdb8 *) &data_0209c0c8, &mUnk_16c);
+    func_02030dc8(&data_0209c0c8, &mUnk_16c);
     mUnk_ec = 3;
     mUnk_14 = 0;
 }

@@ -31,8 +31,9 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0203271c.h"
 #include "registers.h"
+#include "main/code_0202bfd0.h"
 
-const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
+const struct Unk0209bdb8 data_0209c0dc = {2, {0, 0}, 0x1000, -0x100, 0};
 const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
 
 static inline u16 func_02033348_inline(s32 a0) {
@@ -141,7 +142,7 @@ void CEnvEffectPrimTri::func_v7(void *p) {
 s32 func_02029298(...);
 s32 func_02033c28(...);
 
-extern const u8 data_0209c0dc[];
+extern const struct Unk0209bdb8 data_0209c0dc;
 extern const u8 data_0209c0f0[];
 
 void CEnvEffectPrimTri::func_v9() {
@@ -194,7 +195,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
                 a0->func_020292c4(&a0->mUnk_a8);
                 a0->mUnk_74 = a0->mUnk_74 - 1;
             } else {
-                func_02030dc8((struct Unk0209bdb8 *) data_0209c0dc, &a0->mUnk_148);
+                func_02030dc8(&data_0209c0dc, &a0->mUnk_148);
                 a0->mUnk_e8 = 7;
             }
             break;
@@ -351,14 +352,14 @@ s32 CEnvEffectPrimTri::func_02033c38(s32 a1) {
     return data_0209c0fa[a1];
 }
 
-extern const u8 data_0209c0e6[];
+extern const struct Unk0209bdb8 data_0209c0e6;
 
 void CEnvEffectPrimTri::func_v23(s32 a1) {
     CEnvEffectPrimTri *a0 = this;
     if (a0->mUnk_e8 != 5) {
         return;
     }
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c0e6, &a0->mUnk_148);
+    func_02030dc8(&data_0209c0e6, &a0->mUnk_148);
     a0->CEnvEffectBase::func_v18(1, -1);
     a0->mUnk_74 = a1;
     a0->mUnk_e8 = 6;
@@ -369,6 +370,6 @@ s32 CEnvEffectPrimTri::func_v2(s32 a1, struct UnkS32x2 *a2) {
 }
 
 const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
-const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
+const struct Unk0209bdb8 data_0209c0e6 = {1, {0, 0}, 0, 0x400, 0x1000};
 
 typedef s32 (*FN)(...);

@@ -27,8 +27,9 @@
 #include "main/code_02026a44.h"
 #include "main/code_02029ac4.h"
 #include "main/code_0202f9c8.h"
+#include "main/code_0202bfd0.h"
 
-extern const u8 data_0209c130[10];
+extern const struct Unk0209bdb8 data_0209c130;
 
 CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnk_3d0 = 0;
@@ -308,7 +309,7 @@ void CEnvEffectVolcano::func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2) {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x14) + 2;
         }
     }
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c130, &a1->mUnk_30);
+    func_02030dc8(&data_0209c130, &a1->mUnk_30);
     if (mUnk_3c8.mUnk_00 != 0) {
         return;
     }
@@ -355,4 +356,4 @@ void CEnvEffectVolcano::func_v23(s32 a1) {
 
 CEnvEffectVolcano::~CEnvEffectVolcano() {}
 
-const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
+const struct Unk0209bdb8 data_0209c130 = {2, {0, 0}, 0x1000, -0x100, 0};

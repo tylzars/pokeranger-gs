@@ -159,7 +159,7 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
     }
     mUnk_e8 = 8;
     mUnk_9e = mUnk_a8.mUnk_18;
-    func_02030d34((struct Unk0209bdb8 *) data_0209c344, &mUnk_148, mUnk_9e);
+    func_02030d34(data_0209c344, &mUnk_148, mUnk_9e);
     if (mUnk_1ec == 0) {
         mUnk_154.mUnk_28 = 10;
         mUnk_148.mUnk_01 = 0;
@@ -371,7 +371,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 1:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                func_02030d34((struct Unk0209bdb8 *) &data_0209c344[1], &mUnk_148, mUnk_9e);
+                func_02030d34(&data_0209c344[1], &mUnk_148, mUnk_9e);
                 func_0203d128_inline(&mUnk_148, data_0209c344[1].mUnk_04);
                 v1->mUnk_28 = 2;
             } else {
@@ -380,7 +380,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 2:
             if (v1->mUnk_2a >= mUnk_154.mUnk_2c) {
-                func_02030d34((struct Unk0209bdb8 *) data_0209c344, &mUnk_148, mUnk_9e);
+                func_02030d34(data_0209c344, &mUnk_148, mUnk_9e);
                 func_0203d128_inline(&mUnk_148, data_0209c344[0].mUnk_04);
                 v1->mUnk_34 = 0;
                 v1->mUnk_2a = 0;

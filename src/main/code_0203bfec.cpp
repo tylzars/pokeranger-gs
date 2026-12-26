@@ -295,8 +295,8 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v1->mUnk_06 = 0x3c;
         v1->mUnk_04 = v5;
         v1->mUnk_08 = a3 + v4 % 8;
-        func_02030dc8((struct Unk0209bdb8 *) &data_0209c2de, &v1->mUnk_44);
-        func_02030620((struct Unk0209bdd8 *) &data_0209c2f4, (struct Unk02030620 *) &v1->mUnk_50);
+        func_02030dc8(&data_0209c2de, &v1->mUnk_44);
+        func_02030620(&data_0209c2f4, (struct Unk02030620 *) &v1->mUnk_50);
         v4++;
         v1++;
     } while (v4 < 3);
@@ -315,8 +315,8 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v7->mUnk_2c = 0;
         v7->mUnk_30 = 0;
         v7->mUnk_08 = a3 + v8 % 8;
-        func_02030dc8((struct Unk0209bdb8 *) &data_0209c2e8, &v7->mUnk_44);
-        func_02030620((struct Unk0209bdd8 *) &data_0209c31c, (struct Unk02030620 *) &v7->mUnk_50);
+        func_02030dc8(&data_0209c2e8, &v7->mUnk_44);
+        func_02030620(&data_0209c31c, (struct Unk02030620 *) &v7->mUnk_50);
         v14 = v6 + 0x2000 << 0x10;
         v6 = v14 >> 0x10;
         v7++;

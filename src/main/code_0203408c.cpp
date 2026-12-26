@@ -31,15 +31,16 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0203271c.h"
 #include "registers.h"
+#include "main/code_0202bfd0.h"
 
-const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
-const u8 data_0209c126[10] = {1, 0, 0, 0, 1, 0, 0x30, 0, 0, 0xc};
+const struct Unk0209bdb8 data_0209c112 = {1, {0, 0}, 1, 0x800, 0x1000};
+const struct Unk0209bdb8 data_0209c126 = {1, {0, 0}, 1, 0x30, 0xc00};
 
 typedef s32 (*FN)(...);
 
-const u8 data_0209c11c[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xf8, 0, 0};
+const struct Unk0209bdb8 data_0209c11c = {2, {0, 0}, 0x1000, -0x800, 0};
 
-const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
+const struct Unk0209bdb8 data_0209c108 = {3, {0, 0}, 0, 0x40, 0x800};
 
 CEnvEffectFilter::CEnvEffectFilter() {}
 
@@ -51,18 +52,18 @@ void CEnvEffectFilter::func_v7(void *a1) {
     mUnk_7c = b1->mUnk_28;
     v1 = mUnk_e8;
     if (v1 == 1) {
-        func_02030dc8((struct Unk0209bdb8 *) data_0209c112, &mUnk_130);
+        func_02030dc8(&data_0209c112, &mUnk_130);
         mUnk_a8.mUnk_20 = 0;
         mUnk_a8.mUnk_18 = 1;
     } else if (v1 == 3) {
-        func_02030dc8((struct Unk0209bdb8 *) data_0209c108, &mUnk_130);
+        func_02030dc8(&data_0209c108, &mUnk_130);
         mUnk_a8.mUnk_20 = 0x109f;
         mUnk_a8.mUnk_18 = 1;
     } else if (v1 == 4) {
         mUnk_a8.mUnk_20 = 0x211f;
         mUnk_a8.mUnk_18 = b1->mUnk_20;
     } else if (v1 == 7) {
-        func_02030dc8((struct Unk0209bdb8 *) data_0209c126, &mUnk_130);
+        func_02030dc8(&data_0209c126, &mUnk_130);
         mUnk_a8.mUnk_20 = b1->mUnk_34;
         mUnk_a8.mUnk_18 = b1->mUnk_20;
     } else {
@@ -102,7 +103,7 @@ void CEnvEffectFilter::func_v27() {
 }
 
 void CEnvEffectFilter::func_v20() {
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c11c, &mUnk_130);
+    func_02030dc8(&data_0209c11c, &mUnk_130);
     mUnk_e8 = 2;
 }
 

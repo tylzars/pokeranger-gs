@@ -314,7 +314,7 @@ void func_02030cc8(s32 a0, struct Unk02030ad0B *a1) {
     s32 v1;
     u32 v2;
 
-    func_02030dc8((struct Unk0209bdb8 *) &data_0209c01c, a1);
+    func_02030dc8(&data_0209c01c, a1);
     a1->mUnk_08 = a0 << 0xc;
     v1 = a1->mUnk_08;
     a1->mUnk_04 = FX_Mul(v1, 0x1f000) >> 0xc;
@@ -325,7 +325,7 @@ void func_02030cc8(s32 a0, struct Unk02030ad0B *a1) {
     a1->mUnk_04 = 1;
 }
 
-void func_02030d34(struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2) {
+void func_02030d34(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2) {
     func_02030dc8(a0, a1);
     s32 v2 = FX_Div_i(a2 << 0xc, 0x1f000);
     if (a1->mUnk_06 > (s16) v2) {
@@ -338,7 +338,7 @@ void func_02030d34(struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1, s32 a2) {
     }
 }
 
-void func_02030dc8(struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1) {
+void func_02030dc8(const struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1) {
     s32 v1;
     u32 v2;
 

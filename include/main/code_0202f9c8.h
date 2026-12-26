@@ -36,4 +36,4 @@ struct Unk0209bdd8 {
 extern const struct Unk02029424B data_0209c00c[1];
 
 void func_020305c4(struct Unk020305c4 *a0, struct Unk020305c4B *a1);
-void func_02030620(struct Unk0209bdd8 *a0, struct Unk02030620 *a1);
+void func_02030620(const struct Unk0209bdd8 *a0, struct Unk02030620 *a1);

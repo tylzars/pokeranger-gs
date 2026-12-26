@@ -30,6 +30,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
+#include "main/code_0202bfd0.h"
 
 const struct Unk0209bdb8 data_0209c150[2] = {{4, {0, 0}, 0x1000, -64, 0}, {3, {0, 0}, 0, 0x40, 0x1000}};
 
@@ -66,8 +67,8 @@ void CEnvEvRecollection::func_v7(void *a1) {
     mUnk_15c = b1->mUnk_2c;
     mUnk_160 = b1->mUnk_30;
     while (v1 < 2) {
-        func_02030dc8((struct Unk0209bdb8 *) &data_0209c150[v1], &mUnk_174[v1]);
-        func_02030620((struct Unk0209bdd8 *) &data_0209c164[v1], (struct Unk02030620 *) &mUnk_18c[v1]);
+        func_02030dc8(&data_0209c150[v1], &mUnk_174[v1]);
+        func_02030620(&data_0209c164[v1], (struct Unk02030620 *) &mUnk_18c[v1]);
         mUnk_18c[v1].mUnk_00.mUnk_00 = 1;
         mUnk_154[v1] = 0;
         mUnk_14c[v1] = 0;
