@@ -173,7 +173,7 @@ struct Unk020aa0a8 {
 };
 
 struct Unk020aa0a0 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ class CGameSystem *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unk020aa0a8 mUnk_08;
 };

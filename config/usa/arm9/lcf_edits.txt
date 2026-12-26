@@ -555,7 +555,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5318 0
+alias func_0200bb50 __arraydtor$5317 0
 alias func_0200bbbc _Z13func_0200bbbcP8CTextureP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90P12CTextureBaseP12Unk0200bbbcYi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -588,8 +588,8 @@ alias func_0200d52c _Z13func_0200d52cP11Unk0200d52c 0
 alias func_0200d540 _Z13func_0200d540P11Unk0200d540 0
 alias func_0200d5d4 _Z13func_0200d5d4i 0
 alias func_0200da20 _Z13func_0200da20v 0
-alias func_0200dc38 _ZN11Unk0200dc3813func_0200dc38EPFizEi 0
-alias func_0200dc5c _ZN11Unk0200dc5c13func_0200dc5cEPFizE 0
+alias func_0200dc38 _ZN11CGameSystem13func_0200dc38EPFizEi 0
+alias func_0200dc5c _ZN11CGameSystem13func_0200dc5cEPFizE 0
 alias func_0200dec4 _Z13func_0200dec4v 0
 alias func_0200e218 _ZN12CSceneManage13func_0200e218Ev 0
 alias func_0200e270 _ZN12CSceneManage13func_0200e270Ev 0
@@ -6116,7 +6116,7 @@ alias func_0200d5ec _ZN11CGameSystemC1Ev 0
 alias func_0200d630 _ZN11CGameSystemD1Ev 0
 alias func_0200d648 _ZN11CGameSystemD0Ev 0
 alias func_0200da64 _ZN11CGameSystem13func_0200da64Eiii 0
-alias func_0200dc70 _Z13func_0200dc70i 0
+alias func_0200dc70 _ZN11CGameSystem13func_0200dc70Ev 0
 alias func_0200de38 _Z13func_0200de38v 0
 alias func_0200df14 _ZN6CScene8func_v11Ev 0
 alias func_0200df78 _ZN12CSceneManageC1Ev 0

@@ -16,11 +16,9 @@ class CActorDataManage;
 class CActorDataManage;
 struct Unk020a1e78;
 struct Unk01ff8050B;
-struct Unk0200dc38;
-struct Unk0200dc5c;
-struct Unk0200d668;
 struct Unk0200e3c0Z;
 class CScene;
+struct Unk020aa0a8;
 struct Unk0200e61cY;
 class CActorDataManage;
 struct Unk0200e9ccZ;
@@ -36,19 +34,6 @@ struct Unk02047264;
 struct Unk0200e218 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk02047264 *mUnk_04;
-};
-
-struct Unk0200dc38 {
-    void func_0200dc38(s32 (*a1)(...), s32 a2);
-    /* 0000 */ u8 pad_00[0x97f0];
-    /* 97f0 */ s32 mUnk_97f0;
-    /* 97f4 */ s32 mUnk_97f4;
-};
-
-struct Unk0200dc5c {
-    void func_0200dc5c(s32 (*a1)(...));
-    /* 0000 */ u8 pad_00[0x97f0];
-    /* 97f0 */ s32 mUnk_97f0;
 };
 
 struct Unk0200e3c0Z {
@@ -71,14 +56,6 @@ struct Unk0200e9ccZ {
 };
 
 struct Unk02003040B;
-struct Unk0200d668 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unk0200d5ecB {
     /* 0:0 */ s32 mUnk_00_0 : 1;
     /* 0:1 */ s32 mUnk_00_1 : 1;
@@ -88,7 +65,10 @@ struct Unk0200d5ecB {
 class CGameSystem {
 public:
     CGameSystem();
-    void InitSystem(struct Unk0200d668 *a1);
+    void InitSystem(struct Unk020aa0a8 *a1);
+    void func_0200dc38(s32 (*a1)(...), s32 a2);
+    void func_0200dc5c(s32 (*a1)(...));
+    void func_0200dc70();
     void func_0200da64(s32 a1, s32 a2, s32 a3);
     s32 func_0200de98();
     virtual ~CGameSystem();
@@ -161,7 +141,6 @@ struct Unkov026_020dc350 {
 extern struct Unk0200e3c0Z data_020b4d88;
 
 void func_0200de38(void);
-void func_0200dc70(s32 a0);
 void func_0200dec4(void);
 extern struct Unk02009dfc data_020aa7b0;
 void **func_0200e470(void **a0);

@@ -78,7 +78,7 @@ CGameSystem::CGameSystem() {
 
 CGameSystem::~CGameSystem() {}
 
-void CGameSystem::InitSystem(struct Unk0200d668 *a1) {
+void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     char v1[64];
     u32 v2;
     s32 v3;
@@ -224,17 +224,17 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
     data_020aa0c8.func_02000f64((s32) 2, (s32) v15, (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
 }
 
-void Unk0200dc38::func_0200dc38(s32 (*a1)(...), s32 a2) {
-    func_0200e3c0(mUnk_97f0, (void (*)(...)) a1);
+void CGameSystem::func_0200dc38(s32 (*a1)(...), s32 a2) {
+    func_0200e3c0((s32) mUnk_97f0, (void (*)(...)) a1);
     mUnk_97f4 = a2;
 }
 
-void Unk0200dc5c::func_0200dc5c(s32 (*a1)(...)) {
-    func_0200e418(mUnk_97f0, a1);
+void CGameSystem::func_0200dc5c(s32 (*a1)(...)) {
+    func_0200e418((s32) mUnk_97f0, a1);
 }
 
-void func_0200dc70(s32 a0) {
-    CGameSystem *self = (CGameSystem *) a0;
+void CGameSystem::func_0200dc70() {
+    CGameSystem *self = this;
     s32 v2;
     s32 v5;
 
