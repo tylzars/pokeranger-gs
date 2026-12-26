@@ -43,7 +43,7 @@ UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
 
 s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
 struct UnkU16x2 data_ov027_020eaa34[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
-                                                     {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
+                                           {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 
 s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
     switch (mUnk_0c) {
@@ -386,16 +386,16 @@ struct Unkov027_020d876cZ {
 s32 UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     s32 a0 = (s32) this;
     s32 v7;
-    u8 sp2c[1032];
+    Rc4State sp2c;
 
     MI_CpuFill8((void *) (a0 + 4), 0, 0x3a8);
     CBinaryFile sp14;
     data_020aa2d4->func_v0(&sp14, a1, 0, 1);
     memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
-    ((Rc4State *) sp2c)->Init((const u8 *) &sp4, 0x10);
+    sp2c.Init((const u8 *) &sp4, 0x10);
     v7 = a0 + 4;
-    ((Rc4State *) sp2c)->Crypt((u8 *) v7, 0x3a8, (u8 *) v7);
+    sp2c.Crypt((u8 *) v7, 0x3a8, (u8 *) v7);
     return a0 + 4;
 }
 

@@ -245,12 +245,12 @@ s32 Unkov003_020f8eacT::func_ov003_020f9330() {
 CCaptureBeforeState::CCaptureBeforeState() {}
 
 void CCaptureBeforeState::Init(CCaptureContext *a1) {
-    struct Unk0205f0d0Z *v1;
+    CBinaryFileLoadManage *v1;
     s32 v2;
 
-    v1 = (Unk0205f0d0Z *) data_020aa2d4;
+    v1 = data_020aa2d4;
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
+    v1->func_02002960(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (a1->func_ov003_020d40cc() != 0) {
         func_0201da34((s32) &data_020b4da4);
@@ -322,8 +322,8 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     struct CActor *v4;
     s32 v8;
     s32 v10;
-    struct Unkov003_020f967cX sp8;
-    struct Unkov003_020f967cX sp0;
+    Unk020031ac sp8;
+    Unk020031ac sp0;
 
     switch (CCaptureState::CCaptureState::mUnk_04) {
         case 0:
@@ -347,7 +347,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                     v4->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    (func_02012dd0(2))->mUnk_b0.func_020139a0((Unk020031ac *) &sp8, 0xf);
+                    (func_02012dd0(2))->mUnk_b0.func_020139a0(&sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
                     mUnk_06 = 0;
@@ -360,7 +360,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                 ((func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                (func_02012dd0(0))->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, 3);
+                (func_02012dd0(0))->mUnk_b0.func_020139a0(&sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
             }

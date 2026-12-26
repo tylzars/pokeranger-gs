@@ -433,7 +433,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
     struct Unkov003_020e877cW *v6;
     s32 v7;
     s32 v8;
-    struct UnkS32x2 sp0;
+    Unk020031ac sp0;
 
     if (mUnk_00 == 2) {
         v1 = mUnk_04 - 1;
@@ -454,7 +454,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
             if (v7 != 0) {
                 v8 = v6->mUnk_23c;
                 if (v8 == 2) {
-                    if (v6->mUnk_170.func_02052954((Unk020031ac *) (&sp0)) != 0) {
+                    if (v6->mUnk_170.func_02052954(&sp0) != 0) {
                         mUnk_13c[v4].mUnk_00 = sp0.mUnk_00;
                         mUnk_13c[v4].mUnk_04 = sp0.mUnk_04;
                     }

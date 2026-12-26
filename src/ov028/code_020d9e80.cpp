@@ -86,7 +86,7 @@ s32 func_ov028_020d9e38(...);
 CDemoErrorState::CDemoErrorState() {}
 
 void CDemoErrorState::func_v0(CDemoContext *param_1) {
-    u8 *p;
+    UnkStruct_0201c520 *p;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -113,7 +113,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
-    p = (u8 *) &data_020b4da4;
+    p = &data_020b4da4;
     if (param_1->mUnk_66c == 1) {
         v1 = 1;
     } else if (param_1->mUnk_670 == 1) {
@@ -164,7 +164,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
         v4 = 3;
     }
     mUnk_08 = v4;
-    ((UnkStruct_0201c520 *) p)->func_0201cccc(v3, v2, 0, 1, 0, 1, 1, 0);
+    p->func_0201cccc(v3, v2, 0, 1, 0, 1, 1, 0);
     data_020b61b0.func_020224f0(0, 8, 0);
     data_020b61b0.func_020224f0(1, 8, 0);
     mUnk_04 = 0;

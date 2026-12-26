@@ -59,8 +59,7 @@ s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
 
     out.mUnk_00 = pos.mUnk_00 + (v1 << 0xc);
     out.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&out,
-                                                     v3);
+    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&out, v3);
     return 0;
 }
 
@@ -83,17 +82,17 @@ s32 func_ov002_0211f3a4(void) {
 
 s32 func_ov002_0211f3d8(void) {
     UnkStruct_020d3894 *v1;
-    CActor **v2;
+    CActor *v2;
     s32 v3;
     s32 v4;
     Unk020031ac sp0;
 
     v1 = &data_ov002_021260e0->mUnk_b0;
     if (v1) {
-        v2 = (CActor **) func_ov002_0211eb58(-1);
+        v2 = (CActor *) (CActor **) func_ov002_0211eb58(-1);
         if (v2) {
-            v3 = ((CActor *) v2)->func_v11()->mUnk_00 >> 0xc;
-            v4 = ((CActor *) v2)->func_v11()->mUnk_04 >> 0xc;
+            v3 = v2->func_v11()->mUnk_00 >> 0xc;
+            v4 = v2->func_v11()->mUnk_04 >> 0xc;
             sp0.mUnk_00 = v3 << 0xc;
             sp0.mUnk_04 = (v4 << 0xc);
             v1->func_ov002_020d3800(sp0, (s32) 0x1e);

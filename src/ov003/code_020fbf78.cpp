@@ -77,7 +77,7 @@ CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
     s32 v4;
-    void *v6;
+    CActorDataManage *v6;
     s32 v7;
     s32 v3;
     struct Unkov003_020fc174E *v2;
@@ -105,9 +105,9 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
         }
     }
     v6 = &data_ov003_0211e4dc;
-    v7 = (s32) ((CActorDataManage *) v6)->func_0200e61c(v2->mUnk_0c + 0x6b7, -1, v3);
+    v7 = (s32) v6->func_0200e61c(v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
-        ((CActorDataManage *) v6)->func_0200e920((UnkS32x3 *) v7);
+        v6->func_0200e920((UnkS32x3 *) v7);
     }
     func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;

@@ -52,7 +52,7 @@ s32 CCaptureActor::func_v22(void *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct UnkS32x2 sp0;
+    Unk020031ac sp0;
 
     if (mUnk_1e0 == 0) {
         return 0;
@@ -65,7 +65,7 @@ s32 CCaptureActor::func_v22(void *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = ((Unk020031ac *) &sp0)->func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 
@@ -74,7 +74,7 @@ s32 CCaptureActor::func_v23(void *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct UnkS32x2 sp0;
+    Unk020031ac sp0;
 
     if (mUnk_1e0 == 0) {
         return 0;
@@ -87,7 +87,7 @@ s32 CCaptureActor::func_v23(void *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = ((Unk020031ac *) &sp0)->func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.func_020031ac() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
     return v3;
 }
 

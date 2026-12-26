@@ -207,7 +207,8 @@ CQuadrupleDigitCounter::~CQuadrupleDigitCounter() {
     }
 }
 
-void CQuadrupleDigitCounter::func_ov026_020d0b08(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void CQuadrupleDigitCounter::func_ov026_020d0b08(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
+                                                 s32 a7) {
     CDoubleDigitCounter *v1;
     CDoubleDigitCounter *v2;
 
@@ -269,7 +270,7 @@ CQuintupleDigitCounter::~CQuintupleDigitCounter() {
 }
 
 void CQuintupleDigitCounter::func_ov026_020d0d84(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                         s32 a8) {
+                                                 s32 a8) {
     CTripleDigitCounter *v1;
     CDoubleDigitCounter *v2;
 
@@ -310,7 +311,8 @@ void CQuintupleDigitCounter::func_ov026_020d0ee4(s32 a1) {
     mUnk_08->func_ov026_020d070c(a1);
 }
 
-CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
+                                                         s32 a7) {
     mUnk_18 = a6;
     mUnk_1c = 0;
     mUnk_20 = a7;
@@ -354,8 +356,8 @@ void CAnimatedDoubleDigitCounter::func_ov026_020d1040() {
     func_ov026_020d0fac();
 }
 
-CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                                               s32 a8, s32 a9) {
+CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5,
+                                                               s32 a6, s32 a7, s32 a8, s32 a9) {
     mUnk_0c = a8;
     mUnk_10 = 0;
     mUnk_14 = a9;
@@ -399,8 +401,8 @@ void CAnimatedQuadrupleDigitCounter::func_ov026_020d11a4() {
     func_ov026_020d1110();
 }
 
-CAnimatedTimeCounter::CAnimatedTimeCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                                           s32 a10) {
+CAnimatedTimeCounter::CAnimatedTimeCounter(UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                           s32 a8, s32 a9, s32 a10) {
     mUnk_04 = a9;
     mUnk_08 = 0;
     mUnk_0c = a10;
@@ -546,7 +548,7 @@ void CButtonStamper::func_ov026_020d1674() {
 }
 
 void CButtonStamper::func_ov026_020d16d8() {
-    s32 v1;
+    UnkStruct_02016094 *v1;
     s32 v2;
     s32 v3;
 
@@ -554,12 +556,12 @@ void CButtonStamper::func_ov026_020d16d8() {
         return;
     }
     v3 = mUnk_0c;
-    v1 = (s32) mUnk_04;
+    v1 = (UnkStruct_02016094 *) (s32) mUnk_04;
     v2 = mUnk_08;
     if (mUnk_30 != 0) {
-        ((UnkStruct_02016094 *) v1)->func_02016fb8(v2, v3, 1);
+        v1->func_02016fb8(v2, v3, 1);
     } else {
-        ((UnkStruct_02016094 *) v1)->func_02016d6c(v2, v3, 1);
+        v1->func_02016d6c(v2, v3, 1);
     }
     mUnk_10 = mUnk_14;
     func_ov026_020d1544();
@@ -592,7 +594,8 @@ Unkov026_020d1cd4Z::Unkov026_020d1cd4Z() {
 
 Unkov026_020d1cd4Z::~Unkov026_020d1cd4Z() {}
 
-void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5) {
+void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4,
+                         s32 a5) {
     a0->mUnk_00 = (class CMultiPlayMenuScene *) a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;

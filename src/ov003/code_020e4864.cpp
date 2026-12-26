@@ -642,7 +642,7 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     u32 v3;
     u32 v4;
     s32 v5;
-    s32 v6;
+    Sg5_ *v6;
     struct Sg5_ *v7;
     s32 v8;
     s32 v9;
@@ -661,13 +661,13 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = (s32) CLineBase::mUnk_20;
+    v6 = (Sg5_ *) (s32) CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
-    v7 = &((Sg5_ *) v6)[v3];
+    v7 = &(v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
     v7->b.x = a1;
     v7->b.y = a2;
-    v8 = FX_Atan2Idx(a2 - v7->a.y, v7->b.x - ((Sg5_ *) v6)[v3].a.x) >> 4 << 1;
+    v8 = FX_Atan2Idx(a2 - v7->a.y, v7->b.x - (v6)[v3].a.x) >> 4 << 1;
     v9 = FX_SinCosTable_[v8];
     v10 = (s32) CLineBase::mUnk_24;
     *(s32 *) ((u8 *) v10 + (v3 << 3)) = v9;

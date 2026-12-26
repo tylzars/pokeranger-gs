@@ -762,12 +762,12 @@ s32 CSkyPlayer::func_ov003_0210d054() {
 
 void CSkyPlayer::func_ov003_0210d198(UnkS32x3 *a1, s32 a2) {
     s32 v1;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a1->mUnk_04;
     b0.mUnk_00 = a1->mUnk_00;
     b0.mUnk_04 = v1;
-    mUnk_b0.func_020139a0((Unk020031ac *) (&b0), a2);
+    mUnk_b0.func_020139a0(&b0, a2);
     mUnk_b14 = mUnk_22c;
     mUnk_b18 = a1->mUnk_08;
     mUnk_2a8 = a2;

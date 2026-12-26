@@ -236,12 +236,12 @@ void CSignMemoInputState::func_v4() {
 }
 
 s32 CSignMemoInputState::func_v7(s32 a1) {
-    struct Unk020b617c_44 *v1;
+    UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = (Unk020b617c_44 *) (&data_020b617c);
+    v1 = (&data_020b617c);
     func_v13(0);
     v2 = func_v9();
     if (v2 == 0) {
@@ -251,27 +251,27 @@ s32 CSignMemoInputState::func_v7(s32 a1) {
         mUnk_38 = v3;
         if (v3 == 2) {
             if (CountSeqArcPlayers(0, 0xed) == 0) {
-                ((UnkStruct_020b617c *) v1)->func_0202208c(0xed);
+                v1->func_0202208c(0xed);
             }
         } else if (v3 == 4) {
-            ((UnkStruct_020b617c *) v1)->func_020220ac(0xed, 0);
+            v1->func_020220ac(0xed, 0);
             v4 = mUnk_0c->func_02020bbc() >> 1;
             mUnk_3c = v4;
             if (v4 != -1) {
                 if (func_v8((struct Unkov030_020d4494B *) a1) == 1) {
                     v2 = 1;
-                    ((UnkStruct_020b617c *) v1)->func_0202208c(0xea);
+                    v1->func_0202208c(0xea);
                 } else {
                     mUnk_0c->func_02020abc();
-                    ((UnkStruct_020b617c *) v1)->func_0202208c(0xeb);
+                    v1->func_0202208c(0xeb);
                 }
             } else {
-                ((UnkStruct_020b617c *) v1)->func_0202208c(0xeb);
+                v1->func_0202208c(0xeb);
             }
         }
     } else {
-        ((UnkStruct_020b617c *) v1)->func_020220ac(0xed, 0);
-        ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
+        v1->func_020220ac(0xed, 0);
+        v1->func_0202208c(0xe7);
     }
     return v2;
 }

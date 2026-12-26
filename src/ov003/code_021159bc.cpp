@@ -139,7 +139,7 @@ void CSkyObjMessage::func_ov003_02115e80(Unk020031ac *a1) {
 void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a1->mUnk_00;
     v2 = a1->mUnk_04;
@@ -148,7 +148,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         b0.mUnk_00 = v1 - (mUnk_22c >> 1 << 0xc);
     }
-    mUnk_b0.func_020139a0((Unk020031ac *) (&b0), a2);
+    mUnk_b0.func_020139a0(&b0, a2);
 }
 
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {

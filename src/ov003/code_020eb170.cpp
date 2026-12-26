@@ -237,9 +237,9 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                     }
                                 }
                             } else {
-                                struct UnkS32x4 sp1c;
+                                Quad_b4f4 sp1c;
                                 struct UnkS32x3 sp10;
-                                *(struct Quad_b4f4 *) &sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
+                                *&sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
                                 v20 = func_02056c70((struct Unk02056c28 *) v11);
                                 set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4, mUnk_f8.mUnk_1d8);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1dc + v20;

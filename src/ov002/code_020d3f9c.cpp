@@ -842,7 +842,7 @@ void CFieldContext::func_ov002_020d5d8c(s32 a1) {
 
 CFieldWildPokemon *CFieldContext::func_v15() {
     if (mUnk_1f38 != 0) {
-        CFieldPokemon *e;
+        CFieldWildPokemon *e;
         s32 dy;
         s32 dx;
         s32 n;
@@ -851,8 +851,8 @@ CFieldWildPokemon *CFieldContext::func_v15() {
         CFieldPlayer *o = func_v11(-1);
         Unk020031ac p = *o->func_v11();
         for (i = 0; i < n; i++) {
-            e = (CFieldPokemon *) mUnk_1f38->func_02012dd0(i);
-            if (((CFieldWildPokemon *) e)->func_ov002_020fe73c() != 0 && (u32) e->mUnk_13c >= 0x1f) {
+            e = (CFieldWildPokemon *) (CFieldPokemon *) mUnk_1f38->func_02012dd0(i);
+            if (e->func_ov002_020fe73c() != 0 && (u32) e->mUnk_13c >= 0x1f) {
                 Unk020031ac q = *e->func_v11();
                 dx = q.mUnk_00 - p.mUnk_00;
                 dy = q.mUnk_04 - p.mUnk_04;
@@ -866,7 +866,7 @@ CFieldWildPokemon *CFieldContext::func_v15() {
                         dy = q.mUnk_04 - p.mUnk_04;
                         u8 r = e->mUnk_838->mUnk_19;
                         if (func_02003108(dx, dy) < r << 0xc) {
-                            return (CFieldWildPokemon *) (s32) e;
+                            return e;
                         }
                     }
                 }

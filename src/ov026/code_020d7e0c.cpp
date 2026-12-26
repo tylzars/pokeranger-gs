@@ -181,12 +181,12 @@ void CMultiPlayLevelUpScene::func_v22() {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+    CQuadrupleDigitCounter *v4;
+    CQuintupleDigitCounter *v5;
+    CQuintupleDigitCounter *v6;
+    CSingleDigitCounter *v7;
+    CSingleDigitCounter *v8;
+    CSingleDigitCounter *v9;
     s32 v10;
 
     data_ov026_020e6d70.func_ov026_020da410();
@@ -209,33 +209,29 @@ void CMultiPlayLevelUpScene::func_v22() {
     v2 = 0;
     v3 = 0xe;
     do {
-        v4 = (s32) new CQuadrupleDigitCounter();
-        a0->mUnk_2474[v2] = (CQuadrupleDigitCounter *) v4;
-        a0->mUnk_2474[v2]->func_ov026_020d0b08(&a0->mUnk_10, 0, v3,
-                            v3 + 1, v3 + 2, v3 + 3, 0xe);
+        v4 = new CQuadrupleDigitCounter();
+        a0->mUnk_2474[v2] = v4;
+        a0->mUnk_2474[v2]->func_ov026_020d0b08(&a0->mUnk_10, 0, v3, v3 + 1, v3 + 2, v3 + 3, 0xe);
         v2++;
         v3 += 4;
     } while (v2 < 3);
-    v5 = (s32) new CQuintupleDigitCounter();
-    a0->mUnk_246c = (CQuintupleDigitCounter *) v5;
-    a0->mUnk_246c->func_ov026_020d0d84(&a0->mUnk_10, 0, 9, 0xa,
-                        0xb, 0xc, 0xd, 0);
-    v6 = (s32) new CQuintupleDigitCounter();
-    a0->mUnk_2470 = (CQuintupleDigitCounter *) v6;
-    a0->mUnk_2470->func_ov026_020d0d84(&a0->mUnk_10, 0, 0x2c,
-                        0x2d, 0x2e, 0x2f, 0x30, 0xe);
-    v7 = (s32) new CSingleDigitCounter();
-    a0->mUnk_2480[0] = (CSingleDigitCounter *) v7;
+    v5 = new CQuintupleDigitCounter();
+    a0->mUnk_246c = v5;
+    a0->mUnk_246c->func_ov026_020d0d84(&a0->mUnk_10, 0, 9, 0xa, 0xb, 0xc, 0xd, 0);
+    v6 = new CQuintupleDigitCounter();
+    a0->mUnk_2470 = v6;
+    a0->mUnk_2470->func_ov026_020d0d84(&a0->mUnk_10, 0, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0xe);
+    v7 = new CSingleDigitCounter();
+    a0->mUnk_2480[0] = v7;
     a0->mUnk_2480[0]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x1b, 0);
-    v8 = (s32) new CSingleDigitCounter();
-    a0->mUnk_2480[1] = (CSingleDigitCounter *) v8;
+    v8 = new CSingleDigitCounter();
+    a0->mUnk_2480[1] = v8;
     a0->mUnk_2480[1]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x1e, 0);
-    v9 = (s32) new CSingleDigitCounter();
-    a0->mUnk_2480[2] = (CSingleDigitCounter *) v9;
+    v9 = new CSingleDigitCounter();
+    a0->mUnk_2480[2] = v9;
     a0->mUnk_2480[2]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x21, 0);
     a0->mUnk_249c = new Unkov026_020d1cd4Z;
-    func_ov026_020d1790(a0->mUnk_249c, a0, &a0->mUnk_10,
-                        0, 0x2a, 0x2b);
+    func_ov026_020d1790(a0->mUnk_249c, a0, &a0->mUnk_10, 0, 0x2a, 0x2b);
     a0->mUnk_10.func_02016d6c(0, 8, 0);
     a0->func_ov026_020d90ec();
     a0->func_ov026_020d915c();
@@ -693,14 +689,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9584() {
 
     for (v1 = 0; v1 < 3; v1++) {
         if (v1 == mUnk_2434) {
-            mUnk_10.func_02016750(0, v1 + 0x24,
-                                  mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
-                                  0, 5, 0, 0);
+            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 5,
+                                  0, 0);
             mUnk_10.func_02016900(0, v1 + 4);
         } else {
-            mUnk_10.func_02016750(0, v1 + 0x24,
-                                  mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
-                                  0, 0xb, 0, 0);
+            mUnk_10.func_02016750(0, v1 + 0x24, mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0, 0, 0xb,
+                                  0, 0);
             mUnk_10.func_02016900(0, v1 + 7);
         }
         v4 = func_ov026_020d98fc(v1);

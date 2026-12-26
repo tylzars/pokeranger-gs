@@ -77,11 +77,11 @@ struct Unkov023_020d5b18Z;
 
 s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     s32 v1;
-    struct Unkov023_020d5b18Z *v2;
+    Unk020031ac *v2;
 
     v1 = 0;
-    v2 = (Unkov023_020d5b18Z *) (func_v11());
-    struct Unk020031ac w = *(Unk020031ac *) v2;
+    v2 = (func_v11());
+    struct Unk020031ac w = *v2;
     if (mUnk_1f0 > 0) {
         if (w.mUnk_04 - mUnk_1e4 > a1 + 0x100000) {
             v1 = 1;

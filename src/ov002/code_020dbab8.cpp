@@ -289,14 +289,14 @@ typedef s32 (*FN)(...);
 void CFieldTargetClearState::func_v3() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 v3;
+    CActor *v3;
     s32 v4;
     s32 v6;
 
     v1 = (s32) this;
     v2 = mUnk_4c;
-    if ((v2 == 0 || v2 == 1) && (v3 = (s32) mUnk_7a8) != 0) {
-        mUnk_7b0.func_ov002_020d3c7c(((CActor *) v3)->func_v11());
+    if ((v2 == 0 || v2 == 1) && (v3 = mUnk_7a8) != 0) {
+        mUnk_7b0.func_ov002_020d3c7c(v3->func_v11());
     }
     v4 = mUnk_2c4;
     if (v4 != 6 && v4 != 0x12) {

@@ -305,7 +305,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     u16 v2;
     u16 v3;
     CSkyActor *v4;
-    struct Unkov003_0210360cZ *v5;
+    Unk020031ac *v5;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -313,9 +313,9 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
     v4 = (func_ov003_0210227c(v1));
     if (v4) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
-        v5 = (Unkov003_0210360cZ *) (v4->func_v11());
+        v5 = (v4->func_v11());
         struct Unk020031ac w;
-        w = *(Unk020031ac *) v5;
+        w = *v5;
         data_ov003_02126550.func_ov003_02116774(v2, v1, v3, 0, w);
     }
     return 0;

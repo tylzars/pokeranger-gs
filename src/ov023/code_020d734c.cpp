@@ -163,7 +163,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
     s32 v3;
     s32 v2;
     CTouchPanel *v1;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = gGameData.func_02001d9c();
     if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
@@ -173,7 +173,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
             if (v1->mUnk_0c != 0) {
                 b0.mUnk_00 = mUnk_18 - v3;
                 b0.mUnk_04 = mUnk_1c - v2;
-                if (((Unk020031ac *) &b0)->func_020031ac() < 0x90000) {
+                if (b0.func_020031ac() < 0x90000) {
                     v4 = mUnk_04;
                     v4->mUnk_1d8 = v4->mUnk_1d8 | 0x20000000;
                 }

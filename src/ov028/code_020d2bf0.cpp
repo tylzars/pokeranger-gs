@@ -319,7 +319,7 @@ s32 func_ov028_020d3438(UnkS32x5 *a0) {
     s32 v2;
     s32 v3;
     struct Unkov028_020d3228 *v4;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -328,7 +328,7 @@ s32 func_ov028_020d3438(UnkS32x5 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (Unkov028_020d3228 *) func_ov028_020d3228(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

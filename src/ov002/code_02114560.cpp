@@ -219,7 +219,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     s32 v3;
     s32 v4;
     u8 v5;
-    CFieldPlayer *v6;
+    CCommuPlayer *v6;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -238,7 +238,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
         v4 = param_2->func_020449d8();
     }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
-        v6 = (CFieldPlayer *) data_ov002_0212c838.func_02012dd0(v5);
+        v6 = (CCommuPlayer *) (CFieldPlayer *) data_ov002_0212c838.func_02012dd0(v5);
         if (v6) {
             v7 = v3;
             v6->mUnk_884 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
@@ -252,10 +252,10 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
                         v11->func_v10(v6->func_v11());
                     }
                     v6->func_v6();
-                    ((CCommuPlayer *) v6)->func_ov002_0210b9f4();
+                    v6->func_ov002_0210b9f4();
                 } else {
                     v6->func_v7();
-                    ((CCommuPlayer *) v6)->func_ov002_0210ba04();
+                    v6->func_ov002_0210ba04();
                 }
             }
         }

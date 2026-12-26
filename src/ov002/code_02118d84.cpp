@@ -856,7 +856,7 @@ s32 func_ov002_02119afc(struct Unkov002_02119644 *a0) {
     s32 v3;
     s32 v4;
     CFieldActor *v5;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
@@ -866,7 +866,7 @@ s32 func_ov002_02119afc(struct Unkov002_02119644 *a0) {
     if (v5) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v5->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
+        v5->mUnk_b0.func_020139a0(&b0, v3);
         v5->mUnk_f0.func_02013d90(v4 << 0xc, v3, 0);
     }
     return 0;
@@ -1047,7 +1047,7 @@ s32 func_ov002_02119e28(struct Unkov002_02119644 *a0) {
     s32 v4;
     s32 v5;
     CFieldActor *v6;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
@@ -1058,7 +1058,7 @@ s32 func_ov002_02119e28(struct Unkov002_02119644 *a0) {
     if (v6) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v6->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v4);
+        v6->mUnk_b0.func_020139a0(&b0, v4);
         v6->mUnk_f0.func_02013d90(v5 << 0xc, v4, v3 << 0xc);
     }
     return 0;
@@ -2845,12 +2845,12 @@ s32 func_ov002_0211c93c(struct UnkS32x5 *a0) {
 }
 
 s32 func_ov002_0211c998(s32 *a0) {
-    struct Unk0201046c *v1;
+    CActor *v1;
     UnkStruct_020287f4 *pD = &data_020b6468;
 
-    v1 = (Unk0201046c *) (func_ov002_02118414(*a0, 1));
+    v1 = (func_ov002_02118414(*a0, 1));
     if (v1) {
-        pD->func_02028980((CActor *) v1);
+        pD->func_02028980(v1);
     }
     return 0;
 }

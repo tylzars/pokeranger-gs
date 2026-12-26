@@ -599,7 +599,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     s32 v13;
     s32 v14;
     struct CFieldActorManage *v5;
-    CMenuComponent *v15;
+    CMenuButton *v15;
     s32 v18;
     CMenu *v2;
     CMenuComponent *v20;
@@ -638,7 +638,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
                 default:
                     continue;
             }
-            v15 = v2->func_0201a5f8(sp10[v10]);
+            v15 = (CMenuButton *) v2->func_0201a5f8(sp10[v10]);
             s32 x = v12->func_v11()->mUnk_00;
             s32 y = v12->func_v11()->mUnk_04;
             v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
@@ -647,8 +647,8 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
             v18 += v3->mUnk_18;
             if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
                 v15->mUnk_04 = 1;
-                ((CMenuButton *) v15)->func_0201a96c(v14);
-                ((CMenuButton *) v15)->mUnk_34.mUnk_80 = 2;
+                v15->func_0201a96c(v14);
+                v15->mUnk_34.mUnk_80 = 2;
                 v15->mUnk_14 = v17;
                 v10++;
                 v15->mUnk_18 = v18;

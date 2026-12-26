@@ -215,12 +215,12 @@ s32 func_ov023_020d1454(s32 *a0) {
 
 s32 func_ov023_020d1478(s32 *a0) {
     s32 v1;
-    void *v2;
+    CActorDataManage *v2;
 
     v1 = *a0;
     v2 = &data_ov023_020d9470.mUnk_1814;
     if (v2) {
-        ((CActorDataManage *) v2)->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
@@ -345,7 +345,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     s32 v2;
     s32 v3;
     struct Unkov023_020d16a4Y *v4;
-    struct UnkS32x2 b0;
+    Unk020031ac b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -354,7 +354,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (Unkov023_020d16a4Y *) func_ov023_020d12d8(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0((Unk020031ac *) (&b0), v3);
+        v4->mUnk_b0.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;

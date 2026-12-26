@@ -840,7 +840,7 @@ void CSkyEnemyObject::func_ov003_021112d4() {
 }
 
 void CSkyEnemyObject::func_ov003_021112fc(UnkS32x2 *a1, s32 a2, s32 a3) {
-    Unk020031ac b;
+    UnkS32x2 b;
 
     b.mUnk_00 = 0;
     b.mUnk_04 = 0;
@@ -852,7 +852,7 @@ void CSkyEnemyObject::func_ov003_021112fc(UnkS32x2 *a1, s32 a2, s32 a3) {
     }
     Unk020031ac d;
 
-    func_ov003_0210a74c((UnkS32x2 *) &b, (UnkS32x2 *) &d);
+    func_ov003_0210a74c(&b, (UnkS32x2 *) &d);
     (data_ov003_02123148->mUnk_e5c)
         ->func_ov003_02111e4c(d, *(Unk020031ac *) a1, (this)->func_ov003_0210a67c((Unkov003_0210a67cY *) &mUnk_1dc),
                               a3);
