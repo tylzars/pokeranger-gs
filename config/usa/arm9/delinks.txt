@@ -931,7 +931,7 @@ src/main/code_0205f224.cpp:
     .text       start:0x0205f224 end:0x0205f27c
     .init       start:0x020963b4 end:0x020963fc
     .ctor       start:0x020a1c08 end:0x020a1c0c
-    .bss        start:0x020bd370 end:0x020bd398
+    .bss        start:0x020bd36c end:0x020bd398
 
 // provisional: file name and boundaries
 src/main/code_0205f27c.cpp:
