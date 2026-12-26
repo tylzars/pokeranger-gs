@@ -6,8 +6,6 @@
 #include "code_0206cd1c.h"
 #include "code_0206cd5c.h"
 
-struct Unk020c4664_3;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

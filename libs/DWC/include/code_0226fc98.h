@@ -46,7 +46,6 @@ struct Unkov004_022ef364 {
     /* 004 */ s32 mIsWfc;
     /* 008 */ struct DWCAuth *mAuth;
     /* 00c */ DWCWiFiInfo mWiFiInfo;
-    /* 010 */ s32 mUnk_10;
 };
 
 #ifdef __cplusplus

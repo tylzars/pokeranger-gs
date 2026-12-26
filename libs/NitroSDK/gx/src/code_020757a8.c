@@ -1,9 +1,12 @@
+#include "code_020757a8.h"
 #include "types.h"
 #include "code_02075988.h"
 #include "code_020744a4.h"
 #include "code_020793dc.h"
 #include "mi_memory.h"
-#include "code_020757a8.h"
+#include "code_02075da8.h"
+#include "graphics_hardware_startup.h"
+#include "code_02079c48.h"
 
 void GX_LoadBG0Scr(const void *src, u32 offset, u32 size) {
     u8 *screenBase = G2_GetBG0ScrPtr();
@@ -162,5 +165,35 @@ void GXS_LoadBG3Char(const void *src, u32 offset, u32 size) {
         MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
     } else {
         MIi_CpuCopy32(src, charBase + offset, size);
+    }
+}
+
+struct Unk02076130 gSubBgExtPaletteLoadBankMask;
+
+s32 GX_ResetBankForOBJExtPltt(void);
+void GX_SetBankForBGExtPltt(s32 a0);
+s32 GX_ResetBankForBGExtPltt(void);
+
+void GX_BeginLoadBGExtPltt(void) {
+    s32 bankMask;
+
+    bankMask = GX_ResetBankForBGExtPltt();
+    gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBankMask = bankMask;
+    switch (bankMask) {
+        case 0:
+            break;
+        case 0x10:
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = HW_LCDC_VRAM_E;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
+            break;
+        case 0x40:
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6894000;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0x4000;
+            break;
+        case 0x20:
+        case 0x60:
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase = 0x6890000;
+            gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset = 0;
+            break;
     }
 }

@@ -63,14 +63,3 @@ void CARDi_SendtoPxi(u32 data, u32 wait) {
         WaitByLoop(wait);
     } while (PXI_SendWordByFifo(CARD_PULLOUT_PXI_TAG, data, 0) != 0);
 }
-
-s32 WM_Init(void *a0, u16 a1) {
-    s32 v1;
-
-    v1 = InitWirelessCore(a0, a1, 0xf00);
-    if (v1 != 0) {
-        return v1;
-    }
-    wmInitialized.work->mUnk_016 = 0;
-    return v1;
-}

@@ -12,7 +12,7 @@
 #include "types.h"
 #include "code_020892e8.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_0208ba38.h"
+#include "code_02089e44.h"
 #include "code_02079d64.h"
 #include "multiboot_beacon_and_game_info.h"
 #include "code_020897c0.h"

@@ -169,7 +169,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHe
     }
     if (loadFlag & 4) {
         if (waveEntry->mFlags & 1) {
-            loadedWaveArc = (SNDWaveArc *) LoadWaveArcTable(waveEntry->mFileId, heap, bSetAddr);
+            loadedWaveArc = LoadWaveArcTable(waveEntry->mFileId, heap, bSetAddr);
         } else {
             loadedWaveArc = LoadWaveArc(waveEntry->mFileId, heap, bSetAddr);
         }

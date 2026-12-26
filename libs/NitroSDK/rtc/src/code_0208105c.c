@@ -1,4 +1,5 @@
 #include "code_0208105c.h"
+#include "code_02081158.h"
 
 extern u32 data_020a9b1c[13];
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
@@ -41,4 +42,8 @@ s32 RTC_ConvertDateToDay(const RTCDate *date) {
     days += date->year * 365;
     days += (date->year + 3) / 4;
     return days;
+}
+
+s32 RTCi_ConvertTimeToSecond(const RTCTime *time) {
+    return (time->mHour * 0x3c + time->mMinute) * 0x3c + time->mSecond;
 }

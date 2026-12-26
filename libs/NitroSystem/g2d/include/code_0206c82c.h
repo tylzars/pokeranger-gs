@@ -19,14 +19,6 @@ struct Unk020c2280 {
     /* 000 */ u8 pad_000[0x11e0];
 };
 
-struct Unk0206c9bc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk0206c9bc;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

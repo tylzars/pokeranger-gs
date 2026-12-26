@@ -1,3 +1,6 @@
+#include "code_02094ec4.h"
+#include "array_delete.h"
+
 #pragma cplusplus on
 #pragma exceptions on
 #include "types.h"
@@ -113,4 +116,16 @@ void func_02095118(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
             CallTerminateHandler();
         }
     }
+}
+
+void FreeArray(void *a0);
+
+void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
+    if (a == NULL) {
+        return;
+    }
+    if (d != NULL) {
+        DestructArrayElements(a, ((u32 *) a)[-1], b, d);
+    }
+    FreeArray((u8 *) a - c);
 }

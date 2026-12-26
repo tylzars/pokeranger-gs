@@ -5881,8 +5881,13 @@ tgid_bak kind:data(any) addr:0x020a9b54
 prev_fid kind:data(any) addr:0x020a9b58
 data_020a9b5c kind:data(any) addr:0x020a9b5c
 data_020a9b60 kind:data(any) addr:0x020a9b60
-mbi_life_frame kind:data(any) addr:0x020a9b64
-@191 kind:data(any) addr:0x020a9b74 local
+mbi_life_frame kind:data(any) addr:0x020a9b64 local
+mbi_life_cam kind:data(any) addr:0x020a9b66 local
+mbi_life_mp kind:data(any) addr:0x020a9b68 local
+mbi_life_table_no kind:data(any) addr:0x020a9b6a local
+gameNameCursor$586 kind:data(any) addr:0x020a9b6c local
+mbi_power_save_mode kind:data(any) addr:0x020a9b70 local
+@587 kind:data(any) addr:0x020a9b74 local
 gStdioFiles kind:data(any) addr:0x020a9b88
 data_020a9c6c kind:data(any) addr:0x020a9c6c
 data_020a9c70 kind:data(any) addr:0x020a9c70
@@ -6213,6 +6218,8 @@ data_020c2230 kind:bss addr:0x020c2230
 data_020c2240 kind:bss addr:0x020c2240
 data_020c2280 kind:bss addr:0x020c2280
 sCaptureLock kind:bss addr:0x020c4640
+sAlarmLock kind:bss addr:0x020c4644
+sChannelLock kind:bss addr:0x020c4648
 sFreeList kind:bss addr:0x020c464c
 sPrioList kind:bss addr:0x020c4658
 sSeqPlayer kind:bss addr:0x020c4664
@@ -6252,7 +6259,8 @@ data_020c67e8 kind:bss addr:0x020c67e8
 data_020c67ec kind:bss addr:0x020c67ec
 OSi_ExContext kind:bss addr:0x020c6810
 OSi_TimerReserved kind:bss addr:0x020c6890
-sTickState kind:bss addr:0x020c6894
+gTickInitialized kind:bss addr:0x020c6894 local
+OSi_NeedResetTimer kind:bss addr:0x020c6898 local
 gTickOverflowCount kind:bss addr:0x020c689c
 sAlarmQueue kind:bss addr:0x020c68a4
 sVAlarmState kind:bss addr:0x020c68b0
@@ -6310,10 +6318,12 @@ gNextSeqNoFixed kind:bss(size=0x4) addr:0x020c9a44
 data_020c9a60 kind:bss addr:0x020c9a60
 gGameInfoBlock kind:bss addr:0x020c9aa0
 data_020c9b10 kind:bss addr:0x020c9b10
-gWirelessDmaNo kind:bss addr:0x020cf500
+gWirelessDmaNo kind:bss addr:0x020cf500 local
+gWMSysBuf kind:bss addr:0x020cf504 local
+gWirelessWork kind:bss addr:0x020cf508 local
 mbc kind:bss addr:0x020cf50c
 data_020cf510 kind:bss addr:0x020cf510
-gScanParams kind:bss addr:0x020cf520
+gScanParams kind:bss addr:0x020cf520 local
 mbi_task_work kind:bss addr:0x020cf540
 data_020cf544 kind:bss addr:0x020cf544
 gCtrdgEnabled kind:bss addr:0x020cf558

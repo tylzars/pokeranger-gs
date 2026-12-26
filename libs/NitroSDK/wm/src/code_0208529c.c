@@ -3,6 +3,7 @@
 #include "code_020846d0.h"
 #include "code_02085004.h"
 #include "multiboot_parent_state_machine_2.h"
+#include "code_02085380.h"
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     s32 v2;
@@ -37,4 +38,16 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
         b0[v2] = (struct Unk0208529cB *) ((u32) b0[v2 - 1] + v5->mUnk_06);
     } while (v2 < v5->mUnk_04);
     return (WMMpRecvData *) (0);
+}
+
+void OS_GetMacAddress(void *macAddress);
+void DC_InvalidateRange(void *addr, u32 size);
+s32 WMi_CheckInitialized(void);
+WMArm9Buf *GetSystemWork(void);
+
+u16 WM_GetAllowedChannel(void) {
+    if (WMi_CheckInitialized() != 0) {
+        return 0x8000;
+    }
+    return SYSTEM_WORK_PTR->mNvramUserInfo.mAllowedChannel;
 }

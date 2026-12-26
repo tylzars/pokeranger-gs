@@ -3,9 +3,6 @@
 #include "code_02077ebc.h"
 #include "code_02076f40.h"
 
-s32 gLockHoldCounts[9];
-OSMutex gLockMutexes[9];
-
 u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 
 void ConvertNewlinesNop(u8 *buffer, u32 *length);
@@ -39,38 +36,4 @@ int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     }
     FileResetBuffer(stream);
     return 0;
-}
-
-u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
-    s32 slot;
-    OSMutex *lock;
-    u32 result;
-    s32 owner;
-    if (file == &gStdioFiles[1]) {
-        slot = 3;
-    } else if (file == &gStdioFiles[2]) {
-        slot = 4;
-    } else {
-        slot = 5;
-    }
-    lock = &gLockMutexes[slot];
-    if (OS_TryLockMutex(lock) == 0) {
-        gLockOwnerThreadIds[slot] = OSi_ThreadInfo.mCurrentThread->mId;
-        gLockHoldCounts[slot] = 1;
-    } else {
-        owner = gLockOwnerThreadIds[slot];
-        if (owner == OSi_ThreadInfo.mCurrentThread->mId) {
-            gLockHoldCounts[slot]++;
-        } else {
-            OS_LockMutex(lock);
-            gLockOwnerThreadIds[slot] = OSi_ThreadInfo.mCurrentThread->mId;
-            gLockHoldCounts[slot] = 1;
-        }
-    }
-    result = FwriteBody(source, size, count, file);
-    gLockHoldCounts[slot]--;
-    if (gLockHoldCounts[slot] == 0) {
-        OS_UnlockMutex(lock);
-    }
-    return result;
 }

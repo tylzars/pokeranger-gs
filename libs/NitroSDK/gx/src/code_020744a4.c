@@ -1,4 +1,6 @@
 #include "code_020744a4.h"
+#include "color_blend_and_background_affine.h"
+#include "display_blend_affine_setup.h"
 
 void *G2_GetBG0ScrPtr(void) {
     u32 control;
@@ -276,6 +278,35 @@ void G2x_SetBlendBrightness_(vu16 *reg, u32 plane, s32 brightness) {
         reg[2] = -brightness;
     } else {
         reg[0] = plane | 0x80;
+        reg[2] = brightness;
+    }
+}
+
+// As G2x_SetBlendBrightness_, with a second blended plane and the two blend coefficients written as well.
+void G2x_SetBlendBrightnessExt_(vu16 *reg, u32 plane1, u32 plane2, u32 ev1, u32 ev2, s32 brightness) {
+    reg[1] = ev1 | (ev2 << 8);
+    if (brightness < 0) {
+        reg[0] = plane1 | 0xc0 | (plane2 << 8);
+        reg[2] = -brightness;
+    } else {
+        reg[0] = plane1 | 0x80 | (plane2 << 8);
+        reg[2] = brightness;
+    }
+}
+
+void G2x_ChangeBlendBrightness_(vu16 *reg, s32 brightness) {
+    u32 control;
+
+    control = reg[0];
+    if (brightness < 0) {
+        if ((control & 0xc0) == 0x80) {
+            reg[0] = (control & ~0xc0) | 0xc0;
+        }
+        reg[2] = -brightness;
+    } else {
+        if ((control & 0xc0) == 0xc0) {
+            reg[0] = (control & ~0xc0) | 0x80;
+        }
         reg[2] = brightness;
     }
 }

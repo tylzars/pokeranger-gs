@@ -1,7 +1,8 @@
-#include "code_020842e8.h"
 #include "code_02083c0c.h"
+#include "code_020842e8.h"
 #include "code_02076f40.h"
 #include "code_02083370.h"
+#include "code_020830cc.h"
 
 s32 CARDi_GetRomAccessor(void);
 void CARD_InitPulledOutCallback(void);
@@ -311,4 +312,12 @@ void CARD_Init(void) {
     CARDi_InitCommon();
     ((CARDRomStat *) (gRomBaseOffset + 0x20))->mFunc = (void (*)(CARDRomStat *)) CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
+}
+
+s32 CARD_WaitRomAsync(void) {
+    return CARDi_WaitAsync();
+}
+
+s32 CARDi_GetRomAccessor(void) {
+    return (s32) CARDi_ReadCard;
 }

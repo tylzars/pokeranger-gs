@@ -136,36 +136,3 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
         prev->mNext = thread->mNext;
     }
 }
-
-void OSi_RescheduleThread(void) {
-    OSThreadInfo *system;
-    OSThread *next;
-    OSThread *cur;
-
-    if (data_020c6560.schedulerLock != 0) {
-        return;
-    }
-    system = &data_020c6560.ti;
-    if (data_020c6560.ti.mIrqDepth != 0 || OS_GetProcMode() == OS_IRQ_MODE) {
-        system->mIsNeedRescheduling = TRUE;
-        return;
-    }
-    cur = *data_020c6560.pCurrent;
-    next = OS_SelectThread();
-    if (cur == next || next == NULL) {
-        return;
-    }
-    if (cur->mState != THREAD_STATE_FINISHED) {
-        if (OS_SaveContext(cur) != 0) {
-            return;
-        }
-    }
-    if (data_020c6560.switchHook != NULL) {
-        data_020c6560.switchHook(cur, next);
-    }
-    if (system->mSwitchCallback != NULL) {
-        system->mSwitchCallback(cur, next);
-    }
-    data_020c6560.ti.mCurrentThread = next;
-    OS_LoadContext(next);
-}

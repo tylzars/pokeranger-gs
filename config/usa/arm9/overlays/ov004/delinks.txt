@@ -26,11 +26,7 @@ libs/DWC/src/code_0226c4f4.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226c57c.c:
-    .text       start:0x0226c57c end:0x0226c740
-
-// provisional: file name and boundaries
-libs/DWC/src/code_0226c740.c:
-    .text       start:0x0226c740 end:0x0226c920
+    .text       start:0x0226c57c end:0x0226c920
 
 // provisional: file name and boundaries
 libs/DWC/src/access_point_state.c:
@@ -104,16 +100,7 @@ libs/DWC/src/code_0226d804.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226d8e0.c:
-    .text       start:0x0226d8e0 end:0x0226d9f0
-
-// provisional: file name and boundaries
-libs/DWC/src/code_0226d9f0.c:
-    complete
-    .text       start:0x0226d9f0 end:0x0226da84
-
-// provisional: file name and boundaries
-libs/DWC/src/code_0226da84.c:
-    .text       start:0x0226da84 end:0x0226dc1c
+    .text       start:0x0226d8e0 end:0x0226dc1c
     .rodata     start:0x022acb30 end:0x022acb4c
     .data       start:0x022b0160 end:0x022b016c
 
@@ -204,35 +191,15 @@ libs/DWC/src/code_0226efc4.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226f034.c:
-    complete
-    .text       start:0x0226f034 end:0x0226f19c
-
-// provisional: file name and boundaries
-libs/DWC/src/code_0226f19c.c:
-    .text       start:0x0226f19c end:0x0226fc98
+    .text       start:0x0226f034 end:0x0226fc78
     .rodata     start:0x022acc14 end:0x022acc18
     .bss        start:0x022ef354 end:0x022ef358
 
 // provisional: file name and boundaries
-libs/DWC/src/code_0226fc98.c:
-    .text       start:0x0226fc98 end:0x02270060
-    .data       start:0x022b023c end:0x022b025c
-
-// provisional: file name and boundaries
-libs/DWC/src/code_02270060.c:
-    .text       start:0x02270060 end:0x02270170
-    .bss        start:0x022ef370 end:0x022ef384
-
-// provisional: file name and boundaries
-libs/DWC/src/code_02270170.c:
-    .text       start:0x02270170 end:0x022705fc
-    .data       start:0x022b027c end:0x022b0298
-
-// provisional: file name and boundaries
-libs/DWC/src/code_022705fc.c:
-    .text       start:0x022705fc end:0x02270ad4
-    .data       start:0x022b0298 end:0x022b0328
-    .bss        start:0x022ef38c end:0x022ef390
+libs/DWC/src/code_0226fc78.c:
+    .text       start:0x0226fc78 end:0x02270ad4
+    .data       start:0x022b01f8 end:0x022b0328
+    .bss        start:0x022ef364 end:0x022ef384
 
 // provisional: file name and boundaries
 libs/DWC/src/code_02270ad4.c:
@@ -242,35 +209,22 @@ libs/DWC/src/code_02270ad4.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022710d0.c:
-    .text       start:0x022710d0 end:0x02271ad4
+    .text       start:0x022710d0 end:0x02272470
+    .data       start:0x022b0580 end:0x022b0590
 
 // provisional: file name and boundaries
-libs/DWC/src/code_02271ad4.c:
-    .text       start:0x02271ad4 end:0x02271be0
-    .data       start:0x022b0580 end:0x022b058c
-
-// provisional: file name and boundaries
-libs/DWC/src/code_02271be0.c:
-    .text       start:0x02271be0 end:0x02271c68
-    .data       start:0x022b058c end:0x022b0590
-
-// provisional: file name and boundaries
-libs/DWC/src/code_02271c68.c:
-    .text       start:0x02271c68 end:0x02271c74
-
-// provisional: file name and boundaries
-libs/DWC/src/code_02271c74.c:
-    .text       start:0x02271c74 end:0x02272790
+libs/DWC/src/code_02272470.c:
+    .text       start:0x02272470 end:0x02272790
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022736a4.c:
-    .text       start:0x022736a4 end:0x02273d24
-    .bss        start:0x022ef418 end:0x022ef41c
+    .text       start:0x022736a4 end:0x02273f6c
     .data       start:0x022b0868 end:0x022b0938
+    .bss        start:0x022ef418 end:0x022ef41c
 
 // provisional: file name and boundaries
-libs/DWC/src/code_02273d24.c:
-    .text       start:0x02273d24 end:0x0227425c
+libs/DWC/src/code_02273f6c.c:
+    .text       start:0x02273f6c end:0x02274288
     .data       start:0x022b0980 end:0x022b09c8
 
 libs/DWC/src/root_ca_global_sign.c:
@@ -319,11 +273,6 @@ libs/DWC/src/root_ca_rsa_secure_server.c:
 libs/DWC/src/root_ca_global_sign_r2.c:
     complete
     .data       start:0x022b15c8 end:0x022b1710
-
-// provisional: file name and boundaries
-libs/DWC/src/code_0227425c.c:
-    complete
-    .text       start:0x0227425c end:0x02274288
 
 // provisional: file name and boundaries
 libs/NitroDWC/bm/src/code_02274288.c:

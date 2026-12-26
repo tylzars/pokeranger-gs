@@ -220,7 +220,7 @@ void func_020061a0(struct Unk02005fc4Z *a0, s32 a1) {
 
 void func_020061bc(struct Unk02005fc4Z *a0, s32 a1) {
     a0->mUnk_c0 = a1;
-    NNS_SndPlayerSetTempoRatio((struct Unk020c4664_2 **) &a0->mUnk_b0, a1);
+    NNS_SndPlayerSetTempoRatio((NNSSndSeqPlayer **) &a0->mUnk_b0, a1);
 }
 
 void func_020061d0(struct Unk02005fc4Z *a0, s32 a1) {
@@ -270,7 +270,7 @@ void func_02006294(struct Unk02005fc4Z *a0, s32 a1) {
     if (v1 > 0x7f) {
         v1 = 0x7f;
     }
-    func_0206ccec((struct Unk0206ccecB **) &a0->mUnk_b4, 0xffff, v1);
+    func_0206ccec((NNSSndSeqPlayer **) &a0->mUnk_b4, 0xffff, v1);
 }
 
 void func_020062bc(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
