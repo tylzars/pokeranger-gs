@@ -74,6 +74,29 @@ struct Unkov003_020d1d38T {
     /* 28 */ struct Unkov003_020d3254D mUnk_28;
 };
 
+/* one pokemon carried into a capture */
+struct Unk020418d4Z {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x3];
+    /* 11 */ u8 mUnk_11[7];
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ u8 mUnk_1d;
+    /* 1e */ u16 mUnk_1e;
+    /* 20 */ u16 mUnk_20[10];
+};
+
 struct Unk020b797c {
     Unk020b797c() {
         func_020418d4((struct Unk020418d4Y *) this);
@@ -86,24 +109,7 @@ struct Unk020b797c {
     /* 008 */ u8 mUnk_08;
     /* 009 */ u8 pad_09[0x3];
     /* 00c */ struct Unk02061940B mUnk_0c[8];
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ u16 mUnk_70;
-    /* 072 */ u16 mUnk_72;
-    /* 074 */ u8 mUnk_74;
-    /* 075 */ u8 mUnk_75;
-    /* 076 */ u8 mUnk_76;
-    /* 077 */ u8 mUnk_77;
-    /* 078 */ u8 mUnk_78;
-    /* 079 */ u8 mUnk_79;
-    /* 07a */ u8 pad_7a[0xa];
-    /* 084 */ u8 mUnk_84;
-    /* 085 */ u8 mUnk_85;
-    /* 086 */ u8 mUnk_86;
-    /* 087 */ u8 mUnk_87;
-    /* 088 */ u8 mUnk_88;
-    /* 089 */ u8 mUnk_89;
-    /* 08a */ u16 mUnk_8a;
-    /* 08c */ u16 mUnk_8c[88];
+    /* 06c */ struct Unk020418d4Z mUnk_6c[4];
     /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
     /* 158 */ u8 pad_158[0x4];
     /* 15c */ struct Unkov003_020d1d38T mUnk_15c;

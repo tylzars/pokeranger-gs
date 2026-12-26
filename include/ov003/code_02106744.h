@@ -30,22 +30,4 @@ struct Unkov003_02106744 {
     /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
 };
 
-struct Unkov003_020d9b80W {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 mUnk_09;
-    /* 00a */ u8 mUnk_0a;
-    /* 00b */ u8 mUnk_0b;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
-    /* 00e */ u8 pad_0e[0x3];
-    /* 011 */ u8 mUnk_11[7];
-    /* 018 */ u8 mUnk_18;
-    /* 019 */ u8 pad_19[0x5];
-    /* 01e */ u16 mUnk_1e;
-    /* 020 */ u16 mUnk_20[1];
-};
-
 void LoadCapturePokemon(CSkyCaptureContext *a0);

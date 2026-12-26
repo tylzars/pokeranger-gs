@@ -3,27 +3,6 @@
 
 struct Unk020b797c data_020b797c;
 
-struct Unk020418d4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x4];
-    /* 11 */ u8 mUnk_11[7];
-    /* 18 */ u8 pad_18[0x1];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u8 pad_20[0x14];
-};
-
 struct Unk020418d4Y {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;

@@ -91,7 +91,7 @@ void func_ov003_020da43c(Unkov003_020da348 *a0) {
     if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
         return;
     }
-    if (data_020b797c.mUnk_85 == 0) {
+    if (data_020b797c.mUnk_6c[0].mUnk_19 == 0) {
         return;
     }
     data_020b617c.func_02021d6c(0xd2);

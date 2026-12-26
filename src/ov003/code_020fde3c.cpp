@@ -121,7 +121,7 @@ s32 func_ov003_020fe01c(void) {
 
 s32 func_ov003_020fe038(void) {
     data_ov003_0211e224->func_ov003_020d4230();
-    data_020b797c.mUnk_85 = 1;
+    data_020b797c.mUnk_6c[0].mUnk_19 = 1;
     return 0;
 }
 
