@@ -32,4 +32,3 @@ struct Unk02096e1c {
 };
 
 extern const struct Unk02096e1c data_02096e1c[20];
-

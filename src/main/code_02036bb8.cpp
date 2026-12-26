@@ -596,8 +596,8 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk02030ad0 *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
 
-    v1->mUnk_27c[0].mUnk_00 = (struct Unk020292c4B *) mUnk_1a0[a1];
-    v1->mUnk_27c[0].mUnk_04 = (struct Unk020031ac *) mUnk_1b4[a1];
+    v1->mUnk_27c[0].mUnk_00 = mUnk_1a0[a1];
+    v1->mUnk_27c[0].mUnk_04 = mUnk_1b4[a1];
     v1->mUnk_27c[0].mUnk_14 = 0x28;
     v1->mUnk_27c[0].mUnk_08 = 0;
     v1->mUnk_27c[0].mUnk_0c = 0;

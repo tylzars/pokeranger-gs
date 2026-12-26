@@ -221,7 +221,7 @@ void *func_020042dc(void) {
 }
 
 struct Unkov026_020df464 *func_020042e8(void) {
-    return (struct Unkov026_020df464 *) data_020bd32c.mUnk_00;
+    return data_020bd32c.mUnk_00;
 }
 
 struct Unk020628b4 *func_020042f8(void) {

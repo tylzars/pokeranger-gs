@@ -138,7 +138,14 @@ struct UnkS32x12 {
     /* 2c */ s32 mUnk_2c;
 };
 
-struct UnkS32x2 {
+struct Unkov003_020f26f4B;
+
+struct Unk020031ac {
+#ifdef __cplusplus
+    s32 func_020031ac();
+    s32 func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);
+#endif
+
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

@@ -28,7 +28,6 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
-
 #pragma optimization_level 3
 
 CMenuLabel::CMenuLabel() {
@@ -154,4 +153,3 @@ void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_5c = (mUnk_4c - mUnk_54) / mUnk_64;
     mUnk_60 = (mUnk_50 - mUnk_58) / mUnk_64;
 }
-

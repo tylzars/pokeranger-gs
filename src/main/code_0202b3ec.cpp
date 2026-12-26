@@ -145,7 +145,7 @@ void CEnvEffectEncounter::func_v7(void *a1) {
     mUnk_98 = v1 / 2;
     mUnk_9a = mUnk_94;
     v2 = p1->mUnk_00;
-    v3 = (Unk020031ac *) (p1->mUnk_04);
+    v3 = p1->mUnk_04;
     mUnk_80 = 8 << v2->mUnk_20;
     mUnk_84 = 8 << v2->mUnk_24;
     mUnk_a8.mUnk_00 = v2;

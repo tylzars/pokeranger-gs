@@ -395,7 +395,7 @@ public:
     UnkStruct_02029a00();
     ~UnkStruct_02029a00();
     struct Unk020292c4B *func_02029a00(s32 a1);
-    struct UnkS32x2 *func_02029a30(s32 a1);
+    struct Unk020031ac *func_02029a30(s32 a1);
     struct Unk02029a60 *func_02029a60(s32 a1);
     void func_02029808(s32 a1, s32 a2);
     void func_02029958();
@@ -574,7 +574,7 @@ public:
     s32 func_020331c4();
     void func_02033214();
     void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
-    void func_02032f8c(s32 a1, struct Unk020292c4B *a2, struct UnkS32x2 *a3);
+    void func_02032f8c(s32 a1, struct Unk020292c4B *a2, struct Unk020031ac *a3);
     void func_02032e1c(struct Unk02030ad0 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;
@@ -600,7 +600,7 @@ public:
     /* 198 */ struct Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203ad40B *mUnk_19c;
     /* 1a0 */ struct Unk020292c4B *mUnk_1a0[5];
-    /* 1b4 */ struct UnkS32x2 *mUnk_1b4[5];
+    /* 1b4 */ struct Unk020031ac *mUnk_1b4[5];
     /* 1c8 */ s32 mUnk_1c8[5];
     /* 1dc */ s32 mUnk_1dc[5];
     /* 1f0 */ u8 pad_1f0[0x28];

@@ -691,14 +691,14 @@ struct Unk020292c4B *UnkStruct_02029a00::func_02029a00(s32 a1) {
     return v1;
 }
 
-struct UnkS32x2 *UnkStruct_02029a00::func_02029a30(s32 a1) {
-    struct UnkS32x2 *v1;
+struct Unk020031ac *UnkStruct_02029a00::func_02029a30(s32 a1) {
+    struct Unk020031ac *v1;
     s32 v2;
 
     v1 = 0;
     v2 = func_0202a34c(1, a1);
     if (v2 != -1) {
-        v1 = (struct UnkS32x2 *) mUnk_100[v2].mUnk_04;
+        v1 = (struct Unk020031ac *) mUnk_100[v2].mUnk_04;
     }
     return v1;
 }
