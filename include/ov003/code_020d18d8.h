@@ -16,7 +16,8 @@ extern struct UnkS32x3 data_ov003_0211a914[];
 extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
 extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
 extern class CCaptureUpper data_ov003_0211e524;
-extern void *data_ov003_0211e658[];
+/* points at the capture assist table */
+extern void *data_ov003_0211e658;
 struct Unkov003_020f360cY {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;

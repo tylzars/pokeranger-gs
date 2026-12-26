@@ -111,8 +111,8 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     func_ov003_020e461c(data_ov003_0211e230, 1, 1, (s32) this);
     data_020b7c78.func_02041f08();
     data_020b7c78.func_02041f14(1);
-    func_ov003_020e9210(data_ov003_0211e658);
-    func_ov003_020e921c(data_ov003_0211e658);
+    func_ov003_020e9210(&data_ov003_0211e658);
+    func_ov003_020e921c(&data_ov003_0211e658);
     func_ov003_021176e4((struct Unkov003_021176e4 *) &mUnk_388);
 }
 

@@ -172,8 +172,8 @@ void CCaptureContext::func_ov003_020d1d38() {
     }
     data_020b7c78.func_02041f08();
     data_020b7c78.func_02041f14((s32)::func_ov003_020d40cc(this));
-    func_ov003_020e9210(data_ov003_0211e658);
-    func_ov003_020e921c(data_ov003_0211e658);
+    func_ov003_020e9210(&data_ov003_0211e658);
+    func_ov003_020e921c(&data_ov003_0211e658);
     data_020b7ca4.func_02042030();
     data_020b7ca4.func_02042040();
     func_ov003_020d1a68((s32) &data_ov003_0211e134);
