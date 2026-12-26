@@ -3,6 +3,14 @@
 #include "registers.h"
 #include "types.h"
 
+enum G3TexFormat { G3_TEX_FORMAT_NONE, G3_TEX_FORMAT_DIRECT = 7 };
+enum G3TexGen { G3_TEX_GEN_NONE, G3_TEX_GEN_TEXCOORD, G3_TEX_GEN_VERTEX = 3 };
+enum G3TexSizeS { G3_TEX_SIZE_S_8, G3_TEX_SIZE_S_16, G3_TEX_SIZE_S_32, G3_TEX_SIZE_S_1024 = 7 };
+enum G3TexSizeT { G3_TEX_SIZE_T_8, G3_TEX_SIZE_T_16, G3_TEX_SIZE_T_32, G3_TEX_SIZE_T_1024 = 7 };
+enum G3TexRepeat { G3_TEX_REPEAT_NONE, G3_TEX_REPEAT_ST = 3 };
+enum G3TexFlip { G3_TEX_FLIP_NONE, G3_TEX_FLIP_ST = 3 };
+enum G3TexColor0 { G3_TEX_COLOR0_USE, G3_TEX_COLOR0_TRANSPARENT };
+
 static inline void G3_MtxMode(s32 mode) {
     reg_G3_MTX_MODE = mode;
 }
@@ -56,8 +64,9 @@ static inline void G3_PolygonAttr(s32 light, s32 mode, s32 cull, s32 id, s32 alp
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16);
 }
 
-static inline void G3_TexImageParam(s32 format, s32 gen, s32 sizeS, s32 sizeT, s32 repeat, s32 flip, s32 color0,
-                                    u32 address) {
+static inline void G3_TexImageParam(enum G3TexFormat format, enum G3TexGen gen, enum G3TexSizeS sizeS,
+                                    enum G3TexSizeT sizeT, enum G3TexRepeat repeat, enum G3TexFlip flip,
+                                    enum G3TexColor0 color0, u32 address) {
     reg_G3_TEXIMAGE_PARAM = (address >> 3) | (format << 26) | (gen << 30) | (sizeS << 20) | (sizeT << 23) |
                             (repeat << 16) | (flip << 18) | (color0 << 29);
 }

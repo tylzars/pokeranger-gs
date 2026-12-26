@@ -1183,7 +1183,6 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *p2) {
     return 1;
 }
 
-// non-matching: regs, sched
 void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unk02015be8B *v2;
     s32 v3;
@@ -1212,7 +1211,8 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 v4 = v2->mUnk_0e;
                 reg_G3_TEXPLTT_BASE = (u32) (mUnk_20 + (v2->mUnk_04 << 5)) >> 4 - (mUnk_18 == 2);
                 v5 = (s16) (v4 + 0x20);
-                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | ((u32) v2->mUnk_00 >> 3) | 0x60000000;
+                G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
+                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, (u32) v2->mUnk_00);
                 reg_G3_BEGIN_VTXS = 1;
                 v6 = (s16) v3;
                 v7 = (s16) v4;

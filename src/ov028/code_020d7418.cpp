@@ -82,7 +82,6 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
     return 1;
 }
 
-// non-matching: regs, sched
 void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d7404B *v2;
     u8 sp4[64];
@@ -102,7 +101,8 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
                 s32 x = v2->mUnk_0c;
                 s32 y = v2->mUnk_0e;
                 G3_TexPlttBase((u32) (mUnk_20 + (v2->mUnk_04 << 5)), mUnk_18);
-                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | (v2->mUnk_00 >> 3) | 0x60000000;
+                G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
+                                 G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, v2->mUnk_00);
                 G3_Begin(1);
                 G3_TexCoord(0, 0);
                 G3_Vtx(x, y, 0);
