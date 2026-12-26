@@ -44,23 +44,6 @@ void CCaptureUpperPokemonScreen::func_v4() {
     mUnk_23e0 = 0;
 }
 
-struct Unk020601d4_2 {
-    /* 00 */ class UnkStruct_02016094 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
-    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
-    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
 s32 CCaptureUpperPokemonScreen::func_v5() {
     CCaptureUpperPokemonScreen *a0 = this;
     if (a0->mUnk_23e0 == 0) {
@@ -73,7 +56,7 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
         }
         return 0;
     }
-    return func_02060444((Unk020601d4_2 *) &a0->mUnk_1c);
+    return a0->mUnk_1c.func_02060444();
 }
 
 void CCaptureUpperPokemonScreen::func_v6() {
