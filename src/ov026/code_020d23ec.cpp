@@ -566,21 +566,18 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
     }
 }
 
-// non-matching: regs, sched
 void CMultiPlayQuestDictionaryScene::func_ov026_020d38ac() {
-    s32 v1;
-    s32 *v3;
+    s32 v1 = mUnk_23f4;
 
-    v1 = mUnk_23f4;
     if (mUnk_23cc == 0) {
-        v3 = (s32 *) data_ov026_020e5d00;
+        s32 *v3 = (s32 *) data_ov026_020e5d00;
+        mUnk_23f8 = v3[v1 * 2];
+        mUnk_23fc = v3[v1 * 2 + 1];
     } else {
-        v3 = (s32 *) data_ov026_020e5db0;
+        s32 *v3 = (s32 *) data_ov026_020e5db0;
+        mUnk_23f8 = v3[v1 * 2];
+        mUnk_23fc = v3[v1 * 2 + 1];
     }
-    s32 a = v3[v1 * 2];
-    s32 b = v3[v1 * 2 + 1];
-    mUnk_23f8 = a;
-    mUnk_23fc = b;
     mUnk_2400 = mUnk_23f8;
 }
 
