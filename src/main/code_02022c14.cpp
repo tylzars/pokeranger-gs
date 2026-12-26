@@ -348,8 +348,8 @@ void UnkStruct_020287f4::func_02023108() {
     CEnvEffectEmitterBase *v7;
     CEnvEffectEmitterBase *v8;
     s32 v9;
-    CEnvEffectBase *v10;
-    CEnvEffectBase *v11;
+    CEnvEfParamPrim *v10;
+    CEnvEfParamPrim *v11;
 
     o->mUnk_4e8.func_02029964();
     for (v1 = 0; v1 < 0x20; v1++) {

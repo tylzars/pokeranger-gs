@@ -452,7 +452,7 @@ public:
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
-    /* 100 */ CEnvEffectBase *mUnk_100[84];
+    /* 100 */ class CEnvEfParamPrim *mUnk_100[84];
     /* 250 */ s32 mUnk_250[84];
     /* 3a0 */ struct Unk01ff8050B **mUnk_3a0[21];
     /* 3f4 */ class CEnvEffectEmitterBase *mUnk_3f4[20];
