@@ -1119,9 +1119,9 @@ s32 Unk020bd32c::func_0205e3f8() {
     return func_0205bd10_inline()->mUnk_30 >= 0x3e8;
 }
 
-void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2) {
-    struct Vec3 b36;
-    struct UnkS32x4 b20;
+void Unk020bd32c::func_0205e43c(RTCTime *a1, RTCDate *a2) {
+    RTCTime b36;
+    RTCDate b20;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1140,22 +1140,22 @@ void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2) {
         return;
     }
     if (!a1) {
-        RTC_GetTime((RTCTime *) &b36);
+        RTC_GetTime(&b36);
         a1 = &b36;
     }
     if (!a2) {
-        RTC_GetDate((RTCDate *) &b20);
+        RTC_GetDate(&b20);
         a2 = &b20;
     }
     if (func_0205bd10_inline()->mUnk_18ce == 0) {
         v7 = mUnk_10;
         v8 = mUnk_14;
-        v1 = a2->mUnk_00 - v7;
-        v2 = a2->mUnk_04 - v8;
-        v3 = a2->mUnk_08 - mUnk_18;
-        v4 = a1->x - mUnk_20;
-        v5 = a1->y - mUnk_24;
-        v6 = a1->z - mUnk_28;
+        v1 = a2->year - v7;
+        v2 = a2->month - v8;
+        v3 = a2->day - mUnk_18;
+        v4 = a1->mHour - mUnk_20;
+        v5 = a1->mMinute - mUnk_24;
+        v6 = a1->mSecond - mUnk_28;
         while (v1 < 0) {
             v1 += 100;
         }
@@ -1239,30 +1239,30 @@ void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2) {
         func_0205bd10_inline()->mUnk_18cc = 59;
         func_0205bd10_inline()->mUnk_18cd = 59;
     }
-    mUnk_20 = a1->x;
-    mUnk_24 = a1->y;
-    mUnk_28 = a1->z;
-    mUnk_10 = a2->mUnk_00;
-    mUnk_14 = a2->mUnk_04;
-    mUnk_18 = a2->mUnk_08;
-    mUnk_1c = a2->mUnk_0c;
+    mUnk_20 = a1->mHour;
+    mUnk_24 = a1->mMinute;
+    mUnk_28 = a1->mSecond;
+    mUnk_10 = a2->year;
+    mUnk_14 = a2->month;
+    mUnk_18 = a2->day;
+    mUnk_1c = a2->week;
 }
 
 void Unk020bd32c::func_0205e8b0() {
-    struct Vec3 b16;
-    struct UnkS32x4 b0;
+    RTCTime b16;
+    RTCDate b0;
 
-    RTC_GetTime((RTCTime *) &b16);
-    RTC_GetDate((RTCDate *) &b0);
+    RTC_GetTime(&b16);
+    RTC_GetDate(&b0);
     if (mUnk_08 << 0x1d >> 0x1f == 0) {
         mUnk_08 |= 4;
-        mUnk_20 = b16.x;
-        mUnk_24 = b16.y;
-        mUnk_28 = b16.z;
-        mUnk_10 = b0.mUnk_00;
-        mUnk_14 = b0.mUnk_04;
-        mUnk_18 = b0.mUnk_08;
-        mUnk_1c = b0.mUnk_0c;
+        mUnk_20 = b16.mHour;
+        mUnk_24 = b16.mMinute;
+        mUnk_28 = b16.mSecond;
+        mUnk_10 = b0.year;
+        mUnk_14 = b0.month;
+        mUnk_18 = b0.day;
+        mUnk_1c = b0.week;
         return;
     }
     func_0205e43c(&b16, &b0);

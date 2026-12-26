@@ -202,21 +202,21 @@ CTouchPanelDirect::~CTouchPanelDirect() {
 
 s32 CTouchPanelDirect::func_v3(struct UnkU16x4 *a1) {
     CTouchPanelDirect *a0 = this;
-    struct UnkU16x4 *v1 __attribute__((aligned(4)));
+    TPData *v1 __attribute__((aligned(4)));
     s32 v2;
-    struct UnkU16x4 sp0;
+    TPData sp0;
 
     if (a0->mUnk_92 == 0) {
         if (PM_GetLCDPower() == 1) {
             v1 = &sp0;
-            v1->mUnk_00 = 0;
-            v1->mUnk_02 = 0;
-            v1->mUnk_04 = 0;
-            v1->mUnk_06 = 0;
+            v1->x = 0;
+            v1->y = 0;
+            v1->touch = 0;
+            v1->validity = 0;
             do {
                 TP_RequestSamplingAsync();
-            } while (TP_WaitRawResult((TPData *) v1) != 0);
-            TP_GetCalibratedPoint((TPData *) a1, (const TPData *) &sp0);
+            } while (TP_WaitRawResult(v1) != 0);
+            TP_GetCalibratedPoint((TPData *) a1, &sp0);
         } else {
             a1->mUnk_00 = 0;
             a1->mUnk_02 = 0;
@@ -274,7 +274,7 @@ void func_02001b34(void) {
     s32 v2;
     s16 v9;
     TPData *v10;
-    u8 sp0[8];
+    TPData sp0;
 
     v1 = data_020aa18c;
     if (data_020aa18c == 0) {
@@ -297,10 +297,10 @@ void func_02001b34(void) {
         }
         v10 = (TPData *) ((u8 *) v1 + 0x42 + (v9 << 3));
         if (v10->validity == 0 && v10->touch != 0) {
-            TP_GetCalibratedPoint((TPData *) sp0, v10);
+            TP_GetCalibratedPoint(&sp0, v10);
             v3++;
-            v6->mUnk_00 = ((TPData *) sp0)->x;
-            v6->mUnk_02 = ((TPData *) sp0)->y;
+            v6->mUnk_00 = sp0.x;
+            v6->mUnk_02 = sp0.y;
             v6++;
         }
     }

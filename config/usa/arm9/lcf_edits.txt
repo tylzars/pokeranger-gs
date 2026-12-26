@@ -555,7 +555,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5284 0
+alias func_0200bb50 __arraydtor$5290 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -6849,7 +6849,7 @@ alias func_0205daf4 _ZN11Unk020bd32c13func_0205daf4Eiii 0
 alias func_0205db50 _ZN11Unk020bd32c13func_0205db50Ei 0
 alias func_0205dc50 _ZN11Unk020bd32c13func_0205dc50Ei 0
 alias func_0205dd9c _ZN11Unk020bd32c13func_0205dd9cEv 0
-alias func_0205e43c _ZN11Unk020bd32c13func_0205e43cEP4Vec3P8UnkS32x4 0
+alias func_0205e43c _ZN11Unk020bd32c13func_0205e43cEP7RTCTimeP7RTCDate 0
 alias func_02060148 _Z13func_02060148P11Unk02060148ii 0
 alias func_020601dc _Z13func_020601dcPh 0
 alias func_02060444 _ZN18UnkStruct_020601cc13func_02060444Ev 0

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02081170.h"
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
@@ -230,7 +231,7 @@ public:
     void func_0205e2f0(s32 a1);
     s32 func_0205e3d8();
     s32 func_0205e3f8();
-    void func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2);
+    void func_0205e43c(struct RTCTime *a1, RTCDate *a2);
     void func_0205e8b0();
     void func_0205e93c();
     s32 func_0205e970();

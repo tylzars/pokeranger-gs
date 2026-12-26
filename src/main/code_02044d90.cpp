@@ -35,9 +35,9 @@ s32 CCommuConnectBase::func_v18(s32 a1) {
 }
 
 void CCommuConnectBase::func_v3() {
-    u8 b0[84];
+    OSOwnerInfo b0;
 
-    OS_GetOwnerInfo((OSOwnerInfo *) b0);
+    OS_GetOwnerInfo(&b0);
     WVR_StartUpAsync(4, (s32(*)()) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
 }

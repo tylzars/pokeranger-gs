@@ -64,8 +64,8 @@ void CPowerManage::func_v1() {
     s32 v2;
     s32 (*v3)(...);
     s32 (*v4)(...);
-    struct UnkS32x3 b16;
-    struct UnkS32x4 b0;
+    RTCTime b16;
+    RTCDate b0;
 
     v1 = mUnk_04 == 0;
     if (v1 == 0) {
@@ -77,15 +77,15 @@ void CPowerManage::func_v1() {
             case 0:
                 data_020bd32c.func_0205e43c(0, 0);
                 PM_GoSleepMode(0xc, 0, 0);
-                RTC_GetTime((RTCTime *) &b16);
-                RTC_GetDate((RTCDate *) &b0);
-                data_020bd32c.mUnk_20 = b16.mUnk_00;
-                data_020bd32c.mUnk_24 = b16.mUnk_04;
-                data_020bd32c.mUnk_28 = b16.mUnk_08;
-                data_020bd32c.mUnk_10 = b0.mUnk_00;
-                data_020bd32c.mUnk_14 = b0.mUnk_04;
-                data_020bd32c.mUnk_18 = b0.mUnk_08;
-                data_020bd32c.mUnk_1c = b0.mUnk_0c;
+                RTC_GetTime(&b16);
+                RTC_GetDate(&b0);
+                data_020bd32c.mUnk_20 = b16.mHour;
+                data_020bd32c.mUnk_24 = b16.mMinute;
+                data_020bd32c.mUnk_28 = b16.mSecond;
+                data_020bd32c.mUnk_10 = b0.year;
+                data_020bd32c.mUnk_14 = b0.month;
+                data_020bd32c.mUnk_18 = b0.day;
+                data_020bd32c.mUnk_1c = b0.week;
                 v3 = mUnk_0c;
                 if (v3 == 0) {
                     return;

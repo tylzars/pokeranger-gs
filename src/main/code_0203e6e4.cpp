@@ -66,20 +66,6 @@ void func_0203e6e4(s32 a0) {
     func_0203dee0(a0);
 }
 
-struct Unk0203e714Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[7];
-};
-
-struct Unk0203e714Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[9];
-};
-
 extern s32 data_020a4750;
 extern s32 data_020b6d10;
 
@@ -91,8 +77,8 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
     s32 v1;
     s32 v3;
     s32 v4;
-    struct Unk0203e714Z sp2c;
-    struct Unk0203e714Y sp0;
+    FSOverlayInfo sp2c;
+    FSOverlayInfo sp0;
 
     v1 = data_020a4750;
     if (a0 != v1) {
@@ -105,15 +91,15 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
         }
     }
     if (data_020a4750 != -1) {
-        if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) (&sp2c), 0, a0) != 0) {
-            v3 = (sp2c.mUnk_04 + (sp2c.mUnk_08 + sp2c.mUnk_0c) + 0xf) & ~0xf;
-        } else if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) &sp2c, 0, 0) != 0) {
-            v3 = (sp2c.mUnk_04 + 0xf) & ~0xf;
+        if ((s32) FS_LoadOverlayInfo(&sp2c, 0, a0) != 0) {
+            v3 = ((u32) sp2c.mRamAddress + (sp2c.mRamSize + sp2c.mBssSize) + 0xf) & ~0xf;
+        } else if ((s32) FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
+            v3 = ((u32) sp2c.mRamAddress + 0xf) & ~0xf;
         } else {
             v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
         }
-    } else if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) (&sp2c), 0, 0) != 0) {
-        v3 = (sp2c.mUnk_04 + 0xf) & ~0xf;
+    } else if ((s32) FS_LoadOverlayInfo(&sp2c, 0, 0) != 0) {
+        v3 = ((u32) sp2c.mRamAddress + 0xf) & ~0xf;
     } else {
         v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
     }
@@ -123,8 +109,8 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
             FS_LoadOverlay(0, id);
             data_020b6d10 = 1;
         }
-        if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) &sp0, 0, id) != 0) {
-            v4 = sp0.mUnk_04 & ~0xf;
+        if ((s32) FS_LoadOverlayInfo(&sp0, 0, id) != 0) {
+            v4 = (u32) sp0.mRamAddress & ~0xf;
         } else {
             v4 = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
         }
