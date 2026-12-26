@@ -19,7 +19,7 @@ void func_ov027_020d11a0(void) {
         return;
     }
     for (i = 0; i < 8; i++) {
-        data_ov027_020eac90->mUnk_340[i] = 0;
+        data_ov027_020eac90->mPlayerData[i] = 0;
     }
     if (data_ov027_020eac90 != 0) {
         func_02001124(data_ov027_020eac90);
@@ -31,8 +31,8 @@ void func_ov027_020d11fc(void) {
     s32 v1;
 
     v1 = func_ov027_020d52f0();
-    OS_GetMacAddress(data_ov027_020eac90->mUnk_000[v1].mUnk_5c);
-    func_ov027_020d4ad4(3, data_ov027_020eac90->mUnk_000[v1].pad_00, sizeof(struct Unkov027_020d11a0B));
+    OS_GetMacAddress(data_ov027_020eac90->mPlayers[v1].mMacAddress);
+    func_ov027_020d4ad4(3, data_ov027_020eac90->mPlayers[v1].pad_00, sizeof(struct Unkov027_020d11a0B));
 }
 
 s32 func_ov027_020d1240(void) {
@@ -49,16 +49,16 @@ void func_ov027_020d1264(s32 a0, s32 a1, struct Unkov027_020d11a0B *a2) {
     if (data_ov027_020eac90 == 0) {
         return;
     }
-    if (a2->mUnk_20.mUnk_19 != 2) {
+    if (a2->mData.mUnk_19 != 2) {
         WM_Disconnect(0, (u16) a0);
         return;
     }
-    MI_CpuCopy8(a2, &data_ov027_020eac90->mUnk_000[a2->mUnk_62], sizeof(struct Unkov027_020d11a0B));
-    data_ov027_020eac90->mUnk_39a = a2->mUnk_62;
-    if (data_ov027_020eac90->mUnk_390[data_ov027_020eac90->mUnk_39a] < 2) {
-        data_ov027_020eac90->mUnk_390[data_ov027_020eac90->mUnk_39a] = 1;
-        if (data_ov027_020eac90->mUnk_39a == func_ov027_020d52f0()) {
-            data_ov027_020eac90->mUnk_390[data_ov027_020eac90->mUnk_39a] = 3;
+    MI_CpuCopy8(a2, &data_ov027_020eac90->mPlayers[a2->mAid], sizeof(struct Unkov027_020d11a0B));
+    data_ov027_020eac90->mLastAid = a2->mAid;
+    if (data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] < 2) {
+        data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] = 1;
+        if (data_ov027_020eac90->mLastAid == func_ov027_020d52f0()) {
+            data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] = 3;
         }
     }
 }
@@ -67,23 +67,23 @@ void func_ov027_020d1310(s32 a0, s32 a1, struct Unkov027_020d11a0B *a2) {
     if (data_ov027_020eac90 == 0) {
         return;
     }
-    if (a2->mUnk_20.mUnk_19 != 2) {
+    if (a2->mData.mUnk_19 != 2) {
         WM_Disconnect(0, (u16) a0);
         return;
     }
-    MI_CpuCopy8(a2, &data_ov027_020eac90->mUnk_000[a0], sizeof(struct Unkov027_020d11a0B));
-    func_ov027_020d1e18(data_ov027_020eac90->mUnk_000[a0].mUnk_5c, a0);
-    data_ov027_020eac90->mUnk_390[a0] = 1;
+    MI_CpuCopy8(a2, &data_ov027_020eac90->mPlayers[a0], sizeof(struct Unkov027_020d11a0B));
+    func_ov027_020d1e18(data_ov027_020eac90->mPlayers[a0].mMacAddress, a0);
+    data_ov027_020eac90->mPlayerState[a0] = 1;
     if (a0 == func_ov027_020d52f0()) {
-        data_ov027_020eac90->mUnk_390[a0] = 3;
+        data_ov027_020eac90->mPlayerState[a0] = 3;
     } else {
-        data_ov027_020eac90->mUnk_399 = 1;
+        data_ov027_020eac90->mHasOtherPlayer = 1;
     }
 }
 
 void func_ov027_020d13c8(s32 a0) {
-    func_ov027_020d14c8(data_ov027_020eac90->mUnk_340[a0]);
-    data_ov027_020eac90->mUnk_390[a0] = 0;
+    func_ov027_020d14c8(data_ov027_020eac90->mPlayerData[a0]);
+    data_ov027_020eac90->mPlayerState[a0] = 0;
 }
 
 void func_ov027_020d1400(void) {
@@ -92,7 +92,7 @@ void func_ov027_020d1400(void) {
     if (data_ov027_020eac90 != 0 && func_ov027_020d50e4() != 0) {
         for (i = 0; i < 8; i++) {
             if (func_ov027_020d503c(i) == 0 && (i != 0 || func_ov027_020d536c() == 0) &&
-                data_ov027_020eac90->mUnk_390[i] != 0) {
+                data_ov027_020eac90->mPlayerState[i] != 0) {
                 func_ov027_020d13c8(i);
             }
         }

@@ -10,7 +10,7 @@ s32 func_ov027_020d5b48(void);
 s32 func_ov027_020d5ce8(void);
 
 void func_ov027_020d6668(void) {
-    if (data_ov027_020eacb4.mWork->mUnk_1330 == 2) {
+    if (data_ov027_020eacb4.mWork->mSysState == 2) {
         for (;;) {
         }
     }
@@ -21,17 +21,17 @@ void func_ov027_020d6668(void) {
 }
 
 void func_ov027_020d66a4(void) {
-    if (data_ov027_020eacb4.mWork->mUnk_1330 == 1) {
+    if (data_ov027_020eacb4.mWork->mSysState == 1) {
         return;
     }
-    if (data_ov027_020eacb4.mWork->mUnk_1330 != 6 && data_ov027_020eacb4.mWork->mUnk_1330 != 5 &&
-        data_ov027_020eacb4.mWork->mUnk_1330 != 4) {
+    if (data_ov027_020eacb4.mWork->mSysState != 6 && data_ov027_020eacb4.mWork->mSysState != 5 &&
+        data_ov027_020eacb4.mWork->mSysState != 4) {
         func_ov027_020d5740(3);
         func_ov027_020d6668();
         return;
     }
     func_ov027_020d5740(3);
-    switch (data_ov027_020eacb4.mWork->mUnk_1334) {
+    switch (data_ov027_020eacb4.mWork->mConnectMode) {
         case 3:
             break;
         case 2:
@@ -61,19 +61,19 @@ s32 func_ov027_020d6744(void) {
 }
 
 s32 func_ov027_020d6778(void) {
-    return data_ov027_020eacb4.mWork->mUnk_1348;
+    return data_ov027_020eacb4.mWork->mAid;
 }
 
 s32 func_ov027_020d6790(void) {
-    return data_ov027_020eacb4.mWork->mUnk_1330 == 1;
+    return data_ov027_020eacb4.mWork->mSysState == 1;
 }
 
 s32 func_ov027_020d67b4(void) {
-    return data_ov027_020eacb4.mWork->mUnk_1330 == 3;
+    return data_ov027_020eacb4.mWork->mSysState == 3;
 }
 
 s32 func_ov027_020d67d8(void) {
-    return data_ov027_020eacb4.mWork->mUnk_1330 == 9;
+    return data_ov027_020eacb4.mWork->mSysState == 9;
 }
 
 s32 func_ov027_020d67fc(void) {
@@ -81,20 +81,20 @@ s32 func_ov027_020d67fc(void) {
 
     v1 = data_ov027_020eacb4.mWork;
     if (v1 != 0) {
-        return v1->mUnk_1330 == 2;
+        return v1->mSysState == 2;
     }
     return 0;
 }
 
 void func_ov027_020d6830(void *a0, s32 a1, s32 a2, s32 a3) {
-    if (data_ov027_020eacb4.mWork->mUnk_1330 != 4) {
+    if (data_ov027_020eacb4.mWork->mSysState != 4) {
         return;
     }
     WM_SetGameInfo(0, a0, a1, a2, a3, 1);
 }
 
 void func_ov027_020d688c(void) {
-    data_ov027_020eacb4.mWork->mUnk_1361 = 0;
+    data_ov027_020eacb4.mWork->mBeaconSentCount = 0;
 }
 
 s32 func_ov027_020d68a8(void) {

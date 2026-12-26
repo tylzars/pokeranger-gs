@@ -20,15 +20,15 @@ void func_ov027_020d2884(s32 a0) {
     v1 = func_020010ec(0x44, 4);
     data_ov027_020eaca4 = v1;
     MI_CpuFill8(v1, 0, 0x44);
-    data_ov027_020eaca4->mUnk_2e = 0x32;
+    data_ov027_020eaca4->mWaitTimer = 0x32;
     data_ov027_020eaca4->mUnk_37 = 1;
     data_ov027_020eaca4->mUnk_24 = (struct Unkov027_020d1530 *) data_ov027_020ea9a8;
     data_ov027_020eaca4->mUnk_30 = 2;
-    data_ov027_020eaca4->mUnk_31 = 0;
+    data_ov027_020eaca4->mParentReply = 0;
     data_ov027_020eaca4->mUnk_3c = 0;
-    data_ov027_020eaca4->mUnk_33 = a0;
+    data_ov027_020eaca4->mMode = a0;
     func_ov027_020d53b8(
-        &data_ov027_020eaca4->mUnk_08);
+        &data_ov027_020eaca4->mRand);
     func_ov027_020d0d58(0, 0, 0);
 }
 

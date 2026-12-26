@@ -12,8 +12,8 @@ void func_ov027_020d261c(struct Unkov027_020d2510B *a0, s32 a1, struct Unkov027_
     MI_CpuFill8(a0, 0, 0x20);
     v1 = a1 << 4;
     v2 = func_020010ec(v1, 4);
-    a0->mUnk_18 = v2;
+    a0->mItems = v2;
     MI_CpuFill8(v2, 0, v1);
-    a0->mUnk_1c = a1;
-    a0->mUnk_14 = a2;
+    a0->mItemCount = a1;
+    a0->mRing = a2;
 }

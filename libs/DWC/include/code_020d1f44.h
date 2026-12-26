@@ -1,21 +1,22 @@
 #pragma once
 
 #include "types.h"
+#include "math_rand.h"
 #include "code_020d11a0.h"
 #include "code_020d2934.h"
 
 struct Unkov027_020d1f44;
 
 struct Unkov027_020d1f44 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov027_020d1f44B mUnk_04;
-    /* 01c */ void (*mUnk_1c)(void);
+    /* 000 */ s32 mContext;
+    /* 004 */ MATHRandContext32 mRand;
+    /* 01c */ void (*mUpdateFunc)(void);
     /* 020 */ u16 mUnk_20;
     /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 mUnk_23;
-    /* 024 */ struct Unkov027_020d14c8 *mUnk_24[16];
-    /* 064 */ u8 mUnk_64[0x358];
-    /* 3bc */ u8 mUnk_3bc;
+    /* 023 */ u8 mSenderAid;
+    /* 024 */ struct Unkov027_020d14c8 *mPlayerData[16];
+    /* 064 */ u8 mRecvBuf[0x358];
+    /* 3bc */ u8 mReceived;
     /* 3bd */ u8 mUnk_3bd[16];
     /* 3cd */ u8 pad_3cd[0x3];
 };

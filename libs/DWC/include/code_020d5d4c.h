@@ -10,7 +10,7 @@ struct Unkov027_020d5d4c;
 
 struct Unkov027_020d5d4c {
     /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mResultCode;
     /* 04 */ s32 pad_04[7];
     /* 20 */ s32 (*mUnk_20)(...);
 };

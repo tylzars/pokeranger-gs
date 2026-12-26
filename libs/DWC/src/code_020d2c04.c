@@ -38,7 +38,7 @@ void func_ov027_020d2c50(void) {
 }
 
 s32 func_ov027_020d2cac(void) {
-    return data_ov027_020eaca4 != 0 ? data_ov027_020eaca4->mUnk_33 : 1;
+    return data_ov027_020eaca4 != 0 ? data_ov027_020eaca4->mMode : 1;
 }
 
 s32 func_ov027_020d2cc8(void) {

@@ -13,10 +13,10 @@ struct Unkov027_020d1004 {
 };
 
 struct Unkov027_020d0ddc {
-    /* 00 */ struct Unkov027_020d1004 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[8];
+    /* 00 */ struct Unkov027_020d1004 *mTable;
+    /* 04 */ s32 mTableCount;
+    /* 08 */ s32 mContext;
+    /* 0c */ u8 mReported[8];
     /* 14 */ u8 mUnk_14;
 };
 

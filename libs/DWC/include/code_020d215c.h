@@ -6,8 +6,8 @@
 struct Unkov027_020d2510C;
 
 struct Unkov027_020d2510C {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ u8 *mCursor;
+    /* 4 */ s32 mRemaining;
 };
 
 #ifdef __cplusplus

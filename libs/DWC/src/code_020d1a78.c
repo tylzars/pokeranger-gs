@@ -33,17 +33,17 @@ void func_ov027_020d1a78(u32 a0) {
     func_ov027_020d1400();
     func_ov027_020d1a14();
     if (func_ov027_020d6778() == 0 && func_ov027_020d1da4() == 0) {
-        v2 = data_ov027_020eac94.mUnk_08;
+        v2 = data_ov027_020eac94.mWork;
         if (v2->mUnk_da1_2) {
             v2->mUnk_da1_0 = 1;
         }
     }
-    v4 = data_ov027_020eac94.mUnk_08;
-    if (v4->mUnk_d9a == 0xffff) {
-        v4->mUnk_d9a = a0;
+    v4 = data_ov027_020eac94.mWork;
+    if (v4->mInitialConnectedBitmap == 0xffff) {
+        v4->mInitialConnectedBitmap = a0;
     }
-    v5 = data_ov027_020eac94.mUnk_08;
-    if (v5->mUnk_da1_1 && v5->mUnk_d9a > a0) {
+    v5 = data_ov027_020eac94.mWork;
+    if (v5->mUnk_da1_1 && v5->mInitialConnectedBitmap > a0) {
         v5->mUnk_da1_0 = 1;
     }
     if (func_ov027_020d5f68() == 0x19) {
@@ -51,29 +51,29 @@ void func_ov027_020d1a78(u32 a0) {
     }
     switch (v1) {
         case 0:
-            v7 = data_ov027_020eac94.mUnk_08;
-            v8 = v7->mUnk_d9e;
+            v7 = data_ov027_020eac94.mWork;
+            v8 = v7->mEndState;
             if (v8 == 1) {
                 func_ov027_020d190c();
                 break;
             }
             if (v8 == 2) {
-                v7->mUnk_d9e = 3;
+                v7->mEndState = 3;
             }
             break;
         case 1:
-            if (data_ov027_020eac94.mUnk_08->mUnk_d9e == 1 &&
+            if (data_ov027_020eac94.mWork->mEndState == 1 &&
                 func_ov027_020d6744() != 0) {
                 break;
             }
-            if (data_ov027_020eac94.mUnk_08->mUnk_d9e == 2 &&
+            if (data_ov027_020eac94.mWork->mEndState == 2 &&
                 func_ov027_020d6744() != 0) {
                 break;
             }
             return;
         case 8:
         case 9:
-            v15 = data_ov027_020eac94.mUnk_08;
+            v15 = data_ov027_020eac94.mWork;
             if (!v15) {
                 break;
             }
@@ -81,25 +81,25 @@ void func_ov027_020d1a78(u32 a0) {
             break;
         case 7:
             v9 = func_ov027_020d61e4();
-            v10 = data_ov027_020eac94.mUnk_08;
-            v11 = v10->mUnk_d9d;
+            v10 = data_ov027_020eac94.mWork;
+            v11 = v10->mChannelTimer;
             if (v11 != 0) {
-                v10->mUnk_d9d = v11 - 1;
+                v10->mChannelTimer = v11 - 1;
             } else {
-                v10->mUnk_d98 = v9;
-                data_ov027_020eac94.mUnk_08->mUnk_d9d = 5;
+                v10->mChannel = v9;
+                data_ov027_020eac94.mWork->mChannelTimer = 5;
             }
-            v12 = data_ov027_020eac94.mUnk_08;
-            v13 = v12->mUnk_d98;
-            if (v12->mUnk_da1_3) {
-                data_ov027_020eac94.mUnk_00 = WM_GetNextTgid();
+            v12 = data_ov027_020eac94.mWork;
+            v13 = v12->mChannel;
+            if (v12->mIncrementsTgid) {
+                data_ov027_020eac94.mTgid = WM_GetNextTgid();
             }
             func_ov027_020d1960();
             v14 = func_ov027_020d14e8((u16) func_ov027_020d2cac());
-            func_ov027_020d64b4(0, data_ov027_020eac94.mUnk_00, v13, v14,
+            func_ov027_020d64b4(0, data_ov027_020eac94.mTgid, v13, v14,
                                 func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
-                                data_ov027_020eac94.mUnk_08->mUnk_da1_5);
-            data_ov027_020eac94.mUnk_08->mUnk_d9c = v13;
+                                data_ov027_020eac94.mWork->mEntryFlag);
+            data_ov027_020eac94.mWork->mConnectChannel = v13;
             break;
         case 2:
         case 3:

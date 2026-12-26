@@ -20,8 +20,8 @@ s32 func_ov027_020d5344(u16 a0) {
 s32 func_ov027_020d536c(void) {
     struct Unkov027_020d37dcF *v1;
 
-    v1 = data_ov027_020eaca8.mUnk_04;
-    return v1 ? v1->mUnk_682 : 0;
+    v1 = data_ov027_020eaca8.mWork;
+    return v1 ? v1->mAlone : 0;
 }
 
 void func_ov027_020d5388(void) {
@@ -33,20 +33,20 @@ void func_ov027_020d5388(void) {
     func_ov027_020d1e70();
 }
 
-void func_ov027_020d53b8(struct Unkov027_020d1f44B *a0) {
+void func_ov027_020d53b8(MATHRandContext32 *a0) {
     RTCDate v1;
     RTCTime v2;
 
     RTC_GetDate(&v1);
     RTC_GetTime(&v2);
-    a0->mUnk_00 =
+    a0->mX =
         (((((((((u32) v1.month + ((u64) (u32) v1.year << 4)) << 5) + (u32) v1.day) << 5) + v2.mHour) << 6) + v2.mMinute)
          << 6) +
         (v2.mSecond + 37);
-    a0->mUnk_08 = 0x5d588b656c078965ULL;
-    a0->mUnk_10 = 0x269ec3;
+    a0->mMul = 0x5d588b656c078965ULL;
+    a0->mAdd = 0x269ec3;
 }
 
 void func_ov027_020d5480(void) {
-    data_ov027_020eaca8.mUnk_04->mUnk_685 = 1;
+    data_ov027_020eaca8.mWork->mHasError = 1;
 }

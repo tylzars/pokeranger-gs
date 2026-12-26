@@ -12,12 +12,12 @@ struct Unkov027_020d56fcC {
 
 struct Unkov027_020d56fcB {
     /* 000 */ u8 mUnk_00[8][2];
-    /* 010 */ u8 mUnk_10[8];
-    /* 018 */ struct Unkov027_020d56fcC mUnk_18[8];
-    /* 248 */ u8 mUnk_248[8];
-    /* 250 */ u8 mUnk_250;
-    /* 251 */ u8 mUnk_251;
-    /* 252 */ u8 mUnk_252;
+    /* 010 */ u8 mAidSyncValue[8];
+    /* 018 */ struct Unkov027_020d56fcC mPlayerData[8];
+    /* 248 */ u8 mHasPlayerData[8];
+    /* 250 */ u8 mSyncedValue;
+    /* 251 */ u8 mSyncValue;
+    /* 252 */ u8 mSyncPending;
 };
 
 #ifdef __cplusplus

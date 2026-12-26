@@ -29,12 +29,12 @@ void func_ov027_020d110c(void) {
     data_ov027_020eac90 = func_020010ec(sizeof(struct Unkov027_020d11a0C), 4);
     MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct Unkov027_020d11a0C));
     for (i = 0; i < 8; i++) {
-        data_ov027_020eac90->mUnk_340[i] = &data_ov027_020eac90->mUnk_000[i].mUnk_20;
+        data_ov027_020eac90->mPlayerData[i] = &data_ov027_020eac90->mPlayers[i].mData;
         func_ov027_020d13c8(i);
     }
     data_ov027_020eac90->mUnk_398 = 0;
-    data_ov027_020eac90->mUnk_399 = 0;
-    data_ov027_020eac90->mUnk_39a = 0;
+    data_ov027_020eac90->mHasOtherPlayer = 0;
+    data_ov027_020eac90->mLastAid = 0;
 }
 
 struct Unkov027_020d11a0C *data_ov027_020eac90;

@@ -9,13 +9,13 @@ s32 func_ov027_020d5a2c(void) {
     struct Unkov027_020d63ec *v1;
     s32 v2;
 
-    if ((u32) (data_ov027_020eacb4.mWork->mUnk_1330 - 4) <= 2) {
+    if ((u32) (data_ov027_020eacb4.mWork->mSysState - 4) <= 2) {
         return 1;
     }
     func_ov027_020d5740(4);
     v1 = data_ov027_020eacb4.mWork;
-    v2 = WM_StartMP(func_ov027_020d5ac4, (u32) v1->mUnk_1040, (u16) v1->mUnk_1328, (u32) v1->mUnk_f60,
-                    (u16) v1->mUnk_1324, 1);
+    v2 = WM_StartMP(func_ov027_020d5ac4, (u32) v1->mReceiveBuffer, (u16) v1->mReceiveBufferSize, (u32) v1->mSendBuffer,
+                    (u16) v1->mSendBufferSize, 1);
     if (v2 == 2) {
         return 1;
     }
@@ -31,8 +31,8 @@ void func_ov027_020d5ac4(struct WirelessMessage *a0) {
     }
     switch (a0->mState) {
         case 0xa:
-            if (data_ov027_020eacb4.mWork->mUnk_1334 == 2 && data_ov027_020eacb4.mWork->mUnk_1330 != 4 &&
-                data_ov027_020eacb4.mWork->mUnk_1330 == 6) {
+            if (data_ov027_020eacb4.mWork->mConnectMode == 2 && data_ov027_020eacb4.mWork->mSysState != 4 &&
+                data_ov027_020eacb4.mWork->mSysState == 6) {
                 return;
             }
             func_ov027_020d5740(4);

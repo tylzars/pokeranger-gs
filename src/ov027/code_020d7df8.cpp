@@ -360,7 +360,7 @@ char *UnkStruct_ov027_020d801c::func_ov027_020d8700() {
 }
 
 s32 UnkStruct_ov027_020d801c::func_ov027_020d8708() {
-    return (u16) mUnk_3b4->mUnk_10;
+    return (u16) mUnk_3b4->mNumber;
 }
 
 s32 UnkStruct_ov027_020d801c::func_ov027_020d871c(Unkov027_020d8090Z *a1, s32 a2) {

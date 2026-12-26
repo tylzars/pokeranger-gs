@@ -57,18 +57,18 @@ void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
         v1 = data_ov027_020e9e80[a1].mUnk_00;
     } else {
         v2 = data_ov027_020eac8c;
-        if (a1 > v2->mUnk_04 + 0x16) {
+        if (a1 > v2->mTableCount + 0x16) {
             func_ov027_020d5480();
             return;
         }
-        v1 = (s32(*)()) v2->mUnk_00[a1 - 0x16].mUnk_00;
+        v1 = (s32(*)()) v2->mTable[a1 - 0x16].mUnk_00;
     }
     if (v1 == 0) {
         return;
     }
     v3 = data_ov027_020eac8c;
     if (v3) {
-        v1(a0, a2, a3, v3->mUnk_08);
+        v1(a0, a2, a3, v3->mContext);
         return;
     }
     v1(a0, a2, a3, 0);

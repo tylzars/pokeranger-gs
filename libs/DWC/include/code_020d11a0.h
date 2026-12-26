@@ -6,8 +6,8 @@
 struct Unkov027_020d14c8;
 
 struct Unkov027_020d14c8 {
-    /* 00 */ u16 mUnk_00[0x8];
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ u16 mName[0x8];
+    /* 10 */ s32 mNumber;
     /* 14 */ u8 pad_14[0x5];
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 pad_1a[0x6];
@@ -17,20 +17,20 @@ struct Unkov027_020d11a0C;
 
 struct Unkov027_020d11a0B {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unkov027_020d14c8 mUnk_20;
+    /* 20 */ struct Unkov027_020d14c8 mData;
     /* 40 */ u8 pad_40[0x1c];
-    /* 5c */ u8 mUnk_5c[6];
-    /* 62 */ u8 mUnk_62;
+    /* 5c */ u8 mMacAddress[6];
+    /* 62 */ u8 mAid;
     /* 63 */ u8 pad_63[0x5];
 };
 
 struct Unkov027_020d11a0C {
-    /* 000 */ struct Unkov027_020d11a0B mUnk_000[8];
-    /* 340 */ struct Unkov027_020d14c8 *mUnk_340[20];
-    /* 390 */ u8 mUnk_390[8];
+    /* 000 */ struct Unkov027_020d11a0B mPlayers[8];
+    /* 340 */ struct Unkov027_020d14c8 *mPlayerData[20];
+    /* 390 */ u8 mPlayerState[8];
     /* 398 */ u8 mUnk_398;
-    /* 399 */ u8 mUnk_399;
-    /* 39a */ u8 mUnk_39a;
+    /* 399 */ u8 mHasOtherPlayer;
+    /* 39a */ u8 mLastAid;
 };
 
 #ifdef __cplusplus

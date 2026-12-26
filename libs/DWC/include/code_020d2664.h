@@ -5,32 +5,32 @@
 struct Unkov027_020d2510;
 
 struct Unkov027_020d2510D {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ volatile s16 mUnk_06;
-    /* 8 */ volatile s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+    /* 0 */ u8 *mData;
+    /* 4 */ s16 mReadPos;
+    /* 6 */ volatile s16 mReadEnd;
+    /* 8 */ volatile s16 mWritePos;
+    /* a */ s16 mSize;
 };
 
 struct Unkov027_020d2510B {
-    /* 00 */ struct Unkov027_020d2510 *mUnk_00;
-    /* 04 */ struct Unkov027_020d2510 *mUnk_04;
-    /* 08 */ struct Unkov027_020d2510 *mUnk_08;
-    /* 0c */ struct Unkov027_020d2510 *mUnk_0c;
-    /* 10 */ struct Unkov027_020d2510 *mUnk_10;
-    /* 14 */ struct Unkov027_020d2510D *mUnk_14;
-    /* 18 */ struct Unkov027_020d2510 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ struct Unkov027_020d2510 *mHead;
+    /* 04 */ struct Unkov027_020d2510 *mTail;
+    /* 08 */ struct Unkov027_020d2510 *mSecondHead;
+    /* 0c */ struct Unkov027_020d2510 *mSecondTail;
+    /* 10 */ struct Unkov027_020d2510 *mUnfinishedItem;
+    /* 14 */ struct Unkov027_020d2510D *mRing;
+    /* 18 */ struct Unkov027_020d2510 *mItems;
+    /* 1c */ s32 mItemCount;
 };
 
 struct Unkov027_020d2510 {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ struct Unkov027_020d2510 *mUnk_04;
-    /* 8 */ struct Unkov027_020d2510 *mUnk_08;
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 mUnk_0e;
-    /* f */ u8 mUnk_0f_0 : 1;
-    /* f */ u8 mUnk_0f_1 : 1;
+    /* 0 */ u8 *mData;
+    /* 4 */ struct Unkov027_020d2510 *mPrev;
+    /* 8 */ struct Unkov027_020d2510 *mNext;
+    /* c */ u16 mSize;
+    /* e */ u8 mCommand;
+    /* f */ u8 mHeaderWritten : 1;
+    /* f */ u8 mInRing : 1;
 };
 
 struct Unkov027_020d2510D;

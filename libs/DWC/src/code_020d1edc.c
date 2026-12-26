@@ -18,8 +18,8 @@ void func_ov027_020d1edc(s32 a0) {
     data_ov027_020eaca0 = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
     data_ov027_020eaca0->mUnk_20 = 0x32;
-    data_ov027_020eaca0->mUnk_00 = a0;
-    ((s32(*)()) func_ov027_020d53b8)(&data_ov027_020eaca0->mUnk_04);
+    data_ov027_020eaca0->mContext = a0;
+    ((s32(*)()) func_ov027_020d53b8)(&data_ov027_020eaca0->mRand);
 }
 
 struct Unkov027_020d1f44 *data_ov027_020eaca0;

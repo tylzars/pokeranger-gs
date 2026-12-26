@@ -31,9 +31,9 @@ void func_ov027_020d54a0(s32 a0) {
         v2++;
         v3->mUnk_10 = 0xff;
     } while (v2 < 8);
-    data_ov027_020eacb0->mUnk_250 = 0xff;
-    data_ov027_020eacb0->mUnk_251 = 0xff;
-    data_ov027_020eacb0->mUnk_252 = 0;
+    data_ov027_020eacb0->mSyncedValue = 0xff;
+    data_ov027_020eacb0->mSyncValue = 0xff;
+    data_ov027_020eacb0->mSyncPending = 0;
 }
 
 struct Unkov027_020d56fcB *data_ov027_020eacb0;

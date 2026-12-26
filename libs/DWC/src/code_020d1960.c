@@ -19,18 +19,18 @@ void func_ov027_020d1960(void) {
     v1 = func_ov027_020d2cac();
     v2 = func_ov027_020d1e04();
     if (v1 != 0xf) {
-        v3 = data_ov027_020eac94.mUnk_08;
+        v3 = data_ov027_020eac94.mWork;
         MI_CpuCopy8(v2, v3->mUnk_10, func_ov027_020d5498());
         v3->mUnk_00 = v2->mUnk_10;
-        v3->mUnk_04 = func_ov027_020d2cac();
+        v3->mMode = func_ov027_020d2cac();
         v3->mUnk_54 = func_ov027_020d68a8();
     } else {
-        v4 = data_ov027_020eac94.mUnk_08;
+        v4 = data_ov027_020eac94.mWork;
         v4->mUnk_00 = v2->mUnk_10;
-        v4->mUnk_04 = func_ov027_020d2cac();
+        v4->mMode = func_ov027_020d2cac();
         v4->mUnk_05 = func_ov027_020d2cc8();
-        MI_CpuCopy8(data_ov027_020eac94.mUnk_08->mUnk_e0, v4->mUnk_08, 0x54);
+        MI_CpuCopy8(data_ov027_020eac94.mWork->mBeaconData, v4->mUnk_08, 0x54);
     }
-    DC_FlushRange(data_ov027_020eac94.mUnk_08, 0x5c);
-    func_ov027_020d5ecc(data_ov027_020eac94.mUnk_08, 0x5c);
+    DC_FlushRange(data_ov027_020eac94.mWork, 0x5c);
+    func_ov027_020d5ecc(data_ov027_020eac94.mWork, 0x5c);
 }

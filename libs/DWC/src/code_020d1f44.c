@@ -12,7 +12,7 @@ s32 func_ov027_020d52f0(void);
 void func_ov027_020d11fc(void);
 
 void func_ov027_020d1f44(void (*a0)(void), s32 a1) {
-    data_ov027_020eaca0->mUnk_1c = a0;
+    data_ov027_020eaca0->mUpdateFunc = a0;
     data_ov027_020eaca0->mUnk_20 = a1;
 }
 
@@ -35,8 +35,8 @@ void func_ov027_020d1fb4(void) {
     u16 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {
-        if (data_ov027_020eaca0->mUnk_24[v1] == 0 && func_ov027_020d503c(v1) == 1) {
-            data_ov027_020eaca0->mUnk_24[v1] = func_ov027_020d1484(v1);
+        if (data_ov027_020eaca0->mPlayerData[v1] == 0 && func_ov027_020d503c(v1) == 1) {
+            data_ov027_020eaca0->mPlayerData[v1] = func_ov027_020d1484(v1);
         }
     }
 }
@@ -46,7 +46,7 @@ void func_ov027_020d2014(void) {
     void (*v2)(void);
 
     v1 = data_ov027_020eaca0;
-    if (v1 != 0 && (v2 = v1->mUnk_1c) != 0 && v1->mUnk_22 == 0) {
+    if (v1 != 0 && (v2 = v1->mUpdateFunc) != 0 && v1->mUnk_22 == 0) {
         v2();
     }
 }
@@ -65,18 +65,18 @@ void func_ov027_020d2084(void *a0, s32 a1) {
 }
 
 void func_ov027_020d209c(s32 a0) {
-    if (data_ov027_020eaca0->mUnk_23 != a0) {
+    if (data_ov027_020eaca0->mSenderAid != a0) {
         return;
     }
-    data_ov027_020eaca0->mUnk_3bc = 1;
+    data_ov027_020eaca0->mReceived = 1;
 }
 
 s32 func_ov027_020d20bc(void) {
-    return sizeof(data_ov027_020eaca0->mUnk_64);
+    return sizeof(data_ov027_020eaca0->mRecvBuf);
 }
 
 u8 *func_ov027_020d20c4(void) {
-    return data_ov027_020eaca0->mUnk_64;
+    return data_ov027_020eaca0->mRecvBuf;
 }
 
 void func_ov027_020d20d8(s32 a0) {

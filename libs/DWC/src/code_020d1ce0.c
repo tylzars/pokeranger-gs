@@ -7,14 +7,14 @@ s32 func_ov027_020d5eec(void);
 s32 func_ov027_020d5f50(void);
 
 void func_ov027_020d1ce0(u16 a0) {
-    if (data_ov027_020eac94.mUnk_08 == 0) {
+    if (data_ov027_020eac94.mWork == 0) {
         return;
     }
     func_ov027_020d1a78(a0);
 }
 
 s32 func_ov027_020d1d00(s32 a0) {
-    if (data_ov027_020eac94.mUnk_08 == 0) {
+    if (data_ov027_020eac94.mWork == 0) {
         return 0;
     }
     if (func_ov027_020d5f50() != 4) {
@@ -37,11 +37,11 @@ s32 func_ov027_020d1d48(void) {
 }
 
 s32 func_ov027_020d1d88(void) {
-    return data_ov027_020eac94.mUnk_08 != 0;
+    return data_ov027_020eac94.mWork != 0;
 }
 
 s32 func_ov027_020d1da4(void) {
-    if (data_ov027_020eac94.mUnk_08 == 0) {
+    if (data_ov027_020eac94.mWork == 0) {
         return 0;
     }
     return func_ov027_020d5eec() & 0xfffe;

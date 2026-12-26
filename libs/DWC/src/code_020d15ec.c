@@ -3,5 +3,5 @@
 #include "code_020d1600.h"
 
 void func_ov027_020d15ec(void) {
-    data_ov027_020eac94.mUnk_04 = 0;
+    data_ov027_020eac94.mWvrState = 0;
 }
