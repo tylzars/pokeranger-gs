@@ -19,7 +19,7 @@ void GXS_EndLoadOBJExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubObjExtPaletteLoadBankMask = 0;
 }
 
-struct GXTexLoadState data_020c64dc[1];
+struct TexLoadState data_020c64dc[1];
 
 extern const u16 gTextureBlockTable[16][3];
 

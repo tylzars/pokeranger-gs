@@ -44,17 +44,17 @@
 #include "main/code_0201f814.h"
 #include "main/code_02062d28.h"
 
-static inline void func_0201fd68_inline(PRCStrokes *a0, u16 a1, u16 a2) {
+static inline void func_0201fd68_inline(StrokePointList *a0, u16 a1, u16 a2) {
     a0->mPoints[a0->mCount].mX = a1;
     a0->mPoints[a0->mCount].mY = a2;
     a0->mCount++;
 }
 
-static inline BOOL func_0201fd68_inline2(PRCStrokes *a0) {
+static inline BOOL func_0201fd68_inline2(StrokePointList *a0) {
     return a0->mCount >= a0->mCapacity;
 }
 
-static inline BOOL func_0201fd68_inline3(PRCStrokes *a0) {
+static inline BOOL func_0201fd68_inline3(StrokePointList *a0) {
     return a0->mCount == 0;
 }
 
@@ -210,7 +210,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
         }
     }
     if (mUnk_32e4 > 0 && mUnk_1154[mUnk_32dc].mUnk_00 == 1) {
-        PRCStrokes v11;
+        StrokePointList v11;
         Unk0201fd68E **v12;
         s32 *v13;
         s32 v14;
@@ -457,12 +457,12 @@ s32 UnkStruct_0201fa34::func_02020bd4() {
 
 s32 func_0203eb9c(...);
 
-void UnkStruct_0201fa34::func_02020be0(PRCStrokes *a1, s32 a2, s32 a3) {
+void UnkStruct_0201fa34::func_02020be0(StrokePointList *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;
 
-    PRCPoint *v1 = a1->mPoints;
+    StrokePoint *v1 = a1->mPoints;
     v2 = 0;
     if (a1->mCount <= 0) {
         return;
@@ -556,8 +556,8 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
     Unk0201fd68D *v5;
     s32 v1;
     Unk0201fd68D *sp10;
-    struct PRCInputPatternParam sp20;
-    PRCStrokes sp14;
+    struct InputPatternParam sp20;
+    StrokePointList sp14;
 
     v1 = mUnk_32e8.mNormalizeSize;
     sp20.mResampleMethod = 3;
@@ -662,7 +662,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
     v1 = data_020aa2d4;
     v1->func_02002960(0, (const char *) data_020a2f08, 0x2d, (const char *) data_020a2ef8);
     v1->func_v0(&mUnk_00, a1, 0, 0);
-    mUnk_1c.mPoints = (PRCPoint *) mUnk_00.mUnk_0c;
+    mUnk_1c.mPoints = (StrokePoint *) mUnk_00.mUnk_0c;
     mUnk_1c.mPointCount = (u32) mUnk_00.mUnk_04 >> 2;
     mUnk_1c.mEntryCount = 0;
     for (v2 = 0; v2 < mUnk_1c.mPointCount; v2++) {
@@ -670,7 +670,7 @@ s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
             mUnk_1c.mEntryCount++;
         }
     }
-    mUnk_18 = (struct PRCPrototypeEntry *) func_020010ec(mUnk_1c.mEntryCount * 0x18, 4);
+    mUnk_18 = (struct PrototypeEntry *) func_020010ec(mUnk_1c.mEntryCount * 0x18, 4);
     v7 = 0;
     sp104[0] = 0;
     sp4[0] = 0;

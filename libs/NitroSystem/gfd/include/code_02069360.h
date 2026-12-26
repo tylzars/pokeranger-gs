@@ -3,7 +3,7 @@
 #include "types.h"
 #include "linked_vram_block_pool.h"
 
-// A stretch of video memory, first and last address.
+// A stretch of video memory: its first address and the one after its end.
 typedef struct VramRange {
     /* 0 */ u32 mStart;
     /* 4 */ u32 mEnd;

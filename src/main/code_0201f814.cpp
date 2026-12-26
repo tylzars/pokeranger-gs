@@ -140,7 +140,7 @@ UnkStruct_0201fa34::UnkStruct_0201fa34() {}
 
 UnkStruct_0201fa34::~UnkStruct_0201fa34() {}
 
-static inline void init0201fad4(PRCStrokes *v, PRCPoint *buf, s32 cap) {
+static inline void init0201fad4(StrokePointList *v, StrokePoint *buf, s32 cap) {
     v->mPoints = buf;
     v->mCapacity = cap;
     v->mCount = 0;

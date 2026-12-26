@@ -27,14 +27,14 @@ typedef struct MICompressionHeader {
 } MICompressionHeader;
 
 // State of a run-length expansion done in steps (func_0207a338).
-typedef struct MIUncompContextRL {
+typedef struct RunLengthDecompressionState {
     /* 00 */ u8 *mDestp;
     /* 04 */ s32 mDestCount;
     /* 08 */ u16 mDestTmp;
     /* 0a */ u8 mDestTmpCnt;
     /* 0b */ u8 mFlags;
     /* 0c */ u16 mLength;
-} MIUncompContextRL;
+} RunLengthDecompressionState;
 
 // State of an LZ expansion done in steps (func_0207a3ec).
 typedef struct MIUncompContextLZ {
@@ -50,7 +50,7 @@ typedef struct MIUncompContextLZ {
 } MIUncompContextLZ;
 
 // State of a Huffman expansion done in steps (func_0207a570).
-typedef struct MIUncompContextHuffman {
+typedef struct HuffmanDecompressionState {
     /* 00 */ u8 *mDestp;
     /* 04 */ s32 mDestCount;
     /* 08 */ u8 *mTreep;
@@ -62,7 +62,7 @@ typedef struct MIUncompContextHuffman {
     /* 18 */ u8 mBitSize;
     /* 19 */ u8 mUnk_19[3];
     /* 1c */ u8 mTree[0x200];
-} MIUncompContextHuffman;
+} HuffmanDecompressionState;
 
 struct Unk020aa2e0;
 
@@ -70,12 +70,12 @@ struct Unk020aa2e0;
 extern "C" {
 #endif
 
-void func_0207a280(MIUncompContextRL *context, u8 *dest, const MICompressionHeader *header);
+void func_0207a280(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header);
 void func_0207a2a8(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
-void func_0207a2f0(MIUncompContextHuffman *context, u8 *dest, const MICompressionHeader *header);
-s32 func_0207a338(MIUncompContextRL *context, struct Unk020aa2e0 *data, s32 len);
+void func_0207a2f0(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header);
+s32 func_0207a338(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len);
 s32 func_0207a3ec(MIUncompContextLZ *context, u8 *data, s32 len);
-s32 func_0207a570(MIUncompContextHuffman *context, void *data, s32 len);
+s32 func_0207a570(HuffmanDecompressionState *context, void *data, s32 len);
 
 #ifdef __cplusplus
 }

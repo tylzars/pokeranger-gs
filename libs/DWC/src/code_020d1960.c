@@ -12,7 +12,7 @@
 
 void func_ov027_020d1960(void) {
     s32 v1;
-    struct SessionProfile *v2;
+    struct SessionOpenData *v2;
     struct ConnectionWork *v3;
     struct ConnectionWork *v4;
 

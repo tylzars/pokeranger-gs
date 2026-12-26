@@ -63,10 +63,10 @@ struct Unk0201fd68E {
 
 struct Unk0201fd68D {
     /* 0000 */ s32 mUnk_00;
-    /* 0004 */ PRCStrokes mUnk_04;
-    /* 0010 */ PRCPoint mUnk_10[0x400];
+    /* 0004 */ StrokePointList mUnk_04;
+    /* 0010 */ StrokePoint mUnk_10[0x400];
     /* 1010 */ Unk0201fd68E *mUnk_1010[1];
     /* 1014 */ s32 mUnk_1014[1];
-    /* 1018 */ PRCStrokes mUnk_1018;
-    /* 1024 */ PRCPoint mUnk_1024[0x28];
+    /* 1018 */ StrokePointList mUnk_1018;
+    /* 1024 */ StrokePoint mUnk_1024[0x28];
 };

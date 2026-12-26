@@ -4,10 +4,10 @@
 #include "code_02275b70.h"
 #include "ov004/code_02275b70.h"
 
-struct DwcInetGlobals data_ov004_022ef470;
+struct InetGlobals data_ov004_022ef470;
 
 s32 DWC_Free(s32 a0, void *a1, s32 a2) {
-    struct DwcAllocHeader *v1;
+    struct AllocHeader *v1;
 
     if (a1 == 0) {
         return a0;

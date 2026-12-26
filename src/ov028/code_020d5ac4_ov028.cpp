@@ -101,7 +101,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     struct Unk020aa2e0 *b20[2];
     s32 b12[2];
     FSFile b632;
-    MIUncompContextHuffman b92;
+    HuffmanDecompressionState b92;
     char b28[64];
 
     OS_SPrintf(b28, "data/mapz/%s.acz", a1);
@@ -678,11 +678,11 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *a2) {
         MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
         func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x80000, 0x60000, 0);
         func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130);
-        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130,
-                      -((rp.x >> 0xc) % 0x140 + 0x80 << 0xc), -((rp.y >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
+        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, -((rp.x >> 0xc) % 0x140 + 0x80 << 0xc),
+                      -((rp.y >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
-        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130,
-                      -((rp.x >> 0xc) % 0x140 << 0xc), -((rp.y >> 0xc) % 0x200 << 0xc), a1 + 1);
+        func_02070fdc((MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, -((rp.x >> 0xc) % 0x140 << 0xc),
+                      -((rp.y >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43((const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x1000000, 0x1000000, 0x1000);
     func_02074b2c(&mUnk_c700, (s32) mUnk_d130);

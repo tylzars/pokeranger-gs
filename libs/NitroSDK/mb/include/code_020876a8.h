@@ -5,7 +5,7 @@
 #include "code_02089728.h"
 #include "code_02085794.h"
 
-#define UNK_ENTRY(g) (((MB_CommPWork *)((u8 *)mbc + (g) * sizeof(struct MBFileInfo)))->mFiles[0])
+#define UNK_ENTRY(g) (((MB_CommPWork *) ((u8 *) mbc + (g) * sizeof(struct RegisteredFile)))->mFiles[0])
 
 #ifdef __cplusplus
 extern "C" {

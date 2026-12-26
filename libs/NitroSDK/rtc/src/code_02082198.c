@@ -4,9 +4,9 @@
 
 s32 FX_Atan2Idx();
 
-s32 func_02082198(struct PRCPrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct PRCiPatternData *a4, struct PRCPrototypeDB *a5,
-                  s32 a6) {
-    struct PRCPrototypeEntry *v8;
+s32 func_02082198(struct PrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct PatternData *a4,
+                  struct PrototypePatternSet *a5, s32 a6) {
+    struct PrototypeEntry *v8;
     s32 v10;
     s32 v16;
     s32 v17;
@@ -14,7 +14,7 @@ s32 func_02082198(struct PRCPrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct
     s16 v18;
     s32 v1;
     s32 v11;
-    struct PRCiPrototypeData *v7;
+    struct PrototypePattern *v7;
     s32 v28;
     s32 v9;
     s16 *v23;
@@ -26,7 +26,7 @@ s32 func_02082198(struct PRCPrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct
     s32 v5;
     s32 v25;
     s32 v24;
-    struct PRCPrototypeEntry *v26;
+    struct PrototypeEntry *v26;
     s32 v12;
     u16 *v20;
     u16 *v21;
@@ -150,9 +150,9 @@ s32 func_02082198(struct PRCPrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct
     return v1;
 }
 
-s32 func_02082678(u16 *a0, s32 *a1, s32 a2, struct PRCPoint **a3) {
+s32 func_02082678(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3) {
     s32 v1;
-    struct PRCPoint *v2;
+    struct StrokePoint *v2;
 
     v1 = *a1;
     v2 = *a3;
@@ -178,7 +178,7 @@ s32 func_02082678(u16 *a0, s32 *a1, s32 a2, struct PRCPoint **a3) {
     return 1;
 }
 
-s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a5, struct PRCPoint *a6) {
+s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 v1;
     u16 i;
 
@@ -197,7 +197,7 @@ s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a
     return *a1 > 0;
 }
 
-static inline BOOL func_020827bc_inline(const struct PRCPoint *a0) {
+static inline BOOL func_020827bc_inline(const struct StrokePoint *a0) {
     return a0->mX == -1;
 }
 
@@ -208,15 +208,15 @@ static inline s32 func_020827bc_inline2(s32 v) {
     return v;
 }
 
-s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a5, struct PRCPoint *a6) {
+s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 n;
     s32 penUps;
     s32 i;
-    struct PRCPoint *point;
+    struct StrokePoint *point;
     BOOL isNew;
     s32 length;
     s32 count;
-    struct PRCPoint prev;
+    struct StrokePoint prev;
 
     n = 0;
     penUps = 0;
@@ -274,21 +274,20 @@ s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a
     return *a1 > 0;
 }
 
-static inline s32 func_02082964_inline(struct PRCPoint *a0, s32 a1, s32 a2) {
-    return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) +
-           (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
+static inline s32 func_02082964_inline(struct StrokePoint *a0, s32 a1, s32 a2) {
+    return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) + (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
 }
 
-s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a5, struct PRCPoint *a6) {
+s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 n;
     s32 i;
     s32 count;
-    struct PRCPoint *point;
+    struct StrokePoint *point;
     BOOL isNew;
     s32 angle;
     s32 penUps;
     BOOL isFirst;
-    struct PRCPoint prev;
+    struct StrokePoint prev;
 
     n = 0;
     count = a4->mCount;
@@ -305,8 +304,7 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a
                 isNew = 0;
                 isFirst = 1;
                 if (i + 1 < count) {
-                    angle =
-                        FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
+                    angle = FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
                 }
             } else {
                 s16 x0 = prev.mX;
@@ -315,8 +313,8 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct PRCStrokes *a4, s32 a
                 if (func_02082964_inline(point, x0, y0) >= 6) {
                     if (isFirst) {
                         if (i + 1 < count && !func_020827bc_inline(&point[1])) {
-                            s16 turn = angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc,
-                                                           point[1].mX - point->mX << 0xc);
+                            s16 turn =
+                                angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
                             if (func_020827bc_inline2(turn) >= a5) {
                                 angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                                 a0[n] = i;

@@ -41,7 +41,7 @@ void DWC_Auth_GetResult(s32 *result);
 
 struct DWCAuth;
 
-struct DwcAuthGlobals {
+struct AuthGlobals {
     /* 000 */ s32 mAuthState;
     /* 004 */ s32 mIsWfc;
     /* 008 */ struct DWCAuth *mAuth;
@@ -51,7 +51,7 @@ struct DwcAuthGlobals {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct DwcAuthGlobals data_ov004_022ef364;
+extern struct AuthGlobals data_ov004_022ef364;
 #ifdef __cplusplus
 }
 #endif

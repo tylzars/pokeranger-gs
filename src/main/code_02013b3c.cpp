@@ -268,7 +268,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     struct Unk020aa2e0 *buf[2];
     s32 result[2];
     FSFile file;
-    MIUncompContextHuffman context;
+    HuffmanDecompressionState context;
     char path[64];
 
     OS_SPrintf(path, "data/mapz/%s.acz", a1);
@@ -996,8 +996,7 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
                       -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
         v6 = &mUnk_b8;
-        func_02070fdc(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc),
-                      -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
+        func_02070fdc(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc), -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
     v7 = &mUnk_b8;
     MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);

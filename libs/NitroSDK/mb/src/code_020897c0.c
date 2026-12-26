@@ -5,7 +5,7 @@
 #include "code_02089514.h"
 #include "mi_memory.h"
 
-struct MBBeaconSendStatus {
+struct GameInfoList {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mSendVolatCallbackTimming;
     /* 14 */ s32 (*mSendVolatCallback)();
@@ -45,7 +45,7 @@ struct GameInfoBlock {
     };
 };
 
-struct MBBeaconSendStatus data_020c9a60;
+struct GameInfoList data_020c9a60;
 struct GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 u8 data_020c9b10[0x59f0];
 
@@ -224,8 +224,7 @@ void MBi_SendVolatBeacon(u32 a0, u16 a1, u8 a2) {
     v2 = data_020c9a60.mCurrent->mBroadcastedPlayerFlag ^ data_020c9a60.mCurrent->mNowPlayerFlag;
     for (i = 0; i < 15; i++) {
         if (v2 & (2 << i)) {
-            MIi_CpuCopy16(&data_020c9a60.mCurrent->mMember[i], &gGameInfoBlock.mMember[v1],
-                          sizeof(MBUserInfo));
+            MIi_CpuCopy16(&data_020c9a60.mCurrent->mMember[i], &gGameInfoBlock.mMember[v1], sizeof(MBUserInfo));
             v1++;
             data_020c9a60.mCurrent->mBroadcastedPlayerFlag |= 2U << i;
             if (v1 == 4) {

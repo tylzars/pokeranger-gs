@@ -9,7 +9,7 @@ void func_02081290(void) {
     }
 }
 
-void func_020812ac(struct PRCStrokes *a0, struct PRCPrototypeList *a1, struct PRCPrototypeEntry *a2) {
+void func_020812ac(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2) {
     if (a2) {
         a0->mPoints = &a1->mPoints[a2->mPointIndex];
         a0->mCount = a2->mPointCount;
@@ -21,11 +21,11 @@ void func_020812ac(struct PRCStrokes *a0, struct PRCPrototypeList *a1, struct PR
     }
 }
 
-BOOL func_020812e8(struct PRCStrokes *a0, struct PRCStrokes *a1) {
+BOOL func_020812e8(struct StrokePointList *a0, struct StrokePointList *a1) {
     s32 n;
     s32 i;
-    struct PRCPoint *d;
-    struct PRCPoint *s;
+    struct StrokePoint *d;
+    struct StrokePoint *s;
 
     n = a0->mCount;
     if (n > a1->mCapacity) {
@@ -42,7 +42,7 @@ BOOL func_020812e8(struct PRCStrokes *a0, struct PRCStrokes *a1) {
     return TRUE;
 }
 
-s32 func_02081344(struct PRCPrototypeList *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_02081344(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3) {
     s32 b32;
     s32 b28;
     s32 b24;
@@ -56,13 +56,14 @@ s32 func_02081344(struct PRCPrototypeList *a0, s32 a1, s32 a2, s32 a3) {
 s32 func_02081604();
 s32 func_02081684();
 
-s32 func_02081384(struct PRCPrototypeDB *a0, void *a1, struct PRCPrototypeList *a2, s32 a3, s32 a4) {
+s32 func_02081384(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4) {
     s32 *v1;
     s32 v2;
-    struct PRCPrototypeDBBuffer sp10;
+    struct PrototypePatternSetArrays sp10;
 
     v1 = &a0->mMaxStrokeCount;
-    ((s32(*)()) func_02081508)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3, a4);
+    ((s32(*)()) func_02081508)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3,
+                               a4);
     v2 = func_02081604(&sp10, a1, a0->mPointCount, a0->mStrokeCount, a0->mPatternCount);
     a0->mPatterns = sp10.mPatterns;
     a0->mLineSegmentLengths = sp10.mLineSegmentLengths;
@@ -84,9 +85,10 @@ s32 func_02081454(s32 a0, s32 a1) {
     return func_0208179c(a0, a1);
 }
 
-s32 func_02081460(struct PRCInputPattern *a0, void *a1, struct PRCStrokes *a2, s32 a3, s32 a4, struct PRCInputPatternParam *a5) {
+s32 func_02081460(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
+                  struct InputPatternParam *a5) {
     s32 v1;
-    struct PRCInputPatternBuffer b4;
+    struct InputPatternArrays b4;
 
     v1 = func_020817cc(&b4, a1, a3, a4);
     a0->mData.mPoints = b4.mPoints;
@@ -103,19 +105,19 @@ s32 func_02081460(struct PRCInputPattern *a0, void *a1, struct PRCStrokes *a2, s
     return func_02081844(a0, a2, a3, a4, a5);
 }
 
-void func_020814fc(struct PRCStrokes *a0, struct PRCInputPattern *a1) {
+void func_020814fc(struct StrokePointList *a0, struct InputPattern *a1) {
     func_02082174(a0, a1);
 }
 
 // non-matching: size
-void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PRCPrototypeList *a5, s32 a6, s32 a7) {
+void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7) {
     s32 i;
     s32 sum1;
     s32 sum2;
     s32 n2;
     s32 max1;
     s32 max2;
-    struct PRCPrototypeEntry *p;
+    struct PrototypeEntry *p;
 
     n2 = 0;
     sum2 = 0;
@@ -170,7 +172,7 @@ static inline void *reserveAddress(u32 *size, u32 length, void *base) {
     return (u8 *) base + *size;
 }
 
-s32 func_02081604(struct PRCPrototypeDBBuffer *a0, void *a1, s32 a2, s32 a3, s32 a4) {
+s32 func_02081604(struct PrototypePatternSetArrays *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     u32 size = 0;
     void *address0;
     void *address1;
@@ -201,13 +203,13 @@ s32 func_02081604(struct PRCPrototypeDBBuffer *a0, void *a1, s32 a2, s32 a3, s32
     return size + a3 * 2;
 }
 
-s32 func_02081684(struct PRCPrototypeDB *a0, u32 a1, s32 a2) {
+s32 func_02081684(struct PrototypePatternSet *a0, u32 a1, s32 a2) {
     s32 i;
     s32 k;
     s32 j;
     s32 n;
-    struct PRCPrototypeEntry *p;
-    struct PRCiPrototypeData *d;
+    struct PrototypeEntry *p;
+    struct PrototypePattern *d;
 
     n = a0->mPrototypeList->mEntryCount;
     p = a0->mPrototypeList->mEntries;
@@ -254,7 +256,7 @@ s32 func_0208179c(s32 a0, s32 a1) {
     return n;
 }
 
-s32 func_020817cc(struct PRCInputPatternBuffer *a0, void *a1, s32 a2, s32 a3) {
+s32 func_020817cc(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3) {
     u32 size = 0;
     void *address1;
     void *address2;

@@ -13,7 +13,7 @@ void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 a2, s32 sslThreadPr
 }
 #endif
 
-struct DwcInetGlobals {
+struct InetGlobals {
     /* 000 */ s32 mErrorCode;
     /* 004 */ DWCInetControl *mInetControl;
 };
@@ -21,7 +21,7 @@ struct DwcInetGlobals {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct DwcInetGlobals data_ov004_022ef470;
+extern struct InetGlobals data_ov004_022ef470;
 #ifdef __cplusplus
 }
 #endif

@@ -18,7 +18,7 @@ void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
 }
 
 void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
-    union NNSG2dAnimContent *v1;
+    union AnimContent *v1;
     NNSG2dCellDataBank *v2;
     s32 v3;
     NNSG2dVramTransferData *v4;
@@ -94,8 +94,8 @@ static inline void MulMtx22(const MtxFx22 *mtx, const s32 *pSrc, s32 *pDst) {
     }
 }
 
-u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell,
-                  const MtxFx22 *pMtxSR, const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
+u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
+                  const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
     u32 effect;
     u16 oamIndex;
     u16 numAttrs;
@@ -162,10 +162,8 @@ u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR
                 size = (sizeBits & 0xc0000000) >> 30;
                 halfWidth = data_0209c9d8[shape][size] >> 1;
                 halfHeight = data_0209c9c0[shape][size] >> 1;
-                oamOffset[0] +=
-                    pMtxSR->_[0] * halfWidth + (s32) - (halfWidth << 12) + pMtxSR->_[2] * halfHeight;
-                oamOffset[1] +=
-                    pMtxSR->_[1] * halfWidth + (s32) - (halfHeight << 12) + pMtxSR->_[3] * halfHeight;
+                oamOffset[0] += pMtxSR->_[0] * halfWidth + (s32) - (halfWidth << 12) + pMtxSR->_[2] * halfHeight;
+                oamOffset[1] += pMtxSR->_[1] * halfWidth + (s32) - (halfHeight << 12) + pMtxSR->_[3] * halfHeight;
                 if (shouldAdjust != 0) {
                     oamOffset[0] -= halfWidth << 12;
                     oamOffset[1] -= halfHeight << 12;

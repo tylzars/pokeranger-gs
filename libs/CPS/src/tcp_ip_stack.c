@@ -159,8 +159,8 @@ void CPS_Startup(CPSConfig *config) {
     data_ov004_022f2c84 = MATH_Rand32(&data_ov004_022f2ce4, 0xf88) + 0x400;
     OS_GetMacAddress(CPSMyMac);
     data_ov004_022f2c7d = 0;
-    OS_CreateThread(&gTcpipThread, (void (*)(void *)) tcpip, 0,
-                    data_ov004_022f3cc0 + sizeof(data_ov004_022f3cc0), 0x800, data_ov004_022b3040);
+    OS_CreateThread(&gTcpipThread, (void (*)(void *)) tcpip, 0, data_ov004_022f3cc0 + sizeof(data_ov004_022f3cc0),
+                    0x800, data_ov004_022b3040);
     OS_CreateThread(&data_ov004_022f2e24, (void (*)(void *)) scavenger, 0,
                     data_ov004_022f34c0 + sizeof(data_ov004_022f34c0), 0x800, data_ov004_022b3040);
     OS_WakeupThreadDirect(&gTcpipThread);
@@ -948,7 +948,7 @@ void process_icmp_reply(IpHeader *ipHeader, IcmpHeader *icmp, u32 length) {
         }
         if (socket->mRemoteIp !=
             (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                   (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
+             (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             continue;
         }
         length -= 8;
@@ -977,9 +977,9 @@ BOOL valid_IP(int sourceAddress, int destAddress) {
 void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
     if (calc_checksum(icmp, length) == 0xffff) {
         if (valid_IP(((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                            (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
+                         (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
                      ((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
-                            (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
+                         (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
             switch (icmp->mType) {
                 case 0:
                     process_icmp_reply(ipHeader, icmp, length);
@@ -1013,7 +1013,7 @@ CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
         if (socket->mRemoteIp != 0 &&
             socket->mRemoteIp !=
                 (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                       (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
+                 (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             continue;
         }
         return socket;
@@ -1043,7 +1043,7 @@ BOOL check_socket(const IpHeader *ipHeader, const TcpHeader *tcpHeader, const CP
     if (remotePortMatches != 0) {
         if (socket->mRemoteIp ==
             (((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                   (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
+             (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)))) {
             matches = 1;
         }
     }
@@ -1141,7 +1141,7 @@ void tcp_send_rst(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length, u16 urge
     }
     socket->mSeqNo = 0;
     socket->mAckNo = length + (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
-                                     (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8)));
+                               (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8)));
     if ((tcpHeader->mFlags & (SEGMENT_FLAG_FIN | SEGMENT_FLAG_SYN)) != 0) {
         socket->mAckNo++;
     }
@@ -1157,7 +1157,7 @@ void dt_syn_listen(IpHeader *ipHeader, TcpHeader *tcpHeader, CPSSoc *socket) {
     socket->mRemoteIp = ((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
                         (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8));
     socket->mAckNo = (((u16) ((tcpHeader->mSeqNoHigh >> 8) | (tcpHeader->mSeqNoHigh << 8)) << 16) |
-                            (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8))) +
+                      (u16) ((tcpHeader->mSeqNoLow >> 8) | (tcpHeader->mSeqNoLow << 8))) +
                      1;
     parse_mss(tcpHeader, socket);
     tcp_send_handshake(socket, 0x12, 0);
@@ -1185,9 +1185,9 @@ void dt_syn(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
     CPSSoc *socket;
 
     if (valid_IP(((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
-                        (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
+                     (u16) ((ipHeader->mSourceAddressLow >> 8) | (ipHeader->mSourceAddressLow << 8)),
                  ((u16) ((ipHeader->mDestAddressHigh >> 8) | (ipHeader->mDestAddressHigh << 8)) << 16) |
-                        (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
+                     (u16) ((ipHeader->mDestAddressLow >> 8) | (ipHeader->mDestAddressLow << 8))) != 0) {
         if (find_specific_socket(ipHeader, tcpHeader, length) == FALSE) {
             socket = check_listener(ipHeader, tcpHeader);
             if (socket != NULL) {
@@ -1584,9 +1584,9 @@ void dispatch_ip(IpHeader *a0, u32 a1) {
     u32 b0;
 
     if ((((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
-               (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) !=
+         (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) !=
         (((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
-               (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)))) {
+         (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)))) {
         if (ip_isme(((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
                     (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) == 0) {
             return;
@@ -1598,7 +1598,7 @@ void dispatch_ip(IpHeader *a0, u32 a1) {
             return;
         }
         if (CPSMyIp == (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
-                              (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8)))) {
+                        (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8)))) {
             reg_arpcache((u8 *) a0 - 8,
                          ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
                              (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)),
@@ -2447,7 +2447,7 @@ s32 dhcp_send_request(s32 a0) {
 }
 
 // The fields of a DHCP reply that are read.
-struct DhcpReplyMessage {
+struct DhcpMessage {
     /* 00 */ u8 mOp;
     /* 01 */ u8 pad_01[0x3];
     /* 04 */ u16 mTransactionIdHigh;
@@ -2484,14 +2484,15 @@ s32 dhcp_analyze_response(u32 a0, s32 a1) {
     u32 len;
 
     while (data_ov004_022f2cc4() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < limit) {
-        struct DhcpReplyMessage *msg;
+        struct DhcpMessage *msg;
 
         if (CPS_SocGetLength() == 0) {
             yield_thread();
             continue;
         }
-        msg = (struct DhcpReplyMessage *) CPS_SocRead(&len);
-        if (len > 0xf0 && msg->mOp == 2 && a0 == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
+        msg = (struct DhcpMessage *) CPS_SocRead(&len);
+        if (len > 0xf0 && msg->mOp == 2 &&
+            a0 == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
             maccmp(msg->mClientMac, CPSMyMac) == 0) {
             u8 *end;
             u32 ip = func_ov004_022a4600_read32(msg->mYourAddress);
@@ -2754,8 +2755,8 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
                             const u8 *hi = q + 6;
                             const u8 *lo = q + 8;
 
-                            state = (func_ov004_022a4b40_read16(hi + size) << 16) |
-                                    func_ov004_022a4b40_read16(lo + size);
+                            state =
+                                (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
                         } else if (size > a4) {
                             state = 2;
                         } else {

@@ -6,11 +6,11 @@
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 
-static inline BOOL func_02081844_inline(const struct PRCPoint *a0) {
+static inline BOOL func_02081844_inline(const struct StrokePoint *a0) {
     return a0->mX == -1;
 }
 
-s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32 a3, struct PRCInputPatternParam *a4) {
+s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s32 a3, struct InputPatternParam *a4) {
     u16 v10;
     s32 v7;
     s32 v2;
@@ -18,7 +18,7 @@ s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32
     u16 v9;
     u16 v25;
     s32 v8;
-    struct PRCPoint *v24;
+    struct StrokePoint *v24;
     s32 v34;
     s32 v3;
     s32 b40;
@@ -35,16 +35,16 @@ s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32
     s32 v4;
     s32 v32;
     s32 v33;
-    struct PRCPoint *v14;
+    struct StrokePoint *v14;
     s32 v20;
-    struct PRCPoint *v16;
-    struct PRCPoint *v30;
-    struct PRCPoint *v13;
+    struct StrokePoint *v16;
+    struct StrokePoint *v30;
+    struct StrokePoint *v13;
     s32 v23;
     s32 v21;
     s32 j;
     s32 v29;
-    struct PRCPoint b36;
+    struct StrokePoint b36;
     s32 v11;
 
     if (!a4) {
@@ -109,8 +109,7 @@ s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32
                 v19 = func_02082964(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
             case 3:
-                v19 = func_02082c54(v12, &b40, a2, a3, a1, v3,
-                                    a0->mData.mPoints);
+                v19 = func_02082c54(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
         }
         if (v19 == 0) {
@@ -204,18 +203,18 @@ s32 func_02081844(struct PRCInputPattern *a0, struct PRCStrokes *a1, s32 a2, s32
     return 1;
 }
 
-void func_02081d64(struct PRCiPatternData *a0) {
+void func_02081d64(struct PatternData *a0) {
     s32 i;
     s32 v1;
     s32 v4;
-    struct PRCPoint *v12;
+    struct StrokePoint *v12;
     s32 v6;
     s32 v2;
     s32 v3;
     s32 v5;
     u16 v11;
-    struct PRCiBoundingBox b44;
-    struct PRCPoint b40;
+    struct BoundingBox b44;
+    struct StrokePoint b40;
 
     a0->mWholeLength = 0;
     a0->mWholeBox.mX1 = 0x200;
@@ -257,9 +256,7 @@ void func_02081d64(struct PRCiPatternData *a0) {
                 if (v12->mY > b44.mY2) {
                     b44.mY2 = v12->mY;
                 }
-                v6 = FX_Sqrt(((b40.mX - v12->mX) * (b40.mX - v12->mX) +
-                              (b40.mY - v12->mY) * (b40.mY - v12->mY))
-                             << 12);
+                v6 = FX_Sqrt(((b40.mX - v12->mX) * (b40.mX - v12->mX) + (b40.mY - v12->mY) * (b40.mY - v12->mY)) << 12);
                 if (v6 == 0) {
                     v6 = 1;
                 }
@@ -276,8 +273,7 @@ void func_02081d64(struct PRCiPatternData *a0) {
             a0->mStrokeLengths[v2] = v4;
             a0->mStrokeSizes[v2] = v5;
             if (i + 1 < v1) {
-                v6 = FX_Sqrt(((b40.mX - v12[1].mX) * (b40.mX - v12[1].mX) +
-                              (b40.mY - v12[1].mY) * (b40.mY - v12[1].mY))
+                v6 = FX_Sqrt(((b40.mX - v12[1].mX) * (b40.mX - v12[1].mX) + (b40.mY - v12[1].mY) * (b40.mY - v12[1].mY))
                              << 12);
                 if (v6 == 0) {
                     v6 = 1;
@@ -320,7 +316,7 @@ void func_02081d64(struct PRCiPatternData *a0) {
         s32 v15;
         s32 v14;
         s32 v13;
-        struct PRCPoint *v19;
+        struct StrokePoint *v19;
         s32 v17;
         s32 v18;
 
@@ -355,12 +351,12 @@ void func_02081d64(struct PRCiPatternData *a0) {
     }
 }
 
-void func_02082174(struct PRCStrokes *a0, struct PRCInputPattern *a1) {
+void func_02082174(struct StrokePointList *a0, struct InputPattern *a1) {
     a0->mCount = a1->mData.mPointCount;
     a0->mCapacity = a1->mData.mPointCount;
     a0->mPoints = a1->mData.mPoints;
 }
 
-s32 func_02082190(s32 a0, s32 a1, struct PRCPrototypeDB *a2, s32 a3) {
+s32 func_02082190(s32 a0, s32 a1, struct PrototypePatternSet *a2, s32 a3) {
     return 1;
 }

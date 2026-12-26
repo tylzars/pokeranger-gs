@@ -82,7 +82,7 @@ void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionS
 
 u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
     u8 *v1;
-    struct CatchAction b10;
+    struct CatchBlock b10;
     struct ExceptionSpec b0;
     UnwindWalk v3;
     s32 v2;
@@ -94,7 +94,8 @@ u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
             case 12:
                 v1 = v3.mInfo.mAction;
                 b10.mTypeName = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
-                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b10.mCodeOffset), &b10.mRecordOffset);
+                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b10.mCodeOffset),
+                                              &b10.mRecordOffset);
                 if (!MatchEncodedTypeStrings(a0->mTypeName, (const u8 *) b10.mTypeName, a2)) {
                     continue;
                 }

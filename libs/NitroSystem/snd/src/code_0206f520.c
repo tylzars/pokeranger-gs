@@ -3,12 +3,11 @@
 #include "code_0206df8c.h"
 #include "code_0206f624.h"
 
-struct StrmPlayerWork data_020c5630;
+struct StreamWork data_020c5630;
 
 OSMutex sDecodeMutex;
 
 NNSFndList sFreeCommandList;
-
 
 NNSSndStrmPlayer sStrmPlayer[4];
 

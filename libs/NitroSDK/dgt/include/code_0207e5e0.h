@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_0207e1dc.h"
 
-struct DGTHash2TestTable {
+struct Hash2TestTable {
     /* 00 */ void (*mHashBlockFunc)(DGTHash2Context *ctx, const void *block, s32 length);
     /* 04 */ u8 *mExpected[4];
     /* 14 */ char *mMessages[4];

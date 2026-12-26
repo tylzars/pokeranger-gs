@@ -15,7 +15,7 @@ s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {
     return WM_SetMPDataToPortEx((WirelessMessageCallback) func_ov027_020d5dcc, a3, a0, a1, 0xffff, a2, 2) == 2;
 }
 
-void func_ov027_020d5dcc(struct WMPortSendCallback *a0) {
+void func_ov027_020d5dcc(struct PortSendCallbackMessage *a0) {
     s32 v1;
     void (*v2)(s32 isSent, s32 errorCode);
     s32 v3;

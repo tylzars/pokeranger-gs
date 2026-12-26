@@ -168,7 +168,7 @@ void GXS_LoadBG3Char(const void *src, u32 offset, u32 size) {
     }
 }
 
-struct GXExtPlttLoadState gSubBgExtPaletteLoadBankMask;
+struct ExtPlttLoadState gSubBgExtPaletteLoadBankMask;
 
 void GX_BeginLoadBGExtPltt(void) {
     s32 bankMask;

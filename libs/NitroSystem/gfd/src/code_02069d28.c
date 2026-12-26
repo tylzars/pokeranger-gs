@@ -27,7 +27,7 @@ void NNS_G2dUnpackNAN(AnimBank *v1) {
     NNSG2dAnimSequenceData *v2;
     NNSG2dAnimFrameData *v3;
     u32 v8;
-    NNSG2dUserExAnimAttrBank *v5;
+    ExtendedAnimAttrBank *v5;
     u32 k;
     u32 l;
 
@@ -49,10 +49,10 @@ void NNS_G2dUnpackNAN(AnimBank *v1) {
         return;
     }
     v1->mExtendedData = OFFSET_PTR(void, v1->mExtendedData, (u32) v1);
-    v5 = OFFSET_PTR(NNSG2dUserExAnimAttrBank, v1->mExtendedData, 8);
-    v5->mSequenceAttrs = OFFSET_PTR(NNSG2dUserExAnimSequenceAttr, v5->mSequenceAttrs, (u32) v5);
+    v5 = OFFSET_PTR(ExtendedAnimAttrBank, v1->mExtendedData, 8);
+    v5->mSequenceAttrs = OFFSET_PTR(ExtendedAnimSequenceAttr, v5->mSequenceAttrs, (u32) v5);
     for (k = 0; k < v5->mNumSequences; k++) {
-        NNSG2dUserExAnimSequenceAttr *v7 = &v5->mSequenceAttrs[k];
+        ExtendedAnimSequenceAttr *v7 = &v5->mSequenceAttrs[k];
         v7->mAttributes = OFFSET_PTR(void, v7->mAttributes, (u32) v5);
         v7->mFrameAttributes = OFFSET_PTR(u32, v7->mFrameAttributes, (u32) v5);
         for (l = 0; l < v7->mNumFrames; l++) {

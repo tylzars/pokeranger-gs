@@ -41,18 +41,18 @@ public:
     ~UnkStruct_02021334();
 
     /* 0000 */ CBinaryFile mUnk_00;
-    /* 0018 */ struct PRCPrototypeEntry *mUnk_18;
-    /* 001c */ PRCPrototypeList mUnk_1c;
+    /* 0018 */ struct PrototypeEntry *mUnk_18;
+    /* 001c */ PrototypeList mUnk_1c;
     /* 0030 */ CBinaryFile mUnk_30;
     /* 0048 */ s8 *mUnk_48[0x40];
-    /* 0148 */ PRCPoint mUnk_148[0x400];
-    /* 1148 */ PRCStrokes mUnk_1148;
+    /* 0148 */ StrokePoint mUnk_148[0x400];
+    /* 1148 */ StrokePointList mUnk_1148;
     /* 1154 */ Unk0201fd68D mUnk_1154[2];
     /* 32dc */ s32 mUnk_32dc;
     /* 32e0 */ s32 mUnk_32e0;
     /* 32e4 */ s32 mUnk_32e4;
-    /* 32e8 */ PRCPrototypeDB mUnk_32e8;
-    /* 3330 */ PRCInputPattern mUnk_3330;
+    /* 32e8 */ PrototypePatternSet mUnk_32e8;
+    /* 3330 */ InputPattern mUnk_3330;
     /* 3370 */ s32 mUnk_3370;
     /* 3374 */ void *mUnk_3374;
     /* 3378 */ s32 mUnk_3378;
@@ -95,7 +95,7 @@ public:
     s32 func_02020bbc();
     s32 func_02020bc8();
     s32 func_02020bd4();
-    void func_02020be0(PRCStrokes *a1, s32 a2, s32 a3);
+    void func_02020be0(StrokePointList *a1, s32 a2, s32 a3);
     s32 func_02020c60(Unk0201fd68E **a1, s32 *a2);
     void func_02020d10(s32 a1);
     void func_02020d30(s32 a1);

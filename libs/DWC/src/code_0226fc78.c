@@ -58,7 +58,7 @@ char *func_ov004_0226fc88(void) {
     return gAuthHttpParam.mUrl;
 }
 
-struct DwcAuthGlobals data_ov004_022ef364;
+struct AuthGlobals data_ov004_022ef364;
 
 s32 DWCi_Auth_Start(s32 a0);
 
@@ -403,12 +403,10 @@ s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
             return 8;
         }
     }
-    if (FillAuthPostData(&b0,
-                         &data_ov004_022ef364.mWiFiInfo) == 0) {
+    if (FillAuthPostData(&b0, &data_ov004_022ef364.mWiFiInfo) == 0) {
         return 5;
     }
-    if (AddAuthPostItems(a0, &b0, data_ov004_022ef38c) ==
-        0) {
+    if (AddAuthPostItems(a0, &b0, data_ov004_022ef38c) == 0) {
         return 8;
     }
     if (data_ov004_022ef364.mIsWfc == 1) {

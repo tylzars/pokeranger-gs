@@ -2,7 +2,7 @@
 #include "code_022758f0.h"
 #include "code_022758d0.h"
 
-struct DwcErrorState data_ov004_022ef460;
+struct ErrorState data_ov004_022ef460;
 
 s32 GetLastErrorAndType(s32 *a0, s32 *a1) {
     s32 v1;

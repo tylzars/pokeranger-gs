@@ -21,9 +21,9 @@
 #include "multiboot_file_register.h"
 
 const u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
-const MBSegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
+const SegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
 
-const MBSegmentRange *data_020a9b5c = data_020a1954;
+const SegmentRange *data_020a9b5c = data_020a1954;
 
 u8 data_020a9b60[4] = "rom";
 
@@ -143,7 +143,7 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             FS_CloseFile(&f);
             if (r) {
                 u32 h[4];
-                const MBSegmentRange *q = data_020a9b5c;
+                const SegmentRange *q = data_020a9b5c;
 
                 h[0] = a1->mUnk_020;
                 h[1] = a1->mMainRamRange[0] - a1->mUnk_020;
@@ -205,7 +205,7 @@ s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
     u8 i;
     u8 v4;
     u8 v6;
-    struct MBFileInfo *v3;
+    struct RegisteredFile *v3;
 
     v2 = OS_DisableInterrupts();
     if (MBi_IsStarted() == 0) {

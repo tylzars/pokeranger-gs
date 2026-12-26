@@ -7,7 +7,7 @@ struct ConnectionGlobals;
 struct ConnectionWork;
 
 // What the game gives to open a session.
-struct SessionProfile {
+struct SessionOpenData {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
 };
@@ -31,7 +31,7 @@ struct ConnectionWork {
     /* d88 */ s32 mUnk_d88;
     /* d8c */ u8 mUnk_d8c;
     /* d8d */ u8 pad_d8d[0x3];
-    /* d90 */ struct SessionProfile *mUnk_d90;
+    /* d90 */ struct SessionOpenData *mUnk_d90;
     /* d94 */ s32 mGgid;
     /* d98 */ u16 mChannel;
     /* d9a */ u16 mInitialConnectedBitmap;

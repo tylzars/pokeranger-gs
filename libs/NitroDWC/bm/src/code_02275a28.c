@@ -1,7 +1,7 @@
 #include "code_02275a28.h"
 #include "code_022758d0.h"
 
-struct DwcMemFuncs data_ov004_022ef468;
+struct MemFuncs data_ov004_022ef468;
 
 void DWCi_SetError(s32 a0, s32 a1) {
     if (data_ov004_022ef460.mError == 9) {
@@ -11,11 +11,11 @@ void DWCi_SetError(s32 a0, s32 a1) {
     data_ov004_022ef460.mErrorCode = a1;
 }
 
-void *GetDwcAllocHeader(struct DwcAllocHeader *a0) {
+void *GetDwcAllocHeader(struct AllocHeader *a0) {
     return a0 - 1;
 }
 
-void *WriteDwcAllocHeader(struct DwcAllocHeader *a0, u32 a1) {
+void *WriteDwcAllocHeader(struct AllocHeader *a0, u32 a1) {
     a0->mMagic = 0x4457434d;
     a0->mSize = a1;
     return a0 + 1;

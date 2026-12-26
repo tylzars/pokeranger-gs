@@ -190,7 +190,7 @@ typedef struct MB_BlockInfoTable {
 } MB_BlockInfoTable;
 
 // One file a parent has registered for download.
-struct MBFileInfo {
+struct RegisteredFile {
     /* 000 */ MBDownloadFileInfo mDownloadInfo;
     /* 0e4 */ GameInfoEntry mGameInfo;
     /* 5a4 */ MB_BlockInfoTable mBlockInfoTable;
@@ -229,7 +229,7 @@ typedef struct MB_CommPWork {
     /* 1538 */ MbRequestPieceBuf mReqDataBuf;
     /* 1754 */ u16 mReq2child[15];
     /* 1772 */ u8 mChildUserBuf[0x16];
-    /* 1788 */ struct MBFileInfo mFiles[16];
+    /* 1788 */ struct RegisteredFile mFiles[16];
     /* 74c8 */ s32 mUseWvrFlag;
     /* 74cc */ u8 mPadding2[0x74e0 - 0x74cc];
     /* 74e0 */ WorkerQueue mTaskWork;

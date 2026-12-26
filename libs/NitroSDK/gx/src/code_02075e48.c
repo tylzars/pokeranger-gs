@@ -3,7 +3,7 @@
 #include "code_020793dc.h"
 #include "code_02079c48.h"
 #include "code_02075988.h"
-extern struct GXExtPlttLoadState gSubBgExtPaletteLoadBankMask;
+extern struct ExtPlttLoadState gSubBgExtPaletteLoadBankMask;
 
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     u32 dest = gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase + offset -

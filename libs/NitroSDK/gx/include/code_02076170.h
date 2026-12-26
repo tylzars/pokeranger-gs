@@ -12,7 +12,7 @@ s32 GX_BeginLoadTex(void);
 }
 #endif
 
-struct GXTexLoadState {
+struct TexLoadState {
     /* 00 */ s32 mClearImageLoadBankMask;
     /* 04 */ s32 mTextureLoadFirstBase;
     /* 08 */ s32 mTexturePaletteLoadBase;
@@ -26,7 +26,7 @@ struct GXTexLoadState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct GXTexLoadState data_020c64dc[1];
+extern struct TexLoadState data_020c64dc[1];
 #ifdef __cplusplus
 }
 #endif

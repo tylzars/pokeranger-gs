@@ -11,7 +11,7 @@
 #include "code_0226e88c.h"
 #include "code_022ab20c.h"
 
-struct AcMemoryBlocks data_ov004_022ef340;
+struct AutoConnectMemoryBlocks data_ov004_022ef340;
 
 s32 func_ov004_0226c0b0(struct InetConnect *a0) {
     struct ApInfo apInfo;

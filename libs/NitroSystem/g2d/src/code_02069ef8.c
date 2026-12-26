@@ -5,7 +5,7 @@
 #include "code_02069f08.h"
 #include "screen_data_unpack.h"
 
-void RelocateExtendedCellBlock(struct NNSG2dUserExCellBlock *a0) {
+void RelocateExtendedCellBlock(struct ExtendedCellBlock *a0) {
     RelocateOffsetTable(&a0->mCellAttrBank);
 }
 

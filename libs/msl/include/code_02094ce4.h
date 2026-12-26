@@ -3,10 +3,10 @@
 #include "types.h"
 #include "unwind_action_code_read.h"
 
-struct CatchAction;
+struct CatchBlock;
 
 // One catch clause read from the action table.
-struct CatchAction {
+struct CatchBlock {
     /* 0 */ s32 mTypeName;
     /* 4 */ u32 mCodeOffset;
     /* 8 */ s32 mRecordOffset;

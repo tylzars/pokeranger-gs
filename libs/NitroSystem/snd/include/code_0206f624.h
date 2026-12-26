@@ -14,13 +14,13 @@ typedef struct NNSSndStrmThread {
     /* 4e0 */ NNSFndList mCommandList;
 } NNSSndStrmThread;
 
-struct StrmPlayerWork {
+struct StreamWork {
     /* 0 */ s32 mStrmInitialized;
     /* 4 */ NNSSndStrmThread *mPrepareThread;
     /* 8 */ u8 *mDecodeBuffer;
 };
 
-extern struct StrmPlayerWork data_020c5630;
+extern struct StreamWork data_020c5630;
 extern NNSSndStrmPlayer sStrmPlayer[];
 extern NNSSndStrmThread sStrmThread;
 

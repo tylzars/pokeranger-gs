@@ -9,9 +9,9 @@
 #include "code_0206abf8.h"
 
 const u8 gObjSizes[4][4][2] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
-                                            {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
-                                            {{0, 2}, {1, 2}, {2, 2}, {3, 2}},
-                                            {{0, 2}, {1, 2}, {2, 3}, {3, 3}}};
+                               {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
+                               {{0, 2}, {1, 2}, {2, 2}, {3, 2}},
+                               {{0, 2}, {1, 2}, {2, 3}, {3, 3}}};
 
 const u32 gObjShapes[4][4] = {{0, 0x4000, 0x40004000, 0},
                               {0x8000, 0x40000000, 0x80004000, 0},
@@ -363,7 +363,7 @@ void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, N
     s32 v15;
     u32 v16;
     u32 v17;
-    union NNSiG2dObj1DParam v18;
+    union ObjSizeShifts v18;
     u8 *v19;
     s32 v20;
     u32 v21;
@@ -556,7 +556,7 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
 }
 
 void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    union NNSiG2dObj1DParam u1;
+    union ObjSizeShifts u1;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -700,7 +700,7 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
 }
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    union NNSiG2dObj1DParam v1;
+    union ObjSizeShifts v1;
     const u8 *v2;
     s32 v3;
     s32 v4;

@@ -235,7 +235,7 @@ BOOL writeDisable(void) {
     return TRUE;
 }
 
-struct DwcNvramState data_ov004_022ef41c;
+struct NvramState data_ov004_022ef41c;
 
 const u8 DWCi_SETTING_NONE[4] = {0, 0, 0, 0};
 u8 gPackedWiFiInfo[14];

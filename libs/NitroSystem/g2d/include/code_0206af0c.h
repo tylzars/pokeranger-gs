@@ -20,7 +20,7 @@ struct LetterCharInfo {
     /* 24 */ u32 mCl;
 };
 
-union NNSiG2dObj1DParam {
+union ObjSizeShifts {
     /* 0 */ u32 mPacked;
     struct {
         u32 mWidthShift : 8;

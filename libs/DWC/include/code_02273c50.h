@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 // The last access to the non-volatile memory: its result and the address of the settings.
-struct DwcNvramState {
+struct NvramState {
     /* 000 */ u16 mResult;
     /* 002 */ u8 pad_002[0x2];
     /* 004 */ s32 mIsDone;
@@ -21,7 +21,7 @@ struct DwcNvramState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct DwcNvramState data_ov004_022ef41c;
+extern struct NvramState data_ov004_022ef41c;
 #ifdef __cplusplus
 }
 #endif

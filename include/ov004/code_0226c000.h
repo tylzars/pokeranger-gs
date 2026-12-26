@@ -15,10 +15,10 @@ struct DWCNetcheckParam;
 struct ACHOLD;
 struct ACWORK;
 struct CHeap;
-struct AcMemoryBlocks;
+struct AutoConnectMemoryBlocks;
 
 // The memory blocks of the automatic connection.
-struct AcMemoryBlocks {
+struct AutoConnectMemoryBlocks {
     /* 00 */ struct WCMWork *mWcmBuffer;
     /* 04 */ struct SOCConfig *mSocConfig;
     /* 08 */ struct DWCNetcheckParam *mNetcheckParam;
@@ -32,7 +32,7 @@ extern "C" {
 
 extern struct CHeap data_ov004_022b32b8;
 extern u8 data_ov004_022b3340[];
-extern struct AcMemoryBlocks data_ov004_022ef340;
+extern struct AutoConnectMemoryBlocks data_ov004_022ef340;
 void DWCi_AC_FreeAll(void);
 
 s32 func_ov004_0226c040(void *a0);

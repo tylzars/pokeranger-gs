@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_022758d0.h"
 
-struct DwcAllocHeader {
+struct AllocHeader {
     /* 00 */ u32 mMagic;
     /* 04 */ u32 mSize;
     /* 08 */ u8 pad_08[0x18];
@@ -14,8 +14,8 @@ extern "C" {
 #endif
 
 void DWCi_SetError(s32 a0, s32 a1);
-void *GetDwcAllocHeader(struct DwcAllocHeader *a0);
-void *WriteDwcAllocHeader(struct DwcAllocHeader *a0, u32 a1);
+void *GetDwcAllocHeader(struct AllocHeader *a0);
+void *WriteDwcAllocHeader(struct AllocHeader *a0, u32 a1);
 void DWC_SetMemFunc(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32));
 void *DWC_Alloc(u32 a0, u32 a1);
 void *DWC_AllocEx(u32 a0, u32 a1, s32 a2);
@@ -24,7 +24,7 @@ void *DWC_AllocEx(u32 a0, u32 a1, s32 a2);
 }
 #endif
 
-struct DwcMemFuncs {
+struct MemFuncs {
     /* 000 */ void (*mFree)(u32, void *, u32);
     /* 004 */ void *(*mAlloc)(u32, u32, s32);
 };
@@ -32,7 +32,7 @@ struct DwcMemFuncs {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct DwcMemFuncs data_ov004_022ef468;
+extern struct MemFuncs data_ov004_022ef468;
 #ifdef __cplusplus
 }
 #endif

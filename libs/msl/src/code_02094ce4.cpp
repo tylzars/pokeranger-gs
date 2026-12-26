@@ -26,7 +26,7 @@ void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2) {
 void DispatchThrow(ThrowState *a0) {
     u8 *v1;
     UnwindInfo b16;
-    struct CatchAction b4;
+    struct CatchBlock b4;
     u32 b0;
 
     FindExceptionRecordForAddress(a0->mReturnAddress, &b16);

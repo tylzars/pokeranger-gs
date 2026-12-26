@@ -5,13 +5,13 @@
 #include "code_0207e9c4.h"
 #include "code_0207e930.h"
 
-extern struct DGTHash2TestTable data_020a9a04;
+extern struct Hash2TestTable data_020a9a04;
 extern char data_020a9a00[2];
 
 void DGTi_hash2_arm4_small(DGTHash2Context *ctx, const void *block, s32 length);
 
 char data_020a9a00[2] = "a";
-struct DGTHash2TestTable data_020a9a04 = {
+struct Hash2TestTable data_020a9a04 = {
     DGTi_hash2_arm4_small,
     {data_020a9a6c, data_020a9a84, data_020a9a3c, data_020a9a54},
     {data_020a9a38, data_020a9a9c, data_020a9a00, data_020a9ad8},
@@ -149,8 +149,8 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
 extern const HmacHashFuncs data_020a18f4[3];
 
 const HmacHashFuncs data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
-                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
-                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
+                                        {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                        {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
 void DGT_Hash2CalcHmac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     HmacHashFuncs *v1;
@@ -206,7 +206,6 @@ void ComputeHmac(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, HmacHas
     }
     a5->mReset(a5->mContext);
     a5->mSetSource(a5->mContext, b0, a5->mBlockLength);
-    a5->mSetSource(a5->mContext, a5->mDigestBuffer,
-                                 a5->mDigestLength);
+    a5->mSetSource(a5->mContext, a5->mDigestBuffer, a5->mDigestLength);
     a5->mGetDigest(a5->mContext, a0);
 }

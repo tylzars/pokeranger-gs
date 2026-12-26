@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct NNSG2dUserExCellBlock;
+struct ExtendedCellBlock;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void RelocateExtendedCellBlock(struct NNSG2dUserExCellBlock *a0);
+void RelocateExtendedCellBlock(struct ExtendedCellBlock *a0);
 
 #ifdef __cplusplus
 }

@@ -9,7 +9,7 @@ s32 func_ov027_020d17f0(void);
 void func_ov027_020d2a08(void (*a0)(void), s32 a1);
 
 void func_ov027_020d2a3c(void) {
-    struct SessionSyncWork *v1;
+    struct SessionControlWork *v1;
 
     v1 = data_ov027_020eaca4;
     if (v1->mWaitTimer != 0) {
