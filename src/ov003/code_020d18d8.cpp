@@ -314,7 +314,6 @@ Unk020c20cc data_ov003_0211c9c8[241] = {
     NULL,
 };
 
-u8 data_ov003_0211a870[5] = "Init";
 u8 data_ov003_0211a89c[48] = {0x60, 1, 0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0,    0, 0, 0x6f, 1, 0, 1,
                               7,    0, 0, 0, 0x45, 0,    0,    0,    0xae, 0x1a, 0, 0, 0xff, 0, 0, 0,
                               0x4c, 0, 0, 0, 0x1a, 7,    0,    0,    0x9b, 4,    0, 0, 0x4c, 0, 0, 0};
@@ -555,7 +554,6 @@ void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {
     } while (v3 < 4);
 }
 
-extern u8 data_ov003_0211a870[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 

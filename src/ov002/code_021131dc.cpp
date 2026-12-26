@@ -120,7 +120,6 @@ struct Unkov002_021137a4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-u8 data_ov002_02125620[16] = "ReleaseResource";
 // non-matching: frame, regs, order
 void func_ov002_021131dc(struct Unkov002_02112ca0 *a0, struct Unkov002_021131dc *a1) {
     struct Unkov002_021131dcB *v1;
@@ -474,8 +473,6 @@ struct Unkov002_02113cf8E {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
 };
-
-extern u8 data_ov002_02125620[];
 
 void CCommuWaitingRoom::ReleaseResource() {
     struct Unkov002_02113cf8 *a0 = (struct Unkov002_02113cf8 *) this;

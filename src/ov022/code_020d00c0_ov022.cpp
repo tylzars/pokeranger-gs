@@ -27,10 +27,7 @@
 
 CBossProduceScene::CBossProduceScene() {}
 
-u8 data_ov022_020d0bec[13] = "InitGraphics";
 CBossProduceScene::~CBossProduceScene() {}
-
-extern u8 data_ov022_020d0bec[];
 
 void CBossProduceScene::InitGraphics() {
     struct Unk02009e34 sp20;

@@ -44,7 +44,6 @@ CCommuScene::CCommuScene() {
     mUnk_898 = 0;
 }
 
-u8 data_020a4e38[13] = "LoadResource";
 u8 data_020bcf5c[28];
 
 CCommuScene::~CCommuScene() {
@@ -139,8 +138,6 @@ struct Unk0204537cT {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
-extern u8 data_020a4e38[];
 
 void CCommuScene::LoadResource() {
     struct Unk0204537cY *v1;

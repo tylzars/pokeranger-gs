@@ -102,6 +102,4 @@ struct Unkov002_020dfec4Z {
     /* 1f6e */ u16 mUnk_1f6e;
 };
 
-extern u8 data_ov002_0212104c[];
-
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2);

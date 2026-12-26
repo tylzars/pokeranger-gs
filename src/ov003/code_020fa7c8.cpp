@@ -47,7 +47,6 @@
 
 struct Unk02012f04B *data_ov003_0211e22c;
 
-u8 data_ov003_0211c424[5] = "Init";
 u8 data_ov003_0211c42c[9] = "ProcMain";
 u8 data_ov003_0211c47c[24] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c,
                               0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0};
@@ -406,7 +405,6 @@ struct Unk02002190_7;
 
 struct Unk020aa2d4_7;
 
-extern u8 data_ov003_0211c424[];
 extern u8 data_ov003_0211c47c[];
 
 void CCaptureResultState::Init(CCaptureContext *p1) {

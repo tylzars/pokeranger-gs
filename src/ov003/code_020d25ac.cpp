@@ -46,8 +46,6 @@
 #include "ov003/code_020feb94.h"
 #include "ov003/code_020f12e0.h"
 
-u8 data_ov003_0211a878[5] = "Term";
-
 void CCaptureContext::func_v11() {
     func_ov003_020d2320();
     func_ov003_020e461c((Unkov003_0211e230_24 *) data_ov003_0211e224.mUnk_0c, (s32) func_v20()->mUnk_00, (s32) 1,
@@ -189,7 +187,6 @@ struct Unkov003_020d273cC {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-extern u8 data_ov003_0211a878[];
 extern u8 data_ov003_0211aa88[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];

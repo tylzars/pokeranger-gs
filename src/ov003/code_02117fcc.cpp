@@ -48,7 +48,6 @@
 #include "ov003/code_021113a4.h"
 #include "ov002/code_020e2f54.h"
 
-u8 data_ov003_0211dce4[13] = "LoadResource";
 void CSkyGameScene::func_v7(s32 a1) {
     ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
     if (mUnk_14 != 0) {
@@ -356,8 +355,6 @@ struct Unkov003_02114138H;
 struct Unkov003_0210bee0_2;
 
 struct Unkov003_02109db8_2;
-
-extern u8 data_ov003_0211dce4[];
 
 inline CSkyContext::~CSkyContext() {}
 

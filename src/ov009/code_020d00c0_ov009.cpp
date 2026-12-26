@@ -31,7 +31,6 @@
 struct Unk02022610;
 s32 func_02022664(Unk02022610 *a0, s32 a1);
 
-u8 data_ov009_020d2d8c[13] = "InitGraphics";
 u8 data_ov009_020d4920[20] = "DictionaryScene.cpp";
 
 CDictionaryScene::CDictionaryScene() {
@@ -51,7 +50,6 @@ struct Unkov009_020d014cY {
     /* 0c */ s32 mUnk_0c;
 };
 
-extern u8 data_ov009_020d2d8c[];
 extern u8 data_ov009_020d4920[];
 
 void CDictionaryScene::InitGraphics() {

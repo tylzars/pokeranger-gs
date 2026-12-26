@@ -47,7 +47,6 @@
 #include "ov002/code_020e4224.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-u8 data_ov003_0211dc28[13] = "LoadResource";
 u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65,
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 
@@ -398,7 +397,6 @@ struct Unkov003_02114138O_2;
 
 struct Unkov003_02114138H_2;
 
-extern u8 data_ov003_0211dc28[];
 void CSkyGameScene::LoadResource() {
     data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0x8f, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;

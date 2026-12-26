@@ -37,7 +37,6 @@
 #include "ov018/code_020d1e54.h"
 #include "ov018/code_020d00c0.h"
 
-u8 data_ov018_020d594c[13] = "InitGraphics";
 CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &data_020b617c;
     mUnk_23bc = &data_020aa770;
@@ -169,8 +168,6 @@ s32 func_02021968(...);
 s32 func_02021b1c(...);
 
 CStylerCustomScene::~CStylerCustomScene() {}
-
-extern u8 data_ov018_020d594c[];
 
 void CStylerCustomScene::LoadResource() {
     func_0200910c((void *) mUnk_23bc, 0x10000e7);

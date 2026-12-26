@@ -42,7 +42,6 @@
 
 extern u8 data_ov024_020d1230[];
 
-u8 data_ov024_020d11e0[13] = "LoadResource";
 CPlayerSelectScene::CPlayerSelectScene() {
     mUnk_68 = -1;
     mUnk_6c = 0;
@@ -81,8 +80,6 @@ void CPlayerSelectScene::InitGraphics() {
     *(vu16 *) 0x5000000 = 0;
     *(vu16 *) 0x5000400 = 0;
 }
-
-extern u8 data_ov024_020d11e0[];
 
 void CPlayerSelectScene::LoadResource() {
     struct Unk0200a910 b0;

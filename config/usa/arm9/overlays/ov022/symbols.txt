@@ -8,10 +8,10 @@ _ZN17CBossProduceScene7func_v2Ev kind:function(arm,size=0x4b0) addr:0x020d068c
 _ZN17CBossProduceScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0b3c
 _ZN17CBossProduceScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0b4c
 _ZN17CBossProduceScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d0b50
-@4198 kind:data(any) addr:0x020d0b60 local
+@4199 kind:data(any) addr:0x020d0b60 local
 _ZTI17CBossProduceScene kind:data(any) addr:0x020d0be0 weak
-data_ov022_020d0bec kind:data(any) addr:0x020d0bec
+__FUNCTION__$4161 kind:data(any) addr:0x020d0bec local
 _ZTS17CBossProduceScene kind:data(any) addr:0x020d0bfc weak
 _ZTV17CBossProduceScene kind:data(any) addr:0x020d0c10
 data_ov022_020d0c18 kind:data(any) addr:0x020d0c18
-@4314 kind:data(any) addr:0x020d0c50 local
+@4315 kind:data(any) addr:0x020d0c50 local
