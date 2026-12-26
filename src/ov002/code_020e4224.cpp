@@ -141,7 +141,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
         a1->mUnk_1e34.func_0200e920((struct UnkS32x3 *) v3);
     }
     mUnk_58 = 0;
-    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
     a1->mUnk_1ea4.func_0200e978();
     if (mUnk_6c != 0) {
         func_02028fb4((struct Unk02028fb4 *) &data_020b6468, 0x7e);
@@ -368,7 +368,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
 
             data_020aa2d4->func_020028bc();
             data_020aa2d4->func_02002960(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
-            func_02012ae0((CActorManage *) &data_ov002_02126138);
+            ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
             a->mUnk_1ea4.func_0200e978();
             a->func_v7(mUnk_5c, mUnk_60, 0);
             mUnk_50 = a->mUnk_1ea4.func_0200e724(mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0,

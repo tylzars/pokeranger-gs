@@ -150,8 +150,6 @@ void DC_FlushAll(void);
 }
 #endif
 
-void func_0202a1c0(UnkStruct_02029a00 *a0, struct UnkS32x3 *a1);
-
 struct Unk0202a830W;
 struct Unk01ff8050B;
 struct Unk02029298;

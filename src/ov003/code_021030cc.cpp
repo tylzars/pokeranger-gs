@@ -316,7 +316,7 @@ s32 func_ov003_0210360c(UnkS32x3 *a0) {
         v5 = (Unkov003_0210360cZ *) (v4->func_v11());
         struct Unk020031ac w;
         w = *(Unk020031ac *) v5;
-        func_ov003_02116774(&data_ov003_02126550, v2, v1, v3, 0, w);
+        data_ov003_02126550.func_ov003_02116774(v2, v1, v3, 0, w);
     }
     return 0;
 }

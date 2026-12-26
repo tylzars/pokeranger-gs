@@ -59,6 +59,4 @@ struct Unkov003_0210beb8 {
 struct Unkov003_0210bec8;
 extern struct Unkov003_0210bec8 data_ov003_02126308;
 
-void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
-
 extern struct UnkS32x3 data_ov003_0211da34[2];

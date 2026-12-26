@@ -318,7 +318,7 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     v1 = sp4.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            v3 = func_02012f54(&sp4);
+            v3 = sp4.func_02012f54();
             if (v3->mUnk_04_0 != 0) {
                 v4 = v3->func_v11();
                 if (func_ov002_02116294(*v4, 0x18000, 0x10000) != 0) {

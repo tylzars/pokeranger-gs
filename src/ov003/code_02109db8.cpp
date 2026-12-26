@@ -55,8 +55,7 @@ static inline s32 func_ov003_0210a16c_inline(Unkov003_0210a16cF *a0) {
 
 void CSkyActor::func_v2(s32 a1) {
     if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline((Unkov003_0210a16cF *) mUnk_224)) {
-        struct UnkS32x3 *v1 =
-            (UnkS32x3 *) func_0200e61c(mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
+        struct UnkS32x3 *v1 = (UnkS32x3 *) mUnk_224->func_0200e61c(mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 
         func_02010668(v1, 0);
@@ -69,7 +68,7 @@ void CSkyActor::func_v3() {
     if (mUnk_1c == 0 || mUnk_10 == 0) {
         return;
     }
-    struct Unk0200fe58C *a = func_0200fe58(mUnk_1c, (Unk0200fe58Y *) mUnk_10);
+    struct Unk0200fe58C *a = mUnk_1c->func_0200fe58((Unk0200fe58Y *) mUnk_10);
     if (a == 0) {
         return;
     }

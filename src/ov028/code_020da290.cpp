@@ -92,13 +92,13 @@ UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0) {}
 
 UnkStruct_020da2ac::~UnkStruct_020da2ac() {}
 
-s32 UnkStruct_020da2ac::func_ov028_020da4c4() {
+void UnkStruct_020da2ac::func_ov028_020da4c4() {
     s32 v1;
     s32 v2;
 
     v1 = (mUnk_00 & 2) != 0;
     if (v1 != 0) {
-        return v1;
+        return;
     }
     mUnk_00 = mUnk_00 | 2;
     MI_CpuFill8(&mUnk_1be8, 0, 0x10);
@@ -110,10 +110,10 @@ s32 UnkStruct_020da2ac::func_ov028_020da4c4() {
     if (v2 == 1) {
         data_020b6468.func_02022f5c();
     }
-    return func_ov028_020da564();
+    func_ov028_020da564();
 }
 
-s32 UnkStruct_020da2ac::func_ov028_020da564() {
+void UnkStruct_020da2ac::func_ov028_020da564() {
     s32 v1;
     CDemoContext *v3;
     u32 v4;
@@ -123,7 +123,7 @@ s32 UnkStruct_020da2ac::func_ov028_020da564() {
 
     v1 = (mUnk_00 & 4) != 0;
     if (v1 != 0) {
-        return v1;
+        return;
     }
     mUnk_00 = mUnk_00 | 5;
     v3 = data_ov028_020dd700;
@@ -143,12 +143,12 @@ s32 UnkStruct_020da2ac::func_ov028_020da564() {
         data_020b6468.func_020266dc(0xeb, 0);
         data_020b6468.func_02026408(5, 0, -1);
         data_020b6468.func_02026428(5, 0, -1);
-        return ((s32(*)(...)) func_02026448)(&data_020b6468, 5, 0, -1);
+        data_020b6468.func_02026448(5, 0, -1);
+        return;
     }
     for (v6 = 0; v6 < 0xa; v6++) {
         v7 = (s32) v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc948[v6]);
     }
-    return v7;
 }
 
 s32 UnkStruct_020da2ac::func_ov028_020da71c(s32 a1) {
@@ -184,7 +184,7 @@ void UnkStruct_020da2ac::func_ov028_020da7e0() {
     mUnk_00 = 0;
 }
 
-s32 UnkStruct_020da2ac::func_ov028_020da81c() {
+void UnkStruct_020da2ac::func_ov028_020da81c() {
     s32 v1;
     CDemoWave *v2;
     CDemoCloud *v3;
@@ -193,7 +193,7 @@ s32 UnkStruct_020da2ac::func_ov028_020da81c() {
 
     v1 = mUnk_00;
     if ((v1 & 1) == 0) {
-        return v1;
+        return;
     }
     v2 = &mUnk_04;
     v2->func_v5();
@@ -203,9 +203,9 @@ s32 UnkStruct_020da2ac::func_ov028_020da81c() {
     v4->func_v3();
     v5 = (mUnk_00 & 8) != 0;
     if (v5 != 1) {
-        return v5;
+        return;
     }
-    return ((s32(*)(...)) func_0202359c)(&data_020b6468);
+    data_020b6468.func_0202359c();
 }
 
 void UnkStruct_020da2ac::func_ov028_020da88c(UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {

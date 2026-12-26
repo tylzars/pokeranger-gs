@@ -211,7 +211,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
         return 0;
     }
     sp8.func_02012f04(v1);
-    for (v2 = (CCapturePokemon *) func_02012f54(&sp8); v2; v2 = (CCapturePokemon *) func_02012f54(&sp8)) {
+    for (v2 = (CCapturePokemon *) sp8.func_02012f54(); v2; v2 = (CCapturePokemon *) sp8.func_02012f54()) {
         v3 = 0;
         do {
             v5 = (Unkov003_020f8084X *) v2->mUnk_2c38;
@@ -374,14 +374,14 @@ s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
     if (mUnk_ed8 != 0) {
         return 1;
     }
-    if (func_0200e61c(mUnk_eb8, 0x18df, 0xff, 0x45) == 0) {
+    if (mUnk_eb8->func_0200e61c(0x18df, 0xff, 0x45) == 0) {
         return 0;
     }
-    v2 = (s32) func_0200e61c(mUnk_eb8, 0x18dc, 1, 0x45);
+    v2 = (s32) mUnk_eb8->func_0200e61c(0x18dc, 1, 0x45);
     if (v2 == 0) {
         return 0;
     }
-    v3 = (s32) func_0200e61c(mUnk_eb8, 0x18d9, 0xff, 0x45);
+    v3 = (s32) mUnk_eb8->func_0200e61c(0x18d9, 0xff, 0x45);
     if (v3 == 0) {
         return 0;
     }

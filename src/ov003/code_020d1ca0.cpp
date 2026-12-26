@@ -914,7 +914,7 @@ void CCaptureContext::func_v8() {
     if (v1 == 0) {
         v2 = mUnk_48;
         if (v2 == 0 && (mUnk_28 & 4) != 0) {
-            func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
+            ((UnkStruct_020287f4 *) &data_020b6468)->func_0202359c();
             data_020b7b38.func_02041d28();
             if (mUnk_200 != 0) {
                 mUnk_cc.func_02041d28();

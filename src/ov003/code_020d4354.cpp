@@ -147,7 +147,7 @@ void func_ov003_020d4774(s32 a0) {
     func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[1]), 0x28, 1);
     func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[2]), 0x28, 1);
     func_0205b46c((struct Unk0205b46c *) (&o->mUnk_00[2]), 0x7fff);
-    v3 = (s32) func_0200e61c((CActorDataManage *) ge4dc, 0x1000160, -1, 0x45);
+    v3 = (s32) ((CActorDataManage *) ge4dc)->func_0200e61c(0x1000160, -1, 0x45);
     if (v3 != 0) {
         o->mUnk_117c.func_02010668((void *) v3, 0);
         v4 = &o->mUnk_117c;

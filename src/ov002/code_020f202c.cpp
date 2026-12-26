@@ -61,7 +61,7 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
         Unk02012f04_2 sp18;
         sp18.func_02012f04((CActorManage *) v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = func_02012f54(&sp18);
+            CActor *v5 = sp18.func_02012f54();
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) v5->func_v11();
                 sub020f1a(p, this);

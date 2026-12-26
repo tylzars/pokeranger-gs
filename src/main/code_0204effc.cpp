@@ -292,7 +292,7 @@ void CActorIcon::func_0204f75c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(v1, 0x2340, -1, 5), 0);
+    mUnk_04[0].func_02010668(v1->func_0200e61c(0x2340, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -330,7 +330,7 @@ void CActorIcon::func_0204f87c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(v1, 0x2341, -1, 5), 0);
+    mUnk_04[0].func_02010668(v1->func_0200e61c(0x2341, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -363,7 +363,7 @@ void CActorIcon::func_0204f95c(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    v3 = func_0200e61c(v1, 0x2342, -1, 5);
+    v3 = v1->func_0200e61c(0x2342, -1, 5);
     mUnk_04[0].func_02010668(v3, 0);
     v4 = &mUnk_04[0];
     v4->func_v5(1, 0);
@@ -415,7 +415,7 @@ void CActorIcon::func_0204fac0(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    v3 = func_0200e61c(v1, 0x2343, -1, 5);
+    v3 = v1->func_0200e61c(0x2343, -1, 5);
     mUnk_04[0].func_02010668(v3, 0);
     v4 = &mUnk_04[0];
     v4->func_v5(1, 0);
@@ -469,7 +469,7 @@ void CActorIcon::func_0204fca8(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(v1, 0x2344, -1, 5), 0);
+    mUnk_04[0].func_02010668(v1->func_0200e61c(0x2344, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -511,7 +511,7 @@ void CActorIcon::func_0204fda8(s32 a1) {
     if (v1 == 0 || !((v2 = mUnk_3b0))) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(v1, 0x2345, -1, 5), 0);
+    mUnk_04[0].func_02010668(v1->func_0200e61c(0x2345, -1, 5), 0);
     v3 = &mUnk_04[0];
     v3->func_v5(1, 0);
     v4 = &mUnk_04[0];
@@ -546,7 +546,7 @@ void CActorIcon::func_0204fea8(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x1000170, -1, 5), 0);
+    mUnk_04[0].func_02010668(mUnk_3ac->func_0200e61c(0x1000170, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();
@@ -565,7 +565,7 @@ void CActorIcon::func_0204ff58(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x2347, -1, 5), 0);
+    mUnk_04[0].func_02010668(mUnk_3ac->func_0200e61c(0x2347, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();
@@ -584,7 +584,7 @@ void CActorIcon::func_02050008(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    mUnk_04[0].func_02010668(func_0200e61c(mUnk_3ac, 0x2348, -1, 5), 0);
+    mUnk_04[0].func_02010668(mUnk_3ac->func_0200e61c(0x2348, -1, 5), 0);
     mUnk_04[0].func_v5(1, 0);
     mUnk_04[0].func_v6();
     mUnk_04[1].func_v7();
@@ -608,7 +608,7 @@ void CActorIcon::func_020500b8(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    v4 = (struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x2349, -1, 5);
+    v4 = (struct UnkS32x3 *) mUnk_3ac->func_0200e61c(0x2349, -1, 5);
     v3 = mUnk_3b4 - 0x64;
     v5 = v3 % 0xa;
     v6 = v3 / 0xa;
@@ -667,7 +667,7 @@ void CActorIcon::func_02050310(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    v4 = (struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x234a, -1, 5);
+    v4 = (struct UnkS32x3 *) mUnk_3ac->func_0200e61c(0x234a, -1, 5);
     v3 = mUnk_3b4 - 0xc8;
     v5 = v3 % 0xa;
     v6 = v3 / 0xa;
@@ -726,7 +726,7 @@ void CActorIcon::func_02050568(s32 a1) {
     if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
         return;
     }
-    v4 = (struct UnkS32x3 *) func_0200e61c(mUnk_3ac, 0x234b, -1, 5);
+    v4 = (struct UnkS32x3 *) mUnk_3ac->func_0200e61c(0x234b, -1, 5);
     v3 = mUnk_3b4 - 0x12c;
     v5 = v3 % 0xa;
     v6 = v3 / 0xa;

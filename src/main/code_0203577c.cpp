@@ -149,17 +149,17 @@ void CEnvEffectVolcano::func_v29() {
         if (i % 8 == phase) {
             if (v->mUnk_0c < -8) {
                 v->mUnk_14 = y + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
-                ::func_02035dcc(this, &mUnk_3d4[i], 0);
+                func_02035dcc(&mUnk_3d4[i], 0);
             } else if (v->mUnk_0c > 0xc8) {
                 v->mUnk_14 = y + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
-                ::func_02035dcc(this, &mUnk_3d4[i], 0);
+                func_02035dcc(&mUnk_3d4[i], 0);
             }
             if (v->mUnk_08 < -8) {
                 v->mUnk_10 = x + ((MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
-                ::func_02035dcc(this, &mUnk_3d4[i], 0);
+                func_02035dcc(&mUnk_3d4[i], 0);
             } else if (v->mUnk_08 > 0x108) {
                 v->mUnk_10 = x + (-8 - (MATH_Rand16_i(&gRandContext, 0) & 0x7fff) % 0x10) << 0xc;
-                ::func_02035dcc(this, &mUnk_3d4[i], 0);
+                func_02035dcc(&mUnk_3d4[i], 0);
             }
             if (v->mUnk_04 != 0) {
                 v->mUnk_04--;
@@ -279,7 +279,7 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
                 v13 = -MUL_FIXED12_ROUNDED_S64((v9 + 1) << 0xc, 0x800);
             }
             v1->mUnk_18 = v13;
-            ::func_02035dcc(this, mUnk_3d4 + v2, a1);
+            func_02035dcc(mUnk_3d4 + v2, a1);
             v1++;
         }
     }
@@ -296,20 +296,23 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
     mUnk_170 = 1;
 }
 
-void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
+void CEnvEffectVolcano::func_02035dcc(struct Unk02035dcc_2 *a1, s32 a2) {
+    u32 v1;
+    u32 v2;
+
     if (a2 == 1) {
         a1->mUnk_00 = 0;
         a1->mUnk_04 = 0x258;
     } else {
         a1->mUnk_00 = 0x1f;
-        if (a0->func_v4() == 0x17) {
+        if (func_v4() == 0x17) {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x18) + 0xc;
         } else {
             a1->mUnk_04 = MATH_Rand16_i(&gRandContext, 0x14) + 2;
         }
     }
     func_02030dc8((struct Unk0209bdb8 *) data_0209c130, &a1->mUnk_30);
-    if (a0->mUnk_3c8.mUnk_00 != 0) {
+    if (mUnk_3c8.mUnk_00 != 0) {
         return;
     }
     a1->mUnk_30.mUnk_06 = 0;

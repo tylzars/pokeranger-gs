@@ -124,7 +124,7 @@ struct Unk02010668_6 {
     /* 2c */ struct Unk02010668_6 *mUnk_2c;
 };
 
-struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668_6 *CActorDataManage::func_0200e61c(s32 a1, s32 a2, s32 a3) {
     struct Unk02010668_6 *v1 __attribute__((aligned(4)));
     u32 v2;
     struct Unk02010668_6 **v3;
@@ -137,8 +137,8 @@ struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3
 
     v1 = 0;
     v2 = 0;
-    if (v2 < a0->mUnk_08) {
-        v3 = (Unk02010668_6 **) (a0->mUnk_04);
+    if (v2 < mUnk_08) {
+        v3 = (Unk02010668_6 **) (mUnk_04);
         v4 = a3 & ~0x10;
         do {
             v5 = v3[v2];
@@ -157,7 +157,7 @@ struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3
                 }
             }
             v2++;
-        } while (v2 < a0->mUnk_08);
+        } while (v2 < mUnk_08);
     }
     return v1;
 }

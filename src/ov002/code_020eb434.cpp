@@ -47,7 +47,7 @@ void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            v3 = (CFieldPartyNpc *) func_02012f54(&sp0);
+            v3 = (CFieldPartyNpc *) sp0.func_02012f54();
             func_ov002_020eb798(v3);
             v3->func_v10(a1);
             v3->func_02010968(0x4000);
@@ -116,7 +116,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
         return v13;
     }
     do {
-        v15 = (CFieldPartyNpc *) func_02012f54(&spc);
+        v15 = (CFieldPartyNpc *) spc.func_02012f54();
         v14 = 0;
         v15->mUnk_904.mUnk_110.mUnk_00 = v14;
         v15->mUnk_904.mUnk_110.mUnk_04 = v14;
@@ -170,7 +170,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
         return v1;
     }
     do {
-        v3 = (CFieldPartyNpc *) func_02012f54(&sp0);
+        v3 = (CFieldPartyNpc *) sp0.func_02012f54();
         v3->mUnk_a1c = a1;
         v3->mUnk_a20 = 0;
         if (a1 == 0) {
@@ -197,7 +197,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb8e0() {
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) func_02012f54(&sp0))->mUnk_a20 & 2) == 0) {
+            if ((((CFieldPartyNpc *) sp0.func_02012f54())->mUnk_a20 & 2) == 0) {
                 return 1;
             }
             v3 = sp0.mUnk_04 >= 0;
@@ -215,7 +215,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb958() {
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
-            if ((((CFieldPartyNpc *) func_02012f54(&sp0))->mUnk_a20 & 1) == 0) {
+            if ((((CFieldPartyNpc *) sp0.func_02012f54())->mUnk_a20 & 1) == 0) {
                 return 1;
             }
             v3 = sp0.mUnk_04 >= 0;

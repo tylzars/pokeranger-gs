@@ -73,6 +73,7 @@ public:
 
 struct Unk0200ed34;
 struct Unk0200e9ccZ;
+struct Unk02010668_6;
 class CActorDataManage {
 public:
     CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}
@@ -85,6 +86,7 @@ public:
     s32 func_0200eb58();
     void func_0200e588();
     struct Unk0200ed34 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    struct Unk02010668_6 *func_0200e61c(s32 a1, s32 a2, s32 a3);
     struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                   s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
@@ -614,7 +616,6 @@ struct CLargeBmpMapBase : public CDrawable {
     virtual ~CLargeBmpMapBase();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_0200d1d4(s32 a1);
     void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     void func_0201406c(char *a1, s32 a2);
     void func_020141a8(void *a1, s32 a2);

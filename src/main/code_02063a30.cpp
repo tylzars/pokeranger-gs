@@ -67,8 +67,7 @@ void CTutorialObject::func_v2(s32 a1) {
         v2 = v1->mUnk_14;
         v4 = v2 != 0 || (v3 = v1->mUnk_34) != 0;
         if (v4 == 0) {
-            func_02010668(
-                (void *) ((Unk02010668 *) func_0200e61c(v1, mUnk_29c, mUnk_2a0, mUnk_2a4)), 0);
+            func_02010668((void *) ((Unk02010668 *) v1->func_0200e61c(mUnk_29c, mUnk_2a0, mUnk_2a4)), 0);
             func_v5(mUnk_264, 1);
             mUnk_260 = mUnk_260 & ~2;
         }

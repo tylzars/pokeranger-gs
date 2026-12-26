@@ -111,7 +111,7 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
             v6 = sp4.mUnk_04 >= 0;
             if (v6 != 0) {
                 do {
-                    v7 = (CFieldTargetObject *) func_02012f54(&sp4);
+                    v7 = (CFieldTargetObject *) sp4.func_02012f54();
                     if (v7) {
                         s32 a = v7->mUnk_08;
                         if (a == id020efa18(obj, v3) + base020efa18(v2)) {

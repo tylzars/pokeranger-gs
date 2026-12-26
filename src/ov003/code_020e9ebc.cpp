@@ -146,7 +146,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     struct Unk02010668 *v1;
     u16 *v2;
 
-    v1 = (struct Unk02010668 *) (struct UnkS32x3 *) func_0200e61c(&data_ov003_0211e4dc, 0x18dc, 1, 0x45);
+    v1 = (struct Unk02010668 *) (struct UnkS32x3 *) data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         data_020b617c.func_02022058();
         data_020aa0c8.func_02000ff0(3);
@@ -188,7 +188,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             if ((&mUnk_4b4)->func_0200eb58() == 0) {
                 return 0;
             }
-            v2 = (s32) func_0200e61c(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
+            v2 = (s32) mUnk_4b4.func_0200e61c(mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
             if (v2 == 0) {
                 return 0;
             }
@@ -213,7 +213,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             }
             mUnk_2c = (s32) ((CScriptData *) mUnk_d8)->func_02021700();
             ((ScriptRunner *) mUnk_30)->Reset();
-            v7 = (s32) func_0200e61c(&data_ov003_0211e4dc, 0x18e3, 1, 0x45);
+            v7 = (s32) data_ov003_0211e4dc.func_0200e61c(0x18e3, 1, 0x45);
             if (v7 != 0) {
                 mUnk_2e0.func_02010668((void *) v7, 0);
             }

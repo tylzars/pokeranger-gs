@@ -103,7 +103,7 @@ void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
-s32 func_0200c9e4(struct Unk020ab234 *a0, s32 a1, s32 a2);
+s32 func_0200c988(s32 a0);
 s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1);
 void func_0200cd74(s32 a0);
 void func_0200cd78(struct Unk0200cd78 *a0);

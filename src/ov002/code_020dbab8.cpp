@@ -227,7 +227,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_020dc53c();
             func_ov002_020dd0b8(a1);
             data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-            func_02012ae0(&data_020b6468.mUnk_4e8.mUnk_298);
+            data_020b6468.mUnk_4e8.mUnk_298.func_02012ae0();
             mUnk_7b0.func_ov002_020d3f64();
             CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {
@@ -327,7 +327,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_7ac = 0;
     mUnk_7b0.func_ov002_020d3f64();
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-    func_02012ae0(&data_020b6468.mUnk_4e8.mUnk_298);
+    data_020b6468.mUnk_4e8.mUnk_298.func_02012ae0();
     data_020bd2c4.func_02056808();
     mUnk_2e4.func_02002150();
 }
@@ -717,7 +717,7 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020dd0b8(CFieldContext *a1) {
-    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
     a1->mUnk_1ea4.func_0200e978();
 }
 

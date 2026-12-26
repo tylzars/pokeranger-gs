@@ -426,7 +426,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 30:
-            ((s32(*)(...)) func_02012ae0)(&data_ov002_02126138);
+            ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
             a1->mUnk_1ea4.func_0200e978();
             mUnk_6c->func_02010968(0x4000);
             a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x118000, 0xaa000), 0x14);

@@ -146,8 +146,8 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
     return a3;
 }
 
-struct Unk0200fe58C *func_0200fe58(struct Unk02010668 *a0, struct Unk0200fe58Y *a1) {
-    return (struct Unk0200fe58C *) (a1->mUnk_08 * 0x14 + a0->mUnk_24);
+struct Unk0200fe58C *Unk02010668::func_0200fe58(struct Unk0200fe58Y *a1) {
+    return (struct Unk0200fe58C *) (a1->mUnk_08 * 0x14 + mUnk_24);
 }
 
 Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c *a0, s32 a1) {
@@ -397,7 +397,7 @@ void func_0201029c(s32 *a0) {
 }
 
 void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1) {
-    *a0 = (struct UnkS32x2 *) (void *) func_0200c9e4(&data_020ab234, (s32) a1, (s32) 0);
+    *a0 = (struct UnkS32x2 *) (void *) data_020ab234.func_0200c9e4((s32) a1, (s32) 0);
 }
 
 void func_020102e8(struct Unk0200f478 *a0) {

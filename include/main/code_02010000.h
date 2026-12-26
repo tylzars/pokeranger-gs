@@ -356,6 +356,7 @@ public:
     CActor *func_02012934(CActor *a1, s32 a2);
     CActor *func_02012de8(s32 a1);
     s32 func_ov002_020ea8c0(s32 a1, s32 a2);
+    void func_02012ae0();
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ CActor **mUnk_08;

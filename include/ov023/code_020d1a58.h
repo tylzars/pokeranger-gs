@@ -46,7 +46,7 @@ public:
 class CWaterNormalState : public CWaterState {
 public:
     CWaterNormalState();
-    s32 func_ov023_020d2464(void *a1);
+    s32 func_ov023_020d2464(Unkov023_020d2464Y *a1);
     void func_ov023_020d25e8();
     virtual void func_v0(CWaterContext *a1);
     virtual void func_v1(CWaterContext *a1, s32 a2);
@@ -232,4 +232,3 @@ s32 func_ov023_020d2044(s32 *a0);
 s32 func_ov023_020d2098(s32 *a0);
 s32 func_ov023_020d212c(s32 *a0);
 s32 func_ov023_020d215c(void);
-s32 func_ov023_020d2464(CWaterNormalState *a0, struct Unkov023_020d2464Y *a1);

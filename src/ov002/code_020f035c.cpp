@@ -124,7 +124,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
                 return;
             }
             do {
-                v5 = func_02012f54(&sp0);
+                v5 = sp0.func_02012f54();
                 if (v5 != 0 && func_ov002_020f07b4(a1, mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
                     func_v33(0x198);
                 }

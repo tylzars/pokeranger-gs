@@ -39,5 +39,3 @@ public:
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;
 };
-
-void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2);

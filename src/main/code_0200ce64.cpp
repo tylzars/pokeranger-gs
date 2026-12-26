@@ -202,13 +202,13 @@ s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2) {
     return v2 - a2 < 0xc0000;
 }
 
-void func_0200d1d4(struct Unk0200d080 *a0, u16 a1) {
+void Unk0200d080::func_0200d1d4(u16 a1) {
     s32 v1;
 
-    a0->mUnk_10 = a1;
+    mUnk_10 = a1;
     v1 = a1 >> 4;
-    a0->mUnk_08 = FX_SinCosTable_[v1 << 1];
-    a0->mUnk_0c = FX_SinCosTable_[(v1 << 1) + 1];
+    mUnk_08 = FX_SinCosTable_[v1 << 1];
+    mUnk_0c = FX_SinCosTable_[(v1 << 1) + 1];
 }
 
 void func_0200d208(struct Unk0200d208 *a0) {

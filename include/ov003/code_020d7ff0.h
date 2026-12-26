@@ -12,5 +12,3 @@ struct Unkov003_0211aef0 {
 };
 
 extern struct Unkov003_0211aef0 data_ov003_0211aef0[];
-
-void func_ov003_020d8628(CCaptureUpperResultScreen *a0);

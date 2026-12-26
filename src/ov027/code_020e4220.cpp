@@ -120,10 +120,10 @@ inline s32 *func_ov027_020e44a8_inline2() {
 }
 
 static inline void func_ov027_020e44a8_inline6(Unkov027_020dec64 *a, const Unkov027_020dec64 *b) {
-    func_ov027_020e4ac4(a, a->func_ov027_020dec64_inline3(),
-                        func_ov027_020df994_inline4(b->func_ov027_020dec64_inline3()),
-                        func_ov027_020df994_inline4(b->func_ov027_020dec64_inline4().func_ov027_020e1298_inline5(-1)),
-                        Unkov027_020dfe50C());
+    a->func_ov027_020e4ac4(
+        a->func_ov027_020dec64_inline3(), func_ov027_020df994_inline4(b->func_ov027_020dec64_inline3()),
+        func_ov027_020df994_inline4(b->func_ov027_020dec64_inline4().func_ov027_020e1298_inline5(-1)),
+        Unkov027_020dfe50C());
 }
 
 // non-matching: frame, regs, order

@@ -105,7 +105,10 @@ struct Unk0201071cB {
     /* 4 */ u8 pad_04[0x4];
 };
 
+struct Unk0200fe58Y;
+struct Unk0200fe58C;
 struct Unk02010668 {
+    struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58Y *a1);
     s32 func_ov003_0210a200_inline(u32 a1) {
         if (mUnk_20 != 0 && a1 < mUnk_0c) {
             return mUnk_20[a1].mUnk_00;

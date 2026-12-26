@@ -65,7 +65,7 @@ public:
     void func_ov003_020df100(s32 a1);
     void func_ov003_020df904(s32 a1);
     void func_ov003_020dfb58(s32 a1, s32 a2, s32 a3);
-    void func_ov003_020e00f8(s32 a1);
+    s32 func_ov003_020e00f8(s32 a1);
     s32 func_ov003_020e0990();
     s32 func_ov003_020e0bac();
     s32 func_ov003_020e0dac();

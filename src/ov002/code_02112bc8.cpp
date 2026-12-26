@@ -82,7 +82,7 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_d0 = data_020aa750.func_02008fb8((s32) 0x1000115);
     func_ov002_02113408();
     func_ov002_02113460();
-    ::func_ov002_02113628(this, 0);
+    func_ov002_02113628(0);
     mUnk_3c.mUnk_00 = mUnk_fc;
     mUnk_3c.mUnk_04 = mUnk_100;
     v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
@@ -101,7 +101,7 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_60.mUnk_0e = 0x10;
     mUnk_70 = 0x80;
     mUnk_72 = 0x10;
-    ::func_ov002_02113304(this, &mUnk_60);
+    func_ov002_02113304(&mUnk_60);
     mUnk_04 = 0xf80;
 }
 
@@ -186,7 +186,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
                     v1->mUnk_16 = (short) 0x3c;
                     v4 = (struct Unkov002_02112ea8B_2 *) data_020aa770.func_0200918c(0x1000112, v5);
                 }
-                ::func_ov002_02113628(this, (s32) v4);
+                func_ov002_02113628((s32) v4);
                 func_ov002_02113778();
             }
             v6 = v1->mUnk_00 + 1;
@@ -211,7 +211,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
     if (v1->mUnk_16) {
         return;
     }
-    ::func_ov002_02113628(this, 0);
+    func_ov002_02113628(0);
     func_ov002_02113778();
 }
 

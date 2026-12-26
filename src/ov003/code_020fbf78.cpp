@@ -105,7 +105,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
         }
     }
     v6 = &data_ov003_0211e4dc;
-    v7 = (s32) func_0200e61c((CActorDataManage *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
+    v7 = (s32) ((CActorDataManage *) v6)->func_0200e61c(v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
         ((CActorDataManage *) v6)->func_0200e920((UnkS32x3 *) v7);
     }
@@ -147,10 +147,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     switch (mUnk_16) {
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
-                mUnk_30
-                    ->func_02010668((func_0200e61c(&data_ov003_0211e4dc,
-                                                                             mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)),
-                                    0);
+                mUnk_30->func_02010668((data_ov003_0211e4dc.func_0200e61c(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
                 mUnk_30->func_v5(1, 1);
                 mUnk_30->func_v9(0x80000, 0x60000);
                 mUnk_30->func_v7();
@@ -301,8 +298,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(struct Unkov003_020fc174B *a1
             mUnk_10++;
             if (mUnk_10 == 1) {
                 mUnk_34 = mUnk_1c.func_02012934(0, 1);
-                mUnk_34
-                    ->func_02010668(func_0200e61c(&data_ov003_0211e4dc, 0x1940, 1, 0x45), 0);
+                mUnk_34->func_02010668(data_ov003_0211e4dc.func_0200e61c(0x1940, 1, 0x45), 0);
             }
             if (mUnk_10 == 5) {
                 v9 = ((CCapturePlayerData *) v3)->func_v2();

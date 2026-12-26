@@ -559,7 +559,7 @@ void CWaterNormalState::func_v0(CWaterContext *a1) {
 }
 
 void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
-    if (::func_ov023_020d2464(this, (Unkov023_020d2464Y *) a1) != 0) {
+    if (func_ov023_020d2464((Unkov023_020d2464Y *) a1) != 0) {
         return;
     }
     mUnk_04.func_v0((Unkov023_020d7374B *) a1);
@@ -593,7 +593,7 @@ struct Unkov023_020d2464X {
     /* 1e0 */ s32 mUnk_1e0;
 };
 
-s32 func_ov023_020d2464(CWaterNormalState *a0, Unkov023_020d2464Y *a1) {
+s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
     s32 v1;
     struct Unkov023_020d2464X *v2;
     s32 v3;
@@ -619,34 +619,34 @@ s32 func_ov023_020d2464(CWaterNormalState *a0, Unkov023_020d2464Y *a1) {
         }
         a1->mUnk_738 = v4;
         if (v3 <= a1->mUnk_1ad8) {
-            a0->mUnk_28 = a0->mUnk_28 | 2;
+            mUnk_28 = mUnk_28 | 2;
             ((CWaterEnemyObject *) v2)->func_ov023_020d3d70();
-            a0->mUnk_34++;
+            mUnk_34++;
         } else {
-            a0->mUnk_28 = a0->mUnk_28 & ~2;
+            mUnk_28 = mUnk_28 & ~2;
             ((CWaterEnemyObject *) v2)->func_ov023_020d3de0();
-            a0->mUnk_34--;
+            mUnk_34--;
         }
-        a0->func_ov023_020d25e8();
+        func_ov023_020d25e8();
         if (a1->mUnk_18.func_ov023_020d5a7c((UnkS32x3 *) v2->mUnk_1dc) == 1) {
             ((CWaterEnemyObject *) v2)->func_ov023_020d5a44(2);
             func_ov023_020d0e9c((Unkov023_020d0e9cZ *) a1);
             return 1;
         }
         if (a1->mUnk_744 <= a1->mUnk_748 >> 2) {
-            a0->mUnk_28 = a0->mUnk_28 | 4;
+            mUnk_28 = mUnk_28 | 4;
         }
-        if ((a0->mUnk_28 & 0xc) != 0) {
-            v7 = a0->mUnk_2c - 1;
-            a0->mUnk_2c = v7;
+        if ((mUnk_28 & 0xc) != 0) {
+            v7 = mUnk_2c - 1;
+            mUnk_2c = v7;
             if (v7 < 0) {
-                a0->mUnk_2c = 0x5a;
+                mUnk_2c = 0x5a;
                 data_020b617c.func_0202208c(0xe8);
             }
         } else {
-            a0->mUnk_2c = 0;
+            mUnk_2c = 0;
         }
-        v8 = a0->mUnk_30;
+        v8 = mUnk_30;
         if (v8 != data_020b617c.func_02021c70()) {
             data_020b617c.func_02021c40(v8);
         }

@@ -145,7 +145,7 @@ void func_ov003_020daff8(Unkov003_020daff8W *a0) {
     struct UnkS32x3 *v1;
     s32 v4;
 
-    v1 = (UnkS32x3 *) func_0200e61c((&data_ov003_0211e4dc), 0x71a, 0x49b, 0x4c);
+    v1 = (UnkS32x3 *) ((&data_ov003_0211e4dc))->func_0200e61c(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
         ((CActor *) a0)->func_02010668(v1, 0);
         a0->mUnk_14 = 0x1000;
@@ -153,9 +153,9 @@ void func_ov003_020daff8(Unkov003_020daff8W *a0) {
         ((CActor *) a0)->func_v9(0x80000, 0xf0000);
     }
     ((CActor *) a0->mUnk_1fc)
-        ->func_02010668((void *) (UnkS32x3 *) func_0200e61c((&data_ov003_0211e4dc), 0x18d9, 0xff, 0x45), 0);
+        ->func_02010668((void *) (UnkS32x3 *) ((&data_ov003_0211e4dc))->func_0200e61c(0x18d9, 0xff, 0x45), 0);
     ((CActor *) &a0->mUnk_1434)
-        ->func_02010668((void *) (UnkS32x3 *) func_0200e61c((&data_ov003_0211e4dc), 0x18dc, 1, 0x45), 0);
+        ->func_02010668((void *) (UnkS32x3 *) ((&data_ov003_0211e4dc))->func_0200e61c(0x18dc, 1, 0x45), 0);
     ((CActor *) &a0->mUnk_1434)->func_v5(1, 0);
     a0->mUnk_1560 = -0x100;
     a0->mUnk_1606 = 0xb;
@@ -399,7 +399,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 v4 = 0x400000;
                 sp0.func_02012f04(data_ov003_0211e22c);
-                v5 = (CCaptureActor *) func_02012f54(&sp0);
+                v5 = (CCaptureActor *) sp0.func_02012f54();
                 if (v5) {
                     do {
                         v7 = func_v11();
@@ -411,7 +411,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);
                         }
-                        v5 = (CCaptureActor *) func_02012f54(&sp0);
+                        v5 = (CCaptureActor *) sp0.func_02012f54();
                     } while (v5);
                 }
                 if (v4 >= 0x400000) {

@@ -16,4 +16,3 @@ struct Unk02010668_6;
 class CActorDataManage;
 class CActorDataManage;
 class CCaptureActorDataManage;
-struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3);

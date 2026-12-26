@@ -115,7 +115,7 @@ void func_ov002_020ef5f8(struct Unkov002_020ef5f8C **a0, struct Unkov002_020ef5f
         Unk02012f04_2 sp18;
         sp18.func_02012f04(ctx->mUnk_1f40);
         while (func_ov002_020ef150_valid(&sp18)) {
-            CActor *v5 = func_02012f54(&sp18);
+            CActor *v5 = sp18.func_02012f54();
             if (v5 && v5->mUnk_04_0 && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
                 v2 = 1;
                 break;

@@ -362,7 +362,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     func_0204da00();
     v5 = data_020aa0c8.mUnk_1c;
     data_020aa0c8.func_02000ff0(1);
-    ::func_0204cf2c(this);
+    func_0204cf2c();
     data_020aa0c8.func_02000ff0(v5);
     return -2;
 }
@@ -405,25 +405,25 @@ s32 func_0204da44(...);
 
 s32 func_0204da44(...);
 
-s32 func_0204cf2c(CCommuFieldUpperNormal *a0) {
+s32 CCommuFieldUpperNormal::func_0204cf2c() {
     UnkStruct_020422a4 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     v1->vfunc_74();
-    a0->func_0204dfac();
+    func_0204dfac();
     v1->vfunc_44();
     for (v2 = 0; v2 < 4; v2++) {
-        v3 = a0->func_0204e0f8(v2);
+        v3 = func_0204e0f8(v2);
         if (v3 != -1) {
-            a0->func_0204dcd0(v3);
+            func_0204dcd0(v3);
         }
     }
-    if (a0->mUnk_148 != 0) {
-        a0->func_0204da44();
+    if (mUnk_148 != 0) {
+        func_0204da44();
     }
-    a0->func_0204d550();
+    func_0204d550();
     return 0;
 }
 

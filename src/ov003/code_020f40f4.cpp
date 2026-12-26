@@ -114,7 +114,7 @@ struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
 }
 
 void UnkStruct_ov003_020ee51c::func_ov003_020f4288() {
-    s32 v3 = (s32) func_0200e61c(&data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
+    s32 v3 = (s32) data_ov003_0211e4dc.func_0200e61c(0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
         mUnk_10[v2].func_02010668((void *) v3, 0);
         mUnk_10[v2].func_v7();
@@ -170,7 +170,7 @@ struct Unkov003_020f4274 data_ov003_0211bce4[5] = {
 
 u16 data_ov003_0211bcf4[8] = {0x1f, 0x3e, 0x7d, 0x9c, 0xdb, 0xfa, 0x139, 0x158};
 
-void func_ov003_020f4420(UnkStruct_ov003_020ee51c *a0, s32 a1, s32 a2) {
+void UnkStruct_ov003_020ee51c::func_ov003_020f4420(s32 a1, s32 a2) {
     s32 v1;
     s32 v3;
     CActor *v4;
@@ -178,11 +178,11 @@ void func_ov003_020f4420(UnkStruct_ov003_020ee51c *a0, s32 a1, s32 a2) {
     CActor *v6;
 
     v1 = a1;
-    a0->mUnk_00 = 0x1e;
+    mUnk_00 = 0x1e;
     if ((u32) v1 > 0x270f) {
         v1 = 0x270f;
     }
-    CActor *v2 = a0->mUnk_10;
+    CActor *v2 = mUnk_10;
     v3 = 0;
     for (; v3 < 4; v3++) {
         if (!(v3 != 0 && v1 == 0)) {
@@ -232,13 +232,13 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
 
     v1 = &data_ov003_0211e4dc;
     if (mUnk_00 < 3) {
-        mUnk_44.func_02010668(func_0200e61c(v1, 0x18f3, 7, 0x45), 0);
+        mUnk_44.func_02010668(v1->func_0200e61c(0x18f3, 7, 0x45), 0);
         v2 = &mUnk_44;
         v2->func_v6();
         v3 = &mUnk_44;
         v3->func_v5(1 << mUnk_00, 1);
     } else {
-        mUnk_44.func_02010668(func_0200e61c(v1, 0x100016d, 3, 0x45), 0);
+        mUnk_44.func_02010668(v1->func_0200e61c(0x100016d, 3, 0x45), 0);
         v4 = &mUnk_44;
         v4->func_v6();
         v5 = &mUnk_44;
@@ -246,7 +246,7 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
     }
     mUnk_44.mUnk_128 = 1;
     mUnk_44.mUnk_130 = 0x849;
-    func_0200e61c(v1, 0x18f9, 0x3ff, 0x65);
+    v1->func_0200e61c(0x18f9, 0x3ff, 0x65);
     UnkStruct_ov003_020ee51c *v6 = mUnk_794;
     v7 = 0;
     do {
@@ -363,7 +363,7 @@ void UnkStruct_020edb9cB::func_ov003_020f4890(s32 a1, s32 a2) {
     v5 = mUnk_2514;
     v6 = v3;
     mUnk_2514 = v5 + 1;
-    func_ov003_020f4420(&mUnk_794[v5], a1, v6);
+    mUnk_794[v5].func_ov003_020f4420(a1, v6);
     if (mUnk_2514 == 4) {
         mUnk_2514 = 0;
     }

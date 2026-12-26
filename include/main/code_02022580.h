@@ -367,6 +367,7 @@ public:
     void func_0202a23c(s32 a1);
     void func_0202a290(s32 a1);
     struct Unk01ff8050B **func_0202a30c();
+    void func_0202a1c0(struct UnkS32x3 *a1);
 
     /* 000 */ CNCGRFile mUnk_00;
     /* 01c */ CNCLRFile mUnk_1c;
@@ -463,6 +464,8 @@ public:
     void func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 *a2);
     void func_02027f98();
     s32 func_02028130();
+    void func_02026448(s32 a1, s32 a2, s32 a3);
+    void func_0202359c();
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];

@@ -736,37 +736,36 @@ static inline void func_ov003_020e5580_set(struct UnkS32x2 *p, s32 x, s32 y) {
     p->mUnk_04 = y;
 }
 
-void func_ov003_020e5580(CCaptureStylerLine *line, CCaptureCircle *circle) {
+void CCaptureStylerLine::func_ov003_020e5580(CCaptureCircle *circle) {
     s32 rest;
-    s32 n = line->mUnk_44;
+    s32 n = mUnk_44;
     struct Unkov003_020e5758B *v5 = (struct Unkov003_020e5758B *) circle->mUnk_10;
     struct UnkS32x2 *v6 = circle->mUnk_14;
 
-    if (n + func_ov003_020e5580_wrap(line) <= line->CLineBase::mUnk_04) {
-        MIi_CpuCopyFast(&line->mUnk_20[func_ov003_020e5580_wrap(line)], v5, n << 4);
-        MIi_CpuCopyFast(&line->mUnk_24[func_ov003_020e5580_wrap(line)], v6, line->mUnk_44 << 3);
+    if (n + func_ov003_020e5580_wrap(this) <= CLineBase::mUnk_04) {
+        MIi_CpuCopyFast(&mUnk_20[func_ov003_020e5580_wrap(this)], v5, n << 4);
+        MIi_CpuCopyFast(&mUnk_24[func_ov003_020e5580_wrap(this)], v6, mUnk_44 << 3);
     } else {
-        u32 first = line->CLineBase::mUnk_04 - func_ov003_020e5580_wrap(line);
+        u32 first = CLineBase::mUnk_04 - func_ov003_020e5580_wrap(this);
         rest = n - first;
-        MIi_CpuCopyFast(&line->mUnk_20[func_ov003_020e5580_wrap(line)], v5, first << 4);
-        MIi_CpuCopyFast(&line->mUnk_24[func_ov003_020e5580_wrap(line)], v6, first << 3);
-        MIi_CpuCopyFast(line->mUnk_20, &v5[first], rest << 4);
-        MIi_CpuCopyFast(line->mUnk_24, &v6[first], rest << 3);
+        MIi_CpuCopyFast(&mUnk_20[func_ov003_020e5580_wrap(this)], v5, first << 4);
+        MIi_CpuCopyFast(&mUnk_24[func_ov003_020e5580_wrap(this)], v6, first << 3);
+        MIi_CpuCopyFast(mUnk_20, &v5[first], rest << 4);
+        MIi_CpuCopyFast(mUnk_24, &v6[first], rest << 3);
     }
-    v5[line->mUnk_44].mUnk_00 = v5[line->mUnk_44 - 1].mUnk_08;
-    v5[line->mUnk_44].mUnk_08 = v5[0].mUnk_00;
-    u16 angle = FX_Atan2Idx(v5[line->mUnk_44].mUnk_08.mUnk_04 - v5[line->mUnk_44].mUnk_00.mUnk_04,
-                            v5[line->mUnk_44].mUnk_08.mUnk_00 - v5[line->mUnk_44].mUnk_00.mUnk_00);
-    func_ov003_020e5580_set(&v6[line->mUnk_44], FX_SinCosTable_[(angle >> 4) * 2],
-                            FX_SinCosTable_[(angle >> 4) * 2 + 1]);
-    circle->mUnk_18 = line->mUnk_44 + 1;
-    if (line->mUnk_60 != 0) {
+    v5[mUnk_44].mUnk_00 = v5[mUnk_44 - 1].mUnk_08;
+    v5[mUnk_44].mUnk_08 = v5[0].mUnk_00;
+    u16 angle = FX_Atan2Idx(v5[mUnk_44].mUnk_08.mUnk_04 - v5[mUnk_44].mUnk_00.mUnk_04,
+                            v5[mUnk_44].mUnk_08.mUnk_00 - v5[mUnk_44].mUnk_00.mUnk_00);
+    func_ov003_020e5580_set(&v6[mUnk_44], FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    circle->mUnk_18 = mUnk_44 + 1;
+    if (mUnk_60 != 0) {
         circle->mUnk_1c = 1;
     } else {
         circle->mUnk_1c = 0;
     }
     func_ov003_020e7300((struct Unkov003_020e5580B_2 *) circle);
-    line->func_v5(-line->mUnk_44);
+    func_v5(-mUnk_44);
 }
 
 void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
@@ -839,7 +838,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     b0.mUnk_0c = a2;
     b0.mUnk_04 = b1.mUnk_04;
     if (CLineBase::mUnk_08 >= 3 && func_ov003_020e54e4((s32) &b0) != 0) {
-        ::func_ov003_020e5580(this, a3);
+        func_ov003_020e5580(a3);
         *a4 = 1;
     } else if (mUnk_60 != 0 && mUnk_60->func_ov003_020e5ee8((s32) &b0, CLineBase::mUnk_08) != 0) {
         mUnk_44 = CLineBase::mUnk_08 - 1;

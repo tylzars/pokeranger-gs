@@ -83,7 +83,7 @@ void CCommuTextPrimitive::func_ov002_021131dc(struct Unkov002_021131dc *a1) {
     DC_FlushRange((const void *) mUnk_10, 0x20);
 }
 
-void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) {
+void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -92,8 +92,8 @@ void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) 
     s32 v7;
     struct CommandListWriter sp0;
 
-    a0->mUnk_18 = (s32) func_020010ec(a1->mUnk_04, 4);
-    InitCommandList(&sp0, (void *) a0->mUnk_18, a1->mUnk_04);
+    mUnk_18 = (s32) func_020010ec(a1->mUnk_04, 4);
+    InitCommandList(&sp0, (void *) mUnk_18, a1->mUnk_04);
     v2 = a1->mUnk_0a;
     v3 = a1->mUnk_08;
     v4 = v2 << 0xc;
@@ -110,7 +110,7 @@ void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) 
     AddCommandListTexCoord(&sp0, v5, v6);
     AddCommandListVertexXy(&sp0, a1->mUnk_0c, 0);
     AddCommandListEnd(&sp0);
-    a0->mUnk_1c = FinishCommandList(&sp0);
+    mUnk_1c = FinishCommandList(&sp0);
 }
 
 void CCommuTextPrimitive::func_ov002_02113408() {
@@ -173,16 +173,16 @@ struct Unk02113628 {
     s8 mUnk_01;
 };
 
-void func_ov002_02113628(CCommuTextPrimitive *a0, s32 a1) {
+void CCommuTextPrimitive::func_ov002_02113628(s32 a1) {
     s32 v7;
     s32 v5;
     s32 v6;
     s32 v8;
     s32 v9;
 
-    a0->mUnk_e8->mUnk_04(&a0->mUnk_d4, 0);
+    mUnk_e8->mUnk_04(&mUnk_d4, 0);
     if (a1 != 0) {
-        s32 p = (s32) a0->mUnk_f0;
+        s32 p = (s32) mUnk_f0;
         Unk02113628 d = {0, 0};
         switch (*(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) p) + 8) + 7)) {
             case 0:
@@ -202,13 +202,13 @@ void func_ov002_02113628(CCommuTextPrimitive *a0, s32 a1) {
                 d.mUnk_01 = -1;
                 break;
         }
-        ((s32(*)(...)) NNSi_G2dTextCanvasDrawText)(&a0->mUnk_ec, 0x40, 0, 1, 0x411, a1, d);
+        ((s32(*)(...))::NNSi_G2dTextCanvasDrawText)(&mUnk_ec, 0x40, 0, 1, 0x411, a1, d);
     }
     for (v5 = 0; v5 < 2; v5++) {
         for (v6 = 0; v6 < 0x80; v6++) {
             v8 = v6 % 8;
             v9 = v6 ? v6 / 8 : 0;
-            v7 = (s32) a0;
+            v7 = (s32) this;
             v7 += v5 * 0x10 << 5;
             *(s32 *) ((u8 *) v7 + (v8 << 6) + (v9 << 2) + 0x904) = *(s32 *) ((u8 *) v7 + (v9 << 5) + (v8 << 2) + 0x104);
         }

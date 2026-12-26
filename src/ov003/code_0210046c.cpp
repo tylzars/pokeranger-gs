@@ -351,7 +351,7 @@ void CSkyContext::func_v0(s32 a1) {
     data_ov003_02122cd8[1].mUnk_00 =
         data_ov003_02122cd8[1].mUnk_00 | 0xa;
     this->InitBase(a1);
-    func_ov003_02100394((Unkov003_02122cd8 *) &data_ov003_02122cd8, 1);
+    ((Unkov003_02122cd8 *) &data_ov003_02122cd8)->func_ov003_02100394(1);
 }
 
 void CSkyContext::func_v5() {
@@ -406,7 +406,7 @@ static inline BOOL func_ov003_02100de4_inline(CCaptureActorDataManage *a0) {
 void CSkyContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
-        func_ov003_02100394((Unkov003_02122cd8 *) &data_ov003_02122cd8, a1);
+        ((Unkov003_02122cd8 *) &data_ov003_02122cd8)->func_ov003_02100394(a1);
         if (mUnk_222c & 1) {
             ((CActor *) &mUnk_18)->func_v2(a1);
         }
@@ -459,7 +459,7 @@ void CSkyContext::func_v2() {
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         ((CPlayerGauge *) data_020bd31c)->func_02059f14();
     }
-    func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_0202359c();
     ((CTutorialManage *) &data_020c15a8)->func_v3();
     func_v7();
 }
@@ -553,7 +553,7 @@ void CSkyContext::InitBase(s32 a1) {
         data_020b6468.func_020266bc(5, -1);
         data_020b6468.func_02026408(5, 0, -1);
         data_020b6468.func_02026428(5, 0, -1);
-        func_02026448(&data_020b6468, 5, 0, -1);
+        data_020b6468.func_02026448(5, 0, -1);
         mUnk_2228->func_ov003_021161a0(0x40);
         func_ov003_021056ac(&mUnk_1fd0, data_020bd508.mUnk_00 + 0x533);
         func_ov003_02105720((u8 *) &mUnk_1fd0);
@@ -751,7 +751,7 @@ void CStaffrollContext::func_ov003_02101ce0() {
 void CSkyContext::func_ov003_02101d48(s32 a1) {
     struct UnkS32x3 *v1;
 
-    v1 = (UnkS32x3 *) func_0200e61c(&mUnk_e08, a1, 0, 5);
+    v1 = (UnkS32x3 *) mUnk_e08.func_0200e61c(a1, 0, 5);
     if (v1 == 0) {
         return;
     }

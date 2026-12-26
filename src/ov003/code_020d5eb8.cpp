@@ -333,7 +333,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
         a0->mUnk_24d0[v1] = 0;
     }
     sp0.func_02012f04(a0->mUnk_2534);
-    for (v3 = func_02012f54(&sp0); v3 != 0; v3 = func_02012f54(&sp0)) {
+    for (v3 = sp0.func_02012f54(); v3 != 0; v3 = sp0.func_02012f54()) {
         u16 v4 = ((Unkov003_020d6958V *) v3)->mUnk_1e6;
         v5 = 0;
         for (v6 = 0; v6 < 4; v6++) {
@@ -557,8 +557,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
         mUnk_24d0[i] = 0;
     }
     b0.func_02012f04(mUnk_2534);
-    for (v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0); v1 != 0;
-         v1 = (Unkov003_020d6fdcU *) (void *) func_02012f54(&b0)) {
+    for (v1 = (Unkov003_020d6fdcU *) (void *) b0.func_02012f54(); v1 != 0;
+         v1 = (Unkov003_020d6fdcU *) (void *) b0.func_02012f54()) {
         v2 = v1->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
             if (v2 == mUnk_24c0[i]) {

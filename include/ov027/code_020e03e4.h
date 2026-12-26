@@ -77,8 +77,6 @@ static inline void func_ov027_020e03e4_inline4(Unkov027_020dec64 *a) {
     a->func_ov027_020dec64_inline17(Unkov027_020dfe50C());
 }
 
-void func_ov027_020e03e4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 a1, struct Unkov027_020e12dc a2,
-                         struct Unkov027_020e12dc a3, struct Unkov027_020dfe50C a4);
 struct Unkov027_020e1298 func_ov027_020e0984(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,
                                              struct Unkov027_020e1298 a3);
 struct Unkov027_020e1298 func_ov027_020e0b54(struct Unkov027_020e1298 a1, struct Unkov027_020e1298 a2,

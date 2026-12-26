@@ -1150,7 +1150,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
     switch (v1) {
         case 0: {
             m = &data_ov003_0211e4dc;
-            v3 = (Unk02010668 *) func_0200e61c(m, p->mUnk_248->mUnk_0c + 0x6b7, -1, p->mUnk_230);
+            v3 = (Unk02010668 *) m->func_0200e61c(p->mUnk_248->mUnk_0c + 0x6b7, -1, p->mUnk_230);
             if (!v3) {
                 return 0;
             }
@@ -1169,16 +1169,15 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                     p->mUnk_298[0].StartNamedFunction(p->mUnk_294, "proc_AI");
                 }
                 p->mUnk_369f = 1;
-                v7 = (Unk02010668 *) func_0200e61c(m, 0x18e2, 0xff, 0x45);
+                v7 = (Unk02010668 *) m->func_0200e61c(0x18e2, 0xff, 0x45);
                 p->mUnk_3c4c.func_02010668(v7, 0);
                 p->mUnk_3c4c.func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
                 ((CActor *) &p->mUnk_3a78)->func_v6();
                 ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4((CCaptureActorDataManage *) &data_ov003_0211e4dc);
-                p->mUnk_2c3c.func_02010668((void *) func_0200e61c(m, 0x18d9, 0xff, 0x45), 0);
-                v10 = v2->func_ov003_020d4088() != 0
-                          ? (Unk02010668 *) func_0200e61c(m, 0x18dd, 1, 0x45)
-                          : (Unk02010668 *) func_0200e61c(m, 0x18dc, 1, 0x45);
+                p->mUnk_2c3c.func_02010668((void *) m->func_0200e61c(0x18d9, 0xff, 0x45), 0);
+                v10 = v2->func_ov003_020d4088() != 0 ? (Unk02010668 *) m->func_0200e61c(0x18dd, 1, 0x45)
+                                                     : (Unk02010668 *) m->func_0200e61c(0x18dc, 1, 0x45);
                 p->mUnk_2e10.func_02010668(v10, 0);
                 p->mUnk_2e10.func_v6();
                 p->mUnk_2e10.func_v5(1, 1);
@@ -1579,7 +1578,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         mUnk_20e = v4;
         mUnk_20c = v4;
         if (a2 == 0) {
-            mUnk_3e20.func_02010668(func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
+            mUnk_3e20.func_02010668(v2->func_0200e61c(0x18e4, 1, 0x65), 0);
             mUnk_3e20.mUnk_148.mUnk_21 = 0;
             v5 = &mUnk_3e20;
             v5->func_v5(1, 1);
@@ -1607,7 +1606,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     if (v3 != 0 || v1 != 1) {
         return;
     }
-    mUnk_3e20.func_02010668(func_0200e61c(v2, 0x18e4, 1, 0x65), 0);
+    mUnk_3e20.func_02010668(v2->func_0200e61c(0x18e4, 1, 0x65), 0);
     mUnk_3e20.mUnk_148.mUnk_21 = 1;
     v10 = &mUnk_3e20;
     v10->func_v5(1, 1);

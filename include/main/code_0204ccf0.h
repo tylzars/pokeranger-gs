@@ -13,5 +13,3 @@ struct Unk0204d278B {
     /* 0000 */ u8 pad_00[0x22d0];
     /* 22d0 */ s32 mUnk_22d0;
 };
-
-s32 func_0204cf2c(CCommuFieldUpperNormal *a0);

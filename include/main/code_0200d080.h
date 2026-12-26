@@ -5,6 +5,7 @@
 
 struct Unk0200d080 {
     Unk0200d080();
+    void func_0200d1d4(u16 a1);
     ~Unk0200d080() {}
 
     /* 00 */ struct Unk020031ac mUnk_00;

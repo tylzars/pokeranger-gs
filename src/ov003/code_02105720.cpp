@@ -149,7 +149,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
     struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58.x;
     data_020b6468.func_02026408(5, (u16) b0.x, -1);
     data_020b6468.func_02026428(5, (u16) b0.y, -1);
-    func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
+    data_020b6468.func_02026448(5, (u16) b0.z, -1);
 }
 
 void CSkyNormalState::func_v5(CSkyContext *a1) {}

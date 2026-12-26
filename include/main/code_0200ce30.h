@@ -153,7 +153,6 @@ void func_0200d0a8(struct Unk0200d0a8 *a0);
 void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
 void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2);
 s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2);
-void func_0200d1d4(struct Unk0200d080 *a0, u16 a1);
 void func_0200d208(struct Unk0200d208 *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);

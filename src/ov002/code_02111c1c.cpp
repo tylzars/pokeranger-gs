@@ -132,7 +132,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_0211234c();
             break;
         case 6:
-            if (::func_ov002_021120fc(this, p1) == 1) {
+            if (func_ov002_021120fc(p1) == 1) {
                 mUnk_bc = 0xb;
             }
             break;
@@ -224,7 +224,7 @@ void CCommuFieldTargetClearState::func_ov002_021120e0() {
     func_ov002_021120a0();
 }
 
-s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1) {
+s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
     s32 v1;
     s32 v2;
     CFieldPokemon *v3;
@@ -239,37 +239,37 @@ s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1) {
     CFieldPokemon *v12;
     CFieldPokemon *v13;
 
-    v1 = a0->mUnk_2cc;
+    v1 = mUnk_2cc;
     v2 = 0;
     switch (v1) {
         case 1:
-            v3 = a0->mUnk_08;
+            v3 = mUnk_08;
             v4 = v3->mUnk_860_0 == 0;
             if (v4 == 1) {
                 v3->mUnk_860_0 = 1;
             }
-            v5 = a0->mUnk_08;
+            v5 = mUnk_08;
             v6 = v5->func_v11();
-            v7 = a0->mUnk_0c;
+            v7 = mUnk_0c;
             v8 = v7->func_v11();
             s32 y1 = v8->mUnk_04;
             s32 x1 = v8->mUnk_00;
             s32 dy = y1 - v6->mUnk_04;
             s32 dx = x1 - v6->mUnk_00;
             v10 = FX_Atan2Idx(dy, dx);
-            a0->mUnk_08->func_v5(0x10, 0);
-            a0->mUnk_08->func_02010968(v10);
-            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(-1), a0->mUnk_0c->mUnk_08);
-            a0->mUnk_2cc = 2;
+            mUnk_08->func_v5(0x10, 0);
+            mUnk_08->func_02010968(v10);
+            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(-1), mUnk_0c->mUnk_08);
+            mUnk_2cc = 2;
             break;
         case 2:
-            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(v2 - 1), a0->mUnk_0c->mUnk_08);
-            v11 = a0->mUnk_0c;
-            if (((UnkVirtuals *) v11)->func_v37() != 0 || a0->mUnk_0c->mUnk_04_0 == 0) {
-                a0->mUnk_2cc = 5;
-                v12 = a0->mUnk_08;
+            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(v2 - 1), mUnk_0c->mUnk_08);
+            v11 = mUnk_0c;
+            if (((UnkVirtuals *) v11)->func_v37() != 0 || mUnk_0c->mUnk_04_0 == 0) {
+                mUnk_2cc = 5;
+                v12 = mUnk_08;
                 v12->mUnk_860_0 = 0;
-                v13 = a0->mUnk_08;
+                v13 = mUnk_08;
                 v13->func_v5(1, 0);
             }
             break;

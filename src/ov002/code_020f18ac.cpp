@@ -104,7 +104,7 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
         Unk02012f04_2 sp18;
         sp18.func_02012f04((CActorManage *) v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = func_02012f54(&sp18);
+            CActor *v5 = sp18.func_02012f54();
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) v5->func_v11();
                 sub020f1a(p, this);

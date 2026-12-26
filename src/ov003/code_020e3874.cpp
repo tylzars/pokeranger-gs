@@ -188,7 +188,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 class CCaptureCommandManage *d = data_ov003_0211e234;
                 c.func_02012f04(b);
                 struct Unkov003_020d1670Z *e;
-                while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&c)) != 0) {
+                while ((e = (struct Unkov003_020d1670Z *) (void *) c.func_02012f54()) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
                         d->func_ov003_020d14b4(f, mUnk_44c0->mUnk_20->mUnk_08);

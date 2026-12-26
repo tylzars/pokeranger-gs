@@ -923,7 +923,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!((v1 & 0x10) != 0) || !(!(!(!((v1 = (s32) mUnk_1c) == 0 || (v2 = mUnk_10) == 0))))) {
         return;
     }
-    v3 = (Unk0200fe58C *) func_0200fe58((Unk02010668 *) v1, (Unk0200fe58Y *) v2);
+    v3 = (Unk0200fe58C *) ((Unk02010668 *) v1)->func_0200fe58((Unk0200fe58Y *) v2);
     if (!v3) {
         return;
     }
@@ -1225,7 +1225,7 @@ void CSkyPlayer::func_ov003_0210dd68() {
 void func_ov003_0210de04(struct Unkov003_0210dbccZ *a0) {
     s32 v1;
 
-    v1 = (s32) func_0200e61c(&data_ov003_02123148->mUnk_e08, 0x18d7, -1, 5);
+    v1 = (s32) data_ov003_02123148->mUnk_e08.func_0200e61c(0x18d7, -1, 5);
     if (v1 == 0) {
         return;
     }

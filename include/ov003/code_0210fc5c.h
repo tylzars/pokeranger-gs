@@ -12,6 +12,3 @@ class CSkyEnemyObject;
 struct Unkov003_02111e08B;
 struct Unkov003_021105c4Z;
 void func_ov003_0210fc8c(struct Unkov003_02111e08B *a0, void *a1);
-void func_ov003_0211019c(CSkyEnemyObject *a0);
-void func_ov003_02110380(CSkyEnemyObject *a0);
-s32 func_ov003_02110478(CSkyEnemyObject *a0);

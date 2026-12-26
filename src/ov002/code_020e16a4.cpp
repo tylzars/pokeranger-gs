@@ -610,7 +610,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
         mUnk_48[v1] = -1;
         mUnk_88[v1] = 0;
     }
-    func_02012ae0((CActorManage *) &data_ov002_02126138);
+    ((CActorManage *) &data_ov002_02126138)->func_02012ae0();
     a1->mUnk_1ea4.func_0200e978();
     ((CActor *) (a1->func_v11(-1)))->func_02010a04(0, 0);
     ((CFieldActorManage *) a1->mUnk_1f44)->func_ov002_02105cac();

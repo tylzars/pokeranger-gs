@@ -12,6 +12,7 @@ class CActor;
 class CActorManage;
 struct Unk02012f04_2 {
     struct Unk02012f04_2 *func_02012f04(CActorManage *a1);
+    CActor *func_02012f54();
     BOOL func_02012f04_inline() {
         return mUnk_04 >= 0;
     }
@@ -42,7 +43,5 @@ struct Unk02012eb4 {
 
 struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
 struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0);
-void func_02012ae0(CActorManage *a0);
 s32 func_02012e70(struct Unk02012e70 *a0, struct Unk02051784Z *a1);
 s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1);
-CActor *func_02012f54(struct Unk02012f04_2 *a0);

@@ -311,7 +311,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         Unk02012f04_2 v4;
         v4.func_02012f04(&data_ov002_0212c838);
         for (u8 i = 0; i < 4; i++) {
-            CCommuPlayer *p = (CCommuPlayer *) func_02012f54(&v4);
+            CCommuPlayer *p = (CCommuPlayer *) v4.func_02012f54();
             if (p == NULL) {
                 continue;
             }
@@ -786,11 +786,11 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     if (l != NULL) {
         struct Unk02010668 *r1 =
-            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a4, -1, 5);
+            (struct Unk02010668 *) ((CActorDataManage *) &data_ov002_021260f0)->func_0200e61c(0x8a4, -1, 5);
         struct Unk02010668 *r2 =
-            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a5, -1, 5);
+            (struct Unk02010668 *) ((CActorDataManage *) &data_ov002_021260f0)->func_0200e61c(0x8a5, -1, 5);
         struct Unk02010668 *r3 =
-            (struct Unk02010668 *) func_0200e61c((CActorDataManage *) &data_ov002_021260f0, 0x8a6, -1, 5);
+            (struct Unk02010668 *) ((CActorDataManage *) &data_ov002_021260f0)->func_0200e61c(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
             func_0204c1e4((struct Unk0204c1e4 *) mUnk_2434);
@@ -920,7 +920,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 }
 
 void CCommuContext::func_v10() {
-    func_02012ae0(mUnk_237c);
+    mUnk_237c->func_02012ae0();
     CFieldContext::func_v10();
 }
 

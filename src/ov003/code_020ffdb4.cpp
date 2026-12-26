@@ -239,31 +239,32 @@ void Unkov003_02122cd8::func_ov003_02100378(s32 a1, s32 a2, void *a3) {
 }
 
 #pragma opt_propagation off
-void func_ov003_02100394(Unkov003_02122cd8 *a0, s32 a1) {
+void Unkov003_02122cd8::func_ov003_02100394(s32 a1) {
+    Unkov003_02122cd8 *p = this;
     s32 v5;
-    struct Vec3 sp0 = a0->mUnk_58;
+    struct Vec3 sp0 = p->mUnk_58;
     s32 v2 = sp0.x;
     s32 v3 = sp0.y;
     s32 v4 = sp0.z;
 
     v5 = 0;
     do {
-        if ((a0->mUnk_00 & 1) != 0) {
+        if ((p->mUnk_00 & 1) != 0) {
             if (v5 != 0) {
-                if ((a0->mUnk_00 & 2) != 0) {
-                    a0->mUnk_58.x = v2;
+                if ((p->mUnk_00 & 2) != 0) {
+                    p->mUnk_58.x = v2;
                 }
-                if ((a0->mUnk_00 & 4) != 0) {
-                    a0->mUnk_58.y = v3;
+                if ((p->mUnk_00 & 4) != 0) {
+                    p->mUnk_58.y = v3;
                 }
-                if ((a0->mUnk_00 & 8) != 0) {
-                    a0->mUnk_58.z = v4;
+                if ((p->mUnk_00 & 8) != 0) {
+                    p->mUnk_58.z = v4;
                 }
             }
-            a0->func_ov003_02100508(a1);
+            p->func_ov003_02100508(a1);
         }
         v5++;
-        a0++;
+        p++;
     } while (v5 < 4);
 }
 

@@ -139,7 +139,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
         return v1;
     }
     do {
-        v4 = (struct Unkov002_020ea78cV *) func_02012f54(&sp8);
+        v4 = (struct Unkov002_020ea78cV *) sp8.func_02012f54();
         v5 = v4->mUnk_804;
         ((CFieldPokemon *) v4)->func_ov002_020fb074();
         ((CActor *) v4)->func_v10(a1);
@@ -178,7 +178,7 @@ s32 CActorManage::func_ov002_020ea8c0(s32 a1, s32 a2) {
     v3 = sp0.mUnk_04 >= 0;
     if (v3 != 0) {
         do {
-            v5 = (CFieldPokemon *) func_02012f54(&sp0);
+            v5 = (CFieldPokemon *) sp0.func_02012f54();
             if (a1 == v5->mUnk_85c) {
                 if (v1 <= 0) {
                     v2 = v5->mUnk_08;
@@ -347,7 +347,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
 
     it.func_02012f04(this);
     while (it.func_02012f04_inline()) {
-        CFieldCompanionState *e = ((CFieldPokemon *) (void *) func_02012f54(&it))->mUnk_804;
+        CFieldCompanionState *e = ((CFieldPokemon *) (void *) it.func_02012f54())->mUnk_804;
 
         if (e == NULL) {
             continue;
@@ -465,7 +465,7 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
         v2 = sp4.mUnk_04 >= 0;
         if (v2 != 0) {
             do {
-                v4 = (CFieldPokemon *) func_02012f54(&sp4);
+                v4 = (CFieldPokemon *) sp4.func_02012f54();
                 v5 = v4->mUnk_804;
                 if (v5) {
                     v5->mUnk_12c = mUnk_18;
@@ -529,7 +529,7 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
             v2 = sp8.mUnk_04 >= 0;
             if (v2 != 0) {
                 do {
-                    v4 = ((CFieldPokemon *) func_02012f54(&sp8))->mUnk_804;
+                    v4 = ((CFieldPokemon *) sp8.func_02012f54())->mUnk_804;
                     if (v4 && (v4->mUnk_130 & 2) == 0) {
                         return 1;
                     }
@@ -549,7 +549,7 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
             v7 = sp0.mUnk_04 >= 0;
             if (v7 != 0) {
                 do {
-                    v9 = ((CFieldPokemon *) func_02012f54(&sp0))->mUnk_804;
+                    v9 = ((CFieldPokemon *) sp0.func_02012f54())->mUnk_804;
                     if (v9 && (v9->mUnk_130 & 1) == 0) {
                         return 1;
                     }

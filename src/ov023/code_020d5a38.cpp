@@ -117,7 +117,7 @@ void CWaterActor::func_v3() {
     if ((a0->mUnk_1d8 & 4) == 0) {
         return;
     }
-    v1 = (Unk0200fe58C_5 *) func_0200fe58(a0->mUnk_1c, (Unk0200fe58Y *) a0->mUnk_10);
+    v1 = (Unk0200fe58C_5 *) a0->mUnk_1c->func_0200fe58((Unk0200fe58Y *) a0->mUnk_10);
     if (!v1) {
         return;
     }

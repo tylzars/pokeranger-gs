@@ -391,7 +391,7 @@ s32 func_ov003_021026f8(UnkS32x5 *a0) {
 
     p.mUnk_00 = a0->mUnk_0c << 0xc;
     p.mUnk_04 = a0->mUnk_10 << 0xc;
-    func_ov003_02116774(&data_ov003_02126550, (u16) a0->mUnk_00, -1, (u16) a0->mUnk_04, a0->mUnk_08, p);
+    data_ov003_02126550.func_ov003_02116774((u16) a0->mUnk_00, -1, (u16) a0->mUnk_04, a0->mUnk_08, p);
     return 0;
 }
 

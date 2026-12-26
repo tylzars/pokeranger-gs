@@ -559,10 +559,10 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     v5 = func_ov003_020d0b9c();
     sp14.func_02012f04(v5);
     v6 = 0;
-    v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
+    v7 = (Unkov003_02106360S *) sp14.func_02012f54();
     while (v7) {
         v6 |= 1 << v7->mUnk_08;
-        v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
+        v7 = (Unkov003_02106360S *) sp14.func_02012f54();
     }
     for (v9 = 0; v9 < 8; v9++) {
         if ((v6 & (1 << v9)) == 0) {

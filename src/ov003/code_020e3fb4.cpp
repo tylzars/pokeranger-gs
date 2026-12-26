@@ -64,7 +64,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     }
     v8 = data_ov003_0211e234;
     spc.func_02012f04(data_ov003_0211e22c);
-    v9 = (s32) func_02012f54(&spc);
+    v9 = (s32) spc.func_02012f54();
     switch (v9) {
         case 0:
             break;
@@ -78,7 +78,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
                     }
                     v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
                 }
-                v9 = (s32) func_02012f54(&spc);
+                v9 = (s32) spc.func_02012f54();
             } while (v9 != 0);
             break;
     }
@@ -159,7 +159,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
             v9 = func_ov003_020e2908(this, a1);
         }
         spc.func_02012f04((CActorManage *) v3);
-        v11 = (Unkov003_020e413cY *) func_02012f54(&spc);
+        v11 = (Unkov003_020e413cY *) spc.func_02012f54();
         if (v11) {
             do {
                 v13 = v11->mUnk_08 & 0xff;
@@ -181,7 +181,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
                     v19 = v2;
                     v19->func_v5(v13, (s16) v18, v16, v6);
                 }
-                v11 = (Unkov003_020e413cY *) func_02012f54(&spc);
+                v11 = (Unkov003_020e413cY *) spc.func_02012f54();
             } while (v11);
         }
     }
@@ -217,7 +217,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
         sp4.func_02012f04((*&data_ov003_0211e22c));
-        v5 = (Unkov003_020e433cZ *) func_02012f54(&sp4);
+        v5 = (Unkov003_020e433cZ *) sp4.func_02012f54();
         if (v5) {
             v6 = v4;
             do {
@@ -225,7 +225,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
                     v1->func_v5(v8, v6, v2, v3);
                 }
-                v5 = (Unkov003_020e433cZ *) func_02012f54(&sp4);
+                v5 = (Unkov003_020e433cZ *) sp4.func_02012f54();
             } while (v5);
         }
     }

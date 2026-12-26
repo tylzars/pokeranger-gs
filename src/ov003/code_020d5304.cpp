@@ -63,13 +63,13 @@ void UnkStruct_020d5304::func_ov003_020d5610() {
     ((UnkStruct_0205aec4 *) &mUnk_3a8)->func_0205afe4(0x18f9, (struct Unk0200e61cY *) &data_ov003_0211e4dc, 0x65);
     func_0205b4b8((Unk0205b3b4 *) &mUnk_3a8, 1);
     func_0205b294((Unk0205b294 *) &mUnk_3a8, 0x1001);
-    v1 = (Unk02010668 *) func_0200e61c(&data_ov003_0211e4dc, 0x1000163, 1, 0x45);
+    v1 = (Unk02010668 *) data_ov003_0211e4dc.func_0200e61c(0x1000163, 1, 0x45);
     if (v1) {
         mUnk_00.func_02010668(v1, 0);
         mUnk_00.mUnk_128 = 1;
         mUnk_00.mUnk_130 = 0x1000;
     }
-    v2 = (Unk02010668 *) func_0200e61c(&data_ov003_0211e4dc, 0x18f9, -1, 0x65);
+    v2 = (Unk02010668 *) data_ov003_0211e4dc.func_0200e61c(0x18f9, -1, 0x65);
     if (v2) {
         mUnk_1d4.func_02010668(v2, 0);
         mUnk_1d4.mUnk_148.mUnk_21 = 1;

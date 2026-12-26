@@ -67,11 +67,11 @@ class UnkStruct_020da2ac {
 public:
     UnkStruct_020da2ac();
     ~UnkStruct_020da2ac();
-    s32 func_ov028_020da4c4();
-    s32 func_ov028_020da564();
+    void func_ov028_020da4c4();
+    void func_ov028_020da564();
     s32 func_ov028_020da71c(s32 a1);
     void func_ov028_020da7e0();
-    s32 func_ov028_020da81c();
+    void func_ov028_020da81c();
     void func_ov028_020da88c(struct UnkS32x4 *a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov028_020da8ac(struct UnkS32x4 *a1);
 

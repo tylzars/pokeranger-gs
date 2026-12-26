@@ -26,6 +26,3 @@ public:
     /* 2dcc */ CFieldTouchable mUnk_2dcc;
     /* 2de0 */ CFieldButtonable mUnk_2de0;
 };
-
-void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1);
-void func_ov002_02113628(CCommuTextPrimitive *a0, s32 a1);

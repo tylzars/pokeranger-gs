@@ -50,6 +50,7 @@ public:
     void func_ov003_020f4300(s32 a1);
     void func_ov003_020f4354();
     void func_ov003_020f4404(s32 a1);
+    void func_ov003_020f4420(s32 a1, s32 a2);
     UnkStruct_ov003_020ee51c() {
         mUnk_0c = 0;
     }
@@ -138,6 +139,7 @@ struct Unkov003_020f26f4B {
 
 class CCapturePokemonState;
 struct Unk020031ac;
+struct Unkov003_020f4a14;
 class CCapturePokemon : public CCaptureActor {
 public:
     CCapturePokemon();
@@ -230,6 +232,7 @@ public:
     void func_ov003_020f741c();
     void func_ov003_020f752c(struct Unkov003_020f26f4B *a1);
     void func_ov003_020f7694();
+    void func_ov003_020f4a14(struct Unkov003_020f4a14 *a1);
 
     /* 01e4 */ u16 mUnk_1e4;
     /* 01e6 */ u16 mUnk_1e6;

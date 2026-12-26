@@ -51,7 +51,7 @@ s32 func_ov003_020d1670(s32 a0) {
 
     b0.func_02012f04(&data_ov003_02122174);
     v1 = 0;
-    v2 = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&b0);
+    v2 = (struct Unkov003_020d1670Z *) (void *) b0.func_02012f54();
     if (v2) {
         v3 = &b0;
         do {
@@ -59,7 +59,7 @@ s32 func_ov003_020d1670(s32 a0) {
                 return v2->mUnk_08 & 0xff;
             }
             v1++;
-            v2 = (struct Unkov003_020d1670Z *) (void *) func_02012f54(v3);
+            v2 = (struct Unkov003_020d1670Z *) (void *) v3->func_02012f54();
         } while (v2);
     }
     return 0xff;

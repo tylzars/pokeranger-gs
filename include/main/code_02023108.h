@@ -87,8 +87,6 @@ extern const struct UnkU16x2 data_02096c76[];
 extern const struct UnkU16x2 data_02096c82[];
 extern const struct UnkU16x2 data_02096cac[];
 
-void func_0202359c(UnkStruct_020287f4 *a0);
-
 struct Unk0209704c {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

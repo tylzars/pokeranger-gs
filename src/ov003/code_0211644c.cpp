@@ -209,14 +209,14 @@ void Unkov003_02126550::func_ov003_0211671c() {
     }
 }
 
-void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5) {
+void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5) {
     if (a4 >= 10) {
         return;
     }
-    if (a0->mUnk_04 < a4 + 1) {
-        a0->mUnk_04 = a4 + 1;
+    if (mUnk_04 < a4 + 1) {
+        mUnk_04 = a4 + 1;
     }
-    struct Unkov003_02126564 *b = &a0->mUnk_14[a4];
+    struct Unkov003_02126564 *b = &mUnk_14[a4];
 
     if (b->mUnk_00 >= 8) {
         return;

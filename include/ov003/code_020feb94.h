@@ -142,6 +142,7 @@ struct Unkov003_020ffa44 {
 };
 
 struct Unkov003_02122cd8 {
+    void func_ov003_02100394(s32 a1);
     Unkov003_02122cd8();
     ~Unkov003_02122cd8();
     void func_ov003_0210046c(s32 a1, struct Vec3 *a2);
@@ -184,4 +185,3 @@ struct Unkov003_02100448 {
 };
 
 void *func_ov003_020ffa44(CCaptureContext *a0);
-void func_ov003_02100394(struct Unkov003_02122cd8 *a0, s32 a1);

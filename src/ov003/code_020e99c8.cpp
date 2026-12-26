@@ -56,14 +56,14 @@ s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
     Unk02012f04_2 b0;
 
     b0.func_02012f04((CActorManage *) data_ov003_0211e22c);
-    v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54(&b0);
+    v1 = (Unkov003_020e99d0Z *) (void *) b0.func_02012f54();
     if (v1) {
         v2 = &b0;
         do {
             if (v1->mUnk_04_0) {
                 v1->mUnk_4000 = v1->mUnk_4000 | 1;
             }
-            v1 = (Unkov003_020e99d0Z *) (void *) func_02012f54(v2);
+            v1 = (Unkov003_020e99d0Z *) (void *) v2->func_02012f54();
         } while (v1);
     }
     return 1;
@@ -93,14 +93,14 @@ void CCapturePokeAssistMaelstrom::func_v6() {
     Unk02012f04_2 sp0;
 
     sp0.func_02012f04((CActorManage *) (*(Unkov003_0211e22c_18 **) &data_ov003_0211e22c));
-    v1 = (Unkov003_020e9a88Z *) func_02012f54(&sp0);
+    v1 = (Unkov003_020e9a88Z *) sp0.func_02012f54();
     if (v1) {
         v2 = &sp0;
         do {
             if ((u32) (v1->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 v1->mUnk_4000 = v1->mUnk_4000 & ~1;
             }
-            v1 = (Unkov003_020e9a88Z *) func_02012f54(v2);
+            v1 = (Unkov003_020e9a88Z *) v2->func_02012f54();
         } while (v1);
     }
     data_020b6468.func_020266dc(0xf0, -1);

@@ -297,7 +297,7 @@ void CCaptureCommandManage::func_ov003_020d1038() {
             Unkov003_020d11d4D *v5 = &mUnk_38[v3];
             CCapturePokemon *v4 = v2->func_ov003_020f3408(v3);
             if (v4) {
-                func_ov003_020f4a14(v4, (struct Unkov003_020f4a14 *) v5);
+                v4->func_ov003_020f4a14((struct Unkov003_020f4a14 *) v5);
             }
         }
     }

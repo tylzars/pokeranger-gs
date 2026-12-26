@@ -690,7 +690,7 @@ void UnkStruct_02029a00::func_02029964() {
     for (v4 = 0; v4 < 4; v4++) {
         func_0202a2e0(v4);
     }
-    func_02012ae0(&mUnk_298);
+    mUnk_298.func_02012ae0();
     v5 = &mUnk_298;
     v5->func_02012868();
     mUnk_260.func_0200e588();

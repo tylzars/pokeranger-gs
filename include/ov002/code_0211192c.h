@@ -70,7 +70,7 @@ public:
     CCommuFieldTargetClearState();
     void func_ov002_02112024();
     void func_ov002_021120a0();
-    s32 func_ov002_021120fc(struct Unkov002_021120fcU **a1);
+    s32 func_ov002_021120fc(CCommuContext *a1);
     void func_ov002_0211234c();
     void func_ov002_021123ac();
     void func_ov002_021123dc();
@@ -178,5 +178,3 @@ struct Unkov002_02111a00Y {
     /* 0000 */ s32 pad_00[2009];
     /* 1f64 */ s32 mUnk_1f64;
 };
-
-s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1);

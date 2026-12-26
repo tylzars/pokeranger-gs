@@ -727,5 +727,5 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     } else {
         mUnk_64 = mUnk_66;
     }
-    func_0200d1d4(this, mUnk_64);
+    func_0200d1d4(mUnk_64);
 }

@@ -41,7 +41,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
         return v5;
     }
     mUnk_44 = (s32) data_020ab014.func_0200bff4((struct Unk0200bbbcY *) (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
-    mUnk_48 = func_0200c9e4(&data_020ab234, mUnk_28.mUnk_18, 1);
+    mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
     func_02041b64();
     mUnk_12e = 3;
     return 3;
@@ -124,7 +124,7 @@ void CCaptureBG::func_02041d28() {
                 return;
             }
             mUnk_44 = (s32) data_020ab014.func_0200bff4((struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
-            mUnk_48 = func_0200c9e4(&data_020ab234, mUnk_28.mUnk_18, 1);
+            mUnk_48 = data_020ab234.func_0200c9e4(mUnk_28.mUnk_18, 1);
             mUnk_12e = 2;
             return;
         case 2:

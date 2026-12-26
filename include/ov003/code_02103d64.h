@@ -22,7 +22,7 @@ public:
     CSkyEnemyObject();
     void func_ov003_0211019c();
     void func_ov003_02110380();
-    void func_ov003_02110478();
+    s32 func_ov003_02110478();
     void func_ov003_021105c4();
     void func_ov003_021118c8();
     void func_ov003_02111c24();

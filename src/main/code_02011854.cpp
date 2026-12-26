@@ -786,27 +786,27 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     }
 }
 
-void func_02012ae0(CActorManage *a0) {
+void CActorManage::func_02012ae0() {
     unsigned long v1;
     s32 v2;
     s32 v3;
 
-    if (!a0->mUnk_08) {
+    if (!mUnk_08) {
         return;
     }
-    for (v1 = 0; v1 < a0->mUnk_04; v1++) {
+    for (v1 = 0; v1 < mUnk_04; v1++) {
         v2 = v1 >> 5;
         v3 = v1 & 0x1f;
-        if ((a0->mUnk_10[v2] & (1 << v3)) != 0) {
-            (a0->mUnk_08[v1])->func_v4();
-            a0->mUnk_08[v1] = 0;
-            a0->mUnk_10[v2] = a0->mUnk_10[v2] & ~(1 << v3);
-        } else if (a0->mUnk_08[v1]) {
-            delete a0->mUnk_08[v1];
-            a0->mUnk_08[v1] = 0;
+        if ((mUnk_10[v2] & (1 << v3)) != 0) {
+            (mUnk_08[v1])->func_v4();
+            mUnk_08[v1] = 0;
+            mUnk_10[v2] = mUnk_10[v2] & ~(1 << v3);
+        } else if (mUnk_08[v1]) {
+            delete mUnk_08[v1];
+            mUnk_08[v1] = 0;
         }
     }
-    a0->mUnk_0c = 0;
+    mUnk_0c = 0;
 }
 
 CActor *CActorManage::func_v8() {
@@ -922,24 +922,24 @@ struct Unk02012f04_2 *Unk02012f04_2::func_02012f04(CActorManage *a1) {
     return this;
 }
 
-CActor *func_02012f54(struct Unk02012f04_2 *a0) {
-    s32 v1 = a0->mUnk_04;
+CActor *Unk02012f04_2::func_02012f54() {
+    s32 v1 = mUnk_04;
     CActor *v2 = 0;
 
     if (v1 >= 0) {
         u32 v3 = v1 + 1;
-        v2 = a0->mUnk_00->mUnk_08[v1];
-        a0->mUnk_04 = v3;
+        v2 = mUnk_00->mUnk_08[v1];
+        mUnk_04 = v3;
         CActorManage *v4;
-        for (v4 = a0->mUnk_00; v3 < v4->mUnk_04; v4 = a0->mUnk_00) {
+        for (v4 = mUnk_00; v3 < v4->mUnk_04; v4 = mUnk_00) {
             if (v4->mUnk_08[v3] != 0) {
                 break;
             }
-            v3 = a0->mUnk_04 + 1;
-            a0->mUnk_04 = v3;
+            v3 = mUnk_04 + 1;
+            mUnk_04 = v3;
         }
         if (v3 >= *(const u32 *) &v4->mUnk_04) {
-            a0->mUnk_04 = -1;
+            mUnk_04 = -1;
         }
     }
     return v2;

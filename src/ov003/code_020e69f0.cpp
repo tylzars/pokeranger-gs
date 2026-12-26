@@ -115,9 +115,8 @@ void func_ov003_020e69f0(void) {
         (struct Unkov003_020e69f0Z *) ((struct Unk020ab014 *) &data_020ab014)
             ->func_0200bff4((struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
                             1);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
-        ((struct UnkS32x2 * (*) (...))
-             func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 = (struct UnkS32x2 *) data_020ab234.func_0200c9e4(
+        (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
     InitCommandList(&sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
     func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,

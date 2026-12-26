@@ -168,7 +168,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
     }
     if (func_ov003_020d1634() != 0) {
         v3.func_02012f04(v1);
-        if (func_02012f54(&v3) == 0) {
+        if (v3.func_02012f54() == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
                 a1->func_ov003_020d3d80(2);
                 return 1;

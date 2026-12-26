@@ -142,5 +142,4 @@ public:
     /* 1d0 */ struct Unk02031304 mUnk_1d0;
 };
 
-void func_02026448(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02026a20(void *a0, struct Unk02026a20 *a1);
