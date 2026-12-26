@@ -810,7 +810,7 @@ data_ov027_020eaca0 kind:bss(size=0x4) addr:0x020eaca0
 data_ov027_020eaca4 kind:bss(size=0x4) addr:0x020eaca4
 data_ov027_020eaca8 kind:bss(size=0x8) addr:0x020eaca8
 data_ov027_020eacb0 kind:bss(size=0x4) addr:0x020eacb0
-data_ov027_020eacb4 kind:bss addr:0x020eacb4
+data_ov027_020eacb4 kind:bss(size=0x4) addr:0x020eacb4
 data_ov027_020eacbc kind:bss(size=0x8) addr:0x020eacbc
 data_ov027_020eacc4 kind:bss(size=0x4) addr:0x020eacc4
 data_ov027_020eacc8 kind:bss addr:0x020eacc8

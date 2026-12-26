@@ -2251,7 +2251,7 @@ libs/NitroSDK/snd/src/sound_command_requests.c:
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207a7c0.c:
     .text       start:0x0207a7c0 end:0x0207aaf8
-    .bss        start:0x020c6900 end:0x020c6920
+    .bss        start:0x020c6900 end:0x020c691c
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207aaf8.c:
@@ -2576,7 +2576,7 @@ libs/NitroSDK/card/src/code_02083c0c.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02084300.c:
     .text       start:0x02084300 end:0x02084558
-    .bss        start:0x020c8f00 end:0x020c8f20
+    .bss        start:0x020c8f00 end:0x020c8f08
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02084558.c:

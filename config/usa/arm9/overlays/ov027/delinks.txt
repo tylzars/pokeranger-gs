@@ -284,7 +284,7 @@ libs/DWC/src/code_020d56f4.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d56fc.c:
     .text       start:0x020d56fc end:0x020d57c4
-    .bss        start:0x020eacb4 end:0x020eacbc
+    .bss        start:0x020eacb4 end:0x020eacb8
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d57c4.c:
