@@ -445,26 +445,18 @@ s32 func_ov002_0211d338(void) {
     return data_020bd508.mUnk_02 & 1;
 }
 
-// non-matching: regs, order
 static inline s32 twice(u8 v) {
     return v << 1;
 }
 // non-matching: regs
 s32 func_ov002_0211d34c(s32 *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v4 = Bit0(((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04]) * 2 + *a0;
-    v1 = data_020bd508.mUnk_04;
-    v2 = data_020bd508.mUnk_08;
-    v3 = data_020bd508.mUnk_0c;
-    data_020bd508.mUnk_00 = data_020bd508.mUnk_00;
-    data_020bd508.mUnk_02 = v4;
-    data_020bd508.mUnk_04 = v1;
-    data_020bd508.mUnk_08 = v2;
-    data_020bd508.mUnk_0c = v3;
+    s32 b = Bit0(((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04]);
+    s32 v = (b << 1) + *a0;
+    s32 a = data_020bd508.mUnk_00;
+    s32 b1 = data_020bd508.mUnk_04;
+    s32 c = data_020bd508.mUnk_08;
+    s32 d1 = data_020bd508.mUnk_0c;
+    data_020bd508.func_ov024_020d077c_inline(a, v, b1, c, d1);
     return 0;
 }
 
