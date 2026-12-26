@@ -282,7 +282,7 @@ void func_0200dc70(s32 a0) {
         func_0200ba24((struct Unk0200b91c *) &data_020aa7d4, 0);
         func_0200ba24(&data_020aa7d4[1], 0);
     }
-    func_02021840((s32) &data_020b617c);
+    data_020b617c.func_02021840();
 }
 
 extern void func_0200de38(void) {

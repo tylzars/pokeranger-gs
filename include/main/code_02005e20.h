@@ -6,14 +6,44 @@
 #include "sound_archive_stream.h"
 #include "main/code_02000b98.h"
 
-struct Unk02005fc4Z;
+class Unk02005fc4Z;
 struct Unk0200696cB;
 struct Unk0200747cB;
 struct Unk02008f0c;
 struct Unk020aa0bc;
 class CBGText;
 
-struct Unk02005fc4Z {
+class Unk02005fc4Z {
+public:
+    Unk02005fc4Z();
+    ~Unk02005fc4Z();
+    void func_02005fc4();
+    void func_02006094();
+    void func_020060b8();
+    void func_020060c4();
+    void func_020060fc();
+    s32 func_0200611c(s32 a1);
+    s32 func_02006154(s32 a1, s32 a2);
+    void func_020061a0(s32 a1);
+    void func_020061bc(s32 a1);
+    void func_020061d0(s32 a1);
+    void func_020061e4(s32 a1, s32 a2);
+    s32 func_020061f4(s32 a1);
+    s32 func_02006210(s32 a1);
+    void func_02006238(s32 a1);
+    s32 func_02006250(s32 a1, s32 a2);
+    void func_02006284(s32 a1, s32 a2);
+    void func_02006294(s32 a1);
+    void func_020062bc(s32 a1, s32 a2);
+    void func_0200630c(s32 a1);
+    s32 func_0200631c();
+    s32 func_02006338();
+    void func_0200635c(s32 a1);
+    void func_02006390();
+    void func_020063ac();
+    void func_020063c8(s32 a1);
+    void func_020063f8(s32 a1);
+    void func_02006434();
     /* 00 */ void *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
@@ -120,35 +150,6 @@ s32 func_02005f5c(void);
 void func_02005f74(void);
 void func_02005f88(u32 a0);
 void func_02005f98(s32 a0);
-struct Unk02005fc4Z *func_02005fac(struct Unk02005fc4Z *a0);
-struct Unk02005fc4Z *func_02005fb0(struct Unk02005fc4Z *a0);
-void func_02005fc4(struct Unk02005fc4Z *a0);
-void func_02006094(struct Unk02005fc4Z *a0);
-void func_020060b8(s32 a0);
-void func_020060c4(struct Unk02005fc4Z *a0);
-void func_020060fc(struct Unk02005fc4Z *a0);
-s32 func_0200611c(struct Unk02005fc4Z *a0, s32 a1);
-s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2);
-void func_020061a0(struct Unk02005fc4Z *a0, s32 a1);
-void func_020061bc(struct Unk02005fc4Z *a0, s32 a1);
-void func_020061d0(struct Unk02005fc4Z *a0, s32 a1);
-void func_020061e4(struct Unk02005fc4Z *a0, s32 a1, s32 a2);
-s32 func_020061f4(struct Unk02005fc4Z *a0, s32 a1);
-s32 func_02006210(struct Unk02005fc4Z *a0, s32 a1);
-void func_02006238(struct Unk02005fc4Z *a0, s32 a1);
-s32 func_02006250(struct Unk02005fc4Z *a0, s32 a1, s32 a2);
-void func_02006284(struct Unk02005fc4Z *a0, s32 a1, s32 a2);
-void func_02006294(struct Unk02005fc4Z *a0, s32 a1);
-void func_020062bc(struct Unk02005fc4Z *a0, s32 a1, s32 a2);
-void func_0200630c(struct Unk02005fc4Z *a0, s32 a1);
-s32 func_0200631c(struct Unk02005fc4Z *a0);
-s32 func_02006338(struct Unk02005fc4Z *a0);
-void func_0200635c(struct Unk02005fc4Z *a0, s32 a1);
-void func_02006390(struct Unk02005fc4Z *a0);
-void func_020063ac(struct Unk02005fc4Z *a0);
-void func_020063c8(struct Unk02005fc4Z *a0, s32 a1);
-void func_020063f8(struct Unk02005fc4Z *a0, s32 a1);
-void func_02006434(struct Unk02005fc4Z *a0);
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
 CBGText *func_020064ac(CBGText *a0);
 void **func_020064c4(void **a0);

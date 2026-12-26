@@ -131,135 +131,132 @@ void func_02005f98(s32 a0) {
 
 CPowerManage::~CPowerManage() {}
 
-struct Unk02005fc4Z *func_02005fac(struct Unk02005fc4Z *a0) {
-    return a0;
+Unk02005fc4Z::Unk02005fc4Z() {}
+
+Unk02005fc4Z::~Unk02005fc4Z() {
+    func_02006094();
 }
 
-struct Unk02005fc4Z *func_02005fb0(struct Unk02005fc4Z *a0) {
-    func_02006094(a0);
-    return a0;
-}
-
-void func_02005fc4(struct Unk02005fc4Z *a0) {
+void Unk02005fc4Z::func_02005fc4() {
     NNS_SndInit();
-    a0->mUnk_00 = func_020010ec(0x50000, 4);
-    a0->mUnk_04 = func_020010ec(0x1b800, 4);
-    a0->mUnk_08 = func_020010ec(0xf000, 4);
-    a0->mUnk_a0 = NNS_SndHeapCreate(a0->mUnk_00, 0x50000);
-    a0->mUnk_a4 = NNS_SndHeapCreate(a0->mUnk_04, 0x1b800);
-    a0->mUnk_a8 = NNS_SndHeapCreate(a0->mUnk_08, 0xf000);
-    func_0206dc58((struct Unkov004_022f1a8c_4 *) a0->mUnk_0c, (void *) data_020a2048, (void *) a0->mUnk_a8, 0);
-    InitStrmPlayers((s32) 0xa, (s32) a0->mUnk_a8);
-    InitStrmHandle((u8 *) &a0->mUnk_ac);
-    NNS_SndHandleInit(&a0->mUnk_b0);
-    NNS_SndHandleInit(&a0->mUnk_b4);
-    NNS_SndHandleInit(&a0->mUnk_cc);
-    func_020060c4(a0);
-    func_020060fc(a0);
-    a0->mUnk_c8 = 0;
-    a0->mUnk_d4 = 0;
+    mUnk_00 = func_020010ec(0x50000, 4);
+    mUnk_04 = func_020010ec(0x1b800, 4);
+    mUnk_08 = func_020010ec(0xf000, 4);
+    mUnk_a0 = NNS_SndHeapCreate(mUnk_00, 0x50000);
+    mUnk_a4 = NNS_SndHeapCreate(mUnk_04, 0x1b800);
+    mUnk_a8 = NNS_SndHeapCreate(mUnk_08, 0xf000);
+    func_0206dc58((struct Unkov004_022f1a8c_4 *) mUnk_0c, (void *) data_020a2048, (void *) mUnk_a8, 0);
+    InitStrmPlayers((s32) 0xa, (s32) mUnk_a8);
+    InitStrmHandle((u8 *) &mUnk_ac);
+    NNS_SndHandleInit(&mUnk_b0);
+    NNS_SndHandleInit(&mUnk_b4);
+    NNS_SndHandleInit(&mUnk_cc);
+    func_020060c4();
+    func_020060fc();
+    mUnk_c8 = 0;
+    mUnk_d4 = 0;
 }
 
-void func_02006094(struct Unk02005fc4Z *a0) {
-    func_02001124(a0->mUnk_a0);
-    func_02001124(a0->mUnk_a4);
-    func_02001124(a0->mUnk_a8);
+void Unk02005fc4Z::func_02006094() {
+    func_02001124(mUnk_a0);
+    func_02001124(mUnk_a4);
+    func_02001124(mUnk_a8);
 }
 
-void func_020060b8(s32 a0) {
+void Unk02005fc4Z::func_020060b8() {
     NNS_SndMain();
 }
 
-void func_020060c4(struct Unk02005fc4Z *a0) {
-    NNS_SndHeapClear((a0->mUnk_a4));
-    func_02006390(a0);
-    a0->mUnk_b8 = -1;
-    a0->mUnk_bc = -1;
-    a0->mUnk_c0 = 0x100;
-    a0->mUnk_c4 = 0x7f;
+void Unk02005fc4Z::func_020060c4() {
+    NNS_SndHeapClear((mUnk_a4));
+    func_02006390();
+    mUnk_b8 = -1;
+    mUnk_bc = -1;
+    mUnk_c0 = 0x100;
+    mUnk_c4 = 0x7f;
 }
 
-void func_020060fc(struct Unk02005fc4Z *a0) {
-    NNS_SndHeapClear((a0->mUnk_a0));
-    func_02006210(a0, 0);
+void Unk02005fc4Z::func_020060fc() {
+    NNS_SndHeapClear((mUnk_a0));
+    func_02006210(0);
 }
 
-s32 func_0200611c(struct Unk02005fc4Z *a0, s32 a1) {
+s32 Unk02005fc4Z::func_0200611c(s32 a1) {
     s32 v1;
 
-    v1 = NNS_SndArcLoadGroup(a1, a0->mUnk_a4);
+    v1 = NNS_SndArcLoadGroup(a1, mUnk_a4);
     if (v1 == 0) {
-        a0->mUnk_b8 = -1;
+        mUnk_b8 = -1;
     } else {
-        a0->mUnk_b8 = a1;
+        mUnk_b8 = a1;
     }
-    func_02006390(a0);
+    func_02006390();
     return v1;
 }
 
-s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
+s32 Unk02005fc4Z::func_02006154(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = NNS_SndArcPlayerStartSeq(&a0->mUnk_b0, a1);
+    v1 = NNS_SndArcPlayerStartSeq(&mUnk_b0, a1);
     if (v1 == 0) {
-        a0->mUnk_bc = -1;
+        mUnk_bc = -1;
     } else {
         if (a2 != 0) {
-            NNS_SndPlayerMoveVolume(&a0->mUnk_b0, 0x7f, a2);
+            NNS_SndPlayerMoveVolume(&mUnk_b0, 0x7f, a2);
         }
-        a0->mUnk_bc = a1;
+        mUnk_bc = a1;
     }
     return v1;
 }
 
-void func_020061a0(struct Unk02005fc4Z *a0, s32 a1) {
-    NNS_SndPlayerStopSeq(&a0->mUnk_b0, a1);
-    a0->mUnk_bc = -1;
+void Unk02005fc4Z::func_020061a0(s32 a1) {
+    NNS_SndPlayerStopSeq(&mUnk_b0, a1);
+    mUnk_bc = -1;
 }
 
-void func_020061bc(struct Unk02005fc4Z *a0, s32 a1) {
-    a0->mUnk_c0 = a1;
-    NNS_SndPlayerSetTempoRatio(&a0->mUnk_b0, a1);
+void Unk02005fc4Z::func_020061bc(s32 a1) {
+    mUnk_c0 = a1;
+    NNS_SndPlayerSetTempoRatio(&mUnk_b0, a1);
 }
 
-void func_020061d0(struct Unk02005fc4Z *a0, s32 a1) {
-    a0->mUnk_c4 = a1;
-    NNS_SndPlayerSetVolume(&a0->mUnk_b0, a1);
+void Unk02005fc4Z::func_020061d0(s32 a1) {
+    mUnk_c4 = a1;
+    NNS_SndPlayerSetVolume(&mUnk_b0, a1);
 }
 
-void func_020061e4(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
-    NNS_SndPlayerMoveVolume(&a0->mUnk_b0, a1, a2);
+void Unk02005fc4Z::func_020061e4(s32 a1, s32 a2) {
+    NNS_SndPlayerMoveVolume(&mUnk_b0, a1, a2);
 }
 
-s32 func_020061f4(struct Unk02005fc4Z *a0, s32 a1) {
+s32 Unk02005fc4Z::func_020061f4(s32 a1) {
     return func_0206cbc4(a1) != 0;
 }
 
-s32 func_02006210(struct Unk02005fc4Z *a0, s32 a1) {
+s32 Unk02005fc4Z::func_02006210(s32 a1) {
     s32 v1;
 
-    v1 = NNS_SndArcLoadGroup(a1, a0->mUnk_a0);
-    func_020063ac(a0);
+    v1 = NNS_SndArcLoadGroup(a1, mUnk_a0);
+    func_020063ac();
     return v1;
 }
 
-void func_02006238(struct Unk02005fc4Z *a0, s32 a1) {
-    NNS_SndArcPlayerStartSeqArc(&a0->mUnk_b4, 0, a1);
+void Unk02005fc4Z::func_02006238(s32 a1) {
+    NNS_SndArcPlayerStartSeqArc(&mUnk_b4, 0, a1);
 }
 
-s32 func_02006250(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
+s32 Unk02005fc4Z::func_02006250(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = NNS_SndArcPlayerStartSeqArc(&a0->mUnk_b4, 0, a1);
-    NNS_SndPlayerSetVolume(&a0->mUnk_b4, a2);
+    v1 = NNS_SndArcPlayerStartSeqArc(&mUnk_b4, 0, a1);
+    NNS_SndPlayerSetVolume(&mUnk_b4, a2);
     return v1;
 }
 
-void func_02006284(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
+void Unk02005fc4Z::func_02006284(s32 a1, s32 a2) {
     StopSeqPlayersBySeqNoAndArc(0, a1, a2);
 }
 
-void func_02006294(struct Unk02005fc4Z *a0, s32 a1) {
+void Unk02005fc4Z::func_02006294(s32 a1) {
     s32 v1;
 
     v1 = a1;
@@ -269,70 +266,70 @@ void func_02006294(struct Unk02005fc4Z *a0, s32 a1) {
     if (v1 > 0x7f) {
         v1 = 0x7f;
     }
-    func_0206ccec(&a0->mUnk_b4, 0xffff, v1);
+    func_0206ccec(&mUnk_b4, 0xffff, v1);
 }
 
-void func_020062bc(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
+void Unk02005fc4Z::func_020062bc(s32 a1, s32 a2) {
     s32 v1;
 
-    StartStrm(&a0->mUnk_ac, a0->mUnk_c8, -1, a1, 0);
-    SetStrmHandleChannelPan(&a0->mUnk_ac, 0, a2);
-    v1 = a0->mUnk_c8 == 0;
-    a0->mUnk_c8 = v1;
+    StartStrm(&mUnk_ac, mUnk_c8, -1, a1, 0);
+    SetStrmHandleChannelPan(&mUnk_ac, 0, a2);
+    v1 = mUnk_c8 == 0;
+    mUnk_c8 = v1;
 }
 
-void func_0200630c(struct Unk02005fc4Z *a0, s32 a1) {
-    StopStrmHandle(&a0->mUnk_ac, a1);
+void Unk02005fc4Z::func_0200630c(s32 a1) {
+    StopStrmHandle(&mUnk_ac, a1);
 }
 
-s32 func_0200631c(struct Unk02005fc4Z *a0) {
-    return GetStrmPlayPositionMs(&a0->mUnk_ac) != 0;
+s32 Unk02005fc4Z::func_0200631c() {
+    return GetStrmPlayPositionMs(&mUnk_ac) != 0;
 }
 
-s32 func_02006338(struct Unk02005fc4Z *a0) {
+s32 Unk02005fc4Z::func_02006338() {
     s32 v1;
 
-    v1 = NNS_SndHeapSaveState(a0->mUnk_a0);
-    func_020063ac(a0);
+    v1 = NNS_SndHeapSaveState(mUnk_a0);
+    func_020063ac();
     return v1;
 }
 
-void func_0200635c(struct Unk02005fc4Z *a0, s32 a1) {
-    if (NNS_SndHeapGetCurrentLevel(a0->mUnk_a0) < a1) {
+void Unk02005fc4Z::func_0200635c(s32 a1) {
+    if (NNS_SndHeapGetCurrentLevel(mUnk_a0) < a1) {
         return;
     }
-    NNS_SndHeapLoadState(a0->mUnk_a0, a1);
-    func_020063ac(a0);
+    NNS_SndHeapLoadState(mUnk_a0, a1);
+    func_020063ac();
 }
 
-void func_02006390(struct Unk02005fc4Z *a0) {
-    func_0206e734((s32) a0->mUnk_a4);
-    func_0206e744((s32) a0->mUnk_a4);
+void Unk02005fc4Z::func_02006390() {
+    func_0206e734((s32) mUnk_a4);
+    func_0206e744((s32) mUnk_a4);
 }
 
-void func_020063ac(struct Unk02005fc4Z *a0) {
-    func_0206e734((s32) a0->mUnk_a0);
-    func_0206e744((s32) a0->mUnk_a0);
+void Unk02005fc4Z::func_020063ac() {
+    func_0206e734((s32) mUnk_a0);
+    func_0206e744((s32) mUnk_a0);
 }
 
-void func_020063c8(struct Unk02005fc4Z *a0, s32 a1) {
-    NNS_SndArcPlayerStartSeqArc(&a0->mUnk_cc, 0, a1);
-    a0->mUnk_d0 = a1;
-    func_020063f8(a0, 0);
+void Unk02005fc4Z::func_020063c8(s32 a1) {
+    NNS_SndArcPlayerStartSeqArc(&mUnk_cc, 0, a1);
+    mUnk_d0 = a1;
+    func_020063f8(0);
 }
 
-void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
+void Unk02005fc4Z::func_020063f8(s32 a1) {
     if (a1 >= 0x3ff) {
         a1 = 0x3ff;
     } else if (a1 < 0) {
         a1 = 0;
     }
-    a0->mUnk_d4 = a1;
-    NNS_SndPlayerSetTrackPitch(&a0->mUnk_cc, (u32) 0xffff, a0->mUnk_d4);
+    mUnk_d4 = a1;
+    NNS_SndPlayerSetTrackPitch(&mUnk_cc, (u32) 0xffff, mUnk_d4);
 }
 
-void func_02006434(struct Unk02005fc4Z *a0) {
-    NNS_SndPlayerStopSeq(&a0->mUnk_cc, 0);
+void Unk02005fc4Z::func_02006434() {
+    NNS_SndPlayerStopSeq(&mUnk_cc, 0);
 }
 
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {

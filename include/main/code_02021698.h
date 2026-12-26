@@ -6,4 +6,4 @@
 
 struct ScriptBlock;
 ScriptBlock *func_02021700(CScriptData *a0);
-void func_02021840(s32 a0);
+class UnkStruct_020b617c;

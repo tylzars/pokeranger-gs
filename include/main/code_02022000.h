@@ -74,6 +74,7 @@ public:
     void func_0202215c();
     void func_02021814();
     void func_02021850();
+    void func_02021840();
 
     /* 00 */ struct Unk02005fc4Z *mUnk_00;
     /* 04 */ s32 mUnk_04;
