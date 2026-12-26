@@ -23,9 +23,9 @@ struct Unk0201b7f8Y;
 struct Unk020a1e78;
 class UnkStruct_020b617c;
 struct Unk020bd31c;
-struct Unkov026_020d036c;
+struct CSingleDigitCounter;
 class CDoubleDigitCounter;
-struct Unkov026_020d0840;
+struct CTripleDigitCounter;
 struct CMultiPlayPartnerInfo;
 struct Unkov026_020de274;
 struct Unkov026_020e0330C;
@@ -444,22 +444,7 @@ public:
     /* 24b0 */ s32 mUnk_24b0;
 };
 
-struct Unkov026_020d036c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02016538 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
 
-struct Unkov026_020d0840 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unkov026_020d036c *mUnk_04;
-    /* 8 */ CDoubleDigitCounter *mUnk_08;
-};
 
 struct UnkStruct_0201b0f0 {
     UnkStruct_0201b0f0();

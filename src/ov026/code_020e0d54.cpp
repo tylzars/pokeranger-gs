@@ -292,10 +292,10 @@ void CMultiPlayQuestResultScene::func_v22() {
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc(a0);
     a0->func_ov026_020e1dd0();
-    v2 = new CAnimatedDoubleDigitCounter((s32) &a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
+    v2 = new CAnimatedDoubleDigitCounter(&a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
     v3 =
-        (s32) new CAnimatedQuadrupleDigitCounter((s32) &a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
+        (s32) new CAnimatedQuadrupleDigitCounter(&a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
     a0->mUnk_25cc = (CAnimatedQuadrupleDigitCounter *) v3;
     v4 = new CAnimatedTimeCounter(&a0->mUnk_10, 0, 0xc, 0xd, 0, 0xf, 0x10, 0, a0->mUnk_23dc, 0x3c);
     a0->mUnk_25d0 = v4;
@@ -430,7 +430,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
         if (sel(v2, v1) != 0) {
             v3 = v2 == 6 ? 0x30 : 0x40;
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 1);
-            mUnk_25d4 = new CButtonStamper((s32) &mUnk_10, 0, v1 + 0x1d, 0xa, 0x3fc00000, v3, 0x38, 0);
+            mUnk_25d4 = new CButtonStamper(&mUnk_10, 0, v1 + 0x1d, 0xa, 0x3fc00000, v3, 0x38, 0);
         } else {
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 0);
         }

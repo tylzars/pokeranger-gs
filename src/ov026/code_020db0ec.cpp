@@ -116,8 +116,8 @@ void CMultiPlayQuestSelectScene::func_v22() {
     mUnk_10.func_02018354(0, 0x1383, 0x1500, 0x1000, 0, 1, 0);
     mUnk_10.func_02018354(1, 0x1384, 0x1500, 0x800, 0, 1, 0);
     mUnk_10.func_02016dfc(0, 1, 1);
-    func_ov026_020d0498((struct Unkov026_020d0498Z *) &mUnk_23e4, (s32) &mUnk_10, 1, 0x10, 0x11, 0);
-    func_ov026_020d0498((struct Unkov026_020d0498Z *) &mUnk_23fc, (s32) &mUnk_10, 1, 0x13, 0x14, 0);
+    func_ov026_020d0498(&mUnk_23e4, &mUnk_10, 1, 0x10, 0x11, 0);
+    func_ov026_020d0498(&mUnk_23fc, &mUnk_10, 1, 0x13, 0x14, 0);
     mUnk_10.func_02016d6c(1, 0xa, 0);
     func_ov026_020db554();
     func_ov026_020db6a4();

@@ -14,7 +14,6 @@ struct Unkov002_0210bdc4B;
 struct Unkov002_02111d28;
 struct Unk01ff8050B;
 struct Unk020114d4;
-struct Unk0203f870;
 struct Unk020474cc;
 struct Unk0204f2c4;
 class CCommuWarpPoint;
