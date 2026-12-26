@@ -29,7 +29,7 @@
 #include "main/code_0202f9c8.h"
 
 #pragma explicit_zero_data on
-Unk020a38f4 data_020a38f4;
+const Unk020a38f4 data_020a38f4;
 
 #pragma explicit_zero_data reset
 

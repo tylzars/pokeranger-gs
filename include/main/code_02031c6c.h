@@ -70,4 +70,4 @@ public:
     /* 19c */ struct Unk02032b74B *mUnk_19c;
 };
 
-extern struct Unk020a38f4 data_020a38f4;
+extern const struct Unk020a38f4 data_020a38f4;

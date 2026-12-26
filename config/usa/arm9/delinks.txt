@@ -504,7 +504,7 @@ src/main/code_0203135c.cpp:
     .rodata     start:0x0209c0bc end:0x0209c0c8
     .init       start:0x02095e98 end:0x02095eb0
     .ctor       start:0x020a1bc8 end:0x020a1bcc
-    .data       start:0x020a38fc end:0x020a3998
+    .data       start:0x020a38f4 end:0x020a3998
 
 // provisional: file name and boundaries
 src/main/code_02032458.cpp:
