@@ -2750,7 +2750,7 @@ libs/NitroSDK/mb/src/code_02088830.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020888b0.c:
     .text       start:0x020888b0 end:0x020890a4
-    .rodata     start:0x020a1954 end:0x020a196c
+    .rodata     start:0x020a1948 end:0x020a196c
     .data       start:0x020a9b5c end:0x020a9b64
     .bss        start:0x020c9a44 end:0x020c9a48
 
