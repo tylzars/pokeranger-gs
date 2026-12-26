@@ -7,7 +7,7 @@
 class IDrawableListener;
 struct UnkStruct_0203f8b4;
 struct Unk0203f3fcZ;
-struct Unk0203f478B;
+struct Unk0203f478;
 struct Unk0203f4a8;
 struct Unk020400f8B;
 
@@ -37,7 +37,7 @@ struct Unk020400f8B {
     /* 1c */ u16 mUnk_1c;
 };
 
-struct Unk0203f478B {
+struct Unk0203f478 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
@@ -61,40 +61,8 @@ struct Unk0203f478B {
     /* 22 */ s16 mUnk_22;
     /* 24 */ u8 pad_24[0x2];
     /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s16 mUnk_44;
-    /* 46 */ s16 mUnk_46;
-    /* 48 */ s16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ s16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ s16 mUnk_56;
-    /* 58 */ s16 mUnk_58;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ s16 mUnk_60;
-    /* 62 */ s16 mUnk_62;
-    /* 64 */ s16 mUnk_64;
-    /* 66 */ s16 mUnk_66;
-    /* 68 */ s16 mUnk_68;
-    /* 6a */ s16 mUnk_6a;
+    /* 28 */ s16 mUnk_28[17];
+    /* 4a */ s16 mUnk_4a[17];
     /* 6c */ u8 mUnk_6c[14];
     /* 7a */ u8 mUnk_7a;
     /* 7b */ u8 mUnk_7b;
@@ -128,7 +96,7 @@ struct Unk0203f4a8 {
     /* 7a */ u8 mUnk_7a;
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 pad_7c[0x28];
-    /* a4 */ struct Unk0203f478B *mUnk_a4;
+    /* a4 */ struct Unk0203f478 *mUnk_a4;
 };
 
 class CMapPlacementDataLayerBase {

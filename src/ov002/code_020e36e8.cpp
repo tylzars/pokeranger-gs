@@ -62,13 +62,13 @@ void CFieldToFreeSkyState::func_v4(CFieldContext *a1) {}
 
 void CFieldToFreeSkyState::Proc(CFieldContext *a1, s32 a2) {
     s32 v1;
-    struct Unk0203f478B *v2;
+    struct Unk0203f478 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = data_020bd508.mUnk_02;
-    v2 = (struct Unk0203f478B *) data_020b7954.func_0203f478(a1->mUnk_1f30);
+    v2 = data_020b7954.func_0203f478(a1->mUnk_1f30);
     v3 = v2->mUnk_20;
     v4 = v2->mUnk_1e;
     data_020bd508.mUnk_00 = 0;

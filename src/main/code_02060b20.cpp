@@ -262,7 +262,7 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     mUnk_00->func_02016d6c(1, 11, 0);
     mUnk_00->func_02016d6c(1, a1, 1);
     v2 = ((struct Unk020bd320A *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_2c;
-    v3 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2))->mUnk_1c * 2;
+    v3 = data_020b7954.func_0203f478(v2)->mUnk_1c * 2;
     v4 = data_020a8c90[v3];
     if (v4 != 0) {
         mUnk_00->func_0201734c(1, 10, v4 - 8, data_020a8c90[v3 + 1] - 16);

@@ -2068,14 +2068,14 @@ s32 CFieldContext::func_v30() {
 
 s32 CFieldContext::func_v20() {
     s32 v1;
-    struct Unk0203f478B *v2;
+    struct Unk0203f478 *v2;
     UnkStruct_0203f8b4 *v3;
     CMapPlacementDataLayerFloorAttribute *v4;
     CFieldPlayer *v5;
     s32 v6;
 
     v1 = 0;
-    v2 = (struct Unk0203f478B *) data_020b7954.func_0203f478(mUnk_1f30);
+    v2 = data_020b7954.func_0203f478(mUnk_1f30);
     if (v2) {
         v3 = &mUnk_1f74;
         v1 = v2->mUnk_6c[0];
