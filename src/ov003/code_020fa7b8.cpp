@@ -114,7 +114,7 @@ CCaptureNormalState::CCaptureNormalState() {}
 
 CCaptureNormalState data_ov003_0212250c;
 
-CCapturePokemonManage *data_ov003_0211e22c;
+extern CCapturePokemonManage *data_ov003_0211e22c;
 
 void CCaptureNormalState::Init(CCaptureContext *a1) {
     if (func_ov003_020d40cc(a1) != 0) {
