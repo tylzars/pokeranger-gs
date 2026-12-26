@@ -15,13 +15,13 @@ void Unk02002ea8Z::func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s3
     mUnk_0c = v1;
     switch (v1) {
         case 0x10:
-            func_0207a2a8((struct Unk0207a2a8 *) mUnk_14, (s32) mUnk_04, (struct Unk020aa2e0_3 *) &mUnk_10);
+            func_0207a2a8((MIUncompContextLZ *) mUnk_14, (u8 *) mUnk_04, (MICompressionHeader *) &mUnk_10);
             break;
         case 0x20:
-            func_0207a2f0((struct Unk0207a2f0_3 *) mUnk_14, mUnk_04, (struct Unk020aa2e0_3 *) &mUnk_10);
+            func_0207a2f0((MIUncompContextHuffman *) mUnk_14, (u8 *) mUnk_04, (MICompressionHeader *) &mUnk_10);
             break;
         case 0x30:
-            func_0207a280((struct Unk0207a280 *) mUnk_14, (s32) mUnk_04, (struct Unk020aa2e0_3 *) &mUnk_10);
+            func_0207a280((MIUncompContextRL *) mUnk_14, (u8 *) mUnk_04, (MICompressionHeader *) &mUnk_10);
             break;
     }
     mUnk_230 = 1;
@@ -34,7 +34,7 @@ void Unk02002ea8Z::func_02002f38() {
     if (v1 <= 0) {
         mUnk_230 = 0;
     }
-    if (func_0207a3ec((struct Unk0207a3ecZ_2 *) mUnk_14, (u8 *) (&data_020aa2e0), v1) == 0) {
+    if (func_0207a3ec((MIUncompContextLZ *) mUnk_14, (u8 *) (&data_020aa2e0), v1) == 0) {
         mUnk_230 = 2;
     }
 }
@@ -51,7 +51,7 @@ void Unk02002ea8Z::func_02002f8c() {
         mUnk_230 = 0;
         return;
     }
-    if (func_0207a570(mUnk_14, &data_020aa2e0, v1) == 0) {
+    if (func_0207a570((MIUncompContextHuffman *) mUnk_14, &data_020aa2e0, v1) == 0) {
         mUnk_230 = 2;
     } else {
         mUnk_230 = 1;
@@ -69,7 +69,7 @@ void Unk02002ea8Z::func_02002fec() {
     if (v1 <= 0) {
         mUnk_230 = 0;
     }
-    if (func_0207a338(mUnk_14, &data_020aa2e0, v1) == 0) {
+    if (func_0207a338((MIUncompContextRL *) mUnk_14, &data_020aa2e0, v1) == 0) {
         mUnk_230 = 2;
     }
 }

@@ -181,8 +181,8 @@ s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s
     return v1;
 }
 
-s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0206a700Y *a3, s32 a4, struct UnkS32x2 *a5,
-                                      struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5,
+                                      MtxFx22 *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0206a700Y *v3;

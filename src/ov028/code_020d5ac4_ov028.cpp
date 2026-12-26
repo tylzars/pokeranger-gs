@@ -101,7 +101,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     struct Unk020aa2e0 *b20[2];
     s32 b12[2];
     FSFile b632;
-    u8 b92[540];
+    MIUncompContextHuffman b92;
     char b28[64];
 
     OS_SPrintf(b28, "data/mapz/%s.acz", a1);
@@ -119,7 +119,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     v4[1] = v3;
     FS_ReadFile(&b632, p, 4);
     v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
-    func_0207a2f0((struct Unk0207a2f0_3 *) b92, (void *) v6, (struct Unk020aa2e0_3 *) b20[0]);
+    func_0207a2f0(&b92, (u8 *) v6, (MICompressionHeader *) b20[0]);
     readNext(&b632, b20, b12, v3, v12 - 4);
     while (TRUE) {
         v3 ^= 1;
@@ -133,7 +133,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
         if (v11 == -1) {
             OS_Terminate();
         }
-        if (func_0207a570(b92, b20[v5], b12[v5]) != 0) {
+        if (func_0207a570(&b92, b20[v5], b12[v5]) != 0) {
             continue;
         }
         break;

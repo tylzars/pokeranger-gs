@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02070e08.h"
 #include "unk_plain_types.h"
 struct UnkStruct_0200ab40;
 #include "types.h"
@@ -12,7 +13,6 @@ struct UnkStruct_0200ab40;
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk0200b300D;
-struct Unk0200b4c0Y;
 struct Unk02016704B;
 
 struct Unk0200b91c;
@@ -96,7 +96,7 @@ struct UnkStruct_0200ab40 {
     ~UnkStruct_0200ab40();
     s32 func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_0200af00(s32 a1, s32 a2, struct Unk0206a700Y *a3, s32 a4, struct UnkS32x2 *a5, struct Unk0200b4c0Y *a6,
+    s32 func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5, MtxFx22 *a6,
                       s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
     s32 func_0200ad34(s32 a1, s32 a2, struct Unk0206a700Y *a3, s32 a4, struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8);
 

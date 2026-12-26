@@ -19,25 +19,63 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 }
 #endif
 
-struct Unk0207a3ecZ_2;
-struct Unk0207a2f0_3;
-struct Unk0207a2a8;
-struct Unk0207a280;
-struct Unk020aa2e0_3;
-struct Unk0200bb78;
-struct Unk0207a2f0;
+// First word of compressed data: the low byte holds the type and parameter, the upper 24 bits the expanded size.
+typedef struct MICompressionHeader {
+    /* 00 */ u32 mCompParam : 4;
+    /* 00 */ u32 mCompType : 4;
+    /* 00 */ u32 mDestSize : 24;
+} MICompressionHeader;
+
+// State of a run-length expansion done in steps (func_0207a338).
+typedef struct MIUncompContextRL {
+    /* 00 */ u8 *mDestp;
+    /* 04 */ s32 mDestCount;
+    /* 08 */ u16 mDestTmp;
+    /* 0a */ u8 mDestTmpCnt;
+    /* 0b */ u8 mFlags;
+    /* 0c */ u16 mLength;
+} MIUncompContextRL;
+
+// State of an LZ expansion done in steps (func_0207a3ec).
+typedef struct MIUncompContextLZ {
+    /* 00 */ u8 *mDestp;
+    /* 04 */ s32 mDestCount;
+    /* 08 */ s32 mLength;
+    /* 0c */ u16 mDestTmp;
+    /* 0e */ u8 mDestTmpCnt;
+    /* 0f */ u8 mFlags;
+    /* 10 */ u8 mFlagIndex;
+    /* 11 */ u8 mLengthFlg;
+    /* 12 */ u8 mExFormat;
+} MIUncompContextLZ;
+
+// State of a Huffman expansion done in steps (func_0207a570).
+typedef struct MIUncompContextHuffman {
+    /* 00 */ u8 *mDestp;
+    /* 04 */ s32 mDestCount;
+    /* 08 */ u8 *mTreep;
+    /* 0c */ u32 mSrcTmp;
+    /* 10 */ u32 mDestTmp;
+    /* 14 */ s16 mTreeSize;
+    /* 16 */ u8 mSrcTmpCnt;
+    /* 17 */ u8 mDestTmpCnt;
+    /* 18 */ u8 mBitSize;
+    /* 19 */ u8 mUnk_19[3];
+    /* 1c */ u8 mTree[0x200];
+} MIUncompContextHuffman;
+
 struct Unk020aa2e0;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_0207a280(struct Unk0207a280 *a0, s32 a1, struct Unk020aa2e0_3 *a2);
-void func_0207a2a8(struct Unk0207a2a8 *a0, s32 a1, struct Unk020aa2e0_3 *a2);
-void func_0207a2f0(struct Unk0207a2f0_3 *a0, void *a1, struct Unk020aa2e0_3 *a2);
-s32 func_0207a338(u8 *a0, struct Unk020aa2e0 *a1, s32 a2);
-s32 func_0207a3ec(struct Unk0207a3ecZ_2 *a0, u8 *a1, s32 a2);
-s32 func_0207a570(u8 *a0, void *a1, s32 a2);
+void func_0207a280(MIUncompContextRL *context, u8 *dest, const MICompressionHeader *header);
+void func_0207a2a8(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
+void func_0207a2f0(MIUncompContextHuffman *context, u8 *dest, const MICompressionHeader *header);
+s32 func_0207a338(MIUncompContextRL *context, struct Unk020aa2e0 *data, s32 len);
+s32 func_0207a3ec(MIUncompContextLZ *context, u8 *data, s32 len);
+s32 func_0207a570(MIUncompContextHuffman *context, void *data, s32 len);
 
 #ifdef __cplusplus
 }

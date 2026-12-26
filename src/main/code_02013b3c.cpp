@@ -268,7 +268,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     struct Unk020aa2e0 *buf[2];
     s32 result[2];
     FSFile file;
-    u8 context[540];
+    MIUncompContextHuffman context;
     char path[64];
 
     OS_SPrintf(path, "data/mapz/%s.acz", a1);
@@ -285,7 +285,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     p[1] = idx;
     FS_ReadFile(&file, data, 4);
     dest = func_020010ec(buf[0]->mUnk_00 >> 8, -4);
-    func_0207a2f0((struct Unk0207a2f0_3 *) context, dest, (struct Unk020aa2e0_3 *) buf[0]);
+    func_0207a2f0(&context, (u8 *) dest, (MICompressionHeader *) buf[0]);
     result[idx] = FS_ReadFileAsync(&file, buf[idx], size - 4);
     for (;;) {
         idx ^= 1;
@@ -298,7 +298,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
         if (result[other] == -1) {
             OS_Terminate();
         }
-        if (func_0207a570(context, buf[other], result[other]) == 0) {
+        if (func_0207a570(&context, buf[other], result[other]) == 0) {
             break;
         }
     }
