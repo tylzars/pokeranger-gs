@@ -2018,15 +2018,13 @@ s32 CFieldTargetClearState::func_ov002_020df0e4(Unkov002_020dbab8A *a1) {
     return v2;
 }
 
-// non-matching: regs, order
 void func_ov002_020df30c(CFieldTargetClearState *a0, s32 a1, struct Unk020031ac a2, s32 a3) {
     UnkStruct_02023088 sp0;
 
     sp0.mUnk_02 = a1;
-    Unk020031ac &v1 = *(Unk020031ac *) &sp0.mUnk_34;
-    v1 = a2;
+    sp0.mUnk_34 = *(struct Unk02023f64 *) &a2;
     sp0.mUnk_2c = 0;
-    sp0.mUnk_30 = (sp0.mUnk_34.mUnk_04 >> 0xc) + 0x80 + a0->mUnk_2cc;
+    sp0.mUnk_30 = (a2.mUnk_04 >> 0xc) + 0x80 + a0->mUnk_2cc;
     sp0.mUnk_0e = a3;
     switch (a1) {
         case 0xb8:
