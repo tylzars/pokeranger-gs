@@ -6,8 +6,8 @@
 #include "main/code_0201ab68.h"
 #include "main/code_02013b3c.h"
 
-struct Unk02018cb0Z;
-struct Unk02018cb0Z;
+struct UnkStruct_0200ab40;
+struct UnkStruct_0200ab40;
 class CFieldUpper;
 struct Unkov002_02106970;
 struct Unkov002_02106cc4Z;
@@ -98,7 +98,7 @@ public:
     /* 2408 */ s32 mUnk_2408;
     /* 240c */ s32 mUnk_240c;
     /* 2410 */ struct UnkStruct_02106cc4B mUnk_2410;
-    /* 2878 */ struct Unk02018cb0Z *mUnk_2878;
+    /* 2878 */ struct UnkStruct_0200ab40 *mUnk_2878;
     /* 287c */ void *mUnk_287c[7];
     /* 2898 */ void *mUnk_2898[7];
 };
@@ -122,9 +122,9 @@ public:
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ struct Unk0201b440 mUnk_2390;
     /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ struct Unk02018cb0Z *mUnk_23a8;
-    /* 23ac */ struct Unk02018cb0Z *mUnk_23ac;
-    /* 23b0 */ struct Unk02018cb0Z *mUnk_23b0;
+    /* 23a8 */ struct UnkStruct_0200ab40 *mUnk_23a8;
+    /* 23ac */ struct UnkStruct_0200ab40 *mUnk_23ac;
+    /* 23b0 */ struct UnkStruct_0200ab40 *mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
     /* 23bc */ s32 mUnk_23bc;

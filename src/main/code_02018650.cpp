@@ -169,27 +169,28 @@ CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a
 }
 
 // non-matching: regs, order
-static inline BOOL func_02018cb0_inline(struct Unk02018cb0Z *a) {
-    return a->mUnk_4c == 5;
+static inline BOOL func_02018cb0_inline(struct UnkStruct_0200ab40 *a) {
+    return a->mUnk_38.mUnk_14 == 5;
 }
 
-struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+struct UnkStruct_0200ab40 *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
+                                         s32 a7) {
     if (data_020aa2d4->mUnk_08 == 0) {
         struct Unk02018cb0Y *y = &(&a0->mUnk_27c)[a1];
-        struct Unk02018cb0Z *z;
+        struct UnkStruct_0200ab40 *z;
         u32 i;
 
         if (a7 != 0) {
             for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
-                if (func_02018cb0_inline(z) && a2 == z->mUnk_48) {
+                if (func_02018cb0_inline(z) && a2 == z->mUnk_38.mUnk_10) {
                     return z;
                 }
             }
         }
         for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
             if (!func_02018cb0_inline(z)) {
-                func_0200b0dc(z->mUnk_38, a2);
-                func_0200b0dc(z->mUnk_54, a3);
+                func_0200b0dc(&z->mUnk_38, a2);
+                func_0200b0dc(&z->mUnk_54, a3);
                 func_0200b0dc(z, a4);
                 func_0200b0dc(&z->mUnk_1c, a5);
                 void *p = (void *) func_0200d2e4((CNCGRFile *) z);
@@ -218,20 +219,20 @@ struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 
         }
     } else {
         struct Unk02018cb0Y *y = &(&a0->mUnk_27c)[a1];
-        struct Unk02018cb0Z *z;
+        struct UnkStruct_0200ab40 *z;
         u32 i;
 
         if (a7 != 0) {
             for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
-                if (func_02018cb0_inline(z) && a2 == z->mUnk_48) {
+                if (func_02018cb0_inline(z) && a2 == z->mUnk_38.mUnk_10) {
                     return z;
                 }
             }
         }
         for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
-            if (z->mUnk_4c == 0) {
-                func_0200b0dc(z->mUnk_38, a2);
-                func_0200b0dc(z->mUnk_54, a3);
+            if (z->mUnk_38.mUnk_14 == 0) {
+                func_0200b0dc(&z->mUnk_38, a2);
+                func_0200b0dc(&z->mUnk_54, a3);
                 func_0200b0dc(z, a4);
                 func_0200b0dc(&z->mUnk_1c, a5);
                 a0->mUnk_6c[a0->mUnk_68] = i;

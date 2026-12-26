@@ -21,20 +21,43 @@ struct Unkov023_020d3420C;
 struct Unkov023_020d5a7cY;
 
 struct Unk020031ac;
+// The object a water blur entry draws.
+class UnkStruct_020d5d88B {
+public:
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2(IDrawableListener *a1, s32 a2);
+
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unkov023_020d5d88 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ UnkStruct_020d5d88B *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
 class CWaterActor : public CActor {
 public:
     class CDrawBlur : public CDrawable {
     public:
-        CDrawBlur(CActor *a1) : mUnk_0c(a1) {}
+        CDrawBlur(CActor *a1) : mUnk_0c(a1), mUnk_118(0) {}
         virtual ~CDrawBlur() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ CActor *mUnk_0c;
+        /* 00c */ CActor *mUnk_0c;
+        /* 010 */ Unkov023_020d5d88 mUnk_10[16];
+        /* 110 */ s32 mUnk_110;
+        /* 114 */ s32 mUnk_114;
+        /* 118 */ s32 mUnk_118;
+        /* 11c */ s32 mUnk_11c;
+        /* 120 */ u16 mUnk_120;
     };
 
-    CWaterActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_32c(0), mUnk_338(0) {
-        MI_CpuFill8(mUnk_224, 0, 0x100);
+    CWaterActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_338(0) {
+        MI_CpuFill8(mUnk_214.mUnk_10, 0, sizeof(mUnk_214.mUnk_10));
         mUnk_1dc = 0;
         mUnk_1e0 = 0;
         mUnk_1e4 = 0;
@@ -61,10 +84,6 @@ public:
     /* 20c */ s32 mUnk_20c;
     /* 210 */ s32 mUnk_210;
     /* 214 */ CDrawBlur mUnk_214;
-    /* 224 */ u8 mUnk_224[0x100];
-    /* 324 */ u8 pad_324[0x8];
-    /* 32c */ s32 mUnk_32c;
-    /* 330 */ u8 pad_330[0x8];
     /* 338 */ s32 mUnk_338;
 };
 

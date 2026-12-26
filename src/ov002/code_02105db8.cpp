@@ -927,8 +927,8 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
         v2 = 0;
         for (; v2 < v1->func_0205cbb4(-1); v2++) {
             v3 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(v1->func_0205cc5c(v2, -1));
-            mUnk_08.func_02016f68(1, data_ov002_021247d8[v2], (Unk02018cb0Z *) mUnk_287c[v2], 0);
-            mUnk_08.func_02016f68(1, data_ov002_021247bc[v2], (Unk02018cb0Z *) mUnk_2898[v2], 0);
+            mUnk_08.func_02016f68(1, data_ov002_021247d8[v2], (UnkStruct_0200ab40 *) mUnk_287c[v2], 0);
+            mUnk_08.func_02016f68(1, data_ov002_021247bc[v2], (UnkStruct_0200ab40 *) mUnk_2898[v2], 0);
             v4 = v3->mUnk_31;
             v5 = v1->func_0205ccf0(v2, -1) == 0x58010fff || (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x801 ||
                  (0xfff & (v1->func_0205ccf0(v2, -1) >> 0x10)) == 0x803;

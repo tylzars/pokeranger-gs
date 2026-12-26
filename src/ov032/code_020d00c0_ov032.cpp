@@ -42,20 +42,14 @@ struct Unk0205f364_2 {
     /* 08 */ u8 mUnk_08;
 };
 
-struct Unkov032_020d00c0Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-};
-
 static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
     pos->mUnk_00 = x;
     pos->mUnk_04 = y;
 }
 
 void CDownloadMissionStartScene::LoadResource() {
-    struct Unkov032_020d00c0Z *a0 = (struct Unkov032_020d00c0Z *) this;
     Unk020bd32c *player = &data_020bd32c;
-    a0->mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
+    mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
     for (s32 i = 0; i < 4; i++) {
         ((Unk020bd32c *) player)->func_0205cb44(i);
@@ -67,7 +61,7 @@ void CDownloadMissionStartScene::LoadResource() {
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
     struct Unk0205f364_2 *info =
-        (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
+        (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mUnk_08);
     ((Unk020bd32c *) player)->func_0205c4d4(name, 1);

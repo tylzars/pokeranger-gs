@@ -166,43 +166,42 @@ void func_ov030_020d1ecc(Unkov030_020d1ecc *a0, s32 a1) {
 }
 
 void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
-    struct Unkov030_020d1f18W *a0 = (Unkov030_020d1f18W *) this;
     void *v1 = &data_020aa770;
     void *v2;
     s32 v3;
     s32 v4;
     u8 v5[16];
 
-    if (a1 < a0->mUnk_1b1ec) {
-        v3 = a0->mUnk_188c[a0->mUnk_1b1f0].mUnk_00;
+    if (a1 < mUnk_1b1ec) {
+        v3 = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
         v4 = func_ov030_020d0968(data_ov030_020d5ed0, v3);
         if (v4 == 0) {
             v4 = data_020bd32c.func_0205e3b0();
         }
         v2 = func_0200918c(v1, (Unk02026704Y *) 0x100010c,
                            ((Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, v4))->mUnk_2e);
-        a0->mUnk_1ad0c.func_v7(2, 0);
+        mUnk_1ad0c.func_v7(2, 0);
         func_02006448((s8 *) v2, v5, -1);
-        a0->mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);
+        mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);
         s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
         if (v6 == 1) {
             v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x26);
-            a0->mUnk_1ad0c.func_v7(0, 0);
-            a0->mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
+            mUnk_1ad0c.func_v7(0, 0);
+            mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
         }
         v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, func_ov030_020d09ac(data_ov030_020d5ed0, v3));
-        a0->mUnk_1acc0.func_v7(0, 0);
-        a0->mUnk_1acc0.func_v3(0, 0x80, 0, 1, v2, 1);
+        mUnk_1acc0.func_v7(0, 0);
+        mUnk_1acc0.func_v3(0, 0x80, 0, 1, v2, 1);
         return;
     }
     s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
     if (v6 == 1) {
-        a0->mUnk_1ad0c.func_v7(2, 0);
-        a0->mUnk_1acc0.func_v7(0, 0);
-        a0->mUnk_1acc0.func_v3(0, 0x80, 0, 1, func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x28), 1);
+        mUnk_1ad0c.func_v7(2, 0);
+        mUnk_1acc0.func_v7(0, 0);
+        mUnk_1acc0.func_v3(0, 0x80, 0, 1, func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x28), 1);
         v2 = func_0200918c(v1, (Unk02026704Y *) 0x1000104, 0x29);
-        a0->mUnk_1ad0c.func_v7(0, 0);
-        a0->mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
+        mUnk_1ad0c.func_v7(0, 0);
+        mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
     }
 }
 

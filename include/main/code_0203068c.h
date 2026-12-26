@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02022580.h"
+#include "main/code_02025fc4.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_0202bfd0.h"
@@ -99,7 +100,8 @@ public:
     virtual void func_v21(struct Unk02030500B *a1);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
 
-    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
@@ -108,7 +110,9 @@ public:
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ u8 pad_100[0x4];
     /* 104 */ u16 mUnk_104;
-    /* 106 */ u8 pad_106[0xa];
+    /* 106 */ u8 pad_106[0x2];
+    /* 108 */ s32 mUnk_108;
+    /* 10c */ s32 mUnk_10c;
     /* 110 */ u16 mUnk_110;
     /* 112 */ u16 mUnk_112;
     /* 114 */ u8 pad_114[0x50];
@@ -119,19 +123,17 @@ public:
     /* 174 */ u8 pad_174[0x4];
     /* 178 */ s16 mUnk_178;
     /* 17a */ s16 mUnk_17a;
-    /* 17c */ u8 pad_17c[0x8];
-    /* 184 */ s32 mUnk_184;
-    /* 188 */ s32 mUnk_188[4];
+    /* 17c */ struct Unk02030ad0 *mUnk_17c;
+    /* 180 */ struct Unk020305c4 *mUnk_180;
+    /* 184 */ struct Unk020305c4 *mUnk_184;
+    /* 188 */ struct Unk020305c4 *mUnk_188[4];
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;
     /* 1a0 */ s32 mUnk_1a0;
     /* 1a4 */ s32 mUnk_1a4;
-    /* 1a8 */ u8 pad_1a8[0x1c];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x14];
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x20];
+    /* 1a8 */ struct Unk02030fe4 mUnk_1a8;
+    /* 1b8 */ struct Unk020305c4B mUnk_1b8;
+    /* 1f8 */ struct Unk02030ad0B mUnk_1f8;
 };
 
 extern const struct Unk0209bdb8 data_0209c01c;

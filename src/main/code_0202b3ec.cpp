@@ -23,20 +23,6 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-struct Unk0202b3ecB {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x4];
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unk0202b3ecZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -58,7 +44,7 @@ struct Unk0202b3ecY {
 };
 
 void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
-    struct Unk0202b3ecB *p1 = (struct Unk0202b3ecB *) a1;
+    struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B *v2;
     struct Unk020292c4C *v3;
@@ -242,12 +228,11 @@ typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
 void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
-    Unk020292c4 *a0 = (Unk020292c4 *) this;
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk0202b87cC *v2;
+    struct Unk0202b684Y *v2;
     s32 v3;
-    struct Unk0202b87cE *v5;
+    struct Unk0202b684Z *v5;
     s32 v4;
     s32 v7;
     s32 v8;
@@ -260,19 +245,19 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
     IDrawableListener *v15;
 
     v1 = p1;
-    if (a0->mUnk_3c != 0) {
-        v2 = a0->mUnk_104;
-        for (v3 = a0->mUnk_f0 - 1; v3 >= 0; v3--) {
+    if (mUnk_3c[0] != 0) {
+        v2 = mUnk_104;
+        for (v3 = mUnk_f0 - 1; v3 >= 0; v3--) {
             if (v2->mUnk_02 != 0) {
                 v2++;
             } else {
                 v4 = 0;
-                v5 = &v2->mUnk_08;
+                v5 = v2->mUnk_08;
                 while (v4 < (v7 = v2->mUnk_06)) {
                     if (v5->mUnk_04 != 0) {
                         v5++;
                     } else {
-                        v8 = a0->mUnk_9e;
+                        v8 = mUnk_9e;
                         if (v8 < v5->mUnk_0c) {
                             v5->mUnk_0c = v8;
                         }
@@ -280,13 +265,13 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             G3_MtxMode(3);
                             G3_Identity();
                             G3_MtxMode(1);
-                            a0->mUnk_a8.mUnk_14 = (0x20 - v3);
-                            a0->mUnk_a8.mUnk_18 = v5->mUnk_0c;
-                            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
-                            MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
+                            mUnk_a8.mUnk_14 = (0x20 - v3);
+                            mUnk_a8.mUnk_18 = v5->mUnk_0c;
+                            func_020292c4(&mUnk_a8);
+                            MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
                             G3_PushMtx();
-                            v9 = a0->mUnk_98 * 0x1000;
-                            v11 = a0->mUnk_9a * 0x1000;
+                            v9 = mUnk_98 * 0x1000;
+                            v11 = mUnk_9a * 0x1000;
                             v10 = v5->mUnk_48;
                             v12 = v5->mUnk_4c;
                             v13 = v5->mUnk_1c + (v5->mUnk_2c >> 0xc);
@@ -295,7 +280,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                                          -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc), 0);
                             v14 = v5->mUnk_4c;
                             G3_Scale(v5->mUnk_48, v14, 0x1000);
-                            MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
+                            MI_SendGXCommand(3, (const void *) mUnk_28[0], mUnk_3c[0]);
                             G3_PopMtx(1);
                             v5++;
                         }

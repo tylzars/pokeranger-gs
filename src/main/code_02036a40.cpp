@@ -53,32 +53,31 @@ void CEnvEffectPrimTriSurfaceWater::func_v7(struct Unk02033348B *a1) {
 const u8 data_0209c1b4[12] = {3, 0, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0};
 
 void CEnvEffectPrimTriSurfaceWater::func_v8(u32 a1) {
-    Unk020292c4 *a0 = (Unk020292c4 *) this;
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_e8;
+    v1 = mUnk_e8;
     switch (v1) {
         case 0:
-            ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
+            CEnvEffectBase::func_v18(0, -1);
             break;
         case 1:
-            func_02030dc8((struct Unk0209bdb8 *) data_0209c1b4, &a0->mUnk_158);
-            a0->mUnk_a8.mUnk_18 = a0->mUnk_158.mUnk_04;
-            ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
-            a0->mUnk_74 = 0x3b;
-            a0->mUnk_e8 = 2;
+            func_02030dc8((struct Unk0209bdb8 *) data_0209c1b4, &mUnk_158);
+            mUnk_a8.mUnk_18 = mUnk_158.mUnk_04;
+            CEnvEffectBase::func_v18(1, -1);
+            mUnk_74 = 0x3b;
+            mUnk_e8 = 2;
             break;
         case 2:
-            v2 = a0->mUnk_74;
+            v2 = mUnk_74;
             if (v2 == 0) {
-                a0->mUnk_e8 = 0;
+                mUnk_e8 = 0;
             } else {
-                a0->mUnk_74 = v2 - 1;
+                mUnk_74 = v2 - 1;
             }
-            func_02030e3c(&a0->mUnk_158, 0);
-            a0->mUnk_a8.mUnk_18 = a0->mUnk_158.mUnk_04;
-            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_a8);
+            func_02030e3c(&mUnk_158, 0);
+            mUnk_a8.mUnk_18 = mUnk_158.mUnk_04;
+            func_020292c4(&mUnk_a8);
             break;
     }
     CEnvEffectPrimTri::func_v27();
@@ -107,26 +106,3 @@ s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);
-
-struct A6ee8 {
-    u8 pad_00[0x80];
-};
-struct B6ee8 {
-    u8 pad_00[8];
-    s32 mUnk_08;
-    s32 mUnk_0c;
-    s32 mUnk_10;
-    s32 mUnk_14;
-    u8 pad_18[0x20];
-    s32 mUnk_38;
-    s32 mUnk_3c;
-    u8 pad_40[8];
-    u8 mUnk_48[0x1c];
-    s32 mUnk_64;
-    s32 mUnk_68;
-    u8 pad_6c[0x38];
-};
-struct S6ee8 {
-    void *v;
-};
-typedef void (S6ee8::*Pmf6ee8)(A6ee8 *, B6ee8 *);

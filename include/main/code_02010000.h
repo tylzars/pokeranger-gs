@@ -130,6 +130,16 @@ struct UnkStruct_020126e4 {
     /* 8c */ s32 mUnk_8c;
 };
 
+struct Unk02010cd8D {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 (*mUnk_0c)(...);
+};
+
+struct Unk02010cd8B {
+    /* 00 */ struct Unk02010cd8D *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 class CActor {
 public:
     class CDrawImp : public CDrawable {
@@ -177,8 +187,8 @@ public:
         /* 22 */ u16 mUnk_22;
         /* 24 */ s32 mUnk_24;
         /* 28 */ s32 mUnk_28;
-        /* 2c */ s32 mUnk_2c;
-        /* 30 */ s32 mUnk_30;
+        /* 2c */ struct Unk02010cd8B *mUnk_2c;
+        /* 30 */ struct Unk02010cd8D **mUnk_30;
         /* 34 */ s32 mUnk_34;
         /* 38 */ u16 mUnk_38;
         /* 3a */ u16 mUnk_3a;

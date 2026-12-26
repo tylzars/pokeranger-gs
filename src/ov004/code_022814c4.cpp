@@ -142,5 +142,3 @@ void func_ov004_02281694(void *a0) {
 }
 
 extern u8 data_ov004_022b1d54[];
-
-struct Unkov004_022f1998;

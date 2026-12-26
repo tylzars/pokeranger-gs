@@ -529,7 +529,7 @@ public:
     /* 23c4 */ s32 mUnk_23c4;
 };
 
-struct Unk02018cb0Z;
+struct UnkStruct_0200ab40;
 
 struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
@@ -547,12 +547,12 @@ struct CMultiPlayPartnerInfo {
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;
-    /* 0c */ struct Unk02018cb0Z *mUnk_0c;
-    /* 10 */ struct Unk02018cb0Z *mUnk_10;
-    /* 14 */ struct Unk02018cb0Z *mUnk_14;
-    /* 18 */ struct Unk02018cb0Z *mUnk_18;
-    /* 1c */ struct Unk02018cb0Z *mUnk_1c;
-    /* 20 */ struct Unk02018cb0Z *mUnk_20;
+    /* 0c */ struct UnkStruct_0200ab40 *mUnk_0c;
+    /* 10 */ struct UnkStruct_0200ab40 *mUnk_10;
+    /* 14 */ struct UnkStruct_0200ab40 *mUnk_14;
+    /* 18 */ struct UnkStruct_0200ab40 *mUnk_18;
+    /* 1c */ struct UnkStruct_0200ab40 *mUnk_1c;
+    /* 20 */ struct UnkStruct_0200ab40 *mUnk_20;
     /* 24 */ class CSingleDigitCounter *mUnk_24[3];
     /* 30 */ class CTripleDigitCounter *mUnk_30;
     /* 34 */ class CTripleDigitCounter *mUnk_34;
@@ -668,7 +668,7 @@ public:
     /* 249c */ s32 mUnk_249c;
     /* 24a0 */ s32 mUnk_24a0;
     /* 24a4 */ s32 mUnk_24a4;
-    /* 24a8 */ Unk02018cb0Z *mUnk_24a8;
+    /* 24a8 */ UnkStruct_0200ab40 *mUnk_24a8;
     /* 24ac */ s32 mUnk_24ac;
     /* 24b0 */ s32 mUnk_24b0;
 };
@@ -722,5 +722,9 @@ struct UnkStruct_0201b0f0 {
     void func_0201b154();
 
     /* 000 */ struct Unk0200a910 mUnk_00[4];
-    /* 160 */ u8 pad_160[0x20];
+    /* 160 */ s32 mUnk_160[4];
+    /* 170 */ s32 mUnk_170;
+    /* 174 */ s32 mUnk_174;
+    /* 178 */ s32 mUnk_178;
+    /* 17c */ s32 mUnk_17c;
 };

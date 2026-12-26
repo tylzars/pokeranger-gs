@@ -193,52 +193,19 @@ void func_ov023_020d5ca0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     p->mUnk_00[1].mUnk_0c = 0x1f;
 }
 
-struct Unkov023_020d5d44 {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ struct Unk020291bcB *mUnk_18;
-    /* 01c */ u8 pad_1c[0xfc];
-    /* 118 */ s32 mUnk_118;
-};
-
 s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020291bcB *a2) {
-    struct Unkov023_020d5d44 *a0 = (Unkov023_020d5d44 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
 
     G3_RestoreMtx(0);
-    v2 = a0->mUnk_18->mUnk_04;
+    v2 = mUnk_10[0].mUnk_08->mUnk_04;
     v1 = v2;
-    v1 += v2 * a0->mUnk_118;
-    v3 = a0->mUnk_14;
-    G3_Translate(a0->mUnk_10, v3, a1 + v1);
+    v1 += v2 * mUnk_118;
+    v3 = mUnk_10[0].mUnk_04;
+    G3_Translate(mUnk_10[0].mUnk_00, v3, a1 + v1);
     return v1;
 }
-
-class UnkStruct_020d5d88B {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(IDrawableListener *a1, s32 a2);
-
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov023_020d5d88 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_020d5d88B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov023_020d5d88C {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ struct Unkov023_020d5d88 mUnk_10[1];
-    /* 020 */ u8 pad_20[0xf8];
-    /* 118 */ s32 mUnk_118;
-};
 
 static inline u32 func_ov023_020d5d88_inline(struct Unk02010d78 *a0) {
     return (a0->mUnk_04 & 0xffff) << 3;
@@ -253,25 +220,24 @@ static inline void func_ov023_020d5d88_inline3(struct Unk02010d78 *a0) {
 }
 
 void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
-    struct Unkov023_020d5d88C *a0 = (struct Unkov023_020d5d88C *) this;
     struct Unk02010d78 *v2;
     s32 i;
 
-    if (a0->mUnk_118 <= 1) {
+    if (mUnk_118 <= 1) {
         return;
     }
-    for (i = 1; i < a0->mUnk_118; i++) {
-        if (a0->mUnk_10[i].mUnk_0c != 0) {
+    for (i = 1; i < mUnk_118; i++) {
+        if (mUnk_10[i].mUnk_0c != 0) {
             G3_RestoreMtx(0);
-            s32 v1 = a0->mUnk_10[i].mUnk_08->mUnk_04;
-            G3_Translate(a0->mUnk_10[i].mUnk_00, a0->mUnk_10[i].mUnk_04, -i * v1);
+            s32 v1 = mUnk_10[i].mUnk_08->mUnk_04;
+            G3_Translate(mUnk_10[i].mUnk_00, mUnk_10[i].mUnk_04, -i * v1);
             v2 = (struct Unk02010d78 *) data_020ab224;
             if (v2 != NULL) {
                 func_ov023_020d5d88_inline3(v2);
             }
-            G3_PolygonAttr(0, 0, 3, i + 4, a0->mUnk_10[i].mUnk_0c, 0);
+            G3_PolygonAttr(0, 0, 3, i + 4, mUnk_10[i].mUnk_0c, 0);
             G3_Color(0x774c);
-            a0->mUnk_10[i].mUnk_08->func_v2(a1, 1);
+            mUnk_10[i].mUnk_08->func_v2(a1, 1);
         }
     }
 }

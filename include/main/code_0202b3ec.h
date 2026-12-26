@@ -94,7 +94,9 @@ public:
     void func_0202ca60();
 
     /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ u8 pad_3d4[0x14];
+    /* 3d4 */ u8 pad_3d4[0xc];
+    /* 3e0 */ s32 mUnk_3e0;
+    /* 3e4 */ s32 mUnk_3e4;
     /* 3e8 */ s32 mUnk_3e8;
     /* 3ec */ u16 mUnk_3ec;
     /* 3ee */ u8 pad_3ee[0x2];
@@ -172,6 +174,7 @@ public:
     /* 3d0 */ u8 pad_3d0[0x8];
     /* 3d8 */ s32 mUnk_3d8;
     /* 3dc */ struct Unk0202b3ecA *mUnk_3dc;
-    /* 3e0 */ u8 pad_3e0[0x4];
+    /* 3e0 */ u16 mUnk_3e0;
+    /* 3e2 */ u16 mUnk_3e2;
     /* 3e4 */ struct Unk0202b3ecA *mUnk_3e4;
 };

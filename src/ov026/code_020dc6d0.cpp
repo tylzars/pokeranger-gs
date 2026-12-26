@@ -308,7 +308,7 @@ void CMultiPlayQuestStartScene::func_v22() {
         mUnk_2478[i]->func_v9(v4[i] << 12, 0x30000);
         mUnk_2478[i]->mUnk_148.mUnk_21 = mUnk_23d4[i];
     }
-    mUnk_2488 = (struct Unk02018cb0Z *) mUnk_10.func_02018cb0(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+    mUnk_2488 = (struct UnkStruct_0200ab40 *) mUnk_10.func_02018cb0(0, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
     mUnk_10.func_02016f68(0, 7, mUnk_2488, 0);
     func_ov026_020ddc3c(b28, mUnk_2420, mUnk_2422, mUnk_2424);
     mUnk_10.func_02016878(0, 6, 0);

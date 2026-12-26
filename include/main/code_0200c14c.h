@@ -20,11 +20,34 @@ struct Unk020ab234;
 struct Unkov002_02113460U;
 struct Unkov002_02113460Y;
 
+// A slot of the texture pool.
+struct Unk0200c1f8I {
+    u8 pad_00[0x28];
+};
+
 struct Unk0200c638 {
-    /* 000 */ u8 pad_00[0xa00];
+    /* 000 */ struct Unk0200c1f8I mUnk_00[0x40];
     /* a00 */ struct Unk0200c638 *mUnk_a00;
-    /* a04 */ s32 mUnk_a04;
-    /* a08 */ u8 mUnk_a08[0x8];
+    /* a04 */ struct Unk0200c638 *mUnk_a04;
+    /* a08 */ u32 mUnk_a08[2];
+};
+
+// A slot of the palette pool.
+struct Unkov002_02113460Y {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u16 *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ s32 mUnk_14;
+};
+
+struct Unk0200c988B {
+    /* 000 */ struct Unkov002_02113460Y mUnk_00[0x40];
+    /* 600 */ struct Unk0200c988B *mUnk_600;
+    /* 604 */ struct Unk0200c988B *mUnk_604;
+    /* 608 */ u32 mUnk_608[2];
 };
 
 struct Unk0200c6a8 {
@@ -64,16 +87,6 @@ struct Unkov002_02113460U {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ u16 *mUnk_0c;
-};
-
-struct Unkov002_02113460Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
 };
 
 extern s32 data_020ab224;

@@ -545,53 +545,34 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
 
 void CEnvEffectFilterBase::func_v27() {}
 
-struct Unk02033dd8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 void CEnvEffectFilterBase::func_v28(struct Unk02033348B *a1) {
-    Unk02029290 *a0 = (Unk02029290 *) this;
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1 __attribute__((aligned(4)));
 
     v1 = b1->mUnk_14;
     func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10, v1, 0);
     func_02029624((struct Unk020292c4B *) b1->mUnk_00, (struct Unk020292c4C *) b1->mUnk_04);
-    a0->mUnk_a8.mUnk_00 = (Unk020292c4B *) (a0->mUnk_a0);
-    a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_a4);
-    a0->mUnk_a8.mUnk_14 = 0x3f;
-    a0->mUnk_a8.mUnk_08 = 0;
-    a0->mUnk_a8.mUnk_0c = 0;
-    a0->mUnk_a8.mUnk_10 = 0;
-    a0->mUnk_a8.mUnk_18 = a0->mUnk_a8.mUnk_18;
-    a0->mUnk_a8.mUnk_1c = 0;
-    ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
-    a0->mUnk_cc.mUnk_00 = 0;
-    a0->mUnk_cc.mUnk_02 = 2;
-    a0->mUnk_cc.mUnk_04 = 0x70;
-    a0->mUnk_cc.mUnk_0a = 0;
-    a0->mUnk_cc.mUnk_08 = 0;
-    a0->mUnk_cc.mUnk_14 = 0;
-    a0->mUnk_cc.mUnk_18 = 0;
-    a0->mUnk_cc.mUnk_0c = a0->mUnk_90;
-    a0->mUnk_cc.mUnk_0e = a0->mUnk_90;
-    a0->mUnk_cc.mUnk_10 = a0->mUnk_80;
-    a0->mUnk_cc.mUnk_12 = a0->mUnk_84;
-    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_cc, 0);
+    mUnk_a8.mUnk_00 = (Unk020292c4B *) (mUnk_a0);
+    mUnk_a8.mUnk_04 = (Unk020292c4C *) (mUnk_a4);
+    mUnk_a8.mUnk_14 = 0x3f;
+    mUnk_a8.mUnk_08 = 0;
+    mUnk_a8.mUnk_0c = 0;
+    mUnk_a8.mUnk_10 = 0;
+    mUnk_a8.mUnk_18 = mUnk_a8.mUnk_18;
+    mUnk_a8.mUnk_1c = 0;
+    func_02029298(&mUnk_a8);
+    mUnk_cc.mUnk_00 = 0;
+    mUnk_cc.mUnk_02 = 2;
+    mUnk_cc.mUnk_04 = 0x70;
+    mUnk_cc.mUnk_0a = 0;
+    mUnk_cc.mUnk_08 = 0;
+    mUnk_cc.mUnk_14 = 0;
+    mUnk_cc.mUnk_18 = 0;
+    mUnk_cc.mUnk_0c = mUnk_90;
+    mUnk_cc.mUnk_0e = mUnk_90;
+    mUnk_cc.mUnk_10 = mUnk_80;
+    mUnk_cc.mUnk_12 = mUnk_84;
+    func_020293ec(&mUnk_cc, 0);
 }
 
 void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {

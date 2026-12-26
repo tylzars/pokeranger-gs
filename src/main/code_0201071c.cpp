@@ -323,30 +323,7 @@ void CActor::func_v7() {
     mUnk_04_0 = 0;
 }
 
-struct Unk02010cd8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x14];
-    /* 2c */ struct Unk02010cd8B *mUnk_2c;
-    /* 30 */ struct Unk02010cd8D **mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ s32 mUnk_3c;
-};
-
-struct Unk02010cd8B {
-    /* 00 */ struct Unk02010cd8D *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02010cd8D {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    struct Unk02010cd8 *a0 = (struct Unk02010cd8 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -355,8 +332,8 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unk02010cd8D **v6;
     struct Unk02010cd8B *v7;
 
-    v1 = a0->mUnk_3c;
-    v2 = a0->mUnk_2c->mUnk_04;
+    v1 = mUnk_3c;
+    v2 = mUnk_2c->mUnk_04;
     v3 = v2;
     if ((v1 & 1) != 0) {
         v3 += v2;
@@ -368,17 +345,17 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020291bcB *a2) {
         v3 += v2 << 3;
     }
     G3_RestoreMtx(0);
-    v4 = a0->mUnk_14;
-    G3_Translate(a0->mUnk_10, v4, a1 + v3);
-    v5 = a0->mUnk_34;
+    v4 = mUnk_14;
+    G3_Translate(mUnk_10, v4, a1 + v3);
+    v5 = mUnk_34;
     if (v5 != 0) {
-        v6 = a0->mUnk_30;
+        v6 = mUnk_30;
         if (v6) {
             (*v6)->mUnk_0c(v6, v5);
         }
-        v7 = a0->mUnk_2c;
+        v7 = mUnk_2c;
         if (v7) {
-            v7->mUnk_00->mUnk_0c(v7, a0->mUnk_34);
+            v7->mUnk_00->mUnk_0c(v7, mUnk_34);
         }
     }
     return v3;

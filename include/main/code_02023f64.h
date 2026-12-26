@@ -56,6 +56,74 @@ struct Unk020270cc {
     /* 88 */ u16 mUnk_88;
 };
 
+struct Unk020292c4B;
+struct Unk020292c4C;
+struct Unk02030ad0;
+struct Unk020305c4;
+struct Unk0202cd98C;
+struct Unk02032f8cB;
+
+// Unk020270cc as a particle effect reads it.
+struct Unk0202bfd0B {
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ struct Unk02030ad0 *mUnk_10;
+    /* 14 */ struct Unk020305c4 *mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x4];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0x4];
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ struct Unk0202cd98C *mUnk_2c[4];
+    /* 3c */ struct Unk020305c4 *mUnk_3c[4];
+    /* 4c */ u16 mUnk_4c;
+    /* 4e */ u16 mUnk_4e;
+    /* 50 */ struct Unk02032f8cB *mUnk_50[4];
+    /* 60 */ s32 mUnk_60[5];
+    /* 74 */ s32 mUnk_74;
+    /* 78 */ u8 pad_78[0x8];
+    /* 80 */ u16 mUnk_80;
+    /* 82 */ u16 mUnk_82;
+    /* 84 */ class CActor *mUnk_84;
+    /* 88 */ u16 mUnk_88;
+};
+
+// Unk020270cc as a single-sprite effect reads it.
+struct Unk02034400 {
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x4];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+};
+
+// Unk020270cc as a screen filter effect reads it.
+struct Unk02033dd8B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x8];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+};
+
 struct Unk0202b244 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

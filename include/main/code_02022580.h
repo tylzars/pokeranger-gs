@@ -265,6 +265,84 @@ public:
     }
 };
 
+struct Unk02029298B {
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ struct Unk020292c4C *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u16 mUnk_20;
+};
+
+struct Unk020292c4B {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x10];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+};
+
+struct Unk020292c4C {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+struct Unk020293ecB {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+struct Unk0203068c {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
+struct Unk020305c4B {
+    /* 00 */ struct Unk0203068c mUnk_00;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+};
+
+struct Unk02030ad0B {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+    /* 8 */ s16 mUnk_08;
+    /* a */ s16 mUnk_0a;
+};
+
 class CEnvEffectBase : public CDrawable {
 public:
     void func_02029290(s32 a1);
@@ -459,16 +537,6 @@ public:
     /* 8a0 */ s32 mUnk_8a0;
 };
 
-struct Unk02030ad0B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
-};
-
 class CEnvEffMassPrimBase : public CEnvEffectBase {
 public:
     CEnvEffMassPrimBase();
@@ -485,10 +553,8 @@ public:
     s32 func_020331c4();
     void func_02033214();
 
-    /* 0a8 */ u8 mUnk_a8[0x14];
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ u8 pad_c4[0x24];
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
@@ -497,14 +563,9 @@ public:
     /* 0fc */ struct Unk020305c4 *mUnk_fc;
     /* 100 */ s32 mUnk_100;
     /* 104 */ struct Unk0202cd98C *mUnk_104[4];
-    /* 114 */ s32 mUnk_114[20];
-    /* 164 */ u8 mUnk_164;
-    /* 165 */ u8 mUnk_165;
-    /* 166 */ u16 mUnk_166;
-    /* 168 */ u16 mUnk_168;
-    /* 16a */ s16 mUnk_16a;
-    /* 16c */ s16 mUnk_16c;
-    /* 16e */ s16 mUnk_16e;
+    /* 114 */ struct Unk020305c4 *mUnk_114[4];
+    /* 124 */ struct Unk020305c4B mUnk_124;
+    /* 164 */ struct Unk02030ad0B mUnk_164;
     /* 170 */ s32 mUnk_170;
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 pad_178[2];
@@ -522,13 +583,12 @@ public:
     /* 1f0 */ u8 pad_1f0[0x28];
     /* 218 */ s32 mUnk_218[5];
     /* 22c */ s32 mUnk_22c[5];
-    /* 240 */ u16 mUnk_240[5];
-    /* 24a */ u16 mUnk_24a[5];
+    /* 240 */ s16 mUnk_240[5];
+    /* 24a */ s16 mUnk_24a[5];
     /* 254 */ s32 mUnk_254[5];
     /* 268 */ s32 mUnk_268[5];
-    /* 27c */ u8 pad_27c[0x14];
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ u8 pad_294[0x128];
+    /* 27c */ struct Unk02029298B mUnk_27c[5];
+    /* 330 */ struct Unk020293ecB mUnk_330[5];
     /* 3bc */ struct Unk02030ad0B mUnk_3bc;
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;

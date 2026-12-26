@@ -44,7 +44,7 @@ struct Unk0201620cY;
 struct Unk02016538;
 struct Unk02017ca0Z;
 struct Unk02017f7cY;
-struct Unk02018cb0Z;
+struct UnkStruct_0200ab40;
 struct Unk020291bcB;
 struct Unk0203eadc;
 struct Unk0203eadcB;
@@ -199,7 +199,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
 
-    /* 10 */ u8 pad_10[0x8];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
 };
 
 class CDownloadMissionRestartScene : public CScene {
@@ -597,7 +598,7 @@ public:
     /* 242c */ struct Unk0200d080 mUnk_242c;
     /* 2440 */ CActorDataManage mUnk_2440;
     /* 2478 */ CActor *mUnk_2478[4];
-    /* 2488 */ struct Unk02018cb0Z *mUnk_2488;
+    /* 2488 */ struct UnkStruct_0200ab40 *mUnk_2488;
     /* 248c */ s32 mUnk_248c;
 };
 
@@ -630,8 +631,8 @@ public:
     /* 1c */ struct Unkov026_020d1f9c mUnk_1c[8];
     /* 5c */ struct Unkov026_020d1f9c mUnk_5c;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ struct Unk02018cb0Z *mUnk_68[9];
-    /* 8c */ struct Unk02018cb0Z *mUnk_8c[9];
+    /* 68 */ struct UnkStruct_0200ab40 *mUnk_68[9];
+    /* 8c */ struct UnkStruct_0200ab40 *mUnk_8c[9];
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
 };
@@ -846,8 +847,8 @@ public:
     /* 020 */ struct Unkov026_020d1f9c mUnk_20[8];
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
-    /* 070 */ struct Unk02018cb0Z *mUnk_70[8];
-    /* 090 */ struct Unk02018cb0Z *mUnk_90[8];
+    /* 070 */ struct UnkStruct_0200ab40 *mUnk_70[8];
+    /* 090 */ struct UnkStruct_0200ab40 *mUnk_90[8];
     /* 0b0 */ s32 mUnk_b0;
     /* 0b4 */ s32 mUnk_b4;
 };
@@ -911,8 +912,8 @@ public:
     /* 2588 */ s32 mUnk_2588;
     /* 258c */ s32 mUnk_258c;
     /* 2590 */ s32 mUnk_2590;
-    /* 2594 */ struct Unk02018cb0Z *mUnk_2594[8];
-    /* 25b4 */ struct Unk02018cb0Z *mUnk_25b4[8];
+    /* 2594 */ struct UnkStruct_0200ab40 *mUnk_2594[8];
+    /* 25b4 */ struct UnkStruct_0200ab40 *mUnk_25b4[8];
     /* 25d4 */ s32 mUnk_25d4[30];
     /* 264c */ s32 mUnk_264c;
 };

@@ -238,21 +238,8 @@ void CEnvEffectGimickStorm::func_v6() {
     mUnk_19c = (struct Unk02032b74B *) func_020010ec(mUnk_17c * 0x24, 4);
 }
 
-struct Unk02032514V {
-    /* 00 */ struct Unk020292c4B *mUnk_00[1];
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk02030ad0 *mUnk_10;
-    /* 14 */ struct Unk020305c4 *mUnk_14;
-    /* 18 */ s32 pad_18[4];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c[4];
-    /* 3c */ s32 mUnk_3c[4];
-};
-
 void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
-    struct Unk02032514V *p1 = (struct Unk02032514V *) a1;
+    struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk02030ad0 *v4;
     struct Unk020292c4B *v5;
@@ -270,10 +257,10 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     mUnk_f4 = v4;
     mUnk_74 = v4->mUnk_06;
     mUnk_f8 = p1->mUnk_14;
-    v5 = p1->mUnk_00[0];
+    v5 = p1->mUnk_00;
     if (v5) {
         mUnk_a0 = v5;
-        mUnk_a4 = p1->mUnk_04;
+        mUnk_a4 = (struct Unk020292c4C *) p1->mUnk_04;
         mUnk_80 = 8 << mUnk_a0->mUnk_20;
         mUnk_84 = 8 << mUnk_a0->mUnk_24;
     } else {

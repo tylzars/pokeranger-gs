@@ -364,33 +364,32 @@ void CFieldCaptureLine::func_0203ead4(struct Unk02010668 *a1) {
 }
 
 s32 CFieldCaptureLine::func_0203eadc(s32 a1, s32 a2) {
-    struct Unk0203eadc *a0 = (struct Unk0203eadc *) this;
     u32 v1;
     u32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_c08;
-    if (v1 < 0x100 && a0->mUnk_c0c < a0->mUnk_c10) {
-        a0->mUnk_0c[v1].mUnk_00 = a1;
-        a0->mUnk_0c[a0->mUnk_c08].mUnk_04 = a2;
-        v2 = a0->mUnk_c08;
+    v1 = mUnk_c08;
+    if (v1 < 0x100 && mUnk_c0c < mUnk_c10) {
+        mUnk_0c[v1].mUnk_00 = a1;
+        mUnk_0c[mUnk_c08].mUnk_04 = a2;
+        v2 = mUnk_c08;
         if (v2 >= 1) {
-            v3 = (&a0->mUnk_0c[v2])[-1].mUnk_00 - a1;
+            v3 = (&mUnk_0c[v2])[-1].mUnk_00 - a1;
             if (v3 < 0) {
                 v3 = -v3;
             }
-            v4 = (&a0->mUnk_0c[v2])[-1].mUnk_04 - a2;
+            v4 = (&mUnk_0c[v2])[-1].mUnk_04 - a2;
             if (v4 < 0) {
                 v4 = -v4;
             }
             if (v3 > 0x4000 || v4 > 0x4000) {
-                a0->mUnk_808[a0->mUnk_c08] = func_02003108(v3, v4);
-                a0->mUnk_c0c = a0->mUnk_c0c + a0->mUnk_808[a0->mUnk_c08];
-                a0->mUnk_c08 = a0->mUnk_c08 + 1;
+                mUnk_808[mUnk_c08] = func_02003108(v3, v4);
+                mUnk_c0c = mUnk_c0c + mUnk_808[mUnk_c08];
+                mUnk_c08 = mUnk_c08 + 1;
             }
         } else {
-            a0->mUnk_c08 = v2 + 1;
+            mUnk_c08 = v2 + 1;
         }
         return 1;
     }

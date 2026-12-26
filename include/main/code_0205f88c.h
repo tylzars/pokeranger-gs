@@ -17,9 +17,9 @@ struct Unk0205f6d4 {
     /* 0a4 */ s32 mUnk_a4[8];
     /* 0c4 */ s32 mUnk_c4[8];
     /* 0e4 */ UnkStruct_02016094 *mUnk_e4;
-    /* 0e8 */ Unk02018cb0Z *mUnk_e8[8];
-    /* 108 */ Unk02018cb0Z *mUnk_108[8];
-    /* 128 */ Unk02018cb0Z *mUnk_128[8];
+    /* 0e8 */ UnkStruct_0200ab40 *mUnk_e8[8];
+    /* 108 */ UnkStruct_0200ab40 *mUnk_108[8];
+    /* 128 */ UnkStruct_0200ab40 *mUnk_128[8];
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 pad_149[0x3];
     /* 14c */ s32 mUnk_14c;

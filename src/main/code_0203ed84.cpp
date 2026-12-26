@@ -136,16 +136,15 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
 }
 
 s32 CFieldCaptureLine::func_0203f0bc(struct Unk0203f0bcB *a1) {
-    struct Unk0203f0bc *a0 = (struct Unk0203f0bc *) this;
     s32 v1;
-    struct Unk0203f0bcC *v2;
+    Unk020031ac *v2;
     s32 v3;
 
-    v1 = a0->mUnk_c08;
+    v1 = mUnk_c08;
     if (v1 == 0) {
         return 0;
     }
-    v2 = a0->mUnk_0c;
+    v2 = mUnk_0c;
     v3 = v1 - 1;
     struct P2s32 {
         s32 x, y;
@@ -155,12 +154,11 @@ s32 CFieldCaptureLine::func_0203f0bc(struct Unk0203f0bcB *a1) {
 }
 
 void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
-    struct Unk0203f0bc *a0 = (struct Unk0203f0bc *) this;
     s32 v1;
     s32 v2;
     u32 v3;
 
-    v1 = a0->mUnk_c08;
+    v1 = mUnk_c08;
     if (v1 == 0) {
         return;
     }
@@ -172,14 +170,14 @@ void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
     }
     v3 = 0;
     *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x5d0c + a1) = v1 - 1;
-    if (v3 >= (u32) a0->mUnk_c08) {
+    if (v3 >= (u32) mUnk_c08) {
         return;
     }
-    for (; v3 < (u32) a0->mUnk_c08; v3++) {
+    for (; v3 < (u32) mUnk_c08; v3++) {
         ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_1f0c[a1][v3 * 2] =
-            a0->mUnk_0c[v3].mUnk_00 >> 0xc;
+            mUnk_0c[v3].mUnk_00 >> 0xc;
         ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))
-            ->mUnk_1f0c[a1][v3 * 2 + 1] = a0->mUnk_0c[v3].mUnk_04 >> 0xc;
+            ->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
     }
 }
 

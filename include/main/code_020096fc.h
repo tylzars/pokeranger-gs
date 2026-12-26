@@ -54,9 +54,9 @@ struct Unk020ab014 {
     void func_0200bf90(s32 a1);
     void func_0200c54c(s32 a1);
     void func_0200c664();
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ struct Unk0200c638 *mUnk_00;
+    /* 4 */ struct Unk0200c638 *mUnk_04;
+    /* 8 */ u32 mUnk_08;
     /* c */ struct Unk0200c6a8 mUnk_0c;
 };
 
@@ -69,9 +69,9 @@ struct Unk020ab234 {
     void func_0200c8b0(s32 a1);
     void func_0200cd48();
     void func_0200c864();
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ struct Unk0200c988B *mUnk_00;
+    /* 4 */ struct Unk0200c988B *mUnk_04;
+    /* 8 */ u32 mUnk_08;
     /* c */ struct Unk0200cd78 mUnk_0c;
 };
 

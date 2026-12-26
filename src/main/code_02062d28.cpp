@@ -331,19 +331,18 @@ struct Unk020c15a8_26 {
 };
 
 void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk020c15a8_26 *a0 = (struct Unk020c15a8_26 *) this;
     CTutorialObject *v1;
 
-    ((CTutorialManage *) a0)->func_020639b0(1);
-    v1 = (CTutorialObject *) ((CTutorialManage *) a0)->func_020639a4(a1);
-    (v1)->func_0206435c((Unkov003_0211e4dc *) a0->mUnk_28.mUnk_00, a2, 0xff, 5);
+    func_020639b0(1);
+    v1 = (CTutorialObject *) func_020639a4(a1);
+    (v1)->func_0206435c((Unkov003_0211e4dc *) mUnk_28, a2, 0xff, 5);
     v1->func_v5(1, 0);
     v1->func_v9(a3, a4);
     v1->mUnk_128 = 1;
     v1->mUnk_130 = a5;
     func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
     v1->func_v6();
-    ((CTutorialManage *) a0)->func_020639d0();
+    func_020639d0();
 }
 
 void CTutorialObject::func_v5(s32 a1, s32 a2) {
@@ -354,14 +353,14 @@ void CTutorialObject::func_v5(s32 a1, s32 a2) {
 void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CTutorialObject *v1;
 
-    ((CTutorialManage *) this)->func_020639b0(1);
+    func_020639b0(1);
     v1 = (CTutorialObject *) this->func_020639a4(a1);
     v1->mUnk_260 = v1->mUnk_260 | 4;
     v1->mUnk_80 = a5;
     v1->func_v9(a3, a4);
     func_020643f0((struct Unk020643f0 *) v1, a2);
     v1->func_v6();
-    ((CTutorialManage *) this)->func_020639d0();
+    func_020639d0();
 }
 
 struct Unk02063570B {
@@ -460,27 +459,17 @@ Unk02009370 *func_02063768(struct Unk020c15a8_26 *a0, s32 a1) {
     return 0;
 }
 
-struct Unk02063814Z {
-    /* 000 */ s32 pad_00[8];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 pad_24[270];
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-};
-
 void CTutorialManage::func_02063814(s32 a1) {
-    struct Unk02063814Z *a0 = (struct Unk02063814Z *) this;
     s32 v1;
 
-    v1 = a0->mUnk_470 == 5;
-    if (v1 != 0 && a1 == a0->mUnk_46c) {
+    v1 = mUnk_45c.mUnk_14 == 5;
+    if (v1 != 0 && a1 == mUnk_45c.mUnk_10) {
         return;
     }
-    ((CTutorialManage *) a0)->func_020639b0(1);
-    data_020aa2d4->func_v0(a0->mUnk_45c, a1, 0, 0);
-    a0->mUnk_20 = a0->mUnk_20 | 8;
-    ((CTutorialManage *) a0)->func_020639d0();
+    func_020639b0(1);
+    data_020aa2d4->func_v0(&mUnk_45c, a1, 0, 0);
+    mUnk_20 = mUnk_20 | 8;
+    func_020639d0();
 }
 
 s32 CTutorialManage::func_02063894(u8 *a1) {
@@ -636,27 +625,7 @@ void CTutorialObject::func_v3() {
                   (void *) &sp0);
 }
 
-struct Unk02063f00Z {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[4];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[100];
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 pad_260[2];
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ s32 mUnk_27c;
-    /* 280 */ s32 mUnk_280;
-    /* 284 */ s32 mUnk_284;
-};
-
 void CTutorialObject::func_02063f00() {
-    struct Unk02063f00Z *a0 = (struct Unk02063f00Z *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -675,32 +644,32 @@ void CTutorialObject::func_02063f00() {
     s32 v16;
     struct Unkov002_020e98a4 sp0;
 
-    v1 = a0->mUnk_280 + 1;
-    a0->mUnk_280 = v1;
-    v2 = (u16) ((v1 << 0xf) / a0->mUnk_284) >> 4 << 1;
+    v1 = mUnk_280 + 1;
+    mUnk_280 = v1;
+    v2 = (u16) ((v1 << 0xf) / mUnk_284) >> 4 << 1;
     v3 = FX_SinCosTable_[v2 + 1];
-    v4 = a0->mUnk_278;
+    v4 = mUnk_278;
     v5 = FX_SinCosTable_[v2];
-    v6 = a0->mUnk_27c;
+    v6 = mUnk_27c;
     v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12);
     v8 = (s32) (((s64) v5 * v6 + 0x800) >> 12);
-    v9 = FX_Atan2Idx(a0->mUnk_274 - a0->mUnk_26c, a0->mUnk_270 - a0->mUnk_268) >> 4 << 1;
+    v9 = FX_Atan2Idx(mUnk_274 - mUnk_26c, mUnk_270 - mUnk_268) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
     v10 = sp0.mUnk_00;
     v11 = sp0.mUnk_08;
     v12 = sp0.mUnk_04;
     v13 = sp0.mUnk_0c;
-    v14 = a0->mUnk_268;
-    v15 = a0->mUnk_26c;
+    v14 = mUnk_268;
+    v15 = mUnk_26c;
     v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
     v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v14;
-    a0->mUnk_c8 = v15;
-    v16 = a0->mUnk_284;
-    if (a0->mUnk_280 >= v16) {
-        a0->mUnk_280 = v16;
-        a0->mUnk_25c = 1;
+    mUnk_b0.mUnk_00 = 1;
+    mUnk_b0.mUnk_14 = v14;
+    mUnk_b0.mUnk_18 = v15;
+    v16 = mUnk_284;
+    if (mUnk_280 >= v16) {
+        mUnk_280 = v16;
+        mUnk_25c = 1;
     }
 }
 

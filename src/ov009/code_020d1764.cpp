@@ -108,78 +108,76 @@ s32 data_ov009_020d4238[153] = {
     0x100014a, 0x100014b, 0x13f6};
 
 s32 CDictionaryScene::func_ov009_020d1764() {
-    CDictionaryScene *a0 = (CDictionaryScene *) this;
     s32 v1;
     void *v2;
     s32 v3;
     UnkStruct_020aa0f4 *v4;
     s32 v5;
 
-    v1 = a0->mUnk_25a4;
+    v1 = mUnk_25a4;
     v2 = ((u8 *) &data_020b617c);
     switch (v1) {
         case 0:
-            v3 = func_0201692c((struct Unk020169a8Z *) &a0->mUnk_20, 1);
+            v3 = func_0201692c((struct Unk020169a8Z *) &mUnk_20, 1);
             switch (v3) {
                 case 0:
                     func_0202208c(v2, 0xe7);
-                    func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 0, 1);
-                    (a0)->func_ov009_020d2094();
-                    a0->mUnk_25a4 = 1;
+                    func_02016c84((struct Unk02016c84Y *) &mUnk_20, 0, 0, 1);
+                    (this)->func_ov009_020d2094();
+                    mUnk_25a4 = 1;
                     return -2;
                 case 9:
-                    ::func_ov009_020d1d04(a0);
-                    a0->mUnk_25a4 = 2;
+                    ::func_ov009_020d1d04(this);
+                    mUnk_25a4 = 2;
                     return -2;
                 case 8:
-                    ::func_ov009_020d19b0(a0);
-                    a0->mUnk_25a4 = 4;
+                    ::func_ov009_020d19b0(this);
+                    mUnk_25a4 = 4;
                     return -2;
                 default:
                     v4 = data_020aa0f4.func_0200148c();
                     v5 = v4->mUnk_06;
                     if ((u16) (v5 & 2) != 0) {
                         ((UnkStruct_020b617c *) v2)->func_0202208c(0xe7);
-                        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 0, 1);
-                        (a0)->func_ov009_020d2094();
-                        a0->mUnk_25a4 = 1;
+                        func_02016c84((struct Unk02016c84Y *) &mUnk_20, 0, 0, 1);
+                        (this)->func_ov009_020d2094();
+                        mUnk_25a4 = 1;
                         return -2;
                     }
-                    if ((u16) (v5 & 0x20) != 0 && func_02016db0((struct Unk02016db0Y *) &a0->mUnk_20, 0, 9) != 0) {
-                        a0->func_ov009_020d1d04();
-                        a0->mUnk_25a4 = 2;
+                    if ((u16) (v5 & 0x20) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_20, 0, 9) != 0) {
+                        func_ov009_020d1d04();
+                        mUnk_25a4 = 2;
                         return -2;
                     }
-                    if ((u16) (v4->mUnk_06 & 0x10) != 0 &&
-                        func_02016db0((struct Unk02016db0Y *) &a0->mUnk_20, 0, 8) != 0) {
-                        a0->func_ov009_020d19b0();
-                        a0->mUnk_25a4 = 4;
+                    if ((u16) (v4->mUnk_06 & 0x10) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_20, 0, 8) != 0) {
+                        func_ov009_020d19b0();
+                        mUnk_25a4 = 4;
                         return -2;
                     }
                     break;
             }
             break;
         case 1:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 0, 0);
-            a0->mUnk_18 = 0;
-            a0->func_ov009_020d219c();
-            a0->mUnk_25a4 = 0;
+            func_02016c84((struct Unk02016c84Y *) &mUnk_20, 0, 0, 0);
+            mUnk_18 = 0;
+            func_ov009_020d219c();
+            mUnk_25a4 = 0;
             break;
         case 2:
-            (a0)->func_ov009_020d1dbc();
-            a0->mUnk_25a4 = 3;
+            (this)->func_ov009_020d1dbc();
+            mUnk_25a4 = 3;
             break;
         case 3:
-            (a0)->func_ov009_020d2054();
-            a0->mUnk_25a4 = 0;
+            (this)->func_ov009_020d2054();
+            mUnk_25a4 = 0;
             break;
         case 4:
-            func_ov009_020d1a44((struct Unkov009_020d0450_2 *) a0);
-            a0->mUnk_25a4 = 5;
+            func_ov009_020d1a44((struct Unkov009_020d0450_2 *) this);
+            mUnk_25a4 = 5;
             break;
         case 5:
-            (a0)->func_ov009_020d1cc0();
-            a0->mUnk_25a4 = 0;
+            (this)->func_ov009_020d1cc0();
+            mUnk_25a4 = 0;
             break;
     }
     return -2;

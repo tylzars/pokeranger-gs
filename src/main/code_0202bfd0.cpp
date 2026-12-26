@@ -65,7 +65,7 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    ::func_02029624(this, p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0 *) p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
         v4 = p1->mUnk_2c[v3];
@@ -309,17 +309,16 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     v10 = mUnk_3cc == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
                     v11 = v7->mUnk_18;
                     if (v11 > v10) {
-                        ((struct Unk02029298B *) pad_27c)[v9].mUnk_18 = v10;
+                        mUnk_27c[v9].mUnk_18 = v10;
                     } else {
-                        ((struct Unk02029298B *) pad_27c)[v9].mUnk_18 = v11;
+                        mUnk_27c[v9].mUnk_18 = v11;
                     }
-                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
-                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_14 = v7->mUnk_28;
-                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_1c = 0x800;
-                    func_020292c4((struct Unk02029298B *) &((struct Unk02029298B *) pad_27c)[v9]);
+                    mUnk_27c[v9].mUnk_20 = v7->mUnk_1a;
+                    mUnk_27c[v9].mUnk_14 = v7->mUnk_28;
+                    mUnk_27c[v9].mUnk_1c = 0x800;
+                    func_020292c4(&mUnk_27c[v9]);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                    ::func_02029424((struct Unk02029424 *) this,
-                                    (struct Unk020293ecB *) &((struct Unk020293ecB *) (pad_294 + 0x9c))[v9], 0);
+                    ::func_02029424((struct Unk02029424 *) this, &mUnk_330[v9], 0);
                     G3_PushMtx();
                     v13 = func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
                     v14 = func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
@@ -380,59 +379,29 @@ void CEnvEffectLenzFlare::func_0202ca60() {
     }
 }
 
-struct Unk0202cadc {
-    /* 000 */ u8 pad_00[0x3cc];
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ u8 pad_3d0[0x10];
-    /* 3e0 */ s32 mUnk_3e0;
-    /* 3e4 */ s32 mUnk_3e4;
-    /* 3e8 */ u8 pad_3e8[0xc];
-    /* 3f4 */ s32 mUnk_3f4;
-    /* 3f8 */ u8 pad_3f8[0x24];
-    /* 41c */ u16 mUnk_41c;
-    /* 41e */ u16 mUnk_41e;
-    /* 420 */ u16 mUnk_420;
-    /* 422 */ u8 pad_422[0xa6];
-    /* 4c8 */ struct Unk0202cadcB_2 *mUnk_4c8;
-    /* 4cc */ u8 pad_4cc[0xc];
-    /* 4d8 */ s32 mUnk_4d8;
-};
-
-struct Unk0202cadcC {
-    /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 pad_1c[0x80];
-};
-
-struct Unk0202cadcB_2 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk0202cadcC mUnk_08;
-};
-
 extern const u8 data_0209be50[];
 const u16 data_0209be98[6][3] = {{0x1f0, 0x1f0, 0x1f0}, {0x1f0, 0x1a0, 0x180}, {0x160, 0x160, 0x1e0},
                                  {0x100, 0x100, 0x140}, {0x1f0, 0x1f0, 0x1f0}, {0x1f0, 0x1f0, 0x1f0}};
 
 s32 CEnvEffectLenzFlare::func_v25(s32 a1, s32 a2) {
-    struct Unk0202cadc *a0 = (struct Unk0202cadc *) this;
     s32 v1;
     s32 v3;
-    struct Unk0202cadcC *v4;
+    struct Unk0202cadcE *v4;
 
-    a0->mUnk_3e0 = a1;
-    a0->mUnk_3e4 = a2;
-    v1 = a0->mUnk_3cc;
+    mUnk_3e0 = a1;
+    mUnk_3e4 = a2;
+    v1 = mUnk_3cc;
     if (v1 == 0 && v1 == 0) {
-        a0->mUnk_3f4 = data_0209be50[a1];
+        mUnk_3f4 = data_0209be50[a1];
     }
-    a0->mUnk_4d8 = 1;
-    a0->mUnk_41c = data_0209be98[a0->mUnk_3e0][0];
+    mUnk_4d8 = 1;
+    mUnk_41c = data_0209be98[mUnk_3e0][0];
     v3 = 0;
-    a0->mUnk_41e = data_0209be98[a0->mUnk_3e0][1];
-    a0->mUnk_420 = data_0209be98[a0->mUnk_3e0][2];
-    v4 = &a0->mUnk_4c8->mUnk_08;
-    for (; v3 < a0->mUnk_3f4; v3++) {
-        v4->mUnk_1a = (a0->mUnk_41c >> 4) | (a0->mUnk_41e >> 4 << 5) | (a0->mUnk_420 >> 4 << 0xa);
+    mUnk_41e = data_0209be98[mUnk_3e0][1];
+    mUnk_420 = data_0209be98[mUnk_3e0][2];
+    v4 = mUnk_4c8->mUnk_08;
+    for (; v3 < mUnk_3f4; v3++) {
+        v4->mUnk_1a = (mUnk_41c >> 4) | (mUnk_41e >> 4 << 5) | (mUnk_420 >> 4 << 0xa);
         v4++;
     }
 }

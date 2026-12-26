@@ -6,7 +6,7 @@
 #include "ov002/code_02105db8.h"
 
 struct Unk02016538;
-struct Unk02018cb0Z;
+struct UnkStruct_0200ab40;
 struct Unk02062474;
 struct Unk020bd31c;
 struct Unkov004_022b32c4;
@@ -54,7 +54,7 @@ public:
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ Unk02018cb0Z *mUnk_2394[16];
+    /* 2394 */ UnkStruct_0200ab40 *mUnk_2394[16];
     /* 23d4 */ u8 pad_23d4[0x4];
     /* 23d8 */ s32 mUnk_23d8;
     /* 23dc */ s32 mUnk_23dc[7];

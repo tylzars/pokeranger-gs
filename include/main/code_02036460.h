@@ -9,17 +9,6 @@ struct Unk020291bcB;
 struct Unk020292c4B;
 struct Unk020292c4C;
 struct Unk02033348B;
-struct Unk020366d0Y;
-struct Unk020366d0Z;
-
-struct Unk020366d0Y {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x3f];
-};
-
-struct Unk020366d0Z {
-    /* 0 */ s32 pad_00[3];
-};
 
 class CEnvEffectSnowFilter : public CEnvEffectFilterBase {
 public:
@@ -52,13 +41,10 @@ public:
     /* 154 */ s32 mUnk_154[2];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
-    /* 164 */ struct Unk020292c4B *mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ struct Unk020292c4C *mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk020366d0Z mUnk_174;
-    /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk020366d0Y mUnk_18c[2];
+    /* 164 */ struct Unk020292c4B *mUnk_164[2];
+    /* 16c */ struct Unk020292c4C *mUnk_16c[2];
+    /* 174 */ struct Unk02030ad0B mUnk_174[2];
+    /* 18c */ struct Unk020305c4B mUnk_18c[2];
 };
 
 class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {
@@ -73,5 +59,5 @@ public:
     virtual void func_v19();
 
     /* 154 */ s32 mUnk_154;
-    /* 158 */ u8 pad_158[0xc];
+    /* 158 */ struct Unk02030ad0B mUnk_158;
 };

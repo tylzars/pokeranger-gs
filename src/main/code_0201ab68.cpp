@@ -215,15 +215,14 @@ UnkStruct_0201b0f0::UnkStruct_0201b0f0() {
 UnkStruct_0201b0f0::~UnkStruct_0201b0f0() {}
 
 void UnkStruct_0201b0f0::func_0201b154() {
-    struct Unk0201b19cY *a0 = (struct Unk0201b19cY *) this;
     s32 v1;
 
-    a0->mUnk_174 = -1;
-    a0->mUnk_178 = -1;
-    a0->mUnk_17c = -1;
+    mUnk_174 = -1;
+    mUnk_178 = -1;
+    mUnk_17c = -1;
     for (v1 = 0; v1 < 4; v1++) {
-        func_0200a894((struct Unk0200a910 *) &a0->mUnk_00[v1]);
-        a0->mUnk_160[v1] = 0;
+        func_0200a894((struct Unk0200a910 *) &mUnk_00[v1]);
+        mUnk_160[v1] = 0;
     }
 }
 

@@ -103,8 +103,8 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
         }
     }
     v8 = b1->mUnk_88;
-    mUnk_290 = v8;
-    mUnk_bc = v8;
+    mUnk_27c[0].mUnk_14 = v8;
+    mUnk_a8.mUnk_14 = v8;
     func_v5(b1->mUnk_64);
     mUnk_78 = 0;
     mUnk_3d8 = b1->mUnk_6a;

@@ -15,12 +15,6 @@
 #include "ov004/nvram_new_wifi_info.h"
 #include "ov004/code_02298b10.h"
 
-struct Unkov004_022f1998_4 {
-    /* 00 */ struct Unkov004_022980f4 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s8 mUnk_08;
-};
-
 s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2) {
     s32 v1;
 

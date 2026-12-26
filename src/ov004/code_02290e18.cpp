@@ -95,23 +95,3 @@ void StopSoundSeq(void) {
 void func_ov004_02290f9c(TaskEntry *task, void *arg) {
     NNS_SndMain();
 }
-
-struct Unkov004_02290fa8Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov004_02290fa8Y {
-    /* 00 */ s32 mUnk_00[5];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov004_02290fa8X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov004_02290fa8Y *mUnk_04;
-};
-
-struct Unkov004_022910a4Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 *mUnk_04;
-};

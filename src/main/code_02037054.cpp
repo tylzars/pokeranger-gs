@@ -318,7 +318,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     v5->mUnk_60 = a1->mUnk_8c;
                     v4->mUnk_00 = 1;
                     v4->mUnk_06 = 0;
-                    mUnk_290 = 0x3e;
+                    mUnk_27c[0].mUnk_14 = 0x3e;
                     v5->mUnk_41 = 5;
                     break;
                 default:
@@ -394,7 +394,7 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         func_020379e0_inline(v3, *(Unk020379e0P *) &v3->mUnk_38);
         func_02030fe4((struct Unk02030ad0 *) mUnk_104[0], (struct Unk02030fe4 *) v3->mUnk_48);
         func_02031054((struct Unk02030fe4 *) v3->mUnk_48, 0x10);
-        func_020305c4((struct Unk020305c4 *) mUnk_114[0], (struct Unk020305c4B *) v3->mUnk_58);
+        func_020305c4(mUnk_114[0], (struct Unk020305c4B *) v3->mUnk_58);
         func_0203068c((struct Unk020305c4B *) v3->mUnk_58, 0x100);
         v3->mUnk_58[0] = 1;
         func_02030ad0((struct Unk02030ad0 *) mUnk_104[0], &v3->mUnk_98, 0);
@@ -410,18 +410,6 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
 s32 CEnvEffMassEmitter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
-
-struct Unk02037b38B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-};
 
 struct Unk02037b38 {
     /* 000 */ u8 pad_00[0x27c];
@@ -443,8 +431,8 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     v1->mUnk_27c[0].mUnk_1c = 0;
     v1->mUnk_27c[0].mUnk_20 = a2->mUnk_14 | (a2->mUnk_15 << 5) | (a2->mUnk_16 << 0xa);
     if (mUnk_1c == 0) {
-        *(struct Unk02037b38B *) mUnk_a8 = *(struct Unk02037b38B *) &v1->mUnk_27c[0];
-        func_02029298((struct Unk02029298B *) mUnk_a8);
+        mUnk_a8 = v1->mUnk_27c[0];
+        func_02029298(&mUnk_a8);
     }
     ((struct Unk02037b38 *) this)->mUnk_330[a1].mUnk_00 = 0;
     v3 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x1c);

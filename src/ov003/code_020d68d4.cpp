@@ -261,7 +261,7 @@ s32 func_ov003_020d6da4(Unkov003_020d6da4W *w) {
                     func_0200ac1c((UnkStruct_0200ab40 *) a0->mUnk_2440[v3 + 4], 1, 0, a0->mUnk_2440[v3 + 4]->mUnk_70,
                                   0);
                     ((UnkStruct_02016094 *) a0->mUnk_08)
-                        ->func_02016f68(1, v3 + 0x27, (Unk02018cb0Z *) a0->mUnk_2440[v3 + 4], 0);
+                        ->func_02016f68(1, v3 + 0x27, (UnkStruct_0200ab40 *) a0->mUnk_2440[v3 + 4], 0);
                 }
             }
             a0->mUnk_24ac = 0;

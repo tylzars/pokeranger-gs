@@ -76,8 +76,8 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
                 }
                 func_02030e3c(&mUnk_1c4, 0);
                 if (mUnk_7c == 0x28 && d == 1) {
-                    if (mUnk_12c != mUnk_140) {
-                        mUnk_12c = mUnk_140;
+                    if (mUnk_12c != mUnk_134[3]) {
+                        mUnk_12c = mUnk_134[3];
                         func_020305c4(mUnk_12c, &mUnk_184);
                     }
                 }

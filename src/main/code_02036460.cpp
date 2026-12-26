@@ -43,34 +43,3 @@ s32 func_02037b38(...);
 s32 func_020374e8(...);
 
 s32 func_020374e8(...);
-
-struct A6ee8 {
-    u8 pad_00[0x80];
-};
-struct B6ee8 {
-    u8 pad_00[8];
-    s32 mUnk_08;
-    s32 mUnk_0c;
-    s32 mUnk_10;
-    s32 mUnk_14;
-    u8 pad_18[0x20];
-    s32 mUnk_38;
-    s32 mUnk_3c;
-    u8 pad_40[8];
-    u8 mUnk_48[0x1c];
-    s32 mUnk_64;
-    s32 mUnk_68;
-    u8 pad_6c[0x38];
-};
-struct V6ee8 {
-    s32 x;
-    s32 y;
-};
-struct C6ee8 {
-    u8 pad_00[0x41];
-    u8 mUnk_41;
-};
-struct S6ee8 {
-    void *v;
-};
-typedef void (S6ee8::*Pmf6ee8)(A6ee8 *, B6ee8 *);

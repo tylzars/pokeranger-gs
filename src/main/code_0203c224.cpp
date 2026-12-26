@@ -113,89 +113,64 @@ static inline void func_0203c2fc_inline(s32 a0, s32 a1, s32 a2) {
     G3_Translate(a0, a1, a2);
 }
 
-struct Unk0203c2fc {
-    /* 000 */ u8 pad_000[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_014[0x8];
-    /* 01c */ void *mUnk_1c;
-    /* 020 */ u8 pad_020[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ void *mUnk_28;
-    /* 02c */ void *mUnk_2c;
-    /* 030 */ u8 pad_030[0xc];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ u8 pad_044[0x1fc];
-    /* 240 */ s16 mUnk_240[5];
-    /* 24a */ s16 mUnk_24a[5];
-    /* 254 */ s32 mUnk_254[5];
-    /* 268 */ s32 mUnk_268[5];
-    /* 27c */ struct Unk02029298B mUnk_27c[5];
-    /* 330 */ struct Unk020293ecB mUnk_330[5];
-    /* 3bc */ u8 pad_3bc[0xc];
-    /* 3c8 */ struct Unk0203c2fcB *mUnk_3c8;
-    /* 3cc */ struct Unk0203c2fcB *mUnk_3cc;
-};
-
 static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
     G3_Scale(a0, a1, a2);
 }
 
 void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
-    struct Unk0203c2fc *a0 = (struct Unk0203c2fc *) this;
     IDrawableListener *v3 __attribute__((aligned(4)));
     struct Unk0203c2fcB *v1;
     s32 v2;
 
     v3 = a1;
-    if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
+    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v1 = a0->mUnk_3c8;
+        v1 = (struct Unk0203c2fcB *) mUnk_3c8;
         for (v2 = 0; v2 < 3; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                a0->mUnk_27c[0].mUnk_18 = v1->mUnk_48;
-                a0->mUnk_27c[0].mUnk_14 = v1->mUnk_08;
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_27c[0]);
-                MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
-                ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[0], 0);
+                mUnk_27c[0].mUnk_18 = v1->mUnk_48;
+                mUnk_27c[0].mUnk_14 = v1->mUnk_08;
+                func_020292c4(&mUnk_27c[0]);
+                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+                func_02029424(&mUnk_330[0], 0);
                 func_0203c2fc_inline(v1->mUnk_0c, v1->mUnk_10, 0);
                 {
-                    s32 p0 = a0->mUnk_254[0];
-                    s32 q = a0->mUnk_268[0];
-                    a0->mUnk_240[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_5c) >> 0xc;
-                    a0->mUnk_24a[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                    s32 p0 = mUnk_254[0];
+                    s32 q = mUnk_268[0];
+                    mUnk_240[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_5c) >> 0xc;
+                    mUnk_24a[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
                 }
-                func_0203c2fc_inline(-a0->mUnk_240[0], -a0->mUnk_24a[0], 0);
+                func_0203c2fc_inline(-mUnk_240[0], -mUnk_24a[0], 0);
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
-                MI_SendGXCommand(3, a0->mUnk_28, a0->mUnk_3c);
+                MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             }
             G3_PopMtx(1);
         }
-        v1 = a0->mUnk_3cc;
+        v1 = (struct Unk0203c2fcB *) mUnk_3cc;
         for (v2 = 0; v2 < 8; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                a0->mUnk_27c[1].mUnk_18 = v1->mUnk_48;
-                a0->mUnk_27c[1].mUnk_14 = v1->mUnk_08;
-                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B *) &a0->mUnk_27c[1]);
-                MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
-                ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[1], 1);
+                mUnk_27c[1].mUnk_18 = v1->mUnk_48;
+                mUnk_27c[1].mUnk_14 = v1->mUnk_08;
+                func_020292c4(&mUnk_27c[1]);
+                MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+                func_02029424(&mUnk_330[1], 1);
                 v1->mUnk_2c += v1->mUnk_24;
                 v1->mUnk_30 += v1->mUnk_28;
                 func_0203c2fc_inline(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);
                 {
-                    s32 p1 = a0->mUnk_254[1];
-                    s32 q = a0->mUnk_268[1];
-                    a0->mUnk_240[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_5c) >> 0xc;
-                    a0->mUnk_24a[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                    s32 p1 = mUnk_254[1];
+                    s32 q = mUnk_268[1];
+                    mUnk_240[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_5c) >> 0xc;
+                    mUnk_24a[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
                 }
-                func_0203c2fc_inline(-a0->mUnk_240[1], -a0->mUnk_24a[1], 0);
+                func_0203c2fc_inline(-mUnk_240[1], -mUnk_24a[1], 0);
                 G3_RotZ(v1->mUnk_1c, v1->mUnk_20);
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
-                MI_SendGXCommand(3, a0->mUnk_2c, a0->mUnk_40);
+                MI_SendGXCommand(3, mUnk_28[1], mUnk_3c[1]);
             }
             G3_PopMtx(1);
         }
