@@ -20,7 +20,7 @@ struct Unkov002_020f162cY;
 struct Unkov002_020f162cZ;
 struct Unkov002_020f19b0Z;
 
-class CFieldTargetObjectPokeSwitch : public CFieldTargetObject {
+class CFieldTargetObjectPokeSwitch : private CFieldTargetObject {
 public:
     CFieldTargetObjectPokeSwitch();
     virtual ~CFieldTargetObjectPokeSwitch();

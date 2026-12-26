@@ -20,7 +20,7 @@
 
 u8 data_ov002_02122e4c[20] = "sFallCrumbledFloor";
 
-static inline s32 func_ov002_020f162c_in(CFieldTargetObjectClumbleFloor *r, Unk020031ac *p) {
+static inline s32 func_ov002_020f162c_in(CFieldTargetObject *r, Unk020031ac *p) {
     s32 x0 = r->mUnk_840.mUnk_00;
     s32 x = p->mUnk_00;
     if (x >= x0 && x < x0 + r->mUnk_840.mUnk_08) {

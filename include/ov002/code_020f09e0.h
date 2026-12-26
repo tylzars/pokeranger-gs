@@ -7,7 +7,7 @@ struct Unkov002_020f0db4Z;
 struct Unkov002_020f0e54Z;
 struct Unkov002_020f0f04Z;
 
-class CFieldTargetObjectFallRock : public CFieldTargetObject {
+class CFieldTargetObjectFallRock : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallRock();
     virtual void func_v3();
@@ -56,7 +56,7 @@ public:
     virtual void func_v49(void *a1, s32 a2);
 };
 
-class CFieldTargetObjectClumbleFloor : public CFieldTargetObject {
+class CFieldTargetObjectClumbleFloor : private CFieldTargetObject {
 public:
     CFieldTargetObjectClumbleFloor();
     virtual ~CFieldTargetObjectClumbleFloor();
