@@ -1,0 +1,166 @@
+#include "unk_plain_types.h"
+#include "ov016/code_020d00c0_ov016.h"
+#include "code_02073038.h"
+#include "graphics_hardware_startup.h"
+#include "main/code_02000b98.h"
+#include "main/code_02009488.h"
+#include "main/code_020096fc.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0200da64.h"
+#include "main/code_0200e470.h"
+#include "main/code_0200df78.h"
+#include "main/code_02013b3c.h"
+#include "main/code_02016094.h"
+#include "main/code_0205ea50.h"
+#include "main/code_0205f6dc.h"
+#include "os_reset.h"
+#include "main/code_02022000.h"
+#include "gx_inlines.h"
+#include "types.h"
+#include "main/code_02009000.h"
+#include "main/code_0200191c.h"
+#include "main/code_02001de8.h"
+#include "main/code_020023ac.h"
+#include "main/code_0205b768.h"
+#include "main/code_0200910c.h"
+#include "main/code_020179ac.h"
+#include "main/code_02016d6c.h"
+#include "ov016/code_020d19b0_ov016.h"
+#include "main/code_0205f88c.h"
+#include "main/code_0205c000.h"
+#include "ov016/code_020d0ae0.h"
+#include "main/code_02006ae4.h"
+#include "main/code_02008470.h"
+#include "main/code_02060010.h"
+#include "ov016/code_020d0b0c.h"
+#include "main/code_0200148c.h"
+#include "main/code_02022580.h"
+#include "main/code_020228ec.h"
+#include "main/code_0202271c.h"
+#include "main/code_0205c43c.h"
+#include "code_020744a4.h"
+#include "code_02074f54.h"
+#include "main/code_0200b4c0.h"
+#include "main/code_0201d5ac.h"
+#include "main/code_0201d73c.h"
+#include "main/code_0203e6e4.h"
+#include "main/code_0204ccf0.h"
+#include "main/code_02056bc8.h"
+#include "ov002/code_020d2f50.h"
+#include "registers.h"
+#include "main/code_0205dd9c.h"
+#include "main/code_020218b4.h"
+#include "main/code_0201c47c.h"
+#include "main/code_02062d28.h"
+
+CFieldMenuSuspendScene::CFieldMenuSuspendScene() {
+    mUnk_2398.func_0205f6d4(&mUnk_10);
+}
+
+CFieldMenuSuspendScene::~CFieldMenuSuspendScene() {}
+
+void CFieldMenuSuspendScene::InitGraphics() {
+    data_020aa7a0.func_02009aa0();
+    GX_SetGraphicsMode(1, 0, 1);
+    data_020aa7a0.func_02009dd0(0xf);
+    data_020aa7a0.func_02009de4(0x40);
+    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBG(0x20);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    func_0205f6dc((s32) &mUnk_2398);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
+    G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
+    data_020aa7a0.func_02009db0();
+    func_020094f8(1, 1);
+}
+
+struct Unk020aa2d4_17 {
+    /* 000 */ s32 *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ u8 pad_10[0x50];
+    /* 060 */ struct Unk02002330 mUnk_60[4];
+    /* 240 */ u8 pad_240[0x2c];
+    /* 26c */ class CBinaryFileLoadManage mUnk_26c;
+};
+
+void CFieldMenuSuspendScene::LoadResource() {
+    s32 v1;
+
+    v1 = (*(Unk020aa2d4_17 **) &data_020aa2d4)->mUnk_08;
+    mUnk_24e0 = 0;
+    ((CBinaryFileLoadManage *) (*(Unk020aa2d4_17 **) &data_020aa2d4))
+        ->func_02002960(0, "FieldMenuSuspendScene.cpp", 0x79, __FUNCTION__);
+    data_020b4da4.Init(1, 0, 1);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
+    data_020b617c.func_02021c8c();
+    data_020aa7a0.func_02009db0();
+    ((UnkStruct_02016094 *) &mUnk_10)->func_0201620c(1, 0);
+    mUnk_2398.func_0205f88c();
+    data_020bd32c.func_0205e43c(0, 0);
+    func_020228ec((Unk020228ec *) (Unk020b6208 *) func_020227d8(), 0x41);
+    ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_17 **) &data_020aa2d4)))
+        ->func_02002960(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
+}
+
+void CFieldMenuSuspendScene::ReleaseResource() {
+    func_0201da34((s32) &data_020b4da4);
+    data_020aa770.func_02009094();
+    ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
+    func_02060010((u8 *) &mUnk_2398);
+}
+
+s32 CFieldMenuSuspendScene::func_v2() {
+    s32 v1;
+
+    mUnk_10.func_02017f4c(0x1000);
+    mUnk_2398.func_0206003c();
+    data_020b4da4.func_0201d5b4();
+    v1 = mUnk_24e0;
+    if (v1 == 0) {
+        if (data_020b61b0.func_02022664(0) == 0) {
+            mUnk_24e0 = 1;
+            return -2;
+        }
+    } else {
+        if (v1 == 1) {
+            if (func_02022800((u16 *) (Unk020b6208 *) func_020227d8()) != 0) {
+                return -2;
+            }
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
+            mUnk_24e0 = 2;
+            return -2;
+        }
+        if (v1 == 2 && data_020b61b0.func_02022664(0) == 0) {
+            data_020bd32c.func_0205c4b0(0, 8);
+            return 0x14;
+        }
+    }
+    return -2;
+}
+
+void CFieldMenuSuspendScene::func_v3() {
+    func_020182e8((u8 *) &mUnk_10);
+    data_020b4da4.func_0201dd18();
+}
+
+void CFieldMenuSuspendScene::func_v4() {}
+
+void CFieldMenuSuspendScene::func_v5() {
+    func_0201831c((s32) &mUnk_10);
+}
+
+void CFieldMenuSuspendScene::func_v7(s32 a1) {
+    func_02018320((Unk02018320 *) &mUnk_10);
+    data_020b4da4.func_0201d6b4();
+}

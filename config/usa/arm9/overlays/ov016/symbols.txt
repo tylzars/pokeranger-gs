@@ -20,25 +20,25 @@ _ZN22CFieldMenuSuspendScene7func_v3Ev kind:function(arm,size=0x1c) addr:0x020d1e
 _ZN22CFieldMenuSuspendScene7func_v4Ev kind:function(arm,size=0x4) addr:0x020d1eb0
 _ZN22CFieldMenuSuspendScene7func_v5Ev kind:function(arm,size=0x10) addr:0x020d1eb4
 _ZN22CFieldMenuSuspendScene7func_v7Ei kind:function(arm,size=0x1c) addr:0x020d1ec4
-data_ov016_020d1ee0 kind:data(any) addr:0x020d1ee0
-data_ov016_020d1f04 kind:data(any) addr:0x020d1f04
-data_ov016_020d1f28 kind:data(any) addr:0x020d1f28
-data_ov016_020d1f4c kind:data(any) addr:0x020d1f4c
-data_ov016_020d1f70 kind:data(any) addr:0x020d1f70
-data_ov016_020d1f94 kind:data(any) addr:0x020d1f94
-data_ov016_020d1fdc kind:data(any) addr:0x020d1fdc
-_ZTI15CFieldMenuScene kind:data(any) addr:0x020d2080
-data_ov016_020d208c kind:data(any) addr:0x020d208c
+@5201 kind:data(any) addr:0x020d1ee0 local
+@5083 kind:data(any) addr:0x020d1f04 local
+@5085 kind:data(any) addr:0x020d1f28 local
+@5087 kind:data(any) addr:0x020d1f4c local
+@5089 kind:data(any) addr:0x020d1f70 local
+@5199 kind:data(any) addr:0x020d1f94 local
+@5116 kind:data(any) addr:0x020d1fdc local
+_ZTI15CFieldMenuScene kind:data(any) addr:0x020d2080 weak
+__FUNCTION__$5030 kind:data(any) addr:0x020d208c local
 _ZTS15CFieldMenuScene kind:data(any) addr:0x020d209c weak
 _ZTV15CFieldMenuScene kind:data(any) addr:0x020d20b0
 data_ov016_020d20b8 kind:data(any) addr:0x020d20b8
 data_ov016_020d20bc kind:data(any) addr:0x020d20bc ambiguous
-data_ov016_020d20f0 kind:data(any) addr:0x020d20f0
+@5453 kind:data(any) addr:0x020d20f0 local
 data_ov016_020d20f8 kind:data(any) addr:0x020d20f8 ambiguous
 _ZTI22CFieldMenuSuspendScene kind:data(any) addr:0x020d2104 weak
-__FUNCTION__$5488 kind:data(any) addr:0x020d2110 local
+__FUNCTION__$5023 kind:data(any) addr:0x020d2110 local
 _ZTS22CFieldMenuSuspendScene kind:data(any) addr:0x020d2120 weak
 data_ov016_020d2134 kind:data(any) addr:0x020d2134 ambiguous
 _ZTV22CFieldMenuSuspendScene kind:data(any) addr:0x020d213c
 data_ov016_020d2144 kind:data(any) addr:0x020d2144
-@5979 kind:data(any) addr:0x020d217c local
+@5100 kind:data(any) addr:0x020d217c local
