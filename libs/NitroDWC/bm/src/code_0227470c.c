@@ -25,117 +25,71 @@ void WaitByLoop(u32 count);
 
 u8 data_ov004_022ef440[32];
 
-static inline BOOL NVRAMm_ExecuteCommand_inline(u32 a0, u16 a1, u8 *a2) {
-    u32 w;
-
-    w = a0 >> 16;
-    w &= 0xff;
-    w |= 0x02002300;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+static inline BOOL SendNvramReadCommand(u32 address, u32 size, u8 *buffer) {
+    if (PXI_SendWordByFifo(4, ((address >> 16) & 0xff) | 0x02002300, 0) < 0) {
         return FALSE;
     }
-    w = a0;
-    w &= 0xffff;
-    w |= 0x10000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x10000 | (u16) address, 0) < 0) {
         return FALSE;
     }
-    w = a1;
-    w >>= 16;
-    w |= 0x20000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x20000 | (size >> 16), 0) < 0) {
         return FALSE;
     }
-    w = a1;
-    w &= 0xffff;
-    w |= 0x30000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x30000 | (u16) size, 0) < 0) {
         return FALSE;
     }
-    w = (u32) a2;
-    w >>= 16;
-    w |= 0x40000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x40000 | ((u32) buffer >> 16), 0) < 0) {
         return FALSE;
     }
-    w = (u32) a2;
-    w &= 0xffff;
-    w |= 0x01050000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x01050000 | (u16) (u32) buffer, 0) < 0) {
         return FALSE;
     }
     return TRUE;
 }
 
-static inline BOOL NVRAMm_ExecuteCommand_inline2(u32 a0, u32 a1, const u8 *a2) {
-    u32 w;
-
-    w = a0 >> 16;
-    w &= 0xff;
-    w |= 0x02002500;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
-        return FALSE;
-    }
-    w = a0;
-    w &= 0xffff;
-    w |= 0x10000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
-        return FALSE;
-    }
-    w = a1;
-    w |= 0x20000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
-        return FALSE;
-    }
-    w = 0x30000;
-    w |= (u32) a2 >> 16;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
-        return FALSE;
-    }
-    w = (u32) a2;
-    w &= 0xffff;
-    w |= 0x01040000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+static inline BOOL SendNvramCommandWord(u32 word) {
+    if (PXI_SendWordByFifo(4, word, 0) < 0) {
         return FALSE;
     }
     return TRUE;
 }
 
-static inline BOOL NVRAMm_ExecuteCommand_inline3(u8 *a0) {
-    u32 w;
-
-    w = (u32) a0;
-    w >>= 24;
-    w |= 0x02002200;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+static inline BOOL SendNvramWriteCommand(u32 address, u32 size, const u8 *buffer) {
+    if (PXI_SendWordByFifo(4, ((address >> 16) & 0xff) | 0x02002500, 0) < 0) {
         return FALSE;
     }
-    w = (u32) a0;
-    w >>= 8;
-    w &= 0xffff;
-    w |= 0x10000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x10000 | (u16) address, 0) < 0) {
         return FALSE;
     }
-    w = (u32) a0;
-    w <<= 8;
-    w &= 0xff00;
-    w |= 0x01020000;
-    if (PXI_SendWordByFifo(4, w, 0) < 0) {
+    if (PXI_SendWordByFifo(4, 0x20000 | size, 0) < 0) {
+        return FALSE;
+    }
+    if (PXI_SendWordByFifo(4, 0x30000 | ((u32) buffer >> 16), 0) < 0) {
+        return FALSE;
+    }
+    if (PXI_SendWordByFifo(4, 0x01040000 | (u16) (u32) buffer, 0) < 0) {
         return FALSE;
     }
     return TRUE;
 }
 
-static inline u64 NVRAMm_ExecuteCommand_inline4(u64 a0) {
-    u64 v0;
-
-    v0 = 64;
-    v0 *= a0;
-    return v0 / 0x82ea;
+static inline BOOL SendNvramStatusCommand(u8 *buffer) {
+    if (PXI_SendWordByFifo(4, 0x02002200 | ((u32) buffer >> 24), 0) < 0) {
+        return FALSE;
+    }
+    if (PXI_SendWordByFifo(4, 0x10000 | (u16) ((u32) buffer >> 8), 0) < 0) {
+        return FALSE;
+    }
+    if (PXI_SendWordByFifo(4, 0x01020000 | (((u32) buffer << 8) & 0xff00), 0) < 0) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
-// non-matching: size
+#pragma push
+#pragma opt_arithtransformation off
+#pragma opt_loop_invariants off
+
 BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
     BOOL sending = FALSE;
     OSTick startTick;
@@ -209,6 +163,8 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
         }
     }
 }
+
+#pragma pop
 
 void WaitByLoop(u32 count);
 void DC_StoreRange(const void *addr, u32 size);
