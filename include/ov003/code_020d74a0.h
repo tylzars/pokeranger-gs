@@ -52,8 +52,8 @@ public:
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ void *mUnk_2394;
-    /* 2398 */ void *mUnk_2398;
+    /* 2394 */ struct Unk02009064 *mUnk_2394;
+    /* 2398 */ struct Unk02009064 *mUnk_2398;
     /* 239c */ s32 mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;
@@ -90,4 +90,3 @@ public:
     /* 2440 */ struct Unkov003_020d8ee0Y *mUnk_2440;
     /* 2444 */ Unk0200a910 mUnk_2444;
 };
-

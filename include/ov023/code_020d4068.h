@@ -91,7 +91,7 @@ struct Unkov023_020d4d58B {
 };
 
 struct Unkov023_020d5214 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ struct Unk02010668 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

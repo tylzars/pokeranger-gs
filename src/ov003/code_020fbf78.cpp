@@ -165,7 +165,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
             }
             break;
         case 1:
-            if (((Unk02009064 *) mUnk_08)->func_0200937c() != 0 && ((Unk02009064 *) mUnk_0c)->func_0200937c() != 0) {
+            if (mUnk_08->func_0200937c() != 0 && mUnk_0c->func_0200937c() != 0) {
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }

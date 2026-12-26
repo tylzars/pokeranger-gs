@@ -97,8 +97,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
     v1 = mUnk_239c;
     switch (v1) {
         case 0:
-            if (((Unk02009064 *) mUnk_2394)->func_0200937c() != 0 &&
-                ((Unk02009064 *) mUnk_2398)->func_0200937c() != 0) {
+            if (mUnk_2394->func_0200937c() != 0 && mUnk_2398->func_0200937c() != 0) {
                 mUnk_2438 = data_ov003_0211e224;
                 v3 = 0;
                 for (;;) {

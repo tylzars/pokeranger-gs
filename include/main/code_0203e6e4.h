@@ -603,7 +603,7 @@ public:
     void func_ov026_020de358();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ struct Unk02009064 *mUnk_08;
+    /* 08 */ class UnkStruct_020aa770 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;

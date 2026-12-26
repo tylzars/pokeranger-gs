@@ -30,7 +30,7 @@ public:
 };
 
 struct UnkStruct_020d4d3c {
-    /* 00 */ s32 *mUnk_00;
+    /* 00 */ struct Unk02010668 *mUnk_00;
     /* 04 */ u8 pad_04[0x8];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x18];

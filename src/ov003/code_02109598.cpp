@@ -126,7 +126,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
             }
             break;
         case 2:
-            if (((Unk02009064 *) mUnk_04)->func_0200937c() != 0) {
+            if (mUnk_04->func_0200937c() != 0) {
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }

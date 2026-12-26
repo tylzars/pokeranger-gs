@@ -41,8 +41,8 @@ public:
     virtual void func_v3();
     virtual void func_v4(class CCaptureContext *a1);
 
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
+    /* 08 */ struct Unk02009064 *mUnk_08;
+    /* 0c */ struct Unk02009064 *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s16 mUnk_14;
     /* 16 */ u8 mUnk_16;

@@ -31,7 +31,7 @@ public:
     virtual void func_v5(class CSkyContext *a1);
     s32 func_ov003_02109744(CSkyContext *a1, s32 a2, s32 a3, s32 a4);
 
-    /* 04 */ void *mUnk_04;
+    /* 04 */ struct Unk02009064 *mUnk_04;
     /* 08 */ struct Unkov003_020fb8a8C *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

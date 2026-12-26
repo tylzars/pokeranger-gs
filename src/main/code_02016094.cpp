@@ -1171,15 +1171,15 @@ s32 UnkStruct_02016094::func_02017d3c() {
 
 static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
     u32 v3;
-    s32 v4;
+    class CMenu *v4;
     u32 v6;
     u32 v8;
 
     if (v1->mUnk_fdc) {
         for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
-            v4 = (s32) v1->mUnk_fdc[v3];
+            v4 = v1->mUnk_fdc[v3];
             if (v4 != 0) {
-                delete (CMenu *) v4;
+                delete v4;
                 v1->mUnk_fdc[v3] = 0;
             }
         }

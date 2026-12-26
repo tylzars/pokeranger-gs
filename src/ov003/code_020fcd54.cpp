@@ -40,7 +40,7 @@
 
 struct Unkov003_020fd260_2 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ struct Unkov003_020f8eacT *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct CG2DCell *mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -268,7 +268,7 @@ void func_ov003_020fd36c(Unkov003_020fd260_2 *a0) {
     if (v1 >= 0xa) {
         a0->mUnk_20 = a0->mUnk_18;
         a0->mUnk_24 = a0->mUnk_1c;
-        ((Unkov003_020f8eacT *) a0->mUnk_04)->func_ov003_020f92a4(a0->mUnk_08, a0->mUnk_2c);
+        a0->mUnk_04->func_ov003_020f92a4(a0->mUnk_08, a0->mUnk_2c);
         func_ov003_020fd494((Unkov003_020fd260 *) a0, 2);
         return;
     }
