@@ -3,7 +3,6 @@
 
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
 
 void FreeCommandBuffer(LoadCommand *command) {
     u32 enabled;

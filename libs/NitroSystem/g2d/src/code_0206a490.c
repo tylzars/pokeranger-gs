@@ -1,7 +1,5 @@
 #include "code_0206a490.h"
 
-s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
-
 s32 NNS_G2dResetAnimCtrlState(struct NNSG2dAnimController *animCtrl) {
     if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
         animCtrl->mPCurrent = animCtrl->mPAnimSequence->mPAnmFrameArray + animCtrl->mPAnimSequence->mLoopStartFrameIdx;

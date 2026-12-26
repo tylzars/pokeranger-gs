@@ -4,13 +4,7 @@
 OSMutex sSndMutex;
 
 BOOL sSndInitialized;
-void SND_CommandInit(void);
 void OS_InitMutex(OSMutex *mutex);
-void SND_AlarmInit(void);
-void SND_PushCommand(SNDCommand *command);
-SNDCommand *SND_AllocCommand(u32 flags);
-u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
-u32 SNDi_IncAlarmId(u32 alarmNo);
 
 // Sets the pitch of the tracks in trackBitMask (a 2-byte value at offset 0xc).
 void SND_SetTrackPitch(int playerNo, u32 trackBitMask, int pitch) {

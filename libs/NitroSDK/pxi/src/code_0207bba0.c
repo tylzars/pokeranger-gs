@@ -67,12 +67,7 @@ FSResult (*const fsi_default_command[9])(FSFile *) = {
     FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
     FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (FSResult(*)(FSFile *)) FSi_CloseFileCommand};
 
-FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-void FS_InitFile(FSFile *file);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_SleepThread(OSThreadQueue *queue);
 
 // Compares two names for len characters, ignoring case; returns the difference of the first pair that differs.
 int FSi_StrNICmp(const u8 *str1, const u8 *str2, u32 len) {

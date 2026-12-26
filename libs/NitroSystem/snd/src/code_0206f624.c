@@ -14,8 +14,6 @@
 #include "code_020776b4.h"
 #include "code_02077ebc.h"
 
-void *GetStrmPlayerInfo(s32 a0);
-
 BOOL SetupStrmPlayers(NNSSndHeap *v1) {
     s32 i;
     s32 j;
@@ -69,9 +67,6 @@ void StartPreparedStrm(NNSSndStrmPlayer **v1) {
     }
 }
 
-BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, s32 offsetMs);
-void StartPreparedStrm(NNSSndStrmPlayer **handle);
-
 BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs) {
     if (!PrepareStrm(handle, playerNo, priority, strmNo, offsetMs)) {
         return FALSE;
@@ -79,8 +74,6 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
     StartPreparedStrm(handle);
     return TRUE;
 }
-
-void StopStrmPlayer(NNSSndStrmPlayer *v1, s32 a1);
 
 void StopStrmHandle(NNSSndStrmPlayer **v1, s32 a1) {
     if (GetStrmPlayPositionMs_inline(v1)) {
@@ -190,18 +183,8 @@ void FreePlayer(NNSSndStrmPlayer *player) {
 }
 
 BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
-void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);
-void FreePlayer(NNSSndStrmPlayer *player);
-void FreeChannel(NNSSndStrmPlayer *a);
-void NNS_SndStrmStop(NNSSndStrm *stream);
-void OS_UnlockMutex(OSMutex *mutex);
-void OS_LockMutex(OSMutex *mutex);
 void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
-NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **v1, s32 v2, s32 v3);
-void SetStrmSourceFuncs(NNSSndStrmPlayer *a0, s32 a1);
-void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5);
 void NNSi_SndFaderInit(NNSSndFader *fader);
-void SetStrmChannelPan(NNSSndStrm *stream, s32 index, u32 value);
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,
                NNSSndStrmCallback callback, void *callbackArg);
 

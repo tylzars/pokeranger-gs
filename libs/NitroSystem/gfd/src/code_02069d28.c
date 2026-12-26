@@ -3,8 +3,6 @@
 #include "types.h"
 #include "code_02069d70.h"
 
-void NNS_G2dUnpackNAN(AnimBank *v1);
-
 s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
     NNSG2dBinaryBlockHeader *block;
 

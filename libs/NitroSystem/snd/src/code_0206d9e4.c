@@ -11,8 +11,6 @@
 s32 data_020c4ff4[2];
 struct CaptureMessageQueue data_020c4ffc;
 struct CaptureWork data_020c503c;
-void NNS_SndUnlockChannel(u32 channels);
-void NNS_SndFreeAlarm(s32 alarm);
 
 void NNSi_SndCaptureInit(void) {
     data_020c4ff4[0] = 0;

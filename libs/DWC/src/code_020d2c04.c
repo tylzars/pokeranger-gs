@@ -5,7 +5,6 @@ struct SessionProfile;
 
 void func_ov027_020d37cc(void);
 s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov027_020d1638(void);
 void func_ov027_020d1530(struct SessionProfile *a0);
 void func_ov027_020d2a08(void (*a0)(void), s32 a1);
 void func_ov027_020d110c(void);

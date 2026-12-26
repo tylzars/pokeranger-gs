@@ -5,8 +5,6 @@
 #include "code_0206e728.h"
 #include "code_0206e734.h"
 
-s32 NNS_SndHeapClear(NNSSndHeap *a0);
-
 s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1) {
     NNSSndHeapDisposeCallback v4;
     NNSSndHeapSection *v3;

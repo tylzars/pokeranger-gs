@@ -14,7 +14,6 @@ void WcmWmReset(void);
 s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2);
 s32 func_ov004_022ab17c(s32 a0, s32 a1);
 s32 func_ov004_022ab1a8(s32 a0);
-s32 WM_Finish(void);
 
 void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;

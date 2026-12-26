@@ -10,8 +10,6 @@
 #include "print_memory_multibyte_write.h"
 #include "locale_data.h"
 
-u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
-
 void ConvertNewlinesNop(u8 *buffer, u32 *length);
 
 u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {

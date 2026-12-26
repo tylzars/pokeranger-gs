@@ -3,7 +3,6 @@
 
 extern struct BeaconDownloadControl data_ov027_020eac80;
 void func_ov027_020d00c0(s32 a0);
-s32 func_ov027_020d0648(void);
 void func_ov027_020d0140(s32 a0);
 s32 func_ov027_020d0770(void);
 

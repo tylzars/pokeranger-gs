@@ -1,15 +1,12 @@
 #include "code_020d1f44.h"
 
 void func_02001124(void *a0);
-void func_ov027_020d29b4(void);
 s32 func_ov027_020d4b68(s32 a0, u8 *a1, s32 a2);
 s32 func_ov027_020d5118(void);
 void func_ov027_020d1edc(s32 a0);
-void func_ov027_020d2974(s32 a0);
 struct PlayerProfile *func_ov027_020d1484(s32 a0);
 s32 func_ov027_020d503c(s32 a0);
 s32 func_ov027_020d52f0(void);
-void func_ov027_020d11fc(void);
 
 void func_ov027_020d1f44(void (*a0)(void), s32 a1) {
     data_ov027_020eaca0->mUpdateFunc = a0;

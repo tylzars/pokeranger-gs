@@ -9,7 +9,6 @@ s32 SOCLi_GetReadBufferOccpiedSize(SOCLSocket *socket);
 extern u32 SOCLiRequestedIP;
 u32 SOCLiDhcpState;
 u32 OS_GetProcMode(void);
-u32 CPS_Resolve(const char *name);
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();

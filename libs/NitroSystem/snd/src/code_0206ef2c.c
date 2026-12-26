@@ -3,7 +3,6 @@
 void SND_InvalidateSeqData(const void *start, const void *end);
 OSIntrMode OS_DisableInterrupts(void);
 void NNS_SndArcSetFileAddress(u32 fileId, void *address);
-NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void *NNS_SndArcGetFileAddress(u32 fileId);
 

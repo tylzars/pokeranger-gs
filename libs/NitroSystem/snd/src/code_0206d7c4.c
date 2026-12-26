@@ -1,7 +1,6 @@
 #include "code_0206d7c4.h"
 
 extern NNSFndList sStrmList;
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 void NNS_SndFreeAlarm(s32 alarm);
 u32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);

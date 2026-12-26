@@ -1,11 +1,7 @@
 #include "code_020d215c.h"
 #include "code_02079d64.h"
 
-s32 func_ov027_020d2844(struct RingBuffer *a0);
-void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3);
 s32 func_ov027_020d0ea0(s32 a0);
-void func_ov027_020d2878(struct RingBuffer *a0);
-s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
 
 struct SendItem *func_ov027_020d2124(struct SendQueue *a0) {
     s32 i;

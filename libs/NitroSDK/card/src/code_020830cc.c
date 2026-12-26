@@ -31,17 +31,9 @@ u32 gCardThreadStack[0x100];
 CardCommandArg gRequestBlock __attribute__((aligned(32)));
 void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void DC_FlushRange(const void *addr, u32 size);
-void OS_WakeupThreadDirect(OSThread *thread);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-void CARDi_TaskThread(void *arg);
-void CARDi_OnFifoRecv(int tag, u32 data, BOOL err);
 void MIi_CpuClearFast(u32 data, void *dest, u32 size);
-void CARD_Enable(u32 a0);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-void OS_Terminate(void);
-void OS_WakeupThread(OSThreadQueue *queue);
 
 void CARDi_UnlockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;

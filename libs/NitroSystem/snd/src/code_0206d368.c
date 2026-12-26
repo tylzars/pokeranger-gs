@@ -3,7 +3,6 @@
 
 void InsertPrioList(NNSSndSeqPlayer *seq);
 void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 void NNS_SndHeapDestroy(NNSSndHeap *heap);
 extern NNSSndPlayer sPlayer[32];
 

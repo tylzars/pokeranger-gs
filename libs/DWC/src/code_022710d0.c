@@ -19,14 +19,6 @@
 
 char *strstr(const char *a0, const char *a1);
 void *memmove(void *dst, const void *src, u32 count);
-s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
-u32 InitHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
-void FreeHttpBuffer(struct Http *a0, struct HttpBuffer *a1);
-void FreeHttpLabelValues(struct Http *a0, struct DWCHttpLabelValue *a1, s32 a2);
-s32 CPS_TcpConnect(void);
-void CPS_SocConsume(u32 length);
-void CPS_TcpShutdown(void);
-s32 CPS_SocWrite(const void *a0, s32 a1);
 void SetAuthorityTable(CPSCaInfo **a0, s32 a1);
 void CPS_SetSsl(s32 a0);
 extern struct CPSCaInfo data_ov004_022b09cc;
@@ -49,12 +41,7 @@ struct CPSCaInfo *gCaInfoTable[12] = {
 };
 void CPS_TcpClose(void);
 u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2);
-void CPS_SocFlush(void);
-const u8 *CPS_SocRead(s32 *a0);
-s32 CPS_SocGetLength(void);
-u32 CPS_Resolve(const char *name);
 s32 gHttpIgnoreCa;
-s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
 
 s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
     void *(*v1)(char *, s32) = a1->mAlloc;
@@ -376,8 +363,6 @@ s32 DWC_Http_Add_HeaderItem(struct Http *http, const char *name, const char *val
     return 0;
 }
 
-
-
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize) {
     s32 encodedLength;
     struct HttpBuffer *sendBuffer = &http->mSendBuffer;
@@ -439,9 +424,7 @@ u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2) {
 extern struct NetcheckGlobals data_ov004_022ef388;
 void DWCi_Netcheck_Thread(void *a0);
 void DWC_Auth_Abort(void);
-void DWC_Http_Abort(struct Http *a0);
 void DWC_Auth_Destroy(void);
-void ReleaseHttp(struct Http *a0);
 
 s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3);
 s32 strcmp(const char *a0, const char *a1);

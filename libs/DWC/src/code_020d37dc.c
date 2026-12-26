@@ -12,24 +12,16 @@ s32 func_ov027_020d5f50(void);
 u32 func_ov027_020d14e8(u16 a0);
 s32 func_ov027_020d5344(u16 a0);
 s32 func_ov027_020d2cac(void);
-s32 func_ov027_020d2844(struct RingBuffer *a0);
-void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3);
-void func_ov027_020d2878(struct RingBuffer *a0);
-s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
 void func_ov027_020d2014(void);
 void func_ov027_020d4ef4(void);
-s32 func_ov027_020d3660(void);
 void func_ov027_020d1ce0(u16 a0);
 void func_ov027_020d5654(void);
 void func_ov027_020d4f64(void);
-void func_ov027_020d29e0(void);
-void func_ov027_020d370c(void);
 s32 func_ov027_020d1da4(void);
 s32 func_ov027_020d1e48(void);
 void func_02001124(void *a0);
 void func_ov027_020d5524(void);
 s32 func_ov027_020d18cc(void);
-void func_ov027_020d269c(struct SendQueue *a0);
 void func_ov027_020d11a0(void);
 
 s32 func_ov027_020d37dc(void) {

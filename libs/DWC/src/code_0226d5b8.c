@@ -51,9 +51,6 @@ u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
 }
 
 void DWCi_AC_SetError(u32 error);
-u32 WCM_GetPhase(void);
-s32 WCM_TerminateAsync(void);
-s32 WCM_EndSearchAsync(void);
 void DWC_Netcheck_Destroy(void);
 void DWC_Netcheck_Abort(void);
 BOOL CleanupSocketApi(void);

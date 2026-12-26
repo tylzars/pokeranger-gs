@@ -1,11 +1,5 @@
 #include "code_020687f4.h"
 
-NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
-NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
-                                       NNSiFndExpHeapMBlockHead *prev);
-NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
-NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature);
-
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
     NNSiFndExpHeapMBlockHead *c;
     NNSiFndExpHeapMBlockHead *d;

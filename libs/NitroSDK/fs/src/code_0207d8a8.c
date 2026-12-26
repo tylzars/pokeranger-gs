@@ -3,14 +3,10 @@
 
 FSResult FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len);
 FSArchive fsi_arc_rom;
-FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
                     FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func);
-BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);
-void FS_InitArchive(FSArchive *archive);
 void CARD_Init(void);
 FSResult FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void FS_SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 FSResult FSi_EmptyArchiveProc(FSFile *file, FSCommandType command);
 char gRomArchiveLabel[] = "rom";

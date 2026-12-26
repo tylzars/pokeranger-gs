@@ -2,12 +2,9 @@
 #include "code_0206cb98.h"
 
 extern NNSFndList sFreeList;
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 void ShutdownPlayer(NNSSndSeqPlayer *seq);
 void SND_StopSeq(int playerNo);
 void SND_SetPlayerVolume(int playerNo, int volume);
-void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
 void NNSi_SndFaderInit(NNSSndFader *fader);
 void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps);
 s32 NNS_SndHeapClear(NNSSndHeap *a0);

@@ -61,9 +61,6 @@ char *func_ov004_0226fc88(void) {
 
 struct DwcAuthGlobals data_ov004_022ef364;
 
-void ReleaseHttp(struct Http *a0);
-void DWC_Http_Abort(struct Http *a0);
-void DWCi_Auth_Thread(void *a0);
 s32 DWCi_Auth_Start(s32 a0);
 
 s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
@@ -203,10 +200,7 @@ s32 DWCi_Auth_Start(s32 a0) {
     return 0;
 }
 
-s32 DWCi_Auth_FillResult(void);
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
-s32 DWC_Http_ParseResult(struct Http *a0, s32 a1);
-void DWCi_Auth_SetError(s32 a0);
 s32 DWCi_Auth_Start(s32 a0);
 void ReleaseHttp(struct Http *a0);
 
@@ -338,12 +332,7 @@ s32 ParseAuthHttpResult(void) {
     return 18;
 }
 
-s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
 extern s32 data_ov004_022ef38c;
-s32 ParseServerDate(char *a0);
-s32 DWC_Http_GetBase64DecodedResult(struct Http *a0, const char *a1, char *a2, u32 a3);
-char *DWC_Http_GetResult(struct Http *a0, const char *a1);
-s32 DWC_Http_GetRawResult(struct Http *a0, const char *a1, char *a2, s32 a3);
 
 s32 DWCi_Auth_FillResult(void) {
     char *s = NULL;

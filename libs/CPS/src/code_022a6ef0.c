@@ -8,9 +8,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
-u8 *CPSi_TcpReadRaw(u32 *length, CPSSoc *socket);
 void ParseOfferMessageWithThreeByteValues(struct HttpsState *a0, u8 *a1);
-void CPSi_SocConsumeRaw(u32 length, CPSSoc *socket);
 void rcv_client_key_exchange(struct HttpsState *a0, u8 *a1);
 void CheckMessageDigestsAndSetState(struct HttpsState *a0, u8 *a1);
 void ParseOfferMessage(struct HttpsState *a0, u8 *a1);

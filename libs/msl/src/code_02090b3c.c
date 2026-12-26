@@ -174,7 +174,6 @@ u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSourc
     return result;
 }
 
-
 int ScanStringSourceOp(void *context, int character, int operation);
 u32 ScanInt32(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
               int *negative, int *overflow);
@@ -347,9 +346,6 @@ void RoundUpDigits(DecDigits *record, int digitCount) {
         *last-- = zero;
     }
 }
-
-void RoundUpDigits(DecDigits *a0, int a1);
-int GetRoundDirection(const DecDigits *d, int n);
 
 // Rounds the digit string to n digits (n must be below the current length).
 void RoundDigits(DecDigits *d, int n) {
@@ -574,9 +570,6 @@ void SetDigitsPow2(DecDigits *d, int n) {
     }
 }
 
-double scalbn(double x, int n);
-double frexp(double value, int *exponentOut);
-
 // Fills out with the decimal digits of value.
 void DoubleToDigits(DecDigits *out, double value) {
     char sign = DoubleSignBit(value) != 0;
@@ -611,9 +604,6 @@ void DoubleToDigits(DecDigits *out, double value) {
     MultiplyDigits(out, &iv, &powerOfTwo);
     out->sign = sign;
 }
-
-void DoubleToDigits(DecDigits *out, double value);
-void RoundDigits(DecDigits *d, int n);
 
 // Converts a double to digits as asked by the format: rounded to form->ndigits, then as ASCII characters.
 void DoubleToAsciiDigits(const DecForm *form, double x, DecDigits *d) {

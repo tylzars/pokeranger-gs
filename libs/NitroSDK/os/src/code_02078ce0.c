@@ -3,9 +3,6 @@
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 struct VAlarmState sVAlarmState;
-void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
-OSTick OS_GetTick(void);
-void OSi_SetTimer(OSAlarm *alarm);
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 

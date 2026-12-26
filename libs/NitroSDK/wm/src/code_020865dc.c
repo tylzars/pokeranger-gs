@@ -84,8 +84,6 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
     return 0;
 }
 
-int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg);
-
 // Ends data sharing and removes the port callback; returns 3 when dsInfo is not running data sharing.
 int WM_EndDataSharing(WMDataSharing *dsInfo) {
     if (dsInfo == 0) {
@@ -100,7 +98,6 @@ int WM_EndDataSharing(WMDataSharing *dsInfo) {
     return 0;
 }
 
-void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed);
 int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
                          u16 prio);
 
@@ -208,11 +205,6 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
     return res;
 }
 
-void WmDataSharingReceiveCallback_Parent(WMInd *m);
-void WmDataSharingReceiveCallback_Child(WMInd *m);
-u16 WM_GetAID(void);
-WMArm9Buf *GetSystemWork(void);
-
 // Send result callback of the data sharing sends: records the sequence number on success and the retry or error state
 // otherwise.
 void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
@@ -249,11 +241,6 @@ void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
     share->mUnk_81c = 5;
 }
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
-OSIntrMode OS_DisableInterrupts(void);
-asm void MIi_CpuClear16(u16 data, void *dest, u32 size);
-u8 *WmGetSharedDataAddress(WMDataSharing *dsInfo, u32 aidBitmap, u8 *receiveBuf, u32 aid);
 u16 WM_GetAID(void);
 void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed);
 
@@ -446,9 +433,6 @@ u8 *WM_GetSharedDataAddress(WMDataSharing *dsInfo, WMDataSet *receiveData, u32 a
     }
     return WmGetSharedDataAddress(dsInfo, a, receiveData->mUnk_04, aid);
 }
-
-int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 dataLength, BOOL doubleMode);
-u32 CountSetBits(u32 value);
 
 // Returns the data of station aid in receiveBuf: the data of the stations in aidBitmap that come before it are skipped.
 u8 *WmGetSharedDataAddress(WMDataSharing *dsInfo, u32 aidBitmap, u8 *receiveBuf, u32 aid) {

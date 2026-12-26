@@ -479,16 +479,9 @@ char *FormatFloat(double x, char *end, FmtSpec spec) {
     return p;
 }
 
-void *memcpy(void *dst, const void *s, size_t count);
 u32 FwriteBody(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 size_t strlen(const char *string);
-size_t wcstombs(char *dst, const wchar_t *src, size_t count);
-char *FormatHexFloat(double x, char *end, FmtSpec spec);
-const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out);
 char *FormatInt(int val, char *end, FmtSpec spec);
-char *FormatLongLong(long long val, char *end, FmtSpec spec);
-char *FormatFloat(double x, char *end, FmtSpec spec);
-void *memchr(const void *source, s32 value, u32 total);
 char *strchr(const char *s, int c);
 
 /* format engine: hands each piece of output to cb(arg, text, length) and returns the total length, -1 on failure */

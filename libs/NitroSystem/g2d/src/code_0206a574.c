@@ -11,9 +11,6 @@
 #include "code_0206a700.h"
 #include "code_0206aa64.h"
 
-void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *a0);
-void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *a0);
-
 void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
     MIi_CpuClear16(0, &ctrl->mScaleX, 0x18);
     ctrl->mScaleX = 0x1000;
@@ -71,9 +68,6 @@ void NNS_G2dSetCellAnimationSequence(struct NNSG2dCellAnimation *cellAnim, NNSG2
     NNS_G2dBindAnimCtrl(&cellAnim->mAnimCtrl, animSeq);
     ApplyCurrentAnimResult_(cellAnim);
 }
-
-void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0);
-s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
 
 void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *cellAnim, s32 frames) {
     if (NNS_G2dTickAnimCtrl(&cellAnim->mAnimCtrl, frames) != 0) {

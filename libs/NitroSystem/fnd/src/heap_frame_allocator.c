@@ -1,7 +1,5 @@
 #include "heap_frame_allocator.h"
 
-NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag);
-
 // Frees everything taken from the front of the heap and drops the recorded states.
 void FreeHead(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapHead *frmHeap;

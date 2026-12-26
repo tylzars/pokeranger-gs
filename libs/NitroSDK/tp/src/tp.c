@@ -6,8 +6,6 @@ TPWork gTouchPanelState;
 int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
 void PXI_Init(void);
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
-BOOL PXI_IsCallbackReady(int fifotag, int proc);
 void OS_Terminate(void);
 
 // Handles a word from the other processor: stores automatic samples, finishes requests and reports errors.

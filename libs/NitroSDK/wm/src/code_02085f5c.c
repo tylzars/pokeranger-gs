@@ -2,8 +2,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 
-WMArm9Buf *GetSystemWork(void);
-
 s32 WM_DisconnectChildren(WirelessMessageCallback a0, s32 a1) {
     WMArm9Buf *v1;
     s32 v2;

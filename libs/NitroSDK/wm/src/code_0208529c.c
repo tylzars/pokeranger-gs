@@ -40,9 +40,6 @@ WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
 }
 
 void OS_GetMacAddress(void *macAddress);
-void DC_InvalidateRange(void *addr, u32 size);
-s32 WMi_CheckInitialized(void);
-WMArm9Buf *GetSystemWork(void);
 
 u16 WM_GetAllowedChannel(void) {
     if (WMi_CheckInitialized() != 0) {

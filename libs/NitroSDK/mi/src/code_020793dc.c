@@ -6,7 +6,6 @@ OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 void MIi_DmaSetParams(u32 n, u32 src, u32 dst, u32 cnt);
 void OSi_EnterDmaCallback(int dmaNo, void (*callback)(void *), void *arg);
-void MIi_CheckDma0SourceAddress(u32 dmaNo, u32 src, u32 size, u32 dir);
 void MIi_DmaSetParams_noInt(u32 n, u32 src, u32 dst, u32 cnt);
 void MIi_DmaSetParams_wait(u32 n, u32 src, u32 dst, u32 cnt);
 void MIi_DmaSetParams_wait_noInt(u32 n, u32 src, u32 dst, u32 cnt);

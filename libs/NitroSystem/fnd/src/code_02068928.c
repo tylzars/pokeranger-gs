@@ -1,7 +1,5 @@
 #include "code_02068928.h"
 
-void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
-NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region);
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);

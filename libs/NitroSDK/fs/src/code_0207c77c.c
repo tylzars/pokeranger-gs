@@ -14,15 +14,7 @@
 FSArchive *arc_list;
 FileCommandData current_dir_pos;
 
-u32 FSi_GetPackedName(const u8 *name, int nameLen);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-OSIntrMode OS_DisableInterrupts(void);
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
-void OS_SleepThread(OSThreadQueue *queue);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
-void OS_WakeupThread(OSThreadQueue *queue);
-void FS_InitFile(FSFile *file);
 
 // Cancels flagged commands, then starts the first queued command and returns it; returns 0 when a suspend is requested
 // or done, or when the command's own thread waits for it (that thread is woken instead). With nothing to run it stops
@@ -266,13 +258,9 @@ void FS_ReleaseArchiveName(FSArchive *a0) {
     OS_RestoreInterrupts(v1);
 }
 
-u32 FS_SuspendArchive(FSArchive *a0);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-u32 FS_ResumeArchive(FSArchive *a0);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
-FSResult FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
-FSResult FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 
 BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
                     FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func) {
@@ -416,15 +404,9 @@ u32 FS_ResumeArchive(FSArchive *archive) {
     return result;
 }
 
-BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
-BOOL FS_WaitAsync(FSFile *file);
-FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
-
 void FSi_InitRom(u32 dmaNo);
-void FSi_ExecuteAsyncCommand(FSFile *file);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-FSFile *FSi_NextCommand(FSArchive *archive);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
 void OS_WakeupThread(OSThreadQueue *queue);
 

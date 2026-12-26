@@ -1,16 +1,11 @@
 #include "code_0207d19c.h"
 
-BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
 BOOL FS_WaitAsync(FSFile *file);
-FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 extern FileCommandData current_dir_pos;
 int is_init;
 void FSi_InitRom(u32 dmaNo);
-void FSi_ExecuteAsyncCommand(FSFile *file);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-FSFile *FSi_NextCommand(FSArchive *archive);
-void FSi_ReleaseCommand(FSFile *file, FSResult result);
 void OS_WakeupThread(OSThreadQueue *queue);
 
 // Initializes the file system once.

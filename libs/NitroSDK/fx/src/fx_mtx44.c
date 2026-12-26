@@ -3,8 +3,6 @@
 #include "code_0207233c.h"
 #include "code_020724c8.h"
 
-s32 FX_Div(s32 numer, s32 denom);
-
 void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx) {
     fx32 cot;
     fx64 val;

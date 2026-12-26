@@ -2,7 +2,6 @@
 
 s8 DWCi_AC_GetStealthChannel(s32 index);
 u8 DWCi_AC_MakeSearchList(u32 type);
-u32 SearchAround2ndLap(ACWORK *work);
 void DWCi_AC_SetError(u32 error);
 s32 WCM_EndSearchAsync(void);
 void DWCi_AC_SearchReStart(u32 phase);

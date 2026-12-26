@@ -1,10 +1,6 @@
 #include "code_020d2510.h"
 #include "code_02079d64.h"
 
-s32 func_ov027_020d22c0(struct SendItem *a0, struct PacketCursor *a1, struct RingBuffer *a2,
-                        s32 a3);
-s32 func_ov027_020d2198(struct SendItem **a0);
-
 struct SendItem *func_ov027_020d24e0(struct SendQueue *a0) {
     if (a0->mUnfinishedItem != 0) {
         return a0->mUnfinishedItem;

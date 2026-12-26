@@ -50,15 +50,8 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
     return 1;
 }
 
-s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
-void FS_ClearOverlayImage(FSOverlayInfo *info);
-void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-u32 FS_CloseFile(FSFile *file);
-BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *a0);
-void FS_InitFile(FSFile *file);
 extern FSArchive fsi_arc_rom;
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     FSFile d;

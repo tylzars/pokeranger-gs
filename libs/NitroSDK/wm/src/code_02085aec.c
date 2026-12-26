@@ -1,8 +1,6 @@
 #include "code_02085aec.h"
 #include "code_020846d0.h"
 
-int WMi_CheckStateEx(int paramNum, ...);
-
 // Ends the parent (command 9). Needs state 7.
 int WM_EndParent(WirelessMessageCallback callback) {
     int result = WMi_CheckStateEx(1, 7);

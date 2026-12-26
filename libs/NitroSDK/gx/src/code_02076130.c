@@ -119,9 +119,6 @@ s32 GX_BeginLoadTexPltt(void) {
     return base;
 }
 
-s32 GX_ResetBankForClearImage(void);
-void GX_SetBankForTexPltt(s32 a0);
-
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
     u32 dest = data_020c64dc->mTexturePaletteLoadBase + offset;
 

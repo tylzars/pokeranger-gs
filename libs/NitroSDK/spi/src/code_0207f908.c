@@ -344,8 +344,6 @@ u32 PM_ForceToPowerOff(void) {
 
 s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) func_0207f928};
 
-int func_0207fd4c(u32 cmd, u32 data, u16 *res);
-
 int PMi_WriteRegister(u32 v) {
     if (!PM_GetLCDPower()) {
         return 0;
@@ -369,21 +367,14 @@ int PM_GetBackLight(u32 *top, u32 *bottom) {
     return ret;
 }
 
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-
 // Sends one word on tag 8, retrying until the FIFO accepts it.
 void PMi_SendPxiData(u32 data) {
     while (PXI_SendWordByFifo(8, data, 0) != 0) {
     }
 }
 
-int PMi_WriteRegister(u32 v);
 int PMi_SetLED(u32 status);
 int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg);
-int PM_SetBackLight(u32 target, u32 sw);
-void OS_Halt(void);
-int PMi_SendSleepStart(u32 trigger, u32 keyIntrData);
-int PM_GetBackLight(u32 *top, u32 *bottom);
 
 // Runs the pre-sleep callbacks, switches both backlights and the screens off, asks the other processor to sleep (wake
 // triggers trigger, key data logic | keyPattern), halts, then restores the screens and runs the post-sleep callbacks.

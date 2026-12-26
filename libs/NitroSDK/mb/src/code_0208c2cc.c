@@ -117,7 +117,6 @@ void CTRDGi_SendtoPxi(u32 data) {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OS_SetDPermissionsForProtectionRegion(u32 clear, u32 set);
-int CTRDG_IsOptionCartridge(void);
 
 void CTRDG_Enable(u32 v) {
     u32 e = OS_DisableInterrupts();

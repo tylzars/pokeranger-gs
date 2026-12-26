@@ -20,16 +20,9 @@
 WCMWork *gWcmWork;
 
 void WcmSetPhase(u32 phase);
-s32 WM_Finish(void);
-void WcmWmcbCommon(struct WirelessMessage *a0);
 WMStatus *WMi_GetStatusAddress(void);
-void WcmWmcbEndDCF(struct WirelessMessage *callback);
-void WcmWmcbScanEx(WMStartScanExCallback *callback);
-void WcmEditScanExParam(const void *bssid, const u8 *essid, u32 option);
 void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *));
-void WcmWmcbIndication(struct WirelessMessage *callback);
 s32 WM_Enable(WirelessMessageCallback callback);
-void WCMi_InitCpsif(void);
 void WcmInitOption(void);
 u32 OS_IsAlarmAvailable(void);
 

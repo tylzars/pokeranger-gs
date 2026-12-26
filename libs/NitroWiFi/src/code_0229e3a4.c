@@ -11,7 +11,6 @@
 #include "socket_runtime.h"
 
 u32 OS_GetProcMode(void);
-s32 CPS_TcpConnect(void);
 
 s32 SOCLi_BindCallBack(SOCLiCommandPacket *packet) {
     SOCLSocket *sockObj;

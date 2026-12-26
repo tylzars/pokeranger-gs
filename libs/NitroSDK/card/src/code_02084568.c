@@ -6,7 +6,6 @@ int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 void WaitByLoop(u32 count);
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void CARDi_PulledOutCallback(int tag, u32 data, BOOL err);
 void OS_SpinWait(u32 n);
 void MI_StopDma(u32 dmaNo);
 void OS_Terminate(void);

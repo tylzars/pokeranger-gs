@@ -86,8 +86,6 @@ s32 func_02069360(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, VramRange 
     return v2;
 }
 
-void AddVramBlockSize(s32 a0, s32 a1, s32 *a2);
-
 void SumVramBlockSizes(NNSiGfdLnkVramBlock *head, u32 szByte) {
     s32 total;
 

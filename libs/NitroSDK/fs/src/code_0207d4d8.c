@@ -3,9 +3,6 @@
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
-u32 FSi_ExecuteSyncCommand(FSFile *file);
-BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
-BOOL FS_ConvertPathToFileID(FSFileID *fileID, const char *path);
 
 BOOL FS_OpenFileFast(FSFile *file, FSFileID fileID) {
     FSArchive *arc = fileID.mArc;

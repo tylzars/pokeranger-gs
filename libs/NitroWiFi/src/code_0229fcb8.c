@@ -13,7 +13,6 @@ SOCLSocketParam SOCLSocketParamTCP = {
 SOCLSocketParam SOCLSocketParamUDP = {
     SOCKET_MODE_DATAGRAM_RECEIVE, 1, 0x5c0, 1, 0, 0, 0, 0, 0x800, {0x800, 0xc, 0x20}, {0, 0, 0},
 };
-s32 SOCL_CreateSocket(SOCLSocketParam *param);
 SOCLSocket **SOCLi_SocketGetNextPtr(SOCLSocket **head, SOCLSocket *node);
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket) {

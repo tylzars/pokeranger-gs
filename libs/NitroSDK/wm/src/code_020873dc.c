@@ -1,8 +1,6 @@
 #include "code_020873dc.h"
 #include "code_020846d0.h"
 
-WMArm9Buf *GetSystemWork(void);
-
 s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e) {
     MeasureChannelRequest m;
     s32 r;

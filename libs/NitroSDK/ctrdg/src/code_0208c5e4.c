@@ -100,7 +100,6 @@ void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err) {
     OS_Terminate();
 }
 
-void CTRDGi_SendtoPxi(u32 data);
 void OS_Terminate(void);
 
 void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err) {

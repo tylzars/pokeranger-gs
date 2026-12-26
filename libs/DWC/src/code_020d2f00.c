@@ -8,8 +8,6 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1);
 s32 func_ov027_020d2cac(void);
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d503c(s32 a0);
-void func_ov027_020d26c0(struct RingBuffer *a0, u8 *a1, s32 a2);
-void func_ov027_020d2664(struct SendQueue *a0);
 u32 func_ov027_020d14e8(u16 a0);
 
 void func_ov027_020d2f00(void) {

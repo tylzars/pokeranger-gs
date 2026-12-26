@@ -7,19 +7,14 @@
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d6778(void);
 s32 func_ov027_020d2cac(void);
-void func_ov027_020d3794(s32 a0);
 s32 func_ov027_020d4c34(s32 a0, u8 *a1, s32 a2);
 s32 func_ov027_020d37dc(void);
 s32 func_ov027_020d1d88(void);
 s32 func_ov027_020d5eec(void);
 s32 func_ov027_020d5f50(void);
 u32 func_ov027_020d14e8(u16 a0);
-s32 func_ov027_020d2818(struct RingBuffer *a0);
-void func_ov027_020d2878(struct RingBuffer *a0);
-s32 func_ov027_020d2788(struct RingBuffer *a0);
 s32 func_ov027_020d0f30(s32 a0);
 s32 func_ov027_020d0ea0(s32 a0);
-s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3);
 
 void func_ov027_020d4d18(s32 a0, s32 a1, s32 a2, void *a3, struct RecvCommand *a4) {

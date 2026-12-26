@@ -14,7 +14,6 @@
 #include "code_0207a7c0.h"
 #include "code_0206cd3c.h"
 
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 extern NNSSndPlayer sPlayer[32];
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);

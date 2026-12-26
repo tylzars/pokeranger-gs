@@ -7,8 +7,6 @@
 #include "linked_vram_block_pool.h"
 #include "code_02069494.h"
 
-void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1);
-
 void SumTexVramBlockSizes(void) {
     SumVramBlockSizes(gTexVramManager.mMgrNrm, gTexVramManager.mSzByte);
     if (gTexVramManager.mSzByteFor4x4 == 0) {
@@ -20,8 +18,6 @@ void SumTexVramBlockSizes(void) {
 s32 NNS_GfdGetLnkTexVramManagerWorkSize(s32 numMemBlk) {
     return numMemBlk << 4;
 }
-
-void NNS_GfdResetLnkTexVramState(void);
 
 void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagementWork, u32 szByteManagementWork,
                                   int useAsDefault) {

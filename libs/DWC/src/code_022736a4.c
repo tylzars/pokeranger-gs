@@ -19,15 +19,8 @@
 
 struct SvcLocWork *gSvcLocWork;
 
-void ReleaseHttp(struct Http *a0);
-void DWCi_SetError(s32 a0, s32 a1);
 s32 ParseSvcLocResponse(void);
-s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *a0);
-s32 DWC_Http_Add_PostBase64Item(struct Http *a0, char *a1, const void *a2, s32 a3);
-s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1);
 s32 strcmp(const char *a0, const char *a1);
-s32 DWC_Http_FinishHeader(struct Http *a0);
-void DWC_Http_StartThread(struct Http *a0, s32 a1);
 extern struct DWCHttpParam gAuthHttpParam;
 extern struct ServerTime gHasServerTime;
 char data_ov004_022b0894[4] = "Jan";

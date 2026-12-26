@@ -34,10 +34,8 @@ u8 DWCi_AC_Start(void) {
 }
 
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config);
-void DWCi_AC_SetError(u32 error);
 void *DWCi_AC_GetMemPtr(u32 name);
 s32 ConnectTestRetry(void);
-u32 WCM_GetPhase(void);
 s32 ConnectTestEnd(const ACWORK *work);
 u32 GetIPAddress(ACWORK *work);
 u32 ConnectTestCreate(void);

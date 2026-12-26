@@ -179,7 +179,6 @@ s32 SendHttpsBytesInChunks(const u8 *firstBytes, u32 firstLength, const u8 *seco
     return sentCount;
 }
 
-s32 AppendDigestAndXorSentRecordWithKeyStream(HttpsState *a0, u8 *a1);
 s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 
 void CPSi_SslShutdown(CPSSoc *connection) {

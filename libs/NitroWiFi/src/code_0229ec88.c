@@ -13,7 +13,6 @@
 #include "code_02076f40.h"
 #include "code_0229f740.h"
 
-s32 SOCLi_WriteBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 a3, u32 a4, s32 a5);
 s32 OS_TryLockMutex(OSMutex *a0);
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 
@@ -56,7 +55,6 @@ s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32
     return result;
 }
 
-s32 SOCLi_ExecWriteCommand(SOCLSocket *a0, u8 *a1, s32 a2, s32 a3, u16 a4, u32 a5, s32 a6);
 s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4);
 
 s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort, u32 peerAddr, s32 isBlocking) {

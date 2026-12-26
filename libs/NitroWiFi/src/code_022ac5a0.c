@@ -13,8 +13,6 @@
 #include "code_022aaf18.h"
 #include "code_022ac924.h"
 
-BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight);
-
 WCMCpsifWork gWcmCpsifWork;
 
 void WCMi_InitCpsif(void) {
@@ -38,9 +36,6 @@ void WCMi_CpsifRecvCallback(struct WMDcfRecvBuf *recv) {
     }
     callback(recv->mSrcAdrs, recv->mDestAdrs, recv->mData, recv->mLength);
 }
-
-void WcmCpsifUnlockMutexInIRQ(OSMutex *a0);
-BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0);
 
 void WCMi_CpsifSendNullPacket(void) {
     WCMWork *work;

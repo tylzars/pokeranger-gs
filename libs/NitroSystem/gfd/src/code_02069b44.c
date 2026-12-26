@@ -8,8 +8,6 @@
 #include "code_02069548.h"
 #include "code_02069494.h"
 
-void SumVramBlockSizes(NNSiGfdLnkVramBlock *a0, u32 a1);
-
 void SumPlttVramBlockSizes(void) {
     SumVramBlockSizes(gPlttVramManager.mMgr, gPlttVramManager.mSzByte);
 }
@@ -17,10 +15,6 @@ void SumPlttVramBlockSizes(void) {
 s32 NNS_GfdGetLnkPlttVramManagerWorkSize(s32 numMemBlk) {
     return numMemBlk << 4;
 }
-
-s32 NNSi_GfdAllocLnkVramAligned(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
-                                u32 size, u32 alignment);
-void NNS_GfdResetLnkPlttVramState(void);
 
 void NNS_GfdInitLnkPlttVramManager(u32 szByte, void *pManagementWork, u32 szByteManagementWork, int useAsDefault) {
     gPlttVramManager.mSzByte = szByte;

@@ -390,7 +390,6 @@ s32 CheckTransformedBytesHoldPaddedDigest(HttpsState *httpsState, CPSCaInfo *aut
 }
 
 s32 CheckTransformedBytesHoldPaddedDigest(struct HttpsState *a0, struct CPSCaInfo *a1);
-CPSCaInfo *FindAuthorityByName(HttpsState *a0, const char *a1);
 
 s32 ComputeParsedItemCheckFlags(HttpsState *httpsState) {
     s32 prefixIndex;

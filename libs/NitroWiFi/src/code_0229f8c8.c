@@ -6,7 +6,6 @@
 #include "tcp_ip_stack.h"
 #include "wifi_stack_bridge.h"
 
-u32 CPS_Resolve(const char *name);
 s32 CPS_CalmDown(void);
 s32 SOCL_Close(SOCLSocket *a0);
 SOCLSocket *SOCLiUDPSendSocket;

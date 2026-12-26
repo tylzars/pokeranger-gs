@@ -1,18 +1,8 @@
 #include "code_0206e820.h"
 #include "code_0206ec74.h"
 
-NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
-SNDWaveArc *LoadWaveArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-void *NNS_SndArcGetFileAddress(u32 fileId);
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
-SNDBankData *LoadBank(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
 BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
-NNSSndSeqArc *LoadSeqArc(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
-NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
-NNSSndSeqData *LoadSeq(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
-NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo);
 
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap) {
     NNSSndArcGroupInfo *info;

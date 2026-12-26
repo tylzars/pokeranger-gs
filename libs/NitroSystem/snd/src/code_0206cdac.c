@@ -4,8 +4,6 @@
 NNSFndList sPrioList;
 
 NNSFndList sFreeList;
-void NNS_FndInitList(NNSFndList *list, u16 offset);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
 NNSSndPlayer sPlayer[32];
 NNSSndSeqPlayer sSeqPlayer[16];
 

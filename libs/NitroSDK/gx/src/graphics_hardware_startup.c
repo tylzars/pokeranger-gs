@@ -345,8 +345,6 @@ void GX_SetBankForARM7(s32 arm7) {
     GX_VRAMCNT_SetLCDC_(gVramBankMasks.mLcdc);
 }
 
-void GX_VRAMCNT_SetLCDC_(u32 lcdc);
-
 void GX_SetBankForLCDC(u32 lcdc) {
     gVramBankMasks.mLcdc |= lcdc;
     GX_VRAMCNT_SetLCDC_(lcdc);

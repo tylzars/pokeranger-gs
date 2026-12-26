@@ -2,8 +2,6 @@
 
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 void FreeCommandBuffer(LoadCommand *command);
 
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player) {

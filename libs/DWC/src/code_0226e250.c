@@ -5,8 +5,6 @@
 #include "code_0226ddf8.h"
 #include "code_0226e680.h"
 
-void ScanStart(const u8 *bssid, const u8 *essid, s32 channel, u32 mode);
-
 u32 SearchDifferChannel(ACWORK *work) {
     if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 || work->mFindList[work->mSearchListNo].mUnk_03_7 == 1) {
         work->mFindList[work->mSearchListNo].mUnk_03_7 = 1;

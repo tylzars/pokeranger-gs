@@ -9,8 +9,6 @@ void RelocateExtendedCellBlock(struct NNSG2dUserExCellBlock *a0) {
     RelocateOffsetTable(&a0->mCellAttrBank);
 }
 
-void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);
-
 s32 UnpackCellBankFile(void *file, NNSG2dCellDataBank **bank) {
     NNSG2dBinaryBlockHeader *block;
 

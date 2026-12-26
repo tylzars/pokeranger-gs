@@ -7,7 +7,6 @@ void PXI_Init(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(int fifotag, int proc);
 void WaitByLoop(u32 count);
-void OS_WaitIrq(BOOL clear, OSIrqMask irqFlags);
 
 void OS_WaitVBlankIntr(void) {
     WaitByLoop(1);

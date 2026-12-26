@@ -1,6 +1,5 @@
 #include "code_020d0c84.h"
 
-void CryptRc4Bytes(void *a0, u8 *a1, u32 a2, u8 *a3);
 void _Z16InitRc4ByteStateP12Rc4ByteStatePhj(struct Rc4ByteState *a0, u8 *a1, u32 a2);
 extern struct BeaconDownloadControl data_ov027_020eac80;
 

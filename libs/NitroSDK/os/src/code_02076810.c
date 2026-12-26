@@ -2,7 +2,6 @@
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 extern OSThreadQueue OSi_IrqThreadQueue;
-void OSi_IrqCallback(int index);
 
 void OSi_IrqDma2(void) {
     OSi_IrqCallback(2);

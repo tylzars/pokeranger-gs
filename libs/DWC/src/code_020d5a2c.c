@@ -2,9 +2,6 @@
 #include "code_020861fc.h"
 #include "code_020d56fc.h"
 
-s32 func_ov027_020d5740(s32 a0);
-s32 func_ov027_020d5758(s32 a0);
-
 s32 func_ov027_020d5a2c(void) {
     struct WirelessHelperWork *v1;
     s32 v2;

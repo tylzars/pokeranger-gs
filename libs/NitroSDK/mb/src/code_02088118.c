@@ -99,7 +99,6 @@ void MBi_ReloadCache(DataRangeLoadJob *a0) {
 }
 
 extern u32 gNextSendBlockSetMask;
-s32 MBi_CommParentSendDLFileInfo(void);
 
 s32 MBi_CommParentSendBlock(void) {
     ParentMessage m;

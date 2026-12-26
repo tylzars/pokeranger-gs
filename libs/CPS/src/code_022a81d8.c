@@ -109,7 +109,6 @@ void CPSi_md5_block(CPSMd5Ctx *context, const u8 *block) {
 }
 
 u8 gMd5PaddingBytes[64] = {0x80};
-void CPSi_md5_block(CPSMd5Ctx *a0, const u8 *a1);
 
 void CPSi_md5_init(CPSMd5Ctx *context) {
     MI_CpuFill8(context, 0, sizeof(CPSMd5Ctx));

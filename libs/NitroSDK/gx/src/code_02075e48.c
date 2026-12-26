@@ -5,10 +5,6 @@
 #include "code_02075988.h"
 extern struct GXExtPlttLoadState gSubBgExtPaletteLoadBankMask;
 
-s32 GX_ResetBankForOBJExtPltt(void);
-void GX_SetBankForBGExtPltt(s32 a0);
-s32 GX_ResetBankForBGExtPltt(void);
-
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     u32 dest = gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBase + offset -
                gSubBgExtPaletteLoadBankMask.mBgExtPaletteLoadBaseOffset;

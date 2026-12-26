@@ -2,9 +2,6 @@
 #include "code_02083370.h"
 #include "code_020830cc.h"
 
-void CARDi_UnlockResource(u32 id, u32 target);
-void CARDi_LockResource(u32 id, u32 target);
-
 // Returns 1 when no transfer is running.
 int CARDi_TryWaitAsync(void) {
     return (gAccessState.mFlag & ACCESS_FLAG_BUSY) == 0;

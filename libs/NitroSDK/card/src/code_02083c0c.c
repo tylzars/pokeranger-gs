@@ -4,14 +4,10 @@
 #include "code_02083370.h"
 #include "code_020830cc.h"
 
-s32 CARDi_GetRomAccessor(void);
-void CARD_InitPulledOutCallback(void);
 u8 gRomBaseOffset[0x20];
-void CARDi_InitCommon(void);
 void MI_StopDma(u32 dmaNo);
 void CARDi_SetTask(void (*task)(CARDiCommon *));
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-void CARD_CheckEnabled(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
 CARDRomStat gRomReadState __attribute__((aligned(32)));

@@ -1,7 +1,5 @@
 #include "code_0206abb0.h"
 
-u32 GetGlyphIndex(FontCodeMap *pMap, u32 code);
-
 u32 NNS_G2dFontFindGlyphIndex(NNSG2dFont *pFont, u32 code) {
     FontCodeMap *charMap;
 

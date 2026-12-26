@@ -5,8 +5,6 @@
 
 s32 func_ov027_020d5a2c(void);
 s32 func_ov027_020d5f04(void);
-s32 func_ov027_020d5758(s32 a0);
-s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d2cac(void);
 
 void func_ov027_020d5894(struct WirelessMessage *a0) {

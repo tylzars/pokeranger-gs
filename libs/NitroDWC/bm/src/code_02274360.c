@@ -11,7 +11,6 @@
 #include "code_022744ac.h"
 
 extern u8 gPackedWiFiInfo[14];
-u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *a0);
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work) {
     s32 i;
@@ -42,8 +41,6 @@ s32 ReadNvramEntriesOffset(struct NvramPages *pages) {
     data_ov004_022ef41c.mAddress = (*(u16 *) pages << 3) - 0x400;
     return 1;
 }
-
-BOOL readNvram(u32 address, u32 size, void *buf);
 
 BOOL ReadNvramEntries(void *buffer) {
     return readNvram(data_ov004_022ef41c.mAddress, 0x400, buffer) != FALSE;

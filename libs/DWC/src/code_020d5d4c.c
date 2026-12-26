@@ -6,8 +6,6 @@
 #include "main/code_02067948.h"
 #include "code_020d56fc.h"
 
-s32 func_ov027_020d5740(s32 a0);
-s32 func_ov027_020d5758(s32 a0);
 s32 func_ov027_020d6068(s32 a0);
 s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {
     struct WirelessHelperWork *v1;

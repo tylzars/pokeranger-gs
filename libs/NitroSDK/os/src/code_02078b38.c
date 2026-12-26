@@ -3,8 +3,6 @@
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OS_Terminate(void);
-OSTick OS_GetTick(void);
-void OSi_SetTimer(OSAlarm *alarm);
 
 // Clears the handler and the tag of the alarm.
 void OS_CreateAlarm(OSAlarm *alarm) {

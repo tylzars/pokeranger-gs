@@ -576,9 +576,7 @@ void reg_arpcache(u8 *a0, u32 a1, u32 a2) {
     }
 }
 
-BOOL is_multicast(u32 address);
 u8 *arprequest(u32 address);
-u32 get_targetip(u32 a0);
 u8 *inq_arpcache(u32 address);
 
 void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 addressTo, u16 type) {
@@ -976,9 +974,6 @@ BOOL valid_IP(int sourceAddress, int destAddress) {
     return FALSE;
 }
 
-void process_icmp_reply(IpHeader *v1, IcmpHeader *v2, u32 v3);
-void reply_icmp(IpHeader *v1, IcmpHeader *v2, u32 v3);
-
 void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
     if (calc_checksum(icmp, length) == 0xffff) {
         if (valid_IP(((u16) ((ipHeader->mSourceAddressHigh >> 8) | (ipHeader->mSourceAddressHigh << 8)) << 16) |
@@ -997,7 +992,6 @@ void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length) {
     }
 }
 
-void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
 u32 get_targetip(u32 a0);
 void send_arprequest(u32 address);
 u8 *inq_arpcache(u32 address);
@@ -1186,12 +1180,6 @@ BOOL find_specific_socket(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) 
     }
     return FALSE;
 }
-
-BOOL find_specific_socket(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length);
-void dt_syn_listen(IpHeader *a0, TcpHeader *a1, CPSSoc *a2);
-BOOL valid_IP(int sourceAddress, int destAddress);
-void OS_YieldThread(void);
-CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 
 void dt_syn(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
     CPSSoc *socket;
@@ -1390,7 +1378,6 @@ void dt_fin(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
 }
 
 void OS_YieldThread(void);
-CPSSoc *find_socket(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 
 void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
     CPSSoc *socket;
@@ -1405,10 +1392,6 @@ void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {
         }
     }
 }
-
-void dt_fin(IpHeader *v1, TcpHeader *v2, u32 v3);
-void dt_synack(IpHeader *v1, TcpHeader *v2, u32 v3);
-void dt_ack(IpHeader *v1, TcpHeader *v2, u32 v3);
 
 void dispatch_tcp(IpHeader *ipHeader, TcpHeader *tcpHeader, s32 length) {
     if (check_tcpudpsum(tcpHeader, length, ipHeader, 6) != FALSE) {
@@ -1830,8 +1813,6 @@ s32 CPS_TcpConnect(void) {
     return 1;
 }
 
-void tcp_send_ack(void *socket, u16 urgent);
-void tcp_send_finack(void *socket, u16 urgent);
 void OS_YieldThread(void);
 
 void CPSi_TcpShutdownRaw(CPSSoc *socket) {
@@ -2205,11 +2186,7 @@ void set_fixed_ip(void) {
     }
 }
 
-BOOL dhcp_discover_server(void);
 s32 dhcp_request_server(u32 *a0, s32 a1);
-void CPS_SocRegister(void *socket);
-void CPS_SocUnRegister(void);
-void OS_WakeupThreadDirect(struct OSThread *thread);
 
 void scavenger(void) {
     u32 v1;
@@ -2573,10 +2550,7 @@ s32 dhcp_analyze_response(u32 a0, s32 a1) {
     return state;
 }
 
-void CPS_SocRelease(void);
 s32 dhcp_analyze_response(u32 queryId, s32 retry);
-void CPS_SocUse(void);
-void CPS_SocDatagramMode(void);
 
 BOOL dhcp_discover_server(void) {
     u32 queryId;

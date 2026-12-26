@@ -3,7 +3,6 @@
 #include "code_02078944.h"
 #include "code_02078b38.h"
 
-void OSi_CountUpTick(void);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 
@@ -33,7 +32,6 @@ u32 OS_IsTickAvailable(void) {
 }
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-void OSi_SetTimerReserved(u32 timerNum);
 void OSi_EnterTimerCallback(int timerNo, void (*callback)(void *), void *arg);
 asm void AlarmTimerEntry(void *arg);
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);

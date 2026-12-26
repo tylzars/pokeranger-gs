@@ -6,7 +6,6 @@
 
 s32 OS_Terminate();
 s32 WM_StartScan();
-s32 func_ov027_020d05b0(void);
 
 #pragma push
 #pragma optimization_level 2

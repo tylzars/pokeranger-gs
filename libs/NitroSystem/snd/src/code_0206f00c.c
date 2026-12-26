@@ -3,32 +3,19 @@
 
 void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
 void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume);
-void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBankData *bank);
 void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
-void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
-NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
 void NNS_SndPlayerSetSeqNo(NNSSndHandle *a0, s32 a1);
-NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, NNSSndSeqData **pData);
 NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
-NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
-void *NNS_SndArcGetFileAddress(u32 fileId);
-NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
-void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
-NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
-void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 NNSSndArc *NNS_SndArcGetCurrent(void);
 void SND_GetFirstInstDataPos(SNDInstPos *pos);
 u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
-s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3);
 void DC_StoreRange(const void *addr, u32 size);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
 void SND_InvalidateWaveData(const void *start, const void *end);
-void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
 void SND_DestroyWaveArc(SNDWaveArc *waveArc);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {

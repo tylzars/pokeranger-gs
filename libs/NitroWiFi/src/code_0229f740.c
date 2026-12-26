@@ -8,7 +8,6 @@
 extern struct SOCLSocket *SOCLiUDPSendSocket;
 s32 SOCL_Close(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;
-s32 SOCLi_CleanupCommandPacketQueue(void);
 void CPS_Cleanup(void);
 s32 SOCL_CalmDown(void);
 void SOCLi_CleanupSocket(SOCLSocket *a0);

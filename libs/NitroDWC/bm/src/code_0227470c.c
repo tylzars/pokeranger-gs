@@ -168,7 +168,6 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp) {
 #pragma pop
 
 void WaitByLoop(u32 count);
-void DC_StoreRange(const void *addr, u32 size);
 
 BOOL readNvram(u32 address, u32 size, void *buf) {
     u32 tag; // also holds the command state after the wait

@@ -56,7 +56,6 @@ void NNSi_SndPlayerMain(void) {
     }
 }
 
-void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
 extern NNSSndPlayer sPlayer[32];
 
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority) {

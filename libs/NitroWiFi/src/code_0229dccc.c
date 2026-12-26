@@ -33,8 +33,6 @@ void SendSocketCommandPacketInCtrlPipe(SOCLSocket *socket, SOCLiCommandPacket *p
     SOCLi_SendCommandPacket(GetSocketCtrlPipe(socket), packet);
 }
 
-s32 SOCLi_SendCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
-
 s32 SOCLi_ExecCommandPacket(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet) {
     s32 result;
     OSMessage reply;

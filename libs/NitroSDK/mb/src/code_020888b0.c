@@ -20,8 +20,6 @@
 #include "code_0208bdc4.h"
 #include "multiboot_file_register.h"
 
-asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-
 const u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
 const MBSegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
 
@@ -172,7 +170,6 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
     return r;
 }
 
-asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
 void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, int fillFlag) {
@@ -201,7 +198,6 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
 }
 
 u8 gNextSeqNoFixed;
-s32 MBi_IsTaskAvailable(void);
 
 s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
     u8 v1 = 0xff;
