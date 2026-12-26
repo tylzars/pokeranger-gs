@@ -264,7 +264,7 @@ void Unk0200b91c::func_0200badc() {
     DC_StoreRange(this, 0x400);
 }
 
-s32 Unk0200baf8::func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3) {
+s32 Unk0200b91c::func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3) {
     a1->mUnk_02 = a2;
     a1->mUnk_03 = a3;
     a1->mUnk_00 = 0x80 - mUnk_410 - a2;
@@ -282,12 +282,12 @@ void Unk0200b91c::func_0200bb40() {
 struct Unk0200b91c data_020aa7d4[2];
 
 void CTextureBase::func_0200bb78(struct Unk0200bbbcY *a1, s32 a2) {
-    struct Unk020a2368 *v1;
+    u8 *v1;
 
     if (a1) {
         mUnk_04 = a1->mUnk_04;
         mUnk_10 = (int) (a1->mUnk_14);
-        v1 = (Unk020a2368 *) (a1->mUnk_10);
+        v1 = (u8 *) (a1->mUnk_10);
     } else {
         v1 = 0;
         mUnk_04 = (int) v1;

@@ -181,26 +181,16 @@ struct Unk020020a4_7 {
     /* 3c */ struct Unkov003_02113da0_7 mUnk_3c;
 };
 
-struct Unk02012e2c_3 {
-    /* 00 */ Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ struct Unk020020a4_7 mUnk_1c;
-};
-
 s32 func_02064640(struct Unk020031ac *a0) {
     s32 v1;
-    struct Unk02012e2c_3 *v2;
+    CTutorialObject *v2;
     struct Unk020031ac sp0;
 
     v1 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
-    v2 = (Unk02012e2c_3 *) (data_020c15a8.mUnk_14);
+    v2 = data_020c15a8.mUnk_14;
     sp0.mUnk_04 = v1;
-    v2->mUnk_00->mUnk_28(v2, &sp0);
+    v2->func_v10(&sp0);
     return 0;
 }
 

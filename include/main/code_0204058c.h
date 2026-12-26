@@ -11,7 +11,6 @@ struct Unk01ff8050B;
 class CMapPlacementDataLayerWallAttribute;
 class CMapPlacementDataLayerFloorAttribute;
 struct Unk020031ac;
-struct Unk020417a4Z;
 class CFieldUpperMap;
 
 struct Unk0204058cB {
@@ -84,12 +83,12 @@ public:
     virtual void func_v8(s32 a1);
     virtual s32 func_v9();
     u16 *func_02041734(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    u16 *func_020417a4(struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    u16 *func_020417a4(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_020411b8();
     void func_020418ac();
 
     /* 0004 */ struct Unk0200a910 mUnk_04;
-    /* 005c */ struct Unk020417a4Z *mUnk_5c;
+    /* 005c */ u16 *mUnk_5c;
     /* 0060 */ void *mUnk_60;
     /* 0064 */ u8 pad_64[0x8];
     /* 006c */ s32 mUnk_6c;

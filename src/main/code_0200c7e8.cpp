@@ -192,7 +192,7 @@ static inline void func_0200cbb0_inline3(struct Unk020ab234 *a0, struct Unk0200c
 }
 s32 Unk020ab234::func_0200cbb0(struct Unkov002_02113460Y *a1) {
     s32 r = 0;
-    func_0200cd0c((s32) this, (struct Unk0200cd0c *) a1);
+    func_0200cd0c((s32) this, a1);
     if (a1 != 0) {
         for (struct Unk0200c988B *b = mUnk_00; b != 0; b = b->mUnk_600) {
             if (func_0200cbb0_inline(b, a1)) {
@@ -214,14 +214,7 @@ void Unk020ab234::func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s
     func_0200c738(a1, (u8 *) &mUnk_0c, a2, a3, a4);
 }
 
-struct Unk0200cd0c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-};
-
-s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1) {
+s32 func_0200cd0c(s32 a0, struct Unkov002_02113460Y *a1) {
     if (a1) {
         a0 = a1->mUnk_04;
         if (a0 != 0) {

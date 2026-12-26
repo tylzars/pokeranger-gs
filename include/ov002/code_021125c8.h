@@ -9,13 +9,8 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk0200cef8;
-struct Unk020a2368;
 struct Unkov002_02113304;
 struct Unkov002_02113408;
-
-struct Unk020a2368 {
-    /* 0 */ u8 pad_00[0x1];
-};
 
 struct Unkov002_02113408 {
     /* 0 */ u8 pad_00[0x1];

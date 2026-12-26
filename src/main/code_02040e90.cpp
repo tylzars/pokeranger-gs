@@ -113,7 +113,7 @@ s32 CFieldUpperMap::func_v9() {
     if (v1 == 0) {
         return 0;
     }
-    mUnk_5c = (struct Unk020417a4Z *) mUnk_04.mUnk_20.func_0200d52c();
+    mUnk_5c = (u16 *) mUnk_04.mUnk_20.func_0200d52c();
     mUnk_98 = 0;
     return 1;
 }
@@ -366,25 +366,25 @@ u16 *CFieldUpperMap::func_02041734(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     return &a1[v2 * a4 + v1];
 }
 
-u16 *CFieldUpperMap::func_020417a4(struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+u16 *CFieldUpperMap::func_020417a4(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 v5;
     s32 v4;
     s32 v3;
     s32 v2;
-    struct Unk020417a4Z *v1;
+    u16 *v1;
 
     v1 = a1;
     v2 = a2 % a4;
     v3 = a3 % a5;
     if (v2 >= 0x20) {
-        v1++;
+        v1 += 0x400;
     }
     v4 = v2 & 0x1f;
     v5 = v3 << 0x1b;
     if (v3 >= 0x20) {
-        v1 += 2;
+        v1 += 0x800;
     }
-    return &v1->mUnk_00[v4 + (v5 >> 0x16)];
+    return &v1[v4 + (v5 >> 0x16)];
 }
 
 void CFieldUpperMap::func_020417f0(s32 a1, s32 a2) {

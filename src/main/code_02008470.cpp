@@ -401,17 +401,17 @@ s32 Unk020aa714::func_02008e9c() {
 void Unk020aa714::func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4) {
     CNCLRFile *v1;
     s32 v2;
-    struct Unk02008ea4 *v3;
+    NNSG2dPaletteData *v3;
 
     v1 = &mUnk_00[a1];
     v2 = v1->mUnk_14 == 5;
     if (v2 == 0) {
         return;
     }
-    v3 = (struct Unk02008ea4 *) v1->mUnk_18;
+    v3 = v1->mUnk_18;
     if (a2 == 0) {
-        func_020098c4(a3, v3->mUnk_0c, a4 << 5, 0x20);
+        func_020098c4(a3, (s32) v3->mRawData, a4 << 5, 0x20);
         return;
     }
-    func_020098e8(a3, v3->mUnk_0c, a4 << 5, 0x20);
+    func_020098e8(a3, (s32) v3->mRawData, a4 << 5, 0x20);
 }

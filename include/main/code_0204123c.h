@@ -9,14 +9,9 @@
 class IDrawableListener;
 
 struct Unk0200bbbcY;
-struct Unk020417a4Z;
 class CFieldUpperMap;
 struct Unkov002_02111658D;
 struct Unkov002_02113460Y;
-
-struct Unk020417a4Z {
-    /* 0 */ u16 mUnk_00[1024];
-};
 
 class CCaptureBG;
 struct Unk020b797c;

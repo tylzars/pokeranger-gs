@@ -29,6 +29,7 @@ public:
 
 struct Unk02009dfc;
 struct Unk0200b91c;
+struct UnkU8x4;
 struct Unk020ab014;
 struct Unk020ab234;
 
@@ -56,6 +57,7 @@ struct Unk0200b91c {
     void func_0200baa8();
     void func_0200badc();
     void func_0200bb40();
+    s32 func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3);
 
     /* 000 */ GXOamAttr mUnk_00[0x80];
     /* 400 */ s32 mUnk_400;

@@ -10,7 +10,6 @@
 struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
-struct Unk0200baf8;
 struct Unk0200bbbcY;
 struct Unk0200beb4;
 struct Unk020a2310;
@@ -27,13 +26,6 @@ struct Unk0200b4c0B {
     /* 16 */ s16 mUnk_16;
     /* 18 */ u8 pad_18[0x6];
     /* 1e */ s16 mUnk_1e;
-};
-
-struct Unk0200baf8 {
-    s32 func_0200baf8(struct UnkU8x4 *a1, s32 a2, s32 a3);
-    /* 000 */ u8 pad_00[0x410];
-    /* 410 */ s32 mUnk_410;
-    /* 414 */ s32 mUnk_414;
 };
 
 struct Unk0200beb4 {

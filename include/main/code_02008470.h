@@ -13,7 +13,6 @@
 struct Unk01ff8050B;
 struct Unk02007b08;
 struct Unk02008cdcZ;
-struct Unk02008ea4;
 struct Unk02008f0c;
 struct Unk02009354B;
 struct CG2DCell;
@@ -28,11 +27,6 @@ struct Unk02008cdcZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ CBinaryFile mUnk_04;
     /* 1c */ u8 mUnk_1c[0x8];
-};
-
-struct Unk02008ea4 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk020aa714 {
