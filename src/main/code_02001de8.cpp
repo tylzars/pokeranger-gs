@@ -21,6 +21,8 @@
 #include "fs_file_seek.h"
 #include "main/code_02001000.h"
 
+CIrqControl gEventFlags;
+
 CIrqControl::CIrqControl() {}
 
 CIrqControl::~CIrqControl() {}

@@ -369,7 +369,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] = data_ov005_020d13a0.mUnk_ac + x;
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] = data_ov005_020d13a0.mUnk_b0 + y;
                 data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[0] = data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_02[1] =
-                    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(data_020b874c.mUnk_10a0[i].mUnk_02);
+                    data_020bd4e8.func_0205f640(data_020b874c.mUnk_10a0[i].mUnk_02);
                 data_020b874c.mUnk_c4.mUnk_14[i] = -1;
                 data_020b874c.mUnk_11a4[i] = 0;
             }

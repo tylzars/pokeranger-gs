@@ -21,6 +21,8 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
+UnkStruct_020bd46c data_020bd46c;
+
 inline CCsv2BinData::~CCsv2BinData() {}
 
 void UnkStruct_020bd46c::func_0205f470() {

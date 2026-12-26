@@ -24,6 +24,8 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
+Unk020aa714 data_020aa714;
+
 u8 data_020a2120[3] = "%d";
 s32 func_02008470(struct Unk02007b08 *a0) {
     s32 v4;

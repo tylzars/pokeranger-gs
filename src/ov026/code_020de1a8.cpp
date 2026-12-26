@@ -364,7 +364,7 @@ void CMultiPlayQuestExperience::func_ov026_020ded98(void *a1, UnkStruct_02016094
     mUnk_2c = 0xa4;
     mUnk_30 = 0x70;
     mUnk_34 = 0x18;
-    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f5f0();
+    data_020bd4e8.func_0205f5f0();
     func_ov026_020df464();
     func_ov026_020df618();
     mUnk_80 = 1;
@@ -387,6 +387,6 @@ void CMultiPlayQuestExperience::func_ov026_020defc4() {
         delete mUnk_24;
         mUnk_24 = NULL;
     }
-    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f5f4();
+    data_020bd4e8.func_0205f5f4();
     mUnk_08 = 0;
 }

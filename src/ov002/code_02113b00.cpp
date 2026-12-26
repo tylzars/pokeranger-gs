@@ -206,7 +206,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     v5->mUnk_04[1] = v4 + 0x14a;
     v5->mUnk_08 = 0x4000;
     v1->func_02044308(v2);
-    v6 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(data_020b874c.mUnk_10a0[v2].mUnk_02);
+    v6 = data_020bd4e8.func_0205f640(data_020b874c.mUnk_10a0[v2].mUnk_02);
     data_020b874c_inline4(v2)[1] = v6;
     data_020b874c.mUnk_12c[v2].mUnk_21a.mUnk_02[0] = v6 & 0xff;
     data_020b874c.mUnk_c4.mUnk_14[v2] = -1;

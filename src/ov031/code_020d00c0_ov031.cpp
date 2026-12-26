@@ -35,7 +35,7 @@ struct Unk020b6208 *func_020227d8(void);
 s32 func_02022800(u16 *a0);
 s32 func_020228ec(struct Unk020228ec *a0, s32 a1);
 
-extern u8 data_020bd3f4[];
+extern class UnkStruct_020bd3f4 data_020bd3f4;
 extern u8 data_ov031_020d0648[];
 
 u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0,
@@ -77,7 +77,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     v1 = *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x32);
-    v2 = (struct Unk0205f364 *) ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(v1);
+    v2 = (struct Unk0205f364 *) data_020bd3f4.func_0205f364(v1);
     data_020bd32c.func_0205c310();
     ((Unk020bd32c *) ((s32) &data_020bd32c))->func_0205c668();
     *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) ((u8 *) v2);

@@ -21,10 +21,10 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
+Unk020bd358 data_020bd358;
+
 u8 data_020a8898[5] = "Init";
 
-u8 data_020bd3f4[28];
-u8 data_020bd4e8[28];
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
@@ -55,9 +55,9 @@ void func_0205eb50(void) {
     data_020bd358.mUnk_04 = ~func_02003234(0x20) & 0x1f;
 }
 
-UnkStruct_0205eb88::UnkStruct_0205eb88() {}
+Unk020bd358::Unk020bd358() {}
 
-UnkStruct_0205eb88::~UnkStruct_0205eb88() {}
+Unk020bd358::~Unk020bd358() {}
 
 s32 func_0205eb90(void) {
     struct Unk020bd358A *v1;
@@ -201,8 +201,8 @@ void func_0205f0d0(u8 *a0) {
     data_020bd3a4.func_0205f280(0x9af);
     data_020bd3cc.func_0205f2d4();
     data_020bd3cc.func_0205f2d8(0x9b1);
-    ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f32c();
-    ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f330(0x9b3);
+    data_020bd3f4.func_0205f32c();
+    data_020bd3f4.func_0205f330(0x9b3);
     data_020bd41c.func_0205f384();
     data_020bd41c.func_0205f390(0x9b4);
     data_020bd2c4.func_02056734();
@@ -211,8 +211,8 @@ void func_0205f0d0(u8 *a0) {
     data_020bd494.func_0205f4e0();
     data_020bd4c0.func_0205f540();
     data_020bd4c0.func_0205f544(0x9b8);
-    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f5f0();
-    ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f600(0x9b9);
+    data_020bd4e8.func_0205f5f0();
+    data_020bd4e8.func_0205f600(0x9b9);
     data_020b7954.func_0203f420();
     data_020aa2d4->func_02002960(v2, "StationedParamDataManage.cpp", 0x4b, (const char *) data_020a8898);
 }

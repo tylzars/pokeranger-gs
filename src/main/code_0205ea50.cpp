@@ -44,4 +44,4 @@ s32 Unk020bd32c::func_0205eb40() {
 
 void func_0205eb48(Unk020bd32c *a0) {}
 
-UnkStruct_0205eb4c::~UnkStruct_0205eb4c() {}
+Unk020bd32c::~Unk020bd32c() {}

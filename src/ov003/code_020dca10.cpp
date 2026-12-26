@@ -841,12 +841,12 @@ s32 func_ov003_020ddf6c(CCapturePlayer *a0) {
     a0->mUnk_14 = 1;
     func_ov003_020ffa44((CCaptureContext *) (CCaptureContext *) data_ov003_0211e224.mUnk_00);
     v1 = data_020b874c.mUnk_10a0[a0->mUnk_158].mUnk_02;
-    a0->mUnk_0e = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f660(v1);
-    a0->mUnk_15 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f678((s32) v1);
-    a0->mUnk_12 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f680(v1);
-    a0->mUnk_18 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f690(v1);
-    a0->mUnk_10 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f658(v1);
-    a0->mUnk_19 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f688(v1);
+    a0->mUnk_0e = data_020bd4e8.func_0205f660(v1);
+    a0->mUnk_15 = data_020bd4e8.func_0205f678((s32) v1);
+    a0->mUnk_12 = data_020bd4e8.func_0205f680(v1);
+    a0->mUnk_18 = data_020bd4e8.func_0205f690(v1);
+    a0->mUnk_10 = data_020bd4e8.func_0205f658(v1);
+    a0->mUnk_19 = data_020bd4e8.func_0205f688(v1);
     v2 = a0->mUnk_159;
     if (v2 != 1) {
         return v2;

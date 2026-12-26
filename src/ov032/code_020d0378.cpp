@@ -61,7 +61,7 @@ void CDownloadMissionRestartScene::LoadResource() {
         mUnk_14 = -1;
         return;
     }
-    ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(mUnk_14 + 0x2d);
+    data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     mUnk_10 = 0;
     data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);

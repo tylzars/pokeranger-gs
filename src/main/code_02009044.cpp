@@ -26,6 +26,8 @@
 #include "registers.h"
 #include "main/code_02062d28.h"
 
+UnkStruct_020aa770 data_020aa770;
+
 extern u8 data_020a2120[];
 
 UnkStruct_020aa770::UnkStruct_020aa770() {

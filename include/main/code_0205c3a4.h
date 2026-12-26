@@ -135,6 +135,7 @@ struct Unk020bd32cA {
 
 class Unk020bd32c {
 public:
+    ~Unk020bd32c();
     void func_0205c260(s32 a1);
     s32 func_0205c3a4(s32 a1);
     s32 func_0205c3c8(s32 a1);

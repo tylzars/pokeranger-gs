@@ -77,9 +77,9 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23bc = v3->mUnk_30;
     mUnk_23c0 = v3->mUnk_2e;
     mUnk_23d8 = func_ov002_0210a808_inline_j()->mUnk_1af8 ^ func_ov002_0210a808_inline_j()->mUnk_1db8;
-    mUnk_23dc = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f640(mUnk_23d8);
-    mUnk_23e0 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f660(mUnk_23d8);
-    mUnk_23e4 = ((UnkStruct_020bd4e8 *) data_020bd4e8)->func_0205f698(mUnk_23d8);
+    mUnk_23dc = data_020bd4e8.func_0205f640(mUnk_23d8);
+    mUnk_23e0 = data_020bd4e8.func_0205f660(mUnk_23d8);
+    mUnk_23e4 = data_020bd4e8.func_0205f698(mUnk_23d8);
     mUnk_23e8 = func_ov002_0210a808_inline_j()->mUnk_1af4 ^ func_ov002_0210a808_inline_j()->mUnk_1dbc;
     if (mUnk_23e8 >= mUnk_23e4) {
         mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;

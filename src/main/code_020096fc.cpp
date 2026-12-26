@@ -20,6 +20,8 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
+UnkStruct_02009df8 data_020aa7a0;
+
 void func_020096fc(s32 a0, s32 a1) {
     reg_G2S_DB_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }

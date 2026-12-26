@@ -27,6 +27,10 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0202f9c8.h"
 
+#pragma explicit_zero_data on
+Unk020a38f4 data_020a38f4;
+#pragma explicit_zero_data reset
+
 const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
 
 CEnvEffectAvalanche::CEnvEffectAvalanche() {}

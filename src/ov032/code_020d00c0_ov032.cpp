@@ -61,7 +61,7 @@ void CDownloadMissionStartScene::LoadResource() {
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
     struct Unk0205f364_2 *info =
-        (struct Unk0205f364_2 *) ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(mUnk_14 + 0x2d);
+        (struct Unk0205f364_2 *) data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mUnk_08);
     ((Unk020bd32c *) player)->func_0205c4d4(name, 1);
