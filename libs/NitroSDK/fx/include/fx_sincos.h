@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-extern const s16 FX_SinCosTable_[8192];
+extern const s16 FX_SinCosTable_[];
 
 #ifdef __cplusplus
 }
