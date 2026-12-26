@@ -21,8 +21,3 @@ struct Unkov003_020ec94cB {
     /* 26 */ u8 mUnk_26;
 };
 
-struct Unkov003_020ec24cV {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 pad_08[1];
-};

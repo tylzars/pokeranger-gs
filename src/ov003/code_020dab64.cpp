@@ -76,12 +76,12 @@ CCapturePichuSupport::~CCapturePichuSupport() {}
 extern u16 data_ov003_0211b044[];
 
 void CCapturePichuSupport::func_ov003_020daef8() {
-    struct Unkov003_020db134Z *v1;
-    struct Unkov003_020db134Z *v2;
+    struct Unk0205f25c *v1;
+    struct Unk0205f25c *v2;
     s32 v3;
     CCapturePokemonSkill *v4;
 
-    v1 = (Unkov003_020db134Z *) data_020bd37c.func_0205f25c(0x6b);
+    v1 = data_020bd37c.func_0205f25c(0x6b);
     mUnk_1f8 = v1;
     mUnk_1d4.mUnk_08 = v1->mUnk_4c >> 1 << 0xc;
     func_02010a04(1, 0);
@@ -146,7 +146,7 @@ void CCapturePichuSupport::func_v2(s32 a1) {
     CCaptureActor::func_v2(a1);
     CActor *v2 = &mUnk_1fc;
     v2->func_v2(a1);
-    struct Unkov003_020db134Z *v3 = mUnk_1f8;
+    struct Unk0205f25c *v3 = mUnk_1f8;
     func_ov003_020f8dd4(v3->mUnk_4a << 0xc, v3->mUnk_4b << 0xc);
     switch (mUnk_1e4) {
         case 1:

@@ -12,6 +12,8 @@
 #include "ov003/code_020f88bc.h"
 #include "types.h"
 
+struct Unk0205f25c;
+
 struct ScriptBlock;
 #include "main/code_02012fcc.h"
 
@@ -27,7 +29,6 @@ struct Unkov003_020f7744 {
 
 union Unkov003_020f26f4;
 struct Unkov003_020f26f4B;
-struct Unkov003_020f26f4C;
 struct Unkov003_020f7d70;
 
 class CCapturePokemonHPBar : public CDrawable {
@@ -297,7 +298,7 @@ public:
     /* 0242 */ u16 mUnk_242;
     /* 0244 */ struct Unkov003_020f7744 *mUnk_244;
     /* 0248 */ Unkov003_020f26f4B *mUnk_248;
-    /* 024c */ Unkov003_020f26f4C *mUnk_24c;
+    /* 024c */ Unk0205f25c *mUnk_24c;
     /* 0250 */ UnkStruct_020edb9cD mUnk_250[6];
     /* 028c */ CCapturePokemonScriptManage mUnk_28c;
     /* 0294 */ struct ScriptBlock *mUnk_294;

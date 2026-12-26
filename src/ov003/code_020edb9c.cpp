@@ -898,7 +898,7 @@ struct Unk0204f508_7 {
     /* 060 */ u16 mUnk_60;
     /* 062 */ u8 pad_62[0xa];
     /* 06c */ struct Unkov003_020f1a0c *mUnk_6c;
-    /* 070 */ struct Unkov003_020f26f4C *mUnk_70;
+    /* 070 */ struct Unk0205f25c *mUnk_70;
     /* 074 */ u8 pad_74[0x8];
     /* 07c */ struct Unkov003_020f1e6c mUnk_7c[1];
     /* 086 */ u8 pad_86[0x2];
@@ -1161,7 +1161,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     s32 v2;
 
     v1 = data_020b7c78.func_02041f5c((s32) a1);
-    mUnk_24c = (Unkov003_020f26f4C *) data_020bd37c.func_0205f25c(a1);
+    mUnk_24c = data_020bd37c.func_0205f25c(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
         func_ov003_020f752c(v1);

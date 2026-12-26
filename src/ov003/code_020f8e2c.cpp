@@ -86,6 +86,8 @@
 #include "main/code_0206149c.h"
 #include "g3_inlines.h"
 
+struct Unk0205f25c;
+
 Unkov003_020f8eacT::Unkov003_020f8eacT() {}
 
 Unkov003_020f8eacT::~Unkov003_020f8eacT() {}
@@ -573,7 +575,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
         for (; i < d; i++) {
             CCapturePokemon *e = (CCapturePokemon *) c->func_02012dd0(i);
             Unkov003_020f26f4B *f = e->mUnk_248;
-            Unkov003_020f26f4C *g = e->mUnk_24c;
+            Unk0205f25c *g = e->mUnk_24c;
             CActor *k;
             s32 h;
 

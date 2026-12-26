@@ -11,7 +11,6 @@ struct CG2DCell;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
 struct Unkov003_020fc174B;
-struct Unkov003_020fc174F;
 struct Unkov003_020fd260;
 
 class UnkStruct_020fc174 {
@@ -51,7 +50,7 @@ public:
     /* 30 */ CActor *mUnk_30;
     /* 34 */ CActor *mUnk_34;
     /* 38 */ struct Unkov003_020f26f4B *mUnk_38;
-    /* 3c */ struct Unkov003_020fc174F *mUnk_3c;
+    /* 3c */ struct Unk0205f25c *mUnk_3c;
 };
 
 class CCaptureIntrusionState : public CCaptureState {
@@ -86,14 +85,6 @@ struct Unkov003_020fc174C {
 struct Unkov003_020fc174B {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ struct Unkov003_020fc174C *mUnk_08;
-};
-
-struct Unkov003_020fc174F {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 pad_30[0x1];
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
 };
 
 struct Unkov003_020fd260 {

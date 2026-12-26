@@ -75,15 +75,6 @@ public:
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-struct Unkov003_020db134Z {
-    /* 00 */ u8 pad_00[0x4a];
-    /* 4a */ s8 mUnk_4a;
-    /* 4b */ s8 mUnk_4b;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 pad_4d[0x1];
-    /* 4e */ u8 mUnk_4e;
-};
-
 class CCapturePichuSupport : public CCaptureActor {
 public:
     CCapturePichuSupport();
@@ -113,7 +104,7 @@ public:
     /* 01f2 */ u16 mUnk_1f2;
     /* 01f4 */ u16 mUnk_1f4;
     /* 01f6 */ u16 mUnk_1f6;
-    /* 01f8 */ struct Unkov003_020db134Z *mUnk_1f8;
+    /* 01f8 */ struct Unk0205f25c *mUnk_1f8;
     /* 01fc */ CActor mUnk_1fc;
     /* 03d0 */ CCapturePokemonSkill mUnk_3d0[4];
     /* 1400 */ u8 pad_1400[0x24];
