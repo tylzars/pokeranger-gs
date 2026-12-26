@@ -4,8 +4,6 @@
 #include "types.h"
 #include "ov003/code_020d18d8.h"
 
-struct Unkov003_020e6fb0_9;
-struct Unkov003_020e6f5c_14;
 struct Unk0200cef8;
 class CCaptureCircle;
 struct UnkStruct_020dce30;
@@ -24,7 +22,6 @@ struct Unkov003_020e7488C {
     /* 0 */ struct Unkov003_020e7488F mUnk_00[1];
 };
 
-void func_ov003_020e6f5c(struct Unkov003_020e6f5c_14 *a0, Unk02010668 *a1);
 
 struct Unkov003_020e78b8Z {
     void func_ov003_020e78b8();
@@ -39,8 +36,6 @@ struct Unkov003_020e78c8Z {
     /* 28 */ struct Unk02010668 *mUnk_28;
 };
 
-void func_ov003_020e6fb0(struct Unkov003_020e6fb0_9 *a0, s32 a1);
-void func_ov003_020e6fc4(struct Unkov003_020e6f5c_14 *a0, s32 a1);
 struct Unkov003_020e7380Z {
     /* 00 */ s32 mUnk_00[4];
 };

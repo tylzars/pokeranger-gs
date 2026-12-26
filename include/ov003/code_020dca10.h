@@ -25,11 +25,14 @@ public:
 };
 
 struct UnkStruct_020dce30 {
-    UnkStruct_020dce30() : mUnk_200(0) {
+    UnkStruct_020dce30() {
         mUnk_00 = 0x1000;
     }
     void func_ov003_020e6f9c(s32 a1);
     void func_ov003_020e6fa8(s32 a1, s32 a2);
+    void func_ov003_020e6f5c(struct Unk02010668 *a1);
+    void func_ov003_020e6fb0(s32 a1);
+    void func_ov003_020e6fc4(s32 a1);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -37,7 +40,6 @@ struct UnkStruct_020dce30 {
     /* 00c */ s32 mUnk_0c;
     /* 010 */ CActor mUnk_10;
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
-    /* 200 */ s32 mUnk_200;
 };
 
 struct Unkov003_021195e8 {

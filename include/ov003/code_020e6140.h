@@ -7,19 +7,20 @@
 
 class IDrawableListener;
 struct Unkov003_020e6be4Z;
-struct Unkov003_020e6c58;
 
 class CCaptureStylerChargePoint : public CDrawable {
 public:
-    CCaptureStylerChargePoint() : mUnk_14(0x1000) {}
+    CCaptureStylerChargePoint() : mUnk_14(0x1000), mUnk_1c(0) {}
     virtual ~CCaptureStylerChargePoint() {}
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov003_020e6c58(s32 a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
 };
 
 class CCaptureDeltaChargePoint : public CDrawable {
