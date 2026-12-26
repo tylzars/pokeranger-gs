@@ -378,5 +378,3 @@ void CDemoObject::func_ov028_020d4e14() {
     }
     mUnk_1dc = v3;
 }
-
-CDemoObjectManage data_ov028_020dddb0;

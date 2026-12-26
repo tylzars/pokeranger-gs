@@ -1186,5 +1186,3 @@ s32 func_02064684(struct Unk02064684Z *a0) {
     v3->mUnk_25c = 2;
     return 0;
 }
-
-CTutorialManage data_020c15a8;
