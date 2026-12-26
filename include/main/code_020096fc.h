@@ -3,6 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200c14c.h"
+#include "main/oam_attr.h"
 
 struct Unk02009dfc;
 struct Unk0200b91c;
@@ -34,7 +35,7 @@ struct Unk0200b91c {
     void func_0200badc();
     void func_0200bb40();
 
-    /* 000 */ u8 pad_00[0x400];
+    /* 000 */ struct Unk0206a700Y mUnk_00[0x80];
     /* 400 */ s32 mUnk_400;
     /* 404 */ s32 mUnk_404;
     /* 408 */ s32 mUnk_408;

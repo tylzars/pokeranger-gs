@@ -62,7 +62,7 @@ struct Unk020a20ec_24 {
     /* 28 */ s32 (*mUnk_28)(...);
     /* 2c */ u8 pad_2c[0x20];
     /* 4c */ s32 mUnk_4c;
-    /* 50 */ struct Unk0200ad34B *mUnk_50;
+    /* 50 */ struct Unk0206a700Y *mUnk_50;
     /* 54 */ u8 pad_54[0x4];
     /* 58 */ s32 (*mUnk_58)(...);
     /* 5c */ u8 pad_5c[0x10];

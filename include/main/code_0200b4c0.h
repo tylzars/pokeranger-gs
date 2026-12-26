@@ -7,7 +7,7 @@
 #include "main/code_02001de8.h"
 #include "code_020697b0.h"
 
-struct Unk0200ad34B;
+struct Unk0206a700Y;
 struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
@@ -23,14 +23,6 @@ struct Unk020aa7d4;
 struct Unk020ab014;
 struct Unk0200bb78;
 struct Unkov030_020d5294B;
-
-struct Unk0200ad34B {
-    /* 0 */ u32 mUnk_00_0 : 14;
-    /* 0 */ u32 mUnk_00_14 : 2;
-    /* 0 */ u32 mUnk_00_16 : 14;
-    /* 0 */ u32 mUnk_00_30 : 2;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk0200b4c0B {
     /* 00 */ u8 pad_00[0x6];
