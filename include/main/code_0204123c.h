@@ -9,37 +9,10 @@
 class IDrawableListener;
 
 struct Unk0200bbbcY;
-struct Unk020411c4;
 struct Unk020417a4Z;
-struct Unk020418ac;
+class CFieldUpperMap;
 struct Unkov002_02111658D;
 struct Unkov002_02113460U;
-
-struct Unk020411c4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x54];
-    /* 5c */ struct Unk020417a4Z *mUnk_5c;
-    /* 60 */ u8 pad_60[0xc];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x8];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ u16 mUnk_94;
-    /* 96 */ u8 pad_96[0x2];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u16 *mUnk_9c;
-    /* a0 */ u8 pad_a0[0x18];
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-};
 
 struct Unk020417a4Z {
     /* 0 */ u16 mUnk_00[1024];
@@ -90,7 +63,5 @@ public:
 };
 
 u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_020418ac(struct Unk020418ac *a0);
 void func_020418d4(struct Unk020418d4Y *a0);
 void func_02041998(struct Unk020b797c *a0, s32 a1, s32 a2, s32 a3, u16 a4);

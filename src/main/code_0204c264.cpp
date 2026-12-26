@@ -407,17 +407,17 @@ void CCommuFieldUpperNormal::func_v9() {}
 
 void CCommuFieldUpperNormal::func_v10() {
     struct UnkStruct_0204e5d0 *v1;
-    struct Unk020418ac *v2;
+    CFieldUpperMap *v2;
 
     v1 = mUnk_16c;
     if (v1 != 0) {
         v1->func_0204e640();
     }
-    v2 = (struct Unk020418ac *) mUnk_2f8;
+    v2 = (CFieldUpperMap *) mUnk_2f8;
     if (v2 == 0) {
         return;
     }
-    func_020411b8(v2);
+    v2->func_020411b8();
 }
 
 s32 func_0204dfac(...);

@@ -42,7 +42,7 @@ _ZN11Unk020011cc13func_02000edcEii kind:function(arm,size=0x1c) addr:0x02000edc
 _ZN11Unk020011cc13func_02000ef8EPv kind:function(arm,size=0x6c) addr:0x02000ef8
 _ZN11Unk020011cc13func_02000f64Eiii kind:function(arm,size=0x34) addr:0x02000f64
 _ZN11Unk020011cc13func_02000f98Ei kind:function(arm,size=0x1c) addr:0x02000f98
-_Z13func_02000fb4P11Unk020aa0c8iii kind:function(arm,size=0x3c) addr:0x02000fb4
+_ZN11Unk020011cc13func_02000fb4Eiii kind:function(arm,size=0x3c) addr:0x02000fb4
 _ZN11Unk020011cc13func_02000ff0Ei kind:function(arm,size=0x28) addr:0x02000ff0
 _ZN11Unk020011cc13func_02001018Ei kind:function(arm,size=0x1c) addr:0x02001018
 _Z13func_02001034ii kind:function(arm,size=0x4) addr:0x02001034
@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5001 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5000 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -2062,17 +2062,17 @@ _ZN14CFieldUpperMap7func_v9Ev kind:function(arm,size=0x40) addr:0x02041140
 _ZN14CFieldUpperMap7func_v4Ev kind:function(arm,size=0x2c) addr:0x02041180
 _Z13func_020411acv kind:function(arm,size=0x8) addr:0x020411ac
 _Z13func_020411b4PP12Unk01ff8050B kind:function(arm,size=0x4) addr:0x020411b4
-_Z13func_020411b8P11Unk020418ac kind:function(arm,size=0xc) addr:0x020411b8
+_ZN14CFieldUpperMap13func_020411b8Ev kind:function(arm,size=0xc) addr:0x020411b8
 _ZN14CFieldUpperMap7func_v6Eii kind:function(arm,size=0x78) addr:0x020411c4
 _ZN14CFieldUpperMap7func_v7Eii kind:function(arm,size=0x218) addr:0x0204123c
 _ZN14CFieldUpperMap13func_02041454Eiiii kind:function(arm,size=0x2a4) addr:0x02041454
 _ZN14CFieldUpperMap13func_020416f8EPiS0_S0_S0_ kind:function(arm,size=0x3c) addr:0x020416f8
 _Z13func_02041734iPtiiii kind:function(arm,size=0x70) addr:0x02041734
-_Z13func_020417a4P11Unk020411c4P12Unk020417a4Ziiii kind:function(arm,size=0x4c) addr:0x020417a4
+_ZN14CFieldUpperMap13func_020417a4EP12Unk020417a4Ziiii kind:function(arm,size=0x4c) addr:0x020417a4
 _ZN14CFieldUpperMap13func_020417f0Eii kind:function(arm,size=0xc) addr:0x020417f0
 _ZN14CFieldUpperMap13func_020417fcEii kind:function(arm,size=0x34) addr:0x020417fc
 _ZN14CFieldUpperMap13func_02041830Ev kind:function(arm,size=0x7c) addr:0x02041830
-_Z13func_020418acP11Unk020418ac kind:function(arm,size=0x28) addr:0x020418ac
+_ZN14CFieldUpperMap13func_020418acEv kind:function(arm,size=0x28) addr:0x020418ac
 _Z13func_020418d4P12Unk020418d4Y kind:function(arm,size=0xc4) addr:0x020418d4
 _Z13func_02041998P11Unk020b797ciiit kind:function(arm,size=0x38) addr:0x02041998
 _ZN11Unk020b797c13func_020419d0Eii kind:function(arm,size=0x18) addr:0x020419d0
@@ -5211,10 +5211,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 data_020a3020 kind:data(byte[9]) addr:0x020a3020
 data_020a302c kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$6962 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$6976 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@9822 kind:data(any) addr:0x020a3270 local
+@10852 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5806,7 +5806,7 @@ data_020aa054 kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss(size=0x1c) addr:0x020aa0a0
-@2390 kind:bss addr:0x020aa0bc local
+@2380 kind:bss addr:0x020aa0bc local
 data_020aa0c8 kind:bss(size=0x20) addr:0x020aa0c8
 @2478 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss(size=0x98) addr:0x020aa0f4
@@ -5864,7 +5864,7 @@ data_020b617c kind:bss(size=0x28) addr:0x020b617c
 data_020b61b0 kind:bss(size=0x4c) addr:0x020b61b0
 @3346 kind:bss addr:0x020b61fc local
 data_020b6208 kind:bss(size=0x254) addr:0x020b6208
-@5570 kind:bss addr:0x020b645c local
+@5585 kind:bss addr:0x020b645c local
 data_020b6468 kind:bss(size=0x8a4) addr:0x020b6468
 data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
@@ -5938,7 +5938,7 @@ data_020bcf0c kind:bss(size=0x1c) addr:0x020bcf0c
 data_020bcf34 kind:bss(size=0x1c) addr:0x020bcf34
 @2672 kind:bss addr:0x020bcf50 local
 data_020bcf5c kind:bss(size=0x1c) addr:0x020bcf5c
-@5179 kind:bss addr:0x020bcf78 local
+@5200 kind:bss addr:0x020bcf78 local
 data_020bcf84 kind:bss(size=0x31c) addr:0x020bcf84
 @1639 kind:bss addr:0x020bd2a0 local
 data_020bd2ac kind:bss(size=0xc) addr:0x020bd2ac

@@ -339,7 +339,7 @@ void CFieldUpperNormal::func_v10() {
     if (v1 == 0) {
         return;
     }
-    func_020411b8((struct Unk020418ac *) v1);
+    ((CFieldUpperMap *) v1)->func_020411b8();
 }
 
 void CFieldUpperNormal::func_v18(s32 a1) {

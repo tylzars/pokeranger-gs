@@ -10,7 +10,6 @@ struct Unk02000e68;
 struct Unk020a1e78;
 struct Unk020aa0a0;
 struct Unk020aa0bc;
-struct Unk020aa0c8;
 class CHeap;
 class CPadKey;
 class CTouchPanelDirect;
@@ -224,11 +223,6 @@ struct Unk020aa0bc {
     /* c1c */ s32 mUnk_c1c;
 };
 
-struct Unk020aa0c8 {
-    /* 00 */ CHeap *mUnk_00[7];
-    /* 1c */ s32 mUnk_1c;
-};
-
 class CHeap {
 public:
     CHeap();
@@ -265,7 +259,7 @@ public:
 
 struct Unk020011cc {
     Unk020011cc() : mUnk_1c(-1) {
-        mUnk_00 = &mUnk_10;
+        mUnk_00[0] = &mUnk_10;
     }
     ~Unk020011cc();
     s32 func_02000ff0(s32 a1);
@@ -277,9 +271,9 @@ struct Unk020011cc {
     void *func_02000edc(s32 a1, s32 a2);
     s32 func_02000ef8(void *a1);
     void func_02001038(s32 a1, void *a2);
+    s32 func_02000fb4(s32 a1, s32 a2, s32 a3);
 
-    /* 00 */ CHeap *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
+    /* 00 */ CHeap *mUnk_00[4];
     /* 10 */ CHeap mUnk_10;
     /* 1c */ s32 mUnk_1c;
 };
@@ -299,7 +293,6 @@ s32 NitroStartUp(s32 a0);
 const void *OSi_ReferSymbol(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
-s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
 void func_02001034(s32 a0, s32 a1);
 void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);

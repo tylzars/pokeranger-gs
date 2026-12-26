@@ -618,7 +618,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$5001 0
+alias func_0200bb50 __arraydtor$5000 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -1063,7 +1063,7 @@ alias func_02040dc8 _ZN36CMapPlacementDataLayerFloorAttribute13func_02040dc8EP8U
 alias func_02040df8 _ZN36CMapPlacementDataLayerFloorAttribute13func_02040df8EP11Unk020031ac 0
 alias func_020411ac _Z13func_020411acv 0
 alias func_020411b4 _Z13func_020411b4PP12Unk01ff8050B 0
-alias func_020411b8 _Z13func_020411b8P11Unk020418ac 0
+alias func_020411b8 _ZN14CFieldUpperMap13func_020411b8Ev 0
 alias func_02041f14 _ZN18UnkStruct_020b7c7813func_02041f14Ei 0
 alias func_02041f4c _ZN18UnkStruct_020b7c7813func_02041f4cEv 0
 alias func_02041f5c _ZN18UnkStruct_020b7c7813func_02041f5cEi 0
@@ -3791,8 +3791,8 @@ alias func_02022d04 _ZN18UnkStruct_020287f4D1Ev 0
 alias func_02022ea0 _ZN18UnkStruct_020287f413func_02022ea0Eii 0
 alias func_02022f5c _ZN18UnkStruct_020287f413func_02022f5cEv 0
 alias func_02022ffc _ZN18UnkStruct_020287f413func_02022ffcEv 0
-alias func_020417a4 _Z13func_020417a4P11Unk020411c4P12Unk020417a4Ziiii 0
-alias func_020418ac _Z13func_020418acP11Unk020418ac 0
+alias func_020417a4 _ZN14CFieldUpperMap13func_020417a4EP12Unk020417a4Ziiii 0
+alias func_020418ac _ZN14CFieldUpperMap13func_020418acEv 0
 alias func_02041998 _Z13func_02041998P11Unk020b797ciiit 0
 alias func_020419d0 _ZN11Unk020b797c13func_020419d0Eii 0
 alias func_02041adc _ZN10CCaptureBG13func_02041adcEv 0
@@ -6078,7 +6078,7 @@ alias func_02000d88 _ZN5CHeapD1Ev 0
 alias func_02000e94 _ZN5CHeap13func_02000e94Ev 0
 alias func_02000eb8 _ZN5CHeap13func_02000eb8Ei 0
 alias func_02000f64 _ZN11Unk020011cc13func_02000f64Eiii 0
-alias func_02000fb4 _Z13func_02000fb4P11Unk020aa0c8iii 0
+alias func_02000fb4 _ZN11Unk020011cc13func_02000fb4Eiii 0
 alias func_02001018 _ZN11Unk020011cc13func_02001018Ei 0
 alias func_020011e4 _ZN7CPadKeyC2Ev 0
 alias func_02001204 _ZN7CPadKeyC1Ev 0

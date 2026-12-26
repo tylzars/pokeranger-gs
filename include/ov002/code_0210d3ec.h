@@ -13,7 +13,6 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_0211192c.h"
 
-struct Unk020aa0c8;
 
 extern UnkStruct_020ed510B data_ov002_021298fc;
 extern CFieldNpcManage data_ov002_02129960;

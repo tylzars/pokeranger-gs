@@ -118,16 +118,15 @@ Unk020011cc data_020aa0c8;
 s32 func_02000dec(...);
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
-    return (void *) func_02000fb4(((struct Unk020aa0c8 *) this), (s32) mUnk_1c, (s32) a1, (s32) a2);
+    return (void *) func_02000fb4((s32) mUnk_1c, (s32) a1, (s32) a2);
 }
 
 s32 Unk020011cc::func_02000ef8(void *a1) {
-    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     CHeap *v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_00[3];
+    v1 = mUnk_00[3];
     if (v1->mUnk_04) {
         v2 = 1;
     } else {
@@ -137,7 +136,7 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
         return 1;
     }
     for (v3 = 0; v3 < 3; v3++) {
-        if (((CHeap *) a0->mUnk_00[v3])->func_02000e38(a1) != 0) {
+        if (((CHeap *) mUnk_00[v3])->func_02000e38(a1) != 0) {
             return 1;
         }
     }
@@ -147,7 +146,7 @@ s32 Unk020011cc::func_02000ef8(void *a1) {
 s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -157,18 +156,18 @@ s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
 s32 Unk020011cc::func_02000f98(s32 a1) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = func_0200104c(a1);
     if (!v1) {
         return 0;
     }
     return v1->func_02000dec();
 }
 
-s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3) {
+s32 Unk020011cc::func_02000fb4(s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
     s32 v2;
 
-    v1 = ((Unk020011cc *) a0)->func_0200104c(a1);
+    v1 = func_0200104c(a1);
     v2 = 0;
     if (v1) {
         v2 = (s32) v1->func_v1(a2, a3);
@@ -188,7 +187,7 @@ s32 Unk020011cc::func_02000ff0(s32 a1) {
 s32 Unk020011cc::func_02001018(s32 a1) {
     CHeap *v1;
 
-    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
+    v1 = func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -198,25 +197,22 @@ s32 Unk020011cc::func_02001018(s32 a1) {
 void func_02001034(s32 a0, s32 a1) {}
 
 void Unk020011cc::func_02001038(s32 a1, void *a2) {
-    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     if (a1 < 0) {
         return;
     }
     if (a1 < 4) {
-        a0->mUnk_00[a1] = (CHeap *) a2;
+        mUnk_00[a1] = (CHeap *) a2;
     }
 }
 
 CHeap *Unk020011cc::func_0200104c(s32 a1) {
-    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     if (a1 >= 0 && a1 < 4) {
-        return a0->mUnk_00[a1];
+        return mUnk_00[a1];
     }
     return 0;
 }
 
 s32 Unk020011cc::func_02001068() {
-    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -224,7 +220,7 @@ s32 Unk020011cc::func_02001068() {
     v1 = 1;
     v2 = 0;
     do {
-        v3 = ((CHeap *) a0->mUnk_00[v2])->func_02000eb0();
+        v3 = ((CHeap *) mUnk_00[v2])->func_02000eb0();
         v2++;
         v1 &= v3;
     } while (v2 < 4);
