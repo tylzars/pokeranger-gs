@@ -127,7 +127,7 @@ s32 MBi_CommParentSendBlock(void) {
     }
     MBi_calc_sendblock(mbc->mCurFileid);
     if (MBi_get_blockinfo(&o, &mbc->mFiles[mbc->mCurFileid].mBlockInfoTable, mbc->mFiles[mbc->mCurFileid].mCurrentb,
-                          &mbc->mFiles[mbc->mCurFileid]) == 0) {
+                          &mbc->mFiles[mbc->mCurFileid].mDownloadInfo) == 0) {
         return 21;
     }
     m.mKind = PARENT_MESSAGE_BEGIN_SEND;

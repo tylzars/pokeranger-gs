@@ -29,7 +29,7 @@ extern "C" {
 #endif
 
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info);
-BOOL MBi_get_blockinfo(MB_BlockInfo *result, void *chunkTableData, u16 chunk, void *recordData);
+BOOL MBi_get_blockinfo(MB_BlockInfo *result, MB_BlockInfoTable *chunkTable, u16 chunk, MBDownloadFileInfo *record);
 
 #ifdef __cplusplus
 }

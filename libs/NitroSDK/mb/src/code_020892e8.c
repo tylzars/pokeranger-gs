@@ -42,14 +42,10 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) 
     return TRUE;
 }
 
-BOOL MBi_get_blockinfo(MB_BlockInfo *result, void *chunkTableData, u16 chunk, void *recordData) {
+BOOL MBi_get_blockinfo(MB_BlockInfo *result, MB_BlockInfoTable *chunkTable, u16 chunk, MBDownloadFileInfo *record) {
     u32 offset;
-    MBDownloadFileInfo *record;
     MbSegmentInfo *range;
-    MB_BlockInfoTable *chunkTable;
     s8 rangeIndex;
-    chunkTable = chunkTableData;
-    record = recordData;
     if (chunk >= chunkTable->mChunkStarts[3]) {
         return FALSE;
     }
