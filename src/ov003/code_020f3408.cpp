@@ -79,25 +79,20 @@ void CCapturePokemonManage::func_ov003_020f3464() {
     func_ov003_020f3e94(0);
 }
 
-struct Unkov003_020f34ccZ {
-    /* 000 */ u8 pad_00[0x21a];
-    /* 21a */ u8 mUnk_21a;
-};
-
 void CCapturePokemonManage::func_ov003_020f34cc() {
-    struct Unkov003_020f34ccZ *v1;
+    CCapturePokemon *v1;
     Unk02012f04_2 *v2;
     Unk02012f04_2 sp0;
 
     sp0.func_02012f04(this);
-    v1 = (Unkov003_020f34ccZ *) sp0.func_02012f54();
+    v1 = (CCapturePokemon *) sp0.func_02012f54();
     if (v1) {
         v2 = &sp0;
         do {
             if (v1->mUnk_21a != 3) {
-                func_ov003_020ef53c((Unk020108b8_9 *) v1);
+                v1->func_ov003_020ef53c();
             }
-            v1 = (Unkov003_020f34ccZ *) v2->func_02012f54();
+            v1 = (CCapturePokemon *) v2->func_02012f54();
         } while (v1);
     }
     func_ov003_020f3e94(0);

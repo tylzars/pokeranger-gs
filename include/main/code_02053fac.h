@@ -85,11 +85,6 @@ public:
         mUnk_3ffc = 0;
         mUnk_4000 = 0;
     }
-    void func_ov003_020ef63c(u32 a1);
-    void func_ov003_020efd88();
-    void func_ov003_020efe80(s32 a1);
-    void func_ov003_020f0650(s32 a1);
-    void func_ov003_020f209c(s32 a1);
     virtual ~CSkyCapturePokemon() {}
     virtual void func_v2(s32 a1);
 

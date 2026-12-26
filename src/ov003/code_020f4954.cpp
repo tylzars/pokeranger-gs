@@ -187,10 +187,10 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020f4a14 *a1) {
     *(Unkov003_020f4a14Q *) &mUnk_714 = *(Unkov003_020f4a14Q *) &a1->mUnk_0c;
 }
 
-void func_ov003_020f4cc0(Unk020108b8 *a0) {
-    data_ov003_0211e234->func_ov003_020d114c(a0->mUnk_08 & 0xff);
-    a0->mUnk_23f = 0;
-    a0->mUnk_240 = 0;
+void CCapturePokemon::func_ov003_020f4cc0() {
+    data_ov003_0211e234->func_ov003_020d114c(mUnk_08 & 0xff);
+    mUnk_23f = 0;
+    mUnk_240 = 0;
 }
 
 s32 func_ov003_020f4cf0(UnkS32x2 *a0) {

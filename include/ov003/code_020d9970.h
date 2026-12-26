@@ -107,7 +107,6 @@ public:
     void func_ov003_020dbab0();
     void func_ov003_020dbc04();
     void func_ov003_020dbfcc();
-    void func_ov003_020f8dd4(s32 a1, s32 a2);
 
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;

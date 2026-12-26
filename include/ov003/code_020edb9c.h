@@ -130,7 +130,8 @@ struct Unkov003_020f26f4B {
     /* 3e */ u16 mUnk_3e;
     /* 40 */ u8 mUnk_40[4];
     /* 44 */ u8 mUnk_44;
-    /* 45 */ u8 pad_45[0x2];
+    /* 45 */ s8 mUnk_45;
+    /* 46 */ s8 mUnk_46;
     /* 47 */ u8 mUnk_47;
     /* 48 */ u8 mUnk_48;
     /* 49 */ s8 mUnk_49;
@@ -206,6 +207,13 @@ public:
     void func_ov003_020f7804(u16 a1);
     void func_ov003_020f7944(s32 a1);
     void func_ov003_020f85d8();
+    void func_ov003_020ef53c();
+    void func_ov003_020ef63c(u32 a1);
+    void func_ov003_020efc34(s32 a1);
+    void func_ov003_020efd88();
+    void func_ov003_020efe80(s32 a1);
+    void func_ov003_020f0650(s32 a1);
+    void func_ov003_020f4cc0();
 
     u16 GetUnk1e6() {
         return mUnk_1e6;

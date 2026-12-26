@@ -732,19 +732,19 @@ _ZN15CCapturePokemonD2Ev kind:function(arm,size=0x128) addr:0x020ef1a4
 _ZN15CCapturePokemon8func_v26Ev kind:function(arm,size=0x104) addr:0x020ef2cc
 _ZN15CCapturePokemon8func_v27Ev kind:function(arm,size=0x4c) addr:0x020ef3d0
 _ZN15CCapturePokemon8func_v28Ev kind:function(arm,size=0x120) addr:0x020ef41c
-_Z19func_ov003_020ef53cP13Unk020108b8_9 kind:function(arm,size=0xd8) addr:0x020ef53c
+_ZN15CCapturePokemon19func_ov003_020ef53cEv kind:function(arm,size=0xd8) addr:0x020ef53c
 _ZN15CCapturePokemon7func_v2Ei kind:function(arm,size=0x28) addr:0x020ef614
-_ZN18CSkyCapturePokemon19func_ov003_020ef63cEj kind:function(arm,size=0x104) addr:0x020ef63c
+_ZN15CCapturePokemon19func_ov003_020ef63cEj kind:function(arm,size=0x104) addr:0x020ef63c
 _Z19func_ov003_020ef740ii kind:function(arm,size=0x1dc) addr:0x020ef740
 _ZN15CCapturePokemon19func_ov003_020ef91cEi kind:function(arm,size=0x54) addr:0x020ef91c
 _ZN15CCapturePokemon19func_ov003_020ef970Ei kind:function(arm,size=0x184) addr:0x020ef970
 _ZN15CCapturePokemon19func_ov003_020efaf4Ei kind:function(arm,size=0xe4) addr:0x020efaf4
 _ZN15CCapturePokemon19func_ov003_020efbd8Ev kind:function(arm,size=0x5c) addr:0x020efbd8
-_Z19func_ov003_020efc34P19Unkov003_020ef63c_2i kind:function(arm,size=0x154) addr:0x020efc34
-_ZN18CSkyCapturePokemon19func_ov003_020efd88Ev kind:function(arm,size=0xf8) addr:0x020efd88
-_ZN18CSkyCapturePokemon19func_ov003_020efe80Ei kind:function(arm,size=0x3c) addr:0x020efe80
+_ZN15CCapturePokemon19func_ov003_020efc34Ei kind:function(arm,size=0x154) addr:0x020efc34
+_ZN15CCapturePokemon19func_ov003_020efd88Ev kind:function(arm,size=0xf8) addr:0x020efd88
+_ZN15CCapturePokemon19func_ov003_020efe80Ei kind:function(arm,size=0x3c) addr:0x020efe80
 _ZN15CCapturePokemon19func_ov003_020efebcEi kind:function(arm,size=0x794) addr:0x020efebc
-_ZN18CSkyCapturePokemon19func_ov003_020f0650Ei kind:function(arm,size=0x5c) addr:0x020f0650
+_ZN15CCapturePokemon19func_ov003_020f0650Ei kind:function(arm,size=0x5c) addr:0x020f0650
 _ZN15CCapturePokemon8func_v29Ev kind:function(arm,size=0x4c) addr:0x020f06ac
 _ZN15CCapturePokemon19func_ov003_020f06f8Ev kind:function(arm,size=0x384) addr:0x020f06f8
 _ZN15CCapturePokemon19func_ov003_020f0a7cEi kind:function(arm,size=0xbc) addr:0x020f0a7c
@@ -832,7 +832,7 @@ _ZN26CCapturePokemonNormalState7func_v1EiPP18Unkov003_020f49f0Z kind:function(ar
 _Z19func_ov003_020f49f0PvPP18Unkov003_020f49f0ZP21CCaptureCommandManagePh kind:function(arm,size=0x20) addr:0x020f49f0
 _ZN20CCapturePokemonState7func_v2Ev kind:function(arm,size=0x4) addr:0x020f4a10
 _ZN15CCapturePokemon19func_ov003_020f4a14EP17Unkov003_020f4a14 kind:function(arm,size=0x2ac) addr:0x020f4a14
-_Z19func_ov003_020f4cc0P11Unk020108b8 kind:function(arm,size=0x30) addr:0x020f4cc0
+_ZN15CCapturePokemon19func_ov003_020f4cc0Ev kind:function(arm,size=0x30) addr:0x020f4cc0
 _Z19func_ov003_020f4cf0P8UnkS32x2 kind:function(arm,size=0x74) addr:0x020f4cf0
 _ZN11Unk020031ac19func_ov003_020f4d64EPS_P18Unkov003_020f26f4Biii kind:function(arm,size=0x328) addr:0x020f4d64
 _ZN15CCapturePokemon19func_ov003_020f508cEi kind:function(arm,size=0x44) addr:0x020f508c
@@ -938,7 +938,7 @@ _ZN13CCaptureActor8func_v22EPv kind:function(arm,size=0xa0) addr:0x020f8bf8
 _ZN13CCaptureActor8func_v23EP8UnkS32x2 kind:function(arm,size=0x98) addr:0x020f8c98
 _ZN13CCaptureActor8func_v24EPvi kind:function(arm,size=0x50) addr:0x020f8d30
 _ZN13CCaptureActor8func_v25EPvS0_i kind:function(arm,size=0x54) addr:0x020f8d80
-_ZN20CCapturePichuSupport19func_ov003_020f8dd4Eii kind:function(arm,size=0x58) addr:0x020f8dd4
+_ZN13CCaptureActor19func_ov003_020f8dd4Eii kind:function(arm,size=0x58) addr:0x020f8dd4
 _ZN18Unkov003_020f8eacTC1Ev kind:function(arm,size=0x48) addr:0x020f8e2c
 _ZN18Unkov003_020f8eacTD1Ev kind:function(arm,size=0x38) addr:0x020f8e74
 _ZN18Unkov003_020f8eacT19func_ov003_020f8eacEv kind:function(arm,size=0x300) addr:0x020f8eac
@@ -2242,13 +2242,13 @@ __FUNCTION__$7545 kind:data(byte[9]) addr:0x0211c42c local
 _ZTI19CCaptureResultState kind:data(any) addr:0x0211c438 weak
 _ZTS19CCaptureResultState kind:data(byte[22]) addr:0x0211c444 weak
 _ZTV19CCaptureResultState kind:data(any) addr:0x0211c45c
-@7667 kind:data(byte[23]) addr:0x0211c47c local
-__FUNCTION__$6886 kind:data(byte[9]) addr:0x0211c494 local
+@7693 kind:data(byte[23]) addr:0x0211c47c local
+__FUNCTION__$6870 kind:data(byte[9]) addr:0x0211c494 local
 _ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
 _ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
-@7070 kind:data(byte[27]) addr:0x0211c4e8 local
-__FUNCTION__$7161 kind:data(byte[9]) addr:0x0211c504 local
+@7054 kind:data(byte[27]) addr:0x0211c4e8 local
+__FUNCTION__$7176 kind:data(byte[9]) addr:0x0211c504 local
 _ZTI25CCaptureCheckReleaseState kind:data(any) addr:0x0211c510 weak
 _ZTS25CCaptureCheckReleaseState kind:data(any) addr:0x0211c51c weak
 _ZTV25CCaptureCheckReleaseState kind:data(any) addr:0x0211c538
@@ -2493,7 +2493,7 @@ data_ov003_02122538 kind:bss(size=0xc) addr:0x02122538
 data_ov003_02122544 kind:bss(size=0x10) addr:0x02122544
 @7495 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss(size=0x114) addr:0x02122560
-@6848 kind:bss addr:0x02122674 local
+@6832 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss(size=0x120) addr:0x02122680
 @7140 kind:bss addr:0x021227a0 local
 data_ov003_021227ac kind:bss(size=0x40) addr:0x021227ac

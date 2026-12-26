@@ -50,7 +50,7 @@ void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a
     mUnk_10 = a2;
     mUnk_f8.func_v9(mUnk_08, mUnk_0c);
     mUnk_f8.func_02010968(mUnk_10);
-    ((CCapturePichuSupport *) &mUnk_f8)->func_ov003_020f8dd4(0, 0);
+    mUnk_f8.func_ov003_020f8dd4(0, 0);
     mUnk_f8.mUnk_1e0 = 1;
     func_ov003_020eae54();
 }

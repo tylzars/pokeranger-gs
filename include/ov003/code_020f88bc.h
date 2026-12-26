@@ -19,6 +19,8 @@ public:
     virtual s32 func_v24(void *a1, s32 a2);
     virtual s32 func_v25(void *a1, void *a2, s32 a3);
 
+    void func_ov003_020f8dd4(s32 a1, s32 a2);
+
     Unk020031ac func_1d4_inline() {
         struct Unkov003_020eb170C v1;
         v1 = *(struct Unkov003_020eb170C *) &mUnk_1d4;

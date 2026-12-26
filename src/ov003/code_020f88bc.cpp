@@ -118,7 +118,7 @@ s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     return func_02003ca0((UnkS32x2 *) p1, (s32) p2, (s32) a3, (UnkS32x4 *) &sp0);
 }
 
-void CCapturePichuSupport::func_ov003_020f8dd4(s32 a1, s32 a2) {
+void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
     Unk020031ac *v1 = func_v11();
     mUnk_1d4 = v1->mUnk_00;
     mUnk_1d8 = v1->mUnk_04;
