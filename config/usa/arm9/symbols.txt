@@ -5951,7 +5951,7 @@ data_020aa054 kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss addr:0x020aa0a0
-@120 kind:bss addr:0x020aa0bc
+@2071 kind:bss addr:0x020aa0bc local
 data_020aa0c8 kind:bss addr:0x020aa0c8
 @120 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss addr:0x020aa0f4

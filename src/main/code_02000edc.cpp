@@ -27,6 +27,8 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 
+Unk020011cc data_020aa0c8;
+
 s32 func_02000dec(...);
 
 void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
