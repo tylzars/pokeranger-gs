@@ -415,7 +415,7 @@ public:
     struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
     void func_02028820(s32 a1, s32 a2);
     void func_020288e4(u32 a1, s32 a2);
-    s32 func_02028af4(s32 a1, s32 a2);
+    void func_02028af4(s32 a1, s32 a2);
     void func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *a4, s32 a5);
     void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02028e3c(s32 a1);
