@@ -102,7 +102,7 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
     s32 v3;
     Vec3 sp3c;
     Vec3 sp30;
-    u8 sp0[48];
+    MtxFx43 sp0;
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
@@ -110,9 +110,9 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
     sp30.x = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.y = 0;
     sp30.z = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x80000;
-    MTX_Identity43_(sp0);
-    MTX_RotX43_(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
-    MTX_MultVec43(&sp30, (const MtxFx43 *) sp0, &sp3c);
+    MTX_Identity43_(&sp0);
+    MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
+    MTX_MultVec43(&sp30, &sp0, &sp3c);
     a1->mUnk_20 = sp3c.x >> 0xc;
     a1->mUnk_24 = sp3c.z >> 0xc;
     a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;

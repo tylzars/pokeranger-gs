@@ -173,31 +173,6 @@ void CEnvEffectRoar::func_v29() {
     mUnk_0c = 1;
 }
 
-struct Unk0203c2fcB;
-
-struct Unk0203c2fcB {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x14];
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ u8 pad_4a[0x12];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x2c];
-};
-
 static inline void func_0203c2fc_inline(s32 a0, s32 a1, s32 a2) {
     G3_Translate(a0, a1, a2);
 }
@@ -208,7 +183,7 @@ static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
 
 void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
     IDrawableListener *v3 __attribute__((aligned(4)));
-    struct Unk0203c2fcB *v1;
+    struct Unk0203c61c *v1;
     s32 v2;
 
     v3 = a1;
@@ -216,11 +191,11 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v1 = (struct Unk0203c2fcB *) mUnk_3c8.mUnk_00;
+        v1 = (struct Unk0203c61c *) mUnk_3c8.mUnk_00;
         for (v2 = 0; v2 < 3; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                mUnk_27c[0].mUnk_18 = v1->mUnk_48;
+                mUnk_27c[0].mUnk_18 = v1->mUnk_44.mUnk_04;
                 mUnk_27c[0].mUnk_14 = v1->mUnk_08;
                 func_020292c4(&mUnk_27c[0]);
                 MI_SendGXCommand(3, mUnk_1c, mUnk_24);
@@ -229,20 +204,20 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 {
                     s32 p0 = mUnk_254[0];
                     s32 q = mUnk_268[0];
-                    mUnk_240[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_5c) >> 0xc;
-                    mUnk_24a[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                    mUnk_240[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
+                    mUnk_24a[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
                 }
                 func_0203c2fc_inline(-mUnk_240[0], -mUnk_24a[0], 0);
-                func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
+                func_0203c2fc_inline2(v1->mUnk_50.mUnk_00.mUnk_0c, v1->mUnk_50.mUnk_00.mUnk_10, 0x1000);
                 MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
             }
             G3_PopMtx(1);
         }
-        v1 = (struct Unk0203c2fcB *) mUnk_3c8.mUnk_04;
+        v1 = (struct Unk0203c61c *) mUnk_3c8.mUnk_04;
         for (v2 = 0; v2 < 8; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
-                mUnk_27c[1].mUnk_18 = v1->mUnk_48;
+                mUnk_27c[1].mUnk_18 = v1->mUnk_44.mUnk_04;
                 mUnk_27c[1].mUnk_14 = v1->mUnk_08;
                 func_020292c4(&mUnk_27c[1]);
                 MI_SendGXCommand(3, mUnk_1c, mUnk_24);
@@ -253,12 +228,12 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 {
                     s32 p1 = mUnk_254[1];
                     s32 q = mUnk_268[1];
-                    mUnk_240[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_5c) >> 0xc;
-                    mUnk_24a[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                    mUnk_240[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_50.mUnk_00.mUnk_0c) >> 0xc;
+                    mUnk_24a[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_50.mUnk_00.mUnk_10) >> 0xc;
                 }
                 func_0203c2fc_inline(-mUnk_240[1], -mUnk_24a[1], 0);
                 G3_RotZ(v1->mUnk_1c, v1->mUnk_20);
-                func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
+                func_0203c2fc_inline2(v1->mUnk_50.mUnk_00.mUnk_0c, v1->mUnk_50.mUnk_00.mUnk_10, 0x1000);
                 MI_SendGXCommand(3, mUnk_28[1], mUnk_3c[1]);
             }
             G3_PopMtx(1);

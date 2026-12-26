@@ -103,31 +103,25 @@ void CEnvEffectStorm::func_0202ab18(struct Unk0202ab18 *a1) {
     func_0202b204(0, a1->mUnk_7c);
 }
 
-struct Unk0202ab78Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 mUnk_08;
-};
-
 void CEnvEffectStorm::func_0202ab78(struct Unk0202ab18 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0202ab78Y sp3c;
-    struct UnkS32x3 sp30;
-    u8 sp0[48];
+    Vec3 sp3c;
+    Vec3 sp30;
+    MtxFx43 sp0;
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
     v3 = ((s16 *) &FX_SinCosTable_)[v2];
-    sp30.mUnk_00 = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
-    sp30.mUnk_04 = 0;
-    sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x58000;
-    MTX_Identity43_(sp0);
-    MTX_RotX43_(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
-    MTX_MultVec43((const Vec3 *) &sp30, (const MtxFx43 *) sp0, (Vec3 *) &sp3c);
-    a1->mUnk_1c = sp3c.mUnk_00 >> 0xc;
-    a1->mUnk_20 = sp3c.mUnk_08 >> 0xc;
+    sp30.x = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
+    sp30.y = 0;
+    sp30.z = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x58000;
+    MTX_Identity43_(&sp0);
+    MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
+    MTX_MultVec43(&sp30, &sp0, &sp3c);
+    a1->mUnk_1c = sp3c.x >> 0xc;
+    a1->mUnk_20 = sp3c.z >> 0xc;
     a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;
 }
 

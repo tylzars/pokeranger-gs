@@ -45,31 +45,6 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-struct Unk0203c2fcB;
-
-struct Unk0203c2fcB {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x14];
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ u8 pad_4a[0x12];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x2c];
-};
-
 CEnvEffectMorpthPrimTri::CEnvEffectMorpthPrimTri() {
     mUnk_70 = 0;
     mUnk_80 = 0;
