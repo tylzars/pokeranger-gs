@@ -54,15 +54,6 @@ public:
     /* 08 */ CDoubleDigitCounter *mUnk_08;
 };
 
-class CQuintupleDigitCounter {
-public:
-    CQuintupleDigitCounter();
-    virtual ~CQuintupleDigitCounter();
-
-    /* 04 */ CTripleDigitCounter *mUnk_04;
-    /* 08 */ CDoubleDigitCounter *mUnk_08;
-};
-
 class CQuadrupleDigitCounter {
 public:
     void func_ov026_020d0c50(s32 a1);
@@ -72,6 +63,15 @@ public:
 
     /* 4 */ CDoubleDigitCounter *mUnk_04;
     /* 8 */ CDoubleDigitCounter *mUnk_08;
+};
+
+class CQuintupleDigitCounter {
+public:
+    CQuintupleDigitCounter();
+    virtual ~CQuintupleDigitCounter();
+
+    /* 04 */ CTripleDigitCounter *mUnk_04;
+    /* 08 */ CDoubleDigitCounter *mUnk_08;
 };
 
 struct Unkov026_020d036cZ {
