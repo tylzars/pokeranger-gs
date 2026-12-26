@@ -14,6 +14,7 @@ struct Unkov003_020e9ef8B;
 class CCaptureActorDataManage;
 struct Unk0205f25c;
 struct Unkov003_020ea56cV;
+struct Unkov003_020e9ef8B;
 
 struct Unk02055e5cV {
     /* 0 */ s32 mUnk_00;
@@ -30,8 +31,7 @@ struct Unkov003_020e9ef8B {
     /* 4d */ u8 mUnk_4d;
 };
 
-struct Unkov003_020ead48;
-struct Unkov003_020ead48;
+struct Unkov003_020eb7c4;
 struct Unkov003_020ea56cV {
     Unkov003_020ea56cV();
     ~Unkov003_020ea56cV();
@@ -44,8 +44,8 @@ struct Unkov003_020ea56cV {
     s32 func_ov003_020ea378();
     void func_ov003_020ea4ec();
     void func_ov003_020ea56c(s32 a1);
-    void func_ov003_020ead48(struct Unkov003_020ead48 *a1, s32 a2);
-    void func_ov003_020eadec(struct Unkov003_020ead48 *a1, s32 a2, CActor *a3);
+    void func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a2);
+    void func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a2, CActor *a3);
     void func_ov003_020eae54();
     void func_ov003_020eaed4();
     void func_ov003_020eaf6c();
@@ -54,7 +54,7 @@ struct Unkov003_020ea56cV {
     s32 func_ov003_020eb088();
     s32 func_ov003_020eb4f4();
     void func_ov003_020ea688(s32 a1);
-    void func_ov003_020e9e30(s32 a1, CPokemonSkill *a2);
+    void func_ov003_020e9e30(class CCapturePlayer *a1, CPokemonSkill *a2);
 
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;
@@ -88,7 +88,7 @@ struct Unkov003_020ea56cV {
     /* 2dc */ CActor *mUnk_2dc;
     /* 2e0 */ CActor mUnk_2e0;
     /* 4b4 */ CActorDataManage mUnk_4b4;
-    /* 4ec */ s32 mUnk_4ec;
+    /* 4ec */ class CCapturePlayer *mUnk_4ec;
     /* 4f0 */ struct Unk0205f25c *mUnk_4f0;
     /* 4f4 */ struct Unkov003_020e9ef8B *mUnk_4f4;
     /* 4f8 */ struct Unk02042074 *mUnk_4f8;

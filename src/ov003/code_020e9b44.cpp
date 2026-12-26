@@ -97,7 +97,7 @@ Unkov003_020ea56cV::~Unkov003_020ea56cV() {
     func_ov003_020e9ebc();
 }
 
-void Unkov003_020ea56cV::func_ov003_020e9e30(s32 a1, CPokemonSkill *a2) {
+void Unkov003_020ea56cV::func_ov003_020e9e30(CCapturePlayer *a1, CPokemonSkill *a2) {
     func_ov003_020e9ebc();
     mUnk_06 = 0;
     mUnk_4b4.func_0200e4f0(0xa);

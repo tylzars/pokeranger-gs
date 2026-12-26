@@ -10,7 +10,7 @@ struct Unkov003_020ed230;
 struct Unkov003_020ece40;
 struct Unkov003_020ecd08_2;
 struct Unkov003_020ec980B;
-struct Unkov003_020ead48;
+struct Unkov003_020eb7c4;
 struct Unkov003_020ecb40;
 struct Unkov003_020ecba4;
 struct Unkov003_020ecd08;
@@ -65,9 +65,9 @@ struct Unkov003_020ed1d0 {
     /* 3a74 */ COBJText mUnk_3a74;
 };
 
-struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1);
-s32 func_ov003_020eca68(struct Unkov003_020ead48 *a0);
-s32 func_ov003_020ecadc(struct Unkov003_020ead48 *a0);
+struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020eb7c4 *a1);
+s32 func_ov003_020eca68(struct Unkov003_020eb7c4 *a0);
+s32 func_ov003_020ecadc(struct Unkov003_020eb7c4 *a0);
 void func_ov003_020ecba4(struct Unkov003_020ecba4 *a0, s32 a1);
 void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0);
 void func_ov003_020ece40(struct Unkov003_020ece40 *a0, s32 a1, s32 a2);

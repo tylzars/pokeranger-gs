@@ -30,7 +30,7 @@ struct Unkov003_020ec980B;
 static inline s32 InArea980(const Unk020031ac &p) {
     return p.mUnk_00 >= -0x40000 && p.mUnk_00 < 0x140000 && p.mUnk_04 >= -0x40000 && p.mUnk_04 < 0x140000;
 }
-struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
+struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020eb7c4 *a1) {
     struct Unkov003_020ec980B **v3;
     struct Unkov003_020ec980B **v1;
     s32 v2;
@@ -61,7 +61,7 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
 
 u8 data_ov003_0211e694;
 
-s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
+s32 func_ov003_020eca68(Unkov003_020eb7c4 *a0) {
     class CCaptureCommandManage *a = data_ov003_0211e234;
 
     if (a0->mUnk_ed9 == 3 && a0->mUnk_ed0 != NULL) {
@@ -77,7 +77,7 @@ s32 func_ov003_020eca68(Unkov003_020ead48 *a0) {
     return 0;
 }
 
-s32 func_ov003_020ecadc(Unkov003_020ead48 *a0) {
+s32 func_ov003_020ecadc(Unkov003_020eb7c4 *a0) {
     if (a0->mUnk_ed9 == 3 && a0->mUnk_ed0 != NULL) {
         BOOL b = FALSE;
 

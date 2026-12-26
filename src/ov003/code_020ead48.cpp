@@ -24,7 +24,7 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_021198c8.h"
 
-void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020ead48 *a1, s32 a2) {
+void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a2) {
     mUnk_08 = a1->mUnk_00;
     mUnk_0c = a1->mUnk_04;
     mUnk_10 = a2;
@@ -32,18 +32,18 @@ void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020ead48 *a1, s32 a
     mUnk_f8.func_02010968(mUnk_10);
 }
 
-void func_ov003_020ead8c(struct Unkov003_020ead8c *a0) {
+void func_ov003_020ead8c(struct Unkov003_020ea56cV *a0) {
     a0->mUnk_4f0 = data_020bd37c.func_0205f25c(a0->mUnk_00);
     a0->mUnk_4f4 = (struct Unkov003_020e9ef8B *) data_020b7c78.func_02041f5c(a0->mUnk_00);
-    a0->mUnk_4f8 = data_020b7ca4.func_02042074(a0->mUnk_02);
+    a0->mUnk_4f8 = (Unk02042074 *) data_020b7ca4.func_02042074(a0->mUnk_02);
     a0->mUnk_27 = a0->mUnk_4f4->mUnk_4d;
 }
 
-void func_ov003_020eade0(struct Unkov003_020ea02c *a0) {
+void func_ov003_020eade0(struct Unkov003_020ea56cV *a0) {
     a0->mUnk_22 = 4;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020ead48 *a1, s32 a2, CActor *a3) {
+void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a2, CActor *a3) {
     mUnk_2dc = a3;
     mUnk_08 = a1->mUnk_00;
     mUnk_0c = a1->mUnk_04;

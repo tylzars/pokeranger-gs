@@ -76,11 +76,11 @@ struct Unkov003_020e3610Z {
 void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
     s32 v1;
     s32 v2;
-    struct Unkov003_020ead48 *v3;
+    struct Unkov003_020eb7c4 *v3;
     struct Unkov003_020e3610Z *v4;
     s32 v5;
     Unkov003_020ea56cV *v6;
-    struct Unkov003_020ead48 *v7;
+    struct Unkov003_020eb7c4 *v7;
     s32 v8;
     Unkov003_020ea56cV *v9;
     s32 v10;
@@ -88,7 +88,7 @@ void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
     s32 v12;
     CCapturePlayer *v13;
     CActor *v14;
-    struct Unkov003_020ead48 *v15;
+    struct Unkov003_020eb7c4 *v15;
     s32 v16;
     Unkov003_020ea56cV *v17;
     Unkov003_020ea56cV *v18;
@@ -157,7 +157,7 @@ void func_ov003_020e3610(CCapturePlayer *a0, Unkov003_020d11d4C *a1) {
     if (a0->mUnk_44c8->func_ov003_020d40cc()) {
         return;
     }
-    v15 = (Unkov003_020ead48 *) (a1->mUnk_01);
+    v15 = (Unkov003_020eb7c4 *) (a1->mUnk_01);
     if (!(((s32) v15 & 0x80) != 0) || !((v15 = a0->mUnk_33ac))) {
         return;
     }

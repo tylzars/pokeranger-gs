@@ -60,6 +60,7 @@ struct Unk02042074 {
     /* 6 */ u8 mUnk_06;
     /* 7 */ u8 mUnk_07;
     /* 8 */ u8 mUnk_08;
+    /* 9 */ u8 mUnk_09;
 };
 
 struct Unk0205ba6cY {

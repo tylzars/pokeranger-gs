@@ -3,24 +3,11 @@
 #include "types.h"
 
 struct Unkov003_020e9ef8B;
-struct Unkov003_020ea02c;
-struct Unkov003_020ea4ecX;
 struct Unkov003_020ea56cV;
-struct Unkov003_020ead48;
-struct Unkov003_020ead8c;
-struct Unkov003_020eaf6cY;
+struct Unkov003_020ea4ecX;
+struct Unkov003_020eb7c4;
 class CActor;
 
-struct Unkov003_020ead8c {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u8 pad_04[0x23];
-    /* 027 */ u8 mUnk_27;
-    /* 028 */ u8 pad_28[0x4c8];
-    /* 4f0 */ void *mUnk_4f0;
-    /* 4f4 */ struct Unkov003_020e9ef8B *mUnk_4f4;
-    /* 4f8 */ void *mUnk_4f8;
-};
 
-void func_ov003_020ead8c(struct Unkov003_020ead8c *a0);
-void func_ov003_020eade0(struct Unkov003_020ea02c *a0);
+void func_ov003_020ead8c(struct Unkov003_020ea56cV *a0);
+void func_ov003_020eade0(struct Unkov003_020ea56cV *a0);

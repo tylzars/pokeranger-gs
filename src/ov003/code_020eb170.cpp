@@ -42,7 +42,7 @@ static inline CCaptureActor *func_ov003_020eb170_inline(s32 a0, s32 a1) {
     return ((CCapturePokemonManage *) a0)->func_ov003_020f3408(a1);
 }
 
-s32 func_ov003_020eb170(struct Unkov003_020ea02c *a0) {
+s32 func_ov003_020eb170(struct Unkov003_020ea56cV *a0) {
     s32 v5;
     s32 v4;
     CCaptureCommandManage *v1 = data_ov003_0211e234;
@@ -262,23 +262,20 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     return 0;
 }
 
-void func_ov003_020eb748(struct Unkov003_020eaf6cY *a0) {
-    struct Unkov003_020eaf6cZ **v1;
-
-    ((struct Unkov003_020ea56cV *) a0)->func_ov003_020eaf6c();
+void func_ov003_020eb748(struct Unkov003_020ea56cV *a0) {
+    a0->func_ov003_020eaf6c();
     if (a0->mUnk_23 != 0) {
-        v1 = a0->mUnk_f4;
-        (*v1)->mUnk_24(v1);
+        a0->mUnk_f4->func_v9();
     }
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-        ((struct Unkov003_020ea56cV *) a0)->func_ov003_020eafa0();
+        a0->func_ov003_020eafa0();
         return;
     }
     a0->mUnk_26 = 0;
     a0->mUnk_12 = 1;
 }
 
-u8 func_ov003_020eb7a8(struct Unkov003_020ea02c *a0, s32 a1) {
+u8 func_ov003_020eb7a8(struct Unkov003_020ea56cV *a0, s32 a1) {
     switch (a1) {
         case 0:
             return a0->mUnk_4f8->mUnk_06;
@@ -301,7 +298,7 @@ Unkov003_020eb7c4::~Unkov003_020eb7c4() {
     func_ov003_020ebad8();
 }
 
-void Unkov003_020eb7c4::func_ov003_020eb850(s32 a1, s32 a2, s32 a3) {
+void Unkov003_020eb7c4::func_ov003_020eb850(s32 a1, CCapturePlayer *a2, s32 a3) {
     s32 v1;
 
     mUnk_eb8 = &data_ov003_0211e4dc;
