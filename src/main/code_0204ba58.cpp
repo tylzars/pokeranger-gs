@@ -101,14 +101,10 @@ void CCommuIcon::func_v0(s32 a1) {
     }
 }
 
-void func_0204bf30(struct Unk0204bf30 *a0) {
-    s32 v1;
-    struct Unk01ff8050B **v2;
-
-    for (v1 = 0; v1 < 4; v1++) {
+void func_0204bf30(CCommuIcon *a0) {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         if (a0->mUnk_18[v1] != 0) {
-            v2 = a0->mUnk_08[v1];
-            (*v2)->mUnk_0c(v2);
+            a0->mUnk_08[v1]->func_v3();
         }
     }
 }

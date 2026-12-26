@@ -8,7 +8,6 @@ struct Unk02010668;
 Unk0203f4a8;
 class CCommuDataManager;
 class CCommuWaitingRoomContext;
-struct Unkov002_02114490Z;
 
 class CCommuWaitingRoomContext : public CCommuContext {
 public:
@@ -27,7 +26,7 @@ public:
     virtual void func_v9(Unk0203f4a8 *a1);
     virtual void func_v17();
     virtual void func_v40(s32 a1, s32 a2);
-    virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
+    virtual void func_v42(CCommuDataManager *a1, s32 a2);
     struct Unk02010668 *func_ov002_02115308(s32 a1, s32 a2, s32 a3);
 
     /* 56b8 */ CActorDataManage mUnk_56b8[4];

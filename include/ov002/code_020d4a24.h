@@ -21,7 +21,6 @@ struct Unkov002_02126138;
 struct Unkov003_02122cd8;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
-struct UnkStruct_020eb058;
 struct Unkov026_020d099cA;
 struct Unkov026_020e6290;
 
@@ -70,7 +69,7 @@ struct Unkov026_020e6290 {
     /* 4 */ s32 (*mUnk_04)(...);
 };
 
-struct UnkStruct_020eb058 *func_ov002_020d4ccc(void);
+class CFieldPartyManage *func_ov002_020d4ccc(void);
 class CFieldPartyNpcManage *func_ov002_020d4cd8(void);
 
 void func_0200befc(void *a0);

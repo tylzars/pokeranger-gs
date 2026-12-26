@@ -9,7 +9,6 @@ class UnkStruct_02016094;
 struct Unk01ff8050B;
 struct Unk02016538;
 struct Unk0204b9a8;
-struct Unk0204bf30;
 class UnkStruct_0204e5d0;
 class CCommuDataManager;
 class CCommuFieldUpperNormal;
@@ -39,12 +38,6 @@ struct Unk0204b9a8 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mUnk_04[3];
     /* a */ s16 mUnk_0a[1];
-};
-
-struct Unk0204bf30 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk01ff8050B **mUnk_08[4];
-    /* 18 */ s32 mUnk_18[1];
 };
 
 class CCommuFieldUpper {
@@ -156,4 +149,4 @@ public:
     /* 314 */ u8 pad_314[0x8];
 };
 
-void func_0204bf30(struct Unk0204bf30 *a0);
+void func_0204bf30(class CCommuIcon *a0);

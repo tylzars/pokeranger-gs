@@ -138,8 +138,8 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                 a1->mUnk_1f48->mUnk_18 = 1;
             }
 
-            struct Unkov002_020dfaccB *p = (struct Unkov002_020dfaccB *) data_020b7954.func_0203f478(a1->mUnk_1f30);
-            struct Unkov002_020dfaccB *q = (struct Unkov002_020dfaccB *) data_020b7954.func_0203f478(a1->mUnk_1f68);
+            struct Unk0203f478 *p = data_020b7954.func_0203f478(a1->mUnk_1f30);
+            struct Unk0203f478 *q = data_020b7954.func_0203f478(a1->mUnk_1f68);
 
             if (a1->mUnk_1f6a >= 0) {
                 a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, 0);

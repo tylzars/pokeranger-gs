@@ -382,8 +382,8 @@ void CFieldContext::func_ov002_020d4ae8(struct Unk020d4140B *info) {
     mUnk_b0.func_ov002_020d37a8();
 }
 
-struct UnkStruct_020eb058 *func_ov002_020d4ccc(void) {
-    return (struct UnkStruct_020eb058 *) &data_ov002_0212981c;
+CFieldPartyManage *func_ov002_020d4ccc(void) {
+    return &data_ov002_0212981c;
 }
 
 CFieldPartyNpcManage *func_ov002_020d4cd8(void) {

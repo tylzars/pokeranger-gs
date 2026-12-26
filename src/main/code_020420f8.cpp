@@ -933,7 +933,7 @@ static inline s32 *func_020441bc_inline2(s32 i) {
 
     return &v1[i % 3];
 }
-s32 func_020441bc(struct Unk020441bcZ *a0, s32 a1) {
+s32 func_020441bc(CCommuDataManager *a0, s32 a1) {
     s32 v2;
     s32 v3;
     struct Unk0204b8b8 *v5;

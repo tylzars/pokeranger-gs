@@ -4,12 +4,6 @@
 #include "main/code_020422a4.h"
 
 class CCommuContext;
-struct Unkov002_02114490Z;
-
-struct Unkov002_02114490Z {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
 
 extern class CCommuFieldState data_ov002_0212c4f4;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;

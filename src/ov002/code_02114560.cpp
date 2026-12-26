@@ -282,7 +282,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
     v16->func_ov002_020d4140_inline(v17);
     v18 = mUnk_2184;
     v18->func_0205a2a8(func_v22(-1), 1);
-    func_v42((struct Unkov002_02114490Z **) param_2, v3);
+    func_v42(param_2, v3);
     param_2->func_02043cb0();
 }
 
@@ -323,7 +323,7 @@ void CCommuWaitingRoomContext::func_v17() {
     v3->func_v8();
 }
 
-void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
+void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     CFieldPlayer *v1 = func_v11(-1);
     struct Unk020422a4B *v2 = &data_020b874c.mUnk_12c[a2].mUnk_21a;
     u8 v4;

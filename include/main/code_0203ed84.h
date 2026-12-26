@@ -30,6 +30,18 @@ struct Unk020400f8B {
 };
 
 struct Unk0203f478 {
+    s32 func_ov002_020dfacc_inline() {
+        switch (mUnk_05) {
+            case 1:
+                return 1;
+            case 7:
+                return 2;
+            case 10:
+                return 3;
+        }
+        return 0;
+    }
+
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;

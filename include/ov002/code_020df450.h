@@ -65,21 +65,3 @@ struct Unkov002_020dfaccA {
     /* 0 */ u32 mUnk_00_10 : 22;
 };
 
-struct Unkov002_020dfaccB {
-    s32 func_ov002_020dfacc_inline() {
-        switch (mUnk_05) {
-            case 1:
-                return 1;
-            case 7:
-                return 2;
-            case 10:
-                return 3;
-        }
-        return 0;
-    }
-
-    /* 00 */ u8 pad_00[0x5];
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0x20];
-    /* 26 */ s16 mUnk_26;
-};

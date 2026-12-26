@@ -347,7 +347,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
     }
     func_ov003_020fefb4_inline(this);
     struct Unk0204b8b8 *q = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
-    func_020441bc((struct Unk020441bcZ *) func_ov003_020fefb4_inline(this), q->mUnk_08);
+    func_020441bc(func_ov003_020fefb4_inline(this), q->mUnk_08);
 }
 
 s32 func_ov003_020ff4a0(s32 a0) {
@@ -475,10 +475,10 @@ s32 CCommuCaptureContext::func_v21() {
 }
 
 void CCommuCaptureContext::func_v8() {
-    struct Unk0204bf30 *v1;
+    CCommuIcon *v1;
 
     CCaptureContext::func_v8();
-    v1 = (struct Unk0204bf30 *) mUnk_204;
+    v1 = mUnk_204;
     if (v1 == 0) {
         return;
     }

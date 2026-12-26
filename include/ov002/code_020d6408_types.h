@@ -817,10 +817,6 @@ struct CFieldActorManage : public CActorManage {
     void func_ov002_02105cac();
 };
 
-struct UnkStruct_020eb058 : public CFieldActorManage {
-    /* 14 */ s32 mUnk_14;
-};
-
 extern class CFieldPartyManage data_ov002_0212981c;
 
 extern class CFieldPartyNpcManage data_ov002_02129858;

@@ -8,7 +8,6 @@
 class CCommuDataManager;
 struct Unk01ff8050B;
 class CCommuDataManager;
-struct Unkov002_02114490Z;
 
 struct Unk02044c24Z {
     /* 00 */ s32 pad_00[8];

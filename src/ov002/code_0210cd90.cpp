@@ -469,7 +469,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
     } else {
         v10->mUnk_520 = 0;
     }
-    func_v42((struct Unkov002_02114490Z **) b, v1);
+    func_v42(b, v1);
     b->func_02043cb0();
 }
 
@@ -505,7 +505,7 @@ void CCommuContext::func_v5() {
     }
     v5 = mUnk_569c;
     if (v5) {
-        func_0204bf30((struct Unk0204bf30 *) v5);
+        func_0204bf30(v5);
     }
     v6 = mUnk_5698;
     v6->func_v3();
@@ -523,7 +523,7 @@ void CCommuContext::func_v17() {
     v1->func_v8();
 }
 
-void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
+void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     CFieldPlayer *v1;
     struct Unk020422a4B *v2;
     s32 v3;
@@ -576,7 +576,7 @@ void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     for (u8 i = 0; i < 4; i++) {
         data_020b874c.mUnk_12c[i].mUnk_214 = data_020b874c_inline3(i)->mUnk_01 & 0xf;
     }
-    ((CCommuDataManager *) a1)->func_02044308(a2);
+    a1->func_02044308(a2);
 }
 
 struct Unk0204b7b4B_15 {
@@ -714,19 +714,6 @@ void *CCommuContext::func_v14(s32 a1) {
 
 CMapPlacementDataLayerActor;
 
-struct Unkov002_0210ec20D {
-    void func_ov002_0210ec20_inline(s32 a, s32 b) {
-        mUnk_7f0 = a;
-        mUnk_7f1 = b;
-    }
-
-    /* 000 */ u8 pad_00[0x7f0];
-    /* 7f0 */ u8 mUnk_7f0;
-    /* 7f1 */ u8 mUnk_7f1;
-    /* 7f2 */ u8 pad_7f2[0x2];
-    /* 7f4 */ s32 mUnk_7f4;
-};
-
 static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
@@ -793,7 +780,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
                 continue;
             }
             CActor *p = mUnk_237c->func_02012934(NULL, 1);
-            ((struct Unkov002_0210ec20D *) p)->mUnk_7f4 = type;
+            ((UnkStruct_021100d8 *) p)->mUnk_7f4 = type;
             p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->func_02010668(r, 0);
             if (type != 3) {
@@ -802,7 +789,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
                 p->func_v7();
             }
             p->func_v5(4, 0);
-            ((struct Unkov002_0210ec20D *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
+            ((UnkStruct_021100d8 *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
                 mUnk_2434->func_0204c1fc(n)->mUnk_00 = u->mUnk_00;
                 mUnk_2434->func_0204c1fc(n)->mUnk_02 = u->mUnk_02;
@@ -1145,7 +1132,7 @@ void CCommuContext::func_ov002_0210fa18() {
     CActor *v11;
     v1 = data_020b99f8;
     v2 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
-    v3 = func_020441bc((struct Unk020441bcZ *) v1, v2->mUnk_08);
+    v3 = func_020441bc(v1, v2->mUnk_08);
     v4 = data_020b874c.mUnk_1024;
     if (data_020b61b0.func_02022664(0) == 0) {
         if (data_020b874c.mUnk_14 == 0) {
