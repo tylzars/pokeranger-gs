@@ -386,8 +386,8 @@ void CFieldUpperNormal::func_ov002_021077b8() {
 
 // non-matching: order
 s32 CFieldUpperNormal::func_ov002_0210783c() {
-    static s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
     static s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+    static s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
     s32 v2;
     Unk020bd32c *v1;
     struct Unkov002_02117438 *v3;
@@ -679,125 +679,4 @@ s32 CFieldUpperNormal::func_ov002_02108184() {
         return 0;
     }
     return v1->func_v31()->mUnk_7a != 0 ? 8 : 4;
-}
-
-CFieldUpperSingle::CFieldUpperSingle() {}
-
-CFieldUpperSingle::~CFieldUpperSingle() {}
-
-void CFieldUpperSingle::func_v2() {}
-
-void CFieldUpperSingle::func_v3() {
-    struct UnkS32x8 b28;
-    struct Unk02009e6c b0;
-
-    func_02009e34(&b28);
-    GXS_SetGraphicsMode(0);
-    GX_SetBankForSubBG(0x80);
-    GX_SetBankForSubOBJ(0x100);
-    GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64(&b28, 7);
-    b0.mUnk_08 = 0xc;
-    b0.mUnk_14 = 0;
-    b0.mUnk_18 = 0;
-    b0.mUnk_00 = 2;
-    b0.mUnk_04 = 2;
-    b0.mUnk_08 = 0xc;
-    b0.mUnk_0c = 0;
-    b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_020094f8(4, 0);
-    func_020094f8(5, 1);
-    func_020094f8(6, 2);
-    func_020094f8(7, 3);
-    GXS_SetVisiblePlane(0x18);
-    func_02009e60((u8 *) &b28);
-}
-
-void CFieldUpperSingle::func_v4() {
-    mUnk_2390 = 0;
-    mUnk_2394 = data_020bd32c.func_0205c418(0);
-    mUnk_2398 = data_020bd32c.func_0205c418(1) - 1;
-    mUnk_239c = 0;
-    if (mUnk_2394 >= 0xf) {
-        mUnk_2394 = 1;
-    }
-}
-
-s32 CFieldUpperSingle::func_v5() {
-    u32 v2;
-    s32 v3;
-
-    switch (mUnk_2390) {
-        case 0:
-            mUnk_08.func_0201620c(1, 0);
-            mUnk_08.func_02018354(1, mUnk_2394 + 0x135c, 0, 0, 0, 1, 0);
-            mUnk_2390 = 1;
-            return 0;
-        case 1:
-            if (mUnk_08.func_0201849c() != 0) {
-                if (mUnk_2394 == 6) {
-                    mUnk_23a0 = 0;
-                    v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
-                    if (v2 == 0x21) {
-                        mUnk_08.func_02016d6c(1, 0, 1);
-                        mUnk_08.func_02016d6c(1, 1, 1);
-                        mUnk_08.func_02016d6c(1, 2, 1);
-                        mUnk_08.func_02016d6c(1, 3, 1);
-                        mUnk_08.func_02016d6c(1, 4, 1);
-                        if (data_020bd32c.func_0205c3c8(0) == 1) {
-                            mUnk_08.func_02016c84(1, 0, 2);
-                            mUnk_23a0 |= 1;
-                        }
-                        if (data_020bd32c.func_0205c3c8(1) == 1) {
-                            mUnk_08.func_02016c84(1, 1, 2);
-                            mUnk_23a0 |= 2;
-                        }
-                        if (data_020bd32c.func_0205c3c8(2) == 1) {
-                            mUnk_08.func_02016c84(1, 2, 2);
-                            mUnk_23a0 |= 4;
-                        }
-                        if (data_020bd32c.func_0205c3c8(4) == 1) {
-                            mUnk_08.func_02016c84(1, 3, 2);
-                            mUnk_23a0 |= 8;
-                        }
-                        if (data_020bd32c.func_0205c3c8(5) == 5) {
-                            mUnk_08.func_02016c84(1, 4, 2);
-                            mUnk_23a0 |= 0x10;
-                        }
-                        v3 = mUnk_23a0;
-                        if ((v3 & 0x1f) == 0x1f) {
-                            mUnk_08.func_02016c84(1, 5, 6);
-                        } else if ((v3 & 0xf) == 0xf) {
-                            mUnk_08.func_02016c84(1, 5, 5);
-                        } else if ((v3 & 7) == 7) {
-                            mUnk_08.func_02016c84(1, 5, 4);
-                        } else {
-                            if ((v3 & 3) == 3) {
-                                mUnk_08.func_02016c84(1, 5, 3);
-                            } else {
-                                mUnk_08.func_02016d6c(1, 5, 0);
-                            }
-                        }
-                    } else if (v2 > 0x21) {
-                        mUnk_08.func_02016c84(1, 0, 2);
-                        mUnk_08.func_02016c84(1, 1, 2);
-                        mUnk_08.func_02016c84(1, 2, 2);
-                        mUnk_08.func_02016c84(1, 3, 2);
-                        mUnk_08.func_02016c84(1, 4, 2);
-                        mUnk_08.func_02016c84(1, 5, 6);
-                    }
-                }
-                mUnk_2390 = 2;
-                return 1;
-            }
-            break;
-        case 2:
-            return 1;
-    }
-    return 0;
-}
-
-void CFieldUpperSingle::func_v6() {
-    mUnk_08.func_02017d5c();
 }
