@@ -1920,7 +1920,11 @@ s32 CPokemonSkill::func_020560d4(Unk020031ac *a1) {
     return 1;
 }
 
-// non-matching: sched
+struct Unk02056300C {
+    /* 0 */ struct UnkS32x2 mUnk_00;
+    /* 8 */ s32 mUnk_08;
+};
+
 Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
     s32 v2;
     s32 v1;
@@ -1929,12 +1933,11 @@ Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
     s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
-    struct UnkS32x5 sp0;
+    struct UnkS32x2 sp0;
+    struct Unk02056300C sp8;
 
     if (a0->mUnk_0f != 0) {
         v1 = a0->mUnk_18c;
@@ -1950,23 +1953,19 @@ Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1) {
                 if (v6 != 0) {
                     v7 = v3->mUnk_242;
                     if (v7 != 7) {
-                        v8 = v3->mUnk_220;
-                        v9 = v3->mUnk_218;
-                        sp0.mUnk_08 = v9;
-                        sp0.mUnk_10 = v8;
-                        sp0.mUnk_0c = v3->mUnk_21c;
-                        if (v8 != 0) {
-                            v10 = v9 - a1->mUnk_00;
+                        sp8 = *(struct Unk02056300C *) &v3->mUnk_218;
+                        if (sp8.mUnk_08 != 0) {
+                            v10 = sp8.mUnk_00.mUnk_00 - a1->mUnk_00;
                             if (v10 < 0) {
                                 v10 = -v10;
                             }
                             sp0.mUnk_00 = v10;
-                            v11 = sp0.mUnk_0c - a1->mUnk_04;
+                            v11 = sp8.mUnk_00.mUnk_04 - a1->mUnk_04;
                             if (v11 < 0) {
                                 v11 = -v11;
                             }
                             sp0.mUnk_04 = v11;
-                            v12 = a1->mUnk_08 + v8;
+                            v12 = a1->mUnk_08 + sp8.mUnk_08;
                             if (sp0.mUnk_00 <= v12 && v11 <= v12 &&
                                 ((Unk020031ac *) &sp0)->func_020031ac() <= (s32) (((s64) v12 * v12 + 0x800) >> 12)) {
                                 return v3;
