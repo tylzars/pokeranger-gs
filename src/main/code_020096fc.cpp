@@ -44,7 +44,7 @@ void func_0200979c(s32 a0, s32 a1) {
 }
 
 void func_020097c4(s32 a0, s32 a1, s32 a2) {
-    data_020a21dc[a0](a1, a2, a2);
+    data_020a2144.mBgPtr[a0](a1, a2, a2);
 }
 
 void func_020097e4(s32 a0, s32 a1) {
@@ -64,27 +64,27 @@ void func_02009820(s32 a0, s32 a1) {
 }
 
 void func_02009834(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a217c[a0](a1, a2, a3, a3);
+    data_020a2144.mBgChar[a0](a1, a2, a3, a3);
 }
 
 void func_02009858(s32 a0, u16 *a1, s32 a2, s32 a3) {
-    data_020a21bc[a0](a1, a2, a3, a3);
+    data_020a2144.mBgScr[a0](a1, a2, a3, a3);
 }
 
 void func_0200987c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a216c[a0](a1, a2, a3, a3);
+    data_020a2144.mObj[a0](a1, a2, a3, a3);
 }
 
 void func_020098a0(s32 a0, struct Unk0200b91c *a1, s32 a2, s32 a3) {
-    data_020a2174[a0](a1, a2, a3, a3);
+    data_020a2144.mOam[a0](a1, a2, a3, a3);
 }
 
 void func_020098c4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2144[a0](a1, a2, a3, a3);
+    data_020a2144.mBgPltt[a0](a1, a2, a3, a3);
 }
 
 void func_020098e8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2154[a0](a1, a2, a3, a3);
+    data_020a2144.mObjPltt[a0](a1, a2, a3, a3);
 }
 
 void func_0200990c(void *a0, s32 a1, s32 a2) {
@@ -268,37 +268,3 @@ void UnkStruct_02009df8::func_02009de4(s32 a1) {
 }
 
 UnkStruct_02009df8::~UnkStruct_02009df8() {}
-
-s32 (*data_020a2144[4])(...) = {(s32(*)(...)) GX_LoadBGPltt, (s32(*)(...)) GXS_LoadBGPltt, (s32(*)(...)) func_020097f8,
-                                (s32(*)(...)) func_020097e4};
-
-s32 (*data_020a2154[6])(...) = {(s32(*)(...)) GX_LoadOBJPltt, (s32(*)(...)) GXS_LoadOBJPltt,
-                                (s32(*)(...)) func_02009820,  (s32(*)(...)) func_0200980c,
-                                (s32(*)(...)) func_0200967c,  (s32(*)(...)) func_02009674};
-
-s32 (*data_020a216c[2])(...) = {(s32(*)(...)) GX_LoadOBJ, (s32(*)(...)) GXS_LoadOBJ};
-
-s32 (*data_020a2174[2])(...) = {(s32(*)(...)) GX_LoadOAM, (s32(*)(...)) GXS_LoadOAM};
-
-s32 (*data_020a217c[16])(...) = {
-    (s32(*)(...)) GX_LoadBG0Char,    (s32(*)(...)) GX_LoadBG1Char,    (s32(*)(...)) GX_LoadBG2Char,
-    (s32(*)(...)) GX_LoadBG3Char,    (s32(*)(...)) GXS_LoadBG0Char,   (s32(*)(...)) GXS_LoadBG1Char,
-    (s32(*)(...)) GXS_LoadBG2Char,   (s32(*)(...)) GXS_LoadBG3Char,   (s32(*)(...)) G2_GetBG0CharPtr,
-    (s32(*)(...)) G2_GetBG1CharPtr,  (s32(*)(...)) G2_GetBG2CharPtr,  (s32(*)(...)) G2_GetBG3CharPtr,
-    (s32(*)(...)) G2S_GetBG0CharPtr, (s32(*)(...)) G2S_GetBG1CharPtr, (s32(*)(...)) G2S_GetBG2CharPtr,
-    (s32(*)(...)) G2S_GetBG3CharPtr};
-
-s32 (*data_020a21bc[8])(...) = {(s32(*)(...)) GX_LoadBG0Scr,  (s32(*)(...)) GX_LoadBG1Scr,
-                                (s32(*)(...)) GX_LoadBG2Scr,  (s32(*)(...)) GX_LoadBG3Scr,
-                                (s32(*)(...)) GXS_LoadBG0Scr, (s32(*)(...)) GXS_LoadBG1Scr,
-                                (s32(*)(...)) GXS_LoadBG2Scr, (s32(*)(...)) GXS_LoadBG3Scr};
-
-s32 (*data_020a21dc[24])(...) = {
-    (s32(*)(...)) func_0200979c,        (s32(*)(...)) func_02009774,    (s32(*)(...)) func_0200974c,
-    (s32(*)(...)) func_02009724,        (s32(*)(...)) func_020096fc,    (s32(*)(...)) WriteSubBg1Offset,
-    (s32(*)(...)) func_020096ac,        (s32(*)(...)) func_02009684,    (s32(*)(...)) G2_GetBG0ScrPtr,
-    (s32(*)(...)) G2_GetBG1ScrPtr,      (s32(*)(...)) G2_GetBG2ScrPtr,  (s32(*)(...)) G2_GetBG3ScrPtr,
-    (s32(*)(...)) G2S_GetBG0ScrPtr,     (s32(*)(...)) G2S_GetBG1ScrPtr, (s32(*)(...)) G2S_GetBG2ScrPtr,
-    (s32(*)(...)) G2S_GetBG3ScrPtr,     (s32(*)(...)) func_02009648,    (s32(*)(...)) func_0200961c,
-    (s32(*)(...)) func_020095f0,        (s32(*)(...)) func_020095c4,    (s32(*)(...)) WriteSubBg0CntMosaic,
-    (s32(*)(...)) WriteSubBg1CntMosaic, (s32(*)(...)) func_02009540,    (s32(*)(...)) func_02009514};

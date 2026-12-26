@@ -799,14 +799,14 @@ from:0x02009280 kind:arm_call to:0x02002150 module:main
 from:0x02009334 kind:load to:0x020aa2d4 module:main
 from:0x02009344 kind:arm_call to:0x02002150 module:main
 from:0x02009414 kind:load to:0x02096bac module:main
-from:0x02009510 kind:load to:0x020a223c module:main
-from:0x020097e0 kind:load to:0x020a21dc module:main
-from:0x02009854 kind:load to:0x020a217c module:main
-from:0x02009878 kind:load to:0x020a21bc module:main
-from:0x0200989c kind:load to:0x020a216c module:main
-from:0x020098c0 kind:load to:0x020a2174 module:main
+from:0x02009510 kind:load to:0x020a2144 add:0xf8 module:main
+from:0x020097e0 kind:load to:0x020a2144 add:0x98 module:main
+from:0x02009854 kind:load to:0x020a2144 add:0x38 module:main
+from:0x02009878 kind:load to:0x020a2144 add:0x78 module:main
+from:0x0200989c kind:load to:0x020a2144 add:0x28 module:main
+from:0x020098c0 kind:load to:0x020a2144 add:0x30 module:main
 from:0x020098e4 kind:load to:0x020a2144 module:main
-from:0x02009908 kind:load to:0x020a2154 module:main
+from:0x02009908 kind:load to:0x020a2144 add:0x10 module:main
 from:0x02009914 kind:load to:0x02075a48 module:main
 from:0x02009920 kind:load to:0x02075988 module:main
 from:0x0200992c kind:load to:0x020759e8 module:main

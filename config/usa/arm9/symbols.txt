@@ -5071,13 +5071,6 @@ data_020a2120 kind:data(byte[3]) addr:0x020a2120
 __FUNCTION__$2740 kind:data(byte[13]) addr:0x020a2124 local
 @3106 kind:data(byte[13]) addr:0x020a2134 local
 data_020a2144 kind:data(any) addr:0x020a2144
-data_020a2154 kind:data(any) addr:0x020a2154
-data_020a216c kind:data(any) addr:0x020a216c
-data_020a2174 kind:data(any) addr:0x020a2174
-data_020a217c kind:data(any) addr:0x020a217c
-data_020a21bc kind:data(any) addr:0x020a21bc
-data_020a21dc kind:data(any) addr:0x020a21dc
-data_020a223c kind:data(any) addr:0x020a223c
 data_020a227c kind:data(any) addr:0x020a227c
 _ZTI12CTextureBase kind:data(any) addr:0x020a229c weak
 _ZTS8CTexture kind:data(byte[10]) addr:0x020a22a4 weak
