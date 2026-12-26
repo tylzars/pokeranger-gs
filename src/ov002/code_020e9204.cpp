@@ -545,33 +545,20 @@ void func_ov002_020e986c(s32 a0, struct Unk020bd31c *a1, s32 a2) {
     ((CActor *) a1)->func_v5(a2, 0);
 }
 
-// non-matching: regs, sched
-void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020bd31c *a1, UnkS32x4 *a2,
-                         UnkS32x4 *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7 __attribute__((aligned(4)));
-
-    v3 = a3->mUnk_00;
-    v1 = a2->mUnk_00;
-    v4 = a3->mUnk_04;
-    s32 tV5 = a0->mUnk_130;
-    v2 = a2->mUnk_04;
-    a0->mUnk_130 = tV5 | 0x10;
-    v5 = (a1->mUnk_124 & ~0x3fff) + 0x2000 << 0x10;
-    v6 = FX_Atan2Idx(v4 - v2, v3 - v1);
-    v7 = func_02003228(v6 - (v5 >> 0x10));
-    if (v7 > 0x8000) {
-        v7 = 0x10000 - v7;
+void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020bd31c *a1, UnkS32x4 *a2, UnkS32x4 *a3) {
+    s32 dx = a3->mUnk_00 - a2->mUnk_00;
+    s32 dy = a3->mUnk_04 - a2->mUnk_04;
+    a0->mUnk_130 |= 0x10;
+    u16 h = (a1->mUnk_124 & ~0x3fff) + 0x2000;
+    s32 ang = FX_Atan2Idx(dy, dx);
+    s32 d = func_02003228(ang - h);
+    if (d > 0x8000) {
+        d = 0x10000 - d;
     }
-    if (v7 <= 0x2800) {
+    if (d <= 0x2800) {
         return;
     }
-    ((CActor *) a1)->func_02010968(v6);
+    ((CActor *) a1)->func_02010968(ang);
 }
 
 struct Unkov002_020e9918X {
