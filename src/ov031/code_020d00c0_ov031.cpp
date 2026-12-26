@@ -37,11 +37,6 @@ s32 func_02022800(u16 *a0);
 s32 func_020228ec(struct Unk020228ec *a0, s32 a1);
 
 extern class UnkStruct_020bd3f4 data_020bd3f4;
-extern u8 data_ov031_020d0648[];
-
-u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 struct Xy31_ {
     s32 x, y;
 };
@@ -85,7 +80,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     Set31_((struct Xy31_ *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x24),
            *(s16 *) ((u8 *) v2 + 4) << 0xc, *(s16 *) ((u8 *) v2 + 6) << 0xc);
     *(u8 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2f) = 0;
-    OS_SPrintf((char *) sp0, (const char *) data_ov031_020d0648, *(u8 *) ((u8 *) v2 + 8));
+    OS_SPrintf((char *) sp0, "c%03d_start", *(u8 *) ((u8 *) v2 + 8));
     data_020bd32c.func_0205c4d4((char *) sp0, 1);
     v4 = 0;
     v5 = (s32) data_020bd32c.mUnk_00;

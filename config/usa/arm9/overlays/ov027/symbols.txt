@@ -729,7 +729,7 @@ _ZN24UnkStruct_ov027_020e8de08HasErrorEv kind:function(arm,size=0x6c) addr:0x020
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9e30Ev kind:function(arm,size=0x50) addr:0x020e9e30
 data_ov027_020e9e80 kind:data(any) addr:0x020e9e80
 data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
-@7 kind:data(any) addr:0x020e9f94 local
+@7 kind:data(byte[26]) addr:0x020e9f94 local
 data_ov027_020e9fb0 kind:data(any) addr:0x020e9fb0
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
 @3815 kind:data(any) addr:0x020e9fd8 local
@@ -762,16 +762,16 @@ data_ov027_020ea934 kind:data(any) addr:0x020ea934
 data_ov027_020ea954 kind:data(any) addr:0x020ea954
 data_ov027_020ea97c kind:data(any) addr:0x020ea97c
 data_ov027_020ea984 kind:data(any) addr:0x020ea984
-data_ov027_020ea988 kind:data(any) addr:0x020ea988
+data_ov027_020ea988 kind:data(byte[31]) addr:0x020ea988
 data_ov027_020ea9a8 kind:data(any) addr:0x020ea9a8
 data_ov027_020ea9c8 kind:data(any) addr:0x020ea9c8
 data_ov027_020ea9d0 kind:data(any) addr:0x020ea9d0
 data_ov027_020ea9d8 kind:data(any) addr:0x020ea9d8
-data_ov027_020ea9e0 kind:data(any) addr:0x020ea9e0
-@227 kind:data(any) addr:0x020ea9e4 local
+data_ov027_020ea9e0 kind:data(byte[2]) addr:0x020ea9e0
+@227 kind:data(byte[3]) addr:0x020ea9e4 local
 data_ov027_020ea9e8 kind:data(any) addr:0x020ea9e8
 data_ov027_020ea9f4 kind:data(any) addr:0x020ea9f4
-data_ov027_020eaa00 kind:data(any) addr:0x020eaa00
+data_ov027_020eaa00 kind:data(byte[25]) addr:0x020eaa00
 data_ov027_020eaa1c kind:data(any) addr:0x020eaa1c
 data_ov027_020eaa34 kind:data(any) addr:0x020eaa34
 gLinkParentParameter kind:data(any) addr:0x020eaa60
@@ -786,7 +786,7 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 data_ov027_020eab0c kind:data(any) addr:0x020eab0c
 data_ov027_020eab7c kind:data(any) addr:0x020eab7c
 data_ov027_020eab94 kind:data(any) addr:0x020eab94
-@4124 kind:data(any) addr:0x020eaba8 local
+@4124 kind:data(byte[13]) addr:0x020eaba8 local
 @3589 kind:data(any) addr:0x020eabb8 local
 @3590 kind:data(any) addr:0x020eabc8 local
 @3595 kind:data(any) addr:0x020eabcc local

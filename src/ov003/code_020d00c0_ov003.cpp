@@ -31,8 +31,6 @@ class CCaptureContext *data_ov003_0211dde0;
 extern u8 data_ov003_0211de34[];
 
 u8 data_ov003_0211a78c[17] = "LoadResourceBase";
-u8 data_ov003_0211a7e4[20] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x53, 0x63, 0x65,
-                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 u8 data_ov003_0211ddf0[20];
 u8 data_ov003_0211de34[252];
 
@@ -111,7 +109,6 @@ void CCaptureScene::LoadResource() {
 struct Unkov003_02122498B;
 
 extern u8 data_ov003_0211a78c[];
-extern u8 data_ov003_0211a7e4[];
 extern struct Unkov003_02122498B *data_ov003_02122498;
 extern struct Unkov003_02122498B *data_ov003_0212250c;
 
@@ -123,7 +120,7 @@ void func_ov003_020d0304(Unkov003_020d02dc *a0) {
     CCaptureContext *v5;
     CCaptureContext *v6;
 
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211a7e4, 0xef, (const char *) data_ov003_0211a78c);
+    data_020aa2d4->func_02002960(0, "CaptureScene.cpp", 0xef, (const char *) data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
     v1->Init((struct Unk01ff8050B **) a0);
     v2 = data_ov003_0211dde0;
@@ -169,7 +166,7 @@ void CCaptureScene::ReleaseResource() {
     data_020b617c.func_02021c30(0);
     data_020b617c.func_020220ac(0x152, 0);
     data_020b617c.func_0202215c();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211a7e4, 0x130, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
 }
 
 void CCaptureScene::func_v14() {

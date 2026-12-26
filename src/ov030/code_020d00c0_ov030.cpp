@@ -46,8 +46,6 @@ CSignMemoContext data_ov030_020d5e30;
 
 struct Unkov030_020d1564Y *data_ov030_020d5e20;
 
-u8 data_ov030_020d5a2c[20] = {0x53, 0x69, 0x67, 0x6e, 0x4d, 0x65, 0x6d, 0x6f, 0x53, 0x63,
-                              0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};
 
 CSignMemoScene::CSignMemoScene() {}
 
@@ -87,7 +85,7 @@ void CSignMemoScene::InitGraphics() {
 }
 
 void CSignMemoScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (const char *) data_ov030_020d5a2c, 0x85, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0x85, __FUNCTION__);
     mUnk_14 = &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) mUnk_14->func_v0(1);
     mUnk_14->mUnk_50 = 1;
@@ -107,7 +105,7 @@ void CSignMemoScene::func_v15() {
 
 void CSignMemoScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov030_020d5a2c, 0xba, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0xba, __FUNCTION__);
     func_ov030_020d0644((s32) mUnk_14);
     mUnk_14 = 0;
     func_0206515c();

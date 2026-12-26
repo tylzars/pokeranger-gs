@@ -118,6 +118,7 @@ src/ov002/code_020e37bc.cpp:
     .text       start:0x020e37bc end:0x020e38b4
     .init       start:0x021200b8 end:0x021200f0
     .ctor       start:0x021207ec end:0x021207f0
+    .data       start:0x021212fc end:0x02121374
     .bss        start:0x02129028 end:0x02129040
 
 // provisional: file name and boundaries

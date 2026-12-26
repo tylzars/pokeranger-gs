@@ -376,20 +376,20 @@ _ZTS17CWaterEnemyObject kind:data(any) addr:0x020d8f94 weak
 _ZTV17CWaterEnemyObject kind:data(any) addr:0x020d8fa8
 data_ov023_020d8fb0 kind:data(any) addr:0x020d8fb0
 _ZTI22CWaterShotObjectManage kind:data(any) addr:0x020d9008 weak
-_ZTS22CWaterShotObjectManage kind:data(any) addr:0x020d9014 weak
+_ZTS22CWaterShotObjectManage kind:data(byte[25]) addr:0x020d9014 weak
 _ZTV22CWaterShotObjectManage kind:data(any) addr:0x020d9030 weak
 _ZTI16CWaterShotObject kind:data(any) addr:0x020d905c weak
-_ZTS16CWaterShotObject kind:data(any) addr:0x020d9068 weak
+_ZTS16CWaterShotObject kind:data(byte[19]) addr:0x020d9068 weak
 _ZTV16CWaterShotObject kind:data(any) addr:0x020d907c
 _ZTI11CWaterLaser kind:data(any) addr:0x020d90f4 weak
-_ZTS11CWaterLaser kind:data(any) addr:0x020d9100 weak
+_ZTS11CWaterLaser kind:data(byte[14]) addr:0x020d9100 weak
 _ZTV11CWaterLaser kind:data(any) addr:0x020d9110
 _ZTIN11CWaterActor9CDrawBlurE kind:data(any) addr:0x020d9170 weak
 _ZTVN11CWaterActor9CDrawBlurE kind:data(any) addr:0x020d917c
-_ZTSN11CWaterActor9CDrawBlurE kind:data(any) addr:0x020d9194 weak
+_ZTSN11CWaterActor9CDrawBlurE kind:data(byte[26]) addr:0x020d9194 weak
 _ZTV11CWaterActor kind:data(any) addr:0x020d91b0
 _ZTI12CWaterPlayer kind:data(any) addr:0x020d9210 weak
-_ZTS12CWaterPlayer kind:data(any) addr:0x020d921c weak
+_ZTS12CWaterPlayer kind:data(byte[15]) addr:0x020d921c weak
 _ZTV12CWaterPlayer kind:data(any) addr:0x020d922c
 _ZTI19CWaterPlayerControl kind:data(any) addr:0x020d928c weak
 _ZTV19CWaterPlayerControl kind:data(any) addr:0x020d9294
@@ -404,11 +404,11 @@ _ZTS21CWaterEnvEffectManage kind:data(any) addr:0x020d92f8 weak
 _ZTV21CWaterEnvEffectManage kind:data(any) addr:0x020d9310
 data_ov023_020d9318 kind:data(any) addr:0x020d9318
 _ZTI15CWaterEnvEffect kind:data(any) addr:0x020d933c
-_ZTS15CWaterEnvEffect kind:data(any) addr:0x020d9348
+_ZTS15CWaterEnvEffect kind:data(byte[18]) addr:0x020d9348
 _ZTV15CWaterEnvEffect kind:data(any) addr:0x020d935c
-data_ov023_020d93bc kind:data(any) addr:0x020d93bc
+data_ov023_020d93bc kind:data(byte[5]) addr:0x020d93bc
 _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
-_ZTS14CWaterObjTitle kind:data(any) addr:0x020d93d0
+_ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
 data_ov023_020d9460 kind:bss addr:0x020d9460
 @5567 kind:bss addr:0x020d9464 local

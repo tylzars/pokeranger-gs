@@ -19,7 +19,6 @@
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
 
-u8 data_ov002_02122e4c[19] = "sFallCrumbledFloor";
 
 static inline s32 func_ov002_020f162c_in(CFieldTargetObject *r, Unk020031ac *p) {
     s32 x0 = r->mUnk_840.mUnk_00;
@@ -75,7 +74,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(void *a1, s32 a2) {
             v12 = mUnk_85c;
             if (v11 > v12) {
                 func_v34(-1);
-                p1->func_ov002_020d8568((char *) data_ov002_02122e4c, 0, 0);
+                p1->func_ov002_020d8568("sFallCrumbledFloor", 0, 0);
                 p1->mUnk_1f18 = 7;
                 p1->mUnk_1f1c = 0;
                 mUnk_14 = 0x1000;

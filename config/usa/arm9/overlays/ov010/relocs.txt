@@ -4,7 +4,7 @@ from:0x020d00ec kind:arm_call to:0x020601cc module:main
 from:0x020d00f4 kind:arm_call to:0x02021d7c module:main
 from:0x020d0100 kind:arm_call to:0x0205c418 module:main
 from:0x020d0128 kind:arm_call to:0x020601d4 module:main
-from:0x020d0134 kind:load to:0x020d1ad0 module:overlay(10)
+from:0x020d0134 kind:load to:0x020d1ac8 add:0x8 module:overlay(10)
 from:0x020d0138 kind:load to:0x020b617c module:main
 from:0x020d013c kind:load to:0x020bd32c module:main
 from:0x020d0150 kind:arm_call to:0x020601d0 module:main

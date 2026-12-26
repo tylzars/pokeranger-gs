@@ -55,7 +55,6 @@
 struct Unkov028_020d233c *data_ov028_020dd700;
 CDemoContext data_ov028_020dd710;
 
-u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
 
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
@@ -122,7 +121,7 @@ void CDemoScene::LoadResource() {
     FS_LoadOverlay(0, id);
     h = ~(s32) func_ov028_020d22f0;
     v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
-    data_020aa2d4->func_02002960(0, (const char *) data_ov028_020dce40, 0xc5, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710;
     mUnk_10 = (CDemoState *) ((CDemoContext *) mUnk_14)->func_v0(1);
     mUnk_14->mUnk_1c0 = 1;
@@ -152,7 +151,7 @@ void CDemoScene::func_v14() {
 
 void CDemoScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov028_020dce40, 0x10e, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "DemoScene.cpp", 0x10e, __FUNCTION__);
     func_ov028_020d2410(mUnk_14);
     mUnk_14 = 0;
     func_0206515c();

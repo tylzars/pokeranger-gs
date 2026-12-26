@@ -64,7 +64,6 @@
 
 CSkyCaptureState data_ov003_02125564;
 
-u8 data_ov003_0211ce70[5] = "main";
 
 class ScriptRunner;
 
@@ -225,7 +224,6 @@ struct Unk020b617c_46 {
 
 CSkyCaptureState::CSkyCaptureState() {}
 
-extern u8 data_ov003_0211ce70[];
 
 void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     CSkyCaptureState *a0 = this;
@@ -255,7 +253,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
         *(u32 *) &a1->mUnk_e48 &= ~0x800;
-        data_020c15a8.func_02063894((u8 *) data_ov003_0211ce70);
+        data_020c15a8.func_02063894((u8 *) "main");
     }
     func_ov003_020d0b9c();
     a0->mUnk_0c = 1;

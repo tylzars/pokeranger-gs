@@ -163,19 +163,19 @@ _ZTI17CSignMemoNewState kind:data(any) addr:0x020d5b34 weak
 _ZTS17CSignMemoNewState kind:data(any) addr:0x020d5b40 weak
 _ZTV17CSignMemoNewState kind:data(any) addr:0x020d5b54
 _ZTI23CSignMemoOverwriteState kind:data(any) addr:0x020d5ba4 weak
-_ZTS23CSignMemoOverwriteState kind:data(any) addr:0x020d5bb0 weak
+_ZTS23CSignMemoOverwriteState kind:data(byte[26]) addr:0x020d5bb0 weak
 _ZTV23CSignMemoOverwriteState kind:data(any) addr:0x020d5bcc
 _ZTI22CSignMemoRegisterState kind:data(any) addr:0x020d5c1c
-_ZTS22CSignMemoRegisterState kind:data(any) addr:0x020d5c28
+_ZTS22CSignMemoRegisterState kind:data(byte[25]) addr:0x020d5c28
 _ZTV22CSignMemoRegisterState kind:data(any) addr:0x020d5c44
 _ZTI15CSignMemoObject kind:data(any) addr:0x020d5c8c
-_ZTS15CSignMemoObject kind:data(any) addr:0x020d5c98
+_ZTS15CSignMemoObject kind:data(byte[18]) addr:0x020d5c98
 _ZTV15CSignMemoObject kind:data(any) addr:0x020d5cac
-_ZTS15CSignMemoWindow kind:data(any) addr:0x020d5cc4
+_ZTS15CSignMemoWindow kind:data(byte[18]) addr:0x020d5cc4
 _ZTV15CSignMemoWindow kind:data(any) addr:0x020d5cd8
 _ZTI15CSignMemoWindow kind:data(any) addr:0x020d5cf0
 _ZTI14CSignListScene kind:data(any) addr:0x020d5d10
-_ZTS14CSignListScene kind:data(any) addr:0x020d5d1c
+_ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
 __FUNCTION__$5053 kind:data(any) addr:0x020d5d88 local

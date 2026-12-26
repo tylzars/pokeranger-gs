@@ -59,7 +59,6 @@ public:
     /* 22c */ s32 mUnk_22c;
 };
 
-extern char data_ov003_0211c778[];
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
 s32 func_ov003_020ff4a0(s32 a0);

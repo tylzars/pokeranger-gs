@@ -9,4 +9,3 @@ _ZN13CMissionScene7func_v3Ev kind:function(arm,size=0x4) addr:0x020d0120
 _ZTI13CMissionScene kind:data(any) addr:0x020d0140 weak
 _ZTS13CMissionScene kind:data(any) addr:0x020d014c weak
 _ZTV13CMissionScene kind:data(any) addr:0x020d015c
-data_ov014_020d0164 kind:data(any) addr:0x020d0164

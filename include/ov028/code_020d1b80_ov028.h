@@ -311,7 +311,6 @@ struct Unkov028_020ecde8 {
 };
 
 extern s32 *data_020b4d90;
-extern u8 data_ov028_020dce40[];
 extern struct Unkov028_020d233c *data_ov028_020dd700;
 extern class CDemoObjectManage data_ov028_020dddb0;
 extern class CDemoLogoState data_ov028_020dddd4;

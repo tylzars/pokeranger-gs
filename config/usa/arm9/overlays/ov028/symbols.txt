@@ -454,7 +454,7 @@ _ZTS26CDemoLargeBmpMapLayerPlane kind:data(any) addr:0x020dd22c weak
 _ZTS28CDemoLargeBmpMapLayerObjects kind:data(any) addr:0x020dd24c weak
 @7281 kind:data(any) addr:0x020dd26c local
 @7351 kind:data(any) addr:0x020dd280 local
-_ZTS9CDemoLine kind:data(any) addr:0x020dd28c weak
+_ZTS9CDemoLine kind:data(byte[11]) addr:0x020dd28c weak
 _ZTI9CDemoLine kind:data(any) addr:0x020dd298 weak
 _ZTV9CDemoLine kind:data(any) addr:0x020dd2a4
 _ZTI10CDemoState kind:data(any) addr:0x020dd2bc
@@ -503,7 +503,7 @@ _ZTS8CDemoSky kind:data(any) addr:0x020dd5c4
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0
 _ZTV8CDemoSky kind:data(any) addr:0x020dd5dc
 data_ov028_020dd5e4 kind:data(any) addr:0x020dd5e4
-@6681 kind:data(any) addr:0x020dd63c local
+@6681 kind:data(byte[10]) addr:0x020dd63c local
 _ZTI15CGameTitleScene kind:data(any) addr:0x020dd648
 data_ov028_020dd654 kind:data(any) addr:0x020dd654
 _ZTS15CGameTitleScene kind:data(any) addr:0x020dd664

@@ -325,7 +325,6 @@ struct RRect_175 {
         return FALSE;
     }
 };
-u8 data_ov002_02123678[19] = "sFallCrumbledFloor";
 
 void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;
@@ -366,7 +365,7 @@ void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
             }
             v11 = p1->func_v11(-1);
             v11->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
-            p1->func_ov002_020d8568((char *) data_ov002_02123678, 0, 0);
+            p1->func_ov002_020d8568("sFallCrumbledFloor", 0, 0);
             p1->mUnk_1f18 = 7;
             p1->mUnk_1f1c = 0;
             break;

@@ -28,7 +28,6 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-u8 data_ov002_02120ea4[14] = "sRideMukuhalk";
 
 UnkStruct_020db248::UnkStruct_020db248() {
     mUnk_14 = 0;
@@ -395,7 +394,6 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
     }
 }
 
-extern u8 data_ov002_02120ea4[];
 
 void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
     s32 v8;
@@ -427,7 +425,7 @@ void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
                     a1->mUnk_1f18 = 0x12;
                     a1->mUnk_1f1c = v8;
                 } else if (a1->mUnk_2334.mUnk_00_6) {
-                    a1->func_ov002_020d8568((char *) data_ov002_02120ea4, 0, 1);
+                    a1->func_ov002_020d8568("sRideMukuhalk", 0, 1);
                     a1->mUnk_1f18 = 7;
                     a1->mUnk_1f1c = 0;
                     a1->mUnk_22fc.mUnk_34 = a1->mUnk_2340;

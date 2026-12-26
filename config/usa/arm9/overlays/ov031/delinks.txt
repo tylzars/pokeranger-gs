@@ -6,3 +6,4 @@
 // provisional: file name and boundaries
 src/ov031/code_020d00c0_ov031.cpp:
     .text       start:0x020d00c0 end:0x020d05c0
+    .data       start:0x020d05e0 end:0x020d0660

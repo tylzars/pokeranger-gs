@@ -1,4 +1,4 @@
-from:0x020d00cc kind:load to:0x020d0164 module:overlay(14)
+from:0x020d00cc kind:load to:0x020d015c add:0x8 module:overlay(14)
 from:0x020d00dc kind:arm_call to:0x0200119c module:main
 from:0x020d00fc kind:arm_call to:0x0200148c module:main
 from:0x020d011c kind:load to:0x020aa0f4 module:main

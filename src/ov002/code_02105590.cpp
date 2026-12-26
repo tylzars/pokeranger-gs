@@ -34,11 +34,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020d6408_types.h"
 
-extern u8 data_ov002_02124614[];
-extern u8 data_ov002_02124620[];
 
-u8 data_ov002_02124614[10] = "Enter%03d";
-u8 data_ov002_02124620[10] = "Leave%03d";
 
 static inline s32 Contains(Unkov002_02105590 *a0, Unk020031ac *a2) {
     s32 x0 = a0->mUnk_00;
@@ -104,11 +100,11 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
         v8 = a0->mUnk_14;
         switch (v8) {
             case 1:
-                (s32) OS_SPrintf((char *) sp0, (const char *) data_ov002_02124614, a0->mUnk_48);
+                (s32) OS_SPrintf((char *) sp0, "Enter%03d", a0->mUnk_48);
                 func_ov002_02105898(a0, (s8 *) sp0, (s32) v7);
                 break;
             case 3:
-                (s32) OS_SPrintf((char *) sp0, (const char *) data_ov002_02124620, a0->mUnk_48);
+                (s32) OS_SPrintf((char *) sp0, "Leave%03d", a0->mUnk_48);
                 func_ov002_02105898(a0, (s8 *) sp0, (s32) v7);
                 break;
             case 0:

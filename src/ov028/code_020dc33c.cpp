@@ -36,9 +36,6 @@ const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0,
                                     0, 0, 0x69, 0, 4, 0, 1, 0, 0,    0, 0x8d, 0, 6,    0,    1,   0,
                                     0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
 u8 data_ov028_020dd6bc[19] = "GameTitleScene.cpp";
-u8 data_ov028_020dd6d0[11] = "title_init";
-u8 data_ov028_020dd6dc[36] = {0x74, 0x69, 0x74, 0x6c, 0x65, 0x5f, 0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
 
 void func_ov028_020dc33c(s32 a0) {
     CBGText *v2 __attribute__((aligned(4)));
@@ -153,8 +150,6 @@ CGameTitleScene::CGameTitleScene() {}
 CGameTitleScene::~CGameTitleScene() {}
 
 extern u8 data_ov028_020dd6bc[];
-extern u8 data_ov028_020dd6d0[];
-extern u8 data_ov028_020dd6dc[];
 
 void CGameTitleScene::LoadResource() {
     data_020aa2d4->func_02002960(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
@@ -166,8 +161,8 @@ void CGameTitleScene::LoadResource() {
     func_v14();
     ((Unkov028_020d7844 *) &mUnk_14->mUnk_1e0)->func_ov028_020d7884(0x69f);
     func_ov028_020d78c4((s32) &mUnk_14->mUnk_1e0);
-    func_ov028_020d7910((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6d0);
-    func_ov028_020d78e0((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6dc);
+    func_ov028_020d7910((s32) &mUnk_14->mUnk_1e0, (s8 *) "title_init");
+    func_ov028_020d78e0((s32) &mUnk_14->mUnk_1e0, (s8 *) "title_main");
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }

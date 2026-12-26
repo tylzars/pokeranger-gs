@@ -527,7 +527,6 @@ void CFieldContext::func_ov002_020d5170(s32 a1) {
     func_ov002_020ecd9c((struct Unkov002_020ecd9cX *) &data_ov002_021298dc, (this));
 }
 
-u8 data_ov002_02120b40[11] = "sToCapture";
 
 static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     BOOL ret = TRUE;
@@ -639,7 +638,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         func_02041998(q, p->mUnk_85c, p->mUnk_08, n, 0);
         data_020b617c.func_020219b4(0x55);
         data_020b617c.func_02021b1c(0x54, 0);
-        func_ov002_020d8568((char *) data_ov002_02120b40, 0, 0);
+        func_ov002_020d8568("sToCapture", 0, 0);
         func_ov002_020dfacc_inline(7, 0);
         mUnk_22fc.mUnk_30 = -1;
         data_020bd32c.func_0205c4b0(0, -1);

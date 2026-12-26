@@ -6,8 +6,7 @@ _ZN25CSaveBetweenChaptersScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020
 _ZN25CSaveBetweenChaptersScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0594
 _ZN25CSaveBetweenChaptersSceneD0Ev kind:function(arm,size=0x14) addr:0x020d05a8
 _ZN25CSaveBetweenChaptersSceneD1Ev kind:function(arm,size=0x4) addr:0x020d05bc
-_ZTI25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05e0
-_ZTS25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05ec
+_ZTI25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05e0 weak
+_ZTS25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05ec weak
 _ZTV25CSaveBetweenChaptersScene kind:data(any) addr:0x020d0608
-data_ov031_020d0610 kind:data(any) addr:0x020d0610 ambiguous
-data_ov031_020d0648 kind:data(any) addr:0x020d0648
+@4968 kind:data(any) addr:0x020d0648 local

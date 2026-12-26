@@ -79,7 +79,6 @@ CCommuCaptureCommandManage data_ov003_02122ae0;
 
 struct Unkov003_0211de04 data_ov003_0211de04;
 
-char data_ov003_0211c778[] = "TERM_END!\n";
 
 u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
@@ -236,7 +235,7 @@ void CCommuCaptureContext::Term() {
         mUnk_204 = 0;
     }
     CCaptureContext::Term();
-    func_020474c0(data_ov003_0211c778);
+    func_020474c0("TERM_END!\n");
 }
 
 static inline UnkStruct_020422a4 *func_ov003_020fefb4_inline(CCommuCaptureContext *a0) {

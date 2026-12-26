@@ -48,7 +48,6 @@ struct Unkov002_020f19b0Z {
     /* 874 */ u8 mUnk_874;
 };
 
-extern u8 data_ov002_02122e4c[];
 
 void func_ov002_020f1cb8(struct Unkov002_020edc20_3 *a0);
 

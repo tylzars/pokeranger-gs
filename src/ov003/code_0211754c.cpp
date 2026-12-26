@@ -98,8 +98,6 @@ extern u8 data_ov003_0211da4c[];
 
 extern u8 data_ov003_0211db84[];
 
-u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65,
-                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 
 struct Unkov003_02117438Z {
     /* 00 */ u16 mUnk_00[16];
@@ -329,7 +327,7 @@ void CSkyGameScene::InitGraphics() {
 }
 
 void CSkyGameScene::LoadResource() {
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0x8f, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "SkyGameScene.cpp", 0x8f, __FUNCTION__);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
@@ -351,7 +349,7 @@ void CSkyGameScene::func_ov003_02117cb4() {
 
 void CSkyGameScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (const char *) data_ov003_0211dc98, 0xc6, __FUNCTION__);
+    data_020aa2d4->func_02002960(0, "SkyGameScene.cpp", 0xc6, __FUNCTION__);
     mUnk_14->func_v5();
     mUnk_14 = 0;
     func_0206515c();

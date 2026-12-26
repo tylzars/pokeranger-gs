@@ -428,6 +428,7 @@ src/ov003/code_02105a58.cpp:
     .text       start:0x02105a58 end:0x021066e4
     .init       start:0x0211a3f8 end:0x0211a40c
     .ctor       start:0x0211a724 end:0x0211a728
+    .data       start:0x0211ce24 end:0x0211ce98
     .bss        start:0x02125564 end:0x021255c0
 
 // provisional: file name and boundaries

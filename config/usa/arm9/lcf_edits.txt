@@ -10445,3 +10445,5 @@ alias data_ov003_0211aaf8 _ZTV23CCaptureActorDataManage 8
 alias data_ov003_0211b498 _ZTV18CCaptureStylerLine 8
 
 alias data_020a26fc _ZTV11CGameSystem 8
+alias data_ov002_02121334 _ZTV22CFieldChapterJumpState 8
+alias data_ov031_020d0610 _ZTV25CSaveBetweenChaptersScene 8
