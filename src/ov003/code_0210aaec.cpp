@@ -32,9 +32,9 @@ CSkyActorIcon::~CSkyActorIcon() {
     func_ov003_0210ac00();
 }
 
-void CSkyActorIcon::func_ov003_0210aba8(s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5) {
+void CSkyActorIcon::func_ov003_0210aba8(s32 a1, CSkyActor *a2, s32 a3, s32 a4, s32 a5) {
     func_ov003_0210ac00();
-    mUnk_4b4 = (CSkyActor *) a2;
+    mUnk_4b4 = a2;
     func_ov003_0210abf0(a3, a4, a5);
     mUnk_4b8 = (struct Unk0200e61cY *) a1;
     mUnk_04[0].mUnk_130 = 0xb01;

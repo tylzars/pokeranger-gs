@@ -102,9 +102,9 @@ static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
 }
 
 s32 CDownloadMissionEndScene::func_v2() {
-    u8 *v1 = (u8 *) &data_020b4da4;
+    UnkStruct_0201c520 *v1 = &data_020b4da4;
 
-    ((UnkStruct_0201c520 *) v1)->func_0201d5b4();
+    v1->func_0201d5b4();
     switch (mUnk_10) {
         case 0:
             func_020227d8()->func_02022a04(0);
@@ -202,19 +202,19 @@ s32 CDownloadMissionEndScene::func_v2() {
             }
             break;
         case 6:
-            ((UnkStruct_0201c520 *) v1)->func_0201cccc(0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
+            v1->func_0201cccc(0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 7;
             break;
         case 7:
-            if (((UnkStruct_0201c520 *) v1)->func_0201ceac() == 0) {
-                ((UnkStruct_0201c520 *) v1)->func_0201cec8();
+            if (v1->func_0201ceac() == 0) {
+                v1->func_0201cec8();
                 mUnk_10 = 10;
             }
             break;
         case 8:
-            ((UnkStruct_0201c520 *) v1)->func_0201cccc(0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->func_0201cccc(0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 9;

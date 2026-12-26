@@ -9,4 +9,3 @@
 
 class CSkyEnemyObject;
 
-struct Unkov003_02111e08B;

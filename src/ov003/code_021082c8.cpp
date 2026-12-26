@@ -202,7 +202,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
 
 void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
     struct Unkov003_0210884cB *p1 = (Unkov003_0210884cB *) a1;
-    u8 *a = (u8 *) &data_020b4da4;
+    UnkStruct_0201c520 *a = &data_020b4da4;
     s32 b;
 
     switch (mUnk_04) {
@@ -270,17 +270,17 @@ void CSkyMenuState::Proc(class CSkyContext *a1, s32 a2) {
         case 7:
             mUnk_978--;
             if (mUnk_978 <= 0) {
-                ((UnkStruct_0201c520 *) a)->func_0201df04(0, mUnk_10[mUnk_fc].mUnk_04);
-                ((UnkStruct_0201c520 *) a)->func_0201cccc(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
+                a->func_0201df04(0, mUnk_10[mUnk_fc].mUnk_04);
+                a->func_0201cccc(0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
                 mUnk_968 = 0;
                 mUnk_04 = 8;
             }
             break;
         case 8:
             func_ov003_021092d0(mUnk_0c << 4, 16, 10);
-            if (((UnkStruct_0201c520 *) a)->func_0201ceac() == 0 && ((UnkStruct_0201c520 *) a)->func_0201cfa4() == 0) {
-                ((UnkStruct_0201c520 *) a)->func_0201cec8();
-                if (((UnkStruct_0201c520 *) a)->func_0201d5ac() == 1) {
+            if (a->func_0201ceac() == 0 && a->func_0201cfa4() == 0) {
+                a->func_0201cec8();
+                if (a->func_0201d5ac() == 1) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
                     p1->mUnk_e50 = 0x1a;

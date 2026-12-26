@@ -6,7 +6,6 @@
 struct Unk01ff8050B;
 struct Unk0200e61cY;
 class CSkyActorIcon;
-struct Unkov003_02111e08B;
 struct Unkov003_02122cd8;
 
 class CSkyActorIcon {
@@ -19,7 +18,7 @@ public:
     void func_ov003_0210b238(s32 a1);
     void func_ov003_0210b2c8(s32 a1);
     virtual void func_v0(s32 a1);
-    void func_ov003_0210aba8(s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov003_0210aba8(s32 a1, class CSkyActor *a2, s32 a3, s32 a4, s32 a5);
     void func_ov003_0210abf0(s32 a1, s32 a2, s32 a3);
     void func_ov003_0210ac00();
     void func_ov003_0210ac68(s32 a1);
@@ -47,7 +46,7 @@ public:
     CSkyShadow();
     virtual ~CSkyShadow();
     virtual void func_v2(s32 a1);
-    void func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122cd8 *a2);
+    void func_ov003_0210b448(class CSkyActor *a1, struct Unkov003_02122cd8 *a2);
     void func_ov003_0210b4e0(s32 a1);
     void func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4);
 
@@ -55,30 +54,3 @@ public:
     /* 25c */ s32 mUnk_25c;
 };
 
-struct Unkov003_02111e08B {
-    void func_ov003_0210fc8c(void *a1);
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 pad_0c[71];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[1];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x9e];
-    /* 1d2 */ u8 mUnk_1d2;
-    /* 1d3 */ u8 pad_1d3[0x1];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[4];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[2];
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 pad_1f8[25];
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 pad_260[12];
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 mUnk_2a0;
-    /* 2a4 */ struct Unkov003_0210a90c mUnk_2a4;
-};

@@ -78,27 +78,27 @@
 
 CSkyEnemyObject::CSkyEnemyObject() {}
 
-void Unkov003_02111e08B::func_ov003_0210fc8c(void *a1) {
+void CSkyEnemyObject::func_ov003_0210fc8c(Unkov003_02122cd8 *a1) {
     u32 v1;
 
     mUnk_1d4 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_210 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_780 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_77c = 0x16c;
-    ((CSkyEnemyObject *) this)->mUnk_1d8 = (Unkov003_02122cd8 *) a1;
-    (&((CSkyEnemyObject *) this)->mUnk_258)
+    mUnk_210 = 0;
+    mUnk_780 = 0;
+    mUnk_77c = 0x16c;
+    mUnk_1d8 = a1;
+    (&mUnk_258)
         ->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, this, 0, 0, 0x20000);
-    (&((CSkyEnemyObject *) this)->mUnk_258)->func_ov003_0210b3a8(a1);
-    ((CSkyEnemyObject *) this)->mUnk_788 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
-    ((CSkyEnemyObject *) this)->mUnk_784 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_790 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_9ec = 0;
-    ((CSkyEnemyObject *) this)->mUnk_9fa = 0;
-    ((CSkyEnemyObject *) this)->mUnk_a24 = 0;
-    ((CSkyEnemyObject *) this)->mUnk_a00 = 0xb00;
-    (&((CSkyEnemyObject *) this)->mUnk_a30)->func_ov003_0210b448(this, ((CSkyEnemyObject *) this)->mUnk_1d8);
-    (&((CSkyEnemyObject *) this)->mUnk_a30)->func_ov003_0210b4e0(0x20);
+    (&mUnk_258)->func_ov003_0210b3a8(a1);
+    mUnk_788 = 0;
+    mUnk_78c = MATH_Rand16_i(&gRandContext, 0xf0);
+    mUnk_784 = 0;
+    mUnk_790 = 0;
+    mUnk_9ec = 0;
+    mUnk_9fa = 0;
+    mUnk_a24 = 0;
+    mUnk_a00 = 0xb00;
+    (&mUnk_a30)->func_ov003_0210b448(this, mUnk_1d8);
+    (&mUnk_a30)->func_ov003_0210b4e0(0x20);
 }
 
 static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {

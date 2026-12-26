@@ -58,7 +58,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
         v3 = (CSkyEnemyObject *) func_02012934(0, 1);
-        ((Unkov003_02111e08B *) v3)->func_ov003_0210fc8c((void *) a1);
+        v3->func_ov003_0210fc8c(a1);
         v3->mUnk_128 = 1;
         v3->mUnk_130 = 0xb00;
         v3->mUnk_148.mUnk_8a = v1;
@@ -206,7 +206,7 @@ void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
 struct Unk020c15a8_4 {
     /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
     /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk0200e470_6 **mUnk_08;
+    /* 008 */ CSkyEnemyObject **mUnk_08;
     /* 00c */ u32 mUnk_0c;
     /* 010 */ s32 *mUnk_10;
     /* 014 */ struct Unk0200e470_6 *mUnk_14;
@@ -282,7 +282,7 @@ struct Unk0200e470_6 {
 
 void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
     u32 v1 __attribute__((aligned(4)));
-    struct Unk0200e470_6 *v2;
+    CSkyEnemyObject *v2;
 
     v1 = 0;
     if (v1 >= a0->mUnk_04) {
@@ -294,7 +294,7 @@ void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
             v2->mUnk_1e8 = (v2->mUnk_1e8 | 1 | 0x42000000) & 0xc79fffff;
             v2->mUnk_1d4 = 0xd;
             v2->mUnk_13c = 0x1f;
-            ((CActor *) v2)->func_v6();
+            v2->func_v6();
         }
         if ((*(u32 *) &v2->mUnk_1e8 & 0x4000) != 0) {
             data_020b6468.func_02025fc4(0xfb, 0, 0);

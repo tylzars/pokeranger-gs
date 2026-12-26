@@ -7,7 +7,6 @@
 
 class CSkyActor;
 
-struct Unkov003_02111e08B;
 class CSkyEnemyObject;
 struct Unkov003_02111e08;
 struct Unkov003_02111d68Z;

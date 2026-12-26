@@ -986,12 +986,12 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
-        actor->mUnk_8b4.func_ov003_0210b448((Unkov003_02111e08B *) actor, a1);
+        actor->mUnk_8b4.func_ov003_0210b448(actor, a1);
     } else {
         actor->mUnk_280.x = 0;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = 0;
-        (&actor->mUnk_8b4)->func_ov003_0210b448((Unkov003_02111e08B *) actor, &data_ov003_02122cd8[1]);
+        (&actor->mUnk_8b4)->func_ov003_0210b448(actor, &data_ov003_02122cd8[1]);
         actor->mUnk_8b4.mUnk_1e8 |= 0x80000000;
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
