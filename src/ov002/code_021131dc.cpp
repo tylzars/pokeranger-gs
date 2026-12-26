@@ -56,9 +56,8 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-// non-matching: frame, regs, order
 void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) {
-    CTexture *v1;
+    CTexture *v1 __attribute__((aligned(4)));
     struct Unkov002_02113460Y *v2;
     struct CommandListWriter sp14;
 
@@ -66,8 +65,11 @@ void func_ov002_021131dc(CCommuTextPrimitive *a0, struct Unkov002_021131dc *a1) 
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
-        AddCommandListTexImage(&sp14, v1->mUnk_04, 1, v1->mUnk_20, v1->mUnk_24, a1->mUnk_08, a1->mUnk_0c, 1,
-                               (u16) v1->mUnk_0c * 0x8);
+        u32 format = (u32) (v1->mUnk_0c << 0x10) >> 0x10;
+        s32 height = v1->mUnk_24;
+        s32 width = v1->mUnk_20;
+        s32 address = v1->mUnk_04;
+        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
         v2 = a1->mUnk_04;
         AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
                                  v2->mUnk_00);
