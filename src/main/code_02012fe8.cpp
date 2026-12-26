@@ -108,10 +108,10 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
+s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02010d78 *a2, struct Unk0200cdd8 *a3,
                   s32 a4, s32 *a5) {
     if (this != NULL && a3 != NULL) {
-        ((struct Unk0200cdd8 *) a3)->func_0200cdd8();
+        a3->func_0200cdd8();
         if (a1 == NULL) {
             AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
         }
@@ -194,7 +194,7 @@ s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2
             px = x + w;
             py = y;
         }
-        ((struct Unk0200cdd8 *) a3)->func_0200cdec();
+        a3->func_0200cdec();
         s32 end = (s32) a3->mCurrent;
         if ((end & 3) != 0) {
             end = (s32) a3->mNextWord;
@@ -204,7 +204,7 @@ s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2
     return 0;
 }
 
-void Unk02013568Z::func_02013568(struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
+void Unk0200cdd8::func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s32 a3) {
     s32 v10;
     s32 v9;
     s32 v8;
@@ -236,7 +236,7 @@ void Unk02013568Z::func_02013568(struct Unk02013568Y *a1, struct Unk02013568X *a
     DC_StoreRange(mUnk_14, mUnk_18);
 }
 
-struct Unk0201366c *Unk0201366c::func_0201366c(u16 *a1) {
+CCellData *CCellData::func_0201366c(u16 *a1) {
     s32 v3;
     u16 *v2;
     u32 v1;

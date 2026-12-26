@@ -281,15 +281,15 @@ void func_0200cdcc(s32 a0) {
 }
 
 void Unk0200cdd8::func_0200cdd8() {
-    InitCommandList(&mUnk_00, mUnk_14, mUnk_18);
+    InitCommandList(this, mUnk_14, mUnk_18);
 }
 
 void Unk0200cdd8::func_0200cdec() {
-    mUnk_1c = FinishCommandList(&mUnk_00);
-    DC_FlushRange(mUnk_00.mStart, mUnk_1c);
+    mUnk_1c = FinishCommandList(this);
+    DC_FlushRange(mStart, mUnk_1c);
 }
 
-void Unk0200ce0c::func_0200ce0c(s32 a1) {
-    MI_SendGXCommand(3, (void *) (mUnk_14 + (a1 << 2)), mUnk_1c - (a1 << 2));
+void Unk0200cdd8::func_0200ce0c(s32 a1) {
+    MI_SendGXCommand(3, mUnk_14 + a1, mUnk_1c - (a1 << 2));
 }
 

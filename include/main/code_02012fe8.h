@@ -4,26 +4,18 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct CommandListWriter;
+struct Unk02010d78;
+struct Unk0200cdd8;
 #include "code_0206a700.h"
 #include "code_02072fbc.h"
 
 struct Unk0200beb4;
 struct Unk020031ac;
-struct Unk02013018W;
 struct Unk02013018X;
 struct Unk02013018Y;
-struct Unk02013568X;
 struct Unk02013568Y;
-struct Unk02013568Z;
-struct Unk0201366c;
 struct Unk020136c4;
 struct Unk020136c4B;
-
-struct Unk02013018W {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk02013018X {
     /* 0 */ s32 pad_00[1];
@@ -33,36 +25,15 @@ struct Unk02013018X {
 };
 
 struct Unk02013018Y {
-    s32 func_02013018(struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
+    s32 func_02013018(struct Unk02013018X *a1, struct Unk02010d78 *a2, struct Unk0200cdd8 *a3,
                   s32 a4, s32 *a5);
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ struct UnkU16x3 *mUnk_04;
 };
 
-struct Unk02013568X {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 *mUnk_08;
-};
-
 struct Unk02013568Y {
     /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk02013568Z {
-    void func_02013568(struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3);
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ u32 *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0201366c {
-    struct Unk0201366c *func_0201366c(u16 *a1);
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ u16 *mUnk_08;
     /* c */ s32 mUnk_0c;
 };
 

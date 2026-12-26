@@ -39,7 +39,7 @@
 #include "code_02079d64.h"
 
 CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
-    mUnk_10.mUnk_14 = (s32) a1;
+    mUnk_10.mUnk_14 = (u32 *) a1;
     mUnk_10.mUnk_18 = a2;
     mUnk_10.mUnk_1c = 0;
     mUnk_34 = 0;
@@ -60,6 +60,6 @@ void CActorDLCell::func_v2(s32 a1, s32 a2) {
 }
 
 void CActorDLCell::func_v3(s32 a1) {
-    ((struct Unk02013568Z *) &mUnk_10)->func_02013568((struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
+    mUnk_10.func_02013568((struct Unk02013568Y *) a1, this, mUnk_34);
 }
 

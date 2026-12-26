@@ -10,13 +10,13 @@
 #include "main/code_0200d218.h"
 #include "dma_copy_fill_wait.h"
 
-void func_01ff8000(struct Unk0200ce0c *a0, s32 a1, s32 a2, s32 a3) {
+void func_01ff8000(struct Unk0200cdd8 *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
-        MI_SendGXCommandAsyncFast(3, (const void *) (a0->mUnk_14 + (a2 << 2)), a0->mUnk_1c - (a2 << 2),
+        MI_SendGXCommandAsyncFast(3, a0->mUnk_14 + a2, a0->mUnk_1c - (a2 << 2),
                                   (void (*)(u32)) func_01ff8050, a1);
         return;
     }
-    func_020798e8(3, a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)())(void (*)(...)) func_01ff8050, a1);
+    func_020798e8(3, (s32) a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)())(void (*)(...)) func_01ff8050, a1);
 }
 
 void func_01ff8050(s32 (***a0)(...)) {
@@ -28,7 +28,7 @@ void func_01ff8050(s32 (***a0)(...)) {
 
 void CDLChainProcessor::func_01ff806c(s32 a1) {
     struct Unk01ff806c *v2;
-    struct Unk0200ce0c *v3;
+    struct Unk0200cdd8 *v3;
     struct Unk01ff806cB *v4;
 
     v2 = mUnk_14;

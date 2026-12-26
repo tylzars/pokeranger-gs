@@ -114,8 +114,8 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                 }
                 ((struct Unk02013018Y *) n)
                     ->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00,
-                                    (struct Unk02013018W *) ((a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0),
-                                    (struct CommandListWriter *) &v->mUnk_10, w, &t);
+                                    (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0,
+                                    &v->mUnk_10, w, &t);
                 r += u + sizeof(CActorDLCell);
                 v->mUnk_30 = t;
                 v->mUnk_34 = (a5 & 0x20) != 0;
@@ -129,7 +129,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                     m = a6[c[i].mUnk_04];
                     ((struct Unk02013018Y *) n)
                         ->func_02013018((struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0,
-                                        (struct CommandListWriter *) &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
+                                        &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
                     r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
                     v->mUnk_34 = 1;
@@ -147,12 +147,12 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                         s32 t = 0;
                         u16 *y = x;
                         if (v != 0) {
-                            ((struct Unk0201366c *) v)->func_0201366c(x);
+                            v->func_0201366c(x);
                             x += v->mUnk_04;
                             t = 1;
                         }
                         if (w != 0) {
-                            ((struct Unk0201366c *) w)->func_0201366c(y);
+                            w->func_0201366c(y);
                             if (t == 0) {
                                 x += v->mUnk_04;
                             }

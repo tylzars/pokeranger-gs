@@ -85,8 +85,9 @@ public:
     virtual ~CCellData() {}
     virtual void func_v2(s32 a1, s32 a2) = 0;
     virtual void func_v3(s32 a1) = 0;
+    CCellData *func_0201366c(u16 *a1);
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ u32 mUnk_04;
     /* 08 */ u16 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
@@ -118,7 +119,7 @@ public:
     virtual void func_v2(s32 a1, s32 a2);
     virtual void func_v3(s32 a1);
 
-    /* 10 */ struct Unk0200ce0c mUnk_10;
+    /* 10 */ struct Unk0200cdd8 mUnk_10;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
 };

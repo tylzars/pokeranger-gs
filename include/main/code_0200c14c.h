@@ -11,7 +11,6 @@ struct Unk0200c638;
 struct Unk0200c6a8;
 struct Unk0200cd78;
 struct Unk0200cdd8;
-struct Unk0200ce0c;
 struct Unk020a2310;
 struct Unk020ab014;
 struct Unk020ab234;
@@ -78,19 +77,15 @@ struct Unk0200cd78 {
     /* 200 */ s32 mUnk_200;
 };
 
-struct Unk0200cdd8 {
+struct Unk02013568Y;
+
+// A command list together with its buffer.
+struct Unk0200cdd8 : public CommandListWriter {
     void func_0200cdd8();
     void func_0200cdec();
-    /* 00 */ struct CommandListWriter mUnk_00;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk0200ce0c {
     void func_0200ce0c(s32 a1);
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
+    void func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s32 a3);
+    /* 14 */ u32 *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };

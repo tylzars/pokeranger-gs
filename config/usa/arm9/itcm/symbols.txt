@@ -1,4 +1,4 @@
-_Z13func_01ff8000P11Unk0200ce0ciii kind:function(arm,size=0x50) addr:0x01ff8000
+_Z13func_01ff8000P11Unk0200cdd8iii kind:function(arm,size=0x50) addr:0x01ff8000
 _Z13func_01ff8050PPPFizE kind:function(arm,size=0x1c) addr:0x01ff8050
 _ZN17CDLChainProcessor13func_01ff806cEi kind:function(arm,size=0x80) addr:0x01ff806c
 _ZN17CDLChainProcessor13func_01ff80ecEv kind:function(arm,size=0x3c) addr:0x01ff80ec
