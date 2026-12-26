@@ -461,11 +461,11 @@ void func_ov023_020d71d8(Unkov023_020d7144Z *a0, s32 a1, s32 a2) {
     if ((a0->mUnk_1d8 & 0x2000000) == 0) {
         v1 = a0->mUnk_20.func_020126e4(0);
         if (v1 != 0) {
-            func_ov023_020d7668(&a0->mUnk_918, v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+            a0->mUnk_918.func_ov023_020d7668(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
         }
         a0->mUnk_1d8 |= 0x2000000;
     }
-    func_ov023_020d7878(&a0->mUnk_918, a1, a2);
+    a0->mUnk_918.func_ov023_020d7878(a1, a2);
 }
 
 void func_ov023_020d7254(Unkov023_020d7254 *a0) {

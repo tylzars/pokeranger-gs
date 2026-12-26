@@ -54,6 +54,19 @@ public:
         : mUnk_1c0(0), mUnk_1c4(0), mUnk_1c8(3), mUnk_1cc(0), mUnk_1d0(-1), mUnk_1d4(-1), mUnk_1d8(0), mUnk_658(0),
           mUnk_65c(0) {}
     virtual void *func_v0(s32 a1);
+    void func_ov028_020d233c();
+    void func_ov028_020d23c0();
+    void func_ov028_020d2410();
+    void func_ov028_020d24f0(s32 a1, s32 a2);
+    void func_ov028_020d257c();
+    CDemoContext *func_ov028_020d25c0();
+    void func_ov028_020d2674();
+    s32 func_ov028_020d2854(s32 a1);
+    void func_ov028_020d2924(s32 a1, s32 a2, s32 a3);
+    void func_ov028_020d29d4();
+    void func_ov028_020d2a8c();
+    s32 func_ov028_020d2b2c();
+    void func_ov028_020d27fc(void *a1);
 
     /* 004 */ struct Unkov028_020dd714 mUnk_04;
     /* 120 */ class CDemoColorFilter mUnk_120;
@@ -120,6 +133,7 @@ public:
     void func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3);
     s32 func_ov028_020d776c(s32 a1, void *a2);
     s32 func_ov028_020d7720(s32 a1);
+    void func_ov028_020d692c();
 
     /* 000c */ CBinaryFile mUnk_0c;
     /* 0024 */ CBinaryFile mUnk_24;
@@ -215,13 +229,5 @@ extern class UnkStruct_020da2ac data_ov028_020ecde8;
 s32 func_ov028_020d1b80(s32 (*a0)());
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
-void func_ov028_020d233c(CDemoContext *a0);
-void func_ov028_020d23c0(CDemoContext *a0);
-void func_ov028_020d2410(CDemoContext *a0);
-void func_ov028_020d24f0(CDemoContext *a0, s32 a1, s32 a2);
-void func_ov028_020d257c(CDemoContext *a0);
-CDemoContext *func_ov028_020d25c0(CDemoContext *a0);
 void func_ov028_020d25e4(void);
-void func_ov028_020d2674(CDemoContext *a0);
-void func_ov028_020d27fc(CDemoContext *a0, void *a1);
 void func_ov028_020d2838(s32 a0);

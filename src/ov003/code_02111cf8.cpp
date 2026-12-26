@@ -71,24 +71,24 @@ CActor *CSkyShotObjectManage::func_v8() {
     return new CSkyShotObject;
 }
 
-s32 func_ov003_02111d68(CSkyShotObjectManage *a0) {
+s32 CSkyShotObjectManage::func_ov003_02111d68() {
     s32 v1;
     u32 v2;
     u32 v3;
     CSkyShotObject *v4;
     u32 v5;
 
-    v1 = (s32) a0->mUnk_08;
+    v1 = (s32) mUnk_08;
     if (v1 == 0) {
         return v1;
     }
-    v2 = a0->mUnk_04;
+    v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
     }
     do {
-        v4 = (CSkyShotObject *) a0->func_02012934(0, 1);
+        v4 = (CSkyShotObject *) func_02012934(0, 1);
         v4->mUnk_128 = 1;
         v4->mUnk_130 = 0xb80;
         v4->mUnk_148.mUnk_8a = 2;
@@ -96,7 +96,7 @@ s32 func_ov003_02111d68(CSkyShotObjectManage *a0) {
         v4->func_v7();
         v4->mUnk_08 = v3 | 0x20000000;
         v4->mUnk_1d8 = (Unkov003_02122cd8 *) &data_ov003_02122cd8[2];
-        v5 = a0->mUnk_04;
+        v5 = mUnk_04;
         v3++;
     } while (v3 < v5);
     return v5;
@@ -106,12 +106,12 @@ void CSkyShotObjectManage::func_v6(s32 a1) {
     CActorManage::func_v6(a1);
 }
 
-CSkyShotObject *func_ov003_02111e08(CSkyShotObjectManage *a0) {
+CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e08() {
     u32 v2;
     CSkyShotObject *v4;
 
-    for (v2 = 0; v2 < a0->mUnk_04; v2++) {
-        v4 = (CSkyShotObject *) a0->mUnk_08[v2];
+    for (v2 = 0; v2 < mUnk_04; v2++) {
+        v4 = (CSkyShotObject *) mUnk_08[v2];
         if (v4 && !v4->mUnk_04_0) {
             return v4;
         }
@@ -131,7 +131,7 @@ static inline void set284_(CSkyShotObject *o, Vec3 v) {
 static inline void set278_(CSkyShotObject *o, Vec3 v) {
     o->mUnk_278 = v;
 }
-CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4) {
+CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4) {
     CSkyShotObject **v1;
     CSkyShotObject *v5;
     u32 v4;
@@ -150,11 +150,11 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
     struct Unk020031ac sp4;
 
     v2 = a2.mUnk_04;
-    if (a0->mUnk_08) {
-        for (v4 = 0; v4 < a0->mUnk_04; v4++) {
-            v5 = (CSkyShotObject *) a0->mUnk_08[v4];
+    if (mUnk_08) {
+        for (v4 = 0; v4 < mUnk_04; v4++) {
+            v5 = (CSkyShotObject *) mUnk_08[v4];
             if (v5 && !v5->mUnk_04_0) {
-                v6 = &a0->mUnk_18[a4];
+                v6 = &mUnk_18[a4];
                 ((CSkyShadow *) v5)
                     ->func_ov003_0210a90c((CCaptureActorDataManage *) &data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
                 v5->func_v5(1, 0);
@@ -230,7 +230,7 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, st
                                                s32 a6, s32 a7) {
     CSkyShotObject *v1;
 
-    v1 = func_ov003_02111e08(this);
+    v1 = func_ov003_02111e08();
     if (!v1) {
         return;
     }

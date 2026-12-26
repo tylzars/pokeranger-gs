@@ -93,6 +93,11 @@ public:
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
+    s32 func_ov003_020e5ee8(s32 a1, s32 a2);
+    void func_ov003_020e5f84(s32 a1);
+    s32 func_ov003_020e5ff8(struct UnkS32x2 *a1);
+    s32 func_ov003_020e605c();
+    s32 func_ov003_020e6070(struct UnkS32x2 *a1);
 
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ s32 mUnk_40;
@@ -119,5 +124,4 @@ extern s32 data_020a8360[];
 
 s32 func_020529c4(s32 a0);
 s32 func_020529d4(s32 a0);
-s32 func_02052bbc(CPokemonSkillScriptManage *a0, s32 a1, s32 a2);
 void func_02052d50(void);

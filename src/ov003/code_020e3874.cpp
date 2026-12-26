@@ -174,7 +174,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 if (b->func_ov003_020f3b38() == 0) {
                     return 0;
                 }
-                func_ov003_020e4cf4(mUnk_44c0, a2->mUnk_00_3[3]);
+                mUnk_44c0->func_ov003_020e4cf4(a2->mUnk_00_3[3]);
                 if (a2->mUnk_00_3[2] == 0) {
                     func_ov003_020e2d90(0x148);
                     mUnk_44c0->mUnk_18 = 0;
@@ -186,7 +186,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 }
                 Unk02012f04_2 c;
                 class CCaptureCommandManage *d = data_ov003_0211e234;
-                func_02012f04(&c, b);
+                c.func_02012f04(b);
                 struct Unkov003_020d1670Z *e;
                 while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&c)) != 0) {
                     s32 f = e->mUnk_08 & 0xff;

@@ -59,7 +59,7 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
     s32 found = 0;
     if (v1 != 0) {
         Unk02012f04_2 sp18;
-        func_02012f04(&sp18, (CActorManage *) v1);
+        sp18.func_02012f04((CActorManage *) v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 != 0) {

@@ -64,4 +64,3 @@ public:
 
 u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_020418d4(struct Unk020418d4Y *a0);
-void func_02041998(struct Unk020b797c *a0, s32 a1, s32 a2, s32 a3, u16 a4);

@@ -47,6 +47,8 @@ public:
     virtual void func_v5(struct Unk01ff8050B **a1);
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
+    void func_ov002_020eb058(s32 a1, s32 a2);
+    s32 func_ov002_020eb1e8();
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

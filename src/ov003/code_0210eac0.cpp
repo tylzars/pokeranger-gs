@@ -225,15 +225,15 @@ void CSkyEnvEffectManage::func_ov003_0210f150() {
     }
 }
 
-void func_ov003_0210f194(CSkyEnvEffectManage *a0, s32 a1, s32 a2, s32 a3) {
+void CSkyEnvEffectManage::func_ov003_0210f194(s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
-        a0->mUnk_38 = a1;
-        a0->mUnk_3c = a2;
-        a0->mUnk_40 = a3;
-        a0->mUnk_44 = 0;
+        mUnk_38 = a1;
+        mUnk_3c = a2;
+        mUnk_40 = a3;
+        mUnk_44 = 0;
     } else {
-        a0->mUnk_40 = 0;
-        a0->mUnk_18 = a2;
+        mUnk_40 = 0;
+        mUnk_18 = a2;
     }
 }
 

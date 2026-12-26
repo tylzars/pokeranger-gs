@@ -90,7 +90,7 @@ void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
-    func_ov028_020d5ac4(&a1->mUnk_168);
+    a1->mUnk_168.func_ov028_020d5ac4();
     v1 = a1->mUnk_178;
     v1->mUnk_00 = v1->mUnk_00 | 8;
     a1->mUnk_178->func_ov028_020da4c4();
@@ -114,7 +114,7 @@ void CDemoGameTitleState::func_v1(CDemoContext *a1, s32 a2) {
         return;
     }
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x20;
-    func_ov028_020d9950(this, a1);
+    func_ov028_020d9950(a1);
     v1 = a1->mUnk_1d4;
     v2 = a1->mUnk_1d0;
     if (v1 < 0) {
@@ -131,7 +131,7 @@ void CDemoGameTitleState::func_v3() {}
 
 void CDemoGameTitleState::func_v4() {}
 
-void func_ov028_020d9950(CDemoGameTitleState *a0, CDemoContext *a1) {}
+void CDemoGameTitleState::func_ov028_020d9950(CDemoContext *a1) {}
 
 CDemoGameTitleState::~CDemoGameTitleState() {}
 

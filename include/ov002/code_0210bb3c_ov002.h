@@ -113,6 +113,8 @@ public:
     virtual s32 func_v41(s32 a1);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
     s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, s32 a3);
+    struct Unk02010668 *func_ov002_0210f864(s32 a1, s32 a2, s32 a3);
+    void func_ov002_0210fc08();
 
     /* 237c */ CActorManage *mUnk_237c;
     /* 2380 */ u8 mUnk_2380;

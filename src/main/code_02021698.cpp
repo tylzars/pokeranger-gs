@@ -41,13 +41,13 @@ CScriptData::CScriptData() {}
 CScriptData::~CScriptData() {}
 
 s32 CScriptData::func_v2() {
-    return func_02021700(this) != 0;
+    return func_02021700() != 0;
 }
 
-ScriptBlock *func_02021700(CScriptData *a0) {
+ScriptBlock *CScriptData::func_02021700() {
     ScriptBlock *v1;
 
-    v1 = (ScriptBlock *) a0->mUnk_0c;
+    v1 = (ScriptBlock *) mUnk_0c;
     if (v1 && v1->mUnk_00 < v1) {
         ((s32(*)(...)) func_0206588c)(v1);
     }

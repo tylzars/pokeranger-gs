@@ -29,6 +29,14 @@ struct Unkov023_020d5ed8Wave {
 struct Unkov023_020d5ed8 {
     Unkov023_020d5ed8();
     ~Unkov023_020d5ed8();
+    void func_ov023_020d5f00();
+    void func_ov023_020d5f58();
+    void func_ov023_020d5f94();
+    void func_ov023_020d5fc8();
+    void func_ov023_020d5fcc();
+    void func_ov023_020d60ec();
+    void func_ov023_020d6160(s32 a1, s32 a2, s32 a3);
+    void func_ov023_020d63bc(s32 a1, s32 a2);
 
     /* 000 */ Unkov023_020d5ed8Wave mUnk_00[4];
     /* 090 */ s32 mUnk_90;
@@ -39,12 +47,4 @@ struct Unkov023_020d5ed8 {
     /* c9c */ s32 mUnk_c9c;
 };
 
-void func_ov023_020d5f00(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d5f58(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d5f94(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d5fc8(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d5fcc(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d60ec(struct Unkov023_020d5ed8 *a0);
-void func_ov023_020d6160(struct Unkov023_020d5ed8 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov023_020d63bc(struct Unkov023_020d5ed8 *a0, s32 a1, s32 a2);
 s32 func_ov023_020d63d4(s32 a0, struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);

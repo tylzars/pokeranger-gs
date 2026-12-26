@@ -30,12 +30,11 @@
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov003/code_021018e4.h"
 
-void func_ov002_020fe19c(CFieldWildPokemon *a0) {
-    if (a0->mUnk_bd3 < 0) {
+void CFieldWildPokemon::func_ov002_020fe19c() {
+    if (mUnk_bd3 < 0) {
         return;
     }
     CMapPlacementDataLayerRunawayPoint *v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6);
-    v1->func_020403a0(a0->mUnk_bd2, a0->mUnk_bd3);
-    a0->mUnk_bd3 = -1;
+    v1->func_020403a0(mUnk_bd2, mUnk_bd3);
+    mUnk_bd3 = -1;
 }
-

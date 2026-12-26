@@ -230,7 +230,7 @@ s32 CFieldUpperNormal::func_v5() {
             mUnk_08.func_02016704(1, 1, 1, 0x1000115, -1, -1);
             func_ov002_02107cd8();
             mUnk_23f4 = 2;
-            func_ov002_0210779c(this, data_020bd32c.mUnk_08_1);
+            func_ov002_0210779c(data_020bd32c.mUnk_08_1);
         case 2:
             if (mUnk_23e8->func_v3(1, 2, 8) == 0) {
                 break;
@@ -261,7 +261,7 @@ s32 CFieldUpperNormal::func_v13() {
     func_ov002_02107c98();
     func_ov002_02107cd8();
     func_ov002_02107e00(data_ov002_021260e0->func_v31()->mUnk_76);
-    func_ov002_0210779c(this, data_020bd32c.mUnk_08_1);
+    func_ov002_0210779c(data_020bd32c.mUnk_08_1);
     return 1;
 }
 
@@ -363,8 +363,8 @@ void CFieldUpperNormal::func_v16() {
     mUnk_08.func_0201734c(1, 0xa, v1, v2);
 }
 
-void func_ov002_0210779c(CFieldUpperNormal *a0, s32 a1) {
-    a0->mUnk_08.func_02016fb8(1, 0xa, a1);
+void CFieldUpperNormal::func_ov002_0210779c(s32 a1) {
+    mUnk_08.func_02016fb8(1, 0xa, a1);
 }
 
 void CFieldUpperNormal::func_ov002_021077b8() {

@@ -30,7 +30,4 @@ struct Unkov003_0211ad9c {
 
 extern struct Unkov003_0211ad9c data_ov003_0211ad9c[4];
 
-void func_ov003_020d6958(CCaptureUpperNormalScreen *p);
-void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0);
-void func_ov003_020d6c44(CCaptureUpperNormalScreen *a0);
-void func_ov003_020d6ee8(CCaptureUpperNormalScreen *a0);
+s32 func_ov003_020d6da4(struct Unkov003_020d6da4W *a0);

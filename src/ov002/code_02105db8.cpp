@@ -221,7 +221,7 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     if (a1->mUnk_1f14 == 1) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            v1 = func_02021700(&a1->mUnk_2018);
+            v1 = a1->mUnk_2018.func_02021700();
             if (v1) {
                 *--mUnk_844 = mUnk_08;
                 OS_SPrintf(v2, "Touch%03d", mUnk_83c);

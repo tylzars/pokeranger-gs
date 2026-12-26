@@ -46,6 +46,7 @@ struct Unkov003_020f2690Y {
     virtual void func_v28();
     virtual void func_v29();
     virtual void func_v30(s32 a1, struct Unkov003_020f2690X *a2);
+    s32 func_ov003_020f2690(s32 a1, s32 a2, struct Unkov003_020f2690X *a3);
 
     /* 004 */ u8 pad_04[0x216];
     /* 21a */ u8 mUnk_21a;
@@ -54,4 +55,3 @@ struct Unkov003_020f2690Y {
 };
 
 s32 func_ov003_020f24c0(struct Unkov003_020f24c0 *a0, s32 a1);
-s32 func_ov003_020f2690(struct Unkov003_020f2690Y *a0, s32 a1, s32 a2, struct Unkov003_020f2690X *a3);

@@ -152,9 +152,9 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
 
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
-        func_ov002_020eb058(&data_ov002_0212981c, a, 7);
+        data_ov002_0212981c.func_ov002_020eb058(a, 7);
     } else {
-        func_ov002_020eb058(&data_ov002_0212981c, a, 3);
+        data_ov002_0212981c.func_ov002_020eb058(a, 3);
     }
 }
 
@@ -169,7 +169,7 @@ static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
-    if (func_02029d1c(&data_020b6468.mUnk_4e8, a) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, a + 1) == 1) {
+    if (data_020b6468.mUnk_4e8.func_02029d1c(a) == 1 && data_020b6468.mUnk_4e8.func_02029f84(a + 1) == 1) {
         return 1;
     }
     return 0;
@@ -259,7 +259,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             s32 y;
             s32 x;
 
-            if (func_ov002_020eb1e8(&data_ov002_0212981c) != 0) {
+            if (data_ov002_0212981c.func_ov002_020eb1e8() != 0) {
                 return;
             }
             v = a->func_v11(-1)->func_v11();

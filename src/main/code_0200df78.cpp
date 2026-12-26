@@ -60,7 +60,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
     if (mUnk_04) {
         data_020ab014.func_0200c664();
         data_020ab234.func_0200cd48();
-        func_0200bfb4(&data_020ab014);
+        data_020ab014.func_0200bfb4();
         data_020ab234.func_0200c864();
         if (a1 == -3) {
             a1 = mUnk_04->mUnk_04;
@@ -84,8 +84,8 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
         }
     }
     data_020aa0c8.func_02000f98(2);
-    func_0200ba08(data_020aa7d4);
-    func_0200ba08(&data_020aa7d4[1]);
+    data_020aa7d4->func_0200ba08();
+    data_020aa7d4[1].func_0200ba08();
     lo = 0;
     void (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
     hi = 0;
@@ -98,7 +98,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
     }
     data_020aa0c8.func_02000f64(2, (s32) lo, (u8 *) hi - (u8 *) lo);
     data_020aa0c8.func_02000ff0(2);
-    func_02009e14(&data_020aa7b0);
+    data_020aa7b0.func_02009e14();
     v2 = (*data_020b4d88.mUnk_0c)(a1);
     mUnk_04 = v2;
     v2->mUnk_04 = v1;

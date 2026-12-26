@@ -22,7 +22,3 @@ struct Unkov003_020e16d0W {
     /* 6 */ u8 mUnk_06;
     /* 7 */ u8 pad_07[0x5];
 };
-
-void func_ov003_020e12f8(CCapturePlayer *a0);
-s32 func_ov003_020e13e4(CCapturePlayer *a0);
-s32 func_ov003_020e1b34(CCapturePlayer *a0);

@@ -132,7 +132,7 @@ void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
 COBJText::COBJText() {}
 
 COBJText::~COBJText() {
-    func_02006d98(this);
+    func_02006d98();
 }
 
 void COBJText::func_v2(s32 a1) {
@@ -144,19 +144,20 @@ void COBJText::func_v2(s32 a1) {
     mUnk_10 = a1;
 }
 
-void func_02006d98(COBJText *a0) {
+void COBJText::func_02006d98() {
     struct Unk0200696cB *v1;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     if (v1) {
-        delete[] v1;
-        a0->mUnk_08 = 0;
+        __cxa_vec_delete(v1, 0x3c, 8, (void (*)(void *)) func_02006540);
+        mUnk_08 = 0;
     }
-    if (a0->mUnk_0c == 0) {
+    v2 = mUnk_0c;
+    if (!v2) {
         return;
     }
-    delete[] a0->mUnk_0c;
-    a0->mUnk_0c = 0;
+    operator delete[](v2);
+    mUnk_0c = 0;
 }
 
 static inline void SetCanvas(struct Unk0200696cB *line, NNSG2dFont *font, s32 x, s32 y) {
@@ -187,12 +188,12 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
         return;
     }
     struct Unk02008f0c *fonts = &data_020aa750;
-    if (func_02009008(fonts, a12) < 2) {
+    if (fonts->func_02009008(a12) < 2) {
         v17->mUnk_08[a1].mUnk_38 = 0;
     } else {
         v17->mUnk_08[a1].mUnk_38 = 1;
     }
-    v17->mUnk_04 = func_02008fb8(fonts, a12);
+    v17->mUnk_04 = fonts->func_02008fb8(a12);
     v17->mUnk_0c[a1].mUnk_18 = a13;
     v17->mUnk_0c[a1].mUnk_1c = a11;
     v17->mUnk_0c[a1].mUnk_08 = a2;
@@ -277,7 +278,7 @@ void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 COBJText::func_v6(s32 a1, void *a2) {
-    return NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
+    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(a1), 0, (u8 *) a2, 0);
 }
 
 void COBJText::func_02007228(s32 a1, s32 a2, s32 a3) {

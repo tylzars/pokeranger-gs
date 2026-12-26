@@ -231,7 +231,7 @@ s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = func_02021700((CScriptData *) &data_ov025_020d2b10.mUnk_150);
+        v3 = ((CScriptData *) &data_ov025_020d2b10.mUnk_150)->func_02021700();
         v2->mUnk_5e4.func_02065940(v2->mUnk_608, 0x80);
         ((ScriptRunner *) &v2->mUnk_5e4)->Reset();
         ((ScriptRunner *) &v2->mUnk_5e4)->StartNamedFunction(v3, v1);
@@ -394,7 +394,7 @@ s32 func_ov025_020d1224(UnkS32x5 *a0) {
     v2 = a0->mUnk_04;
     v3 = &data_ov025_020d2b10.mUnk_40;
     if (v3) {
-        func_ov025_020d21f8(v3, v1, v2, 0);
+        v3->func_ov025_020d21f8(v1, v2, 0);
     }
     return 0;
 }
@@ -410,7 +410,7 @@ s32 func_ov025_020d124c(UnkS32x5 *a0) {
     v3 = a0->mUnk_08;
     v4 = &data_ov025_020d2b10.mUnk_40;
     if (v4) {
-        func_ov025_020d2454(v4, v1, v2, v3);
+        v4->func_ov025_020d2454(v1, v2, v3);
     }
     return 0;
 }
@@ -428,7 +428,7 @@ s32 func_ov025_020d1270(UnkS32x5 *a0) {
     v4 = a0->mUnk_0c;
     v5 = &data_ov025_020d2b10.mUnk_40;
     if (v5) {
-        func_ov025_020d2470(v5, v1, v2, v3, v4);
+        v5->func_ov025_020d2470(v1, v2, v3, v4);
     }
     return 0;
 }

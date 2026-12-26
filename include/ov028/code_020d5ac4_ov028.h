@@ -10,5 +10,3 @@ struct Unkov028_020d5a4c;
 
 struct Unk01ff8050B;
 class CDemoLargeBmpMap;
-
-void func_ov028_020d5ac4(struct Unkov028_020d5a4c *a0);

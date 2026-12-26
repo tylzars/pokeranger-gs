@@ -299,7 +299,7 @@ void CCommuWaitingRoomContext::func_v5() {
             func_v39(v1)->func_v3();
         }
     }
-    func_ov002_020d5b44(this);
+    func_ov002_020d5b44();
     v3 = mUnk_2434;
     if (v3) {
         v3->func_v6();

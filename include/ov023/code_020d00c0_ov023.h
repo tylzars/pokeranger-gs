@@ -5,6 +5,3 @@
 
 class CWaterContext;
 class CWaterScene;
-
-
-void func_ov023_020d0d94(CWaterContext *a0);

@@ -94,10 +94,10 @@ public:
 
 struct Unkov002_020e8ef8 {
     Unkov002_020e8ef8();
+    void func_ov002_020e8f80(struct Unk020bd31c *a1);
+    CFieldEnemyPokemonState *func_ov002_020e8fa8();
     /* 000 */ s32 mUnk_00;
     /* 004 */ CFieldEnemyPokemonState mUnk_04[0x20];
 };
 
 void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0);
-void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1);
-CFieldEnemyPokemonState *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);

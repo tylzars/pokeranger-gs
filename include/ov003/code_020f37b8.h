@@ -68,9 +68,4 @@ struct Unkov003_020f72cc {
     /* 1e6 */ u16 mUnk_1e6;
 };
 
-void func_ov003_020f4288(UnkStruct_ov003_020ee51c *a0);
-void func_ov003_020f4300(UnkStruct_ov003_020ee51c *a0, s32 a1);
-void func_ov003_020f4354(UnkStruct_ov003_020ee51c *a0);
-void func_ov003_020f4404(UnkStruct_ov003_020ee51c *a0, s32 a1);
-
 CCapturePokemon *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);

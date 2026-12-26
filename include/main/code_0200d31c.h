@@ -8,6 +8,3 @@
 #include "main/code_02022000.h"
 
 class CNCLRFile;
-
-s32 func_0200d3f4(CNCLRFile *a0);
-s32 func_0200d408(CNCLRFile *a0);

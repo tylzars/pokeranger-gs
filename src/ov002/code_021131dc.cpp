@@ -113,21 +113,21 @@ void func_ov002_02113304(CCommuTextPrimitive *a0, struct Unkov002_02113304 *a1) 
     a0->mUnk_1c = FinishCommandList(&sp0);
 }
 
-void func_ov002_02113408(CCommuTextPrimitive *a0) {
+void CCommuTextPrimitive::func_ov002_02113408() {
     struct Unkov002_02113408 *v1;
     void *v2;
 
-    NNS_G2dCharCanvasInitForBG(&a0->mUnk_d4, a0->mUnk_104, 0x10, 2, 4);
-    v1 = &a0->mUnk_d4;
-    v2 = a0->mUnk_d0;
-    a0->mUnk_ec = v1;
-    a0->mUnk_f0 = v2;
-    a0->mUnk_f4 = 0;
-    a0->mUnk_f8 = 0;
-    a0->mUnk_e8->mUnk_04(v1, 0);
+    NNS_G2dCharCanvasInitForBG(&mUnk_d4, mUnk_104, 0x10, 2, 4);
+    v1 = &mUnk_d4;
+    v2 = mUnk_d0;
+    mUnk_ec = v1;
+    mUnk_f0 = v2;
+    mUnk_f4 = 0;
+    mUnk_f8 = 0;
+    mUnk_e8->mUnk_04(v1, 0);
 }
 
-void func_ov002_02113460(CCommuTextPrimitive *a0) {
+void CCommuTextPrimitive::func_ov002_02113460() {
     CTexture *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -142,18 +142,18 @@ void func_ov002_02113460(CCommuTextPrimitive *a0) {
     sp14.mUnk_08 = 0;
     sp14.mUnk_0c = 0;
     sp14.mUnk_10 = 0x400;
-    sp14.mUnk_14 = a0->mUnk_904;
+    sp14.mUnk_14 = mUnk_904;
     func_0200bbbc((struct Unk0200bbbcZ *) v1, &sp14, 0);
     v1->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
-    a0->mUnk_fc = v1;
+    mUnk_fc = v1;
     for (v2 = 1; v2 < 0x10; v2++) {
         v3 = v2 % 3;
         if (v3 == 0) {
-            a0->mUnk_1104[v2] = 0;
+            mUnk_1104[v2] = 0;
         } else if (v3 == 1) {
-            a0->mUnk_1104[v2] = 0x7fff;
+            mUnk_1104[v2] = 0x7fff;
         } else {
-            a0->mUnk_1104[v2] = 0;
+            mUnk_1104[v2] = 0;
         }
     }
     DC_FlushAll();
@@ -161,10 +161,10 @@ void func_ov002_02113460(CCommuTextPrimitive *a0) {
     sp4.mUnk_00 = 3;
     sp4.mUnk_04 = 0;
     sp4.mUnk_08 = 0x20;
-    sp4.mUnk_0c = a0->mUnk_1104;
+    sp4.mUnk_0c = mUnk_1104;
     func_0200c710(v4, &sp4);
     func_0200c738(v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
-    a0->mUnk_100 = v4;
+    mUnk_100 = v4;
     SumTexVramBlockSizes();
 }
 

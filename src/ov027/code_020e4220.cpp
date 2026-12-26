@@ -86,7 +86,7 @@ void func_ov027_020e4408(Unkov027_020dfe50 *a0, UnkS32x5 *a1, s32 a2) {
     v1 = a0->mUnk_08.mUnk_08;
     v2 = v1 == 0 ? 0 : (v1 - 1) * 0x33;
     if (v2 - (a0->mUnk_00 + a0->mUnk_04) == 0) {
-        func_ov027_020e44a8(a0, 1);
+        a0->func_ov027_020e44a8(1);
     }
     struct UnkS32x5 *v3 = a0->func_ov027_020e52d0(a0->mUnk_04).mUnk_10;
     if (v3) {
@@ -127,47 +127,47 @@ static inline void func_ov027_020e44a8_inline6(Unkov027_020dec64 *a, const Unkov
 }
 
 // non-matching: frame, regs, order
-void func_ov027_020e44a8(Unkov027_020dfe50 *a0, u32 a1) {
+void Unkov027_020dfe50::func_ov027_020e44a8(u32 a1) {
     u32 v1 = a1 / 0x33 + (a1 % 0x33 ? 1 : 0);
 
-    for (; v1 != 0 && (u32) a0->mUnk_00 >= 0x33; --v1, a0->mUnk_00 -= 0x33) {
-        s32 *v2 = a0->mUnk_08.mUnk_00[a0->mUnk_08.mUnk_04];
-        a0->mUnk_08.func_ov027_020dec64_inline13(Unkov027_020dfe50C());
-        a0->mUnk_08.func_ov027_020dec64_inline12() = v2;
-        func_ov027_020e00fc(&a0->mUnk_08, 0);
+    for (; v1 != 0 && (u32) mUnk_00 >= 0x33; --v1, mUnk_00 -= 0x33) {
+        s32 *v2 = mUnk_08.mUnk_00[mUnk_08.mUnk_04];
+        mUnk_08.func_ov027_020dec64_inline13(Unkov027_020dfe50C());
+        mUnk_08.func_ov027_020dec64_inline12() = v2;
+        mUnk_08.func_ov027_020e00fc(0);
     }
     if (v1 == 0) {
         return;
     }
     if (v1 * 0x33 > func_ov027_020e44a8_inline() ||
-        (a0->mUnk_08.mUnk_08 == 0 ? 0 : (a0->mUnk_08.mUnk_08 - 1) * 0x33) > func_ov027_020e44a8_inline() - v1 * 0x33) {
+        (mUnk_08.mUnk_08 == 0 ? 0 : (mUnk_08.mUnk_08 - 1) * 0x33) > func_ov027_020e44a8_inline() - v1 * 0x33) {
         func_ov027_020dff90((u8 *) "deque:: length error");
     }
-    u32 v3 = a0->mUnk_08.func_ov027_020dec64_inline5();
-    if (v1 + a0->mUnk_08.mUnk_08 <= v3) {
+    u32 v3 = mUnk_08.func_ov027_020dec64_inline5();
+    if (v1 + mUnk_08.mUnk_08 <= v3) {
         for (; v1 != 0; --v1) {
             s32 *v4 = func_ov027_020e44a8_inline2();
-            a0->mUnk_08.func_ov027_020dec64_inline12() = v4;
-            func_ov027_020e00fc(&a0->mUnk_08, 0);
+            mUnk_08.func_ov027_020dec64_inline12() = v4;
+            mUnk_08.func_ov027_020e00fc(0);
         }
         return;
     }
     Unkov027_020dfe50 v5;
     Unkov027_020dec64 &v7 = v5.mUnk_08;
-    func_ov027_020dffa0(
-        &v7, func_ov027_020e02bc_inline(a0->mUnk_08.func_ov027_020dec64_inline5() * 2, v1 + a0->mUnk_08.mUnk_08 + 1));
-    func_ov027_020e00fc(&v7, 0);
+    v7.func_ov027_020dffa0(
+        func_ov027_020e02bc_inline(mUnk_08.func_ov027_020dec64_inline5() * 2, v1 + mUnk_08.mUnk_08 + 1));
+    v7.func_ov027_020e00fc(0);
     for (; v1 != 0; --v1) {
         s32 *v4 = func_ov027_020e44a8_inline2();
         v7.func_ov027_020dec64_inline12() = v4;
-        func_ov027_020e00fc(&v7, 0);
+        v7.func_ov027_020e00fc(0);
     }
-    if (a0->mUnk_08.mUnk_08 != 0) {
-        func_ov027_020e44a8_inline6(&v7, &a0->mUnk_08);
+    if (mUnk_08.mUnk_08 != 0) {
+        func_ov027_020e44a8_inline6(&v7, &mUnk_08);
     }
-    a0->mUnk_08.func_ov027_020dec64_inline14(v7);
+    mUnk_08.func_ov027_020dec64_inline14(v7);
     func_ov027_020df994_inline5(&v7);
-    func_ov027_020e5234(&v5);
+    v5.func_ov027_020e5234();
 }
 
 void func_ov027_020e4984(Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00E a2) {
@@ -203,18 +203,17 @@ void func_ov027_020e4984(Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00
     }
 }
 
-struct Unkov027_020dfe50 *func_ov027_020e4a28(Unkov027_020dfe50 *a0) {
-    a0->func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
-    if (a0->mUnk_08.mUnk_08 != 0) {
-        Unkov027_020e1298 v1 = a0->mUnk_08.func_ov027_020dec64_inline4();
-        Unkov027_020e1298 v2 = a0->mUnk_08.func_ov027_020dec64_inline3();
+struct Unkov027_020dfe50 *Unkov027_020dfe50::func_ov027_020e4a28() {
+    func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
+    if (mUnk_08.mUnk_08 != 0) {
+        Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline4();
+        Unkov027_020e1298 v2 = mUnk_08.func_ov027_020dec64_inline3();
         for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
             if (*v2.mUnk_00 != 0) {
                 operator delete(*v2.mUnk_00);
             }
         }
     }
-    func_ov027_020e1254(&a0->mUnk_08);
-    return a0;
+    mUnk_08.func_ov027_020e1254();
+    return this;
 }
-

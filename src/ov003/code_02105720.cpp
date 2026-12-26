@@ -71,27 +71,27 @@ class ScriptRunner;
 
 void func_ov003_02105720(u8 *a0) {
     ((ScriptRunner *) (a0 + 0x30))->func_02065940((u8 *) (a0 + 0x54), 0x80);
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
+    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), data_ov003_0211cd98, 0);
     func_ov003_0210576c(a0, (s8 *) data_ov003_0211cda0);
 }
 
 void func_ov003_0210576c(u8 *a0, s8 *a1) {
     ((ScriptRunner *) ((a0 + 0x30)))->Reset();
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
 void func_ov003_0210579c(s32 a0, s8 *a1) {
-    if (((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) (a0 + 0x18)), a1, 0) != -1) {
+    if (((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) (a0 + 0x18))->func_02021700(), a1, 0) != -1) {
         return;
     }
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), a1, 0);
+    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), a1, 0);
 }
 
 void func_ov003_021057f0(s32 a0, s8 *a1) {
-    if (((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) (a0 + 0x18)), a1) != 0) {
+    if (((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) (a0 + 0x18))->func_02021700(), a1) != 0) {
         return;
     }
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
 s32 func_ov003_02105838(Unkov003_02105838 *a0) {
@@ -116,7 +116,7 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
 
     ::func_ov003_0210e2d0((Unkov003_0210e2d0Y *) &a0->mUnk_08, (Unkov003_0210e2d0X *) a1);
     func_ov003_02114a94((Unkov003_02114a88 *) &a1->mUnk_128c);
-    func_ov003_0211671c(&data_ov003_02126550);
+    data_ov003_02126550.func_ov003_0211671c();
     v1 = &data_020b617c;
     if (a1->mUnk_18.mUnk_2ac > 0 && v1->func_02021c7c(0x1b) == 0) {
         v1->func_020219e4(0x1c);

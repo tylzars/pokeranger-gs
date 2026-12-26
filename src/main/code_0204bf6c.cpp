@@ -132,10 +132,10 @@ struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1) {
     return (struct UnkU16x3 *) (a1 * 6 + (a0->mUnk_04 + 0xa6));
 }
 
-void func_0204c234(CCommuFieldUpper *a0, s32 a1) {
+void CCommuFieldUpper::func_0204c234(s32 a1) {
     CCommuFieldUpperNormal *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1) {
         v1->mUnk_dc = a1;
     }

@@ -109,7 +109,7 @@ void Unkov003_020e92ac::func_ov003_020e92f4() {
     ((Unkov003_020e92ac *) this)->func_ov003_020e9890();
 }
 
-s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1) {
+s32 Unkov003_020e92ac::func_ov003_020e93ac(s32 a1) {
     CCapturePokeAssist *v1;
     s32 v2;
     s32 v3;
@@ -117,30 +117,30 @@ s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1) {
     CCapturePokeAssist *v5;
     s32 v6;
 
-    v1 = a0->mUnk_c54;
+    v1 = mUnk_c54;
     v2 = 0;
     if (v1) {
         v2 = v1->func_v7(a1);
-        v3 = a0->mUnk_c5c - a1;
-        a0->mUnk_c5c = v3;
+        v3 = mUnk_c5c - a1;
+        mUnk_c5c = v3;
         if (v3 <= 0) {
-            v4 = a0->mUnk_c54;
+            v4 = mUnk_c54;
             v4->func_v6();
-            v5 = a0->mUnk_c54;
+            v5 = mUnk_c54;
             v5->func_v3();
-            a0->mUnk_c54 = 0;
-            if (a0->mUnk_c68->mUnk_159 == 1) {
-                a0->mUnk_c60 = 1;
+            mUnk_c54 = 0;
+            if (mUnk_c68->mUnk_159 == 1) {
+                mUnk_c60 = 1;
                 ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 5, 2);
             }
         }
     }
-    if (a0->mUnk_c60 == 1 && data_020b61b0.func_02022664(0) == 0) {
+    if (mUnk_c60 == 1 && data_020b61b0.func_02022664(0) == 0) {
         data_020b61b0.func_020224f0(0, 5, 2);
-        a0->mUnk_c60 = 0;
+        mUnk_c60 = 0;
     }
-    v6 = a0->mUnk_c64 == 1;
-    a0->func_ov003_020e98b8(a1, v6);
+    v6 = mUnk_c64 == 1;
+    func_ov003_020e98b8(a1, v6);
     return v2;
 }
 
@@ -285,7 +285,7 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
     }
     v3 = &mUnk_110[0];
     do {
-        func_0200b2c0(&v3->mUnk_84);
+        v3->mUnk_84.func_0200b2c0();
         v2++;
         v3++;
     } while (v2 < mUnk_108);
@@ -315,7 +315,7 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
         sp0.mUnk_00 = data_ov003_0211e65c[v2].mUnk_00 - 0x30000;
         sp0.mUnk_04 = data_ov003_0211e65c[v2].mUnk_04 - 0x30000;
         UnkS32x2 *q = &sp0;
-        func_0200b95c((CG2DCell *) &v3->mUnk_84, func_ov003_020e9924_inline2(), ga7d4, q);
+        ((CG2DCell *) &v3->mUnk_84)->func_0200b95c(func_ov003_020e9924_inline2(), ga7d4, q);
         v2++;
         v3++;
     } while (v2 < mUnk_108);

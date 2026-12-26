@@ -309,7 +309,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     s32 *v3 = &data_020b874c.mUnk_1178;
     if (*v3 == 0) {
         Unk02012f04_2 v4;
-        func_02012f04(&v4, &data_ov002_0212c838);
+        v4.func_02012f04(&data_ov002_0212c838);
         for (u8 i = 0; i < 4; i++) {
             CCommuPlayer *p = (CCommuPlayer *) func_02012f54(&v4);
             if (p == NULL) {
@@ -366,7 +366,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     u32 v7 = data_020b874c.mUnk_c4.mUnk_00;
     u32 v8 = data_020b874c.mUnk_c4.mUnk_08;
     Unk02012f04_2 v9;
-    func_02012f04(&v9, v6);
+    v9.func_02012f04(v6);
     for (j = 0; j < v6->mUnk_0c; j++) {
         p = (CFieldPokemon *) v6->func_02012dd0(j);
         if (p == NULL) {
@@ -499,7 +499,7 @@ void CCommuContext::func_v5() {
             v3->func_v3();
         }
     }
-    func_ov002_020d5b44(this);
+    func_ov002_020d5b44();
     v4 = mUnk_2434;
     if (v4) {
         v4->func_v6();
@@ -1020,7 +1020,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     if (f == NULL) {
         return;
     }
-    f->func_02010668(func_ov002_0210f864(this, a2, b, c), 0);
+    f->func_02010668(func_ov002_0210f864(a2, b, c), 0);
     f->func_v6();
     f->func_v10(q->func_v11());
     f->func_v5(1, 0);
@@ -1119,9 +1119,9 @@ s32 CCommuContext::func_v41(s32 a1) {
     return (s32) &mUnk_5168[func_ov002_0210f358(a1)];
 }
 
-struct Unk02010668 *func_ov002_0210f864(CCommuContext *a0, s32 a1, s32 a2, s32 a3) {
-    return ((CActorDataManage *) ((s32) a0 + 0x1e34))->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7,
-                         a2, a3, 0, 0, 0, 0, 0, 0);
+struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
+    return ((CActorDataManage *) ((s32) this + 0x1e34))
+        ->func_0200e724(*(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {
@@ -1197,7 +1197,7 @@ void CCommuContext::func_ov002_0210fa18() {
             data_020b874c.mUnk_14 = 1;
             data_020b874c.mUnk_f90 = 1;
         }
-        if (func_02044694(v1) != 0) {
+        if (v1->func_02044694() != 0) {
             data_020b617c.func_0202208c(0x1f8);
             if (v3 >= 0) {
                 v1->func_02044720(v3);
@@ -1241,7 +1241,7 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 }
 
 #pragma opt_propagation off
-void func_ov002_0210fc08(CCommuContext *a0) {
+void CCommuContext::func_ov002_0210fc08() {
     struct Unk020b8878 *v6;
     s32 v2;
     UnkStruct_020422a4 *v1;
@@ -1255,22 +1255,22 @@ void func_ov002_0210fc08(CCommuContext *a0) {
     if (v1->func_02043d20(v2) == 2) {
         if (data_020b874c.mUnk_1178 == 2) {
             func_02043f14(v2, 0, 0);
-        } else if (a0->mUnk_1f2c < 0) {
-            a0->mUnk_1f2c = 4;
+        } else if (mUnk_1f2c < 0) {
+            mUnk_1f2c = 4;
         }
         return;
     }
     if (data_020b874c.mUnk_34[v2].mUnk_00 == 0xf) {
         v3 = (*(struct Unk020b8780 *) ((u8 *) data_020b874c.mUnk_34 + v2 * 12)).mUnk_02;
-        a0->mUnk_1f68 = (v3 >> 8) & 0xff;
-        a0->mUnk_1f6a = v3 & 0xff;
-        a0->mUnk_1f6c = 0;
-        a0->mUnk_1f6e = 0;
-        a0->mUnk_1f18 = 4;
-        a0->mUnk_1f1c = 0;
-        a0->mUnk_23a0 = 1;
+        mUnk_1f68 = (v3 >> 8) & 0xff;
+        mUnk_1f6a = v3 & 0xff;
+        mUnk_1f6c = 0;
+        mUnk_1f6e = 0;
+        mUnk_1f18 = 4;
+        mUnk_1f1c = 0;
+        mUnk_23a0 = 1;
         data_020b617c.func_0202208c(0x1ea);
-        a0->func_v11(-1)->func_ov002_021005e0();
+        func_v11(-1)->func_ov002_021005e0();
         return;
     }
     if (v1->func_02044790()) {
@@ -1280,15 +1280,15 @@ void func_ov002_0210fc08(CCommuContext *a0) {
         if (func_ov002_0210fc08_inline(data_020b874c.mUnk_c4.mUnk_0c, 2)) {
             return;
         }
-        if (a0->func_v11(-1)->mUnk_7f4 != 5) {
-            a0->func_v11(-1)->func_ov002_02100c18();
+        if (func_v11(-1)->mUnk_7f4 != 5) {
+            func_v11(-1)->func_ov002_02100c18();
         }
         if (v2 == 0) {
             data_020b874c.mUnk_1020 = 0;
         }
         data_020b874c.mUnk_1020 = -2;
-        a0->mUnk_1f18 = 0xb;
-        a0->mUnk_1f1c = 0;
+        mUnk_1f18 = 0xb;
+        mUnk_1f1c = 0;
         return;
     }
     v7 = func_ov002_0210fc08_inline(data_020b874c.mUnk_c4.mUnk_0c, 1);
@@ -1296,31 +1296,31 @@ void func_ov002_0210fc08(CCommuContext *a0) {
         v6 = &data_020b874c.mUnk_12c[v2];
         if (!(v6->mUnk_210 & 1)) {
             v6->mUnk_210 |= 1;
-            a0->func_ov002_0210ff64(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_04, 0, 1);
-            a0->mUnk_2384 = 1;
+            func_ov002_0210ff64(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_04, 0, 1);
+            mUnk_2384 = 1;
             return;
         }
-        if (!func_ov002_0210fc08_inline(data_020b874c.mUnk_c4.mUnk_0c, 4) && a0->mUnk_2384 == 0 &&
+        if (!func_ov002_0210fc08_inline(data_020b874c.mUnk_c4.mUnk_0c, 4) && mUnk_2384 == 0 &&
             !func_ov002_0210fc08_inline(data_020b874c.mUnk_c4.mUnk_0c, 8)) {
-            a0->func_ov002_020d8568("endquest", 1, 0);
-            a0->mUnk_1f18 = 0x19;
-            a0->mUnk_1f1c = 0;
+            func_ov002_020d8568("endquest", 1, 0);
+            mUnk_1f18 = 0x19;
+            mUnk_1f1c = 0;
             data_020b874c.mUnk_1020 = v1->func_020441a8();
             return;
         }
     }
     if (!v7) {
-        CFieldWildPokemon *v4 = a0->func_v15();
+        CFieldWildPokemon *v4 = func_v15();
 
         if (v4 != 0) {
-            a0->func_ov002_0210ff64(v4->mUnk_85c, v4->mUnk_08, 0);
+            func_ov002_0210ff64(v4->mUnk_85c, v4->mUnk_08, 0);
         }
     }
     if (func_ov002_0210fc08_inline2(data_020b874c.mUnk_ec[0].mUnk_04, 0x2000000000000)) {
         data_020b874c.mUnk_1178 = 1;
-        a0->func_ov002_020d8568("main", 1, 0);
-        a0->mUnk_1f18 = 0x19;
-        a0->mUnk_1f1c = 0;
+        func_ov002_020d8568("main", 1, 0);
+        mUnk_1f18 = 0x19;
+        mUnk_1f1c = 0;
     }
 }
 #pragma opt_propagation reset

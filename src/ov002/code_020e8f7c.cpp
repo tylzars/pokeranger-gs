@@ -62,10 +62,10 @@
 
 void CFieldPokemonState::func_v2() {}
 
-void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1) {
+void Unkov002_020e8ef8::func_ov002_020e8f80(struct Unk020bd31c *a1) {
     CFieldEnemyPokemonState *v1;
 
-    v1 = func_ov002_020e8fa8(a0);
+    v1 = func_ov002_020e8fa8();
     if (!v1) {
         return;
     }
@@ -73,15 +73,15 @@ void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1) {
     a1->mUnk_804 = (struct Unk01ff8050B **) v1;
 }
 
-CFieldEnemyPokemonState *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0) {
+CFieldEnemyPokemonState *Unkov002_020e8ef8::func_ov002_020e8fa8() {
     s32 m = 1;
     CFieldEnemyPokemonState *v1 = 0;
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
-        if (!(a0->mUnk_00 & m)) {
-            v1 = &a0->mUnk_04[i];
-            a0->mUnk_00 |= m;
+        if (!(mUnk_00 & m)) {
+            v1 = &mUnk_04[i];
+            mUnk_00 |= m;
             break;
         }
         m <<= 1;

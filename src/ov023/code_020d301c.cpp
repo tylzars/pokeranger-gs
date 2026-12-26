@@ -103,14 +103,14 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     s32 v5;
 
     a1->mUnk_1874 = 0;
-    func_ov023_020d5f00(&a1->mUnk_14.mUnk_980);
+    a1->mUnk_14.mUnk_980.func_ov023_020d5f00();
     ((CWaterContext *) a1)->func_ov023_020d0f40(0x100010f);
     func_02008e30((Unk02008e30 *) ((Unk020aa714 *) ((Unk020aa714 *) &data_020aa714)), 0, 0, 0xf, 0x1000116);
     *(vu16 *) 0x5000000 = 0;
     mUnk_08.func_02006544(2, 4, 6);
     (&mUnk_08)->func_v2(1);
     mUnk_08.func_02006818(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
-    v1 = (Unk02008fb8B *) func_02008fb8(&data_020aa750, 0x1000114);
+    v1 = (Unk02008fb8B *) data_020aa750.func_02008fb8(0x1000114);
     v2 = (s32) data_020aa770.func_0200918c(0x100010f, 0xe);
     v3 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) v1, 1, (const u8 *) v2, 0);
     (&mUnk_08)->func_v3(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, (const void *) v2, 0);
@@ -161,7 +161,7 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
 }
 
 void CWaterGameOverState::func_v4(CWaterContext *a1) {
-    func_0200650c(&mUnk_08);
+    mUnk_08.func_0200650c();
 }
 
 void CWaterGameOverState::func_v3() {}

@@ -128,8 +128,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
                 } else {
                     ((ScriptRunner *) mUnk_2c)->func_02065940((u8 *) mUnk_50, 0x80);
                     ((ScriptRunner *) mUnk_2c)
-                        ->StartNamedFunction(func_02021700((CScriptData *) (a1 + 0x1fd0)),
-                                             (void *) mUnk_254);
+                        ->StartNamedFunction(((CScriptData *) (a1 + 0x1fd0))->func_02021700(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -196,17 +195,17 @@ void Unkov003_0211644c::func_ov003_021166b8(s32 a1, s32 a2, s32 a3) {
     mUnk_260 = 1;
 }
 
-void func_ov003_0211671c(struct Unkov003_02126550 *a0) {
+void Unkov003_02126550::func_ov003_0211671c() {
     s32 i;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0x255e;
-    MI_CpuFill8(a0->mUnk_14, 0, sizeof(a0->mUnk_14));
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 1;
+    mUnk_0c = 0;
+    mUnk_10 = 0x255e;
+    MI_CpuFill8(mUnk_14, 0, sizeof(mUnk_14));
     for (i = 0; i < 10; i++) {
-        a0->mUnk_14[i].mUnk_04 = -1;
+        mUnk_14[i].mUnk_04 = -1;
     }
 }
 
@@ -233,7 +232,7 @@ void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s
 
 void CSkyCapturePlayer::func_v10(s32 a1) {
     func_v13(6, 0);
-    func_ov003_020dd8c8(this);
+    func_ov003_020dd8c8();
 }
 
 s32 CSkyCapturePlayer::func_v13(s32 a1, s32 a2) {
@@ -270,12 +269,12 @@ s32 CSkyCapturePlayer::func_v15() {
                     v4->func_0205a3a4(4);
                 }
             }
-            v1->mUnk_388.func_ov003_0211784c();
-        } else if (func_ov003_020e0b88(this) != 0) {
+            func_ov003_0211784c((struct Unkov003_0211784c *) &v1->mUnk_388);
+        } else if (func_ov003_020e0b88() != 0) {
             if (func_v16() != 0) {
                 return 1;
             }
-            if (func_ov003_020e0aa8(this) != 0) {
+            if (func_ov003_020e0aa8() != 0) {
                 return 1;
             }
             v2 = mUnk_44bc;
@@ -329,8 +328,8 @@ s32 CSkyCapturePlayer::func_v16() {
     return 0;
 }
 
-void func_ov003_02116a60(CSkyCapturePlayer *a0) {
-    a0->mUnk_273c.func_ov003_020e96cc();
+void CSkyCapturePlayer::func_ov003_02116a60() {
+    mUnk_273c.func_ov003_020e96cc();
     if (data_020b61b0.func_02022610(0) == 0) {
         return;
     }

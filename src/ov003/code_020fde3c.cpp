@@ -58,9 +58,9 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
         case 1:
             return (s32) v2->mUnk_00[a0->mUnk_04];
         case 2:
-            return func_ov003_020e4db0(v2);
+            return v2->func_ov003_020e4db0();
         case 8:
-            return func_ov003_020e4e3c(v2);
+            return v2->func_ov003_020e4e3c();
     }
     v3 = v2->mUnk_00[a0->mUnk_04];
     switch (v1) {
@@ -136,7 +136,7 @@ s32 func_ov003_020fe064(s32 *a0) {
 }
 
 s32 func_ov003_020fe094(s32 *a0) {
-    func_02041998(&data_020b797c, (u16) *a0, 0, 0, 0);
+    data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
     return 0;
 }
 

@@ -25,14 +25,14 @@
 
 CMenuButton::CMenuButton() {
     mUnk_0c = 1;
-    func_0200b29c(&mUnk_34);
+    mUnk_34.func_0200b29c();
     mUnk_c0 = 0;
 }
 
 CMenuButton::~CMenuButton() {}
 
 void CMenuButton::func_v2(s32 a1) {
-    func_0200b2c0(&mUnk_34);
+    mUnk_34.func_0200b2c0();
     func_v3();
 }
 
@@ -72,21 +72,21 @@ void CMenuButton::func_v4() {
     Unk0200b91c *d = mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1];
     Unk020031acB sp0(mUnk_14 << 0xc, mUnk_18 << 0xc);
     s32 m = reg_GX_DISPCNT & 0x300010;
-    func_0200b95c(&mUnk_34, m, d, &sp0);
+    mUnk_34.func_0200b95c(m, d, &sp0);
 }
 
 void CMenuButton::func_v8(s32 a1, s32 a2) {}
 
 void CMenuButton::func_0201a940(s32 a1, s32 a2) {
     mUnk_34.mUnk_00 = mUnk_2c->mUnk_3c[a1];
-    func_0200b888(&mUnk_34, a2, 0x1000, 0);
+    mUnk_34.func_0200b888(a2, 0x1000, 0);
 }
 
 void CMenuButton::func_0201a96c(s32 a1) {
     if (a1 == mUnk_34.mUnk_08) {
         return;
     }
-    func_0200b888(&mUnk_34, a1, 0x1000, 0);
+    mUnk_34.func_0200b888(a1, 0x1000, 0);
 }
 
 void CMenuButton::func_0201a990(s32 a1, s32 a2) {

@@ -119,6 +119,7 @@ public:
     void func_ov003_0210ef20();
     void func_ov003_0210f150();
     struct Unkov003_0210f230_3 *func_ov003_0210eee4();
+    void func_ov003_0210f194(s32 a1, s32 a2, s32 a3);
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -149,22 +150,7 @@ void DC_FlushAll(void);
 }
 #endif
 
-s32 func_02029ac4(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029c04(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029d8c(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029e9c(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029f84(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029ff4(UnkStruct_02029a00 *a0, s32 a1);
-s32 func_0202a09c(UnkStruct_02029a00 *a0, s32 a1);
-void func_0202a130(UnkStruct_02029a00 *a0, s32 a1);
-void func_0202a160(UnkStruct_02029a00 *a0, s32 a1);
-void func_0202a190(UnkStruct_02029a00 *a0, s32 a1);
 void func_0202a1c0(UnkStruct_02029a00 *a0, struct UnkS32x3 *a1);
-void func_0202a1d0(UnkStruct_02029a00 *a0, s32 a1);
-void func_0202a23c(UnkStruct_02029a00 *a0, s32 a1);
-void func_0202a290(UnkStruct_02029a00 *a0, s32 a1);
-struct Unk01ff8050B **func_0202a30c(UnkStruct_02029a00 *a0);
 
 struct Unk0202a830W;
 struct Unk01ff8050B;

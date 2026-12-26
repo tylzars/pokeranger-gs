@@ -67,14 +67,14 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     CCaptureUpperNormalScreen *v4;
 
     v1 = data_ov003_0211e22c_inline();
-    func_02041998(&data_020b797c, (u16) *a0, 0, 0, 0);
+    data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
     struct Unk020b7988 *pD = (Unk020b7988 *) &data_020b797c.mUnk_0c;
     v2 = (Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = (CCapturePokemon *) v1->func_ov003_020f37b8((s32) 0, (s32) 1, (Unk020b7988 *) pD, (FN **) v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
     v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224->mUnk_08->mUnk_0c;
-    func_ov003_020d6958(v4);
-    func_ov003_020d6b74(v4);
+    v4->func_ov003_020d6958();
+    v4->func_ov003_020d6b74();
     return 0;
 }
 
@@ -117,7 +117,7 @@ void func_ov003_020fe250(void) {
 }
 
 s32 func_ov003_020fe268(void) {
-    func_ov003_020d3fd8(data_ov003_0211e224, 0);
+    data_ov003_0211e224->func_ov003_020d3fd8(0);
     return 0;
 }
 

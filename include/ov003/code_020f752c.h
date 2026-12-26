@@ -47,6 +47,8 @@ struct Unkov003_020f7ca8 {
 struct Unkov003_020f7d70 {
     Unkov003_020f7d70();
     ~Unkov003_020f7d70();
+    void func_ov003_020f7d64();
+    void func_ov003_020f7d70();
 
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ void *mUnk_18[6];
@@ -150,12 +152,7 @@ struct Unkov003_020f8188 {
 extern s32 data_ov003_0211be40[];
 
 s32 func_ov003_020f79d8(s32 a0);
-void func_ov003_020f7a48(CCapturePokemonScriptManage *a0);
-s32 func_ov003_020f7b88(CCapturePokemonScriptManage *a0, s32 a1, s32 a2);
-s32 func_ov003_020f7c28(CCapturePokemonScriptManage *a0);
 struct ScriptBlock *func_ov003_020f7ca8(struct Unkov003_020f7ca8 *a0, s32 a1);
-void func_ov003_020f7d64(struct Unkov003_020f7d70 *a0);
-void func_ov003_020f7d70(struct Unkov003_020f7d70 *a0);
 void func_ov003_020f7dc4(struct Unkov003_020f8084 *a0, s32 a1);
 void func_ov003_020f7ebc(struct Unkov003_020f7ebc *a0);
 void func_ov003_020f7efc(struct Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3);

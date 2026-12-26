@@ -41,7 +41,7 @@ const struct UnkS16x4 data_ov028_020dc980[3] = {
     {48, 128, 160, 40},
 };
 
-s32 func_ov028_020db7a4(Unkov028_020db374 *a0) {
+s32 Unkov028_020db374::func_ov028_020db7a4() {
     s32 v1;
     CDemoContext *v2;
     s32 v3;
@@ -55,9 +55,9 @@ s32 func_ov028_020db7a4(Unkov028_020db374 *a0) {
     u32 pl1;
     u32 pl2;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     v2 = (data_ov028_020dd700);
-    v3 = (a0->mUnk_00 & 4) != 0;
+    v3 = (mUnk_00 & 4) != 0;
     if (v3 != 0) {
         v4 = (v2->mUnk_1c8 & 4) != 0;
         if (v4 == 1) {
@@ -69,13 +69,13 @@ s32 func_ov028_020db7a4(Unkov028_020db374 *a0) {
             }
             pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 4) << 8;
-            v6 = a0->mUnk_08 & 0x1ff;
+            v6 = mUnk_08 & 0x1ff;
             reg_G2_BG2OFS = v6;
             return v6;
         }
         pl1 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl1 | 1) << 8;
-        v7 = a0->mUnk_08 & 0x1ff;
+        v7 = mUnk_08 & 0x1ff;
         reg_G2S_DB_BG0OFS = v7;
         return v7;
     }
@@ -103,22 +103,22 @@ void Unkov028_020db9d8::func_ov028_020db9d8() {
     mUnk_28c = -1;
 }
 
-void func_ov028_020db9e4(Unkov028_020db9d8 *a0) {
-    func_ov028_020d2854(data_ov028_020dd700, 0x10000e8);
+void Unkov028_020db9d8::func_ov028_020db9e4() {
+    data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
     if (data_ov028_020dd700->mUnk_660 == 4) {
-        a0->mUnk_00 = a0->mUnk_00 | 4;
+        mUnk_00 = mUnk_00 | 4;
     }
-    a0->func_ov028_020dbfbc();
-    func_ov028_020dc1f0(a0);
-    func_ov028_020dc33c((s32) a0);
+    func_ov028_020dbfbc();
+    func_ov028_020dc1f0();
+    func_ov028_020dc33c((s32) this);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 9, 0x2f, 0x1a, 6);
 }
 
-void func_ov028_020dba64(Unkov028_020db9d8 *a0) {
+void Unkov028_020db9d8::func_ov028_020dba64() {
     u32 v2;
     UnkStruct_0200ab40 *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     v2 = 0;
     do {
         func_0200abfc((s32) v1);
@@ -126,8 +126,8 @@ void func_ov028_020dba64(Unkov028_020db9d8 *a0) {
         v2++;
         v1++;
     } while (v2 < 2);
-    a0->mUnk_234.func_0200a8f0();
-    a0->mUnk_00 = 0;
+    mUnk_234.func_0200a8f0();
+    mUnk_00 = 0;
 }
 
 void Unkov028_020db9d8::func_ov028_020dbaa8(s32 a1) {
@@ -136,7 +136,7 @@ void Unkov028_020db9d8::func_ov028_020dbaa8(s32 a1) {
     }
     for (u32 v3 = 0; v3 < 2; v3++) {
         if (mUnk_f4[v3].mUnk_00 == 1) {
-            func_0200b2c0(&mUnk_f4[v3].mUnk_04);
+            mUnk_f4[v3].mUnk_04.func_0200b2c0();
         }
     }
 }
@@ -270,10 +270,10 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
 void Unkov028_020db9d8::func_ov028_020dbef0() {
     mUnk_f4[0].mUnk_8c = mUnk_21c[mUnk_28c].mUnk_04->mUnk_00 << 0xc;
     mUnk_f4[0].mUnk_90 = mUnk_21c[mUnk_28c].mUnk_04->mUnk_02 << 0xc;
-    func_0200b888(&mUnk_f4[0].mUnk_04, mUnk_28c, 0x1000, 0);
+    mUnk_f4[0].mUnk_04.func_0200b888(mUnk_28c, 0x1000, 0);
 }
 
-void func_ov028_020dbf40(Unkov028_020db9d8 *a0, char *a1) {
+void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
     s32 v1;
     s32 v2;
 
@@ -298,12 +298,12 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     DC_StoreAll();
     charOfs = 0x1800;
     palOfs = 0x60;
-    charOfs += func_0200ac1c(&mUnk_04[0], 0, 0, charOfs, 0);
-    palOfs += func_0200aca8(&mUnk_04[0], 0, 0, palOfs, 0x20);
+    charOfs += mUnk_04[0].func_0200ac1c(0, 0, charOfs, 0);
+    palOfs += mUnk_04[0].func_0200aca8(0, 0, palOfs, 0x20);
     func_0200abe0(&mUnk_04[0]);
     func_0200abec((s32) &mUnk_04[0]);
     mUnk_f4[0].mUnk_04.mUnk_00 = &mUnk_04[0];
-    func_0200b888(&mUnk_f4[0].mUnk_04, 0, 0x1000, 0);
+    mUnk_f4[0].mUnk_04.func_0200b888(0, 0x1000, 0);
     mUnk_f4[0].mUnk_00 = 1;
     mUnk_f4[0].mUnk_8c = 0x130000;
     mUnk_f4[0].mUnk_90 = 0;
@@ -317,13 +317,12 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         func_0200b0dc(&mUnk_04[1], 0x9ff);
         func_0200b0dc(&mUnk_04[1].mUnk_1c, 0xa00);
         DC_StoreAll();
-        func_0200ac1c(&mUnk_04[1], 0, 0, charOfs, 0x3c0);
-        func_0200aca8(&mUnk_04[1], 0, 0, palOfs, 0x140);
+        mUnk_04[1].func_0200ac1c(0, 0, charOfs, 0x3c0);
+        mUnk_04[1].func_0200aca8(0, 0, palOfs, 0x140);
         func_0200abe0(&mUnk_04[1]);
         func_0200abec((s32) &mUnk_04[1]);
         mUnk_f4[1].mUnk_04.mUnk_00 = &mUnk_04[1];
-        func_0200b888(
-            &mUnk_f4[1].mUnk_04,
+        mUnk_f4[1].mUnk_04.func_0200b888(
             (u8) ((u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 31) >> 31),
             0x1000, 0);
         mUnk_f4[1].mUnk_00 = 1;
@@ -341,29 +340,29 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     func_ov028_020dbef0();
 }
 
-void func_ov028_020dc1f0(Unkov028_020db9d8 *a0) {
+void Unkov028_020db9d8::func_ov028_020dc1f0() {
     s32 v1;
     u16 *v2;
     s32 v3;
 
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
-    a0->mUnk_234.mUnk_00 = 3;
-    a0->mUnk_234.func_0200a8b8(&a0->mUnk_234.mUnk_04, 0x2572, 0);
-    a0->mUnk_234.func_0200a8b8(&a0->mUnk_234.mUnk_3c, 0x2573, 0);
-    a0->mUnk_234.func_0200a8b8(&a0->mUnk_234.mUnk_20, (a0->mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
+    mUnk_234.mUnk_00 = 3;
+    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_04, 0x2572, 0);
+    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_3c, 0x2573, 0);
+    mUnk_234.func_0200a8b8(&mUnk_234.mUnk_20, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
     DC_StoreAll();
-    v1 = func_0200d3f4(&a0->mUnk_234.mUnk_3c);
+    v1 = mUnk_234.mUnk_3c.func_0200d3f4();
     MIi_CpuCopy16((const void *) (v1 + 0x60), (void *) (v1 + 0x20), 0x20);
-    v2 = func_0200d52c((Unk0200d52c *) &a0->mUnk_234.mUnk_20);
+    v2 = func_0200d52c((Unk0200d52c *) &mUnk_234.mUnk_20);
     for (v3 = 0; v3 < 0x300; v3++) {
         if (v2[v3] != 0) {
             v2[v3] = (v2[v3] & 0xfff) + 0xa020;
         }
     }
-    DC_FlushRange((const void *) v2, func_0200d540((Unk0200d540 *) &a0->mUnk_234.mUnk_20));
-    a0->mUnk_234.func_0200a910(0, 0x400, 0);
-    a0->mUnk_234.func_0200a988(0, 0x800, 0);
-    a0->mUnk_234.func_0200aa00(0, 0x140, 0x40);
-    a0->mUnk_234.func_0200a8e0();
-    a0->mUnk_234.func_0200a900();
+    DC_FlushRange((const void *) v2, func_0200d540((Unk0200d540 *) &mUnk_234.mUnk_20));
+    mUnk_234.func_0200a910(0, 0x400, 0);
+    mUnk_234.func_0200a988(0, 0x800, 0);
+    mUnk_234.func_0200aa00(0, 0x140, 0x40);
+    mUnk_234.func_0200a8e0();
+    mUnk_234.func_0200a900();
 }

@@ -218,7 +218,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->mUnk_1dfc.func_0200e920((struct UnkS32x3 *) v3->mUnk_824);
             CFieldPlayer *v4 = a->func_v11(-1);
             v4->mUnk_824 = NULL;
-            func_ov002_020da258(a);
+            a->func_ov002_020da258();
             mUnk_04 = 6;
             break;
         }
@@ -237,7 +237,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->func_v5(0x200, 0);
             mUnk_08 = 0;
             mUnk_04 = 8;
-            func_ov002_020f7a40(a->func_v11(-1), 1, 0);
+            (a->func_v11(-1))->func_ov002_020f7a40(1, 0);
             break;
         case 8:
             if (mUnk_08++ <= 10) {

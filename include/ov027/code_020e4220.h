@@ -37,6 +37,4 @@ extern u32 data_ov027_020eabdc;
 extern s32 data_ov027_020eadd4;
 
 void func_ov027_020e4408(struct Unkov027_020dfe50 *a0, struct UnkS32x5 *a1, s32 a2);
-void func_ov027_020e44a8(struct Unkov027_020dfe50 *a0, u32 a1);
 void func_ov027_020e4984(struct Unkov027_020e4984 *a0, s32 a1, struct Unkov027_020e3a00E a2);
-struct Unkov027_020dfe50 *func_ov027_020e4a28(struct Unkov027_020dfe50 *a0);

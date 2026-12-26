@@ -24,17 +24,17 @@
 Unk02009dfc data_020aa7b0;
 
 Unk02009dfc::Unk02009dfc() {
-    func_02009e14(this);
+    func_02009e14();
 }
 
 Unk02009dfc::~Unk02009dfc() {}
 
-void func_02009e14(struct Unk02009dfc *a0) {
-    a0->mUnk_00 = 0xff;
-    a0->mUnk_01 = 0xff;
-    a0->mUnk_02 = 0xff;
-    a0->mUnk_03 = 0x10;
-    a0->mUnk_04 = 0x10;
+void Unk02009dfc::func_02009e14() {
+    mUnk_00 = 0xff;
+    mUnk_01 = 0xff;
+    mUnk_02 = 0xff;
+    mUnk_03 = 0x10;
+    mUnk_04 = 0x10;
 }
 
 void func_02009e34(struct UnkS32x8 *a0) {

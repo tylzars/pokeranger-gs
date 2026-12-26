@@ -106,9 +106,9 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
     func_02036c80();
     for (v4 = 0; v4 < 4; v4++) {
         if (mUnk_104[v4]) {
-            func_02032ed8((CEnvEffectRain *) this, v4, mUnk_104[v4]->mUnk_0b, mUnk_104[v4]->mUnk_0c,
-                          mUnk_104[v4]->mUnk_12);
-            func_02032f8c((CEnvEffectRain *) this, v4, mUnk_1a0[v4], mUnk_1b4[v4]);
+            ((CEnvEffectRain *) this)
+                ->func_02032ed8(v4, mUnk_104[v4]->mUnk_0b, mUnk_104[v4]->mUnk_0c, mUnk_104[v4]->mUnk_12);
+            ((CEnvEffectRain *) this)->func_02032f8c(v4, mUnk_1a0[v4], mUnk_1b4[v4]);
             func_02037b38(v4, mUnk_104[v4]);
         }
     }

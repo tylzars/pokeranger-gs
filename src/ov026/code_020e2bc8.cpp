@@ -135,7 +135,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s3
     mUnk_b0 = 1;
 }
 
-void func_ov026_020e2d60(CMultiPlaySealInfo *a0) {}
+void CMultiPlaySealInfo::func_ov026_020e2d60() {}
 
 struct UnkS32x2 *CMultiPlaySealInfo::func_ov026_020e2d64() {
     return mUnk_20;

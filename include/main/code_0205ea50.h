@@ -72,7 +72,6 @@ extern class UnkStruct_020bd3f4 data_020bd3f4;
 extern class UnkStruct_020bd4e8 data_020bd4e8;
 
 void func_0205ea50(s32 a0, s32 a1);
-void func_0205eb48(Unk020bd32c *a0);
 void func_0205eb50(void);
 s32 func_0205eb90(void);
 void func_0205f0d0(u8 *a0);

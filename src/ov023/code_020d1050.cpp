@@ -199,12 +199,12 @@ s32 func_ov023_020d1404(s32 *a0) {
 }
 
 s32 func_ov023_020d141c(s32 *a0) {
-    func_ov023_020d7f2c(&data_ov023_020d9470.mUnk_1878, (s8 *) (*a0));
+    data_ov023_020d9470.mUnk_1878.func_ov023_020d7f2c((s8 *) (*a0));
     return 0;
 }
 
 s32 func_ov023_020d1438(s32 *a0) {
-    func_ov023_020d7f80(&data_ov023_020d9470.mUnk_1878, (s8 *) (*a0));
+    data_ov023_020d9470.mUnk_1878.func_ov023_020d7f80((s8 *) (*a0));
     return 0;
 }
 
@@ -527,7 +527,7 @@ s32 func_ov023_020d19b4(Unkov023_020d19b4Z *a0) {
     v1 = a0->mUnk_04;
     v2 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v3 = func_02021700((CScriptData *) &data_ov023_020d9470.mUnk_1878);
+        v3 = ((CScriptData *) &data_ov023_020d9470.mUnk_1878)->func_02021700();
         ((ScriptRunner *) v2->mUnk_720)->func_02065940(v2->mUnk_744, 0x80);
         ((ScriptRunner *) v2->mUnk_720)->Reset();
         ((ScriptRunner *) v2->mUnk_720)->StartNamedFunction(v3, v1);

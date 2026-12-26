@@ -107,7 +107,7 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
     if (v1 > 0) {
         do {
             Unk02012f04_2 sp4;
-            func_02012f04(&sp4, v2);
+            sp4.func_02012f04(v2);
             v6 = sp4.mUnk_04 >= 0;
             if (v6 != 0) {
                 do {

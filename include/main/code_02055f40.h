@@ -128,6 +128,27 @@ public:
     virtual void func_v64(s32 a1);
     s32 func_ov002_020fe7b8();
     void func_ov002_020ff234(s32 a1);
+    void func_ov002_020fb354();
+    void func_ov002_020fb3f8();
+    void func_ov002_020fb42c();
+    s32 func_ov002_020fb4dc(struct ScriptBlock *a1);
+    s32 func_ov002_020fb4f0(struct ScriptBlock *a1);
+    void func_ov002_020fb5a0(s32 a1);
+    void func_ov002_020fb808();
+    void func_ov002_020fb938();
+    s32 func_ov002_020fba30();
+    s32 func_ov002_020fbab8();
+    void func_ov002_020fbddc(s32 a1);
+    void func_ov002_020fc528(s32 a1);
+    void func_ov002_020fc708(s32 a1);
+    void func_ov002_020fcc00(s32 a1);
+    void func_ov002_020fce4c(s32 a1);
+    void func_ov002_020fe6f0(s32 a1);
+    s32 func_ov002_020fe73c();
+    s32 func_ov002_020feb38();
+    void func_ov002_020febf0(Unk020031ac *a1, s32 a2);
+    void func_ov002_020fecac(struct Unk020031ac *a1);
+    void func_ov002_020fe19c();
 
     /* 0864 */ struct ScriptBlock *mUnk_864;
     /* 0868 */ struct ScriptBlock *mUnk_868;

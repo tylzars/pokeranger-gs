@@ -170,6 +170,8 @@ public:
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();
+    void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
+    void func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3);
 
     /* 3d0 */ u8 pad_3d0[0x8];
     /* 3d8 */ s32 mUnk_3d8;

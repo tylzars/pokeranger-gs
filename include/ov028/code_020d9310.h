@@ -37,6 +37,10 @@ struct Unkov028_020db9d8 {
     s32 func_ov028_020dbc7c();
     void func_ov028_020dbef0();
     void func_ov028_020dbfbc();
+    void func_ov028_020db9e4();
+    void func_ov028_020dba64();
+    void func_ov028_020dbf40(char *a1);
+    void func_ov028_020dc1f0();
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ UnkStruct_0200ab40 mUnk_04[2];
@@ -74,6 +78,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CDemoContext *a1);
+    void func_ov028_020d9950(CDemoContext *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -104,5 +109,3 @@ struct Unkov028_020d795c {
     /* 54 */ u8 mUnk_54[0x400];
     /* 454 */ s32 mUnk_454;
 };
-
-void func_ov028_020d9950(CDemoGameTitleState *a0, CDemoContext *a1);

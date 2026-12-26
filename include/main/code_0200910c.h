@@ -679,6 +679,7 @@ struct Unkov002_0210d3ecC {
 };
 
 struct Unkov002_0210d3ecD {
+    void func_0205b620(s32 a1);
     void func_ov003_020fefb4_inline(s32 a1, u8 a2) {
         mUnk_51f |= 1 << a1;
         mUnk_518[a1] = a2;

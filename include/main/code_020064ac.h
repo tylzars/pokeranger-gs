@@ -8,4 +8,4 @@
 
 class CBGText;
 
-void func_0200650c(CBGText *a0);
+void func_02006540(void);

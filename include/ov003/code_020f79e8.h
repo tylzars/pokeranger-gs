@@ -10,6 +10,9 @@ public:
     virtual ~CCapturePokemonScriptManage();
     void *func_ov003_020f7ca8(s32 a1);
     s32 func_ov003_020f7ae0();
+    void func_ov003_020f7a48();
+    s32 func_ov003_020f7b88(s32 a1, s32 a2);
+    s32 func_ov003_020f7c28();
 
     /* 4 */ struct Unkov003_020f7ae0 *mUnk_04;
 };

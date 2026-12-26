@@ -198,7 +198,7 @@ void func_ov028_020db38c(s32 a0) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_ov028_020d2854(data_ov028_020dd700, 0x10000e8);
+    data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
     v4 = data_020aa770.func_0200918c(0x10000e8, 9);
     v1->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);

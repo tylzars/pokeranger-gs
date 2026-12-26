@@ -30,6 +30,7 @@ public:
     virtual void func_v12(s32 a1);
     void func_02007228(s32 a1, s32 a2, s32 a3);
     void func_0200724c(s32 a1, s32 a2);
+    void func_02006d98();
 
     /* 04 */ NNSG2dFont *mUnk_04;
     /* 08 */ struct Unk0200696cB *mUnk_08;

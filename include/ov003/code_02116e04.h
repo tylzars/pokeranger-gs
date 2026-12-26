@@ -7,5 +7,3 @@
 #include "ov003/code_02117324.h"
 
 class CCaptureContext;
-void func_ov003_02117150(CSkyCaptureContext *a0);
-void func_ov003_02117248(CCaptureContext *a0);

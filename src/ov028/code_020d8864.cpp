@@ -141,7 +141,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     v1 = &a1->mUnk_120;
     v1->mUnk_18[0].mUnk_14 = 0;
     v1->mUnk_18[1].mUnk_14 = 0;
-    func_ov028_020d2c7c(v1, 0x1f, 0x1f, 0, 0x10000);
+    v1->func_ov028_020d2c7c(0x1f, 0x1f, 0, 0x10000);
     if (data_020b61b0.func_02022610(0) != 0) {
         data_020b61b0.func_020224f0(0, 1, 0);
     }
@@ -161,7 +161,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     if (a1->mUnk_660 != 1) {
         return;
     }
-    func_ov028_020d2924(a1, 0, 0, 0);
+    a1->func_ov028_020d2924(0, 0, 0);
     v2 = a1->mUnk_664;
     switch (v2) {
         case 0:
@@ -218,7 +218,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
 void CDemoSignState::func_v5(CDemoContext *a1) {
     data_020c15a8.func_02063264();
     a1->mUnk_17c.func_0200e978();
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_1d8->func_ov028_020d42a8();
 }
 
 void CDemoSignState::func_v3() {

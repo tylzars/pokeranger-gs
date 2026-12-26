@@ -106,7 +106,7 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     data_020b61b0.func_020225d8(1);
     v1 = &a1->mUnk_120;
     v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
-    func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
+    v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
     a1->mUnk_1c8 |= 0x30;
     ChangeSubState_inline(a1, "init");
     func_ov028_020d78e0((s32) &a1->mUnk_1e0, (s8 *) "title_scene");
@@ -157,7 +157,7 @@ void CDemoTitleState::func_v4() {}
 void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
 }
 

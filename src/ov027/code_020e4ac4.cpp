@@ -51,8 +51,8 @@ void func_ov027_020e4ac4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 
         func_ov027_020e5064(a2, a3, v4);
     } else {
         Unkov027_020e03e4 v4(&a0->mUnk_0c);
-        u32 v5 = func_ov027_020e02bc(a0, v1);
-        func_ov027_020e0fc8(&v4, v5, Unkov027_020dfe50C(Unkov027_020dfe50C()));
+        u32 v5 = a0->func_ov027_020e02bc(v1);
+        v4.func_ov027_020e0fc8(v5, Unkov027_020dfe50C(Unkov027_020dfe50C()));
         s32 **v6 = v4.mUnk_00 + v2;
         v4.mUnk_04 = v2;
         for (; v1 != 0; --v1, ++v6, ++v4.mUnk_08, a2.mUnk_00.func_ov027_020e1298_inline()) {
@@ -65,7 +65,7 @@ void func_ov027_020e4ac4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 
         func_ov027_020e1048_inline(&v4, a0->func_ov027_020dec64_inline3(), a1);
         func_ov027_020e03e4_inline4(a0);
         a0->func_ov027_020dec64_inline14(v4);
-        func_ov027_020e0f84(&v4);
+        v4.func_ov027_020e0f84();
     }
 }
 
@@ -88,19 +88,19 @@ struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct
     return a3;
 }
 
-struct Unkov027_020dfe50 *func_ov027_020e5234(struct Unkov027_020dfe50 *a0) {
-    a0->func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
-    if (a0->mUnk_08.mUnk_08 != 0) {
-        Unkov027_020e1298 v1 = a0->mUnk_08.func_ov027_020dec64_inline4();
-        Unkov027_020e1298 v2 = a0->mUnk_08.func_ov027_020dec64_inline3();
+struct Unkov027_020dfe50 *Unkov027_020dfe50::func_ov027_020e5234() {
+    func_ov027_020dfe50_inline2(Unkov027_020dfe50C());
+    if (mUnk_08.mUnk_08 != 0) {
+        Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline4();
+        Unkov027_020e1298 v2 = mUnk_08.func_ov027_020dec64_inline3();
         for (; v2.mUnk_00 != v1.mUnk_00; v2.func_ov027_020e1298_inline()) {
             if (*v2.mUnk_00 != 0) {
                 operator delete(*v2.mUnk_00);
             }
         }
     }
-    func_ov027_020e1254(&a0->mUnk_08);
-    return a0;
+    mUnk_08.func_ov027_020e1254();
+    return this;
 }
 
 struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {

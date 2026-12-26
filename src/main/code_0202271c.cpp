@@ -91,7 +91,7 @@ void Unk020b6208::func_02022848() {
     mUnk_00 = 0;
     mUnk_0c.func_02065940(mUnk_30, 0x80);
     data_020aa2d4->func_v0(&mUnk_230, 0x699, 0, 0);
-    mUnk_08 = func_02021700(&mUnk_230);
+    mUnk_08 = mUnk_230.func_02021700();
     mUnk_24c = 1;
 }
 

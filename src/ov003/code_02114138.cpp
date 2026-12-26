@@ -352,7 +352,7 @@ Unkov003_02115698::Unkov003_02115698() {
 Unkov003_02115698::~Unkov003_02115698() {}
 
 void func_ov003_021156d8(s32 a0) {
-    func_0200650c((CBGText *) (a0 + 0x10));
+    ((CBGText *) (a0 + 0x10))->func_0200650c();
 }
 
 struct Unkov003_021156e8 {

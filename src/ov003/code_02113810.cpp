@@ -44,8 +44,8 @@ void CSkyUpperFreeFlight::func_ov003_02113810() {
     v2 = mUnk_0c;
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        v1 += func_0200ac1c(v2, 1, 0, v1, 0);
-        v3 += func_0200aca8(v2, 1, 0, v3, 0x20);
+        v1 += ((UnkStruct_0200ab40 *) v2)->func_0200ac1c(1, 0, v1, 0);
+        v3 += ((UnkStruct_0200ab40 *) v2)->func_0200aca8(1, 0, v3, 0x20);
         func_0200abe0((void *) v2);
         func_0200abec((s32) v2);
         v2++;
@@ -56,7 +56,7 @@ CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
 static inline void setup02113940(CG2DCell *cell, UnkStruct_0200ab40 *res) {
     cell->mUnk_00 = res;
-    func_0200b888(cell, 0, 0x1000, 0);
+    cell->func_0200b888(0, 0x1000, 0);
 }
 s32 CSkyUpperEventFlight::func_v5() {
     switch (mUnk_630) {
@@ -98,7 +98,7 @@ s32 CSkyUpperEventFlight::func_v7() {
     v3 = 0;
     do {
         if (((CSkyUpperEventFlight *) v1)->mUnk_174[0].mUnk_00 == 1) {
-            func_0200b2c0((CG2DCell *) v2);
+            ((CG2DCell *) v2)->func_0200b2c0();
         }
         v3++;
         v1 += 0x94;

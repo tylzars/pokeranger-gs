@@ -18,6 +18,7 @@
 #include "main/code_02003060.h"
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
+#include "main/code_02055f40.h"
 
 CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
     mUnk_858 = -1;
@@ -101,7 +102,7 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     s32 found = 0;
     if (v1 != 0) {
         Unk02012f04_2 sp18;
-        func_02012f04(&sp18, (CActorManage *) v1);
+        sp18.func_02012f04((CActorManage *) v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
@@ -161,7 +162,7 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
                 v4 = (u16) v4;
                 u32 v5 = v4;
                 func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->vfunc_74()], v5);
-                func_ov002_020fe6f0((CFieldWildPokemon *) v3, v3->mUnk_ba4);
+                ((CFieldWildPokemon *) v3)->func_ov002_020fe6f0(v3->mUnk_ba4);
             }
         }
     }

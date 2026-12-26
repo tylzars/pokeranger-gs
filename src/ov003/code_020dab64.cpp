@@ -398,7 +398,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 v4 = 0x400000;
-                func_02012f04(&sp0, data_ov003_0211e22c);
+                sp0.func_02012f04(data_ov003_0211e22c);
                 v5 = (CCaptureActor *) func_02012f54(&sp0);
                 if (v5) {
                     do {

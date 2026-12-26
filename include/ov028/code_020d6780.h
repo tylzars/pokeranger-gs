@@ -60,5 +60,3 @@ public:
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ s32 mUnk_20;
 };
-
-void func_ov028_020d692c(CDemoLargeBmpMap *a0);

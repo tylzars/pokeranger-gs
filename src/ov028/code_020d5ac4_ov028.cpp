@@ -47,7 +47,7 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 
-void func_ov028_020d5ac4(struct Unkov028_020d5a4c *a0) {
+void Unkov028_020d5a4c::func_ov028_020d5ac4() {
     struct Unk0200a910 b0;
 
     b0.func_0200a8b8(&b0.mUnk_04, 0x256c, 0);
@@ -502,14 +502,14 @@ void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
         v3++;
         v2++;
     } while (v3 < 4);
-    func_ov028_020d692c(this);
+    func_ov028_020d692c();
     if (!a1) {
         return;
     }
     a1->func_v0();
 }
 
-void func_ov028_020d692c(CDemoLargeBmpMap *a0) {}
+void CDemoLargeBmpMap::func_ov028_020d692c() {}
 
 void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4) {
     s32 v1 = a2 * mUnk_e1b8 + a1;
@@ -655,7 +655,7 @@ void CDemoLargeBmpMap::func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3) {
     data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd22c));
     data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd250));
     data_020ab4a0.func_0200ce9c((CDrawable *) ((s32) this + 0xd274));
-    func_ov028_020d692c(this);
+    func_ov028_020d692c();
 }
 
 CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}

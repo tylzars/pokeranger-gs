@@ -381,41 +381,41 @@ void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0 *a1) {
     ((CEnvEffectBase *) a0)->func_020293ec(&a0->mUnk_cc, 0);
 }
 
-void func_02032ed8(CEnvEffectRain *a0, s32 a1, s32 a2, s32 a3, u8 a4) {
+void CEnvEffectRain::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
     s32 v1;
     s32 v3;
 
-    a0->mUnk_218[a1] = a2;
-    a0->mUnk_22c[a1] = a3;
+    mUnk_218[a1] = a2;
+    mUnk_22c[a1] = a3;
     if (a4 == 2) {
-        v1 = a0->mUnk_218[a1];
-        a0->mUnk_240[a1] = v1 / 2;
-        a0->mUnk_24a[a1] = 0;
+        v1 = mUnk_218[a1];
+        mUnk_240[a1] = v1 / 2;
+        mUnk_24a[a1] = 0;
     } else {
         if (a4 == 1) {
-            a0->mUnk_240[a1] = a0->mUnk_218[a1] / 2;
-            a0->mUnk_24a[a1] = a0->mUnk_22c[a1];
+            mUnk_240[a1] = mUnk_218[a1] / 2;
+            mUnk_24a[a1] = mUnk_22c[a1];
         } else {
-            a0->mUnk_240[a1] = a0->mUnk_218[a1] / 2;
-            v3 = a0->mUnk_22c[a1];
-            a0->mUnk_24a[a1] = v3 / 2;
+            mUnk_240[a1] = mUnk_218[a1] / 2;
+            v3 = mUnk_22c[a1];
+            mUnk_24a[a1] = v3 / 2;
         }
     }
-    a0->mUnk_254[a1] = a0->mUnk_240[a1] << 0xc;
-    a0->mUnk_268[a1] = a0->mUnk_24a[a1] << 0xc;
+    mUnk_254[a1] = mUnk_240[a1] << 0xc;
+    mUnk_268[a1] = mUnk_24a[a1] << 0xc;
 }
 
-void func_02032f8c(CEnvEffectRain *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3) {
+void CEnvEffectRain::func_02032f8c(s32 a1, struct Unk02032f8cB *a2, s32 a3) {
     if (a2) {
-        a0->mUnk_1a0[a1] = a2;
-        a0->mUnk_1b4[a1] = a3;
-        a0->mUnk_1c8[a1] = 8 << a0->mUnk_1a0[a1]->mUnk_20;
-        a0->mUnk_1dc[a1] = 8 << a0->mUnk_1a0[a1]->mUnk_24;
+        mUnk_1a0[a1] = a2;
+        mUnk_1b4[a1] = a3;
+        mUnk_1c8[a1] = 8 << mUnk_1a0[a1]->mUnk_20;
+        mUnk_1dc[a1] = 8 << mUnk_1a0[a1]->mUnk_24;
         return;
     }
-    a0->mUnk_1a0[a1] = 0;
-    a0->mUnk_1b4[a1] = 0;
-    a0->mUnk_1c8[a1] = a0->mUnk_1dc[a1] = 0x10;
+    mUnk_1a0[a1] = 0;
+    mUnk_1b4[a1] = 0;
+    mUnk_1c8[a1] = mUnk_1dc[a1] = 0x10;
 }
 
 struct Unk02032cb8P : public Unk020031ac {

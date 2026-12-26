@@ -36,6 +36,24 @@ public:
     void func_ov003_02110028();
     void func_ov003_021106e4();
     void func_ov003_02110ad4();
+    void func_ov003_02110a3c();
+    void func_ov003_02110c40(s32 a1, s32 a2, s32 a3);
+    void func_ov003_02110c84();
+    void func_ov003_02110cb4(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov003_02110ce8(s32 a1, s32 a2);
+    void func_ov003_02110d1c();
+    void func_ov003_02110dac(s32 a1, s32 a2);
+    void func_ov003_02110e2c();
+    void func_ov003_02110f5c();
+    void func_ov003_02111268(s32 a1);
+    void func_ov003_021112d4();
+    void func_ov003_02111408(struct Vec3 *a1, s32 a2);
+    void func_ov003_02111480(struct Vec3 *a1, s32 a2, s32 a3);
+    void func_ov003_0211175c();
+    void func_ov003_02111a94(s32 a1, s32 a2);
+    void func_ov003_02111ac8();
+    void func_ov003_02111b78(s32 a1, s32 a2);
+    void func_ov003_02111bb8();
 
     /* 258 */ CSkyActorIcon mUnk_258;
     /* 734 */ u8 pad_734[0xc];

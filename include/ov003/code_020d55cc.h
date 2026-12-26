@@ -116,6 +116,10 @@ public:
     virtual void func_v10();
     void func_ov003_020d6a84();
     void func_ov003_020d73f8(s32 a1);
+    void func_ov003_020d6958();
+    void func_ov003_020d6b74();
+    void func_ov003_020d6c44();
+    void func_ov003_020d6ee8();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ Unk0200a910 mUnk_2390;

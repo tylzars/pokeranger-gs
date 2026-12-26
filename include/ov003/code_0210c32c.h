@@ -8,11 +8,7 @@ class CSkyPlayer;
 class CSkyEnemyObject;
 struct Unkov003_0210caf0;
 
-void func_ov003_0210caf0(CSkyPlayer *a0);
 void func_ov003_0210c870(s32 a0, s32 a1);
-s32 func_ov003_0210c9dc(CSkyPlayer *a0);
-s32 func_ov003_0210cbb4(CSkyPlayer *a0);
-void func_ov003_0210cf10(CSkyPlayer *a0, s32 a1);
 
 /* pairs, one list per entry of the two tables below */
 extern const struct UnkU8x2 data_ov003_021197b0[2];

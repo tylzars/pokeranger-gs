@@ -78,35 +78,8 @@ struct Unk020b7c7c {
 
 extern u8 data_020a2124[];
 
-s32 func_02008470(struct Unk02007b08 *a0);
-s32 func_020084d4(struct Unk02007b08 *a0);
-s32 func_02008538(struct Unk02007b08 *a0);
-s32 func_0200859c(struct Unk02007b08 *a0);
-s32 func_02008600(struct Unk02007b08 *a0);
-s32 func_02008668(struct Unk02007b08 *a0);
-s32 func_020086f0(struct Unk02007b08 *a0);
-s32 func_02008778(struct Unk02007b08 *a0);
-s32 func_02008800(struct Unk02007b08 *a0);
-s32 func_02008888(struct Unk02007b08 *a0);
-s32 func_02008910(struct Unk02007b08 *a0);
-void func_02008998(struct Unk02007b08 *a0, s32 a1);
-void func_020089d8(struct Unk02007b08 *a0);
-void func_020089e4(struct Unk02007b08 *a0);
-void func_020089f0(struct Unk02007b08 *a0, s32 a1);
-void func_02008a08(struct Unk02007b08 *a0);
-void func_02008a1c(struct Unk02007b08 *a0, s32 a1);
-void func_02008a34(struct Unk02007b08 *a0);
-void func_02008a48(struct Unk02007b08 *a0, s32 a1);
-void func_02008a58(struct Unk02007b08 *a0);
-void func_02008a6c(struct Unk02007b08 *a0, s32 a1);
-void func_02008a74(struct Unk02007b08 *a0);
-s32 func_02008b64(Unk02007b08 *a0);
 s32 func_02008bc4(void);
 s32 func_02008c24(void);
-void func_02008c84(struct Unk02007b08 *a0, s32 a1, s32 a2);
-s32 func_02008c90(struct Unk02007b08 *a0, s32 a1);
 void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1);
 void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1);
-s32 func_02009008(struct Unk02008f0c *a0, s32 a1);

@@ -265,7 +265,7 @@ s32 func_ov002_0211f788(void) {
     if (v3 == 0) {
         return 1;
     }
-    func_ov002_020fe6f0((CFieldWildPokemon *) v2, 1);
+    ((CFieldWildPokemon *) v2)->func_ov002_020fe6f0(1);
     return 0;
 }
 

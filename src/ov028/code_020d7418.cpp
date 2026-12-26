@@ -205,15 +205,15 @@ void func_ov028_020d78c4(s32 a0) {
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {
     ((ScriptRunner *) ((a0 + 0x30)))->Reset();
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
 void func_ov028_020d7910(s32 a0, s8 *a1) {
-    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), a1, 0);
+    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(((CScriptData *) a0)->func_02021700(), a1, 0);
 }
 
 void func_ov028_020d7938(s32 a0, s8 *a1) {
-    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(((CScriptData *) a0)->func_02021700(), a1);
 }
 
 s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {

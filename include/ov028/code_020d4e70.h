@@ -47,12 +47,13 @@ public:
 struct Unkov028_020d5a4c {
     Unkov028_020d5a4c();
     ~Unkov028_020d5a4c();
+    void func_ov028_020d5a64();
+    void func_ov028_020d5a68();
+    void func_ov028_020d5a88();
+    void func_ov028_020d5a8c();
+    void func_ov028_020d5ac4();
 
     /* 0 */ s32 mUnk_00;
 };
 
-void func_ov028_020d5a64(struct Unkov028_020d5a4c *a0);
-void func_ov028_020d5a68(struct Unkov028_020d5a4c *a0);
 void func_ov028_020d5a84(void);
-void func_ov028_020d5a88(struct Unkov028_020d5a4c *a0);
-void func_ov028_020d5a8c(struct Unkov028_020d5a4c *a0);

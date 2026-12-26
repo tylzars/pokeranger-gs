@@ -68,6 +68,7 @@ public:
     CScriptData();
     virtual ~CScriptData();
     virtual s32 func_v2();
+    ScriptBlock *func_02021700();
 };
 
 struct Unk0200ed34;
@@ -83,6 +84,7 @@ public:
     void func_0200ecd8();
     s32 func_0200eb58();
     void func_0200e588();
+    struct Unk0200ed34 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                   s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
@@ -194,6 +196,8 @@ public:
     void func_ov002_020f6cf8();
     void func_ov002_020f7794(s32 a1, s32 a2);
     void func_ov002_02106004();
+    void func_ov002_020f7740();
+    void func_ov002_020f7a40(s32 a1, s32 a2);
 
     /* 1d8 */ CActorIcon mUnk_1d8;
     /* 5b0 */ UnkStruct_02051784 *mUnk_5b0[4];
@@ -258,6 +262,9 @@ public:
     virtual s32 func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     virtual void func_v35();
     virtual void func_v36();
+    void func_ov002_02100c50();
+    s32 func_ov002_02101068();
+    void func_ov002_021012a4(s32 a1);
 
     void set_848_inline(s32 a0) {
         mUnk_848 = a0;
@@ -497,6 +504,7 @@ public:
     void func_ov002_021065e8();
     void func_ov002_02106654(s32 a1);
     void func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_ov002_02106970(s32 a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -787,6 +795,7 @@ struct UnkStruct_02105938 {
     ~UnkStruct_02105938();
     void func_ov002_02105938(s32 a1);
     void func_ov002_02105978();
+    s32 func_ov002_021059b4(s32 a1, struct Unk020031ac *a2);
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov002_02105590 *mUnk_04;
@@ -798,6 +807,8 @@ struct UnkStruct_02105a74 {
     s32 func_ov002_02105abc();
     s32 func_ov002_02105b14();
     s32 func_ov002_02105a74(s32 a1);
+    s32 func_ov002_02105bc4();
+    s32 func_ov002_02105b6c();
 
     /* 00 */ CScriptData mUnk_00;
     /* 18 */ u8 mUnk_18[0x24];
@@ -856,6 +867,8 @@ struct UnkStruct_020f6224 {
 struct CFieldActorManage : public CActorManage {
     using CActorManage::func_v3;
     virtual void func_v3();
+    void func_ov002_02105c3c();
+    void func_ov002_02105cac();
 };
 
 struct UnkStruct_020eb058 : public CFieldActorManage {
@@ -1055,6 +1068,10 @@ public:
     void func_ov002_020d85e8(s32 a);
     s32 func_ov002_020d8568(char *a, BOOL b, s32 c);
     void func_ov002_020d8744();
+    void func_ov002_020d5b44();
+    s32 func_ov002_020d9e58(struct UnkS32x2 a1);
+    void func_ov002_020da1d0();
+    void func_ov002_020da258();
 
     /* 0004 */ struct Unk020d6408G mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;

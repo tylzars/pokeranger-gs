@@ -905,21 +905,21 @@ s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1) {
     return 0;
 }
 
-struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, CActorManage *a1) {
+struct Unk02012f04_2 *Unk02012f04_2::func_02012f04(CActorManage *a1) {
     u32 v3;
 
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = -1;
-    if (!a0->mUnk_00->mUnk_08) {
-        return a0;
+    mUnk_00 = a1;
+    mUnk_04 = -1;
+    if (!mUnk_00->mUnk_08) {
+        return this;
     }
-    for (v3 = 0; v3 < *(volatile u32 *) &a0->mUnk_00->mUnk_04; v3++) {
-        if (a0->mUnk_00->mUnk_08[v3] != 0) {
-            a0->mUnk_04 = v3;
-            return a0;
+    for (v3 = 0; v3 < *(volatile u32 *) &mUnk_00->mUnk_04; v3++) {
+        if (mUnk_00->mUnk_08[v3] != 0) {
+            mUnk_04 = v3;
+            return this;
         }
     }
-    return a0;
+    return this;
 }
 
 CActor *func_02012f54(struct Unk02012f04_2 *a0) {

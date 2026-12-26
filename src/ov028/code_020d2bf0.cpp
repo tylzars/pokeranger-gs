@@ -9,6 +9,155 @@
 #include "fixed_vector_operations.h"
 #include "fx_vec.h"
 #include "code_0207112c.h"
+#include "main/code_02001000.h"
+
+s32 CDemoContext::func_ov028_020d2854(s32 a1) {
+    s32 v1;
+    s32 v2;
+
+    v1 = mUnk_658;
+    if (v1 < 8) {
+        for (v2 = 0; v2 < v1; v2++) {
+            if (a1 == mUnk_638[v2]) {
+                return 0;
+            }
+        }
+        mUnk_658 = mUnk_658 + 1;
+        mUnk_638[v1] = a1;
+        data_020aa770.func_0200910c(a1);
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_ov028_020d28c0(s32 a0, s32 a1) {
+    CTouchPanel *gp;
+
+    gp = &gGameData.mUnk_00;
+    if ((u16) (gChapterProgress.mUnk_00.mUnk_06 & a1) != 0) {
+        data_020b617c.func_0202208c(0xe6);
+        return 1;
+    }
+    if (gp->mUnk_0c == 0) {
+        return 0;
+    }
+    data_020b617c.func_0202208c(0xe6);
+    return 1;
+}
+
+void CDemoContext::func_ov028_020d2924(s32 a1, s32 a2, s32 a3) {
+    Unk020b6208 *v1;
+    s32 v2;
+
+    mUnk_1c8 = mUnk_1c8 | 8;
+    v1 = func_020227d8();
+    if (a3 == 0) {
+        v1->func_02022bb8();
+    }
+    mUnk_66c = a2;
+    if (a2 == 1) {
+        v1->func_02022a6c(a1);
+    } else {
+        data_020bd32c.func_0205bd10();
+        data_020b617c.func_02021814();
+        v1->func_02022a04(a1);
+    }
+    if (a3 != 0) {
+        return;
+    }
+    do {
+        func_ov028_020d29d4();
+        v2 = (mUnk_1c8 & 8) != 0;
+    } while (v2 == 1);
+    v1->func_02022bc4();
+}
+
+static inline s32 Unk020d29d4_Pending(CDemoContext *a0) {
+    return (a0->mUnk_1c8 & 8) != 0;
+}
+
+void CDemoContext::func_ov028_020d29d4() {
+    Unk020b6208 *v2;
+    s32 v3;
+
+    if (!Unk020d29d4_Pending(this)) {
+        return;
+    }
+    v2 = func_020227d8();
+    v3 = v2->func_02022b3c();
+    if (v3 == 0) {
+        return;
+    }
+    v2->func_02022b84();
+    mUnk_1c8 = mUnk_1c8 & ~8;
+    mUnk_670 = 0;
+    if ((v3 & 0x80) != 0) {
+        mUnk_664 = v3 & ~0x80;
+        if (mUnk_66c != 0) {
+            return;
+        }
+        switch (mUnk_664) {
+            case 1:
+            case 2:
+            case 3:
+            case 8:
+            case 9:
+                mUnk_670 = 1;
+                break;
+            case 0:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                break;
+        }
+    } else {
+        mUnk_664 = 0;
+    }
+}
+
+void CDemoContext::func_ov028_020d2a8c() {
+    UnkStruct_020b617c *v1;
+
+    v1 = &data_020b617c;
+    if (v1->func_020220fc() == 0) {
+        if ((mUnk_1c8 & 0x10) != 0) {
+            v1->func_020220dc(0x21c, 0x40);
+        }
+    } else if ((mUnk_1c8 & 0x50) == 0) {
+        v1->func_020220ec(0xf);
+    }
+    if (CountSeqArcPlayers(0, 0xcb) == 0) {
+        if ((mUnk_1c8 & 0x20) == 0) {
+            return;
+        }
+        v1->func_0202208c(0xcb);
+        return;
+    }
+    if ((mUnk_1c8 & 0x20) != 0) {
+        return;
+    }
+    v1->func_020220ac(0xcb, 0xf);
+}
+
+s32 CDemoContext::func_ov028_020d2b2c() {
+    CTouchPanel *gp;
+
+    gp = &gGameData.mUnk_00;
+    mUnk_668 = mUnk_668 + 1;
+    if ((u16) (gChapterProgress.mUnk_00.mUnk_04 & 0x2fff) != 0) {
+        mUnk_668 = 0;
+    } else if (gp->mUnk_0d != 0) {
+        mUnk_668 = 0;
+    }
+    if (mUnk_668 >= 0xe10) {
+        mUnk_668 = 0xe10;
+        return 1;
+    }
+    return 0;
+}
+
+CDemoContext::~CDemoContext() {}
 
 CDemoColorFilter::CDraw::CDraw() {}
 
@@ -20,41 +169,41 @@ CDemoColorFilter::CDemoColorFilter() : mUnk_00(0), mUnk_04(0) {
     mUnk_18[1].mUnk_14 = 0;
 }
 
-void func_ov028_020d2c7c(CDemoColorFilter *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_14 = 0;
-    a0->mUnk_10 = a3;
-    a0->mUnk_08 = a1 << 0xc;
-    a0->mUnk_0c = a2 << 0xc;
-    a0->mUnk_18[0].mUnk_04 = a4;
-    a0->mUnk_00 = (a0->mUnk_00 | 1) & ~2;
+void CDemoColorFilter::func_ov028_020d2c7c(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_14 = 0;
+    mUnk_10 = a3;
+    mUnk_08 = a1 << 0xc;
+    mUnk_0c = a2 << 0xc;
+    mUnk_18[0].mUnk_04 = a4;
+    mUnk_00 = (mUnk_00 | 1) & ~2;
 }
 
-void func_ov028_020d2cb4(CDemoColorFilter *a0, s32 a1) {
+void CDemoColorFilter::func_ov028_020d2cb4(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if ((a0->mUnk_00 & 1) == 0) {
+    if ((mUnk_00 & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     if (v1 != 0) {
-        v2 = a0->mUnk_08;
-        a0->mUnk_04 = v2 + a0->mUnk_14 * (a0->mUnk_0c - v2) / v1;
+        v2 = mUnk_08;
+        mUnk_04 = v2 + mUnk_14 * (mUnk_0c - v2) / v1;
     }
-    v3 = a0->mUnk_14 + a1;
-    a0->mUnk_14 = v3;
-    if (v3 >= a0->mUnk_10) {
-        a0->mUnk_14 = 0;
-        a0->mUnk_10 = 0;
-        a0->mUnk_04 = a0->mUnk_0c;
-        a0->mUnk_00 = a0->mUnk_00 | 2;
-        if (a0->mUnk_04 <= 0) {
-            a0->mUnk_00 = a0->mUnk_00 & ~1;
+    v3 = mUnk_14 + a1;
+    mUnk_14 = v3;
+    if (v3 >= mUnk_10) {
+        mUnk_14 = 0;
+        mUnk_10 = 0;
+        mUnk_04 = mUnk_0c;
+        mUnk_00 = mUnk_00 | 2;
+        if (mUnk_04 <= 0) {
+            mUnk_00 = mUnk_00 & ~1;
         }
     }
-    a0->mUnk_18[0].mUnk_10 = a0->mUnk_04;
-    a0->mUnk_18[1].mUnk_10 = a0->mUnk_04;
+    mUnk_18[0].mUnk_10 = mUnk_04;
+    mUnk_18[1].mUnk_10 = mUnk_04;
 }
 
 void func_ov028_020d2d58(s32 *a0) {
@@ -252,7 +401,7 @@ s32 func_ov028_020d32e0(s32 a0) {
     if (v5 != 0) {
         v5->mUnk_18[0].mUnk_14 = v1;
         v5->mUnk_18[1].mUnk_14 = v1;
-        func_ov028_020d2c7c(v5, v2, v3, v4, 0x10000);
+        v5->func_ov028_020d2c7c(v2, v3, v4, 0x10000);
     }
     return 0;
 }
@@ -280,7 +429,7 @@ s32 func_ov028_020d3380(s32 *a0) {
     CDemoContext *v1;
 
     v1 = data_ov028_020dd700;
-    func_ov028_020d27fc(v1, (void *) *a0);
+    v1->func_ov028_020d27fc((void *) *a0);
     v1->mUnk_1cc = v1->mUnk_1cc | 1;
     return 0;
 }

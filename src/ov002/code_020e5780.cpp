@@ -46,6 +46,7 @@
 #include "main/code_0205dd9c.h"
 #include "ov002/code_020e8a64.h"
 #include "main/code_02010000.h"
+#include "ov002/code_020d8404_ov002.h"
 
 CFieldPokePortState data_ov002_02129140;
 
@@ -526,7 +527,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             a1->mUnk_1f64 = 0xffefcfff;
             if (!func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_9 &&
                 !func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
+                data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
             a1->mUnk_1f18 = 1;
             a1->mUnk_1f1c = 0;

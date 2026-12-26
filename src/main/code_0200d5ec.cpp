@@ -108,8 +108,8 @@ void CGameSystem::InitSystem(struct Unk0200d668 *a1) {
     data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_0200b9f8(data_020aa7d4, 0);
-    func_0200b9f8(&data_020aa7d4[1], 1);
+    data_020aa7d4->func_0200b9f8(0);
+    data_020aa7d4[1].func_0200b9f8(1);
     gGameData.func_02001d10(1);
     func_02021678((s32) &data_020b6160);
     mUnk_97f8 = 0;
@@ -259,8 +259,8 @@ void func_0200dc70(s32 a0) {
         self->mUnk_97f0->func_0200e320();
     }
     data_020b61b0.func_020224ac(1);
-    func_0200badc((struct Unk0200b91c *) &data_020aa7d4);
-    func_0200badc(&data_020aa7d4[1]);
+    ((struct Unk0200b91c *) &data_020aa7d4)->func_0200badc();
+    data_020aa7d4[1].func_0200badc();
     self->mUnk_97f0->func_0200e348();
     if (self->mUnk_97fc.mUnk_00_1) {
         self->mUnk_97fc.mUnk_00_2 = 1;
@@ -272,15 +272,15 @@ void func_0200dc70(s32 a0) {
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        func_0200baa8((struct Unk0200b91c *) &data_020aa7d4);
-        func_0200baa8(&data_020aa7d4[1]);
+        ((struct Unk0200b91c *) &data_020aa7d4)->func_0200baa8();
+        data_020aa7d4[1].func_0200baa8();
     }
     v5 = self->mUnk_97f8;
     if (v5 == 0) {
         func_0200e370((struct Unk0200e018_3 *) self->mUnk_97f0, v5);
         self->mUnk_97f0->func_0200e398();
-        func_0200ba24((struct Unk0200b91c *) &data_020aa7d4, 0);
-        func_0200ba24(&data_020aa7d4[1], 0);
+        ((struct Unk0200b91c *) &data_020aa7d4)->func_0200ba24(0);
+        data_020aa7d4[1].func_0200ba24(0);
     }
     data_020b617c.func_02021840();
 }
@@ -311,8 +311,8 @@ void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(data_020aa7a0.mUnk_00, 0xc0);
-        func_0200baa8(data_020aa7d4);
-        func_0200baa8(&data_020aa7d4[1]);
+        data_020aa7d4->func_0200baa8();
+        data_020aa7d4[1].func_0200baa8();
         OS_SleepThread(0);
     }
 }

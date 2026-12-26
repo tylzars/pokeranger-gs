@@ -122,7 +122,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             b->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
-            struct ScriptBlock *e = func_02021700(&b->mUnk_56a0);
+            struct ScriptBlock *e = b->mUnk_56a0.func_02021700();
             if ((e == NULL || !((ScriptRunner *) mUnk_58)->StartNamedFunction(e, b->func_ov002_020d85b0())) &&
                 data_020b61b0.func_02022610(0)) {
                 data_020b61b0.func_020224f0(0, 16, 1);
@@ -180,7 +180,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 9: {
             data_020b617c.func_020219b4(0x55);
             data_020b617c.func_02021b1c(0x54, 0);
-            struct ScriptBlock *e = func_02021700(&b->mUnk_2000);
+            struct ScriptBlock *e = b->mUnk_2000.func_02021700();
             if (e != NULL) {
                 ((ScriptRunner *) mUnk_58)->StartNamedFunction(e, "sToCapture");
             }

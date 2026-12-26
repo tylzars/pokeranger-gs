@@ -12,5 +12,3 @@ struct Unkov002_02104704 {
     /* 128 */ u8 mUnk_128[0x2094];
     /* 21bc */ s32 mUnk_21bc;
 };
-
-void func_ov002_021048f4(CFieldPlayerControl *a0);

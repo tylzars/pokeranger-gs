@@ -152,6 +152,7 @@ struct Unkov003_02122cd8 {
     s32 func_ov003_02100968(struct Vec3 *a1);
     s32 func_ov003_02100998(struct Vec3 *a1);
     void func_ov003_021009ec(s32 a1, s32 a2);
+    void func_ov003_02100378(s32 a1, s32 a2, void *a3);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ struct Unk0200d080 mUnk_04;
@@ -182,7 +183,5 @@ struct Unkov003_02100448 {
     /* 000 */ struct Unkov003_02122cd8 mUnk_00[4];
 };
 
-
 void *func_ov003_020ffa44(CCaptureContext *a0);
-void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
 void func_ov003_02100394(struct Unkov003_02122cd8 *a0, s32 a1);

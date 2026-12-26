@@ -46,6 +46,10 @@ public:
 
 class UnkStruct_ov003_020ee51c {
 public:
+    void func_ov003_020f4288();
+    void func_ov003_020f4300(s32 a1);
+    void func_ov003_020f4354();
+    void func_ov003_020f4404(s32 a1);
     UnkStruct_ov003_020ee51c() {
         mUnk_0c = 0;
     }

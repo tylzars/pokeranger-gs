@@ -29,6 +29,8 @@ public:
     };
 
     CDemoColorFilter();
+    void func_ov028_020d2c7c(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov028_020d2cb4(s32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -96,15 +98,8 @@ struct Unkov028_020d3228 {
     /* 488 */ s32 mUnk_488;
 };
 
-s32 func_ov028_020d2854(CDemoContext *a0, s32 a1);
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
-void func_ov028_020d2924(CDemoContext *a0, s32 a1, s32 a2, s32 a3);
-void func_ov028_020d29d4(CDemoContext *a0);
-void func_ov028_020d2a8c(CDemoContext *a0);
-s32 func_ov028_020d2b2c(CDemoContext *a0);
 
-void func_ov028_020d2c7c(CDemoColorFilter *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov028_020d2cb4(CDemoColorFilter *a0, s32 a1);
 void func_ov028_020d2d58(s32 *a0);
 void func_ov028_020d2e74(struct Unkov028_020d2e74 *a0, s32 a1, struct Vec3 *a2);
 void func_ov028_020d2f10(struct Unkov028_020d2e74 *a0, s32 a1);

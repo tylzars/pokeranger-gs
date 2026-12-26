@@ -227,27 +227,12 @@ void DC_StoreRange(const void *, u32);
 }
 #endif
 
-s32 func_0200b874(struct CG2DCell *a0, s32 a1);
-s32 func_0200b888(struct CG2DCell *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0200b8f8(struct CG2DCell *a0);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
-s32 func_0200b95c(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
-void func_0200b9f8(struct Unk0200b91c *a0, s32 a1);
-void func_0200ba08(struct Unk0200b91c *a0);
-void func_0200ba24(struct Unk0200b91c *a0, s32 a1);
-s32 func_0200ba70(struct Unk0200b91c *a0, s32 a1);
-s32 func_0200ba8c(struct Unk0200b91c *a0, s32 a1);
-void func_0200baa8(struct Unk0200b91c *a0);
-void func_0200badc(struct Unk0200b91c *a0);
 s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3);
-void func_0200bb40(struct Unk0200b91c *a0);
 void func_0200bb50(void);
 void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2);
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3);
-void func_0200bfb4(struct Unk020ab014 *a0);
-struct Unk0200bff4Z *func_0200bff4(struct Unk020ab014 *a0, struct Unk0200bbbcY *a1, s32 a2, s32 a3);
-struct Unk0200c0a4Z *func_0200c0a4(struct Unk020ab014 *a0, struct Unk0200bb78Y *a1, s32 a2, s32 a3);

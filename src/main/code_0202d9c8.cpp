@@ -238,7 +238,7 @@ void CEnvEffectStormSmoke::func_v8(u32 a1) {
                 continue;
             }
             if (mUnk_e8 == 0xff) {
-                func_0202e4d0(this, &e->mUnk_40);
+                func_0202e4d0(&e->mUnk_40);
             }
             u32 t = e->mUnk_08;
             if (e->mUnk_06 <= t) {
@@ -264,7 +264,7 @@ void CEnvEffectStormSmoke::func_v8(u32 a1) {
             } else {
                 e->mUnk_08 = t + 1;
             }
-            func_0202e6f0(this, &e->mUnk_80, 0);
+            func_0202e6f0(&e->mUnk_80, 0);
             e->mUnk_0c = MUL_FIXED12_ROUNDED(e->mUnk_80.mUnk_08, 0x1f000) >> 0xc;
             if (e->mUnk_0c == 0) {
                 e->mUnk_0c = 1;
@@ -399,7 +399,7 @@ const u8 data_0209bf80[2] = {0, 0};
 const u8 data_0209bf82[2] = {0x80, 0};
 const u8 data_0209bf84[12] = {0xaa, 0xa, 2, 0, 0, 0, 0xaa, 0xa, 0, 0xfe, 0, 0};
 
-s32 func_0202e4d0(CEnvEffectBase *a0, struct Unk0202e3fc *a1) {
+s32 CEnvEffectBase::func_0202e4d0(struct Unk0202e3fc *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -519,7 +519,7 @@ void CEnvEffectStormSmoke::func_0202e69c(s32 a1, struct Unk0202ed8c *a2) {
     a2->mUnk_06 = v4;
 }
 
-s32 func_0202e6f0(CEnvEffectBase *a0, struct Unk0202ed8c *a1, s32 a2) {
+s32 CEnvEffectBase::func_0202e6f0(struct Unk0202ed8c *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;

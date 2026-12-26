@@ -30,9 +30,31 @@ struct Unkov003_020e9ef8B {
     /* 4d */ u8 mUnk_4d;
 };
 
+struct Unkov003_020ead48;
+struct Unkov003_020ead48;
 struct Unkov003_020ea56cV {
     Unkov003_020ea56cV();
     ~Unkov003_020ea56cV();
+    void func_ov003_020e9ebc();
+    void func_ov003_020e9ef8(s32 a1, s32 a2, s32 a3);
+    void func_ov003_020e9fa8(s32 a1, s32 a2, s32 a3, u8 a4);
+    void func_ov003_020ea02c(s32 a1, s32 a2, s32 a3, u8 a4);
+    void func_ov003_020ea0b8();
+    void func_ov003_020ea1c8();
+    s32 func_ov003_020ea378();
+    void func_ov003_020ea4ec();
+    void func_ov003_020ea56c(s32 a1);
+    void func_ov003_020ead48(struct Unkov003_020ead48 *a1, s32 a2);
+    void func_ov003_020eadec(struct Unkov003_020ead48 *a1, s32 a2, CActor *a3);
+    void func_ov003_020eae54();
+    void func_ov003_020eaed4();
+    void func_ov003_020eaf6c();
+    void func_ov003_020eafa0();
+    void func_ov003_020eb00c();
+    s32 func_ov003_020eb088();
+    s32 func_ov003_020eb4f4();
+    void func_ov003_020ea688(s32 a1);
+    void func_ov003_020e9e30(s32 a1, CPokemonSkill *a2);
 
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;
@@ -72,13 +94,3 @@ struct Unkov003_020ea56cV {
     /* 4f8 */ struct Unk02042074 *mUnk_4f8;
     /* 4fc */ u8 pad_4fc[0x4];
 };
-
-void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0);
-void func_ov003_020e9ef8(struct Unkov003_020ea56cV *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020e9fa8(struct Unkov003_020ea56cV *a0, s32 a1, s32 a2, s32 a3, u8 a4);
-void func_ov003_020ea02c(struct Unkov003_020ea56cV *a0, s32 a1, s32 a2, s32 a3, u8 a4);
-void func_ov003_020ea0b8(struct Unkov003_020ea56cV *a0);
-void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0);
-s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0);
-void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0);
-void func_ov003_020ea56c(struct Unkov003_020ea56cV *a0, s32 a1);

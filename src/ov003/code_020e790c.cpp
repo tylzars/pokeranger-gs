@@ -747,12 +747,11 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
                     if (mUnk_0d[a1] == 0xff && i < a1) {
                         b0.mUnk_00 = v3->mUnk_134.mUnk_00 << 0xc;
                         b0.mUnk_04 = v3->mUnk_134.mUnk_04 << 0xc;
-                        if (func_ov003_020e6070((CCaptureStylerLine *) &v2->mUnk_170,
-                                                (struct UnkS32x2 *) &b0) != 0) {
+                        if (((CCaptureStylerLine *) &v2->mUnk_170)->func_ov003_020e6070((struct UnkS32x2 *) &b0) != 0) {
                             continue;
                         }
                     }
-                    if (func_ov003_020e6070((CCaptureStylerLine *) &v3->mUnk_170, a2) != 0) {
+                    if (((CCaptureStylerLine *) &v3->mUnk_170)->func_ov003_020e6070(a2) != 0) {
                         return i;
                     }
                 }

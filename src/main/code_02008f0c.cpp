@@ -47,16 +47,16 @@ void Unk02008f0c::func_02008f9c(s32 a1, s32 a2) {
     LoadFontFile(&mUnk_04[a1], a2);
 }
 
-NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1) {
+NNSG2dFont *Unk02008f0c::func_02008fb8(s32 a1) {
     s32 v2;
     s32 v4;
     s32 v3;
     s32 v1;
 
-    v1 = ((s32 *) a0)[0];
+    v1 = ((s32 *) this)[0];
     v2 = 0;
     if (v1 > 0) {
-        v3 = ((s32 *) a0)[1];
+        v3 = ((s32 *) this)[1];
         v4 = v3;
         do {
             if (a1 == *(s32 *) v4) {
@@ -69,15 +69,15 @@ NNSG2dFont *func_02008fb8(struct Unk02008f0c *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02009008(struct Unk02008f0c *a0, s32 a1) {
+s32 Unk02008f0c::func_02009008(s32 a1) {
     s32 v2;
     struct Unk02008cdcZ *v3;
     s32 v1;
 
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     v2 = 0;
     if (v1 > 0) {
-        v3 = a0->mUnk_04;
+        v3 = mUnk_04;
         do {
             if (a1 == v3->mUnk_00) {
                 return v2;

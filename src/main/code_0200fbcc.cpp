@@ -382,7 +382,7 @@ void *func_0201025c(struct Unk02003040B **a0, u32 a1) {
 }
 
 void func_0201027c(s32 *a0, struct Unk0200bb78Y *a1, s32 a2) {
-    *a0 = (s32) func_0200c0a4(&data_020ab014, a1, a2, 0);
+    *a0 = (s32) data_020ab014.func_0200c0a4(a1, a2, 0);
 }
 
 void func_0201029c(s32 *a0) {

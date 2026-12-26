@@ -79,8 +79,7 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
                 } else {
                     OS_SPrintf(v6, "%s%s%d%s%s", v1, " ", a4, v2, "!");
                 }
-                mUnk_60 =
-                    NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v6, 0) - 32;
+                mUnk_60 = NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v6, 0) - 32;
                 OS_SPrintf(a1, "%s", v6);
             }
             break;
@@ -91,15 +90,13 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
             } else {
                 if (a2 != 0) {
                     OS_SPrintf(v7, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
-                    v5 = NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v7, 0);
+                    v5 = NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v7, 0);
                     OS_SPrintf(v8, "%s", v3);
                     mUnk_60 =
-                        v5 - 32 -
-                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v8, 0);
+                        v5 - 32 - NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v8, 0);
                 } else {
                     OS_SPrintf(v7, "%s%s%d%s%s", v1, " ", a4, v2, "!");
-                    mUnk_60 =
-                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v7, 0) - 32;
+                    mUnk_60 = NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v7, 0) - 32;
                 }
                 OS_SPrintf(a1, "%s", v7);
             }
@@ -110,15 +107,13 @@ void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
             } else {
                 if (a2 != 0) {
                     OS_SPrintf(v9, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
-                    v5 = NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v9, 0);
+                    v5 = NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v9, 0);
                     OS_SPrintf(v10, "%s", v3);
                     mUnk_60 =
-                        v5 - 32 -
-                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v10, 0);
+                        v5 - 32 - NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v10, 0);
                 } else {
                     OS_SPrintf(v9, "%s%s%d%s%s", v1, " ", a4, v2, "!");
-                    mUnk_60 =
-                        NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v9, 0) - 32;
+                    mUnk_60 = NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), -1, (u8 *) v9, 0) - 32;
                 }
                 OS_SPrintf(a1, "%s", v9);
             }

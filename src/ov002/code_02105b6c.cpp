@@ -36,14 +36,13 @@ u8 data_ov002_0212463c[6] = "Leave";
 
 extern u8 data_ov002_0212463c[];
 
-s32 func_ov002_02105b6c(struct UnkStruct_02105a74 *a0) {
+s32 UnkStruct_02105a74::func_ov002_02105b6c() {
     s32 v1;
 
-    v1 = a0->mUnk_00.mUnk_14 == 5;
+    v1 = mUnk_00.mUnk_14 == 5;
     if (v1 == 0) {
         return 1;
     }
-    ((ScriptRunner *) a0->mUnk_18)->func_02065940(a0->mUnk_3c, 0x40);
-    return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), data_ov002_0212463c, 0);
+    ((ScriptRunner *) mUnk_18)->func_02065940(mUnk_3c, 0x40);
+    return ((ScriptRunner *) mUnk_18)->RunNamedFunction((mUnk_00.func_02021700()), data_ov002_0212463c, 0);
 }
-

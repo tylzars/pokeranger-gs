@@ -84,7 +84,3 @@ extern const struct Unk02027504U data_02097a68[0xf6];
 extern const struct Unk02027a38B data_02098218[0x96];
 extern const struct Unk02027504V data_02099730[0x1b4];
 extern struct Unk020a3090 data_020a3090[];
-void func_02027848(UnkStruct_020287f4 *a0, struct Unk02027a38B *a1, struct UnkS16x2 *a2);
-
-void func_02027f98(UnkStruct_020287f4 *a0);
-s32 func_02028130(UnkStruct_020287f4 *a0);

@@ -111,9 +111,10 @@ void func_ov003_020e69f0(void) {
     CBinaryFileLoadManage *v1 = data_020aa2d4;
     v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
-        (struct Unk020ab014 *) &data_020ab014,
-        (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 =
+        (struct Unkov003_020e69f0Z *) ((struct Unk020ab014 *) &data_020ab014)
+            ->func_0200bff4((struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0,
+                            1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct UnkS32x2 * (*) (...))
              func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
@@ -201,15 +202,15 @@ void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0) {
+void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
     s32 v1;
 
-    a0->mUnk_04 = 0x801;
-    a0->mUnk_1c += 0x800;
-    a0->mUnk_14 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2];
-    v1 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2 + 1];
-    a0->mUnk_18 = v1;
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+    mUnk_04 = 0x801;
+    mUnk_1c += 0x800;
+    mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
+    v1 = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
+    mUnk_18 = v1;
+    data_020ab4a0.func_0200ce9c((CDrawable *) this);
 }
 
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, UnkS32x2 *a2) {
@@ -282,14 +283,14 @@ void func_ov003_020e6f5c(Unkov003_020e6f5c_14 *a0, Unk02010668 *a1) {
     a0->mUnk_140 = 0x801;
 }
 
-void func_ov003_020e6f9c(UnkStruct_020dce30 *a0, s32 a1) {
-    a0->mUnk_0c = a1;
-    a0->mUnk_10.mUnk_148.mUnk_21 = a1;
+void UnkStruct_020dce30::func_ov003_020e6f9c(s32 a1) {
+    mUnk_0c = a1;
+    mUnk_10.mUnk_148.mUnk_21 = a1;
 }
 
-void func_ov003_020e6fa8(UnkStruct_020dce30 *a0, s32 a1, s32 a2) {
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a2;
+void UnkStruct_020dce30::func_ov003_020e6fa8(s32 a1, s32 a2) {
+    mUnk_04 = a1;
+    mUnk_08 = a2;
 }
 
 struct Unkov003_020e6fb0_9 {

@@ -55,6 +55,7 @@ struct Unk020628b4 {
     void func_02062904();
     s32 func_02062b88(s32 a1);
     s32 func_02062d28(void **a1);
+    void func_020629b8();
     /* 0000 */ u32 mUnk_00;
     /* 0004 */ struct Unk02062d28B mUnk_04;
     /* 0015 */ u8 pad_15[0xb];
@@ -84,5 +85,4 @@ extern "C" {
 s32 func_02062760(s32 a0);
 s32 func_02062810(s32 a0);
 s32 func_02062858(s32 a0);
-void func_020629b8(struct Unk020628b4 *a0);
 s32 func_02062c5c(s32 a0, s32 a1, void *a2);

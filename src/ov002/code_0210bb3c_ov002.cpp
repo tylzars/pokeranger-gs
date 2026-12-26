@@ -70,7 +70,7 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
 }
 
 void CCommuFieldState::func_v2(CFieldContext *a1, s32 a2) {
-    func_ov002_0210fc08((CCommuContext *) a1);
+    ((CCommuContext *) a1)->func_ov002_0210fc08();
 }
 
 void CCommuContext::func_v36(s32 a1) {

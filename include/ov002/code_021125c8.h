@@ -76,6 +76,8 @@ public:
     virtual void func_v8(s32 a1, s32 a2);
     virtual void func_v9(struct UnkS32x2 a1);
     virtual void func_v10(struct UnkS32x2 a1);
+    void func_ov002_02113408();
+    void func_ov002_02113460();
 
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;

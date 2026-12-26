@@ -119,6 +119,7 @@ public:
     virtual void func_v6();
     virtual void func_v7();
     virtual void func_v8();
+    void func_0204c234(s32 a1);
 
     /* 4 */ class CCommuFieldUpperNormal *mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -214,6 +215,5 @@ void func_0204c1e4(struct Unk0204c1e4 *a0);
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);
 void func_0204c210(struct Unk0204c210 *a0, s32 a1);
 struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
-void func_0204c234(CCommuFieldUpper *a0, s32 a1);
 
 struct Unk020a4cdc;

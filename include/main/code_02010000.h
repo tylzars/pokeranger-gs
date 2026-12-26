@@ -183,6 +183,7 @@ public:
     void func_02010980(UnkS32x2 *a1);
     void func_ov028_020db290();
     void func_ov003_020f85e4(CCaptureActorDataManage *a1);
+    s32 func_ov002_020f5544();
 
     /* 004 */ u32 mUnk_04_0 : 1;
     /* 004 */ u32 mUnk_04_1 : 1;
@@ -354,6 +355,7 @@ public:
     CActor *func_02012e2c(s32 a1);
     CActor *func_02012934(CActor *a1, s32 a2);
     CActor *func_02012de8(s32 a1);
+    s32 func_ov002_020ea8c0(s32 a1, s32 a2);
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ CActor **mUnk_08;

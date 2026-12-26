@@ -42,6 +42,5 @@ void func_ov002_021057e0(struct Unkov002_02105590 *a0);
 void func_ov002_02105850(struct Unkov002_02105514 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_ov002_02105898(Unkov002_02105590 *a0, s8 *a1, s32 a2);
 void func_ov002_021058f4(struct Unkov002_02105590 *a0);
-s32 func_ov002_021059b4(struct UnkStruct_02105938 *a0, s32 a1, struct Unk020031ac *a2);
 s32 func_ov002_02105a28(struct Unkov002_02105a28 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_ov002_02105aac(void *a0);

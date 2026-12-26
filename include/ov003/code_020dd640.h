@@ -85,7 +85,6 @@ public:
     s32 func_ov003_020e413c(Unkov003_020eb170B *a1);
     s32 func_ov003_020e433c(Unkov003_020e433c *a1);
     s32 func_ov003_020e5dec();
-    s32 func_ov003_020e93ac(s32 a1);
     s32 func_ov003_020e9718();
     void func_ov003_020e9740();
     CCapturePlayer();
@@ -116,6 +115,34 @@ public:
     void func_ov003_020de69c(s32 a1);
     void func_ov003_020de920(s32 a1);
     s32 func_ov003_020e0bc0();
+    void func_ov003_020dd640();
+    void func_ov003_020dd8c8();
+    void func_ov003_020dde30();
+    void func_ov003_020de054();
+    s32 func_ov003_020deddc(s32 a1);
+    void func_ov003_020df11c(s32 a1);
+    void func_ov003_020df1a8();
+    void func_ov003_020df718();
+    void func_ov003_020df790();
+    void func_ov003_020df7d4(s32 a1, s32 a2, s32 a3);
+    void func_ov003_020df8bc(s32 a1);
+    void func_ov003_020df9b0(s32 a1, s32 a2);
+    void func_ov003_020dfd44();
+    void func_ov003_020dfdec();
+    s32 func_ov003_020e0524(s32 a1);
+    s32 func_ov003_020e062c(s32 a1);
+    s32 func_ov003_020e0aa8();
+    void func_ov003_020e12f8();
+    s32 func_ov003_020e13e4();
+    s32 func_ov003_020e1b34();
+    s32 func_ov003_020e23f4(s32 a1);
+    s32 func_ov003_020e25d4();
+    void func_ov003_020e2784();
+    s32 func_ov003_020e27f8(s32 a1);
+    void func_ov003_020e2dcc(s32 a1);
+    void func_ov003_020e2e08(s32 a1);
+    void func_ov003_020e2e48(s32 a1);
+    void func_ov003_020e2fa4();
 
     /* 0010 */ u16 mUnk_10;
     /* 0012 */ u16 mUnk_12;
@@ -236,6 +263,8 @@ public:
     virtual s32 func_v13(s32 a1, s32 a2);
     virtual s32 func_v15();
     virtual s32 func_v16();
+    s32 func_ov003_020e0b88();
+    void func_ov003_02116a60();
 };
 
 struct Unkov003_020e0990 {
@@ -273,11 +302,6 @@ struct Unkov003_020eb4f4 {
     /* 015a */ u8 pad_15a[0x3252];
     /* 33ac */ struct Unkov003_020ec8dc *mUnk_33ac;
 };
-
-void func_ov003_020dd640(CCapturePlayer *a0);
-void func_ov003_020dd8c8(CCapturePlayer *a0);
-void func_ov003_020dde30(CCapturePlayer *a0);
-void func_ov003_020de054(CCapturePlayer *a0);
 
 struct Unkov003_020fc6b8;
 struct Unkov003_020df1a8;

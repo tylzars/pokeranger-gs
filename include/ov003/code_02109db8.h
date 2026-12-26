@@ -27,5 +27,3 @@ struct Unkov003_0210a67cY {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mUnk_08;
 };
-
-void func_ov003_0210a74c(CSkyActor *a0, struct UnkS32x2 *a1, UnkS32x2 *a2);

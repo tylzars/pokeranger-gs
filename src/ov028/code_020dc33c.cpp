@@ -43,7 +43,7 @@ void func_ov028_020dc33c(s32 a0) {
     u8 sp20[32];
     s32 z9;
 
-    func_ov028_020d2854(data_ov028_020dd700, 0x10000e8);
+    data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 1, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) (s32) &data_020aa714, 0, 0, 0xf, 0x1000116);
@@ -62,7 +62,7 @@ void func_ov028_020dc33c(s32 a0) {
             v4 += 8;
         } while (v5 < 3);
         v7 = func_ov028_020dc530((s32) a0, (s32) v2, (s32) data_ov028_020dc9b0, (s32) 6, (s32) 0xe0);
-        func_ov028_020dbf40((struct Unkov028_020db9d8 *) a0, (char *) (s32) sp20);
+        ((struct Unkov028_020db9d8 *) a0)->func_ov028_020dbf40((char *) (s32) sp20);
         v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
         v8 = (s32) sp20;
         v2->func_v3(0, 4, 3, 1, (const void *) v8, 0);
@@ -124,9 +124,8 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         } else {
             v11 = (s32) data_020aa770.func_0200918c(0x10000e8, v9);
         }
-        v12 =
-            (NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, 0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10
-            << 1;
+        v12 = (NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10
+              << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
             ((CBGText *) a1)
@@ -165,7 +164,7 @@ void CGameTitleScene::LoadResource() {
 void CGameTitleScene::func_v14() {
     SetSyscallPage(0xe, (u8 *) ((s32) data_ov028_020dceb4));
     data_020b617c.func_02021d6c(0xfb);
-    func_ov028_020d233c(mUnk_14);
+    mUnk_14->func_ov028_020d233c();
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_1c4 = 0;
 }

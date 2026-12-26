@@ -257,7 +257,7 @@ void CPlayerGauge::func_v0(s32 a) {
         mUnk_221c->func_v2(a);
     }
     if (mUnk_2218 != NULL) {
-        func_0205b620((struct Unkov002_0210d3ecD *) mUnk_2218, a);
+        ((struct Unkov002_0210d3ecD *) mUnk_2218)->func_0205b620(a);
     }
     func_020596a0();
 }
@@ -1019,7 +1019,7 @@ void CPlayerGauge::func_0205aa00() {
     }
 }
 
-s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
+s32 CPlayerGauge::func_0205aab0(struct UnkS32x2 *a1, s32 a2) {
     CPlayerGauge *v1;
     s32 v2;
     s32 v3;
@@ -1034,10 +1034,10 @@ s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
     CActor *v12;
 
     v1 = ((CPlayerGauge *) &data_020b617c);
-    if (a0->mUnk_1614 != 1) {
+    if (mUnk_1614 != 1) {
         return 0;
     }
-    v2 = a0->mUnk_160d;
+    v2 = mUnk_160d;
     if ((v2 & 2) != 0) {
         v3 = a1->mUnk_00;
         if (v3 >= 0 && v3 < 0x1a && (v4 = a1->mUnk_04) >= 0xa8 && v4 < 0xc0) {
@@ -1046,15 +1046,15 @@ s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
             v5 = 0;
         }
         if (v5 != 0) {
-            if (a0->func_0205a7c0(1) != 0) {
+            if (func_0205a7c0(1) != 0) {
                 if (a2 != 0) {
-                    v6 = a0->mUnk_1628;
+                    v6 = mUnk_1628;
                     if (v6 != -1) {
                         ((UnkStruct_020b617c *) v1)->func_0202208c(v6);
                     }
-                    v7 = &a0->mUnk_125c;
+                    v7 = &mUnk_125c;
                     v7->func_v5(2, 1);
-                    a0->mUnk_1631 = 0xa;
+                    mUnk_1631 = 0xa;
                 }
                 return 1;
             }
@@ -1069,15 +1069,15 @@ s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
             v10 = 0;
         }
         if (v10 != 0) {
-            if (a0->func_0205a7c0(2) != 0) {
+            if (func_0205a7c0(2) != 0) {
                 if (a2 != 0) {
-                    v11 = a0->mUnk_162c;
+                    v11 = mUnk_162c;
                     if (v11 != -1) {
                         ((UnkStruct_020b617c *) v1)->func_0202208c(v11);
                     }
-                    v12 = &a0->mUnk_1430;
+                    v12 = &mUnk_1430;
                     v12->func_v5(2, 1);
-                    a0->mUnk_1630 = 0xa;
+                    mUnk_1630 = 0xa;
                 }
                 return 2;
             }

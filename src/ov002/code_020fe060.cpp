@@ -9,8 +9,6 @@
 #include "main/code_02041f14.h"
 #include "main/code_02055f40.h"
 
-void func_ov002_020fe19c(CFieldWildPokemon *a0);
-
 void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     Unk020108b8 *self = (Unk020108b8 *) this;
 
@@ -23,7 +21,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     s16 sp4;
 
     v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6);
-    func_ov002_020fe19c(this);
+    func_ov002_020fe19c();
     v2 = v1->func_020401ac(a1);
     if (v2 < 0) {
         v1->func_02040338(a1);

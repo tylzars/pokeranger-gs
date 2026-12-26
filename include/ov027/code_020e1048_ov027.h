@@ -9,21 +9,33 @@ class CActor;
 
 extern const s32 data_ov027_020e9fe8[];
 
-void func_ov027_020e1048(struct Unkov027_020dec64 *a0, const struct Unkov027_020e1298 &a1,
-                         const struct Unkov027_020e1298 &a2, struct Unkov027_020dfe50C a3);
-void func_ov027_020e1154(struct Unkov027_020dec64 *a0, const struct Unkov027_020e1298 &a1,
-                         const struct Unkov027_020e1298 &a2, struct Unkov027_020dfe50C a3);
-void func_ov027_020e13f0(struct Unkov027_020dec64 *a0, const struct Unkov027_020e16e0 &a1,
-                         const struct Unkov027_020e16e0 &a2, struct Unkov027_020dfe50C a3);
+struct Unkov027_020e1bd4X {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ class CActorDataManage mUnk_1c;
+    /* 54 */ struct Unkov027_020e1bd4Z **mUnk_54;
+    /* 58 */ s32 pad_58[1];
+    /* 5c */ struct Unkov027_020e1bd4Y **mUnk_5c[1];
+};
+
+struct Unkov027_020e1bd4Y {
+    /* 0 */ s32 pad_00[1];
+    /* 4 */ s32 (*mUnk_04)(...);
+};
+
+struct Unkov027_020e1bd4Z {
+    /* 0 */ s32 pad_00[1];
+    /* 4 */ s32 (*mUnk_04)(...);
+};
+
 s32 **func_ov027_020e1568(struct Unkov027_020e16e0 a0, struct Unkov027_020e16e0 a1, s32 **a2);
-void func_ov027_020e161c(struct Unkov027_020dec64 *a0, u32 a1, struct Unkov027_020dfe50C a2);
+void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_02016094 *a2);
 
 static inline void func_ov027_020e1154_inline(Unkov027_020dec64 *a, const Unkov027_020e1298 &b,
                                               const Unkov027_020e1298 &c) {
-    func_ov027_020e1154(a, b, c, Unkov027_020dfe50C());
+    a->func_ov027_020e1154(b, c, Unkov027_020dfe50C());
 }
 
 static inline void func_ov027_020e1048_inline(Unkov027_020dec64 *a, const Unkov027_020e1298 &b,
                                               const Unkov027_020e1298 &c) {
-    func_ov027_020e1048(a, b, c, Unkov027_020dfe50C());
+    a->func_ov027_020e1048(b, c, Unkov027_020dfe50C());
 }

@@ -85,6 +85,3 @@ struct Unkov027_020e1298 func_ov027_020e0b54(struct Unkov027_020e1298 a1, struct
                                              struct Unkov027_020e1298 a3);
 struct Unkov027_020e1298 func_ov027_020e0ce8(struct Unkov027_020e1298 a1, struct Unkov027_020e1298 a2,
                                              struct Unkov027_020e1298 a3);
-struct Unkov027_020dfe50 *func_ov027_020e0e5c(struct Unkov027_020dfe50 *a0);
-struct Unkov027_020dec64 *func_ov027_020e0f84(struct Unkov027_020dec64 *a0);
-void func_ov027_020e0fc8(struct Unkov027_020dec64 *a0, u32 a1, struct Unkov027_020dfe50C a2);

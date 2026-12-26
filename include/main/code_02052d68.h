@@ -27,6 +27,7 @@ struct CPokemonSkillScriptManage {
     s32 func_02052b14();
     s32 func_02052c50();
     struct ScriptBlock *func_02052cc4(s32 a1);
+    s32 func_02052bbc(s32 a1, s32 a2);
 
     /* 4 */ struct Unk02052b14 *mUnk_04;
 };
@@ -130,6 +131,7 @@ public:
     void func_0205651c(s32 a1);
     s32 func_020560d4(Unk020031ac *a1);
     s32 func_02055f40(Unk020031ac *a1);
+    void func_02054710(void *a1, void *a2);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

@@ -82,14 +82,14 @@ void func_020418d4(struct Unk020418d4Y *a0) {
     } while (v1 < 4);
 }
 
-void func_02041998(struct Unk020b797c *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
+void Unk020b797c::func_02041998(s32 a1, s32 a2, s32 a3, u16 a4) {
     s32 v1;
     struct Unk02061940B *v2;
     struct Unk02061940B *v3;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_0c;
-    a0->mUnk_00 = v1 + 1;
+    v1 = mUnk_00;
+    v2 = mUnk_0c;
+    mUnk_00 = v1 + 1;
     v2[v1].mUnk_00 = a2;
     v3 = &v2[v1];
     v3->mUnk_04 = a1;
@@ -98,6 +98,6 @@ void func_02041998(struct Unk020b797c *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
 }
 
 void Unk020b797c::func_020419d0(s32 a1, s32 a2) {
-    func_02041998(this, a1, 0, a2, 0);
+    func_02041998(a1, 0, a2, 0);
 }
 

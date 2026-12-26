@@ -519,23 +519,22 @@ void UnkStruct_0201fa34::func_02020d30(s32 a1) {
     mUnk_351c.mUnk_00->func_v6();
 }
 
-void UnkStruct_0201fa34::func_02020d98() {
+void UnkStruct_0201fd68::func_02020d98() {
     func_02081290();
     mUnk_3370 = (s32) data_020aa0c8.func_02000edc(func_02081344((struct Unk02081344 *) &mUnk_1c, -1, 0, 0), 4);
     if (((s32(*)(...)) func_02081384)(mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
         OS_Terminate();
     }
     mUnk_3374 = (s32) data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
-    mUnk_3378 =
-        (s32) data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, (struct Unk02081384 *) mUnk_32e8, 0), 4);
+    mUnk_3378 = (s32) data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, (struct Unk02081384 *) mUnk_32e8, 0), 4);
     OS_InitMessageQueue(&mUnk_3440, mUnk_3460, 2);
     mUnk_343c = (s32) data_020aa0c8.func_02000edc(0x4000, 4);
-    OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, (void *) (mUnk_343c + 0x4000),
-                    0x4000, 0x14);
+    OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, (void *) (mUnk_343c + 0x4000), 0x4000,
+                    0x14);
     OS_WakeupThreadDirect(&mUnk_337c);
 }
 
-void UnkStruct_0201fa34::func_02020ed0() {
+void UnkStruct_0201fd68::func_02020ed0() {
     if (OS_IsThreadTerminated(&mUnk_337c) == 0) {
         OS_JamMessage(&mUnk_3440, 0, 1);
         OS_JoinThread(&mUnk_337c);
@@ -553,7 +552,7 @@ BOOL UnkStruct_0201fa34::func_02020f50(Unk0201fd68D *a1) {
     return OS_SendMessage(&mUnk_3440, a1, 0);
 }
 
-void UnkStruct_0201fa34::func_02020f70(s32 a1) {
+void UnkStruct_0201fd68::func_02020f70(s32 a1) {
     Unk0201fd68D *v5;
     s32 v1;
     Unk0201fd68D *sp10;
@@ -570,10 +569,8 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
         if (!v5) {
             break;
         }
-        if (func_02081460((struct Unk02081460 *) mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14,
-                          (void *) &sp20) != 0) {
-            ((s32(*)(...)) func_02082198)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, mUnk_3330, mUnk_32e8,
-                                          -1, 0);
+        if (func_02081460((struct Unk02081460 *) mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, (void *) &sp20) != 0) {
+            ((s32(*)(...)) func_02082198)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, mUnk_3330, mUnk_32e8, -1, 0);
             func_020814fc((struct Unk02082174 *) &sp14, mUnk_3330);
             func_020812e8(&sp14, &v5->mUnk_1018);
         } else {
@@ -585,15 +582,15 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
     }
 }
 
-void UnkStruct_0201fa34::func_02021070() {
+void UnkStruct_0201fd68::func_02021070() {
     CActor *v3;
     CActor *v5;
     CActor *v7;
 
-    mUnk_34e8.func_02012868();
+    (&mUnk_34e8)->func_02012868();
     mUnk_34a4.func_0200e588();
     mUnk_34a4.func_0200e4f0(0x20);
-    mUnk_34e8.func_v3(0x20);
+    (&mUnk_34e8)->func_v3(0x20);
     MI_CpuFill8(&mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&mUnk_34fc, 0, 0x30);
     mUnk_34dc = func_020212f8(0x18fc, 0xf);
@@ -634,7 +631,7 @@ void UnkStruct_0201fa34::func_02021070() {
     mUnk_351c.func_0201fd68_inline(1);
 }
 
-struct Unk02010668 *UnkStruct_0201fa34::func_020212f8(s32 a1, s32 a2) {
+struct Unk02010668 *UnkStruct_0201fd68::func_020212f8(s32 a1, s32 a2) {
     return mUnk_34a4.func_0200e724(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 

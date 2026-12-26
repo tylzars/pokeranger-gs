@@ -16,9 +16,5 @@ struct UnkStruct_020eb058;
 extern const s32 data_ov002_0211fa88[];
 extern const struct UnkS32x2 data_ov002_0211faa4[7];
 
-s32 func_ov002_020ea8c0(CActorManage *a0, s32 a1, s32 a2);
-void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2);
-s32 func_ov002_020eb1e8(CFieldPartyManage *a0);
-
 struct Unkov002_020eaec8Y;
 struct Unkov002_020eaec8Z;

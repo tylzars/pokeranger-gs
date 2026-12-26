@@ -41,7 +41,7 @@ CMenuExtObj::CMenuExtObj() {
 CMenuExtObj::~CMenuExtObj() {}
 
 void CMenuExtObj::func_v2(s32 a1) {
-    func_0200b2c0(&mUnk_34);
+    mUnk_34.func_0200b2c0();
     func_v3();
 }
 
@@ -79,7 +79,7 @@ static inline void func_0201af9c_draw(struct CG2DCell *cell, s32 x, s32 y, struc
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
-    func_0200b95c(cell, GX_GetOBJVRamModeChar(), anim, &pos);
+    cell->func_0200b95c(GX_GetOBJVRamModeChar(), anim, &pos);
 }
 
 void CMenuExtObj::func_v4() {
@@ -94,7 +94,7 @@ void CMenuExtObj::func_v8(s32 a1, s32 a2) {}
 
 void CMenuExtObj::func_0201b014(struct UnkStruct_0200ab40 *a1, s32 a2) {
     mUnk_34.mUnk_00 = a1;
-    func_0200b888(&mUnk_34, a2, 0x1000, 0);
+    mUnk_34.func_0200b888(a2, 0x1000, 0);
 }
 
 void CMenuExtObj::func_0201b034(s32 a1) {

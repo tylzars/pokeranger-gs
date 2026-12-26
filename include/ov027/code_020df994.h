@@ -73,6 +73,21 @@ struct Unkov027_020dec64 {
     Unkov027_020dec64() : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
     Unkov027_020dec64(s32 a) {}
     Unkov027_020dec64(const Unkov027_020dec64 &a);
+    struct Unkov027_020dec64 *func_ov027_020e1254();
+    void func_ov027_020e161c(u32 a1, struct Unkov027_020dfe50C a2);
+    void func_ov027_020dffa0(u32 a1);
+    void func_ov027_020e00fc(s32 *const &a1);
+    u32 func_ov027_020e02bc(u32 a1);
+    struct Unkov027_020dec64 *func_ov027_020e0f84();
+    void func_ov027_020e0fc8(u32 a1, struct Unkov027_020dfe50C a2);
+    void func_ov027_020e13f0(const struct Unkov027_020e16e0 &a1, const struct Unkov027_020e16e0 &a2,
+                             struct Unkov027_020dfe50C a3);
+    void func_ov027_020e1350(struct Unkov027_020e16e0 a1, const struct Unkov027_020e16e0 &a2,
+                             struct Unkov027_020dfe50C a3);
+    void func_ov027_020e1154(const struct Unkov027_020e1298 &a1, const struct Unkov027_020e1298 &a2,
+                             struct Unkov027_020dfe50C a3);
+    void func_ov027_020e1048(const struct Unkov027_020e1298 &a1, const struct Unkov027_020e1298 &a2,
+                             struct Unkov027_020dfe50C a3);
 
     /* 0 */ s32 **mUnk_00;
     /* 4 */ u32 mUnk_04;
@@ -157,9 +172,6 @@ inline Unkov027_020e1298::Unkov027_020e1298(s32 **a, const Unkov027_020dec64 &b)
 inline Unkov027_020e16e0::Unkov027_020e16e0(s32 **a, const Unkov027_020dec64 &b)
     : mUnk_00(a), mUnk_04(b.mUnk_00), mUnk_08(b.mUnk_00 + b.mUnk_04), mUnk_0c(b.mUnk_00 + b.mUnk_0c) {}
 
-void func_ov027_020e1350(struct Unkov027_020dec64 *a0, struct Unkov027_020e16e0 a1, const struct Unkov027_020e16e0 &a2,
-                         struct Unkov027_020dfe50C a3);
-
 inline Unkov027_020dec64::Unkov027_020dec64(const Unkov027_020dec64 &a) {
     Unkov027_020dec64 *c = this;
     Unkov027_020dfe50C b;
@@ -168,14 +180,12 @@ inline Unkov027_020dec64::Unkov027_020dec64(const Unkov027_020dec64 &a) {
     c->mUnk_04 = 0;
     c->mUnk_08 = 0;
     c->mUnk_0c = 0;
-    func_ov027_020e1350(c, a.func_ov027_020dec64_inline10(), a.func_ov027_020dec64_inline11(), b);
+    c->func_ov027_020e1350(a.func_ov027_020dec64_inline10(), a.func_ov027_020dec64_inline11(), b);
 }
-
-struct Unkov027_020dec64 *func_ov027_020e1254(struct Unkov027_020dec64 *a0);
 
 struct Unkov027_020e1254 : public Unkov027_020dec64 {
     ~Unkov027_020e1254() {
-        func_ov027_020e1254(this);
+        func_ov027_020e1254();
     }
 };
 
@@ -214,6 +224,11 @@ struct Unkov027_020dfe50 {
     Unkov027_020e0ef8 func_ov027_020e0ef8(s32 a1);
     Unkov027_020e4408Y func_ov027_020e52d0(u32 a1);
     void func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2);
+    void func_ov027_020df994(u32 a1);
+    struct Unkov027_020dfe50 *func_ov027_020e0e5c();
+    void func_ov027_020e44a8(u32 a1);
+    struct Unkov027_020dfe50 *func_ov027_020e4a28();
+    struct Unkov027_020dfe50 *func_ov027_020e5234();
 
     void func_ov027_020dfe50_inline() {
         func_ov027_020dfe50(1, Unkov027_020dfe50C());
@@ -261,9 +276,5 @@ static inline s32 **func_ov027_020e0b54_inline(s32 *const *a, s32 *const *b, s32
     return c;
 }
 
-void func_ov027_020df994(struct Unkov027_020dfe50 *a0, u32 a1);
 void func_ov027_020dff90(u8 *a0);
-void func_ov027_020dffa0(struct Unkov027_020dec64 *a0, u32 a1);
-void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1);
-u32 func_ov027_020e02bc(struct Unkov027_020dec64 *a0, u32 a1);
 void func_ov027_020e03cc(void);

@@ -101,7 +101,7 @@ void CPlayerMapLocation::func_0205b5f8() {
 
 void func_0205b61c(void) {}
 
-void func_0205b620(struct Unkov002_0210d3ecD *a0, s32 a1) {}
+void Unkov002_0210d3ecD::func_0205b620(s32 a1) {}
 
 void func_0205b624(struct Unk0205b624 *a0) {
     if (a0->mUnk_520 == 0) {

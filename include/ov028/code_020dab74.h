@@ -87,6 +87,7 @@ public:
 struct Unkov028_020db374 {
     Unkov028_020db374();
     ~Unkov028_020db374();
+    s32 func_ov028_020db7a4();
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 pad_04[0x4];

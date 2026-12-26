@@ -51,12 +51,12 @@ void CWaterEventState::func_v0(CWaterContext *a1) {
     if (a1->mUnk_185c == 0) {
         v1 = &a1->mUnk_994;
         if (v1) {
-            func_ov023_020d5f00(v1);
-            func_ov023_020d5f58(v1);
+            v1->func_ov023_020d5f00();
+            v1->func_ov023_020d5f58();
         }
-        func_ov023_020d7ec0(&a1->mUnk_1878);
+        a1->mUnk_1878.func_ov023_020d7ec0();
     }
-    func_ov023_020d7efc(&a1->mUnk_1878, func_ov023_020d0e74((s32) a1));
+    a1->mUnk_1878.func_ov023_020d7efc(func_ov023_020d0e74((s32) a1));
 }
 
 void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {

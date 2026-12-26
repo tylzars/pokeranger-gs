@@ -136,26 +136,26 @@ s32 func_0204099c(s32 a0) {
     return 0;
 }
 
-s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, Unk020031ac a1, s32 a2, s32 a3) {
+s32 CMapPlacementDataLayerWallAttribute::func_020409c4(Unk020031ac a1, s32 a2, s32 a3) {
     Unk020031ac sp10;
     UnkS16x2 spc;
     UnkS16x2 sp8;
 
     sp10.mUnk_00 = a1.mUnk_00 - a2;
     sp10.mUnk_04 = a1.mUnk_04 - a2;
-    if (sp10.mUnk_00 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_00 + a2 > a0->mUnk_08 * a0->mUnk_10 << 0xc || sp10.mUnk_04 < 0 ||
-        ((volatile Unk020031ac *) &a1)->mUnk_04 + a2 > a0->mUnk_0c * a0->mUnk_10 << 0xc) {
+    if (sp10.mUnk_00 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_00 + a2 > mUnk_08 * mUnk_10 << 0xc ||
+        sp10.mUnk_04 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_04 + a2 > mUnk_0c * mUnk_10 << 0xc) {
         return 1;
     }
-    s32 w = (sp10.mUnk_00 + (a2 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_00 >> 0xc) / a0->mUnk_10 + 1;
-    s32 h = (sp10.mUnk_04 + (a2 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_04 >> 0xc) / a0->mUnk_10 + 1;
-    a0->func_02040860(&sp10, &spc);
+    s32 w = (sp10.mUnk_00 + (a2 << 1) >> 0xc) / mUnk_10 - (sp10.mUnk_00 >> 0xc) / mUnk_10 + 1;
+    s32 h = (sp10.mUnk_04 + (a2 << 1) >> 0xc) / mUnk_10 - (sp10.mUnk_04 >> 0xc) / mUnk_10 + 1;
+    func_02040860(&sp10, &spc);
     for (s32 y = 0; y < h; y++) {
         for (s32 x = 0; x < w; x++) {
             sp8.mUnk_00 = spc.mUnk_00 + x;
             sp8.mUnk_02 = spc.mUnk_02 + y;
             s32 hit;
-            s32 tile = a0->func_02040834(a0->func_020408e0(&sp8));
+            s32 tile = func_02040834(func_020408e0(&sp8));
             hit = 0;
             if (a3 & 1) {
                 hit |= func_02040948(tile);

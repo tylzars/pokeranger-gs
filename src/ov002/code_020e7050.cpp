@@ -118,7 +118,7 @@ static inline s32 func_ov002_020e71a8_inline2(s32 a) {
 
 static inline BOOL func_ov002_020e71a8_inline() {
     s32 a = data_020b6468.func_02028e3c(0x7e);
-    return func_02029d1c(&data_020b6468.mUnk_4e8, a) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, a + 1) == 1;
+    return data_020b6468.mUnk_4e8.func_02029d1c(a) == 1 && data_020b6468.mUnk_4e8.func_02029f84(a + 1) == 1;
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {
@@ -595,9 +595,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             a->mUnk_1f18 = 1;
             a->mUnk_1f1c = 0;
             if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 6);
+                data_ov002_0212981c.func_ov002_020eb058(0, 6);
             } else {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
+                data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
             return;
     }

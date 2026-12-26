@@ -212,7 +212,7 @@ s32 func_ov028_020d37cc(UnkS32x2 *a0) {
     v1 = a0->mUnk_04;
     v2 = (s32) func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = (s32) func_02021700((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0));
+        v3 = (s32) ((CScriptData *) ((s32) data_ov028_020dd700 + 0x1e0))->func_02021700();
         ((ScriptRunner *) (v2 + 0x22c))->func_02065940((u8 *) (v2 + 0x250), 0x80);
         ((ScriptRunner *) ((v2 + 0x22c)))->Reset();
         ((ScriptRunner *) (v2 + 0x22c))->StartNamedFunction((struct ScriptBlock *) v3, (void *) v1);
@@ -669,14 +669,14 @@ s32 func_ov028_020d4268(Unkov028_020d4268Y *p0) {
     return -1;
 }
 
-void func_ov028_020d42a8(CDemoObjectManage *p0) {
+void CDemoObjectManage::func_ov028_020d42a8() {
     u32 v1;
     CActor *v2;
 
     v1 = 0;
-    for (; v1 < p0->mUnk_04; v1++) {
-        (p0->mUnk_08)[v1]->func_02010668(0, 0);
-        v2 = (p0->mUnk_08)[v1];
+    for (; v1 < mUnk_04; v1++) {
+        (mUnk_08)[v1]->func_02010668(0, 0);
+        v2 = (mUnk_08)[v1];
         v2->func_v7();
     }
 }

@@ -31,6 +31,7 @@ public:
     s32 func_ov028_020d3e2c();
     void *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov028_020d42a8();
 
     /* 14 */ s32 mUnk_14;
 };

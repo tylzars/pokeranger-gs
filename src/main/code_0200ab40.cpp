@@ -52,39 +52,39 @@ void func_0200ac0c(s32 a0) {
     ((struct UnkStruct_0200ab40 *) a0)->mUnk_54.func_02002150();
 }
 
-s32 func_0200ac1c(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
 
-    if (a0->mUnk_00.mUnk_14 == 5) {
+    if (mUnk_00.mUnk_14 == 5) {
         v1 = 1;
     } else {
         v1 = 0;
     }
     if (v1 != 0) {
-        if (a4 <= 0 || a4 > func_0200d2f8(&a0->mUnk_00) - a2) {
-            a4 = func_0200d2f8(&a0->mUnk_00) - a2;
+        if (a4 <= 0 || a4 > mUnk_00.func_0200d2f8() - a2) {
+            a4 = mUnk_00.func_0200d2f8() - a2;
         }
-        func_0200987c(a1, a2 + func_0200d2e4(&a0->mUnk_00), a3, a4);
-        a0->mUnk_70 = a3;
+        func_0200987c(a1, a2 + mUnk_00.func_0200d2e4(), a3, a4);
+        mUnk_70 = a3;
         return a4;
     }
     return 0;
 }
 
-s32 func_0200aca8(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
 
-    if (a0->mUnk_1c.mUnk_14 == 5) {
+    if (mUnk_1c.mUnk_14 == 5) {
         v1 = 1;
     } else {
         v1 = 0;
     }
     if (v1 != 0) {
-        if (a4 <= 0 || a4 > func_0200d408(&a0->mUnk_1c) - a2) {
-            a4 = func_0200d408(&a0->mUnk_1c) - a2;
+        if (a4 <= 0 || a4 > mUnk_1c.func_0200d408() - a2) {
+            a4 = mUnk_1c.func_0200d408() - a2;
         }
-        func_020098e8(a1, a2 + func_0200d3f4(&a0->mUnk_1c), a3, a4);
-        a0->mUnk_74 = a3;
+        func_020098e8(a1, a2 + mUnk_1c.func_0200d3f4(), a3, a4);
+        mUnk_74 = a3;
         return a4;
     }
     return 0;
@@ -95,8 +95,8 @@ struct Unk0200ad34_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8) {
+s32 UnkStruct_0200ab40::func_0200ad34(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5, s32 a6,
+                                      s32 a7, s32 a8) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -116,7 +116,7 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     s32 v17;
 
     v1 = 0;
-    if (a0->mUnk_38.mUnk_14 == 5) {
+    if (mUnk_38.mUnk_14 == 5) {
         v2 = 1;
     } else {
         v2 = 0;
@@ -124,10 +124,10 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     v3 = a3;
     if (v2 != 0 &&
         (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
-                                  (const struct Unk0206a700W *) (a0->mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
-                                  0, (const s32 *) a5, 0, 0)) != 0) {
-        func_0200b110(a0->mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
-        v4 = a0->mUnk_70;
+                                  (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)), 0,
+                                  (const s32 *) a5, 0, 0)) != 0) {
+        func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
+        v4 = mUnk_70;
         if (v4 > 0) {
             v5 = ((a1 & 0x700000) >> 0x14) + 5;
             v6 = 0;
@@ -145,7 +145,7 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
         if (a6 >= 0) {
             v9 += a6;
         }
-        v10 = a0->mUnk_74;
+        v10 = mUnk_74;
         if (v10 > 0) {
             v9 += v10 >> 5;
         }
@@ -187,8 +187,8 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     return v1;
 }
 
-s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct UnkS32x2 *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+s32 UnkStruct_0200ab40::func_0200af00(s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct UnkS32x2 *a5,
+                                      struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -208,7 +208,7 @@ s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     s32 v17;
 
     v1 = 0;
-    if (a0->mUnk_38.mUnk_14 == 5) {
+    if (mUnk_38.mUnk_14 == 5) {
         v2 = 1;
     } else {
         v2 = 0;
@@ -216,10 +216,10 @@ s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
     v3 = a3;
     if (v2 != 0 &&
         (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
-                                  (const struct Unk0206a700W *) (a0->mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
+                                  (const struct Unk0206a700W *) (mUnk_38.mUnk_18->mPCellDataArrayHead + (a2 << 3)),
                                   (const struct Unk0206a700V *) a6, (const s32 *) a5, (u16) a7, a8)) != 0) {
-        func_0200b110(a0->mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
-        v4 = a0->mUnk_70;
+        func_0200b110(mUnk_38.mUnk_18->mMappingMode, a1, v3, v1);
+        v4 = mUnk_70;
         if (v4 > 0) {
             v5 = ((a1 & 0x700000) >> 0x14) + 5;
             v6 = 0;
@@ -237,7 +237,7 @@ s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
         if (a9 >= 0) {
             v9 += a9;
         }
-        v10 = a0->mUnk_74;
+        v10 = mUnk_74;
         if (v10 > 0) {
             v9 += v10 >> 5;
         }
@@ -335,27 +335,27 @@ CG2DCell::CG2DCell() {
 
 CG2DCell::~CG2DCell() {}
 
-void func_0200b29c(struct CG2DCell *a0) {
-    a0->mUnk_70 = 0x1000;
-    a0->mUnk_74 = 0x1000;
-    a0->mUnk_78 = 0;
-    a0->mUnk_7c = -1;
-    a0->mUnk_80 = -1;
+void CG2DCell::func_0200b29c() {
+    mUnk_70 = 0x1000;
+    mUnk_74 = 0x1000;
+    mUnk_78 = 0;
+    mUnk_7c = -1;
+    mUnk_80 = -1;
 }
 
-void func_0200b2c0(struct CG2DCell *a0) {
+void CG2DCell::func_0200b2c0() {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (!(v1 == 0 || v1 == 1)) {
         if (v1 != 2) {
             return;
         }
-        if (a0->mUnk_1c == 0) {
-            a0->mUnk_04 = 0;
+        if (mUnk_1c == 0) {
+            mUnk_04 = 0;
             return;
         }
-        NNS_G2dTickCellAnimation((struct NNSG2dCellAnimation *) &a0->mUnk_10, a0->mUnk_6c);
+        NNS_G2dTickCellAnimation((struct NNSG2dCellAnimation *) &mUnk_10, mUnk_6c);
     }
 }
 
@@ -404,8 +404,8 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, str
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = func_0200ad34(mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3, (struct UnkS32x2 *) &sp14,
-                           mUnk_7c, mUnk_80, mUnk_84);
+        v1 = mUnk_00->func_0200ad34(a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3, (struct UnkS32x2 *) &sp14, mUnk_7c,
+                                    mUnk_80, mUnk_84);
         mUnk_6b = 0;
         mUnk_6a = v1;
         v7 = 0;

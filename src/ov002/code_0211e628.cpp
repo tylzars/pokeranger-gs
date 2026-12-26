@@ -246,7 +246,7 @@ s32 func_ov002_0211e96c(s32 *a0) {
 }
 
 void func_ov002_0211e9a4(s32 *a0) {
-    func_ov002_02101068((CFieldPlayer *) func_ov002_0211da90(*a0));
+    ((CFieldPlayer *) func_ov002_0211da90(*a0))->func_ov002_02101068();
 }
 
 s32 func_ov002_0211e9b8(CFieldPokemon **a0) {
@@ -308,7 +308,7 @@ s32 func_ov002_0211eaec(struct Unkov002_0211eaecY *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    func_ov002_020fe19c(v1);
+    v1->func_ov002_020fe19c();
     v1->mUnk_bd2 = a0->mUnk_04;
     return 0;
 }
@@ -530,7 +530,7 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
     }
     b0.mUnk_00 += x;
     b0.mUnk_04 += y;
-    func_ov002_020df30c(p, v1, b0, v4);
+    p->func_ov002_020df30c(v1, b0, v4);
     return 0;
 }
 

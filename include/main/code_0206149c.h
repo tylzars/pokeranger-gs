@@ -113,6 +113,7 @@ struct Unk020b797c {
         func_020418d4((struct Unk020418d4Y *) this);
     }
     void func_020419d0(s32 a1, s32 a2);
+    void func_02041998(s32 a1, s32 a2, s32 a3, u16 a4);
 
     /* 000 */ u32 mUnk_00;
     /* 004 */ s32 mUnk_04;

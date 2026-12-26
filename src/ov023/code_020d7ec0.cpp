@@ -45,28 +45,28 @@ u8 data_ov023_020d93bc[5] = "init";
 
 class ScriptRunner;
 
-void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
-    a0->mUnk_30.func_02065940(a0->mUnk_54, 0x80);
-    ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
+void Unkov023_020d7dfc::func_ov023_020d7ec0() {
+    mUnk_30.func_02065940(mUnk_54, 0x80);
+    ((ScriptRunner *) &mUnk_30)->RunNamedFunction(((CScriptData *) this)->func_02021700(), data_ov023_020d93bc, 0);
 }
 
-void func_ov023_020d7efc(Unkov023_020d7dfc *a0, s8 *a1) {
-    ((ScriptRunner *) &a0->mUnk_30)->Reset();
-    ((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+void Unkov023_020d7dfc::func_ov023_020d7efc(s8 *a1) {
+    ((ScriptRunner *) &mUnk_30)->Reset();
+    ((ScriptRunner *) &mUnk_30)->StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
 }
 
-void func_ov023_020d7f2c(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700(&a0->mUnk_18), a1, 0) != -1) {
+void Unkov023_020d7dfc::func_ov023_020d7f2c(s8 *a1) {
+    if (((ScriptRunner *) &mUnk_30)->RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
         return;
     }
-    ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), a1, 0);
+    ((ScriptRunner *) &mUnk_30)->RunNamedFunction(((CScriptData *) this)->func_02021700(), a1, 0);
 }
 
-void func_ov023_020d7f80(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700(&a0->mUnk_18), a1) != 0) {
+void Unkov023_020d7dfc::func_ov023_020d7f80(s8 *a1) {
+    if (((ScriptRunner *) &mUnk_30)->StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
         return;
     }
-    ((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) &mUnk_30)->StartNamedFunction(((CScriptData *) this)->func_02021700(), a1);
 }
 
 s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
@@ -86,7 +86,7 @@ Unkov023_020d8004::Unkov023_020d8004() {}
 
 Unkov023_020d8004::~Unkov023_020d8004() {}
 
-void func_ov023_020d800c(Unkov023_020d8004 *a0) {
+void Unkov023_020d8004::func_ov023_020d800c() {
     u32 pl0;
 
     struct Unk0200a910 b0;
@@ -232,7 +232,7 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     s32 v3;
     s32 v4;
 
-    v1 = (Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, 0x1000114);
+    v1 = (Unk02008fb8B_2 *) data_020aa750.func_02008fb8(0x1000114);
     v2 = (s32) data_020aa770.func_0200918c(0x100010f, a5);
     v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
     a1->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);

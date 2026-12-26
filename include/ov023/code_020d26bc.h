@@ -48,6 +48,7 @@ public:
     virtual ~CWaterEnemyObjectManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
+    void func_ov023_020d33a0();
 
     /* 14 */ s32 mUnk_14;
 };

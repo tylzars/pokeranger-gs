@@ -322,7 +322,7 @@ void CMultiPlayLevelUpScene::func_v24() {
             func_ov026_020d9bbc(a0);
         }
     }
-    func_ov026_020d9a88(a0);
+    a0->func_ov026_020d9a88();
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
@@ -821,23 +821,24 @@ void CMultiPlayLevelUpScene::func_ov026_020d9a24() {
     }
 }
 
-void func_ov026_020d9a88(CMultiPlayLevelUpScene *a0) {
+// non-matching: size
+void CMultiPlayLevelUpScene::func_ov026_020d9a88() {
     s32 v1;
     s32 v2;
     s32 *v3;
     s32 v4;
 
     for (v1 = 0; v1 < 6; v1++) {
-        if (a0->mUnk_24a4[v1] <= 0) {
-            a0->mUnk_10.func_02016c84(0, v1, v1 % 2 == 0 ? 0 : 2);
-            a0->mUnk_24a4[v1] = 0;
+        if (mUnk_24a4[v1] <= 0) {
+            mUnk_10.func_02016c84(0, v1, v1 % 2 == 0 ? 0 : 2);
+            mUnk_24a4[v1] = 0;
         } else {
-            a0->mUnk_24a4[v1]--;
+            mUnk_24a4[v1]--;
         }
     }
 }
 
-s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0) {
+s32 CMultiPlayLevelUpScene::func_ov026_020d9b04() {
     CTouchPanel *v1;
     s32 v5;
     s32 v3;
@@ -851,10 +852,10 @@ s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0) {
         v3 = 0;
         v4 = v1->mUnk_04;
         for (; v3 < 6; v3++) {
-            v5 = a0->mUnk_24bc[v3].mUnk_00;
-            v7 = v4 >= v5 && v4 < v5 + a0->mUnk_24bc[v3].mUnk_08 && v2 >= a0->mUnk_24bc[v3].mUnk_04 &&
-                 v2 < a0->mUnk_24bc[v3].mUnk_04 + a0->mUnk_24bc[v3].mUnk_0c;
-            if (v7 != 0 && a0->mUnk_10.func_02016db0(0, v3) == 0) {
+            v5 = mUnk_24bc[v3].mUnk_00;
+            v7 = v4 >= v5 && v4 < v5 + mUnk_24bc[v3].mUnk_08 && v2 >= mUnk_24bc[v3].mUnk_04 &&
+                 v2 < mUnk_24bc[v3].mUnk_04 + mUnk_24bc[v3].mUnk_0c;
+            if (v7 != 0 && mUnk_10.func_02016db0(0, v3) == 0) {
                 return v3;
             }
         }
@@ -865,7 +866,7 @@ s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0) {
 s32 func_ov026_020d9bbc(void *a0) {
     s32 v1;
 
-    v1 = func_ov026_020d9b04((CMultiPlayLevelUpScene *) a0);
+    v1 = ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9b04();
     if (v1 == 7) {
         return 0;
     }

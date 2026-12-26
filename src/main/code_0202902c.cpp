@@ -679,13 +679,13 @@ void UnkStruct_02029a00::func_02029964() {
     CActorManage *v5;
 
     for (v1 = 0; v1 < 0x18; v1++) {
-        func_0202a1d0(this, v1);
+        func_0202a1d0(v1);
     }
     for (v2 = 0; v2 < 0x18; v2++) {
-        func_0202a23c(this, v2);
+        func_0202a23c(v2);
     }
     for (v3 = 0; v3 < 0x10; v3++) {
-        func_0202a290(this, v3);
+        func_0202a290(v3);
     }
     for (v4 = 0; v4 < 4; v4++) {
         func_0202a2e0(v4);

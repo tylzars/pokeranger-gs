@@ -26,6 +26,8 @@ public:
 
 struct UnkStruct_020dce30 {
     UnkStruct_020dce30();
+    void func_ov003_020e6f9c(s32 a1);
+    void func_ov003_020e6fa8(s32 a1, s32 a2);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;

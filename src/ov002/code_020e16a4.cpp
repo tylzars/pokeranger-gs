@@ -124,8 +124,8 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         }
     }
     ((ScriptRunner *) mUnk_17c)->func_02065940((u8 *) mUnk_1a0, 0x80);
-    a1->func_v11(-1)->func_02010a04(1, 0);
-    func_ov002_02105c3c(a1->mUnk_1f44);
+    ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(1, 0);
+    a1->mUnk_1f44->func_ov002_02105c3c();
     mUnk_178 = 0;
     mUnk_3a0 &= ~1;
     mUnk_3a0 &= ~2;
@@ -157,7 +157,7 @@ static inline void func_ov002_020e18b4_inline5(s32 a) {
     }
     const CFieldUpper *p = &data_ov002_02129980;
     if (p->mUnk_04 == 1 && p->mUnk_0c) {
-        func_ov002_0210779c((CFieldUpperNormal *) p->mUnk_0c, a);
+        ((CFieldUpperNormal *) p->mUnk_0c)->func_ov002_0210779c(a);
     }
 }
 
@@ -261,16 +261,16 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_02128bfc.mUnk_04 = 0;
             switch (a1->func_ov002_020d85b0()[0]) {
                 case 's':
-                    p = func_02021700(&a1->mUnk_2000);
+                    p = a1->mUnk_2000.func_02021700();
                     break;
                 case 'c':
-                    p = func_02021700(&a1->mUnk_1fd0);
+                    p = a1->mUnk_1fd0.func_02021700();
                     break;
                 case 'n':
-                    p = func_02021700(&a1->mUnk_1fe8);
+                    p = a1->mUnk_1fe8.func_02021700();
                     break;
                 default:
-                    p = func_02021700(&a1->mUnk_1fa0);
+                    p = a1->mUnk_1fa0.func_02021700();
                     break;
             }
             if (!p || !((ScriptRunner *) mUnk_17c)->StartNamedFunction(p, (const char *) a1->func_ov002_020d85b0())) {
@@ -540,7 +540,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             a1->mUnk_1f64 = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
             if (!func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 1);
+                data_ov002_0212981c.func_ov002_020eb058(0, 1);
             }
             return;
         case 9:
@@ -557,7 +557,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         case 12: {
             data_020b617c.func_020219b4(0x55);
             data_020b617c.func_02021b1c(0x54, 0);
-            struct ScriptBlock *p = func_02021700(&a1->mUnk_2000);
+            struct ScriptBlock *p = a1->mUnk_2000.func_02021700();
             if (p) {
                 ((ScriptRunner *) mUnk_17c)->StartNamedFunction(p, "sToCapture");
             }
@@ -613,7 +613,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     func_02012ae0((CActorManage *) &data_ov002_02126138);
     a1->mUnk_1ea4.func_0200e978();
     ((CActor *) (a1->func_v11(-1)))->func_02010a04(0, 0);
-    func_ov002_02105cac((CFieldActorManage *) a1->mUnk_1f44);
+    ((CFieldActorManage *) a1->mUnk_1f44)->func_ov002_02105cac();
     if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
          data_020bd32c.func_0205c3a4(0x13) != 0) &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *&a1->mUnk_22b8 == 0 &&
@@ -647,7 +647,7 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     if (v18 == 0) {
         return;
     }
-    func_ov002_0210779c((CFieldUpperNormal *) v18, 1);
+    ((CFieldUpperNormal *) v18)->func_ov002_0210779c(1);
 }
 
 s32 CFieldAuthoringEventState::func_ov002_020e2eb4() {

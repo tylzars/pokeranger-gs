@@ -56,7 +56,7 @@ void CSkyObjMessage::func_ov003_02115bac(s32 a1, s32 a2) {
 }
 
 void CSkyObjMessage::func_ov003_02115c50() {
-    func_02006d98(&mUnk_1d4);
+    mUnk_1d4.func_02006d98();
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
@@ -154,7 +154,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     s32 v1;
 
-    return NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, mUnk_220), (v1 = mUnk_230), a1, 0);
+    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
 s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, UnkS32x2 *a2) {

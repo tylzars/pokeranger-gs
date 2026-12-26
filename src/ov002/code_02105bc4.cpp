@@ -37,31 +37,31 @@ u8 data_ov002_02124644[5] = "Proc";
 
 extern u8 data_ov002_02124644[];
 
-s32 func_ov002_02105bc4(struct UnkStruct_02105a74 *a0) {
+s32 UnkStruct_02105a74::func_ov002_02105bc4() {
     s32 v1;
 
-    v1 = a0->mUnk_00.mUnk_14 == 5;
+    v1 = mUnk_00.mUnk_14 == 5;
     if (v1 == 0) {
         return 1;
     }
-    ((ScriptRunner *) a0->mUnk_18)->func_02065940(a0->mUnk_3c, 0x40);
-    return ((ScriptRunner *) a0->mUnk_18)->RunNamedFunction((func_02021700(&a0->mUnk_00)), data_ov002_02124644, 0);
+    ((ScriptRunner *) mUnk_18)->func_02065940(mUnk_3c, 0x40);
+    return ((ScriptRunner *) mUnk_18)->RunNamedFunction((mUnk_00.func_02021700()), data_ov002_02124644, 0);
 }
 
 CActor *CFieldNpcManage::func_v8() {
     new CFieldNpc();
 }
 
-void func_ov002_02105c3c(struct CFieldActorManage *a0) {
+void CFieldActorManage::func_ov002_02105c3c() {
     u32 v1;
     CFieldNpc *v2;
 
-    if (!a0->mUnk_08) {
+    if (!mUnk_08) {
         return;
     }
     v1 = 0;
-    for (; v1 < a0->mUnk_04; v1++) {
-        v2 = (CFieldNpc *) a0->mUnk_08[v1];
+    for (; v1 < mUnk_04; v1++) {
+        v2 = (CFieldNpc *) mUnk_08[v1];
         if (v2 && v2->mUnk_04_0 != 0) {
             switch (v2->mUnk_1d8.mUnk_3b4) {
                 case 7:
@@ -73,7 +73,7 @@ void func_ov002_02105c3c(struct CFieldActorManage *a0) {
     }
 }
 
-void func_ov002_02105cac(struct CFieldActorManage *a0) {
+void CFieldActorManage::func_ov002_02105cac() {
     s32 v1;
     struct UnkS32x4 *v3;
     s32 v4;
@@ -81,7 +81,7 @@ void func_ov002_02105cac(struct CFieldActorManage *a0) {
     s32 v2;
     CFieldNpc *v6;
 
-    if (!a0->mUnk_08) {
+    if (!mUnk_08) {
         return;
     }
     v1 = 0;
@@ -104,7 +104,7 @@ void func_ov002_02105cac(struct CFieldActorManage *a0) {
                 case 6:
                     break;
             }
-            if (v5 > 0 && (v6 = (CFieldNpc *) a0->func_02012e2c(v3->mUnk_08))) {
+            if (v5 > 0 && (v6 = (CFieldNpc *) func_02012e2c(v3->mUnk_08))) {
                 v6->mUnk_1d8.func_0204f3a8(v5);
                 v6->func_ov002_020f7fdc();
             }

@@ -93,7 +93,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
 
     param_1->mUnk_17c.func_0200e978();
     param_1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(param_1->mUnk_1d8);
+    param_1->mUnk_1d8->func_ov028_020d42a8();
     param_1->mUnk_178->func_ov028_020da7e0();
     param_1->mUnk_16c.mUnk_00 &= ~3;
     param_1->mUnk_16c.mUnk_00 &= ~4;
@@ -103,8 +103,8 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     GX_SetBankForOBJ(2);
     param_1->mUnk_65c = 0;
     param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
-    func_ov028_020d2854(param_1, 0x100010e);
-    func_ov028_020d2854(param_1, 0x10000e8);
+    param_1->func_ov028_020d2854(0x100010e);
+    param_1->func_ov028_020d2854(0x10000e8);
     data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
@@ -119,7 +119,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     } else if (param_1->mUnk_670 == 1) {
         v1 = 1;
     } else if (param_1->mUnk_660 == 5) {
-        func_ov028_020d2924(param_1, 1, 1, v1);
+        param_1->func_ov028_020d2924(1, 1, v1);
         if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
@@ -127,16 +127,16 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
             v2 = 0xe;
         }
     } else {
-        func_ov028_020d2924(param_1, v1, 1, v1);
+        param_1->func_ov028_020d2924(v1, 1, v1);
         if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
-            func_ov028_020d2924(param_1, 0, 0, 0);
+            param_1->func_ov028_020d2924(0, 0, 0);
             if (param_1->mUnk_664 != 0) {
                 if (param_1->mUnk_670 == 1) {
                     v1 = 1;
                 } else {
-                    func_ov028_020d2924(param_1, 0, 1, 0);
+                    param_1->func_ov028_020d2924(0, 1, 0);
                     if (param_1->mUnk_664 != 0) {
                         v1 = 1;
                     } else {
@@ -192,7 +192,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 4:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_ov028_020d5ac4(&a1->mUnk_168);
+                a1->mUnk_168.func_ov028_020d5ac4();
                 a1->mUnk_1c4 = 2;
             }
             break;
@@ -215,7 +215,7 @@ void CDemoErrorState::func_v4() {
 void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
     func_0201da34((s32) &data_020b4da4);
 }

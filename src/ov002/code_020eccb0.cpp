@@ -296,7 +296,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
             }
         }
     }
-    func_0204c234((CCommuFieldUpper *) v3, v1);
+    ((CCommuFieldUpper *) v3)->func_0204c234(v1);
 }
 
 void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
@@ -725,7 +725,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     data_ov002_021298b0.func_ov002_020ecc30(&mUnk_804);
                 }
             } else {
-                struct ScriptBlock *v5 = func_02021700(&data_ov002_021260e0->mUnk_2030);
+                struct ScriptBlock *v5 = data_ov002_021260e0->mUnk_2030.func_02021700();
                 if (v5 != 0) {
                     char v4[32];
 
@@ -815,7 +815,7 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                         data_020b617c.func_0202208c(4);
                     }
                 } else {
-                    v3 = (s32) func_02021700(&data_ov002_021260e0->mUnk_2030);
+                    v3 = (s32) data_ov002_021260e0->mUnk_2030.func_02021700();
                     if (v3 != 0) {
                         mUnk_880 = (mUnk_880 - 1);
                         *mUnk_880 = mUnk_08;

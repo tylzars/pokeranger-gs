@@ -377,4 +377,3 @@ s32 func_ov003_020f49f0(void *a0, struct Unkov003_020f49f0Z **a1, CCaptureComman
 void func_ov003_020f4a14(CCapturePokemon *a0, struct Unkov003_020f4a14 *a1);
 void func_ov003_020f4cc0(struct Unk020108b8 *a0);
 s32 func_ov003_020f4cf0(struct UnkS32x2 *a0);
-s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);

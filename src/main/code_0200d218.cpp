@@ -74,17 +74,17 @@ s32 CNCGRFile::func_v2() {
     return 0;
 }
 
-s32 func_0200d2e4(CNCGRFile *a0) {
+s32 CNCGRFile::func_0200d2e4() {
     struct Unk0200d2f8 *v1;
 
-    v1 = (struct Unk0200d2f8 *) a0->mUnk_18;
+    v1 = (struct Unk0200d2f8 *) mUnk_18;
     return v1 ? v1->mUnk_14 : 0;
 }
 
-s32 func_0200d2f8(CNCGRFile *a0) {
+s32 CNCGRFile::func_0200d2f8() {
     struct Unk0200d2f8 *v1;
 
-    v1 = (struct Unk0200d2f8 *) a0->mUnk_18;
+    v1 = (struct Unk0200d2f8 *) mUnk_18;
     return v1 ? v1->mUnk_10 : 0;
 }
 

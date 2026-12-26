@@ -42,6 +42,7 @@ struct Unkov004_0226c034 {
 #ifdef __cplusplus
     Unkov004_0226c034();
     ~Unkov004_0226c034();
+    void func_ov004_0226c034();
 #endif
     /* 00 */ u8 pad_00[0x68];
     /* 68 */ s32 mUnk_68;
@@ -126,7 +127,6 @@ extern u8 data_ov004_022b3340[];
 extern struct Unkov004_022ef340 data_ov004_022ef340;
 void DWCi_AC_FreeAll(void);
 
-void func_ov004_0226c034(struct Unkov004_0226c034 *a0);
 s32 func_ov004_0226c040(void *a0);
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0);
 void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2);

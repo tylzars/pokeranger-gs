@@ -602,7 +602,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 Unk020628b4 *v0 = &data_020bd52c;
 
                 if (func_02062c5c((s32) v0, mUnk_8c8, mUnk_8bc)) {
-                    func_020629b8(v0);
+                    v0->func_020629b8();
                     mUnk_8b0 = 21;
                     break;
                 }

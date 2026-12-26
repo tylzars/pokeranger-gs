@@ -372,6 +372,8 @@ public:
     void func_ov026_020da188(s32 a1, s32 a2);
     void func_ov026_020da380(s32 a1);
     s32 func_ov026_020da038(s32 a1);
+    void func_ov026_020d9a88();
+    s32 func_ov026_020d9b04();
 
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -597,6 +599,7 @@ public:
     CMultiPlayCaptureInfo();
     virtual ~CMultiPlayCaptureInfo();
     void func_ov026_020de3d0();
+    void func_ov026_020de358();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ struct Unk02009064 *mUnk_08;
@@ -816,6 +819,7 @@ public:
     void func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3);
     struct UnkS32x2 *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
+    void func_ov026_020e2d60();
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
     /* 008 */ struct Unk020bd31c *mUnk_08;

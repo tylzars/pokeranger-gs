@@ -73,15 +73,15 @@ void CTutorialObject::func_v2(s32 a1) {
             mUnk_260 = mUnk_260 & ~2;
         }
     }
-    if ((mUnk_260 & 8) != 0 && (v5 = func_02063570(&data_020c15a8, (s32) mUnk_2ac)) != 0) {
+    if ((mUnk_260 & 8) != 0 && (v5 = data_020c15a8.func_02063570((s32) mUnk_2ac)) != 0) {
         CG2DCell::mUnk_00 = (struct UnkStruct_0200ab40 *) v5;
-        func_0200b888((CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
+        ((CG2DCell *) &this->CG2DCell::mUnk_00)->func_0200b888(mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
     }
     CActor::func_v2(b1);
     func_02064308();
     if ((mUnk_260 & 4) != 0) {
-        func_0200b2c0((CG2DCell *) &this->CG2DCell::mUnk_00);
+        ((CG2DCell *) &this->CG2DCell::mUnk_00)->func_0200b2c0();
     }
     v6 = mUnk_25c;
     switch (v6) {
@@ -318,7 +318,7 @@ void func_020643f0(struct Unk020643f0 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_2ac = a1;
-    v1 = func_02063570(&data_020c15a8, a1);
+    v1 = data_020c15a8.func_02063570(a1);
     a0->mUnk_1d4 = v1;
     v2 = a0->mUnk_260;
     if (v1 != 0) {
@@ -334,7 +334,7 @@ void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2) {
     if ((a0->mUnk_260 & 0x20) == 0) {
         return;
     }
-    func_0200b888((struct CG2DCell *) a0->mUnk_1d4, a0->mUnk_2a8, 0x1000, 0);
+    ((struct CG2DCell *) a0->mUnk_1d4)->func_0200b888(a0->mUnk_2a8, 0x1000, 0);
 }
 
 struct Unk020a20ec_24 {

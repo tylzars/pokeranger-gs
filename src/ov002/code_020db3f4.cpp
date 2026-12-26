@@ -119,7 +119,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
 
     v1 = (a1->mUnk_1f24 & 2) ? 0 : 1;
     if (v1 == 0 && a1->mUnk_1f18 != 0x16) {
-        func_ov002_021048f4(&mUnk_08);
+        mUnk_08.func_ov002_021048f4();
     }
     CFieldNormalStateBase::func_v4(a1);
     data_020b6468.mUnk_7ec = 0;

@@ -10,6 +10,7 @@ struct Unkov003_02126564 {
 };
 
 struct Unkov003_02126550 {
+    void func_ov003_0211671c();
     Unkov003_02126550() {}
 
     /* 000 */ s32 mUnk_00;

@@ -234,8 +234,8 @@ void CSkyScene::func_v7(s32 a1) {
     mUnk_10->func_v4();
 }
 
-void func_ov003_02100378(Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3) {
-    a0[a1].func_ov003_0210046c(a2, (Vec3 *) a3);
+void Unkov003_02122cd8::func_ov003_02100378(s32 a1, s32 a2, void *a3) {
+    this[a1].func_ov003_0210046c(a2, (Vec3 *) a3);
 }
 
 #pragma opt_propagation off

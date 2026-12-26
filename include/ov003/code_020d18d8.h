@@ -30,9 +30,6 @@ extern struct Unkov003_020f360cY *data_ov003_02122164;
 void func_ov003_020d18d8(struct Unkov003_020d18d8 *a0, s32 a1);
 void func_ov003_020d19c8(struct Unkov003_020d18d8 *a0);
 void func_ov003_020d1a68(s32 a0);
-void func_ov003_020d1ac4(struct Unkov003_0211e134 *a0);
-void func_ov003_020d1b64(struct Unkov003_0211e134 *a0);
-void func_ov003_020d1b94(struct Unkov003_0211e134 *a0);
 
 struct Unkov003_020d1a14;
 void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 *a1);
@@ -310,11 +307,23 @@ struct Unkov003_0211e228 {
     /* 1c9 */ u8 pad_1c9[0x3];
 };
 
+struct Unkov003_020dcb58A;
 struct Unkov003_020e45d8 {
     Unkov003_020e45d8();
     ~Unkov003_020e45d8();
     s32 func_ov003_020e4d58();
     s32 func_ov003_020e4d6c();
+    void func_ov003_020e4864(s32 a1);
+    void func_ov003_020e4948();
+    void func_ov003_020e4a34();
+    s32 func_ov003_020e4aec();
+    void func_ov003_020e4cf4(s32 a1);
+    s32 func_ov003_020e4db0();
+    s32 func_ov003_020e4e3c();
+    void func_ov003_020e4614(s32 a1, struct Unkov003_020dcb58A *a2);
+    void func_ov003_020e461c(s32 a1, s32 a2, s32 a3);
+    void func_ov003_020e472c();
+    void func_ov003_020e47c0();
     /* 000 */ CCapturePlayer *mUnk_00[4];
     /* 010 */ s32 mUnk_10;
     /* 014 */ s32 mUnk_14;
@@ -330,7 +339,6 @@ extern class CCaptureContext *data_ov003_0211e224;
 
 void func_ov003_020d29a0(s32 a0);
 s32 func_ov003_020d2ea8(s32 a0);
-void func_ov003_020d3250(CCaptureContext *a0, s32 a1);
 
 struct Unkov003_020fcd54;
 struct Unkov003_020e0ebcB;
@@ -596,10 +604,7 @@ extern struct Unkov003_0211e228 data_ov003_021222c0;
 
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
 void func_ov003_020d3724(void *a0, s32 a1);
-void func_ov003_020d37a4(CCaptureContext *a0, s32 a1, void *a2);
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
-s32 func_ov003_020d3a14(CCaptureContext *a0);
-s32 func_ov003_020d3ca4(CCaptureContext *a0);
 
 struct Unkov003_020d3254A {
     /* 0 */ u8 mUnk_00;
@@ -661,11 +666,8 @@ struct Unkov003_020d42f4Z {
     /* 2d */ u8 mUnk_2d;
 };
 
-s32 func_ov003_020d3f24(CCaptureContext *a0, struct Unkov003_020d1578B *a1);
-void func_ov003_020d3fd8(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
-s32 func_ov003_020d4110(CCaptureContext *a0);
 void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);
 s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0);
 void func_ov003_020d4230(s32 a0);

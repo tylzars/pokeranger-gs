@@ -86,6 +86,7 @@ struct Unkov003_020d52bc {
     /* 24 */ s32 mUnk_24;
 };
 
+struct Unkov003_020d1578B;
 class CCaptureContext {
 public:
     CCaptureContext()
@@ -147,6 +148,15 @@ public:
     s32 func_ov003_020d3d80(s32 a1);
     s32 func_ov003_020d2e58();
     s32 func_ov003_020d39bc();
+    void func_ov003_020d3250(s32 a1);
+    void func_ov003_020d37a4(s32 a1, void *a2);
+    s32 func_ov003_020d3a14();
+    s32 func_ov003_020d3c10(s32 a1);
+    s32 func_ov003_020d3ca4();
+    s32 func_ov003_020d3f24(struct Unkov003_020d1578B *a1);
+    void func_ov003_020d3fd8(s32 a1);
+    s32 func_ov003_020d4110();
+    void func_ov003_02117248();
 
     /* 004 */ u32 mUnk_04;
     /* 008 */ class CCaptureUpper *mUnk_08;

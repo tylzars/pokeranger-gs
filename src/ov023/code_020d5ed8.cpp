@@ -34,56 +34,56 @@ const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0,
 const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
 
 Unkov023_020d5ed8::Unkov023_020d5ed8() {
-    func_ov023_020d5f00(this);
+    func_ov023_020d5f00();
 }
 
 Unkov023_020d5ed8::~Unkov023_020d5ed8() {
-    func_ov023_020d5f94(this);
+    func_ov023_020d5f94();
 }
 
-void func_ov023_020d5f00(Unkov023_020d5ed8 *a0) {
-    MI_CpuFill8(a0, 0, 0x90);
-    MIi_CpuClear16(0, a0->mUnk_98, 0xc00);
-    a0->mUnk_c98 = 0;
-    a0->mUnk_94 = 0;
-    a0->mUnk_90 = 0;
-    a0->mUnk_c9c = 1;
+void Unkov023_020d5ed8::func_ov023_020d5f00() {
+    MI_CpuFill8(this, 0, 0x90);
+    MIi_CpuClear16(0, mUnk_98, 0xc00);
+    mUnk_c98 = 0;
+    mUnk_94 = 0;
+    mUnk_90 = 0;
+    mUnk_c9c = 1;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void func_ov023_020d5f58(Unkov023_020d5ed8 *a0) {
-    a0->mUnk_00[2].mUnk_1c = 0;
-    a0->mUnk_00[2].mUnk_18 = 0x3000;
-    a0->mUnk_00[2].mUnk_20 = 0;
-    a0->mUnk_00[2].mUnk_22 = 0x16c;
-    a0->mUnk_00[2].mUnk_14 = 1;
-    a0->mUnk_00[3].mUnk_1c = 0;
-    a0->mUnk_00[3].mUnk_18 = 0x3000;
-    a0->mUnk_00[3].mUnk_20 = 0;
-    a0->mUnk_00[3].mUnk_22 = 0x16c;
-    a0->mUnk_00[3].mUnk_14 = 1;
+void Unkov023_020d5ed8::func_ov023_020d5f58() {
+    mUnk_00[2].mUnk_1c = 0;
+    mUnk_00[2].mUnk_18 = 0x3000;
+    mUnk_00[2].mUnk_20 = 0;
+    mUnk_00[2].mUnk_22 = 0x16c;
+    mUnk_00[2].mUnk_14 = 1;
+    mUnk_00[3].mUnk_1c = 0;
+    mUnk_00[3].mUnk_18 = 0x3000;
+    mUnk_00[3].mUnk_20 = 0;
+    mUnk_00[3].mUnk_22 = 0x16c;
+    mUnk_00[3].mUnk_14 = 1;
 }
 
-void func_ov023_020d5f94(Unkov023_020d5ed8 *a0) {
+void Unkov023_020d5ed8::func_ov023_020d5f94() {
     MI_StopDma(2);
-    func_ov023_020d5fc8(a0);
+    func_ov023_020d5fc8();
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
 }
 
-void func_ov023_020d5fc8(Unkov023_020d5ed8 *a0) {}
+void Unkov023_020d5ed8::func_ov023_020d5fc8() {}
 
 static inline s32 func_ov023_020d5fcc_inline(long x, s32 sine, s32 amplitude) {
     return x + (s32) (((s64) sine * amplitude + 0x800) >> 12);
 }
 
-void func_ov023_020d5fcc(Unkov023_020d5ed8 *a0) {
+void Unkov023_020d5ed8::func_ov023_020d5fcc() {
     u16 angle;
     s32 line;
-    Unkov023_020d5ed8Wave *wave = &a0->mUnk_00[1];
+    Unkov023_020d5ed8Wave *wave = &mUnk_00[1];
     for (s32 i = 1; i < 4; i++, wave++) {
         if (wave->mUnk_10 != 1) {
             continue;
@@ -104,23 +104,23 @@ void func_ov023_020d5fcc(Unkov023_020d5ed8 *a0) {
         wave->mUnk_20 += wave->mUnk_22;
         s32 column = (i - 2) * 2;
         for (line = 0; line < 0xc0; line++) {
-            a0->mUnk_98[a0->mUnk_94][line][column] =
+            mUnk_98[mUnk_94][line][column] =
                 func_ov023_020d5fcc_inline(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
             angle += wave->mUnk_22;
         }
     }
-    a0->mUnk_94 ^= 1;
+    mUnk_94 ^= 1;
 }
 
-void func_ov023_020d60ec(Unkov023_020d5ed8 *a0) {
+void Unkov023_020d5ed8::func_ov023_020d60ec() {
     MI_StopDma(2);
-    reg_G2_BG1OFS = 0x1ff & (a0->mUnk_00[1].mUnk_00 >> 0xc);
-    reg_G2_BG2OFS = 0x1ff & (a0->mUnk_00[2].mUnk_00 >> 0xc);
-    reg_G2_BG3OFS = 0x1ff & (a0->mUnk_00[3].mUnk_00 >> 0xc);
-    if ((a0->mUnk_90 & 1) == 0) {
+    reg_G2_BG1OFS = 0x1ff & (mUnk_00[1].mUnk_00 >> 0xc);
+    reg_G2_BG2OFS = 0x1ff & (mUnk_00[2].mUnk_00 >> 0xc);
+    reg_G2_BG3OFS = 0x1ff & (mUnk_00[3].mUnk_00 >> 0xc);
+    if ((mUnk_90 & 1) == 0) {
         return;
     }
-    WaitAndStartDmaTransfer(2, (const void *) &a0->mUnk_98[a0->mUnk_94], (void *) 0x4000018, 8);
+    WaitAndStartDmaTransfer(2, (const void *) &mUnk_98[mUnk_94], (void *) 0x4000018, 8);
 }
 
 struct Unkov023_020d6160Z {
@@ -129,7 +129,7 @@ struct Unkov023_020d6160Z {
     /* 04 */ u16 mUnk_04;
 };
 
-void func_ov023_020d6160(Unkov023_020d5ed8 *a0, s32 a1, s32 a2, s32 a3) {
+void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov023_020d6160Z *v2;
     s32 v3;
@@ -143,28 +143,28 @@ void func_ov023_020d6160(Unkov023_020d5ed8 *a0, s32 a1, s32 a2, s32 a3) {
     DC_StoreAll();
     v2 = (Unkov023_020d6160Z *) b0.mUnk_20.mUnk_18;
     v1 = !v2->mUnk_04 ? 0 : 1;
-    v3 =
-        func_ov023_020d63d4((s32) a0, (Unkov023_020d63d4Y *) data_ov023_020d8884, (s32) v2->mUnk_00, (s32) v2->mUnk_02);
+    v3 = func_ov023_020d63d4((s32) this, (Unkov023_020d63d4Y *) data_ov023_020d8884, (s32) v2->mUnk_00,
+                             (s32) v2->mUnk_02);
     switch (a1) {
         case 1:
             *(vu16 *) 0x400000a =
-                (*(vu16 *) 0x400000a & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (a0->mUnk_c9c << 2) | 0x2000;
+                (*(vu16 *) 0x400000a & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (mUnk_c9c << 2) | 0x2000;
             break;
         case 2:
-            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (a0->mUnk_c9c << 2);
+            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (mUnk_c9c << 2);
             break;
         case 3:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (a0->mUnk_c9c << 2);
+            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (mUnk_c9c << 2);
             break;
         case 0x13:
             *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) |
-                                  (func_ov023_020d63d4((s32) a0, (Unkov023_020d63d4Y *) data_ov023_020d889c,
+                                  (func_ov023_020d63d4((s32) this, (Unkov023_020d63d4Y *) data_ov023_020d889c,
                                                        (s32) v2->mUnk_00, (s32) v2->mUnk_02)
                                    << 0xe) |
-                                  0x600 | (a0->mUnk_c9c << 2);
+                                  0x600 | (mUnk_c9c << 2);
             break;
     }
-    a0->mUnk_c9c = a0->mUnk_c9c + (func_0200d2f8(&b0.mUnk_04) + 0x3fff >> 0xe);
+    mUnk_c9c = mUnk_c9c + (b0.mUnk_04.func_0200d2f8() + 0x3fff >> 0xe);
     a1 &= 3;
     b0.mUnk_00 = a1 | (a3 << 2);
     b0.func_0200a910(0, 0, 0);
@@ -181,10 +181,10 @@ void func_ov023_020d6160(Unkov023_020d5ed8 *a0, s32 a1, s32 a2, s32 a3) {
     GX_SetVisiblePlane(t5);
 }
 
-void func_ov023_020d63bc(Unkov023_020d5ed8 *a0, s32 a1, s32 a2) {
+void Unkov023_020d5ed8::func_ov023_020d63bc(s32 a1, s32 a2) {
     Unkov023_020d5ed8Wave *v1;
 
-    v1 = &a0->mUnk_00[a1];
+    v1 = &mUnk_00[a1];
     v1->mUnk_08 = a2;
     v1->mUnk_10 = 1;
 }

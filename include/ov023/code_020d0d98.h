@@ -81,6 +81,7 @@ public:
     void func_ov023_020d0b34(s32 a1, s32 a2);
     void func_ov023_020d0ca8();
     s32 func_ov023_020d0f40(s32 a1);
+    void func_ov023_020d0d94();
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
     /* 0018 */ CWaterPlayer mUnk_18;

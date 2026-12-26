@@ -59,7 +59,7 @@ void CDoubleScreenContext::func_ov025_020d0588() {
     mUnk_f4.func_0200e4f0(0x40);
     v1 = mUnk_12c.mUnk_1c;
     v1->func_v3(0x80);
-    func_ov025_020d1ff0(&mUnk_40);
+    mUnk_40.func_ov025_020d1ff0();
     mUnk_18.mUnk_04 = -1;
     mUnk_12c.mUnk_0c = -1;
     mUnk_12c.mUnk_20 = -1;
@@ -74,7 +74,7 @@ void CDoubleScreenContext::func_ov025_020d05e4() {
     mUnk_f4.func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov025_020d1404((Unkov025_020d1404Z_2 *) mUnk_12c.mUnk_1c);
     func_ov025_020d253c((s32) &mUnk_150, (s32) (data_020bd51c.mUnk_00 + 0x69a));
-    func_ov025_020d257c(&mUnk_150);
+    mUnk_150.func_ov025_020d257c();
 }
 
 void CDoubleScreenContext::func_ov025_020d06a0() {
@@ -84,8 +84,8 @@ void CDoubleScreenContext::func_ov025_020d06a0() {
     v1 = mUnk_12c.mUnk_1c;
     v1->func_02012868();
     mUnk_f4.func_0200e588();
-    func_ov025_020d2570(&mUnk_150);
-    func_ov025_020d2028(&mUnk_40);
+    mUnk_150.func_ov025_020d2570();
+    mUnk_40.func_ov025_020d2028();
     v2 = 0;
     (*(s32 *) &data_ov025_020d2b00) = v2;
     if (mUnk_3d8 > 0) {
@@ -102,7 +102,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     s32 v2;
     s32 v1;
 
-    if (func_ov025_020d25f8(&mUnk_150) == 2) {
+    if (mUnk_150.func_ov025_020d25f8() == 2) {
         v1 = mUnk_12c.mUnk_10;
         v2 = mUnk_12c.mUnk_0c;
         if (v1 < 0) {
@@ -114,7 +114,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     }
     v3 = mUnk_12c.mUnk_1c;
     v3->func_v6(a1);
-    func_ov025_020d2060(&mUnk_40);
+    mUnk_40.func_ov025_020d2060();
     mUnk_18.func_ov025_020d0900(a1);
 }
 
@@ -150,5 +150,5 @@ void func_ov025_020d07c4(void) {
 }
 
 void CDoubleScreenContext::func_v0() {
-    func_ov025_020d2168(&mUnk_40);
+    mUnk_40.func_ov025_020d2168();
 }

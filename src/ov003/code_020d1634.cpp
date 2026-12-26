@@ -49,7 +49,7 @@ s32 func_ov003_020d1670(s32 a0) {
     s32 v1;
     Unk02012f04_2 b0;
 
-    func_02012f04(&b0, &data_ov003_02122174);
+    b0.func_02012f04(&data_ov003_02122174);
     v1 = 0;
     v2 = (struct Unkov003_020d1670Z *) (void *) func_02012f54(&b0);
     if (v2) {

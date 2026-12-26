@@ -438,6 +438,11 @@ public:
     s32 func_020448dc(s32 a1);
     void func_02044990(s8 *a1);
     s32 func_020449d8();
+    void func_02043cd8();
+    void func_02043d38();
+    void func_02043db4();
+    void func_02043e30();
+    s32 func_02044694();
 
     /* 004 */ u8 pad_004[0x8];
     /* 00c */ s32 mUnk_0c[4];

@@ -129,7 +129,7 @@ void CSignMemoScene::func_v16() {
 }
 
 void CSignMemoScene::func_v4() {
-    func_ov030_020d06dc(mUnk_14);
+    mUnk_14->func_ov030_020d06dc();
 }
 
 void CSignMemoScene::func_v7(s32 a1) {

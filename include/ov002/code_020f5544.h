@@ -54,5 +54,3 @@ public:
     /* 934 */ struct Unk020031ac mUnk_934;
     /* 93c */ s32 mUnk_93c;
 };
-
-s32 func_ov002_020f5544(CActor *a0);

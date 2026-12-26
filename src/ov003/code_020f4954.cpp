@@ -140,7 +140,7 @@ void func_ov003_020f4a14(CCapturePokemon *a0, Unkov003_020f4a14 *a1) {
             if ((a1->mUnk_07 & 1) != 0) {
                 sp0.mUnk_03 = a1->mUnk_09;
             }
-            func_ov003_020f2690((Unkov003_020f2690Y *) a0, v4, 1, (Unkov003_020f2690X *) &sp0);
+            ((Unkov003_020f2690Y *) a0)->func_ov003_020f2690(v4, 1, (Unkov003_020f2690X *) &sp0);
         }
     }
     if (!func_ov003_020d1634()) {
@@ -229,7 +229,7 @@ static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l,
     return FALSE;
 }
 
-s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5) {
+s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     Unk020031ac *v2;
     Unkov003_020f26f4B *v3;
@@ -263,7 +263,7 @@ s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2
     s32 v31;
 
     v1 = a4 * a3;
-    v2 = a0;
+    v2 = this;
     v3 = a2;
     v4 = a2->mUnk_47;
     if (a5 != 0) {
@@ -304,4 +304,3 @@ s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2
     }
     return 0;
 }
-

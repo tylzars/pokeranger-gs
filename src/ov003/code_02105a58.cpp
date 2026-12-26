@@ -296,7 +296,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             mUnk_04 = 1;
         case 1:
             v1 = a1->mUnk_23b0;
-            if (func_ov003_020d3a14(v1) != 0 && v1->mUnk_04 < 0x57e40) {
+            if (v1->func_ov003_020d3a14() != 0 && v1->mUnk_04 < 0x57e40) {
                 v1->mUnk_04++;
             }
             func_ov003_021065f4(a1);
@@ -319,7 +319,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
-            func_ov003_020e2fa4((CCapturePlayer *) func_ov003_02105c30_inline());
+            ((CCapturePlayer *) func_ov003_02105c30_inline())->func_ov003_020e2fa4();
             data_020b617c.func_020219b4(0x57);
             data_020b617c.func_02021b1c(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;
@@ -437,7 +437,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
         v5->mUnk_388.mUnk_1d4 &= ~8;
         v5->mUnk_388.func_ov003_021178d4();
         void *v4 = *(void **) func_ov003_020d0fc4();
-        func_ov003_02116a60((CSkyCapturePlayer *) v4);
+        ((CSkyCapturePlayer *) v4)->func_ov003_02116a60();
         func_ov003_020dfa94((CCapturePlayer *) v4);
     }
 }
@@ -557,7 +557,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         v4->mUnk_4000 = 0;
     }
     v5 = func_ov003_020d0b9c();
-    func_02012f04(&sp14, v5);
+    sp14.func_02012f04(v5);
     v6 = 0;
     v7 = (Unkov003_02106360S *) func_02012f54(&sp14);
     while (v7) {
@@ -598,8 +598,8 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         }
     }
     v28 = (CCaptureUpperNormalScreen *) ((Unkov003_02106360Y *) a1)->mUnk_e00;
-    func_ov003_020d6958(v28);
-    func_ov003_020d6b74(v28);
+    v28->func_ov003_020d6958();
+    v28->func_ov003_020d6b74();
 }
 
 void CSkyCaptureState::func_ov003_021065f4(class CSkyContext *a1) {

@@ -12,5 +12,3 @@ struct Unk0202e3fc;
 class CEnvEffectBase;
 struct Unk0202ed8c;
 s32 func_0202e204(struct Unk0202e22cY **a0, struct Unk0202e22cY **a1);
-s32 func_0202e4d0(CEnvEffectBase *a0, struct Unk0202e3fc *a1);
-s32 func_0202e6f0(CEnvEffectBase *a0, struct Unk0202ed8c *a1, s32 a2);

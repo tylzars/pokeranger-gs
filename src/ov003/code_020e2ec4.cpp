@@ -306,7 +306,7 @@ void CCapturePlayer::func_v14(Unkov003_020e2ec4U *a1) {
     if (v7 > func_v4()) {
         v7 = func_v4();
     }
-    func_ov003_020df8bc(this, v7 & 0xff);
+    func_ov003_020df8bc(v7 & 0xff);
 }
 
 void CCapturePlayer::func_ov003_020e2f94(s32 a1) {
@@ -320,7 +320,7 @@ struct Unk0205f3c4_3 {
     /* 08 */ u8 pad_08[0x24];
 };
 
-void func_ov003_020e2fa4(CCapturePlayer *a0) {
+void CCapturePlayer::func_ov003_020e2fa4() {
     s32 v2;
     struct Unk0205f3c4_3 *v3;
     struct Unk0205f3c4_3 *v4;
@@ -332,20 +332,20 @@ void func_ov003_020e2fa4(CCapturePlayer *a0) {
     u32 v11;
     s32 v12;
 
-    s32 v1 = a0->mUnk_08;
+    s32 v1 = mUnk_08;
     if (v1 == 0x63) {
-        a0->mUnk_10c = 0x63;
-        a0->mUnk_100 = 0;
-        a0->mUnk_104 = 1;
-        a0->mUnk_108 = 0;
-        a0->mUnk_10a = 0;
-        a0->mUnk_f8 = 0;
-        a0->mUnk_11c = 0x1000;
+        mUnk_10c = 0x63;
+        mUnk_100 = 0;
+        mUnk_104 = 1;
+        mUnk_108 = 0;
+        mUnk_10a = 0;
+        mUnk_f8 = 0;
+        mUnk_11c = 0x1000;
         return;
     }
-    v2 = a0->mUnk_ec + a0->mUnk_04;
+    v2 = mUnk_ec + mUnk_04;
     v3 = (Unk0205f3c4_3 *) (data_020bd41c.func_0205f3c4(v1));
-    a0->mUnk_130 = a0->func_v4() - v3->mUnk_04;
+    mUnk_130 = func_v4() - v3->mUnk_04;
     v4 = (Unk0205f3c4_3 *) (data_020bd41c.func_0205f3c4(v1));
     v5 = v4->mUnk_00;
     v6 = 0;
@@ -361,31 +361,31 @@ void func_ov003_020e2fa4(CCapturePlayer *a0) {
         }
         v5 = v4->mUnk_00;
     }
-    a0->mUnk_fc = a0->mUnk_ec;
-    a0->mUnk_10c = v1;
-    a0->mUnk_100 = v2;
-    a0->mUnk_104 = v5;
-    a0->mUnk_108 = v4->mUnk_06 - v3->mUnk_06;
-    a0->mUnk_10a = v4->mUnk_04 - v3->mUnk_04;
-    a0->mUnk_f8 = v6;
-    a0->mUnk_10e = 0;
-    a0->mUnk_110 = 0;
-    a0->mUnk_114 = v3->mUnk_00;
-    a0->mUnk_118 = 0;
-    a0->mUnk_11a = 0;
-    a0->mUnk_120 = a0->mUnk_04 * 0x1000;
-    a0->mUnk_124 = 0;
-    v7 = a0->mUnk_120;
-    v8 = a0->mUnk_114 * 0x1000;
-    a0->mUnk_11c = (s32) ((((s64) v7 * 0x1000) / (s64) v8));
-    v9 = a0->mUnk_114 * 0x1000;
-    a0->mUnk_128 = (s32) ((((s64) v9 << 0xc) / 0x20000));
-    v11 = a0->mUnk_114 - a0->mUnk_04;
-    v12 = a0->mUnk_ec >= v11 ? a0->mUnk_ec - v11 : -1;
-    a0->mUnk_12c = v12;
-    a0->mUnk_04 = a0->mUnk_100;
-    a0->mUnk_f0 = 0;
-    a0->mUnk_f4 = 0;
+    mUnk_fc = mUnk_ec;
+    mUnk_10c = v1;
+    mUnk_100 = v2;
+    mUnk_104 = v5;
+    mUnk_108 = v4->mUnk_06 - v3->mUnk_06;
+    mUnk_10a = v4->mUnk_04 - v3->mUnk_04;
+    mUnk_f8 = v6;
+    mUnk_10e = 0;
+    mUnk_110 = 0;
+    mUnk_114 = v3->mUnk_00;
+    mUnk_118 = 0;
+    mUnk_11a = 0;
+    mUnk_120 = mUnk_04 * 0x1000;
+    mUnk_124 = 0;
+    v7 = mUnk_120;
+    v8 = mUnk_114 * 0x1000;
+    mUnk_11c = (s32) ((((s64) v7 * 0x1000) / (s64) v8));
+    v9 = mUnk_114 * 0x1000;
+    mUnk_128 = (s32) ((((s64) v9 << 0xc) / 0x20000));
+    v11 = mUnk_114 - mUnk_04;
+    v12 = mUnk_ec >= v11 ? mUnk_ec - v11 : -1;
+    mUnk_12c = v12;
+    mUnk_04 = mUnk_100;
+    mUnk_f0 = 0;
+    mUnk_f4 = 0;
 }
 
 struct Unkov003_020df8bc_4 {
@@ -445,7 +445,7 @@ void func_ov003_020e3164(Unkov003_020df8bc_4 *a0) {
         v2 = a0->mUnk_44bc;
         v2->mUnk_1000.mUnk_638 = v3;
         ((UnkStruct_0205aec4 *) &v2->mUnk_1c44)->func_0205b2d0((s32) v3, (s32) 1);
-        func_ov003_020df8bc((CCapturePlayer *) a0, (s32) (((CCapturePlayer *) a0)->func_v4()));
+        ((CCapturePlayer *) a0)->func_ov003_020df8bc((s32) (((CCapturePlayer *) a0)->func_v4()));
     }
     a0->mUnk_10e = (a0->mUnk_f8 != 0) & 0xff;
     a0->mUnk_110 = a0->mUnk_fc;
@@ -510,7 +510,7 @@ s32 func_ov003_020e3298(struct Unkov003_020df8bc_4 *a0) {
             v12 = a0->mUnk_44bc;
             v12->mUnk_1000.mUnk_638 = v11;
             ((UnkStruct_0205aec4 *) &v12->mUnk_1c44)->func_0205b2d0((s32) v11, (s32) v2);
-            func_ov003_020df8bc((CCapturePlayer *) a0, (s32) (((CCapturePlayer *) a0)->func_v4()));
+            ((CCapturePlayer *) a0)->func_ov003_020df8bc((s32) (((CCapturePlayer *) a0)->func_v4()));
             a0->mUnk_10e = a0->mUnk_10e + 1;
             a0->mUnk_114 = v10->mUnk_00;
             a0->mUnk_118 = a0->mUnk_118 + (u16) (v10->mUnk_06 - v3->mUnk_06);

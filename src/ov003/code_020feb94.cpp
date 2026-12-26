@@ -183,7 +183,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
     struct Unkov003_020f4954 *v5;
 
     func_ov003_020d2320();
-    func_ov003_020e461c(data_ov003_0211e230, (s32) a1->mUnk_00, (s32) a2, (s32) this);
+    data_ov003_0211e230->func_ov003_020e461c((s32) a1->mUnk_00, (s32) a2, (s32) this);
     for (v1 = 0; v1 < 4; v1++) {
         func_ov003_020d3724(this, v1);
     }
@@ -191,7 +191,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
     v3 = 0;
     for (; v3 < a1->mUnk_1c; v3++) {
         v5 = (struct Unkov003_020f4954 *) new CCommuCapturePokemonNormalState;
-        func_ov003_020d37a4(this, (s32) v2, v5);
+        func_ov003_020d37a4((s32) v2, v5);
         v2++;
     }
     mUnk_214 = 1;
@@ -311,7 +311,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         }
     }
     if (mUnk_2b != 0) {
-        func_ov003_020d3250(this, a1);
+        func_ov003_020d3250(a1);
         func_ov003_020d2a64(a1);
         if (mUnk_22c < func_ov003_020fefb4_inline(this)->func_020441a8()) {
             data_020bd31c->func_0205a9d8();
@@ -517,8 +517,7 @@ void CCommuCaptureContext::func_v10() {
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
-        func_ov003_020e4614(data_ov003_0211e230, v2,
-                            (Unkov003_020dcb58A *) new CCommuCapturePlayer);
+        data_ov003_0211e230->func_ov003_020e4614(v2, (Unkov003_020dcb58A *) new CCommuCapturePlayer);
     }
     mUnk_4f = 1;
     data_ov003_0211e224 = (this);

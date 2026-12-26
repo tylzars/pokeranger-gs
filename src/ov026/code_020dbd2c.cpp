@@ -161,7 +161,7 @@ void CMultiPlayQuestSelectLeaderScene::func_ov026_020dc144() {
     do {
         v3 = 0;
         if (v1 == 0x18) {
-            func_020629b8(&data_020bd52c);
+            data_020bd52c.func_020629b8();
             v3 = *flag == 1;
         } else if (gd32c->func_0205e1b0(v1) != 0) {
             v3 = 1;

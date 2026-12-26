@@ -128,7 +128,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     func_0200b0dc(this, 0x254b);
     func_0200b0dc(&mUnk_00.mUnk_1c, 0x254c);
     DC_StoreAll();
-    func_0200ac1c((UnkStruct_0200ab40 *) this, 0, 0, 0x4000, 0);
+    ((UnkStruct_0200ab40 *) this)->func_0200ac1c(0, 0, 0x4000, 0);
     v1 = (Unkov003_020f8eacS **) data_020b99f8;
     v2 = ((UnkStruct_020422a4 *) v1)->vfunc_74();
     v3 = 7;
@@ -136,7 +136,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     v5 = 0xe0;
     for (; v3 >= 0; v3--) {
         if (v3 != v2 && v3 != v2 + 4) {
-            func_0200aca8((UnkStruct_0200ab40 *) this, 0, v5, v4, 0x20);
+            ((UnkStruct_0200ab40 *) this)->func_0200aca8(0, v5, v4, 0x20);
             v4 -= 0x20;
         }
         v5 -= 0x20;
@@ -144,9 +144,9 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     func_0200abe0(this);
     func_0200abec((s32) this);
     for (v7 = 0; v7 < 3; v7++) {
-        func_0200b29c(&mUnk_78[v7]);
+        mUnk_78[v7].func_0200b29c();
         mUnk_78[v7].mUnk_00 = (UnkStruct_0200ab40 *) this;
-        func_0200b874(&mUnk_78[v7], 0);
+        mUnk_78[v7].func_0200b874(0);
     }
     v10 = &mUnk_210;
     v10->func_v2(3);

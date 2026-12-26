@@ -33,6 +33,7 @@ public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v35();
+    void func_ov002_0210ba14(s32 a1);
 
     /* 890 */ s32 mUnk_890;
     /* 894 */ Unk020031ac mUnk_894;
@@ -55,7 +56,6 @@ struct Unkov002_0210b774 {
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1);
-void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1);
 
 struct Unkov002_0210b5bc {
     /* 000 */ void *mUnk_00;

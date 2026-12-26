@@ -92,7 +92,7 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
     GXS_SetVisiblePlane(0x2);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
-    func_ov028_020d2924(param_1, 1, 0, 1);
+    param_1->func_ov028_020d2924(1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
     data_020b61b0.func_020224f0(0, 0x1e, v1);
     data_020b61b0.func_020224f0(1, 0x1e, v1);
@@ -207,7 +207,7 @@ void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 9;
                 return;
             }
-            func_ov028_020d5ac4(&a1->mUnk_168);
+            a1->mUnk_168.func_ov028_020d5ac4();
             a1->mUnk_1c4 = 2;
             break;
     }

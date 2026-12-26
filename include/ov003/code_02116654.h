@@ -25,6 +25,8 @@ public:
     virtual void func_v10();
     void func_ov003_02117324();
     void func_ov003_021173fc();
+    void func_ov003_02117150();
+    void func_ov003_02117388(s32 a1, s32 a2);
 
     /* 204 */ s32 mUnk_204;
     /* 208 */ struct UnkS32x3 mUnk_208[32];
@@ -57,8 +59,6 @@ struct Unkov003_0210beb8 {
 struct Unkov003_0210bec8;
 extern struct Unkov003_0210bec8 data_ov003_02126308;
 
-void func_ov003_0211671c(struct Unkov003_02126550 *a0);
-void func_ov003_02116a60(CSkyCapturePlayer *a0);
 void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
 
 extern struct UnkS32x3 data_ov003_0211da34[2];

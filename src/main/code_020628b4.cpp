@@ -88,7 +88,7 @@ void Unk020628b4::func_02062904() {
     }
     v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
     mUnk_4004 = (struct Unk02004360 *) v2;
-    func_020629b8(this);
+    func_020629b8();
 }
 
 void Unk020628b4::func_0206297c() {
@@ -102,8 +102,8 @@ void Unk020628b4::func_0206297c() {
     mUnk_4004 = 0;
 }
 
-void func_020629b8(struct Unk020628b4 *a0) {
-    a0->mUnk_4000 = 0;
+void Unk020628b4::func_020629b8() {
+    mUnk_4000 = 0;
 }
 
 s32 Unk020628b4::func_020629c8(s32 a1) {
@@ -146,10 +146,10 @@ s32 Unk020628b4::func_02062a58(s32 a1) {
             v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
-                    func_020629b8(this);
+                    func_020629b8();
                     return 1;
                 }
-                func_020629b8(this);
+                func_020629b8();
                 v3 = v2 & ~0x80;
                 switch (v3) {
                     case 0:
@@ -180,10 +180,10 @@ s32 Unk020628b4::func_02062b04(s32 a1) {
             v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
-                    func_020629b8(this);
+                    func_020629b8();
                     return 1;
                 }
-                func_020629b8(this);
+                func_020629b8();
                 return -1;
             }
             break;
@@ -206,10 +206,10 @@ s32 Unk020628b4::func_02062b88(s32 a1) {
             v2 = func_0200472c((struct Unk02004304 *) mUnk_4004);
             if (v2 != 0) {
                 if ((v2 & 0x80) == 0) {
-                    func_020629b8(this);
+                    func_020629b8();
                     return 1;
                 }
-                func_020629b8(this);
+                func_020629b8();
                 v3 = v2 & ~0x80;
                 switch (v3) {
                     case 0:
@@ -264,7 +264,7 @@ s32 Unk020628b4::func_02062d28(void **a1) {
         *a1 = 0;
     }
     MI_CpuFill8((&data_020bd52c), 0, 0x4000);
-    func_020629b8(this);
+    func_020629b8();
     s32 v1;
     do {
         v1 = func_02062a58(6);

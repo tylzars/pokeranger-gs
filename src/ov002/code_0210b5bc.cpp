@@ -232,7 +232,7 @@ void CCommuPlayer::func_ov002_0210ba04() {
     mUnk_1248.mUnk_0c = 0;
 }
 
-void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {
+void CCommuPlayer::func_ov002_0210ba14(s32 a1) {
     s32 v1;
 
     switch (a1) {
@@ -252,7 +252,7 @@ void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {
             v1 = 8;
             break;
     }
-    a0->mUnk_1248.func_v7(v1, 0);
+    mUnk_1248.func_v7(v1, 0);
 }
 
 void CCommuPlayer::func_v35() {

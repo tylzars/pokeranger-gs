@@ -115,12 +115,12 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
         case 1:
             if (a1->mUnk_df4.mUnk_10 == 0) {
                 data_020bd31c->func_0205a3a4(2);
-                func_0200ac1c(&mUnk_18, 0, 0, 0x20, 0);
-                func_0200aca8(&mUnk_18, 0, 0, 0, 0x20);
+                mUnk_18.func_0200ac1c(0, 0, 0x20, 0);
+                mUnk_18.func_0200aca8(0, 0, 0, 0x20);
                 func_0200abe0(&mUnk_18);
                 func_0200abec((s32) &mUnk_18);
                 mUnk_90->mUnk_00 = &mUnk_18;
-                func_0200b888(mUnk_90, 0, 0x1000, 0);
+                mUnk_90->func_0200b888(0, 0x1000, 0);
                 mUnk_04 = data_020aa770.func_0200910c(0x10000e9);
                 data_020b617c.func_0202208c(0x15a);
                 this->func_ov003_02109744_inline(2);
@@ -191,7 +191,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
         data_020b617c.func_02021b1c(0x57, 0);
     }
     mUnk_10 = func_ov003_020d41dc((Unkov003_020d41c8Z *) a1->mUnk_23b0);
-    func_0200b2c0(mUnk_90);
+    mUnk_90->func_0200b2c0();
     mUnk_94->func_v9(0);
     return 0;
 }
@@ -199,7 +199,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, s32
 void CSkyCaptureAddBrowserState::func_v5(CSkyContext *a1) {
     CG2DCell *v2;
 
-    func_02006d98(mUnk_94);
+    mUnk_94->func_02006d98();
     if (mUnk_94 != NULL) {
         delete mUnk_94;
         mUnk_94 = NULL;
@@ -238,7 +238,7 @@ void CSkyCaptureAddBrowserState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c(mUnk_90, reg_GX_DISPCNT & 0x300010, pD, &sp0);
+    mUnk_90->func_0200b95c(reg_GX_DISPCNT & 0x300010, pD, &sp0);
     v1 = mUnk_94;
     v1->func_v10(0);
 }

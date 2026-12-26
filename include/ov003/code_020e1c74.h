@@ -40,10 +40,6 @@ struct Unkov003_020e27c0Z {
 };
 
 s32 func_ov003_020e20b8(void);
-void func_ov003_020e23b8(CCapturePlayer *a0);
-s32 func_ov003_020e23f4(CCapturePlayer *a0, s32 a1);
-s32 func_ov003_020e25d4(CCapturePlayer *a0);
-s32 func_ov003_020e26e8(CCapturePlayer *a0, s32 a1);
-void func_ov003_020e2784(CCapturePlayer *a0);
+void func_ov003_020e23b8(struct Unkov003_020e23b8Y *a0);
+s32 func_ov003_020e26e8(struct Unkov003_020e26e8Z *a0, s32 a1);
 s32 func_ov003_020e27c0(struct Unkov003_020e27c0Z *a0, u16 *a1);
-s32 func_ov003_020e27f8(CCapturePlayer *a0, s32 a1);

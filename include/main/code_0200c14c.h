@@ -96,7 +96,6 @@ struct Unkov002_02113460U {
 
 extern s32 data_020ab224;
 
-s32 func_0200c1f8(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3);
 void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
 void func_0200c6a4(struct Unk0200c6a8 *a0);
 void func_0200c6a8(struct Unk0200c6a8 *a0);

@@ -80,8 +80,8 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
         }
         if (v5 != 0) {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200af00(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
-                               (struct Unk0200b4c0Y *) &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
+            v4 = mUnk_00->func_0200af00(a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
+                                        (struct Unk0200b4c0Y *) &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
             v14 = &((struct Unk0200b4c0B *) a2)[a6];
             v14->mUnk_06 = v1.mUnk_00.mUnk_00[0] >> 4;
             v14->mUnk_0e = v1.mUnk_00.mUnk_00[1] >> 4;
@@ -89,8 +89,8 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
             v14->mUnk_1e = v1.mUnk_00.mUnk_00[3] >> 4;
         } else {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200ad34(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
-                               mUnk_7c, mUnk_80, mUnk_84);
+            v4 = mUnk_00->func_0200ad34(a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
+                                        mUnk_7c, mUnk_80, mUnk_84);
         }
         mUnk_6b = v5 != 0;
         mUnk_6a = v4;
@@ -140,34 +140,34 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
     return v4;
 }
 
-s32 func_0200b874(struct CG2DCell *a0, s32 a1) {
-    a0->mUnk_04 = 1;
-    a0->mUnk_08 = a1;
+s32 CG2DCell::func_0200b874(s32 a1) {
+    mUnk_04 = 1;
+    mUnk_08 = a1;
     return 1;
 }
 
-s32 func_0200b888(struct CG2DCell *a0, s32 a1, s32 a2, s32 a3) {
+s32 CG2DCell::func_0200b888(s32 a1, s32 a2, s32 a3) {
     struct UnkStruct_0200ab40 *v1;
 
-    a0->mUnk_04 = 2;
-    a0->mUnk_08 = a1;
-    v1 = a0->mUnk_00;
-    NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &a0->mUnk_10,
+    mUnk_04 = 2;
+    mUnk_08 = a1;
+    v1 = mUnk_00;
+    NNS_G2dInitCellAnimation((struct NNSG2dCellAnimation *) &mUnk_10,
                              (NNSG2dAnimSequenceData *) NNS_G2dGetAnimSequenceByIdx(v1->mUnk_54.mUnk_18, (u16) a1),
                              v1->mUnk_38.mUnk_18);
     if (a2 >= 0) {
-        a0->mUnk_18 = 0;
-        a0->mUnk_6c = a2;
+        mUnk_18 = 0;
+        mUnk_6c = a2;
     } else {
-        a0->mUnk_18 = 1;
-        a0->mUnk_6c = -a2;
+        mUnk_18 = 1;
+        mUnk_6c = -a2;
     }
-    a0->mUnk_28 = a3;
+    mUnk_28 = a3;
     return 1;
 }
 
-s32 func_0200b8f8(struct CG2DCell *a0) {
-    a0->mUnk_04 = 0;
+s32 CG2DCell::func_0200b8f8() {
+    mUnk_04 = 0;
     return 1;
 }
 
@@ -183,19 +183,19 @@ s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3) {
     v1 = ((CG2DCell *) a0)
              ->func_0200b300(a1, (struct Unk0200b300X *) a2, a2->mUnk_400, 0x80 - a2->mUnk_410,
                              (struct UnkS32x2 *) a3);
-    func_0200ba70(a2, v1);
+    a2->func_0200ba70(v1);
     return v1;
 }
 
-s32 func_0200b95c(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, void *a3) {
+s32 CG2DCell::func_0200b95c(s32 a1, struct Unk0200b91c *a2, void *a3) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct UnkS32x2 *) a3, a2->mUnk_404);
-    func_0200ba70(a2, v1);
-    v2 = a0->mUnk_6b;
+    v1 = func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct UnkS32x2 *) a3, a2->mUnk_404);
+    a2->func_0200ba70(v1);
+    v2 = mUnk_6b;
     if (v2 != 0) {
-        func_0200ba8c(a2, v2);
+        a2->func_0200ba8c(v2);
     }
     return v1;
 }
@@ -203,69 +203,69 @@ s32 func_0200b95c(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, void *a3)
 Unk0200b91c::Unk0200b91c() {
     mUnk_410 = 0;
     mUnk_414 = 0;
-    func_0200ba24(this, 1);
+    func_0200ba24(1);
 }
 
 Unk0200b91c::~Unk0200b91c() {
-    func_0200ba24(this, 1);
+    func_0200ba24(1);
 }
 
-void func_0200b9f8(struct Unk0200b91c *a0, s32 a1) {
-    a0->mUnk_408 = a1;
-    func_0200ba08(a0);
+void Unk0200b91c::func_0200b9f8(s32 a1) {
+    mUnk_408 = a1;
+    func_0200ba08();
 }
 
-void func_0200ba08(struct Unk0200b91c *a0) {
-    a0->mUnk_410 = 0;
-    a0->mUnk_414 = 0;
-    func_0200ba24(a0, 1);
+void Unk0200b91c::func_0200ba08() {
+    mUnk_410 = 0;
+    mUnk_414 = 0;
+    func_0200ba24(1);
 }
 
-void func_0200ba24(struct Unk0200b91c *a0, s32 a1) {
+void Unk0200b91c::func_0200ba24(s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
     v1 = 0x80;
     if (a1 == 0) {
-        v1 -= a0->mUnk_410;
+        v1 -= mUnk_410;
     }
     v2 = 0;
     if (v1 > 0) {
         do {
-            *(u16 *) ((u8 *) a0 + (v2 * 0x8)) = 0x200;
+            *(u16 *) ((u8 *) this + (v2 * 0x8)) = 0x200;
             v2++;
         } while (v2 < v1);
     }
-    a0->mUnk_400 = 0;
-    a0->mUnk_404 = 0;
-    a0->mUnk_40c = 1;
+    mUnk_400 = 0;
+    mUnk_404 = 0;
+    mUnk_40c = 1;
 }
 
-s32 func_0200ba70(struct Unk0200b91c *a0, s32 a1) {
-    a0->mUnk_400 = a0->mUnk_400 + a1;
-    a0->mUnk_40c = 1;
-    return a0->mUnk_400;
+s32 Unk0200b91c::func_0200ba70(s32 a1) {
+    mUnk_400 = mUnk_400 + a1;
+    mUnk_40c = 1;
+    return mUnk_400;
 }
 
-s32 func_0200ba8c(struct Unk0200b91c *a0, s32 a1) {
-    a0->mUnk_404 = a0->mUnk_404 + a1;
-    a0->mUnk_40c = 1;
-    return a0->mUnk_404;
+s32 Unk0200b91c::func_0200ba8c(s32 a1) {
+    mUnk_404 = mUnk_404 + a1;
+    mUnk_40c = 1;
+    return mUnk_404;
 }
 
-void func_0200baa8(struct Unk0200b91c *a0) {
-    if (a0->mUnk_40c == 0) {
+void Unk0200b91c::func_0200baa8() {
+    if (mUnk_40c == 0) {
         return;
     }
-    func_020098a0(a0->mUnk_408, a0, 0, 0x400);
-    a0->mUnk_40c = 0;
+    func_020098a0(mUnk_408, this, 0, 0x400);
+    mUnk_40c = 0;
 }
 
-void func_0200badc(struct Unk0200b91c *a0) {
-    if (a0->mUnk_40c == 0) {
+void Unk0200b91c::func_0200badc() {
+    if (mUnk_40c == 0) {
         return;
     }
-    DC_StoreRange(a0, 0x400);
+    DC_StoreRange(this, 0x400);
 }
 
 s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3) {
@@ -278,9 +278,9 @@ s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void func_0200bb40(struct Unk0200b91c *a0) {
-    a0->mUnk_410 = 0;
-    a0->mUnk_414 = 0;
+void Unk0200b91c::func_0200bb40() {
+    mUnk_410 = 0;
+    mUnk_414 = 0;
 }
 
 struct Unk0200b91c data_020aa7d4[2];
@@ -464,45 +464,48 @@ void Unk020ab014::func_0200bf90(s32 a1) {
     func_0200c6c0(&mUnk_0c, a1);
 }
 
-void func_0200bfb4(struct Unk020ab014 *a0) {
-    a0->mUnk_08 = 0;
-    if (a0->mUnk_04 != 0) {
-        delete[] a0->mUnk_04;
-        a0->mUnk_04 = 0;
+void Unk020ab014::func_0200bfb4() {
+    void *v1;
+
+    mUnk_08 = 0;
+    v1 = mUnk_04;
+    if (v1 != 0) {
+        operator delete[](v1);
+        mUnk_04 = 0;
     }
-    a0->mUnk_00 = 0;
+    mUnk_00 = 0;
     data_020ab004 = 0;
 }
 
-struct Unk0200bff4Z *func_0200bff4(struct Unk020ab014 *a0, struct Unk0200bbbcY *a1, s32 a2, s32 a3) {
+struct Unk0200bff4Z *Unk020ab014::func_0200bff4(struct Unk0200bbbcY *a1, s32 a2, s32 a3) {
     struct Unk0200bff4Z *v1;
     struct Unk0200bff4Z *v2;
     void *p;
 
     v1 = 0;
-    if (a1 != 0 && (p = (void *) func_0200c1f8(a0, (s32) a1, a2, a3))) {
+    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
         v2 = (struct Unk0200bff4Z *) new (p) CTexture;
         v1 = v2;
         func_0200bbbc((struct Unk0200bbbcZ *) v2, a1, a2);
         if (a3 != 0) {
-            a0->func_0200c4c4((s32) v2, 0, 0, 0);
+            func_0200c4c4((s32) v2, 0, 0, 0);
         }
     }
     return v1;
 }
 
-struct Unk0200c0a4Z *func_0200c0a4(struct Unk020ab014 *a0, struct Unk0200bb78Y *a1, s32 a2, s32 a3) {
+struct Unk0200c0a4Z *Unk020ab014::func_0200c0a4(struct Unk0200bb78Y *a1, s32 a2, s32 a3) {
     struct Unk0200c0a4Z *v1;
     struct Unk0200c0a4Z *v2;
     void *p;
 
     v1 = 0;
-    if (a1 != 0 && (p = (void *) func_0200c1f8(a0, (s32) a1, a2, a3))) {
+    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
         v2 = (struct Unk0200c0a4Z *) new (p) CTexture1D;
         v1 = v2;
         func_0200bd90(v2, a1, a2);
         if (a3 != 0) {
-            a0->func_0200c4c4((s32) v2, 0, 0, 0);
+            func_0200c4c4((s32) v2, 0, 0, 0);
         }
     }
     return v1;

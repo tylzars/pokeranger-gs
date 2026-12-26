@@ -89,7 +89,7 @@ void CDemoSkyState::func_v0(CDemoContext *param_1) {
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00 = 0x80000;
     a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 = 0x60000;
-    func_ov028_020d5a64(&a1->mUnk_168);
+    a1->mUnk_168.func_ov028_020d5a64();
     v1 = a1->mUnk_178;
     v1->mUnk_00 = v1->mUnk_00 | 8;
     a1->mUnk_178->func_ov028_020da4c4();
@@ -133,7 +133,7 @@ void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
 void CDemoSkyState::func_v5(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
 }
 

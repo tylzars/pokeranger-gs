@@ -162,20 +162,21 @@ struct Unk02010668_6 *func_0200e61c(CActorDataManage *a0, s32 a1, s32 a2, s32 a3
     return v1;
 }
 
-struct Unk0200ed34 *func_0200e688(CActorDataManage *a0, CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                  s32 a8, s32 a9) {
+struct Unk0200ed34 *CActorDataManage::func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                                    s32 a8, s32 a9) {
     u32 v2;
 
     v2 = 0;
-    for (; v2 < a0->mUnk_08;) {
-        if (a0->mUnk_04[v2] == 0) {
+    for (; v2 < mUnk_08;) {
+        if (mUnk_04[v2] == 0) {
             break;
         }
         v2++;
     }
-    if (v2 < a0->mUnk_08) {
-        a0->mUnk_04[v2] = (struct Unk0200ed34 *) func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
-        return a0->mUnk_04[v2];
+    if (v2 < mUnk_08) {
+        mUnk_04[v2] =
+            (struct Unk0200ed34 *) func_0200feac((s32) a1->mUnk_0c, a1->mUnk_10, a2, a3, a4, a5, a6, a7, a8, a9);
+        return mUnk_04[v2];
     }
     return 0;
 }
@@ -335,9 +336,8 @@ s32 CActorDataManage::func_0200eb58() {
         case 1:
             v5 = mUnk_1c.mUnk_14 == 5;
             if (v5 != 0) {
-                mUnk_34 = func_0200e688(this, &mUnk_1c,
-                                            v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14, v3->mUnk_18,
-                                            v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
+                mUnk_34 = func_0200e688(&mUnk_1c, v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14,
+                                        v3->mUnk_18, v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
                 mUnk_1c.func_02002150();
                 mUnk_18 = 2;
                 v6 = mUnk_10 + 1;

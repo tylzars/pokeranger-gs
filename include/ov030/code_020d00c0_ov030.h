@@ -23,6 +23,7 @@ public:
     CSignMemoContext() : mUnk_50(0), mUnk_54(0), mUnk_58(3), mUnk_5c(0), mUnk_60(-1), mUnk_8c(0) {}
     virtual void *func_v0(s32 a1);
     void func_ov030_020d0700();
+    void func_ov030_020d06dc();
 
     /* 04 */ struct Unk0200d080 mUnk_04;
     /* 18 */ CActorDataManage mUnk_18;
@@ -128,7 +129,6 @@ void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0);
 void func_ov030_020d0644(s32 a0);
 void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2);
 void func_ov030_020d06d8(s32 a0);
-void func_ov030_020d06dc(CSignMemoContext *a0);
 void func_ov030_020d0790(struct Unkov030_020d0790 *a0);
 s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1);
 void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);

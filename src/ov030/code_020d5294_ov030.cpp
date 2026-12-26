@@ -44,11 +44,11 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
     func_0200b0dc(&a0->mUnk_cd4, v3 + 2);
     func_0200b0dc(a0->mUnk_cf0, v3 + 3);
     DC_StoreAll();
-    func_0200ac1c((struct UnkStruct_0200ab40 *) (&a0->mUnk_cd4), 0, 0, a1, 0);
+    ((struct UnkStruct_0200ab40 *) (&a0->mUnk_cd4))->func_0200ac1c(0, 0, a1, 0);
     func_0200abe0(&a0->mUnk_cd4);
     a0->mUnk_cbc = a0->mUnk_cc8 = a2;
     a0->mUnk_c40 = &a0->mUnk_cd4;
-    func_0200b874((struct CG2DCell *) (&a0->mUnk_c40), 0);
+    ((struct CG2DCell *) (&a0->mUnk_c40))->func_0200b874(0);
     a0->mUnk_cc0 = 3;
 }
 
@@ -56,7 +56,7 @@ void CSignMemoWindow::func_ov030_020d5384() {
     s32 v1;
 
     v1 = mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) func_0200d3f4(&mUnk_cd4.mUnk_1c), 0x20);
+    NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) mUnk_cd4.mUnk_1c.func_0200d3f4(), 0x20);
 }
 
 CSignListScene::CSignListScene() {}

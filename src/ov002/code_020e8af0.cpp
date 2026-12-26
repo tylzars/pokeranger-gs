@@ -50,11 +50,11 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     mUnk_0c = 0;
     param_1->mUnk_1f64 = 0xcbaff;
     if ((u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0x17) >> 0x1f == 0) {
-        func_ov002_020eb058(&data_ov002_0212981c, 1, 1);
+        data_ov002_0212981c.func_ov002_020eb058(1, 1);
         mUnk_08 = 0;
         return;
     }
-    func_ov002_020eb058(&data_ov002_0212981c, 0, 1);
+    data_ov002_0212981c.func_ov002_020eb058(0, 1);
     mUnk_08 = 1;
     v1 = ((Unkov026_020df464 *) data_020bd32c.mUnk_00);
     v2 = data_020bd32c.mUnk_04;
@@ -73,7 +73,7 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *param_1, s32 a2) {
     if (v1 == 2) {
         param_1->mUnk_1f64 = param_1->func_v16() | 0x20;
     }
-    if (func_ov002_020eb1e8(&data_ov002_0212981c) != 0) {
+    if (data_ov002_0212981c.func_ov002_020eb1e8() != 0) {
         return;
     }
     param_1->mUnk_1f18 = 1;

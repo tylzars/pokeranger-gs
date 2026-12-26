@@ -1325,6 +1325,6 @@ s32 Unk020bd32c::func_0205eb40() {
     return 1;
 }
 
-void func_0205eb48(Unk020bd32c *a0) {}
+void Unk020bd32c::func_0205eb48() {}
 
 Unk020bd32c::~Unk020bd32c() {}

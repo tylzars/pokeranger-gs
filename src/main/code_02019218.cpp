@@ -71,13 +71,13 @@ void UnkStruct_02016094::func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s
             func_0200b0dc(&v6->mUnk_54, v2);
             func_0200b0dc(v6, v3);
             func_0200b0dc(&v6->mUnk_1c, v5);
-            v9 = func_0200d2e4(&v6->mUnk_00);
-            DC_FlushRange((const void *) v9, func_0200d2f8(&v6->mUnk_00));
-            func_0200ac1c(v6, a1, 0, v1->mUnk_f18[v8], 0);
+            v9 = v6->mUnk_00.func_0200d2e4();
+            DC_FlushRange((const void *) v9, v6->mUnk_00.func_0200d2f8());
+            v6->func_0200ac1c(a1, 0, v1->mUnk_f18[v8], 0);
             if (a7 > 0) {
                 s32 v11 = a7 << 5;
-                DC_FlushRange((const void *) func_0200d3f4(&v6->mUnk_1c), v11);
-                func_0200aca8(v6, a1, 0, v1->mUnk_f78[v8], v11);
+                DC_FlushRange((const void *) v6->mUnk_1c.func_0200d3f4(), v11);
+                v6->func_0200aca8(a1, 0, v1->mUnk_f78[v8], v11);
             }
             func_0200abe0(v6);
             func_0200abec((s32) v6);
@@ -106,13 +106,13 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
             func_0200b0dc(&v2->mUnk_54, a4);
             func_0200b0dc(v2, a5);
             func_0200b0dc(&v2->mUnk_1c, a6);
-            v3 = (void *) func_0200d2e4(&v2->mUnk_00);
-            DC_FlushRange(v3, func_0200d2f8(&v2->mUnk_00));
-            func_0200ac1c(v2, a1, 0, v1->mUnk_f18[a2], 0);
+            v3 = (void *) v2->mUnk_00.func_0200d2e4();
+            DC_FlushRange(v3, v2->mUnk_00.func_0200d2f8());
+            v2->func_0200ac1c(a1, 0, v1->mUnk_f18[a2], 0);
             if (a7 > 0) {
                 v4 = a7 << 5;
-                DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                func_0200aca8(v2, a1, 0, v1->mUnk_f78[a2], v4);
+                DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v4);
+                v2->func_0200aca8(a1, 0, v1->mUnk_f78[a2], v4);
             }
         } else {
             func_0200b0dc(&v2->mUnk_38, a3);
@@ -122,26 +122,26 @@ struct UnkStruct_0200ab40 *UnkStruct_02016094::func_02019348(s32 a1, u32 a2, s32
             mUnk_cc[a2] = a1;
             mUnk_12c[a2] = a7;
             v1->mUnk_f18[a2] = v1->mUnk_3c8;
-            v3 = (void *) func_0200d2e4(&v2->mUnk_00);
-            DC_FlushRange(v3, func_0200d2f8(&v2->mUnk_00));
-            v1->mUnk_3c8 += func_0200ac1c(v2, mUnk_cc[a2], 0, v1->mUnk_3c8, 0);
+            v3 = (void *) v2->mUnk_00.func_0200d2e4();
+            DC_FlushRange(v3, v2->mUnk_00.func_0200d2f8());
+            v1->mUnk_3c8 += v2->func_0200ac1c(mUnk_cc[a2], 0, v1->mUnk_3c8, 0);
             v5 = mUnk_12c[a2];
             if (v5 >= 0x100) {
                 v1->mUnk_f78[a2] = (v5 & 0xf0) >> 4 << 5;
                 v4 = (u32) (v5 << 28) >> 23;
-                DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                func_0200aca8(v2, mUnk_cc[a2], 0, v1->mUnk_f78[a2], v4);
+                DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v4);
+                v2->func_0200aca8(mUnk_cc[a2], 0, v1->mUnk_f78[a2], v4);
             } else if (v5 >= 0) {
-                DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v5 << 5);
+                DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v5 << 5);
                 v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += func_0200aca8(v2, mUnk_cc[a2], 0, v1->mUnk_3d4, mUnk_12c[a2] << 5);
+                v1->mUnk_3d4 += v2->func_0200aca8(mUnk_cc[a2], 0, v1->mUnk_3d4, mUnk_12c[a2] << 5);
             } else {
                 v5 = -v5;
                 v4 = v5 << 5;
-                DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
+                DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v4);
                 v1->mUnk_3d4 -= v5 << 5;
                 v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += func_0200aca8(v2, mUnk_cc[a2], 0, v1->mUnk_3d4, v4);
+                v1->mUnk_3d4 += v2->func_0200aca8(mUnk_cc[a2], 0, v1->mUnk_3d4, v4);
             }
             mUnk_1ec[a2] = 2;
         }
@@ -199,41 +199,41 @@ s32 UnkStruct_02016094::func_0201973c() {
                 func_0201973c_inline(v2->mUnk_38.mUnk_14) && func_0201973c_inline(v2->mUnk_54.mUnk_14)) {
                 mUnk_1ec[i] = 2;
                 if (mUnk_18c[i] == 1) {
-                    DC_FlushRange((void *) func_0200d2e4(&v2->mUnk_00), func_0200d2f8(&v2->mUnk_00));
-                    func_0200ac1c(v2, mUnk_cc[i], 0, v1->mUnk_f18[i], 0);
+                    DC_FlushRange((void *) v2->mUnk_00.func_0200d2e4(), v2->mUnk_00.func_0200d2f8());
+                    v2->func_0200ac1c(mUnk_cc[i], 0, v1->mUnk_f18[i], 0);
                     v3 = mUnk_12c[i];
                     if (v3 >= 0x100) {
                         v4 = (v3 & 0xf) << 5;
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                        func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v4);
+                        v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
                     } else if (v3 >= 0) {
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
-                        func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_f78[i], mUnk_12c[i] << 5);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v3 << 5);
+                        v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_f78[i], mUnk_12c[i] << 5);
                     } else {
                         v3 = -v3;
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
-                        func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_f78[i], v3 << 5);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v3 << 5);
+                        v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_f78[i], v3 << 5);
                     }
                 } else {
                     v1->mUnk_f18[i] = v1->mUnk_3c8;
-                    DC_FlushRange((void *) func_0200d2e4(&v2->mUnk_00), func_0200d2f8(&v2->mUnk_00));
-                    v1->mUnk_3c8 += func_0200ac1c(v2, mUnk_cc[i], 0, v1->mUnk_3c8, 0);
+                    DC_FlushRange((void *) v2->mUnk_00.func_0200d2e4(), v2->mUnk_00.func_0200d2f8());
+                    v1->mUnk_3c8 += v2->func_0200ac1c(mUnk_cc[i], 0, v1->mUnk_3c8, 0);
                     v3 = mUnk_12c[i];
                     if (v3 >= 0x100) {
                         v1->mUnk_f78[i] = ((v3 & 0xf0) >> 4) << 5;
                         v4 = (v3 & 0xf) << 5;
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                        func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v4);
+                        v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
                     } else if (v3 >= 0) {
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v3 << 5);
                         v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_3d4, mUnk_12c[i] << 5);
+                        v1->mUnk_3d4 += v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_3d4, mUnk_12c[i] << 5);
                     } else {
                         v3 = -v3;
-                        DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
+                        DC_FlushRange((void *) v2->mUnk_1c.func_0200d3f4(), v3 << 5);
                         v1->mUnk_3d4 -= v3 << 5;
                         v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += func_0200aca8(v2, mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
+                        v1->mUnk_3d4 += v2->func_0200aca8(mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
                     }
                 }
                 func_0200abe0(v2);

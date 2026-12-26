@@ -23,15 +23,6 @@ struct Unkov003_020ed9f4 {
     /* 3a70 */ u8 mUnk_3a70;
 };
 
-s32 func_ov003_020deddc(CCapturePlayer *a0, s32 a1);
-void func_ov003_020df11c(CCapturePlayer *a0, s32 a1);
-void func_ov003_020df9b0(CCapturePlayer *a0, s32 a1, s32 a2);
-void func_ov003_020df1a8(CCapturePlayer *a0);
-void func_ov003_020df718(CCapturePlayer *a0);
-void func_ov003_020df790(CCapturePlayer *a0);
-void func_ov003_020df7d4(CCapturePlayer *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020df8bc(CCapturePlayer *a0, s32 a1);
-
 struct Unkov003_020df1a8I;
 
 struct Unkov003_020e2ec4B;

@@ -343,7 +343,7 @@ void CMultiPlayQuestResultScene::func_v23() {
         delete mUnk_242c;
         mUnk_242c = NULL;
     }
-    func_ov026_020de358(&mUnk_2484);
+    mUnk_2484.func_ov026_020de358();
     mUnk_253c.func_ov026_020defc4();
     mUnk_23c4->func_02017d5c();
     if (mUnk_23c4 != NULL) {

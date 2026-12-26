@@ -125,6 +125,7 @@ public:
     s32 func_020408e0(struct UnkS16x2 *a1);
     s32 func_02040834(s32 a1);
     s32 func_02040910(struct Unk020031ac *a1);
+    s32 func_020409c4(Unk020031ac a1, s32 a2, s32 a3);
 
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

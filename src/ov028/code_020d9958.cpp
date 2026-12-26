@@ -95,7 +95,7 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
     GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
     v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
-    func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
+    v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
     data_020b4da4.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
@@ -166,7 +166,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
         case 8:
             if (data_020b61b0.func_02022664(0) == 0) {
                 if ((mUnk_08 & 1) != 0) {
-                    func_ov028_020d2924(param_1, 1, 1, 1);
+                    param_1->func_ov028_020d2924(1, 1, 1);
                 }
                 param_1->mUnk_16c.mUnk_00 = param_1->mUnk_16c.mUnk_00 & ~3 & ~4;
                 GX_SetVisiblePlane(0);
@@ -227,7 +227,7 @@ void CDemoContinueState::func_v4() {
 void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    func_ov028_020d42a8(a1->mUnk_1d8);
+    a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
     func_0201da34((s32) &data_020b4da4);
     mUnk_10 = 0;

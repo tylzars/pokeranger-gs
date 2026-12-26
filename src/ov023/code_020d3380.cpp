@@ -62,18 +62,18 @@ struct Unkov023_020d33a0X {
     /* 1d2 */ u8 mUnk_1d2;
 };
 
-void func_ov023_020d33a0(CWaterEnemyObjectManage *a0) {
+void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     s32 v1;
     u32 v2;
     struct Unkov023_020d33a0X *v3;
 
-    if (a0->mUnk_08 == 0) {
+    if (mUnk_08 == 0) {
         return;
     }
     v1 = 4;
     v2 = 0;
-    while (v2 < a0->mUnk_04) {
-        v3 = (struct Unkov023_020d33a0X *) ((CActorManage *) a0)->func_02012934(0, 1);
+    while (v2 < mUnk_04) {
+        v3 = (struct Unkov023_020d33a0X *) ((CActorManage *) this)->func_02012934(0, 1);
         ((CActor *) v3)->func_v7();
         v3->mUnk_08 = v2 | 0x10000000;
         v3->mUnk_1d2 = v1;

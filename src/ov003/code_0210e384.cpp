@@ -57,7 +57,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
         data_020b617c.func_0202208c(0x1ca);
         func_ov003_0210dfb8(&mUnk_04->mUnk_b3c);
-        func_ov003_0210caf0((CSkyPlayer *) mUnk_04);
+        ((CSkyPlayer *) mUnk_04)->func_ov003_0210caf0();
     }
     if (func_ov003_0210e3a4_inline(b, 4) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == FALSE) {

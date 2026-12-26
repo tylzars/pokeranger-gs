@@ -9,7 +9,7 @@ CHeap data_ov004_022b32b8;
 u8 data_ov004_022b3340[0x3c000] __attribute__((aligned(32)));
 
 Unkov004_0226c034::Unkov004_0226c034() {
-    func_ov004_0226c034(this);
+    func_ov004_0226c034();
 }
 
 Unkov004_0226c034::~Unkov004_0226c034() {
@@ -21,8 +21,8 @@ Unkov004_0226c034::~Unkov004_0226c034() {
     }
 }
 
-void func_ov004_0226c034(struct Unkov004_0226c034 *a0) {
-    a0->mUnk_68 = 0;
+void Unkov004_0226c034::func_ov004_0226c034() {
+    mUnk_68 = 0;
 }
 
 extern "C" s32 _ZN5CHeap7func_v0EPhi(void *a0, void *a1, s32 a2);

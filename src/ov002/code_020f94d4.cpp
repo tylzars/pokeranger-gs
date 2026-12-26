@@ -349,7 +349,7 @@ void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
     a0->func_v37(&sp0, 0x10000);
-    func_ov002_020e8f80(&data_ov002_02129248, (struct Unk020bd31c *) this);
+    data_ov002_02129248.func_ov002_020e8f80((struct Unk020bd31c *) this);
 }
 
 void CFieldPokemon::func_v37(struct UnkS32x2 *a1, s32 a2) {

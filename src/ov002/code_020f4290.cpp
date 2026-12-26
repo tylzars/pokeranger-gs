@@ -288,7 +288,7 @@ void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
             if (func_v52() == 2) {
                 return;
             }
-            func_v33(func_ov002_020f5544(this));
+            func_v33(func_ov002_020f5544());
             break;
         case 2:
             func_v34(-1);
@@ -297,7 +297,7 @@ void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
             if (func_v52() == 2) {
                 return;
             }
-            func_v62(func_ov002_020f5544(this));
+            func_v62(func_ov002_020f5544());
             break;
     }
 }
@@ -318,7 +318,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(struct Unkov002_020f49a0
             if (a1->mUnk_1f40 == 0) {
                 return;
             }
-            v2 = func_ov002_020f5544(this);
+            v2 = func_ov002_020f5544();
             if (v2 == -1) {
                 return;
             }
@@ -654,7 +654,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 7:
         case 8:
         case 9:
-            func_ov002_0210ba14((CCommuPlayer *) d, 4);
+            ((CCommuPlayer *) d)->func_ov002_0210ba14(4);
             data_020b874c.mUnk_f98[data_020b874c.mUnk_fa8] = mUnk_928;
             data_020b874c.mUnk_fa8++;
             func_ov002_020ee218(0x1f2);
@@ -678,7 +678,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
                     j = 3;
                     break;
             }
-            func_ov002_0210ba14((CCommuPlayer *) d, j);
+            ((CCommuPlayer *) d)->func_ov002_0210ba14(j);
             s32 k = 1 << (e - 10);
             data_020b874c.mUnk_1058 |= (u8) k;
             if (func_v52() == 3) {
@@ -703,7 +703,7 @@ struct Unkov002_020f5544Z {
     /* 8a4 */ s32 mUnk_8a4;
 };
 
-s32 func_ov002_020f5544(CActor *a0) {
+s32 CActor::func_ov002_020f5544() {
     u32 v1;
     CActorManage *v2;
     struct Unkov002_020f5544Z *v3;
@@ -719,7 +719,7 @@ s32 func_ov002_020f5544(CActor *a0) {
             v4 = v3->mUnk_7f4;
             if (v4 == 9) {
                 v5 = v3->mUnk_8a4;
-                v6 = a0->mUnk_08;
+                v6 = mUnk_08;
                 if (v5 == v6) {
                     return v1;
                 }

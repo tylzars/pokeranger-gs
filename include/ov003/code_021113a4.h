@@ -27,6 +27,8 @@ struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
+class CSkyShotObject;
+class CSkyShotObject;
 class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
@@ -35,6 +37,9 @@ public:
     virtual CActor *func_v8();
     void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     void func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_ov003_02111d68();
+    class CSkyShotObject *func_ov003_02111e08();
+    class CSkyShotObject *func_ov003_02111e4c(Unk020031ac a1, Unk020031ac a2, s32 a3, s32 a4);
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ UnkS32x8 mUnk_18[8];
@@ -221,18 +226,10 @@ struct Unkov003_021118c8Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
-void func_ov003_021113a4(CSkyActor *a0);
-void func_ov003_02111408(CSkyEnemyObject *a0, struct Vec3 *a1, s32 a2);
-void func_ov003_02111480(CSkyEnemyObject *a0, struct Vec3 *a1, s32 a2, s32 a3);
 void func_ov003_02111550(struct Unkov003_02111550 *a0, struct Vec3 *a1, s32 a2);
 void func_ov003_0211159c(struct Unkov003_0211159cZ *a0, s32 a1, s32 a2);
 void func_ov003_021119ec(struct Unkov003_0210a90c *a0, void *a1);
 void func_ov003_02111a40(struct Unkov003_0210a90c *a0);
-void func_ov003_02111a94(CSkyEnemyObject *a0, s32 a1, s32 a2);
-void func_ov003_02111ac8(CSkyEnemyObject *a0);
-void func_ov003_02111b78(CSkyEnemyObject *a0, s32 a1, s32 a2);
-void func_ov003_02111bb8(CSkyEnemyObject *a0);
-void func_ov003_0211175c(CSkyEnemyObject *a0);
 
 struct Unkov003_02100a38;
 struct Unkov003_0211c94c;

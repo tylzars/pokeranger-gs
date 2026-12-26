@@ -35,8 +35,6 @@ struct Unkov002_020da370 {
     /* 2358 */ u8 mUnk_2358;
 };
 
-void func_ov002_020da1d0(CFieldContext *a0);
-void func_ov002_020da258(CFieldContext *a0);
 s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 

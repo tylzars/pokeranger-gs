@@ -346,8 +346,8 @@ void CSkyContext::func_v0(s32 a1) {
         mUnk_2310[v4].mUnk_04 = 0;
         v4++;
     } while (v4 < 4);
-    func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 0, 0x38e, (void *) &mUnk_18.mUnk_280);
-    func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 1, 0, 0);
+    ((Unkov003_02122cd8 *) &data_ov003_02122cd8)->func_ov003_02100378(0, 0x38e, (void *) &mUnk_18.mUnk_280);
+    ((Unkov003_02122cd8 *) &data_ov003_02122cd8)->func_ov003_02100378(1, 0, 0);
     data_ov003_02122cd8[1].mUnk_00 =
         data_ov003_02122cd8[1].mUnk_00 | 0xa;
     this->InitBase(a1);
@@ -565,13 +565,13 @@ void CSkyContext::InitBase(s32 a1) {
         mUnk_df4.func_v3();
         ((CSkyUpper *) &mUnk_df4)->func_ov003_02112be4(1);
     } else {
-        func_ov003_02100378(data_ov003_02122cd8, 2, 0, 0);
+        data_ov003_02122cd8->func_ov003_02100378(2, 0, 0);
         func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[2], (CCaptureActorDataManage *) &mUnk_e08);
-        func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
+        data_ov003_02122cd8->func_ov003_02100378(3, 0, 0);
         struct Unkov003_02122cd8 *v2 = &data_ov003_02122cd8[3];
         v2->mUnk_00 |= 0xa;
         ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0((struct Unkov003_02122cd8 *) v2);
-        func_ov003_02111d68((CSkyShotObjectManage *) mUnk_e5c);
+        ((CSkyShotObjectManage *) mUnk_e5c)->func_ov003_02111d68();
         func_ov003_021156e8((struct Unkov003_021156e8 *) &mUnk_1f70);
         mUnk_2330 = 0;
         if (mUnk_2250 == 1) {
@@ -601,7 +601,7 @@ void CSkyContext::InitBase(s32 a1) {
         func_0200e9cc(v5, mUnk_2284[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     if (mUnk_23b0 != NULL) {
-        func_ov003_02117150(mUnk_23b0);
+        mUnk_23b0->func_ov003_02117150();
         mUnk_e48 |= 2;
     }
     mUnk_e48 |= 0x100;
@@ -712,8 +712,8 @@ void CSkyContext::func_ov003_02101bc8() {
 }
 
 void CSkyContext::func_ov003_02101c00() {
-    func_0200ac1c(&mUnk_2338, 0, 0, 0, 0);
-    func_0200aca8(&mUnk_2338, 0, 0, 0, 0x60);
+    mUnk_2338.func_0200ac1c(0, 0, 0, 0);
+    mUnk_2338.func_0200aca8(0, 0, 0, 0x60);
 }
 
 void CSkyContext::func_ov003_02101c50() {

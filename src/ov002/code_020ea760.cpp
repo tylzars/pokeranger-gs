@@ -133,7 +133,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
     func_ov002_020eab28(a1);
     mUnk_14 = 1;
     mUnk_28 = 1;
-    func_02012f04(&sp8, this);
+    sp8.func_02012f04(this);
     v1 = sp8.mUnk_04 >= 0;
     if (v1 == 0) {
         return v1;
@@ -164,7 +164,7 @@ CFieldPartyManage data_ov002_0212981c;
 
 const s32 data_ov002_0211fa88[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
 
-s32 func_ov002_020ea8c0(CActorManage *a0, s32 a1, s32 a2) {
+s32 CActorManage::func_ov002_020ea8c0(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -174,7 +174,7 @@ s32 func_ov002_020ea8c0(CActorManage *a0, s32 a1, s32 a2) {
 
     v1 = a2;
     v2 = -1;
-    func_02012f04(&sp0, a0);
+    sp0.func_02012f04(this);
     v3 = sp0.mUnk_04 >= 0;
     if (v3 != 0) {
         do {
@@ -345,7 +345,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
 
     Unk02012f04_2 it;
 
-    func_02012f04(&it, this);
+    it.func_02012f04(this);
     while (it.func_02012f04_inline()) {
         CFieldCompanionState *e = ((CFieldPokemon *) (void *) func_02012f54(&it))->mUnk_804;
 
@@ -435,7 +435,7 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
         }
         s32 o = (s32) g->mUnk_1f74.func_0203fdd8(9);
         if (o != 0) {
-            if (func_020409c4((CMapPlacementDataLayerWallAttribute *) o, next, 0, 7) != 0) {
+            if (((CMapPlacementDataLayerWallAttribute *) o)->func_020409c4(next, 0, 7) != 0) {
                 return 1;
             }
         }
@@ -445,7 +445,7 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
     return 0;
 }
 
-void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
+void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     CFieldPokemon *v4;
@@ -457,21 +457,21 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
     CActor *v10;
     Unk02012f04_2 sp4;
 
-    a0->mUnk_18 = a1;
+    mUnk_18 = a1;
     v1 = a1;
-    a0->mUnk_1c = a2;
+    mUnk_1c = a2;
     if ((a2 & 1) != 0) {
-        func_02012f04(&sp4, a0);
+        sp4.func_02012f04(this);
         v2 = sp4.mUnk_04 >= 0;
         if (v2 != 0) {
             do {
                 v4 = (CFieldPokemon *) func_02012f54(&sp4);
                 v5 = v4->mUnk_804;
                 if (v5) {
-                    v5->mUnk_12c = a0->mUnk_18;
+                    v5->mUnk_12c = mUnk_18;
                     v5->mUnk_130 = 0;
-                    if (a0->mUnk_18 == 0) {
-                        v5->mUnk_14.mUnk_100 = 0;
+                    if (mUnk_18 == 0) {
+                        v5->mUnk_114 = 0;
                         v4->func_v6();
                         v6 = v5->mUnk_14.mUnk_108;
                         v4->func_v10(v6->func_v11());
@@ -481,8 +481,8 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
                 v7 = sp4.mUnk_04 >= 0;
             } while (v7 != 0);
         }
-        if (a0->mUnk_18 == 0) {
-            a0->mUnk_14 = 0;
+        if (mUnk_18 == 0) {
+            mUnk_14 = 0;
         }
     }
     if ((a2 & 2) != 0) {
@@ -496,9 +496,9 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
     if (!v9) {
         return;
     }
-    v9->mUnk_12c = a0->mUnk_18;
+    v9->mUnk_12c = mUnk_18;
     v9->mUnk_130 = 0;
-    if (a0->mUnk_18 != 0) {
+    if (mUnk_18 != 0) {
         return;
     }
     v8->func_v6();
@@ -506,7 +506,7 @@ void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2) {
     v8->func_v10(v10->func_v11());
 }
 
-s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
+s32 CFieldPartyManage::func_ov002_020eb1e8() {
     s32 v1;
     s32 v2;
     CFieldCompanionState *v4;
@@ -519,13 +519,13 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
     Unk02012f04_2 sp8;
     Unk02012f04_2 sp0;
 
-    v1 = a0->mUnk_1c;
+    v1 = mUnk_1c;
     if (v1 == 0) {
         return 0;
     }
-    if (a0->mUnk_18 == 1) {
+    if (mUnk_18 == 1) {
         if ((v1 & 1) != 0) {
-            func_02012f04(&sp8, a0);
+            sp8.func_02012f04(this);
             v2 = sp8.mUnk_04 >= 0;
             if (v2 != 0) {
                 do {
@@ -537,15 +537,15 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
                 } while (v5 != 0);
             }
         }
-        if ((a0->mUnk_1c & 2) != 0 && data_ov002_02129858.func_ov002_020eb8e0() == 1) {
+        if ((mUnk_1c & 2) != 0 && data_ov002_02129858.func_ov002_020eb8e0() == 1) {
             return 1;
         }
-        if ((a0->mUnk_1c & 4) != 0 && (v6 = data_ov002_021260e0->mUnk_12c->mUnk_804) && (v6->mUnk_130 & 2) == 0) {
+        if ((mUnk_1c & 4) != 0 && (v6 = data_ov002_021260e0->mUnk_12c->mUnk_804) && (v6->mUnk_130 & 2) == 0) {
             return 1;
         }
     } else {
         if ((v1 & 1) != 0) {
-            func_02012f04(&sp0, a0);
+            sp0.func_02012f04(this);
             v7 = sp0.mUnk_04 >= 0;
             if (v7 != 0) {
                 do {
@@ -557,11 +557,11 @@ s32 func_ov002_020eb1e8(CFieldPartyManage *a0) {
                 } while (v10 != 0);
             }
         }
-        if ((a0->mUnk_1c & 2) != 0 && data_ov002_021260e0->mUnk_1f14 != 7 &&
+        if ((mUnk_1c & 2) != 0 && data_ov002_021260e0->mUnk_1f14 != 7 &&
             data_ov002_02129858.func_ov002_020eb958() == 1) {
             return 1;
         }
-        if ((a0->mUnk_1c & 4) != 0 && (v11 = data_ov002_021260e0->mUnk_12c->mUnk_804) && (v11->mUnk_130 & 1) == 0) {
+        if ((mUnk_1c & 4) != 0 && (v11 = data_ov002_021260e0->mUnk_12c->mUnk_804) && (v11->mUnk_130 & 1) == 0) {
             return 1;
         }
     }

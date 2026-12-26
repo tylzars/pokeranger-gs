@@ -28,6 +28,7 @@ public:
     virtual ~CCaptureDeltaChargePoint() {}
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov003_020e6d94();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -54,4 +55,3 @@ extern class CNCGRFile data_ov003_0211e5bc;
 void func_ov003_020e69f0(void);
 void func_ov003_020e6be4(void);
 void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1);
-void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0);

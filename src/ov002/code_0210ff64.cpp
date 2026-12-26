@@ -184,7 +184,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     CActorManage *j = mUnk_237c;
     s32 c = b->vfunc_74();
     Unk02012f04_2 d;
-    func_02012f04(&d, j);
+    d.func_02012f04(j);
     CFieldPlayer *e = func_v11(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;

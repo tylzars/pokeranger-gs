@@ -97,7 +97,7 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5854(s32 a1) {
     data_020aa2d4->func_v0(&v1->mUnk_04, a1, 0, 0);
     v3->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c = (CTextureBase *) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
+    v1->mUnk_3c = (CTextureBase *) data_020ab014.func_0200bff4((struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
     v1->mUnk_40 = func_0200c9e4(&data_020ab234, v1->mUnk_20.mUnk_18, 1);
     v4 = v1->mUnk_3c;
     v4->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 1, 0, 0);
@@ -146,21 +146,21 @@ void CDemoTextureDataManage::func_ov028_020d59fc() {
 Unkov028_020d5a4c::Unkov028_020d5a4c() {}
 
 Unkov028_020d5a4c::~Unkov028_020d5a4c() {
-    func_ov028_020d5a68(this);
+    func_ov028_020d5a68();
 }
 
-void func_ov028_020d5a64(struct Unkov028_020d5a4c *a0) {}
+void Unkov028_020d5a4c::func_ov028_020d5a64() {}
 
-void func_ov028_020d5a68(struct Unkov028_020d5a4c *a0) {
+void Unkov028_020d5a4c::func_ov028_020d5a68() {
     func_ov028_020d5a84();
     reg_G2_BG1OFS = 0;
 }
 
 void func_ov028_020d5a84(void) {}
 
-void func_ov028_020d5a88(struct Unkov028_020d5a4c *a0) {}
+void Unkov028_020d5a4c::func_ov028_020d5a88() {}
 
-void func_ov028_020d5a8c(struct Unkov028_020d5a4c *a0) {
+void Unkov028_020d5a4c::func_ov028_020d5a8c() {
     s32 v1;
 
     v1 = 0;

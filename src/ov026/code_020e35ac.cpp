@@ -258,7 +258,7 @@ void CMultiPlayTradeScene::func_v22() {
 }
 
 void CMultiPlayTradeScene::func_v23() {
-    func_ov026_020e2d60(&mUnk_23c8);
+    mUnk_23c8.func_ov026_020e2d60();
 }
 
 void CMultiPlayTradeScene::func_ov026_020e3d54() {

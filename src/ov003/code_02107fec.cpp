@@ -64,7 +64,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
             v1->func_020219e4(0x1d);
             v1->func_02021b1c(0x1c, 0);
         }
-        func_ov003_0211671c(&data_ov003_02126550);
+        data_ov003_02126550.func_ov003_0211671c();
     }
     mUnk_04 = 0x1ff0;
     v1->func_02021c8c();

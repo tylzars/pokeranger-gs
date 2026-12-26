@@ -255,7 +255,7 @@ void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
         v3 = &data_020aa0c8;
         v4 = v3->mUnk_1c;
         v3->func_02000ff0(1);
-        func_ov002_02106970(this, 1);
+        func_ov002_02106970(1);
         data_020aa0c8.func_02000ff0(v4);
         return;
     }
@@ -270,7 +270,7 @@ void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     ((v5))->func_02022538(1, 0xa, 1);
 }
 
-s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
+s32 CFieldUpper::func_ov002_02106970(s32 a1) {
     __typeof__(data_020b61b0) &w = data_020b61b0;
     s32 v1;
     CBinaryFileLoadManage *v2;
@@ -285,52 +285,52 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     CUpperScreenBase *v11;
     CUpperScreenBase *v12;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     v2 = (*&data_020aa2d4);
-    if (a0->mUnk_04 == v1) {
-        v3 = a0->mUnk_0c;
+    if (mUnk_04 == v1) {
+        v3 = mUnk_0c;
         if (v3->mUnk_04 != 0) {
             v3->func_v3();
-            v4 = a0->mUnk_0c;
+            v4 = mUnk_0c;
             v4->func_v12();
             if (a1 != 0) {
                 v5 = v2->mUnk_08;
                 (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
                 do {
-                    v6 = a0->mUnk_0c;
+                    v6 = mUnk_0c;
                 } while (v6->func_v13() == 0);
                 (v2)->func_02002960(v5, "BinaryFileLoadManage.h", 0x18a, "");
-                v7 = a0->mUnk_0c;
+                v7 = mUnk_0c;
                 v7->func_v2();
-                if (a0->mUnk_18 == 0) {
-                    a0->mUnk_10 = 0;
+                if (mUnk_18 == 0) {
+                    mUnk_10 = 0;
                 } else {
                     w.func_020224f0(1, 0xa, 1);
-                    a0->mUnk_10 = 4;
+                    mUnk_10 = 4;
                 }
             }
             return 1;
         }
     }
-    a0->func_ov002_02106654(v1);
-    v8 = a0->mUnk_0c;
+    func_ov002_02106654(v1);
+    v8 = mUnk_0c;
     v8->func_v3();
-    v9 = a0->mUnk_0c;
+    v9 = mUnk_0c;
     v9->func_v4();
     if (a1 != 0) {
         v10 = v2->mUnk_08;
         (v2)->func_02002960(0, "BinaryFileLoadManage.h", 0x18a, "");
         do {
-            v11 = a0->mUnk_0c;
+            v11 = mUnk_0c;
         } while (v11->func_v5() == 0);
         (v2)->func_02002960(v10, "BinaryFileLoadManage.h", 0x18a, "");
-        v12 = a0->mUnk_0c;
+        v12 = mUnk_0c;
         v12->func_v2();
-        if (a0->mUnk_18 == 0) {
-            a0->mUnk_10 = 0;
+        if (mUnk_18 == 0) {
+            mUnk_10 = 0;
         } else {
             w.func_020224f0(1, 0xa, 1);
-            a0->mUnk_10 = 4;
+            mUnk_10 = 4;
         }
     }
     return 0;
@@ -353,7 +353,7 @@ void CFieldUpper::func_ov002_02106b74() {
             if (v2->func_02022664(1) != 0) {
                 return;
             }
-            v3 = func_ov002_02106970(this, 0) != 0 ? 3 : 2;
+            v3 = func_ov002_02106970(0) != 0 ? 3 : 2;
             mUnk_10 = v3;
             mUnk_08 = 0;
             return;

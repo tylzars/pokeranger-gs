@@ -214,8 +214,8 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (!func_0204c5f8_inline3(g)) {
                 break;
             }
-            DC_FlushRange((void *) func_0200d3f4(&g->mUnk_1c), func_0200d408(&g->mUnk_1c));
-            MIi_CpuCopy16((void *) func_0200d3f4(&mUnk_180->mUnk_1c), mUnk_184, 0x100);
+            DC_FlushRange((void *) g->mUnk_1c.func_0200d3f4(), g->mUnk_1c.func_0200d408());
+            MIi_CpuCopy16((void *) mUnk_180->mUnk_1c.func_0200d3f4(), mUnk_184, 0x100);
             func_0200abec((s32) mUnk_180);
             if (mUnk_180) {
                 delete mUnk_180;

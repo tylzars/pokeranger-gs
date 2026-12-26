@@ -7,23 +7,6 @@ struct ScriptBlock;
 struct Unk020bd31c;
 class CFieldWildPokemon;
 
-void func_ov002_020fb354(CFieldWildPokemon *a0);
-void func_ov002_020fb3f8(CFieldWildPokemon *a0);
-void func_ov002_020fb42c(CFieldWildPokemon *a0);
-s32 func_ov002_020fb4dc(CFieldWildPokemon *a0, struct ScriptBlock *a1);
-s32 func_ov002_020fb4f0(CFieldWildPokemon *a0, struct ScriptBlock *a1);
-void func_ov002_020fb5a0(CFieldWildPokemon *a0, s32 a1);
-void func_ov002_020fb808(CFieldWildPokemon *a0);
-void func_ov002_020fb938(CFieldWildPokemon *a0);
-s32 func_ov002_020fba30(CFieldWildPokemon *a0);
-s32 func_ov002_020fbab8(CFieldWildPokemon *a0);
-
-void func_ov002_020fbddc(CFieldWildPokemon *a0, s32 a1);
-void func_ov002_020fc528(CFieldWildPokemon *a0, s32 a1);
-void func_ov002_020fc708(CFieldWildPokemon *a0, s32 a1);
-void func_ov002_020fcc00(CFieldWildPokemon *a0, s32 a1);
-void func_ov002_020fce4c(CFieldWildPokemon *a0, s32 a1);
-
 #include "main/code_02003060.h"
 #include "main/code_0201071c.h"
 #include "main/code_02013b3c.h"

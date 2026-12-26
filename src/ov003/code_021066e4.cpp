@@ -181,12 +181,11 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     Unkov003_02126550 *table = &data_ov003_02126550;
     for (s32 k = 0; k < 10; k++) {
         for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
-            func_ov003_02117388(a->mUnk_23b0,
-                                ((struct Unkov003_02106744C *) data_020b7c78.func_02041f5c(
-                                     CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mUnk_04))
-                                        ->mUnk_0c +
-                                    0x6b7,
-                                0x4c);
+            a->mUnk_23b0->func_ov003_02117388(((struct Unkov003_02106744C *) data_020b7c78.func_02041f5c(
+                                                   CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mUnk_04))
+                                                      ->mUnk_0c +
+                                                  0x6b7,
+                                              0x4c);
         }
     }
     struct Unkov003_02106744C *f =
@@ -199,7 +198,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         q->mUnk_06 |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
-        func_ov003_02117388(a->mUnk_23b0, table->mUnk_10, 5);
+        a->mUnk_23b0->func_ov003_02117388(table->mUnk_10, 5);
         if (a->mUnk_2250 == 0) {
             table->mUnk_08 = 10;
             table->mUnk_0c = 6;

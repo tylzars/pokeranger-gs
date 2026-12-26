@@ -559,7 +559,7 @@ void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
         func_ov003_020e498c((class CCapturePlayer **) func_ov003_020d0fc4(), (struct Unkov003_020e498cY *) a1, a2);
         return;
     }
-    func_ov003_020d3f24((CCaptureContext *) mUnk_dc, (struct Unkov003_020d1578B *) a1);
+    ((CCaptureContext *) mUnk_dc)->func_ov003_020d3f24((struct Unkov003_020d1578B *) a1);
 }
 
 void CCaptureCommandManage::func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6) {

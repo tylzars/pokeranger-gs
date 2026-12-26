@@ -136,9 +136,9 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
         case 1:
             v2 = a0->mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
-                a0->mUnk_24 = func_0200e688(
-                    a0->mUnk_40, &a0->mUnk_0c, a0->mUnk_04,
-                    a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+                a0->mUnk_24 =
+                    a0->mUnk_40->func_0200e688(&a0->mUnk_0c, a0->mUnk_04, a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c,
+                                               a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
                 a0->mUnk_0c.func_02002150();
                 a0->mUnk_00 = 2;
             }
@@ -326,7 +326,7 @@ void CFieldActor::func_v2(s32 a1) {
         s32 k = *(s32 *) ((u8 *) this + 0xa8);
         v9 = (k >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
-            func_ov002_020f7a40(this, 1, 1);
+            func_ov002_020f7a40(1, 1);
         }
         mUnk_7b9 = v9;
     } else {
@@ -367,7 +367,7 @@ void CFieldActor::func_v2(s32 a1) {
         v6->mUnk_22fc.func_ov002_020db2ac((UnkStruct_02051784 *) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
-                if (func_ov002_020d9e58((CFieldContext *) v6, *(struct UnkS32x2 *) &v5)) {
+                if (((CFieldContext *) v6)->func_ov002_020d9e58(*(struct UnkS32x2 *) &v5)) {
                     if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         mUnk_5b0[i]->func_v22(v9, -1, 0);
                     }
@@ -464,10 +464,10 @@ void CFieldActor::func_ov002_020f7724(s32 a1, s32 a2) {
     mUnk_7b8 = a2;
 }
 
-void func_ov002_020f7740(CFieldActor *a0) {
-    a0->mUnk_7dc = a0->mUnk_7dc & ~1;
-    a0->mUnk_7b6 = 0x1cc;
-    a0->mUnk_7b8 = 0x18;
+void CFieldActor::func_ov002_020f7740() {
+    mUnk_7dc = mUnk_7dc & ~1;
+    mUnk_7b6 = 0x1cc;
+    mUnk_7b8 = 0x18;
 }
 
 void CFieldActor::func_ov002_020f7764(s32 a1, s32 a2) {
@@ -554,7 +554,7 @@ s32 CFieldActor::func_v24() {
     return mUnk_0c == 2;
 }
 
-void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
+void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     CFieldContext *const v1 = GetData_020f7514();
     s32 v2;
     CMapPlacementDataLayerFloorAttribute *v3;
@@ -570,13 +570,13 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
 
     v2 = 0;
     v3 = (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.func_0203fdd8(8);
-    v4 = (a0->mUnk_7dc & 0x200) != 0;
-    v5 = a0->mUnk_7b6;
+    v4 = (mUnk_7dc & 0x200) != 0;
+    v5 = mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
         v7 = data_020b7954.func_0203f478(data_ov002_021260e0->mUnk_1f30);
         if (v3 != 0) {
-            v2 = v3->func_02040d1c(v3->func_02040df8(a0->func_v11()));
+            v2 = v3->func_02040d1c(v3->func_02040df8(func_v11()));
         }
         switch (v2) {
             case 0:
@@ -665,16 +665,15 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
                 break;
         }
     }
-    v8 = a0->mUnk_7b6;
+    v8 = mUnk_7b6;
     if (v8 == 0xd && v5 != 0x1d0) {
         v5 = v8;
     }
     if (v5 >= 0 && a1 != 0) {
-        if (a0->mUnk_7c0 == 0) {
+        if (mUnk_7c0 == 0) {
             data_020b617c.func_0202208c(v5);
         } else {
-            v9 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1, (struct UnkS32x2 *) a0->func_v11(), 0,
-                                     0x60, 0x15e);
+            v9 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1, (struct UnkS32x2 *) func_v11(), 0, 0x60, 0x15e);
             if (v9 > 0) {
                 data_020b617c.func_0202209c(v5, v9);
             }
@@ -687,15 +686,15 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
         return;
     }
     UnkStruct_02023088 sp4;
-    sp4.mUnk_02 = v6 + 0x190 + a0->mUnk_7ba;
-    v10 = (a0->func_v11());
+    sp4.mUnk_02 = v6 + 0x190 + mUnk_7ba;
+    v10 = (func_v11());
     v11 = v10->mUnk_00;
     sp4.mUnk_34.mUnk_00 = v11;
     v12 = v10->mUnk_04;
     sp4.mUnk_34.mUnk_04 = v12;
-    sp4.mUnk_34.mUnk_00 = v11 + (a0->mUnk_7b4 << 0xc);
-    sp4.mUnk_34.mUnk_04 = v12 + (a0->mUnk_7b5 << 0xc);
-    sp4.mUnk_0a = a0->mUnk_124;
+    sp4.mUnk_34.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
+    sp4.mUnk_34.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
+    sp4.mUnk_0a = mUnk_124;
     sp4.mUnk_24 = v1->func_v11(-1)->mUnk_7f8;
     data_020b6468.func_020237f0(&sp4);
 }

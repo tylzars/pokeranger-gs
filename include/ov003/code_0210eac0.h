@@ -89,5 +89,3 @@ struct Unkov003_0210f614B {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s32 mUnk_04;
 };
-
-void func_ov003_0210f194(CSkyEnvEffectManage *a0, s32 a1, s32 a2, s32 a3);

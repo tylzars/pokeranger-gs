@@ -93,7 +93,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
             }
         }
     }
-    v7 = func_02021700((CScriptData *) (a1 + 0x1fb8));
+    v7 = ((CScriptData *) (a1 + 0x1fb8))->func_02021700();
     if (v7) {
         v8 = a0->mUnk_14;
         switch (v8) {
@@ -215,15 +215,15 @@ void UnkStruct_02105938::func_ov002_02105978() {
     mUnk_00 = 0;
 }
 
-s32 func_ov002_021059b4(struct UnkStruct_02105938 *a0, s32 a1, Unk020031ac *a2) {
+s32 UnkStruct_02105938::func_ov002_021059b4(s32 a1, Unk020031ac *a2) {
     s32 v1;
     s32 v2;
     Unkov002_02105590 *v3;
 
     v1 = 0;
-    if (a0->mUnk_04) {
-        for (v2 = 0; v2 < a0->mUnk_00; v2++) {
-            v3 = &a0->mUnk_04[v2];
+    if (mUnk_04) {
+        for (v2 = 0; v2 < mUnk_00; v2++) {
+            v3 = &mUnk_04[v2];
             if (v3->mUnk_10 != 0) {
                 v1 |= func_ov002_02105590(v3, a1, a2);
             }

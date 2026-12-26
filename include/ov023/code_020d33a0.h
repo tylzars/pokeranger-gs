@@ -138,7 +138,6 @@ struct Unkov023_020d3420C {
     /* 8 */ s32 mUnk_08;
 };
 
-void func_ov023_020d33a0(CWaterEnemyObjectManage *a0);
 CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
 void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d5c8c(CWaterActor::CDrawBlur *a0);

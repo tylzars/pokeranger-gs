@@ -162,12 +162,12 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
         case 2:
             if (v1 != 0 && v1->func_ov003_020f3b38() == 0) {
-                func_ov003_020e4a34((Unkov003_020e45d8 *) v2);
+                ((Unkov003_020e45d8 *) v2)->func_ov003_020e4a34();
             }
             break;
     }
     if (func_ov003_020d1634() != 0) {
-        func_02012f04(&v3, v1);
+        v3.func_02012f04(v1);
         if (func_02012f54(&v3) == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
                 a1->func_ov003_020d3d80(2);

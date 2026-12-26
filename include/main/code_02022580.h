@@ -266,6 +266,8 @@ struct Unk02030ad0B {
     /* a */ s16 mUnk_0a;
 };
 
+struct Unk0202e3fc;
+struct Unk0202ed8c;
 class CEnvEffectBase : public CDrawable {
 public:
     void func_02029290(s32 a1);
@@ -302,6 +304,8 @@ public:
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
     void func_020292c4(struct Unk02029298B *a1);
     void func_020293ec(struct Unk020293ecB *a1, s32 a2);
+    s32 func_0202e4d0(struct Unk0202e3fc *a1);
+    s32 func_0202e6f0(struct Unk0202ed8c *a1, s32 a2);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -348,6 +352,21 @@ public:
     void *func_02029a94(s32 a1);
     s32 func_0202a34c(s32 a1, s32 a2);
     void func_0202a2e0(s32 a1);
+    s32 func_02029ac4(s32 a1);
+    s32 func_02029c04(s32 a1);
+    s32 func_02029d1c(s32 a1);
+    s32 func_02029d8c(s32 a1);
+    s32 func_02029e9c(s32 a1);
+    s32 func_02029f84(s32 a1);
+    s32 func_02029ff4(s32 a1);
+    s32 func_0202a09c(s32 a1);
+    void func_0202a130(s32 a1);
+    void func_0202a160(s32 a1);
+    void func_0202a190(s32 a1);
+    void func_0202a1d0(s32 a1);
+    void func_0202a23c(s32 a1);
+    void func_0202a290(s32 a1);
+    struct Unk01ff8050B **func_0202a30c();
 
     /* 000 */ CNCGRFile mUnk_00;
     /* 01c */ CNCLRFile mUnk_1c;
@@ -372,6 +391,7 @@ struct Unk02022c14B {
     /* 10 */ CActor *mUnk_10;
 };
 
+struct Unk02027a38B;
 class UnkStruct_020287f4 {
 public:
     UnkStruct_020287f4();
@@ -438,6 +458,11 @@ public:
     void func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
     void func_02028980(CActor *a1);
     void func_020289b8(s32 a1);
+    void func_02025e44(s32 a1, s32 a2, s32 a3);
+    void func_02025ea8(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_02027848(struct Unk02027a38B *a1, struct UnkS16x2 *a2);
+    void func_02027f98();
+    s32 func_02028130();
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];

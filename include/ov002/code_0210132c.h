@@ -48,6 +48,7 @@ public:
     virtual u16 func_v2(CFieldContext *a1, u16 a2);
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
     virtual s32 func_v9(CFieldContext *a1);
+    void func_ov002_021048f4();
 
     /* 08 */ CFieldPlayer *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];

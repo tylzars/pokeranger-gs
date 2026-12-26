@@ -23,6 +23,7 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020ebd18.h"
 #include "main/code_020096fc.h"
+#include "ov003/code_020e9ebc.h"
 
 struct Unkov003_020ec980B;
 
@@ -35,7 +36,7 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, Unkov003_020ead48 *a1) {
     s32 v2;
     Unk02012f04_2 sp8;
 
-    func_02012f04(&sp8, (*&data_ov003_0211e22c));
+    sp8.func_02012f04((*&data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
     for (v3 = (Unkov003_020ec980B **) func_02012f54(&sp8); v3; v3 = (Unkov003_020ec980B **) func_02012f54(&sp8)) {
@@ -83,7 +84,7 @@ s32 func_ov003_020ecadc(Unkov003_020ead48 *a0) {
         if (a0->mUnk_ed0->mUnk_22 >= 3 && a0->mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && func_ov003_020eb4f4((Unkov003_020ea56cV *) a0->mUnk_ed0) != 0) {
+        if (b && ((Unkov003_020ea56cV *) a0->mUnk_ed0)->func_ov003_020eb4f4() != 0) {
             func_ov003_020ec814(a0);
             return 1;
         }
@@ -91,18 +92,18 @@ s32 func_ov003_020ecadc(Unkov003_020ead48 *a0) {
     return 0;
 }
 
-void func_ov003_020ecb40(Unkov003_020ecb40 *a0) {
-    a0->mUnk_7c.mUnk_00 = 0;
-    func_0200abe0(&a0->mUnk_04);
-    func_0200abec((s32) &a0->mUnk_04);
-    func_0200abfc((s32) &a0->mUnk_04);
-    func_0200ac0c((s32) &a0->mUnk_04);
-    a0->mUnk_17c.mUnk_00 = 0;
-    func_0200abe0(&a0->mUnk_104);
-    func_0200abec((s32) &a0->mUnk_104);
-    func_0200abfc((s32) &a0->mUnk_104);
-    func_0200ac0c((s32) &a0->mUnk_104);
-    a0->mUnk_204.mUnk_00 = 0;
+void Unkov003_020ecb40::func_ov003_020ecb40() {
+    mUnk_7c.mUnk_00 = 0;
+    func_0200abe0(&mUnk_04);
+    func_0200abec((s32) &mUnk_04);
+    func_0200abfc((s32) &mUnk_04);
+    func_0200ac0c((s32) &mUnk_04);
+    mUnk_17c.mUnk_00 = 0;
+    func_0200abe0(&mUnk_104);
+    func_0200abec((s32) &mUnk_104);
+    func_0200abfc((s32) &mUnk_104);
+    func_0200ac0c((s32) &mUnk_104);
+    mUnk_204.mUnk_00 = 0;
 }
 
 struct Unkov003_020ecba4 {
@@ -157,21 +158,21 @@ void func_ov003_020ecba4(Unkov003_020ecba4 *a0, s32 a1) {
         }
         func_ov003_020ece40((Unkov003_020ece40 *) a0, v4 << 0xc, 0x94000);
     }
-    func_0200b888(&a0->mUnk_204, v1, 0x1000, 0);
-    func_0200b2c0(&a0->mUnk_204);
+    a0->mUnk_204.func_0200b888(v1, 0x1000, 0);
+    a0->mUnk_204.func_0200b2c0();
     v5 = a0->mUnk_28c;
     if (v5 != 0) {
         if (v1 < 9) {
-            func_0200b888(v5, 0xb, 0x1000, 0);
+            v5->func_0200b888(0xb, 0x1000, 0);
         } else if (v1 == 9) {
-            func_0200b888(v5, 0xc, 0x1000, 0);
+            v5->func_0200b888(0xc, 0x1000, 0);
         } else {
-            func_0200b888(v5, 0xd, 0x1000, 0);
+            v5->func_0200b888(0xd, 0x1000, 0);
         }
-        func_0200b2c0(a0->mUnk_28c);
+        a0->mUnk_28c->func_0200b2c0();
     }
-    func_0200b2c0(&a0->mUnk_7c);
-    func_0200b2c0(&a0->mUnk_17c);
+    a0->mUnk_7c.func_0200b2c0();
+    a0->mUnk_17c.func_0200b2c0();
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((CActor *) v6)->func_v2(a1);
@@ -229,17 +230,17 @@ void func_ov003_020ecd08(Unkov003_020ecd08_2 *a0) {
     sp10.mUnk_04 = v2;
     v3 = a0->mUnk_28c;
     if (v3 != 0) {
-        func_0200b95c((CG2DCell *) v3, GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
+        ((CG2DCell *) v3)->func_0200b95c(GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
     }
     v4 = a0->mUnk_294 + 0x3000;
     sp8.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    func_0200b95c(&a0->mUnk_7c, GX_GetOBJVRamModeChar(), v1, &sp8);
+    a0->mUnk_7c.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp8);
     v5 = a0->mUnk_294 + 0x16000;
     sp0.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    func_0200b95c(&a0->mUnk_17c, GX_GetOBJVRamModeChar(), v1, &sp0);
-    func_0200b95c(&a0->mUnk_204, GX_GetOBJVRamModeChar(), v1, &sp10);
+    a0->mUnk_17c.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp0);
+    a0->mUnk_204.func_0200b95c(GX_GetOBJVRamModeChar(), v1, &sp10);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((CActor *) v6)->func_v3();
@@ -299,7 +300,7 @@ Unkov003_020ed1d0::Unkov003_020ed1d0() {
 Unkov003_020ecb40::~Unkov003_020ecb40() {}
 
 Unkov003_020ed1d0::~Unkov003_020ed1d0() {
-    func_ov003_020ed1d0(this);
+    func_ov003_020ed1d0();
 }
 
 void func_ov003_020ed18c(Unkov003_020ed18c *a0) {
@@ -309,7 +310,7 @@ void func_ov003_020ed18c(Unkov003_020ed18c *a0) {
     v1 = a0->mUnk_190;
     v2 = 0;
     do {
-        func_ov003_020ecb40(v1);
+        v1->func_ov003_020ecb40();
         v2++;
         v1++;
     } while (v2 < 7);
@@ -318,24 +319,24 @@ void func_ov003_020ed18c(Unkov003_020ed18c *a0) {
     a0->mUnk_04 = 0;
 }
 
-void func_ov003_020ed1d0(Unkov003_020ed1d0 *a0) {
+void Unkov003_020ed1d0::func_ov003_020ed1d0() {
     s32 v1;
     struct Unkov003_020ecb40 *v2;
 
     v1 = 0;
-    a0->mUnk_108.mUnk_00 = (UnkStruct_0200ab40 *) v1;
-    v2 = a0->mUnk_190;
+    mUnk_108.mUnk_00 = (UnkStruct_0200ab40 *) v1;
+    v2 = mUnk_190;
     do {
-        func_ov003_020ecb40(v2);
+        v2->func_ov003_020ecb40();
         v1++;
         v2++;
     } while (v1 < 7);
-    func_0200abe0(&a0->mUnk_08);
-    func_0200abec((s32) &a0->mUnk_08);
-    func_0200abfc((s32) &a0->mUnk_08);
-    func_0200ac0c((s32) &a0->mUnk_08);
-    a0->mUnk_3a70 = 0;
-    a0->mUnk_04 = 0;
+    func_0200abe0(&mUnk_08);
+    func_0200abec((s32) &mUnk_08);
+    func_0200abfc((s32) &mUnk_08);
+    func_0200ac0c((s32) &mUnk_08);
+    mUnk_3a70 = 0;
+    mUnk_04 = 0;
 }
 
 struct Unkov003_020ed230C {
