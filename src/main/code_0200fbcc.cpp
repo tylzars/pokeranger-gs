@@ -296,7 +296,7 @@ void func_0201006c(struct Unk0200ed34 *a0) {
     func_02001124(a0);
 }
 
-// non-matching: regs, order
+// non-matching: regs
 s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk0201009cW *v1 __attribute__((aligned(4)));
     u32 v3;
@@ -308,6 +308,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 v11;
     s32 v12;
     u32 v13;
+    u32 v16;
     s32 v15;
 
     v1 = (struct Unk0201009cW *) func_02003060((s32 *) a0, 0);
@@ -351,7 +352,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     } else {
         v13 = v1->mUnk_0a;
         v12 = v5 + a2 * 0x28;
-        if (v9 < v13) {
+        if (v13 > v9) {
             do {
                 if ((a4 & v10[v9].mUnk_00) != 0) {
                     v12 += v10[v9].mUnk_08 << 3;
@@ -362,7 +363,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
     v12 = v12 + (a3 << 4);
     v15 = v1->mUnk_20;
-    u32 v16 = 0;
+    v16 = 0;
     if (v16 < v1->mUnk_0b) {
         do {
             if ((a4 & v1->mUnk_24->mUnk_00[v16].mUnk_00) != 0 &&
