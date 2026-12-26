@@ -1208,7 +1208,7 @@ alias func_0204a9dc _Z13func_0204a9dcPv 0
 alias func_0204a9e0 _Z13func_0204a9e0v 0
 alias func_0204aaa0 _Z13func_0204aaa0i 0
 alias func_0204ab3c _Z13func_0204ab3cP15WirelessMessage 0
-alias func_0204ac08 _Z13func_0204ac08PFvvEi 0
+alias func_0204ac08 _Z13func_0204ac08PFvP15WirelessMessageEi 0
 alias func_0204ac28 _Z13func_0204ac28v 0
 alias func_0204ac88 _Z13func_0204ac88i 0
 alias func_0204ad64 _Z13func_0204ad64v 0
@@ -3509,7 +3509,7 @@ alias func_ov027_020e9358 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9358Ev 0
 alias func_ov027_020e9364 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9364Ev 0
 alias func_ov027_020e9370 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9370Ev 0
 alias func_ov027_020e939c _ZN24UnkStruct_ov027_020e8de019func_ov027_020e939cEi 0
-alias MissionDownloadCallback _Z23MissionDownloadCallbackii 0
+alias MissionDownloadCallback _Z23MissionDownloadCallbackiii 0
 alias MissionDownloadEndCallback _Z26MissionDownloadEndCallbackv 0
 alias IsDownloadRequestDone _Z21IsDownloadRequestDonev 0
 alias ClearAttrs _ZN24UnkStruct_ov027_020e8de010ClearAttrsEv 0
@@ -5060,7 +5060,6 @@ alias _Z4Initz _ZN8Rc4State4InitEPKhj 0
 alias _Z5Cryptz _ZN8Rc4State5CryptEPhjS0_ 0
 alias _Z20SumTexVramBlockSizesz SumTexVramBlockSizes 0
 alias _Z13func_0206a700z func_0206a700 0
-alias _Z13func_0206deb0z func_0206deb0 0
 alias _Z13func_0207112cz func_0207112c 0
 alias _Z13func_02071960z func_02071960 0
 alias _Z21GX_ResetBankForSubOBJz GX_ResetBankForSubOBJ 0
@@ -5568,7 +5567,6 @@ alias _Z19func_ov003_02117cb4z _ZN13CSkyGameScene19func_ov003_02117cb4Ev 0
 alias _Z19func_ov003_021181a0z _ZN21CSkyGamePlayerControl19func_ov003_021181a0EP18Unkov003_0211806cBi 0
 alias _Z19func_ov004_0226c184iii func_ov004_0226c184 0
 alias _Z19func_ov004_0226c1c0iP11Unk02000e68 func_ov004_0226c1c0 0
-alias _Z19func_ov004_0226c210P17Unkov004_0226c210 func_ov004_0226c210 0
 alias _Z19func_ov004_0226c4f4v func_ov004_0226c4f4 0
 alias _Z19func_ov004_0226c524Ph func_ov004_0226c524 0
 alias _Z19func_ov004_0226c5b8iiiii func_ov004_0226c5b8 0
@@ -10491,3 +10489,12 @@ alias data_020b4d90 data_020b4d88 8
 alias data_020b4d94 data_020b4d88 12
 alias data_ov015_020d1b14 _ZTV11CQuestScene 8
 alias data_ov028_020dd21c _ZTV16CDemoLargeBmpMap 8
+alias data_ov004_022f2978 gDownloadHasApInfo 0
+alias data_ov004_022f297c gDownloadEncodedToken 0
+alias data_ov004_022f2984 gDownloadUrl 0
+alias data_ov004_022f298c gDownloadCallback 0
+alias data_ov004_022f2a20 gDownloadApInfo 0
+alias data_ov004_022b0020 gDownloadActionCount 0
+alias data_ov004_022b002c gDownloadActionList 0
+alias data_ov004_022f2adc gDownloadCountBuffer 0
+alias data_ov004_022b0038 gDownloadActionContents 0

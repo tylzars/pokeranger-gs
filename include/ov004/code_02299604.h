@@ -2,68 +2,51 @@
 
 #include "ov004/code_02298b10.h"
 #include "types.h"
+#include "code_02274d3c_types.h"
 
-struct HttpField;
 struct HttpRequest;
 struct HttpResponse;
-struct Unkov004_0229a0acB;
-struct Unkov004_0229cd9c;
+struct DownloadRequest;
 struct HttpQueueEntry;
 struct Unk02077c44;
-struct CPSCaInfo;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-typedef struct Unkov004_0229a0acB {
-    /* 000 */ u8 pad_00[0x800];
-    /* 800 */ char *mHost;
-    /* 804 */ u8 pad_804[0xc];
-    /* 810 */ s32 (*mCheckFlagsCallback)(s32);
-    /* 814 */ struct CPSCaInfo **mAuthorities;
-    /* 818 */ s32 mAuthorityCount;
-    /* 81c */ u8 pad_81c[0x14];
-} Unkov004_0229a0acB;
-
-typedef struct Unkov004_0229cd9c {
+struct DownloadRequest {
     /* 00 */ s32 mHttpId;
     /* 04 */ s32 mKind;
-    /* 08 */ s32 (*mCallback)(...);
+    /* 08 */ void (*mCallback)(s32, s32, s32);
     /* 0c */ struct Unk02077c44 *mDoneQueue;
     /* 10 */ void *mData;
     /* 14 */ s32 mRequestedAmount;
-    /* 18 */ u8 *mListBuffer;
+    /* 18 */ char *mListBuffer;
     /* 1c */ u8 *mEncodedOffset;
     /* 20 */ u8 *mEncodedCount;
-} Unkov004_0229cd9c;
+};
 
 extern const char gHttpBoundaryTemplate[];
 extern struct HttpQueueEntry *gHttpCurrentEntry;
-extern u8 gHttpEntropy[];
 
-struct HttpRequest *CreateHttpRequest(char *a0, s32 a1, u8 *a2, s32 a3, void (*a4)(...), struct Unkov004_0229cd9c *a5);
-s32 DeleteHttpRequestAndResponse(struct HttpRequest *a0);
-void FreeHttpFields(struct HttpField *a0);
-s32 DeleteHttpRequest(struct HttpRequest *a0);
-s32 StartHttpRequest(struct HttpRequest *a0);
+s32 DeleteHttpRequest(struct HttpRequest *request);
 void CancelHttpRequests(void);
-s32 ResolveHttpHost(struct HttpRequest *a0);
-void DeleteHttpResponse(struct HttpResponse *a0);
-s32 LocateHttpHeaderValue(struct HttpResponse *a0, const char *a1, s32 *a2);
-s32 GetHttpHeaderValue(struct HttpResponse *a0, char *a1, char **a2);
-s32 GetHttpBody(struct HttpResponse *a0, char **a1);
-s32 IgnoreHttpCertDate(s32 a0);
+s32 ResolveHttpHost(struct HttpRequest *request);
+s32 LocateHttpHeaderValue(struct HttpResponse *response, const char *name, s32 *valueStart);
 void MixHttpRandomEntropy(void);
-s32 OpenHttpSocket(struct HttpRequest *a0);
-s32 CloseHttpSocket(struct HttpRequest *a0, s32 a1);
-void FinishCloseHttpSocket(s32 a0, s32 a1);
-s32 ConnectHttpSocket(struct HttpRequest *a0, s32 a1, s32 a2, s32 a3);
-s32 ReceiveHttpData(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
-s32 SendHttpData(struct HttpRequest *a0, s32 a1, void *a2, s32 a3, s32 a4);
-struct HttpRequest *ShutdownHttpSocket(struct HttpRequest *a0, s32 a1);
-s32 CompareHttpString(const char *a0, const char *a1);
+s32 OpenHttpSocket(struct HttpRequest *request);
+s32 CloseHttpSocket(struct HttpRequest *request, s32 socket);
+void FinishCloseHttpSocket(s32 unused, s32 socket);
+s32 ConnectHttpSocket(struct HttpRequest *request, s32 socket, s32 address, s32 port);
+s32 ReceiveHttpData(struct HttpRequest *request, s32 socket, void *buffer, s32 size, s32 flags);
+s32 SendHttpData(struct HttpRequest *request, s32 socket, void *data, s32 size, s32 flags);
 
-#ifdef __cplusplus
-}
-#endif
+extern u8 gHttpEntropy[];
+struct HttpRequest *CreateHttpRequest(char *url, s32 method, char *body, s32 bodySize,
+                                      void (*callback)(s32, struct HttpResponse *, struct DownloadRequest *),
+                                      struct DownloadRequest *param);
+s32 DeleteHttpRequestAndResponse(struct HttpRequest *request);
+void FreeHttpFields(struct HttpField *list);
+s32 StartHttpRequest(struct HttpRequest *request);
+void DeleteHttpResponse(struct HttpResponse *response);
+s32 GetHttpHeaderValue(struct HttpResponse *response, char *name, char **value);
+s32 GetHttpBody(struct HttpResponse *response, char **body);
+u32 IgnoreHttpCertDate(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
+void ShutdownHttpSocket(struct HttpRequest *request, s32 socket);
+s32 CompareHttpString(const char *first, const char *second);

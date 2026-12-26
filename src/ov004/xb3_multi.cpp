@@ -1,0 +1,145 @@
+#include "ov004/xb3_multi.h"
+#include "ov004/usb_next.h"
+#include "ov004/sub_screen_message.h"
+#include "registers.h"
+#include "ov004/dispcnt_window.h"
+#include "ov004/task_input.h"
+#include "ov004/menu_pair_loading.h"
+#include "ov004/application.h"
+#include "ov004/blend_brightness_fade.h"
+#include "ov004/hl_scr.h"
+#include "ov004/slide_buttons.h"
+#include "ov004/sound_data.h"
+#include "ov004/ap_screen.h"
+#include "ov004/usb.h"
+#include "ov004/code_022969a4.h"
+#include "types.h"
+#include "code_020757a8.h"
+#include "code_02075988.h"
+#include "vram_load_2d_graphics.h"
+
+void SetupXb3Multi(void) {
+    gXb3MultiChosen = FALSE;
+    LoadXb3MultiFilesAndSetBgCnt();
+    LoadHlScr(8);
+    ShowSubScreenMessage(0x38, -1, 0);
+    CreateObjectsForMenuPair(1);
+    PrintMessage(0x27);
+    SetUpdateFunction(StartXb3MultiFadeIn);
+}
+
+void LoadXb3MultiFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep2.ncg.l", GX_LoadBG2Char);
+    LoadFileToVram("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb3Multi.nsc.l", GX_LoadBG2Scr);
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
+}
+
+void StartXb3MultiFadeIn(void) {
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    CombineDispcntBits(1, 1);
+    CombineDispcntBits(0, 0x15);
+    SetUpdateFunction(UpdateXb3MultiFadeIn);
+}
+
+u8 gXb3MultiChosen;
+
+void UpdateXb3MultiFadeIn(void) {
+    int fadeSlotBusy;
+    fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
+    if ((fadeSlotBusy == 0) &&
+        (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
+        CreateSlideButtonsForMenuPair(6);
+        SetUpdateFunction(UpdateXb3MultiButtonsIn);
+    }
+}
+
+void UpdateXb3MultiButtonsIn(void) {
+    if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
+        return;
+    }
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateXb3Multi);
+}
+
+void UpdateXb3Multi(void) {
+    UpdateXb3MultiInput();
+    UpdateXb3MultiNop();
+    UpdateXb3MultiResult();
+}
+
+void UpdateXb3MultiInput(void) {
+    BOOL keysPressed;
+
+    if (AreKeysPressed(PAD_KEY_A)) {
+        SetButtonResultIfNone(1);
+    }
+    keysPressed = AreKeysPressed(PAD_KEY_B);
+    if (!keysPressed) {
+        return;
+    }
+    SetButtonResultIfNone(0);
+}
+
+void UpdateXb3MultiNop(void) {}
+
+void UpdateXb3MultiResult(void) {
+    switch (GetButtonResult()) {
+        default:
+            return;
+        case 0:
+            StartSoundSeq(7);
+            break;
+        case 1:
+            StartSoundSeq(6);
+            gXb3MultiChosen = TRUE;
+            break;
+    }
+    SetUpdateFunction(StartXb3MultiClose);
+}
+
+void StartXb3MultiClose(void) {
+    DisableButtonTouch();
+    StartBlendBrightnessFadeWait(8);
+    SetUpdateFunction(UpdateXb3MultiFadeOut);
+}
+
+void UpdateXb3MultiFadeOut(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {
+        return;
+    }
+    StartSlideButtonsOut();
+    if (gXb3MultiChosen == FALSE) {
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+    }
+    StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    SetUpdateFunction(UpdateXb3MultiRelease);
+}
+
+void UpdateXb3MultiRelease(void) {
+    int queryResult;
+    queryResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
+    if ((queryResult == 0) &&
+        (((gXb3MultiChosen != FALSE ||
+           (queryResult = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB), queryResult == 0)) &&
+          (queryResult = IsSlideButtonsNotSlidingOut(), queryResult != 0)))) {
+        ReleaseBgTextCanvasOfScreen(0);
+        if (gXb3MultiChosen == FALSE) {
+            HideSubScreenMessage();
+            ClearDispcntBits(1, 1);
+        }
+        ClearDispcntBits(0, 0x15);
+        if (gXb3MultiChosen == FALSE) {
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(CreateAp);
+            return;
+        }
+        SetPrimaryMenuPair(2, 1);
+        SetUpdateFunction(SetupUsb);
+    }
+}

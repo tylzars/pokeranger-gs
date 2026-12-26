@@ -1,8 +1,6 @@
 #include "ov004/led_pattern_send.h"
 #include "types.h"
-
-u32 PM_GetLEDPattern(u32 *patternBuf);
-u32 PMi_SendLEDPatternCommand(u32 pattern);
+#include "code_020805dc.h"
 
 void SendLedPatternWirelessIfDifferent(void) {
     int result;

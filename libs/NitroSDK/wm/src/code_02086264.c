@@ -6,18 +6,18 @@
 void DC_InvalidateRange(void *addr, u32 size);
 void DC_StoreRange(const void *addr, u32 size);
 
-int WM_SetMPDataToPortEx(WMCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6) {
+int WM_SetMPDataToPortEx(WirelessMessageCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6) {
     u16 ok = 1;
     WMStatus *st = GetSystemWork()->st;
     int r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
-    DC_InvalidateRange(&st->mUnk_188, 2);
-    if (st->mUnk_188 == 0) {
-        DC_InvalidateRange(&st->mUnk_182, 2);
-        ok = st->mUnk_182;
-        DC_InvalidateRange(&st->mUnk_086, 2);
+    DC_InvalidateRange(&st->mOwnMemberIndex, 2);
+    if (st->mOwnMemberIndex == 0) {
+        DC_InvalidateRange(&st->mConnectedChildren, 2);
+        ok = st->mConnectedChildren;
+        DC_InvalidateRange(&st->mMpReadyBitmap, 2);
     }
     if (a2 == 0) {
         return 6;

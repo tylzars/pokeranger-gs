@@ -32,7 +32,7 @@ extern "C" {
 #endif
 
 s32 WM_SetIndCallback(WirelessMessageCallback callback);
-int WM_SetPortCallback(u32 port, WMCallback callback, void *arg);
+int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg);
 int WM_ReadStatus(void *statusBuf);
 int WM_GetMPSendBufferSize(void);
 int WM_GetMPReceiveBufferSize(void);

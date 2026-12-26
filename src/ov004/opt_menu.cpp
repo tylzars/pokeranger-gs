@@ -1,0 +1,237 @@
+#include "main/oam_entry.h"
+#include "registers.h"
+#include "ov004/rect.h"
+#include "ov004/dispcnt_window.h"
+#include "ov004/opt_menu.h"
+#include "ov004/oam_buffers.h"
+#include "ov004/code_02295cb8.h"
+#include "ov004/nce_oam.h"
+#include "ov004/blend_brightness_fade.h"
+#include "ov004/slide_buttons.h"
+#include "ov004/selection_objects.h"
+#include "ov004/application.h"
+#include "ov004/jb2_menu.h"
+#include "ov004/task_input.h"
+#include "ov004/hl_scr.h"
+#include "ov004/menu_pair_loading.h"
+#include "ov004/menu_pair_objects.h"
+#include "ov004/sound_data.h"
+#include "ov004/yb5_multi.h"
+#include "ov004/jb5_info.h"
+#include "ov004/opt_menu_message.h"
+#include "ov004/code_0228f694.h"
+#include "ov004/sub_screen_message.h"
+#include "types.h"
+#include "code_02274288.h"
+#include "wifi_settings_nvram_backup.h"
+#include "cache_flush_and_invalidate.h"
+#include "code_020724c8.h"
+#include "code_020757a8.h"
+#include "code_02075988.h"
+#include "vram_load_2d_graphics.h"
+#include "code_02079d64.h"
+
+const u8 gOptMenuPaletteRows[3] = {1, 2, 3};
+const u16 gOptMenuOamEntryPosition[2] = {0xe0, 0x84};
+const Rect gOptMenuSelectionRects[3] = {{6, 0x22, 0xea, 0x36}, {6, 0x4e, 0xea, 0x62}, {6, 0x7a, 0xea, 0x8e}};
+const Rect gOptMenuRects[3] = {{8, 0x24, 0xf8, 0x44}, {8, 0x50, 0xf8, 0x70}, {8, 0x7c, 0xf8, 0x9c}};
+u8 gOptMenuEntryChosen;
+u8 gOptMenuSelectedIndex;
+OamEntry *gOptMenuOamEntry;
+void *gYbBgOption1Ncl;
+
+void SetupOptMenu(void) {
+    OamEntry *oamEntry;
+
+    gOptMenuEntryChosen = 0;
+    LoadOptMenuFilesAndSetBgCnt();
+    LoadHlScr(0x10);
+    LoadMenuPairScreenMap(3);
+    ShowSubScreenMessage(0x39, -1, 0);
+    gOptMenuOamEntry = CreateOamEntryFromNceImage(0, 0x5b);
+    oamEntry = gOptMenuOamEntry;
+    oamEntry->mAttr01 = ((gOptMenuOamEntryPosition[0] & 0x1ff) << 16) |
+                        ((oamEntry->mAttr01 & 0xfe00ff00) | (gOptMenuOamEntryPosition[1] & 0xff));
+    oamEntry = gOptMenuOamEntry;
+    oamEntry->mAttr2 = (oamEntry->mAttr2 & ~0xc00) | 0xc00;
+    PlaceSelectionCorners(
+        gOptMenuSelectionRects[gOptMenuSelectedIndex].mX, gOptMenuSelectionRects[gOptMenuSelectedIndex].mRight,
+        gOptMenuSelectionRects[gOptMenuSelectedIndex].mY, gOptMenuSelectionRects[gOptMenuSelectedIndex].mBottom);
+    SetUpdateFunction(StartOptMenuFadeIn);
+}
+
+void LoadOptMenuFilesAndSetBgCnt(void) {
+    char ybBgOptionNclName[] = "char/ybBgOption.ncl.l";
+    char ybBgOption1NclName[] = "char/ybBgOption1.ncl.l";
+    DWCWiFiInfo wifiInfo;
+    u8 *copyFrom;
+    u8 *copyTo;
+    s32 index;
+    u8 *palette;
+
+    LoadFileToVram("char/jbBgOption.ncg.l", GX_LoadBG2Char);
+    LoadFileToVram("char/jb5OptMenu.nsc.l", GX_LoadBG2Scr);
+    gYbBgOption1Ncl = LoadFile(BuildFilePathWithLanguage(ybBgOption1NclName), NULL, 4);
+    palette = (u8 *) LoadFile(BuildFilePathWithLanguage(ybBgOptionNclName), NULL, 4);
+    DWCi_BM_GetWiFiInfo(&wifiInfo);
+    if (wifiInfo.mAttestedUserId == 0) {
+        copyFrom = palette + 0xc0;
+        copyTo = palette + 0x40;
+        for (index = 0; index < 2; index++, copyFrom += 0x20, copyTo += 0x20) {
+            MI_CpuCopy8(copyFrom, copyTo, 0x20);
+        }
+    }
+    DC_FlushRange(palette, 0x200);
+    GX_LoadBGPltt(palette, 0, 0x200);
+    DeleteLoadedFile(palette);
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
+}
+
+void StartOptMenuFadeIn(void) {
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+    CombineDispcntBits(1, 1);
+    CombineDispcntBits(0, 0x14);
+    SetUpdateFunction(UpdateOptMenuFadeIn);
+}
+
+void UpdateOptMenuFadeIn(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
+        IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0) {
+        CreateSlideButtonsForMenuPair(0);
+        SetUpdateFunction(UpdateOptMenuButtonsIn);
+    }
+}
+
+void UpdateOptMenuButtonsIn(void) {
+    if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
+        EnableButtonTouch();
+        SetUpdateFunction(UpdateOptMenu);
+    }
+}
+
+void UpdateOptMenu(void) {
+    UpdateOptMenuInput();
+    UpdateOptMenuNop();
+    UpdateOptMenuResult();
+}
+
+void UpdateOptMenuInput(void) {
+    u32 rectIndex;
+
+    for (rectIndex = 0; rectIndex < 3; rectIndex++) {
+        if (IsTouchPressedInRect(&gOptMenuRects[rectIndex])) {
+            SetButtonResultIfNone(1);
+            gOptMenuSelectedIndex = rectIndex;
+            PlaceSelectionCorners(gOptMenuSelectionRects[gOptMenuSelectedIndex].mX,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex].mRight,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex].mY,
+                                  gOptMenuSelectionRects[gOptMenuSelectedIndex].mBottom);
+            return;
+        }
+    }
+    if (AreKeysPressed(PAD_KEY_A)) {
+        SetButtonResultIfNone(1);
+    } else if (AreKeysPressed(PAD_KEY_B)) {
+        SetButtonResultIfNone(0);
+    } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_UP)) {
+        MoveOptMenuSelection(1);
+    } else if (AreKeysPressedOrRepeated(PAD_KEY_DIRECTION_DOWN)) {
+        MoveOptMenuSelection(3);
+    }
+}
+
+void UpdateOptMenuNop(void) {}
+
+void UpdateOptMenuResult(void) {
+    DWCWiFiInfo wifiInfo;
+
+    switch (GetButtonResult()) {
+        case 0:
+            StartSoundSeq(7);
+            break;
+        case 1:
+            DWCi_BM_GetWiFiInfo(&wifiInfo);
+            if (gOptMenuSelectedIndex != OPT_MENU_SELECTED_INFO && wifiInfo.mAttestedUserId == 0) {
+                StartSoundSeq(9);
+                SetButtonResult(BUTTON_RESULT_NONE);
+                return;
+            }
+            StartSoundSeq(6);
+            RequestOptMenuPaletteRowCopy();
+            gOptMenuEntryChosen = 1;
+            break;
+        default:
+            return;
+    }
+    SetUpdateFunction(StartOptMenuClose);
+}
+
+void StartOptMenuClose(void) {
+    DisableButtonTouch();
+    StartBlendBrightnessFadeWait(8);
+    SetUpdateFunction(UpdateOptMenuFadeOut);
+}
+
+void UpdateOptMenuFadeOut(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0) {
+        if (gOptMenuEntryChosen != 0) {
+            StartSlideButtonsOut();
+        }
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x14, 8);
+        SetUpdateFunction(UpdateOptMenuRelease);
+    }
+}
+
+void UpdateOptMenuRelease(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0 &&
+        IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 && IsSlideButtonsNotSlidingOut() != FALSE) {
+        DeleteOamEntry(gOptMenuOamEntry);
+        ReleaseSelectionObjectSlots();
+        HideSubScreenMessage();
+        DeleteLoadedFile(gYbBgOption1Ncl);
+        ClearDispcntBits(1, 1);
+        ClearDispcntBits(0, 0x14);
+        if (gOptMenuEntryChosen == 0) {
+            SetPrimaryMenuPair(0, 0);
+            SetUpdateFunction(SetupJb2Menu);
+        } else {
+            switch (gOptMenuSelectedIndex) {
+                case OPT_MENU_SELECTED_INFO:
+                    SetPrimaryMenuPair(0, 1);
+                    SetUpdateFunction(SetupJb5Info);
+                    break;
+                case OPT_MENU_SELECTED_MULTI:
+                    SetPrimaryMenuPair(0, 1);
+                    SetUpdateFunction(SetupYb5Multi);
+                    break;
+                case OPT_MENU_SELECTED_MESSAGE:
+                    SetPrimaryMenuPair(0, 1);
+                    SetUpdateFunction(SetupOptMenuMessage);
+                    break;
+            }
+        }
+    }
+}
+
+void MoveOptMenuSelection(s32 direction) {
+    if (direction == 1) {
+        gOptMenuSelectedIndex = FX_ModS32(gOptMenuSelectedIndex + 2, 3);
+    } else {
+        gOptMenuSelectedIndex = FX_ModS32(gOptMenuSelectedIndex + 1, 3);
+    }
+    StartSoundSeq(8);
+    PlaceSelectionCorners(
+        gOptMenuSelectionRects[gOptMenuSelectedIndex].mX, gOptMenuSelectionRects[gOptMenuSelectedIndex].mRight,
+        gOptMenuSelectionRects[gOptMenuSelectedIndex].mY, gOptMenuSelectionRects[gOptMenuSelectedIndex].mBottom);
+}
+
+void RequestOptMenuPaletteRowCopy(void) {
+    u8 paletteRow = gOptMenuPaletteRows[gOptMenuSelectedIndex];
+
+    RequestBgPaletteRowCopy(gYbBgOption1Ncl, paletteRow, paletteRow);
+}

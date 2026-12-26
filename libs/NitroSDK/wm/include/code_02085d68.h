@@ -19,8 +19,8 @@ extern "C" {
 #endif
 
 s32 WM_EndScan(WirelessMessageCallback callback);
-int WM_StartConnectEx(WMCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode);
-int WM_Disconnect(WMCallback callback, u32 aid);
+int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode);
+int WM_Disconnect(WirelessMessageCallback callback, u32 aid);
 
 #ifdef __cplusplus
 }

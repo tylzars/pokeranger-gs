@@ -17,7 +17,7 @@ typedef struct Unk02085aec {
 extern "C" {
 #endif
 
-int WM_EndParent(WMCallback callback);
+int WM_EndParent(WirelessMessageCallback callback);
 s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param);
 
 #ifdef __cplusplus

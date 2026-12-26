@@ -54,6 +54,8 @@ typedef struct SOCLConfig {
     /* 34 */ s32 mRwin;
 } SOCLConfig;
 
+extern const struct SOCLConfig *SOCLiConfigPtr;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

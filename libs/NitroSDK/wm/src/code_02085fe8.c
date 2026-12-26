@@ -5,12 +5,12 @@ asm void MIi_CpuClear32(u32 data, void *dest, u32 size);
 int WM_GetMPSendBufferSize(void);
 asm void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 int WMi_CheckStateEx(int paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 WMArm9Buf *GetSystemWork(void);
 void DC_InvalidateRange(void *addr, u32 size);
 int WM_GetMPReceiveBufferSize(void);
 
-int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
+int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
     WMArm9Buf *w = GetSystemWork();
     WMStatus *st = w->st;
     struct {
@@ -22,13 +22,13 @@ int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
     if (r != 0) {
         return r;
     }
-    DC_InvalidateRange(&st->mUnk_188, 2);
-    DC_InvalidateRange(&st->mUnk_0c6, 2);
-    if (st->mUnk_188 != 0 && st->mUnk_0c6 != 1) {
+    DC_InvalidateRange(&st->mOwnMemberIndex, 2);
+    DC_InvalidateRange(&st->mPwrMgtMode, 2);
+    if (st->mOwnMemberIndex != 0 && st->mPwrMgtMode != 1) {
         return 3;
     }
-    DC_InvalidateRange(&st->mUnk_00c, 4);
-    if (st->mUnk_00c == 1) {
+    DC_InvalidateRange(&st->mMpFlag, 4);
+    if (st->mMpFlag == 1) {
         return 3;
     }
     if (b & 0x3f) {
@@ -37,8 +37,8 @@ int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f) {
     if (e & 0x1f) {
         return 6;
     }
-    DC_InvalidateRange(&st->mUnk_09c, 2);
-    if (st->mUnk_09c == 0) {
+    DC_InvalidateRange(&st->mSkipSizeCheck, 2);
+    if (st->mSkipSizeCheck == 0) {
         if (b < WM_GetMPReceiveBufferSize()) {
             return 6;
         }

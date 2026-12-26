@@ -1,7 +1,6 @@
 #include "code_020783a8.h"
 #include "code_02077c2c.h"
 #include "code_020781a8.h"
-#include "ov004/code_0229768c.h"
 #include "code_02076810.h"
 
 extern char SDK_IRQ_STACKSIZE[];

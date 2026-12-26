@@ -223,12 +223,12 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     s32 base = v17->mUnk_0c[a1].mUnk_08 == 0 ? 0x6400000 : 0x6600000;
     v17->mUnk_0c[a1].mUnk_04 = a14;
     NNS_G2dCharCanvasInitForOBJ1D(&v17->mUnk_08[a1].mUnk_00,
-                                  base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5),
+                                  (void *) (base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5)),
                                   v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, 4);
     struct Unk0200696cB *line = &v17->mUnk_08[a1];
     v17->mUnk_0c[a1].mUnk_0c =
-        NNS_G2dArrangeOBJ1D(v17->mUnk_0c[a1].mUnk_00, line->mUnk_30, line->mUnk_34, line->mUnk_28, line->mUnk_2c, 0,
-                            v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
+        NNS_G2dArrangeOBJ1D((struct OamEntry *) v17->mUnk_0c[a1].mUnk_00, line->mUnk_30, line->mUnk_34, line->mUnk_28,
+                            line->mUnk_2c, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
     func_02006c4c(v17->mUnk_0c[a1].mUnk_00, v17->mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, v17->mUnk_0c[a1].mUnk_1c, 0);
     SetCanvas(&v17->mUnk_08[a1], v17->mUnk_04, a9, a10);
     v17->func_v7(a1, v17->mUnk_0c[a1].mUnk_18);
@@ -314,8 +314,8 @@ static inline void Unk02006c4c_inline(struct Unk02006c4c *oam, s32 pa, s32 pb, s
 void COBJText::func_v10(s32 a1) {
     struct Unk0200696cB *v1 = &mUnk_08[a1];
 
-    mUnk_0c[a1].mUnk_0c = NNS_G2dArrangeOBJ1D(mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34, v1->mUnk_28, v1->mUnk_2c,
-                                              0, mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
+    mUnk_0c[a1].mUnk_0c = NNS_G2dArrangeOBJ1D((struct OamEntry *) mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34,
+                                              v1->mUnk_28, v1->mUnk_2c, 0, mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
     if (mUnk_0c[a1].mUnk_14 == 1) {
         struct Unk0200726cZ widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
         s32 x = 0;

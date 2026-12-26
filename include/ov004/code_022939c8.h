@@ -1,134 +1,12 @@
 #pragma once
 
 #include "types.h"
-
-struct Unkov004_02293ae4;
-struct Unkov004_02293bb4;
-struct Unkov004_02293c50;
-struct Unkov004_02293e58;
-
-typedef struct Unkov004_02293ae4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_02293ae4;
-
-typedef struct Unkov004_02293bb4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_02293bb4;
-
-typedef struct Unkov004_02293c50 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
-    /* 10 */ u16 mUnk_10;
-} Unkov004_02293c50;
-
-typedef struct Unkov004_02293e58 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mResultCode;
-    /* 4 */ u16 mState;
-} Unkov004_02293e58;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-s32 SetWhParentParameter(void);
-void SetWhParentParameterCallback(struct Unkov004_02293ae4 *a0);
-s32 SetWhWepKey(void);
-void SetWhWepKeyCallback(struct Unkov004_02293bb4 *a0);
-s32 StartWhParent(void);
-void StartWhParentCallback(struct Unkov004_02293c50 *a0);
-s32 StartWhMP(void);
-void StartWhMPCallback(struct Unkov004_02293e58 *a0);
-s32 StartWhKeySharing(void);
-s32 EndWhKeySharing(void);
-s32 EndWhMP(void);
-
-#ifdef __cplusplus
-}
-#endif
-
 #include "code_02085794.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef void (*WhPrintFunction)(u32 flags, const char *format, ...);
-
-#ifdef __cplusplus
-}
-#endif
-
-struct WhWork;
-
-typedef struct Unkov004_022f1aa4 {
-    /* 0 */ WhPrintFunction mUnk_00;
-    /* 4 */ struct WhWork *mUnk_04;
-} Unkov004_022f1aa4;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-extern struct Unkov004_022f1aa4 gWhPrintFunction;
-
-void EndWhMPCallback(WirelessMessage *event);
-
-#ifdef __cplusplus
-}
-#endif
-
-struct Unkov004_0229409c;
-
-typedef struct Unkov004_0229409c {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_0229409c;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-s32 EndWhMPBeforeDisconnect(void);
-
-BOOL EndWhParent(void);
-s32 EndActiveWhKeySharing(void);
-void EndWhParentCallback(struct Unkov004_0229409c *a0);
-
-struct Unkov004_02294140;
-void EndWhMPBeforeDisconnectCallback(struct Unkov004_02294140 *a0);
-
-#ifdef __cplusplus
-}
-#endif
-
-struct Unkov004_022941ac;
-struct Unkov004_02294200;
-
-typedef struct Unkov004_022941ac {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_022941ac;
-
-typedef struct Unkov004_02294200 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_02294200;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-s32 DisconnectWh(void);
-void DisconnectWhCallback(struct Unkov004_022941ac *a0);
-BOOL StartWhReset(void);
-void StartWhResetCallback(struct Unkov004_02294200 *a0);
-
 #ifdef __cplusplus
 }
 #endif
@@ -137,46 +15,45 @@ void StartWhResetCallback(struct Unkov004_02294200 *a0);
 extern "C" {
 #endif
 
-void EndWhCallback(WirelessMessage *event);
-
 #ifdef __cplusplus
 }
 #endif
 
-struct Unkov004_02294298Z;
-struct Unkov004_0229440cZ;
-
-typedef struct Unkov004_02294298Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
-} Unkov004_02294298Z;
-
-typedef struct Unkov004_0229440cZ {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-} Unkov004_0229440cZ;
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-void SetWhGgid(u32 a0);
+void SetWhGgid(u32 ggid);
 u16 GetWhConnectedMask(void);
 u32 GetWhState(void);
 
 BOOL StartWhChannelSearch(void);
-s32 MeasureNextWhChannel(s32 a0);
-void StartWhMeasureChannelCallback(struct Unkov004_0229440cZ *a0);
-s32 StartWhMeasureChannel(s32 (*a0)(...), s32 a1);
+#ifdef __cplusplus
+}
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
 u16 DecideWhChannel(void);
-s32 PickWhChannel(s32 a0);
+#ifdef __cplusplus
+}
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
 BOOL ClearWhAndInitialize(void);
-
 #ifdef __cplusplus
 }
 #endif
@@ -199,27 +76,6 @@ enum {
 extern "C" {
 #endif
 
-void WhIndicationCallback(WirelessMessage *event);
-
-#ifdef __cplusplus
-}
-#endif
-
-struct Unkov004_02294748;
-
-typedef struct Unkov004_02294748 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-} Unkov004_02294748;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void StartWhInitializeCallback(struct Unkov004_02294748 *a0);
-
-s32 StartWhInitialize(void);
-
 #ifdef __cplusplus
 }
 #endif
@@ -228,11 +84,17 @@ s32 StartWhInitialize(void);
 extern "C" {
 #endif
 
-BOOL StartWhParentConnect(u32 a0, u16 a1, u16 a2);
-void SetWhConnectCallback(u32 (*a0)(WirelessMessage *));
-u8 *GetWhSharedDataAddress(u32 a0);
-BOOL StepWhDataSharing(void *a0);
+#ifdef __cplusplus
+}
+#endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+BOOL StartWhParentConnect(u32 connectMode, u16 tgid, u16 channel);
+void SetWhConnectCallback(u32 (*callback)(WirelessMessage *));
+u8 *GetWhSharedDataAddress(u32 aid);
+BOOL StepWhDataSharing(void *sendData);
 #ifdef __cplusplus
 }
 #endif
@@ -250,13 +112,65 @@ void StartWhResetOrFail(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern u8 data_ov004_022b2c48[];
-extern u8 data_ov004_022b2c6c[];
-
 void FinalizeWh(void);
 BOOL EndWh(void);
-
 #ifdef __cplusplus
 }
 #endif
+
+BOOL SetWhParentParameter(void);
+void SetWhParentParameterCallback(WirelessMessage *event);
+BOOL SetWhWepKey(void);
+void SetWhWepKeyCallback(WirelessMessage *event);
+BOOL StartWhParent(void);
+void StartWhParentCallback(WirelessMessage *event);
+BOOL StartWhMP(void);
+void StartWhMPCallback(WirelessMessage *event);
+BOOL StartWhKeySharing(void);
+BOOL EndWhKeySharing(void);
+BOOL EndWhMP(void);
+// Buffer sizes and the largest parent and child data sizes StartWhParentConnect sets.
+#define WH_RECEIVE_BUFFER_SIZE 0x180
+#define WH_SEND_BUFFER_SIZE 0xe0
+#define WH_PARENT_MAX_SIZE 0xd0
+#define WH_CHILD_MAX_SIZE 0x44
+// The value StartWhChannelSearch starts the lowest busy ratio from.
+#define WH_LOWEST_BUSY_RATIO_START 0x65
+typedef void (*WhPrintFunction)(u32 flags, const char *format, ...);
+void EndWhMPCallback(WirelessMessage *event);
+struct WhWork;
+extern WhPrintFunction gWhPrintFunction;
+extern struct WhWork *gWhMovWork;
+extern const char *gWhErrorCodeNames[];
+extern const char *gWmStateCodeNames[];
+extern const char *gWhStateNames[];
+const char *GetWhErrorCodeName(s32 errorCode);
+const char *GetWhStateCodeName(u32 stateCode);
+void InitWhWork(struct WhWork *work);
+void SetWhState(u32 newState);
+void SetWhErrorCode(s32 errorCode);
+BOOL EndWhParent(void);
+void EndWhParentCallback(WirelessMessage *event);
+BOOL EndActiveWhKeySharing(void);
+BOOL EndWhMPBeforeDisconnect(void);
+void EndWhMPBeforeDisconnectCallback(WirelessMessage *event);
+BOOL DisconnectWh(void);
+void DisconnectWhCallback(WirelessMessage *event);
+BOOL StartWhReset(void);
+void StartWhResetCallback(WirelessMessage *event);
+void PrintWhBufferSizes(void);
+struct MacAddressWords;
+struct MacAddressWords {
+    /* 0 */ u16 mWord0;
+    /* 2 */ u16 mWord1;
+    /* 4 */ u16 mWord2;
+    /* 6 */ u8 pad_06[0x2];
+};
+s32 MeasureNextWhChannel(s32 channel);
+void StartWhMeasureChannelCallback(WirelessMessage *event);
+s32 StartWhMeasureChannel(WirelessMessageCallback callback, s32 channel);
+s32 PickWhChannel(s32 channelMask);
+void WhIndicationCallback(WirelessMessage *event);
+void EndWhCallback(WirelessMessage *event);
+BOOL StartWhInitialize(void);
+void StartWhInitializeCallback(WirelessMessage *event);

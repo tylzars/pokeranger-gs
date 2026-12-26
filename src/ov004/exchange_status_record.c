@@ -1,14 +1,13 @@
 #include "ov004/exchange_status_record.h"
-#include "ov004/code_0227ce7c.h"
+#include "ov004/exchange_essid.h"
 #include "ov004/code_02282364.h"
+#include "ov004/ap_store.h"
+#include "ov004/exp_heap.h"
 #include "types.h"
+#include "code_020779a0.h"
+#include "code_020792f0.h"
 
 ExchangeStatus *gExchangeStatusRecord;
-void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult);
-void OS_Terminate(void);
-void FreeExpHeapBlockAndClearPointer(void *storage);
-void OS_Sleep(u32 msec);
-void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
 
 void StartExchangeWithStatusRecord(void) {
     gExchangeStatusRecord = AllocZeroedExpHeapBlock(0xc, -4);

@@ -1,3 +1,4 @@
+#include "ov004/code_0229c288.h"
 #include "ov027/code_020e940c.h"
 #include "code_02076ecc.h"
 #include "code_02090988.h"
@@ -47,7 +48,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 0:
             gMissionDownloadFlags.mError = 0;
             gMissionDownloadFlags.mRequestDone = 0;
-            if (!(BOOL) StartDownload((s32(*)()) MissionDownloadCallback, (s32) "B3RE", (s32) "wTsHgjBDqKmdyNhW")) {
+            if (!StartDownload(MissionDownloadCallback, "B3RE", "wTsHgjBDqKmdyNhW")) {
                 return 8;
             }
             mUnk_8b0 = 1;
@@ -73,7 +74,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             ClearAttrs();
             gMissionDownloadFlags.mError = 0;
             gMissionDownloadFlags.mRequestDone = 0;
-            if (!(BOOL) RequestDownloadFileCount((struct Unkov004_022f29a8 *) &mUnk_8ac)) {
+            if (!RequestDownloadFileCount(&mUnk_8ac)) {
                 return 8;
             }
             mUnk_8b0 = 4;
@@ -98,7 +99,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             gMissionDownloadFlags.mError = 0;
             gMissionDownloadFlags.mRequestDone = 0;
-            if (!RequestDownloadFileList(mUnk_0c, 0, 12)) {
+            if (!RequestDownloadFileList(mFiles, 0, 12)) {
                 return 8;
             }
             mUnk_8b0 = 6;
@@ -125,16 +126,16 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             for (s32 i = 0; i < 12; i++) {
                 s32 j;
-                Unk020e8de0B *p;
+                struct DownloadFileInfo *p;
                 s32 n;
 
                 OS_SPrintf(v, "chapter_archive_%02d.fsa", i + 1);
                 n = mUnk_8ac;
                 j = 0;
                 if (n > 0) {
-                    p = mUnk_0c;
+                    p = mFiles;
                     do {
-                        if (strcmp(v, p->mUnk_00) == 0) {
+                        if (strcmp(v, p->mName) == 0) {
                             mUnk_87c[j] = i;
                             break;
                         }
@@ -194,13 +195,13 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 func_02001124(mUnk_8bc);
                 mUnk_8bc = NULL;
             }
-            mUnk_8bc = func_020010ec(mUnk_0c[mUnk_8b8].mUnk_ac, 4);
+            mUnk_8bc = func_020010ec(mFiles[mUnk_8b8].mSize, 4);
             if (mUnk_8bc == NULL) {
                 return 8;
             }
             gMissionDownloadFlags.mError = 0;
             gMissionDownloadFlags.mRequestDone = 0;
-            if (!(BOOL) func_ov004_02276af4((s8 *) &mUnk_0c[mUnk_8b8], (u8 *) mUnk_8bc, mUnk_0c[mUnk_8b8].mUnk_ac)) {
+            if (!RequestDownloadFile(&mFiles[mUnk_8b8], (char *) mUnk_8bc, mFiles[mUnk_8b8].mSize)) {
                 return 8;
             }
             mUnk_08 = 0;
@@ -225,7 +226,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 s32 v0;
                 s32 v1;
 
-                if ((BOOL) GetDownloadProgress((s32) &v0, (s32) &v1) == TRUE && mUnk_8d0 != v0) {
+                if (GetDownloadProgress(&v0, &v1) == TRUE && mUnk_8d0 != v0) {
                     mUnk_8d0 = v0;
                     mUnk_8cc = 0;
                 } else {
@@ -251,7 +252,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 mUnk_8b0 = 16;
                 mUnk_8c0 = 120;
                 gMissionDownloadFlags.mEndDone = 0;
-                if (!(BOOL) EndDownload((s32(*)(...)) MissionDownloadEndCallback)) {
+                if (!EndDownload(MissionDownloadEndCallback)) {
                     gMissionDownloadFlags.mEndDone = 1;
                 }
             }
@@ -335,10 +336,10 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
     return gMissionDownloadFlags.mError == 1 ? 8 : 3;
 }
 
-void MissionDownloadCallback(s32 a0, s32 a1) {
-    gMissionDownloadFlags.mRequestDone = 1;
-    if (a1 != 0) {
-        gMissionDownloadFlags.mError = 1;
+void MissionDownloadCallback(s32 requestType, s32 error, s32 returnCode) {
+    gMissionDownloadFlags.mRequestDone = TRUE;
+    if (error != DOWNLOAD_ERROR_NONE) {
+        gMissionDownloadFlags.mError = TRUE;
     }
 }
 
@@ -351,7 +352,7 @@ s32 IsDownloadRequestDone(void) {
 }
 
 void UnkStruct_ov027_020e8de0::ClearAttrs() {
-    if (SetDownloadAttrs((u8 *) "", (u8 *) "", (u8 *) "") != 0) {
+    if (SetDownloadAttrs("", "", "") != 0) {
         return;
     }
     OS_Terminate();

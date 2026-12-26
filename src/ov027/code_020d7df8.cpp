@@ -305,10 +305,10 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
         case 0x10:
             switch (mUnk_3cc) {
                 case 0:
-                    if (WM_Reset((WMCallback) func_ov027_020d86c0) == 2) {
+                    if (WM_Reset((WirelessMessageCallback) func_ov027_020d86c0) == 2) {
                         mUnk_3cc = 1;
                     } else {
-                        if (WM_End((WMCallback) func_ov027_020d86d4) != 2) {
+                        if (WM_End((WirelessMessageCallback) func_ov027_020d86d4) != 2) {
                             data_ov027_020eacc4 = 1;
                         }
                         mUnk_3cc = 2;
@@ -317,7 +317,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
                 case 1:
                     if (data_ov027_020eacc4 != 0) {
                         data_ov027_020eacc4 = 0;
-                        if (WM_End((WMCallback) func_ov027_020d86d4) != 2) {
+                        if (WM_End((WirelessMessageCallback) func_ov027_020d86d4) != 2) {
                             data_ov027_020eacc4 = 1;
                         }
                         mUnk_3cc = 2;

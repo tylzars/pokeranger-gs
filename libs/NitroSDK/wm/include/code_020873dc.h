@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02085794.h"
 #include "types.h"
 #include "code_02084568.h"
 
@@ -16,7 +17,7 @@ typedef struct Unk02071f88 {
 extern "C" {
 #endif
 
-s32 WM_MeasureChannel(WMCallback a, s32 b, s32 c, s32 d, u16 e);
+s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e);
 
 #ifdef __cplusplus
 }

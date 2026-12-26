@@ -1,7 +1,7 @@
 #include "code_02087184.h"
 
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 int WMi_CheckIdle(void);
 int WMi_CheckStateEx(int paramNum, ...);
 u8 tmpUserGameInfoBuf[0x80];
@@ -9,7 +9,7 @@ asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 void DC_StoreRange(const void *addr, u32 size);
 
 // Sets the WEP mode (0 to 3) and key (command 20). Needs state 2 or later; the key is required for a mode above 0.
-int WM_SetWEPKey(WMCallback callback, u32 wepmode, void *wepkey) {
+int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey) {
     int result = WMi_CheckIdle();
     if (result != 0) {
         return result;

@@ -2,6 +2,6 @@
 #include "code_02084568.h"
 #include "code_020858dc.h"
 
-s32 WM_StartParent(void (*a0)(...)) {
-    return WMi_StartParentEx((WMCallback) ((void (*)(...)) a0), 1);
+s32 WM_StartParent(WirelessMessageCallback callback) {
+    return WMi_StartParentEx(callback, 1);
 }

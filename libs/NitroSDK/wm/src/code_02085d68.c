@@ -1,7 +1,7 @@
 #include "code_02085d68.h"
 
 void DC_InvalidateRange(void *addr, u32 size);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
@@ -27,7 +27,7 @@ s32 WM_EndScan(WirelessMessageCallback callback) {
 }
 
 // Connects to the parent described by pInfo (command 12). Needs state 2.
-int WM_StartConnectEx(WMCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode) {
+int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, BOOL powerSave, u16 authMode) {
     WMConnectMsg m;
     int r = WMi_CheckStateEx(1, 2);
     WMArm9Buf *w;
@@ -59,18 +59,18 @@ int WM_StartConnectEx(WMCallback callback, u16 *pInfo, void *ssid, BOOL powerSav
 }
 
 // Disconnects the station aid (command 13): a child from a parent, or the parent itself when aid is 0 on a child.
-int WM_Disconnect(WMCallback callback, u32 aid) {
+int WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
     WMArm9Buf *work = GetSystemWork();
     int r = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
     if (r != 0) {
         return r;
     }
-    if (work->st->mUnk_000 == 7 || work->st->mUnk_000 == 9) {
+    if (work->st->mState == 7 || work->st->mState == 9) {
         if (aid < 1 || aid > 15) {
             return 6;
         }
-        DC_InvalidateRange(&work->st->mUnk_182, 2);
-        if (!(work->st->mUnk_182 & (1 << aid))) {
+        DC_InvalidateRange(&work->st->mConnectedChildren, 2);
+        if (!(work->st->mConnectedChildren & (1 << aid))) {
             return 7;
         }
     } else if (aid != 0) {

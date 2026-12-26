@@ -1,19 +1,16 @@
 #include "ov004/code_02298698.h"
-#include "code_0207699c.h"
-#include "code_020805dc.h"
-#include "os_interrupt.h"
-#include "ov004/code_0227ff70.h"
-#include "ov004/code_022963c4.h"
-#include "ov004/code_02296554.h"
-#include "ov004/code_02297e1c.h"
-#include "ov004/code_02297538.h"
-#include "ov004/messages.h"
-#include "ov004/code_02297ef4_ov004.h"
 #include "main/code_02000b98.h"
-#include "ov004/code_02274d3c_2.h"
-#include "code_02275880.h"
+#include "ov004/code_02274d3c.h"
+#include "ov004/edit_keyboard_create.h"
+#include "ov004/exp_heap.h"
 #include "ov004/nvram_new_wifi_info.h"
-#include "ov004/code_02298b10.h"
+#include "ov004/oam_buffers.h"
+#include "ov004/pointer_stack.h"
+#include "types.h"
+#include "code_02275880.h"
+#include "code_0207699c.h"
+#include "os_interrupt.h"
+#include "code_020805dc.h"
 
 struct TaskList *gTaskLists;
 
@@ -24,123 +21,120 @@ void SendLedPatternOn(void) {
 }
 
 void InitTasks(void) {
-    s32 i;
+    s32 listIndex;
 
-    gTaskLists = (struct TaskList *) AllocZeroedExpHeapBlock(sizeof(struct TaskList) * 2, 4);
-    for (i = 0; i < 2; i++) {
-        gTaskLists[i].mCapacity = gTaskListCapacities[i];
-        gTaskLists[i].mEntryStorage =
-            (TaskEntry *) AllocZeroedExpHeapBlock(gTaskListCapacities[i] * sizeof(TaskEntry), 4);
-        gTaskLists[i].mFreeEntries =
-            CreateFilledPointerStack(gTaskListCapacities[i], gTaskLists[i].mEntryStorage, sizeof(TaskEntry));
-        gTaskLists[i].mRemovalRequests = CreatePointerStack(gTaskListCapacities[i]);
-        gTaskLists[i].mList = CreateNodeList();
-        gTaskLists[i].mListStart.mPriority = 0;
-        gTaskLists[i].mListEnd.mPriority = 0xff;
-        AddNodeToListFront(gTaskLists[i].mList, &gTaskLists[i].mListStart);
-        AddNodeToListBack(gTaskLists[i].mList, &gTaskLists[i].mListEnd);
-        gTaskLists[i].mEnabled = 1;
+    gTaskLists = (struct TaskList *) AllocZeroedExpHeapBlock(2 * sizeof(struct TaskList), 4);
+    for (listIndex = 0; listIndex < 2; listIndex++) {
+        gTaskLists[listIndex].mCapacity = gTaskListCapacities[listIndex];
+        gTaskLists[listIndex].mEntryStorage =
+            (TaskEntry *) AllocZeroedExpHeapBlock(gTaskListCapacities[listIndex] * sizeof(TaskEntry), 4);
+        gTaskLists[listIndex].mFreeEntries = CreateFilledPointerStack(
+            gTaskListCapacities[listIndex], gTaskLists[listIndex].mEntryStorage, sizeof(TaskEntry));
+        gTaskLists[listIndex].mRemovalRequests = CreatePointerStack(gTaskListCapacities[listIndex]);
+        gTaskLists[listIndex].mList = CreateNodeList();
+        gTaskLists[listIndex].mListStart.mPriority = 0;
+        gTaskLists[listIndex].mListEnd.mPriority = TASK_PRIORITY_LIST_END;
+        AddNodeToListFront(gTaskLists[listIndex].mList, &gTaskLists[listIndex].mListStart);
+        AddNodeToListBack(gTaskLists[listIndex].mList, &gTaskLists[listIndex].mListEnd);
+        gTaskLists[listIndex].mEnabled = TRUE;
     }
 }
 
-struct Unkov004_022f1998_4 {
-    /* 00 */ struct Unkov004_022980f4 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s8 mUnk_08;
-};
+void ReleaseTasks(void) {
+    s32 listIndex;
 
-struct Unkov004_022f1998_4 *ReleaseTasks(void) {
-    s32 v1;
-
-    for (v1 = 0; v1 < 2; v1++) {
-        DeleteNodeList((void *) gTaskLists[v1].mList);
-        DeletePointerStack((PointerStack *) gTaskLists[v1].mFreeEntries);
+    for (listIndex = 0; listIndex < 2; listIndex++) {
+        DeleteNodeList(gTaskLists[listIndex].mList);
+        DeletePointerStack(gTaskLists[listIndex].mFreeEntries);
     }
-    return ((struct Unkov004_022f1998_4 * (*) (...)) FreeExpHeapBlockAndClearPointer)(((TaskList **) &gTaskLists));
+    FreeExpHeapBlockAndClearPointer(&gTaskLists);
 }
 
-void RunTasksAndRemoveRequested(int a0) {
-    TaskEntry *v3;
-    TaskEntry *v5;
-    s32 i;
+void RunTasksAndRemoveRequested(int listIndex) {
+    TaskEntry *entry;
+    s32 removedCount;
+    TaskEntry *queuedEntry;
 
-    if (gTaskLists[a0].mEnabled == 0) {
+    if (gTaskLists[listIndex].mEnabled == FALSE) {
         return;
     }
-    for (v3 = gTaskLists[a0].mListStart.mNext; v3 != &gTaskLists[a0].mListEnd; v3 = v3->mNext) {
-        v3->mCallback(v3, v3->mArg);
+    for (entry = gTaskLists[listIndex].mListStart.mNext; entry != &gTaskLists[listIndex].mListEnd;
+         entry = entry->mNext) {
+        entry->mCallback(entry, entry->mArg);
     }
-    for (i = 0; i < gTaskLists[a0].mCapacity; i++) {
-        v5 = (TaskEntry *) PopPointerStack(gTaskLists[a0].mRemovalRequests);
-        if (v5 == 0) {
+    for (removedCount = 0; removedCount < gTaskLists[listIndex].mCapacity; removedCount++) {
+        queuedEntry = (TaskEntry *) PopPointerStack(gTaskLists[listIndex].mRemovalRequests);
+        if (queuedEntry == NULL) {
             return;
         }
-        RemoveTaskEntry(a0, v5);
+        RemoveTaskEntry(listIndex, queuedEntry);
     }
 }
 
-TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3) {
-    return AddTaskEx(a0, a1, a2, a3, 0);
+TaskEntry *AddTask(u32 listIndex, TaskCallback function, void *arg, u32 priority) {
+    return AddTaskEx(listIndex, function, arg, priority, FALSE);
 }
 
-TaskEntry *AddTaskEx(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4) {
-    TaskEntry *v1;
-    s32 v2;
-    TaskEntry *v3;
+TaskEntry *AddTaskEx(s32 listIndex, TaskCallback function, void *arg, u32 priority, u8 freesArg) {
+    TaskEntry *entry;
+    s32 savedIrqMask;
+    TaskEntry *following;
 
-    v1 = (TaskEntry *) PopPointerStack(gTaskLists[a0].mFreeEntries);
-    v1->mCallback = a1;
-    v1->mArg = a2;
-    v1->mPriority = a3;
-    v1->mFreesArg = a4;
-    v2 = OS_DisableIrqMask(1);
-    for (v3 = gTaskLists[a0].mListStart.mNext;; v3 = v3->mNext) {
-        if (a3 < v3->mPriority) {
-            AddNodeBefore(v3, v1);
+    entry = (TaskEntry *) PopPointerStack(gTaskLists[listIndex].mFreeEntries);
+    entry->mCallback = function;
+    entry->mArg = arg;
+    entry->mPriority = priority;
+    entry->mFreesArg = freesArg;
+    savedIrqMask = OS_DisableIrqMask(1);
+    following = gTaskLists[listIndex].mListStart.mNext;
+    while (TRUE) {
+        if (priority < following->mPriority) {
+            AddNodeBefore(following, entry);
             break;
         }
+        following = following->mNext;
     }
-    OS_EnableIrqMask(v2);
-    return v1;
+    OS_EnableIrqMask(savedIrqMask);
+    return entry;
 }
 
-void SetTaskCallback(TaskEntry *a0, TaskCallback a1) {
-    a0->mCallback = a1;
+void SetTaskCallback(TaskEntry *taskEntry, TaskCallback function) {
+    taskEntry->mCallback = function;
 }
 
-void RequestTaskRemoval(u32 a0, TaskEntry *a1) {
-    PushPointerStack((PointerStack *) gTaskLists[a0].mRemovalRequests, (void *) a1);
+void RequestTaskRemoval(u32 listIndex, TaskEntry *entry) {
+    PushPointerStack(gTaskLists[listIndex].mRemovalRequests, entry);
 }
 
-void RemoveTaskEntryWrapper(s32 a0, TaskEntry *a1) {
-    RemoveTaskEntry(a0, a1);
+void RemoveTaskEntryWrapper(s32 listIndex, TaskEntry *entry) {
+    RemoveTaskEntry(listIndex, entry);
 }
 
-void RemoveTaskEntry(s32 a0, TaskEntry *a1) {
-    if (a1->mFreesArg != 0) {
-        FreeExpHeapBlockAndClearPointer(&a1->mArg);
+void RemoveTaskEntry(s32 listIndex, TaskEntry *entry) {
+    if (entry->mFreesArg != FALSE) {
+        FreeExpHeapBlockAndClearPointer(&entry->mArg);
     }
-    RemoveNodeFromList(a1);
-    PushPointerStack(gTaskLists[a0].mFreeEntries, a1);
+    RemoveNodeFromList(entry);
+    PushPointerStack(gTaskLists[listIndex].mFreeEntries, entry);
 }
 
-void SetTaskListEnabled(s32 a0, s32 a1) {
-    gTaskLists[a0].mEnabled = a1;
+void SetTaskListEnabled(s32 listIndex, s32 enabled) {
+    gTaskLists[listIndex].mEnabled = enabled;
 }
 
-s32 DWC_Init(void *a0) {
-    s32 v2;
-    s32 v1;
+s32 DWC_Init(void *work) {
+    s32 backupResult;
+    s32 createdWiFiId;
 
-    v1 = 0;
-    OSi_ReferSymbol((const void *) 0x2000bdc);
-    v2 = DWC_BM_Init((void *) a0);
-    if (DWC_Auth_CheckWiFiIDNeedCreate() != 0) {
-        WriteNewWiFiInfoToNvram((void *) a0);
-        v1 = 1;
+    createdWiFiId = FALSE;
+    OSi_ReferSymbol((void *) 0x2000bdc);
+    backupResult = DWC_BM_Init(work);
+    if (DWC_Auth_CheckWiFiIDNeedCreate() != FALSE) {
+        WriteNewWiFiInfoToNvram(work);
+        createdWiFiId = TRUE;
     }
-    if (v2 < 0) {
-        return v1 != 0 ? 2 : 3;
+    if (backupResult < 0) {
+        return createdWiFiId != FALSE ? 2 : 3;
     }
-    return v1 != 0;
+    return createdWiFiId != 0;
 }

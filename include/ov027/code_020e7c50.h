@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov004/code_02285ce0_types.h"
 #include "types.h"
 
 class UnkStruct_ov027_020e8268;
@@ -18,11 +19,6 @@ void func_ov027_020e84f4(void *a0);
 class CRangerNetScene;
 struct Unk02016750;
 struct Unk0226c0a4;
-
-struct Unk020e8de0B {
-    /* 00 */ char mUnk_00[0xac];
-    /* ac */ s32 mUnk_ac;
-};
 
 class UnkStruct_ov027_020e8de0 {
 public:
@@ -50,7 +46,7 @@ public:
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x6];
     /* 008 */ s32 mUnk_08;
-    /* 00c */ Unk020e8de0B mUnk_0c[12];
+    /* 00c */ struct DownloadFileInfo mFiles[12];
     /* 84c */ s32 mUnk_84c[12];
     /* 87c */ s32 mUnk_87c[12];
     /* 8ac */ s32 mUnk_8ac;

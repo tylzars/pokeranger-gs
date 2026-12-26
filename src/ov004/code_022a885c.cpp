@@ -1,99 +1,120 @@
 #include "ov004/code_022a885c.h"
-#include "code_022a8624.h"
-#include "sha1_block_transform.h"
 #include "types.h"
+#include "code_022a8624.h"
+#include "code_022a8814.h"
 #include "code_02274d3c_types.h"
 
 void CPSi_sha1_block(Hash20Context *context, const u8 *block) {
-    u32 v1[16];
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    s32 v8;
-    v2 = context->mStateA;
-    v3 = context->mStateB;
-    v4 = context->mStateC;
-    v5 = context->mStateD;
-    v6 = context->mStateE;
-    long_from_char(v1, block, 0x40);
-    v7 = 0;
-    for (v8 = 0; v8 < 3; v8++) {
-        v6 += ((v2 << 5) | (v2 >> 27)) + (v5 ^ (v3 & (v4 ^ v5))) + v1[v7] + 0x5a827999;
-        v3 = (v3 << 30) | (v3 >> 2);
-        v5 += ((v6 << 5) | (v6 >> 27)) + (v4 ^ (v2 & (v3 ^ v4))) + v1[v7 + 1] + 0x5a827999;
-        v2 = (v2 << 30) | (v2 >> 2);
-        v4 += ((v5 << 5) | (v5 >> 27)) + (v3 ^ (v6 & (v2 ^ v3))) + v1[v7 + 2] + 0x5a827999;
-        v6 = (v6 << 30) | (v6 >> 2);
-        v3 += ((v4 << 5) | (v4 >> 27)) + (v2 ^ (v5 & (v6 ^ v2))) + v1[v7 + 3] + 0x5a827999;
-        v5 = (v5 << 30) | (v5 >> 2);
-        v2 += ((v3 << 5) | (v3 >> 27)) + (v6 ^ (v4 & (v5 ^ v6))) + v1[v7 + 4] + 0x5a827999;
-        v4 = (v4 << 30) | (v4 >> 2);
-        v7 += 5;
+    u32 words[16];
+    u32 stateA;
+    u32 stateB;
+    u32 stateC;
+    u32 stateD;
+    u32 stateE;
+    u32 wordIndex;
+    s32 groupIndex;
+    stateA = context->mStateA;
+    stateB = context->mStateB;
+    stateC = context->mStateC;
+    stateD = context->mStateD;
+    stateE = context->mStateE;
+    long_from_char(words, block, 0x40);
+    wordIndex = 0;
+    for (groupIndex = 0; groupIndex < 3; groupIndex++) {
+        stateE +=
+            ((stateA << 5) | (stateA >> 27)) + (stateD ^ (stateB & (stateC ^ stateD))) + words[wordIndex] + 0x5a827999;
+        stateB = (stateB << 30) | (stateB >> 2);
+        stateD += ((stateE << 5) | (stateE >> 27)) + (stateC ^ (stateA & (stateB ^ stateC))) + words[wordIndex + 1] +
+                  0x5a827999;
+        stateA = (stateA << 30) | (stateA >> 2);
+        stateC += ((stateD << 5) | (stateD >> 27)) + (stateB ^ (stateE & (stateA ^ stateB))) + words[wordIndex + 2] +
+                  0x5a827999;
+        stateE = (stateE << 30) | (stateE >> 2);
+        stateB += ((stateC << 5) | (stateC >> 27)) + (stateA ^ (stateD & (stateE ^ stateA))) + words[wordIndex + 3] +
+                  0x5a827999;
+        stateD = (stateD << 30) | (stateD >> 2);
+        stateA += ((stateB << 5) | (stateB >> 27)) + (stateE ^ (stateC & (stateD ^ stateE))) + words[wordIndex + 4] +
+                  0x5a827999;
+        stateC = (stateC << 30) | (stateC >> 2);
+        wordIndex += 5;
     }
-    v6 += ((v2 << 5) | (v2 >> 27)) + (v5 ^ (v3 & (v4 ^ v5))) + v1[15] + 0x5a827999;
-    v3 = (v3 << 30) | (v3 >> 2);
-    v5 += ((v6 << 5) | (v6 >> 27)) + (v4 ^ (v2 & (v3 ^ v4))) + ComputeSha1ScheduleWord(0, v1) + 0x5a827999;
-    v2 = (v2 << 30) | (v2 >> 2);
-    v4 += ((v5 << 5) | (v5 >> 27)) + (v3 ^ (v6 & (v2 ^ v3))) + ComputeSha1ScheduleWord(1, v1) + 0x5a827999;
-    v6 = (v6 << 30) | (v6 >> 2);
-    v3 += ((v4 << 5) | (v4 >> 27)) + (v2 ^ (v5 & (v6 ^ v2))) + ComputeSha1ScheduleWord(2, v1) + 0x5a827999;
-    v5 = (v5 << 30) | (v5 >> 2);
-    v2 += ((v3 << 5) | (v3 >> 27)) + (v6 ^ (v4 & (v5 ^ v6))) + ComputeSha1ScheduleWord(3, v1) + 0x5a827999;
-    v4 = (v4 << 30) | (v4 >> 2);
-    v7 = 4;
-    for (v8 = 0; v8 < 4; v8++) {
-        v6 += ((v2 << 5) | (v2 >> 27)) + (v5 ^ (v3 ^ v4)) + ComputeSha1ScheduleWord(v7, v1) + 0x6ed9eba1;
-        v3 = (v3 << 30) | (v3 >> 2);
-        v5 += ((v6 << 5) | (v6 >> 27)) + (v4 ^ (v2 ^ v3)) + ComputeSha1ScheduleWord(v7 + 1, v1) + 0x6ed9eba1;
-        v2 = (v2 << 30) | (v2 >> 2);
-        v7 += 2;
-        v7 &= 0xf;
-        v4 += ((v5 << 5) | (v5 >> 27)) + (v3 ^ (v6 ^ v2)) + ComputeSha1ScheduleWord(v7, v1) + 0x6ed9eba1;
-        v6 = (v6 << 30) | (v6 >> 2);
-        v3 += ((v4 << 5) | (v4 >> 27)) + (v2 ^ (v5 ^ v6)) + ComputeSha1ScheduleWord(v7 + 1, v1) + 0x6ed9eba1;
-        v5 = (v5 << 30) | (v5 >> 2);
-        v2 += ((v3 << 5) | (v3 >> 27)) + (v6 ^ (v4 ^ v5)) + ComputeSha1ScheduleWord(v7 + 2, v1) + 0x6ed9eba1;
-        v4 = (v4 << 30) | (v4 >> 2);
-        v7 += 3;
+    stateE += ((stateA << 5) | (stateA >> 27)) + (stateD ^ (stateB & (stateC ^ stateD))) + words[15] + 0x5a827999;
+    stateB = (stateB << 30) | (stateB >> 2);
+    stateD += ((stateE << 5) | (stateE >> 27)) + (stateC ^ (stateA & (stateB ^ stateC))) +
+              ComputeSha1ScheduleWord(0, words) + 0x5a827999;
+    stateA = (stateA << 30) | (stateA >> 2);
+    stateC += ((stateD << 5) | (stateD >> 27)) + (stateB ^ (stateE & (stateA ^ stateB))) +
+              ComputeSha1ScheduleWord(1, words) + 0x5a827999;
+    stateE = (stateE << 30) | (stateE >> 2);
+    stateB += ((stateC << 5) | (stateC >> 27)) + (stateA ^ (stateD & (stateE ^ stateA))) +
+              ComputeSha1ScheduleWord(2, words) + 0x5a827999;
+    stateD = (stateD << 30) | (stateD >> 2);
+    stateA += ((stateB << 5) | (stateB >> 27)) + (stateE ^ (stateC & (stateD ^ stateE))) +
+              ComputeSha1ScheduleWord(3, words) + 0x5a827999;
+    stateC = (stateC << 30) | (stateC >> 2);
+    wordIndex = 4;
+    for (groupIndex = 0; groupIndex < 4; groupIndex++) {
+        stateE += ((stateA << 5) | (stateA >> 27)) + (stateD ^ (stateB ^ stateC)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0x6ed9eba1;
+        stateB = (stateB << 30) | (stateB >> 2);
+        stateD += ((stateE << 5) | (stateE >> 27)) + (stateC ^ (stateA ^ stateB)) +
+                  ComputeSha1ScheduleWord(wordIndex + 1, words) + 0x6ed9eba1;
+        stateA = (stateA << 30) | (stateA >> 2);
+        wordIndex += 2;
+        wordIndex &= 0xf;
+        stateC += ((stateD << 5) | (stateD >> 27)) + (stateB ^ (stateE ^ stateA)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0x6ed9eba1;
+        stateE = (stateE << 30) | (stateE >> 2);
+        stateB += ((stateC << 5) | (stateC >> 27)) + (stateA ^ (stateD ^ stateE)) +
+                  ComputeSha1ScheduleWord(wordIndex + 1, words) + 0x6ed9eba1;
+        stateD = (stateD << 30) | (stateD >> 2);
+        stateA += ((stateB << 5) | (stateB >> 27)) + (stateE ^ (stateC ^ stateD)) +
+                  ComputeSha1ScheduleWord(wordIndex + 2, words) + 0x6ed9eba1;
+        stateC = (stateC << 30) | (stateC >> 2);
+        wordIndex += 3;
     }
-    for (v8 = 0; v8 < 4; v8++) {
-        v6 += ((v2 << 5) | (v2 >> 27)) + ((v3 & (v4 | v5)) | (v4 & v5)) + ComputeSha1ScheduleWord(v7, v1) + 0x8f1bbcdc;
-        v3 = (v3 << 30) | (v3 >> 2);
-        v5 += ((v6 << 5) | (v6 >> 27)) + ((v2 & (v3 | v4)) | (v3 & v4)) + ComputeSha1ScheduleWord(v7 + 1, v1) +
-              0x8f1bbcdc;
-        v2 = (v2 << 30) | (v2 >> 2);
-        v4 += ((v5 << 5) | (v5 >> 27)) + ((v6 & (v2 | v3)) | (v2 & v3)) + ComputeSha1ScheduleWord(v7 + 2, v1) +
-              0x8f1bbcdc;
-        v6 = (v6 << 30) | (v6 >> 2);
-        v7 = (v7 + 3) & 0xf;
-        v3 += ((v4 << 5) | (v4 >> 27)) + ((v5 & (v6 | v2)) | (v6 & v2)) + ComputeSha1ScheduleWord(v7, v1) + 0x8f1bbcdc;
-        v5 = (v5 << 30) | (v5 >> 2);
-        v2 += ((v3 << 5) | (v3 >> 27)) + ((v4 & (v5 | v6)) | (v5 & v6)) + ComputeSha1ScheduleWord(v7 + 1, v1) +
-              0x8f1bbcdc;
-        v4 = (v4 << 30) | (v4 >> 2);
-        v7 += 2;
+    for (groupIndex = 0; groupIndex < 4; groupIndex++) {
+        stateE += ((stateA << 5) | (stateA >> 27)) + ((stateB & (stateC | stateD)) | (stateC & stateD)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0x8f1bbcdc;
+        stateB = (stateB << 30) | (stateB >> 2);
+        stateD += ((stateE << 5) | (stateE >> 27)) + ((stateA & (stateB | stateC)) | (stateB & stateC)) +
+                  ComputeSha1ScheduleWord(wordIndex + 1, words) + 0x8f1bbcdc;
+        stateA = (stateA << 30) | (stateA >> 2);
+        stateC += ((stateD << 5) | (stateD >> 27)) + ((stateE & (stateA | stateB)) | (stateA & stateB)) +
+                  ComputeSha1ScheduleWord(wordIndex + 2, words) + 0x8f1bbcdc;
+        stateE = (stateE << 30) | (stateE >> 2);
+        wordIndex = (wordIndex + 3) & 0xf;
+        stateB += ((stateC << 5) | (stateC >> 27)) + ((stateD & (stateE | stateA)) | (stateE & stateA)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0x8f1bbcdc;
+        stateD = (stateD << 30) | (stateD >> 2);
+        stateA += ((stateB << 5) | (stateB >> 27)) + ((stateC & (stateD | stateE)) | (stateD & stateE)) +
+                  ComputeSha1ScheduleWord(wordIndex + 1, words) + 0x8f1bbcdc;
+        stateC = (stateC << 30) | (stateC >> 2);
+        wordIndex += 2;
     }
-    for (v8 = 0; v8 < 4; v8++) {
-        v6 += ((v2 << 5) | (v2 >> 27)) + (v5 ^ (v3 ^ v4)) + ComputeSha1ScheduleWord(v7, v1) + 0xca62c1d6;
-        v3 = (v3 << 30) | (v3 >> 2);
-        v5 += ((v6 << 5) | (v6 >> 27)) + (v4 ^ (v2 ^ v3)) + ComputeSha1ScheduleWord(v7 + 1, v1) + 0xca62c1d6;
-        v2 = (v2 << 30) | (v2 >> 2);
-        v4 += ((v5 << 5) | (v5 >> 27)) + (v3 ^ (v6 ^ v2)) + ComputeSha1ScheduleWord(v7 + 2, v1) + 0xca62c1d6;
-        v6 = (v6 << 30) | (v6 >> 2);
-        v3 += ((v4 << 5) | (v4 >> 27)) + (v2 ^ (v5 ^ v6)) + ComputeSha1ScheduleWord(v7 + 3, v1) + 0xca62c1d6;
-        v5 = (v5 << 30) | (v5 >> 2);
-        v7 += 4;
-        v7 &= 0xf;
-        v2 += ((v3 << 5) | (v3 >> 27)) + (v6 ^ (v4 ^ v5)) + ComputeSha1ScheduleWord(v7, v1) + 0xca62c1d6;
-        v4 = (v4 << 30) | (v4 >> 2);
-        v7 += 1;
+    for (groupIndex = 0; groupIndex < 4; groupIndex++) {
+        stateE += ((stateA << 5) | (stateA >> 27)) + (stateD ^ (stateB ^ stateC)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0xca62c1d6;
+        stateB = (stateB << 30) | (stateB >> 2);
+        stateD += ((stateE << 5) | (stateE >> 27)) + (stateC ^ (stateA ^ stateB)) +
+                  ComputeSha1ScheduleWord(wordIndex + 1, words) + 0xca62c1d6;
+        stateA = (stateA << 30) | (stateA >> 2);
+        stateC += ((stateD << 5) | (stateD >> 27)) + (stateB ^ (stateE ^ stateA)) +
+                  ComputeSha1ScheduleWord(wordIndex + 2, words) + 0xca62c1d6;
+        stateE = (stateE << 30) | (stateE >> 2);
+        stateB += ((stateC << 5) | (stateC >> 27)) + (stateA ^ (stateD ^ stateE)) +
+                  ComputeSha1ScheduleWord(wordIndex + 3, words) + 0xca62c1d6;
+        stateD = (stateD << 30) | (stateD >> 2);
+        wordIndex += 4;
+        wordIndex &= 0xf;
+        stateA += ((stateB << 5) | (stateB >> 27)) + (stateE ^ (stateC ^ stateD)) +
+                  ComputeSha1ScheduleWord(wordIndex, words) + 0xca62c1d6;
+        stateC = (stateC << 30) | (stateC >> 2);
+        wordIndex += 1;
     }
-    context->mStateA += v2;
-    context->mStateB += v3;
-    context->mStateC += v4;
-    context->mStateD += v5;
-    context->mStateE += v6;
+    context->mStateA += stateA;
+    context->mStateB += stateB;
+    context->mStateC += stateC;
+    context->mStateD += stateD;
+    context->mStateE += stateE;
 }

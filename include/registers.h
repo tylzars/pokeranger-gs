@@ -69,9 +69,9 @@
 #define reg_G3_MTX_MODE (*(vu32 *) 0x04000440)
 #define reg_G3_MTX_PUSH (*(vu32 *) 0x04000444)
 #define reg_G3_MTX_POP (*(vu32 *) 0x04000448)
-#define reg_G3_MTX_IDENTITY (*(vu32 *) 0x04000454)
 #define reg_G3_MTX_STORE (*(vu32 *) 0x0400044c)
 #define reg_G3_MTX_RESTORE (*(vu32 *) 0x04000450)
+#define reg_G3_MTX_IDENTITY (*(vu32 *) 0x04000454)
 #define reg_G3_MTX_MULT_3x3 (*(vu32 *) 0x04000468)
 #define reg_G3_MTX_SCALE (*(vu32 *) 0x0400046c)
 #define reg_G3_MTX_TRANS (*(vu32 *) 0x04000470)
@@ -123,6 +123,17 @@
 #define HW_OAM 0x07000000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
+#define PAD_DETECT_FOLD_MASK 0x8000
+#define PAD_KEY_A 0x1
+#define PAD_KEY_B 0x2
+#define PAD_KEY_DIRECTION_DOWN 0x80
+#define PAD_KEY_DIRECTION_LEFT 0x20
+#define PAD_KEY_DIRECTION_RIGHT 0x10
+#define PAD_KEY_DIRECTION_UP 0x40
+#define PAD_KEY_L 0x200
+#define PAD_KEY_R 0x100
+#define PAD_KEY_X 0x400
+#define PAD_KEY_Y 0x800
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
 #define REG_G2S_DB_WININ_WIN1IN_MASK 0x3f00
@@ -130,7 +141,3 @@
 #define REG_G2_WININ_WIN1IN_MASK 0x3f00
 #define REG_G2_WINOUT_OBJWININ_MASK 0x3f00
 #define REG_G3X_DISP3DCNT_PRI_MASK 0x4000
-
-static inline u32 GX_GetOBJVRamModeChar(void) {
-    return reg_GX_DISPCNT & 0x300010;
-}

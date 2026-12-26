@@ -1,5 +1,11 @@
 #pragma once
 
+#include "types.h"
+#include "ov004/edit_keyboard_create.h"
+
+#ifdef __cplusplus
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,45 +16,37 @@ void SetupJb4Error(void);
 }
 #endif
 
-#include "types.h"
-
-typedef struct Unkov004_022afa94 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-} Unkov004_022afa94;
+extern const u8 gEditAddrCharX[4][3];
+#ifdef __cplusplus
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern const u8 data_ov004_022afa84[];
-extern const struct Unkov004_022afa94 data_ov004_022afa94[7];
+#ifdef __cplusplus
+}
+#endif
 
+void SetJb4ErrorCode(u32 errorCode);
+
+struct Unkov004_022afa84 {
+    /* 0 */ u8 mFontIndices[6];
+    /* 6 */ u8 pad_06[0x2];
+    /* 8 */ u16 mMessageRect[4];
+};
+extern const struct Unkov004_022afa84 gJb4ErrorFontIndices;
+extern const struct ObjectPosition gJb4ErrorCodePositions[7];
+extern s32 gJb4ErrorCode;
 void LoadJb4ErrorFileAndSetBgCnt(void);
 void PrintJb4Error(void);
-s32 UpdateJb4ErrorNop(s32 a0);
-
-extern s32 gJb4ErrorCode;
-
-void SetJb4ErrorCode(u32 a0);
+void StartJb4ErrorFadeIn(void);
 void UpdateJb4ErrorFadeIn(void);
 void UpdateJb4ErrorButtonsIn(void);
 void UpdateJb4Error(void);
-s32 UpdateJb4ErrorInput(void);
+void UpdateJb4ErrorInput(void);
+void UpdateJb4ErrorNop(void);
 void UpdateJb4ErrorResult(void);
 void StartJb4ErrorClose(void);
 void UpdateJb4ErrorFadeOut(void);
-
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateJb4ErrorRelease(void);
-
-#ifdef __cplusplus
-}
-#endif

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02085794.h"
 #include "types.h"
 #include "code_02084568.h"
 
@@ -14,7 +15,7 @@ typedef struct {
 extern "C" {
 #endif
 
-int WM_StartMP(WMCallback cb, u32 a, u32 b, u32 c, u16 e, u16 f);
+int WM_StartMP(WirelessMessageCallback cb, u32 a, u32 b, u32 c, u16 e, u16 f);
 
 #ifdef __cplusplus
 }

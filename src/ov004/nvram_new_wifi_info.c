@@ -1,9 +1,8 @@
-#include "wifi_settings_nvram_backup.h"
 #include "ov004/nvram_new_wifi_info.h"
+#include "ov004/code_022752ec_ov004.h"
 #include "types.h"
-
-BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *info);
-BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, u8 *work);
+#include "code_02274360.h"
+#include "wifi_settings_nvram_backup.h"
 
 u32 WriteNewWiFiInfoToNvram(void *work) {
     int result;

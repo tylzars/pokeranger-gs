@@ -1,63 +1,100 @@
 #pragma once
 
-#include "ov004/code_0227e120.h"
-#include "ov004/messages.h"
-#include "ov004/code_0227d1c8.h"
+#include "ov004/edit_keyboard_create.h"
 #include "types.h"
+#include "code_0206c0ec.h"
+#include "ov004/messages.h"
 #include "code_0206abb0.h"
 
-struct Unkov004_022f1998_2;
-struct ObjTextCanvas;
-struct Unkov004_02296dfc;
+// A char canvas and the text canvas that draws into it.
+struct CharTextCanvas {
+    /* 00 */ NNSG2dCharCanvas mCharCanvas;
+    /* 18 */ TextCanvas mTextCanvas;
+};
+
+// A text canvas drawn with objects: its canvases, character range, first character name and area size.
+struct ObjTextCanvas {
+    /* 00 */ struct CharTextCanvas mCanvas;
+    /* 28 */ struct ObjCharRange *mCharRange;
+    /* 2c */ u16 mCharName;
+    /* 2e */ u8 mAreaWidth;
+    /* 2f */ u8 mAreaHeight;
+};
+
+// A text canvas drawn into a background: its canvases, characters and upload task.
+struct BgTextCanvas {
+    /* 00 */ struct CharTextCanvas mCanvas;
+    /* 28 */ void *mChars;
+    /* 2c */ TaskEntry *mUploadTask;
+};
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 void InitTextCanvases(void);
-struct Unkov004_022f1998_2 *ReleaseTextCanvases(void);
-struct ObjTextCanvas *CreateObjTextCanvas(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4, s32 a5);
-void DeleteObjTextCanvas(struct ObjTextCanvas *a0);
-struct Unkov004_02296dfc *InitBgTextCanvas(s32 a0, s32 a1);
-void ReleaseBgTextCanvas(struct Unkov004_02296dfc *a0);
-void ReleaseBgTextCanvasOfScreen(u32 a0);
-void DrawCanvasText(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5);
-void DrawCharsCentered(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
-void DrawCanvasTextRect(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, void *a7);
-void ClearBgTextCanvas(struct Unkov004_02296dfc *a0, s32 a1);
-void ArrangeObjTextCanvasRange(struct ObjTextCanvas *a0, s32 a1, s32 a2, OamRange *a3, s32 a4);
-void RequestBgTextCanvasUpload(struct Unkov004_02296dfc *a0);
-
+void ReleaseTextCanvases(void);
 #ifdef __cplusplus
 }
 #endif
-
-struct Unk0206bab4Z;
-struct Unkov004_02296d74Z;
-
-typedef struct Unkov004_02296d74Z {
-    /* 000 */ NNSG2dFont mUnk_000[2];
-    /* 010 */ u8 pad_010[0x600];
-    /* 610 */ u8 mUnk_610[0x28];
-    /* 638 */ void *mUnk_638;
-    /* 63c */ s32 pad_63c[11];
-    /* 668 */ void *mUnk_668;
-    /* 66c */ s32 pad_66c[1];
-    /* 670 */ PointerStack *mUnk_670;
-    /* 674 */ s32 pad_674[2];
-    /* 67c */ u8 mUnk_67c;
-} Unkov004_02296d74Z;
-
+struct ObjTextCanvas *CreateObjTextCanvas(s32 screen, s32 areaWidth, s32 areaHeight, s32 fromFront, s32 *entryCount,
+                                          s32 fontIndex);
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern struct Unkov004_02296d74Z *gTextCanvases;
-void AdvanceBgTextCanvasUpload(TaskEntry *task, void *arg);
-void DrawCanvasChar(struct Unk0206bab4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5);
-extern const u16 gBgTextCanvasCharOffsets[];
-extern const u16 gBgTextCanvasSizes[][2];
-
+void DeleteObjTextCanvas(struct ObjTextCanvas *canvas);
+struct BgTextCanvas *InitBgTextCanvas(s32 screen, s32 fontIndex);
 #ifdef __cplusplus
 }
 #endif
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ReleaseBgTextCanvasOfScreen(u32 screen);
+void DrawCanvasText(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, s32 flags, u8 *text);
+#ifdef __cplusplus
+}
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DrawCanvasTextRect(struct CharTextCanvas *canvas, s32 xPos, s32 yPos, s32 width, s32 height, s32 color, s32 flags,
+                        void *text);
+#ifdef __cplusplus
+}
+#endif
+void ClearBgTextCanvas(struct BgTextCanvas *canvas, s32 color);
+void ArrangeObjTextCanvasRange(struct ObjTextCanvas *canvas, s32 xPos, s32 yPos, OamRange *range, s32 priority);
+#ifdef __cplusplus
+extern "C" {
+#endif
+void RequestBgTextCanvasUpload(struct BgTextCanvas *canvas);
+#ifdef __cplusplus
+}
+#endif
+
+void DrawCharsCentered(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, s32 cellWidth, u16 *text,
+                       s32 fontIndex);
+
+void ReleaseBgTextCanvas(struct BgTextCanvas *canvas);
+
+// The text canvases: two fonts and their files, the object canvas storage, two background canvases with their upload
+// flags, and the free object canvas stack.
+struct TextCanvases {
+    /* 000 */ NNSG2dFont mFonts[2];
+    /* 010 */ struct ObjTextCanvas mObjCanvasStorage[0x20];
+    /* 610 */ struct BgTextCanvas mBgTextCanvases[2];
+    /* 670 */ PointerStack *mFreeObjCanvases;
+    /* 674 */ void *mFontFiles[2];
+    /* 67c */ u8 mBgUploadPending[2];
+};
+extern const u16 gBgTextCanvasCharOffsets[];
+struct BgTextCanvasSize {
+    /* 0 */ u16 mAreaWidth;
+    /* 2 */ u16 mAreaHeight;
+};
+extern const struct BgTextCanvasSize gBgTextCanvasSizes[];
+extern u8 *gTextCanvasKcNftrNames[];
+extern u8 *gTextCanvasNftrNames[];
+extern struct TextCanvases *gTextCanvases;
+void AdvanceBgTextCanvasUpload(s32 task, u8 *uploadPending);
+void DrawCanvasChar(struct BgTextCanvas *canvas, s32 xPos, s32 yPos, s32 color, u16 charCode, s32 fontIndex);

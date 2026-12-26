@@ -705,7 +705,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
                 mUnk_8c0 = 0;
             }
             gMissionDownloadFlags.mEndDone = 0;
-            if ((BOOL) EndDownload((s32(*)(...)) MissionDownloadEndCallback)) {
+            if (EndDownload(MissionDownloadEndCallback)) {
                 mUnk_00 = 9;
             } else {
                 func_ov004_02276018();

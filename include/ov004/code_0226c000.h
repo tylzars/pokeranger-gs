@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_022752ec_types.h"
 #include "types.h"
 #include "code_02078ce0.h"
 #include "code_0226c0a4.h"
@@ -13,12 +14,10 @@ struct CHeap;
 struct Unk02085c18;
 struct Unkov004_0226c014;
 struct Unkov004_0226c034;
-struct Unkov004_0226c210;
 struct Unkov004_0226c210B;
 struct Unkov004_0226f580;
 struct Unkov004_022aaf18;
 struct Unkov004_022ef340;
-struct Unkov004_022f2a20;
 struct Unkov004_022f464c;
 
 struct Unk02085c18 {
@@ -46,15 +45,6 @@ struct Unkov004_0226c034 {
 #endif
     /* 00 */ u8 pad_00[0x68];
     /* 68 */ s32 mUnk_68;
-};
-
-struct Unkov004_0226c210 {
-    /* 0 */ s32 (*mUnk_00)(...);
-    /* 4 */ s32 (*mUnk_04)(...);
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-    /* a */ u8 mUnk_0a;
-    /* b */ u8 mUnk_0b;
 };
 
 struct Unkov004_0226c210B {
@@ -95,14 +85,6 @@ struct Unkov004_022ef340 {
     /* 08 */ struct Unkov004_022f464c *mUnk_08;
     /* 0c */ struct Unkov004_0226c210B *mUnk_0c;
     /* 10 */ struct Unkov004_022f464c *mUnk_10;
-};
-
-struct Unkov004_022f2a20 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0xa];
-    /* 12 */ u8 mUnk_12[0x21];
-    /* 33 */ u8 mUnk_33[0x4];
 };
 
 struct Unkov004_022f464c {
@@ -151,7 +133,6 @@ void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2);
 void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1);
 void func_ov004_0226c1d4(u8 *a0);
 s32 func_ov004_0226c208(void);
-s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0);
 
 #ifdef __cplusplus
 }

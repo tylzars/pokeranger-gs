@@ -1,45 +1,39 @@
 #pragma once
 
-#include "ov004/code_0227e120.h"
+#include "ov004/edit_keyboard_create.h"
 #include "types.h"
-#include "ov004/code_0227d1c8.h"
 #include "ov004/messages.h"
-#include "ov004/code_02297ef4_ov004.h"
+#include "ov004/oam_buffers.h"
 
-struct Unkov004_022f1998_4;
-struct Unkov004_022f1b2c;
-
+extern BOOL gHttpClientInitialized;
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef struct Unkov004_022f1b2c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-} Unkov004_022f1b2c;
-
-extern struct Unkov004_022f1b2c gHttpClientInitialized;
-
-TaskEntry *AddTask(u32 a0, TaskCallback a1, void *a2, u32 a3);
-void SetTaskCallback(TaskEntry *a0, TaskCallback a1);
-void RequestTaskRemoval(u32 a0, TaskEntry *a1);
-void RemoveTaskEntryWrapper(s32 a0, TaskEntry *a1);
-void SetTaskListEnabled(s32 a0, s32 a1);
-
+// The two task lists (listIndex): one the main loop runs, one the VBlank interrupt runs.
+#define TASK_LIST_MAIN 0
+#define TASK_LIST_VBLANK 1
+void SendLedPatternOn(void);
+void InitTasks(void);
+void ReleaseTasks(void);
+void RunTasksAndRemoveRequested(int listIndex);
+TaskEntry *AddTask(u32 listIndex, TaskCallback function, void *arg, u32 priority);
+void SetTaskCallback(TaskEntry *taskEntry, TaskCallback function);
+void RequestTaskRemoval(u32 listIndex, TaskEntry *entry);
+void RemoveTaskEntryWrapper(s32 listIndex, TaskEntry *entry);
+void SetTaskListEnabled(s32 listIndex, s32 enabled);
 #ifdef __cplusplus
 }
 #endif
+BOOL InitHttpClient(void *(*alloc)(u32, s32), void (*free)(void *), s32 priority);
 
+// Priority of the end entry of a task list. AddTaskEx inserts a task before the first entry with a higher priority, so
+// task priorities stay below it.
+#define TASK_PRIORITY_LIST_END 0xff
 struct TaskList;
-
-typedef struct TaskList {
+// A list of tasks: the stacks of free entries and of entries asked to be removed, the node list with its start and end
+// entries, the capacity and the entry storage.
+struct TaskList {
     /* 00 */ PointerStack *mFreeEntries;
     /* 04 */ PointerStack *mRemovalRequests;
     /* 08 */ ListNode *mList;
@@ -49,23 +43,9 @@ typedef struct TaskList {
     /* 38 */ u8 mEnabled;
     /* 39 */ u8 pad_39[0x3];
     /* 3c */ TaskEntry *mEntryStorage;
-} TaskList;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
+};
 extern const u8 gTaskListCapacities[];
 extern struct TaskList *gTaskLists;
-void SendLedPatternOn(void);
-void InitTasks(void);
-struct Unkov004_022f1998_4 *ReleaseTasks(void);
-void RunTasksAndRemoveRequested(int a0);
-TaskEntry *AddTaskEx(s32 a0, TaskCallback a1, void *a2, u32 a3, u8 a4);
-void RemoveTaskEntry(s32 a0, TaskEntry *a1);
-s32 DWC_Init(void *a0);
-s32 InitHttpClient(s32 (*a0)(), s32 (*a1)(), s32 a2);
-
-#ifdef __cplusplus
-}
-#endif
+TaskEntry *AddTaskEx(s32 listIndex, TaskCallback function, void *arg, u32 priority, u8 freesArg);
+void RemoveTaskEntry(s32 listIndex, TaskEntry *entry);
+s32 DWC_Init(void *work);

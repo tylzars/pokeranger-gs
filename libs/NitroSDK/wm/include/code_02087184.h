@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-int WM_SetWEPKey(WMCallback callback, u32 wepmode, void *wepkey);
+int WM_SetWEPKey(WirelessMessageCallback callback, u32 wepmode, void *wepkey);
 int WM_SetWEPKeyEx(WirelessMessageCallback callback, u16 wepmode, u16 wepkeyid, void *wepkey);
 int WM_SetGameInfo(WirelessMessageCallback callback, const void *userGameInfo, u16 userGameInfoSize, u32 ggid, u16 tgid,
                    u8 attr);

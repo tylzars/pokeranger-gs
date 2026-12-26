@@ -1,6 +1,5 @@
 #pragma once
 
-#include "ov004/code_02299604.h"
 #include "types.h"
 #include "code_02274d3c_types.h"
 
@@ -10,7 +9,7 @@ enum func_022a02d8_inline_enum { func_022a02d8_inline_enum_0, func_022a02d8_inli
 extern "C" {
 #endif
 
-s32 SetSocketSsl(s32 a0, struct Unkov004_0229a0acB *a1);
+s32 SetSocketSsl(s32 socketHandle, struct HttpsState *httpsState);
 
 #ifdef __cplusplus
 }

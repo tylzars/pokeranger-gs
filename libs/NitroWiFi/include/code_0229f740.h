@@ -56,3 +56,6 @@ extern CPSConfig SOCLiCPSConfig;
 #ifdef __cplusplus
 }
 #endif
+
+extern u32 SOCLiRequestedIP;
+extern u32 SOCLiDhcpState;

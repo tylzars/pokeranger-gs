@@ -15,12 +15,12 @@ extern "C" {
 #endif
 
 void LoadRecordSavedFilesAndSetBgCnt(void);
-void StartRecordSavedFadeIn(void);
-void UpdateRecordSavedFadeIn(void);
 
 #ifdef __cplusplus
 }
 #endif
+void StartRecordSavedFadeIn(void);
+void UpdateRecordSavedFadeIn(void);
 
 #ifdef __cplusplus
 extern "C" {
@@ -32,16 +32,8 @@ void UpdateRecordSaved(void);
 }
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UpdateRecordSavedInputNop(void);
 void UpdateRecordSavedNop(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 #ifdef __cplusplus
 extern "C" {

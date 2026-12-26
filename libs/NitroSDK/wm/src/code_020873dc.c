@@ -3,7 +3,7 @@
 
 WMArm9Buf *GetSystemWork(void);
 
-s32 WM_MeasureChannel(WMCallback a, s32 b, s32 c, s32 d, u16 e) {
+s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e) {
     Unk02071f88 m;
     s32 r;
 

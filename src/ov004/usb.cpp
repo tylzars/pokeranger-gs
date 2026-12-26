@@ -1,0 +1,239 @@
+#include "ov004/usb.h"
+#include "ov004/code_0227d1c8.h"
+#include "ov004/slide_buttons.h"
+#include "registers.h"
+#include "ov004/dispcnt_window.h"
+#include "ov004/task_input.h"
+#include "ov004/menu_pair_loading.h"
+#include "ov004/application.h"
+#include "ov004/usb_scan.h"
+#include "ov004/blend_brightness_fade.h"
+#include "ov004/hl_scr.h"
+#include "ov004/sound_data.h"
+#include "ov004/ap_screen.h"
+#include "ov004/message_box.h"
+#include "ov004/usb_next.h"
+#include "ov004/sub_screen_message.h"
+#include "ov004/xb3_multi.h"
+#include "ov004/code_022969a4.h"
+#include "types.h"
+#include "code_020757a8.h"
+#include "code_02075988.h"
+#include "vram_load_2d_graphics.h"
+#include "mi_memory.h"
+#include "code_020790cc.h"
+
+BOOL UsbPAD_DetectFold(void) {
+    return (*(vu16 *) HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 0xf != 0;
+}
+
+void SetupUsb(void) {
+    u8 nickNameText[22];
+    OSOwnerInfo ownerInfo;
+
+    gUsbExitKind = USB_EXIT_KIND_NONE;
+    LoadUsbFilesAndSetBgCnt();
+    LoadHlScr(8);
+    CreateObjectsForMenuPair(2);
+    OS_GetOwnerInfo(&ownerInfo);
+    MIi_CpuClear16(0, nickNameText, 0x16);
+    MIi_CpuCopy16(ownerInfo.nickName, nickNameText, ownerInfo.nickNameLength << 1);
+    PrintMessageAndText(nickNameText, 0x28);
+    CreateAnimatedIcon(0);
+    InitUsbScan(UsbEventCallback);
+    StartSoundSeq(0xb);
+    SetUpdateFunction(StartUsbFadeIn);
+}
+
+void LoadUsbFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/jb4Usb.nsc.l", GX_LoadBG2Scr);
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
+}
+
+void StartUsbFadeIn(void) {
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    CombineDispcntBits(0, 0x15);
+    SetUpdateFunction(UpdateUsbFadeIn);
+}
+
+u8 gUsbExitKind;
+
+void UpdateUsbFadeIn(void) {
+    int fadeSlotBusy;
+    fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN);
+    if (fadeSlotBusy == 0) {
+        CreateSlideButtonsForMenuPair(2);
+        SetUpdateFunction(UpdateUsbButtonsIn);
+    }
+}
+
+void UpdateUsbButtonsIn(void) {
+    if (GetButtonResult() == BUTTON_RESULT_NOT_READY) {
+        return;
+    }
+    EnableButtonTouch();
+    SetUpdateFunction(UpdateUsb);
+}
+
+void UpdateUsb(void) {
+    UpdateUsbInput();
+    UpdateUsbNop();
+    UpdateUsbResult();
+}
+
+void UpdateUsbInput(void) {
+    BOOL folded;
+
+    if (AreKeysPressed(PAD_KEY_B) != FALSE) {
+        SetButtonResultIfNone(0);
+        return;
+    }
+    folded = UsbPAD_DetectFold();
+    if (!folded) {
+        return;
+    }
+    SetButtonResultIfNone(0);
+}
+
+void UpdateUsbNop(void) {}
+
+void UpdateUsbResult(void) {
+    int buttonResult;
+    if ((gUsbExitKind == USB_EXIT_KIND_NONE) && (buttonResult = GetButtonResult(), buttonResult == 0)) {
+        gUsbExitKind = USB_EXIT_KIND_AP;
+        StopSoundSeq();
+        StartSoundSeq(7);
+        SetUpdateFunction(StartUsbClose);
+    }
+}
+
+void StartUsbClose(void) {
+    DisableButtonTouch();
+    StartBlendBrightnessFadeWait(8);
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbFadeOut));
+}
+
+void UpdateUsbFadeOut(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0) {
+        StartSlideButtonsOut();
+        if ((u8) (gUsbExitKind + 0xfe) <= 1) {
+            StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+        }
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        SetUpdateFunction(UpdateUsbRelease);
+    }
+}
+
+void UpdateUsbRelease(void) {
+    if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN) == 0 &&
+        (gUsbExitKind != USB_EXIT_KIND_AP || IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) == 0) &&
+        IsSlideButtonsNotSlidingOut() != FALSE) {
+        ReleaseUsbScan();
+        ReleaseAnimatedIcon();
+        ReleaseBgTextCanvasOfScreen(0);
+        if (gUsbExitKind == USB_EXIT_KIND_AP || gUsbExitKind == USB_EXIT_KIND_XB3_MULTI) {
+            HideSubScreenMessage();
+            ClearDispcntBits(1, 1);
+        }
+        ClearDispcntBits(0, 0x15);
+        if (gUsbExitKind == USB_EXIT_KIND_AP) {
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(CreateAp);
+        } else if (gUsbExitKind == USB_EXIT_KIND_XB3_MULTI) {
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(SetupXb3Multi);
+        } else {
+            SetPrimaryMenuPair(0, 0);
+            SetUpdateFunction(SetupUsbNext);
+        }
+    }
+}
+
+void UsbEventCallback(u32 eventCode) {
+    if (gUsbExitKind != USB_EXIT_KIND_NONE) {
+        return;
+    }
+    switch (eventCode) {
+        case USB_SCAN_RESULT_NONE:
+            gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
+            StopSoundSeq();
+            StartSoundSeq(0x12);
+            CreateMessageBox(0x10, 1, 1, -1, 0);
+            DisableButtonTouch();
+            SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbMessageResult));
+            return;
+        case USB_SCAN_RESULT_FLAGGED:
+            gUsbExitKind = USB_EXIT_KIND_NEXT;
+            StopSoundSeq();
+            SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+            return;
+        case USB_SCAN_RESULT_MIXED:
+            StopSoundSeq();
+            SetUsbScanCallback(NULL);
+            CreateMessageBox(0x11, 0, 1, -1, 0);
+            DisableButtonTouch();
+            SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbChoiceMessageResult));
+            return;
+        case 3:
+            gUsbExitKind = USB_EXIT_KIND_AP;
+            StopSoundSeq();
+            StartSoundSeq(9);
+            SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+            return;
+    }
+}
+
+void UpdateUsbMessageResult(void) {
+    if (GetMessageBoxResult() != 0) {
+        return;
+    }
+    StartSoundSeq(6);
+    CloseMessageBox();
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) UpdateUsbMessageClose));
+}
+
+void UpdateUsbMessageClose(void) {
+    if (IsMessageBoxOpen() != FALSE) {
+        return;
+    }
+    SetUpdateFunction((void (*)(void))((s32(*)(...)) StartUsbClose));
+}
+
+void UpdateUsbChoiceMessageResult(void) {
+    switch (GetMessageBoxResult()) {
+        case 1:
+            gUsbExitKind = USB_EXIT_KIND_XB3_MULTI;
+            StartSoundSeq(6);
+            break;
+        case 0:
+            gUsbExitKind = USB_EXIT_KIND_NEXT;
+            StartSoundSeq(7);
+            break;
+        default:
+            return;
+    }
+    CloseMessageBox();
+    SetUpdateFunction(UpdateUsbChoiceMessageClose);
+}
+
+void UpdateUsbChoiceMessageClose(void) {
+    int messageOpen;
+    messageOpen = IsMessageBoxOpen();
+    if (messageOpen == 0) {
+        if (gUsbExitKind == USB_EXIT_KIND_NEXT) {
+            SetUpdateFunction(StartUsbClose);
+            return;
+        }
+        StartSoundSeq(0xb);
+        EnableButtonTouch();
+        gUsbExitKind = USB_EXIT_KIND_NONE;
+        SetUsbScanCallback(UsbEventCallback);
+        SetUpdateFunction(UpdateUsb);
+    }
+}

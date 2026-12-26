@@ -4,46 +4,51 @@
 #include "code_022758d0.h"
 #include "code_02275a28.h"
 #include "code_02271c74.h"
+#include "ov004/code_02285ce0_types.h"
+#include "code_02068e10.h"
 
-struct Unkov004_022ef47c;
-struct Unkov004_022f29a8;
+typedef void (*DownloadCallback)(s32 requestType, s32 error, s32 returnCode);
+typedef void (*DownloadEndCallback)(void);
 
-typedef struct Unkov004_022f29a8 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-} Unkov004_022f29a8;
+struct DownloadAuthWork {
+    /* 0000 */ struct Http mHttp;
+    /* 1c14 */ struct AuthCreateParams mParam;
+};
+
+struct DownloadWork {
+    /* 000 */ DownloadCallback mCallback;
+    /* 004 */ DownloadEndCallback mEndCallback;
+    /* 008 */ char mGameCode[0x20];
+    /* 028 */ char mPassword[0x20];
+    /* 048 */ BOOL mStarted;
+    /* 04c */ u8 mServiceLocateResult[0x4];
+    /* 050 */ char mHost[0x41];
+    /* 091 */ char mToken[0x92f];
+    /* 9c0 */ OSThread mThread;
+};
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern u8 data_ov004_022b1784[];
-typedef struct DownloadAuthWork {
-    /* 0000 */ struct Http mHttp;
-    /* 1c14 */ struct AuthCreateParams mParam;
-    /* 1c5c */ u8 pad_1c5c[0x1c4];
-} DownloadAuthWork;
-
 extern struct DownloadAuthWork *gDownloadAuthWork;
-extern struct Unkov004_022ef47c *gDownloadWork;
+extern struct DownloadWork *gDownloadWork;
 s32 DWCi_IsError(void);
 
-s32 StartDownloadAuth(void);
+BOOL StartDownloadAuth(void);
 s32 UpdateDownloadAuth(void);
-void *DownloadAlloc(s32 a0, s32 a1);
-void DownloadFree(struct Unkov004_022ef47c *a0);
-void ReportDownloadResult(s32 a0, s32 a1, s32 a2);
+void *DownloadAlloc(u32 size, s32 alignment);
+void DownloadFree(void *memory);
+void ReportDownloadResult(s32 requestType, s32 error, s32 returnCode);
 void ReleaseDownloadWork(void);
-void DownloadThreadMain(void);
-s32 StartDownload(s32 (*a0)(), s32 a1, s32 a2);
-s32 EndDownload(s32 (*a0)(...));
-s32 SetDownloadAttrs(u8 *a0, u8 *a1, u8 *a2);
-s32 RequestDownloadFileCount(struct Unkov004_022f29a8 *a0);
-s32 RequestDownloadFileList(void *a0, s32 a1, s32 a2);
-s32 func_ov004_02276af4(s8 *a0, u8 *a1, s32 a2);
-s32 GetDownloadProgress(s32 a0, s32 a1);
+void DownloadThreadMain(void *param);
+BOOL StartDownload(DownloadCallback callback, char *gameCode, char *password);
+BOOL EndDownload(DownloadEndCallback callback);
+s32 SetDownloadAttrs(char *firstAttr, char *secondAttr, char *thirdAttr);
+s32 RequestDownloadFileCount(s32 *fileCount);
+s32 RequestDownloadFileList(void *files, s32 offset, s32 count);
+s32 RequestDownloadFile(struct DownloadFileInfo *file, char *buffer, s32 size);
+s32 GetDownloadProgress(s32 *received, s32 *total);
 
 #ifdef __cplusplus
 }

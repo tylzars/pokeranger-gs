@@ -1,18 +1,24 @@
 #pragma once
 
-#include "wifi_settings_nvram_backup.h"
 #include "types.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
+#include "wifi_settings_nvram_backup.h"
 
 extern const u8 DWCi_util_wifiid_exctable[];
 extern const u8 DWCi_util_wifiid_ttable[];
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
 
-u64 DWCi_Util_WiFiId_scrambleUid(u16 a0, u32 a1, u8 a2, u8 a3);
-BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *a0);
-
+u64 DWCi_Util_WiFiId_scrambleUid(u16 rand, u32 mac, u8 vend, u8 mainunit);
+#ifndef __cplusplus
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
+BOOL DWCi_AUTH_GetNewWiFiInfo(DWCWiFiInfo *info);
 #ifdef __cplusplus
 }
 #endif

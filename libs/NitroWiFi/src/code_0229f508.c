@@ -1,10 +1,10 @@
+#include "code_0229db68.h"
 #include "code_0229f508.h"
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0229fc28.h"
 #include "code_0229fca0.h"
 
-extern struct SOCLConfig *SOCLiConfigPtr;
 void SOCLi_FreeCommandPipe(SOCLiSocketCommandPipe *a0);
 void CPS_TcpClose(void);
 void CPS_TcpShutdown(void);

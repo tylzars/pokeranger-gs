@@ -12,7 +12,7 @@
 struct Unkov004_022ef340 data_ov004_022ef340;
 
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
-    u8 b0[60];
+    struct ApInfo apInfo;
 
     switch (a0->mUnk_00) {
         case 0:
@@ -38,7 +38,7 @@ s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
                 case 8:
                     return 2;
                 case 4:
-                    ((void (*)(u8 *)) func_ov004_022761a0)(b0);
+                    ReadApInfo(&apInfo);
                     return 0;
             }
             break;
@@ -50,7 +50,7 @@ s32 _ZN5CHeap7func_v1Eii();
 s32 _Z13func_02000e38P5CHeapPv();
 void *_Z13func_020010ecii();
 void _Z13func_02001124Pv();
-s32 func_ov004_022816a0();
+s32 RunMainLoop();
 
 void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2) {
     OSIntrMode v1;
@@ -70,7 +70,7 @@ void func_ov004_0226c1d4(u8 *a0) {
     void *v1;
 
     v1 = _Z13func_020010ecii(0x40000, 4);
-    func_ov004_022816a0(v1, func_ov004_0226c208(), 0);
+    RunMainLoop(v1, func_ov004_0226c208(), 0);
     _Z13func_02001124Pv(v1);
 }
 
@@ -78,17 +78,17 @@ s32 func_ov004_0226c208(void) {
     return 1;
 }
 
-s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0) {
+s32 DWC_AC_Create(struct DWCACConfig *config) {
     ACHOLD *v1;
     ACWORK *v2;
-    struct Unkov004_0226c210 *v3;
+    struct DWCACConfig *v3;
     s32 v4;
 
-    data_ov004_022ef340.mUnk_0c = (struct Unkov004_0226c210B *) a0->mUnk_00(1, 0x24);
+    data_ov004_022ef340.mUnk_0c = (struct Unkov004_0226c210B *) config->mAlloc(1, 0x24);
     MIi_CpuClear32(0, data_ov004_022ef340.mUnk_0c, 0x24);
     v1 = (ACHOLD *) data_ov004_022ef340.mUnk_0c;
-    v1->mAlloc = (SocketAllocFn) a0->mUnk_00;
-    v1->mFree = (SocketFreeFn) a0->mUnk_04;
+    v1->mAlloc = config->mAlloc;
+    v1->mFree = config->mFree;
     v1->mPhase = 1;
     v1->mEndSequence = 1;
     v1->mAllocState = 1;
@@ -101,14 +101,14 @@ s32 func_ov004_0226c210(struct Unkov004_0226c210 *a0) {
     MIi_CpuClear32(0, data_ov004_022ef340.mUnk_04, 0x58);
     MIi_CpuClear32(0, data_ov004_022ef340.mUnk_08, 0xc);
     v2 = (ACWORK *) data_ov004_022ef340.mUnk_10;
-    v2->mDmaNo = a0->mUnk_08;
-    v2->mPowerMode = a0->mUnk_09;
-    v3 = (struct Unkov004_0226c210 *) data_ov004_022ef340.mUnk_08;
-    v3->mUnk_00 = a0->mUnk_00;
-    v3->mUnk_04 = a0->mUnk_04;
-    *(s32 *) &v3->mUnk_08 = 0;
-    v2->mConnectType = a0->mUnk_0a;
-    v2->mSkipNetCheck = a0->mUnk_0b;
+    v2->mDmaNo = config->mDmaNo;
+    v2->mPowerMode = config->mPowerMode;
+    v3 = (struct DWCACConfig *) data_ov004_022ef340.mUnk_08;
+    v3->mAlloc = config->mAlloc;
+    v3->mFree = config->mFree;
+    *(s32 *) &v3->mDmaNo = 0;
+    v2->mConnectType = config->mConnectType;
+    v2->mSkipNetCheck = config->mSkipNetCheck;
     ReadNvramFirstThreeEntries(v2->mUserInfo);
     v4 = WCM_Init((WCMWork *) data_ov004_022ef340.mUnk_00, 0x2300);
     if (v4 == 1 || v4 > 4) {

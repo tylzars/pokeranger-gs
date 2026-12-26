@@ -9,7 +9,7 @@ s32 func_ov027_020d5c28(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = WM_EndMP(func_ov027_020d5c58);
+    v1 = WM_EndMP((WirelessMessageCallback) func_ov027_020d5c58);
     if (v1 == 2) {
         return 1;
     }
@@ -32,7 +32,7 @@ s32 func_ov027_020d5c8c(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = WM_Disconnect(func_ov027_020d5cc4, 0);
+    v1 = WM_Disconnect((WirelessMessageCallback) func_ov027_020d5cc4, 0);
     if (v1 == 2) {
         return 1;
     }
@@ -53,7 +53,7 @@ s32 func_ov027_020d5ce8(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = WM_Reset(func_ov027_020d5d18);
+    v1 = WM_Reset((WirelessMessageCallback) func_ov027_020d5d18);
     if (v1 == 2) {
         return 1;
     }

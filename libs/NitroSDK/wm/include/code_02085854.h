@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02085794.h"
 #include "code_020d1600.h"
 
 struct Unk02067e0c;
@@ -119,7 +120,7 @@ struct Unkov027_020eacb4B {
     /* 1361 */ u8 mUnk_1361;
 };
 
-s32 WM_Initialize(void *a0, s32 (*a1)(...), u16 a2);
+s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo);
 s32 func_02085864(struct Unkov027_020d03acB *a0, void (*a1)(...), u16 a2, s32 a3);
 s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3);
 

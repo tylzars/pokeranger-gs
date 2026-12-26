@@ -1,12 +1,13 @@
 #pragma once
 
+#include "code_02085794.h"
 #include "types.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-s32 WM_StartParent(void (*a0)(...));
+s32 WM_StartParent(WirelessMessageCallback callback);
 
 #ifdef __cplusplus
 }

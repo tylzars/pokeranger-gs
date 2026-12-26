@@ -41,27 +41,11 @@ typedef struct SOCConfig {
     /* 54 */ s32 mUdpRecvBuff;
 } SOCConfig;
 
-struct Unkov004_022f2b90 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 (*mUnk_14)();
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 (*mUnk_20)();
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x10];
-    /* 3c */ s32 mUnk_3c;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern struct Unkov004_022f2b90 SOCLiYieldWait;
+extern u32 SOCLiYieldWait;
 
 u32 DWCi_AC_ConnectTest(void);
 u32 ConnectTestStart(ACWORK *work);

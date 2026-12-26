@@ -1,14 +1,13 @@
 #pragma once
 
 #include "types.h"
-
-struct Unkov004_022f1a8c_3;
+#include "sound_archive_open_and_lookup.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_0206deb0(struct Unkov004_022f1a8c_3 *a0, void *a1);
+void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data);
 
 #ifdef __cplusplus
 }

@@ -19,16 +19,16 @@ u32 WM_GetLinkLevel(void) {
         return 0;
     }
     DC_InvalidateRange(work->st, 2);
-    switch (work->st->mUnk_000) {
+    switch (work->st->mState) {
         case 9:
-            DC_InvalidateRange(&work->st->mUnk_182, 2);
-            if (work->st->mUnk_182 == 0) {
+            DC_InvalidateRange(&work->st->mConnectedChildren, 2);
+            if (work->st->mConnectedChildren == 0) {
                 return 0;
             }
         case 10:
         case 11:
-            DC_InvalidateRange(&work->st->mUnk_0bc, 2);
-            return work->st->mUnk_0bc;
+            DC_InvalidateRange(&work->st->mLinkLevel, 2);
+            return work->st->mLinkLevel;
         default:
             return 0;
     }

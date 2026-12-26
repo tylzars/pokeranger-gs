@@ -57,7 +57,7 @@ typedef struct SegmentBuffer {
 } SegmentBuffer;
 
 typedef struct MBGameRegistry {
-    /* 00 */ const u8 *mRomFilePathp;
+    /* 00 */ const char *mRomFilePathp;
     /* 04 */ const u16 *mGameNamep;
     /* 08 */ const u8 *mGameIntroductionp;
     /* 0c */ const u8 *mIconCharPathp;

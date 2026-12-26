@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_02085794.h"
 #include "types.h"
 #include "code_02084568.h"
 
@@ -7,7 +8,7 @@
 extern "C" {
 #endif
 
-int WMi_StartMP(WMCallback cb, u32 a, int b, u32 c, u16 e, void *f);
+int WMi_StartMP(WirelessMessageCallback cb, u32 a, int b, u32 c, u16 e, void *f);
 
 #ifdef __cplusplus
 }

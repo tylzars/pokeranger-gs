@@ -2,39 +2,26 @@
 
 #include "types.h"
 
-struct Unkov004_0229b970;
-struct Unkov004_0229b9d8;
-struct Unkov004_0229c4e8Z;
+extern const char gDownloadBase64Chars[];
+extern void *(*gDownloadAlloc)(u32, s32);
+extern s32 gDownloadError;
+extern s32 (*gDownloadFree)(...);
+extern u8 *gDownloadEncodedAttrs[];
 
-typedef struct Unkov004_0229b970 {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ s8 mUnk_01;
-} Unkov004_0229b970;
-
-typedef struct Unkov004_0229b9d8 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-} Unkov004_0229b9d8;
-
-typedef struct Unkov004_0229c4e8Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-} Unkov004_0229c4e8Z;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-s32 GetUrlEncodedLength(s8 *a0);
-s32 EncodeUrlChar(struct Unkov004_0229b9d8 *a0, s32 a1);
-s32 ReadDecimalNumber(s8 *a0, s32 a1);
-s32 WriteDecimalNumber(struct Unkov004_0229c4e8Z *a0, s32 a1);
-
-s32 ReadHexNumber(char *a0, s32 a1);
-s32 CompareHttpFieldName(char *a0, char *a1);
-s32 ReadDecimalIgnoringOthers(char *a0, s32 a1);
-
-#ifdef __cplusplus
-}
-#endif
+s32 GetUrlEncodedLength(char *str);
+s32 EncodeUrlChar(char *out, s32 chr);
+s32 ReadHexNumber(char *str, s32 length);
+s32 ReadDecimalNumber(char *str, s32 length);
+s32 WriteDecimalNumber(char *out, s32 value);
+s32 CompareHttpFieldName(char *first, char *second);
+s32 ReadDecimalIgnoringOthers(char *str, s32 length);
+s32 FindByteSequence(char *data, s32 size, char *needle, s32 needleSize);
+s32 FreeDownloadAttrs(void);
+BOOL SetEncodedDownloadAttr(s32 index, char *attr);
+BOOL SetEncodedDownloadAttrs(char *firstAttr, char *secondAttr, char *thirdAttr);
+s32 CopyBase64Group(u8 *dest, char *source, s32 count);
+s32 GetBase64CharValue(u32 chr);
+s32 GetBase64DecodedSize(s32 length);
+s32 GetBase64EncodedSize(s32 size);
+s32 EncodeDownloadBase64(u8 *out, const void *data, s32 size);
+s32 DecodeDownloadBase64(char *out, char *str, s32 length);

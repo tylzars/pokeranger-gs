@@ -1,3 +1,4 @@
+#include "ov004/code_02288a84_types.h"
 #include "types.h"
 #include "ov004/code_02275b70.h"
 #include "code_02079d64.h"
@@ -14,34 +15,24 @@
 #include "code_0226f19c.h"
 #include "code_02275ab8.h"
 
-struct Unkov004_02275bc0Z {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
-};
-
-u8 data_ov004_022b177c[5] = "0000";
-
 void func_ov004_02275bc0(void) {
     struct Unkov004_02275b58 *v1;
     struct Unkov004_02275b58 *v2;
-    struct Unkov004_02275bc0Z sp0;
+    struct DWCACConfig config;
 
     v1 = data_ov004_022ef470.mUnk_04;
     if (v1) {
         if (v1->mUnk_04 != 1) {
             return;
         }
-        MI_CpuFill8(&sp0, 0, 0xc);
+        MI_CpuFill8(&config, 0, 0xc);
         v2 = data_ov004_022ef470.mUnk_04;
-        sp0.mUnk_08 = v2->mUnk_08;
-        sp0.mUnk_09 = v2->mUnk_0a;
-        sp0.mUnk_00 = (int (*)(...))(DWC_Alloc);
-        sp0.mUnk_04 = (int (*)(...))(DWC_Free);
+        config.mDmaNo = v2->mUnk_08;
+        config.mPowerMode = v2->mUnk_0a;
+        config.mAlloc = (SocketAllocFn) DWC_Alloc;
+        config.mFree = (SocketFreeFn) DWC_Free;
         v2->mUnk_04 = 2;
-        if (func_ov004_0226c210((struct Unkov004_0226c210 *) &sp0) != 0) {
+        if (DWC_AC_Create(&config) != 0) {
             return;
         }
         DWCi_SetError(9, 0xffff3be9);
@@ -297,88 +288,87 @@ s32 func_ov004_02276194(void) {
     return WCM_GetLinkLevel();
 }
 
-static inline BOOL func_ov004_022761a0_inline(u8 a0) {
-    return a0 >= 0x30 && a0 <= 0x39;
+static inline BOOL IsDigit(u8 chr) {
+    return chr >= 0x30 && chr <= 0x39;
 }
 
-s32 func_ov004_022761a0(struct Unkov004_022f2a20 *a0) {
-    s32 v1;
-    u8 *v2;
-    s32 v3;
-    void *v4;
-    u16 b0;
-    u8 b2[10];
+BOOL ReadApInfo(struct ApInfo *apInfo) {
+    s32 interrupts;
+    u8 *macAddress;
+    s32 apType;
+    void *essid;
+    u16 essidLength;
+    u8 postalCode[10];
 
-    MI_CpuFill8(a0, 0, 0x3c);
-    a0->mUnk_04 = 0xff;
+    MI_CpuFill8(apInfo, 0, 0x3c);
+    apInfo->mPostalCodeDigit = 0xff;
     if (func_ov004_02275e44() != 4) {
-        return 0;
+        return FALSE;
     }
-    a0->mUnk_00 = func_ov004_0226c4f4();
-    if (a0->mUnk_00 == 0xff || a0->mUnk_00 > 0x63) {
-        a0->mUnk_00 = 0x63;
-        return 0;
+    apInfo->mApType = func_ov004_0226c4f4();
+    if (apInfo->mApType == 0xff || apInfo->mApType > 99) {
+        apInfo->mApType = 99;
+        return FALSE;
     }
-    v1 = OS_DisableInterrupts();
-    v2 = WCM_GetApMacAddress();
-    DC_InvalidateRange(v2, 6);
-    if (!v2) {
-        OS_RestoreInterrupts(v1);
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    macAddress = WCM_GetApMacAddress();
+    DC_InvalidateRange(macAddress, 6);
+    if (!macAddress) {
+        OS_RestoreInterrupts(interrupts);
+        return FALSE;
     }
-    MI_CpuCopy8(v2, a0->mUnk_33, 6);
-    v3 = a0->mUnk_00;
-    if (v3 >= 0 && v3 < 3) {
-        v4 = WCM_GetApEssid(&b0);
-        DC_InvalidateRange(v4, 0x20);
-        if (!v4) {
-            OS_RestoreInterrupts(v1);
-            return 0;
+    MI_CpuCopy8(macAddress, apInfo->mMacAddress, 6);
+    apType = apInfo->mApType;
+    if (apType >= 0 && apType < 3) {
+        essid = WCM_GetApEssid(&essidLength);
+        DC_InvalidateRange(essid, 0x20);
+        if (!essid) {
+            OS_RestoreInterrupts(interrupts);
+            return FALSE;
         }
-        MI_CpuCopy8(v4, a0->mUnk_12, b0);
+        MI_CpuCopy8(essid, apInfo->mEssid, essidLength);
     }
-    OS_RestoreInterrupts(v1);
-    if (func_ov004_0226c524(b2) != 0) {
-        a0->mUnk_04 = func_ov004_022761a0_inline(b2[0]) ? b2[0] - 0x30 : 0xff;
-        MI_CpuCopy8(b2 + 1, a0->mUnk_08, 9);
+    OS_RestoreInterrupts(interrupts);
+    if (func_ov004_0226c524(postalCode) != 0) {
+        apInfo->mPostalCodeDigit = IsDigit(postalCode[0]) ? postalCode[0] - '0' : 0xff;
+        MI_CpuCopy8(&postalCode[1], apInfo->mPostalCodeRest, 9);
     } else {
-        a0->mUnk_04 = 0xff;
+        apInfo->mPostalCodeDigit = 0xff;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 ReportIfDisconnected(void) {
-    u32 v1;
+BOOL ReportIfDisconnected(void) {
+    u32 apType;
 
     func_ov004_02275d28();
     if (func_ov004_02276168() != 0) {
-        v1 = func_ov004_0226c4f4();
-        if (v1 == 0xff || v1 > 0x63) {
-            v1 = 0x63;
+        apType = func_ov004_0226c4f4();
+        if (apType == 0xff || apType > 0x63) {
+            apType = 0x63;
         }
         if (WCM_GetPhase() == 0xb) {
-            DWCi_SetError(9, 0xffff298c - v1);
+            DWCi_SetError(9, 0xffff298c - apType);
         } else {
-            DWCi_SetError(8, 0xffff2d10 - v1);
+            DWCi_SetError(8, 0xffff2d10 - apType);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 StartServiceLocate(char *a0, s32 a1) {
-    s32 v1;
+BOOL StartServiceLocate(char *serviceCode, void *result) {
+    s32 started;
 
     if (CreateSvcLoc((void *(*) (char *, s32)) DWC_Alloc, (void (*)(char *, void *, s32)) DWC_Free) == 0) {
-        return 0;
+        return FALSE;
     }
-    v1 = (s32) strlen((const char *) a0) == 0 ? StartSvcLocRequest((const char *) &data_ov004_022b177c, (void *) a1)
-                                              : StartSvcLocRequest((const char *) a0, (void *) a1);
-    if (v1 != 0) {
-        return 1;
+    started = strlen(serviceCode) == 0 ? StartSvcLocRequest("0000", result) : StartSvcLocRequest(serviceCode, result);
+    if (started != 0) {
+        return TRUE;
     }
     ReleaseSvcLoc();
-    return 0;
+    return FALSE;
 }
 
 s32 UpdateServiceLocate(void) {

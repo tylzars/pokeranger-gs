@@ -3,129 +3,151 @@
 #include "types.h"
 #include "code_020846d0.h"
 #include "code_02068e10.h"
+#include "code_02274d3c_types.h"
 
+struct DownloadRequest;
 struct HttpField;
 struct HttpQueueEntry;
 struct HttpRequest;
 struct HttpHeaderBlock;
 struct HttpResponse;
 
-typedef struct HttpField {
+// The method of a request: which request line is sent.
+#define HTTP_METHOD_GET 0
+#define HTTP_METHOD_POST 1
+#define HTTP_METHOD_HEAD 2
+// What a request ends with, and the client's last error.
+#define HTTP_ERROR_NONE 0
+#define HTTP_ERROR_ALLOC 1
+#define HTTP_ERROR_SOCKET 3
+// The URL is not understood or its host has no address.
+#define HTTP_ERROR_URL 4
+#define HTTP_ERROR_CONNECT 5
+#define HTTP_ERROR_BUFFER_FULL 6
+// The response header is not accepted; a HEAD request whose header is accepted ends with it too.
+#define HTTP_ERROR_RESPONSE 7
+#define HTTP_ERROR_CANCELED 8
+#define HTTP_ERROR_INIT 9
+#define HTTP_IO_BUFFER_FULL 0xfffffc15
+// The response header: a first part in the response itself, then further blocks.
+#define HTTP_HEADER_SIZE 0x400
+#define HTTP_HEADER_BLOCK_SIZE 0x200
+// The buffer used for sending, header values and chunk size lines.
+#define HTTP_BUFFER_SIZE 0x400
+// The multipart boundary with its two leading dashes, and without them.
+#define HTTP_BOUNDARY_LENGTH 0x14
+#define HTTP_BOUNDARY_VALUE_LENGTH 0x12
+#define HTTP_THREAD_STACK_SIZE 0x2000
+#define HTTP_END_THREAD_STACK_SIZE 0x800
+#define HTTP_ERROR_TRANSFER 10
+struct HttpField {
     /* 00 */ struct HttpField *mPrev;
     /* 04 */ struct HttpField *mNext;
     /* 08 */ char *mName;
     /* 0c */ char *mValue;
     /* 10 */ s32 mValueLength;
-    /* 14 */ s32 mIsBinary;
-} HttpField;
+    /* 14 */ BOOL mIsBinary;
+};
 
-typedef struct HttpQueueEntry {
+struct HttpQueueEntry {
     /* 00 */ struct HttpQueueEntry *mPrev;
     /* 04 */ struct HttpQueueEntry *mNext;
     /* 08 */ s32 mId;
     /* 0c */ struct HttpRequest *volatile mRequest;
     /* 10 */ s32 mSocket;
-} HttpQueueEntry;
+};
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-typedef struct HttpRequest {
-    /* 00 */ s32 mStarted;
-    /* 04 */ s32 mCanceled;
-    /* 08 */ s32 mUseSsl;
+struct HttpRequest {
+    /* 00 */ BOOL mStarted;
+    /* 04 */ BOOL mCanceled;
+    /* 08 */ BOOL mUseSsl;
     /* 0c */ s32 mHostEnd;
     /* 10 */ s32 mPathStart;
     /* 14 */ s32 mContentLength;
     /* 18 */ s32 mAuthorityCount;
-    /* 1c */ u8 *mAuthorities;
-    /* 20 */ struct Unkov004_0229a0acB *mHttpsState;
+    /* 1c */ struct CPSCaInfo **mAuthorities;
+    /* 20 */ struct HttpsState *mHttpsState;
     /* 24 */ char *mUrl;
     /* 28 */ s32 mPort;
-    /* 2c */ struct Unkov004_0229cd9c *mCallbackParam;
+    /* 2c */ struct DownloadRequest *mCallbackParam;
     /* 30 */ struct HttpResponse *mResponse;
     /* 34 */ struct HttpField *mHeaders;
     /* 38 */ struct HttpField *mPostFields;
-    /* 3c */ void (*mCallback)(...);
+    /* 3c */ void (*mCallback)(s32, struct HttpResponse *, struct DownloadRequest *);
     /* 40 */ s32 mMethod;
-    /* 44 */ char mBoundary[0x14];
-} HttpRequest;
+    /* 44 */ char mBoundary[HTTP_BOUNDARY_LENGTH];
+};
 
-#ifdef __cplusplus
-}
-#endif
-
-typedef struct HttpHeaderBlock {
+struct HttpHeaderBlock {
     /* 000 */ struct HttpHeaderBlock *mNext;
-    /* 004 */ char mData[0x200];
-} HttpHeaderBlock;
+    /* 004 */ char mData[HTTP_HEADER_BLOCK_SIZE];
+};
 
-typedef struct HttpResponse {
+struct HttpResponse {
     /* 000 */ volatile s32 mHeaderLength;
     /* 004 */ volatile s32 mBodyLength;
-    /* 008 */ s32 mSucceeded;
+    /* 008 */ BOOL mSucceeded;
     /* 00c */ u32 mBodyBufferSize;
     /* 010 */ void *mUnk_10;
     /* 014 */ char *mHeaderValue;
-    /* 018 */ u8 *mBody;
+    /* 018 */ char *mBody;
     /* 01c */ struct HttpHeaderBlock *mHeaderBlocks;
-    /* 020 */ char mHeader[0x400];
-} HttpResponse;
-
-#ifdef __cplusplus
-extern "C" {
-#endif
+    /* 020 */ char mHeader[HTTP_HEADER_SIZE];
+};
 
 extern s32 gHttpError;
-extern s32 (*gHttpAlloc)(...);
+extern void *(*gHttpAlloc)(u32, s32);
 extern s32 (*gHttpFree)(...);
-extern s32 gHttpQuitRequested;
+extern BOOL gHttpQuitRequested;
+extern void *gHttpThreadStack;
 extern volatile s32 gHttpNextId;
 extern struct HttpQueueEntry *gHttpQueue;
 extern OSMutex gHttpMutex;
-typedef struct Unkov004_022f1b50 {
-    /* 000 */ OSThread mUnk_000;
-    /* 0c0 */ u64 mUnk_0c0[0x100];
-} Unkov004_022f1b50;
-
-extern struct Unkov004_022f1b50 gHttpEndThread;
+extern OSThread gHttpEndThread;
+extern u8 gHttpEndThreadStack[];
 extern void *gHttpMessages[];
 extern OSMessageQueue gHttpMessageQueue;
 extern OSThread gHttpThread;
-
-void EndHttpAsync(void *a0);
-void EndHttpThreadMain(s32 (*a0)(...));
-s32 SetHttpField(struct HttpField **a0, char *a1, char *a2, s32 a3);
-struct HttpQueueEntry *PopHttpListEntry(struct HttpQueueEntry **a0);
-s32 GetNextAlnumChar(s32 a0);
-s32 ChooseHttpBoundary(struct HttpRequest *a0, char *a1, s32 a2);
-s32 SetHttpHeader(struct HttpRequest *a0, char *a1, char *a2);
-s32 SetHttpPostField(struct HttpRequest *a0, char *a1, const void *a2);
-s32 SetHttpAuthorities(struct HttpRequest *a0, u8 *a1, s32 a2);
-s32 QueueHttpRequest(struct HttpRequest *a0);
-struct HttpQueueEntry *FindHttpQueueEntry(s32 a0);
-s32 CancelQueuedHttpRequest(s32 a0);
-struct HttpQueueEntry *CancelAllQueuedHttpRequests(void);
-struct HttpQueueEntry *PopHttpQueueEntry(void);
-s32 InitHttpMutex(void);
-void NopHttpClient(void);
-void LockHttpMutex(void);
-void UnlockHttpMutex(void);
-s32 StartHttpThread(s32 a0, s32 a1);
-void StopHttpThread(void);
-void WaitHttpThreadMessage(void);
-s32 WakeHttpThread(void);
-void SeekHttpHeader(struct HttpResponse *a0, s32 a1, struct HttpHeaderBlock **a2, s32 *a3);
-s32 ReadHttpHeaderChar(struct HttpResponse *a0, struct HttpHeaderBlock **a1, s32 *a2);
-s32 FindNextHttpHeaderLine(struct HttpResponse *a0, s32 a1, s32 a2, s32 *a3);
-s32 SkipHttpHeaderSpaces(struct HttpResponse *a0, s32 a1, s32 a2);
-s32 CompareHttpHeaderText(struct HttpResponse *a0, s32 a1, s32 a2, const char *a3, s32 a4);
-s32 CopyHttpHeaderBytes(struct HttpResponse *a0, char *a1, s32 a2, s32 a3);
-s32 IsHttpBodyBufferFull(struct HttpResponse *a0, u32 a1);
-s32 ReceiveHttpBodyIntoRoom(struct HttpRequest *a0, s32 a1, s32 a2, s32 a3);
-s32 ReceiveHttpBodyBytes(struct HttpRequest *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-
+#ifdef __cplusplus
+extern "C" {
+#endif
 #ifdef __cplusplus
 }
 #endif
+
+void EndHttpAsync(void *callback);
+void EndHttpThreadMain(s32 (*callback)(...));
+BOOL SetHttpField(struct HttpField **list, char *name, char *value, s32 size);
+struct HttpQueueEntry *PopHttpListEntry(struct HttpQueueEntry **list);
+s32 GetNextAlnumChar(s32 current);
+BOOL ChooseHttpBoundary(struct HttpRequest *request, char *data, s32 dataSize);
+BOOL SetHttpHeader(struct HttpRequest *request, char *name, char *value);
+BOOL SetHttpPostField(struct HttpRequest *request, char *name, const void *value);
+BOOL SetHttpAuthorities(struct HttpRequest *request, struct CPSCaInfo **authorities, s32 count);
+s32 QueueHttpRequest(struct HttpRequest *request);
+struct HttpQueueEntry *FindHttpQueueEntry(s32 requestId);
+BOOL CancelQueuedHttpRequest(s32 requestId);
+struct HttpQueueEntry *CancelAllQueuedHttpRequests(void);
+struct HttpQueueEntry *PopHttpQueueEntry(void);
+BOOL InitHttpMutex(void);
+void NopHttpClient(void);
+void LockHttpMutex(void);
+void UnlockHttpMutex(void);
+BOOL StartHttpThread(s32 priority, void *stack);
+void StopHttpThread(void);
+void WaitHttpThreadMessage(void);
+s32 WakeHttpThread(void);
+void SeekHttpHeader(struct HttpResponse *response, s32 position, struct HttpHeaderBlock **block, s32 *offset);
+s32 ReadHttpHeaderChar(struct HttpResponse *response, struct HttpHeaderBlock **block, s32 *offset);
+s32 FindNextHttpHeaderLine(struct HttpResponse *response, s32 pos, s32 end, s32 *colon);
+s32 SkipHttpHeaderSpaces(struct HttpResponse *response, s32 pos, s32 end);
+s32 CompareHttpHeaderText(struct HttpResponse *response, s32 pos, s32 end, const char *text, s32 delimiter);
+BOOL CopyHttpHeaderBytes(struct HttpResponse *response, char *dest, s32 pos, s32 length);
+BOOL IsHttpBodyBufferFull(struct HttpResponse *response, u32 received);
+s32 ReceiveHttpBodyIntoRoom(struct HttpRequest *request, s32 socket, s32 received, s32 flags);
+s32 ReceiveHttpBodyBytes(struct HttpRequest *request, s32 socket, s32 received, s32 length, s32 flags);
+
+#define HTTP_ERROR_PARAM 0xb
+// What a failed connect, send or receive returns; the last one when the body buffer is full.
+#define HTTP_IO_ERROR -0x3e9
+#define HTTP_IO_CANCELED 0xfffffc16

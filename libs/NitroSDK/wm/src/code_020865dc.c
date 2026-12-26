@@ -7,7 +7,8 @@
 #include "mi_memory.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
+                         u16 prio);
 
 // Starts sharing dataLength bytes per station on port between the stations in aidBitmap, using dsInfo as the work area.
 // The parent sends the first data sets itself; a child waits for them.
@@ -61,12 +62,12 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
         for (i = 0; i < 4; i++) {
             dsInfo->mUnk_000[i].mUnk_00 = dsInfo->mUnk_80e & aid;
         }
-        WM_SetPortCallback(port, WmDataSharingReceiveCallback_Parent, dsInfo);
+        WM_SetPortCallback(port, (WirelessMessageCallback) WmDataSharingReceiveCallback_Parent, dsInfo);
         cur = (u8 *) dsInfo;
         for (k = 0; k < (dsInfo->mUnk_818 == 1 ? 2 : 1); k++) {
             dsInfo->mUnk_808 = (dsInfo->mUnk_808 + 1) & 3;
-            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, cur, dsInfo->mUnk_814, dsInfo->mUnk_80e & bm,
-                                     dsInfo->mUnk_816, 1);
+            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, cur,
+                                     dsInfo->mUnk_814, dsInfo->mUnk_80e & bm, dsInfo->mUnk_816, 1);
             if (r == 7) {
                 dsInfo->mUnk_800[k] = 0xffff;
                 dsInfo->mUnk_80a = (dsInfo->mUnk_80a + 1) & 3;
@@ -78,12 +79,12 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
         }
     } else {
         dsInfo->mUnk_80a = 3;
-        WM_SetPortCallback(port, WmDataSharingReceiveCallback_Child, dsInfo);
+        WM_SetPortCallback(port, (WirelessMessageCallback) WmDataSharingReceiveCallback_Child, dsInfo);
     }
     return 0;
 }
 
-int WM_SetPortCallback(u32 port, WMCallback callback, void *arg);
+int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg);
 
 // Ends data sharing and removes the port callback; returns 3 when dsInfo is not running data sharing.
 int WM_EndDataSharing(WMDataSharing *dsInfo) {
@@ -100,7 +101,8 @@ int WM_EndDataSharing(WMDataSharing *dsInfo) {
 }
 
 void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed);
-int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
+                         u16 prio);
 
 // Takes the next complete data set of all stations into receiveData and sends sendData for the next round. Returns 0
 // when a data set was delivered, 5 when there is none yet and 1 after a send failure.
@@ -142,8 +144,9 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
         if (dsInfo->mUnk_81c == 4) {
             dsInfo->mUnk_81c = 1;
             idx = (dsInfo->mUnk_808 + 3) & 3;
-            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, (u8 *) dsInfo + (idx << 9), dsInfo->mUnk_814,
-                                     dsInfo->mUnk_80e & bm, dsInfo->mUnk_816, 1);
+            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
+                                     (u8 *) dsInfo + (idx << 9), dsInfo->mUnk_814, dsInfo->mUnk_80e & bm,
+                                     dsInfo->mUnk_816, 1);
             if (r == 7) {
                 dsInfo->mUnk_800[idx] = 0xffff;
                 dsInfo->mUnk_80a = (dsInfo->mUnk_80a + 1) & 3;
@@ -193,8 +196,8 @@ int WM_StepDataSharing(WMDataSharing *dsInfo, void *sendData, void *receiveData)
         if (got != 0) {
             u8 *p = (u8 *) dsInfo + (dsInfo->mUnk_80a << 9);
             MIi_CpuCopy16(sendData, p + 0x20, dsInfo->mUnk_810);
-            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, p + 0x20, dsInfo->mUnk_810, dsInfo->mUnk_80e,
-                                     dsInfo->mUnk_816, 1);
+            r = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo, p + 0x20,
+                                     dsInfo->mUnk_810, dsInfo->mUnk_80e, dsInfo->mUnk_816, 1);
             dsInfo->mUnk_80a = (dsInfo->mUnk_80a + 1) & 3;
             if (r != 2 && r != 0) {
                 dsInfo->mUnk_81c = 5;
@@ -214,10 +217,11 @@ WMArm9Buf *GetSystemWork(void);
 // otherwise.
 void WmDataSharingSetDataCallback(Unk02086bc0 *callback) {
     WMArm9Buf *work = GetSystemWork();
-    WMCallback cb = work->indCb[callback->mUnk_0a];
+    WirelessMessageCallback cb = work->indCb[callback->mUnk_0a];
     WMDataSharing *share = work->indArg[callback->mUnk_0a];
     u16 aid;
-    if (cb != WmDataSharingReceiveCallback_Parent && cb != WmDataSharingReceiveCallback_Child) {
+    if (cb != (WirelessMessageCallback) WmDataSharingReceiveCallback_Parent &&
+        cb != (WirelessMessageCallback) WmDataSharingReceiveCallback_Child) {
         return;
     }
     if (share == 0) {
@@ -377,7 +381,8 @@ void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data) 
     OS_RestoreInterrupts(enabled);
 }
 
-int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port,
+                         u16 prio);
 
 // When the current data set is complete, makes the next one current and sends the finished one to the other stations.
 void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
@@ -404,8 +409,9 @@ void WmDataSharingSendDataSet(WMDataSharing *dsInfo, int delayed) {
             *(u16 *) ((u8 *) dsInfo + (cur << 9)) &= ~1;
         }
         OS_RestoreInterrupts(enabled);
-        result = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dsInfo, (u8 *) dsInfo + (cur * 0x200),
-                                      dsInfo->mUnk_814, dsInfo->mUnk_80e & ready, dsInfo->mUnk_816, 1);
+        result = WM_SetMPDataToPortEx((WirelessMessageCallback) WmDataSharingSetDataCallback, dsInfo,
+                                      (u8 *) dsInfo + (cur * 0x200), dsInfo->mUnk_814, dsInfo->mUnk_80e & ready,
+                                      dsInfo->mUnk_816, 1);
         if (result == 7) {
             dsInfo->mUnk_800[cur] = 0xffff;
             dsInfo->mUnk_80a = (dsInfo->mUnk_80a + 1) & 3;

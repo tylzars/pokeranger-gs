@@ -1,10 +1,10 @@
+#include "code_0229db68.h"
 #include "code_0229ea30.h"
 #include "code_020776b4.h"
 #include "code_02079d64.h"
 #include "code_0229fcb8.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern struct SOCLConfig *SOCLiConfigPtr;
 u32 data_ov004_022f2bf4[2];
 
 s32 SOCLi_ReadUdpBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {

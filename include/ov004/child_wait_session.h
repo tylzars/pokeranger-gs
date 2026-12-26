@@ -1,7 +1,8 @@
 #pragma once
 
-#include "ov004/code_02281d94_ov004.h"
+#include "ov004/child_wait_session_object.h"
 #include "types.h"
+#include "code_02085794.h"
 
 // Values of ChildWaitSessionView.mState.
 enum {
@@ -50,6 +51,10 @@ typedef struct ChildWaitParams {
     /* 18 */ u8 mHandshakeByte;
     /* 19 */ u8 pad_19[3];
 } ChildWaitParams;
+
+// Calls of the step in CHILD_WAIT_STATE_MULTIBOOT_WAIT needed before a stop request is accepted there.
+#define CHILD_WAIT_MULTIBOOT_INIT_FRAME_COUNT 6
+extern ChildWaitSessionView *gChildWaitSessionView;
 
 #ifdef __cplusplus
 extern "C" {
@@ -102,8 +107,6 @@ void *GetChildWaitChildUser(void);
 }
 #endif
 
-#include "code_02085794.h"
-
 enum {
     CHILD_WAIT_CODE_NONE = 0,
     CHILD_WAIT_CODE_BLOCK_ACK = 0x10,
@@ -148,13 +151,13 @@ enum {
     WIRELESS_CONNECT_MODE_END_MP_FIRST_ALSO = 5,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 static inline ChildWaitSharedEntry *GetChildWaitSharedEntry(ChildWaitSessionView *session, u32 entryIndex) {
     return &session->mSharedEntries[entryIndex];
 }
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 void AdvanceChildWaitWhStart(void);
 void InitChildWaitMultiBoot(void);
@@ -172,3 +175,8 @@ u16 GetChildWaitReplyCode(void);
 #ifdef __cplusplus
 }
 #endif
+
+#define MULTIBOOT_PARENT_STATE_BOOTING 4
+#define MULTIBOOT_CHILD_MASK_CONNECTED 0
+#define MULTIBOOT_CHILD_MASK_REQUESTED 1
+#define MULTIBOOT_CHILD_MASK_BOOTED 5

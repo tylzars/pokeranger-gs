@@ -1,3 +1,4 @@
+#include "gx_obj_vram_mode.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f3408.h"

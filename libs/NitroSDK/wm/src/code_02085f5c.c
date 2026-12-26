@@ -14,8 +14,8 @@ s32 WM_DisconnectChildren(WirelessMessageCallback a0, s32 a1) {
     if (v2 != 0) {
         return v2;
     }
-    DC_InvalidateRange(&v1->st->mUnk_182, 2);
-    if ((v1->st->mUnk_182 & a1 & 0xfffe) == 0) {
+    DC_InvalidateRange(&v1->st->mConnectedChildren, 2);
+    if ((v1->st->mConnectedChildren & a1 & 0xfffe) == 0) {
         return 7;
     }
     WMi_SetCallbackTable(0xd, a0);

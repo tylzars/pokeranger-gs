@@ -314,7 +314,7 @@ s32 MBi_StartCommon(void) {
     MBi_SetMaxScanTime(0xa);
     if (gWirelessDmaNo.mUnk_0c->mIsStartedEx == 0) {
         do {
-            r = WM_Initialize(gWirelessDmaNo.mUnk_04, (s32(*)(...)) gWirelessDmaNo.mUnk_08->mUnk_508,
+            r = WM_Initialize(gWirelessDmaNo.mUnk_04, (WirelessMessageCallback) gWirelessDmaNo.mUnk_08->mUnk_508,
                               gWirelessDmaNo.mUnk_00);
         } while (r == 4);
         if (r != 2) {
@@ -359,7 +359,7 @@ s32 MBi_StartParentCore(u16 a0) {
     MI_CpuFill8(gWirelessDmaNo.mUnk_0c->mReq2child, 0, sizeof(gWirelessDmaNo.mUnk_0c->mReq2child));
     gWirelessDmaNo.mUnk_08->mUnk_524 = 1;
     gWirelessDmaNo.mUnk_08->mUnk_51c = (void (*)(u32, void *)) MBi_CommParentCallback;
-    gWirelessDmaNo.mUnk_08->mUnk_508 = (WMCallback) MBi_ParentCallback;
+    gWirelessDmaNo.mUnk_08->mUnk_508 = (WirelessMessageCallback) MBi_ParentCallback;
     q = gWirelessDmaNo.mUnk_08;
     q->mUnk_34 = q->mUnk_500;
     q = gWirelessDmaNo.mUnk_08;
@@ -438,7 +438,7 @@ void MB_DisconnectChild(u32 a0) {
     u16 v4;
     u32 v5;
 
-    WM_Disconnect((WMCallback) MBi_ParentCallback, a0);
+    WM_Disconnect((WirelessMessageCallback) MBi_ParentCallback, a0);
     if (a0 == 0 || a0 >= 16) {
         return;
     }
@@ -503,7 +503,7 @@ int MBi_SendMP(void *data, u32 size, u32 childMask) {
             }
             return v2 == 2 ? 0 : v2;
         case 2:
-            v2 = MBi_SetMPData((WMCallback) MBi_ChildCallback, data, v3, 0, v4);
+            v2 = MBi_SetMPData((WirelessMessageCallback) MBi_ChildCallback, data, v3, 0, v4);
             if (v2 == 2) {
                 gWirelessDmaNo.mUnk_08->mUnk_50c = 1;
             }

@@ -42,5 +42,5 @@ void func_0204a9dc(void *a0);
 s32 func_0204a9e0(void);
 s32 func_0204aaa0(s32 a0);
 void func_0204ab3c(WirelessMessage *a0);
-s32 func_0204ac08(WMCallback a0, s32 a1);
+s32 func_0204ac08(WirelessMessageCallback a0, s32 a1);
 s32 func_0204ac28(void);

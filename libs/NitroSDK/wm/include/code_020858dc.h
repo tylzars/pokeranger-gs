@@ -40,11 +40,11 @@ typedef struct ParentParameter {
 extern "C" {
 #endif
 
-int WM_Reset(WMCallback callback);
-int WM_End(WMCallback callback);
+int WM_Reset(WirelessMessageCallback callback);
+int WM_End(WirelessMessageCallback callback);
 s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *pparaBuf);
 u32 WmCheckParentParameter(const ParentParameter *param);
-int WMi_StartParentEx(WMCallback callback, BOOL powerSave);
+int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave);
 
 #ifdef __cplusplus
 }

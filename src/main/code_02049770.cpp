@@ -173,7 +173,8 @@ s32 func_020498b0(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_SetWEPKey((WMCallback) func_02049910, data_020ba660(data_020ba680, &data_020ba6c0), data_020ba680);
+    v1 = WM_SetWEPKey((WirelessMessageCallback) func_02049910, data_020ba660(data_020ba680, &data_020ba6c0),
+                      data_020ba680);
     if (v1 == 2) {
         return 1;
     }
@@ -203,7 +204,7 @@ s32 func_02049948(void) {
     if ((u32) (data_020ba640 - 4) <= 2) {
         return 1;
     }
-    v1 = WM_StartParent((void (*)(...)) func_020499a0);
+    v1 = WM_StartParent((WirelessMessageCallback) func_020499a0);
     if (v1 != 2) {
         func_020497f0(v1);
         return 0;
@@ -299,8 +300,8 @@ s32 func_02049b5c(void) {
         return 1;
     }
     func_0204978c(4);
-    v2 = WM_StartMP((WMCallback) func_02049bf0, (u32) data_020bbc40, (u16) data_020ba644, (u32) data_020bba80,
-                    (u16) data_020ba648, 1);
+    v2 = WM_StartMP((WirelessMessageCallback) func_02049bf0, (u32) data_020bbc40, (u16) data_020ba644,
+                    (u32) data_020bba80, (u16) data_020ba648, 1);
     if (v2 == 2) {
         return 1;
     }
@@ -392,7 +393,7 @@ s32 func_02049d54(void) {
     s32 v1;
     s32 (*v2)(...);
 
-    v1 = WM_EndKeySharing((u8 *) &gWhKeySharing);
+    v1 = WM_EndKeySharing((WMDataSharing *) &gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;
@@ -412,7 +413,7 @@ s32 func_02049db8(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_EndMP((WMCallback) func_02049de8);
+    v1 = WM_EndMP((WirelessMessageCallback) func_02049de8);
     if (v1 == 2) {
         return 1;
     }
@@ -443,7 +444,7 @@ void func_02049de8(WirelessMessage *a0) {
 s32 func_02049e38(void) {
     s32 v1;
 
-    v1 = WM_EndParent((WMCallback) func_02049e60);
+    v1 = WM_EndParent((WirelessMessageCallback) func_02049e60);
     if (v1 == 2) {
         return 1;
     }
@@ -651,7 +652,8 @@ s32 func_0204a308(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_SetWEPKey((WMCallback) func_0204a368, data_020ba664(data_020ba680, &data_020ba760), data_020ba680);
+    v1 = WM_SetWEPKey((WirelessMessageCallback) func_0204a368, data_020ba664(data_020ba680, &data_020ba760),
+                      data_020ba680);
     if (v1 == 2) {
         return 1;
     }
@@ -696,7 +698,7 @@ s32 func_0204a3c0(void) {
     }
     func_0204978c(3);
     v3 = data_020ba664 != 0;
-    v4 = WM_StartConnectEx((WMCallback) func_0204a464, (u16 *) &data_020ba760, data_020bba60, 1, (u16) v3);
+    v4 = WM_StartConnectEx((WirelessMessageCallback) func_0204a464, (u16 *) &data_020ba760, data_020bba60, 1, (u16) v3);
     if (v4 == 2) {
         return 1;
     }
@@ -780,8 +782,8 @@ void func_0204a464(WirelessMessage *a0) {
 s32 func_0204a5ec(void) {
     s32 v1;
 
-    v1 = WM_StartMP((WMCallback) func_0204a658, (u32) data_020bbc40, (u16) data_020ba644, (u32) data_020bba80,
-                    (u16) data_020ba648, 1);
+    v1 = WM_StartMP((WirelessMessageCallback) func_0204a658, (u32) data_020bbc40, (u16) data_020ba644,
+                    (u32) data_020bba80, (u16) data_020ba648, 1);
     if (v1 == 2) {
         return 1;
     }
@@ -872,7 +874,7 @@ s32 func_0204a7f4(void) {
         return 0;
     }
     func_0204978c(3);
-    v1 = WM_EndKeySharing((u8 *) &gWhKeySharing);
+    v1 = WM_EndKeySharing((WMDataSharing *) &gWhKeySharing);
     if (v1 != 0) {
         func_020497f0(v1);
         return 0;
@@ -884,7 +886,7 @@ s32 func_0204a84c(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_EndMP((WMCallback) func_0204a87c);
+    v1 = WM_EndMP((WirelessMessageCallback) func_0204a87c);
     if (v1 == 2) {
         return 1;
     }
@@ -911,7 +913,7 @@ s32 func_0204a8b0(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_Disconnect((WMCallback) func_0204a8e8, 0);
+    v1 = WM_Disconnect((WirelessMessageCallback) func_0204a8e8, 0);
     if (v1 == 2) {
         return 1;
     }
@@ -935,7 +937,7 @@ s32 func_0204a90c(void) {
     s32 v1;
 
     func_0204978c(3);
-    v1 = WM_Reset((WMCallback) func_0204a93c);
+    v1 = WM_Reset((WirelessMessageCallback) func_0204a93c);
     if (v1 == 2) {
         return 1;
     }
@@ -1028,7 +1030,7 @@ s32 func_0204aaa0(s32 a0) {
             return 0x18;
         }
     }
-    return (u16) func_0204ac08((WMCallback) func_0204ab3c, v1);
+    return (u16) func_0204ac08((WirelessMessageCallback) func_0204ab3c, v1);
 }
 
 void func_0204ab3c(WirelessMessage *a0) {
@@ -1069,7 +1071,7 @@ void func_0204ab3c(WirelessMessage *a0) {
     func_0204978c(9);
 }
 
-s32 func_0204ac08(WMCallback a0, s32 a1) {
+s32 func_0204ac08(WirelessMessageCallback a0, s32 a1) {
     return WM_MeasureChannel(a0, 3, 0x11, a1, 0x1e);
 }
 
@@ -1435,7 +1437,7 @@ s32 func_0204b3c0(void) {
         OS_Terminate();
     }
     func_0204978c(3);
-    if (WM_End((WMCallback) func_0204a970) != 2) {
+    if (WM_End((WirelessMessageCallback) func_0204a970) != 2) {
         func_0204978c(9);
         return 0;
     }

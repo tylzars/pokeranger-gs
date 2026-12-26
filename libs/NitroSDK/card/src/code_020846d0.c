@@ -167,7 +167,7 @@ int WMi_CheckIdle(void) {
         return result;
     }
     DC_InvalidateRange(wmInitialized.work->st, 2);
-    if (wmInitialized.work->st->mUnk_000 <= 1) {
+    if (wmInitialized.work->st->mState <= 1) {
         return 3;
     }
     return 0;
@@ -182,7 +182,7 @@ int WMi_CheckStateEx(int paramNum, ...) {
         return result;
     }
     DC_InvalidateRange(wmInitialized.work->st, 2);
-    st = wmInitialized.work->st->mUnk_000;
+    st = wmInitialized.work->st->mState;
     va_start(args, paramNum);
     result = 3;
     if (paramNum == 0) {
@@ -243,7 +243,7 @@ void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
             n = (WMInd *) v1;
             v1->mCommand = 0xf;
             if (n->mUnk_1c != 0) {
-                ((WMCallback) n->mUnk_1c)(v1);
+                ((WirelessMessageCallback) n->mUnk_1c)(v1);
             }
         }
     } else {

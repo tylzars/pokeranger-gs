@@ -1,3 +1,4 @@
+#include "code_0229db68.h"
 #include "code_0229f8c8.h"
 #include "code_02079d64.h"
 #include "code_0229f3d4.h"
@@ -6,7 +7,6 @@
 #include "wifi_stack_bridge.h"
 
 u32 CPS_Resolve(const char *name);
-extern struct SOCLConfig *SOCLiConfigPtr;
 s32 CPS_CalmDown(void);
 s32 SOCL_Close(SOCLSocket *a0);
 SOCLSocket *SOCLiUDPSendSocket;

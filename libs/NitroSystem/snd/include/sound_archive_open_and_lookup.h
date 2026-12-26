@@ -56,6 +56,7 @@ typedef struct NNSSndArc {
     /* 84 */ NNSSndArcFat *mFat;
     /* 88 */ NNSSndArcSymbol *mSymbol;
     /* 8c */ NNSSndArcInfo *mInfo;
+    /* 90 */ s32 mLoadBlockSize;
 } NNSSndArc;
 
 #ifdef __cplusplus

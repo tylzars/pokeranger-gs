@@ -27,7 +27,7 @@ s32 WM_SetIndCallback(WirelessMessageCallback callback) {
     return 0;
 }
 
-int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
+int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     WMInd enabled;
     u32 e;
     int r;
@@ -58,7 +58,7 @@ int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
     if (callback != 0) {
         enabled.mUnk_22 = WM_GetConnectedAIDs();
         enabled.mUnk_20 = WM_GetAID();
-        callback(&enabled);
+        callback((WirelessMessage *) &enabled);
     }
     OS_RestoreInterrupts(e);
     return 0;
@@ -84,12 +84,12 @@ int WM_GetMPSendBufferSize(void) {
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&work->st->mUnk_00c, 4);
-    if (work->st->mUnk_00c == 1) {
+    DC_InvalidateRange(&work->st->mMpFlag, 4);
+    if (work->st->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&work->st->mUnk_03c, 4);
-    return (work->st->mUnk_03c + 0x1f) & ~0x1f;
+    DC_InvalidateRange(&work->st->mMpMaxSendSize, 4);
+    return (work->st->mMpMaxSendSize + 0x1f) & ~0x1f;
 }
 
 int WM_GetMPReceiveBufferSize(void) {
@@ -98,17 +98,17 @@ int WM_GetMPReceiveBufferSize(void) {
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
-    DC_InvalidateRange(&work->st->mUnk_00c, 4);
-    if (work->st->mUnk_00c == 1) {
+    DC_InvalidateRange(&work->st->mMpFlag, 4);
+    if (work->st->mMpFlag == 1) {
         return 0;
     }
-    DC_InvalidateRange(&work->st->mUnk_188, 2);
-    r = work->st->mUnk_188 == 0 ? 1 : 0;
-    DC_InvalidateRange(&work->st->mUnk_03e, 2);
-    t = work->st->mUnk_03e;
+    DC_InvalidateRange(&work->st->mOwnMemberIndex, 2);
+    r = work->st->mOwnMemberIndex == 0 ? 1 : 0;
+    DC_InvalidateRange(&work->st->mMpRecvBufSize, 2);
+    t = work->st->mMpRecvBufSize;
     if (r == 1) {
-        DC_InvalidateRange(&work->st->mUnk_0f8, 2);
-        return (((t + 12) * work->st->mUnk_0f8 + 0x29) & ~0x1f) << 1;
+        DC_InvalidateRange(&work->st->mMaxEntry, 2);
+        return (((t + 12) * work->st->mMaxEntry + 0x29) & ~0x1f) << 1;
     }
     return ((t + 0x51) & ~0x1f) << 1;
 }

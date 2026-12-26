@@ -2,6 +2,8 @@
 #include "count_leading_zeros.h"
 #include "code_0206adf8.h"
 
+struct OamEntry;
+
 struct Unk0209ca20 {
     /* 0 */ u8 mWidthShift;
     /* 1 */ u8 mHeightShift;
@@ -15,7 +17,7 @@ struct Unk02006c4c {
 
 extern const struct Unk0209ca20 gObjSizes[4][4];
 
-s32 NNS_G2dArrangeOBJ1D(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     struct Unk02006c4c *v1;
     const struct Unk0209ca20 *v2;
     s32 v3;
@@ -38,7 +40,7 @@ s32 NNS_G2dArrangeOBJ1D(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     u32 v20;
     s32 v21;
 
-    v1 = a0;
+    v1 = (struct Unk02006c4c *) a0;
     if (a1 >= 8) {
         v4 = 3;
     } else {
@@ -80,20 +82,20 @@ s32 NNS_G2dArrangeOBJ1D(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     if (v7 < a1) {
         v20 = a1 - v7;
         v21 = a3 + v7 * 8;
-        v19 = NNS_G2dArrangeOBJ1D(v1, v20, v8, v21, a4, a5, a6, a7);
+        v19 = NNS_G2dArrangeOBJ1D((struct OamEntry *) v1, v20, v8, v21, a4, a5, a6, a7);
         v1 += v19;
         a6 += (v9 * v20 * v8) >> a7;
         v14 += v19;
     }
     if (v8 < a2) {
         v20 = a2 - v8;
-        v19 = NNS_G2dArrangeOBJ1D(v1, v7, v20, a3, a4 + v8 * 8, a5, a6, a7);
+        v19 = NNS_G2dArrangeOBJ1D((struct OamEntry *) v1, v7, v20, a3, a4 + v8 * 8, a5, a6, a7);
         v1 += v19;
         a6 += (v9 * v7 * v20) >> a7;
         v14 += v19;
     }
     if (v7 < a1 && v8 < a2) {
-        v14 += NNS_G2dArrangeOBJ1D(v1, a1 - v7, a2 - v8, a3 + v7 * 8, a4 + v8 * 8, a5, a6, a7);
+        v14 += NNS_G2dArrangeOBJ1D((struct OamEntry *) v1, a1 - v7, a2 - v8, a3 + v7 * 8, a4 + v8 * 8, a5, a6, a7);
     }
     return v14;
 }

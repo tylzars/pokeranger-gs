@@ -1,3 +1,4 @@
+#include "gx_obj_vram_mode.h"
 #include "registers.h"
 #include "main/code_0201ab68.h"
 #include "code_02069274.h"

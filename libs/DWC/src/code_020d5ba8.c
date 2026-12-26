@@ -6,7 +6,7 @@
 s32 func_ov027_020d5ba8(void) {
     s32 v1;
 
-    v1 = WM_EndParent(func_ov027_020d5bd0);
+    v1 = WM_EndParent((WirelessMessageCallback) func_ov027_020d5bd0);
     if (v1 == 2) {
         return 1;
     }

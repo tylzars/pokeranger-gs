@@ -451,7 +451,7 @@ s32 WCM_TerminateAsync(void) {
     } else {
         d = WMi_GetStatusAddress();
         DC_InvalidateRange(d, 2);
-        switch (d->mUnk_000) {
+        switch (d->mState) {
             case WIRELESS_UNIT_STATE_DISABLED:
                 b = WM_Finish();
                 if (b == 0) {

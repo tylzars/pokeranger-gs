@@ -15,8 +15,8 @@ s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2) {
     if (v2 != 0) {
         return v2;
     }
-    DC_InvalidateRange(&v1->st->mUnk_010, 4);
-    if (v1->st->mUnk_010 == 1) {
+    DC_InvalidateRange(&v1->st->mDcfFlag, 4);
+    if (v1->st->mDcfFlag == 1) {
         return 3;
     }
     if (a2 < 0x10) {

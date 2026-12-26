@@ -11,18 +11,16 @@ typedef struct MessagesPool {
 } MessagesPool;
 
 // A stack of pointers: its slot count, bottom and top index and the stored pointers.
-typedef struct PointerStack {
+struct PointerStack {
     /* 00 */ u16 mSlotCount;
     /* 02 */ u8 mBottomIndex;
     /* 03 */ u8 mTopIndex;
     /* 04 */ void *mPointers[1];
-} PointerStack;
+};
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-extern MessagesPool *gMessagesPool;
 
 void InitMessagesPool(void);
 
@@ -30,15 +28,9 @@ void InitMessagesPool(void);
 }
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+extern MessagesPool *gMessagesPool;
 
 void FreeMessagesPool(void);
-
-#ifdef __cplusplus
-}
-#endif
 
 typedef struct Bmg Bmg;
 
@@ -49,25 +41,20 @@ typedef struct MessageFile {
     /* 08 */ struct Bmg *mFile;
 } MessageFile;
 
-typedef struct BmgSectionHeader {
-    /* 00 */ u32 mTag;
-    /* 04 */ u32 mNextOffset;
-} BmgSectionHeader;
-
-// A BMG message file: the section count and the first section header.
-typedef struct Bmg {
-    /* 00 */ u8 mUnk_00[0xc];
-    /* 0c */ u32 mSectionCount;
-    /* 10 */ u8 mUnk_10[0x10];
-    /* 20 */ BmgSectionHeader mFirstSection;
-} Bmg;
-
 typedef struct BmgEntryOffsetSection {
     /* 00 */ u32 mTag;
     /* 04 */ u32 mNextOffset;
     /* 08 */ u8 mUnk_08[8];
     /* 10 */ u32 mEntryOffsets[1];
 } BmgEntryOffsetSection;
+
+// A BMG message file: the section count and the first section header.
+struct Bmg {
+    /* 00 */ u8 mUnk_00[0xc];
+    /* 0c */ u32 mSectionCount;
+    /* 10 */ u8 mUnk_10[0x10];
+    /* 20 */ BmgEntryOffsetSection mFirstSection;
+};
 
 // The body section of a message file: its tag, the offset of the next section and the body bytes.
 typedef struct BmgBodySection {

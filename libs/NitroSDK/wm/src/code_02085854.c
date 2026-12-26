@@ -3,8 +3,8 @@
 #include "code_020846d0.h"
 #include "code_02085720.h"
 
-s32 WM_Initialize(void *a0, s32 (*a1)(...), u16 a2) {
-    return func_0208587c(((struct Unkov027_020eacb4B *) a0), (s32(*)(...))((void (*)(...)) a1), a2, 0);
+s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo) {
+    return func_0208587c(workBuffer, (s32(*)(...)) callback, dmaNo, 0);
 }
 
 s32 func_02085864(struct Unkov027_020d03acB *a0, void (*a1)(...), u16 a2, s32 a3) {
@@ -26,7 +26,7 @@ s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
     if (v1 != 0) {
         return v1;
     }
-    WMi_SetCallbackTable(0, (WMCallback) a1);
+    WMi_SetCallbackTable(0, (WirelessMessageCallback) a1);
     v2 = (struct Unk02085730Z *) ((void *) GetSystemWork());
     v3 = WMi_SendCommand(0, 4, v2->mUnk_00, v2->mUnk_04, v2->mUnk_10, a3);
     if (v3 == 0) {

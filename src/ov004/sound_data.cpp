@@ -1,0 +1,67 @@
+#include "code_0206ca40.h"
+#include "code_0206ca58.h"
+#include "ov004/ap_store.h"
+#include "ov004/sound_data.h"
+#include "code_0206deb0.h"
+#include "ov004/code_02295cb8.h"
+#include "ov004/code_02298698.h"
+#include "ov004/edit_keyboard_create.h"
+#include "ov004/exp_heap.h"
+#include "types.h"
+#include "code_0206c82c.h"
+#include "code_0206cb24.h"
+#include "code_0206cb98.h"
+#include "code_0206cc18.h"
+#include "code_0206cd1c.h"
+#include "code_0206f00c.h"
+#include "sound_main_init_and_channel_locks.h"
+
+extern "C" {
+
+u8 gSoundDataSdatName[24] = "sound/sound_data.sdat.l";
+
+void CreateSoundData(void) {
+    s32 player;
+    u32 fileSize;
+
+    gSoundData = (SoundData *) AllocZeroedExpHeapBlock(sizeof(SoundData), 4);
+    gSoundData->mFileData = LoadFile(gSoundDataSdatName, &fileSize, 0x20);
+    NNS_SndInit();
+    NNS_SndArcInitOnMemory(&gSoundData->mArc, (u8 *) gSoundData->mFileData);
+    NNS_SndArcPlayerSetup(NULL);
+    NNS_SndHandleInit(&gSoundData->mSeqPlayer);
+    for (player = 0; player < 0x20; player++) {
+        NNS_SndPlayerSetPlayerVolume(player, 0x7f);
+        NNS_SndPlayerSetPlayableSeqCount(player, 1);
+        NNS_SndPlayerSetAllocatableChannel(player, 0);
+    }
+    gSoundData->mTask = AddTask(TASK_LIST_MAIN, UpdateSound, NULL, 0xc8);
+}
+
+struct SoundData *gSoundData;
+
+void ReleaseSoundData(void) {
+    RequestTaskRemoval(TASK_LIST_MAIN, gSoundData->mTask);
+    FreeExpHeapBlockAndClearPointer(&gSoundData);
+}
+
+void StartSoundSeq(u32 index) {
+    NNS_SndArcPlayerStartSeqArc(&gSoundData->mSeqPlayer, 0, index);
+}
+
+void SetSoundSeqVolume(u32 volume) {
+    NNS_SndPlayerSetVolume(&gSoundData->mSeqPlayer, volume);
+}
+
+void SetSoundSeqTrackPitch(u32 tracks, u32 pitch) {
+    NNS_SndPlayerSetTrackPitch(&gSoundData->mSeqPlayer, tracks, pitch);
+}
+
+void StopSoundSeq(void) {
+    NNS_SndPlayerStopSeq(&gSoundData->mSeqPlayer, 0);
+}
+
+void UpdateSound(TaskEntry *task, void *arg) {
+    NNS_SndMain();
+}
+}

@@ -152,9 +152,9 @@ void func_02005fc4(struct Unk02005fc4Z *a0) {
     func_0206dc58((struct Unkov004_022f1a8c_4 *) a0->mUnk_0c, (void *) data_020a2048, (void *) a0->mUnk_a8, 0);
     InitStrmPlayers((s32) 0xa, (s32) a0->mUnk_a8);
     InitStrmHandle((u8 *) &a0->mUnk_ac);
-    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_b0);
-    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_b4);
-    NNS_SndHandleInit((struct Unk020c4664_3 **) &a0->mUnk_cc);
+    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_b0);
+    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_b4);
+    NNS_SndHandleInit((NNSSndSeqPlayer **) &a0->mUnk_cc);
     func_020060c4(a0);
     func_020060fc(a0);
     a0->mUnk_c8 = 0;
@@ -214,7 +214,7 @@ s32 func_02006154(struct Unk02005fc4Z *a0, s32 a1, s32 a2) {
 }
 
 void func_020061a0(struct Unk02005fc4Z *a0, s32 a1) {
-    NNS_SndPlayerStopSeq((s32 *) &a0->mUnk_b0, a1);
+    NNS_SndPlayerStopSeq((NNSSndSeqPlayer **) &a0->mUnk_b0, a1);
     a0->mUnk_bc = -1;
 }
 
@@ -333,7 +333,7 @@ void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
 }
 
 void func_02006434(struct Unk02005fc4Z *a0) {
-    NNS_SndPlayerStopSeq((s32 *) &a0->mUnk_cc, 0);
+    NNS_SndPlayerStopSeq((NNSSndSeqPlayer **) &a0->mUnk_cc, 0);
 }
 
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov004/code_02288a84_types.h"
 #include "types.h"
 #include "code_02275ab8.h"
 #include "code_02068e10.h"
@@ -9,7 +10,6 @@
 
 struct Unkov004_02275b58;
 struct Unkov004_022ef47c;
-struct Unkov004_022f2a20;
 
 typedef struct Unkov004_02275b58 {
     /* 00 */ s32 mUnk_00;
@@ -42,7 +42,6 @@ typedef struct Unkov004_022ef47c {
     /* 9c0 */ OSThread mUnk_9c0;
 } Unkov004_022ef47c;
 
-extern u8 data_ov004_022b177c[];
 s32 func_ov004_0226c4f4(void);
 s32 func_ov004_0226c524(u8 *a0);
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
@@ -60,9 +59,8 @@ void func_ov004_02276018(void);
 s32 func_ov004_022760a4(void);
 s32 func_ov004_02276168(void);
 s32 func_ov004_02276194(void);
-s32 func_ov004_022761a0(struct Unkov004_022f2a20 *a0);
-s32 ReportIfDisconnected(void);
-s32 StartServiceLocate(char *a0, s32 a1);
+BOOL ReportIfDisconnected(void);
+BOOL StartServiceLocate(char *serviceCode, void *result);
 s32 UpdateServiceLocate(void);
 
 #ifdef __cplusplus

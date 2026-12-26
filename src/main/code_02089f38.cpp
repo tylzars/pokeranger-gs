@@ -46,7 +46,8 @@ void MBi_ParentCallback(struct Unk02089f38Z *a0) {
                     gWirelessDmaNo.mUnk_08->mUnk_51c(0x100, a0);
                     return;
                 }
-                MBi_CheckWmErrcode(8, WMi_StartParentEx((WMCallback) MBi_ParentCallback, mbi_life_frame.mUnk_0c));
+                MBi_CheckWmErrcode(
+                    8, WMi_StartParentEx((WirelessMessageCallback) MBi_ParentCallback, mbi_life_frame.mUnk_0c));
                 return;
             }
             if (a0->mUnk_02 != 0) {
@@ -160,7 +161,7 @@ void MBi_ParentCallback(struct Unk02089f38Z *a0) {
                 }
                 gWirelessDmaNo.mUnk_08->mUnk_52a = 0;
                 gWirelessDmaNo.mUnk_08->mUnk_528 = 0;
-                MBi_CheckWmErrcode(2, WM_End((WMCallback) MBi_ParentCallback));
+                MBi_CheckWmErrcode(2, WM_End((WirelessMessageCallback) MBi_ParentCallback));
                 return;
             }
             WM_SetPortCallback(1, 0, 0);

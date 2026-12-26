@@ -136,40 +136,40 @@ u32 default_link_is_on(void) {
     return 1;
 }
 
-void CPS_Startup(struct Unk022a0530 *a0) {
+void CPS_Startup(CPSConfig *config) {
     OSi_ReferSymbol(BuildInfo.mSsl + 0xc);
-    if (a0->mRandomSeed != 0) {
-        MATH_InitRand32(&data_ov004_022f2ce4, a0->mRandomSeed);
+    if (config->mRandomSeed != 0) {
+        MATH_InitRand32(&data_ov004_022f2ce4, config->mRandomSeed);
     } else {
         MATH_InitRand32(&data_ov004_022f2ce4, OS_GetTick());
     }
-    if (a0->mAlloc != 0 && a0->mFree != 0) {
-        data_ov004_022f2c90 = (void *(*) (u32)) a0->mAlloc;
-        data_ov004_022f2cbc = (void (*)(void *)) a0->mFree;
+    if (config->mAlloc != 0 && config->mFree != 0) {
+        data_ov004_022f2c90 = (void *(*) (u32)) config->mAlloc;
+        data_ov004_022f2cbc = (void (*)(void *)) config->mFree;
     } else {
         data_ov004_022f2c90 = (void *(*) (u32)) empty_func;
         data_ov004_022f2cbc = (void (*)(void *)) empty_func;
     }
-    data_ov004_022f2c8c = a0->mMode;
-    if (a0->mMyMss != 0) {
-        data_ov004_022f2c7e = a0->mMyMss;
+    data_ov004_022f2c8c = config->mMode;
+    if (config->mMyMss != 0) {
+        data_ov004_022f2c7e = config->mMyMss;
     } else {
         data_ov004_022f2c7e = 0x5b4;
     }
-    data_ov004_022f2cb0 = a0->mRequestedIp;
-    data_ov004_022f2ca0 = a0->mYieldWait;
-    if (a0->mDhcpCallback != 0) {
-        data_ov004_022f2c94 = (void (*)(void)) a0->mDhcpCallback;
+    data_ov004_022f2cb0 = config->mRequestedIp;
+    data_ov004_022f2ca0 = config->mYieldWait;
+    if (config->mDhcpCallback != 0) {
+        data_ov004_022f2c94 = (void (*)(void)) config->mDhcpCallback;
     } else {
         data_ov004_022f2c94 = (void (*)(void)) empty_func;
     }
-    if (a0->mLinkIsOn != 0) {
-        data_ov004_022f2cc4 = (u32(*)(void)) a0->mLinkIsOn;
+    if (config->mLinkIsOn != 0) {
+        data_ov004_022f2cc4 = (u32(*)(void)) config->mLinkIsOn;
     } else {
         data_ov004_022f2cc4 = (u32(*)(void)) default_link_is_on;
     }
-    data_ov004_022f2cd4 = (u8 *) a0->mLanBuf;
-    data_ov004_022f2cd8 = a0->mLanBufLen;
+    data_ov004_022f2cd4 = (u8 *) config->mLanBuf;
+    data_ov004_022f2cd8 = config->mLanBufLen;
     data_ov004_022f2cac = 0;
     data_ov004_022f2ca4 = 0;
     data_ov004_022f2c84 = MATH_Rand32(&data_ov004_022f2ce4, 0xf88) + 0x400;
@@ -201,8 +201,8 @@ s32 CPS_CalmDown(void) {
     return v2;
 }
 
-void CPS_SetScavengerCallback(s32 (*a0)()) {
-    data_ov004_022f2cb8 = (void (*)(void)) a0;
+void CPS_SetScavengerCallback(void (*callback)(void)) {
+    data_ov004_022f2cb8 = callback;
 }
 
 struct Unk02077058_4 {

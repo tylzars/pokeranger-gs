@@ -6,7 +6,7 @@
 
 struct Unk02274d3cB;
 struct Unk0208b094B;
-struct WhWork;
+struct Unk0208b094;
 
 typedef struct Unk02274d3cB {
     /* 0 */ u8 pad_00[0x1];
@@ -20,7 +20,7 @@ typedef struct Unk0208b094B {
 extern "C" {
 #endif
 
-typedef struct WhWork {
+typedef struct Unk0208b094 {
     /* 0000 */ struct Unk02274d3cC *mParentParameter;
     /* 0004 */ u16 mUnk_04;
     /* 0006 */ u8 pad_06[0x2];
@@ -94,7 +94,7 @@ typedef struct WhWork {
     /* 1c00 */ WMDataSet mReceiveData;
     /* 1e00 */ u8 mKeySharingInfo[0x1f];
     /* 1e1f */ u8 mUnk_1e1f[0x1];
-} WhWork;
+} Unk0208b094;
 
 #ifdef __cplusplus
 }

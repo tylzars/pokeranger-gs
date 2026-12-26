@@ -16,7 +16,7 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
     InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca08, areaWidth);
 }
 
-void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     union Unk0206af0cB v1;
     const struct Unk0209ca20 *v2;
     s32 v3;

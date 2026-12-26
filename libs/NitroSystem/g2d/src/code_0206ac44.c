@@ -20,7 +20,7 @@ s32 NNSi_G2dFontGetStringWidth(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **
         if (v5 == 0xffff) {
             v5 = a0->mPRes->mAlterCharIndex;
         }
-        v2 += a1 + ((NNSG2dCharWidths *) NNS_G2dFontGetCharWidthsFromIndex((void *) a0, v5))->mCharWidth;
+        v2 += a1 + NNS_G2dFontGetCharWidthsFromIndex(a0, v5)->mCharWidth;
         v4 = v3(&v1);
     }
     if (a3 != 0) {

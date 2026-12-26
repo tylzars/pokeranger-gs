@@ -4,7 +4,7 @@
 int WMi_CheckStateEx(int paramNum, ...);
 
 // Ends the parent (command 9). Needs state 7.
-int WM_EndParent(WMCallback callback) {
+int WM_EndParent(WirelessMessageCallback callback) {
     int result = WMi_CheckStateEx(1, 7);
     if (result != 0) {
         return result;

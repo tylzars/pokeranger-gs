@@ -1,26 +1,26 @@
-#include "ov004/ap_store.h"
-#include "ov004/code_0228e09c.h"
-#include "code_02274360.h"
-#include "types.h"
-#include "code_0208cacc.h"
-#include "ov004/code_02297538.h"
-#include "ov004/code_0228c6c0.h"
-#include "code_0226d5b8.h"
-#include "code_02079d64.h"
-#include "code_02076ecc.h"
-#include "code_02274624.h"
-#include "code_0208e2f0.h"
-#include "code_022745c8.h"
+#include "ov004/ap_scan_screen.h"
+#include "ov004/connect.h"
 #include "ov004/exchange_status_record.h"
-#include "wifi_settings_nvram_backup.h"
-#include "ov004/code_02274d3c_2.h"
+#include "ov004/ap_store.h"
+#include "ov004/code_02274d3c.h"
+#include "ov004/exp_heap.h"
 #include "ov004/code_022752ec_ov004.h"
-#include "mi_memory.h"
-#include "code_02090ba8.h"
+#include "ov004/string_length.h"
+#include "types.h"
+#include "code_0226d5b8.h"
+#include "code_02274480.h"
 #include "code_022744ac.h"
+#include "code_022745c8.h"
+#include "code_02274624.h"
+#include "wifi_settings_nvram_backup.h"
+#include "code_0208cacc.h"
+#include "code_02079d64.h"
+#include "mi_memory.h"
+#include "code_02076ecc.h"
+#include "code_0208e2f0.h"
+#include "code_02090ba8.h"
 
-ApStore *gApStore;
-void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
+struct ApStore *gApStore;
 
 void CreateApStore(void) {
     ApStore *store;
@@ -34,12 +34,7 @@ void ReleaseApStore(void) {
     FreeExpHeapBlockAndClearPointer(&gApStore);
 }
 
-extern struct ApStore *gApStore;
-int OS_SPrintf(char *dst, const char *fmt, ...);
-char gAddressTextFormat[] = "%3d%3d%3d%3d";
-void ParseAddressText(const char *input, u8 *output);
-s32 GetStringLengthWithLimit(const u8 *bytes, s32 limit);
-s32 ParseHexDigit(u32 value);
+char gAddressTextFormat[13] = "%3d%3d%3d%3d";
 
 ApWorkCopy *GetApWorkCopy(void) {
     return &gApStore->mWorkCopy;
@@ -181,27 +176,24 @@ u8 GetApEntrySetType(int entryIndex) {
 
 const u8 gAddressNone[4] = {0, 0, 0, 0};
 
-void CopyApEntryToWorkCopy(s32 a0) {
-    ApStore *v1 = gApStore;
-    ApEntry *v2 = &v1->mPages[a0].mEntry;
+void CopyApEntryToWorkCopy(s32 entryIndex) {
+    ApStore *store = gApStore;
+    ApEntry *entry = &store->mPages[entryIndex].mEntry;
 
-    *(struct Unkov004_02290730 *) &v1->mWorkCopy.mEntry = *(struct Unkov004_02290730 *) v2;
-    v1->mWorkCopy.mEntryIndex = a0;
-    if (memcmp(v2->mIp, gAddressNone, 4)) {
-        gApStore->mWorkCopy.mIpNone = 0;
+    *(struct Unkov004_02290730 *) &store->mWorkCopy.mEntry = *(struct Unkov004_02290730 *) entry;
+    store->mWorkCopy.mEntryIndex = entryIndex;
+    if (memcmp(entry->mIp, gAddressNone, 4)) {
+        gApStore->mWorkCopy.mIpNone = FALSE;
     } else {
-        gApStore->mWorkCopy.mIpNone = 1;
+        gApStore->mWorkCopy.mIpNone = TRUE;
     }
-    if (memcmp(v2->mDns, gAddressNone, 4) || memcmp(v2->mDns + 4, gAddressNone, 4)) {
-        gApStore->mWorkCopy.mDnsNone = 0;
+    if (memcmp(entry->mDns, gAddressNone, 4) || memcmp(entry->mDns + 4, gAddressNone, 4)) {
+        gApStore->mWorkCopy.mDnsNone = FALSE;
     } else {
-        gApStore->mWorkCopy.mDnsNone = 1;
+        gApStore->mWorkCopy.mDnsNone = TRUE;
     }
-    DWCi_BACKUPlConvMaskAddr(v2->mNetmaskCidr, gApStore->mWorkCopy.mNetmask);
+    DWCi_BACKUPlConvMaskAddr(entry->mNetmaskCidr, gApStore->mWorkCopy.mNetmask);
 }
-
-extern struct ApStore *gApStore;
-void WriteApEntryToNvram(s32 entryIndex);
 
 void WriteApWorkCopy(void) {
     ApWorkCopy *workCopy = &gApStore->mWorkCopy;
@@ -224,44 +216,41 @@ void WriteApWorkCopy(void) {
     WriteApEntryToNvram(workCopy->mEntryIndex);
 }
 
-void WriteApWorkFromExchangeResult(const ExchangeResult *a0) {
-    ApStore *const v1 = gApStore;
-    s32 v3;
-    s32 v6;
+void WriteApWorkFromExchangeResult(const ExchangeResult *exchangeResult) {
+    ApStore *const store = gApStore;
+    s32 keyLength;
+    s32 keyIndex;
 
-    MI_CpuFill8(&v1->mWorkCopy.mEntry, 0, 0xef);
-    MI_CpuCopy8(a0, v1->mWorkCopy.mEntry.mSsids, 0x20);
-    switch (a0->mKind) {
-        case 1:
-            v3 = 5;
-            v1->mWorkCopy.mEntry.mWepMode = 1;
+    MI_CpuFill8(&store->mWorkCopy.mEntry, 0, 0xef);
+    MI_CpuCopy8(exchangeResult, store->mWorkCopy.mEntry.mSsids, 0x20);
+    switch (exchangeResult->mKind) {
+        case EXCHANGE_RESULT_KIND_WEP_KEY_5_BYTES:
+            keyLength = 5;
+            store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_5_BYTES;
             break;
-        case 2:
-            v3 = 0xd;
-            v1->mWorkCopy.mEntry.mWepMode = 2;
+        case EXCHANGE_RESULT_KIND_WEP_KEY_13_BYTES:
+            keyLength = 0xd;
+            store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_13_BYTES;
             break;
-        case 3:
-            v3 = 0x10;
-            v1->mWorkCopy.mEntry.mWepMode = 3;
+        case EXCHANGE_RESULT_KIND_WEP_KEY_16_BYTES:
+            keyLength = 0x10;
+            store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_KEY_16_BYTES;
             break;
         default:
-            v3 = 0;
-            v1->mWorkCopy.mEntry.mWepMode = 0;
+            keyLength = 0;
+            store->mWorkCopy.mEntry.mWepMode = AP_WEP_MODE_NONE;
             break;
     }
-    v1->mWorkCopy.mEntry.mWepNotation = 0;
-    for (v6 = 0; v6 < 4; v6++) {
-        MI_CpuCopy8(a0->mValueBytes[v6], v1->mWorkCopy.mEntry.mWepKeys[v6], v3);
+    store->mWorkCopy.mEntry.mWepNotation = 0;
+    for (keyIndex = 0; keyIndex < 4; keyIndex++) {
+        MI_CpuCopy8(exchangeResult->mValueBytes[keyIndex], store->mWorkCopy.mEntry.mWepKeys[keyIndex], keyLength);
     }
-    v1->mWorkCopy.mEntry.mSetType = 2;
-    MI_CpuFill8(v1->mWorkCopy.mNetmask, 0, 4);
-    v1->mWorkCopy.mIpNone = 1;
-    v1->mWorkCopy.mDnsNone = 1;
+    store->mWorkCopy.mEntry.mSetType = AP_SET_TYPE_EXCHANGED;
+    MI_CpuFill8(store->mWorkCopy.mNetmask, 0, 4);
+    store->mWorkCopy.mIpNone = TRUE;
+    store->mWorkCopy.mDnsNone = TRUE;
     WriteApWorkCopy();
 }
-
-extern ApStore *gApStore;
-void WriteApWorkCopy(void);
 
 void WriteApWorkFromAossResult(const u8 *response) {
     ApWorkCopy *work = &gApStore->mWorkCopy;
@@ -278,21 +267,18 @@ void WriteApWorkFromAossResult(const u8 *response) {
     MI_CpuCopy8(response + 99, work->mEntry.mWepKeys[3], 13);
     response += 113;
     MI_CpuCopy8(response, work->mEntry.mSsids[0], 32);
-    work->mEntry.mWepMode = 2;
+    work->mEntry.mWepMode = AP_WEP_MODE_KEY_13_BYTES;
     work->mEntry.mWepNotation = 0;
-    work->mEntry.mSetType = 1;
+    work->mEntry.mSetType = AP_SET_TYPE_AOSS;
     MI_CpuFill8(work->mNetmask, 0, 4);
-    work->mIpNone = 1;
-    work->mDnsNone = 1;
+    work->mIpNone = TRUE;
+    work->mDnsNone = TRUE;
     WriteApWorkCopy();
 }
 
 struct ApStore *GetApStore(void) {
     return gApStore;
 }
-
-void WriteApEntryToNvram(s32 entryIndex);
-extern struct ApStore *gApStore;
 
 void ResetApEntry(int entryIndex) {
     ApEntry *entry;
@@ -304,25 +290,23 @@ void ResetApEntry(int entryIndex) {
 
 void ResetApEntries(void) {
     s32 i;
-    u8 *v4;
-    s32 v5;
-    DWCWiFiInfo b0;
+    u8 *packedWifiInfo;
+    s32 pageIndex;
+    DWCWiFiInfo wifiInfo;
 
     MIi_CpuClear16(0, gApStore, 0x400);
     for (i = 0; i < 3; i++) {
-        gApStore->mPages[i].mEntry.mSetType = 0xff;
+        gApStore->mPages[i].mEntry.mSetType = AP_SET_TYPE_EMPTY;
     }
-    DWCi_AUTH_GetNewWiFiInfo(&b0);
-    v4 = DWCi_BACKUPlConvWifiInfo(&b0);
+    DWCi_AUTH_GetNewWiFiInfo(&wifiInfo);
+    packedWifiInfo = DWCi_BACKUPlConvWifiInfo(&wifiInfo);
     for (i = 0; i < 2; i++) {
-        MI_CpuCopy8(v4, gApStore->mPages[i].mPackedWiFiInfo, 0xe);
+        MI_CpuCopy8(packedWifiInfo, gApStore->mPages[i].mPackedWiFiInfo, 0xe);
     }
-    for (v5 = 0; v5 < 4; v5++) {
-        WriteApEntryToNvram(v5);
+    for (pageIndex = 0; pageIndex < 4; pageIndex++) {
+        WriteApEntryToNvram(pageIndex);
     }
 }
-
-extern struct ApStore *gApStore;
 
 void WriteApEntryToNvram(s32 entryIndex) {
     u32 setType = gApStore->mPages[entryIndex].mEntry.mSetType;

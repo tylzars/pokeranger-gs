@@ -1,0 +1,39 @@
+#pragma once
+
+#include "types.h"
+#include "code_020680f0.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CreateExpHeapOverBuffer(void *buffer);
+void ReleaseExpHeap(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+extern NNSiFndHeapHead *gExpHeap;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *AllocExpHeapBlock(s32 size, s32 alignment);
+void *AllocZeroedExpHeapBlock(u32 size, s32 alignment);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void FreeExpHeapBlockAndClearPointer(void *pointerAddress);
+void FreeExpHeapBlock(void *block);
+
+#ifdef __cplusplus
+}
+#endif

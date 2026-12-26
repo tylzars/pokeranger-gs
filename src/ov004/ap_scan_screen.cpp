@@ -1,0 +1,205 @@
+#include "ov004/code_022969a4.h"
+#include "ov004/ap_scan_screen.h"
+#include "registers.h"
+#include "ov004/blend_brightness_fade.h"
+#include "ov004/code_0227d1c8.h"
+#include "ov004/slide_buttons.h"
+#include "ov004/application.h"
+#include "ov004/dispcnt_window.h"
+#include "ov004/ap_scan.h"
+#include "ov004/ap_store.h"
+#include "ov004/code_0228fe1c.h"
+#include "ov004/message_box.h"
+#include "ov004/hl_scr.h"
+#include "ov004/task_input.h"
+#include "ov004/menu_pair_loading.h"
+#include "ov004/sound_data.h"
+#include "ov004/ap_screen.h"
+#include "ov004/code_0228d8e4.h"
+#include "ov004/sub_screen_message.h"
+#include "ov004/ap_list.h"
+#include "types.h"
+#include "code_020757a8.h"
+#include "code_02075988.h"
+#include "vram_load_2d_graphics.h"
+
+void SetupApScan(void) {
+    gApScanState.mFrames = 0;
+    gApScanState.mKind = AP_SCAN_KIND_SCANNING;
+    LoadApScanFilesAndSetBgCnt();
+    ShowSubScreenMessage(0x33, -1, 0);
+    LoadHlSetScr();
+    CreateObjectsForMenuPair(2);
+    PrintMessage(0x33);
+    CreateAnimatedIcon(0);
+    CreateApScan();
+    InitApScan();
+    StartSoundSeq(0xa);
+    SetUpdateFunction(StartApScanFadeIn);
+}
+
+void LoadApScanFilesAndSetBgCnt(void) {
+    LoadFileToVram("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
+}
+
+void StartApScanFadeIn(void) {
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+    StartBlendBrightnessFade(BLEND_FADE_KIND_IN_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+    CombineDispcntBits(1, 1);
+    CombineDispcntBits(0, 0x15);
+    SetUpdateFunction(UpdateApScanFadeIn);
+}
+
+void UpdateApScanFadeIn(void) {
+    int fadeSlotBusy;
+    fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
+    if ((fadeSlotBusy == 0) &&
+        (fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), fadeSlotBusy == 0)) {
+        CreateSlideButtonsForMenuPair(1);
+        SetUpdateFunction(UpdateApScanButtonsIn);
+    }
+}
+
+void UpdateApScanButtonsIn(void) {
+    if (GetButtonResult() != BUTTON_RESULT_NOT_READY) {
+        EnableButtonTouch();
+        SetUpdateFunction(UpdateApScan);
+    }
+}
+
+void UpdateApScan(void) {
+    UpdateApScanInput();
+    UpdateApScanNop();
+    UpdateApScanResult();
+    UpdateApScanFrames();
+}
+
+void UpdateApScanFrames(void) {
+    s32 entryCount;
+    s32 entryIndex;
+    ApScanEntry *entries;
+
+    gApScanState.mFrames = gApScanState.mFrames + 1;
+    if (gApScanState.mFrames < 0x12c) {
+        return;
+    }
+    StopSoundSeq();
+    entryCount = CountApScanEntries(&entries);
+    if (entryCount == 0) {
+        gApScanState.mKind = AP_SCAN_KIND_NONE_FOUND;
+        CreateMessageBox(0xf, 1, 1, -1, 0);
+        StartSoundSeq(0x12);
+        DisableButtonTouch();
+        SetUpdateFunction(UpdateApScanMessageResult);
+        return;
+    }
+    for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
+        if (entries[entryIndex].mCapaLevel != AP_CAPA_LEVEL_ENCRYPTED_MATCHED) {
+            break;
+        }
+    }
+    if (entryIndex == entryCount) {
+        gApScanState.mKind = AP_SCAN_KIND_ALL_CAPA_LEVEL_2;
+        CreateMessageBox(0xe, 1, 1, -1, 0);
+        StartSoundSeq(0x12);
+        DisableButtonTouch();
+        SetUpdateFunction(UpdateApScanMessageResult);
+        return;
+    }
+    gApScanState.mKind = AP_SCAN_KIND_FOUND;
+    StartSoundSeq(0xf);
+    SetUpdateFunction(StartApScanClose);
+}
+
+struct ApScanState gApScanState;
+
+void UpdateApScanInput(void) {
+    int keysPressed;
+    keysPressed = AreKeysPressed(PAD_KEY_B);
+    if (keysPressed != 0) {
+        StopSoundSeq();
+        SetButtonResultIfNone(0);
+    }
+}
+
+const u8 gApEntryImageIds[4] = {0x13, 0x14, 0x12, 0x56};
+
+void UpdateApScanNop(void) {}
+
+void UpdateApScanResult(void) {
+    int buttonResult;
+    buttonResult = GetButtonResult();
+    if (buttonResult == 0) {
+        StopSoundSeq();
+        StartSoundSeq(7);
+        SetUpdateFunction(StartApScanClose);
+    }
+}
+
+void StartApScanClose(void) {
+    DisableButtonTouch();
+    StartBlendBrightnessFadeWait(8);
+    SetUpdateFunction(UpdateApScanFadeOut);
+}
+
+void UpdateApScanFadeOut(void) {
+    int fadeSlotBusy;
+    fadeSlotBusy = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
+    if (fadeSlotBusy == 0) {
+        StartSlideButtonsOut();
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_SUB, 1, 8);
+        StartBlendBrightnessFade(BLEND_FADE_KIND_OUT_BRIGHT, BLEND_FADE_SCREEN_MAIN, 0x15, 8);
+        SetUpdateFunction(UpdateApScanRelease);
+    }
+}
+
+void UpdateApScanRelease(void) {
+    int result;
+    result = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB);
+    if (((result == 0) && (result = IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_MAIN), result == 0)) &&
+        (result = IsSlideButtonsNotSlidingOut(), result != 0)) {
+        do {
+            result = StopApScan();
+        } while (result == 0);
+        ReleaseAnimatedIcon();
+        ReleaseBgTextCanvasOfScreen(0);
+        HideSubScreenMessage();
+        ClearDispcntBits(1, 1);
+        ClearDispcntBits(0, 0x15);
+        if (gApScanState.mKind != AP_SCAN_KIND_FOUND) {
+            ReleaseApScan();
+            CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
+            SetPrimaryMenuPair(2, 1);
+            SetUpdateFunction(SetupWay);
+            return;
+        }
+        SetPrimaryMenuPair(0, 1);
+        SetSecondaryMenuPair(0, 0);
+        SetUpdateFunction(CreateApList);
+    }
+}
+
+void UpdateApScanMessageResult(void) {
+    int messageAnswer;
+    messageAnswer = GetMessageBoxResult();
+    if (messageAnswer == 0) {
+        StartSoundSeq(6);
+        CloseMessageBox();
+        SetUpdateFunction(UpdateApScanMessageClose);
+    }
+}
+
+void UpdateApScanMessageClose(void) {
+    int messageOpen;
+    messageOpen = IsMessageBoxOpen();
+    if (messageOpen == 0) {
+        SetUpdateFunction(StartApScanClose);
+    }
+}

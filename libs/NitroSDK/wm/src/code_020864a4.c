@@ -3,7 +3,7 @@
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 int WMi_CheckStateEx(int paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 WMArm9Buf *GetSystemWork(void);
 void DC_StoreRange(const void *addr, u32 size);
 void DC_InvalidateRange(void *addr, u32 size);
@@ -19,8 +19,8 @@ s32 WM_SetDCFData(WirelessMessageCallback a0, const void *a1, void *a2, u16 a3) 
     if (v2 != 0) {
         return v2;
     }
-    DC_InvalidateRange(&v1->st->mUnk_010, 4);
-    if (v1->st->mUnk_010 == 0) {
+    DC_InvalidateRange(&v1->st->mDcfFlag, 4);
+    if (v1->st->mDcfFlag == 0) {
         return 3;
     }
     if (a3 > 0x5e4) {
@@ -38,7 +38,7 @@ s32 WM_SetDCFData(WirelessMessageCallback a0, const void *a1, void *a2, u16 a3) 
 
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
 void DC_InvalidateRange(void *addr, u32 size);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 
@@ -52,8 +52,8 @@ s32 WM_EndDCF(WirelessMessageCallback a0) {
     if (v2 != 0) {
         return v2;
     }
-    DC_InvalidateRange(&v1->st->mUnk_010, 4);
-    if (v1->st->mUnk_010 == 0) {
+    DC_InvalidateRange(&v1->st->mDcfFlag, 4);
+    if (v1->st->mDcfFlag == 0) {
         return 3;
     }
     WMi_SetCallbackTable(0x13, a0);

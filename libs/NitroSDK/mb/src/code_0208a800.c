@@ -120,7 +120,8 @@ void MBi_ChildCallback(WirelessMessage *a0) {
                 p->mUnk_51c(0x100, a0);
                 return;
             }
-            MBi_CheckWmErrcode(12, MBi_ChildCallback_inline3((WMCallback) MBi_ChildCallback, p->mUnk_520, NULL));
+            MBi_CheckWmErrcode(
+                12, MBi_ChildCallback_inline3((WirelessMessageCallback) MBi_ChildCallback, p->mUnk_520, NULL));
             break;
         case 12:
             if (a0->mResultCode != 0) {
@@ -139,7 +140,7 @@ void MBi_ChildCallback(WirelessMessage *a0) {
                     p->mUnk_5e2 = a0->mOwnAid;
                     p->mUnk_51c(6, a0);
                     p->mUnk_52a = 1;
-                    if (WM_SetPortCallback(1, (WMCallback) ProcessMultiBootChildPortMessage, NULL) != 0) {
+                    if (WM_SetPortCallback(1, (WirelessMessageCallback) ProcessMultiBootChildPortMessage, NULL) != 0) {
                         return;
                     }
                     MBi_CheckWmErrcode(14, WM_StartMPEx(MBi_ChildCallback, p->mUnk_504, p->mUnk_51a, p->mUnk_40,
@@ -193,7 +194,7 @@ void MBi_ChildCallback(WirelessMessage *a0) {
             }
             p->mUnk_52a = 0;
             gWirelessDmaNo.mUnk_08->mUnk_528 = 0;
-            MBi_CheckWmErrcode(2, WM_End((WMCallback) MBi_ChildCallback));
+            MBi_CheckWmErrcode(2, WM_End((WirelessMessageCallback) MBi_ChildCallback));
             break;
         case 2:
             if (a0->mResultCode != 0) {

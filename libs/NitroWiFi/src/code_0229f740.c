@@ -1,3 +1,4 @@
+#include "code_0229db68.h"
 #include "code_0229f740.h"
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
@@ -12,7 +13,6 @@ extern u32 SOCLiRequestedIP;
 s32 SOCLi_CleanupCommandPacketQueue(void);
 void CPS_Cleanup(void);
 s32 SOCL_CalmDown(void);
-extern struct SOCLConfig *SOCLiConfigPtr;
 void SOCLi_CleanupSocket(SOCLSocket *a0);
 
 void SOCLi_TrashSocket(void) {

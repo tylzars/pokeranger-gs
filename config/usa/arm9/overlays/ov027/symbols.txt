@@ -715,7 +715,7 @@ _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9370Ev kind:function(arm,size=0x2c
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e939cEi kind:function(arm,size=0x8) addr:0x020e939c
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e93a4EPii kind:function(arm,size=0x68) addr:0x020e93a4
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e940cEv kind:function(arm,size=0x91c) addr:0x020e940c
-_Z23MissionDownloadCallbackii kind:function(arm,size=0x1c) addr:0x020e9d28
+_Z23MissionDownloadCallbackiii kind:function(arm,size=0x1c) addr:0x020e9d28
 _Z26MissionDownloadEndCallbackv kind:function(arm,size=0x14) addr:0x020e9d44
 _Z21IsDownloadRequestDonev kind:function(arm,size=0x10) addr:0x020e9d58
 _ZN24UnkStruct_ov027_020e8de010ClearAttrsEv kind:function(arm,size=0x28) addr:0x020e9d68
@@ -732,7 +732,7 @@ data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
 @7 kind:data(any) addr:0x020e9f94 local
 data_ov027_020e9fb0 kind:data(any) addr:0x020e9fb0
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
-@3987 kind:data(any) addr:0x020e9fd8 local
+@3744 kind:data(any) addr:0x020e9fd8 local
 data_ov027_020e9fe8 kind:data(any) addr:0x020e9fe8
 data_ov027_020ea004 kind:data(any) addr:0x020ea004
 data_ov027_020ea01c kind:data(any) addr:0x020ea01c local
@@ -799,10 +799,10 @@ data_ov027_020eac24 kind:data(any) addr:0x020eac24
 data_ov027_020eac28 kind:data(any) addr:0x020eac28
 data_ov027_020eac30 kind:data(any) addr:0x020eac30
 data_ov027_020eac38 kind:data(any) addr:0x020eac38
-@3988 kind:data(any) addr:0x020eac3c local
-@3989 kind:data(any) addr:0x020eac44 local
-@3990 kind:data(any) addr:0x020eac58 local
-@4007 kind:data(any) addr:0x020eac74 local
+@3731 kind:data(any) addr:0x020eac3c local
+@3732 kind:data(any) addr:0x020eac44 local
+@3733 kind:data(any) addr:0x020eac58 local
+@3750 kind:data(any) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss addr:0x020eac80
 data_ov027_020eac8c kind:bss addr:0x020eac8c
 data_ov027_020eac90 kind:bss addr:0x020eac90

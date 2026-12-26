@@ -15,7 +15,7 @@ typedef struct NNSG2dFontWidth {
     /* 00 */ u16 mIndexBegin;
     /* 02 */ u16 mIndexEnd;
     /* 04 */ struct NNSG2dFontWidth *mPNext;
-    /* 08 */ u8 mCharWidths[1];
+    /* 08 */ NNSG2dCharWidths mCharWidths[1];
 } NNSG2dFontWidth;
 
 // The glyph data of a font: cell size, baseline, mBpp, flags and mGlyphTable.

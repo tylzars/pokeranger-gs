@@ -1,11 +1,10 @@
+#include "code_0229db68.h"
 #include "code_0229df4c.h"
 #include "code_02079d64.h"
 #include "code_0229dfb4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_commands.h"
 #include "code_0229fc00.h"
-
-extern struct SOCLConfig *SOCLiConfigPtr;
 
 SOCLSocket *SOCLi_StartupSocket(SOCLSocketParam *param) {
     s32 size;

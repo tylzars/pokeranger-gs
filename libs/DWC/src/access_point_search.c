@@ -98,7 +98,7 @@ u32 ConnectTestStart(ACWORK *work) {
     hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     config = DWCi_AC_GetMemPtr(AC_MEM_SOC_CONFIG);
     MakeSOCConfig(hold, work, config);
-    SOCLiYieldWait.mUnk_00 = 4;
+    SOCLiYieldWait = 4;
     result = SOC_Startup(config);
     if (result != 0) {
         DWCi_AC_SetError(2);

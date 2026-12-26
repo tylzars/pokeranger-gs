@@ -1,14 +1,14 @@
 #include "code_020858dc.h"
 
 int WMi_SendCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WMCallback callback);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 WMArm9Buf *GetSystemWork(void);
 int WMi_CheckStateEx(int paramNum, ...);
 void DC_StoreRange(const void *addr, u32 size);
 int WMi_CheckIdle(void);
 
 // Resets the wireless state back to idle (command 1). Needs state 2 or later.
-int WM_Reset(WMCallback callback) {
+int WM_Reset(WirelessMessageCallback callback) {
     int result = WMi_CheckIdle();
     if (result != 0) {
         return result;
@@ -22,7 +22,7 @@ int WM_Reset(WMCallback callback) {
 }
 
 // Shuts the wireless hardware down (command 2). Needs state 2.
-int WM_End(WMCallback callback) {
+int WM_End(WirelessMessageCallback callback) {
     int result = WMi_CheckStateEx(1, 2);
     if (result != 0) {
         return result;
@@ -82,7 +82,7 @@ u32 WmCheckParentParameter(const ParentParameter *param) {
 }
 
 // Starts the parent (command 8). Needs state 2.
-int WMi_StartParentEx(WMCallback callback, BOOL powerSave) {
+int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
     int result = WMi_CheckStateEx(1, 2);
     WMArm9Buf *w;
     if (result != 0) {
