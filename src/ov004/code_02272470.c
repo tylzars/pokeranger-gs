@@ -217,7 +217,7 @@ void DWCi_Netcheck_Thread(void *a0) {
                         goto end;
                     }
                     if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
-                        AddAuthPostItems((struct Unkov004_022708c4 *) data_ov004_022ef388.mHttp,
+                        AddAuthPostItems(data_ov004_022ef388.mHttp,
                                          (struct Unkov004_022705fcB *) &b2, 1) == 0) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(8);
@@ -321,7 +321,7 @@ void DWCi_Netcheck_Thread(void *a0) {
             break;
         }
         if (GetWiFiInfoAndFillAuthPostData(&b2) == 0 ||
-            AddAuthPostItems((struct Unkov004_022708c4 *) data_ov004_022ef388.mHttp, &b2,
+            AddAuthPostItems(data_ov004_022ef388.mHttp, &b2,
                              1) == 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(8);

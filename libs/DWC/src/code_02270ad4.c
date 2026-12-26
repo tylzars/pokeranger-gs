@@ -10,50 +10,16 @@
 #include "cache_flush_and_invalidate.h"
 #include "ov004/code_02275b70.h"
 #include "code_02270ad4.h"
+#include "code_022736a4.h"
 
-struct Unkov004_02270ad4 {
-    /* 00 */ u8 pad_00[0x2];
-};
-
-struct Unkov004_02270ad4B {
-    /* 00 */ u8 pad_00[0x2];
-};
-
-struct Unkov004_02270aac {
-    /* 00 */ u8 pad_00[0xe];
-    /* 0e */ u8 mUnk_0e[0x7];
-    /* 15 */ u8 mUnk_15[0x5];
-    /* 1a */ u8 mUnk_1a[0x3];
-    /* 1d */ u8 mUnk_1d;
-    /* 1e */ u8 pad_1e[0x1];
-    /* 1f */ struct Unkov004_02270ad4 mUnk_1f;
-    /* 21 */ u8 pad_21[0xb];
-    /* 2c */ u8 mUnk_2c[0x3];
-    /* 2f */ u8 mUnk_2f[0x5];
-    /* 34 */ u8 mUnk_34[0xd];
-    /* 41 */ struct Unkov004_02270ad4B mUnk_41;
-    /* 43 */ u8 pad_43[0xb];
-    /* 4e */ u8 mUnk_4e[0x21];
-    /* 6f */ u8 mUnk_6f[0x3];
-    /* 72 */ u8 mUnk_72[0xc];
-    /* 7e */ u8 mUnk_7e[0x4];
-};
-
-struct Unkov004_02274288 {
-    /* 00 */ u64 mUnk_00;
-    /* 08 */ u64 mUnk_08;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 mUnk_12[0x4];
-};
-
-s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1) {
+s32 FillAuthPostData(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1) {
     s32 v5;
     u8 *v3;
-    struct Unkov004_02270ad4 *v4;
+    char (*v4)[2];
     s32 v6;
     s32 v7;
     u8 *v8;
-    struct Unkov004_02270ad4B *v9;
+    char (*v9)[2];
     s32 v10;
     u32 v11;
     void *v12;
@@ -64,29 +30,29 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     OSOwnerInfo sp38;
 
     MI_CpuFill8(a0, 0, 0x94);
-    if (a1->mUnk_00 != 0) {
-        OS_SNPrintf(a0, 0xe, (u8 *) "%013llu", a1->mUnk_00);
+    if (a1->mAttestedUserId != 0) {
+        OS_SNPrintf(a0->mUserid, 0xe, (u8 *) "%013llu", a1->mAttestedUserId);
     } else {
-        OS_SNPrintf(a0, 0xe, (u8 *) "%013llu", a1->mUnk_08);
+        OS_SNPrintf(a0->mUserid, 0xe, (u8 *) "%013llu", a1->mNotAttestedId);
     }
-    OS_SNPrintf(a0->mUnk_0e, 7, (u8 *) "%03u", a1->mUnk_10);
+    OS_SNPrintf(a0->mPasswd, 7, (u8 *) "%03u", a1->mPass);
     if (*(vu8 *) 0x27ffe0c == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe0c, a0->mUnk_15, 4);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe0c, a0->mGamecd, 4);
     if (*(vu8 *) 0x27ffe10 == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mUnk_1a, 2);
-    a0->mUnk_1d = 0x30;
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mMakercd, 2);
+    a0->mUnitcd[0] = 0x30;
     OS_GetMacAddress(sp16);
     v3 = sp16;
-    v4 = &a0->mUnk_1f;
+    v4 = (char (*)[2]) a0->mMacadr;
     v5 = 0;
     do {
         v6 = *v3;
         v3++;
-        OS_SPrintf((char *) v4, (const char *) "%02x", v6);
+        OS_SPrintf(*v4, (const char *) "%02x", v6);
         v5++;
         v4++;
     } while (v5 < 6);
@@ -94,13 +60,13 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     if (sp38.language >= 8) {
         sp38.language = 1;
     }
-    OS_SNPrintf(a0->mUnk_2c, 3, (u8 *) "%02x", sp38.language);
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mUnk_7e, 0x14);
-    OS_SNPrintf(a0->mUnk_2f, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
+    OS_SNPrintf(a0->mLang, 3, (u8 *) "%02x", sp38.language);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mDevname, 0x14);
+    OS_SNPrintf(a0->mBirth, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
     if (GetDateAndTime(&sp28, &sp1c) != 0) {
         return 0;
     }
-    OS_SNPrintf(a0->mUnk_34, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day,
+    OS_SNPrintf(a0->mDevtime, 0xd, (u8 *) "%02d%02d%02d%02d%02d%02d", sp28.year, sp28.month, sp28.day,
                 sp1c.mHour, sp1c.mMinute, sp1c.mSecond);
     v7 = OS_DisableInterrupts();
     v8 = WCM_GetApMacAddress();
@@ -109,10 +75,10 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
         OS_RestoreInterrupts(v7);
         return 0;
     }
-    v9 = &a0->mUnk_41;
+    v9 = (char (*)[2]) a0->mBssid;
     v10 = 0;
     do {
-        OS_SPrintf((char *) v9, (const char *) "%02x", v8[v10]);
+        OS_SPrintf(*v9, (const char *) "%02x", v8[v10]);
         v10++;
         v9++;
     } while (v10 < 6);
@@ -120,140 +86,73 @@ s32 FillAuthPostData(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1)
     if (v11 == 0xff || v11 > 0x63) {
         v11 = 0x63;
     }
-    OS_SNPrintf(a0->mUnk_6f, 0xe, (u8 *) "%02d:0000000-00", v11);
+    OS_SNPrintf(a0->mApinfo, 0xe, (u8 *) "%02d:0000000-00", v11);
     v12 = WCM_GetApEssid(&sp14);
     DC_InvalidateRange(v12, 0x20);
     if (!v12) {
         OS_RestoreInterrupts(v7);
         return 0;
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(v12, a0->mUnk_4e, 0x20);
-    func_ov004_0226c524(a0->mUnk_72);
+    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(v12, a0->mSsid, 0x20);
+    func_ov004_0226c524((a0->mApinfo + 3));
     OS_RestoreInterrupts(v7);
     return 1;
 }
-
-struct Unkov004_02271db4C {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_022b01f8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov004_02271db4B {
-    /* 000 */ u8 mUnk_00;
-    /* 001 */ u8 pad_01[0x3];
-    /* 004 */ struct Unkov004_022b01f8B mUnk_04;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 mUnk_24[0x7];
-    /* 02b */ struct Unkov004_02271db4C mUnk_2b;
-    /* 02c */ u8 pad_2c[0xf8];
-    /* 124 */ struct Unkov004_02271db4C *mUnk_124;
-    /* 128 */ void *mUnk_128;
-};
-
-struct Unkov004_02271c74 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov004_02273f6c *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov004_02271938 {
-    /* 0000 */ u8 pad_00[0xe08];
-    /* 0e08 */ struct Unkov004_02271db4B mUnk_e08;
-    /* 0f34 */ u8 pad_f34[0x4];
-    /* 0f38 */ void *mUnk_f38;
-    /* 0f3c */ u16 mUnk_f3c;
-    /* 0f3e */ u8 pad_f3e[0x896];
-    /* 17d4 */ s32 mUnk_17d4;
-    /* 17d8 */ s32 mUnk_17d8;
-    /* 17dc */ u8 pad_17dc[0x20];
-    /* 17fc */ s32 mUnk_17fc;
-    /* 1800 */ struct Unkov004_02271c74 mUnk_1800;
-};
-
-struct Unkov004_022722fc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov004_022708c4 {
-    /* 0000 */ u8 pad_00[0x1f8];
-    /* 01f8 */ struct Unkov004_02271938 mUnk_1f8;
-    /* 1a08 */ struct Unkov004_02271c74 mUnk_1a08;
-    /* 1a18 */ OSMutex mUnk_1a18;
-    /* 1a30 */ s32 mUnk_1a30;
-    /* 1a34 */ s32 mUnk_1a34;
-    /* 1a38 */ struct Unkov004_022722fc mUnk_1a38[32];
-    /* 1b38 */ u8 mUnk_1b38[0x6c];
-    /* 1ba4 */ s32 mUnk_1ba4;
-    /* 1ba8 */ u8 pad_1ba8[0x50];
-    /* 1bf8 */ OSMutex mUnk_1bf8;
-    /* 1c10 */ s32 mUnk_1c10;
-};
 
 s32 DWC_Http_Add_PostBase64Item();
 s32 strlen();
 s32 wcslen();
 s32 DWC_Http_Add_HeaderItem();
 
-s32 AddAuthPostItems(struct Unkov004_022708c4 *a0, struct Unkov004_022705fcB *a1, s32 a2) {
+s32 AddAuthPostItems(struct Http *a0, struct Unkov004_022705fcB *a1, s32 a2) {
     u8 sp4[36];
 
     OS_SNPrintf(sp4, 0x21, (u8 *) "%03d%03d", 3, 1);
     if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "sdkver", sp4, strlen(sp4)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "userid", a1, strlen((s32) a1)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "userid", a1->mUserid, strlen(a1->mUserid)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "passwd", (s32) a1 + 0xe, strlen((s32) a1 + 0xe)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "passwd", a1->mPasswd, strlen(a1->mPasswd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "bssid", (s32) a1 + 0x41, strlen((s32) a1 + 0x41)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "bssid", a1->mBssid, strlen(a1->mBssid)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "apinfo", (s32) a1 + 0x6f, strlen((s32) a1 + 0x6f)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "apinfo", a1->mApinfo, strlen(a1->mApinfo)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "gamecd", (s32) a1 + 0x15, strlen((s32) a1 + 0x15)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "gamecd", a1->mGamecd, strlen(a1->mGamecd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "makercd", (s32) a1 + 0x1a, strlen((s32) a1 + 0x1a)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "makercd", a1->mMakercd, strlen(a1->mMakercd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "unitcd", (s32) a1 + 0x1d, strlen((s32) a1 + 0x1d)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "unitcd", a1->mUnitcd, strlen(a1->mUnitcd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "macadr", (s32) a1 + 0x1f, strlen((s32) a1 + 0x1f)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "macadr", a1->mMacadr, strlen(a1->mMacadr)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "lang", (s32) a1 + 0x2c, strlen((s32) a1 + 0x2c)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "lang", a1->mLang, strlen(a1->mLang)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "birth", (s32) a1 + 0x2f, strlen((s32) a1 + 0x2f)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "birth", a1->mBirth, strlen(a1->mBirth)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devtime", (s32) a1 + 0x34, strlen((s32) a1 + 0x34)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devtime", a1->mDevtime, strlen(a1->mDevtime)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devname", (s32) a1 + 0x7e, wcslen((s32) a1 + 0x7e) << 1) != 0) {
+    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devname", a1->mDevname, wcslen(a1->mDevname) << 1) != 0) {
         return 0;
     }
-    if (a2 == 1 && DWC_Http_Add_PostBase64Item(a0, (u8 *) "ssid", (s32) a1 + 0x4e, strlen((s32) a1 + 0x4e)) != 0) {
+    if (a2 == 1 && DWC_Http_Add_PostBase64Item(a0, (u8 *) "ssid", a1->mSsid, strlen(a1->mSsid)) != 0) {
         return 0;
     }
     OS_SNPrintf(sp4, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
     if (DWC_Http_Add_HeaderItem(a0, (u8 *) "User-Agent", sp4) != 0) {
         return 0;
     }
-    return DWC_Http_Add_HeaderItem(a0, (u8 *) "HTTP_X_GAMECD", (s32) a1 + 0x15) == 0;
+    return DWC_Http_Add_HeaderItem(a0, (u8 *) "HTTP_X_GAMECD", a1->mGamecd) == 0;
 }

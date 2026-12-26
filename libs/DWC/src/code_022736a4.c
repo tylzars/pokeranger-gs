@@ -181,7 +181,7 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
         return 0;
     }
     if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 ||
-        AddAuthPostItems((struct Unkov004_022708c4 *) &gSvcLocWork->mHttp, &v2, 0) == 0) {
+        AddAuthPostItems(&gSvcLocWork->mHttp, &v2, 0) == 0) {
         ReleaseHttp(&gSvcLocWork->mHttp);
         DWCi_SetError(9, 0xffffa1dc);
         return 0;

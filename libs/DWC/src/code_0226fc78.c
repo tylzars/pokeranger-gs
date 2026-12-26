@@ -170,64 +170,33 @@ void DWC_Auth_GetResult(s32 *result) {
     }
 }
 
-struct Unkov004_022705fcB_2 {
-    /* 0000 */ u8 pad_00[0x1000];
-    /* 1000 */ u8 mUnk_1000[0x4];
-    /* 1004 */ s32 mUnk_1004;
-    /* 1008 */ s32 mUnk_1008;
-    /* 100c */ u8 mUnk_100c[0x4];
-    /* 1010 */ u8 mUnk_1010;
-    /* 1011 */ u8 pad_1011[0xe];
-    /* 101f */ u8 mUnk_101f;
-    /* 1020 */ u8 pad_1020[0x32];
-    /* 1052 */ u8 mUnk_1052;
-    /* 1053 */ u8 pad_1053[0x12c];
-    /* 117f */ u8 mUnk_117f;
-    /* 1180 */ u8 pad_1180[0x8];
-    /* 1188 */ u8 mUnk_1188;
-    /* 1189 */ u8 pad_1189[0x2a];
-    /* 11b3 */ u8 mUnk_11b3;
-    /* 11b4 */ u8 pad_11b4[0x18];
-    /* 11cc */ u8 mUnk_11cc[0x34];
-    /* 1200 */ u8 mUnk_1200[0xc];
-    /* 120c */ s32 (*mUnk_120c)();
-    /* 1210 */ s32 (*mUnk_1210)();
-    /* 1214 */ u8 pad_1214[0x100];
-    /* 1314 */ struct Unkov004_022708c4 *mUnk_1314;
-    /* 1318 */ u8 mUnk_1318[0x6c];
-    /* 1384 */ s32 mUnk_1384;
-    /* 1388 */ u8 pad_1388[0x50];
-    /* 13d8 */ OSMutex mUnk_13d8;
-    /* 13f0 */ s32 mUnk_13f0;
-};
-
 struct DWCHttpParam gAuthHttpParam = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
 
 s32 DWCi_Auth_Start(s32 a0) {
-    struct Unkov004_022705fcB_2 *v1;
-    struct Unkov004_022705fcB_2 *v2;
-    struct Unkov004_022705fcB_2 *v3;
+    struct DWCAuth *v1;
+    struct DWCAuth *v2;
+    struct DWCAuth *v3;
 
     if (strcmp(gAuthHttpParam.mUrl, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
         gAuthHttpParam.mIgnoreCa = 1;
     }
-    v1 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
-    gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) v1->mUnk_120c;
-    gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) v1->mUnk_1210;
-    if (((s32(*)()) DWC_Http_Create)(v1->mUnk_1314, &gAuthHttpParam) != 0) {
+    v1 = data_ov004_022ef364.mAuth;
+    gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) v1->mCreateParams.mAlloc;
+    gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) v1->mCreateParams.mFree;
+    if (((s32(*)()) DWC_Http_Create)(v1->mHttp, &gAuthHttpParam) != 0) {
         return 4;
     }
     if (a0 == 1) {
         ((s32(*)()) DWCi_BM_GetWiFiInfo)(&data_ov004_022ef364.mWiFiInfo);
     }
-    v2 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
-    ((struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth)->mUnk_1004 =
-        ((s32(*)()) DWCi_Auth_Prepare_FirstPost)(v2->mUnk_1314, v2->mUnk_1200, v2->mUnk_11cc);
-    v3 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mAuth;
-    if (v3->mUnk_1004 != 0) {
+    v2 = data_ov004_022ef364.mAuth;
+    data_ov004_022ef364.mAuth->mError =
+        ((s32(*)()) DWCi_Auth_Prepare_FirstPost)(v2->mHttp, &v2->mCreateParams.mGsbrcd, &v2->mCreateParams.mIngamesn);
+    v3 = data_ov004_022ef364.mAuth;
+    if (v3->mError != 0) {
         return 4;
     }
-    if (((s32(*)()) DWC_Http_FinishHeader)(v3->mUnk_1314) != 0) {
+    if (((s32(*)()) DWC_Http_FinishHeader)(v3->mHttp) != 0) {
         return 4;
     }
     DWC_Http_StartThread(data_ov004_022ef364.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
@@ -446,11 +415,11 @@ s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
             return 8;
         }
     }
-    if (FillAuthPostData((struct Unkov004_02270aac *) &b0,
-                         (struct Unkov004_02274288 *) &data_ov004_022ef364.mWiFiInfo) == 0) {
+    if (FillAuthPostData(&b0,
+                         &data_ov004_022ef364.mWiFiInfo) == 0) {
         return 5;
     }
-    if (AddAuthPostItems((struct Unkov004_022708c4 *) a0, &b0, data_ov004_022ef38c) ==
+    if (AddAuthPostItems(a0, &b0, data_ov004_022ef38c) ==
         0) {
         return 8;
     }
@@ -477,5 +446,5 @@ s32 GetWiFiInfoAndFillAuthPostData(struct Unkov004_022705fcB *a0) {
     DWCWiFiInfo b0;
 
     DWCi_BM_GetWiFiInfo(&b0);
-    return FillAuthPostData((struct Unkov004_02270aac *) a0, (struct Unkov004_02274288 *) &b0);
+    return FillAuthPostData(a0, &b0);
 }
