@@ -42,6 +42,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02059f14.h"
 #include "ov002/code_020d4140.h"
+#include "ov002/code_0210b420.h"
 
 extern "C" s32 func_ov002_020f88ac(...);
 
@@ -258,9 +259,9 @@ s32 CFieldPlayer::func_ov002_021005e0() {
     return 0;
 }
 
-void func_ov002_02100678(struct Unkov002_02100678Y *a0) {
-    a0->mUnk_7f4 = 4;
-    ((CActor *) a0)->func_v5(1, 0);
+void CCommuPlayer::func_ov002_02100678() {
+    mUnk_7f4 = 4;
+    ((CActor *) this)->func_v5(1, 0);
 }
 
 void CFieldPlayer::func_ov002_0210069c() {

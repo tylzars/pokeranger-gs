@@ -70,10 +70,11 @@ public:
     /* 130 */ s32 mUnk_130;
 };
 
+struct UnkS32x4;
 class CFieldPartnerPokemonState : public CFieldCompanionState {
 public:
     CFieldPartnerPokemonState() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
-    void func_ov002_020e9fd8(void *a1);
+    void func_ov002_020e9fd8(struct UnkS32x4 *a1);
     void func_ov002_020d8cf8_inline(s32 a, s32 b) {
         mUnk_138 = a;
         mUnk_13c = b;

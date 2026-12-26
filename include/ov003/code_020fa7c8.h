@@ -35,10 +35,11 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
+struct Unkov003_020e1c74;
 class CCaptureLoseState : public CCaptureState {
 public:
     CCaptureLoseState();
-    s32 func_ov003_020fada0(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
+    s32 func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020e1c74 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
@@ -52,7 +53,7 @@ public:
 class CCaptureRunawayState : public CCaptureState {
 public:
     CCaptureRunawayState();
-    s32 func_ov003_020faee8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
+    s32 func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020e1c74 *a4);
     virtual void Init(CCaptureContext *a1);
     virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();

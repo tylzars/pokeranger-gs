@@ -72,15 +72,15 @@ struct Unkov003_020fafd8 {
     /* 0c */ s32 mUnk_0c;
 };
 
-s32 func_ov003_020fafd8(Unkov003_020fafd8 *a0, CCaptureContext *a1) {
+s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
 
-    v1 = a0->mUnk_0c;
+    v1 = mUnk_0c;
     switch (v1) {
         case 0:
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
-            a0->mUnk_0c = 1;
+            mUnk_0c = 1;
             break;
         case 1:
             if (data_020b61b0.func_02022664(0) == 0) {

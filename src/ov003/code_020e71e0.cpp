@@ -115,13 +115,13 @@ static inline BOOL func_ov003_020e7380_inline(s32 *a0, s32 *a1) {
     return 0;
 }
 
-s32 func_ov003_020e7380(s32 a0, s32 a1) {
-    if (!func_ov003_020e7380_inline((s32 *) ((u8 *) a0 + 0x28), (s32 *) a1)) {
+s32 CCaptureCircle::func_ov003_020e7380(struct Unk020031ac *a1) {
+    if (!func_ov003_020e7380_inline((s32 *) ((u8 *) (s32) this + 0x28), (s32 *) a1)) {
         return 0;
     }
     s32 n = 0;
-    for (u32 i = 0; i < *(u32 *) ((u8 *) a0 + 0x18); i++) {
-        if (func_ov003_020e7130(*(UnkS32x2 *) a1, (*(Unkov003_020e7380Z **) ((u8 *) a0 + 0x10))[i]) != 0) {
+    for (u32 i = 0; i < *(u32 *) ((u8 *) (s32) this + 0x18); i++) {
+        if (func_ov003_020e7130(*(UnkS32x2 *) a1, (*(Unkov003_020e7380Z **) ((u8 *) (s32) this + 0x10))[i]) != 0) {
             n++;
         }
     }

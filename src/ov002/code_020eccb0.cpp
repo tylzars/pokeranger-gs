@@ -323,19 +323,19 @@ struct Unkov002_020ed6c0E {
     /* c4 */ s32 (*mUnk_c4)(...);
 };
 
-void func_ov002_020ed6c0(struct Unkov002_020ed6c0 *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_020ed510B::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
     u32 v1;
     struct Unkov002_020ed6c0D *v2;
 
-    if (a0->mUnk_08) {
-        for (v1 = 0; v1 < a0->mUnk_04; v1++) {
-            v2 = a0->mUnk_08[v1];
+    if (mUnk_08) {
+        for (v1 = 0; v1 < mUnk_04; v1++) {
+            v2 = (Unkov002_020ed6c0D *) mUnk_08[v1];
             if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
-                ((CFieldTargetObject *) v2)->func_v49((void *) a2, a3);
+                ((CFieldTargetObject *) v2)->func_v49((void *) a2, (s32) a3);
             }
         }
     }
-    ((CActorManage *) a0)->func_v6(a1);
+    ((CActorManage *) this)->func_v6(a1);
 }
 
 void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
@@ -357,20 +357,20 @@ struct Unkov002_020ed750E {
     /* c8 */ s32 (*mUnk_c8)(...);
 };
 
-void func_ov002_020ed750(struct Unkov002_020ed750 *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_020ed510B::func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
     u32 v1;
     struct Unkov002_020ed750D *v2;
 
-    if (a0->mUnk_08) {
-        for (v1 = 0; v1 < a0->mUnk_04; v1++) {
-            v2 = a0->mUnk_08[v1];
+    if (mUnk_08) {
+        for (v1 = 0; v1 < mUnk_04; v1++) {
+            v2 = (Unkov002_020ed750D *) mUnk_08[v1];
             if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 ((CFieldTargetObject *) v2)
-                    ->func_v50((void *) a2, ((UnkStruct_020422a4 *) a3)->func_02043e98((u16) v2->mUnk_08), a3);
+                    ->func_v50((void *) a2, ((UnkStruct_020422a4 *) a3)->func_02043e98((u16) v2->mUnk_08), (s32) a3);
             }
         }
     }
-    ((CActorManage *) a0)->func_v6(a1);
+    ((CActorManage *) this)->func_v6(a1);
 }
 
 void CFieldTargetObject::func_v50(void *a1, s32 a2, s32 a3) {}
@@ -849,7 +849,7 @@ struct Unkov002_020ee93cZ {
     /* 880 */ s32 *mUnk_880;
 };
 
-s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
+s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -862,22 +862,22 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
             if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 ||
                  a1->func_v11(-1)->mUnk_7f4 == 2) &&
                 (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-                if (a0->mUnk_878 == 0) {
-                    if (a0->mUnk_858 == 0) {
+                if (mUnk_878 == 0) {
+                    if (mUnk_858 == 0) {
                         a1->func_ov002_020da430();
-                        data_020bd32c.func_0205c4b0(0, (s16) a0->mUnk_870);
+                        data_020bd32c.func_0205c4b0(0, (s16) mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
                         a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
-                        ((CFieldActor *) a0)->func_ov002_020f7764(0x3f0, 0xb4);
+                        ((CFieldActor *) this)->func_ov002_020f7764(0x3f0, 0xb4);
                         data_020b617c.func_0202208c(4);
                     }
                 } else {
                     v3 = (s32) func_02021700(&data_ov002_021260e0->mUnk_2030);
                     if (v3 != 0) {
-                        a0->mUnk_880 = (a0->mUnk_880 - 1);
-                        *a0->mUnk_880 = a0->mUnk_08;
-                        OS_SPrintf((char *) sp4, "Touch%03d", a0->mUnk_878);
-                        ((ScriptRunner *) a0->mUnk_87c)->RunNamedFunction((struct ScriptBlock *) v3, sp4, 1);
+                        mUnk_880 = (mUnk_880 - 1);
+                        *mUnk_880 = mUnk_08;
+                        OS_SPrintf((char *) sp4, "Touch%03d", mUnk_878);
+                        ((ScriptRunner *) mUnk_87c)->RunNamedFunction((struct ScriptBlock *) v3, sp4, 1);
                     }
                 }
                 return 1;

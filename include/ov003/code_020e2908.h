@@ -32,7 +32,6 @@ struct Unkov003_020e2accZ {
 };
 
 s32 func_ov003_020e2908(void *a0, struct Unkov003_020eb170B *a1);
-s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2);
 s32 func_ov003_020e2acc(struct Unkov003_020e2accY *a0);
 s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020e2dcc(CCapturePlayer *a0, s32 a1);

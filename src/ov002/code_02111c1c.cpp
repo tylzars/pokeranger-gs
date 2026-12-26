@@ -77,7 +77,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 v13;
 
     ((&(this)->mUnk_10))->func_ov002_020d3cf0();
-    func_ov002_020d3d10((s32) & mUnk_10);
+    ((CFieldTargetLineHandle *) & mUnk_10)->func_ov002_020d3d10();
     v1 = mUnk_bc;
     switch (v1) {
         case 0:

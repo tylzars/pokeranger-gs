@@ -130,17 +130,17 @@ void CCommuPlayer::func_v3() {
     func_ov002_02113020((struct Unk0200cef8 *) &mUnk_1248);
 }
 
-void func_ov002_0210b72c(struct Unkov002_02100678Y *a0) {
-    func_ov002_02100678(a0);
-    if (((CFieldActor *) a0)->mUnk_1d8.mUnk_3b4 == 4) {
+void CCommuPlayer::func_ov002_0210b72c() {
+    func_ov002_02100678();
+    if (((CFieldActor *) this)->mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }
-    ((CActorIcon *) (&((CFieldActor *) a0)->mUnk_1d8))->func_0204f3a8(4);
+    ((CActorIcon *) (&((CFieldActor *) this)->mUnk_1d8))->func_0204f3a8(4);
     data_020b617c.func_0202208c(0);
 }
 
-void func_ov002_0210b764(s32 a0) {
-    ((CActorIcon *) ((a0 + 0x1d8)))->func_0204f508();
+void CCommuPlayer::func_ov002_0210b764() {
+    ((CActorIcon *) (((s32) this + 0x1d8)))->func_0204f508();
 }
 
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1) {
@@ -215,21 +215,21 @@ void CCommuPlayer::func_ov002_0210b950() {
     func_v16();
 }
 
-void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1) {
-    CopyStringUpToSize((char *) a0->mUnk_12c0, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
-    a0->mUnk_12bc = GetStringLength(a0->mUnk_12c0);
+void CCommuPlayer::func_ov002_0210b994(s32 a1) {
+    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
+    mUnk_1248.mUnk_74 = GetStringLength(mUnk_1248.mUnk_78);
 }
 
 void CCommuPlayer::func_ov002_0210b9d0() {
     mUnk_1248.func_v7(3, 0);
 }
 
-void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0) {
-    a0->mUnk_1254 = 1;
+void CCommuPlayer::func_ov002_0210b9f4() {
+    mUnk_1248.mUnk_0c = 1;
 }
 
-void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0) {
-    a0->mUnk_1254 = 0;
+void CCommuPlayer::func_ov002_0210ba04() {
+    mUnk_1248.mUnk_0c = 0;
 }
 
 void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1) {

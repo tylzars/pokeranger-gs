@@ -813,9 +813,9 @@ s32 CCaptureContext::func_v13() {
 }
 
 #pragma opt_propagation off
-void func_ov003_020d3198(s32 a0) {
+void CCaptureContext::func_ov003_020d3198(s32 a1) {
     u8 b[16];
-    if ((((CCaptureContext *) a0)->mUnk_28 & 2) == 0) {
+    if ((((CCaptureContext *) (s32) this)->mUnk_28 & 2) == 0) {
         return;
     }
     CTouchPanel *link = gGameData.func_02001d9c();

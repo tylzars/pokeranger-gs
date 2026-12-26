@@ -166,8 +166,8 @@ void CFieldTargetLineHandle::func_ov002_020d3cf0() {
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_94, 1);
 }
 
-void func_ov002_020d3d10(s32 a0) {
-    CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) a0;
+void CFieldTargetLineHandle::func_ov002_020d3d10() {
+    CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) (s32) this;
 
     for (s32 i = 0; i < 0x11; i++) {
         if (line->mUnk_2c[i]) {

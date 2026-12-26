@@ -80,24 +80,24 @@ struct Unkov003_020fac58 {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov003_020fac58(Unkov003_020fac58 *a0, CCaptureContext *a1) {
+s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
     UnkStruct_020d5304 *v2;
 
     if (a1->mUnk_4f == 0) {
-        a0->mUnk_08++;
-        if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
+        mUnk_08++;
+        if (mUnk_08 == 0x96 && func_ov003_020d1634()) {
             a1->func_ov003_020d3d80(9);
         }
     } else {
-        a0->mUnk_08++;
-        if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
+        mUnk_08++;
+        if (mUnk_08 == 0x96 && func_ov003_020d1634()) {
             a1->func_ov003_020d3d80(5);
         }
-        if (a0->mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
+        if (mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (data_020b797c.mUnk_13c.mUnk_06 & 1) == 0) {
             v2->func_ov003_020d5860(data_ov003_0211e22c->mUnk_1c);
         }
-        if (a0->mUnk_08 == 0x78) {
+        if (mUnk_08 == 0x78) {
             data_020b617c.func_020219b4(0x57);
         }
     }

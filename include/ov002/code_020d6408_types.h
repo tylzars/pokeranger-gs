@@ -171,7 +171,7 @@ public:
     virtual s32 func_v25();
 
     void func_ov002_020ebef0(char *a1);
-    void func_ov002_02106158(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4);
     void func_ov002_020f7724(s32 a1, s32 a2);
     void func_ov002_020f7764(s32 a1, s32 a2);
     void func_ov002_020f79e4(s32 a1, s32 a2);
@@ -872,8 +872,8 @@ extern class CFieldPartyManage data_ov002_0212981c;
 extern class CFieldPartyNpcManage data_ov002_02129858;
 
 struct UnkStruct_020ed510B : public CFieldActorManage {
-    void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
-    void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
+    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
+    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
     CFieldTargetObject *func_ov002_020ed510(s32 a1);
 
@@ -1014,7 +1014,7 @@ public:
     void func_ov002_020d8cf8(s32 a, s32 b);
     s32 func_ov002_020da124();
     s32 func_ov002_020da130(s32 a);
-    s32 func_ov002_020da150(s32 a);
+    s32 func_ov002_020da150(s32 a1);
     s32 func_ov002_020da180(s32 a);
     CFieldActor *func_ov002_020da1b0(s32 a);
     s32 func_ov002_020d94d0();
@@ -1163,10 +1163,12 @@ inline CFieldContext::CFieldContext()
 
 struct Unk020f88acC;
 
+struct UnkS32x4;
+struct UnkS32x2;
 class UnkStruct_020f80d0 {
 public:
     UnkStruct_020f80d0();
-    BOOL func_ov002_020f80d0(const struct Unk020f88acC *a, s32 b, s32 c, Unk020031ac *d, Unk020031ac *e, s32 *f);
+    s32 func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6);
     void func_ov002_020f8558();
     s32 func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct UnkS32x2 *a3);
 

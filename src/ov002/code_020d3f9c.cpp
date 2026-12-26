@@ -2627,11 +2627,11 @@ s32 CFieldContext::func_ov002_020da130(s32 a1) {
     return v2;
 }
 
-s32 func_ov002_020da150(Unkov002_020d94d0 *a0, s32 a1) {
+s32 CFieldContext::func_ov002_020da150(s32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_2348;
+    v1 = (s32) mUnk_2348;
     v2 = 0;
     if (v1 != 0) {
         v2 = v1 + 0x56800;
@@ -2751,8 +2751,8 @@ void CFieldContext::func_ov002_020da31c() {
     mUnk_2358 = 0;
 }
 
-s32 func_ov002_020da32c(s32 a0) {
-    CFieldContext *c = (CFieldContext *) a0;
+s32 CFieldContext::func_ov002_020da32c() {
+    CFieldContext *c = (CFieldContext *) (s32) this;
     for (s32 i = 0; i < 7; i++) {
         if ((c->mUnk_2358 & (1 << i)) == 0) {
             c->mUnk_2358 |= 1 << i;

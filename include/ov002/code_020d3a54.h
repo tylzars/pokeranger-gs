@@ -99,5 +99,4 @@ public:
 
 extern struct Unkov002_020ec7a8 data_ov002_021298b0;
 
-void func_ov002_020d3d10(s32 a0);
 void func_ov002_020d3fac(void);

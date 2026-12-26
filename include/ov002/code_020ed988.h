@@ -23,7 +23,7 @@ public:
     using CFieldActor::func_v5;
     CFieldTargetObject();
     s32 func_ov002_020ee90c();
-    void func_ov002_020ee93c(CFieldContext *a1);
+    s32 func_ov002_020ee93c(CFieldContext *a1);
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v6();

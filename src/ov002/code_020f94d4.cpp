@@ -45,8 +45,7 @@
 #include "ov002/code_020f7514.h"
 #include "ov002/code_0211e628.h"
 
-s32 func_ov002_020f94d4(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3,
-                        struct UnkS32x2 *a4, s32 a5, struct UnkS32x2 *a6) {
+s32 UnkStruct_020f8854::func_ov002_020f94d4(struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, struct UnkS32x2 *a4, s32 *a5, struct UnkS32x2 *a6) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -58,7 +57,7 @@ s32 func_ov002_020f94d4(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3
     v1 = -a4->mUnk_04;
     b12.mUnk_00 = -a4->mUnk_00;
     b12.mUnk_04 = v1;
-    if (func_ov002_020f95cc(a0, a1, &b12, a2, a3, a5, 0) != 0) {
+    if (func_ov002_020f95cc((s32) this, a1, &b12, a2, a3, (s32) a5, 0) != 0) {
         v2 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) >> 4 << 1;
         v3 = FX_SinCosTable_[v2 + 1];
         v4 = FX_SinCosTable_[v2];
@@ -123,12 +122,12 @@ s32 func_ov002_020f95cc(s32 a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2,
     return 0;
 }
 
-s32 func_ov002_020f97a4(struct Unkov002_020f97a4 *a0, s32 a1, s32 a2) {
+s32 UnkStruct_020f8854::func_ov002_020f97a4(s32 a1, s32 a2) {
     u32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_10;
-    v2 = (u32) (a0->mUnk_14 * a1 + a0->mUnk_18 * a2) % v1;
+    v1 = mUnk_10;
+    v2 = (u32) (mUnk_14 * a1 + mUnk_18 * a2) % v1;
     if (v2 < 0) {
         v2 += v1;
     }
@@ -157,8 +156,8 @@ CFieldPokemon::CFieldPokemon()
 struct Unkov002_020f99b4Z;
 struct Unkov002_020fa0f4Z;
 
-void func_ov002_020f99b4(struct Unkov002_020f99b4Z *p0) {
-    CFieldPokemon *a0 = (CFieldPokemon *) p0;
+void CFieldPokemon::func_ov002_020f99b4() {
+    CFieldPokemon *a0 = (CFieldPokemon *) this;
     UnkS32x4 *v1 __attribute__((aligned(4)));
     UnkS32x4 sp0;
 

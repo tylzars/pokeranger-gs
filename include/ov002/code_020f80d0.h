@@ -68,9 +68,6 @@ struct Unkov002_020f8854 {
     /* 38 */ s32 mUnk_38;
 };
 
-s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct UnkS32x4 *a1, s32 a2, s32 a3,
-                        struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6);
-void func_ov002_020f8558(struct Unkov002_020f83c4D **a0);
 struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1);
 struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, struct Unkov002_020f8694W *a1,
                                               struct Unkov002_020f8580B *a2, struct Unkov002_020f8580B *a3);

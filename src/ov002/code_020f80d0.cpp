@@ -11,8 +11,7 @@
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020d6408_types.h"
 
-s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct UnkS32x4 *a1, s32 a2, s32 a3,
-                        struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6) {
+s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3, struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
     s32 v3;
@@ -35,7 +34,7 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct UnkS32x4 *a1, s32
 
     v2 = a2;
     v3 = a3;
-    for (v1 = *a0; v1; v1 = v1->mUnk_00) {
+    for (v1 = *(struct Unkov002_020f83c4D **) this; v1; v1 = v1->mUnk_00) {
         s32 on = (v1->mUnk_18 & 2) != 0;
         if (on != 0) {
             s32 off = (v1->mUnk_18 & 4) != 0;
@@ -172,10 +171,10 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct 
     return hit;
 }
 
-void func_ov002_020f8558(struct Unkov002_020f83c4D **a0) {
+void UnkStruct_020f80d0::func_ov002_020f8558() {
     struct Unkov002_020f83c4D *v1;
 
-    v1 = *a0;
+    v1 = *(struct Unkov002_020f83c4D **) this;
     if (!v1) {
         return;
     }

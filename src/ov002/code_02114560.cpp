@@ -252,10 +252,10 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
                         v11->func_v10(v6->func_v11());
                     }
                     v6->func_v6();
-                    func_ov002_0210b9f4((struct Unkov002_0210b9f4Z *) v6);
+                    ((CCommuPlayer *) v6)->func_ov002_0210b9f4();
                 } else {
                     v6->func_v7();
-                    func_ov002_0210ba04((struct Unkov002_0210ba04Z *) v6);
+                    ((CCommuPlayer *) v6)->func_ov002_0210ba04();
                 }
             }
         }
@@ -539,12 +539,12 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->mUnk_8a8 = q->mUnk_124;
     q->mUnk_148.mUnk_21 = a1;
     q->func_v6();
-    func_ov002_0210b9f4((struct Unkov002_0210b9f4Z *) q);
+    ((CCommuPlayer *) q)->func_ov002_0210b9f4();
     if (a1 == g->vfunc_74()) {
         mUnk_128 = q;
         q->mUnk_7c0 = &mUnk_b0;
     } else {
-        func_ov002_0210b994((struct Unkov002_0210b994Z *) q, a1);
+        ((CCommuPlayer *) q)->func_ov002_0210b994(a1);
         ((CCommuPlayer *) q)->func_ov002_0210b9d0();
     }
 

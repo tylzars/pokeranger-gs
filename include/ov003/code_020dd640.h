@@ -54,6 +54,7 @@ struct Unkov003_020dd640E {
 
 struct Unkov003_020da348;
 
+struct Unkov003_020e433c;
 class CCapturePlayer : public CCapturePlayerData {
 public:
     void func_ov003_020de234();
@@ -64,7 +65,7 @@ public:
     void func_ov003_020df904(s32 a1);
     void func_ov003_020dfb58(s32 a1, s32 a2, s32 a3);
     void func_ov003_020e00f8(s32 a1);
-    void func_ov003_020e0990();
+    s32 func_ov003_020e0990();
     s32 func_ov003_020e0bac();
     s32 func_ov003_020e0dac();
     s32 func_ov003_020e0e54();
@@ -77,12 +78,11 @@ public:
     s32 func_ov003_020e2380();
     s32 func_ov003_020e29a8(s32 a1, s32 a2);
     void func_ov003_020e2f94(s32 a1);
-    void func_ov003_020e34f8();
+    s32 func_ov003_020e34f8();
     s32 func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2);
-    void func_ov003_020e3fb4(union Unkov003_020e3874 *a1);
+    s32 func_ov003_020e3fb4(union Unkov003_020e3874 *a1);
     s32 func_ov003_020e413c(Unkov003_020eb170B *a1);
-    void func_ov003_020e433c(union Unkov003_020e3874 *a1);
-    s32 func_ov003_020e5cec(void *a1, s32 a2);
+    s32 func_ov003_020e433c(Unkov003_020e433c *a1);
     s32 func_ov003_020e5dec();
     s32 func_ov003_020e93ac(s32 a1);
     s32 func_ov003_020e9718();

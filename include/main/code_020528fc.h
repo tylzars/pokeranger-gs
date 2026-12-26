@@ -71,6 +71,7 @@ struct Unk02052c50Z {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
+    s32 func_ov003_020e5cec(s32 a1, s32 a2);
     s32 func_02052954(struct Unk020031ac *a1);
     void func_02052988(Unk020031ac *a1);
     void func_ov003_020e53e0(struct Unk02010668 *a1);

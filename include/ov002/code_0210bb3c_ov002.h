@@ -73,8 +73,8 @@ public:
     void func_ov002_0210f8fc(s32 a1, s32 a2);
     void func_ov002_0210fa18();
     void func_ov002_021100d8(s32 a1);
-    BOOL func_ov002_0211050c(Unk020031ac a1, s32 a2, s32 a3);
-    void func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
+    s32 func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3);
+    s32 func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
     virtual ~CCommuContext();
     virtual void func_v2(struct Unk020d6408G *a1);
     virtual void func_v3();

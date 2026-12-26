@@ -521,7 +521,7 @@ extern struct Unkov003_02106360U data_ov003_0211d980;
 
 s32 func_ov003_020edb9c(...);
 
-void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
+void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_02126550 *v3;
     CCapturePokemonManage *v5;
@@ -552,8 +552,8 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
     Unk02012f04_2 sp14;
     struct Unkov003_02106360_109 sp1c;
 
-    a0->mUnk_10 = 0x14;
-    v1 = &data_ov003_02126550.mUnk_14[a0->mUnk_0c].mUnk_08[a0->mUnk_14];
+    mUnk_10 = 0x14;
+    v1 = &data_ov003_02126550.mUnk_14[mUnk_0c].mUnk_08[mUnk_14];
     sp1c.mUnk_04 = v1->mUnk_04;
     sp1c.mUnk_06 = v1->mUnk_06;
     sp1c.mUnk_08 = 0;
@@ -583,7 +583,7 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
         return;
     }
     v10 = (Unkov003_02106360T *) new CCapturePokemonNormalState;
-    func_ov003_020f3968((s32) v5, (s32) v9, (s32) a0->mUnk_18, (Unkov003_020f3968Z *) &sp1c, (FN **) v10, (s32) v4);
+    func_ov003_020f3968((s32) v5, (s32) v9, (s32) mUnk_18, (Unkov003_020f3968Z *) &sp1c, (FN **) v10, (s32) v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
     if (pos.x < 0) {
         pos.y >>= 0xc;
@@ -596,18 +596,18 @@ void func_ov003_02106360(Unkov003_02106360Z *a0, Unkov003_02106360Y *a1) {
     ((CActor *) v4)->func_v9(pos.x + 0x100000, pos.y);
     v4->mUnk_21a = 1;
     v4->mUnk_4000 = v4->mUnk_4000 | 2;
-    v26 = a0->mUnk_14 + 1;
-    a0->mUnk_14 = v26;
-    if (v26 >= a0->mUnk_18) {
-        a0->mUnk_14 = 0;
-        v27 = a0->mUnk_0c + 1;
-        a0->mUnk_0c = v27;
+    v26 = mUnk_14 + 1;
+    mUnk_14 = v26;
+    if (v26 >= mUnk_18) {
+        mUnk_14 = 0;
+        v27 = mUnk_0c + 1;
+        mUnk_0c = v27;
         if (v27 < v3->mUnk_04) {
-            a0->mUnk_18 = v3->mUnk_14[v27].mUnk_00;
-            a0->mUnk_20 = v3->mUnk_14[a0->mUnk_0c].mUnk_04;
+            mUnk_18 = v3->mUnk_14[v27].mUnk_00;
+            mUnk_20 = v3->mUnk_14[mUnk_0c].mUnk_04;
         }
     }
-    v28 = (CCaptureUpperNormalScreen *) a1->mUnk_e00;
+    v28 = (CCaptureUpperNormalScreen *) ((Unkov003_02106360Y *) a1)->mUnk_e00;
     func_ov003_020d6958(v28);
     func_ov003_020d6b74(v28);
 }

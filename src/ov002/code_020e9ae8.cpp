@@ -128,7 +128,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
     CFieldPokemon *a = (CFieldPokemon *) a2;
 
     if (mUnk_11c->mUnk_134 == 0 && mUnk_11c->mUnk_138 == 0) {
-        func_ov002_020e9fd8(mUnk_11c->func_v11());
+        func_ov002_020e9fd8((UnkS32x4 *) mUnk_11c->func_v11());
     }
     CFieldCompanionState::func_v1(a1, a2);
     if (a->func_ov002_020e9be0_inline(4)) {
@@ -227,7 +227,7 @@ struct Unkov002_020e9fd8Dir {
     Unkov002_020e9fd8Dir(s32 x, s32 y) : mUnk_00(x), mUnk_04(y) {}
 };
 
-void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct UnkS32x4 *a1) {
+void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct UnkS32x4 *a1) {
     static Unkov002_020e9fd8Dir data_ov002_021297d0[8] = {
         Unkov002_020e9fd8Dir(0x1000, 0x1000),   Unkov002_020e9fd8Dir(0, 0x1000),
         Unkov002_020e9fd8Dir(-0x1000, 0x1000),  Unkov002_020e9fd8Dir(-0x1000, 0),
@@ -244,21 +244,21 @@ void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct UnkS32x4 *a1) {
     struct UnkS32x2 sp8;
 
     v10 = 0;
-    a0->mUnk_124 = v10;
-    a0->mUnk_128 = v10;
+    mUnk_124 = v10;
+    mUnk_128 = v10;
     for (; v10 < 8; v10++) {
         v12 = data_ov002_021297d0[v10].mUnk_00;
-        v13 = a0->mUnk_138;
+        v13 = mUnk_138;
         v14 = (s32) (((s64) v12 * v13 + 0x800) >> 12);
         v15 = data_ov002_021297d0[v10].mUnk_04;
-        v16 = a0->mUnk_13c;
+        v16 = mUnk_13c;
         v17 = (s32) (((s64) v15 * v16 + 0x800) >> 12);
         sp8.mUnk_00 = a1->mUnk_00 + v14;
         sp8.mUnk_04 = a1->mUnk_04 + v17;
-        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) a1, (Unk020031ac *) &sp8, (s32) a0->mUnk_140, 0,
+        if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) a1, (Unk020031ac *) &sp8, (s32) mUnk_140, 0,
                                 (s32) 1) == 0) {
-            a0->mUnk_124 = v14;
-            a0->mUnk_128 = v17;
+            mUnk_124 = v14;
+            mUnk_128 = v17;
             return;
         }
     }

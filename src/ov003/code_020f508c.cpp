@@ -1036,15 +1036,15 @@ s32 CCapturePokemon::func_ov003_020f6994() {
     return 1;
 }
 
-void func_ov003_020f6b94(Unkov003_020f6b94 *a0, s32 a1, s32 a2) {
-    a0->mUnk_23c = a2;
+void CCapturePokemon::func_ov003_020f6b94(s32 a1, s32 a2) {
+    mUnk_23c = a2;
     if (a2 <= 0) {
-        a0->mUnk_f4 = a1;
-        a0->mUnk_238 = 0;
+        mUnk_f0.mUnk_04 = a1;
+        mUnk_238 = 0;
         return;
     }
-    a0->mUnk_234 = a1;
-    a0->mUnk_238 = (a1 - (a0->mUnk_f4 + a0->mUnk_f8)) / a2;
+    mUnk_234 = a1;
+    mUnk_238 = (a1 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08)) / a2;
 }
 
 void CCapturePokemon::func_ov003_020f6bdc(u8 a1) {
@@ -1526,8 +1526,8 @@ void CCapturePokemon::func_ov003_020f7744(s32 a1) {
 
 typedef s32 (*FN)(...);
 
-void func_ov003_020f7804(s32 a0, s32 a1) {
-    CCapturePokemon *t = (CCapturePokemon *) a0;
+void CCapturePokemon::func_ov003_020f7804(u16 a1) {
+    CCapturePokemon *t = (CCapturePokemon *) (s32) this;
     t->mUnk_242 = a1;
     t->mUnk_244 = 0;
     for (s32 i = 0; data_ov003_0211bda8[i].mUnk_00 != 0xffff; i++) {

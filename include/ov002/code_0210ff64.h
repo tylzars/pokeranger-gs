@@ -33,4 +33,3 @@ public:
     virtual s32 func_v9(CFieldContext *a1);
 };
 
-s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);

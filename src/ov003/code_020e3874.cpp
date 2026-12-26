@@ -203,7 +203,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             func_ov003_020e413c((Unkov003_020eb170B *) a2);
             break;
         case 0x8e:
-            func_ov003_020e433c(a2);
+            func_ov003_020e433c((Unkov003_020e433c *) a2);
             break;
     }
     return 0;

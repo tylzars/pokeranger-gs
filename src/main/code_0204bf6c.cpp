@@ -1,6 +1,7 @@
 #include "unk_plain_types.h"
 #include "main/code_0204b960.h"
 #include "main/code_0204d88c.h"
+#include "ov002/code_0210bb3c_ov002.h"
 
 CCommuFieldUpper::CCommuFieldUpper() : mUnk_04(0), mUnk_08(0) {}
 
@@ -85,24 +86,24 @@ struct Unk0204c16cC {
     /* 30 */ s32 (*mUnk_30)(...);
 };
 
-void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2) {
+void UnkStruct_0204c1c8::func_0204c16c(s32 a1, s32 a2) {
     struct Unk0204c16cC **v1;
     s32 v2;
     struct Unk0204c16cC **v3;
 
-    v1 = a0->mUnk_04;
+    v1 = (Unk0204c16cC **) mUnk_04;
     if (!v1) {
         return;
     }
     v2 = ((CCommuFieldUpperNormal *) v1)->func_0204df20();
-    v3 = a0->mUnk_04;
+    v3 = (Unk0204c16cC **) mUnk_04;
     ((CCommuFieldUpperNormal *) v3)->func_v12(a1 / v2, a2 / v2);
 }
 
-void func_0204c1c8(struct Unk0204c1c8 *a0) {
+void UnkStruct_0204c1c8::func_0204c1c8() {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = (s32) mUnk_04;
     if (v1 == 0) {
         return;
     }
@@ -145,10 +146,10 @@ void func_0204c234(CCommuFieldUpper *a0, s32 a1) {
     }
 }
 
-void func_0204c244(struct Unk0204c244 *a0) {
+void UnkStruct_0204c1c8::func_0204c244() {
     struct Unk01ff8050B **v1;
 
-    v1 = a0->mUnk_04;
+    v1 = (Unk01ff8050B **) mUnk_04;
     if (!v1) {
         return;
     }

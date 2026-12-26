@@ -1525,8 +1525,8 @@ struct Unk020de5fcThis {
     u8 pad574[0x238];
     struct Unk020de5fcObj *mUnk_7ac;
 };
-void func_ov002_020de5fc(s32 a0) {
-    struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
+void CFieldTargetClearState::func_ov002_020de5fc() {
+    struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) (s32) this;
     struct Unk020de5fcSub *s = &t->mUnk_350;
     struct Unk020fa76c v1 = *t->mUnk_7ac->v11();
     s32 i;

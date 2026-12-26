@@ -27,7 +27,7 @@ public:
     void func_ov002_0210b72c();
     void func_ov002_0210b764();
     void func_ov002_0210b950();
-    void func_ov002_0210b994(s32 a);
+    void func_ov002_0210b994(s32 a1);
     void func_ov002_0210b9d0();
     void func_ov002_0210b9f4();
     void func_ov002_0210ba04();
@@ -74,12 +74,7 @@ struct Unkov002_0210ba04Z {
 };
 
 void func_ov002_0210b420(struct Unkov002_0210b420 *a0);
-void func_ov002_0210b72c(struct Unkov002_02100678Y *a0);
-void func_ov002_0210b764(s32 a0);
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1);
-void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1);
-void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0);
-void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0);
 void func_ov002_0210ba14(CCommuPlayer *a0, s32 a1);
 
 struct Unkov002_0210b5bc {

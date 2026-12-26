@@ -145,19 +145,21 @@ void CFieldNpc::func_v2(s32 a1) {
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
 }
 
-void func_ov002_02106158(Unk020108b8 *a0, s32 a1, s32 a2, s16 a3, s16 a4) {
-    a0->mUnk_7fc = a1;
-    a0->mUnk_7fe = a2;
-    a0->mUnk_800 = a3;
-    a0->mUnk_802 = a4;
+void CFieldActor::func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4) {
+    Unk020108b8 *self = (Unk020108b8 *) this;
+
+    self->mUnk_7fc = a1;
+    self->mUnk_7fe = a2;
+    self->mUnk_800 = a3;
+    self->mUnk_802 = a4;
     if (a3 != 0 && a4 != 0) {
         if (a3 <= a4) {
             a3 = a4;
         }
-        a0->mUnk_804 = (Unkov002_020ea6c4 *) (a3 << 0xc);
+        self->mUnk_804 = (Unkov002_020ea6c4 *) (a3 << 0xc);
         return;
     }
-    a0->mUnk_804 = 0;
+    self->mUnk_804 = 0;
 }
 
 static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Unk020031ac &e) {
