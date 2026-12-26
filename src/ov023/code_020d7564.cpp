@@ -44,22 +44,22 @@ CWaterGauge::~CWaterGauge() {
 
 void func_ov023_020d75f0(void) {}
 
-static inline void func_ov023_020d75f4_inline(Unkov023_020d7668 *a0) {
+static inline void func_ov023_020d75f4_inline(CWaterGauge *a0) {
     a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->func_v11()->mUnk_00;
     a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->func_v11()->mUnk_04;
     a0->mUnk_28 = a0->mUnk_1c + (a0->mUnk_10->mUnk_f0.mUnk_04 + a0->mUnk_10->mUnk_f0.mUnk_08);
 }
 
-void Unkov023_020d7668::func_ov023_020d75f4(s32 a1) {
+void CWaterGauge::func_ov023_020d75f4(s32 a1) {
     func_ov023_020d75f4_inline(this);
 }
 
-void Unkov023_020d765c::func_ov023_020d765c(Unk0204f230 *a1, s32 a2) {
+void CWaterGauge::func_ov023_020d765c(CActor *a1, s32 a2) {
     mUnk_10 = a1;
     mUnk_04 = a2;
 }
 
-void Unkov023_020d7668::func_ov023_020d7668(s32 a1, s32 a2, s32 a3) {
+void CWaterGauge::func_ov023_020d7668(s32 a1, s32 a2, s32 a3) {
     mUnk_14 = a1;
     mUnk_18 = a2;
     mUnk_1c = a3;
@@ -124,7 +124,7 @@ void CWaterGauge::func_v3(IDrawableListener *a1) {
     reg_G3_END_VTXS = 0;
 }
 
-void Unkov023_020d7668::func_ov023_020d7878(s32 a1, s32 a2) {
+void CWaterGauge::func_ov023_020d7878(s32 a1, s32 a2) {
     mUnk_2c = a1;
     if (a2 > a1) {
         a2 = a1;
@@ -134,4 +134,4 @@ void Unkov023_020d7668::func_ov023_020d7878(s32 a1, s32 a2) {
     mUnk_30 = a2;
 }
 
-void func_ov023_020d7898(u8 *a0) {}
+void CWaterGauge::func_ov023_020d7898() {}

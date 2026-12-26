@@ -421,12 +421,12 @@ s32 func_ov023_020d2098(s32 *a0) {
 }
 
 s32 func_ov023_020d20b0(UnkS32x2 *a0) {
-    ((Unkov023_020d7144Z *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d71d8(a0->mUnk_00, a0->mUnk_04);
+    data_ov023_020d9470.mUnk_18.func_ov023_020d71d8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov023_020d20cc(s32 a0) {
-    ((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d7254();
+    data_ov023_020d9470.mUnk_18.func_ov023_020d7254();
     return 0;
 }
 
@@ -436,12 +436,12 @@ s32 func_ov023_020d20e4(s32 *a0) {
 }
 
 s32 func_ov023_020d20fc(void) {
-    func_ov023_020d7280((Unkov023_020d7280_2 *) ((s32) &data_ov023_020d9470.mUnk_18));
+    data_ov023_020d9470.mUnk_18.func_ov023_020d7280();
     return 0;
 }
 
 s32 func_ov023_020d2114(void) {
-    ((Unkov023_020d7254 *) &data_ov023_020d9470.mUnk_18)->func_ov023_020d72f4();
+    data_ov023_020d9470.mUnk_18.func_ov023_020d72f4();
     return 0;
 }
 
@@ -550,7 +550,7 @@ CWaterNormalState::CWaterNormalState() {}
 
 void CWaterNormalState::func_v0(CWaterContext *a1) {
     a1->mUnk_1874 = 0x7fff;
-    mUnk_04.func_ov023_020d734c((Unkov023_020d734cB *) &a1->mUnk_18);
+    mUnk_04.func_ov023_020d734c(&a1->mUnk_18);
     mUnk_28 = 0;
     mUnk_30 = 0x100;
     mUnk_34 = 0;
@@ -563,7 +563,7 @@ void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
     if (func_ov023_020d2464((Unkov023_020d2464Y *) a1) != 0) {
         return;
     }
-    mUnk_04.func_v0((Unkov023_020d7374B *) a1);
+    mUnk_04.func_v0(a1);
     a1->mUnk_1878.func_ov023_020d7fc8();
 }
 

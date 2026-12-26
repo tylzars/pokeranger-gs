@@ -7,18 +7,10 @@
 
 class IDrawableListener;
 struct Unkov023_020d7a78X;
-struct Unkov023_020d7280_2;
 struct Unk01ff8050B;
 struct Unk0204f230;
 struct Unk020a1e78;
 class CWaterPlayerControl;
-struct Unkov023_020d69ec;
-struct Unkov023_020d7144Z;
-struct Unkov023_020d7254;
-struct Unkov023_020d734cB;
-struct Unkov023_020d7374B;
-struct Unkov023_020d765c;
-struct Unkov023_020d7668;
 
 class CWaterGauge : public CDrawable {
 public:
@@ -26,9 +18,14 @@ public:
     virtual ~CWaterGauge();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov023_020d75f4(s32 a1);
+    void func_ov023_020d765c(class CActor *a1, s32 a2);
+    void func_ov023_020d7668(s32 a1, s32 a2, s32 a3);
+    void func_ov023_020d7878(s32 a1, s32 a2);
+    void func_ov023_020d7898();
 
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ CActor *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -44,12 +41,12 @@ public:
 class CWaterPlayerControl {
 public:
     CWaterPlayerControl() : mUnk_04(0), mUnk_20(0) {}
-    void func_ov023_020d734c(struct Unkov023_020d734cB *a1);
-    virtual void func_v0(struct Unkov023_020d7374B *a1);
-    s32 func_ov023_020d74a4(struct Unkov023_020d7374B *a1);
+    void func_ov023_020d734c(class CWaterPlayer *a1);
+    virtual void func_v0(class CWaterContext *a1);
+    s32 func_ov023_020d74a4(class CWaterContext *a1);
     s32 func_ov023_020d7408();
 
-    /* 04 */ struct Unkov023_020d69ec *mUnk_04;
+    /* 04 */ class CWaterPlayer *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x8];
@@ -83,6 +80,11 @@ public:
     void func_ov023_020d6eec(s32 a1, s32 a2);
     void func_ov023_020d7030();
     void func_ov023_020d7144(s32 a1);
+    void func_ov023_020d69ec(struct UnkS32x2 *a1);
+    void func_ov023_020d71d8(s32 a1, s32 a2);
+    void func_ov023_020d7254();
+    void func_ov023_020d7280();
+    void func_ov023_020d72f4();
 
     /* 33c */ s32 mUnk_33c;
     /* 340 */ CActorIcon mUnk_340;
@@ -103,64 +105,5 @@ public:
     /* 950 */ s32 mUnk_950;
 };
 
-struct Unkov023_020d69ec {
-    void func_ov023_020d69ec(struct UnkS32x2 *a1);
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 pad_04[43];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[4];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[67];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 pad_1dc[5];
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 pad_1f4[329];
-    /* 718 */ s32 mUnk_718;
-    /* 71c */ s32 pad_71c[1];
-    /* 720 */ s32 mUnk_720;
-    /* 724 */ s32 pad_724[5];
-    /* 738 */ s32 mUnk_738;
-};
-
-struct Unkov023_020d734cB {
-    /* 000 */ u8 pad_00[0x1f0];
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ u8 pad_1f4[0x148];
-    /* 33c */ s32 mUnk_33c;
-};
-
-struct Unkov023_020d7374B {
-    /* 000 */ u8 pad_00[0x354];
-    /* 354 */ s32 mUnk_354;
-};
-
-struct Unkov023_020d765c {
-    void func_ov023_020d765c(struct Unk0204f230 *a1, s32 a2);
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unk0204f230 *mUnk_10;
-};
-
-struct Unkov023_020d7668 {
-    void func_ov023_020d75f4(s32 a1);
-    void func_ov023_020d7668(s32 a1, s32 a2, s32 a3);
-    void func_ov023_020d7878(s32 a1, s32 a2);
-
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ CActor *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-};
-
-void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0);
 void func_ov023_020d75f0(void);
-void func_ov023_020d7898(u8 *a0);
 void func_ov023_020d7a78(struct Unkov023_020d7a78X *a0, s32 a1);

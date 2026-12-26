@@ -102,29 +102,29 @@ struct Unkov023_020d8124_2 {
     /* 148 */ struct Unkov023_020d8124B_2 mUnk_148;
 };
 
-void CWaterPlayerControl::func_ov023_020d734c(Unkov023_020d734cB *a1) {
-    mUnk_04 = (Unkov023_020d69ec *) a1;
+void CWaterPlayerControl::func_ov023_020d734c(CWaterPlayer *a1) {
+    mUnk_04 = a1;
     a1->mUnk_1f0 = 0x1ccc;
-    ((Unkov023_020d734cB *) mUnk_04)->mUnk_33c = 0;
+    mUnk_04->mUnk_33c = 0;
     mUnk_1c = 0xff000;
 }
 
-void CWaterPlayerControl::func_v0(Unkov023_020d7374B *a1) {
-    struct Unkov023_020d69ec *v1;
+void CWaterPlayerControl::func_v0(CWaterContext *a1) {
+    CWaterPlayer *v1;
     struct UnkS32x2 *v2;
     s32 v3;
-    struct Unkov023_020d69ec *v4;
+    CWaterPlayer *v4;
     s32 v5;
     struct UnkS32x2 b0;
 
     v1 = mUnk_04;
-    v2 = (UnkS32x2 *) v1->mUnk_00->mUnk_2c(v1);
+    v2 = (UnkS32x2 *) v1->func_v11();
     v3 = v2->mUnk_00;
     b0.mUnk_04 = v2->mUnk_04;
     b0.mUnk_00 = v3;
     v4 = mUnk_04;
     v4->mUnk_1d8 = v4->mUnk_1d8 & ~0x20000000;
-    v5 = a1->mUnk_354;
+    v5 = a1->mUnk_18.mUnk_33c;
     if (v5 != 0 && v5 != 3) {
         return;
     }
@@ -140,7 +140,7 @@ s32 CWaterPlayerControl::func_ov023_020d7408() {
     CTouchPanel *v1 __attribute__((aligned(4))) = gGameData.func_02001d9c();
     s32 moved = 0;
     if (v1->mUnk_0d != 0) {
-        Unk020031ac pos = *((CActor *) mUnk_04)->func_v11();
+        Unk020031ac pos = *mUnk_04->func_v11();
         s32 dx = (v1->mUnk_06 << 0xc) - pos.mUnk_00;
         s32 dy = pos.mUnk_04 - pos.mUnk_04;
         s32 dist = dx < 0 ? -dx : dx;
@@ -157,9 +157,9 @@ s32 CWaterPlayerControl::func_ov023_020d7408() {
     return moved;
 }
 
-s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
+s32 CWaterPlayerControl::func_ov023_020d74a4(CWaterContext *a1) {
     s32 v5;
-    struct Unkov023_020d69ec *v4;
+    CWaterPlayer *v4;
     s32 v3;
     s32 v2;
     CTouchPanel *v1;
