@@ -442,7 +442,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
             e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094(a1, 1), -4);
         }
         func_0200edb8(d, (struct Unk0200bb78 **) e);
-        GetUnpackedPaletteData((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &f);
+        GetUnpackedPaletteData(e, (NNSG2dPaletteData **) &f);
         DC_StoreRange(f->mUnk_0c, f->mUnk_08);
         mUnk_18.mUnk_04 = e;
         func_020102c8((struct UnkS32x2 **) &mUnk_18, f);
@@ -471,7 +471,7 @@ s32 Unk02010668::func_0200ee10(struct Unk02003040B **a1, s32 a2, s32 a3, s32 a4,
                     e = (NNSG2dBinaryFileHeader *) func_020010ec(func_02003094(a1, i), -4);
                 }
                 func_0200edb8(k, (struct Unk0200bb78 **) e);
-                UnpackBgCharsFile((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &m);
+                UnpackBgCharsFile(e, (NNSG2dCharacterData **) &m);
                 mUnk_20[g].mUnk_04 = e;
                 func_0201027c(&mUnk_20[g].mUnk_00, m, 0);
                 if ((a4 & 1) && !(a4 & 8)) {

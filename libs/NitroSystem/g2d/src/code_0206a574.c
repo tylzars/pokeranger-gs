@@ -34,16 +34,16 @@ void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
     NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
     v1 = NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
     v2 = a0->mPCellDataBank;
-    a0->mPCurrentCell = NNS_G2dGetCellDataByIdx(v2, v1->mUnk_00.mIndex);
+    a0->mPCurrentCell = NNS_G2dGetCellDataByIdx(v2, v1->mSrt.mIndex);
     v3 = a0->mAnimCtrl.mPAnimSequence->mAnimType & 0xff;
     NNSi_G2dSrtcInitControl(&a0->mSrtCtrl, 1);
     if (v3 != 0) {
         if (v3 == 2) {
-            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mUnk_00_t.mUnk_04, v1->mUnk_00_t.mUnk_06);
+            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mTrans.mPx, v1->mTrans.mPy);
         } else {
-            NNSi_G2dSrtcSetSRTScale(&a0->mSrtCtrl, v1->mUnk_00.mSx, v1->mUnk_00.mSy);
-            NNSi_G2dSrtcSetSRTRotZ(&a0->mSrtCtrl, v1->mUnk_00.mRotZ);
-            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mUnk_00.mPx, v1->mUnk_00.mPy);
+            NNSi_G2dSrtcSetSRTScale(&a0->mSrtCtrl, v1->mSrt.mSx, v1->mSrt.mSy);
+            NNSi_G2dSrtcSetSRTRotZ(&a0->mSrtCtrl, v1->mSrt.mRotZ);
+            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mSrt.mPx, v1->mSrt.mPy);
         }
     }
     v4 = v2->mPVramTransferData;
@@ -55,7 +55,7 @@ void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
     if (v5 == 0) {
         return;
     }
-    v7 = v4->mPCellTransferDataArray + v1->mUnk_00.mIndex;
+    v7 = v4->mPCellTransferDataArray + v1->mSrt.mIndex;
     NNS_G2dSetCellTransferStateRequested(a0->mCellTransferStateHandle, v7->mSrcDataOffset, v7->mSzByte);
 }
 
@@ -84,28 +84,7 @@ void NNS_G2dTickCellAnimation(struct NNSG2dCellAnimation *cellAnim, s32 frames) 
 const u16 data_0209c9c0[3][4] = {{8, 16, 32, 64}, {8, 8, 16, 32}, {16, 32, 32, 64}};
 const u16 data_0209c9d8[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
 
-struct Unk0206a700Y {
-    /* 00 */ u16 mAttrs[3];
-    /* 06 */ u8 pad_06[0x2];
-};
-
-struct Unk0206a700X {
-    /* 00 */ u16 mAttr0;
-    /* 02 */ u16 mAttr1;
-    /* 04 */ u16 mAttr2;
-};
-
-struct Unk0206a700W {
-    /* 00 */ u16 mNumOAMAttrs;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk0206a700X *mPOamAttrArray;
-};
-
-struct Unk0206a700V {
-    /* 00 */ s32 mElements[4];
-};
-
-static inline void MulMtx22(const struct Unk0206a700V *mtx, const s32 *pSrc, s32 *pDst) {
+static inline void MulMtx22(const MtxFx22 *mtx, const s32 *pSrc, s32 *pDst) {
     s32 buffer[2];
     s32 *result;
 
@@ -113,16 +92,16 @@ static inline void MulMtx22(const struct Unk0206a700V *mtx, const s32 *pSrc, s32
     if (pSrc == pDst) {
         result = buffer;
     }
-    result[0] = ((s64) mtx->mElements[2] * pSrc[1] + 0x1000 + (s64) mtx->mElements[0] * pSrc[0]) >> 12;
-    result[1] = ((s64) mtx->mElements[3] * pSrc[1] + 0x1000 + (s64) mtx->mElements[1] * pSrc[0]) >> 12;
+    result[0] = ((s64) mtx->_[2] * pSrc[1] + 0x1000 + (s64) mtx->_[0] * pSrc[0]) >> 12;
+    result[1] = ((s64) mtx->_[3] * pSrc[1] + 0x1000 + (s64) mtx->_[1] * pSrc[0]) >> 12;
     if (result == buffer) {
         pDst[0] = buffer[0];
         pDst[1] = buffer[1];
     }
 }
 
-u16 func_0206a700(struct Unk0206a700Y *pDstOams, u16 numDstOam, const struct Unk0206a700W *pCell,
-                  const struct Unk0206a700V *pMtxSR, const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
+u16 func_0206a700(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell,
+                  const MtxFx22 *pMtxSR, const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine) {
     u32 effect;
     u16 oamIndex;
     u16 numAttrs;
@@ -133,8 +112,8 @@ u16 func_0206a700(struct Unk0206a700Y *pDstOams, u16 numDstOam, const struct Unk
     s32 sizeBits;
     s32 shape;
     s32 size;
-    struct Unk0206a700Y *dstOam;
-    const struct Unk0206a700X *pSrcOam;
+    GXOamAttr *dstOam;
+    const NNSG2dCellOAMAttrData *pSrcOam;
     s16 posX;
     s16 posY;
     s32 halfWidth;
@@ -190,9 +169,9 @@ u16 func_0206a700(struct Unk0206a700Y *pDstOams, u16 numDstOam, const struct Unk
                 halfWidth = data_0209c9d8[shape][size] >> 1;
                 halfHeight = data_0209c9c0[shape][size] >> 1;
                 oamOffset[0] +=
-                    pMtxSR->mElements[0] * halfWidth + (s32) - (halfWidth << 12) + pMtxSR->mElements[2] * halfHeight;
+                    pMtxSR->_[0] * halfWidth + (s32) - (halfWidth << 12) + pMtxSR->_[2] * halfHeight;
                 oamOffset[1] +=
-                    pMtxSR->mElements[1] * halfWidth + (s32) - (halfHeight << 12) + pMtxSR->mElements[3] * halfHeight;
+                    pMtxSR->_[1] * halfWidth + (s32) - (halfHeight << 12) + pMtxSR->_[3] * halfHeight;
                 if (shouldAdjust != 0) {
                     oamOffset[0] -= halfWidth << 12;
                     oamOffset[1] -= halfHeight << 12;

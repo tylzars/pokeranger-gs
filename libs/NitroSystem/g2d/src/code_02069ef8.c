@@ -1,11 +1,12 @@
 #include "code_02069ef8.h"
+#include "code_02069f6c.h"
 #include "types.h"
 #include "code_0206a11c.h"
 #include "code_02069f08.h"
 #include "screen_data_unpack.h"
 
-void RelocateExtendedCellBlock(s32 a0) {
-    RelocateOffsetTable(a0 + 8);
+void RelocateExtendedCellBlock(struct Unk02069f6cB *a0) {
+    RelocateOffsetTable(&a0->mUnk_08);
 }
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);

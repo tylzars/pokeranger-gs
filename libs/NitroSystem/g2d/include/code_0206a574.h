@@ -16,16 +16,17 @@ struct NNSG2dCellAnimation {
     /* 3c */ NNSG2dSRTControl mSrtCtrl;
 };
 
-struct Unk0206a574B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-};
+// Frame of an animation that only moves: index and translation.
+typedef struct NNSG2dAnimDataT {
+    /* 0 */ u16 mIndex;
+    /* 2 */ u16 mPad;
+    /* 4 */ s16 mPx;
+    /* 6 */ s16 mPy;
+} NNSG2dAnimDataT;
 
 union Unk0206a574C {
-    NNSG2dAnimDataSRT mUnk_00;
-    struct Unk0206a574B mUnk_00_t;
+    NNSG2dAnimDataSRT mSrt;
+    NNSG2dAnimDataT mTrans;
 };
 
 static inline BOOL ApplyCurrentAnimResult__inline(const struct NNSG2dCellAnimation *a0) {

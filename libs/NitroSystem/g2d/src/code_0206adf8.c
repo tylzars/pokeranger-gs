@@ -8,25 +8,21 @@
 #include "code_02079c48.h"
 #include "code_0206abf8.h"
 
-struct Unk0209ca40 {
-    /* 00 */ s32 mShape[4];
-};
-
-const struct Unk0209ca20 gObjSizes[4][4] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
+const u8 gObjSizes[4][4][2] = {{{0, 0}, {1, 0}, {2, 0}, {2, 0}},
                                             {{0, 1}, {1, 1}, {2, 1}, {2, 1}},
                                             {{0, 2}, {1, 2}, {2, 2}, {3, 2}},
                                             {{0, 2}, {1, 2}, {2, 3}, {3, 3}}};
 
-const struct Unk0209ca40 gObjShapes[4] = {{{0, 0x4000, 0x40004000, 0}},
-                                          {{0x8000, 0x40000000, -2147467264, 0}},
-                                          {{0x40008000, -2147450880, -2147483648, -1073725440}},
-                                          {{0, 0, -1073709056, -1073741824}}};
+const u32 gObjShapes[4][4] = {{0, 0x4000, 0x40004000, 0},
+                              {0x8000, 0x40000000, 0x80004000, 0},
+                              {0x40008000, 0x80008000, 0x80000000, 0xc0004000},
+                              {0, 0, 0xc0008000, 0xc0000000}};
 
 s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v3;
     s32 h;
     u32 v4;
-    const struct Unk0209ca20 *p;
+    const u8 *p;
     u32 v2;
     u32 v1;
     s32 w;
@@ -81,14 +77,14 @@ s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         } else {
             w = 31 - GetCharIndex1D_inline(a3);
         }
-        p = &gObjSizes[w][h];
-        a4 = w = p->mWidthShift;
-        a5 = h = p->mHeightShift;
+        p = gObjSizes[w][h];
+        a4 = w = p[0];
+        a5 = h = p[1];
     }
 }
 
-s32 OBJSizeToShape(const struct Unk0209ca20 *pSize) {
-    return gObjShapes[pSize->mHeightShift].mShape[pSize->mWidthShift];
+s32 OBJSizeToShape(const u8 *pSize) {
+    return gObjShapes[pSize[1]][pSize[0]];
 }
 
 s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
@@ -689,7 +685,7 @@ s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 
 extern const struct CharCanvasVtable data_0209ca08;
 extern const struct CharCanvasVtable data_0209ca14;
 
-extern const struct Unk0209ca20 gObjSizes[4][4];
+extern const u8 gObjSizes[4][4][2];
 
 const struct CharCanvasVtable data_0209ca08 = {DrawGlyphLine, ClearContinuous, ClearAreaLine};
 
@@ -705,7 +701,7 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
 
 void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     union Unk0206af0cB v1;
-    const struct Unk0209ca20 *v2;
+    const u8 *v2;
     s32 v3;
     s32 v4;
 
@@ -719,8 +715,8 @@ void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a
     } else {
         v3 = 31 - GetCharIndex1D_inline(a3);
     }
-    v2 = &gObjSizes[v3][v4];
-    v1.mUnk_00_bits.mUnk_00 = v2->mWidthShift;
-    v1.mUnk_00_bits.mUnk_01 = v2->mHeightShift;
+    v2 = gObjSizes[v3][v4];
+    v1.mUnk_00_bits.mUnk_00 = v2[0];
+    v1.mUnk_00_bits.mUnk_01 = v2[1];
     InitCharCanvas(a0, a1, a2, a3, a4, &data_0209ca14, v1.mUnk_00);
 }

@@ -15,11 +15,11 @@
 
 struct OamEntry;
 
-extern const struct Unk0209ca20 gObjSizes[4][4];
+extern const u8 gObjSizes[4][4][2];
 
 s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     OamEntry *v1;
-    const struct Unk0209ca20 *v2;
+    const u8 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -51,9 +51,9 @@ s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
     } else {
         v3 = 31 - GetCharIndex1D_inline(a2);
     }
-    v2 = &gObjSizes[v3][v4];
-    v5 = v2->mWidthShift;
-    v6 = v2->mHeightShift;
+    v2 = gObjSizes[v3][v4];
+    v5 = v2[0];
+    v6 = v2[1];
     v7 = a1 & (-1 << v5);
     v8 = a2 & (-1 << v6);
     if (a5 == 0) {
