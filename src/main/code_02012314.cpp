@@ -317,7 +317,7 @@ void CActorManage::func_v3(s32 a1) {
 
     func_02012868();
     if (a1 != 0) {
-        mUnk_08 = (s32 *) AllocArray(a1 << 2);
+        mUnk_08 = (CActor **) AllocArray(a1 << 2);
         MI_CpuFill8(mUnk_08, 0, a1 * sizeof(*mUnk_08));
         v1 = (u32) (a1 + 31) >> 5;
         mUnk_04 = a1;
@@ -338,7 +338,7 @@ s32 CActorManage::func_02012868() {
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (CActor **) mUnk_08;
+            v2 = mUnk_08;
             if ((mUnk_10[v1 >> 5] & (1 << (v1 & 0x1f))) != 0) {
                 v2[v1] = 0;
             } else {
@@ -349,7 +349,7 @@ s32 CActorManage::func_02012868() {
                 }
             }
         }
-        v4 = (CActor **) mUnk_08;
+        v4 = mUnk_08;
         if (v4) {
             FreeArray(v4);
             mUnk_08 = 0;
@@ -368,7 +368,7 @@ s32 CActorManage::func_02012868() {
 
 CActor *CActorManage::func_02012934(CActor *a1, s32 a2) {
     CActor *r;
-    CActor **v1 = (CActor **) mUnk_08;
+    CActor **v1 = mUnk_08;
     r = 0;
     if (!v1) {
         return r;
@@ -387,7 +387,7 @@ CActor *CActorManage::func_02012934(CActor *a1, s32 a2) {
             } else {
                 mUnk_10[i >> 5] |= 1 << (i & 0x1f);
             }
-            r = (CActor *) mUnk_08[i];
+            r = mUnk_08[i];
             mUnk_0c = mUnk_0c + 1;
             break;
         }
@@ -404,11 +404,11 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
         return;
     }
     for (i = 0; (u32) i < mUnk_04; i++) {
-        v1 = (CActor *) mUnk_08[i];
+        v1 = mUnk_08[i];
         if (v1 && v1 == (CActor *) a1) {
             v2 = i >> 5;
             if ((mUnk_10[v2] & (1 << (i & 0x1f))) != 0) {
-                ((CActor *) mUnk_08[i])->func_v4();
+                (mUnk_08[i])->func_v4();
                 mUnk_08[i] = 0;
                 mUnk_10[v2] &= ~(1 << (i & 0x1f));
             } else if (v1) {
@@ -434,19 +434,19 @@ void func_02012ae0(CActorManage *a0) {
         v2 = v1 >> 5;
         v3 = v1 & 0x1f;
         if ((a0->mUnk_10[v2] & (1 << v3)) != 0) {
-            ((CActor *) a0->mUnk_08[v1])->func_v4();
+            (a0->mUnk_08[v1])->func_v4();
             a0->mUnk_08[v1] = 0;
             a0->mUnk_10[v2] = a0->mUnk_10[v2] & ~(1 << v3);
         } else if (a0->mUnk_08[v1]) {
-            delete (CActor *) a0->mUnk_08[v1];
+            delete a0->mUnk_08[v1];
             a0->mUnk_08[v1] = 0;
         }
     }
     a0->mUnk_0c = 0;
 }
 
-s32 CActorManage::func_v8() {
-    return (s32) new CActor;
+CActor *CActorManage::func_v8() {
+    return new CActor;
 }
 
 void CActorManage::func_v6(s32 a1) {
@@ -457,7 +457,7 @@ void CActorManage::func_v6(s32 a1) {
         return;
     }
     for (i = 0; i < mUnk_04; i++) {
-        v1 = (CActor *) mUnk_08[i];
+        v1 = mUnk_08[i];
         if (v1 && v1->mUnk_04_0) {
             v1->func_v2(a1);
         }
@@ -472,7 +472,7 @@ void CActorManage::func_v3() {
         return;
     }
     for (i = 0; i < mUnk_04; i++) {
-        v1 = (CActor *) mUnk_08[i];
+        v1 = mUnk_08[i];
         if (v1 && v1->mUnk_04_0) {
             v1->func_v3();
         }
@@ -491,7 +491,7 @@ CActor *CActorManage::func_02012de8(s32 a1) {
     for (v3 = 0; v3 < mUnk_04; v3++) {
         if (mUnk_08[a1] != 0) {
             if (v2 == a1) {
-                return (CActor *) mUnk_08[a1];
+                return mUnk_08[a1];
             }
             v2++;
         }
@@ -504,7 +504,7 @@ CActor *CActorManage::func_02012e2c(s32 a1) {
     CActor *v4;
 
     for (v2 = 0; v2 < mUnk_04; v2++) {
-        v4 = (CActor *) mUnk_08[v2];
+        v4 = mUnk_08[v2];
         if (v4 && a1 == v4->mUnk_08) {
             return v4;
         }
@@ -558,9 +558,9 @@ struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, CActorManage *a1) 
     return a0;
 }
 
-s32 func_02012f54(struct Unk02012f04_2 *a0) {
+CActor *func_02012f54(struct Unk02012f04_2 *a0) {
     s32 v1 = a0->mUnk_04;
-    s32 v2 = 0;
+    CActor *v2 = 0;
 
     if (v1 >= 0) {
         u32 v3 = v1 + 1;

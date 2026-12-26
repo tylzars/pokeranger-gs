@@ -11,7 +11,6 @@
 #include "main/code_0200ab40.h"
 
 struct Unkov003_0210919cX;
-struct Unkov003_020d2284;
 class CSkyMenuState;
 class CSkyCaptureAddBrowserState;
 class CStaffrollContext;

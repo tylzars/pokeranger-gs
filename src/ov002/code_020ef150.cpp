@@ -40,7 +40,7 @@ void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B
         Unk02012f04_2 sp18;
         func_02012f04(&sp18, ctx->mUnk_1f40);
         while (func_ov002_020ef150_valid(&sp18)) {
-            CActor *v5 = (CActor *) func_02012f54(&sp18);
+            CActor *v5 = func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
                 v2 = 1;
                 break;

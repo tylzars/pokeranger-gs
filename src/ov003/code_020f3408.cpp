@@ -121,7 +121,7 @@ void CCapturePokemonManage::func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2) 
     func_ov003_020f2690((Unkov003_020f2690Y *) v2, v1, a2, (Unkov003_020f2690X *) (&a1->mUnk_04));
 }
 
-s32 CCapturePokemonManage::func_v8() {
+CActor *CCapturePokemonManage::func_v8() {
     void *v1;
 
     v1 = operator new(0x3ff8);
@@ -168,10 +168,10 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_020f
     v7->func_v26();
     v7->mUnk_1e6 = a1->mUnk_04;
     v7->mUnk_08 = a1->mUnk_00;
-    func_ov003_020f0fa4((Unkov003_020f0fa4Z_2 *) v7, a1->mUnk_04);
+    func_ov003_020f0fa4((struct Unkov003_020f0b38 *) v7, a1->mUnk_04);
     func_ov003_020f125c((Unkov003_020f125cY *) v7);
     a2->func_v0();
-    func_ov003_020f158c((Unkov003_020f158cZ *) v7, a2);
+    func_ov003_020f158c((struct Unkov003_020f0b38 *) v7, a2);
     v7->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
     v7->func_02010968(0x6000);
     v7->mUnk_1ea = a1->mUnk_06;

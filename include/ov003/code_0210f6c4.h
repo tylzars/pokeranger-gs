@@ -13,8 +13,6 @@ void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a
 struct Unkov003_021105c4Z;
 struct Unk020c15a8_4;
 struct Unkov003_02111e08B;
-struct Unkov003_0210a16c_4;
-struct Unkov003_0211019cY;
 class CSkyEnemyObject;
 
 void func_ov003_0210fb5c(struct Unk020c15a8_4 *a0);

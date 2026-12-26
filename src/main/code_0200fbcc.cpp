@@ -128,7 +128,7 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
     return a3;
 }
 
-struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58 *a0, struct Unk0200fe58Y *a1) {
+struct Unk0200fe58C *func_0200fe58(struct Unk02010668 *a0, struct Unk0200fe58Y *a1) {
     return (struct Unk0200fe58C *) (a1->mUnk_08 * 0x14 + a0->mUnk_24);
 }
 
@@ -500,7 +500,7 @@ void CActor::func_02010668(void *p1, s32 a2) {
     CDrawImp *v1;
     Unk02010668 *v2;
 
-    mUnk_1c = (s32 *) a1;
+    mUnk_1c = (Unk02010668 *) a1;
     v1 = &mUnk_148;
     if (a1 && (a1 = a1->mUnk_2c)) {
         v1->func_02011414((struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);

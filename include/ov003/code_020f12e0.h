@@ -20,7 +20,6 @@ struct Unkov003_020f0fa4Z;
 struct Unkov003_020f0b38C;
 struct Unkov003_020f0b38F;
 struct Unkov003_020f147c;
-struct Unkov003_020f158cZ;
 struct Unkov003_0211e4dc;
 
 struct Unkov003_020f0b38F {
@@ -62,7 +61,8 @@ struct Unkov003_020f0b38 {
     /* 0240 */ u8 mUnk_240;
     /* 0241 */ u8 pad_241[0x7];
     /* 0248 */ struct Unkov003_020f0b38C *mUnk_248;
-    /* 024c */ u8 pad_24c[0x4bc];
+    /* 024c */ s32 mUnk_24c;
+    /* 0250 */ u8 pad_250[0x4b8];
     /* 0708 */ u16 mUnk_708;
     /* 070a */ u16 mUnk_70a;
     /* 070c */ u16 mUnk_70c;
@@ -73,7 +73,8 @@ struct Unkov003_020f0b38 {
     /* 0712 */ u8 mUnk_712;
     /* 0713 */ u8 mUnk_713;
     /* 0714 */ u16 mUnk_714;
-    /* 0716 */ u8 pad_716[0xa];
+    /* 0716 */ u8 pad_716[0x6];
+    /* 071c */ class CCapturePokemonState *mUnk_71c;
     /* 0720 */ struct UnkStruct_020edb9cB mUnk_720;
     /* 2c38 */ u8 pad_2c38[0x4];
     /* 2c3c */ struct Unk01ff8050B *mUnk_2c3c;
@@ -86,7 +87,8 @@ struct Unkov003_020f0b38 {
     /* 351c */ struct Unkov003_020f0b38F mUnk_351c;
     /* 354c */ u8 pad_354c[0x150];
     /* 369c */ u16 mUnk_369c;
-    /* 369e */ u8 pad_369e[0x2];
+    /* 369e */ u8 pad_369e[0x1];
+    /* 369f */ u8 mUnk_369f;
     /* 36a0 */ struct Unk0204f71c mUnk_36a0;
     /* 3878 */ u8 pad_3878[0x200];
     /* 3a78 */ struct Unk01ff8050B *mUnk_3a78;
@@ -105,25 +107,11 @@ struct Unkov003_020f0b38C {
     /* 49 */ s8 mUnk_49;
 };
 
-struct Unkov003_020f158cZ {
-    /* 000 */ s32 pad_00[455];
-    /* 71c */ class CCapturePokemonState *mUnk_71c;
-};
-
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
-void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemonState *a1);
+void func_ov003_020f158c(struct Unkov003_020f0b38 *a0, CCapturePokemonState *a1);
 void func_ov003_020f1720(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 
 struct Unkov003_020feb94B;
-
-struct Unkov003_0211e22c {
-    /* 00 */ struct Unkov003_020feb94B *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 mUnk_1e;
-};

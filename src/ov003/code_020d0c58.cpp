@@ -241,7 +241,7 @@ void CCaptureCommandManage::func_v2(void *a1, s32 a2) {
     s32 v3;
     s32 v4;
     Unkov003_020d11d4C *v8;
-    struct Unkov003_020e45d8 *v9;
+    BOOL v9;
 
     if (v1->mUnk_01 < 0x80) {
         v2 = &mUnk_38[v1->mUnk_00];

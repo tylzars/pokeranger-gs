@@ -294,48 +294,44 @@ void CFieldTargetObjectSwitchOnce::func_v2(s32 a1) {
 }
 
 s32 CFieldTargetObjectSwitchOnce::func_v30(s32 a1) {
-    struct Unkov002_020eef88Z *a0 = (struct Unkov002_020eef88Z *) this;
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
-        if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-            a0->mUnk_830 = a0->mUnk_830 & ~2;
+    if (((CFieldTargetObject *) this)->CFieldTargetObject::func_v30(a1) != 0) {
+        if (mUnk_04_0) {
+            mUnk_830 = mUnk_830 & ~2;
         }
-        a0->mUnk_874 = a0->mUnk_874 & ~1;
+        mUnk_874_0 = 0;
         return 1;
     }
     return 0;
 }
 
 s32 CFieldTargetObjectSwitchOnce::func_v33(s32 a1) {
-    struct Unkov002_020eefd0Z *a0 = (struct Unkov002_020eefd0Z *) this;
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v33(0x1e8) != 0) {
-        if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-            a0->mUnk_830 = a0->mUnk_830 | 2;
+    if (((CFieldTargetObject *) this)->CFieldTargetObject::func_v33(0x1e8) != 0) {
+        if (mUnk_04_0) {
+            mUnk_830 = mUnk_830 | 2;
         }
-        a0->mUnk_874 = (a0->mUnk_874 & ~1) | 1;
+        mUnk_874_0 = 1;
         return 1;
     }
     return 0;
 }
 
 s32 CFieldTargetObjectSwitchOnce::func_v34(s32 a1) {
-    struct Unkov002_020ef020Z *a0 = (struct Unkov002_020ef020Z *) this;
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v34(-1) != 0) {
-        if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-            a0->mUnk_830 = a0->mUnk_830 | 2;
+    if (((CFieldTargetObject *) this)->CFieldTargetObject::func_v34(-1) != 0) {
+        if (mUnk_04_0) {
+            mUnk_830 = mUnk_830 | 2;
         }
-        a0->mUnk_874 = (a0->mUnk_874 & ~1) | 1;
+        mUnk_874_0 = 1;
         return 1;
     }
     return 0;
 }
 
 s32 CFieldTargetObjectSwitchOnce::func_v35(s32 a1) {
-    struct Unkov002_020ef070Z *a0 = (struct Unkov002_020ef070Z *) this;
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v35(-1) != 0) {
-        if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-            a0->mUnk_830 = a0->mUnk_830 | 2;
+    if (((CFieldTargetObject *) this)->CFieldTargetObject::func_v35(-1) != 0) {
+        if (mUnk_04_0) {
+            mUnk_830 = mUnk_830 | 2;
         }
-        a0->mUnk_874 = (a0->mUnk_874 & ~1) | 1;
+        mUnk_874_0 = 1;
         return 1;
     }
     return 0;

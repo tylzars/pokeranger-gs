@@ -30,6 +30,7 @@
 #include "main/code_02003060.h"
 #include "ov003/code_020f88bc.h"
 #include "main/code_02010000.h"
+#include "ov003/code_020d9970.h"
 
 CCaptureActor::CCaptureActor() {
     mUnk_1e0 = 1;
@@ -127,24 +128,12 @@ s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     return func_02003ca0((Unk02003ca0_2 *) p1, (s32) p2, (s32) a3, (Unk02003a90B *) &sp0);
 }
 
-struct Unkov003_020f8dd4 {
-    /* 000 */ struct Unkov003_020f8dd4B *mUnk_00;
-    /* 004 */ u8 pad_04[0xf0];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0xd8];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_020f8dd4B;
-
-void func_ov003_020f8dd4(Unkov003_020f8dd4 *a0, s32 a1, s32 a2) {
-    Unk020031ac *v1 = ((CActor *) a0)->func_v11();
-    a0->mUnk_1d4 = v1->mUnk_00;
-    a0->mUnk_1d8 = v1->mUnk_04;
-    a0->mUnk_1d4 = a0->mUnk_1d4 + a1;
-    a0->mUnk_1d8 = a0->mUnk_1d8 + (a2 - (a0->mUnk_f4 + a0->mUnk_f8));
+void CCapturePichuSupport::func_ov003_020f8dd4(s32 a1, s32 a2) {
+    Unk020031ac *v1 = ((CActor *) this)->func_v11();
+    mUnk_1d4 = v1->mUnk_00;
+    mUnk_1d8 = v1->mUnk_04;
+    mUnk_1d4 = mUnk_1d4 + a1;
+    mUnk_1d8 = mUnk_1d8 + (a2 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
 }
 
 Unkov003_020f8eacT::Unkov003_020f8eacT() {}

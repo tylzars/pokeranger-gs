@@ -7,7 +7,7 @@ struct Unk01ff8050B;
 struct Unk0200e61cY;
 class CSkyActorIcon;
 struct Unkov003_02111e08B;
-struct Unkov003_02122df4;
+struct Unkov003_02122cd8;
 
 class CSkyActorIcon {
 public:
@@ -47,8 +47,9 @@ public:
     CSkyShadow();
     virtual ~CSkyShadow();
     virtual void func_v2(s32 a1);
-    void func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2);
+    void func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122cd8 *a2);
     void func_ov003_0210b4e0(s32 a1);
+    void func_ov003_0210a90c(struct Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
 
     /* 258 */ CSkyActor *mUnk_258;
     /* 25c */ s32 mUnk_25c;

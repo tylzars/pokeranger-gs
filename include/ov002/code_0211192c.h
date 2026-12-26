@@ -18,7 +18,6 @@ struct Unk0203f870;
 struct Unk020474cc;
 struct Unk0204f2c4;
 class CCommuWarpPoint;
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dd0dcB;
 struct Unkov002_020dd0dcD;
@@ -104,7 +103,7 @@ public:
 class CCommuWarpPointManage : public CActorManage {
 public:
     virtual ~CCommuWarpPointManage() {}
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
 };
 
 struct Unkov002_020ee594 {

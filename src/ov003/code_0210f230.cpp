@@ -23,12 +23,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "g3_inlines.h"
-
-struct Unkov003_0210ef20X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
+#include "ov003/code_0210eac0_types.h"
 
 void CSkyEnvEffect::func_ov003_0210f230() {
     mUnk_13c = 1;
@@ -140,7 +135,7 @@ void CSkyEnvEffect::func_v3() {
     if ((mUnk_1f0 & 0x80000000) != 0) {
         return;
     }
-    v1 = (Unk0200fe58C *) func_0200fe58((Unk0200fe58 *) mUnk_1c, (Unk0200fe58Y *) mUnk_10);
+    v1 = (Unk0200fe58C *) func_0200fe58(mUnk_1c, (Unk0200fe58Y *) mUnk_10);
     if (!v1) {
         return;
     }
@@ -156,7 +151,7 @@ void CSkyEnvEffect::func_v3() {
         return;
     }
     mUnk_148.mUnk_20 = v6;
-    v7 = func_ov003_0210f5c8((Unk020106e8 *) this, (Unk0207178c *) &mUnk_1e4);
+    v7 = func_ov003_0210f5c8((Unk0207178c *) &mUnk_1e4);
     if (v7 <= 0) {
         return;
     }
@@ -170,10 +165,10 @@ void CSkyEnvEffect::func_v3() {
     func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_1f4);
 }
 
-s32 func_ov003_0210f5c8(Unk020106e8 *a0, Unk0207178c *a1) {
+s32 CSkyEnvEffect::func_ov003_0210f5c8(Unk0207178c *a1) {
     s32 v1;
 
-    v1 = func_ov003_02100968((Unkov003_02100394 *) a0->mUnk_1e0, a1);
+    v1 = func_ov003_02100968((Unkov003_02100394 *) mUnk_1e0, a1);
     return (s32) ((0xa646e000 / (s64) v1));
 }
 

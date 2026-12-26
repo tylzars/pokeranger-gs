@@ -209,7 +209,7 @@ s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4) 
             v1->mUnk_2280 = 8;
             a0->mUnk_1e8 = (a0->mUnk_1e8 & ~0x10000000);
         }
-        func_ov003_0210de04((Unkov003_0210de04X *) a0);
+        func_ov003_0210de04(a0);
         if (a4 > 0) {
             func_ov003_0210dbcc(a0, a4 + 0x64);
         }
@@ -269,7 +269,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     if (!((v1 & 0x10) != 0) || !(!(!(!((v1 = (s32) mUnk_1c) == 0 || (v2 = mUnk_10) == 0))))) {
         return;
     }
-    v3 = (Unk0200fe58C *) func_0200fe58((Unk0200fe58 *) v1, (Unk0200fe58Y *) v2);
+    v3 = (Unk0200fe58C *) func_0200fe58((Unk02010668 *) v1, (Unk0200fe58Y *) v2);
     if (!v3) {
         return;
     }
@@ -312,8 +312,9 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, Unkov003_0211e4dc *a2)
     CSkyContext *v2;
 
     actor->mUnk_890 = (data_020bd508.mUnk_02 & 1) != 0;
-    func_ov003_0210a90c((Unkov003_0210a90cZ *) actor, (Unkov003_0211e4dc *) a2,
-                        ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02], -0x100, 5);
+    ((CSkyShadow *) actor)
+        ->func_ov003_0210a90c((Unkov003_0211e4dc *) a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02],
+                              -0x100, 5);
     actor->mUnk_1e8 = 0;
     ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);
     actor->mUnk_1d8 = (Unkov003_021007a8 *) a1;
@@ -328,13 +329,13 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, Unkov003_0211e4dc *a2)
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
-        ((CSkyShadow *) &actor->mUnk_8b4)->func_ov003_0210b448((Unkov003_02111e08B *) actor, (Unkov003_02122df4 *) a1);
+        ((CSkyShadow *) &actor->mUnk_8b4)->func_ov003_0210b448((Unkov003_02111e08B *) actor, a1);
     } else {
         actor->mUnk_280.x = 0;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = 0;
         ((CSkyShadow *) &actor->mUnk_8b4)
-            ->func_ov003_0210b448((Unkov003_02111e08B *) actor, (Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
+            ->func_ov003_0210b448((Unkov003_02111e08B *) actor, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[1]);
         actor->mUnk_8b4.mUnk_1e8 |= 0x80000000;
     }
     ((CSkyShadow *) &actor->mUnk_8b4)->func_ov003_0210b4e0(0x20);
@@ -388,13 +389,13 @@ void func_ov003_0210d99c(Unkov003_0210d99c *a0) {
     a0->mUnk_8b0 = 1;
 }
 
-s32 func_ov003_0210d9d8(Unkov003_0210d9d8 *a0, s32 a1) {
+s32 CSkyPlayer::func_ov003_0210d9d8(s32 a1) {
     s32 v1;
     s32 v5;
 
     v1 = 0;
-    s16 v = FX_Atan2Idx(-(a0->mUnk_298 - a0->mUnk_280), -(a0->mUnk_2a0 - a0->mUnk_288));
-    s32 v3 = v - a0->mUnk_262;
+    s16 v = FX_Atan2Idx(-(mUnk_298 - mUnk_280.x), -(mUnk_2a0 - mUnk_280.z));
+    s32 v3 = v - mUnk_262;
     if (v3 < -0x8000) {
         v3 += 0x10000;
     } else if (v3 > 0x8000) {
@@ -402,16 +403,16 @@ s32 func_ov003_0210d9d8(Unkov003_0210d9d8 *a0, s32 a1) {
     }
     v5 = v3 < 0 ? -v3 : v3;
     if (v5 < a1) {
-        a0->mUnk_262 = v;
+        mUnk_262 = v;
         v1 = 1;
     } else if (v3 > 0) {
-        a0->mUnk_262 += a1;
-        a0->mUnk_278 = a1;
+        mUnk_262 += a1;
+        mUnk_278 = a1;
     } else {
-        a0->mUnk_262 -= a1;
-        a0->mUnk_278 = -a1;
+        mUnk_262 -= a1;
+        mUnk_278 = -a1;
     }
-    a0->mUnk_1d8->mUnk_5c = a0->mUnk_262;
+    mUnk_1d8->mUnk_5c = mUnk_262;
     return v1;
 }
 
@@ -451,7 +452,7 @@ void func_ov003_0210dae4(Unkov003_0210dae4Y *a0, s32 a1, s32 a2) {
     a0->mUnk_1d8->mUnk_5c = a0->mUnk_262;
 }
 
-void func_ov003_0210db94(Unkov003_0210db94 *a0, s32 a1, s32 a2) {
+void func_ov003_0210db94(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2) {
     a0->mUnk_274 = (s32) (((s64) a1 * a1 + 0x800) >> 12);
     a0->mUnk_25c = a2;
     a0->mUnk_28c = a0->mUnk_280;
@@ -473,10 +474,10 @@ void func_ov003_0210dbcc(Unkov003_0210dbccZ *a0, s32 a1) {
     ((CActorIcon *) a0->mUnk_2c0)->func_0204f3a8(a1);
 }
 
-void func_ov003_0210dc38(Unkov003_0210dc38Z *a0) {
-    if ((a0->mUnk_1e8 & 0x40000000) == 0) {
+void CSkyPlayer::func_ov003_0210dc38() {
+    if ((mUnk_1e8 & 0x40000000) == 0) {
         return;
     }
-    *(u32 *) &a0->mUnk_1e8 = *(u32 *) &a0->mUnk_1e8 & ~0x42000000;
-    ((CActorIcon *) a0->mUnk_2c0)->func_0204f508();
+    *(u32 *) &mUnk_1e8 = *(u32 *) &mUnk_1e8 & ~0x42000000;
+    mUnk_2c0.func_0204f508();
 }

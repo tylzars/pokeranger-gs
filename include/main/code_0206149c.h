@@ -96,12 +96,12 @@ struct Unk02061fc0Z {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk020418d4Y;
-void func_020418d4(struct Unk020418d4Y *a0);
+struct Unkov002_02111658D;
+void func_020418d4(struct Unkov002_02111658D *a0);
 
 struct Unk020b797c {
     Unk020b797c() {
-        func_020418d4((struct Unk020418d4Y *) this);
+        func_020418d4((struct Unkov002_02111658D *) this);
     }
     void func_020419d0(s32 a1, s32 a2);
 

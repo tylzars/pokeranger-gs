@@ -2,19 +2,10 @@
 
 #include "types.h"
 
-struct Unkov002_020d4140_5;
-
 struct Unk01ff8050B;
-struct Unkov002_020d5d8cZ;
 struct Unkov002_020ecd9cX;
 struct Unkov002_020ecd9cY;
 struct Unkov002_020ecd9cZ;
-
-struct Unkov002_020d5d8cZ {
-    /* 0000 */ s32 pad_00[1993];
-    /* 1f24 */ s32 mUnk_1f24;
-    /* 1f28 */ s32 mUnk_1f28;
-};
 
 struct Unkov002_020ecd9cX {
     /* 00 */ s32 pad_00[2];
@@ -38,6 +29,3 @@ struct Unkov002_020ecd9cZ {
 };
 
 extern u8 data_ov002_021298dc[];
-
-struct Unkov002_020d4140_5;
-void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0);

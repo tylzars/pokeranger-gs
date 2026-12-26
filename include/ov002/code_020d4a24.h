@@ -19,7 +19,7 @@ struct Unkov002_020ea54cB;
 struct Unkov002_02126138;
 struct Unkov003_02116990B;
 struct Unkov003_021178d4;
-struct Unkov003_02122df4;
+struct Unkov003_02122cd8;
 class CDoubleDigitCounter;
 struct CFieldActorManage;
 struct UnkStruct_020eb058;
@@ -66,14 +66,6 @@ struct Unkov003_021178d4 {
 struct Unkov003_02116990B {
     /* 000 */ u8 pad_00[0x388];
     /* 388 */ struct Unkov003_021178d4 mUnk_388;
-};
-
-struct Unkov003_02122df4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x54];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
 };
 
 struct Unkov026_020d099cA {

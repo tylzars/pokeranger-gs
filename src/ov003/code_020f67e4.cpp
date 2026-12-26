@@ -68,12 +68,12 @@ struct Unkov003_020f68bcZ {
     /* 08 */ s32 pad_08[1];
 };
 
-void func_ov003_020f68bc(Unkov003_020f2674 *a0, s32 a1, s32 a2) {
+void CCapturePokemon::func_ov003_020f68bc(s32 a1, s32 a2) {
     s32 v1;
     class CCaptureCommandManage *v2;
     struct Unkov003_020f68bcZ sp0;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     sp0.mUnk_01 = 0x1a;
     v2 = data_ov003_0211e234;
     sp0.mUnk_00 = v1;

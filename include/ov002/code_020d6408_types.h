@@ -404,6 +404,7 @@ struct Unkov002_020f97d4Z {
     /* c */ s32 mUnk_0c;
 };
 
+struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
     CFieldPokemon();
@@ -802,7 +803,7 @@ class CActorEffectManage : public CActorManage {
 public:
     CActorEffectManage();
     virtual ~CActorEffectManage();
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     virtual UnkStruct_02051784 *func_v9(s32 a1);
 };
 
@@ -944,14 +945,14 @@ struct Unk020d1cecA {
         mUnk_00_7 = 0;
     }
 
-    /* 00 */ u32 mUnk_00_0 : 1;
-    /* 00 */ u32 mUnk_00_1 : 1;
-    /* 00 */ u32 mUnk_00_2 : 1;
-    /* 00 */ u32 mUnk_00_3 : 1;
-    /* 00 */ u32 mUnk_00_4 : 1;
-    /* 00 */ u32 mUnk_00_5 : 1;
-    /* 00 */ u32 mUnk_00_6 : 1;
-    /* 00 */ u32 mUnk_00_7 : 1;
+    /* 00 */ s32 mUnk_00_0 : 1;
+    /* 00 */ s32 mUnk_00_1 : 1;
+    /* 00 */ s32 mUnk_00_2 : 1;
+    /* 00 */ s32 mUnk_00_3 : 1;
+    /* 00 */ s32 mUnk_00_4 : 1;
+    /* 00 */ s32 mUnk_00_5 : 1;
+    /* 00 */ s32 mUnk_00_6 : 1;
+    /* 00 */ s32 mUnk_00_7 : 1;
     /* 00 */ u32 mUnk_00_8 : 24;
 };
 
@@ -1005,14 +1006,11 @@ public:
     void func_ov002_020d3f9c();
     void func_ov002_020d4ae8(struct Unk020d4140B *a);
     void func_ov002_020d5920(s32 a);
-    s8 *func_ov002_020d85b0();
-    void func_ov002_020d85bc();
-    void func_ov002_020d85e8(s32 a);
     void func_ov002_020d8698(s32 a);
     CTextureVramBlock *func_ov002_020da3d8();
     CTextureVramBlock *func_ov002_020da3f0();
-    void func_ov002_020d8568(char *a, BOOL b, s32 c);
     void func_ov002_020d9f5c(BOOL a);
+    void func_ov002_020d4f3c();
     void func_ov002_020d8cf8(s32 a, s32 b);
     s32 func_ov002_020da124();
     s32 func_ov002_020da130(s32 a);
@@ -1051,6 +1049,12 @@ public:
     void func_ov002_020da5d4();
     void func_ov002_020d5170(s32 a1);
     void func_ov002_020d7ed8(s32 a1);
+    void func_ov002_020d5d8c(s32 a1);
+    s8 *func_ov002_020d85b0();
+    void func_ov002_020d85bc();
+    void func_ov002_020d85e8(s32 a);
+    s32 func_ov002_020d8568(char *a, BOOL b, s32 c);
+    void func_ov002_020d8744();
 
     /* 0004 */ struct Unk020d6408G mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;
@@ -1120,7 +1124,7 @@ public:
     /* 2268 */ struct Unkov002_020d3fe4E mUnk_2268[8];
     /* 22a8 */ s32 mUnk_22a8;
     /* 22ac */ s32 mUnk_22ac;
-    /* 22b0 */ u8 pad_22b0[0x4];
+    /* 22b0 */ s32 mUnk_22b0;
     /* 22b4 */ s32 mUnk_22b4;
     /* 22b8 */ u16 mUnk_22b8;
     /* 22ba */ u16 mUnk_22ba;
@@ -1131,7 +1135,7 @@ public:
     /* 2338 */ s32 mUnk_2338;
     /* 233c */ s32 mUnk_233c;
     /* 2340 */ s32 mUnk_2340;
-    /* 2344 */ s32 mUnk_2344;
+    /* 2344 */ CActor *mUnk_2344;
     /* 2348 */ void *mUnk_2348;
     /* 234c */ CFieldPokemon *mUnk_234c;
     /* 2350 */ CFieldPartyNpc *mUnk_2350;
@@ -1143,8 +1147,8 @@ public:
     /* 2364 */ CTextureVramBlock *mUnk_2364;
     /* 2368 */ CTextureVramBlock *mUnk_2368;
     /* 236c */ CTextureVramBlock **mUnk_236c;
-    /* 2370 */ void *mUnk_2370;
-    /* 2374 */ void *mUnk_2374;
+    /* 2370 */ struct Unk0200bb78 **mUnk_2370;
+    /* 2374 */ struct Unk0200bb78 **mUnk_2374;
     /* 2378 */ struct Unk02009064 *mUnk_2378;
 };
 

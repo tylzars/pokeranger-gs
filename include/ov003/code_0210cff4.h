@@ -20,14 +20,10 @@ struct Unkov003_0210d338Y;
 struct Unkov003_0210d938Y;
 struct Unkov003_0210d938Z;
 struct Unkov003_0210d99c;
-struct Unkov003_0210d9d8;
-struct Unkov003_0210d9d8B;
 struct Unkov003_0210daacY;
 struct Unkov003_0210daacZ;
 struct Unkov003_0210dae4Y;
-struct Unkov003_0210db94;
 struct Unkov003_0210dbccZ;
-struct Unkov003_0210dc38Z;
 
 struct Unk020126e4B {
     /* 0 */ s16 mUnk_00;
@@ -38,20 +34,6 @@ struct Unk020126e4B {
 struct Unkov003_0210d198X {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-class UnkStruct_0210d70c : public CSkyActor {
-public:
-    /* 258 */ u8 pad_258[0xa];
-    /* 262 */ u16 mUnk_262;
-    /* 264 */ u8 pad_264[0x1c];
-    /* 280 */ struct Vec3 mUnk_280;
-    /* 28c */ u8 pad_28c[0x604];
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ u8 pad_898[0x1c];
-    /* 8b4 */ u8 mUnk_8b4[0x1e8];
-    /* a9c */ s32 mUnk_a9c;
 };
 
 struct Unkov003_0210d938Y {
@@ -89,30 +71,6 @@ struct Unkov003_0210d99c {
     /* 8b0 */ s32 mUnk_8b0;
 };
 
-struct Unkov003_0210d9d8 {
-    /* 000 */ u8 pad_00[0x1d8];
-    /* 1d8 */ struct Unkov003_0210d9d8B *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x7c];
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ u8 pad_25c[0x6];
-    /* 262 */ s16 mUnk_262;
-    /* 264 */ u8 pad_264[0x14];
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ u8 pad_27c[0x4];
-    /* 280 */ s32 mUnk_280;
-    /* 284 */ u8 pad_284[0x4];
-    /* 288 */ s32 mUnk_288;
-    /* 28c */ u8 pad_28c[0xc];
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ u8 pad_29c[0x4];
-    /* 2a0 */ s32 mUnk_2a0;
-};
-
-struct Unkov003_0210d9d8B {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 mUnk_5c;
-};
-
 struct Unkov003_0210daacY {
     /* 000 */ s32 pad_00[122];
     /* 1e8 */ s32 mUnk_1e8;
@@ -133,12 +91,10 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
 Unkov003_0210d198 *func_ov003_0210d978(Unkov003_0210d198 *a0, CSkyEnemyObject *a1);
 void func_ov003_0210d99c(struct Unkov003_0210d99c *a0);
-s32 func_ov003_0210d9d8(struct Unkov003_0210d9d8 *a0, s32 a1);
 void func_ov003_0210daac(struct Unkov003_0210daacY *a0);
 void func_ov003_0210dae4(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2);
-void func_ov003_0210db94(struct Unkov003_0210db94 *a0, s32 a1, s32 a2);
+void func_ov003_0210db94(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2);
 void func_ov003_0210dbcc(struct Unkov003_0210dbccZ *a0, s32 a1);
-void func_ov003_0210dc38(struct Unkov003_0210dc38Z *a0);
 
 struct Unkov003_021044a0B;
 

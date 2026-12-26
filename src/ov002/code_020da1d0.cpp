@@ -452,22 +452,16 @@ void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     param_1->func_v0();
 }
 
-struct Unkov002_020dad98 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ s32 mUnk_38;
-};
-
 extern const s32 data_ov002_0211fa30[];
 
 void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
-    struct Unkov002_020dad98 *a0 = (struct Unkov002_020dad98 *) this;
     u32 v1;
     u32 v3;
     struct Unkov002_02120b84B *v4;
     Unk02010668 *v5;
     s32 v6;
 
-    a0->mUnk_38 = 0;
+    mUnk_38 = 0;
     if (a1 < 0) {
         return;
     }
@@ -475,20 +469,20 @@ void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
         return;
     }
     v1 = data_ov002_0211fa30[a1];
-    func_0200e4f0((struct Unk0200e724Z *) a0, v1 + 0x14);
+    func_0200e4f0((struct Unk0200e724Z *) this, v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = func_0200e724((struct Unk0200e724Z *) a0, data_ov002_02120b84[a1][v2].mUnk_00, -1,
+        v5 = func_0200e724((struct Unk0200e724Z *) this, data_ov002_02120b84[a1][v2].mUnk_00, -1,
                            data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
-            a0->mUnk_38 = (int) (v5);
+            mUnk_38 = v5;
         }
     }
 }
 
 CFieldStationedActorDataManage::~CFieldStationedActorDataManage() {}
 
-s32 CFieldEventActorManage::func_v8() {
-    return (s32) new CFieldActor();
+CActor *CFieldEventActorManage::func_v8() {
+    return new CFieldActor();
 }
 
 s32 func_02012868(...);

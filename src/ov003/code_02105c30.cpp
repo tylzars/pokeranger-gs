@@ -49,7 +49,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
 }
 
 void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
-    struct Unkov003_020d2284 *v1;
+    CCaptureContext *v1;
 
     switch (mUnk_04) {
         case 0:
@@ -63,7 +63,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             }
             mUnk_04 = 1;
         case 1:
-            v1 = (Unkov003_020d2284 *) a1->mUnk_23b0;
+            v1 = a1->mUnk_23b0;
             if (func_ov003_020d3a14(v1) != 0 && v1->mUnk_04 < 0x57e40) {
                 v1->mUnk_04++;
             }
@@ -72,7 +72,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
                 a1->mUnk_e48 &= ~0x2000;
                 data_ov003_0211e228->func_ov003_020f84e0();
                 mUnk_08 = 4;
-            } else if (func_ov003_020e4ecc((struct Unkov003_020e4eccZ **) func_ov003_020d0fc4()) != 0) {
+            } else if (func_ov003_020e4ecc((struct Unkov003_020e45d8 **) func_ov003_020d0fc4()) != 0) {
                 mUnk_1c = 0;
                 a1->mUnk_23b0->mUnk_10 = 3;
                 mUnk_08 = 5;
@@ -97,7 +97,7 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
             if (data_020b617c.func_02021c7c(0x56) == 0) {
                 ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_v4();
                 data_ov003_0211e228->func_ov003_020f84e0();
-                func_ov003_020d4fc0(&((Unkov003_020d2284 *) a1->mUnk_23b0)->mUnk_60);
+                func_ov003_020d4fc0(&((CCaptureContext *) a1->mUnk_23b0)->mUnk_60);
                 a1->mUnk_df4.func_ov003_02112b74(5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
@@ -201,9 +201,9 @@ void CSkyCaptureState::Proc(class CSkyContext *a1, s32 a2) {
     if (mUnk_08 != 0) {
         mUnk_04 = mUnk_08;
         mUnk_08 = 0;
-        v1 = (Unkov003_020d2284 *) a1->mUnk_23b0;
-        v1->mUnk_388.mUnk_1d4 &= ~8;
-        func_ov003_021178d4((struct Unkov003_021178d4 *) &v1->mUnk_388);
+        CSkyCaptureContext *v5 = a1->mUnk_23b0;
+        v5->mUnk_388.mUnk_1d4 &= ~8;
+        func_ov003_021178d4((struct Unkov003_021178d4 *) &v5->mUnk_388);
         void *v4 = *(void **) func_ov003_020d0fc4();
         func_ov003_02116a60((CSkyCapturePlayer *) v4);
         func_ov003_020dfa94((CCapturePlayer *) v4);

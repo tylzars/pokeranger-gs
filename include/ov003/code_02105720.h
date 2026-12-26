@@ -7,7 +7,6 @@
 
 class CStaffrollContext;
 class CSkyContext;
-struct Unkov003_02105954A;
 struct Unkov003_02105838;
 struct Unkov003_021058a0B;
 class CSkyContext;
@@ -36,12 +35,6 @@ struct Unkov003_02105838 {
 
 extern u8 data_ov003_0211cd98[];
 extern u8 data_ov003_0211cda0[];
-
-struct Unkov003_02105954A {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
 
 void func_ov003_02105720(u8 *a0);
 void func_ov003_0210576c(u8 *a0, s8 *a1);

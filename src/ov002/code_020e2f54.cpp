@@ -79,7 +79,7 @@ void CFieldAuthoringEventState::func_ov002_020e2fb0() {
 
 void CFieldAuthoringEventState::func_ov002_020e2fbc(u8 *a1) {
     mUnk_cc = 3;
-    func_ov002_020d8568((struct Unkov002_020d8568Z *) data_ov002_021260e0, a1, 1, 0);
+    ((CFieldContext *) data_ov002_021260e0)->func_ov002_020d8568((char *) a1, 1, 0);
 }
 
 CFieldAuthoringEventState::~CFieldAuthoringEventState() {}
@@ -91,10 +91,10 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v11(-1)->func_02010968(0x4000);
             if (!((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])
                      ->func_ov002_020e3114_inline()) {
-                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0,
+                func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0,
                                     0, 0, 0, 0, 0);
             } else {
-                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6b6, 0x6001, 5, 0,
+                func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6b6, 0x6001, 5, 0,
                                     0, 0, 0, 0, 0);
             }
             mUnk_04 = 1;
@@ -331,7 +331,7 @@ void CFieldChapterJumpState::Proc(CFieldContext *a1, s32 a2) {
     a1->func_ov002_020d832c(v1);
     data_020aa2d4->func_02002960(1, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf((char *) sp4, (const char *) data_ov002_02121368, v2->mUnk_08);
-    func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) sp4, 1, 0);
+    a1->func_ov002_020d8568((char *) sp4, 1, 0);
     a1->mUnk_1f18 = 7;
     a1->mUnk_1f1c = 0;
 }

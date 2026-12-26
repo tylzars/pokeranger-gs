@@ -175,11 +175,10 @@ s32 func_ov002_020fe73c(CFieldWildPokemon *a0) {
 }
 
 s32 CFieldWildPokemon::func_ov002_020fe7b8() {
-    struct Unkov002_020fe7b8Z *a0 = (struct Unkov002_020fe7b8Z *) this;
-    if (a0->mUnk_2c != 0) {
-        return a0->mUnk_ac;
+    if (mUnk_20.mUnk_0c != 0) {
+        return mUnk_20.mUnk_8c;
     }
-    return a0->mUnk_24 == 0;
+    return mUnk_20.mUnk_04 == 0;
 }
 
 struct Unkov002_020fe91cT {

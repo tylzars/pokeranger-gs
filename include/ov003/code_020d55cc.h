@@ -6,10 +6,7 @@ struct UnkStruct_0200ab40;
 #include "main/code_02009e6c.h"
 #include "main/code_02060000.h"
 
-struct Unkov003_0211e524;
-struct Unkov003_020d5860;
-struct Unkov003_020d5830_2;
-struct Unkov003_020d56f4X;
+class CCaptureContext;
 struct Unk020a1e78;
 class CActor;
 // CUpperScreenBase of the capture overlay; it has its own name because the menu overlay defines the same methods.
@@ -42,7 +39,6 @@ public:
 class CCaptureUpperNormalScreen;
 struct Unk0200ac1c;
 struct Unkov003_020d5604;
-struct Unkov003_020d5c54;
 struct Unkov003_020d6144Y;
 
 class CCaptureUpper {
@@ -51,6 +47,8 @@ public:
     void func_ov003_020d59e4();
     void func_ov003_020d5a50(s32 a1);
     void func_ov003_020d5ca0();
+    void func_ov003_020d5c00(s32 a1);
+    void func_ov003_020d5c54(s32 a1);
     virtual ~CCaptureUpper();
     virtual void func_v2();
     virtual s32 func_v3();
@@ -80,8 +78,6 @@ public:
     virtual void func_v9();
     virtual void func_v10();
 };
-
-struct Unkov003_020d2284;
 
 struct Unkov003_020d5eb8B {
     /* 0 */ u8 mUnk_00;
@@ -133,16 +129,9 @@ public:
     /* 252a */ s16 mUnk_252a;
     /* 252c */ s16 mUnk_252c;
     /* 252e */ s16 mUnk_252e;
-    /* 2530 */ struct Unkov003_020d2284 *mUnk_2530;
+    /* 2530 */ CCaptureContext *mUnk_2530;
     /* 2534 */ class CCapturePokemonManage *mUnk_2534;
     /* 2538 */ struct Unkov003_020d6144Y *mUnk_2538;
 };
 
-void func_ov003_020d5c00(struct Unkov003_0211e524 *a0, s32 a1);
-void func_ov003_020d56f4(struct Unkov003_020d56f4X *a0, s32 a1);
-void func_ov003_020d5c54(struct Unkov003_020d5c54 *a0, s32 a1);
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
-struct Unkov003_020d5610;
-void func_ov003_020d5610(struct Unkov003_020d5610 *a0);
-void func_ov003_020d5830(struct Unkov003_020d5830_2 *a0);
-void func_ov003_020d5860(struct Unkov003_020d5860 *a0, s32 a1);

@@ -327,7 +327,7 @@ void func_ov003_020daef8(Unkov003_020daef8X *a0) {
     ((CActor *) a0)->func_02010a04(1, 0);
     a0->mUnk_1e0 = 0;
     v2 = a0->mUnk_1f8;
-    func_ov003_020f8dd4((Unkov003_020f8dd4 *) a0, v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
+    ((CCapturePichuSupport *) a0)->func_ov003_020f8dd4(v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
     v3 = 0;
     a0->mUnk_1e8 = v3;
     a0->mUnk_1f0 = v3;

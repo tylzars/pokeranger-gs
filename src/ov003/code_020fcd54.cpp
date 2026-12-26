@@ -176,7 +176,7 @@ void func_ov003_020fd240(Unkov003_020fd240 *a0) {
 
 void func_ov003_020fd260(Unkov003_020fd260 *a0, Unkov003_020f8eacT *a1, s32 a2, CG2DCell *a3, Unk020031ac a4,
                          Unk020031ac a5) {
-    a0->mUnk_04 = (Unkov003_020f92a4Y *) a1;
+    a0->mUnk_04 = a1;
     a0->mUnk_08 = a2;
     a0->mUnk_0c = a3;
     a0->mUnk_10 = a4.mUnk_00;
@@ -293,7 +293,7 @@ void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
 
 s32 CCaptureIntrusionState::func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1) {
     if (func_ov003_020d1634() != 0) {
-        return func_ov003_020d2e58((Unkov003_020d2e58Z *) a1);
+        return ((CCaptureContext *) a1)->func_ov003_020d2e58();
     }
     if (a1->mUnk_33 != 6) {
         return 1;
@@ -316,7 +316,7 @@ void CCaptureDataChangeState::Init(CCaptureContext *a1) {
     mUnk_0a = 0;
 }
 
-void CCaptureDataChangeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureDataChangeState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020fd550(((CCaptureContext *) a1));
 }
 

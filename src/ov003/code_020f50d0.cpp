@@ -572,7 +572,7 @@ void CCapturePokemon::func_ov003_020f6200(s32 a1, s32 a2) {
     struct Unkov003_020f5114Y sp0;
 
     if (mUnk_21b == 2) {
-        func_ov003_020f68bc((struct Unkov003_020f2674 *) this, a1, a2);
+        func_ov003_020f68bc(a1, a2);
         return;
     }
     v1 = mUnk_08;

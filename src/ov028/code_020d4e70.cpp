@@ -340,7 +340,7 @@ void CDemoActor::func_v3() {
         if (v1 == 0) {
             return;
         }
-        v2 = (struct Unk0200fe58C_7 *) func_0200fe58((struct Unk0200fe58 *) mUnk_1c, (struct Unk0200fe58Y *) v1);
+        v2 = (struct Unk0200fe58C_7 *) func_0200fe58(mUnk_1c, (struct Unk0200fe58Y *) v1);
         if (!v2) {
             return;
         }

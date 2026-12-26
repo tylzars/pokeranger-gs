@@ -7,6 +7,7 @@
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020e91e8_ov003.h"
 
+class CCaptureContext;
 struct Unkov003_020e2ec4U;
 struct Unk01ff8050B;
 struct Unk02010668;
@@ -17,12 +18,9 @@ struct Unk020bd31c;
 class CCapturePlayer;
 class CCaptureStylerLine;
 class CCaptureCircle;
-struct Unkov003_020de69c;
 struct Unkov003_020e0990;
-struct Unkov003_020e0a44;
 struct Unkov003_020e21c8D;
 union Unkov003_020e3874;
-struct Unkov003_020e6fb0;
 struct Unkov003_020e78a0;
 struct Unkov003_020e92ac;
 struct Unkov003_020e9580D;
@@ -32,16 +30,6 @@ struct Unkov003_020eae54;
 struct Unkov003_020eb4f4;
 struct Vec3;
 struct Unk020031ac;
-
-struct Unkov003_020e6fb0 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk01ff8050B *mUnk_10;
-};
-
-struct Unkov003_020de69c {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ u8 pad_04[0x1d4];
-};
 
 struct Unkov003_020dcc80 {
     Unkov003_020dcc80();
@@ -121,6 +109,10 @@ public:
     void func_ov003_020e0ebc();
     s32 func_ov003_020e16d0();
     void func_ov003_020e2d90(s32 a1);
+    s32 func_ov003_020e0c80();
+    void func_ov003_020de69c(s32 a1);
+    void func_ov003_020de920(s32 a1);
+    s32 func_ov003_020e0bc0();
 
     /* 0010 */ u16 mUnk_10;
     /* 0012 */ u16 mUnk_12;
@@ -251,11 +243,6 @@ struct Unkov003_020e0990 {
     /* 6 */ u8 mUnk_06;
     /* 7 */ u8 pad_07[0x2];
     /* 9 */ u8 mUnk_09;
-};
-
-struct Unkov003_020e0a44 {
-    /* 0000 */ u8 pad_00[0x33b0];
-    /* 33b0 */ s32 mUnk_33b0;
 };
 
 struct Unkov003_020e9580D {

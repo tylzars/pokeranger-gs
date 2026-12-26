@@ -10,9 +10,7 @@ struct CG2DCell;
 struct Unk0200b874;
 struct Unkov003_020fc6b8W;
 class CCaptureContext;
-struct Unkov003_020d2284;
-struct Unkov003_020f92a4Y;
-struct Unkov003_020f92a4Z;
+struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
 struct Unkov003_020fc174B;
 struct Unkov003_020fc174E;
@@ -42,7 +40,7 @@ public:
     s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
     s32 func_ov003_020fc9fc();
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
+    virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
 
@@ -68,7 +66,7 @@ public:
     void func_ov003_020fcd44(s32 a1);
     s32 func_ov003_020fcd54(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, u8 *a4);
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
+    virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
@@ -110,19 +108,9 @@ struct Unkov003_020fc174F {
     /* 32 */ u8 mUnk_32;
 };
 
-struct Unkov003_020f92a4Y {
-    /* 000 */ s32 pad_00[132];
-    /* 210 */ struct Unkov003_020f92a4Z *mUnk_210;
-};
-
-struct Unkov003_020f92a4Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 (*mUnk_0c)(...);
-};
-
 struct Unkov003_020fd260 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f92a4Y *mUnk_04;
+    /* 04 */ struct Unkov003_020f8eacT *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct CG2DCell *mUnk_0c;
     /* 10 */ s32 mUnk_10;

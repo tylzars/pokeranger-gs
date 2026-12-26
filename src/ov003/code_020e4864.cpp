@@ -24,22 +24,11 @@
 #include "ov003/code_020e1c74.h"
 #include "main/code_02022000.h"
 
-struct Unkov003_0211e230_32 {
-    /* 00 */ CCapturePlayer *mUnk_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ Unkov003_020e461c *mUnk_20;
-};
+s32 func_ov003_020e4aec(Unkov003_020e45d8 *a0);
 
-s32 func_ov003_020e4aec(Unkov003_0211e230_32 *a0);
-
-void func_ov003_020e4864(Unkov003_0211e230_32 *a0, s32 a1) {
+void func_ov003_020e4864(Unkov003_020e45d8 *a0, s32 a1) {
     UnkStruct_020b617c *v1;
-    Unkov003_020d2284 *v2;
+    CCaptureContext *v2;
     u32 v3;
     CCapturePlayer *v4;
     s32 v5;
@@ -83,7 +72,7 @@ void func_ov003_020e4864(Unkov003_0211e230_32 *a0, s32 a1) {
     v1->func_020220ac(0x152, 0);
 }
 
-void func_ov003_020e4948(Unkov003_0211e230_32 *a0) {
+void func_ov003_020e4948(Unkov003_020e45d8 *a0) {
     u32 v1;
     CCapturePlayer *v2;
     s32 v3;
@@ -151,7 +140,7 @@ void func_ov003_020e49e8(Unkov003_020e49e8Z **a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void func_ov003_020e4a34(Unkov003_0211e230_32 *a0) {
+void func_ov003_020e4a34(Unkov003_020e45d8 *a0) {
     s32 v1;
     CCapturePlayer *v2;
 
@@ -178,7 +167,7 @@ void func_ov003_020e4a60(s32 *a0) {
 void func_ov003_020e4a8c(s32 *a0) {
     s32 v1;
 
-    v1 = (s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+    v1 = func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -188,7 +177,7 @@ void func_ov003_020e4a8c(s32 *a0) {
 void func_ov003_020e4abc(s32 *a0) {
     s32 v1;
 
-    v1 = (s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
+    v1 = func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
@@ -205,7 +194,7 @@ struct Unkov003_020e4cb0B {
     /* 159 */ u8 mUnk_159;
 };
 
-s32 func_ov003_020e4aec(Unkov003_0211e230_32 *a0) {
+s32 func_ov003_020e4aec(Unkov003_020e45d8 *a0) {
     CCapturePlayer **v1;
     CCapturePlayer *v2;
     CCapturePlayer *v3;
@@ -313,15 +302,7 @@ void func_ov003_020e4cb0(Unkov003_020e4cb0 *a0) {
     func_ov003_020e25d4((CCapturePlayer *) R6find(a0));
 }
 
-struct Unkov003_020e4cf4_2 {
-    /* 00 */ CCapturePlayer *mUnk_00[6];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
-
-void func_ov003_020e4cf4(Unkov003_020e4cf4_2 *a0, s32 a1) {
+void func_ov003_020e4cf4(struct Unkov003_020e45d8 *a0, s32 a1) {
     s32 v1;
     CCapturePlayer *v2;
 
@@ -348,12 +329,12 @@ s32 func_ov003_020e4d48(Unkov003_020e4d48Z *a0, s32 a1) {
     return ((Unkov003_020e461c *) a0->mUnk_20)->func_ov003_020e8eb8((Unkov003_020de9c0 *) a1);
 }
 
-s32 func_ov003_020e4d58(Unkov003_020e4d58Z *a0) {
-    return a0->mUnk_1a == 0;
+s32 Unkov003_020e45d8::func_ov003_020e4d58() {
+    return mUnk_1a == 0;
 }
 
-s32 func_ov003_020e4d6c(Unkov003_020e4d6c *a0) {
-    return a0->mUnk_18 == 0;
+s32 Unkov003_020e45d8::func_ov003_020e4d6c() {
+    return mUnk_18 == 0;
 }
 
 s32 func_ov003_020e4d80(Unkov003_020e4d80Z **a0) {
@@ -377,7 +358,7 @@ s32 func_ov003_020e4d80(Unkov003_020e4d80Z **a0) {
     return v1;
 }
 
-s32 func_ov003_020e4db0(Unkov003_0211e230_32 *a0) {
+s32 func_ov003_020e4db0(Unkov003_020e45d8 *a0) {
     s32 v7;
     u32 v6;
     u16 v5;
@@ -402,7 +383,7 @@ s32 func_ov003_020e4db0(Unkov003_0211e230_32 *a0) {
     return sp0[v7];
 }
 
-s32 func_ov003_020e4e3c(Unkov003_0211e230_32 *a0) {
+s32 func_ov003_020e4e3c(Unkov003_020e45d8 *a0) {
     s32 v2;
     CCapturePlayer *v4;
     u16 v5;
@@ -426,9 +407,9 @@ s32 func_ov003_020e4e3c(Unkov003_0211e230_32 *a0) {
     return sp0[v7];
 }
 
-s32 func_ov003_020e4ecc(Unkov003_020e4eccZ **a0) {
+s32 func_ov003_020e4ecc(struct Unkov003_020e45d8 **a0) {
     s32 v1;
-    struct Unkov003_020e4eccZ *v2;
+    struct Unkov003_020e45d8 *v2;
     s32 v3;
 
     for (v1 = 0; v1 < 4; v1++) {

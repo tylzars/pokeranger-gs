@@ -25,17 +25,6 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
-struct Unkov003_0211e230_10 {
-    /* 00 */ CCapturePlayer *mUnk_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
-
 typedef s32 (*FN)(...);
 
 const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63,
@@ -57,7 +46,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
         return;
     }
     v1 = mUnk_48;
-    if (!(struct Unkov003_0211e230_10 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
+    if (!func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
         v1 = 0;
     }
     switch (v1) {
@@ -342,13 +331,13 @@ struct Unkov003_020e69f0Y {
 };
 
 struct Unkov003_020e69f0X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020e69f0Z *mUnk_04;
-    /* 08 */ struct Unkov003_020e69f0Y *mUnk_08;
-    /* 0c */ s32 pad_0c[12];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 pad_40[6];
-    /* 58 */ s32 mUnk_58;
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ struct Unkov003_020e69f0Z *mUnk_04;
+    /* 008 */ struct Unkov003_020e69f0Y *mUnk_08;
+    /* 00c */ s32 pad_0c[12];
+    /* 03c */ s32 mUnk_3c;
+    /* 040 */ s32 pad_40[6];
+    /* 058 */ s32 mUnk_58;
 };
 
 extern u8 data_ov003_0211e5d8[];
@@ -449,19 +438,9 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-struct Unkov003_0211e57c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0200bb78 *mUnk_04;
-    /* 08 */ struct Unk0200c9e4 *mUnk_08;
-    /* 0c */ u8 pad_0c[0x30];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x18];
-    /* 58 */ struct Unk0200bb78B *mUnk_58;
-};
-
 void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;
-    MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_0211e57c *) &data_ov003_0211e57c).mUnk_00);
+    MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00);
     if (!a1) {
         return;
     }

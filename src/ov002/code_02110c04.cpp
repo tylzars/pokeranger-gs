@@ -457,20 +457,13 @@ struct Unkov002_02111658E {
     /* 22 */ u8 pad_22[0x12];
 };
 
-struct Unkov002_02111658F {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 pad_04[0x2];
-    /* 6 */ u16 mUnk_06;
-};
-
 struct Unkov002_02111658D {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 mUnk_08;
     /* 009 */ u8 pad_09[0x63];
     /* 06c */ struct Unkov002_02111658E mUnk_6c[4];
-    /* 13c */ struct Unkov002_02111658F mUnk_13c;
+    /* 13c */ struct Unkov003_020d1d38W mUnk_13c;
 };
 
 struct Unkov002_02111658G {
@@ -508,9 +501,9 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             if (v1->func_02043d20(v5) != 2) {
                 (v1)->func_02044024(v3);
                 struct Unkov002_02111658D *d = (struct Unkov002_02111658D *) &data_020b797c;
-                func_020418d4((struct Unk020418d4Y *) d);
+                func_020418d4(d);
                 func_02041998((struct Unk02041998 *) d, (u16) v4, 0, 0, 0);
-                struct Unkov002_02111658F *f = (struct Unkov002_02111658F *) &data_020b797c.mUnk_13c;
+                struct Unkov003_020d1d38W *f = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
                 if (((struct Unkov002_02111658G *) a1)->mUnk_2394 != 0) {
                     f->mUnk_06 |= 1;
                 }
@@ -533,7 +526,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 e->mUnk_0a = a1->func_v21(-1);
                 e->mUnk_0b = ((UnkVirtuals *) a1)->func_v23(-1);
                 e->mUnk_0c = ((UnkVirtuals *) a1)->func_v24(-1);
-                struct Unkov002_02111658F *g = &d->mUnk_13c;
+                struct Unkov003_020d1d38W *g = &d->mUnk_13c;
                 g->mUnk_02 = a1->func_v20();
                 g->mUnk_00 = ((UnkVirtuals *) a1)->func_v37();
                 ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();

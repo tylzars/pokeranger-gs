@@ -113,8 +113,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
 
 void CCommuFieldAreaChangeState::func_v3() {}
 
-s32 CCommuWarpPointManage::func_v8() {
-    return (s32) new CCommuWarpPoint;
+CActor *CCommuWarpPointManage::func_v8() {
+    return new CCommuWarpPoint;
 }
 
 CCommuWarpPoint::CCommuWarpPoint() {

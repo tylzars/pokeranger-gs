@@ -195,27 +195,21 @@ s32 CCaptureScene::func_v2() {
     func_ov003_020d0544();
 }
 
-struct Unkov003_020d0520 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ CCaptureState *mUnk_14;
-    /* 18 */ struct Unkov003_020fe91cB **mUnk_18;
-};
-
-s32 func_ov003_020d0544(Unkov003_020d0520 *a0) {
+s32 CCaptureScene::func_ov003_020d0544() {
     CCaptureState *v1;
     s32 v2;
     CCaptureContext *v3;
     s32 v4;
 
-    v1 = a0->mUnk_14;
+    v1 = mUnk_14;
     v2 = -2;
     if (v1) {
-        v1->func_v1((Unkov003_020d2284 *) data_ov003_0211dde0, 1);
+        v1->func_v1((CCaptureContext *) data_ov003_0211dde0, 1);
     }
     v3 = data_ov003_0211dde0;
     v3->func_v5(1);
     data_ov003_0211e234->func_ov003_020d0bac();
-    func_ov003_020d05c4(a0);
+    func_ov003_020d05c4();
     v4 = data_ov003_0211dde0->mUnk_18;
     if (v4 >= 0) {
         v2 = v4;
@@ -233,7 +227,7 @@ extern struct Unkov003_02122498B *data_ov003_021227ac;
 extern struct Unkov003_02122498B *data_ov003_021227ec;
 extern struct Unkov003_02122498B *data_ov003_02122810;
 
-void func_ov003_020d05c4(Unkov003_020d0520 *a0) {
+void CCaptureScene::func_ov003_020d05c4() {
     CCaptureContext *v1;
     CCaptureState *v3;
     s32 v4;
@@ -242,7 +236,7 @@ void func_ov003_020d05c4(Unkov003_020d0520 *a0) {
     CCaptureState *v7;
 
     v1 = data_ov003_0211dde0;
-    Unk020b7ab8 *g = (Unk020b7ab8 *) &data_020b797c.mUnk_13c;
+    struct Unkov003_020d1d38W *g = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     s32 v2 = v1->mUnk_14;
     if (v2 == 0) {
         return;
@@ -290,16 +284,16 @@ void func_ov003_020d05c4(Unkov003_020d0520 *a0) {
             }
         } break;
     }
-    v5 = a0->mUnk_14;
+    v5 = mUnk_14;
     if (v3 != v5) {
         if (v5) {
             v5->func_v4((Unkov003_020f953cY *) data_ov003_0211dde0);
         }
-        a0->mUnk_14 = v3;
+        mUnk_14 = v3;
         v6 = data_ov003_0211dde0;
         v6->mUnk_0c = v6->mUnk_10;
         v6->mUnk_10 = v2;
-        v7 = a0->mUnk_14;
+        v7 = mUnk_14;
         if (v7) {
             v7->Init(data_ov003_0211dde0);
         }
@@ -317,7 +311,7 @@ void CCaptureScene::func_v3() {
     func_0200cf88(v1);
     data_ov003_0211dde0->func_v8();
     if (mUnk_14) {
-        ((CCaptureState *) mUnk_14)->func_v3();
+        mUnk_14->func_v3();
     }
     ((Unk0200ce64 *) v1)->func_0200cf7c();
     func_0200d018(v1);
@@ -333,11 +327,11 @@ void CCaptureScene::func_v5() {
 }
 
 void CCaptureScene::func_v7(s32 a1) {
-    struct Unk01ff8050B **v1;
+    CCaptureState *v1;
 
     v1 = mUnk_14;
     if (v1 != 0) {
-        ((CCaptureState *) v1)->func_v2();
+        v1->func_v2();
     }
     data_ov003_0211dde0->func_v7();
 }

@@ -279,7 +279,22 @@ struct Unkov003_020f872c_2 {
     /* 000 */ struct Unkov003_020f872cB *mUnk_00;
     /* 004 */ u8 pad_04[0x1d0];
     /* 1d4 */ struct Unkov003_020f872cD *mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x35c];
+    /* 1d8 */ u8 pad_1d8[0xf0];
+    /* 2c8 */ s32 mUnk_2c8;
+    /* 2cc */ u8 pad_2cc[0x34];
+    /* 300 */ s32 mUnk_300;
+    /* 304 */ u8 pad_304[0xc];
+    /* 310 */ s32 mUnk_310;
+    /* 314 */ u8 pad_314[0x20];
+    /* 334 */ s32 mUnk_334;
+    /* 338 */ s32 mUnk_338;
+    /* 33c */ u8 pad_33c[0x6a];
+    /* 3a6 */ u8 mUnk_3a6;
+    /* 3a7 */ u8 pad_3a7[0x181];
+    /* 528 */ s32 mUnk_528;
+    /* 52c */ s32 mUnk_52c;
+    /* 530 */ u16 mUnk_530;
+    /* 532 */ u16 mUnk_532;
     /* 534 */ u8 mUnk_534;
     /* 535 */ u8 pad_535[0x3];
 };
@@ -305,33 +320,6 @@ void func_ov003_020f872c(Unkov003_020f872c_2 *a0) {
     }
 }
 
-struct Unkov003_020f8770Z;
-
-struct Unkov003_020f8770Y;
-
-struct Unkov003_020f8770X {
-    /* 000 */ struct Unkov003_020f8770Z *mUnk_00;
-    /* 004 */ s32 pad_04[116];
-    /* 1d4 */ struct Unkov003_020f8770Y *mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[60];
-    /* 2c8 */ s32 mUnk_2c8;
-    /* 2cc */ s32 pad_2cc[13];
-    /* 300 */ s32 mUnk_300;
-    /* 304 */ s32 pad_304[3];
-    /* 310 */ s32 mUnk_310;
-    /* 314 */ s32 pad_314[8];
-    /* 334 */ s32 mUnk_334;
-    /* 338 */ s32 mUnk_338;
-    /* 33c */ u8 pad_33c[0x6a];
-    /* 3a6 */ u8 mUnk_3a6;
-    /* 3a7 */ u8 pad_3a7[0x181];
-    /* 528 */ s32 mUnk_528;
-    /* 52c */ s32 mUnk_52c;
-    /* 530 */ u16 mUnk_530;
-    /* 532 */ u16 mUnk_532;
-    /* 534 */ u8 mUnk_534;
-};
-
 struct Unkov003_020f8770W;
 
 struct Unkov003_020f8770V {
@@ -353,7 +341,7 @@ static inline void func_ov003_020f8770_put(CActor *a, struct Unk020031ac p) {
     a->func_v9(p.mUnk_00, p.mUnk_04);
 }
 // non-matching: frame, sched
-void func_ov003_020f8770(Unkov003_020f8770X *a0, Unkov003_020f8770V *a1, u16 a2) {
+void func_ov003_020f8770(struct Unkov003_020f872c_2 *a0, Unkov003_020f8770V *a1, u16 a2) {
     a0->mUnk_534 = 1;
     a0->mUnk_530 = a2;
     a0->mUnk_532 = a2;

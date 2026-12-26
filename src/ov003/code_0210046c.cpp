@@ -270,45 +270,6 @@ void func_ov003_021009ec(Unkov003_02122cd8 *a0, s32 a1, s32 a2) {
     }
 }
 
-struct Unkov003_02100a38Z;
-
-struct Unkov003_02100a38Y {
-    /* 00 */ struct Unkov003_02100a38Z *mUnk_00;
-    /* 04 */ s32 pad_04[1];
-};
-
-struct Unkov003_02100a38U {
-    /* 0000 */ struct Unkov003_02100a38Y mUnk_00[83];
-    /* 0298 */ u8 mUnk_298[0xa68];
-    /* 0d00 */ s32 mUnk_d00;
-    /* 0d04 */ s32 pad_d04[65];
-    /* 0e08 */ u8 mUnk_e08[0x40];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ s32 mUnk_e4c;
-    /* 0e50 */ s32 mUnk_e50;
-    /* 0e54 */ CSkyEnvEffectManage *mUnk_e54;
-    /* 0e58 */ CSkyEnemyObjectManage *mUnk_e58;
-    /* 0e5c */ CSkyShotObjectManage *mUnk_e5c;
-    /* 0e60 */ s32 pad_e60[1266];
-    /* 2228 */ Unkov003_0211617c *mUnk_2228;
-    /* 222c */ s32 mUnk_222c;
-    /* 2230 */ s32 pad_2230[17];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ s32 mUnk_2278;
-    /* 227c */ s32 pad_227c[34];
-    /* 2304 */ s32 mUnk_2304;
-    /* 2308 */ s32 pad_2308[11];
-    /* 2334 */ s32 mUnk_2334;
-    /* 2338 */ s32 pad_2338[31];
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-};
-
 struct Unkov003_02100a38T {
     /* 000 */ s32 pad_00[71];
     /* 11c */ s32 mUnk_11c;
@@ -320,7 +281,6 @@ extern CSkyShotObjectManage data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
 void CSkyContext::func_v0(s32 a1) {
-    struct Unkov003_02100a38U *a0 = (Unkov003_02100a38U *) this;
     CSkyEnvEffectManage *v1 __attribute__((aligned(4)));
     CSkyEnemyObjectManage *v2;
     CSkyShotObjectManage *v3;
@@ -329,46 +289,46 @@ void CSkyContext::func_v0(s32 a1) {
     SetSyscallPage(7, (u8 *) data_ov003_0211c9c8);
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021c30(0);
-    a0->mUnk_e54 = &data_ov003_02126334;
-    a0->mUnk_e58 = &data_ov003_021263fc;
-    a0->mUnk_e5c = &data_ov003_02126420;
-    a0->mUnk_2228 = &data_ov003_0212653c;
-    ((CSkyContext *) a0)->func_ov003_021019cc();
-    (*(Unkov003_02100a38U **) &data_ov003_02123148) = a0;
-    func_0200e4f0((Unk0200e724Z *) a0->mUnk_e08, 0x80);
-    v1 = a0->mUnk_e54;
+    mUnk_e54 = &data_ov003_02126334;
+    mUnk_e58 = &data_ov003_021263fc;
+    mUnk_e5c = &data_ov003_02126420;
+    mUnk_2228 = &data_ov003_0212653c;
+    this->func_ov003_021019cc();
+    (*(CSkyContext **) &data_ov003_02123148) = this;
+    func_0200e4f0((Unk0200e724Z *) &mUnk_e08, 0x80);
+    v1 = mUnk_e54;
     v1->func_v3(0x80);
-    v2 = a0->mUnk_e58;
+    v2 = mUnk_e58;
     v2->func_v3(0x20);
-    v3 = a0->mUnk_e5c;
+    v3 = mUnk_e5c;
     v3->func_v3(0x20);
-    a0->mUnk_e48 = 0x4bd;
-    a0->mUnk_d00 = -1;
-    a0->mUnk_e4c = -1;
-    a0->mUnk_e50 = -1;
+    mUnk_e48 = 0x4bd;
+    mUnk_cfc.mUnk_04 = -1;
+    mUnk_e4c = -1;
+    mUnk_e50 = -1;
     v4 = 0;
-    a0->mUnk_2274 = v4;
-    a0->mUnk_2304 = v4;
-    a0->mUnk_222c = v4;
-    a0->mUnk_2278 = v4;
-    a0->mUnk_2334 = 0x2531;
-    a0->mUnk_23b4 = -1;
-    a0->mUnk_23b8 = 0x12345678;
-    a0->mUnk_23bc = v4;
-    a0->mUnk_23c0 = 0x6c078965;
-    a0->mUnk_23c4 = 0x5d588b65;
-    a0->mUnk_23c8 = 0x269ec3;
-    a0->mUnk_23cc = v4;
+    mUnk_2274 = v4;
+    mUnk_2304 = v4;
+    mUnk_222c = v4;
+    mUnk_2278 = (struct Unk02009064 *) v4;
+    mUnk_2334 = 0x2531;
+    mUnk_23b4 = -1;
+    mUnk_23b8 = 0x12345678;
+    mUnk_23bc = v4;
+    mUnk_23c0 = 0x6c078965;
+    mUnk_23c4 = 0x5d588b65;
+    mUnk_23c8 = 0x269ec3;
+    mUnk_23cc = v4;
     do {
-        ((CSkyContext *) a0)->mUnk_2310[v4].mUnk_00 = 0;
-        ((CSkyContext *) a0)->mUnk_2310[v4].mUnk_04 = 0;
+        this->mUnk_2310[v4].mUnk_00 = 0;
+        this->mUnk_2310[v4].mUnk_04 = 0;
         v4++;
     } while (v4 < 4);
-    func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 0, 0x38e, (void *) a0->mUnk_298);
+    func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 0, 0x38e, (void *) &mUnk_18.mUnk_280);
     func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 1, 0, 0);
     (*(Unkov003_02100a38T *) &data_ov003_02122cd8).mUnk_11c =
         (*(Unkov003_02100a38T *) &data_ov003_02122cd8).mUnk_11c | 0xa;
-    ((CSkyContext *) a0)->InitBase(a1);
+    this->InitBase(a1);
     func_ov003_02100394((Unkov003_02100394_2 *) &data_ov003_02122cd8, 1);
 }
 
@@ -438,7 +398,7 @@ void CSkyContext::func_v1(s32 a1) {
             func_ov003_02115748(&mUnk_1f70, a1);
         }
         if (mUnk_222c & 0x80000000) {
-            mUnk_2228->func_ov003_02116228((Unkov003_02100de4_2 *) this);
+            mUnk_2228->func_ov003_02116228(this);
         }
         if (mUnk_222c & 0x40) {
             mUnk_e54->func_v6(a1);

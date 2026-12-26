@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02010000.h"
 
+class CSkyContext;
+
 struct R02104bf0 {
     s32 x, y, w, h;
 };
@@ -11,7 +13,6 @@ struct Unkov003_02115bac;
 struct Unkov003_02115bac_3;
 struct Unkov003_02115e80;
 struct Unkov003_02115eacZ;
-struct Unkov003_02100de4_2;
 
 struct Unkov003_02115f94 {
     /* 0 */ u8 pad_00[0xc];
@@ -65,7 +66,7 @@ struct Unkov003_0211617c {
     void func_ov003_021161a0(s32 a1);
     void func_ov003_021161e0();
     void func_ov003_0211621c();
-    void func_ov003_02116228(struct Unkov003_02100de4_2 *a1);
+    void func_ov003_02116228(CSkyContext *a1);
     s32 func_ov003_021162cc(s32 a1, R02104bf0 a2, s32 a3, s32 a4);
     s32 func_ov003_02116348(s32 a1, Vec3 a2, s32 a3, s32 a4);
     s32 func_ov003_021163c4(s32 a1, s32 a2, s32 a3);

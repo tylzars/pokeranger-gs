@@ -7,13 +7,6 @@ struct Unk02010d78 {
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk02010d78B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ struct Unk02010d78 *mUnk_18;
-};
-
 class UnkStruct_02010d78 {
 public:
     virtual void func_v0();

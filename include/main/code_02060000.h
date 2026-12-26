@@ -37,6 +37,7 @@ public:
     void func_02060640();
     void func_02060750(s32 a1);
     void func_0206084c();
+    s32 func_02060444();
 
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 mUnk_14;

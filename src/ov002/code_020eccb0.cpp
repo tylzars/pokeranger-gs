@@ -83,7 +83,7 @@ s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B 
     return 0;
 }
 
-void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8cZ *a1) {
+void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1) {
     struct Unkov002_020ecd9cX *v1 __attribute__((aligned(4)));
     struct Unkov002_020ecd9cW *v2;
     u16 v3;
@@ -135,8 +135,8 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8c
     v14->mUnk_10 = 0;
 }
 
-s32 CFieldTargetObjectManage::func_v8() {
-    return (s32) new CFieldTargetObject();
+CActor *CFieldTargetObjectManage::func_v8() {
+    return new CFieldTargetObject();
 }
 
 CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ecf5c(s32 a1) {
@@ -218,7 +218,7 @@ CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ed510(s32 a1) {
     if (mUnk_08 != 0) {
         for (u32 i = 0; i < mUnk_04; i++) {
             if (mUnk_08[i] == 0) {
-                mUnk_08[i] = (s32) ((UnkStruct_020ed510B *) this)->func_ov002_020ecf5c(a1);
+                mUnk_08[i] = (CActor *) ((UnkStruct_020ed510B *) this)->func_ov002_020ecf5c(a1);
                 v1 = (CFieldTargetObject *) mUnk_08[i];
                 mUnk_0c++;
                 break;

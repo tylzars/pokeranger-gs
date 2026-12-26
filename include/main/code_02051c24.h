@@ -20,15 +20,6 @@ struct Unk02052688B {
     /* c */ s32 mUnk_0c;
 };
 class CActorEffect;
-struct Unk020523b8Z;
-
-struct Unk020523b8Z {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 pad_04[121];
-    /* 1e8 */ u8 mUnk_1e8;
-    /* 1e9 */ u8 pad_1e9[0x59];
-    /* 242 */ u16 mUnk_242;
-};
 
 class CLineBase {
 public:

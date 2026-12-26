@@ -9,15 +9,10 @@ struct Unkov002_02105514;
 struct Unkov002_02105590;
 struct Unkov002_02105a28;
 
-struct Unkov002_02105924 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 class CFieldNpcManage : public CFieldActorManage {
 public:
     virtual ~CFieldNpcManage() {}
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
 };
 
 struct Unkov002_0210575c {

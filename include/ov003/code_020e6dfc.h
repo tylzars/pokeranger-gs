@@ -10,9 +10,7 @@ struct Unk0200e61cZ;
 class CCaptureCircle;
 struct UnkStruct_020dce30;
 struct Unkov003_020e7488C;
-struct Unkov003_020e7488D;
 struct Unkov003_020e7488F;
-struct Unkov003_020de9c0;
 struct Unkov003_020e5580B_2;
 struct Unkov003_020e78b8Z;
 struct Unkov003_020e78c8Z;
@@ -23,19 +21,12 @@ struct Unkov003_020e70bcY {
 };
 
 struct Unkov003_020e7488F {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* 0 */ struct Unkov003_020de9c0 a;
+    /* 8 */ struct Unkov003_020de9c0 b;
 };
 
 struct Unkov003_020e7488C {
     /* 0 */ struct Unkov003_020e7488F mUnk_00[1];
-};
-
-struct Unkov003_020e7488D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 void func_ov003_020e6f5c(struct Unkov003_020e6f5c_14 *a0, Unk02010668 *a1);

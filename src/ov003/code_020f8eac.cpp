@@ -280,15 +280,6 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     func_02009e60((u8 *) b32);
 }
 
-struct Unkov003_020f967c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x1];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[0x68];
-    /* 70 */ s32 mUnk_70;
-};
-
 struct Unkov003_020f967cZ;
 
 struct Unkov003_020f967cY {
@@ -311,9 +302,8 @@ struct Unkov003_020f967cX {
 static inline s32 done967c(Unkov003_020f967cY *p) {
     return p->mUnk_24 == 0;
 }
-void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
-    struct Unkov003_020f967c *a0 = (Unkov003_020f967c *) this;
-    Unkov003_020d2284 *p1 = (Unkov003_020d2284 *) a1;
+void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
+    CCaptureContext *p1 = (CCaptureContext *) a1;
     s32 v2;
     s32 v3;
     struct Unkov003_020f967cY *v4;
@@ -322,84 +312,81 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
     struct Unkov003_020f967cX sp8;
     struct Unkov003_020f967cX sp0;
 
-    switch (a0->mUnk_04) {
+    switch (CCaptureState::CCaptureState::mUnk_04) {
         case 0:
             data_020b61b0.func_020224f0(0, 2, 0);
-            a0->mUnk_70 = 0x60;
-            a0->mUnk_06 = 0;
-            a0->mUnk_04 = 1;
-            a0->mUnk_06 = 0;
+            mUnk_70 = 0x60;
+            mUnk_06 = 0;
+            CCaptureState::CCaptureState::mUnk_04 = 1;
+            mUnk_06 = 0;
         case 1:
-            v2 = a0->mUnk_70;
+            v2 = mUnk_70;
             if (v2 != 0) {
                 v3 = v2 - 6;
-                a0->mUnk_70 = v3;
+                mUnk_70 = v3;
                 if (v3 < 0) {
-                    a0->mUnk_70 = 0;
+                    mUnk_70 = 0;
                 }
             } else {
-                a0->mUnk_06 = a0->mUnk_06 + 1;
-                if (a0->mUnk_06 >= 0x28) {
-                    v4 = (Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2);
+                mUnk_06 = mUnk_06 + 1;
+                if (mUnk_06 >= 0x28) {
+                    v4 = (Unkov003_020f967cY *) func_02012dd0(2);
                     ((CActor *) v4)->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2))
-                         ->mUnk_b0)
+                    ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_b0)
                         ->func_020139a0((Unk020031ac *) &sp8, 0xf);
-                    a0->mUnk_06 = 0;
-                    a0->mUnk_04 = 2;
-                    a0->mUnk_06 = 0;
+                    mUnk_06 = 0;
+                    CCaptureState::mUnk_04 = 2;
+                    mUnk_06 = 0;
                 }
             }
             break;
         case 2:
-            if (((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2))->mUnk_a8 >= 0x2c000) {
+            if (((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_a8 >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0)))->func_v6();
+                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0))
-                     ->mUnk_b0)
+                ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) func_02012dd0(0))->mUnk_b0)
                     ->func_020139a0((Unk020031ac *) &sp0, 3);
-                a0->mUnk_04 = 3;
-                a0->mUnk_06 = 0;
+                CCaptureState::mUnk_04 = 3;
+                mUnk_06 = 0;
             }
             break;
         case 3:
-            if (((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(0)))->func_v13() ==
-                0) {
-                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1)))->func_v6();
-                ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1))->mUnk_13c = 0x1f;
-                a0->mUnk_06 = 0;
-                a0->mUnk_04 = 5;
-                a0->mUnk_06 = 0;
+            if (((CActor *) ((Unkov003_020f967cY *) func_02012dd0(0)))->func_v13() == 0) {
+                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(1)))->func_v6();
+                ((Unkov003_020f967cY *) func_02012dd0(1))->mUnk_13c = 0x1f;
+                mUnk_06 = 0;
+                CCaptureState::mUnk_04 = 5;
+                mUnk_06 = 0;
             }
             break;
         case 5:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
-            v8 = a0->mUnk_06;
+            mUnk_06 = mUnk_06 + 1;
+            v8 = mUnk_06;
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((CActor *) ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1)))->func_v7();
-                a0->mUnk_04 = 6;
-                a0->mUnk_06 = v10;
+                ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(1)))->func_v7();
+                CCaptureState::mUnk_04 = 6;
+                mUnk_06 = v10;
             }
-            ((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(1))->mUnk_13c = v10;
+            ((Unkov003_020f967cY *) func_02012dd0(1))->mUnk_13c = v10;
             break;
         case 6:
-            if (done967c((Unkov003_020f967cY *) ((CActorManage *) a0->mUnk_08)->func_02012dd0(2)) == 1) {
-                a0->mUnk_04 = 7;
-                a0->mUnk_06 = 0;
+            if (done967c((Unkov003_020f967cY *) func_02012dd0(2)) == 1) {
+                CCaptureState::mUnk_04 = 7;
+                mUnk_06 = 0;
             }
             break;
         case 7:
-            a0->mUnk_06 = a0->mUnk_06 + 1;
-            if (a0->mUnk_06 > 9) {
+            mUnk_06 = mUnk_06 + 1;
+            if (mUnk_06 > 9) {
                 ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 8, 2);
-                a0->mUnk_04 = 8;
-                a0->mUnk_06 = 0;
+                CCaptureState::CCaptureState::mUnk_04 = 8;
+                mUnk_06 = 0;
             }
             break;
         case 8:
@@ -408,7 +395,7 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
             }
             break;
     }
-    ((CActorManage *) a0->mUnk_08)->CActorManage::func_v6(a2);
+    CActorManage::func_v6(a2);
 }
 
 void CCaptureBeforeState::func_v3() {

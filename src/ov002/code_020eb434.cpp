@@ -21,7 +21,7 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-s32 CFieldPartyNpcManage::func_v8() {
+CActor *CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }
 

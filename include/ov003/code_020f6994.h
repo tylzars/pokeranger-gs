@@ -5,7 +5,6 @@
 class CCapturePokemon;
 struct Unkov003_020f741cY;
 struct Unkov003_020f724c;
-struct Unkov003_020f2674;
 struct Unkov003_020f6b94;
 struct Unkov003_020f727c;
 struct Unkov003_020f727cB;

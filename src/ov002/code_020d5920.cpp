@@ -187,8 +187,8 @@ void CFieldContext::func_v17() {
     v1->func_v8();
 }
 
-void func_ov002_020d5d8c(struct Unkov002_020d5d8cZ *a0, s32 a1) {
-    a0->mUnk_1f28 = a1;
+void CFieldContext::func_ov002_020d5d8c(s32 a1) {
+    mUnk_1f28 = a1;
 }
 
 CFieldWildPokemon *CFieldContext::func_v15() {

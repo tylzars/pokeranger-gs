@@ -42,7 +42,7 @@ static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
 
 void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     struct Unkov003_020d4fc0 *a0 = (struct Unkov003_020d4fc0 *) param_1;
-    struct Unkov003_020d2284 *g = data_ov003_0211e224.mUnk_00;
+    CCaptureContext *g = data_ov003_0211e224.mUnk_00;
     CCapturePlayer *p = func_ov003_020d4fc0_inline();
 
     for (s32 i = 0; i < 8; i++) {
@@ -119,7 +119,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     }
     for (s32 i = 0; i < 8; i++) {
         if (a0->mUnk_00[i] != 0) {
-            a0->mUnk_20 += func_ov003_020d52a8((struct Unkov003_020d52a8 *) a0, i);
+            a0->mUnk_20 += func_ov003_020d52a8(a0, i);
         }
     }
     if (a0->mUnk_20 >= 10) {
@@ -144,7 +144,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     }
 }
 
-s32 func_ov003_020d52a8(struct Unkov003_020d52a8 *a0, s32 a1) {
+s32 func_ov003_020d52a8(struct Unkov003_020d4fc0 *a0, s32 a1) {
     return data_ov003_0211abac[a0->mUnk_00[a1]];
 }
 

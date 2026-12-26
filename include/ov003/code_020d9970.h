@@ -8,7 +8,6 @@
 
 struct Unkov003_020da43c;
 struct Unk01ff8050B;
-struct Unk020b7ab8;
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
 struct Unkov003_020d1d38W;
@@ -20,17 +19,17 @@ struct Unkov003_020db71cC;
 struct Unkov003_020dcb38;
 
 struct Unk020031ac;
-struct Unk020b7ab8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
+struct Unkov003_020d1d38W {
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u16 mUnk_02;
+    /* 004 */ u16 mUnk_04;
+    /* 006 */ u16 mUnk_06;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ u8 mUnk_10;
+    /* 011 */ u8 pad_11[0x3];
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ u16 mUnk_18;
 };
 
 class UnkStruct_ov003_020d9b80 : public UnkStruct_0205f6c8 {
@@ -118,6 +117,7 @@ public:
     void func_ov003_020dbab0();
     void func_ov003_020dbc04();
     void func_ov003_020dbfcc();
+    void func_ov003_020f8dd4(s32 a1, s32 a2);
 
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;
@@ -136,19 +136,6 @@ public:
     /* 1430 */ s32 mUnk_1430;
     /* 1434 */ CActor mUnk_1434;
     /* 1608 */ s32 mUnk_1608;
-};
-
-struct Unkov003_020d1d38W {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
 };
 
 struct Unkov003_020da348 {
@@ -207,3 +194,13 @@ extern struct Unkov003_020dcb38 data_ov003_0211e538;
 void func_ov003_020da39c(struct Unkov003_020da39c *a0);
 void func_ov003_020da414(u8 *a0);
 void func_ov003_020da43c(struct Unkov003_020da43c *a0);
+
+struct Unk0204f2c4_30 {
+    /* 000 */ s32 *mUnk_00;
+    /* 004 */ Unk0204f508 mUnk_04;
+    /* 1d8 */ struct Unk02050568B *mUnk_1d8;
+    /* 1dc */ u8 pad_1dc[0x8];
+    /* 1e4 */ struct Unk02058a20_20 *mUnk_1e4;
+    /* 1e8 */ u8 pad_1e8[0x10];
+    /* 1f8 */ class CPokemonSkill mUnk_1f8;
+};

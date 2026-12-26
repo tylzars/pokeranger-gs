@@ -8,8 +8,7 @@ struct Unkov002_020f1a90C;
 struct Unkov002_020eddf0Z;
 struct Unkov002_020ede30Z;
 struct Unkov002_020ee100Y;
-struct Unkov002_020ee290Y;
-struct Unkov002_020ee290Z;
+struct Unkov002_020edc20_3;
 struct Unkov002_020f19b0Z;
 
 class CFieldTargetObjectPokeSwitch : private CFieldTargetObject {
@@ -40,18 +39,6 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 };
 
-struct Unkov002_020ee290Y {
-    /* 000 */ struct Unkov002_020ee290Z *mUnk_00;
-    /* 004 */ s32 pad_04[533];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c[5];
-};
-
-struct Unkov002_020ee290Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 struct Unkov002_020f19b0Z {
     /* 000 */ s32 pad_00[1];
     /* 004 */ s32 mUnk_04;
@@ -63,7 +50,7 @@ struct Unkov002_020f19b0Z {
 
 extern u8 data_ov002_02122e4c[];
 
-void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0);
+void func_ov002_020f1cb8(struct Unkov002_020edc20_3 *a0);
 
 struct Unkov002_020f1cb8 {
     /* 000 */ u8 pad_000[0x8];

@@ -10,7 +10,6 @@ struct Unk02009064;
 class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
 struct Unkov003_020d8ee0Y;
-struct Unkov003_020d8ee0Z;
 
 class CCaptureUpperPokemonScreen : public UnkStruct_02112d98 {
 public:
@@ -47,11 +46,4 @@ struct Unkov003_020d8ee0Y {
     /* 2c */ s32 mUnk_2c;
 };
 
-struct Unkov003_020d8ee0Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u8 mUnk_08;
-};
-
-void func_ov003_020d9518(struct Unkov003_020d9518 *a0);
-void func_ov003_020d9594(struct Unkov003_020d9594 *a0);
 void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1);

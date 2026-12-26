@@ -39,7 +39,7 @@ void CCapturePichuSupport::func_v2(s32 a1) {
     CActor *v2 = &mUnk_1fc;
     v2->func_v2(a1);
     struct Unkov003_020db134Z *v3 = mUnk_1f8;
-    func_ov003_020f8dd4((struct Unkov003_020f8dd4 *) this, v3->mUnk_4a << 0xc, v3->mUnk_4b << 0xc);
+    func_ov003_020f8dd4(v3->mUnk_4a << 0xc, v3->mUnk_4b << 0xc);
     switch (mUnk_1e4) {
         case 1:
             func_ov003_020db440();

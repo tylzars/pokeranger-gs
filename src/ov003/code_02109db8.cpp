@@ -62,7 +62,7 @@ void CSkyActor::func_v3() {
     if (mUnk_1c == 0 || mUnk_10 == 0) {
         return;
     }
-    struct Unk0200fe58C *a = func_0200fe58((Unk0200fe58 *) mUnk_1c, (Unk0200fe58Y *) mUnk_10);
+    struct Unk0200fe58C *a = func_0200fe58(mUnk_1c, (Unk0200fe58Y *) mUnk_10);
     if (a == 0) {
         return;
     }
@@ -124,8 +124,7 @@ void CSkyActor::func_v3() {
     }
     if (b != mUnk_18) {
         if (c->func_ov003_0210a200_inline()) {
-            if (mUnk_148.func_020114b8(
-                    c, (Unk020136c4B *) ((Unk0200fe58 *) mUnk_1c)->func_ov003_0210a200_inline(a->mUnk_00))) {
+            if (mUnk_148.func_020114b8(c, (Unk020136c4B *) mUnk_1c->func_ov003_0210a200_inline(a->mUnk_00))) {
                 mUnk_18 = b;
             }
         } else {
@@ -235,13 +234,12 @@ void func_ov003_0210a74c(CSkyActor *a0, Unkov003_0210a74cX *a1, Unkov003_0210a74
     a2->mUnk_04 = a2->mUnk_04 + ((s32) (((s64) v11 * v6 + 0x800) >> 12) + (s32) (((s64) v12 * v7 + 0x800) >> 12));
 }
 
-void func_ov003_0210a90c(Unkov003_0210a90cZ *a0, Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
-    a0->mUnk_224 = a1;
-    a0->mUnk_218 = a2;
-    a0->mUnk_21c = a3;
-    a0->mUnk_220 = a4;
-    ((CActor *) a0)
-        ->func_02010668(func_0200e9cc(a0->mUnk_224, a0->mUnk_218, a0->mUnk_21c, a0->mUnk_220, 0, 0, 0, 0, 0, 0), 0);
+void CSkyShadow::func_ov003_0210a90c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_224 = a1;
+    mUnk_218 = a2;
+    mUnk_21c = a3;
+    mUnk_220 = a4;
+    ((CActor *) this)->func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
 void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {

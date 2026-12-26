@@ -33,29 +33,17 @@
 #include "main/code_020596a0.h"
 #include "g3_inlines.h"
 
-struct Unkov002_02117208 {
-    /* 0000 */ u8 pad_00[0x64];
-    /* 0064 */ u8 mUnk_64[0x2584];
-    /* 25e8 */ struct Unkov002_02117208C *mUnk_25e8;
-};
-
-struct Unkov002_02117208C {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CReleaseScene::func_v3() {
-    struct Unkov002_02117208 *a0 = (struct Unkov002_02117208 *) this;
-    struct Unkov002_02117208C **v1;
+    CActorManage *v1;
 
-    func_020182e8(a0->mUnk_64);
+    func_020182e8((u8 *) &mUnk_64);
     data_020b4da4.func_0201dd18();
     func_0200ce88(&data_020ab4a0);
     G3X_Reset();
     func_0200cf88(&data_020ab4a0);
     G3_PushMtx();
-    v1 = &a0->mUnk_25e8;
-    ((UnkVirtuals *) v1)->func_v7();
+    v1 = &mUnk_25e8;
+    v1->func_v3();
     data_020bd31c->func_02059f14();
     data_020b7b38.func_02041d28();
     data_020ab4a0.func_0200cf7c();

@@ -133,7 +133,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
             }
             break;
         case 9:
-            if (func_ov003_0210d9d8((Unkov003_0210d9d8 *) this, mUnk_2a8) == 1) {
+            if (func_ov003_0210d9d8(mUnk_2a8) == 1) {
                 mUnk_258 = 0;
             } else {
                 v2->mUnk_e54->mUnk_34 = mUnk_278;
@@ -356,7 +356,7 @@ void CSkyPlayer::func_ov003_0210c91c() {
     s32 v6;
     s32 v7;
 
-    v1 = mUnk_262 >> 4 << 1;
+    v1 = (u16) mUnk_262 >> 4 << 1;
     v2 = mUnk_25c;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
@@ -390,7 +390,7 @@ s32 func_ov003_0210c9dc(CSkyPlayer *a0) {
     Unk020031ac sp0;
 
     v1 = 0;
-    v2 = a0->mUnk_262 >> 4 << 1;
+    v2 = (u16) a0->mUnk_262 >> 4 << 1;
     v3 = a0->mUnk_25c;
     a0->mUnk_280.x = a0->mUnk_280.x - (s32) (((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2]) + 0x800) >> 12);
     a0->mUnk_280.z = a0->mUnk_280.z - (s32) ((((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2 + 1])) + 0x800) >> 12);

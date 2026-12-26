@@ -63,16 +63,6 @@ void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
     mUnk_f0.mUnk_04 = v4;
 }
 
-struct Unk0204f2c4_30 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ Unk0204f508 mUnk_04;
-    /* 1d8 */ struct Unk02050568B *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_20 *mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x10];
-    /* 1f8 */ class CPokemonSkill mUnk_1f8;
-};
-
 struct Unk020b617c_23 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
     /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
@@ -417,7 +407,7 @@ void func_ov003_020dd34c(Unkov003_020dd34cX *a0, s32 a1) {
     a0->mUnk_23f = 0;
     a0->mUnk_8e = 0;
     a0->mUnk_2720 = 0;
-    func_ov003_020e92c8((Unkov003_020e92f4W *) a0->mUnk_273c, (Unkov003_020e9580B *) a0);
+    ((Unkov003_020e92ac *) a0->mUnk_273c)->func_ov003_020e92c8((Unkov003_020e9580B *) a0);
     a0->mUnk_1b = 0;
     a0->mUnk_1c = 0;
     a0->mUnk_1d = 0;
@@ -449,7 +439,7 @@ void func_ov003_020dd34c(Unkov003_020dd34cX *a0, s32 a1) {
     a0->mUnk_44b0 = v4;
     func_0205aea4((Unk0205aea4 *) v4, 2);
     if (((CCaptureContext *) a0->mUnk_44c8)->func_ov003_020d4088() == 0) {
-        if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
+        if (func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
             func_ov003_020ed18c((Unkov003_020ed18c *) (s32) func_ov003_020e0518((void *) a0));
             v4 = func_ov003_020d40e0((Unkov003_020f93e4Y *) a0->mUnk_44c8) == 0;
             v5 = (s32) new Unkov003_020eb7c4();
@@ -470,7 +460,7 @@ void func_ov003_020dd34c(Unkov003_020dd34cX *a0, s32 a1) {
         a0->mUnk_33a8 = v9;
         func_ov003_020d4774(v9);
     }
-    if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) == 0) {
+    if (func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) == 0) {
         a0->mUnk_23c = 0;
         a0->mUnk_23d = 0;
     }

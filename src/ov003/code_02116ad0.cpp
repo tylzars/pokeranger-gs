@@ -70,7 +70,7 @@
 #include "ov003/code_020ef41c.h"
 
 void CSkyCapturePokemon::func_v2(s32 a1) {
-    s32 *v2;
+    struct Unk02010668 *v2;
     s32 v3;
     s32 v4;
     s32 v7;

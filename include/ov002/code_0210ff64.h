@@ -27,7 +27,7 @@ class CCommuPlayerManage : public CActorManage {
 public:
     virtual ~CCommuPlayerManage() {}
     virtual void func_v6(s32 a1);
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
 };
 

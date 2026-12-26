@@ -65,14 +65,10 @@ class CActor;
 class CFieldPlayer;
 class CMultiPlayCaptureInfo;
 class CMultiPlayQuestExperience;
-struct Unkov002_020d5d8cZ;
 struct Unkov002_02116418Z;
 class CActor;
 struct Unkov002_02117a58Y;
 struct Unkov002_02117a58Z;
-struct Unkov003_02100078Z;
-struct Unkov003_02100174W;
-struct Unkov003_02100174Z;
 class CSkyState;
 class CSkyContext;
 class CStaffrollContext;
@@ -169,7 +165,7 @@ public:
     void func_ov003_020d01a4();
 
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ struct Unk01ff8050B **mUnk_14;
+    /* 14 */ class CCaptureState *mUnk_14;
 };
 
 class CRetryScene : public CScene {
@@ -940,7 +936,7 @@ class CSkyScene : public CScene {
 public:
     CSkyScene();
     void func_ov003_02100078();
-    s32 func_ov003_02100174(struct Unkov003_02100174W *a1, s32 a2);
+    s32 func_ov003_02100174(class CSkyContext *a1, s32 a2);
     void func_ov003_0210029c();
     virtual ~CSkyScene();
     virtual s32 func_v2();
@@ -952,8 +948,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
 
-    /* 10 */ struct Unkov003_02100174Z **mUnk_10;
-    /* 14 */ struct Unkov003_02100078Z *mUnk_14;
+    /* 10 */ class CSkyState *mUnk_10;
+    /* 14 */ class CSkyContext *mUnk_14;
 };
 
 class CFieldScene : public CScene {

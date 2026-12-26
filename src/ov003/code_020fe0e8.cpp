@@ -61,7 +61,7 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     CCapturePokemonManage *v1;
     struct Unkov003_020edb9c_3 *v2;
     CCapturePokemon *v3;
-    s32 v4;
+    CCaptureUpperNormalScreen *v4;
 
     v1 = data_ov003_0211e22c_inline();
     func_02041998((Unk02041998 *) (&data_020b797c), (u16) *a0, 0, 0, 0);
@@ -69,9 +69,9 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     v2 = (Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = (CCapturePokemon *) v1->func_ov003_020f37b8((s32) 0, (s32) 1, (Unk020b7988 *) pD, (FN **) v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
-    v4 = data_ov003_0211e224.mUnk_00->mUnk_08->mUnk_0c;
-    func_ov003_020d6958((CCaptureUpperNormalScreen *) v4);
-    func_ov003_020d6b74((CCaptureUpperNormalScreen *) v4);
+    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224.mUnk_00->mUnk_08->mUnk_0c;
+    func_ov003_020d6958(v4);
+    func_ov003_020d6b74(v4);
     return 0;
 }
 
@@ -389,7 +389,7 @@ s32 CCommuCaptureScene::func_v2() {
     } else {
         ((s32(*)(...)) func_ov003_020fe76c)(this);
     }
-    v1 = ::func_ov003_020d0544((Unkov003_020d0520 *) this);
+    v1 = func_ov003_020d0544();
     func_ov003_020fe888();
     v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->vfunc_74()];
     v5 = func_ov003_020feb84()->vfunc_74();

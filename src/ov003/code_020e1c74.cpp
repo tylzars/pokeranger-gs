@@ -41,7 +41,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     s32 v2;
     s32 v3;
     CCaptureCommandManage *v4;
-    struct Unkov003_020f2674 *v5;
+    CCapturePokemon *v5;
     struct Unk02056300 *v6;
     struct Unkov003_020e1c74B *v7;
     struct Vec3 *v8;
@@ -69,7 +69,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
         v2 = 3;
     }
     func_02012f04(&b14, (CActorManage *) v16);
-    while ((v5 = (Unkov003_020f2674 *) (void *) func_02012f54(&b14)) != 0) {
+    while ((v5 = (CCapturePokemon *) (void *) func_02012f54(&b14)) != 0) {
         if (v5->mUnk_21b == 2) {
             v14 = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[2], v2);
             b38.mUnk_00 = mUnk_158;
@@ -197,7 +197,7 @@ void func_ov003_020e20c0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
         p->mUnk_240[i].mUnk_148.mUnk_1c = v5;
         CActor *o = &p->mUnk_240[i];
         struct Unkov003_020e7488F *src = &points->mUnk_00[i * n / 0x14];
-        o->func_v9(src->mUnk_00, src->mUnk_04);
+        o->func_v9(src->a.mUnk_00, src->a.mUnk_04);
         Unk020031ac pos = *(Unk020031ac *) a1;
         Unk020031ac *cur = o->func_v11();
         pos.mUnk_00 -= cur->mUnk_00;
@@ -219,7 +219,7 @@ void CCapturePlayer::func_ov003_020e21c8(Unk020031ac *a1, CCaptureCircle *a2, s3
         struct Unkov003_020e7488F *point = &points->mUnk_00[i * count / 0x14];
         mUnk_240[i].mUnk_148.mUnk_18 = scale;
         mUnk_240[i].mUnk_148.mUnk_1c = scale;
-        actors[i].func_v9(point->mUnk_00, point->mUnk_04);
+        actors[i].func_v9(point->a.mUnk_00, point->a.mUnk_04);
         Unk020031ac diff = *a1;
         Unk020031ac *pos = actors[i].func_v11();
         diff.mUnk_00 -= pos->mUnk_00;

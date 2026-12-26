@@ -13,7 +13,6 @@ struct Unkov003_020f4954_2;
 struct Unk020108b8;
 UnkStruct_020139a0;
 struct Unk020a1e78;
-class UnkStruct_020f79e8;
 struct Unkov003_020edb9cC;
 struct Unkov003_020edb9cD;
 struct Unkov003_020edb9cF;
@@ -30,13 +29,6 @@ struct Unkov003_020f49f0Z;
 class CCaptureCommandManage;
 struct Unkov003_020f4cf0;
 struct Unkov003_020f7ae0;
-
-class UnkStruct_020f79e8 {
-public:
-    virtual ~UnkStruct_020f79e8();
-
-    /* 4 */ struct Unkov003_020f7ae0 *mUnk_04;
-};
 
 struct Unkov003_020edb9cM {
     /* 00 */ u8 mUnk_00[0x4];

@@ -137,8 +137,7 @@ void func_ov003_020e6fc4(Unkov003_020e6f5c_14 *a0, s32 a1) {
     a0->mUnk_174 = v1;
     v2 = a1;
     a0->mUnk_1e4.mUnk_14 = a0->mUnk_00;
-    if (!(Unkov003_020e45d8 *) func_ov003_020d40cc(
-            (CCaptureContext *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00)) {
+    if (!func_ov003_020d40cc((CCaptureContext *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00)) {
         v2 = 0;
     }
     switch (v2) {

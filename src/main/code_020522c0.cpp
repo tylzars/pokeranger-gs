@@ -24,8 +24,8 @@ CActorEffectManage::CActorEffectManage() {}
 
 CActorEffectManage::~CActorEffectManage() {}
 
-s32 CActorEffectManage::func_v8() {
-    return (s32) new CActorEffect;
+CActor *CActorEffectManage::func_v8() {
+    return new CActorEffect;
 }
 
 UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
@@ -38,7 +38,7 @@ UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
     }
     for (i = 0; i < mUnk_04; i++) {
         if (!mUnk_08[i]) {
-            mUnk_08[i] = (s32) func_020523b8(a1);
+            mUnk_08[i] = (CActor *) func_020523b8(a1);
             v1 = (UnkStruct_02051784 *) mUnk_08[i];
             mUnk_0c++;
             break;
@@ -47,18 +47,18 @@ UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
     return v1;
 }
 
-struct Unk020523b8Z *func_020523b8(s32 a0) {
+CActorEffect *func_020523b8(s32 a0) {
     switch (a0) {
         case 0:
-            return (struct Unk020523b8Z *) new CActorEffect;
+            return new CActorEffect;
         case 1:
-            return (struct Unk020523b8Z *) new CActorEffectBullet;
+            return new CActorEffectBullet;
         case 2:
-            return (struct Unk020523b8Z *) new CActorEffectDirect;
+            return new CActorEffectDirect;
         case 3:
-            return (struct Unk020523b8Z *) new CActorEffectExplosion;
+            return new CActorEffectExplosion;
         case 4:
-            return (struct Unk020523b8Z *) new CActorEffectLump;
+            return new CActorEffectLump;
         default:
             return 0;
     }

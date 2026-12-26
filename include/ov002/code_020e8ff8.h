@@ -30,6 +30,8 @@ public:
     /* 028 */ s32 mUnk_28;
 };
 
+struct Unkov002_020e98a4;
+struct Unk020bd31c;
 class CFieldCompanionState : public CFieldPokemonState {
 public:
     CFieldCompanionState() {

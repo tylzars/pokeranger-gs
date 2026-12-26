@@ -12,7 +12,6 @@ struct Unkov003_020d4d38B_2;
 struct Unk020291bcB;
 struct Unk0205b1f8;
 struct Unkov003_020d4d38B;
-struct Unkov003_020d52a8;
 struct Unkov003_020d52bc;
 
 class CCaptureParticle : public CDrawable {
@@ -53,24 +52,28 @@ struct UnkStruct_020d4908 {
 struct UnkStruct_020d5304 {
     UnkStruct_020d5304();
     ~UnkStruct_020d5304();
+    void func_ov003_020d5604();
+    void func_ov003_020d5610();
+    void func_ov003_020d56f4(s32 a1);
+    void func_ov003_020d5830();
+    void func_ov003_020d5860(s32 a1);
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CActor mUnk_1d4;
     /* 3a8 */ UnkStruct_0205aec4 mUnk_3a8;
-    /* 97c */ u8 pad_97c[0x8];
-};
-
-struct Unkov003_020d52a8 {
-    /* 00 */ s32 mUnk_00[8];
-    /* 20 */ s32 mUnk_20;
+    /* 97c */ u16 mUnk_97c;
+    /* 97e */ u8 mUnk_97e;
+    /* 97f */ u8 mUnk_97f;
+    /* 980 */ u8 mUnk_980;
+    /* 981 */ u8 pad_981[0x3];
 };
 
 struct Unkov003_020d4fc0 {
-    /* 00 */ s32 mUnk_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x1];
-    /* 29 */ u8 mUnk_29;
+    /* 000 */ s32 mUnk_00[8];
+    /* 020 */ s32 mUnk_20;
+    /* 024 */ s32 mUnk_24;
+    /* 028 */ u8 pad_28[0x1];
+    /* 029 */ u8 mUnk_29;
 };
 
 extern s32 data_ov003_0211abac[];

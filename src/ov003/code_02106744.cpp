@@ -48,7 +48,7 @@ static inline u8 func_v0_inline6(Unk020bd32c *a, s32 b) {
     return func_v0_inline(a)->mUnk_40[b];
 }
 
-static inline void func_ov003_02106744_inline(struct Unk020b7ab8 *p) {
+static inline void func_ov003_02106744_inline(struct Unkov003_020d1d38W *p) {
     p->mUnk_00 = 0;
     p->mUnk_02 = 0xffff;
     p->mUnk_04 = 0;
@@ -92,7 +92,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     func_02012dd0(0)->func_v15(0x7fff);
 
     Unk020bd32c *h = &data_020bd32c;
-    struct Unk020b79e8 *e = (struct Unk020b79e8 *) &data_020b797c.mUnk_6c;
+    struct Unkov003_020d9b80W *e = (struct Unkov003_020d9b80W *) &data_020b797c.mUnk_6c;
     e->mUnk_00 = func_v0_inline2(h);
     e->mUnk_04 = ((Unk020bd32c *) ((s32) h))->func_0205d804();
     e->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(h);
@@ -123,7 +123,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         (struct Unkov003_02106744C *) data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mUnk_04);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
-    struct Unk020b7ab8 *q = (struct Unk020b7ab8 *) &data_020b797c.mUnk_13c;
+    struct Unkov003_020d1d38W *q = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     func_ov003_02106744_inline(q);
     if (f->mUnk_48 == 3) {
         q->mUnk_06 |= 1;

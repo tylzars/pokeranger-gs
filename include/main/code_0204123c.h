@@ -13,7 +13,7 @@ struct Unk020291bcB;
 struct Unk020411c4;
 struct Unk020417a4Z;
 struct Unk020418ac;
-struct Unk020418d4Y;
+struct Unkov002_02111658D;
 struct Unk02041998;
 struct Unk02041998B;
 struct Unkov002_02113460U;
@@ -108,5 +108,5 @@ public:
 u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_020418ac(struct Unk020418ac *a0);
-void func_020418d4(struct Unk020418d4Y *a0);
+void func_020418d4(struct Unkov002_02111658D *a0);
 void func_02041998(struct Unk02041998 *a0, s32 a1, s32 a2, s32 a3, u16 a4);

@@ -119,11 +119,11 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
             struct Unk02021700B *e = func_02021700(&b->mUnk_56a0);
-            if ((e == NULL || !StartNamedFunction(mUnk_58, e, func_ov002_020d85b0((s32) b))) &&
+            if ((e == NULL || !StartNamedFunction(mUnk_58, e, b->func_ov002_020d85b0())) &&
                 data_020b61b0.func_02022610(0)) {
                 data_020b61b0.func_020224f0(0, 16, 1);
             }
-            func_ov002_020d85bc((struct Unkov002_020d85bcZ *) b);
+            b->func_ov002_020d85bc();
             mUnk_48 = 5;
             return;
         }

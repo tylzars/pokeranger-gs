@@ -55,9 +55,9 @@ s32 func_ov003_020fde3c(Unkov003_020fde3c *a0) {
         case 1:
             return (s32) v2->mUnk_00[a0->mUnk_04];
         case 2:
-            return func_ov003_020e4db0((Unkov003_0211e230_32 *) v2);
+            return func_ov003_020e4db0((Unkov003_020e45d8 *) v2);
         case 8:
-            return func_ov003_020e4e3c((Unkov003_0211e230_32 *) v2);
+            return func_ov003_020e4e3c((Unkov003_020e45d8 *) v2);
     }
     v3 = v2->mUnk_00[a0->mUnk_04];
     switch (v1) {

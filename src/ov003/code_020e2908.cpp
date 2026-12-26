@@ -24,6 +24,7 @@
 #include "main/code_02058300.h"
 #include "ov002/code_0210b420.h"
 #include "ov003/code_020e3874.h"
+#include "ov003/code_020d9970.h"
 
 s32 data_ov003_0211b2c8[100] = {
     0,      0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1400, 0x1400, 0x1400, 0x1400, 0x1400, 0x1800, 0x1800,
@@ -35,7 +36,7 @@ s32 data_ov003_0211b2c8[100] = {
     0x4c00, 0x4c00, 0x4c00, 0x5000, 0x5000, 0x5000, 0x5000, 0x5000, 0x5400, 0x5400, 0x5400, 0x5400, 0x5400,
     0x5800, 0x5800, 0x5800, 0x5800, 0x5800, 0x5c00, 0x5c00, 0x5c00, 0x5c00};
 
-s32 func_ov003_020e2908(void *a0, Unkov003_020e2908Z *a1) {
+s32 func_ov003_020e2908(void *a0, struct Unkov003_020e27c0B *a1) {
     struct Unkov003_020e2908Y *v1;
     s32 v2;
     struct Unkov003_020e2908Y *v3;
@@ -73,7 +74,7 @@ s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
 
     v1 = a1;
     v2 = a2;
-    if ((s32) func_ov003_020d40cc(((CCapturePlayer *) a0)->mUnk_44c8) != 0) {
+    if (func_ov003_020d40cc(((CCapturePlayer *) a0)->mUnk_44c8) != 0) {
         s32 sp0[4] = {0, 20, 40, 50};
         if (v2 > 3) {
             v2 = 3;
@@ -170,7 +171,7 @@ s32 func_ov003_020e2afc(Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3) {
     s32 v19;
 
     v1 = 0;
-    if ((Unkov003_020e45d8 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
+    if (func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8)) {
         v2 = a0->mUnk_44c8;
         if ((v2->mUnk_2d & 1) == 0) {
             switch (a0->mUnk_1b8) {
@@ -287,16 +288,6 @@ struct Unk0202208c_21 {
     /* 159 */ u8 mUnk_159;
 };
 
-struct Unk0204f2c4_45 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ Unk0204f508 mUnk_04;
-    /* 1d8 */ struct Unk02050568B *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_20 *mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x10];
-    /* 1f8 */ class CPokemonSkill mUnk_1f8;
-};
-
 struct Unk020b617c_38 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
     /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
@@ -333,7 +324,7 @@ struct Unk020b617c_38 {
     /* 01d2 */ u8 mUnk_1d2;
     /* 01d3 */ u8 pad_1d3[0x1];
     /* 01d4 */ void *mUnk_1d4;
-    /* 01d8 */ struct Unk0204f2c4_45 mUnk_1d8;
+    /* 01d8 */ struct Unk0204f2c4_30 mUnk_1d8;
     /* 07dc */ s32 mUnk_7dc;
     /* 07e0 */ s32 mUnk_7e0;
     /* 07e4 */ s32 mUnk_7e4;

@@ -43,19 +43,19 @@ void CActor::func_v3() {
     Unk020031ac *v8;
     s32 v4;
     Unk0201071cF *v6;
-    Unk0200fe58 *v1;
+    Unk02010668 *v1;
     s32 v2;
     s32 v7;
     u32 v11;
     s32 v12;
     s32 v13;
     s32 v14;
-    Unk0200fe58 *v15;
+    Unk02010668 *v15;
     u32 v16;
     Unk0201071cB *v17;
     s32 v18;
 
-    v1 = (Unk0200fe58 *) mUnk_1c;
+    v1 = mUnk_1c;
     if (!v1) {
         return;
     }
@@ -89,7 +89,7 @@ void CActor::func_v3() {
             if (v4 != mUnk_18) {
                 v14 = v6->mUnk_08 != 0;
                 if (v14 != 0) {
-                    v15 = (Unk0200fe58 *) mUnk_1c;
+                    v15 = mUnk_1c;
                     v16 = v3->mUnk_00;
                     v17 = v15->mUnk_20;
                     v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
@@ -107,7 +107,7 @@ void CActor::func_v3() {
 
 void CActor::func_v5(s32 a1, s32 a2) {
     CActor *a0 = this;
-    s32 *v1;
+    Unk02010668 *v1;
     Unk0200fe6cB *v2;
 
     if (a0->mUnk_0c == a1 && a2 == 0) {

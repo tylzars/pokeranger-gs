@@ -7,7 +7,6 @@
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 
-struct Unkov002_020dad98;
 class CFieldContext;
 struct UnkStruct_020dad98;
 struct Unk01ff8050B;
@@ -28,7 +27,7 @@ public:
 class CFieldEventActorManage : public CActorManage {
 public:
     virtual ~CFieldEventActorManage() {}
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
 };
 
 struct Unkov002_020da370B {
@@ -75,7 +74,6 @@ inline CFieldContext::~CFieldContext() {
 #include "ov002/code_020d3a54.h"
 
 struct Unk02012e70;
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020db5b4Z;
 struct Unkov002_020dfaa8Y;
@@ -117,13 +115,25 @@ public:
 };
 
 struct Unkov002_020db5b4Y {
-    /* 0000 */ s32 pad_00[67];
+    /* 0000 */ struct Unkov002_020e9918Y *mUnk_00;
+    /* 0004 */ u8 pad_04[0x108];
     /* 010c */ s32 mUnk_10c;
-    /* 0110 */ s32 pad_110[1921];
+    /* 0110 */ u8 pad_110[0x1ce8];
+    /* 1df8 */ u8 mUnk_1df8[0x11c];
     /* 1f14 */ s32 mUnk_1f14;
     /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 pad_1f1c[154];
+    /* 1f1c */ u8 pad_1f1c[0x4];
+    /* 1f20 */ struct Unkov002_020f7764Z *mUnk_1f20;
+    /* 1f24 */ u8 pad_1f24[0x260];
     /* 2184 */ struct Unkov002_020db5b4Z *mUnk_2184;
+    /* 2188 */ u8 pad_2188[0x130];
+    /* 22b8 */ u16 mUnk_22b8;
+    /* 22ba */ u8 pad_22ba[0x7a];
+    /* 2334 */ s32 mUnk_2334;
+    /* 2338 */ struct Unkov002_020f7764Z *mUnk_2338;
+    /* 233c */ struct Unkov002_020f7764Z *mUnk_233c;
+    /* 2340 */ s32 mUnk_2340;
+    /* 2344 */ struct Unkov002_020f7764Z *mUnk_2344;
 };
 
 struct Unkov002_020db5b4Z {

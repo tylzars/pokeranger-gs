@@ -42,7 +42,7 @@ void CCaptureCircle::func_ov003_020e725c(s32 a1) {
     func_ov003_020e72c4();
     mUnk_0c = a1;
     mUnk_10 = (Unkov003_020e7488C *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
-    mUnk_14 = (Unkov003_020e7488D *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_14 = (Unkov003_020de9c0 *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
     mUnk_24 = 0x1f;
     mUnk_20 = 0;
 }
@@ -144,27 +144,6 @@ s32 CCaptureCircle::func_v2(s32 a1, Unk020291bcB *a2) {
     return 1;
 }
 
-struct Unkov003_020e7488 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unkov003_020e7488C_2 *mUnk_10;
-    /* 14 */ struct Unkov003_020de9c0 *mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x10];
-    /* 38 */ u16 mUnk_38;
-};
-
-struct Unkov003_020e7488F_2 {
-    /* 00 */ struct Unkov003_020de9c0 a;
-    /* 08 */ struct Unkov003_020de9c0 b;
-};
-
-struct Unkov003_020e7488C_2 {
-    /* 00 */ struct Unkov003_020e7488F_2 mUnk_00[1];
-};
-
 typedef s32 (*FN)(...);
 
 static inline void func_ov003_020e7488_vtx16(s16 x, s16 y, s16 z) {
@@ -182,20 +161,19 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
 }
 
 void CCaptureCircle::func_v3(IDrawableListener *a1) {
-    struct Unkov003_020e7488 *a0 = (Unkov003_020e7488 *) this;
     reg_G3_TEXIMAGE_PARAM = 0;
-    func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);
-    reg_G3_COLOR = a0->mUnk_38;
+    func_ov003_020e7488_inline0(0, 0, 3, mUnk_20, mUnk_24, 0);
+    reg_G3_COLOR = mUnk_38;
     G3_Begin(2);
-    struct Unkov003_020e7488F_2 *p = a0->mUnk_10->mUnk_00;
-    struct Unkov003_020de9c0 *d = a0->mUnk_14;
+    struct Unkov003_020e7488F *p = mUnk_10->mUnk_00;
+    struct Unkov003_020de9c0 *d = mUnk_14;
     s32 dy = d[0].mUnk_04;
     s32 dx = d[0].mUnk_00;
     func_ov003_020e7488_vtx16((p[0].a.mUnk_00 + (dx << 1)) >> 0xc, (p[0].a.mUnk_04 - (dy << 1)) >> 0xc, 0);
     func_ov003_020e7488_vtxXY((p[0].a.mUnk_00 - (dx << 1)) >> 0xc, (p[0].a.mUnk_04 + (dy << 1)) >> 0xc);
-    for (u32 i = 0; i < (dx = a0->mUnk_18); i++) {
-        struct Unkov003_020e7488F_2 *q = &a0->mUnk_10->mUnk_00[i];
-        struct Unkov003_020de9c0 *t = &a0->mUnk_14[i];
+    for (u32 i = 0; i < (dx = mUnk_18); i++) {
+        struct Unkov003_020e7488F *q = &mUnk_10->mUnk_00[i];
+        struct Unkov003_020de9c0 *t = &mUnk_14[i];
         s32 ey = t->mUnk_04;
         u32 ex = t->mUnk_00;
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 + (ex << 1)) >> 0xc, (q->b.mUnk_04 - (ey << 1)) >> 0xc);

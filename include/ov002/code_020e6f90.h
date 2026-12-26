@@ -9,7 +9,6 @@
 struct Unk02012934;
 struct Unk02012e2cZ;
 class CFieldPartyNpc;
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 

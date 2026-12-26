@@ -60,7 +60,7 @@ s32 func_ov002_02105bc4(struct UnkStruct_02105a74 *a0) {
     return RunNamedFunction(a0->mUnk_18, (func_02021700(&a0->mUnk_00)), (void *) data_ov002_02124644, 0);
 }
 
-s32 CFieldNpcManage::func_v8() {
+CActor *CFieldNpcManage::func_v8() {
     new CFieldNpc();
 }
 

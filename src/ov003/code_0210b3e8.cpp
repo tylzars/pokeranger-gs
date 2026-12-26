@@ -21,10 +21,9 @@ CSkyShadow::CSkyShadow() : mUnk_258(0), mUnk_25c(0x1000) {}
 
 CSkyShadow::~CSkyShadow() {}
 
-void CSkyShadow::func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2) {
+void CSkyShadow::func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122cd8 *a2) {
     mUnk_258 = (CSkyActor *) a1;
-    func_ov003_0210a90c((struct Unkov003_0210a90cZ *) this, (struct Unkov003_0211e4dc *) &data_ov003_02123148->mUnk_e08,
-                        0x18dd, -1, 5);
+    func_ov003_0210a90c((struct Unkov003_0211e4dc *) &data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
     func_v5(1, 0);
     mUnk_13c = 0x10;
     mUnk_148.mUnk_8a = 6;

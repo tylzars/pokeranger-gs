@@ -7,8 +7,9 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
+class CCapturePichuSupport;
+
 struct Unkov003_020f8770V;
-struct Unkov003_020f8770X;
 struct Unkov003_020f872c_2;
 struct Unkov003_020f8668;
 struct Unkov003_0211e4dc;
@@ -62,7 +63,6 @@ struct Unkov003_020f8eacT {
     struct CG2DCell *func_ov003_020f9294(s32 a1);
     void func_ov003_020f92a4(s32 a1, s32 a2);
     s32 func_ov003_020f9330();
-
     /* 000 */ UnkStruct_0200ab40 mUnk_00;
     /* 078 */ CG2DCell mUnk_78[3];
     /* 210 */ COBJText mUnk_210;
@@ -104,8 +104,5 @@ void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003
 void func_ov003_020f8588(struct Unkov003_020f8508 *a0);
 void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1);
 void func_ov003_020f872c(struct Unkov003_020f872c_2 *a0);
-void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770V *a1, u16 a2);
+void func_ov003_020f8770(struct Unkov003_020f872c_2 *a0, struct Unkov003_020f8770V *a1, u16 a2);
 void func_ov003_020f88b0(struct Unkov003_020f8770 *a0);
-
-struct Unkov003_020f8dd4;
-void func_ov003_020f8dd4(struct Unkov003_020f8dd4 *a0, s32 a1, s32 a2);

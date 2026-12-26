@@ -10,11 +10,9 @@ struct Unkov028_020dd188_2;
 
 struct Unkov026_020dcfac_3;
 struct Unkov003_020d2a30_8;
-struct Unkov003_020fb218;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
-struct Unkov003_020d2284;
 struct Unkov003_020f953cY;
 struct Unkov003_020fb8a8B;
 struct Unkov003_020fb8a8C;
@@ -29,11 +27,11 @@ public:
         mUnk_06 = 0;
     }
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
+    virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
-    s32 func_ov003_020fb8a8(struct Unkov003_020d2284 *a1, s32 a2, class CCaptureCommandManage *a3,
+    s32 func_ov003_020fb8a8(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3,
                             struct Unkov003_020fb8a8B *a4);
 
     /* 008 */ void *mUnk_08;
@@ -216,10 +214,3 @@ struct Unkov003_020fbf78 {
 
 extern u8 data_ov003_0211c494[];
 extern u8 data_ov003_0211c4e8[];
-
-void func_ov003_020fb4a8(struct Unkov003_020fb218 *a0);
-void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, CCaptureContext *a1);
-
-struct Unkov003_020fb4a8 {
-    /* 00 */ u8 pad_00[0x1];
-};

@@ -4,7 +4,6 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d2f50.h"
 
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 

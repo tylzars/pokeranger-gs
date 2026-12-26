@@ -10,6 +10,7 @@
 struct Unk01ff8050B;
 struct Unk02010a20T;
 class CActor;
+struct Unk02010668;
 
 #include "fx_sincos.h"
 
@@ -204,7 +205,6 @@ public:
         mUnk_148.mUnk_18 = a1;
         mUnk_148.mUnk_1c = a2;
     }
-    void func_ov003_020d5604();
     void func_02010980(Unk02010980 *a1);
     void func_ov028_020db290();
     void func_ov003_020f85e4(struct Unkov003_0211e4dc *a1);
@@ -216,7 +216,7 @@ public:
     /* 010 */ s32 mUnk_10;
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 *mUnk_1c;
+    /* 01c */ struct Unk02010668 *mUnk_1c;
     /* 020 */ UnkStruct_020126e4 mUnk_20;
     /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ UnkStruct_02013d90 mUnk_f0;
@@ -352,14 +352,14 @@ public:
     virtual void func_v5(struct Unk01ff8050B **a1);
     virtual void func_v6(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     CActor *func_02012dd0(u32 a1);
     CActor *func_02012e2c(s32 a1);
     CActor *func_02012934(CActor *a1, s32 a2);
     CActor *func_02012de8(s32 a1);
 
     /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
+    /* 08 */ CActor **mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 };

@@ -20,30 +20,6 @@
 #include "main/code_0205167c.h"
 #include "ov003/code_020feb94.h"
 
-struct Unkov003_021106e4Z {
-    /* 000 */ s32 pad_00[76];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 pad_134[40];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[344];
-    /* 74c */ s32 mUnk_74c;
-    /* 750 */ s32 mUnk_750;
-    /* 754 */ s32 mUnk_754;
-    /* 758 */ s32 mUnk_758;
-    /* 75c */ s32 pad_75c[1];
-    /* 760 */ s32 mUnk_760;
-    /* 764 */ s32 mUnk_764;
-    /* 768 */ s32 mUnk_768;
-    /* 76c */ s32 pad_76c[329];
-    /* c90 */ s32 mUnk_c90;
-    /* c94 */ u8 mUnk_c94[0x4];
-};
-
 struct Unkov003_021106e4Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -54,7 +30,7 @@ struct Unkov003_021106e4X {
     /* 02 */ u8 pad_02[0x2];
 };
 
-void func_ov003_021106e4(Unkov003_021106e4Z *a0) {
+void CSkyEnemyObject::func_ov003_021106e4() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -75,46 +51,44 @@ void func_ov003_021106e4(Unkov003_021106e4Z *a0) {
     s32 spc;
     struct Unkov003_021106e4Y sp4;
 
-    v1 = a0->mUnk_768 + 1;
-    a0->mUnk_768 = v1;
-    v2 = a0->mUnk_764;
+    v1 = mUnk_768 + 1;
+    mUnk_768 = v1;
+    v2 = mUnk_764;
     if (v1 >= v2) {
-        a0->mUnk_768 = v2;
-        a0->mUnk_1e8 = a0->mUnk_1e8 | 0x42000000;
+        mUnk_768 = v2;
+        mUnk_1e8 = mUnk_1e8 | 0x42000000;
     } else {
-        v3 = a0->mUnk_74c;
-        a0->mUnk_1dc = v3 + v1 * (a0->mUnk_758 - v3) / v2;
-        v4 = a0->mUnk_754;
-        a0->mUnk_1e4 = v4 + a0->mUnk_768 * (a0->mUnk_760 - v4) / a0->mUnk_764;
-        v5 = a0->mUnk_750 +
-             (((Unkov003_021106e4X *) &FX_SinCosTable_)[(u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764 + 0x4000) >> 4]
-                  .mUnk_00
+        v3 = mUnk_74c.x;
+        mUnk_1dc.x = v3 + v1 * (mUnk_758.x - v3) / v2;
+        v4 = mUnk_74c.z;
+        mUnk_1dc.z = v4 + mUnk_768 * (mUnk_758.z - v4) / mUnk_764;
+        v5 = mUnk_74c.y +
+             (((Unkov003_021106e4X *) &FX_SinCosTable_)[(u16) ((mUnk_768 << 0xf) / mUnk_764 + 0x4000) >> 4].mUnk_00
               << 6);
-        a0->mUnk_1e0 = v5;
+        mUnk_1dc.y = v5;
         if (v5 < -0x20000) {
-            if (a0->mUnk_c90 < 0) {
-                a0->mUnk_c90 = data_020b6468.func_02023648(0xf7);
+            if (mUnk_c90 < 0) {
+                mUnk_c90 = data_020b6468.func_02023648(0xf7);
             }
-            a0->mUnk_1e8 = a0->mUnk_1e8 & 0x7dffff7f;
-            a0->mUnk_130 =
-                (func_ov003_02100968((Unkov003_02100394 *) a0->mUnk_1d8, (Unk0207178c *) &a0->mUnk_1dc) >> 0xc) - 0x400;
+            mUnk_1e8 = mUnk_1e8 & 0x7dffff7f;
+            mUnk_130 =
+                (func_ov003_02100968((Unkov003_02100394 *) mUnk_1d8, (Unk0207178c *) &mUnk_1dc.x) >> 0xc) - 0x400;
         }
     }
-    v6 = a0->mUnk_c90;
+    v6 = mUnk_c90;
     if (v6 < 0) {
         return;
     }
     v7 = &data_020b6468;
     if (((UnkStruct_020287f4 *) v7)->func_02025e78(0xf7, v6) == 0) {
-        func_ov003_021007a8((Unkov003_021007a8 *) a0->mUnk_1d8, (Unk0207178c *) a0->mUnk_c94, (s32 *) &sp10,
-                            (s32 *) &spc);
+        func_ov003_021007a8((Unkov003_021007a8 *) mUnk_1d8, (Unk0207178c *) mUnk_c94, (s32 *) &sp10, (s32 *) &spc);
         v8 = spc << 0xc;
         sp4.mUnk_00 = sp10 << 0xc;
         sp4.mUnk_04 = v8;
-        ((UnkStruct_020287f4 *) v7)->func_02025dfc(0xf7, a0->mUnk_c90, (void *) &sp4);
-        v9 = ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_c94);
-        func_02025ea8((UnkStruct_020287f4 *) v7, 0xf7, a0->mUnk_c90, v9, v9);
-        v10 = ((CSkyEnemyObject *) a0)->func_ov003_0210a658((Unkov003_0210a658Y *) a0->mUnk_c94);
+        ((UnkStruct_020287f4 *) v7)->func_02025dfc(0xf7, mUnk_c90, (void *) &sp4);
+        v9 = ((CSkyActor *) this)->func_ov003_0210a634((Unk0207178c *) mUnk_c94);
+        func_02025ea8((UnkStruct_020287f4 *) v7, 0xf7, mUnk_c90, v9, v9);
+        v10 = ((CSkyEnemyObject *) this)->func_ov003_0210a658((Unkov003_0210a658Y *) mUnk_c94);
         if (v10 < 0) {
             v11 = 0xc00 - (v10 >> 0xc);
             v12 = -v10;
@@ -139,13 +113,13 @@ void func_ov003_021106e4(Unkov003_021106e4Z *a0) {
         if (v9 > 0x4000 || v9 <= 0) {
             v13 = 0;
         }
-        func_02025e44((UnkStruct_020287f4 *) v7, 0xf7, a0->mUnk_c90, (u16) v13);
-        ((UnkStruct_020287f4 *) v7)->func_02025e2c(0xf7, a0->mUnk_c90, v11 + 0xa);
+        func_02025e44((UnkStruct_020287f4 *) v7, 0xf7, mUnk_c90, (u16) v13);
+        ((UnkStruct_020287f4 *) v7)->func_02025e2c(0xf7, mUnk_c90, v11 + 0xa);
         return;
     }
-    a0->mUnk_c90 = -1;
-    a0->mUnk_1e8 = a0->mUnk_1e8 | 0x80;
-    a0->mUnk_1d4 = 0xd;
+    mUnk_c90 = -1;
+    mUnk_1e8 = mUnk_1e8 | 0x80;
+    mUnk_1d4 = 0xd;
 }
 
 void func_ov003_0211099c(Unkov003_0211099c *a0) {
@@ -185,22 +159,7 @@ void func_ov003_02110a3c(CSkyEnemyObject *a0) {
     a0->mUnk_1d4 = 1;
 }
 
-struct Unkov003_02110ad4Z {
-    /* 000 */ s32 pad_00[61];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 pad_f8[60];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[518];
-    /* a04 */ s32 mUnk_a04;
-    /* a08 */ s32 mUnk_a08;
-    /* a0c */ s32 mUnk_a0c;
-    /* a10 */ s32 mUnk_a10;
-    /* a14 */ s32 mUnk_a14;
-    /* a18 */ s32 mUnk_a18;
-    /* a1c */ s32 mUnk_a1c;
-};
-
-void func_ov003_02110ad4(Unkov003_02110ad4Z *a0) {
+void CSkyEnemyObject::func_ov003_02110ad4() {
     s32 v1;
     s32 v2;
     s32 v4;
@@ -212,46 +171,46 @@ void func_ov003_02110ad4(Unkov003_02110ad4Z *a0) {
     s32 v10;
     s32 v11;
 
-    if ((a0->mUnk_1e8 & 0x100000) == 0) {
+    if ((mUnk_1e8 & 0x100000) == 0) {
         return;
     }
-    a0->mUnk_a08 = a0->mUnk_a08 + 1;
-    v1 = a0->mUnk_1e8;
-    v2 = a0->mUnk_a0c;
+    mUnk_a08 = mUnk_a08 + 1;
+    v1 = mUnk_1e8;
+    v2 = mUnk_a0c;
     if ((v1 & 0x40000) != 0) {
-        if (a0->mUnk_a08 >= v2) {
+        if (mUnk_a08 >= v2) {
             if ((v1 & 0x80000) != 0) {
-                *(u32 *) &a0->mUnk_1e8 &= ~0x20000;
-                a0->mUnk_a08 = 0;
-                if (a0->mUnk_a14 == 0x8000) {
-                    a0->mUnk_a0c = a0->mUnk_a1c;
-                    a0->mUnk_a10 = 0x8000;
-                    a0->mUnk_a14 = 0x10000;
+                *(u32 *) &mUnk_1e8 &= ~0x20000;
+                mUnk_a08 = 0;
+                if (mUnk_a14 == 0x8000) {
+                    mUnk_a0c = mUnk_a1c;
+                    mUnk_a10 = 0x8000;
+                    mUnk_a14 = 0x10000;
                 } else {
-                    a0->mUnk_a0c = a0->mUnk_a18;
-                    a0->mUnk_a10 = 0;
-                    a0->mUnk_a14 = 0x8000;
-                    a0->mUnk_1e8 = a0->mUnk_1e8 | 0x20000;
+                    mUnk_a0c = mUnk_a18;
+                    mUnk_a10 = 0;
+                    mUnk_a14 = 0x8000;
+                    mUnk_1e8 = mUnk_1e8 | 0x20000;
                 }
             } else {
-                a0->mUnk_a08 = v2;
+                mUnk_a08 = v2;
             }
         }
-        v4 = a0->mUnk_a10;
-        v5 = FX_SinCosTable_[((u16) (v4 + a0->mUnk_a08 * (a0->mUnk_a14 - v4) / a0->mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
-        v6 = a0->mUnk_a04;
-        a0->mUnk_f4 = -(s32) (((s64) v5 * v6 + 0x800) >> 12);
+        v4 = mUnk_a10;
+        v5 = FX_SinCosTable_[((u16) (v4 + mUnk_a08 * (mUnk_a14 - v4) / mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
+        v6 = mUnk_a04;
+        mUnk_f0.mUnk_04 = -(s32) (((s64) v5 * v6 + 0x800) >> 12);
         return;
     }
-    if (a0->mUnk_a08 >= v2) {
-        a0->mUnk_a08 = v2;
+    if (mUnk_a08 >= v2) {
+        mUnk_a08 = v2;
     }
-    v7 = a0->mUnk_a10;
-    v8 = a0->mUnk_a14 - v7;
-    v9 = a0->mUnk_a08 << 0xc;
+    v7 = mUnk_a10;
+    v8 = mUnk_a14 - v7;
+    v9 = mUnk_a08 << 0xc;
     v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12);
-    v11 = a0->mUnk_a0c << 0xc;
-    a0->mUnk_f4 = v7 + (s32) ((((s64) v10 << 0xc) / (s64) v11));
+    v11 = mUnk_a0c << 0xc;
+    mUnk_f0.mUnk_04 = v7 + (s32) ((((s64) v10 << 0xc) / (s64) v11));
 }
 
 void func_ov003_02110c40(CSkyEnemyObject *a0, s32 a1, s32 a2, s32 a3) {

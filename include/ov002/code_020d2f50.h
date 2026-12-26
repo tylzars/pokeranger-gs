@@ -41,7 +41,6 @@ class CFieldTargetClearState;
 class CMultiPlayQuestExperience;
 class CFieldUpper;
 struct Unkov002_020d4140D;
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dcee0;
 struct Unkov002_020dfaa8Y;
@@ -55,7 +54,7 @@ struct Unkov003_020fc6b8B;
 struct Unkov003_02102f1cB;
 struct Unkov003_02112084;
 struct Unkov003_02116990B;
-struct Unkov003_02122df4;
+struct Unkov003_02122cd8;
 struct Unkov003_02126334;
 struct Unkov003_0211617c;
 struct Unkov004_0229f5a0B;
@@ -72,7 +71,7 @@ struct Unk020064c4 {
 
 struct Unkov023_020d5a7c {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov003_02122df4 *mUnk_04;
+    /* 4 */ struct Unkov003_02122cd8 *mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 
@@ -309,8 +308,8 @@ struct Unkov002_020d31d4B {
 };
 
 struct Unkov002_020d31d4C {
-    /* 0 */ s32 *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 000 */ s32 *mUnk_00;
+    /* 004 */ s32 mUnk_04;
 };
 
 struct Unkov002_020d337cY;
@@ -331,23 +330,6 @@ public:
     /* 18 */ s32 *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
     /* 20 */ s32 *mUnk_20;
-};
-
-struct Unkov002_020d8568Z {
-    /* 0000 */ u8 pad_00[0x1df8];
-    /* 1df8 */ CFieldTargetClearState *mUnk_1df8;
-    /* 1dfc */ u8 pad_1dfc[0x11c];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ CActor *mUnk_1f20;
-    /* 1f24 */ u8 pad_1f24[0x24];
-    /* 1f48 */ CFieldUpper *mUnk_1f48;
-    /* 1f4c */ u8 pad_1f4c[0x18];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u8 pad_1f68[0x224];
-    /* 218c */ u8 mUnk_218c[0x20];
-    /* 21ac */ s32 mUnk_21ac;
-    /* 21b0 */ s32 mUnk_21b0;
 };
 
 struct Unkov002_020f4670 {
@@ -461,3 +443,17 @@ extern Unk020c20cc data_ov002_021260c0[8];
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));
+
+struct Unk020bd32c_12 {
+    /* 00 */ Unkov026_020df464 *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+};

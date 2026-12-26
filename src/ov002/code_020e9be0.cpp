@@ -365,7 +365,7 @@ s32 UnkStruct_020ea1a0::func_ov002_020ea714(CFieldCompanionState *a1) {
     return 0;
 }
 
-s32 CFieldPartyManage::func_v8() {
+CActor *CFieldPartyManage::func_v8() {
     void *v1;
 
     mUnk_28 = 0;
@@ -427,7 +427,7 @@ s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1) {
         ((CActor *) v4)->func_v10(a1);
         if (v5) {
             v5->mUnk_114 = 0;
-            func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) v5->mUnk_14, (struct Unkov002_020ec2b4X *) a1);
+            func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) v5->mUnk_14, (struct Unkov002_020ec2b4X *) a1);
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;

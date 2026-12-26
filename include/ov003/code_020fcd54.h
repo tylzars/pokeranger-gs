@@ -9,7 +9,6 @@ struct CG2DCell;
 class CCaptureIntrusionState;
 class CCaptureDataChangeState;
 class CCaptureContext;
-struct Unkov003_020d2284;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f953cY;
 struct Unkov003_020fd240;
@@ -23,7 +22,7 @@ class CCaptureDataChangeState : public CCaptureState {
 public:
     CCaptureDataChangeState();
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
+    virtual void func_v1(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
     s32 func_ov003_020fd550(CCaptureContext *a1);

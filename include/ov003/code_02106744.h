@@ -28,19 +28,22 @@ struct Unkov003_02106744 {
     /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
 };
 
-struct Unk020b79e8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x3];
-    /* 11 */ u8 mUnk_11[7];
-    /* 18 */ u8 mUnk_18;
+struct Unkov003_020d9b80W {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ u16 mUnk_04;
+    /* 006 */ u16 mUnk_06;
+    /* 008 */ u8 mUnk_08;
+    /* 009 */ u8 mUnk_09;
+    /* 00a */ u8 mUnk_0a;
+    /* 00b */ u8 mUnk_0b;
+    /* 00c */ u8 mUnk_0c;
+    /* 00d */ u8 mUnk_0d;
+    /* 00e */ u8 pad_0e[0x3];
+    /* 011 */ u8 mUnk_11[7];
+    /* 018 */ u8 mUnk_18;
+    /* 019 */ u8 pad_19[0x5];
+    /* 01e */ u16 mUnk_1e;
+    /* 020 */ u16 mUnk_20[1];
 };
 
 struct Unkov003_02106744C {

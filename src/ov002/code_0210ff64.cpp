@@ -428,8 +428,8 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     }
 }
 
-s32 CCommuPlayerManage::func_v8() {
-    return (s32) new CCommuPlayer();
+CActor *CCommuPlayerManage::func_v8() {
+    return new CCommuPlayer();
 }
 
 void CCommuPlayerManage::func_v6(s32 a1) {}

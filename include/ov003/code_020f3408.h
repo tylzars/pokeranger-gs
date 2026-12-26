@@ -25,7 +25,7 @@ class CCapturePokemonManage : public CActorManage {
 public:
     virtual ~CCapturePokemonManage();
     virtual void func_v6(s32 a1);
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
 
     CCapturePokemon *func_ov003_020f3408(s32 a1);
     void func_ov003_020f3464();

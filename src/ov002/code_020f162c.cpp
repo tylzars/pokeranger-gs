@@ -75,7 +75,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(void *a1, s32 a2) {
             v12 = mUnk_85c;
             if (v11 > v12) {
                 func_v34(-1);
-                func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, data_ov002_02122e4c, 0, 0);
+                p1->func_ov002_020d8568((char *) data_ov002_02122e4c, 0, 0);
                 p1->mUnk_1f18 = 7;
                 p1->mUnk_1f1c = 0;
                 mUnk_14 = 0x1000;
@@ -175,7 +175,7 @@ struct Unkov002_020edc20_3 {
 
 s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
     struct Unkov002_020edc20_3 *a0 = (struct Unkov002_020edc20_3 *) this;
-    func_ov002_020f1cb8((struct Unkov002_020ee290Y *) a0);
+    func_ov002_020f1cb8(a0);
     if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
         ((CFieldTargetObject *) a0)->func_ov002_020ee218(0);
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
@@ -250,7 +250,7 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
         Unk02012f04_2 sp18;
         func_02012f04(&sp18, (CActorManage *) v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = (CActor *) func_02012f54(&sp18);
+            CActor *v5 = func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) v5->func_v11();
                 sub020f1a(p, this);
@@ -290,7 +290,7 @@ static inline void func_ov002_020f1cb8_inline2(struct Unk020b8838 *a, s32 b) {
     a->mUnk_0c |= 1 << b;
 }
 
-void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
+void func_ov002_020f1cb8(struct Unkov002_020edc20_3 *a0) {
     if (((CFieldTargetObject *) a0)->func_v37() == 0) {
         return;
     }
@@ -319,7 +319,7 @@ s32 CFieldTargetObjectPokeSwitch::func_v53(s32 a1, s32 a2) {
 
     v1 = CFieldTargetObject::func_v53(a1, a2);
     if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
-        func_ov002_020f1cb8(((struct Unkov002_020ee290Y *) this));
+        func_ov002_020f1cb8(((struct Unkov002_020edc20_3 *) this));
     }
     return v1;
 }
@@ -369,7 +369,7 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
         Unk02012f04_2 sp18;
         func_02012f04(&sp18, (CActorManage *) v1);
         while (has020f1a(&sp18)) {
-            CActor *v5 = (CActor *) func_02012f54(&sp18);
+            CActor *v5 = func_02012f54(&sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) v5->func_v11();
                 sub020f1a(p, this);

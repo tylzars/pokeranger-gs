@@ -37,8 +37,7 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020dd640.h"
 
-struct Unkov003_020d2284;
-void *func_ov003_020ffa44(Unkov003_020d2284 *a0);
+void *func_ov003_020ffa44(CCaptureContext *a0);
 
 void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     s32 v1;
@@ -74,7 +73,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         if (v6->func_ov003_020d4088() == 0) {
             return;
         }
-        if (!(Unkov003_020e45d8 *) func_ov003_020d40cc(v6)) {
+        if (!func_ov003_020d40cc(v6)) {
             return;
         }
         v8 = data_ov003_0211e230;
@@ -147,7 +146,7 @@ void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     }
 }
 
-void func_ov003_020f158c(Unkov003_020f158cZ *a0, CCapturePokemonState *a1) {
+void func_ov003_020f158c(struct Unkov003_020f0b38 *a0, CCapturePokemonState *a1) {
     void *v1;
 
     v1 = a0->mUnk_71c;
@@ -294,7 +293,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     v1 = (Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
-    func_ov003_020f8770((Unkov003_020f8770X *) &mUnk_2fe4, (Unkov003_020f8770V *) this, (u16) v3);
+    func_ov003_020f8770((struct Unkov003_020f872c_2 *) &mUnk_2fe4, (Unkov003_020f8770V *) this, (u16) v3);
     v4 = data_ov003_0211e22c;
     v4->mUnk_1e = v4->mUnk_1e + 1;
     if ((v1->mUnk_06 & 1) != 0) {
@@ -304,13 +303,13 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         v6 = data_020b6468.func_02023648(0xa4);
         data_020b6468.func_02025dfc(0xa4, v6, (void *) &sp0);
         data_020b6468.func_02025e2c(0xa4, v6, 0x845);
-        if ((s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224)) == 0) {
-            func_ov003_020ffa44((Unkov003_020d2284 *) (*(s32 *) &data_ov003_0211e224));
+        if (func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224)) == 0) {
+            func_ov003_020ffa44((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
             data_020b874c.mUnk_f90 = 0;
         }
     }
     if ((s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224)) == 0) {
-        func_ov003_020ffa44((Unkov003_020d2284 *) (*(s32 *) &data_ov003_0211e224));
+        func_ov003_020ffa44((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
         data_020b874c.mUnk_1190 += mUnk_248->mUnk_34;
         data_ov003_0211e22c->mUnk_1c = mUnk_248->mUnk_34;
         data_020b797c.mUnk_15c = 1;
@@ -381,7 +380,7 @@ void func_ov003_020f1d14(Unkov003_020f0fa4Z *a0) {
 
     ((UnkVirtuals *) func_ov003_020f1d14_inline())->func_v14(a0);
     v1 = (CCaptureContext *) data_ov003_0211e224.mUnk_00;
-    if ((Unkov003_020e45d8 *) func_ov003_020d40cc(v1)) {
+    if (func_ov003_020d40cc(v1)) {
         func_ov003_020d3c10((CCaptureContext *) v1, a0->mUnk_1e6);
     }
 }
@@ -395,7 +394,7 @@ s32 CCapturePokemon::func_ov003_020f1d94(s32 a1, s32 a2, s32 a3) {
     if (v1->func_ov003_020d4088() != 0) {
         return 0;
     }
-    if ((Unkov003_020e45d8 *) func_ov003_020d40cc(v1)) {
+    if (func_ov003_020d40cc(v1)) {
         if (((s32) mUnk_248->mUnk_00 & 4) == 0) {
             return 0;
         }

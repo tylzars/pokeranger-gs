@@ -4,7 +4,6 @@
 #include "ov002/code_020d2f50.h"
 
 class CFieldAuthoringEventState;
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 
@@ -106,26 +105,6 @@ struct Unkov003_02113da0B_2 {
     /* 8b */ u8 pad_8b[0x1];
 };
 
-struct Unk02013730_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 struct Unkov003_02113da0_2 {
     /* 000 */ struct Unk020a20ec *mUnk_00;
     /* 004 */ struct Unk020b617c *mUnk_04;
@@ -146,7 +125,7 @@ struct Unkov003_02113da0_2 {
     /* 04e */ u8 mUnk_4e;
     /* 04f */ u8 mUnk_4f;
     /* 050 */ u8 pad_50[0x60];
-    /* 0b0 */ struct Unk02013730_7 mUnk_b0;
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

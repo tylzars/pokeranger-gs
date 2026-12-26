@@ -106,7 +106,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     s32 v1;
     CActorManage *v2;
     s32 v3;
-    s32 v5;
+    CActor *v5;
     s32 v6;
     Unk02012f04_2 sp0;
 

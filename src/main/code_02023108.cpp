@@ -69,7 +69,7 @@ struct Unk020b6468_11 {
     /* 7ed */ u8 mUnk_7ed;
     /* 7ee */ u8 mUnk_7ee;
     /* 7ef */ u8 mUnk_7ef;
-    /* 7f0 */ struct Unkov003_020f2674 *mUnk_7f0;
+    /* 7f0 */ CCapturePokemon *mUnk_7f0;
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ u8 pad_7f8[0x7c];
     /* 874 */ struct Unk0202815cB *mUnk_874;

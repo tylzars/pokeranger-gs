@@ -74,7 +74,7 @@ void CSkyDirectionActor::func_v3() {
     if (mUnk_04_0 == 0 || (a1 = mUnk_10) == 0) {
         return;
     }
-    v1 = func_0200fe58((Unk0200fe58 *) mUnk_1c, (Unk0200fe58Y *) a1);
+    v1 = func_0200fe58(mUnk_1c, (Unk0200fe58Y *) a1);
     if (!v1) {
         return;
     }

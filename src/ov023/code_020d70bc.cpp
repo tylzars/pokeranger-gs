@@ -383,8 +383,8 @@ void func_ov023_020d7878(Unkov023_020d7668 *a0, s32 a1, s32 a2) {
 
 void func_ov023_020d7898(u8 *a0) {}
 
-s32 CWaterEnvEffectManage::func_v8() {
-    return (s32) new CWaterEnvEffect;
+CActor *CWaterEnvEffectManage::func_v8() {
+    return new CWaterEnvEffect;
 }
 
 struct Unkov023_020d7a78Z {

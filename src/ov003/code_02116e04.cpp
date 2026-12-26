@@ -97,7 +97,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_564, 0x10);
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
     ((CActorManage *) data_ov003_0211e22c)->func_v3(8);
-    func_ov003_020e461c((struct Unkov003_0211e230_24 *) data_ov003_0211e230, 1, 1, (s32) this);
+    func_ov003_020e461c(data_ov003_0211e230, 1, 1, (s32) this);
     data_020b7c78.func_02041f08();
     data_020b7c78.func_02041f14(1);
     func_ov003_020e9210(data_ov003_0211e658);
@@ -106,7 +106,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
 }
 
 void CSkyCaptureContext::Term() {
-    func_ov003_020e472c((struct Unkov003_020e472cY *) data_ov003_0211e230);
+    func_ov003_020e472c(data_ov003_0211e230);
     ((CActorManage *) data_ov003_0211e22c)->func_02012868();
     data_ov003_0211e228->func_ov003_020f82d4();
     ((CActorManage *) data_ov003_0211e22c)->func_02012868();
@@ -139,7 +139,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     }
     if ((v2 & 0x40000) != 0) {
         func_ov003_020d3198(a1);
-        func_ov003_020e4864((struct Unkov003_0211e230_32 *) data_ov003_0211e230, a1);
+        func_ov003_020e4864(data_ov003_0211e230, a1);
     }
     if ((v2 & 0x100000) != 0) {
         v4 = (CActorManage *) data_ov003_0211e22c;
@@ -157,7 +157,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
         func_0200eb58((struct Unk0200eb58X *) &data_ov003_0211e4dc);
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
-        func_ov003_02117248((struct Unkov003_020d2284 *) this);
+        func_ov003_02117248(this);
     }
     v11 = mUnk_564.mUnk_14 != 0 || mUnk_564.mUnk_34 != 0;
     if (v11 == 0) {
@@ -170,7 +170,7 @@ void CSkyCaptureContext::func_v8() {
     s32 a = data_ov003_02123148->mUnk_222c;
 
     if (a & 0x80000) {
-        func_ov003_020e4948((struct Unkov003_0211e230_32 *) data_ov003_0211e230);
+        func_ov003_020e4948(data_ov003_0211e230);
     }
     if (a & 0x200000) {
         ((CActorManage *) data_ov003_0211e22c)->func_v3();
@@ -207,10 +207,10 @@ void CSkyCaptureContext::func_v10() {
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;
     mUnk_4f = 0;
-    data_ov003_0211e224.mUnk_00 = (struct Unkov003_020d2284 *) this;
+    data_ov003_0211e224.mUnk_00 = this;
 }
 
-void func_ov003_02117248(struct Unkov003_020d2284 *a0) {
+void func_ov003_02117248(CCaptureContext *a0) {
     func_ov003_020d3724(a0, 0);
 }
 

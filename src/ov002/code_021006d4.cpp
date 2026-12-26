@@ -332,14 +332,14 @@ void func_ov002_021010e4(CFieldPlayer *a0) {
 }
 
 s32 CFieldPlayer::func_v24() {
-    s32 *v1;
+    Unk02010668 *v1;
     s32 v2;
     s32 v3;
 
     v1 = mUnk_1c;
     v2 = 2;
     if (v1) {
-        v3 = *v1;
+        v3 = v1->mUnk_00;
         switch (v3) {
             case 0x6a1:
             case 0x6ac:

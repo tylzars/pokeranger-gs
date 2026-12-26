@@ -130,7 +130,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 1;
             break;
         case 1:
-            if (func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &param_1->mUnk_1ea4, mUnk_58, 3, 5,
+            if (func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &param_1->mUnk_1ea4, mUnk_58, 3, 5,
                                     0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_68 = 2;
             }
@@ -158,7 +158,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 4;
             break;
         case 4:
-            if (func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &param_1->mUnk_1ea4, mUnk_60, 1, 5,
+            if (func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &param_1->mUnk_1ea4, mUnk_60, 1, 5,
                                     0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_68 = 5;
             }

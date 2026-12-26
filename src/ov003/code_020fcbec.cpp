@@ -95,7 +95,7 @@ struct Unkov003_020fd260 *CCaptureIntrusionState::func_ov003_020fcc84() {
     return 0;
 }
 
-void CCaptureIntrusionState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureIntrusionState::func_v1(CCaptureContext *a1, s32 a2) {
     u8 sp4[12];
     s32 i;
 

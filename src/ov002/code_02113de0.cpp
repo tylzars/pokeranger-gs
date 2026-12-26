@@ -253,6 +253,6 @@ s32 func_ov002_02115438(...);
 void CCommuWaitingRoomContext::func_v3() {
     data_ov002_0212c838.func_02012868();
     mUnk_237c->func_02012868();
-    func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) this);
+    func_ov002_020d4f3c();
     mUnk_128 = 0;
 }

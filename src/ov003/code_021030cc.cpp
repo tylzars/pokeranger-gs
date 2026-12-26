@@ -81,13 +81,6 @@ s32 func_ov003_02103188(Unkov003_02102e28 *a0) {
     return 0;
 }
 
-struct Unkov003_021031a8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 static inline void func_ov003_021031a8_setPos(CSkyActor *a0, Vec3 a1) {
     a0->mUnk_1dc.x = a1.x;
     a0->mUnk_1dc.y = a1.y;
@@ -103,7 +96,7 @@ static inline Vec3 func_ov003_021031a8_pos(CSkyActor *a0, s32 a1, s32 a2, s32 a3
     return b0;
 }
 
-s32 func_ov003_021031a8(Unkov003_021031a8 *a0) {
+s32 func_ov003_021031a8(struct Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -394,7 +387,7 @@ s32 func_ov003_02103730(s32 *a0) {
     return v1->mUnk_04_0;
 }
 
-s32 func_ov003_02103758(Unkov003_021031a8 *a0) {
+s32 func_ov003_02103758(struct Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -691,7 +684,7 @@ s32 func_ov003_02103c0c(Unkov003_02102e28 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103c38(Unkov003_021031a8 *a0) {
+s32 func_ov003_02103c38(struct Unkov003_02102e28 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

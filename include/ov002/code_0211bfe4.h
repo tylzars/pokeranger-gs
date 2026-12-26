@@ -4,14 +4,15 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020e457c.h"
 
+class CCapturePokemon;
+
 struct Unkov002_0211bfe4Z;
 struct Unkov002_02119068;
 struct Unkov002_02119644;
-struct Unkov003_020f2674;
 
 struct Unkov002_02119068 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov003_020f2674 *mUnk_04;
+    /* 4 */ CCapturePokemon *mUnk_04;
 };
 
 struct UnkStruct_020eb058;

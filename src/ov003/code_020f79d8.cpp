@@ -215,7 +215,7 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
     CPokemonSkill *v5;
     s32 v6;
     CPokemonSkill *v7;
-    Unkov003_020d2284 *v8;
+    CCaptureContext *v8;
     CPokemonSkill *v9;
     struct Unkov003_020f7dc4Z sp0;
 
@@ -299,7 +299,7 @@ void func_ov003_020f7efc(Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
     a0->mUnk_18[a1]->func_02053650((Unk02010668 *) v2, 0xb, 0);
 }
 
-void func_ov003_020f7fe8(Unkov003_020f7fe8 *a0) {
+void func_ov003_020f7fe8(struct Unkov003_020f8084 *a0) {
     s32 v1;
     CPokemonSkill *v2;
 

@@ -413,7 +413,7 @@ void func_ov003_020ef63c(Unkov003_020ef63c_2 *a0, u32 a1) {
         } else if (a0->mUnk_21d == 0) {
             ((CCaptureActor *) a0)->CCaptureActor::func_v2(a1);
             v1 = a0->mUnk_248;
-            func_ov003_020f8dd4((Unkov003_020f8dd4 *) a0, v1->mUnk_45 << 0xc, v1->mUnk_46 << 0xc);
+            ((CCapturePichuSupport *) a0)->func_ov003_020f8dd4(v1->mUnk_45 << 0xc, v1->mUnk_46 << 0xc);
             if ((a0->mUnk_213 & 4) == 0) {
                 ((CSkyCapturePokemon *) a0)->func_ov003_020efd88();
             }
@@ -681,7 +681,7 @@ void func_ov003_020efc34(Unkov003_020ef63c_2 *p0, s32 a1) {
 }
 
 void CSkyCapturePokemon::func_ov003_020efd88() {
-    struct Unkov003_020d2284 *v2;
+    CCaptureContext *v2;
     u32 v4;
     s32 v6;
 

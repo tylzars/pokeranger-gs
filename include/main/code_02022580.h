@@ -12,6 +12,8 @@
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
 
+class CCapturePokemon;
+
 class IDrawableListener;
 class UnkStruct_020b61b0;
 struct Unk02022d24Y_2;
@@ -77,7 +79,6 @@ struct Unk020b6208;
 class CEnvEffMassPrimBase;
 class CPokemonSkill;
 class CSkyCapturePokemon;
-struct Unkov003_020f2674;
 struct Unkov003_020f2674B;
 struct Unkov003_020f4d64C;
 struct Unkov003_020f7efc;
@@ -506,7 +507,7 @@ public:
     /* 7ed */ u8 mUnk_7ed;
     /* 7ee */ u8 mUnk_7ee;
     /* 7ef */ u8 mUnk_7ef;
-    /* 7f0 */ struct Unkov003_020f2674 *mUnk_7f0;
+    /* 7f0 */ CCapturePokemon *mUnk_7f0;
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ UnkStruct_02023088B mUnk_7f8;
     /* 874 */ struct Unk0202815cB *mUnk_874;
@@ -607,36 +608,6 @@ struct Unkov003_020fd768C {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u8 mUnk_08;
     /* 9 */ u8 pad_09[0x1];
-};
-
-struct Unkov003_020f2674 {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x4];
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u8 pad_0c[0xe4];
-    /* 00f0 */ struct Unk02013d90 mUnk_f0;
-    /* 0110 */ u8 pad_110[0x14];
-    /* 0124 */ u16 mUnk_124;
-    /* 0126 */ u8 pad_126[0xba];
-    /* 01e0 */ s32 mUnk_1e0;
-    /* 01e4 */ u8 pad_1e4[0x4];
-    /* 01e8 */ u16 mUnk_1e8;
-    /* 01ea */ u16 mUnk_1ea;
-    /* 01ec */ s32 mUnk_1ec[9];
-    /* 0210 */ u8 pad_210[0x3];
-    /* 0213 */ u8 mUnk_213;
-    /* 0214 */ u8 pad_214[0x7];
-    /* 021b */ u8 mUnk_21b;
-    /* 021c */ u8 pad_21c[0x2c];
-    /* 0248 */ struct Unkov003_020f4d64C *mUnk_248;
-    /* 024c */ struct Unkov003_020f2674B *mUnk_24c;
-    /* 0250 */ struct Unkov003_020fd768C mUnk_250[117];
-    /* 06e2 */ u8 pad_6e2[0x2];
-    /* 06e4 */ s32 mUnk_6e4;
-    /* 06e8 */ u8 pad_6e8[0x1a];
-    /* 0702 */ u16 mUnk_702;
-    /* 0704 */ u8 pad_704[0x2534];
-    /* 2c38 */ struct Unkov003_020f7efc *mUnk_2c38;
 };
 
 struct Unkov003_020f2674B {

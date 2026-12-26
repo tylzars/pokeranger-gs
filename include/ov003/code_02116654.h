@@ -7,7 +7,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_02117324.h"
 
-struct Unkov003_020d2284;
+class CCaptureContext;
 struct Unkov003_0211db2cB;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e94d4Z;
@@ -52,12 +52,12 @@ struct Unkov003_020e94d4Z {
 };
 
 struct Unkov003_0210beb8 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+    /* 000 */ s16 mUnk_00;
+    /* 002 */ s16 mUnk_02;
+    /* 004 */ s16 mUnk_04;
+    /* 006 */ s16 mUnk_06;
+    /* 008 */ s16 mUnk_08;
+    /* 00a */ s16 mUnk_0a;
 };
 
 extern u8 data_ov003_02126308[];

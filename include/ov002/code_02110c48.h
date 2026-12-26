@@ -3,7 +3,6 @@
 #include "types.h"
 #include "ov002/code_020df450.h"
 
-struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_02110c58Y;

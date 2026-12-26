@@ -142,9 +142,9 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
         case 0x85: {
             s32 b = a2->mUnk_00_3[0];
             if (mUnk_273c.mUnk_c58 > b) {
-                func_ov003_020e9580((struct Unkov003_020e94a0 *) &mUnk_273c, b);
+                mUnk_273c.func_ov003_020e9580(b);
             } else {
-                func_ov003_020e96cc((struct Unkov003_020e94a0 *) &mUnk_273c);
+                mUnk_273c.func_ov003_020e96cc();
             }
             return 1;
         }
@@ -155,7 +155,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             b[1] = a2->mUnk_00_2[2] << 0xc;
             s32 c = a2->mUnk_00_2[3];
             func_ov003_020ec630((struct Unkov003_020ec630X *) mUnk_33ac, mUnk_1f);
-            func_ov003_020ec748((struct Unkov003_020ead48_4 *) mUnk_33ac, (struct Unkov003_020ead48_4 *) b, c);
+            func_ov003_020ec748((struct Unkov003_020ec24cW *) mUnk_33ac, (struct Unkov003_020ec24cW *) b, c);
             if (func_ov003_020d40cc(mUnk_44c8) != 0) {
                 func_ov003_020e0990();
                 if (mUnk_98.mUnk_51 == 1) {
@@ -174,7 +174,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 if (b->func_ov003_020f3b38() == 0) {
                     return 0;
                 }
-                func_ov003_020e4cf4((struct Unkov003_020e4cf4_2 *) mUnk_44c0, a2->mUnk_00_3[3]);
+                func_ov003_020e4cf4((struct Unkov003_020e45d8 *) mUnk_44c0, a2->mUnk_00_3[3]);
                 if (a2->mUnk_00_3[2] == 0) {
                     func_ov003_020e2d90(0x148);
                     mUnk_44c0->mUnk_18 = 0;

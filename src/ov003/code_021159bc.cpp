@@ -247,51 +247,12 @@ void Unkov003_0211617c::func_ov003_0211621c() {
     func_ov003_021161e0();
 }
 
-struct Unkov003_02100de4C_2 {
-    /* 000 */ u8 pad_00[0x90];
-    /* 090 */ Vec3 mUnk_90;
-    /* 09c */ u8 pad_9c[0xa58];
-    /* af4 */ CSkyColorFilter mUnk_af4;
-    /* b1c */ u8 mUnk_b1c[0xd0];
-    /* bec */ struct Unkov003_02100de4N *mUnk_bec;
-    /* bf0 */ u8 pad_bf0[0x10];
-    /* c00 */ u8 mUnk_c00[0x14];
-    /* c14 */ s32 mUnk_c14;
-    /* c18 */ u8 pad_c18[0x1c];
-    /* c34 */ s32 mUnk_c34;
-};
-
-struct Unkov003_02100de4_2 {
-    /* 0000 */ u8 pad_00[0x18];
-    /* 0018 */ struct Unkov003_02100de4H *mUnk_18;
-    /* 001c */ u8 pad_1c[0x1ec];
-    /* 0208 */ struct Unkov003_02100de4C_2 mUnk_208;
-    /* 0e40 */ u8 pad_e40[0x8];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ u8 pad_e4c[0x8];
-    /* 0e54 */ struct Unkov003_02100de4J **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02100de4K **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02100de4L **mUnk_e5c;
-    /* 0e60 */ Unkov003_02113f94 mUnk_e60;
-    /* 128c */ class UnkStruct_ov003_02114138 mUnk_128c;
-    /* 1f70 */ u8 mUnk_1f70[0x2b8];
-    /* 2228 */ s32 mUnk_2228;
-    /* 222c */ s32 mUnk_222c;
-    /* 2230 */ u8 pad_2230[0x48];
-    /* 2278 */ s32 mUnk_2278;
-    /* 227c */ u16 mUnk_227c;
-    /* 227e */ u16 mUnk_227e;
-    /* 2280 */ s32 mUnk_2280;
-    /* 2284 */ u8 pad_2284[0x12c];
-    /* 23b0 */ struct Unkov003_02100de4M **mUnk_23b0;
-};
-
 struct Unkov003_02116228Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-void Unkov003_0211617c::func_ov003_02116228(Unkov003_02100de4_2 *a1) {
+void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_0211644c *v4;
     struct Unkov003_02116228Z sp0;
@@ -299,7 +260,7 @@ void Unkov003_0211617c::func_ov003_02116228(Unkov003_02100de4_2 *a1) {
     if (!mUnk_04) {
         return;
     }
-    Vec3 sp8 = a1->mUnk_208.mUnk_90;
+    Vec3 sp8 = a1->mUnk_18.mUnk_280;
     sp0.mUnk_00 = sp8.x;
     sp0.mUnk_04 = sp8.z;
     for (v2 = 0; v2 < mUnk_00; v2++) {

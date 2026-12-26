@@ -102,17 +102,28 @@ struct Unkov026_020dcfac {
     /* 8b */ u8 pad_8b[0x1];
 };
 
+struct Unk0201071cB {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ u8 pad_04[0x4];
+};
+
 struct Unk02010668 {
-    /* 000 */ struct Unk020a1e78 *mUnk_00;
+    s32 func_ov003_0210a200_inline(u32 a1) {
+        if (mUnk_20 != 0 && a1 < mUnk_0c) {
+            return mUnk_20[a1].mUnk_00;
+        }
+        return 0;
+    }
+
+    /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 (*mUnk_0c)(...);
-    /* 010 */ s32 (*mUnk_10)(...);
-    /* 014 */ s32 (*mUnk_14)(...);
-    /* 018 */ s32 (*mUnk_18)(...);
-    /* 01c */ s32 (*mUnk_1c)(...);
-    /* 020 */ s32 (*mUnk_20)(...);
-    /* 024 */ s32 (*mUnk_24)(...);
+    /* 00c */ u32 mUnk_0c;
+    /* 010 */ u8 pad_10[0x8];
+    /* 018 */ struct Unk02010d78 *mUnk_18;
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ struct Unk0201071cB *mUnk_20;
+    /* 024 */ s32 mUnk_24;
     /* 028 */ u8 pad_28[0x4];
     /* 02c */ struct Unk02010668 *mUnk_2c;
     /* 030 */ u8 pad_30[0x80];

@@ -288,11 +288,6 @@ struct Unkov003_02117930Z {
     /* 1d4 */ s32 mUnk_1d4;
 };
 
-struct Unkov003_02117930X {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov003_02117930W {
     /* 00 */ u8 pad_00[0x2e];
     /* 2e */ u16 mUnk_2e;
@@ -316,8 +311,8 @@ s32 func_ov003_02117930(Unkov003_02117930Z *a0) {
                 v4 = 0;
             }
             if (v4 == 1) {
-                v5 = (*(Unkov003_02117930X *) &data_020bd32c).mUnk_00;
-                if (((u32) (v5[(*(Unkov003_02117930X *) &data_020bd32c).mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
+                v5 = (*(struct Unkov002_020d31d4C *) &data_020bd32c).mUnk_00;
+                if (((u32) (v5[(*(struct Unkov002_020d31d4C *) &data_020bd32c).mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
                     v5 = (s32 *) 0xfb;
                 } else {
                     v5 = (s32 *) 0xfd;

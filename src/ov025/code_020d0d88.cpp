@@ -468,8 +468,8 @@ s32 func_ov025_020d13cc(Unkov025_020d0b0c *a0) {
     return 0;
 }
 
-s32 CDoubleScreenObjectManage::func_v8() {
-    return (s32) new CDoubleScreenObject;
+CActor *CDoubleScreenObjectManage::func_v8() {
+    return new CDoubleScreenObject;
 }
 
 struct Unkov025_020d1404Z_2 {

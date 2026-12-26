@@ -29,7 +29,7 @@ public:
     virtual ~CDemoObjectManage();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     s32 func_ov028_020d3e2c();
     void *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);

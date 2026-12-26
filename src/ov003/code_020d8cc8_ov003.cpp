@@ -38,10 +38,10 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 v3 = v2 - 1;
                 mUnk_23b0 = v3;
                 if (v3 == 0x28) {
-                    func_ov003_020d9594((Unkov003_020d9594 *) this);
+                    func_ov003_020d9594();
                 }
                 if (mUnk_23b0 == 0x14) {
-                    func_ov003_020d9518((Unkov003_020d9518 *) this);
+                    func_ov003_020d9518();
                 }
                 if (mUnk_23b0 == 0) {
                     if (!(data_020b617c.func_02021c7c(0x58) != 0)) {
@@ -232,43 +232,29 @@ void CCaptureUpperResultScreen::func_ov003_020d8f48() {
     mUnk_08.func_0201734c(0, 0x2c, (v19 >> 0xc) + 0x31, mUnk_08.func_020174a8(0, 0x2c));
 }
 
-struct Unkov003_020d9518 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x239c];
-    /* 23a4 */ s32 mUnk_23a4;
-};
-
-void func_ov003_020d9518(Unkov003_020d9518 *a0) {
+void CCaptureUpperResultScreen::func_ov003_020d9518() {
     s32 v1;
     UnkStruct_020aa770 *pD = &data_020aa770;
 
-    v1 = a0->mUnk_23a4;
+    v1 = mUnk_23a4;
     if ((v1 & 0x20) != 0) {
         return;
     }
-    a0->mUnk_23a4 = v1 | 0x20;
-    ((UnkStruct_02016094 *) a0->mUnk_08)
-        ->func_02016750(0, 8, (void *) (s32) pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
+    mUnk_23a4 = v1 | 0x20;
+    (&mUnk_08)->func_02016750(0, 8, (void *) (s32) pD->func_0200918c(0x10000e9, 0x21), 2, 1, 3, 0, 0);
 }
 
-struct Unkov003_020d9594 {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x239c];
-    /* 23a4 */ s32 mUnk_23a4;
-};
-
-void func_ov003_020d9594(Unkov003_020d9594 *a0) {
+void CCaptureUpperResultScreen::func_ov003_020d9594() {
     s32 v1;
     UnkStruct_020aa770 *pD = &data_020aa770;
 
-    v1 = a0->mUnk_23a4;
+    v1 = mUnk_23a4;
     if ((v1 & 0x10) != 0) {
         return;
     }
-    a0->mUnk_23a4 = v1 | 0x10;
+    mUnk_23a4 = v1 | 0x10;
     data_020bd32c.func_0205eb40();
-    ((UnkStruct_02016094 *) a0->mUnk_08)
-        ->func_02016750(0, 9, (void *) (s32) pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
+    (&mUnk_08)->func_02016750(0, 9, (void *) (s32) pD->func_0200918c(0x10000e9, 0x22), 2, 1, 3, 0, 0);
 }
 
 void CCaptureUpperResultScreen::func_ov003_020d9620() {
@@ -305,7 +291,7 @@ struct Unkov003_020d9744 {
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ u8 pad_23b4[0x80];
     /* 2434 */ s32 mUnk_2434;
-    /* 2438 */ struct Unkov003_020d2a30 *mUnk_2438;
+    /* 2438 */ CCaptureContext *mUnk_2438;
     /* 243c */ CCapturePlayer *mUnk_243c;
 };
 
@@ -330,8 +316,8 @@ void func_ov003_020d9744(Unkov003_020d9744 *a0, s32 a1) {
     }
     ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8ee0();
     if (v3 == 1 || a0->mUnk_2434 == 1) {
-        func_ov003_020d9518((Unkov003_020d9518 *) a0);
-        func_ov003_020d9594((Unkov003_020d9594 *) a0);
+        ((CCaptureUpperResultScreen *) a0)->func_ov003_020d9518();
+        ((CCaptureUpperResultScreen *) a0)->func_ov003_020d9594();
     }
     a0->mUnk_23ac = 3;
     a0->mUnk_23b0 = 0;

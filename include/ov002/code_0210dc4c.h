@@ -8,11 +8,6 @@ class CFieldContext;
 struct Unkov002_020ed510;
 struct Unkov002_020ed57c;
 
-struct Unkov002_0210dc74B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 struct Unkov002_020ed510 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u32 mUnk_04;

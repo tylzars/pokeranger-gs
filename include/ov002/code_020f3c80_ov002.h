@@ -9,6 +9,7 @@ class CFieldTargetObjectTreasureBox;
 
 struct Unk01ff8050B;
 
+struct Unkov002_020f49a0X;
 class CFieldTargetObjectTreasureBox : private CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureBox();
@@ -29,6 +30,7 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
     virtual s32 func_v62(s32 a1);
     void func_ov002_020f4670(s32 a1);
+    void func_ov002_020f49a0(struct Unkov002_020f49a0X *a1);
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ s32 mUnk_928;

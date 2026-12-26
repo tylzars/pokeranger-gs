@@ -6,7 +6,6 @@
 struct Unk01ff8050B;
 class UnkStruct_020422a4;
 class CCommuWaitingRoomState;
-struct Unkov002_020d8568Z;
 struct Unkov002_02115ffc;
 struct Unkov002_021160d8;
 

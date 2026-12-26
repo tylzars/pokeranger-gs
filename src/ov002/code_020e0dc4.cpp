@@ -37,7 +37,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 1;
             break;
         case 1:
-            if (func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &a->mUnk_1ea4, mUnk_5c, 3, 5, 0, 0,
+            if (func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &a->mUnk_1ea4, mUnk_5c, 3, 5, 0, 0,
                                     0, 0, 0, 0) != 0) {
                 mUnk_04 = 2;
             }

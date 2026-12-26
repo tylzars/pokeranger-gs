@@ -25,7 +25,7 @@ void UnkStruct_020f6224::func_ov002_020f6248() {
     mUnk_0c.func_02002150();
 }
 
-s32 func_ov002_020f6258(struct Unkov002_020f6258Z *a0, u8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+s32 func_ov002_020f6258(struct Unkov002_020f6224Z *a0, u8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
                         s32 a9, s32 a10) {
     if (a0->mUnk_00 == 0) {
         data_020aa2d4->func_v0(a0->mUnk_0c, a2, 0, 1);

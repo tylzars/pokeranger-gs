@@ -1,4 +1,5 @@
 #include "main/code_02010d78.h"
+#include "main/code_0200910c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010000.h"
 #include "main/code_0200c14c.h"
@@ -69,7 +70,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         }
     } else {
         if (mUnk_21 >= 0) {
-            struct Unk02010d78 *p2 = ((struct Unk02010d78B *) mUnk_0c->mUnk_1c)->mUnk_18;
+            struct Unk02010d78 *p2 = mUnk_0c->mUnk_1c->mUnk_18;
             if (p2 != 0) {
                 func_v3_inline6(p2, mUnk_21);
             }
@@ -84,8 +85,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         reg_G3_COLOR = mUnk_38;
     }
     func_v3_inline2(0, 0, -(v1 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
-    if (((mUnk_3c & 0x10) && mUnk_30 != 0) ||
-        (mUnk_21 >= 0 && !(((struct Unk02010d78B *) mUnk_0c->mUnk_1c)->mUnk_08 & 0x20))) {
+    if (((mUnk_3c & 0x10) && mUnk_30 != 0) || (mUnk_21 >= 0 && !(mUnk_0c->mUnk_1c->mUnk_08 & 0x20))) {
         ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, v4);
     } else {
         ((UnkStruct_02010d78 *) mUnk_2c)->func_v2(a1, v4);
@@ -128,7 +128,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             }
         } else {
             if (mUnk_21 >= 0) {
-                struct Unk02010d78 *p5 = ((struct Unk02010d78B *) mUnk_0c->mUnk_1c)->mUnk_18;
+                struct Unk02010d78 *p5 = mUnk_0c->mUnk_1c->mUnk_18;
                 if (p5 != 0) {
                     func_v3_inline6(p5, mUnk_21);
                 }

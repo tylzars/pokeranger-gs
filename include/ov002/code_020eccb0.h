@@ -5,9 +5,10 @@
 #include "ov002/code_020f22d8.h"
 #include "ov002/code_020d6408_types.h"
 
+class CFieldContext;
+
 class CFieldTargetObject;
 struct Unk01ff8050B;
-struct Unkov002_020d5d8cZ;
 struct Unkov002_020eccd4;
 struct Unkov002_020eccf0;
 struct Unkov002_020eccf0B;
@@ -18,7 +19,7 @@ struct Unkov002_020ed510;
 class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     virtual ~CFieldTargetObjectManage() {}
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     CFieldTargetObject *func_ov002_020ed510(s32 a);
 
     /* 14 */ s32 mUnk_14;
@@ -105,6 +106,6 @@ extern u8 data_ov002_02122864[];
 void func_ov002_020eccb0(void **a0);
 void func_ov002_020eccd4(struct Unkov002_020eccd4 *a0);
 s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B *a1, s32 a2);
-void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8cZ *a1);
+void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, CFieldContext *a1);
 void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1);
 Unkov002_020ed510 *func_ov002_020ed7fc(Unkov002_020ed510 *a0, s32 a1);

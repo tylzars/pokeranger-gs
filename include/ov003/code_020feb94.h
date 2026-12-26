@@ -6,7 +6,6 @@
 
 struct Unkov003_020ff4b8Y;
 class CCommuCaptureContext;
-struct Unkov003_020fee4c;
 struct Unkov003_0211de04;
 struct Unkov003_0211de30;
 
@@ -58,7 +57,6 @@ public:
 extern char data_ov003_0211c778[];
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
-void func_ov003_020fee4c(CCommuCaptureContext *a0, struct Unkov003_020fee4c *a1, s32 a2);
 s32 func_ov003_020ff4a0(s32 a0);
 
 struct Unkov003_020feb94B {
@@ -82,6 +80,7 @@ struct Unkov003_020feb94B {
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020dd640.h"
 
+class CCaptureContext;
 struct Unkov003_020e2ec4U;
 struct Unkov003_02122cd8;
 struct Unkov003_020f4954_3;
@@ -91,11 +90,7 @@ struct Unk0207178c;
 struct Unk0207182c;
 struct Unk02072638;
 class CStaffrollContext;
-struct Unkov003_020d2284;
 struct Unkov003_020ffa44;
-struct Unkov003_02100078Z;
-struct Unkov003_02100174W;
-struct Unkov003_02100174X;
 struct Unkov003_02100394;
 struct Unkov003_02100394_2;
 struct Unkov003_0210041c;
@@ -175,30 +170,6 @@ struct Unkov003_020ffa44 {
     /* 104 */ s32 mUnk_104;
 };
 
-struct Unkov003_02100078Z {
-    /* 0000 */ s32 (**mUnk_00)(...);
-    /* 0004 */ s32 pad_04[912];
-    /* 0e44 */ s32 mUnk_e44;
-    /* 0e48 */ s32 pad_e48[1282];
-    /* 2250 */ s32 mUnk_2250;
-};
-
-struct Unkov003_02100174W {
-    /* 000 */ struct Unkov003_02100174X *mUnk_00;
-    /* 004 */ s32 pad_04[911];
-    /* e40 */ s32 mUnk_e40;
-    /* e44 */ s32 mUnk_e44;
-    /* e48 */ s32 pad_e48[1];
-    /* e4c */ s32 mUnk_e4c;
-};
-
-struct Unkov003_02100174X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 pad_08[4];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
 struct Unkov003_02100394 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ u8 pad_04[0x18];
@@ -240,7 +211,7 @@ struct Unkov003_02100448 {
 extern char data_ov003_0211c784[];
 extern u8 data_ov003_0211c910[];
 
-void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);
+void *func_ov003_020ffa44(CCaptureContext *a0);
 void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
 void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);
 struct Unkov003_02100394_2;

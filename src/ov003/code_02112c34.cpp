@@ -182,15 +182,9 @@ void CSkyUpperFreeFlight::func_v6() {
     } while (v2 < 3);
 }
 
-struct Unkov003_02113290U {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-};
-
 s32 CSkyUpperFreeFlight::func_v7() {
     class CSkyContext *v1;
-    struct Unkov003_02113290U *v3;
+    struct Unkov003_0210beb8 *v3;
     s32 v4;
     struct Unkov003_02103f30 *v5;
     s32 v6;
@@ -205,7 +199,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
             func_0200b874(&mUnk_174[1].mUnk_04, 0);
             mUnk_174[2].mUnk_00 = 1;
         }
-        v3 = (struct Unkov003_02113290U *) func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
+        v3 = (struct Unkov003_0210beb8 *) func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
         v4 = v3->mUnk_04;
         mUnk_174[2].mUnk_8c.mUnk_00 = v3->mUnk_02 << 0xc;
         mUnk_174[2].mUnk_8c.mUnk_04 = v4 << 0xc;

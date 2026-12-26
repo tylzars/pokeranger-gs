@@ -26,6 +26,7 @@
 #include "main/code_02058300.h"
 #include "ov002/code_0210b420.h"
 #include "ov003/code_020e3874.h"
+#include "ov003/code_020d9970.h"
 
 u8 data_ov003_0211cd98[5] = "init";
 u8 data_ov003_0211cda0[5] = "main";
@@ -77,16 +78,6 @@ s32 func_ov003_02105838(Unkov003_02105838 *a0) {
 
 CSkyNormalState::CSkyNormalState() {}
 
-struct Unk0204f2c4_58 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ Unk0204f508 mUnk_04;
-    /* 1d8 */ struct Unk02050568B *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_20 *mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x10];
-    /* 1f8 */ class CPokemonSkill mUnk_1f8;
-};
-
 struct Unk020b617c_46 {
     /* 0000 */ struct Unk020a1e78 *mUnk_00;
     /* 0004 */ struct Unkov003_0211e4dc *mUnk_04;
@@ -123,7 +114,7 @@ struct Unk020b617c_46 {
     /* 01d2 */ u8 mUnk_1d2;
     /* 01d3 */ u8 pad_1d3[0x1];
     /* 01d4 */ void *mUnk_1d4;
-    /* 01d8 */ struct Unk0204f2c4_58 mUnk_1d8;
+    /* 01d8 */ struct Unk0204f2c4_30 mUnk_1d8;
     /* 07dc */ s32 mUnk_7dc;
     /* 07e0 */ s32 mUnk_7e0;
     /* 07e4 */ s32 mUnk_7e4;
@@ -268,12 +259,11 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
 }
 
 void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
-    struct Unkov003_02105954A *a0 = (Unkov003_02105954A *) this;
     CSkyContext *a1 = (CSkyContext *) param_1;
-    switch (a0->mUnk_04) {
+    switch (mUnk_04) {
         case 0:
             a1->mUnk_222c = 0x8000ffff;
-            a0->mUnk_04 = 1;
+            mUnk_04 = 1;
         case 1:
             if (func_ov003_02105838((Unkov003_02105838 *) &a1->mUnk_1fd0) == 2) {
                 a1->mUnk_e44 = 6;
@@ -281,7 +271,7 @@ void CSkyNormalState::Proc(class CSkyContext *param_1, s32 a2) {
             break;
     }
     ((CSkyEnvEffectManage *) a1->mUnk_e54)->mUnk_18 = *(s32 *) ((u8 *) a1 + 0x274) * 5 + 0x199;
-    ((UnkVirtuals *) &a0->mUnk_08)->func_v0(a1);
+    ((UnkVirtuals *) &mUnk_08)->func_v0(a1);
 
     struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58;
     data_020b6468.func_02026408(5, (u16) b0.x, -1);

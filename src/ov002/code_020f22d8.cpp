@@ -26,9 +26,7 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_020422a4.h"
 
-struct Unkov002_020d8568Z;
 s32 func_02044134(s32 a0, s32 a1, s32 a2);
-s32 func_ov002_020d8568(struct Unkov002_020d8568Z *a0, u8 *a1, s32 a2, s32 a3);
 
 s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     s32 v1;
@@ -368,7 +366,7 @@ void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
             }
             v11 = p1->func_v11(-1);
             v11->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
-            func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) data_ov002_02123678, 0, 0);
+            p1->func_ov002_020d8568((char *) data_ov002_02123678, 0, 0);
             p1->mUnk_1f18 = 7;
             p1->mUnk_1f1c = 0;
             break;

@@ -46,8 +46,8 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
     for (s32 i = 0; i < 2; i++) {
         mUnk_236c[i] = (CTextureVramBlock *) data_020ab014.func_0200c14c((s32) 0xc00, (s32) 0, (s32) 1);
     }
-    mUnk_2370 = func_020010ec(0xf000, 4);
-    mUnk_2374 = func_020010ec(0x9000, 4);
+    mUnk_2370 = (struct Unk0200bb78 **) func_020010ec(0xf000, 4);
+    mUnk_2374 = (struct Unk0200bb78 **) func_020010ec(0x9000, 4);
     mUnk_2378 = new Unk02009064();
     {
         s32 e = data_020bd32c.func_0205c3a4_inline()->mUnk_32;

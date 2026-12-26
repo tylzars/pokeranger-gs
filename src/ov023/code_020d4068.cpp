@@ -59,7 +59,7 @@ s32 CWaterShotObjectManage::func_ov023_020d40b8() {
         v7 = v5;
         v5->mUnk_130 = 0x200;
         v7->func_v7();
-        mUnk_08[v3] = (s32) v5;
+        mUnk_08[v3] = (CActor *) v5;
         v3++;
         mUnk_0c = mUnk_0c + 1;
         v8 = mUnk_04;

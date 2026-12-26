@@ -102,11 +102,13 @@ public:
     }
     void func_ov003_0210dd68();
     void func_ov003_0210dea8();
+    s32 func_ov003_0210d9d8(s32 a1);
+    void func_ov003_0210dc38();
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;
     /* 260 */ u16 mUnk_260;
-    /* 262 */ u16 mUnk_262;
+    /* 262 */ s16 mUnk_262;
     /* 264 */ s32 mUnk_264;
     /* 268 */ s32 mUnk_268;
     /* 26c */ u8 pad_26c[0x4];

@@ -362,8 +362,8 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
 
     v1 = (struct Unk0205f364 *) ((UnkStruct_020bd3f4 *) data_020bd3f4)->func_0205f364(a1);
     func_ov002_020d7ed8(v1->mUnk_00);
-    func_ov002_020d8744((struct Unkov002_020d8744Z *) this);
-    ::func_ov002_020d85e8((struct Unkov002_020d85e8Z *) this, a1);
+    func_ov002_020d8744();
+    func_ov002_020d85e8(a1);
     v2 = (Unk020d6408G *) (func_v31());
     MIi_CpuClearFast(0, v2, 0xac);
     data_020b7954.func_ov002_020d1cec_inline(v1->mUnk_00, v2);

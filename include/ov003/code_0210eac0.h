@@ -21,8 +21,7 @@ class IDrawableListener;
 struct Unkov003_0210eda8;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
-struct Unk0200fe58;
-struct Unk020106e8;
+struct Unk02010668;
 struct Unk0201071cF;
 struct Unk02012dd0Z;
 struct Unk020291bcB;
@@ -32,27 +31,6 @@ class CSkyEnvEffect;
 struct Unkov003_021007a8;
 struct Unkov003_0210f5f0;
 struct Unkov003_0210f614B;
-
-struct Unk020106e8 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0xc];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x8];
-    /* 01c */ struct Unk0200fe58 *mUnk_1c;
-    /* 020 */ u8 pad_20[0x22];
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ u8 pad_44[0xe4];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x8];
-    /* 148 */ CActor::CDrawImp mUnk_148;
-    /* 1d4 */ u8 pad_1d4[0xc];
-    /* 1e0 */ struct Unkov003_021007a8 *mUnk_1e0;
-    /* 1e4 */ struct Unk0207178c mUnk_1e4;
-};
 
 class CSkyEnvEffect : public CActor {
 public:
@@ -76,6 +54,7 @@ public:
     virtual void func_v3();
     void func_ov003_0210f230();
     void func_ov003_0210f248();
+    s32 func_ov003_0210f5c8(struct Unk0207178c *a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -94,7 +73,7 @@ public:
     CSkyEnemyObjectManage() : mUnk_14(-1) {}
     virtual ~CSkyEnemyObjectManage() {}
     virtual void func_v6(s32 a1);
-    virtual s32 func_v8();
+    virtual CActor *func_v8();
     void func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1);
 
     /* 14 */ s32 mUnk_14;

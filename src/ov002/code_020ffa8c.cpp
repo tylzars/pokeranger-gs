@@ -218,7 +218,7 @@ void CFieldPlayer::func_v2(s32 a1) {
     CMapPlacementDataLayerFloorAttribute *v2;
 
     ::func_ov002_02100188(this, a1);
-    v1 = *mUnk_1c;
+    v1 = mUnk_1c->mUnk_00;
     if (v1 == 0x6a1 || v1 == 0x6ac) {
         if (mUnk_0c == 1) {
             mUnk_830 += a1;
@@ -247,12 +247,12 @@ void CFieldPlayer::func_v2(s32 a1) {
         return;
     }
     if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
-        if (mUnk_5e0.mUnk_1c != (s32 *) mUnk_824) {
+        if ((void *) mUnk_5e0.mUnk_1c != mUnk_824) {
             ((CActor *) &mUnk_5e0)->func_02010668(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
-        if (mUnk_5e0.mUnk_1c != (s32 *) data_ov002_021260f0.mUnk_38) {
+        if ((void *) mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
             ((CActor *) &mUnk_5e0)->func_02010668(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
