@@ -35,7 +35,7 @@ s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1) {
 }
 
 s32 func_ov004_0229ba68(char *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v5;
@@ -53,8 +53,8 @@ s32 func_ov004_0229ba68(char *a0, s32 a1) {
     v3 = 0;
     if (a1 > 0) {
         do {
-            v4 = a0[v1];
             v5 = 0;
+            v4 = a0[v1];
             if (v4 >= 0x41 && v4 <= 0x5a) {
                 v5 = 1;
             }

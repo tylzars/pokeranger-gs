@@ -211,11 +211,11 @@ struct Unkov003_020fd260_2 {
 };
 
 void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
-    struct CG2DCell *v7 __attribute__((aligned(4)));
+    struct CG2DCell *v7;
     s32 v6;
     s32 v5;
     s32 v4;
-    s32 v3;
+    long v3;
     s32 v2;
     UnkStruct_020422a4 *v1;
 

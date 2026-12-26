@@ -224,7 +224,6 @@ void UnkStruct_020601cc::func_02060640() {
 
 void UnkStruct_020601cc::func_02060750(s32 a1) {
     struct Unk020601d4_2 *a0 = (struct Unk020601d4_2 *) this;
-    s32 v1 __attribute__((aligned(4)));
 
     a0->mUnk_14 = a1;
     ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016d6c(1, 0xb, 0);
@@ -238,8 +237,11 @@ void UnkStruct_020601cc::func_02060750(s32 a1) {
     ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 7, 0);
     ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 0xa, 0);
     func_02060980((struct Unk0206084cZ *) a0, 0);
-    v1 = a0->mUnk_14 == -1 ? 0 : 1;
-    a0->mUnk_34 = v1;
+    if (a0->mUnk_14 == -1) {
+        a0->mUnk_34 = 0;
+    } else {
+        a0->mUnk_34 = 1;
+    }
 }
 
 void UnkStruct_020601cc::func_0206084c() {

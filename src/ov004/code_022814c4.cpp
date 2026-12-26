@@ -66,10 +66,10 @@ extern struct Unkov004_022f19a4 data_ov004_022f19a4;
 const u8 data_ov004_022af8d8[12] = "NINTENDO-DS";
 
 void func_ov004_022814c4(void) {
-    s32 v3;
+    u32 v3;
     s32 v5;
     struct Unkov004_022814c4B_2 *v4;
-    s32 v6 __attribute__((aligned(4)));
+    s32 v6;
     struct Unkov004_022814c4B_2 *v1;
     struct Unkov004_022814c4B_2 sp0;
     u8 sp4[256];

@@ -74,7 +74,7 @@ static inline s32 func_02031444_size(s32 count) {
 
 void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     struct Unk02031444W *p1 = (struct Unk02031444W *) a1;
-    s32 i __attribute__((aligned(4)));
+    s32 i;
     i = 0;
     while (i < 2) {
         mUnk_10c[i] = p1->mUnk_2c[i];

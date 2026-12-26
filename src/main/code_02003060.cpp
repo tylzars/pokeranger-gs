@@ -415,7 +415,7 @@ static inline s32 func_02003908_inline(struct Unk020031e4Z a0) {
 }
 
 s32 func_02003108_j(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    long v1;
     s32 v2;
     s64 v3;
     s32 v4;

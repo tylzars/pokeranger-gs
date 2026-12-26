@@ -253,7 +253,7 @@ void func_0201ea34(struct UnkStruct_0201e44c *a0) {
     s32 v9;
     struct UnkStruct_0200ab40 *v8;
     struct UnkStruct_0201e44c *v7;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     struct UnkStruct_0200ab40 *v4;
@@ -293,8 +293,8 @@ void func_0201ea34(struct UnkStruct_0201e44c *a0) {
     a0->mUnk_a70[0].mUnk_00 = 0x108000;
     a0->mUnk_a70[0].mUnk_04 = 0x8000;
     a0->mUnk_a70[1].mUnk_00 = -0x100000;
-    v10 = 0;
     a0->mUnk_a70[1].mUnk_04 = 0xa8000;
+    v10 = 0;
     a0->mUnk_a70[2].mUnk_00 = v10;
     a0->mUnk_a70[2].mUnk_04 = v10 - 0x20000;
     a0->mUnk_a70[3].mUnk_00 = v10;

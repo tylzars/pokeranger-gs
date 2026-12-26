@@ -199,7 +199,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
 
 Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
     CPokemonSkill *o = this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u8 *v2;
     s32 v4;
     struct Unk02053650 *v5;
@@ -209,8 +209,8 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
     CActorEffect *v8;
     CActorEffect *v10;
 
-    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
     v2 = (u8 *) o->mUnk_198;
+    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
     ((UnkStruct_02053858 *) (v2 + v1))->func_v9(a1, a2);
     v4 = o->mUnk_16;
     switch (v4) {

@@ -86,7 +86,7 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
 }
 
 s32 func_ov002_020ff014(Unk020108b8 *a0, s32 a1, s32 a2, u8 *a3, s32 a4) {
-    Unk020031ac *v1 __attribute__((aligned(4)));
+    Unk020031ac *v1;
 
     struct R6Pair {
         s32 x;
@@ -110,11 +110,9 @@ void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, s32 a3, s
     struct V2 {
         s32 x, y;
     };
-    CActor *v1 __attribute__((aligned(4)));
+    CActor *v1;
     Unk020031ac *v2;
-    s32 v3;
     Unk020031ac *v4;
-    s32 v5;
     Unkov002_020ffa38X *v6;
     Unkov002_020ffa38X sp10;
 
@@ -122,15 +120,13 @@ void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, s32 a3, s
     if (!v1) {
         v2 = ((CActor *) a0)->func_v11();
         s32 tV5 = v2->mUnk_00;
-        v3 = v2->mUnk_04;
         sp10.mUnk_00 = tV5;
-        sp10.mUnk_04 = v3;
+        sp10.mUnk_04 = v2->mUnk_04;
     } else {
         v4 = v1->func_v11();
         s32 tV11 = v4->mUnk_00;
-        v5 = v4->mUnk_04;
         sp10.mUnk_00 = tV11;
-        sp10.mUnk_04 = v5;
+        sp10.mUnk_04 = v4->mUnk_04;
     }
     v6 = &sp10;
     func_ov002_020feddc((s32) a0, *(Unk020031ac *) v6, a0->mUnk_124, a1, a2, (Unkov002_020ffa38X *) a3, a4);

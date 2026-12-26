@@ -389,7 +389,7 @@ void func_ov003_0210d99c(Unkov003_0210d99c *a0) {
 }
 
 s32 func_ov003_0210d9d8(Unkov003_0210d9d8 *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v5;
 
     v1 = 0;
@@ -405,10 +405,10 @@ s32 func_ov003_0210d9d8(Unkov003_0210d9d8 *a0, s32 a1) {
         a0->mUnk_262 = v;
         v1 = 1;
     } else if (v3 > 0) {
-        a0->mUnk_262 = a0->mUnk_262 + a1;
+        a0->mUnk_262 += a1;
         a0->mUnk_278 = a1;
     } else {
-        a0->mUnk_262 = a0->mUnk_262 - a1;
+        a0->mUnk_262 -= a1;
         a0->mUnk_278 = -a1;
     }
     a0->mUnk_1d8->mUnk_5c = a0->mUnk_262;

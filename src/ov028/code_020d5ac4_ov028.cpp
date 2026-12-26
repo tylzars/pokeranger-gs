@@ -230,13 +230,13 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v2;
+    long v2;
     s32 v3;
     s32 v4;
     s32 v5;
     u8 sp4[32];
 
-    s32 v1 __attribute__((aligned(4))) = a4;
+    long v1 = a4;
     v2 = a5;
     OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
     ((CDemoLargeBmpMap *) this)->func_ov028_020d5d20(sp4);

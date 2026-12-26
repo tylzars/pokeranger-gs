@@ -232,7 +232,7 @@ s32 func_ov002_0211b850(void) {
 }
 
 s32 func_ov002_0211b88c(void) {
-    CFieldPlayer *v2 __attribute__((aligned(4)));
+    CFieldPlayer *v2;
     CFieldPokemon *v3;
     CFieldPlayer *v4;
     s32 *v5;

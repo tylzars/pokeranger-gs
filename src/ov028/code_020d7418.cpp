@@ -59,8 +59,7 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unkov028_020d7418 *a0 = (struct Unkov028_020d7418 *) this;
     struct Unkov028_020d7418C *p2 = (struct Unkov028_020d7418C *) a2;
     a0->mUnk_10 = a1 + 1;
-    Unk020031ac v1 __attribute__((aligned(4)));
-    v1 = *(Unk020031ac *) p2;
+    Unk020031ac v1 = *(Unk020031ac *) p2;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
     a0->mUnk_14 = v1.mUnk_00 >> 12;

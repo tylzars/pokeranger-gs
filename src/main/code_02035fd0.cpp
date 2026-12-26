@@ -53,7 +53,7 @@ extern const u8 data_0209c146[];
 
 void CEnvEffectRuinThunderFilter::func_v27() {
     CEnvEffectRuinThunderFilter *a0 = this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     s32 v3;
     u32 v4;

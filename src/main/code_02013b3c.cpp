@@ -1156,13 +1156,12 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
 
 s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
-    struct Unk020031ac v1 __attribute__((aligned(4)));
     s16 v2;
     s16 v3;
     struct Unk02015be8B *v4;
 
     mUnk_10 = a1 + 1;
-    v1 = *(struct Unk020031ac *) a2;
+    struct Unk020031ac v1 = *(struct Unk020031ac *) a2;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
     mUnk_14 = v1.mUnk_00 >> 12;

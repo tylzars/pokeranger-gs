@@ -192,7 +192,7 @@ void CReleaseScene::InitGraphics() {
 }
 
 void CReleaseScene::LoadResource() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v3;
     s32 v4;
     s32 v6;
