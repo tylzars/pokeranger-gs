@@ -397,14 +397,17 @@ struct Unkov003_020d8404X {
 
 #pragma opt_strength_reduction off
 
-// non-matching: regs, sched
 void CCaptureUpperResultScreen::func_ov003_020d8404() {
     mUnk_08.func_02016fb8(1, 0x11, 0);
-    s32 v1 = 0;
-    struct Unkov003_020d8404X *v2 = ((Unkov003_020d8404X *) &data_ov003_0211aef0);
-    s32 v3 = v1;
-    for (; v1 < 8; v1++, v2++) {
-        for (s32 v4 = 0; v4 < 4; v4++) {
+    s32 v1;
+    s32 v4;
+    Unkov003_020d8404X *v2;
+    s32 v3;
+    v1 = 0;
+    v2 = ((Unkov003_020d8404X *) &data_ov003_0211aef0);
+    v3 = v1;
+    for (; v1 < 8; v1++) {
+        for (v4 = 0; v4 < 4; v4++) {
             s32 v5 = mUnk_08.func_02017408(1, v2->mUnk_00[v4]);
             mUnk_08.func_0201734c(1, v2->mUnk_00[v4], v5 + 0x100, mUnk_08.func_020174a8(1, v2->mUnk_00[v4]));
             if (v1 == 0) {
@@ -413,6 +416,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8404() {
         }
         mUnk_23ca[v1].mUnk_00 = 0;
         mUnk_23ca[v1].mUnk_02 = v3;
+        v2++;
         v3 += 5;
     }
     s32 v8 = mUnk_08.func_02017408(1, 0x13);

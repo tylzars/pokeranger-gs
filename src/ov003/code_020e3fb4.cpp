@@ -103,7 +103,6 @@ struct Unkov003_020e413cY {
     /* 24c */ struct Unkov003_020e413cZ *mUnk_24c;
 };
 
-// non-matching: regs
 static inline s32 BitE413(s32 n) {
     return (1 << (n - 1)) & 0xff;
 }

@@ -165,7 +165,6 @@ struct Unk0209cb44_10 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: regs
 void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
     s32 v1;
     s32 v2;

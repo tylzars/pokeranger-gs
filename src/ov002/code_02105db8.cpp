@@ -454,7 +454,6 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     ((v5))->func_02022538(1, 0xa, 1);
 }
 
-
 s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     __typeof__(data_020b61b0) &w = data_020b61b0;
     s32 v1;
@@ -634,6 +633,8 @@ void CFieldUpperNormal::func_v3() {
 }
 
 struct UnkS32x2 data_ov002_021247b4 = {0x42, 0xad};
+s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
 
 void CFieldUpperNormal::func_v14() {
     u8 sp1c[32];

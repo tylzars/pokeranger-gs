@@ -108,36 +108,15 @@ void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-static inline s32 width020f4380(struct Unk0205f2b4 *c) {
-    return c->mUnk_10 << 0xc;
-}
-static inline s32 height020f4380(struct Unk0205f2b4 *c) {
-    return c->mUnk_11 << 0xc;
-}
 static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct Unk020f4380 &box, s32 d) {
     *(struct Unk020f4380 *) area = box;
     *depth = d;
 }
-// non-matching: regs
 s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk0205f2b4 *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0205f2b4 *v8;
-    u32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    CFieldContext *v16;
-    s32 v17;
-    s32 v18;
 
     v1 = mUnk_858;
     switch (v1) {
@@ -162,13 +141,20 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     }
     struct Unk020f4380 box;
     struct Unk0205f2b4 *size = mUnk_920;
-    box.h = height020f4380(size);
-    box.w = width020f4380(size);
-    s32 y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
-    struct Unk0205f2b4 *s2 = mUnk_920;
-    s32 x = func_v11()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
-    box.y = y;
+    s32 w;
+    s32 h;
+    s32 y;
+    s32 x;
+    struct Unk0205f2b4 *s2;
+    h = size->mUnk_11 << 0xc;
+    w = size->mUnk_10 << 0xc;
+    y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
+    s2 = mUnk_920;
+    x = func_v11()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
     box.x = x;
+    box.y = y;
+    box.w = w;
+    box.h = h;
     setArea020f4380(&mUnk_820, &mUnk_834, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_840, &mUnk_854, box, mUnk_920->mUnk_0d);
     struct Unk020fa76c pos = *(struct Unk020fa76c *) &data_ov002_021260e0->mUnk_b0.mUnk_70;

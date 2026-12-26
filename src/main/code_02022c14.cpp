@@ -4151,7 +4151,7 @@ struct Unk02025d04_2 {
 };
 
 // non-matching: regs, sched
-s32 UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
+void UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
     u32 v2;
     struct Unk02025d04_2 *v5;
 
@@ -4160,12 +4160,11 @@ s32 UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
         v2 = func_020267c4(0xeb, v1, 0);
         if (v2 != -1) {
             v5 = (Unk02025d04_2 *) (mUnk_00[v2]);
-            v2 = v5->mUnk_00->mUnk_64(v5, (u16) a1, (u16) a2);
+            v5->mUnk_00->mUnk_64(v5, (u16) a1, (u16) a2);
         }
         v1++;
     }
     mUnk_7f4 = a1;
-    return v2;
 }
 
 s32 CEnvEffectBase::func_v25(s32 a1, s32 a2) {}
@@ -4414,7 +4413,19 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
     func_020292c4(a1);
 }
 
-// non-matching: regs
+struct BfTex {
+    u32 lo : 16;
+    u32 hi : 16;
+};
+static inline u32 Low16(u32 x) {
+    return (x << 16) >> 16;
+}
+static inline u32 Off(u32 x) {
+    return ((x << 16) >> 16) << 3;
+}
+static inline u16 Lo(s32 x) {
+    return x;
+}
 void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     struct Unk020292c4B *v1 __attribute__((aligned(4)));
     struct UnkS32x2 *v2;
@@ -4424,11 +4435,11 @@ void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
-        s32 format = v1->mUnk_0c;
+        u32 format = ((u32) (v1->mUnk_0c << 16) >> 16);
         s32 height = v1->mUnk_24;
         s32 width = v1->mUnk_20;
         s32 address = v1->mUnk_04;
-        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, (u16) format * 0x8);
+        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, format << 3);
         v2 = a1->mUnk_04;
         AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
                                  v2->mUnk_00);

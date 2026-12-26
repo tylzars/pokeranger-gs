@@ -735,35 +735,27 @@ void func_ov002_020ff3d0(struct Unkov002_020f7d84 *a0) {
     data_020bd32c.func_0205d2ec(((u32) v1->mUnk_08 >> 16) & 0xfff, (u16) v1->mUnk_08, 0);
 }
 
-// non-matching: regs
-Unkov002_020f7d84 *func_ov002_020ff450(Unkov002_020f7d84 *a0) {
-    CFieldContext *v1;
-    u32 v2;
-    CFieldActorManage *v3;
-    u32 v5;
-    Unkov002_020f7d84 *v6;
-    s32 v7;
-    s32 v8;
-
-    v1 = data_ov002_021260e0;
-    v3 = v1->mUnk_1f38;
-    for (v2 = 0; v2 < v3->mUnk_0c; v2++) {
-        if ((Unkov002_020f7d84 *) v3->func_02012dd0(v2) == a0) {
+static inline u32 IndexOf020ff450(CFieldActorManage *m, Unkov002_020f7d84 *a) {
+    u32 i;
+    for (i = 0; i < m->mUnk_0c; i++) {
+        if ((Unkov002_020f7d84 *) m->func_02012dd0(i) == a) {
             break;
         }
     }
-    if (v2 >= v3->mUnk_0c) {
+    return i;
+}
+Unkov002_020f7d84 *func_ov002_020ff450(Unkov002_020f7d84 *a0) {
+    CFieldContext *ctx = data_ov002_021260e0;
+    CFieldActorManage *m = ctx->mUnk_1f38;
+    u32 n = IndexOf020ff450(m, a0);
+    if (n >= m->mUnk_0c) {
         return 0;
     }
-    UnkStruct_020ed510B *v4 = v1->mUnk_1f3c;
-    for (v5 = 0; v5 < v4->mUnk_0c; v5++) {
-        v6 = (Unkov002_020f7d84 *) v4->func_02012dd0(v5);
-        v7 = v6->mUnk_876;
-        if (v7 == 0x1f) {
-            v8 = v6->mUnk_85c;
-            if (v2 == v8) {
-                return v6;
-            }
+    UnkStruct_020ed510B *v4 = ctx->mUnk_1f3c;
+    for (u32 i = 0; i < v4->mUnk_0c; i++) {
+        Unkov002_020f7d84 *v6 = (Unkov002_020f7d84 *) v4->func_02012dd0(i);
+        if (v6->mUnk_876 == 0x1f && n == v6->mUnk_85c) {
+            return v6;
         }
     }
     return 0;

@@ -409,7 +409,13 @@ static inline Unkov003_0211644c *func_ov003_02108ee0_inline(Unkov003_0211617c *a
     return a1 < a0->mUnk_00 ? a0->mUnk_04 + a1 : NULL;
 }
 
-// non-matching: regs, sched
+// A stage number; as an enum its copy keeps its own load
+enum Unkov003_02108ee0Stage {
+    UNKOV003_02108EE0_STAGE_0 = 0,
+    UNKOV003_02108EE0_STAGE_20 = 0x20,
+    UNKOV003_02108EE0_STAGE_300 = 0x300
+};
+
 void CSkyMenuState::func_ov003_02108ee0() {
     Unkov003_0211617c *a = data_ov003_02123148->mUnk_2228;
 
@@ -426,7 +432,8 @@ void CSkyMenuState::func_ov003_02108ee0() {
             c = (Unkov003_0210beb8 *) func_ov003_0210beb8((s32) &data_ov003_02126308, b);
 
             if (c->mUnk_0a != 0x20 || (d)->func_0205c3a4(0x24)) {
-                if (d->func_0205c3a4_inline()->mUnk_1830[c->mUnk_0a] == 1) {
+                Unkov003_02108ee0Stage k = (Unkov003_02108ee0Stage) c->mUnk_0a;
+                if (d->func_0205c3a4_inline()->mUnk_1830[k] == 1) {
                     mUnk_10[mUnk_0c].mUnk_00 = b;
                     mUnk_10[mUnk_0c].mUnk_04 = c->mUnk_00;
                     mUnk_10[mUnk_0c].mUnk_08 = e->mUnk_24;
@@ -438,27 +445,32 @@ void CSkyMenuState::func_ov003_02108ee0() {
     }
 }
 
-static inline BOOL func_ov003_02109000_inline(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, s16 a5) {
-    return a0 >= a2 && a0 < (s16) (a2 + a4) && a1 >= a3 && a1 < (s16) (a3 + a5);
+static inline BOOL func_ov003_02109000_inline(s16 a0, s16 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
+    if (a0 >= a2 && a0 < (s16) (a2 + a4) && a1 >= a3 && a1 < (s16) (a3 + a5)) {
+        return 1;
+    }
+    return 0;
 }
 
 static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
     return a0 & a1;
 }
 
-// non-matching: regs
 s32 CSkyMenuState::func_ov003_02109000() {
     s32 a = 0;
+    s32 i;
     CTouchPanel *b = gGameData.func_02001d9c();
 
     if (b->mUnk_0c != 0) {
+        s16 x = b->mUnk_04;
+        s16 y = b->mUnk_06;
         s16 e = 0x10;
 
-        if (func_ov003_02109000_inline(b->mUnk_04, b->mUnk_06, 0xe6, 2, 0x18, 0x18) == 1) {
+        if (func_ov003_02109000_inline(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
             a = -1;
         } else {
-            for (s32 i = 0; i < mUnk_0c; i++) {
-                if (func_ov003_02109000_inline(b->mUnk_04, b->mUnk_06, 0x40, e, 0x80, 0x10) == 1) {
+            for (i = 0; i < mUnk_0c; i++) {
+                if (func_ov003_02109000_inline(x, y, 0x40, e, 0x80, 0x10) == 1) {
                     mUnk_fc = i;
                     a = 1;
                     break;
@@ -545,7 +557,6 @@ s32 func_ov003_0210919c(Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-// non-matching: regs, sched
 s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
     s32 done = 0;
     s32 i;
@@ -560,9 +571,9 @@ s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
     }
     mUnk_96c = 8;
     mUnk_970 = mUnk_964 + mUnk_96c + 0x10;
-    for (i = 0; i < 0x10; i++) {
-        mUnk_364[mUnk_360][i].mUnk_00 = 0;
-        mUnk_364[mUnk_360][i].mUnk_02 = 0;
+    for (s32 j = 0; j < 0x10; j++) {
+        mUnk_364[mUnk_360][j].mUnk_00 = 0;
+        mUnk_364[mUnk_360][j].mUnk_02 = 0;
     }
     s16 scroll = (mUnk_0c << 4) - mUnk_964;
     if ((mUnk_0c << 4) - mUnk_964 > mUnk_fc << 4) {
@@ -573,7 +584,7 @@ s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
         mUnk_364[mUnk_360][i].mUnk_02 = scroll;
     }
     scroll = (mUnk_0c << 4) - mUnk_964;
-    for (; i < 0xc0; i++) {
+    for (i = mUnk_964 + 0x10; i < 0xc0; i++) {
         mUnk_364[mUnk_360][i].mUnk_00 = 0;
         mUnk_364[mUnk_360][i].mUnk_02 = scroll;
     }
