@@ -571,7 +571,7 @@ void CReleaseScene::func_ov002_021175d4() {
 }
 
 s32 CReleaseScene::func_ov002_02117838() {
-    Unk020031ac b0 = {0x48, 0xa0};
+    Unk020031ac b0 = {72, 160};
     CTouchPanel *v7;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
@@ -597,7 +597,7 @@ s32 CReleaseScene::func_ov002_02117838() {
 }
 
 s32 CReleaseScene::func_ov002_0211791c() {
-    Unk020031ac b0 = {0xe1, -2};
+    Unk020031ac b0 = {225, -2};
     CTouchPanel *v3;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
