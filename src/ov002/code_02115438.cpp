@@ -532,7 +532,9 @@ s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) 
                 break;
             }
             v5 = (data_020b874c.mUnk_12c[v7].mUnk_21a.mUnk_04[0] << 0xc) - a1.mUnk_00;
-            v8 = (data_020b874c.mUnk_12c[v7].mUnk_21a.mUnk_04[1] << 0xc) - a1.mUnk_04;
+            v8 = data_020b874c.mUnk_12c[v7].mUnk_21a.mUnk_04[1];
+            v8 = (s32) (v8 << 0xc);
+            v8 = (s32) (v8 - a1.mUnk_04);
             if (func_02003228(v5) > a2 || func_02003228(v8) > a3) {
                 break;
             }

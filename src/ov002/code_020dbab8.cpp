@@ -1600,9 +1600,7 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
                     }
                     if (state.mUnk_00 == 1) {
                         CFieldPokemon *f = t->mUnk_29c[i];
-                        Unk020031ac p;
-                        p.mUnk_00 = 0;
-                        p.mUnk_04 = 0;
+                        Unk020031ac p = {0, 0};
                         if ((f->mUnk_20.mUnk_84 & 8) != 0 &&
                             (s32) func_020126e4((struct Unk02012214 *) &f->mUnk_20, 3) != 0) {
                             func_ov002_020df450((s32) t, i, 0);

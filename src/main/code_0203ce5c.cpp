@@ -127,7 +127,6 @@ struct Unk0203d030B_2 {
     /* 18 */ u8 pad_18[0x8];
 };
 
-// non-matching: sched
 void CEnvEffectMorpthPrimTri::func_0203d030() {
     void *v5;
     u8 sp0[20];
@@ -135,6 +134,8 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     s32 v2;
     s32 v3;
     s32 v4;
+    u32 v6;
+    u32 v7;
 
     v1 = (struct Unk0203d030B_2 *) mUnk_154.mUnk_50;
     v2 = mUnk_154.mUnk_10;
@@ -147,9 +148,17 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
         do {
             AddCommandListTexCoord(v5, v1->mUnk_0c << v2, v1->mUnk_0e << v3);
             AddCommandListVertex(v5, v1->mUnk_00, v1->mUnk_02, 0);
-            AddCommandListTexCoord(v5, v1->mUnk_10 << v2, v1->mUnk_12 << v3);
+            v6 = v1->mUnk_10;
+            v6 <<= v2;
+            v7 = v1->mUnk_12;
+            v7 <<= v3;
+            AddCommandListTexCoord(v5, v6, v7);
             AddCommandListVertexXy(v5, v1->mUnk_04, v1->mUnk_06);
-            AddCommandListTexCoord(v5, v1->mUnk_14 << v2, v1->mUnk_16 << v3);
+            v6 = v1->mUnk_14;
+            v6 <<= v2;
+            v7 = v1->mUnk_16;
+            v7 <<= v3;
+            AddCommandListTexCoord(v5, v6, v7);
             AddCommandListVertexXy(v5, v1->mUnk_08, v1->mUnk_0a);
             v1++;
             v4++;

@@ -164,8 +164,8 @@ s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, struct Unk020409c4W a
         for (s32 x = 0; x < w; x++) {
             sp8.mUnk_00 = spc.mUnk_00 + x;
             sp8.mUnk_02 = spc.mUnk_02 + y;
-            s32 tile = a0->func_02040834(a0->func_020408e0(&sp8));
             s32 hit = 0;
+            s32 tile = a0->func_02040834(a0->func_020408e0(&sp8));
             if (a1.mUnk_0c & 1) {
                 hit |= func_02040948(tile);
             }

@@ -195,12 +195,12 @@ struct Unkov003_0210bd90Y {
     /* 04 */ u16 mUnk_04;
 };
 
-// non-matching: sched
+typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
     struct Unkov003_0210bb3cB *v2;
     s32 v3;
-    s32 v4;
     u32 pl0;
 
     v1 = data_ov003_02123148->mUnk_2334;
@@ -211,12 +211,11 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     DC_StoreAll();
     v2 = (struct Unkov003_0210bb3cB *) mUnk_04.mUnk_20.mUnk_18;
     v3 = v2->mUnk_00;
-    v4 = v2->mUnk_02;
-    v1 = v2->mUnk_04 != 0;
+    Unkov003_0210bb3cE v4 = (v2->mUnk_04 == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     *(vu16 *) 0x400000a =
         (*(vu16 *) 0x400000a & 0x43) |
-        (func_ov003_0210bd90((const Unkov003_0210bd90Y *) data_ov003_02119798, (s32) v3, (s32) v4) << 0xe) |
-        (v1 * 0x80) | 0xc10 | 0x1000;
+        (func_ov003_0210bd90((const Unkov003_0210bd90Y *) data_ov003_02119798, v3, (s32) v2->mUnk_02) << 0xe) |
+        (v4 * 0x80) | 0xc10 | 0x1000;
     mUnk_04.func_0200a910(0, 0, 0);
     mUnk_04.func_0200a988(0, 0, 0);
     mUnk_04.func_0200aa00(0, 0, 0);

@@ -238,10 +238,8 @@ void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
     func_02029424(a1, a2);
 }
 
-// non-matching: regs
 void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     const struct Unk02029424B *v12;
-    const struct Unk02029424B *v13;
     const struct Unk02029424B *v15;
     u8 sp0[20];
 
@@ -275,8 +273,7 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
         v12 = mUnk_20;
         AddCommandListVertexXy(sp0, v12->mUnk_00, v12->mUnk_02);
         AddCommandListTexCoord(sp0, s0, t1);
-        v13 = mUnk_20;
-        AddCommandListVertexXy(sp0, v13->mUnk_04, (s16) (a1->mUnk_0e + v13->mUnk_06));
+        AddCommandListVertexXy(sp0, mUnk_20->mUnk_04, (s16) (mUnk_20->mUnk_06 + a1->mUnk_0e));
         AddCommandListTexCoord(sp0, s1, t1);
         AddCommandListVertexXy(sp0, (s16) (mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (mUnk_20->mUnk_0a + a1->mUnk_0e));
         AddCommandListTexCoord(sp0, s1, t0);
