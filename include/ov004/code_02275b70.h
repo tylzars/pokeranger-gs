@@ -8,22 +8,6 @@
 #include "code_022736a4.h"
 #include "code_02275a28.h"
 
-struct Unkov004_02275b58;
-typedef struct Unkov004_02275b58 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x20];
-    /* 34 */ u8 mUnk_34[0x20];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 mUnk_58[0x4];
-} Unkov004_02275b58;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

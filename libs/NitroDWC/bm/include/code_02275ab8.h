@@ -1,14 +1,13 @@
 #pragma once
 
 #include "types.h"
-
-struct Unkov004_02275b58;
+#include "internet_connection.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void DWC_InitInetEx(struct Unkov004_02275b58 *a0, s32 a1, s32 a2, s32 a3);
+void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 a2, s32 sslThreadPriority);
 
 #ifdef __cplusplus
 }
@@ -16,7 +15,7 @@ void DWC_InitInetEx(struct Unkov004_02275b58 *a0, s32 a1, s32 a2, s32 a3);
 
 struct Unkov004_022ef470_3 {
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov004_02275b58 *mUnk_04;
+    /* 004 */ DWCInetControl *mUnk_04;
 };
 
 #ifdef __cplusplus

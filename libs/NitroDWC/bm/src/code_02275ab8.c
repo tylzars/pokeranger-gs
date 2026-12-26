@@ -24,17 +24,17 @@ s32 DWC_Free(s32 a0, void *a1, s32 a2) {
 s32 MI_CpuFill8();
 s32 SetSslLowThreadPriority();
 
-void DWC_InitInetEx(struct Unkov004_02275b58 *a0, s32 a1, s32 a2, s32 a3) {
+void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 a2, s32 sslThreadPriority) {
     if (data_ov004_022ef470.mUnk_04) {
         return;
     }
-    MI_CpuFill8(a0, 0, 0x64);
-    a0->mUnk_08 = a1;
-    a0->mUnk_0a = 1;
-    a0->mUnk_04 = 1;
-    a0->mUnk_06 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    data_ov004_022ef470.mUnk_04 = a0;
-    SetSslLowThreadPriority(a3);
+    MI_CpuFill8(inetCntl, 0, sizeof(DWCInetControl));
+    inetCntl->mDmaNo = dmaNo;
+    inetCntl->mPowerMode = 1;
+    inetCntl->mState = 1;
+    inetCntl->mOnline = 0;
+    inetCntl->mUnk_0c = 0;
+    inetCntl->mUnk_10 = 0;
+    data_ov004_022ef470.mUnk_04 = inetCntl;
+    SetSslLowThreadPriority(sslThreadPriority);
 }
