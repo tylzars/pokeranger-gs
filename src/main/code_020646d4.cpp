@@ -23,10 +23,10 @@
 #include "main/code_02067948.h"
 #include "main/code_02053fac.h"
 #include "types.h"
+#include "main/data_020a96b0.h"
 
 Unk020c20cc *data_020c20cc[64];
 
-u8 data_020a9584[4] = {0xa, 0, 0, 0};
 s8 gScriptNameChars[40] = {0,    0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43,
                            0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
                            0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5f, 0x2d, 0x2f};
@@ -539,7 +539,7 @@ void VPrintLine(char *a0, void *a1) {
     u8 b0[512];
 
     vsprintf((char *) b0, a0, (char *) a1);
-    strcat((char *) b0, (char *) (s32) data_020a9584);
+    strcat((char *) b0, "\n");
     PrintString((struct Unk020c1ca8 *) b0);
 }
 
@@ -629,91 +629,6 @@ struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065
     return 0;
 }
 
-void (*gSyscallPage0[80])(void) = {(void (*)(void)) NopSyscall0,
-                                   (void (*)(void)) PrintLineSyscall,
-                                   (void (*)(void)) func_02067404,
-                                   (void (*)(void)) PrintTwinSyscall,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   (void (*)(void)) func_02067748,
-                                   (void (*)(void)) func_02067768,
-                                   (void (*)(void)) func_02067780,
-                                   (void (*)(void)) func_020677a8,
-                                   (void (*)(void)) func_020677c0,
-                                   (void (*)(void)) func_020677d8,
-                                   (void (*)(void)) func_02067800,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   (void (*)(void)) MulFixedSyscall,
-                                   (void (*)(void)) DivFixedSyscall,
-                                   (void (*)(void)) SinRadiansSyscall,
-                                   (void (*)(void)) CosRadiansSyscall,
-                                   (void (*)(void)) RandomSyscall,
-                                   (void (*)(void)) SqrtFixedSyscall,
-                                   (void (*)(void)) InvFixedSyscall,
-                                   (void (*)(void)) InvSqrtFixedSyscall,
-                                   (void (*)(void)) SinSyscall,
-                                   (void (*)(void)) CosSyscall,
-                                   (void (*)(void)) RandomFixedSyscall,
-                                   (void (*)(void)) RandomFixedCenteredSyscall,
-                                   (void (*)(void)) DegreesToRadiansSyscall,
-                                   (void (*)(void)) func_02067608,
-                                   (void (*)(void)) DegreesToAngleSyscall,
-                                   (void (*)(void)) NopSyscall47,
-                                   (void (*)(void)) NopSyscall48,
-                                   (void (*)(void)) NopSyscall49,
-                                   (void (*)(void)) NopSyscall50,
-                                   (void (*)(void)) NopSyscall51,
-                                   (void (*)(void)) AtanSyscall,
-                                   (void (*)(void)) Atan2Syscall,
-                                   (void (*)(void)) NopSyscall54,
-                                   (void (*)(void)) NopSyscall55,
-                                   (void (*)(void)) NopSyscall56,
-                                   (void (*)(void)) FloorFixedSyscall,
-                                   (void (*)(void)) AbsSyscall,
-                                   (void (*)(void)) IntToFixedSyscall,
-                                   (void (*)(void)) FixedToIntSyscall,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   0,
-                                   (void (*)(void)) StringLengthSyscall,
-                                   (void (*)(void)) func_02067708,
-                                   (void (*)(void)) func_0206771c,
-                                   (void (*)(void)) func_02067730,
-                                   0,
-                                   0,
-                                   0,
-                                   0};
-
-u8 data_020a95b0[25] = "fsc:script endian error\n";
-u8 data_020a95cc[31] = "fsc:script block header error\n";
-u8 data_020a95ec[25] = "fsc:symbol not found %s\n";
-
 s32 FindFunctionCode(struct Unk02065228 *a0, const s8 *a1) {
     ScriptNameWords b0(a1);
     struct ScriptFunction *v1;
@@ -733,11 +648,11 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v1 = v0->mUnk_00;
     if (v1 == 0x20000000) {
-        PrintLine((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) "fsc:script endian error\n", (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     if (v1 != 0x20) {
-        PrintLine((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
+        PrintLine((s32) "fsc:script block header error\n", (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     v0->mUnk_00 = v1 + a0;
@@ -792,7 +707,6 @@ struct Unk01ff8050B *func_02065998(const char *a0, ...) {
     return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
 }
 
-extern u8 data_020a95ec[];
 
 struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     struct ScriptImport *v1;
@@ -814,7 +728,7 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
         return v1;
     }
     UnpackScriptName((s32 *) &v4, (s32) v5);
-    func_02065998((const char *) data_020a95ec, v5);
+    func_02065998((const char *) "fsc:symbol not found %s\n", v5);
     return 0;
 }
 

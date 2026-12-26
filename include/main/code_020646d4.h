@@ -128,9 +128,7 @@ struct Unk02064f0cZ {
     /* 30 */ s32 mUnk_30;
 };
 
-extern u8 data_020a9584[];
 extern s8 gScriptNameChars[];
-extern void (*gSyscallPage0[80])(void);
 extern struct PrintOutputState gPrintOutputState;
 extern u8 gPrintFileBuffer[];
 extern struct Unk020c20c8 gScriptTables;
@@ -343,8 +341,6 @@ struct Unk02065998Z {
     /* 4 */ void *mUnk_04;
 };
 
-extern u8 data_020a95b0[];
-extern u8 data_020a95cc[];
 /* one page of script system calls */
 typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
 

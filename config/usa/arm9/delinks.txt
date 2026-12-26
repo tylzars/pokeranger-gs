@@ -3082,3 +3082,7 @@ src/main/code_020966bc.cpp:
 // provisional: file name and boundaries
 src/main/data_020a8730.cpp:
     .data       start:0x020a8730 end:0x020a8830
+
+// provisional: file name and boundaries
+src/main/data_020a96b0.cpp:
+    .data       start:0x020a96b0 end:0x020a97f0
