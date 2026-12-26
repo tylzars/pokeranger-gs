@@ -775,21 +775,21 @@ data_ov027_020ea9e0 kind:data(byte[2]) addr:0x020ea9e0
 data_ov027_020eaa1c kind:data(any) addr:0x020eaa1c
 data_ov027_020eaa34 kind:data(any) addr:0x020eaa34
 gLinkParentParameter kind:data(any) addr:0x020eaa60
-data_ov027_020eaaa0 kind:data(any) addr:0x020eaaa0
-data_ov027_020eaaa4 kind:data(any) addr:0x020eaaa4
-data_ov027_020eaaa8 kind:data(any) addr:0x020eaaa8
-_ZTI15CRangerNetScene kind:data(any) addr:0x020eaaac
-_ZTS15CRangerNetScene kind:data(any) addr:0x020eaab8
-data_ov027_020eaacc kind:data(any) addr:0x020eaacc
-data_ov027_020eaae8 kind:data(any) addr:0x020eaae8
+_ZZ27func_ov027_020e02bc_inline2vE2v1 kind:data(any) addr:0x020eaaa0 weak
+_ZZ26func_ov027_020e0fc8_inlinevE2v1 kind:data(any) addr:0x020eaaa4 weak
+_ZZ26func_ov027_020df994_inlinevE2v1 kind:data(any) addr:0x020eaaa8 weak
+_ZTI15CRangerNetScene kind:data(any) addr:0x020eaaac weak
+_ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
+_ZZ27func_ov027_020df994_inline2vEs kind:data(byte[26]) addr:0x020eaacc weak
+_ZZ27func_ov027_020e0fc8_inline2jEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-data_ov027_020eab7c kind:data(any) addr:0x020eab7c
-data_ov027_020eab94 kind:data(any) addr:0x020eab94
-@4433 kind:data(byte[13]) addr:0x020eaba8 local
-@3807 kind:data(byte[13]) addr:0x020eabb8 local
-@3808 kind:data(byte[2]) addr:0x020eabc8 local
-@3813 kind:data(byte[6]) addr:0x020eabcc local
-@3827 kind:data(any) addr:0x020eabd4 local
+@10381 kind:data(byte[21]) addr:0x020eab7c local
+@10576 kind:data(any) addr:0x020eab94 local
+@4427 kind:data(byte[13]) addr:0x020eaba8 local
+@3801 kind:data(byte[13]) addr:0x020eabb8 local
+@3802 kind:data(byte[2]) addr:0x020eabc8 local
+@3807 kind:data(byte[6]) addr:0x020eabcc local
+@3821 kind:data(any) addr:0x020eabd4 local
 data_ov027_020eabdc kind:data(any) addr:0x020eabdc
 _ZZ27func_ov027_020e44a8_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
 @5541 kind:data(byte[21]) addr:0x020eabfc local
@@ -815,8 +815,8 @@ data_ov027_020eacbc kind:bss(size=0x8) addr:0x020eacbc
 data_ov027_020eacc4 kind:bss(size=0x4) addr:0x020eacc4
 data_ov027_020eacc8 kind:bss addr:0x020eacc8
 gWirelessLink kind:bss(size=0xec) addr:0x020eacdc
-data_ov027_020eadc8 kind:bss(size=0x4) addr:0x020eadc8
-data_ov027_020eadcc kind:bss addr:0x020eadcc
-data_ov027_020eadd0 kind:bss(size=0x4) addr:0x020eadd0
+_ZGVZ27func_ov027_020e02bc_inline2vE2v1 kind:bss addr:0x020eadc8 weak
+_ZGVZ26func_ov027_020df994_inlinevE2v1 kind:bss addr:0x020eadcc weak
+_ZGVZ26func_ov027_020e0fc8_inlinevE2v1 kind:bss(size=0x4) addr:0x020eadd0 weak
 data_ov027_020eadd4 kind:bss(size=0x4) addr:0x020eadd4
 gMissionDownloadFlags kind:bss(size=0xc) addr:0x020eadd8

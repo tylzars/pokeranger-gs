@@ -55,9 +55,6 @@ static inline s32 **func_ov027_020e0984_inline(Unkov027_020e12dc a, Unkov027_020
     return c;
 }
 
-extern u32 data_ov027_020eaaa4;
-extern u8 data_ov027_020eaae8[];
-extern s32 data_ov027_020eadd0;
 
 static inline s32 func_ov027_020e03e4_inline(Unkov027_020e12dc a, Unkov027_020e12dc b) {
     return b.mUnk_00.func_ov027_020e12dc(a.mUnk_00);

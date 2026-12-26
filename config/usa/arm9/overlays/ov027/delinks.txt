@@ -432,19 +432,10 @@ libs/DWC/src/code_020da840.c:
 
 // provisional: file name and boundaries
 src/ov027/code_020dae58.cpp:
-    .text       start:0x020dae58 end:0x020e03e4
-    .data       start:0x020eab04 end:0x020eab7c
-    .bss        start:0x020eadc8 end:0x020eadcc
-
-// provisional: file name and boundaries
-src/ov027/code_020e03e4.cpp:
-    .text       start:0x020e03e4 end:0x020e1048
-    .bss        start:0x020eadd0 end:0x020eadd4
-
-// provisional: file name and boundaries
-src/ov027/code_020e1048_ov027.cpp:
-    .text       start:0x020e1048 end:0x020e28a4
+    .text       start:0x020dae58 end:0x020e28a4
     .rodata     start:0x020e9fe8 end:0x020ea004
+    .data       start:0x020eaaa0 end:0x020eaba8
+    .bss        start:0x020eadc8 end:0x020eadd4
 
 // provisional: file name and boundaries
 src/ov027/code_020e28a4.cpp:

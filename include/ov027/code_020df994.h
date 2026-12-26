@@ -232,11 +232,7 @@ struct Unkov027_020dfef4 : public Unkov027_020dfe50 {
     ~Unkov027_020dfef4();
 };
 
-extern u32 data_ov027_020eaaa0;
-extern u32 data_ov027_020eaaa8;
 extern u8 data_ov027_020eaacc[];
-extern s32 data_ov027_020eadc8;
-extern s32 data_ov027_020eadcc;
 
 static inline const s32 &func_ov027_020e0ce8_inline(const s32 &a, const s32 &b) {
     return b < a ? b : a;
