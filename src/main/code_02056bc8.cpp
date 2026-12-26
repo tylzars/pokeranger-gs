@@ -80,13 +80,13 @@ void CActorEffectPokemonSkill::func_v19(struct Unk02010a20T *a1) {
     a1->mUnk_b0 = mUnk_1fc;
     a1->mUnk_b4 = mUnk_200.mUnk_00;
     a1->mUnk_b8 = mUnk_200.mUnk_04;
-    a1->mUnk_bc = *(struct Unk02056c88Z *) &mUnk_224;
+    a1->mUnk_bc = mUnk_224;
     a1->mUnk_d8 = mUnk_240;
     a1->mUnk_da = mUnk_242;
     a1->mUnk_dc = mUnk_244;
     a1->mUnk_e0 = mUnk_248;
     a1->mUnk_e4 = mUnk_24c;
-    a1->mUnk_e8 = *(struct Unk02056c88Y *) mUnk_250;
+    a1->mUnk_e8 = mUnk_250;
     a1->mUnk_f4 = mUnk_25c;
     a1->mUnk_f8 = mUnk_271;
     a1->mUnk_f9 = mUnk_04_0 != 0;
@@ -110,13 +110,13 @@ void CActorEffectPokemonSkill::func_v20(struct Unk02010a20T *a1) {
     mUnk_1fc = a1->mUnk_b0;
     mUnk_200.mUnk_00 = a1->mUnk_b4;
     mUnk_200.mUnk_04 = a1->mUnk_b8;
-    *(struct Unk02056c88Z *) &mUnk_224 = a1->mUnk_bc;
+    mUnk_224 = a1->mUnk_bc;
     mUnk_240 = a1->mUnk_d8;
     mUnk_242 = a1->mUnk_da;
     mUnk_244 = a1->mUnk_dc;
     mUnk_248 = a1->mUnk_e0;
     mUnk_24c = a1->mUnk_e4;
-    *(struct Unk02056c88Y *) mUnk_250 = a1->mUnk_e8;
+    mUnk_250 = a1->mUnk_e8;
     mUnk_25c = a1->mUnk_f4;
     mUnk_271 = a1->mUnk_f8;
     if (a1->mUnk_f9 != 0) {

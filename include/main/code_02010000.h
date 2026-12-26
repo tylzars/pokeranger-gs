@@ -11,6 +11,10 @@
 
 struct Unk01ff8050B;
 struct Unk02010a20T;
+struct Unk02056c88Y {
+    /* 0 */ s32 mUnk_00[3];
+};
+
 class CActor;
 struct Unk02010668;
 struct Unk0200da64C;
@@ -337,7 +341,7 @@ public:
     /* 248 */ s32 mUnk_248;
     /* 24c */ u8 mUnk_24c;
     /* 24d */ u8 pad_24d[0x3];
-    /* 250 */ s32 mUnk_250[3];
+    /* 250 */ Unk02056c88Y mUnk_250;
     /* 25c */ u8 mUnk_25c;
     /* 25d */ u8 pad_25d[0x3];
     /* 260 */ struct Unk02010668 *mUnk_260[3];

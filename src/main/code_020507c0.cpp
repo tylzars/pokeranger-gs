@@ -422,9 +422,9 @@ void CActorEffect::func_0205167c(s32 a1) {
         case 1:
             v2 = mUnk_1f8;
             if (mUnk_1e9 == 0) {
-                v4 = v2 + mUnk_250[2];
+                v4 = v2 + mUnk_250.mUnk_00[2];
                 mUnk_1f8 = v4;
-                v5 = mUnk_250[1];
+                v5 = mUnk_250.mUnk_00[1];
                 if (v4 < v5) {
                     return;
                 }
@@ -432,9 +432,9 @@ void CActorEffect::func_0205167c(s32 a1) {
                 mUnk_1e9 = 1;
                 return;
             }
-            v6 = v2 - mUnk_250[2];
+            v6 = v2 - mUnk_250.mUnk_00[2];
             mUnk_1f8 = v6;
-            v7 = mUnk_250[0];
+            v7 = mUnk_250.mUnk_00[0];
             if (v6 > v7) {
                 return;
             }
@@ -442,11 +442,11 @@ void CActorEffect::func_0205167c(s32 a1) {
             mUnk_1e9 = 0;
             break;
         case 2:
-            v8 = mUnk_250[2];
+            v8 = mUnk_250.mUnk_00[2];
             if (v8 > 0) {
                 v9 = mUnk_1f8 + v8;
                 mUnk_1f8 = v9;
-                v10 = mUnk_250[1];
+                v10 = mUnk_250.mUnk_00[1];
                 if (v9 < v10) {
                     return;
                 }
@@ -457,7 +457,7 @@ void CActorEffect::func_0205167c(s32 a1) {
             if (v8 < 0) {
                 v11 = mUnk_1f8 + v8;
                 mUnk_1f8 = v11;
-                v12 = mUnk_250[1];
+                v12 = mUnk_250.mUnk_00[1];
                 if (v11 > v12) {
                     return;
                 }
@@ -465,7 +465,7 @@ void CActorEffect::func_0205167c(s32 a1) {
                 mUnk_25c = 0;
                 return;
             }
-            mUnk_1f8 = mUnk_250[1];
+            mUnk_1f8 = mUnk_250.mUnk_00[1];
             mUnk_25c = 0;
             break;
     }
@@ -748,11 +748,11 @@ void CActorEffect::func_0205209c() {
     v1 = mUnk_25c;
     if (v1 != 1) {
         if (v1 == 2) {
-            mUnk_1f8 = mUnk_250[0];
+            mUnk_1f8 = mUnk_250.mUnk_00[0];
         }
         return;
     }
-    mUnk_1f8 = mUnk_250[0];
+    mUnk_1f8 = mUnk_250.mUnk_00[0];
     mUnk_1e9 = 0;
 }
 

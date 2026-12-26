@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "unk_plain_types.h"
+#include "main/code_02010000.h"
 
 #include "main/code_0200fbcc.h"
 
@@ -10,9 +12,6 @@ struct Unk02010a20V;
 struct Unk02010a20W;
 struct Unk02010a20X;
 struct Unk02010a20Y;
-struct Unk02010a20Z;
-struct Unk02056c88Y;
-struct Unk02056c88Z;
 class CActor;
 
 struct Unk02010a20Z {
@@ -21,14 +20,6 @@ struct Unk02010a20Z {
 
 struct Unk02010a20X {
     /* 0 */ s32 pad_00[2];
-};
-
-struct Unk02056c88Z {
-    /* 0 */ s32 pad_00[7];
-};
-
-struct Unk02056c88Y {
-    /* 0 */ s32 pad_00[3];
 };
 
 struct Unk02010a20T {
@@ -78,7 +69,7 @@ struct Unk02010a20T {
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
-    /* bc */ struct Unk02056c88Z mUnk_bc;
+    /* bc */ UnkStruct_020507c0H mUnk_bc;
     /* d8 */ u16 mUnk_d8;
     /* da */ u16 mUnk_da;
     /* dc */ s32 mUnk_dc;
