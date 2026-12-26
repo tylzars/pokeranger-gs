@@ -109,8 +109,6 @@ CCommuField::CCommuField() : mUnk_1c(0) {}
 CCommuField::~CCommuField() {}
 
 void CCommuField::InitGraphics() {
-    struct UnkS32x8 v0;
-    struct Unk02009e6c v1;
     u32 v2;
 
     InitRandom();
@@ -125,8 +123,10 @@ void CCommuField::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_02009e34(&v0);
-    func_02009e64(&v0, 1);
+    UnkStruct_02009e34 v0;
+    struct Unk02009e6c v1;
+
+    v0.func_02009e64(1);
     v1.mUnk_14 = 0;
     v1.mUnk_18 = 0;
     v1.mUnk_0c = 0;
@@ -134,7 +134,7 @@ void CCommuField::InitGraphics() {
     v1.mUnk_00 = 2;
     v1.mUnk_04 = 2;
     v1.mUnk_08 = 4;
-    func_02009e6c(&v0, &v1);
+    v0.func_02009e6c(&v1);
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     func_020094f8(2, 1);
@@ -144,7 +144,6 @@ void CCommuField::InitGraphics() {
     data_020aa7a0.func_02009db0();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
-    func_02009e60(&v0);
 }
 
 void CCommuField::ReleaseResource() {

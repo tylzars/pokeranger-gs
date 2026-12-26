@@ -49,17 +49,16 @@ CCaptureUpperResultScreen::~CCaptureUpperResultScreen() {}
 void CCaptureUpperResultScreen::func_v2() {}
 
 void CCaptureUpperResultScreen::func_v3() {
-    UnkS32x8 sp1c;
-    struct UnkS32x7 sp0;
+    UnkStruct_02009e34 sp1c;
+    struct Unk02009e6c sp0;
 
-    func_02009e34(&sp1c);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    func_02009e64(&sp1c, 5);
+    sp1c.func_02009e64(5);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -67,11 +66,10 @@ void CCaptureUpperResultScreen::func_v3() {
     sp0.mUnk_08 = 6;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c(&sp1c, (Unk02009e6c *) &sp0);
+    sp1c.func_02009e6c(&sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     GXS_SetVisiblePlane(0x12);
-    func_02009e60(&sp1c);
 }
 
 void CCaptureUpperResultScreen::func_v4() {

@@ -35,19 +35,19 @@ void Unk02009dfc::func_02009e14() {
     mUnk_04 = 0x10;
 }
 
-void func_02009e34(struct UnkS32x8 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 2;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
+void UnkStruct_02009e34::func_02009e34() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 2;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
 }
 
-void func_02009e60(struct UnkS32x8 *a0) {}
+UnkStruct_02009e34::~UnkStruct_02009e34() {}
 
-void func_02009e64(struct UnkS32x8 *a0, s32 a1) {
-    a0->mUnk_00 = a1;
+void UnkStruct_02009e34::func_02009e64(s32 a1) {
+    mUnk_00 = a1;
 }

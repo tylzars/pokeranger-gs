@@ -202,27 +202,26 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
 }
 
 void CMultiPlayQuestResultScene::func_v18() {
-    struct UnkS32x8 b28;
+    UnkStruct_02009e34 b28;
     struct Unk02009e6c b0;
 
-    func_02009e34(&b28);
-    func_02009e64(&b28, 4);
+    b28.func_02009e64(4);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 0;
     b0.mUnk_0c = 3;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 5);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(5);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 3;
     b0.mUnk_08 = 1;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 6);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(6);
     b0.mUnk_10 = 0;
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
@@ -230,16 +229,15 @@ void CMultiPlayQuestResultScene::func_v18() {
     b0.mUnk_08 = 3;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 7);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(7);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 4;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e60(&b28);
+    b28.func_02009e6c(&b0);
 }
 
 void CMultiPlayQuestResultScene::func_v15() {

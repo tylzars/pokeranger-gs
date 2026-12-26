@@ -155,52 +155,50 @@ void func_020612e0(s32 *a0, u8 *a1) {
 }
 
 void func_020612e8(u8 *a0) {
-    struct UnkS32x8 b32;
+    UnkStruct_02009e34 b32;
     struct Unk02009e6c b4;
 
-    func_02009e34(&b32);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e64(&b32, 4);
+    b32.func_02009e64(4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 5);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(5);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 1;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 6);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(6);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 3;
     b4.mUnk_08 = 2;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 7);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(7);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 4;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
+    b32.func_02009e6c(&b4);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
-    func_02009e60(&b32);
 }
 
 void UnkStruct_0206149c::func_0206149c(s32 a1) {

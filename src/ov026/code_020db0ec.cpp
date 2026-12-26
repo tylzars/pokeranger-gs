@@ -56,27 +56,26 @@ CMultiPlayQuestSelectScene::CMultiPlayQuestSelectScene() : CMultiPlayScrollMenuS
 CMultiPlayQuestSelectScene::~CMultiPlayQuestSelectScene() {}
 
 void CMultiPlayQuestSelectScene::func_v17() {
-    struct UnkS32x8 v1;
+    UnkStruct_02009e34 v1;
     struct Unk02009e6c v2;
 
-    func_02009e34(&v1);
-    func_02009e64(&v1, 0);
+    v1.func_02009e64(0);
     v2.func_02009e6c_inline();
     v2.mUnk_00 = 2;
     v2.mUnk_04 = 2;
     v2.mUnk_08 = 0;
     v2.mUnk_0c = 3;
     v2.mUnk_10 = 0;
-    func_02009e6c(&v1, &v2);
-    func_02009e64(&v1, 1);
+    v1.func_02009e6c(&v2);
+    v1.func_02009e64(1);
     v2.func_02009e6c_inline();
     v2.mUnk_00 = 2;
     v2.mUnk_04 = 2;
     v2.mUnk_08 = 1;
     v2.mUnk_0c = 1;
     v2.mUnk_10 = 0;
-    func_02009e6c(&v1, &v2);
-    func_02009e64(&v1, 2);
+    v1.func_02009e6c(&v2);
+    v1.func_02009e64(2);
     v2.mUnk_10 = 0;
     v2.func_02009e6c_inline();
     v2.mUnk_00 = 2;
@@ -84,16 +83,15 @@ void CMultiPlayQuestSelectScene::func_v17() {
     v2.mUnk_08 = 2;
     v2.mUnk_0c = 1;
     v2.mUnk_10 = 0;
-    func_02009e6c(&v1, &v2);
-    func_02009e64(&v1, 3);
+    v1.func_02009e6c(&v2);
+    v1.func_02009e64(3);
     v2.func_02009e6c_inline();
     v2.mUnk_00 = 2;
     v2.mUnk_04 = 3;
     v2.mUnk_08 = 3;
     v2.mUnk_0c = 1;
     v2.mUnk_10 = 0;
-    func_02009e6c(&v1, &v2);
-    func_02009e60(&v1);
+    v1.func_02009e6c(&v2);
 }
 
 void CMultiPlayQuestSelectScene::func_v21() {

@@ -196,9 +196,6 @@ void CDownloadMissionRestartScene::func_v7(s32 a1) {
 }
 
 void CDownloadMissionRestartScene::InitGraphics() {
-    UnkS32x8 sp20;
-    struct UnkS32x7 sp4;
-
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(3);
@@ -215,8 +212,10 @@ void CDownloadMissionRestartScene::InitGraphics() {
     data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
     func_020094f8(1, 1);
-    func_02009e34(&sp20);
-    func_02009e64(&sp20, 4);
+    UnkStruct_02009e34 sp20;
+    struct Unk02009e6c sp4;
+
+    sp20.func_02009e64(4);
     sp4.mUnk_00 = 0;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 0;
@@ -227,7 +226,6 @@ void CDownloadMissionRestartScene::InitGraphics() {
     sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    func_02009e6c(&sp20, (struct Unk02009e6c *) &sp4);
+    sp20.func_02009e6c(&sp4);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
-    func_02009e60(&sp20);
 }

@@ -75,8 +75,6 @@ CStylerCustomScene::CStylerCustomScene() {
 CStylerCustomScene::~CStylerCustomScene() {}
 
 void CStylerCustomScene::InitGraphics() {
-    struct UnkS32x8 b32;
-    struct Unk02009e6c b4;
     s32 v1;
 
     v1 = func_020aa2d4_inline()->mUnk_08;
@@ -89,39 +87,41 @@ void CStylerCustomScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e34(&b32);
-    func_02009e64(&b32, 0);
+    UnkStruct_02009e34 b32;
+    struct Unk02009e6c b4;
+
+    b32.func_02009e64(0);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 6;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 1);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(1);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0x10;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 2);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(2);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0x11;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 3);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(3);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0x12;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
+    b32.func_02009e6c(&b4);
     func_020094f8(0, 0);
     func_020094f8(1, 1);
     func_020094f8(2, 2);
@@ -132,38 +132,38 @@ void CStylerCustomScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e64(&b32, 4);
+    b32.func_02009e64(4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 5);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(5);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 1;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 6);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(6);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 2;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
-    func_02009e64(&b32, 7);
+    b32.func_02009e6c(&b4);
+    b32.func_02009e64(7);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 3;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
+    b32.func_02009e6c(&b4);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -173,7 +173,6 @@ void CStylerCustomScene::InitGraphics() {
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
-    func_02009e60(&b32);
 }
 
 s32 func_02021d7c(...);

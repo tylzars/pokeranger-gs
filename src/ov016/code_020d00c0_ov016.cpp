@@ -67,9 +67,6 @@ CFieldMenuScene::CFieldMenuScene() {
 CFieldMenuScene::~CFieldMenuScene() {}
 
 void CFieldMenuScene::InitGraphics() {
-    UnkS32x8 b28;
-    struct Unk02009e6c b0;
-
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -78,31 +75,33 @@ void CFieldMenuScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    func_02009e34(&b28);
-    func_02009e64(&b28, 0);
+    UnkStruct_02009e34 b28;
+    struct Unk02009e6c b0;
+
+    b28.func_02009e64(0);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 0;
     b0.mUnk_0c = 3;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 2);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(2);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 3;
     b0.mUnk_08 = 1;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 3);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(3);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 3;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
+    b28.func_02009e6c(&b0);
     func_020094f8(0, 0);
     func_020094f8(1, 1);
     func_020094f8(2, 2);
@@ -112,7 +111,6 @@ void CFieldMenuScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02009e60(&b28);
 }
 
 void CFieldMenuScene::LoadResource() {

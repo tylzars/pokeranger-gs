@@ -30,9 +30,6 @@ CBossProduceScene::CBossProduceScene() {}
 CBossProduceScene::~CBossProduceScene() {}
 
 void CBossProduceScene::InitGraphics() {
-    struct UnkS32x8 sp20;
-    struct Unk02009e6c screen;
-
     data_020aa2d4->func_02002960(0, "BossProduceScene.cpp", 0x34, __FUNCTION__);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 5, 0);
@@ -41,31 +38,33 @@ void CBossProduceScene::InitGraphics() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    func_02009e34(&sp20);
-    func_02009e64(&sp20, 1);
+    UnkStruct_02009e34 sp20;
+    struct Unk02009e6c screen;
+
+    sp20.func_02009e64(1);
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 2;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1c;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c(&sp20, &screen);
-    func_02009e64(&sp20, 2);
+    sp20.func_02009e6c(&screen);
+    sp20.func_02009e64(2);
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 4;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1d;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c(&sp20, &screen);
-    func_02009e64(&sp20, 3);
+    sp20.func_02009e6c(&screen);
+    sp20.func_02009e64(3);
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 4;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1e;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c(&sp20, &screen);
+    sp20.func_02009e6c(&screen);
     func_020094f8(2, 0);
     func_020094f8(3, 1);
     func_020094f8(1, 2);
@@ -76,7 +75,7 @@ void CBossProduceScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64(&sp20, 7);
+    sp20.func_02009e64(7);
     screen.mUnk_00 = 0;
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 2;
@@ -84,7 +83,7 @@ void CBossProduceScene::InitGraphics() {
     screen.mUnk_08 = 3;
     screen.mUnk_0c = 1;
     screen.mUnk_10 = 0;
-    func_02009e6c(&sp20, &screen);
+    sp20.func_02009e6c(&screen);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -93,7 +92,6 @@ void CBossProduceScene::InitGraphics() {
     reg_G2S_DB_BG3OFS = 0;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_02009e60(&sp20);
 }
 
 void CBossProduceScene::LoadResource() {

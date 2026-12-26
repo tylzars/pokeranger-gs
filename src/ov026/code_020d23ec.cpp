@@ -87,14 +87,14 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_v18() {
-    UnkS32x8 sp34;
-    struct UnkS32x7 sp18;
-    struct UnkS32x4 sp8 __attribute__((aligned(4)));
     s32 t0;
     s32 t1;
 
-    func_02009e34(&sp34);
-    func_02009e64(&sp34, 7);
+    UnkStruct_02009e34 sp34;
+    struct Unk02009e6c sp18;
+
+    struct UnkS32x4 sp8 __attribute__((aligned(4)));
+    sp34.func_02009e64(7);
     sp18.mUnk_10 = 0;
     sp18.mUnk_14 = 0;
     sp18.mUnk_18 = 0;
@@ -104,14 +104,13 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
     sp18.mUnk_04 = t0;
     sp18.mUnk_08 = 0;
     sp18.mUnk_0c = 0;
-    func_02009e6c(&sp34, (struct Unk02009e6c *) &sp18);
+    sp34.func_02009e6c(&sp18);
     reg_G2S_DB_BG3OFS = 0;
     sp8.mUnk_04 = 0;
     sp8.mUnk_08 = 0;
     sp8.mUnk_00 = 0x1000;
     sp8.mUnk_0c = 0x1000;
     G2x_SetBGyAffine_((vu16 *) 0x4001030, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
-    func_02009e60(&sp34);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v21() {

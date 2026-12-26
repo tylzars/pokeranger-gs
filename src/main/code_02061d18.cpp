@@ -122,11 +122,10 @@ void CMultiPlayMenuScene::func_v16() {
 }
 
 void CMultiPlayMenuScene::func_v17() {
-    UnkS32x8 b28;
+    UnkStruct_02009e34 b28;
     struct Unk02009e6c b0;
 
-    func_02009e34(&b28);
-    func_02009e64(&b28, 0);
+    b28.func_02009e64(0);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
@@ -134,56 +133,54 @@ void CMultiPlayMenuScene::func_v17() {
     b0.mUnk_0c = 3;
     b0.mUnk_10 = 0;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 1);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(1);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 1;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 2);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(2);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 2;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 3);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(3);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 3;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e60(&b28);
+    b28.func_02009e6c(&b0);
 }
 
 void CMultiPlayMenuScene::func_v18() {
-    UnkS32x8 sp1c;
+    UnkStruct_02009e34 sp1c;
     struct Unk02009e6c sp0;
 
-    func_02009e34(&sp1c);
-    func_02009e64(&sp1c, 4);
+    sp1c.func_02009e64(4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c(&sp1c, &sp0);
-    func_02009e64(&sp1c, 5);
+    sp1c.func_02009e6c(&sp0);
+    sp1c.func_02009e64(5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c(&sp1c, &sp0);
-    func_02009e64(&sp1c, 6);
+    sp1c.func_02009e6c(&sp0);
+    sp1c.func_02009e64(6);
     sp0.func_02009e6c_inline();
     sp0.mUnk_10 = 0;
     sp0.mUnk_00 = 2;
@@ -191,16 +188,15 @@ void CMultiPlayMenuScene::func_v18() {
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c(&sp1c, &sp0);
-    func_02009e64(&sp1c, 7);
+    sp1c.func_02009e6c(&sp0);
+    sp1c.func_02009e64(7);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 3;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c(&sp1c, &sp0);
-    func_02009e60(&sp1c);
+    sp1c.func_02009e6c(&sp0);
 }
 
 s32 CMultiPlayMenuScene::func_v2() {

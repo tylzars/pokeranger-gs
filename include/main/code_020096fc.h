@@ -5,6 +5,27 @@
 #include "main/code_0200c14c.h"
 #include "code_0206a700.h"
 
+// The settings of one background, handed to the hardware by func_02009e6c.
+class UnkStruct_02009e34 {
+public:
+    UnkStruct_02009e34() {
+        func_02009e34();
+    }
+    void func_02009e34();
+    ~UnkStruct_02009e34();
+    void func_02009e64(s32 a1);
+    s32 func_02009e6c(struct Unk02009e6c *a1);
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
 struct Unk02009dfc;
 struct Unk0200b91c;
 struct Unk020ab014;
@@ -121,6 +142,3 @@ void func_02009918(void *a0, s32 a1, s32 a2);
 void func_02009924(void *a0, s32 a1, s32 a2);
 void func_02009930(void *a0, s32 a1, s32 a2);
 void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
-void func_02009e34(struct UnkS32x8 *a0);
-void func_02009e60(struct UnkS32x8 *a0);
-void func_02009e64(struct UnkS32x8 *a0, s32 a1);

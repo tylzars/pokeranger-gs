@@ -62,34 +62,32 @@ CCaptureUpperNormalScreen::~CCaptureUpperNormalScreen() {}
 void CCaptureUpperNormalScreen::func_v2() {}
 
 void CCaptureUpperNormalScreen::func_v3() {
-    UnkS32x8 b28;
+    UnkStruct_02009e34 b28;
     struct Unk02009e6c b0;
 
-    func_02009e34(&b28);
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64(&b28, 5);
+    b28.func_02009e64(5);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 6;
     b0.mUnk_0c = 0;
     b0.mUnk_10 = 0;
-    func_02009e6c(&b28, &b0);
-    func_02009e64(&b28, 7);
+    b28.func_02009e6c(&b0);
+    b28.func_02009e64(7);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 3;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 5;
     b0.mUnk_0c = 1;
-    func_02009e6c(&b28, &b0);
+    b28.func_02009e6c(&b0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     func_020094f8(7, 1);
     GXS_SetVisiblePlane(0x1a);
-    func_02009e60(&b28);
 }
 
 void CCaptureUpperNormalScreen::func_v4() {

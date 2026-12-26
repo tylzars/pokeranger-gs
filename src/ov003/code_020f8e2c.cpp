@@ -275,9 +275,6 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
 }
 
 void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
-    UnkS32x8 b32;
-    struct Unk02009e6c b4;
-
     a1->mUnk_28 = a1->mUnk_28 | 4;
     mUnk_28.func_0200e588();
     CActorManage::func_02012868();
@@ -289,22 +286,23 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     func_020094f8(1, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mUnk_68 << 8);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    func_02009e34(&b32);
-    func_02009e64(&b32, 1);
+    UnkStruct_02009e34 b32;
+    struct Unk02009e6c b4;
+
+    b32.func_02009e64(1);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 6;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c(&b32, &b4);
+    b32.func_02009e6c(&b4);
     reg_G2_BG1OFS = 0;
     data_020aa770.func_020091b0(0x1000000);
     data_020aa770.func_020091b0(0x100010c);
     if (((CCaptureContext *) a1)->func_ov003_020d40cc() != 0) {
         data_020b4da4.Init(1, 2, 1);
     }
-    func_02009e60(&b32);
 }
 
 struct Unkov003_020f967cX {
