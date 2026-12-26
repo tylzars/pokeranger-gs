@@ -1573,7 +1573,6 @@ void CFieldTargetClearState::func_ov002_020de71c() {
     }
 }
 
-// non-matching: size, frame
 void func_ov002_020de7f0(CFieldTargetClearState *t) {
     s32 i;
 
@@ -1591,7 +1590,7 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
                 for (s32 j = 0; j < b->mUnk_84; j++) {
                     if (b->mUnk_80[j]) {
                         found = 1;
-                        Unk020031ac pos __attribute__((aligned(4))) = *b->mUnk_80[j]->func_v11();
+                        Unk020031acB pos __attribute__((aligned(4))) = *b->mUnk_80[j]->func_v11();
                         func_ov002_020df450((s32) t, i, (s32) &pos);
                     }
                 }
@@ -1600,11 +1599,16 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
                         func_ov002_020df450((s32) t, i, 0);
                     }
                     if (v1.mUnk_00 == 1) {
+                        Unk020031ac p;
+                        p.mUnk_00 = 0;
+                        p.mUnk_04 = 0;
                         CFieldPokemon *f = t->mUnk_29c[i];
-                        Unk020031ac p = {0, 0};
-                        if ((f->mUnk_20.mUnk_84 & 8) != 0 && f->mUnk_20.func_020126e4(3) != 0) {
+                        s32 k = 3;
+                        s32 m = 8;
+                        if ((m & f->mUnk_20.mUnk_84) != 0 && f->mUnk_20.func_020126e4(k) != 0) {
                             func_ov002_020df450((s32) t, i, 0);
                         }
+                        m <<= 1;
                     }
                 }
             }
