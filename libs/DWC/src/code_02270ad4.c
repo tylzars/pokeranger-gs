@@ -39,11 +39,11 @@ s32 FillAuthPostData(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1) {
     if (*(vu8 *) 0x27ffe0c == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe0c, a0->mGamecd, 4);
+    MI_CpuCopy8((void *) 0x27ffe0c, a0->mGamecd, 4);
     if (*(vu8 *) 0x27ffe10 == 0) {
         OS_Terminate();
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mMakercd, 2);
+    MI_CpuCopy8((void *) 0x27ffe10, a0->mMakercd, 2);
     a0->mUnitcd[0] = 0x30;
     OS_GetMacAddress(sp16);
     v3 = sp16;
@@ -61,7 +61,7 @@ s32 FillAuthPostData(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1) {
         sp38.language = 1;
     }
     OS_SNPrintf(a0->mLang, 3, (u8 *) "%02x", sp38.language);
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mDevname, 0x14);
+    MI_CpuCopy8(sp38.nickName, a0->mDevname, 0x14);
     OS_SNPrintf(a0->mBirth, 5, (u8 *) "%02x%02x", sp38.birthMonth, sp38.birthDay);
     if (GetDateAndTime(&sp28, &sp1c) != 0) {
         return 0;
@@ -93,7 +93,7 @@ s32 FillAuthPostData(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1) {
         OS_RestoreInterrupts(v7);
         return 0;
     }
-    ((struct Unkov004_022f2d06_23 * (*) ()) MI_CpuCopy8)(v12, a0->mSsid, 0x20);
+    MI_CpuCopy8(v12, a0->mSsid, 0x20);
     func_ov004_0226c524((a0->mApinfo + 3));
     OS_RestoreInterrupts(v7);
     return 1;
