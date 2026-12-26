@@ -233,7 +233,6 @@ s32 CCaptureAddBrowserState::func_v2() {
     mUnk_11c->func_v10(0);
 }
 
-extern u8 data_ov003_0211c4e8[];
 s32 func_02021c7c(...);
 s32 func_02021b1c(...);
 

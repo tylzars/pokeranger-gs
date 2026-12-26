@@ -51,7 +51,6 @@
 #include "main/code_02003060.h"
 
 extern u8 data_ov003_0211c504[];
-extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);
 s32 func_02021c7c(...);

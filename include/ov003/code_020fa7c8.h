@@ -84,7 +84,7 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
-    s32 func_ov003_020fb218(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, struct Unkov003_020fb218B *a4);
+    s32 ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, struct Unkov003_020fb218B *a4);
 
     /* 008 */ class CCapturePlayer *mUnk_08;
     /* 00c */ s32 mUnk_0c;

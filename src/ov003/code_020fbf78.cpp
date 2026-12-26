@@ -68,6 +68,75 @@
 #include "main/code_02003060.h"
 #include "main/code_020596a0.h"
 #include "ov003/code_021198c8.h"
+#include "main/code_0200ab40.h"
+#include "main/code_0201ab68.h"
+#include "main/code_0205c43c.h"
+#include "main/code_02003ca0.h"
+#include "main/code_02004398.h"
+#include "ov002/code_020d4a24.h"
+#include "ov003/code_020d4908_ov003.h"
+#include "ov003/code_020d4fc0.h"
+#include "ov003/code_020d55cc.h"
+#include "ov003/code_020fa7c8.h"
+#include "ov003/code_020f81fc.h"
+#include "main/code_02041f14.h"
+#include "main/code_0201c000.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_02107b10.h"
+#include "registers.h"
+
+CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
+
+void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
+    class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
+    s32 v4;
+    void *v6;
+    s32 v7;
+    s32 v3;
+    struct Unkov003_020fc174E *v2;
+    CActorManage *v1;
+
+    mUnk_14 = data_020b797c.mUnk_0c[0].mUnk_04;
+    data_020bd32c.func_0205c4b0(0, mUnk_14);
+    data_020bd32c.func_0205c4b0(1, -0x100);
+    data_020bd32c.func_0205c4b0(2, 3);
+    p1->mUnk_08->func_ov003_020d5c00(5);
+    data_ov003_0211e228->func_ov003_020f833c();
+    data_ov003_0211e46c.func_0200e588();
+    data_ov003_0211e4a4.func_0200e588();
+    v1 = &mUnk_1c;
+    v1->func_v3(2);
+    mUnk_30 = mUnk_1c.func_02012934(0, 1);
+    mUnk_38 = (Unkov003_020fc174E *) data_020b7c78.func_02041f5c((s32) (u16) mUnk_14);
+    mUnk_3c = (Unkov003_020fc174F *) data_020bd37c.func_0205f25c((u16) mUnk_14);
+    v2 = mUnk_38;
+    v3 = 0x4c;
+    for (v4 = 0; v4 < 4; v4++) {
+        if (mUnk_38->mUnk_40[v4] >= 0xf) {
+            v3 = 0x6c;
+            break;
+        }
+    }
+    v6 = &data_ov003_0211e4dc;
+    v7 = (s32) func_0200e61c((CActorDataManage *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
+    if (v7 != 0) {
+        ((CActorDataManage *) v6)->func_0200e920((UnkS32x3 *) v7);
+    }
+    func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
+    mUnk_16 = 0;
+    mUnk_10 = 0;
+}
+
+void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
+    s32 a1 = (s32) p1;
+    s32 a2 = p2;
+    CActorManage *v1;
+    u8 sp4[12];
+
+    ProcMain((Unkov003_020fc174B *) a1, a2, data_ov003_0211e234, (u8 *) sp4);
+    v1 = &mUnk_1c;
+    v1->func_v6(a2);
+}
 
 struct Unkov003_020fb6d0Z {
     /* 00 */ s32 mUnk_00;
@@ -141,8 +210,6 @@ void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
 }
 
 Unkov003_020fbf78 data_ov003_021227ac;
-
-u8 data_ov003_0211c558[29] = "CaptureCheckReleaseState.cpp";
 
 static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
@@ -270,7 +337,6 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
     return 0;
 }
 
-extern u8 data_ov003_0211c558[];
 s32 func_02021c8c(...);
 s32 func_02021d6c(...);
 s32 func_02021c7c(...);
