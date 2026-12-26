@@ -2199,9 +2199,9 @@ _ZTS13CFieldContext kind:data(any) addr:0x021209ec
 _ZTS14CFieldContextP kind:data(byte[17]) addr:0x021209fc
 _ZTV13CFieldContext kind:data(any) addr:0x02120a10
 _ZTV14CFieldContextP kind:data(any) addr:0x02120aa8
-@11196 kind:data(byte[11]) addr:0x02120b40 local
-_ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c
-_ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58
+@11190 kind:data(byte[11]) addr:0x02120b40 local
+_ZTI17CFieldColorFilter kind:data(any) addr:0x02120b4c weak
+_ZTS17CFieldColorFilter kind:data(any) addr:0x02120b58 weak
 _ZTV17CFieldColorFilter kind:data(any) addr:0x02120b6c
 data_ov002_02120b84 kind:data(any) addr:0x02120b84
 data_ov002_02120b8c kind:data(any) addr:0x02120b8c
@@ -2443,9 +2443,9 @@ _ZTV23CFieldTargetObjectSpout kind:data(any) addr:0x02123a3c
 _ZTI29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b3c weak
 _ZTS29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b54 weak
 _ZTV29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b74
-_ZTI32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123c78
+_ZTI32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123c78 weak
 data_ov002_02123c90 kind:data(any) addr:0x02123c90
-_ZTS32CFieldTargetObjectTreasureEffect kind:data(byte[35]) addr:0x02123cac
+_ZTS32CFieldTargetObjectTreasureEffect kind:data(byte[35]) addr:0x02123cac weak
 _ZTV32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123cd0
 _ZTI28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123dd0
 _ZTS28CFieldTargetObjectFallIcicle kind:data(byte[31]) addr:0x02123de8

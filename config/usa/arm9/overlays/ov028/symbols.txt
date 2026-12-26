@@ -483,8 +483,8 @@ _ZTV15CDemoErrorState kind:data(any) addr:0x020dd530
 _ZTS9CDemoWave kind:data(byte[11]) addr:0x020dd550
 _ZTI9CDemoWave kind:data(any) addr:0x020dd55c
 _ZTV9CDemoWave kind:data(any) addr:0x020dd568
-_ZTI10CDemoCloud kind:data(any) addr:0x020dd588
-_ZTS10CDemoCloud kind:data(byte[13]) addr:0x020dd594
+_ZTI10CDemoCloud kind:data(any) addr:0x020dd588 weak
+_ZTS10CDemoCloud kind:data(byte[13]) addr:0x020dd594 weak
 _ZTV10CDemoCloud kind:data(any) addr:0x020dd5a4
 _ZTS8CDemoSky kind:data(byte[10]) addr:0x020dd5c4
 _ZTI8CDemoSky kind:data(any) addr:0x020dd5d0

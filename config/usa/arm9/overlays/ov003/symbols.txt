@@ -2401,8 +2401,8 @@ _ZTS14CSkyObjMessage kind:data(byte[17]) addr:0x0211d83c weak
 _ZTVN14CSkyObjMessage11CDrawWindowE kind:data(any) addr:0x0211d850
 _ZTSN14CSkyObjMessage11CDrawWindowE kind:data(any) addr:0x0211d868 weak
 _ZTV14CSkyObjMessage kind:data(any) addr:0x0211d888
-_ZTI17CSkyCapturePlayer kind:data(any) addr:0x0211d8e8
-_ZTS17CSkyCapturePlayer kind:data(any) addr:0x0211d8f4
+_ZTI17CSkyCapturePlayer kind:data(any) addr:0x0211d8e8 weak
+_ZTS17CSkyCapturePlayer kind:data(any) addr:0x0211d8f4 weak
 _ZTV17CSkyCapturePlayer kind:data(any) addr:0x0211d908
 _ZTI18CSkyCapturePokemon kind:data(any) addr:0x0211d954 weak
 _ZTS18CSkyCapturePokemon kind:data(byte[21]) addr:0x0211d960 weak

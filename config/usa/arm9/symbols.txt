@@ -5328,12 +5328,12 @@ _ZTV16CFieldTargetLine kind:data(any) addr:0x020a47ac
 _ZTI19CFieldMapDataManage kind:data(any) addr:0x020a47c4
 _ZTV19CFieldMapDataManage kind:data(any) addr:0x020a47cc
 _ZTS19CFieldMapDataManage kind:data(byte[22]) addr:0x020a47d8
-_ZTI26CMapPlacementDataLayerBase kind:data(any) addr:0x020a47f0
-_ZTI28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a47f8
-_ZTI32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4804
-_ZTI27CMapPlacementDataLayerActor kind:data(any) addr:0x020a4810
-_ZTI28CMapPlacementDataLayerObject kind:data(any) addr:0x020a481c
-_ZTI35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a4828
+_ZTI26CMapPlacementDataLayerBase kind:data(any) addr:0x020a47f0 weak
+_ZTI28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a47f8 weak
+_ZTI32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4804 weak
+_ZTI27CMapPlacementDataLayerActor kind:data(any) addr:0x020a4810 weak
+_ZTI28CMapPlacementDataLayerObject kind:data(any) addr:0x020a481c weak
+_ZTI35CMapPlacementDataLayerWallAttribute kind:data(any) addr:0x020a4828 weak
 _ZTV27CMapPlacementDataLayerActor kind:data(any) addr:0x020a4834
 _ZTV32CMapPlacementDataLayerStartPoint kind:data(any) addr:0x020a4850
 _ZTV28CMapPlacementDataLayerShadow kind:data(any) addr:0x020a486c
@@ -5343,9 +5343,9 @@ _ZTS28CMapPlacementDataLayerObject kind:data(byte[31]) addr:0x020a48c8 weak
 _ZTS28CMapPlacementDataLayerShadow kind:data(byte[31]) addr:0x020a48e8 weak
 _ZTS32CMapPlacementDataLayerStartPoint kind:data(byte[35]) addr:0x020a4908 weak
 _ZTS35CMapPlacementDataLayerWallAttribute kind:data(byte[38]) addr:0x020a492c weak
-@5307 kind:data(any) addr:0x020a4954 local
-@5308 kind:data(any) addr:0x020a4958 local
-@5309 kind:data(any) addr:0x020a495c local
+@5377 kind:data(any) addr:0x020a4954 local
+@5378 kind:data(any) addr:0x020a4958 local
+@5379 kind:data(any) addr:0x020a495c local
 _ZTI25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4960 weak
 _ZTS25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a496c weak
 _ZTV25CMapPlacementDataLayerNpc kind:data(any) addr:0x020a4988
