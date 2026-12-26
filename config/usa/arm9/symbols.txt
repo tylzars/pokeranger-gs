@@ -4926,7 +4926,7 @@ data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(any) addr:0x0209c53c
-@7020 kind:data(any) addr:0x0209c8f0 local
+@6792 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -6198,7 +6198,7 @@ data_020bd51c kind:bss addr:0x020bd51c
 data_020bd520 kind:bss addr:0x020bd520
 data_020bd52c kind:bss addr:0x020bd52c
 data_020c1534 kind:bss addr:0x020c1534
-@2264 kind:bss addr:0x020c159c local
+@6774 kind:bss addr:0x020c159c local
 data_020c15a8 kind:bss addr:0x020c15a8
 @155 kind:bss addr:0x020c1c68 local
 data_020c1c74 kind:bss addr:0x020c1c74
