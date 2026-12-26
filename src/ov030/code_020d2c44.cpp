@@ -220,7 +220,7 @@ void CSignMemoInputState::func_v3() {
         v5 = v3 == 1 ? v4 & ~3 : v4 | 2;
         mUnk_08 = v5;
         *(volatile s32 *) 0x4000064 = 0x80300010 | (mUnk_c84 << 0x10);
-        func_0203ed2c((struct Unk0200cef8 *) &mUnk_40);
+        mUnk_40.func_0203ed2c();
         return;
     }
     data_020b4da4.func_0201dd18();

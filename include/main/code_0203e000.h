@@ -21,11 +21,12 @@ public:
     void func_0203f0f0(s32 a1, s32 a2);
     s32 func_0203eadc(s32 a1, s32 a2);
     s32 func_0203f0bc(struct UnkS32x2 *a1);
+    void func_0203ed2c();
 
     /* 00c */ Unk020031ac mUnk_0c[255];
     /* 804 */ u8 pad_804[0x4];
     /* 808 */ s32 mUnk_808[256];
-    /* c08 */ s32 mUnk_c08;
+    /* c08 */ u32 mUnk_c08;
     /* c0c */ s32 mUnk_c0c;
     /* c10 */ s32 mUnk_c10;
     /* c14 */ u16 mUnk_c14;

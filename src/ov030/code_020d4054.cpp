@@ -163,7 +163,7 @@ void CSignMemoOverwriteState::func_v3() {
 
     v1 = (mUnk_08 & 1) != 0;
     if (v1 == 1) {
-        func_0203ed2c((struct Unk0200cef8 *) &mUnk_c90);
+        mUnk_c90.func_0203ed2c();
     }
     CSignMemoInputState::func_v3();
 }

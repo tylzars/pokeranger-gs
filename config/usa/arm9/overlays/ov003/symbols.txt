@@ -2427,11 +2427,11 @@ _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak
 _ZTI15CStaffrollScene kind:data(any) addr:0x0211dcd8 weak
-__FUNCTION__$6956 kind:data(byte[13]) addr:0x0211dce4 local
-__FUNCTION__$6966 kind:data(any) addr:0x0211dcf4 local
+__FUNCTION__$6966 kind:data(byte[13]) addr:0x0211dce4 local
+__FUNCTION__$6976 kind:data(any) addr:0x0211dcf4 local
 _ZTS15CStaffrollScene kind:data(byte[18]) addr:0x0211dd04 weak
 _ZTV15CStaffrollScene kind:data(any) addr:0x0211dd18
-@7117 kind:data(byte[19]) addr:0x0211dd58 local
+@7127 kind:data(byte[19]) addr:0x0211dd58 local
 __FUNCTION__$6770 kind:data(byte[9]) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak

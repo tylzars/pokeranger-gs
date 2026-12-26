@@ -142,11 +142,11 @@ s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
     return 1;
 }
 
-void func_0203ed2c(struct Unk0200cef8 *a0) {
-    if (a0->mUnk_c08 < 2) {
+void CFieldCaptureLine::func_0203ed2c() {
+    if (mUnk_c08 < 2) {
         return;
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CFieldCaptureLine::func_v2(s32 a1, struct UnkS32x2 *a2) {

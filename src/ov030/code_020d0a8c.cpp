@@ -311,7 +311,7 @@ void CSignMemoListState::func_v3() {
         if (mUnk_1b1f0 >= mUnk_1b1ec) {
             return;
         }
-        func_0203ed2c((struct Unk0200cef8 *) &mUnk_10);
+        mUnk_10.func_0203ed2c();
         return;
     }
     h = (struct Unk0200b91c *) &data_020aa7d4;

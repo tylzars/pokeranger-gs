@@ -1478,4 +1478,4 @@ extern class CRenderer data_020ab4a0;
 
 void func_0203e6e4(s32 a0);
 s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3);
-void func_0203ed2c(struct Unk0200cef8 *a0);
+class CFieldCaptureLine;

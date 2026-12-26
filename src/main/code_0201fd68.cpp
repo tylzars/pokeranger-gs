@@ -435,7 +435,7 @@ void UnkStruct_0201fa34::func_02020b80() {
     if (mUnk_3470 == 0) {
         return;
     }
-    func_0203ed2c((struct Unk0200cef8 *) &data_020b6d20);
+    data_020b6d20.func_0203ed2c();
 }
 
 s32 UnkStruct_0201fa34::func_02020bbc() {

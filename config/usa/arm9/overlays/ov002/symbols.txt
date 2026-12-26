@@ -2064,25 +2064,25 @@ data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
 @8311 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7230 kind:data(any) addr:0x0211fbcc local
-@7360 kind:data(any) addr:0x0211fbfc local
-@7385 kind:data(any) addr:0x0211fc00 local
-@7387 kind:data(any) addr:0x0211fc04 local
-@7362 kind:data(any) addr:0x0211fc0c local
-@7266 kind:data(any) addr:0x0211fc14 local
-@7242 kind:data(any) addr:0x0211fc1c local
-@7389 kind:data(any) addr:0x0211fc24 local
-@7364 kind:data(any) addr:0x0211fc30 local
-@7391 kind:data(any) addr:0x0211fc3c local
-@7366 kind:data(any) addr:0x0211fc4c local
-@7393 kind:data(any) addr:0x0211fc5c local
-@7368 kind:data(any) addr:0x0211fc70 local
-@7395 kind:data(any) addr:0x0211fc84 local
-@7370 kind:data(any) addr:0x0211fc9c local
-@7372 kind:data(any) addr:0x0211fcb4 local
-@7397 kind:data(any) addr:0x0211fcd0 local
-@7374 kind:data(any) addr:0x0211fcec local
-@7399 kind:data(any) addr:0x0211fd0c local
-@7325 kind:data(any) addr:0x0211fd2c local
+@7370 kind:data(any) addr:0x0211fbfc local
+@7395 kind:data(any) addr:0x0211fc00 local
+@7397 kind:data(any) addr:0x0211fc04 local
+@7372 kind:data(any) addr:0x0211fc0c local
+@7276 kind:data(any) addr:0x0211fc14 local
+@7252 kind:data(any) addr:0x0211fc1c local
+@7399 kind:data(any) addr:0x0211fc24 local
+@7374 kind:data(any) addr:0x0211fc30 local
+@7401 kind:data(any) addr:0x0211fc3c local
+@7376 kind:data(any) addr:0x0211fc4c local
+@7403 kind:data(any) addr:0x0211fc5c local
+@7378 kind:data(any) addr:0x0211fc70 local
+@7405 kind:data(any) addr:0x0211fc84 local
+@7380 kind:data(any) addr:0x0211fc9c local
+@7382 kind:data(any) addr:0x0211fcb4 local
+@7407 kind:data(any) addr:0x0211fcd0 local
+@7384 kind:data(any) addr:0x0211fcec local
+@7409 kind:data(any) addr:0x0211fd0c local
+@7335 kind:data(any) addr:0x0211fd2c local
 __sinit_ov002_0211fd8c kind:function(arm,size=0x70) addr:0x0211fd8c
 __sinit_ov002_0211fdfc kind:function(arm,size=0x58) addr:0x0211fdfc
 __sinit_ov002_0211fe54 kind:function(arm,size=0x2c) addr:0x0211fe54
@@ -2607,10 +2607,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$6966 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$6976 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@8146 kind:data(byte[17]) addr:0x02125830 local
+@8156 kind:data(byte[17]) addr:0x02125830 local
 __FUNCTION__$9467 kind:data(any) addr:0x02125844 local
 data_ov002_02125860 kind:data(any) addr:0x02125860
 @10825 kind:data(byte[23]) addr:0x02125d00 local
