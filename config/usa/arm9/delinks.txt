@@ -36,17 +36,23 @@ src/main/cp15_init.s:
 
 // provisional: file name and boundaries
 src/main/code_02000b98.cpp:
-    .text       start:0x02000b98 end:0x02000edc
+    .text       start:0x02000b98 end:0x02000d58
     .init       start:0x020959ec end:0x02095a10
     .ctor       start:0x020a1b6c end:0x020a1b70
+    .data       start:0x020a1c60 end:0x020a1c98
     .bss        start:0x020aa0a0 end:0x020aa0bc
 
 // provisional: file name and boundaries
-src/main/code_02000edc.cpp:
-    .text       start:0x02000edc end:0x02001420
+src/main/code_02000d58.cpp:
+    .text       start:0x02000d58 end:0x020011e4
     .init       start:0x02095a10 end:0x02095a58
     .ctor       start:0x020a1b70 end:0x020a1b74
     .bss        start:0x020aa0bc end:0x020aa0e8
+
+// provisional: file name and boundaries
+src/main/code_020011e4.cpp:
+    .text       start:0x020011e4 end:0x02001420
+    .data       start:0x020a1cdc end:0x020a1d40
 
 // provisional: file name and boundaries
 src/main/code_02001420.cpp:

@@ -10453,3 +10453,5 @@ alias data_020a1e0c _ZTV19CTouchPanelEmulator 8
 alias data_020a1e3c _ZTV11CIrqControl 8
 alias data_020a1e78 _ZTV15CBinaryFileBase 8
 alias data_020a1e9c _ZTV11CBinaryFile 8
+alias data_020a1d18 _ZTV15CPadKeyEmulator 8
+alias data_020a1d30 _ZTV7CPadKey 8

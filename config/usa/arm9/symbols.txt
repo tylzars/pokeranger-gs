@@ -5001,19 +5001,20 @@ data_020a1a6c kind:data(any) addr:0x020a1a6c
 .p__sinit_020966bc kind:data(word) addr:0x020a1c40
 .p__sinit_020966e8 kind:data(word) addr:0x020a1c44
 data_020a1c60 kind:data(any) addr:0x020a1c60
-data_020a1c6c kind:data(any) addr:0x020a1c6c
-data_020a1c7c kind:data(any) addr:0x020a1c7c
-data_020a1c90 kind:data(any) addr:0x020a1c90
+@2088 kind:data(any) addr:0x020a1c6c local
+@2089 kind:data(any) addr:0x020a1c7c local
+@2123 kind:data(any) addr:0x020a1c90 local
 _ZTS5CHeap kind:data(any) addr:0x020a1c98
 _ZTI5CHeap kind:data(any) addr:0x020a1ca0
 _ZTS6CHeapP kind:data(any) addr:0x020a1ca8
 _ZTI6CHeapP kind:data(any) addr:0x020a1cb0
 _ZTV6CHeapP kind:data(any) addr:0x020a1cbc
 _ZTV5CHeap kind:data(any) addr:0x020a1ccc
-_ZTI7CPadKey kind:data(any) addr:0x020a1cdc
-_ZTS7CPadKey kind:data(any) addr:0x020a1ce4
-_ZTI15CPadKeyEmulator kind:data(any) addr:0x020a1cf0
-_ZTS15CPadKeyEmulator kind:data(any) addr:0x020a1cfc
+data_020a1cd4 kind:data(any) addr:0x020a1cd4
+_ZTI7CPadKey kind:data(any) addr:0x020a1cdc weak
+_ZTS7CPadKey kind:data(any) addr:0x020a1ce4 weak
+_ZTI15CPadKeyEmulator kind:data(any) addr:0x020a1cf0 weak
+_ZTS15CPadKeyEmulator kind:data(any) addr:0x020a1cfc weak
 _ZTV15CPadKeyEmulator kind:data(any) addr:0x020a1d10
 _ZTV7CPadKey kind:data(any) addr:0x020a1d28
 data_020a1d30 kind:data(any) addr:0x020a1d30
@@ -5818,7 +5819,7 @@ data_020aa054 kind:data(any) addr:0x020aa054
 data_020aa07c kind:data(any) addr:0x020aa07c
 data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss addr:0x020aa0a0
-@2088 kind:bss addr:0x020aa0bc local
+@2160 kind:bss addr:0x020aa0bc local
 data_020aa0c8 kind:bss addr:0x020aa0c8
 @116 kind:bss addr:0x020aa0e8 local
 gChapterProgress kind:bss addr:0x020aa0f4
