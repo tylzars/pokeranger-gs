@@ -2496,8 +2496,8 @@ _ZTS12CFieldPlayer kind:data(byte[15]) addr:0x021243dc weak
 _ZTI12CFieldPlayer kind:data(any) addr:0x021243ec weak
 _ZTV12CFieldPlayer kind:data(any) addr:0x0212440c
 data_ov002_021244c8 kind:data(any) addr:0x021244c8
-data_ov002_021244e4 kind:data(any) addr:0x021244e4
-data_ov002_021244fc kind:data(any) addr:0x021244fc
+_ZTS19CFieldPlayerControl kind:data(any) addr:0x021244e4 weak
+_ZTI19CFieldPlayerControl kind:data(any) addr:0x021244fc weak
 _ZTV19CFieldPlayerControl kind:data(any) addr:0x0212451c
 data_ov002_02124554 kind:data(any) addr:0x02124554
 _ZTS17CFieldPlayerGauge kind:data(any) addr:0x02124568 weak

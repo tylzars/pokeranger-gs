@@ -8,7 +8,7 @@
 class CFieldPlayer;
 struct Unkov002_02104704Z;
 
-class CFieldPlayerControl : public IFieldTouchInputListener, public IFieldButtonInputListener {
+class CFieldPlayerControl : public IFieldTouchInputListener, IFieldButtonInputListener {
 public:
     CFieldPlayerControl() : mUnk_08(0) {
         mUnk_40 = 0;
