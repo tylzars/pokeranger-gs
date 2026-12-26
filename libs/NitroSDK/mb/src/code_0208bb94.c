@@ -33,13 +33,13 @@ s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 by
     return result;
 }
 
-void MBi_TaskThread(Unk0208bc2cB *argument) {
-    Unk0208bc2c *q;
+void MBi_TaskThread(WorkerQueue *argument) {
+    WorkerTask *q;
     u32 e;
     u32 f;
     u32 g;
     u32 h;
-    void (*cb)(Unk0208bc2c *argument);
+    void (*cb)(WorkerTask *argument);
 
     while (1) {
         e = OS_DisableInterrupts();

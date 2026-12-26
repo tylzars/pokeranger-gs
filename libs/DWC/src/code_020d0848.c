@@ -7,7 +7,7 @@ s32 func_ov027_020d0648(void);
 void func_ov027_020d0140(s32 a0);
 s32 func_ov027_020d0770(void);
 
-void func_ov027_020d0848(WirelessMessage *a0) {
+void func_ov027_020d0848(struct WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         func_ov027_020d00c0(9);
         func_ov027_020d0140(a0->mResultCode);

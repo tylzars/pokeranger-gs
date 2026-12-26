@@ -5,6 +5,7 @@
 #include "code_0207d68c.h"
 #include "code_0206ff10.h"
 #include "types.h"
+#include "code_020680f0.h"
 #include "code_0207d4d8.h"
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
@@ -79,7 +80,7 @@ void StrmWorkerLoop(void *a0) {
         OS_SleepThread(&v1->mThreadQueue);
         while (TRUE) {
             OS_LockMutex(&v1->mLoadMutex);
-            v2 = (struct Unk0206ff10Y *) PopLoadCommand((struct Unk02068134_3 *) &v1->mCommandList);
+            v2 = (struct Unk0206ff10Y *) PopLoadCommand((struct NNSFndList *) &v1->mCommandList);
             if (!v2) {
                 OS_UnlockMutex(&v1->mLoadMutex);
                 break;

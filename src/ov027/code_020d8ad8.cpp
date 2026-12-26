@@ -1,4 +1,5 @@
 #include "ov027/code_020d8ad8.h"
+#include "code_02085794.h"
 #include "code_02085380.h"
 #include "ov027/code_020da458.h"
 #include "ov027/code_020da180.h"
@@ -179,14 +180,6 @@ s32 SetLinkBeaconAndTgid(void) {
     return v2;
 }
 
-struct Unkov027_020da5a8_2 {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 mGgid;
-    /* 48 */ u8 pad_48[0x8];
-    /* 50 */ s32 mFixedHeader;
-    /* 54 */ u32 mCallerHeader;
-};
-
 s32 InitLinkScanParam(void) {
     struct Unkov027_020da558 *v1;
 
@@ -231,13 +224,7 @@ s32 SetNextLinkScanChannel(void) {
     return v2;
 }
 
-struct Unkov027_020d8c7c {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mResultCode;
-    /* 04 */ u16 mState;
-};
-
-void LinkIndicationCallback(Unkov027_020d8c7c *a0) {
+void LinkIndicationCallback(WirelessMessage *a0) {
     s32 v1;
 
     NopLinkState(a0->mState);
@@ -506,17 +493,6 @@ void ScanNextLinkChannel(void) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d9168 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mResultCode;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x8];
-    /* 12 */ u16 mAid;
-    /* 14 */ u8 pad_14[0x22];
-    /* 36 */ u16 mGameInfoLength;
-};
-
 struct Unkov027_020d9030A {
     s32 mUnk_00;
 };
@@ -535,7 +511,7 @@ static inline struct Unk020d8e40H AddFoundParent_inline2(u8 *a0) {
     return v1;
 }
 
-s32 AddFoundParent(Unkov027_020d9168 *a0, Unkov027_020da5a8_2 *a1) {
+s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
     struct LinkChildWork *v1;
     struct Unkov027_020d9030A v2;
     struct Unk020d8e40H v3;
@@ -562,8 +538,8 @@ s32 AddFoundParent(Unkov027_020d9168 *a0, Unkov027_020da5a8_2 *a1) {
     return 0;
 }
 
-s32 ProcessLinkScanResult(Unkov027_020d9168 *a0) {
-    struct Unkov027_020da5a8_2 *v1;
+s32 ProcessLinkScanResult(WirelessMessage *a0) {
+    struct Unkov027_020da5a8 *v1;
     struct LinkChildWork *v2;
     s32 v3;
     s32 v4;
@@ -571,7 +547,7 @@ s32 ProcessLinkScanResult(Unkov027_020d9168 *a0) {
     struct LinkChildWork *v6;
     s32 v7;
 
-    v1 = (Unkov027_020da5a8_2 *) GetBeaconBuffer();
+    v1 = (Unkov027_020da5a8 *) GetBeaconBuffer();
     v2 = GetParentTable();
     if (ResetLinkIfEndRequested() != 0) {
         return 1;
@@ -596,9 +572,9 @@ s32 ProcessLinkScanResult(Unkov027_020d9168 *a0) {
     GetParentTable();
     NopLinkScanResult();
     if (a0->mGameInfoLength >= 8 && v1->mGgid == GetWirelessGgid() &&
-        GetLinkTagProtocolId() == ((u32) (v1->mFixedHeader << 0x18) >> 0x18) &&
-        GetLinkTagVersion() >= (u32) ((u32) (v1->mFixedHeader << 0x14) >> 0x1c) &&
-        GetGameTagMatchId() == v1->mCallerHeader >> 0x10) {
+        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic &&
+        GetLinkTagVersion() >= (u32) v1->mFixedHeader.mVersion &&
+        GetGameTagMatchId() == v1->mCallerHeader.mMatchId) {
         if (AddFoundParent(a0, v1) != 0) {
             v6 = GetParentTable();
             v7 = v6->mAcceptedResultCount + 1;
@@ -617,7 +593,7 @@ s32 ProcessLinkScanResult(Unkov027_020d9168 *a0) {
     return 0;
 }
 
-void StartLinkScanCallback(Unkov027_020d9168 *a) {
+void StartLinkScanCallback(WirelessMessage *a) {
     WirelessMessage *a0 = (WirelessMessage *) a;
 
     NopLinkState(a0->mReplyState);
@@ -632,7 +608,7 @@ void StartLinkScanCallback(Unkov027_020d9168 *a) {
         }
         switch (a0->mReplyState) {
             case 5:
-                if (ProcessLinkScanResult((Unkov027_020d9168 *) a0) != 0) {
+                if (ProcessLinkScanResult((WirelessMessage *) a0) != 0) {
                     return;
                 }
             case 4:

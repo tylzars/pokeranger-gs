@@ -35,7 +35,7 @@ void func_ov027_020d5dcc(struct Unkov027_020d5d4c *a0) {
     v2(v3, v1);
 }
 
-void func_ov027_020d5e0c(WirelessMessage *a0) {
+void func_ov027_020d5e0c(struct WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         func_ov027_020d5758(a0->mResultCode);
         return;
@@ -53,7 +53,7 @@ void func_ov027_020d5e0c(WirelessMessage *a0) {
     data_ov027_020eacb4->mUnk_1338(a0->mAid, 0, 0);
 }
 
-void func_ov027_020d5e84(WirelessMessage *a0) {
+void func_ov027_020d5e84(struct WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         func_ov027_020d5740(0xa);
         return;

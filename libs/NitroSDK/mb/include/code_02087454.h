@@ -116,8 +116,8 @@ typedef struct WorkerTask {
             u32 mPriority : 31;
         };
     };
-    /* 08 */ void *mRun;
-    /* 0c */ void *mDone;
+    /* 08 */ void (*mRun)(struct WorkerTask *a);
+    /* 0c */ void (*mDone)(struct WorkerTask *a);
 } WorkerTask;
 
 // A worker task that reloads a data range: mTask, the range (mDataRange) and the range table.

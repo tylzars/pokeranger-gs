@@ -5,13 +5,6 @@
 #include "code_0206ff60.h"
 #include "code_0206df8c.h"
 
-struct Unk02068134_3 {
-    /* 00 */ s32 mHead;
-    /* 04 */ s32 mTail;
-    /* 08 */ u16 mCount;
-    /* 0a */ u16 mLinkOffset;
-};
-
 struct Unk0206ff10 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ struct Unk0206ff10B *mUnk_08;
@@ -22,7 +15,7 @@ struct Unk0206ff10B {
     /* 11c */ s32 mUnk_11c;
 };
 
-struct Unk0206ff10 *PopLoadCommand(struct Unk02068134_3 *a0) {
+struct Unk0206ff10 *PopLoadCommand(struct NNSFndList *a0) {
     s32 v1;
     struct Unk0206ff10 *v2;
     struct Unk0206ff10B *v3;

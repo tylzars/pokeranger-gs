@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_0229db68.h"
 
 struct SOCLSocket;
 struct SOCLiCommandPacket;
-
-struct Unkov004_0229dce0;
 
 #ifdef __cplusplus
 extern "C" {

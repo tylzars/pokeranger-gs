@@ -68,7 +68,7 @@ void ReportMbEnded(void *eventArg) {
     callback(0x11, eventArg);
 }
 
-void MBi_ParentCallback(WirelessMessage *message) {
+void MBi_ParentCallback(struct WirelessMessage *message) {
     s32 command;
     s32 replyState;
     struct MBiParam *linkedWork;
@@ -310,7 +310,7 @@ void MBi_ParentCallback(WirelessMessage *message) {
     }
 }
 
-void ProcessMultiBootChildPortMessage(WirelessMessage *message) {
+void ProcessMultiBootChildPortMessage(struct WirelessMessage *message) {
     if (message->mResultCode != 0) {
         return;
     }
@@ -335,7 +335,7 @@ static inline int StartConnect(WirelessMessageCallback a, u16 *b, void *c) {
     return WM_StartConnectEx(a, b, c, 1, 0);
 }
 
-void MBi_ChildCallback(WirelessMessage *result) {
+void MBi_ChildCallback(struct WirelessMessage *result) {
     struct MBiParam *b;
     struct ScanEntry *f;
     s32 e;

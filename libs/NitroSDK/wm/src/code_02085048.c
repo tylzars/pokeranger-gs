@@ -58,7 +58,7 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     if (callback != 0) {
         enabled.mUnk_22 = WM_GetConnectedAIDs();
         enabled.mUnk_20 = WM_GetAID();
-        callback((WirelessMessage *) &enabled);
+        callback((struct WirelessMessage *) &enabled);
     }
     OS_RestoreInterrupts(e);
     return 0;

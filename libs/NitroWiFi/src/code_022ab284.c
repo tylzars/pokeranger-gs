@@ -16,7 +16,7 @@ s32 func_ov004_022ab17c(s32 a0, s32 a1);
 s32 func_ov004_022ab1a8(s32 a0);
 s32 WM_Finish(void);
 
-void WcmWmcbCommon(WirelessMessage *callback) {
+void WcmWmcbCommon(struct WirelessMessage *callback) {
     s32 result;
     WCMWork *work;
     WCMWork *connectWork;
@@ -176,7 +176,7 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback) {
     WcmNotify(7, 0, 0, 0x76d);
 }
 
-void WcmWmcbEndScan(WirelessMessage *callback) {
+void WcmWmcbEndScan(struct WirelessMessage *callback) {
     s32 resultCode;
 
     resultCode = callback->mResultCode;
@@ -198,7 +198,7 @@ void WcmWmcbEndScan(WirelessMessage *callback) {
     WcmNotify(7, 0, 0, 0x793);
 }
 
-void WcmWmcbConnect(WirelessMessage *callback) {
+void WcmWmcbConnect(struct WirelessMessage *callback) {
     s32 resultCode;
     s32 replyState;
     WCMWork *work;
@@ -290,7 +290,7 @@ void WcmWmcbConnect(WirelessMessage *callback) {
     }
 }
 
-void WcmWmcbDisconnect(WirelessMessage *callback) {
+void WcmWmcbDisconnect(struct WirelessMessage *callback) {
     s32 resultCode;
     WCMWork *work;
 
@@ -321,7 +321,7 @@ void WcmWmcbDisconnect(WirelessMessage *callback) {
     }
 }
 
-void WcmWmcbStartDCF(WirelessMessage *a0) {
+void WcmWmcbStartDCF(struct WirelessMessage *a0) {
     s32 v1;
     s32 v2;
 
@@ -361,7 +361,7 @@ void WcmWmcbStartDCF(WirelessMessage *a0) {
     }
 }
 
-void WcmWmcbEndDCF(WirelessMessage *callback) {
+void WcmWmcbEndDCF(struct WirelessMessage *callback) {
     s32 resultCode;
     s32 result;
 
@@ -404,7 +404,7 @@ void WcmWmcbEndDCF(WirelessMessage *callback) {
     }
 }
 
-void WcmWmcbReset(WirelessMessage *callback) {
+void WcmWmcbReset(struct WirelessMessage *callback) {
     s32 option;
     s32 phase;
     s32 result;

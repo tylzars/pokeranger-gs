@@ -6,12 +6,12 @@
 s32 func_ov027_020d0818(void);
 extern struct Unk020d0164 data_ov027_020eac80;
 void func_ov027_020d00c0(s32 a0);
-void func_ov027_020d05fc(WirelessMessage *a0);
+void func_ov027_020d05fc(struct WirelessMessage *a0);
 s32 func_ov027_020d0164(void);
-void func_ov027_020d067c(WirelessMessage *a0);
+void func_ov027_020d067c(struct WirelessMessage *a0);
 void func_ov027_020d0140(s32 a0);
 
-void func_ov027_020d070c(WirelessMessage *a0) {
+void func_ov027_020d070c(struct WirelessMessage *a0) {
     s32 v1;
 
     if (a0->mResultCode != 0) {

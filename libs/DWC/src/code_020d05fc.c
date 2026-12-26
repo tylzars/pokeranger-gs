@@ -5,7 +5,7 @@ void func_ov027_020d00c0(s32 a0);
 extern struct Unk020d0164 data_ov027_020eac80;
 s32 func_ov027_020d06c0(void);
 
-void func_ov027_020d05fc(WirelessMessage *a0) {
+void func_ov027_020d05fc(struct WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         func_ov027_020d00c0(0xa);
         return;
@@ -22,7 +22,7 @@ s32 func_ov027_020d0648(void) {
     return func_ov027_020d06c0() != 0;
 }
 
-void func_ov027_020d067c(WirelessMessage *a0) {
+void func_ov027_020d067c(struct WirelessMessage *a0) {
     if (a0->mResultCode != 8) {
         return;
     }

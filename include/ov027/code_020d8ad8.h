@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02085794.h"
 
-struct Unkov027_020d8c7c;
 struct Unkov027_020da558;
 
 struct Unkov027_020da558 {
@@ -18,4 +18,4 @@ struct Unkov027_020da558 {
 };
 
 s32 SetNextLinkScanChannel(void);
-void LinkIndicationCallback(struct Unkov027_020d8c7c *a0);
+void LinkIndicationCallback(struct WirelessMessage *a0);

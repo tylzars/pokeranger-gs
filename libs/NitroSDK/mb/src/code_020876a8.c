@@ -14,7 +14,7 @@ void MBi_CommParentRecvData(void *header);
 u8 MBi_GetAttribute(void);
 void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr);
 
-void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
+void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
     s32 i;
     u8 k;
     s32 id;

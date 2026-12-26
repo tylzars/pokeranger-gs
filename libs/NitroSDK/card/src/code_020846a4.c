@@ -221,7 +221,7 @@ int WMi_CheckStateEx(int paramNum, ...) {
 }
 
 void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
-    WirelessMessage *v1 = (WirelessMessage *) a1;
+    struct WirelessMessage *v1 = (struct WirelessMessage *) a1;
     u32 l;
     WMArm9Buf *p = wmInitialized.work;
     u32 i;

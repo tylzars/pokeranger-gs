@@ -4,7 +4,7 @@
 void WcmSetPhase(u32 phase);
 void WcmWmReset(void);
 
-void WcmWmcbIndication(WirelessMessage *callback) {
+void WcmWmcbIndication(struct WirelessMessage *callback) {
     if (callback->mResultCode == WIRELESS_RESULT_PIPE_ERROR && callback->mState == WIRELESS_STATE_EVENT_FATAL &&
         callback->mPort == 0x25) {
         switch (gWcmWork->mPhase) {

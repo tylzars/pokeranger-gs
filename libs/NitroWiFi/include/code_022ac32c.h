@@ -1,14 +1,13 @@
 #pragma once
 
 #include "types.h"
-
-struct Unkov004_022ac4e4;
+#include "code_022ab20c.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unkov004_022ac4e4 *WcmAllocApList(void);
+struct WCMApList *WcmAllocApList(void);
 
 #ifdef __cplusplus
 }

@@ -4,7 +4,7 @@
 #include "code_020d56fc.h"
 
 s32 func_ov027_020d5740(s32 a0);
-void func_ov027_020d5e84(WirelessMessage *a0);
+void func_ov027_020d5e84(struct WirelessMessage *a0);
 s32 func_ov027_020d5c28(void);
 s32 func_ov027_020d5b48(void);
 s32 func_ov027_020d5ce8(void);

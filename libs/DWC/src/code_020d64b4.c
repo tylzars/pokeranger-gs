@@ -3,7 +3,7 @@
 #include "code_020d56fc.h"
 
 s32 func_ov027_020d5740(s32 a0);
-void func_ov027_020d5e0c(WirelessMessage *a0);
+void func_ov027_020d5e0c(struct WirelessMessage *a0);
 s32 func_ov027_020d577c(void);
 
 s32 func_ov027_020d64b4(s32 a0, s32 a1, s32 a2, u32 a3, u16 a4, s32 a5) {

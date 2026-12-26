@@ -10,7 +10,7 @@ void func_ov027_020d6614(void (*a0)(s32 a0, u8 *a1, s32 a2), s32 a1);
 void func_ov027_020d5eb8(s32 a0);
 s32 func_ov027_020d6318(void);
 
-void func_ov027_020d166c(WirelessMessage *a0) {
+void func_ov027_020d166c(struct WirelessMessage *a0) {
     if (a0->mState == 0x10 && data_ov027_020eac94.mUnk_08 != 0) {
         data_ov027_020eac94.mUnk_08->mUnk_d88 = 2;
     }

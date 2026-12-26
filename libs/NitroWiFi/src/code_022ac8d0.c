@@ -3,7 +3,7 @@
 #include "code_022aaf18.h"
 #include "code_022ac3f8.h"
 
-void WcmCpsifWmCallback(WirelessMessage *callback) {
+void WcmCpsifWmCallback(struct WirelessMessage *callback) {
     if (callback->mCommand == WIRELESS_REQUEST_QUEUE_FRAME_DATA) {
         gWcmCpsifWork.mSendResult = callback->mResultCode;
         if (callback->mResultCode == WIRELESS_RESULT_SUCCEEDED) {

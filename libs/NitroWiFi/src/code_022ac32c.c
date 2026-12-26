@@ -1,24 +1,13 @@
 #include "types.h"
+#include "code_022ab20c.h"
 #include "code_022ac32c.h"
 #include "code_022aac50.h"
 
-struct Unkov004_022ac4e4 {
-    /* 00 */ u8 mState;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mLinkLevel;
-    /* 04 */ s32 mIndex;
-    /* 08 */ struct Unkov004_022ac4e4 *mPrevious;
-    /* 0c */ struct Unkov004_022ac4e4 *mNext;
-    /* 10 */ u8 mData[0x4];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 pad_15[0xbb];
-};
-
 struct Unkov004_022ac32cZ {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ struct Unkov004_022ac4e4 *mUnk_04;
-    /* 08 */ struct Unkov004_022ac4e4 *mUnk_08;
-    /* 0c */ struct Unkov004_022ac4e4 mUnk_0c;
+    /* 04 */ struct WCMApList *mUnk_04;
+    /* 08 */ struct WCMApList *mUnk_08;
+    /* 0c */ struct WCMApList mUnk_0c;
 };
 
 struct Unkov004_022ac32cY {
@@ -29,16 +18,16 @@ struct Unkov004_022ac32cY {
 
 #pragma push
 #pragma opt_strength_reduction off
-struct Unkov004_022ac4e4 *WcmAllocApList(void) {
+struct WCMApList *WcmAllocApList(void) {
     struct Unkov004_022ac32cY *v1;
     struct Unkov004_022ac32cZ *v2;
-    struct Unkov004_022ac4e4 *v3;
+    struct WCMApList *v3;
     u32 v4;
     u32 v5;
     u32 v6;
     u32 v7;
-    struct Unkov004_022ac4e4 *v8;
-    struct Unkov004_022ac4e4 *v9;
+    struct WCMApList *v8;
+    struct WCMApList *v9;
 
     v1 = (struct Unkov004_022ac32cY *) WCMi_GetSystemWork();
     v2 = v1->mUnk_2270;

@@ -14,7 +14,7 @@ void WCMi_CpsifSendNullPacket(void) {
     work = ((WCMWork * (*) ()) WCMi_GetSystemWork)();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting != 1) {
         if (WcmCpsifTryLockMutexInIRQ(&gWcmCpsifWork.mSendMutex) != 0) {
-            if (WM_SetDCFData((void (*)(WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid, work->mSendBuf,
+            if (WM_SetDCFData((void (*)(struct WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid, work->mSendBuf,
                               0) != 2) {
                 WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
             }
