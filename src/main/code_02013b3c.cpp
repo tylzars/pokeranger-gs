@@ -111,7 +111,7 @@ void UnkStruct_02013d90::func_02013b3c(s32 a1) {
             break;
         case 1:
             v6 = StepAngle(this, v3);
-            v9 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v6 >> 4].mUnk_00;
+            v9 = FX_SinCosTable_[(v6 >> 4) * 2];
             v10 = mUnk_14;
             mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
             if ((mUnk_00 & 0x80000000) != 0) {
@@ -152,7 +152,7 @@ void UnkStruct_02013d90::func_02013b3c(s32 a1) {
             v18 = StepAngle(this, v3);
             v21 = mUnk_18;
             s32 tV86 = mUnk_14;
-            v22 = 0x1000 - ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v18 >> 4].mUnk_00;
+            v22 = 0x1000 - FX_SinCosTable_[(v18 >> 4) * 2];
             v23 = tV86 - v21;
             mUnk_08 = v21 + (s32) (((s64) v22 * v23 + 0x800) >> 12);
             if ((mUnk_00 & 0x80000000) != 0) {
@@ -897,14 +897,10 @@ void CLargeBmpMapBase::func_020153b8(s32 a1, s32 a2, s32 a3) {
 }
 
 void CLargeBmpMapBase::func_020153d4(struct Unk020031ac *a1) {
-    struct R6Pair {
-        s32 x;
-        s32 y;
-    };
-    R6Pair rp = *(R6Pair *) a1;
-    rp.x -= ((u32) mUnk_50 >> 1 << 0xc);
-    rp.y -= ((u32) mUnk_52 >> 1 << 0xc);
-    func_02015418(rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    Unk020031ac rp = *a1;
+    rp.mUnk_00 -= ((u32) mUnk_50 >> 1 << 0xc);
+    rp.mUnk_04 -= ((u32) mUnk_52 >> 1 << 0xc);
+    func_02015418(rp.mUnk_00 >> 0xc, rp.mUnk_04 >> 0xc, rp.mUnk_04);
 }
 
 void CLargeBmpMapBase::func_02015418(s32 a1, s32 a2, s32 a3) {
@@ -976,10 +972,6 @@ void CLargeBmpMapLayerPlane::func_020155d8() {
     mUnk_6c = 0;
 }
 
-struct R6Pair_360 {
-    s32 x;
-    s32 y;
-};
 s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     MtxFx43 *v3;
@@ -987,29 +979,29 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     MtxFx43 *v5;
     MtxFx43 *v6;
     MtxFx43 *v7;
-    u8 spc[48];
+    MtxFx43 spc;
 
-    R6Pair_360 rp = *(R6Pair_360 *) &a2->mUnk_00;
-    rp.x -= 0x80000;
-    rp.y -= 0x60000;
-    MTX_Identity43_(mUnk_b8);
+    UnkS32x2 rp = *p2;
+    rp.mUnk_00 -= 0x80000;
+    rp.mUnk_04 -= 0x60000;
+    MTX_Identity43_(&mUnk_b8);
     if (a2->mUnk_10 != 0) {
-        MTX_RotZ43_(spc, a2->mUnk_08, a2->mUnk_0c);
-        v3 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((MtxFx43 *) v3, (MtxFx43 *) v3, 0x80000, 0x60000, 0);
-        v4 = (MtxFx43 *) mUnk_b8;
-        func_020714b8((const MtxFx43 *) spc, v4, v4);
-        v5 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((MtxFx43 *) v5, (MtxFx43 *) v5, -((rp.x >> 0xc) % mUnk_e8 + 0x80 << 0xc),
-                      -((rp.y >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
+        MTX_RotZ43_(&spc, a2->mUnk_08, a2->mUnk_0c);
+        v3 = &mUnk_b8;
+        func_02070fdc((struct Unk02070fdcZ *) v3, (struct Unk02070fdcZ *) v3, 0x80000, 0x60000, 0);
+        v4 = &mUnk_b8;
+        func_020714b8(&spc, v4, v4);
+        v5 = &mUnk_b8;
+        func_02070fdc((struct Unk02070fdcZ *) v5, (struct Unk02070fdcZ *) v5, -((rp.mUnk_00 >> 0xc) % mUnk_e8 + 0x80 << 0xc),
+                      -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
-        v6 = (MtxFx43 *) mUnk_b8;
-        func_02070fdc((MtxFx43 *) v6, (MtxFx43 *) v6, -((rp.x >> 0xc) % mUnk_e8 << 0xc),
-                      -((rp.y >> 0xc) % mUnk_ea << 0xc), a1 + 1);
+        v6 = &mUnk_b8;
+        func_02070fdc((struct Unk02070fdcZ *) v6, (struct Unk02070fdcZ *) v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc),
+                      -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
-    v7 = (MtxFx43 *) mUnk_b8;
+    v7 = &mUnk_b8;
     MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c(&mUnk_84, (s32) mUnk_b8);
+    func_02074b2c(&mUnk_84, (s32) &mUnk_b8);
     DC_StoreRange(mUnk_0c, mUnk_74);
     return 1;
 }
@@ -1062,8 +1054,8 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_84.mStart = sp5c.mStart;
     mUnk_84.mLength = sp5c.mLength;
     mUnk_84.mNeedsZeroParam = sp5c.mNeedsZeroParam;
-    MTX_Identity43_(mUnk_b8);
-    func_02074c3c(&sp5c, (const void *) mUnk_b8);
+    MTX_Identity43_(&mUnk_b8);
+    func_02074c3c(&sp5c, &mUnk_b8);
     AddCommandListColor(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);
     func_02074bd4(&sp5c, 3);

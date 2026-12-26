@@ -555,7 +555,7 @@ alias func_0200baa8 _ZN11Unk0200b91c13func_0200baa8Ev 0
 alias func_0200badc _ZN11Unk0200b91c13func_0200badcEv 0
 alias func_0200baf8 _ZN11Unk0200baf813func_0200baf8EP7UnkU8x4ii 0
 alias func_0200bb40 _ZN11Unk0200b91c13func_0200bb40Ev 0
-alias func_0200bb50 __arraydtor$5306 0
+alias func_0200bb50 __arraydtor$5318 0
 alias func_0200bbbc _Z13func_0200bbbcP8CTextureP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90P12CTextureBaseP12Unk0200bbbcYi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0

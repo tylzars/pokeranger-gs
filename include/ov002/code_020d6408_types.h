@@ -1,6 +1,7 @@
 #pragma once
 
 #include "unk_plain_types.h"
+#include "matrix_4x3_basic_2.h"
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
 #include "main/code_020596a0.h"
@@ -582,7 +583,7 @@ public:
     /* 98 */ struct CommandListWriter mUnk_98;
     /* ac */ u8 pad_ac[0x8];
     /* b4 */ s32 **mUnk_b4;
-    /* b8 */ u8 mUnk_b8[0x30];
+    /* b8 */ MtxFx43 mUnk_b8;
     /* e8 */ u16 mUnk_e8;
     /* ea */ u16 mUnk_ea;
     /* ec */ u16 mUnk_ec;
