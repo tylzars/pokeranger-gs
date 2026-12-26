@@ -64,71 +64,6 @@ struct Unkov003_020e7e10Y {
     /* 6c */ u8 mUnk_6c;
 };
 
-void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v7;
-
-    v1 = a0->mUnk_3e;
-    switch (v1) {
-        case 0:
-            for (v2 = 0; v2 < 5; v2++) {
-                v3 = a0->mUnk_48[v2].mUnk_04;
-                switch (v3) {
-                    case 0:
-                        v4 = a0->mUnk_3d;
-                        if (v4 / 0xe >= v2) {
-                            a0->mUnk_48[v2].mUnk_04 = 1;
-                        }
-                        break;
-                    case 1:
-                        a0->mUnk_48[v2].mUnk_00 -= 0x11e;
-                        if (a0->mUnk_48[v2].mUnk_00 < 0x199) {
-                            a0->mUnk_48[v2].mUnk_04 = 2;
-                        }
-                        break;
-                }
-            }
-            if (a0->mUnk_6c == 2) {
-                a0->mUnk_48[0].mUnk_04 = 1;
-                a0->mUnk_48[0].mUnk_00 = 0xcc;
-                a0->mUnk_3e = 1;
-                a0->mUnk_3f = 0;
-                a0->mUnk_3d = 0;
-            } else {
-                a0->mUnk_3d = a0->mUnk_3d + 1;
-            }
-            break;
-        case 1:
-            a0->mUnk_48[0].mUnk_00 = a0->mUnk_48[0].mUnk_00 + 0x199;
-            a0->mUnk_42 = a0->mUnk_42 + 0x800;
-            a0->mUnk_3d += 1;
-            if ((a0->mUnk_3d & 0xff & 1) == 0 && (u32) (v7 = a0->mUnk_3f) < 0x1c) {
-                a0->mUnk_3f = v7 + 1;
-            }
-            break;
-    }
-    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
-}
-
-s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct UnkS32x2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = mUnk_42 >> 4;
-    G3_RestoreMtx(0);
-    v2 = mUnk_10;
-    v3 = FX_SinCosTable_[v1 << 1];
-    v4 = FX_SinCosTable_[(v1 << 1) + 1];
-    G3_Translate(mUnk_0c >> 0xc, v2 >> 0xc, a1 + 1);
-    G3_RotZ(v3, v4);
-    return 4;
-}
-
 static inline void func_ov003_020e8028_inline(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | (u16) y << 0x10;
 }
@@ -205,10 +140,6 @@ s32 CCaptureDeltaLine::func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2) {
     return v3;
 }
 
-static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
-    reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
-}
-
 void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
     s32 v1;
     struct UnkS32x4 v2;
@@ -276,6 +207,75 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
         mUnk_48[v1].mUnk_00 = 0x1000;
         mUnk_48[v1].mUnk_04 = 0;
     }
+}
+
+void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v7;
+
+    v1 = a0->mUnk_3e;
+    switch (v1) {
+        case 0:
+            for (v2 = 0; v2 < 5; v2++) {
+                v3 = a0->mUnk_48[v2].mUnk_04;
+                switch (v3) {
+                    case 0:
+                        v4 = a0->mUnk_3d;
+                        if (v4 / 0xe >= v2) {
+                            a0->mUnk_48[v2].mUnk_04 = 1;
+                        }
+                        break;
+                    case 1:
+                        a0->mUnk_48[v2].mUnk_00 -= 0x11e;
+                        if (a0->mUnk_48[v2].mUnk_00 < 0x199) {
+                            a0->mUnk_48[v2].mUnk_04 = 2;
+                        }
+                        break;
+                }
+            }
+            if (a0->mUnk_6c == 2) {
+                a0->mUnk_48[0].mUnk_04 = 1;
+                a0->mUnk_48[0].mUnk_00 = 0xcc;
+                a0->mUnk_3e = 1;
+                a0->mUnk_3f = 0;
+                a0->mUnk_3d = 0;
+            } else {
+                a0->mUnk_3d = a0->mUnk_3d + 1;
+            }
+            break;
+        case 1:
+            a0->mUnk_48[0].mUnk_00 = a0->mUnk_48[0].mUnk_00 + 0x199;
+            a0->mUnk_42 = a0->mUnk_42 + 0x800;
+            a0->mUnk_3d += 1;
+            if ((a0->mUnk_3d & 0xff & 1) == 0 && (u32) (v7 = a0->mUnk_3f) < 0x1c) {
+                a0->mUnk_3f = v7 + 1;
+            }
+            break;
+    }
+    data_020ab4a0.func_0200ce9c((CDrawable *) a0);
+}
+
+static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
+    reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
+}
+
+s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    v1 = mUnk_42 >> 4;
+    G3_RestoreMtx(0);
+    v2 = mUnk_10;
+    v3 = FX_SinCosTable_[v1 << 1];
+    v4 = FX_SinCosTable_[(v1 << 1) + 1];
+    G3_Translate(mUnk_0c >> 0xc, v2 >> 0xc, a1 + 1);
+    G3_RotZ(v3, v4);
+    return 4;
 }
 
 void CCaptureDeltaPolygon::func_v3(IDrawableListener *a1) {
