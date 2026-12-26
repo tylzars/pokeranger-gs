@@ -272,5 +272,3 @@ s32 func_ov004_0229db50(void) {
     }
     return v1;
 }
-
-s32 data_ov004_022f2c98;

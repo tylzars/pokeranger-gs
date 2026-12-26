@@ -12,8 +12,6 @@
 #include "string.h"
 #include "code_02076f0c.h"
 
-u32 CPSMyIp;
-
 char data_ov004_022b049c[] = "\r\n\r\n";
 char *func_02090b3c(const char *a0, const char *a1);
 void *func_0208e290(void *dst, const void *src, u32 count);

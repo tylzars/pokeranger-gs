@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-extern u8 *(*data_ov004_022f2c90)(u32 size);
-
-extern void (*data_ov004_022f2cbc)(void *block);
+#include "tcp_ip_stack.h"
 
 #ifdef __cplusplus
 extern "C" {

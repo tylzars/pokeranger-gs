@@ -1,4 +1,5 @@
 #include "code_022a6ef0.h"
+#include "tcp_ip_stack.h"
 #include "code_02079d64.h"
 #include "code_022a6e84.h"
 #include "code_022a746c.h"
@@ -9,7 +10,6 @@
 u8 gRandomByteStateMixed;
 
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
-extern struct Unk022a6ef0 data_ov004_022f2ce4;
 u8 *func_ov004_022a3798(u32 *length, CPSSoc *socket);
 void func_ov004_022a60f4(struct HttpsState *a0, u8 *a1);
 void func_ov004_022a3878(u32 length, CPSSoc *socket);
@@ -184,7 +184,7 @@ void func_ov004_022a733c(u8 *a0, s32 a1) {
     u32 v14;
 
     if (gRandomByteStateMixed == 0) {
-        b0 = func_ov004_022a733c_inline(&data_ov004_022f2ce4, 0);
+        b0 = MATH_Rand32(&data_ov004_022f2ce4, 0);
         MixBytesIntoRandomState(&b0, 4);
     }
     v5 = 0x14;

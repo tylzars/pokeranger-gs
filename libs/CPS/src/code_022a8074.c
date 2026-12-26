@@ -1,3 +1,4 @@
+#include "tcp_ip_stack.h"
 #include "types.h"
 #include "code_022a6ef0.h"
 #include "processor_interrupt_flags_and_halt.h"

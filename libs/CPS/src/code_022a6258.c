@@ -1,3 +1,4 @@
+#include "tcp_ip_stack.h"
 #include "types.h"
 #include "code_022a6ef0.h"
 #include "code_022a9f14.h"
@@ -6,8 +7,6 @@
 #include "code_022a9448.h"
 #include "code_022a9720.h"
 #include "code_022a6258.h"
-
-u8 *(*data_ov004_022f2c90)(u32 size);
 
 struct Unkov004_022a6258 {
     /* 00 */ s32 mUnk_00;

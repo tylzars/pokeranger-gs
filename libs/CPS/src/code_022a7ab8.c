@@ -1,3 +1,4 @@
+#include "code_022a5054.h"
 #include "code_022a7ab8.h"
 #include "code_022a7a88.h"
 #include "code_022a8624.h"
@@ -33,7 +34,7 @@ s32 func_ov004_022a7ab8(CPSSoc *a0) {
         func_ov004_022a77c8(a0);
         func_ov004_022a6534(v1);
         if (v1->mReusedEntry != 0) {
-            func_ov004_022a5188(v1, a0->mRemoteIp, a0->mRemotePort);
+            func_ov004_022a5188((HttpsState *) v1, a0->mRemoteIp, a0->mRemotePort);
         }
         func_ov004_022a6594(v1);
         func_ov004_022a74dc((struct Unkov004_022a74dc *) a0);

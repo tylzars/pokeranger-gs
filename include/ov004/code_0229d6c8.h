@@ -18,8 +18,6 @@ struct Unkov004_0229d89c {
 
 extern struct SOCLConfig *SOCLiConfigPtr;
 extern SOCLSocketParam data_ov004_022b3028;
-extern s32 data_ov004_022f2c98;
-extern s32 data_ov004_022f2ca8;
 
 void func_ov004_0229d6c8(void);
 void func_ov004_0229d6f4(OSMessageQueue *a0);

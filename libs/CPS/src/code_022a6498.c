@@ -1,3 +1,4 @@
+#include "code_022a5054.h"
 #include "code_022a6498.h"
 #include "code_02079d64.h"
 #include "code_022a8624.h"
@@ -97,7 +98,7 @@ void func_ov004_022a6594(HttpsState *a0) {
 void func_ov004_022a6760(HttpsState *a0, u8 *a1) {
     func_ov004_022a6258((u8 *) a0->mMasterSecret, (u8 *) a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
     func_ov004_022a6534(a0);
-    func_ov004_022a5188(a0, 0, 0);
+    func_ov004_022a5188((HttpsState *) a0, 0, 0);
     func_ov004_022a6594(a0);
     a0->mSetupState = 5;
 }

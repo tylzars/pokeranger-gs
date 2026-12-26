@@ -1,3 +1,4 @@
+#include "code_022a5054.h"
 #include "types.h"
 #include "code_022a6ef0.h"
 #include "code_02079d64.h"
@@ -206,7 +207,7 @@ void func_ov004_022a7634(CPSSoc *a0) {
     v1->mOfferBlock[3] = v5;
     func_ov004_022a733c(&v1->mOfferBlock[4], 0x1c);
     MI_CpuCopy8(v1->mOfferBlock, v3 + 2, sizeof(v1->mOfferBlock));
-    func_ov004_022a50e8((struct Unkov004_022a50e8_2 *) v1, a0->mRemoteIp, a0->mRemotePort);
+    func_ov004_022a50e8((HttpsState *) v1, a0->mRemoteIp, a0->mRemotePort);
     if (v1->mReusedEntry != 0) {
         v3[0x22] = 0x20;
         MI_CpuCopy8(v1->mDerivedBytes, v3 + 0x23, 0x20);

@@ -1,3 +1,4 @@
+#include "code_022a5054.h"
 #include "code_022a5d60.h"
 #include "code_022a5554.h"
 #include "code_02079d64.h"
@@ -92,7 +93,7 @@ void func_ov004_022a5f84(HttpsState *a0, u8 *a1) {
         a0->mUnk_031 = 1;
     } else {
         if (v2 != 0) {
-            func_ov004_022a5274(a0);
+            func_ov004_022a5274((HttpsState *) a0);
         }
         if (v1 == 0) {
             a0->mReusedEntry = 0;

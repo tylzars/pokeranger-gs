@@ -1,3 +1,4 @@
+#include "code_022a5054.h"
 #include "code_022a61bc.h"
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
@@ -17,7 +18,7 @@ void func_ov004_022a61bc(HttpsState *a0, u8 *a1) {
             a0->mReusedEntry = 0;
         } else {
             MI_CpuCopy8(a1, a0->mDerivedBytes, 0x20);
-            func_ov004_022a5054((struct Unkov004_022a6e84_2 *) a0);
+            func_ov004_022a5054((HttpsState *) a0);
         }
         a1 += n;
         v = func_ov004_022a6084(a1 + 2, ((a1[0] << 8) + a1[1]) / 2, 2);
