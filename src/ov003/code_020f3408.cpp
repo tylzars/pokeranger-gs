@@ -603,7 +603,7 @@ void CCapturePokemonManage::func_ov003_020f3ff8() {
     v2 = &b0;
     do {
         if ((v1->mUnk_241 & 2) != 0) {
-            v1->func_ov003_020f7904();
+            ((CCapturePokemon *) v1)->func_ov003_020f7904();
         }
         v1 = (Unkov003_020f3ef4Z *) (void *) func_02012f54(v2);
     } while (v1);
