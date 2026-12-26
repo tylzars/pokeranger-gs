@@ -111,7 +111,7 @@ void func_ov028_020d2e74(Unkov028_020d2e74 *a0, s32 a1, Vec3 *a2) {
     a0->mUnk_5c = 0;
     a0->mUnk_60 = 0;
     a0->mUnk_54 = 0xa646e;
-    func_ov028_020d2fd4((Unkov028_020d2fd4X_2 *) a0);
+    a0->func_ov028_020d2fd4();
 }
 
 void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
@@ -153,31 +153,8 @@ void func_ov028_020d2f10(Unkov028_020d2e74 *a0, s32 a1) {
             }
         }
     }
-    func_ov028_020d2fd4((Unkov028_020d2fd4X_2 *) a0);
+    a0->func_ov028_020d2fd4();
 }
-
-struct Unkov028_020d2fd4Y_2;
-
-struct Unkov028_020d2fd4X_2 {
-    /* 000 */ s32 pad_00[9];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 pad_30[3];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ u8 mUnk_48[0xc];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 pad_64[16];
-    /* 0a4 */ u8 mUnk_a4[0x30];
-    /* 0d4 */ u8 mUnk_d4[0x30];
-    /* 104 */ struct Unkov028_020d2fd4Y_2 *mUnk_104;
-    /* 108 */ u8 mUnk_108[0x4];
-};
 
 static inline s16 func_020d2fd4_sin(u16 angle) {
     return FX_SinCosTable_[(angle >> 4) * 2];
@@ -187,29 +164,29 @@ static inline s16 func_020d2fd4_cos(u16 angle) {
     return FX_SinCosTable_[(angle >> 4) * 2 + 1];
 }
 
-void func_ov028_020d2fd4(Unkov028_020d2fd4X_2 *a0) {
-    Vec3 center = *(Vec3 *) a0->mUnk_104;
-    u16 yaw = a0->mUnk_58;
-    u16 turn = a0->mUnk_5c;
-    u16 roll = a0->mUnk_60;
-    a0->mUnk_24 = FX_Mul(func_020d2fd4_cos(yaw), a0->mUnk_54);
-    a0->mUnk_28 = FX_Mul(func_020d2fd4_sin(yaw), a0->mUnk_54);
+void Unkov028_020d2e74::func_ov028_020d2fd4() {
+    Vec3 center = *mUnk_104;
+    u16 yaw = mUnk_58;
+    u16 turn = mUnk_5c;
+    u16 roll = mUnk_60;
+    mUnk_24.x = FX_Mul(func_020d2fd4_cos(yaw), mUnk_54);
+    mUnk_24.y = FX_Mul(func_020d2fd4_sin(yaw), mUnk_54);
     s32 sinTurn = func_020d2fd4_sin(turn);
-    a0->mUnk_2c = FX_Mul(func_020d2fd4_cos(yaw), a0->mUnk_54);
-    a0->mUnk_24 = center.x + FX_Mul(a0->mUnk_24, sinTurn);
-    a0->mUnk_28 += center.y;
+    mUnk_24.z = FX_Mul(func_020d2fd4_cos(yaw), mUnk_54);
+    mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinTurn);
+    mUnk_24.y += center.y;
     s32 sinRoll = func_020d2fd4_sin(roll);
     s32 cosTurn = func_020d2fd4_cos(turn);
     s32 cosRoll = func_020d2fd4_cos(roll);
-    a0->mUnk_2c = center.z + FX_Mul(a0->mUnk_2c, cosTurn);
-    a0->mUnk_3c = FX_Mul(sinRoll, cosTurn);
-    a0->mUnk_40 = cosRoll;
-    a0->mUnk_44 = -FX_Mul(sinRoll, sinTurn);
-    func_0207182c((Unk0207182cZ *) &a0->mUnk_24, (void *) &a0->mUnk_3c, (Unk0207182cY *) a0->mUnk_104,
-                  (Unk0207182cX *) a0->mUnk_a4);
-    func_0207112c((const MtxFx43 *) a0->mUnk_a4, (MtxFx43 *) a0->mUnk_d4);
-    VEC_Subtract((const Vec3 *) a0->mUnk_104, (const Vec3 *) &a0->mUnk_24, (Vec3 *) a0->mUnk_48);
-    VEC_Normalize((const Vec3 *) a0->mUnk_48, (Vec3 *) a0->mUnk_108);
+    mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosTurn);
+    mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
+    mUnk_3c.y = cosRoll;
+    mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
+    func_0207182c((Unk0207182cZ *) &mUnk_24, (void *) &mUnk_3c, (Unk0207182cY *) mUnk_104,
+                  (Unk0207182cX *) &mUnk_a4);
+    func_0207112c((const MtxFx43 *) &mUnk_a4, (MtxFx43 *) mUnk_d4);
+    VEC_Subtract(mUnk_104, (const Vec3 *) &mUnk_24, &mUnk_48);
+    VEC_Normalize(&mUnk_48, (Vec3 *) mUnk_108);
 }
 
 void func_ov028_020d31b0(s32 a0) {

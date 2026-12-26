@@ -173,13 +173,15 @@ public:
 };
 
 struct Unkov028_020d2e74 {
+    void func_ov028_020d2fd4();
+
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 pad_0c[0x10];
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 mUnk_24[0xc];
+    /* 024 */ struct Vec3 mUnk_24;
     /* 030 */ struct Vec3 mUnk_30;
     /* 03c */ struct Vec3 mUnk_3c;
     /* 048 */ struct Vec3 mUnk_48;
