@@ -4902,12 +4902,12 @@ data_0209c358 kind:data(any) addr:0x0209c358
 data_0209c370 kind:data(any) addr:0x0209c370
 data_0209c38c kind:data(any) addr:0x0209c38c
 data_0209c3a4 kind:data(any) addr:0x0209c3a4 local
-data_0209c3ac kind:data(any) addr:0x0209c3ac
-data_0209c3d4 kind:data(any) addr:0x0209c3d4
-data_0209c3fc kind:data(any) addr:0x0209c3fc
-data_0209c424 kind:data(any) addr:0x0209c424
-data_0209c44c kind:data(any) addr:0x0209c44c
-data_0209c474 kind:data(any) addr:0x0209c474
+@4540 kind:data(any) addr:0x0209c3ac local
+@4460 kind:data(any) addr:0x0209c3d4 local
+@4462 kind:data(any) addr:0x0209c3fc local
+@4499 kind:data(any) addr:0x0209c424 local
+@4501 kind:data(any) addr:0x0209c44c local
+@4538 kind:data(any) addr:0x0209c474 local
 data_0209c49c kind:data(any) addr:0x0209c49c
 @5867 kind:data(any) addr:0x0209c4e4 local
 data_0209c50c kind:data(any) addr:0x0209c50c
@@ -5567,9 +5567,9 @@ _ZTV19CCommuFieldUpperMap kind:data(any) addr:0x020a7e84
 @3901 kind:data(byte[11]) addr:0x020a7efc local
 _ZTI10CActorIcon kind:data(any) addr:0x020a7f08 weak
 _ZTV10CActorIcon kind:data(any) addr:0x020a7f10
-_ZTS10CActorIcon kind:data(any) addr:0x020a7f1c weak
+_ZTS10CActorIcon kind:data(byte[13]) addr:0x020a7f1c weak
 _ZTI12CActorEffect kind:data(any) addr:0x020a7f2c weak
-_ZTS12CActorEffect kind:data(any) addr:0x020a7f38 weak
+_ZTS12CActorEffect kind:data(byte[15]) addr:0x020a7f38 weak
 _ZTV12CActorEffect kind:data(any) addr:0x020a7f48
 _ZTI18CActorEffectBullet kind:data(any) addr:0x020a7fc0
 _ZTS18CActorEffectBullet kind:data(byte[21]) addr:0x020a7fcc

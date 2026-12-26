@@ -777,15 +777,3 @@ void CActorIcon::func_020506b4(s32 a1) {
 }
 
 s32 func_02050b60(...);
-
-CActorEffect::CActorEffect() {
-    mUnk_1e8 = 0;
-    for (s32 i = 0; i < 3; i++) {
-        mUnk_260[i] = 0;
-    }
-    func_02050b60();
-}
-
-CActorEffect::~CActorEffect() {
-    func_02050b9c();
-}

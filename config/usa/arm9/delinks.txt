@@ -803,8 +803,14 @@ src/main/code_0204efc4.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0204effc.cpp:
-    .text       start:0x0204effc end:0x02050b60
-    .data       start:0x020a7f08 end:0x020a7fc0
+    .text       start:0x0204effc end:0x020507c0
+    .rodata     start:0x0209c3ac end:0x0209c49c
+    .data       start:0x020a7f08 end:0x020a7f2c
+
+// provisional: file name and boundaries
+src/main/code_020507c0.cpp:
+    .text       start:0x020507c0 end:0x02050b60
+    .data       start:0x020a7f2c end:0x020a7fc0
 
 // provisional: file name and boundaries
 src/main/code_02050b60.cpp:
