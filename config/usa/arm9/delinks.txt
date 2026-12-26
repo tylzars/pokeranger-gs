@@ -557,9 +557,14 @@ src/main/code_0203dee0.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203e6e4.cpp:
-    .text       start:0x0203e6e4 end:0x0203f1e8
-    .data       start:0x020a4750 end:0x020a478c
+    .text       start:0x0203e6e4 end:0x0203eac0
+    .data       start:0x020a4750 end:0x020a4754
     .bss        start:0x020b6d10 end:0x020b6d14
+
+// provisional: file name and boundaries
+src/main/code_0203eac0.cpp:
+    .text       start:0x0203eac0 end:0x0203f1e8
+    .data       start:0x020a4754 end:0x020a478c
 
 // provisional: file name and boundaries
 src/main/code_0203f1e8.cpp:
