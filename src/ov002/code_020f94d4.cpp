@@ -197,7 +197,7 @@ void CFieldPokemon::func_v4() {
 }
 
 void CFieldPokemon::func_v2(s32 a1) {
-    CFieldCompanionState *v1 __attribute__((aligned(4)));
+    CFieldPokemonState *v1 __attribute__((aligned(4)));
     struct Unk0205f25c *v2;
     s32 v4;
     CFieldContext *v5;
@@ -291,43 +291,29 @@ s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
 }
 
 s32 CFieldPokemon::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    struct Unk01ff8050B **v1;
-
-    v1 = (struct Unk01ff8050B **) mUnk_804;
-    if (v1) {
-        (*v1)->mUnk_0c(v1, a1, this);
+    if (mUnk_804) {
+        mUnk_804->func_v3(a1, this);
     }
     return 1;
 }
 
 s32 CFieldPokemon::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
-    struct Unk01ff8050B **v1;
-
-    v1 = (struct Unk01ff8050B **) mUnk_804;
-    if (v1) {
-        (*v1)->mUnk_10(v1, a1, this);
+    if (mUnk_804) {
+        mUnk_804->func_v4(a1, this);
     }
     return 0;
 }
 
 void CFieldPokemon::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
-    struct Unk01ff8050B **v1;
-
-    v1 = (struct Unk01ff8050B **) mUnk_804;
-    if (!v1) {
-        return;
+    if (mUnk_804) {
+        mUnk_804->func_v5(a1, this);
     }
-    (*v1)->mUnk_14(v1, a1, this);
 }
 
 void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
-    struct Unk01ff8050B **v1;
-
-    v1 = (struct Unk01ff8050B **) mUnk_804;
-    if (!v1) {
-        return;
+    if (mUnk_804) {
+        mUnk_804->func_v6(a1, a2);
     }
-    (*v1)->mUnk_18(v1, a1, a2);
 }
 
 extern class Unkov002_020e8ef8 data_ov002_02129248;
@@ -346,7 +332,7 @@ void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk0
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
     a0->func_v37(&sp0, 0x10000);
-    data_ov002_02129248.func_ov002_020e8f80((struct Unk020bd31c *) this);
+    data_ov002_02129248.func_ov002_020e8f80(this);
 }
 
 void CFieldPokemon::func_v37(struct Unk020031ac *a1, s32 a2) {
@@ -365,7 +351,7 @@ void CFieldPokemon::func_v35(s32 a1) {
 
 s32 CFieldPokemon::func_ov002_020f9f84() {
     CFieldPokemon *a0 = this;
-    CFieldCompanionState *v1;
+    CFieldPokemonState *v1;
 
     if (a0->mUnk_85e != 0) {
         a0->mUnk_85e = 0;
@@ -383,7 +369,7 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
 
 s32 CFieldPokemon::func_ov002_020f9ff8() {
     s32 v1;
-    CFieldCompanionState *v2;
+    CFieldPokemonState *v2;
 
     v1 = mUnk_85e;
     if (v1 != 0) {

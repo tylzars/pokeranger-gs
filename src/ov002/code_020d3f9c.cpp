@@ -2234,7 +2234,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             p->mUnk_860_3 = 1;
             p->mUnk_824.mUnk_0c = 0x3000;
             func_ov002_020d8cf8_inline2(p, a, c);
-            CFieldCompanionState *q = mUnk_12c->mUnk_804;
+            CFieldCompanionState *q = (CFieldCompanionState *) mUnk_12c->mUnk_804;
             ((CFieldPartnerPokemonState *) q)
                 ->func_ov002_020d8cf8_inline((c->mUnk_4c / 2 + 1) << 12, (c->mUnk_4d / 2 + 1) << 12);
             q->func_ov002_020d8cf8_inline2(-((c->mUnk_4c / 2 + 10) << 12), -((c->mUnk_4d / 2 + 5) << 12));

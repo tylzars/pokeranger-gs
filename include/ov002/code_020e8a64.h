@@ -61,8 +61,8 @@ public:
     virtual void func_v0();
     virtual void func_v1(s32 a1, class CFieldPokemon *a2);
     virtual void func_v3(class CFieldContext *a1, class CFieldPokemon *a2);
-    virtual void func_v4(s32 a1, s32 a2);
-    virtual void func_v5(s32 a1, s32 a2);
+    virtual void func_v4(class CFieldContext *a1, class CFieldPokemon *a2);
+    virtual void func_v5(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void func_v7(s32 a1, class CFieldPokemon *a2);
     virtual void func_v8();
 
@@ -74,7 +74,7 @@ public:
 
 struct Unkov002_020e8ef8 {
     Unkov002_020e8ef8();
-    void func_ov002_020e8f80(struct Unk020bd31c *a1);
+    void func_ov002_020e8f80(class CFieldPokemon *a1);
     CFieldEnemyPokemonState *func_ov002_020e8fa8();
     /* 000 */ s32 mUnk_00;
     /* 004 */ CFieldEnemyPokemonState mUnk_04[0x20];

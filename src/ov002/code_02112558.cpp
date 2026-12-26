@@ -65,6 +65,6 @@ void CCommuFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a
     a1->mUnk_1f1c = 0;
 }
 
-void CCommuFieldPartnerPokemonState::func_v4(s32 a1, s32 a2) {}
+void CCommuFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {}
 
-void CCommuFieldPartnerPokemonState::func_v5(s32 a1, s32 a2) {}
+void CCommuFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {}

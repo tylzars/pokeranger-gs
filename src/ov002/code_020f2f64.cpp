@@ -154,32 +154,19 @@ s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
     return 0;
 }
 
-struct Unkov002_020f331cY {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2e];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[11];
-    /* 68 */ u16 mUnk_68;
-    /* 6a */ u8 pad_6a[0x12];
-};
-
 void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
     Unk020031ac *v1;
     s32 v2;
-    struct Unkov002_020f331cY sp0;
 
-    ((UnkStruct_02023088B *) &sp0)->func_02023088();
+    UnkStruct_02023088 sp0;
     v1 = func_v11();
-    sp0.mUnk_34 = v1->mUnk_00;
+    sp0.mUnk_34.mUnk_00 = v1->mUnk_00;
     v2 = v1->mUnk_04;
     sp0.mUnk_02 = a1;
     sp0.mUnk_04 = a2;
-    sp0.mUnk_38 = v2;
+    sp0.mUnk_34.mUnk_04 = v2;
     sp0.mUnk_68 = mUnk_868;
-    data_020b6468.func_02023a98((UnkStruct_02023088 *) &sp0);
+    data_020b6468.func_02023a98(&sp0);
 }
 
 s32 CFieldTargetObjectElectricFloor::func_v35(s32 a1) {

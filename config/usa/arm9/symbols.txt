@@ -5676,13 +5676,13 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$5755 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$5732 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@6074 kind:data(byte[18]) addr:0x020a92f0 local
-@6256 kind:data(any) addr:0x020a9304 local
-@6257 kind:data(byte[18]) addr:0x020a9308 local
-@6258 kind:data(byte[7]) addr:0x020a931c local
+@6051 kind:data(byte[18]) addr:0x020a92f0 local
+@6231 kind:data(any) addr:0x020a9304 local
+@6232 kind:data(byte[18]) addr:0x020a9308 local
+@6233 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344

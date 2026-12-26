@@ -178,25 +178,12 @@ s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
     return 0;
 }
 
-struct Unkov002_020f40bcY {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x4];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[10];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[16];
-};
-
 void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     s32 v1;
     Unk020031ac *v2;
     s32 v3;
-    struct Unkov002_020f40bcY sp0;
 
-    ((UnkStruct_02023088B *) &sp0)->func_02023088();
+    UnkStruct_02023088 sp0;
     v1 = mUnk_868;
     switch (v1) {
         case 0:
@@ -213,12 +200,12 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
             break;
     }
     v2 = func_v11();
-    sp0.mUnk_34 = v2->mUnk_00;
+    sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
     v3 = v2->mUnk_04;
     sp0.mUnk_04 = a1;
-    sp0.mUnk_38 = v3;
+    sp0.mUnk_34.mUnk_04 = v3;
     sp0.mUnk_0a = mUnk_92c;
-    data_020b6468.func_02023a98((UnkStruct_02023088 *) &sp0);
+    data_020b6468.func_02023a98(&sp0);
 }
 
 s32 CFieldTargetObjectSpout::func_v35(s32 a1) {

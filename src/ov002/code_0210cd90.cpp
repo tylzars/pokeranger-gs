@@ -1023,7 +1023,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
     f->mUnk_85c = a2;
 
-    CFieldCompanionState *w = f->mUnk_804;
+    CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
 
     ((CFieldPartnerPokemonState *) w)
         ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);

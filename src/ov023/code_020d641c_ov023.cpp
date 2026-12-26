@@ -475,29 +475,19 @@ void CWaterPlayer::func_ov023_020d7254() {
     mUnk_918.func_ov023_020d7898();
 }
 
-struct Unkov023_020d7280Y {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 pad_04[12];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[16];
-};
-
 void CWaterPlayer::func_ov023_020d7280() {
     CWaterGauge *v1;
     struct Unk020031ac *v2 __attribute__((aligned(4)));
-    struct Unkov023_020d7280Y sp0;
 
     v1 = &mUnk_918;
     v1->mUnk_0c |= 1;
     mUnk_1d8 |= 0x400000;
-    ((UnkStruct_02023088B *) &sp0)->func_02023088();
+    UnkStruct_02023088 sp0;
     sp0.mUnk_02 = 0x1e;
     v2 = (func_v11());
-    sp0.mUnk_34 = v2->mUnk_00;
-    sp0.mUnk_38 = v2->mUnk_04;
-    mUnk_950 = data_020b6468.func_020237f0((UnkStruct_02023088 *) &sp0);
+    sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
+    sp0.mUnk_34.mUnk_04 = v2->mUnk_04;
+    mUnk_950 = data_020b6468.func_020237f0(&sp0);
 }
 
 void CWaterPlayer::func_ov023_020d72f4() {

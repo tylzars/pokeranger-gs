@@ -470,7 +470,7 @@ public:
     /* 07f8 */ s32 mUnk_7f8;
     /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
-    /* 0804 */ CFieldCompanionState *mUnk_804;
+    /* 0804 */ class CFieldPokemonState *mUnk_804;
     /* 0808 */ s32 mUnk_808;
     /* 080c */ s32 mUnk_80c;
     /* 0810 */ s32 mUnk_810;

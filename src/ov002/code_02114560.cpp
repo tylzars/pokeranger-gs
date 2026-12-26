@@ -557,7 +557,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     mUnk_57b4 |= 1 << a1;
     mUnk_57b5 &= ~(1 << a1);
 
-    CFieldCompanionState *w = f->mUnk_804;
+    CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
 
     ((CFieldPartnerPokemonState *) w)
         ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
