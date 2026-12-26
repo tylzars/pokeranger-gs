@@ -154,7 +154,7 @@ void CFieldScene::LoadResource() {
     char f[32];
     e->func_0205c588(f);
     BOOL g = FALSE;
-    Unk020bd32cA *u = e->func_0205c3a4_inline();
+    Unk020bd320A *u = e->func_0205c3a4_inline();
     BOOL h = u->mUnk_00_2;
     if (u->func_ov002_020d1cec_inline4() == 0 && !e->mUnk_08_3) {
         if (c->mUnk_05 == 1 || (u->mUnk_2e == 2 && u->mUnk_00_7)) {

@@ -64,9 +64,9 @@ void CDownloadMissionEndScene::LoadResource() {
     }
     v2->func_0205e93c();
     mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
-    mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[0];
-    mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];
-    mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[2];
+    mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc;
+    mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cd;
+    mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18ce;
     mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020b4da4.Init(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);

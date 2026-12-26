@@ -66,7 +66,7 @@ void CEnvEffectGimickStorm::func_v7(void *a1) {
     struct Unk020270cc *p1 = (struct Unk020270cc *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk02030ad0 *v4;
-    struct Unk020292c4B *v5;
+    CTexture *v5;
     struct Unk02030ad0 *v6;
 
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
@@ -413,7 +413,7 @@ void CEnvEffMassPrimBase::func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_268[a1] = mUnk_24a[a1] << 0xc;
 }
 
-void CEnvEffMassPrimBase::func_02032f8c(s32 a1, struct Unk020292c4B *a2, struct Unk020031ac *a3) {
+void CEnvEffMassPrimBase::func_02032f8c(s32 a1, CTexture *a2, struct Unk020031ac *a3) {
     if (a2) {
         mUnk_1a0[a1] = a2;
         mUnk_1b4[a1] = a3;

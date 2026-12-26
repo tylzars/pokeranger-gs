@@ -1003,7 +1003,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 145:
         case 146:
         case 147:
-            ((Unk020bd32cA *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04))->mUnk_32 = a - 97;
+            ((Unk020bd320A *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04))->mUnk_32 = a - 97;
             func_v27(53);
             return;
         case 148:

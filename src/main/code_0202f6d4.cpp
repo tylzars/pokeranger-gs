@@ -96,7 +96,7 @@ void CEnvEfParamPrim::func_v6() {
 void CEnvEfParamPrim::func_v7(void *a1) {
     struct Unk020270cc *b1 = (struct Unk020270cc *) a1;
     Unk02030ad0 *v1 __attribute__((aligned(4)));
-    Unk020292c4B *v2;
+    CTexture *v2;
     struct Unk02029298B *v3;
     Unk020293ecB *v4;
 

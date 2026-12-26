@@ -133,8 +133,8 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
     a1->func_ov002_020da5d4();
 }
 
-static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {
-    return (Unk020bd32cA *) ((s32 *) a->mUnk_00 + a->mUnk_04);
+static inline Unk020bd320A *func_ov002_020e18b4_inline(Unk020bd32c *a) {
+    return (Unk020bd320A *) ((s32 *) a->mUnk_00 + a->mUnk_04);
 }
 
 static inline u8 func_ov002_020e18b4_inline2(Unk020bd32c *a) {

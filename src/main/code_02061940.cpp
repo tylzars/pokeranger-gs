@@ -77,8 +77,8 @@ s32 CCaptureToFieldScene::func_v2() {
         Set48(w->mUnk_28.mUnk_0b);
         if (w->mUnk_00 == 1) {
             for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
-                struct Unkov003_02106bbc_112 *v6 =
-                    (struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
+                Unk0205f25c *v6 =
+                    (Unk0205f25c *) data_020bd37c.func_0205f25c(func_02061940_inline2(g, v4)->mUnk_04);
                 s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;

@@ -13,7 +13,7 @@ struct Unk02026a44;
 struct Unk02026a44B;
 class UnkStruct_020287f4;
 struct Unk02029298B;
-struct Unk020292c4B;
+class CTexture;
 struct Unk02029a60;
 struct Unk02030ad0B;
 struct Unk02033348B;
@@ -80,7 +80,7 @@ struct Unk0203d030C {
 
 // The block of CEnvEffectPrimTri and CEnvEffectMorpthPrimTri.
 struct Unk02033348B {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 00 */ CTexture *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ struct Unk02033348D *mUnk_08;
     /* 0c */ s32 mUnk_0c;

@@ -16,7 +16,7 @@ class UnkStruct_020287f4;
 struct Unk02029298B;
 struct Unk02023f64;
 struct Unk020292c4;
-struct Unk020292c4B;
+class CTexture;
 struct Unk020293ecB;
 class UnkStruct_02029a00;
 struct Unk02029a60;

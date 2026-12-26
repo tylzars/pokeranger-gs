@@ -97,12 +97,12 @@ struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, 
                                                     {0x164, 0x12c, 0x14a, "m36_q23_af01", data_ov029_020d0a90},
                                                     {0x161, 0x12c, 0x14a, "m36_q24_af01", NULL}};
 
-static inline Unk020bd32cA *func_ov029_020d00c0_inline3() {
+static inline Unk020bd320A *func_ov029_020d00c0_inline3() {
     return data_020bd32c.func_0205c3a4_inline();
 }
 
 static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
-    Unk020bd32cA *v1 = func_ov029_020d00c0_inline3();
+    Unk020bd320A *v1 = func_ov029_020d00c0_inline3();
     v1->mUnk_24.mUnk_00 = a0 << 12;
     v1->mUnk_24.mUnk_04 = a1 << 12;
 }
@@ -123,7 +123,7 @@ static inline void func_ov029_020d00c0_inline2(Unk020bd32c *a0, const struct Unk
 }
 
 static inline s32 func_ov029_020d00c0_inline4() {
-    Unk020bd32cA *v1 = func_ov029_020d00c0_inline3();
+    Unk020bd320A *v1 = func_ov029_020d00c0_inline3();
     return v1->mUnk_1af0 ^ v1->mUnk_1dc0;
 }
 
@@ -151,7 +151,7 @@ void CMultiPlayToFieldScene::LoadResource() {
         s32 v12 = func_ov029_020d00c0_inline4();
         v12 += v10->mUnk_2c;
         v1->func_0205d504(v12);
-        Unk020bd32cA *v4 = func_ov029_020d00c0_inline3();
+        Unk020bd320A *v4 = func_ov029_020d00c0_inline3();
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mUnk_2c;
         s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
@@ -217,7 +217,7 @@ void CMultiPlayToFieldScene::LoadResource() {
         func_ov029_020d00c0_inline3()->mUnk_2f = 0xc0;
     }
     if (v1->func_0205e1b0(23) >= 3) {
-        Unk020bd32cA *v9 = func_ov029_020d00c0_inline3();
+        Unk020bd320A *v9 = func_ov029_020d00c0_inline3();
         if (v9->mUnk_2c == 0x161) {
             v9->mUnk_2c = 0x165;
         }

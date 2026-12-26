@@ -89,7 +89,7 @@ CSignMemoListState::CSignMemoListState() {}
 
 Unkov030_020d0f5c::Unkov030_020d0f5c() {}
 
-static inline u8 *CSignMemoListState_func_v0_inline4(Unk020bd32cA *a, s32 b) {
+static inline u8 *CSignMemoListState_func_v0_inline4(Unk020bd320A *a, s32 b) {
     return &a->mUnk_5d0c[b];
 }
 
@@ -148,7 +148,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
             mUnk_c50[mUnk_1b1ec].func_0203ead4(v1);
             mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
-            Unk020bd32cA *v4 = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *v4 = data_020bd32c.func_0205c3a4_inline();
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5038((struct UnkU8x2 *) v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;

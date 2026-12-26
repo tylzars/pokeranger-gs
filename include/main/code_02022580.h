@@ -27,7 +27,7 @@ struct Unk02022610;
 struct Unk02027504;
 struct Unk0202815cB;
 struct Unk02029298B;
-struct Unk020292c4B;
+class CTexture;
 struct Unk020293ecB;
 struct Unk02029424B {
     /* 00 */ s16 mUnk_00;
@@ -223,7 +223,7 @@ public:
 };
 
 struct Unk02029298B {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 00 */ CTexture *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -232,16 +232,6 @@ struct Unk02029298B {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u16 mUnk_20;
-};
-
-struct Unk020292c4B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk020293ecB {
@@ -293,7 +283,7 @@ public:
     void func_02029290(s32 a1);
     void func_02029298(struct Unk02029298B *a1);
     void func_02029424(struct Unk020293ecB *a1, s32 a2);
-    void func_02029624(struct Unk020292c4B *a1, struct Unk020031ac *a2);
+    void func_02029624(CTexture *a1, struct Unk020031ac *a2);
     void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
@@ -354,7 +344,7 @@ public:
     /* 9a */ s16 mUnk_9a;
     /* 9c */ u16 mUnk_9c;
     /* 9e */ u16 mUnk_9e;
-    /* a0 */ struct Unk020292c4B *mUnk_a0;
+    /* a0 */ CTexture *mUnk_a0;
     /* a4 */ struct Unk020031ac *mUnk_a4;
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
@@ -363,7 +353,7 @@ class UnkStruct_02029a00 {
 public:
     UnkStruct_02029a00();
     ~UnkStruct_02029a00();
-    struct Unk020292c4B *func_02029a00(s32 a1);
+    CTexture *func_02029a00(s32 a1);
     struct Unk020031ac *func_02029a30(s32 a1);
     struct Unk02029a60 *func_02029a60(s32 a1);
     void func_02029808(s32 a1, s32 a2);
@@ -543,7 +533,7 @@ public:
     s32 func_020331c4();
     void func_02033214();
     void func_02032ed8(s32 a1, s32 a2, s32 a3, u8 a4);
-    void func_02032f8c(s32 a1, struct Unk020292c4B *a2, struct Unk020031ac *a3);
+    void func_02032f8c(s32 a1, CTexture *a2, struct Unk020031ac *a3);
     void func_02032e1c(struct Unk02030ad0 *a1);
 
     /* 0cc */ struct Unk020293ecB mUnk_cc;
@@ -568,7 +558,7 @@ public:
     /* 194 */ s32 mUnk_194;
     /* 198 */ struct Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203ad40B *mUnk_19c;
-    /* 1a0 */ struct Unk020292c4B *mUnk_1a0[5];
+    /* 1a0 */ CTexture *mUnk_1a0[5];
     /* 1b4 */ struct Unk020031ac *mUnk_1b4[5];
     /* 1c8 */ s32 mUnk_1c8[5];
     /* 1dc */ s32 mUnk_1dc[5];

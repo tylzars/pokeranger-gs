@@ -331,7 +331,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (mUnk_7f4 != 3 && mUnk_7f4 != 6 && g->func_v22(-1) != 0 && !func_ov002_02100890_inline(mUnk_848) &&
         (mUnk_83c != 2 || mUnk_840 == 0)) {
         if (mUnk_83c >= 0 && mUnk_840 != 0) {
-            Unk020bd32cA *h = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *h = data_020bd32c.func_0205c3a4_inline();
             if (!h->mUnk_00_5 && g->mUnk_22b8 == 0 && !h->mUnk_00_7) {
                 g->mUnk_2184->func_0205a6a4(1, 1);
             }

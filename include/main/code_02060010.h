@@ -6,17 +6,12 @@
 
 class UnkStruct_02016094;
 struct Unk0205f450;
-struct Unkov003_02106bbc_112;
+struct Unk0205f25c;
 
 struct Unk02060148 {
     /* 00 */ u8 pad_00[0xc4];
     /* c4 */ s32 mUnk_c4[8];
     /* e4 */ class UnkStruct_02016094 *mUnk_e4;
-};
-
-struct Unkov003_02106bbc_112 {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
 };
 
 extern class UnkStruct_020bd444 data_020bd444;

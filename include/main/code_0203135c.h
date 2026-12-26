@@ -86,7 +86,7 @@ public:
     /* 108 */ s32 mUnk_108;
     /* 10c */ struct Unk02030ad0 *mUnk_10c[4];
     /* 11c */ struct Unk020305c4 *mUnk_11c[4];
-    /* 12c */ struct Unk020292c4B *mUnk_12c[4];
+    /* 12c */ CTexture *mUnk_12c[4];
     /* 13c */ struct Unk020031ac *mUnk_13c[4];
     /* 14c */ u8 pad_14c[0x40];
     /* 18c */ struct Unk02030fe4 mUnk_18c;

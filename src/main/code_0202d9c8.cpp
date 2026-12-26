@@ -131,7 +131,7 @@ void CEnvEffectStormSmoke::func_v7(void *p) {
     func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_14, a1->mUnk_18, 0);
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mUnk_1c;
-    struct Unk020292c4B *v4 = a1->mUnk_00;
+    CTexture *v4 = a1->mUnk_00;
     struct Unk020031ac *v5 = a1->mUnk_04;
     mUnk_a0 = v4;
     mUnk_a4 = v5;

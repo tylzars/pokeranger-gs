@@ -56,7 +56,7 @@ void CEnvEffectStormEdge::func_v6() {
 
 void CEnvEffectStormEdge::func_v7(void *p) {
     struct Unk02024ca4G *a1 = (struct Unk02024ca4G *) p;
-    Unk020292c4B *v1;
+    CTexture *v1;
     s32 v3;
     s32 v4;
 
@@ -115,7 +115,7 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
 
 void CEnvEffectStormEdge::func_0202ea08() {
     Unk020031ac *v1;
-    Unk020292c4B *v2;
+    CTexture *v2;
     s32 v3;
     struct UnkS16x2 *v4;
     s32 v5;

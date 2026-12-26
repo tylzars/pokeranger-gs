@@ -3,9 +3,7 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk020555d0D;
 struct Unk01ff8050B;
-struct Unk02055da8C;
 struct Unk02055e38B;
 struct Unk02055e5cV;
 class CPokemonSkill;

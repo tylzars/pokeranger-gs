@@ -605,7 +605,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                         break;
                 }
             }
-            Unk020bd32cA *y = data_020bd32c.func_0205c3a4_inline();
+            Unk020bd320A *y = data_020bd32c.func_0205c3a4_inline();
             s32 t = y->mUnk_1e00;
             if (t != 0) {
                 s32 u = y->mUnk_1dfc >> 4;

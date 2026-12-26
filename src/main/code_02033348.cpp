@@ -58,7 +58,7 @@ void CEnvEffectPrimTri::func_v6() {
 
 void CEnvEffectPrimTri::func_v7(void *p) {
     struct Unk02033348B *a1 = (struct Unk02033348B *) p;
-    struct Unk020292c4B *v1;
+    CTexture *v1;
     s32 v2;
     s32 v3;
     s32 v4;

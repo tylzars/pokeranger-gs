@@ -133,7 +133,7 @@ static inline s32 func_0202ac50_size(s32 count) {
 void CEnvEffectStorm::func_v7(void *a1) {
     struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
     s32 v1;
-    struct Unk020292c4B *v3;
+    CTexture *v3;
     struct Unk020031ac *v4;
     struct Unk0202ac50D *v6;
     s32 v7;

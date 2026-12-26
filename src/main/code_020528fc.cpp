@@ -1444,11 +1444,6 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
     return (Unk02055da8C *) (v12->func_v22(v11->mUnk_10, v11->mUnk_12, 0));
 }
 
-struct Unk020555d0D {
-    /* 00 */ u8 pad_00[0x12];
-    /* 12 */ u16 mUnk_12;
-};
-
 s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     Unk0209c49c angles = data_0209c49c.mUnk_00[6];
     Unk020031ac pos;
@@ -1497,8 +1492,8 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, 0);
-    struct Unk020555d0D *extra = (struct Unk020555d0D *) mUnk_184;
-    if (!extra || !(extra = (struct Unk020555d0D *) extra->mUnk_12)) {
+    Unk02055da8C *extra = mUnk_184;
+    if (!extra || !(extra = (Unk02055da8C *) extra->mUnk_12)) {
         return (s32) extra;
     }
     mUnk_1a0.func_v9(pos.mUnk_00, pos.mUnk_04);

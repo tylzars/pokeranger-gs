@@ -4,13 +4,13 @@
 
 struct Unk02029a60;
 struct Unk02030ad0;
-struct Unk020292c4B;
+class CTexture;
 struct Unk020305c4;
 struct Unk020031ac;
 
 // The block of CEnvEffectStormEdge.
 struct Unk02024ca4G {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 00 */ CTexture *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ struct Unk02029a60 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -23,7 +23,7 @@ struct Unk02024ca4G {
 
 // The block of CEnvEffectAvalanche.
 struct Unk02024ca4H {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 00 */ CTexture *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -31,7 +31,7 @@ struct Unk02024ca4H {
     /* 2c */ struct Unk02030ad0 *mUnk_2c[4];
     /* 3c */ struct Unk020305c4 *mUnk_3c[4];
     /* 4c */ u8 pad_4c[0x4];
-    /* 50 */ struct Unk020292c4B *mUnk_50[4];
+    /* 50 */ CTexture *mUnk_50[4];
     /* 60 */ struct Unk020031ac *mUnk_60[4];
     /* 70 */ u8 pad_70[0x4];
     /* 74 */ s32 mUnk_74 __attribute__((aligned(4)));
@@ -49,15 +49,15 @@ struct Unk0202ac50B {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x4];
-    /* 2c */ struct Unk020292c4B *mUnk_2c;
+    /* 2c */ CTexture *mUnk_2c;
     /* 30 */ struct Unk020031ac *mUnk_30;
-    /* 34 */ struct Unk020292c4B *mUnk_34;
+    /* 34 */ CTexture *mUnk_34;
     /* 38 */ struct Unk020031ac *mUnk_38;
 };
 
 // The block of CEnvEffectStormSmoke.
 struct Unk0202d9c8B {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 00 */ CTexture *mUnk_00;
     /* 04 */ struct Unk020031ac *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

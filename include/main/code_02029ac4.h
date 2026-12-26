@@ -152,7 +152,7 @@ void DC_FlushAll(void);
 struct Unk0202a830W;
 struct Unk01ff8050B;
 struct Unk02029298B;
-struct Unk020292c4B;
+class CTexture;
 struct Unk0202ab18;
 struct Unk0202ac50D;
 struct Unk0202b130;

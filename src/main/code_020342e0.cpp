@@ -89,7 +89,7 @@ static inline void SetUnkF0_02034400(CEnvEffectSpot *a0, s32 x) {
 void CEnvEffectSpot::func_v7(void *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1;
-    struct Unk020292c4B *v2;
+    CTexture *v2;
     struct Unk020031ac *v3;
     struct Unk020293ecB sp4;
     s32 n;
