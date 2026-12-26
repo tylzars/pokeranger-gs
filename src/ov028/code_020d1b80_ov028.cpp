@@ -407,37 +407,3 @@ void func_ov028_020d2674(CDemoContext *a0) {
     *(volatile s32 *) 0x4000064 = 0x80330010;
     GXS_SetVisiblePlane(0x4);
 }
-
-void *CDemoContext::func_v0(s32 a1) {
-    switch (a1) {
-        case 1:
-            return &data_ov028_020dddd4;
-        case 2:
-            return &data_ov028_020dddec;
-        case 3:
-            return &data_ov028_020de848;
-        case 4:
-            return &data_ov028_020eca6c;
-        case 5:
-            return &data_ov028_020eca8c;
-        case 6:
-            return &data_ov028_020ecaa4;
-        case 7:
-            return &data_ov028_020ecd94;
-        case 8:
-            return &data_ov028_020ecdac;
-        case 9:
-            return &data_ov028_020ecdcc;
-    }
-    return 0;
-}
-
-void func_ov028_020d27fc(CDemoContext *a0, void *a1) {
-    func_ov028_020d2838((s32) a0);
-    MI_CpuCopy8(a1, a0->mUnk_674, GetStringLength(a1));
-    a0->mUnk_1cc = a0->mUnk_1cc | 2;
-}
-
-void func_ov028_020d2838(s32 a0) {
-    MI_CpuFill8((void *) (a0 + 0x674), 0, 0x20);
-}

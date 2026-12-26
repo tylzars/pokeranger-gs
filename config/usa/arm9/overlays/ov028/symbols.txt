@@ -402,15 +402,15 @@ __sinit_ov028_020dcd60 kind:function(arm,size=0x2c) addr:0x020dcd60
 .p__sinit_ov028_020dcd34 kind:data(word) addr:0x020dcdb4
 .p__sinit_ov028_020dcd60 kind:data(word) addr:0x020dcdb8
 _ZTI10CDemoScene kind:data(any) addr:0x020dcdc0
-_ZTS10CDemoScene kind:data(any) addr:0x020dcdcc
-data_ov028_020dcddc kind:data(byte[13]) addr:0x020dcddc
-data_ov028_020dcdec kind:data(byte[16]) addr:0x020dcdec
+_ZTS10CDemoScene kind:data(byte[13]) addr:0x020dcdcc
+__FUNCTION__$6734 kind:data(byte[13]) addr:0x020dcddc local
+__FUNCTION__$6745 kind:data(any) addr:0x020dcdec local
 _ZTV10CDemoScene kind:data(any) addr:0x020dcdfc
-data_ov028_020dce40 kind:data(any) addr:0x020dce40
+@7052 kind:data(byte[14]) addr:0x020dce40 local
 _ZTI12CDemoContext kind:data(any) addr:0x020dce50
 _ZTV12CDemoContext kind:data(any) addr:0x020dce58
-_ZTS12CDemoContext kind:data(any) addr:0x020dce64
-_ZTIN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce74 weak
+_ZTS12CDemoContext kind:data(byte[15]) addr:0x020dce64
+_ZTIN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce74
 _ZTVN16CDemoColorFilter5CDrawE kind:data(any) addr:0x020dce80
 _ZTSN16CDemoColorFilter5CDrawE kind:data(byte[27]) addr:0x020dce98 weak
 data_ov028_020dceb4 kind:data(any) addr:0x020dceb4
