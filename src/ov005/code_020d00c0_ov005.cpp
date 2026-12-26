@@ -180,7 +180,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             data_ov005_020d13a0.mUnk_b8 = 0;
             for (i = 0; i < 4; i++) {
                 data_ov005_020d13a0.mUnk_c0[i] =
-                    this->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
+                    func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = data_020aa2d4->mUnk_08;
             data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
@@ -294,7 +294,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 k = data_ov005_020d1040[i].mUnk_00;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_01 = k;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_04 =
-                    this->func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
+                    func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
             }
             s32 j;
             s32 n = 0;

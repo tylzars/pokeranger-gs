@@ -155,64 +155,64 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 v13;
 
     ((&(this)->mUnk_10))->func_ov002_020d3cf0();
-    func_ov002_020d3d10((s32) & this->mUnk_10);
-    v1 = this->mUnk_bc;
+    func_ov002_020d3d10((s32) & mUnk_10);
+    v1 = mUnk_bc;
     switch (v1) {
         case 0:
-            if (this->mUnk_10.mUnk_a8 == 1) {
+            if (mUnk_10.mUnk_a8 == 1) {
                 data_020b617c.func_0202208c(4);
-                func_ov002_020f7764(this->mUnk_08, 0x7fca, -1);
-                this->mUnk_bc = 1;
-                this->mUnk_2d8 = 0;
+                func_ov002_020f7764(mUnk_08, 0x7fca, -1);
+                mUnk_bc = 1;
+                mUnk_2d8 = 0;
             } else {
-                v2 = this->mUnk_2d8;
+                v2 = mUnk_2d8;
                 if (v2 >= 4) {
-                    this->mUnk_bc = 0xb;
+                    mUnk_bc = 0xb;
                 } else {
-                    this->mUnk_2d8 = v2 + 1;
+                    mUnk_2d8 = v2 + 1;
                 }
             }
-            v3 = this->mUnk_08;
+            v3 = mUnk_08;
             if (v3) {
                 v4 = v3->func_v11();
-                this->mUnk_10.mUnk_0c = v4->mUnk_00;
-                this->mUnk_10.mUnk_10 = v4->mUnk_04;
-                this->mUnk_10.mUnk_04 = v4->mUnk_00;
-                this->mUnk_10.mUnk_08 = v4->mUnk_04;
-                this->mUnk_10.mUnk_04 = this->mUnk_10.mUnk_04 + 0x1000;
-                this->mUnk_10.mUnk_70.mUnk_10 = v4->mUnk_00;
-                this->mUnk_10.mUnk_70.mUnk_14 = v4->mUnk_04;
-                this->mUnk_10.mUnk_70.mUnk_18 = v4->mUnk_00;
-                this->mUnk_10.mUnk_70.mUnk_1c = v4->mUnk_04;
-                this->mUnk_10.mUnk_70.mUnk_0c = 1;
-                v5 = this->mUnk_10.mUnk_28;
+                mUnk_10.mUnk_0c = v4->mUnk_00;
+                mUnk_10.mUnk_10 = v4->mUnk_04;
+                mUnk_10.mUnk_04 = v4->mUnk_00;
+                mUnk_10.mUnk_08 = v4->mUnk_04;
+                mUnk_10.mUnk_04 = mUnk_10.mUnk_04 + 0x1000;
+                mUnk_10.mUnk_70.mUnk_10 = v4->mUnk_00;
+                mUnk_10.mUnk_70.mUnk_14 = v4->mUnk_04;
+                mUnk_10.mUnk_70.mUnk_18 = v4->mUnk_00;
+                mUnk_10.mUnk_70.mUnk_1c = v4->mUnk_04;
+                mUnk_10.mUnk_70.mUnk_0c = 1;
+                v5 = mUnk_10.mUnk_28;
                 if (v5) {
                     v5->func_v6();
-                    v6 = this->mUnk_10.mUnk_28;
+                    v6 = mUnk_10.mUnk_28;
                     v6->func_v9(v4->mUnk_00, v4->mUnk_04);
                 }
                 for (v7 = 0; v7 < 0x11; v7++) {
-                    v8 = this->mUnk_10.mUnk_2c[v7];
+                    v8 = mUnk_10.mUnk_2c[v7];
                     if (v8) {
                         v8->func_v6();
-                        v9 = this->mUnk_10.mUnk_2c[v7];
+                        v9 = mUnk_10.mUnk_2c[v7];
                         v9->func_v9(v4->mUnk_00, v4->mUnk_04);
                     }
                 }
             }
             break;
         case 1:
-            v10 = this->mUnk_08;
+            v10 = mUnk_08;
             if (v10) {
                 v11 = v10->func_v11();
-                this->mUnk_10.mUnk_04 = v11->mUnk_00;
-                this->mUnk_10.mUnk_08 = v11->mUnk_04;
+                mUnk_10.mUnk_04 = v11->mUnk_00;
+                mUnk_10.mUnk_08 = v11->mUnk_04;
             }
-            this->func_ov002_0211234c();
+            func_ov002_0211234c();
             break;
         case 6:
             if (::func_ov002_021120fc(this, p1) == 1) {
-                this->mUnk_bc = 0xb;
+                mUnk_bc = 0xb;
             }
             break;
         case 0xb:

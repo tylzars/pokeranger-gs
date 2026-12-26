@@ -259,9 +259,9 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
 void CSkyEnvEffectManage::func_ov003_0210f150() {
     s32 v1;
 
-    this->func_ov003_0210f1c0();
+    func_ov003_0210f1c0();
     for (v1 = mUnk_1c = -0x60000; v1 < 0x200000; v1 = mUnk_1c += mUnk_14 << 0xc) {
-        this->func_ov003_0210ef20();
+        func_ov003_0210ef20();
     }
 }
 

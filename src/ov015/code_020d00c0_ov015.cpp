@@ -358,7 +358,7 @@ void CQuestScene::func_ov015_020d0fc8() {
     for (s32 v1 = 0; v1 < 7; v1++) {
         func_ov015_020d102c(v1, v1);
     }
-    this->func_ov015_020d145c(mUnk_14);
+    func_ov015_020d145c(mUnk_14);
     ((UnkStruct_020b617c *) g617c)->func_0202208c(0xf1);
 }
 
@@ -635,5 +635,5 @@ void CQuestScene::func_ov015_020d1800() {
     func_ov015_020d1800_inline(&mUnk_18, 1, 7, v1->func_0200918c(0x100010b, v2->mUnk_00), 0x23, 1, 1, 1,
                                0);
     mUnk_24a4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
-    this->func_ov015_020d15f8();
+    func_ov015_020d15f8();
 }

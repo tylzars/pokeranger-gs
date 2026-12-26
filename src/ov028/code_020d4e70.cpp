@@ -507,7 +507,7 @@ void CDemoTextureDataManage::func_ov028_020d59fc() {
     for (; v1 < mUnk_08; v1++) {
         v2 = mUnk_04[v1];
         if (v2 != 0) {
-            this->func_ov028_020d59a0(v2);
+            func_ov028_020d59a0(v2);
             mUnk_04[v1] = 0;
         }
     }

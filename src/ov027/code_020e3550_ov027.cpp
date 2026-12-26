@@ -135,7 +135,7 @@ void UnkStruct_ov027_020e3748::func_ov027_020e3770(s32 a1, s32 a2) {
 }
 
 void UnkStruct_ov027_020e3748::func_ov027_020e381c() {
-    this->func_ov027_020e3770(0, 0xd9);
+    func_ov027_020e3770(0, 0xd9);
 }
 
 void UnkStruct_ov027_020e3748::func_ov027_020e3830() {

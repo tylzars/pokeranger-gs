@@ -388,7 +388,7 @@ void CEnvEffectSnow::func_v7(struct Unk02033348B *a1) {
     mUnk_74 = mUnk_f8->mUnk_06;
     func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
-    this->func_v27(0);
+    func_v27(0);
     mUnk_170 = 0;
     mUnk_184 = 1;
     func_020305c4(mUnk_fc, &mUnk_124);

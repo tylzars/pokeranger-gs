@@ -1010,7 +1010,7 @@ void CCapturePlayer::func_ov003_020de400() {
     }
     mUnk_134 = mUnk_164.mUnk_00;
     mUnk_138 = mUnk_164.mUnk_04;
-    if (this->func_ov003_020e0bac() != 0) {
+    if (func_ov003_020e0bac() != 0) {
         if (func_ov003_020e0b88((CSkyCapturePlayer *) this) == 0) {
             v1 = mUnk_134 - mUnk_13c;
             v2 = mUnk_138 - mUnk_140;
@@ -1170,7 +1170,7 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
     } else {
         func_ov003_020e062c(this, a1);
     }
-    this->func_ov003_020e0a64();
+    func_ov003_020e0a64();
     v9 = mUnk_33a8;
     if (v9 != 0) {
         func_ov003_020d48fc(v9, a1);
@@ -1220,7 +1220,7 @@ void CCapturePlayer::func_ov003_020de920(s32 a1) {
     Unkov003_020e461c *v2;
     u8 sp0[8];
 
-    if (mUnk_23c == 3 && this->func_ov003_020e2380() != 0) {
+    if (mUnk_23c == 3 && func_ov003_020e2380() != 0) {
         mUnk_94 = mUnk_94 | 4;
     }
     if (mUnk_23c == 2 && (v1 = mUnk_44c0->mUnk_20) != 0) {

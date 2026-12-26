@@ -311,7 +311,7 @@ s32 CMapPlacementDataLayerRunawayPoint::func_020401ac(s32 a1) {
     s32 v4;
     struct Unk020401acB *v6;
 
-    v1 = this->func_020400f8(a1);
+    v1 = func_020400f8(a1);
     if (v1 < 0) {
         return -1;
     }
@@ -356,7 +356,7 @@ void CMapPlacementDataLayerRunawayPoint::func_02040338(s32 a1) {
     if (!mUnk_0c) {
         return;
     }
-    func_02040360(this->func_020400f8(a1));
+    func_02040360(func_020400f8(a1));
 }
 
 void CMapPlacementDataLayerRunawayPoint::func_02040360(s32 a1) {
@@ -377,7 +377,7 @@ void CMapPlacementDataLayerRunawayPoint::func_020403a0(s32 a1, s32 a2) {
     if (!mUnk_0c) {
         return;
     }
-    func_020403d0(this->func_020400f8(a1), a2);
+    func_020403d0(func_020400f8(a1), a2);
 }
 
 void CMapPlacementDataLayerRunawayPoint::func_020403d0(s32 a1, s32 a2) {

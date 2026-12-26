@@ -219,7 +219,7 @@ void CSkyScene::LoadResource() {
     mUnk_14->mUnk_e40 = 1;
     data_020b4da4.Init(2, 0, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);
-    this->func_ov003_02100078();
+    func_ov003_02100078();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;

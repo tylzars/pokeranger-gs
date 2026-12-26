@@ -64,7 +64,7 @@ CCommuTextPrimitive::CCommuTextPrimitive() {
 }
 
 CCommuTextPrimitive::~CCommuTextPrimitive() {
-    this->func_v6();
+    func_v6();
 }
 
 extern const u8 data_ov002_0211fbc4[5];

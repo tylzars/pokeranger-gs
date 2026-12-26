@@ -214,7 +214,7 @@ void CFieldTargetObjectSpout::func_ov002_020f4190() {
         mUnk_944 = v2 - v3;
         v4 = mUnk_924;
         if (v3 < v4) {
-            this->func_ov002_020f40bc(v4 - v3);
+            func_ov002_020f40bc(v4 - v3);
             func_v53(1, -1);
             return;
         }

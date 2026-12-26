@@ -78,7 +78,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if ((v1 & 4) != 0) {
         v2 = mUnk_1c;
         if (v2 != 0) {
-            this->func_02010968(mUnk_124);
+            func_02010968(mUnk_124);
             mUnk_4000 &= ~4;
         }
     }

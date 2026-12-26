@@ -331,13 +331,13 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
     v4 = &data_020b874c.mUnk_117c;
     a1->mUnk_e4 = 0;
     if (!*v4) {
-        if (this->mUnk_04) {
+        if (mUnk_04) {
             ((CCommuWaitingRoomState *) this)->mUnk_04->func_v9((CFieldContext *) a1);
         }
     } else {
         func_ov002_021005e0(v2);
         if (v1) {
-            this->mUnk_98 = 3;
+            mUnk_98 = 3;
             v3->func_0201cccc(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
             return 0;
         }
@@ -346,7 +346,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
         if (((CCommuWaitingRoomState *) this)->func_ov002_0211635c((CCommuContext *) a1)) {
             if (!a1->mUnk_57c8) {
                 a1->mUnk_57c8 = 1;
-                this->mUnk_98 = 1;
+                mUnk_98 = 1;
                 ((CCommuWaitingRoomState *) this)->mUnk_9c = ((UnkStruct_020422a4 *) a2)->vfunc_44();
                 *v4 = 1;
                 v3->func_0201cccc(0x1000112, 9, 0, 1, 1, 1, 1, 0);
@@ -358,7 +358,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
     if (!func_ov002_02115b1c_inline((Vec3 *) v2->func_v11())) {
         return 0;
     }
-    this->func_ov002_02116240(0x2d);
+    func_ov002_02116240(0x2d);
     return 1;
 }
 
@@ -395,7 +395,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, UnkStruct_020
     s32 v1;
     s32 *v2;
 
-    if (this->func_ov002_02116170(a2)) {
+    if (func_ov002_02116170(a2)) {
         return 1;
     }
     v1 = a2->vfunc_74();
@@ -405,7 +405,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, UnkStruct_020
         data_020b874c.mUnk_1198 = a2->vfunc_44();
         data_020b4da4.func_0201cec8();
         v2[v1] = 1;
-        this->func_ov002_02116240(6);
+        func_ov002_02116240(6);
         return 1;
     }
     if (!data_020b874c.mUnk_117c) {
@@ -426,7 +426,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, UnkStruct_020422a4 *a2
     if (v1 < 4) {
         return 0;
     }
-    this->func_ov002_02116240(6);
+    func_ov002_02116240(6);
     return 1;
 }
 
@@ -436,7 +436,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
         return 0;
     }
     data_020b4da4.func_0201cec8();
-    this->func_ov002_02116240(0x2d);
+    func_ov002_02116240(0x2d);
     return 1;
 }
 

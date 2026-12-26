@@ -813,12 +813,12 @@ void CMultiPlayLevelUpScene::func_ov026_020d9584() {
     for (v1 = 0; v1 < 3; v1++) {
         if (v1 == mUnk_2434) {
             mUnk_10.func_02016750(0, v1 + 0x24,
-                                  this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
                                   0, 5, 0, 0);
             mUnk_10.func_02016900(0, v1 + 4);
         } else {
             mUnk_10.func_02016750(0, v1 + 0x24,
-                                  this->mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
+                                  mUnk_2398->func_0200918c(0x10000fe, data_ov026_020e6570[v1]), 0,
                                   0, 0xb, 0, 0);
             mUnk_10.func_02016900(0, v1 + 7);
         }
@@ -1149,17 +1149,17 @@ s32 CMultiPlayLevelUpScene::func_ov026_020da038(s32 a1) {
 
     v1 = 1;
     if (a1 == 0) {
-        this->func_ov026_020d96c4();
-        this->func_ov026_020d9584();
-        this->func_ov026_020da188(6, 0);
-        this->func_ov026_020da0ac();
+        func_ov026_020d96c4();
+        func_ov026_020d9584();
+        func_ov026_020da188(6, 0);
+        func_ov026_020da0ac();
     } else if (a1 != 1) {
         v1 = 0;
     } else {
-        this->func_ov026_020d96c4();
-        this->func_ov026_020d9584();
-        this->func_ov026_020da188(7, 0);
-        this->func_ov026_020da0e4();
+        func_ov026_020d96c4();
+        func_ov026_020d9584();
+        func_ov026_020da188(7, 0);
+        func_ov026_020da0e4();
     }
     return v1;
 }

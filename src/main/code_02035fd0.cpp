@@ -149,7 +149,7 @@ void CEnvEffectVolcanoFilter::func_v7(struct Unk02033348B *a1) {
     CEnvEffectFilterBase::func_v28(b1);
     mUnk_a8.mUnk_08 = 3;
     mUnk_a8.mUnk_0c = 0;
-    this->func_020292c4(&mUnk_a8);
+    func_020292c4(&mUnk_a8);
     mUnk_148 = 0;
     mUnk_14c = b1->mUnk_2c;
     mUnk_150 = b1->mUnk_30;

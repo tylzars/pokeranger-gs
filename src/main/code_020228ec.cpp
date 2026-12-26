@@ -868,7 +868,7 @@ BOOL UnkStruct_020287f4::func_02023a98(UnkStruct_02023088 *a1) {
     s32 v5;
 
     v1 = a1->mUnk_02;
-    if (v1 == 0x2c || (v2 = this->mUnk_7ec) == 0) {
+    if (v1 == 0x2c || (v2 = mUnk_7ec) == 0) {
         return 0;
     }
     v5 = -1;
@@ -882,7 +882,7 @@ BOOL UnkStruct_020287f4::func_02023a98(UnkStruct_02023088 *a1) {
         v4++;
     }
     if (v3 != 0) {
-        v5 = this->func_02023c74(v3, a1);
+        v5 = func_02023c74(v3, a1);
     }
     return v5;
 }
@@ -3721,10 +3721,10 @@ CEnvEffectBase *UnkStruct_020287f4::func_02027d7c(s32 a1) {
             break;
         }
     }
-    sp0.mUnk_00 = this->mUnk_4e8.func_02029a00(v1->mUnk_04);
-    sp0.mUnk_04 = this->mUnk_4e8.func_02029a30(v1->mUnk_04 + 1);
-    sp0.mUnk_38 = this->mUnk_4e8.func_02029a00(v1->mUnk_06);
-    sp0.mUnk_3c = this->mUnk_4e8.func_02029a30(v1->mUnk_06 + 1);
+    sp0.mUnk_00 = mUnk_4e8.func_02029a00(v1->mUnk_04);
+    sp0.mUnk_04 = mUnk_4e8.func_02029a30(v1->mUnk_04 + 1);
+    sp0.mUnk_38 = mUnk_4e8.func_02029a00(v1->mUnk_06);
+    sp0.mUnk_3c = mUnk_4e8.func_02029a30(v1->mUnk_06 + 1);
     sp0.mUnk_20 = v1->mUnk_03;
     sp0.mUnk_2c = v1->mUnk_0c;
     sp0.mUnk_30 = v1->mUnk_10;
@@ -4313,7 +4313,7 @@ void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *
     if (a1 == 0x3b || a1 == 0x3e || a1 == 0x3c || a1 == 0x81 || a1 == 0x82 || a1 == 0x84 || a1 == 0x41 || a1 == 0x42 ||
         a1 == 0x45 || a1 == 0x46 || a1 == 0x49 || a1 == 0x4a || a1 == 0x4b || a1 == 0x4c || a1 == 0x4d || a1 == 0x4e ||
         a1 == 0x4f || a1 == 0x50 || a1 == 0x51 || a1 == 0x55 || a1 == 0x56 || a1 == 0x3d) {
-        this->func_0202815c(a1, a2, a3);
+        func_0202815c(a1, a2, a3);
         return;
     }
     if (a1 == 0x26 || a1 == 0x83 || a1 == 0x87 || a1 == 0x86 || a1 == 0xf8 || a1 == 0xf9 || a1 == 0xfb || a1 == 0xfc ||
@@ -4339,7 +4339,7 @@ void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, class CSkyActor *
 }
 
 void UnkStruct_020287f4::func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4) {
-    this->func_02028b70(a1, a2, a3, 0, a4);
+    func_02028b70(a1, a2, a3, 0, a4);
 }
 
 void UnkStruct_020287f4::func_02028d10(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {

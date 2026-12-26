@@ -209,7 +209,7 @@ void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_02013d90::func_02013e58(s32 a1, s32 a2) {
-    this->func_02013d90(a1, a2 << 1, 0);
+    func_02013d90(a1, a2 << 1, 0);
     mUnk_10 = a2;
 }
 

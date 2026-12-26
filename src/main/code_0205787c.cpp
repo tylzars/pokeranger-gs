@@ -230,7 +230,7 @@ void CPlayerGauge::func_02058584() {
 void CPlayerGauge::func_020586c8() {
     s32 v1;
 
-    this->func_02058740();
+    func_02058740();
     v1 = mUnk_1604;
     switch (v1) {
         case 0:
@@ -243,7 +243,7 @@ void CPlayerGauge::func_020586c8() {
             func_02058928();
             break;
     }
-    this->func_0205a400(0x1000);
+    func_0205a400(0x1000);
     mUnk_1614 = 1;
     mUnk_1620 = 1;
     func_02058ddc();

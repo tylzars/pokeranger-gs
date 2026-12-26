@@ -109,13 +109,13 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     func_ov003_020d1d38();
     v1 = (UnkStruct_020422a4 *) func_ov003_020ffa44(this);
     v2 = (struct Unkov002_0210d3ecD *) data_020bd31c->mUnk_2218;
-    if (v2 && this->func_ov003_020d40fc() == 0) {
+    if (v2 && func_ov003_020d40fc() == 0) {
         v2->mUnk_520 = 1;
         v2->mUnk_51c = v1->mUnk_fc.mUnk_08;
         v2->mUnk_51d = v1->vfunc_74();
         v2->mUnk_521 = v1->mUnk_fc.mUnk_03;
     }
-    if (this->func_ov003_020d40fc() != 0) {
+    if (func_ov003_020d40fc() != 0) {
         data_020b874c.mUnk_f90 = 1;
     }
     v3 = (UnkStruct_020422a4 *) func_ov003_020ffa44(this);
@@ -124,7 +124,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     v5 = func_ov003_020d2ea8(v4);
     switch (v5) {
         case 6:
-            this->func_ov003_020d2284();
+            func_ov003_020d2284();
             func_v20();
             v4 = ((UnkStruct_020422a4 *) func_ov003_020ffa44(this))->vfunc_74();
             v8 = (UnkStruct_020422a4 *) func_ov003_020ffa44(this);

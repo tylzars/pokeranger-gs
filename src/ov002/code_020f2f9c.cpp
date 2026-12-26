@@ -192,13 +192,13 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
         v3 = (u32) (v2 - v1) % mUnk_92c;
         mUnk_924 = v2 - v3;
         if (v3 < 0x1e) {
-            this->func_ov002_020f331c(0x2c, 0x1e - v3);
+            func_ov002_020f331c(0x2c, 0x1e - v3);
             func_v53(1, -1);
             return;
         }
         v4 = mUnk_928;
         if (v3 < v4) {
-            this->func_ov002_020f331c(0x2d, v4 - v3);
+            func_ov002_020f331c(0x2d, v4 - v3);
             func_v53(2, -1);
             return;
         }

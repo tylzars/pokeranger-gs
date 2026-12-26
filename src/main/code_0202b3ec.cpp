@@ -124,12 +124,12 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
         v7->mUnk_06 = mUnk_f4;
         v7->mUnk_02 = v6 * 0x4;
         for (v8 = 0; v8 < mUnk_f4; v8++) {
-            this->func_0202b27c(&v7->mUnk_08[v8]);
+            func_0202b27c(&v7->mUnk_08[v8]);
         }
     }
     sp8.mUnk_00 = mUnk_88 * 0x1000;
     sp8.mUnk_04 = mUnk_8c * 0x1000;
-    this->func_v10(&sp8, -1);
+    func_v10(&sp8, -1);
     mUnk_58 = (mUnk_f4 << 2) * (mUnk_f0 << 2);
     mUnk_74 = 0x78;
     mUnk_f8 = 0;
@@ -465,7 +465,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v1++;
         } while (v1 < mUnk_3f4);
     }
-    this->func_v25(0, 0);
+    func_v25(0, 0);
 }
 
 const s16 data_0209be64[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};

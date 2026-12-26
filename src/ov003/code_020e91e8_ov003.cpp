@@ -100,7 +100,7 @@ void Unkov003_020e92ac::func_ov003_020e92c8(Unkov003_020e9580B *a1) {
     mUnk_c68 = a1;
     mUnk_c60 = 0;
     mUnk_c64 = 0;
-    this->func_ov003_020e9860();
+    func_ov003_020e9860();
 }
 
 void Unkov003_020e92ac::func_ov003_020e92f4() {
@@ -128,7 +128,7 @@ void Unkov003_020e92ac::func_ov003_020e92f4() {
     mUnk_c54 = 0;
     mUnk_c58 = 0;
     mUnk_c5c = 0;
-    this->func_ov003_020e9890();
+    func_ov003_020e9890();
 }
 
 s32 func_ov003_020e93ac(Unkov003_020e92ac *a0, s32 a1) {

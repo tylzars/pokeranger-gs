@@ -103,7 +103,7 @@ void CEnvEffectGimickStorm::func_v8(u32 a1) {
     v1 = mUnk_ec;
     switch (v1) {
         case 1:
-            this->func_v19();
+            func_v19();
             break;
         case 2:
             func_0203271c();

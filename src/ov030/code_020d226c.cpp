@@ -133,13 +133,13 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
                 case 1:
                     if (mUnk_1b200 != 0) {
                         func_0200b888(&mUnk_1adb0[0].mUnk_04, 2, 0x1000, 0);
-                        this->func_ov030_020d27dc(3, -1, 1, 8);
+                        func_ov030_020d27dc(3, -1, 1, 8);
                     }
                     break;
                 case 2:
                     if (mUnk_1b200 != 0) {
                         func_0200b888(&mUnk_1adb0[1].mUnk_04, 5, 0x1000, 0);
-                        this->func_ov030_020d27dc(3, 1, 1, 8);
+                        func_ov030_020d27dc(3, 1, 1, 8);
                     }
                     break;
                 case 3:
@@ -158,10 +158,10 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
                     v17 = v11 - 4;
                     if (Press020d226c(a1) == 1) {
                         if (v17 + (mUnk_1b1fc << 2) <= mUnk_1b1ec) {
-                            this->func_ov030_020d27dc(0, v17, 1, 1);
+                            func_ov030_020d27dc(0, v17, 1, 1);
                         }
                     } else if (v17 + (mUnk_1b1fc << 2) < mUnk_1b1ec) {
-                        this->func_ov030_020d27dc(0, v17, 1, 1);
+                        func_ov030_020d27dc(0, v17, 1, 1);
                     }
                     break;
             }
@@ -191,9 +191,9 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
                     }
                     if (v28 > v26) {
                         if (v27 < 0) {
-                            this->func_ov030_020d27dc(3, -1, 1, 1);
+                            func_ov030_020d27dc(3, -1, 1, 1);
                         } else {
-                            this->func_ov030_020d27dc(3, 1, 1, 1);
+                            func_ov030_020d27dc(3, 1, 1, 1);
                         }
                     }
                 }
@@ -217,24 +217,24 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
         } else {
             v30 = v2->mUnk_0a;
             if ((u16) (v30 & 0x80) != 0) {
-                this->func_ov030_020d27dc(2, 1, 4, 8);
+                func_ov030_020d27dc(2, 1, 4, 8);
             } else if ((u16) (v30 & 0x40) != 0) {
-                this->func_ov030_020d27dc(2, -1, 4, 8);
+                func_ov030_020d27dc(2, -1, 4, 8);
             }
             if (mUnk_1b1f0 == v6) {
                 v31 = v2->mUnk_0a;
                 if ((u16) (v31 & 0x20) != 0) {
-                    this->func_ov030_020d27dc(1, -1, 4, 8);
+                    func_ov030_020d27dc(1, -1, 4, 8);
                 } else if ((u16) (v31 & 0x10) != 0) {
-                    this->func_ov030_020d27dc(1, 1, 4, 8);
+                    func_ov030_020d27dc(1, 1, 4, 8);
                 }
             }
         }
     }
     v33 = mUnk_1b1f0;
     if (v33 != v6) {
-        this->func_ov030_020d1f18(v33);
-        this->func_ov030_020d21e8();
+        func_ov030_020d1f18(v33);
+        func_ov030_020d21e8();
     }
     a1->mUnk_9c = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
     a1->mUnk_94 = mUnk_1b1f0;

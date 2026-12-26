@@ -311,7 +311,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
         return;
     }
     if ((mUnk_1d8 & 0x8000000) == 0) {
-        this->func_v5(2, 0);
+        func_v5(2, 0);
     }
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2 > v1) {

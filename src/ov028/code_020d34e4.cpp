@@ -697,7 +697,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1 = -0x1000;
 
     for (s32 i = 0; i < 6; i++) {
-        CDemoObject *v2 = (CDemoObject *) this->func_ov028_020d41a8(a4 + i, 0x24e9, v1 >> 12, 5);
+        CDemoObject *v2 = (CDemoObject *) func_ov028_020d41a8(a4 + i, 0x24e9, v1 >> 12, 5);
 
         v2->mUnk_130 = a3;
         a1 += (data_020c20bc_inline(17) - 8) << 12;

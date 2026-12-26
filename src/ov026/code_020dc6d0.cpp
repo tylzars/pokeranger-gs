@@ -130,10 +130,10 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dcaec() {
     v2 = v1;
     v3 = func_ov026_020d22b8(mUnk_2420);
     if (func_ov026_020dcaec_inline(v3)) {
-        this->func_ov026_020dc6d0(0);
-        this->func_ov026_020dbaac();
+        func_ov026_020dc6d0(0);
+        func_ov026_020dbaac();
     } else {
-        this->func_ov026_020dc6d0(1);
+        func_ov026_020dc6d0(1);
         if (func_ov026_020d21b4(&mUnk_2642) != 0 && (v4 = func_ov026_020d2350(mUnk_2420, &mUnk_2642)) != -1) {
             v2 = mUnk_266c;
             if (v2 <= v4 && v3 > 7) {

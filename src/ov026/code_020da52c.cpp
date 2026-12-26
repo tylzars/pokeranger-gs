@@ -223,38 +223,38 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dadc0() {
     v1 = 1;
     v2 = gChapterProgress.func_0200148c()->mUnk_06;
     if ((u16) (v2 & 2) != 0) {
-        this->func_ov026_020dafbc(0);
+        func_ov026_020dafbc(0);
     } else if ((u16) (v2 & 1) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if ((&this->mUnk_10)->func_020174a8(0, 7) == 0x27) {
-                this->func_ov026_020dafbc(v1);
+            if ((&mUnk_10)->func_020174a8(0, 7) == 0x27) {
+                func_ov026_020dafbc(v1);
             } else {
-                this->func_ov026_020dafbc(2);
+                func_ov026_020dafbc(2);
             }
         }
     } else if ((u16) (v2 & 0x40) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if ((&this->mUnk_10)->func_020174a8(0, 7) != 0x27) {
-                this->func_020624f8(0xf2);
-                (&this->mUnk_10)
+            if ((&mUnk_10)->func_020174a8(0, 7) != 0x27) {
+                func_020624f8(0xf2);
+                (&mUnk_10)
                     ->func_0201734c(0, 7, 0x36, 0x27);
             }
         } else {
-            this->func_020624f8(0xf2);
-            (&this->mUnk_10)->func_02016d6c(0, 7, v1);
-            (&this->mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
+            func_020624f8(0xf2);
+            (&mUnk_10)->func_02016d6c(0, 7, v1);
+            (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x57);
         }
     } else if ((u16) (v2 & 0x80) != 0) {
         if (func_02016db0((struct Unk02016db0Y *) &((CMultiPlayModeSelectScene *) this)->mUnk_10, 0, 7) != 0) {
-            if ((&this->mUnk_10)->func_020174a8(0, 7) != 0x57) {
-                this->func_020624f8(0xf2);
-                (&this->mUnk_10)
+            if ((&mUnk_10)->func_020174a8(0, 7) != 0x57) {
+                func_020624f8(0xf2);
+                (&mUnk_10)
                     ->func_0201734c(0, 7, 0x36, 0x57);
             }
         } else {
-            this->func_020624f8(0xf2);
-            (&this->mUnk_10)->func_02016d6c(0, 7, v1);
-            (&this->mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
+            func_020624f8(0xf2);
+            (&mUnk_10)->func_02016d6c(0, 7, v1);
+            (&mUnk_10)->func_0201734c(0, 7, 0x36, 0x27);
         }
     } else {
         v1 = 0;
@@ -268,23 +268,23 @@ s32 CMultiPlayModeSelectScene::func_ov026_020dafbc(s32 a1) {
     v1 = 1;
     switch (a1) {
         case 1:
-            this->func_020624f8(5);
+            func_020624f8(5);
             mUnk_10.func_02016c84(0, 1, 1);
             mUnk_10.func_02016c84(0, 2, 0);
             mUnk_10.func_0201734c(0, 7, 0x36, 0x27);
-            this->func_v27(0x20);
+            func_v27(0x20);
             break;
         case 2:
-            this->func_020624f8(5);
+            func_020624f8(5);
             mUnk_10.func_02016c84(0, v1, 0);
             mUnk_10.func_02016c84(0, 2, v1);
             mUnk_10.func_0201734c(0, 7, 0x36, 0x57);
-            this->func_v27(0x23);
+            func_v27(0x23);
             break;
         case 0:
-            this->func_020624f8(6);
+            func_020624f8(6);
             mUnk_10.func_02016c84(0, 0, v1);
-            this->func_v27(v1);
+            func_v27(v1);
             break;
         default:
             v1 = 0;

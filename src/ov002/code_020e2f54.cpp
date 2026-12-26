@@ -70,7 +70,7 @@ void CFieldAuthoringEventState::func_ov002_020e2f54(u32 a1, s32 a2) {
     }
     mUnk_120[v1] = a2;
     mUnk_148[v1] = a1;
-    if (this->func_ov002_020e2eb4() == 0) {
+    if (func_ov002_020e2eb4() == 0) {
         mUnk_cc = 4;
     }
 }

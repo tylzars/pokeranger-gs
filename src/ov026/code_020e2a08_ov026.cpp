@@ -44,12 +44,12 @@ void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
-    (this->mUnk_25c8)->func_ov026_020d070c(1);
+    (mUnk_25c8)->func_ov026_020d070c(1);
     mUnk_10.func_02016750(0, 7, mUnk_2398->func_0200918c(0x10000f6, 2), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
-    (this->mUnk_25cc)->func_ov026_020d0c50(1);
+    (mUnk_25cc)->func_ov026_020d0c50(1);
     mUnk_10.func_02016750(0, 8, mUnk_2398->func_0200918c(0x10000f6, 0x11), 0, 0, 3, 0, 0);
 }
 
@@ -227,13 +227,13 @@ void CMultiPlaySealInfo::func_ov026_020e3294() {
     s32 v3;
     s32 v4;
     v1 = 0;
-    this->mUnk_04->func_02016704(1, v1++, 0, 0x1000115, -1, -1);
+    mUnk_04->func_02016704(1, v1++, 0, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 3; v2++) {
-        this->mUnk_04->func_02016704(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
+        mUnk_04->func_02016704(1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
     }
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        this->mUnk_04->func_02016704(1, v4 + 1, v3++, 0x1000115, -1, -1);
+        mUnk_04->func_02016704(1, v4 + 1, v3++, 0x1000115, -1, -1);
     }
 }
 

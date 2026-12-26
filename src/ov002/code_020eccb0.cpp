@@ -252,7 +252,7 @@ CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ed510(s32 a1) {
     if (mUnk_08 != 0) {
         for (u32 i = 0; i < mUnk_04; i++) {
             if (mUnk_08[i] == 0) {
-                mUnk_08[i] = this->func_ov002_020ecf5c(a1);
+                mUnk_08[i] = func_ov002_020ecf5c(a1);
                 v1 = (CFieldTargetObject *) mUnk_08[i];
                 mUnk_0c++;
                 break;
@@ -648,7 +648,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
     if (a1 < 0) {
         return;
     }
-    if (this->mUnk_7c0 == 0) {
+    if (mUnk_7c0 == 0) {
         data_020b617c.func_0202208c(a1);
         return;
     }

@@ -69,7 +69,7 @@ void CSkyShotObject::func_ov003_02112390() {
     mUnk_1dc.x = sp8.x;
     mUnk_1dc.y = sp8.y;
     mUnk_1dc.z = sp8.z;
-    mUnk_22c = func_ov003_02100968((struct Unkov003_02100394 *) this->mUnk_1d8, (struct Unk0207178c *) &mUnk_1dc);
+    mUnk_22c = func_ov003_02100968((struct Unkov003_02100394 *) mUnk_1d8, (struct Unk0207178c *) &mUnk_1dc);
     s32 v3 = (s32) (0xa646e000 / (s64) mUnk_22c);
     if (mUnk_278.z > 0 && sp14.z < 0) {
         s32 v5 = mUnk_264.z;
@@ -86,18 +86,18 @@ void CSkyShotObject::func_ov003_02112390() {
     }
     mUnk_148.mUnk_18 = v3;
     mUnk_148.mUnk_1c = v3;
-    s32 v8 = func_ov003_02100998((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &sp14);
+    s32 v8 = func_ov003_02100998((struct Unkov003_021007a8 *) mUnk_1d8, (struct Unk0207178c *) &sp14);
     mUnk_130 = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    func_ov003_021007a8((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &sp14, (s32 *) &sp4,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) mUnk_1d8, (struct Unk0207178c *) &sp14, (s32 *) &sp4,
                         (s32 *) &sp0);
     func_v9(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
         if (v8 < 0) {
             v8 = -v8;
         }
-        if (v8 <= 0x400000 && this->func_ov003_021127bc(FX_Mul(v3, mUnk_1f4) + 0x20000) != 1) {
+        if (v8 <= 0x400000 && func_ov003_021127bc(FX_Mul(v3, mUnk_1f4) + 0x20000) != 1) {
             return;
         }
     }
@@ -152,13 +152,13 @@ void CSkyShotObject::func_ov003_021125ec() {
     if (v2 >= 0x5000) {
         return;
     }
-    func_ov003_021007a8((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &spc, (s32 *) &sp8,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) mUnk_1d8, (struct Unk0207178c *) &spc, (s32 *) &sp8,
                         (s32 *) &sp4);
     func_v9(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mUnk_e48 & 0x80) == 0) {
         return;
     }
-    if (this->func_ov003_021126e8(&v3->mUnk_18) != 1) {
+    if (func_ov003_021126e8(&v3->mUnk_18) != 1) {
         return;
     }
     mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;

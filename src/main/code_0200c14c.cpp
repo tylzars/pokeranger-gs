@@ -267,7 +267,7 @@ void Unk020ab014::func_0200c664() {
     if (v1 == 0) {
         return;
     }
-    this->func_0200c37c(v1);
+    func_0200c37c(v1);
     data_020ab004 = 0;
 }
 
@@ -575,7 +575,7 @@ void Unk020ab234::func_0200cd48() {
     if (v1 == 0) {
         return;
     }
-    this->func_0200cbb0(v1);
+    func_0200cbb0(v1);
     data_020ab224 = 0;
 }
 

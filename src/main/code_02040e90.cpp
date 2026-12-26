@@ -192,13 +192,13 @@ void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     v1 = a2 - mUnk_bc;
     sp20 = mUnk_8c;
     sp1c = mUnk_90;
-    this->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
+    func_020416f8(&sp20, &sp1c, &sp18, &sp14);
     v3 = sp20 + sp18;
     v4 = sp1c + sp14;
-    this->func_020417f0(v2, v1);
+    func_020417f0(v2, v1);
     sp10 = mUnk_8c;
     spc = mUnk_90;
-    this->func_020416f8(&sp10, &spc, &sp8, &sp4);
+    func_020416f8(&sp10, &spc, &sp8, &sp4);
     v5 = sp8;
     v6 = sp10;
     v8 = sp4;

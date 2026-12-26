@@ -375,7 +375,7 @@ void UnkStruct_ov027_020e8268::func_ov027_020e848c() {
                 return;
             }
             ((CRangerNetScene *) mUnk_08)->func_ov027_020db608(mUnk_14, 0);
-            this->func_ov027_020e839c();
+            func_ov027_020e839c();
             break;
         case 2:
             break;
@@ -402,7 +402,7 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e84f8(s32 a1, s32 a2) {
 }
 
 void UnkStruct_ov027_020e84e0::func_ov027_020e8588() {
-    this->func_ov027_020e8c50(0);
+    func_ov027_020e8c50(0);
 }
 
 extern const s32 data_ov027_020ea494[];

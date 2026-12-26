@@ -355,7 +355,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc90c() {
 
     v1 = mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        this->func_ov003_020dc8ac();
+        func_ov003_020dc8ac();
         mUnk_1dc = 9;
     }
 }

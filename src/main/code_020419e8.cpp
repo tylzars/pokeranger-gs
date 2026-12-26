@@ -131,7 +131,7 @@ void CCaptureBG::func_02041d28() {
             mUnk_12e = 2;
             return;
         case 2:
-            this->func_02041b64();
+            func_02041b64();
             mUnk_12e = 3;
             return;
         case 3:
@@ -163,7 +163,7 @@ void CCaptureBG::func_v3(IDrawableListener *a1) {
 }
 
 void CCaptureBG::func_02041e98(s32 a1) {
-    this->func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
+    func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
 }
 
 void CCaptureBG::func_02041eb4(s32 a1, s32 a2) {

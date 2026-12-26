@@ -760,7 +760,7 @@ void CSignScene::func_ov007_020d1dd8() {
             v4 = v2;
             v2 = 0;
         }
-        this->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
     }
 }
 

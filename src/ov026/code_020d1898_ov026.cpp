@@ -930,11 +930,11 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
 s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
     switch (a1) {
         case 4:
-            this->func_020624f8(0xe6);
+            func_020624f8(0xe6);
             func_ov026_020d3668(1);
             break;
         case 0:
-            this->func_020624f8(0xe7);
+            func_020624f8(0xe7);
             mUnk_10.func_02016c84(0, 0, 1);
             if (mUnk_23c8 == 0) {
                 func_v27(1);
@@ -943,14 +943,14 @@ s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
             }
             break;
         case 0x17:
-            if (this->func_ov026_020d2ddc(0, 1) != 0) {
-                this->func_020624f8(0xf1);
+            if (func_ov026_020d2ddc(0, 1) != 0) {
+                func_020624f8(0xf1);
                 mUnk_240c = 1;
             }
             break;
         case 0x18:
-            if (this->func_ov026_020d2ddc(1, 1) != 0) {
-                this->func_020624f8(0xf1);
+            if (func_ov026_020d2ddc(1, 1) != 0) {
+                func_020624f8(0xf1);
                 mUnk_240c = 1;
             }
             break;
@@ -985,11 +985,11 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
             mUnk_10.func_02017c64(1);
             v2 = mUnk_23cc;
             if (v2 == 3) {
-                this->func_ov026_020d2ddc(0, 1);
+                func_ov026_020d2ddc(0, 1);
                 func_v24();
             } else {
                 mUnk_23cc = 3;
-                this->func_ov026_020d2ddc(v2, 1);
+                func_ov026_020d2ddc(v2, 1);
                 mUnk_10.func_02017f4c(0x1000);
                 func_ov026_020d3334();
             }

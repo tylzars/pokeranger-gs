@@ -84,7 +84,7 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
     v1 = mUnk_a8.mUnk_14;
     mUnk_a8.mUnk_14 = v1;
-    this->func_020292c4(&mUnk_a8);
+    func_020292c4(&mUnk_a8);
     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;

@@ -921,7 +921,7 @@ void CFieldWildPokemon::func_v62(s32 a1) {
 void CFieldWildPokemon::func_v63(Unk020031ac *a1) {
     Unk020031ac *v1;
 
-    v1 = this->func_v11();
+    v1 = func_v11();
     FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_bac = a1->mUnk_00;
     mUnk_bb0 = a1->mUnk_04;

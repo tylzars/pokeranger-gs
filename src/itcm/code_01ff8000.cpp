@@ -68,7 +68,7 @@ void CDLChainProcessor::func_01ff80ec() {
         return;
     }
     mUnk_14 = mUnk_14 + 1;
-    this->func_01ff806c(1);
+    func_01ff806c(1);
 }
 
 void CDLChainProcessor::func_v0() {

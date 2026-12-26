@@ -311,7 +311,7 @@ void CCaptureUpper::func_ov003_020d5ca0() {
                     return;
                 }
             }
-            this->func_ov003_020d5a50(v3);
+            func_ov003_020d5a50(v3);
             v5 = mUnk_0c;
             v5->func_v3();
             v6 = mUnk_0c;

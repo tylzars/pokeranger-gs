@@ -58,7 +58,7 @@ s32 Unk020628b4::func_02062d28(void **a1) {
     func_020629b8(this);
     s32 v1;
     do {
-        v1 = this->func_02062a58(6);
+        v1 = func_02062a58(6);
         if (v1 == -2) {
             return 1;
         }
@@ -294,7 +294,7 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CTutorialObject *v1;
 
     func_020639b0(1);
-    v1 = (CTutorialObject *) this->func_020639a4(a1);
+    v1 = (CTutorialObject *) func_020639a4(a1);
     v1->mUnk_260 = v1->mUnk_260 | 4;
     v1->mUnk_80 = a5;
     v1->func_v9(a3, a4);
@@ -732,7 +732,7 @@ void CTutorialObject::func_0206435c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a
     mUnk_29c = a2;
     mUnk_2a0 = a3;
     mUnk_2a4 = a4;
-    v1 = (s32) func_0200e9cc(this->mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    v1 = (s32) func_0200e9cc(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
     func_02010668((void *) v1, 0);
     func_v5(1, 1);
     if (v1 == 0) {

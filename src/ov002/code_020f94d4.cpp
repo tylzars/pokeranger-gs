@@ -1010,6 +1010,6 @@ void CFieldPokemon::func_v36(s32 a1) {
 }
 
 CFieldWildPokemon::CFieldWildPokemon() {
-    this->func_v4();
+    func_v4();
     mUnk_c04 = 0;
 }

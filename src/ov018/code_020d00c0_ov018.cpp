@@ -1065,11 +1065,11 @@ void CStylerCustomScene::func_ov018_020d2fe8() {
     mUnk_23c0[4] = mUnk_23dc[4];
     mUnk_23c0[5] = mUnk_23dc[5];
     mUnk_23c0[6] = mUnk_23dc[6];
-    this->func_ov018_020d0a68();
+    func_ov018_020d0a68();
     func_ov018_020d0e5c();
-    this->func_ov018_020d0f68();
+    func_ov018_020d0f68();
     func_ov018_020d190c(0, 0);
-    this->func_ov018_020d2b80();
+    func_ov018_020d2b80();
     data_020bd32c.func_0205d734(0, mUnk_23c0[0]);
     data_020bd32c.func_0205d734(1, mUnk_23c0[1]);
     data_020bd32c.func_0205d734(2, mUnk_23c0[2]);

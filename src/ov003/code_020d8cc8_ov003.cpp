@@ -55,7 +55,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 func_ov003_020d8f48();
                 return;
             }
-            v4 = func_ov003_020e3298((Unkov003_020df8bc_4 *) this->mUnk_243c);
+            v4 = func_ov003_020e3298((Unkov003_020df8bc_4 *) mUnk_243c);
             func_ov003_020d8ee0();
             func_ov003_020d8f48();
             if (v4 == 0) {
@@ -72,7 +72,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                     return;
                 case 2:
                     data_020b617c.func_020220ac(0x156, 0);
-                    func_ov003_020d41c8((Unkov003_020d41c8Z *) this->mUnk_2438, 2);
+                    func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 2);
                     mUnk_23ac = 3;
                     return;
             }
@@ -93,7 +93,7 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                 mUnk_23b0 = 1;
                 return;
             }
-            func_ov003_020d41c8((Unkov003_020d41c8Z *) this->mUnk_2438, 2);
+            func_ov003_020d41c8((Unkov003_020d41c8Z *) mUnk_2438, 2);
             mUnk_23ac = 3;
             break;
         case 3:

@@ -509,13 +509,13 @@ void CFaderBase::func_020222e4(s32 a1, s32 a2) {
     }
     v1 = mUnk_10;
     if (v1 == 2) {
-        this->func_02022284(a1, 0x10, 0);
+        func_02022284(a1, 0x10, 0);
         return;
     }
     if (v1 != 1) {
         return;
     }
-    this->func_02022284(a1, -0x10, 0);
+    func_02022284(a1, -0x10, 0);
 }
 
 void CFaderBase::func_02022324(s32 a1, s32 a2) {
@@ -526,13 +526,13 @@ void CFaderBase::func_02022324(s32 a1, s32 a2) {
     }
     v1 = mUnk_10;
     if (v1 == 2) {
-        this->func_02022284(a1, (s16) func_v2(), 0x10);
+        func_02022284(a1, (s16) func_v2(), 0x10);
         return;
     }
     if (v1 != 1) {
         return;
     }
-    this->func_02022284(a1, (s16) func_v2(), -0x10);
+    func_02022284(a1, (s16) func_v2(), -0x10);
 }
 
 s32 CFaderBase::func_020223a4() {

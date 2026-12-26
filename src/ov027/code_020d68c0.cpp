@@ -260,7 +260,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6b70() {
                         DisconnectOtherLinkMembers(GetMacTailOfMemberWithNotice(0));
                         mUnk_11e = 8;
                         mUnk_00->func_ov027_020db608(0xba, 0);
-                        this->func_ov027_020d69c8();
+                        func_ov027_020d69c8();
                         return;
                     }
                     mUnk_11f = 7;
@@ -373,7 +373,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             SplitPeerId(GetMacTailOfMemberWithNotice(0), &mUnk_160, &mUnk_164);
             mUnk_168 = func_ov027_020d76a0((u16 *) (mUnk_2c + 0x18));
             mUnk_00->func_ov027_020db608(0xc4, 0);
-            this->func_ov027_020d69c8();
+            func_ov027_020d69c8();
             mUnk_110 = 0xe10;
             break;
         case 0x14:
@@ -400,7 +400,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
             mUnk_11e = 9;
             mUnk_110 = 0xe10;
             mUnk_00->func_ov027_020db608(0xc9, 0);
-            this->func_ov027_020d69c8();
+            func_ov027_020d69c8();
             break;
         case 9:
             if (HasMemberWithNotice() == 0) {
@@ -444,7 +444,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             mUnk_110 = 0x1e;
             mUnk_11e = 1;
             mUnk_00->func_ov027_020db608(0xce, 0);
-            this->func_ov027_020d69c8();
+            func_ov027_020d69c8();
             break;
         case 1: {
             const u16 *v3;
@@ -589,7 +589,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d74e8(s32 a1) {
 }
 
 void UnkStruct_ov027_020d68c0::func_ov027_020d750c() {
-    this->func_ov027_020d74e8(8);
+    func_ov027_020d74e8(8);
 }
 
 s32 UnkStruct_ov027_020d68c0::func_ov027_020d751c() {
@@ -698,7 +698,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
                 if (func_ov027_020d0c50() == 0) {
                     return;
                 }
-                this->func_ov027_020d74e8(3);
+                func_ov027_020d74e8(3);
                 return;
             }
             if (v2 != 5) {
@@ -717,7 +717,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d76c8() {
             func_ov027_020d07e8();
             return;
         case 0x14:
-            this->func_ov027_020d74e8(8);
+            func_ov027_020d74e8(8);
             return;
         case 0x19:
             return;
@@ -763,10 +763,10 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7834() {
             break;
         case 0xa:
             mUnk_00->func_ov027_020db608(0x61, 0);
-            this->func_ov027_020d74e8(4);
+            func_ov027_020d74e8(4);
             break;
         case 0x14:
-            this->func_ov027_020d74e8(8);
+            func_ov027_020d74e8(8);
             break;
         case 0x19:
             break;
@@ -798,13 +798,13 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
                 break;
             }
             if (mUnk_10 != 0) {
-                if (this->func_ov027_020d69bc() <= 1) {
+                if (func_ov027_020d69bc() <= 1) {
                     break;
                 }
                 mUnk_00->func_ov027_020db608(0x73, 0);
                 mUnk_10 = 0;
             } else {
-                if (this->func_ov027_020d69bc() > 1) {
+                if (func_ov027_020d69bc() > 1) {
                     break;
                 }
                 mUnk_00->func_ov027_020db608(0x74, 0);
@@ -816,14 +816,14 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d79bc() {
             if (state == 4 || state == 6) {
                 func_ov027_020d0c84((void *) mUnk_1c, (void *) mUnk_1c);
                 mUnk_00->func_ov027_020db608(0x62, 0);
-                this->func_ov027_020d74e8(7);
+                func_ov027_020d74e8(7);
             }
             break;
         }
         case 0xc:
             break;
         case 0x14:
-            this->func_ov027_020d74e8(8);
+            func_ov027_020d74e8(8);
             break;
         case 0x19:
             break;
@@ -870,10 +870,10 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7b78() {
         }
         case 0x19:
             mUnk_00->func_ov027_020db608(mUnk_158 + 0x63, 0);
-            this->func_ov027_020d74e8(8);
+            func_ov027_020d74e8(8);
             break;
         case 0x14:
-            this->func_ov027_020d74e8(8);
+            func_ov027_020d74e8(8);
             break;
         case 0x13:
             mUnk_00->func_ov027_020db608(0x72, 0);

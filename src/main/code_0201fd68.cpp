@@ -502,11 +502,11 @@ s32 UnkStruct_0201fd68::func_02020c60(Unk0201fd68E **a1, s32 *a2) {
             if (!a1[v1]) {
                 break;
             }
-            this->mUnk_3478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
-            if (a2[v1] >> 0xc == 1 || this->mUnk_3478 >= 0x352) {
+            mUnk_3478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
+            if (a2[v1] >> 0xc == 1 || mUnk_3478 >= 0x352) {
                 s32 v2 = a1[v1] ? a1[v1]->mUnk_08 : -1;
-                if (this->mUnk_3534 == 3) {
-                    this->mUnk_3478 = 0x3e8;
+                if (mUnk_3534 == 3) {
+                    mUnk_3478 = 0x3e8;
                 }
                 return v2;
                 break;

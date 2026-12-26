@@ -78,10 +78,10 @@ const struct UnkU8x2 *data_ov003_0211d350[11] = {
 void CSkyPlayer::func_ov003_0210c32c() {
     switch (mUnk_258) {
         case 4:
-            this->func_ov003_0210d1f0();
+            func_ov003_0210d1f0();
             break;
         case 2:
-            if (this->func_ov003_0210d054() == 1) {
+            if (func_ov003_0210d054() == 1) {
                 mUnk_258 = 3;
             }
             break;
@@ -89,7 +89,7 @@ void CSkyPlayer::func_ov003_0210c32c() {
             ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101c74();
             break;
         case 0xb:
-            this->func_ov003_0210d338();
+            func_ov003_0210d338();
             break;
         case 8:
             if (mUnk_25c == 0) {
@@ -108,9 +108,9 @@ void CSkyPlayer::func_ov003_0210c32c() {
             ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101ce0();
             break;
     }
-    this->func_ov003_0210dea8();
-    this->func_ov003_0210c534();
-    this->func_ov003_0210dd68();
+    func_ov003_0210dea8();
+    func_ov003_0210c534();
+    func_ov003_0210dd68();
 }
 
 void CSkyPlayer::func_ov003_0210c3ec() {
@@ -122,14 +122,14 @@ void CSkyPlayer::func_ov003_0210c3ec() {
     switch (v1) {
         case 1:
             v2->func_ov003_02101c74();
-            this->func_ov003_0210c91c();
+            func_ov003_0210c91c();
             func_ov003_0210ccd8();
             func_ov003_0210c5ac();
             break;
         case 6:
             mUnk_258 = 7;
         case 7:
-            this->func_ov003_0210c91c();
+            func_ov003_0210c91c();
             func_ov003_0210ccd8();
             func_ov003_0210c5ac();
             break;

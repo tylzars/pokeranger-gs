@@ -158,7 +158,7 @@ s32 CSkyActor::func_ov003_0210a67c(Unkov003_0210a67cY *a1) {
     if ((mUnk_1e8 & 0x100) != 0) {
         return 0xa646e - a1->mUnk_08;
     }
-    return func_ov003_02100968((Unkov003_02100394 *) this->mUnk_1d8, (Unk0207178c *) a1);
+    return func_ov003_02100968((Unkov003_02100394 *) mUnk_1d8, (Unk0207178c *) a1);
 }
 
 s32 func_ov003_0210a974(...);
@@ -234,7 +234,7 @@ void CSkyShadow::func_ov003_0210a90c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 
     mUnk_218 = a2;
     mUnk_21c = a3;
     mUnk_220 = a4;
-    this->func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
+    func_02010668(func_0200e9cc(mUnk_224, mUnk_218, mUnk_21c, mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
 void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, Unk0201071cF *a5, s32 a6) {

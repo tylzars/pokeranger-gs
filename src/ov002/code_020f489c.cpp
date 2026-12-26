@@ -39,7 +39,7 @@ void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
 
     v1 = mUnk_858;
     if (v1 == 2 || v1 == 6) {
-        this->func_ov002_020f4d20();
+        func_ov002_020f4d20();
     }
     if (a2 == func_v52()) {
         return;
@@ -91,14 +91,14 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(struct Unkov002_020f49a0
                 v3 = 0;
             }
             if (v3 != 0 && v3 == data_020b99f8->func_020443e8((s16) data_020b874c_inline2(v2)->mUnk_08)) {
-                this->func_v62(v2);
+                func_v62(v2);
                 return;
             }
-            this->func_v33(v2);
+            func_v33(v2);
             break;
         case 2:
         case 6:
-            this->func_ov002_020f4d20();
+            func_ov002_020f4d20();
             break;
     }
 }
@@ -114,7 +114,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
     s32 v10;
 
     if (mUnk_858 != a1) {
-        this->func_02010968(0);
+        func_02010968(0);
         switch (a1) {
             case 0:
                 v1 = mUnk_868;
@@ -131,7 +131,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                     if (v4 == -1) {
                         v4 = 0;
                     }
-                    this->func_02010968((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
+                    func_02010968((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
                     func_v5(0, 0);
                 }
@@ -179,9 +179,9 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 } else {
                     func_v5(v10, 0);
                     if (a1 != 2 && a1 == 6) {
-                        this->func_02010968(0);
+                        func_02010968(0);
                     } else {
-                        this->func_02010968(0x6000);
+                        func_02010968(0x6000);
                     }
                     mUnk_924 = 0;
                 }

@@ -263,7 +263,7 @@ void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     long v1 = a4;
     v2 = a5;
     OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
-    this->func_ov028_020d5d20(sp4);
+    func_ov028_020d5d20(sp4);
     mUnk_e1f8 = NNS_GfdDefaultFuncAllocTexVram(mUnk_e1e8, 0, 0);
     v3 = NNS_GfdDefaultFuncAllocPlttVram(mUnk_e1ec, 0, 0);
     mUnk_e1fc = v3;
@@ -465,7 +465,7 @@ void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
         return;
     }
     v18 = mUnk_e1c8;
-    this->func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
+    func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
 }
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -621,7 +621,7 @@ void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    this->func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
+    func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6cb0(struct UnkS32x2 *a1) {
