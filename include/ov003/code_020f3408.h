@@ -18,7 +18,7 @@ class CCapturePokemon;
 struct Unkov003_020f49f0Z;
 
 typedef s32 (*FN)(...);
-struct Unk020b7988;
+struct Unk02061940B;
 
 class CCapturePokemonState;
 class CCapturePokemonManage : public CActorManage {
@@ -37,7 +37,7 @@ public:
     void func_ov003_020f3464();
     void func_ov003_020f34cc();
     void func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2);
-    CCapturePokemon *func_ov003_020f37b8(s32 a1, s32 a2, Unk020b7988 *a3, FN **a4);
+    CCapturePokemon *func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, FN **a4);
     s32 func_ov003_020f3ac0();
     s32 func_ov003_020f3b38();
     s32 func_ov003_020f3bb0();

@@ -403,7 +403,7 @@ void CCaptureContext::func_ov003_020d2644() {
     struct Unkov003_020d2644Z *a;
     struct Unkov003_020d2644Y *v1;
     u32 v2;
-    struct Unk020b7988 *v3;
+    Unk02061940B *v3;
     struct Unkov003_020d2644Z *v4;
     struct Unkov003_020edb9c *v5;
     struct Unkov003_020edb9c *v6;
@@ -413,7 +413,7 @@ void CCaptureContext::func_ov003_020d2644() {
     v1 = (Unkov003_020d2644Y *) (func_v20());
     v2 = 0;
     if (v2 < v1->mUnk_1c) {
-        v3 = (Unk020b7988 *) &data_020b797c.mUnk_0c;
+        v3 = data_020b797c.mUnk_0c;
         v4 = &v1->mUnk_20;
         do {
             if (func_ov003_020d40cc()) {

@@ -180,17 +180,12 @@ struct Unkov003_020e433c {
     /* 07 */ u8 mUnk_07;
 };
 
-struct Unkov003_020e433cZ {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
     CCaptureCommandManage *v1;
     s32 v2;
     u16 v3;
     s32 v4;
-    struct Unkov003_020e433cZ *v5;
+    CActor *v5;
     s16 v6;
     s32 v8;
     Unk02012f04_2 sp4;
@@ -201,7 +196,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
         sp4.func_02012f04((*&data_ov003_0211e22c));
-        v5 = (Unkov003_020e433cZ *) sp4.func_02012f54();
+        v5 = sp4.func_02012f54();
         if (v5) {
             v6 = v4;
             do {
@@ -209,7 +204,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
                     v1->func_v5(v8, v6, v2, v3);
                 }
-                v5 = (Unkov003_020e433cZ *) sp4.func_02012f54();
+                v5 = sp4.func_02012f54();
             } while (v5);
         }
     }

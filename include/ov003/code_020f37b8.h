@@ -8,7 +8,6 @@ class UnkStruct_ov003_020ee51c;
 
 class CCapturePokemon;
 class IDrawableListener;
-struct Unk020b7988;
 
 struct Unkov003_020f3968Z;
 

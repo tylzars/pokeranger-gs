@@ -14,7 +14,6 @@ class CCaptureContext;
 struct Unkov003_020d0c58B;
 struct Unkov003_020d1578B;
 struct Unkov003_020d1634;
-struct Unkov003_020d1670Z;
 struct Unkov003_020e498cY;
 class CCapturePokemon;
 struct Unkov003_020f24c0;
@@ -116,11 +115,6 @@ struct Unkov003_020d1634 {
     /* 00 */ u8 pad_00[0x1];
     /* 01 */ u8 mUnk_01[0x15];
     /* 16 */ u16 mUnk_16;
-};
-
-struct Unkov003_020d1670Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov003_0211e14c {

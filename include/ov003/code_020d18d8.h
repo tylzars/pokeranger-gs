@@ -34,13 +34,6 @@ void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 
 #include "main/code_02010000.h"
 #include "ov003/code_020e6140.h"
 
-struct Unk020b7988 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-};
-
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk02010668;

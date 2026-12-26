@@ -45,13 +45,13 @@ s32 func_ov003_020d1660(void) {
 
 s32 func_ov003_020d1670(s32 a0) {
     Unk02012f04_2 *v3;
-    struct Unkov003_020d1670Z *v2;
+    CActor *v2;
     s32 v1;
     Unk02012f04_2 b0;
 
     b0.func_02012f04(&data_ov003_02122174);
     v1 = 0;
-    v2 = (struct Unkov003_020d1670Z *) (void *) b0.func_02012f54();
+    v2 = b0.func_02012f54();
     if (v2) {
         v3 = &b0;
         do {
@@ -59,7 +59,7 @@ s32 func_ov003_020d1670(s32 a0) {
                 return v2->mUnk_08 & 0xff;
             }
             v1++;
-            v2 = (struct Unkov003_020d1670Z *) (void *) v3->func_02012f54();
+            v2 = v3->func_02012f54();
         } while (v2);
     }
     return 0xff;

@@ -68,7 +68,7 @@ s32 func_ov003_020fe0e8(s32 *a0) {
 
     v1 = data_ov003_0211e22c_inline();
     data_020b797c.func_02041998((u16) *a0, 0, 0, 0);
-    struct Unk020b7988 *pD = (Unk020b7988 *) &data_020b797c.mUnk_0c;
+    Unk02061940B *pD = data_020b797c.mUnk_0c;
     v2 = (Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = v1->func_ov003_020f37b8(0, 1, pD, (FN **) v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;

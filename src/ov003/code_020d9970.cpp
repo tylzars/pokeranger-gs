@@ -111,7 +111,7 @@ struct Unkov003_020d9b80Z {
 void func_ov003_020d9b80(Unkov003_020d9b80Z *a0) {
     struct Unk020418d4Z *w = data_020b797c.mUnk_6c;
     s32 i;
-    struct Unk020b7988 *x = (Unk020b7988 *) &data_020b797c.mUnk_0c;
+    Unk02061940B *x = data_020b797c.mUnk_0c;
     a0->mUnk_00 = 0;
     for (s32 i = 0; i < 8; i++) {
         a0->mUnk_04[i] = -1;

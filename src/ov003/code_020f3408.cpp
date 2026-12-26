@@ -1,6 +1,7 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "main/code_02000b98.h"
+#include "main/code_0206149c.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
@@ -224,7 +225,7 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     return found;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk020b7988 *a3, FN **a4) {
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk02061940B *a3, FN **a4) {
     CCapturePokemon *v2;
     CCapturePokemon *v6;
     Unkov003_020f26f4B *v7;
