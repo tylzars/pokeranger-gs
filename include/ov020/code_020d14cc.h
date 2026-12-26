@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unkov020_020d1dc4;
-struct Unkov020_020d1918_2;
 struct Unkov020_020d1878Y;
 class CNameEntryScene;
 struct Unkov020_020d2100Z;
@@ -12,5 +10,3 @@ struct Unkov020_020d2100Z {
     /* 0 */ s32 pad_00[1];
 };
 
-s32 func_ov020_020d1c00(s32 a0, s32 a1);
-void func_ov020_020d1dc4(struct Unkov020_020d1dc4 *a0);

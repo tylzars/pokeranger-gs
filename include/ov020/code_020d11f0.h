@@ -22,6 +22,8 @@ public:
     CNameEntryScene();
     void func_ov020_020d1214();
     void func_ov020_020d13ec();
+    void func_ov020_020d1dc4();
+    s32 func_ov020_020d1c00(s32 a1);
     s32 func_ov020_020d14cc();
     s32 func_ov020_020d17f4();
     void func_ov020_020d1878();
