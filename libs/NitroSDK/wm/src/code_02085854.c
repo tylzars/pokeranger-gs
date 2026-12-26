@@ -19,7 +19,7 @@ s32 func_02085864(struct Unkov027_020d03acB *a0, void (*a1)(...), u16 a2, s32 a3
 
 s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
     s32 v1;
-    struct Unk02085730Z *v2;
+    WMArm9Buf *v2;
     s32 v3;
 
     v1 = WM_Init(a0, a2);
@@ -27,8 +27,8 @@ s32 func_0208587c(void *a0, s32 (*a1)(...), u16 a2, s32 a3) {
         return v1;
     }
     WMi_SetCallbackTable(0, (WirelessMessageCallback) a1);
-    v2 = (void *) GetSystemWork();
-    v3 = WMi_SendCommand(0, 4, v2->mUnk_00, v2->mUnk_04, v2->mUnk_10, a3);
+    v2 = GetSystemWork();
+    v3 = WMi_SendCommand(0, 4, v2->mUnk_000, v2->st, v2->mUnk_010, a3);
     if (v3 == 0) {
         v3 = 2;
     }

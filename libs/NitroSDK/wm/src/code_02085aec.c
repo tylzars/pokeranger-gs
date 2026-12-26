@@ -18,7 +18,7 @@ int WM_EndParent(WirelessMessageCallback callback) {
 }
 
 s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
-    Unk02085aec m;
+    StartScanRequest m;
     s32 r;
 
     r = WMi_CheckStateEx(3, 2, 3, 5);
@@ -35,16 +35,16 @@ s32 WM_StartScan(WirelessMessageCallback callback, ScanParam *param) {
         return 6;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_BEGIN_SEARCH, callback);
-    m.mUnk_00 = WIRELESS_REQUEST_BEGIN_SEARCH;
-    m.mUnk_02 = param->mChannel;
-    m.mUnk_04 = param->mScanBuf;
-    m.mUnk_08 = param->mMaxChannelTime;
-    m.mUnk_0a[0] = param->mBssid[0];
-    m.mUnk_0a[1] = param->mBssid[1];
-    m.mUnk_0a[2] = param->mBssid[2];
-    m.mUnk_0a[3] = param->mBssid[3];
-    m.mUnk_0a[4] = param->mBssid[4];
-    m.mUnk_0a[5] = param->mBssid[5];
+    m.mApiid = WIRELESS_REQUEST_BEGIN_SEARCH;
+    m.mChannel = param->mChannel;
+    m.mScanBuf = param->mScanBuf;
+    m.mMaxChannelTime = param->mMaxChannelTime;
+    m.mBssid[0] = param->mBssid[0];
+    m.mBssid[1] = param->mBssid[1];
+    m.mBssid[2] = param->mBssid[2];
+    m.mBssid[3] = param->mBssid[3];
+    m.mBssid[4] = param->mBssid[4];
+    m.mBssid[5] = param->mBssid[5];
     r = WMi_SendCommandDirect(&m, sizeof(m));
     if (r == 0) {
         r = 2;

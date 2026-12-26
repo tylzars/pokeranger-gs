@@ -16,17 +16,18 @@ s32 WM_StartScanEx(WirelessMessageCallback a0, ScanExParam *a1);
 }
 #endif
 
-struct Unk02071754B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c[6];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 mUnk_16[WIRELESS_SSID_MAX_LENGTH];
-    /* 36 */ u16 mUnk_36;
+// The request block of WM_StartScanEx.
+struct StartScanExRequest {
+    /* 00 */ u16 mApiid;
+    /* 02 */ u16 mChannelList;
+    /* 04 */ void *mScanBuf;
+    /* 08 */ u16 mScanBufSize;
+    /* 0a */ u16 mMaxChannelTime;
+    /* 0c */ u8 mBssid[6];
+    /* 12 */ u16 mScanType;
+    /* 14 */ u16 mSsidLength;
+    /* 16 */ u8 mSsid[WIRELESS_SSID_MAX_LENGTH];
+    /* 36 */ u16 mSsidMatchLength;
     /* 38 */ u8 mUnk_38[4];
 };
 

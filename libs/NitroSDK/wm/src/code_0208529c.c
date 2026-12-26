@@ -1,4 +1,5 @@
 #include "code_0208529c.h"
+#include "code_02084568.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 #include "code_02085004.h"
@@ -7,36 +8,34 @@
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
     s32 v2;
-    struct Unk02084ab0 *v1;
-    struct Unk0208529cB *v4;
-    struct Unk0208529cB *b0[15];
-    struct Unk0208529c *v5;
+    WMArm9Buf *v1;
+    WMMpRecvData *v4;
+    WMMpRecvData *b0[15];
 
-    v5 = (struct Unk0208529c *) a0;
-    v1 = (void *) GetSystemWork();
+    v1 = GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
     if (a1 < 1 || a1 > 0xf) {
         return 0;
     }
-    DC_InvalidateRange(&v1->mUnk_04->mUnk_182, 2);
-    if ((v1->mUnk_04->mUnk_182 & (1 << a1)) == 0) {
+    DC_InvalidateRange(&v1->st->mConnectedChildren, 2);
+    if ((v1->st->mConnectedChildren & (1 << a1)) == 0) {
         return 0;
     }
-    if (v5->mUnk_04 == 0) {
+    if (a0->mCount == 0) {
         return 0;
     }
-    b0[0] = &v5->mUnk_0a;
+    b0[0] = &a0->mData;
     v2 = 0;
     do {
         v4 = b0[v2];
-        if (a1 == v4->mUnk_04) {
-            return (WMMpRecvData *) (v4);
+        if (a1 == v4->mAid) {
+            return v4;
         }
         v2++;
-        b0[v2] = (struct Unk0208529cB *) ((u32) b0[v2 - 1] + v5->mUnk_06);
-    } while (v2 < v5->mUnk_04);
+        b0[v2] = (WMMpRecvData *) ((u32) b0[v2 - 1] + a0->mLength);
+    } while (v2 < a0->mCount);
     return 0;
 }
 

@@ -4,7 +4,7 @@
 WMArm9Buf *GetSystemWork(void);
 
 s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e) {
-    Unk02071f88 m;
+    MeasureChannelRequest m;
     s32 r;
 
     GetSystemWork();
@@ -13,11 +13,11 @@ s32 WM_MeasureChannel(WirelessMessageCallback a, s32 b, s32 c, s32 d, u16 e) {
         return r;
     }
     WMi_SetCallbackTable(30, a);
-    m.mUnk_00 = 30;
-    m.mUnk_02 = b;
-    m.mUnk_04 = c;
-    m.mUnk_06 = d;
-    m.mUnk_08 = e;
+    m.mApiid = 30;
+    m.mCcaMode = b;
+    m.mEdThreshold = c;
+    m.mChannel = d;
+    m.mMeasureTime = e;
     r = WMi_SendCommandDirect(&m, 10);
     if (r == 0) {
         r = 2;

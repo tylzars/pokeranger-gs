@@ -4,14 +4,15 @@
 #include "types.h"
 #include "code_02084568.h"
 
-typedef struct Unk02071f88 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[2];
-} Unk02071f88;
+// The request block of WM_MeasureChannel.
+typedef struct MeasureChannelRequest {
+    /* 00 */ u16 mApiid;
+    /* 02 */ u16 mCcaMode;
+    /* 04 */ u16 mEdThreshold;
+    /* 06 */ u16 mChannel;
+    /* 08 */ u16 mMeasureTime;
+    /* 0a */ u8 pad_0a[0x2];
+} MeasureChannelRequest;
 
 #ifdef __cplusplus
 extern "C" {

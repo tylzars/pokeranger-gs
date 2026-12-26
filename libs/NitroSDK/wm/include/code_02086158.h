@@ -3,17 +3,16 @@
 #include "types.h"
 #include "code_02085794.h"
 
-struct Unk02086158;
-
-struct Unk02086158 {
-    /* 0 */ s32 mUnk_00;
+// The options block of WM_StartMPEx.
+struct MpStartParam {
+    /* 0 */ s32 mMask;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u8 mUnk_0c;
-    /* d */ u8 mUnk_0d;
-    /* e */ u8 mUnk_0e;
+    /* 8 */ u16 mFixedFrequency;
+    /* a */ u16 mDefaultRetryCount;
+    /* c */ u8 mMinPollBmpMode;
+    /* d */ u8 mSinglePacketMode;
+    /* e */ u8 mIgnoreFatalError;
     /* f */ u8 pad_0f[0x1];
 };
 

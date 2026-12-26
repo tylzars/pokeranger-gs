@@ -10,7 +10,7 @@ typedef struct WMMpRecvData {
 
 typedef struct WMMpRecvHeader {
     /* 00 */ u8 mUnk_00[4];
-    /* 04 */ u16 mCount;
+    /* 04 */ volatile u16 mCount;
     /* 06 */ u16 mLength;
     /* 08 */ u8 mUnk_08[2];
     /* 0a */ WMMpRecvData mData;

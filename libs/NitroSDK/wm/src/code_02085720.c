@@ -9,7 +9,7 @@ s32 WM_Enable(WirelessMessageCallback a0) {
 
 s32 func_02085730(s32 (*a0)(...), s32 a1) {
     s32 v1;
-    struct Unk02085730Z *v2;
+    WMArm9Buf *v2;
     s32 v3;
 
     v1 = WMi_CheckStateEx(1, 0);
@@ -17,8 +17,8 @@ s32 func_02085730(s32 (*a0)(...), s32 a1) {
         return v1;
     }
     WMi_SetCallbackTable(3, (WirelessMessageCallback) a0);
-    v2 = (void *) GetSystemWork();
-    v3 = WMi_SendCommand(3, 4, v2->mUnk_00, v2->mUnk_04, v2->mUnk_10, a1);
+    v2 = GetSystemWork();
+    v3 = WMi_SendCommand(3, 4, v2->mUnk_000, v2->st, v2->mUnk_010, a1);
     if (v3 == 0) {
         v3 = 2;
     }

@@ -378,15 +378,6 @@ void OS_DestroyThread(OSThread *thread) {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
-struct Unk0208bdf4_7 {
-    /* 00 */ struct Unk0208bdf4_7 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ struct Unk0208bb94B *mUnk_10;
-    /* 14 */ struct Unk0208bb94 *mUnk_14;
-};
-
 void func_020775fc();
 
 void func_020775d8(OSThread *a0, s32 a1) {
