@@ -32,7 +32,7 @@
 #include "main/code_0203271c.h"
 #include "registers.h"
 
-const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
+const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
 
 static inline u16 func_02033348_inline(s32 a0) {
@@ -353,6 +353,6 @@ s32 CEnvEffectPrimTri::func_v2(s32 a1, struct UnkS32x2 *a2) {
 }
 
 const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
-const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
+const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
 
 typedef s32 (*FN)(...);

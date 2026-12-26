@@ -71,8 +71,8 @@
 #include "main/data_020a8730.h"
 #include "main/code_02012214.h"
 
-u8 data_020a302c[9] = "loadmain";
 u8 data_020a3020[9] = "savemain";
+u8 data_020a302c[9] = "loadmain";
 extern u8 data_020a3020[];
 
 s32 Unk020b6208::func_020228ec(s32 a1) {

@@ -32,9 +32,9 @@ s32 NopAlwaysMinusOneFreePlttVramKey(void) {
 }
 
 // The managers installed until one of the linked-list managers takes over.
-u32 (*NNS_GfdDefaultFuncAllocTexVram)(s32 szByte, s32 is4x4comp,
-                                      s32 opt) = (u32(*)(s32, s32, s32)) NopAlwaysZeroAllocTexVramKey;
-s32 (*NNS_GfdDefaultFuncFreeTexVram)(u32) = (s32(*)(u32)) NopAlwaysMinusOneFreeTexVramKey;
 u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt,
                                        s32 opt) = (u32(*)(s32, s32, s32)) NopAlwaysZeroAllocPlttVramKey;
+s32 (*NNS_GfdDefaultFuncFreeTexVram)(u32) = (s32(*)(u32)) NopAlwaysMinusOneFreeTexVramKey;
+u32 (*NNS_GfdDefaultFuncAllocTexVram)(s32 szByte, s32 is4x4comp,
+                                      s32 opt) = (u32(*)(s32, s32, s32)) NopAlwaysZeroAllocTexVramKey;
 s32 (*NNS_GfdDefaultFuncFreePlttVram)(u32) = (s32(*)(u32)) NopAlwaysMinusOneFreePlttVramKey;
