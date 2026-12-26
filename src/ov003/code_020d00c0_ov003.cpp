@@ -42,17 +42,4 @@ void func_ov003_020d00c0(void) {
     MIi_CpuCopyFast(&sp0, data_ov003_0211de30.mUnk_04, 0x18);
 }
 
-struct Unkov003_02122498B;
 
-extern struct Unkov003_02122498B *data_ov003_02122498;
-extern struct Unkov003_02122498B *data_ov003_0212250c;
-
-extern struct Unkov003_02122498B *data_ov003_02122518;
-extern struct Unkov003_02122498B *data_ov003_02122524;
-extern struct Unkov003_02122498B *data_ov003_02122538;
-extern struct Unkov003_02122498B *data_ov003_02122544;
-extern struct Unkov003_02122498B *data_ov003_02122560;
-extern struct Unkov003_02122498B *data_ov003_02122680;
-extern struct Unkov003_02122498B *data_ov003_021227ac;
-extern struct Unkov003_02122498B *data_ov003_021227ec;
-extern struct Unkov003_02122498B *data_ov003_02122810;

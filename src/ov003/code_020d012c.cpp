@@ -32,6 +32,11 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "main/code_02047974.h"
+#include "ov003/code_020f8eac.h"
+#include "ov003/code_020fa7c8.h"
+#include "ov003/code_020fb4a8.h"
+#include "ov003/code_020fc174.h"
+#include "ov003/code_020fcd54.h"
 
 Unk0200d07c data_ov003_0211ddf0;
 
@@ -87,10 +92,18 @@ void CCaptureScene::LoadResource() {
     LoadResourceBase();
 }
 
-struct Unkov003_02122498B;
 
-extern struct Unkov003_02122498B *data_ov003_02122498;
-extern struct Unkov003_02122498B *data_ov003_0212250c;
+extern CCaptureBeforeState data_ov003_02122498;
+extern CCaptureNormalState data_ov003_0212250c;
+extern CCaptureWinState data_ov003_02122518;
+extern CCaptureLoseState data_ov003_02122524;
+extern CCaptureRunawayState data_ov003_02122538;
+extern CCaptureRewardState data_ov003_02122544;
+extern CCaptureResultState data_ov003_02122560;
+extern CCaptureAddBrowserState data_ov003_02122680;
+extern CCaptureCheckReleaseState data_ov003_021227ac;
+extern CCaptureIntrusionState data_ov003_021227ec;
+extern CCaptureDataChangeState data_ov003_02122810;
 
 void CCaptureScene::LoadResourceBase() {
     CCaptureContext *v1;
@@ -106,27 +119,27 @@ void CCaptureScene::LoadResourceBase() {
     v2 = data_ov003_0211dde0;
     if (v2->mUnk_4f == 0) {
         if ((v2->mUnk_2d & 1) == 0) {
-            mUnk_14 = (CCaptureState *) &data_ov003_02122498;
-            ((CCaptureState *) &data_ov003_02122498)->Init(data_ov003_0211dde0);
+            mUnk_14 = &data_ov003_02122498;
+            mUnk_14->Init(data_ov003_0211dde0);
             v5 = data_ov003_0211dde0;
             v5->mUnk_0c = v5->mUnk_10;
             v5->mUnk_10 = 8;
         } else {
-            mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-            ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
+            mUnk_14 = &data_ov003_0212250c;
+            mUnk_14->Init(data_ov003_0211dde0);
             v6 = data_ov003_0211dde0;
             v6->mUnk_0c = v6->mUnk_10;
             v6->mUnk_10 = 1;
         }
     } else if (v2->func_ov003_020d40fc() == 0) {
-        mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-        ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
+        mUnk_14 = &data_ov003_0212250c;
+        mUnk_14->Init(data_ov003_0211dde0);
         v3 = data_ov003_0211dde0;
         v3->mUnk_0c = v3->mUnk_10;
         v3->mUnk_10 = 1;
     } else {
-        mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
-        ((CCaptureState *) &data_ov003_0212250c)->Init(data_ov003_0211dde0);
+        mUnk_14 = &data_ov003_0212250c;
+        mUnk_14->Init(data_ov003_0211dde0);
         v4 = data_ov003_0211dde0;
         v4->mUnk_0c = v4->mUnk_10;
         v4->mUnk_10 = 1;
@@ -180,15 +193,6 @@ s32 CCaptureScene::func_ov003_020d0544() {
     return v2;
 }
 
-extern struct Unkov003_02122498B *data_ov003_02122518;
-extern struct Unkov003_02122498B *data_ov003_02122524;
-extern struct Unkov003_02122498B *data_ov003_02122538;
-extern struct Unkov003_02122498B *data_ov003_02122544;
-extern struct Unkov003_02122498B *data_ov003_02122560;
-extern struct Unkov003_02122498B *data_ov003_02122680;
-extern struct Unkov003_02122498B *data_ov003_021227ac;
-extern struct Unkov003_02122498B *data_ov003_021227ec;
-extern struct Unkov003_02122498B *data_ov003_02122810;
 
 void CCaptureScene::func_ov003_020d05c4() {
     CCaptureContext *v1;
@@ -207,37 +211,37 @@ void CCaptureScene::func_ov003_020d05c4() {
     v3 = 0;
     switch (v2) {
         case 8:
-            v3 = (CCaptureState *) &data_ov003_02122498;
+            v3 = &data_ov003_02122498;
             break;
         case 1:
-            v3 = (CCaptureState *) &data_ov003_0212250c;
+            v3 = &data_ov003_0212250c;
             break;
         case 2:
-            v3 = (CCaptureState *) &data_ov003_02122518;
+            v3 = &data_ov003_02122518;
             break;
         case 3:
-            v3 = (CCaptureState *) &data_ov003_02122524;
+            v3 = &data_ov003_02122524;
             break;
         case 4:
-            v3 = (CCaptureState *) &data_ov003_02122538;
+            v3 = &data_ov003_02122538;
             break;
         case 5:
-            v3 = (CCaptureState *) &data_ov003_02122544;
+            v3 = &data_ov003_02122544;
             break;
         case 9:
-            v3 = (CCaptureState *) &data_ov003_02122560;
+            v3 = &data_ov003_02122560;
             break;
         case 6:
-            v3 = (CCaptureState *) &data_ov003_021227ec;
+            v3 = &data_ov003_021227ec;
             break;
         case 0xa:
-            v3 = (CCaptureState *) &data_ov003_02122680;
+            v3 = &data_ov003_02122680;
             break;
         case 0xb:
-            v3 = (CCaptureState *) &data_ov003_021227ac;
+            v3 = &data_ov003_021227ac;
             break;
         case 0xc:
-            v3 = (CCaptureState *) &data_ov003_02122810;
+            v3 = &data_ov003_02122810;
             break;
         case 7: {
             s32 cur = v1->mUnk_18;
