@@ -58,7 +58,5 @@ public:
 void func_ov026_020d9a88(CMultiPlayLevelUpScene *a0);
 s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0);
 s32 func_ov026_020d9bbc(void *a0);
-s32 func_ov026_020d9d1c(s32 a0);
-s32 func_ov026_020da01c(void *a0);
 void func_ov026_020da128(struct Unkov026_020da128Z *a0);
 void func_ov026_020da338(s32 a0, s32 a1);
