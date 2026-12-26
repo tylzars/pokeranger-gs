@@ -49,7 +49,7 @@ struct Unkov003_0210ec64 {
     /* 40 */ s32 mUnk_40;
     /* 44 */ u8 pad_44[0x4];
     /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unkov003_02102218 mUnk_4c;
+    /* 4c */ struct Unkov003_02102004 mUnk_4c;
     /* ac */ u8 pad_ac[0x4];
     /* b0 */ s32 mUnk_b0;
 };
@@ -89,7 +89,7 @@ void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
         return;
     }
     v1 = (Unk02010668 *) func_0200e724((Unk0200e724Z *) a1, 0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    func_ov003_02102218((Unkov003_02102218 *) &a0->mUnk_4c, (Unkov003_02102218B *) v1->mUnk_18, 0);
+    a0->mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
     for (; v2 < a0->mUnk_04; v2++) {
         ((CActorManage *) a0)->func_02012934(0, 1);
@@ -124,7 +124,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     }
     CActorManage::func_v6(a1);
     mUnk_34 = 0;
-    func_ov003_02102004((Unkov003_02102004Y *) &mUnk_4c, a1);
+    mUnk_4c.func_ov003_02102004(a1);
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee24() {

@@ -55,6 +55,7 @@
 #include "main/code_02062d28.h"
 #include "fixed_arctangent.h"
 #include "main/code_02003060.h"
+#include "main/code_02012214.h"
 
 CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
     mUnk_21a = 0;
@@ -221,7 +222,7 @@ void CCapturePokemon::func_v28() {
         if (mUnk_369f != 0) {
             ((ScriptRunner *) &mUnk_298[0])->Reset();
             mUnk_298[0].ExecInstructions_inline2((s32) this);
-            StartNamedFunction(&mUnk_298[0], (Unk02021700B *) mUnk_294, (void *) data_ov003_0211bc74);
+            mUnk_298[0].StartNamedFunction(mUnk_294, data_ov003_0211bc74);
         }
     }
     mUnk_212 &= ~4;
@@ -306,7 +307,7 @@ struct Unk020108b8_9 {
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ struct Unk02011884 mUnk_20;
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
@@ -456,8 +457,8 @@ void func_ov003_020ef53c(Unk020108b8_9 *a0) {
         if (v3 != 0) {
             ((ScriptRunner *) a0->mUnk_1d8.mUnk_04.mUnk_bc)->Reset();
             *--a0->mUnk_1d8.mUnk_04.mUnk_c0 = a0;
-            StartNamedFunction((void *) a0->mUnk_1d8.mUnk_04.mUnk_bc, (Unk02021700B *) a0->mUnk_1d8.mUnk_04.mUnk_b8,
-                               (void *) &data_ov003_0211bc74);
+            ((ScriptRunner *) a0->mUnk_1d8.mUnk_04.mUnk_bc)
+                ->StartNamedFunction((void *) a0->mUnk_1d8.mUnk_04.mUnk_b8, &data_ov003_0211bc74);
         }
     }
     a0->mUnk_1d8.mUnk_04.mUnk_36 &= ~2;
@@ -630,7 +631,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     }
     Unkov003_020e16d0V w = func_ov003_020ef740_pos(obj);
     func_ov003_020ef740_put((CActor *) &obj->mUnk_3e20, func_ov003_020ef740_xy(w));
-    s16 *v8 = (s16 *) func_020126e4((Unk02012214 *) &obj->mUnk_20, 0);
+    s16 *v8 = (s16 *) obj->mUnk_20.func_020126e4(0);
     if (v8 != 0) {
         fx32 scale = obj->mUnk_228;
         fx32 x = v8[0] << 4;
@@ -1064,8 +1065,6 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
     }
 }
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 void CSkyCapturePokemon::func_ov003_020f0650(s32 a1) {
     s32 v1;
     s32 v2;
@@ -1092,14 +1091,14 @@ void CCapturePokemon::func_v29() {
     if (mUnk_294 == 0) {
         return;
     }
-    ExecInstructions(((u8 *) &mUnk_298[1]), 0xfffff);
+    mUnk_298[1].ExecInstructions(0xfffff);
     if ((mUnk_212 & 4) == 0) {
         return;
     }
     if (!func_ov003_020d1634()) {
         return;
     }
-    ExecInstructions(((u8 *) &mUnk_298[0]), 0xfffff);
+    mUnk_298[0].ExecInstructions(0xfffff);
 }
 
 void CCapturePokemon::func_v3() {
@@ -1141,7 +1140,7 @@ void CCapturePokemon::func_v3() {
         mUnk_720.func_ov003_020f4810(n->mUnk_00, o->mUnk_04 + (g->mUnk_49 << 12));
         mUnk_720.func_ov003_020f46e0();
         if ((mUnk_213 & 0xf) != 0) {
-            struct UnkStruct_020126e4B *h = (UnkStruct_020126e4B *) func_020126e4((Unk02012214 *) &mUnk_20, 0);
+            struct UnkStruct_020126e4B *h = mUnk_20.func_020126e4(0);
 
             if (h != NULL) {
                 s32 j = MUL_FIXED12_ROUNDED(h->mUnk_00 << 4, mUnk_228);
@@ -1154,7 +1153,7 @@ void CCapturePokemon::func_v3() {
             b = TRUE;
         }
         if (mUnk_3a78.mUnk_04_0) {
-            struct UnkStruct_020126e4B *h = (UnkStruct_020126e4B *) func_020126e4((Unk02012214 *) &mUnk_20, 0);
+            struct UnkStruct_020126e4B *h = mUnk_20.func_020126e4(0);
 
             if (h != NULL) {
                 s32 j = MUL_FIXED12_ROUNDED(h->mUnk_00 << 4, mUnk_228);
@@ -1359,7 +1358,7 @@ struct Unk020108b8_2 {
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ struct Unk02011884 mUnk_20;
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;

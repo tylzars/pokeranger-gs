@@ -12,6 +12,7 @@
 #include "main/code_020522c0.h"
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020d6408.h"
+#include "main/code_02012214.h"
 
 struct Unkov002_020d3568;
 struct Unk01ff8050B;
@@ -21,7 +22,6 @@ struct CG2DCell;
 struct Unk0200bb78;
 struct Unk02010668;
 struct Unk020114d4;
-struct Unk020126e4;
 struct Unk02012934;
 struct Unk02012e70;
 struct Unk02013d90;
@@ -81,8 +81,8 @@ struct Unk02012934 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 pad_0c[0x10];
     /* 01c */ s32 mUnk_1c;
-    /* 020 */ struct Unk020126e4 mUnk_20;
-    /* 084 */ u8 pad_84[0xa0];
+    /* 020 */ UnkStruct_020126e4 mUnk_20;
+    /* 0b0 */ u8 pad_b0[0x74];
     /* 124 */ u16 mUnk_124;
     /* 126 */ u8 pad_126[0x2];
     /* 128 */ s32 mUnk_128;

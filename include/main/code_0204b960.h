@@ -214,7 +214,7 @@ public:
     /* 15c */ s32 mUnk_15c[4];
     /* 16c */ struct Unk0204e640 *mUnk_16c;
     /* 170 */ s32 mUnk_170[4];
-    /* 180 */ struct Unk02016704 *mUnk_180;
+    /* 180 */ struct UnkStruct_0200ab40 *mUnk_180;
     /* 184 */ u8 mUnk_184[0x100];
     /* 284 */ u8 mUnk_284[4][6];
     /* 29c */ class UnkStruct_02016094 *mUnk_29c;

@@ -1467,7 +1467,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
 
                 v2.mUnk_02 = 0xe;
                 *(Unk020031ac *) &v2.mUnk_34 = *mUnk_08->func_v11();
-                v4 = (s16 *) func_020126e4((struct Unk02012214 *) &mUnk_08->mUnk_20, 1);
+                v4 = (s16 *) mUnk_08->mUnk_20.func_020126e4(1);
                 if (v4) {
                     v2.mUnk_34.mUnk_00 += v4[0] << 4;
                     v2.mUnk_34.mUnk_04 += (v4[1] - v4[2]) << 4;

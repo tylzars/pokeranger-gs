@@ -144,11 +144,11 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
             if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
                 data_020b4da4.func_0201cec8();
                 if (data_020b4da4.func_0201d5ac() == 1) {
-                    struct Unk0205a3a4Z *b = (Unk0205a3a4Z *) data_020bd31c;
+                    CPlayerGauge *b = data_020bd31c;
 
                     if (b->mUnk_1614 == 2) {
                         b->mUnk_1618 = 0;
-                        ((CPlayerGauge *) b)->func_0205a3a4(4);
+                        b->func_0205a3a4(4);
                     }
                     mUnk_16 = 6;
                     mUnk_17 = 0;

@@ -68,8 +68,7 @@
 #include "main/code_02037054.h"
 #include "main/code_02010000.h"
 #include "main/data_020a8730.h"
-
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
+#include "main/code_02012214.h"
 
 const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x32},    {0xe4, 1, 0x32},
                                                {0x122, 1, 0x1d},   {0x123, 1, 0x1d},   {0x75, 0x18, 0x2f},
@@ -91,7 +90,7 @@ s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
     ((ScriptRunner *) a0->mUnk_0c)->Reset();
-    v2 = StartNamedFunction((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a3020);
+    v2 = ((ScriptRunner *) a0->mUnk_0c)->StartNamedFunction(a0->mUnk_08, data_020a3020);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -111,7 +110,7 @@ s32 func_02022944(struct Unk020228ec *a0, s32 a1) {
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
     ((ScriptRunner *) a0->mUnk_0c)->Reset();
-    v2 = StartNamedFunction((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a302c);
+    v2 = ((ScriptRunner *) a0->mUnk_0c)->StartNamedFunction(a0->mUnk_08, data_020a302c);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -4185,10 +4184,8 @@ struct Unk020232c8 {
 struct Unk020289b8B {
     /* 00 */ struct Unk020289b8C *mUnk_00;
     /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ Unk020126e4 mUnk_20;
-    /* 84 */ u8 pad_84[0x20];
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ u8 pad_a8[0x4c];
+    /* 20 */ UnkStruct_020126e4 mUnk_20;
+    /* b0 */ u8 pad_b0[0x44];
     /* f4 */ s32 mUnk_f4;
     /* f8 */ s32 mUnk_f8;
 };
@@ -4236,9 +4233,9 @@ void func_020289b8(struct Unk020232c8 *a0, s32 a1) {
     UnkStruct_02023088 f;
     f.mUnk_02 = 0x5e;
     for (m = 1, i = 0; i < 4; m <<= 1, i++) {
-        struct Unk02012214 *d = (struct Unk02012214 *) &p->mUnk_20;
+        UnkStruct_020126e4 *d = &p->mUnk_20;
         if (m & d->mUnk_84) {
-            s16 *e = (s16 *) func_020126e4(d, i);
+            s16 *e = (s16 *) d->func_020126e4(i);
             if (e) {
                 x = e[0];
                 y = e[1];

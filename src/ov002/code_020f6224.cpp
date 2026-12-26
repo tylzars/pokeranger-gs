@@ -320,7 +320,7 @@ void CFieldActor::func_v2(s32 a1) {
         }
     }
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
-        v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
+        v7 = mUnk_20.func_020126e4(0);
         if (v7) {
             ((CActorIcon *) &mUnk_1d8)
                 ->func_0204f2c4(((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
@@ -369,7 +369,7 @@ void CFieldActor::func_v2(s32 a1) {
         }
         Unk020031ac v5 = *func_v11();
         if (mUnk_5c0[i] >= 0) {
-            v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, mUnk_5c0[i]);
+            v7 = mUnk_20.func_020126e4(mUnk_5c0[i]);
             if (v7) {
                 v5.mUnk_00 += ((s16 *) v7)[0] << 4;
                 v5.mUnk_04 += ((s16 *) v7)[1] << 4;
@@ -792,9 +792,9 @@ void CFieldActor::func_v10(struct Unk020031ac *param_1) {
 }
 
 void CFieldActor::func_ov002_020f7fdc() {
-    struct Unkov002_020f7fdcB *v1;
+    struct UnkStruct_020126e4B *v1;
 
-    v1 = (struct Unkov002_020f7fdcB *) func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
+    v1 = mUnk_20.func_020126e4(0);
     if (v1) {
         mUnk_1d8.func_0204f2c4(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
     } else {

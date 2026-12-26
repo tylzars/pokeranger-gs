@@ -440,7 +440,7 @@ void CMultiPlayLevelUpScene::func_v24() {
             func_ov026_020d9bbc(a0);
         }
     }
-    func_ov026_020d9a88((struct Unkov026_020d9a88Z *) a0);
+    func_ov026_020d9a88(a0);
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d8844() {
@@ -748,31 +748,22 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
 void CMultiPlayLevelUpScene::func_ov026_020d9424() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 v3;
 
     v1 = 0;
     v2 = 0x40;
     do {
-        v3 = (s32) this + (v1 << 4);
-        *(s32 *) ((u8 *) v3 + 0x2404) = 8;
-        *(s32 *) ((u8 *) v3 + 0x2408) = v2;
-        *(s32 *) ((u8 *) v3 + 0x240c) = 0xb8;
+        mUnk_2404[v1].mUnk_00 = 8;
+        mUnk_2404[v1].mUnk_04 = v2;
+        mUnk_2404[v1].mUnk_08 = 0xb8;
+        mUnk_2404[v1].mUnk_0c = 0x10;
         v1++;
-        *(s32 *) ((u8 *) v3 + 0x2410) = 0x10;
         v2 += 0x10;
     } while (v1 < 3);
 }
 
-struct Unk020d9468Rect {
-    s32 x, y, w, h;
-};
-struct Unk020d9468Obj {
-    u8 pad[0x2404];
-    struct Unk020d9468Rect r[3];
-};
-static inline s32 inRect(u16 x, u16 y, struct Unk020d9468Obj *o, s32 i) {
-    if (x >= o->r[i].x && x < o->r[i].x + o->r[i].w) {
-        if (y >= o->r[i].y && y < o->r[i].y + o->r[i].h) {
+static inline s32 inRect(u16 x, u16 y, CMultiPlayLevelUpScene *o, s32 i) {
+    if (x >= o->mUnk_2404[i].mUnk_00 && x < o->mUnk_2404[i].mUnk_00 + o->mUnk_2404[i].mUnk_08) {
+        if (y >= o->mUnk_2404[i].mUnk_04 && y < o->mUnk_2404[i].mUnk_04 + o->mUnk_2404[i].mUnk_0c) {
             return 1;
         }
     }
@@ -787,7 +778,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9468() {
         s32 v2 = v1->mUnk_04;
         s32 v3 = v1->mUnk_06;
         for (v4 = 0; v4 < 3; v4++) {
-            if (inRect(v2, v3, (struct Unk020d9468Obj *) this, v4)) {
+            if (inRect(v2, v3, this, v4)) {
                 return v4;
             }
         }
@@ -938,44 +929,34 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d99a0(s32 a1) {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9a24() {
-    struct Unkov026_020d9b04Y *a0 = (struct Unkov026_020d9b04Y *) this;
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        a0->mUnk_24bc[i].mUnk_00 = i % 2 == 0 ? 0xc0 : 0xdd;
-        a0->mUnk_24bc[i].mUnk_04 = i / 2 * 16 + 0x40;
-        a0->mUnk_24bc[i].mUnk_08 = 0x20;
-        a0->mUnk_24bc[i].mUnk_0c = 0x10;
+        mUnk_24bc[i].mUnk_00 = i % 2 == 0 ? 0xc0 : 0xdd;
+        mUnk_24bc[i].mUnk_04 = i / 2 * 16 + 0x40;
+        mUnk_24bc[i].mUnk_08 = 0x20;
+        mUnk_24bc[i].mUnk_0c = 0x10;
     }
 }
 
-struct Unkov026_020d9a88Z {
-    /* 00 */ s32 mUnk_00[4];
-    /* 10 */ u8 mUnk_10[0x4];
-};
-
 // non-matching: size
-struct A9a88 {
-    u8 pad[0x24a4];
-    s32 n[6];
-};
-void func_ov026_020d9a88(struct Unkov026_020d9a88Z *a0) {
+void func_ov026_020d9a88(CMultiPlayLevelUpScene *a0) {
     s32 v1;
     s32 v2;
     s32 *v3;
     s32 v4;
 
     for (v1 = 0; v1 < 6; v1++) {
-        if (((struct A9a88 *) a0)->n[v1] <= 0) {
-            ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016c84(0, v1, v1 % 2 == 0 ? 0 : 2);
-            ((struct A9a88 *) a0)->n[v1] = 0;
+        if (a0->mUnk_24a4[v1] <= 0) {
+            a0->mUnk_10.func_02016c84(0, v1, v1 % 2 == 0 ? 0 : 2);
+            a0->mUnk_24a4[v1] = 0;
         } else {
-            ((struct A9a88 *) a0)->n[v1]--;
+            a0->mUnk_24a4[v1]--;
         }
     }
 }
 
-s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
+s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0) {
     CTouchPanel *v1;
     s32 v5;
     s32 v3;
@@ -992,7 +973,7 @@ s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
             v5 = a0->mUnk_24bc[v3].mUnk_00;
             v7 = v4 >= v5 && v4 < v5 + a0->mUnk_24bc[v3].mUnk_08 && v2 >= a0->mUnk_24bc[v3].mUnk_04 &&
                  v2 < a0->mUnk_24bc[v3].mUnk_04 + a0->mUnk_24bc[v3].mUnk_0c;
-            if (v7 != 0 && func_02016db0((struct Unk02016db0Y *) a0->mUnk_10, 0, v3) == 0) {
+            if (v7 != 0 && func_02016db0((struct Unk02016db0Y *) &a0->mUnk_10, 0, v3) == 0) {
                 return v3;
             }
         }
@@ -1003,7 +984,7 @@ s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
 s32 func_ov026_020d9bbc(void *a0) {
     s32 v1;
 
-    v1 = func_ov026_020d9b04((struct Unkov026_020d9b04Y *) a0);
+    v1 = func_ov026_020d9b04((CMultiPlayLevelUpScene *) a0);
     if (v1 == 7) {
         return 0;
     }

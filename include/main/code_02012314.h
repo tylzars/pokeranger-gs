@@ -5,7 +5,6 @@
 #include "main/code_02012764.h"
 #include "types.h"
 
-struct UnkStruct_020126e4B;
 #include "main/code_02012764.h"
 
 class CActor;
@@ -23,7 +22,6 @@ struct Unk02012e70;
 struct Unk02012de8Z;
 struct Unk020127bc_4;
 struct Unk01ff8050B;
-struct Unk02012214;
 struct Unk02012764Z;
 struct Unk02012e2cZ;
 struct Unk020291bcB;
@@ -42,9 +40,6 @@ struct Unk02012eb4 {
     /* 8 */ struct Unk02012eb4B **mUnk_08;
 };
 
-s32 func_02012314(struct Unk02012214 *a0, u32 a1);
-s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2);
-struct UnkStruct_020126e4B *func_020126e4(struct Unk02012214 *a0, s32 a1);
 struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
 struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0);
 void func_02012ae0(CActorManage *a0);

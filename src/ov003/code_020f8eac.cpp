@@ -289,7 +289,8 @@ struct Unkov003_020f967cY {
     /* 028 */ s32 pad_28[32];
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 pad_ac[1];
-    /* 0b0 */ u8 mUnk_b0[0x8c];
+    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
+    /* 0f0 */ u8 pad_f0[0x4c];
     /* 13c */ s32 mUnk_13c;
 };
 
@@ -334,8 +335,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                     ((CActor *) v4)->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_b0)
-                        ->func_020139a0((Unk020031ac *) &sp8, 0xf);
+                    ((Unkov003_020f967cY *) func_02012dd0(2))->mUnk_b0.func_020139a0((Unk020031ac *) &sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
                     mUnk_06 = 0;
@@ -348,8 +348,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                 ((CActor *) ((Unkov003_020f967cY *) func_02012dd0(0)))->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                ((UnkStruct_020139a0 *) ((Unkov003_020f967cY *) func_02012dd0(0))->mUnk_b0)
-                    ->func_020139a0((Unk020031ac *) &sp0, 3);
+                ((Unkov003_020f967cY *) func_02012dd0(0))->mUnk_b0.func_020139a0((Unk020031ac *) &sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
             }

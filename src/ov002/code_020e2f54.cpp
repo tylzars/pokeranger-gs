@@ -387,7 +387,7 @@ struct Unkov002_020e39b4T {
     /* 1f4c */ s32 pad_1f4c[6];
     /* 1f64 */ s32 mUnk_1f64;
     /* 1f68 */ s32 pad_1f68[135];
-    /* 2184 */ Unk0205a3a4Z *mUnk_2184;
+    /* 2184 */ CPlayerGauge *mUnk_2184;
 };
 
 void CFieldChargeState::func_v0(CFieldContext *param_1) {
@@ -400,7 +400,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     s32 v6;
     s32 v7;
     s32 v8;
-    Unk0205a3a4Z *v9;
+    CPlayerGauge *v9;
 
     u8 *d;
 
@@ -434,7 +434,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
         return;
     }
     v9->mUnk_1618 = 0;
-    ((CPlayerGauge *) v9)->func_0205a3a4(4);
+    v9->func_0205a3a4(4);
 }
 
 struct Unkov002_020ea54cB_4 {

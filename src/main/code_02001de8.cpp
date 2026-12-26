@@ -157,25 +157,11 @@ void CBinaryFileLoadManage::func_02002218() {
     MIi_CpuClearFast(0, &mUnk_60[0], 0x3c0);
 }
 
-struct Unk02002254 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0207d590 mUnk_08;
-    /* 44 */ u8 pad_44[0xc];
-    /* 50 */ u8 mUnk_50[0x4];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x4];
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0x10];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-};
-
 struct Unk02002218 {
     /* 0000 */ u8 pad_00[0x4];
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x58];
-    /* 0060 */ struct Unk02002254 mUnk_60[12];
+    /* 0060 */ struct Unk02002330 mUnk_60[12];
     /* 0600 */ u8 pad_600[0x68];
     /* 0668 */ u16 mUnk_668;
     /* 066a */ u16 mUnk_66a;
@@ -186,7 +172,7 @@ struct Unk02002218 {
 
 s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3) {
     s32 v1;
-    struct Unk02002254 *v2;
+    struct Unk02002330 *v2;
     s32 v3;
 
     v1 = a0->mUnk_668 != a0->mUnk_66a;
@@ -203,9 +189,9 @@ s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3) {
     FS_ReadFile((FSFile *) &v2->mUnk_08, (void *) v2->mUnk_50, 0x20);
     if (a3 != 0) {
         v3 = v2->mUnk_5c * func_020029a0((struct Unk020029a0 *) a0, a1);
-        v2->mUnk_70 = (s32) func_020010ec(v3, 4);
+        v2->mUnk_70 = func_020010ec(v3, 4);
         FS_SeekFile((FSFile *) &v2->mUnk_08, v2->mUnk_54, 0);
-        FS_ReadFile((FSFile *) &v2->mUnk_08, (void *) v2->mUnk_70, v3);
+        FS_ReadFile((FSFile *) &v2->mUnk_08, v2->mUnk_70, v3);
     }
     v2->mUnk_74 = 1;
     return 1;

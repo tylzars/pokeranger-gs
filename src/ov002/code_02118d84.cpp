@@ -26,6 +26,7 @@
 #include "ov002/code_021180a8.h"
 #include "main/code_02012fe8.h"
 #include "main/code_0205c000.h"
+#include "main/code_02012214.h"
 
 s32 func_ov002_02118d84(struct Unkov002_02118d84Z *a0) {
     CFieldActor *v1;
@@ -188,25 +189,6 @@ void func_ov002_02119108(s32 *a0) {
     data_020bd32c.func_0205d6e8(*a0);
 }
 
-struct Unk02012214_5 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ Unk02012214 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x6];
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x4];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-};
-
 struct Unk0201046c_4 {
     /* 000 */ struct Unkov002_02119120B *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -214,8 +196,7 @@ struct Unk0201046c_4 {
     /* 00c */ u8 pad_0c[0x8];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x8];
-    /* 020 */ struct Unk02012214_5 mUnk_20;
-    /* 064 */ u8 pad_64[0x4c];
+    /* 020 */ UnkStruct_020126e4 mUnk_20;
     /* 0b0 */ s32 mUnk_b0;
     /* 0b4 */ s32 mUnk_b4;
     /* 0b8 */ s32 mUnk_b8;

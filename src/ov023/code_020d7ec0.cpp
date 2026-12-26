@@ -47,26 +47,26 @@ class ScriptRunner;
 
 void func_ov023_020d7ec0(Unkov023_020d7dfc *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
+    ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov023_020d93bc, 0);
 }
 
 void func_ov023_020d7efc(Unkov023_020d7dfc *a0, s8 *a1) {
     ((ScriptRunner *) &a0->mUnk_30)->Reset();
-    StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov023_020d7f2c(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1, 0) != -1) {
+    if (((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700(&a0->mUnk_18), a1, 0) != -1) {
         return;
     }
-    RunNamedFunction((u8 *) &a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
+    ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov023_020d7f80(Unkov023_020d7dfc *a0, s8 *a1) {
-    if (StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700(&a0->mUnk_18), a1) != 0) {
+    if (((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700(&a0->mUnk_18), a1) != 0) {
         return;
     }
-    StartNamedFunction(&a0->mUnk_30, (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {

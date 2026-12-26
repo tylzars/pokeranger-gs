@@ -27,6 +27,7 @@
 #include "ov002/code_0210b420.h"
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020d9970.h"
+#include "main/code_02012214.h"
 
 u8 data_ov003_0211cd98[5] = "init";
 u8 data_ov003_0211cda0[5] = "main";
@@ -34,33 +35,29 @@ u8 data_ov003_0211ce70[5] = "main";
 
 class ScriptRunner;
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 void func_ov003_02105720(u8 *a0) {
     func_02065940((Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x80);
-    RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
+    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), data_ov003_0211cd98, 0);
     func_ov003_0210576c(a0, (s8 *) data_ov003_0211cda0);
 }
 
 void func_ov003_0210576c(u8 *a0, s8 *a1) {
     ((ScriptRunner *) ((a0 + 0x30)))->Reset();
-    StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
 }
 
 void func_ov003_0210579c(s32 a0, s8 *a1) {
-    if (RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1, 0) !=
-        -1) {
+    if (((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) (a0 + 0x18)), a1, 0) != -1) {
         return;
     }
-    RunNamedFunction((u8 *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1, 0);
+    ((ScriptRunner *) (a0 + 0x30))->RunNamedFunction(func_02021700((CScriptData *) a0), a1, 0);
 }
 
 void func_ov003_021057f0(s32 a0, s8 *a1) {
-    if (StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) (a0 + 0x18)), a1) !=
-        0) {
+    if (((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) (a0 + 0x18)), a1) != 0) {
         return;
     }
-    StartNamedFunction((void *) (a0 + 0x30), (Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) (a0 + 0x30))->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov003_02105838(Unkov003_02105838 *a0) {
@@ -71,7 +68,7 @@ s32 func_ov003_02105838(Unkov003_02105838 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ExecInstructions(a0->mUnk_30, 0xfffff);
+    v2 = ((ScriptRunner *) a0->mUnk_30)->ExecInstructions(0xfffff);
     a0->mUnk_254 = v2;
     return v2;
 }
@@ -87,10 +84,7 @@ struct Unk020b617c_46 {
     /* 0014 */ struct Unk02058a20M *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ Unk020126e4 mUnk_20;
-    /* 0084 */ u8 pad_84[0x24];
-    /* 00a8 */ s32 mUnk_a8;
-    /* 00ac */ u8 pad_ac[0x4];
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
     /* 00b4 */ struct Unkov002_020e98a4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;

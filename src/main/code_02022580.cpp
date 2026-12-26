@@ -30,8 +30,6 @@
 #include "main/code_02005188.h"
 #include "main/code_02022000.h"
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 s32 UnkStruct_020b61b0::func_02022580(s32 a1) {
     if (a1 == 0) {
         return ((CFaderBase *) (s32) this)->func_020223a4();

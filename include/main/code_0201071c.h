@@ -4,7 +4,6 @@
 
 #include "main/code_0200fbcc.h"
 
-struct Unk02010938;
 struct Unk0200fe6c;
 struct Unk0200fe6cB;
 struct Unk020108b8;

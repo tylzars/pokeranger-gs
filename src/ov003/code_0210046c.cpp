@@ -877,76 +877,53 @@ Unkov003_02102004::Unkov003_02102004() {}
 
 Unkov003_02102004::~Unkov003_02102004() {}
 
-struct Unk02102004Rgb {
-    u16 r : 5;
-    u16 g : 5;
-    u16 b : 5;
-    u16 a : 1;
-};
-
-union Unk02102004Color {
-    u16 raw;
-    struct Unk02102004Rgb bits;
-};
-
-struct Unkov003_02102004Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ union Unk02102004Color *mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ union Unk02102004Color mUnk_10[0x10];
-    /* 30 */ union Unk02102004Color mUnk_30[0x10];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-};
-
-void func_ov003_02102004(Unkov003_02102004Y *a0, s32 a1) {
-    if ((a0->mUnk_00 & 1) == 0) {
+void Unkov003_02102004::func_ov003_02102004(s32 a1) {
+    if ((mUnk_00 & 1) == 0) {
         return;
     }
-    if (++a0->mUnk_50 >= a0->mUnk_54) {
-        a0->mUnk_00 &= ~1;
-        MIi_CpuCopy16(a0->mUnk_08, a0->mUnk_10, 0x20);
+    if (++mUnk_50 >= mUnk_54) {
+        mUnk_00 &= ~1;
+        MIi_CpuCopy16(mUnk_08, mUnk_10, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {
             union Unk02102004Color c2, c1, out;
-            c2.raw = a0->mUnk_30[i].raw;
-            c1.raw = a0->mUnk_08[i].raw;
-            out.bits.r = a0->mUnk_50 * (c1.bits.r - c2.bits.r) / a0->mUnk_54 + c2.bits.r;
-            out.bits.g = a0->mUnk_50 * (c1.bits.g - c2.bits.g) / a0->mUnk_54 + c2.bits.g;
-            out.bits.b = a0->mUnk_50 * (c1.bits.b - c2.bits.b) / a0->mUnk_54 + c2.bits.b;
+            c2.raw = mUnk_30[i].raw;
+            c1.raw = mUnk_08[i].raw;
+            out.bits.r = mUnk_50 * (c1.bits.r - c2.bits.r) / mUnk_54 + c2.bits.r;
+            out.bits.g = mUnk_50 * (c1.bits.g - c2.bits.g) / mUnk_54 + c2.bits.g;
+            out.bits.b = mUnk_50 * (c1.bits.b - c2.bits.b) / mUnk_54 + c2.bits.b;
             out.raw &= 0x7fff;
-            a0->mUnk_10[i].raw = out.raw;
+            mUnk_10[i].raw = out.raw;
         }
     }
-    func_ov003_02102248((Unkov003_02102004_4 *) a0);
+    func_ov003_02102248();
 }
 
-void func_ov003_02102180(Unkov003_02102180 *a0, s32 a1, s32 a2, s32 a3) {
+void Unkov003_02102004::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
-    if (a0->mUnk_5c == a2) {
+    if (mUnk_5c == a2) {
         return;
     }
-    v1 = a0->mUnk_00;
+    v1 = mUnk_00;
     if ((v1 & 1) == 0) {
-        a0->mUnk_00 = v1 | 1;
-        MIi_CpuCopy16((void *) (a0->mUnk_0c + (a1 << 5)), a0->mUnk_30, 0x20);
+        mUnk_00 = v1 | 1;
+        MIi_CpuCopy16((void *) (mUnk_0c + (a1 << 5)), mUnk_30, 0x20);
     } else {
-        MIi_CpuCopy16(a0->mUnk_10, a0->mUnk_30, 0x20);
+        MIi_CpuCopy16(mUnk_10, mUnk_30, 0x20);
     }
-    a0->mUnk_5c = a2;
-    a0->mUnk_08 = a0->mUnk_0c + (a2 << 5);
-    a0->mUnk_50 = 0;
-    a0->mUnk_54 = a3;
+    mUnk_5c = a2;
+    mUnk_08 = (union Unk02102004Color *) (mUnk_0c + (a2 << 5));
+    mUnk_50 = 0;
+    mUnk_54 = a3;
 }
 
-void func_ov003_021021f4(Unkov003_021021f4 *a0, s32 a1, s32 a2) {
-    a0->mUnk_58 = 1;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a2 << 5;
-    a0->mUnk_0c = a1;
-    a0->mUnk_5c = a2;
+void Unkov003_02102004::func_ov003_021021f4(s32 a1, s32 a2) {
+    mUnk_58 = 1;
+    mUnk_00 = 0;
+    mUnk_04 = a2 << 5;
+    mUnk_0c = a1;
+    mUnk_5c = a2;
 }
 
 struct Unkov003_02102218B {
@@ -955,35 +932,23 @@ struct Unkov003_02102218B {
     /* 08 */ s32 mUnk_08;
 };
 
-void func_ov003_02102218(Unkov003_02102218 *a0, Unkov003_02102218B *a1, s32 a2) {
-    a0->mUnk_58 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = ((u16) a1->mUnk_04 * 0x8) + (a2 << 5);
-    a0->mUnk_0c = a1->mUnk_08;
-    a0->mUnk_5c = a2;
+void Unkov003_02102004::func_ov003_02102218(Unkov003_02102218B *a1, s32 a2) {
+    mUnk_58 = 0;
+    mUnk_00 = 0;
+    mUnk_04 = ((u16) a1->mUnk_04 * 0x8) + (a2 << 5);
+    mUnk_0c = a1->mUnk_08;
+    mUnk_5c = a2;
 }
 
-struct Unkov003_02102004_4 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unkov003_02102248 mUnk_10;
-    /* 11 */ u8 pad_11[0x3f];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-};
+void Unkov003_02102004::func_ov003_02102248() {
+    void *v2;
 
-void func_ov003_02102248(Unkov003_02102004_4 *a0) {
-    struct Unkov003_02102248 *v2;
-
-    v2 = &a0->mUnk_10;
-    if (a0->mUnk_58 == 1) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, a0->mUnk_04, v2, 0x20);
+    v2 = mUnk_10;
+    if (mUnk_58 == 1) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, mUnk_04, v2, 0x20);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(1, a0->mUnk_04, v2, 0x20);
+    NNS_GfdRegisterNewVramTransferTask(1, mUnk_04, v2, 0x20);
 }
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0) {

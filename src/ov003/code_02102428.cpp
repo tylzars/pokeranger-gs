@@ -398,11 +398,11 @@ s32 func_ov003_02102b7c(Unkov003_02102e28 *a0) {
     v4 = data_ov003_02123148;
     v5 = (Unkov003_0210baec *) &v4->mUnk_d24;
     if (v5 != 0) {
-        func_ov003_02102180((Unkov003_02102180 *) &v5->mUnk_5c, v1, v2, v3);
+        v5->mUnk_5c.func_ov003_02102180(v1, v2, v3);
     }
     v6 = v4->mUnk_e54;
     if (v6 != 0) {
-        func_ov003_02102180((Unkov003_02102180 *) &v6->mUnk_4c, v1, v2, v3);
+        v6->mUnk_4c.func_ov003_02102180(v1, v2, v3);
     }
     data_020b6468.func_02028af4(v2, v3);
     return 0;

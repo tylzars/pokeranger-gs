@@ -14,8 +14,6 @@ struct Unk020411c4;
 struct Unk020417a4Z;
 struct Unk020418ac;
 struct Unkov002_02111658D;
-struct Unk02041998;
-struct Unk02041998B;
 struct Unkov002_02113460U;
 
 struct Unk020411c4 {
@@ -48,20 +46,6 @@ struct Unk020417a4Z {
     /* 0 */ u16 mUnk_00[1024];
 };
 
-struct Unk02041998B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u8 pad_0a[0x2];
-};
-
-struct Unk02041998 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-    /* c */ struct Unk02041998B mUnk_0c;
-};
-
 struct Unk02041b64Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
@@ -73,6 +57,7 @@ struct Unk02041b64Z {
 };
 
 class CCaptureBG;
+struct Unk020b797c;
 
 class CCaptureBG : public CDrawable {
 public:
@@ -109,4 +94,4 @@ u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_020418ac(struct Unk020418ac *a0);
 void func_020418d4(struct Unk020418d4Y *a0);
-void func_02041998(struct Unk02041998 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
+void func_02041998(struct Unk020b797c *a0, s32 a1, s32 a2, s32 a3, u16 a4);

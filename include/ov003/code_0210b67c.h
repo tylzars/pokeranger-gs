@@ -180,7 +180,6 @@ struct Unkov003_0210baec {
     /* 00 */ struct Unkov003_021007a8 *mUnk_00;
     /* 04 */ struct Unk0200a910 mUnk_04;
     /* 5c */ struct Unkov003_02102004 mUnk_5c;
-    /* b8 */ u8 pad_b8[0x4];
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;

@@ -14,7 +14,6 @@ struct Unkov024_020d05a4Z {
 
 extern const struct Unkov024_020d05a4Z data_ov024_020d1118[10];
 
-struct Unkov024_020d077c;
 class CPlayerSelectScene;
 
 struct Unkov024_020d1108 {

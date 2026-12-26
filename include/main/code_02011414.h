@@ -7,7 +7,6 @@
 #include "main/code_02010000.h"
 
 struct Unk0200fe6cB;
-struct Unk02011884;
 struct Unk02011668;
 struct Unk0200bb78;
 class CFieldCompanionState;
@@ -43,5 +42,3 @@ struct Unk0205f25c;
 struct Unk0205f2b4;
 struct UnkStruct_020fb4f0B;
 class UnkStruct_02051784;
-
-void func_02011884(struct Unk02011884 *a0, Unk0200fe6cB *a1);

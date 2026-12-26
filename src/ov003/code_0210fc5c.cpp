@@ -869,7 +869,7 @@ void func_ov003_02111268(CSkyEnemyObject *a0, s32 a1) {
     if ((a0->mUnk_1e8 & 0x80000000) != 0) {
         return;
     }
-    v1 = (s16 *) func_020126e4((Unk02012214 *) &a0->mUnk_20, 0);
+    v1 = (s16 *) a0->mUnk_20.func_020126e4(0);
     if (v1 != 0) {
         ((CSkyActorIcon *) &a0->mUnk_258)->func_ov003_0210abf0(v1[0] << 4, 0, v1[2] - v1[1] << 4);
     }
@@ -890,7 +890,7 @@ void CSkyEnemyObject::func_ov003_021112fc(Unkov003_0210414cZ *a1, s32 a2, s32 a3
 
     b.mUnk_00 = 0;
     b.mUnk_04 = 0;
-    s16 *c = (s16 *) func_020126e4((Unk02012214 *) &mUnk_20, a2);
+    s16 *c = (s16 *) mUnk_20.func_020126e4(a2);
 
     if (c) {
         b.mUnk_00 = c[0] << 4;
@@ -1121,7 +1121,7 @@ void func_ov003_02111a40(Unkov003_0210a90c *a0) {
     v1 = data_ov003_02123148;
     func_02065940((Unk02065940 *) a0->mUnk_7a0, a0->mUnk_7c4, 0x80);
     ((ScriptRunner *) a0->mUnk_7a0)->Reset();
-    StartNamedFunction(a0->mUnk_7a0, (Unk02021700B *) func_02021700((CScriptData *) &v1->mUnk_1fd0), a0->mUnk_9c8);
+    ((ScriptRunner *) a0->mUnk_7a0)->StartNamedFunction(func_02021700((CScriptData *) &v1->mUnk_1fd0), a0->mUnk_9c8);
 }
 
 void func_ov003_02111a94(CSkyEnemyObject *a0, s32 a1, s32 a2) {

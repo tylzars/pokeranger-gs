@@ -81,25 +81,6 @@ struct O02115970 {
     u8 mUnk_57cc[4][6];
 };
 
-struct Unkov002_02115b1c_2 {
-    /* 0000 */ struct Unkov002_02115b1cC_2 *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc0];
-    /* 00c4 */ s32 mUnk_c4;
-    /* 00c8 */ u8 pad_c8[0x1c];
-    /* 00e4 */ s32 mUnk_e4;
-    /* 00e8 */ u8 pad_e8[0x1e7c];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u8 pad_1f68[0x414];
-    /* 237c */ s32 mUnk_237c;
-    /* 2380 */ u8 pad_2380[0x3448];
-    /* 57c8 */ s32 mUnk_57c8;
-};
-
-struct Unkov002_02115b1cC_2 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
 

@@ -682,7 +682,7 @@ s32 func_ov002_0211a5a4(s32 *a0) {
 }
 
 s32 func_ov002_0211a5c4(s32 *a0) {
-    func_02041998((struct Unk02041998 *) (&data_020b797c), (u16) *a0, 0, 0, 0);
+    func_02041998(&data_020b797c, (u16) *a0, 0, 0, 0);
     return 0;
 }
 

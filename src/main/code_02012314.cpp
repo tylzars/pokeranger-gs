@@ -9,11 +9,11 @@
 #include "main/code_02010000.h"
 #include "ov002/code_020d8404_ov002.h"
 
-s32 func_02012314(struct Unk02012214 *a0, u32 a1) {
+s32 UnkStruct_020126e4::func_02012314(u32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     v2 = 0;
     switch (v1) {
         case 1:
@@ -32,10 +32,10 @@ s32 func_02012314(struct Unk02012214 *a0, u32 a1) {
             v2 = a1;
             break;
     }
-    return (a0->mUnk_18 + 2)[v2];
+    return (mUnk_18 + 2)[v2];
 }
 
-s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
+s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -44,7 +44,7 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
     s32 v6;
     s16 v7;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     v2 = 0;
     v3 = 0;
     v4 = (*(u16 *) ((u8 *) a2 - 2) >> 8) & 0xf;
@@ -259,15 +259,15 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
     return v7;
 }
 
-struct UnkStruct_020126e4B *func_020126e4(struct Unk02012214 *a0, s32 a1) {
+UnkStruct_020126e4B *UnkStruct_020126e4::func_020126e4(s32 a1) {
     u16 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_50[a1].mUnk_08;
+    v1 = mUnk_50[a1].mUnk_08;
     if (v1 != 0) {
-        v2 = a0->mUnk_08;
-        v3 = a0->mUnk_14;
+        v2 = mUnk_08;
+        v3 = mUnk_14;
         switch (v2) {
             case 7:
                 break;

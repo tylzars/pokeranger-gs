@@ -68,7 +68,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
             break;
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
-                func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
+                func_ov028_020dba64(&mUnk_0c);
                 data_020b4da4.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 data_020b4da4.func_0201cccc(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
@@ -183,7 +183,7 @@ void CDemoMenuState::func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1) {
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
-    func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
+    func_ov028_020dba64(&mUnk_0c);
     func_0201da34((s32) &data_020b4da4);
 }
 

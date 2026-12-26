@@ -422,63 +422,18 @@ s32 CPlayerSelectScene::func_ov024_020d0eb8() {
     return v1;
 }
 
-struct Unk020c15a8_14 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk0200e470 **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk0200e470 *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ struct Unk0200e470 *mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u8 mUnk_30[0xc];
-    /* 03c */ u8 mUnk_3c[0x10];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x3c0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
-
-struct Unkov024_020d077c {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk020c15a8_14 mUnk_10;
-};
-
 void CPlayerSelectScene::func_ov024_020d1030() {
-    struct Unkov024_020d077c *a0 = (struct Unkov024_020d077c *) this;
     CActor *v1;
     s32 v2;
     CActor *v3;
 
-    v1 = (CActor *) ((CActorManage *) &a0->mUnk_10)->func_02012dd0(2);
-    v1->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
+    v1 = func_02012dd0(2);
+    v1->func_v5(1 << mUnk_68, 0);
     v1->mUnk_13c = 0;
     v1->func_v6();
     for (v2 = 3; v2 <= 6; v2++) {
-        v3 = (CActor *) ((CActorManage *) &a0->mUnk_10)->func_02012dd0(v2);
-        v3->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
+        v3 = func_02012dd0(v2);
+        v3->func_v5(1 << mUnk_68, 0);
         v3->mUnk_13c = 0;
         v3->func_v6();
     }

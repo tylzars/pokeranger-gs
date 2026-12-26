@@ -4,6 +4,7 @@
 #include "main/code_02012764.h"
 #include "types.h"
 #include "main/code_02013730.h"
+#include "main/code_02012214.h"
 #include "main/code_02012314.h"
 #include "code_02072fbc.h"
 
@@ -37,39 +38,6 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-};
-
-struct UnkStruct_020126e4B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
-struct UnkStruct_020126e4 {
-    UnkStruct_020126e4();
-    void func_02012214(u32 a1);
-
-    BOOL func_ov003_020efebc_inline() {
-        return mUnk_04 == 0;
-    }
-
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x2];
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ Unk020031ac mUnk_24;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x18];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x38];
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
 };
 
 struct Unk02010cd8D {

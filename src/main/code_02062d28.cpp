@@ -108,60 +108,43 @@ CTutorialManage::~CTutorialManage() {
     func_02012868();
 }
 
-struct Unk0206305cY {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ Unk0200e724Z **mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[1];
-    /* 014 */ Unk0200e724Z *mUnk_14;
-    /* 018 */ s32 pad_18[2];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 pad_24[1];
-    /* 028 */ Unk0200e724Z *mUnk_28;
-    /* 02c */ s32 pad_2c[256];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-};
-
 extern void (*data_020a9498[57])(void);
 s32 func_020639d0(...);
 
 void CTutorialManage::func_02012fe4() {
-    struct Unk0206305cY *a0 = (struct Unk0206305cY *) this;
     u32 v1;
-    Unk0200e724Z *v2;
-    Unk0200e724Z *v3;
+    CActor *v2;
+    CActorDataManage *v3;
 
     SetSyscallPage(0xd, (u8 *) data_020a9498);
-    ((CTutorialManage *) a0)->func_020639b0(1);
-    ((CTutorialManage *) ((s32) a0))->func_02063264();
-    ((CActorManage *) a0)->CActorManage::func_v3(8);
-    for (v1 = 0; v1 < a0->mUnk_04; v1++) {
-        if (!a0->mUnk_08[v1]) {
+    func_020639b0(1);
+    func_02063264();
+    CActorManage::func_v3(8);
+    for (v1 = 0; v1 < mUnk_04; v1++) {
+        if (!mUnk_08[v1]) {
             if (v1 == 0) {
-                v2 = (Unk0200e724Z *) new CTouchEmulation;
-                a0->mUnk_14 = v2;
+                v2 = new CTouchEmulation;
+                mUnk_14 = (struct Unk02063a0cB *) v2;
             } else {
-                v2 = (Unk0200e724Z *) new CTutorialObject;
+                v2 = new CTutorialObject;
             }
-            a0->mUnk_08[v1] = v2;
-            a0->mUnk_0c = a0->mUnk_0c + 1;
+            mUnk_08[v1] = v2;
+            mUnk_0c = mUnk_0c + 1;
         }
     }
-    v3 = (Unk0200e724Z *) new CActorDataManage;
-    a0->mUnk_28 = v3;
-    func_0200e4f0(v3, 8);
-    ((CTutorialManage *) a0)->func_020639d0();
-    a0->mUnk_42c = 0;
-    a0->mUnk_430 = 0;
-    a0->mUnk_20 = 0;
+    v3 = new CActorDataManage;
+    mUnk_28 = v3;
+    func_0200e4f0((Unk0200e724Z *) v3, 8);
+    func_020639d0();
+    mUnk_42c = 0;
+    mUnk_430 = 0;
+    mUnk_20 = 0;
 }
 
 void CTutorialManage::func_v6(s32 a1) {
     struct Unk02009064 *v1;
 
-    func_020631c4((struct Unk02063180 *) this);
+    func_020631c4();
     func_02063620();
     v1 = mUnk_458;
     if (v1 != 0 && v1->func_0200937c() == 1) {
@@ -170,43 +153,31 @@ void CTutorialManage::func_v6(s32 a1) {
     CActorManage::func_v6(a1);
 }
 
-struct Unk02063180 {
-    /* 000 */ u8 pad_00[0x20];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x434];
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x14];
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x224];
-    /* 698 */ s32 mUnk_698;
-    /* 69c */ s8 mUnk_69c;
-};
-
-s32 func_020631c4(struct Unk02063180 *a0) {
+s32 CTutorialManage::func_020631c4() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_20;
+    v1 = mUnk_20;
     if ((v1 & 8) != 0) {
-        v2 = a0->mUnk_470 == 5;
+        v2 = mUnk_45c.mUnk_14 == 5;
         if (v2 == 0) {
             return v2;
         }
-        StartNamedFunction(a0->mUnk_474, func_02021700((CScriptData *) &a0->mUnk_45c), &a0->mUnk_69c);
-        v3 = a0->mUnk_20 & ~8;
-        a0->mUnk_20 = v3;
+        ((ScriptRunner *) mUnk_474)->StartNamedFunction(func_02021700(&mUnk_45c), &mUnk_69c);
+        v3 = mUnk_20 & ~8;
+        mUnk_20 = v3;
         return v3;
     }
     if ((v1 & 4) == 0) {
         return v1;
     }
-    v4 = ((ScriptRunner *) a0->mUnk_474)->ExecInstructions(0xfffff);
-    a0->mUnk_698 = v4;
+    v4 = ((ScriptRunner *) mUnk_474)->ExecInstructions(0xfffff);
+    mUnk_698 = v4;
     if (v4 == 2) {
-        v4 = a0->mUnk_20 & ~4;
-        a0->mUnk_20 = v4;
+        v4 = mUnk_20 & ~4;
+        mUnk_20 = v4;
     }
     return v4;
 }
@@ -297,38 +268,6 @@ void CTutorialManage::func_02063410() {
     gGameData.mUnk_124 = mUnk_18;
     gChapterProgress.mUnk_94 = mUnk_1c;
 }
-
-struct Unk020c15a8_26 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk02012e2c **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk02012e2c *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ Unkov003_02115bac mUnk_28;
-    /* 25c */ u8 pad_25c[0x10];
-    /* 26c */ s32 mUnk_26c[2];
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ u8 pad_27c[0x1b0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
 
 void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     CTutorialObject *v1;
@@ -435,27 +374,26 @@ void CTutorialManage::func_02063620() {
 }
 
 Unk02009064 *CTutorialManage::func_02063768(s32 a1) {
-    struct Unk020c15a8_26 *a0 = (struct Unk020c15a8_26 *) this;
     s32 v1;
     s32 v2;
     Unk02009064 *v3;
 
-    v1 = a0->mUnk_454;
-    if (v1 < 8 && !a0->mUnk_458) {
+    v1 = mUnk_454;
+    if (v1 < 8 && !mUnk_458) {
         for (v2 = 0; v2 < v1; v2++) {
-            if (a1 == a0->mUnk_434[v2]) {
+            if (a1 == mUnk_434[v2]) {
                 return 0;
             }
         }
-        a0->mUnk_454 = a0->mUnk_454 + 1;
-        a0->mUnk_434[v1] = a1;
-        ((CTutorialManage *) a0)->func_020639b0(1);
+        mUnk_454 = mUnk_454 + 1;
+        mUnk_434[v1] = a1;
+        func_020639b0(1);
         v3 = (Unk02009064 *) data_020aa770.func_0200910c(a1);
-        ((CTutorialManage *) a0)->func_020639d0();
+        func_020639d0();
         if (v3->func_0200937c() == 1) {
             return v3;
         }
-        a0->mUnk_458 = (int) (v3);
+        mUnk_458 = v3;
     }
     return 0;
 }
@@ -483,7 +421,7 @@ s32 CTutorialManage::func_02063894(u8 *a1) {
     ((ScriptRunner *) mUnk_474)->Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        StartNamedFunction((void *) mUnk_474, (func_02021700(&mUnk_45c)), (void *) &mUnk_69c);
+        ((ScriptRunner *) mUnk_474)->StartNamedFunction((func_02021700(&mUnk_45c)), &mUnk_69c);
         mUnk_20 = mUnk_20 & ~8;
     }
     v2 = mUnk_20 | 4;
@@ -496,7 +434,7 @@ void func_0206394c(s32 a0, s8 *a1) {
 
     func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
     ((ScriptRunner *) v1->mUnk_474)->Reset();
-    RunNamedFunction(v1->mUnk_474, func_02021700(&v1->mUnk_45c), a1, 0);
+    ((ScriptRunner *) v1->mUnk_474)->RunNamedFunction(func_02021700(&v1->mUnk_45c), a1, 0);
 }
 
 void *CTutorialManage::func_020639a4(s32 a1) {

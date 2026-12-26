@@ -9,12 +9,9 @@ struct Unk02021700B;
 struct Unk020228ec;
 struct Unk02056c28;
 struct Unk02056f20B;
-struct Unk020570ecA;
 struct Unk020570ecU;
 struct Unk020570ecV;
-struct Unk020570ecW;
 class CActor;
-struct Unk020570ecZ;
 struct Unk02057630;
 struct Unk02057768Z;
 struct Unk02057784;
@@ -30,10 +27,6 @@ struct Unk020228ec {
     /* 250 */ s32 mUnk_250;
 };
 
-struct Unk020570ecA {
-    /* 000 */ u8 pad_00[0x274];
-};
-
 struct Unk020570ecU {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -42,7 +35,7 @@ struct Unk020570ecU {
 struct Unk020570ecV {
     /* 00 */ s32 mUnk_00;
     union {
-        /* 04 */ struct Unk020570ecW *mUnk_04;
+        /* 04 */ class CPokemonSkill *mUnk_04;
         /* 04 */ s32 mUnk_04_1;
     };
     /* 08 */ s32 mUnk_08;
@@ -51,66 +44,6 @@ struct Unk020570ecV {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020570ecW {
-    /* 000 */ u8 pad_00[0x11];
-    /* 011 */ u8 mUnk_11;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ u8 mUnk_14[4];
-    /* 018 */ u8 mUnk_18;
-    /* 019 */ u8 pad_19[0xb];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x4];
-    /* 030 */ u16 mUnk_30;
-    /* 032 */ u8 pad_32[0xe];
-    /* 040 */ u16 mUnk_40;
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 mUnk_4c;
-    /* 04d */ u8 pad_4d[0x3];
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ u8 mUnk_5c;
-    /* 05d */ u8 pad_5d[0x3];
-    /* 060 */ u16 mUnk_60;
-    /* 062 */ u8 pad_62[0x2];
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 pad_6d[0x1];
-    /* 06e */ u16 mUnk_6e;
-    /* 070 */ u8 mUnk_70;
-    /* 071 */ u8 mUnk_71;
-    /* 072 */ u8 pad_72[0x2];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ u8 pad_80[0x100];
-    /* 180 */ struct Unk020570ecZ *mUnk_180;
-    /* 184 */ s32 pad_184[1];
-    /* 188 */ CActor *mUnk_188;
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ u8 pad_194[0x4];
-    /* 198 */ struct Unk020570ecA *mUnk_198;
-};
-
-struct Unk020570ecZ {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0xa];
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 pad_19[0x1];
-    /* 1a */ u8 mUnk_1a[1];
 };
 
 struct Unk02057630 {

@@ -77,8 +77,6 @@
 extern u8 data_ov002_02124614[];
 extern u8 data_ov002_02124620[];
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 typedef s32 (*FN)(...);
 
 extern u8 data_ov002_0212462c[];
@@ -252,7 +250,7 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
             if (v1) {
                 *--mUnk_844 = mUnk_08;
                 OS_SPrintf(v2, "Touch%03d", mUnk_83c);
-                RunNamedFunction((u8 *) &mUnk_840, v1, v2, 1);
+                ((ScriptRunner *) &mUnk_840)->RunNamedFunction(v1, v2, 1);
             }
         }
     }

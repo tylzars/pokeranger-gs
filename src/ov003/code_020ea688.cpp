@@ -138,7 +138,7 @@ void func_ov003_020ea688(struct Unkov003_020ea56cV *a0, s32 a1) {
         case 5:
             if (a0->mUnk_24 != 0) {
                 a0->mUnk_24--;
-                UnkStruct_020126e4B *v32 = func_020126e4((struct Unk02012214 *) &a0->mUnk_2dc->mUnk_20, 0);
+                UnkStruct_020126e4B *v32 = a0->mUnk_2dc->mUnk_20.func_020126e4(0);
                 if (v32) {
                     func_ov003_020ea688_inline2(a0, v32->mUnk_02, v32->mUnk_00);
                 }
@@ -158,7 +158,7 @@ void func_ov003_020ea688(struct Unkov003_020ea56cV *a0, s32 a1) {
         case 6:
             if (a0->mUnk_24 != 0 && a0->mUnk_2dc->func_v11()->mUnk_04 > -0xa000) {
                 a0->mUnk_24--;
-                UnkStruct_020126e4B *v42 = func_020126e4((struct Unk02012214 *) &a0->mUnk_2dc->mUnk_20, 0);
+                UnkStruct_020126e4B *v42 = a0->mUnk_2dc->mUnk_20.func_020126e4(0);
                 if (v42) {
                     func_ov003_020ea688_inline2(a0, v42->mUnk_02, v42->mUnk_00);
                 }

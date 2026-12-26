@@ -19,7 +19,6 @@ struct Unk020291bcB;
 class UnkStruct_02029a00;
 struct Unk0202a830;
 struct Unkov003_02102004;
-struct Unkov003_02102248;
 
 class CCapturePokemon;
 struct Unkov003_020f360cZ;
@@ -79,23 +78,37 @@ public:
     /* 108 */ struct Unk0202a830W *mUnk_108;
 };
 
-struct Unkov003_02102248 {
-    /* 0 */ u8 pad_00[0x1];
+struct Unk02102004Rgb {
+    u16 r : 5;
+    u16 g : 5;
+    u16 b : 5;
+    u16 a : 1;
+};
+
+union Unk02102004Color {
+    u16 raw;
+    struct Unk02102004Rgb bits;
 };
 
 struct Unkov003_02102004 {
     Unkov003_02102004();
     ~Unkov003_02102004();
+    void func_ov003_02102004(s32 a1);
+    void func_ov003_02102180(s32 a1, s32 a2, s32 a3);
+    void func_ov003_021021f4(s32 a1, s32 a2);
+    void func_ov003_02102218(struct Unkov003_02102218B *a1, s32 a2);
+    void func_ov003_02102248();
 
-    /* 00 */ u8 mUnk_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unkov003_02102248 mUnk_10;
-    /* 11 */ u8 pad_11[0x3f];
+    /* 08 */ union Unk02102004Color *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ union Unk02102004Color mUnk_10[0x10];
+    /* 30 */ union Unk02102004Color mUnk_30[0x10];
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
+    /* 5c */ s32 mUnk_5c;
 };
 
 class CSkyEnvEffectManage : public CActorManage {
@@ -128,7 +141,6 @@ public:
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ struct Unkov003_02102004 mUnk_4c;
-    /* a8 */ u8 pad_a8[0x4];
     /* ac */ s32 mUnk_ac;
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;

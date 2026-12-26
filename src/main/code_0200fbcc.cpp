@@ -501,7 +501,7 @@ void CActor::func_v2(s32 a1) {
     }
     v13 = a1 << 0xc;
     v12 = mUnk_14;
-    func_02011948((struct Unk02012214 *) &mUnk_20, (s32) (((s64) v12 * v13 + 0x800) >> 12), 0);
+    mUnk_20.func_02011948((s32) (((s64) v12 * v13 + 0x800) >> 12), 0);
     mUnk_144 = a1;
 }
 
@@ -639,30 +639,27 @@ void CActor::func_v5(s32 a1, s32 a2) {
         a0->mUnk_10 = (int) func_0200fe6c((struct Unk0200fe6c *) v1, a1);
         v2 = (Unk0200fe6cB *) a0->mUnk_10;
         if (v2) {
-            func_02011884((struct Unk02011884 *) &a0->mUnk_20, v2);
+            a0->mUnk_20.func_02011884(v2);
             a0->mUnk_18 = -1;
         }
     } else {
         a0->mUnk_10 = 0;
     }
     if (!a0->mUnk_10) {
-        func_02011884((struct Unk02011884 *) &a0->mUnk_20, 0);
+        a0->mUnk_20.func_02011884(0);
         a0->mUnk_18 = -1;
     }
     a0->mUnk_0c = a1;
 }
 
 void CActor::func_02010938() {
-    Unk02010938 *a0 = (Unk02010938 *) this;
-    s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_1c;
-    if (v1 == 0 || (v2 = a0->mUnk_10) == 0) {
+    if (mUnk_1c == 0 || (v2 = mUnk_10) == 0) {
         return;
     }
-    func_02011884(&a0->mUnk_20, (Unk0200fe6cB *) v2);
-    a0->mUnk_18 = -1;
+    mUnk_20.func_02011884((Unk0200fe6cB *) v2);
+    mUnk_18 = -1;
 }
 
 void CActor::func_02010968(s32 a1) {
@@ -683,7 +680,7 @@ void CActor::func_02010980(Unk02010980 *a1) {
         return;
     }
     v4 = FX_Atan2Idx(v3, v2);
-    ((UnkStruct_020126e4 *) &mUnk_20)->func_02012214(v4);
+    mUnk_20.func_02012214(v4);
     mUnk_124 = v4;
 }
 
@@ -771,7 +768,7 @@ void CActor::func_v20(struct Unk02010a20T *a1) {
         if (v1 >= 0x1000) {
             v2 = 0x1000;
         }
-        func_02011948((struct Unk02012214 *) &mUnk_20, v2, 1);
+        mUnk_20.func_02011948(v2, 1);
         v1 -= v2;
     }
     mUnk_13c = a1->mUnk_84;

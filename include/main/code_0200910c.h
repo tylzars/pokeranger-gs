@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_02008470.h"
+#include "main/code_02012214.h"
 
 struct Unk01ff8050B;
 struct Unk02009064;
@@ -13,8 +14,6 @@ struct Unk0200e9ccB;
 struct Unk0200e9ccC;
 struct Unk02010668;
 struct Unk020114d4;
-struct Unk020126e4;
-struct Unk020126e4C;
 struct Unk02013d90;
 struct Unk02021700B;
 struct Unk0204f2c4;
@@ -164,26 +163,6 @@ struct Unk020114d4 {
     /* 83 */ u8 mUnk_83;
     /* 84 */ u16 mUnk_84;
     /* 86 */ u8 pad_86[0x2];
-};
-
-struct Unk020126e4C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-};
-
-struct Unk020126e4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk0200925c *mUnk_04;
-    /* 08 */ struct Unk020bd31c *mUnk_08;
-    /* 0c */ struct Unk020bd31c *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0xc];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x28];
-    /* 58 */ struct Unk020126e4C mUnk_58[1];
 };
 
 struct Unk02013d90 {
@@ -547,10 +526,7 @@ struct Unk020bd31c {
     /* 0014 */ struct Unk01ff8050B *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ struct Unk020126e4 mUnk_20;
-    /* 0084 */ u8 pad_84[0x24];
-    /* 00a8 */ s32 mUnk_a8;
-    /* 00ac */ u8 pad_ac[0x4];
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
     /* 00b4 */ struct Unkov002_020e98a4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;

@@ -164,7 +164,7 @@ void CFieldWildPokemonManage::func_v3() {
     }
 }
 
-static inline s32 func_ov002_020fffb4_inline_j(s32 a) {
+static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
     return !a;
 }
 

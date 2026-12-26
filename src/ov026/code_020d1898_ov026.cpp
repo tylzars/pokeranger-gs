@@ -159,13 +159,7 @@ void func_ov026_020d1db8(struct Unkov026_020d1e50Z *a0, s32 a1) {
     a0->mUnk_20 = a0->mUnk_20 + 1;
 }
 
-struct Unkov026_020d1de0Z {
-    /* 00 */ s32 mUnk_00[1];
-    /* 04 */ s32 mUnk_04[7];
-    /* 20 */ s32 mUnk_20;
-};
-
-void func_ov026_020d1de0(struct Unkov026_020d1de0Z *a0, s32 a1) {
+void func_ov026_020d1de0(struct Unkov026_020d1e50Z *a0, s32 a1) {
     s32 v3;
     s32 v2;
     s32 v1;
@@ -178,7 +172,7 @@ void func_ov026_020d1de0(struct Unkov026_020d1de0Z *a0, s32 a1) {
     while (v2 < v1) {
         if (a1 == a0->mUnk_00[v2]) {
             for (v3 = v1 - 1; v2 < v3; v3 = a0->mUnk_20 - 1) {
-                a0->mUnk_00[v2] = a0->mUnk_04[v2];
+                a0->mUnk_00[v2] = a0->mUnk_00[v2 + 1];
                 v2++;
             }
             a0->mUnk_00[v3] = -1;
@@ -215,7 +209,7 @@ void func_ov026_020d1e74(struct Unkov026_020d1e50Z *a0, struct Unkov026_020d1e50
             func_ov026_020d1db8(a0, v2);
         }
         while (v3 < func_ov026_020d1f64(a0, v2)) {
-            func_ov026_020d1de0((struct Unkov026_020d1de0Z *) a0, v2);
+            func_ov026_020d1de0(a0, v2);
         }
         v1++;
     } while (v1 < func_ov026_020d1f34(a1));
@@ -271,7 +265,7 @@ s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Unkov026_020d1fac 
     s32 v2;
     s32 v3;
 
-    func_ov026_020d1d9c((struct Unkov026_020d1e50Z *) a0);
+    func_ov026_020d1d9c(a0);
     for (v1 = 0; v1 < 8; v1++) {
         v2 = a1[v1].mUnk_00;
         v3 = a1[v1].mUnk_04;
@@ -499,12 +493,8 @@ s32 func_ov026_020d2350(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z
     return -1;
 }
 
-struct Unkov026_020d2390 {
-    /* 00 */ u8 pad_00[0x27];
-};
-
 void func_ov026_020d2390(s32 a0, s32 a1) {
-    Unkov026_020d2390 *v1 = (Unkov026_020d2390 *) a0;
+    struct Unkov026_020d20e0Z *v1 = (struct Unkov026_020d20e0Z *) a0;
 
     if (a1 < 0) {
         return;
@@ -513,9 +503,9 @@ void func_ov026_020d2390(s32 a0, s32 a1) {
         return;
     }
     for (; a1 < 0xd; a1++) {
-        func_ov026_020d2118((struct Unkov026_020d20e0Z *) &v1[a1], (struct Unkov026_020d20e0Z *) &v1[a1 + 1]);
+        func_ov026_020d2118(&v1[a1], &v1[a1 + 1]);
     }
-    func_ov026_020d20e0((struct Unkov026_020d20e0Z *) &v1[0xd]);
+    func_ov026_020d20e0(&v1[0xd]);
 }
 
 CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()

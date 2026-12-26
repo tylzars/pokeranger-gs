@@ -169,7 +169,7 @@ void CWaterLaser::func_ov023_020d54e8() {
     if ((mUnk_1d8 & 0x80000000) != 0) {
         return;
     }
-    struct Unkov023_020d54e8_108 *g = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
+    CWaterPlayer *g = &data_ov023_020d9470.mUnk_18;
     Unk020031ac v9 = *func_v11();
     mUnk_2d54.mUnk_00 = v9.mUnk_00;
     mUnk_2d54.mUnk_04 = v9.mUnk_04 + v3 * -0x8000;
@@ -205,7 +205,7 @@ void CWaterLaser::func_ov023_020d5680() {
     if ((mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
-    struct Unkov023_020d54e8_108 *limits = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
+    CWaterPlayer *limits = &data_ov023_020d9470.mUnk_18;
     s32 y = mUnk_2d54.mUnk_04;
     if (mUnk_2d48->mUnk_0c < 0) {
         if (y < limits->mUnk_1e0) {
@@ -217,36 +217,6 @@ void CWaterLaser::func_ov023_020d5680() {
         }
     }
 }
-
-struct Unkov023_020d9488 {
-    /* 000 */ struct Unkov023_020d1f38B *mUnk_00;
-    /* 004 */ u8 pad_04[0x10];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x98];
-    /* 0b0 */ u8 mUnk_b0[0xba];
-    /* 16a */ u16 mUnk_16a;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x64];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ struct Unkov023_020d5a7cY mUnk_1dc;
-    /* 1e8 */ u8 pad_1e8[0x154];
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ u8 pad_340[0x3d8];
-    /* 718 */ s32 mUnk_718;
-    /* 71c */ u8 pad_71c[0x8];
-    /* 724 */ s32 mUnk_724;
-    /* 728 */ u16 mUnk_728;
-    /* 72a */ u8 pad_72a[0x2];
-    /* 72c */ s32 mUnk_72c;
-    /* 730 */ s32 mUnk_730;
-    /* 734 */ u8 pad_734[0x4];
-    /* 738 */ s32 mUnk_738;
-    /* 73c */ s32 mUnk_73c;
-    /* 740 */ struct Unkov023_020d70bcB *mUnk_740;
-    /* 744 */ u8 pad_744[0x1d0];
-    /* 914 */ s32 mUnk_914;
-};
 
 struct Unkov023_020d57e8V {
     s32 x, y;
@@ -264,11 +234,11 @@ static inline void func_ov023_020d57e8_put(CWaterLaser *a0, struct Unkov023_020d
 
 void CWaterLaser::func_ov023_020d57e8() {
     s32 y;
-    struct Unkov023_020d9488 *g;
+    CWaterPlayer *g;
 
-    g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
+    g = &data_ov023_020d9470.mUnk_18;
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        y = g->mUnk_1dc.mUnk_04;
+        y = g->mUnk_1e0;
         func_ov023_020d57e8_put(this, mk_(func_v11()->mUnk_00, y));
     } else {
         func_ov023_020d57e8_put(this, *(struct Unkov023_020d57e8V *) &mUnk_2d54);
@@ -276,7 +246,7 @@ void CWaterLaser::func_ov023_020d57e8() {
     if (func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) &g->mUnk_1dc) != 1) {
         return;
     }
-    ((CWaterPlayer *) g)->func_ov023_020d6cc8(mUnk_2d48->mUnk_28, mUnk_2d4c);
+    g->func_ov023_020d6cc8(mUnk_2d48->mUnk_28, mUnk_2d4c);
 }
 
 void CWaterLaser::func_ov023_020d58a8() {

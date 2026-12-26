@@ -46,19 +46,6 @@
 #include "ov002/code_020e8a64.h"
 #include "main/code_02010000.h"
 
-struct Unkov002_020e57bcW {
-    /* 0000 */ CFieldActor *mUnk_00;
-    /* 0004 */ s32 pad_04[43];
-    /* 00b0 */ u8 mUnk_b0[0x1df4];
-    /* 1ea4 */ u8 mUnk_1ea4[0xa0];
-    /* 1f44 */ s32 mUnk_1f44;
-};
-
-struct Unkov002_020e57bcV {
-    /* 00 */ s32 pad_00[35];
-    /* 8c */ s32 (*mUnk_8c)(...);
-};
-
 void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     Unk020bd32c *v1;

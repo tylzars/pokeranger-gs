@@ -809,39 +809,25 @@ struct Unk01ff8050B *func_02065998(const char *a0, ...) {
     return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
 }
 
-struct Unk020659f4Y {
-    /* 00 */ struct Unk02064728 mUnk_00[1];
-};
-
-struct Unk020659f4X {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk020659f4Y *mUnk_08;
-};
-
-struct Unk020659f4W {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ struct Unk020659f4X *mUnk_14;
-};
-
 extern u8 data_020a95ec[];
 
-struct Unk02064728 *func_020659f4(struct Unk020659f4W *a0, s32 a1) {
-    struct Unk02064728 *v1;
+struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
+    struct ScriptImport *v1;
     s32 v2;
     u8 v5[16];
-    s32 v3;
+    struct Unk02065a80B *v3;
     struct Unk020648b4 v4;
 
-    v1 = &a0->mUnk_14->mUnk_08->mUnk_00[a1];
-    if (v1->mUnk_0c != 0) {
+    v1 = &mBlock->mImports[a1];
+    if (v1->mFunction != 0) {
         return v1;
     }
-    v4.mUnk_00 = v1->mUnk_00;
-    v4.mUnk_04 = v1->mUnk_04;
+    v4.mUnk_00 = v1->mFirstNameWord;
+    v4.mUnk_04 = v1->mSecondNameWord;
     v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, (struct Unk02065228 **) &v3);
     if (v2 != 0) {
-        v1->mUnk_0c = v2;
-        v1->mUnk_08 = v3;
+        v1->mFunction = (struct Unk020659f4A *) v2;
+        v1->mBlock = v3;
         return v1;
     }
     UnpackScriptName((s32 *) &v4, (s32) v5);

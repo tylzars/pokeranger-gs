@@ -24,9 +24,3 @@ void func_ov002_020f7764(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f79e4(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1);
-
-struct Unkov002_020f7fdcB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-};

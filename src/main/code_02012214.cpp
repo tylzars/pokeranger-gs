@@ -4,10 +4,9 @@
 #include "main/code_02010000.h"
 
 void UnkStruct_020126e4::func_02012214(u32 a1) {
-    Unk02012214 *a0 = (Unk02012214 *) this;
     s32 v1;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     switch (v1) {
         case 0:
         default:
@@ -30,14 +29,14 @@ void UnkStruct_020126e4::func_02012214(u32 a1) {
                                                : (u32) (a1 - 0x3000 << 0x10) >> 0x1d;
             break;
     }
-    if (a1 == a0->mUnk_14) {
+    if (a1 == mUnk_14) {
         return;
     }
-    if (a0->mUnk_18) {
-        a0->mUnk_22 = func_02012314(a0, a1);
+    if (mUnk_18) {
+        mUnk_22 = func_02012314(a1);
     }
-    a0->mUnk_14 = a1;
-    a0->mUnk_24 = a0->mUnk_28 = 0;
-    a0->mUnk_30 = a0->mUnk_34 = 0;
-    a0->mUnk_3c = a0->mUnk_40 = 0;
+    mUnk_14 = a1;
+    mUnk_24.mUnk_00 = mUnk_24.mUnk_04 = 0;
+    mUnk_30 = mUnk_34 = 0;
+    mUnk_3c = mUnk_40 = 0;
 }

@@ -843,7 +843,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
                 v4 = func_02021700(v3);
                 if (v4) {
                     func_02065940((struct Unk02065940 *) mUnk_584, (u8 *) mUnk_5a8, 0x80);
-                    StartNamedFunction((void *) mUnk_584, v4, (void *) data_ov002_02120f04[mUnk_2d0]);
+                    ((ScriptRunner *) mUnk_584)->StartNamedFunction(v4, data_ov002_02120f04[mUnk_2d0]);
                     v5 = mUnk_2d0 + 1;
                     mUnk_2d0 = v5;
                     if (v5 == 5) {
@@ -1605,8 +1605,7 @@ void func_ov002_020de7f0(CFieldTargetClearState *t) {
                     if (v1.mUnk_00 == 1) {
                         CFieldPokemon *f = t->mUnk_29c[i];
                         Unk020031ac p = {0, 0};
-                        if ((f->mUnk_20.mUnk_84 & 8) != 0 &&
-                            (s32) func_020126e4((struct Unk02012214 *) &f->mUnk_20, 3) != 0) {
+                        if ((f->mUnk_20.mUnk_84 & 8) != 0 && (s32) f->mUnk_20.func_020126e4(3) != 0) {
                             func_ov002_020df450((s32) t, i, 0);
                         }
                     }
@@ -1837,8 +1836,7 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
         return;
     }
     for (s32 mask = 2, i = 1; i < 4; i++) {
-        if ((mask & mUnk_7ac->mUnk_20.mUnk_84) != 0 &&
-            (anim = (UnkStruct_020126e4B *) (s32) func_020126e4((struct Unk02012214 *) &mUnk_7ac->mUnk_20, i))) {
+        if ((mask & mUnk_7ac->mUnk_20.mUnk_84) != 0 && (anim = mUnk_7ac->mUnk_20.func_020126e4(i))) {
             s32 x = anim->mUnk_00 << 4;
             s32 y = anim->mUnk_02 << 4;
             pos.mUnk_00 = mUnk_7ac->func_v11()->mUnk_00 + x;
@@ -1852,7 +1850,7 @@ void CFieldTargetClearState::func_ov002_020dedf4() {
     if ((mUnk_7ac->mUnk_20.mUnk_84 & 1) == 0) {
         return;
     }
-    anim = (UnkStruct_020126e4B *) (s32) func_020126e4((struct Unk02012214 *) &mUnk_7ac->mUnk_20, 0);
+    anim = mUnk_7ac->mUnk_20.func_020126e4(0);
     if (!anim) {
         return;
     }

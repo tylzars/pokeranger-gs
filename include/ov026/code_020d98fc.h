@@ -5,27 +5,11 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
-struct Unkov026_020d9a88Z;
 class CMultiPlayLevelUpScene;
-struct Unkov026_020d9b04Y;
-struct Unkov026_020d9b04Z;
 struct Unkov026_020d9c14Y;
 struct Unkov026_020d9c58Y;
 struct Unkov026_020d9c9cY;
 struct Unkov026_020da128Z;
-
-struct Unkov026_020d9b04Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov026_020d9b04Y {
-    /* 0000 */ s32 pad_00[4];
-    /* 0010 */ u8 mUnk_10[0x24ac];
-    /* 24bc */ struct Unkov026_020d9b04Z mUnk_24bc[1];
-};
 
 struct Unkov026_020d9c14Y {
     /* 00 */ s32 pad_00[6];
@@ -72,8 +56,8 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-void func_ov026_020d9a88(struct Unkov026_020d9a88Z *a0);
-s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0);
+void func_ov026_020d9a88(class CMultiPlayLevelUpScene *a0);
+s32 func_ov026_020d9b04(class CMultiPlayLevelUpScene *a0);
 s32 func_ov026_020d9bbc(void *a0);
 s32 func_ov026_020d9d1c(s32 a0);
 s32 func_ov026_020da01c(void *a0);

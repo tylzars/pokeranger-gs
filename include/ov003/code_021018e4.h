@@ -23,13 +23,10 @@
 #include "ov003/code_02114138.h"
 #include "ov003/code_02114dc4.h"
 #include "ov003/code_02118c30.h"
-struct Unkov003_02102218;
 
 class IDrawableListener;
-struct Unkov003_02102004_4;
 struct Unkov003_02102218B;
 struct Unkov003_02102218_2;
-struct Unkov003_02102004Y;
 struct Unk020b617c_52;
 struct Unkov003_021019e8;
 struct Unk01ff8050B;
@@ -40,8 +37,6 @@ class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
 struct Unkov003_02101ba4;
-struct Unkov003_02102180;
-struct Unkov003_021021f4;
 class CSkyEnemyObject;
 struct Unkov003_02102e28;
 struct Unkov003_02115bac;
@@ -70,19 +65,6 @@ public:
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov003_02102180 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[0x20];
-    /* 30 */ u8 mUnk_30[0x20];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x4];
-    /* 5c */ s32 mUnk_5c;
 };
 
 struct Unkov003_02115bac {
@@ -203,16 +185,6 @@ struct Unkov003_02101ba4 {
     /* e50 */ s32 mUnk_e50;
 };
 
-struct Unkov003_021021f4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x48];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};
-
 struct Unkov003_02102e28 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -247,11 +219,6 @@ extern struct Unkov003_02125534 data_ov003_02126264;
 
 void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
 
-void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1);
-void func_ov003_02102180(struct Unkov003_02102180 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_021021f4(struct Unkov003_021021f4 *a0, s32 a1, s32 a2);
-void func_ov003_02102218(Unkov003_02102218 *a0, struct Unkov003_02102218B *a1, s32 a2);
-void func_ov003_02102248(struct Unkov003_02102004_4 *a0);
 CSkyEnemyObject *func_ov003_0210227c(s32 a0);
 s32 func_ov003_021022d4(struct Unkov003_02102e28 *a0);
 s32 func_ov003_021022f0(struct Unkov003_02102e28 *a0);
@@ -261,13 +228,3 @@ s32 func_ov003_02102370(void);
 s32 func_ov003_021023a4(struct Unkov003_02102e28 *a0);
 s32 func_ov003_0210229c(s32 *a0);
 s32 func_ov003_021023c8(s32 *a0);
-
-struct Unkov003_02102218 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x48];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};

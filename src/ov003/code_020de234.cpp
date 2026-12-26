@@ -79,15 +79,11 @@
 #include "fixed_arctangent.h"
 #include "main/code_0205d0e8.h"
 #include "main/code_0205ea50.h"
+#include "main/code_02012214.h"
 
 struct Unkov003_020de234Z {
     /* 000 */ u8 pad_00[0xed9];
     /* ed9 */ u8 mUnk_ed9;
-};
-
-struct Unkov003_020de234Y {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u16 mUnk_10;
 };
 
 static inline BOOL IsZero234(u8 x) {
@@ -139,7 +135,7 @@ void CCapturePlayer::func_ov003_020de234() {
     if ((data_020b797c.mUnk_142 & 2) != 0) {
         return;
     }
-    if ((*(Unkov003_020de234Y *) &data_020b797c).mUnk_10 == 0xb5) {
+    if (data_020b797c.mUnk_0c[0].mUnk_04 == 0xb5) {
         return;
     }
     if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
@@ -2947,10 +2943,7 @@ struct Unk020b617c_38 {
     /* 0014 */ struct Unk02058a20M *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ Unk020126e4 mUnk_20;
-    /* 0084 */ u8 pad_84[0x24];
-    /* 00a8 */ s32 mUnk_a8;
-    /* 00ac */ u8 pad_ac[0x4];
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
     /* 00b4 */ struct Unkov002_020e98a4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;

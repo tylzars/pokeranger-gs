@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02029ac4.h"
 #include "types.h"
 #include "ov003/code_0211a6a8.h"
 #include "main/code_02005e20.h"
@@ -100,5 +101,5 @@ s32 func_ov003_02102fe0(Unkov003_021026f8 *a0);
 struct Unkov003_02102b7cB {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x58];
-    /* 5c */ struct Unkov003_02102180 mUnk_5c;
+    /* 5c */ struct Unkov003_02102004 mUnk_5c;
 };

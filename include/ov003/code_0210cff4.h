@@ -4,6 +4,7 @@
 #include "ov003/code_021030cc.h"
 #include "ov003/code_02113810.h"
 #include "ov003/code_02113aec.h"
+#include "main/code_02012214.h"
 struct Unkov003_0210d198;
 
 class CSkyPlayer;
@@ -12,7 +13,6 @@ struct Unk020031ac;
 struct Unkov003_0210d198_5;
 struct Unkov003_02122cd8;
 struct Unkov003_0211e4dc;
-struct Unk020126e4B;
 struct Unkov003_0210d198X;
 struct Unkov003_0210d198Y;
 struct Unkov003_0210d1f0Y;
@@ -24,12 +24,6 @@ struct Unkov003_0210daacY;
 struct Unkov003_0210daacZ;
 struct Unkov003_0210dae4Y;
 struct Unkov003_0210dbccZ;
-
-struct Unk020126e4B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-};
 
 struct Unkov003_0210d198X {
     /* 0 */ s32 mUnk_00;

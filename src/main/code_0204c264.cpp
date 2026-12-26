@@ -147,21 +147,22 @@ static inline void func_0204c5f8_inline(struct Unk0204e640 *a) {
     }
 }
 
-static inline void func_0204c5f8_inline2(struct Unk02016704 *a) {
+static inline void func_0204c5f8_inline2(UnkStruct_0200ab40 *a) {
     if (a) {
-        ((UnkStruct_0200ab40 *) a)->~UnkStruct_0200ab40();
+        a->~UnkStruct_0200ab40();
         FreeObject(a);
     }
 }
 
-static inline BOOL func_0204c5f8_inline3(struct Unk02016704 *a) {
-    return a->mUnk_30 == 5;
+static inline BOOL func_0204c5f8_inline3(UnkStruct_0200ab40 *a) {
+    return a->mUnk_1c.mUnk_14 == 5;
 }
 
 s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     struct Unk02016fb8X *d;
     struct Unk02016704 *e;
+    UnkStruct_0200ab40 *g;
     UnkStruct_020422a4 *f;
 
     switch (mUnk_304) {
@@ -202,9 +203,9 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_29c->func_0201620c(1, 0);
             mUnk_29c->func_02018354(1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
             data_020aa0c8.func_02000ff0(a);
-            e = (struct Unk02016704 *) new UnkStruct_0200ab40;
-            mUnk_180 = e;
-            func_0200b0dc(mUnk_180->mUnk_1c, 0xac8);
+            g = new UnkStruct_0200ab40;
+            mUnk_180 = g;
+            func_0200b0dc(&mUnk_180->mUnk_1c, 0xac8);
         }
         case 3: {
             if (mUnk_29c->func_0201849c() == 0) {
@@ -227,13 +228,12 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (mUnk_2f8 && mUnk_2f8->func_v3(1, 2, 8) == 0) {
                 break;
             }
-            e = mUnk_180;
-            if (!func_0204c5f8_inline3(e)) {
+            g = mUnk_180;
+            if (!func_0204c5f8_inline3(g)) {
                 break;
             }
-            DC_FlushRange((void *) func_0200d3f4((struct CNCLRFile *) e->mUnk_1c),
-                          func_0200d408((struct CNCLRFile *) e->mUnk_1c));
-            MIi_CpuCopy16((void *) func_0200d3f4((struct CNCLRFile *) mUnk_180->mUnk_1c), mUnk_184, 0x100);
+            DC_FlushRange((void *) func_0200d3f4(&g->mUnk_1c), func_0200d408(&g->mUnk_1c));
+            MIi_CpuCopy16((void *) func_0200d3f4(&mUnk_180->mUnk_1c), mUnk_184, 0x100);
             func_0200abec((s32) mUnk_180);
             if (mUnk_180) {
                 func_0204c5f8_inline2(mUnk_180);

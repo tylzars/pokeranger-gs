@@ -30,8 +30,6 @@
 #include "main/code_02005188.h"
 #include "main/code_02022000.h"
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 s32 CCsv2BinData::func_v2() {
     mUnk_18 = (struct Unk02022754B *) mUnk_0c;
     return 1;
@@ -79,7 +77,7 @@ s32 func_02022800(u16 *a0) {
     s32 v1;
 
     v1 = *a0;
-    if (v1 != 0 && v1 == 1 && ExecInstructions(a0 + 6, 0xfffff) == 2) {
+    if (v1 != 0 && v1 == 1 && ((ScriptRunner *) (a0 + 6))->ExecInstructions(0xfffff) == 2) {
         *a0 = 0;
         return 0;
     }

@@ -337,6 +337,13 @@ public:
     virtual void func_v15();
 };
 
+struct Unkov026_020d9b04Z {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
 class CMultiPlayLevelUpScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayLevelUpScene();
@@ -382,7 +389,7 @@ public:
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ struct CMultiPlayPartnerInfo mUnk_23cc;
-    /* 2404 */ u8 pad_2404[0x30];
+    /* 2404 */ struct Unkov026_020d9b04Z mUnk_2404[3];
     /* 2434 */ s32 mUnk_2434;
     /* 2438 */ s32 mUnk_2438;
     /* 243c */ s32 mUnk_243c;
@@ -410,7 +417,7 @@ public:
     /* 249c */ struct Unkov026_020d1cd4Z *mUnk_249c;
     /* 24a0 */ s32 mUnk_24a0;
     /* 24a4 */ s32 mUnk_24a4[6];
-    /* 24bc */ u8 mUnk_24bc[0x60];
+    /* 24bc */ struct Unkov026_020d9b04Z mUnk_24bc[6];
     /* 251c */ s32 mUnk_251c;
     /* 2520 */ s32 mUnk_2520;
 };

@@ -25,6 +25,7 @@
 #include "main/code_02058300.h"
 #include "ov002/code_0210b420.h"
 #include "ov003/code_020e3874.h"
+#include "main/code_02012214.h"
 
 const s16 data_ov003_021195e0[4] = {1, 20, 180, 50};
 
@@ -72,10 +73,7 @@ struct Unk020b617c_23 {
     /* 0014 */ struct Unk02058a20M *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ Unk020126e4 mUnk_20;
-    /* 0084 */ u8 pad_84[0x24];
-    /* 00a8 */ s32 mUnk_a8;
-    /* 00ac */ u8 pad_ac[0x4];
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
     /* 00b4 */ struct Unkov002_020e98a4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;

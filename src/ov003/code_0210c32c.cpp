@@ -1028,12 +1028,12 @@ void func_ov003_0210db94(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2) {
 }
 
 void func_ov003_0210dbcc(Unkov003_0210dbccZ *a0, s32 a1) {
-    struct Unk020126e4B *v1;
+    struct UnkStruct_020126e4B *v1;
 
     if ((a0->mUnk_1e8 & 0x40000000) != 0) {
         return;
     }
-    v1 = (Unk020126e4B *) func_020126e4((Unk02012214 *) a0->mUnk_20, 0);
+    v1 = a0->mUnk_20.func_020126e4(0);
     if (v1) {
         ((CActorIcon *) a0->mUnk_2c0)->func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }

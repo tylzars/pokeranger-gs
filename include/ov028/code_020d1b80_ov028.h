@@ -16,7 +16,6 @@
 #include "ov028/code_020dab74.h"
 
 class IDrawableListener;
-struct Unkov028_020d21cc;
 struct Unk01ff8050B;
 struct Unk0207178c;
 struct Unk0207182c;

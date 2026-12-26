@@ -357,9 +357,9 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
                     ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
                     func_02065940((Unk02065940 *) mUnk_2c, (u8 *) mUnk_50, 0x80);
-                    StartNamedFunction((void *) mUnk_2c,
-                                       (Unk02021700B *) ((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0))),
-                                       (void *) mUnk_254);
+                    ((ScriptRunner *) mUnk_2c)
+                        ->StartNamedFunction((Unk02021700B *) func_02021700((CScriptData *) (a1 + 0x1fd0)),
+                                             (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }

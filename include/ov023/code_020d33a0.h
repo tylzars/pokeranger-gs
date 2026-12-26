@@ -42,12 +42,12 @@ class CWaterActor : public CActor {
 public:
     class CDrawBlur : public CDrawable {
     public:
-        CDrawBlur(CActor *a1) : mUnk_0c(a1), mUnk_118(0) {}
+        CDrawBlur(CWaterActor *a1) : mUnk_0c(a1), mUnk_118(0) {}
         virtual ~CDrawBlur() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 00c */ CActor *mUnk_0c;
+        /* 00c */ CWaterActor *mUnk_0c;
         /* 010 */ Unkov023_020d5d88 mUnk_10[16];
         /* 110 */ s32 mUnk_110;
         /* 114 */ s32 mUnk_114;
@@ -147,3 +147,6 @@ struct Unkov023_020d5a7cY {
 
 void func_ov023_020d33a0(CWaterEnemyObjectManage *a0);
 CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
+void func_ov023_020d5c4c(CWaterActor::CDrawBlur *a0, s32 a1, s32 a2, s32 a3);
+void func_ov023_020d5c8c(CWaterActor::CDrawBlur *a0);
+void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 a4);

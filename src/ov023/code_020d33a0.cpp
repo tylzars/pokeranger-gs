@@ -336,7 +336,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
 
 void CWaterEnemyObject::func_ov023_020d3d70() {
     s32 v1;
-    struct Unk020126e4B *v2;
+    struct UnkStruct_020126e4B *v2;
 
     v1 = mUnk_1d8;
     if ((v1 & 0x2000000) != 0) {
@@ -345,7 +345,7 @@ void CWaterEnemyObject::func_ov023_020d3d70() {
     if ((v1 & 0x80000000) != 0) {
         return;
     }
-    v2 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
+    v2 = mUnk_20.func_020126e4(0);
     if (v2) {
         ((CActorIcon *) &mUnk_33c)->func_0204f2c4(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
     }

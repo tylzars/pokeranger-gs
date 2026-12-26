@@ -31,7 +31,8 @@ struct CPokemonSkillScriptManage {
 
 struct Unk02053650 {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x4];
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
@@ -44,6 +45,7 @@ struct Unk02053650 {
     /* 17 */ u8 mUnk_17;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a[1];
 };
 
 class CPokemonSkill {
@@ -75,6 +77,8 @@ public:
     void func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4);
     void func_02055d44(CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
     void func_020542f0(CSkyCapturePokemon *a1);
+    void func_02054d8c(s32 a1);
+    Unk02055da8C *func_02055370(s32 a1);
     void func_02052f98();
     void func_02054e98(s32 a1);
     void func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -89,7 +93,9 @@ public:
     /* 00c */ u16 mUnk_0c;
     /* 00e */ u8 mUnk_0e;
     /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 pad_10[0x4];
+    /* 010 */ u8 pad_10[0x1];
+    /* 011 */ u8 mUnk_11;
+    /* 012 */ u16 mUnk_12;
     /* 014 */ u8 mUnk_14;
     /* 015 */ u8 pad_15[0x1];
     /* 016 */ u8 mUnk_16;
@@ -134,7 +140,10 @@ public:
     /* 044 */ s32 mUnk_44;
     /* 048 */ s32 mUnk_48;
     /* 04c */ u8 mUnk_4c;
-    /* 04d */ u8 pad_4d[0xf];
+    /* 04d */ u8 pad_4d[0x3];
+    /* 050 */ s32 mUnk_50;
+    /* 054 */ s32 mUnk_54;
+    /* 058 */ s32 mUnk_58;
     /* 05c */ u8 mUnk_5c;
     /* 05d */ u8 pad_5d[0x3];
     /* 060 */ u16 mUnk_60;

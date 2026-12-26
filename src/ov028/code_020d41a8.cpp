@@ -1,4 +1,5 @@
 #include "ov028/code_020d41a8.h"
+#include "main/code_020646d4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -122,8 +123,6 @@ CDemoObject *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
     return (CDemoObject *) v1;
 }
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 CDemoObjectManage::~CDemoObjectManage() {}
 
 extern u8 data_ov028_020dd06c[];
@@ -153,7 +152,7 @@ void CDemoObject::func_v2(s32 a1) {
     s32 v3;
 
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        ExecInstructions(pad_22c, 0xfffff);
+        ((ScriptRunner *) pad_22c)->ExecInstructions(0xfffff);
     }
     v1 = mUnk_1d4;
     switch (v1) {

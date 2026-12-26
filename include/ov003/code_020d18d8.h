@@ -67,8 +67,6 @@ struct Unkov003_020d273c;
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk02010668;
-struct Unk02010938;
-struct Unk02011884;
 struct Unk02052954C;
 struct Unk0205b1f8;
 struct Unk0205b1f8B;
@@ -108,16 +106,6 @@ struct Unkov003_0211e224;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
 struct Unkov003_0211e4dc;
-
-struct Unk02010938 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk02011884 mUnk_20;
-};
 
 struct Unk02052954C {
     /* 0 */ s32 mUnk_00;

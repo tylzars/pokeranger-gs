@@ -36,9 +36,4 @@ struct UnkStruct_020d4d3c {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unkov023_020d54e8_108 {
-    /* 000 */ u8 pad_00[0x1e0];
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
 void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3);

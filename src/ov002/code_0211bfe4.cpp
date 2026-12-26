@@ -36,6 +36,7 @@
 #include "ov002/code_02118d84.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02010000.h"
+#include "main/code_02012214.h"
 
 struct Unkov002_0211bfe4Z {
     /* 00 */ s32 mUnk_00;
@@ -357,8 +358,7 @@ struct Unk0201046c {
     /* 00c */ u8 pad_0c[0x8];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x8];
-    /* 020 */ Unk02012214 mUnk_20;
-    /* 064 */ u8 pad_64[0x4c];
+    /* 020 */ UnkStruct_020126e4 mUnk_20;
     /* 0b0 */ s32 mUnk_b0;
     /* 0b4 */ s32 mUnk_b4;
     /* 0b8 */ s32 mUnk_b8;

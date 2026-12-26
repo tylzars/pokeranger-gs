@@ -223,7 +223,7 @@ s32 func_ov023_020d1cc8(Unkov023_020d1cc8 *a0) {
     s32 v7;
     CActor *v4;
     struct Unk020c15a8_11 *v5;
-    struct Unk020126e4B *v6;
+    struct UnkStruct_020126e4B *v6;
 
     v5 = (Unk020c15a8_11 *) data_ov023_020d9470.mUnk_1868;
     v1.mUnk_00 = a0->mUnk_04 << 0xc;
@@ -233,7 +233,7 @@ s32 func_ov023_020d1cc8(Unkov023_020d1cc8 *a0) {
     v4 = (CActor *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
         v4->func_v11();
-        v6 = (Unk020126e4B *) func_020126e4((Unk02012214 *) &v4->mUnk_20, 1);
+        v6 = v4->mUnk_20.func_020126e4(1);
         v2.mUnk_00 = 0;
         v2.mUnk_04 = 0;
         if (v6 != NULL) {
@@ -331,13 +331,13 @@ s32 func_ov023_020d1e88(s32 a0) {
 s32 func_ov023_020d1eb8(Unkov023_020d1330 *a0) {
     s32 v1;
     s32 v2;
-    void *v3;
+    Unkov023_020d5ed8 *v3;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = (u8 *) &data_ov023_020d9470.mUnk_994;
+    v3 = &data_ov023_020d9470.mUnk_994;
     if (v3) {
-        func_ov023_020d6160((Unkov023_020d6160 *) v3, v1, v2, 0);
+        func_ov023_020d6160(v3, v1, v2, 0);
     }
     return 0;
 }
@@ -345,13 +345,13 @@ s32 func_ov023_020d1eb8(Unkov023_020d1330 *a0) {
 s32 func_ov023_020d1ee0(Unkov023_020d1330 *a0) {
     s32 v1;
     s32 v2;
-    void *v3;
+    Unkov023_020d5ed8 *v3;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = (u8 *) &data_ov023_020d9470.mUnk_994;
+    v3 = &data_ov023_020d9470.mUnk_994;
     if (v3) {
-        func_ov023_020d63bc((Unkov023_020d63bc *) v3, v1, v2);
+        func_ov023_020d63bc(v3, v1, v2);
     }
     return 0;
 }
@@ -487,14 +487,14 @@ s32 func_ov023_020d215c(void) {
 }
 
 s32 func_ov023_020d217c(void) {
-    func_ov023_020d5c4c((Unkov023_020d5c8c *) &data_ov023_020d9470.mUnk_18.mUnk_214, 5, 0x10, 0x7fff);
+    func_ov023_020d5c4c(&data_ov023_020d9470.mUnk_18.mUnk_214, 5, 0x10, 0x7fff);
     data_020b6468.func_020266bc(0x1e, -1);
     data_020b6468.func_020266bc(0x1f, -1);
     return 0;
 }
 
 s32 func_ov023_020d21c8(s32 a0) {
-    func_ov023_020d5c8c((Unkov023_020d5c8c *) &data_ov023_020d9470.mUnk_18.mUnk_214);
+    func_ov023_020d5c8c(&data_ov023_020d9470.mUnk_18.mUnk_214);
     data_020b6468.func_020266dc(0x1e, -1);
     data_020b6468.func_020266dc(0x1f, -1);
     return 0;

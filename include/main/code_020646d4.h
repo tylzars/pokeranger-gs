@@ -318,7 +318,11 @@ public:
     void Reset();
     struct ScriptImport *func_020659f4(s32 a);
     s32 ExecInstructions(s32 a);
-    s32 StartNamedFunction(void *a1, const char *a2);
+    s32 StartNamedFunction(void *a1, const void *a2);
+    s32 RunFunction(s32 a1, s32 a2, s32 a3);
+    s32 RunNamedFunction(void *a1, const void *a2, s32 a3);
+    void PushCall(s32 a1, s32 a2);
+    void PushCallWrapper(s32 a1, s32 a2);
 
     Unk02065970B *Reset_inline() {
         mStackTop -= 2;

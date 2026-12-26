@@ -17,6 +17,7 @@
 #include "main/code_02053fac.h"
 #include "main/code_02054830.h"
 #include "main/code_02055370.h"
+#include "main/code_02053858.h"
 #include "main/code_0205dd9c.h"
 #include "main/code_02055f40.h"
 #include "main/code_02051c24.h"
@@ -173,10 +174,10 @@ void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
         v2 = a1->mUnk_1c;
         while (v2 > 0) {
             if (v2 >= 0x1000) {
-                func_02011948((struct Unk02012214 *) &mUnk_20, 0x1000, 1);
+                mUnk_20.func_02011948(0x1000, 1);
                 v2 -= 0x1000;
             } else {
-                func_02011948((struct Unk02012214 *) &mUnk_20, v2, 1);
+                mUnk_20.func_02011948(v2, 1);
                 v2 = 0;
             }
         }
@@ -193,7 +194,7 @@ CActorEffectPokemonSkill::~CActorEffectPokemonSkill() {}
 
 s32 func_020570ec(struct Unk020570ecV *a0) {
     s32 v1;
-    struct Unk020570ecW *v2;
+    CPokemonSkill *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -227,13 +228,13 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             func_02054cbc((struct Unk02054cbcV *) v2, (u16) a0->mUnk_08);
             break;
         case 3:
-            ((CPokemonSkill *) v2)->func_02054e98(a0->mUnk_08);
+            v2->func_02054e98(a0->mUnk_08);
             break;
         case 4:
             func_02054fc4((struct Unk02054fc4Z *) v2, a0->mUnk_08);
             break;
         case 0x14:
-            ((CPokemonSkill *) v2)->func_02054fe4(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            v2->func_02054fe4(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 5:
             b28.mUnk_00 = a0->mUnk_08;
@@ -241,21 +242,20 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             func_02055154((struct Unk02055154V *) v2, (struct Unk02055154U *) (&b28));
             break;
         case 0xc:
-            func_02054d8c((Unk020570ecW *) v2, a0->mUnk_08);
+            v2->func_02054d8c(a0->mUnk_08);
             break;
         case 0xd:
-            (void) func_02055370((Unk020570ecW *) v2, a0->mUnk_08);
+            (void) v2->func_02055370(a0->mUnk_08);
             break;
         case 0x28:
-            (void) ((CPokemonSkill *) v2)->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            (void) v2->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
             break;
         case 0x29:
-            (void) ((CPokemonSkill *) v2)
-                ->func_02055830(a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14, a0->mUnk_18,
-                                (u16) a0->mUnk_1c);
+            (void) v2->func_02055830(a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14, a0->mUnk_18,
+                                     (u16) a0->mUnk_1c);
             break;
         case 0xf:
-            ((CPokemonSkill *) v2)->func_020559c0(a0->mUnk_08, (s16) a0->mUnk_0c);
+            v2->func_020559c0(a0->mUnk_08, (s16) a0->mUnk_0c);
             break;
         case 0xe:
             b20.mUnk_00 = a0->mUnk_08;
@@ -268,12 +268,10 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             func_020552ac((CPokemonSkill *) v2, (struct Unk02054900 *) &b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
-            ((CPokemonSkill *) v2)
-                ->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18,
-                                (u16) a0->mUnk_1c);
+            v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18, (u16) a0->mUnk_1c);
             break;
         case 0x27:
-            ((CPokemonSkill *) v2)->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            v2->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
             break;
         case 0x21:
             v3 = a0->mUnk_08;
@@ -385,7 +383,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0x12:
             return v2->mUnk_11;
         case 0x17:
-            return v2->mUnk_14[a0->mUnk_08];
+            return (&v2->mUnk_14)[a0->mUnk_08];
         case 0x18:
             v2->mUnk_12 = a0->mUnk_08;
             break;

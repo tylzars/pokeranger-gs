@@ -5,7 +5,6 @@
 struct Unk020b617c_3;
 struct Unk01ff8050B;
 struct Unk0205a38cZ;
-struct Unk0205a3a4Z;
 struct CPlayerGauge;
 struct Unk0205a7c0Z;
 struct Unk0205a828;
@@ -17,12 +16,6 @@ struct Unk0205a38cZ {
     /* 0000 */ s32 pad_00[1427];
     /* 164c */ s32 mUnk_164c;
     /* 1650 */ s32 mUnk_1650;
-};
-
-struct Unk0205a3a4Z {
-    /* 0000 */ s32 pad_00[1413];
-    /* 1614 */ s32 mUnk_1614;
-    /* 1618 */ s32 mUnk_1618;
 };
 
 struct Unk0205a7c0Z {

@@ -64,7 +64,7 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     CCaptureUpperNormalScreen *v4;
 
     v1 = data_ov003_0211e22c_inline();
-    func_02041998((Unk02041998 *) (&data_020b797c), (u16) *a0, 0, 0, 0);
+    func_02041998(&data_020b797c, (u16) *a0, 0, 0, 0);
     struct Unk020b7988 *pD = (Unk020b7988 *) &data_020b797c.mUnk_0c;
     v2 = (Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = (CCapturePokemon *) v1->func_ov003_020f37b8((s32) 0, (s32) 1, (Unk020b7988 *) pD, (FN **) v2);

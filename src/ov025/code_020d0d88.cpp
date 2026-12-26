@@ -47,6 +47,7 @@
 #include "main/code_02003060.h"
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
+#include "main/code_02012214.h"
 
 class ScriptRunner;
 
@@ -232,7 +233,7 @@ s32 func_ov025_020d0fb0(Unkov025_020d0fb0Z *a0) {
         v3 = (Unk02021700B *) func_02021700((CScriptData *) &data_ov025_020d2b10.mUnk_150);
         func_02065940(&v2->mUnk_5e4, v2->mUnk_608, 0x80);
         ((ScriptRunner *) &v2->mUnk_5e4)->Reset();
-        StartNamedFunction(&v2->mUnk_5e4, v3, v1);
+        ((ScriptRunner *) &v2->mUnk_5e4)->StartNamedFunction(v3, v1);
     }
     return 0;
 }
@@ -565,7 +566,7 @@ struct Unk020108b8_11 {
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ struct Unk02011884 mUnk_20;
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
@@ -1264,13 +1265,13 @@ void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {
 
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    RunNamedFunction((u8 *) &a0->mUnk_30, (struct Unk02021700B *) func_02021700((CScriptData *) a0), (u8 *) "init", 0);
+    ((ScriptRunner *) &a0->mUnk_30)->RunNamedFunction(func_02021700((CScriptData *) a0), "init", 0);
     func_ov025_020d25c8(a0, (s8 *) "main");
 }
 
 void func_ov025_020d25c8(struct Unkov025_020d25f8 *a0, s8 *a1) {
     ((ScriptRunner *) &a0->mUnk_30)->Reset();
-    StartNamedFunction(&a0->mUnk_30, (struct Unk02021700B *) func_02021700((CScriptData *) a0), a1);
+    ((ScriptRunner *) &a0->mUnk_30)->StartNamedFunction(func_02021700((CScriptData *) a0), a1);
 }
 
 s32 func_ov025_020d25f8(struct Unkov025_020d25f8 *a0) {

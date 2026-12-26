@@ -427,7 +427,7 @@ void CWaterContext::func_ov023_020d09d8() {
     v4->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_1814);
     func_ov023_020d7ea8((struct Unkov023_020d7dfc *) &mUnk_1878);
-    func_ov023_020d5f94((struct Unkov023_020d5ed8 *) &mUnk_994);
+    func_ov023_020d5f94(&mUnk_994);
     func_ov023_020d8110((s32) &mUnk_1634);
     func_ov023_020d8718((s32) &mUnk_1810);
     v5 = mUnk_1870;
@@ -478,7 +478,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
             v1638->func_v2(a1);
         }
         if (mUnk_1874 & 0x800) {
-            func_ov023_020d5fcc((struct Unkov023_020d5fcc_2 *) &mUnk_994);
+            func_ov023_020d5fcc(&mUnk_994);
         }
     }
     func_ov023_020d8120((u8 *) &mUnk_1634, a1);

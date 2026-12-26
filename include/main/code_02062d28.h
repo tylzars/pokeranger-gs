@@ -8,16 +8,15 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
+#include "main/code_02012214.h"
 
 struct Unkov002_020ec5d8;
 
 struct Unk02063814Z;
-struct Unk02063180;
 struct Unk01ff8050B;
 struct Unk0200fe6cB;
 struct Unk020108b8;
 struct Unk020114d4;
-struct Unk02011884;
 UnkStruct_020139a0;
 struct Unk02013d90;
 struct Unk02021700B;
@@ -41,34 +40,6 @@ struct Unkov003_020f8084B;
 struct Unkov003_020f8770;
 
 struct Unkov003_0211e4dc;
-struct Unk02011884 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 mUnk_50[0x30];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-};
-
 struct Unkov003_020f1e6c {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x9];
@@ -169,7 +140,7 @@ struct Unk020108b8 {
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 *mUnk_1c;
-    /* 0020 */ struct Unk02011884 mUnk_20;
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 00f0 */ struct Unk02013d90 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
@@ -349,6 +320,7 @@ class CTutorialManage : public CActorManage {
 public:
     CTutorialManage();
     void func_02063264();
+    s32 func_020631c4();
     void func_02063360();
     void func_020633b4();
     void func_020633ec();
@@ -463,7 +435,6 @@ struct Unkov003_020f1a0c {
     /* 46 */ s8 mUnk_46;
 };
 
-s32 func_020631c4(struct Unk02063180 *a0);
 s32 func_02063570(s32 a0, s32 a1);
 void func_0206394c(s32 a0, s8 *a1);
 

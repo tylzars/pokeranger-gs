@@ -1205,11 +1205,11 @@ _ZN15CSkyColorFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x90) a
 _ZN15CSkyColorFilterD0Ev kind:function(arm,size=0x14) addr:0x02101fe8
 _ZN17Unkov003_02102004C1Ev kind:function(arm,size=0x4) addr:0x02101ffc
 _ZN17Unkov003_02102004D1Ev kind:function(arm,size=0x4) addr:0x02102000
-_Z19func_ov003_02102004P18Unkov003_02102004Yi kind:function(arm,size=0x17c) addr:0x02102004
-_Z19func_ov003_02102180P17Unkov003_02102180iii kind:function(arm,size=0x74) addr:0x02102180
-_Z19func_ov003_021021f4P17Unkov003_021021f4ii kind:function(arm,size=0x24) addr:0x021021f4
-_Z19func_ov003_02102218P17Unkov003_02102218P18Unkov003_02102218Bi kind:function(arm,size=0x30) addr:0x02102218
-_Z19func_ov003_02102248P19Unkov003_02102004_4 kind:function(arm,size=0x34) addr:0x02102248
+_ZN17Unkov003_0210200419func_ov003_02102004Ei kind:function(arm,size=0x17c) addr:0x02102004
+_ZN17Unkov003_0210200419func_ov003_02102180Eiii kind:function(arm,size=0x74) addr:0x02102180
+_ZN17Unkov003_0210200419func_ov003_021021f4Eii kind:function(arm,size=0x24) addr:0x021021f4
+_ZN17Unkov003_0210200419func_ov003_02102218EP18Unkov003_02102218Bi kind:function(arm,size=0x30) addr:0x02102218
+_ZN17Unkov003_0210200419func_ov003_02102248Ev kind:function(arm,size=0x34) addr:0x02102248
 _Z19func_ov003_0210227ci kind:function(arm,size=0x20) addr:0x0210227c
 _Z19func_ov003_0210229cPi kind:function(arm,size=0x38) addr:0x0210229c
 _Z19func_ov003_021022d4P17Unkov003_02102e28 kind:function(arm,size=0x1c) addr:0x021022d4
@@ -2514,12 +2514,12 @@ _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 data_ov003_0211dcbc kind:data(any) addr:0x0211dcbc
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0
 _ZTI15CStaffrollScene kind:data(any) addr:0x0211dcd8 weak
-__FUNCTION__$6941 kind:data(any) addr:0x0211dce4 local
-__FUNCTION__$6951 kind:data(any) addr:0x0211dcf4 local
+__FUNCTION__$6866 kind:data(any) addr:0x0211dce4 local
+__FUNCTION__$6876 kind:data(any) addr:0x0211dcf4 local
 _ZTS15CStaffrollScene kind:data(any) addr:0x0211dd04 weak
 _ZTV15CStaffrollScene kind:data(any) addr:0x0211dd18
 data_ov003_0211dd20 kind:data(any) addr:0x0211dd20
-@7094 kind:data(any) addr:0x0211dd58 local
+@7019 kind:data(any) addr:0x0211dd58 local
 __FUNCTION__$6866 kind:data(any) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak

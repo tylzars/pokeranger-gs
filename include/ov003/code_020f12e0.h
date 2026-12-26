@@ -5,6 +5,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_0205167c.h"
 #include "ov003/code_020edb9c.h"
+#include "main/code_02012214.h"
 
 class CCapturePokemonState;
 
@@ -12,7 +13,6 @@ struct Unk020108b8_10;
 struct Unkov003_020f0fa4_7;
 class CCapturePokemon;
 struct Unk01ff8050B;
-struct Unk020126e4;
 struct Unk0204f71c;
 class CCapturePokemon;
 struct Unkov003_020f0b38;
@@ -32,8 +32,8 @@ struct Unkov003_020f0b38 {
     /* 0004 */ u8 pad_04[0x4];
     /* 0008 */ s32 mUnk_08;
     /* 000c */ u8 pad_0c[0x14];
-    /* 0020 */ struct Unk020126e4 mUnk_20;
-    /* 0084 */ u8 pad_84[0x70];
+    /* 0020 */ UnkStruct_020126e4 mUnk_20;
+    /* 00b0 */ u8 pad_b0[0x44];
     /* 00f4 */ s32 mUnk_f4;
     /* 00f8 */ s32 mUnk_f8;
     /* 00fc */ u8 pad_fc[0xea];

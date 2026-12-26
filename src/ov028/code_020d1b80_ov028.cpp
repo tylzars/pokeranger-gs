@@ -220,35 +220,28 @@ void CDemoScene::func_v3() {
     func_ov028_020d21cc();
 }
 
-struct Unkov028_020d21cc {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ CDemoState *mUnk_10;
-    /* 14 */ Unkov028_020d257c *mUnk_14;
-};
-
 struct Unkov028_020d21ccP {
     s32 mUnk_00;
     s32 mUnk_04;
 };
-static inline s32 func_ov028_020d21cc_inline(Unkov028_020d257c *v) {
+static inline s32 func_ov028_020d21cc_inline(struct Unkov028_020d233c *v) {
     return (v->mUnk_1c8 & 4) != 0;
 }
 void CDemoScene::func_ov028_020d21cc() {
-    struct Unkov028_020d21cc *a0 = (struct Unkov028_020d21cc *) this;
     Unk0200ce64 *v1 = (Unk0200ce64 *) &data_020ab4a0;
-    Unkov028_020d257c *v2 = a0->mUnk_14;
+    struct Unkov028_020d233c *v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
     ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_08);
     Unkov028_020d21ccP saved = *(Unkov028_020d21ccP *) &v2->mUnk_08;
     Unkov028_020d21ccP pos = saved;
-    if (func_ov028_020d21cc_inline(a0->mUnk_14) == 1 && a0->mUnk_14->mUnk_65c == 0) {
+    if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {
         pos.mUnk_04 += 0xc0000;
     }
     *(Unkov028_020d21ccP *) &v2->mUnk_08 = pos;
     func_0200cf88(v1);
-    func_ov028_020d257c(v2);
-    CDemoState *v12 = a0->mUnk_10;
+    func_ov028_020d257c((struct Unkov028_020d257c *) v2);
+    CDemoState *v12 = mUnk_10;
     if (v12) {
         v12->func_v3();
     }

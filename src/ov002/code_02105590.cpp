@@ -125,8 +125,6 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
     return 0;
 }
 
-extern "C" s32 ExecInstructions(void *a0, s32 a1);
-
 void func_ov002_0210575c(struct Unkov002_02105514 *a0) {
     struct Unkov002_0210575c b0 = {0, 0, 0, 0};
 
@@ -182,7 +180,7 @@ void func_ov002_02105850(struct Unkov002_02105514 *a0, s32 a1, s32 a2, s32 a3, s
 s32 func_ov002_02105898(Unkov002_02105590 *a0, s8 *a1, s32 a2) {
     if (a2 != 0) {
         func_02065940((struct Unk02065940 *) a0->mUnk_1c, (u8 *) a0->mUnk_40, 0x40);
-        if (StartNamedFunction((void *) a0->mUnk_1c, (struct Unk02021700B *) a2, (void *) a1) == 0) {
+        if (((ScriptRunner *) a0->mUnk_1c)->StartNamedFunction((void *) a2, a1) == 0) {
             return 0;
         }
         a0->mUnk_18 = 8;
@@ -193,7 +191,7 @@ s32 func_ov002_02105898(Unkov002_02105590 *a0, s8 *a1, s32 a2) {
 }
 
 void func_ov002_021058f4(struct Unkov002_02105590 *a0) {
-    a0->mUnk_18 = ExecInstructions(a0->mUnk_1c, 0xfffff);
+    a0->mUnk_18 = ((ScriptRunner *) a0->mUnk_1c)->ExecInstructions(0xfffff);
 }
 
 UnkStruct_02105938::UnkStruct_02105938() {

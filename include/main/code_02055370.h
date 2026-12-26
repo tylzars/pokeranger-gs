@@ -7,7 +7,6 @@ struct Unk02055e5cB;
 struct Unk020555d0;
 struct Unk020555d0D;
 struct Unk01ff8050B;
-struct Unk020570ecW;
 struct Unk02055b04U;
 struct Unk02055b04V;
 struct Unk02055b04W;
@@ -76,7 +75,10 @@ struct Unk02055da8C {
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[0xa];
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 pad_15[0x4];
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 pad_1a[0x4];
     /* 1e */ u8 mUnk_1e[2];
     /* 20 */ u8 pad_20[0x3];
     /* 23 */ u8 mUnk_23;
@@ -99,6 +101,5 @@ struct Unkov003_020f8084B {
     /* 184 */ u8 pad_184[0x288];
 };
 
-Unk02055da8C *func_02055370(Unk020570ecW *a0, s32 a1);
 s32 func_02055e38(struct Unkov003_020f8084B *a0);
 void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1);

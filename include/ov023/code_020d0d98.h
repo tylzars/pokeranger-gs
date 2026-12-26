@@ -54,27 +54,8 @@ struct Unkov023_020d3ed0Y;
 struct Unkov023_020d3ed0Z;
 struct Unkov023_020d5a44Y;
 struct Unkov023_020d5a44Z;
-struct Unkov023_020d60ec;
-struct Unkov023_020d60ecB;
 struct Unkov023_020d7fc8;
 struct Unkov023_020d9ddc;
-
-struct Unkov023_020d60ecB {
-    /* 0 */ u8 pad_00[0x600];
-};
-
-struct Unkov023_020d60ec {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x20];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x20];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x20];
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ struct Unkov023_020d60ecB mUnk_98[1];
-};
 
 class CWaterColorFilter : public CDrawable {
 public:
