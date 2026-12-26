@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_022ab20c.h"
 #include "ov004/code_0226c000.h"
 #include "code_02085854.h"
 
@@ -49,10 +50,8 @@ struct Unkov004_0226f1b0C_2 {
 
 struct Unkov004_022ef354_2 {
     /* 0000 */ u8 pad_00[0xf00];
-    /* 0f00 */ struct Unkov004_0226f580 mUnk_f00;
-    /* 0f01 */ u8 pad_f01[0x3ff];
-    /* 1300 */ struct Unk02085c18 mUnk_1300;
-    /* 1338 */ u8 pad_1338[0xc];
+    /* 0f00 */ u8 mScanBuf[0x400];
+    /* 1300 */ ScanExParam mScanExParam;
     /* 1344 */ s32 (*mUnk_1344)();
     /* 1348 */ struct Unkov004_0226f1b0C_2 mUnk_1348;
     /* 1a48 */ u16 mUnk_1a48[16];

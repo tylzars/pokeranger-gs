@@ -109,7 +109,7 @@ static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) 
 void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
     u32 i;
 
-    DC_InvalidateRange(&WORK->mUnk_f00, 0x400);
+    DC_InvalidateRange(WORK->mScanBuf, 0x400);
     if (a0->mUnk_02 == 0 && a0->mUnk_08 == 5) {
         for (i = 0; i < a0->mUnk_0e; i++) {
             struct Unkov004_0226f1b0E *entry = a0->mUnk_10[i];
@@ -194,17 +194,17 @@ s32 func_ov004_0226f580(void (*a0)()) {
     if (a0 == 0) {
         return -1;
     }
-    WORK->mUnk_1300.mUnk_00 =
-        &WORK->mUnk_f00;
-    WORK->mUnk_1300.mUnk_04 = 0x400;
-    WORK->mUnk_1300.mUnk_06 = WM_GetAllowedChannel();
-    WORK->mUnk_1300.mUnk_08 = WM_GetDispersionScanPeriod();
-    WORK->mUnk_1300.mUnk_10 = 1;
-    MI_CpuFill8(WORK->mUnk_1300.mUnk_0a, 0xff, 6);
+    WORK->mScanExParam.mScanBuf =
+        WORK->mScanBuf;
+    WORK->mScanExParam.mScanBufSize = 0x400;
+    WORK->mScanExParam.mChannelList = WM_GetAllowedChannel();
+    WORK->mScanExParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
+    WORK->mScanExParam.mScanType = 1;
+    MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, 6);
     WORK->mUnk_1344 = (s32(*)()) a0;
     WORK->mUnk_1a90 = 1;
     v1 = WM_StartScanEx((WirelessMessageCallback) func_ov004_0226f1b0,
-                        (ScanExParam *) &WORK->mUnk_1300);
+                        &WORK->mScanExParam);
     if (v1 == 2) {
         v1 = 0;
     }

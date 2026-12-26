@@ -15,7 +15,7 @@ Unkov004_0226c034::Unkov004_0226c034() {
 Unkov004_0226c034::~Unkov004_0226c034() {
     void *v1;
 
-    v1 = ((struct Unkov004_0226c014 *) this)->mUnk_68;
+    v1 = mUnk_68;
     if (v1 != 0) {
         func_02001124(v1);
     }

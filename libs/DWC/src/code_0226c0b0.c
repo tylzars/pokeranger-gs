@@ -8,6 +8,8 @@
 #include "internet_connection.h"
 #include "ov004/code_02275b70.h"
 #include "ov004/code_0226c000.h"
+#include "code_0226e88c.h"
+#include "code_022ab20c.h"
 
 struct Unkov004_022ef340 data_ov004_022ef340;
 
@@ -81,36 +83,36 @@ s32 func_ov004_0226c208(void) {
 s32 DWC_AC_Create(struct DWCACConfig *config) {
     ACHOLD *v1;
     ACWORK *v2;
-    struct DWCACConfig *v3;
+    DWCNetcheckParam *v3;
     s32 v4;
 
-    data_ov004_022ef340.mUnk_0c = config->mAlloc(1, 0x24);
-    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_0c, 0x24);
-    v1 = (ACHOLD *) data_ov004_022ef340.mUnk_0c;
+    data_ov004_022ef340.mHold = config->mAlloc(1, 0x24);
+    MIi_CpuClear32(0, data_ov004_022ef340.mHold, 0x24);
+    v1 = data_ov004_022ef340.mHold;
     v1->mAlloc = config->mAlloc;
     v1->mFree = config->mFree;
     v1->mPhase = 1;
     v1->mEndSequence = 1;
     v1->mAllocState = 1;
-    data_ov004_022ef340.mUnk_10 = DWCi_AC_Alloc(0x10, 0xd18);
-    data_ov004_022ef340.mUnk_00 = DWCi_AC_Alloc(2, 0x2300);
-    data_ov004_022ef340.mUnk_04 = DWCi_AC_Alloc(4, 0x58);
-    data_ov004_022ef340.mUnk_08 = DWCi_AC_Alloc(8, 0xc);
-    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_10, 0xd18);
-    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_00, 0x2300);
-    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_04, 0x58);
-    MIi_CpuClear32(0, data_ov004_022ef340.mUnk_08, 0xc);
-    v2 = (ACWORK *) data_ov004_022ef340.mUnk_10;
+    data_ov004_022ef340.mWork = DWCi_AC_Alloc(0x10, 0xd18);
+    data_ov004_022ef340.mWcmBuffer = DWCi_AC_Alloc(2, 0x2300);
+    data_ov004_022ef340.mSocConfig = DWCi_AC_Alloc(4, 0x58);
+    data_ov004_022ef340.mNetcheckParam = DWCi_AC_Alloc(8, 0xc);
+    MIi_CpuClear32(0, data_ov004_022ef340.mWork, 0xd18);
+    MIi_CpuClear32(0, data_ov004_022ef340.mWcmBuffer, 0x2300);
+    MIi_CpuClear32(0, data_ov004_022ef340.mSocConfig, 0x58);
+    MIi_CpuClear32(0, data_ov004_022ef340.mNetcheckParam, 0xc);
+    v2 = data_ov004_022ef340.mWork;
     v2->mDmaNo = config->mDmaNo;
     v2->mPowerMode = config->mPowerMode;
-    v3 = (struct DWCACConfig *) data_ov004_022ef340.mUnk_08;
-    v3->mAlloc = config->mAlloc;
-    v3->mFree = config->mFree;
-    *(s32 *) &v3->mDmaNo = 0;
+    v3 = data_ov004_022ef340.mNetcheckParam;
+    v3->mAlloc = (void *(*) (char *, s32)) config->mAlloc;
+    v3->mFree = (void (*)(char *, void *, s32)) config->mFree;
+    v3->mBmworkarea = 0;
     v2->mConnectType = config->mConnectType;
     v2->mSkipNetCheck = config->mSkipNetCheck;
     ReadNvramFirstThreeEntries(v2->mUserInfo);
-    v4 = WCM_Init((WCMWork *) data_ov004_022ef340.mUnk_00, 0x2300);
+    v4 = WCM_Init(data_ov004_022ef340.mWcmBuffer, 0x2300);
     if (v4 == 1 || v4 > 4) {
         DWCi_AC_FreeAll();
         return 0;

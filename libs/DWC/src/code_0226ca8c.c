@@ -9,8 +9,8 @@
 s32 func_ov004_0226c740();
 
 void FreeDisused(void) {
-    func_ov004_0226c740(8, data_ov004_022ef340.mUnk_08, 0xc);
-    func_ov004_0226c740(0x10, data_ov004_022ef340.mUnk_10, 0xd18);
+    func_ov004_0226c740(8, data_ov004_022ef340.mNetcheckParam, 0xc);
+    func_ov004_0226c740(0x10, data_ov004_022ef340.mWork, 0xd18);
 }
 
 s32 CheckDuplicate(void) {
@@ -20,7 +20,7 @@ s32 CheckDuplicate(void) {
     u8 *v2;
     u8 v5;
 
-    v1 = (ACWORK *) data_ov004_022ef340.mUnk_10;
+    v1 = (ACWORK *) data_ov004_022ef340.mWork;
     v2 = v1->mBssDesc[0].mBssid;
     v3 = v1->mConnectNo;
     v2 += v3 * 0xc0;
