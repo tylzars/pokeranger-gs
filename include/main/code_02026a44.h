@@ -52,6 +52,7 @@ struct Unk02026a44 {
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
     /* 34 */ u16 mUnk_34;
+    /* 36 */ u8 pad_36[0x6];
 };
 
 struct Unk02026a44B {

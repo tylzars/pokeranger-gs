@@ -2364,27 +2364,6 @@ struct Unk02027504Z {
     /* 400 */ u8 mUnk_400[0x4];
 };
 
-struct Unk02027504S {
-    /* 00 */ struct Unk02027504 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u8 mUnk_26;
-    /* 27 */ u8 pad_27[0x1];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 pad_36[0x6];
-};
-
 extern const s32 data_02096c94[];
 
 const struct Unk02027504U data_02097a68[0xf6] = {
@@ -3108,10 +3087,6 @@ struct Unk020a3090 data_020a3090[48] = {{0xf9, {0x2a, 0, 0, 0, 0, 0, 0, 0}},
                                         {0x164, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}},
                                         {0x150, {0x20, 0x26, 0xe4, 0xe5, 0, 0, 0, 0}}};
 
-struct Unk02027504S3 {
-    u16 a, b, c;
-};
-
 static inline struct Unk02027504 *func_02027504_entry(struct Unk02029a60 *t, s32 i) {
     return &t->mUnk_10[i];
 }
@@ -3142,7 +3117,7 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
     const struct Unk02027a38B *v25;
     s32 v26;
     struct Unk02029a60 *v27;
-    struct Unk02027504S sp0;
+    struct Unk02026a44 sp0;
 
     for (v1 = 0; v1 < 0x1b4; v1++) {
         if (a1 == data_02099730[v1].mUnk_00) {
@@ -3191,9 +3166,9 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
                     sp0.mUnk_26 = v17->mUnk_0b;
                     sp0.mUnk_1c = v17->mUnk_0a;
                     sp0.mUnk_24 = v17->mUnk_0c;
-                    sp0.mUnk_00 = v5;
-                    *(Unk02027504S3 *) &sp0.mUnk_30 = *(Unk02027504S3 *) &v17->mUnk_10;
-                    mUnk_00[v14] = func_02026a44((struct Unk02026a44 *) &sp0);
+                    sp0.mUnk_00 = (struct Unk02026a44B *) v5;
+                    *(UnkU16x3 *) &sp0.mUnk_30 = *(UnkU16x3 *) &v17->mUnk_10;
+                    mUnk_00[v14] = func_02026a44(&sp0);
                     mUnk_80[v14] = sp0.mUnk_1c;
                 }
                 mUnk_4e8.func_0202a190(sp0.mUnk_04);
@@ -3908,44 +3883,18 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
     }
 }
 
-struct Unk02025d04_2 {
-    /* 000 */ Unk020a1e78 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x70];
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ u8 pad_7c[0x4];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ u8 pad_90[0x58];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x84];
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x24];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
-    /* 1a0 */ u8 pad_1a0[0x228];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ u8 pad_3d8[0x4];
-    /* 3dc */ s32 mUnk_3dc;
-    /* 3e0 */ u8 pad_3e0[0x4];
-    /* 3e4 */ s32 mUnk_3e4;
-};
+s32 func_02023088(...);
 
 void UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
     u32 v2;
-    struct Unk02025d04_2 *v5;
+    CEnvEffectBase *v5;
 
     s32 v1 __attribute__((aligned(4))) = 0;
     while (v1 < 2) {
         v2 = func_020267c4(0xeb, v1, 0);
         if (v2 != -1) {
-            v5 = (Unk02025d04_2 *) (mUnk_00[v2]);
-            v5->mUnk_00->mUnk_64(v5, (u16) a1, (u16) a2);
+            v5 = mUnk_00[v2];
+            v5->func_v25((u16) a1, (u16) a2);
         }
         v1++;
     }

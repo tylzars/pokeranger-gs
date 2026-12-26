@@ -1,3 +1,4 @@
+#include "main/code_02010668.h"
 #include "unk_plain_types.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02000b98.h"
@@ -169,18 +170,9 @@ struct Unk0203ed84B {
     /* 0c */ u32 mUnk_0c;
 };
 
-struct Unk0203ed84 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unkov002_02113460Y *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ struct Unk0203ed84B **mUnk_20;
-};
-
-static inline struct Unk0203ed84B *func_0203ed84_inline(struct Unk0203ed84 *a0, u32 a1) {
+static inline struct Unk0203ed84B *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1) {
     if (a0->mUnk_20 != 0 && a1 < a0->mUnk_0c) {
-        return a0->mUnk_20[a1];
+        return (struct Unk0203ed84B *) a0->mUnk_20[a1].mUnk_00;
     }
     return 0;
 }
@@ -203,7 +195,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     u32 v4;
     u16 v5;
     s32 v6;
-    struct Unk0203ed84 *v7;
+    struct Unk02010668 *v7;
     s32 v8;
     s32 v9;
 
@@ -215,9 +207,9 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
             v1[v4].mUnk_04 = FX_SinCosTable_[(v5 >> 4) * 2 + 1];
         }
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
-        v7 = (struct Unk0203ed84 *) mUnk_c20;
+        v7 = mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
-        struct Unkov002_02113460Y *palette = v7->mUnk_18;
+        struct Unkov002_02113460Y *palette = v7->mUnk_18.mUnk_00;
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mUnk_00);
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
