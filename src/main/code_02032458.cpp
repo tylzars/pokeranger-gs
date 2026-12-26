@@ -550,19 +550,3 @@ void CEnvEffMassPrimBase::func_v9() {
 void CEnvEffMassPrimBase::func_v27(s32 a1) {}
 
 CEnvEffMassPrimBase::~CEnvEffMassPrimBase() {}
-
-CEnvEffectPrimTri::CEnvEffectPrimTri() {
-    mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
-}
-
-void CEnvEffectPrimTri::func_v6() {
-    CEnvEffectBase::func_v6();
-    mUnk_70 = 0;
-    mUnk_80 = 0;
-    mUnk_84 = 0;
-    mUnk_134 = 0;
-    mUnk_58 = 4;
-    func_02029678(0x40, 0x40, 0x80, 0x80, 0);
-}

@@ -39,6 +39,22 @@ static inline u16 func_02033348_inline(s32 a0) {
     return DEG_TO_ANGLE(a0 << 0xc);
 }
 
+CEnvEffectPrimTri::CEnvEffectPrimTri() {
+    mUnk_70 = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+}
+
+void CEnvEffectPrimTri::func_v6() {
+    CEnvEffectBase::func_v6();
+    mUnk_70 = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+    mUnk_134 = 0;
+    mUnk_58 = 4;
+    func_02029678(0x40, 0x40, 0x80, 0x80, 0);
+}
+
 void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v1;
     s32 v2;
