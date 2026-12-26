@@ -2192,17 +2192,19 @@ _ZTV15CCapturePokemon kind:data(any) addr:0x0211bbf0
 _ZTI21CCapturePokemonManage kind:data(any) addr:0x0211bc88 weak
 _ZTS21CCapturePokemonManage kind:data(any) addr:0x0211bc94 weak
 _ZTV21CCapturePokemonManage kind:data(any) addr:0x0211bcac
-_ZTI20CCapturePokemonHPBar kind:data(any) addr:0x0211bcd8
+data_ov003_0211bcb4 kind:data(any) addr:0x0211bcb4
+_ZTI20CCapturePokemonHPBar kind:data(any) addr:0x0211bcd8 weak
 data_ov003_0211bce4 kind:data(any) addr:0x0211bce4
 data_ov003_0211bcf4 kind:data(any) addr:0x0211bcf4
-_ZTS20CCapturePokemonHPBar kind:data(any) addr:0x0211bd04
+_ZTS20CCapturePokemonHPBar kind:data(any) addr:0x0211bd04 weak
 _ZTV20CCapturePokemonHPBar kind:data(any) addr:0x0211bd1c
-_ZTI20CCapturePokemonState kind:data(any) addr:0x0211bd34
-_ZTI26CCapturePokemonNormalState kind:data(any) addr:0x0211bd3c
+_ZTI20CCapturePokemonState kind:data(any) addr:0x0211bd34 weak
+_ZTI26CCapturePokemonNormalState kind:data(any) addr:0x0211bd3c weak
 _ZTV20CCapturePokemonState kind:data(any) addr:0x0211bd48
 _ZTV26CCapturePokemonNormalState kind:data(any) addr:0x0211bd5c
-_ZTS20CCapturePokemonState kind:data(any) addr:0x0211bd70
-_ZTS26CCapturePokemonNormalState kind:data(any) addr:0x0211bd88
+data_ov003_0211bd64 kind:data(any) addr:0x0211bd64
+_ZTS20CCapturePokemonState kind:data(any) addr:0x0211bd70 weak
+_ZTS26CCapturePokemonNormalState kind:data(any) addr:0x0211bd88 weak
 data_ov003_0211bda8 kind:data(any) addr:0x0211bda8
 _ZTI27CCapturePokemonScriptManage kind:data(any) addr:0x0211be08 weak
 _ZTV27CCapturePokemonScriptManage kind:data(any) addr:0x0211be10
