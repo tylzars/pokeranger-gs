@@ -82,7 +82,7 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
     struct Unkov004_02270ad4Z sp1c;
     OSOwnerInfo sp38;
 
-    ((s32(*)()) MI_CpuFill8)(a0, 0, 0x94);
+    MI_CpuFill8(a0, 0, 0x94);
     if (a1->mUnk_00 != 0) {
         func_02076f0c((u8 *) a0, 0xe, (u8 *) "%013llu", a1->mUnk_00);
     } else {

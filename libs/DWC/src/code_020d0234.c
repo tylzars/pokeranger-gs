@@ -141,7 +141,7 @@ s32 func_ov027_020d05b0(void) {
     if (v1 == 2) {
         return 1;
     }
-    ((s32(*)()) func_ov027_020d0140)(v1);
+    func_ov027_020d0140(v1);
     return 0;
 }
 

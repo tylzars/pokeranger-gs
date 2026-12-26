@@ -34,7 +34,7 @@ s32 func_ov027_020d06c0(void) {
     if (v1 == 2) {
         return 1;
     }
-    ((s32(*)()) func_ov027_020d0140)(v1);
+    func_ov027_020d0140(v1);
     ((struct Unkov027_020d00c0_3 * (*) ()) func_ov027_020d00c0)(0xa);
     return 0;
 }

@@ -220,11 +220,11 @@ struct Unk0208bdf4 {
 };
 
 void func_ov004_022a07cc(void) {
-    ((s32(*)()) func_ov004_022a076c)();
+    func_ov004_022a076c();
     OS_JoinThread(&data_ov004_022f2e24);
     func_0207755c((OSThread *) &gTcpipThread);
     data_ov004_022f2cd0 = 0;
-    ((s32(*)()) func_ov004_022a03f8)(0);
+    func_ov004_022a03f8(0);
     data_ov004_022f2cd4 = 0;
     data_ov004_022f2cd8 = 0;
 }

@@ -3,86 +3,58 @@
 #include "code_0206969c.h"
 #include "code_02069360.h"
 
-struct Unk020c221c_3 {
-    /* 00 */ struct Unk020694ecB_3 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-};
+void func_0206969c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
+    Unk02069360 *v2;
+    NNSiGfdLnkVramBlock *v1;
+    Unk02069360 sp0;
 
-struct Unk020694ecB_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unk020694ecB_3 *mUnk_08;
-    /* 0c */ struct Unk020694ecB_3 *mUnk_0c;
-};
-
-struct Unk0206969cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void func_0206969c(struct Unk020c221c_3 *a0, struct Unk020694ecB_3 **a1) {
-    struct Unk0206969cZ *v2;
-    struct Unk020694ecB_3 *v1;
-    struct Unk0206969cZ sp0;
-
-    v1 = a0->mUnk_00;
+    v1 = *a0;
     if (!v1) {
         return;
     }
     v2 = &sp0;
     do {
-        sp0.mUnk_00 = v1->mUnk_00;
-        sp0.mUnk_04 = v1->mUnk_00 + v1->mUnk_04;
-        if (func_02069360((struct Unk020c221c_2 *) a0, (struct Unk020694ecB_2 **) a1, (struct Unk02069360_2 *) v2) ==
-            0) {
-            v1 = v1->mUnk_0c;
+        sp0.mStart = v1->mAddr;
+        sp0.mEnd = v1->mAddr + v1->mSzByte;
+        if (func_02069360(a0, a1, v2) == 0) {
+            v1 = v1->mPBlkNext;
         } else {
-            v1->mUnk_00 = sp0.mUnk_00;
-            v1->mUnk_04 = sp0.mUnk_04 - sp0.mUnk_00;
-            v1 = a0->mUnk_00;
+            v1->mAddr = sp0.mStart;
+            v1->mSzByte = sp0.mEnd - sp0.mStart;
+            v1 = *a0;
         }
     } while (v1);
 }
 
-struct Unk02069720Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-static inline struct Unk020694ecB_3 *func_02069720_inline(struct Unk020694ecB_3 **p) {
-    struct Unk020694ecB_3 *v = *p;
+static inline NNSiGfdLnkVramBlock *func_02069720_inline(NNSiGfdLnkVramBlock **p) {
+    NNSiGfdLnkVramBlock *v = *p;
     if (v) {
-        *p = v->mUnk_0c;
+        *p = v->mPBlkNext;
     }
     return v;
 }
-s32 func_02069720(struct Unk020c221c_3 *a0, struct Unk020694ecB_3 **a1, s32 a2, s32 a3) {
-    struct Unk020694ecB_3 *v1;
-    struct Unk020694ecB_3 *v2;
-    struct Unk02069720Z sp0;
+s32 func_02069720(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3) {
+    NNSiGfdLnkVramBlock *v1;
+    NNSiGfdLnkVramBlock *v2;
+    Unk02069360 sp0;
 
-    sp0.mUnk_00 = a2;
-    sp0.mUnk_04 = a2 + a3;
-    ((s32(*)()) func_02069360)(a0, a1, &sp0);
+    sp0.mStart = a2;
+    sp0.mEnd = a2 + a3;
+    func_02069360(a0, a1, &sp0);
     v1 = func_02069720_inline(a1);
     if (!v1) {
         return 0;
     }
-    v1->mUnk_00 = sp0.mUnk_00;
-    v1->mUnk_04 = sp0.mUnk_04 - sp0.mUnk_00;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v2 = a0->mUnk_00;
+    v1->mAddr = sp0.mStart;
+    v1->mSzByte = sp0.mEnd - sp0.mStart;
+    v1->mPBlkPrev = 0;
+    v1->mPBlkNext = 0;
+    v2 = *a0;
     if (v2) {
-        v2->mUnk_08 = v1;
+        v2->mPBlkPrev = v1;
     }
-    v1->mUnk_0c = a0->mUnk_00;
-    v1->mUnk_08 = 0;
-    a0->mUnk_00 = v1;
+    v1->mPBlkNext = *a0;
+    v1->mPBlkPrev = 0;
+    *a0 = v1;
     return 1;
 }

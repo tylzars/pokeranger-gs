@@ -350,7 +350,7 @@ s32 func_ov027_020dabf8(void) {
     if (func_02085adc((void (*)(...)) _Z19func_ov027_020d8e40P17Unkov027_020d8e40) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 
@@ -372,7 +372,7 @@ s32 func_ov027_020dac50(void) {
     if (WM_EndScan((WirelessMessageCallback) _Z19func_ov027_020d9358P17Unkov027_020d9358) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 
@@ -396,7 +396,7 @@ s32 func_ov027_020dac78(void) {
                                 (u16) 0) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 
@@ -406,7 +406,7 @@ s32 func_ov027_020daccc(s32 a0) {
     if (func_02085f5c((WirelessMessageCallback) _Z19func_ov027_020d9514P15WirelessMessage, (s32) a0) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 
@@ -424,7 +424,7 @@ s32 func_ov027_020dacf8(void) {
     s32 v4;
 
     if ((s32) WM_SetPortCallback((u32) 4, (WMCallback) _Z19func_ov027_020d98b8P15WirelessMessage, 0) != 0) {
-        ((s32(*)()) _Z19func_ov027_020daa80i)();
+        _Z19func_ov027_020daa80i();
         return 0;
     }
     v1 = ((struct Unkov027_020eaa60_3 * (*) ()) _Z19func_ov027_020da4c4v)()->mUnk_16 == 0;
@@ -435,7 +435,7 @@ s32 func_ov027_020dacf8(void) {
                          (u16) (u16) func_ov027_020da568(), (u16) (u16) v1) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 
@@ -445,7 +445,7 @@ s32 func_ov027_020dadac(void) {
     if (WM_PowerOn((WirelessMessageCallback) _Z19func_ov027_020d998cP15WirelessMessage) == 2) {
         return 1;
     }
-    ((s32(*)()) _Z19func_ov027_020daa80i)();
+    _Z19func_ov027_020daa80i();
     return 0;
 }
 

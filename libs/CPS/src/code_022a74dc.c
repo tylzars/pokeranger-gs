@@ -108,7 +108,7 @@ void func_ov004_022a74dc(struct Unkov004_022a74dc *a0) {
     v2->mUnk_03 = 0;
     v2->mUnk_04 = 1;
     v2->mUnk_05 = 1;
-    ((s32(*)()) MI_CpuFill8)(v1->mUnk_1cc, 0, 8);
+    MI_CpuFill8(v1->mUnk_1cc, 0, 8);
     v2->mUnk_06 = 0x16;
     v2->mUnk_07 = 3;
     v2->mUnk_08 = 0;

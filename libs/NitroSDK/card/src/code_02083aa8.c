@@ -24,33 +24,33 @@ s32 func_02083abc(s32 a0) {
     v1 = &gAccessState;
     _Z13func_02000b9cPKv(0x2000bc4);
     if (a0 == 0) {
-        ((s32(*)()) func_020793c0)();
+        func_020793c0();
     }
-    ((s32(*)()) func_020832fc)();
-    v2 = ((s32(*)()) OS_DisableInterrupts)();
+    func_020832fc();
+    v2 = OS_DisableInterrupts();
     while ((v1->mFlag & 4) != 0) {
-        ((s32(*)()) OS_SleepThread)(&v1->mBusyQ);
+        OS_SleepThread(&v1->mBusyQ);
     }
     v1->mFlag = v1->mFlag | 4;
     v1->mCallback = 0;
     v1->mCallbackArg = 0;
-    ((s32(*)()) OS_RestoreInterrupts)(v2);
+    OS_RestoreInterrupts(v2);
     func_02083410(a0);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrentThread;
-    ((s32(*)()) CARDi_Request)(v1, 2, 1);
+    CARDi_Request(v1, 2, 1);
     v1->mCmd->mUnk_0c = 0;
     v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
     v1->mCmd->mLength = 1;
-    ((s32(*)()) CARDi_Request)(v1, 6, 1);
+    CARDi_Request(v1, 6, 1);
     v3 = (s32(*)()) v1->mCallback;
     v4 = (s32) v1->mCallbackArg;
-    v5 = ((s32(*)()) OS_DisableInterrupts)();
+    v5 = OS_DisableInterrupts();
     v1->mFlag = v1->mFlag & ~0x4c;
-    ((s32(*)()) OS_WakeupThread)(&v1->mBusyQ);
+    OS_WakeupThread(&v1->mBusyQ);
     if ((v1->mFlag & 0x10) != 0) {
-        ((s32(*)()) OS_WakeupThreadDirect)(&v1->mThread);
+        OS_WakeupThreadDirect(&v1->mThread);
     }
-    ((s32(*)()) OS_RestoreInterrupts)(v5);
+    OS_RestoreInterrupts(v5);
     if (v3 != 0) {
         v3(v4);
     }

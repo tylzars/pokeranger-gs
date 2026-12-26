@@ -94,14 +94,14 @@ s32 func_0208da80(s32 a0) {
     s32 v6;
     void (*v7)(void);
 
-    if (((s32(*)()) OS_TryLockMutex)(data_020cfca8) == 0) {
+    if (OS_TryLockMutex(data_020cfca8) == 0) {
         data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
         data_020cfc84[0] = 1;
     } else if (data_020cfc60[0] == OSi_ThreadInfo.mCurrentThread->mId) {
         v1 = data_020cfc84;
         v1[0] = v1[0] + 1;
     } else {
-        ((s32(*)()) OS_LockMutex)(data_020cfca8);
+        OS_LockMutex(data_020cfca8);
         data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
         data_020cfc84[0] = 1;
     }
@@ -115,14 +115,14 @@ s32 func_0208da80(s32 a0) {
     v6 = v5[0] - 1;
     v5[0] = v6;
     if (v6 == 0) {
-        ((s32(*)()) OS_UnlockMutex)(data_020cfca8);
+        OS_UnlockMutex(data_020cfca8);
     }
     v7 = data_020cfb50.mUnk_00;
     if (v7 != 0) {
         v7();
         data_020cfb50.mUnk_00 = 0;
     }
-    return _Z13func_02095618i(((s32(*)()) fflush)(0));
+    return _Z13func_02095618i(fflush(0));
 }
 
 s32 data_020cfc60[9];

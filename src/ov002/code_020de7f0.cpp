@@ -284,7 +284,6 @@ void CFieldTargetClearState::func_ov002_020dedd4(s32 a1) {
     mUnk_364 = *(s32 *) ((u8 *) a1 + 0x124);
 }
 
-// non-matching: regs
 void func_ov002_020dedf4(CFieldTargetClearState *a0) {
     struct Unk020031ac pos;
     UnkStruct_020126e4B *anim;

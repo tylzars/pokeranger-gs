@@ -1,6 +1,6 @@
 #include "code_02068e64.h"
-#include "linked_texture_vram_alloc.h"
-#include "linked_palette_vram_alloc.h"
+#include "code_020697b0.h"
+#include "code_02069b44.h"
 
 s32 func_02068e64(void) {
     return 0;

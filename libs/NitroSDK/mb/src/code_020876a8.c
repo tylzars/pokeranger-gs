@@ -12,7 +12,7 @@ s32 func_0208ba38(void);
 u16 func_0208ba4c(void);
 void MBi_CommParentRecvData(void *header);
 u8 func_0208ba60(void);
-void func_02089854(s32 ggid, u16 tgid, s32 attr);
+void func_02089854(u32 ggid, u16 tgid, u8 attr);
 
 void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
     s32 i;

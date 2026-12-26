@@ -59,13 +59,13 @@ struct Unkov027_020eacb4B_3 {
 s32 func_ov027_020d641c(void) {
     s32 v1;
 
-    ((s32(*)()) func_ov027_020d5740)(3);
+    func_ov027_020d5740(3);
     v1 = ((s32(*)()) func_02085854)((*(struct Unkov027_020eacb4B_3 **) &data_ov027_020eacb4), func_ov027_020d6464, 2);
     if (v1 == 2) {
         return 1;
     }
-    ((s32(*)()) func_ov027_020d5758)(v1);
-    ((s32(*)()) func_ov027_020d5740)(0xa);
+    func_ov027_020d5758(v1);
+    func_ov027_020d5740(0xa);
     return 0;
 }
 
@@ -74,14 +74,14 @@ void func_ov027_020d6464(struct Unkov027_020d6464 *a0) {
 
     if (a0->mUnk_02 != 0) {
         func_ov027_020d5758(a0->mUnk_02);
-        ((s32(*)()) func_ov027_020d5740)(0xa);
+        func_ov027_020d5740(0xa);
         return;
     }
     v1 = WM_SetIndCallback(func_ov027_020d63f8);
     if (v1 != 0) {
         func_ov027_020d5758(v1);
-        ((s32(*)()) func_ov027_020d5740)(0xa);
+        func_ov027_020d5740(0xa);
         return;
     }
-    ((s32(*)()) func_ov027_020d5740)(1);
+    func_ov027_020d5740(1);
 }

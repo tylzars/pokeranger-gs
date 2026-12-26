@@ -68,7 +68,7 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
         func_ov027_020d54a0(v1);
         v3 = _Z13func_020010ecii(0x688, 4);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04 = v3;
-        ((s32(*)()) MI_CpuFill8)(v3, v1, 0x688);
+        MI_CpuFill8(v3, v1, 0x688);
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_654 = a1 + 0x40;
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_679 = v1;
         (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_67a = 0x1b;

@@ -17,7 +17,7 @@
 #include "code_02076130.h"
 #include "main/code_02012314.h"
 #include "code_020761cc.h"
-#include "linked_texture_vram_alloc.h"
+#include "code_020697b0.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"

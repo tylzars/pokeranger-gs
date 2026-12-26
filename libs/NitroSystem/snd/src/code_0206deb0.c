@@ -85,7 +85,7 @@ void func_0206deb0(struct Unkov004_022f1a8c_3 *a0, void *a1) {
     struct Unk0206deb0D_2 *v11;
     void *v12;
 
-    ((s32(*)()) MIi_CpuCopy32)(a1, a0, 0x30);
+    MIi_CpuCopy32(a1, a0, 0x30);
     v1 = a0->mUnk_18;
     if (v1 == 0) {
         v3 = 0;

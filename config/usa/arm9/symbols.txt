@@ -515,7 +515,7 @@ _Z13func_0200baa8P11Unk0200b91c kind:function(arm,size=0x34) addr:0x0200baa8
 _Z13func_0200badcP11Unk0200b91c kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii kind:function(arm,size=0x48) addr:0x0200baf8
 _Z13func_0200bb40P11Unk0200b91c kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$4550 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$4576 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -4928,7 +4928,7 @@ data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(any) addr:0x0209c53c
 @3211 kind:data(any) addr:0x0209c8f0 local
 data_0209c900 kind:data(any) addr:0x0209c900
-@73 kind:data(any) addr:0x0209c990 local
+@177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
 data_0209c9d8 kind:data(any) addr:0x0209c9d8
 data_0209ca08 kind:data(any) addr:0x0209ca08
@@ -6175,7 +6175,6 @@ sRootList kind:bss addr:0x020c21e0
 s_VramTransferManager kind:bss addr:0x020c21ec
 gTexVramManager kind:bss addr:0x020c2200
 gPlttVramManager kind:bss addr:0x020c221c
-data_020c2220 kind:bss addr:0x020c2220
 data_020c2230 kind:bss addr:0x020c2230
 data_020c2240 kind:bss addr:0x020c2240
 data_020c2280 kind:bss addr:0x020c2280
@@ -6289,10 +6288,7 @@ data_020c9a44 kind:bss addr:0x020c9a44
 data_020c9a48 kind:bss addr:0x020c9a48
 data_020c9a60 kind:bss addr:0x020c9a60
 data_020c9aa0 kind:bss addr:0x020c9aa0
-data_020c9aa8 kind:bss addr:0x020c9aa8
-data_020c9aae kind:bss addr:0x020c9aae
-data_020c9ab0 kind:bss addr:0x020c9ab0
-data_020c9b08 kind:bss addr:0x020c9b08
+data_020c9b10 kind:bss addr:0x020c9b10
 data_020cf500 kind:bss addr:0x020cf500
 mbc kind:bss addr:0x020cf50c
 data_020cf510 kind:bss addr:0x020cf510

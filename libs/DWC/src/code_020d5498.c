@@ -37,7 +37,7 @@ void func_ov027_020d54a0(s32 a0) {
     if (!(*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00) {
         v1 = _Z13func_020010ecii(0x253, 4);
         (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00 = v1;
-        ((s32(*)()) MI_CpuFill8)(v1, 0, 0x253);
+        MI_CpuFill8(v1, 0, 0x253);
     }
     v2 = 0;
     do {

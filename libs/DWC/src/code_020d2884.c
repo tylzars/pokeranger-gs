@@ -37,7 +37,7 @@ void func_ov027_020d2884(s32 a0) {
     }
     v1 = _Z13func_020010ecii(0x44, 4);
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4) = v1;
-    ((s32(*)()) MI_CpuFill8)(v1, 0, 0x44);
+    MI_CpuFill8(v1, 0, 0x44);
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_2e = 0x32;
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_37 = 1;
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_24 = ((u8 *) &data_ov027_020ea9a8);

@@ -109,11 +109,11 @@ s32 func_ov027_020d0ea0(s32 a0) {
     } else {
         v3 = (*(struct Unkov027_020d0ea0X_2 **) &data_ov027_020eac8c);
         if (!v3) {
-            ((s32(*)()) func_ov027_020d5480)();
+            func_ov027_020d5480();
             return 0;
         }
         if (a0 > v3->mUnk_04 + 0x16) {
-            ((s32(*)()) func_ov027_020d5480)();
+            func_ov027_020d5480();
             return 0;
         }
         v2 = v3->mUnk_00->mUnk_04[a0 - 0x16].mUnk_00;

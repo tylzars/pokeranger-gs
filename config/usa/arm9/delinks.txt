@@ -1104,41 +1104,13 @@ libs/NitroSystem/gfd/src/code_0206969c.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_020697b0.c:
-    complete
-    .text       start:0x020697b0 end:0x020697e4
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_020697e4.c:
-    .text       start:0x020697e4 end:0x020697ec
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/linked_texture_vram_alloc.c:
-    complete
-    .text       start:0x020697ec end:0x02069948
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_02069948.c:
-    .text       start:0x02069948 end:0x02069b44
+    .text       start:0x020697b0 end:0x02069b44
     .rodata     start:0x0209c990 end:0x0209c9c0
     .bss        start:0x020c2200 end:0x020c221c
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069b44.c:
-    complete
-    .text       start:0x02069b44 end:0x02069b60
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_02069b60.c:
-    .text       start:0x02069b60 end:0x02069b68
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/linked_palette_vram_alloc.c:
-    complete
-    .text       start:0x02069b68 end:0x02069ccc
-
-// provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_02069ccc.c:
-    .text       start:0x02069ccc end:0x02069d28
+    .text       start:0x02069b44 end:0x02069d28
     .bss        start:0x020c221c end:0x020c2230
 
 // provisional: file name and boundaries
@@ -3108,12 +3080,8 @@ libs/NitroSDK/mb/src/code_02089728.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020897c0.c:
-    .text       start:0x020897c0 end:0x02089b68
-
-// provisional: file name and boundaries
-libs/NitroSDK/mb/src/code_02089b68.c:
-    .text       start:0x02089b68 end:0x02089dd4
-    .bss        start:0x020c9ab0 end:0x020cf500
+    .text       start:0x020897c0 end:0x02089dd4
+    .bss        start:0x020c9a60 end:0x020c9b10
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_communication.c:

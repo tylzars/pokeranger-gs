@@ -6,7 +6,7 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
-#include "linked_texture_vram_alloc.h"
+#include "code_020697b0.h"
 
 class IDrawableListener;
 class UnkStruct_02029a00;

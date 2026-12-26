@@ -25,10 +25,10 @@ void func_ov027_020d1edc(s32 a0) {
     if ((*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)) {
         return;
     }
-    ((s32(*)()) func_ov027_020d10f0)(a0);
+    func_ov027_020d10f0(a0);
     v1 = _Z13func_020010ecii(0x3d0, 4);
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0) = v1;
-    ((s32(*)()) MI_CpuFill8)(v1, 0, 0x3d0);
+    MI_CpuFill8(v1, 0, 0x3d0);
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_20 = 0x32;
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_00 = a0;
     ((s32(*)()) func_ov027_020d53b8)((*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_04);

@@ -1,88 +1,66 @@
 #include "types.h"
 #include "code_02069360.h"
 
-struct Unk020c221c_2 {
-    /* 00 */ struct Unk020694ecB_2 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-};
-
-struct Unk02069360_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk020694ecB_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unk020694ecB_2 *mUnk_08;
-    /* 0c */ struct Unk020694ecB_2 *mUnk_0c;
-};
-
-s32 func_02069360(struct Unk020c221c_2 *a0, struct Unk020694ecB_2 **a1, struct Unk02069360_2 *a2) {
-    struct Unk020694ecB_2 *v1;
+s32 func_02069360(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, Unk02069360 *a2) {
+    NNSiGfdLnkVramBlock *v1;
     s32 v3;
-    struct Unk020694ecB_2 *v4;
+    NNSiGfdLnkVramBlock *v4;
     s32 v2;
-    struct Unk020694ecB_2 *v5;
-    struct Unk020694ecB_2 *v6;
-    struct Unk020694ecB_2 *v7;
+    NNSiGfdLnkVramBlock *v5;
+    NNSiGfdLnkVramBlock *v6;
+    NNSiGfdLnkVramBlock *v7;
     s32 v8;
-    struct Unk020694ecB_2 *v9;
-    struct Unk020694ecB_2 *v10;
-    struct Unk020694ecB_2 *v11;
+    NNSiGfdLnkVramBlock *v9;
+    NNSiGfdLnkVramBlock *v10;
+    NNSiGfdLnkVramBlock *v11;
 
-    v1 = a0->mUnk_00;
+    v1 = *a0;
     v2 = 0;
     if (v1) {
         do {
-            v3 = v1->mUnk_00;
-            v4 = v1->mUnk_0c;
-            if (v3 == a2->mUnk_04) {
+            v3 = v1->mAddr;
+            v4 = v1->mPBlkNext;
+            if (v3 == a2->mEnd) {
                 v2 |= 1;
-                a2->mUnk_04 = v3 + v1->mUnk_04;
-                v5 = v1->mUnk_08;
-                v6 = v1->mUnk_0c;
-                if (v1->mUnk_08) {
-                    v5->mUnk_0c = v6;
+                a2->mEnd = v3 + v1->mSzByte;
+                v5 = v1->mPBlkPrev;
+                v6 = v1->mPBlkNext;
+                if (v1->mPBlkPrev) {
+                    v5->mPBlkNext = v6;
                 } else {
-                    a0->mUnk_00 = v6;
+                    *a0 = v6;
                 }
                 if (v6) {
-                    v6->mUnk_08 = v5;
+                    v6->mPBlkPrev = v5;
                 }
                 v7 = *a1;
                 if (v7) {
-                    v7->mUnk_08 = v1;
+                    v7->mPBlkPrev = v1;
                 }
-                v1->mUnk_0c = *a1;
-                v1->mUnk_08 = 0;
+                v1->mPBlkNext = *a1;
+                v1->mPBlkPrev = 0;
                 *a1 = v1;
             }
-            v8 = v1->mUnk_00;
-            if (a2->mUnk_00 == v8 + v1->mUnk_04) {
-                a2->mUnk_00 = v8;
-                v9 = v1->mUnk_08;
-                v10 = v1->mUnk_0c;
-                if (v1->mUnk_08) {
-                    v9->mUnk_0c = v10;
+            v8 = v1->mAddr;
+            if (a2->mStart == v8 + v1->mSzByte) {
+                a2->mStart = v8;
+                v9 = v1->mPBlkPrev;
+                v10 = v1->mPBlkNext;
+                if (v1->mPBlkPrev) {
+                    v9->mPBlkNext = v10;
                 } else {
-                    a0->mUnk_00 = v10;
+                    *a0 = v10;
                 }
                 if (v10) {
-                    v10->mUnk_08 = v9;
+                    v10->mPBlkPrev = v9;
                 }
                 v11 = *a1;
                 v2 |= 1;
                 if (v11) {
-                    v11->mUnk_08 = v1;
+                    v11->mPBlkPrev = v1;
                 }
-                v1->mUnk_0c = *a1;
-                v1->mUnk_08 = 0;
+                v1->mPBlkNext = *a1;
+                v1->mPBlkPrev = 0;
                 *a1 = v1;
             }
             v1 = v4;

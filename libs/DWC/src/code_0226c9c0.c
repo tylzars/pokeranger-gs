@@ -61,7 +61,7 @@ void func_ov004_0226c9d4(s32 a0) {
     do {
         v6 = *(s8 *) ((u8 *) v5 + 0x18);
         if (v6 < 0x20 || v6 > 0x7e) {
-            ((s32(*)()) MI_CpuFill8)(v4 + 0x18, 0, 0xa);
+            MI_CpuFill8(v4 + 0x18, 0, 0xa);
             return;
         }
         v3++;

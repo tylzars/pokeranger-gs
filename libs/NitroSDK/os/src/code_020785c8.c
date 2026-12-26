@@ -8,7 +8,7 @@ s32 func_020785c8(s32 a0, s32 a1, s32 a2) {
     s32 v2;
     u32 v3;
 
-    v1 = ((s32(*)()) OS_GetArenaHi)(a0);
+    v1 = OS_GetArenaHi(a0);
     if (v1 == 0) {
         return 0;
     }
@@ -18,6 +18,6 @@ s32 func_020785c8(s32 a0, s32 a1, s32 a2) {
     if (v3 < ((u32(*)()) OS_GetArenaLo)(a0)) {
         return 0;
     }
-    ((s32(*)()) OS_SetArenaHi)(a0, v3);
+    OS_SetArenaHi(a0, v3);
     return v3;
 }

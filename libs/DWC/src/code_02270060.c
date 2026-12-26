@@ -80,7 +80,7 @@ s32 func_ov004_02270060(s32 a0) {
     struct Unkov004_022705fcB_2 *v2;
     struct Unkov004_022705fcB_2 *v3;
 
-    if (((s32(*)()) func_020909b8)(data_ov004_022b01f8.mUnk_00, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
+    if (func_020909b8(data_ov004_022b01f8.mUnk_00, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
         data_ov004_022b01f8.mUnk_14 = 1;
     }
     v1 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08;
@@ -102,7 +102,7 @@ s32 func_ov004_02270060(s32 a0) {
     if (((s32(*)()) func_ov004_022711ec)(v3->mUnk_1314) != 0) {
         return 4;
     }
-    ((s32(*)()) func_ov004_02271284)(data_ov004_022ef364.mUnk_08->mUnk_1314,
-                                     ((s32(*)()) OS_GetThreadPriority)(OSi_ThreadInfo.mCurrentThread) - 1);
+    func_ov004_02271284(data_ov004_022ef364.mUnk_08->mUnk_1314,
+                        OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);
     return 0;
 }

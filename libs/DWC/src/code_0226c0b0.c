@@ -21,18 +21,18 @@ s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
             }
             DWC_InitInet(&a0->mUnk_04);
             func_ov004_02275b70(2);
-            ((void (*)()) func_ov004_02275bc0)();
+            func_ov004_02275bc0();
             a0->mUnk_00 = 1;
             break;
         case 1:
-            ((void (*)()) func_ov004_02275d28)();
-            ((void (*)()) func_ov004_02275e44)();
-            if (((s32(*)()) func_ov004_02275cd0)() == 0) {
+            func_ov004_02275d28();
+            func_ov004_02275e44();
+            if (func_ov004_02275cd0() == 0) {
                 break;
             }
             a0->mUnk_00 = 2;
         case 2:
-            switch (((s32(*)()) func_ov004_02275e44)()) {
+            switch (func_ov004_02275e44()) {
                 case 7:
                     return 2;
                 case 8:
