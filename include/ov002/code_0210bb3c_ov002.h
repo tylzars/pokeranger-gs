@@ -15,7 +15,7 @@
 struct Unk01ff8050B;
 struct Unk020031ac;
 struct Unk02022d24Y;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CFieldPartyManage;
 class CFieldTargetObjectManage;
 class CFieldWildPokemon;
@@ -23,7 +23,7 @@ struct Unkov002_020db5b4Y;
 struct Unkov002_0210dc74Z;
 struct Unkov002_02114490Z;
 
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CCommuPokemon;
 struct Unk020bd31c;
 class CCommuFieldState : public CFieldNormalStateBase {
@@ -59,7 +59,7 @@ public:
     virtual ~CCommuContext();
     virtual void func_v2(struct Unk020d6408G *a1);
     virtual void func_v3();
-    virtual void func_v4(s32 a1, UnkStruct_020422a4 *a2);
+    virtual void func_v4(s32 a1, CCommuDataManager *a2);
     virtual void func_v5();
     virtual void func_v7(s32 a1, s32 a2, s32 a3);
     virtual void func_v9(struct Unk02022d24Y *a1);
@@ -132,8 +132,8 @@ public:
     virtual ~CCommuPokemonManage() {}
     virtual void func_v6(s32 a1) {}
     virtual CActor *func_v8();
-    virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
-    void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);
+    virtual void func_v9(s32 a1, CCommuDataManager *a2);
+    void func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3);
     void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
     void func_ov002_0210c520(CFieldWildPokemon *a1);
 };

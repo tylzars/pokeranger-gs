@@ -86,12 +86,12 @@ struct Unkov003_020ffbd8Z {
 };
 
 void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     struct Unkov003_020ffbd8Z sp0;
 
     v1 = data_020b99f8;
-    v2 = data_020b874c.mUnk_34[v1->vfunc_74()].mUnk_00;
+    v2 = data_020b874c.mUnk_34[v1->func_v29()].mUnk_00;
     switch (v2) {
         case 5:
             sp0.mUnk_01 = 0;

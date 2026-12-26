@@ -39,12 +39,12 @@ CCommuFieldState::CCommuFieldState() {
 
 void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     CCommuContext *a1 = (CCommuContext *) param_1;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     CFieldPlayerControl *v3;
 
     v1 = data_020b99f8;
-    v1->vfunc_74();
+    v1->func_v29();
     v2 = data_020b874c.mUnk_1178 != 0;
     if (v2) {
         return;

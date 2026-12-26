@@ -5,9 +5,9 @@
 #include "code_02085554.h"
 #include "code_02085794.h"
 
-class UnkStruct_020422a4;
+class CCommuDataManager;
 struct Unk01ff8050B;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 struct Unkov002_02114490Z;
 
 struct Unk02044c24Z {

@@ -34,7 +34,7 @@ CMultiPlayTransmissionMenuScene::~CMultiPlayTransmissionMenuScene() {}
 
 s32 CMultiPlayTransmissionMenuScene::func_v2() {
     s32 v1;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
 
     v1 = CMultiPlayMenuScene::func_v2();
     v2 = data_020b99f8;
@@ -43,4 +43,3 @@ s32 CMultiPlayTransmissionMenuScene::func_v2() {
     }
     return v1;
 }
-

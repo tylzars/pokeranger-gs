@@ -52,8 +52,8 @@ struct Unk0205f88c;
 struct Unk02062474;
 struct Unk020a1e78;
 class CActor;
-class UnkStruct_020422a4;
-class UnkStruct_020422a4;
+class CCommuDataManager;
+class CCommuDataManager;
 class CAnimatedDoubleDigitCounter;
 class CAnimatedQuadrupleDigitCounter;
 class CAnimatedTimeCounter;
@@ -945,7 +945,7 @@ class CFieldScene : public CScene {
 public:
     CFieldScene();
     void InitData(s32 a1, s32 a2);
-    s32 func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2);
     void func_ov002_020d3660();
     virtual ~CFieldScene();
     virtual s32 func_v2();
@@ -981,7 +981,7 @@ public:
     virtual void func_v14();
 
     /* 1c */ CFieldPlayer *mUnk_1c;
-    /* 20 */ UnkStruct_020422a4 *mUnk_20;
+    /* 20 */ CCommuDataManager *mUnk_20;
 };
 
 class CCommuWaitingRoom : public CCommuField {

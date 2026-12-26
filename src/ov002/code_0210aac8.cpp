@@ -206,7 +206,7 @@ struct Unkov002_0210adb0G {
     /* 72 */ u16 mUnk_72;
     /* 74 */ u16 mUnk_74;
     /* 76 */ u8 pad_76[0x6];
-    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
+    /* 7c */ CCommuDataManager *mUnk_7c;
     /* 80 */ u8 mUnk_80;
     /* 81 */ u8 pad_81[0x3];
 };
@@ -230,7 +230,7 @@ void CCommuField::LoadResource() {
     struct Unkov002_0210adb0G b;
     MIi_CpuClearFast(0, &b, sizeof(b));
     b.mUnk_7c = mUnk_20;
-    struct Unk020422a4B *t = &data_020b874c.mUnk_12c[mUnk_20->vfunc_74()].mUnk_21a;
+    struct Unk020422a4B *t = &data_020b874c.mUnk_12c[mUnk_20->func_v29()].mUnk_21a;
     u16 n = t->mUnk_01 & 0xf;
     struct Unk0204b7b4 *q = mUnk_20->mUnk_fc.func_0204b7b4(n);
     b.mUnk_54 = n;
@@ -250,9 +250,9 @@ void CCommuField::LoadResource() {
     b.mUnk_72 = 0;
     b.mUnk_74 = 0;
     b.mUnk_4c = 0x30000000;
-    t = &data_020b874c.mUnk_12c[mUnk_20->vfunc_74()].mUnk_21a;
+    t = &data_020b874c.mUnk_12c[mUnk_20->func_v29()].mUnk_21a;
     b.mUnk_5e = t->mUnk_08;
-    b.mUnk_80 = mUnk_20->vfunc_74();
+    b.mUnk_80 = mUnk_20->func_v29();
     for (s32 i = 0; i < 4; i++) {
         b.mUnk_00[i].mUnk_00 = 1;
         b.mUnk_00[i].func_ov002_0210adb0_inline(data_020b874c_inline3(i)->mUnk_04[0] << 12,

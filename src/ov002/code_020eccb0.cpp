@@ -279,7 +279,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
         v4 = (CFieldTargetObject *) mUnk_08[v2];
         if (v4 && v4->mUnk_04_0 != 0) {
             v5 = v4->mUnk_08;
-            v4->func_v29(((UnkStruct_020422a4 *) ((s32) a1))->func_02043e98((s32) v5));
+            v4->func_v29(((CCommuDataManager *) ((s32) a1))->func_02043e98((s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = v3->func_0204c220(v1);
@@ -299,7 +299,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(struct Unk01ff8050B **a1) {
     v3->func_0204c234(v1);
 }
 
-void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
+void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 
@@ -316,7 +316,7 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, class CFieldContext *
 
 void CFieldTargetObject::func_v49(CFieldContext *a1, s32 a2) {}
 
-void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3) {
+void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3) {
     u32 v1;
     CFieldTargetObject *v2;
 

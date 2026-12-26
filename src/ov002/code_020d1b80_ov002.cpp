@@ -455,7 +455,7 @@ static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
     p->mUnk_28 = a0.mUnk_04;
 }
 
-s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, UnkStruct_020422a4 *a2) {
+s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
     s32 v2;
     CFieldState *v3;
     CFieldState *v4;

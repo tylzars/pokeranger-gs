@@ -101,14 +101,14 @@ struct Unkov002_02111658G {
 
 void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v3;
     s32 v4;
     s32 v5;
 
     a1->func_v11(-1);
     v1 = data_020b99f8;
-    v5 = v1->vfunc_74();
+    v5 = v1->func_v29();
     v3 = ((struct Unkov002_02111658G *) a1)->mUnk_2390;
     v4 = ((struct Unkov002_02111658G *) a1)->mUnk_238c;
     switch (mUnk_10) {
@@ -141,7 +141,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 d->mUnk_04 = v1->func_02044e28();
                 d->mUnk_08 = v5;
                 for (u32 i = 0; i < 4; i++) {
-                    if (v1->vfunc_48(i) != 0) {
+                    if (v1->func_v18(i) != 0) {
                         s32 j = i;
                         d->mUnk_6c[j].mUnk_1e = 1;
                         d->mUnk_6c[j].mUnk_20 = data_020b874c.mUnk_12c[j].mUnk_08;

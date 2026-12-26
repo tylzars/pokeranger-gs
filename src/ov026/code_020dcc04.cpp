@@ -274,7 +274,7 @@ void CMultiPlayQuestStartScene::func_v23() {
 s32 data_ov026_020e69c4[7] = {0x42, 0x62, 0x62, 0x62, 0x62, 0x62, 0x62};
 
 void CMultiPlayQuestStartScene::func_v24() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
 
@@ -284,7 +284,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             func_02062474(0x53, 0x52);
             v2 = 0;
             if (v1 != NULL) {
-                v2 = v1->vfunc_74();
+                v2 = v1->func_v29();
             }
             if (v2 < 0 || v2 >= 4) {
                 v2 = 0;
@@ -359,7 +359,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             if (mUnk_248c >= 0xb4) {
                 if (v1 != NULL && (v1)->func_020449d8() != 0) {
                     data_020b874c.mUnk_1194 = 3;
-                } else if (v1->func_02043d20(v1->vfunc_74()) != 1) {
+                } else if (v1->func_02043d20(v1->func_v29()) != 1) {
                     func_02043c74(1, 0);
                     data_020b874c.mUnk_0e = 0;
                 } else {

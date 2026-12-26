@@ -139,7 +139,7 @@ __FUNCTION__$5557 kind:data(byte[13]) addr:0x020d27ac local
 __FUNCTION__$5565 kind:data(any) addr:0x020d27bc local
 _ZTS18CDoubleScreenScene kind:data(byte[21]) addr:0x020d27cc
 _ZTV18CDoubleScreenScene kind:data(any) addr:0x020d27e4
-@5657 kind:data(byte[22]) addr:0x020d2824 local
+@5655 kind:data(byte[22]) addr:0x020d2824 local
 _ZTI20CDoubleScreenContext kind:data(any) addr:0x020d283c
 _ZTV20CDoubleScreenContext kind:data(any) addr:0x020d2844
 _ZTS20CDoubleScreenContext kind:data(byte[23]) addr:0x020d2850

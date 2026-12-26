@@ -167,7 +167,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_57ac = v6->func_0200e724(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = v6->func_0200e724(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
-    v2 = data_020b99f8->vfunc_74();
+    v2 = data_020b99f8->func_v29();
     for (v3 = 0; v3 < 4; v3++) {
         mUnk_56b8[v3].func_0200e4f0(1);
         mUnk_5798[v3] = 0;
@@ -214,7 +214,7 @@ void CCommuWaitingRoomContext::func_v3() {
     mUnk_128 = 0;
 }
 
-void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
+void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -231,7 +231,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     s32 v17;
     CPlayerGauge *v18;
 
-    v2 = param_2->vfunc_74();
+    v2 = param_2->func_v29();
     v3 = v2;
     v4 = 0;
     if (v2 != 0) {
@@ -353,12 +353,12 @@ void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) 
     for (u8 i = 0; i < 4; i++) {
         data_020b874c.mUnk_12c[i].mUnk_214 = data_020b874c_inline3(i)->mUnk_01 & 0xf;
     }
-    ((UnkStruct_020422a4 *) a1)->func_02044308(a2);
+    ((CCommuDataManager *) a1)->func_02044308(a2);
 }
 
 void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     struct Unk020d6408G *a1 = (struct Unk020d6408G *) param_1;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     struct Unk020422a4B *v4;
     Unk02010668 *v5;
@@ -371,11 +371,11 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);
-    v1 = *(UnkStruct_020422a4 **) a1->pad_7c;
+    v1 = *(CCommuDataManager **) a1->pad_7c;
     v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
     v2 = (s32) mUnk_1f74.func_0203fdd8(5);
     u8 y = mUnk_1f30;
-    v4 = &data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a;
+    v4 = &data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
     if (v2 != 0) {
         v5 = data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
@@ -417,7 +417,7 @@ struct Unkov002_0211518cU {
 };
 
 void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     CFieldPlayer *v3;
     UnkStruct_020ea1a0 *v4;
@@ -429,7 +429,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     if (!v1) {
         return;
     }
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     v3 = func_v11(a1);
     ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
     ((func_v13(a1)))->func_ov002_020ea354();
@@ -482,7 +482,7 @@ struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2
 s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;
-    UnkStruct_020422a4 *g;
+    CCommuDataManager *g;
     CActorDataManage *p = &mUnk_56b8[a1];
 
     if (p->func_ov002_02115438_inline()) {
@@ -537,7 +537,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->mUnk_148.mUnk_21 = a1;
     q->func_v6();
     ((CCommuPlayer *) q)->func_ov002_0210b9f4();
-    if (a1 == g->vfunc_74()) {
+    if (a1 == g->func_v29()) {
         mUnk_128 = q;
         q->mUnk_7c0 = &mUnk_b0;
     } else {
@@ -579,15 +579,15 @@ static inline s32 func_ov002_021157f8_inline(CCommuWaitingRoomContext *a0, s32 a
 
 void CCommuWaitingRoomContext::func_ov002_021157f8() {
     s32 v5;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     v1 = data_020b99f8;
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     if (!v2 && data_020b7cc8_inline()) {
-        v1->vfunc_54(1);
+        v1->func_v21(1);
     }
     v3 = ::func_ov002_02115970((s32) this);
     if (v3 != mUnk_57b4) {
@@ -623,9 +623,9 @@ struct O02115970 {
 };
 s32 func_ov002_02115970(s32 a0) {
     O02115970 *o = (O02115970 *) a0;
-    UnkStruct_020422a4 *v1 = data_020b99f8;
-    s32 v2 = v1->vfunc_44();
-    s32 v5 = v1->vfunc_74();
+    CCommuDataManager *v1 = data_020b99f8;
+    s32 v2 = v1->func_v17();
+    s32 v5 = v1->func_v29();
     u8 v3 = 0;
     for (s32 v6 = 0; v6 < 4; v6++) {
         u8 v8 = data_020b874c.mUnk_34[v6].mUnk_00;

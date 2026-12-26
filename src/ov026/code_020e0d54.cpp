@@ -745,10 +745,10 @@ void CMultiPlayQuestResultScene::func_ov026_020e2b54() {
     mUnk_10.func_02016c84(0, 0x20, 0);
 }
 
-class UnkStruct_020422a4;
+class CCommuDataManager;
 
 s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     v1 = (*&data_020b99f8);
     if (mUnk_23c8 > 1 && func_ov026_020de3b4((s32) &mUnk_2484) != 0 && v1 && data_020b874c.mUnk_1194 == 0) {

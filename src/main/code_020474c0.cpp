@@ -31,12 +31,12 @@ struct Unk020477e0 *func_020474e4(struct Unk020477e0 *a0, s32 a1, s32 a2, s32 a3
 }
 
 s32 func_0204751c(struct Unk020477e0 *a0) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v3;
     s32 v5;
     s32 v4;
     u32 v6;
-    UnkStruct_020422a4 *v7;
+    CCommuDataManager *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -44,7 +44,7 @@ s32 func_0204751c(struct Unk020477e0 *a0) {
     s32 v12;
 
     v1 = data_020b99f8;
-    v3 = v1->vfunc_74();
+    v3 = v1->func_v29();
     switch (a0->mUnk_00) {
         case 0:
             if (data_020b99f8->func_02043d20(v3) != 6) {
@@ -58,7 +58,7 @@ s32 func_0204751c(struct Unk020477e0 *a0) {
             if (v3 == 0) {
                 for (v6 = 1; v6 < 4; v6 = (v6 + 1) & 0xff) {
                     v7 = data_020b99f8;
-                    if (v7->vfunc_48(v6) != 0) {
+                    if (v7->func_v18(v6) != 0) {
                         if (data_020b99f8->func_02043d20(v6) == 6) {
                             if (a0->mUnk_3c != data_020b874c_inline8(v6)->mUnk_00 ||
                                 data_020b874c_inline8(v6)->mUnk_02 == 0) {
@@ -142,7 +142,7 @@ s32 func_0204785c(struct Unk0204785c *a0) {
     u8 i;
 
     for (i = 1; i < 4; i++) {
-        if (data_020b99f8->vfunc_48(i) != 0 && data_020b99f8->func_02043d20(i) == 6 &&
+        if (data_020b99f8->func_v18(i) != 0 && data_020b99f8->func_02043d20(i) == 6 &&
             a0->mUnk_3c == data_020b874c_inline8(i)->mUnk_00) {
             break;
         }
@@ -151,7 +151,7 @@ s32 func_0204785c(struct Unk0204785c *a0) {
 }
 
 CCommuWirelessScene::CCommuWirelessScene() {
-    data_020b99f8 = (UnkStruct_020422a4 *) &mUnk_8b0;
+    data_020b99f8 = &mUnk_8b0;
     data_020b99f8->mUnk_1d4 = &data_020bcf34;
     mUnk_8ac = 0;
 }
@@ -202,11 +202,11 @@ static inline void func_02047974_inline11(u8 *a, u8 b) {
 
 void CCommuWirelessScene::func_02047974() {
     struct Unk020b8780 *s;
-    s32 m = data_020b99f8->vfunc_74();
-    if (data_020b99f8->vfunc_40() != 0) {
+    s32 m = data_020b99f8->func_v29();
+    if (data_020b99f8->func_v16() != 0) {
         return;
     }
-    struct Unk020422a4N *p = data_020b99f8->vfunc_84();
+    struct Unk020422a4N *p = data_020b99f8->func_v33();
     MI_CpuFill8(p, 0, sizeof(struct Unk020422a4N));
     struct Unk020b8838 *r = &data_020b874c.mUnk_ec[m];
     func_02047974_inline8(&p->mUnk_18.mUnk_04, func_02047974_inline7(&r->mUnk_04));
@@ -229,7 +229,7 @@ void CCommuWirelessScene::func_02047974() {
                 a->mUnk_10[i] = 0;
             }
         }
-        p->mUnk_00.mUnk_05 = data_020b99f8->vfunc_44();
+        p->mUnk_00.mUnk_05 = data_020b99f8->func_v17();
     }
     if (mUnk_334.mUnk_04 != NULL && mUnk_334.mUnk_04->mUnk_08 == 0) {
         return;
@@ -332,7 +332,7 @@ void CCommuWirelessScene::func_02047974() {
                     s16 e;
                     p->mUnk_28_M.mUnk_00 = 1;
                     p->mUnk_28_L.mUnk_08 = data_020b874c.mUnk_1020;
-                    e = data_020b874c.mUnk_1048[data_020b99f8->vfunc_74()];
+                    e = data_020b874c.mUnk_1048[data_020b99f8->func_v29()];
                     p->mUnk_28_L.mUnk_0c = e;
                     p->mUnk_28_L.mUnk_28 = data_020b874c.mUnk_116f;
                     switch (e) {
@@ -346,7 +346,7 @@ void CCommuWirelessScene::func_02047974() {
                             if (m == 0) {
                                 s32 k = 0;
                                 for (s32 i = 0; i < 4; i++) {
-                                    if (data_020b99f8->vfunc_48(i) != 0) {
+                                    if (data_020b99f8->func_v18(i) != 0) {
                                         s32 j;
                                         s32 n = data_020b874c.mUnk_fb4[i].mUnk_18;
                                         for (j = 0; j < n; j++) {
@@ -399,6 +399,6 @@ void CCommuWirelessScene::func_02047974() {
             }
             break;
     }
-    DC_FlushRange(data_020b99f8->vfunc_84(), sizeof(struct Unk020422a4N));
-    data_020b99f8->vfunc_64();
+    DC_FlushRange(data_020b99f8->func_v33(), sizeof(struct Unk020422a4N));
+    data_020b99f8->func_v25();
 }

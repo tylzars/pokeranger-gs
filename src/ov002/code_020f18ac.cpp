@@ -149,8 +149,8 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
         return;
     }
     CFieldActorManage *v2 = data_ov002_021260e0->mUnk_1f38;
-    UnkStruct_020422a4 *v1 = data_020b99f8;
-    if ((u8) (data_020b874c.mUnk_ec[v1->vfunc_74()].mUnk_00 >> 24) > 1) {
+    CCommuDataManager *v1 = data_020b99f8;
+    if ((u8) (data_020b874c.mUnk_ec[v1->func_v29()].mUnk_00 >> 24) > 1) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {
@@ -161,7 +161,7 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
                 s32 v4 = v3->mUnk_08;
                 v4 = (u16) v4;
                 u32 v5 = v4;
-                func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->vfunc_74()], v5);
+                func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->func_v29()], v5);
                 ((CFieldWildPokemon *) v3)->func_ov002_020fe6f0(v3->mUnk_ba4);
             }
         }

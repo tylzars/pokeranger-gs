@@ -150,7 +150,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
     CMenuButton *d;
     class UnkStruct_02016094 *e;
     UnkStruct_0200ab40 *g;
-    UnkStruct_020422a4 *f;
+    CCommuDataManager *f;
 
     switch (mUnk_304) {
         case 0: {
@@ -273,7 +273,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (func_0204dc60()) {
                 f = mUnk_04;
                 for (i = 0; i < 4; i++) {
-                    if (f->vfunc_48(i) && (data_020b874c.mUnk_12c[i].mUnk_04 != 0 || i == f->vfunc_74())) {
+                    if (f->func_v18(i) && (data_020b874c.mUnk_12c[i].mUnk_04 != 0 || i == f->func_v29())) {
                         func_0204dcd0(i);
                     }
                 }
@@ -339,7 +339,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     s32 v4;
     s32 v5;
 
-    v1 = &data_020b874c.mUnk_12c[mUnk_04->vfunc_74()];
+    v1 = &data_020b874c.mUnk_12c[mUnk_04->func_v29()];
     v3 = v1->mUnk_218 << 0xc;
     v2 = v1->mUnk_216 << 0xc;
     v4 = func_0204df20();
@@ -404,14 +404,14 @@ s32 func_0204da44(...);
 s32 func_0204da44(...);
 
 s32 CCommuFieldUpperNormal::func_0204cf2c() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
 
     v1 = mUnk_04;
-    v1->vfunc_74();
+    v1->func_v29();
     func_0204dfac();
-    v1->vfunc_44();
+    v1->func_v17();
     for (v2 = 0; v2 < 4; v2++) {
         v3 = func_0204e0f8(v2);
         if (v3 != -1) {
@@ -453,7 +453,7 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
         func_0204e110(a2, 0x27, 0xf);
     }
     func_0204e1cc(a2, data_020a7d48[a1]);
-    s32 v5 = mUnk_04->vfunc_74();
+    s32 v5 = mUnk_04->func_v29();
     s32 v6 = -1;
     v2 = -1;
     switch (a1) {
@@ -500,7 +500,7 @@ void CCommuFieldUpperNormal::func_0204cfb8(s32 a1, s32 a2) {
     if (a1 == 0) {
         v12 = 2;
     }
-    UnkStruct_020422a4 *v13 = mUnk_04;
+    CCommuDataManager *v13 = mUnk_04;
     mUnk_29c->func_02016878(1, data_020a7d38[a1], 0);
     char *v14 = a1 == 0 ? v13->func_02044630() : v13->func_020445fc(v2);
     mUnk_29c->func_02016750(1, data_020a7d38[a1], v14, v11, v12, 0xb, 0, 0);
@@ -513,7 +513,7 @@ static inline s32 data_020b974c_isFlag178() {
     return 0;
 }
 void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -529,7 +529,7 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (mUnk_29c->mUnk_27c[1].mUnk_fe0 == 0) {
         return;
     }
-    v1->vfunc_74();
+    v1->func_v29();
     v2 = func_0204df20();
     v3 = a4 / v2;
     v4 = a5 / v2;
@@ -595,7 +595,7 @@ void CCommuFieldUpperNormal::func_0204d45c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 }
 
 void CCommuFieldUpperNormal::func_0204d550() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     struct Unk020b8878 *v3;
     s32 v6;
@@ -606,7 +606,7 @@ void CCommuFieldUpperNormal::func_0204d550() {
     s32 v10;
 
     v1 = mUnk_04;
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     v3 = data_020b874c_inline2(v2);
     v4 = v3->mUnk_216;
     v5 = v3->mUnk_218;
@@ -642,8 +642,8 @@ static inline s32 func_0204d668_inline1(CCommuFieldUpperNormal *a0) {
     return a0->mUnk_d8;
 }
 
-void CCommuFieldUpperNormal::func_0204d668(UnkStruct_020422a4 *a1) {
-    Unk020b8878 *v1 = &data_020b874c.mUnk_12c[a1->vfunc_74()];
+void CCommuFieldUpperNormal::func_0204d668(CCommuDataManager *a1) {
+    Unk020b8878 *v1 = &data_020b874c.mUnk_12c[a1->func_v29()];
     s32 v2 = func_0204d668_inline0(v1);
     s32 v3 = v1->mUnk_216 << 0xc;
     s32 v4 = func_0204df20();
@@ -774,7 +774,7 @@ void CCommuFieldUpperNormal::func_0204da00() {
 }
 
 s32 CCommuFieldUpperNormal::func_0204da44() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     if (mUnk_148 == 0) {
         return 1;
@@ -785,7 +785,7 @@ s32 CCommuFieldUpperNormal::func_0204da44() {
     mUnk_149 = mUnk_149 | mUnk_148;
     mUnk_148 = 0;
     v1 = mUnk_04;
-    mUnk_144 = v1->vfunc_44();
+    mUnk_144 = v1->func_v17();
     return 1;
 }
 
@@ -837,7 +837,7 @@ s32 CCommuFieldUpperNormal::func_0204dc60() {
 
 void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     s32 v1;
-    UnkStruct_020422a4 *v3;
+    CCommuDataManager *v3;
     UnkStruct_0200ab40 *v6;
     s32 v7;
     s32 v8;
@@ -972,7 +972,7 @@ void CCommuFieldUpperNormal::func_0204dfac() {
     s32 v3;
     s32 j;
     s32 v4;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 i;
 
     v1 = mUnk_04;
@@ -981,7 +981,7 @@ void CCommuFieldUpperNormal::func_0204dfac() {
         case 3:
             return;
     }
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     mUnk_14c[0] = v2;
     v3 = v1->func_02043d20(v2 & 0xff);
     for (j = 1; j < 4; j++) {
@@ -990,7 +990,7 @@ void CCommuFieldUpperNormal::func_0204dfac() {
             if (i == v2) {
                 continue;
             }
-            if (v1->vfunc_48(i) == 0) {
+            if (v1->func_v18(i) == 0) {
                 continue;
             }
             if (func_0204dfac_inline(mUnk_148, i)) {
@@ -1063,7 +1063,7 @@ void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
     mUnk_29c->func_02016d6c(1, a2 + 2, 1);
 }
 
-void CCommuFieldUpperNormal::func_0204e2d8(UnkStruct_020422a4 *a1) {
+void CCommuFieldUpperNormal::func_0204e2d8(CCommuDataManager *a1) {
     Unk020b8878 *v1;
     s32 v3;
     s32 v4;
@@ -1074,7 +1074,7 @@ void CCommuFieldUpperNormal::func_0204e2d8(UnkStruct_020422a4 *a1) {
     s32 v10;
     s32 v11;
 
-    v1 = &data_020b874c.mUnk_12c[a1->vfunc_74()];
+    v1 = &data_020b874c.mUnk_12c[a1->func_v29()];
     s32 v2 = v1->mUnk_218 * 0x1000;
     v3 = v1->mUnk_216 * 0x1000;
     v4 = func_0204df20();
@@ -1100,7 +1100,7 @@ void CCommuFieldUpperNormal::func_0204e2d8(UnkStruct_020422a4 *a1) {
     } while (v7 < mUnk_dc);
 }
 
-void CCommuFieldUpperNormal::func_0204e45c(UnkStruct_020422a4 *a1) {
+void CCommuFieldUpperNormal::func_0204e45c(CCommuDataManager *a1) {
     s32 v1;
     s32 v2;
     s32 i;
@@ -1108,7 +1108,7 @@ void CCommuFieldUpperNormal::func_0204e45c(UnkStruct_020422a4 *a1) {
     for (i = 0; i < 3; i++) {
         mUnk_29c->func_02016d6c(1, i + 0x2b, 0);
     }
-    v1 = a1->vfunc_74();
+    v1 = a1->func_v29();
     if ((data_020b874c.mUnk_12c[v1].mUnk_21a.mUnk_00 & 0x7f) != 4) {
         return;
     }

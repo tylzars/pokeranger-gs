@@ -136,7 +136,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v33() {
 
 void CMultiPlayQuestSelectLeaderScene::func_v36() {
     s32 v1;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
 
     v1 = (s32) mUnk_2398->func_0200918c(0x10000f4, func_v28());
     v2 = data_020b99f8;

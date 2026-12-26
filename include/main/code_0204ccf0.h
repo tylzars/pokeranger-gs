@@ -6,7 +6,7 @@ class UnkStruct_02016094;
 struct Unk0204d550W;
 struct Unk0204d278B;
 class UnkStruct_0204e5d0;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CCommuFieldUpperNormal;
 
 struct Unk0204d278B {

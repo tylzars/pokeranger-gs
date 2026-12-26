@@ -557,7 +557,7 @@ void CMultiPlayTradeScene::func_v24() {
 s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
     s32 v1;
     s32 v9;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
     s32 *v3;
     u8 *v4;
     s32 *v6;
@@ -570,7 +570,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
     if (v1 != 0) {
         v3 = data_020b874c.mUnk_1048;
         if (*v3 == 6) {
-            v3[v2->vfunc_74()] = 7;
+            v3[v2->func_v29()] = 7;
             data_020b874c.mUnk_1178 = 3;
             func_v27(-3);
             func_ov026_020e4f18();
@@ -581,18 +581,18 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             return 1;
         }
         if (mUnk_2588 != 0) {
-            v3[v2->vfunc_74()] = 6;
+            v3[v2->func_v29()] = 6;
         } else {
-            v3[v2->vfunc_74()] = 0;
+            v3[v2->func_v29()] = 0;
         }
     } else {
-        if ((v6 = data_020b874c.mUnk_1048)[v2->vfunc_74()] == 6) {
+        if ((v6 = data_020b874c.mUnk_1048)[v2->func_v29()] == 6) {
             for (v7 = 1; v7 < 4; v7++) {
-                if (v2->vfunc_48(v7) != 0) {
+                if (v2->func_v18(v7) != 0) {
                     if (v2->func_02043d20(v7 & 0xff) == 5) {
                         v8 = v7;
                         if (v7 < 0) {
-                            v8 = v2->vfunc_74();
+                            v8 = v2->func_v29();
                         }
                         if (data_020b874c.mUnk_1048[v8] != 7) {
                             break;
@@ -611,10 +611,10 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
             if (mUnk_2588 != 0) {
                 if ((v2)->func_020449d8() == 0) {
                     for (v9 = 1; v9 < 4; v9++) {
-                        if (v2->vfunc_48(v9) != 0) {
+                        if (v2->func_v18(v9) != 0) {
                             v10 = v9;
                             if (v9 < 0) {
-                                v10 = v2->vfunc_74();
+                                v10 = v2->func_v29();
                             }
                             if (data_020b874c.mUnk_1048[v10] != 6) {
                                 break;
@@ -623,14 +623,14 @@ s32 CMultiPlayTradeScene::func_ov026_020e4c9c() {
                     }
                     if (v9 >= 4) {
                         data_020b874c.mUnk_1178 = 3;
-                        v6[v2->vfunc_74()] = 6;
+                        v6[v2->func_v29()] = 6;
                         return 1;
                     }
                 } else {
                     goto l_end;
                 }
             }
-            v6[v2->vfunc_74()] = 1;
+            v6[v2->func_v29()] = 1;
         }
     }
 l_end:
@@ -707,7 +707,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             }
             break;
         case 5: {
-            UnkStruct_020422a4 *v2;
+            CCommuDataManager *v2;
             s32 v4;
             s32 v5;
 
@@ -750,7 +750,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
                         v6 = 5;
                         break;
                 }
-                data_020b874c.mUnk_1048[v2->vfunc_74()] = v6;
+                data_020b874c.mUnk_1048[v2->func_v29()] = v6;
                 data_020b874c.mUnk_101c[mUnk_2488]++;
             }
             mUnk_2500 = 1;
@@ -1005,7 +1005,7 @@ void CMultiPlayTradeScene::func_ov026_020e5afc(s32 a1) {
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5b24() {
-    UnkStruct_020422a4 *v4;
+    CCommuDataManager *v4;
     s32 v6;
     s32 v3;
     s32 v9;
@@ -1019,7 +1019,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     v3 = 0;
     v4 = data_020b99f8;
     for (v6 = 0; v6 < 4; v6++) {
-        if (v4->vfunc_48(v6) != 0) {
+        if (v4->func_v18(v6) != 0) {
             for (v9 = 0; v9 < data_020b874c.mUnk_fb4[v6].mUnk_18; v9++) {
                 list[v3].mUnk_04 = data_020b874c.mUnk_fb4[v6].mUnk_00[v9];
                 list[v3].mUnk_00 = v6;

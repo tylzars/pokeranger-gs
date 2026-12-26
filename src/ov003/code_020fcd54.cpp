@@ -126,7 +126,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
 
             if (d != 0) {
                 for (j = 0; j < 4; j++) {
-                    if ((d & (1 << j)) != 0 && j != data_020b99f8->vfunc_74()) {
+                    if ((d & (1 << j)) != 0 && j != data_020b99f8->func_v29()) {
                         func_ov003_020fd2c8((Unkov003_020fd260_2 *) func_ov003_020fcc84(), j);
                     }
                 }
@@ -224,11 +224,11 @@ void func_ov003_020fd2c8(Unkov003_020fd260_2 *a0, s32 a1) {
     s32 v4;
     long v3;
     s32 v2;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     a0->mUnk_2c = a1;
     v1 = (*&data_020b99f8);
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     v3 = a0->mUnk_2c;
     if (func_ov003_020fd2c8_inline(v3)->mUnk_0a == 0) {
         v4 = 1;

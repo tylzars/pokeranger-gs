@@ -265,16 +265,16 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     }
     func_ov003_020feb84();
     fp = (struct Unk020b8780 * (*) (s32))(s32) func_ov003_020fe6a8;
-    v3 = (fp(func_ov003_020feb84()->vfunc_74())->mUnk_02 >> 8) & 0xff;
+    v3 = (fp(func_ov003_020feb84()->func_v29())->mUnk_02 >> 8) & 0xff;
     if (data_ov003_0211e230->mUnk_14 != 0) {
-        v5 = func_ov003_020feb84()->vfunc_74();
+        v5 = func_ov003_020feb84()->func_v29();
     } else {
         func_ov003_020feb84();
-        v5 = fp(func_ov003_020feb84()->vfunc_74())->mUnk_02 & 0xff;
+        v5 = fp(func_ov003_020feb84()->func_v29())->mUnk_02 & 0xff;
     }
     *(u8 *) ((u8 *) ((s32(*)(void))(s32) func_ov003_020d0fc4)() + 0x1c) = v5;
     for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != func_ov003_020feb84()->vfunc_74() && ((1 << v7) & 0xff & v3) != 0) {
+        if (v7 != func_ov003_020feb84()->func_v29() && ((1 << v7) & 0xff & v3) != 0) {
             func_ov003_020feb84();
             v1->mUnk_d8[v7] = data_020b874c_inline5(v7)->mUnk_02;
         }
@@ -291,13 +291,13 @@ struct Unk020b8780 *func_ov003_020fe6a8(s32 a0) {
 
 void CCommuCaptureScene::func_ov003_020fe6bc() {
     s32 v1;
-    UnkStruct_020422a4 *v3;
+    CCommuDataManager *v3;
     Unkov003_020d11d4C *v4;
 
     for (v1 = 0; v1 < 4; v1++) {
         struct Unk020422a4E *v2 = data_020b874c_inline5(v1);
         v3 = func_ov003_020feb84();
-        if (v1 != v3->vfunc_74() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
+        if (v1 != v3->func_v29() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
             func_ov003_020feb84();
             if (((1 << v1) & 0xff & ((func_ov003_020fe6a8(v1)->mUnk_02 >> 8) & 0xff)) != 0) {
                 func_ov003_020feb84();
@@ -311,9 +311,9 @@ void CCommuCaptureScene::func_ov003_020fe6bc() {
 
 void CCommuCaptureScene::func_ov003_020fe76c() {
     struct Unk020422a4D *v3;
-    UnkStruct_020422a4 *v5;
+    CCommuDataManager *v5;
     Unkov003_020d11d4C *v6;
-    UnkStruct_020422a4 *v7;
+    CCommuDataManager *v7;
     CCaptureCommandManage *v8;
     CCaptureCommandManage *v9;
     CCaptureCommandManage *v10;
@@ -322,14 +322,14 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
     for (v1 = 0; v1 < 4; v1++) {
         v5 = func_ov003_020feb84();
         struct Unk020422a4E *b = data_020b874c_inline5(v1);
-        if (v1 != v5->vfunc_74() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
+        if (v1 != v5->func_v29() && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
             func_ov003_020feb84();
             v6 = data_ov003_0211e234->mUnk_08;
             func_ov003_020feb84();
             MI_CpuCopy8(b->mUnk_06, &v6[v1], 0xc);
             func_ov003_020feb84();
             v7 = func_ov003_020feb84();
-            if (v1 == (func_ov003_020fe6a8(v7->vfunc_74())->mUnk_02 & 0xff)) {
+            if (v1 == (func_ov003_020fe6a8(v7->func_v29())->mUnk_02 & 0xff)) {
                 func_ov003_020feb84();
                 v3 = data_020b874c_inline7(v1);
                 if (v3->mUnk_04[1] != 0) {
@@ -350,12 +350,12 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
 
 void CCommuCaptureScene::func_ov003_020fe888() {
     s32 v1;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
     s32 v3;
 
     v1 = (s32) data_ov003_0211e234;
     v2 = func_ov003_020feb84();
-    v3 = v2->vfunc_74();
+    v3 = v2->func_v29();
     func_ov003_020feb84();
     MI_CpuCopy8((void *) (v1 + 4), data_020b874c_inline7(v3)->mUnk_04, 4);
     func_ov003_020feb84();
@@ -394,12 +394,12 @@ s32 CCommuCaptureScene::func_v2() {
     }
     v1 = func_ov003_020d0544();
     func_ov003_020fe888();
-    v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->vfunc_74()];
-    v5 = func_ov003_020feb84()->vfunc_74();
+    v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->func_v29()];
+    v5 = func_ov003_020feb84()->func_v29();
     func_ov003_020feb84();
     data_020b874c_inline5(v5)->mUnk_02 = v3;
     data_ov003_0212281c.mUnk_12 = data_020b874c_inline5(v5)->mUnk_02;
-    if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->vfunc_74()) == 1) {
+    if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->func_v29()) == 1) {
         Unk020b797c *state = &data_020b797c;
         func_020474c0((const char *) "DMODE : Field!\n");
         if (state->mUnk_15c.mUnk_00 == 1) {
@@ -413,7 +413,7 @@ s32 CCommuCaptureScene::func_v2() {
     if (v1 == 1) {
         func_ov003_020feb84();
         ((s32(*)(s32, s32))(s32) func_02043c74)(1, 0);
-        v10 = func_ov003_020feb84()->vfunc_74();
+        v10 = func_ov003_020feb84()->func_v29();
         func_ov003_020feb84();
         v11 = data_020b874c_inline3(v10)->mUnk_01 & 0xf;
         func_ov003_020feb84();
@@ -458,6 +458,6 @@ void CCommuCaptureScene::func_v7(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v3) + 0x20))(v3);
 }
 
-UnkStruct_020422a4 *func_ov003_020feb84(void) {
+CCommuDataManager *func_ov003_020feb84(void) {
     return data_020b99f8;
 }

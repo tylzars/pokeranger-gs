@@ -188,7 +188,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     struct Unkov002_020f4670 *v4;
     CFieldTargetObjectManage *v5;
     CFieldContext *v2;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v3;
 
     CFieldTargetObject *v7;
@@ -200,7 +200,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
         v3 = 0;
     }
     v5 = ((CCommuContext *) v2)->mUnk_5698;
-    v7 = (CFieldTargetObject *) v5->func_02012dd0(v1->vfunc_74());
+    v7 = (CFieldTargetObject *) v5->func_02012dd0(v1->func_v29());
     v7->func_v10(func_v11());
     v7->func_v33(v3);
     if (mUnk_04_0 != 0) {
@@ -474,7 +474,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     if (mUnk_92c != 0) {
         return 0;
     }
-    UnkStruct_020422a4 *a = data_020b99f8;
+    CCommuDataManager *a = data_020b99f8;
     if (func_ov002_020f4d20_inline2() || a->func_020441a8() <= 0) {
         return 0;
     }
@@ -601,7 +601,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     u64 y;
     u64 z;
     u64 *x;
-    UnkStruct_020422a4 *b;
+    CCommuDataManager *b;
     a = mUnk_08 & 0xff;
     b = data_020b99f8;
     if (mUnk_858 == 2 || mUnk_858 == 6) {
@@ -637,7 +637,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 6: {
             s32 f = (e - 3) * 20;
             d->mUnk_1d8.func_0204f3a8(f + 200);
-            s32 g = b->vfunc_74();
+            s32 g = b->func_v29();
             if (func_ov002_020f51d0_inline1(g) < func_ov002_020f51d0_inline2(g)) {
                 if (f + func_ov002_020f51d0_inline1(g) > func_ov002_020f51d0_inline2(g)) {
                     data_020b874c.mUnk_12c[g].mUnk_21a.mUnk_02[0] = func_ov002_020f51d0_inline2(g);
@@ -682,7 +682,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             s32 k = 1 << (e - 10);
             data_020b874c.mUnk_1058 |= (u8) k;
             if (func_v52() == 3) {
-                s32 l = b->vfunc_74();
+                s32 l = b->func_v29();
                 struct Unk020422a4B *m = &data_020b874c.mUnk_12c[l].mUnk_21a;
                 u8 n = m->mUnk_01 & 0xf;
                 data_020b874c.mUnk_1059[l] |= (u8) k;

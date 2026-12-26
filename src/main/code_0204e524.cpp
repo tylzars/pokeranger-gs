@@ -136,7 +136,7 @@ static inline BOOL i_(u64 f, u64 m) {
 }
 
 void UnkStruct_0204e5d0::func_0204e9e8() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
     struct Unk020b8838 *v4;
@@ -150,9 +150,9 @@ void UnkStruct_0204e5d0::func_0204e9e8() {
     s32 v13;
     s32 v14;
 
-    v1 = (UnkStruct_020422a4 *) (mUnk_08);
-    v2 = v1->vfunc_74();
-    if (((UnkStruct_020422a4 *) mUnk_08)->func_02043d20(v2 & 0xff) == 4) {
+    v1 = (CCommuDataManager *) (mUnk_08);
+    v2 = v1->func_v29();
+    if (((CCommuDataManager *) mUnk_08)->func_02043d20(v2 & 0xff) == 4) {
         if ((mUnk_00 & 0x80) != 0) {
             v3 = 1;
         } else {

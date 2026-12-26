@@ -158,9 +158,9 @@ void CCommuContext::func_v35(s32 a1) {}
 // non-matching: regs, order
 void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
-    UnkStruct_020422a4 *b = (UnkStruct_020422a4 *) data_020b99f8;
+    CCommuDataManager *b = (CCommuDataManager *) data_020b99f8;
     CActorManage *j = mUnk_237c;
-    s32 c = b->vfunc_74();
+    s32 c = b->func_v29();
     Unk02012f04_2 d;
     d.func_02012f04(j);
     CFieldPlayer *e = func_v11(-1);
@@ -175,7 +175,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                     g = TRUE;
                     s32 i = mUnk_23a8 + a1;
                     if (i >= 60) {
-                        if (func_ov002_021100d8_inline2(b->vfunc_74())) {
+                        if (func_ov002_021100d8_inline2(b->func_v29())) {
                             data_020b617c.func_0202208c(0x1f7);
                         }
                         i = 0;
@@ -234,12 +234,12 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     u32 v10;
     s32 v11;
 
-    UnkStruct_020422a4 *v2 = data_020b99f8;
+    CCommuDataManager *v2 = data_020b99f8;
     v4 = a1.mUnk_04;
-    v5 = v2->vfunc_74();
+    v5 = v2->func_v29();
     v8 = data_020b874c_inline3(v5)->mUnk_01 & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != v5 && v2->vfunc_48(v7) != 0 &&
+        if (v7 != v5 && v2->func_v18(v7) != 0 &&
             (v2->func_02043d20(v7 & 0xff) == 2 || v8 != (data_020b874c_inline3(v7)->mUnk_01 & 0xf))) {
             break;
         }
@@ -249,7 +249,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Unk020031ac a1, s32 a2, s32 a3) {
     }
     v9 = a1.mUnk_00;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
-        if (v2->vfunc_48(v10) != 0) {
+        if (v2->func_v18(v10) != 0) {
             v11 = (data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[1] * 0x1000) - v4;
             if (func_02003228((data_020b874c.mUnk_12c[v10].mUnk_21a.mUnk_04[0] * 0x1000) - v9) > a2 ||
                 func_02003228(v11) > a3) {
@@ -298,8 +298,8 @@ static inline s32 func_ov002_02110668_inline8(const Unk020422a4B *a) {
     return a->mUnk_00 & 0x7f;
 }
 
-void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
-    long b = a2->vfunc_74();
+void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
+    long b = a2->func_v29();
     BOOL c = data_020b874c.mUnk_1178 == 0;
 
     for (u32 i = 0; i < 4; i++) {

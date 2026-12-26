@@ -70,7 +70,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     CActor *v9;
     CFieldPokemon *v10;
     Unk020031ac *v11;
-    UnkStruct_020422a4 *v12;
+    CCommuDataManager *v12;
     s32 v13;
 
     ((&(this)->mUnk_10))->func_ov002_020d3cf0();
@@ -142,7 +142,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
     }
     v12 = data_020b99f8;
-    v13 = v12->vfunc_74();
+    v13 = v12->func_v29();
     if (v13 != 0) {
         return;
     }

@@ -85,7 +85,7 @@ struct Unkov002_02110c74B {
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     CCommuPlayer *v1;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
     s32 v4;
     struct Unk020031ac *v5;
     struct Unk020031ac *v6;
@@ -94,7 +94,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
 
     v1 = (CCommuPlayer *) a1->func_v11(-1);
     v2 = data_020b99f8;
-    v4 = v2->vfunc_74();
+    v4 = v2->func_v29();
     switch (mUnk_10) {
         case 0:
             v0->func_02022538(0, 0xf, 1);

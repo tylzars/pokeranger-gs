@@ -6,7 +6,7 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk01ff8050B;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 
 class UnkStruct_021100d8 : public CFieldActor {
 public:
@@ -21,7 +21,7 @@ public:
     virtual ~CCommuPlayerManage() {}
     virtual void func_v6(s32 a1);
     virtual CActor *func_v8();
-    virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
+    virtual void func_v9(s32 a1, CCommuDataManager *a2);
 };
 
 class CCommuPlayerControl : public CFieldPlayerControl {

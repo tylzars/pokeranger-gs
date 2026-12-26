@@ -18,12 +18,12 @@ void CCommuConnectBase::func_v5() {
     func_v4();
 }
 
-s32 UnkStruct_020422a4::func_02044e28() {
+s32 CCommuDataManager::func_02044e28() {
     s32 v1 = 0;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (vfunc_48(i) != 0) {
+        if (func_v18(i) != 0) {
             v1++;
         }
     }

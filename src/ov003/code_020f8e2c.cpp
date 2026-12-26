@@ -130,7 +130,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
     DC_StoreAll();
     ((UnkStruct_0200ab40 *) this)->func_0200ac1c(0, 0, 0x4000, 0);
     v1 = (Unkov003_020f8eacS **) data_020b99f8;
-    v2 = ((UnkStruct_020422a4 *) v1)->vfunc_74();
+    v2 = ((CCommuDataManager *) v1)->func_v29();
     v3 = 7;
     v4 = 0x100;
     v5 = 0xe0;

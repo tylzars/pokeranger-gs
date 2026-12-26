@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "code_02085554.h"
 
 struct Unk020422a4A {
     /* 00 */ u16 mUnk_00;
@@ -364,44 +365,65 @@ public:
     /* ac */ struct Unk0204b7b4Z mUnk_ac[4];
 };
 
-class UnkStruct_020422a4 {
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0c();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual s32 vfunc_20(s32 a);
-    virtual void vfunc_24(s32 a);
-    virtual s32 vfunc_28();
-    virtual s32 vfunc_2c();
-    virtual s32 vfunc_30();
-    virtual s32 vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3c();
-    virtual s32 vfunc_40();
-    virtual s32 vfunc_44();
-    virtual s32 vfunc_48(s32 a);
-    virtual void vfunc_4c();
-    virtual void vfunc_50();
-    virtual void vfunc_54(s32 a);
-    virtual struct Unk020422a4N *vfunc_58(s32 a);
-    virtual void vfunc_5c();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6c();
-    virtual void vfunc_70();
-    virtual s32 vfunc_74();
-    virtual void vfunc_78(s32 a, s32 b);
-    virtual s32 vfunc_7c(s32 a);
-    virtual struct Unk020422a4N *vfunc_80(s32 a);
-    virtual struct Unk020422a4N *vfunc_84();
-    virtual struct Unk020422a4N *vfunc_88();
+struct UnkStruct_020420f8 {
+    UnkStruct_020420f8();
+    ~UnkStruct_020420f8();
+    s32 func_02042100();
 
+    /* 0 */ u8 pad_00[0x2];
+};
+
+class CCommuConnectBase {
+public:
+    CCommuConnectBase();
+    virtual ~CCommuConnectBase();
+    virtual s32 func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual void func_v6();
+    virtual s32 func_v7(s32 a1);
+    virtual s32 func_v8(u8 *a1);
+    virtual void func_v9(s32 a1);
+    virtual s32 func_v10();
+    virtual void func_v11();
+    virtual s32 func_v12();
+    virtual s32 func_v13();
+    virtual s32 func_v14();
+    virtual s32 func_v15();
+    virtual s32 func_v16();
+    virtual s32 func_v17();
+    virtual s32 func_v18(s32 a1);
+
+    /* 4 */ UnkStruct_020420f8 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+    /* 8 */ s16 mUnk_08;
+    /* a */ u16 mUnk_0a;
+};
+
+class CCommuDataManager : public CCommuConnectBase {
+public:
+    CCommuDataManager();
+    virtual ~CCommuDataManager();
+    virtual void func_v6();
+    virtual s32 func_v10();
+    virtual s32 func_v18(s32 a1);
+    virtual void func_v19();
+    virtual void func_v20();
+    virtual void func_v21(s32 a1);
+    virtual UserGameInfo *func_v22(s32 a1);
+    virtual s32 func_v23();
+    virtual void func_v24(s32 a1);
+    virtual void func_v25();
+    virtual s32 func_v26();
+    virtual void func_v27(s32 a1);
+    virtual void func_v28();
+    virtual s32 func_v29();
+    virtual void func_v30(s32 a1, s32 a2);
+    virtual s32 func_v31(s32 a1);
+    virtual struct Unk020422a4N *func_v32(s32 a1);
+    virtual struct Unk020422a4N *func_v33();
+    virtual struct Unk020422a4N *func_v34();
     void func_020422a4();
     void func_02043cb0();
     s32 func_02043e98(s32 a);
@@ -417,7 +439,6 @@ public:
     char *func_02044630();
     void func_02044650(const char *a1);
     s32 func_02044e28();
-
     inline void func_020422a4_inline(s32 a, s32 b);
     void func_02043030();
     void func_0204322c();
@@ -445,14 +466,13 @@ public:
     void func_02043e30();
     s32 func_02044694();
 
-    /* 004 */ u8 pad_004[0x8];
     /* 00c */ s32 mUnk_0c[4];
     /* 01c */ u8 pad_01c[0x4];
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24[22];
     /* 07c */ s32 mUnk_7c[22];
     /* 0d4 */ s32 mUnk_d4[10];
-    /* 0fc */ class UnkStruct_0204b7b4 mUnk_fc;
+    /* 0fc */ UnkStruct_0204b7b4 mUnk_fc;
     /* 1c8 */ s32 mUnk_1c8;
     /* 1cc */ s32 mUnk_1cc;
     /* 1d0 */ s32 mUnk_1d0;
@@ -464,10 +484,10 @@ extern s32 data_020b7cc4;
 extern s32 data_020b7cc8;
 extern struct Unk020b874c data_020b874c;
 extern class CCommuFieldUpper *data_020b99f4;
-extern class UnkStruct_020422a4 *data_020b99f8;
+extern class CCommuDataManager *data_020b99f8;
 extern class CCommuField *data_020b99fc;
 
-static inline UnkStruct_020422a4 *data_020b99f8_inline() {
+static inline CCommuDataManager *data_020b99f8_inline() {
     return data_020b99f8;
 }
 

@@ -48,7 +48,7 @@ struct Unk02113de0 : Unk02113de0A {
     /* 74 */ u16 mUnk_74;
     /* 76 */ u8 pad_76[0x5];
     /* 7b */ u8 mUnk_7b;
-    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
+    /* 7c */ CCommuDataManager *mUnk_7c;
     /* 80 */ u8 mUnk_80;
 };
 

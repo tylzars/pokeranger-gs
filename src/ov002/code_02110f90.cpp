@@ -50,16 +50,16 @@ void CCommuFieldClearState::func_v0(CFieldContext *a1) {
     mUnk_14 = 0;
 }
 
-static inline s32 func_ov002_02110fd4_inline(UnkStruct_020422a4 *a, s32 b) {
+static inline s32 func_ov002_02110fd4_inline(CCommuDataManager *a, s32 b) {
     if (b < 0) {
-        b = a->vfunc_74();
+        b = a->func_v29();
     }
     return data_020b874c.mUnk_1048[b];
 }
 
 void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 i;
 
@@ -67,7 +67,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
     v1 = data_020b99f8_inline();
     switch (mUnk_10) {
         case 0:
-            data_020b874c.mUnk_1048[v1->vfunc_74()] = 1;
+            data_020b874c.mUnk_1048[v1->func_v29()] = 1;
             mUnk_10 = 5;
             break;
         case 5:
@@ -76,10 +76,10 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_10 = 6;
                 break;
             }
-            if (v1->vfunc_74() == 0) {
+            if (v1->func_v29() == 0) {
                 if (v1->func_02043d20(0) != 5) {
                     for (i = 1; i < 4; i++) {
-                        if (v1->vfunc_48(i) != 0) {
+                        if (v1->func_v18(i) != 0) {
                             if (data_020b874c.mUnk_34[i].mUnk_00 != 0x13 || func_ov002_02110fd4_inline(v1, i) != 1) {
                                 break;
                             }
@@ -102,23 +102,23 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             if (v0->func_02022664(0) != 0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->vfunc_74()] = 0;
+            data_020b874c.mUnk_1048[v1->func_v29()] = 0;
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 0x27;
             }
             mUnk_10 = 8;
             break;
         case 6:
-            v1->vfunc_2c();
+            v1->func_v11();
             mUnk_10 = 7;
         case 7:
-            if (v1->vfunc_30() == 0) {
+            if (v1->func_v12() == 0) {
                 break;
             }
             if (v0->func_02022664(0) != 0) {
                 break;
             }
-            data_020b874c.mUnk_1048[v1->vfunc_74()] = 0;
+            data_020b874c.mUnk_1048[v1->func_v29()] = 0;
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 0x27;
             }

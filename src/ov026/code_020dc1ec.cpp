@@ -205,7 +205,7 @@ void CMultiPlayQuestSelectMemberScene::func_v33() {
 
 void CMultiPlayQuestSelectMemberScene::func_v36() {
     const char *v1;
-    UnkStruct_020422a4 *v2;
+    CCommuDataManager *v2;
     struct Unkov026_020d20e0Z b0;
 
     func_ov026_020dc368(&b0, (struct Unkov026_020dc368Z *) this);

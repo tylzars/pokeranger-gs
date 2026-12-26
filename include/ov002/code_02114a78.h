@@ -6,7 +6,7 @@
 
 struct Unk02010668;
 struct Unk02022d24Y;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CCommuWaitingRoomContext;
 struct Unkov002_02114490Z;
 
@@ -22,7 +22,7 @@ public:
     virtual ~CCommuWaitingRoomContext();
     virtual void func_v2(struct Unk020d6408G *a1);
     virtual void func_v3();
-    virtual void func_v4(s32 a1, UnkStruct_020422a4 *a2);
+    virtual void func_v4(s32 a1, CCommuDataManager *a2);
     virtual void func_v5();
     virtual void func_v9(struct Unk02022d24Y *a1);
     virtual void func_v17();

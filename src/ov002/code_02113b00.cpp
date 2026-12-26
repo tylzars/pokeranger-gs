@@ -93,7 +93,7 @@ CCommuWaitingRoom::~CCommuWaitingRoom() {}
 s32 func_02044610(...);
 
 void CCommuWaitingRoom::InitGraphics() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     InitRandom();
     data_020aa7a0.func_02009bb0(0);
@@ -117,7 +117,7 @@ void CCommuWaitingRoom::InitGraphics() {
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     v1 = data_020b99f8;
-    v1->func_02044610(v1->vfunc_74(), (void *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
+    v1->func_02044610(v1->func_v29(), (void *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
     data_020b874c.mUnk_1020 = -1;
 }
 
@@ -179,7 +179,7 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_72 = 0;
     a.mUnk_74 = 0;
     a.mUnk_5e = 0x4000;
-    a.mUnk_80 = mUnk_20->vfunc_74();
+    a.mUnk_80 = mUnk_20->func_v29();
     func_ov002_02114490();
     for (s32 i = 0; i < 4; i++) {
         ((Unk02113de0A *) &a)[i].mUnk_00 = 1;
@@ -227,7 +227,7 @@ void CCommuWaitingRoom::func_v4() {
 }
 
 void CCommuWaitingRoom::func_ov002_02114490() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -235,7 +235,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     s32 v6;
 
     v1 = mUnk_20;
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     v3 = 0xa0;
     data_020b874c_inline3(v2)->mUnk_01 = data_020b874c_inline3(v2)->mUnk_01 & 0xf0;
     if ((v2 & 1) == 0) {
@@ -255,4 +255,3 @@ void CCommuWaitingRoom::func_ov002_02114490() {
 }
 
 void CCommuWaitingRoom::func_v14() {}
-

@@ -154,7 +154,7 @@ static inline BOOL func_ov002_0210b784_inline() {
 
 s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     CCommuPlayer *a0 = this;
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -164,7 +164,7 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 
     v1 = data_020b99f8;
     v2 = a0->mUnk_8aa;
-    if (v2 != v1->vfunc_74()) {
+    if (v2 != v1->func_v29()) {
         return 0;
     }
     v3 = a0->mUnk_7f4;

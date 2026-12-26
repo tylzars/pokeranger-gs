@@ -55,14 +55,14 @@ void CCommuPokemon::func_v2(s32 a1) {
 }
 
 void CCommuPokemon::func_v35(s32 a1) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
 
     v1 = data_020b99f8;
     if (!v1) {
         return;
     }
-    v2 = v1->vfunc_74();
+    v2 = v1->func_v29();
     data_020b874c.mUnk_ec[v2].mUnk_00 &= -0xff000001;
     data_020b874c.mUnk_ec[v2].mUnk_00 |= 0x2000000;
     struct Unk020b8838 *v3 = &data_020b874c.mUnk_ec[v2];
@@ -159,10 +159,10 @@ void CCommuPokemon::func_v64(s32 a1) {
 }
 
 void CCommuPokemon::func_ov002_0210c23c() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     v1 = data_020b99f8;
-    if (v1->func_02043d00(v1->vfunc_74()) != 2) {
+    if (v1->func_02043d00(v1->func_v29()) != 2) {
         return;
     }
     ((CFieldPokemon *) (s32) this)->func_ov002_020fa110();

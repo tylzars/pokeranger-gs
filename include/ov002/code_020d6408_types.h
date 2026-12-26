@@ -21,7 +21,7 @@ class IDrawableListener;
 struct Unk02022d24Y;
 class CFieldContext;
 class CSkyCapturePokemon;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 struct NNSG2dBinaryFileHeader;
 class CFieldWildPokemon;
 class CFieldTargetObject;
@@ -899,8 +899,8 @@ public:
     virtual ~CFieldTargetObjectManage() {}
     virtual CActor *func_v8();
     void func_ov002_020ed57c(struct Unk01ff8050B **a1);
-    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
-    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, UnkStruct_020422a4 *a3);
+    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
+    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
     void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
     CFieldTargetObject *func_ov002_020ed510(s32 a1);
@@ -997,7 +997,7 @@ public:
     inline virtual ~CFieldContext();
     virtual void func_v2(struct Unk020d6408G *a);
     virtual void func_v3();
-    virtual void func_v4(s32 a, UnkStruct_020422a4 *b);
+    virtual void func_v4(s32 a, CCommuDataManager *b);
     virtual void func_v5();
     virtual void func_v6();
     virtual void func_v7(s32 a, s32 b, s32 c);
@@ -1070,7 +1070,7 @@ public:
     void func_ov002_020d7fd4();
     s32 func_ov002_020da0e0();
     s32 func_ov002_020da304();
-    void func_ov002_0210dc4c(UnkStruct_020422a4 *a1);
+    void func_ov002_0210dc4c(CCommuDataManager *a1);
     void func_ov002_020da430();
     void func_ov002_020d832c(s32 a1);
     void func_ov002_020d8bd0();

@@ -45,10 +45,10 @@
 #include "main/code_0203f3b8.h"
 #include "main/code_02012fe8.h"
 
-void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
+void CCommuPokemonManage::func_v9(s32 a1, CCommuDataManager *a2) {
     s32 v1;
 
-    v1 = a2->func_02043da0(data_020b874c.mUnk_34[a2->vfunc_74()].mUnk_00);
+    v1 = a2->func_02043da0(data_020b874c.mUnk_34[a2->func_v29()].mUnk_00);
     switch (v1) {
         case 1:
             func_ov002_0210c334(a1, (s32) a2);
@@ -90,7 +90,7 @@ void CCommuPokemonManage::func_ov002_0210c334(s32 a1, s32 a2) {
                 } else if (data_020b874c.mUnk_04 != 0) {
                     func_ov002_0210cd4c(a1, (struct Unk020bd31c *) v6);
                 }
-                func_ov002_0210c5e8((UnkStruct_020422a4 *) a2, v6, v8);
+                func_ov002_0210c5e8((CCommuDataManager *) a2, v6, v8);
             }
             v6->func_ov002_020fb5a0(a1);
         }
@@ -144,7 +144,7 @@ static inline struct Unk020422a4C *func_ov002_0210c5e8_inline(s32 a) {
     return &v1[a % 3];
 }
 
-void CCommuPokemonManage::func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3) {
+void CCommuPokemonManage::func_ov002_0210c5e8(CCommuDataManager *a1, CCommuPokemon *a2, s32 a3) {
     u16 v2;
     u8 v3;
 

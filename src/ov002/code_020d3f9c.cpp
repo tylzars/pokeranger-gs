@@ -551,7 +551,7 @@ static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     return ret;
 }
 
-void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
+void CFieldContext::func_v4(s32 a, CCommuDataManager *b) {
     if (mUnk_1f14 == 0x16) {
         a = 1;
     }

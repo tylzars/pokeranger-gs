@@ -7,7 +7,7 @@ struct Unk020441bcT;
 struct Unk020441bcU;
 struct Unk020441bcV;
 struct Unk020441bcZ;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 
 struct Unk020441bcU {
     /* 0 */ u16 mUnk_00;

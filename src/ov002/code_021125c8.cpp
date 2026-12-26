@@ -41,7 +41,6 @@
 #include "ov002/code_020dcee0.h"
 #include "registers.h"
 
-
 CCommuFieldAuthoringEventState data_ov002_0212cc78;
 
 s32 data_ov002_0212cc64[2];
@@ -56,7 +55,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_58.func_02065940((u8 *) mUnk_7c, 0x80);
     a1->func_v11(-1)->func_02010a04(1, 0);
     mUnk_54 = 0;
-    v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->vfunc_74()].mUnk_21a;
+    v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->func_v29()].mUnk_21a;
     v2->mUnk_00 &= 0x7f;
     v2->mUnk_00 |= 0x80;
 }
@@ -105,12 +104,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 1: {
-            UnkStruct_020422a4 *c = data_020b99f8;
-            if (!c->vfunc_30() && data_020b874c.mUnk_1178 != 2) {
-                s32 d = c->vfunc_74();
+            CCommuDataManager *c = data_020b99f8;
+            if (!c->func_v12() && data_020b874c.mUnk_1178 != 2) {
+                s32 d = c->func_v29();
                 s32 i;
                 for (i = 0; i < 4; i++) {
-                    if (i != d && c->vfunc_48(i) && !func_ov002_02112670_inline(i)) {
+                    if (i != d && c->func_v18(i) && !func_ov002_02112670_inline(i)) {
                         break;
                     }
                 }
@@ -144,17 +143,17 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 8: {
-            UnkStruct_020422a4 *c = data_020b99f8;
-            s32 d = c->vfunc_74();
+            CCommuDataManager *c = data_020b99f8;
+            s32 d = c->func_v29();
             func_ov002_02112670_inline2(d);
             if (b->mUnk_1f18 != 0) {
                 return;
             }
             if (data_020b874c.mUnk_1178 != 2) {
-                if (!c->vfunc_30()) {
+                if (!c->func_v12()) {
                     s32 i;
                     for (i = 0; i < 4; i++) {
-                        if (i != d && c->vfunc_48(i) && func_ov002_02112670_inline(i)) {
+                        if (i != d && c->func_v18(i) && func_ov002_02112670_inline(i)) {
                             break;
                         }
                     }

@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct Unk020b8780;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CCommuCaptureScene;
 
 extern class CCommuCaptureContext data_ov003_021228a4;
@@ -19,7 +19,7 @@ s32 func_ov003_020fe3f4(s32 a0);
 s32 func_ov003_020fe410(s32 a0);
 s32 func_ov003_020fe698(void);
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0);
-UnkStruct_020422a4 *func_ov003_020feb84(void);
+CCommuDataManager *func_ov003_020feb84(void);
 
 /* script system calls */
 s32 func_ov003_020fe0e8(s32 *a0);

@@ -4,7 +4,7 @@
 #include "ov002/code_0210bb3c_ov002.h"
 
 struct Unk01ff8050B;
-class UnkStruct_020422a4;
+class CCommuDataManager;
 class CCommuWaitingRoomState;
 struct Unkov002_02115ffc;
 struct Unkov002_021160d8;
@@ -16,16 +16,16 @@ public:
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v2(CFieldContext *a1, s32 a2);
     s32 func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2);
-    s32 func_ov002_02116170(UnkStruct_020422a4 *a1);
+    s32 func_ov002_02116170(CCommuDataManager *a1);
     void func_ov002_02116240(s32 a1);
     s32 func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3);
     s32 func_ov002_0211635c(class CCommuContext *a1);
-    s32 func_ov002_02115d40(CFieldContext *a1, UnkStruct_020422a4 *a2);
-    s32 func_ov002_02115e64(CFieldContext *a1, UnkStruct_020422a4 *a2);
-    s32 func_ov002_02115f34(void *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115d40(CFieldContext *a1, CCommuDataManager *a2);
+    s32 func_ov002_02115e64(CFieldContext *a1, CCommuDataManager *a2);
+    s32 func_ov002_02115f34(void *a1, CCommuDataManager *a2);
     s32 func_ov002_02115fa8(CFieldContext *a1);
-    s32 func_ov002_02115ffc(struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2);
-    s32 func_ov002_02115b1c(void *a1x, class UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115ffc(struct Unkov002_02115ffc *a1, CCommuDataManager *a2);
+    s32 func_ov002_02115b1c(void *a1x, class CCommuDataManager *a2);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;

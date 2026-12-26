@@ -96,17 +96,17 @@ s32 CCommuCapturePlayer::func_v8() {
 }
 
 void CCommuCapturePlayer::func_v5(s32 a1) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     v1 = data_020b99f8;
-    data_020b874c_inline4(v1->vfunc_74())[1] = a1;
+    data_020b874c_inline4(v1->func_v29())[1] = a1;
 }
 
 void CCommuCapturePlayer::func_v3(s32 a1) {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
 
     v1 = data_020b99f8;
-    data_020b874c.mUnk_12c[v1->vfunc_74()].mUnk_21a.mUnk_02[0] = a1;
+    data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a.mUnk_02[0] = a1;
 }
 
 void CCommuCapturePlayer::func_v7(s32 a1) {}

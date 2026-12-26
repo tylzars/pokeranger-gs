@@ -100,9 +100,9 @@ static inline s32 FieldInit_inline3(u16 a, u16 b) {
 
 // non-matching: sched
 s32 CCommuAreaChangeScene::FieldInit() {
-    UnkStruct_020422a4 *v1 = data_020b99f8;
+    CCommuDataManager *v1 = data_020b99f8;
     s32 i;
-    s32 v3 = v1->vfunc_74();
+    s32 v3 = v1->func_v29();
     UnkStruct_0204b7b4 *v4 = &data_020b99f8->mUnk_fc;
     UnkStruct_0203f8b4 *file = &mUnk_24;
     s32 party5;
@@ -117,7 +117,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
         case 0: {
             if (v3 == 0) {
                 for (i = 0; i < 4; i++) {
-                    if (v1->vfunc_48(i)) {
+                    if (v1->func_v18(i)) {
                         s32 n = v1->func_02043d20((u8) i);
 
                         if (n != 7 && n != 6) {
@@ -170,17 +170,15 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 mUnk_10 = 6;
                 break;
             }
-            v4
-                ->func_0204b484(data_020b874c.mUnk_20,
-                                data_020c20bc_inline((s32) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_17),
-                                (s32) data_020b874c.mUnk_1254);
+            v4->func_0204b484(data_020b874c.mUnk_20,
+                              data_020c20bc_inline((s32) data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_17),
+                              (s32) data_020b874c.mUnk_1254);
             data_ov005_020d13a0.mUnk_bc = data_020b874c.mUnk_20;
             data_ov005_020d13a0.mUnk_ac = 0;
             data_ov005_020d13a0.mUnk_b0 = 0;
             data_ov005_020d13a0.mUnk_b8 = 0;
             for (i = 0; i < 4; i++) {
-                data_ov005_020d13a0.mUnk_c0[i] =
-                    func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
+                data_ov005_020d13a0.mUnk_c0[i] = func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = data_020aa2d4->mUnk_08;
             data_020aa2d4->func_02002960(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
@@ -234,8 +232,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         }
                         if (data_020b874c.mUnk_20 != 0x18) {
                             s32 r = func_02003234(10000);
-                            struct UnkU16x2 *g =
-                                (struct UnkU16x2 *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
+                            struct UnkU16x2 *g = (struct UnkU16x2 *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
                                 data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
@@ -293,8 +290,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 v2[i] = v4->mUnk_0c[k].mUnk_03++;
                 k = data_ov005_020d1040[i].mUnk_00;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_01 = k;
-                data_ov005_020d13a0.mUnk_308[i].mUnk_04 =
-                    func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
+                data_ov005_020d13a0.mUnk_308[i].mUnk_04 = func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
             }
             s32 j;
             s32 n = 0;

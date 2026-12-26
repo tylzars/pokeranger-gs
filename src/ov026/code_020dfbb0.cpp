@@ -187,7 +187,7 @@ static inline BOOL func_ov026_020dff28_inline4(u32 a) {
 }
 
 void CMultiPlayQuestFailureScene::func_v22() {
-    UnkStruct_020422a4 *v1;
+    CCommuDataManager *v1;
     s32 v2;
 
     func_020624e4(0xd1);

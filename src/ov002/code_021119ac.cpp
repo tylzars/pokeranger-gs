@@ -63,9 +63,9 @@ void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
 void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
 
 void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020422a4 *v1 = data_020b99f8;
+    CCommuDataManager *v1 = data_020b99f8;
     UnkStruct_020b61b0 *p = &data_020b61b0;
-    s32 v3 = v1->vfunc_74();
+    s32 v3 = v1->func_v29();
 
     switch (mUnk_04) {
         case 0:
