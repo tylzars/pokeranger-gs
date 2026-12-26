@@ -669,19 +669,17 @@ void UnkStruct_020d3894::func_ov002_020d3800(const struct Unk020031ac &a1, s32 a
     mUnk_2c = v2 / a2;
 }
 
-static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &target, const s32 &step) {
-    if (d > step) {
-        *cur += step;
-    } else if (d >= -step) {
-        *cur = target;
+static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &t, const s32 &st) {
+    if (d > st) {
+        *cur += st;
+    } else if (d < -st) {
+        *cur -= st;
     } else {
-        *cur -= step;
+        *cur = t;
     }
 }
-
-// non-matching: size
 void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
-    u32 v1 __attribute__((aligned(4)));
+    u32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -691,16 +689,18 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     u16 v13;
     s32 v14;
     s32 v15;
-    s32 v17;
 
     if (mUnk_14) {
+        Unk020031ac *q = (Unk020031ac *) &mUnk_40;
         v3 = mUnk_38 - mUnk_40.mUnk_00;
         v4 = mUnk_3c - mUnk_40.mUnk_04;
-        func_ov002_020d3894_approach(&mUnk_40.mUnk_00, v3, mUnk_38, mUnk_48);
-        func_ov002_020d3894_approach(&mUnk_40.mUnk_04, v4, mUnk_3c, mUnk_48);
+        func_ov002_020d3894_approach(&q->mUnk_00, v3, mUnk_38, mUnk_48);
+        func_ov002_020d3894_approach(&q->mUnk_04, v4, mUnk_3c, mUnk_48);
         v7 = mUnk_14->func_v11();
-        mUnk_18.mUnk_00 = v7->mUnk_00 + mUnk_40.mUnk_00;
-        mUnk_18.mUnk_04 = v7->mUnk_04 + mUnk_40.mUnk_04;
+        s32 x = v7->mUnk_00 + mUnk_40.mUnk_00;
+        s32 y = v7->mUnk_04 + mUnk_40.mUnk_04;
+        mUnk_18.mUnk_00 = x;
+        mUnk_18.mUnk_04 = y;
     } else if (mUnk_34 != 0) {
         v1 = mUnk_30 + a1;
         mUnk_30 = v1;
@@ -727,8 +727,11 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
         v15 = v14 != 0 ? v13 - v12 : v13 + 0x10000 - v12;
     }
     v2 = v15 / v11;
-    v17 = mUnk_6c - 1;
-    mUnk_6c = v17;
-    mUnk_64 = v17 == 0 ? mUnk_66 : (u16) (mUnk_64 + (u16) v2);
+    mUnk_6c--;
+    if (mUnk_6c != 0) {
+        mUnk_64 += (u16) v2;
+    } else {
+        mUnk_64 = mUnk_66;
+    }
     func_0200d1d4(this, mUnk_64);
 }
