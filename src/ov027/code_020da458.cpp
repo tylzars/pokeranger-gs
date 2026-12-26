@@ -86,8 +86,8 @@ s32 GetDataPort(void) {
     return GetWirelessLink()->mPort;
 }
 
-Unkov027_020da558 *GetScanParameter(void) {
-    return (Unkov027_020da558 *) (GetWirelessLink()->mScanParam);
+ScanParam *GetScanParameter(void) {
+    return (ScanParam *) (GetWirelessLink()->mScanParam);
 }
 
 s32 GetSendBufferSize(void) {

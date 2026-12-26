@@ -114,7 +114,7 @@ void ReceiveLinkReply(WirelessMessage *a0) {
         return;
     }
     NopLinkPacket(v1->mReceivePacket);
-    if (IsPacketCrcOk((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0 && v2->mStatus != 1) {
+    if (IsPacketCrcOk(v1->mReceivePacket) != 0 && v2->mStatus != 1) {
         v1->mState = 2;
         return;
     }
@@ -195,7 +195,7 @@ void ReceiveLinkData(WirelessMessage *a0) {
     }
     NopLinkPacket(v1->mReceivePacket);
     v1->mState = 0;
-    if (IsPacketCrcOk((struct Unkov027_020da9fc_2 *) v1->mReceivePacket) != 0) {
+    if (IsPacketCrcOk(v1->mReceivePacket) != 0) {
         if (v4->mType == 0xfd) {
             ReceiveLinkNotice(a0);
         } else {

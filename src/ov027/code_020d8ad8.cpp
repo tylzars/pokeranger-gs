@@ -181,23 +181,23 @@ s32 SetLinkBeaconAndTgid(void) {
 }
 
 s32 InitLinkScanParam(void) {
-    struct Unkov027_020da558 *v1;
+    ScanParam *v1;
 
     v1 = GetScanParameter();
-    v1->mScanBuf = (int) (GetBeaconBuffer());
+    v1->mScanBuf = GetBeaconBuffer();
     v1->mChannel = ((Unkov027_020eaa60_2 *) GetLinkParentParameter())->mUnk_32;
     v1->mMaxChannelTime = WM_GetDispersionScanPeriod();
-    v1->mBssid = 0xff;
-    v1->mUnk_09 = 0xff;
-    v1->mUnk_0a = 0xff;
-    v1->mUnk_0b = 0xff;
-    v1->mUnk_0c = 0xff;
-    v1->mUnk_0d = 0xff;
+    v1->mBssid[0] = 0xff;
+    v1->mBssid[1] = 0xff;
+    v1->mBssid[2] = 0xff;
+    v1->mBssid[3] = 0xff;
+    v1->mBssid[4] = 0xff;
+    v1->mBssid[5] = 0xff;
     return 0xff;
 }
 
 s32 SetNextLinkScanChannel(void) {
-    struct Unkov027_020da558 *v1;
+    ScanParam *v1;
     s32 v2;
     s32 v4;
     s32 v5;

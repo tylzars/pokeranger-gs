@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unkov027_020da9fc_2;
+struct Unkov027_020da9fc;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-s32 IsPacketCrcOk(struct Unkov027_020da9fc_2 *a0);
+s32 IsPacketCrcOk(struct Unkov027_020da9fc *a0);
 s32 RequestLinkSetParentParameter(void);
 s32 RequestLinkStartParent(void);
 s32 RequestLinkEndScan(void);

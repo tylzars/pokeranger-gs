@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "multiboot_communication.h"
 #include "ov027/code_020d8a60.h"
 #include "ov027/code_020d949c.h"
 #include "code_020da7bc.h"
@@ -10,7 +11,6 @@
 struct LinkChildWork;
 struct Unkov027_020d8b60Z;
 struct Unkov027_020d9358Z;
-struct Unkov027_020da558;
 struct Unkov027_020da5a8;
 struct LinkTransfer;
 struct Unkov027_020da9fc;
@@ -44,7 +44,7 @@ struct WirelessLink *GetWirelessLink(void);
 u32 GetWirelessState(void);
 WirelessLink *SetWirelessState(s32 a0);
 WirelessLink *SetRequestedState(s32 a0);
-Unkov027_020da558 *GetScanParameter(void);
+ScanParam *GetScanParameter(void);
 Unkov027_020da5a8 *GetBeaconBuffer(void);
 s32 GetRoleTableArea(void);
 s32 GetBeaconGameInfoSize(void);

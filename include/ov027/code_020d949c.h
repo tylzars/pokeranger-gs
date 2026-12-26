@@ -50,24 +50,17 @@ struct Unkov027_020da9fc {
     /* 10 */ s32 mBody;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
-
 s32 StartLinkByRole(void);
-void DisconnectLinkChildrenCallback(WirelessMessage *a0);
-void StartLinkMPCallback(WirelessMessage *a0);
-void ReceiveLinkReply(WirelessMessage *a0);
-void ReceiveLinkNotice(WirelessMessage *a0);
-void ReceiveLinkData(WirelessMessage *a0);
-void LinkPortCallback(WirelessMessage *a0);
-void PowerOnLinkCallback(WirelessMessage *a0);
-void PowerOffLinkCallback(WirelessMessage *a0);
-void ResetLinkCallback(WirelessMessage *a0);
-void EndLinkCallback(WirelessMessage *a0);
+void DisconnectLinkChildrenCallback(struct WirelessMessage *a0);
+void StartLinkMPCallback(struct WirelessMessage *a0);
+void ReceiveLinkReply(struct WirelessMessage *a0);
+void ReceiveLinkNotice(struct WirelessMessage *a0);
+void ReceiveLinkData(struct WirelessMessage *a0);
+void LinkPortCallback(struct WirelessMessage *a0);
+void PowerOnLinkCallback(struct WirelessMessage *a0);
+void PowerOffLinkCallback(struct WirelessMessage *a0);
+void ResetLinkCallback(struct WirelessMessage *a0);
+void EndLinkCallback(struct WirelessMessage *a0);
 s32 SetLinkIndicationCallback(void);
 void EnableLink(void);
 void SendLinkData(void *a0, u32 a1, u16 a2);
