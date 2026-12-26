@@ -70,7 +70,6 @@ struct Unk02015be8B;
 struct Unk02015ef4;
 struct Unk02015f20Z;
 struct Unk02015f6cZ;
-struct Unk0201a8c8B;
 struct Unk020a1e78;
 struct Unkov003_021159bcA;
 struct Unkov003_021159bcB;
@@ -125,44 +124,92 @@ struct Unk02015534 {
     /* ee */ u16 mUnk_ee;
 };
 
-struct Unk0201a8c8B {
-    /* 00 */ u8 pad_00[0x2c];
+class CMenuComponent;
+
+class CMenu {
+public:
+    CMenu();
+    ~CMenu();
+    void func_02019ba4(u32 a1);
+    void func_02019bec();
+    void func_02019c38();
+    void func_02019d1c(s32 a1);
+    void func_02019d7c();
+    void func_02019dd4();
+    void func_02019e3c();
+    void func_02019e94(s32 a1);
+    s32 func_02019f44();
+    void func_0201a0e0(u32 a1, s32 a2);
+    void func_0201a190(struct Unk0201a190W *a1);
+    s32 func_0201a248();
+    void func_0201a264(s32 a1);
+    void func_0201a3c8(u16 *a1);
+    void func_0201a4d0(struct Unk0201a4d0 *a1);
+    s32 func_0201a574(CMenuComponent *a1);
+    CMenuComponent *func_0201a5cc(s32 a1, s32 a2);
+    CMenuComponent *func_0201a5f8(s32 a1);
+    s32 func_0201a644(u32 a1);
+    CMenuComponent *func_0201a694(s32 a1);
+    void func_0201a6e0(s32 a1);
+
+    /* 00 */ CBinaryFile mUnk_00;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ struct Unk02019f44B *mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ class UnkStruct_02016094 *mUnk_38;
+    /* 3c */ struct UnkStruct_0200ab40 *mUnk_3c[8];
+    /* 5c */ u32 mUnk_5c;
+    /* 60 */ CMenuComponent **mUnk_60;
+    /* 64 */ struct UnkStruct_0201b0f0 *mUnk_64;
+    /* 68 */ struct Unk0201b440 *mUnk_68;
 };
 
 class CMenuComponent {
 public:
     CMenuComponent();
     virtual ~CMenuComponent();
-    virtual void func_v2();
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();
     virtual s32 func_v7(struct UnkS32x2 *a1);
-    virtual void func_v8() = 0;
+    virtual void func_v8(s32 a1, s32 a2) = 0;
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
+    /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x8];
-    /* 2c */ struct Unk0201a8c8B *mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ CMenu *mUnk_2c;
+    /* 30 */ class UnkStruct_02016094 *mUnk_30;
 };
 
 class CMenuButton : public CMenuComponent {
 public:
     CMenuButton();
     virtual ~CMenuButton();
-    virtual void func_v2();
+    void func_0201a940(s32 a1, s32 a2);
+    void func_0201a96c(s32 a1);
+    void func_0201a990(s32 a1, s32 a2);
+    void func_0201a99c(s32 a1, s32 a2);
+    void func_0201a9a8();
+    void func_0201a9b4();
+    void func_0201a9c0(s32 a1, s32 a2, s32 a3);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v8();
+    virtual void func_v8(s32 a1, s32 a2);
 
     /* 34 */ struct CG2DCell mUnk_34;
     /* bc */ s32 mUnk_bc;
@@ -181,15 +228,25 @@ class CMenuLabel : public CMenuComponent {
 public:
     CMenuLabel();
     virtual ~CMenuLabel();
-    virtual void func_v2();
+    void func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_0201ac14(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_0201acb0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    s8 *func_0201acf4(void *a1, s32 a2);
+    void func_0201ad20(s32 a1);
+    void func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    CMenuLabel *func_0201ad8c(s32 a1);
+    void func_0201ad9c(s32 a1, s32 a2);
+    void func_0201adb4(struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v6();
-    virtual void func_v8();
+    virtual void func_v8(s32 a1, s32 a2);
 
-    /* 34 */ struct Unk01ff8050B **mUnk_34;
+    /* 34 */ class UnkStruct_0201ac14 *mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0x8];
+    /* 3c */ u8 pad_3c[0x4];
+    /* 40 */ s32 mUnk_40;
     /* 44 */ COBJText *mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
@@ -206,10 +263,16 @@ class CMenuExtObj : public CMenuComponent {
 public:
     CMenuExtObj();
     virtual ~CMenuExtObj();
-    virtual void func_v2();
+    void func_0201b014(struct UnkStruct_0200ab40 *a1, s32 a2);
+    void func_0201b034(s32 a1);
+    void func_0201b03c(s32 a1, s32 a2);
+    void func_0201b048();
+    void func_0201b054();
+    void func_0201b060(s32 a1, s32 a2, s32 a3);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v8();
+    virtual void func_v8(s32 a1, s32 a2);
 
     /* 34 */ struct CG2DCell mUnk_34;
     /* bc */ s32 mUnk_bc;
@@ -320,11 +383,6 @@ struct Unk02015bfcB {
     /* 10 */ u16 mUnk_10;
 };
 
-struct Unk02016fb8X;
-struct Unk02019f44;
-struct Unk02019b54Z;
-struct Unk0201a694_2;
-struct Unk02018624B;
 struct Unk0201b7f8Y;
 struct UnkS32x4;
 class COBJText;
@@ -360,8 +418,8 @@ struct UnkStruct_02016148 {
     /* 0f18 */ s32 mUnk_f18[24];
     /* 0f78 */ s32 mUnk_f78[24];
     /* 0fd8 */ s32 mUnk_fd8;
-    /* 0fdc */ struct Unk0201a694_2 **mUnk_fdc;
-    /* 0fe0 */ struct Unk02016fb8X *mUnk_fe0;
+    /* 0fdc */ class CMenu **mUnk_fdc;
+    /* 0fe0 */ class CMenu *mUnk_fe0;
     /* 0fe4 */ struct UnkStruct_02016148B mUnk_fe4[4];
 };
 
@@ -451,8 +509,8 @@ public:
     s32 func_020182e8();
     void func_0201831c();
     void func_02018320();
-    struct Unk02019b54Z *func_02018574(s32 a1, s32 a2);
-    struct Unk02018624B *func_02018624(s32 a1, s32 a2);
+    class CMenu *func_02018574(s32 a1, s32 a2);
+    class CMenuComponent *func_02018624(s32 a1, s32 a2);
     struct UnkStruct_0200ab40 *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_020188bc();
     void *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
@@ -490,7 +548,7 @@ public:
     /* 012c */ s32 mUnk_12c[24];
     /* 018c */ s32 mUnk_18c[24];
     /* 01ec */ s32 mUnk_1ec[24];
-    /* 024c */ struct Unk02019f44 *mUnk_24c;
+    /* 024c */ class CMenu *mUnk_24c;
     /* 0250 */ s32 mUnk_250;
     /* 0254 */ s32 mUnk_254;
     /* 0258 */ s32 mUnk_258;

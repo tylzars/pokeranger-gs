@@ -31,13 +31,8 @@ CMenuButton::CMenuButton() {
 
 CMenuButton::~CMenuButton() {}
 
-struct Unk0201a814B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-void CMenuButton::func_v2() {
-    func_0200b2c0((struct CG2DCell *) (((struct Unk0201a814B **) this) + 13));
+void CMenuButton::func_v2(s32 a1) {
+    func_0200b2c0(&mUnk_34);
     func_v3();
 }
 
@@ -80,48 +75,48 @@ void CMenuButton::func_v4() {
     func_0200b95c(&mUnk_34, m, d, &sp0);
 }
 
-void CMenuButton::func_v8() {}
+void CMenuButton::func_v8(s32 a1, s32 a2) {}
 
-void func_0201a940(struct Unk0201a940 *a0, s32 a1, s32 a2) {
-    a0->mUnk_34 = a0->mUnk_2c->mUnk_3c[a1];
-    func_0200b888((struct CG2DCell *) (&a0->mUnk_34), a2, 0x1000, 0);
+void CMenuButton::func_0201a940(s32 a1, s32 a2) {
+    mUnk_34.mUnk_00 = mUnk_2c->mUnk_3c[a1];
+    func_0200b888(&mUnk_34, a2, 0x1000, 0);
 }
 
-void func_0201a96c(struct Unk02016fb8X *a0, s32 a1) {
-    if (a1 == a0->mUnk_3c) {
+void CMenuButton::func_0201a96c(s32 a1) {
+    if (a1 == mUnk_34.mUnk_08) {
         return;
     }
-    func_0200b888((struct CG2DCell *) a0->mUnk_34, a1, 0x1000, 0);
+    func_0200b888(&mUnk_34, a1, 0x1000, 0);
 }
 
-void func_0201a990(struct Unk0201a990 *a0, s32 a1, s32 a2) {
-    a0->mUnk_bc = a1;
-    a0->mUnk_10 = a2;
+void CMenuButton::func_0201a990(s32 a1, s32 a2) {
+    mUnk_bc = a1;
+    mUnk_10 = a2;
 }
 
-void func_0201a99c(struct Unk02016fb8X *a0, s32 a1, s32 a2) {
-    a0->mUnk_a4 = a1;
-    a0->mUnk_a8 = a2;
+void CMenuButton::func_0201a99c(s32 a1, s32 a2) {
+    mUnk_34.mUnk_70 = a1;
+    mUnk_34.mUnk_74 = a2;
 }
 
-void func_0201a9a8(struct Unk02016fb8X *a0) {
-    a0->mUnk_b8 = 1;
+void CMenuButton::func_0201a9a8() {
+    mUnk_34.mUnk_84 = 1;
 }
 
-void func_0201a9b4(struct Unk02016fb8X *a0) {
-    a0->mUnk_b8 = 0;
+void CMenuButton::func_0201a9b4() {
+    mUnk_34.mUnk_84 = 0;
 }
 
-void func_0201a9c0(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
+void CMenuButton::func_0201a9c0(s32 a1, s32 a2, s32 a3) {
     a3 = a3 > 0 ? a3 : 1;
-    a0->mUnk_c0 = 1;
-    a0->mUnk_c4 = a1 * 0x1000;
-    a0->mUnk_c8 = a2 * 0x1000;
-    a0->mUnk_cc = a0->mUnk_14 * 0x1000;
-    a0->mUnk_d0 = a0->mUnk_18 * 0x1000;
-    a0->mUnk_dc = a3;
-    a0->mUnk_e0 = 0;
-    a0->mUnk_d4 = (a0->mUnk_c4 - a0->mUnk_cc) / a0->mUnk_dc;
-    a0->mUnk_d8 = (a0->mUnk_c8 - a0->mUnk_d0) / a0->mUnk_dc;
-    ((UnkVirtuals *) a0)->func_v3();
+    mUnk_c0 = 1;
+    mUnk_c4 = a1 * 0x1000;
+    mUnk_c8 = a2 * 0x1000;
+    mUnk_cc = mUnk_14 * 0x1000;
+    mUnk_d0 = mUnk_18 * 0x1000;
+    mUnk_dc = a3;
+    mUnk_e0 = 0;
+    mUnk_d4 = (mUnk_c4 - mUnk_cc) / mUnk_dc;
+    mUnk_d8 = (mUnk_c8 - mUnk_d0) / mUnk_dc;
+    func_v3();
 }

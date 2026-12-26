@@ -6,7 +6,6 @@
 struct Unkov003_020d8ac0;
 class CCaptureUpperResultScreen;
 struct Unkov003_020d7ff0W;
-struct Unk02016fb8X;
 class CCaptureUpperResultScreen;
 struct Unkov003_0211aef0;
 

@@ -12,8 +12,6 @@ struct Unk0204bb5cY;
 struct Unk0204bb00_2;
 struct Unk01ff8050B;
 struct Unk02016538;
-struct Unk02016fb8X;
-struct Unk0201a5f8;
 struct Unk0204b9a8;
 struct Unk0204baecZ;
 struct Unk0204bb00;
@@ -186,11 +184,11 @@ public:
     void func_0204d800(s32 a1, s32 a2, s32 a3);
 
     /* 004 */ UnkStruct_020422a4 *mUnk_04;
-    /* 008 */ struct Unk0201a5f8 *mUnk_08;
-    /* 00c */ struct Unk02016fb8X *mUnk_0c[4];
-    /* 01c */ struct Unk02016fb8X *mUnk_1c[4];
-    /* 02c */ struct Unk02016fb8X *mUnk_2c[4];
-    /* 03c */ struct Unk02016fb8X *mUnk_3c[13];
+    /* 008 */ class CMenuButton *mUnk_08;
+    /* 00c */ class CMenuButton *mUnk_0c[4];
+    /* 01c */ class CMenuButton *mUnk_1c[4];
+    /* 02c */ class CMenuButton *mUnk_2c[4];
+    /* 03c */ class CMenuButton *mUnk_3c[13];
     /* 070 */ struct Unk0204df28 mUnk_70[9];
     /* 0a6 */ struct Unk0204df28 mUnk_a6[8];
     /* 0d6 */ u8 pad_d6[0x2];

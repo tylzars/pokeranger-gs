@@ -86,7 +86,7 @@ public:
     /* 23f0 */ s32 mUnk_23f0;
     /* 23f4 */ s32 mUnk_23f4;
     /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ struct Unk02019b54Z *mUnk_23fc;
+    /* 23fc */ class CMenu *mUnk_23fc;
     /* 2400 */ s32 mUnk_2400;
     /* 2404 */ s32 mUnk_2404;
     /* 2408 */ s32 mUnk_2408;

@@ -3,7 +3,6 @@
 #include "types.h"
 
 class COBJText;
-struct Unk02016fb8X;
 struct Unk0201725cX;
 struct Unk0201725cY;
 struct Unk0201725cZ;

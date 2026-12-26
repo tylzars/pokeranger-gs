@@ -107,7 +107,7 @@ void UnkStruct_02016094::func_0201620c(u32 a1, s32 a2) {
     v3 = a1 << 2;
     for (; v1 < 2; v1++) {
         if (a1 != 0) {
-            v2->mUnk_fdc = (struct Unk0201a694_2 **) AllocArray(v3);
+            v2->mUnk_fdc = (CMenu **) AllocArray(v3);
             for (v4 = 0; v4 < a1; v4++) {
                 v2->mUnk_fdc[v4] = 0;
             }
@@ -156,11 +156,11 @@ void UnkStruct_02016094::func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
 }
 
 void UnkStruct_02016094::func_0201643c(s32 a1, s32 a2) {
-    func_0201633c(a1, ((struct Unk02019b54Z *) *mUnk_27c[a1].mUnk_fdc)->mUnk_34, a2);
+    func_0201633c(a1, (*mUnk_27c[a1].mUnk_fdc)->mUnk_34, a2);
 }
 
 void UnkStruct_02016094::func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_020163b0(a1, ((struct Unk02019b54Z *) *mUnk_27c[a1].mUnk_fdc)->mUnk_30, a2, a3, a4, a5);
+    func_020163b0(a1, (*mUnk_27c[a1].mUnk_fdc)->mUnk_30, a2, a3, a4, a5);
 }
 
 void UnkStruct_02016094::func_020164b0(s32 a1) {
@@ -226,47 +226,44 @@ s32 UnkStruct_02016094::func_02016660() {
 }
 
 void UnkStruct_02016094::func_02016704(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_0201ab94((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2), a3,
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ab94(a3,
                   a4, a5, a6);
 }
 
 void UnkStruct_02016094::func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    func_0201ac14((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2),
-                  (void *) a3, a4, a5, a6, a7, a8);
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ac14((void *) a3, a4, a5, a6, a7, a8);
 }
 
 void UnkStruct_02016094::func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    func_0201acb0((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2),
-                  a3, a4, a5, a6, a7, a8);
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201acb0(a3, a4, a5, a6, a7, a8);
 }
 
 s8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, void *a3, s32 a4) {
-    return func_0201acf4(
-        (struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2), a3, a4);
+    return ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201acf4(a3, a4);
 }
 
 void UnkStruct_02016094::func_02016840(s32 a1, s32 a2, s32 a3, s32 a4) {
-    func_0201ad9c((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2), a3,
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ad9c(a3,
                   a4);
 }
 
 void UnkStruct_02016094::func_02016878(s32 a1, s32 a2, s32 a3) {
-    func_0201ad20((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2), a3);
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ad20(a3);
 }
 
 void UnkStruct_02016094::func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    func_0201ad44((struct Unk0201ad20 *) func_0201a694(*mUnk_27c[a1].mUnk_fdc, a2), a3,
+    ((CMenuLabel *) (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2))->func_0201ad44(a3,
                   a4, a5, a6, a7);
 }
 
 void UnkStruct_02016094::func_02016900(s32 a1, s32 a2) {
-    struct Unk0201a6e0 *v1;
+    CMenu *v1;
 
-    v1 = (struct Unk0201a6e0 *) mUnk_27c[a1].mUnk_fe0;
+    v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    func_0201a6e0(v1, a2);
+    v1->func_0201a6e0(a2);
 }
 
 s32 UnkStruct_02016094::func_0201692c(s32 a1) {
@@ -315,7 +312,7 @@ s32 UnkStruct_02016094::func_02016a28(void *a1, s32 a2) {
     CMenuButton *v4;
     s32 v5;
     s32 v6;
-    struct Unk02016fb8X *v1;
+    CMenu *v1;
     u32 v2;
 
     v1 = mUnk_27c[0].mUnk_fe0;
@@ -324,7 +321,7 @@ s32 UnkStruct_02016094::func_02016a28(void *a1, s32 a2) {
     }
     v2 = v1->mUnk_5c;
     for (v3 = 0; v3 < v2; v3++) {
-        v4 = (CMenuButton *) func_0201a5f8((struct Unk0201a5f8Y *) v1, func_0201a644(v1, v3));
+        v4 = (CMenuButton *) v1->func_0201a5f8(v1->func_0201a644(v3));
         if (v4) {
             v5 = v4->mUnk_0c;
             if (v5 == 1) {
@@ -332,11 +329,11 @@ s32 UnkStruct_02016094::func_02016a28(void *a1, s32 a2) {
                 if (v6 == 1) {
                     if (a2 != 0) {
                         if (v4->mUnk_04 != 0 && v4->func_v7((struct UnkS32x2 *) a1) != 0) {
-                            ((UnkVirtuals *) v4)->func_v8(0, 0);
+                            v4->func_v8(0, 0);
                             return v4->mUnk_08;
                         }
                     } else if (v4->func_v7((struct UnkS32x2 *) a1) != 0) {
-                        ((UnkVirtuals *) v4)->func_v8(0, 0);
+                        v4->func_v8(0, 0);
                         return v4->mUnk_08;
                     }
                 }
@@ -347,14 +344,14 @@ s32 UnkStruct_02016094::func_02016a28(void *a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -365,14 +362,14 @@ void UnkStruct_02016094::func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 s32 UnkStruct_02016094::func_02016b70(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 1) {
         return v2->mUnk_14;
     }
@@ -380,14 +377,14 @@ s32 UnkStruct_02016094::func_02016b70(s32 a1, s32 a2) {
 }
 
 s32 UnkStruct_02016094::func_02016bbc(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 1) {
         return v2->mUnk_18;
     }
@@ -397,10 +394,10 @@ s32 UnkStruct_02016094::func_02016bbc(s32 a1, s32 a2) {
 void UnkStruct_02016094::func_02016c08(s32 a1, s32 a2) {
     u32 v3;
     u32 v4;
-    struct Unk02016fb8X *v5;
+    CMenuComponent *v5;
     s32 v6;
 
-    struct Unk02016fb8X *v2 = mUnk_27c[a1].mUnk_fe0;
+    CMenu *v2 = mUnk_27c[a1].mUnk_fe0;
     if (!v2) {
         return;
     }
@@ -410,7 +407,7 @@ void UnkStruct_02016094::func_02016c08(s32 a1, s32 a2) {
         return;
     }
     do {
-        v5 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v2, func_0201a644(v2, v4));
+        v5 = v2->func_0201a5f8(v2->func_0201a644(v4));
         if (v5) {
             v6 = v5->mUnk_0c;
             if (v6 == 1) {
@@ -424,65 +421,65 @@ void UnkStruct_02016094::func_02016c08(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_02016c84(s32 a1, s32 a2, s32 a3) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 1) {
         return;
     }
-    func_0201a96c(v2, a3);
+    v2->func_0201a96c(a3);
 }
 
 s32 UnkStruct_02016094::func_02016cd0(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 1) {
-        return v2->mUnk_3c;
+        return v2->mUnk_34.mUnk_08;
     }
     return -1;
 }
 
 void UnkStruct_02016094::func_02016d1c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 1) {
         return;
     }
-    func_0201a99c(v2, a3, a4);
+    v2->func_0201a99c(a3, a4);
 }
 
 void UnkStruct_02016094::func_02016d6c(s32 a1, s32 a2, s32 a3) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -492,14 +489,14 @@ void UnkStruct_02016094::func_02016d6c(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 UnkStruct_02016094::func_02016db0(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return 0;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 1) {
         return v2->mUnk_04;
     }
@@ -507,31 +504,31 @@ s32 UnkStruct_02016094::func_02016db0(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_02016dfc(s32 a1, s32 a2, s32 a3) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c == 1) {
-        v2->mUnk_b4 = a3;
+        v2->mUnk_34.mUnk_80 = a3;
     }
 }
 
 void UnkStruct_02016094::func_02016e40(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -542,86 +539,86 @@ void UnkStruct_02016094::func_02016e40(s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 void UnkStruct_02016094::func_02016e8c(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 1) {
         return;
     }
-    func_0201a9a8(v2);
+    v2->func_0201a9a8();
 }
 
 void UnkStruct_02016094::func_02016ed0(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 1) {
         return;
     }
-    func_0201a9b4(v2);
+    v2->func_0201a9b4();
 }
 
 void UnkStruct_02016094::func_02016f14(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuButton *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuButton *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 1) {
         return;
     }
-    func_0201a9c0((struct Unk0201a5f8 *) v2, a3, a4, a5);
+    v2->func_0201a9c0(a3, a4, a5);
 }
 
 void UnkStruct_02016094::func_02016f68(s32 a1, s32 a2, void *a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b014((struct Unk0201a5f8 *) v2, (struct UnkStruct_0200ab40 *) a3, a4);
+    v2->func_0201b014((struct UnkStruct_0200ab40 *) a3, a4);
 }
 
 void UnkStruct_02016094::func_02016fb8(s32 a1, s32 a2, s32 a3) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -631,68 +628,68 @@ void UnkStruct_02016094::func_02016fb8(s32 a1, s32 a2, s32 a3) {
 }
 
 void UnkStruct_02016094::func_02016ffc(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b03c(v2, a3, a4);
+    v2->func_0201b03c(a3, a4);
 }
 
 void UnkStruct_02016094::func_0201704c(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (!v1) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b048(v2);
+    v2->func_0201b048();
 }
 
 void UnkStruct_02016094::func_02017090(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b054(v2);
+    v2->func_0201b054();
 }
 
 void UnkStruct_02016094::func_020170d4(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -703,14 +700,14 @@ void UnkStruct_02016094::func_020170d4(s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 s32 UnkStruct_02016094::func_02017120(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 3) {
         return v2->mUnk_14;
     }
@@ -718,14 +715,14 @@ s32 UnkStruct_02016094::func_02017120(s32 a1, s32 a2) {
 }
 
 s32 UnkStruct_02016094::func_0201716c(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (v2 && v2->mUnk_0c == 3) {
         return v2->mUnk_18;
     }
@@ -733,29 +730,29 @@ s32 UnkStruct_02016094::func_0201716c(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_020171b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuExtObj *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = (CMenuExtObj *) v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     if (v2->mUnk_0c != 3) {
         return;
     }
-    func_0201b060((struct Unk0201a5f8 *) v2, a3, a4, a5);
+    v2->func_0201b060(a3, a4, a5);
 }
 
 void UnkStruct_02016094::func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4) {
     struct UnkStruct_02016148 *v1;
-    struct Unk0201ad20 *v2;
+    CMenuLabel *v2;
 
     v1 = &mUnk_27c[a1];
-    v2 = (struct Unk0201ad20 *) func_0201a694(*v1->mUnk_fdc, a2);
+    v2 = (CMenuLabel *) (*v1->mUnk_fdc)->func_0201a694(a2);
     if (v2->mUnk_40 != 1) {
         return;
     }
@@ -764,10 +761,10 @@ void UnkStruct_02016094::func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4) {
 
 s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
     struct UnkStruct_02016148 *v1;
-    struct Unk0201ad20 *v2;
+    CMenuLabel *v2;
 
     v1 = &mUnk_27c[a1];
-    v2 = (struct Unk0201ad20 *) func_0201a694(*v1->mUnk_fdc, a2);
+    v2 = (CMenuLabel *) (*v1->mUnk_fdc)->func_0201a694(a2);
     if (v2->mUnk_40 != 1) {
         return -1;
     }
@@ -776,10 +773,10 @@ s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
 
 s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
     struct UnkStruct_02016148 *v1;
-    struct Unk0201ad20 *v2;
+    CMenuLabel *v2;
 
     v1 = &mUnk_27c[a1];
-    v2 = (struct Unk0201ad20 *) func_0201a694(*v1->mUnk_fdc, a2);
+    v2 = (CMenuLabel *) (*v1->mUnk_fdc)->func_0201a694(a2);
     if (v2->mUnk_40 != 1) {
         return -1;
     }
@@ -788,26 +785,26 @@ s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
 
 void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct UnkStruct_02016148 *v1;
-    struct Unk0201ad20 *v2;
+    CMenuLabel *v2;
 
     v1 = &mUnk_27c[a1];
-    v2 = (struct Unk0201ad20 *) func_0201a694(*v1->mUnk_fdc, a2);
+    v2 = (CMenuLabel *) (*v1->mUnk_fdc)->func_0201a694(a2);
     if (v2->mUnk_40 != 1) {
         return;
     }
-    func_0201adb4(v2, (struct Unk0201adb4B *) v1->mUnk_00, a3, a4, a5);
+    v2->func_0201adb4((struct Unk0201adb4B *) v1->mUnk_00, a3, a4, a5);
 }
 
 void UnkStruct_02016094::func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
     s32 v3;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -827,15 +824,15 @@ void UnkStruct_02016094::func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 s32 UnkStruct_02016094::func_02017408(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
     s32 v3;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (v2) {
         v3 = v2->mUnk_0c;
         if (v3 == 1) {
@@ -852,15 +849,15 @@ s32 UnkStruct_02016094::func_02017408(s32 a1, s32 a2) {
 }
 
 s32 UnkStruct_02016094::func_020174a8(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
     s32 v3;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return -1;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (v2) {
         v3 = v2->mUnk_0c;
         if (v3 == 1) {
@@ -877,14 +874,14 @@ s32 UnkStruct_02016094::func_020174a8(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_02017548(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -892,15 +889,15 @@ void UnkStruct_02016094::func_02017548(s32 a1, s32 a2) {
 }
 
 void UnkStruct_02016094::func_020175b4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
     s32 v3;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
@@ -920,21 +917,21 @@ void UnkStruct_02016094::func_020175b4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 }
 
 void UnkStruct_02016094::func_020176a4(s32 a1, s32 a2) {
-    struct Unk02016fb8X *v1;
-    struct Unk02016fb8X *v2;
+    CMenu *v1;
+    CMenuComponent *v2;
     s32 v3;
 
     v1 = mUnk_27c[a1].mUnk_fe0;
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, a2);
+    v2 = v1->func_0201a5f8(a2);
     if (!v2) {
         return;
     }
     v3 = v2->mUnk_0c;
     if (v3 == 1) {
-        func_0200b8f8((struct CG2DCell *) v2->mUnk_34);
+        func_0200b8f8(&((CMenuButton *) v2)->mUnk_34);
         return;
     }
     if (v3 == 2) {
@@ -943,46 +940,46 @@ void UnkStruct_02016094::func_020176a4(s32 a1, s32 a2) {
     if (v3 != 3) {
         return;
     }
-    func_0200b8f8((struct CG2DCell *) v2->mUnk_34);
+    func_0200b8f8(&((CMenuExtObj *) v2)->mUnk_34);
 }
 
 void UnkStruct_02016094::func_02017708(s32 a1, s32 a2, s32 a3) {
-    struct Unk0201a5f8 *v3;
+    CMenuComponent *v3;
     s32 v4;
-    struct Unk02016fb8X *v2;
+    CMenu *v2;
     s32 v5;
     s32 v6;
     struct UnkStruct_02016148 *v1;
-    struct Unk0201ad20 *v7;
+    CMenuLabel *v7;
 
     v1 = &mUnk_27c[a1];
     v2 = v1->mUnk_fe0;
     if (v2 == 0) {
         return;
     }
-    v3 = (struct Unk0201a5f8 *) (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v2, a2);
+    v3 = v2->func_0201a5f8(a2);
     if (!v3) {
         return;
     }
-    v4 = (s32) v3->mUnk_0c;
+    v4 = v3->mUnk_0c;
     v5 = v3->mUnk_24;
     v6 = v3->mUnk_28;
     if (v4 == 1) {
-        func_0201a9c0(v3, v5, v6, a3);
+        ((CMenuButton *) v3)->func_0201a9c0(v5, v6, a3);
         return;
     }
     if (v4 == 2) {
-        v7 = (struct Unk0201ad20 *) func_0201a694(*v1->mUnk_fdc, a2);
+        v7 = (CMenuLabel *) (*v1->mUnk_fdc)->func_0201a694(a2);
         if (v7->mUnk_40 != 1) {
             return;
         }
-        func_0201adb4(v7, (struct Unk0201adb4B *) v1->mUnk_00, v5, v6, a3);
+        v7->func_0201adb4((struct Unk0201adb4B *) v1->mUnk_00, v5, v6, a3);
         return;
     }
     if (v4 != 3) {
         return;
     }
-    func_0201b060(v3, v5, v6, a3);
+    ((CMenuExtObj *) v3)->func_0201b060(v5, v6, a3);
 }
 
 void UnkStruct_02016094::func_020177e0(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -1050,9 +1047,9 @@ s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
     s32 v4;
     u32 v5;
     s32 v8;
-    struct Unk0201a5f8 *v9;
+    CMenuComponent *v9;
     s32 v10;
-    struct Unk0201adb4 *v11;
+    CMenuLabel *v11;
 
     s32 v2 = ((s32) this + 0x27c + a1 * 0x1074);
     v3 = 0;
@@ -1067,22 +1064,22 @@ s32 UnkStruct_02016094::func_02017a6c(s32 a1) {
     if (v4 == 0) {
         return 0;
     }
-    v5 = ((struct Unk02019d7c *) v4)->mUnk_5c;
+    v5 = ((CMenu *) v4)->mUnk_5c;
     for (v6 = 0; v6 < v5; v6++) {
-        v8 = func_0201a644((struct Unk02016fb8X *) v4, v6);
-        v9 = (struct Unk0201a5f8 *) func_0201a5f8((struct Unk0201a5f8Y *) v4, v8);
+        v8 = ((CMenu *) v4)->func_0201a644(v6);
+        v9 = ((CMenu *) v4)->func_0201a5f8(v8);
         if (v9) {
-            v10 = (s32) v9->mUnk_0c;
+            v10 = v9->mUnk_0c;
             if (v10 == 1) {
-                if (v9->mUnk_c0 != 0) {
+                if (((CMenuButton *) v9)->mUnk_c0 != 0) {
                     return 1;
                 }
             } else if (v10 == 2) {
-                v11 = func_0201a694((struct Unk0201a694_2 *) **(s32 **) ((s32) this + a1 * 0x1074 + 0x1258), v8);
+                v11 = (CMenuLabel *) (**(CMenu ***) ((s32) this + a1 * 0x1074 + 0x1258))->func_0201a694(v8);
                 if (v11->mUnk_40 == 1 && v11->mUnk_48 != 0) {
                     return 1;
                 }
-            } else if (v10 == 3 && v9->mUnk_bc != 0) {
+            } else if (v10 == 3 && ((CMenuExtObj *) v9)->mUnk_bc != 0) {
                 return 1;
             }
         }
@@ -1199,7 +1196,7 @@ void UnkStruct_02016094::func_02017d5c() {
             for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
                 v4 = (s32) v1->mUnk_fdc[v3];
                 if (v4 != 0) {
-                    delete (struct Unk02019b54Z *) v4;
+                    delete (CMenu *) v4;
                     v1->mUnk_fdc[v3] = 0;
                 }
             }
@@ -1272,14 +1269,14 @@ void UnkStruct_02016094::func_02017f4c(s32 a1) {
 
 void UnkStruct_02016094::func_02017f7c(s32 a1) {
     s32 v2;
-    struct Unk02019d1c *v3;
+    CMenu *v3;
     struct UnkStruct_02016148 *v1;
 
     v1 = mUnk_27c;
     for (v2 = 0; v2 < 2; v2++) {
-        v3 = (struct Unk02019d1c *) v1->mUnk_fe0;
+        v3 = v1->mUnk_fe0;
         if (v3 != 0) {
-            func_02019d1c((struct Unk02019d1c_2 *) v3, a1);
+            v3->func_02019d1c(a1);
         }
         v1++;
     }
@@ -1291,14 +1288,14 @@ void UnkStruct_02016094::func_02017f7c(s32 a1) {
 
 void UnkStruct_02016094::func_02017fe0() {
     s32 v2;
-    struct Unk02019d7c *v3;
+    CMenu *v3;
     struct UnkStruct_02016148 *v1;
 
     v1 = mUnk_27c;
     for (v2 = 0; v2 < 2; v2++) {
-        v3 = (struct Unk02019d7c *) v1->mUnk_fe0;
+        v3 = v1->mUnk_fe0;
         if (v3 != 0) {
-            func_02019d7c((struct Unk02019d7c_2 *) v3);
+            v3->func_02019d7c();
         }
         v1++;
     }
@@ -1413,7 +1410,7 @@ s32 UnkStruct_02016094::func_020182e8() {
     do {
         v3 = (s32) ((struct UnkStruct_02016148 *) v1)->mUnk_fe0;
         if (v3 != 0) {
-            func_02019dd4((struct Unk02019dd4 *) v3);
+            ((CMenu *) v3)->func_02019dd4();
         }
         v4 = v1 + 0x74;
         v2++;
@@ -1426,14 +1423,14 @@ void UnkStruct_02016094::func_0201831c() {}
 
 void UnkStruct_02016094::func_02018320() {
     s32 v2;
-    struct Unk02019e3c *v3;
+    CMenu *v3;
 
     struct UnkStruct_02016148 *v1 = mUnk_27c;
     v2 = 0;
     for (; v2 < 2; v2++) {
-        v3 = (struct Unk02019e3c *) v1->mUnk_fe0;
+        v3 = v1->mUnk_fe0;
         if (v3) {
-            func_02019e3c((struct Unk02019e3c_2 *) v3);
+            v3->func_02019e3c();
         }
         v1++;
     }
@@ -1443,8 +1440,6 @@ void UnkStruct_02016094::func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     s32 v1;
     s32 v3;
     s32 v5;
-    s32 v6;
-    s32 v7;
 
     mUnk_254 = a1;
     mUnk_258 = a2;
@@ -1472,17 +1467,15 @@ void UnkStruct_02016094::func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     }
     v5 = mUnk_254;
     if (data_020aa2d4->mUnk_08 == 0) {
-        v6 = (s32) func_02018574(v5, 0);
-        mUnk_24c = (struct Unk02019f44 *) v6;
-        func_02019e94((struct Unk02019f44 *) v6, mUnk_258);
+        mUnk_24c = func_02018574(v5, 0);
+        mUnk_24c->func_02019e94(mUnk_258);
         func_0201643c(mUnk_254, mUnk_25c);
         func_02016468(mUnk_254, mUnk_260, mUnk_268, mUnk_26c, mUnk_264);
         mUnk_250 = 3;
         return;
     }
-    v7 = (s32) func_02018574(v5, 0);
-    mUnk_24c = (struct Unk02019f44 *) v7;
-    func_02019e94((struct Unk02019f44 *) v7, mUnk_258);
+    mUnk_24c = func_02018574(v5, 0);
+    mUnk_24c->func_02019e94(mUnk_258);
     mUnk_250 = 0;
 }
 
@@ -1492,7 +1485,7 @@ s32 UnkStruct_02016094::func_0201849c() {
     v1 = mUnk_250;
     switch (v1) {
         case 0:
-            if (func_02019f44(mUnk_24c) != 0) {
+            if (mUnk_24c->func_02019f44() != 0) {
                 func_0201643c(mUnk_254, mUnk_25c);
                 mUnk_250 = 1;
             }
@@ -1514,39 +1507,39 @@ s32 UnkStruct_02016094::func_0201849c() {
     }
 }
 
-struct Unk02019b54Z *UnkStruct_02016094::func_02018574(s32 a1, s32 a2) {
+CMenu *UnkStruct_02016094::func_02018574(s32 a1, s32 a2) {
     struct UnkStruct_02016148 *v1;
-    struct Unk02019b54Z **v2;
-    struct Unk02019b54Z *v3;
-    struct Unk02019b54Z *v4;
+    CMenu **v2;
+    CMenu *v3;
+    CMenu *v4;
 
     v1 = &mUnk_27c[a1];
-    v2 = (struct Unk02019b54Z **) v1->mUnk_fdc;
+    v2 = v1->mUnk_fdc;
     if (v2) {
         v3 = v2[a2];
         if (v3) {
-            delete (struct Unk02019b54Z *) v3;
+            delete v3;
             v1->mUnk_fdc[a2] = 0;
         }
-        v4 = new Unk02019b54Z;
-        v1->mUnk_fdc[a2] = (struct Unk0201a694_2 *) v4;
-        ((struct Unk02019b54Z **) v1->mUnk_fdc)[a2]->mUnk_28 = a2;
-        ((struct Unk02019b54Z **) v1->mUnk_fdc)[a2]->mUnk_2c = a1;
-        ((struct Unk02019b54Z **) v1->mUnk_fdc)[a2]->mUnk_38 = this;
+        v4 = new CMenu;
+        v1->mUnk_fdc[a2] = v4;
+        v1->mUnk_fdc[a2]->mUnk_28 = a2;
+        v1->mUnk_fdc[a2]->mUnk_2c = a1;
+        v1->mUnk_fdc[a2]->mUnk_38 = this;
     }
-    v1->mUnk_fe0 = (struct Unk02016fb8X *) v1->mUnk_fdc[a2];
-    return (struct Unk02019b54Z *) v1->mUnk_fdc[a2];
+    v1->mUnk_fe0 = v1->mUnk_fdc[a2];
+    return v1->mUnk_fdc[a2];
 }
 
-struct Unk02018624B *UnkStruct_02016094::func_02018624(s32 a1, s32 a2) {
+CMenuComponent *UnkStruct_02016094::func_02018624(s32 a1, s32 a2) {
     s32 (*v1)(...);
-    struct Unk02018624B *v2;
+    CMenuComponent *v2;
 
     v1 = mUnk_2368[a2];
     if (v1 == 0) {
         return 0;
     }
-    v2 = (struct Unk02018624B *) v1();
+    v2 = (CMenuComponent *) v1();
     v2->mUnk_08 = a1;
     return v2;
 }

@@ -16,7 +16,6 @@ struct CG2DCell;
 struct Unk0200b300D;
 struct Unk0200b4c0Y;
 struct Unk02016704B;
-struct Unk02016fb8X;
 
 struct Unk0200b91c;
 struct CG2DCell {
@@ -65,37 +64,6 @@ struct Unk0200b300D {
 struct Unk02016704B {
     /* 0 */ s32 *mUnk_00;
     /* 4 */ u8 pad_04[0x1070];
-};
-
-struct Unk02016fb8X {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[1];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 pad_2c[2];
-    /* 034 */ u8 mUnk_34[0x4];
-    /* 038 */ s32 pad_38[1];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 pad_40[7];
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ struct Unk02016fb8X **mUnk_60;
-    /* 064 */ s32 pad_64[16];
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 pad_ac[2];
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s32 pad_c0[103];
-    /* 25c */ struct Unk02016fb8X *mUnk_25c;
-    /* 260 */ s32 pad_260[901];
 };
 
 class CNCERFile : public CBinaryFile {

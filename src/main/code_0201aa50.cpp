@@ -39,7 +39,7 @@ CMenuLabel::CMenuLabel() {
 
 CMenuLabel::~CMenuLabel() {}
 
-void CMenuLabel::func_v2() {
+void CMenuLabel::func_v2(s32 a1) {
     func_v3();
 }
 

@@ -847,6 +847,6 @@ void CSignScene::func_ov007_020d1ebc() {
 }
 
 void CSignScene::func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    func_0201b470((struct Unk0201b470 *) &mUnk_58e0, a1, a2, a3, a4, a5, a6, a7, a8);
-    func_0201b5a8((struct Unk0201b5a8 *) &mUnk_58e0);
+    mUnk_58e0.func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
+    mUnk_58e0.func_0201b5a8();
 }

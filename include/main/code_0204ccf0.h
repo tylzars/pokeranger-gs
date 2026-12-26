@@ -5,19 +5,10 @@
 class UnkStruct_02016094;
 struct Unk0204d550W;
 struct Unk0204d45cY;
-struct Unk01ff8050B;
-struct Unk02019e3c;
-struct Unk0201a5f8;
 struct Unk0204d278B;
 class UnkStruct_0204e5d0;
 class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
-
-struct Unk02019e3c {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ u32 mUnk_5c;
-    /* 60 */ struct Unk01ff8050B ***mUnk_60;
-};
 
 struct Unk0204d278B {
     /* 0000 */ u8 pad_00[0x22d0];
