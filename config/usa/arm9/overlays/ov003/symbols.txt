@@ -2082,10 +2082,10 @@ __sinit_ov003_0211a6a8 kind:function(arm,size=0x4) addr:0x0211a6a8
 .p__sinit_ov003_0211a6a8 kind:data(word) addr:0x0211a754
 _ZTI13CCaptureScene kind:data(any) addr:0x0211a760 weak
 _ZTS13CCaptureScene kind:data(any) addr:0x0211a76c weak
-__FUNCTION__$6459 kind:data(any) addr:0x0211a77c local
-__FUNCTION__$6440 kind:data(byte[17]) addr:0x0211a78c local
+__FUNCTION__$6732 kind:data(any) addr:0x0211a77c local
+__FUNCTION__$6713 kind:data(byte[17]) addr:0x0211a78c local
 _ZTV13CCaptureScene kind:data(any) addr:0x0211a7a0
-@6664 kind:data(byte[17]) addr:0x0211a7e4 local
+@6937 kind:data(byte[17]) addr:0x0211a7e4 local
 _ZTI25CCaptureCommandManageData kind:data(any) addr:0x0211a7f8
 _ZTI21CCaptureCommandManage kind:data(any) addr:0x0211a800
 _ZTV25CCaptureCommandManageData kind:data(any) addr:0x0211a80c
@@ -2438,7 +2438,7 @@ _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
 @7274 kind:data(byte[21]) addr:0x0211ddc4 local
 data_ov003_0211dde0 kind:bss addr:0x0211dde0
-@6400 kind:bss addr:0x0211dde4 local
+@6683 kind:bss addr:0x0211dde4 local
 data_ov003_0211ddf0 kind:bss addr:0x0211ddf0
 data_ov003_0211de04 kind:bss addr:0x0211de04
 data_ov003_0211de30 kind:bss(size=0x100) addr:0x0211de30

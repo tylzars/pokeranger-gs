@@ -303,21 +303,21 @@ void UnkStruct_020ea1a0::func_ov002_020ea354() {
     func_ov002_020ea670();
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea380(CFieldActor *a1) {
+void UnkStruct_020ea1a0::func_ov002_020ea380(CFieldPokemon *a1) {
     if (!a1) {
         return;
     }
-    ((CFieldPokemon *) a1)->mUnk_804 = mUnk_9d4;
-    ((CFieldPokemon *) a1)->mUnk_824.mUnk_0c = 0x64;
+    a1->mUnk_804 = mUnk_9d4;
+    a1->mUnk_824.mUnk_0c = 0x64;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea39c(CActor *a) {
+void UnkStruct_020ea1a0::func_ov002_020ea39c(CFieldPokemon *a) {
     CFieldCompanionState *v1 = func_ov002_020ea6c4();
     if (v1 == 0) {
         return;
     }
     v1->func_v0();
-    ((CFieldPokemon *) a)->mUnk_804 = v1;
+    a->mUnk_804 = v1;
     v1->mUnk_14.mUnk_10c = (CFieldActor *) (mUnk_28 < 2 ? mUnk_00 : (mUnk_04 + mUnk_28)[-2]);
     v1->mUnk_14.mUnk_108 = (CFieldPlayer *) mUnk_00;
     switch (mUnk_28) {
@@ -343,7 +343,7 @@ void UnkStruct_020ea1a0::func_ov002_020ea39c(CActor *a) {
                           Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
                           Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
     for (u32 i = 1; i < mUnk_28; i++) {
-        (((CFieldPokemon *) mUnk_04[i])->mUnk_804)->mUnk_10 = 0x8000;
+        mUnk_04[i]->mUnk_804->mUnk_10 = 0x8000;
         v1->mUnk_14.mUnk_110.mUnk_00 = v2[i].mUnk_00;
         v1->mUnk_14.mUnk_110.mUnk_04 = v2[i].mUnk_04;
     }
@@ -354,8 +354,8 @@ static inline CFieldCompanionState *func_ov002_020ea54c_inline(CFieldPokemon *a0
     return a0->mUnk_804;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea54c(CActor *a1) {
-    CFieldPokemon *s = (CFieldPokemon *) a1;
+void UnkStruct_020ea1a0::func_ov002_020ea54c(CFieldPokemon *a1) {
+    CFieldPokemon *s = a1;
     u32 i;
     for (i = 0; i < mUnk_28; i++) {
         if (mUnk_04[i] == a1) {
@@ -376,7 +376,7 @@ void UnkStruct_020ea1a0::func_ov002_020ea54c(CActor *a1) {
     for (i++; i < mUnk_28; i++) {
         s32 k = i - 1;
         mUnk_04[k] = mUnk_04[i];
-        CFieldCompanionState *q = ((CFieldPokemon *) mUnk_04[k])->mUnk_804;
+        CFieldCompanionState *q = mUnk_04[k]->mUnk_804;
         if (k < 2) {
             if (k == 0) {
                 q->mUnk_08 = -0x14000;

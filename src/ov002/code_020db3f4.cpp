@@ -52,7 +52,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     s32 v4;
     s32 v5;
     s32 v6;
-    s32 v7;
+    CFieldPokemon *v7;
     CPlayerGauge *v8;
     s32 v9;
 
@@ -65,7 +65,7 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     v4 = v3->mUnk_848 != 0;
     if (v4 == 0 && ((v5 = v3->mUnk_83c) != 2 || v3->mUnk_840 == 0)) {
         if (v5 != -1 || (v6 = v3->mUnk_7f4) != 6) {
-            v7 = (s32) v2->func_v15();
+            v7 = (CFieldPokemon *) v2->func_v15();
             if (v7 != 0) {
                 v2->func_ov002_020d5d8c(v7);
             }

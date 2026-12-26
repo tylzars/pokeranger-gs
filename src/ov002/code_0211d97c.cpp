@@ -306,7 +306,7 @@ s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
 }
 
 s32 func_ov002_0211de58(struct Unkov002_0211de58 *a0) {
-    func_ov002_020fa070((s32) a0->mUnk_00, a0->mUnk_04 & 0xff);
+    a0->mUnk_00->func_ov002_020fa070(a0->mUnk_04 & 0xff);
     return 0;
 }
 

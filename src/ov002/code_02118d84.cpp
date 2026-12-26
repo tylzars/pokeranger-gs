@@ -2416,7 +2416,7 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    CActor *v5;
+    CFieldPokemon *v5;
     CFieldContext **v6;
     struct Unk02010668 *v7;
     s32 v8;
@@ -2451,7 +2451,7 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
 
 s32 func_ov002_0211c11c(s32 *a0) {
     CFieldPartyManage *v2;
-    CActor *v3;
+    CFieldPokemon *v3;
     CFieldContext **v4;
     struct Unk02010668 *v5;
 

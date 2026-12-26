@@ -4799,8 +4799,8 @@ data_02096b60 kind:data(any) addr:0x02096b60 local
 @3041 kind:data(any) addr:0x02096b7c local
 data_02096bac kind:data(any) addr:0x02096bac
 data_02096c0c kind:data(any) addr:0x02096c0c
-@5946 kind:data(any) addr:0x02096c28 local
-@5719 kind:data(any) addr:0x02096c40 local
+@5968 kind:data(any) addr:0x02096c28 local
+@5741 kind:data(any) addr:0x02096c40 local
 data_02096c58 kind:data(any) addr:0x02096c58
 data_02096c60 kind:data(byte[10]) addr:0x02096c60 local
 data_02096c6a kind:data(any) addr:0x02096c6a
@@ -5183,14 +5183,14 @@ _ZTV10CMenuLabel kind:data(any) addr:0x020a2dfc
 _ZTI11CMenuExtObj kind:data(any) addr:0x020a2e28 weak
 _ZTS11CMenuExtObj kind:data(byte[14]) addr:0x020a2e34 weak
 _ZTV11CMenuExtObj kind:data(any) addr:0x020a2e44
-__FUNCTION__$5643 kind:data(byte[5]) addr:0x020a2e70 local
-__FUNCTION__$5919 kind:data(byte[11]) addr:0x020a2e78 local
-__FUNCTION__$5672 kind:data(byte[13]) addr:0x020a2e84 local
-__FUNCTION__$5932 kind:data(byte[15]) addr:0x020a2e94 local
-__FUNCTION__$6088 kind:data(byte[15]) addr:0x020a2ea4 local
-__FUNCTION__$6064 kind:data(any) addr:0x020a2eb4 local
-__FUNCTION__$6076 kind:data(byte[18]) addr:0x020a2ec4 local
-@6417 kind:data(byte[18]) addr:0x020a2ed8 local
+__FUNCTION__$5665 kind:data(byte[5]) addr:0x020a2e70 local
+__FUNCTION__$5941 kind:data(byte[11]) addr:0x020a2e78 local
+__FUNCTION__$5694 kind:data(byte[13]) addr:0x020a2e84 local
+__FUNCTION__$5954 kind:data(byte[15]) addr:0x020a2e94 local
+__FUNCTION__$6110 kind:data(byte[15]) addr:0x020a2ea4 local
+__FUNCTION__$6086 kind:data(any) addr:0x020a2eb4 local
+__FUNCTION__$6098 kind:data(byte[18]) addr:0x020a2ec4 local
+@6439 kind:data(byte[18]) addr:0x020a2ed8 local
 data_020a2eec kind:data(any) addr:0x020a2eec
 data_020a2ef8 kind:data(byte[13]) addr:0x020a2ef8
 data_020a2f08 kind:data(any) addr:0x020a2f08
@@ -5854,7 +5854,7 @@ data_020ab588 kind:bss(size=0x9800) addr:0x020ab588
 data_020b4d88 kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
-@5960 kind:bss addr:0x020b4d98 local
+@5982 kind:bss addr:0x020b4d98 local
 data_020b4da4 kind:bss(size=0x13b4) addr:0x020b4da4
 data_020b6158 kind:bss(size=0x8) addr:0x020b6158
 data_020b6160 kind:bss addr:0x020b6160

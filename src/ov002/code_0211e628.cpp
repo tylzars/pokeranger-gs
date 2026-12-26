@@ -302,7 +302,7 @@ s32 func_ov002_0211ead4(CFieldPokemon **a0) {
     CFieldPokemon *v1;
 
     v1 = *a0;
-    func_ov002_020fa070((s32) v1, (u8) v1->mUnk_85f);
+    v1->func_ov002_020fa070((u8) v1->mUnk_85f);
     return 0;
 }
 

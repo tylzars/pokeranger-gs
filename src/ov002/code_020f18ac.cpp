@@ -156,14 +156,14 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
     }
     for (s32 i = 0; i < 5; i++) {
         if ((&mUnk_85c)[i] != 0xffff) {
-            struct Unkov002_020f1cb8 *v3 = (struct Unkov002_020f1cb8 *) v2->func_02012dd0((&mUnk_85c)[i]);
+            CFieldWildPokemon *v3 = v2->func_02012dd0((&mUnk_85c)[i]);
             if (!func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_08, v3->mUnk_08) &&
                 !func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4.mUnk_00, v3->mUnk_08)) {
                 s32 v4 = v3->mUnk_08;
                 v4 = (u16) v4;
                 u32 v5 = v4;
-                func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->func_v29()], v5);
-                ((CFieldWildPokemon *) v3)->func_ov002_020fe6f0(v3->mUnk_ba4);
+                func_ov002_020f1cb8_inline2(&data_020b874c.mUnk_ec[v1->vfunc_74()], v5);
+                v3->func_ov002_020fe6f0(v3->mUnk_ba4);
             }
         }
     }

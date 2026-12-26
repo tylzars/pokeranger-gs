@@ -425,6 +425,8 @@ struct Unkov002_020fe7dcC {
 struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
+    s32 func_ov002_020fa070(s32 a1);
+    void func_ov002_020fa0f4(s32 a1);
     CFieldPokemon();
     void func_ov002_020f99b4();
     s32 func_ov002_020f9ff8();
@@ -761,9 +763,9 @@ struct Unk020d6408J {
 struct UnkStruct_020ea1a0 {
     UnkStruct_020ea1a0();
     ~UnkStruct_020ea1a0();
-    void func_ov002_020ea380(CFieldActor *a1);
-    void func_ov002_020ea39c(CActor *a1);
-    void func_ov002_020ea54c(CActor *a1);
+    void func_ov002_020ea380(class CFieldPokemon *a1);
+    void func_ov002_020ea39c(class CFieldPokemon *a1);
+    void func_ov002_020ea54c(class CFieldPokemon *a1);
     CFieldCompanionState *func_ov002_020ea6c4();
     void func_ov002_020ea29c(CFieldPlayer *a1, CFieldCompanionState *a2);
     void func_ov002_020ea354();
@@ -771,7 +773,7 @@ struct UnkStruct_020ea1a0 {
     s32 func_ov002_020ea714(CFieldCompanionState *a1);
 
     /* 000 */ CActor *mUnk_00;
-    /* 004 */ CActor *mUnk_04[8];
+    /* 004 */ class CFieldPokemon *mUnk_04[8];
     /* 024 */ s32 mUnk_24;
     /* 028 */ u32 mUnk_28;
     /* 02c */ s32 mUnk_2c;
@@ -1098,7 +1100,7 @@ public:
     void func_ov002_020da5d4();
     void func_ov002_020d5170(s32 a1);
     void func_ov002_020d7ed8(s32 a1);
-    void func_ov002_020d5d8c(s32 a1);
+    void func_ov002_020d5d8c(class CFieldPokemon *a1);
     s8 *func_ov002_020d85b0();
     void func_ov002_020d85bc();
     void func_ov002_020d85e8(s32 a);

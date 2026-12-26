@@ -252,19 +252,19 @@ s32 func_ov002_0211f6c4(void) {
 
 s32 func_ov002_0211f788(void) {
     CFieldTargetObject *v1;
-    Unkov002_020fe6f0Z *v2;
+    CFieldWildPokemon *v2;
     s32 v3;
 
     v1 = data_ov002_021261ec.mUnk_7ac;
     if (!v1) {
         return 0;
     }
-    v2 = (Unkov002_020fe6f0Z *) data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
-    v3 = v2->mUnk_24 == 0;
+    v2 = data_ov002_021260e0->mUnk_1f38->func_02012dd0(v1->mUnk_85c);
+    v3 = v2->mUnk_20.mUnk_04 == 0;
     if (v3 == 0) {
         return 1;
     }
-    ((CFieldWildPokemon *) v2)->func_ov002_020fe6f0(1);
+    v2->func_ov002_020fe6f0(1);
     return 0;
 }
 
