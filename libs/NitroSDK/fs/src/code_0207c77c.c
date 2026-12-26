@@ -10,10 +10,13 @@
 #include "code_0207d6e4.h"
 #include "code_0207d490.h"
 
+// the registered archives
+FSArchive *arc_list;
+FileCommandData current_dir_pos;
+
 u32 FSi_GetPackedName(const u8 *name, int nameLen);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-extern UnkStruct_020c84e8 arc_list;
 asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 void OS_SleepThread(OSThreadQueue *queue);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
@@ -199,7 +202,7 @@ FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
 
     packed = FSi_GetPackedName(name, nameLen);
     savedInterrupts = OS_DisableInterrupts();
-    archive = arc_list.mName;
+    archive = arc_list;
     while (archive != 0 && archive->mName != packed) {
         archive = archive->mNext;
     }
@@ -211,14 +214,14 @@ BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen) {
     BOOL result = FALSE;
     u32 intr = OS_DisableInterrupts();
     if (FS_FindArchive(name, nameLen) == NULL) {
-        if (arc_list.mName == NULL) {
-            arc_list.mName = archive;
-            arc_list.mNext.h.mArc = archive;
-            arc_list.mNext.h.mPos = 0;
-            arc_list.mNext.h.mIndex = 0;
-            arc_list.mNext.h.mOwnId = 0;
+        if (arc_list == NULL) {
+            arc_list = archive;
+            current_dir_pos.h.mArc = archive;
+            current_dir_pos.h.mPos = 0;
+            current_dir_pos.h.mIndex = 0;
+            current_dir_pos.h.mOwnId = 0;
         } else {
-            FSArchive *tail = arc_list.mName;
+            FSArchive *tail = arc_list;
             while (tail->mNext != NULL) {
                 tail = tail->mNext;
             }
@@ -232,8 +235,6 @@ BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen) {
     OS_RestoreInterrupts(intr);
     return result;
 }
-
-extern UnkStruct_020c84e8 arc_list;
 
 void FS_ReleaseArchiveName(FSArchive *a0) {
     s32 v1;
@@ -256,11 +257,11 @@ void FS_ReleaseArchiveName(FSArchive *a0) {
     a0->mPrev = 0;
     a0->mNext = 0;
     a0->mFlag &= ~1;
-    if (arc_list.mNext.h.mArc == a0) {
-        arc_list.mNext.h.mArc = arc_list.mName;
-        arc_list.mNext.h.mPos = 0;
-        arc_list.mNext.h.mIndex = 0;
-        arc_list.mNext.h.mOwnId = 0;
+    if (current_dir_pos.h.mArc == a0) {
+        current_dir_pos.h.mArc = arc_list;
+        current_dir_pos.h.mPos = 0;
+        current_dir_pos.h.mIndex = 0;
+        current_dir_pos.h.mOwnId = 0;
     }
     OS_RestoreInterrupts(v1);
 }
@@ -418,7 +419,6 @@ u32 FS_ResumeArchive(FSArchive *archive) {
 BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
 BOOL FS_WaitAsync(FSFile *file);
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
-extern FileCommandData current_dir_pos;
 
 void FSi_InitRom(u32 dmaNo);
 void FSi_ExecuteAsyncCommand(FSFile *file);

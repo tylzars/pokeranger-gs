@@ -8,11 +8,6 @@
 
 #define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
 
-typedef struct UnkStruct_020c84e8 {
-    /* 00 */ FSArchive *mName;
-    /* 04 */ FileCommandData mNext;
-} UnkStruct_020c84e8;
-
 #define FS_ARCHIVE_REGISTERED 0x001
 
 #define FS_ARCHIVE_STOPPED 0x008
@@ -49,6 +44,9 @@ BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
 void FS_InitArchive(FSArchive *archive);
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);
+
+extern FSArchive *arc_list;
+extern FileCommandData current_dir_pos;
 
 #ifdef __cplusplus
 }

@@ -2328,6 +2328,7 @@ libs/NitroSDK/fs/src/archive_register_load_and_command_queue.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207c77c.c:
     .text       start:0x0207c77c end:0x0207d240
+    .bss        start:0x020c84e8 end:0x020c84f8
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d240.c:
