@@ -52,7 +52,7 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
     UnkStruct_020b617c *v2;
     Unk0205f25c *v3;
 
-    func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_14);
+    func_ov002_020f6224(&mUnk_14);
     mUnk_0c = 0;
     mUnk_04 = 0;
     a1->mUnk_1f64 = 0xbacf;
@@ -142,13 +142,13 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 1;
             break;
         case 1:
-            if (func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_14, (u8 *) &a->mUnk_1ea4, mUnk_5c, 3, 5, 0, 0,
+            if (func_ov002_020f6258(&mUnk_14, &a->mUnk_1ea4, mUnk_5c, 3, 5, 0, 0,
                                     0, 0, 0, 0) != 0) {
                 mUnk_04 = 2;
             }
             break;
         case 2:
-            if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &mUnk_14) == 0) {
+            if (func_ov002_020f62f8(&mUnk_14) == 0) {
                 return;
             }
             mUnk_0c = mUnk_14.mUnk_24;

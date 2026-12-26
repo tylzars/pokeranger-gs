@@ -866,7 +866,13 @@ struct UnkStruct_020f6224 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ CBinaryFile mUnk_0c;
     /* 24 */ struct Unk02010668 *mUnk_24;
-    /* 28 */ u8 pad_28[0x1c];
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ class CActorDataManage *mUnk_40;
 };
 
 struct CFieldActorManage : public CActorManage {
