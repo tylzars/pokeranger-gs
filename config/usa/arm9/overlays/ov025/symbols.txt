@@ -166,7 +166,7 @@ data_ov025_020d2a84 kind:data(any) addr:0x020d2a84
 @3992 kind:data(any) addr:0x020d2adc local
 @3993 kind:data(any) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
-@2859 kind:bss addr:0x020d2b04 local
+@4869 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss addr:0x020d2ef0
 @4048 kind:bss addr:0x020d2f10 local
