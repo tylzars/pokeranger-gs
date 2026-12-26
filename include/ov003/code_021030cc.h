@@ -42,6 +42,8 @@ public:
     s32 func_ov003_021127bc(s32 a1);
     void func_ov003_021113a4();
     void func_ov003_0210a74c(struct UnkS32x2 *a1, UnkS32x2 *a2);
+    Vec3 func_ov003_021031a8_pos(s32 a1, s32 a2, s32 a3);
+    void func_ov003_021031a8_setPos(Vec3 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ struct Unkov003_02122cd8 *mUnk_1d8;

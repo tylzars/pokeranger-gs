@@ -97,6 +97,7 @@ struct Unkov003_020e92ac : public Unkov003_020e9740 {
     void func_ov003_020e98b8(s32 a1, s32 a2);
     void func_ov003_020e9924();
     s32 func_ov003_020e93ac(s32 a1);
+    void func_ov003_020e9580_set(s32 i);
 
     /* c38 */ CCapturePokeAssist *mUnk_c38[7];
     /* c54 */ CCapturePokeAssist *mUnk_c54;

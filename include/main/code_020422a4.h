@@ -73,6 +73,7 @@ struct Unk020422a4G {
 };
 
 struct Unk020422a4H {
+    void func_02044408_pack();
     /* 00 */ s16 mUnk_00[8];
     /* 10 */ u8 mUnk_10[8];
     /* 18 */ s16 mUnk_18;

@@ -178,22 +178,22 @@ CCapturePokeAssistMaelstrom *Unkov003_020e92ac::func_ov003_020e94d4(s32 a1, s32 
     return v1;
 }
 
-static inline void func_ov003_020e9580_set(Unkov003_020e92ac *a0, s32 i) {
-    if (a0->mUnk_c54) {
-        a0->mUnk_c54->func_v6();
-        if (a0->mUnk_c54 != a0->mUnk_c1c[i]) {
-            a0->mUnk_c54->func_v3();
-            a0->mUnk_c54 = a0->mUnk_c1c[i];
-            a0->mUnk_c54->func_v2();
+inline void Unkov003_020e92ac::func_ov003_020e9580_set(s32 i) {
+    if (mUnk_c54) {
+        mUnk_c54->func_v6();
+        if (mUnk_c54 != mUnk_c1c[i]) {
+            mUnk_c54->func_v3();
+            mUnk_c54 = mUnk_c1c[i];
+            mUnk_c54->func_v2();
         }
     } else {
-        a0->mUnk_c54 = a0->mUnk_c1c[i];
-        a0->mUnk_c54->func_v2();
+        mUnk_c54 = mUnk_c1c[i];
+        mUnk_c54->func_v2();
     }
 }
 
 s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
-    func_ov003_020e9580_set(this, a1);
+    func_ov003_020e9580_set(a1);
     mUnk_c54->func_v5();
     CCapturePlayer *o = mUnk_c68;
     struct Unkov003_020e9580D *d = mUnk_c54->mUnk_54;

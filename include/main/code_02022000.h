@@ -75,6 +75,7 @@ public:
     void func_02021814();
     void func_02021850();
     void func_02021840();
+    void func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 00 */ struct Unk02005fc4Z *mUnk_00;
     /* 04 */ s32 mUnk_04;

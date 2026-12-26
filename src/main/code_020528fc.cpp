@@ -1254,11 +1254,12 @@ void CPokemonSkill::func_02054d8c(s32 a1) {
 }
 
 #pragma opt_propagation off
-static inline void func_02054e98_move(CPokemonSkill *o, s32 a, u16 b) {
-    o->mUnk_42 = 1;
-    o->mUnk_24 = a;
-    o->mUnk_28h = b;
-    o->mUnk_40 = 0;
+
+inline void CPokemonSkill::func_02054e98_move(s32 a, u16 b) {
+    mUnk_42 = 1;
+    mUnk_24 = a;
+    mUnk_28h = b;
+    mUnk_40 = 0;
 }
 void CPokemonSkill::func_02054e98(s32 a1) {
     UnkStruct_0209c49cRow angles = data_0209c49c.mUnk_00[3];
@@ -1268,7 +1269,7 @@ void CPokemonSkill::func_02054e98(s32 a1) {
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
     actor->func_02010968(dir);
-    func_02054e98_move(this, mUnk_180->mUnk_00, angle);
+    func_02054e98_move(mUnk_180->mUnk_00, angle);
     func_02055f40(&pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     func_02054830(actor);
@@ -1657,14 +1658,14 @@ void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6
     func_02054710(actor, 0);
 }
 
-static inline void func_02055bec_move(CPokemonSkill *o, s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
-    o->mUnk_42 = 0xa;
-    o->mUnk_24 = a;
-    o->mUnk_28 = b;
-    o->mUnk_2c = c;
-    o->mUnk_30h[0] = d;
-    o->mUnk_30h[1] = e;
-    o->mUnk_40 = f;
+inline void CPokemonSkill::func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
+    mUnk_42 = 0xa;
+    mUnk_24 = a;
+    mUnk_28 = b;
+    mUnk_2c = c;
+    mUnk_30h[0] = d;
+    mUnk_30h[1] = e;
+    mUnk_40 = f;
 }
 void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
     UnkStruct_02053858 *actor = &mUnk_198[mUnk_190];
@@ -1674,7 +1675,7 @@ void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     u16 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    func_02055bec_move(this, mUnk_180->mUnk_00, a2, a3, angle, a4, mUnk_180->mUnk_18 == 3);
+    func_02055bec_move(mUnk_180->mUnk_00, a2, a3, angle, a4, mUnk_180->mUnk_18 == 3);
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
     actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);

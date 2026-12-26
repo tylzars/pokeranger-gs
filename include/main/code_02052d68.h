@@ -132,6 +132,8 @@ public:
     s32 func_020560d4(Unk020031ac *a1);
     s32 func_02055f40(Unk020031ac *a1);
     void func_02054710(void *a1, void *a2);
+    void func_02054e98_move(s32 a, u16 b);
+    void func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

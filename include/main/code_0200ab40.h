@@ -30,6 +30,7 @@ struct CG2DCell {
     s32 func_0200b95c(s32 a1, struct Unk0200b91c *a2, void *a3);
     void func_0200b29c();
     void func_0200b2c0();
+    void func_0201af9c_draw(s32 x, s32 y, struct Unk0200b91c *anim);
 
     /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
     /* 04 */ s32 mUnk_04;

@@ -59,6 +59,7 @@ public:
     void func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_ov002_020ee218(s32 a1);
     void func_ov002_020f1a90(CFieldContext *a1);
+    s32 func_ov002_020f162c_in(Unk020031ac *p);
 
     /* 7f4 */ struct UnkS32x4 mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;

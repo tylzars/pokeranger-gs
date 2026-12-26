@@ -1013,16 +1013,16 @@ s32 UnkStruct_020422a4::func_020443e8(s32 a1) {
     return v1;
 }
 
-static inline void func_02044408_pack(struct Unk020422a4H *a0) {
+inline void Unk020422a4H::func_02044408_pack() {
     s16 i = 0;
 
     do {
-        if (a0->mUnk_00[i] < 0) {
+        if (mUnk_00[i] < 0) {
             s16 j;
             for (j = i + 1; j < 8; j++) {
-                if (a0->mUnk_00[j] >= 0) {
-                    a0->mUnk_00[i] = a0->mUnk_00[j];
-                    a0->mUnk_00[j] = -1;
+                if (mUnk_00[j] >= 0) {
+                    mUnk_00[i] = mUnk_00[j];
+                    mUnk_00[j] = -1;
                     i++;
                     break;
                 }
@@ -1034,7 +1034,7 @@ static inline void func_02044408_pack(struct Unk020422a4H *a0) {
             i++;
         }
     } while (i < 8);
-    a0->mUnk_18 = i;
+    mUnk_18 = i;
 }
 
 s32 UnkStruct_020422a4::func_02044408(s32 a1, struct Unk020422a4H *a2, s32 a3) {
@@ -1054,8 +1054,8 @@ s32 UnkStruct_020422a4::func_02044408(s32 a1, struct Unk020422a4H *a2, s32 a3) {
             }
         }
     }
-    func_02044408_pack(v1);
-    func_02044408_pack(v2);
+    v1->func_02044408_pack();
+    v2->func_02044408_pack();
     return 1;
 }
 

@@ -74,20 +74,20 @@ void CMenuExtObj::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-static inline void func_0201af9c_draw(struct CG2DCell *cell, s32 x, s32 y, struct Unk0200b91c *anim) {
+inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct Unk0200b91c *anim) {
     struct UnkS32x2 pos;
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
-    cell->func_0200b95c(GX_GetOBJVRamModeChar(), anim, &pos);
+    func_0200b95c(GX_GetOBJVRamModeChar(), anim, &pos);
 }
 
 void CMenuExtObj::func_v4() {
     if (mUnk_04 == 0) {
         return;
     }
-    func_0201af9c_draw(&mUnk_34, mUnk_14 * 0x1000, mUnk_18 * 0x1000,
-                       mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1]);
+    mUnk_34.func_0201af9c_draw(mUnk_14 * 0x1000, mUnk_18 * 0x1000,
+                               mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1]);
 }
 
 void CMenuExtObj::func_v8(s32 a1, s32 a2) {}

@@ -267,6 +267,7 @@ public:
     void func_ov002_02100c50();
     s32 func_ov002_02101068();
     void func_ov002_021012a4(s32 a1);
+    void func_ov002_0210026c_set(s32 a1, s32 a2);
 
     void set_848_inline(s32 a0) {
         mUnk_848 = a0;

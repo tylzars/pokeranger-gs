@@ -151,10 +151,11 @@ static inline s32 abs0210026c(s32 a) {
 static inline s32 mul0210026c(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
-static inline void func_ov002_0210026c_set(CFieldPlayer *a0, s32 a1, s32 a2) {
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = a1;
-    a0->mUnk_b0.mUnk_18 = a2;
+
+inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
+    mUnk_b0.mUnk_00 = 1;
+    mUnk_b0.mUnk_14 = a1;
+    mUnk_b0.mUnk_18 = a2;
 }
 
 void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {
@@ -226,7 +227,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
             func_02010968(v5);
         }
         Unk020031ac *pos = func_v11();
-        func_ov002_0210026c_set(this, pos->mUnk_00, pos->mUnk_04);
+        func_ov002_0210026c_set(pos->mUnk_00, pos->mUnk_04);
         return;
     }
     if (mUnk_7f4 != 3) {
@@ -234,7 +235,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
             func_02010968(v5);
         }
     }
-    func_ov002_0210026c_set(this, target.mUnk_00, target.mUnk_04);
+    func_ov002_0210026c_set(target.mUnk_00, target.mUnk_04);
 }
 
 s32 CFieldPlayer::func_ov002_021005e0() {

@@ -98,6 +98,7 @@ public:
     s32 func_ov003_020e5ff8(struct UnkS32x2 *a1);
     s32 func_ov003_020e605c();
     s32 func_ov003_020e6070(struct UnkS32x2 *a1);
+    u32 func_ov003_020e5580_wrap();
 
     /* 3c */ u8 pad_3c[0x4];
     /* 40 */ s32 mUnk_40;
