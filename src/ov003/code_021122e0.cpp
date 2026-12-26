@@ -69,7 +69,7 @@ void CSkyShotObject::func_ov003_02112390() {
     mUnk_1dc.x = sp8.x;
     mUnk_1dc.y = sp8.y;
     mUnk_1dc.z = sp8.z;
-    mUnk_22c = mUnk_1d8->func_ov003_02100968((struct Unk0207178c *) &mUnk_1dc);
+    mUnk_22c = mUnk_1d8->func_ov003_02100968(&mUnk_1dc);
     s32 v3 = (s32) (0xa646e000 / (s64) mUnk_22c);
     if (mUnk_278.z > 0 && sp14.z < 0) {
         s32 v5 = mUnk_264.z;
@@ -86,11 +86,11 @@ void CSkyShotObject::func_ov003_02112390() {
     }
     mUnk_148.mUnk_18 = v3;
     mUnk_148.mUnk_1c = v3;
-    s32 v8 = mUnk_1d8->func_ov003_02100998((struct Unk0207178c *) &sp14);
+    s32 v8 = mUnk_1d8->func_ov003_02100998(&sp14);
     mUnk_130 = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    mUnk_1d8->func_ov003_021007a8((struct Unk0207178c *) &sp14, (s32 *) &sp4,
+    mUnk_1d8->func_ov003_021007a8(&sp14, (s32 *) &sp4,
                         (s32 *) &sp0);
     func_v9(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
@@ -152,7 +152,7 @@ void CSkyShotObject::func_ov003_021125ec() {
     if (v2 >= 0x5000) {
         return;
     }
-    mUnk_1d8->func_ov003_021007a8((struct Unk0207178c *) &spc, (s32 *) &sp8,
+    mUnk_1d8->func_ov003_021007a8(&spc, (s32 *) &sp8,
                         (s32 *) &sp4);
     func_v9(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mUnk_e48 & 0x80) == 0) {

@@ -19,7 +19,6 @@
 
 class IDrawableListener;
 struct Unk01ff8050B;
-struct Unk0207178c;
 class CDemoScene;
 struct Unkov002_02126138;
 class CDemoColorFilter;
@@ -182,7 +181,8 @@ struct Unkov028_020d2e74 {
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;
     /* 024 */ u8 mUnk_24[0xc];
-    /* 030 */ struct Unk0207178c mUnk_30;
+    /* 030 */ struct Vec3 mUnk_30;
+    /* 03c */ struct Vec3 mUnk_3c;
     /* 048 */ struct Vec3 mUnk_48;
     /* 054 */ s32 mUnk_54;
     /* 058 */ s32 mUnk_58;
@@ -191,7 +191,7 @@ struct Unkov028_020d2e74 {
     /* 064 */ u8 mUnk_64[0x40];
     /* 0a4 */ struct UnkS32x12 mUnk_a4;
     /* 0d4 */ u8 mUnk_d4[0x30];
-    /* 104 */ struct Unk0207178c *mUnk_104;
+    /* 104 */ struct Vec3 *mUnk_104;
     /* 108 */ u8 mUnk_108[0xc];
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;

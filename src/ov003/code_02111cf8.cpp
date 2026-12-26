@@ -168,7 +168,7 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
                 v5->mUnk_1d4 = 2;
                 v5->func_v6();
                 data_ov003_02122cd8[2].func_ov003_021008d8((UnkS32x6 *) &a1,
-                                    a3, (Unk0207178c *) &sp4c);
+                                    a3, &sp4c);
                 v5->mUnk_22c = a3;
                 s32 v8 = 0x60000 - a2.mUnk_04;
                 s32 v9 = a2.mUnk_00 - 0x80000;

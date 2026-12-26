@@ -95,12 +95,12 @@
 CSkyContext *data_ov003_02123148;
 CSkyContext data_ov003_02123158;
 
-void Unkov003_02122cd8::func_ov003_0210046c(s32 a1, Unk0207178c *a2) {
+void Unkov003_02122cd8::func_ov003_0210046c(s32 a1, Vec3 *a2) {
     mUnk_00 = mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mUnk_64);
-    mUnk_30.mUnk_00.x = 0;
-    mUnk_30.mUnk_00.y = 0;
-    mUnk_30.mUnk_00.z = 0;
+    mUnk_30.x = 0;
+    mUnk_30.y = 0;
+    mUnk_30.z = 0;
     if (a2) {
         mUnk_104 = a2;
     } else {
@@ -164,7 +164,7 @@ static inline s16 func_021005cc_cos(u16 angle) {
 }
 
 void Unkov003_02122cd8::func_ov003_021005cc() {
-    Vec3 center = *(Vec3 *) mUnk_104;
+    Vec3 center = *mUnk_104;
     u16 yaw = mUnk_58.x;
     u16 turn = mUnk_58.y;
     u16 roll = mUnk_58.z;
@@ -178,17 +178,17 @@ void Unkov003_02122cd8::func_ov003_021005cc() {
     s32 cosTurn = func_021005cc_cos(turn);
     s32 cosRoll = func_021005cc_cos(roll);
     mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosTurn);
-    mUnk_30.mUnk_0c.x = FX_Mul(sinRoll, cosTurn);
-    mUnk_30.mUnk_0c.y = cosRoll;
-    mUnk_30.mUnk_0c.z = -FX_Mul(sinRoll, sinTurn);
-    func_0207182c((Unk0207182cZ *) &mUnk_24, (void *) &mUnk_30.mUnk_0c, (Unk0207182cY *) mUnk_104,
+    mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
+    mUnk_3c.y = cosRoll;
+    mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
+    func_0207182c((Unk0207182cZ *) &mUnk_24, (void *) &mUnk_3c, (Unk0207182cY *) mUnk_104,
                   (Unk0207182cX *) &mUnk_a4);
     func_0207112c(&mUnk_a4, &mUnk_d4);
-    VEC_Subtract((const Vec3 *) mUnk_104, (const Vec3 *) &mUnk_24, &mUnk_48);
+    VEC_Subtract(mUnk_104, (const Vec3 *) &mUnk_24, &mUnk_48);
     VEC_Normalize(&mUnk_48, &mUnk_108);
 }
 
-s32 Unkov003_02122cd8::func_ov003_021007a8(Unk0207178c *a1, s32 *a2, s32 *a3) {
+s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -246,7 +246,7 @@ s32 Unkov003_02122cd8::func_ov003_021007a8(Unk0207178c *a1, s32 *a2, s32 *a3) {
     return 1;
 }
 
-void Unkov003_02122cd8::func_ov003_021008d8(UnkS32x6 *a1, s32 a2, Unk0207178c *a3) {
+void Unkov003_02122cd8::func_ov003_021008d8(UnkS32x6 *a1, s32 a2, Vec3 *a3) {
     struct Vec3 b24;
     struct Vec3 b12;
     struct Vec3 b0;
@@ -256,22 +256,22 @@ void Unkov003_02122cd8::func_ov003_021008d8(UnkS32x6 *a1, s32 a2, Unk0207178c *a
     b24.z = 0xfff59b92;
     MTX_MultVec43(&b24, &mUnk_d4, &b12);
     VEC_Subtract(&b12, &mUnk_24, &b0);
-    VEC_MultAdd((s32) ((((s64) a2 << 0xc) / 0xa646e)), &b0, &mUnk_24, &a3->mUnk_00);
+    VEC_MultAdd((s32) ((((s64) a2 << 0xc) / 0xa646e)), &b0, &mUnk_24, a3);
 }
 
-s32 Unkov003_02122cd8::func_ov003_02100968(Unk0207178c *a1) {
+s32 Unkov003_02122cd8::func_ov003_02100968(Vec3 *a1) {
     struct Vec3 b0;
 
-    VEC_Subtract(&a1->mUnk_00, &mUnk_24, &b0);
+    VEC_Subtract(a1, &mUnk_24, &b0);
     return VEC_DotProduct(&mUnk_108, &b0);
 }
 
-s32 Unkov003_02122cd8::func_ov003_02100998(Unk0207178c *a1) {
+s32 Unkov003_02122cd8::func_ov003_02100998(Vec3 *a1) {
     struct UnkS32x2 b8;
     struct UnkS32x2 b0;
 
-    b8.mUnk_00 = a1->mUnk_00.x - mUnk_104->mUnk_00.x;
-    b8.mUnk_04 = a1->mUnk_00.z - mUnk_104->mUnk_00.z;
+    b8.mUnk_00 = a1->x - mUnk_104->x;
+    b8.mUnk_04 = a1->z - mUnk_104->z;
     b0.mUnk_00 = mUnk_108.x;
     b0.mUnk_04 = mUnk_108.z;
     return func_0200316c(&b0, &b8);

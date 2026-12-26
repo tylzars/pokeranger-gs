@@ -9,7 +9,6 @@ class CSkyShadow;
 class CSkyActor;
 
 struct Unk01ff8050B;
-struct Unk0207178c;
 class CSkyEnemyObject;
 struct Unkov003_0210a16c_2;
 struct Unkov003_0210a704;

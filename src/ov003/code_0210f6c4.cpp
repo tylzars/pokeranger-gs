@@ -142,7 +142,7 @@ void *func_ov003_0210f810(Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
         v1->mUnk_740.y = sp10.mUnk_00.mUnk_04;
         v1->mUnk_740.z = sp10.mUnk_00.mUnk_08;
         func_ov003_0210f810_inline_b(v1, sp10);
-        v1->mUnk_22c = v1->mUnk_1d8->func_ov003_02100968((Unk0207178c *) &sp10);
+        v1->mUnk_22c = v1->mUnk_1d8->func_ov003_02100968((Vec3 *) &sp10);
         switch (a6) {
             case 0:
                 v1->mUnk_1e8 = v1->mUnk_1e8 | 1;

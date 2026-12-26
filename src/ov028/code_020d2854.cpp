@@ -285,12 +285,12 @@ void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void func_ov028_020d2e74(Unkov028_020d2e74 *a0, s32 a1, Unk0207178c *a2) {
+void func_ov028_020d2e74(Unkov028_020d2e74 *a0, s32 a1, Vec3 *a2) {
     a0->mUnk_00 = a0->mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, (MtxFx44 *) a0->mUnk_64);
-    a0->mUnk_30.mUnk_00.x = 0;
-    a0->mUnk_30.mUnk_00.y = 0;
-    a0->mUnk_30.mUnk_00.z = 0;
+    a0->mUnk_30.x = 0;
+    a0->mUnk_30.y = 0;
+    a0->mUnk_30.z = 0;
     if (a2) {
         a0->mUnk_104 = a2;
     } else {

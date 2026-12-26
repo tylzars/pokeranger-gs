@@ -689,7 +689,7 @@ s32 func_ov003_02103c38(struct UnkS32x7 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov003_0210227c(v1);
     if (v4) {
-        v4->mUnk_1d8->func_ov003_021008d8((UnkS32x6 *) &sp0, v3, (Unk0207178c *) &sp14);
+        v4->mUnk_1d8->func_ov003_021008d8((UnkS32x6 *) &sp0, v3, &sp14);
         func_ov003_021031a8_setPos(v4, sp14);
     }
     return 0;

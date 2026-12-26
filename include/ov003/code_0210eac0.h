@@ -25,7 +25,6 @@ struct Unk01ff8050B;
 struct Unk02010668;
 struct Unk0201071cF;
 struct Unk02012dd0Z;
-struct Unk0207178c;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
 struct Unkov003_0210f5f0;
@@ -53,7 +52,7 @@ public:
     virtual void func_v3();
     void func_ov003_0210f230();
     void func_ov003_0210f248();
-    s32 func_ov003_0210f5c8(struct Unk0207178c *a1);
+    s32 func_ov003_0210f5c8(struct Vec3 *a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;

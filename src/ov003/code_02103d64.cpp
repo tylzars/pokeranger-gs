@@ -112,14 +112,14 @@ s32 func_ov003_02103ed0(UnkS32x7 *a0, s32 a1) {
 
 s32 func_ov003_02103f30(UnkS32x7 *a0, s32 a1) {
     CSkyEnemyObject *v1;
-    struct Unk0207178c *v2;
+    Vec3 *v2;
 
     v1 = func_ov003_0210227c(a0->mUnk_00);
     if (!v1) {
         return 0;
     }
     v2 = data_ov003_02122cd8[0].mUnk_104;
-    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - v2->mUnk_00.x), -(v1->mUnk_1dc.z - v2->mUnk_00.z)) -
+    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - v2->x), -(v1->mUnk_1dc.z - v2->z)) -
                   data_ov003_02122cd8[0].mUnk_58.y) *
                0x168 >>
            0x10;
