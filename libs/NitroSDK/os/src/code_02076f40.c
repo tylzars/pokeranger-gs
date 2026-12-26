@@ -539,17 +539,10 @@ void OS_YieldThread(void) {
     OS_RestoreInterrupts(savedInterrupts);
 }
 
-struct Unk020778d4 {
-    /* 00 */ u8 pad_00[0x90];
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ u8 pad_94[0x4];
-    /* 98 */ s32 mUnk_98;
-};
-
-void func_020778d4(struct Unk020778d4 *a0, s32 a1) {
-    a0->mUnk_98 = a1;
-    if (a1 != 0) {
-        *(s32 *) (a0->mUnk_90 + a1) = 0x597dfbd9;
+void func_020778d4(OSThread *thread, s32 offset) {
+    thread->mStackWarningOffset = offset;
+    if (offset != 0) {
+        *(s32 *) ((u8 *) thread->mStackBottom + offset) = 0x597dfbd9;
     }
 }
 

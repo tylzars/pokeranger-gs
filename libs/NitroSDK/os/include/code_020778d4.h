@@ -1,14 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "code_02068e10.h"
 
-struct Unk020778d4;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void func_020778d4(struct Unk020778d4 *a0, s32 a1);
+void func_020778d4(OSThread *thread, s32 offset);
 
 #ifdef __cplusplus
 }

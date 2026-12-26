@@ -573,7 +573,7 @@ s32 CBinaryFileLoadManage::func_02002e10() {
     if (mUnk_668 != mUnk_66a && OS_IsThreadTerminated(&mUnk_666c) != 0) {
         OS_CreateThread(&mUnk_666c, (void (*)(void *)) func_02001efc, (void *) this, mUnk_672c + 0x2000, 0x2000,
                         0x18);
-        func_020778d4((struct Unk020778d4 *) &mUnk_666c, 0x100);
+        func_020778d4(&mUnk_666c, 0x100);
         OS_WakeupThreadDirect(&mUnk_666c);
     }
     return OS_IsThreadTerminated(&mUnk_666c);

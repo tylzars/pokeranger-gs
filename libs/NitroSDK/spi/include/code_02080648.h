@@ -14,18 +14,11 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);
 
 #include "types.h"
 
-struct Unk02080694B;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk02080694B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk02080694B *mUnk_08;
-};
-
-void PMi_DeleteList(struct Unk02080694B **a0, struct Unk02080694B *a1);
+void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);
 
 #ifdef __cplusplus
 }

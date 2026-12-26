@@ -24,31 +24,31 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     last->mNext = info;
 }
 
-void PMi_DeleteList(struct Unk02080694B **a0, struct Unk02080694B *a1) {
+void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     s32 v1;
-    struct Unk02080694B *v2;
-    struct Unk02080694B *v3;
-    struct Unk02080694B *v4;
+    PMSleepCallbackInfo *v2;
+    PMSleepCallbackInfo *v3;
+    PMSleepCallbackInfo *v4;
 
-    if (!a0) {
+    if (!listp) {
         return;
     }
     v1 = OS_DisableInterrupts();
-    v2 = *a0;
+    v2 = *listp;
     v3 = v2;
     if (v2) {
         while (v2) {
-            if (v2 == a1) {
-                v4 = v2->mUnk_08;
+            if (v2 == info) {
+                v4 = v2->mNext;
                 if (v2 == v3) {
-                    *a0 = v4;
+                    *listp = v4;
                 } else {
-                    v3->mUnk_08 = v4;
+                    v3->mNext = v4;
                 }
                 break;
             }
             v3 = v2;
-            v2 = v2->mUnk_08;
+            v2 = v2->mNext;
         }
     }
     OS_RestoreInterrupts(v1);

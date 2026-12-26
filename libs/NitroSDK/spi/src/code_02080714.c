@@ -23,11 +23,11 @@ void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0) {
 }
 
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_DeleteList((struct Unk02080694B **) &gPowerCommand.preList, ((struct Unk02080694B *) a0));
+    PMi_DeleteList(&gPowerCommand.preList, a0);
 }
 
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_DeleteList((struct Unk02080694B **) &gPowerCommand.postList, ((struct Unk02080694B *) a0));
+    PMi_DeleteList(&gPowerCommand.postList, a0);
 }
 
 void func_02080774(void) {
