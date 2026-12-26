@@ -129,9 +129,9 @@ void UnkStruct_020601cc::func_02060e54() {
             ->func_02016750(1, 7, v1->func_0200918c(0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
     OS_SPrintf(b20, sScoreFormat, v2);
-    a0->mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
-    if (a0->mUnk_14 >= 0x1f4) {
-        (a0->mUnk_00)
+    mUnk_00->func_02016750(1, 7, b20, 0x1b, 0, 7, 0, 0);
+    if (mUnk_14 >= 0x1f4) {
+        (mUnk_00)
             ->func_02016750(1, 0xa, v1->func_0200918c(0x100003d, 0x1f1), 4, 1, 0xb, 0, 0);
         return;
     }
