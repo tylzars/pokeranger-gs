@@ -388,15 +388,12 @@ static inline BOOL func_ov002_0210b784_inline() {
     return (data_020b874c.mUnk_1058 & 2) != 0;
 }
 
-// non-matching: regs, order
 s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     CCommuPlayer *a0 = this;
     UnkStruct_020422a4 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v6;
-    s32 v7;
     s32 v8;
     CCommuContext *v9;
     CFieldState *v10;
@@ -416,13 +413,13 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     }
     v4 = a4;
     if (func_ov002_0210b784_inline()) {
-        v6 = v4 * 0x19;
-        v7 = v6 / 0xa;
-        v8 = v7 % 0xa;
+        v4 *= 25;
+        v4 /= 10;
+        v8 = v4 % 10;
         if (v8 > 0) {
-            v7 = v7 - v8 + 0xa;
+            v4 = v4 - v8 + 10;
         }
-        v4 -= v7 / 0xa;
+        v4 = a4 - v4 / 10;
         if (v4 < 1) {
             v4 = 1;
         }
