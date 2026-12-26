@@ -94,6 +94,14 @@
 #include "ov002/code_020da1d0.h"
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
+#include "ov003/code_021198c8.h"
+
+// non-matching: order
+
+class CCaptureCommandManage *data_ov003_0211e234;
+CCaptureContext data_ov003_0211e244;
+
+struct Unkov003_020e45d8 *data_ov003_0211e230;
 
 void *data_ov003_0211e658[1];
 
