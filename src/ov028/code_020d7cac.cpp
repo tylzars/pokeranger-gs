@@ -819,7 +819,9 @@ static inline s32 GetVisiblePlane_inline() {
 static inline void SetVisiblePlane_inline(s32 p) {
     (reg_GX_DISPCNT) = (u32) (((reg_GX_DISPCNT) & ~0x1f00) | (p << 8));
 }
-// non-matching: regs, order
+static inline void ChangeSubState_inline(struct Unkov028_020d9020B_2 *a0, const char *name) {
+    func_ov028_020d7910((s32) a0->mUnk_1e0, (s8 *) name);
+}
 void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9020B_2 *a1 = (Unkov028_020d9020B_2 *) param_1;
     CDemoColorFilter *v1;
@@ -836,8 +838,8 @@ void CDemoTitleState::func_v0(Unkov028_020d8fd8Z *param_1) {
     v1 = &a1->mUnk_120;
     v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
-    a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
-    func_ov028_020d7910((s32) a1->mUnk_1e0, (s8 *) "init");
+    a1->mUnk_1c8 |= 0x30;
+    ChangeSubState_inline(a1, "init");
     func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) "title_scene");
     mUnk_04 = 0;
 }
