@@ -5,6 +5,7 @@
 #include "code_02078944.h"
 #include "https_session_upkeep.h"
 
+u8 gRandomByteStateMixed;
 struct HttpsEntry gHttpsEntries[4];
 
 void ReuseHttpsEntryBySessionId(HttpsState *a0) {

@@ -5,8 +5,6 @@
 #include "code_022a0358.h"
 #include "tcp_ip_stack.h"
 
-SOCLSocket *SOCLiSocketListTrash;
-
 extern struct SOCLSocket *SOCLiUDPSendSocket;
 s32 SOCL_Close(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;

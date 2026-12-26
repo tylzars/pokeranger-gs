@@ -90,7 +90,7 @@ s32 func_ov004_02275d28(void) {
     switch (v2) {
         case 1:
             ((struct Unkov004_02275b58 *) v1)->mUnk_00 = 0;
-            v3 = func_ov004_0226f830(0);
+            v3 = func_ov004_0226f830();
             data_ov004_022ef470.mUnk_04->mUnk_10 = v3;
             return v3;
         case 2:
@@ -218,9 +218,9 @@ void func_ov004_02276018(void) {
     }
     if (v1->mUnk_04 == 1) {
         if (v1->mUnk_10 == 1) {
-            v2 = (s32) func_ov004_0226fb68();
+            func_ov004_0226fb68();
             do {
-                v2 = func_ov004_0226f830(v2) - 2;
+                v2 = func_ov004_0226f830() - 2;
             } while (v2 > 2);
             func_ov004_0226fb84();
         }
@@ -255,7 +255,7 @@ s32 func_ov004_022760a4(void) {
             return 0;
         }
         if (v3 == 5) {
-            v4 = func_ov004_0226f830(v3);
+            v4 = func_ov004_0226f830();
             if (v4 == 1) {
                 return 0;
             }

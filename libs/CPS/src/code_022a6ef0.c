@@ -7,8 +7,6 @@
 #include "code_022a8ee4.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-u8 gRandomByteStateMixed;
-
 u8 gRandomByteState[SHA1_DIGEST_SIZE];
 u8 *CPSi_TcpReadRaw(u32 *length, CPSSoc *socket);
 void ParseOfferMessageWithThreeByteValues(struct HttpsState *a0, u8 *a1);

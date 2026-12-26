@@ -194,7 +194,7 @@ libs/DWC/src/code_0226efc4.c:
 libs/DWC/src/code_0226f034.c:
     .text       start:0x0226f034 end:0x0226fc78
     .rodata     start:0x022acc14 end:0x022acc18
-    .bss        start:0x022ef354 end:0x022ef358
+    .bss        start:0x022ef354 end:0x022ef364
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226fc78.c:
@@ -212,6 +212,7 @@ libs/DWC/src/code_02270ad4.c:
 libs/DWC/src/code_022710d0.c:
     .text       start:0x022710d0 end:0x02272470
     .data       start:0x022b0428 end:0x022b06b4
+    .bss        start:0x022ef384 end:0x022ef388
 
 // provisional: file name and boundaries
 src/ov004/code_02272470.c:
@@ -968,6 +969,7 @@ src/ov004/code_0229c698.cpp:
     .text       start:0x0229c698 end:0x0229d610
     .bss        start:0x022f2a5c end:0x022f2b5c
     .data       start:0x022b2f30 end:0x022b2ff0
+    .rodata     start:0x022b0020 end:0x022b0048
 
 // provisional: file name and boundaries
 src/ov004/code_0229d610.cpp:
@@ -1101,7 +1103,6 @@ libs/NitroWiFi/src/code_0229f740.c:
     complete
     complete
     .text       start:0x0229f740 end:0x0229f8c8
-    .bss        start:0x022f2c00 end:0x022f2c04
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f8c8.c:
@@ -1146,7 +1147,8 @@ libs/NitroWiFi/src/code_0229fca0.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229fcb8.c:
     .text       start:0x0229fcb8 end:0x0229fdc4
-    .data       start:0x022b2ff8 end:0x022b3028
+    .data       start:0x022b2ff8 end:0x022b3040
+    .bss        start:0x022f2bfc end:0x022f2c04
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229fdc4.c:
@@ -1205,7 +1207,7 @@ libs/CPS/src/tcp_ip_stack.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a5054.c:
     .text       start:0x022a5054 end:0x022a52dc
-    .bss        start:0x022f44c8 end:0x022f4638
+    .bss        start:0x022f44c0 end:0x022f4638
 
 // provisional: file name and boundaries
 libs/CPS/src/https_protocol.c:
@@ -1259,6 +1261,7 @@ libs/CPS/src/code_022a6e84.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a6ef0.c:
     .text       start:0x022a6ef0 end:0x022a746c
+    .bss        start:0x022f4638 end:0x022f464c
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a746c.c:
@@ -1438,6 +1441,7 @@ libs/NitroWiFi/src/code_022ac5a0.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac924.c:
     .text       start:0x022ac924 end:0x022acb30
+    .bss        start:0x022f467c end:0x022f4690
 
 // provisional: file name and boundaries
 src/ov004/code_0226c000.cpp:
@@ -1453,6 +1457,12 @@ src/ov004/code_02275bc0.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02276410.cpp:
-    .text       start:0x02276410 end:0x02276b58
-    .data       start:0x022b1784 end:0x022b17b8
+    .text       start:0x02276410 end:0x022765cc
+    .data       start:0x022b1784 end:0x022b1788
+    .bss        start:0x022ef478 end:0x022ef47c
+
+// provisional: file name and boundaries
+src/ov004/code_022765cc.cpp:
+    .text       start:0x022765cc end:0x02276b58
+    .data       start:0x022b1788 end:0x022b17b8
     .bss        start:0x022ef47c end:0x022ef480

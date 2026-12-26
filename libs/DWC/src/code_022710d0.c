@@ -53,7 +53,7 @@ void CPS_SocFlush(void);
 const u8 *CPS_SocRead(s32 *a0);
 s32 CPS_SocGetLength(void);
 u32 CPS_Resolve(const char *name);
-extern s32 gHttpIgnoreCa;
+s32 gHttpIgnoreCa;
 s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
 
 s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {

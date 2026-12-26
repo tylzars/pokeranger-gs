@@ -8,8 +8,8 @@ struct Unkov004_022ef358;
 extern "C" {
 #endif
 
-struct Unkov004_022ef358 *func_ov004_0226fb68(void);
-struct Unkov004_022ef358 *func_ov004_0226fb84(void);
+void func_ov004_0226fb68(void);
+void func_ov004_0226fb84(void);
 void DWC_Auth_SetCustomNas(char *nasAddress);
 char *func_ov004_0226fc88(void);
 

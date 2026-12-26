@@ -28,6 +28,7 @@ s32 SOC_Connect(SOCLSocket *socket, SOCSockAddrIn *sockAddr);
 extern "C" {
 #endif
 
+extern SOCLSocketParam gUdpSendSocketParam;
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 BOOL SOCL_SocketIsInTrash(SOCLSocket *node);
 
