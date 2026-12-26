@@ -358,11 +358,16 @@ src/ov002/code_020fe19c.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_020ffa8c.cpp:
-    .text       start:0x020ffa8c end:0x0210132c
+    .text       start:0x020ffa8c end:0x020ffe14
     .init       start:0x021203b0 end:0x02120408
     .ctor       start:0x02120828 end:0x0212082c
-    .data       start:0x02124354 end:0x021244c8
+    .data       start:0x02124354 end:0x021243dc
     .bss        start:0x02129920 end:0x02129940
+
+// provisional: file name and boundaries
+src/ov002/code_020ffe14.cpp:
+    .text       start:0x020ffe14 end:0x0210132c
+    .data       start:0x021243dc end:0x021244c8
 
 // provisional: file name and boundaries
 src/ov002/code_0210132c.cpp:

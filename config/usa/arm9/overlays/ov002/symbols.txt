@@ -2880,7 +2880,7 @@ data_ov002_021298fc kind:bss addr:0x021298fc
 data_ov002_02129914 kind:bss addr:0x02129914
 data_ov002_02129918 kind:bss addr:0x02129918
 data_ov002_0212991c kind:bss addr:0x0212991c
-@6104 kind:bss addr:0x02129920 local
+@5703 kind:bss addr:0x02129920 local
 data_ov002_0212992c kind:bss addr:0x0212992c
 data_ov002_02129940 kind:bss addr:0x02129940
 @6919 kind:bss addr:0x02129948 local
