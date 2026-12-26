@@ -385,8 +385,8 @@ CCapturePlayer **func_ov003_020e4820(CCapturePlayer **a0) {
     return a0;
 }
 
-void func_ov003_020e4824(Unkov003_020e4824C **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
-    struct Unkov003_020e4824C *v1;
+void func_ov003_020e4824(CCapturePlayer **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
+    CCapturePlayer *v1;
     s32 v2;
 
     v1 = a0[a1];
@@ -398,7 +398,7 @@ void func_ov003_020e4824(Unkov003_020e4824C **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_ov003_020d43e4(&v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
+    func_ov003_020d43e4((Unk020031ac *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
 }
 
 Unkov003_020e45d8 data_ov003_0211e558;

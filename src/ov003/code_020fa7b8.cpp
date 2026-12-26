@@ -108,7 +108,7 @@ void CCaptureNormalState::func_v1(CCaptureContext *a1, s32 a2) {
 
 s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, s32 *a4) {
     CCapturePokemonManage *v1 = data_ov003_0211e22c;
-    struct Unkov003_020e45d8 **v2 = (struct Unkov003_020e45d8 **) data_ov003_0211e230;
+    struct Unkov003_020e45d8 *v2 = data_ov003_0211e230;
     Unk02012f04_2 v3;
 
     switch (mUnk_04) {
@@ -162,7 +162,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
         case 2:
             if (v1 != 0 && v1->func_ov003_020f3b38() == 0) {
-                ((Unkov003_020e45d8 *) v2)->func_ov003_020e4a34();
+                v2->func_ov003_020e4a34();
             }
             break;
     }

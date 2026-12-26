@@ -794,7 +794,7 @@ void CCaptureContext::func_ov003_020d3198(s32 a1) {
         b[0] = link->mUnk_04;
         b[1] = link->mUnk_06;
     }
-    func_ov003_020e4824((Unkov003_020e4824C **) manager, 0, (UnkU8x2 *) b, count);
+    func_ov003_020e4824((CCapturePlayer **) manager, 0, (UnkU8x2 *) b, count);
 }
 
 #pragma opt_propagation reset

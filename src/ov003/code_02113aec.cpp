@@ -120,8 +120,8 @@ void UnkStruct_02113da0::func_ov003_02113f38() {
     mUnk_1d4.func_ov003_02115e28(0x40000, -0x12000, 0);
 }
 
-void func_ov003_02113f74(s32 a0) {
-    ((UnkStruct_02113da0 *) a0)->mUnk_1d4.func_ov003_02115c50();
+void func_ov003_02113f74(UnkStruct_02113da0 *a0) {
+    a0->mUnk_1d4.func_ov003_02115c50();
 }
 
 void UnkStruct_02113da0::func_ov003_02113f84(CCaptureActorDataManage *a1) {
@@ -160,8 +160,8 @@ void UnkStruct_02113da0::func_ov003_02114090() {
     mUnk_1d4.func_v3();
 }
 
-void func_ov003_021140a8(s32 a0) {
-    ((UnkStruct_02113da0 *) a0)->mUnk_1d4.func_ov003_02115d3c();
+void func_ov003_021140a8(UnkStruct_02113da0 *a0) {
+    a0->mUnk_1d4.func_ov003_02115d3c();
 }
 
 static inline BOOL func_ov003_021140b8_inline(UnkStruct_02113da0 *a0) {

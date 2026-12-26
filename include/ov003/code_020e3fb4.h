@@ -7,13 +7,6 @@
 
 class CCapturePlayer;
 struct Unkov003_020e45d8;
-struct Unkov003_020e4824C;
-
-struct Unkov003_020e4824C {
-    /* 000 */ u8 pad_00[0x164];
-    /* 164 */ struct Unk020031ac mUnk_164;
-    /* 16c */ u8 mUnk_16c;
-};
 
 CCapturePlayer **func_ov003_020e4820(CCapturePlayer **a0);
-void func_ov003_020e4824(struct Unkov003_020e4824C **a0, s32 a1, struct UnkU8x2 *a2, s32 a3);
+void func_ov003_020e4824(struct CCapturePlayer **a0, s32 a1, struct UnkU8x2 *a2, s32 a3);

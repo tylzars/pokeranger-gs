@@ -86,7 +86,7 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unk020031ac *a2) {
+s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Unk020031ac *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -124,10 +124,10 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unk020031ac *a2) {
             v13 = 0;
             if (v7 == 1) {
                 if (mUnk_14 == 1) {
-                    ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(mUnk_20, mUnk_24);
+                    a1->mUnk_e60.func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
                     mUnk_2c.func_02065940(mUnk_50, 0x80);
-                    mUnk_2c.StartNamedFunction(((CScriptData *) (a1 + 0x1fd0))->func_02021700(), (void *) mUnk_254);
+                    mUnk_2c.StartNamedFunction(((CScriptData *) &a1->mUnk_1fd0)->func_02021700(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -183,7 +183,7 @@ void Unkov003_0211644c::func_ov003_021166b8(s32 a1, s32 a2, s32 a3) {
     mUnk_10 = 1;
     mUnk_18 = a1;
     mUnk_1c = a2;
-    v1 = (struct Unkov003_0210beb8 *) func_ov003_0210beb8((s32) &data_ov003_02126308, a2);
+    v1 = func_ov003_0210beb8((s32) &data_ov003_02126308, a2);
     mUnk_00 = v1->mUnk_02;
     mUnk_04 = v1->mUnk_04;
     mUnk_08 = v1->mUnk_06;

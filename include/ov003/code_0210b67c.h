@@ -45,6 +45,8 @@ public:
     /* 1ea */ s16 mUnk_1ea;
 };
 
+struct Unkov003_0210beb8;
+
 struct Unkov003_0210bec8 {
     ~Unkov003_0210bec8() {}
 
@@ -213,4 +215,4 @@ struct Unkov003_0210baec {
 
 void func_ov003_0210be70(u8 *a0);
 void func_ov003_0210bea8(s32 a0);
-void *func_ov003_0210beb8(s32 a0, s32 a1);
+struct Unkov003_0210beb8 *func_ov003_0210beb8(s32 a0, s32 a1);

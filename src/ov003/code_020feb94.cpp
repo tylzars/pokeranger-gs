@@ -257,7 +257,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
                     b[1] = 0xff;
                     c = 1;
                 }
-                func_ov003_020e4824((struct Unkov003_020e4824C **) data_ov003_0211e230, i, (struct UnkU8x2 *) b, c);
+                func_ov003_020e4824((CCapturePlayer **) data_ov003_0211e230, i, (struct UnkU8x2 *) b, c);
                 if (mUnk_208 != NULL) {
                     for (s32 j = 0; j < c * 2; j++) {
                         mUnk_208->mUnk_04[j] = b[j];
@@ -304,7 +304,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
                 if (d) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
-                    func_ov003_020e4824((struct Unkov003_020e4824C **) data_ov003_0211e230, i,
+                    func_ov003_020e4824((CCapturePlayer **) data_ov003_0211e230, i,
                                         (struct UnkU8x2 *) (p + 4), p[3]);
                 }
             }

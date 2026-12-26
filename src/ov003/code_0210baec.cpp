@@ -220,8 +220,8 @@ void func_ov003_0210bea8(s32 a0) {
     ((CBinaryFile *) (a0 + 4))->func_02002150();
 }
 
-void *func_ov003_0210beb8(s32 a0, s32 a1) {
-    return ((CCsv2BinData *) (a0 + 4))->func_02022754(a1);
+struct Unkov003_0210beb8 *func_ov003_0210beb8(s32 a0, s32 a1) {
+    return (struct Unkov003_0210beb8 *) ((CCsv2BinData *) (a0 + 4))->func_02022754(a1);
 }
 
 typedef s32 (*FN)(...);

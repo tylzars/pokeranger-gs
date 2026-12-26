@@ -347,13 +347,6 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
     a0->func_ov003_020d6c44();
 }
 
-struct Unkov003_0211ad9c_m {
-    /* 00 */ s32 mUnk_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-};
-
 void CCaptureUpperNormalScreen::func_ov003_020d6a84() {
     s32 v1;
     s32 v3;
@@ -362,10 +355,10 @@ void CCaptureUpperNormalScreen::func_ov003_020d6a84() {
     mUnk_08.func_02016704(1, 0x33, v1++, 0x1000115, -1, -1);
     mUnk_08.func_02016750(1, 0x33, data_020aa770.func_0200918c(0x10000ea, 1), 0x28, 1, 3, 1, 0);
     mUnk_08.func_02016dfc(1, 0, 1);
-    struct Unkov003_0211ad9c_m *v2 = ((Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
+    struct Unkov003_0211ad9c *v2 = data_ov003_0211ad9c;
     v3 = 0;
     for (; v3 < 4; v3++) {
-        mUnk_08.func_02016704(1, v2->mUnk_18, v1, 0x1000115, -1, -1);
+        mUnk_08.func_02016704(1, v2->mUnk_0c[3], v1, 0x1000115, -1, -1);
         v1++;
         v2++;
     }
@@ -379,13 +372,13 @@ void CCaptureUpperNormalScreen::func_ov003_020d6b74() {
     }
     class UnkStruct_020aa770 *v4 = &data_020aa770;
     s32 v2;
-    struct Unkov003_0211ad9c_m *v1 = ((Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
+    struct Unkov003_0211ad9c *v1 = data_ov003_0211ad9c;
     v2 = 0;
     for (; v2 < 4; v2++) {
-        mUnk_08.func_02016878(1, v1->mUnk_18, 0);
+        mUnk_08.func_02016878(1, v1->mUnk_0c[3], 0);
         v3 = mUnk_24c0[v2];
         if (v3 != 0xffff) {
-            mUnk_08.func_02016750(1, v1->mUnk_18,
+            mUnk_08.func_02016750(1, v1->mUnk_0c[3],
                                   v4->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v3))->mUnk_2e), 0x20, 1, 1,
                                   1, 1);
         }
@@ -555,11 +548,11 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
 }
 
 void CCaptureUpperNormalScreen::func_ov003_020d73f8(s32 a1) {
-    struct Unkov003_0211ad9c_m *v1;
+    struct Unkov003_0211ad9c *v1;
     s32 v2;
     s32 v3;
 
-    v1 = &((Unkov003_0211ad9c_m *) &data_ov003_0211ad9c)[a1];
+    v1 = &data_ov003_0211ad9c[a1];
     for (v2 = 0; v2 < 7; v2++) {
         v3 = mUnk_08.func_02017408(1, v1->mUnk_00[v2]);
         mUnk_08.func_0201734c(1, v1->mUnk_00[v2], v3 + 0xf0, mUnk_08.func_020174a8(1, v1->mUnk_00[v2]));

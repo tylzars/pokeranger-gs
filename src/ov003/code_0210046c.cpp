@@ -362,7 +362,7 @@ void CSkyContext::func_v5() {
     mUnk_d24.func_ov003_0210bc7c();
     v5 = &mUnk_df4;
     v5->func_v9();
-    func_ov003_02113f74((s32) &mUnk_e60);
+    func_ov003_02113f74(&mUnk_e60);
     func_ov003_02114aac((u8 *) &mUnk_128c);
     func_ov003_021156d8((s32) &mUnk_1f70);
     data_020bd31c->func_02058584();
@@ -489,7 +489,7 @@ void CSkyContext::func_v4() {
     CSkyUpper *v1;
 
     if ((mUnk_222c & 0x2000) != 0) {
-        func_ov003_021140a8((s32) &mUnk_e60);
+        func_ov003_021140a8(&mUnk_e60);
     }
     mUnk_d24.func_ov003_0210bcb4();
     v1 = &mUnk_df4;
