@@ -2336,12 +2336,12 @@ data_ov003_0211c8c0 kind:data(any) addr:0x0211c8c0
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
 data_ov003_0211c8d8 kind:data(any) addr:0x0211c8d8
 data_ov003_0211c910 kind:data(any) addr:0x0211c910
-_ZTI11CSkyContext kind:data(any) addr:0x0211c920
-data_ov003_0211c928 kind:data(any) addr:0x0211c928
+_ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
+__FUNCTION__$7302 kind:data(any) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(any) addr:0x0211c934 weak
 _ZTV11CSkyContext kind:data(any) addr:0x0211c944
-@8138 kind:data(any) addr:0x0211c970 local
-@8140 kind:data(any) addr:0x0211c978 local
+@7971 kind:data(any) addr:0x0211c970 local
+@7973 kind:data(any) addr:0x0211c978 local
 _ZTI15CSkyColorFilter kind:data(any) addr:0x0211c988 weak
 _ZTS15CSkyColorFilter kind:data(any) addr:0x0211c994 weak
 _ZTV15CSkyColorFilter kind:data(any) addr:0x0211c9a8
@@ -2648,7 +2648,7 @@ data_ov003_02122df4 kind:bss addr:0x02122df4
 data_ov003_02122f10 kind:bss addr:0x02122f10
 data_ov003_0212302c kind:bss addr:0x0212302c
 data_ov003_02123148 kind:bss addr:0x02123148
-@6343 kind:bss addr:0x0212314c local
+@7064 kind:bss addr:0x0212314c local
 data_ov003_02123158 kind:bss addr:0x02123158
 @6972 kind:bss addr:0x02125528 local
 data_ov003_02125534 kind:bss addr:0x02125534
