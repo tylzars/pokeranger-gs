@@ -245,7 +245,7 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v5;
     struct Unk02030ad0 *v6;
 
-    ::func_02029678(this, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     v1 = 0;
     mUnk_fc = p1->mUnk_28;
     while (v1 < 4) {

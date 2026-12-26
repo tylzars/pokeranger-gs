@@ -224,7 +224,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             reg_G3_MTX_PUSH = 0;
             mUnk_cc.mUnk_0a = v3->mUnk_28.mUnk_08;
             mUnk_cc.mUnk_08 = v3->mUnk_28.mUnk_0a;
-            ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+            func_02029424(&mUnk_cc, 0);
             v4 = v3->mUnk_02;
             v5 = mUnk_9e;
             if (v4 > v5) {
@@ -343,11 +343,11 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
         mUnk_104[v1] = p1->mUnk_2c[v1];
         mUnk_114[v1] = p1->mUnk_3c[v1];
     }
-    ::func_02029678(this, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mUnk_74 = mUnk_f8->mUnk_06;
-    ::func_02029624(this, p1->mUnk_00, p1->mUnk_04);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
     ((UnkVirtuals *) this)->func_v27(1);
     mUnk_170 = 0;

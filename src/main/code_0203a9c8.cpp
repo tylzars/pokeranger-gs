@@ -149,7 +149,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
             mUnk_cc.mUnk_0a = v3->mUnk_4c;
             mUnk_cc.mUnk_08 = v3->mUnk_4e;
-            ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+            func_02029424(&mUnk_cc, 0);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
             v7 = mUnk_124.mUnk_00.mUnk_10;
@@ -254,14 +254,14 @@ void CEnvEffectPokemonTeleport::func_v7(struct Unk02033348B *a1) {
         mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    ::func_02029678(this, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     mUnk_74 = mUnk_f8->mUnk_06;
     mUnk_88 = p1->mUnk_08;
     mUnk_8c = p1->mUnk_0c;
     func_v5(p1->mUnk_74);
-    ::func_02029624(this, p1->mUnk_00, p1->mUnk_04);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
     func_020305c4(mUnk_114[0], &mUnk_124);
     func_02030ad0((struct Unk02030ad0 *) mUnk_104[0], &mUnk_164, 1);

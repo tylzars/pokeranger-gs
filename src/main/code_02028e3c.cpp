@@ -239,31 +239,20 @@ void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
 
 struct Unk02029424 {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ struct Unk02029424B_2 *mUnk_20;
+    /* 20 */ struct Unk02029424B *mUnk_20;
     /* 24 */ u8 pad_24[0x4];
     /* 28 */ s32 mUnk_28[5];
     /* 3c */ s32 mUnk_3c[1];
 };
 
-struct Unk02029424B_2 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-};
-
 // non-matching: regs
-void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB *a1, s32 a2) {
-    struct Unk02029424B_2 *v12;
-    struct Unk02029424B_2 *v13;
-    struct Unk02029424B_2 *v15;
+void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
+    const struct Unk02029424B *v12;
+    const struct Unk02029424B *v13;
+    const struct Unk02029424B *v15;
     u8 sp0[20];
 
-    func_020765e4((struct Unk0207638cB *) sp0, (void *) a0->mUnk_28[a2], a1->mUnk_04);
+    func_020765e4((struct Unk0207638cB *) sp0, (void *) mUnk_28[a2], a1->mUnk_04);
     s32 s0 __attribute__((aligned(4))) = a1->mUnk_0a << 0xc;
     s32 s1 = (a1->mUnk_0a + a1->mUnk_0c) << 0xc;
     s32 t0 = a1->mUnk_08 << 0xc;
@@ -279,7 +268,7 @@ void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB *a1, s32 a2) {
         t1 = t;
     }
     func_02074ea8(sp0, 1);
-    if (!a0->mUnk_20) {
+    if (!mUnk_20) {
         func_02074cec(sp0, s0, t0);
         func_02074d30(sp0, 0, 0, 0);
         func_02074cec(sp0, s0, t1);
@@ -290,51 +279,51 @@ void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB *a1, s32 a2) {
         func_02074d6c(sp0, a1->mUnk_0c, 0);
     } else {
         func_02074cec(sp0, s0, t0);
-        v12 = a0->mUnk_20;
+        v12 = mUnk_20;
         func_02074d6c(sp0, v12->mUnk_00, v12->mUnk_02);
         func_02074cec(sp0, s0, t1);
-        v13 = a0->mUnk_20;
+        v13 = mUnk_20;
         func_02074d6c(sp0, v13->mUnk_04, (s16) (a1->mUnk_0e + v13->mUnk_06));
         func_02074cec(sp0, s1, t1);
-        func_02074d6c(sp0, (s16) (a0->mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (a0->mUnk_20->mUnk_0a + a1->mUnk_0e));
+        func_02074d6c(sp0, (s16) (mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (mUnk_20->mUnk_0a + a1->mUnk_0e));
         func_02074cec(sp0, s1, t0);
-        v15 = a0->mUnk_20;
+        v15 = mUnk_20;
         func_02074d6c(sp0, (s16) (v15->mUnk_0c + a1->mUnk_0c), v15->mUnk_0e);
     }
     func_02074ecc(sp0);
-    a0->mUnk_3c[a2] = func_02076604((struct Unk0207638cB *) sp0);
+    mUnk_3c[a2] = func_02076604((struct Unk0207638cB *) sp0);
 }
 
-void func_02029624(CEnvEffectBase *a0, struct Unk020292c4B *a1, s32 a2) {
+void CEnvEffectBase::func_02029624(struct Unk020292c4B *a1, struct Unk020292c4C *a2) {
     if (a1) {
-        a0->mUnk_a0 = a1;
-        a0->mUnk_a4 = (struct Unk020292c4C *) a2;
-        a0->mUnk_80 = 8 << a0->mUnk_a0->mUnk_20;
-        a0->mUnk_84 = 8 << a0->mUnk_a0->mUnk_24;
+        mUnk_a0 = a1;
+        mUnk_a4 = a2;
+        mUnk_80 = 8 << mUnk_a0->mUnk_20;
+        mUnk_84 = 8 << mUnk_a0->mUnk_24;
         return;
     }
-    a0->mUnk_a0 = 0;
-    a0->mUnk_a4 = 0;
-    a0->mUnk_80 = a0->mUnk_84 = 0x10;
+    mUnk_a0 = 0;
+    mUnk_a4 = 0;
+    mUnk_80 = mUnk_84 = 0x10;
 }
 
-void func_02029678(CEnvEffectBase *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
-    a0->mUnk_88 = a1;
-    a0->mUnk_8c = a2;
-    a0->mUnk_90 = a3;
-    a0->mUnk_94 = a4;
+void CEnvEffectBase::func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
+    mUnk_88 = a1;
+    mUnk_8c = a2;
+    mUnk_90 = a3;
+    mUnk_94 = a4;
     if (a5 == 2) {
-        a0->mUnk_98 = a0->mUnk_90 / 2;
-        a0->mUnk_9a = 0;
+        mUnk_98 = mUnk_90 / 2;
+        mUnk_9a = 0;
         return;
     }
     if (a5 == 1) {
-        a0->mUnk_98 = a0->mUnk_90 / 2;
-        a0->mUnk_9a = a0->mUnk_94;
+        mUnk_98 = mUnk_90 / 2;
+        mUnk_9a = mUnk_94;
         return;
     }
-    a0->mUnk_98 = a0->mUnk_90 / 2;
-    a0->mUnk_9a = a0->mUnk_94 / 2;
+    mUnk_98 = mUnk_90 / 2;
+    mUnk_9a = mUnk_94 / 2;
 }
 
 void CEnvEffectBase::func_v26(s32 a1, s32 a2, s32 a3) {

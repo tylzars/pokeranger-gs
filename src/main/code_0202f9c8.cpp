@@ -24,7 +24,7 @@
 #include "g3_inlines.h"
 #include "fx_sincos.h"
 
-const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0xffc8}};
+const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0, 0, 0, -0x38, 0}};
 
 static inline void func_0202f9c8_inline(CEnvEfParamPrim *a0, s32 a1, s32 a2) {
     if (a0->mUnk_110 == 1) {
@@ -323,7 +323,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
         mUnk_108 = 4;
     }
     if (mUnk_7c == 0x86 || mUnk_7c == 0x87) {
-        mUnk_20 = (struct Unk02029424B *) data_0209c00c;
+        mUnk_20 = data_0209c00c;
     }
     if (mUnk_7c == 0x8e) {
         mUnk_fc = 1;

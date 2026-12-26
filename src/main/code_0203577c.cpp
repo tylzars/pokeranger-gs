@@ -124,7 +124,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
                 MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
                 mUnk_cc.mUnk_0a = v3->mUnk_20.mUnk_08;
                 mUnk_cc.mUnk_08 = v3->mUnk_20.mUnk_0a;
-                ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+                func_02029424(&mUnk_cc, 0);
                 v6 = v3->mUnk_0c;
                 G3_Translate(v3->mUnk_08, v6, 0);
                 v7 = mUnk_124.mUnk_00.mUnk_10;

@@ -60,8 +60,8 @@ void CEnvEffectRain::func_v7(struct Unk02033348B *a1) {
 
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
-    ::func_02029678(this, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    ::func_02029624(this, (Unk020292c4B *) p1->mUnk_00, p1->mUnk_04);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
@@ -192,7 +192,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 MI_SendGXCommand(3, (const void *) mUnk_1c, mUnk_24);
                 mUnk_330[1].mUnk_0a = v8->mUnk_30.mUnk_08;
                 mUnk_330[1].mUnk_08 = v8->mUnk_30.mUnk_0a;
-                ::func_02029424((struct Unk02029424 *) this, &mUnk_330[1], 1);
+                func_02029424(&mUnk_330[1], 1);
                 v12 = v8->mUnk_0c;
                 G3_Translate(v8->mUnk_08, v12, 0);
                 v13 = v8->mUnk_14;
@@ -222,7 +222,7 @@ void CEnvEffectRain::func_v28() {
     v2 = 0x7fff & (u16) (v1 >> 0x10);
     data_020c20bc.mUnk_00 = v1;
     mUnk_cc.mUnk_0a = mUnk_90 * (v2 % 2);
-    ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+    func_02029424(&mUnk_cc, 0);
 }
 
 void CEnvEffectRain::func_v29() {

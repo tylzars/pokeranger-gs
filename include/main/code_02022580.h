@@ -37,7 +37,16 @@ struct Unk02029298B;
 struct Unk020292c4B;
 struct Unk020292c4C;
 struct Unk020293ecB;
-struct Unk02029424B;
+struct Unk02029424B {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
+};
 struct Unk02029a00E;
 struct Unk02029a60;
 struct Unk02029a60C;
@@ -386,7 +395,7 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ void *mUnk_1c;
-    /* 20 */ struct Unk02029424B *mUnk_20;
+    /* 20 */ const struct Unk02029424B *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ void *mUnk_28[5];
     /* 3c */ s32 mUnk_3c[5];

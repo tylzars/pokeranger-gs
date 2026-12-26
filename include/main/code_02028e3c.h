@@ -444,6 +444,3 @@ struct Unk020296f4 {
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
 void func_020293ec(CEnvEffectBase *a0, struct Unk020293ecB *a1, s32 a2);
-void func_02029424(struct Unk02029424 *a0, Unk020293ecB *a1, s32 a2);
-void func_02029624(CEnvEffectBase *a0, struct Unk020292c4B *a1, s32 a2);
-void func_02029678(CEnvEffectBase *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);

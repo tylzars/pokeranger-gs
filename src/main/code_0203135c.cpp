@@ -54,8 +54,8 @@ void CEnvEffectAvalanche::func_v6() {
 }
 
 struct Unk02031444W {
-    /* 00 */ s32 mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ struct Unk020292c4B *mUnk_00;
+    /* 04 */ struct Unk020292c4C *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[7];
@@ -83,10 +83,10 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
         mUnk_13c[i] = p1->mUnk_60[i];
         i++;
     }
-    ::func_02029678(this, p1->mUnk_08, p1->mUnk_0c, mUnk_10c[0]->mUnk_0b, mUnk_10c[0]->mUnk_0c, 0);
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, mUnk_10c[0]->mUnk_0b, mUnk_10c[0]->mUnk_0c, 0);
     func_02030fe4(mUnk_10c[0], &mUnk_18c);
     func_02031054(&mUnk_18c, 0x100);
-    ::func_02029624(this, (struct Unk020292c4B *) p1->mUnk_00[0], p1->mUnk_04);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
     mUnk_58 = 4;
     s32 count __attribute__((aligned(4))) = 0x10;
     mUnk_a8.mUnk_00 = mUnk_a0;
@@ -281,7 +281,7 @@ void CEnvEffectAvalanche::func_020319ac() {
     struct Unk020320b8B *v1 = mUnk_26c;
     s32 i __attribute__((aligned(4)));
 
-    ::func_02029424((struct Unk02029424 *) this, &mUnk_24c, 2);
+    func_02029424(&mUnk_24c, 2);
     for (i = 0; i < mUnk_1dc; i++) {
         mUnk_228.mUnk_18 = v1->mUnk_08;
         mUnk_228.mUnk_14 = v1->mUnk_04;
@@ -318,17 +318,17 @@ void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
         mUnk_1e8.mUnk_18 = v2;
         mUnk_a8.mUnk_18 = v2;
         func_020292c4(&mUnk_1e8);
-        ::func_02029424((struct Unk02029424 *) this, &mUnk_20c, 0);
+        func_02029424(&mUnk_20c, 0);
         func_020318ec(8, 9);
         func_020292c4(&mUnk_a8);
         mUnk_cc.mUnk_0a = v1->mUnk_30.mUnk_08;
         mUnk_cc.mUnk_08 = v1->mUnk_30.mUnk_0a;
-        ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+        func_02029424(&mUnk_cc, 0);
         func_020318ec(0, 8);
         func_020292c4(&mUnk_a8);
         mUnk_cc.mUnk_0a = v1->mUnk_30.mUnk_08;
         mUnk_cc.mUnk_08 = v1->mUnk_30.mUnk_0a;
-        ::func_02029424((struct Unk02029424 *) this, &mUnk_cc, 0);
+        func_02029424(&mUnk_cc, 0);
         func_020318ec(0xa, 0x2a);
         func_020292c4(&mUnk_228);
         func_020319ac();

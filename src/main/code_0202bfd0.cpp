@@ -65,7 +65,7 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
     mUnk_f8 = p1->mUnk_10;
     mUnk_fc = p1->mUnk_14;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    ::func_02029624(this, p1->mUnk_00, p1->mUnk_04);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0 *) p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
         v4 = p1->mUnk_2c[v3];
@@ -318,7 +318,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     mUnk_27c[v9].mUnk_1c = 0x800;
                     func_020292c4(&mUnk_27c[v9]);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                    ::func_02029424((struct Unk02029424 *) this, &mUnk_330[v9], 0);
+                    func_02029424(&mUnk_330[v9], 0);
                     G3_PushMtx();
                     v13 = func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
                     v14 = func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
