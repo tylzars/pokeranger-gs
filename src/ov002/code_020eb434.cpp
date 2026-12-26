@@ -368,8 +368,6 @@ void CFieldPartyNpc::func_v4() {
     mUnk_a20 = 0;
 }
 
-void IFieldCollisionListener::func_v0(CFieldActor *a1, s32 a2) {}
-
 s32 CFieldActor::func_v25() {
     return (s8) mUnk_7b8;
 }

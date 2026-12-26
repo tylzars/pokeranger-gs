@@ -393,7 +393,7 @@ src/ov002/code_020f6224.cpp:
     .text       start:0x020f6224 end:0x020f80d0
     .init       start:0x02120384 end:0x021203b0
     .ctor       start:0x02120824 end:0x02120828
-    .data       start:0x02124050 end:0x021240cc
+    .data       start:0x02124044 end:0x021240cc
     .bss        start:0x02129914 end:0x02129920
 
 // provisional: file name and boundaries
