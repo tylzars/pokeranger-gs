@@ -134,6 +134,16 @@
 #include "ov002/code_0210132c.h"
 #include "ov002/code_02101bac.h"
 
+void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2) {
+    s32 (***v1)(...);
+
+    v1 = *a0;
+    if (!v1) {
+        return;
+    }
+    (*(*v1))(v1, a1, a2);
+}
+
 CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }

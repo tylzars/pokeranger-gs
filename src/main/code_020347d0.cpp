@@ -142,7 +142,6 @@ void CEnvEffectSnow::func_v8(u32 a1) {
     }
 }
 
-// non-matching: regs
 static inline s32 func_02034a9c_inline() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
 }

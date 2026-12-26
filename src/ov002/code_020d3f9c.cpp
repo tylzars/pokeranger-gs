@@ -2970,13 +2970,3 @@ s32 CFieldContext::func_v18() {
 s32 CFieldContext::func_v12(s32 a1) {
     return (s32) mUnk_128;
 }
-
-void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2) {
-    s32 (***v1)(...);
-
-    v1 = *a0;
-    if (!v1) {
-        return;
-    }
-    (*(*v1))(v1, a1, a2);
-}

@@ -515,7 +515,7 @@ _ZN11Unk0200b91c13func_0200baa8Ev kind:function(arm,size=0x34) addr:0x0200baa8
 _ZN11Unk0200b91c13func_0200badcEv kind:function(arm,size=0x1c) addr:0x0200badc
 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii kind:function(arm,size=0x48) addr:0x0200baf8
 _ZN11Unk0200b91c13func_0200bb40Ev kind:function(arm,size=0x10) addr:0x0200bb40
-__arraydtor$5269 kind:function(arm,size=0x28) addr:0x0200bb50
+__arraydtor$5262 kind:function(arm,size=0x28) addr:0x0200bb50
 _Z13func_0200bb78P12Unk0200bb78ZP12Unk0200bb78Yi kind:function(arm,size=0x44) addr:0x0200bb78
 _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi kind:function(arm,size=0x11c) addr:0x0200bbbc
 _ZN8CTexture7func_v2EP18UnkStruct_0200c704iii kind:function(arm,size=0xb8) addr:0x0200bcd8
@@ -4799,8 +4799,8 @@ data_02096b60 kind:data(any) addr:0x02096b60 local
 @2777 kind:data(any) addr:0x02096b7c local
 data_02096bac kind:data(any) addr:0x02096bac
 data_02096c0c kind:data(any) addr:0x02096c0c
-@5811 kind:data(any) addr:0x02096c28 local
-@5582 kind:data(any) addr:0x02096c40 local
+@5804 kind:data(any) addr:0x02096c28 local
+@5575 kind:data(any) addr:0x02096c40 local
 data_02096c58 kind:data(any) addr:0x02096c58
 data_02096c60 kind:data(byte[10]) addr:0x02096c60 local
 data_02096c6a kind:data(any) addr:0x02096c6a
@@ -4892,7 +4892,7 @@ data_0209c26a kind:data(byte[10]) addr:0x0209c26a
 data_0209c274 kind:data(byte[10]) addr:0x0209c274
 data_0209c27e kind:data(byte[10]) addr:0x0209c27e
 data_0209c288 kind:data(any) addr:0x0209c288 local
-@3908 kind:data(byte[6]) addr:0x0209c2d8 local
+@3901 kind:data(byte[6]) addr:0x0209c2d8 local
 data_0209c2de kind:data(byte[10]) addr:0x0209c2de
 data_0209c2e8 kind:data(byte[10]) addr:0x0209c2e8
 data_0209c2f4 kind:data(any) addr:0x0209c2f4
@@ -4909,15 +4909,15 @@ data_0209c3a4 kind:data(any) addr:0x0209c3a4 local
 @4854 kind:data(any) addr:0x0209c44c local
 @4891 kind:data(any) addr:0x0209c474 local
 data_0209c49c kind:data(any) addr:0x0209c49c
-@6123 kind:data(any) addr:0x0209c4e4 local
-@5877 kind:data(any) addr:0x0209c50c local
-@5907 kind:data(any) addr:0x0209c514 local
+@6128 kind:data(any) addr:0x0209c4e4 local
+@5883 kind:data(any) addr:0x0209c50c local
+@5913 kind:data(any) addr:0x0209c514 local
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(byte[944]) addr:0x0209c53c
 data_0209c8ec kind:data(any) addr:0x0209c8ec
-@5796 kind:data(any) addr:0x0209c8f0 local
+@5789 kind:data(any) addr:0x0209c8f0 local
 gTransferFunctions kind:data(any) addr:0x0209c900
 @177 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
@@ -5167,8 +5167,8 @@ _ZTV24CLargeBmpMapLayerObjects kind:data(any) addr:0x020a2a30
 _ZTV16CLargeBmpMapBase kind:data(any) addr:0x020a2a48
 _ZTS22CLargeBmpMapLayerPlane kind:data(byte[25]) addr:0x020a2a60 weak
 _ZTS24CLargeBmpMapLayerObjects kind:data(byte[27]) addr:0x020a2a7c weak
-@8172 kind:data(byte[17]) addr:0x020a2a98 local
-@8255 kind:data(any) addr:0x020a2aac local
+@8180 kind:data(byte[17]) addr:0x020a2a98 local
+@8263 kind:data(any) addr:0x020a2aac local
 data_020a2ab8 kind:data(any) addr:0x020a2ab8
 data_020a2bec kind:data(any) addr:0x020a2bec
 _ZTI14CMenuComponent kind:data(any) addr:0x020a2d50 weak
@@ -5183,14 +5183,14 @@ _ZTV10CMenuLabel kind:data(any) addr:0x020a2dfc
 _ZTI11CMenuExtObj kind:data(any) addr:0x020a2e28 weak
 _ZTS11CMenuExtObj kind:data(byte[14]) addr:0x020a2e34 weak
 _ZTV11CMenuExtObj kind:data(any) addr:0x020a2e44
-__FUNCTION__$5506 kind:data(byte[5]) addr:0x020a2e70 local
-__FUNCTION__$5782 kind:data(byte[11]) addr:0x020a2e78 local
-__FUNCTION__$5535 kind:data(byte[13]) addr:0x020a2e84 local
-__FUNCTION__$5795 kind:data(byte[15]) addr:0x020a2e94 local
-__FUNCTION__$5953 kind:data(byte[15]) addr:0x020a2ea4 local
-__FUNCTION__$5929 kind:data(any) addr:0x020a2eb4 local
-__FUNCTION__$5941 kind:data(byte[18]) addr:0x020a2ec4 local
-@6282 kind:data(byte[18]) addr:0x020a2ed8 local
+__FUNCTION__$5499 kind:data(byte[5]) addr:0x020a2e70 local
+__FUNCTION__$5775 kind:data(byte[11]) addr:0x020a2e78 local
+__FUNCTION__$5528 kind:data(byte[13]) addr:0x020a2e84 local
+__FUNCTION__$5788 kind:data(byte[15]) addr:0x020a2e94 local
+__FUNCTION__$5946 kind:data(byte[15]) addr:0x020a2ea4 local
+__FUNCTION__$5922 kind:data(any) addr:0x020a2eb4 local
+__FUNCTION__$5934 kind:data(byte[18]) addr:0x020a2ec4 local
+@6275 kind:data(byte[18]) addr:0x020a2ed8 local
 data_020a2eec kind:data(any) addr:0x020a2eec
 data_020a2ef8 kind:data(byte[13]) addr:0x020a2ef8
 data_020a2f08 kind:data(any) addr:0x020a2f08
@@ -5212,10 +5212,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 data_020a3020 kind:data(byte[9]) addr:0x020a3020
 data_020a302c kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$7368 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$7354 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@10244 kind:data(any) addr:0x020a3270 local
+@10230 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5398,9 +5398,9 @@ _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@6030 kind:data(byte[42]) addr:0x020a4f24 local
-@6031 kind:data(any) addr:0x020a4f50 local
-@6032 kind:data(byte[14]) addr:0x020a4f60 local
+@6036 kind:data(byte[42]) addr:0x020a4f24 local
+@6037 kind:data(any) addr:0x020a4f50 local
+@6038 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5600,7 +5600,7 @@ data_020a833c kind:data(any) addr:0x020a833c
 data_020a8360 kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10125 kind:data(byte[5]) addr:0x020a8688 local
+@10124 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5620,53 +5620,53 @@ data_020a88c0 kind:data(any) addr:0x020a88c0
 table$3740 kind:data(any) addr:0x020a8c80 local
 sScoreFormat kind:data(byte[5]) addr:0x020a8c88 local
 data_020a8c90 kind:data(any) addr:0x020a8c90
-@5151 kind:data(byte[10]) addr:0x020a8e80 local
-@5121 kind:data(byte[11]) addr:0x020a8e8c local
-@5120 kind:data(byte[11]) addr:0x020a8e98 local
-@5106 kind:data(byte[11]) addr:0x020a8ea4 local
+@5144 kind:data(byte[10]) addr:0x020a8e80 local
+@5114 kind:data(byte[11]) addr:0x020a8e8c local
+@5113 kind:data(byte[11]) addr:0x020a8e98 local
+@5099 kind:data(byte[11]) addr:0x020a8ea4 local
 _ZTI16CSkyToFieldScene kind:data(any) addr:0x020a8eb0
-@5130 kind:data(any) addr:0x020a8ebc local
-@5109 kind:data(any) addr:0x020a8ec8 local
-@5111 kind:data(any) addr:0x020a8ed4 local
-@5128 kind:data(any) addr:0x020a8ee0 local
-@5114 kind:data(any) addr:0x020a8eec local
-@5116 kind:data(any) addr:0x020a8ef8 local
-@5124 kind:data(any) addr:0x020a8f04 local
-@5110 kind:data(any) addr:0x020a8f10 local
-@5122 kind:data(any) addr:0x020a8f1c local
-@5123 kind:data(any) addr:0x020a8f28 local
-@5117 kind:data(any) addr:0x020a8f34 local
-@5108 kind:data(any) addr:0x020a8f40 local
-@5112 kind:data(any) addr:0x020a8f4c local
-@5119 kind:data(any) addr:0x020a8f58 local
-@5107 kind:data(any) addr:0x020a8f64 local
-@5144 kind:data(byte[13]) addr:0x020a8f70 local
-@5131 kind:data(byte[13]) addr:0x020a8f80 local
-@5145 kind:data(byte[13]) addr:0x020a8f90 local
-@5132 kind:data(byte[13]) addr:0x020a8fa0 local
-@5133 kind:data(byte[13]) addr:0x020a8fb0 local
-@5129 kind:data(byte[13]) addr:0x020a8fc0 local
-@5146 kind:data(byte[13]) addr:0x020a8fd0 local
-@5134 kind:data(byte[13]) addr:0x020a8fe0 local
-@5147 kind:data(byte[13]) addr:0x020a8ff0 local
-@5148 kind:data(byte[13]) addr:0x020a9000 local
-@5115 kind:data(byte[13]) addr:0x020a9010 local
-@5118 kind:data(byte[13]) addr:0x020a9020 local
-@5113 kind:data(byte[13]) addr:0x020a9030 local
-@5125 kind:data(byte[13]) addr:0x020a9040 local
-@5126 kind:data(byte[13]) addr:0x020a9050 local
-@5127 kind:data(byte[13]) addr:0x020a9060 local
-@5135 kind:data(byte[14]) addr:0x020a9070 local
-@5136 kind:data(byte[14]) addr:0x020a9080 local
-@5137 kind:data(byte[14]) addr:0x020a9090 local
-@5138 kind:data(byte[14]) addr:0x020a90a0 local
-@5139 kind:data(byte[14]) addr:0x020a90b0 local
-@5140 kind:data(byte[14]) addr:0x020a90c0 local
-@5141 kind:data(byte[14]) addr:0x020a90d0 local
-@5142 kind:data(byte[14]) addr:0x020a90e0 local
-@5143 kind:data(byte[14]) addr:0x020a90f0 local
-@5149 kind:data(byte[18]) addr:0x020a9100 local
-@5150 kind:data(byte[18]) addr:0x020a9114 local
+@5123 kind:data(any) addr:0x020a8ebc local
+@5102 kind:data(any) addr:0x020a8ec8 local
+@5104 kind:data(any) addr:0x020a8ed4 local
+@5121 kind:data(any) addr:0x020a8ee0 local
+@5107 kind:data(any) addr:0x020a8eec local
+@5109 kind:data(any) addr:0x020a8ef8 local
+@5117 kind:data(any) addr:0x020a8f04 local
+@5103 kind:data(any) addr:0x020a8f10 local
+@5115 kind:data(any) addr:0x020a8f1c local
+@5116 kind:data(any) addr:0x020a8f28 local
+@5110 kind:data(any) addr:0x020a8f34 local
+@5101 kind:data(any) addr:0x020a8f40 local
+@5105 kind:data(any) addr:0x020a8f4c local
+@5112 kind:data(any) addr:0x020a8f58 local
+@5100 kind:data(any) addr:0x020a8f64 local
+@5137 kind:data(byte[13]) addr:0x020a8f70 local
+@5124 kind:data(byte[13]) addr:0x020a8f80 local
+@5138 kind:data(byte[13]) addr:0x020a8f90 local
+@5125 kind:data(byte[13]) addr:0x020a8fa0 local
+@5126 kind:data(byte[13]) addr:0x020a8fb0 local
+@5122 kind:data(byte[13]) addr:0x020a8fc0 local
+@5139 kind:data(byte[13]) addr:0x020a8fd0 local
+@5127 kind:data(byte[13]) addr:0x020a8fe0 local
+@5140 kind:data(byte[13]) addr:0x020a8ff0 local
+@5141 kind:data(byte[13]) addr:0x020a9000 local
+@5108 kind:data(byte[13]) addr:0x020a9010 local
+@5111 kind:data(byte[13]) addr:0x020a9020 local
+@5106 kind:data(byte[13]) addr:0x020a9030 local
+@5118 kind:data(byte[13]) addr:0x020a9040 local
+@5119 kind:data(byte[13]) addr:0x020a9050 local
+@5120 kind:data(byte[13]) addr:0x020a9060 local
+@5128 kind:data(byte[14]) addr:0x020a9070 local
+@5129 kind:data(byte[14]) addr:0x020a9080 local
+@5130 kind:data(byte[14]) addr:0x020a9090 local
+@5131 kind:data(byte[14]) addr:0x020a90a0 local
+@5132 kind:data(byte[14]) addr:0x020a90b0 local
+@5133 kind:data(byte[14]) addr:0x020a90c0 local
+@5134 kind:data(byte[14]) addr:0x020a90d0 local
+@5135 kind:data(byte[14]) addr:0x020a90e0 local
+@5136 kind:data(byte[14]) addr:0x020a90f0 local
+@5142 kind:data(byte[18]) addr:0x020a9100 local
+@5143 kind:data(byte[18]) addr:0x020a9114 local
 _ZTS16CSkyToFieldScene kind:data(byte[19]) addr:0x020a9128
 _ZTV16CSkyToFieldScene kind:data(any) addr:0x020a913c
 _ZTI20CCaptureToFieldScene kind:data(any) addr:0x020a917c
@@ -5676,13 +5676,13 @@ _ZTS21CCaptureToFieldSceneP kind:data(any) addr:0x020a91ac
 _ZTV20CCaptureToFieldScene kind:data(any) addr:0x020a91c4
 _ZTV21CCaptureToFieldSceneP kind:data(any) addr:0x020a9204
 _ZTI19CMultiPlayMenuScene kind:data(any) addr:0x020a9244 weak
-__FUNCTION__$5507 kind:data(byte[13]) addr:0x020a9250 local
+__FUNCTION__$5500 kind:data(byte[13]) addr:0x020a9250 local
 _ZTS19CMultiPlayMenuScene kind:data(byte[22]) addr:0x020a9260 weak
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
-@5826 kind:data(byte[18]) addr:0x020a92f0 local
-@6014 kind:data(any) addr:0x020a9304 local
-@6015 kind:data(byte[18]) addr:0x020a9308 local
-@6016 kind:data(byte[7]) addr:0x020a931c local
+@5819 kind:data(byte[18]) addr:0x020a92f0 local
+@6007 kind:data(any) addr:0x020a9304 local
+@6008 kind:data(byte[18]) addr:0x020a9308 local
+@6009 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344
@@ -5696,19 +5696,19 @@ _ZTS15CTouchEmulation kind:data(byte[18]) addr:0x020a9424 weak
 _ZTV15CTouchEmulation kind:data(any) addr:0x020a9438
 data_020a9498 kind:data(any) addr:0x020a9498
 gPrintSettings kind:data(any) addr:0x020a957c
-@3723 kind:data(byte[2]) addr:0x020a9584 local
+@3730 kind:data(byte[2]) addr:0x020a9584 local
 gScriptNameChars kind:data(any) addr:0x020a9588
-@4461 kind:data(byte[25]) addr:0x020a95b0 local
-@4462 kind:data(byte[31]) addr:0x020a95cc local
-@5021 kind:data(byte[25]) addr:0x020a95ec local
-@5286 kind:data(byte[27]) addr:0x020a9608 local
-@5287 kind:data(byte[42]) addr:0x020a9624 local
-@5345 kind:data(byte[34]) addr:0x020a9650 local
-@5355 kind:data(byte[23]) addr:0x020a9674 local
-@5356 kind:data(byte[33]) addr:0x020a968c local
+@4468 kind:data(byte[25]) addr:0x020a95b0 local
+@4469 kind:data(byte[31]) addr:0x020a95cc local
+@5028 kind:data(byte[25]) addr:0x020a95ec local
+@5293 kind:data(byte[27]) addr:0x020a9608 local
+@5294 kind:data(byte[42]) addr:0x020a9624 local
+@5352 kind:data(byte[34]) addr:0x020a9650 local
+@5362 kind:data(byte[23]) addr:0x020a9674 local
+@5363 kind:data(byte[33]) addr:0x020a968c local
 gSyscallPage0 kind:data(any) addr:0x020a96b0
-@4084 kind:data(byte[3]) addr:0x020a97f0 local
-@4227 kind:data(byte[5]) addr:0x020a97f4 local
+@4091 kind:data(byte[3]) addr:0x020a97f0 local
+@4234 kind:data(byte[5]) addr:0x020a97f4 local
 data_020a97fc kind:data(any) addr:0x020a97fc
 NNS_GfdDefaultFuncAllocTexVram kind:data(any) addr:0x020a9800
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x020a9804
@@ -5833,7 +5833,7 @@ data_020aa7a0 kind:bss addr:0x020aa7a0
 @2206 kind:bss(size=0xc) addr:0x020aa7a4 local
 data_020aa7b0 kind:bss addr:0x020aa7b0
 data_020aa7bc kind:bss addr:0x020aa7bc
-@5270 kind:bss addr:0x020aa7c8 local
+@5263 kind:bss addr:0x020aa7c8 local
 data_020aa7d4 kind:bss(size=0x830) addr:0x020aa7d4
 data_020ab004 kind:bss addr:0x020ab004
 @2099 kind:bss addr:0x020ab008 local
@@ -5854,27 +5854,27 @@ data_020ab588 kind:bss(size=0x9800) addr:0x020ab588
 data_020b4d88 kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
-@5825 kind:bss addr:0x020b4d98 local
+@5818 kind:bss addr:0x020b4d98 local
 data_020b4da4 kind:bss(size=0x13b4) addr:0x020b4da4
 data_020b6158 kind:bss(size=0x8) addr:0x020b6158
 data_020b6160 kind:bss addr:0x020b6160
-@5320 kind:bss(size=0xc) addr:0x020b6164 local
-@4688 kind:bss addr:0x020b6170 local
+@5313 kind:bss(size=0xc) addr:0x020b6164 local
+@4681 kind:bss addr:0x020b6170 local
 data_020b617c kind:bss(size=0x28) addr:0x020b617c
-@5813 kind:bss addr:0x020b61a4 local
+@5806 kind:bss addr:0x020b61a4 local
 data_020b61b0 kind:bss(size=0x4c) addr:0x020b61b0
 @3396 kind:bss addr:0x020b61fc local
 data_020b6208 kind:bss(size=0x254) addr:0x020b6208
-@5977 kind:bss addr:0x020b645c local
+@5963 kind:bss addr:0x020b645c local
 data_020b6468 kind:bss(size=0x8a4) addr:0x020b6468
 data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
-@5612 kind:bss addr:0x020b6d14 local
+@5570 kind:bss addr:0x020b6d14 local
 data_020b6d20 kind:bss(size=0xc28) addr:0x020b6d20
-@4680 kind:bss addr:0x020b7948 local
+@4638 kind:bss addr:0x020b7948 local
 data_020b7954 kind:bss(size=0x28) addr:0x020b7954
 data_020b797c kind:bss(size=0x1b0) addr:0x020b797c
-@4561 kind:bss addr:0x020b7b2c local
+@4554 kind:bss addr:0x020b7b2c local
 data_020b7b38 kind:bss(size=0x134) addr:0x020b7b38
 @2836 kind:bss addr:0x020b7c6c local
 data_020b7c78 kind:bss(size=0x20) addr:0x020b7c78
@@ -5939,11 +5939,11 @@ data_020bcf0c kind:bss(size=0x1c) addr:0x020bcf0c
 data_020bcf34 kind:bss(size=0x1c) addr:0x020bcf34
 @2851 kind:bss addr:0x020bcf50 local
 data_020bcf5c kind:bss(size=0x1c) addr:0x020bcf5c
-@5453 kind:bss addr:0x020bcf78 local
+@5446 kind:bss addr:0x020bcf78 local
 data_020bcf84 kind:bss(size=0x31c) addr:0x020bcf84
 @1768 kind:bss addr:0x020bd2a0 local
 data_020bd2ac kind:bss(size=0xc) addr:0x020bd2ac
-@8871 kind:bss addr:0x020bd2b8 local
+@8870 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss(size=0x54) addr:0x020bd2c4
 data_020bd318 kind:bss(size=0x4) addr:0x020bd318
 data_020bd31c kind:bss(size=0x4) addr:0x020bd31c
@@ -5976,12 +5976,12 @@ data_020bd504 kind:bss(size=0x4) addr:0x020bd504
 data_020bd508 kind:bss(size=0x10) addr:0x020bd508
 data_020bd518 kind:bss(size=0x4) addr:0x020bd518
 data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
-@5778 kind:bss addr:0x020bd520 local
+@5771 kind:bss addr:0x020bd520 local
 data_020bd52c kind:bss addr:0x020bd52c
 data_020c1534 kind:bss(size=0x68) addr:0x020c1534
-@7136 kind:bss addr:0x020c159c local
+@7135 kind:bss addr:0x020c159c local
 data_020c15a8 kind:bss(size=0x6c0) addr:0x020c15a8
-@3618 kind:bss addr:0x020c1c68 local
+@3625 kind:bss addr:0x020c1c68 local
 data_020c1c74 kind:bss(size=0x34) addr:0x020c1c74
 gPrintOutputState kind:bss addr:0x020c1ca8
 gPrintFileBuffer kind:bss(size=0x400) addr:0x020c1cbc
