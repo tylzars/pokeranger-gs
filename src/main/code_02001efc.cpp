@@ -171,13 +171,6 @@ void CBinaryFileLoadManage::func_0200236c() {
 
 CBinaryFileLoadManage *data_020aa2d4;
 
-struct Unk020023acZ {
-    /* 000 */ s32 pad_00[3];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 pad_10[136];
-    /* 230 */ s32 mUnk_230;
-};
-
 s32 CBinaryFileLoadManage::func_020023ac(CBinaryFile *a1, u32 a2, s32 a3, s32 a4) {
     s32 v1;
     u32 v3;
@@ -189,7 +182,7 @@ s32 CBinaryFileLoadManage::func_020023ac(CBinaryFile *a1, u32 a2, s32 a3, s32 a4
     s32 v9;
     CBinaryFile *v12;
     struct UnkS32x3 sp4;
-    struct Unk020023acZ sp10;
+    struct Unk02002ea8Z sp10;
 
     v1 = a2 >> 0x18;
     v2 = &mUnk_60[v1];
@@ -219,22 +212,22 @@ s32 CBinaryFileLoadManage::func_020023ac(CBinaryFile *a1, u32 a2, s32 a3, s32 a4
             v5 = (a4 & 1) != 0 ? (s32) func_020010ec(sp4.mUnk_04, -4) : (s32) func_020010ec(sp4.mUnk_04, 4);
         }
         FS_SeekFile(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        ((struct Unk02002ea8Z *) &sp10)->func_02002ea8(&v2->mUnk_08, sp4.mUnk_08, (struct Unk0200bb78 **) v5,
+        sp10.func_02002ea8(&v2->mUnk_08, sp4.mUnk_08, (struct Unk0200bb78 **) v5,
                       0x400);
         switch (sp10.mUnk_0c) {
             case 0x10:
                 while (sp10.mUnk_230 == 1) {
-                    ((struct Unk02002ea8Z *) &sp10)->func_02002f38();
+                    sp10.func_02002f38();
                 }
                 break;
             case 0x20:
                 while (sp10.mUnk_230 == 1) {
-                    ((struct Unk02002ea8Z *) &sp10)->func_02002f8c();
+                    sp10.func_02002f8c();
                 }
                 break;
             case 0x30:
                 while (sp10.mUnk_230 == 1) {
-                    ((struct Unk02002ea8Z *) &sp10)->func_02002fec();
+                    sp10.func_02002fec();
                 }
                 break;
         }

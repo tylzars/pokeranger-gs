@@ -5,6 +5,7 @@
 #include "types.h"
 #include "tp.h"
 #include "code_02068e10.h"
+#include "code_0207a20c.h"
 #include "ov002/code_020d6408_types.h"
 
 struct Unk01ff8050B;
@@ -65,8 +66,15 @@ struct Unk02002ea8Z {
     /* 004 */ struct Unk0200bb78 **mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 mUnk_14[0x21c];
+    /* 010 */ union {
+        u32 mUnk_10;
+        MICompressionHeader mHeader;
+    };
+    /* 014 */ union {
+        MIUncompContextLZ mLz;
+        MIUncompContextHuffman mHuffman;
+        MIUncompContextRL mRl;
+    } mContext;
     /* 230 */ s32 mUnk_230;
 };
 
