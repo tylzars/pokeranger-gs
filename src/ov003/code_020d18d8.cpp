@@ -96,8 +96,6 @@
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
 
-// non-matching: order
-
 void func_ov003_020d18d8(struct Unkov003_020d18d8 *a0, s32 a1) {
     s32 v1;
     s32 v2;

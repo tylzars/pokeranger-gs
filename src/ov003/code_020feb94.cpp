@@ -525,7 +525,7 @@ void CCommuCaptureContext::func_v10() {
                             (Unkov003_020dcb58A *) new CCommuCapturePlayer);
     }
     mUnk_4f = 1;
-    data_ov003_0211e224.mUnk_00 = (this);
+    data_ov003_0211e224 = (this);
 }
 
 void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {

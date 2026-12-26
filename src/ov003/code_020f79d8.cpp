@@ -233,7 +233,7 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
                 ((CPokemonSkill *) a0->mUnk_18[v3])->func_02055e5c((UnkS32x4 *) (&sp0));
                 v7 = a0->mUnk_18[v3];
                 if ((v7->mUnk_19 & 4) != 0) {
-                    v8 = data_ov003_0211e224.mUnk_00;
+                    v8 = data_ov003_0211e224;
                     v8->mUnk_5c = v7->mUnk_71;
                     v8->mUnk_58 = v7->mUnk_70 << 0xc;
                 }

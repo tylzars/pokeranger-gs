@@ -232,7 +232,7 @@ struct Unkov003_020da43c {
 };
 
 void func_ov003_020da43c(Unkov003_020da43c *a0) {
-    if (func_ov003_020d40e0((Unkov003_020f93e4Y *) (data_ov003_0211e224).mUnk_00) != 0) {
+    if (func_ov003_020d40e0((Unkov003_020f93e4Y *) data_ov003_0211e224) != 0) {
         return;
     }
     if (data_020b797c.mUnk_85 == 0) {
@@ -383,7 +383,7 @@ s32 Unkov003_020da348::func_ov003_020da8bc() {
     s32 v9;
     s32 v10;
 
-    if ((data_ov003_0211e224.mUnk_00->mUnk_2d & 1) == 1) {
+    if ((data_ov003_0211e224->mUnk_2d & 1) == 1) {
         v1 = (mUnk_17fc & 4) != 0;
         if (v1 == 0) {
             return 0;

@@ -486,23 +486,23 @@ s32 func_ov003_021053f8(void) {
 }
 
 s32 func_ov003_02105410(void) {
-    func_ov003_020d4230((s32) data_ov003_0211e224.mUnk_00);
+    func_ov003_020d4230((s32) data_ov003_0211e224);
     return 0;
 }
 
 s32 func_ov003_0210542c(void) {
-    func_ov003_020d42f4((Unkov003_020d42f4Z *) data_ov003_0211e224.mUnk_00);
+    func_ov003_020d42f4((Unkov003_020d42f4Z *) data_ov003_0211e224);
     return 0;
 }
 
 s32 func_ov003_02105448(void) {
     data_020bd31c->func_ov002_020d4140_inline2();
-    data_ov003_0211e224.mUnk_00->mUnk_c3 = 1;
+    data_ov003_0211e224->mUnk_c3 = 1;
     return 0;
 }
 
 s32 func_ov003_021054a8(void) {
-    data_ov003_0211e224.mUnk_00->mUnk_c3 = 0;
+    data_ov003_0211e224->mUnk_c3 = 0;
     return 0;
 }
 

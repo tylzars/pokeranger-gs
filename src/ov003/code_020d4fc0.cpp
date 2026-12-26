@@ -42,7 +42,7 @@ static inline CCapturePlayer *func_ov003_020d4fc0_inline() {
 
 void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     struct Unkov003_020d4fc0 *a0 = (struct Unkov003_020d4fc0 *) param_1;
-    CCaptureContext *g = data_ov003_0211e224.mUnk_00;
+    CCaptureContext *g = data_ov003_0211e224;
     CCapturePlayer *p = func_ov003_020d4fc0_inline();
 
     for (s32 i = 0; i < 8; i++) {

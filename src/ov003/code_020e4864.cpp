@@ -66,7 +66,7 @@ void func_ov003_020e4864(Unkov003_020e45d8 *a0, s32 a1) {
 
     v1 = (&data_020b617c);
     a0->mUnk_10 = func_ov003_020e4d80((Unkov003_020e4d80Z **) a0);
-    v2 = (*&data_ov003_0211e224).mUnk_00;
+    v2 = data_ov003_0211e224;
     for (v3 = 0; v3 < 4; v3++) {
         v4 = a0->mUnk_00[v3];
         if (v4) {
@@ -954,7 +954,7 @@ s32 CCapturePlayer::func_ov003_020e5dec() {
 
     v0 = (CCaptureStylerLine *) this;
     if (v0->mUnk_48 == 3) {
-        if ((data_ov003_0211e224.mUnk_00->mUnk_1c & 7) == 0) {
+        if ((data_ov003_0211e224->mUnk_1c & 7) == 0) {
             v1 = v0->mUnk_49 + 1;
             v2 = v1 & 0xff;
             v0->mUnk_49 = v1;
@@ -1114,7 +1114,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
         return;
     }
     v1 = mUnk_48;
-    if (!func_ov003_020d40cc(data_ov003_0211e224.mUnk_00)) {
+    if (!func_ov003_020d40cc(data_ov003_0211e224)) {
         v1 = 0;
     }
     switch (v1) {

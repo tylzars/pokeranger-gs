@@ -132,7 +132,7 @@ void func_ov003_020f4a14(CCapturePokemon *a0, Unkov003_020f4a14 *a1) {
             sp0.mUnk_00 = a1->mUnk_00;
             sp0.mUnk_02 = a1->mUnk_08 & 0x3f;
             sp0.mUnk_03 = 0;
-            if (func_ov003_020d40cc(data_ov003_0211e224.mUnk_00)) {
+            if (func_ov003_020d40cc(data_ov003_0211e224)) {
                 sp0.mUnk_04 = a1->mUnk_0a;
             } else {
                 sp0.mUnk_04 = 0;

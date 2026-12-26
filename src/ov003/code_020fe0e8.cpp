@@ -74,43 +74,43 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     v2 = (Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = (CCapturePokemon *) v1->func_ov003_020f37b8((s32) 0, (s32) 1, (Unk020b7988 *) pD, (FN **) v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
-    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224.mUnk_00->mUnk_08->mUnk_0c;
+    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224->mUnk_08->mUnk_0c;
     func_ov003_020d6958(v4);
     func_ov003_020d6b74(v4);
     return 0;
 }
 
 s32 func_ov003_020fe188(s32 *a0) {
-    data_ov003_0211e224.mUnk_00->mUnk_be = *a0;
+    data_ov003_0211e224->mUnk_be = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1a4(s32 *a0) {
-    data_ov003_0211e224.mUnk_00->mUnk_c0 = *a0;
+    data_ov003_0211e224->mUnk_c0 = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1c0(s32 *a0) {
-    data_ov003_0211e224.mUnk_00->mUnk_c5 = *a0;
+    data_ov003_0211e224->mUnk_c5 = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1dc(void) {
-    data_ov003_0211e224.mUnk_00->mUnk_c4 = 1;
+    data_ov003_0211e224->mUnk_c4 = 1;
     return 0;
 }
 
 s32 func_ov003_020fe1f8(void) {
     s32 v1;
 
-    v1 = data_ov003_0211e224.mUnk_00->mUnk_2b >= 3;
+    v1 = data_ov003_0211e224->mUnk_2b >= 3;
     return v1 == 0;
 }
 
 s32 func_ov003_020fe224(void) {
     s32 v1;
 
-    v1 = data_ov003_0211e224.mUnk_00->mUnk_2b >= 4;
+    v1 = data_ov003_0211e224->mUnk_2b >= 4;
     return v1 == 0;
 }
 
@@ -119,17 +119,17 @@ void func_ov003_020fe250(void) {
 }
 
 s32 func_ov003_020fe268(void) {
-    func_ov003_020d3fd8(data_ov003_0211e224.mUnk_00, 0);
+    func_ov003_020d3fd8(data_ov003_0211e224, 0);
     return 0;
 }
 
 s32 func_ov003_020fe288(s32 *a0) {
-    data_ov003_0211e224.mUnk_00->mUnk_2c = *a0;
+    data_ov003_0211e224->mUnk_2c = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe2a4(void) {
-    return *&data_ov003_0211e224.mUnk_00->mUnk_2c;
+    return *&data_ov003_0211e224->mUnk_2c;
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
@@ -160,7 +160,7 @@ s32 func_ov003_020fe310(UnkS32x3 *a0) {
 }
 
 s32 func_ov003_020fe354(s32 *a0) {
-    data_ov003_0211e224.mUnk_00->mUnk_c2 = *a0;
+    data_ov003_0211e224->mUnk_c2 = *a0;
     return 0;
 }
 
@@ -215,12 +215,12 @@ s32 func_ov003_020fe42c(void) {
         v1->func_0205a3a4(5);
         v1->mUnk_161c = 0;
     }
-    data_ov003_0211e224.mUnk_00->mUnk_c3 = 1;
+    data_ov003_0211e224->mUnk_c3 = 1;
     return 0;
 }
 
 s32 func_ov003_020fe48c(void) {
-    data_ov003_0211e224.mUnk_00->mUnk_c3 = 0;
+    data_ov003_0211e224->mUnk_c3 = 0;
     return 0;
 }
 

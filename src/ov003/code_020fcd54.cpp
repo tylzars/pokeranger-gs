@@ -38,7 +38,7 @@
 #include "ov003/code_021198c8.h"
 
 s32 CCaptureIntrusionState::func_v2() {
-    data_ov003_0211e224.mUnk_00->mUnk_54->func_ov003_020f91e0();
+    data_ov003_0211e224->mUnk_54->func_ov003_020f91e0();
 }
 
 s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {

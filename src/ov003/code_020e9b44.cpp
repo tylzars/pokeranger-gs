@@ -61,7 +61,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
 
     v1 = (Unkov002_02117438 *) data_020bd37c.func_0205f25c(a0);
     v2 = v1->mUnk_32;
-    if (!func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) && v2 == 0x11) {
+    if (!func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224) && v2 == 0x11) {
         v2 = 3;
     }
     v3 = v1->mUnk_33;

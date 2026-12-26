@@ -132,7 +132,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             break;
         case 2:
             if (((Unk02009064 *) mUnk_08)->func_0200937c() != 0) {
-                if (data_ov003_0211e224.mUnk_00->func_ov003_020d4088() == 0) {
+                if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);

@@ -147,7 +147,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
     switch (a->mUnk_24a8) {
         case 0:
             if (a->mUnk_24a0->func_0200937c() != 0 && a->mUnk_24a4->func_0200937c() != 0) {
-                mUnk_2530 = data_ov003_0211e224.mUnk_00;
+                mUnk_2530 = data_ov003_0211e224;
                 mUnk_2534 = data_ov003_0211e22c;
                 mUnk_2538 = func_ov003_020d6144_inline();
                 func_ov003_020d6958(this);
@@ -162,7 +162,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2408, 0x100023a, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2424, 0x1000239, 0);
                 (&a->mUnk_08)
-                    ->func_0201620c(1, (data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
+                    ->func_0201620c(1, data_ov003_0211e224->func_ov003_020d4088());
                 a->mUnk_08.func_02018354(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 a->mUnk_24a8 = 1;
             }
@@ -182,7 +182,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a910(0, 0, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a988(0, 0, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200aa00(0, 0x20, 0);
-                if (data_ov003_0211e224.mUnk_00->func_ov003_020d4088() == 0) {
+                if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     func_020097c4(a->mUnk_23e8, 0, 0);
                 }
                 for (i = 0; i < 4; i++) {
@@ -290,8 +290,8 @@ s32 CCaptureUpperNormalScreen::func_v7() {
             func_ov003_020d6ee8(this);
             break;
     }
-    if (data_ov003_0211e224.mUnk_00->func_ov003_020d4088() == 0) {
-        func_020097c4(mUnk_23e8.mUnk_00, 0, 0);
+    if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
+        func_020097c4(a0->mUnk_23e8, 0, 0);
     }
     func_ov003_020d6fdc();
     if ((mUnk_24b0 & 1) != 0) {

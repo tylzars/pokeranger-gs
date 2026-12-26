@@ -90,7 +90,7 @@ void CCaptureCommandManage::func_ov003_020d0990() {
     s32 j;
 
     f();
-    v1 = data_ov003_0211e224.mUnk_00;
+    v1 = data_ov003_0211e224;
     mUnk_05 = 0;
     for (j = 0; j < 4; j++) {
     }

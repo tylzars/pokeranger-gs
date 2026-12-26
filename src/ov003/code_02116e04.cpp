@@ -95,8 +95,6 @@
 #include "gx_inlines.h"
 #include "ov002/code_020e4224.h"
 
-struct Unkov003_0211e228 *data_ov003_0211e228;
-
 void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     SetSyscallPage(8, (u8 *) data_ov003_0211c608);
     func_02052d50();
@@ -239,7 +237,7 @@ void CSkyCaptureContext::func_v10() {
     data_ov003_0211e228 = &data_ov003_021222c0;
     data_ov003_0211e234 = &data_ov003_0211df3c;
     mUnk_4f = 0;
-    data_ov003_0211e224.mUnk_00 = this;
+    data_ov003_0211e224 = this;
 }
 
 void func_ov003_02117248(CCaptureContext *a0) {

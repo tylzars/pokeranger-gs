@@ -627,7 +627,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
             mUnk_0c |= index << (mUnk_18 * 2);
         }
     }
-    s32 scale = data_ov003_0211e224.mUnk_00->mUnk_04 / 0x3c * 0x28 + 0x333;
+    s32 scale = data_ov003_0211e224->mUnk_04 / 0x3c * 0x28 + 0x333;
     if (scale > 0x1800) {
         scale = 0x1800;
     }
@@ -679,7 +679,7 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
     }
     data_020b617c.func_0202208c(0x175);
     data_020b617c.func_020220cc(0x21d, 0x40);
-    s32 v13 = data_ov003_0211e224.mUnk_00->mUnk_04 / 0x3c * 0x28 + 0x333;
+    s32 v13 = data_ov003_0211e224->mUnk_04 / 0x3c * 0x28 + 0x333;
     if (v13 > 0x1800) {
         v13 = 0x1800;
     }

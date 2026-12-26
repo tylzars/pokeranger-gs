@@ -88,7 +88,6 @@ struct Unkov003_021178d4;
 struct Unkov003_0211aa30A;
 struct Unkov003_0211de30;
 class CCaptureCommandManage;
-struct Unkov003_0211e224;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
 class CCaptureActorDataManage;
@@ -308,58 +307,6 @@ struct Unkov003_0211aa30A {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-struct Unkov003_0211e224 {
-    /* 000 */ CCaptureContext *mUnk_00;
-    /* 004 */ struct Unkov003_0211e228 *mUnk_04;
-    /* 008 */ class CCapturePokemonManage *mUnk_08;
-    /* 00c */ struct Unkov003_020e45d8 *mUnk_0c;
-    /* 010 */ class CCaptureCommandManage *mUnk_10;
-    /* 014 */ u8 pad_14[0xc];
-    /* 020 */ struct Unkov003_0211aa30A *mUnk_20;
-    /* 024 */ u8 pad_24[0x8];
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ u8 pad_3c[0x4];
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ u16 mUnk_48;
-    /* 04a */ u8 mUnk_4a;
-    /* 04b */ u8 mUnk_4b;
-    /* 04c */ u8 mUnk_4c;
-    /* 04d */ u8 mUnk_4d;
-    /* 04e */ u8 mUnk_4e;
-    /* 04f */ u8 mUnk_4f;
-    /* 050 */ u8 mUnk_50;
-    /* 051 */ u8 mUnk_51;
-    /* 052 */ u8 mUnk_52;
-    /* 053 */ u8 mUnk_53;
-    /* 054 */ u8 mUnk_54;
-    /* 055 */ u8 mUnk_55;
-    /* 056 */ u8 mUnk_56;
-    /* 057 */ u8 mUnk_57;
-    /* 058 */ u8 mUnk_58;
-    /* 059 */ u8 mUnk_59;
-    /* 05a */ u8 mUnk_5a;
-    /* 05b */ u8 mUnk_5b;
-    /* 05c */ u16 mUnk_5c;
-    /* 05e */ u8 pad_5e[0x2];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 mUnk_6d;
-    /* 06e */ u8 mUnk_6e;
-    /* 06f */ u8 pad_6f[0x39];
-    /* 0a8 */ u8 mUnk_a8;
-    /* 0a9 */ u8 mUnk_a9;
-    /* 0aa */ u8 pad_aa[0x26];
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ u8 pad_d4[0x14];
-    /* 0e8 */ s32 mUnk_e8;
-};
-
 struct Unkov003_0211e228 {
     Unkov003_0211e228();
     ~Unkov003_0211e228();
@@ -396,7 +343,7 @@ struct Unkov003_020e45d8 {
 };
 
 extern struct Unkov003_0211de30 data_ov003_0211de30;
-extern struct Unkov003_0211e224 data_ov003_0211e224;
+extern class CCaptureContext *data_ov003_0211e224;
 
 void func_ov003_020d29a0(s32 a0);
 s32 func_ov003_020d2ea8(s32 a0);
