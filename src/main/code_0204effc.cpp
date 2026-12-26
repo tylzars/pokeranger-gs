@@ -62,14 +62,14 @@ CActorIcon::~CActorIcon() {
     func_0204f340();
 }
 
-void CActorIcon::func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5) {
+void CActorIcon::func_0204f230(CActorDataManage *a1, CActor *a2, s32 a3, s32 a4, s32 a5) {
     CActor *v1;
     CActor *v2;
     CActor *v3;
 
     func_0204f340();
     mUnk_3b0 = a2;
-    mUnk_3ac = (CActorDataManage *) a1;
+    mUnk_3ac = a1;
     mUnk_3b8 = a3;
     mUnk_3c0 = a5;
     mUnk_3bc = a4;

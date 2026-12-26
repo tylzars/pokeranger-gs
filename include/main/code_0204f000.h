@@ -11,7 +11,7 @@ public:
     CActorIcon();
     ~CActorIcon();
     virtual void func_v0(s32 a1);
-    void func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5);
+    void func_0204f230(class CActorDataManage *a1, CActor *a2, s32 a3, s32 a4, s32 a5);
     void func_0204f2c4(s32 a1, s32 a2, s32 a3);
     void func_0204f340();
     void func_0204f3a8(s32 a1);

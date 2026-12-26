@@ -880,7 +880,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_2e10.mUnk_148.mUnk_8a = 0xb;
                 p->mUnk_2e10.mUnk_13c = 0x10;
                 p->mUnk_2e10.func_v9(-0x80000, -0x80000);
-                (&p->mUnk_36a0)->func_0204f230((s32) &data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
+                (&p->mUnk_36a0)->func_0204f230(&data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:

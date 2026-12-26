@@ -996,7 +996,7 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
     actor->mUnk_1e8 |= 0x80;
-    ((CActorIcon *) actor->mUnk_2c0)->func_0204f230((s32) &v2->mUnk_e08, actor, 0, 0, 0x20000);
+    ((CActorIcon *) actor->mUnk_2c0)->func_0204f230(&v2->mUnk_e08, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = actor->GetIconActor(i);
         p->mUnk_128 = 1;

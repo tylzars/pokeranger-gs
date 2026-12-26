@@ -376,7 +376,7 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_1e4 = 0x7000;
     mUnk_128 = 1;
     mUnk_130 = 0x100;
-    (&mUnk_340)->func_0204f230((s32) &data_ov023_020d9470.mUnk_1814, this, (s32) 0, (s32) 0, (s32) 0x20000);
+    (&mUnk_340)->func_0204f230(&data_ov023_020d9470.mUnk_1814, this, (s32) 0, (s32) 0, (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = Get_(mUnk_340.mUnk_04, i);
         p->mUnk_128 = 1;

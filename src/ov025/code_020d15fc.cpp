@@ -55,7 +55,7 @@ class ScriptRunner;
 CDoubleScreenObject::CDoubleScreenObject() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}
 
 void CDoubleScreenObject::func_ov025_020d17a8() {
-    mUnk_200.func_0204f230((s32) &data_ov025_020d2b00->mUnk_f4, this, 0, 0, 0x20000);
+    mUnk_200.func_0204f230(&data_ov025_020d2b00->mUnk_f4, this, 0, 0, 0x20000);
 }
 
 void CDoubleScreenObject::func_v2(s32 a1) {
