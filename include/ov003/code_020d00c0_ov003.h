@@ -227,9 +227,10 @@ struct Unkov003_0211de30B {
 struct Unkov003_0211de30 {
     void func_ov003_020d0838();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
+    /* 04 */ u8 mUnk_04[0x18];
     /* 1c */ u32 mUnk_1c;
-    /* 20 */ struct Unkov003_0211de30B mUnk_20[1];
+    /* 20 */ struct Unkov003_0211de30B mUnk_20[18];
+    /* f8 */ u8 pad_f8[0x8];
 };
 
 extern class CCaptureContext *data_ov003_0211dde0;
@@ -246,3 +247,4 @@ extern class CCaptureCommandManage *data_ov003_0211e234;
 extern class CCaptureContext data_ov003_0211e244;
 
 class CCapturePokemonManage *func_ov003_020d0b9c(void);
+void func_ov003_020d00c0(void);

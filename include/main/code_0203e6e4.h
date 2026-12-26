@@ -154,7 +154,7 @@ public:
     virtual s32 func_v13();
     virtual void func_v14();
     void func_ov003_020d01a4();
-    void func_ov003_020d0304();
+    void LoadResourceBase();
 
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ class CCaptureState *mUnk_14;
