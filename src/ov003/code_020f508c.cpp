@@ -1522,7 +1522,7 @@ void CCapturePokemon::func_ov003_020f7744(s32 a1) {
 typedef s32 (*FN)(...);
 
 void CCapturePokemon::func_ov003_020f7804(u16 a1) {
-    CCapturePokemon *t = (CCapturePokemon *) (s32) this;
+    CCapturePokemon *t = this;
     t->mUnk_242 = a1;
     t->mUnk_244 = 0;
     for (s32 i = 0; data_ov003_0211bda8[i].mUnk_00 != 0xffff; i++) {

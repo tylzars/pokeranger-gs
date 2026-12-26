@@ -208,7 +208,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
         return 0;
     }
     sp8.func_02012f04(v1);
-    for (v2 = (CCapturePokemon *) sp8.func_02012f54(); v2; v2 = (CCapturePokemon *) sp8.func_02012f54()) {
+    for (v2 = CCapturePokemonManage::func_02012f54(&sp8); v2; v2 = CCapturePokemonManage::func_02012f54(&sp8)) {
         v3 = 0;
         do {
             v5 = (Unkov003_020f8084X *) v2->mUnk_2c38;

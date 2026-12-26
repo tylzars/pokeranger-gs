@@ -31,7 +31,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     s32 v6;
     s32 v7;
     class CCaptureCommandManage *v8;
-    s32 v9;
+    CCapturePokemon *v9;
     s32 v10;
     s32 v11;
     Unk02012f04_2 spc;
@@ -64,21 +64,21 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     }
     v8 = data_ov003_0211e234;
     spc.func_02012f04(data_ov003_0211e22c);
-    v9 = (s32) spc.func_02012f54();
-    switch (v9) {
+    v9 = CCapturePokemonManage::func_02012f54(&spc);
+    switch ((s32) v9) {
         case 0:
             break;
         default:
             do {
-                v10 = ((CCapturePokemon *) v9)->mUnk_08 & 0xff;
+                v10 = v9->mUnk_08 & 0xff;
                 if ((args[2] & (1 << v10)) != 0) {
-                    v11 = func_ov003_020e2afc((Unkov003_020e2afc *) (s32) this, v9, v3, v2);
+                    v11 = func_ov003_020e2afc((Unkov003_020e2afc *) (s32) this, (s32) v9, v3, v2);
                     if (args[1] != 0) {
                         v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                     }
                     v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
                 }
-                v9 = (s32) spc.func_02012f54();
+                v9 = CCapturePokemonManage::func_02012f54(&spc);
             } while (v9 != 0);
             break;
     }

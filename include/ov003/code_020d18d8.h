@@ -25,7 +25,7 @@ struct Unkov003_020f360cY {
 };
 
 extern s32 data_ov003_02122160;
-extern struct Unkov003_020f360cY *data_ov003_02122164;
+extern class CCapturePokemon *data_ov003_02122164;
 
 void func_ov003_020d1a68(s32 a0);
 

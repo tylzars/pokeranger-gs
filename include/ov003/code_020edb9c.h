@@ -159,6 +159,7 @@ public:
     virtual void func_v28();
     virtual void func_v29();
     virtual BOOL func_v30(s32 a1, Unkov003_020f26f4 *a2);
+    void func_ov003_020ef740(s32 a1);
     void func_ov003_020ef91c(s32 a1);
     void func_ov003_020efebc(s32 a1);
     s32 func_ov003_020f06f8();

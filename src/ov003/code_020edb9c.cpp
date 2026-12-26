@@ -325,7 +325,7 @@ void CCapturePokemon::func_ov003_020ef63c(u32 a1) {
         }
         func_ov003_020f0650(a1);
     }
-    func_ov003_020ef740((s32) this, (s32) a1);
+    func_ov003_020ef740((s32) a1);
 }
 
 static inline struct Unk020031ac func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
@@ -339,14 +339,14 @@ static inline Unkov003_020e16d0V func_ov003_020ef740_pos(CCapturePokemon *a) {
 }
 
 // non-matching: frame, order
-void func_ov003_020ef740(s32 a0, s32 a1) {
-    CCapturePokemon *obj = (CCapturePokemon *) a0;
+void CCapturePokemon::func_ov003_020ef740(s32 a1) {
+    CCapturePokemon *obj = this;
 
-    ((CCapturePokemon *) a0)->func_ov003_020efbd8();
-    ((CCapturePokemon *) a0)->func_ov003_020ef970(a1);
-    ((CCapturePokemon *) a0)->func_ov003_020efaf4(a1);
+    func_ov003_020efbd8();
+    func_ov003_020ef970(a1);
+    func_ov003_020efaf4(a1);
     obj->func_ov003_020ef91c(a1);
-    ((CCapturePokemon *) a0)->func_ov003_020f724c(a1);
+    func_ov003_020f724c(a1);
     if (obj->mUnk_2c3c.mUnk_04_0 != 0) {
         obj->mUnk_2c3c.func_v10(obj->func_v11());
         obj->mUnk_2c3c.func_v2(a1);
@@ -934,7 +934,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
     CCaptureActor::func_v2(a1);
     v3 = (struct Unkov003_020f1a0c *) mUnk_248;
     func_ov003_020f8dd4(v3->mUnk_45 << 0xc, v3->mUnk_46 << 0xc);
-    func_ov003_020ef740((s32) this, (s32) a1);
+    func_ov003_020ef740((s32) a1);
 }
 
 struct Unk0204f508_7 {
@@ -1460,7 +1460,7 @@ static inline s32 func_020f12e0_mul(s32 x, s32 y) {
 }
 
 void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
-    CCapturePokemon *pokemon = (CCapturePokemon *) (s32) this;
+    CCapturePokemon *pokemon = this;
 
     pokemon->mUnk_3a78.func_v7();
     if (a1 == -1 || !pokemon->mUnk_2c38) {
@@ -1499,7 +1499,7 @@ void CCapturePokemon::func_ov003_020f1720(s32 a1, s32 a2, s32 a3) {
 }
 
 void CCapturePokemon::func_ov003_020f1798(s32 a1, Unk020031ac *a2, s32 a3) {
-    CCapturePokemon *pokemon = (CCapturePokemon *) (s32) this;
+    CCapturePokemon *pokemon = this;
     Unk020031ac *pos = a2;
 
     pokemon->mUnk_3a78.func_v7();
