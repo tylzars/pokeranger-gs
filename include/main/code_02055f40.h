@@ -140,7 +140,10 @@ public:
     /* 0928 */ s32 mUnk_928;
     /* 092c */ u8 pad_92c[0x54];
     /* 0980 */ u8 mUnk_980;
-    /* 0981 */ u8 pad_981[0x11b];
+    /* 0981 */ u8 pad_981[0x10f];
+    /* 0a90 */ s32 mUnk_a90;
+    /* 0a94 */ s32 mUnk_a94;
+    /* 0a98 */ s32 mUnk_a98;
     /* 0a9c */ struct CFieldPokemonScriptManage *mUnk_a9c;
     /* 0aa0 */ struct UnkU8x2 mUnk_aa0[0x82];
     /* 0ba4 */ s32 mUnk_ba4;

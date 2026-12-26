@@ -403,6 +403,10 @@ struct UnkStruct_020ffbc8;
 struct CFieldPokemonScriptManage {
     CFieldPokemonScriptManage();
     virtual ~CFieldPokemonScriptManage();
+    void func_ov002_020ffb2c();
+    s32 func_ov002_020ffbe0();
+    s32 func_ov002_020ffc84(s32 a1, s32 a2);
+    struct ScriptBlock *func_ov002_020ffd3c(s32 a1);
 
     /* 04 */ struct UnkStruct_020ffbc8 *mUnk_04;
 };

@@ -298,8 +298,7 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
 }
 
 s32 CFieldPokemon::func_v38() {
-    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
-    return (s8) ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f);
+    return (s8) mUnk_04_0;
 }
 
 void CFieldEnemyPokemonState::func_v4(s32 a1, s32 a2) {

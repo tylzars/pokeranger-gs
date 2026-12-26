@@ -695,11 +695,6 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_25fc[a2].mUnk_00->mUnk_14 = 0x1000;
 }
 
-struct Unkov002_02116a40C {
-    /* 0000 */ u8 pad_00[0x2000];
-    /* 2000 */ struct Unk02060148 mUnk_2000;
-};
-
 struct Unkov002_02117438B {
     /* 00 */ struct Unkov002_02117438C *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -708,54 +703,25 @@ struct Unkov002_02117438B {
     /* 0e */ u16 mUnk_0e;
 };
 
-struct Unkov002_02116a40 {
-    /* 0000 */ u8 mUnk_00[0x10];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24[8];
-    /* 0044 */ s32 mUnk_44[8];
-    /* 0064 */ u8 mUnk_64[0x388];
-    /* 03ec */ struct Unkov002_02116a40C mUnk_3ec;
-    /* 24d4 */ u8 pad_24d4[0x60];
-    /* 2534 */ s32 mUnk_2534[8];
-    /* 2554 */ s32 mUnk_2554[24];
-    /* 25b4 */ struct Unk02010668 *mUnk_25b4[13];
-    /* 25e8 */ struct Unkov002_02116a40J *mUnk_25e8;
-    /* 25ec */ u8 pad_25ec[0x10];
-    /* 25fc */ struct Unkov002_02117438B mUnk_25fc[16];
-    /* 26fc */ struct Unkov002_021175d4 **mUnk_26fc;
-    /* 2700 */ s32 mUnk_2700;
-    /* 2704 */ u8 pad_2704[0x8];
-    /* 270c */ struct Unkov002_02116a40K **mUnk_270c;
-    /* 2710 */ s32 mUnk_2710;
-    /* 2714 */ u8 pad_2714[0x18];
-    /* 272c */ struct Unkov002_0211791c *mUnk_272c;
-    /* 2730 */ s32 mUnk_2730;
-};
-
 void CReleaseScene::func_ov002_02117d90() {
-    struct Unkov002_02116a40 *a0 = (struct Unkov002_02116a40 *) this;
     s32 v1;
     s32 v4;
 
     v1 = 0;
-    if (a0->mUnk_18 <= 0) {
+    if (mUnk_18 <= 0) {
         return;
     }
     do {
-        if (a0->mUnk_24[v1] >= 0) {
+        if (mUnk_24[v1] >= 0) {
             v4 = v1;
-            if (a0->mUnk_24[v1] > 0) {
-                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 1);
+            if (mUnk_24[v1] > 0) {
+                func_02060148((struct Unk02060148 *) &mUnk_23ec, v4, 1);
             } else {
-                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 0);
+                func_02060148((struct Unk02060148 *) &mUnk_23ec, v4, 0);
             }
         }
         v1++;
-    } while (v1 < a0->mUnk_18);
+    } while (v1 < mUnk_18);
 }
 
 // non-matching: pool

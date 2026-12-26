@@ -630,17 +630,16 @@ s32 func_ov002_020ff110(CFieldWildPokemon *self, s32 a1, s32 a2) {
 }
 
 void CFieldWildPokemon::func_ov002_020ff234(s32 a1) {
-    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
-    struct Unkov002_020ffd3c *v1;
+    struct CFieldPokemonScriptManage *v1;
     s32 v2;
 
-    a0->mUnk_bc0 = a1;
-    v1 = a0->mUnk_a9c;
+    mUnk_bc0 = a1;
+    v1 = mUnk_a9c;
     v2 = data_ov002_0211fae8[a1];
     if (v1 == 0) {
         return;
     }
-    func_ov002_020fb4dc(this, func_ov002_020ffd3c(v1, v2));
+    func_ov002_020fb4dc(this, v1->func_ov002_020ffd3c(v2));
 }
 
 void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2) {
@@ -660,25 +659,24 @@ void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2) {
 }
 
 void CFieldWildPokemon::func_v36(s32 a1) {
-    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
     s32 v1;
     s32 v2;
 
-    a0->mUnk_85f = a1;
-    v1 = a0->mUnk_85f;
+    mUnk_85f = a1;
+    v1 = mUnk_85f;
     switch (v1) {
         case 0:
         default:
-            v2 = a0->mUnk_a90;
+            v2 = mUnk_a90;
             break;
         case 1:
-            v2 = a0->mUnk_a94;
+            v2 = mUnk_a94;
             break;
         case 2:
-            v2 = a0->mUnk_a98;
+            v2 = mUnk_a98;
             break;
     }
-    ((CFieldWildPokemon *) a0)->func_ov002_020ff234(v2);
+    func_ov002_020ff234(v2);
 }
 
 s32 func_ov002_020ff2dc(Unkov002_020f7d84 *a0) {
@@ -952,22 +950,22 @@ void CFieldWildPokemon::func_v64(s32 a1) {
 CFieldPokemonScriptManage::CFieldPokemonScriptManage() : mUnk_04(0) {}
 
 CFieldPokemonScriptManage::~CFieldPokemonScriptManage() {
-    func_ov002_020ffbe0(this);
+    func_ov002_020ffbe0();
 }
 
-void func_ov002_020ffb2c(CFieldPokemonScriptManage *a0) {
+void CFieldPokemonScriptManage::func_ov002_020ffb2c() {
     struct UnkStruct_020ffbc8 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1) {
         delete[] v1;
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    a0->mUnk_04 = new UnkStruct_020ffbc8[0x14];
+    mUnk_04 = new UnkStruct_020ffbc8[0x14];
     v2 = 0;
     do {
-        a0->mUnk_04[v2].mUnk_00 = 0;
+        mUnk_04[v2].mUnk_00 = 0;
         v2++;
     } while (v2 < 0x14);
 }
@@ -976,7 +974,7 @@ UnkStruct_020ffbc8::~UnkStruct_020ffbc8() {}
 
 UnkStruct_020ffbc8::UnkStruct_020ffbc8() {}
 
-s32 func_ov002_020ffbe0(CFieldPokemonScriptManage *a0) {
+s32 CFieldPokemonScriptManage::func_ov002_020ffbe0() {
     s32 v1;
     struct UnkStruct_020ffbc8 *v2;
     s32 v3;
@@ -984,13 +982,13 @@ s32 func_ov002_020ffbe0(CFieldPokemonScriptManage *a0) {
     s32 v5;
     struct UnkStruct_020ffbc8 *v6;
 
-    if (a0->mUnk_04) {
+    if (mUnk_04) {
         for (v1 = 0; v1 < 0x14; v1++) {
-            v2 = a0->mUnk_04;
+            v2 = mUnk_04;
             if (v2[v1].mUnk_00 != 0) {
                 v2[v1].mUnk_00 = 0;
                 v3 = 1;
-                v4 = &a0->mUnk_04[v1];
+                v4 = &mUnk_04[v1];
                 v5 = v4->mUnk_04.mUnk_14;
                 if (v5 != 5 && v5 != 0) {
                     v3 = 0;
@@ -1000,10 +998,10 @@ s32 func_ov002_020ffbe0(CFieldPokemonScriptManage *a0) {
                 }
             }
         }
-        v6 = a0->mUnk_04;
+        v6 = mUnk_04;
         if (v6) {
             delete[] v6;
-            a0->mUnk_04 = 0;
+            mUnk_04 = 0;
         }
     }
     return 1;
@@ -1016,32 +1014,32 @@ static inline BOOL isFree020ffc84(struct UnkStruct_020ffbc8 *e) {
     }
     return r;
 }
-s32 func_ov002_020ffc84(CFieldPokemonScriptManage *a0, s32 a1, s32 a2) {
-    if (a0->mUnk_04[a1].mUnk_00 != 0) {
-        struct UnkStruct_020ffbc8 *e = &a0->mUnk_04[a1];
+s32 CFieldPokemonScriptManage::func_ov002_020ffc84(s32 a1, s32 a2) {
+    if (mUnk_04[a1].mUnk_00 != 0) {
+        struct UnkStruct_020ffbc8 *e = &mUnk_04[a1];
         if (!isFree020ffc84(e)) {
             return 0;
         }
         e->mUnk_04.func_02002150();
-        a0->mUnk_04[a1].mUnk_00 = 0;
+        mUnk_04[a1].mUnk_00 = 0;
     }
-    if (data_020aa2d4->func_v0(&a0->mUnk_04[a1].mUnk_04, a2, 0, 0) != 0) {
-        a0->mUnk_04[a1].mUnk_00 = 1;
+    if (data_020aa2d4->func_v0(&mUnk_04[a1].mUnk_04, a2, 0, 0) != 0) {
+        mUnk_04[a1].mUnk_00 = 1;
         return 1;
     }
     return 0;
 }
 
-struct ScriptBlock *func_ov002_020ffd3c(struct Unkov002_020ffd3c *a0, s32 a1) {
-    struct Unkov002_020ffd3cB *v1;
-    struct Unkov002_020ffd3cB *v2;
+struct ScriptBlock *CFieldPokemonScriptManage::func_ov002_020ffd3c(s32 a1) {
+    struct UnkStruct_020ffbc8 *v1;
+    struct UnkStruct_020ffbc8 *v2;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     v2 = &v1[a1 - 0x411];
     if (v1[a1 - 0x411].mUnk_00 == 0) {
         return 0;
     }
-    return func_02021700((CScriptData *) v2->mUnk_04);
+    return func_02021700(&v2->mUnk_04);
 }
 
 static inline s32 func_ov002_020fffb4_inline(s32 a) {

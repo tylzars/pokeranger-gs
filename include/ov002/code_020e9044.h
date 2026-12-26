@@ -10,40 +10,9 @@ struct Unkov002_020e9214;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unkov002_020db5b4Y;
-struct Unkov002_020e914c;
 struct Unkov002_020f7764Z;
 struct Unkov002_020f9ff8;
-struct Unkov002_020ffd3c;
-struct Unkov002_020ffd3cB;
-
-struct Unkov002_020e914c {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0xec];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x6f8];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 mUnk_7f8;
-    /* 7fc */ s32 mUnk_7fc;
-    /* 800 */ s32 mUnk_800;
-    /* 804 */ struct Unk01ff8050B **mUnk_804;
-    /* 808 */ u8 pad_808[0xc];
-    /* 814 */ struct UnkS32x4 mUnk_814;
-    /* 824 */ u8 pad_824[0x3b];
-    /* 85f */ s8 mUnk_85f;
-    /* 860 */ u8 pad_860[0x4];
-    /* 864 */ struct ScriptBlock *mUnk_864;
-    /* 868 */ u8 pad_868[0x228];
-    /* a90 */ s32 mUnk_a90;
-    /* a94 */ s32 mUnk_a94;
-    /* a98 */ s32 mUnk_a98;
-    /* a9c */ struct Unkov002_020ffd3c *mUnk_a9c;
-    /* aa0 */ u8 pad_aa0[0x120];
-    /* bc0 */ s32 mUnk_bc0;
-    /* bc4 */ u8 pad_bc4[0xd];
-    /* bd1 */ s8 mUnk_bd1;
-};
+struct CFieldPokemonScriptManage;
 
 struct Unkov002_020f9ff8 {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
@@ -56,16 +25,6 @@ struct Unkov002_020f9ff8 {
     /* 804 */ struct Unk01ff8050B **mUnk_804;
     /* 808 */ u8 pad_808[0x56];
     /* 85e */ u8 mUnk_85e;
-};
-
-struct Unkov002_020ffd3c {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unkov002_020ffd3cB *mUnk_04;
-};
-
-struct Unkov002_020ffd3cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04[0x18];
 };
 
 void func_ov002_020e986c(s32 a0, Unk020bd31c *a1, s32 a2);
