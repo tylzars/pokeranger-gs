@@ -115,7 +115,7 @@ public:
 };
 
 struct UnkStruct_020fb4f0B;
-struct UnkStruct_0200c704;
+struct Unk0200c6a8;
 struct UnkStruct_020f8854;
 struct Unk02010668;
 

@@ -144,7 +144,7 @@ void CCommuTextPrimitive::func_ov002_02113460() {
     sp14.mUnk_10 = 0x400;
     sp14.mUnk_14 = mUnk_904;
     func_0200bbbc(v1, &sp14, 0);
-    v1->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
+    v1->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
     mUnk_fc = v1;
     for (v2 = 1; v2 < 0x10; v2++) {
         v3 = v2 % 3;

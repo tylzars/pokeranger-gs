@@ -360,7 +360,7 @@ void func_0200bbbc(CTexture *a0, struct Unk0200bbbcY *a1, s32 a2) {
 
 inline CTextureBase::~CTextureBase() {}
 
-void CTexture::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
+void CTexture::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
     CTexture *a0 = this;
     if (a0->mUnk_0c != 0) {
         return;
@@ -390,7 +390,7 @@ void func_0200bd90(CTextureBase *a0, struct Unk0200bbbcY *a1, s32 a2) {
     a0->func_0200bb78(a1, a2);
 }
 
-void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
+void CTexture1D::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
     CTexture1D *a0 = this;
     s32 v1;
 
@@ -422,7 +422,7 @@ void CTextureVramBlock::func_0200be4c(s32 a1, s32 a2) {
     mUnk_20 = a1;
 }
 
-void CTextureVramBlock::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
+void CTextureVramBlock::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
     if (a3 != 0) {
         mUnk_0c = a3;
         return;

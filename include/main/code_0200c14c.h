@@ -7,7 +7,6 @@
 
 struct Unk0200cd0c;
 struct Unk0200c54cZ;
-struct Unk0200c4f4;
 struct Unk0200c638;
 struct Unk0200c6a8;
 struct Unk0200cd78;
@@ -106,7 +105,7 @@ struct Unkov002_02113460U {
 struct Unk02010d78;
 extern struct Unk02010d78 *data_020ab224;
 
-void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
+void func_0200c4f4(s32 a0, class CTextureBase *a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);

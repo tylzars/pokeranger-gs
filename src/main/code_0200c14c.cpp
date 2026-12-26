@@ -116,10 +116,6 @@ s32 Unk020ab014::func_0200c1f8(s32 a1, s32 a2, s32 a3) {
     return r;
 }
 
-class Unk0200c37cV {
-public:
-    virtual void func_v0();
-};
 static inline s32 func_0200c37c_inline(struct Unk0200c638 *b, struct Unk0200c1f8I *p) {
     if ((u32) p >= (u32) b && (u32) p < (u32) (b->mUnk_00 + 0x40)) {
         s32 i = p - b->mUnk_00;
@@ -157,11 +153,12 @@ static inline void func_0200c37c_inline3(struct Unk020ab014 *a0, struct Unk0200c
 }
 s32 Unk020ab014::func_0200c37c(u32 a1) {
     s32 r = 0;
-    func_0200c4f4((s32) this, (struct Unk0200c4f4 *) a1);
+    CTextureVramBlock *v1 = (CTextureVramBlock *) a1;
+    func_0200c4f4((s32) this, v1);
     if (a1 != 0) {
         for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
             if (func_0200c37c_inline(b, (struct Unk0200c1f8I *) a1)) {
-                ((Unk0200c37cV *) a1)->func_v0();
+                v1->~CTextureVramBlock();
                 r = 1;
                 if (func_0200c37c_inline2(b) && b != 0) {
                     func_0200c37c_inline3(this, b);
@@ -179,17 +176,10 @@ void Unk020ab014::func_0200c4c4(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (!a1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v2((s32) this + 0xc, a2, a3, a4);
+    ((CTextureBase *) a1)->func_v2(&mUnk_0c, a2, a3, a4);
 }
 
-struct Unk0200c4f4 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ s32 mUnk_1c;
-};
-
-void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1) {
+void func_0200c4f4(s32 a0, CTextureBase *a1) {
     if (!a1 || (a0 = a1->mUnk_0c) == 0) {
         return;
     }

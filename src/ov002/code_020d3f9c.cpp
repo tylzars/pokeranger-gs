@@ -178,7 +178,7 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
 
         for (i = 0, f = 0; i < 7; f += 0xc00, i++) {
             mUnk_2368[i].func_0200be4c(0xc00, 0);
-            mUnk_2368[i].func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0,
+            mUnk_2368[i].func_v2(&data_020ab014.mUnk_0c, 0,
                                  (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
         }
     }
