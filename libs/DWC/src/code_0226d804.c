@@ -30,7 +30,7 @@ u32 DWCi_AC_GetResult(void) {
     if (error == 5) {
         return GetNotFoundAP(hold);
     }
-    return GetNotFoundInet((struct Unkov004_0226d8e0 *) hold);
+    return GetNotFoundInet(hold);
 }
 
 s32 GetProgramaError(u32 error) {

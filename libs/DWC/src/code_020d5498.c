@@ -7,17 +7,11 @@ s32 func_ov027_020d5498(void) {
     return 0x20;
 }
 
-struct Unkov027_020d54a0Z_2 {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u8 mUnk_10;
-};
-
 struct Unkov027_020d56fcB *func_020010ec();
 
 void func_ov027_020d54a0(s32 a0) {
     struct Unkov027_020d56fcB *v1;
     s32 v2;
-    struct Unkov027_020d54a0Z_2 *v3;
 
     if (!data_ov027_020eacb0) {
         v1 = func_020010ec(0x253, 4);
@@ -26,10 +20,8 @@ void func_ov027_020d54a0(s32 a0) {
     }
     v2 = 0;
     do {
-        v3 = (struct Unkov027_020d54a0Z_2 *) ((u8 *) data_ov027_020eacb0 +
-                                              v2);
+        data_ov027_020eacb0->mAidSyncValue[v2] = 0xff;
         v2++;
-        v3->mUnk_10 = 0xff;
     } while (v2 < 8);
     data_ov027_020eacb0->mSyncedValue = 0xff;
     data_ov027_020eacb0->mSyncValue = 0xff;

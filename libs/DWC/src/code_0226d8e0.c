@@ -7,29 +7,19 @@
 #include "code_02079d64.h"
 #include "code_0226da84.h"
 
-struct Unkov004_0226d8e0 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 pad_17[0xb];
-    /* 22 */ u8 mUnk_22;
-};
-
-s32 GetNotFoundInet(struct Unkov004_0226d8e0 *a0) {
+s32 GetNotFoundInet(ACHOLD *a0) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
     s32 v3;
     s32 v4;
 
     v1 = a0->mUnk_22;
-    v2 = a0->mUnk_16;
+    v2 = a0->mEndSequence;
     if (v1 == 0) {
-        v1 = a0->mUnk_15;
+        v1 = a0->mEndType;
     }
     if (v2 < 0xa) {
-        v3 = a0->mUnk_14;
+        v3 = a0->mEndState;
         if (v3 == 3) {
             return 0xffff3864 - v1;
         }
@@ -41,7 +31,7 @@ s32 GetNotFoundInet(struct Unkov004_0226d8e0 *a0) {
     if (v2 < 0xd) {
         return 0xffff34e0 - v1;
     }
-    v4 = a0->mUnk_10;
+    v4 = a0->mNetcheckReturnCode;
     if (v4 == 0) {
         return 0xffff3cb0 - v1;
     }
@@ -99,11 +89,6 @@ extern const u8 data_ov004_022acb38[];
 extern const u8 data_ov004_022acb40[];
 extern u8 data_ov004_022b0160[];
 
-struct Unkov004_0226da84Z {
-    /* 000 */ s32 pad_00[835];
-    /* d0c */ u8 mUnk_d0c;
-};
-
 const u8 data_ov004_022acb30[8] = {0x57, 0x61, 0x79, 0x70, 0x6f, 0x72, 0x74, 0x32};
 const u8 data_ov004_022acb38[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x54};
 const u8 data_ov004_022acb40[12] = "NINTENDOWFC";
@@ -112,7 +97,7 @@ u8 data_ov004_022b0160[9] = "NWCUSBAP";
 s32 DWCi_AC_CheckFreespot(s32 a0) {
     s32 v1;
 
-    v1 = (u32) (((struct Unkov004_0226da84Z *) DWCi_AC_GetMemPtr(0x10))->mUnk_d0c << 0x1c) >> 0x1c;
+    v1 = ((ACWORK *) DWCi_AC_GetMemPtr(AC_MEM_WORK))->mConnectType;
     if ((v1 == 0 || v1 == 6) && strncmp(a0 + 0xc, data_ov004_022acb38, 8) == 0) {
         return 8;
     }
