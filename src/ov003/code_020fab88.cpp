@@ -55,8 +55,7 @@ CCaptureWinState::CCaptureWinState() {}
 
 void CCaptureWinState::Init(CCaptureContext *param_1) {
     CCaptureWinState *a0 = this;
-    CCaptureContext *a1 = param_1;
-    if (!a1->func_ov003_020d40cc()) {
+    if (!param_1->func_ov003_020d40cc()) {
         data_020b617c.func_02021e1c();
         data_020b617c.func_02021d6c(0x137);
     }

@@ -372,12 +372,12 @@ void CFieldContext::func_ov002_020d4ae8(struct Unk020d4140B *info) {
     mUnk_22c4.func_0200e4f0(0x20);
     v4 = &mUnk_22fc;
     v4->func_v3(0x20);
-    func_ov002_020ffb2c(&mUnk_22bc);
+    mUnk_22bc.func_ov002_020ffb2c();
     v5 = 0x411;
     v7 = -v5;
     v8 = v5 + 0x14;
     do {
-        func_ov002_020ffc84(&mUnk_22bc, v5 + v7, v5);
+        mUnk_22bc.func_ov002_020ffc84(v5 + v7, v5);
         v5++;
     } while (v5 < v8);
     mUnk_b0.func_ov002_020d37a8();

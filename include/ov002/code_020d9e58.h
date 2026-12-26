@@ -32,4 +32,3 @@ struct Unkov002_020f6224 {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ class CActorDataManage *mUnk_40;
 };
-

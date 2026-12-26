@@ -38,7 +38,8 @@ public:
     ~UnkStruct_020f8854();
     BOOL func_ov002_020f88ac(const Unk020031ac *a, const Unk020031ac *b, s32 c, s32 d, Unk020031ac *e, s32 *f,
                              Unk020031ac *g, s32 h);
-    s32 func_ov002_020f94d4(struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, struct UnkS32x2 *a4, s32 *a5, struct UnkS32x2 *a6);
+    s32 func_ov002_020f94d4(struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, struct UnkS32x2 *a4, s32 *a5,
+                            struct UnkS32x2 *a6);
     s32 func_ov002_020f97a4(s32 a1, s32 a2);
 
     /* 00 */ struct Unk020f88acG *mUnk_00;

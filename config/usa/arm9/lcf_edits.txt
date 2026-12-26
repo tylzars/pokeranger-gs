@@ -567,7 +567,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P7UnkU8x4ii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$4974 0
+alias func_0200bb50 __arraydtor$5031 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -5290,7 +5290,7 @@ alias _Z19func_ov003_020efc34z _Z19func_ov003_020efc34P19Unkov003_020ef63c_2i 0
 alias _Z19func_ov003_020efd88z _ZN18CSkyCapturePokemon19func_ov003_020efd88Ev 0
 alias _Z19func_ov003_020efebcz _ZN15CCapturePokemon19func_ov003_020efebcEi 0
 alias _Z19func_ov003_020f0a7cz _ZN15CCapturePokemon19func_ov003_020f0a7cEi 0
-alias _Z19func_ov003_020f0fa4z _Z19func_ov003_020f0fa4P17Unkov003_020f0b38i 0
+alias _Z19func_ov003_020f0fa4z _ZN15CCapturePokemon19func_ov003_020f0fa4Ei 0
 alias _Z19func_ov003_020f12e0z _ZN15CCapturePokemon19func_ov003_020f12e0Eii 0
 alias _Z19func_ov003_020f1720z _ZN15CCapturePokemon19func_ov003_020f1720Eiii 0
 alias _Z19func_ov003_020f1904z _ZN15CCapturePokemon19func_ov003_020f1904Ei 0
@@ -8215,12 +8215,12 @@ alias func_ov003_020f6950 _ZN15CCapturePokemon19func_ov003_020f6950Ei 0
 alias func_ov003_020f6bdc _ZN15CCapturePokemon19func_ov003_020f6bdcEh 0
 alias func_ov003_020f6d54 _ZN15CCapturePokemon19func_ov003_020f6d54Ei 0
 alias func_ov003_020f708c _ZN15CCapturePokemon19func_ov003_020f708cEi 0
-alias func_ov003_020f724c _Z19func_ov003_020f724cP15CCapturePokemoni 0
-alias func_ov003_020f72f4 _Z19func_ov003_020f72f4P15CCapturePokemon 0
+alias func_ov003_020f724c _ZN15CCapturePokemon19func_ov003_020f724cEi 0
+alias func_ov003_020f72f4 _ZN15CCapturePokemon19func_ov003_020f72f4Ev 0
 alias func_ov003_020f7314 _ZN15CCapturePokemon19func_ov003_020f7314Et 0
-alias func_ov003_020f741c _Z19func_ov003_020f741cP15CCapturePokemon 0
-alias func_ov003_020f752c _Z19func_ov003_020f752cP15CCapturePokemonP18Unkov003_020f26f4B 0
-alias func_ov003_020f7694 _Z19func_ov003_020f7694P15CCapturePokemon 0
+alias func_ov003_020f741c _ZN15CCapturePokemon19func_ov003_020f741cEv 0
+alias func_ov003_020f752c _ZN15CCapturePokemon19func_ov003_020f752cEP18Unkov003_020f26f4B 0
+alias func_ov003_020f7694 _ZN15CCapturePokemon19func_ov003_020f7694Ev 0
 alias func_ov003_020f7744 _ZN15CCapturePokemon19func_ov003_020f7744Ei 0
 alias func_ov003_020f7804 _ZN15CCapturePokemon19func_ov003_020f7804Et 0
 alias func_ov003_020f7904 _ZN15CCapturePokemon19func_ov003_020f7904Ev 0
@@ -10248,98 +10248,7 @@ alias OSi_ThreadInfo data_020c6560 0x24
 
 alias data_ov002_02121014 _ZTV20CFieldToCaptureState 8
 alias data_ov002_02121034 _ZTV21CFieldToCaptureStateP 8
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+alias data_020b4d90 data_020b4d88 8
+alias data_020b4d94 data_020b4d88 12
+alias _Z14MIi_CpuClear32jPvj MIi_CpuClear32 0
+alias _ZN12Unk02005fc4ZD1Ev _ZN12CPowerManageD0Ev 0

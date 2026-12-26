@@ -29,7 +29,6 @@ struct Unkov003_020f0b38F {
 
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
-void func_ov003_020f158c(struct Unkov003_020f0b38 *a0, CCapturePokemonState *a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 
 struct Unkov003_020feb94B;

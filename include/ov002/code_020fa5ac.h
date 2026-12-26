@@ -65,4 +65,3 @@ struct Unkov002_020fae00B {
     /* 00 */ u8 pad_00[0x3f];
     /* 3f */ u8 mUnk_3f;
 };
-

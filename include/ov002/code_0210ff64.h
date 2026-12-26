@@ -32,4 +32,3 @@ public:
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
     virtual s32 func_v9(CFieldContext *a1);
 };
-

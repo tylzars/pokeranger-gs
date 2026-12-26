@@ -43,4 +43,3 @@ public:
     /* 90 */ CG2DCell *mUnk_90;
     /* 94 */ COBJText *mUnk_94;
 };
-

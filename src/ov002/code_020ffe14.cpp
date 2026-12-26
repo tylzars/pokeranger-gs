@@ -44,7 +44,6 @@
 #include "ov002/code_020d4140.h"
 #include "ov002/code_0210b420.h"
 
-
 static inline s32 func_ov002_020fffb4_inline_j(const u16 *a) {
     return !a;
 }
@@ -204,7 +203,9 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         delta.mUnk_04 = target.mUnk_04 - v2->mUnk_04;
     } else {
         if (a1 != 0) {
-            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, (Unk020031ac *) &target, mUnk_828 != 0 ? 0xe000 : 0x7000, 2, (Unk020031ac *) &hit, (s32 *) &angle, 0, 2) != 0) {
+            if (a1->func_ov002_020f88ac((const Unk020031ac *) v2, (Unk020031ac *) &target,
+                                        mUnk_828 != 0 ? 0xe000 : 0x7000, 2, (Unk020031ac *) &hit, (s32 *) &angle, 0,
+                                        2) != 0) {
                 target = hit;
                 v1 = 1;
             }
@@ -242,8 +243,7 @@ s32 CFieldPlayer::func_ov002_021005e0() {
     s32 v3;
 
     mUnk_7f4 = 0;
-    v1 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74,
-                                                                8);
+    v1 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
     v2 = 1;
     if (v1) {
         v3 = v1->func_02040d1c(v1->func_02040df8(func_v11()));

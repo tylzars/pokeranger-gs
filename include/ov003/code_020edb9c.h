@@ -132,6 +132,7 @@ struct Unkov003_020f26f4B {
     /* 4b */ u8 pad_4b[0x1];
 };
 
+class CCapturePokemonState;
 struct Unk020031ac;
 class CCapturePokemon : public CCaptureActor {
 public:
