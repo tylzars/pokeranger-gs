@@ -1,3 +1,5 @@
+#include "ov003/code_020f26f4.h"
+#include "ov003/code_020edb9c.h"
 #include "unk_plain_types.h"
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020dd640.h"
@@ -258,25 +260,7 @@ struct Unk020b617c_38 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov003_020e2ec4W {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ u16 mUnk_34;
-};
-
-struct Unkov003_020e2ec4V {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
-struct Unkov003_020e2ec4U {
-    /* 000 */ u8 pad_00[0x23e];
-    /* 23e */ u8 mUnk_23e;
-    /* 23f */ u8 pad_23f[0x9];
-    /* 248 */ struct Unkov003_020e2ec4W *mUnk_248;
-    /* 24c */ struct Unkov003_020e2ec4V *mUnk_24c;
-};
-
-void CCapturePlayer::func_v14(Unkov003_020e2ec4U *a1) {
+void CCapturePlayer::func_v14(CCapturePokemon *a1) {
     u32 v1;
     s32 v3;
     s32 v6;

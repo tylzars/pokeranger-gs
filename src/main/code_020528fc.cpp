@@ -888,7 +888,7 @@ void CPokemonSkill::func_v3(CActor *a1, s32 a2) {
     mUnk_17 = mUnk_17 | 1;
 }
 
-void CPokemonSkill::func_v4(CActor *a1, struct UnkS32x2 *a2) {
+void CPokemonSkill::func_v4(CActor *a1, struct Unk020031ac *a2) {
     func_020542f0(a1);
     mUnk_16 = 2;
     mUnk_74.mUnk_00 = a2->mUnk_00;
@@ -900,7 +900,7 @@ void CPokemonSkill::func_v4(CActor *a1, struct UnkS32x2 *a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v5(CActor *a1, struct UnkS32x2 *a2) {
+void CPokemonSkill::func_v5(CActor *a1, struct Unk020031ac *a2) {
     func_020542f0(a1);
     mUnk_16 = 1;
     mUnk_74.mUnk_00 = a2->mUnk_00;
@@ -923,7 +923,7 @@ void CPokemonSkill::func_v6(CActor *a1, s32 a2) {
     func_020546c4();
 }
 
-void CPokemonSkill::func_v7(CActor *a1, struct UnkS32x2 *a2) {
+void CPokemonSkill::func_v7(CActor *a1, struct Unk020031ac *a2) {
     func_020542f0(a1);
     mUnk_1c = 0x78;
     mUnk_16 = 4;

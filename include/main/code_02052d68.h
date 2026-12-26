@@ -91,10 +91,10 @@ public:
     virtual ~CPokemonSkill();
     virtual void func_v2(CActor *a1, s32 a2);
     virtual void func_v3(CActor *a1, s32 a2);
-    virtual void func_v4(CActor *a1, struct UnkS32x2 *a2);
-    virtual void func_v5(CActor *a1, struct UnkS32x2 *a2);
+    virtual void func_v4(CActor *a1, struct Unk020031ac *a2);
+    virtual void func_v5(CActor *a1, struct Unk020031ac *a2);
     virtual void func_v6(CActor *a1, s32 a2);
-    virtual void func_v7(CActor *a1, struct UnkS32x2 *a2);
+    virtual void func_v7(CActor *a1, struct Unk020031ac *a2);
     virtual void func_v8(CActor *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);

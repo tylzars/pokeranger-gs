@@ -2415,8 +2415,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 s32 a = data_020bd32c.func_0205cc5c(mUnk_21cc, mUnk_21d0);
                 Unk0205f25c *b = data_020bd37c.func_0205f25c(a);
                 struct Unk02010668 *c = mUnk_21e0.mUnk_24;
-                CFieldPokemon *d = data_ov002_0212981c
-                                       .func_02012934(func_ov002_020da190(mUnk_21d8), 0);
+                CFieldPokemon *d = data_ov002_0212981c.func_02012934(func_ov002_020da190(mUnk_21d8), 0);
                 d->func_ov002_020f99b4();
                 d->mUnk_860_1 = 1;
                 d->func_02010668(c, func_ov002_020da3fc(mUnk_21d8));
@@ -2465,8 +2464,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
         }
         case 6:
             if (mUnk_21e0.func_ov002_020f62f8()) {
-                CFieldActor *a = (CFieldActor *) (&data_ov002_02129858)
-                                     ->func_02012934(func_ov002_020da1b0(mUnk_21cc), 0);
+                CFieldActor *a =
+                    (CFieldActor *) (&data_ov002_02129858)->func_02012934(func_ov002_020da1b0(mUnk_21cc), 0);
                 struct Unk02010668 *b = mUnk_21e0.mUnk_24;
                 a->func_02010668(b, func_ov002_020da418(mUnk_21cc));
                 a->mUnk_08 = data_020bd32c.func_0205c3a4_inline()->mUnk_160[mUnk_21cc];

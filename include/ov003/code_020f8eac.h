@@ -25,7 +25,7 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(class CCaptureContext *a1);
-    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020f9aec(CCaptureContext *a1);
     void func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1);

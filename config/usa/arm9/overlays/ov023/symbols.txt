@@ -331,16 +331,16 @@ __sinit_ov023_020d8af0 kind:function(arm,size=0x5c) addr:0x020d8af0
 .p__sinit_ov023_020d8ac4 kind:data(word) addr:0x020d8b64
 .p__sinit_ov023_020d8af0 kind:data(word) addr:0x020d8b68
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5704 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5725 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5712 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5733 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5827 kind:data(byte[15]) addr:0x020d8bfc local
+@5848 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5790 kind:data(byte[6]) addr:0x020d8c34 local
-@5795 kind:data(byte[9]) addr:0x020d8c3c local
+@5813 kind:data(byte[6]) addr:0x020d8c34 local
+@5818 kind:data(byte[9]) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
@@ -401,18 +401,18 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4
 _ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
 data_ov023_020d9460 kind:bss addr:0x020d9460
-@5575 kind:bss addr:0x020d9464 local
+@5598 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss(size=0x1b24) addr:0x020d9470
 data_ov023_020daf94 kind:bss(size=0x38) addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@7439 kind:bss(size=0xc) addr:0x020dafd0 local
-@7357 kind:bss addr:0x020dafdc local
+@7499 kind:bss(size=0xc) addr:0x020dafd0 local
+@7417 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss(size=0x27c) addr:0x020dafe8
-@7402 kind:bss addr:0x020db264 local
+@7462 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss(size=0x58) addr:0x020db270
-@7682 kind:bss addr:0x020db2c8 local
+@7739 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss(size=0x18) addr:0x020db2d4
-@3990 kind:bss addr:0x020db2ec local
+@4011 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss(size=0x17c) addr:0x020db2f8
-@7446 kind:bss addr:0x020db474 local
+@7501 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss(size=0x1c) addr:0x020db480

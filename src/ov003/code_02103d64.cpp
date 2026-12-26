@@ -54,8 +54,7 @@ s32 func_ov003_02103d64(UnkS32x3 *a0) {
     v4 = a0->mUnk_08 << 0xc;
     v3 = data_ov003_02123148->mUnk_e58;
     v5 = (Unkov003_02103d64Y *) data_020bd494.func_0205f518(v1);
-    v6 = v3->func_ov003_0210f810(v2, v5->mUnk_00 + 0x6b7, v5->mUnk_08 << 0xc, v4,
-                                                 v5->mUnk_0a << 0xc, 5, -1);
+    v6 = v3->func_ov003_0210f810(v2, v5->mUnk_00 + 0x6b7, v5->mUnk_08 << 0xc, v4, v5->mUnk_0a << 0xc, 5, -1);
     v6->mUnk_9c6 = v5->mUnk_04;
     v6->mUnk_9c4 = v1;
     OS_SPrintf((char *) sp10, (const char *) data_ov003_0211cd8c, v5->mUnk_06);

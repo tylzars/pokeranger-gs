@@ -273,7 +273,7 @@ struct Unkov003_020f3968Z {
 };
 
 CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unkov003_020f3968Z *a3,
-                                                         CCapturePokemonState *a4, CActor *a5) {
+                                                            CCapturePokemonState *a4, CActor *a5) {
     CCapturePokemon *v1;
     Unkov003_020f26f4B *v2;
     s32 v3;

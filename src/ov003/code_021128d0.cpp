@@ -249,4 +249,3 @@ void CSkyUpper::func_ov003_02112c34() {
             break;
     }
 }
-

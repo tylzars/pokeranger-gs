@@ -83,4 +83,3 @@ void CFieldRestartState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldRestartState::func_v3() {}
-

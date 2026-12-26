@@ -40,7 +40,6 @@ struct Unkov002_02100678Z {
 s32 func_ov002_020ffbb0(s32 a0);
 s32 func_ov002_020ffbc8(s32 a0);
 
-
 struct UnkStruct_020ffbc8 {
     UnkStruct_020ffbc8();
     ~UnkStruct_020ffbc8() {}

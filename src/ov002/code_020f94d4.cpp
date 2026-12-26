@@ -154,7 +154,6 @@ CFieldPokemon::CFieldPokemon()
     mUnk_7dc |= 0x80;
 }
 
-
 void CFieldPokemon::func_ov002_020f99b4() {
     UnkS32x4 *v1 __attribute__((aligned(4)));
     UnkS32x4 sp0;

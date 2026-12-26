@@ -113,4 +113,4 @@ void CCommuCapturePlayer::func_v7(s32 a1) {}
 
 void CCommuCapturePlayer::func_v9(s32 a1) {}
 
-void CCommuCapturePlayer::func_v14(Unkov003_020e2ec4U *a1) {}
+void CCommuCapturePlayer::func_v14(CCapturePokemon *a1) {}

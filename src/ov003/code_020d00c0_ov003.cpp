@@ -41,5 +41,3 @@ void func_ov003_020d00c0(void) {
     T6 sp0 = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
     MIi_CpuCopyFast(&sp0, data_ov003_0211de30.mUnk_04, 0x18);
 }
-
-

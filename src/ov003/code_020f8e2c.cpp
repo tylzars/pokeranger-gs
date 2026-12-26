@@ -273,9 +273,6 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
 }
 
 void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
-    UnkS32x8 b32;
-    struct Unk02009e6c b4;
-
     a1->mUnk_28 = a1->mUnk_28 | 4;
     mUnk_28.func_0200e588();
     CActorManage::func_02012868();

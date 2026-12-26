@@ -662,7 +662,7 @@ CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
-s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *a2) {
+s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
     struct Unk0200d080 *p2 = (struct Unk0200d080 *) a2;
     u8 spc[48];
 

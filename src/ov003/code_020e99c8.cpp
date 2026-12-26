@@ -44,7 +44,6 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-
 void CCapturePokeAssistMaelstrom::func_v2() {}
 
 void CCapturePokeAssistMaelstrom::func_v3() {}

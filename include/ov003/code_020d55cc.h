@@ -42,7 +42,8 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-// The type name in the data is CUpperScreenBase: overlay 2 holds a class of the same name and body, and both cannot be linked under one name.
+// The type name in the data is CUpperScreenBase: overlay 2 holds a class of the same name and body, and both cannot be
+// linked under one name.
 class UnkStruct_02112d98 {
 public:
     UnkStruct_02112d98() : mUnk_04(0) {}

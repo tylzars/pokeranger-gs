@@ -308,4 +308,3 @@ s32 func_ov003_020e2380(...);
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
-

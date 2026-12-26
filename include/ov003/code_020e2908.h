@@ -30,7 +30,6 @@ struct Unkov003_020e2accZ {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-
 struct Unkov003_020e2ec4C {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 mUnk_04[0x4];

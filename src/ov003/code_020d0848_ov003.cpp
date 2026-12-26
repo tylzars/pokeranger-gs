@@ -202,7 +202,8 @@ static inline void func_ov003_020d0c58_inline3(u8 a, u8 *b) {
 static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, s32 k, s32 l, s32 i, s32 j,
                                                CCapturePlayer *g, CCapturePlayer *h) {
     if (g->mUnk_160 == 0 && h->mUnk_160 == 0) {
-        if (g->mUnk_170.CLineBase::mUnk_08 != 0 && h->mUnk_170.CLineBase::mUnk_08 != 0 && k == g->mUnk_1c && l == h->mUnk_1c) {
+        if (g->mUnk_170.CLineBase::mUnk_08 != 0 && h->mUnk_170.CLineBase::mUnk_08 != 0 && k == g->mUnk_1c &&
+            l == h->mUnk_1c) {
             struct Unkov003_020d0c58B v;
             v.mUnk_01 = 0x84;
             v.mUnk_00 = i;

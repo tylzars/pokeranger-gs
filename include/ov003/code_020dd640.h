@@ -10,7 +10,7 @@
 #include "ov003/code_020e91e8_ov003.h"
 
 class CCaptureContext;
-struct Unkov003_020e2ec4U;
+class CCapturePokemon;
 struct Unk01ff8050B;
 struct Unk02010668;
 struct UnkStruct_0205aec4;
@@ -86,7 +86,7 @@ public:
     virtual void func_v11(s32 a1);
     virtual void func_v12(s32 a1, s32 a2);
     virtual s32 func_v13(s32 a1, s32 a2);
-    virtual void func_v14(struct Unkov003_020e2ec4U *a1);
+    virtual void func_v14(CCapturePokemon *a1);
     virtual s32 func_v15();
     virtual s32 func_v16();
     void func_ov003_020e0a64();

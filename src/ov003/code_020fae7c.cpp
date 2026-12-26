@@ -75,7 +75,8 @@ void CCaptureRunawayState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020faee8(a1, a2, data_ov003_0211e234, (Unkov003_020e1c74 *) b4);
 }
 
-s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020e1c74 *a4) {
+s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
+                                              Unkov003_020e1c74 *a4) {
     s32 v1;
 
     v1 = mUnk_08 + 1;
@@ -95,4 +96,3 @@ s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCapt
 void CCaptureRunawayState::func_v4(CCaptureContext *a1) {}
 
 void CCaptureRunawayState::func_v3() {}
-

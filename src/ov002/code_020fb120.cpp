@@ -995,7 +995,7 @@ void CFieldWildPokemon::func_ov002_020fcc00(s32 a1) {
                 v6 = func_v11();
                 func_02010968(FX_Atan2Idx(sp0.mUnk_04 - v6->mUnk_04, sp0.mUnk_00 - v6->mUnk_00));
                 CPokemonSkill *s1 = &mUnk_c08;
-                s1->func_v7(this, (struct UnkS32x2 *) &sp0);
+                s1->func_v7(this, (struct Unk020031ac *) &sp0);
             }
             mUnk_bc5 = 2;
             mUnk_bc8 = mUnk_838->mUnk_28;

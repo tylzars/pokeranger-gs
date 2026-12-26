@@ -92,7 +92,6 @@ void CCaptureScene::LoadResource() {
     LoadResourceBase();
 }
 
-
 extern CCaptureBeforeState data_ov003_02122498;
 extern CCaptureNormalState data_ov003_0212250c;
 extern CCaptureWinState data_ov003_02122518;
@@ -192,7 +191,6 @@ s32 CCaptureScene::func_ov003_020d0544() {
     }
     return v2;
 }
-
 
 void CCaptureScene::func_ov003_020d05c4() {
     CCaptureContext *v1;

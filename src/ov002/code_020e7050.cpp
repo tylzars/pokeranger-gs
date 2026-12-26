@@ -147,8 +147,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             struct Unk02010668 *e = mUnk_0c.mUnk_24;
-            CFieldPokemon *f =
-                (&data_ov002_0212981c)->func_02012934(a->func_ov002_020da190(mUnk_64), 0);
+            CFieldPokemon *f = (&data_ov002_0212981c)->func_02012934(a->func_ov002_020da190(mUnk_64), 0);
             f->func_ov002_020f99b4();
             f->mUnk_860_1 = 1;
             f->mUnk_08 = 0x58010fff;

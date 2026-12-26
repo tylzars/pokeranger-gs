@@ -62,8 +62,7 @@ void CFieldToTitleState::func_v0(CFieldContext *a1) {
     if (fade->func_02022580(0) != 1 && fade->func_02022664(0) == 0) {
         fade->func_02022538(0, 0x1e, 1);
     }
-    if (fade->func_02022580(1) != 1 &&
-        fade->func_02022664(1) == 0) {
+    if (fade->func_02022580(1) != 1 && fade->func_02022664(1) == 0) {
         fade->func_02022538(1, 0x1e, 1);
     }
     a1->mUnk_1f64 = 0xcbaff;
@@ -86,4 +85,3 @@ void CFieldToTitleState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CFieldToTitleState::func_v3() {}
-

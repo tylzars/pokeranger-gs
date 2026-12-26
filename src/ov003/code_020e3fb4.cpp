@@ -85,7 +85,6 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     return 1;
 }
 
-
 struct Unkov003_020e413cZ {
     /* 00 */ u8 pad_00[0x3e];
     /* 3e */ u8 mUnk_3e;
