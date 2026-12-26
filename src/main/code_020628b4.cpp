@@ -250,6 +250,11 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
 
 Unk020628b4 data_020bd52c;
 
+// nothing reads these two
+extern const s32 data_0209c8ec;
+const s32 data_0209c8ec = 4;
+u8 data_020c1534[0x68];
+
 struct Unk0209c8f0 {
     u8 mUnk_00[0x10];
 };

@@ -1040,9 +1040,9 @@ src/main/code_020628b4.cpp:
     .text       start:0x020628b4 end:0x02062ee0
     .init       start:0x02096690 end:0x020966bc
     .ctor       start:0x020a1c3c end:0x020a1c40
-    .rodata     start:0x0209c8f0 end:0x0209c900
+    .rodata     start:0x0209c8ec end:0x0209c900
     .data       start:0x020a9304 end:0x020a9324
-    .bss        start:0x020bd520 end:0x020c1534
+    .bss        start:0x020bd520 end:0x020c159c
 
 // provisional: file name and boundaries
 src/main/code_02062d28.cpp:
