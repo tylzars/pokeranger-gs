@@ -10446,5 +10446,6 @@ alias data_ov003_0211c384 _ZTV17CCaptureLoseState 8
 alias data_ov003_0211c3c8 _ZTV20CCaptureRunawayState 8
 
 alias _Z13func_02061e80P6TPData _ZN19CMultiPlayMenuScene12LoadResourceEv 0
-alias data_020bd320 @2976 0
-alias data_020a26fc _ZTV11CGameSystem 8
+alias data_ov003_0211aad8 _ZTV34CCaptureBeforeEventActorDataManage 8
+alias data_ov003_0211aae8 _ZTV35CCapturePokemonSkillActorDataManage 8
+alias data_ov003_0211aaf8 _ZTV23CCaptureActorDataManage 8

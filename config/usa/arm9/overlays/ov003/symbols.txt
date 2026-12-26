@@ -2107,18 +2107,18 @@ data_ov003_0211aa30 kind:data(any) addr:0x0211aa30
 data_ov003_0211aa88 kind:data(any) addr:0x0211aa88
 data_ov003_0211aa9c kind:data(any) addr:0x0211aa9c
 data_ov003_0211aaa4 kind:data(any) addr:0x0211aaa4
-_ZTI35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211aaac
-_ZTI34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211aab8
-_ZTI23CCaptureActorDataManage kind:data(any) addr:0x0211aac4
+_ZTI35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211aaac weak
+_ZTI34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211aab8 weak
+_ZTI23CCaptureActorDataManage kind:data(any) addr:0x0211aac4 weak
 _ZTV34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211aad0
 data_ov003_0211aad8 kind:data(any) addr:0x0211aad8
 _ZTV35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211aae0
 data_ov003_0211aae8 kind:data(any) addr:0x0211aae8
 _ZTV23CCaptureActorDataManage kind:data(any) addr:0x0211aaf0
 data_ov003_0211aaf8 kind:data(any) addr:0x0211aaf8
-_ZTS23CCaptureActorDataManage kind:data(any) addr:0x0211ab00
-_ZTS34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211ab1c
-_ZTS35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211ab44
+_ZTS23CCaptureActorDataManage kind:data(any) addr:0x0211ab00 weak
+_ZTS34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211ab1c weak
+_ZTS35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211ab44 weak
 _ZTI16CCaptureParticle kind:data(any) addr:0x0211ab6c weak
 _ZTS16CCaptureParticle kind:data(any) addr:0x0211ab78 weak
 _ZTV16CCaptureParticle kind:data(any) addr:0x0211ab8c

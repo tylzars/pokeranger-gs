@@ -117,8 +117,6 @@ u8 data_ov003_0211a914[276] = {
     0xc9, 0x19, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0, 0xe1, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
     0xe4, 0x18, 0, 0, 1,    0,    0,    0,    0x65, 0, 0, 0, 0xe,  0x19, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
     0xf,  0x19, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0};
-s8 data_ov003_0211aa9c[5] = "init";
-u8 data_ov003_0211aaa4[5] = "main";
 
 void func_ov003_020d18d8(struct Unkov003_020d18d8 *a0, s32 a1) {
     s32 v1;
@@ -418,8 +416,8 @@ void CCaptureContext::func_ov003_020d1d38() {
     ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     if (v2->mUnk_14 > 0) {
         data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
-        func_0206394c((s32) &data_020c15a8, data_ov003_0211aa9c);
-        data_020c15a8.func_02063894(data_ov003_0211aaa4);
+        func_0206394c((s32) &data_020c15a8, (s8 *) "init");
+        data_020c15a8.func_02063894((u8 *) "main");
     }
     mUnk_58 = 0;
     mUnk_5c = 0;
@@ -716,6 +714,7 @@ void CCaptureContext::func_v5(s32 a1) {
     }
     func_ov003_020d2a64(a1);
 }
+
 #pragma dont_inline reset
 
 static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
@@ -821,6 +820,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
         data_ov003_0211e224.mUnk_10->mUnk_d8[k] = 0;
     }
 }
+
 #pragma optimize_for_size reset
 
 s32 CCaptureContext::func_ov003_020d2e58() {
@@ -980,6 +980,7 @@ void func_ov003_020d3198(s32 a0) {
     }
     func_ov003_020e4824((Unkov003_020e4824C **) manager, 0, (UnkU8x2 *) b, count);
 }
+
 #pragma opt_propagation reset
 
 void CCaptureContext::func_ov003_020d3208(s32 a1) {
@@ -1489,8 +1490,6 @@ s32 func_ov003_020d3d80(CCaptureContext *a0, s32 a1) {
     return 0;
 }
 
-u8 data_ov003_0211e514[4];
-
 s32 func_ov003_020d3f24(CCaptureContext *a0, struct Unkov003_020d1578B *a1) {
     s32 v1;
     UnkStruct_020b617c *v2;
@@ -1651,24 +1650,6 @@ void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0) {
     a0->mUnk_2d = a0->mUnk_2d & ~1;
 }
 
-CCaptureActorDataManage::~CCaptureActorDataManage() {}
-
-CCaptureBeforeEventActorDataManage::~CCaptureBeforeEventActorDataManage() {}
-
-CCapturePokemonSkillActorDataManage::~CCapturePokemonSkillActorDataManage() {}
-
-void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a3 >= 1) {
-        OS_Terminate();
-    }
-    a0[a3].mUnk_00 = a1;
-    a0[a3].mUnk_04 = a2;
-}
-
-UnkStruct_020d4908::UnkStruct_020d4908() {}
-
-UnkStruct_020d4908::~UnkStruct_020d4908() {}
-
 typedef s32 (*FN)(...);
 extern u8 data_ov003_0211e514[];
 
@@ -1683,46 +1664,3 @@ struct Unkov003_020d4774 {
     /* 1524 */ u8 pad_1524[0x8];
     /* 152c */ s32 mUnk_152c;
 };
-
-void func_ov003_020d4774(s32 a0) {
-    struct Unkov003_020d4774 *o = (struct Unkov003_020d4774 *) a0;
-    u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    class CActor *v4;
-    class CActor *v5;
-
-    v1 = 0;
-    v2 = a0;
-    do {
-        func_0205aea4((struct Unk0205aea4 *) v2, 2);
-        func_0205af14((struct Unk0205af14X *) v2, 0x1000160, (s32) ge4dc, 0);
-        func_0205b294((struct Unk0205b294 *) v2, 0x8a8);
-        ((UnkStruct_0205aec4 *) v2)->func_0205b1f8(0, 0x2000, 0xd);
-        v2 += 0x5d4;
-        v1++;
-    } while (v1 < 3);
-    func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[1]), 0x28, 1);
-    func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[2]), 0x28, 1);
-    func_0205b46c((struct Unk0205b46c *) (&o->mUnk_00[2]), 0x7fff);
-    v3 = (s32) func_0200e61c((CActorDataManage *) ge4dc, 0x1000160, -1, 0x45);
-    if (v3 != 0) {
-        o->mUnk_117c.func_02010668((void *) v3, 0);
-        v4 = &o->mUnk_117c;
-        v4->func_v5(0x400, 1);
-        o->mUnk_117c.mUnk_128 = 1;
-        o->mUnk_117c.mUnk_130 = 0x8ab;
-        o->mUnk_1350.func_02010668((void *) v3, 0);
-        v5 = &o->mUnk_1350;
-        v5->func_v5(0x800, 1);
-        o->mUnk_1350.mUnk_128 = 1;
-        o->mUnk_1350.mUnk_130 = 0x8a8;
-    }
-    o->mUnk_152c = 0;
-    *(s32 *) data_ov003_0211e514 = 2;
-}
-
-void func_ov003_020d48fc(struct Unk0205b1f8 *a0, s32 a1) {
-    func_ov003_020d4908(a0, a1);
-}

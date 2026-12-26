@@ -22,8 +22,6 @@ extern void (*data_020a9498[57])(void);
 extern u8 data_ov003_0211a89c[];
 extern u8 data_ov003_0211a8cc[];
 extern u8 data_ov003_0211a914[];
-extern s8 data_ov003_0211aa9c[];
-extern u8 data_ov003_0211aaa4[];
 extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
 extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
 extern class CCaptureUpper data_ov003_0211e524;
@@ -735,9 +733,9 @@ struct Unkov003_020d41c8Z;
 struct Unkov003_020d42f4Z;
 struct Unkov003_020e45d8;
 
-class CCaptureBeforeEventActorDataManage : public CActorDataManage {
+class CCaptureActorDataManage : public CActorDataManage {
 public:
-    virtual ~CCaptureBeforeEventActorDataManage();
+    virtual ~CCaptureActorDataManage();
 };
 
 class CCapturePokemonSkillActorDataManage : public CActorDataManage {
@@ -745,9 +743,9 @@ public:
     virtual ~CCapturePokemonSkillActorDataManage();
 };
 
-class CCaptureActorDataManage : public CActorDataManage {
+class CCaptureBeforeEventActorDataManage : public CActorDataManage {
 public:
-    virtual ~CCaptureActorDataManage();
+    virtual ~CCaptureBeforeEventActorDataManage();
 };
 
 struct Unkov003_020d41c8Z {
