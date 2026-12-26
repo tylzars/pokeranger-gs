@@ -70,21 +70,21 @@ void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
         case 1:
             break;
         case 0:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) != 2) {
                 return;
             }
             p1->mUnk_1850 = 1;
             break;
         case 2:
         case 4:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) != 2) {
                 return;
             }
-            func_ov023_020d0ff8((Unkov023_020d0ff8 *) p1);
+            func_ov023_020d0ff8(p1);
             p1->mUnk_1850 = 3;
             break;
         case 3:
-            if (func_ov023_020d7fc8((Unkov023_020d7fc8 *) &p1->mUnk_1878) == 2) {
+            if (func_ov023_020d7fc8(&p1->mUnk_1878) == 2) {
                 p1->mUnk_1850 = 4;
             }
             break;
@@ -94,3 +94,5 @@ void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
 void CWaterEventState::func_v4(CWaterContext *a1) {}
 
 void CWaterEventState::func_v3() {}
+
+CWaterEventState::~CWaterEventState() {}

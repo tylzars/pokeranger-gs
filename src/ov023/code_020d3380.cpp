@@ -73,7 +73,7 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     v1 = 4;
     v2 = 0;
     while (v2 < mUnk_04) {
-        v3 = (struct Unkov023_020d33a0X *) ((CActorManage *) this)->func_02012934(0, 1);
+        v3 = (struct Unkov023_020d33a0X *) func_02012934(0, 1);
         ((CActor *) v3)->func_v7();
         v3->mUnk_08 = v2 | 0x10000000;
         v3->mUnk_1d2 = v1;
@@ -108,9 +108,7 @@ CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
 
     v1 = (CSkyCapturePokemon *) ((CActorManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        ((CActor *) v1)
-            ->func_02010668((void *) (s32) data_ov023_020d9470.mUnk_1814.func_0200e724(a2,
-                                                         0xff, 5, 0, 0, 0, 0, 0, 0),
+        (v1)->func_02010668((void *) (s32) data_ov023_020d9470.mUnk_1814.func_0200e724(a2, 0xff, 5, 0, 0, 0, 0, 0, 0),
                             0);
         v1->func_v6();
         v1->func_v5(2, 0);

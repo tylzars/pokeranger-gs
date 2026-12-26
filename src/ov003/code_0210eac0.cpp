@@ -51,7 +51,7 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CCaptureActorDataManage *a1) {
     if (!mUnk_08) {
         return;
     }
-    v1 = (Unk02010668 *) (a1)->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
+    v1 = (a1)->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
     mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
@@ -182,7 +182,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
         func_ov003_0210ef20_inline_a(v2, pos);
         func_ov003_0210ef20_inline_b(v2, pos);
         v2->func_v6();
-        ((CSkyEnvEffect *) v2)->func_ov003_0210f230();
+        v2->func_ov003_0210f230();
     }
     if (mUnk_48 & 1) {
         CSkyEnvEffect *v12 = (CSkyEnvEffect *) func_ov003_0210eee4();

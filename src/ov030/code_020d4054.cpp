@@ -181,8 +181,7 @@ void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
     mUnk_c90.mUnk_c30 = 0x67000;
     v2 = a1->mUnk_9c;
     v3 = (s32) data_020bd32c.func_0205c3a4_inline();
-    mUnk_c90.func_ov030_020d5038((struct UnkU8x2 *) (v3 + 0x1f0c + (v2 << 9)),
-                        *(u8 *) ((u8 *) v3 + v2 + 0x5d0c));
+    mUnk_c90.func_ov030_020d5038((struct UnkU8x2 *) (v3 + 0x1f0c + (v2 << 9)), *(u8 *) ((u8 *) v3 + v2 + 0x5d0c));
     mUnk_c90.func_ov030_020d5088();
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_40);
     mUnk_40.func_0203ead4(v1);
@@ -208,8 +207,8 @@ void CSignMemoOverwriteState::func_v17() {
     s32 v9;
 
     v1 = &data_020aa770;
-    data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
-    data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
+    func_02008e30((Unk02008e30 *) (&data_020aa714), 0, 0, 0xe, 0x1000117);
+    func_02008e30((Unk02008e30 *) (&data_020aa714), 0, 0, 0xf, 0x1000116);
     v3 = new CBGText();
     v3->func_02006544(2, 6, 3);
     v3->func_v2(1);

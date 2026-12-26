@@ -120,7 +120,7 @@ void CSkyRatiButton::func_ov003_021176f8() {
         return;
     }
     v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    func_02010668((Unk02010668 *) ((CActorDataManage *) &data_ov003_0211e4dc)->func_0200e61c((s32) v1, 1, 0x45), 0);
+    func_02010668(data_ov003_0211e4dc.func_0200e61c((s32) v1, 1, 0x45), 0);
     func_v5(1, 0);
     func_v9(0x100000, 0xc0000);
     mUnk_128 = 1;
@@ -222,9 +222,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
                 } else {
                     v5 = (s32 *) 0xfd;
                 }
-                ((UnkStruct_020b617c *) &data_020b617c)
-                    ->func_020220cc((s32) ((Unkov003_02117930W *) data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e,
-                                    (s32) 0x40);
+                (&data_020b617c)->func_020220cc((s32) (data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e, (s32) 0x40);
                 return 1;
             }
         }

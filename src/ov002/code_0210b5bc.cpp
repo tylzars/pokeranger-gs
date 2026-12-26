@@ -118,7 +118,7 @@ void CCommuPlayer::func_v2(s32 a1) {
         return;
     }
     v1 = func_v11();
-    ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(UnkS32x2 *) &v1->mUnk_00);
+    mUnk_1248.func_v9(*(UnkS32x2 *) &v1->mUnk_00);
     mUnk_1248.func_v5(a1);
 }
 
@@ -132,10 +132,10 @@ void CCommuPlayer::func_v3() {
 
 void CCommuPlayer::func_ov002_0210b72c() {
     func_ov002_02100678();
-    if (((CFieldActor *) this)->mUnk_1d8.mUnk_3b4 == 4) {
+    if (mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }
-    ((CActorIcon *) (&((CFieldActor *) this)->mUnk_1d8))->func_0204f3a8(4);
+    ((CActorIcon *) (&mUnk_1d8))->func_0204f3a8(4);
     data_020b617c.func_0202208c(0);
 }
 

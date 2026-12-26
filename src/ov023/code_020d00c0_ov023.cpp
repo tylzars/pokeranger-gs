@@ -11,7 +11,6 @@
 #include "gx_inlines.h"
 #include "ov002/code_020e6f90.h"
 
-
 CWaterScene::CWaterScene() {}
 
 CWaterScene::~CWaterScene() {}
@@ -144,7 +143,7 @@ void CWaterScene::func_ov023_020d053c() {
     v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    ((CRenderer *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
+    v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
     v2->func_ov023_020d0ca8();
     v3 = mUnk_10;
     if (v3) {

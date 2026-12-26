@@ -173,7 +173,7 @@ void CSkyGamePlayerControl::func_ov003_021180d4(struct Unkov003_0211806cB *a1, s
             v2->mUnk_8a4 = 1;
         }
     }
-    ((CSkyGamePlayerControl *) this)->func_ov003_021181a0((Unkov003_0211806cB *) a1, 1);
+    func_ov003_021181a0(a1, 1);
     if (a2 != 0) {
         mUnk_30 += 0x333;
         if (mUnk_30 > mUnk_34) {

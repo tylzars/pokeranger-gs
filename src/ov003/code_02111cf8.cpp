@@ -95,7 +95,7 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 2;
         v4->func_v7();
         v4->mUnk_08 = v3 | 0x20000000;
-        v4->mUnk_1d8 = (Unkov003_02122cd8 *) &data_ov003_02122cd8[2];
+        v4->mUnk_1d8 = &data_ov003_02122cd8[2];
         v5 = mUnk_04;
         v3++;
     } while (v3 < v5);
@@ -156,7 +156,8 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
             if (v5 && !v5->mUnk_04_0) {
                 v6 = &mUnk_18[a4];
                 ((CSkyShadow *) v5)
-                    ->func_ov003_0210a90c((CCaptureActorDataManage *) &data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
+                    ->func_ov003_0210a90c((CCaptureActorDataManage *) &data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1,
+                                          5);
                 v5->func_v5(1, 0);
                 v5->func_ov003_021125a0();
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;
@@ -167,8 +168,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
                 v5->func_v10(&a1);
                 v5->mUnk_1d4 = 2;
                 v5->func_v6();
-                data_ov003_02122cd8[2].func_ov003_021008d8((UnkS32x6 *) &a1,
-                                    a3, &sp4c);
+                data_ov003_02122cd8[2].func_ov003_021008d8((UnkS32x6 *) &a1, a3, &sp4c);
                 v5->mUnk_22c = a3;
                 s32 v8 = 0x60000 - a2.mUnk_04;
                 s32 v9 = a2.mUnk_00 - 0x80000;

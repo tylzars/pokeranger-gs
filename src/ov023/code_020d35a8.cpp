@@ -273,7 +273,7 @@ void CWaterEnemyObject::func_ov023_020d3de0() {
         return;
     }
     *(u32 *) &mUnk_1d8 = *(u32 *) &mUnk_1d8 & -0x80000001;
-    ((CActorIcon *) &mUnk_33c)->func_0204f508();
+    mUnk_33c.func_0204f508();
 }
 
 void CWaterEnemyObject::func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3) {

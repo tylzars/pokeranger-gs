@@ -105,7 +105,8 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
     s32 v3;
 
     v2 = a1->mUnk_04.mUnk_04.mUnk_00.mUnk_00;
-    mUnk_0c.func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 >> 0xc) + 0x60, v2, a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04);
+    mUnk_0c.func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04 >> 0xc) + 0x60, v2,
+                                a1->mUnk_04.mUnk_04.mUnk_00.mUnk_04);
     v3 = mUnk_04;
     switch (v3) {
         case 0:
@@ -131,13 +132,13 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
 }
 
 void CDemoWaterState::func_v5(CDemoContext *a1) {
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d63a8();
+    mUnk_0c.func_ov028_020d63a8();
     a1->mUnk_17c.func_0200e978();
     a1->mUnk_1d8->func_ov028_020d42a8();
 }
 
 void CDemoWaterState::func_v3() {
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((UnkS32x2 *) &data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00);
+    mUnk_0c.func_ov028_020d6cb0((UnkS32x2 *) &data_ov028_020dd700->mUnk_04.mUnk_04.mUnk_00);
 }
 
 s32 func_ov028_020d9e38(...);

@@ -56,7 +56,6 @@ void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_021123dc();
 }
 
-
 void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *p1 = (CCommuContext *) a1;
     s32 v1;
@@ -74,7 +73,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 v13;
 
     ((&(this)->mUnk_10))->func_ov002_020d3cf0();
-    ((CFieldTargetLineHandle *) & mUnk_10)->func_ov002_020d3d10();
+    (&mUnk_10)->func_ov002_020d3d10();
     v1 = mUnk_bc;
     switch (v1) {
         case 0:
@@ -135,7 +134,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 0xb:
-            ((CCommuFieldTargetClearState *) this)->CCommuFieldTargetClearState::func_v4((CFieldContext *) p1);
+            CCommuFieldTargetClearState::func_v4(p1);
             (p1->func_v11(-1))->func_ov002_021005e0();
             p1->mUnk_1f18 = 1;
             p1->mUnk_1f1c = 0;
@@ -362,7 +361,7 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
         v6 = (CActor *) v1->mUnk_4e8.func_0202a30c();
-        ((CActor *) v6)->func_02010668((void *) v3, 0);
+        v6->func_02010668((void *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
             v6->func_v5(1, 0);

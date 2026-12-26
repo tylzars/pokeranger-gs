@@ -146,7 +146,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     struct Unk02010668 *v1;
     u16 *v2;
 
-    v1 = (struct Unk02010668 *) (struct UnkS32x3 *) data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
+    v1 = (struct Unk02010668 *) data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         data_020b617c.func_02022058();
         data_020aa0c8.func_02000ff0(3);
@@ -185,7 +185,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
     v1 = mUnk_23;
     switch (v1) {
         case 1:
-            if ((&mUnk_4b4)->func_0200eb58() == 0) {
+            if (mUnk_4b4.func_0200eb58() == 0) {
                 return 0;
             }
             v2 = (s32) mUnk_4b4.func_0200e61c(mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
@@ -211,7 +211,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             } else {
                 mUnk_f8.func_02010668((void *) v2, 0);
             }
-            mUnk_2c = (s32) ((CScriptData *) mUnk_d8)->func_02021700();
+            mUnk_2c = (s32) mUnk_d8->func_02021700();
             ((ScriptRunner *) mUnk_30)->Reset();
             v7 = (s32) data_ov003_0211e4dc.func_0200e61c(0x18e3, 1, 0x45);
             if (v7 != 0) {
@@ -232,7 +232,7 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
     CPokemonSkill *v2;
 
     mUnk_4b4.func_0200ecd8();
-    ((CBinaryFile *) mUnk_d8)->func_02002150();
+    mUnk_d8->func_02002150();
     mUnk_f0 = 0;
     v1 = (struct UnkS32x3 *) mUnk_f8.mUnk_1c;
     if (v1 != 0) {
@@ -241,7 +241,7 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
     }
     v2 = mUnk_f4;
     if (v2 && v2->mUnk_194 == &mUnk_4b4) {
-        ((CPokemonSkill *) v2)->func_020532f0();
+        v2->func_020532f0();
     }
     mUnk_4b4.func_0200e978();
 }
@@ -262,7 +262,7 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
         v1.mUnk_04 = -0x40000;
         v1.mUnk_08 = 0x180000;
         v1.mUnk_0c = 0x180000;
-        ((CPokemonSkill *) mUnk_f4)->func_02055e5c((struct UnkS32x4 *) &v1);
+        mUnk_f4->func_02055e5c((struct UnkS32x4 *) &v1);
     }
     func_ov003_020eb088();
     gGameData.func_02001d9c();

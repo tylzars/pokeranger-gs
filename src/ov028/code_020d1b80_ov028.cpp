@@ -11,7 +11,6 @@
 #include "code_02094ec4.h"
 #include "main/code_0206149c.h"
 
-
 s32 func_ov028_020d1b80(s32 (*a0)()) {
     if (a0 != 0) {
         a0();
@@ -174,7 +173,7 @@ void CDemoScene::func_ov028_020d21cc() {
     CDemoContext *v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    ((CRenderer *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04.mUnk_04.mUnk_00);
+    v1->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04.mUnk_04.mUnk_00);
     UnkS32x2 saved = *(UnkS32x2 *) &v2->mUnk_04.mUnk_04.mUnk_00;
     UnkS32x2 pos = saved;
     if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {

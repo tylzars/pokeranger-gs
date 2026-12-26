@@ -171,8 +171,7 @@ void Unkov003_02102004::func_ov003_02102248() {
 }
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0) {
-    return (CSkyEnemyObject *) (Unk02012e2cZ *) ((CActorManage *) data_ov003_02123148->mUnk_e58)
-        ->func_02012e2c(a0 | 0x10000000);
+    return (CSkyEnemyObject *) data_ov003_02123148->mUnk_e58->func_02012e2c(a0 | 0x10000000);
 }
 
 s32 func_ov003_0210229c(s32 *a0) {
@@ -191,7 +190,7 @@ s32 func_ov003_021022d4(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_021022f0(UnkS32x7 *a0) {
-    ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 

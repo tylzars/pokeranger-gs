@@ -55,7 +55,7 @@ s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
     Unk02012f04_2 *v2;
     Unk02012f04_2 b0;
 
-    b0.func_02012f04((CActorManage *) data_ov003_0211e22c);
+    b0.func_02012f04(data_ov003_0211e22c);
     v1 = (Unkov003_020e99d0Z *) (void *) b0.func_02012f54();
     if (v1) {
         v2 = &b0;

@@ -511,8 +511,8 @@ s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
     struct FoundParent *e;
 
     v1 = GetParentTable();
-    v2 = AddFoundParent_inline((u8 *) ((Unkov027_020da5a8 *) a1)->mBssid);
-    v3 = AddFoundParent_inline2((u8 *) ((Unkov027_020da5a8 *) a1)->mBssid);
+    v2 = AddFoundParent_inline((u8 *) a1->mBssid);
+    v3 = AddFoundParent_inline2((u8 *) a1->mBssid);
     for (v4 = 0; v4 < 1; v4++) {
         e = &v1->mParents[v4];
         if (e->mMacAddressTail == v2.mUnk_00 && e->mMacAddressHead == v3.mUnk_00) {
@@ -520,8 +520,8 @@ s32 AddFoundParent(WirelessMessage *a0, Unkov027_020da5a8 *a1) {
         }
         if (v1->mParents[v4].mMacAddressTail == 0) {
             v1->mParents[v4].mMacAddressTail = v2.mUnk_00;
-            v1->mParents[v4].mFirstWords = ((Unkov027_020da5a8 *) a1)->mFirstWords;
-            v1->mParents[v4].mSecondWords = ((Unkov027_020da5a8 *) a1)->mSecondWords;
+            v1->mParents[v4].mFirstWords = a1->mFirstWords;
+            v1->mParents[v4].mSecondWords = a1->mSecondWords;
             v1->mParents[v4].mMacAddressHead = v3.mUnk_00;
             v1->mParents[v4].mAid = a0->mAid;
             return 1;
@@ -547,7 +547,7 @@ s32 ProcessLinkScanResult(WirelessMessage *a0) {
     struct LinkChildWork *v6;
     s32 v7;
 
-    v1 = (Unkov027_020da5a8 *) GetBeaconBuffer();
+    v1 = GetBeaconBuffer();
     v2 = GetParentTable();
     if (ResetLinkIfEndRequested() != 0) {
         return 1;
@@ -572,8 +572,7 @@ s32 ProcessLinkScanResult(WirelessMessage *a0) {
     GetParentTable();
     NopLinkScanResult();
     if (a0->mGameInfoLength >= 8 && v1->mGgid == GetWirelessGgid() &&
-        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic &&
-        GetLinkTagVersion() >= (u32) v1->mFixedHeader.mVersion &&
+        GetLinkTagProtocolId() == v1->mFixedHeader.mMagic && GetLinkTagVersion() >= (u32) v1->mFixedHeader.mVersion &&
         GetGameTagMatchId() == v1->mCallerHeader.mMatchId) {
         if (AddFoundParent(a0, v1) != 0) {
             v6 = GetParentTable();
@@ -608,7 +607,7 @@ void StartLinkScanCallback(WirelessMessage *a) {
         }
         switch (a0->mReplyState) {
             case 5:
-                if (ProcessLinkScanResult((WirelessMessage *) a0) != 0) {
+                if (ProcessLinkScanResult(a0) != 0) {
                     return;
                 }
             case 4:

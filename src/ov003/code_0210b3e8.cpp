@@ -28,7 +28,7 @@ void CSkyShadow::func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov
     func_v5(1, 0);
     mUnk_13c = 0x10;
     mUnk_148.mUnk_8a = 6;
-    mUnk_1d8 = (struct Unkov003_02122cd8 *) a2;
+    mUnk_1d8 = a2;
     mUnk_128 = 1;
     mUnk_130 = 0;
     mUnk_1e8 = mUnk_1e8 | 0x49;
@@ -62,8 +62,7 @@ void CSkyShadow::func_v2(s32 a1) {
     }
     if (v1->mUnk_13c != 0) {
         if ((mUnk_1e8 & 0x80000000) != 0) {
-            mUnk_1d8->func_ov003_021008d8((struct UnkS32x6 *) v1->func_v11(),
-                                v1->mUnk_22c, &sp0);
+            mUnk_1d8->func_ov003_021008d8((struct UnkS32x6 *) v1->func_v11(), v1->mUnk_22c, &sp0);
         } else {
             sp0.x = v1->mUnk_1dc.x;
             sp0.y = v1->mUnk_1dc.y;
