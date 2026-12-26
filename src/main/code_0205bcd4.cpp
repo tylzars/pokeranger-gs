@@ -296,7 +296,10 @@ void Unk020bd32c::func_0205c668() {
     func_0205bd10_inline()->mUnk_00_14 = 0;
 }
 
-// non-matching: regs, order
+static inline s32 func_0205c790_inline(s32 a1, s32 a2) {
+    return func_0205bd10_inline()->mUnk_6a[a1][a2];
+}
+
 s32 Unk020bd32c::func_0205c790(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -320,7 +323,7 @@ s32 Unk020bd32c::func_0205c790(s32 a1, s32 a2, s32 a3) {
         }
     }
     for (v1 = 0; v1 < 9; v1++) {
-        if (func_0205bd10_inline()->mUnk_6a[a3][v1] <= -1) {
+        if (func_0205c790_inline(a3, v1) < 0) {
             func_0205bd10_inline()->mUnk_6a[a3][v1] = a1;
             func_0205bd10_inline()->mUnk_bc[a3][v1] = a2;
             return v1 + 1;
