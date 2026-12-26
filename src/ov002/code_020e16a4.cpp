@@ -73,38 +73,10 @@
 #include "main/code_02013b3c.h"
 #include "ov002/code_020d7cb4.h"
 
-struct Unkov002_020e16a4X {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020e16a4W {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unkov002_020e16a4V {
-    /* 0000 */ struct Unkov002_020e16a4X *mUnk_00;
-    /* 0004 */ s32 pad_04[43];
-    /* 00b0 */ u8 mUnk_b0[0x40];
-    /* 00f0 */ s32 mUnk_f0;
-    /* 00f4 */ s32 mUnk_f4;
-    /* 00f8 */ s32 pad_f8[1939];
-    /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
-    /* 1f48 */ struct Unkov002_020e16a4W *mUnk_1f48;
-    /* 1f4c */ s32 pad_1f4c[6];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ s32 pad_1f68[145];
-    /* 21ac */ s32 mUnk_21ac;
-};
-
 struct P020e16a4 {
     s32 x, y;
 };
-void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
-    struct Unkov002_020e16a4V *a1 = (struct Unkov002_020e16a4V *) param_1;
+void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
     for (s32 i = 0; i < 0x10; i++) {
         mUnk_48[i] = -1;
         mUnk_88[i] = 0;
@@ -118,7 +90,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
         mUnk_148[i] = -1;
     }
     mUnk_174 = a1->mUnk_21ac;
-    P020e16a4 v = *(P020e16a4 *) &a1->mUnk_f0;
+    P020e16a4 v = *(P020e16a4 *) &a1->mUnk_b0.mUnk_40;
     s32 v8 = data_020b61b0.func_02022580(0);
     if (v8 == 1 || mUnk_174 == 0) {
         if (v.x == 0 && v.y == 0) {
@@ -127,7 +99,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
             P020e16a4 z;
             z.x = 0;
             z.y = 0;
-            ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+            a1->mUnk_b0.func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
             mUnk_cc = 1;
         }
         if (mUnk_174 != 0) {
@@ -136,7 +108,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
             a1->mUnk_1f64 = 0xcbaff;
         }
     } else {
-        struct Unkov002_020e16a4W *v12 = a1->mUnk_1f48;
+        CFieldUpper *v12 = a1->mUnk_1f48;
         v12->mUnk_1c = 0;
         v12->mUnk_14 = 0;
         a1->mUnk_1f48->mUnk_18 = 0;
@@ -148,17 +120,17 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
             P020e16a4 z;
             z.x = 0;
             z.y = 0;
-            ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+            a1->mUnk_b0.func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
         }
     }
     ((ScriptRunner *) mUnk_17c)->func_02065940((u8 *) mUnk_1a0, 0x80);
-    ((CActor *) (((UnkVirtuals *) a1)->func_v11(-1)))->func_02010a04(1, 0);
+    a1->func_v11(-1)->func_02010a04(1, 0);
     func_ov002_02105c3c(a1->mUnk_1f44);
     mUnk_178 = 0;
     mUnk_3a0 &= ~1;
     mUnk_3a0 &= ~2;
     mUnk_3a0 &= ~4;
-    ((CFieldContext *) a1)->func_ov002_020da5d4();
+    a1->func_ov002_020da5d4();
 }
 
 static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {

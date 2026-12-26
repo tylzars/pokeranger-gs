@@ -51,25 +51,10 @@ CFieldPokePortState data_ov002_02129140;
 
 CFieldPokePortState::CFieldPokePortState() {}
 
-struct Unkov002_020e57bcW {
-    /* 0000 */ CFieldActor *mUnk_00;
-    /* 0004 */ s32 pad_04[43];
-    /* b0 */ struct UnkStruct_020d3894 mUnk_b0;
-    /* 128 */ u8 mUnk_128[0x1d7c];
-    /* 1ea4 */ u8 mUnk_1ea4[0xa0];
-    /* 1f44 */ s32 mUnk_1f44;
-};
-
-struct Unkov002_020e57bcV {
-    /* 00 */ s32 pad_00[35];
-    /* 8c */ s32 (*mUnk_8c)(...);
-};
-
-void CFieldPokePortState::func_v0(CFieldContext *param_1) {
-    struct Unkov002_020e57bcW *a1 = (struct Unkov002_020e57bcW *) param_1;
+void CFieldPokePortState::func_v0(CFieldContext *a1) {
     CFieldActor **v1;
     CFieldActor *v2;
-    struct Unkov002_020e57bcV **v3;
+    CFieldPlayer *v3;
 
     mUnk_0c = data_020bd32c.func_0205dd38();
     v1 = (CFieldActor **) (struct Unk02012e2cZ *) ((CActorManage *) a1->mUnk_1f44)->func_02012e2c(0x30d10002);
@@ -89,10 +74,10 @@ void CFieldPokePortState::func_v0(CFieldContext *param_1) {
     mUnk_24 = 0;
     mUnk_10 = mUnk_0c;
     func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_28);
-    func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_28, a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
+    func_ov002_020f6258((struct Unkov002_020f6224Z *) &mUnk_28, (u8 *) &a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
     data_020b617c.func_02021d6c(0x17a);
-    v3 = (Unkov002_020e57bcV **) (((UnkVirtuals *) a1)->func_v11(-1));
-    ((UnkVirtuals *) v3)->func_v35();
+    v3 = a1->func_v11(-1);
+    v3->func_v35();
 }
 
 static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {

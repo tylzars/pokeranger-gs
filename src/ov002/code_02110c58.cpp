@@ -82,24 +82,9 @@ struct Unkov002_02110c74B {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unkov002_02110c74Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02110c74Y {
-    /* 000 */ struct Unkov002_02110c74Z *mUnk_00;
-    /* 004 */ s32 pad_04[48];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[498];
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ s32 mUnk_898;
-};
-
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
-    struct Unkov002_02110c74Y *v1;
+    CCommuPlayer *v1;
     UnkStruct_020422a4 *v2;
     s32 v4;
     struct UnkS32x2 *v5;
@@ -107,7 +92,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     class UnkStruct_0204c1c8 *v7;
     s32 *v8;
 
-    v1 = (Unkov002_02110c74Y *) (a1->func_v11(-1));
+    v1 = (CCommuPlayer *) a1->func_v11(-1);
     v2 = data_020b99f8;
     v4 = v2->vfunc_74();
     switch (mUnk_10) {
@@ -127,18 +112,18 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
-            v5 = (UnkS32x2 *) (((UnkVirtuals *) v1)->func_v11());
-            v1->mUnk_894 = v5->mUnk_00;
-            v1->mUnk_898 = v5->mUnk_04;
-            v6 = (UnkS32x2 *) (((UnkVirtuals *) v1)->func_v11());
-            v1->mUnk_c4 = v6->mUnk_00;
-            v1->mUnk_c8 = v6->mUnk_04;
+            v5 = (UnkS32x2 *) (v1->func_v11());
+            v1->mUnk_894.mUnk_00 = v5->mUnk_00;
+            v1->mUnk_894.mUnk_04 = v5->mUnk_04;
+            v6 = (UnkS32x2 *) (v1->func_v11());
+            v1->mUnk_b0.mUnk_14 = v6->mUnk_00;
+            v1->mUnk_b0.mUnk_18 = v6->mUnk_04;
             v7 = (UnkStruct_0204c1c8 *) ((struct Unkov002_0210dc4c *) a1)->mUnk_2434;
             if (v7 != 0) {
                 v7->func_0204c1c8();
-                v8 = (int *) (((UnkVirtuals *) v1)->func_v11());
+                v8 = (int *) (v1->func_v11());
                 v7
-                    ->func_0204c16c(*v8 >> 0xc, *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11() + 4) >> 0xc);
+                    ->func_0204c16c(*v8 >> 0xc, *(s32 *) ((u8 *) v1->func_v11() + 4) >> 0xc);
             }
             data_020aa2d4->func_02002960(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;
