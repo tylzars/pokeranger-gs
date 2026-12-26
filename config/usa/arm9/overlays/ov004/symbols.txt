@@ -2424,7 +2424,7 @@ data_ov004_022b29f8 kind:data(byte[33]) addr:0x022b29f8
 data_ov004_022b2a1c kind:data(byte[34]) addr:0x022b2a1c
 data_ov004_022b2a40 kind:data(any) addr:0x022b2a40
 gWhStateNames kind:data(any) addr:0x022b2a64
-@957 kind:data(any) addr:0x022b2a8c local
+@957 kind:data(byte[7]) addr:0x022b2a8c local
 @958 kind:data(any) addr:0x022b2a94 local
 @1029 kind:data(any) addr:0x022b2a98 local
 @1030 kind:data(byte[43]) addr:0x022b2ac4 local
