@@ -112,7 +112,7 @@ void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
                 mUnk_04 = 1;
                 return;
             }
-            if (func_ov028_020d28c0((s32) a1, (s32) 0x2fff) == 1) {
+            if (func_ov028_020d28c0((s32) a1, 0x2fff) == 1) {
                 mUnk_04 = 1;
             }
             break;

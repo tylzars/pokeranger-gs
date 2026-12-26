@@ -96,7 +96,7 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
         lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
         hi = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
     }
-    data_020aa0c8.func_02000f64(2, (s32) lo, (u8 *) hi - (u8 *) lo);
+    data_020aa0c8.func_02000f64(2, (s32) lo, (u8 *) hi - lo);
     data_020aa0c8.func_02000ff0(2);
     data_020aa7b0.func_02009e14();
     v2 = (*data_020b4d88.mUnk_0c)(a1);

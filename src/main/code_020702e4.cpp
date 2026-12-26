@@ -85,7 +85,7 @@ void ExecLoadCommand(LoadCommand *v1) {
     while (v5 != 0) {
         if (v2->mUnk_110_5) {
             for (i = 0; i < v1->mChannelCount; i++) {
-                MI_CpuFill8((u8 *) v1->mBuffers[i] + v4, 0, v5);
+                MI_CpuFill8(v1->mBuffers[i] + v4, 0, v5);
             }
             break;
         }
@@ -147,7 +147,7 @@ void ExecLoadCommand(LoadCommand *v1) {
         v8 += v2->mDataOffset;
         for (i = 0; i < v1->mChannelCount; i++) {
             struct DecoderState *v15 = &v2->mDecoderState[i];
-            u8 *v16 = (u8 *) v1->mBuffers[i] + v4;
+            u8 *v16 = v1->mBuffers[i] + v4;
             s16 *v17 = (s16 *) v16;
 
             if (i < v2->mChannelCount) {
@@ -197,7 +197,7 @@ void ExecLoadCommand(LoadCommand *v1) {
             } else if (v2->mUnk_110_6) {
                 MI_CpuFill8(v16, 0, v10);
             } else {
-                MI_CpuCopy8((u8 *) v1->mBuffers[0] + v4, v16, v10);
+                MI_CpuCopy8(v1->mBuffers[0] + v4, v16, v10);
             }
         }
         if (v2->mUnk_110_4) {
@@ -228,4 +228,3 @@ void ExecLoadCommand(LoadCommand *v1) {
         v2->mPrepareFlag = 1;
     }
 }
-

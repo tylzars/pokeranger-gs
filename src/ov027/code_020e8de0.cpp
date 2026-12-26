@@ -697,7 +697,7 @@ BOOL UnkStruct_ov027_020e8de0::HasError() {
     if (ReportIfDisconnected() != 0) {
         return 1;
     }
-    if (GetLastErrorAndType((s32 *) b4, (s32 *) &b0) != 0) {
+    if (GetLastErrorAndType((s32 *) b4, &b0) != 0) {
         return 1;
     }
     return b0 != 0;

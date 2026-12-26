@@ -120,7 +120,7 @@ void Unkov023_020d5ed8::func_ov023_020d60ec() {
     if ((mUnk_90 & 1) == 0) {
         return;
     }
-    WaitAndStartDmaTransfer(2, (const void *) &mUnk_98[mUnk_94], (void *) 0x4000018, 8);
+    WaitAndStartDmaTransfer(2, &mUnk_98[mUnk_94], (void *) 0x4000018, 8);
 }
 
 struct Unkov023_020d6160Z {

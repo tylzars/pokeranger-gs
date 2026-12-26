@@ -81,5 +81,5 @@ void func_ov030_020d51f0(Unk0200cef8 *a0, Unkov030_020d5088B *a1) {
     a0->mUnk_c30 = sp0.mUnk_04;
     ((CFieldCaptureLine *) a0)->func_0203ed2c();
     set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
-    func_0200b91c((void *) a0->mUnk_c40, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), (void *) &sp0);
+    func_0200b91c(a0->mUnk_c40, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), &sp0);
 }

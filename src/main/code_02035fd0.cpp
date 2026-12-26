@@ -82,7 +82,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
         case 0:
             a0->mUnk_a8.mUnk_18 = 0x10;
             a0->mUnk_a8.mUnk_20 = 0;
-            a0->mUnk_14c = ((u16) MATH_Rand16_i(&gRandContext, 0x2) + 2) * 0x1e;
+            a0->mUnk_14c = (MATH_Rand16_i(&gRandContext, 0x2) + 2) * 0x1e;
             a0->mUnk_e8 = 1;
             break;
         case 1:
@@ -99,7 +99,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
         case 2:
             if (a0->mUnk_130.func_02030e3c(0) == 1) {
                 v4 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-                v5 = (u16) ((v4 >> 0x10) * 0x20 >> 0x10);
+                v5 = (v4 >> 0x10) * 0x20 >> 0x10;
                 gRandContext.mValue = v4;
                 if (v5 == 0x19) {
                     a0->mUnk_e8 = 1;

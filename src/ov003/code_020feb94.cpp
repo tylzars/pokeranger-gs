@@ -133,7 +133,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
         case 11:
             break;
     }
-    data_020b7c78.func_02041f14((s32) 0);
+    data_020b7c78.func_02041f14(0);
     data_ov003_0211e4dc.func_0200e4f0(0x80);
     data_ov003_0211e4a4.func_0200e4f0(0x40);
     data_ov003_0211e46c.func_0200e4f0(0x80);
@@ -246,7 +246,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
             if (data_ov003_0211e230->mUnk_00[i]->mUnk_159 == 1) {
                 u8 b[16];
-                u8 c = (u8) a->mUnk_38[a->mUnk_40];
+                u8 c = a->mUnk_38[a->mUnk_40];
 
                 if (c != 0) {
                     for (s32 j = 0; j < c; j++) {

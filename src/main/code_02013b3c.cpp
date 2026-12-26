@@ -177,8 +177,8 @@ void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
         mUnk_1c = 0x8000;
         return;
     }
-    v1 = (((s64) a3 << 0xc) / (s64) a1);
-    mUnk_1c = 0x8000 - func_02072fc0(v1, (s32) (v1 >> 32));
+    v1 = (((s64) a3 << 0xc) / a1);
+    mUnk_1c = 0x8000 - func_02072fc0(v1, v1 >> 32);
 }
 
 void func_02013df8(struct UnkS32x8 *a0) {
@@ -628,7 +628,7 @@ void CLargeBmpMapBase::func_02014944(s32 a1, s32 a2) {
     data_020aa2d4->func_v0(&mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt((const void *) ((u8 *) mUnk_0c.mUnk_0c + 0x10), mUnk_1144, mUnk_114c);
+    GX_LoadTexPltt((u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_1144, mUnk_114c);
     GX_EndLoadTexPltt();
     mUnk_0c.func_02002150();
 }
@@ -1163,7 +1163,7 @@ void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     u16 v8;
     u8 sp4[64];
 
-    MTX_Identity44_((void *) sp4);
+    MTX_Identity44_(sp4);
     G3_MtxMode(3);
     G3_Identity();
     G3_Translate(0, 0, 0);

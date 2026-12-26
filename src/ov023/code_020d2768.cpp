@@ -136,7 +136,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             break;
         case 5:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_04 = 6;
             break;
         case 6:

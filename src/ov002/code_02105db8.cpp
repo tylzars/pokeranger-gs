@@ -190,7 +190,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             struct UnkS32x4 v3;
             struct UnkS32x4 v2;
 
-            func_0200d140((struct Unk020031ac *) &a1->mUnk_b0, (struct Unk020031ac *) func_v11(), &v1);
+            func_0200d140((struct Unk020031ac *) &a1->mUnk_b0, func_v11(), &v1);
             v3.mUnk_00 = v1.mUnk_00 + (mUnk_7fc << 0xc);
             v3.mUnk_04 = v1.mUnk_04 + (mUnk_7fe << 0xc);
             v3.mUnk_08 = mUnk_800 << 0xc;

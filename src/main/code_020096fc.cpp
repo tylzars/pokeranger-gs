@@ -125,7 +125,7 @@ void UnkStruct_02009df8::func_0200998c() {
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
-    mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
+    mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, 0xc00, 4);
     NNS_GfdInitVramTransferManager(mUnk_00, 0xc0);
     data_020ab014.func_0200bf90(0xf);
     data_020ab234.func_0200c840(0x40);

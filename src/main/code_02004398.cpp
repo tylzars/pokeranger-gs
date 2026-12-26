@@ -80,7 +80,7 @@ s32 UnkStruct_02004304::func_02004404(u32 a1) {
             v5 = v2 + 1 << 0x10;
             v1 += ~(v3 - 1) & (v4 + (GetBackupPageSize() - 1));
             v2 = v5 >> 0x10;
-        } while (a1 > (u32) (v5 >> 0x10));
+        } while (a1 > (v5 >> 0x10));
     }
     return v1;
 }

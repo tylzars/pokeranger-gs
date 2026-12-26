@@ -72,7 +72,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
             v5 = 1;
             func_02070dfc(&v1, FX_SinCosTable_[(v9 >> 4) * 2], FX_SinCosTable_[(v9 >> 4) * 2 + 1]);
             v2 = v1;
-            func_02070e08(&v1, &v1, (s32) (0x1000000LL / v7), (s32) (0x1000000LL / v8));
+            func_02070e08(&v1, &v1, 0x1000000LL / v7, 0x1000000LL / v8);
             func_02070e08(&v2, &v2, v7, v8);
             if (v9 != 0 || v7 > 0x1000 || v8 > 0x1000) {
                 v6 = 1;

@@ -575,7 +575,7 @@ void CSkyEnemyObject::func_ov003_02110ad4() {
     v9 = mUnk_a08 << 0xc;
     v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12);
     v11 = mUnk_a0c << 0xc;
-    mUnk_f0.mUnk_04 = v7 + (s32) ((((s64) v10 << 0xc) / (s64) v11));
+    mUnk_f0.mUnk_04 = v7 + (s32) ((((s64) v10 << 0xc) / v11));
 }
 
 void CSkyEnemyObject::func_ov003_02110c40(s32 a1, s32 a2, s32 a3) {

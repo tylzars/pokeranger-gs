@@ -344,8 +344,8 @@ void CSkyMenuState::func_v3() {
 }
 
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
-    reg_G2_WIN0H = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
-    reg_G2_WIN0V = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
+    reg_G2_WIN0H = ((x1 << 8) & 0xff00) | (x2 & 0xff);
+    reg_G2_WIN0V = ((y1 << 8) & 0xff00) | (y2 & 0xff);
 }
 void CSkyMenuState::func_v4() {
     s32 v1;
@@ -361,7 +361,7 @@ void CSkyMenuState::func_v4() {
         SetMainWnd0Position(0, mUnk_96c, 0xff, mUnk_970);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         v3 = mUnk_360;
-        WaitAndStartDmaTransfer(2, (const void *) mUnk_364[v3], (void *) 0x400001c, 4);
+        WaitAndStartDmaTransfer(2, mUnk_364[v3], (void *) 0x400001c, 4);
         mUnk_360 = mUnk_360 ^ 1;
     } else {
         GX_SetVisibleWnd(0);

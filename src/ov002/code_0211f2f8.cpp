@@ -95,7 +95,7 @@ s32 func_ov002_0211f3d8(void) {
             v4 = v2->func_v11()->mUnk_04 >> 0xc;
             sp0.mUnk_00 = v3 << 0xc;
             sp0.mUnk_04 = (v4 << 0xc);
-            v1->func_ov002_020d3800(sp0, (s32) 0x1e);
+            v1->func_ov002_020d3800(sp0, 0x1e);
         }
     }
     return 0;

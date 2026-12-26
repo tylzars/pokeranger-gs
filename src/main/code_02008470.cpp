@@ -107,7 +107,7 @@ s32 Unk02007b08::func_02008668() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;
@@ -122,7 +122,7 @@ s32 Unk02007b08::func_020086f0() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;
@@ -137,7 +137,7 @@ s32 Unk02007b08::func_02008778() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;
@@ -152,7 +152,7 @@ s32 Unk02007b08::func_02008800() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;
@@ -167,7 +167,7 @@ s32 Unk02007b08::func_02008888() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;
@@ -182,7 +182,7 @@ s32 Unk02007b08::func_02008910() {
 
     mUnk_74++;
     v = ReadScriptNibble(&mUnk_74);
-    v = v * 100 + (s16) ReadScriptNibble(&mUnk_74) * 10;
+    v = v * 100 + ReadScriptNibble(&mUnk_74) * 10;
     v += ReadScriptNibble(&mUnk_74);
     mUnk_74++;
     mUnk_78 = mUnk_74;

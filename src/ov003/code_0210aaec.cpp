@@ -307,7 +307,7 @@ void CSkyActorIcon::func_ov003_0210b238(s32 a1) {
     v6 = mUnk_4b4->mUnk_214;
     v7 = ((s64) v3 * v6 + 0x800);
     mUnk_04[0].mUnk_148.mUnk_18 = v6;
-    mUnk_04[0].mUnk_148.mUnk_1c = (s32) (v7 >> 12);
+    mUnk_04[0].mUnk_148.mUnk_1c = v7 >> 12;
 }
 
 void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
@@ -334,7 +334,7 @@ void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
     v6 = mUnk_4b4->mUnk_214;
     v7 = ((s64) v3 * v6 + 0x800);
     mUnk_04[0].mUnk_148.mUnk_18 = v6;
-    mUnk_04[0].mUnk_148.mUnk_1c = (s32) (v7 >> 12);
+    mUnk_04[0].mUnk_148.mUnk_1c = v7 >> 12;
 }
 
 void CSkyActorIcon::func_ov003_0210b358() {

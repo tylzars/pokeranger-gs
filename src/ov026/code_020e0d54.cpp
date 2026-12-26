@@ -415,7 +415,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
             mUnk_10.func_02016d6c(0, v1 + 0x1d, 0);
         }
     }
-    mUnk_10.func_02016750(0, 1, (void *) mUnk_2398->func_0200918c(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
+    mUnk_10.func_02016750(0, 1, mUnk_2398->func_0200918c(0x10000f5, mUnk_23e4), 0, 0, 0xb, 0, 0);
 }
 
 s32 CMultiPlayQuestResultScene::func_v2() {

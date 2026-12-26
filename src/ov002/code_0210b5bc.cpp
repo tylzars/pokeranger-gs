@@ -216,7 +216,7 @@ void CCommuPlayer::func_ov002_0210b950() {
 }
 
 void CCommuPlayer::func_ov002_0210b994(s32 a1) {
-    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, (const char *) data_020b99f8->func_020445fc(a1), 0x1f);
+    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, data_020b99f8->func_020445fc(a1), 0x1f);
     mUnk_1248.mUnk_74 = GetStringLength(mUnk_1248.mUnk_78);
 }
 

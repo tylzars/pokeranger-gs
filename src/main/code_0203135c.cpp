@@ -507,9 +507,9 @@ s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
             v2->mUnk_0c = v2->mUnk_10 = -0x40;
             v3->mUnk_04 = 0x18;
             v6 = v1->mUnk_20.mUnk_00;
-            v3->mUnk_20.mUnk_00 = (s32) ((((s64) v6 << 0xc) / 0x4000));
+            v3->mUnk_20.mUnk_00 = (((s64) v6 << 0xc) / 0x4000);
             v7 = v1->mUnk_20.mUnk_04;
-            v3->mUnk_20.mUnk_04 = (s32) ((((s64) v7 << 0xc) / 0x4000));
+            v3->mUnk_20.mUnk_04 = (((s64) v7 << 0xc) / 0x4000);
             v3->mUnk_28.mUnk_00 = data_020a38f4.mUnk_00;
             v3->mUnk_28.mUnk_04 = data_020a38f4.mUnk_04;
             mUnk_11c[1]->func_020305c4(&v3->mUnk_4c);

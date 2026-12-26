@@ -211,7 +211,7 @@ void UnkStruct_020edb9cB::func_ov003_020f4540() {
     v1 = mUnk_06;
     v2 = v1 << 0xc;
     v3 = v1 - mUnk_04 << 0xc;
-    mUnk_10 = (s32) ((((s64) v3 << 0xc) / (s64) v2));
+    mUnk_10 = (((s64) v3 << 0xc) / v2);
 }
 
 void UnkStruct_020edb9cB::func_ov003_020f457c() {
@@ -330,7 +330,7 @@ void UnkStruct_020edb9cB::func_ov003_020f4858(s32 a1, s32 a2) {
 
     v1 = a1 << 0xc;
     v2 = a2 << 0xc;
-    mUnk_10 = (s32) ((((s64) v1 << 0xc) / (s64) v2));
+    mUnk_10 = (((s64) v1 << 0xc) / v2);
     mUnk_02 = 1;
 }
 

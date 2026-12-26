@@ -100,7 +100,7 @@ s32 WVR_StartUpAsync(s32 a0, s32 (*a1)(), s32 a2) {
             return 3;
     }
     if (PXI_IsCallbackReady(0xf, 0) == 0) {
-        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) WvrReceiveCallback);
+        PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
     if (a1 == 0) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);
@@ -132,7 +132,7 @@ s32 WVR_TerminateAsync(s32 (*a0)(), s32 a1) {
         return 5;
     }
     if (PXI_IsCallbackReady(0xf, 0) == 0) {
-        PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) WvrReceiveCallback);
+        PXI_SetFifoRecvCallback(0xf, (PXIFifoCallback) WvrReceiveCallback);
     }
     if (a0 == 0) {
         gWvrState.mCallback = (int (*)(...))(WvrDummyAsyncCallback);

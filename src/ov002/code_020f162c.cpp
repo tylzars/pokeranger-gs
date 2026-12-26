@@ -79,7 +79,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, s32 a2) {
                 mUnk_14 = 0x1000;
                 return;
             }
-            if (v11 > (u32) (v12 - 0x3c)) {
+            if (v11 > (v12 - 0x3c)) {
                 mUnk_14 = 0x1000;
                 return;
             }

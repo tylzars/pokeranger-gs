@@ -193,9 +193,9 @@ void CWaterShotObject::func_ov023_020d4798() {
         v7 = FX_SinIdx((u16) ((mUnk_278 << 0xf) / (mUnk_294 << 1)));
         v8 = FX_Mul(v7, v6);
         v9 = (s64) v5 * v8;
-        v2 = mUnk_284.mUnk_00 + (s32) ((v9 / (s64) v6));
+        v2 = mUnk_284.mUnk_00 + (s32) ((v9 / v6));
         v10 = (s64) v4 * v8;
-        v3 = mUnk_284.mUnk_04 + (s32) ((v10 / (s64) v6));
+        v3 = mUnk_284.mUnk_04 + (s32) ((v10 / v6));
     }
     mUnk_b0.mUnk_00 = 1;
     mUnk_b0.mUnk_14 = v2;

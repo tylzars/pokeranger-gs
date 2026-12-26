@@ -473,12 +473,12 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             }
         }
     }
-    BOOL v4 = mUnk_20 != 31 || mUnk_18 != 0x1000 || mUnk_1c != 0x1000 || (s8) mUnk_8a != 0 || mUnk_38 != 0x7fff ||
-              mUnk_22 != 0;
+    BOOL v4 =
+        mUnk_20 != 31 || mUnk_18 != 0x1000 || mUnk_1c != 0x1000 || mUnk_8a != 0 || mUnk_38 != 0x7fff || mUnk_22 != 0;
     if (v4) {
         G3_RotZ(mUnk_24, mUnk_28);
         G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-        func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
+        func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_20, 0);
         G3_Color(mUnk_38);
     }
     G3_Translate(0, 0, -(v1 * func_v3_inline8(mUnk_2c)));
@@ -511,7 +511,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             }
             G3_RotZ(mUnk_24, mUnk_28);
             G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-            func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
+            func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_20, 0);
             G3_Color(mUnk_3a);
             mUnk_30->func_v2(a1, 1);
             G3_PopMtx(1);
@@ -531,7 +531,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
                 }
             }
         }
-        for (i = 0; i < (s8) mUnk_82; i++) {
+        for (i = 0; i < mUnk_82; i++) {
             G3_PushMtx();
             struct Unkov002_02113460Y *p6 = data_020ab224;
             if (p6 != 0) {
@@ -540,7 +540,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             G3_Translate(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14, -((i + v3) * func_v3_inline8(mUnk_2c)));
             G3_RotZ(mUnk_24, mUnk_28);
             G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-            func_v3_inline4(0, 0, 3, (s8) mUnk_8a, data_020a2904[(s8) mUnk_82 - 1][i], 0);
+            func_v3_inline4(0, 0, 3, mUnk_8a, data_020a2904[mUnk_82 - 1][i], 0);
             G3_Color(mUnk_84);
             if ((mUnk_3c & 8) && mUnk_30 != 0) {
                 mUnk_30->func_v2(a1, 1);
@@ -558,7 +558,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         }
         G3_RotZ(mUnk_24, mUnk_28);
         G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-        func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_88, 0);
+        func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_88, 0);
         G3_Color(mUnk_86);
         mUnk_30->func_v2(a1, 1);
         G3_PopMtx(1);
@@ -582,7 +582,7 @@ void CActor::CDrawImp::func_02011414(u32 a1, s32 a2) {
         mUnk_89 = 0;
         return;
     }
-    mUnk_34 = (int) (v3->func_0200c14c(v1, (s32) 0, (s32) 1));
+    mUnk_34 = (v3->func_0200c14c(v1, 0, 1));
     mUnk_89 = 1;
 }
 

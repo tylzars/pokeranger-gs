@@ -334,7 +334,7 @@ void CCaptureCommandManage::func_ov003_020d1110(s32 a1) {
     if (v2 == 8) {
         v2 = 1;
     }
-    v1->mUnk_0b &= ~(u8) 0x38;
+    v1->mUnk_0b &= ~0x38;
     v1->mUnk_0b |= (v2 * 0x8);
 }
 
@@ -566,10 +566,10 @@ void CCaptureCommandManage::func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, 
     *(sp0 + 1) = 0x8e;
     v1 = (s32) sp4;
     *sp0 = a1;
-    *(u16 *) ((u8 *) v1) = a2;
+    *(u16 *) (v1) = a2;
     *(u16 *) ((u8 *) v1 + 2) = a4;
-    *(u8 *) ((u8 *) v1 + 7) = a5;
+    *((u8 *) v1 + 7) = a5;
     *(u16 *) ((u8 *) v1 + 4) = a6;
-    *(u8 *) ((u8 *) v1 + 6) = a3;
+    *((u8 *) v1 + 6) = a3;
     func_v2(sp0, 1);
 }

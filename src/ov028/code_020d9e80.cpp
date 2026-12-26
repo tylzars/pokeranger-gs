@@ -180,7 +180,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 3:
             v2 = (a1->mUnk_1c8 & 8) != 0;
-            if (v2 == 0 && data_020b4da4.func_0201ceac() == 0 && func_ov028_020d28c0((s32) a1, (s32) 9) == 1) {
+            if (v2 == 0 && data_020b4da4.func_0201ceac() == 0 && func_ov028_020d28c0((s32) a1, 9) == 1) {
                 data_020b61b0.func_02022538(0, 8, 1);
                 data_020b61b0.func_02022538(1, 8, 1);
                 mUnk_04 = 4;

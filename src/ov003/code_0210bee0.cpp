@@ -114,7 +114,7 @@ void CSkyPlayer::func_v2(s32 a1) {
     v1 = &mUnk_2c0;
     v1->func_v0(a1);
     if ((*(volatile s32 *) &mUnk_1e8 & 0x2000000) != 0) {
-        *(volatile s32 *) &mUnk_1e8 = (mUnk_1e8 & ~0x2000000) | 0x40000000;
+        mUnk_1e8 = (mUnk_1e8 & ~0x2000000) | 0x40000000;
     }
     if (mUnk_6b8.mUnk_04_0 != 0) {
         v2 = &mUnk_6b8;
@@ -790,7 +790,7 @@ void CSkyPlayer::func_ov003_0210d1f0() {
         v3 = mUnk_b14;
         v4 = v3 + mUnk_2a4 * (mUnk_b18 - v3) / mUnk_2a8;
         mUnk_22c = v4;
-        mUnk_214 = (s32) ((0xa646e000 / (s64) v4));
+        mUnk_214 = (0xa646e000 / (s64) v4);
     }
     if (func_v13() != 0) {
         return;
@@ -888,7 +888,7 @@ s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {
                 data_020b617c.func_0202208c(0x25);
             }
         }
-        ((CPlayerGauge *) ((*(s32 *) &data_020bd31c)))->func_0205a2a8(mUnk_2ac, 1);
+        ((data_020bd31c))->func_0205a2a8(mUnk_2ac, 1);
         return 1;
     }
     return 0;
@@ -1350,7 +1350,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = mUnk_198 - 1; i >= 1; i--) {
         if (mUnk_10[i].mUnk_04 != 0) {
             G3_RestoreMtx(0);
-            mUnk_0c->mUnk_1d8->func_ov003_021007a8(&mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
+            mUnk_0c->mUnk_1d8->func_ov003_021007a8(&mUnk_10[i].mUnk_08, &sp4, &sp0);
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);

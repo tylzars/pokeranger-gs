@@ -100,7 +100,7 @@ void VPrint(char *a0, char *a1) {
 }
 
 void PrintLine(s32 a0, s32 a1, s32 a2, s32 a3) {
-    VPrintLine((char *) a0, (void *) (&a0 + 1));
+    VPrintLine((char *) a0, &a0 + 1);
 }
 
 void VPrintWrapper(char *a0, struct Unk0206741cB *a1) {

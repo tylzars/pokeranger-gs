@@ -351,17 +351,16 @@ void UnkStruct_020126e4::func_02012214(u32 a1) {
         case 2:
         case 3:
         case 4:
-            a1 = (u32) (a1 - 0x4000 << 0x10) >> 0x1d;
+            a1 = (a1 - 0x4000 << 0x10) >> 0x1d;
             break;
         case 7:
-            a1 = (u32) (a1 - 0x3000 << 0x10) >> 0x1d;
+            a1 = (a1 - 0x3000 << 0x10) >> 0x1d;
             break;
         case 5:
-            a1 = (a1 >= 0x3000 && a1 < 0x5000) ? 0 : (u32) (a1 - 0x4000 << 0x10) >> 0x1d;
+            a1 = (a1 >= 0x3000 && a1 < 0x5000) ? 0 : (a1 - 0x4000 << 0x10) >> 0x1d;
             break;
         case 6:
-            a1 = (a1 <= 0xb000 && a1 < 0xd000) ? (u32) (a1 - 0x4000 << 0x10) >> 0x1d
-                                               : (u32) (a1 - 0x3000 << 0x10) >> 0x1d;
+            a1 = (a1 <= 0xb000 && a1 < 0xd000) ? (a1 - 0x4000 << 0x10) >> 0x1d : (a1 - 0x3000 << 0x10) >> 0x1d;
             break;
     }
     if (a1 == mUnk_14) {
@@ -387,10 +386,10 @@ s32 UnkStruct_020126e4::func_02012314(u32 a1) {
             v2 = a1 >> 2;
             break;
         case 2:
-            v2 = (u32) (a1 + 2) >> 2 & 1;
+            v2 = (a1 + 2) >> 2 & 1;
             break;
         case 3:
-            v2 = (u32) (a1 + 1) >> 1 & 3;
+            v2 = (a1 + 1) >> 1 & 3;
             break;
         case 4:
             v2 = a1 >> 1;
@@ -434,14 +433,14 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                         v3 = 1;
                     }
                 } else {
-                    v2 = (u32) (a1 + 2) >> 2 & 1;
+                    v2 = (a1 + 2) >> 2 & 1;
                 }
             }
             break;
         case 3:
             switch (v4) {
                 case 0xa:
-                    v5 = (u32) (a1 + 1) >> 1 & 3;
+                    v5 = (a1 + 1) >> 1 & 3;
                     switch (v5) {
                         case 0:
                             v2 = 1;
@@ -457,7 +456,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                     }
                     break;
                 case 0xb:
-                    v6 = (u32) (a1 + 1) >> 1 & 3;
+                    v6 = (a1 + 1) >> 1 & 3;
                     switch (v6) {
                         case 1:
                             v2 = 1;
@@ -473,7 +472,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                     }
                     break;
                 case 0xc:
-                    if (((u32) (a1 + 1) >> 1 & 1) != 0) {
+                    if (((a1 + 1) >> 1 & 1) != 0) {
                         v3 = 1;
                     }
                     break;
@@ -481,7 +480,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                     v2 = 0;
                     break;
                 case 4:
-                    v2 = (u32) (a1 + 1) >> 1 & 1;
+                    v2 = (a1 + 1) >> 1 & 1;
                     break;
                 case 0:
                 case 2:
@@ -492,7 +491,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                 case 8:
                 case 9:
                 default:
-                    v2 = (u32) (a1 + 1) >> 1 & 3;
+                    v2 = (a1 + 1) >> 1 & 3;
                     break;
             }
             break;
@@ -520,7 +519,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                     v2 = a1 >> 2;
                     break;
                 case 3:
-                    v2 = (u32) (a1 + 2) >> 2 & 1;
+                    v2 = (a1 + 2) >> 2 & 1;
                     break;
                 case 4:
                     v2 = (a1 >> 1) & 1;
@@ -600,7 +599,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
                             v2 = 3;
                             break;
                         default:
-                            v2 = (u32) (a1 + 2) >> 2 & 1;
+                            v2 = (a1 + 2) >> 2 & 1;
                             break;
                     }
                     break;

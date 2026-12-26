@@ -302,7 +302,7 @@ s32 func_02049b5c(void) {
     }
     func_0204978c(4);
     v2 = WM_StartMP((WirelessMessageCallback) func_02049bf0, (u32) data_020bbc40, (u16) data_020ba644,
-                    (u32) data_020bba80, (u16) data_020ba648, 1);
+                    (u32) data_020bba80, data_020ba648, 1);
     if (v2 == 2) {
         return 1;
     }
@@ -709,7 +709,7 @@ s32 func_0204a3c0(void) {
     }
     func_0204978c(3);
     v3 = data_020ba664 != 0;
-    v4 = WM_StartConnectEx((WirelessMessageCallback) func_0204a464, (u16 *) &data_020ba760, data_020bba60, 1, (u16) v3);
+    v4 = WM_StartConnectEx((WirelessMessageCallback) func_0204a464, (u16 *) &data_020ba760, data_020bba60, 1, v3);
     if (v4 == 2) {
         return 1;
     }
@@ -794,7 +794,7 @@ s32 func_0204a5ec(void) {
     s32 v1;
 
     v1 = WM_StartMP((WirelessMessageCallback) func_0204a658, (u32) data_020bbc40, (u16) data_020ba644,
-                    (u32) data_020bba80, (u16) data_020ba648, 1);
+                    (u32) data_020bba80, data_020ba648, 1);
     if (v1 == 2) {
         return 1;
     }

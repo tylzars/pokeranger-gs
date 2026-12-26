@@ -79,8 +79,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                         if (a6) {
                             v7 = a1->mUnk_00;
                             v8 = a1->mUnk_04;
-                            v9 = (s32) ((((s64) (b16.mUnk_00 - v7) << 0xc) / (s64) (a1->mUnk_08 - v7)));
-                            v10 = (s32) ((((s64) (b16.mUnk_04 - v8) << 0xc) / (s64) (a1->mUnk_0c - v8)));
+                            v9 = (((s64) (b16.mUnk_00 - v7) << 0xc) / (a1->mUnk_08 - v7));
+                            v10 = (((s64) (b16.mUnk_04 - v8) << 0xc) / (a1->mUnk_0c - v8));
                             if (v9 <= 0 || v10 <= 0) {
                                 *a6 = 0;
                             } else {
@@ -105,8 +105,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f80d0(struct UnkS32x4 *a1, s32 a2, s32 a3,
                         if (a6) {
                             v11 = a1->mUnk_00;
                             v12 = a1->mUnk_04;
-                            v13 = (s32) ((((s64) (b8.mUnk_00 - v11) << 0xc) / (s64) (a1->mUnk_08 - v11)));
-                            v14 = (s32) ((((s64) (b8.mUnk_04 - v12) << 0xc) / (s64) (a1->mUnk_0c - v12)));
+                            v13 = (((s64) (b8.mUnk_00 - v11) << 0xc) / (a1->mUnk_08 - v11));
+                            v14 = (((s64) (b8.mUnk_04 - v12) << 0xc) / (a1->mUnk_0c - v12));
                             if (v13 <= 0 || v14 <= 0) {
                                 *a6 = 0;
                             } else {
@@ -174,8 +174,8 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
         if (hit != 0) {
             s32 len = func_ov002_020f83c4_len(acc);
             if (len > 0) {
-                acc.mUnk_00 = (s32) ((((s64) acc.mUnk_00 << 0xc) / (s64) len));
-                acc.mUnk_04 = (s32) ((((s64) acc.mUnk_04 << 0xc) / (s64) len));
+                acc.mUnk_00 = (((s64) acc.mUnk_00 << 0xc) / len);
+                acc.mUnk_04 = (((s64) acc.mUnk_04 << 0xc) / len);
                 s32 ny = b32.y + acc.mUnk_04;
                 a3->mUnk_00 = b32.x + acc.mUnk_00;
                 a3->mUnk_04 = ny;

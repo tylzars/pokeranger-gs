@@ -231,9 +231,9 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
             }
         } else {
             if (v4 & 0x20) {
-                if ((float) v3 > 36.408890f) {
+                if (v3 > 36.408890f) {
                     v3 -= 36.408890f;
-                } else if ((float) v3 < -36.408890f) {
+                } else if (v3 < -36.408890f) {
                     v3 += 36.408890f;
                 } else {
                     v3 = 0;
@@ -246,9 +246,9 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
         s16 v7 = mUnk_2a;
         s32 v8 = v7 - v1;
 
-        if ((float) v8 > 18.204445f) {
+        if (v8 > 18.204445f) {
             v1 += 18.204445f;
-        } else if ((float) v8 < -18.204445f) {
+        } else if (v8 < -18.204445f) {
             v1 -= 18.204445f;
         } else {
             v1 = v7;

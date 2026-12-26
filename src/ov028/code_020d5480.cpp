@@ -62,7 +62,7 @@ void CDemoActor::func_v3() {
         v9 = v7->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
                  (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov028_020d54d8_inline(this)) >>
              0xc;
-        mUnk_148.func_02011598(v8, v9, (s32) (func_v21()), v5, v6, mUnk_144);
+        mUnk_148.func_02011598(v8, v9, func_v21(), v5, v6, mUnk_144);
         v10 = mUnk_148.mUnk_18;
         func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, func_v21());
         v11 = mUnk_13c;

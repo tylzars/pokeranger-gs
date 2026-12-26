@@ -139,7 +139,7 @@ void CCommuField::InitGraphics() {
     func_020094f8(1, 2);
     func_020094f8(2, 1);
     func_020094f8(3, 0);
-    v2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    v2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 | 8) << 8;
     data_020aa7a0.func_02009db0();
     data_020b61b0.func_020225a0(0);

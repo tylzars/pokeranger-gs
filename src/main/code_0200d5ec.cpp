@@ -220,7 +220,7 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
         data_020aa0c8.func_02000f64(1, func_020785c8(0, v14, 0x10), v1);
     }
     v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    data_020aa0c8.func_02000f64((s32) 2, v15, (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
+    data_020aa0c8.func_02000f64(2, v15, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15);
 }
 
 void CGameSystem::func_0200dc38(CScene *(*a1)(s32), s32 a2) {

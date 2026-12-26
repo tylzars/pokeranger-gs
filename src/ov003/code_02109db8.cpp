@@ -144,7 +144,7 @@ s32 CSkyActor::func_ov003_0210a634(Vec3 *a1) {
     s32 v1;
 
     v1 = func_ov003_0210a67c(a1);
-    return (s32) ((0xa646e000 / (s64) v1));
+    return (0xa646e000 / (s64) v1);
 }
 
 s32 CSkyEnemyObject::func_ov003_0210a658(Vec3 *a1) {

@@ -160,7 +160,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                 if (a5 != 0) {
                     v5 = a5 + (0xa646e000 >> 0xc);
                     v6 = v1->mUnk_230;
-                    v7 = (s32) ((0xa646e000 / (s64) v5));
+                    v7 = (0xa646e000 / (s64) v5);
                     v8 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
                     v1->mUnk_214 = v8;
                     v1->mUnk_148.mUnk_18 = v8;
@@ -173,7 +173,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                 if (a5 != 0) {
                     v9 = a5 + (0xa646e000 >> 0xc);
                     v10 = v1->mUnk_230;
-                    v11 = (s32) ((0xa646e000 / (s64) v9));
+                    v11 = (0xa646e000 / (s64) v9);
                     v12 = (s32) (((s64) v10 * v11 + 0x800) >> 12);
                     v1->mUnk_214 = v12;
                     v1->mUnk_148.mUnk_18 = v12;
@@ -296,7 +296,7 @@ void func_ov003_0210fb5c(Unk020c15a8_4 *a0) {
             v2->mUnk_13c = 0x1f;
             v2->func_v6();
         }
-        if ((*(u32 *) &v2->mUnk_1e8 & 0x4000) != 0) {
+        if ((v2->mUnk_1e8 & 0x4000) != 0) {
             data_020b6468.func_02025fc4(0xfb, 0, 0);
             data_020b6468.func_02025fc4(0xfc, 0, 0);
             data_020b6468.func_02025fc4(0xfa, 0, 0);

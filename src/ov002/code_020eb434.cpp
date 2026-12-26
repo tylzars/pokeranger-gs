@@ -76,7 +76,6 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
     CActorManage::func_v6(a1);
 }
 
-
 CFieldPartyNpcManage data_ov002_02129858;
 
 static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
@@ -105,7 +104,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
     for (v14 = 0; v14 < 7; v14++) {
         sp14.mUnk_00 = a1->mUnk_00 + offsets[v14].mUnk_00;
         sp14.mUnk_04 = a1->mUnk_04 + offsets[v14].mUnk_04;
-        if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp14, (s32) 0x7000, 0, (s32) 1) == 0) {
+        if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp14, 0x7000, 0, 1) == 0) {
             v10 = v10 | (1 << v14);
         }
     }

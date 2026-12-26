@@ -91,7 +91,7 @@ s32 CBackupSync::func_v6(s32 a1) {
                 }
             }
             mResultCode = CARD_GetResultCode();
-            CARD_UnlockBackup((u16) mLockId);
+            CARD_UnlockBackup(mLockId);
             if (v3 != 0) {
                 mUnk_10 = mUnk_10 - v4;
                 mBackupPos = mBackupPos + v4;
@@ -120,7 +120,7 @@ s32 CBackupSync::func_v6(s32 a1) {
                 }
             }
             mResultCode = CARD_GetResultCode();
-            CARD_UnlockBackup((u16) mLockId);
+            CARD_UnlockBackup(mLockId);
             if (v3 != 0) {
                 mUnk_10 = mUnk_10 - v8;
                 mBackupPos = mBackupPos + v8;

@@ -172,7 +172,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
             break;
         default:
             data_020b61b0.func_02022538(0, 1, 1);
-            data_020b61b0.func_02022538((s32) 1, (s32) 1, (s32) 1);
+            data_020b61b0.func_02022538(1, 1, 1);
             a1->mUnk_660 = 6;
             mUnk_04 = 3;
             break;
@@ -199,7 +199,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 3;
                 return;
             }
-            if (func_ov028_020d28c0((s32) a1, (s32) 0x2fff) != 1) {
+            if (func_ov028_020d28c0((s32) a1, 0x2fff) != 1) {
                 return;
             }
             data_020b617c.func_020220ac(0xed, 0);

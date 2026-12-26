@@ -42,7 +42,7 @@ struct ScriptImport *ScriptRunner::func_020659f4(s32 a1) {
     }
     v4.mUnk_00 = v1->mFirstNameWord;
     v4.mUnk_04 = v1->mSecondNameWord;
-    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, (struct ScriptBlock **) &v3);
+    v2 = (s32) FindFunctionInBlocks((ScriptNameWords *) &v4, &v3);
     if (v2 != 0) {
         v1->mFunction = (struct Unk020659f4A *) v2;
         v1->mBlock = v3;

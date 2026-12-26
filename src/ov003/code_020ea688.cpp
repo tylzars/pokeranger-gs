@@ -123,8 +123,8 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                     v25 = 0;
                 }
                 CActor *v26 = mUnk_2dc;
-                v26->mUnk_148.mUnk_18 = (s32) (4096.0f * (0.1f * v25));
-                v26->mUnk_148.mUnk_1c = (s32) (4096.0f * (1.0f + 0.1f * (10 - v25)));
+                v26->mUnk_148.mUnk_18 = 4096.0f * (0.1f * v25);
+                v26->mUnk_148.mUnk_1c = 4096.0f * (1.0f + 0.1f * (10 - v25));
                 CActor *v27 = mUnk_2dc;
                 s32 v28 = v27->mUnk_f0.mUnk_04 + v27->mUnk_f0.mUnk_08;
                 if (v27->func_v11()->mUnk_04 - v28 < 0) {

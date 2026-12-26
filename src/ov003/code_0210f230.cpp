@@ -169,7 +169,7 @@ s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {
     s32 v1;
 
     v1 = mUnk_1e0->func_ov003_02100968(a1);
-    return (s32) ((0xa646e000 / (s64) v1));
+    return (0xa646e000 / (s64) v1);
 }
 
 void Unkov003_0210f5f0::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, CActorDLCell *a5, s32 a6) {

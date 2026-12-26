@@ -45,9 +45,9 @@ void CWaterContext::func_ov023_020d0690() {
     if (((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
         v4 += 0xb;
     }
-    mUnk_18.func_02010668((Unk02010668 *) mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_18.func_02010668(mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_18.mUnk_08 = 0;
-    mUnk_18.func_ov023_020d6eec((s32) 0, (s32) 0);
+    mUnk_18.func_ov023_020d6eec(0, 0);
     v5 = new CPlayerGauge();
     mUnk_1870 = v5;
     mUnk_1870->func_02058300(1, (class CFieldStationedActorDataManage *) &mUnk_1814, 0);
@@ -80,7 +80,7 @@ void CWaterContext::func_ov023_020d08c0() {
     mUnk_1868->func_ov023_020d40b8();
     mUnk_186c->func_ov023_020d7a78(v2);
     v3 = data_020bd504.mUnk_00;
-    mUnk_1878.func_ov023_020d7e3c((s32) (v3 + 0x508));
+    mUnk_1878.func_ov023_020d7e3c(v3 + 0x508);
     func_ov023_020d0f40(0x100010f);
     mUnk_1810.mUnk_00 = data_ov023_020d8878[v3];
     func_ov023_020d83c8(&mUnk_1810.mUnk_00);
@@ -232,7 +232,7 @@ void *CWaterContext::func_v1(s32 a1) {
 
 void func_ov023_020d0e44(s32 a0, const char *a1) {
     func_ov023_020d0e80(a0);
-    MI_CpuCopy8(a1, (void *) (a0 + 0x1b04), GetStringLength((u8 *) a1));
+    MI_CpuCopy8(a1, (void *) (a0 + 0x1b04), GetStringLength(a1));
 }
 
 s8 *func_ov023_020d0e74(s32 a0) {

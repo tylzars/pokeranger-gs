@@ -1082,7 +1082,7 @@ char *CCommuDataManager::func_02044630() {
 }
 
 u8 *func_0204463c(s32 a0, s8 *a1) {
-    return (u8 *) CopyString(data_020b874c.mUnk_1150, (const void *) a1);
+    return (u8 *) CopyString(data_020b874c.mUnk_1150, a1);
 }
 
 void CCommuDataManager::func_02044650(const char *a1) {

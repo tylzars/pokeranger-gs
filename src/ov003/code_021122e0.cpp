@@ -70,7 +70,7 @@ void CSkyShotObject::func_ov003_02112390() {
     mUnk_1dc.y = sp8.y;
     mUnk_1dc.z = sp8.z;
     mUnk_22c = mUnk_1d8->func_ov003_02100968(&mUnk_1dc);
-    s32 v3 = (s32) (0xa646e000 / (s64) mUnk_22c);
+    s32 v3 = 0xa646e000 / (s64) mUnk_22c;
     if (mUnk_278.z > 0 && sp14.z < 0) {
         s32 v5 = mUnk_264.z;
         s32 v6 = sp14.z - v5;

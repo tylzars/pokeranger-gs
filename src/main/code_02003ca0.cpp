@@ -38,7 +38,7 @@ s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
         return 0;
     }
     v4 = a3->mUnk_08;
-    v5 = (s32) ((((s64) v4 << 0xc) / (s64) v1));
+    v5 = (((s64) v4 << 0xc) / v1);
     v6 = (s64) v3 * v5;
     a0->mUnk_00 = a3->mUnk_00 + (s32) (((s64) v2 * v5 + 0x800) >> 12);
     a0->mUnk_04 = a3->mUnk_04 + (s32) ((v6 + 0x800) >> 12);
@@ -179,7 +179,7 @@ s32 CBackupBase::TryReadByte() {
         }
     }
     mResultCode = CARD_GetResultCode();
-    CARD_UnlockBackup((u16) mLockId);
+    CARD_UnlockBackup(mLockId);
     return v1;
 }
 
@@ -197,7 +197,7 @@ s32 TryIdentifyBackup(struct Unk020b6208 *a0) {
     CARD_LockBackup((u16) v1);
     CARD_IdentifyBackup(0x1202);
     v2 = CARD_GetResultCode();
-    CARD_UnlockBackup((u16) v1);
+    CARD_UnlockBackup(v1);
     if (v2 == 0) {
         data_020aa6e4 = GetBackupPageSize();
         data_020aa6e8 = CARD_GetBackupTotalSize();

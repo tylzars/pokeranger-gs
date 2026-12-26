@@ -204,13 +204,11 @@ s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     CARD_LockBackup((u16) mLockId);
     v1 = (GetCardCommandType() & 0xff) == 1;
     if (v1 != 0) {
-        CARDi_RequestStreamCommand(p2, (u8 *) a1, a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1, (u32) 8,
-                                   (u32) 0xa, (u32) 2);
+        CARDi_RequestStreamCommand(p2, (u8 *) a1, a3, (CARDCallback) func_020059fc, this, 1, 8, 0xa, 2);
     } else {
         v2 = (GetCardCommandType() & 0xff) == 2;
         if (v2 != 0) {
-            CARDi_RequestStreamCommand(p2, (u8 *) a1, a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1, (u32) 7,
-                                       (u32) 0xa, (u32) 2);
+            CARDi_RequestStreamCommand(p2, (u8 *) a1, a3, (CARDCallback) func_020059fc, this, 1, 7, 0xa, 2);
         }
     }
     v3 = CARD_GetResultCode();
@@ -241,13 +239,11 @@ s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     CARD_LockBackup((u16) mLockId);
     v1 = (GetCardCommandType() & 0xff) == 1;
     if (v1 != 0) {
-        CARDi_RequestStreamCommand(a1, (u8 *) p2, a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1, (u32) 6,
-                                   (u32) 1, (u32) 0);
+        CARDi_RequestStreamCommand(a1, (u8 *) p2, a3, (CARDCallback) func_020059fc, this, 1, 6, 1, 0);
     } else {
         v2 = (GetCardCommandType() & 0xff) == 2;
         if (v2 != 0) {
-            CARDi_RequestStreamCommand(a1, (u8 *) p2, a3, (CARDCallback) func_020059fc, (void *) this, (u32) 1, (u32) 6,
-                                       (u32) 1, (u32) 0);
+            CARDi_RequestStreamCommand(a1, (u8 *) p2, a3, (CARDCallback) func_020059fc, this, 1, 6, 1, 0);
         }
     }
     v3 = CARD_GetResultCode();
@@ -277,7 +273,7 @@ void func_020059fc(struct Unk020059fc *a0) {
     }
     a0->mUnk_0c = CARD_GetResultCode();
     a0->mUnk_14 = 0;
-    CARD_UnlockBackup((u16) a0->mUnk_08);
+    CARD_UnlockBackup(a0->mUnk_08);
     v1 = a0->mUnk_10;
     if (v1 == 0) {
         return;

@@ -153,7 +153,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         v10->func_v10(&sp0);
         v11 = 0x60000 - (v4->mUnk_f0.mUnk_04 + v4->mUnk_f0.mUnk_08 + func_ov003_020ebe90_inline(v4));
         v13 = mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
-        v14 = (s32) ((((s64) v11 * 0x1000) / 0x60000));
+        v14 = (((s64) v11 * 0x1000) / 0x60000);
         v15 = (s32) (((s64) v13 * v14 + 0x800) >> 12);
         v12 = mUnk_ec4;
         v12->mUnk_148.mUnk_18 = v15;

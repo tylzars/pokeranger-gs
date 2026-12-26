@@ -806,18 +806,18 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     v5 = func_ov008_020d2fcc(v1);
     if (v5 <= 0x12d) {
         v6 = (a1 << 4) + 1;
-        mUnk_2c.func_02016750(0, 0x1d, (void *) v2->func_0200918c(0x10000e4, 5), 6, v6, 1, 0, 0);
+        mUnk_2c.func_02016750(0, 0x1d, v2->func_0200918c(0x10000e4, 5), 6, v6, 1, 0, 0);
     } else {
         v5 -= 0x12d;
         v6 = (a1 << 4) + 1;
-        mUnk_2c.func_02016750(0, 0x1d, (void *) v2->func_0200918c(0x10000e4, 7), 6, v6, 1, 0, 0);
+        mUnk_2c.func_02016750(0, 0x1d, v2->func_0200918c(0x10000e4, 7), 6, v6, 1, 0, 0);
     }
     OS_SPrintf((char *) v3, "%03d", v5);
     mUnk_2c.func_02016750(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
     v7 = (struct Unkov008_020d260cY *) data_020bd37c.func_0205f25c(v1);
     s32 v8 = *(u8 *) data_020bd32c.func_0205d9b8(v7->mUnk_2e);
-    v8 > 0 ? mUnk_2c.func_02016750(0, 0x1e, (void *) v2->func_0200918c(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
-           : mUnk_2c.func_02016750(0, 0x1e, (void *) v2->func_0200918c(0x100010c, 0), 3, v6, 1, 0, 0);
+    v8 > 0 ? mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
+           : mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, 0), 3, v6, 1, 0, 0);
     if (v8 <= 2) {
         return;
     }
@@ -1151,10 +1151,10 @@ void CBrowserScene::func_ov008_020d369c() {
     v1 = &data_020aa770;
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, (void *) v1->func_0200918c(0x1000105, 2), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, v1->func_0200918c(0x1000105, 2), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x11, (void *) v1->func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, v1->func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v2 = 0; v2 < 9; v2++) {
         mUnk_2c.func_02016750(0, v2 + 0x13, (v1->func_0200918c(0x1000105, v2 + 9)), 8, 3, 1, 1, 0);
     }
@@ -1194,12 +1194,11 @@ void CBrowserScene::func_ov008_020d39b8() {
 
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, (const char *) data_020aa770.func_0200918c(0x1000105, 3), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, data_020aa770.func_0200918c(0x1000105, 3), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x10, (const char *) data_020aa770.func_0200918c(0x1000106, mUnk_20 + 1), 0x28, 2, 1, 1,
-                          0);
-    mUnk_2c.func_02016750(0, 0x11, (const char *) data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x10, data_020aa770.func_0200918c(0x1000106, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
         mUnk_2c.func_02016878(0, v1 + 0x13, 0);
     }
@@ -1243,12 +1242,11 @@ void CBrowserScene::func_ov008_020d3d0c() {
 
     GX_SetVisiblePlane(0x1a);
     mUnk_2c.func_02016878(0, 0xd, 0);
-    mUnk_2c.func_02016750(0, 0xd, (const char *) data_020aa770.func_0200918c(0x1000105, 4), 0x28, 1, 3, 1, 0);
+    mUnk_2c.func_02016750(0, 0xd, data_020aa770.func_0200918c(0x1000105, 4), 0x28, 1, 3, 1, 0);
     mUnk_2c.func_02016878(0, 0x12, 0);
     mUnk_2c.func_02016878(0, 0x10, 0);
-    mUnk_2c.func_02016750(0, 0x10, (const char *) data_020aa770.func_0200918c(0x1000108, mUnk_20 + 1), 0x28, 2, 1, 1,
-                          0);
-    mUnk_2c.func_02016750(0, 0x11, (const char *) data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x10, data_020aa770.func_0200918c(0x1000108, mUnk_20 + 1), 0x28, 2, 1, 1, 0);
+    mUnk_2c.func_02016750(0, 0x11, data_020aa770.func_0200918c(0x1000105, 7), 0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
         mUnk_2c.func_02016878(0, v1 + 0x13, 0);
     }

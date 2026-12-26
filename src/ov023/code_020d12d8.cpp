@@ -85,7 +85,7 @@ s32 func_ov023_020d1438(s32 *a0) {
 }
 
 s32 func_ov023_020d1454(s32 *a0) {
-    ((Unkov023_020d0fbc *) ((s32) &data_ov023_020d9470))->func_ov023_020d0fbc(a0[0] << 0xc, a0[1] << 0xc, a0[2]);
+    ((Unkov023_020d0fbc *) (&data_ov023_020d9470))->func_ov023_020d0fbc(a0[0] << 0xc, a0[1] << 0xc, a0[2]);
     return 0;
 }
 

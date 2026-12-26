@@ -408,7 +408,7 @@ static inline s32 Unk_Cos(u16 a) {
 }
 void CDemoObject::func_ov028_020d50ac() {
     mUnk_48c++;
-    u16 ang = (u16) ((mUnk_494 * (mUnk_490 - mUnk_48c) + mUnk_498 * mUnk_48c) / mUnk_490);
+    u16 ang = (mUnk_494 * (mUnk_490 - mUnk_48c) + mUnk_498 * mUnk_48c) / mUnk_490;
     s32 r = mUnk_220;
     s32 sin = Unk_Sin(ang);
     s32 cos = Unk_Cos(ang);
@@ -509,10 +509,10 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     v9 = 8 << v6->mUnk_24;
     G3_Begin(1);
     reg_G3_TEXCOORD = 0;
-    v13 = (s16) - (v7 >> 1);
-    v12 = (s16) - (v9 >> 1);
-    v14 = (s16) (v7 >> 1);
-    v16 = (s16) (v9 >> 1);
+    v13 = -(v7 >> 1);
+    v12 = -(v9 >> 1);
+    v14 = v7 >> 1;
+    v16 = v9 >> 1;
     v11 = v7 << 0x14 >> 0x10;
     G3_Vtx(v13, v12, 0);
     v15 = v9 << 0x14 >> 0x10;

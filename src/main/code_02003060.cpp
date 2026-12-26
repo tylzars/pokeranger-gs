@@ -80,7 +80,7 @@ s32 func_02003108(s32 a0, s32 a1) {
         a1 = v2;
     }
     v3 = (s64) a1 * a1;
-    v4 = (s32) ((v3 / (s64) v1));
+    v4 = (v3 / v1);
     return v1 + (s32) ((((s64) v4 * 0x6dd) + 0x800) >> 12);
 }
 
@@ -282,7 +282,7 @@ s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
     v9 = FX_SinCosTable_[v3];
     v10 = (s64) v8 * v9;
     v11 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
-    v12 = (s32) ((v10 + 0x800) >> 12);
+    v12 = (v10 + 0x800) >> 12;
     v13 = func_02003108(v1, v2);
     t5 = func_02003108(v11, v12);
     v15 = t5 + (v14 = a0->mUnk_08);
@@ -291,8 +291,8 @@ s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
         if (a2 || a3) {
             v17 = v13 >> 0x1f;
             v18 = v17;
-            v19 = (s32) ((((s64) v1 * 0x1000) / (s64) v13));
-            v20 = (s32) ((((s64) v2 * 0x1000) / (s64) v13));
+            v19 = (((s64) v1 * 0x1000) / v13);
+            v20 = (((s64) v2 * 0x1000) / v13);
             if (a2) {
                 v21 = v16;
                 a2->mUnk_00 = v11 + (a1->mUnk_00 + (a1->mUnk_08 >> 1)) + (s32) (((s64) v21 * v19 + 0x800) >> 12);
@@ -392,7 +392,7 @@ static inline s32 func_02003908_len(struct Unk020031ac v) {
 }
 
 static inline s32 func_02003908_div(s32 a, s32 b) {
-    return (s32) (((s64) a << 0xc) / (s64) b);
+    return ((s64) a << 0xc) / b;
 }
 
 s32 func_02003908(Vec3 *a0, struct UnkS32x3 a1, struct Unk020031ac *a2, struct Unk020031ac *a3) {
@@ -455,12 +455,12 @@ void func_02003a90(struct Unk020031ac *a0, struct UnkS32x4 *a1, struct Vec3 *a2)
         return;
     }
     v9 = (s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v5 * v5 + 0x800) >> 12);
-    if (((s64) v9) < ((s64) v8)) {
+    if (v9 < ((s64) v8)) {
         a0->mUnk_00 = v2;
         a0->mUnk_04 = a1->mUnk_0c;
         return;
     }
-    v10 = (s32) ((((s64) v8 << 0xc) / (s64) v9));
+    v10 = (((s64) v8 << 0xc) / v9);
     a0->mUnk_00 = v1 + (s32) (((s64) v4 * v10 + 0x800) >> 12);
     a0->mUnk_04 = a1->mUnk_04 + (s32) (((s64) v5 * v10 + 0x800) >> 12);
 }

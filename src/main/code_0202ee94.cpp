@@ -79,7 +79,7 @@ void CEnvEffectEmitterBase::func_v4(struct Unk0202ef24V *a1) {
     if (a1->mUnk_00[0].mUnk_00 != 0xffff) {
         v6 = a1->mUnk_06;
     } else {
-        v6 = (s32) ((((s64) (-v5->mUnk_14 * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44);
+        v6 = (((-v5->mUnk_14 * 0x1000) * 0xb60b60b60bLL + 0x80000000000)) >> 44;
     }
     mUnk_58 = v6;
     if (v5) {

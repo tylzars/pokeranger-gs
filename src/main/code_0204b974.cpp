@@ -16,7 +16,7 @@ static inline u32 data_020c20bc_inline_swapped(u16 m) {
     gRandContext.mValue = v;
     v >>= 0x10;
     if (m != 0) {
-        v = (u32) (v * m) >> 0x10;
+        v = (v * m) >> 0x10;
     }
     return v;
 }

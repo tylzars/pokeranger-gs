@@ -222,13 +222,13 @@ void Unk0200cdd8::func_02013568(struct Unk02013568Y *a1, class CCellData *a2, s3
     v5 = a2->mUnk_04;
     if (a3 != 0) {
         for (u32 v6 = 0; v6 < v5; v6++, v3++) {
-            *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
+            *v1 = (*v1 & ~0xffff) | (v2 + (v4 >> 0xd)) >> 3;
             v2 += 1 << ((*v3 >> 0xc) + 5);
             v1 += v6 == 0 ? 0xf : 0xe;
         }
     } else {
         for (u32 v6 = 0; v6 < v5; v6++, v3++) {
-            *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
+            *v1 = (*v1 & ~0xffff) | (v2 + (v4 >> 0xd)) >> 3;
             v2 += 1 << ((*v3 >> 0xc) + 5);
             v1 += v6 == 0 ? 0x10 : 0xf;
         }
@@ -375,7 +375,7 @@ void UnkStruct_020139a0::func_020139d8(Unk020031ac *a1, s32 a2) {
     mUnk_10 = mUnk_04.mUnk_04;
     mUnk_14 = a1->mUnk_00;
     mUnk_18 = a1->mUnk_04;
-    v2 = (s32) ((((s64) func_02003108(mUnk_14 - mUnk_0c, mUnk_18 - mUnk_10) << 0xc) / (s64) a2));
+    v2 = ((((s64) func_02003108(mUnk_14 - mUnk_0c, mUnk_18 - mUnk_10) << 0xc) / a2));
     if (v2 >= 0x1000) {
         mUnk_38 = v2 >> 0xc;
         mUnk_3c = 0;

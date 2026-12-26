@@ -87,9 +87,9 @@ void CEnvEffectMorpthPrimTri::func_v7(void *arg) {
         AddCommandListTexCoord(&b, d->mUnk_0c[0].mUnk_00 << g, d->mUnk_0c[0].mUnk_02 << h);
         AddCommandListVertex(&b, (s16) (d->mUnk_00[0].mUnk_00 + e / 2), d->mUnk_00[0].mUnk_02 + f / 2, 0);
         AddCommandListTexCoord(&b, d->mUnk_0c[1].mUnk_00 << g, d->mUnk_0c[1].mUnk_02 << h);
-        AddCommandListVertexXy(&b, (s16) (d->mUnk_00[1].mUnk_00 + e / 2), d->mUnk_00[1].mUnk_02 + f / 2);
+        AddCommandListVertexXy(&b, d->mUnk_00[1].mUnk_00 + e / 2, d->mUnk_00[1].mUnk_02 + f / 2);
         AddCommandListTexCoord(&b, d->mUnk_0c[2].mUnk_00 << g, d->mUnk_0c[2].mUnk_02 << h);
-        AddCommandListVertexXy(&b, (s16) (d->mUnk_00[2].mUnk_00 + e / 2), d->mUnk_00[2].mUnk_02 + f / 2);
+        AddCommandListVertexXy(&b, d->mUnk_00[2].mUnk_00 + e / 2, d->mUnk_00[2].mUnk_02 + f / 2);
         d++;
     }
     AddCommandListEnd(&b);

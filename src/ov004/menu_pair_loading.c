@@ -22,7 +22,7 @@ u8 gLanguagePathBuffer[64];
 u8 *BuildFilePathWithLanguage(const char *path) {
     s32 language;
 
-    strncpy((char *) gLanguagePathBuffer, path, 0x3f);
+    strncpy(gLanguagePathBuffer, path, 0x3f);
     if (((const u8 *) path)[5] == 'x') {
         return gLanguagePathBuffer;
     }

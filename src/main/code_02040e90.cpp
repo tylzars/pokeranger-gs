@@ -328,7 +328,7 @@ void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
             }
             v23 = func_02041734(mUnk_9c, v19, v15 + v5, v18, mUnk_c4);
             v24 = func_020417a4(0, v20, v15 + v5, v7, v3);
-            NNS_GfdRegisterNewVramTransferTask(func_02009400(mUnk_04.mUnk_00, 1), (u32) v24, v23, (u32) (v21 << 1));
+            NNS_GfdRegisterNewVramTransferTask(func_02009400(mUnk_04.mUnk_00, 1), (u32) v24, v23, v21 << 1);
             v16 -= v21;
             v17 += v21;
         }

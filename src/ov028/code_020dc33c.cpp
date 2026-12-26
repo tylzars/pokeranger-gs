@@ -62,13 +62,13 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
             v5++;
             v4 += 8;
         } while (v5 < 3);
-        v7 = func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc9b0, (s32) 6, (s32) 0xe0);
+        v7 = func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc9b0, 6, 0xe0);
         func_ov028_020dbf40((char *) sp20);
         v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
         v8 = (s32) sp20;
         v2->func_v3(0, 4, 3, 1, (const void *) v8, 0);
     } else {
-        func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc998, (s32) 3, (s32) 0xe0);
+        func_ov028_020dc530((s32) this, (s32) v2, (s32) data_ov028_020dc998, 3, 0xe0);
     }
     delete v2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;

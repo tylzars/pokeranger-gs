@@ -34,16 +34,8 @@ char data_ov004_022b2a1c[] = "DWCi_MOV_WH_SYSSTATE_CONNECT_FAIL";
 char data_ov004_022b2a40[] = "DWCi_MOV_WH_SYSSTATE_MEASURECHANNEL";
 
 const char *gWhStateNames[10] = {
-    data_ov004_022b2928,
-    data_ov004_022b2944,
-    data_ov004_022b2998,
-    data_ov004_022b2960,
-    data_ov004_022b29b8,
-    data_ov004_022b29f8,
-    data_ov004_022b29d8,
-    data_ov004_022b2a40,
-    data_ov004_022b2a1c,
-    data_ov004_022b297c,
+    data_ov004_022b2928, data_ov004_022b2944, data_ov004_022b2998, data_ov004_022b2960, data_ov004_022b29b8,
+    data_ov004_022b29f8, data_ov004_022b29d8, data_ov004_022b2a40, data_ov004_022b2a1c, data_ov004_022b297c,
 };
 
 void InitWhWork(struct WhWork *work) {
@@ -234,7 +226,7 @@ BOOL StartWhMP(void) {
     SetWhState(WH_STATE_CONNECTED);
     work = gWhMovWork;
     result = WM_StartMP(StartWhMPCallback, (u32) work->mReceiveBuffer, (u16) work->mReceiveBufferSize,
-                        (u32) work->mSendBuffer, (u16) work->mSendBufferSize, 1);
+                        (u32) work->mSendBuffer, work->mSendBufferSize, 1);
     if (result == WIRELESS_RESULT_OCCUPIED) {
         return TRUE;
     }

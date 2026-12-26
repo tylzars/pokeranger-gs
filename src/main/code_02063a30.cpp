@@ -104,7 +104,7 @@ void CTutorialObject::func_v2(s32 a1) {
 }
 
 static inline s32 GetObjCharVramMode(void) {
-    return (s32) (reg_GX_DISPCNT & 0x300010);
+    return reg_GX_DISPCNT & 0x300010;
 }
 
 void CTutorialObject::func_v3() {

@@ -114,7 +114,7 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 4;
                 return;
             }
-            if (func_ov028_020d28c0((s32) a1, (s32) 0x2fff) != 1) {
+            if (func_ov028_020d28c0((s32) a1, 0x2fff) != 1) {
                 return;
             }
             a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;

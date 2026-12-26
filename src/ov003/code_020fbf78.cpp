@@ -91,7 +91,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.func_02012934(0, 1);
-    mUnk_38 = (Unkov003_020fc174E *) data_020b7c78.func_02041f5c((s32) (u16) mUnk_14);
+    mUnk_38 = (Unkov003_020fc174E *) data_020b7c78.func_02041f5c((u16) mUnk_14);
     mUnk_3c = (Unkov003_020fc174F *) data_020bd37c.func_0205f25c((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;
@@ -116,7 +116,7 @@ void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
     CActorManage *v1;
     u8 sp4[12];
 
-    ProcMain((Unkov003_020fc174B *) a1, p2, data_ov003_0211e234, (u8 *) sp4);
+    ProcMain((Unkov003_020fc174B *) a1, p2, data_ov003_0211e234, sp4);
     v1 = &mUnk_1c;
     v1->func_v6(p2);
 }

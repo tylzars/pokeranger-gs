@@ -47,7 +47,7 @@ s32 NopSyscall0(void) {
 }
 
 s32 PrintLineSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    PrintLine((s32) "%s", (s32) *a0, a2, a3);
+    PrintLine((s32) "%s", *a0, a2, a3);
     return 0;
 }
 
@@ -93,11 +93,11 @@ extern "C" s32 FX_Atan2(s32 a0, s32 a1);
 struct Unk02067818 *data_020c21cc;
 
 s32 SinRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return (s32) (ComputeSine64(*a0) >> 20);
+    return ComputeSine64(*a0) >> 20;
 }
 
 s32 CosRadiansSyscall(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    return (s32) (ComputeCosine64(*a0) >> 20);
+    return ComputeCosine64(*a0) >> 20;
 }
 
 s32 RandomSyscall(s32 *a0) {
@@ -118,7 +118,7 @@ s32 RandomFixedSyscall(s32 *a0) {
     v3 = *a0;
     v2 = (0x7fff & data_020c20bc_inline(0)) >> 3;
     v4 = ((s64) v2 * v3 + 0x800);
-    return (s32) (v4 >> 12);
+    return v4 >> 12;
 }
 
 s32 RandomFixedCenteredSyscall(s32 *a0) {

@@ -95,7 +95,7 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
             while (v2 != 0) {
                 s32 x = v2->mUnk_0c;
                 s32 y = v2->mUnk_0e;
-                G3_TexPlttBase((u32) (mUnk_20 + (v2->mUnk_04 << 5)), mUnk_18);
+                G3_TexPlttBase(mUnk_20 + (v2->mUnk_04 << 5), mUnk_18);
                 G3_TexImageParam((enum G3TexFormat) mUnk_18, G3_TEX_GEN_TEXCOORD, G3_TEX_SIZE_S_32, G3_TEX_SIZE_T_32,
                                  G3_TEX_REPEAT_NONE, G3_TEX_FLIP_NONE, G3_TEX_COLOR0_TRANSPARENT, v2->mUnk_00);
                 G3_Begin(1);

@@ -254,8 +254,8 @@ void CSkyGameScene::func_ov003_02117ed0() {
         v3->func_v3();
     }
     v1->func_0200cf88();
-    v4 = (s16) v2->mUnk_227e << 0xc;
-    v5 = (s16) v2->mUnk_227c << 0xc;
+    v4 = v2->mUnk_227e << 0xc;
+    v5 = v2->mUnk_227c << 0xc;
     G3i_OrthoW_(v4, v4 + 0xc0000, v5, v5 + 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);

@@ -62,18 +62,18 @@ s32 Unkov028_020db374::func_ov028_020db7a4() {
         v4 = (v2->mUnk_1c8 & 4) != 0;
         if (v4 == 1) {
             if (v2->mUnk_65c != 0) {
-                pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+                pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
                 v5 = (reg_GX_DISPCNT & ~0x1f00) | (pl0 & ~4) << 8;
                 reg_GX_DISPCNT = v5;
                 return v5;
             }
-            pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+            pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 4) << 8;
             v6 = mUnk_08 & 0x1ff;
             reg_G2_BG2OFS = v6;
             return v6;
         }
-        pl1 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        pl1 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl1 | 1) << 8;
         v7 = mUnk_08 & 0x1ff;
         reg_G2S_DB_BG0OFS = v7;
@@ -83,9 +83,9 @@ s32 Unkov028_020db374::func_ov028_020db7a4() {
     if (v8 != 0) {
         return v8;
     }
-    pl2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    pl2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~4) << 8;
-    pl2 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    pl2 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
     v9 = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl2 & ~1) << 8;
     reg_GXS_DB_DISPCNT = v9;
     return v9;
@@ -169,13 +169,13 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     v1 = (data_ov028_020dd700);
     if ((mUnk_00 & 1) != 0) {
         if (v1->mUnk_65c == 0) {
-            pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+            pl0 = (reg_GX_DISPCNT & 0x1f00) >> 8;
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 0x18) << 8;
             reg_G2_BG2OFS = 0x1000000;
             reg_G2_BG3OFS = 0x100;
             return;
         }
-        pl1 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+        pl1 = (reg_GX_DISPCNT & 0x1f00) >> 8;
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl1 & ~0x18) << 8;
         reg_G2_BG2OFS = 0x100;
         return;
@@ -183,11 +183,11 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
     if (v1->mUnk_65c != 0) {
-        pl2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+        pl2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~0x18 | 4) << 8;
         return;
     }
-    pl3 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    pl3 = (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
 }
 

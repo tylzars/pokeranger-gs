@@ -212,7 +212,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
                 } else {
                     v5 = (s32 *) 0xfd;
                 }
-                data_020b617c.func_020220cc((s32) (data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e, (s32) 0x40);
+                data_020b617c.func_020220cc((data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e, 0x40);
                 return 1;
             }
         }

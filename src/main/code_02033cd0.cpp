@@ -117,17 +117,17 @@ void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {
     if (a2 > 1) {
         v1 = a2 << 0xc;
         mUnk_9e = mUnk_9c;
-        sp0.mUnk_06 = (s32) ((0x1000000 / (s64) v1));
+        sp0.mUnk_06 = (0x1000000 / (s64) v1);
         if (a1 == 1) {
             sp0.mUnk_00 = 1;
             v2 = 0;
             v3 = mUnk_9c << 0xc;
-            v4 = (s32) ((((s64) v3 << 0xc) / ((s64) v2 << 32 | (u32) 0x1f000)));
+            v4 = (((s64) v3 << 0xc) / (v2 << 32 | 0x1f000));
         } else {
             sp0.mUnk_00 = 2;
             sp0.mUnk_06 = -sp0.mUnk_06;
             v6 = mUnk_9c << 0xc;
-            v2 = (s32) ((((s64) v6 << 0xc) / 0x1f000));
+            v2 = (((s64) v6 << 0xc) / 0x1f000);
             v4 = 0;
         }
         sp0.mUnk_08 = v4;

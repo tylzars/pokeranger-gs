@@ -291,13 +291,13 @@ void CEnvEffectEmitPrim::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) 
     u32 v8;
 
     v1 = a1 << 0xc;
-    s32 v4 = (s32) ((((s64) v1 << 0xc) / 0x1f000));
+    s32 v4 = (((s64) v1 << 0xc) / 0x1f000);
     v2 = a1;
     a2->mUnk_01 = 3;
     a2->mUnk_02 = 0;
     a2->mUnk_08 = 0x10;
-    v3 = (s32) ((((s64) (v2 << 0xc) << 0xc) / 0x1f000));
-    a2->mUnk_0a = (s32) ((((s64) v3 << 0xc) / (s64) (data_0209c026[(s32) this] << 0xc)));
+    v3 = (((s64) (v2 << 0xc) << 0xc) / 0x1f000);
+    a2->mUnk_0a = (((s64) v3 << 0xc) / (data_0209c026[(s32) this] << 0xc));
     a2->mUnk_06 = v4;
     a2->mUnk_04 = (s32) (((s64) a2->mUnk_08 * 0x1f000 + 0x800) >> 12) >> 0xc;
     v8 = a2->mUnk_04;
@@ -491,7 +491,7 @@ s32 Unk02030fe4::func_02031148() {
                         mUnk_04 = v5;
                     }
                 }
-                mUnk_08 = (s16) mUnk_06 * (s16) mUnk_04;
+                mUnk_08 = mUnk_06 * mUnk_04;
                 v6 = mUnk_08;
                 if (v6 < 0x100) {
                     mUnk_0a = mUnk_0e;
@@ -526,8 +526,8 @@ void func_02031234(struct Unk02031304 *a0, struct Unk020031ac *a1, struct Unk020
     a0->mUnk_10 = -a0->mUnk_0c;
     v3 = a2->mUnk_00 - a1->mUnk_00;
     v4 = a2->mUnk_04 - a1->mUnk_04;
-    a0->mUnk_14 = (s32) ((((s64) v3 << 0xc) / (s64) v2));
-    a0->mUnk_18 = (s32) ((((s64) v4 << 0xc) / (s64) v2));
+    a0->mUnk_14 = (((s64) v3 << 0xc) / v2);
+    a0->mUnk_18 = (((s64) v4 << 0xc) / v2);
 }
 
 s32 Unk02031304::func_02031304(s32 a1) {

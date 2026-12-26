@@ -207,7 +207,7 @@ s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0) {
     v2 = a0->mUnk_04;
     v3 = (v2 << 0xc) - (v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08);
     v4 = v1->mUnk_838->mUnk_38;
-    v1->mUnk_f0.func_02013e58(v2 << 0xc, FX_Sqrt((s32) ((((s64) v3 << 0xc) / (s64) v4))) >> 0xc);
+    v1->mUnk_f0.func_02013e58(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
     v1->func_v48(0xc);
     return 0;
 }

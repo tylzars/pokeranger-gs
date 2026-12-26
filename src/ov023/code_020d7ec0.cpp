@@ -102,7 +102,7 @@ void Unkov023_020d8004::func_ov023_020d800c() {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    pl0 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    pl0 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
 }
 
@@ -197,7 +197,7 @@ void func_ov023_020d83c8(s32 *a0) {
         v8++;
         *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
     } while (v8 < 0x300);
-    DC_FlushRange((const void *) v7, b0.mUnk_20.func_0200d540());
+    DC_FlushRange(v7, b0.mUnk_20.func_0200d540());
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     b0.func_0200aa00(0, 0x100, 0);

@@ -49,7 +49,7 @@ void Unkov028_020d2e74::func_ov028_020d2f10(s32 a1) {
             mUnk_58 = mUnk_118;
         } else {
             v3 = mUnk_114 * (v2 - v1) + mUnk_118 * v1;
-            v4 = v3 < 0 ? -((u32) -v3 / v2) : v3 / v2;
+            v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
             mUnk_58 = v4;
         }
         v5 = mUnk_60;

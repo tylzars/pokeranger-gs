@@ -338,5 +338,5 @@ void CSkyCapturePlayer::func_ov003_02116a60() {
 #include "ov003/code_020ef41c.h"
 
 static inline s32 Mul12_(s32 a) {
-    return (s32) ((((s64) a << 12) + 0x800) >> 12);
+    return ((a << 12) + 0x800) >> 12;
 }

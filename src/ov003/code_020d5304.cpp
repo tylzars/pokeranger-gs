@@ -279,7 +279,7 @@ void CCaptureUpper::func_ov003_020d5c00(s32 a1) {
     if (((v3))->func_02022580(1) != 0) {
         return;
     }
-    (v3)->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
+    (v3)->func_02022538(1, 0xf, 1);
 }
 
 void CCaptureUpper::func_ov003_020d5c54(s32 a1) {

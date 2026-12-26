@@ -185,29 +185,29 @@ s32 func_0200a124(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
 
 static inline void SetMainBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
     reg_G2_BG2CNT =
-        (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2));
+        (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2);
 }
 
 static inline void SetMainBG2ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
     reg_G2_BG2CNT =
-        (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13));
+        (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13);
 }
 
 static inline void SetMainBG2Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
     reg_G2_BG2CNT =
-        (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13));
+        (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetMainBG2Control256Bmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13));
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetMainBG2ControlDCBmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetMainBG2ControlLargeBmp(int screenSize, int areaOver) {
-    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13));
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13);
 }
 
 s32 func_0200a1bc(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
@@ -248,25 +248,25 @@ s32 func_0200a1bc(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
 
 static inline void SetMainBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
     reg_G2_BG3CNT =
-        (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2));
+        (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2);
 }
 
 static inline void SetMainBG3ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
     reg_G2_BG3CNT =
-        (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13));
+        (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13);
 }
 
 static inline void SetMainBG3Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
     reg_G2_BG3CNT =
-        (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13));
+        (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetMainBG3Control256Bmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13));
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetMainBG3ControlDCBmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
 s32 func_0200a324(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
@@ -358,28 +358,26 @@ s32 func_0200a504(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
 }
 
 static inline void SetSubBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
-    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
-                               (charBase << 2));
+    reg_G2S_DB_BG2CNT =
+        (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2);
 }
 
 static inline void SetSubBG2ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
-    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
-                               (areaOver << 13));
+    reg_G2S_DB_BG2CNT =
+        (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13);
 }
 
 static inline void SetSubBG2Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
-    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
-                               (areaOver << 13));
+    reg_G2S_DB_BG2CNT =
+        (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetSubBG2Control256Bmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2S_DB_BG2CNT =
-        (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13));
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetSubBG2ControlDCBmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2S_DB_BG2CNT =
-        (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
 s32 func_0200a59c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
@@ -417,28 +415,26 @@ s32 func_0200a59c(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {
 }
 
 static inline void SetSubBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
-    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
-                               (charBase << 2));
+    reg_G2S_DB_BG3CNT =
+        (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2);
 }
 
 static inline void SetSubBG3ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
-    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
-                               (areaOver << 13));
+    reg_G2S_DB_BG3CNT =
+        (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13);
 }
 
 static inline void SetSubBG3Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
-    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
-                               (areaOver << 13));
+    reg_G2S_DB_BG3CNT =
+        (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetSubBG3Control256Bmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2S_DB_BG3CNT =
-        (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13));
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13);
 }
 
 static inline void SetSubBG3ControlDCBmp(int screenSize, int areaOver, int screenBase) {
-    reg_G2S_DB_BG3CNT =
-        (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13);
 }
 
 s32 func_0200a6e4(UnkStruct_02009e34 *a0, struct Unk02009e6c *a1) {

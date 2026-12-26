@@ -155,7 +155,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             break;
         case 9:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             mUnk_10 = 0xa;
             break;
         case 0xa:
