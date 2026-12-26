@@ -52,6 +52,9 @@
 #include "g3_inlines.h"
 #include "ov002/code_0210b420.h"
 
+// the gauge in use (see func_02057a94)
+CPlayerGauge *data_020bd31c;
+
 CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
 
 s32 func_02058584(...);
