@@ -43,7 +43,6 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
-        virtual ~CDraw() {}
         virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
@@ -77,7 +76,6 @@ public:
     class CDraw : public CDrawable {
     public:
         CDraw(CActor *a1) : mUnk_0c(a1) {}
-        virtual ~CDraw() {}
         virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
@@ -98,7 +96,6 @@ public:
     void func_ov028_020d4f28();
     void func_ov028_020d5000();
     void func_ov028_020d50ac();
-    virtual ~CDemoObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);

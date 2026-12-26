@@ -72,6 +72,8 @@ CStylerCustomScene::CStylerCustomScene() {
     }
 }
 
+CStylerCustomScene::~CStylerCustomScene() {}
+
 void CStylerCustomScene::InitGraphics() {
     struct UnkS32x8 b32;
     struct Unk02009e6c b4;
@@ -177,8 +179,6 @@ void CStylerCustomScene::InitGraphics() {
 s32 func_02021d7c(...);
 s32 func_02021968(...);
 s32 func_02021b1c(...);
-
-CStylerCustomScene::~CStylerCustomScene() {}
 
 void CStylerCustomScene::LoadResource() {
     mUnk_23bc->func_0200910c(0x10000e7);
