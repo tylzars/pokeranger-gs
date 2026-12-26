@@ -69,15 +69,15 @@ s32 CSignMemoObject::func_v2(s32 a1, UnkS32x2 *a2) {
     return mUnk_c08 + 1;
 }
 
-void func_ov030_020d5038(Unkov030_020d5038 *a0, UnkU8x2 *a1, s32 a2) {
+void CSignMemoObject::func_ov030_020d5038(UnkU8x2 *a1, s32 a2) {
     u32 a;
-    a0->mUnk_c08 = a2 + 1;
-    for (u32 i = 0; i < a0->mUnk_c08; i++) {
+    mUnk_c08 = a2 + 1;
+    for (u32 i = 0; i < mUnk_c08; i++) {
         s32 x = ((u8 *) a1)[i * 2];
         s32 y = ((u8 *) a1)[i * 2 + 1];
         a = y << 0xc;
-        a0->mUnk_0c[i].mUnk_00 = x << 0xc;
-        a0->mUnk_0c[i].mUnk_04 = a;
+        mUnk_0c[i].mUnk_00 = x << 0xc;
+        mUnk_0c[i].mUnk_04 = a;
     }
 }
 
@@ -86,17 +86,7 @@ struct Unkov030_020d5088B {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov030_020d5088 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unkov030_020d5088B mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ s32 mUnk_c08;
-    /* c0c */ u8 pad_c0c[0x28];
-    /* c34 */ s32 mUnk_c34;
-    /* c38 */ s32 mUnk_c38;
-};
-
-void func_ov030_020d5088(Unkov030_020d5088 *a0) {
+void CSignMemoObject::func_ov030_020d5088() {
     s32 v3;
     s32 v2;
     s32 v4;
@@ -110,15 +100,15 @@ void func_ov030_020d5088(Unkov030_020d5088 *a0) {
     v4 = 0x100000;
     v5 = 0;
     v6 = 0;
-    while (v6 < a0->mUnk_c08) {
-        v7 = a0->mUnk_0c[v6].mUnk_00;
+    while (v6 < mUnk_c08) {
+        v7 = mUnk_0c[v6].mUnk_00;
         if (v7 < v3) {
             v3 = v7;
         }
         if (v7 > v2) {
             v2 = v7;
         }
-        v8 = a0->mUnk_0c[v6].mUnk_04;
+        v8 = mUnk_0c[v6].mUnk_04;
         v6++;
         if (v8 < v4) {
             v4 = v8;
@@ -127,6 +117,6 @@ void func_ov030_020d5088(Unkov030_020d5088 *a0) {
             v5 = v8;
         }
     }
-    a0->mUnk_c34 = -(v3 + v2 + 1 >> 1);
-    a0->mUnk_c38 = -(v4 + v5 + 1 >> 1);
+    mUnk_c34.mUnk_00 = -(v3 + v2 + 1 >> 1);
+    mUnk_c34.mUnk_04 = -(v4 + v5 + 1 >> 1);
 }

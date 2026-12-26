@@ -127,7 +127,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, &a0->mUnk_40.mUnk_0c, v4 << 3);
             a0->mUnk_40.mUnk_c08 = v4;
-            func_ov030_020d5088((struct Unkov030_020d5088 *) &a0->mUnk_40);
+            a0->mUnk_40.func_ov030_020d5088();
             a0->func_v16();
             a0->func_v17();
             GX_SetVisiblePlane(0x7);

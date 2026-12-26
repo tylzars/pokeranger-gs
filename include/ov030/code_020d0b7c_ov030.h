@@ -26,7 +26,6 @@ struct Unkov030_020d226cX;
 struct Unkov030_020d4494B;
 struct Unkov030_020d44f4Y;
 struct Unkov030_020d4fa0Z;
-struct Unkov030_020d5038;
 struct Unkov030_020d5294Y;
 struct Unkov030_020d5294Z;
 
@@ -37,6 +36,8 @@ public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
     virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
+    void func_ov030_020d5038(struct UnkU8x2 *a1, s32 a2);
+    void func_ov030_020d5088();
 
     /* c28 */ s32 mUnk_c28;
     /* c2c */ s32 mUnk_c2c;
@@ -216,13 +217,6 @@ struct Unkov030_020d4fa0Z {
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 pad_08[771];
     /* c14 */ u16 mUnk_c14;
-};
-
-struct Unkov030_020d5038 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct UnkS32x2 mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ u32 mUnk_c08;
 };
 
 struct Unkov030_020d5294Z {

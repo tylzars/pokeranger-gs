@@ -82,7 +82,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             v4 = (*&data_020b6d20).mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
             mUnk_40.mUnk_c08 = v4;
-            func_ov030_020d5088((Unkov030_020d5088 *) &mUnk_40);
+            mUnk_40.func_ov030_020d5088();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
             GX_ResetBankForSubOBJ();
             GX_SetBankForLCDC(8);
@@ -196,12 +196,3 @@ struct Unkov030_020d5088B {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov030_020d5088 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unkov030_020d5088B mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ s32 mUnk_c08;
-    /* c0c */ u8 pad_c0c[0x28];
-    /* c34 */ s32 mUnk_c34;
-    /* c38 */ s32 mUnk_c38;
-};
