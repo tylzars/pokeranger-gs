@@ -10,24 +10,11 @@
 
 class UnkStruct_02016094;
 struct Unk01ff8050B;
-struct Unk020064acA;
 struct Unk02009064;
 struct Unk0201620cY;
 struct Unk02017d5cY;
 struct Unk02017d5cZ;
 struct Unk020aa714;
-
-struct Unk020064acA {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x40];
-    /* 4c */ struct Unk01ff8050B *mUnk_4c;
-    /* 50 */ u8 pad_50[0x48];
-    /* 98 */ struct Unk02009064 *mUnk_98;
-    /* 9c */ u8 pad_9c[0xc];
-    /* a8 */ s32 mUnk_a8;
-};
 
 struct Unk02017d5cY {
     /* 0 */ s32 pad_00[1];

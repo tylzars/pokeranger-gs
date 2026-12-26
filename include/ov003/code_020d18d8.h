@@ -5,7 +5,6 @@
 #include "types.h"
 #include "main/code_020646d4.h"
 
-struct Unkov003_020d2284Z;
 struct Unk01ff8050B;
 struct Unkov003_0211e134;
 
@@ -18,12 +17,6 @@ extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
 extern class CCaptureUpper data_ov003_0211e524;
 /* points at the capture assist table */
 extern void *data_ov003_0211e658;
-struct Unkov003_020f360cY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[4092];
-};
-
 extern s32 data_ov003_02122160;
 extern class CCapturePokemon *data_ov003_02122164;
 
@@ -48,16 +41,13 @@ struct Unk020b7988 {
     /* 08 */ u8 pad_08[0x4];
 };
 
-struct Unkov003_020d273c;
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk02010668;
-struct Unk0205b1f8B;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CPokemonSkill;
 class CCaptureContext;
-struct Unkov003_020d4d38B;
 struct Unkov003_020d52bc;
 struct Unkov003_020da348;
 class CCapturePlayer;
@@ -72,20 +62,6 @@ class CCaptureCommandManage;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
 class CCaptureActorDataManage;
-
-struct Unk0205b1f8B {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ u8 pad_04[0x1d0];
-};
-
-struct Unkov003_020d4d38B {
-    /* 000 */ u8 pad_00[0x17c];
-    /* 17c */ CActor mUnk_17c;
-    /* 350 */ CActor mUnk_350;
-    /* 524 */ u16 mUnk_524;
-    /* 526 */ u8 pad_526[0x2];
-    /* 528 */ s32 mUnk_528;
-};
 
 enum Unkov003_020d2a64E { UNKOV003_020D2A64E_0 };
 
@@ -169,62 +145,26 @@ extern class CCaptureContext *data_ov003_0211e224;
 
 s32 func_ov003_020d2ea8(s32 a0);
 
-struct Unkov003_020fcd54;
-struct Unkov003_020e0ebcB;
-
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unkov003_020d2a30_22;
 class CCaptureContext;
 struct Unk01ff8050B;
 UnkStruct_020139a0;
-struct Unk020524c8A;
 struct Unk020a1e78;
-struct Unk020a82a8;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
 struct Unkov003_020d3394;
 struct Unkov003_020d5830;
-struct Unkov003_020dce30;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
 struct Unkov003_020e7488C;
 struct Unkov003_020e7934C;
-struct Unkov003_020e926c;
 struct Unkov003_0211e228;
 
 struct Unk020031ac;
-struct Unk020524c8A {
-    /* 00 */ struct Unk020a82a8 *mUnk_00;
-    /* 04 */ u8 pad_04[0x14];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x8];
-    /* 30 */ struct Unk020a1e78 *mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0xd];
-    /* 49 */ u8 mUnk_49;
-    /* 4a */ u8 pad_4a[0x2];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u8 pad_56[0x2];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[0x4];
-    /* 60 */ s32 mUnk_60;
-};
-
-struct Unk020a82a8 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 (*mUnk_0c)(...);
-};
-
 class CCaptureCircle : public CDrawable {
 public:
     s32 func_ov003_020e7380(struct Unk020031ac *a1);
@@ -296,25 +236,6 @@ struct Unkov003_020d5830 {
     /* 3a8 */ u8 mUnk_3a8[0x4];
 };
 
-struct Unkov003_020e926c {
-    /* 000 */ u8 mUnk_00[0xf4];
-    /* 0f4 */ struct Unk020a1e78 *mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ u8 pad_108[0x8];
-    /* 110 */ u8 mUnk_110[0xb0c];
-    /* c1c */ s32 mUnk_c1c;
-    /* c20 */ u8 pad_c20[0x4];
-    /* c24 */ s32 mUnk_c24;
-    /* c28 */ u8 pad_c28[0x2c];
-    /* c54 */ s32 mUnk_c54;
-    /* c58 */ s32 mUnk_c58;
-    /* c5c */ u8 pad_c5c[0xc];
-    /* c68 */ s32 mUnk_c68;
-};
-
 struct Unkov003_020dce30C {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -367,19 +288,6 @@ struct Unkov003_020dce30B {
     /* 140 */ u8 pad_140[0x4];
     /* 144 */ s32 mUnk_144;
     /* 148 */ struct Unkov003_020dce30C mUnk_148;
-};
-
-struct Unkov003_020dce30 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 pad_04[0xc];
-    /* 010 */ struct Unkov003_020dce30B mUnk_10;
-    /* 1e4 */ struct Unk020a1e78 *mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ u8 pad_1f0[0x8];
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ u8 pad_1fc[0x4];
-    /* 200 */ s32 mUnk_200;
 };
 
 extern CCaptureBG data_020b7b38;

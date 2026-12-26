@@ -13,7 +13,6 @@ struct UnkStruct_0200ab40;
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk0200b300D;
-struct Unk02016704B;
 
 struct Unk0200b91c;
 
@@ -65,11 +64,6 @@ struct CG2DCell {
 struct Unk0200b300D {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02016704B {
-    /* 0 */ s32 *mUnk_00;
-    /* 4 */ u8 pad_04[0x1070];
 };
 
 class CNCERFile : public CBinaryFile {

@@ -124,8 +124,6 @@ void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-class ScriptRunner;
-
 void Unkov028_020d76f0::func_ov028_020d76f0(s32 a1, s32 a2, s32 a3) {
     s32 *v1;
     s32 v2;

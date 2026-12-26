@@ -8,7 +8,6 @@
 #include "main/code_020596a0.h"
 
 class IDrawableListener;
-struct Unkov003_020d4d38B;
 struct Unkov003_020d52bc;
 
 class CCaptureParticle : public CDrawable {

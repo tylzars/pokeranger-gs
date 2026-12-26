@@ -3,8 +3,6 @@
 #include "types.h"
 
 class CCapturePokemon;
-struct Unkov003_020f741cY;
-struct Unkov003_020f724c;
 struct Unkov003_020f727c;
 struct Unkov003_020f727cB;
 struct Unkov003_020f727cZ;

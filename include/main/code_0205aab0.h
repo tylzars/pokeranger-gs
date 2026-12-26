@@ -9,10 +9,6 @@ struct CPlayerGauge;
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unk0205b2d0;
-struct Unk0205b1f8_2;
-struct Unk0205b08c_2;
-struct Unk0205aec4Y;
 struct Unk020bd31c;
 
 class CPlayerMapLocation : public CDrawable {

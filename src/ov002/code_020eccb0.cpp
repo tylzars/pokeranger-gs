@@ -353,13 +353,3 @@ void CFieldTargetObjectManage::func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1
 void CFieldTargetObject::func_v51() {}
 
 CFieldTargetObjectManage data_ov002_021298fc;
-
-struct func_ov002_020eeb10_R {
-    s32 v[4];
-};
-
-struct func_ov002_020eeb10_M {
-    struct func_ov002_020eeb10_R r;
-    s32 a;
-    s32 b;
-};

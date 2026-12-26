@@ -7,7 +7,6 @@
 
 class CDemoContext;
 class CDemoErrorState;
-struct Unkov028_020d42a8Y;
 
 class CDemoErrorState : public CDemoState {
 public:
@@ -24,4 +23,3 @@ public:
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
-

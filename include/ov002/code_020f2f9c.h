@@ -6,12 +6,6 @@
 
 class CFieldContext;
 
-struct Unkov002_020f3540;
-struct Unkov002_020f3540B;
-struct Unkov002_020f2fdc;
-struct Unkov002_020f3188;
-struct Unkov002_020f2fdcY;
-
 class CFieldTargetObjectThrowRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectThrowRock();

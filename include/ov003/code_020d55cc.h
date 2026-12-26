@@ -12,8 +12,6 @@ struct Unk02009064;
 class CActor;
 
 class CCaptureUpperNormalScreen;
-struct Unk0200ac1c;
-struct Unkov003_020d5604;
 
 class CCaptureUpperClearScreen;
 class UnkStruct_02112d98;

@@ -9,26 +9,14 @@
 class CCaptureScene;
 
 struct Unk01ff8050B;
-struct Unk0200bb78B;
 struct Unk020a2368;
 struct Unk020b7c7c;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;
-struct Unkov003_020d0bac_3;
 struct Unkov003_020e1c74;
 struct Unkov003_020f8eacT;
 struct Unkov003_0211de30;
-
-struct Unk0200bb78B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk020a2368 *mUnk_14;
-};
 
 class CCaptureState {
 public:

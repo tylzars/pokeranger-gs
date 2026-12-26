@@ -3,12 +3,6 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f1a90B;
-struct Unkov002_020f1a90C;
-struct Unkov002_020eddf0Z;
-struct Unkov002_020ede30Z;
-struct Unkov002_020ee100Y;
-
 class CFieldTargetObjectPokeSwitch : private CFieldTargetObject {
 public:
     CFieldTargetObjectPokeSwitch();
@@ -36,11 +30,4 @@ public:
     virtual ~CFieldTargetObjectSuikunJump();
     virtual void func_v3();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-};
-
-struct Unkov002_020f1cb8 {
-    /* 000 */ u8 pad_000[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_00c[0xb98];
-    /* ba4 */ s32 mUnk_ba4;
 };

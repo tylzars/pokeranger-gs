@@ -745,7 +745,6 @@ void *CCommuContext::func_v14(s32 a1) {
     }
 }
 
-struct UnkStruct_0203f8b4;
 struct Unk02040068;
 
 struct Unkov002_0210ec20D {

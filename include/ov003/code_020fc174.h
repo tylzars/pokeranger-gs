@@ -4,11 +4,8 @@
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-struct Unkov003_020fc130;
 class CCaptureCheckReleaseState;
 struct CG2DCell;
-struct Unk0200b874;
-struct Unkov003_020fc6b8W;
 class CCaptureContext;
 struct Unkov003_020f8eacT;
 struct Unkov003_020fc174B;

@@ -60,6 +60,3 @@ public:
 
     /* 924 */ s32 mUnk_924;
 };
-
-struct Unkov002_020eef28;
-struct Unkov002_020f15dcZ;

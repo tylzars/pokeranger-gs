@@ -8,13 +8,7 @@
 
 class CActor;
 
-struct Unkov023_020d4688;
-struct Unkov023_020d4a74X;
-struct Unkov023_020d4968X;
-struct Unkov023_020d48bcX;
-struct Unkov023_020d41e0;
 struct Unkov023_020d41e0B;
-struct Unkov023_020d40b8X;
 struct Unk02010668;
 UnkStruct_020139a0;
 struct Unk020a1e78;

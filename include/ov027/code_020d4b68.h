@@ -7,16 +7,7 @@
 #include "code_020d5524.h"
 #include "code_020d56fc.h"
 
-struct Unkov027_020d22c0B;
 struct RecvCommand;
-struct Unkov027_020d54a0Z;
-struct Unkov027_020eac90;
-struct Unkov027_020eacb0;
-
-struct Unkov027_020d54a0Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u8 mUnk_10;
-};
 
 s32 func_ov027_020d5498(void);
 void func_ov027_020d54a0(s32 a0);

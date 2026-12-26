@@ -10,13 +10,9 @@ class CCaptureActorDataManage;
 class CCapturePokemonSkill;
 class CActor;
 struct Unkov003_020ea56cV;
-struct Unkov003_020ebbd0W;
-struct Unkov003_020ebad8;
-struct Unkov003_020eb850;
 struct Unkov003_020eb170D;
 struct Unkov003_020eb170E;
 struct Unkov003_020eb7c4;
-struct Unkov003_020ea02c_2;
 
 struct Unkov003_020eb170 {
     /* 0 */ u8 mUnk_00;

@@ -19,8 +19,6 @@ class CCommuDataManager;
 class CFieldPartyManage;
 class CFieldTargetObjectManage;
 class CFieldWildPokemon;
-struct Unkov002_020db5b4Y;
-struct Unkov002_0210dc74Z;
 struct Unkov002_02114490Z;
 
 class CCommuDataManager;

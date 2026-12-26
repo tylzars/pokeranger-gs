@@ -10,13 +10,11 @@
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov030_020d05acZ;
 struct Unkov030_020d05e0;
 struct Unkov030_020d05e0Z;
 struct Unkov030_020d0790;
 struct Unkov030_020d1564Y;
 struct Unkov030_020d55c4;
-struct Unkov030_020d5e30;
 
 class CSignMemoContext {
 public:
@@ -40,11 +38,6 @@ public:
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d05acZ {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
 };
 
 struct Unkov030_020d05e0Z {
@@ -88,23 +81,6 @@ struct Unkov030_020d55c4 {
     /* 4 */ s32 mUnk_04;
     /* 8 */ u8 mUnk_08;
     /* a */ s16 mUnk_0a;
-};
-
-struct Unkov030_020d5e30 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ u8 pad_04[0x14];
-    /* 18 */ u8 mUnk_18[0x38];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x28];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
 };
 
 class UnkStruct_020d0958 {

@@ -3,26 +3,8 @@
 #include "types.h"
 #include "main/code_020422a4.h"
 
-struct Unk020441bcT;
-struct Unk020441bcU;
-struct Unk020441bcV;
 struct Unk020441bcZ;
 class CCommuDataManager;
-
-struct Unk020441bcU {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0xc];
-};
-
-struct Unk020441bcT {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk020441bcU mUnk_04[4];
-    /* 3c */ s32 pad_3c[1];
-};
-
-struct Unk020441bcV {
-    /* 0 */ s32 mUnk_00[16];
-};
 
 struct Unk020441bcZ {
     /* 000 */ s32 pad_00[117];

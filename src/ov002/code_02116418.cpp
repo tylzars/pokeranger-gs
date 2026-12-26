@@ -692,14 +692,6 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_25fc[a2].mUnk_00->mUnk_14 = 0x1000;
 }
 
-struct Unkov002_02117438B {
-    /* 00 */ struct Unkov002_02117438C *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-};
-
 void CReleaseScene::func_ov002_02117d90() {
     s32 v1;
     s32 v4;

@@ -5,7 +5,6 @@
 #include "main/code_0204b960.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-struct Unkov003_020ff4b8Y;
 class CCommuCaptureContext;
 struct Unkov003_0211de04;
 struct Unkov003_0211de30;
@@ -63,15 +62,6 @@ extern struct Unkov003_0211de04 data_ov003_0211de04;
 
 s32 func_ov003_020ff4a0(s32 a0);
 
-struct Unkov003_020feb94B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 #include "ov003/code_020f4420.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
@@ -87,7 +77,6 @@ struct Unkov003_020feb94B {
 class CCaptureContext;
 class CCapturePokemon;
 struct Unkov003_02122cd8;
-struct Unkov003_020f4954_3;
 struct Unk01ff8050B;
 struct Unk0200d080;
 class CStaffrollContext;

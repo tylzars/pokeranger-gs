@@ -8,41 +8,12 @@
 struct ScriptFunction;
 
 struct Unk01ff8050B;
-struct Unk02064210Y;
-struct Unk02064210Z;
 struct PrintOutputState;
 struct Unk02065160;
 struct ScriptNameWords;
 struct Unk0206741cB;
 struct Unk020c1c74;
 struct Unk020c20c8;
-
-struct Unk02064210Y {
-    /* 000 */ struct Unk02064210Z *mUnk_00;
-    /* 004 */ s32 pad_04[43];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 pad_b4[4];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[100];
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 pad_260[2];
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 pad_270[2];
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ s32 pad_27c[1];
-    /* 280 */ s32 mUnk_280;
-    /* 284 */ s32 mUnk_284;
-    /* 288 */ s32 pad_288[10];
-    /* 2b0 */ s32 mUnk_2b0;
-    /* 2b4 */ s32 mUnk_2b4;
-};
-
-struct Unk02064210Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
 
 struct PrintOutputState {
     /* 00 */ u8 *mBufferPos;

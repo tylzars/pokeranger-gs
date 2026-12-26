@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk0205cde0;
 class Unk020bd32c;
 struct Vec3;
 

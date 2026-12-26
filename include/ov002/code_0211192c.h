@@ -10,26 +10,15 @@
 
 class CCommuContext;
 
-struct Unkov002_0210bdc4B;
-struct Unkov002_02111d28;
 struct Unk01ff8050B;
 struct Unk020114d4;
 struct Unk020474cc;
 struct Unk0204f2c4;
 class CCommuWarpPoint;
-struct Unkov002_020db5b4Y;
 struct Unkov002_020dd0dcB;
 struct Unkov002_020dd0dcD;
 struct Unkov002_020dd0dcE;
-struct Unkov002_020dfaa8Y;
 struct Unkov002_020ee594;
-struct Unkov002_020f7764Z;
-struct Unkov002_0211192cZ;
-struct Unkov002_02111a00Y;
-struct Unkov002_02112024B;
-struct Unkov002_021120fcU;
-struct Unkov002_021120fcW;
-struct Unkov002_021120fcY;
 
 class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
@@ -163,17 +152,4 @@ struct Unkov002_020dd0dcE {
     /* 13 */ u8 mUnk_13;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
-};
-
-struct Unkov002_0211192cZ {
-    /* 0000 */ s32 pad_00[2010];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ u16 mUnk_1f6a;
-    /* 1f6c */ u16 mUnk_1f6c;
-    /* 1f6e */ u16 mUnk_1f6e;
-};
-
-struct Unkov002_02111a00Y {
-    /* 0000 */ s32 pad_00[2009];
-    /* 1f64 */ s32 mUnk_1f64;
 };

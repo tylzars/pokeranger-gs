@@ -7,29 +7,11 @@ class UnkStruct_ov027_020d68c0;
 
 class CRangerNetScene;
 struct Unkov027_020d7130B;
-struct Unkov027_020d751c;
-struct Unkov027_020d7524;
-struct Unkov027_020d752c;
 
 struct Unkov027_020d7130B {
     /* 00 */ u16 mUnk_00[12];
     /* 18 */ u16 mUnk_18[8];
     /* 28 */ u8 pad_28[0x8];
-};
-
-struct Unkov027_020d751c {
-    /* 000 */ u8 pad_00[0x160];
-    /* 160 */ s32 mUnk_160;
-};
-
-struct Unkov027_020d7524 {
-    /* 000 */ u8 pad_00[0x164];
-    /* 164 */ s32 mUnk_164;
-};
-
-struct Unkov027_020d752c {
-    /* 000 */ u8 pad_00[0x168];
-    /* 168 */ s32 mUnk_168;
 };
 
 extern struct Unk020031ac data_ov027_020eacbc;

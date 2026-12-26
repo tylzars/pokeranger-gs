@@ -907,8 +907,6 @@ void CSkyEnemyObject::func_ov003_02111480(Vec3 *a1, s32 a2, s32 a3) {
     mUnk_1d4 = 0xc;
 }
 
-class ScriptRunner;
-
 void CSkyEnemyObject::func_ov003_02111550(Vec3 *a1, s32 a2) {
     mUnk_74c.x = mUnk_1dc.x;
     mUnk_74c.y = mUnk_1dc.y;

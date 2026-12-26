@@ -68,26 +68,6 @@ CCaptureResultState data_ov003_02122560;
 
 CCaptureResultState::CCaptureResultState() {}
 
-struct Unk020b7b38_3 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ u8 mUnk_0c[0x14];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ struct Unk0200bb78B *mUnk_24;
-    /* 028 */ struct Unk020b7c7c mUnk_28;
-    /* 07c */ u8 pad_7c[0x28];
-    /* 0a4 */ u8 mUnk_a4[0x80];
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s16 mUnk_12c;
-    /* 12e */ u8 mUnk_12e;
-    /* 12f */ u8 mUnk_12f;
-    /* 130 */ u8 mUnk_130;
-    /* 131 */ u8 pad_131[0x1];
-    /* 132 */ u16 mUnk_132;
-};
-
 struct Unk020aa2d4_7;
 
 void CCaptureResultState::Init(CCaptureContext *a1) {

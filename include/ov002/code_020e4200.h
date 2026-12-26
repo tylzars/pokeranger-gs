@@ -5,8 +5,6 @@
 #include "ov002/code_020d2f50.h"
 
 class CFieldPokemon;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
 
 class CFieldChargeState : public CFieldState {
 public:

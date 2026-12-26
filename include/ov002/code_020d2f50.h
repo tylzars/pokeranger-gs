@@ -15,7 +15,6 @@
 #include "ov002/code_020d6408.h"
 #include "main/code_02012214.h"
 
-struct Unkov002_020d3568;
 struct Unk01ff8050B;
 struct Unk02001fa4;
 struct Unk020064c4;
@@ -40,13 +39,10 @@ class CFieldTargetClearState;
 class CMultiPlayQuestExperience;
 class CFieldUpper;
 struct Unkov002_020d4140D;
-struct Unkov002_020db5b4Y;
 struct Unkov002_020dcee0;
-struct Unkov002_020dfaa8Y;
 struct Unkov002_020ea54cB;
 struct Unkov002_020f4670;
 class UnkStruct_0204e5d0;
-struct Unkov002_020f51d0D;
 class CFieldContext;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
@@ -304,18 +300,11 @@ struct Unkov002_020d31d4C {
     /* 004 */ s32 mUnk_04;
 };
 
-struct Unkov002_020d337cY;
-struct Unkov002_020d337cW;
 class CFieldScene;
 
 struct Unkov002_020f4670 {
     /* 000 */ u8 pad_00[0x698];
     /* 698 */ s32 mUnk_698;
-};
-
-struct Unkov002_020f51d0D {
-    /* 000 */ u8 pad_00[0x16c];
-    /* 16c */ class UnkStruct_0204e5d0 *mUnk_16c;
 };
 
 struct Unkov026_020d1d9c {
@@ -403,17 +392,3 @@ extern u8 data_ov002_02120880[];
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));
-
-struct Unk020bd32c_12 {
-    /* 00 */ Unkov026_020df464 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};

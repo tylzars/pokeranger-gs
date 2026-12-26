@@ -7,7 +7,6 @@
 
 struct Unkov023_020d7dfc;
 struct Unkov023_020d82f8;
-struct Unkov023_020d7fc8;
 class CBGText;
 struct Unkov023_020d8004;
 void func_ov023_020d8110(s32 a0);

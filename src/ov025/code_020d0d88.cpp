@@ -540,8 +540,6 @@ void CDoubleScreenObjectManage::func_v6(s32 a1) {
     mUnk_14 = -1;
 }
 
-struct Unk02010b3cB_6;
-
 CDoubleScreenObject *CDoubleScreenObjectManage::func_ov025_020d1520(s32 a1, s32 a2) {
     CDoubleScreenObject *v1;
 

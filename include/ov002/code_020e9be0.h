@@ -16,8 +16,6 @@ struct Unk020031ac;
 struct Unk02010668;
 struct Unkov002_020ea140;
 
-struct Unkov002_020ea29cB;
-
 struct Unkov002_020ea140 {
     void func_ov002_020ea140();
     /* 000 */ u8 pad_00[0x134];

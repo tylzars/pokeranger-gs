@@ -8,13 +8,11 @@
 #include "main/code_02025fc4.h"
 
 class IDrawableListener;
-struct Unk020317d4_2;
 struct Unk020305c4;
 struct Unk020305c4B;
 struct Unk02030ad0;
 struct Unk02030ad0B;
 struct Unk020320b8;
-struct Unk02032514Y;
 struct Unk02032b74;
 struct Unk02032b74B;
 struct Unk020a38f4;

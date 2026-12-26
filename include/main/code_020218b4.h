@@ -5,7 +5,6 @@
 
 struct Unk01ff8050B;
 struct Unk02005fc4Z;
-struct Unk020a2fe0A;
 class UnkStruct_020b61b0;
 
 class CFaderBase {

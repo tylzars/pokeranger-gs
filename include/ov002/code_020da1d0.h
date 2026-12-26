@@ -11,7 +11,6 @@
 class CFieldContext;
 class CFieldStationedActorDataManage;
 struct Unk01ff8050B;
-struct Unkov002_020db5b4Y;
 
 class CFieldContextP : public CFieldContext {
 public:
@@ -56,9 +55,6 @@ inline CFieldContext::~CFieldContext() {
 #include "ov002/code_020d3a54.h"
 
 struct Unk02012e70;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020db5b4Z;
-struct Unkov002_020dfaa8Y;
 
 struct Unk020daeacA {
     /* 00 */ u8 pad_00[0x8];
@@ -93,39 +89,4 @@ public:
     virtual void func_v4(CFieldContext *a1);
 
     /* 8 */ CFieldPlayerControl mUnk_08;
-};
-
-struct Unkov002_020db5b4Y {
-    /* 0000 */ struct Unkov002_020e9918Y *mUnk_00;
-    /* 0004 */ u8 pad_04[0x108];
-    /* 010c */ s32 mUnk_10c;
-    /* 0110 */ u8 pad_110[0x1ce8];
-    /* 1df8 */ u8 mUnk_1df8[0x11c];
-    /* 1f14 */ s32 mUnk_1f14;
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ u8 pad_1f1c[0x4];
-    /* 1f20 */ struct Unkov002_020f7764Z *mUnk_1f20;
-    /* 1f24 */ u8 pad_1f24[0x260];
-    /* 2184 */ struct Unkov002_020db5b4Z *mUnk_2184;
-    /* 2188 */ u8 pad_2188[0x130];
-    /* 22b8 */ u16 mUnk_22b8;
-    /* 22ba */ u8 pad_22ba[0x7a];
-    /* 2334 */ s32 mUnk_2334;
-    /* 2338 */ struct Unkov002_020f7764Z *mUnk_2338;
-    /* 233c */ struct Unkov002_020f7764Z *mUnk_233c;
-    /* 2340 */ s32 mUnk_2340;
-    /* 2344 */ struct Unkov002_020f7764Z *mUnk_2344;
-};
-
-struct Unkov002_020db5b4Z {
-    /* 0000 */ s32 pad_00[1414];
-    /* 1618 */ s32 mUnk_1618;
-    /* 161c */ s32 mUnk_161c;
-};
-
-struct Unkov002_020dfaa8Y {
-    /* 0000 */ s32 pad_00[1991];
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 pad_1f20[17];
-    /* 1f64 */ s32 mUnk_1f64;
 };

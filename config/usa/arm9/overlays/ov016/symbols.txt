@@ -20,20 +20,20 @@ _ZN22CFieldMenuSuspendScene7func_v3Ev kind:function(arm,size=0x1c) addr:0x020d1e
 _ZN22CFieldMenuSuspendScene7func_v4Ev kind:function(arm,size=0x4) addr:0x020d1eb0
 _ZN22CFieldMenuSuspendScene7func_v5Ev kind:function(arm,size=0x10) addr:0x020d1eb4
 _ZN22CFieldMenuSuspendScene7func_v7Ei kind:function(arm,size=0x1c) addr:0x020d1ec4
-@5708 kind:data(any) addr:0x020d1ee0 local
-@5593 kind:data(any) addr:0x020d1f04 local
-@5595 kind:data(any) addr:0x020d1f28 local
-@5597 kind:data(any) addr:0x020d1f4c local
-@5599 kind:data(any) addr:0x020d1f70 local
-@5706 kind:data(any) addr:0x020d1f94 local
-@5626 kind:data(any) addr:0x020d1fdc local
+@5707 kind:data(any) addr:0x020d1ee0 local
+@5592 kind:data(any) addr:0x020d1f04 local
+@5594 kind:data(any) addr:0x020d1f28 local
+@5596 kind:data(any) addr:0x020d1f4c local
+@5598 kind:data(any) addr:0x020d1f70 local
+@5705 kind:data(any) addr:0x020d1f94 local
+@5625 kind:data(any) addr:0x020d1fdc local
 _ZTI15CFieldMenuScene kind:data(any) addr:0x020d2080 weak
-__FUNCTION__$5540 kind:data(byte[13]) addr:0x020d208c local
+__FUNCTION__$5539 kind:data(byte[13]) addr:0x020d208c local
 _ZTS15CFieldMenuScene kind:data(byte[18]) addr:0x020d209c weak
 _ZTV15CFieldMenuScene kind:data(any) addr:0x020d20b0
-@5960 kind:data(byte[19]) addr:0x020d20f0 local
+@5959 kind:data(byte[19]) addr:0x020d20f0 local
 _ZTI22CFieldMenuSuspendScene kind:data(any) addr:0x020d2104 weak
-__FUNCTION__$5533 kind:data(byte[13]) addr:0x020d2110 local
+__FUNCTION__$5532 kind:data(byte[13]) addr:0x020d2110 local
 _ZTS22CFieldMenuSuspendScene kind:data(byte[25]) addr:0x020d2120 weak
 _ZTV22CFieldMenuSuspendScene kind:data(any) addr:0x020d213c
-@5610 kind:data(byte[26]) addr:0x020d217c local
+@5609 kind:data(byte[26]) addr:0x020d217c local

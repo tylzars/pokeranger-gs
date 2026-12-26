@@ -9,11 +9,9 @@ struct Unk020108b8;
 
 class CFieldPokemon;
 
-struct Unkov002_020f7d84_3;
 struct Unkov002_020fab50;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
-struct Unkov002_020ec2b4;
 struct Unkov002_020faaec;
 struct Unkov002_020fe7dcC;
 class CFieldContext;
@@ -55,9 +53,4 @@ struct Unkov002_020faaec {
     /* 1e6 */ u8 pad_1e6[0x2];
     /* 1e8 */ struct Unkov002_020fe7dcC mUnk_1e8;
     /* 210 */ u8 mUnk_210;
-};
-
-struct Unkov002_020fae00B {
-    /* 00 */ u8 pad_00[0x3f];
-    /* 3f */ u8 mUnk_3f;
 };

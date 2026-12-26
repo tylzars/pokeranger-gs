@@ -76,43 +76,11 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-struct Unkov002_020e96ccZ;
-struct Unkov002_020e96ccY;
-
-struct Unkov002_020e96ccZ;
-struct Unkov002_020e96ccY;
-
-struct Unkov002_020e96ccZ {
-    /* 000 */ s32 pad_00[5];
-    /* 014 */ u8 mUnk_14[0x108];
-    /* 11c */ class CFieldPartyNpc *mUnk_11c;
-    /* 120 */ class CFieldPartyNpc *mUnk_120;
-};
-
-struct Unkov002_020e96ccY {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[40];
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ struct UnkS32x4 mUnk_b4;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-};
-
 CActor *CFieldPartyManage::func_v8() {
     mUnk_28 = 0;
     mUnk_14 = 0;
     return new CFieldPokemon;
 }
-
-struct Unkov002_020ea78cX {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 pad_18[4];
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 pad_2c[1];
-    /* 30 */ s32 (*mUnk_30)(...);
-};
 
 s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
     s32 v1;

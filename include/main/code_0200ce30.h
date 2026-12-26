@@ -114,12 +114,6 @@ public:
     /* 14 */ struct Unk0200d080 *mUnk_14;
 };
 
-struct Unk02002330_3 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 extern struct Unk0200d07c data_020ab48c;

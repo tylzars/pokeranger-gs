@@ -71,8 +71,6 @@
 #include "ov003/code_020feb94.h"
 #include "main/code_02010668.h"
 
-extern const u8 data_ov003_02119798[];
-
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
 
 typedef s32 (*FN)(...);

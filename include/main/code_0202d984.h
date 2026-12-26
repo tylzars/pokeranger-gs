@@ -8,7 +8,6 @@
 #include "main/code_02028e3c.h"
 
 class CEnvEffectStormSmoke;
-struct Unk02029290;
 struct Unk0202da6cB;
 struct Unk0202dbbc;
 struct Unk0202e22cY;
@@ -131,7 +130,6 @@ class IDrawableListener;
 class CEnvEffectEmitter;
 
 class UnkStruct_02023088;
-struct Unk02029290;
 struct Unk020292c4;
 
 struct Unk0202ed8c;

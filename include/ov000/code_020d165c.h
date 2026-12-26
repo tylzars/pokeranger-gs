@@ -2,13 +2,6 @@
 
 #include "types.h"
 
-struct Unkov000_020d165c {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c[0x100];
-};
-
 struct Unkov000_020d16e8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

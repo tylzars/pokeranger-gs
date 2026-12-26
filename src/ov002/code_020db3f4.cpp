@@ -2,16 +2,6 @@
 #include "ov002/code_02104334.h"
 #include "ov002/code_020e9be0.h"
 
-struct Unkov002_020dafd4 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-s32 func_02012868(...);
-
 CFieldNormalStateBase::CFieldNormalStateBase() {}
 
 void CFieldNormalStateBase::func_v0(CFieldContext *a1) {

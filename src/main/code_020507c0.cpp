@@ -96,14 +96,6 @@ void CActorEffect::func_02050b9c() {
     mUnk_1f4 = 0x1000;
 }
 
-struct Unk02056d9c_3 {
-    /* 00 */ u8 pad_00[0x1c];
-};
-
-struct Unk02056d9cC_2 {
-    /* 00 */ struct UnkS32x3 mUnk_00;
-};
-
 void CActorEffect::func_v2(s32 a1) {
     if (mUnk_1e6 == 4) {
         func_v7();
@@ -415,14 +407,6 @@ void CActorEffect::func_v25(s32 a1) {
         }
     }
 }
-
-struct Unk02056d9c_4 {
-    /* 00 */ u8 pad_00[0x1c];
-};
-
-struct Unk02056d9cC_3 {
-    /* 00 */ struct UnkS32x3 mUnk_00;
-};
 
 void CActorEffect::func_0205167c(s32 a1) {
     s32 v1;

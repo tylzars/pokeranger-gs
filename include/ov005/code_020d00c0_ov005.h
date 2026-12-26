@@ -5,13 +5,8 @@
 #include "main/code_020422a4.h"
 
 class CCommuAreaChangeScene;
-struct Unkov005_020d0154Z;
 struct Unkov005_020d0f4c;
 struct Unkov005_020d0f4cB;
-
-struct Unkov005_020d0154Z {
-    /* 0 */ s32 mUnk_00[2];
-};
 
 struct Unkov005_020d0f4c {
     /* 0 */ u8 pad_00[0x4];

@@ -3,8 +3,6 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct Unk0204f230;
-
 class CActor;
 class CActorIcon {
 public:

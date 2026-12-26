@@ -197,8 +197,6 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
     }
 }
 
-struct Unkov003_0211e6a4_2;
-
 void CCapturePlayer::func_ov003_020dd640() {
     CCaptureStylerLine *v1;
     CCaptureContext *v2;
@@ -1793,11 +1791,6 @@ struct Unkov003_020e02a8T {
     /* 07 */ u8 pad_07[0x5];
 };
 
-struct Unkov003_020e02a8S {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-};
-
 static inline struct Unkov003_020ecb40 *func_ov003_020e02a8_get(struct Unkov003_020ed1d0 *p, s32 i) {
     return i < p->mUnk_3a70 ? &p->mUnk_190[i] : 0;
 }
@@ -2406,8 +2399,6 @@ void CCapturePlayer::func_ov003_020e12f8() {
     data_020b6468.func_02025e2c(mUnk_2724, mUnk_2728, 0x845);
     mUnk_2720 = 1;
 }
-
-struct Unkov003_0211e22c_5;
 
 s32 CCapturePlayer::func_ov003_020e13e4() {
     CCapturePokemonManage *v5 = data_ov003_0211e22c;
@@ -3224,8 +3215,6 @@ s32 Unkov003_020e2accY::func_ov003_020e2acc() {
     }
     return 0;
 }
-
-struct Unkov003_020e2afcB;
 
 extern s32 data_ov003_0211b2c8[];
 

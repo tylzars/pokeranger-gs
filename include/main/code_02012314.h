@@ -21,7 +21,6 @@ struct Unk02012f04_2 {
     /* 04 */ s32 mUnk_04;
 };
 struct Unk02012e70;
-struct Unk02012de8Z;
 struct Unk01ff8050B;
 struct Unk02012764Z;
 struct Unk02012e2cZ;

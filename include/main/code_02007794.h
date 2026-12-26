@@ -8,7 +8,6 @@
 struct NNSG2dCharCanvas;
 struct CG2DCell;
 struct Unk01ff8050B;
-struct Unk02007ba8C;
 
 struct Unk02007b08 {
     s32 func_02008bc4();

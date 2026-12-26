@@ -36,18 +36,6 @@ struct Unkov003_020fd454 {
     /* 20 */ u8 mUnk_20[0x4];
 };
 
-struct Unkov003_020fd49cZ {
-    /* 00 */ u8 pad_00[0x33];
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ u8 mUnk_34;
-};
-
-struct Unkov003_020fd4e0Z {
-    /* 00 */ u8 pad_00[0x33];
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ u8 mUnk_34;
-};
-
 void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT *a1, s32 a2, struct CG2DCell *a3,
                          Unk020031ac a4, Unk020031ac a5);
 void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1);

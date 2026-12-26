@@ -13,7 +13,6 @@
 #include "main/code_0200ab40.h"
 
 class IDrawableListener;
-struct Unkov003_02108344;
 struct Unk01ff8050B;
 struct Unk020a1e78;
 class CSkyMenuState;

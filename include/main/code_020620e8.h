@@ -6,23 +6,10 @@
 struct UnkStruct_02004304;
 
 class CMultiPlayMenuScene;
-struct Unk020626e8Z;
 struct Unk020628b4;
-struct Unk020628c4;
-struct Unk02062c5cZ;
 struct Unk02062d28B;
 struct Unk02062d28C;
 class CMultiPlayMenuScene;
-
-struct Unk020626e8Z {
-    /* 0000 */ s32 pad_00[2287];
-    /* 23bc */ s32 mUnk_23bc;
-};
-
-struct Unk020628c4 {
-    /* 0000 */ u8 pad_00[0x4004];
-    /* 4004 */ struct UnkStruct_02004304 *mUnk_4004;
-};
 
 struct Unk02062d28C {
     /* 0 */ u8 pad_00[0x1];
@@ -67,13 +54,6 @@ struct Unk020628b4 {
 };
 
 extern Unk020628b4 data_020bd52c;
-
-struct Unk02062c5cZ {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[7];
-};
 
 #ifdef __cplusplus
 extern "C" {

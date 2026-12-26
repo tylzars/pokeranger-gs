@@ -7,12 +7,6 @@
 #include "ov002/code_020e8ff8.h"
 
 struct Unkov002_020e8f30;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
-struct Unkov002_020e71a8W;
-struct Unkov002_020f6224;
-struct Unkov002_020f7764Z;
-struct Unkov002_020f9ff8;
 struct Unkov002_020e8ef8;
 struct Unk020bd31c;
 

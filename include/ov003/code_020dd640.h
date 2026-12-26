@@ -20,9 +20,7 @@ struct Unk020bd31c;
 class CCapturePlayer;
 class CCaptureStylerLine;
 class CCaptureCircle;
-struct Unkov003_020e21c8D;
 union Unkov003_020e3874;
-struct Unkov003_020e78a0;
 struct Unkov003_020e92ac;
 struct Unkov003_020e9580D;
 struct Unkov003_020eb7c4;
@@ -274,13 +272,4 @@ struct Unkov003_020e9580D {
     /* c */ u8 mUnk_0c;
 };
 
-struct Unkov003_020fc6b8;
-struct Unkov003_020df1a8;
-struct Unkov003_020df1a8J;
-struct Unkov003_020e43ecB;
-struct Unkov003_020df1a8K;
-struct Unkov003_020df1a8L;
-struct Unkov003_020df1a8M;
 struct Unk020b617c;
-struct Unkov003_020df1a8G;
-struct Unkov003_020df1a8H;

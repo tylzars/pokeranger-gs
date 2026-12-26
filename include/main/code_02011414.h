@@ -7,25 +7,13 @@
 #include "main/code_02010000.h"
 
 struct Unk0200da64C;
-struct Unk02011668;
 struct Unk0200bb78;
 class CFieldCompanionState;
 struct Unk0200beb4;
-struct Unk02010b3cC;
-struct Unk02010b3cD;
 struct Unk020031ac;
 struct Unk020136c4;
 struct Unk020136c4B;
 struct Unk020a1e78;
-
-struct Unk02010b3cD {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0xc];
-};
-
-struct Unk02010b3cC {
-    /* 0 */ struct Unk02010b3cD mUnk_00;
-};
 
 struct Unk020136c4 {
     s32 func_020136c4(struct Unk020136c4B *a1, struct Unk0200beb4 *a2);
@@ -41,5 +29,4 @@ struct Unk020136c4B {
 
 struct Unk0205f25c;
 struct Unk0205f2b4;
-struct UnkStruct_020fb4f0B;
 class UnkStruct_02051784;

@@ -6,11 +6,8 @@
 struct Unkov030_020d5088B;
 struct Unk0200cef8;
 
-struct Unkov030_020d51f0;
-struct Unkov030_020d51f0B;
 struct Unkov030_020d05e0;
 struct Unkov030_020d4494B;
-struct Unkov030_020d4cbcB;
 
 class CSignMemoRegisterState : public CSignMemoInputState {
 public:
@@ -21,9 +18,4 @@ public:
     virtual void func_v3();
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
     void func_ov030_020d4cf4();
-};
-
-struct Unkov030_020d4cbcB {
-    /* 00 */ u8 pad_00[0x9c];
-    /* 9c */ s32 mUnk_9c;
 };

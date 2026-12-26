@@ -63,8 +63,6 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     return v8;
 }
 
-struct Unkov003_020e3610C;
-
 struct Unkov003_020e3610Z {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

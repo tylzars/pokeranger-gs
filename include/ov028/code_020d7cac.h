@@ -5,7 +5,6 @@
 
 class CDemoContext;
 class CDemoLogoState;
-struct Unkov028_020d84ccB;
 
 class CDemoLogoState : public CDemoState {
 public:
@@ -21,14 +20,3 @@ public:
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
-
-struct Unkov028_020d7998 {
-    /* 000 */ struct Unk020a1e78 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0xa04];
-    /* a14 */ u16 mUnk_a14;
-    /* a16 */ u8 pad_a16[0x2];
-};
-

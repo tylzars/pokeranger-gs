@@ -4,8 +4,6 @@
 #include "main/code_0206149c.h"
 #include "ov002/code_020e6f90.h"
 
-class ScriptRunner;
-
 CWaterEnemyObject *func_ov023_020d12d8(s32 a0) {
     return (CWaterEnemyObject *) data_ov023_020d9470.mUnk_1864->func_02012e2c(a0 | 0x10000000);
 }

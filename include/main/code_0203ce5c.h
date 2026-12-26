@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/code_02023108.h"
 
-struct Unk0203d030;
 struct Unk0202ef24V;
 struct Unk0209bdb8;
 struct Unk020268d4;

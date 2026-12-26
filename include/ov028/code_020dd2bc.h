@@ -6,7 +6,6 @@
 #include "main/code_0200df78.h"
 
 class CDemoContext;
-struct Unkov028_020d42a8Y;
 
 class CDemoState {
 public:

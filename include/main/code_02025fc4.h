@@ -8,9 +8,6 @@
 #include "main/code_02023f64.h"
 
 class IDrawableListener;
-struct Unk02026704X_2;
-struct Unk02026044_2;
-struct Unk020b6468_17;
 class CActor;
 
 struct Unk01ff8050B;

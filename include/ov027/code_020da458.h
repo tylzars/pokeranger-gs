@@ -14,26 +14,11 @@ struct Unkov027_020d9358Z;
 struct Unkov027_020da5a8;
 struct LinkTransfer;
 struct Unkov027_020da9fc;
-struct Unkov027_020da9fcZ;
-struct Unkov027_020daa4cZ;
 struct WirelessLink;
 
 struct Unkov027_020d9358Z {
     /* 00 */ u8 pad_00[0x3b];
     /* 3b */ u8 mUnk_3b;
-};
-
-struct Unkov027_020da9fcZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[0x4];
-};
-
-struct Unkov027_020daa4cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);

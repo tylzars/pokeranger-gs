@@ -8,7 +8,6 @@
 #include "main/code_02011414.h"
 #include "ov003/code_020edb9c.h"
 
-struct Unk02053facW_2;
 struct Unk01ff8050B;
 struct Unk0200e61cY;
 struct Unk02010a20T;
@@ -20,7 +19,6 @@ class ScriptRunner;
 class UnkStruct_020b617c;
 class CPokemonSkill;
 class CSkyCapturePokemon;
-struct Unkov003_020dbfccX;
 
 struct Unk02056f20B;
 
@@ -84,10 +82,6 @@ public:
     /* 3ff8 */ s32 mUnk_3ff8;
     /* 3ffc */ s32 mUnk_3ffc;
     /* 4000 */ s32 mUnk_4000;
-};
-
-struct Unkov003_020dbfccX {
-    /* 0 */ struct Unk02056c28 mUnk_00[1];
 };
 
 s32 func_02054708(struct Unk02054708 *a0);

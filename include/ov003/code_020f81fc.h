@@ -14,9 +14,7 @@ class CCaptureActorDataManage;
 struct Unkov003_020f8508_2;
 struct UnkStruct_020edb9cC;
 struct CPokemonSkillScriptManage;
-struct Unk020a8608;
 struct Unkov003_020f7d70;
-struct Unkov003_020f8508;
 struct Unkov003_020f8770;
 struct Unkov003_020f8eacT;
 struct Unkov003_020f8eacU;
@@ -25,17 +23,6 @@ struct Unkov003_020f8eacW;
 struct Unkov003_020f8eacX;
 struct Unkov003_0211c0b4;
 struct Unkov003_0211e228;
-
-struct Unk020a8608 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x10];
-    /* 38 */ s32 (*mUnk_38)(...);
-};
 
 struct Unkov003_020f8eacT {
     Unkov003_020f8eacT();

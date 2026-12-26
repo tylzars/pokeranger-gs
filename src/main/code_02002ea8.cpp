@@ -2,8 +2,6 @@
 #include "main/code_020023ac.h"
 #include "code_0207a20c.h"
 
-struct Unk020aa2e0 data_020aa2e0 __attribute__((aligned(32)));
-
 void Unk02002ea8Z::func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4) {
     s32 v1;
 

@@ -12,14 +12,9 @@ struct OamEntry;
 
 class COBJText;
 struct Unk0200724cB;
-struct Unk0200726cX;
 struct Unk0200726cZ;
 struct Unk0200747c;
 struct Unk0200747cB;
-struct Unk02026704Y;
-struct Unk02026704Z;
-struct Unk02096b44;
-struct Unk02096b44B;
 
 struct Unk0200724cB {
     /* 00 */ OamEntry *mUnk_00;
@@ -34,31 +29,6 @@ struct Unk0200724cB {
 
 struct Unk0200726cZ {
     /* 0 */ s32 mUnk_00[3][4];
-};
-
-struct Unk0200726cX {
-    /* 0 */ struct Unk0200726cZ mUnk_00;
-};
-
-struct Unk02096b44B {
-    /* 0 */ s32 mUnk_00[7];
-};
-
-struct Unk02026704Y {
-    /* 00 */ struct Unk02026704Z *mUnk_00;
-    /* 04 */ s32 pad_04[29];
-    /* 78 */ struct Unk02026704Y *mUnk_78;
-};
-
-struct Unk02026704Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 pad_14[16];
-    /* 54 */ s32 (*mUnk_54)(...);
-};
-
-struct Unk02096b44 {
-    /* 0 */ struct Unk02096b44B mUnk_00;
 };
 
 extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

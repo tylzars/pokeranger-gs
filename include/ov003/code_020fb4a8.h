@@ -10,7 +10,6 @@
 struct Unkov028_020dd188_2;
 
 struct Unkov026_020dcfac_3;
-struct Unkov003_020d2a30_8;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
@@ -46,13 +45,6 @@ public:
 struct Unkov003_020fb8a8B {
     /* 0 */ u8 pad_00[0x1];
     /* 1 */ u8 mUnk_01;
-};
-
-class UnkStruct_020fb8a8 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(void *a1, s32 a2);
 };
 
 struct Unk02013730_21 {

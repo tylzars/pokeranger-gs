@@ -7,8 +7,6 @@
 #include "main/code_02025fc4.h"
 
 class IDrawableListener;
-struct Unk02033eb0Z;
-struct Unk02029298;
 struct Unk02030ad0B;
 struct Unk02033dd8B;
 class CEnvEffectPrimTri;

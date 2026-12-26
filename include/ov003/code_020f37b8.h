@@ -10,8 +10,6 @@ class CCapturePokemon;
 class IDrawableListener;
 struct Unk020b7988;
 
-struct Unkov003_020f40f4_2;
-struct Unkov003_0211e22c_17;
 struct Unkov003_020f3968Z;
 
 typedef s32 (*FN)(...);

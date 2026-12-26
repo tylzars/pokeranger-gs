@@ -12,7 +12,6 @@
 
 struct Unk01ff8050B;
 struct Unk02007b08;
-struct Unk02008230B;
 struct Unk02008cdcZ;
 struct Unk02008ea4;
 struct Unk02008f0c;
@@ -22,11 +21,6 @@ struct Unk0200bb78;
 struct Unk020a1e78;
 struct Unk020aa714;
 struct Unk020b7c7c;
-
-struct Unk02008230B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ struct Unk02008230C mUnk_01;
-};
 
 struct Unk02008cdcZ {
     Unk02008cdcZ();

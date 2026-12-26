@@ -18,36 +18,19 @@
 #include "ov023/code_020d7ec0.h"
 
 class IDrawableListener;
-struct Unkov023_020d9470_5;
 class CWaterContext;
 class CWaterEnemyObjectManage;
 class CWaterShotObjectManage;
 class CWaterEnvEffectManage;
 struct CPlayerGauge;
-struct Unkov023_020d0e9cY;
 struct Unkov023_020d0e9cZ;
-struct Unkov023_020d0eecY;
 struct Unkov023_020d0eecZ;
 struct Unkov023_020d0fbc;
 struct Unkov023_020d0ff8;
 struct Unkov023_020d1108;
 struct Unkov023_020d1140;
 struct Unkov023_020d11d4;
-struct Unkov023_020d12d8Z;
-struct Unkov023_020d14c8Z;
-struct Unkov023_020d15e0Z;
-struct Unkov023_020d15fcY;
-struct Unkov023_020d16a4Y;
-struct Unkov023_020d17acZ;
-struct Unkov023_020d17dcY;
-struct Unkov023_020d19a0Y;
-struct Unkov023_020d19a0Z;
 struct Unkov023_020d19b4Z;
-struct Unkov023_020d1a10Z;
-struct Unkov023_020d3ed0Y;
-struct Unkov023_020d3ed0Z;
-struct Unkov023_020d5a44Y;
-struct Unkov023_020d5a44Z;
 struct Unkov023_020d7dfc;
 struct Unkov023_020d9ddc;
 
@@ -190,96 +173,9 @@ struct Unkov023_020d11d4 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unkov023_020d12d8Z {
-    /* 000 */ s32 pad_00[537];
-    /* 864 */ CFieldPartyNpc *mUnk_864;
-};
-
-struct Unkov023_020d14c8Z {
-    /* 000 */ s32 pad_00[692];
-    /* ad0 */ s32 mUnk_ad0;
-};
-
-struct Unkov023_020d15e0Z {
-    /* 000 */ s32 pad_00[694];
-    /* ad8 */ s32 mUnk_ad8;
-};
-
-struct Unkov023_020d15fcY {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[6];
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-};
-
-struct Unkov023_020d16a4Y {
-    /* 000 */ s32 pad_00[44];
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0xe4];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov023_020d17acZ {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov023_020d17dcY {
-    /* 000 */ s32 pad_00[124];
-    /* 1f0 */ s32 mUnk_1f0;
-};
-
-struct Unkov023_020d19a0Y {
-    /* 000 */ s32 pad_00[537];
-    /* 864 */ struct Unkov023_020d19a0Z *mUnk_864;
-};
-
-struct Unkov023_020d19a0Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-};
-
 struct Unkov023_020d19b4Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
-};
-
-struct Unkov023_020d1a10Z {
-    /* 000 */ s32 pad_00[118];
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov023_020d3ed0Y {
-    /* 000 */ struct Unkov023_020d3ed0Z *mUnk_00;
-    /* 004 */ s32 pad_04[116];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[11];
-    /* 204 */ s32 mUnk_204;
-    /* 208 */ s32 mUnk_208;
-    /* 20c */ s32 pad_20c[322];
-    /* 714 */ s32 mUnk_714;
-    /* 718 */ s32 pad_718[1];
-    /* 71c */ u16 mUnk_71c;
-    /* 71e */ u16 mUnk_71e;
-};
-
-struct Unkov023_020d3ed0Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov023_020d5a44Y {
-    /* 000 */ struct Unkov023_020d5a44Z *mUnk_00;
-    /* 004 */ s32 pad_04[72];
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0xae];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov023_020d5a44Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
 };
 
 struct Unkov023_020d9ddc {
@@ -336,9 +232,6 @@ s32 func_ov023_020d19a0(void);
 s32 func_ov023_020d19b4(struct Unkov023_020d19b4Z *a0);
 s32 func_ov023_020d1a10(s32 *a0);
 s32 func_ov023_020d1a34(s32 *a0);
-
-struct Unkov023_020d163c;
-struct Unkov023_020d17fc;
 
 /* script system calls */
 s32 func_ov023_020d12f8(s32 *a0);

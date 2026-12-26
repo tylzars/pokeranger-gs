@@ -175,17 +175,6 @@ void CFieldUpperNormal::func_v4() {
     mUnk_240c = 0;
 }
 
-struct Unk02040ec4;
-
-struct Unk02040ec4 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 mUnk_04[0x94];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u8 pad_a0[0x4];
-    /* a4 */ s32 mUnk_a4;
-};
-
 s32 CFieldUpperNormal::func_v5() {
     switch (mUnk_23f4) {
         case 0: {

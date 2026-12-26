@@ -6,7 +6,6 @@
 
 class CSkyEnvEffectManage;
 
-struct Unkov003_0210eda8_2;
 struct Unkov003_0210f230_3;
 class CCaptureActorDataManage;
 
@@ -17,12 +16,10 @@ class CCaptureActorDataManage;
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
-struct Unkov003_0210eda8;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
 struct Unk02010668;
 class CActorDLCell;
-struct Unk02012dd0Z;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
 struct Unkov003_0210f5f0;

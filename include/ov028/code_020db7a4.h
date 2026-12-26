@@ -3,7 +3,6 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov028_020db7a4_2;
 struct Unkov028_020db374;
 struct Unkov028_020db960;
 struct Unkov028_020db9d8;

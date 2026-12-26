@@ -3,14 +3,7 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020f2898;
-struct Unk020b617c_29;
-struct Unkov002_020f2734Y;
-struct Unkov002_020f246c;
-struct Unkov002_020f2584B;
-struct Unkov002_020f246cY;
 struct Unk01ff8050B;
-struct Unkov002_020ee100Y;
 
 class CFieldContext;
 class CFieldTargetObjectDropItem : public CFieldTargetObject {

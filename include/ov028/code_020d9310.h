@@ -13,8 +13,6 @@
 class CDemoContext;
 struct Unk0200a910;
 class CDemoGameTitleState;
-struct Unkov028_020d42a8Y;
-struct Unkov028_020d9968B;
 struct Unkov028_020db9d8;
 
 struct Unkov028_020db960 {

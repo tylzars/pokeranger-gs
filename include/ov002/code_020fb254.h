@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unkov002_020fb808Y;
 struct ScriptBlock;
 struct Unk020bd31c;
 class CFieldWildPokemon;

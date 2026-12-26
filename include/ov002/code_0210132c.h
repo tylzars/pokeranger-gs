@@ -6,7 +6,6 @@
 #include "ov002/code_020d6408_types.h"
 
 class CFieldPlayer;
-struct Unkov002_02104704Z;
 
 class CFieldPlayerControl : public IFieldTouchInputListener, IFieldButtonInputListener {
 public:

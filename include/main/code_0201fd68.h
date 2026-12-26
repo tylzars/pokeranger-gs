@@ -9,10 +9,6 @@
 
 struct Unk02010668;
 
-struct Unk0201fd68F {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 class Unk0201fd68 {
 public:
     virtual ~Unk0201fd68();
@@ -21,26 +17,6 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6(s32 a1);
-};
-
-class Unk0201fd68B {
-public:
-    virtual ~Unk0201fd68B();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(s32 a1, s32 a2);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9(s32 a1, s32 a2);
-
-    BOOL func_0201fd68_inline() {
-        return mUnk_24 == 0;
-    }
-
-    /* 04 */ u8 pad_04[0x20];
-    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk0201fd68C {

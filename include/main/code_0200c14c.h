@@ -8,7 +8,6 @@
 class CTextureBase;
 
 struct Unk0200cd0c;
-struct Unk0200c54cZ;
 struct Unk0200c638;
 struct Unk0200c6a8;
 struct Unk0200cd78;

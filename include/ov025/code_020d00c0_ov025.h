@@ -14,10 +14,6 @@
 #include "main/code_0200d218.h"
 
 class IDrawableListener;
-struct Unkov025_020d06a0Y_2;
-struct Unkov025_020d2b10_m;
-struct Unkov025_020d0588Y_2;
-struct Unkov025_020d03f4;
 struct Unk01ff8050B;
 class CFieldPartyNpc;
 class CDoubleScreenObject;

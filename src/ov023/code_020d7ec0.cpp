@@ -45,8 +45,6 @@
 
 u8 data_ov023_020d93bc[5] = "init";
 
-class ScriptRunner;
-
 void Unkov023_020d7dfc::func_ov023_020d7ec0() {
     mUnk_30.func_02065940(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), data_ov023_020d93bc, 0);
@@ -224,8 +222,6 @@ void func_ov023_020d83c8(s32 *a0) {
 }
 
 void func_ov023_020d8718(s32 a0) {}
-
-struct Unk02008fb8B_2;
 
 s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     NNSG2dFont *v1;

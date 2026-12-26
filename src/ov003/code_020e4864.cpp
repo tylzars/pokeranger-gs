@@ -208,11 +208,6 @@ void Unkov003_020e45d8::func_ov003_020e4abc() {
     v1->func_ov003_020dfdec();
 }
 
-struct Unkov003_020e4cb0B {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
-};
-
 s32 Unkov003_020e45d8::func_ov003_020e4aec() {
     CCapturePlayer **v1;
     CCapturePlayer *v2;

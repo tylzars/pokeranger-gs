@@ -73,8 +73,6 @@ s32 CWaterActor::func_ov023_020d5a7c(struct UnkS32x3 *a1) {
     return v4;
 }
 
-struct Unkov023_020d5b18Z;
-
 s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     s32 v1;
     Unk020031ac *v2;

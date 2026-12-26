@@ -35,21 +35,6 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
-struct Unkov032_020d0378Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov032_020d0378X {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ struct Unkov032_020d0378Y mUnk_32[1];
-};
-
-struct Unkov032_020d0378W {
-    /* 00 */ struct Unkov032_020d0378X *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CDownloadMissionRestartScene::LoadResource() {
     u32 v1;
 

@@ -79,7 +79,6 @@ public:
     /* 2460 */ s32 mUnk_2460;
 };
 
-struct Unkov018_020d0e5cY;
 class CStylerCustomScene;
 
 class CStylerCustomScene;

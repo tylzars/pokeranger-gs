@@ -4,8 +4,6 @@
 
 struct Unk020031ac;
 
-struct Unk020b6468_3;
-struct Unk020287a0;
 struct Unk020374e8B;
 class UnkStruct_020287f4;
 struct Unk02029a60;

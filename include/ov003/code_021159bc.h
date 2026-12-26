@@ -7,9 +7,7 @@
 
 class CSkyContext;
 
-struct Unkov003_02115d3c_2;
 struct Unkov003_02115bac;
-struct Unkov003_02115bac_3;
 
 struct Unkov003_02115f94 {
     /* 0 */ u8 pad_00[0xc];

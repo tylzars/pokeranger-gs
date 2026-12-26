@@ -14,8 +14,6 @@ class CFieldToCaptureState;
 struct Unkov002_020d87d4X;
 struct Unkov002_020d8870X;
 struct Unkov002_020d8a9cZ;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
 struct Unkov002_020ee804;
 
 struct Unkov002_020d8794B {

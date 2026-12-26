@@ -8,14 +8,7 @@
 #include "ov002/code_020db61c.h"
 #include "main/code_020646d4.h"
 
-struct Unkov002_020ee100;
-struct Unkov002_020edf6cY;
-struct Unkov002_020edc20_4;
 struct Unk01ff8050B;
-struct Unkov002_020eddf0Z;
-struct Unkov002_020ede30Z;
-struct Unkov002_020ede70Z;
-struct Unkov002_020ee100Y;
 struct Unk020031ac;
 
 class CFieldContext;
@@ -90,9 +83,4 @@ public:
     /* 87c */ class ScriptRunner mUnk_87c;
     /* 8a0 */ u8 mUnk_8a0[0x80];
     /* 920 */ struct Unk0205f2b4 *mUnk_920;
-};
-
-struct Unkov002_020ede70Z {
-    /* 00 */ s32 pad_00[53];
-    /* d4 */ s32 (*mUnk_d4)(...);
 };

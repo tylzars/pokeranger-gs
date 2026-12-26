@@ -13,42 +13,14 @@ struct ScriptBlock;
 class IDrawableListener;
 class CLineBase;
 struct Unk02053168D;
-struct Unk02052da4_60;
-struct Unk02052954B;
 struct Unk02052954_2;
 class CCaptureCircle;
 struct Unk01ff8050B;
 Unk020031ac;
-struct Unk02052688;
-struct Unk02052688F;
 struct Unk02052b14;
-struct Unk02052c50Y;
-struct Unk02052c50Z;
 struct Unk020a1e78;
 class CPokemonSkill;
 struct CPokemonSkillScriptManage;
-struct Unkov003_020e53f0;
-struct Unkov003_020e5580B;
-
-struct Unk02052688 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020031ac *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct UnkS32x4 *mUnk_20;
-    /* 24 */ struct Unk02052688F *mUnk_24;
-    /* 28 */ u8 pad_28[0x38];
-    /* 60 */ struct Unkov003_020e53f0 *mUnk_60;
-};
-
-struct Unk02052688F {
-    /* 0 */ struct Unkov003_020e53f0 *mUnk_00;
-    /* 4 */ struct Unkov003_020e53f0 *mUnk_04;
-};
 
 struct Unk02052b14 {
     Unk02052b14();
@@ -56,17 +28,6 @@ struct Unk02052b14 {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CScriptData mUnk_04;
-};
-
-struct Unk02052c50Y {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ struct Unk02052c50Z *mUnk_04;
-};
-
-struct Unk02052c50Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x14];
-    /* 18 */ s32 mUnk_18;
 };
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
@@ -113,11 +74,6 @@ public:
     /* 58 */ s32 mUnk_58;
     /* 5c */ struct Unk02010668 *mUnk_5c;
     /* 60 */ class CCaptureStylerLine *mUnk_60;
-};
-
-struct Unkov003_020e53f0 {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
 };
 
 extern u16 data_020a833c[];

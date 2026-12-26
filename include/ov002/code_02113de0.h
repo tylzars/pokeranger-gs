@@ -10,8 +10,6 @@
 
 class CCommuWaitingRoom;
 
-struct Unkov002_0210dc74Z;
-
 struct Unk020d6408M;
 
 struct Unk02113de0A {

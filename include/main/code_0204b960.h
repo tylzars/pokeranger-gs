@@ -6,16 +6,10 @@
 #include "main/code_020422a4.h"
 
 class UnkStruct_02016094;
-struct Unk0204bbf4;
-struct Unk0204bb5cY;
-struct Unk0204bb00_2;
 struct Unk01ff8050B;
 struct Unk02016538;
 struct Unk0204b9a8;
-struct Unk0204baecZ;
-struct Unk0204bb00;
 struct Unk0204bf30;
-struct Unk0204c264A;
 class UnkStruct_0204e5d0;
 class CCommuDataManager;
 class CCommuFieldUpperNormal;
@@ -47,35 +41,10 @@ struct Unk0204b9a8 {
     /* a */ s16 mUnk_0a[1];
 };
 
-struct Unk0204baecZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
-struct Unk0204bb00 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk01ff8050B **mUnk_08[8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk0204bf30 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ struct Unk01ff8050B **mUnk_08[4];
     /* 18 */ s32 mUnk_18[1];
-};
-
-struct Unk0204c264A {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x290];
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ u8 mUnk_2a0[0x64];
-    /* 304 */ s32 mUnk_304;
 };
 
 class CCommuFieldUpper {
@@ -188,5 +157,3 @@ public:
 };
 
 void func_0204bf30(struct Unk0204bf30 *a0);
-
-struct Unk020a4cdc;

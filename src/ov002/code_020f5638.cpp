@@ -23,11 +23,6 @@ s32 data_ov002_02123c90[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
 
 CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}
 
-struct Unkov002_020f5670B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CFieldTargetObjectTreasureEffect::func_v2(s32 a1) {
     s32 v1;
 

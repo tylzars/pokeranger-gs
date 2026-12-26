@@ -6,7 +6,6 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 
-struct Unk02040268;
 struct Unk02040068;
 struct Unk02040068B;
 struct Unk020400b0;
@@ -16,14 +15,6 @@ struct Unk020401acB;
 class CMapPlacementDataLayerRunawayPoint;
 
 struct Unk020031ac;
-struct Unk0203fb18Z {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 struct Unk020401acB {
     /* 00 */ s32 mUnk_00[9];
 };

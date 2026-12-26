@@ -3,12 +3,7 @@
 #include "types.h"
 #include "ov027/code_020df994.h"
 
-struct Unkov027_020e00fcC;
 struct Unkov027_020e12dc;
-
-struct Unkov027_020e00fcC {
-    /* 0 */ s32 mUnk_00[1];
-};
 
 struct Unkov027_020e12dc {
     Unkov027_020e12dc(const Unkov027_020e1298 &a) : mUnk_00(a) {}
@@ -54,7 +49,6 @@ static inline s32 **func_ov027_020e0984_inline(Unkov027_020e12dc a, Unkov027_020
     }
     return c;
 }
-
 
 static inline s32 func_ov027_020e03e4_inline(Unkov027_020e12dc a, Unkov027_020e12dc b) {
     return b.mUnk_00.func_ov027_020e12dc(a.mUnk_00);

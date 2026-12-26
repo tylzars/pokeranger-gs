@@ -3,12 +3,7 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
-struct Unkov002_020ef150C;
 struct Unk01ff8050B;
-struct Unkov002_020eddf0Z;
-struct Unkov002_020ede30Z;
-struct Unkov002_020ede70Z;
-struct Unkov002_020ef8e8Z;
 class CCaptureActorDataManage;
 
 class CFieldTargetObjectSwitchPress : private CFieldTargetObject {

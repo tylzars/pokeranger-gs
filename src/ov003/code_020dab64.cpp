@@ -546,8 +546,6 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
     }
 }
 
-struct Unkov003_020dbd2cY;
-
 struct Unkov003_020dbd2cW;
 
 struct Unkov003_020dbd2cV {

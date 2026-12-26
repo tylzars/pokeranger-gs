@@ -7,13 +7,8 @@
 #include "code_020858dc.h"
 #include "main/code_0204872c.h"
 
-struct Unk02044664Z;
 struct Unk020499a0;
 struct Unk020ba700;
-
-struct Unk02044664Z {
-    /* 0 */ s32 pad_00[48];
-};
 
 struct Unk020499a0 {
     /* 00 */ u8 pad_00[0x2];

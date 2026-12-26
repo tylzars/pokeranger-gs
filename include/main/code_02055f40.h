@@ -15,7 +15,6 @@ struct Unk02056300;
 struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk020031ac;
-struct Unk02056440;
 struct Unk02056878B;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
@@ -25,13 +24,6 @@ struct Unkov002_020fe7dcC;
 struct Unkov002_020fe91cU;
 struct Unk02010668;
 struct CFieldPokemonScriptManage;
-
-struct Unk02056440 {
-    /* 000 */ u8 pad_00[0x18c];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[0x8];
-    /* 198 */ struct Unk01ff8050B **mUnk_198;
-};
 
 struct Unk02056f20 {
     /* 000 */ struct Unk01ff8050B *mUnk_00;

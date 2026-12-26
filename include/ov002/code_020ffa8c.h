@@ -11,7 +11,6 @@ class UnkStruct_020f80d0;
 
 struct ScriptBlock;
 struct CFieldPokemonScriptManage;
-struct Unkov002_02100678Z;
 
 class CFieldWildPokemonManage : public CFieldActorManage {
 public:
@@ -30,11 +29,6 @@ public:
     static class CFieldWildPokemon *func_02012f54(Unk02012f04_2 *it) {
         return (class CFieldWildPokemon *) it->func_02012f54();
     }
-};
-
-struct Unkov002_02100678Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
 };
 
 s32 func_ov002_020ffbb0(s32 a0);

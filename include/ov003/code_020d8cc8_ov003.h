@@ -3,8 +3,6 @@
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
-struct Unkov003_020d9594;
-struct Unkov003_020d9518;
 struct Unk02009064;
 class CCaptureUpperResultScreen;
 class CCaptureUpperPokemonScreen;
@@ -44,4 +42,3 @@ struct Unkov003_020d8ee0Y {
     /* 2a */ u16 mUnk_2a;
     /* 2c */ s32 mUnk_2c;
 };
-

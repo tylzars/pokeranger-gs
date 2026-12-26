@@ -9,8 +9,5 @@ class UnkStruct_ov027_020e3460;
 class UnkStruct_02016094;
 class UnkStruct_020b617c;
 
-struct Unk02062598_3;
-struct Unk020b617c_55;
 class UnkStruct_ov027_020e3984;
 class UnkStruct_ov027_020e3984;
-

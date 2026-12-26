@@ -5,10 +5,7 @@
 #include "types.h"
 struct Unk020bd358;
 
-struct Unk02002960Z;
-struct Unk0205cde0;
 class Unk020bd32c;
-struct Unk0205f0d0Z;
 struct Unk0205f4b0;
 class UnkStruct_02016094;
 struct Unkov003_020e2fa4X;
@@ -37,19 +34,6 @@ struct Unk0205f2b4 {
     /* 18 */ s8 mUnk_18;
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
-};
-
-struct Unk02002960Z {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 pad_0c[407];
-    /* 668 */ u16 mUnk_668;
-    /* 66a */ u16 mUnk_66a;
-};
-
-struct Unk0205f0d0Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk0205f4b0 {

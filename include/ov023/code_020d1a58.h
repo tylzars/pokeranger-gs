@@ -13,23 +13,11 @@ struct Unkov023_020d2464Y;
 struct Unk01ff8050B;
 struct Unk020114d4;
 struct Unkov023_020d0ff8;
-struct Unkov023_020d1a58Z;
-struct Unkov023_020d1a80Z;
-struct Unkov023_020d1bfcY;
-struct Unkov023_020d1c24Y;
-struct Unkov023_020d1c5cZ;
-struct Unkov023_020d1c84Y;
-struct Unkov023_020d1df0X;
-struct Unkov023_020d1e60Z;
-struct Unkov023_020d2220Y;
 struct Unkov023_020d2220Z;
 class CWaterContext;
-struct Unkov023_020d3f14Z;
-struct Unkov023_020d3f94Z;
 struct Unkov023_020d45d8Y;
 struct Unkov023_020d45d8Z;
 struct Unkov023_020d5ed8;
-struct Unkov023_020d23b8B;
 struct Unkov023_020d9d70;
 
 class CWaterState {
@@ -68,77 +56,9 @@ public:
     virtual void func_v4(CWaterContext *a1);
 };
 
-struct Unkov023_020d1a58Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov023_020d1a80Z {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov023_020d1bfcY {
-    /* 000 */ s32 pad_00[74];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[1];
-    /* 130 */ s32 mUnk_130;
-};
-
-struct Unkov023_020d1c24Y {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ s32 (*mUnk_3c)(...);
-};
-
-struct Unkov023_020d1c5cZ {
-    /* 00 */ s32 pad_00[16];
-    /* 40 */ s32 (*mUnk_40)(...);
-};
-
-struct Unkov023_020d1c84Y {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov023_020d1df0X {
-    /* 000 */ s32 pad_00[538];
-    /* 868 */ s32 mUnk_868;
-};
-
-struct Unkov023_020d1e60Z {
-    /* 000 */ s32 pad_00[538];
-    /* 868 */ struct Unkov023_020d45d8Y *mUnk_868;
-};
-
-struct Unkov023_020d2220Y {
-    /* 000 */ s32 pad_00[539];
-    /* 86c */ struct Unkov023_020d2220Z *mUnk_86c;
-};
-
 struct Unkov023_020d2220Z {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov023_020d3f14Z {
-    /* 000 */ s32 pad_00[88];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 pad_168[503];
-    /* 944 */ s32 mUnk_944;
-    /* 948 */ s32 mUnk_948;
-    /* 94c */ s32 mUnk_94c;
-    /* 950 */ s32 mUnk_950;
-};
-
-struct Unkov023_020d3f94Z {
-    /* 000 */ s32 pad_00[79];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 pad_140[517];
-    /* 954 */ u16 mUnk_954;
-    /* 956 */ u16 mUnk_956;
-    /* 958 */ u16 mUnk_958;
-    /* 95a */ u16 mUnk_95a;
 };
 
 struct Unkov023_020d45d8Y {

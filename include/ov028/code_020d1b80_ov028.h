@@ -27,7 +27,6 @@ class CDemoColorFilter;
 struct Unkov028_020d2e74;
 struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
-struct Unkov028_020d8e0cZ;
 
 struct Unkov028_020d7844 : public TScriptPlayerData<0x100> {
     Unkov028_020d7844();

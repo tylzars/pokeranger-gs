@@ -249,11 +249,6 @@ void CFieldCompanionState::func_ov002_020e98a4(CFieldPokemon *a1, UnkS32x4 *a2, 
     a1->func_02010968(ang);
 }
 
-struct Unkov002_020e9918X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ u8 mUnk_30;
-};
-
 void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     CFieldContext *v1;
     s32 v2;

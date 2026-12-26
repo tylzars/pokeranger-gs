@@ -9,22 +9,11 @@
 
 class CCapturePokemonState;
 
-struct Unk020108b8_10;
-struct Unkov003_020f0fa4_7;
 class CCapturePokemon;
 struct Unk01ff8050B;
-struct Unk0204f71c;
 class CCapturePokemon;
 class CCapturePokemon;
 struct Unkov003_020f26f4B;
-struct Unkov003_020f0b38F;
 class CCaptureActorDataManage;
 
-struct Unkov003_020f0b38F {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ u8 pad_04[0x2c];
-};
-
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
-
-struct Unkov003_020feb94B;

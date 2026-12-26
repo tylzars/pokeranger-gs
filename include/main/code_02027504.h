@@ -14,23 +14,11 @@ struct Unk02029a60;
 class UnkStruct_02029a00;
 struct Unk0200bbbcY;
 struct Unkov002_02113460U;
-struct Unk0202f6d4Z;
 class UnkStruct_020287f4;
 
 struct Unk020a3090 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 mUnk_02[8];
-};
-
-struct Unk0202f6d4Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 pad_04[21];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 pad_5c[5];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 pad_74[3];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
 };
 
 struct Unk02027a38B {

@@ -5,7 +5,6 @@
 
 struct Unk01ff8050B;
 struct Unkov002_02111658D;
-struct Unk020b7a7c;
 struct Unkov002_02119644;
 struct Unkov002_02119bb0Z;
 
@@ -60,7 +59,6 @@ s32 func_ov002_0211a658(s32 *a0);
 s32 func_ov002_0211a670(s32 *a0);
 s32 func_ov002_0211a688(void);
 s32 func_ov002_0211a6a4(s32 *a0);
-
 
 /* script system calls */
 s32 func_ov002_02119b58(s32 *a0);

@@ -5,30 +5,9 @@
 
 struct CommandListWriter;
 
-struct Unk0205ba6cW;
-struct Unk0205ba6cX;
-struct Unk0205cde0;
 class Unk020bd32c;
 struct Unk020bd320A;
 struct Unk020bd320B;
-
-struct Unk0205b578Y {
-    virtual void func_v0();
-};
-
-struct Unk0205ba6cW {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unk0205ba6cX {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unk0205cde0 {
-    /* 0 */ u8 mUnk_00[0x4];
-};
 
 struct Unk020bd320B {
     u16 mUnk_00_0 : 4;

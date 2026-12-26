@@ -10,7 +10,6 @@
 struct UnkStruct_0200ab40;
 struct UnkStruct_0200ab40;
 class CFieldUpper;
-struct Unkov002_02106970;
 
 class CUpperScreenBase {
 public:
@@ -150,7 +149,6 @@ class CFieldUpperNormal;
 
 extern struct Unk020031ac data_ov002_021247b4;
 
-struct Unkov002_02107ebcZ;
 class CFieldUpperNormal;
 
 class CFieldUpperSingle : public CUpperScreenBase {

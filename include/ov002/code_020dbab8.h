@@ -16,9 +16,6 @@ struct Unk02001fa4;
 struct Unk020a1e78;
 class CFieldTargetObject;
 class CPokemonSkill;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
-struct Unkov002_020f6224;
 
 struct Unkov002_020dbab8A {
     /* 00 */ s32 mUnk_00;

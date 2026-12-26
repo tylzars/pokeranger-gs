@@ -7,10 +7,6 @@
 
 class UnkStruct_020139a0;
 
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
-struct Unkov002_020f7764Z;
-
 class CFieldTeleportState : public CFieldState {
 public:
     CFieldTeleportState();
@@ -31,18 +27,6 @@ public:
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-};
-
-struct Unkov002_020f7764Z {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x13c];
-    /* 148 */ u8 mUnk_148[0x68c];
-    /* 7d4 */ u16 mUnk_7d4;
-    /* 7d6 */ u16 mUnk_7d6;
-    /* 7d8 */ u16 mUnk_7d8;
-    /* 7da */ u8 pad_7da[0x5e];
-    /* 838 */ struct Unkov002_020e9918X *mUnk_838;
 };
 
 struct Unkov003_02113da0B_9 {

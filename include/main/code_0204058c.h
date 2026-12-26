@@ -66,11 +66,6 @@ public:
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk02040e90B : public Unk0200a910 {
-    Unk02040e90B() {}
-    ~Unk02040e90B() {}
-};
-
 class CFieldUpperMap {
 public:
     void func_02041454(s32 a1, s32 a2, s32 a3, s32 a4);

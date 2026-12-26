@@ -94,11 +94,6 @@
 
 #include "ov003/code_020ef41c.h"
 
-struct Unkov003_02117438W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 CSkyRatiButton::CSkyRatiButton() {}
 
 CSkyRatiButton::~CSkyRatiButton() {}
@@ -192,11 +187,6 @@ void CSkyRatiButton::func_ov003_021178d4() {
     mUnk_1d4 = mUnk_1d4 & ~2;
     mUnk_1d8 = 3;
 }
-
-struct Unkov003_02117930W {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
 
 s32 CSkyRatiButton::func_ov003_02117930() {
     CTouchPanel *v1;

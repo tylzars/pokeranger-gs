@@ -19,7 +19,6 @@ struct Unkov003_020e498cY;
 class CCapturePokemon;
 struct Unkov003_020f24c0;
 struct Unkov003_020f2690;
-struct Unkov003_020f7efc;
 
 class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
@@ -189,5 +188,4 @@ s32 func_ov003_020d1774(s32 a0);
 s32 func_ov003_020d179c(s32 a0);
 struct Unk020031ac *func_ov003_020d17c8(s32 a0);
 s32 func_ov003_020d17f8(s32 a0);
-struct Unkov003_020d1110;
 s32 func_ov003_020d1824(s32 a0);

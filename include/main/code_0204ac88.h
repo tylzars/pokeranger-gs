@@ -9,7 +9,6 @@
 #include "main/code_020422a4.h"
 
 struct Unk0204b1b4;
-struct Unk0204b68c;
 class UnkStruct_0204b7b4;
 struct Unk0204b7b4;
 struct Unk0204b8c4Z;

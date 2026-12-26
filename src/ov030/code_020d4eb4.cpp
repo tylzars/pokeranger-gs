@@ -81,11 +81,6 @@ void CSignMemoObject::func_ov030_020d5038(UnkU8x2 *a1, s32 a2) {
     }
 }
 
-struct Unkov030_020d5088B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CSignMemoObject::func_ov030_020d5088() {
     s32 v3;
     s32 v2;

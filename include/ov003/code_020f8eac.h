@@ -7,11 +7,6 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 class IDrawableListener;
-struct Unkov003_020f92a4;
-struct Unkov003_020f9254;
-struct Unkov003_020f91e0_2;
-struct Unkov003_020f91ac;
-struct Unkov003_020f8eacT_2;
 struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;

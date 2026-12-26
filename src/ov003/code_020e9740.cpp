@@ -7,14 +7,6 @@ Unkov003_0211e65c data_ov003_0211e65c[7] = {
     Unkov003_0211e65c(0xc8000, 0x78000),
 };
 
-struct Unkov003_020e9238 {
-    /* 00 */ struct Unkov003_020e9238B *mUnk_00;
-    /* 04 */ u8 pad_04[0x50];
-    /* 54 */ s32 mUnk_54;
-};
-
-struct Unkov003_020e9238B;
-
 inline void Unkov003_020e92ac::func_ov003_020e9580_set(s32 i) {
     if (mUnk_c54) {
         mUnk_c54->func_v6();

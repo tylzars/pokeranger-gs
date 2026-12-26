@@ -4,8 +4,6 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
 struct Unkov002_020e1638Y;
 
 class CFieldGetoffPokemonState : public CFieldState {

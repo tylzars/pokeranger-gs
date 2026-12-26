@@ -11,12 +11,7 @@
 class CWaterEnemyObjectManage;
 
 class IDrawableListener;
-struct Unkov023_020d3e08;
-struct Unkov023_020d3e08B;
-struct Unkov023_020d3d70_2;
 struct Unk01ff8050B;
-struct Unk02012dd0Z;
-struct Unk0204f230;
 class CSkyCapturePokemon;
 class CWaterEnemyObject;
 struct Unkov023_020d3420C;

@@ -44,11 +44,8 @@ struct Unk02010668;
 struct Unk0201620cY;
 struct Unk02016538;
 struct UnkStruct_0200ab40;
-struct Unk0203eadc;
-struct Unk0203f870;
 struct Unk02046dac;
 struct Unk020474cc;
-struct Unk0205f88c;
 struct Unk02062474;
 struct Unk020a1e78;
 class CActor;
@@ -62,16 +59,12 @@ class CActor;
 class CFieldPlayer;
 class CMultiPlayCaptureInfo;
 class CMultiPlayQuestExperience;
-struct Unkov002_02116418Z;
 class CActor;
 struct Unkov002_02117a58Y;
-struct Unkov002_02117a58Z;
 class CSkyState;
 class CSkyContext;
 class CStaffrollContext;
-struct Unkov003_02118a6cW;
 class COBJText;
-struct Unkov021_020d1eb4Z;
 class CWaterContext;
 class CWaterState;
 class CSingleDigitCounter;
@@ -79,31 +72,11 @@ class CDoubleDigitCounter;
 struct Unkov026_020d099cA;
 struct Unkov026_020d1cd4Z;
 struct Unkov026_020d201c;
-struct Unkov027_020e2aa8Z;
-struct Unkov028_020d22b8Z;
 class CDemoState;
-struct Unkov030_020d05acZ;
 class CSignMemoInputState;
 
 class CDoubleScreenContext;
 struct Unkov002_02117438V;
-struct Unk0203eadc {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unk020031ac mUnk_0c[255];
-    /* 804 */ u8 pad_804[0x4];
-    /* 808 */ s32 mUnk_808[256];
-    /* c08 */ s32 mUnk_c08;
-    /* c0c */ s32 mUnk_c0c;
-    /* c10 */ s32 mUnk_c10;
-};
-
-struct Unk0203f870 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 mUnk_0c[0x4];
-};
-
 struct Unk02046dac {
     /* 0 */ s32 mUnk_00[4];
 };
@@ -115,11 +88,6 @@ struct Unk020474cc {
     /* 04 */ u8 pad_04[0x30];
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-};
-
-struct Unk0205f88c {
-    /* 00 */ u8 mUnk_00[0xe4];
-    /* e4 */ struct Unk02016538 *mUnk_e4;
 };
 
 class CSkyToFieldScene : public CScene {
@@ -719,12 +687,6 @@ public:
     /* 2508 */ s32 mUnk_2508;
 };
 
-class UnkStruct_020e0d54B {
-public:
-    virtual ~UnkStruct_020e0d54B();
-    virtual void func_v2(s32 a1);
-};
-
 class CMultiPlayQuestResultScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayQuestResultScene();
@@ -1008,17 +970,6 @@ struct Unkov002_02117a58Y {
     /* e */ u16 mUnk_0e;
 };
 
-struct Unkov002_02116418Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 class CReleaseScene : public CScene {
 public:
     CReleaseScene();
@@ -1296,10 +1247,6 @@ public:
     virtual s32 func_v13();
 };
 
-struct Unkov021_020d1eb4Z {
-    /* 0 */ s32 pad_00[1];
-};
-
 class CBossProduceScene : public CScene {
 public:
     CBossProduceScene();
@@ -1472,11 +1419,6 @@ public:
     /* 4233 */ u8 pad_4233[0x1];
     /* 4234 */ s32 mUnk_4234;
     /* 4238 */ struct Unk0200a910 mUnk_4238;
-};
-
-struct Unkov002_02117a58Z {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
 };
 
 extern class CRenderer data_020ab4a0;

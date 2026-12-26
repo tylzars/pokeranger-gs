@@ -11,17 +11,6 @@
 struct Unkov023_020d0690V *data_ov023_020d9460;
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 
-struct Unkov023_020d0690U {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
-struct Unkov023_020d0690T {
-    /* 00 */ s32 mUnk_00[15];
-    /* 3c */ u8 pad_3c[0x2];
-    /* 3e */ struct Unkov023_020d0690U mUnk_3e[1];
-};
-
 extern CWaterEnemyObjectManage data_ov023_020db2d4;
 extern CWaterShotObjectManage data_ov023_020db2f8;
 extern CWaterEnvEffectManage data_ov023_020db480;

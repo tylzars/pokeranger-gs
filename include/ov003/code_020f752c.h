@@ -2,15 +2,10 @@
 
 #include "types.h"
 
-struct Unkov003_020f7a48;
-struct Unkov003_020f7dc4;
-struct Unkov003_020f7c28;
 class CCapturePokemonScriptManage;
 struct Unk01ff8050B;
 class CPokemonSkill;
 class CCapturePokemon;
-struct Unkov003_020f0fa4_9;
-struct Unkov003_020f752c_3;
 struct Unkov003_020f7d70;
 struct Unkov003_020f7ca8;
 struct Unkov003_020f7ca8B;

@@ -223,8 +223,3 @@ void CSignMemoOverwriteState::func_v17() {
     v3->func_v3(0, 0x40, 2, 1, (const void *) v9, 1);
     delete v3;
 }
-
-struct Unkov030_020d5088B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};

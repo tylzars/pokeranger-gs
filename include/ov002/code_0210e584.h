@@ -4,13 +4,7 @@
 #include "main/code_020422a4.h"
 
 class CCommuContext;
-struct Unkov002_0210ea5cV;
 struct Unkov002_02114490Z;
-
-struct Unkov002_0210ea5cV {
-    /* 00 */ struct Unk020422a4C mUnk_00[3];
-    /* 2a */ u8 pad_2a[0x16];
-};
 
 struct Unkov002_02114490Z {
     /* 00 */ s32 pad_00[29];

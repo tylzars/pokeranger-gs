@@ -52,8 +52,6 @@
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02006ae4.h"
 
-class ScriptRunner;
-
 CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }

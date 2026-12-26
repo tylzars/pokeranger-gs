@@ -13,14 +13,10 @@ struct CG2DCell;
 struct Unk0200baf8;
 struct Unk0200bbbcY;
 struct Unk0200beb4;
-struct Unk0206a438;
-struct Unk0206a478;
-struct Unk0206a524;
 struct Unk020a2310;
 struct Unk020aa7d4;
 struct Unk020ab014;
 struct Unk0200bb78;
-struct Unkov030_020d5294B;
 
 struct Unk0200b4c0B {
     /* 00 */ u8 pad_00[0x6];
@@ -31,40 +27,6 @@ struct Unk0200b4c0B {
     /* 16 */ s16 mUnk_16;
     /* 18 */ u8 pad_18[0x6];
     /* 1e */ s16 mUnk_1e;
-};
-
-struct Unk0206a478 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x2];
-};
-
-struct Unk0206a524 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unk0206a438 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk0206a478 mUnk_20;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk0206a524 mUnk_3c;
 };
 
 struct Unk0200baf8 {
@@ -149,10 +111,6 @@ class CTexture1D : public CTextureBase {
 public:
     virtual ~CTexture1D() {}
     virtual void func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4);
-};
-
-struct Unkov030_020d5294B {
-    /* 0 */ u8 pad_00[0x1];
 };
 
 extern struct Unk0200b91c data_020aa7d4[2];

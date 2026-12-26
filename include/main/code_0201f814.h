@@ -13,26 +13,11 @@
 struct Unk01ff8050B;
 struct Unk02012764Z;
 struct UnkStruct_0201e44c;
-struct Unk02021350Y;
-struct Unk02021350Z;
 class UnkStruct_0201fa34;
 
 struct Unk02012764Z {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unk02021350Y {
-    /* 00 */ struct Unk02021350Z *mUnk_00;
-    /* 04 */ s32 pad_04[5];
-    /* 18 */ void *mUnk_18;
-    /* 1c */ s32 pad_1c[5];
-    /* 30 */ u8 mUnk_30[0x4];
-};
-
-struct Unk02021350Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (*mUnk_08)(...);
 };
 
 class UnkStruct_02021334 {

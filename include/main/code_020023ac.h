@@ -7,10 +7,6 @@
 #include "main/code_02001de8.h"
 #include "code_02068e10.h"
 
-struct Unk02002e10;
-struct Unk02002960Z;
-struct Unk020029a0;
-struct Unk020029a0B;
 struct Unk02002ea8Z;
 struct Unk02003040B;
 struct Unk0200bb78;
@@ -20,16 +16,6 @@ struct Unk0207a2f0B;
 struct Unk0207d590;
 struct Unk020aa2e0;
 class CBinaryFileLoadManage;
-
-struct Unk020029a0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x74];
-};
-
-struct Unk020029a0 {
-    /* 00 */ u8 pad_00[0xc0];
-    /* c0 */ struct Unk020029a0B mUnk_c0[1];
-};
 
 struct Unk02003040B {
     /* 00 */ u8 pad_00[0x4];

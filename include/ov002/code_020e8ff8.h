@@ -4,9 +4,6 @@
 #include "types.h"
 
 class CFieldPlayer;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020f7764Z;
-struct Unkov002_020f9ff8;
 
 class CFieldPokemonState {
 public:

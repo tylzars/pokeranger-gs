@@ -5,7 +5,5 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk0207178c_4;
 struct Unkov003_02122cd8;
 class CSkyContext;
-

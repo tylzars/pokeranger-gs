@@ -7,4 +7,3 @@
 #include "main/code_02012214.h"
 
 class CWaterPlayer;
-struct Unkov023_020d6758;

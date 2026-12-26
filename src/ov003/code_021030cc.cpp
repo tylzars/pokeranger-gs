@@ -298,8 +298,6 @@ s32 func_ov003_021035d8(s32 *a0) {
     return 0;
 }
 
-struct Unkov003_0210360cZ;
-
 s32 func_ov003_0210360c(UnkS32x3 *a0) {
     s32 v1;
     u16 v2;

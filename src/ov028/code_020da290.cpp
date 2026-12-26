@@ -265,12 +265,4 @@ struct Unkov028_020dabd8X {
     /* 40 */ struct Unk020031ac *mUnk_40;
 };
 
-struct Unkov028_020dae4cZ;
-
-struct Unkov028_020dae4cY {
-    /* 00 */ struct Unkov028_020dae4cZ *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[19];
-};
-
 UnkStruct_020da2ac data_ov028_020ecde8;

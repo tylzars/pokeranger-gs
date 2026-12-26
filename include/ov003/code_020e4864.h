@@ -10,10 +10,7 @@ struct Pt5_ {
 struct Sg5_ {
     struct Pt5_ a, b;
 };
-struct Unkov003_020e498cB;
 class CCaptureContext;
-struct Unkov003_020df7d4Y;
-struct Unkov003_020df7d4Z;
 struct Unkov003_020e45d8;
 struct Unkov003_020e45d8;
 struct Unkov003_020e498cY;
@@ -58,5 +55,3 @@ s32 func_ov003_020e4f88(struct Unkov003_020e4f88Z **a0);
 s32 func_ov003_020e5000(struct Sg5_ a0, struct Pt5_ a1);
 s32 func_ov003_020e509c(struct Sg5_ a0, struct Sg5_ a1);
 s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1);
-
-struct Unkov003_020de054C;

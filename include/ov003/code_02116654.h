@@ -9,8 +9,6 @@
 #include "ov003/code_02117324.h"
 
 class CCaptureContext;
-struct Unkov003_020e94d4Y;
-struct Unkov003_020e94d4Z;
 struct Unkov003_0210beb8;
 class CSkyCapturePlayer;
 
@@ -32,19 +30,6 @@ public:
     /* 208 */ struct UnkS32x3 mUnk_208[32];
     /* 388 */ CSkyRatiButton mUnk_388;
     /* 564 */ CActorDataManage mUnk_564;
-};
-
-struct Unkov003_020e94d4Y {
-    /* 00 */ struct Unkov003_020e94d4Z *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov003_020e94d4Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (*mUnk_08)(...);
 };
 
 struct Unkov003_0210beb8 {

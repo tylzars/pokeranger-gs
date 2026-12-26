@@ -11,7 +11,6 @@
 
 class IDrawableListener;
 class UnkStruct_02029a00;
-struct Unk0202a34c_2;
 struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);

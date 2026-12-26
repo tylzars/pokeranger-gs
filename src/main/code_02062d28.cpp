@@ -52,8 +52,6 @@ CTutorialManage::CTutorialManage()
     : mUnk_14(0), mUnk_20(0), mUnk_24(-1), mUnk_28(0), mUnk_42c(0), mUnk_430(0), mUnk_454(0), mUnk_458(0),
       mUnk_698(0x10) {}
 
-class ScriptRunner;
-
 UnkStruct_02062f84::UnkStruct_02062f84() {}
 
 CTutorialManage::~CTutorialManage() {
@@ -392,19 +390,6 @@ void CTutorialManage::func_02063a0c() {
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }
-
-struct Unk020643f0 {
-    /* 000 */ struct Unk020634f4 *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x7c];
-    /* 254 */ s32 mUnk_254;
-    /* 258 */ u8 pad_258[0x8];
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ u8 pad_264[0x44];
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ s32 mUnk_2ac;
-};
 
 struct Unk020a20ec_24 {
     /* 00 */ s32 (*mUnk_00)(...);

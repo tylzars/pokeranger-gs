@@ -372,8 +372,6 @@ void CCapturePlayer::func_ov003_020e2fa4() {
     mUnk_f4 = 0;
 }
 
-struct Unkov003_020e2ec4B_2;
-
 void CCapturePlayer::func_ov003_020e3164() {
     struct Unk0205f3c4_3 *v1;
     struct Unk020b617c_38 *v2;

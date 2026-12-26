@@ -15,14 +15,10 @@
 #include "main/code_0203e6e4.h"
 
 struct Unk0200a910;
-struct Unk0200d3f4;
-struct Unk0200e470A;
 class UnkStruct_0201fa34;
 class CSignMemoListState;
 struct Unkov030_020d05e0;
 struct Unkov030_020d0f5c;
-struct Unkov030_020d1f18Z;
-struct Unkov030_020d226cX;
 struct Unkov030_020d4494B;
 struct Unkov030_020d44f4Y;
 
@@ -209,11 +205,6 @@ public:
     /* 1b1fc */ s32 mUnk_1b1fc;
     /* 1b200 */ s32 mUnk_1b200;
     /* 1b204 */ s32 mUnk_1b204;
-};
-
-struct Unkov030_020d1f18Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[851];
 };
 
 extern class UnkStruct_020d0958 data_ov030_020d5ed0;

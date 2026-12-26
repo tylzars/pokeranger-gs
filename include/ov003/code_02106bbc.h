@@ -8,7 +8,4 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02107494.h"
 
-struct UnkStruct_0200937c;
-struct UnkStruct_0200e61c;
-struct UnkStruct_0210fb5c;
 class CCaptureContext;

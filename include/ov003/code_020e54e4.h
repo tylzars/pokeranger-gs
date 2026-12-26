@@ -9,6 +9,3 @@ class CCaptureCircle;
 void func_ov003_020e60dc(s32 a0);
 
 struct Unk02052954_2;
-
-struct Unkov003_020df9b0;
-struct Unkov003_020e5ff8B;

@@ -2,27 +2,11 @@
 
 #include "types.h"
 
-struct Unk020b617c_24;
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020023ac.h"
 
 struct Unk02010668;
-struct Unk02021350Y;
 struct ScriptBlock;
-struct Unk02021814Z;
-
-struct Unk02021814Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
 
 class UnkStruct_02021694 {
 public:

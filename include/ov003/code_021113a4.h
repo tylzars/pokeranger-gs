@@ -8,9 +8,6 @@
 class CSkyActor;
 
 class CSkyEnemyObject;
-struct Unkov003_02111e08;
-struct Unkov003_02111d68Z;
-struct Unkov003_02111408;
 class CSkyEnvEffectManage;
 UnkStruct_020139a0;
 struct Unk020a1e78;
@@ -234,8 +231,6 @@ struct Unkov003_02123148 {
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_0210aa8c.h"
 
-struct Unkov003_0210a16c_9;
-struct Unkov003_0210d198_10;
 class CSkyShotObject;
 class CSkyShotObjectManage;
 class CSkyUpper;

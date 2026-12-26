@@ -69,29 +69,6 @@
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020fa5ac.h"
 
-struct Unkov002_020e96ccZ;
-struct Unkov002_020e96ccY;
-
-struct Unkov002_020e96ccZ;
-struct Unkov002_020e96ccY;
-
-struct Unkov002_020e96ccZ {
-    /* 000 */ s32 pad_00[5];
-    /* 014 */ u8 mUnk_14[0x108];
-    /* 11c */ class CFieldPartyNpc *mUnk_11c;
-    /* 120 */ class CFieldPartyNpc *mUnk_120;
-};
-
-struct Unkov002_020e96ccY {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[40];
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ struct UnkS32x4 mUnk_b4;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-};
-
 void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     if (a1->mUnk_1f14 != 1) {
         return;

@@ -6,11 +6,6 @@
 
 class IDrawableListener;
 
-class UnkStruct_020a29a4B {
-public:
-    virtual void func_v0();
-};
-
 class CDrawable {
 public:
     void func_ov003_020e78f4();

@@ -12,7 +12,6 @@ class CFieldWildPokemon;
 class CFieldWildPokemon;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
-struct Unkov002_020fe91cB;
 struct Unkov002_020fe91cD;
 struct Unkov002_0211e7e0Y;
 struct Unkov002_0211e7f4Y;
@@ -26,11 +25,6 @@ struct Unkov002_0211eb20Z;
 
 struct Unkov002_020fe91cD {
     /* 0 */ u8 pad_00[0x28];
-};
-
-struct Unkov002_020fe91cB {
-    /* 00 */ u8 pad_00[0x3f];
-    /* 3f */ u8 mUnk_3f;
 };
 
 struct Unkov002_0211e7e0Y {
@@ -136,11 +130,8 @@ s32 func_ov002_0211f2c4(void);
 s32 func_ov002_0211f2dc(struct UnkS32x3 *a0);
 
 struct Unkov002_0211e6b8;
-struct Unkov002_0211e70c;
 struct Unkov002_0211e80c;
 struct Unkov002_0211e924;
-struct Unkov002_0211e9c8B;
-struct Unkov002_0211ea04;
 
 /* script system calls */
 s32 func_ov002_0211e628(s32 *a0);

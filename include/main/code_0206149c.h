@@ -3,11 +3,9 @@
 #include "types.h"
 #include "main/code_0203e6e4.h"
 
-struct Unk02061ef8_2;
 struct Unk0201620cY;
 struct Unk0201620cZ;
 struct Unk02061940B;
-struct Unk02061940Z;
 struct Unk02061c38W;
 struct Unk02061c38X;
 struct Unk02061c38Y;
@@ -39,12 +37,6 @@ struct Unk02061940B {
     /* 6 */ u16 mUnk_06;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
-};
-
-struct Unk02061940Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x6];
 };
 
 struct Unk02061c38W {

@@ -6,8 +6,6 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/script_player.h"
 
-struct Unkov003_02110478_11;
-
 struct Unkov003_0210566c;
 struct Unk01ff8050B;
 struct Unkov003_02104d0cA;

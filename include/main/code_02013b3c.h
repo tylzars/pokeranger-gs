@@ -4,11 +4,7 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk020141a8;
 struct Unk01ff8050B;
-struct Unk020141a8Y;
-struct Unk020141a8Z;
-struct Unk0201461cZ;
 struct Unk02022d24Y;
 class CCommuDataManager;
 class CFieldContext;
@@ -23,14 +19,7 @@ void func_02013df8(struct UnkS32x8 *a0);
 #include "main/code_02012314.h"
 
 struct CLargeBmpMapBase;
-struct Unk02013fc4_2;
 struct Unk01ff8050B;
-struct Unk02015258Z;
-struct Unk02015308;
-struct Unk02015308B;
-struct Unk020153d4;
-struct Unk020153d4B;
-struct Unk02015be8;
 struct Unk02015be8B;
 struct CLargeBmpMapBase;
 class CFieldContext;
@@ -39,21 +28,13 @@ class CFieldContext;
 #include "main/code_0200910c.h"
 #include "code_02079c48.h"
 
-struct Unk02015bc4;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk02006cf8A;
 class COBJText;
 class CTextBase;
 UnkStruct_020139a0;
-struct Unk020153d4;
-struct Unk020154ec;
-struct Unk02015534;
-struct Unk02015be8;
 struct Unk02015be8B;
-struct Unk02015ef4;
-struct Unk02015f20Z;
-struct Unk02015f6cZ;
 struct Unk020a1e78;
 struct Unkov003_021159bcA;
 struct Unkov003_021159bcB;
@@ -85,27 +66,6 @@ struct Unk02006cf8A {
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
-};
-
-struct Unk020154ec {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ u8 pad_04[0x68];
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ u8 pad_70[0x44];
-    /* b4 */ void *mUnk_b4;
-};
-
-struct Unk02015534 {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ u16 mUnk_70;
-    /* 72 */ u8 pad_72[0x42];
-    /* b4 */ void *mUnk_b4;
-    /* b8 */ u8 pad_b8[0x30];
-    /* e8 */ u16 mUnk_e8;
-    /* ea */ u16 mUnk_ea;
-    /* ec */ u16 mUnk_ec;
-    /* ee */ u16 mUnk_ee;
 };
 
 class CMenuComponent;
@@ -356,8 +316,6 @@ extern "C" {
 class CMenuComponent *func_02016040(void);
 class CMenuComponent *func_0201605c(void);
 class CMenuComponent *func_02016078(void);
-
-struct Unk0201582c;
 
 struct Unk02015bfcB {
     /* 00 */ s32 mUnk_00;

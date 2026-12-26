@@ -3,7 +3,6 @@
 #include "types.h"
 
 class CCaptureUpperNormalScreen;
-struct Unkov003_020d67f0;
 
 class CCaptureUpperNormalScreen;
 struct Unkov003_020d68d4W;
@@ -29,4 +28,3 @@ struct Unkov003_0211ad9c {
 };
 
 extern struct Unkov003_0211ad9c data_ov003_0211ad9c[4];
-

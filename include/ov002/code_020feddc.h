@@ -8,8 +8,6 @@ struct Unk020108b8;
 
 class CFieldWildPokemon;
 
-struct Unkov002_020ff5c4;
-struct Unkov002_020ff558;
 struct Unkov002_020ff26c;
 
 struct Unkov002_020ff26c {

@@ -6,11 +6,9 @@
 #include "main/code_020646d4.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/script_player.h"
-struct Unkov023_020d7fc8;
 
 class CBGText;
 struct Unkov023_020d82f8;
-struct Unkov023_020d7fc8_3;
 
 class CWaterObjTitle : public CActor {
 public:

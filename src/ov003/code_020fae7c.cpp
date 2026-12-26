@@ -51,11 +51,6 @@
 
 CCaptureRunawayState data_ov003_02122538;
 
-struct Unkov003_020fac58 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
 CCaptureRunawayState::CCaptureRunawayState() {}
 
 void CCaptureRunawayState::Init(CCaptureContext *a1) {

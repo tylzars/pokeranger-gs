@@ -5,9 +5,6 @@
 #include "ov002/code_020d8404_ov002.h"
 
 class CFieldToCaptureState;
-struct Unkov002_020db5b4Y;
-struct Unkov002_020dfaa8Y;
-struct Unkov002_020dfec4Z;
 
 struct Unk020df450A {
     /* 00 */ s32 mUnk_00;
@@ -85,12 +82,4 @@ struct Unkov002_020dfaccB {
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 pad_06[0x20];
     /* 26 */ s16 mUnk_26;
-};
-
-struct Unkov002_020dfec4Z {
-    /* 0000 */ s32 pad_00[2010];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ u16 mUnk_1f6a;
-    /* 1f6c */ u16 mUnk_1f6c;
-    /* 1f6e */ u16 mUnk_1f6e;
 };
