@@ -281,7 +281,7 @@ void CActor::func_v3() {
             if (v12 < 0x1000) {
                 return;
             }
-            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &mUnk_148);
+            func_0200ce9c(&data_020ab4a0, &mUnk_148);
             if (v4 != mUnk_18) {
                 v14 = v6->mUnk_08 != 0;
                 if (v14 != 0) {

@@ -135,7 +135,7 @@ void CCaptureBG::func_02041d28() {
             mUnk_12e = 3;
             return;
         case 3:
-            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
+            func_0200ce9c(&data_020ab4a0, this);
             return;
     }
 }

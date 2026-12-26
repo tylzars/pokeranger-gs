@@ -6258,7 +6258,7 @@ alias func_0200c988 _Z13func_0200c988i 0
 alias func_0200c9e4 _Z13func_0200c9e4P11Unk020ab234ii 0
 alias func_0200cbb0 _ZN11Unk020ab23413func_0200cbb0Ej 0
 alias func_0200cd0c _Z13func_0200cd0ciP11Unk0200cd0c 0
-alias func_0200ce9c _Z13func_0200ce9cP11Unk0200ce64P11Unk0200cef8 0
+alias func_0200ce9c _Z13func_0200ce9cP11Unk0200ce64P9CDrawable 0
 alias func_0200cef8 _Z13func_0200cef8P11Unk0200ce64 0
 alias func_0200d114 _Z13func_0200d114P8UnkS32x2P11Unk020031acS2_ 0
 alias func_0200d1d4 _Z13func_0200d1d4P11Unk0200d080t 0

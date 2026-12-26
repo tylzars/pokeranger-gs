@@ -306,7 +306,7 @@ void CSkyScene::func_ov003_0210029c() {
     CSkyContext *v2;
     CSkyState *v3;
 
-    v1 = &data_020ab4a0;
+    v1 = (&data_020ab4a0);
     v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);

@@ -19,5 +19,5 @@ public:
     virtual void func_v3(IDrawableListener *a1) = 0;
 
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ CDrawable *mUnk_08;
 };

@@ -163,7 +163,7 @@ void CSkyEnvEffect::func_v3() {
     mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), (void *) v4, (void *) v5, 1);
     func_ov003_0210f5f0((Unkov003_0210f5f0 *) &mUnk_1f4, *(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(),
                         (Unk0201071cF *) v4, 0);
-    func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_1f4);
+    func_0200ce9c(&data_020ab4a0, &mUnk_1f4);
 }
 
 s32 CSkyEnvEffect::func_ov003_0210f5c8(Unk0207178c *a1) {

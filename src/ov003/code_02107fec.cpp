@@ -109,7 +109,7 @@ void CSkyEventFlightState::Proc(class CSkyContext *a1, s32 a2) {
 void CSkyEventFlightState::func_v5() {}
 
 void CSkyEventFlightState::func_v3() {
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (CDrawable *) this);
+    func_0200ce9c(&data_020ab4a0, this);
 }
 
 s32 CSkyEventFlightState::func_v2(s32 a1, struct UnkS32x2 *a2) {

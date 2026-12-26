@@ -331,7 +331,7 @@ void CEnvEfParamPrim::func_v6() {
 
     v1 = 0;
     mUnk_04 = v1;
-    mUnk_08 = v1;
+    mUnk_08 = (CDrawable *) v1;
     mUnk_58 = 1;
     mUnk_50 = v1;
     mUnk_10 = v1;

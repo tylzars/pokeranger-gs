@@ -1081,7 +1081,7 @@ void func_ov003_020e60dc(s32 a0) {
     if (v1 != 0) {
         v1 += 0x30;
     }
-    func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) v1);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) v1);
 }
 
 s32 CCaptureStylerLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
@@ -1484,7 +1484,7 @@ void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
     } else if (a1 >= 2) {
         a0->mUnk_18 = data_ov003_02119688[a0->mUnk_1c];
     }
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct UnkS32x2 *a2) {

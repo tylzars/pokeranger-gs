@@ -368,7 +368,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
+    func_0200ce9c(&data_020ab4a0, this);
 }
 
 s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {

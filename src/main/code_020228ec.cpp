@@ -675,12 +675,12 @@ void func_0202359c(UnkStruct_020287f4 *a0) {
 
     for (i = 0; i < 0x20; i++) {
         if (a0->mUnk_00[i] != 0) {
-            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0->mUnk_00[i]);
+            func_0200ce9c(&data_020ab4a0, a0->mUnk_00[i]);
         }
     }
     for (i = 0; i < 0x54; i++) {
         if (a0->mUnk_250[i] != 0 && a0->mUnk_100[i]) {
-            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0->mUnk_100[i]);
+            func_0200ce9c(&data_020ab4a0, a0->mUnk_100[i]);
         }
     }
 }

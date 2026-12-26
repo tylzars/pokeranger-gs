@@ -11,6 +11,7 @@
 
 struct Unk01ff8050B;
 struct Unk0200ce64;
+class CDrawable;
 struct Unk0200cef8;
 struct Unk0200d01cB;
 struct Unk0200d080;
@@ -29,7 +30,7 @@ struct Unk0200ce64 {
     void func_0200cee4(struct Unk0200d0a8 *a1);
     void func_0200cf7c();
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk0200cef8 *mUnk_04;
+    /* 04 */ class CDrawable *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -157,7 +158,7 @@ struct Unk020b61d4 {
 void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);
 struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0);
-void func_0200ce9c(struct Unk0200ce64 *a0, struct Unk0200cef8 *a1);
+void func_0200ce9c(struct Unk0200ce64 *a0, class CDrawable *a1);
 void func_0200cef8(struct Unk0200ce64 *a0);
 void func_0200cf88(struct Unk0200ce64 *a0);
 void func_0200d018(struct Unk0200ce64 *a0);

@@ -344,7 +344,7 @@ void CDemoLine::func_ov028_020d7c40() {
     if (mUnk_a1c == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
+    func_0200ce9c(&data_020ab4a0, this);
 }
 
 s32 CDemoLine::func_v2(s32 a1, struct UnkS32x2 *a2) {

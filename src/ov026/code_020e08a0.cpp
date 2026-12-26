@@ -813,7 +813,7 @@ void CMultiPlayQuestResultScene::func_v3() {
     _ZN19CMultiPlayMenuScene7func_v3Ev(this);
     func_020182e8((u8 *) mUnk_23c4);
     G3X_Reset();
-    v1 = (&data_020ab4a0);
+    v1 = &data_020ab4a0;
     func_0200ce88(v1);
     func_0200cf88(v1);
     v2 = mUnk_242c;

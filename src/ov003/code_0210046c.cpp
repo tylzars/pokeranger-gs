@@ -788,6 +788,64 @@ void CSkyContext::func_ov003_02101d48(s32 a1) {
 
 CSkyContext::~CSkyContext() {}
 
+CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+    mUnk_04 = -0x80000001;
+}
+
+void CSkyColorFilter::func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mUnk_24 = 0;
+    mUnk_20 = a3;
+    mUnk_18 = a1 << 0xc;
+    mUnk_1c = a2 << 0xc;
+    mUnk_04 = a4;
+    mUnk_0c = (mUnk_0c | 1) & ~2;
+}
+
+void CSkyColorFilter::func_ov003_02101e64(s32 a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    if ((mUnk_0c & 1) == 0) {
+        return;
+    }
+    v1 = mUnk_20;
+    if (v1 != 0) {
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    }
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 < mUnk_20) {
+        return;
+    }
+    mUnk_24 = 0;
+    mUnk_20 = 0;
+    mUnk_14 = mUnk_1c;
+    mUnk_0c = mUnk_0c | 2;
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
+    }
+}
+
+void CSkyColorFilter::func_ov003_02101ef8() {
+    if ((mUnk_0c & 1) == 0) {
+        return;
+    }
+    func_0200ce9c(&data_020ab4a0, this);
+}
+
+s32 CSkyColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = a1 + 1;
+    return 1;
+}
+
 typedef s32 (*FN)(...);
 
 struct Unkov003_02102218B {

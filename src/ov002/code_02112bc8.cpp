@@ -231,7 +231,7 @@ s32 CCommuTextPrimitive::func_v2(s32 a1, struct UnkS32x2 *a2) {
 }
 
 void func_ov002_02113020(struct Unk0200cef8 *a0) {
-    func_0200ce9c(&data_020ab4a0, a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 // non-matching: regs

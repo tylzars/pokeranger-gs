@@ -402,7 +402,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
 
 void CCaptureBeforeState::func_v3() {
     if (mUnk_70 != 0) {
-        func_0200ce9c((Unk0200ce64 *) ((s32) &data_020ab4a0), (Unk0200cef8 *) (CDrawable *) this);
+        func_0200ce9c(&data_020ab4a0, this);
     }
     CActorManage::func_v3();
 }

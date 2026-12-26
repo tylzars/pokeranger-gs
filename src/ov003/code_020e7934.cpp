@@ -90,7 +90,7 @@ void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0) {
             }
             break;
     }
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct UnkS32x2 *a2) {

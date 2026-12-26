@@ -592,7 +592,7 @@ void func_0205b624(struct Unk0205b624 *a0) {
         return;
     }
     func_0205b680(a0);
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CPlayerMapLocation::func_v2(s32 a1, struct UnkS32x2 *a2) {

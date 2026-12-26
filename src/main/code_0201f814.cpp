@@ -170,7 +170,7 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     o->mUnk_32dc = 0;
     o->mUnk_32e0 = 0;
     o->mUnk_32e4 = 0;
-    func_0200ce64((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0));
+    func_0200ce64(&data_020ab4a0);
     ((CFieldCaptureLine *) (s32) ((u8 *) &data_020b6d20))->func_0203eac0();
     data_020b6d20.mUnk_04 = 0x1000;
     data_020b6d20.mUnk_c14 = 0x7fff;

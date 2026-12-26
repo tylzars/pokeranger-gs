@@ -199,7 +199,7 @@ void func_ov023_020d11d4(Unkov023_020d11d4 *a0) {
     if ((a0->mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (CDrawable *) a0);
 }
 
 s32 CWaterColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
