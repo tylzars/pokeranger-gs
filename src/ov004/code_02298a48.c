@@ -9,7 +9,6 @@
 #include "ov004/code_02297538.h"
 #include "ov004/messages.h"
 #include "ov004/code_02297ef4_ov004.h"
-#include "main/code_02000b98.h"
 #include "ov004/code_02274d3c_2.h"
 #include "code_02275880.h"
 #include "ov004/nvram_new_wifi_info.h"

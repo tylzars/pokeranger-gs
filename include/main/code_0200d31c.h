@@ -7,5 +7,7 @@
 #include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
-s32 func_0200d3f4(class CNCLRFile *a0);
-s32 func_0200d408(class CNCLRFile *a0);
+class CNCLRFile;
+
+s32 func_0200d3f4(CNCLRFile *a0);
+s32 func_0200d408(CNCLRFile *a0);

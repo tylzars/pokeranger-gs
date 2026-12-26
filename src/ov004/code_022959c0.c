@@ -1,4 +1,5 @@
 #include "ov004/code_022959c0.h"
+#include "lock_id_allocate.h"
 #include "code_0207cc78.h"
 #include "code_0207d760.h"
 #include "code_0207d6e4.h"

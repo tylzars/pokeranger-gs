@@ -37,11 +37,11 @@ data_ov018_020d5130 kind:data(any) addr:0x020d5130
 data_ov018_020d51a0 kind:data(any) addr:0x020d51a0
 data_ov018_020d5220 kind:data(any) addr:0x020d5220
 data_ov018_020d5320 kind:data(any) addr:0x020d5320
-data_ov018_020d5454 kind:data(any) addr:0x020d5454
-data_ov018_020d56bc kind:data(any) addr:0x020d56bc
-_ZTI18CStylerCustomScene kind:data(any) addr:0x020d5940
-data_ov018_020d594c kind:data(any) addr:0x020d594c
-_ZTS18CStylerCustomScene kind:data(any) addr:0x020d595c
+@4091 kind:data(any) addr:0x020d5454 local
+@4098 kind:data(any) addr:0x020d56bc local
+_ZTI18CStylerCustomScene kind:data(any) addr:0x020d5940 weak
+__FUNCTION__$5354 kind:data(any) addr:0x020d594c local
+_ZTS18CStylerCustomScene kind:data(any) addr:0x020d595c weak
 _ZTV18CStylerCustomScene kind:data(any) addr:0x020d5974
 data_ov018_020d597c kind:data(any) addr:0x020d597c
-data_ov018_020d59b4 kind:data(any) addr:0x020d59b4
+@5475 kind:data(any) addr:0x020d59b4 local

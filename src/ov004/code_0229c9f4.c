@@ -27,10 +27,6 @@ char data_ov004_022f2a5c[0xc];
 char data_ov004_022f2a68[0x18];
 #include "ov004/code_0229a2b4.h"
 
-OSMutex data_ov004_022f2b78;
-
-OSMutex data_ov004_022f2b60;
-
 u8 data_ov004_022f2adc[0x80];
 
 u8 data_ov004_022f2a80[0x5c];
@@ -144,16 +140,20 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
     u8 v3[12];
 
     s32 v4 = a2 << 8;
+    u8 *v5;
+    s32 v6;
+    u8 *v7;
+    u8 *v8;
     if (v4 < 0x80) {
         v4 = 0x80;
     }
-    u8 *v5 = (u8 *) data_ov004_022f2980(v4, 4);
+    v5 = (u8 *) data_ov004_022f2980(v4, 4);
     if (v5 == 0) {
         data_ov004_022f2990 = 1;
         return 0;
     }
-    s32 v6 = func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) v3, a1);
-    u8 *v7 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
+    v6 = func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) v3, a1);
+    v7 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
     if (v7 == 0) {
         data_ov004_022f2994(v5);
         data_ov004_022f2990 = 1;
@@ -161,7 +161,7 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
     }
     v7[func_ov004_0229c068((struct Unkov004_022f29a8 *) v7, v3, v6)] = 0;
     v6 = func_ov004_0229d7b8((struct Unkov004_0229c4e8Z *) v3, a2);
-    u8 *v8 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
+    v8 = (u8 *) data_ov004_022f2980(func_ov004_0229c04c(v6) + 1, 4);
     if (v8 == 0) {
         data_ov004_022f2994(v7);
         data_ov004_022f2994(v5);
@@ -208,18 +208,21 @@ static inline s32 func_ov004_0229d13c_inline(s32 *a0, s8 *a1, u8 *a2, s32 a3) {
 s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
     struct Unkov004_0229cd9c *v1;
     s32 v2;
+    s32 v3;
+    s32 v4;
+    u8 *v5;
 
     if (a2 < ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac) {
         data_ov004_022f2990 = 7;
         return 0;
     }
-    s32 v3 = func_ov004_0229d768(a0);
+    v3 = func_ov004_0229d768(a0);
     if (v3 > 0x20) {
         data_ov004_022f2990 = 7;
         return 0;
     }
-    s32 v4 = v3 <= 0 ? 0 : func_ov004_0229c04c(v3);
-    u8 *v5 = (u8 *) data_ov004_022f2980(v4 + 1, 4);
+    v4 = v3 <= 0 ? 0 : func_ov004_0229c04c(v3);
+    v5 = (u8 *) data_ov004_022f2980(v4 + 1, 4);
     if (v5 == 0) {
         data_ov004_022f2990 = 1;
         return 0;
@@ -249,7 +252,7 @@ s32 func_ov004_0229d300(s32 a0, s32 a1) {
     return func_ov004_0229a354((s32 *) a0, (s32 *) a1);
 }
 
-struct Unkov004_0229c698 {
+typedef struct Unkov004_0229c698 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 (*mUnk_08)(...);
@@ -259,7 +262,7 @@ struct Unkov004_0229c698 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
+} Unkov004_0229c698;
 
 s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1) {
     s32 v1;
@@ -280,21 +283,22 @@ s32 func_ov004_0229d360(s32 a0, struct Unkov004_0229c698 *a1) {
     return v1 == a1->mUnk_14;
 }
 
-struct Unkov004_0229d38cY {
+typedef struct Unkov004_0229d38cY {
     /* 00 */ s32 pad_00[4];
     /* 10 */ void *mUnk_10;
     /* 14 */ s32 mUnk_14;
-};
+} Unkov004_0229d38cY;
 
-struct Unkov004_0229d38cX {
+typedef struct Unkov004_0229d38cX {
     /* 00 */ s8 mUnk_00;
     /* 01 */ s8 mUnk_01;
-};
+} Unkov004_0229d38cX;
 
 s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
     s32 ok = 0;
     s8 *text;
     struct Unkov004_0229d38cX *header;
+    s32 len;
 
     func_ov004_0229d780((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
     if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) "Content-Length", (char **) &header) > 0) {
@@ -302,18 +306,23 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
             return 1;
         }
     }
-    s32 len = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &text);
+    len = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &text);
     if (len > 0) {
         s32 pos = 0;
-        for (s32 i = 0; i < a1->mUnk_14; i++) {
+        s32 i;
+        for (i = 0; i < a1->mUnk_14; i++) {
+            s32 field;
+            s32 start;
+            struct Unkov004_0229d38cZ *record;
+            s32 cr;
             if (pos >= len) {
                 ok = 1;
                 break;
             }
-            s32 field = 0;
-            s32 start = pos;
-            struct Unkov004_0229d38cZ *record = &((struct Unkov004_0229d38cZ *) a1->mUnk_10)[i];
-            s32 cr = 0;
+            field = 0;
+            start = pos;
+            record = &((struct Unkov004_0229d38cZ *) a1->mUnk_10)[i];
+            cr = 0;
             ok = 0;
             for (; pos < len; pos++) {
                 s8 c = text[pos];
@@ -397,41 +406,4 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
     }
 done:
     return ok;
-}
-
-s32 func_ov004_0229d610(void) {
-    OS_InitMutex(&data_ov004_022f2b78);
-    return 1;
-}
-
-s32 func_ov004_0229d628(s32 a0) {
-    return a0;
-}
-
-void func_ov004_0229d62c(void) {
-    OS_LockMutex(&data_ov004_022f2b78);
-}
-
-void func_ov004_0229d640(void) {
-    OS_UnlockMutex(&data_ov004_022f2b78);
-}
-
-s32 func_ov004_0229d654(void) {
-    OS_InitMutex(&data_ov004_022f2b60);
-    data_ov004_022f2b5c = 0;
-    return 1;
-}
-
-void func_ov004_0229d67c(void) {}
-
-s32 func_ov004_0229d680(void) {
-    s32 v1;
-
-    OS_LockMutex(&data_ov004_022f2b60);
-    v1 = data_ov004_022f2b5c == 0;
-    if (v1 != 0) {
-        data_ov004_022f2b5c = 1;
-    }
-    OS_UnlockMutex(&data_ov004_022f2b60);
-    return v1;
 }

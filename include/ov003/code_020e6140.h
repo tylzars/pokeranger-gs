@@ -4,6 +4,8 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
+class CCaptureDeltaChargePoint;
+
 class IDrawableListener;
 struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
@@ -37,4 +39,4 @@ extern u8 data_ov003_0211e5bc[];
 void func_ov003_020e69f0(void);
 void func_ov003_020e6be4(void);
 void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1);
-void func_ov003_020e6d94(class CCaptureDeltaChargePoint *a0);
+void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0);

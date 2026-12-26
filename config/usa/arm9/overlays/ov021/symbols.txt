@@ -21,13 +21,13 @@ _ZN17CNameEntryUsScene19func_ov021_020d1eb4Ev kind:function(arm,size=0x78) addr:
 _Z19func_ov021_020d1f2ci kind:function(arm,size=0x1cc) addr:0x020d1f2c
 _Z19func_ov021_020d20f8P18Unkov021_020d20f8Y kind:function(arm,size=0x290) addr:0x020d20f8
 data_ov021_020d2388 kind:data(any) addr:0x020d2388
-@2448 kind:data(any) addr:0x020d23a0 local
+@3334 kind:data(any) addr:0x020d23a0 local
 data_ov021_020d23c0 kind:data(any) addr:0x020d23c0
 data_ov021_020d23f0 kind:data(any) addr:0x020d23f0
 _ZTI17CNameEntryUsScene kind:data(any) addr:0x020d26e0 weak
-__FUNCTION__$3686 kind:data(any) addr:0x020d26ec local
+__FUNCTION__$4152 kind:data(any) addr:0x020d26ec local
 _ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc weak
 _ZTV17CNameEntryUsScene kind:data(any) addr:0x020d2710
 data_ov021_020d2718 kind:data(any) addr:0x020d2718
-@3713 kind:data(any) addr:0x020d2750 local
-data_ov021_020d2768 kind:data(any) addr:0x020d2768
+@4179 kind:data(any) addr:0x020d2750 local
+@4503 kind:data(any) addr:0x020d2768 local

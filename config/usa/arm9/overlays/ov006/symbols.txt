@@ -12,5 +12,5 @@ _ZTI23CCommuErrorMessageScene kind:data(any) addr:0x020d05e0 weak
 _ZTS23CCommuErrorMessageScene kind:data(any) addr:0x020d05ec weak
 _ZTV23CCommuErrorMessageScene kind:data(any) addr:0x020d0608
 data_ov006_020d0610 kind:data(any) addr:0x020d0610
-@4831 kind:data(any) addr:0x020d0648 local
-@4832 kind:data(byte[4]) addr:0x020d0660 local
+@5146 kind:data(any) addr:0x020d0648 local
+@5147 kind:data(byte[4]) addr:0x020d0660 local

@@ -311,7 +311,7 @@ _ZN17Unkov023_020d83c0D1Ev kind:function(arm,size=0x4) addr:0x020d83c4
 _Z19func_ov023_020d83c8Pi kind:function(arm,size=0x350) addr:0x020d83c8
 _Z19func_ov023_020d8718i kind:function(arm,size=0x4) addr:0x020d8718
 _Z19func_ov023_020d871cPiP7CBGTextS1_iiii kind:function(arm,size=0x15c) addr:0x020d871c
-data_ov023_020d8878 kind:data(any) addr:0x020d8878
+data_ov023_020d8878 kind:data(any) addr:0x020d8878 local
 data_ov023_020d8884 kind:data(any) addr:0x020d8884
 data_ov023_020d889c kind:data(any) addr:0x020d889c
 __sinit_ov023_020d88b4 kind:function(arm,size=0x118) addr:0x020d88b4
@@ -362,8 +362,8 @@ _ZTI15CWaterInfoState kind:data(any) addr:0x020d8e9c weak
 _ZTS15CWaterInfoState kind:data(any) addr:0x020d8ea8 weak
 _ZTV15CWaterInfoState kind:data(any) addr:0x020d8ebc
 data_ov023_020d8ec4 kind:data(any) addr:0x020d8ec4
-_ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8
-_ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4
+_ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8 weak
+_ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4 weak
 _ZTV19CWaterGameOverState kind:data(any) addr:0x020d8efc
 _ZTI23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f18 weak
 _ZTS23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f24 weak
@@ -377,7 +377,7 @@ _ZTV17CWaterEnemyObject kind:data(any) addr:0x020d8fa8
 data_ov023_020d8fb0 kind:data(any) addr:0x020d8fb0
 _ZTI22CWaterShotObjectManage kind:data(any) addr:0x020d9008 weak
 _ZTS22CWaterShotObjectManage kind:data(any) addr:0x020d9014 weak
-_ZTV22CWaterShotObjectManage kind:data(any) addr:0x020d9030
+_ZTV22CWaterShotObjectManage kind:data(any) addr:0x020d9030 weak
 data_ov023_020d9038 kind:data(any) addr:0x020d9038
 _ZTI16CWaterShotObject kind:data(any) addr:0x020d905c weak
 _ZTS16CWaterShotObject kind:data(any) addr:0x020d9068 weak
@@ -420,7 +420,7 @@ _ZTV14CWaterObjTitle kind:data(any) addr:0x020d93e4
 data_ov023_020d93ec kind:data(any) addr:0x020d93ec
 data_ov023_020d9444 kind:data(any) addr:0x020d9444
 data_ov023_020d9460 kind:bss addr:0x020d9460
-@2118 kind:bss addr:0x020d9464 local
+@5698 kind:bss addr:0x020d9464 local
 data_ov023_020d9470 kind:bss addr:0x020d9470
 data_ov023_020d9474 kind:bss addr:0x020d9474
 data_ov023_020d9488 kind:bss addr:0x020d9488
@@ -436,14 +436,14 @@ data_ov023_020dace8 kind:bss addr:0x020dace8
 data_ov023_020daf3c kind:bss addr:0x020daf3c
 data_ov023_020daf94 kind:bss addr:0x020daf94
 data_ov023_020dafcc kind:bss addr:0x020dafcc
-@1730 kind:bss addr:0x020dafd0 local
-@2017 kind:bss addr:0x020dafdc local
+@2599 kind:bss addr:0x020dafd0 local
+@2623 kind:bss addr:0x020dafdc local
 data_ov023_020dafe8 kind:bss addr:0x020dafe8
-@2017 kind:bss addr:0x020db264 local
+@7191 kind:bss addr:0x020db264 local
 data_ov023_020db270 kind:bss addr:0x020db270
-@2017 kind:bss addr:0x020db2c8 local
+@7515 kind:bss addr:0x020db2c8 local
 data_ov023_020db2d4 kind:bss addr:0x020db2d4
-@1399 kind:bss addr:0x020db2ec local
+@3829 kind:bss addr:0x020db2ec local
 data_ov023_020db2f8 kind:bss addr:0x020db2f8
-@1460 kind:bss addr:0x020db474 local
+@7507 kind:bss addr:0x020db474 local
 data_ov023_020db480 kind:bss addr:0x020db480

@@ -17,10 +17,10 @@ _ZThn16_N18CPlayerSelectScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d
 _ZThn16_N18CPlayerSelectSceneD1Ev kind:function(arm,size=0x10) addr:0x020d10f8
 data_ov024_020d1108 kind:data(any) addr:0x020d1108
 data_ov024_020d1118 kind:data(any) addr:0x020d1118
-data_ov024_020d11e0 kind:data(any) addr:0x020d11e0
+__FUNCTION__$5383 kind:data(any) addr:0x020d11e0 local
 data_ov024_020d11f0 kind:data(any) addr:0x020d11f0
 data_ov024_020d1208 kind:data(any) addr:0x020d1208
 _ZTV18CPlayerSelectScene kind:data(any) addr:0x020d1228
 data_ov024_020d1230 kind:data(any) addr:0x020d1230
 data_ov024_020d1270 kind:data(any) addr:0x020d1270
-data_ov024_020d1294 kind:data(any) addr:0x020d1294
+@5789 kind:data(any) addr:0x020d1294 local

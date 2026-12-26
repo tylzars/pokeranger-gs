@@ -1,9 +1,9 @@
+#include "lock_id_allocate.h"
 #include "code_0207d8a8.h"
 
 FSResult func_0207d824(FSArchive *archive, const void *src, u32 dst, u32 len);
 FSArchive fsi_arc_rom;
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
-int OS_GetLockID(void);
 BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
                     FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func);
 BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);

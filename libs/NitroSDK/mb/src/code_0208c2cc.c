@@ -1,7 +1,7 @@
+#include "lock_id_allocate.h"
 #include "code_0208c2cc.h"
 #include "code_02076d5c.h"
 
-int OS_GetLockID(void);
 void CpuSet(const void *src, void *dst, u32 control);
 CTRDGState gCartridgeWork;
 u32 data_020cf558;

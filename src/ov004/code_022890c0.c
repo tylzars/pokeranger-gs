@@ -822,7 +822,7 @@ const u8 data_ov004_022afade[5][3] = {
 u8 data_ov004_022b22c8[16] = "%3d.%3d.%3d.%3d";
 
 void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 *a5, s32 a6);
-void func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
+s32 func_ov004_022983fc(u16 *a0, u8 *a1, s32 a2);
 
 extern const u8 data_ov004_022afade[][3];
 extern u8 data_ov004_022b22c8[];

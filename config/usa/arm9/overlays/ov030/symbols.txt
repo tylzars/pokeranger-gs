@@ -181,23 +181,23 @@ _ZTI14CSignListScene kind:data(any) addr:0x020d5d10
 _ZTS14CSignListScene kind:data(any) addr:0x020d5d1c
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 data_ov030_020d5d38 kind:data(any) addr:0x020d5d38
-_ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c
-data_ov030_020d5d88 kind:data(any) addr:0x020d5d88
-_ZTS18CSignRegisterScene kind:data(any) addr:0x020d5d98
+_ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
+__FUNCTION__$5053 kind:data(any) addr:0x020d5d88 local
+_ZTS18CSignRegisterScene kind:data(any) addr:0x020d5d98 weak
 _ZTV18CSignRegisterScene kind:data(any) addr:0x020d5db0
 data_ov030_020d5db8 kind:data(any) addr:0x020d5db8
-data_ov030_020d5dfc kind:data(any) addr:0x020d5dfc
+@5071 kind:data(any) addr:0x020d5dfc local
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
-@871 kind:bss addr:0x020d5e24 local
+@1897 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss addr:0x020d5e30
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
-@871 kind:bss addr:0x020d5ed4 local
-@871 kind:bss addr:0x020d5ee0 local
+@1897 kind:bss addr:0x020d5ed4 local
+@1897 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss addr:0x020d5eec
 data_ov030_020f1098 kind:bss addr:0x020f1098
-@3 kind:bss addr:0x020f10f4 local
+@4813 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss addr:0x020f1100
-data_ov030_020f1d90 kind:bss addr:0x020f1d90
+@4875 kind:bss addr:0x020f1d90 local
 data_ov030_020f1d9c kind:bss addr:0x020f1d9c
-@3992 kind:bss addr:0x020f366c local
+@4827 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss addr:0x020f3678

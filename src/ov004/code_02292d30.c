@@ -1,3 +1,4 @@
+#include "multiboot_segment_read.h"
 #include "ov004/code_0227e120.h"
 #include "ov004/code_022921c8.h"
 #include "ov004/code_02291ae4.h"

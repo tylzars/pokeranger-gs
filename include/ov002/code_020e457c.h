@@ -7,6 +7,8 @@
 #include "types.h"
 #include "ov002/code_020dcee0.h"
 
+class UnkStruct_02029a00;
+
 class UnkStruct_020287f4;
 struct UnkStruct_02029d1c {
     /* 00 */ u8 pad_00[0x18];
@@ -14,5 +16,5 @@ struct UnkStruct_02029d1c {
     /* 1c */ u8 pad_1c[0x1fc];
 };
 
-s32 func_02029d1c(class UnkStruct_02029a00 *a0, s32 a1);
-s32 func_02029f84(class UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029d1c(UnkStruct_02029a00 *a0, s32 a1);
+s32 func_02029f84(UnkStruct_02029a00 *a0, s32 a1);

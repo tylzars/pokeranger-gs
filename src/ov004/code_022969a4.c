@@ -18,6 +18,7 @@
 #include "ov004/code_02298698.h"
 #include "registers.h"
 #include "code_0206bbd8.h"
+#include "code_0206bdf4.h"
 #include "code_0206c308.h"
 
 const char *data_ov004_022b2cbc[2] = {"msg/kc_m.NFTR.l", "msg/lc_s.NFTR.l"};

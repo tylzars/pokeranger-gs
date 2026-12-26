@@ -20,6 +20,7 @@ extern "C" {
 #endif
 
 void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source);
+s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1);
 
 #ifdef __cplusplus
 }
