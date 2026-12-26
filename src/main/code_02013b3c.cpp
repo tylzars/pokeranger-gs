@@ -1246,28 +1246,28 @@ void CLargeBmpMapLayerPlane::func_02015ef4(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 CLargeBmpMapBase::func_02015f20(s32 a1) {
-    s32 b0;
+    Unk02003040B *b0;
 
     if (mUnk_116c == 0) {
         return 0;
     }
     b0 = 0;
-    func_02003058((struct Unk02003040B **) (&b0), mUnk_116c);
-    return func_02003094((struct Unk0201025c **) (&b0), a1);
+    func_02003058(&b0, mUnk_116c);
+    return func_02003094(&b0, a1);
 }
 
 s32 CLargeBmpMapBase::func_02015f6c(s32 a1, void *a2) {
     s32 *v1;
     s32 v2;
     s32 v3;
-    s32 b0;
+    Unk02003040B *b0;
 
     if (mUnk_116c != 0) {
         b0 = 0;
-        func_02003058((struct Unk02003040B **) (&b0), mUnk_116c);
+        func_02003058(&b0, mUnk_116c);
         v1 = (s32 *) func_02003060(&b0, a1);
         v2 = func_020030c4(&b0, a1);
-        v3 = func_02003094((struct Unk0201025c **) (&b0), a1);
+        v3 = func_02003094(&b0, a1);
         if (v2 != 0) {
             if ((*v1 & 0xf0) == 0x10) {
                 func_02079fa8(v1, (struct Unk0200bb78 **) a2);

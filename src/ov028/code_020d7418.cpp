@@ -146,7 +146,7 @@ s32 CDemoLargeBmpMap::func_ov028_020d7720(s32 a1) {
     }
     b0 = 0;
     func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
-    return func_02003094((struct Unk0201025c **) &b0, a1);
+    return func_02003094(&b0, a1);
 }
 
 s32 CDemoLargeBmpMap::func_ov028_020d776c(s32 a1, void *a2) {
@@ -158,9 +158,9 @@ s32 CDemoLargeBmpMap::func_ov028_020d776c(s32 a1, void *a2) {
     if (mUnk_e20c != 0) {
         b0 = 0;
         func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
-        v1 = (s32 *) func_02003060((s32 *) &b0, a1);
+        v1 = (s32 *) func_02003060(&b0, a1);
         v2 = func_020030c4(&b0, a1);
-        v3 = func_02003094((struct Unk0201025c **) &b0, a1);
+        v3 = func_02003094(&b0, a1);
         if (v2 != 0) {
             if ((*v1 & 0xf0) == 0x10) {
                 func_02079fa8(v1, (struct Unk0200bb78 **) a2);

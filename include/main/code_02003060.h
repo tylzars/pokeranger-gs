@@ -3,16 +3,16 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk0201025c;
+struct Unk02003040B;
 struct Unk02003040B;
 struct Unk020031ac;
 struct Vec3;
 
 extern const s32 data_02096714[];
 
-void *func_02003060(s32 *a0, s32 a1);
-s32 func_02003094(struct Unk0201025c **a0, s32 a1);
-s32 func_020030c4(void *a0, s32 a1);
+void *func_02003060(struct Unk02003040B **a0, s32 a1);
+s32 func_02003094(struct Unk02003040B **a0, s32 a1);
+s32 func_020030c4(struct Unk02003040B **a0, s32 a1);
 s32 func_02003108(s32 a0, s32 a1);
 s32 func_0200316c(struct UnkS32x2 *a0, struct UnkS32x2 *a1);
 s32 func_020031e4(struct UnkS32x2 *a0);

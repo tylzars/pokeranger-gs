@@ -7,14 +7,6 @@
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020f80d0.h"
 
-struct Unk0201025c_m {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 const s32 data_02096714[256] = {
     0xad, 0x5b, 0x72, 0x43, 0xf2, 0x15, 0x58, 0x5a, 0xda, 0x82, 0xfe, 0x3a, 0x7b, 0xae, 0x7a, 0x2e, 0xce, 4,    0x98,
     0xd5, 0x6b, 0x19, 0x62, 0x73, 0xcd, 0xc5, 0xe1, 0x83, 0xb2, 0xf9, 5,    0x27, 0xe2, 0xf7, 0x5e, 0xfb, 0xa2, 0xbe,
@@ -31,35 +23,28 @@ const s32 data_02096714[256] = {
     0x63, 0xc9, 0x66, 0x8d, 0xb5, 0x54, 0x71, 0x92, 0xe7, 0x3b, 0xd4, 0x32, 0xa3, 0x34, 0x91, 0x1d, 0xff, 0xd7, 0x69,
     6,    0xfc, 3,    0xd2, 0x99, 0x93, 0x68, 0x46, 0x2c};
 
-void *func_02003060(s32 *a0, s32 a1) {
-    struct Unk0201025c_m *v1;
-
-    v1 = *(struct Unk0201025c_m **) a0;
-    if (!v1) {
-        return 0;
-    }
-    return (u8 *) v1 +
-           (v1->mUnk_08 + *(s32 *) ((u8 *) v1 + (a1 * func_02003040((struct Unk02003040B **) a0) + v1->mUnk_04)));
-}
-
-struct Unk0201025c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u32 mUnk_0c;
-};
-
-s32 func_02003094(struct Unk0201025c **a0, s32 a1) {
-    struct Unk0201025c *v1;
+void *func_02003060(struct Unk02003040B **a0, s32 a1) {
+    struct Unk02003040B *v1;
 
     v1 = *a0;
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040((struct Unk02003040B **) a0) + ((u8 *) &v1->mUnk_04));
+    return (u8 *) v1 +
+           (v1->mUnk_08 + *(s32 *) ((u8 *) v1 + (a1 * func_02003040(a0) + v1->mUnk_04)));
 }
 
-s32 func_020030c4(void *a0, s32 a1) {
+s32 func_02003094(struct Unk02003040B **a0, s32 a1) {
+    struct Unk02003040B *v1;
+
+    v1 = *a0;
+    if (!v1) {
+        return 0;
+    }
+    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040(a0) + ((u8 *) &v1->mUnk_04));
+}
+
+s32 func_020030c4(struct Unk02003040B **a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -68,8 +53,8 @@ s32 func_020030c4(void *a0, s32 a1) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((struct Unk0201025c_m *) v1)->mUnk_10 & 1;
-    v3 = v1 + ((s32) a1 * func_02003040((struct Unk02003040B **) a0) + ((struct Unk0201025c_m *) v1)->mUnk_04);
+    v2 = ((struct Unk02003040B *) v1)->mUnk_10 & 1;
+    v3 = v1 + ((s32) a1 * func_02003040(a0) + ((struct Unk02003040B *) v1)->mUnk_04);
     if (v2 == 0 || (v3 = *(s32 *) ((u8 *) v3 + 8)) == 0) {
         v3 = 0;
     }

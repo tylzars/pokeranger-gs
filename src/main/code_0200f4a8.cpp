@@ -35,7 +35,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
     d += a2->mUnk_0a * 4;
     for (u32 i = 0; i < a2->mUnk_0a; i++) {
         if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            d += func_02003094((struct Unk0201025c **) a1, b + i);
+            d += func_02003094(a1, b + i);
         }
     }
     NNSG2dCellDataBank **e = (NNSG2dCellDataBank **) func_020010ec(d, -4);
@@ -84,7 +84,7 @@ CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct Unk02003040B **a1, s
                         data_020ab014.func_0200c4c4(a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
                     }
                 }
-                g += func_02003094((struct Unk0201025c **) a1, b + i);
+                g += func_02003094(a1, b + i);
                 a7[i] = k;
                 k++;
             }
