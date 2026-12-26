@@ -328,11 +328,6 @@ struct Unkov003_020fd550X {
     /* 66a */ u16 mUnk_66a;
 };
 
-struct Unkov003_020fd550W {
-    /* 0000 */ s32 pad_00[3308];
-    /* 33b0 */ s32 mUnk_33b0;
-};
-
 s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;
@@ -341,7 +336,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     CCapturePokemonManage *v7;
     struct Unkov003_020fd550X *v8;
     s32 v9;
-    struct Unkov003_020fd550W **v10;
+    Unkov003_020e45d8 *v10;
 
     mUnk_08 = mUnk_08 + 1;
     v1 = mUnk_0a;
@@ -363,7 +358,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                     v5->func_02021d6c(0x73);
                     v5->func_02021d6c(0x8f);
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230) &&
-                        (*(*(Unkov003_020fd550W ***) &data_ov003_0211e230))->mUnk_33b0 != 0) {
+                        data_ov003_0211e230->mUnk_00[0]->mUnk_33b0 != 0) {
                         v5->func_02021d6c(0xd2);
                         v5->func_02021d6c(0xbc);
                     }
@@ -386,9 +381,9 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 data_020b617c.func_02021e10();
                 mUnk_08 = 0;
                 mUnk_0a = 2;
-                v10 = (*(Unkov003_020fd550W ***) &data_ov003_0211e230);
+                v10 = data_ov003_0211e230;
                 if (v10) {
-                    ((Unkov003_020e45d8 *) v10)->func_ov003_020e4abc();
+                    v10->func_ov003_020e4abc();
                 }
                 if (func_ov003_020d1634() != 0) {
                     (a1)->func_ov003_020d3d80(1);

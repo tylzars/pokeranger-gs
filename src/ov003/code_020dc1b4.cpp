@@ -244,11 +244,6 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc938() {
     mUnk_1dc = 0xa;
 }
 
-struct Unkov003_020dc96cX {
-    /* 0000 */ s32 pad_00[2507];
-    /* 272c */ s32 mUnk_272c;
-};
-
 static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
     if (px >= x && px < x + w && py >= y && py < y + h) {
         return 1;
@@ -264,7 +259,7 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Unk020031ac *a1) {
     s32 v7;
     s32 v8;
 
-    if ((*(Unkov003_020dc96cX **) func_ov003_020d0fc4())->mUnk_272c == 1) {
+    if (func_ov003_020d0fc4()->mUnk_00[0]->mUnk_272c == 1) {
         v1 = 1;
     } else {
         v1 = 0;

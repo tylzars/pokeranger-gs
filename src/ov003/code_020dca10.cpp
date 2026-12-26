@@ -274,19 +274,12 @@ struct Unk020b617c_23 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov003_020dca70Z {
-    /* 0000 */ s32 pad_00[94];
-    /* 0178 */ s32 mUnk_178;
-    /* 017c */ s32 pad_17c[2412];
-    /* 272c */ s32 mUnk_272c;
-};
-
 s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
-    struct Unkov003_020dca70Z *v1;
+    CCapturePlayer *v1;
     s32 v2 __attribute__((aligned(4)));
 
-    v1 = *((struct Unkov003_020dca70Z * *(*) (...)) func_ov003_020d0fc4)();
-    v2 = v1->mUnk_178 != 0;
+    v1 = func_ov003_020d0fc4()->mUnk_00[0];
+    v2 = v1->mUnk_170.CLineBase::mUnk_08 != 0;
     if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || (*(Unk020b617c_23 **) &data_020bd31c)->mUnk_1000.mUnk_614 != 1) {
         return 1;
     }

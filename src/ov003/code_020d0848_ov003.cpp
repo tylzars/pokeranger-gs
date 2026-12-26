@@ -350,16 +350,11 @@ void CCaptureCommandManage::func_ov003_020d1168(s32 a1) {
     mUnk_08[a1].mUnk_03 = 0;
 }
 
-struct Unkov003_020d1188Z {
-    /* 00 */ u8 pad_00[0x1b];
-    /* 1b */ u8 mUnk_1b;
-};
-
 s32 CCaptureCommandManage::func_ov003_020d1188(s32 a1) {
-    struct Unkov003_020d1188Z **v1;
+    CCapturePlayer **v1;
     s32 v3;
 
-    v1 = (Unkov003_020d1188Z **) (func_ov003_020d0fc4());
+    v1 = func_ov003_020d0fc4()->mUnk_00;
     if (v1) {
         if (v1[a1] && ((v3 = mUnk_08[a1].mUnk_02 & 7) == v1[a1]->mUnk_1b || v3 == 0)) {
             return 1;
