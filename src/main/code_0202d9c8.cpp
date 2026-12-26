@@ -375,7 +375,7 @@ struct Unk0202e3fcByte {
     u8 pad_01[3];
 };
 
-void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3) {
+void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0203068c *a2, s32 a3) {
     u8 v1 = ((struct Unk0202e3fcByte *) data_0209bf74)[a1].mUnk_00;
     u8 v2 = ((struct Unk0202e3fcByte *) data_0209bf75)[a1].mUnk_00;
     a2->mUnk_00 = a1;
@@ -398,7 +398,7 @@ const u8 data_0209bf80[2] = {0, 0};
 const u8 data_0209bf82[2] = {0x80, 0};
 const u8 data_0209bf84[12] = {0xaa, 0xa, 2, 0, 0, 0, 0xaa, 0xa, 0, 0xfe, 0, 0};
 
-s32 CEnvEffectBase::func_0202e4d0(struct Unk0202e3fc *a1) {
+s32 CEnvEffectBase::func_0202e4d0(struct Unk0203068c *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -295,23 +295,22 @@ void CEnvEffectStorm::func_0202b048() {
 extern const s32 data_0209bd84[];
 extern const s32 data_0209bd94[];
 
-void CEnvEffectStorm::func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3) {
-    struct Unk0203068c *o = (struct Unk0203068c *) a2;
+void CEnvEffectStorm::func_0202b130(s32 a1, struct Unk0203068c *a2, s32 a3) {
     u8 v1 = data_0209bd80[a1].mUnk_00;
     u8 v2 = data_0209bd80[a1].mUnk_01;
-    o->mUnk_00 = a1;
-    o->mUnk_01 = v1;
-    o->mUnk_03 = v2;
-    o->mUnk_02 = 0;
+    a2->mUnk_00 = a1;
+    a2->mUnk_01 = v1;
+    a2->mUnk_03 = v2;
+    a2->mUnk_02 = 0;
     if (a3 == 1) {
-        o->mUnk_0c = data_0209bda4[a1].mUnk_00;
-        o->mUnk_10 = data_0209bda4[a1].mUnk_04;
-        o->mUnk_14 = data_0209bda4[a1].mUnk_08;
+        a2->mUnk_0c = data_0209bda4[a1].mUnk_00;
+        a2->mUnk_10 = data_0209bda4[a1].mUnk_04;
+        a2->mUnk_14 = data_0209bda4[a1].mUnk_08;
     }
-    o->mUnk_18 = data_0209bda4[a1].mUnk_0c;
-    o->mUnk_1c = data_0209bda4[a1].mUnk_10;
-    o->mUnk_04 = (data_0209bd80[a1].mUnk_02 << 4) + (s32) data_0209bd94;
-    o->mUnk_08 = (data_0209bd80[a1].mUnk_03 << 4) + (s32) data_0209bd84;
+    a2->mUnk_18 = data_0209bda4[a1].mUnk_0c;
+    a2->mUnk_1c = data_0209bda4[a1].mUnk_10;
+    a2->mUnk_04 = (struct UnkS32x4 *) data_0209bd94 + data_0209bd80[a1].mUnk_02;
+    a2->mUnk_08 = (struct Unk0209bfb0 *) data_0209bd84 + data_0209bd80[a1].mUnk_03;
 }
 
 void CEnvEffectStorm::func_0202b204(s32 a1, u8 *a2) {}

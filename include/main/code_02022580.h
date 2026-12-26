@@ -276,7 +276,6 @@ struct Unk02030ad0B {
     /* a */ s16 mUnk_0a;
 };
 
-struct Unk0202e3fc;
 struct Unk0202ed8c;
 class CEnvEffectBase : public CDrawable {
 public:
@@ -314,7 +313,7 @@ public:
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
     void func_020292c4(struct Unk02029298B *a1);
     void func_020293ec(struct Unk020293ecB *a1, s32 a2);
-    s32 func_0202e4d0(struct Unk0202e3fc *a1);
+    s32 func_0202e4d0(struct Unk0203068c *a1);
     s32 func_0202e6f0(struct Unk0202ed8c *a1, s32 a2);
 
     /* 0c */ s32 mUnk_0c;

@@ -155,29 +155,12 @@ struct Unk02029298B;
 class CTexture;
 struct Unk0202ab18;
 struct Unk0202ac50D;
-struct Unk0202b130;
 struct Unk0202b684Z;
 struct Unk0202b684Y;
 struct Unk02030ad0B;
-struct Unk0209bd84;
-struct Unk0209bd94;
 
 struct Unk0202a830V {
     /* 00 */ s32 mUnk_00[3];
-};
-
-struct Unk0202b130 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ struct Unk0209bd94 *mUnk_04;
-    /* 08 */ struct Unk0209bd84 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk0202ab18 {
@@ -198,7 +181,7 @@ struct Unk0202ab18 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk0202b130 mUnk_3c;
+    /* 3c */ struct Unk0203068c mUnk_3c;
     /* 5c */ u8 pad_5c[0x20];
     /* 7c */ u8 mUnk_7c[0xc];
 };
@@ -210,14 +193,6 @@ struct Unk0202ac50D {
     /* 006 */ u16 mUnk_06;
     /* 008 */ struct Unk0202ab18 mUnk_08[8];
     /* 448 */ u8 pad_448[0x80];
-};
-
-struct Unk0209bd84 {
-    /* 0 */ u8 pad_00[0x10];
-};
-
-struct Unk0209bd94 {
-    /* 0 */ u8 pad_00[0x10];
 };
 
 class CEnvEffectStorm : public CEnvEffectBase {
@@ -235,7 +210,7 @@ public:
     void func_0202ab78(struct Unk0202ab18 *a1);
     void func_0202ab18(struct Unk0202ab18 *a1);
     void func_0202b048();
-    void func_0202b130(s32 a1, struct Unk0202b130 *a2, s32 a3);
+    void func_0202b130(s32 a1, struct Unk0203068c *a2, s32 a3);
     void func_0202b204(s32 a1, u8 *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];

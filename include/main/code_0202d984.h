@@ -11,24 +11,9 @@ class CEnvEffectStormSmoke;
 struct Unk0202da6cB;
 struct Unk0202dbbc;
 struct Unk0202e22cY;
-struct Unk0202e3fc;
 struct Unk0209bfb0;
 
 struct Unk0202ed8c;
-struct Unk0202e3fc {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ struct UnkS32x4 *mUnk_04;
-    /* 08 */ struct Unk0209bfb0 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 struct Unk0202ed8c {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -58,7 +43,7 @@ struct Unk0202da6cB {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk0202e3fc mUnk_40;
+    /* 40 */ struct Unk0203068c mUnk_40;
     /* 60 */ u8 pad_60[0x20];
     /* 80 */ struct Unk0202ed8c mUnk_80;
 };
@@ -101,7 +86,7 @@ public:
     virtual void func_v19();
     virtual void func_v20();
     void func_0202dae4(struct Unk0202da6cB *a1);
-    void func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3);
+    void func_0202e3fc(s32 a1, struct Unk0203068c *a2, s32 a3);
     void func_0202e69c(s32 a1, struct Unk0202ed8c *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
