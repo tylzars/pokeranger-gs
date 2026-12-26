@@ -12,10 +12,10 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/code_02297538.h"
 #include "ov004/code_02298698.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0227dfc8.h"
 #include "types.h"
 #include "ov004/code_02296694.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/sound_data.h"
 #include "ov004/code_022959c0.h"
 #include "ov004/code_0228ef48.h"
@@ -34,7 +34,7 @@
 #include "ov004/code_0228e09c.h"
 #include "ov004/code_02297ef4_ov004.h"
 #include "ov004/record_saved.h"
-#include "ov004/sub_screen_message.h"
+#include "ov004/code_0227da14.h"
 #include "code_02074f54.h"
 #include "code_02079d64.h"
 #include "code_0208e2dc.h"
@@ -43,8 +43,7 @@
 #include "ov004/task_input.h"
 #include "code_022746e0.h"
 #include "code_0227467c.h"
-#include "ov004/code_022924f4.h"
-#include "ov004/code_0229254c.h"
+#include "ov004/code_022921c8.h"
 
 const s8 data_ov004_022afb8c[8] = {-1, 0x23, 0x27, -1, 0x23, 0x2f, -1, 0};
 

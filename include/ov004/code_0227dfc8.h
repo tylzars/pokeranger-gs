@@ -1,5 +1,15 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_0227e040(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #include "ov004/code_0227e120.h"
 
 #ifdef __cplusplus

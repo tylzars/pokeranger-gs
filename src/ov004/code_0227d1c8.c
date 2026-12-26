@@ -12,7 +12,7 @@
 #include "ov004/code_02295e38.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "code_020724c8.h"
 
 struct Unkov004_022f1944B *data_ov004_022f1944;

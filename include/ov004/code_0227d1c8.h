@@ -90,7 +90,7 @@ void func_ov004_0227d6bc(TaskEntry *a0, void *a1);
 void func_ov004_0227d848(TaskEntry *a0, void *a1);
 void func_ov004_0227d8ac(TaskEntry *a0, void *a1);
 void func_ov004_0227d924(TaskEntry *a0, void *a1);
-u8 *func_ov004_0227da14(void);
+void func_ov004_0227da14(void);
 s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus

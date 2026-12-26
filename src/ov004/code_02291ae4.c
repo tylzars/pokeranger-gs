@@ -19,18 +19,15 @@
 #include "ov004/messages.h"
 #include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227db34.h"
-#include "ov004/code_022925c8.h"
-#include "ov004/code_02292864.h"
+#include "ov004/code_022921c8.h"
 #include "ov004/code_02295e38.h"
 #include "ov004/code_022963c4.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/message_box.h"
 #include "code_020744a4.h"
 #include "code_020788a0.h"
 #include "code_02085554.h"
 #include "code_0208e2f0.h"
-#include "ov004/code_022924f4.h"
 
 const struct Unk02291ae4B data_ov004_022afdec = {
     {0, 0x3fff0400, 0xffff0000, 0xffffffff, 0x200002, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0}};

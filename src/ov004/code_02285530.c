@@ -8,16 +8,15 @@
 #include "ov004/code_022816a0.h"
 #include "ov004/code_022971ac.h"
 #include "ov004/code_02291ae4.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/code_02298698.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0227dfc8.h"
 #include "ov004/sound_data.h"
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
-#include "ov004/code_022924f4.h"
-#include "ov004/code_0229254c.h"
+#include "ov004/code_022921c8.h"
 
 s32 func_ov004_02285530(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0;

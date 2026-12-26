@@ -33,7 +33,6 @@
 #include "ov004/code_022969a4.h"
 #include "code_0226f19c.h"
 #include "ov004/code_02290e18.h"
-#include "ov004/code_02297854.h"
 #include "registers.h"
 
 struct Unkov004_022f19a4 {

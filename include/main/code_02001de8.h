@@ -4,7 +4,7 @@
 #include "types.h"
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
-#include "ov004/code_02297bc0.h"
+#include "ov004/code_0229768c.h"
 
 struct Unk02001f6c;
 struct Unk0200bb78;

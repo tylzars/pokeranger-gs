@@ -5,7 +5,7 @@
 #include "ov004/code_0227db34.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "registers.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0227dfc8.h"
 #include "ov004/code_0227d1c8.h"
 #include "ov004/code_022816a0.h"
 #include "ov004/code_022969a4.h"

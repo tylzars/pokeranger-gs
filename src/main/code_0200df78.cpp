@@ -25,7 +25,7 @@
 #include "main/code_020064ac.h"
 #include "main/code_020218b4.h"
 #include "os_reset.h"
-#include "ov004/code_02297bc0.h"
+#include "ov004/code_0229768c.h"
 #include "main/code_020023ac.h"
 #include "main/code_02028e3c.h"
 #include "code_02079d64.h"

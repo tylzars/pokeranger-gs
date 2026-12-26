@@ -5,15 +5,15 @@
 #include "ov004/code_022971ac.h"
 #include "code_020757a8.h"
 #include "ov004/code_02296694.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0227dfc8.h"
 #include "registers.h"
 #include "types.h"
 #include "ov004/code_022836f8.h"
 #include "ov004/code_02284088.h"
 #include "ov004/code_022969a4.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/sound_data.h"
-#include "ov004/sub_screen_message.h"
+#include "ov004/code_0227da14.h"
 #include "ov004/code_02284810.h"
 
 void func_ov004_022844c4(void) {

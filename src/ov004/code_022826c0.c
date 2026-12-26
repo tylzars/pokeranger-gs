@@ -7,8 +7,8 @@
 #include "ov004/selection_objects.h"
 #include "ov004/code_022816a0.h"
 #include "ov004/code_022959c0.h"
-#include "ov004/code_02297854.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0229768c.h"
+#include "ov004/code_0227dfc8.h"
 #include "ov004/code_02290fa8.h"
 #include "registers.h"
 #include "types.h"
@@ -20,7 +20,7 @@
 #include "ov004/code_0228f544.h"
 #include "ov004/code_02291ae4.h"
 #include "ov004/sound_data.h"
-#include "ov004/sub_screen_message.h"
+#include "ov004/code_0227da14.h"
 
 struct Unkov004_022f19dc data_ov004_022f19dc;
 

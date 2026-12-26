@@ -6,7 +6,7 @@
 #include "registers.h"
 #include "ov004/code_022816a0.h"
 #include "ov004/code_0227d1c8.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0227dfc8.h"
 #include "ov004/code_0227e120.h"
 #include "ov004/sound_data.h"
 #include "ov004/ap_store.h"

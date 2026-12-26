@@ -1,6 +1,6 @@
+#include "ov004/code_022836f8.h"
 #include "ov004/code_0227e120.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/code_022836f8.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
 #include "ov004/code_02296694.h"
@@ -8,11 +8,10 @@
 #include "ov004/code_0227db34.h"
 #include "ov004/selection_objects.h"
 #include "ov004/code_022816a0.h"
-#include "ov004/code_02283c48.h"
 #include "ov004/code_022959c0.h"
 #include "ov004/code_022963c4.h"
-#include "ov004/code_02297854.h"
-#include "ov004/hl_scr.h"
+#include "ov004/code_0229768c.h"
+#include "ov004/code_0227dfc8.h"
 #include "ov004/code_02290fa8.h"
 #include "ov004/sound_data.h"
 #include "wifi_settings_nvram_backup.h"
@@ -22,6 +21,14 @@
 #include "code_02079d64.h"
 #include "code_02274288.h"
 #include "code_02075988.h"
+#include "ov004/code_022826c0.h"
+#include "ov004/code_02282c38.h"
+#include "ov004/code_022844c4.h"
+#include "ov004/code_0228f544.h"
+#include "ov004/code_02297ef4_ov004.h"
+#include "ov004/code_02283e10.h"
+#include "ov004/code_0227da14.h"
+#include "code_020724c8.h"
 
 struct Unkov004_022f19e8 data_ov004_022f19e8;
 
@@ -181,3 +188,66 @@ void func_ov004_02283be4(void) {
 }
 
 const Rect data_ov004_022af96a[3] = {{0x6, 0x22, 0xea, 0x36}, {0x6, 0x4e, 0xea, 0x62}, {0x6, 0x7a, 0xea, 0x8e}};
+
+const Unkov004_022af91c data_ov004_022af91c = {{1, 2, 3}, {0xe0, 0x84}};
+
+void func_ov004_02283c48(void) {
+    s32 v1;
+
+    if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
+        return;
+    }
+    if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
+        return;
+    }
+    if (func_ov004_0227d510() == 0) {
+        return;
+    }
+    DeleteOamEntry(data_ov004_022f19e8.mUnk_08);
+    func_ov004_0227df88();
+    HideSubScreenMessage();
+    DeleteLoadedFile(data_ov004_022f19e8.mUnk_04);
+    ClearDispcntBits(1, 1);
+    ClearDispcntBits(0, 0x14);
+    if (data_ov004_022f19e8.mUnk_01 == 0) {
+        func_ov004_02281b6c(0, 0);
+        func_ov004_02281b5c(func_ov004_022826c0);
+        return;
+    }
+    v1 = data_ov004_022f19e8.mUnk_00;
+    switch (v1) {
+        default:
+            return;
+        case 0:
+            func_ov004_02281b6c(0, 1);
+            func_ov004_02281b5c(func_ov004_02283248);
+            return;
+        case 1:
+            func_ov004_02281b6c(0, 1);
+            func_ov004_02281b5c(func_ov004_02282c38);
+            return;
+        case 2:
+            func_ov004_02281b6c(0, 1);
+            func_ov004_02281b5c(func_ov004_022844c4);
+            return;
+    }
+}
+
+void func_ov004_02283d54(s32 a0) {
+    if (a0 == 1) {
+        data_ov004_022f19e8.mUnk_00 = FX_ModS32(data_ov004_022f19e8.mUnk_00 + 2, 3);
+    } else {
+        data_ov004_022f19e8.mUnk_00 = FX_ModS32(data_ov004_022f19e8.mUnk_00 + 1, 3);
+    }
+    StartSoundSeq(8);
+    func_ov004_0227de98(
+        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mX, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mRight,
+        data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mY, data_ov004_022af96a[data_ov004_022f19e8.mUnk_00].mBottom);
+}
+
+void func_ov004_02283de4(void) {
+    s32 v1;
+
+    v1 = data_ov004_022af91c.mUnk_00[data_ov004_022f19e8.mUnk_00];
+    func_ov004_0228f694(data_ov004_022f19e8.mUnk_04, v1, v1);
+}

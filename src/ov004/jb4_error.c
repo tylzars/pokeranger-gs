@@ -10,7 +10,7 @@
 #include "registers.h"
 #include "ov004/code_02296694.h"
 #include "ov004/code_022971ac.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/sound_data.h"
 #include "types.h"
 

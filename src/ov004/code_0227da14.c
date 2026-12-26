@@ -9,14 +9,14 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/code_022971ac.h"
 #include "ov004/code_02297538.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/code_02298698.h"
 #include "types.h"
 #include "code_020724c8.h"
+#include "ov004/code_0227da14.h"
 
-u8 *func_ov004_0227da14(void) {
+void func_ov004_0227da14(void) {
     gSubScreenMessageShown = 0;
-    return &gSubScreenMessageShown;
 }
 
 s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2) {
@@ -33,5 +33,17 @@ s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2) {
     func_ov004_0229701c(v1, 0x14, 0, 0xd8, 0x40, 2, func_ov004_0227dd8c(), v2);
     func_ov004_02297188((Unkov004_02296dfc *) v1);
     gSubScreenMessageShown = 1;
+    return 1;
+}
+
+u8 gSubScreenMessageShown;
+void func_ov004_02296e60(u32 index);
+
+BOOL HideSubScreenMessage(void) {
+    if (gSubScreenMessageShown == 0) {
+        return 0;
+    }
+    func_ov004_02296e60(1);
+    gSubScreenMessageShown = 0;
     return 1;
 }

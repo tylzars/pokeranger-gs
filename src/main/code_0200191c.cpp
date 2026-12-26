@@ -16,7 +16,7 @@
 #include "code_0207699c.h"
 #include "code_02073038.h"
 #include "os_interrupt.h"
-#include "ov004/code_02297bc0.h"
+#include "ov004/code_0229768c.h"
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"

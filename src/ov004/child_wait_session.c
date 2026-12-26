@@ -2,18 +2,19 @@
 #include "ov004/code_02281d94_ov004.h"
 #include "ov004/code_0228e09c.h"
 #include "code_02274360.h"
-#include "ov004/code_02292c80.h"
+#include "ov004/code_022921c8.h"
 #include "code_02078944.h"
 #include "ov004/code_0227d1c8.h"
 #include "code_0208b02c.h"
 #include "types.h"
-#include "ov004/wh_session.h"
+#include "ov004/code_022939c8.h"
 #include "code_02079d64.h"
 #include "code_02085554.h"
 #include "code_02087454.h"
 #include "code_020792f0.h"
 #include "code_02085794.h"
-#include "ov004/code_02292d70.h"
+#include "ov004/code_02292d30.h"
+#include "ov004/code_02292d30.h"
 
 ChildWaitSessionView *gChildWaitSessionView;
 

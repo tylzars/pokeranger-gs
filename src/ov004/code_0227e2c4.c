@@ -11,7 +11,7 @@
 #include "ov004/code_022971ac.h"
 #include "ov004/code_0227d1c8.h"
 #include "ov004/code_0227e2c4.h"
-#include "ov004/code_02297854.h"
+#include "ov004/code_0229768c.h"
 #include "ov004/sound_data.h"
 #include "code_020724c8.h"
 #include "ov004/task_input.h"
