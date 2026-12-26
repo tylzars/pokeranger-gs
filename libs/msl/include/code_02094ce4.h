@@ -3,12 +3,13 @@
 #include "types.h"
 #include "unwind_action_code_read.h"
 
-struct Unk02094d40W;
+struct CatchAction;
 
-struct Unk02094d40W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+// One catch clause read from the action table.
+struct CatchAction {
+    /* 0 */ s32 mTypeName;
+    /* 4 */ u32 mCodeOffset;
+    /* 8 */ s32 mRecordOffset;
 };
 
 #ifdef __cplusplus

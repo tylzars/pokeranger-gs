@@ -26,7 +26,7 @@ void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2) {
 void DispatchThrow(ThrowState *a0) {
     u8 *v1;
     UnwindInfo b16;
-    struct Unk02094d40W b4;
+    struct CatchAction b4;
     u32 b0;
 
     FindExceptionRecordForAddress(a0->mReturnAddress, (struct Unk020954ac *) &b16);
@@ -43,9 +43,9 @@ void DispatchThrow(ThrowState *a0) {
         }
     }
     v1 = FindMatchingCatch(a0, &b16, &b0);
-    b4.mUnk_00 = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
-    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mUnk_04), &b4.mUnk_08);
+    b4.mTypeName = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
+    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mCodeOffset), &b4.mRecordOffset);
     RunUnwindActions(a0, &b16, v1);
-    StoreCaughtException(a0, b4.mUnk_08, b0);
-    func_0209559c(a0, &b16, b16.mFunction + b4.mUnk_04);
+    StoreCaughtException(a0, b4.mRecordOffset, b0);
+    func_0209559c(a0, &b16, b16.mFunction + b4.mCodeOffset);
 }

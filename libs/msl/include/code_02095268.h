@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk02095268;
+struct ExceptionHandlers;
 
-struct Unk02095268 {
+struct ExceptionHandlers {
     /* 0 */ s32 (*mTerminateHandler)(...);
-    /* 4 */ s32 (*mUnk_04)(...);
+    /* 4 */ s32 (*mUnexpectedHandler)(...);
 };
 
 #ifdef __cplusplus

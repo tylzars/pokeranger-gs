@@ -4,26 +4,26 @@
 #include "unwind_action_code_read.h"
 
 struct ExceptionSpec;
-struct Unk02094a24;
-struct Unk02094a24Z;
+struct PackedTypeName;
+struct TypeMatch;
 
 struct ExceptionSpec {
     /* 0 */ u32 mTypeCount;
     /* 4 */ u32 mCodeOffset;
     /* 8 */ s32 mRecordOffset;
-    /* c */ struct Unk02094a24 *mTypes;
+    /* c */ struct PackedTypeName *mTypes;
 };
 
-struct Unk02094a24 {
+struct PackedTypeName {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
 };
 
-struct Unk02094a24Z {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u8 *mUnk_04;
+struct TypeMatch {
+    /* 0 */ u32 mOffset;
+    /* 4 */ u8 *mTypeName;
 };
 
 #ifdef __cplusplus

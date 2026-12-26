@@ -11,7 +11,7 @@ void CallTerminateHandlerWrapper(void) {
     CallTerminateHandler();
 }
 
-struct Unk02095268 data_020aa07c = {(s32(*)(...)) DefaultTerminateHandler, (s32(*)(...)) CallTerminateHandlerWrapper};
+struct ExceptionHandlers data_020aa07c = {(s32(*)(...)) DefaultTerminateHandler, (s32(*)(...)) CallTerminateHandlerWrapper};
 
 s32 CallTerminateHandler(void) {
     return data_020aa07c.mTerminateHandler();

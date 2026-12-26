@@ -53,13 +53,13 @@ struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1) {
 }
 
 s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1) {
-    struct Unk02094a24Z b0;
-    struct Unk02094a24 *v1;
+    struct TypeMatch b0;
+    struct PackedTypeName *v1;
 
     v1 = a1->mTypes;
     for (u32 i = 0; i < a1->mTypeCount; i++) {
-        b0.mUnk_04 = (u8 *) (v1->mUnk_00 | (v1->mUnk_01 << 8) | (v1->mUnk_02 << 0x10) | (v1->mUnk_03 << 0x18));
-        if (MatchEncodedTypeStrings(a0, b0.mUnk_04, &b0.mUnk_00)) {
+        b0.mTypeName = (u8 *) (v1->mUnk_00 | (v1->mUnk_01 << 8) | (v1->mUnk_02 << 0x10) | (v1->mUnk_03 << 0x18));
+        if (MatchEncodedTypeStrings(a0, b0.mTypeName, &b0.mOffset)) {
             return TRUE;
         }
         v1++;
@@ -82,7 +82,7 @@ void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionS
 
 u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
     u8 *v1;
-    struct Unk02094d40W b10;
+    struct CatchAction b10;
     struct ExceptionSpec b0;
     UnwindWalk v3;
     s32 v2;
@@ -93,14 +93,14 @@ u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
         switch (v2) {
             case 12:
                 v1 = v3.mInfo.mAction;
-                b10.mUnk_00 = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
-                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b10.mUnk_04), &b10.mUnk_08);
-                if (!MatchEncodedTypeStrings(a0->mTypeName, (const u8 *) b10.mUnk_00, a2)) {
+                b10.mTypeName = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
+                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b10.mCodeOffset), &b10.mRecordOffset);
+                if (!MatchEncodedTypeStrings(a0->mTypeName, (const u8 *) b10.mTypeName, a2)) {
                     continue;
                 }
                 break;
             case 15:
-                b0.mTypes = (struct Unk02094a24 *) ReadSignedVariableLengthValue(
+                b0.mTypes = (struct PackedTypeName *) ReadSignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(
                         ReadUnsignedVariableLengthValue(v3.mInfo.mAction + 1, &b0.mTypeCount), &b0.mCodeOffset),
                     &b0.mRecordOffset);
