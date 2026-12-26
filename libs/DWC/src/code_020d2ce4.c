@@ -19,11 +19,11 @@ void *func_020010ec(s32 a0, s32 a1);
 s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unkov027_020d37dcF *v3;
-    struct Unkov027_020d37dcF *v4;
-    struct Unkov027_020d37dcF *v5;
-    struct Unkov027_020d37dcF *v6;
-    struct Unkov027_020d37dcF *v7;
+    struct SessionCommWork *v3;
+    struct SessionCommWork *v4;
+    struct SessionCommWork *v5;
+    struct SessionCommWork *v6;
+    struct SessionCommWork *v7;
     s32 v8;
 
     v1 = 0;
@@ -77,4 +77,4 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     return 1;
 }
 
-struct Unkov027_020d4a3cB data_ov027_020eaca8;
+struct SessionCommGlobals data_ov027_020eaca8;

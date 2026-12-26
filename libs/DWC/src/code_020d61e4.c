@@ -45,7 +45,7 @@ s32 func_ov027_020d6228(u16 a0) {
 }
 
 s32 func_ov027_020d6318(void) {
-    data_ov027_020eacb4.mWork = func_020010ec(sizeof(struct Unkov027_020d63ec), 0x20);
+    data_ov027_020eacb4.mWork = func_020010ec(sizeof(struct WirelessHelperWork), 0x20);
     data_ov027_020eacb4.mWork->mReceiveBufferSize = 0;
     data_ov027_020eacb4.mWork->mSendBufferSize = 0;
     data_ov027_020eacb4.mWork->mReceiveFunc = 0;

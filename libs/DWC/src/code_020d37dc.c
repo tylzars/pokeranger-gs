@@ -12,10 +12,10 @@ s32 func_ov027_020d5f50(void);
 u32 func_ov027_020d14e8(u16 a0);
 s32 func_ov027_020d5344(u16 a0);
 s32 func_ov027_020d2cac(void);
-s32 func_ov027_020d2844(struct Unkov027_020d2510D *a0);
-void func_ov027_020d26dc(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2, s32 a3);
-void func_ov027_020d2878(struct Unkov027_020d2510D *a0);
-s32 func_ov027_020d275c(struct Unkov027_020d2510D *a0, void *a1, s32 a2);
+s32 func_ov027_020d2844(struct RingBuffer *a0);
+void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3);
+void func_ov027_020d2878(struct RingBuffer *a0);
+s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
 void func_ov027_020d2014(void);
 void func_ov027_020d4ef4(void);
 s32 func_ov027_020d3660(void);
@@ -29,7 +29,7 @@ s32 func_ov027_020d1e48(void);
 void func_02001124(void *a0);
 void func_ov027_020d5524(void);
 s32 func_ov027_020d18cc(void);
-void func_ov027_020d269c(struct Unkov027_020d2510B *a0);
+void func_ov027_020d269c(struct SendQueue *a0);
 void func_ov027_020d11a0(void);
 
 s32 func_ov027_020d37dc(void) {
@@ -144,8 +144,8 @@ s32 func_ov027_020d39d8(void) {
 }
 
 void func_ov027_020d3ae0(void) {
-    struct Unkov027_020d37dcF *v1;
-    struct Unkov027_020d37dcF *v2;
+    struct SessionCommWork *v1;
+    struct SessionCommWork *v2;
 
     if (data_ov027_020eaca8.mWork->mFirstSend != 0) {
         if (func_ov027_020d2cac() >= 0x13) {
@@ -188,7 +188,7 @@ s32 func_ov027_020d3c00(s32 a0) {
     s32 v3;
     s32 v4;
     s32 v1;
-    struct Unkov027_020d37dcF *v6;
+    struct SessionCommWork *v6;
 
     v1 = 0;
     v2 = func_ov027_020d5344(func_ov027_020d2cac());
@@ -286,9 +286,8 @@ void func_ov027_020d3f28(void) {
     }
     if (func_ov027_020d37dc() == 0) {
         func_ov027_020d4980(
-            (struct Unkov027_020d4980 *) data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex]);
-        func_ov027_020d4980((struct Unkov027_020d4980 *) (struct Unkov027_020d37dc *)
-                                data_ov027_020eaca8.mWork->mUnk_154[1 - data_ov027_020eaca8.mWork->mParentSendBufIndex]);
+            (struct ParentPacket *) data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex]);
+        func_ov027_020d4980((struct ParentPacket *) data_ov027_020eaca8.mWork->mUnk_154[1 - data_ov027_020eaca8.mWork->mParentSendBufIndex]);
     }
     data_ov027_020ea9e0.mParentSendState = 0;
     func_ov027_020d3cf4();
@@ -298,8 +297,8 @@ void func_ov027_020d4070(s32 a0, u8 *a1, s32 a2) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov027_020d37dcF *v3;
-    struct Unkov027_020d37dcF *v12;
+    struct SessionCommWork *v3;
+    struct SessionCommWork *v12;
 
     data_ov027_020eaca8.mWork->mUnansweredSendCount--;
     if (a1 == 0) {
@@ -412,9 +411,9 @@ void func_ov027_020d441c(s32 a0) {
 
 void func_ov027_020d443c(void) {
     s32 v3;
-    struct Unkov027_020d37dcF *v6;
-    struct Unkov027_020d37dcF *v7;
-    struct Unkov027_020d37dcF *v8;
+    struct SessionCommWork *v6;
+    struct SessionCommWork *v7;
+    struct SessionCommWork *v8;
 
     if (data_ov027_020eaca8.mWork == 0) {
         return;
@@ -498,7 +497,7 @@ s32 func_ov027_020d4650(u8 *a0, s32 a1) {
 }
 
 s32 func_ov027_020d4738(u8 *a0) {
-    struct Unkov027_020d37dcF *v1;
+    struct SessionCommWork *v1;
     s32 v2;
     s32 v3;
 

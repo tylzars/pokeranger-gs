@@ -14,7 +14,7 @@ struct Unkov027_020d2ce8Y;
 struct Unkov027_020d2ce8Z;
 struct Unkov027_020d325c;
 struct Unkov027_020d325cB;
-struct Unkov027_020d4d18;
+struct RecvCommand;
 
 struct Unkov027_020d2ce8Y {
     /* 000 */ s32 pad_00[277];
@@ -68,7 +68,7 @@ struct Unkov027_020d325c {
     /* 548 */ struct Unkov027_020d215c mUnk_548;
     /* 568 */ struct Unkov027_020d215c mUnk_568;
     /* 588 */ struct Unkov027_020d325cB mUnk_588[8];
-    /* 5e8 */ struct Unkov027_020d4d18 mUnk_5e8;
+    /* 5e8 */ struct RecvCommand mUnk_5e8;
     /* 5f4 */ u8 mUnk_5f4[0x18];
     /* 60c */ u16 mUnk_60c[8];
     /* 61c */ u8 mUnk_61c[8];

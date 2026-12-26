@@ -5,9 +5,10 @@
 #include "code_02085794.h"
 #include "code_020858dc.h"
 
-struct Unkov027_020d63ec;
+struct WirelessHelperWork;
 
-struct Unkov027_020d63ec {
+// The work block of the wireless connection helper.
+struct WirelessHelperWork {
     /* 0000 */ u8 mWmBuffer[0xf00];
     /* 0f00 */ u8 pad_f00[0x20];
     /* 0f20 */ ParentParameter mParentParam;
@@ -41,8 +42,8 @@ struct Unkov027_020d63ec {
 };
 
 struct Unkov027_020eacb4 {
-    /* 0 */ struct Unkov027_020d63ec *mWork;
-    /* 4 */ s32 mUnk_4;
+    /* 0 */ struct WirelessHelperWork *mWork;
+    /* 4 */ s32 mUnk_04;
 };
 
 #ifdef __cplusplus

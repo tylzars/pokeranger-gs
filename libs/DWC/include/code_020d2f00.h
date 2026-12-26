@@ -5,15 +5,16 @@
 #include "code_020d2664.h"
 #include "code_020d2934.h"
 
-struct Unkov027_020d37dcF;
+struct SessionCommWork;
 
-struct Unkov027_020d4d18;
+struct RecvCommand;
 
-struct Unkov027_020d37dcC;
+struct SendStates;
 
-struct Unkov027_020d4a3cB;
+struct SessionCommGlobals;
 
-struct Unkov027_020d4d18 {
+// A command that is being received.
+struct RecvCommand {
     /* 0 */ s32 mReceivedSize;
     /* 4 */ u8 *mBuf;
     /* 8 */ u16 mSize;
@@ -21,7 +22,8 @@ struct Unkov027_020d4d18 {
     /* b */ u8 pad_0b[0x1];
 };
 
-struct Unkov027_020d37dcF {
+// The work block of the commands that the units of a session exchange.
+struct SessionCommWork {
     /* 000 */ u8 mSendBuf[2][38];
     /* 04c */ u8 mSendRingData[0x108];
     /* 154 */ u8 mUnk_154[2][192];
@@ -30,15 +32,15 @@ struct Unkov027_020d37dcF {
     /* 458 */ u8 *mRecvRingData;
     /* 45c */ u8 *mParentRecvRingData;
     /* 460 */ u8 *mCommandBuf;
-    /* 464 */ struct Unkov027_020d2510D mSendRing;
-    /* 470 */ struct Unkov027_020d2510D mParentRecvRing;
-    /* 47c */ struct Unkov027_020d2510D mRelayRing[8];
-    /* 4dc */ struct Unkov027_020d2510D mParentSendRing;
-    /* 4e8 */ struct Unkov027_020d2510D mRecvRing[8];
-    /* 548 */ struct Unkov027_020d2510B mSendQueue;
-    /* 568 */ struct Unkov027_020d2510B mParentSendQueue;
-    /* 588 */ struct Unkov027_020d4d18 mRecvCommand[8];
-    /* 5e8 */ struct Unkov027_020d4d18 mParentRecvCommand;
+    /* 464 */ struct RingBuffer mSendRing;
+    /* 470 */ struct RingBuffer mParentRecvRing;
+    /* 47c */ struct RingBuffer mRelayRing[8];
+    /* 4dc */ struct RingBuffer mParentSendRing;
+    /* 4e8 */ struct RingBuffer mRecvRing[8];
+    /* 548 */ struct SendQueue mSendQueue;
+    /* 568 */ struct SendQueue mParentSendQueue;
+    /* 588 */ struct RecvCommand mRecvCommand[8];
+    /* 5e8 */ struct RecvCommand mParentRecvCommand;
     /* 5f4 */ MATHRandContext32 mRand;
     /* 60c */ u16 mUnk_60c[8];
     /* 61c */ u8 mUnk_61c[8];
@@ -76,15 +78,15 @@ struct Unkov027_020d37dcF {
     /* 687 */ u8 mUnk_687;
 };
 
-struct Unkov027_020d37dcC {
+struct SendStates {
     /* 0 */ volatile u8 mSendState;
     /* 1 */ volatile u8 mParentSendState;
 };
 
-struct Unkov027_020d4a3cB {
+struct SessionCommGlobals {
     /* 0 */ u8 mUpdated;
     /* 1 */ u8 pad_01[0x3];
-    /* 4 */ struct Unkov027_020d37dcF *mWork;
+    /* 4 */ struct SessionCommWork *mWork;
 };
 
 #ifdef __cplusplus
@@ -106,7 +108,7 @@ void func_ov027_020d3794(s32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
+extern struct SessionCommGlobals data_ov027_020eaca8;
 #ifdef __cplusplus
 }
 #endif
@@ -114,7 +116,7 @@ extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unkov027_020d37dcC data_ov027_020ea9e0;
+extern struct SendStates data_ov027_020ea9e0;
 #ifdef __cplusplus
 }
 #endif

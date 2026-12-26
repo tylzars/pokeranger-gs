@@ -77,7 +77,7 @@ s32 func_ov027_020d67d8(void) {
 }
 
 s32 func_ov027_020d67fc(void) {
-    struct Unkov027_020d63ec *v1;
+    struct WirelessHelperWork *v1;
 
     v1 = data_ov027_020eacb4.mWork;
     if (v1 != 0) {

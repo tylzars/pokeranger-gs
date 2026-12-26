@@ -7,10 +7,10 @@ s32 func_ov027_020d5498(void) {
     return 0x20;
 }
 
-struct Unkov027_020d56fcB *func_020010ec();
+struct AidSyncWork *func_020010ec();
 
 void func_ov027_020d54a0(s32 a0) {
-    struct Unkov027_020d56fcB *v1;
+    struct AidSyncWork *v1;
     s32 v2;
 
     if (!data_ov027_020eacb0) {
@@ -28,4 +28,4 @@ void func_ov027_020d54a0(s32 a0) {
     data_ov027_020eacb0->mSyncPending = 0;
 }
 
-struct Unkov027_020d56fcB *data_ov027_020eacb0;
+struct AidSyncWork *data_ov027_020eacb0;

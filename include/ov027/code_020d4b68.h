@@ -9,7 +9,7 @@
 
 struct Unkov027_020d22c0B;
 struct Unkov027_020d3cf4;
-struct Unkov027_020d4d18;
+struct RecvCommand;
 struct Unkov027_020d54a0Z;
 struct Unkov027_020eac90;
 struct Unkov027_020eacb0;

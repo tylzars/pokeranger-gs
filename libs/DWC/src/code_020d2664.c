@@ -4,7 +4,7 @@
 void func_ov027_020d5480(void);
 void func_02001124(void *a0);
 
-void func_ov027_020d2664(struct Unkov027_020d2510B *a0) {
+void func_ov027_020d2664(struct SendQueue *a0) {
     MI_CpuFill8(a0->mItems, 0, a0->mItemCount << 4);
     a0->mHead = 0;
     a0->mTail = 0;
@@ -13,14 +13,14 @@ void func_ov027_020d2664(struct Unkov027_020d2510B *a0) {
     a0->mUnfinishedItem = 0;
 }
 
-void func_ov027_020d269c(struct Unkov027_020d2510B *a0) {
+void func_ov027_020d269c(struct SendQueue *a0) {
     if (a0->mItems != 0) {
         func_02001124(a0->mItems);
         a0->mItems = 0;
     }
 }
 
-void func_ov027_020d26c0(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2) {
+void func_ov027_020d26c0(struct RingBuffer *a0, u8 *a1, s32 a2) {
     a0->mData = a1;
     a0->mSize = a2;
     a0->mReadPos = 0;
@@ -28,7 +28,7 @@ void func_ov027_020d26c0(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2) {
     a0->mWritePos = 0;
 }
 
-void func_ov027_020d26dc(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2, s32 a3) {
+void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 i;
 
@@ -43,7 +43,7 @@ void func_ov027_020d26dc(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2, s32 a3) 
     a0->mWritePos = func_ov027_020d285c(a0, v1);
 }
 
-s32 func_ov027_020d275c(struct Unkov027_020d2510D *a0, void *a1, s32 a2) {
+s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2) {
     s32 v1;
 
     v1 = func_ov027_020d27a0(a0, a1, a2);
@@ -51,14 +51,14 @@ s32 func_ov027_020d275c(struct Unkov027_020d2510D *a0, void *a1, s32 a2) {
     return v1;
 }
 
-s32 func_ov027_020d2788(struct Unkov027_020d2510D *a0) {
+s32 func_ov027_020d2788(struct RingBuffer *a0) {
     u8 v1;
 
     func_ov027_020d275c(a0, &v1, 1);
     return v1;
 }
 
-s32 func_ov027_020d27a0(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2) {
+s32 func_ov027_020d27a0(struct RingBuffer *a0, u8 *a1, s32 a2) {
     s32 v1;
     s32 i;
 
@@ -71,7 +71,7 @@ s32 func_ov027_020d27a0(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2) {
     return i;
 }
 
-s32 func_ov027_020d2818(struct Unkov027_020d2510D *a0) {
+s32 func_ov027_020d2818(struct RingBuffer *a0) {
     s32 v1 = a0->mReadPos;
 
     if (v1 > a0->mReadEnd) {
@@ -80,14 +80,14 @@ s32 func_ov027_020d2818(struct Unkov027_020d2510D *a0) {
     return a0->mReadEnd - v1;
 }
 
-s32 func_ov027_020d2844(struct Unkov027_020d2510D *a0) {
+s32 func_ov027_020d2844(struct RingBuffer *a0) {
     return a0->mSize - func_ov027_020d2818(a0);
 }
 
-s32 func_ov027_020d285c(struct Unkov027_020d2510D *a0, s32 a1) {
+s32 func_ov027_020d285c(struct RingBuffer *a0, s32 a1) {
     return a1 % a0->mSize;
 }
 
-void func_ov027_020d2878(struct Unkov027_020d2510D *a0) {
+void func_ov027_020d2878(struct RingBuffer *a0) {
     a0->mReadEnd = a0->mWritePos;
 }

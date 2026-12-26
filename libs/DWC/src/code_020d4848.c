@@ -10,22 +10,13 @@
 
 u32 func_ov027_020d14e8(u16 a0);
 
-struct Unkov027_020d4980 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05[0xbb];
-};
-
 #pragma push
 #pragma opt_propagation off
 s32 func_ov027_020d4848(u8 *a0) {
-    struct Unkov027_020d2510C v1;
+    struct PacketCursor v1;
     s32 v2;
-    struct Unkov027_020d2510B *v3;
-    struct Unkov027_020d4a3cB *work;
+    struct SendQueue *v3;
+    struct SessionCommGlobals *work;
 
     v2 = func_ov027_020d5344(func_ov027_020d2cac());
     func_ov027_020d14e8(func_ov027_020d2cac());
@@ -62,29 +53,29 @@ s32 func_ov027_020d4848(u8 *a0) {
 
 #pragma push
 #pragma opt_propagation off
-void func_ov027_020d4980(struct Unkov027_020d4980 *a0) {
-    struct Unkov027_020d2510C v1;
+void func_ov027_020d4980(struct ParentPacket *a0) {
+    struct PacketCursor v1;
     s32 v2;
-    struct Unkov027_020d2510B *v3;
+    struct SendQueue *v3;
 
-    a0->mUnk_00 = 0xb;
+    a0->mKind = 0xb;
     if (data_ov027_020eaca8.mWork->mParentSendSplit == 0) {
-        a0->mUnk_01 = 0;
+        a0->mIsSplit = 0;
     } else {
-        a0->mUnk_01 = 1;
+        a0->mIsSplit = 1;
     }
     v2 = func_ov027_020d5eec();
-    a0->mUnk_02 = v2 >> 8;
-    a0->mUnk_03 = v2;
+    a0->mAidBitmapHigh = v2 >> 8;
+    a0->mAidBitmapLow = v2;
     v3 = &data_ov027_020eaca8.mWork->mParentSendQueue;
     v1.mRemaining = 0xbb;
-    v1.mCursor = a0->mUnk_05;
+    v1.mCursor = a0->mData;
     if (func_ov027_020d2544(v3, &v1, 0) != 0) {
         data_ov027_020eaca8.mWork->mParentSendSplit = 0;
-        a0->mUnk_04 = 0xbb - v1.mRemaining;
+        a0->mSize = 0xbb - v1.mRemaining;
     } else {
         data_ov027_020eaca8.mWork->mParentSendSplit = 1;
-        a0->mUnk_04 = 0xbb;
+        a0->mSize = 0xbb;
     }
 }
 #pragma pop

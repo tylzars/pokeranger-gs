@@ -6,7 +6,7 @@ s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d5758(s32 a0);
 
 s32 func_ov027_020d5a2c(void) {
-    struct Unkov027_020d63ec *v1;
+    struct WirelessHelperWork *v1;
     s32 v2;
 
     if ((u32) (data_ov027_020eacb4.mWork->mSysState - 4) <= 2) {

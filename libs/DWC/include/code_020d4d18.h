@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-void func_ov027_020d4d18(s32 a0, s32 a1, s32 a2, void *a3, struct Unkov027_020d4d18 *a4);
-void func_ov027_020d4d48(struct Unkov027_020d2510D *a0, s32 a1, void *a2, s32 a3, struct Unkov027_020d4d18 *a4);
+void func_ov027_020d4d18(s32 a0, s32 a1, s32 a2, void *a3, struct RecvCommand *a4);
+void func_ov027_020d4d48(struct RingBuffer *a0, s32 a1, void *a2, s32 a3, struct RecvCommand *a4);
 void func_ov027_020d4ef4(void);
 void func_ov027_020d4f64(void);
 s32 func_ov027_020d503c(s32 a0);

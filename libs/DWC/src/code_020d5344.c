@@ -18,7 +18,7 @@ s32 func_ov027_020d5344(u16 a0) {
 }
 
 s32 func_ov027_020d536c(void) {
-    struct Unkov027_020d37dcF *v1;
+    struct SessionCommWork *v1;
 
     v1 = data_ov027_020eaca8.mWork;
     return v1 ? v1->mAlone : 0;

@@ -6,11 +6,11 @@
 
 void func_ov027_020d56fc(s32 a0, s32 a1, u8 *a2) {
     data_ov027_020eacb0->mHasPlayerData[a0] = 1;
-    MI_CpuCopy8(a2, &data_ov027_020eacb0->mPlayerData[a0], sizeof(struct Unkov027_020d56fcC));
+    MI_CpuCopy8(a2, &data_ov027_020eacb0->mPlayerData[a0], sizeof(struct SyncPlayerData));
 }
 
 s32 func_ov027_020d5738(void) {
-    return sizeof(struct Unkov027_020d56fcC);
+    return sizeof(struct SyncPlayerData);
 }
 
 s32 func_ov027_020d5740(s32 a0) {
@@ -19,7 +19,7 @@ s32 func_ov027_020d5740(s32 a0) {
 }
 
 s32 func_ov027_020d5758(s32 a0) {
-    struct Unkov027_020d63ec *v1;
+    struct WirelessHelperWork *v1;
 
     v1 = data_ov027_020eacb4.mWork;
     if ((u32) (v1->mSysState - 9) > 1) {

@@ -4,16 +4,15 @@
 #include "code_020d2664.h"
 #include "code_020d2f00.h"
 
-struct Unkov027_020d37dc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05[0xbb];
+// The packet that the parent of a session sends to its children.
+struct ParentPacket {
+    /* 0 */ u8 mKind;
+    /* 1 */ u8 mIsSplit;
+    /* 2 */ u8 mAidBitmapHigh;
+    /* 3 */ u8 mAidBitmapLow;
+    /* 4 */ u8 mSize;
+    /* 5 */ u8 mData[0xbb];
 };
-
-struct Unkov027_020d37dc;
 
 #ifdef __cplusplus
 extern "C" {

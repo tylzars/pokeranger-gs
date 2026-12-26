@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-struct Unkov027_020d2510 *func_ov027_020d24e0(struct Unkov027_020d2510B *a0);
-void func_ov027_020d2510(struct Unkov027_020d2510B *a0);
-s32 func_ov027_020d2544(struct Unkov027_020d2510B *a0, struct Unkov027_020d2510C *a1, s32 a2);
+struct SendItem *func_ov027_020d24e0(struct SendQueue *a0);
+void func_ov027_020d2510(struct SendQueue *a0);
+s32 func_ov027_020d2544(struct SendQueue *a0, struct PacketCursor *a1, s32 a2);
 
 #ifdef __cplusplus
 }

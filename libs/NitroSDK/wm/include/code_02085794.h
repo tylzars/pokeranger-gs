@@ -109,6 +109,15 @@ struct WirelessMessage {
     /* 38 */ WMGameInfo mGameInfo;
 };
 
+// What the callback of a port send is given: the callback and the argument that the send was given.
+typedef struct WMPortSendCallback {
+    /* 00 */ u16 mCommand;
+    /* 02 */ u16 mResultCode;
+    /* 04 */ u8 mUnk_04[0x18];
+    /* 1c */ void *mCallback;
+    /* 20 */ void (*mArg)(s32 isSent, s32 errorCode);
+} WMPortSendCallback;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

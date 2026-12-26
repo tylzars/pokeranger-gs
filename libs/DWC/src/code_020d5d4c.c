@@ -10,16 +10,16 @@ s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d5758(s32 a0);
 s32 func_ov027_020d6068(s32 a0);
 s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {
-    struct Unkov027_020d63ec *v1;
+    struct WirelessHelperWork *v1;
 
     v1 = data_ov027_020eacb4.mWork;
     DC_FlushRange(v1->mSendBuffer, v1->mSendBufferSize);
     return WM_SetMPDataToPortEx((WirelessMessageCallback) func_ov027_020d5dcc, a3, a0, a1, 0xffff, a2, 2) == 2;
 }
 
-void func_ov027_020d5dcc(struct Unkov027_020d5d4c *a0) {
+void func_ov027_020d5dcc(struct WMPortSendCallback *a0) {
     s32 v1;
-    s32 (*v2)(...);
+    void (*v2)(s32 isSent, s32 errorCode);
     s32 v3;
 
     v1 = a0->mResultCode;
@@ -27,7 +27,7 @@ void func_ov027_020d5dcc(struct Unkov027_020d5d4c *a0) {
         func_ov027_020d5758(v1);
         return;
     }
-    v2 = a0->mUnk_20;
+    v2 = a0->mArg;
     if (v2 == 0) {
         return;
     }

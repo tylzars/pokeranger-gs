@@ -1,15 +1,15 @@
 #include "code_020d215c.h"
 #include "code_02079d64.h"
 
-s32 func_ov027_020d2844(struct Unkov027_020d2510D *a0);
-void func_ov027_020d26dc(struct Unkov027_020d2510D *a0, u8 *a1, s32 a2, s32 a3);
+s32 func_ov027_020d2844(struct RingBuffer *a0);
+void func_ov027_020d26dc(struct RingBuffer *a0, u8 *a1, s32 a2, s32 a3);
 s32 func_ov027_020d0ea0(s32 a0);
-void func_ov027_020d2878(struct Unkov027_020d2510D *a0);
-s32 func_ov027_020d275c(struct Unkov027_020d2510D *a0, void *a1, s32 a2);
+void func_ov027_020d2878(struct RingBuffer *a0);
+s32 func_ov027_020d275c(struct RingBuffer *a0, void *a1, s32 a2);
 
-struct Unkov027_020d2510 *func_ov027_020d2124(struct Unkov027_020d2510B *a0) {
+struct SendItem *func_ov027_020d2124(struct SendQueue *a0) {
     s32 i;
-    struct Unkov027_020d2510 *v1;
+    struct SendItem *v1;
 
     v1 = a0->mItems;
     for (i = 0; i < a0->mItemCount; i++, v1++) {
@@ -20,8 +20,8 @@ struct Unkov027_020d2510 *func_ov027_020d2124(struct Unkov027_020d2510B *a0) {
     return 0;
 }
 
-s32 func_ov027_020d215c(struct Unkov027_020d2510B *a0) {
-    struct Unkov027_020d2510 *v1;
+s32 func_ov027_020d215c(struct SendQueue *a0) {
+    struct SendItem *v1;
     s32 i;
 
     v1 = a0->mItems;
@@ -33,8 +33,8 @@ s32 func_ov027_020d215c(struct Unkov027_020d2510B *a0) {
     return 1;
 }
 
-s32 func_ov027_020d2198(struct Unkov027_020d2510 **a0) {
-    struct Unkov027_020d2510 *v1;
+s32 func_ov027_020d2198(struct SendItem **a0) {
+    struct SendItem *v1;
 
     if (a0[0] != 0) {
         v1 = a0[0]->mNext;
@@ -50,13 +50,13 @@ s32 func_ov027_020d2198(struct Unkov027_020d2510 **a0) {
     return 0;
 }
 
-s32 func_ov027_020d21d8(struct Unkov027_020d2510C *a0, u8 a1) {
+s32 func_ov027_020d21d8(struct PacketCursor *a0, u8 a1) {
     *a0->mCursor = a1;
     a0->mCursor++;
     return --a0->mRemaining == 0;
 }
 
-s32 func_ov027_020d2204(struct Unkov027_020d2510 *a0, struct Unkov027_020d2510C *a1) {
+s32 func_ov027_020d2204(struct SendItem *a0, struct PacketCursor *a1) {
     s32 v1;
 
     v1 = func_ov027_020d0ea0(a0->mCommand);
@@ -80,7 +80,7 @@ s32 func_ov027_020d2204(struct Unkov027_020d2510 *a0, struct Unkov027_020d2510C 
     return 0;
 }
 
-s32 func_ov027_020d22c0(struct Unkov027_020d2510 *a0, struct Unkov027_020d2510C *a1, struct Unkov027_020d2510D *a2,
+s32 func_ov027_020d22c0(struct SendItem *a0, struct PacketCursor *a1, struct RingBuffer *a2,
                         s32 a3) {
     s32 v1;
     s32 i;
@@ -118,8 +118,8 @@ s32 func_ov027_020d22c0(struct Unkov027_020d2510 *a0, struct Unkov027_020d2510C 
     }
 }
 
-s32 func_ov027_020d241c(struct Unkov027_020d2510B *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5) {
-    struct Unkov027_020d2510 *v1;
+s32 func_ov027_020d241c(struct SendQueue *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5) {
+    struct SendItem *v1;
     s32 v2;
 
     v1 = func_ov027_020d2124(a0);

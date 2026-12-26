@@ -1,11 +1,11 @@
 #include "code_020d2510.h"
 #include "code_02079d64.h"
 
-s32 func_ov027_020d22c0(struct Unkov027_020d2510 *a0, struct Unkov027_020d2510C *a1, struct Unkov027_020d2510D *a2,
+s32 func_ov027_020d22c0(struct SendItem *a0, struct PacketCursor *a1, struct RingBuffer *a2,
                         s32 a3);
-s32 func_ov027_020d2198(struct Unkov027_020d2510 **a0);
+s32 func_ov027_020d2198(struct SendItem **a0);
 
-struct Unkov027_020d2510 *func_ov027_020d24e0(struct Unkov027_020d2510B *a0) {
+struct SendItem *func_ov027_020d24e0(struct SendQueue *a0) {
     if (a0->mUnfinishedItem != 0) {
         return a0->mUnfinishedItem;
     }
@@ -18,7 +18,7 @@ struct Unkov027_020d2510 *func_ov027_020d24e0(struct Unkov027_020d2510B *a0) {
     return 0;
 }
 
-void func_ov027_020d2510(struct Unkov027_020d2510B *a0) {
+void func_ov027_020d2510(struct SendQueue *a0) {
     if (a0->mUnfinishedItem != 0) {
         a0->mUnfinishedItem = 0;
     } else if (func_ov027_020d2198(&a0->mHead) == 0) {
@@ -26,8 +26,8 @@ void func_ov027_020d2510(struct Unkov027_020d2510B *a0) {
     }
 }
 
-s32 func_ov027_020d2544(struct Unkov027_020d2510B *a0, struct Unkov027_020d2510C *a1, s32 a2) {
-    struct Unkov027_020d2510 *v1;
+s32 func_ov027_020d2544(struct SendQueue *a0, struct PacketCursor *a1, s32 a2) {
+    struct SendItem *v1;
     s32 v2;
     s32 i;
 
