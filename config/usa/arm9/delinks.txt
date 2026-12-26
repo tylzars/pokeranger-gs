@@ -892,11 +892,15 @@ src/main/code_0205f32c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0205f384.cpp:
-    .text       start:0x0205f384 end:0x0205f40c
+    .text       start:0x0205f384 end:0x0205f3fc
     .init       start:0x020964d4 end:0x0209651c
     .ctor       start:0x020a1c18 end:0x020a1c1c
     .data       start:0x020a88c0 end:0x020a8c80
     .bss        start:0x020bd410 end:0x020bd438
+
+// provisional: file name and boundaries
+src/main/code_0205f3fc.cpp:
+    .text       start:0x0205f3fc end:0x0205f40c
 
 // provisional: file name and boundaries
 src/main/code_0205f40c.cpp:

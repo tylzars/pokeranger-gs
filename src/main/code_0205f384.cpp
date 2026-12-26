@@ -65,9 +65,3 @@ UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
 struct UnkS32x4 *func_0205f3e4(u32 a0) {
     return a0 < 0x3c ? &data_020a88c0[a0] : 0;
 }
-
-s32 func_0205f3fc(s32 a0) {
-    static u8 table[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
-
-    return table[a0];
-}
