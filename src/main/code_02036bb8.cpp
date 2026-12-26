@@ -1496,7 +1496,7 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         }
         a1->mUnk_44 = (a1->mUnk_44 + 1) % 3;
         a1->mUnk_54 = a1->mUnk_50 + (u16) (s32) data_020c20bc_inline(a1->mUnk_52 - a1->mUnk_50) << 0xc;
-        func_0203068c((struct Unk020305c4B *) a2->mUnk_58, (u16) (s32) data_020c20bc_inline(0x20));
+        func_0203068c(&a2->mUnk_58, (u16) (s32) data_020c20bc_inline(0x20));
         func_02030dc8((struct Unk0209bdb8 *) &data_0209c1d4, (struct Unk02030ad0B *) a2->mUnk_98);
         a1->mUnk_3a = 0;
     }
