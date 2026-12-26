@@ -773,11 +773,10 @@ s32 CFaderSub::func_v2() {
 }
 
 s32 UnkStruct_020b61b0::func_02022664(s32 a1) {
-    struct Unk02022610 *a0 = (struct Unk02022610 *) this;
     if (a1 == 0) {
-        return a0->mUnk_08 > 0;
+        return mUnk_00.mUnk_08 > 0;
     }
-    return a0->mUnk_2c > 0;
+    return mUnk_24.mUnk_08 > 0;
 }
 
 void func_02022694(void) {

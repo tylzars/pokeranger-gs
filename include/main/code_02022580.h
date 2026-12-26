@@ -92,16 +92,6 @@ struct Unk02029a30 {
     /* 4 */ u8 pad_04[0x4];
 };
 
-struct Unk02022610 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x18];
-    /* 24 */ struct Unk01ff8050B *mUnk_24;
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk020228b8 {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ struct Unk02004304 *mUnk_04;
