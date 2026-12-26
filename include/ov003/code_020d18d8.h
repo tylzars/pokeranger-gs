@@ -10,9 +10,9 @@ struct Unk01ff8050B;
 struct Unkov003_0211e134;
 
 extern void (*data_020a9498[57])(void);
-extern u8 data_ov003_0211a89c[];
-extern u8 data_ov003_0211a8cc[];
-extern u8 data_ov003_0211a914[];
+extern struct UnkS32x3 data_ov003_0211a89c[];
+extern struct UnkS32x3 data_ov003_0211a8cc[];
+extern struct UnkS32x3 data_ov003_0211a914[];
 extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
 extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
 extern class CCaptureUpper data_ov003_0211e524;
