@@ -167,5 +167,3 @@ s32 func_ov003_020d52bc(struct Unkov003_020d52bc *a0) {
             return 1;
     }
 }
-
-UnkStruct_020d5304::UnkStruct_020d5304() {}

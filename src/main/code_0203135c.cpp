@@ -30,6 +30,7 @@
 
 #pragma explicit_zero_data on
 Unk020a38f4 data_020a38f4;
+
 #pragma explicit_zero_data reset
 
 const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
@@ -555,111 +556,3 @@ s32 CEnvEffectAvalanche::func_v2(s32 a1, struct UnkS32x2 *a2) {
 }
 
 CEnvEffectAvalanche::~CEnvEffectAvalanche() {}
-
-CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
-    mUnk_19c = 0;
-}
-
-void CEnvEffectGimickStorm::func_v27(s32 a1) {
-    mUnk_7c = a1;
-    func_v6();
-}
-
-void CEnvEffectGimickStorm::func_v6() {
-    s32 v1;
-
-    CEnvEffectBase::func_v6();
-    v1 = 0;
-    mUnk_7c = 0x37;
-    mUnk_78 = v1;
-    mUnk_fc = v1;
-    do {
-        mUnk_100[v1] = 0;
-        mUnk_110[v1] = 0;
-        v1++;
-    } while (v1 < 4);
-    mUnk_17c = 0xa;
-    mUnk_58 = 0xa;
-    mUnk_198 = (struct Unk02032b74 *) func_020010ec(mUnk_17c * 0x54, 4);
-    mUnk_19c = (struct Unk02032b74B *) func_020010ec(mUnk_17c * 0x24, 4);
-}
-
-void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
-    struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    struct Unk02030ad0 *v4;
-    struct Unk020292c4B *v5;
-    struct Unk02030ad0 *v6;
-
-    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    v1 = 0;
-    mUnk_fc = p1->mUnk_28;
-    while (v1 < 4) {
-        mUnk_100[v1] = p1->mUnk_2c[v1];
-        mUnk_110[v1] = p1->mUnk_3c[v1];
-        v1++;
-    }
-    v4 = p1->mUnk_10;
-    mUnk_f4 = v4;
-    mUnk_74 = v4->mUnk_06;
-    mUnk_f8 = p1->mUnk_14;
-    v5 = p1->mUnk_00;
-    if (v5) {
-        mUnk_a0 = v5;
-        mUnk_a4 = p1->mUnk_04;
-        mUnk_80 = 8 << mUnk_a0->mUnk_20;
-        mUnk_84 = 8 << mUnk_a0->mUnk_24;
-    } else {
-        mUnk_84 = 0x10;
-        mUnk_80 = 0x10;
-    }
-    v6 = p1->mUnk_10;
-    mUnk_a8.mUnk_00 = mUnk_a0;
-    mUnk_a8.mUnk_04 = mUnk_a4;
-    mUnk_a8.mUnk_14 = 0x10;
-    mUnk_a8.mUnk_08 = 0;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = v6->mUnk_0e;
-    mUnk_a8.mUnk_1c = 0;
-    mUnk_a8.mUnk_20 = 0x7fff;
-    func_02029298(&mUnk_a8);
-    mUnk_cc.mUnk_00 = 0;
-    mUnk_cc.mUnk_02 = 0;
-    mUnk_cc.mUnk_04 = 0x38;
-    mUnk_cc.mUnk_14 = 0;
-    mUnk_cc.mUnk_18 = 0;
-    mUnk_cc.mUnk_0a = v6->mUnk_09;
-    mUnk_cc.mUnk_08 = v6->mUnk_0a;
-    mUnk_cc.mUnk_0c = mUnk_90;
-    mUnk_cc.mUnk_0e = mUnk_94;
-    mUnk_cc.mUnk_10 = mUnk_80;
-    mUnk_cc.mUnk_12 = mUnk_84;
-    func_020293ec(&mUnk_cc, 0);
-    func_02032b74(0);
-    mUnk_180 = 1;
-    mUnk_184 = 1;
-    func_020305c4(mUnk_f8, &mUnk_120);
-    func_02030ad0(mUnk_f4, &mUnk_160, 1);
-    mUnk_ec = 0;
-    mUnk_f0 = 0;
-    mUnk_10 = 0;
-}
-
-void CEnvEffectGimickStorm::func_v9() {
-    void *v1;
-    void *v2;
-
-    CEnvEffectBase::func_v9();
-    v1 = mUnk_198;
-    if (v1 != 0) {
-        FreeObject(v1);
-        mUnk_198 = 0;
-    }
-    v2 = mUnk_19c;
-    if (v2 != 0) {
-        FreeObject(v2);
-        mUnk_19c = 0;
-    }
-    mUnk_70 = 0;
-}

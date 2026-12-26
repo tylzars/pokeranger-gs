@@ -232,20 +232,3 @@ void CFieldTargetLineHandle::func_ov002_020d3f64() {
 void IFieldTouchInputListener::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
 void IFieldTouchInputListener::func_v4(CFieldContext *a1, s32 a2, s32 a3) {}
-
-void CFieldContext::func_ov002_020d3f9c() {
-    data_ov002_021260e0 = this;
-}
-
-void func_ov002_020d3fac(void) {
-    CFieldContext *v1;
-
-    v1 = data_ov002_021260e0;
-    if (v1 == 0) {
-        return;
-    }
-    delete v1;
-    data_ov002_021260e0 = 0;
-}
-
-CFieldContext *data_ov002_021260e0;

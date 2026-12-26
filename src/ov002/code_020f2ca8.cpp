@@ -107,5 +107,3 @@ void CFieldTargetObjectFallFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a
 }
 
 CFieldTargetObjectFallFloor::~CFieldTargetObjectFallFloor() {}
-
-CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}

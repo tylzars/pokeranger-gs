@@ -670,35 +670,3 @@ void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov00
     v12->mUnk_1f20 = p2;
     func_ov002_020dabcc((s32(****)(...)) p1->mUnk_1df8, 0, this);
 }
-
-void CFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
-    if (a1->mUnk_1f14 != 1) {
-        return;
-    }
-    if ((mUnk_130 & 1) == 0) {
-        return;
-    }
-    if (((CFieldPokemon *) a2)->mUnk_85c == 0x6b && data_020bd32c.func_0205c3a4_inline()->mUnk_00_1 != 0) {
-        if (mUnk_134 < 0x1fa) {
-            mUnk_134 = 0x1fa;
-            ((CFieldPokemon *) (((CFieldPokemon *) a2)))->func_ov002_020fa110();
-        }
-    } else if (mUnk_144 == 0) {
-        mUnk_144 = 1;
-    }
-    data_ov002_021298b0.func_ov002_020ecc30(&((CFieldPokemon *) a2)->mUnk_824);
-}
-
-void CFieldPartnerPokemonState::func_v4(s32 a1, s32 a2) {
-    if (data_ov002_021298b0.mUnk_14 != (CFieldTouchable *) (a2 + 0x824)) {
-        return;
-    }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
-}
-
-void CFieldPartnerPokemonState::func_v5(s32 a1, s32 a2) {
-    if (data_ov002_021298b0.mUnk_14 != (CFieldTouchable *) (a2 + 0x824)) {
-        return;
-    }
-    data_ov002_021298b0.func_ov002_020ecc30(0);
-}

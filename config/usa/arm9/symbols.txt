@@ -4892,7 +4892,7 @@ data_0209c26a kind:data(byte[10]) addr:0x0209c26a
 data_0209c274 kind:data(byte[10]) addr:0x0209c274
 data_0209c27e kind:data(byte[10]) addr:0x0209c27e
 data_0209c288 kind:data(any) addr:0x0209c288 local
-@3480 kind:data(byte[6]) addr:0x0209c2d8 local
+@3580 kind:data(byte[6]) addr:0x0209c2d8 local
 data_0209c2de kind:data(byte[10]) addr:0x0209c2de
 data_0209c2e8 kind:data(byte[10]) addr:0x0209c2e8
 data_0209c2f4 kind:data(any) addr:0x0209c2f4
@@ -4909,7 +4909,7 @@ data_0209c424 kind:data(any) addr:0x0209c424
 data_0209c44c kind:data(any) addr:0x0209c44c
 data_0209c474 kind:data(any) addr:0x0209c474
 data_0209c49c kind:data(any) addr:0x0209c49c
-@3614 kind:data(any) addr:0x0209c4e4 local
+@5841 kind:data(any) addr:0x0209c4e4 local
 data_0209c50c kind:data(any) addr:0x0209c50c
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
@@ -5217,10 +5217,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 data_020a3020 kind:data(byte[9]) addr:0x020a3020
 data_020a302c kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$6912 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$6792 kind:data(byte[19]) addr:0x020a3038 local
 data_020a304c kind:data(any) addr:0x020a304c
 data_020a3090 kind:data(any) addr:0x020a3090
-@9777 kind:data(any) addr:0x020a3270 local
+@9550 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5686,9 +5686,9 @@ data_020a9250 kind:data(any) addr:0x020a9250
 _ZTS19CMultiPlayMenuScene kind:data(any) addr:0x020a9260
 _ZTV19CMultiPlayMenuScene kind:data(any) addr:0x020a9278
 data_020a92f0 kind:data(any) addr:0x020a92f0
-@5623 kind:data(any) addr:0x020a9304 local
-@5624 kind:data(byte[18]) addr:0x020a9308 local
-@5625 kind:data(byte[7]) addr:0x020a931c local
+@5284 kind:data(any) addr:0x020a9304 local
+@5285 kind:data(byte[18]) addr:0x020a9308 local
+@5286 kind:data(byte[7]) addr:0x020a931c local
 _ZTI15CTutorialManage kind:data(any) addr:0x020a9324 weak
 _ZTS15CTutorialManage kind:data(byte[18]) addr:0x020a9330 weak
 _ZTV15CTutorialManage kind:data(any) addr:0x020a9344
@@ -5704,14 +5704,14 @@ data_020a9498 kind:data(any) addr:0x020a9498
 gPrintSettings kind:data(any) addr:0x020a957c
 @3622 kind:data(byte[2]) addr:0x020a9584 local
 gScriptNameChars kind:data(any) addr:0x020a9588
-@4847 kind:data(byte[25]) addr:0x020a95b0 local
-@4848 kind:data(byte[31]) addr:0x020a95cc local
-@4869 kind:data(byte[25]) addr:0x020a95ec local
-@5134 kind:data(byte[27]) addr:0x020a9608 local
-@5135 kind:data(byte[42]) addr:0x020a9624 local
-@5193 kind:data(byte[34]) addr:0x020a9650 local
-@5203 kind:data(byte[23]) addr:0x020a9674 local
-@5204 kind:data(byte[33]) addr:0x020a968c local
+@4334 kind:data(byte[25]) addr:0x020a95b0 local
+@4335 kind:data(byte[31]) addr:0x020a95cc local
+@5239 kind:data(byte[25]) addr:0x020a95ec local
+@5504 kind:data(byte[27]) addr:0x020a9608 local
+@5505 kind:data(byte[42]) addr:0x020a9624 local
+@5563 kind:data(byte[34]) addr:0x020a9650 local
+@5573 kind:data(byte[23]) addr:0x020a9674 local
+@5574 kind:data(byte[33]) addr:0x020a968c local
 gSyscallPage0 kind:data(any) addr:0x020a96b0
 data_020a97f0 kind:data(byte[3]) addr:0x020a97f0
 data_020a97f4 kind:data(byte[5]) addr:0x020a97f4
@@ -5866,14 +5866,14 @@ data_020b4da4 kind:bss(size=0x13b4) addr:0x020b4da4
 data_020b6158 kind:bss(size=0x8) addr:0x020b6158
 data_020b6160 kind:bss addr:0x020b6160
 @5134 kind:bss(size=0xc) addr:0x020b6164 local
-@4560 kind:bss addr:0x020b6170 local
+@4510 kind:bss addr:0x020b6170 local
 data_020b617c kind:bss(size=0x28) addr:0x020b617c
 @3568 kind:bss addr:0x020b61a4 local
 data_020b61b0 kind:bss(size=0x4c) addr:0x020b61b0
 @3333 kind:bss addr:0x020b61fc local
 data_020b6208 kind:bss(size=0x24c) addr:0x020b6208
 data_020b6454 kind:bss addr:0x020b6454
-@5520 kind:bss addr:0x020b645c local
+@5400 kind:bss addr:0x020b645c local
 data_020b6468 kind:bss(size=0x8a4) addr:0x020b6468
 data_020b6d0c kind:bss(size=0x4) addr:0x020b6d0c
 data_020b6d10 kind:bss(size=0x4) addr:0x020b6d10
@@ -5991,7 +5991,7 @@ data_020bd504 kind:bss(size=0x4) addr:0x020bd504
 data_020bd508 kind:bss(size=0x10) addr:0x020bd508
 data_020bd518 kind:bss(size=0x4) addr:0x020bd518
 data_020bd51c kind:bss(size=0x2) addr:0x020bd51c
-@5280 kind:bss addr:0x020bd520 local
+@5125 kind:bss addr:0x020bd520 local
 data_020bd52c kind:bss(size=0x4008) addr:0x020bd52c
 data_020c1534 kind:bss addr:0x020c1534
 @6798 kind:bss addr:0x020c159c local

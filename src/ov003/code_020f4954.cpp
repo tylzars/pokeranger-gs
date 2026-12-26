@@ -365,16 +365,3 @@ struct Unkov003_020f508cZ {
     /* 02 */ u8 pad_02[0x8];
     /* 0a */ u16 mUnk_0a;
 };
-
-void CCapturePokemon::func_ov003_020f508c(s32 a1) {
-    class CCaptureCommandManage *v1;
-    s32 v2;
-    struct Unkov003_020f508cZ sp0;
-
-    v1 = data_ov003_0211e234;
-    v2 = mUnk_08;
-    sp0.mUnk_0a = a1;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 4;
-    v1->func_v2(&sp0, 1);
-}

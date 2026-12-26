@@ -193,7 +193,8 @@ Unkov003_0210baec::~Unkov003_0210baec() {}
 
 extern const u8 data_ov003_02119798[];
 
-typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
+typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 }
+ Unkov003_0210bb3cE;
 
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
@@ -339,69 +340,3 @@ inline CCsv2BinData::~CCsv2BinData() {}
 Unkov003_0210bec8::~Unkov003_0210bec8() {}
 
 s32 func_0204f158(...);
-
-CSkyPlayer::CSkyPlayer()
-    : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0), mUnk_698(0x80000),
-      mUnk_69c(0x78000), mUnk_6a0(0x80000), mUnk_6a4(0xc0000), mUnk_6ac(0), mUnk_898(0), mUnk_89c(0), mUnk_8a4(-1),
-      mUnk_b3c(this) {
-    mUnk_27c = 0;
-    mUnk_148.mUnk_8a = 1;
-    mUnk_1f4 = 0x7000;
-    mUnk_2b0 = data_020bd32c.func_0205d7a0();
-    mUnk_2ac = data_020bd32c.func_0205c3a4_inline4();
-    if (mUnk_2ac > mUnk_2b0) {
-        mUnk_2ac = mUnk_2b0;
-    }
-    mUnk_2b4 = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
-    mUnk_2b8 = data_020bd32c.func_0205d7fc();
-    mUnk_128 = 1;
-    mUnk_130 = 0xc00;
-    mUnk_280.x = 0;
-    mUnk_280.y = 0;
-    mUnk_280.z = 0;
-    mUnk_22c = 0xa646e;
-    mUnk_6b8.mUnk_128 = 1;
-    mUnk_6b8.mUnk_130 = 0xc01;
-}
-
-CSkyPlayer::~CSkyPlayer() {}
-
-void CSkyPlayer::func_v2(s32 a1) {
-    CActorIcon *v1;
-    CActor *v2;
-    s32 v3;
-    CActor *v4;
-    CSkyShadow *v5;
-
-    func_ov003_0210c2e8(a1);
-    v1 = &mUnk_2c0;
-    v1->func_v0(a1);
-    if ((*(volatile s32 *) &mUnk_1e8 & 0x2000000) != 0) {
-        *(volatile s32 *) &mUnk_1e8 = (mUnk_1e8 & ~0x2000000) | 0x40000000;
-    }
-    if (mUnk_6b8.mUnk_04_0 != 0) {
-        v2 = &mUnk_6b8;
-        v2->func_v2(a1);
-        v3 = mUnk_6b8.mUnk_20.mUnk_04 == 0;
-        if (v3 == 1) {
-            v4 = &mUnk_6b8;
-            v4->func_v7();
-        }
-    }
-    if ((mUnk_1e8 & 0x80) == 0) {
-        return;
-    }
-    v5 = &mUnk_8b4;
-    v5->func_v2(a1);
-}
-
-void CSkyPlayer::func_ov003_0210c2e8(s32 a1) {
-    if (mUnk_894 == 0) {
-        func_ov003_0210c3ec();
-    } else {
-        func_ov003_0210c32c();
-    }
-    func_ov003_0210dc60();
-    CSkyActor::func_v2(a1);
-    func_ov003_0210ce88();
-}

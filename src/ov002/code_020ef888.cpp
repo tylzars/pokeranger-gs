@@ -204,30 +204,3 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
 }
 
 CFieldTargetObjectDoorCoupledWithSwitch::~CFieldTargetObjectDoorCoupledWithSwitch() {}
-
-CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
-
-void CFieldTargetObjectBossZone::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
-}
-
-s32 CFieldTargetObjectBossZone::func_v30(s32 a1) {
-    return 0;
-}
-
-s32 CFieldTargetObjectBossZone::func_v33(s32 a1) {
-    return 0;
-}
-
-s32 CFieldTargetObjectBossZone::func_v34(s32 a1) {
-    return 0;
-}
-
-s32 CFieldTargetObjectBossZone::func_v35(s32 a1) {
-    return 0;
-}
-
-void CFieldTargetObjectBossZone::func_v50(void *a1, s32 a2, s32 a3) {}
-
-void CFieldTargetObjectBossZone::func_v49(void *a1, s32 a2) {}

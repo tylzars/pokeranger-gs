@@ -114,23 +114,3 @@ void func_ov027_020e348c(struct UnkS32x6 *a0, void *a1, class UnkStruct_02016094
     ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016dfc(0, 0x22, 1);
     ((UnkStruct_ov027_020e3460 *) a0)->func_ov027_020e3550();
 }
-
-void UnkStruct_ov027_020e3460::func_ov027_020e34d0() {
-    struct Unkov027_020e34d0Z *a0 = (struct Unkov027_020e34d0Z *) this;
-    a0->mUnk_10 = 0;
-}
-
-s32 UnkStruct_ov027_020e3460::func_ov027_020e34dc() {
-    struct Unkov027_020e34dcZ *a0 = (struct Unkov027_020e34dcZ *) this;
-    return a0->mUnk_10;
-}
-
-void UnkStruct_ov027_020e3460::func_ov027_020e34e4(s32 a1, s32 a2, s32 a3) {
-    struct UnkS32x6 *a0 = (struct UnkS32x6 *) this;
-    a0->mUnk_14 = a3;
-    ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016d6c(0, 0x21, a1);
-    ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016c84(0, 0x21, 0xc);
-    ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016d6c(0, 0x22, a2);
-    ((UnkStruct_02016094 *) a0->mUnk_0c)->func_02016c84(0, 0x22, 0xe);
-    a0->mUnk_00 = 0;
-}

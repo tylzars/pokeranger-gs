@@ -394,5 +394,3 @@ void func_ov003_020f8188(Unkov003_020f8188 *a0) {
         v1++;
     } while (v1 < 6);
 }
-
-Unkov003_0211e228::Unkov003_0211e228() : mUnk_1c0(0) {}

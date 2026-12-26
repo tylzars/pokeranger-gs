@@ -125,7 +125,3 @@ void CCapturePichuSupport::func_ov003_020f8dd4(s32 a1, s32 a2) {
     mUnk_1d4 = mUnk_1d4 + a1;
     mUnk_1d8 = mUnk_1d8 + (a2 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
 }
-
-Unkov003_020f8eacT::Unkov003_020f8eacT() {}
-
-Unkov003_020f8eacT::~Unkov003_020f8eacT() {}

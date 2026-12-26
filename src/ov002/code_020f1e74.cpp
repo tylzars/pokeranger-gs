@@ -59,14 +59,6 @@ struct Unkov002_020edc20_3 {
 struct P020f1a {
     s32 x, y;
 };
-static inline s32 has020f1a(Unk02012f04_2 *p) {
-    return p->mUnk_04 >= 0;
-}
-static inline void sub020f1a(P020f1a &p, CActor *a) {
-    P020f1a *q = (P020f1a *) a->func_v11();
-    p.x -= q->x;
-    p.y -= q->y;
-}
 
 void CFieldTargetObjectRaikouJump::func_v3() {
     CFieldContext *v1;
@@ -99,63 +91,3 @@ void CFieldTargetObjectSuikunJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
 CFieldTargetObjectRaikouJump::~CFieldTargetObjectRaikouJump() {}
 
 CFieldTargetObjectSuikunJump::~CFieldTargetObjectSuikunJump() {}
-
-void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
-    if (func_v37() != 0) {
-        return;
-    }
-    s32 v1 = (s32) p1->mUnk_1f40;
-    s32 found = 0;
-    if (v1 != 0) {
-        Unk02012f04_2 sp18;
-        func_02012f04(&sp18, (CActorManage *) v1);
-        while (has020f1a(&sp18)) {
-            CActor *v5 = func_02012f54(&sp18);
-            if (v5 && v5->mUnk_04_0 != 0) {
-                P020f1a p = *(P020f1a *) v5->func_v11();
-                sub020f1a(p, this);
-                if (func_02003108(p.x, p.y) <= 0xc000) {
-                    found = 1;
-                    break;
-                }
-            }
-        }
-    } else {
-        P020f1a p = *(P020f1a *) p1->func_v11(-1)->func_v11();
-        sub020f1a(p, this);
-        if (func_02003108(p.x, p.y) <= 0xc000) {
-            found = 1;
-        } else {
-            CActor *v5 = p1->func_v13(-1)->mUnk_04[0];
-            if (v5 && v5->mUnk_04_0 != 0) {
-                P020f1a p2 = *(P020f1a *) v5->func_v11();
-                sub020f1a(p2, this);
-                if (func_02003108(p2.x, p2.y) <= 0xc000) {
-                    found = 1;
-                }
-            }
-        }
-    }
-    if (found != 0) {
-        func_v33(-1);
-    }
-}
-
-void CFieldTargetObjectDropItem::func_v50(void *a1, s32 a2, s32 a3) {
-    s32 p1 = (s32) a1;
-    if (a2 == func_v52()) {
-        return;
-    }
-    switch (a2) {
-        case 0:
-            func_v35(-1);
-            break;
-        case 1:
-            func_v33(-1);
-            break;
-        case 2:
-            func_v34(-1);
-            break;
-    }
-}

@@ -1007,8 +1007,3 @@ void CFieldPokemon::func_v23() {
 void CFieldPokemon::func_v36(s32 a1) {
     mUnk_85f = a1;
 }
-
-CFieldWildPokemon::CFieldWildPokemon() {
-    func_v4();
-    mUnk_c04 = 0;
-}

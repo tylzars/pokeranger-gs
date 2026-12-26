@@ -109,21 +109,3 @@ void CFieldTargetObjectMagmaFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
 }
 
 CFieldTargetObjectMagmaFloor::~CFieldTargetObjectMagmaFloor() {}
-
-CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
-
-void CFieldTargetObjectSpout::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    func_v30(a1);
-}
-
-s32 CFieldTargetObjectSpout::func_v30(s32 a1) {
-    return 0;
-}
-
-void CFieldTargetObjectSpout::func_v50(void *a1, s32 a2, s32 a3) {}
-
-void CFieldTargetObjectSpout::func_v49(void *a1, s32 a2) {
-    CFieldContext *p1 = (CFieldContext *) a1;
-    func_ov002_020f3c80(p1);
-}
