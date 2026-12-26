@@ -157,8 +157,6 @@ void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3) {
     a0[a3].mUnk_04 = a2;
 }
 
-UnkStruct_0205aec4::UnkStruct_0205aec4() {}
-
 UnkStruct_020d4908::UnkStruct_020d4908() {}
 
 UnkStruct_020d4908::~UnkStruct_020d4908() {}
