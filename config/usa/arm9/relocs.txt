@@ -10,7 +10,6 @@ from:0x02000910 kind:arm_call to:0x02094e54 module:main
 from:0x02000930 kind:load to:0x027e0000 module:dtcm
 from:0x02000948 kind:load to:0x01ff8134 module:itcm
 from:0x0200094c kind:load to:0x02000c74 module:main
-from:0x02000b74 kind:load to:0x027e0021 module:dtcm
 from:0x02000b7c kind:load to:0x027e0000 module:dtcm
 from:0x02000ba0 kind:load to:0x020aa7d4 add:0xac module:main
 from:0x02000ba4 kind:load to:0x020aa7d4 add:0xc4 module:main

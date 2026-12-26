@@ -66,7 +66,6 @@ alias func_ov016_020d0b0c _ZN15CFieldMenuScene7func_v2Ev 0
 alias func_020103f4 _ZN6CActorD1Ev 0
 alias func_02011854 _ZN18UnkStruct_020126e4C1Ev 0
 alias func_02013730 _ZN18UnkStruct_020139a0C1Ev 0
-alias func_020227bc _ZN12ScriptRunnerD1Ev 0
 alias func_0204effc _ZN6CActorC1Ev 0
 alias func_0204f158 _ZN10CActorIconC1Ev 0
 alias func_ov003_020d4fbc _ZN16CCaptureParticleD1Ev 0
@@ -4954,7 +4953,6 @@ alias _Z18_Z10AllocArrayiz _Znam 0
 alias _Z18_Z13func_020182e8iz _ZN18UnkStruct_0201609413func_020182e8Ev 0
 alias _Z18_Z13func_0201ea34iz _ZN18UnkStruct_0201e44c13func_0201ea34Ev 0
 alias _Z18_Z13func_020226a8vz _Z13func_020226a8v 0
-alias _Z18_Z13func_020227bcvz _ZN12ScriptRunnerD1Ev 0
 alias _Z18_Z13func_0204a9bcvz _Z13func_0204a9bcv 0
 alias _Z18_Z13func_0205d804iz _ZN11Unk020bd32c13func_0205d804Ev 0
 alias _Z18_Z13func_0205f3fciz _Z13func_0205f3fci 0
