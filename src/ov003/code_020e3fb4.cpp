@@ -104,8 +104,20 @@ struct Unkov003_020e413cY {
 };
 
 // non-matching: regs
+static inline s32 BitE413(s32 n) {
+    return (1 << (n - 1)) & 0xff;
+}
+static inline u8 BitE413b(s32 n) {
+    return 1 << (n - 1);
+}
+static inline s32 BitE413c(s32 n) {
+    return 1 << n;
+}
+static inline u8 BitE413d(s32 b, s32 n) {
+    return b << n;
+}
 s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020eb170B *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     CCaptureCommandManage *v2;
     struct Unkov003_0211e22c_12 *v3;
     struct Unk02042074 *v4;
@@ -118,7 +130,7 @@ s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020eb170B *a1) {
     struct Unkov003_020e413cY *v11;
     s32 v13;
     s32 v14;
-    s32 v16;
+    u8 v16;
     s32 v17;
     u16 v18;
     CCaptureCommandManage *v19;
@@ -159,7 +171,7 @@ s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020eb170B *a1) {
                     v16 = 0;
                     v17 = v9;
                     if (v5 != 0) {
-                        v16 = ((1 << v5 - 1) & 0xff);
+                        v16 = (u8) (1 << (v5 - 1));
                     }
                     v18 = func_ov003_020edb7c(v17, v14, v11->mUnk_24c->mUnk_3e);
                     if (v11->mUnk_21b == 1) {
