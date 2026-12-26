@@ -33,7 +33,6 @@ public:
     class CDrawPers : public CDrawable {
     public:
         CDrawPers(CActor *a1) : mUnk_0c(a1) {}
-        virtual ~CDrawPers() {}
         virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
