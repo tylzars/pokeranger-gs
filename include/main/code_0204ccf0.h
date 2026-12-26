@@ -2,28 +2,16 @@
 
 #include "types.h"
 
+class UnkStruct_02016094;
 struct Unk0204d550W;
 struct Unk0204d45cY;
 struct Unk01ff8050B;
-struct Unk02018320;
-struct Unk02018320B;
 struct Unk02019e3c;
 struct Unk0201a5f8;
 struct Unk0204d278B;
-struct Unk0204e640;
+class UnkStruct_0204e5d0;
 class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
-
-struct Unk02018320B {
-    /* 000 */ u8 pad_00[0xfe0];
-    /* fe0 */ struct Unk02019e3c *mUnk_fe0;
-    /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk02018320 {
-    /* 000 */ u8 pad_00[0x27c];
-    /* 27c */ struct Unk02018320B mUnk_27c;
-};
 
 struct Unk02019e3c {
     /* 00 */ u8 pad_00[0x5c];
@@ -34,11 +22,6 @@ struct Unk02019e3c {
 struct Unk0204d278B {
     /* 0000 */ u8 pad_00[0x22d0];
     /* 22d0 */ s32 mUnk_22d0;
-};
-
-struct Unk0204e640 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk02018320 *mUnk_04;
 };
 
 struct Unk0204d668Y;

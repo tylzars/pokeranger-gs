@@ -123,7 +123,7 @@ void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 
     a0->mUnk_08 = a3;
     for (v2 = 0; v2 < 4; v2++) {
         func_ov027_020e3a00((struct Unkov027_020e3a00_4 *) ((s32) a0 + 0xc + v2 * 0x54),
-                            (struct Unk02062598_3 *) a0->mUnk_00, (Unk02016900 *) a0->mUnk_04,
+                            (struct Unk02062598_3 *) a0->mUnk_00, (UnkStruct_02016094 *) a0->mUnk_04,
                             (class UnkStruct_020b617c *) a0->mUnk_08, v2);
     }
 }
@@ -582,7 +582,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
     void *v4;
 
     v1 = func_ov027_020e57d8((s32) this, 0xd9);
-    v2 = (struct Unkov027_020e7710Z *) func_ov027_020e57d8((s32) ((s32 *) this), 0xe);
+    v2 = (struct Unkov027_020e7710Z *) func_ov027_020e57d8((s32) (this), 0xe);
     v3 = func_ov027_020e57d8((s32) this, 0x4a);
     v4 = func_ov027_020e57d8((s32) this, 0xda);
     func_ov027_020e3f00(v1, 0, 0xa);
@@ -1190,9 +1190,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e7060(s32 a1, s32 a2) {
 
     v1 = 0;
     if (a1 != 0xd9) {
-        v1 = (Unkov027_020e7710Z *) func_ov027_020e57d8((s32) a0, (s32) a1);
+        v1 = (Unkov027_020e7710Z *) func_ov027_020e57d8((s32) a0, a1);
     }
-    v2 = (Unkov027_020e7710Z *) func_ov027_020e57d8((s32) a0, (s32) 0xdb);
+    v2 = (Unkov027_020e7710Z *) func_ov027_020e57d8((s32) a0, 0xdb);
     if (a2 != 0) {
         func_ov027_020e3f00(v2, 0, 0xa);
     }
@@ -1363,7 +1363,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e74b4() {
     v3 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db0a8(4);
     v4 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db0a8(5);
     v5 = func_ov027_020e57d8((s32) this, 0xdb);
-    v6 = (struct Unkov027_020e6e70Z *) func_ov027_020e57d8((s32) ((s32 *) this), 0x7e);
+    v6 = (struct Unkov027_020e6e70Z *) func_ov027_020e57d8((s32) (this), 0x7e);
     v7 = func_ov027_020e57d8((s32) this, 0x7f);
     v8 = func_ov027_020e57d8((s32) this, 0x80);
     func_ov027_020e3e6c(v5, 0xa);

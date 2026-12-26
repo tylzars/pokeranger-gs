@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+class UnkStruct_02016094;
 struct CMultiPlayPartnerInfo;
-struct Unk02016750;
 
 struct Unkov026_020d6ee4Z {
     /* 0 */ s32 pad_00[1];
-    /* 4 */ struct Unk02016750 *mUnk_04;
+    /* 4 */ class UnkStruct_02016094 *mUnk_04;
     /* 8 */ void *mUnk_08;
 };
 

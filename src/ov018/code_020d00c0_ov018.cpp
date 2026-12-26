@@ -283,14 +283,14 @@ s32 CStylerCustomScene::func_v2() {
 }
 
 void CStylerCustomScene::func_v3() {
-    func_020182e8((u8 *) &mUnk_30);
+    mUnk_30.func_020182e8();
     data_020b4da4.func_0201dd18();
 }
 
 void CStylerCustomScene::func_v5() {}
 
 void CStylerCustomScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_30);
+    mUnk_30.func_02018320();
     data_020b4da4.func_0201d6b4();
 }
 
@@ -704,7 +704,7 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
             func_ov018_020d2cd4();
             return 1;
         }
-        if ((u16) (p[3] & 2) && func_02016db0((struct Unk02016db0Y *) &mUnk_30, 0, 0) == 1) {
+        if ((u16) (p[3] & 2) && mUnk_30.func_02016db0(0, 0) == 1) {
             mUnk_23b8->func_0202208c(0xe7);
             mUnk_30.func_02016c84(0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
@@ -954,7 +954,7 @@ void CStylerCustomScene::func_ov018_020d2a0c() {
     v1 = mUnk_18 + 1;
     v2 = mUnk_14;
     v3 = v2 * 7;
-    if (func_02016db0((struct Unk02016db0Y *) &mUnk_30, 0, v1 + v3) == 1) {
+    if (mUnk_30.func_02016db0(0, v1 + v3) == 1) {
         v4 = &mUnk_30;
         v5 = v1 + v3;
         if (mUnk_14 == 0) {

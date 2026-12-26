@@ -151,7 +151,7 @@ s32 func_ov026_020df740(...);
 
 void CMultiPlayQuestFailureScene::func_v3() {
     CMultiPlayMenuScene::func_v3();
-    func_020182e8((u8 *) mUnk_23c4);
+    mUnk_23c4->func_020182e8();
     if (mUnk_2508 == 0) {
         return;
     }
@@ -366,8 +366,8 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->mUnk_2398->func_0200910c(0x10000f5);
     a0->mUnk_2398->func_0200910c(0x10000f6);
     a0->mUnk_10.func_02018354(0, func_02062760(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
-    ((CMultiPlayQuestExperience *) &a0->mUnk_253c)
-        ->func_ov026_020ded98((void *) a0, (UnkStruct_02016094 *) a0->mUnk_23c4, 1);
+    (&a0->mUnk_253c)
+        ->func_ov026_020ded98(a0, a0->mUnk_23c4, 1);
     a0->func_ov026_020e1730();
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc(a0);
@@ -527,8 +527,8 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
             v4 = ((CButtonStamper * (*) (...)) _Znwm)(0x34);
             if (v4) {
                 v4 = v4
-                         ->func_ov026_020d14a8((s32) &a0->mUnk_10.pad_00[0], (s32) 0, (s32) (v1 + 0x1d), (s32) 0xa,
-                                               (s32) 0x3fc00000, (s32) v3, (s32) 0x38, (s32) 0);
+                         ->func_ov026_020d14a8((s32) &a0->mUnk_10, 0, v1 + 0x1d, 0xa,
+                                               0x3fc00000, v3, 0x38, 0);
             }
             a0->mUnk_25d4 = (int) (v4);
         } else {
@@ -552,12 +552,12 @@ s32 CMultiPlayQuestResultScene::func_v2() {
 void CMultiPlayQuestResultScene::func_v5() {
     CMultiPlayQuestResultScene *a0 = this;
     a0->CMultiPlayMenuScene::func_v5();
-    func_0201831c((s32) a0->mUnk_23c4);
+    a0->mUnk_23c4->func_0201831c();
 }
 
 void CMultiPlayQuestResultScene::func_v7(s32 a1) {
     this->CMultiPlayMenuScene::func_v7(a1);
-    func_02018320((struct Unk02018320 *) mUnk_23c4);
+    mUnk_23c4->func_02018320();
 }
 
 static inline u16 func_ov026_020e1f38_inline(UnkStruct_020aa0f4 *a, u16 b) {
@@ -811,7 +811,7 @@ void CMultiPlayQuestResultScene::func_v3() {
     CActor *v4;
 
     _ZN19CMultiPlayMenuScene7func_v3Ev(this);
-    func_020182e8((u8 *) mUnk_23c4);
+    mUnk_23c4->func_020182e8();
     G3X_Reset();
     v1 = &data_020ab4a0;
     func_0200ce88(v1);

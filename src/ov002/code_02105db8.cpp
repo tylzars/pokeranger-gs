@@ -454,10 +454,10 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     v5 = &data_020b61b0;
-    if (((v5))->func_02022580((s32) 1) != 0) {
+    if (((v5))->func_02022580(1) != 0) {
         return;
     }
-    ((v5))->func_02022538((s32) 1, (s32) 0xa, (s32) 1);
+    ((v5))->func_02022538(1, 0xa, 1);
 }
 
 extern u8 data_ov002_02124798[];
@@ -865,7 +865,7 @@ s32 CFieldUpperNormal::func_v7() {
 }
 
 void CFieldUpperNormal::func_v8() {
-    func_020182e8((u8 *) &mUnk_08);
+    mUnk_08.func_020182e8();
     if (!mUnk_23e8) {
         return;
     }
@@ -953,7 +953,7 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
             func_ov002_02107bb0(v2, v4, v5);
         }
         while (v2 < 7) {
-            func_ov002_02107bb0(v2, (s32) -1, (s32) 0);
+            func_ov002_02107bb0(v2, -1, 0);
             v2++;
         }
         return 1;
@@ -1000,7 +1000,7 @@ s32 data_ov002_021247f4[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 static inline s32 func_ov002_02107bb0_inline(CFieldUpperNormal *a0) {
-    return a0->mUnk_08.mUnk_27c[1].mUnk_fe0;
+    return (s32) a0->mUnk_08.mUnk_27c[1].mUnk_fe0;
 }
 
 void CFieldUpperNormal::func_ov002_02107bb0(s32 a1, s32 a2, s32 a3) {

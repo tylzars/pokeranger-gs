@@ -7,9 +7,7 @@ struct Unk02019e3c_2;
 struct Unk02019d7c_2;
 struct Unk02019d1c_2;
 struct Unk02019c38;
-struct Unk02019218;
 struct Unk01ff8050B;
-struct Unk0201973c;
 struct Unk02019b54Z;
 struct Unk02019ba4;
 struct Unk02019bec;
@@ -46,9 +44,6 @@ struct Unk02019dd4C {
 extern s32 data_020a2ab8[];
 extern s32 data_020a2bec[];
 
-struct UnkStruct_0200ab40 *func_02019348(struct Unk0201973c *a0, s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                         s32 a7);
-s32 func_0201973c(struct Unk0201973c *a0);
 s32 func_02019abc(s32 a0);
 s32 func_02019b08(s32 a0);
 void *func_02019b88(void *a0);

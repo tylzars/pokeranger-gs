@@ -58,14 +58,14 @@ void CMultiPlayScrollMenuScene::func_v27(s32 a1) {
 void func_ov026_020d0204(s32 a0) {
     struct UnkS32x2 *v1;
 
-    v1 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x10));
+    v1 = (struct UnkS32x2 *) ((UnkStruct_02016094 *) (a0 + 0x10))->func_02017ca0();
     if (!v1) {
         return;
     }
     do {
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x10));
+        v1 = (struct UnkS32x2 *) ((UnkStruct_02016094 *) (a0 + 0x10))->func_02017ca0();
     } while (v1);
 }
 

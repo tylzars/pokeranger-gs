@@ -2,13 +2,13 @@
 
 #include "types.h"
 
-struct Unk02016c84Y;
+class UnkStruct_02016094;
 class CRangerNetScene;
 struct Unkov027_020e24d4;
 struct Unkov027_020e2634;
 
 struct Unkov027_020e24d4 {
-    /* 0 */ struct Unk02016c84Y *mUnk_00;
+    /* 0 */ class UnkStruct_02016094 *mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
@@ -17,7 +17,7 @@ struct Unkov027_020e2634 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ CRangerNetScene *mUnk_08;
-    /* 0c */ struct Unk02016c84Y *mUnk_0c;
+    /* 0c */ class UnkStruct_02016094 *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

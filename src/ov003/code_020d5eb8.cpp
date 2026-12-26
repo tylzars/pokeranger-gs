@@ -164,7 +164,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2408, 0x100023a, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2424, 0x1000239, 0);
                 (&a->mUnk_08)
-                    ->func_0201620c(1, ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
+                    ->func_0201620c(1, (data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
                 a->mUnk_08.func_02018354(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 a->mUnk_24a8 = 1;
             }
@@ -336,11 +336,11 @@ s32 CCaptureUpperNormalScreen::func_v7() {
 }
 
 void CCaptureUpperNormalScreen::func_v8() {
-    func_020182e8((u8 *) &mUnk_08);
+    mUnk_08.func_020182e8();
 }
 
 void CCaptureUpperNormalScreen::func_v9() {
-    func_0201831c((s32) &mUnk_08);
+    mUnk_08.func_0201831c();
 }
 
 struct Unkov003_0211ad9c data_ov003_0211ad9c[4] = {
@@ -364,7 +364,7 @@ void CCaptureUpperNormalScreen::func_v10() {
     b8.mUnk_0c = v3;
     b8.mUnk_04 = v2;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) (&b8), 0x80, 0x60, mUnk_252a, mUnk_252c);
-    func_02018320((Unk02018320 *) &mUnk_08);
+    mUnk_08.func_02018320();
 }
 
 struct Unkov003_020d6958U {
@@ -536,7 +536,7 @@ void func_ov003_020d6c44(CCaptureUpperNormalScreen *a0) {
                 func_0200b0dc((void *) (*(s32 *) ((u8 *) v14 + 0x10) + 0x1c), v13 + 0xc00);
                 func_0200abfc(*(s32 *) ((u8 *) v14 + 0x10));
                 func_0200b0dc((void *) (*(s32 *) ((u8 *) v14 + 0x10) + 0x38), v11 + 0xe00);
-                func_020176a4((Unk020176a4Y *) &a0->mUnk_08, 1, v7 + 0x27);
+                a0->mUnk_08.func_020176a4(1, v7 + 0x27);
             }
         }
         v7++;
@@ -612,8 +612,8 @@ void func_ov003_020d6ee8(CCaptureUpperNormalScreen *a0) {
             }
             a0->mUnk_252a = 0x40;
             a0->mUnk_2528 = 0;
-            func_02017708((Unk02017708Y *) &a0->mUnk_08, 1, 0, 0xa);
-            func_02017708((Unk02017708Y *) &a0->mUnk_08, 1, 0x33, 0xa);
+            a0->mUnk_08.func_02017708(1, 0, 0xa);
+            a0->mUnk_08.func_02017708(1, 0x33, 0xa);
             a0->mUnk_24b8 = 2;
             a0->mUnk_24bc = 0;
             break;

@@ -405,13 +405,13 @@ s32 CMapScene::func_v2() {
 }
 
 void CMapScene::func_v3() {
-    func_020182e8((u8 *) &mUnk_14);
+    mUnk_14.func_020182e8();
 }
 
 void CMapScene::func_v5() {}
 
 void CMapScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_14);
+    mUnk_14.func_02018320();
 }
 
 s32 CMapScene::func_ov010_020d12d4() {

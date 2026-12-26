@@ -97,9 +97,9 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
 }
 
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0) {
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0xc, 0);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0xe, 0);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016fb8(1, 0x10, 0);
+    (a0->mUnk_04)->func_02016fb8(1, 0xc, 0);
+    (a0->mUnk_04)->func_02016fb8(1, 0xe, 0);
+    (a0->mUnk_04)->func_02016fb8(1, 0x10, 0);
 }
 
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1) {
@@ -107,7 +107,7 @@ void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1) {
     class UnkStruct_02016094 *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = (UnkStruct_02016094 *) a0->mUnk_04;
+        v2 = a0->mUnk_04;
         if (v1 == a1) {
             v2->func_02016900(1, v1);
         } else {
@@ -296,35 +296,35 @@ void CMultiPlayLevelUpScene::func_v22() {
     do {
         v4 = (s32) new CQuadrupleDigitCounter();
         a0->mUnk_2474[v2] = (Unkov026_020d099cA *) v4;
-        func_ov026_020d0b08((struct Unkov026_020d0b08Z *) a0->mUnk_2474[v2], (s32) &a0->mUnk_10, (s32) 0, (s32) v3,
-                            (s32) (v3 + 1), (s32) (v3 + 2), (s32) (v3 + 3), (s32) 0xe);
+        func_ov026_020d0b08((struct Unkov026_020d0b08Z *) a0->mUnk_2474[v2], (s32) &a0->mUnk_10, 0, v3,
+                            v3 + 1, v3 + 2, v3 + 3, 0xe);
         v2++;
         v3 += 4;
     } while (v2 < 3);
     v5 = (s32) new CQuintupleDigitCounter();
     a0->mUnk_246c = (Unk01ff8050B **) v5;
-    func_ov026_020d0d84((struct Unkov026_020d0d84Z *) a0->mUnk_246c, (s32) &a0->mUnk_10, (s32) 0, (s32) 9, (s32) 0xa,
-                        (s32) 0xb, (s32) 0xc, (s32) 0xd, (s32) 0);
+    func_ov026_020d0d84((struct Unkov026_020d0d84Z *) a0->mUnk_246c, (s32) &a0->mUnk_10, 0, 9, 0xa,
+                        0xb, 0xc, 0xd, 0);
     v6 = (s32) new CQuintupleDigitCounter();
     a0->mUnk_2470 = (Unk01ff8050B **) v6;
-    func_ov026_020d0d84((struct Unkov026_020d0d84Z *) a0->mUnk_2470, (s32) &a0->mUnk_10, (s32) 0, (s32) 0x2c,
-                        (s32) 0x2d, (s32) 0x2e, (s32) 0x2f, (s32) 0x30, (s32) 0xe);
+    func_ov026_020d0d84((struct Unkov026_020d0d84Z *) a0->mUnk_2470, (s32) &a0->mUnk_10, 0, 0x2c,
+                        0x2d, 0x2e, 0x2f, 0x30, 0xe);
     v7 = (s32) new CSingleDigitCounter();
     a0->mUnk_2480 = (Unkov026_020d036c *) v7;
-    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2480, (s32) &a0->mUnk_10, (s32) 0, (s32) 0x1b, (s32) 0);
+    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2480, (s32) &a0->mUnk_10, 0, 0x1b, 0);
     v8 = (s32) new CSingleDigitCounter();
     a0->mUnk_2484 = (Unkov026_020d036c *) v8;
-    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2484, (s32) &a0->mUnk_10, (s32) 0, (s32) 0x1e, (s32) 0);
+    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2484, (s32) &a0->mUnk_10, 0, 0x1e, 0);
     v9 = (s32) new CSingleDigitCounter();
     a0->mUnk_2488 = (Unkov026_020d036c *) v9;
-    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2488, (s32) &a0->mUnk_10, (s32) 0, (s32) 0x21, (s32) 0);
+    func_ov026_020d036c((struct Unkov026_020d036cZ *) a0->mUnk_2488, (s32) &a0->mUnk_10, 0, 0x21, 0);
     v10 = (s32) operator new(0x4c);
     if (v10 != 0) {
         v10 = (s32) func_ov026_020d1728((struct Unkov026_020d1728Z *) v10);
     }
     a0->mUnk_249c = (Unkov026_020d1cd4Z *) v10;
-    func_ov026_020d1790((struct Unkov026_020d1cd4Z *) a0->mUnk_249c, (void *) a0, (struct Unk02016c84Y *) &a0->mUnk_10,
-                        (s32) 0, (s32) 0x2a, (s32) 0x2b);
+    func_ov026_020d1790(a0->mUnk_249c, a0, &a0->mUnk_10,
+                        0, 0x2a, 0x2b);
     a0->mUnk_10.func_02016d6c(0, 8, 0);
     a0->func_ov026_020d90ec();
     a0->func_ov026_020d915c();
@@ -974,7 +974,7 @@ s32 func_ov026_020d9b04(CMultiPlayLevelUpScene *a0) {
             v5 = a0->mUnk_24bc[v3].mUnk_00;
             v7 = v4 >= v5 && v4 < v5 + a0->mUnk_24bc[v3].mUnk_08 && v2 >= a0->mUnk_24bc[v3].mUnk_04 &&
                  v2 < a0->mUnk_24bc[v3].mUnk_04 + a0->mUnk_24bc[v3].mUnk_0c;
-            if (v7 != 0 && func_02016db0((struct Unk02016db0Y *) &a0->mUnk_10, 0, v3) == 0) {
+            if (v7 != 0 && a0->mUnk_10.func_02016db0(0, v3) == 0) {
                 return v3;
             }
         }

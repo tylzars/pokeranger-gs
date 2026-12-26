@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02016900;
+class UnkStruct_02016094;
 struct CMultiPlayPartnerInfo;
 struct Unkov026_020d7b70;
 struct Unkov026_020d7bb8Z;
@@ -12,7 +12,7 @@ struct Unkov026_020d7db0Z;
 
 struct Unkov026_020d7bb8Z {
     /* 0 */ s32 pad_00[1];
-    /* 4 */ struct Unk02016900 *mUnk_04;
+    /* 4 */ class UnkStruct_02016094 *mUnk_04;
 };
 
 struct Unkov026_020d7d48 {

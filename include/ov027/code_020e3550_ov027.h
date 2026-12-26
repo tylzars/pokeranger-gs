@@ -3,14 +3,13 @@
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov027/code_020e03e4.h"
+class UnkStruct_02016094;
 class UnkStruct_020b617c;
 
-struct Unk02016900;
 struct Unkov027_020e348c;
 struct Unk02062598_3;
 struct Unk020b617c_55;
 struct Unkov027_020e3a00_4;
-struct Unk02016c84Y;
 struct Unkov027_020e3748;
 struct Unkov027_020e3768Z;
 struct Unkov027_020e3bd8;
@@ -24,7 +23,7 @@ struct Unkov027_020e7710Z;
 
 struct Unkov027_020e3748 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02016c84Y *mUnk_04;
+    /* 4 */ class UnkStruct_02016094 *mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
@@ -46,7 +45,7 @@ struct Unkov027_020e3be0 {
 
 struct Unkov027_020e3becZ {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02016c84Y *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 pad_08[1];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[4];
@@ -93,7 +92,7 @@ void func_ov027_020e3764(void *a0);
 void func_ov027_020e3768(struct Unkov027_020e3768Z *a0, void *a1, s32 a2);
 s32 func_ov027_020e3898(struct Unkov027_020e3748 *a0, s32 a1);
 s32 func_ov027_020e393c(struct Unkov027_020e3748 *a0);
-void func_ov027_020e3a00(struct Unkov027_020e3a00_4 *a0, struct Unk02062598_3 *a1, Unk02016900 *a2,
+void func_ov027_020e3a00(struct Unkov027_020e3a00_4 *a0, struct Unk02062598_3 *a1, UnkStruct_02016094 *a2,
                          UnkStruct_020b617c *a3, s32 a4);
 void func_ov027_020e3ac0(struct Unkov027_020e3a00_4 *a0);
 s32 func_ov027_020e3bd8(struct Unkov027_020e3bd8 *a0);

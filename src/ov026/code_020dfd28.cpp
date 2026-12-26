@@ -53,12 +53,12 @@ struct Unkov026_020dfd88Z {
 void CMultiPlayQuestFailureScene::func_v5() {
     struct Unkov026_020dfd88Z *a0 = (struct Unkov026_020dfd88Z *) this;
     ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v5();
-    func_0201831c(a0->mUnk_23c4);
+    ((UnkStruct_02016094 *) a0->mUnk_23c4)->func_0201831c();
 }
 
 void CMultiPlayQuestFailureScene::func_v7(s32 a1) {
     this->CMultiPlayMenuScene::func_v7(a1);
-    func_02018320((struct Unk02018320 *) mUnk_23c4);
+    mUnk_23c4->func_02018320();
 }
 
 void CMultiPlayQuestFailureScene::func_ov026_020dfdc0(s32 a1) {

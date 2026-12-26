@@ -286,13 +286,13 @@ s32 CSubMap003Scene::func_v2() {
 }
 
 void CSubMap003Scene::func_v3() {
-    func_020182e8((u8 *) &mUnk_14);
+    mUnk_14.func_020182e8();
 }
 
 void CSubMap003Scene::func_v5() {}
 
 void CSubMap003Scene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_14);
+    mUnk_14.func_02018320();
 }
 
 struct Unkov013_020d0e44E {

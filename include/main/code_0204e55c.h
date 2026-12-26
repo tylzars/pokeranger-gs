@@ -5,37 +5,36 @@
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
 
-struct Unk0204ed38;
+class UnkStruct_02016094;
 struct Unk01ff8050B;
-struct Unk02016704;
-struct Unk0204e640;
-struct Unk0204e650Z;
-struct Unk0204e9e8Y;
-struct Unk0204ef0c;
 struct Unk0204efdc;
 class CActor;
 class CActorIcon;
 
-struct Unk0204e9e8Y {
+class UnkStruct_0204e5d0 {
+public:
+    UnkStruct_0204e5d0();
+    ~UnkStruct_0204e5d0();
+    void func_0204e5d8(class UnkStruct_02016094 *a1, struct Unk01ff8050B **a2);
+    void func_0204e620();
+    void func_0204e640();
+    void func_0204e650(char *a1, s32 a2, s32 a3, s32 a4);
+    void func_0204e9e8();
+    void func_0204ec14();
+    void func_0204ed38();
+    void func_0204ef0c(s32 a1);
+    void func_0204ef24(s32 a1);
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
-    /* 08 */ struct Unk0204b8b8 **mUnk_08;
-    /* 0c */ s8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x3f];
+    /* 08 */ struct Unk01ff8050B **mUnk_08;
+    /* 0c */ char mUnk_0c[0x40];
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
-};
-
-struct Unk0204e650Z {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
-};
-
-struct Unk0204ef0c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x54];
     /* 58 */ s32 mUnk_58;
+    /* 5c */ u8 pad_5c[0x4];
+    /* 60 */ s32 mUnk_60;
 };
 
 struct Unk0204efdc {
@@ -72,16 +71,5 @@ public:
     /* 2928 */ u8 pad_2928[0x4];
 };
 
-struct Unk02016704 *func_0204e5d0(struct Unk02016704 *a0);
-void func_0204e5d4(struct Unk02016704 *a0);
-void func_0204e5d8(struct Unk02016704 *a0, struct Unk02016704 *a1, struct Unk01ff8050B **a2);
-void func_0204e620(struct Unk0204e9e8Y *a0);
-void func_0204e640(struct Unk0204e640 *a0);
-void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4);
-void func_0204e9e8(struct Unk0204e9e8Y *a0);
-void func_0204ec14(Unk0204e9e8Y *a0);
-void func_0204ed38(struct Unk0204ed38 *a0);
-void func_0204ef0c(struct Unk0204ef0c *a0, s32 a1);
-void func_0204ef24(struct Unk0204ed38 *a0, s32 a1);
 CActor *func_0204effc(CActor *a0);
 CActorIcon *func_0204f1f8(CActorIcon *a0);

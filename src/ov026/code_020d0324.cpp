@@ -500,9 +500,9 @@ CButtonStamper::~CButtonStamper() {}
 // non-matching: size, frame
 static inline void Unkov026_020d1544SetScale(CButtonStamper *a0, s32 x, s32 y) {
     if (a0->mUnk_30 != 0) {
-        func_02016ffc((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016ffc(a0->mUnk_08, a0->mUnk_0c, x, y);
     } else {
-        func_02016d1c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016d1c(a0->mUnk_08, a0->mUnk_0c, x, y);
     }
 }
 static inline void Unkov026_020d1544SetMode(CButtonStamper *a0, s32 m) {
@@ -542,11 +542,11 @@ void CButtonStamper::func_ov026_020d1674() {
     mUnk_18 = 0;
     mUnk_10 = 0;
     if (mUnk_30 != 0) {
-        func_02016ffc((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+        ((UnkStruct_02016094 *) mUnk_04)->func_02016ffc(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
         ((UnkStruct_02016094 *) mUnk_04)->func_02016fb8(mUnk_08, mUnk_0c, 0);
         return;
     }
-    func_02016d1c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+    ((UnkStruct_02016094 *) mUnk_04)->func_02016d1c(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
     ((UnkStruct_02016094 *) mUnk_04)->func_02016d6c(mUnk_08, mUnk_0c, 0);
 }
 
@@ -598,23 +598,23 @@ struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0) {
 
 void func_ov026_020d178c(void *a0) {}
 
-void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk02016c84Y *a2, s32 a3, s32 a4, s32 a5) {
+void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5) {
     a0->mUnk_00 = (class CMultiPlayMenuScene *) a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;
     a0->mUnk_0c = a4;
     a0->mUnk_10 = a5;
-    a0->mUnk_14 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
-    a0->mUnk_18 = ((UnkStruct_02016094 *) a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_10);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_0c, -0x68, a0->mUnk_14);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_10, 0x100, a0->mUnk_18);
+    a0->mUnk_14 = (a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_0c);
+    a0->mUnk_18 = (a0->mUnk_04)->func_020174a8(a0->mUnk_08, a0->mUnk_10);
+    (a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_0c, -0x68, a0->mUnk_14);
+    (a0->mUnk_04)->func_0201734c(a0->mUnk_08, a0->mUnk_10, 0x100, a0->mUnk_18);
 }
 
 void func_ov026_020d1804(struct Unkov026_020d1cd4Z *a0) {
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, 1);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_10, 3);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_0c, 0, a0->mUnk_14, 0xa);
-    ((UnkStruct_02016094 *) a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_10, 0x98, a0->mUnk_18, 0xa);
+    (a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_0c, 1);
+    (a0->mUnk_04)->func_02016c84(a0->mUnk_08, a0->mUnk_10, 3);
+    (a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_0c, 0, a0->mUnk_14, 0xa);
+    (a0->mUnk_04)->func_020175b4(a0->mUnk_08, a0->mUnk_10, 0x98, a0->mUnk_18, 0xa);
     a0->mUnk_28 = 3;
     func_ov026_020d1cd4(a0, 1);
 }

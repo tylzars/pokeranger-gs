@@ -430,15 +430,15 @@ s32 func_02022800(u16 *a0);
 s32 func_020228ec(Unk020228ec *a0, s32 a1);
 
 void CFieldMenuScene::func_v3() {
-    func_020182e8((u8 *) &mUnk_14);
+    mUnk_14.func_020182e8();
 }
 
 void CFieldMenuScene::func_v5() {
-    func_0201831c((s32) &mUnk_14);
+    mUnk_14.func_0201831c();
 }
 
 void CFieldMenuScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_14);
+    mUnk_14.func_02018320();
 }
 
 struct Unkov016_020d19e0Y {

@@ -1,3 +1,4 @@
+#include "main/code_0204e55c.h"
 #include "ov002/code_020f489c.h"
 #include "main/code_0201071c.h"
 #include "main/code_02022580.h"
@@ -239,7 +240,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
         return 0;
     }
     UnkStruct_020422a4 *a = data_020b99f8;
-    if (func_ov002_020f4d20_inline2() || (s32) a->func_020441a8() <= 0) {
+    if (func_ov002_020f4d20_inline2() || a->func_020441a8() <= 0) {
         return 0;
     }
     CFieldContext *b;
@@ -252,7 +253,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     c = b->func_v11(-1);
     if (e != NULL) {
         f = e->mUnk_0c;
-        s32 g = ((s32) a->func_020441a8() >> 4) % a->func_02044e28();
+        s32 g = (a->func_020441a8() >> 4) % a->func_02044e28();
         for (i = 0; i < f; i++) {
             s32 j = (i + g) % f;
             CActor *k = e->func_02012de8(j);
@@ -393,7 +394,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 3:
             d->mUnk_1d8.func_0204f3a8(e * 30 + 300);
             if (c->mUnk_2434 != NULL) {
-                func_0204ef0c(c->mUnk_2434->mUnk_04->mUnk_16c, 15);
+                c->mUnk_2434->mUnk_04->mUnk_16c->func_0204ef0c(15);
             }
             func_ov002_020ee218(0x1f2);
             return;
@@ -411,7 +412,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
                 }
             }
             if (c->mUnk_2434 != NULL) {
-                func_0204ef0c(c->mUnk_2434->mUnk_04->mUnk_16c, 16);
+                c->mUnk_2434->mUnk_04->mUnk_16c->func_0204ef0c(16);
             }
             func_ov002_020ee218(0x1f2);
             return;

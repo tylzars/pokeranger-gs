@@ -120,7 +120,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020e2d6cX a1) {
     }
     func_ov026_020e2d6c((struct Unkov026_020e2d6cY *) &mUnk_23c8, a1);
     struct Unkov026_020d1e50Z v3;
-    func_ov026_020d1fac((struct Unkov026_020d1e50Z *) &v3, (struct UnkS32x2 *) &a1, mUnk_2488);
+    func_ov026_020d1fac(&v3, (struct UnkS32x2 *) &a1, mUnk_2488);
     func_ov026_020d1e74(&mUnk_24b8, &v3);
     mUnk_2500 = 1;
     return 1;
@@ -287,14 +287,14 @@ void CMultiPlayTradeScene::func_ov026_020e3e88() {
         mUnk_2594[i] = mUnk_10.func_02018cb0(0, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
         mUnk_10.func_02016f68(0, i + 7, mUnk_2594[i], 0);
         mUnk_10.func_02016fb8(0, i + 7, 0);
-        func_0201704c((struct Unk0201704cX *) &mUnk_10, 0, i + 7);
+        mUnk_10.func_0201704c(0, i + 7);
         j += 4;
     }
     for (k = 0, l = 0; k < 8; k++) {
         mUnk_25b4[k] = mUnk_10.func_02018cb0(0, l + 0xe02, l + 0xe01, l + 0xe03, l + 0xe04, k == 0 ? 2 : -2, 1);
         mUnk_10.func_02016f68(0, k + 0xf, mUnk_25b4[k], 0);
         mUnk_10.func_02016fb8(0, k + 0xf, 0);
-        func_0201704c((struct Unk0201704cX *) &mUnk_10, 0, k + 0xf);
+        mUnk_10.func_0201704c(0, k + 0xf);
         l += 4;
     }
 }
@@ -1024,9 +1024,9 @@ s32 CMultiPlayTradeScene::func_ov026_020e5a1c(s32 a1) {
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e5a38() {
-    if (func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x29) != 0 ||
-        func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x2a) != 0 ||
-        func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x2b) != 0) {
+    if (mUnk_10.func_02016db0(0, 0x29) != 0 ||
+        mUnk_10.func_02016db0(0, 0x2a) != 0 ||
+        mUnk_10.func_02016db0(0, 0x2b) != 0) {
         return 1;
     }
     return 0;
@@ -1075,7 +1075,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
         list[v3].mUnk_04 = -1;
         list[v3].mUnk_00 = -1;
     }
-    if (((CMultiPlayTradeScene *) this)->func_ov026_020e37c0(*(struct Unkov026_020e2d6cX *) list) == 0) {
+    if (this->func_ov026_020e37c0(*(struct Unkov026_020e2d6cX *) list) == 0) {
         return;
     }
     if (func_02062540() == 0) {

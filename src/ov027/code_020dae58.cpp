@@ -316,7 +316,7 @@ void CRangerNetScene::func_ov027_020db608(s32 a1, s32 a2) {
         func_ov027_020db65c(a1);
         return;
     }
-    func_ov027_020df91c((struct Unkov027_020dfe50 *) &mUnk_23d0, (struct UnkS32x2 *) &a1,
+    func_ov027_020df91c(&mUnk_23d0, (struct UnkS32x2 *) &a1,
                         Unkov027_020df91cC());
 }
 
@@ -1512,7 +1512,7 @@ void CRangerNetScene::func_v22() {
         v9 = func_ov027_020e3460(v9);
     }
     mUnk_2400 = (UnkStruct_ov027_020e3460 *) v9;
-    func_ov027_020e348c((struct UnkS32x6 *) mUnk_2400, this, (struct Unk02016c84Y *) &mUnk_10);
+    func_ov027_020e348c((struct UnkS32x6 *) mUnk_2400, this, &mUnk_10);
     UnkStruct_ov027_020e84e0 *v10 = (UnkStruct_ov027_020e84e0 *) operator new(0xc);
     if (v10 != 0) {
         v10 = v10->func_ov027_020e84e0();
@@ -1520,7 +1520,7 @@ void CRangerNetScene::func_v22() {
     mUnk_2410 = v10;
     mUnk_2410->func_ov027_020e84f8((s32) &mUnk_10, (s32) mUnk_2398);
     mUnk_2404 = new UnkStruct_ov027_020e1754();
-    func_ov027_020e17ec((struct Unkov027_020e17ec *) mUnk_2404, (s32) this, (UnkStruct_02016094 *) &mUnk_10);
+    func_ov027_020e17ec((struct Unkov027_020e17ec *) mUnk_2404, (s32) this, &mUnk_10);
     struct Unkov027_020e24d4 *v12 = (struct Unkov027_020e24d4 *) operator new(0xc);
     if (v12 != 0) {
         v12 = func_ov027_020e24d4(v12);

@@ -219,7 +219,7 @@ s32 CReleaseScene::func_v2() {
 void CReleaseScene::func_v3() {
     CActorManage *v1;
 
-    func_020182e8((u8 *) &mUnk_64);
+    mUnk_64.func_020182e8();
     data_020b4da4.func_0201dd18();
     func_0200ce88(&data_020ab4a0);
     G3X_Reset();
@@ -236,11 +236,11 @@ void CReleaseScene::func_v3() {
 }
 
 void CReleaseScene::func_v5() {
-    func_0201831c((s32) &mUnk_64);
+    mUnk_64.func_0201831c();
 }
 
 void CReleaseScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320 *) (&mUnk_64));
+    mUnk_64.func_02018320();
     data_020b4da4.func_0201d6b4();
 }
 

@@ -46,7 +46,7 @@ struct Unkov002_020dcee0;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020ea54cB;
 struct Unkov002_020f4670;
-struct Unk0204ef0c;
+class UnkStruct_0204e5d0;
 struct Unkov002_020f51d0D;
 class CFieldContext;
 struct Unkov002_02126138;
@@ -332,7 +332,7 @@ struct Unkov002_020f4670 {
 
 struct Unkov002_020f51d0D {
     /* 000 */ u8 pad_00[0x16c];
-    /* 16c */ struct Unk0204ef0c *mUnk_16c;
+    /* 16c */ class UnkStruct_0204e5d0 *mUnk_16c;
 };
 
 struct Unkov026_020d1d9c {

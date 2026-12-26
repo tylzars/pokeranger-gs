@@ -60,7 +60,7 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
 
-    func_020168ac((struct Unk02016750 *) &mUnk_10, 0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    mUnk_10.func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < mUnk_241c) {
         v1 = mUnk_2414[a2];
         v2 = func_02062760(v1);
@@ -216,12 +216,12 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     struct Unkov026_020d22f0 *v1;
     u8 sp14[56];
 
-    func_020168ac((struct Unk02016750 *) (a0 + 0x10), 0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
+    ((UnkStruct_02016094 *) (a0 + 0x10))->func_020168ac(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < func_ov026_020d22b8((struct Unkov026_020d20e0Z *) (a0 + 0x2420))) {
         v1 = (struct Unkov026_020d22f0 *) func_ov026_020d22f0((struct Unkov026_020d20e0Z *) (a0 + 0x2420), a2);
         func_ov026_020dbc54(func_02062760(v1->mUnk_01), a1);
         OS_SPrintf((char *) sp14, (const char *) "%s", v1->mUnk_02);
-        ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016750(0, 0xa, (void *) sp14, 3, (a1 << 4) + 1, 1, 0, 0);
+        ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016750(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
     func_ov026_020dbc54(8, a1);

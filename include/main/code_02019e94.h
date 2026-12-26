@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+class UnkStruct_02016094;
 struct Unk0201a694_2;
 struct Unk0201adb4;
 struct Unk0201a5f8Y;
@@ -21,7 +22,6 @@ struct Unk0201a4d0;
 struct Unk0201a190W;
 struct Unk0201a190Y;
 struct Unk02016fb8X;
-struct Unk02018624;
 struct Unk02018624B;
 struct Unk02019f44;
 struct Unk0201a574;
@@ -38,7 +38,7 @@ class CMenuLabel;
 
 struct Unk0201a574 {
     /* 00 */ u8 pad_00[0x38];
-    /* 38 */ struct Unk02018624 *mUnk_38;
+    /* 38 */ class UnkStruct_02016094 *mUnk_38;
     /* 3c */ u8 pad_3c[0x20];
     /* 5c */ s32 mUnk_5c;
     /* 60 */ struct Unk0201a574B **mUnk_60;

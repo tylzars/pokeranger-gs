@@ -1,5 +1,6 @@
 #pragma once
 
+class UnkStruct_02016094;
 struct UnkStruct_0200ab40;
 #include "types.h"
 #include "main/code_020179ac.h"
@@ -187,7 +188,7 @@ public:
     void func_ov027_020e1bd4();
 
     /* 00 */ CRangerNetScene *mUnk_00;
-    /* 04 */ struct Unk02016c84Y *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ Unk0200d080 mUnk_08;
     /* 1c */ CActorDataManage mUnk_1c;
     /* 54 */ CActor *mUnk_54;
@@ -296,7 +297,6 @@ public:
 };
 
 struct Unk02062598;
-struct Unk02016900;
 struct Unk020b617c;
 
 class UnkStruct_ov027_020e8268 {
@@ -311,7 +311,7 @@ public:
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unk02062598 *mUnk_08;
-    /* 0c */ struct Unk02016900 *mUnk_0c;
+    /* 0c */ class UnkStruct_02016094 *mUnk_0c;
     /* 10 */ struct Unk020b617c *mUnk_10;
     /* 14 */ s32 mUnk_14;
 };
@@ -331,7 +331,7 @@ public:
     void func_ov027_020e8b88();
     void func_ov027_020e8c50(s32 a1);
 
-    /* 00 */ struct Unk02016900 *mUnk_00;
+    /* 00 */ class UnkStruct_02016094 *mUnk_00;
     /* 04 */ struct Unk020b617c *mUnk_04;
     /* 08 */ struct UnkStruct_0200ab40 *mUnk_08;
 };

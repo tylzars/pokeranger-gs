@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+class UnkStruct_02016094;
 struct Unk01ff8050B;
 class CSingleDigitCounter;
 class CQuadrupleDigitCounter;
@@ -124,7 +125,6 @@ s32 func_ov026_020d023c(s32 a0);
 #include "ov016/code_020d0b0c_types.h"
 
 struct Unk01ff8050B;
-struct Unk02016c84Y;
 struct Unkov026_020d0498Z;
 class CDoubleDigitCounter;
 struct Unkov026_020d0840Z;
@@ -255,7 +255,7 @@ struct Unkov026_020d1884 {
 
 struct Unkov026_020d1cd4Z {
     /* 00 */ class CMultiPlayMenuScene *mUnk_00;
-    /* 04 */ struct Unk02016c84Y *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

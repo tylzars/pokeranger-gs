@@ -226,15 +226,15 @@ s32 CFieldUpperTarget::func_v7() {
 }
 
 void CFieldUpperTarget::func_v8() {
-    func_020182e8((u8 *) &mUnk_08);
+    mUnk_08.func_020182e8();
 }
 
 void CFieldUpperTarget::func_v9() {
-    func_0201831c((s32) &mUnk_08);
+    mUnk_08.func_0201831c();
 }
 
 void CFieldUpperTarget::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_08);
+    mUnk_08.func_02018320();
 }
 
 void CFieldUpperTarget::func_ov002_02109658(s32 a1, s32 a2) {

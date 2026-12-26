@@ -275,7 +275,7 @@ s32 CMultiPlayCaptureInfo::func_ov026_020deb50() {
     s32 v4;
     s32 v6;
 
-    if (func_02016db0((struct Unk02016db0Y *) mUnk_04, 1, 0) != 0) {
+    if (mUnk_04->func_02016db0(1, 0) != 0) {
         v1 = gGameData.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v4 = v1->mUnk_06;

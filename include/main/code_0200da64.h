@@ -30,7 +30,6 @@ struct Unk0200ed34;
 struct Unk0200f448;
 struct Unk0200f478;
 struct Unk0200fe58C;
-struct Unk02016750;
 struct Unk020aa7d4;
 struct Unkov026_020dc350;
 

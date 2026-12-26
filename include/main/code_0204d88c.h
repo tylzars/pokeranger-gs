@@ -9,29 +9,7 @@
 #include "main/code_0202271c.h"
 
 struct Unk01ff8050B;
-struct Unk0201973c;
-struct Unk0201973cB;
 class CCommuFieldUpperNormal;
-
-struct Unk0201973cB {
-    /* 000 */ u8 pad_00[0x3c8];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ u8 pad_3cc[0x8];
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
-    /* f18 */ s32 mUnk_f18[24];
-    /* f78 */ s32 mUnk_f78[63];
-};
-
-struct Unk0201973c {
-    /* 000 */ u8 pad_00[0x6c];
-    /* 06c */ s32 mUnk_6c[24];
-    /* 0cc */ s32 mUnk_cc[24];
-    /* 12c */ s32 mUnk_12c[24];
-    /* 18c */ s32 mUnk_18c[24];
-    /* 1ec */ s32 mUnk_1ec[36];
-    /* 27c */ struct Unk0201973cB mUnk_27c[2];
-};
 
 s32 func_0204decc(struct Unk01ff8050B **a0);
 class CCommuFieldUpperNormal;

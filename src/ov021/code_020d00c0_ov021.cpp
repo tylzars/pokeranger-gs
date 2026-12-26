@@ -220,15 +220,15 @@ void CNameEntryUsScene::LoadResource() {
     mUnk_14.func_02016704(0, 79, 1, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 80, 2, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 81, 3, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) &mUnk_14)
+    (&mUnk_14)
         ->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 1),
-                        ((UnkStruct_02016094 *) &mUnk_14)->func_02017408(0, 8) + 3, 5, 1, 0, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)
+                        (&mUnk_14)->func_02017408(0, 8) + 3, 5, 1, 0, 0);
+    (&mUnk_14)
         ->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 2),
-                        ((UnkStruct_02016094 *) &mUnk_14)->func_02017408(0, 9) + 3, 5, 1, 0, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)
+                        (&mUnk_14)->func_02017408(0, 9) + 3, 5, 1, 0, 0);
+    (&mUnk_14)
         ->func_02016750(0, 80, v1->func_0200918c(0x10000ff, 3),
-                        ((UnkStruct_02016094 *) &mUnk_14)->func_02017408(0, 10) + 1, 5, 1, 0, 0);
+                        (&mUnk_14)->func_02017408(0, 10) + 1, 5, 1, 0, 0);
     mUnk_14.func_02016750(0, 81, v1->func_0200918c(0x10000ff, 5), 52, 5, 1, 1, 0);
     mUnk_14.func_02016704(0, 82, 0, 0x1000115, -1, -1);
     mUnk_14.func_02016704(0, 83, 1, 0x1000115, -1, -1);
@@ -248,7 +248,7 @@ void CNameEntryUsScene::LoadResource() {
 }
 
 void CNameEntryUsScene::ReleaseResource() {
-    ((UnkStruct_02016094 *) (((struct Unk02017d5cU *) (((s32) this) + 0x14))))->func_02017d5c();
+    (((class UnkStruct_02016094 *) (((s32) this) + 0x14)))->func_02017d5c();
     data_020aa770.func_02009094();
 }
 
@@ -395,13 +395,13 @@ s32 CNameEntryUsScene::func_v2() {
 }
 
 void CNameEntryUsScene::func_v3() {
-    func_020182e8((u8 *) (((s32) this) + 0x14));
+    ((UnkStruct_02016094 *) (((s32) this) + 0x14))->func_020182e8();
 }
 
 void CNameEntryUsScene::func_v5() {}
 
 void CNameEntryUsScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320 *) ((s32) this + 0x14));
+    mUnk_14.func_02018320();
 }
 
 void CNameEntryUsScene::func_ov021_020d1350() {
@@ -710,8 +710,7 @@ void CNameEntryUsScene::func_ov021_020d1b78() {
     for (v2 = 0; v2 < 0x3c; v2++) {
         v3 = (s32) v1->func_0200918c(0x10000ff, mUnk_23ac + 8);
         v4 = mUnk_14.func_02017408(0, v2 + 0xc);
-        func_020167ac((struct Unk020167ac *) &mUnk_14, 0, 0x4f, (void *) v3, v4 + 1,
-                      mUnk_14.func_020174a8(0, v2 + 0xc) - 0x26, 1, v2 + 1, 1);
+        mUnk_14.func_020167ac(0, 0x4f, (void *) v3, v4 + 1, mUnk_14.func_020174a8(0, v2 + 0xc) - 0x26, 1, v2 + 1, 1);
         mUnk_14.func_02016c84(0, v2 + 0xc, mUnk_23f8[mUnk_23ac][v2]);
     }
     if (mUnk_23ac < 2) {
@@ -743,14 +742,13 @@ void CNameEntryUsScene::func_ov021_020d1d98(s32 a1, s32 a2, s32 a3) {
     v1 = &mUnk_14;
     v2 = a1 + 1;
     if (a3 <= 0) {
-        func_020168ac((struct Unk02016750 *) &mUnk_14, 0, 0x4e, 0, v1->func_02017408(0, v2) - 0x48, 0, 0x10, 0x10);
+        mUnk_14.func_020168ac(0, 0x4e, 0, v1->func_02017408(0, v2) - 0x48, 0, 0x10, 0x10);
         return;
     }
-    func_020168ac((struct Unk02016750 *) &mUnk_14, 0, 0x4e, 0, v1->func_02017408(0, v2) - 0x48, 0, 0x10, 0x10);
+    mUnk_14.func_020168ac(0, 0x4e, 0, v1->func_02017408(0, v2) - 0x48, 0, 0x10, 0x10);
     v3 = (s32) gp->func_0200918c(0x10000ff, a2 + 8);
     v4 = mUnk_14.func_02017408(0, a1 + 1);
-    func_020167ac((struct Unk020167ac *) &mUnk_14, 0, 0x4e, (void *) v3, v4 - 0x3f,
-                  mUnk_14.func_020174a8(0, a1 + 1) - 0xe, 1, a3, 1);
+    mUnk_14.func_020167ac(0, 0x4e, (void *) v3, v4 - 0x3f, mUnk_14.func_020174a8(0, a1 + 1) - 0xe, 1, a3, 1);
 }
 
 void CNameEntryUsScene::func_ov021_020d1eb4() {
@@ -821,10 +819,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
         if (i < mUnk_23a0) {
             s8 *d = (s8 *) sp4;
             do {
-                s8 *p = (s8 *) (s32) func_02016808(
-                    (struct Unk02016808 *) &mUnk_14, 0, 0x4e,
-                    (void *) ((s32) m->func_0200918c(0x10000ff, mUnk_23b0[i].mUnk_00 + 8)),
-                    mUnk_23b0[i].mUnk_04);
+                s8 *p = (s8 *) (s32) mUnk_14.func_02016808(0, 0x4e, (void *) (m->func_0200918c(0x10000ff, mUnk_23b0[i].mUnk_00 + 8)), mUnk_23b0[i].mUnk_04);
                 v8 = 0;
                 while (TRUE) {
                     v9 = p[v8];

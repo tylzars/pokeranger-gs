@@ -17,7 +17,6 @@ s32 func_ov027_020e8400(s32 *a0);
 void func_ov027_020e84f4(void *a0);
 
 class CRangerNetScene;
-struct Unk02016750;
 struct Unk0226c0a4;
 
 class UnkStruct_ov027_020e8de0 {

@@ -141,9 +141,9 @@ void CCommuFieldUpperNormal::func_v11() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-static inline void func_0204c5f8_inline(struct Unk0204e640 *a) {
+static inline void func_0204c5f8_inline(UnkStruct_0204e5d0 *a) {
     if (a) {
-        func_0204e5d4((struct Unk02016704 *) a);
+        a->~UnkStruct_0204e5d0();
         FreeObject(a);
     }
 }
@@ -162,7 +162,7 @@ static inline BOOL func_0204c5f8_inline3(UnkStruct_0200ab40 *a) {
 s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     struct Unk02016fb8X *d;
-    struct Unk02016704 *e;
+    class UnkStruct_02016094 *e;
     UnkStruct_0200ab40 *g;
     UnkStruct_020422a4 *f;
 
@@ -180,11 +180,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 func_0204c5f8_inline(mUnk_16c);
                 mUnk_16c = 0;
             }
-            e = (struct Unk02016704 *) operator new(0x64);
-            if (e) {
-                e = func_0204e5d0(e);
-            }
-            mUnk_16c = (struct Unk0204e640 *) e;
+            mUnk_16c = new UnkStruct_0204e5d0;
             data_020aa0c8.func_02000ff0(a);
         }
         case 1: {
@@ -214,8 +210,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             s32 a = data_020aa0c8.mUnk_1c;
             data_020aa0c8.func_02000ff0(1);
-            func_0204e5d8((struct Unk02016704 *) mUnk_16c, (struct Unk02016704 *) mUnk_29c,
-                          (struct Unk01ff8050B **) mUnk_04);
+            mUnk_16c->func_0204e5d8(mUnk_29c, (struct Unk01ff8050B **) mUnk_04);
             mUnk_304 = 4;
             if (mUnk_2f8) {
                 delete mUnk_2f8;
@@ -243,7 +238,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             s32 a = data_020aa0c8.mUnk_1c;
             data_020aa0c8.func_02000ff0(1);
             s32 i;
-            struct Unk02016fb8X *c = ((struct Unk02016704 *) mUnk_29c)->mUnk_22d0;
+            struct Unk02016fb8X *c = mUnk_29c->mUnk_27c[1].mUnk_fe0;
             mUnk_08 = (struct Unk0201a5f8 *) (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) c, 55);
             if (mUnk_04) {
                 for (i = 0; i < 4; i++) {
@@ -350,7 +345,7 @@ void CCommuFieldUpperNormal::func_v6() {
     v3 = (s32) mUnk_16c;
     if (v3 != 0) {
         if (v3 != 0) {
-            func_0204e5d4((struct Unk02016704 *) v3);
+            ((UnkStruct_0204e5d0 *) v3)->~UnkStruct_0204e5d0();
             FreeObject((void *) v3);
         }
         mUnk_16c = 0;
@@ -382,7 +377,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     ::func_0204e2d8(this, mUnk_04);
     func_0204e45c(mUnk_04);
     if (mUnk_16c != 0) {
-        func_0204e620((struct Unk0204e9e8Y *) mUnk_16c);
+        mUnk_16c->func_0204e620();
     }
     func_0204da00();
     v5 = data_020aa0c8.mUnk_1c;
@@ -398,7 +393,7 @@ void CCommuFieldUpperNormal::func_v8() {
 
     v1 = data_020aa0c8.mUnk_1c;
     data_020aa0c8.func_02000ff0(1);
-    func_020182e8((u8 *) mUnk_29c);
+    mUnk_29c->func_020182e8();
     data_020aa0c8.func_02000ff0(v1);
     v2 = mUnk_2f8;
     if (!v2) {
@@ -411,12 +406,12 @@ void CCommuFieldUpperNormal::func_v8() {
 void CCommuFieldUpperNormal::func_v9() {}
 
 void CCommuFieldUpperNormal::func_v10() {
-    struct Unk0204e640 *v1;
+    struct UnkStruct_0204e5d0 *v1;
     struct Unk020418ac *v2;
 
     v1 = mUnk_16c;
     if (v1 != 0) {
-        func_0204e640(v1);
+        v1->func_0204e640();
     }
     v2 = (struct Unk020418ac *) mUnk_2f8;
     if (v2 == 0) {
@@ -555,7 +550,7 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (mUnk_2f8 == 0 || !v1) {
         return;
     }
-    if (((struct Unk0204d278B *) mUnk_29c)->mUnk_22d0 == 0) {
+    if (mUnk_29c->mUnk_27c[1].mUnk_fe0 == 0) {
         return;
     }
     v1->vfunc_74();
@@ -792,7 +787,7 @@ void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
     if (a2 > 0) {
         v1 = a2 << 0xc;
         v2 = a3 << 0xc;
-        v3 = (s32) ((((s64) v1 << 0xc) / (s64) v2));
+        v3 = (((s64) v1 << 0xc) / v2);
         v4 = (s32) ((((s64) v3 * 0x38000) + 0x800) >> 12);
         if (v3 <= 0x333) {
             mUnk_2c[a1]->mUnk_04 = 0;
@@ -847,7 +842,7 @@ s32 CCommuFieldUpperNormal::func_0204da44() {
     if (mUnk_148 == 0) {
         return 1;
     }
-    if (func_0201973c((struct Unk0201973c *) mUnk_29c) == 0) {
+    if (mUnk_29c->func_0201973c() == 0) {
         return 0;
     }
     mUnk_149 = mUnk_149 | mUnk_148;
@@ -887,8 +882,8 @@ void CCommuFieldUpperNormal::func_0204daa0(s32 a1, s32 a2) {
     if (a2 < 0) {
         v1->func_02016fb8(1, data_020a7d58[a1], 0);
         a0->mUnk_29c->func_02016fb8(1, data_020a7d18[a1], 0);
-        func_020176a4((struct Unk020176a4Y *) a0->mUnk_29c, 1, data_020a7d58[a1]);
-        func_020176a4((struct Unk020176a4Y *) a0->mUnk_29c, 1, data_020a7d18[a1]);
+        a0->mUnk_29c->func_020176a4(1, data_020a7d58[a1]);
+        a0->mUnk_29c->func_020176a4(1, data_020a7d18[a1]);
         return;
     }
     v2 = a0->mUnk_e0[a2];
@@ -914,16 +909,16 @@ void CCommuFieldUpperNormal::func_0204dbd0() {
              ->mUnk_3c
          << 2;
     mUnk_f0[4] =
-        func_02019348((struct Unk0201973c *) mUnk_29c, 1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
+        mUnk_29c->func_02019348(1, 0, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 0x1d1);
 }
 
 s32 CCommuFieldUpperNormal::func_0204dc60() {
-    if (func_0201973c((struct Unk0201973c *) mUnk_29c) == 0) {
+    if (mUnk_29c->func_0201973c() == 0) {
         return 0;
     }
     mUnk_29c->func_02016f68(1, 0x3a, mUnk_f0[4], 0);
     mUnk_29c->func_02016fb8(1, 0x3a, 1);
-    mUnk_f0[5] = (void *) func_02017120((struct Unk02016c84Y *) mUnk_29c, 1, 0x3a);
+    mUnk_f0[5] = (void *) mUnk_29c->func_02017120(1, 0x3a);
     return 1;
 }
 
@@ -977,7 +972,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
         if (v6) {
             func_0200abb8((s32) v6);
         }
-        mUnk_f0[a1] = func_02019348((struct Unk0201973c *) mUnk_29c, 1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
+        mUnk_f0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172);
         mUnk_128[a1] = v5;
     }
     v11 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c((u16) v4->mUnk_08);
@@ -998,7 +993,7 @@ void CCommuFieldUpperNormal::func_0204dcd0(s32 a1) {
     if (v13) {
         func_0200abb8((s32) v13);
     }
-    mUnk_e0[a1] = func_02019348((struct Unk0201973c *) mUnk_29c, 1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
+    mUnk_e0[a1] = mUnk_29c->func_02019348(1, (a1 << 2) + 2, v14 + 0xe00, v15, v16, v17, v18);
     mUnk_118[a1] = v12;
 }
 
@@ -1158,7 +1153,7 @@ void CCommuFieldUpperNormal::func_0204e1cc(s32 a1, s32 a2) {
     v1 = func_020445a8(mUnk_04, a1);
     v2 = func_020445c4(mUnk_04, a1);
     v3 = func_020445e0(mUnk_04, a1);
-    v4 = (func_0201a5f8((struct Unk0201a5f8Y *) ((struct Unk02016704 *) mUnk_29c)->mUnk_22d0, a2))->mUnk_24;
+    v4 = (func_0201a5f8((struct Unk0201a5f8Y *) mUnk_29c->mUnk_27c[1].mUnk_fe0, a2))->mUnk_24;
     mUnk_29c->func_0201734c(1, a2, v4 + (v1 << 1), mUnk_29c->func_020174a8(1, a2));
     mUnk_29c->func_02016d6c(1, a2, 1);
     mUnk_29c->func_0201734c(1, a2 + 1, v4 + (v2 << 1), mUnk_29c->func_020174a8(1, a2 + 1));

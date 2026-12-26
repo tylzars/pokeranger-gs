@@ -251,13 +251,13 @@ void CDictionaryScene::func_v3() {
     for (s32 i = 0; i < mUnk_259c; i++) {
         mUnk_25a0->func_v10(i);
     }
-    func_020182e8((u8 *) &mUnk_20);
+    mUnk_20.func_020182e8();
 }
 
 void CDictionaryScene::func_v5() {}
 
 void CDictionaryScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_20);
+    mUnk_20.func_02018320();
 }
 
 void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
@@ -266,7 +266,7 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     UnkStruct_020aa770 *pD = &data_020aa770;
     v1 = mUnk_23ec[a2];
     mUnk_23a8[a1] = a2;
-    func_020168ac((Unk02016750 *) &mUnk_20, 0, 0xa, 0, 0, a1 * 0x10, 0xb0, 0x10);
+    mUnk_20.func_020168ac(0, 0xa, 0, 0, a1 * 0x10, 0xb0, 0x10);
     if (mUnk_252c <= a1) {
         return;
     }
@@ -283,8 +283,8 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
-        if (((Q0bdc *) ((s32) (*(UnkS32x2 *) &data_020bd32c).mUnk_00 +
-                        ((*(UnkS32x2 *) &data_020bd32c).mUnk_04 << 2)))
+        if (((Q0bdc *) ((*(UnkS32x2 *) &data_020bd32c).mUnk_00 +
+                        ((data_020bd32c).mUnk_04 << 2)))
                 ->a[v1 - 1] == 1) {
             mUnk_20.func_02016900(0, a1 + 0x10);
             return;
@@ -299,7 +299,7 @@ void CDictionaryScene::func_ov009_020d0c64() {
     struct UnkS32x2 *p;
 
     for (;;) {
-        p = (UnkS32x2 *) func_02017ca0((Unk02017ca0Z *) &mUnk_20);
+        p = (UnkS32x2 *) mUnk_20.func_02017ca0();
         if (!p) {
             return;
         }
@@ -318,7 +318,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
     for (i = 0; i < 0x50; i++) {
         mUnk_23ec[i] = -1;
     }
-    func_02017c94((s32 *) &mUnk_20);
+    mUnk_20.func_02017c94();
     switch (a1) {
         case 0:
             for (i = 0; i < 0x50; i++) {
@@ -624,12 +624,12 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                         mUnk_25a4 = 1;
                         return -2;
                     }
-                    if ((u16) (v5 & 0x20) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_20, 0, 9) != 0) {
+                    if ((u16) (v5 & 0x20) != 0 && mUnk_20.func_02016db0(0, 9) != 0) {
                         func_ov009_020d1d04();
                         mUnk_25a4 = 2;
                         return -2;
                     }
-                    if ((u16) (v4->mUnk_06 & 0x10) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_20, 0, 8) != 0) {
+                    if ((u16) (v4->mUnk_06 & 0x10) != 0 && mUnk_20.func_02016db0(0, 8) != 0) {
                         func_ov009_020d19b0();
                         mUnk_25a4 = 4;
                         return -2;
@@ -769,9 +769,9 @@ void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
         v6 = (v4[v3 + 1]) - v5 + 1;
     }
     OS_SPrintf((char *) sp14, "%d", v7);
-    a0->mUnk_20.func_02016750(0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
+    a0->mUnk_20.func_02016750(0, 0x11, sp14, 6, 4, 1, 0, 0);
     OS_SPrintf((char *) sp14, "%d", v6);
-    a0->mUnk_20.func_02016750(0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
+    a0->mUnk_20.func_02016750(0, 0x11, sp14, 0x13, 4, 1, 0, 0);
     a0->mUnk_20.func_02016878(0, 0x12, 0);
     (&a0->mUnk_20)
         ->func_02016750(0, 0x12, (void *) (s32) v1->func_0200918c(0x10000de, a0->mUnk_2534), 0, 0, 0xb, 0, 0);
@@ -935,7 +935,7 @@ void CDictionaryScene::func_ov009_020d219c() {
 
     mUnk_20.func_02017c64(1);
     v1 = &data_020aa770;
-    func_020177e0(&mUnk_20, 0, 0, 0, mUnk_23e8);
+    mUnk_20.func_020177e0(0, 0, 0, mUnk_23e8);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
     mUnk_20.func_02016878(0, 0xe, 0);
     mUnk_20.func_02016878(0, 0xf, 0);
@@ -1013,8 +1013,8 @@ void CDictionaryScene::func_ov009_020d26d0() {
     u8 sp14[4];
 
     v1 = &data_020aa770;
-    mUnk_23e8 = func_02017988((struct Unk02016c84Y *) &mUnk_20, 0, 0);
-    func_020177e0(&mUnk_20, 0, 0, 0, 0);
+    mUnk_23e8 = mUnk_20.func_02017988(0, 0);
+    mUnk_20.func_020177e0(0, 0, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     mUnk_20.func_02016878(0, 0xa, 0);
     mUnk_20.func_02016878(0, 0xb, 0);

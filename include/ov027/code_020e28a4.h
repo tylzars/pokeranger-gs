@@ -4,9 +4,8 @@
 #include "types.h"
 #include "main/code_0200910c.h"
 
+class UnkStruct_02016094;
 struct Unkov027_020e2664;
-struct Unk02016750;
-struct Unk02016c84Y;
 struct Unkov027_020e2aa8Z;
 struct Unkov027_020e2ae8Z;
 struct Unkov027_020e2bf8Z;
@@ -71,7 +70,7 @@ struct Unkov027_020e3000Z {
 
 struct Unkov027_020e30fcZ {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02016750 *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ s32 pad_0c[2];
     /* 14 */ s32 mUnk_14;
@@ -82,7 +81,7 @@ struct Unkov027_020e30fcZ {
 
 struct Unkov027_020e31c0Z {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02016750 *mUnk_04;
+    /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ s32 pad_0c[2];
     /* 14 */ s32 mUnk_14;
@@ -99,7 +98,7 @@ struct Unkov027_020e3254Z {
 
 struct Unkov027_020e3384Z {
     /* 0 */ s32 pad_00[1];
-    /* 4 */ struct Unk02016750 *mUnk_04;
+    /* 4 */ class UnkStruct_02016094 *mUnk_04;
     /* 8 */ void *mUnk_08;
 };
 

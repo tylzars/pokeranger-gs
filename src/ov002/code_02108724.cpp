@@ -90,15 +90,15 @@ s32 CFieldUpperSingle::func_v7() {
 }
 
 void CFieldUpperSingle::func_v8() {
-    func_020182e8((u8 *) &mUnk_08);
+    mUnk_08.func_020182e8();
 }
 
 void CFieldUpperSingle::func_v9() {
-    func_0201831c((s32) &mUnk_08);
+    mUnk_08.func_0201831c();
 }
 
 void CFieldUpperSingle::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_08);
+    mUnk_08.func_02018320();
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
@@ -132,13 +132,13 @@ s32 CFieldUpperPokemon::func_v7() {
 }
 
 void CFieldUpperPokemon::func_v8() {
-    func_020182e8((u8 *) &mUnk_40);
+    mUnk_40.func_020182e8();
 }
 
 void CFieldUpperPokemon::func_v9() {
-    func_0201831c((s32) &mUnk_40);
+    mUnk_40.func_0201831c();
 }
 
 void CFieldUpperPokemon::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_40);
+    mUnk_40.func_02018320();
 }

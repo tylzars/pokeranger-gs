@@ -5,13 +5,13 @@
 #include "main/code_02009e6c.h"
 #include "main/code_020422a4.h"
 
+class UnkStruct_02016094;
 struct Unk0204c16c;
 struct Unk0204bbf4;
 struct Unk0204bb5cY;
 struct Unk0204bb00_2;
 struct Unk01ff8050B;
 struct Unk02016538;
-struct Unk02016704;
 struct Unk02016fb8X;
 struct Unk0201a5f8;
 struct Unk0204b9a8;
@@ -26,7 +26,7 @@ struct Unk0204c210B;
 struct Unk0204c220Z;
 struct Unk0204c244;
 struct Unk0204c264A;
-struct Unk0204e640;
+class UnkStruct_0204e5d0;
 class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
@@ -206,7 +206,7 @@ public:
     /* 14a */ u8 pad_14a[0x2];
     /* 14c */ s32 mUnk_14c[4];
     /* 15c */ s32 mUnk_15c[4];
-    /* 16c */ struct Unk0204e640 *mUnk_16c;
+    /* 16c */ class UnkStruct_0204e5d0 *mUnk_16c;
     /* 170 */ s32 mUnk_170[4];
     /* 180 */ struct UnkStruct_0200ab40 *mUnk_180;
     /* 184 */ u8 mUnk_184[0x100];

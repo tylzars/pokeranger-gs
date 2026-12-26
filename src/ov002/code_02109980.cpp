@@ -143,13 +143,13 @@ s32 CFieldUpperLobby::func_v7() {
 }
 
 void CFieldUpperLobby::func_v8() {
-    func_020182e8((u8 *) &mUnk_08);
+    mUnk_08.func_020182e8();
 }
 
 void CFieldUpperLobby::func_v9() {
-    func_0201831c((s32) &mUnk_08);
+    mUnk_08.func_0201831c();
 }
 
 void CFieldUpperLobby::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_08);
+    mUnk_08.func_02018320();
 }

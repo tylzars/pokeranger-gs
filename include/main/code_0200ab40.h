@@ -15,7 +15,6 @@ struct Unk0200ad34B;
 struct CG2DCell;
 struct Unk0200b300D;
 struct Unk0200b4c0Y;
-struct Unk02016704;
 struct Unk02016704B;
 struct Unk02016fb8X;
 
@@ -66,22 +65,6 @@ struct Unk0200b300D {
 struct Unk02016704B {
     /* 0 */ s32 *mUnk_00;
     /* 4 */ u8 pad_04[0x1070];
-};
-
-struct Unk02016704 {
-    /* 0000 */ struct Unk01ff8050B *mUnk_00;
-    /* 0004 */ struct Unk02016704 *mUnk_04;
-    /* 0008 */ struct Unk01ff8050B **mUnk_08;
-    /* 000c */ s32 pad_0c[4];
-    /* 001c */ u8 mUnk_1c[0x14];
-    /* 0030 */ s32 mUnk_30;
-    /* 0034 */ s32 pad_34[7];
-    /* 0050 */ s32 mUnk_50;
-    /* 0054 */ s32 mUnk_54;
-    /* 0058 */ s32 pad_58[1152];
-    /* 1258 */ struct Unk02016704B mUnk_1258[1];
-    /* 22cc */ s32 pad_22cc[1];
-    /* 22d0 */ struct Unk02016fb8X *mUnk_22d0;
 };
 
 struct Unk02016fb8X {

@@ -591,7 +591,7 @@ void CSignScene::func_v3() {
     v1 = &mUnk_5a24;
     v1->func_v3();
     func_02020b80((Unk02020b80_2 *) &mUnk_10);
-    func_020182e8((u8 *) &mUnk_3558);
+    mUnk_3558.func_020182e8();
     data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
     data_020ab4a0.func_0200cf7c();
@@ -603,7 +603,7 @@ void CSignScene::func_v3() {
 void CSignScene::func_v5() {}
 
 void CSignScene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_3558);
+    mUnk_3558.func_02018320();
     data_020b4da4.func_0201d6b4();
 }
 
@@ -689,9 +689,9 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     v2->func_v3(0x20);
     MI_CpuFill8(&mUnk_5a18, 0, 0xc);
     MI_CpuFill8(&mUnk_5a38, 0, 0x18);
-    mUnk_5a18 = func_ov007_020d1d9c((s32) this, (s32) sp0.mUnk_00.mUnk_00[0], (s32) -1);
-    mUnk_5a1c = func_ov007_020d1d9c((s32) this, (s32) sp0.mUnk_00.mUnk_00[1], (s32) -1);
-    mUnk_5a20 = func_ov007_020d1d9c((s32) this, (s32) sp0.mUnk_00.mUnk_00[2], (s32) -1);
+    mUnk_5a18 = func_ov007_020d1d9c((s32) this, sp0.mUnk_00.mUnk_00[0], -1);
+    mUnk_5a1c = func_ov007_020d1d9c((s32) this, sp0.mUnk_00.mUnk_00[1], -1);
+    mUnk_5a20 = func_ov007_020d1d9c((s32) this, sp0.mUnk_00.mUnk_00[2], -1);
     mUnk_5a3c = 0;
     v3 = mUnk_5a24.func_02012934(0, 1);
     if (v3) {

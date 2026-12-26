@@ -43,7 +43,7 @@ void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
     if (a1 > 0) {
         do {
             func_0201bfb8(a0, 2, 1, 0);
-            func_02017fe0((struct Unk02017fe0Y *) a0->mUnk_00);
+            a0->mUnk_00->func_02017fe0();
             v1++;
         } while (v1 < a1);
     }
@@ -79,8 +79,8 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     s32 j;
 
     v2 = data_020aa2d4->mUnk_08;
-    func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xe, (s32) 0x1000117);
-    func_02008e30((Unk02008e30 *) &data_020aa714, (s32) 1, (s32) 0, (s32) 0xf, (s32) 0x1000116);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xe, 0x1000117);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000116);
     data_020aa2d4->func_02002960(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
     v1->func_v2(3);
@@ -355,17 +355,17 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
             func_0200b874(&mUnk_780[1], 3);
         } else if (v2->mUnk_0c != 0) {
             v15 = v2->mUnk_04;
-            if (v15 < 0x68 && (u32) (v17 = v2->mUnk_06) >= 0x40 && v17 < 0x80) {
+            if (v15 < 0x68 && (v17 = v2->mUnk_06) >= 0x40 && v17 < 0x80) {
                 mUnk_8b4 = 1;
                 func_0200b874(&mUnk_780[0], 1);
-            } else if (v15 >= 0x98 && v15 < 0x100 && (u32) (v16 = v2->mUnk_06) >= 0x40 && v16 < 0x80) {
+            } else if (v15 >= 0x98 && v15 < 0x100 && (v16 = v2->mUnk_06) >= 0x40 && v16 < 0x80) {
                 mUnk_8b4 = 2;
                 func_0200b874(&mUnk_780[1], 3);
             }
         } else if (v8 != 0) {
             v9 = v2->mUnk_0e;
             if (v9 != 0) {
-                if (v8 == 1 && v2->mUnk_04 < 0x68 && (u32) (v13 = v2->mUnk_06) >= 0x40 && v13 < 0x80) {
+                if (v8 == 1 && v2->mUnk_04 < 0x68 && (v13 = v2->mUnk_06) >= 0x40 && v13 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         func_0201cfa4_se(&data_020b617c, mUnk_3d8, 5, 0xe3, 0x16f);
                     }
@@ -374,8 +374,8 @@ s32 UnkStruct_0201c520::func_0201cfa4() {
                     mUnk_8b8 = 5;
                     mUnk_8ac = 0x14;
                     mUnk_8b4 = 0;
-                } else if (v8 == 2 && (u32) (v10 = v2->mUnk_04) >= 0x98 && v10 < 0x100 &&
-                           (u32) (v11 = v2->mUnk_06) >= 0x40 && v11 < 0x80) {
+                } else if (v8 == 2 && (v10 = v2->mUnk_04) >= 0x98 && v10 < 0x100 &&
+                           (v11 = v2->mUnk_06) >= 0x40 && v11 < 0x80) {
                     if (mUnk_3c0 == 1) {
                         func_0201cfa4_se(&data_020b617c, mUnk_3d8, 6, 0xe4, 0x173);
                     }
@@ -671,7 +671,7 @@ void func_0201dcc0(UnkStruct_0201c520 *a0) {
 }
 
 static inline s32 GetObjCharVramMode() {
-    return (s32) (reg_GX_DISPCNT & 0x300010);
+    return reg_GX_DISPCNT & 0x300010;
 }
 void UnkStruct_0201c520::func_0201dd18() {
     Unk0200b91c *v1;

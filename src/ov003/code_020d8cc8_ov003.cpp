@@ -139,14 +139,14 @@ void CCaptureUpperResultScreen::func_ov003_020d8f48() {
     v2 = mUnk_23b0;
     if (v2 > 0x2d) {
         v3 = (v2 - 0x2d) << 8;
-        func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, 0x17, v3 + 0x1000, v3 + 0x1000);
-        func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, 0x18, v3 + 0x1000, v3 + 0x1000);
+        mUnk_08.func_02016d1c(0, 0x17, v3 + 0x1000, v3 + 0x1000);
+        mUnk_08.func_02016d1c(0, 0x18, v3 + 0x1000, v3 + 0x1000);
         v5 = v3 * 8 >> 0xc;
         mUnk_08.func_0201734c(0, 0x17, v5 + 0xcb, 0x58);
         mUnk_08.func_0201734c(0, 0x18, 0xbd - v5, 0x58);
     } else {
-        func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, 0x17, 0x1000, 0x1000);
-        func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, 0x18, 0x1000, 0x1000);
+        mUnk_08.func_02016d1c(0, 0x17, 0x1000, 0x1000);
+        mUnk_08.func_02016d1c(0, 0x18, 0x1000, 0x1000);
         mUnk_08.func_0201734c(0, 0x17, 0xcb, 0x58);
         mUnk_08.func_0201734c(0, 0x18, 0xbd, 0x58);
     }
@@ -213,12 +213,12 @@ void CCaptureUpperResultScreen::func_ov003_020d8f48() {
         if (v15 >= 8) {
             mUnk_08.func_02016d6c(0, v16 + 0x19, 1);
             v15 -= 8;
-            func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, v16 + 0x19, 0x1000, 0x1000);
+            mUnk_08.func_02016d1c(0, v16 + 0x19, 0x1000, 0x1000);
             mUnk_08.func_0201734c(0, v16 + 0x19, v17, 0x78);
         } else if (v15 > 0) {
             v14 = (v14 & 0x7fff) >> 3;
             mUnk_08.func_02016d6c(0, v16 + 0x19, 1);
-            func_02016d1c((Unk02016c84Y *) &mUnk_08, 0, v16 + 0x19, v14, 0x1000);
+            mUnk_08.func_02016d1c(0, v16 + 0x19, v14, 0x1000);
             mUnk_08.func_0201734c(0, v16 + 0x19, v18, 0x78);
             v15 = 0;
         } else {
@@ -301,7 +301,7 @@ void func_ov003_020d9744(Unkov003_020d9744 *a0, s32 a1) {
     s32 v3;
 
     a0->mUnk_23a4 = a0->mUnk_23a4 | 8;
-    func_02016c08((Unk02016c08X_2 *) a0->mUnk_08, 0, 1);
+    ((UnkStruct_02016094 *) a0->mUnk_08)->func_02016c08(0, 1);
     v1 = a0->mUnk_243c;
     v2 = v1->mUnk_08;
     func_ov003_020e3164((Unkov003_020df8bc_4 *) v1);

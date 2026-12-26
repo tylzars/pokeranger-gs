@@ -56,7 +56,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
                 v6 = v5 << 0xc;
                 mUnk_68 = mUnk_70;
                 mUnk_70 = mUnk_70 + (v5 << 0xc);
-                mUnk_6c = (s32) ((((s64) v6 << 0xc) / 0x13000));
+                mUnk_6c = (((s64) v6 << 0xc) / 0x13000);
                 if (v5 > 0) {
                     mUnk_5c = 0;
                     mUnk_64 = 0;
@@ -217,7 +217,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     mUnk_60 = mUnk_3c;
     mUnk_64 = mUnk_40;
     mUnk_68 = mUnk_44 << 0xc;
-    mUnk_6c = (s32) ((((s64) v18 << 0xc) / 0x13000));
+    mUnk_6c = (((s64) v18 << 0xc) / 0x13000);
     mUnk_70 = v13 - mUnk_38 << 0xc;
     mUnk_7c = 0;
 }
@@ -238,7 +238,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df6a0() {
     s32 v4;
     s32 v6;
 
-    if (func_02016db0((struct Unk02016db0Y *) mUnk_08, mUnk_10, 0x28) != 0) {
+    if (((UnkStruct_02016094 *) mUnk_08)->func_02016db0(mUnk_10, 0x28) != 0) {
         v1 = gGameData.func_02001d9c();
         if (v1->mUnk_0c != 0) {
             v4 = v1->mUnk_06;

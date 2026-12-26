@@ -91,7 +91,7 @@ void CCommuIcon::func_v0(s32 a1) {
             }
             CCommuFieldUpper *v5 = data_020b99f4;
             if (v5) {
-                func_0204ef0c((struct Unk0204ef0c *) v5->mUnk_04->mUnk_16c, v4);
+                v5->mUnk_04->mUnk_16c->func_0204ef0c(v4);
             }
             mUnk_08[i]->func_v5(1, 1);
             mUnk_08[i]->func_02010968(0);

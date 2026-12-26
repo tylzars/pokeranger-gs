@@ -43,8 +43,6 @@ struct Unk0200d080;
 struct Unk02010668;
 struct Unk0201620cY;
 struct Unk02016538;
-struct Unk02017ca0Z;
-struct Unk02017f7cY;
 struct UnkStruct_0200ab40;
 struct Unk0203eadc;
 struct Unk0203f870;

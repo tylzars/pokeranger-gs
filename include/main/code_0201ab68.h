@@ -2,11 +2,11 @@
 
 #include "types.h"
 
+class UnkStruct_02016094;
 struct Unk0201b624Y;
 struct Unk0201b328Y;
 struct Unk0201b7f8Y;
 struct Unk02016fb8X;
-struct Unk02017b80;
 struct Unk0201a5f8;
 struct Unk0201ad20;
 struct Unk0201ad8c;
@@ -138,5 +138,5 @@ void func_0201b470(struct Unk0201b470 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a
 void func_0201b5a8(struct Unk0201b5a8 *a0);
 struct Unk0201b7f8Y *func_0201b614(struct Unk0201b7f8Y *a0);
 void func_0201b620(void *a0);
-void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+void func_0201b624(struct Unk0201b624Y *a0, class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13);

@@ -44,9 +44,9 @@ void func_0201ab94(struct Unk0201ad20 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         a0->mUnk_14.mUnk_04 = v2;
     }
     if (a0->mUnk_40 == 0) {
-        a0->mUnk_34 = (UnkStruct_0201ac14 *) func_02018bdc(a0->mUnk_30, a0->mUnk_2c->mUnk_2c, a1, &a0->mUnk_14, a2);
+        a0->mUnk_34 = (UnkStruct_0201ac14 *) a0->mUnk_30->func_02018bdc(a0->mUnk_2c->mUnk_2c, a1, &a0->mUnk_14, a2);
     } else {
-        a0->mUnk_34 = (UnkStruct_0201ac14 *) func_02018a3c(a0->mUnk_30, a0->mUnk_2c->mUnk_2c, a1, &a0->mUnk_14, a2);
+        a0->mUnk_34 = (UnkStruct_0201ac14 *) a0->mUnk_30->func_02018a3c(a0->mUnk_2c->mUnk_2c, a1, &a0->mUnk_14, a2);
     }
 }
 
@@ -432,7 +432,7 @@ struct Unk0201b624Y {
     /* fc */ s32 mUnk_fc;
 };
 
-void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+void func_0201b624(struct Unk0201b624Y *a0, class UnkStruct_02016094 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
     s32 v1;
     s32 v3;
@@ -461,10 +461,10 @@ void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 
     a0->mUnk_38 = a0->mUnk_30;
     a0->mUnk_3c = a0->mUnk_30 + (a0->mUnk_20 - 3 << 0x10);
     a0->mUnk_40 = 0;
-    a0->mUnk_58 = func_02016cd0((struct Unk02016c84Y *) a0->mUnk_00[0].mUnk_00, 0, a0->mUnk_44);
+    a0->mUnk_58 = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016cd0(0, a0->mUnk_44);
     a0->mUnk_54 = a0->mUnk_58;
     a0->mUnk_5c = a0->mUnk_58;
-    v3 = func_02016cd0((struct Unk02016c84Y *) a0->mUnk_00[0].mUnk_00, 0, a0->mUnk_48);
+    v3 = ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_02016cd0(0, a0->mUnk_48);
     a0->mUnk_64 = v3;
     a0->mUnk_60 = v3;
     a0->mUnk_68 = a0->mUnk_64;
@@ -481,7 +481,7 @@ void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 
         a0->mUnk_7c[v4].mUnk_04 = z9;
     }
     v6 = -a6;
-    func_020177e0((void *) a0->mUnk_00[0].mUnk_00, 0, 0, 0, v6);
-    func_020177e0((void *) a0->mUnk_00[0].mUnk_00, 0, a0->mUnk_2c, 0, v6);
+    ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020177e0(0, 0, 0, v6);
+    ((UnkStruct_02016094 *) a0->mUnk_00[0].mUnk_00)->func_020177e0(0, a0->mUnk_2c, 0, v6);
     a0->mUnk_74 = 1;
 }

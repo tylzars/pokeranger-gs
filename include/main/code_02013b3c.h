@@ -320,24 +320,37 @@ struct Unk02015bfcB {
     /* 10 */ u16 mUnk_10;
 };
 
+struct Unk02016fb8X;
+struct Unk02019f44;
+struct Unk02019b54Z;
+struct Unk0201a694_2;
+struct Unk02018624B;
+struct Unk0201b7f8Y;
+struct UnkS32x4;
+class COBJText;
+class CBGText;
 struct UnkStruct_0200ab40;
 void *operator new(unsigned long a);
 void FreeObject(void *a);
 
 struct UnkStruct_02016148B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x10];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
 };
 
 struct UnkStruct_02016148 {
     UnkStruct_02016148();
     ~UnkStruct_02016148();
 
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
+    /* 0000 */ class COBJText *mUnk_00;
+    /* 0004 */ class CBGText *mUnk_04;
     /* 0008 */ struct UnkStruct_0200ab40 mUnk_08[8];
     /* 03c8 */ s32 mUnk_3c8;
     /* 03cc */ s32 mUnk_3cc;
@@ -347,8 +360,8 @@ struct UnkStruct_02016148 {
     /* 0f18 */ s32 mUnk_f18[24];
     /* 0f78 */ s32 mUnk_f78[24];
     /* 0fd8 */ s32 mUnk_fd8;
-    /* 0fdc */ s32 *mUnk_fdc;
-    /* 0fe0 */ s32 mUnk_fe0;
+    /* 0fdc */ struct Unk0201a694_2 **mUnk_fdc;
+    /* 0fe0 */ struct Unk02016fb8X *mUnk_fe0;
     /* 0fe4 */ struct UnkStruct_02016148B mUnk_fe4[4];
 };
 
@@ -391,6 +404,62 @@ public:
     s32 func_02018fc4();
     void func_02019218(s32 a1, UnkStruct_0200ab40 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
+    void func_0201633c(s32 a1, s32 a2, s32 a3);
+    void func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_0201643c(s32 a1, s32 a2);
+    void func_02016468(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_020164b0(s32 a1);
+    s32 func_02016538();
+    void func_020165d8(s32 a1);
+    s32 func_02016660();
+    void func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    s8 *func_02016808(s32 a1, s32 a2, void *a3, s32 a4);
+    void func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_020169a8();
+    s32 func_02016a28(void *a1, s32 a2);
+    void func_02016b24(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_02016b70(s32 a1, s32 a2);
+    s32 func_02016bbc(s32 a1, s32 a2);
+    void func_02016c08(s32 a1, s32 a2);
+    s32 func_02016cd0(s32 a1, s32 a2);
+    void func_02016d1c(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_02016db0(s32 a1, s32 a2);
+    void func_02016f14(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_02016ffc(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_0201704c(s32 a1, s32 a2);
+    void func_02017090(s32 a1, s32 a2);
+    void func_020170d4(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_02017120(s32 a1, s32 a2);
+    s32 func_0201716c(s32 a1, s32 a2);
+    void func_020171b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_0201720c(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_0201725c(s32 a1, s32 a2);
+    s32 func_020172ac(s32 a1, s32 a2);
+    void func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_020176a4(s32 a1, s32 a2);
+    void func_02017708(s32 a1, s32 a2, s32 a3);
+    void func_020177e0(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_02017964(s32 a1, s32 a2);
+    s32 func_02017988(s32 a1, s32 a2);
+    void func_020179ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void func_02017c94();
+    void *func_02017ca0();
+    void func_02017f7c(s32 a1);
+    void func_02017fe0();
+    void func_0201803c();
+    void func_02018248();
+    s32 func_020182e8();
+    void func_0201831c();
+    void func_02018320();
+    struct Unk02019b54Z *func_02018574(s32 a1, s32 a2);
+    struct Unk02018624B *func_02018624(s32 a1, s32 a2);
+    struct UnkStruct_0200ab40 *func_02018650(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    s32 func_020188bc();
+    void *func_02018a3c(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    CBGText *func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+    struct UnkStruct_0200ab40 *func_02019348(s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    s32 func_0201973c();
+
     inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {
         s32 e = func_02017408(a, b);
         s32 f = func_020174a8(a, b);
@@ -410,10 +479,30 @@ public:
     void func_02016ed0(s32 a1, s32 a2);
     void func_02017d5c();
 
-    /* 0000 */ u8 pad_00[0x274];
+    /* 0000 */ s32 mUnk_00;
+    /* 0004 */ s32 mUnk_04;
+    /* 0008 */ s32 mUnk_08[8];
+    /* 0028 */ s32 mUnk_28[8];
+    /* 0048 */ s32 mUnk_48[8];
+    /* 0068 */ s32 mUnk_68;
+    /* 006c */ s32 mUnk_6c[24];
+    /* 00cc */ s32 mUnk_cc[24];
+    /* 012c */ s32 mUnk_12c[24];
+    /* 018c */ s32 mUnk_18c[24];
+    /* 01ec */ s32 mUnk_1ec[24];
+    /* 024c */ struct Unk02019f44 *mUnk_24c;
+    /* 0250 */ s32 mUnk_250;
+    /* 0254 */ s32 mUnk_254;
+    /* 0258 */ s32 mUnk_258;
+    /* 025c */ s32 mUnk_25c;
+    /* 0260 */ s32 mUnk_260;
+    /* 0264 */ s32 mUnk_264;
+    /* 0268 */ s32 mUnk_268;
+    /* 026c */ s32 mUnk_26c;
+    /* 0270 */ s32 mUnk_270;
     /* 0274 */ s32 mUnk_274;
     /* 0278 */ s32 mUnk_278;
     /* 027c */ struct UnkStruct_02016148 mUnk_27c[2];
-    /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 mUnk_2368[0x20];
+    /* 2364 */ struct Unk0201b7f8Y *mUnk_2364;
+    /* 2368 */ s32 (*mUnk_2368[8])(...);
 };

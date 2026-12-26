@@ -288,13 +288,13 @@ s32 CSubMap002Scene::func_v2() {
 }
 
 void CSubMap002Scene::func_v3() {
-    func_020182e8((u8 *) &mUnk_14);
+    mUnk_14.func_020182e8();
 }
 
 void CSubMap002Scene::func_v5() {}
 
 void CSubMap002Scene::func_v7(s32 a1) {
-    func_02018320((Unk02018320 *) &mUnk_14);
+    mUnk_14.func_02018320();
 }
 
 struct Unkov012_020d0e58E {
@@ -363,6 +363,6 @@ void CSubMap002Scene::func_ov012_020d0e58() {
         ->func_02016750(0, 0xc, (void *) (s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v10), 0x34, 6, 7,
                         1, 0);
     (&p->mUnk_14)
-        ->func_02016750(0, 0xd, (void *) ((s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)), 0x34,
+        ->func_02016750(0, 0xd, (((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)), 0x34,
                         6, 1, 1, 0);
 }

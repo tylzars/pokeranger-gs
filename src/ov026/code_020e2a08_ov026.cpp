@@ -184,12 +184,12 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             mUnk_04->func_02016d6c(1, v4 + 0x14, data_020bd32c.func_0205dff8(v11) == 0);
             mUnk_04->func_0201734c(1, v4 + 0x14, v1 + 0x10, v2 + 4);
             if (v5 == a1) {
-                func_02017090((Unk02017090Y *) mUnk_04, 1, v4 + 4);
-                func_02017090((Unk02017090Y *) mUnk_04, 1, v4 + 0xc);
+                mUnk_04->func_02017090(1, v4 + 4);
+                mUnk_04->func_02017090(1, v4 + 0xc);
                 mUnk_04->func_02016ed0(1, v4 + 0x14);
             } else {
-                func_0201704c((Unk0201704cX *) mUnk_04, 1, v4 + 4);
-                func_0201704c((Unk0201704cX *) mUnk_04, 1, v4 + 0xc);
+                mUnk_04->func_0201704c(1, v4 + 4);
+                mUnk_04->func_0201704c(1, v4 + 0xc);
                 mUnk_04->func_02016e8c(1, v4 + 0x14);
             }
             func_ov026_020e3550(v7, v1 / 8, v2 / 8);
@@ -256,7 +256,7 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, (const char *) ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6,
+    mUnk_04->func_02016750(1, 0, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6,
                            3, 1, 0);
 }
 

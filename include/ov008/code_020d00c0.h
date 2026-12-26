@@ -5,7 +5,6 @@
 #include "main/code_02060000.h"
 #include "types.h"
 
-struct Unk02017ca0Z;
 
 class CBrowserScene : public CScene {
 public:
