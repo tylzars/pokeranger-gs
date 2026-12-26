@@ -259,7 +259,8 @@ public:
     /* 028c */ CCapturePokemonScriptManage mUnk_28c;
     /* 0294 */ struct ScriptBlock *mUnk_294;
     /* 0298 */ ScriptRunner mUnk_298[2];
-    /* 02e0 */ u8 pad_2e0[0x254];
+    /* 02e0 */ u8 mUnk_2e0[0x200];
+    /* 04e0 */ u8 mUnk_4e0[0x54];
     /* 0534 */ u8 mUnk_534;
     /* 0535 */ u8 pad_535[0x1ab];
     /* 06e0 */ s32 mUnk_6e0;

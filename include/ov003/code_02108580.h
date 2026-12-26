@@ -4,7 +4,6 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02105720.h"
 
-struct Unkov003_02108dc0;
 class CSkyMenuState;
 struct Unkov003_0210884cB;
 

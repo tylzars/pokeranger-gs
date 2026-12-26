@@ -350,27 +350,11 @@ void CSkyMenuState::func_v3() {
     func_0200b91c(&mUnk_1f0[1], func_ov003_02108d38_inline(), data_020aa7d4, &mUnk_358);
 }
 
-struct Unkov003_02108dc0B {
-    /* 00 */ u8 pad_00[0x100];
-};
-
-struct Unkov003_02108dc0 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x354];
-    /* 360 */ s32 mUnk_360;
-    /* 364 */ struct Unkov003_02108dc0B mUnk_364[6];
-    /* 964 */ u8 pad_964[0x8];
-    /* 96c */ s32 mUnk_96c;
-    /* 970 */ s32 mUnk_970;
-};
-
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
     reg_G2_WIN0H = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
     reg_G2_WIN0V = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
 }
 void CSkyMenuState::func_v4() {
-    struct Unkov003_02108dc0 *a0 = (Unkov003_02108dc0 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -378,20 +362,20 @@ void CSkyMenuState::func_v4() {
     u32 pl1;
 
     MI_StopDma(2);
-    if ((a0->mUnk_08 & 4) != 0) {
+    if ((mUnk_08 & 4) != 0) {
         reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x3f;
         reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x37;
-        SetMainWnd0Position(0, a0->mUnk_96c, 0xff, a0->mUnk_970);
+        SetMainWnd0Position(0, mUnk_96c, 0xff, mUnk_970);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-        v3 = a0->mUnk_360;
-        WaitAndStartDmaTransfer(2, (const void *) &a0->mUnk_364[v3 + (v3 << 1)], (void *) 0x400001c, 4);
-        a0->mUnk_360 = a0->mUnk_360 ^ 1;
+        v3 = mUnk_360;
+        WaitAndStartDmaTransfer(2, (const void *) mUnk_364[v3], (void *) 0x400001c, 4);
+        mUnk_360 = mUnk_360 ^ 1;
     } else {
         GX_SetVisibleWnd(0);
         reg_G2_BG2OFS = 0;
         reg_G2_BG3OFS = 0;
     }
-    if (!((a0->mUnk_08 & 2) == 0)) {
+    if (!((mUnk_08 & 2) == 0)) {
         pl1 = GX_GetVisiblePlane();
         GX_SetVisiblePlane(pl1 | 8);
     } else {
