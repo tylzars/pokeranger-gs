@@ -424,7 +424,7 @@ void CReleaseScene::func_ov002_0211734c() {
             return;
         }
         v4 = (s32 *) data_020bd37c.func_0205f25c(v3);
-        func_ov002_02117438(v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
+        func_ov002_02117438(v2, *v4 + 0x6b7, (Unk0205f25c *) v4);
         v2++;
     } while (v2 < mUnk_18);
 }
@@ -443,17 +443,7 @@ void CReleaseScene::func_ov002_021173e8() {
     } while (v1 < 8);
 }
 
-struct Unkov002_02117438V {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 pad_30[0x2];
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 pad_33[0x17];
-    /* 4a */ s8 mUnk_4a;
-    /* 4b */ s8 mUnk_4b;
-};
-
-void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438V *a3) {
+void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
     CActor *v2;
     s32 v3;
     CActor *v4;

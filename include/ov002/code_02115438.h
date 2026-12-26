@@ -22,22 +22,13 @@ public:
     s32 func_ov002_02115f34(void *a1, CCommuDataManager *a2);
     s32 func_ov002_02115fa8(CFieldContext *a1);
     s32 func_ov002_02115ffc(CFieldContext *a1, CCommuDataManager *a2);
-    s32 func_ov002_02115b1c(void *a1x, class CCommuDataManager *a2);
+    s32 func_ov002_02115b1c(class CCommuWaitingRoomContext *a1, class CCommuDataManager *a2);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ u8 mUnk_9c;
     /* 9d */ u8 pad_9d[0x3];
-};
-
-class UnkStruct_02115438 : public CFieldPlayer {
-public:
-    /* 890 */ u8 pad_890[0x4];
-    /* 894 */ struct Unk020031ac mUnk_894;
-    /* 89c */ struct Unk020031ac mUnk_89c;
-    /* 8a4 */ u8 pad_8a4[0x4];
-    /* 8a8 */ u16 mUnk_8a8;
 };
 
 s32 func_ov002_02115970(s32 a0);

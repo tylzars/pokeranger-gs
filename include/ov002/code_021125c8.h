@@ -54,7 +54,7 @@ class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
     void NNSi_G2dTextCanvasDrawText(s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5, s32 a6);
-    void func_ov002_021131b0(s32 *a1);
+    void func_ov002_021131b0(struct Unkov002_021131dc *a1);
     void func_ov002_021131dc(struct Unkov002_021131dc *a1);
     void func_ov002_02113304(struct Unkov002_02113304 *a1);
     void func_ov002_02113628(s32 a1);

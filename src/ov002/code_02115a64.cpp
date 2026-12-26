@@ -1,5 +1,6 @@
 #include "unk_virtuals.h"
 #include "ov002/code_02115438.h"
+#include "ov002/code_02114a78.h"
 #include "main/code_0201c47c.h"
 #include "ov002/code_020db61c.h"
 #include "main/code_02003060.h"
@@ -45,29 +46,10 @@ void CCommuWaitingRoomState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 0:
         default:
-            func_ov002_02115b1c(a1, v2);
+            func_ov002_02115b1c((CCommuWaitingRoomContext *) a1, v2);
             break;
     }
 }
-
-struct Unkov002_02115b1c_2 {
-    /* 0000 */ struct Unkov002_02115b1cC_2 *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc0];
-    /* 00c4 */ s32 mUnk_c4;
-    /* 00c8 */ u8 pad_c8[0x1c];
-    /* 00e4 */ s32 mUnk_e4;
-    /* 00e8 */ u8 pad_e8[0x1e7c];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u8 pad_1f68[0x414];
-    /* 237c */ s32 mUnk_237c;
-    /* 2380 */ u8 pad_2380[0x3448];
-    /* 57c8 */ s32 mUnk_57c8;
-};
-
-struct Unkov002_02115b1cC_2 {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
 
 static inline s32 func_ov002_02115b1c_inline(Vec3 *a0) {
     if (a0->x >= 0xf0000 && a0->x < 0x130000 && a0->y >= 0x1d8000 && a0->y < 0x1f0000) {
@@ -76,8 +58,7 @@ static inline s32 func_ov002_02115b1c_inline(Vec3 *a0) {
     return 0;
 }
 
-s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, CCommuDataManager *a2) {
-    struct Unkov002_02115b1c_2 *a1 = (struct Unkov002_02115b1c_2 *) a1x;
+s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CCommuDataManager *a2) {
     s32 v1;
     class UnkStruct_0201c520 *v3;
     CFieldPlayer *v2;
@@ -91,13 +72,13 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, CCommuDataManager *a2
     v5 = 0xffefcfff;
     a1->mUnk_1f64 = v5;
     v3 = &data_020b4da4;
-    v2 = ((CFieldContext *) a1)->func_v11(v5 >> 0x15);
-    a1->mUnk_c4 = (s32) ((CFieldContext *) a1)->func_v11(-1);
+    v2 = a1->func_v11(v5 >> 0x15);
+    a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
     v4 = &data_020b874c.mUnk_117c;
-    a1->mUnk_e4 = 0;
+    a1->mUnk_b0.mUnk_34 = 0;
     if (!*v4) {
         if (mUnk_04) {
-            mUnk_04->func_v9((CFieldContext *) a1);
+            mUnk_04->func_v9(a1);
         }
     } else {
         v2->func_ov002_021005e0();
@@ -108,7 +89,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, CCommuDataManager *a2
         }
     }
     if (!v1 && !data_020b874c.mUnk_1180[0]) {
-        if (func_ov002_0211635c((CCommuContext *) a1)) {
+        if (func_ov002_0211635c(a1)) {
             if (!a1->mUnk_57c8) {
                 a1->mUnk_57c8 = 1;
                 mUnk_98 = 1;

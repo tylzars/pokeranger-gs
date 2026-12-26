@@ -76,7 +76,6 @@ class CDemoState;
 class CSignMemoInputState;
 
 class CDoubleScreenContext;
-struct Unkov002_02117438V;
 struct Unk02046dac {
     /* 0 */ s32 mUnk_00[4];
 };
@@ -1007,7 +1006,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 func_v13();
-    void func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438V *a3);
+    void func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3);
     struct Unk02010668 *func_ov002_02117598(s32 a1, s32 a2);
     void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov002_02117e00(s32 a1);

@@ -96,7 +96,7 @@ void CCommuTextPrimitive::func_v4() {
     mUnk_3c.mUnk_18 = mUnk_38;
     mUnk_3c.mUnk_1c = 0;
     mUnk_3c.mUnk_20 = 0x7fff;
-    func_ov002_021131b0((s32 *) &mUnk_3c);
+    func_ov002_021131b0(&mUnk_3c);
     mUnk_60.mUnk_04 = 0x40;
     mUnk_60.mUnk_08 = mUnk_60.mUnk_0a = 0;
     mUnk_60.mUnk_0c = 0x80;
@@ -277,7 +277,7 @@ void CCommuTextPrimitive::func_v9(struct Unk020031ac a1) {
     func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 
-void CCommuTextPrimitive::func_ov002_021131b0(s32 *a1) {
+void CCommuTextPrimitive::func_ov002_021131b0(struct Unkov002_021131dc *a1) {
     mUnk_10 = (s32) func_020010ec(0x40, 4);
-    func_ov002_021131dc((struct Unkov002_021131dc *) a1);
+    func_ov002_021131dc(a1);
 }

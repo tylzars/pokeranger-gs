@@ -191,20 +191,11 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
 
 void CCommuFieldAuthoringEventState::func_v3() {}
 
-struct Unkov002_02112b80 {
-    /* 0000 */ struct Unkov002_02112b80B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1ea0];
-    /* 1ea4 */ CActorDataManage mUnk_1ea4;
-};
-
-struct Unkov002_02112b80B {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
+s32 ExecInstructions(...);
+s32 func_02021b1c(...);
 
 void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
-    struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
     data_ov002_02126138.func_02012ae0();
-    a1->mUnk_1ea4.func_0200e978();
-    (((CFieldContext *) a1)->func_v11(-1))->func_02010a04(0, 0);
+    param_1->mUnk_1ea4.func_0200e978();
+    (param_1->func_v11(-1))->func_02010a04(0, 0);
 }

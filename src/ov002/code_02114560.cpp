@@ -497,7 +497,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     }
     mUnk_5798[a1] = r;
 
-    UnkStruct_02115438 *q = (UnkStruct_02115438 *) data_ov002_0212c838.func_02012dd0(a1);
+    CCommuPlayer *q = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(a1);
     struct Unk020031ac v;
 
     struct Unk020422a4B *t = &data_020b874c.mUnk_12c[a1].mUnk_21a;
