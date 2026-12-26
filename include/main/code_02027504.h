@@ -10,8 +10,6 @@
 #include "main/code_0200e470.h"
 #include "main/code_0200df78.h"
 
-struct Unk02027504Y;
-struct Unk02022d24Z;
 struct Unk02029a60;
 class UnkStruct_02029a00;
 struct Unk0200bbbcY;
@@ -24,17 +22,6 @@ struct Unk020a3090 {
     /* 2 */ u8 mUnk_02[8];
 };
 
-struct Unk02022d24Z {
-    /* 000 */ s32 pad_00[314];
-    /* 4e8 */ class UnkStruct_02029a00 mUnk_4e8;
-    /* 7e8 */ u8 mUnk_7e8[0x8c];
-    /* 874 */ struct Unk02029a60 *mUnk_874;
-    /* 878 */ struct Unk02029a60 *mUnk_878;
-    /* 87c */ struct Unk02029a60 *mUnk_87c;
-    /* 880 */ struct Unk02029a60 *mUnk_880;
-    /* 884 */ struct Unk02029a60 *mUnk_884;
-};
-
 struct Unk0202f6d4Z {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 pad_04[21];
@@ -44,16 +31,6 @@ struct Unk0202f6d4Z {
     /* 74 */ s32 pad_74[3];
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
-};
-
-struct Unk02027a38 {
-    /* 000 */ u8 pad_00[0x3a0];
-    /* 3a0 */ class CEnvEffectEmitterMap *mUnk_3a0[20];
-    /* 3f0 */ s32 mUnk_3f0;
-    /* 3f4 */ u8 pad_3f4[0x484];
-    /* 878 */ u8 *mUnk_878;
-    /* 87c */ u8 *mUnk_87c;
-    /* 880 */ u8 *mUnk_880;
 };
 
 struct Unk02027a38B {
@@ -107,10 +84,7 @@ extern const struct Unk02027504U data_02097a68[0xf6];
 extern const struct Unk02027a38B data_02098218[0x96];
 extern const struct Unk02027504V data_02099730[0x1b4];
 extern struct Unk020a3090 data_020a3090[];
-void func_02027504(struct Unk02027504Y *a0, s32 a1);
 void func_02027848(UnkStruct_020287f4 *a0, struct Unk02027a38B *a1, struct UnkS16x2 *a2);
-void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct UnkS16x2 *a2);
 
-void func_02027cac(struct Unk02022d24Z *a0, s32 a1);
 void func_02027f98(UnkStruct_020287f4 *a0);
 s32 func_02028130(UnkStruct_020287f4 *a0);

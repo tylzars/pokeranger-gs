@@ -283,4 +283,3 @@ public:
     /* 1f0 */ s32 mUnk_1f0;
 };
 
-void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3);

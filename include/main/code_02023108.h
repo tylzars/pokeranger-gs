@@ -4,7 +4,6 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk020b6468_11;
 class UnkStruct_02023088;
 class UnkStruct_020287f4;
 struct Unk0202ef24V;
@@ -88,7 +87,6 @@ extern const struct UnkU16x2 data_02096c76[];
 extern const struct UnkU16x2 data_02096c82[];
 extern const struct UnkU16x2 data_02096cac[];
 
-s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1);
 void func_0202359c(UnkStruct_020287f4 *a0);
 
 struct Unk0209704c {

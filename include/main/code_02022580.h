@@ -387,8 +387,11 @@ public:
 
 struct Unk02022c14B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ CActor *mUnk_10;
 };
 
 class UnkStruct_020287f4 {
@@ -449,12 +452,21 @@ public:
     s32 func_02024bb0(s32 a1, s32 a2);
     s32 func_02028f20(s32 a1);
     void func_020287a0(s32 a1, s32 a2);
+    s32 func_020237fc(UnkStruct_02023088 *a1);
+    void func_02026cac(s32 a1, s32 a2, s32 a3);
+    void func_02027504(s32 a1);
+    void func_02027a38(struct Unk02027a38B *a1, struct UnkS16x2 *a2);
+    void func_02027cac(s32 a1);
+    void func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
+    void func_02028980(CActor *a1);
+    void func_020289b8(s32 a1);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
     /* 100 */ class CEnvEfParamPrim *mUnk_100[84];
     /* 250 */ s32 mUnk_250[84];
-    /* 3a0 */ struct Unk01ff8050B **mUnk_3a0[21];
+    /* 3a0 */ class CEnvEffectEmitterBase *mUnk_3a0[20];
+    /* 3f0 */ s32 mUnk_3f0;
     /* 3f4 */ class CEnvEffectEmitterBase *mUnk_3f4[20];
     /* 444 */ s32 mUnk_444[20];
     /* 494 */ s32 mUnk_494;

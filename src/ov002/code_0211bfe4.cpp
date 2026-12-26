@@ -468,7 +468,7 @@ s32 func_ov002_0211c93c(struct UnkS32x5 *a0) {
     UnkStruct_020287f4 *d = &data_020b6468;
     struct Unk0201046c *v5 = (Unk0201046c *) (func_ov002_02118414(a0->mUnk_00, 1));
     if (v5) {
-        func_020288f8((struct Unk020288f8 *) d, (s32) v5, (s32) v1, (u16) (u16) v2, (u16) (u16) v3, (s32) v4);
+        d->func_020288f8((CActor *) v5, (s32) v1, (u16) (u16) v2, (u16) (u16) v3, (s32) v4);
     }
     return 0;
 }
@@ -479,7 +479,7 @@ s32 func_ov002_0211c998(s32 *a0) {
 
     v1 = (Unk0201046c *) (func_ov002_02118414(*a0, 1));
     if (v1) {
-        func_02028980((struct Unk020232c8 *) pD, (struct Unk020289b8B *) v1);
+        pD->func_02028980((CActor *) v1);
     }
     return 0;
 }
