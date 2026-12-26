@@ -60,7 +60,7 @@ struct Unk0200cd78 {
 };
 
 struct Unk0200cdd8 {
-    /* 00 */ struct Unk0207638cB mUnk_00;
+    /* 00 */ struct CommandListWriter mUnk_00;
     /* 14 */ void *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

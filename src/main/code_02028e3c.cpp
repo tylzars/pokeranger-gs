@@ -210,27 +210,27 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
 void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     struct Unk020292c4B *v1 __attribute__((aligned(4)));
     struct UnkS32x2 *v2;
-    u8 sp14[20];
+    struct CommandListWriter sp14;
 
-    InitCommandList((struct Unk0207638cB *) sp14, mUnk_1c, 0x40);
-    AddCommandListColor(sp14, a1->mUnk_20);
+    InitCommandList(&sp14, mUnk_1c, 0x40);
+    AddCommandListColor(&sp14, a1->mUnk_20);
     v1 = a1->mUnk_00;
     if (v1) {
         s32 format = v1->mUnk_0c;
         s32 height = v1->mUnk_24;
         s32 width = v1->mUnk_20;
         s32 address = v1->mUnk_04;
-        AddCommandListTexImage(sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, (u16) format * 0x8);
+        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mUnk_08, a1->mUnk_0c, 1, (u16) format * 0x8);
         v2 = a1->mUnk_04;
-        AddCommandListTexPalette(sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
+        AddCommandListTexPalette(&sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
                                  v2->mUnk_00);
     } else {
-        AddCommandListTexImage(sp14, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AddCommandListPolygonAttr(sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
-    AddCommandListColor(sp14, a1->mUnk_20);
-    AddCommandListEnd(sp14);
-    mUnk_24 = FinishCommandList((struct Unk0207638cB *) sp14);
+    AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mUnk_14, a1->mUnk_18, a1->mUnk_1c);
+    AddCommandListColor(&sp14, a1->mUnk_20);
+    AddCommandListEnd(&sp14);
+    mUnk_24 = FinishCommandList(&sp14);
     DC_FlushRange(mUnk_1c, 0x40);
 }
 
@@ -242,9 +242,9 @@ void CEnvEffectBase::func_020293ec(struct Unk020293ecB *a1, s32 a2) {
 void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     const struct Unk02029424B *v12;
     const struct Unk02029424B *v15;
-    u8 sp0[20];
+    struct CommandListWriter sp0;
 
-    InitCommandList((struct Unk0207638cB *) sp0, (void *) mUnk_28[a2], a1->mUnk_04);
+    InitCommandList(&sp0, (void *) mUnk_28[a2], a1->mUnk_04);
     s32 s0 __attribute__((aligned(4))) = a1->mUnk_0a << 0xc;
     s32 s1 = (a1->mUnk_0a + a1->mUnk_0c) << 0xc;
     s32 t0 = a1->mUnk_08 << 0xc;
@@ -259,30 +259,30 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
         t0 = t1;
         t1 = t;
     }
-    AddCommandListBegin(sp0, 1);
+    AddCommandListBegin(&sp0, 1);
     if (!mUnk_20) {
-        AddCommandListTexCoord(sp0, s0, t0);
-        AddCommandListVertex(sp0, 0, 0, 0);
-        AddCommandListTexCoord(sp0, s0, t1);
-        AddCommandListVertexXy(sp0, 0, a1->mUnk_0e);
-        AddCommandListTexCoord(sp0, s1, t1);
-        AddCommandListVertexXy(sp0, a1->mUnk_0c, a1->mUnk_0e);
-        AddCommandListTexCoord(sp0, s1, t0);
-        AddCommandListVertexXy(sp0, a1->mUnk_0c, 0);
+        AddCommandListTexCoord(&sp0, s0, t0);
+        AddCommandListVertex(&sp0, 0, 0, 0);
+        AddCommandListTexCoord(&sp0, s0, t1);
+        AddCommandListVertexXy(&sp0, 0, a1->mUnk_0e);
+        AddCommandListTexCoord(&sp0, s1, t1);
+        AddCommandListVertexXy(&sp0, a1->mUnk_0c, a1->mUnk_0e);
+        AddCommandListTexCoord(&sp0, s1, t0);
+        AddCommandListVertexXy(&sp0, a1->mUnk_0c, 0);
     } else {
-        AddCommandListTexCoord(sp0, s0, t0);
+        AddCommandListTexCoord(&sp0, s0, t0);
         v12 = mUnk_20;
-        AddCommandListVertexXy(sp0, v12->mUnk_00, v12->mUnk_02);
-        AddCommandListTexCoord(sp0, s0, t1);
-        AddCommandListVertexXy(sp0, mUnk_20->mUnk_04, (s16) (mUnk_20->mUnk_06 + a1->mUnk_0e));
-        AddCommandListTexCoord(sp0, s1, t1);
-        AddCommandListVertexXy(sp0, (s16) (mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (mUnk_20->mUnk_0a + a1->mUnk_0e));
-        AddCommandListTexCoord(sp0, s1, t0);
+        AddCommandListVertexXy(&sp0, v12->mUnk_00, v12->mUnk_02);
+        AddCommandListTexCoord(&sp0, s0, t1);
+        AddCommandListVertexXy(&sp0, mUnk_20->mUnk_04, (s16) (mUnk_20->mUnk_06 + a1->mUnk_0e));
+        AddCommandListTexCoord(&sp0, s1, t1);
+        AddCommandListVertexXy(&sp0, (s16) (mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (mUnk_20->mUnk_0a + a1->mUnk_0e));
+        AddCommandListTexCoord(&sp0, s1, t0);
         v15 = mUnk_20;
-        AddCommandListVertexXy(sp0, (s16) (v15->mUnk_0c + a1->mUnk_0c), v15->mUnk_0e);
+        AddCommandListVertexXy(&sp0, (s16) (v15->mUnk_0c + a1->mUnk_0c), v15->mUnk_0e);
     }
-    AddCommandListEnd(sp0);
-    mUnk_3c[a2] = FinishCommandList((struct Unk0207638cB *) sp0);
+    AddCommandListEnd(&sp0);
+    mUnk_3c[a2] = FinishCommandList(&sp0);
 }
 
 void CEnvEffectBase::func_02029624(struct Unk020292c4B *a1, struct UnkS32x2 *a2) {

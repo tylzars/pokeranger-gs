@@ -9,6 +9,7 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020eb56c.h"
 #include "types.h"
+#include "code_02074a94.h"
 #include "main/code_0200d080.h"
 #include "main/code_02052d68.h"
 
@@ -545,8 +546,8 @@ public:
     /* 78 */ s32 mUnk_78;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84[5];
-    /* 98 */ s32 mUnk_98[5];
+    /* 84 */ struct CommandListWriter mUnk_84;
+    /* 98 */ struct CommandListWriter mUnk_98;
     /* ac */ u8 pad_ac[0x8];
     /* b4 */ s32 **mUnk_b4;
     /* b8 */ u8 mUnk_b8[0x30];

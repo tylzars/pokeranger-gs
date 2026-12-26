@@ -688,7 +688,7 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *a2) {
                       -((rp.x >> 0xc) % 0x140 << 0xc), -((rp.y >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43((const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c((struct Unk02074b2c_3 *) &mUnk_c700, (s32) mUnk_d130);
+    func_02074b2c((struct CommandListWriter *) &mUnk_c700, (s32) mUnk_d130);
     DC_StoreRange(mUnk_0c, mUnk_c6f0);
     return 1;
 }
@@ -713,7 +713,7 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     s32 v1;
     s32 v3;
     u32 **v2;
-    struct Unk0207638cB v6;
+    struct CommandListWriter v6;
     u8 v7[64];
 
     v1 = a6 != 0;
@@ -727,7 +727,7 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     func_02074c1c(&v6);
     mUnk_c700 = v6;
     MTX_Identity43_(mUnk_d130);
-    func_02074c3c((struct Unk02074b2c_2 *) &v6, (const void *) mUnk_d130);
+    func_02074c3c((struct CommandListWriter *) &v6, (const void *) mUnk_d130);
     AddCommandListColor(&v6, 0x7fff);
     MTX_Identity44_(v7);
     func_02074bd4(&v6, 3);

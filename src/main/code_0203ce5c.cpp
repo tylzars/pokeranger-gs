@@ -129,8 +129,8 @@ struct Unk0203d030B_2 {
 };
 
 void CEnvEffectMorpthPrimTri::func_0203d030() {
-    void *v5;
-    u8 sp0[20];
+    struct CommandListWriter *v5;
+    struct CommandListWriter sp0;
     struct Unk0203d030B_2 *v1;
     s32 v2;
     s32 v3;
@@ -141,11 +141,11 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
     v1 = (struct Unk0203d030B_2 *) mUnk_154.mUnk_50;
     v2 = mUnk_154.mUnk_10;
     v3 = mUnk_154.mUnk_14;
-    InitCommandList((struct Unk0207638cB *) sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
-    AddCommandListBegin(sp0, 0);
+    InitCommandList(&sp0, (void *) mUnk_154.mUnk_58, mUnk_154.mUnk_00);
+    AddCommandListBegin(&sp0, 0);
     v4 = 0;
     if (mUnk_154.mUnk_04 > 0) {
-        v5 = sp0;
+        v5 = &sp0;
         do {
             AddCommandListTexCoord(v5, v1->mUnk_0c << v2, v1->mUnk_0e << v3);
             AddCommandListVertex(v5, v1->mUnk_00, v1->mUnk_02, 0);
@@ -165,8 +165,8 @@ void CEnvEffectMorpthPrimTri::func_0203d030() {
             v4++;
         } while (v4 < mUnk_154.mUnk_04);
     }
-    AddCommandListEnd(sp0);
-    mUnk_154.mUnk_08 = FinishCommandList((struct Unk0207638cB *) sp0);
+    AddCommandListEnd(&sp0);
+    mUnk_154.mUnk_08 = FinishCommandList(&sp0);
 }
 
 static inline void func_0203d128_inline(struct Unk02030ad0B *a, s16 b) {

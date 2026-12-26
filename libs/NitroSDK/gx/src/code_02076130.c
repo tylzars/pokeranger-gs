@@ -213,7 +213,7 @@ void GX_EndLoadClearImage(void) {
     data_020c64dc->mClearImageLoadBase = 0;
 }
 
-void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2) {
+void InitCommandList(struct CommandListWriter *a0, void *a1, s32 a2) {
     a0->mLength = a2;
     a0->mStart = a1;
     a0->mCurrent = a1;
@@ -221,7 +221,7 @@ void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2) {
     a0->mNeedsZeroParam = FALSE;
 }
 
-s32 FinishCommandList(struct Unk0207638cB *a0) {
+s32 FinishCommandList(struct CommandListWriter *a0) {
     if (a0->mStart == a0->mCurrent) {
         return 0;
     }

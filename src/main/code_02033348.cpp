@@ -46,7 +46,7 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     s16 v8;
     struct UnkS32x2 *v9;
     s32 i;
-    struct Unk0207638cB b0 __attribute__((aligned(4)));
+    struct CommandListWriter b0 __attribute__((aligned(4)));
 
     mUnk_ec = a1->mUnk_20;
     mUnk_f0 = a1->mUnk_24;

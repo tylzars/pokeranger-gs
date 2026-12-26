@@ -12,7 +12,7 @@
 
 CCaptureBG data_020b7b38;
 
-extern "C" void func_02074c58(void *a0, s32 a1, s32 a2, s32 a3);
+extern "C" void func_02074c58(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
 
 typedef s32 (*FN)(...);
 
@@ -78,7 +78,7 @@ void CCaptureBG::func_02041adc() {
 void CCaptureBG::func_02041b64() {
     struct UnkS32x2 *v1;
     struct Unk02041b64Z *v2;
-    struct Unk0207638cB b20;
+    struct CommandListWriter b20;
 
     InitCommandList(&b20, mUnk_54, 0x50);
     func_02074c58(&b20, 0x1000000, 0x1000000, 0x1000);

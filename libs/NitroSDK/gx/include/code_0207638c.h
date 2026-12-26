@@ -3,10 +3,9 @@
 #include "registers.h"
 #include "types.h"
 #include "code_02075ff8.h"
+#include "code_02074a94.h"
 
 struct Unk020761cc;
-
-struct Unk0207638cB;
 
 struct Unk020761cc {
     /* 00 */ s32 mUnk_00;
@@ -19,14 +18,6 @@ struct Unk020761cc {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk0207638cB {
-    /* 00 */ u8 *mCurrent;
-    /* 04 */ u32 *mNextWord;
-    /* 08 */ u8 *mStart;
-    /* 0c */ s32 mLength;
-    /* 10 */ BOOL mNeedsZeroParam;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -37,8 +28,8 @@ void GX_BeginLoadClearImage(void);
 void GX_LoadClearImageColor(const void *src, u32 size);
 void GX_LoadClearImageDepth(const void *src, u32 size);
 void GX_EndLoadClearImage(void);
-void InitCommandList(struct Unk0207638cB *a0, void *a1, s32 a2);
-s32 FinishCommandList(struct Unk0207638cB *a0);
+void InitCommandList(struct CommandListWriter *a0, void *a1, s32 a2);
+s32 FinishCommandList(struct CommandListWriter *a0);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02074bf8(void *a0, s32 a1);
+void func_02074bf8(struct CommandListWriter *a0, s32 a1);
 
 #ifdef __cplusplus
 }

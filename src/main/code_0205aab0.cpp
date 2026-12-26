@@ -550,7 +550,7 @@ void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1) {
     }
 }
 
-void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
+void func_0205b4f0(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     s32 v1;
     s32 v2;
 
@@ -603,28 +603,28 @@ s32 CPlayerMapLocation::func_v2(s32 a1, struct UnkS32x2 *a2) {
 
 void func_0205b680(struct Unk0205b624 *a0) {
     s32 v2;
-    void *v3;
-    u8 sp14[20];
+    struct CommandListWriter *v3;
+    struct CommandListWriter sp14;
 
-    InitCommandList((struct Unk0207638cB *) sp14, (void *) a0->mUnk_0c, 0x500);
-    AddCommandListTexImage(sp14, 0, 1, 0, 0, 0, 0, 0, 0);
-    func_0205b79c(a0, sp14);
+    InitCommandList(&sp14, (void *) a0->mUnk_0c, 0x500);
+    AddCommandListTexImage(&sp14, 0, 1, 0, 0, 0, 0, 0, 0);
+    func_0205b79c(a0, &sp14);
     s32 v1 = 0;
     v2 = a0->mUnk_51c;
     if (v2 > 0) {
-        v3 = sp14;
+        v3 = &sp14;
         do {
-            func_0205b924(a0, (u8 *) v3, v1);
+            func_0205b924(a0, v3, v1);
             v1++;
         } while (v1 < a0->mUnk_51c);
     }
     for (s32 v4 = 0; v4 < 4; v4++) {
         if ((a0->mUnk_51f & (1 << v4)) != 0) {
-            func_0205ba6c(a0, sp14, v4);
+            func_0205ba6c(a0, &sp14, v4);
         }
     }
     a0->mUnk_51f = 0;
-    func_02074bf8(sp14, 0);
-    a0->mUnk_50c = FinishCommandList((struct Unk0207638cB *) sp14);
+    func_02074bf8(&sp14, 0);
+    a0->mUnk_50c = FinishCommandList(&sp14);
     DC_StoreRange(a0->mUnk_0c, a0->mUnk_50c);
 }

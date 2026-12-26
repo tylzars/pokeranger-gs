@@ -24,8 +24,8 @@ public:
     /* c6f4 */ s32 mUnk_c6f4;
     /* c6f8 */ s32 mUnk_c6f8;
     /* c6fc */ s32 mUnk_c6fc;
-    /* c700 */ struct Unk0207638cB mUnk_c700;
-    /* c714 */ struct Unk0207638cB mUnk_c714;
+    /* c700 */ struct CommandListWriter mUnk_c700;
+    /* c714 */ struct CommandListWriter mUnk_c714;
     /* c728 */ u8 pad_c728[0x8];
     /* c730 */ u32 *mUnk_c730[20][32];
     /* d130 */ u8 mUnk_d130[0x30];

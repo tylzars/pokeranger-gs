@@ -3,6 +3,8 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
+struct CommandListWriter;
+
 struct Unk0205b624;
 struct Unk0205ba6cW;
 struct Unk0205ba6cX;
@@ -179,8 +181,8 @@ static inline u8 func_0206149c_inline(struct Unk020bd320A *a) {
     return a->mUnk_00_0;
 }
 
-void func_0205b79c(struct Unk0205b624 *a0, u8 *a1);
-void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2);
-void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2);
+void func_0205b79c(struct Unk0205b624 *a0, struct CommandListWriter *a1);
+void func_0205b924(struct Unk0205b624 *a0, struct CommandListWriter *a1, s32 a2);
+void func_0205ba6c(struct Unk0205b624 *a0, struct CommandListWriter *a1, s32 a2);
 s32 func_0205bcb8(struct Unk0205b624 *a0);
 s32 func_0205bcd4(void);

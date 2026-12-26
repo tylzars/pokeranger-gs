@@ -1015,7 +1015,7 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     }
     v7 = (MtxFx43 *) mUnk_b8;
     MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c((struct Unk02074b2c_3 *) &mUnk_84, (s32) mUnk_b8);
+    func_02074b2c(&mUnk_84, (s32) mUnk_b8);
     DC_StoreRange(mUnk_0c, mUnk_74);
     return 1;
 }
@@ -1050,7 +1050,7 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     s32 **v6;
     s32 v7;
     s32 v8;
-    struct UnkS32x5 sp5c;
+    struct CommandListWriter sp5c;
     u8 sp1c[64];
 
     v1 = a2;
@@ -1059,56 +1059,56 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_74 = 0;
     mUnk_7c = mUnk_78 = 0;
     mUnk_80 = v1;
-    InitCommandList((struct Unk0207638cB *) &sp5c, mUnk_0c, 0x60);
+    InitCommandList(&sp5c, mUnk_0c, 0x60);
     func_02074eec(&sp5c, 0, 0, 0xff, 0xbf);
     func_02074bd4(&sp5c, 1);
     func_02074c1c(&sp5c);
-    mUnk_84[0] = sp5c.mUnk_00;
-    mUnk_84[1] = sp5c.mUnk_04;
-    mUnk_84[2] = sp5c.mUnk_08;
-    mUnk_84[3] = sp5c.mUnk_0c;
-    mUnk_84[4] = sp5c.mUnk_10;
+    mUnk_84.mCurrent = sp5c.mCurrent;
+    mUnk_84.mNextWord = sp5c.mNextWord;
+    mUnk_84.mStart = sp5c.mStart;
+    mUnk_84.mLength = sp5c.mLength;
+    mUnk_84.mNeedsZeroParam = sp5c.mNeedsZeroParam;
     MTX_Identity43_(mUnk_b8);
-    func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) mUnk_b8);
+    func_02074c3c(&sp5c, (const void *) mUnk_b8);
     AddCommandListColor(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);
     func_02074bd4(&sp5c, 3);
     func_02074c1c(&sp5c);
-    mUnk_98[0] = sp5c.mUnk_00;
-    mUnk_98[1] = sp5c.mUnk_04;
-    mUnk_98[2] = sp5c.mUnk_08;
-    mUnk_98[3] = sp5c.mUnk_0c;
-    mUnk_98[4] = sp5c.mUnk_10;
+    mUnk_98.mCurrent = sp5c.mCurrent;
+    mUnk_98.mNextWord = sp5c.mNextWord;
+    mUnk_98.mStart = sp5c.mStart;
+    mUnk_98.mLength = sp5c.mLength;
+    mUnk_98.mNeedsZeroParam = sp5c.mNeedsZeroParam;
     func_02074c90(&sp5c, 0, 0, 0);
     func_02074bd4(&sp5c, 1);
     AddCommandListPolygonAttr(&sp5c, 0, 0, 3, a4, a5, 0);
-    mUnk_74 = FinishCommandList((struct Unk0207638cB *) &sp5c);
+    mUnk_74 = FinishCommandList(&sp5c);
     DC_StoreRange(mUnk_0c, mUnk_74);
-    InitCommandList((struct Unk0207638cB *) &sp5c, mUnk_6c, mUnk_70);
+    InitCommandList(&sp5c, mUnk_6c, mUnk_70);
     v5 = a3 == 3 ? 0x80 : 0x100;
     v6 = mUnk_b4;
     for (v7 = 0; v7 < mUnk_ec; v7++) {
         for (v8 = 0; v8 < mUnk_ee; v8++) {
-            *v6 = (s32 *) sp5c.mUnk_04;
+            *v6 = (s32 *) sp5c.mNextWord;
             v6++;
-            AddCommandListTexPalette((&sp5c), v1, a3);
-            AddCommandListTexImage((&sp5c), a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * mUnk_ee));
-            AddCommandListBegin((&sp5c), 1);
-            AddCommandListTexCoord((&sp5c), 0, 0);
-            AddCommandListVertex((&sp5c), 0, 0, 0);
-            AddCommandListTexCoord((&sp5c), 0, 0x10000);
-            AddCommandListVertexXy((&sp5c), 0, 0x10);
-            AddCommandListTexCoord((&sp5c), 0x10000, 0x10000);
-            AddCommandListVertexXy((&sp5c), 0x10, 0x10);
-            AddCommandListTexCoord((&sp5c), 0x10000, 0);
-            AddCommandListVertexXy((&sp5c), 0x10, 0);
-            AddCommandListEnd((&sp5c));
-            func_02074bd4((&sp5c), 1);
-            func_02074c90((&sp5c), 0, 0x10, 0);
+            AddCommandListTexPalette(&sp5c, v1, a3);
+            AddCommandListTexImage(&sp5c, a3, 1, 1, 1, 0, 0, v3, v2 + v5 * (v8 + v7 * mUnk_ee));
+            AddCommandListBegin(&sp5c, 1);
+            AddCommandListTexCoord(&sp5c, 0, 0);
+            AddCommandListVertex(&sp5c, 0, 0, 0);
+            AddCommandListTexCoord(&sp5c, 0, 0x10000);
+            AddCommandListVertexXy(&sp5c, 0, 0x10);
+            AddCommandListTexCoord(&sp5c, 0x10000, 0x10000);
+            AddCommandListVertexXy(&sp5c, 0x10, 0x10);
+            AddCommandListTexCoord(&sp5c, 0x10000, 0);
+            AddCommandListVertexXy(&sp5c, 0x10, 0);
+            AddCommandListEnd(&sp5c);
+            func_02074bd4(&sp5c, 1);
+            func_02074c90(&sp5c, 0, 0x10, 0);
         }
         func_02074c90(&sp5c, 0x10, -mUnk_ea, 0);
     }
-    mUnk_78 = FinishCommandList((struct Unk0207638cB *) &sp5c);
+    mUnk_78 = FinishCommandList(&sp5c);
     DC_StoreRange(mUnk_6c, mUnk_78);
 }
 

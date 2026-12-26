@@ -46,7 +46,7 @@ void CPlayerMapLocation::func_v3(IDrawableListener *a1) {
     }
 }
 
-void func_0205b79c(struct Unk0205b624 *a0, u8 *a1) {
+void func_0205b79c(struct Unk0205b624 *a0, struct CommandListWriter *a1) {
     s16 x __attribute__((aligned(4)));
     s16 y;
     s32 x2;
@@ -65,7 +65,7 @@ void func_0205b79c(struct Unk0205b624 *a0, u8 *a1) {
     func_0205b4f0(a1, (s16) ((a0->mUnk_51c - 1) * 0xa + x), (s16) y2, 0xa, 2);
 }
 
-void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
+void func_0205b924(struct Unk0205b624 *a0, struct CommandListWriter *a1, s32 a2) {
     s32 v2;
     s16 v3;
     s16 v1;
@@ -87,7 +87,7 @@ void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
 }
 
 // non-matching: frame, regs, order
-void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
+void func_0205ba6c(struct Unk0205b624 *a0, struct CommandListWriter *a1, s32 a2) {
     s32 v2;
     s32 v4;
     s32 v11;

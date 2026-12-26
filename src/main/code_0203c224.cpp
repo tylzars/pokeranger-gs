@@ -279,7 +279,7 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     s32 h = func_02033c38(mUnk_a0->mUnk_24);
     mUnk_28[1] = func_020010ec(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
-    struct Unk0207638cB b __attribute__((aligned(4)));
+    struct CommandListWriter b __attribute__((aligned(4)));
     InitCommandList(&b, mUnk_28[1], i);
     AddCommandListBegin(&b, 0);
     for (s32 j = 0; j < c; j++) {

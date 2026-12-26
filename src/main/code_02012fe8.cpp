@@ -11,8 +11,8 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-extern "C" void func_02074bb4(struct UnkS32x3 *a0);
-extern "C" void func_02074da0(struct UnkS32x3 *a0, s16 a1, s16 a2, s32 a3);
+extern "C" void func_02074bb4(struct CommandListWriter *a0);
+extern "C" void func_02074da0(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
@@ -95,8 +95,8 @@ static inline s32 func_02013018_inline5(s32 a0) {
     return 0;
 }
 
-static inline void func_02013018_inline6(struct UnkS32x3 *a0) {
-    switch (a0->mUnk_00 & 3) {
+static inline void func_02013018_inline6(struct CommandListWriter *a0) {
+    switch ((s32) a0->mCurrent & 3) {
         case 0:
             break;
         case 1:
@@ -108,7 +108,7 @@ static inline void func_02013018_inline6(struct UnkS32x3 *a0) {
     }
 }
 
-s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct UnkS32x3 *a3,
+s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct CommandListWriter *a3,
                   s32 a4, s32 *a5) {
     if (a0 != NULL && a3 != NULL) {
         func_0200cdd8((struct Unk0200cdd8 *) a3);
@@ -119,7 +119,7 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
         AddCommandListColor(a3, 0x7fff);
         func_02013018_inline6(a3);
         if (a5 != NULL) {
-            *a5 = (a3->mUnk_00 - a3->mUnk_08) / 4;
+            *a5 = ((s32) a3->mCurrent - (s32) a3->mStart) / 4;
         }
 
         s32 px = 0;
@@ -195,11 +195,11 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
             py = y;
         }
         func_0200cdec((struct Unk0200cdd8 *) a3);
-        s32 end = a3->mUnk_00;
+        s32 end = (s32) a3->mCurrent;
         if ((end & 3) != 0) {
-            end = a3->mUnk_04;
+            end = (s32) a3->mNextWord;
         }
-        return end - a3->mUnk_08;
+        return end - (s32) a3->mStart;
     }
     return 0;
 }

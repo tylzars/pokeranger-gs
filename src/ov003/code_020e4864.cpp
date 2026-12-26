@@ -1406,3 +1406,119 @@ struct Unkov003_020e69f0X {
 };
 
 extern u8 data_ov003_0211e5d8[];
+
+static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                              u32 a8) {
+    AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+}
+
+void func_ov003_020e69f0(void) {
+    struct Unkov003_020e69f0Z *v2;
+    struct UnkS32x2 *v3;
+    s32 v4;
+    struct CommandListWriter sp14 __attribute__((aligned(4)));
+
+    func_ov003_020e6be4();
+    CBinaryFileLoadManage *v1 = data_020aa2d4;
+    v1->func_v0(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
+    v1->func_v0(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
+        (struct Unk020ab014 *) &data_020ab014,
+        (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
+        ((struct UnkS32x2 * (*) (...))
+             func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
+    InitCommandList(&sp14, (void *) data_ov003_0211e5d8, 0x80);
+    v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
+    func_ov003_020e69f0_inline(&sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
+                               (u16) v2->mUnk_0c * 0x8);
+    v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
+    AddCommandListTexPalette(&sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
+    AddCommandListBegin(&sp14, 1);
+    AddCommandListColor(&sp14, 0x7fff);
+    AddCommandListTexCoord(&sp14, 0, 0);
+    AddCommandListVertex(&sp14, -8, -8, 0);
+    AddCommandListTexCoord(&sp14, 0, 0x10000);
+    AddCommandListVertexXy(&sp14, -8, 8);
+    AddCommandListTexCoord(&sp14, 0x10000, 0x10000);
+    AddCommandListVertexXy(&sp14, 8, 8);
+    AddCommandListTexCoord(&sp14, 0x10000, 0);
+    AddCommandListVertexXy(&sp14, 8, -8);
+    AddCommandListEnd(&sp14);
+    v4 = FinishCommandList(&sp14);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00 = v4;
+    DC_StoreRange(data_ov003_0211e5d8, v4);
+}
+
+void func_ov003_020e6be4(void) {
+    s32 v1;
+    s32 v2;
+
+    v1 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04;
+    if (v1 != 0) {
+        data_020ab014.func_0200c37c(v1);
+        ((CBinaryFile *) &data_ov003_0211e5bc)->func_02002150();
+        (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_04 = 0;
+    }
+    v2 = (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08;
+    if (v2 == 0) {
+        return;
+    }
+    data_020ab234.func_0200cbb0(v2);
+    ((CBinaryFile *) &data_ov003_0211e5a0)->func_02002150();
+    (*(struct Unkov003_020e6be4Z *) data_ov003_0211e57c).mUnk_08 = 0;
+}
+
+void func_ov003_020e6c58(struct Unkov003_020e6c58 *a0, s32 a1) {
+    u32 v1;
+
+    a0->mUnk_04 = 0x801;
+    v1 = a0->mUnk_1c + 1;
+    a0->mUnk_1c = v1;
+    if (v1 >= 7) {
+        a0->mUnk_1c = 0;
+    }
+    a0->mUnk_18 = 0x1000;
+    if (a1 == 1) {
+        a0->mUnk_18 = data_ov003_0211966c[a0->mUnk_1c];
+    } else if (a1 >= 2) {
+        a0->mUnk_18 = data_ov003_02119688[a0->mUnk_1c];
+    }
+    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+}
+
+s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    reg_G3_MTX_RESTORE = 0;
+    v1 = mUnk_10;
+    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
+    v2 = mUnk_18;
+    v3 = mUnk_14;
+    v4 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    G3_Scale(v4, v4, 0x1000);
+    return 1;
+}
+
+void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
+    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_00);
+    if (!a1) {
+        return;
+    }
+    ((UnkVirtuals *) a1)->func_v0();
+}
+
+void func_ov003_020e6d94(CCaptureDeltaChargePoint *a0) {
+    s32 v1;
+
+    a0->mUnk_04 = 0x801;
+    a0->mUnk_1c += 0x800;
+    a0->mUnk_14 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2];
+    v1 = FX_SinCosTable_[(a0->mUnk_1c >> 4) * 2 + 1];
+    a0->mUnk_18 = v1;
+    ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &FX_SinCosTable_));
+}
