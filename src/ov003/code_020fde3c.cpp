@@ -79,9 +79,9 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
         case 3:
             return v3->mUnk_159 != 0;
         case 4:
-            return v3->mUnk_134;
+            return v3->mUnk_134.mUnk_00;
         case 5:
-            return v3->mUnk_138;
+            return v3->mUnk_134.mUnk_04;
         case 6:
             return v3->func_v2();
         case 7:

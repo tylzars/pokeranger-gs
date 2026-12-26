@@ -1,3 +1,4 @@
+#include "main/code_02062d28.h"
 #include "unk_plain_types.h"
 #include "main/code_0202271c.h"
 #include "main/code_02022580.h"
@@ -89,7 +90,7 @@ struct Unk02022848Z {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x6];
     /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 mUnk_0c[0x24];
+    /* 0c */ struct Unk02065940 mUnk_0c;
     /* 030 */ u8 mUnk_30[0x200];
     /* 230 */ u8 mUnk_230[0x1c];
     /* 24c */ s32 mUnk_24c;
@@ -98,7 +99,7 @@ struct Unk02022848Z {
 void func_02022848(struct Unk02022848Z *a0) {
     TryIdentifyBackup((struct Unk020b6208 *) a0);
     a0->mUnk_00 = 0;
-    func_02065940((struct Unk02065940 *) a0->mUnk_0c, (u8 *) a0->mUnk_30, 0x80);
+    func_02065940(&a0->mUnk_0c, (u8 *) a0->mUnk_30, 0x80);
     data_020aa2d4->func_v0(a0->mUnk_230, 0x699, 0, 0);
     a0->mUnk_08 = (s32) func_02021700((CScriptData *) a0->mUnk_230);
     a0->mUnk_24c = 1;

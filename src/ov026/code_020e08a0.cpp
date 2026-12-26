@@ -1,3 +1,4 @@
+#include "main/code_02013b3c.h"
 #include "unk_plain_types.h"
 #include "ov026/code_020e08a0.h"
 #include "code_02073038.h"
@@ -499,7 +500,7 @@ void func_ov026_020e1dcc(void *a0) {}
 
 struct Unkov026_020e1dd0 {
     /* 0000 */ u8 pad_00[0x10];
-    /* 0010 */ u8 mUnk_10[0x2388];
+    /* 10 */ class UnkStruct_02016094 mUnk_10;
     /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
     /* 239c */ u8 pad_239c[0x48];
     /* 23e4 */ s32 mUnk_23e4;
@@ -523,19 +524,19 @@ void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
         v2 = a0->mUnk_23ec;
         if (sel(v2, v1) != 0) {
             v3 = v2 == 6 ? 0x30 : 0x40;
-            ((UnkStruct_02016094 *) &a0->mUnk_10)->func_02016d6c(0, v1 + 0x1d, 1);
+            a0->mUnk_10.func_02016d6c(0, v1 + 0x1d, 1);
             v4 = ((CButtonStamper * (*) (...)) _Znwm)(0x34);
             if (v4) {
                 v4 = v4
-                         ->func_ov026_020d14a8((s32) &a0->mUnk_10, (s32) 0, (s32) (v1 + 0x1d), (s32) 0xa,
+                         ->func_ov026_020d14a8((s32) &a0->mUnk_10.pad_00[0], (s32) 0, (s32) (v1 + 0x1d), (s32) 0xa,
                                                (s32) 0x3fc00000, (s32) v3, (s32) 0x38, (s32) 0);
             }
             a0->mUnk_25d4 = (int) (v4);
         } else {
-            ((UnkStruct_02016094 *) &a0->mUnk_10)->func_02016d6c(0, v1 + 0x1d, 0);
+            a0->mUnk_10.func_02016d6c(0, v1 + 0x1d, 0);
         }
     }
-    ((UnkStruct_02016094 *) &a0->mUnk_10)
+    (&a0->mUnk_10)
         ->func_02016750(0, 1,
                         (void *) (s32) a0->mUnk_2398->func_0200918c(0x10000f5, a0->mUnk_23e4),
                         0, 0, 0xb, 0, 0);

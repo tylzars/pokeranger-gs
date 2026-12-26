@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/code_02022580.h"
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02025fc4.h"
@@ -43,12 +45,10 @@ struct Unk020382f0B {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ struct Unk020031ac mUnk_10;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ struct Unk020031ac mUnk_20;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 pad_30[2];
@@ -87,8 +87,7 @@ struct Unk020382f0C {
     /* 02 */ u8 pad_02[0x2e];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ u8 pad_40[0x18];
     /* 58 */ struct Unk020305c4B mUnk_58;
     /* 98 */ struct Unk02030ad0B mUnk_98;
@@ -101,15 +100,9 @@ struct Unk02038960C {
     /* 08 */ s32 pad_08[10];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ s32 pad_40[2];
-    /* 48 */ u8 mUnk_48[0x1];
-    /* 49 */ u8 mUnk_49;
-    /* 4a */ u8 pad_4a[0x2];
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-    /* 4e */ u8 pad_4e[0xa];
+    /* 48 */ struct Unk02030fe4 mUnk_48;
     /* 58 */ u8 mUnk_58;
     /* 59 */ u8 pad_59[0x17];
     /* 70 */ s32 mUnk_70;
@@ -124,10 +117,9 @@ struct Unk020392e4X {
     /* 02 */ u8 pad_02[0x2e];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
+    /* 38 */ struct Unk020031ac mUnk_38;
     /* 40 */ s32 pad_40[6];
-    /* 58 */ u8 mUnk_58[0x40];
+    /* 58 */ struct Unk020305c4B mUnk_58;
     /* 98 */ u8 mUnk_98[0x4];
     /* 9c */ u16 mUnk_9c;
 };

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_0204f000.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_0210aa8c.h"
@@ -155,8 +156,8 @@ struct Unkov003_0210dbccZ {
     /* 2ac */ s32 mUnk_2ac;
     /* 2b0 */ s32 mUnk_2b0;
     /* 2b4 */ u8 pad_2b4[0xc];
-    /* 2c0 */ u8 mUnk_2c0[0x4];
-    /* 2c4 */ u8 pad_2c4[0x3f4];
+    /* 2c0 */ class CActorIcon mUnk_2c0;
+    /* 698 */ u8 pad_698[0x20];
     /* 6b8 */ u8 mUnk_6b8[0x1d4];
 };
 

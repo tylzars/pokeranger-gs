@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020646d4.h"
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
 #include "ov028/code_020d8888.h"
@@ -98,7 +99,8 @@ struct Unkov028_020d795c {
     /* 000 */ u8 pad_00[0x14];
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x18];
-    /* 030 */ u8 mUnk_30[0x424];
+    /* 30 */ class ScriptRunner mUnk_30;
+    /* 54 */ u8 mUnk_54[0x400];
     /* 454 */ s32 mUnk_454;
 };
 

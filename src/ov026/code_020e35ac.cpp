@@ -542,8 +542,10 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
 
 struct Unkov026_020e4bc8Z {
     /* 0000 */ s32 pad_00[4];
-    /* 0010 */ u8 mUnk_10[0x23b8];
-    /* 23c8 */ u8 mUnk_23c8[0x13c];
+    /* 10 */ class UnkStruct_02016094 mUnk_10;
+    /* 2398 */ u8 mUnk_2398[0x30];
+    /* 23c8 */ class CMultiPlaySealInfo mUnk_23c8;
+    /* 2480 */ u8 mUnk_2480[0x84];
     /* 2504 */ s32 mUnk_2504;
     /* 2508 */ s32 pad_2508[33];
     /* 258c */ s32 mUnk_258c;
@@ -556,16 +558,16 @@ void CMultiPlayTradeScene::func_v24() {
     }
     if (a0->mUnk_258c != 0 && ((CMultiPlayMenuScene *) a0)->func_02062524() == 0) {
         ((CMultiPlayMenuScene *) a0)->func_020624f8(6);
-        ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016c84(0, 0x28, 1);
+        a0->mUnk_10.func_02016c84(0, 0x28, 1);
         if (((CMultiPlayTradeScene *) a0)->func_ov026_020e4a28(3, 0) != 0) {
-            ((CMultiPlaySealInfo *) a0->mUnk_23c8)->func_ov026_020e2db0(a0->mUnk_2504);
+            a0->mUnk_23c8.func_ov026_020e2db0(a0->mUnk_2504);
         }
         a0->mUnk_258c = 0;
     }
     if (((CMultiPlayTradeScene *) a0)->func_ov026_020e4f90() != 0) {
         return;
     }
-    if (((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(((UnkStruct_02016094 *) a0->mUnk_10)->func_0201692c(1)) !=
+    if (((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(a0->mUnk_10.func_0201692c(1)) !=
         0) {
         return;
     }

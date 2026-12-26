@@ -116,7 +116,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     mUnk_1b204 = -1;
     CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, 0, 0, mUnk_1b1fc * -0x38000);
     a1->mUnk_58 |= 4;
-    v1 = func_0200e724((struct Unk0200e724Z *) a1->mUnk_18, 0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    v1 = func_0200e724(&a1->mUnk_18, 0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mUnk_1b1ec = 0;
     v2 = 3;
     v3 = 0x2000;
@@ -591,8 +591,8 @@ void CSignMemoListState::func_ov030_020d21e8() {
     }
     v2 = &mUnk_c50[v1];
     slot = v2->mUnk_c3c;
-    Unk020031ac pos = *(Unk020031ac *) &v2->mUnk_c34;
-    *(Unk020031ac *) &mUnk_10.mUnk_c34 = pos;
+    Unk020031ac pos = *&v2->mUnk_c34;
+    *&mUnk_10.mUnk_c34 = pos;
     base = (*(UnkS32x2 *) &data_020bd32c).mUnk_00 + ((*(UnkS32x2 *) &data_020bd32c).mUnk_04 << 2);
     LoadMemoImage(&mUnk_10, base, slot, pos);
 }

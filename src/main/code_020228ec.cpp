@@ -90,8 +90,8 @@ s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((ScriptRunner *) a0->mUnk_0c)->Reset();
-    v2 = ((ScriptRunner *) a0->mUnk_0c)->StartNamedFunction(a0->mUnk_08, data_020a3020);
+    a0->mUnk_0c.Reset();
+    v2 = a0->mUnk_0c.StartNamedFunction(a0->mUnk_08, data_020a3020);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -110,8 +110,8 @@ s32 func_02022944(struct Unk020228ec *a0, s32 a1) {
     }
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
-    ((ScriptRunner *) a0->mUnk_0c)->Reset();
-    v2 = ((ScriptRunner *) a0->mUnk_0c)->StartNamedFunction(a0->mUnk_08, data_020a302c);
+    a0->mUnk_0c.Reset();
+    v2 = a0->mUnk_0c.StartNamedFunction(a0->mUnk_08, data_020a302c);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -3658,8 +3658,8 @@ void func_02027cac(struct Unk02022d24Z *a0, s32 a1) {
                 if (v7 != 0) {
                     v8 = func_02026a20(a0, &((struct Unk02026a20 *) v5->mUnk_10)[v7 - 1]);
                     if (v8 != 0) {
-                        func_02029ac4((UnkStruct_02029a00 *) a0->mUnk_4e8, v8);
-                        func_02029d8c((UnkStruct_02029a00 *) a0->mUnk_4e8, v8 + 1);
+                        func_02029ac4(&a0->mUnk_4e8, v8);
+                        func_02029d8c(&a0->mUnk_4e8, v8 + 1);
                     }
                     if (v7 - 1 == 0x29) {
                         data_020b617c.func_02021d6c(0x17e);

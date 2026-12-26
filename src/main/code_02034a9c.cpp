@@ -125,7 +125,7 @@ void CEnvEffectSnow::func_v27(s32 a1) {
         b->mUnk_14 = FX_SinCosTable_[(d >> 4) * 2 + 1];
     }
     struct Unk02034e8cB *e = mUnk_3d0;
-    for (s32 i = 0; i < mUnk_3cc; i++, e++) {
+    for (s32 i = 0; i < mUnk_3c8.mUnk_04; i++, e++) {
         e->mUnk_00 = data_020c20bc_inline(0x40) * 0x3ff;
         if (mUnk_7c == 0x14) {
             e->mUnk_02 = 0x100;
@@ -149,7 +149,7 @@ static inline s32 func_02034a9c_inline() {
 }
 void CEnvEffectSnow::func_v29() {
     struct Unk02034e8cB *w = mUnk_3d0;
-    for (s32 k = 0; k < mUnk_3cc; k++, w++) {
+    for (s32 k = 0; k < mUnk_3c8.mUnk_04; k++, w++) {
         w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
         s32 v3 = mUnk_7c;
         if (!(v3 != 0x14 && (u32) (v3 - 0x1a) > 2)) {
@@ -320,7 +320,7 @@ void CEnvEffectVolcano::func_v6() {
         v1++;
     } while (v1 < 4);
     mUnk_174 = 0x20;
-    mUnk_3cc = 0x20;
+    mUnk_3c8.mUnk_04 = 0x20;
     mUnk_58 = mUnk_174;
     mUnk_3d0 = (int) (func_020010ec(mUnk_174 * 0xc, 4));
     mUnk_3d4 = (struct Unk02035dcc_2 *) func_020010ec(mUnk_174 * 0x3c, 4);
@@ -347,7 +347,7 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
     func_02032e1c((struct Unk02032e1c *) this, p1->mUnk_10);
     func_v27(1);
     mUnk_170 = 0;
-    mUnk_3c8 = 1;
+    mUnk_3c8.mUnk_00 = 1;
     mUnk_180 = 1;
     mUnk_184 = 1;
     func_020305c4(mUnk_fc, &mUnk_124);

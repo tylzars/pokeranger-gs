@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_0200da64.h"
 #include "types.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
@@ -51,7 +52,8 @@ struct Unkov030_020d05e0Z {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[3];
-    /* 18 */ u8 mUnk_18[0x40];
+    /* 18 */ struct Unk0200e724Z mUnk_18;
+    /* 50 */ u8 mUnk_50[0x8];
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 pad_5c[1];
     /* 60 */ s32 mUnk_60;

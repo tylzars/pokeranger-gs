@@ -110,9 +110,10 @@ void func_ov003_020ecb40(Unkov003_020ecb40 *a0) {
 struct Unkov003_020ecba4 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ u8 pad_04[0x78];
-    /* 07c */ u8 mUnk_7c[0x100];
-    /* 17c */ u8 mUnk_17c[0x88];
-    /* 204 */ u8 mUnk_204[0x88];
+    /* 7c */ struct CG2DCell mUnk_7c;
+    /* 104 */ u8 mUnk_104[0x78];
+    /* 17c */ struct CG2DCell mUnk_17c;
+    /* 204 */ struct CG2DCell mUnk_204;
     /* 28c */ struct CG2DCell *mUnk_28c;
     /* 290 */ u8 pad_290[0x8];
     /* 298 */ u16 mUnk_298;
@@ -158,8 +159,8 @@ void func_ov003_020ecba4(Unkov003_020ecba4 *a0, s32 a1) {
         }
         func_ov003_020ece40((Unkov003_020ece40 *) a0, v4 << 0xc, 0x94000);
     }
-    func_0200b888((CG2DCell *) a0->mUnk_204, v1, 0x1000, 0);
-    func_0200b2c0((CG2DCell *) a0->mUnk_204);
+    func_0200b888(&a0->mUnk_204, v1, 0x1000, 0);
+    func_0200b2c0(&a0->mUnk_204);
     v5 = a0->mUnk_28c;
     if (v5 != 0) {
         if (v1 < 9) {
@@ -171,8 +172,8 @@ void func_ov003_020ecba4(Unkov003_020ecba4 *a0, s32 a1) {
         }
         func_0200b2c0(a0->mUnk_28c);
     }
-    func_0200b2c0((CG2DCell *) a0->mUnk_7c);
-    func_0200b2c0((CG2DCell *) a0->mUnk_17c);
+    func_0200b2c0(&a0->mUnk_7c);
+    func_0200b2c0(&a0->mUnk_17c);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((CActor *) v6)->func_v2(a1);

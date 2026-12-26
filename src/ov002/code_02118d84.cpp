@@ -1,3 +1,4 @@
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "ov002/code_02118d84.h"
 #include "main/code_02003060.h"
@@ -193,12 +194,7 @@ struct Unk0201046c_4 {
     /* 014 */ s32 mUnk_14;
     /* 018 */ u8 pad_18[0x8];
     /* 020 */ UnkStruct_020126e4 mUnk_20;
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ u8 pad_bc[0x2c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
+    /* b0 */ class UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ struct Unk02013b3c mUnk_f0;
     /* 120 */ s32 mUnk_120;
     /* 124 */ u16 mUnk_124;
@@ -589,7 +585,7 @@ s32 func_ov002_02119794(struct UnkS32x7 *a0) {
     if (v1) {
         sp8.mUnk_00 = v2 << 0xc;
         sp8.mUnk_04 = v3 << 0xc;
-        ((UnkStruct_020139a0 *) &v1->mUnk_b0)->func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, (u16) v6, (s16) v7);
+        v1->mUnk_b0.func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, (u16) v6, (s16) v7);
     }
     return 0;
 }

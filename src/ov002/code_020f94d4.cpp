@@ -1,3 +1,4 @@
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020f94d4.h"
 #include "ov002/code_020db61c.h"
@@ -572,13 +573,11 @@ struct Unkov002_020fa5acZ {
     /* 010 */ s32 pad_10[5];
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 pad_28[35];
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
+    /* b4 */ struct Unk020031ac mUnk_b4;
     /* 0bc */ s32 pad_bc[456];
     /* 7dc */ s32 mUnk_7dc;
     /* 7e0 */ s32 pad_7e0[23];
-    /* 83c */ s32 mUnk_83c;
-    /* 840 */ s32 mUnk_840;
+    /* 83c */ struct Unk020031ac mUnk_83c;
     /* 844 */ s32 mUnk_844;
 };
 
@@ -593,8 +592,8 @@ static inline BOOL done020fa5ac(s32 a) {
 }
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
     CFieldContext *v1 = data_ov002_021260e0;
-    Unk020031ac cur = *(Unk020031ac *) &a0->mUnk_83c;
-    Unk020031ac dst = *(Unk020031ac *) &a0->mUnk_b4;
+    Unk020031ac cur = *&a0->mUnk_83c;
+    Unk020031ac dst = *&a0->mUnk_b4;
     CFieldPlayer *v6 = v1->func_v11(0);
     Unk020031ac pos = *(v6->func_v11());
 
@@ -617,7 +616,7 @@ void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
             }
             break;
         case 2:
-            *(Unk020031ac *) &a0->mUnk_83c = *(Unk020031ac *) &a0->mUnk_b4;
+            *&a0->mUnk_83c = *&a0->mUnk_b4;
             a0->mUnk_7dc = a0->mUnk_7dc | 4;
             ((CActor *) a0)->CActor::func_v5(0x4000000, 1);
             a0->mUnk_844 = 3;

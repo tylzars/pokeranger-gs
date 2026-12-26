@@ -150,7 +150,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
 void CEnvEffectVolcano::func_v19() {}
 
 void CEnvEffectVolcano::func_v20() {
-    mUnk_3c8 = 0;
+    mUnk_3c8.mUnk_00 = 0;
     mUnk_74 = 0;
 }
 
@@ -232,7 +232,7 @@ void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
         }
     }
     func_02030dc8((struct Unk0209bdb8 *) data_0209c130, &a1->mUnk_30);
-    if (a0->mUnk_3c8 != 0) {
+    if (a0->mUnk_3c8.mUnk_00 != 0) {
         return;
     }
     a1->mUnk_30.mUnk_06 = 0;

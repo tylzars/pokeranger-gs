@@ -124,7 +124,7 @@ struct Unkov023_020d2220Z {
 
 struct Unkov023_020d2654 {
     /* 0000 */ u8 pad_00[0x18];
-    /* 0018 */ u8 mUnk_18[0x340];
+    /* 18 */ struct Unkov023_020d734cB mUnk_18;
     /* 0358 */ u8 pad_358[0x3dc];
     /* 0734 */ s32 mUnk_734;
     /* 0738 */ u8 pad_738[0x25c];

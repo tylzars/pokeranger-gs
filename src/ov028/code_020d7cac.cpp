@@ -1947,7 +1947,7 @@ void CDemoSky::func_v2(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
     func_02010668(
-        (void *) func_0200e724((Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, 0x257c,
+        (void *) func_0200e724(&data_ov028_020dd700->mUnk_17c, 0x257c,
                                -1, 5, 0, 0, 0, 0, 0, 0),
         0);
     func_v6();

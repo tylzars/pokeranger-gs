@@ -217,7 +217,7 @@ void func_0200ecd8(struct Unk0200e724Z *a0) {
     if (v3 == 0) {
         return;
     }
-    ((CBinaryFile *) a0->mUnk_1c)->func_02002150();
+    a0->mUnk_1c.func_02002150();
     a0->mUnk_14 = 0;
     a0->mUnk_10 = 0;
     a0->mUnk_18 = 0;

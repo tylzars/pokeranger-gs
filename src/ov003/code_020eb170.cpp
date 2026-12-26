@@ -113,7 +113,7 @@ s32 func_ov003_020eb170(struct Unkov003_020ea02c *a0) {
                 struct Unkov003_020eb170D b64;
                 struct Unk020031ac b24[8];
 
-                b64 = *(struct Unkov003_020eb170D *) &v6->mUnk_208;
+                b64 = *&v6->mUnk_208;
                 v7 = v2->func_ov003_020f3d04(b24, &b64, func_02056c70(v6));
                 if (v7 == 0) {
                     continue;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02013b3c.h"
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
@@ -105,7 +106,8 @@ struct Unkov003_020d7698B {
 
 struct Unkov003_020d7698 {
     /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ u8 mUnk_08[0x24c8];
+    /* 08 */ class UnkStruct_02016094 mUnk_08;
+    /* 2390 */ u8 mUnk_2390[0x140];
     /* 24d0 */ s32 mUnk_24d0[7];
     /* 24ec */ struct Unkov003_020d7698B mUnk_24ec[4];
     /* 250c */ s32 mUnk_250c[1];

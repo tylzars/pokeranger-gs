@@ -1019,10 +1019,10 @@ void func_ov003_0210dbcc(Unkov003_0210dbccZ *a0, s32 a1) {
     }
     v1 = a0->mUnk_20.func_020126e4(0);
     if (v1) {
-        ((CActorIcon *) a0->mUnk_2c0)->func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        a0->mUnk_2c0.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     a0->mUnk_1e8 = a0->mUnk_1e8 | 0x2000000;
-    ((CActorIcon *) a0->mUnk_2c0)->func_0204f3a8(a1);
+    a0->mUnk_2c0.func_0204f3a8(a1);
 }
 
 void CSkyPlayer::func_ov003_0210dc38() {

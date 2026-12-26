@@ -1303,11 +1303,11 @@ void CFieldPlayerControl::func_ov002_02104704(struct Unkov002_02104704 *a1, stru
                 data_ov002_021244c8->mUnk_00);
         }
         v3.mUnk_04 = 0;
-        ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(v3, MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));
+        a1->mUnk_b0.func_ov002_020d3bb0(v3, MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));
         return;
     }
     v4 = MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12);
-    ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(Unk020031acB(0, 0), v4);
+    a1->mUnk_b0.func_ov002_020d3bb0(Unk020031acB(0, 0), v4);
 }
 
 void func_ov002_021048f4(CFieldPlayerControl *a0) {

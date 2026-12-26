@@ -97,10 +97,10 @@ void CWaterPlayer::func_ov023_020d7144(s32 a1) {
     }
     v1 = a0->mUnk_20.func_020126e4(0);
     if (v1) {
-        ((CActorIcon *) a0->mUnk_340)->func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        a0->mUnk_340.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     a0->mUnk_1d8 = a0->mUnk_1d8 | 0x4000000;
-    ((CActorIcon *) a0->mUnk_340)->func_0204f3a8(a1);
+    a0->mUnk_340.func_0204f3a8(a1);
 }
 
 struct Unkov023_020d71b0 {

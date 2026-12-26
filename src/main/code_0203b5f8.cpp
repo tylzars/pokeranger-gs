@@ -354,16 +354,16 @@ void CEnvEffectEmitPrim::func_v26(s32 a1, s32 a2, s32 a3) {
 CEnvEffectEmitPrim::~CEnvEffectEmitPrim() {}
 
 CEnvEffectRoar::CEnvEffectRoar() {
-    mUnk_3c8 = 0;
-    mUnk_3cc = 0;
+    mUnk_3c8.mUnk_00 = 0;
+    mUnk_3c8.mUnk_04 = 0;
 }
 
 void CEnvEffectRoar::func_v6() {
     CEnvEffectBase::func_v6();
     mUnk_78 = 0;
     mUnk_58 = 0xb;
-    *(void **) &mUnk_3c8 = func_020010ec(0x1b0, 4);
-    *(void **) &mUnk_3cc = func_020010ec(0x480, 4);
+    *(void **) &mUnk_3c8.mUnk_00 = func_020010ec(0x1b0, 4);
+    *(void **) &mUnk_3c8.mUnk_04 = func_020010ec(0x480, 4);
 }
 
 void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
@@ -412,17 +412,17 @@ void CEnvEffectRoar::func_v9() {
         FreeObject((void *) v2);
         mUnk_19c = 0;
     }
-    v3 = mUnk_3c8;
+    v3 = mUnk_3c8.mUnk_00;
     if (v3 != 0) {
         FreeObject((void *) v3);
-        mUnk_3c8 = 0;
+        mUnk_3c8.mUnk_00 = 0;
     }
-    v4 = mUnk_3cc;
+    v4 = mUnk_3c8.mUnk_04;
     if (v4 == 0) {
         return;
     }
     FreeObject((void *) v4);
-    mUnk_3cc = 0;
+    mUnk_3c8.mUnk_04 = 0;
 }
 
 void CEnvEffectRoar::func_v8(u32 a1) {

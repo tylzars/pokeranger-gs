@@ -91,7 +91,7 @@ void CEnvEffectEmitterBase::func_v4(struct Unk0202ef24V *a1) {
     mUnk_c8 = v1;
     mUnk_70 = a1->mUnk_1c;
     mUnk_74 = a1->mUnk_20;
-    mUnk_68 = 0xffff;
+    mUnk_68.mUnk_00 = 0xffff;
     mUnk_84 = a1->mUnk_30;
     for (v2 = 0; v2 < 4; v2++) {
         mUnk_88[v2] = a1->mUnk_34[v2];

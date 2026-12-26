@@ -1,3 +1,4 @@
+#include "main/code_02013b3c.h"
 #include "unk_plain_types.h"
 #include "ov011/code_020d00c0_ov011.h"
 #include "code_02073038.h"
@@ -351,7 +352,8 @@ struct Unkov011_020d1154T {
 
 struct Unkov011_020d1154W {
     /* 0000 */ u8 pad_00[0x14];
-    /* 0014 */ u8 mUnk_14[0x239c];
+    /* 14 */ class UnkStruct_02016094 mUnk_14;
+    /* 239c */ u8 mUnk_239c[0x14];
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
@@ -383,7 +385,7 @@ void CSubMap001Scene::func_ov011_020d1154() {
     struct Unkov011_020d1154W *p = (Unkov011_020d1154W *) (s32) this;
     u8 *snd = (u8 *) &data_020b617c;
     u8 *msg = (u8 *) &data_020aa770;
-    s32 v2 = ((UnkStruct_02016094 *) p->mUnk_14)->func_0201692c(1);
+    s32 v2 = p->mUnk_14.func_0201692c(1);
     s32 v3 = -1;
     struct Unkov011_020d1154T tbl = data_ov011_020d1498;
     if (p->mUnk_23b8 == 1 && v2 >= 9 && v2 <= 0xb) {
@@ -399,10 +401,10 @@ void CSubMap001Scene::func_ov011_020d1154() {
     }
     if (p->mUnk_23b0 != p->mUnk_23b4 && p->mUnk_23b4 >= 0) {
         if (p->mUnk_23b0 >= 0) {
-            ((UnkStruct_02016094 *) p->mUnk_14)
+            (&p->mUnk_14)
                 ->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
         }
-        ((UnkStruct_02016094 *) p->mUnk_14)
+        (&p->mUnk_14)
             ->func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
         p->mUnk_23b0 = p->mUnk_23b4;
     }
@@ -411,12 +413,12 @@ void CSubMap001Scene::func_ov011_020d1154() {
     }
     s32 v9 = data_020b7954.func_0203f478(v3)->mUnk_1c;
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
-    ((UnkStruct_02016094 *) p->mUnk_14)->func_02016878(0, 0x19, 0);
-    ((UnkStruct_02016094 *) p->mUnk_14)->func_02016878(0, 0x1a, 0);
-    ((UnkStruct_02016094 *) p->mUnk_14)
+    p->mUnk_14.func_02016878(0, 0x19, 0);
+    p->mUnk_14.func_02016878(0, 0x1a, 0);
+    (&p->mUnk_14)
         ->func_02016750(0, 0x19, (void *) (s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v10), 0x34, 6, 7,
                         1, 0);
-    ((UnkStruct_02016094 *) p->mUnk_14)
+    (&p->mUnk_14)
         ->func_02016750(0, 0x1a, (void *) ((s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)),
                         0x34, 6, 1, 1, 0);
 }

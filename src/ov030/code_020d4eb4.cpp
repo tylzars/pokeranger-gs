@@ -62,8 +62,8 @@ s32 CSignMemoObject::func_v2(s32 a1, UnkS32x2 *a2) {
     reg_G3_MTX_SCALE = v2;
     reg_G3_MTX_SCALE = v2;
     reg_G3_MTX_SCALE = 0x1000;
-    v3 = mUnk_c38;
-    reg_G3_MTX_TRANS = mUnk_c34 >> 0xc;
+    v3 = mUnk_c34.mUnk_04;
+    reg_G3_MTX_TRANS = mUnk_c34.mUnk_00 >> 0xc;
     reg_G3_MTX_TRANS = v3 >> 0xc;
     reg_G3_MTX_TRANS = 0;
     return mUnk_c08 + 1;

@@ -77,7 +77,7 @@ s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((ScriptRunner *) a0->mUnk_30)->ExecInstructions(0xfffff);
+    v2 = a0->mUnk_30.ExecInstructions(0xfffff);
     a0->mUnk_254 = v2;
     return v2;
 }

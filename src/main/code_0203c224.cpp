@@ -45,7 +45,7 @@ void CEnvEffectRoar::func_v29() {
     s32 v8;
 
     if (mUnk_74 != 0) {
-        v1 = *(struct Unk0203c61c **) &mUnk_3c8;
+        v1 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_00;
         v2 = 0;
         do {
             v3 = v1->mUnk_04;
@@ -63,7 +63,7 @@ void CEnvEffectRoar::func_v29() {
             v1++;
         } while (v2 < 3);
         v5 = 0;
-        v6 = *(struct Unk0203c61c **) &mUnk_3cc;
+        v6 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_04;
         do {
             v7 = v6->mUnk_04;
             if (v7 != 0) {
@@ -128,7 +128,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        v1 = (struct Unk0203c2fcB *) mUnk_3c8;
+        v1 = (struct Unk0203c2fcB *) mUnk_3c8.mUnk_00;
         for (v2 = 0; v2 < 3; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
@@ -150,7 +150,7 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
             }
             G3_PopMtx(1);
         }
-        v1 = (struct Unk0203c2fcB *) mUnk_3cc;
+        v1 = (struct Unk0203c2fcB *) mUnk_3c8.mUnk_04;
         for (v2 = 0; v2 < 8; v1++, v2++) {
             G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
@@ -196,7 +196,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
     u32 v14;
     u16 b4[3] = {0, 0x000a, 0x000f};
 
-    v1 = *(struct Unk0203c61c **) &mUnk_3c8;
+    v1 = *(struct Unk0203c61c **) &mUnk_3c8.mUnk_00;
     v2 = this;
     v3 = b4;
     v4 = 0;
@@ -213,7 +213,7 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v1++;
     } while (v4 < 3);
     v6 = 0;
-    struct Unk0203c61c *v7 = *(struct Unk0203c61c **) &v2->mUnk_3cc;
+    struct Unk0203c61c *v7 = *(struct Unk0203c61c **) &v2->mUnk_3c8.mUnk_04;
     for (v8 = 0; v8 < 8; v8++) {
         v7->mUnk_0c = a1;
         v7->mUnk_10 = a2;

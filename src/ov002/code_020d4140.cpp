@@ -1804,15 +1804,18 @@ struct Unkov002_020d7d20_2 {
     /* 1f40 */ u8 pad_1f40[0x4];
     /* 1f44 */ s32 mUnk_1f44;
     /* 1f48 */ s32 mUnk_1f48;
-    /* 1f4c */ u8 mUnk_1f4c[0x28];
+    /* 1f4c */ class CBinaryFile mUnk_1f4c;
+    /* 1f64 */ u8 mUnk_1f64[0x10];
     /* 1f74 */ struct Unk0203f898_4 mUnk_1f74;
     /* 1f84 */ u8 pad_1f84[0x14];
     /* 1f98 */ UnkStruct_02105938 mUnk_1f98;
-    /* 1fa0 */ u8 mUnk_1fa0[0x18];
-    /* 1fb8 */ u8 mUnk_1fb8[0x30];
-    /* 1fe8 */ u8 mUnk_1fe8[0x30];
-    /* 2018 */ u8 mUnk_2018[0x18];
-    /* 2030 */ u8 mUnk_2030[0x18];
+    /* 1fa0 */ class CBinaryFile mUnk_1fa0;
+    /* 1fb8 */ class CBinaryFile mUnk_1fb8;
+    /* 1fd0 */ u8 mUnk_1fd0[0x18];
+    /* 1fe8 */ class CBinaryFile mUnk_1fe8;
+    /* 2000 */ u8 mUnk_2000[0x18];
+    /* 2018 */ class CBinaryFile mUnk_2018;
+    /* 2030 */ class CBinaryFile mUnk_2030;
     /* 2048 */ u8 mUnk_2048[0x1e0];
     /* 2228 */ struct Unkov002_020d87d4B mUnk_2228;
     /* 2230 */ u8 pad_2230[0x34];
@@ -1856,18 +1859,18 @@ void CFieldContext::func_v10() {
         delete (UnkStruct_020f8854 *) v3;
         a0->mUnk_1df4 = 0;
     }
-    ((CBinaryFile *) a0->mUnk_1f4c)->func_02002150();
+    a0->mUnk_1f4c.func_02002150();
     func_ov002_02105aac(a0->mUnk_2048);
     v4 = a0->mUnk_22b4;
     if (v4 != 0xffff) {
         data_020aa770.func_020091b0(v4);
         a0->mUnk_22b4 = 0xffff;
     }
-    ((CBinaryFile *) a0->mUnk_2030)->func_02002150();
-    ((CBinaryFile *) a0->mUnk_2018)->func_02002150();
-    ((CBinaryFile *) a0->mUnk_1fe8)->func_02002150();
-    ((CBinaryFile *) a0->mUnk_1fb8)->func_02002150();
-    ((CBinaryFile *) a0->mUnk_1fa0)->func_02002150();
+    a0->mUnk_2030.func_02002150();
+    a0->mUnk_2018.func_02002150();
+    a0->mUnk_1fe8.func_02002150();
+    a0->mUnk_1fb8.func_02002150();
+    a0->mUnk_1fa0.func_02002150();
     ((CLargeBmpMapBase *) &a0->mUnk_c50)->func_02014890();
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
     data_ov002_02129918.mUnk_00 = 0;

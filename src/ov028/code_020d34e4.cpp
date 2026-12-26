@@ -645,7 +645,7 @@ void *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
 
     v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
-        v2 = func_0200e724((Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, a2, a3, a4, 0, 0, 0, 0, 0, 0);
+        v2 = func_0200e724(&data_ov028_020dd700->mUnk_17c, a2, a3, a4, 0, 0, 0, 0, 0, 0);
         v1->func_ov028_020d4788();
         v1->func_02010668(v2, 0);
         v1->func_v6();
@@ -857,9 +857,9 @@ static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
 void CDemoObject::func_ov028_020d4a50() {
     Unk020031ac pos = *func_v11();
     Unk020031ac d;
-    d = func_ov028_020d4a50_inline(*(Unk020031ac *) &mUnk_1e4, pos);
+    d = func_ov028_020d4a50_inline(*&mUnk_1e4, pos);
     if (func_ov028_020d4a50_inline2(d) <= mUnk_1dc) {
-        pos = *(Unk020031ac *) &mUnk_1e4;
+        pos = *&mUnk_1e4;
         mUnk_1d4 = 1;
     } else {
         s32 idx = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
@@ -926,8 +926,8 @@ void CDemoObject::func_v12(Unk020031ac *a1, s32 a2) {
     Unk020031ac *v1;
     u16 v2;
 
-    mUnk_1e4 = a1->mUnk_00;
-    mUnk_1e8 = a1->mUnk_04;
+    mUnk_1e4.mUnk_00 = a1->mUnk_00;
+    mUnk_1e4.mUnk_04 = a1->mUnk_04;
     v1 = func_v11();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;

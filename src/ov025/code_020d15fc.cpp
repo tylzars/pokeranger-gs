@@ -396,10 +396,10 @@ static inline s32 len_(const Unk020031ac v) {
 void CDoubleScreenObject::func_ov025_020d1ad0() {
     Unk020031ac v1 = *func_v11();
     Unk020031ac d;
-    d.mUnk_00 = mUnk_1e4 - v1.mUnk_00;
-    d.mUnk_04 = mUnk_1e8 - v1.mUnk_04;
+    d.mUnk_00 = mUnk_1e4.mUnk_00 - v1.mUnk_00;
+    d.mUnk_04 = mUnk_1e4.mUnk_04 - v1.mUnk_04;
     if (len_(d) <= mUnk_1dc) {
-        v1 = *(Unk020031ac *) &mUnk_1e4;
+        v1 = *&mUnk_1e4;
         mUnk_1d4 = 1;
     } else {
         s32 v8 = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
@@ -439,8 +439,8 @@ void CDoubleScreenObject::func_v12(struct Unk020031ac *a1, s32 a2) {
     Unk020031ac *v1;
     u16 v2;
 
-    mUnk_1e4 = a1->mUnk_00;
-    mUnk_1e8 = a1->mUnk_04;
+    mUnk_1e4.mUnk_00 = a1->mUnk_00;
+    mUnk_1e4.mUnk_04 = a1->mUnk_04;
     v1 = func_v11();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;

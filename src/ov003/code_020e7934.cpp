@@ -155,9 +155,9 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     v7 = mUnk_1c * v1;
     v6 = mUnk_20 * v1;
     reg_G3_TEXCOORD = 0;
-    func_ov003_020e8028_inline2(mUnk_0c + v7 >> 0xc, mUnk_10 - v6 >> 0xc, 0);
+    func_ov003_020e8028_inline2(mUnk_0c.mUnk_00 + v7 >> 0xc, mUnk_0c.mUnk_04 - v6 >> 0xc, 0);
     reg_G3_TEXCOORD = 0x1f0;
-    func_ov003_020e8028_inline(mUnk_0c - v7 >> 0xc, mUnk_10 + v6 >> 0xc);
+    func_ov003_020e8028_inline(mUnk_0c.mUnk_00 - v7 >> 0xc, mUnk_0c.mUnk_04 + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f001f0;
     func_ov003_020e8028_inline(mUnk_14 - v7 >> 0xc, mUnk_18 + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f00000;
@@ -174,12 +174,12 @@ s32 CCaptureDeltaLine::func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2) {
     s32 v2;
     s32 v3;
 
-    mUnk_0c = a1->mUnk_00;
-    mUnk_10 = a1->mUnk_04;
+    mUnk_0c.mUnk_00 = a1->mUnk_00;
+    mUnk_0c.mUnk_04 = a1->mUnk_04;
     mUnk_14 = a2->mUnk_00;
     v1 = a2->mUnk_04;
     mUnk_18 = v1;
-    v2 = FX_Atan2Idx(v1 - mUnk_10, mUnk_14 - mUnk_0c) >> 4 << 1;
+    v2 = FX_Atan2Idx(v1 - mUnk_0c.mUnk_04, mUnk_14 - mUnk_0c.mUnk_00) >> 4 << 1;
     mUnk_1c = FX_SinCosTable_[v2];
     mUnk_20 = v3 = FX_SinCosTable_[v2 + 1];
     return v3;
@@ -401,7 +401,8 @@ struct Unkov003_020e877cW {
     /* 000 */ u8 pad_00[0x159];
     /* 159 */ u8 mUnk_159;
     /* 15a */ u8 pad_15a[0x16];
-    /* 170 */ u8 mUnk_170[0xcc];
+    /* 170 */ class CCaptureStylerLine mUnk_170;
+    /* 1d4 */ u8 mUnk_1d4[0x68];
     /* 23c */ u8 mUnk_23c;
 };
 
@@ -433,13 +434,13 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
             if (v7 != 0) {
                 v8 = v6->mUnk_23c;
                 if (v8 == 2) {
-                    if (((CCaptureStylerLine *) v6->mUnk_170)->func_02052954((Unk020031ac *) (&sp0)) != 0) {
+                    if (v6->mUnk_170.func_02052954((Unk020031ac *) (&sp0)) != 0) {
                         mUnk_13c[v4].mUnk_00 = sp0.mUnk_00;
                         mUnk_13c[v4].mUnk_04 = sp0.mUnk_04;
                     }
                 } else if (v8 == 3) {
-                    mUnk_13c[v4].mUnk_00 = v2->mUnk_0c;
-                    mUnk_13c[v4].mUnk_04 = v2->mUnk_10;
+                    mUnk_13c[v4].mUnk_00 = v2->mUnk_0c.mUnk_00;
+                    mUnk_13c[v4].mUnk_04 = v2->mUnk_0c.mUnk_04;
                 }
             }
         }
@@ -532,8 +533,8 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     v7 = v6->mUnk_00[a2];
     if (v7->mUnk_23c == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
-        sp0.mUnk_00 = v8->mUnk_0c;
-        sp0.mUnk_04 = v8->mUnk_10;
+        sp0.mUnk_00 = v8->mUnk_0c.mUnk_00;
+        sp0.mUnk_04 = v8->mUnk_0c.mUnk_04;
     } else {
         ((CCaptureStylerLine *) &v7->mUnk_170)->func_02052954((Unk020031ac *) &sp0);
     }
@@ -588,7 +589,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
         CCaptureDeltaLine *line = &mUnk_1c[index];
         func_ov003_020e78a0(&mUnk_1c[index]);
         mUnk_1c[index].mUnk_24 = 1;
-        points[mUnk_18] = *(Unk020031ac *) &line->mUnk_0c;
+        points[mUnk_18] = *&line->mUnk_0c;
         total += styler->mUnk_0e;
         index = mUnk_11[index];
         mUnk_18++;
@@ -689,8 +690,8 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(UnkS32x2 *a1) {
     v5 = mUnk_1c;
     for (; v4 < 4; v4++) {
         if ((mUnk_0b & (1 << v4)) != 0) {
-            sp8.mUnk_00.mUnk_00 = v5->mUnk_0c;
-            sp8.mUnk_00.mUnk_04 = v5->mUnk_10;
+            sp8.mUnk_00.mUnk_00 = v5->mUnk_0c.mUnk_00;
+            sp8.mUnk_00.mUnk_04 = v5->mUnk_0c.mUnk_04;
             sp8.mUnk_00.mUnk_08 = v5->mUnk_14;
             sp8.mUnk_00.mUnk_0c = v5->mUnk_18;
             if (func_ov003_020e76a0(*a1, *&sp8.mUnk_00) != 0) {
@@ -720,8 +721,8 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
             if (v3->mUnk_23c == 2) {
                 if (mUnk_0d[i] == 0xff) {
                     if (mUnk_0d[a1] == 0xff && i < a1) {
-                        b0.mUnk_00 = v3->mUnk_134 << 0xc;
-                        b0.mUnk_04 = v3->mUnk_138 << 0xc;
+                        b0.mUnk_00 = v3->mUnk_134.mUnk_00 << 0xc;
+                        b0.mUnk_04 = v3->mUnk_134.mUnk_04 << 0xc;
                         if (func_ov003_020e6070((CCaptureStylerLine *) &v2->mUnk_170,
                                                 (struct UnkS32x2 *) &b0) != 0) {
                             continue;
@@ -734,8 +735,8 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, UnkS32x2 *a2) {
             } else if (v3->mUnk_23c == 3) {
                 if (a1 != mUnk_11[i] && mUnk_0d[i] == 0xff && mUnk_0d[a1] != 0xff) {
                     v4 = &mUnk_1c[i];
-                    b1.mUnk_00 = a2->mUnk_00 - v4->mUnk_0c;
-                    b1.mUnk_04 = a2->mUnk_04 - v4->mUnk_10;
+                    b1.mUnk_00 = a2->mUnk_00 - v4->mUnk_0c.mUnk_00;
+                    b1.mUnk_04 = a2->mUnk_04 - v4->mUnk_0c.mUnk_04;
                     if (b1.func_020031ac() < 0x100000) {
                         return i;
                     }
@@ -797,5 +798,5 @@ s32 Unkov003_020e461c::func_ov003_020e91c0(u32 a1) {
         return 0;
     }
     CCaptureDeltaLine *v1 = &mUnk_1c[a1];
-    return (s32) &v1->mUnk_0c;
+    return (s32) &v1->mUnk_0c.mUnk_00;
 }

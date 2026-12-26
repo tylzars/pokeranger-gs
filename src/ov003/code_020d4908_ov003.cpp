@@ -1,3 +1,4 @@
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d4908_ov003.h"
@@ -117,7 +118,8 @@ struct Unkov003_020d4d38B_2 {
     /* 2bc */ u8 pad_2bc[0x94];
     /* 350 */ CActor *mUnk_350;
     /* 354 */ u8 pad_354[0xac];
-    /* 400 */ u8 mUnk_400[0x124];
+    /* 400 */ class UnkStruct_020139a0 mUnk_400;
+    /* 440 */ u8 mUnk_440[0xe4];
     /* 524 */ u16 mUnk_524;
     /* 526 */ u8 pad_526[0x2];
     /* 528 */ s32 mUnk_528;
@@ -143,7 +145,7 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
         ((CActor *) v1)->func_v9(-0x4a000, 0x18000);
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0x18000;
-        ((UnkStruct_020139a0 *) a0->mUnk_1000.mUnk_400)->func_020139a0((Unk020031ac *) &sp0, 7);
+        a0->mUnk_1000.mUnk_400.func_020139a0((Unk020031ac *) &sp0, 7);
         a0->mUnk_1000.mUnk_2b8 = 0;
         a0->mUnk_1000.mUnk_524 = 0x18;
         a0->mUnk_1530 = 0;

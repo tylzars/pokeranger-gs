@@ -227,7 +227,7 @@ s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = ((ScriptRunner *) a0->mUnk_30)->ExecInstructions(0xfffff);
+    v2 = a0->mUnk_30.ExecInstructions(0xfffff);
     a0->mUnk_454 = v2;
     return v2;
 }
@@ -248,7 +248,7 @@ void CDemoLine::func_ov028_020d79e8() {
 
 void CDemoLine::func_ov028_020d7a1c() {
     struct Unkov028_020d79e8 *a0 = (struct Unkov028_020d79e8 *) this;
-    a0->mUnk_a38 = (s32) func_0200e724((struct Unk0200e724Z *) data_ov028_020dd700->mUnk_17c, 0x18ff, -1, 5, 0,
+    a0->mUnk_a38 = (s32) func_0200e724(&data_ov028_020dd700->mUnk_17c, 0x18ff, -1, 5, 0,
                                        0, 0, 0, 0, 0);
 }
 

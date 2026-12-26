@@ -518,10 +518,10 @@ void CEnvEffectEmitterMap::func_v8() {
                 }
                 v2.mUnk_34.mUnk_00 = mUnk_70 + v6;
                 v2.mUnk_34.mUnk_04 = mUnk_74 + v7;
-                if (mUnk_68 == 0xffff) {
+                if (mUnk_68.mUnk_00 == 0xffff) {
                     v2.mUnk_04 = v1->mUnk_0c;
                 } else {
-                    CopyPt_i((Unk020031ac *) &v2.mUnk_3c, (Unk020031ac *) &mUnk_68);
+                    CopyPt_i((Unk020031ac *) &v2.mUnk_3c, &mUnk_68);
                     v2.mUnk_10 = v2.mUnk_04 = v1->mUnk_0c;
                 }
                 v2.mUnk_5c = mUnk_d0;

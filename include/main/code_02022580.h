@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
@@ -535,8 +536,7 @@ public:
     /* 27c */ struct Unk02029298B mUnk_27c[5];
     /* 330 */ struct Unk020293ecB mUnk_330[5];
     /* 3bc */ struct Unk02030ad0B mUnk_3bc;
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
+    /* 3c8 */ struct Unk020031ac mUnk_3c8;
 };
 
 struct Unk0203f478;

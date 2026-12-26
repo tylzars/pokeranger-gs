@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/code_020646d4.h"
+#include "main/code_02052d68.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -40,8 +42,8 @@ struct Unk02054620 {
     /* 080 */ u8 pad_80[0x5];
     /* 085 */ u8 mUnk_85;
     /* 086 */ u8 pad_86[0xe];
-    /* 094 */ u8 mUnk_94[0x4];
-    /* 098 */ s32 pad_98[61];
+    /* 94 */ class ScriptRunner mUnk_94;
+    /* b8 */ s32 pad_b8[0x35];
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 pad_190[2];
     /* 198 */ struct Unkov003_020dbfccX *mUnk_198;
@@ -50,7 +52,8 @@ struct Unk02054620 {
 
 struct Unk02054640V {
     /* 000 */ s32 pad_00[34];
-    /* 088 */ u8 mUnk_88[0xf8];
+    /* 88 */ struct CPokemonSkillScriptManage mUnk_88;
+    /* 90 */ u8 mUnk_90[0xf0];
     /* 180 */ struct Unk02054640Z *mUnk_180;
     /* 184 */ s32 pad_184[1];
     /* 188 */ s32 mUnk_188;

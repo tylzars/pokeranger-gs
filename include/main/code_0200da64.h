@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov002/code_020d6408_types.h"
 #include "unk_plain_types.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -83,7 +84,7 @@ struct Unk0200e724Z {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x18];
+    /* 1c */ class CBinaryFile mUnk_1c;
     /* 34 */ struct Unk0200ed34 *mUnk_34;
 };
 

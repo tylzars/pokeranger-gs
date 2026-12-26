@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
 
@@ -64,8 +65,7 @@ public:
     /* 5a */ u8 pad_5a[0x6];
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 68 */ struct Unk020031ac mUnk_68;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
     /* 78 */ s32 mUnk_78;

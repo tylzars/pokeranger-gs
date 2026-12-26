@@ -123,8 +123,8 @@ struct Unkov003_020ef2cc {
     /* 025a */ u8 pad_25a[0x32];
     /* 028c */ struct Unkov003_020f7a48 mUnk_28c;
     /* 0294 */ s32 mUnk_294;
-    /* 0298 */ u8 mUnk_298[0x24];
-    /* 02bc */ u8 mUnk_2bc[0x24];
+    /* 298 */ struct Unk02065940 mUnk_298;
+    /* 2bc */ struct Unk02065940 mUnk_2bc;
     /* 02e0 */ u8 mUnk_2e0[0x200];
     /* 04e0 */ u8 mUnk_4e0[0x2758];
     /* 2c38 */ s32 mUnk_2c38;
@@ -171,8 +171,8 @@ void CCapturePokemon::func_v26() {
         v1++;
     } while (v2 < 6);
     a0->mUnk_294 = 0;
-    func_02065940((Unk02065940 *) a0->mUnk_298, (u8 *) a0->mUnk_2e0, 0x80);
-    func_02065940((Unk02065940 *) a0->mUnk_2bc, (u8 *) a0->mUnk_4e0, 0x80);
+    func_02065940(&a0->mUnk_298, (u8 *) a0->mUnk_2e0, 0x80);
+    func_02065940(&a0->mUnk_2bc, (u8 *) a0->mUnk_4e0, 0x80);
     func_ov003_020f7a48((CCapturePokemonScriptManage *) &a0->mUnk_28c);
     a0->mUnk_23f = 0;
     a0->mUnk_240 = 0;
@@ -1607,7 +1607,7 @@ void func_ov003_020f125c(Unkov003_020f125cY *a0) {
             a0->mUnk_6e0 = func_ov003_020f79d8(a0->mUnk_248->mUnk_32);
             break;
     }
-    func_ov003_020f7b88((CCapturePokemonScriptManage *) a0->mUnk_28c, 0, a0->mUnk_6e0);
+    func_ov003_020f7b88(&a0->mUnk_28c, 0, a0->mUnk_6e0);
 }
 
 void func_ov003_020f12bc(void *a0, s32 a1) {

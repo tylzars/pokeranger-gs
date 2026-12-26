@@ -136,17 +136,17 @@ void func_ov003_020d7698(Unkov003_020d7698 *a0, s32 a1) {
             v1->mUnk_06 = v5 - 1;
             if (v5 != 0) {
                 for (v6 = 0; v6 < 7; v6++) {
-                    ((UnkStruct_02016094 *) a0->mUnk_08)
+                    (&a0->mUnk_08)
                         ->func_0201734c(1, v3->mUnk_00[v6],
                                         a0->mUnk_250c[v6] + (((v7 = v1->mUnk_06) + 1 << 1) * v7 >> 1),
-                                        ((UnkStruct_02016094 *) a0->mUnk_08)->func_020174a8(1, v3->mUnk_00[v6]));
+                                        a0->mUnk_08.func_020174a8(1, v3->mUnk_00[v6]));
                 }
                 return;
             }
             for (v6 = 0; v6 < 7; v6++) {
-                ((UnkStruct_02016094 *) a0->mUnk_08)
+                (&a0->mUnk_08)
                     ->func_0201734c(1, v3->mUnk_00[v6], a0->mUnk_250c[v6],
-                                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_020174a8(1, v3->mUnk_00[v6]));
+                                    a0->mUnk_08.func_020174a8(1, v3->mUnk_00[v6]));
             }
             v1->mUnk_04 = 2;
             break;
@@ -156,9 +156,9 @@ void func_ov003_020d7698(Unkov003_020d7698 *a0, s32 a1) {
                     return;
                 }
                 for (v8 = 0; v8 < 7; v8++) {
-                    ((UnkStruct_02016094 *) a0->mUnk_08)
+                    (&a0->mUnk_08)
                         ->func_020175b4(1, v3->mUnk_00[v8], a0->mUnk_250c[v8] + 0xf0,
-                                        ((UnkStruct_02016094 *) a0->mUnk_08)->func_020174a8(1, v3->mUnk_00[v8]), 0xf);
+                                        a0->mUnk_08.func_020174a8(1, v3->mUnk_00[v8]), 0xf);
                 }
                 v1->mUnk_04 = 3;
                 v1->mUnk_06 = 0xb;
@@ -168,9 +168,9 @@ void func_ov003_020d7698(Unkov003_020d7698 *a0, s32 a1) {
                 return;
             }
             for (v9 = 0; v9 < 7; v9++) {
-                ((UnkStruct_02016094 *) a0->mUnk_08)
+                (&a0->mUnk_08)
                     ->func_020175b4(1, v3->mUnk_00[v9], a0->mUnk_250c[v9] + 0xf0,
-                                    ((UnkStruct_02016094 *) a0->mUnk_08)->func_020174a8(1, v3->mUnk_00[v9]), 0xf);
+                                    a0->mUnk_08.func_020174a8(1, v3->mUnk_00[v9]), 0xf);
             }
             v1->mUnk_04 = 3;
             v1->mUnk_06 = 0xf;

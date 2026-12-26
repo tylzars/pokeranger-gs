@@ -90,8 +90,8 @@ void CEnvEffectEmitter::func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4
     mUnk_98[0] = a2->mUnk_14;
     mUnk_60 = a1->mUnk_34.mUnk_00;
     mUnk_64 = a1->mUnk_34.mUnk_04;
-    mUnk_68 = a1->mUnk_3c.mUnk_00;
-    mUnk_6c = a1->mUnk_3c.mUnk_04;
+    mUnk_68.mUnk_00 = a1->mUnk_3c.mUnk_00;
+    mUnk_68.mUnk_04 = a1->mUnk_3c.mUnk_04;
     mUnk_84 = 1;
     mUnk_18 = a1->mUnk_04;
     mUnk_20 = a1->mUnk_1c;
@@ -252,8 +252,8 @@ void CEnvEffectEmitter::func_v8() {
                         v2.mUnk_30 = (v2.mUnk_34.mUnk_04 >> 12) - 33;
                         v2.mUnk_2c = 0;
                     }
-                    if (mUnk_68 != 0xffff) {
-                        CopyPt_i((Unk020031ac *) &v2.mUnk_3c, (Unk020031ac *) &mUnk_68);
+                    if (mUnk_68.mUnk_00 != 0xffff) {
+                        CopyPt_i((Unk020031ac *) &v2.mUnk_3c, &mUnk_68);
                         v2.mUnk_10 = v2.mUnk_04 = mUnk_18;
                     }
                     if (v2.mUnk_00 == 0x59) {

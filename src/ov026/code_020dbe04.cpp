@@ -183,7 +183,7 @@ void func_ov026_020dc3b0(struct Unkov026_020dc3b0Z *a0, s32 a1) {
     func_ov026_020d20e0(&a0->mUnk_2642);
     if (func_ov026_020d22b8(a0->mUnk_2420) > 0) {
         func_ov026_020d2118(&a0->mUnk_2642, func_ov026_020d22f0(a0->mUnk_2420, a0->mUnk_23c8));
-        a0->mUnk_266c = ((UnkStruct_02016094 *) &a0->mUnk_10)->func_02017d3c();
+        a0->mUnk_266c = a0->mUnk_10.func_02017d3c();
     }
     if (func_ov026_020d21f0(a0->mUnk_2420, a1) == 0) {
         return;

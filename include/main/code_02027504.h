@@ -26,7 +26,8 @@ struct Unk020a3090 {
 
 struct Unk02022d24Z {
     /* 000 */ s32 pad_00[314];
-    /* 4e8 */ u8 mUnk_4e8[0x38c];
+    /* 4e8 */ class UnkStruct_02029a00 mUnk_4e8;
+    /* 7e8 */ u8 mUnk_7e8[0x8c];
     /* 874 */ struct Unk02029a60 *mUnk_874;
     /* 878 */ struct Unk02029a60 *mUnk_878;
     /* 87c */ struct Unk02029a60 *mUnk_87c;

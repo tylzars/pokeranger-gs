@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov003/code_020f79e8.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_020d0c58.h"
@@ -50,7 +51,8 @@ struct Unkov003_020f125cY {
     /* 1ea */ u8 pad_1ea[0x5e];
     /* 248 */ struct Unkov003_020f125cZ *mUnk_248;
     /* 24c */ s32 pad_24c[16];
-    /* 28c */ u8 mUnk_28c[0x454];
+    /* 28c */ class CCapturePokemonScriptManage mUnk_28c;
+    /* 294 */ u8 mUnk_294[0x44c];
     /* 6e0 */ s32 mUnk_6e0;
 };
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02013730.h"
 #include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_020646d4.h"
@@ -504,8 +505,7 @@ public:
     virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ struct Unk020031ac mUnk_0c;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

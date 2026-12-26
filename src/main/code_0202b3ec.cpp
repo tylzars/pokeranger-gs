@@ -400,7 +400,7 @@ void CEnvEffectLenzFlare::func_v6() {
     mUnk_80 = 0;
     mUnk_84 = 0;
     mUnk_ec = 0;
-    mUnk_3cc = 0;
+    mUnk_3c8.mUnk_04 = 0;
     mUnk_448 = 0;
     mUnk_450 = 0;
     mUnk_454 = 0;
@@ -434,7 +434,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v2 = &mUnk_4c8->mUnk_08[v1];
             v2->mUnk_38 = 0;
             v2->mUnk_18 = 0x1f;
-            if (mUnk_3cc == 1) {
+            if (mUnk_3c8.mUnk_04 == 1) {
                 v2->mUnk_1a = 0x7fff;
                 v2->mUnk_48 = -0x4000;
                 func_02030620((struct Unk0209bdd8 *) &data_0209bebc, (struct Unk02030620 *) &v2->mUnk_50);
@@ -449,7 +449,7 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
             v2->mUnk_4c = v4;
             v2->mUnk_00.x = v4;
             v2->mUnk_00.y = 0;
-            if (mUnk_3cc == 1) {
+            if (mUnk_3c8.mUnk_04 == 1) {
                 v2->mUnk_24 = 0;
                 v2->mUnk_28 = 0x30;
             } else {
@@ -495,12 +495,12 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
     mUnk_404 = 0;
     mUnk_4c8 = (struct Unk0202cadcB *) func_020010ec(0x6c8, 4);
     if (p1->mUnk_74 == 0xea) {
-        mUnk_3cc = 1;
+        mUnk_3c8.mUnk_04 = 1;
         mUnk_3f4 = 1;
         mUnk_438 = 0x33;
         mUnk_3ec = 0x1f;
     } else {
-        mUnk_3cc = 0;
+        mUnk_3c8.mUnk_04 = 0;
         mUnk_3f4 = 0xb;
         mUnk_438 = 0x1000;
         mUnk_43c = 0x3000;
@@ -529,7 +529,7 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
         }
     }
     func_v27(0);
-    mUnk_3c8 = 0;
+    mUnk_3c8.mUnk_00 = 0;
     mUnk_70 = 0;
     mUnk_9e = 0x1e;
     func_02033214();
@@ -585,10 +585,10 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
     if (mUnk_14 == 0) {
         return;
     }
-    if (mUnk_3c8 == 0) {
-        mUnk_3c8 = 1;
+    if (mUnk_3c8.mUnk_00 == 0) {
+        mUnk_3c8.mUnk_00 = 1;
         CEnvEffectBase::func_v18(1, -1);
-        if (mUnk_3cc == 1) {
+        if (mUnk_3c8.mUnk_04 == 1) {
             mUnk_78 = 0;
         } else {
             mUnk_78 = 1;
@@ -635,7 +635,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                 }
             }
             v14->mUnk_4c = MUL_FIXED12_ROUNDED(mUnk_438, v14->mUnk_48);
-            if (mUnk_3cc == 1) {
+            if (mUnk_3c8.mUnk_04 == 1) {
                 func_0202ca08();
             } else if (v6 == 0) {
                 v22 = v14->mUnk_90.mUnk_08;
@@ -704,7 +704,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
                 }
                 mUnk_70++;
             }
-            if (mUnk_3cc == 0) {
+            if (mUnk_3c8.mUnk_04 == 0) {
                 v14->mUnk_34 = v14->mUnk_3c;
                 v14->mUnk_18 = mUnk_3ec;
             } else {
@@ -715,7 +715,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
         } while (v6 < mUnk_3f4);
     }
     mUnk_428 = (u16) -mUnk_408;
-    if (mUnk_3cc != 0) {
+    if (mUnk_3c8.mUnk_04 != 0) {
         return;
     }
     func_0202ca60();
@@ -754,7 +754,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     G3_Identity();
                     G3_MtxMode(1);
                     v9 = v7->mUnk_24;
-                    v10 = mUnk_3cc == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
+                    v10 = mUnk_3c8.mUnk_04 == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
                     v11 = v7->mUnk_18;
                     if (v11 > v10) {
                         mUnk_27c[v9].mUnk_18 = v10;
@@ -838,7 +838,7 @@ s32 CEnvEffectLenzFlare::func_v25(s32 a1, s32 a2) {
 
     mUnk_3e0 = a1;
     mUnk_3e4 = a2;
-    v1 = mUnk_3cc;
+    v1 = mUnk_3c8.mUnk_04;
     if (v1 == 0 && v1 == 0) {
         mUnk_3f4 = data_0209be50[a1];
     }
