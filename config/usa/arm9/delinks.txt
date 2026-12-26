@@ -981,6 +981,7 @@ src/main/code_0206149c.cpp:
     .text       start:0x02061898 end:0x02061940
     .bss        start:0x020bd518 end:0x020bd51c
     .rodata     start:0x0209c53c end:0x0209c8ec
+    .data       start:0x020a8e80 end:0x020a917c
 
 // provisional: file name and boundaries
 src/main/code_02061940.cpp:

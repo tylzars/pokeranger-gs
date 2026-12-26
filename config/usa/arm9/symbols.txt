@@ -5627,54 +5627,54 @@ data_020a88c0 kind:data(any) addr:0x020a88c0
 table$3343 kind:data(any) addr:0x020a8c80 local
 @3169 kind:data(byte[5]) addr:0x020a8c88 local
 data_020a8c90 kind:data(any) addr:0x020a8c90
-data_020a8e80 kind:data(any) addr:0x020a8e80
-data_020a8e8c kind:data(any) addr:0x020a8e8c
-data_020a8e98 kind:data(any) addr:0x020a8e98
-data_020a8ea4 kind:data(any) addr:0x020a8ea4
+@4674 kind:data(byte[10]) addr:0x020a8e80 local
+@4644 kind:data(byte[11]) addr:0x020a8e8c local
+@4643 kind:data(byte[11]) addr:0x020a8e98 local
+@4629 kind:data(byte[11]) addr:0x020a8ea4 local
 _ZTI16CSkyToFieldScene kind:data(any) addr:0x020a8eb0
-data_020a8ebc kind:data(any) addr:0x020a8ebc
-data_020a8ec8 kind:data(any) addr:0x020a8ec8
-data_020a8ed4 kind:data(any) addr:0x020a8ed4
-data_020a8ee0 kind:data(any) addr:0x020a8ee0
-data_020a8eec kind:data(any) addr:0x020a8eec
-data_020a8ef8 kind:data(any) addr:0x020a8ef8
-data_020a8f04 kind:data(any) addr:0x020a8f04
-data_020a8f10 kind:data(any) addr:0x020a8f10
-data_020a8f1c kind:data(any) addr:0x020a8f1c
-data_020a8f28 kind:data(any) addr:0x020a8f28
-data_020a8f34 kind:data(any) addr:0x020a8f34
-data_020a8f40 kind:data(any) addr:0x020a8f40
-data_020a8f4c kind:data(any) addr:0x020a8f4c
-data_020a8f58 kind:data(any) addr:0x020a8f58
-data_020a8f64 kind:data(any) addr:0x020a8f64
-data_020a8f70 kind:data(any) addr:0x020a8f70
-data_020a8f80 kind:data(any) addr:0x020a8f80
-data_020a8f90 kind:data(any) addr:0x020a8f90
-data_020a8fa0 kind:data(any) addr:0x020a8fa0
-data_020a8fb0 kind:data(any) addr:0x020a8fb0
-data_020a8fc0 kind:data(any) addr:0x020a8fc0
-data_020a8fd0 kind:data(any) addr:0x020a8fd0
-data_020a8fe0 kind:data(any) addr:0x020a8fe0
-data_020a8ff0 kind:data(any) addr:0x020a8ff0
-data_020a9000 kind:data(any) addr:0x020a9000
-data_020a9010 kind:data(any) addr:0x020a9010
-data_020a9020 kind:data(any) addr:0x020a9020
-data_020a9030 kind:data(any) addr:0x020a9030
-data_020a9040 kind:data(any) addr:0x020a9040
-data_020a9050 kind:data(any) addr:0x020a9050
-data_020a9060 kind:data(any) addr:0x020a9060
-data_020a9070 kind:data(any) addr:0x020a9070
-data_020a9080 kind:data(any) addr:0x020a9080
-data_020a9090 kind:data(any) addr:0x020a9090
-data_020a90a0 kind:data(any) addr:0x020a90a0
-data_020a90b0 kind:data(any) addr:0x020a90b0
-data_020a90c0 kind:data(any) addr:0x020a90c0
-data_020a90d0 kind:data(any) addr:0x020a90d0
-data_020a90e0 kind:data(any) addr:0x020a90e0
-data_020a90f0 kind:data(any) addr:0x020a90f0
-data_020a9100 kind:data(any) addr:0x020a9100
-data_020a9114 kind:data(any) addr:0x020a9114
-_ZTS16CSkyToFieldScene kind:data(any) addr:0x020a9128
+@4653 kind:data(any) addr:0x020a8ebc local
+@4632 kind:data(any) addr:0x020a8ec8 local
+@4634 kind:data(any) addr:0x020a8ed4 local
+@4651 kind:data(any) addr:0x020a8ee0 local
+@4637 kind:data(any) addr:0x020a8eec local
+@4639 kind:data(any) addr:0x020a8ef8 local
+@4647 kind:data(any) addr:0x020a8f04 local
+@4633 kind:data(any) addr:0x020a8f10 local
+@4645 kind:data(any) addr:0x020a8f1c local
+@4646 kind:data(any) addr:0x020a8f28 local
+@4640 kind:data(any) addr:0x020a8f34 local
+@4631 kind:data(any) addr:0x020a8f40 local
+@4635 kind:data(any) addr:0x020a8f4c local
+@4642 kind:data(any) addr:0x020a8f58 local
+@4630 kind:data(any) addr:0x020a8f64 local
+@4667 kind:data(byte[13]) addr:0x020a8f70 local
+@4654 kind:data(byte[13]) addr:0x020a8f80 local
+@4668 kind:data(byte[13]) addr:0x020a8f90 local
+@4655 kind:data(byte[13]) addr:0x020a8fa0 local
+@4656 kind:data(byte[13]) addr:0x020a8fb0 local
+@4652 kind:data(byte[13]) addr:0x020a8fc0 local
+@4669 kind:data(byte[13]) addr:0x020a8fd0 local
+@4657 kind:data(byte[13]) addr:0x020a8fe0 local
+@4670 kind:data(byte[13]) addr:0x020a8ff0 local
+@4671 kind:data(byte[13]) addr:0x020a9000 local
+@4638 kind:data(byte[13]) addr:0x020a9010 local
+@4641 kind:data(byte[13]) addr:0x020a9020 local
+@4636 kind:data(byte[13]) addr:0x020a9030 local
+@4648 kind:data(byte[13]) addr:0x020a9040 local
+@4649 kind:data(byte[13]) addr:0x020a9050 local
+@4650 kind:data(byte[13]) addr:0x020a9060 local
+@4658 kind:data(byte[14]) addr:0x020a9070 local
+@4659 kind:data(byte[14]) addr:0x020a9080 local
+@4660 kind:data(byte[14]) addr:0x020a9090 local
+@4661 kind:data(byte[14]) addr:0x020a90a0 local
+@4662 kind:data(byte[14]) addr:0x020a90b0 local
+@4663 kind:data(byte[14]) addr:0x020a90c0 local
+@4664 kind:data(byte[14]) addr:0x020a90d0 local
+@4665 kind:data(byte[14]) addr:0x020a90e0 local
+@4666 kind:data(byte[14]) addr:0x020a90f0 local
+@4672 kind:data(byte[18]) addr:0x020a9100 local
+@4673 kind:data(byte[18]) addr:0x020a9114 local
+_ZTS16CSkyToFieldScene kind:data(byte[19]) addr:0x020a9128
 _ZTV16CSkyToFieldScene kind:data(any) addr:0x020a913c
 _ZTI20CCaptureToFieldScene kind:data(any) addr:0x020a917c
 _ZTI21CCaptureToFieldSceneP kind:data(any) addr:0x020a9188

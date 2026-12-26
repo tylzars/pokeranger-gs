@@ -37,25 +37,6 @@
 #include "main/code_02009000.h"
 #include "unk_virtuals.h"
 
-s32 data_020bd518;
-
-#include "main/code_0205c3a4.h"
-s32 CSkyToFieldScene::func_v2() {
-    const struct Unk0209c53c *e = &data_0209c53c[*&data_020bd518];
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
-    Unk020031ac p;
-    p.mUnk_00 = e->mUnk_04 << 0xc;
-    p.mUnk_04 = e->mUnk_08 << 0xc;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_24 = p;
-    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
-    if (e->mUnk_0c != 0) {
-        data_020bd32c.func_0205c4d4((char *) e->mUnk_0c, 1);
-    } else {
-        data_020bd32c.func_0205c5c8();
-    }
-    return 1;
-}
-
 const struct Unk0209c53c data_0209c53c[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
                                               {0xc, 0x180, 0x1c0, "sGetOffFly"},
                                               {0x36, 0x1a4, 0x12a, "sGetOffFly"},
@@ -115,3 +96,22 @@ const struct Unk0209c53c data_0209c53c[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
                                               {0x127, 0x80, 0x80, "c041_staffrollend"},
                                               {0x10, 0xe4, 0xc0, "m3_2_staffrollend"},
                                               {0x23, 0x224, 0x1a0, "c003_last"}};
+
+s32 data_020bd518;
+
+#include "main/code_0205c3a4.h"
+s32 CSkyToFieldScene::func_v2() {
+    const struct Unk0209c53c *e = &data_0209c53c[*&data_020bd518];
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
+    Unk020031ac p;
+    p.mUnk_00 = e->mUnk_04 << 0xc;
+    p.mUnk_04 = e->mUnk_08 << 0xc;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_24 = p;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
+    if (e->mUnk_0c != 0) {
+        data_020bd32c.func_0205c4d4((char *) e->mUnk_0c, 1);
+    } else {
+        data_020bd32c.func_0205c5c8();
+    }
+    return 1;
+}
