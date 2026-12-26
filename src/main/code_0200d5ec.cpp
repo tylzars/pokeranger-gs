@@ -150,15 +150,14 @@ void func_0200da20(void) {
     s32 v1;
     s32 v2;
 
-    v1 = ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_1c;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_1c = v1;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_00->mUnk_0c(&data_020b61b0, v1);
-    v2 = ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40;
-    ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40 = v2;
-    {
-        struct Unk020b61d4 *v3 = (struct Unk020b61d4 *) &data_020b61b0.mUnk_24;
-        v3->mUnk_00->mUnk_0c(v3, v2);
-    }
+    v1 = data_020b61b0.mUnk_00.mUnk_1c;
+    data_020b61b0.mUnk_00.mUnk_1c = v1;
+    CFaderBase *main = &data_020b61b0.mUnk_00;
+    main->func_v3(v1);
+    v2 = data_020b61b0.mUnk_24.mUnk_1c;
+    data_020b61b0.mUnk_24.mUnk_1c = v2;
+    CFaderBase *sub = &data_020b61b0.mUnk_24;
+    sub->func_v3(v2);
 }
 
 OSThread data_020ab4c8;

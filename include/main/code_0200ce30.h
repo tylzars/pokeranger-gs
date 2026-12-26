@@ -142,11 +142,6 @@ extern OSThread data_020ab4c8;
 extern CGameSystem data_020ab588;
 class UnkStruct_02021694;
 extern UnkStruct_02021694 data_020b6160;
-struct Unk020b61d4 {
-    /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0x24];
-};
-
 void func_0200ce84(s32 a0);
 void func_0200d078(void);
 void func_0200d080(struct Unk0200d080 *a0);
