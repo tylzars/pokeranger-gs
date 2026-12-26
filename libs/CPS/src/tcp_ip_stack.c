@@ -476,43 +476,44 @@ u8 *inq_arpcache(u32 address) {
     return mac;
 }
 
-struct Unkov004_022a0f64 {
-    /* 00 */ u8 mUnk_00[6];
-    /* 06 */ u8 mUnk_06[6];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16[6];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u8 mUnk_20[6];
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
+// An ARP request in its Ethernet frame, byte by byte.
+struct ArpRequestFrame {
+    /* 00 */ u8 mDestMac[6];
+    /* 06 */ u8 mSourceMac[6];
+    /* 0c */ u16 mFrameType;
+    /* 0e */ u8 mHardwareTypeHigh;
+    /* 0f */ u8 mHardwareType;
+    /* 10 */ u8 mProtocolType;
+    /* 11 */ u8 mProtocolTypeLow;
+    /* 12 */ u16 mAddressLengths;
+    /* 14 */ u8 mOpcodeHigh;
+    /* 15 */ u8 mOpcode;
+    /* 16 */ u8 mSenderMac[6];
+    /* 1c */ u16 mSenderIpHigh;
+    /* 1e */ u16 mSenderIpLow;
+    /* 20 */ u8 mTargetMac[6];
+    /* 26 */ u16 mTargetIpHigh;
+    /* 28 */ u16 mTargetIpLow;
 };
 
 void send_arprequest(u32 a0) {
-    struct Unkov004_022a0f64 v1;
+    struct ArpRequestFrame v1;
     u32 v2;
 
     MI_CpuFill8(&v1, 0, sizeof(v1));
     MI_CpuFill8(&v1, 0xff, 6);
-    MI_CpuCopy8(CPSMyMac, v1.mUnk_06, 6);
-    v1.mUnk_0c = 0x608;
-    v1.mUnk_0f = 1;
-    v1.mUnk_10 = 8;
-    v1.mUnk_12 = 0x406;
-    v1.mUnk_15 = 1;
-    MI_CpuCopy8(CPSMyMac, v1.mUnk_16, 6);
+    MI_CpuCopy8(CPSMyMac, v1.mSourceMac, 6);
+    v1.mFrameType = 0x608;
+    v1.mHardwareType = 1;
+    v1.mProtocolType = 8;
+    v1.mAddressLengths = 0x406;
+    v1.mOpcode = 1;
+    MI_CpuCopy8(CPSMyMac, v1.mSenderMac, 6);
     v2 = CPSMyIp;
-    v1.mUnk_1c = ((u16) (v2 >> 16) >> 8) | ((u16) (v2 >> 16) << 8);
-    v1.mUnk_1e = ((u16) v2 >> 8) | ((u16) v2 << 8);
-    v1.mUnk_26 = ((u16) (a0 >> 16) >> 8) | ((u16) (a0 >> 16) << 8);
-    v1.mUnk_28 = ((u16) a0 >> 8) | ((u16) a0 << 8);
+    v1.mSenderIpHigh = ((u16) (v2 >> 16) >> 8) | ((u16) (v2 >> 16) << 8);
+    v1.mSenderIpLow = ((u16) v2 >> 8) | ((u16) v2 << 8);
+    v1.mTargetIpHigh = ((u16) (a0 >> 16) >> 8) | ((u16) (a0 >> 16) << 8);
+    v1.mTargetIpLow = ((u16) a0 >> 8) | ((u16) a0 << 8);
     send_packet(&v1, 0x2a, 0, 0);
 }
 
@@ -733,23 +734,25 @@ void send_ping(void *pattern, u32 length, CPSSoc *socket) {
 
 u16 data_ov004_022f2c7e;
 u16 data_ov004_022f2c82;
-struct Unkov004_022a16acY {
+// A send buffer up to the UDP header.
+struct UdpFrame {
     /* 00 */ u8 pad_00[0x22];
-    /* 22 */ UdpHeader mUnk_22;
+    /* 22 */ UdpHeader mUdp;
 };
 
-struct Unkov004_022a16acP {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+// The addresses, length and protocol a UDP checksum also covers.
+struct IpPseudoHeader {
+    /* 0 */ u16 mSourceIpHigh;
+    /* 2 */ u16 mSourceIpLow;
+    /* 4 */ u16 mDestIpHigh;
+    /* 6 */ u16 mDestIpLow;
+    /* 8 */ u16 mProtocol;
+    /* a */ u16 mLength;
 };
 
 void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     u16 v1;
-    struct Unkov004_022a16acY *v2;
+    struct UdpFrame *v2;
     UdpHeader *v3;
     u16 v4;
     u16 v5;
@@ -760,25 +763,25 @@ void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     s32 v10;
 
     v1 = CPSMyIp >> 0x10;
-    v2 = (struct Unkov004_022a16acY *) a2->mSendBuffer.mStart;
-    v3 = &v2->mUnk_22;
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_00 = (v1 >> 8) | (v1 << 8);
+    v2 = (struct UdpFrame *) a2->mSendBuffer.mStart;
+    v3 = &v2->mUdp;
+    ((struct IpPseudoHeader *) v3)[-1].mSourceIpHigh = (v1 >> 8) | (v1 << 8);
     v4 = CPSMyIp;
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_02 = (v4 >> 8) | (v4 << 8);
+    ((struct IpPseudoHeader *) v3)[-1].mSourceIpLow = (v4 >> 8) | (v4 << 8);
     v5 = a2->mRemoteIp >> 0x10;
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_04 = (v5 >> 8) | (v5 << 8);
+    ((struct IpPseudoHeader *) v3)[-1].mDestIpHigh = (v5 >> 8) | (v5 << 8);
     v6 = a1 + 8;
     v7 = a2->mRemoteIp;
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_06 = (v7 >> 8) | (v7 << 8);
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_08 = 0x1100;
+    ((struct IpPseudoHeader *) v3)[-1].mDestIpLow = (v7 >> 8) | (v7 << 8);
+    ((struct IpPseudoHeader *) v3)[-1].mProtocol = 0x1100;
     v3->mUnk_04 = (v6 >> 8) | (v6 << 8);
-    ((struct Unkov004_022a16acP *) v3)[-1].mUnk_0a = v3->mUnk_04;
+    ((struct IpPseudoHeader *) v3)[-1].mLength = v3->mUnk_04;
     v8 = a2->mRemotePort;
     v3->mDestPort = (v8 >> 8) | (v8 << 8);
     v9 = a2->mLocalPort;
-    v2->mUnk_22.mSourcePort = (v9 >> 8) | (v9 << 8);
+    v2->mUdp.mSourcePort = (v9 >> 8) | (v9 << 8);
     v3->mChecksum = 0;
-    v10 = invert_checksum(calc_checksum_do(a0, a1, calc_checksum_do((struct Unkov004_022a16acP *) v3 - 1, 0x14, 0)));
+    v10 = invert_checksum(calc_checksum_do(a0, a1, calc_checksum_do((struct IpPseudoHeader *) v3 - 1, 0x14, 0)));
     v3->mChecksum = (v10 >> 8) | (v10 << 8);
     send_ip(v3, 8, a0, a1, a2->mRemoteIp, 0x11);
 }
@@ -2416,90 +2419,67 @@ u8 *pad_mem(u8 pattern, u32 minimum, u8 *position, u32 currentLength) {
     return position;
 }
 
-struct Unkov004_022a4434Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-};
-
 u8 *dhcp_setcommon();
 
 s32 dhcp_send_discover(void) {
     void *v2;
-    struct Unkov004_022a4434Z *v1;
+    u8 *v1;
     s32 b0;
 
     v2 = data_ov004_022f31a8 + 0x2a;
-    v1 = (struct Unkov004_022a4434Z *) dhcp_setcommon(v2, 1, &b0);
+    v1 = dhcp_setcommon(v2, 1, &b0);
     if (data_ov004_022f2cb0 != 0) {
-        v1->mUnk_00 = 0x32;
-        v1->mUnk_01 = 4;
-        v1->mUnk_02 = (u16) (data_ov004_022f2cb0 >> 0x10) >> 8;
-        v1->mUnk_03 = data_ov004_022f2cb0 >> 0x10;
-        v1->mUnk_04 = (u16) data_ov004_022f2cb0 >> 8;
-        v1->mUnk_05 = data_ov004_022f2cb0;
-        v1++;
+        v1[0] = 0x32;
+        v1[1] = 4;
+        v1[2] = (u16) (data_ov004_022f2cb0 >> 0x10) >> 8;
+        v1[3] = data_ov004_022f2cb0 >> 0x10;
+        v1[4] = (u16) data_ov004_022f2cb0 >> 8;
+        v1[5] = data_ov004_022f2cb0;
+        v1 += 6;
     }
-    v1->mUnk_00 = 0xff;
-    CPS_SocWrite(v2, (s32) (pad_mem(0, 0x12c, &v1->mUnk_01, (u32) (&v1->mUnk_01 - (s32) v2)) - (s32) v2));
+    v1[0] = 0xff;
+    CPS_SocWrite(v2, (s32) (pad_mem(0, 0x12c, &v1[1], (u32) (&v1[1] - (s32) v2)) - (s32) v2));
     return b0;
 }
-
-struct Unkov004_022a44f8Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-};
 
 s32 dhcp_send_request(s32 a0) {
     void *v1;
-    struct Unkov004_022a44f8Z *v2;
+    u8 *v2;
     s32 b0;
 
     v1 = data_ov004_022f31a8 + 0x2a;
-    v2 = (struct Unkov004_022a44f8Z *) dhcp_setcommon(v1, 3, &b0);
+    v2 = dhcp_setcommon(v1, 3, &b0);
     if (a0 == 0) {
-        v2->mUnk_00 = 0x32;
-        v2->mUnk_01 = 4;
-        v2->mUnk_02 = (u16) (data_ov004_022f2cb0 >> 0x10) >> 8;
-        v2->mUnk_03 = data_ov004_022f2cb0 >> 0x10;
-        v2->mUnk_04 = (u16) data_ov004_022f2cb0 >> 8;
-        v2->mUnk_05 = data_ov004_022f2cb0;
-        v2->mUnk_06 = 0x36;
-        v2->mUnk_07 = 4;
-        v2->mUnk_08 = (u16) (data_ov004_022f2c9c >> 0x10) >> 8;
-        v2->mUnk_09 = data_ov004_022f2c9c >> 0x10;
-        v2->mUnk_0a = (u16) data_ov004_022f2c9c >> 8;
-        v2->mUnk_0b = data_ov004_022f2c9c;
-        v2++;
+        v2[0] = 0x32;
+        v2[1] = 4;
+        v2[2] = (u16) (data_ov004_022f2cb0 >> 0x10) >> 8;
+        v2[3] = data_ov004_022f2cb0 >> 0x10;
+        v2[4] = (u16) data_ov004_022f2cb0 >> 8;
+        v2[5] = data_ov004_022f2cb0;
+        v2[6] = 0x36;
+        v2[7] = 4;
+        v2[8] = (u16) (data_ov004_022f2c9c >> 0x10) >> 8;
+        v2[9] = data_ov004_022f2c9c >> 0x10;
+        v2[10] = (u16) data_ov004_022f2c9c >> 8;
+        v2[11] = data_ov004_022f2c9c;
+        v2 += 12;
     }
-    v2->mUnk_00 = 0xff;
-    CPS_SocWrite(v1, (s32) (pad_mem(0, 0x12c, &v2->mUnk_01, (u32) (&v2->mUnk_01 - (s32) v1)) - (s32) v1));
+    v2[0] = 0xff;
+    CPS_SocWrite(v1, (s32) (pad_mem(0, 0x12c, &v2[1], (u32) (&v2[1] - (s32) v1)) - (s32) v1));
     return b0;
 }
 
-struct Unkov004_022a4600Z {
-    /* 00 */ u8 mUnk_00;
+// The fields of a DHCP reply that are read.
+struct DhcpReplyMessage {
+    /* 00 */ u8 mOp;
     /* 01 */ u8 pad_01[0x3];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 04 */ u16 mTransactionIdHigh;
+    /* 06 */ u16 mTransactionIdLow;
     /* 08 */ u8 pad_08[0x8];
-    /* 10 */ u8 mUnk_10[0x4];
+    /* 10 */ u8 mYourAddress[0x4];
     /* 14 */ u8 pad_14[0x8];
-    /* 1c */ u8 mUnk_1c[0xd0];
-    /* ec */ u8 mUnk_ec[0x4];
+    /* 1c */ u8 mClientMac[0xd0];
+    /* ec */ u8 mOptions[0x4];
 };
 
 void yield_thread(void);
@@ -2527,18 +2507,18 @@ s32 dhcp_analyze_response(u32 a0, s32 a1) {
     u32 len;
 
     while (data_ov004_022f2cc4() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < limit) {
-        struct Unkov004_022a4600Z *msg;
+        struct DhcpReplyMessage *msg;
 
         if (CPS_SocGetLength() == 0) {
             yield_thread();
             continue;
         }
-        msg = (struct Unkov004_022a4600Z *) CPS_SocRead(&len);
-        if (len > 0xf0 && msg->mUnk_00 == 2 && a0 == func_ov004_022a4600_swap32(msg->mUnk_04, msg->mUnk_06) &&
-            maccmp(msg->mUnk_1c, CPSMyMac) == 0) {
+        msg = (struct DhcpReplyMessage *) CPS_SocRead(&len);
+        if (len > 0xf0 && msg->mOp == 2 && a0 == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
+            maccmp(msg->mClientMac, CPSMyMac) == 0) {
             u8 *end;
-            u32 ip = func_ov004_022a4600_read32(msg->mUnk_10);
-            u8 *p = msg->mUnk_ec;
+            u32 ip = func_ov004_022a4600_read32(msg->mYourAddress);
+            u8 *p = msg->mOptions;
 
             end = (u8 *) msg + len;
 
@@ -2699,14 +2679,15 @@ u8 *dns_skipname(u8 *name) {
     return name;
 }
 
-struct Unkov004_022a4b40Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c[0x30];
+// A DNS query: the header and the question.
+struct DnsQueryPacket {
+    /* 00 */ u16 mId;
+    /* 02 */ u16 mFlags;
+    /* 04 */ u16 mQuestionCount;
+    /* 06 */ u16 mAnswerCount;
+    /* 08 */ u16 mAuthorityCount;
+    /* 0a */ u16 mAdditionalCount;
+    /* 0c */ u8 mQuestion[0x30];
 };
 
 void yield_thread(void);
@@ -2724,7 +2705,7 @@ static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
 }
 
 s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
-    struct Unkov004_022a4b40Z packet;
+    struct DnsQueryPacket packet;
     u32 len;
     u8 *label;
     u8 *p;
@@ -2733,17 +2714,17 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     s32 state;
     s32 start;
 
-    packet.mUnk_00 = func_ov004_022a4b40_swap16(a2);
+    packet.mId = func_ov004_022a4b40_swap16(a2);
     if (a1 != 0x20) {
-        packet.mUnk_02 = 1;
+        packet.mFlags = 1;
     } else {
-        packet.mUnk_02 = 0x1001;
+        packet.mFlags = 0x1001;
     }
-    packet.mUnk_04 = 0x100;
-    packet.mUnk_06 = 0;
-    packet.mUnk_08 = 0;
-    packet.mUnk_0a = 0;
-    label = packet.mUnk_0c;
+    packet.mQuestionCount = 0x100;
+    packet.mAnswerCount = 0;
+    packet.mAuthorityCount = 0;
+    packet.mAdditionalCount = 0;
+    label = packet.mQuestion;
     p = label + 1;
     n = len = 0;
     while ((c = *a0++) != 0) {
