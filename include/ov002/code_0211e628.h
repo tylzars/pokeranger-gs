@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02055f40.h"
 
@@ -12,7 +13,6 @@ struct Unk01ff8050B;
 class CFieldWildPokemon;
 struct Unkov002_020f7d84;
 struct Unkov002_020fe91cB;
-struct Unkov002_020fe91cC;
 struct Unkov002_020fe91cD;
 struct Unkov002_0211e7e0Y;
 struct Unkov002_0211e7f4Y;
@@ -23,15 +23,6 @@ struct Unkov002_0211e948Y;
 struct Unkov002_0211eaecY;
 struct Unkov002_0211eb10Y;
 struct Unkov002_0211eb20Z;
-struct Unkov002_0211eda8;
-struct Unkov002_0211f1ecZ;
-struct Unkov002_0211f234Z;
-struct Unkov002_0211f258Z;
-
-struct Unkov002_020fe91cC {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
 
 struct Unkov002_020fe91cD {
     /* 0 */ u8 pad_00[0x28];
@@ -67,7 +58,7 @@ struct Unkov002_020f7d84 {
     /* 860 */ u8 pad_860[0x16];
     /* 876 */ u16 mUnk_876;
     /* 878 */ u8 pad_878[0x228];
-    /* aa0 */ struct Unkov002_020fe91cC mUnk_aa0;
+    /* aa0 */ struct UnkU8x2 mUnk_aa0;
     /* aa2 */ u8 pad_aa2[0x102];
     /* ba4 */ s32 mUnk_ba4;
     /* ba8 */ s32 mUnk_ba8;
@@ -148,27 +139,6 @@ struct Unkov002_0211eb20Z {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov002_0211eda8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov002_0211f1ecZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0211f234Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_0211f258Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 s32 func_ov002_0211e680(void);
 s32 func_ov002_0211e698(CFieldPokemon **a0);
 s32 func_ov002_0211e6a8(CFieldPokemon **a0);
@@ -209,22 +179,21 @@ s32 func_ov002_0211ed1c(void);
 s32 func_ov002_0211ed5c(s32 *a0);
 s32 func_ov002_0211ee14(void);
 s32 func_ov002_0211ee1c(void);
-s32 func_ov002_0211ee5c(struct Unkov002_0211eda8 *a0);
+s32 func_ov002_0211ee5c(struct UnkS32x3 *a0);
 s32 func_ov002_0211ee80(void);
 s32 func_ov002_0211ee88(void);
-struct Unkov002_0211ee90;
-s32 func_ov002_0211ee90(struct Unkov002_0211ee90 *a0);
+s32 func_ov002_0211ee90(struct UnkS32x4 *a0);
 s32 func_ov002_0211ef94(s32 *a0);
 s32 func_ov002_0211f030(void);
 s32 func_ov002_0211f1cc(s32 *a0);
-s32 func_ov002_0211f1ec(struct Unkov002_0211f1ecZ *a0);
-s32 func_ov002_0211f210(struct Unkov002_0211eda8 *a0);
-s32 func_ov002_0211f234(struct Unkov002_0211f234Z *a0);
-s32 func_ov002_0211f258(struct Unkov002_0211f258Z *a0);
-s32 func_ov002_0211f274(struct Unkov002_0211eda8 *a0);
+s32 func_ov002_0211f1ec(struct UnkS32x2 *a0);
+s32 func_ov002_0211f210(struct UnkS32x3 *a0);
+s32 func_ov002_0211f234(struct UnkS32x2 *a0);
+s32 func_ov002_0211f258(struct UnkS32x2 *a0);
+s32 func_ov002_0211f274(struct UnkS32x3 *a0);
 void func_ov002_0211f2b0(void);
 s32 func_ov002_0211f2c4(void);
-s32 func_ov002_0211f2dc(struct Unkov002_0211eda8 *a0);
+s32 func_ov002_0211f2dc(struct UnkS32x3 *a0);
 
 struct Unkov002_0211e6b8;
 struct Unkov002_0211e70c;
@@ -232,15 +201,6 @@ struct Unkov002_0211e80c;
 struct Unkov002_0211e924;
 struct Unkov002_0211e9c8B;
 struct Unkov002_0211ea04;
-struct Unkov002_0211ede4;
-struct Unkov002_0211ee24;
-struct Unkov002_0211ee40;
-struct Unkov002_0211ef40;
-struct Unkov002_0211efac;
-struct Unkov002_0211f054;
-struct Unkov002_0211f078;
-struct Unkov002_0211f0ec;
-struct Unkov002_0211f160;
 
 /* script system calls */
 s32 func_ov002_0211e628(s32 *a0);
@@ -254,13 +214,13 @@ void func_ov002_0211e9c8(CFieldPokemon **a0);
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0);
 s32 func_ov002_0211eb58(u32 a0);
 s32 func_ov002_0211ecd4(void);
-s32 func_ov002_0211eda8(struct Unkov002_0211eda8 *a0);
-s32 func_ov002_0211ede4(struct Unkov002_0211ede4 *a0);
-s32 func_ov002_0211ee24(struct Unkov002_0211ee24 *a0);
-s32 func_ov002_0211ee40(struct Unkov002_0211ee40 *a0);
-s32 func_ov002_0211ef40(struct Unkov002_0211ef40 *a0);
-s32 func_ov002_0211efac(struct Unkov002_0211efac *a0);
-s32 func_ov002_0211f054(struct Unkov002_0211f054 *a0);
-s32 func_ov002_0211f078(struct Unkov002_0211f078 *a0);
-s32 func_ov002_0211f0ec(struct Unkov002_0211f0ec *a0);
-s32 func_ov002_0211f160(struct Unkov002_0211f160 *a0);
+s32 func_ov002_0211eda8(struct UnkS32x3 *a0);
+s32 func_ov002_0211ede4(struct UnkS32x3 *a0);
+s32 func_ov002_0211ee24(struct UnkS32x2 *a0);
+s32 func_ov002_0211ee40(struct UnkS32x2 *a0);
+s32 func_ov002_0211ef40(struct UnkS32x3 *a0);
+s32 func_ov002_0211efac(struct UnkS32x4 *a0);
+s32 func_ov002_0211f054(struct UnkS32x3 *a0);
+s32 func_ov002_0211f078(struct UnkS32x3 *a0);
+s32 func_ov002_0211f0ec(struct UnkS32x3 *a0);
+s32 func_ov002_0211f160(struct UnkS32x3 *a0);

@@ -1,19 +1,16 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk0205b624;
 struct Unk0205ba6cW;
 struct Unk0205ba6cX;
-struct Unk0205ba6cY;
-struct Unk0205ba6cZ;
 struct Unk0205cde0;
 class Unk020bd32c;
 struct Unk0209c50c;
 struct Unk020bd320;
 struct Unk020bd320A;
-struct Unk020bd320C;
-struct Unk020bd320D;
 struct Unk020bd320B;
 
 struct Unk0205b578Y {
@@ -28,18 +25,6 @@ struct Unk0205ba6cW {
 struct Unk0205ba6cX {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 pad_04[1];
-};
-
-struct Unk0205ba6cY {
-    /* 0 */ u16 mUnk_00[1];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk0205ba6cZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk0205cde0 {
@@ -59,16 +44,6 @@ struct Unk020bd320B {
     u16 mUnk_00_4 : 4;
     u16 mUnk_00_8 : 4;
     u16 mUnk_00_12 : 4;
-};
-
-struct Unk020bd320C {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
-struct Unk020bd320D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk020bd320A {
@@ -125,7 +100,7 @@ struct Unk020bd320A {
     /* 01b4 */ u8 mUnk_1b4[0x188][8];
     /* 0df4 */ u8 mUnk_df4[0x188][4];
     /* 1414 */ u8 mUnk_1414[0x31];
-    /* 1445 */ struct Unk020bd320C mUnk_1445[0x1f4];
+    /* 1445 */ struct UnkU8x2 mUnk_1445[0x1f4];
     /* 182d */ u8 pad_182d[0x3];
     /* 1830 */ s32 mUnk_1830[35];
     /* 18bc */ u8 mUnk_18bc[7];
@@ -169,7 +144,7 @@ struct Unk020bd320A {
     /* 1e00 */ s32 mUnk_1e00;
     /* 1e04 */ s32 mUnk_1e04;
     /* 1e08 */ s32 mUnk_1e08;
-    /* 1e0c */ struct Unk020bd320D mUnk_1e0c[0x20];
+    /* 1e0c */ struct UnkS32x2 mUnk_1e0c[0x20];
     /* 1f0c */ u8 mUnk_1f0c[0x1f][0x200];
     /* 5d0c */ u8 mUnk_5d0c[0x1f];
     /* 5d2b */ u8 mUnk_5d2b[0x1e];

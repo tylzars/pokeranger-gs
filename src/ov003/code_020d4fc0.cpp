@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020d4fc0.h"
 #include "main/code_02010000.h"
@@ -97,7 +98,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
     s32 d = (s32) &data_020bd32c;
     s32 n = 0;
     for (s32 i = 0; i < 8; i++) {
-        struct Unkov003_02117438D *e = &p->mUnk_98.mUnk_00[i];
+        struct UnkS32x2 *e = &p->mUnk_98.mUnk_00[i];
         if (e->mUnk_00 == 0) {
             break;
         }
@@ -135,7 +136,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
         return;
     }
     for (s32 i = 0; i < 8; i++) {
-        struct Unkov003_02117438D *e = &p->mUnk_98.mUnk_00[i];
+        struct UnkS32x2 *e = &p->mUnk_98.mUnk_00[i];
         if (e->mUnk_00 == 0) {
             break;
         }

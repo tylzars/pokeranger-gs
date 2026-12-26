@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
@@ -8,7 +9,6 @@ class UnkStruct_020139a0;
 
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
-struct Unkov002_020e4224Z;
 struct Unkov002_020f7764Z;
 
 class CFieldTeleportState : public CFieldState {
@@ -31,12 +31,6 @@ public:
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-};
-
-struct Unkov002_020e4224Z {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
 };
 
 struct Unkov002_020f7764Z {
@@ -127,6 +121,6 @@ struct Unkov003_02113da0_9 {
     /* 428 */ s32 mUnk_428;
 };
 
-extern struct Unkov002_020e4224Z data_ov002_02121444[];
+extern struct UnkS16x3 data_ov002_02121444[];
 
-struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0);
+struct UnkS16x3 *func_ov002_020e4224(s32 a0);

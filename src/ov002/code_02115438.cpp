@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_02115438.h"
 #include "main/code_02041f14.h"
 #include "main/code_0200fbcc.h"
@@ -92,7 +93,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         c = 12;
     }
 
-    struct Unk0200e61cZ *r = (struct Unk0200e61cZ *) func_0200e61c(p, mUnk_57b8[a1], b, c);
+    struct UnkS32x3 *r = (struct UnkS32x3 *) func_0200e61c(p, mUnk_57b8[a1], b, c);
 
     if (r == NULL) {
         return 0;
@@ -135,7 +136,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         func_ov002_0210b9d0((CCommuPlayer *) q);
     }
 
-    struct Unk0200e61cZ *e = mUnk_5798[a1];
+    struct UnkS32x3 *e = mUnk_5798[a1];
     CFieldPokemon *f = (CFieldPokemon *) func_v13(a1)->mUnk_04[0];
 
     f->func_02010668(e, 0);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200d080.h"
 #include "code_020781a8.h"
@@ -8,7 +9,6 @@
 #include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
-struct Unk0200d114;
 struct Unk01ff8050B;
 struct Unk0200ce64;
 struct Unk0200cef8;
@@ -16,10 +16,6 @@ struct Unk0200d01cB;
 struct Unk0200d080;
 struct Unk0200d208;
 struct Unk0200d30c;
-struct Unk0200d0a8;
-struct Unk0200d140;
-struct Unk0200d140B;
-struct Unk0200d140C;
 struct Unk0200d52c;
 struct Unk0200d540;
 class CNCGRFile;
@@ -97,29 +93,6 @@ struct Unk0200d07c {
     /* 00 */ Unk0200d080 mUnk_00;
 };
 
-struct Unk0200d0a8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
-struct Unk0200d140 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0200d140B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0200d140C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 class IDrawableListener {
 public:
     IDrawableListener() {}
@@ -191,9 +164,9 @@ void func_0200d018(struct Unk0200ce64 *a0);
 void func_0200d078(void);
 void func_0200d080(struct Unk0200d080 *a0);
 void func_0200d0a8(struct Unk0200d0a8 *a0);
-void func_0200d114(struct Unk0200d114 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
-void func_0200d140(struct Unk0200d140 *a0, struct Unk0200d140B *a1, struct Unk0200d140C *a2);
-s32 func_0200d16c(struct Unk0200d140 *a0, struct Unk0200d140B *a1, s32 a2);
+void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
+void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2);
+s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2);
 void func_0200d1d4(struct Unk0200d080 *a0, u16 a1);
 void func_0200d208(struct Unk0200d208 *a0);
 CNCGRFile *func_0200d254(CNCGRFile *a0);

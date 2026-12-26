@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02009e6c.h"
@@ -15,7 +16,6 @@ class CCaptureAddBrowserState;
 class CCaptureContext;
 struct Unkov003_020f953cY;
 struct Unkov003_020fb8a8B;
-struct Unkov003_020fb8a8C;
 class CCaptureCommandManage;
 
 class CCaptureAddBrowserState : public CCaptureState {
@@ -47,11 +47,6 @@ public:
 struct Unkov003_020fb8a8B {
     /* 0 */ u8 pad_00[0x1];
     /* 1 */ u8 mUnk_01;
-};
-
-struct Unkov003_020fb8a8C {
-    /* 00 */ s16 mUnk_00[16];
-    /* 20 */ u8 mUnk_20;
 };
 
 class UnkStruct_020fb8a8 {

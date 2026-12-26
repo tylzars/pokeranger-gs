@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200b4c0.h"
 #include "code_02069274.h"
 #include "code_02069ec0.h"
@@ -19,7 +20,7 @@
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
 
-s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6) {
+s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct UnkS32x2 *a5, s32 a6) {
     struct Unk0200b4c0Y v1;
     struct Unk0200b4c0Y v2;
     s32 v4;
@@ -37,7 +38,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
     v4 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        struct Unk0200b300B v3 = *a5;
+        struct UnkS32x2 v3 = *a5;
 
         MTX_Identity22_(&v1);
         v5 = 0;
@@ -79,7 +80,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
         }
         if (v5 != 0) {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200af00(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct Unk0200b300B *) &v3,
+            v4 = func_0200af00(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
                                (struct Unk0200b4c0Y *) &v2, a6, v6, mUnk_7c, mUnk_80, mUnk_84);
             v14 = &((struct Unk0200b4c0B *) a2)[a6];
             v14->mUnk_06 = v1.mUnk_00.mUnk_00[0] >> 4;
@@ -88,7 +89,7 @@ s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, stru
             v14->mUnk_1e = v1.mUnk_00.mUnk_00[3] >> 4;
         } else {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200ad34(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct Unk0200b300B *) &v3,
+            v4 = func_0200ad34(mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct UnkS32x2 *) &v3,
                                mUnk_7c, mUnk_80, mUnk_84);
         }
         mUnk_6b = v5 != 0;
@@ -181,7 +182,7 @@ s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3) {
 
     v1 = ((CG2DCell *) a0)
              ->func_0200b300(a1, (struct Unk0200b300X *) a2, a2->mUnk_400, 0x80 - a2->mUnk_410,
-                             (struct Unk0200b300B *) a3);
+                             (struct UnkS32x2 *) a3);
     func_0200ba70(a2, v1);
     return v1;
 }
@@ -190,7 +191,7 @@ s32 func_0200b95c(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, void *a3)
     s32 v1;
     s32 v2;
 
-    v1 = a0->func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct Unk0200b300B *) a3, a2->mUnk_404);
+    v1 = a0->func_0200b4c0(a1, a2, a2->mUnk_400, 0x80 - a2->mUnk_410, (struct UnkS32x2 *) a3, a2->mUnk_404);
     func_0200ba70(a2, v1);
     v2 = a0->mUnk_6b;
     if (v2 != 0) {
@@ -267,7 +268,7 @@ void func_0200badc(struct Unk0200b91c *a0) {
     DC_StoreRange(a0, 0x400);
 }
 
-s32 func_0200baf8(struct Unk0200baf8 *a0, struct Unk0200baf8B *a1, s32 a2, s32 a3) {
+s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3) {
     a1->mUnk_02 = a2;
     a1->mUnk_03 = a3;
     a1->mUnk_00 = 0x80 - a0->mUnk_410 - a2;

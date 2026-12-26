@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210ff64.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -118,11 +119,6 @@ struct Unkov002_02110c74Y {
     /* 898 */ s32 mUnk_898;
 };
 
-struct Unkov002_02110c74X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern u8 data_ov002_021251b0[];
 
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
@@ -130,8 +126,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     struct Unkov002_02110c74Y *v1;
     UnkStruct_020422a4 *v2;
     s32 v4;
-    struct Unkov002_02110c74X *v5;
-    struct Unkov002_02110c74X *v6;
+    struct UnkS32x2 *v5;
+    struct UnkS32x2 *v6;
     s32 v7;
     s32 *v8;
 
@@ -155,10 +151,10 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             ((CFieldContext *) a1)->func_ov002_0210dc4c(v2);
-            v5 = (Unkov002_02110c74X *) (((UnkVirtuals *) v1)->func_v11());
+            v5 = (UnkS32x2 *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_894 = v5->mUnk_00;
             v1->mUnk_898 = v5->mUnk_04;
-            v6 = (Unkov002_02110c74X *) (((UnkVirtuals *) v1)->func_v11());
+            v6 = (UnkS32x2 *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_c4 = v6->mUnk_00;
             v1->mUnk_c8 = v6->mUnk_04;
             v7 = ((struct Unkov002_0210dc4c *) a1)->mUnk_2434;

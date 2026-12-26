@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020db134.h"
 #include "main/code_02000b98.h"
@@ -20,13 +21,6 @@
 #include "main/code_02003060.h"
 #include "ov003/code_020e12f8.h"
 #include "ov003/code_020dca10.h"
-
-struct Unk020db134Rect {
-    s32 mUnk_00;
-    s32 mUnk_04;
-    s32 mUnk_08;
-    s32 mUnk_0c;
-};
 
 struct Unkov003_020db394Z {
     /* 00 */ s32 pad_00[2];
@@ -73,12 +67,12 @@ void CCapturePichuSupport::func_v2(s32 a1) {
         if (mUnk_3d0[i].mUnk_0f != 0) {
             mUnk_3d0[i].func_v10(a1);
             if (i != 3) {
-                Unk020db134Rect r;
+                UnkS32x4 r;
                 r.mUnk_00 = 0;
                 r.mUnk_04 = 0;
                 r.mUnk_08 = 0x100000;
                 r.mUnk_0c = 0xc0000;
-                func_02055e5c((struct Unk02055e5c *) &mUnk_3d0[i], (struct Unk02055e5cB *) &r);
+                func_02055e5c((struct Unk02055e5c *) &mUnk_3d0[i], (struct UnkS32x4 *) &r);
             }
         }
     }

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0206149c.h"
 #include "registers.h"
 #include "code_02073038.h"
@@ -124,8 +125,8 @@ void CMultiPlayMenuScene::func_v17() {
     u8 b28[32];
     struct Unk02009e6c b0;
 
-    func_02009e34((struct Unk02009e34 *) b28);
-    func_02009e64((struct Unk02009e34 *) b28, 0);
+    func_02009e34((struct UnkS32x8 *) b28);
+    func_02009e64((struct UnkS32x8 *) b28, 0);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
@@ -133,30 +134,30 @@ void CMultiPlayMenuScene::func_v17() {
     b0.mUnk_0c = 3;
     b0.mUnk_10 = 0;
     b0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b28, &b0);
-    func_02009e64((struct Unk02009e34 *) b28, 1);
+    func_02009e6c((struct UnkS32x8 *) b28, &b0);
+    func_02009e64((struct UnkS32x8 *) b28, 1);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 1;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b28, &b0);
-    func_02009e64((struct Unk02009e34 *) b28, 2);
+    func_02009e6c((struct UnkS32x8 *) b28, &b0);
+    func_02009e64((struct UnkS32x8 *) b28, 2);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 2;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b28, &b0);
-    func_02009e64((struct Unk02009e34 *) b28, 3);
+    func_02009e6c((struct UnkS32x8 *) b28, &b0);
+    func_02009e64((struct UnkS32x8 *) b28, 3);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 3;
     b0.mUnk_0c = 1;
     b0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b28, &b0);
+    func_02009e6c((struct UnkS32x8 *) b28, &b0);
     func_02009e60(b28);
 }

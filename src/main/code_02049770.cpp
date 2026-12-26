@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02049388.h"
 #include "code_02085adc.h"
 #include "code_02085d68.h"
@@ -463,16 +464,16 @@ void func_02049e60(WirelessMessage *a0) {
     func_0204978c(1);
 }
 
-s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2) {
+s32 func_02049e84(s32 (*a0)(...), struct UnkU16x3 *a1, s32 a2) {
     data_020ba640 == 1 || (OS_Terminate(), 0);
     func_0204978c(2);
     data_020ba634 = a0;
     data_020ba624 = a2;
     data_020ba6a0.mChannel = 0;
     data_020ba620 = 0;
-    ((struct Unk02049e84 *) data_020ba6a0.mBssid)->mUnk_04 = a1->mUnk_04;
-    ((struct Unk02049e84 *) data_020ba6a0.mBssid)->mUnk_02 = a1->mUnk_02;
-    ((struct Unk02049e84 *) data_020ba6a0.mBssid)->mUnk_00 = a1->mUnk_00;
+    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_04 = a1->mUnk_04;
+    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_02 = a1->mUnk_02;
+    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_00 = a1->mUnk_00;
     if (func_02049f08() != 0) {
         return 1;
     }

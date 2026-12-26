@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020e6dfc.h"
 #include "ov003/code_020e71e0.h"
@@ -29,7 +30,7 @@
 #include "ov003/code_020e6140.h"
 #include "unk_virtuals.h"
 
-s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CCaptureDeltaChargePoint::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);

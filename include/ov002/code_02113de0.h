@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d4140.h"
@@ -21,7 +22,7 @@ struct Unk02113de0A {
 
 struct Unk02113de0 : Unk02113de0A {
     /* 10 */ struct Unk02113de0A mUnk_10[3];
-    /* 40 */ struct Unk020d6408F *mUnk_40;
+    /* 40 */ struct Unk0200d0a8 *mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;

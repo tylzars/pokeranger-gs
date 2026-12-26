@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0204b960.h"
 #include "main/code_02013b3c.h"
@@ -19,7 +20,6 @@ class CFieldPartyManage;
 class CFieldTargetObjectManage;
 class CFieldWildPokemon;
 struct Unkov002_020db5b4Y;
-struct Unkov002_020ffa38X;
 struct Unkov002_0210dc74Z;
 struct Unkov002_02114490Z;
 struct Unkov002_020f51d0D;
@@ -27,7 +27,6 @@ struct Unkov002_020f51d0D;
 class UnkStruct_020422a4;
 class CCommuPokemon;
 struct Unk020bd31c;
-struct Unkov002_0210ea5cZ;
 class CCommuFieldState : public CFieldNormalStateBase {
 public:
     CCommuFieldState();
@@ -113,7 +112,7 @@ public:
     virtual void func_v40(s32 a1, s32 a2);
     virtual s32 func_v41(s32 a1);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
-    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);
+    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, s32 a3);
 
     /* 237c */ CActorManage *mUnk_237c;
     /* 2380 */ u8 mUnk_2380;
@@ -150,11 +149,6 @@ public:
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
     void func_ov002_0210c5e8(UnkStruct_020422a4 *a1, CCommuPokemon *a2, s32 a3);
     void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
-};
-
-struct Unkov002_020ffa38X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 extern CCommuPlayerManage data_ov002_0212c838;

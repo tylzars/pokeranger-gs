@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f5544.h"
 #include "ov002/code_020f3c80_ov002.h"
 #include "main/code_02003060.h"
@@ -70,7 +71,7 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
             mUnk_92c = 1;
             func_v9(mUnk_934.mUnk_00, mUnk_934.mUnk_04 - mUnk_93c);
             func_v53(2, -1);
-            Unk0200327cB d = mUnk_820;
+            UnkS32x4 d = mUnk_820;
             if (d.mUnk_08 == 0) {
                 return;
             }
@@ -100,7 +101,7 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
             g.mUnk_00 -= h->mUnk_00;
             g.mUnk_04 -= h->mUnk_04;
             s32 i = func_02003108(g.mUnk_00, g.mUnk_04);
-            Unk0200327cB j = mUnk_820;
+            UnkS32x4 j = mUnk_820;
             if (i > j.mUnk_08 >> 1) {
                 return;
             }

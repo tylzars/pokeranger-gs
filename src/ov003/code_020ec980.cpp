@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "gx_obj_vram_mode.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020ec980.h"
@@ -210,11 +211,6 @@ struct Unkov003_020ecd08F;
 
 struct Unkov003_020ecd08G;
 
-struct Unkov003_020ecd08Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_ov003_020ecd08(Unkov003_020ecd08_2 *a0) {
     Unk0200b91c *v1;
     s32 v2;
@@ -224,9 +220,9 @@ void func_ov003_020ecd08(Unkov003_020ecd08_2 *a0) {
     struct Unkov003_020ecd08E **v6;
     struct Unkov003_020ecd08F **v7;
     struct Unkov003_020ecd08G **v8;
-    struct Unkov003_020ecd08Z sp10;
-    struct Unkov003_020ecd08Z sp8;
-    struct Unkov003_020ecd08Z sp0;
+    struct UnkS32x2 sp10;
+    struct UnkS32x2 sp8;
+    struct UnkS32x2 sp0;
 
     v1 = ((Unk0200b91c *) &data_020aa7d4);
     v2 = a0->mUnk_294;

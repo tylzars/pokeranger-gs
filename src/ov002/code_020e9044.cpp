@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "fx_mtx44.h"
 #include "ov002/code_020e9044.h"
 #include "main/code_02000b98.h"
@@ -198,13 +199,8 @@ struct Unkov002_020dd0dc {
     /* 920 */ struct Unkov002_020dd0dcD *mUnk_920;
 };
 
-struct Unkov002_020ec5d8_14 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020ec2b4_14 {
-    /* 000 */ struct Unkov002_020ec5d8_14 mUnk_00[4];
+    /* 000 */ struct UnkS32x2 mUnk_00[4];
     /* 020 */ u8 pad_20[0x4];
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
@@ -452,12 +448,12 @@ void CFieldCompanionState::func_v1(s32 a1, void *a2) {
 
 void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946cX *a1, s32 a2) {
     s32 v4;
-    Unkov002_020ec2b4X *v3;
+    UnkS32x2 *v3;
     struct Unkov002_020e946cZ *v5;
     s32 v13;
     s32 v15;
 
-    v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_120);
+    v3 = (UnkS32x2 *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_120);
     func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v3);
     v4 = func_02003108(a0->mUnk_08, a0->mUnk_0c);
     if (func_02003108(v3->mUnk_00 - a1->mUnk_b4, v3->mUnk_04 - a1->mUnk_b8) > v4) {
@@ -473,7 +469,7 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
                                 v13) == 0 &&
             ((s32(*)(...)) func_ov002_020eaec8)(&data_ov002_0212981c, v3, &sp10, 0x7000, 0, v13) == 0) {
             a0->mUnk_114 = 0;
-            func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, (struct Unkov002_020ec2b4X *) &sp10);
+            func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, (struct UnkS32x2 *) &sp10);
             func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v3);
             v13 = 0;
         }
@@ -481,8 +477,8 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
-        func_ov002_020ebfe0((void *) a0->mUnk_14, (struct Unkov002_020ebfe0Z *) &a1->mUnk_b4, v3,
-                            (struct Unkov002_020ebfe0X *) &sp10, v4, (v15 + 0x800) * a2, v13);
+        func_ov002_020ebfe0((void *) a0->mUnk_14, (struct UnkS32x4 *) &a1->mUnk_b4, v3,
+                            (struct UnkS32x2 *) &sp10, v4, (v15 + 0x800) * a2, v13);
         s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc);
         s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc);
         if (dx != 0 || dy != 0) {
@@ -494,7 +490,7 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
             a1->mUnk_c8 = y;
             func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 2);
             func_ov002_020e98a4((struct Unkov002_020e9214 *) a0, (struct Unk020bd31c *) a1,
-                                (Unkov002_020e98a4 *) &a1->mUnk_b4, (Unkov002_020e98a4 *) &sp10);
+                                (UnkS32x4 *) &a1->mUnk_b4, (UnkS32x4 *) &sp10);
             return;
         }
         func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 1);
@@ -524,20 +520,20 @@ struct Unkov002_020e96ccY {
 
 void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96ccY *a1, s32 a2) {
     s32 v2;
-    Unkov002_020ec2b4X *v3;
+    UnkS32x2 *v3;
     CFieldContext **v4;
     s32 v5;
-    Unkov002_020ebfe0X *v6;
+    UnkS32x2 *v6;
     s32 v7;
     s32 v8;
-    Unkov002_020ebfe0X spc;
+    UnkS32x2 spc;
 
-    Unkov002_020ec2b4X *v1 __attribute__((aligned(4))) =
-        (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_120);
+    UnkS32x2 *v1 __attribute__((aligned(4))) =
+        (UnkS32x2 *) func_ov002_020ec5a4((s32) a0->mUnk_14, (CFieldPartyNpc *) a0->mUnk_120);
     func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) a0->mUnk_14, v1);
     v2 = func_02003108(v1->mUnk_00 - a1->mUnk_b4, v1->mUnk_04 - a1->mUnk_b8);
     if (a1->mUnk_0c == 1) {
-        v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, a0->mUnk_11c);
+        v3 = (UnkS32x2 *) func_ov002_020ec5a4((s32) a0->mUnk_14, a0->mUnk_11c);
         if (func_02003108(v3->mUnk_00 - a1->mUnk_b4, v3->mUnk_04 - a1->mUnk_b8) < v2) {
             func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 1);
             return;
@@ -550,8 +546,8 @@ void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96cc
         if (v5 == 0) {
             v5 = 0x1ccc;
         }
-        func_ov002_020ebfe0((void *) a0->mUnk_14, (struct Unkov002_020ebfe0Z *) &a1->mUnk_b4,
-                            (struct Unkov002_020ec2b4X *) v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
+        func_ov002_020ebfe0((void *) a0->mUnk_14, (struct UnkS32x4 *) &a1->mUnk_b4,
+                            (struct UnkS32x2 *) v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
         s32 dy = (spc.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc);
         s32 dx = (spc.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc);
         if (dx != 0 || dy != 0) {
@@ -562,7 +558,7 @@ void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96cc
             a1->mUnk_c8 = v7;
             func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 2);
             func_ov002_020e98a4((struct Unkov002_020e9214 *) a0, (struct Unk020bd31c *) a1,
-                                (Unkov002_020e98a4 *) &a1->mUnk_b4, (Unkov002_020e98a4 *) &spc);
+                                (UnkS32x4 *) &a1->mUnk_b4, (UnkS32x4 *) &spc);
             return;
         }
         func_ov002_020e986c((s32) a0, (struct Unk020bd31c *) a1, (s32) 1);
@@ -582,8 +578,8 @@ void func_ov002_020e986c(s32 a0, struct Unk020bd31c *a1, s32 a2) {
 }
 
 // non-matching: regs, sched
-void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020bd31c *a1, Unkov002_020e98a4 *a2,
-                         Unkov002_020e98a4 *a3) {
+void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020bd31c *a1, UnkS32x4 *a2,
+                         UnkS32x4 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;

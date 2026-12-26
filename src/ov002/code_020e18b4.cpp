@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e18b4.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "main/code_02022000.h"
@@ -31,7 +32,7 @@
 #include "main/code_0205b768.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov002_02128bfc data_ov002_02128bfc;
+struct UnkS32x2 data_ov002_02128bfc;
 
 static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {
     return (Unk020bd32cA *) (a->mUnk_00 + a->mUnk_04);

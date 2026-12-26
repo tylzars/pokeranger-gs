@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "registers.h"
 #include "graphics_hardware_startup.h"
@@ -212,10 +213,6 @@ void CDemoScene::func_v3() {
     func_ov028_020d21cc();
 }
 
-struct Unkov028_020d21ccP {
-    s32 mUnk_00;
-    s32 mUnk_04;
-};
 static inline s32 func_ov028_020d21cc_inline(struct Unkov028_020d233c *v) {
     return (v->mUnk_1c8 & 4) != 0;
 }
@@ -225,12 +222,12 @@ void CDemoScene::func_ov028_020d21cc() {
     G3X_Reset();
     func_0200ce88(v1);
     ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_08);
-    Unkov028_020d21ccP saved = *(Unkov028_020d21ccP *) &v2->mUnk_08;
-    Unkov028_020d21ccP pos = saved;
+    UnkS32x2 saved = *(UnkS32x2 *) &v2->mUnk_08;
+    UnkS32x2 pos = saved;
     if (func_ov028_020d21cc_inline(mUnk_14) == 1 && mUnk_14->mUnk_65c == 0) {
         pos.mUnk_04 += 0xc0000;
     }
-    *(Unkov028_020d21ccP *) &v2->mUnk_08 = pos;
+    *(UnkS32x2 *) &v2->mUnk_08 = pos;
     func_0200cf88(v1);
     func_ov028_020d257c((struct Unkov028_020d257c *) v2);
     CDemoState *v12 = mUnk_10;
@@ -238,7 +235,7 @@ void CDemoScene::func_ov028_020d21cc() {
         v12->func_v3();
     }
     func_0200cef8(v1);
-    *(Unkov028_020d21ccP *) &v2->mUnk_08 = saved;
+    *(UnkS32x2 *) &v2->mUnk_08 = saved;
     reg_G3_SWAP_BUFFERS = 1;
 }
 
@@ -288,7 +285,7 @@ void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
 void func_ov028_020d23c0(struct Unkov028_020d233c *a0) {
     ((CDemoObjectManage *) a0->mUnk_1d8)->func_ov028_020d3e2c();
     func_ov028_020d2e74((struct Unkov028_020d2e74 *) &a0->mUnk_04, 0x111, 0);
-    func_ov028_020db37c((struct Unkov028_020db37c *) a0->mUnk_16c);
+    func_ov028_020db37c((struct UnkS32x2 *) a0->mUnk_16c);
     func_ov028_020db38c((s32) a0->mUnk_16c);
     func_ov028_020d5a64(a0->mUnk_168);
     func_ov028_020d2854((struct Unkov028_020d2854 *) a0, 0x10000e8);
@@ -337,7 +334,7 @@ void func_ov028_020d24f0(struct Unkov028_020d233c *a0, s32 a1, s32 a2) {
     func_ov028_020d29d4((struct Unkov028_020d29d4Z *) a0);
     func_ov028_020d2cb4(&a0->mUnk_120, a1);
     func_ov028_020d2f10((struct Unkov028_020d2e74 *) &a0->mUnk_04, a1);
-    func_ov028_020db744((struct Unkov028_020db744 *) a0->mUnk_16c, a1);
+    func_ov028_020db744((struct UnkS32x3 *) a0->mUnk_16c, a1);
     func_ov028_020d2a8c((struct Unkov028_020d29d4Z *) a0);
 }
 

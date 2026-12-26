@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020e3fb4.h"
 #include "ov003/code_020f3408.h"
 #include "code_02094ec4.h"
@@ -103,7 +104,7 @@ struct Unkov003_020e413cY {
 };
 
 // non-matching: regs
-s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020e27c0B *a1) {
+s32 func_ov003_020e413c(CCapturePlayer *a0, Unkov003_020eb170B *a1) {
     s32 v1 __attribute__((aligned(4)));
     CCaptureCommandManage *v2;
     struct Unkov003_0211e22c_12 *v3;
@@ -391,7 +392,7 @@ struct Unkov003_020d6144Y **func_ov003_020e4820(Unkov003_020d6144Y **a0) {
     return a0;
 }
 
-void func_ov003_020e4824(Unkov003_020e4824C **a0, s32 a1, Unkov003_020e4824B *a2, s32 a3) {
+void func_ov003_020e4824(Unkov003_020e4824C **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
     struct Unkov003_020e4824C *v1;
     s32 v2;
 

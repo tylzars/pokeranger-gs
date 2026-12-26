@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02023f64.h"
 #include "main/code_0203577c.h"
 #include "main/code_02000b98.h"
@@ -122,7 +123,7 @@ void CEnvEffectRuinThunderFilter::func_v19() {
     mUnk_e8 = 4;
 }
 
-s32 CEnvEffectRuinThunderFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectRuinThunderFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -208,6 +209,6 @@ void CEnvEffectVolcanoFilter::func_v23(s32 a1) {
     func_02033eb0(1, a1);
 }
 
-s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }

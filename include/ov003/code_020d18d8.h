@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_020646d4.h"
 
@@ -65,7 +66,6 @@ struct Unkov003_020d273c;
 struct Unk01ff8050B;
 struct CG2DCell;
 struct Unk02010668;
-struct Unk02052954C;
 struct Unk0205b1f8;
 struct Unk0205b1f8B;
 struct Unk020a1e78;
@@ -77,7 +77,6 @@ struct Unkov003_020d52bc;
 struct Unkov003_020da348;
 class CCapturePlayer;
 struct Unkov003_020dd790B;
-struct Unkov003_020de9c0;
 struct Unkov003_020de9c0C;
 struct Unkov003_020e0990;
 struct Unkov003_020e3610B;
@@ -95,7 +94,6 @@ struct Unkov003_020ebe90;
 struct Unkov003_020ec630;
 struct Unkov003_020ec630B;
 struct Unkov003_02117438B;
-struct Unkov003_02117438D;
 struct Unkov003_021178d4;
 struct Unkov003_0211aa30A;
 struct Unkov003_0211de30;
@@ -104,11 +102,6 @@ struct Unkov003_0211e224;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
 struct Unkov003_0211e4dc;
-
-struct Unk02052954C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk0205b1f8B {
     /* 0 */ struct Unk01ff8050B *mUnk_00;
@@ -158,13 +151,8 @@ struct Unkov003_020d2a64Y {
     /* 05 */ struct Unkov003_020d2a64Z mUnk_05[4];
 };
 
-struct Unkov003_02117438D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov003_02117438B {
-    /* 00 */ struct Unkov003_02117438D mUnk_00[8];
+    /* 00 */ struct UnkS32x2 mUnk_00[8];
     /* 40 */ u32 mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
@@ -175,11 +163,6 @@ struct Unkov003_02117438B {
     /* 51 */ u8 mUnk_51;
     /* 52 */ u8 mUnk_52;
     /* 53 */ u8 pad_53[0x1];
-};
-
-struct Unkov003_020de9c0 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
 };
 
 struct Unkov003_020e6c58 {
@@ -442,7 +425,6 @@ struct Unkov003_020d2a30_22;
 class CCaptureContext;
 struct Unk01ff8050B;
 UnkStruct_020139a0;
-struct Unk020291bcB;
 struct Unk020524c8A;
 struct Unk020a1e78;
 struct Unk020a82a8;
@@ -496,14 +478,14 @@ public:
     s32 func_ov003_020e7380(struct Unk020031ac *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unkov003_020e7488C *mUnk_10;
-    /* 14 */ struct Unkov003_020de9c0 *mUnk_14;
+    /* 14 */ struct UnkS32x2 *mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[0x3];
@@ -518,7 +500,7 @@ class CCaptureDeltaLine : public CDrawable {
 public:
     CCaptureDeltaLine();
     virtual ~CCaptureDeltaLine() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
 
@@ -751,7 +733,6 @@ struct Unk0205b1f8;
 class CCaptureContext;
 struct Unkov003_020d41c8Z;
 struct Unkov003_020d42f4Z;
-struct Unkov003_020d43e4;
 struct Unkov003_020e45d8;
 
 class CCaptureBeforeEventActorDataManage : public CActorDataManage {
@@ -780,11 +761,6 @@ struct Unkov003_020d42f4Z {
     /* 2d */ u8 mUnk_2d;
 };
 
-struct Unkov003_020d43e4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 s32 func_ov003_020d3f24(CCaptureContext *a0, struct Unkov003_020d1578B *a1);
 void func_ov003_020d3fd8(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
@@ -795,8 +771,7 @@ void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);
 s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0);
 void func_ov003_020d4230(s32 a0);
 void func_ov003_020d42f4(struct Unkov003_020d42f4Z *a0);
-void func_ov003_020d43e4(struct Unkov003_020d43e4 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020d48fc(struct Unk0205b1f8 *a0, s32 a1);
-struct Unkov003_0211da34;
-void func_ov003_020d3ff8(s32 a0, struct Unkov003_0211da34 *a1, s32 a2);
+void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2);
 void func_ov003_020d4774(s32 a0);

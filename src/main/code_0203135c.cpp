@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203135c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -62,7 +63,7 @@ void CEnvEffectAvalanche::func_v6() {
 
 struct Unk02031444W {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
+    /* 04 */ struct UnkS32x2 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[7];
@@ -70,7 +71,7 @@ struct Unk02031444W {
     /* 3c */ struct Unk020305c4 *mUnk_3c[4];
     /* 4c */ s32 pad_4c[1];
     /* 50 */ struct Unk020292c4B *mUnk_50[4];
-    /* 60 */ struct Unk020292c4C *mUnk_60[4];
+    /* 60 */ struct UnkS32x2 *mUnk_60[4];
 };
 
 s32 func_02031c6c(...);
@@ -549,7 +550,7 @@ s32 CEnvEffectAvalanche::func_02032314(s32 a1, s32 a2, s32 a3) {
     return v5;
 }
 
-s32 CEnvEffectAvalanche::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectAvalanche::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -605,7 +606,7 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     v5 = p1->mUnk_00;
     if (v5) {
         mUnk_a0 = v5;
-        mUnk_a4 = (struct Unk020292c4C *) p1->mUnk_04;
+        mUnk_a4 = (struct UnkS32x2 *) p1->mUnk_04;
         mUnk_80 = 8 << mUnk_a0->mUnk_20;
         mUnk_84 = 8 << mUnk_a0->mUnk_24;
     } else {

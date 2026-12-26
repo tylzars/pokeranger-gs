@@ -17,8 +17,3 @@ class CSkyEnemyObject;
 
 void func_ov003_0210fb5c(struct Unk020c15a8_4 *a0);
 
-struct Unkov003_02110478 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};

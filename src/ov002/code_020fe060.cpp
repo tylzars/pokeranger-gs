@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "types.h"
 #include "unk_virtuals.h"
 #include "main/code_0203f8f4.h"
@@ -9,17 +10,12 @@
 
 void func_ov002_020fe19c(CFieldWildPokemon *a0);
 
-struct Unkov002_020fe060Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_ov002_020fe060(Unk020108b8 *a0, s32 a1, s32 a2) {
     CMapPlacementDataLayerRunawayPoint *v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov002_020fe060Z sp8;
+    struct UnkS32x2 sp8;
     s16 sp6;
     s16 sp4;
 

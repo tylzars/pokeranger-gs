@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
@@ -128,7 +129,7 @@ void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s
     if (b->mUnk_00 >= 8) {
         return;
     }
-    struct Unkov003_02107494 *c = &b->mUnk_08[b->mUnk_00++];
+    struct Unk0200da64C *c = &b->mUnk_08[b->mUnk_00++];
 
     c->mUnk_00 = a2;
     c->mUnk_04 = a1;

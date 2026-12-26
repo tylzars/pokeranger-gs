@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0202d9c8.h"
 #include "main/code_0202d984.h"
 #include "g3_inlines.h"
@@ -107,7 +108,7 @@ void CEnvEffectStormSmoke::func_v7(struct Unk02033348B *a1) {
     mUnk_fc = a1->mUnk_20 == 0 ? 0 : 1;
     mUnk_e8 = a1->mUnk_1c;
     struct Unk020292c4B *v4 = a1->mUnk_00;
-    struct Unk020292c4C *v5 = a1->mUnk_04;
+    struct UnkS32x2 *v5 = a1->mUnk_04;
     mUnk_a0 = v4;
     mUnk_a4 = v5;
     n = 8;
@@ -401,7 +402,7 @@ void CEnvEffectStormSmoke::func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3)
     }
     a2->mUnk_18 = ((struct Unk0202e3fcWord *) data_0209bfdc)[a1].mUnk_00;
     a2->mUnk_1c = ((struct Unk0202e3fcWord *) data_0209bfe0)[a1].mUnk_00;
-    a2->mUnk_04 = (struct Unk0209bf90 *) &data_0209bf90[((struct Unk0202e3fcByte *) data_0209bf76)[a1].mUnk_00 << 4];
+    a2->mUnk_04 = (struct UnkS32x4 *) &data_0209bf90[((struct Unk0202e3fcByte *) data_0209bf76)[a1].mUnk_00 << 4];
     a2->mUnk_08 = (struct Unk0209bfb0 *) &data_0209bfb0[((struct Unk0202e3fcByte *) data_0209bf77)[a1].mUnk_00 << 4];
 }
 
@@ -566,7 +567,7 @@ s32 func_0202e6f0(CEnvEffectBase *a0, struct Unk0202ed8c *a1, s32 a2) {
     return v1;
 }
 
-s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectStormSmoke::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

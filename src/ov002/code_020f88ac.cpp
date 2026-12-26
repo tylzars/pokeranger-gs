@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f88ac.h"
 #include "ov002/code_020d6408.h"
 #include "fx_mtx44.h"
@@ -36,7 +37,7 @@ static inline s32 func_ov002_020f88ac_inline8(s32 a, s32 b, s32 c, s32 d) {
 
 BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk020031ac *b, s32 c, s32 d, Unk020031ac *e,
                                              s32 *f, Unk020031ac *g, s32 h) {
-    struct Unk020f88acD *v1[64];
+    struct UnkU16x2 *v1[64];
     s32 v2[64];
     struct Unk020f88acC v3;
     Unk020031ac v4;
@@ -121,12 +122,12 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         v2[j]++;
                     }
                 }
-                struct Unk020f88acF *v12 = &mUnk_00->mUnk_18[v11];
+                struct UnkU16x3 *v12 = &mUnk_00->mUnk_18[v11];
                 if (v12->mUnk_04 > m) {
                     continue;
                 }
-                struct Unk020f88acD *v13 = &mUnk_00->mUnk_10[v12->mUnk_00];
-                struct Unk020f88acD *v14 = &mUnk_00->mUnk_10[v12->mUnk_02];
+                struct UnkU16x2 *v13 = &mUnk_00->mUnk_10[v12->mUnk_00];
+                struct UnkU16x2 *v14 = &mUnk_00->mUnk_10[v12->mUnk_02];
                 struct Unk020f88acH *v15 = &mUnk_0c[v11];
                 s32 v16 = v15->mUnk_0c;
                 s32 v17 =

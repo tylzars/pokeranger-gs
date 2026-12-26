@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203f3b8.h"
 #include "main/code_0203ed84.h"
 #include "main/code_02012fcc.h"
@@ -97,7 +98,7 @@ void CMapPlacementDataLayerActor::func_v4() {
     mUnk_04 = 0;
 }
 
-s32 CMapPlacementDataLayerActor::func_0203f5b8(u8 *a1, struct Unk0203f5b8X *a2, s32 a3) {
+s32 CMapPlacementDataLayerActor::func_0203f5b8(u8 *a1, struct UnkU8x2 *a2, s32 a3) {
     u8 *v1 = a1;
     s32 v2;
     s32 v4;

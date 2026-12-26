@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02023f64.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "main/code_02096684.h"
@@ -369,7 +370,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
 }
 
-s32 CDoubleScreenColorFilter::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CDoubleScreenColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;
@@ -418,12 +419,12 @@ s32 func_ov025_020d0ab8(s32 *a0) {
     return v4;
 }
 
-s32 func_ov025_020d0af0(Unkov025_020d0b0c *a0) {
+s32 func_ov025_020d0af0(UnkS32x5 *a0) {
     data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
-s32 func_ov025_020d0b0c(Unkov025_020d0b0c *a0) {
+s32 func_ov025_020d0b0c(UnkS32x5 *a0) {
     ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
@@ -438,7 +439,7 @@ s32 func_ov025_020d0b28(s32 *a0) {
     return v1->func_02022664(*a0);
 }
 
-s32 func_ov025_020d0b50(Unkov025_020d0b0c *a0) {
+s32 func_ov025_020d0b50(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -508,7 +509,7 @@ s32 func_ov025_020d0bf4(s32 *a0) {
     return 0;
 }
 
-s32 func_ov025_020d0c44(Unkov025_020d0b0c *a0) {
+s32 func_ov025_020d0c44(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -529,12 +530,12 @@ s32 func_ov025_020d0c44(Unkov025_020d0b0c *a0) {
     return 0;
 }
 
-s32 func_ov025_020d0c84(Unkov025_020d0b0c *a0) {
+s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     CDoubleScreenObject *v4;
-    struct Unkov025_020d0c84Z b0;
+    struct UnkS32x2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -551,14 +552,7 @@ s32 func_ov025_020d0c84(Unkov025_020d0b0c *a0) {
 
 struct Unkov025_020d0a98_2;
 
-struct Unkov025_020d0cdc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-s32 func_ov025_020d0cdc(Unkov025_020d0cdc *a0) {
+s32 func_ov025_020d0cdc(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -577,25 +571,12 @@ s32 func_ov025_020d0cdc(Unkov025_020d0cdc *a0) {
     return 0;
 }
 
-struct Unkov025_020d0d30 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov025_020d0d30Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov025_020d0d30(Unkov025_020d0d30 *a0) {
+s32 func_ov025_020d0d30(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v4;
     struct Unkov025_020d0a98_2 *v5;
-    struct Unkov025_020d0d30Z sp0;
+    struct UnkS32x2 sp0;
     s32 t0;
     s32 t1;
 

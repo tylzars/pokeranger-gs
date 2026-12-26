@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov030/code_020d00c0_ov030.h"
 #include "registers.h"
 #include "graphics_hardware_startup.h"
@@ -128,7 +129,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
             Unk020bd32cA *v4 = data_020bd32c.func_0205c3a4_inline();
             func_ov030_020d5038((struct Unkov030_020d5038 *) &mUnk_c50[mUnk_1b1ec],
-                                (struct Unkov030_020d5038B *) v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
+                                (struct UnkU8x2 *) v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
             func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_c50[mUnk_1b1ec]);
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
             func_ov030_020d5294((struct Unkov030_020d5294Y *) &mUnk_c50[mUnk_1b1ec], v3, v2, i);
@@ -573,13 +574,8 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     }
 }
 
-struct Unkov030_020d21e8X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 static inline void LoadMemoImage(void *view, s32 base, s32 slot, Unk020031ac pos) {
-    func_ov030_020d5038((Unkov030_020d5038 *) view, (Unkov030_020d5038B *) (base + 0x1f0c + (slot << 9)),
+    func_ov030_020d5038((Unkov030_020d5038 *) view, (UnkU8x2 *) (base + 0x1f0c + (slot << 9)),
                         *(u8 *) ((u8 *) base + slot + 0x5d0c));
 }
 
@@ -597,6 +593,6 @@ void CSignMemoListState::func_ov030_020d21e8() {
     slot = v2->mUnk_c3c;
     Unk020031ac pos = *(Unk020031ac *) &v2->mUnk_c34;
     *(Unk020031ac *) &mUnk_10.mUnk_c34 = pos;
-    base = (*(Unkov030_020d21e8X *) &data_020bd32c).mUnk_00 + ((*(Unkov030_020d21e8X *) &data_020bd32c).mUnk_04 << 2);
+    base = (*(UnkS32x2 *) &data_020bd32c).mUnk_00 + ((*(UnkS32x2 *) &data_020bd32c).mUnk_04 << 2);
     LoadMemoImage(&mUnk_10, base, slot, pos);
 }

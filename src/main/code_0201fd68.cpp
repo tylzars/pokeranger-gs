@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0201fd68.h"
 #include "main/code_02001000.h"
 #include "main/code_02022000.h"
@@ -567,17 +568,11 @@ BOOL UnkStruct_0201fd68::func_02020f50(Unk0201fd68D *a1) {
     return OS_SendMessage(&mUnk_3440, a1, 0);
 }
 
-struct Unk02020f70Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void func_02020f70(UnkStruct_0201fd68 *a0, s32 a1) {
     Unk0201fd68D *v5;
     s32 v1;
     Unk0201fd68D *sp10;
-    struct Unk02020f70Y sp20;
+    struct UnkS32x3 sp20;
     Unk020812e8B sp14;
 
     v1 = a0->mUnk_3320;

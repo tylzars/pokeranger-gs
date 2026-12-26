@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02012000.h"
 #include "main/code_02012764.h"
 #include "types.h"
@@ -16,7 +17,6 @@ struct Unk02010668;
 #include "fx_sincos.h"
 
 class IDrawableListener;
-struct Unk02010980;
 
 struct Unkov003_0211e4dc;
 class UnkStruct_02013d90 {
@@ -67,7 +67,7 @@ public:
             func_02011524();
         }
         virtual ~CDrawImp() {}
-        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a200_inline(u16 a1) {
             mUnk_22 = a1;
@@ -173,7 +173,7 @@ public:
         mUnk_148.mUnk_18 = a1;
         mUnk_148.mUnk_1c = a2;
     }
-    void func_02010980(Unk02010980 *a1);
+    void func_02010980(UnkS32x2 *a1);
     void func_ov028_020db290();
     void func_ov003_020f85e4(struct Unkov003_0211e4dc *a1);
 
@@ -224,14 +224,6 @@ struct UnkStruct_020507c0D {
     /* a */ u16 mUnk_0a;
 };
 
-struct UnkStruct_020507c0E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
 struct UnkStruct_020507c0F {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ u16 mUnk_14;
@@ -252,7 +244,7 @@ union UnkStruct_020507c0H {
     UnkStruct_020507c0B mUnk_00_1;
     UnkStruct_020507c0C mUnk_00_2;
     UnkStruct_020507c0D mUnk_00_3;
-    UnkStruct_020507c0E mUnk_00_4;
+    Unk0200d0a8 mUnk_00_4;
     UnkStruct_020507c0F mUnk_00_5;
     UnkStruct_020507c0G mUnk_00_6;
 };

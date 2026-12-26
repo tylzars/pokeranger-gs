@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020d4140.h"
 #include "ov002/code_020da1d0.h"
 #include "main/code_0200e724.h"
@@ -622,7 +623,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
 
         d.mUnk_04 -= 0xc000;
         data_020b6468.func_02025d04(0xe8, &d, 0);
-        data_020b6468.func_02025ef8(0xe8, (struct Unk0202bd34B *) &e, 0);
+        data_020b6468.func_02025ef8(0xe8, (struct UnkS32x2 *) &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;
@@ -986,7 +987,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     if (v12) {
         v13 = v12->mUnk_00;
         if (v11 != v13) {
-            func_0200e920((struct Unk0200e724Z *) &mUnk_1dfc, (struct Unk0200e61cZ *) v12);
+            func_0200e920((struct Unk0200e724Z *) &mUnk_1dfc, (struct UnkS32x3 *) v12);
             v12 = 0;
         }
     }
@@ -1108,8 +1109,8 @@ static inline s32 func_ov002_020d6408_inline6(struct CLargeBmpMapBase *a) {
     return a->mUnk_3c != NULL ? a->mUnk_3c->mUnk_02 : 0;
 }
 
-static inline struct Unk020d6408K func_ov002_020d6408_inline8(struct CLargeBmpMapBase *a) {
-    struct Unk020d6408K b;
+static inline struct UnkS32x4 func_ov002_020d6408_inline8(struct CLargeBmpMapBase *a) {
+    struct UnkS32x4 b;
     s32 *c = (s32 *) &b;
 
     c[0] = 0;
@@ -1208,7 +1209,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     mUnk_c50.func_0201461c(a->mUnk_56, a->mUnk_57, a->mUnk_58, v.mUnk_00 >> 12, (v.mUnk_04 >> 12) - 8, a->mUnk_7b);
     mUnk_c50.func_02016020(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
-        struct Unk020d6408K r = func_ov002_020d6408_inline8(&mUnk_c50);
+        struct UnkS32x4 r = func_ov002_020d6408_inline8(&mUnk_c50);
 
         mUnk_b0.mUnk_4c.mUnk_00 = r.mUnk_00;
         mUnk_b0.mUnk_4c.mUnk_04 = r.mUnk_04;
@@ -1341,7 +1342,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     }
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
-        struct Unk020d6408F *q = a->mUnk_40;
+        struct Unk0200d0a8 *q = a->mUnk_40;
         struct Unk020d6408E *l = (struct Unk020d6408E *) func_0203fdd8((struct Unk0203f8f4Z *) &mUnk_1f74, 1);
 
         if (l != NULL) {
@@ -1524,7 +1525,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                         case 0xe1:
                         case 0xf1:
                         case 0x17d: {
-                            struct UnkStruct_020126e4B *w1;
+                            struct UnkS16x3 *w1;
                             UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
 
                             func_02051784((struct Unk02051784Z *) t, 1,
@@ -1551,7 +1552,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                         case 0x69:
                         case 0x6a: {
                             for (s32 i1 = 0; i1 < 2; i1++) {
-                                struct UnkStruct_020126e4B *w1;
+                                struct UnkS16x3 *w1;
                                 UnkStruct_02051784 *t = mUnk_22fc.func_v9(0);
 
                                 func_02051784((struct Unk02051784Z *) t, 1,
@@ -1741,11 +1742,6 @@ struct Unk02013fc4_5 {
     /* 1170 */ s32 mUnk_1170;
 };
 
-struct Unkov002_020d3894B_18 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk0200d1d4_18 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -1754,7 +1750,7 @@ struct Unk0200d1d4_18 {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ struct Unkov002_020d3894C **mUnk_14;
-    /* 18 */ struct Unkov002_020d3894B_18 mUnk_18;
+    /* 18 */ struct UnkS32x2 mUnk_18;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -1776,7 +1772,7 @@ struct Unk0200d1d4_18 {
     /* 66 */ u16 mUnk_66;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Unkov002_020d3894B_18 mUnk_70;
+    /* 70 */ struct UnkS32x2 mUnk_70;
 };
 
 struct Unkov002_020d87d4B {
@@ -2236,7 +2232,7 @@ s32 CFieldContext::func_v20() {
     return v1;
 }
 
-s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct Unkov002_020d8a9cY *a1, s32 a2, s32 a3, s32 a4) {
+s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2646,7 +2642,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
     return mUnk_21c8;
 }
 
-s32 func_ov002_020d9e58(CFieldContext *a0, struct Unkov002_020d9e58Y a1) {
+s32 func_ov002_020d9e58(CFieldContext *a0, struct UnkS32x2 a1) {
     s32 top = a1.mUnk_04;
     if (a0->mUnk_22ba == 1) {
         Unk020031ac pos = *((CActor *) a0->mUnk_128)->func_v11();
@@ -2794,15 +2790,15 @@ CFieldActor *CFieldContext::func_ov002_020da1b0(s32 a1) {
     return (CFieldActor *) (v1 != 0 ? v1 + a1 * 0xa28 : 0);
 }
 
-struct Unkov002_02120b84B data_ov002_02120b8c[10] = {
+struct UnkS32x2 data_ov002_02120b8c[10] = {
     {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2349, 5}, {0x234a, 5},
     {0x234b, 5}, {0x18dc, 5}, {0x8a4, 5},  {0x8a5, 5},  {0x8a6, 5},
 };
-struct Unkov002_02120b84B data_ov002_02120bdc[13] = {
+struct UnkS32x2 data_ov002_02120bdc[13] = {
     {0x2340, 5}, {0x2341, 5}, {0x2342, 5}, {0x2343, 5}, {0x2344, 5}, {0x2345, 5}, {0x1000170, 5},
     {0x2347, 5}, {0x2348, 5}, {0x2349, 5}, {0x234a, 5}, {0x234b, 5}, {0x18dc, 5},
 };
-struct Unkov002_02120b84B *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
+struct UnkS32x2 *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
 
 const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
 
@@ -3157,7 +3153,7 @@ void CFieldColorFilter::func_ov002_020daca0() {
     func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) this);
 }
 
-s32 CFieldColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CFieldColorFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, a1 + 1);
@@ -3190,7 +3186,7 @@ extern const s32 data_ov002_0211fa30[];
 void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
     u32 v1;
     u32 v3;
-    struct Unkov002_02120b84B *v4;
+    struct UnkS32x2 *v4;
     Unk02010668 *v5;
     s32 v6;
 

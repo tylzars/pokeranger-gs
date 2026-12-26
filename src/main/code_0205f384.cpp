@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205f88c.h"
 #include "main/code_02000b98.h"
@@ -23,7 +24,7 @@
 
 UnkStruct_020bd41c data_020bd41c;
 
-struct Unk020a88c0 data_020a88c0[60] = {
+struct UnkS32x4 data_020a88c0[60] = {
     {0xe, 0x11, 0x30110002, 0xf},   {0x24, 0xc, 0x300c0003, 2},     {0x2b, 0x10, 0x30100003, 0xc},
     {0x29, 0xc, 0x300c0009, 8},     {0xe, 0x11, 0x30110002, 0xf},   {0x25, 0x24, 0x30240003, 3},
     {0x29, 0x27, 0x30270000, 7},    {0x2c, 0x13, 0x30130001, 0xd},  {0x27, 0x42, 0x30420004, 5},
@@ -61,7 +62,7 @@ struct Unkov003_020e2fa4X *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
 
 UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
 
-struct Unk020a88c0 *func_0205f3e4(u32 a0) {
+struct UnkS32x4 *func_0205f3e4(u32 a0) {
     return a0 < 0x3c ? &data_020a88c0[a0] : 0;
 }
 

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov027/code_020e03e4.h"
 class UnkStruct_020b617c;
@@ -10,7 +11,6 @@ struct Unk02062598_3;
 struct Unk020b617c_55;
 struct Unkov027_020e3a00_4;
 struct Unk02016c84Y;
-struct Unkov027_020e3460;
 struct Unkov027_020e3748;
 struct Unkov027_020e3768Z;
 struct Unkov027_020e3bd8;
@@ -85,8 +85,8 @@ struct Unkov027_020e7710Z {
 };
 
 s32 func_ov027_020e35bc(s32 *a0);
-s32 func_ov027_020e35d0(struct Unkov027_020e3460 *a0);
-s32 func_ov027_020e35e8(struct Unkov027_020e3460 *a0);
+s32 func_ov027_020e35d0(struct UnkS32x6 *a0);
+s32 func_ov027_020e35e8(struct UnkS32x6 *a0);
 s32 func_ov027_020e3654(Unkov027_020e348c *a0, s32 a1);
 struct Unkov027_020e3748 *func_ov027_020e3748(struct Unkov027_020e3748 *a0);
 void func_ov027_020e3764(void *a0);

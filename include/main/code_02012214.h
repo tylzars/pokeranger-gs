@@ -1,15 +1,10 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
 
 struct Unk0200fe6cB;
-
-struct UnkStruct_020126e4B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-};
 
 struct Unk020126e4Z {
     /* 0 */ s32 mUnk_00;
@@ -24,7 +19,7 @@ struct UnkStruct_020126e4 {
     void func_02012214(u32 a1);
     s32 func_02012314(u32 a1);
     s32 func_0201238c(u32 a1, s16 *a2);
-    UnkStruct_020126e4B *func_020126e4(s32 a1);
+    UnkS16x3 *func_020126e4(s32 a1);
 
     BOOL func_ov003_020efebc_inline() {
         return mUnk_04 == 0;

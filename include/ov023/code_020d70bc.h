@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov023/code_020d33a0.h"
@@ -10,7 +11,6 @@ struct Unkov023_020d7280_2;
 struct Unkov023_020d71b0;
 struct Unkov023_020d9488_2;
 struct Unk01ff8050B;
-struct Unk020291bcB;
 struct Unk0204f230;
 struct Unk020a1e78;
 class CWaterPlayerControl;
@@ -19,9 +19,6 @@ struct Unkov023_020d7144Z;
 struct Unkov023_020d7254;
 struct Unkov023_020d734cB;
 struct Unkov023_020d7374B;
-struct Unkov023_020d7374Y;
-struct Unkov023_020d7374Z;
-struct Unkov023_020d74a4W;
 struct Unkov023_020d765c;
 struct Unkov023_020d7668;
 
@@ -29,7 +26,7 @@ class CWaterGauge : public CDrawable {
 public:
     CWaterGauge();
     virtual ~CWaterGauge();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -135,21 +132,6 @@ struct Unkov023_020d734cB {
 struct Unkov023_020d7374B {
     /* 000 */ u8 pad_00[0x354];
     /* 354 */ s32 mUnk_354;
-};
-
-struct Unkov023_020d7374Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov023_020d7374Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov023_020d74a4W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov023_020d765c {

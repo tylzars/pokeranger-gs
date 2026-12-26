@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02005188.h"
 #include "code_02083370.h"
 #include "card_rom_backup_access.h"
@@ -65,8 +66,8 @@ void CPowerManage::func_v1() {
     s32 v2;
     s32 (*v3)(...);
     s32 (*v4)(...);
-    struct Unk02005e20Y b16;
-    struct Unk02005e20X b0;
+    struct UnkS32x3 b16;
+    struct UnkS32x4 b0;
 
     v1 = mUnk_04 == 0;
     if (v1 == 0) {

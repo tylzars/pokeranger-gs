@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02023f64.h"
 #include "ov028/code_020d2854.h"
 #include "g3_inlines.h"
@@ -258,7 +259,7 @@ void func_ov028_020d2d58(s32 *a0) {
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) (a0 + 12));
 }
 
-s32 CDemoColorFilter::CDraw::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CDemoColorFilter::CDraw::func_v2(s32 a1, UnkS32x2 *a2) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, a1 + 1);
@@ -435,12 +436,12 @@ s32 func_ov028_020d3248(s32 *a0) {
     return v4;
 }
 
-s32 func_ov028_020d3280(Unkov028_020d329c *a0) {
+s32 func_ov028_020d3280(UnkS32x5 *a0) {
     data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
-s32 func_ov028_020d329c(Unkov028_020d329c *a0) {
+s32 func_ov028_020d329c(UnkS32x5 *a0) {
     ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
@@ -513,7 +514,7 @@ s32 func_ov028_020d33d4(s32 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d33f8(Unkov028_020d329c *a0) {
+s32 func_ov028_020d33f8(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -534,12 +535,12 @@ s32 func_ov028_020d33f8(Unkov028_020d329c *a0) {
     return 0;
 }
 
-s32 func_ov028_020d3438(Unkov028_020d329c *a0) {
+s32 func_ov028_020d3438(UnkS32x5 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct Unkov028_020d3228 *v4;
-    struct Unkov028_020d3438Z b0;
+    struct UnkS32x2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -554,14 +555,7 @@ s32 func_ov028_020d3438(Unkov028_020d329c *a0) {
     return 0;
 }
 
-struct Unkov028_020d3490 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-s32 func_ov028_020d3490(Unkov028_020d3490 *a0) {
+s32 func_ov028_020d3490(UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

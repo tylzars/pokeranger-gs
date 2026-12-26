@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020ed44c.h"
 #include "registers.h"
 #include "cache_flush_and_invalidate.h"
@@ -103,7 +104,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
         func_0200b888(&g->mUnk_17c, 0, 0x1000, 0);
         g->mUnk_204.mUnk_00 = &a0->mUnk_08;
         func_0200b888(&g->mUnk_204, 0, 0x1000, 0);
-        struct Unk0200e61cZ *h = (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, 0x1000162, 0xf, 0x45);
+        struct UnkS32x3 *h = (struct UnkS32x3 *) func_0200e61c(&data_ov003_0211e4dc, 0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {
             g->mUnk_2a4[j].func_02010668(h, 0);
             if (j == 0) {

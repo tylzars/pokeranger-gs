@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020dc33c.h"
 #include "registers.h"
 #include "main/code_02000b98.h"
@@ -62,7 +63,7 @@ void func_ov028_020dc33c(s32 a0) {
         do {
             z9 = 1;
             o->mUnk_21c[v5].mUnk_00 = z9;
-            o->mUnk_21c[v5].mUnk_04 = (struct Unkov028_020dbef0C *) v4;
+            o->mUnk_21c[v5].mUnk_04 = (struct UnkS16x4 *) v4;
             v5++;
             v4 += 8;
         } while (v5 < 3);

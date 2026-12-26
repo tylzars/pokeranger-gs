@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
@@ -9,8 +10,6 @@
 
 class IDrawableListener;
 struct Unk02031304;
-struct Unk020291bcB;
-struct Unk0202ba6cW;
 struct Unk02030500B;
 struct Unk020305c4B;
 struct Unk02030960;
@@ -18,8 +17,6 @@ struct Unk02030a88;
 struct Unk02030ad0;
 struct Unk02030ad0B;
 struct Unk02030fe4;
-struct Unk02031234;
-struct Unk02031234B;
 struct Unk02033348B;
 struct Unk0209bdb8;
 struct Unk0209c03a;
@@ -57,25 +54,6 @@ struct Unk02030ad0 {
     /* 27 */ u8 mUnk_27;
 };
 
-struct Unk02031234 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unk02031234B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0209c03a {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x4];
@@ -88,13 +66,13 @@ public:
     CEnvEffectEmitPrim();
     void func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3);
     virtual ~CEnvEffectEmitPrim();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
-    virtual void func_v10(struct Unk0202ba6cW *a1, s32 a2);
+    virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
     virtual void func_v19();
     virtual void func_v20();
     virtual void func_v21(struct Unk02030500B *a1);
@@ -156,4 +134,4 @@ void func_02030fe4(struct Unk02030ad0 *a0, struct Unk02030fe4 *a1);
 void func_02031054(struct Unk02030fe4 *a0, s32 a1);
 s32 func_02031148(struct Unk02030fe4 *a0);
 s32 func_02031304(struct Unk02031304 *a0, s32 a1);
-void func_02031234(struct Unk02031234 *a0, struct Unk02031234B *a1, struct Unk02031234B *a2, s32 a3, s32 a4);
+void func_02031234(struct UnkS32x11 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, s32 a4);

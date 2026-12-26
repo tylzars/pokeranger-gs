@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f6994.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -201,13 +202,6 @@ void func_ov003_020f7d70(Unkov003_020f7d70 *a0) {
     a0->mUnk_34 = 0;
 }
 
-struct Unkov003_020f7dc4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
     s32 v1;
     CPokemonSkill *v2;
@@ -217,7 +211,7 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
     CPokemonSkill *v7;
     CCaptureContext *v8;
     CPokemonSkill *v9;
-    struct Unkov003_020f7dc4Z sp0;
+    struct UnkS32x4 sp0;
 
     sp0.mUnk_00 = -0x40000;
     sp0.mUnk_04 = -0x40000;
@@ -236,7 +230,7 @@ void func_ov003_020f7dc4(Unkov003_020f8084 *a0, s32 a1) {
             v6 = v5->mUnk_0f;
             if (v6 != 0) {
                 v5->func_v10(a1);
-                func_02055e5c((Unk02055e5c *) a0->mUnk_18[v3], (Unk02055e5cB *) (&sp0));
+                func_02055e5c((Unk02055e5c *) a0->mUnk_18[v3], (UnkS32x4 *) (&sp0));
                 v7 = a0->mUnk_18[v3];
                 if ((v7->mUnk_19 & 4) != 0) {
                     v8 = data_ov003_0211e224.mUnk_00;

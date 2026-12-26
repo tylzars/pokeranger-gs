@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02048510.h"
 #include "main/code_0204ac88.h"
 #include "main/code_02000b98.h"
@@ -185,7 +186,7 @@ void CCommuWireless::func_020488ec() {
     v1 = mUnk_248;
     switch (v1) {
         case 0:
-            func_02049e84((s32(*)(...)) func_02049388, (struct Unk02049e84 *) data_0209c3a4, 0);
+            func_02049e84((s32(*)(...)) func_02049388, (struct UnkU16x3 *) data_0209c3a4, 0);
             mUnk_248 = 1;
             break;
         case 1:

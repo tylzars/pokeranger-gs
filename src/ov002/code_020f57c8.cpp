@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f5544.h"
 #include "ov002/code_020f3c80_ov002.h"
 #include "main/code_02003060.h"
@@ -112,7 +113,7 @@ void CFieldTargetObjectFallIcicle::func_v49(void *a1, s32 a2) {
     Unk020031ac p = *p1->func_v11(-1)->func_v11();
     sub020f5834(p, this);
     v19 = func_02003108(p.mUnk_00, p.mUnk_04);
-    struct Unk0200327cB r = mUnk_820;
+    struct UnkS32x4 r = mUnk_820;
     if (v19 > r.mUnk_08 >> 1) {
         return;
     }

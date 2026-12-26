@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "code_020d1a14.h"
 #include "code_020d1ce0.h"
@@ -17,13 +18,11 @@ struct Unkov027_020d215c;
 struct Unkov027_020d215cB;
 struct Unkov027_020d2198B;
 struct Unkov027_020d21d8;
-struct Unkov027_020d21d8B;
 struct Unkov027_020d2204;
 struct Unkov027_020d22c0B;
 struct Unkov027_020d22c0Y;
 struct Unkov027_020d22c0Z;
 struct Unkov027_020d2544;
-struct Unkov027_020d2544B;
 
 struct Unkov027_020d1f60Z {
     /* 000 */ u8 pad_00[0x3bd];
@@ -72,13 +71,8 @@ struct Unkov027_020d2198B {
 };
 
 struct Unkov027_020d21d8 {
-    /* 0 */ struct Unkov027_020d21d8B *mUnk_00;
+    /* 0 */ struct Unk02008230C *mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov027_020d21d8B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x4];
 };
 
 struct Unkov027_020d2204 {
@@ -111,13 +105,8 @@ struct Unkov027_020d22c0Z {
 };
 
 struct Unkov027_020d2544 {
-    /* 0 */ struct Unkov027_020d2544B *mUnk_00;
+    /* 0 */ struct Unk02008230C *mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov027_020d2544B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x4];
 };
 
 void func_ov027_020d1edc(s32 a0);

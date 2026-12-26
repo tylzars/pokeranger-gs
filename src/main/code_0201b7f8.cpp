@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0201b7f8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
@@ -9,13 +10,8 @@
 #include "ov016/code_020d0b0c.h"
 #include "main/code_0200148c.h"
 
-struct Unk0201b7f8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk0201b7f8Y_2 {
-    /* 00 */ struct Unk0201b7f8Z mUnk_00[1];
+    /* 00 */ struct UnkS32x2 mUnk_00[1];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[1];
@@ -45,12 +41,12 @@ struct Unk0201b7f8Y_2 {
 
 struct Unk0201b7f8W {
     u8 pad_00[0x7c];
-    struct Unk0201b7f8Z mUnk_7c[0x10];
+    struct UnkS32x2 mUnk_7c[0x10];
 };
 void func_0201b7f8(struct Unk0201b7f8Y_2 *a0, s32 a1) {
     s32 v1;
     s32 v4;
-    struct Unk0201b7f8Z *v5;
+    struct UnkS32x2 *v5;
 
     a0->mUnk_00[0].mUnk_04 = 0;
     a0->mUnk_08 = 0;
@@ -303,7 +299,7 @@ void func_0201c418(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
     a0->mUnk_7c[a1].mUnk_04 = a2;
 }
 
-struct Unk0201c428B *func_0201c428(struct Unk0201b7f8Y *a0) {
+struct UnkS32x2 *func_0201c428(struct Unk0201b7f8Y *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {

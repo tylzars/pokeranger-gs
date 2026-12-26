@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
@@ -32,13 +33,11 @@ struct Unkov003_021019e8;
 struct Unk01ff8050B;
 struct Unk02009064;
 struct Unk02009064;
-struct Unk020291bcB;
 class CSkyContext;
 class CStaffrollContext;
 class CSkyCaptureContext;
 struct Unkov003_02101ba4;
 class CSkyEnemyObject;
-struct Unkov003_02102e28;
 struct Unkov003_02115bac;
 struct Unkov003_0211617c;
 struct Unkov003_02122cd8;
@@ -51,7 +50,7 @@ class CSkyColorFilter : public CDrawable {
 public:
     CSkyColorFilter();
     virtual ~CSkyColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_02101e2c(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov003_02101e64(s32 a1);
@@ -185,16 +184,6 @@ struct Unkov003_02101ba4 {
     /* e50 */ s32 mUnk_e50;
 };
 
-struct Unkov003_02102e28 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-};
-
 struct Unkov003_02125534 {
     virtual void func_v0();
     virtual void func_v1();
@@ -228,11 +217,11 @@ extern struct Unkov003_02109598 data_ov003_02126264;
 void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0);
-s32 func_ov003_021022d4(struct Unkov003_02102e28 *a0);
-s32 func_ov003_021022f0(struct Unkov003_02102e28 *a0);
+s32 func_ov003_021022d4(struct UnkS32x7 *a0);
+s32 func_ov003_021022f0(struct UnkS32x7 *a0);
 s32 func_ov003_0210230c(s32 *a0);
-s32 func_ov003_02102334(struct Unkov003_02102e28 *a0);
+s32 func_ov003_02102334(struct UnkS32x7 *a0);
 s32 func_ov003_02102370(void);
-s32 func_ov003_021023a4(struct Unkov003_02102e28 *a0);
+s32 func_ov003_021023a4(struct UnkS32x7 *a0);
 s32 func_ov003_0210229c(s32 *a0);
 s32 func_ov003_021023c8(s32 *a0);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -12,10 +13,8 @@ struct Unk02026a44;
 struct Unk02026a44B;
 struct Unk02026a44Z;
 class UnkStruct_020287f4;
-struct Unk020291bcB;
 struct Unk02029298B;
 struct Unk020292c4B;
-struct Unk020292c4C;
 struct Unk02029a60;
 struct Unk02030ad0B;
 struct Unk02033348B;
@@ -106,25 +105,10 @@ struct Unk02026a44Z {
     /* 6c */ s32 mUnk_6c;
 };
 
-struct Unk0203d030D {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
-struct Unk0203d030E {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk0203d030F {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0203d030B {
-    /* 00 */ struct Unk0203d030E mUnk_00[3];
-    /* 0c */ struct Unk0203d030D mUnk_0c[3];
-    /* 18 */ struct Unk0203d030F mUnk_18;
+    /* 00 */ struct UnkU16x2 mUnk_00[3];
+    /* 0c */ struct UnkS16x2 mUnk_0c[3];
+    /* 18 */ struct UnkS32x2 mUnk_18;
 };
 
 struct Unk0203d030C {
@@ -134,7 +118,7 @@ struct Unk0203d030C {
 
 struct Unk02033348B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
+    /* 04 */ struct UnkS32x2 *mUnk_04;
     /* 08 */ struct Unk02033348D *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x4];
@@ -237,7 +221,7 @@ class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
     void func_02033c28();
     CEnvEffectPrimTri();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);

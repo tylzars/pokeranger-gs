@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02022580.h"
@@ -9,7 +10,6 @@
 #include "main/code_0202bfd0.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 struct Unk020305c4;
 struct Unk02030ad0;
 struct Unk020320b8;
@@ -62,7 +62,7 @@ public:
     void func_02031c6c();
     CEnvEffectAvalanche();
     virtual ~CEnvEffectAvalanche();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
@@ -89,7 +89,7 @@ public:
     /* 10c */ struct Unk02030ad0 *mUnk_10c[4];
     /* 11c */ struct Unk020305c4 *mUnk_11c[4];
     /* 12c */ struct Unk020292c4B *mUnk_12c[4];
-    /* 13c */ struct Unk020292c4C *mUnk_13c[4];
+    /* 13c */ struct UnkS32x2 *mUnk_13c[4];
     /* 14c */ u8 pad_14c[0x40];
     /* 18c */ struct Unk02030fe4 mUnk_18c;
     /* 19c */ u8 pad_19c[0x30];

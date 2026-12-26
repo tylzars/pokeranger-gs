@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020f6224_types.h"
 #include "types.h"
@@ -8,16 +9,9 @@ struct Unk020031ac;
 class CFieldActor;
 struct UnkStruct_020d3894;
 
-struct Unkov002_020e58f0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov002_020e58f0 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov002_020e58f0B mUnk_04;
+    /* 04 */ struct UnkS32x4 mUnk_04;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
     /* 18 */ s16 mUnk_18;

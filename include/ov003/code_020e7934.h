@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
@@ -9,12 +10,10 @@
 
 class IDrawableListener;
 struct Unkov003_020e7e10Y;
-struct Unk020291bcB;
 class CCaptureDeltaPolygon;
 class CCaptureDeltaLine;
 struct Unkov003_020e7934C;
 struct Unkov003_020e7934G;
-struct Unkov003_020e7934Z;
 
 struct Unk020031ac;
 struct Unkov003_020e8028Z {
@@ -29,7 +28,7 @@ struct Unkov003_021196c4 {
 class CCaptureDeltaPolygon : public CDrawable {
 public:
     virtual ~CCaptureDeltaPolygon() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e7bac(Unk020031ac *a1, s32 a2);
     void func_ov003_020e8028();
@@ -39,7 +38,7 @@ public:
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk02003e50 mUnk_14;
+    /* 14 */ struct UnkS32x2 mUnk_14;
     /* 1c */ Unk020031ac mUnk_1c[4];
     /* 3c */ u8 mUnk_3c;
     /* 3d */ u8 mUnk_3d;
@@ -57,7 +56,7 @@ struct Unkov003_020e7934C {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unkov003_020e7934Z *mUnk_18;
+    /* 18 */ struct UnkS32x2 *mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ struct Unkov003_020e7934G **mUnk_20;
 };
@@ -67,11 +66,6 @@ struct Unkov003_020e7934G {
     /* 4 */ s32 mUnk_04;
     /* 8 */ u8 pad_08[0x4];
     /* c */ s32 mUnk_0c;
-};
-
-struct Unkov003_020e7934Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0);

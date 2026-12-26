@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
 #include "main/code_02012314.h"
@@ -8,18 +9,12 @@ class IDrawableListener;
 class CDemoLargeBmpMap;
 struct Unkov028_020d7b08Y;
 struct Unk02003040B;
-struct Unk020291bcB;
 class CDemoLine;
 struct Unkov028_020d5e64;
 struct Unkov028_020d6460;
 struct Unkov028_020d76f0;
 struct Unkov028_020d795c;
 struct Unkov028_020d79e8;
-
-struct Unkov028_020d7b08Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov028_020d7cacZ {
     /* 0 */ u8 pad_00[0x4];
@@ -28,16 +23,11 @@ struct Unkov028_020d7cacZ {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unkov028_020d7cacY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov028_020d7cacX {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u8 pad_10[0x8];
-    /* 18 */ struct Unkov028_020d7cacY *mUnk_18;
+    /* 18 */ struct UnkS32x2 *mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ struct Unkov028_020d7cacZ **mUnk_20;
 };
@@ -51,12 +41,12 @@ public:
     void func_ov028_020d82c8();
     void func_ov028_020d8350();
     virtual ~CDemoLine();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d7a1c();
 
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unkov028_020d7b08Z mUnk_10[0x100];
+    /* 010 */ struct UnkS32x2 mUnk_10[0x100];
     /* 810 */ u16 mUnk_810[0x100];
     /* a10 */ u32 mUnk_a10;
     /* a14 */ u16 mUnk_a14;
@@ -176,14 +166,6 @@ struct Unkov028_020d7418 {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
-};
-
-struct Unkov028_020d7418C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
 };
 
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3);

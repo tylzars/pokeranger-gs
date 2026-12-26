@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -8,7 +9,6 @@
 #include "matrix_4x3_basic_2.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 struct Unk0202b684Y;
 struct Unk0202b684Z;
 struct Unk0202cadcB;
@@ -76,7 +76,7 @@ public:
     void func_0202ca08();
     CEnvEffectLenzFlare();
     virtual ~CEnvEffectLenzFlare();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
@@ -159,7 +159,7 @@ public:
     void func_0202d8d0(s32 a1, s32 a2);
     CEnvEffectRain();
     virtual ~CEnvEffectRain();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);

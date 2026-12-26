@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov002/code_020db61c.h"
 #include "main/code_02000b98.h"
@@ -70,7 +71,7 @@ void CCommuPokemon::func_v35(s32 a1) {
 
 void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
     Unk02010668 *p6 = a6;
-    Unkov002_020f9f3cB sp0;
+    UnkS32x2 sp0;
 
     func_v9(a1, a2);
     mUnk_bac = a1;

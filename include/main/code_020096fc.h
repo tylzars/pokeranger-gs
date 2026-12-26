@@ -1,10 +1,10 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200c14c.h"
 
 struct Unk02009dfc;
-struct Unk02009e34;
 struct Unk0200b91c;
 struct Unk020ab014;
 struct Unk020ab234;
@@ -18,17 +18,6 @@ struct Unk02009dfc {
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
     /* 4 */ u8 mUnk_04;
-};
-
-struct Unk02009e34 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk0200b91c {
@@ -122,6 +111,6 @@ void func_02009924(void *a0, s32 a1, s32 a2);
 void func_02009930(void *a0, s32 a1, s32 a2);
 void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
 void func_02009e14(struct Unk02009dfc *a0);
-void func_02009e34(struct Unk02009e34 *a0);
+void func_02009e34(struct UnkS32x8 *a0);
 void func_02009e60(u8 *a0);
-void func_02009e64(struct Unk02009e34 *a0, s32 a1);
+void func_02009e64(struct UnkS32x8 *a0, s32 a1);

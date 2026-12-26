@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02012314.h"
@@ -12,7 +13,6 @@ struct Unk01ff8050B;
 class CFieldToCaptureState;
 struct Unkov002_020d87d4X;
 struct Unkov002_020d8870X;
-struct Unkov002_020d8a9cY;
 struct Unkov002_020d8a9cZ;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
@@ -82,11 +82,6 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov002_020d8a9cY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov002_020d8a9cZ {
     /* 000 */ s32 pad_00[72];
     /* 120 */ s32 mUnk_120;
@@ -117,7 +112,7 @@ void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d87d4(Unkov002_020d87d4X *a0);
 void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8870(Unkov002_020d8870X *a0);
-s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct Unkov002_020d8a9cY *a1, s32 a2, s32 a3, s32 a4);
+s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct UnkS32x2 *a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2);
 s32 func_ov002_020d8b50(s32 a0);
 s32 func_ov002_020d8b70(s32 a0);

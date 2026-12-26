@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02011414.h"
@@ -10,12 +11,6 @@
 
 class CCaptureActorDataManage;
 struct Unk0205646c_4;
-struct Unk02056300B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk02056300;
 struct Unk02054fe4;
 struct Unk02055f40;
@@ -31,14 +26,11 @@ class CActorEffectPokemonSkill;
 struct Unk02056f20;
 struct Unk02056f20B;
 struct Unk020b7c7c;
-struct Unkov002_020fe7dcB;
 struct Unkov002_020fe7dcC;
-struct Unkov002_020fe7dcV;
 struct Unkov002_020fe91cU;
 struct Unk02010668;
 struct CFieldPokemonScriptManage;
 
-struct Unkov002_020ffa38X;
 struct Unk02056440 {
     /* 000 */ u8 pad_00[0x18c];
     /* 18c */ s32 mUnk_18c;
@@ -87,7 +79,7 @@ struct Unk02056f20B {
 
 class CFieldWildPokemon : public CFieldPokemon {
 public:
-    void func_02056440(struct Unkov002_020fe7dcV *a1);
+    void func_02056440(struct UnkU8x2 *a1);
     void func_0205646c(struct Unkov002_020fe91cU *a1);
     void func_ov002_020fbb40(s32 a1);
     void func_ov002_020fc0fc(s32 a1);
@@ -153,7 +145,7 @@ public:
     /* 0980 */ u8 mUnk_980;
     /* 0981 */ u8 pad_981[0x11b];
     /* 0a9c */ struct CFieldPokemonScriptManage *mUnk_a9c;
-    /* 0aa0 */ struct Unkov002_020fe7dcB mUnk_aa0[0x82];
+    /* 0aa0 */ struct UnkU8x2 mUnk_aa0[0x82];
     /* 0ba4 */ s32 mUnk_ba4;
     /* 0ba8 */ s32 mUnk_ba8;
     /* 0bac */ s32 mUnk_bac;
@@ -216,16 +208,11 @@ public:
     /* 1028 */ s32 mUnk_1028;
 };
 
-struct Unkov002_020fe7dcV {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
 s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1);
 s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1);
-Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct Unk02056300B *a1);
+Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct UnkS32x3 *a1);
 void func_0205646c(struct Unk0205646c_4 *a0, s32 a1);
-void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1);
+void func_020564c0(struct Unk020564c0Z *a0, struct UnkU8x2 *a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
 void **func_02056704(void **a0);
 void func_02056878(struct Unk02056878B *a0, struct Unk02056878 *a1);

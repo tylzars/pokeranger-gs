@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -7,14 +8,12 @@
 #include "main/code_02028e3c.h"
 
 class CEnvEffectStormSmoke;
-struct Unk020291bcB;
 struct Unk02029290;
 struct Unk0202da6cB;
 struct Unk0202dbbc;
 struct Unk0202e22cY;
 struct Unk0202e3fc;
 struct Unk02033348B;
-struct Unk0209bf90;
 struct Unk0209bfb0;
 
 struct Unk0202ed8c;
@@ -23,7 +22,7 @@ struct Unk0202e3fc {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ struct Unk0209bf90 *mUnk_04;
+    /* 04 */ struct UnkS32x4 *mUnk_04;
     /* 08 */ struct Unk0209bfb0 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -83,13 +82,6 @@ struct Unk0202dbbc {
     /* 46c */ struct Unk0202e22cY mUnk_46c[8];
 };
 
-struct Unk0209bf90 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk0209bfb0 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -102,7 +94,7 @@ public:
     void func_0202da6c(struct Unk0202da6cB *a1);
     CEnvEffectStormSmoke();
     virtual ~CEnvEffectStormSmoke();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
@@ -146,30 +138,19 @@ struct Unk020292c4;
 
 struct Unk02023088_12;
 void func_0202f5f4(CEnvEffectEmitter *a0, Unk0202f5f4 *a1, struct Unk02023088_12 *a2);
-struct Unk0202ea08C {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
 struct Unk0202ed8c;
 struct Unk0202ef24V;
 struct Unk020268d4;
-struct Unk0202ef24W;
 struct Unk0202f5f4;
 struct Unk02033348B;
 class CEnvEffectStormSmoke;
 class CEnvEffectStormEdge;
 class CEnvEffectEmitterBase;
 
-struct Unk0202ef24W {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unk02026a20;
 
 struct Unk0202ef24V {
-    /* 00 */ struct Unk0202ef24W mUnk_00[1];
+    /* 00 */ struct UnkU16x2 mUnk_00[1];
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x2];
@@ -203,7 +184,7 @@ public:
     /* 0a8 */ u8 pad_a8[0x40];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ struct Unk0202ea08C *mUnk_f0;
+    /* 0f0 */ struct UnkS16x2 *mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 mUnk_fc;

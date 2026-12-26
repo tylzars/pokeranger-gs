@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov029/code_020d00c0_ov029.h"
 #include "registers.h"
 #include "main/code_0200910c.h"
@@ -251,7 +252,7 @@ void CMultiPlayToFieldScene::LoadResource() {
 }
 
 void CMultiPlayToFieldScene::InitGraphics() {
-    struct Unk02009e34 sp20;
+    struct UnkS32x8 sp20;
     Unk02009e6c sp4;
 
     data_020aa7a0.func_02009aa0();

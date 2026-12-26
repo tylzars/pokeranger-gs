@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_02011414.h"
@@ -19,7 +20,6 @@ UnkStruct_020139a0;
 struct Unk020a1e78;
 struct Unkov023_020d449cZ;
 struct Unkov023_020d4574Y;
-struct Unkov023_020d4574Z;
 struct Unkov023_020d45a4Z;
 struct Unkov023_020d45d8Y;
 struct Unkov023_020d4d58B;
@@ -165,7 +165,7 @@ extern struct Unkov023_020d0690V *data_ov023_020d9460;
 
 s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2);
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unkov023_020d4574Z *a3);
+void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct UnkS32x2 *a3);
 void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2);
 void *func_ov023_020d45bc(s32 a0, s32 a1);
 s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1);

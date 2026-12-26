@@ -1,15 +1,13 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "code_0207638c.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 class CDemoLargeBmpMap;
-struct Unkov028_020d6becB;
-struct Unkov028_020d6cb0;
 struct Unkov028_020d7404B;
 
 class CDemoLargeBmpMapLayerPlane : public CDrawable {
@@ -17,7 +15,7 @@ public:
     void func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     CDemoLargeBmpMapLayerPlane();
     virtual ~CDemoLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 000c */ u8 mUnk_0c[0x60];
@@ -31,16 +29,6 @@ public:
     /* c728 */ u8 pad_c728[0x8];
     /* c730 */ u32 *mUnk_c730[20][32];
     /* d130 */ u8 mUnk_d130[0x30];
-};
-
-struct Unkov028_020d6becB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unkov028_020d6cb0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov028_020d7404B {
@@ -58,7 +46,7 @@ class CDemoLargeBmpMapLayerObjects : public CDrawable {
 public:
     CDemoLargeBmpMapLayerObjects();
     virtual ~CDemoLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d7404(struct Unkov028_020d7404B *a1, s32 a2);
 

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_02116a40.h"
 #include "main/code_0200148c.h"
 #include "main/code_0201c47c.h"
@@ -881,13 +882,7 @@ s32 func_ov002_021186e4(s32 *a0) {
     return 0;
 }
 
-struct Unkov002_0211870c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-s32 func_ov002_0211870c(struct Unkov002_0211870c *a0) {
+s32 func_ov002_0211870c(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     CActor *v3;
@@ -906,7 +901,7 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     s32 v3;
     CActor *v4;
     s32 v1;
-    struct Unkov002_0211874cZ b0;
+    struct UnkS32x2 b0;
 
     v1 = a0->mUnk_0c;
     v2 = a0->mUnk_04 << 0xc;
@@ -920,12 +915,7 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     return 0;
 }
 
-struct Unkov002_0211879c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov002_0211879c(struct Unkov002_0211879c *a0) {
+s32 func_ov002_0211879c(struct UnkS32x2 *a0) {
     s32 v1;
     CActor *v2;
 
@@ -957,12 +947,7 @@ s32 func_ov002_02118800(s32 *a0) {
     return v1->func_v11()->mUnk_04 >> 0xc;
 }
 
-struct Unkov002_02118830Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov002_02118830(struct Unkov002_02118830Z *a0) {
+s32 func_ov002_02118830(struct UnkS32x2 *a0) {
     CFieldContext *v1;
     s32 v2;
     s32 v3;
@@ -976,18 +961,12 @@ s32 func_ov002_02118830(struct Unkov002_02118830Z *a0) {
     return 0;
 }
 
-struct Unkov002_0211887cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-s32 func_ov002_0211887c(struct Unkov002_0211887cZ *a0) {
+s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     CFieldContext *v1;
     s32 v3;
     s32 v4;
     UnkStruct_020139a0 *v5;
-    struct Unkov002_0211879c sp0;
+    struct UnkS32x2 sp0;
 
     v1 = data_ov002_021260e0;
     s32 v2 = a0->mUnk_08;
@@ -1175,7 +1154,7 @@ s32 func_ov002_02118c3c(s32 *a0) {
     return 0;
 }
 
-s32 func_ov002_02118cac(struct Unkov002_02118cacZ *a0) {
+s32 func_ov002_02118cac(struct UnkS32x2 *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

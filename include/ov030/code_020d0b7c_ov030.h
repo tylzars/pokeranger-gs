@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02008470.h"
 #include "main/code_02005e20.h"
@@ -14,7 +15,6 @@
 struct Unk0200a910;
 struct Unk0200d3f4;
 struct Unk0200e470A;
-struct Unk0200e61cZ;
 class UnkStruct_0201fd68;
 class CSignMemoListState;
 struct Unkov030_020d05e0;
@@ -27,8 +27,6 @@ struct Unkov030_020d4494B;
 struct Unkov030_020d44f4Y;
 struct Unkov030_020d4fa0Z;
 struct Unkov030_020d5038;
-struct Unkov030_020d5038B;
-struct Unkov030_020d5038C;
 struct Unkov030_020d5294Y;
 struct Unkov030_020d5294Z;
 struct Unkov030_020d5384;
@@ -39,7 +37,7 @@ class CSignMemoObject : public CFieldCaptureLine {
 public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
 
     /* c28 */ s32 mUnk_c28;
     /* c2c */ s32 mUnk_c2c;
@@ -123,7 +121,7 @@ public:
     /* 038 */ s32 mUnk_38;
     /* 03c */ s32 mUnk_3c;
     /* 040 */ CSignMemoObject mUnk_40;
-    /* c80 */ struct Unk0200e61cZ *mUnk_c80;
+    /* c80 */ struct UnkS32x3 *mUnk_c80;
     /* c84 */ s32 mUnk_c84;
     /* c88 */ u8 mUnk_c88;
     /* c89 */ u8 pad_c89[0x3];
@@ -244,21 +242,11 @@ struct Unkov030_020d4fa0Z {
     /* c14 */ u16 mUnk_c14;
 };
 
-struct Unkov030_020d5038C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov030_020d5038 {
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unkov030_020d5038C mUnk_0c[383];
+    /* 00c */ struct UnkS32x2 mUnk_0c[383];
     /* c04 */ u8 pad_c04[0x4];
     /* c08 */ u32 mUnk_c08;
-};
-
-struct Unkov030_020d5038B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
 };
 
 struct Unkov030_020d5294Z {

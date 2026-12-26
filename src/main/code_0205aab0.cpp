@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02057ec8.h"
 #include "main/code_0205aab0.h"
 #include "main/code_02000b98.h"
@@ -26,12 +27,7 @@
 #include "main/code_02062d28.h"
 #include "ov002/code_0210b420.h"
 
-struct Unk0205aab0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_0205aab0(CPlayerGauge *a0, struct Unk0205aab0 *a1, s32 a2) {
+s32 func_0205aab0(CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2) {
     CPlayerGauge *v1;
     s32 v2;
     s32 v3;
@@ -99,7 +95,7 @@ s32 func_0205aab0(CPlayerGauge *a0, struct Unk0205aab0 *a1, s32 a2) {
     return 0;
 }
 
-s32 CPlayerGauge::func_0205ac44(struct Unk0205ac44 *a1, s32 a2) {
+s32 CPlayerGauge::func_0205ac44(struct UnkS32x2 *a1, s32 a2) {
     CPlayerGauge *v1;
     s32 v2;
     s32 v3;
@@ -160,7 +156,7 @@ s32 CPlayerGauge::func_0205ac44(struct Unk0205ac44 *a1, s32 a2) {
 }
 
 s32 CPlayerGauge::func_0205adb4(s32 a1, s32 a2, s32 a3) {
-    struct Unk0205ac44 b0;
+    struct UnkS32x2 b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;
@@ -599,7 +595,7 @@ void func_0205b624(struct Unk0205b624 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CPlayerMapLocation::func_v2(s32 a1, struct UnkS32x2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return mUnk_51c;

@@ -23,12 +23,6 @@ struct Unkov005_020d0f4cB {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov005_020d1040 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unkov005_020d13a0 {
     /* 000 */ u8 mUnk_00[0xac];
     /* 0ac */ s32 mUnk_ac;

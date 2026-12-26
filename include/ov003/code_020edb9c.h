@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_02012000.h"
 #include "main/code_02022000.h"
@@ -30,7 +31,7 @@ struct Unkov003_020f8084;
 class CCapturePokemonHPBar : public CDrawable {
 public:
     virtual ~CCapturePokemonHPBar() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4);
 
@@ -97,15 +98,6 @@ struct UnkStruct_020edb9cC {
     /* 532 */ u8 pad_532[0x2];
     /* 534 */ u8 mUnk_534;
     /* 535 */ u8 pad_535[0x3];
-};
-
-struct UnkStruct_020edb9cD {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
 };
 
 struct Unk020108b8;

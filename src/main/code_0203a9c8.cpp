@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203a9c8.h"
 #include "g3_inlines.h"
 #include "main/code_02000b98.h"
@@ -197,7 +198,7 @@ void CEnvEffectEventSign::func_v27(s32 a1) {
     v1->mUnk_08 = 0x60 - v3 / 2;
 }
 
-s32 CEnvEffectEventSign::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectEventSign::func_v2(s32 a1, struct UnkS32x2 *a2) {
     mUnk_3c8 = a2->mUnk_00;
     mUnk_3cc = a2->mUnk_04;
     CEnvEffectBase::func_v2(a1, a2);
@@ -455,7 +456,7 @@ void CEnvEffectPokemonTeleport::func_v27(s32 a1) {
     }
 }
 
-s32 CEnvEffectPokemonTeleport::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectPokemonTeleport::func_v2(s32 a1, struct UnkS32x2 *a2) {
     mUnk_3c8 = a2->mUnk_00;
     mUnk_3cc = a2->mUnk_04;
     CEnvEffectBase::func_v2(a1, a2);

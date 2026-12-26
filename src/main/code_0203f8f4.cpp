@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203f8f4.h"
 #include "g3_inlines.h"
 #include "code_02068cc8.h"
@@ -214,7 +215,7 @@ s32 CMapPlacementDataLayerStartPoint::func_v0() {
 }
 
 s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
-    func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c358, 0xc);
+    func_0203f5b8(a1, (struct UnkU8x2 *) data_0209c358, 0xc);
 }
 
 s32 CMapPlacementDataLayerNpc::func_v0() {
@@ -222,7 +223,7 @@ s32 CMapPlacementDataLayerNpc::func_v0() {
 }
 
 s32 CMapPlacementDataLayerEnemy::func_v3(u8 *a1) {
-    func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c370, 0xe);
+    func_0203f5b8(a1, (struct UnkU8x2 *) data_0209c370, 0xe);
 }
 
 s32 CMapPlacementDataLayerEnemy::func_v0() {
@@ -230,7 +231,7 @@ s32 CMapPlacementDataLayerEnemy::func_v0() {
 }
 
 s32 CMapPlacementDataLayerObject::func_v3(u8 *a1) {
-    return func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c38c, 0xb);
+    return func_0203f5b8(a1, (struct UnkU8x2 *) data_0209c38c, 0xb);
 }
 
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
@@ -421,11 +422,11 @@ s32 CMapPlacementDataLayerObject::func_v0() {
     return 3;
 }
 
-const struct Unk0203f5b8X data_0209c358[12] = {{0, 2}, {1, 2}, {2, 1},  {3, 1},  {4, 2},  {5, 2},
+const struct UnkU8x2 data_0209c358[12] = {{0, 2}, {1, 2}, {2, 1},  {3, 1},  {4, 2},  {5, 2},
                                                {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}, {7, 1}};
 
-const struct Unk0203f5b8X data_0209c370[14] = {{0, 2}, {1, 2},  {2, 1},  {3, 1},  {4, 2},  {5, 2},  {8, 2},
+const struct UnkU8x2 data_0209c370[14] = {{0, 2}, {1, 2},  {2, 1},  {3, 1},  {4, 2},  {5, 2},  {8, 2},
                                                {9, 2}, {10, 2}, {11, 2}, {12, 2}, {13, 2}, {14, 2}, {15, 2}};
 
-const struct Unk0203f5b8X data_0209c38c[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
+const struct UnkU8x2 data_0209c38c[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
                                                {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};

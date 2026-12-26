@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f09e0.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -19,17 +20,11 @@ s32 CFieldTargetObjectStayRock::func_v30(s32 a1) {
 
 void CFieldTargetObjectStayRock::func_v50(void *a1, s32 a2, s32 a3) {}
 
-struct Unkov002_020f10c4W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void CFieldTargetObjectStayRock::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;
     CFieldPlayer *v1;
     Unk020031ac *v2;
-    struct Unkov002_020f10c4W sp0;
+    struct UnkS32x3 sp0;
 
     if (func_v38() != 0) {
         return;
@@ -42,7 +37,7 @@ void CFieldTargetObjectStayRock::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct Unk02003a90_2 *) &sp0, (struct Unk0200327cD *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }
@@ -80,7 +75,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;
     CFieldPlayer *v1;
     Unk020031ac *v2;
-    struct Unkov002_020f10c4W sp0;
+    struct UnkS32x3 sp0;
 
     if (func_v38() != 0) {
         return;
@@ -96,7 +91,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct Unk02003a90_2 *) &sp0, (struct Unk0200327cD *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }
@@ -108,7 +103,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(void *a1, s32 a2) {
     CFieldPlayer *v1;
     Unk020031ac *v2;
     Unk020031ac *v3;
-    struct Unkov002_020f10c4W sp0;
+    struct UnkS32x3 sp0;
 
     struct R6Pair {
         s32 x;
@@ -128,7 +123,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(void *a1, s32 a2) {
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = (s32) ((((s64) (v1->mUnk_828 != 0 ? 0xe000 : 0x7000) * 0x1666) + 0x800) >> 12);
-    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct Unk02003a90_2 *) &sp0, (struct Unk0200327cD *) &mUnk_840, 0, 0)
+    if ((mUnk_920->mUnk_0d != 0 ? func_020034b0((struct UnkS32x3 *) &sp0, (struct UnkS32x4 *) &mUnk_840, 0, 0)
                                 : func_0200327c((Vec3 *) &sp0, &mUnk_840, 0, 0)) == 0) {
         return;
     }

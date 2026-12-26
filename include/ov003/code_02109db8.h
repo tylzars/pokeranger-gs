@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_020feb94.h"
 
@@ -14,7 +15,6 @@ struct Unkov003_021007a8;
 struct Unkov003_0210a16c_2;
 struct Unkov003_0210a704;
 struct Unkov003_0210a74cW;
-struct Unkov003_0210a74cX;
 class CSkyActor;
 struct Unkov003_0210a658Y;
 struct Unkov003_0210a67cY;
@@ -30,4 +30,4 @@ struct Unkov003_0210a67cY {
     /* 8 */ s32 mUnk_08;
 };
 
-void func_ov003_0210a74c(CSkyActor *a0, struct Unkov003_0210a74cX *a1, Unkov003_0210a74cX *a2);
+void func_ov003_0210a74c(CSkyActor *a0, struct UnkS32x2 *a1, UnkS32x2 *a2);

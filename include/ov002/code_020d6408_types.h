@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
 #include "main/code_020596a0.h"
@@ -20,8 +21,6 @@ struct NNSG2dBinaryFileHeader;
 class CFieldWildPokemon;
 class CFieldTargetObject;
 
-struct Unkov002_020f83c4B;
-struct Unkov002_020f83c4C;
 class CFieldCompanionState;
 class CBinaryFileBase {
 public:
@@ -91,7 +90,6 @@ struct UnkStruct_020fb4f0B;
 struct UnkStruct_0200c704;
 struct UnkStruct_020f8854;
 struct Unk02010668;
-struct Unkov002_020f9f3cB;
 
 struct Unk02009064;
 class CTextureVramBlock;
@@ -393,18 +391,6 @@ struct Unkov002_020fe7dcC {
     /* 0 */ s32 mUnk_00[0xa];
 };
 
-struct Unkov002_020fe7dcB {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
-struct Unkov002_020f97d4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk0200bb78;
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
@@ -437,7 +423,7 @@ public:
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
-    virtual void func_v37(struct Unkov002_020f9f3cB *a1, s32 a2);
+    virtual void func_v37(struct UnkS32x2 *a1, s32 a2);
     virtual s32 func_v38();
     virtual void func_v39();
     void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
@@ -453,7 +439,7 @@ public:
     /* 0808 */ s32 mUnk_808;
     /* 080c */ s32 mUnk_80c;
     /* 0810 */ s32 mUnk_810;
-    /* 0814 */ struct Unkov002_020f97d4Z mUnk_814;
+    /* 0814 */ struct UnkS32x4 mUnk_814;
     /* 0824 */ CFieldTouchable mUnk_824;
     /* 0838 */ struct Unk0205f25c *mUnk_838;
     /* 083c */ Unk020031ac mUnk_83c;
@@ -507,7 +493,7 @@ public:
     void func_ov002_020dac24(s32 a1);
     void func_ov002_020daca0();
     virtual ~CFieldColorFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -544,7 +530,7 @@ class CLargeBmpMapLayerPlane : public CDrawable {
 public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_02015534(s32 a1);
     void func_020155d8();
@@ -574,7 +560,7 @@ class CLargeBmpMapLayerObjects : public CDrawable {
 public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     void func_02015bc4(s32 a1);
@@ -598,7 +584,7 @@ public:
 struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_0200d1d4(s32 a1);
     void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -666,13 +652,6 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1178 */ s32 mUnk_1178;
 };
 
-struct Unk020d6408K {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct UnkStruct_020d3894 : public Unk0200d080 {
     void func_ov002_020d37a8();
     UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
@@ -695,7 +674,7 @@ struct UnkStruct_020d3894 : public Unk0200d080 {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ struct Unk020031acB mUnk_40;
     /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unk020d6408K mUnk_4c;
+    /* 4c */ struct UnkS32x4 mUnk_4c;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ u16 mUnk_64;
@@ -867,14 +846,6 @@ struct UnkStruct_020ed510B : public CFieldActorManage {
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk020d6408F {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
 struct Unk020d6408L {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0x7];
@@ -890,7 +861,7 @@ struct Unk020d6408G {
         };
         struct Unk020d6408L mUnk_00_a[4];
     };
-    /* 40 */ struct Unk020d6408F *mUnk_40;
+    /* 40 */ struct Unk0200d0a8 *mUnk_40;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
@@ -1169,7 +1140,7 @@ public:
     UnkStruct_020f80d0();
     BOOL func_ov002_020f80d0(const struct Unk020f88acC *a, s32 b, s32 c, Unk020031ac *d, Unk020031ac *e, s32 *f);
     void func_ov002_020f8558();
-    s32 func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a2, struct Unkov002_020f83c4C *a3);
+    s32 func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct UnkS32x2 *a3);
 
     /* 0 */ s32 mUnk_00;
 };

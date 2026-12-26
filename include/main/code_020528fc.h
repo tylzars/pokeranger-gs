@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02012fcc.h"
@@ -23,8 +24,6 @@ class CCaptureCircle;
 struct Unk01ff8050B;
 Unk020031ac;
 struct Unk02052688;
-struct Unk02052688C;
-struct Unk02052688E;
 struct Unk02052688F;
 struct Unk02052b14;
 struct Unk02052c50Y;
@@ -32,7 +31,6 @@ struct Unk02052c50Z;
 struct Unk020a1e78;
 class CPokemonSkill;
 struct CPokemonSkillScriptManage;
-struct Unkov003_020de9c0;
 struct Unkov003_020e53f0;
 struct Unkov003_020e5580B;
 
@@ -43,24 +41,12 @@ struct Unk02052688 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02052688C *mUnk_18;
+    /* 18 */ struct UnkS32x2 *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct Unk02052688E *mUnk_20;
+    /* 20 */ struct UnkS32x4 *mUnk_20;
     /* 24 */ struct Unk02052688F *mUnk_24;
     /* 28 */ u8 pad_28[0x38];
     /* 60 */ struct Unkov003_020e53f0 *mUnk_60;
-};
-
-struct Unk02052688C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02052688E {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk02052688F {
@@ -108,7 +94,7 @@ public:
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v6();
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 3c */ u8 pad_3c[0x4];

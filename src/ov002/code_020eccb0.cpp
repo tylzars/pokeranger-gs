@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020eccb0.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -267,8 +268,8 @@ void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1) {
     Unkov002_020ed57c *v4;
     u16 v5;
     s32 v6;
-    Unk0204c220B *v7;
-    Unk0204c220B *v8;
+    UnkU16x3 *v7;
+    UnkU16x3 *v8;
     s32 v9;
 
     if (!a0->mUnk_08) {
@@ -652,7 +653,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     v1 = (struct Unkov002_020d8a9cZ *) data_ov002_021260e0;
-    v2 = func_ov002_020d8a9c(v1, (struct Unkov002_020d8a9cY *) ((CFieldTargetObject *) this)->func_v11(), 0x30, 0x60,
+    v2 = func_ov002_020d8a9c(v1, (struct UnkS32x2 *) ((CFieldTargetObject *) this)->func_v11(), 0x30, 0x60,
                              0x260);
     if (v2 <= 0) {
         return;
@@ -744,18 +745,18 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
         (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
         (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-        struct Unk0200d140C v1;
+        struct UnkS32x2 v1;
 
-        func_0200d140((struct Unk0200d140 *) &a1->mUnk_b0, (struct Unk0200d140B *) func_v11(), &v1);
-        struct Unk0200327cB v3 = mUnk_7f4;
+        func_0200d140((struct UnkS32x2 *) &a1->mUnk_b0, (struct UnkS32x2 *) func_v11(), &v1);
+        struct UnkS32x4 v3 = mUnk_7f4;
         v3.mUnk_00 += v1.mUnk_00;
         v3.mUnk_04 += v1.mUnk_04;
-        struct Unk0200327cB v2;
+        struct UnkS32x4 v2;
         v2.mUnk_00 = 0x10000;
         v2.mUnk_04 = 0x18000;
         v2.mUnk_08 = 0xe0000;
         v2.mUnk_0c = 0x98000;
-        if (func_02003880((struct Unk0200327cD *) &v3, (struct Unk02003880Y *) &v2) != 0) {
+        if (func_02003880((struct UnkS32x4 *) &v3, (struct UnkS32x4 *) &v2) != 0) {
             if (mUnk_878 == 0) {
                 if (mUnk_858 == 0) {
                     a1->func_ov002_020da430();

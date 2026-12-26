@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d74a0.h"
 #include "main/code_02013b3c.h"
 #include "ov003/code_020dd640.h"
@@ -192,28 +193,18 @@ CCaptureUpperResultScreen::~CCaptureUpperResultScreen() {}
 
 void CCaptureUpperResultScreen::func_v2() {}
 
-struct Unkov003_020d79acZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 void CCaptureUpperResultScreen::func_v3() {
     u8 sp1c[32];
-    struct Unkov003_020d79acZ sp0;
+    struct UnkS32x7 sp0;
 
-    func_02009e34((Unk02009e34 *) sp1c);
+    func_02009e34((UnkS32x8 *) sp1c);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    func_02009e64((Unk02009e34 *) sp1c, 5);
+    func_02009e64((UnkS32x8 *) sp1c, 5);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -221,7 +212,7 @@ void CCaptureUpperResultScreen::func_v3() {
     sp0.mUnk_08 = 6;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) sp1c, (Unk02009e6c *) &sp0);
+    func_02009e6c((UnkS32x8 *) sp1c, (Unk02009e6c *) &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     GXS_SetVisiblePlane(0x12);

@@ -1,9 +1,9 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct CPlayerGauge;
-struct Unk0205aab0;
 #include "main/code_02012314.h"
 
 class IDrawableListener;
@@ -13,8 +13,6 @@ struct Unk0205b2d0;
 struct Unk0205b1f8_2;
 struct Unk0205b08c_2;
 struct Unk0205af14X;
-struct Unk020291bcB;
-struct Unk0205ac44;
 struct Unk0205aea4;
 struct Unk0205aec4Y;
 struct Unk0205b294;
@@ -24,11 +22,6 @@ struct Unk0205b3ec;
 struct Unk0205b624;
 struct Unk020bd31c;
 struct Unkov002_0210d3ecD;
-
-struct Unk0205ac44 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk0205aea4 {
     /* 00 */ s32 mUnk_00;
@@ -93,7 +86,7 @@ public:
     CPlayerMapLocation();
     void func_0205b5f8();
     virtual ~CPlayerMapLocation();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 00c */ u8 mUnk_0c[0x500];
@@ -110,7 +103,7 @@ public:
     /* 523 */ u8 pad_523[0x1];
 };
 
-s32 func_0205aab0(struct CPlayerGauge *a0, struct Unk0205aab0 *a1, s32 a2);
+s32 func_0205aab0(struct CPlayerGauge *a0, struct UnkS32x2 *a1, s32 a2);
 void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);
 s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
 void func_0205b294(struct Unk0205b294 *a0, s32 a1);

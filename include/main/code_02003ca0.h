@@ -1,13 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
 #include "main/code_020620e8.h"
 
-struct Unk02003ca0_2;
-struct Unk02003dd8;
-struct Unk02003e50;
 struct Unk02004304;
 struct Unk02005054Z;
 class CBackup;
@@ -18,30 +16,15 @@ struct Unk020b6208;
 struct Unk020bd358;
 struct Unkov002_020d4140F;
 struct Unkov002_020d4140G;
-struct Unkov002_020d8b24;
 struct Unkov002_02119094B;
-struct Unkov002_0211d77cB;
 struct Unkov002_0211da58;
 struct Unkov004_02281cccB;
 struct Unkov004_02281cccC;
-struct Unkov018_020d34bc;
 struct Unkov023_020d0690C;
 struct Unkov026_020df464;
 struct Unkov027_020db0c4;
 struct Unkov028_020dbf40;
 struct Vec3;
-
-struct Unk02003dd8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk02003e50 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk02004304B {
     /* 0 */ u8 pad_00[0x1];
@@ -136,31 +119,14 @@ struct Unkov002_020d4140G {
     /* 2 */ u8 pad_02[0x2];
 };
 
-struct Unkov002_020d8b24 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unkov002_02119094B {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x3];
 };
 
-struct Unkov002_0211d77cB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unkov002_0211da58 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x3];
-};
-
-struct Unkov018_020d34bc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
 };
 
 struct Unkov023_020d0690C {
@@ -187,7 +153,7 @@ struct Unkov026_020df464 {
     /* 0038 */ s32 mUnk_38[1];
     /* 003c */ u8 pad_3c[0x2];
     /* 003e */ struct Unkov023_020d0690C mUnk_3e[1];
-    /* 0042 */ struct Unkov018_020d34bc mUnk_42[1];
+    /* 0042 */ struct UnkU8x4 mUnk_42[1];
     /* 0046 */ u8 pad_46[0x1];
     /* 0047 */ struct Unkov002_02119094B mUnk_47[70];
     /* 015f */ u8 pad_15f[0x1];
@@ -202,7 +168,7 @@ struct Unkov026_020df464 {
     /* 1af4 */ s32 mUnk_1af4;
     /* 1af8 */ s32 mUnk_1af8;
     /* 1afc */ s32 mUnk_1afc;
-    /* 1b00 */ struct Unkov002_0211d77cB mUnk_1b00[122];
+    /* 1b00 */ struct Unkov002_020d8b24 mUnk_1b00[122];
     /* 1ce8 */ s32 mUnk_1ce8[52];
     /* 1db8 */ s32 mUnk_1db8;
     /* 1dbc */ s32 mUnk_1dbc;
@@ -227,9 +193,9 @@ extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
 extern u8 data_020bd35c[];
 
-s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90B *a3);
-s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1);
-s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2);
+s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3);
+s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
+s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2);
 s32 TryIdentifyBackup(struct Unk020b6208 *a0);
 void *func_020042c0(void);
 struct Unk0205ec58 *func_020042cc(void);

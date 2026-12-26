@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020d787c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -1045,17 +1046,14 @@ void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {
 }
 
 // non-matching: size, frame
-struct R9d1c {
-    s32 x, y, w, h;
-};
 struct B9d1c {
     u8 pad[0x2438];
-    struct R9d1c r[2];
+    struct Unk020f4380Box r[2];
 };
 struct P9d1c {
     s32 x, y;
 };
-static inline s32 in9d1c(struct P9d1c *p, struct R9d1c *r) {
+static inline s32 in9d1c(struct P9d1c *p, struct Unk020f4380Box *r) {
     if (p->x >= r->x && p->x < r->x + r->w) {
         if (p->y >= r->y && p->y < r->y + r->h) {
             return 1;

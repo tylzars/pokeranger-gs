@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02108580.h"
 #include "registers.h"
 #include "code_02074f54.h"
@@ -51,7 +52,7 @@ static inline BOOL func_ov003_02108580_inline(s32 a0) {
 
 s32 CSkyMenuState::func_ov003_02108580() {
     class UnkStruct_020aa770 *d;
-    struct Unkov003_0210884cC *a;
+    struct UnkS32x4 *a;
     s32 b;
     s32 c;
 

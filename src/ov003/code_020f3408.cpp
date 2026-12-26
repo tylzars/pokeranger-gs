@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -642,7 +643,7 @@ void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
     mUnk_04 = 0x84a;
 }
 
-s32 CCapturePokemonHPBar::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CCapturePokemonHPBar::func_v2(s32 a1, UnkS32x2 *a2) {
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020e6140.h"
@@ -12,7 +13,7 @@ struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
     ~Unkov003_020dcb38();
     /* 0 */ struct Unkov003_020db71cB *mUnk_00;
-    /* 4 */ struct Unkov003_020da39cB *mUnk_04;
+    /* 4 */ struct UnkU16x4 *mUnk_04;
 };
 
 class CCaptureLineParticle : public CActor {

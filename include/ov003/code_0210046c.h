@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk0207178c_4;
@@ -7,20 +8,10 @@ struct Unkov003_021005ccX_2;
 struct Unk0207178c;
 struct Unkov003_02100394;
 struct Unkov003_021007a8;
-struct Unkov003_021008d8;
 struct Unkov003_02102428B;
 struct Unkov003_02103f30;
 struct Unkov003_02122cd8;
 class CSkyContext;
-
-struct Unkov003_021008d8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
 
 struct Unkov003_02102428B {
     /* 0 */ s32 mUnk_00;
@@ -55,7 +46,7 @@ void func_ov003_0210046c(struct Unkov003_02100394 *a0, s32 a1, struct Unk0207178
 void func_ov003_02100508(struct Unkov003_02100394 *a0, s32 a1);
 void func_ov003_021005cc(struct Unkov003_021005ccX_2 *a0);
 s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, Unk0207178c *a1, s32 *a2, s32 *a3);
-void func_ov003_021008d8(struct Unkov003_02100394 *a0, struct Unkov003_021008d8 *a1, s32 a2, struct Unk0207178c *a3);
+void func_ov003_021008d8(struct Unkov003_02100394 *a0, struct UnkS32x6 *a1, s32 a2, struct Unk0207178c *a3);
 s32 func_ov003_02100968(struct Unkov003_02100394 *a0, struct Unk0207178c *a1);
 s32 func_ov003_02100998(struct Unkov003_021007a8 *a0, struct Unk0207178c *a1);
 void func_ov003_021009ec(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2);

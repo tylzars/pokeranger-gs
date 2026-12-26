@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "gx_obj_vram_mode.h"
 #include "registers.h"
 #include "main/code_0201ab68.h"
@@ -150,13 +151,8 @@ void CMenuExtObj::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-struct Unk0201af9cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 static inline void func_0201af9c_draw(struct CG2DCell *cell, s32 x, s32 y, struct Unk0200b91c *anim) {
-    struct Unk0201af9cZ pos;
+    struct UnkS32x2 pos;
 
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
@@ -403,7 +399,7 @@ struct Unk0201b7f8Y *func_0201b614(struct Unk0201b7f8Y *a0) {
 void func_0201b620(void *a0) {}
 
 struct Unk0201b624Y {
-    /* 00 */ struct Unk0201af9cZ mUnk_00[1];
+    /* 00 */ struct UnkS32x2 mUnk_00[1];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -432,7 +428,7 @@ struct Unk0201b624Y {
     /* 6c */ s32 pad_6c[2];
     /* 74 */ s32 mUnk_74;
     /* 78 */ s32 pad_78;
-    /* 7c */ struct Unk0201af9cZ mUnk_7c[0x10];
+    /* 7c */ struct UnkS32x2 mUnk_7c[0x10];
     /* fc */ s32 mUnk_fc;
 };
 

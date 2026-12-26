@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d2f50.h"
@@ -7,7 +8,6 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk0200cef8;
-struct Unk020291bcB;
 struct Unk020a2368;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
@@ -57,11 +57,6 @@ struct Unkov002_021131dc {
     /* 20 */ u16 mUnk_20;
 };
 
-struct Unkov002_02113180Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
@@ -72,15 +67,15 @@ public:
     void func_ov002_02113628(struct Unkov002_02112ea8B *a1);
     void func_ov002_02113778();
     virtual ~CCommuTextPrimitive();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1);
     virtual void func_v6();
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1, s32 a2);
-    virtual void func_v9(struct Unkov002_02113180Y a1);
-    virtual void func_v10(struct Unkov002_02113180Y a1);
+    virtual void func_v9(struct UnkS32x2 a1);
+    virtual void func_v10(struct UnkS32x2 a1);
 
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;

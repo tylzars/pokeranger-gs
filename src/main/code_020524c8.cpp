@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_020524c8.h"
 #include "main/code_02051c24.h"
 #include "main/code_020522c0.h"
@@ -36,10 +37,10 @@ void CLineBase::func_v2(s32 a1) {
     mUnk_04 = a1;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    mUnk_18 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_18 = (struct UnkS32x2 *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
     mUnk_1c = (s32 *) AllocArray(a1 << 2);
-    mUnk_20 = (struct Unk02052688B *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
-    mUnk_24 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_20 = (struct UnkS32x4 *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
+    mUnk_24 = (struct UnkS32x2 *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
 }
 
 void func_020525fc(void) {}
@@ -90,9 +91,9 @@ static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
 }
 
 void CLineBase::func_v4(s32 a1, s32 a2) {
-    Unk02052688A v1;
-    Unk02052688A *p1;
-    Unk02052688B *p2;
+    UnkS32x2 v1;
+    UnkS32x2 *p1;
+    UnkS32x4 *p2;
     s32 v2;
     s32 v3;
     s32 v4;

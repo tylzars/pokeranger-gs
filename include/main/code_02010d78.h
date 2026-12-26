@@ -2,11 +2,6 @@
 
 #include "types.h"
 
-struct Unk02010d78 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-};
-
 class UnkStruct_02010d78 {
 public:
     virtual void func_v0();

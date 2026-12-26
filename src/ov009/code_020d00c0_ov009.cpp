@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov009/code_020d00c0_ov009.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -49,17 +50,10 @@ CDictionaryScene::~CDictionaryScene() {}
 
 struct Unk020aa2d4;
 
-struct Unkov009_020d014cY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 void CDictionaryScene::InitGraphics() {
     u8 sp34[32];
     struct Unk02009e6c sp18;
-    struct Unkov009_020d014cY sp8;
+    struct UnkS32x4 sp8;
 
     ((CBinaryFileLoadManage *) (((*(Unk020aa2d4 **) &data_020aa2d4))))
         ->func_02002960(0, "DictionaryScene.cpp", 0x48, __FUNCTION__);
@@ -70,39 +64,39 @@ void CDictionaryScene::InitGraphics() {
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e34((Unk02009e34 *) (sp34));
-    func_02009e64((Unk02009e34 *) (sp34), 0);
+    func_02009e34((UnkS32x8 *) (sp34));
+    func_02009e64((UnkS32x8 *) (sp34), 0);
     sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 0;
     sp18.mUnk_0c = 3;
     sp18.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) (sp34), &sp18);
-    func_02009e64((Unk02009e34 *) (sp34), 1);
+    func_02009e6c((UnkS32x8 *) (sp34), &sp18);
+    func_02009e64((UnkS32x8 *) (sp34), 1);
     sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 1;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) (sp34), &sp18);
-    func_02009e64((Unk02009e34 *) (sp34), 2);
+    func_02009e6c((UnkS32x8 *) (sp34), &sp18);
+    func_02009e64((UnkS32x8 *) (sp34), 2);
     sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 2;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) (sp34), &sp18);
-    func_02009e64((Unk02009e34 *) (sp34), 3);
+    func_02009e6c((UnkS32x8 *) (sp34), &sp18);
+    func_02009e64((UnkS32x8 *) (sp34), 3);
     sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 3;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) (sp34), &sp18);
+    func_02009e6c((UnkS32x8 *) (sp34), &sp18);
     func_020094f8(1, 1);
     func_020094f8(0, 2);
     func_020094f8(2, 3);
@@ -113,7 +107,7 @@ void CDictionaryScene::InitGraphics() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(0x100);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e64((Unk02009e34 *) (sp34), 7);
+    func_02009e64((UnkS32x8 *) (sp34), 7);
     sp18.mUnk_10 = 0;
     sp18.mUnk_14 = 0;
     sp18.mUnk_18 = 0;
@@ -121,7 +115,7 @@ void CDictionaryScene::InitGraphics() {
     sp18.mUnk_0c = 0;
     sp18.mUnk_04 = 2;
     sp18.mUnk_00 = 6;
-    func_02009e6c((Unk02009e34 *) (sp34), &sp18);
+    func_02009e6c((UnkS32x8 *) (sp34), &sp18);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -279,16 +273,6 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     mUnk_20.func_02016750(0, 0xa, pD->func_0200918c(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
 }
 
-struct Unkov009_020d0c64A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov009_020d0bdcY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 // non-matching: size
 struct Q0bdc {
     u8 pad[0x1c96];
@@ -299,8 +283,8 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
-        if (((Q0bdc *) ((s32) (*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_00 +
-                        ((*(Unkov009_020d0bdcY *) &data_020bd32c).mUnk_04 << 2)))
+        if (((Q0bdc *) ((s32) (*(UnkS32x2 *) &data_020bd32c).mUnk_00 +
+                        ((*(UnkS32x2 *) &data_020bd32c).mUnk_04 << 2)))
                 ->a[v1 - 1] == 1) {
             mUnk_20.func_02016900(0, a1 + 0x10);
             return;
@@ -312,10 +296,10 @@ void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
 }
 
 void CDictionaryScene::func_ov009_020d0c64() {
-    struct Unkov009_020d0c64A *p;
+    struct UnkS32x2 *p;
 
     for (;;) {
-        p = (Unkov009_020d0c64A *) func_02017ca0((Unk02017ca0Z *) &mUnk_20);
+        p = (UnkS32x2 *) func_02017ca0((Unk02017ca0Z *) &mUnk_20);
         if (!p) {
             return;
         }

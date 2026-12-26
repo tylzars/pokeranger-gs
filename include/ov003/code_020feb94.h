@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0204b960.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -91,7 +92,6 @@ struct Unkov003_020f4954_3;
 struct Unk01ff8050B;
 struct Unk0200d080;
 struct Unk0207178c;
-struct Unk0207182c;
 struct Unk02072638;
 class CStaffrollContext;
 struct Unkov003_020ffa44;
@@ -111,21 +111,6 @@ struct Unk02072638 {
 struct Unk0207178c {
     /* 0 */ struct Vec3 mUnk_00;
     /* c */ struct Unk02072638 mUnk_0c;
-};
-
-struct Unk0207182c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
 };
 
 class CCommuCaptureCommandManage : public CCaptureCommandManage {
@@ -185,7 +170,7 @@ struct Unkov003_02100394 {
     /* 054 */ s32 mUnk_54;
     /* 058 */ struct Vec3 mUnk_58;
     /* 064 */ MtxFx44 mUnk_64;
-    /* 0a4 */ struct Unk0207182c mUnk_a4;
+    /* 0a4 */ struct UnkS32x12 mUnk_a4;
     /* 0d4 */ MtxFx43 mUnk_d4;
     /* 104 */ struct Unk0207178c *mUnk_104;
     /* 108 */ struct Vec3 mUnk_108;

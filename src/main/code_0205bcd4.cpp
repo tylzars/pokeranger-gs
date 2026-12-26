@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0205b768.h"
 #include "code_02074a94.h"
 #include "main/code_02000b98.h"
@@ -522,7 +523,7 @@ s32 Unk020bd32c::func_0205cf8c() {
     return v1;
 }
 
-void func_0205cfc8(s32 a0, s32 a1, const struct Unk020bd320D *a2) {
+void func_0205cfc8(s32 a0, s32 a1, const struct UnkS32x2 *a2) {
     func_0205bd10_inline()->mUnk_1e0c[a1] = *a2;
 }
 
@@ -807,7 +808,7 @@ s32 Unk020bd32c::func_0205d980() {
     return v1 != 0 ? v1->mUnk_22 : 0;
 }
 
-struct Unk020bd320C *Unk020bd32c::func_0205d9b8(s32 ba1) {
+struct UnkU8x2 *Unk020bd32c::func_0205d9b8(s32 ba1) {
     u32 a1 = (u32) ba1;
     if (a1 >= 0x1f4) {
         return 0;
@@ -1095,9 +1096,9 @@ s32 Unk020bd32c::func_0205e3f8() {
     return func_0205bd10_inline()->mUnk_30 >= 0x3e8;
 }
 
-void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct Unk0205e8b0Y *a2) {
+void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2) {
     struct Vec3 b36;
-    struct Unk0205e8b0Y b20;
+    struct UnkS32x4 b20;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1226,7 +1227,7 @@ void Unk020bd32c::func_0205e43c(struct Vec3 *a1, struct Unk0205e8b0Y *a2) {
 
 void Unk020bd32c::func_0205e8b0() {
     struct Vec3 b16;
-    struct Unk0205e8b0Y b0;
+    struct UnkS32x4 b0;
 
     RTC_GetTime((RTCTime *) &b16);
     RTC_GetDate((RTCDate *) &b0);

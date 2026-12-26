@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0202b3ec.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -42,11 +43,6 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 
-struct Unk0202b3ecZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk0202b3ecY {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -66,13 +62,13 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B *v2;
-    struct Unk020292c4C *v3;
+    struct UnkS32x2 *v3;
     s32 v4;
     struct Unk0202b684Y *v7;
     s32 v6;
     s32 v8;
     struct Unk0202b684Y *v5;
-    struct Unk0202b3ecZ sp8;
+    struct UnkS32x2 sp8;
     struct Unk0202b3ecY sp10;
 
     mUnk_ec = p1->mUnk_28;
@@ -85,7 +81,7 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     mUnk_98 = v1 / 2;
     mUnk_9a = mUnk_94;
     v2 = p1->mUnk_00;
-    v3 = (Unk020292c4C *) (p1->mUnk_04);
+    v3 = (UnkS32x2 *) (p1->mUnk_04);
     mUnk_80 = 8 << v2->mUnk_20;
     mUnk_84 = 8 << v2->mUnk_24;
     mUnk_a8.mUnk_00 = v2;
@@ -326,7 +322,7 @@ void CEnvEffectEncounter::func_v19() {
 
 void CEnvEffectEncounter::func_v20() {}
 
-void CEnvEffectEncounter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffectEncounter::func_v10(struct UnkS32x2 *a1, s32 a2) {
     struct Unk0202b684Y *row = mUnk_104;
 
     if (mUnk_f8 == 0) {
@@ -377,7 +373,7 @@ void CEnvEffectEncounter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     }
 }
 
-void CEnvEffectEncounter::func_v11(struct Unk0202bd34B *a1, s32 a2) {
+void CEnvEffectEncounter::func_v11(struct UnkS32x2 *a1, s32 a2) {
     mUnk_fc = a1->mUnk_00;
     mUnk_100 = a1->mUnk_04;
 }
@@ -894,7 +890,7 @@ void CEnvEffectLenzFlare::func_v14(s32 a1) {
     mUnk_40c = (u16) -a1;
 }
 
-s32 CEnvEffectLenzFlare::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectLenzFlare::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

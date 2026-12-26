@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0204b960.h"
 #include "main/code_0204d88c.h"
 
@@ -131,8 +132,8 @@ void func_0204c210(struct Unk0204c210 *a0, s32 a1) {
     }
 }
 
-struct Unk0204c220B *func_0204c220(struct Unk0204c220Z *a0, s32 a1) {
-    return (struct Unk0204c220B *) (a1 * 6 + (a0->mUnk_04 + 0xa6));
+struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1) {
+    return (struct UnkU16x3 *) (a1 * 6 + (a0->mUnk_04 + 0xa6));
 }
 
 void func_0204c234(CCommuFieldUpper *a0, s32 a1) {

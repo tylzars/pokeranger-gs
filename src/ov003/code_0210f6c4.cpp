@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210f6c4.h"
 #include "ov003/code_0210fc5c.h"
 #include "ov003/code_0210eac0.h"
@@ -90,7 +91,7 @@ void CSkyEnemyObjectManage::func_v6(s32 a1) {
 }
 
 struct Unkov003_0210f810Y {
-    /* 00 */ struct Unkov003_0210ef20X mUnk_00;
+    /* 00 */ struct UnkS32x3 mUnk_00;
 };
 
 static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct Unkov003_0210f810Y a1) {

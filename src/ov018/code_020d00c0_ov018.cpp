@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov018/code_020d00c0_ov018.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -72,7 +73,7 @@ CStylerCustomScene::CStylerCustomScene() {
 }
 
 void CStylerCustomScene::InitGraphics() {
-    struct Unk02009e34 b32;
+    struct UnkS32x8 b32;
     struct Unk02009e6c b4;
     s32 v1;
 
@@ -587,18 +588,11 @@ void CStylerCustomScene::func_ov018_020d190c(s32 a1, s32 a2) {
         0, 0x52, (void *) ((s32) self->mUnk_23bc->func_0200918c(0x10000e7, v4 + 0xb + self->mUnk_14)), 2, 5, 0xb, 0, 0);
 }
 
-struct Unkov018_020d1be0A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unkov018_020d1be0B {
-    struct Unkov018_020d1be0A mUnk_00[7];
+    struct UnkS32x4 mUnk_00[7];
 };
 
-static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a0, s32 x, s32 y) {
+static inline BOOL func_ov018_020d1be0_inline(const struct UnkS32x4 *a0, s32 x, s32 y) {
     if (x >= a0->mUnk_00 && x < a0->mUnk_00 + a0->mUnk_08 && y >= a0->mUnk_04 && y < a0->mUnk_04 + a0->mUnk_0c) {
         return TRUE;
     }
@@ -689,13 +683,10 @@ s32 CStylerCustomScene::func_ov018_020d1be0() {
     return 1;
 }
 
-struct R020d1e54 {
-    s32 x, y, w, h;
-};
 struct T020d1e54 {
-    R020d1e54 r[8][2];
+    Unk020f4380Box r[8][2];
 };
-static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
+static inline s32 hit020d1e54(Unk020f4380Box *r, s32 x, s32 y) {
     if (x >= r->x && x < r->x + r->w && y >= r->y && y < r->y + r->h) {
         return 1;
     }

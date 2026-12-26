@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -8,7 +9,6 @@
 #include "main/code_0202bfd0.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 struct Unk02030ad0B;
 struct Unk02033348B;
 struct Unk0203ad40B;
@@ -45,7 +45,7 @@ class CEnvEffectPokemonTeleport : public CEnvEffMassPrimBase {
 public:
     CEnvEffectPokemonTeleport();
     virtual ~CEnvEffectPokemonTeleport();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);

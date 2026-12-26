@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02012314.h"
@@ -8,8 +9,6 @@
 class IDrawableListener;
 
 struct Unk0200bbbcY;
-struct Unk0200c9e4;
-struct Unk020291bcB;
 struct Unk020411c4;
 struct Unk020417a4Z;
 struct Unk020418ac;
@@ -63,7 +62,7 @@ class CCaptureBG : public CDrawable {
 public:
     CCaptureBG() : mUnk_44(0), mUnk_48(0), mUnk_12c(0), mUnk_12e(0), mUnk_12f(0x1f), mUnk_130(0) {}
     virtual ~CCaptureBG() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     s32 func_020419e8(s32 a1, s32 a2);
     void func_02041adc();

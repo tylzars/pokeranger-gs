@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105590.h"
 #include "ov002/code_02105b6c.h"
@@ -85,7 +86,7 @@ void func_ov002_02105c3c(struct CFieldActorManage *a0) {
 
 void func_ov002_02105cac(struct CFieldActorManage *a0) {
     s32 v1;
-    struct Unk020a88c0 *v3;
+    struct UnkS32x4 *v3;
     s32 v4;
     s32 v5;
     s32 v2;

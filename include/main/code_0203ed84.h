@@ -1,36 +1,23 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 struct Unk0203f8f4Z;
 struct Unk0203fb18Y;
 struct Unk0203f0bc;
-struct Unk0203f0bcB;
-struct Unk0203f0bcC;
 struct Unk0203f3fcZ;
 struct Unk0203f478B;
 struct Unk0203f4a8;
-struct Unk0203f5b8X;
 struct Unk020400f8B;
-
-struct Unk0203f0bcC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk0203f0bc {
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unk0203f0bcC mUnk_0c[256];
+    /* 00c */ struct UnkS32x2 mUnk_0c[256];
     /* 80c */ u8 pad_80c[0x3fc];
     /* c08 */ s32 mUnk_c08;
-};
-
-struct Unk0203f0bcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk0203f3fcZ {
@@ -163,11 +150,6 @@ struct Unk0203f4a8 {
     /* a4 */ struct Unk0203f478B *mUnk_a4;
 };
 
-struct Unk0203f5b8X {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
 class CMapPlacementDataLayerBase {
 public:
     virtual s32 func_v0() = 0;
@@ -190,7 +172,7 @@ public:
     }
     virtual s32 func_v3(u8 *a1) = 0;
     virtual void func_v4();
-    s32 func_0203f5b8(u8 *a1, struct Unk0203f5b8X *a2, s32 a3);
+    s32 func_0203f5b8(u8 *a1, struct UnkU8x2 *a2, s32 a3);
 
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };
@@ -202,7 +184,7 @@ public:
         mUnk_04 = 0x7fffffff;
     }
     virtual ~CFieldTargetLine();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -220,7 +202,7 @@ struct Unk020b7c7c_8 {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk0200bb78 *mUnk_1c;
-    /* 20 */ struct Unk02041b64 *mUnk_20;
+    /* 20 */ struct UnkS32x2 *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 mUnk_2c[0xc];

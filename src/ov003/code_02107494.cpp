@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02107494.h"
@@ -50,7 +51,7 @@ void func_ov003_02107494(s32 a0, CSkyContext *a1) {
     s32 num = data->mUnk_14[0].mUnk_00;
 
     for (s32 i = 0; i < num; i++) {
-        struct Unkov003_02107494 *entry = &data->mUnk_14[0].mUnk_08[i];
+        struct Unk0200da64C *entry = &data->mUnk_14[0].mUnk_08[i];
         struct Unkov003_02107494T sp8;
         sp8.mUnk_04 = entry->mUnk_04;
         sp8.mUnk_06 = entry->mUnk_06;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02033ff8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -130,7 +131,7 @@ void CEnvEffectFilter::func_v23(s32 a1) {
     func_02033eb0(1, a1);
 }
 
-s32 CEnvEffectFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -171,12 +172,12 @@ void CEnvEffectSpot::func_0203435c(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_9a = v2 / 2;
 }
 
-void CEnvEffectSpot::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffectSpot::func_v10(struct UnkS32x2 *a1, s32 a2) {
     mUnk_88 = a1->mUnk_00 >> 0xc;
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEffectSpot::func_v11(struct Unk0202bd34B *a1, s32 a2) {
+void CEnvEffectSpot::func_v11(struct UnkS32x2 *a1, s32 a2) {
     s32 v1;
 
     v1 = ((s64) a1->mUnk_00 & -0x1000) / mUnk_90;
@@ -199,7 +200,7 @@ void CEnvEffectSpot::func_v7(struct Unk02033348B *a1) {
     struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1;
     struct Unk020292c4B *v2;
-    struct Unk020292c4C *v3;
+    struct UnkS32x2 *v3;
     struct Unk020293ecB sp4;
     s32 n;
 
@@ -207,11 +208,11 @@ void CEnvEffectSpot::func_v7(struct Unk02033348B *a1) {
     SetUnkF0_02034400(this, p1->mUnk_18);
     n = 8;
     v2 = p1->mUnk_00;
-    v3 = (struct Unk020292c4C *) p1->mUnk_04;
+    v3 = (struct UnkS32x2 *) p1->mUnk_04;
     mUnk_f8[1] = v2;
     mUnk_100[1] = v3;
     mUnk_f8[0] = (struct Unk020292c4B *) p1->mUnk_24;
-    mUnk_100[0] = (struct Unk020292c4C *) p1->mUnk_28;
+    mUnk_100[0] = (struct UnkS32x2 *) p1->mUnk_28;
     mUnk_80 = n << v2->mUnk_20;
     mUnk_84 = n << v2->mUnk_24;
     mUnk_ec = 0x1000;
@@ -283,7 +284,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
                 reg_G3_MTX_IDENTITY = 0;
                 reg_G3_MTX_MODE = 1;
                 mUnk_a8.mUnk_00 = (Unk020292c4B *) (mUnk_f8[v2]);
-                mUnk_a8.mUnk_04 = (Unk020292c4C *) (mUnk_100[v2]);
+                mUnk_a8.mUnk_04 = (UnkS32x2 *) (mUnk_100[v2]);
                 if (v2 == 0) {
                     mUnk_a8.mUnk_18 = 0x1f;
                     mUnk_a8.mUnk_1c = 0;
@@ -328,7 +329,7 @@ void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     v12->func_v0();
 }
 
-s32 CEnvEffectSpot::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectSpot::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

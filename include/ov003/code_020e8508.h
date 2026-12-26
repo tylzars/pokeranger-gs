@@ -1,10 +1,10 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_020e7934.h"
 #include "ov003/code_020d18d8.h"
 
-struct Unkov003_020de9c0;
 
 struct Unkov003_020e461c {
     ~Unkov003_020e461c() {
@@ -22,10 +22,10 @@ struct Unkov003_020e461c {
     s32 func_ov003_020e8a94(s32 a1);
     void func_ov003_020e8aa0();
     void func_ov003_020e8c3c(s32 a1);
-    s32 func_ov003_020e8eb8(Unkov003_020de9c0 *a1);
-    s32 func_ov003_020e8f80(s32 a1, Unkov003_020de9c0 *a2);
+    s32 func_ov003_020e8eb8(UnkS32x2 *a1);
+    s32 func_ov003_020e8f80(s32 a1, UnkS32x2 *a2);
     s32 func_ov003_020e90e8(s32 a1);
-    void func_ov003_020e9164(s32 a1, Unkov003_020de9c0 *a2);
+    void func_ov003_020e9164(s32 a1, UnkS32x2 *a2);
     s32 func_ov003_020e91c0(u32 a1);
 
     /* 00 */ s32 mUnk_00;

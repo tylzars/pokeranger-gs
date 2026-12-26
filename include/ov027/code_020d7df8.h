@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 class CRangerNetScene;
 class UnkStruct_ov027_020d801c;
 struct Unkov027_020d7df8;
-struct Unkov027_020d8940Y;
 
 struct Unkov027_020d7df8 {
     /* 0 */ u8 pad_00[0x4];
@@ -13,13 +13,8 @@ struct Unkov027_020d7df8 {
     /* 8 */ void *mUnk_08;
 };
 
-struct Unkov027_020d8940Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 extern s32 data_ov027_020eaa1c[];
-extern struct Unkov027_020d8940Y data_ov027_020eaa34[];
+extern struct UnkU16x2 data_ov027_020eaa34[];
 extern s32 data_ov027_020eacc4;
 
 struct Unkov027_020d7df8 *func_ov027_020d7df8(struct Unkov027_020d7df8 *a0);

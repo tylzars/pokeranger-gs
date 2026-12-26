@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020e8a64.h"
 
@@ -11,17 +12,9 @@ struct Unk02021700B;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020e914c;
 struct Unkov002_020f7764Z;
-struct Unkov002_020f9d40C;
 struct Unkov002_020f9ff8;
 struct Unkov002_020ffd3c;
 struct Unkov002_020ffd3cB;
-
-struct Unkov002_020f9d40C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unkov002_020e914c {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
@@ -36,7 +29,7 @@ struct Unkov002_020e914c {
     /* 800 */ s32 mUnk_800;
     /* 804 */ struct Unk01ff8050B **mUnk_804;
     /* 808 */ u8 pad_808[0xc];
-    /* 814 */ struct Unkov002_020f9d40C mUnk_814;
+    /* 814 */ struct UnkS32x4 mUnk_814;
     /* 824 */ u8 pad_824[0x3b];
     /* 85f */ s8 mUnk_85f;
     /* 860 */ u8 pad_860[0x4];
@@ -76,4 +69,4 @@ struct Unkov002_020ffd3cB {
 };
 
 void func_ov002_020e986c(s32 a0, Unk020bd31c *a1, s32 a2);
-void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, Unk020bd31c *a1, Unkov002_020e98a4 *a2, Unkov002_020e98a4 *a3);
+void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, Unk020bd31c *a1, UnkS32x4 *a2, UnkS32x4 *a3);

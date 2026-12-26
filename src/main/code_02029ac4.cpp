@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_02029ac4.h"
 #include "code_0206933c.h"
@@ -286,7 +287,7 @@ void func_0202a190(UnkStruct_02029a00 *a0, s32 a1) {
     func_0202a290(a0, v1);
 }
 
-void func_0202a1c0(UnkStruct_02029a00 *a0, struct Unk0200e61cZ *a1) {
+void func_0202a1c0(UnkStruct_02029a00 *a0, struct UnkS32x3 *a1) {
     func_0200e920((struct Unk0200e724Z *) &a0->mUnk_260, a1);
 }
 
@@ -364,7 +365,7 @@ void UnkStruct_02029a00::func_0202a2e0(s32 a1) {
         return;
     }
     v2->mUnk_00 = -1;
-    ::func_0202a1c0(this, (struct Unk0200e61cZ *) v2->mUnk_04);
+    ::func_0202a1c0(this, (struct UnkS32x3 *) v2->mUnk_04);
 }
 
 struct Unk01ff8050B **func_0202a30c(UnkStruct_02029a00 *a0) {
@@ -590,11 +591,6 @@ void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
     v9->func_v0();
 }
 
-struct Unk0202a830U {
-    /* 00 */ s16 mUnk_00[1];
-    /* 02 */ s16 mUnk_02[1];
-};
-
 extern const struct Unk0202a830V data_0209bcf0[12];
 
 void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2) {
@@ -610,10 +606,10 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
     v2 = 0;
     do {
         v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
-        v4 = (*(struct Unk0202a830U *) &FX_SinCosTable_).mUnk_02[v3];
+        v4 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_02[v3];
         v5 = v1 << 0xc;
         a2->mUnk_00[v2].mUnk_00 = ((s32) (((s64) v4 * v5 + 0x800) >> 12) >> 0xc) + 0x80;
-        v6 = (*(struct Unk0202a830U *) &FX_SinCosTable_).mUnk_00[v3];
+        v6 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_00[v3];
         v7 = v1 - 0x18 << 0xc;
         a2->mUnk_00[v2].mUnk_02 = ((s32) (((s64) v6 * v7 + 0x800) >> 12) >> 0xc) + 0x60;
         a2->mUnk_10 = a1->mUnk_0e;
@@ -666,7 +662,7 @@ void CEnvEffectFlyBoost::func_0202a97c(s32 a1) {
     v3->mUnk_0e = 0x7fff;
 }
 
-s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -724,18 +720,12 @@ struct Unk0202ab78Y {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0202ab78X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void CEnvEffectStorm::func_0202ab78(struct Unk0202ab18 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct Unk0202ab78Y sp3c;
-    struct Unk0202ab78X sp30;
+    struct UnkS32x3 sp30;
     u8 sp0[48];
 
     v1 = a1->mUnk_18;
@@ -763,7 +753,7 @@ struct Unk0202ac50B {
     /* 20 */ s32 mUnk_20;
     /* 24 */ u8 pad_24[0x8];
     /* 2c */ struct Unk020292c4B *mUnk_2c;
-    /* 30 */ struct Unk020292c4C *mUnk_30;
+    /* 30 */ struct UnkS32x2 *mUnk_30;
 };
 
 static inline s32 func_0202ac50_size(s32 count) {
@@ -774,7 +764,7 @@ void CEnvEffectStorm::func_v7(struct Unk02033348B *a1) {
     struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
     s32 v1;
     struct Unk020292c4B *v3;
-    struct Unk020292c4C *v4;
+    struct UnkS32x2 *v4;
     struct Unk0202ac50D *v6;
     s32 v7;
     s32 v8;
@@ -957,22 +947,8 @@ struct Unk0202b130Byte {
     u8 pad_01[3];
 };
 
-struct Unk0202b130Out {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3) {
-    struct Unk0202b130Out *o = (struct Unk0202b130Out *) a2;
+    struct Unk0203068c *o = (struct Unk0203068c *) a2;
     u8 v1 = ((struct Unk0202b130Byte *) data_0209bd80)[a1].mUnk_00;
     u8 v2 = ((struct Unk0202b130Byte *) data_0209bd81)[a1].mUnk_00;
     o->mUnk_00 = a1;
@@ -992,7 +968,7 @@ void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a
 
 void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2) {}
 
-s32 CEnvEffectStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

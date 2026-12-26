@@ -6,7 +6,6 @@ struct Unk01ff8050B;
 class CFieldPokemon;
 struct Unkov002_020e914c;
 struct Unkov002_020f99b4Z;
-struct Unkov002_020f9f3cB;
 struct Unkov002_020f9ff8;
 struct Unkov002_020fa0f4Z;
 
@@ -38,11 +37,6 @@ struct Unkov002_020f99b4Z {
     /* 85e */ u8 mUnk_85e;
     /* 85f */ u8 mUnk_85f;
     /* 860 */ s32 mUnk_860;
-};
-
-struct Unkov002_020f9f3cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov002_020fa0f4Z {

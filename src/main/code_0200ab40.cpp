@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -95,7 +96,7 @@ struct Unk0200ad34_2 {
 };
 
 s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct Unk0200b300B *a5, s32 a6, s32 a7, s32 a8) {
+                  struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -187,7 +188,7 @@ s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200a
 }
 
 s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct Unk0200b300B *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+                  struct UnkS32x2 *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -370,7 +371,7 @@ struct At0_ {
     u32 c : 14;
     u32 size : 2;
 };
-s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
+s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct UnkS32x2 *a5) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -387,7 +388,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, str
     v1 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        Unk0200b300B sp14 = *(Unk0200b300B *) a5;
+        UnkS32x2 sp14 = *(UnkS32x2 *) a5;
         v4 = mUnk_04;
         switch (v4) {
             case 1:
@@ -404,7 +405,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, str
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = func_0200ad34(mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3, (struct Unk0200b300B *) &sp14,
+        v1 = func_0200ad34(mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3, (struct UnkS32x2 *) &sp14,
                            mUnk_7c, mUnk_80, mUnk_84);
         mUnk_6b = 0;
         mUnk_6a = v1;

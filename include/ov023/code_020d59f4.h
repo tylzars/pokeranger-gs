@@ -11,7 +11,6 @@ struct Unkov023_020d63d4Y;
 struct Unk0201071c_2;
 struct Unkov023_020d3d70;
 struct Unkov023_020d5a44Y;
-struct Unkov023_020d5a7cY;
 struct Unkov023_020d5ed8;
 
 struct Unkov023_020d5ed8Wave {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0205f000.h"
 #include "code_02085794.h"
@@ -21,51 +22,38 @@ struct Unk0204b1b4 {
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unk020a5ff4B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
 struct Unk020a5ff4 {
-    /* 0 */ struct Unk020a5ff4B (*mUnk_00)[9];
+    /* 0 */ struct UnkS16x2 (*mUnk_00)[9];
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020a7250 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-extern struct Unk020a5ff4B data_020a5a9c[2][9];
-extern struct Unk020a5ff4B data_020a5ae4[4][9];
-extern struct Unk020a5ff4B data_020a5b74[4][9];
-extern struct Unk020a5ff4B data_020a5c04[4][9];
-extern struct Unk020a5ff4B data_020a5c94[4][9];
-extern struct Unk020a5ff4B data_020a5d24[5][9];
-extern struct Unk020a5ff4B data_020a5dd8[5][9];
-extern struct Unk020a5ff4B data_020a5e8c[5][9];
-extern struct Unk020a5ff4B data_020a5f40[5][9];
-extern struct Unk020a5ff4B data_020a60bc[6][9];
-extern struct Unk020a5ff4B data_020a6194[6][9];
-extern struct Unk020a5ff4B data_020a626c[6][9];
-extern struct Unk020a5ff4B data_020a6344[6][9];
-extern struct Unk020a5ff4B data_020a641c[6][9];
-extern struct Unk020a5ff4B data_020a64f4[7][9];
-extern struct Unk020a5ff4B data_020a65f0[7][9];
-extern struct Unk020a5ff4B data_020a66ec[7][9];
-extern struct Unk020a5ff4B data_020a67e8[8][9];
-extern struct Unk020a5ff4B data_020a6908[8][9];
-extern struct Unk020a5ff4B data_020a6a28[9][9];
-extern struct Unk020a5ff4B data_020a6b6c[9][9];
-extern struct Unk020a5ff4B data_020a6cb0[10][9];
-extern struct Unk020a5ff4B data_020a6e18[10][9];
-extern struct Unk020a5ff4B data_020a6f80[10][9];
-extern struct Unk020a5ff4B data_020a70e8[10][9];
+extern struct UnkS16x2 data_020a5a9c[2][9];
+extern struct UnkS16x2 data_020a5ae4[4][9];
+extern struct UnkS16x2 data_020a5b74[4][9];
+extern struct UnkS16x2 data_020a5c04[4][9];
+extern struct UnkS16x2 data_020a5c94[4][9];
+extern struct UnkS16x2 data_020a5d24[5][9];
+extern struct UnkS16x2 data_020a5dd8[5][9];
+extern struct UnkS16x2 data_020a5e8c[5][9];
+extern struct UnkS16x2 data_020a5f40[5][9];
+extern struct UnkS16x2 data_020a60bc[6][9];
+extern struct UnkS16x2 data_020a6194[6][9];
+extern struct UnkS16x2 data_020a626c[6][9];
+extern struct UnkS16x2 data_020a6344[6][9];
+extern struct UnkS16x2 data_020a641c[6][9];
+extern struct UnkS16x2 data_020a64f4[7][9];
+extern struct UnkS16x2 data_020a65f0[7][9];
+extern struct UnkS16x2 data_020a66ec[7][9];
+extern struct UnkS16x2 data_020a67e8[8][9];
+extern struct UnkS16x2 data_020a6908[8][9];
+extern struct UnkS16x2 data_020a6a28[9][9];
+extern struct UnkS16x2 data_020a6b6c[9][9];
+extern struct UnkS16x2 data_020a6cb0[10][9];
+extern struct UnkS16x2 data_020a6e18[10][9];
+extern struct UnkS16x2 data_020a6f80[10][9];
+extern struct UnkS16x2 data_020a70e8[10][9];
 extern struct Unk020a5ff4 data_020a5ff4[25];
-extern struct Unk020a7250 data_020a7250[];
+extern struct UnkS32x5 data_020a7250[];
 extern WMDataSet data_020ba820;
 extern u8 data_020bc000[];
 extern class UnkStruct_020bcf0c data_020bcf0c;

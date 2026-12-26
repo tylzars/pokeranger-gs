@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020d4fc0.h"
@@ -131,15 +132,10 @@ struct Unkov003_020d4d38 {
     /* 1530 */ u16 mUnk_1530;
 };
 
-struct Unkov003_020d4d38Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2) {
     CActor **v1;
     struct Unkov003_020d4d38B_2 *v2;
-    struct Unkov003_020d4d38Z sp0;
+    struct UnkS32x2 sp0;
 
     a0->mUnk_152c = 0;
     if (a1 == 2) {
@@ -192,7 +188,7 @@ void CCaptureParticle::func_v5() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 CCaptureParticle::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureParticle::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
 

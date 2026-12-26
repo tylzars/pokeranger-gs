@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020db7a4.h"
 #include "code_02076ecc.h"
 #include "code_02094ec4.h"
@@ -29,12 +30,12 @@
 #include "registers.h"
 #include "ov026/code_020d787c.h"
 
-const struct Unkov028_020dbef0C data_ov028_020dc970[2] = {
+const struct UnkS16x4 data_ov028_020dc970[2] = {
     {48, 56, 160, 32},
     {48, 88, 160, 40},
 };
 
-const struct Unkov028_020dbef0C data_ov028_020dc980[3] = {
+const struct UnkS16x4 data_ov028_020dc980[3] = {
     {48, 8, 160, 88},
     {48, 96, 160, 32},
     {48, 128, 160, 40},
@@ -190,7 +191,7 @@ void Unkov028_020db9d8::func_ov028_020dbb7c() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
 }
 
-static inline BOOL func_ov028_020dbc7c_inline(Unkov028_020dbef0C *a0, s16 a1, s16 a2) {
+static inline BOOL func_ov028_020dbc7c_inline(UnkS16x4 *a0, s16 a1, s16 a2) {
     if (a1 >= a0->mUnk_00 && a1 < (s16) (a0->mUnk_00 + a0->mUnk_04) && a2 >= a0->mUnk_02 &&
         a2 < (s16) (a0->mUnk_02 + a0->mUnk_06)) {
         return TRUE;
@@ -202,7 +203,7 @@ static inline s32 func_ov028_020dbc7c_inline2(Unkov028_020db9d8 *a0) {
     return a0->mUnk_28c;
 }
 
-static inline s32 func_ov028_020dbc7c_inline3(Unkov028_020dbef0C *a0) {
+static inline s32 func_ov028_020dbc7c_inline3(UnkS16x4 *a0) {
     return a0->mUnk_00;
 }
 
@@ -251,7 +252,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     if (v2 == 1) {
         v3->func_0202208c(0xe3);
         u16 *p = func_0200d52c((Unk0200d52c *) &mUnk_234.mUnk_20);
-        struct Unkov028_020dbef0C *r = mUnk_21c[mUnk_28c].mUnk_04;
+        struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
         p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
             for (s32 j = 0; j < mUnk_21c[mUnk_28c].mUnk_04->mUnk_04 >> 3; j++) {
@@ -309,7 +310,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     if (mUnk_00 & 4) {
         for (i = 0; i < 3; i++) {
             mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = (Unkov028_020dbef0C *) &data_ov028_020dc980[i];
+            mUnk_21c[i].mUnk_04 = (UnkS16x4 *) &data_ov028_020dc980[i];
         }
         func_0200b0dc(&mUnk_04[1].mUnk_38, 0x9fd);
         func_0200b0dc(&mUnk_04[1].mUnk_54, 0x9fe);
@@ -333,7 +334,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         mUnk_21c[0].mUnk_00 = 0;
         for (i = 1; i < 3; i++) {
             mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = (Unkov028_020dbef0C *) &data_ov028_020dc970[i - 1];
+            mUnk_21c[i].mUnk_04 = (UnkS16x4 *) &data_ov028_020dc970[i - 1];
         }
         mUnk_28c = 1;
     }

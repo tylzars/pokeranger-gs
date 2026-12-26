@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f80d0.h"
 #include "ov002/code_020f88ac.h"
 #include "code_02094ec4.h"
@@ -10,8 +11,8 @@
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020d6408_types.h"
 
-s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0Y *a1, s32 a2, s32 a3,
-                        struct Unkov002_020f80d0X *a4, struct Unk0200327cD *a5, s32 *a6) {
+s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct UnkS32x4 *a1, s32 a2, s32 a3,
+                        struct UnkS32x2 *a4, struct UnkS32x4 *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
     s32 v2;
     s32 v3;
@@ -28,8 +29,8 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
     s32 (***v15)(...);
     s32 (***v16)(...);
     s32 v18;
-    struct Unk0200327cC b16;
-    struct Unk0200327cC b8;
+    struct UnkS32x2 b16;
+    struct UnkS32x2 b8;
     struct Vec3 b24;
 
     v2 = a2;
@@ -45,10 +46,10 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
                     if (a4 || a6) {
-                        v6 = func_0200327c(v5, (struct Unk0200327cB *) &v1->mUnk_08, (struct Unk0200327cC *) &b16,
-                                           (struct Unk0200327cD *) a5);
+                        v6 = func_0200327c(v5, (struct UnkS32x4 *) &v1->mUnk_08, (struct UnkS32x2 *) &b16,
+                                           (struct UnkS32x4 *) a5);
                     } else {
-                        v6 = func_0200327c(v5, (struct Unk0200327cB *) &v1->mUnk_08, 0, (struct Unk0200327cD *) a5);
+                        v6 = func_0200327c(v5, (struct UnkS32x4 *) &v1->mUnk_08, 0, (struct UnkS32x4 *) a5);
                     }
                     if (v6 != 0) {
                         if (a4) {
@@ -122,16 +123,16 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
     return 0;
 }
 
-static inline s32 func_ov002_020f83c4_len(struct Unk0200327cC v) {
+static inline s32 func_ov002_020f83c4_len(struct UnkS32x2 v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
-s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a2, struct Unkov002_020f83c4C *a3) {
+s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct UnkS32x2 *a1, s32 a2, struct UnkS32x2 *a3) {
     s32 hit = 0;
     if (a3) {
-        struct Unk0200327cC pt;
-        struct Unk0200327cC acc;
-        struct Unk0200327cC n;
+        struct UnkS32x2 pt;
+        struct UnkS32x2 acc;
+        struct UnkS32x2 n;
         struct Vec3 b32;
         b32.x = a1->mUnk_00;
         b32.y = a1->mUnk_04;
@@ -141,9 +142,9 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a
         for (struct Unkov002_020f83c4D *v4 = *((struct Unkov002_020f83c4D **) this); v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, (struct Unk0200327cB *) &v4->mUnk_08,
-                                                          (struct Unk0200327cC *) &pt, (struct Unk0200327cD *) &n)
-                                          : func_02003670(&b32, &v4->mUnk_08, &pt, (struct Unk0200327cD *) &n);
+                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, (struct UnkS32x4 *) &v4->mUnk_08,
+                                                          (struct UnkS32x2 *) &pt, (struct UnkS32x4 *) &n)
+                                          : func_02003670(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
                 if (v9 != 0) {
                     hit = 1;
                     acc.mUnk_00 = acc.mUnk_00 + n.mUnk_00;
@@ -191,7 +192,7 @@ struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
     struct Unkov002_020f8580B *v7;
 
     v6 = (struct Unkov002_020f8694W *) a0;
-    v6->mUnk_10 = OFFSET_PTR(struct Unkov002_020f8694Z, v6->mUnk_10, a0);
+    v6->mUnk_10 = OFFSET_PTR(struct UnkU16x2, v6->mUnk_10, a0);
     v1 = a0 + a1;
     v6->mUnk_18 = OFFSET_PTR(struct Unkov002_020f8694Y, v6->mUnk_18, a0);
     struct Unkov002_020f8694X *x = OFFSET_PTR(struct Unkov002_020f8694X, v6->mUnk_1c, a0);
@@ -238,11 +239,11 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
         a0->mUnk_18 = a1->mUnk_1c->mUnk_08;
         if (a1->mUnk_14 != 0) {
             a0->mUnk_0c =
-                (struct Unkov002_020f8694V *) func_02094f20(a1->mUnk_14, 0x10, 0, (s32(*)(...)) func_ov002_020f8850, 0);
+                (struct UnkS32x4 *) func_02094f20(a1->mUnk_14, 0x10, 0, (s32(*)(...)) func_ov002_020f8850, 0);
             for (i = 0; i < a1->mUnk_14; i++) {
-                struct Unkov002_020f8694Z *pts = a1->mUnk_10;
-                struct Unkov002_020f8694Z *q0 = &pts[a1->mUnk_18[i].mUnk_00];
-                struct Unkov002_020f8694Z *q1 = &pts[a1->mUnk_18[i].mUnk_02];
+                struct UnkU16x2 *pts = a1->mUnk_10;
+                struct UnkU16x2 *q0 = &pts[a1->mUnk_18[i].mUnk_00];
+                struct UnkU16x2 *q1 = &pts[a1->mUnk_18[i].mUnk_02];
                 s32 dx = q1->mUnk_00 - q0->mUnk_00;
                 s32 dy = q1->mUnk_02 - q0->mUnk_02;
                 s32 idx = FX_Atan2Idx(dy, dx) >> 4;
@@ -250,7 +251,7 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
                 s32 c = -FX_SinCosTable_[idx * 2 + 1];
                 s32 dot = q0->mUnk_00 * sn + q0->mUnk_02 * c;
                 s32 len = FX_Sqrt(dx * dx + dy * dy << 0xc);
-                struct Unkov002_020f8694V *e = &a0->mUnk_0c[i];
+                struct UnkS32x4 *e = &a0->mUnk_0c[i];
                 e->mUnk_00 = sn;
                 e->mUnk_04 = c;
                 e->mUnk_08 = dot;

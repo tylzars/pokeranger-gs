@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_02047974.h"
@@ -130,7 +131,7 @@ struct Unkov003_02100394_2 {
     /* 054 */ s32 mUnk_54;
     /* 058 */ struct Unkov003_02100394B mUnk_58;
     /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct Unk0207182c mUnk_a4;
+    /* 0a4 */ struct UnkS32x12 mUnk_a4;
     /* 0d4 */ u8 mUnk_d4[0x30];
     /* 104 */ Unk0207178c *mUnk_104;
     /* 108 */ u8 mUnk_108[0xc];

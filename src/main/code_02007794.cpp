@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02007794.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -185,7 +186,7 @@ void func_02007b08(struct Unk02007b08 *a0, struct Unk0200696cB *a1, s32 a2, s32 
     a0->mUnk_7c = 0;
 }
 
-void func_02007b9c(struct Unk02007b08 *a0, struct CG2DCell *a1, struct Unk02007b08D *a2) {
+void func_02007b9c(struct Unk02007b08 *a0, struct CG2DCell *a1, struct UnkS32x2 *a2) {
     a0->mUnk_1c = a1;
     a0->mUnk_20 = a2;
 }
@@ -224,7 +225,7 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk02007b08D *v6;
+    struct UnkS32x2 *v6;
     u32 v7;
     s32(*v8)[4];
     u8 *v9;
@@ -464,7 +465,7 @@ s32 func_0200827c(struct Unk02007b08 *a0) {
 
 extern const u8 data_02096b60[];
 
-static inline void func_020082a8_inline(struct Unk02007b08D *pos, s32 i, s32 x, s32 y) {
+static inline void func_020082a8_inline(struct UnkS32x2 *pos, s32 i, s32 x, s32 y) {
     pos[i].mUnk_00 = x;
     pos[i].mUnk_04 = y;
 }

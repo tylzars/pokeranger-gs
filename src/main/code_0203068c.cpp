@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203068c.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
@@ -509,7 +510,7 @@ s32 func_02031148(struct Unk02030fe4 *a0) {
     return v1;
 }
 
-void func_02031234(struct Unk02031234 *a0, struct Unk02031234B *a1, struct Unk02031234B *a2, s32 a3, s32 a4) {
+void func_02031234(struct UnkS32x11 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;

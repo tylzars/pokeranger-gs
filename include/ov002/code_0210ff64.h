@@ -16,13 +16,6 @@ public:
     /* 7f4 */ s32 mUnk_7f4;
 };
 
-struct UnkStruct_021100d8B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 class CCommuPlayerManage : public CActorManage {
 public:
     virtual ~CCommuPlayerManage() {}

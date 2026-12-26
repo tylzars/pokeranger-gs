@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210f230.h"
 #include "ov003/code_0210eac0.h"
 #include "ov003/code_0210f6c4.h"
@@ -54,7 +55,7 @@ static inline BOOL func_ov003_0210f248_flag(Unkov003_0210f248V *a0) {
     return (a0->mUnk_e48 & 0x2000) != 0;
 }
 
-static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct Unkov003_0210ef20X a1) {
+static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
     a0->mUnk_1e4 = a1.mUnk_00;
     a0->mUnk_1e8 = a1.mUnk_04;
     a0->mUnk_1ec = a1.mUnk_08;
@@ -63,7 +64,7 @@ static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct Unkov003
 void CSkyEnvEffect::func_ov003_0210f248() {
     s32 v14;
     struct Unkov003_0210f248V *v1 = *(Unkov003_0210f248V **) &data_ov003_02123148;
-    struct Unkov003_0210ef20X pos __attribute__((aligned(4))) = *(Unkov003_0210ef20X *) &mUnk_1e4;
+    struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mUnk_1e4;
     u16 angle = v1->mUnk_e54->mUnk_34;
 
     if (angle != 0) {
@@ -180,7 +181,7 @@ void func_ov003_0210f5f0(Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     a0->mUnk_18 = a5;
 }
 
-s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

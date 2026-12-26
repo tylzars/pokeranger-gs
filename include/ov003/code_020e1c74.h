@@ -24,13 +24,6 @@ struct Unkov003_020e1c74 {
     /* a */ u8 pad_0a[0x2];
 };
 
-struct Unkov003_020e1c74B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unkov003_020e23b8Y {
     /* 0000 */ s32 pad_00[86];
     /* 0158 */ u8 mUnk_158;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_020646d4.h"
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020f6224_types.h"
@@ -14,11 +15,6 @@ class CFieldActor;
 struct CFieldActorManage;
 class CFieldUpper;
 struct UnkStruct_020d3894;
-
-struct Unkov002_02128bfc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 class CFieldAuthoringEventState : public CFieldState {
 public:
@@ -52,7 +48,7 @@ public:
     /* 3a0 */ s32 mUnk_3a0;
 };
 
-extern struct Unkov002_02128bfc data_ov002_02128bfc;
+extern struct UnkS32x2 data_ov002_02128bfc;
 extern class CFieldUpper data_ov002_02129980;
 
 void func_ov002_020ebef0(CFieldActor *a, s8 *b);

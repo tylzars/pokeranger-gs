@@ -1,22 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov002_02102c8cU;
-struct Unkov002_02102c8cV;
 struct Unkov002_02102c8cW;
 struct Unkov002_02102c8cX;
 struct Unkov002_02102c8cY;
-
-struct Unkov002_02102c8cU {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_02102c8cV {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov002_02102c8cW {
     /* 0000 */ s32 pad_00[1917];
@@ -51,7 +40,7 @@ struct Unkov002_02102c8cY {
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
-    virtual struct Unkov002_02102c8cU *func_v11();
+    virtual struct UnkS32x2 *func_v11();
 
     /* 004 */ s32 pad_04[508];
     /* 7f4 */ s32 mUnk_7f4;
@@ -59,4 +48,4 @@ struct Unkov002_02102c8cY {
 };
 
 void func_ov002_02102c8c(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2,
-                         struct Unkov002_02102c8cV *a3, s32 a4);
+                         struct UnkS32x2 *a3, s32 a4);

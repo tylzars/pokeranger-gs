@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 class CCapturePlayer;
 
@@ -19,13 +20,6 @@ struct Unkov003_020e2908Y {
     /* 7 */ u8 mUnk_07;
 };
 
-struct Unkov003_020e27c0B {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u8 mUnk_04;
-    /* 005 */ u8 mUnk_05;
-};
-
 struct Unkov003_020e2accY {
     /* 000 */ struct Unkov003_020e2accZ *mUnk_00;
     /* 004 */ u8 pad_04[0x155];
@@ -37,7 +31,7 @@ struct Unkov003_020e2accZ {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-s32 func_ov003_020e2908(void *a0, struct Unkov003_020e27c0B *a1);
+s32 func_ov003_020e2908(void *a0, struct Unkov003_020eb170B *a1);
 s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2);
 s32 func_ov003_020e2acc(struct Unkov003_020e2accY *a0);
 s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3);

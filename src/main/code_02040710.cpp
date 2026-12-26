@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02040710.h"
 #include "main/code_0204058c.h"
 #include "main/code_02040e90.h"
@@ -70,7 +71,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_02040834(s32 a1) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk020031ac *a1, struct Unk02040d48C *a2) {
+s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk020031ac *a1, struct UnkS16x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -86,7 +87,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk020031ac *a1, s
     return 0;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct Unk02040d48C *a1) {
+s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct UnkS16x2 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -102,7 +103,7 @@ s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct Unk02040d48C *a1) 
 }
 
 s32 CMapPlacementDataLayerWallAttribute::func_02040910(struct Unk020031ac *a1) {
-    struct Unk02040d48C b0;
+    struct UnkS16x2 b0;
 
     if (func_02040860(a1, &b0) == 0) {
         return -1;
@@ -140,8 +141,8 @@ s32 func_0204099c(s32 a0) {
 
 s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, Unk020031ac a1, s32 a2, s32 a3) {
     Unk020031ac sp10;
-    Unk02040d48C spc;
-    Unk02040d48C sp8;
+    UnkS16x2 spc;
+    UnkS16x2 sp8;
 
     sp10.mUnk_00 = a1.mUnk_00 - a2;
     sp10.mUnk_04 = a1.mUnk_04 - a2;

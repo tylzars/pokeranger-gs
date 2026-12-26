@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 class CActorManage;
@@ -12,13 +13,8 @@ struct Unkov002_020eb058Z;
 class CFieldPartyManage;
 struct UnkStruct_020eb058;
 
-struct Unkov002_020eab28Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 extern const s32 data_ov002_0211fa88[];
-extern const struct Unkov002_020eab28Z data_ov002_0211faa4[7];
+extern const struct UnkS32x2 data_ov002_0211faa4[7];
 
 s32 func_ov002_020ea8c0(CActorManage *a0, s32 a1, s32 a2);
 void func_ov002_020eb058(CFieldPartyManage *a0, s32 a1, s32 a2);

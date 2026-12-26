@@ -1,9 +1,9 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk02055e5c;
-struct Unk02055e5cB;
 struct Unk020555d0;
 struct Unk020555d0D;
 struct Unk01ff8050B;
@@ -102,4 +102,4 @@ struct Unkov003_020f8084B {
 };
 
 s32 func_02055e38(struct Unkov003_020f8084B *a0);
-void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1);
+void func_02055e5c(struct Unk02055e5c *a0, struct UnkS32x4 *a1);

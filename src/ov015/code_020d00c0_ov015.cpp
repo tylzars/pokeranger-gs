@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov015/code_020d00c0_ov015.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -47,7 +48,7 @@ CQuestScene::CQuestScene() {
 CQuestScene::~CQuestScene() {}
 
 void CQuestScene::InitGraphics() {
-    struct Unk02009e34 b32;
+    struct UnkS32x8 b32;
     struct Unk02009e6c b4;
 
     data_020aa2d4->func_02002960(0, "QuestScene.cpp", 0x46, __FUNCTION__);
@@ -393,11 +394,11 @@ void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {
 }
 
 void CQuestScene::func_ov015_020d1144() {
-    struct Unk02017ca0 *v1;
+    struct UnkS32x2 *v1;
     s32 v2;
 
     while (TRUE) {
-        v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_18);
+        v1 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_18);
         if (v1) {
             func_ov015_020d102c(v1->mUnk_00, v1->mUnk_04);
             v1->mUnk_00 = -1;
@@ -603,14 +604,14 @@ void CQuestScene::func_ov015_020d1800() {
     s32 v7;
     s32 v8;
     UnkStruct_020aa770 *v1;
-    struct Unk020a88c0 *v2;
+    struct UnkS32x4 *v2;
     s32 v3;
 
     if (mUnk_2490 == 0) {
         return;
     }
     v1 = &data_020aa770;
-    v2 = (struct Unk020a88c0 *) func_0205f3e4(mUnk_249c);
+    v2 = (struct UnkS32x4 *) func_0205f3e4(mUnk_249c);
     v3 = data_020bd32c.func_0205c3ec(mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_02105590.h"
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
@@ -175,13 +176,6 @@ void func_ov002_02106158(Unk020108b8 *a0, s32 a1, s32 a2, s16 a3, s16 a4) {
     a0->mUnk_804 = 0;
 }
 
-struct Unkov002_02106254U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 u8 data_ov002_02124798[23] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data on
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
@@ -212,11 +206,11 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
-            struct Unk0200d140C v1;
-            struct Unkov002_02106254U v3;
-            struct Unkov002_02106254U v2;
+            struct UnkS32x2 v1;
+            struct UnkS32x4 v3;
+            struct UnkS32x4 v2;
 
-            func_0200d140((struct Unk0200d140 *) &a1->mUnk_b0, (struct Unk0200d140B *) func_v11(), &v1);
+            func_0200d140((struct UnkS32x2 *) &a1->mUnk_b0, (struct UnkS32x2 *) func_v11(), &v1);
             v3.mUnk_00 = v1.mUnk_00 + (mUnk_7fc << 0xc);
             v3.mUnk_04 = v1.mUnk_04 + (mUnk_7fe << 0xc);
             v3.mUnk_08 = mUnk_800 << 0xc;
@@ -225,7 +219,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v2.mUnk_04 = 0x18000;
             v2.mUnk_08 = 0xe0000;
             v2.mUnk_0c = 0x98000;
-            if (func_02003880((struct Unk0200327cD *) &v3, (struct Unk02003880Y *) &v2) != 0) {
+            if (func_02003880((struct UnkS32x4 *) &v3, (struct UnkS32x4 *) &v2) != 0) {
                 func_ov002_021063d8(a1);
             }
         }
@@ -621,7 +615,7 @@ void CFieldUpperNormal::func_v3() {
     func_v14();
 }
 
-struct Unkov002_021247b4 data_ov002_021247b4 = {0x42, 0xad};
+struct UnkS32x2 data_ov002_021247b4 = {0x42, 0xad};
 s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
 s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
 
@@ -634,24 +628,24 @@ void CFieldUpperNormal::func_v14() {
     GX_SetBankForSubOBJ(0x100);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
-    func_02009e34((struct Unk02009e34 *) (sp1c));
-    func_02009e64((struct Unk02009e34 *) (sp1c), 4);
+    func_02009e34((struct UnkS32x8 *) (sp1c));
+    func_02009e64((struct UnkS32x8 *) (sp1c), 4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0xc;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
-    func_02009e64((struct Unk02009e34 *) (sp1c), 5);
+    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
+    func_02009e64((struct UnkS32x8 *) (sp1c), 5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0xd;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
-    func_02009e64((struct Unk02009e34 *) (sp1c), 6);
+    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
+    func_02009e64((struct UnkS32x8 *) (sp1c), 6);
     sp0.mUnk_00 = 0;
     sp0.mUnk_08 = 0;
     sp0.mUnk_04 = 2;
@@ -662,8 +656,8 @@ void CFieldUpperNormal::func_v14() {
     sp0.mUnk_08 = 0xe;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
-    func_02009e64((struct Unk02009e34 *) (sp1c), 7);
+    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
+    func_02009e64((struct UnkS32x8 *) (sp1c), 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -671,7 +665,7 @@ void CFieldUpperNormal::func_v14() {
     sp0.mUnk_08 = 0xf;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
+    func_02009e6c((struct UnkS32x8 *) (sp1c), &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -1215,7 +1209,7 @@ CFieldUpperSingle::~CFieldUpperSingle() {}
 void CFieldUpperSingle::func_v2() {}
 
 void CFieldUpperSingle::func_v3() {
-    struct Unk02009e34 b28;
+    struct UnkS32x8 b28;
     struct Unk02009e6c b0;
 
     func_02009e34(&b28);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 struct UnkStruct_0200ab40;
 #include "types.h"
 #include "main/code_020023ac.h"
@@ -12,7 +13,6 @@ struct Unk0200ad34_2;
 struct Unk01ff8050B;
 struct Unk0200ad34B;
 struct CG2DCell;
-struct Unk0200b300B;
 struct Unk0200b300D;
 struct Unk0200b4c0Y;
 struct Unk02016704;
@@ -23,8 +23,8 @@ struct Unk0200b91c;
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
-    s32 func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);
-    s32 func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6);
+    s32 func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct UnkS32x2 *a5);
+    s32 func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct UnkS32x2 *a5, s32 a6);
     void func_0200b908();
 
     /* 00 */ struct UnkStruct_0200ab40 *mUnk_00;
@@ -154,9 +154,9 @@ void func_0200ac0c(s32 a0);
 s32 func_0200ac1c(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200aca8(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200ad34(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct Unk0200b300B *a5, s32 a6, s32 a7, s32 a8);
+                  struct UnkS32x2 *a5, s32 a6, s32 a7, s32 a8);
 s32 func_0200af00(struct UnkStruct_0200ab40 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4,
-                  struct Unk0200b300B *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
+                  struct UnkS32x2 *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
 s32 func_0200b0dc(void *a0, s32 a1);
 s32 func_0200b110(s32 a0, s32 a1, struct Unk0200ad34_2 *a2, s32 a3);
 struct CG2DCell *func_0200b248(struct CG2DCell *a0);

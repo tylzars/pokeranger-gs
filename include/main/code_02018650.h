@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200ab40.h"
@@ -8,7 +9,6 @@
 class CBGText;
 struct Unk02018650X;
 struct Unk02018650Y;
-struct Unk02018a3c;
 struct Unk020188bc;
 struct Unk02018cb0X;
 struct Unk02018cb0Y;
@@ -36,13 +36,6 @@ struct Unk02018650X {
     /* 274 */ s32 mUnk_274;
     /* 278 */ s32 pad_278[1];
     /* 27c */ struct Unk02018650Y mUnk_27c[2];
-};
-
-struct Unk02018a3c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk02018cb0Y {
@@ -86,5 +79,5 @@ struct Unk02018fc4 {
 
 struct UnkStruct_0200ab40 *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_020188bc(struct Unk020188bc *a0);
-void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
-CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
+void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);
+CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4);

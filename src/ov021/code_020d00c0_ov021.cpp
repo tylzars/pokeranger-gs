@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov021/code_020d00c0_ov021.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -52,7 +53,7 @@ CNameEntryUsScene::CNameEntryUsScene() {
 CNameEntryUsScene::~CNameEntryUsScene() {}
 
 void CNameEntryUsScene::InitGraphics() {
-    struct Unk02009e34 b32;
+    struct UnkS32x8 b32;
     struct Unk02009e6c b4;
 
     data_020aa2d4->func_02002960(0, "NameEntryUsScene.cpp", 0x3d, __FUNCTION__);
@@ -728,11 +729,6 @@ void CNameEntryUsScene::func_ov021_020d1b78() {
     mUnk_14.func_02016c84(0, 0x49, 0x16);
 }
 
-struct Unkov021_020d1d98C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CNameEntryUsScene::func_ov021_020d1d98(s32 a1, s32 a2, s32 a3) {
     UnkStruct_02016094 *v1;
     s32 v2;
@@ -854,7 +850,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov021_020d1d98C *v7;
+    struct UnkS32x2 *v7;
     s32 v8;
     u8 sp14[52];
 
@@ -886,9 +882,9 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         mUnk_26d0 = 0xf;
         mUnk_14.func_02016900(0, 2);
         mUnk_14.func_02016900(0, 4);
-        v7 = ((struct Unkov021_020d1d98C *) &data_020bd32c);
+        v7 = ((struct UnkS32x2 *) &data_020bd32c);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
-        v8 = (((struct Unkov021_020d1d98C *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
+        v8 = (((struct UnkS32x2 *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4,
                    (s32) v3->func_0200918c(0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, (void *) sp14, 0x60, 0, 0xb, 1, 0);

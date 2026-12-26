@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020d1b80_ov002.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -583,7 +584,7 @@ s32 CFieldScene::func_v2() {
     for (i = 0; i < (u32) q->mUnk_0c; i++) {
         e = q->func_02012dd0(i);
         if (e) {
-            func_0205cfc8(d, i, (const struct Unk020bd320D *) e->func_v11());
+            func_0205cfc8(d, i, (const struct UnkS32x2 *) e->func_v11());
         }
     }
     if (r == 3) {

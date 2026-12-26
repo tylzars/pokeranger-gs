@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02000b98.h"
 #include "types.h"
 #include "main/code_02000b98.h"
@@ -57,7 +58,6 @@ struct Unk020270cc {
 };
 
 struct Unk020292c4B;
-struct Unk020292c4C;
 struct Unk02030ad0;
 struct Unk020305c4;
 struct Unk0202cd98C;
@@ -66,7 +66,7 @@ struct Unk02032f8cB;
 // Unk020270cc as a particle effect reads it.
 struct Unk0202bfd0B {
     /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
+    /* 04 */ struct UnkS32x2 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk02030ad0 *mUnk_10;

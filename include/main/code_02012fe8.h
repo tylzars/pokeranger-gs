@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
 #include "code_0206a700.h"
@@ -7,23 +8,15 @@
 
 struct Unk0200beb4;
 struct Unk020031ac;
-struct Unk02013018V;
 struct Unk02013018W;
 struct Unk02013018X;
 struct Unk02013018Y;
-struct Unk02013018Z;
 struct Unk02013568X;
 struct Unk02013568Y;
 struct Unk02013568Z;
 struct Unk0201366c;
 struct Unk020136c4;
 struct Unk020136c4B;
-
-struct Unk02013018V {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unk02013018W {
     /* 0 */ s32 pad_00[1];
@@ -40,13 +33,7 @@ struct Unk02013018X {
 struct Unk02013018Y {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unk02013018Z *mUnk_04;
-};
-
-struct Unk02013018Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ struct UnkU16x3 *mUnk_04;
 };
 
 struct Unk02013568X {
@@ -76,7 +63,7 @@ struct Unk0201366c {
 #include "fx_sincos.h"
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2);
-s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct Unk02013018V *a3,
+s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct UnkS32x3 *a3,
                   s32 a4, s32 *a5);
 void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3);
 struct Unk0201366c *func_0201366c(struct Unk0201366c *a0, u16 *a1);

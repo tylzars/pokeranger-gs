@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e4224.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
@@ -23,8 +24,8 @@
 
 CFieldTeleportState data_ov002_021290c4;
 
-struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
-    struct Unkov002_020e4224Z *v1 = 0;
+struct UnkS16x3 *func_ov002_020e4224(s32 a0) {
+    struct UnkS16x3 *v1 = 0;
 
     if (((struct Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00 >= 0x2a &&
         a0 == 0x21) {
@@ -42,13 +43,13 @@ struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
 
 CFieldTeleportState::CFieldTeleportState() {}
 
-struct Unkov002_020e4224Z data_ov002_02121444[10] = {
+struct UnkS16x3 data_ov002_02121444[10] = {
     {5, 0x19, 0},    {0xb, 0x45, 1},  {0xf, 0x64, 2},   {0x11, 0x73, 1},  {0x17, 0xb2, 1},
     {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0}, {0x21, 0x156, 1}, {0x21, 0x152, 0}};
 
 void CFieldTeleportState::func_v0(CFieldContext *a1) {
     CFieldPokemon *v1;
-    struct Unkov002_020e4224Z *v2;
+    struct UnkS16x3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -96,7 +97,7 @@ void CFieldTeleportState::func_v4(CFieldContext *a1) {
         data_020bd32c.func_0205ca38(mUnk_58->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_58);
-        func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
+        func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct UnkS32x3 *) v3);
     }
     mUnk_58 = 0;
     func_02012ae0((CActorManage *) &data_ov002_02126138);

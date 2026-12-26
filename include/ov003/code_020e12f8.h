@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 
 class CCapturePlayer;
 
-struct Unk02003a90_2;
 
 struct Unkov003_020e16d0V : public Unk020031ac {
     Unkov003_020e16d0V(const Unkov003_020e16d0V &a) : Unk020031ac(a), mUnk_08(a.mUnk_08) {}
@@ -25,5 +25,5 @@ struct Unkov003_020e16d0W {
 
 void func_ov003_020e12f8(CCapturePlayer *a0);
 s32 func_ov003_020e13e4(CCapturePlayer *a0);
-s32 func_ov003_020e1a78(CCapturePlayer *a0, struct Unk02003a90_2 *a1);
+s32 func_ov003_020e1a78(CCapturePlayer *a0, struct UnkS32x3 *a1);
 s32 func_ov003_020e1b34(CCapturePlayer *a0);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov000/code_020d0bcc.h"
 #include "ov000/code_020d1a70.h"
 
@@ -14,7 +15,7 @@ s32 func_ov000_020d0bcc(u32 a0) {
     return 0;
 }
 
-void func_ov000_020d0c08(struct Unkov000_020d0c08 *a0) {
+void func_ov000_020d0c08(struct UnkU32x2 *a0) {
     u32 *v2;
     s32 v3;
     u32 *v5;
@@ -61,7 +62,7 @@ static inline u32 func_ov000_020d0d08_inline(u32 a0, u32 a1) {
 s32 func_ov000_020d0d08(u32 a0, s32 a1, u32 a2) {
     u32 v1;
     u32 v2;
-    struct Unkov000_020d0d08Z b0;
+    struct UnkS32x4 b0;
 
     v1 = a0 - ((u32) DSProt_BSS + 0x1600);
     v2 = a2;

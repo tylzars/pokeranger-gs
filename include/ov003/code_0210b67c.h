@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0204f000.h"
@@ -13,13 +14,10 @@
 #include "main/code_02029ac4.h"
 
 class IDrawableListener;
-struct Unkov003_0210bd90Y;
 struct Unk01ff8050B;
 class CSkyDirectionActor;
 struct Unkov003_0210baec;
 
-struct Unkov003_0210d198Y;
-struct Unkov003_0210d288B;
 class CSkyDirectionActor : public CActor {
 public:
     CSkyDirectionActor();
@@ -64,7 +62,7 @@ public:
             MI_CpuFill8(&mUnk_10, 0, 0x180);
         }
         virtual ~CDrawBlur() {}
-        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mUnk_0c;
@@ -90,9 +88,9 @@ public:
     virtual void func_v3();
     void func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3);
     s32 func_ov003_0210d054();
-    void func_ov003_0210d198(struct Unkov003_0210d198Y *a1, s32 a2);
+    void func_ov003_0210d198(struct UnkS32x3 *a1, s32 a2);
     void func_ov003_0210d1f0();
-    void func_ov003_0210d288(struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
+    void func_ov003_0210d288(struct UnkS32x2 *a1, s32 a2, s32 a3);
     void func_ov003_0210d338();
     void func_ov003_0210d69c();
     void func_ov003_0210c32c();
@@ -173,7 +171,7 @@ struct Unkov003_0210baec {
     void func_ov003_0210bc88();
     void func_ov003_0210bc98(s32 a1);
     void func_ov003_0210bcb4();
-    s32 func_ov003_0210bd90(const struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3);
+    s32 func_ov003_0210bd90(const struct UnkU16x3 *a1, s32 a2, s32 a3);
     void func_ov003_0210bdd8();
     void func_ov003_0210be38(s32 a1, s32 a2);
 

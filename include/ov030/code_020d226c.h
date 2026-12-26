@@ -1,10 +1,10 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk02044c24X;
 class CSignMemoListState;
-struct Unkov030_020d226cU;
 struct Unkov030_020d05e0;
 
 struct Unk02044c24X {
@@ -14,14 +14,7 @@ struct Unk02044c24X {
     /* a */ u16 mUnk_0a;
 };
 
-struct Unkov030_020d226cU {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-};
-
-extern const struct Unkov030_020d226cU data_ov030_020d5738[];
+extern const struct UnkS16x4 data_ov030_020d5738[];
 
 void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

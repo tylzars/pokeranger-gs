@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_021131dc.h"
 #include "code_02069274.h"
 #include "main/code_02000b98.h"
@@ -226,7 +227,7 @@ void CCommuTextPrimitive::func_ov002_02113778() {
     NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mUnk_0c << 3, &mUnk_904, 0x400);
 }
 
-void CCommuTextPrimitive::func_v10(struct Unkov002_02113180Y a1) {
+void CCommuTextPrimitive::func_v10(struct UnkS32x2 a1) {
     mUnk_30 = a1.mUnk_00;
     mUnk_34 = a1.mUnk_04;
 }
@@ -245,12 +246,12 @@ void CCommuFieldPlayerGauge::func_v0(s32 a1) {
 }
 
 s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
-    struct Unk0200d140B v2;
-    struct Unk0200d140C v1;
+    struct UnkS32x2 v2;
+    struct UnkS32x2 v1;
 
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
-    func_0200d140((struct Unk0200d140 *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
+    func_0200d140((struct UnkS32x2 *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
     mUnk_2de0.mUnk_10 = ((CPlayerGauge *) this)->func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:

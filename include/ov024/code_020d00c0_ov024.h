@@ -1,26 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 void func_ov024_020d05a4(s32 a0);
 
-struct Unkov024_020d05a4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-extern const struct Unkov024_020d05a4Z data_ov024_020d1118[10];
+extern const struct UnkS32x5 data_ov024_020d1118[10];
 
 class CPlayerSelectScene;
 
-struct Unkov024_020d1108 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-};
-
-extern const struct Unkov024_020d1108 data_ov024_020d1108[];
+extern const struct UnkS16x4 data_ov024_020d1108[];

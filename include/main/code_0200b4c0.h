@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "code_02069ec0.h"
 #include "main/code_0200191c.h"
@@ -7,12 +8,10 @@
 #include "code_020697b0.h"
 
 struct Unk0200ad34B;
-struct Unk0200b300B;
 struct Unk0200b4c0B;
 struct Unk0200b91c;
 struct CG2DCell;
 struct Unk0200baf8;
-struct Unk0200baf8B;
 struct Unk0200bb78Y;
 struct Unk0200bb78Z;
 struct Unk0200bbbcY;
@@ -34,11 +33,6 @@ struct Unk0200ad34B {
     /* 0 */ u32 mUnk_00_14 : 2;
     /* 0 */ u32 mUnk_00_16 : 14;
     /* 0 */ u32 mUnk_00_30 : 2;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk0200b300B {
-    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
@@ -91,13 +85,6 @@ struct Unk0200baf8 {
     /* 000 */ u8 pad_00[0x410];
     /* 410 */ s32 mUnk_410;
     /* 414 */ s32 mUnk_414;
-};
-
-struct Unk0200baf8B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
 };
 
 struct Unk0200bb78Y {
@@ -254,7 +241,7 @@ s32 func_0200ba70(struct Unk0200b91c *a0, s32 a1);
 s32 func_0200ba8c(struct Unk0200b91c *a0, s32 a1);
 void func_0200baa8(struct Unk0200b91c *a0);
 void func_0200badc(struct Unk0200b91c *a0);
-s32 func_0200baf8(struct Unk0200baf8 *a0, struct Unk0200baf8B *a1, s32 a2, s32 a3);
+s32 func_0200baf8(struct Unk0200baf8 *a0, struct UnkU8x4 *a1, s32 a2, s32 a3);
 void func_0200bb40(struct Unk0200b91c *a0);
 void func_0200bb50(void);
 void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2);

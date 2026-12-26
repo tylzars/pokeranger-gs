@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov032/code_020d00c0_ov032.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -33,15 +34,6 @@
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
 
-struct Unk0205f364_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-};
-
 static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
     pos->mUnk_00 = x;
     pos->mUnk_04 = y;
@@ -60,8 +52,8 @@ void CDownloadMissionStartScene::LoadResource() {
     player->func_0205d3ac(((Unk020bd32c *) player)->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     data_020bd32c.func_0205e8b0();
-    struct Unk0205f364_2 *info =
-        (struct Unk0205f364_2 *) data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+    struct Unk0205f364 *info =
+        (struct Unk0205f364 *) data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mUnk_08);
     ((Unk020bd32c *) player)->func_0205c4d4(name, 1);

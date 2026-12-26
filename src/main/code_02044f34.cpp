@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02044f34.h"
 #include "main/code_02045bb4.h"
 #include "graphics_hardware_startup.h"
@@ -68,8 +69,8 @@ void CCommuScene::InitGraphics() {
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    func_02009e34((struct Unk02009e34 *) sp1c);
-    func_02009e64((struct Unk02009e34 *) sp1c, 2);
+    func_02009e34((struct UnkS32x8 *) sp1c);
+    func_02009e64((struct UnkS32x8 *) sp1c, 2);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_0c = 0;
@@ -77,7 +78,7 @@ void CCommuScene::InitGraphics() {
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 7;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     func_020094f8(2, 1);
@@ -87,7 +88,7 @@ void CCommuScene::InitGraphics() {
     func_020094f8(6, 1);
     func_020094f8(7, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
-    func_02009e64((struct Unk02009e34 *) sp1c, 7);
+    func_02009e64((struct UnkS32x8 *) sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -95,7 +96,7 @@ void CCommuScene::InitGraphics() {
     sp0.mUnk_08 = 7;
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
@@ -1067,7 +1068,7 @@ struct Unk02046f1cY {
     /* 00 */ s32 mUnk_00[16];
 };
 
-struct Unk02046f1cScore : public Unkov026_020d1f9c {
+struct Unk02046f1cScore : public UnkS32x2 {
     Unk02046f1cScore() {
         func_ov026_020d1f9c(this);
     }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov028/code_020d34e4.h"
@@ -7,13 +8,10 @@
 
 class IDrawableListener;
 class CActor;
-struct Unkov028_020db744;
 struct Unkov028_020dae4cY;
 struct Unk01ff8050B;
-struct Unk020291bcB;
 struct Unkov028_020daed0;
 struct Unkov028_020db270;
-struct Unkov028_020db37c;
 struct Vec3;
 
 struct Unkov028_020dabd8X;
@@ -22,7 +20,7 @@ class CDemoWave : public CDrawable {
 public:
     CDemoWave() : mUnk_8dc(0) {}
     virtual ~CDemoWave() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5();
@@ -41,7 +39,7 @@ class CDemoCloud : public CDrawable {
 public:
     CDemoCloud() : mUnk_10d0(0) {}
     virtual ~CDemoCloud() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5();
@@ -93,7 +91,7 @@ void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0);
 void func_ov028_020daed0(struct Unkov028_020daed0 *a0);
 void func_ov028_020db270(struct Unkov028_020db270 *a0);
 void func_ov028_020db288(s32 *a0);
-void func_ov028_020db37c(struct Unkov028_020db37c *a0);
+void func_ov028_020db37c(struct UnkS32x2 *a0);
 void func_ov028_020db38c(s32 a0);
 void func_ov028_020db740(s32 a0);
-void func_ov028_020db744(struct Unkov028_020db744 *a0, s32 a1);
+void func_ov028_020db744(struct UnkS32x3 *a0, s32 a1);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov030/code_020d4eb4.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "ov030/code_020d5114.h"
@@ -47,7 +48,7 @@ void func_ov030_020d4fa0(Unkov030_020d4fa0Z *a0) {
     a0->mUnk_04 = 0x1000;
 }
 
-s32 CSignMemoObject::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSignMemoObject::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -68,7 +69,7 @@ s32 CSignMemoObject::func_v2(s32 a1, Unk020291bcB *a2) {
     return mUnk_c08 + 1;
 }
 
-void func_ov030_020d5038(Unkov030_020d5038 *a0, Unkov030_020d5038B *a1, s32 a2) {
+void func_ov030_020d5038(Unkov030_020d5038 *a0, UnkU8x2 *a1, s32 a2) {
     u32 a;
     a0->mUnk_c08 = a2 + 1;
     for (u32 i = 0; i < a0->mUnk_c08; i++) {

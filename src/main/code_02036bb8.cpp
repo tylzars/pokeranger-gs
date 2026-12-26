@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02036460.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -554,16 +555,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     func_v27(0);
 }
 
-struct Unk020379e0W {
-    /* 00 */ s16 mUnk_00[1];
-    /* 02 */ s16 mUnk_02[1];
-};
-
-struct Unk020379e0P {
-    s32 x, y;
-};
-
-static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020379e0P p) {
+static inline void func_020379e0_inline(struct Unk02037244X *v3, Unk020fa76cPos p) {
     v3->mUnk_08 = p.x >> 0xc;
     v3->mUnk_0c = p.y >> 0xc;
 }
@@ -603,11 +595,11 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         v10 = (*(struct Unk020379e0W *) &FX_SinCosTable_).mUnk_02[v6];
         v11 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
         v5->mUnk_14 = v11;
-        Unk020379e0P p;
+        Unk020fa76cPos p;
         p.x = v5->mUnk_00 + v5->mUnk_10;
         p.y = v5->mUnk_04 + v5->mUnk_14;
-        *(Unk020379e0P *) &v3->mUnk_38 = p;
-        func_020379e0_inline(v3, *(Unk020379e0P *) &v3->mUnk_38);
+        *(Unk020fa76cPos *) &v3->mUnk_38 = p;
+        func_020379e0_inline(v3, *(Unk020fa76cPos *) &v3->mUnk_38);
         func_02030fe4((struct Unk02030ad0 *) mUnk_104[0], (struct Unk02030fe4 *) v3->mUnk_48);
         func_02031054((struct Unk02030fe4 *) v3->mUnk_48, 0x10);
         func_020305c4(mUnk_114[0], (struct Unk020305c4B *) v3->mUnk_58);
@@ -623,7 +615,7 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
     } while (v4 < mUnk_3ec);
 }
 
-s32 CEnvEffMassEmitter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffMassEmitter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -638,7 +630,7 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
 
     v1->mUnk_27c[0].mUnk_00 = (struct Unk020292c4B *) mUnk_1a0[a1];
-    v1->mUnk_27c[0].mUnk_04 = (struct Unk020292c4C *) mUnk_1b4[a1];
+    v1->mUnk_27c[0].mUnk_04 = (struct UnkS32x2 *) mUnk_1b4[a1];
     v1->mUnk_27c[0].mUnk_14 = 0x28;
     v1->mUnk_27c[0].mUnk_08 = 0;
     v1->mUnk_27c[0].mUnk_0c = 0;
@@ -1409,7 +1401,7 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     func_020307c4((struct Unk020305c4B *) a2->mUnk_58, 1);
 }
 
-void CEnvEffMassEmitter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffMassEmitter::func_v10(struct UnkS32x2 *a1, s32 a2) {
     struct Unk020398bcC *v1;
     s32 v2;
 
@@ -1819,7 +1811,7 @@ void CEnvEffectWaterGameFilter::func_v20() {
     mUnk_e8 = 2;
 }
 
-s32 CEnvEffectWaterGameFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectWaterGameFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

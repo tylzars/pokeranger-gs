@@ -1,12 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020e457c.h"
 
 class CCapturePokemon;
 
-struct Unkov002_0211bfe4Z;
 struct Unkov002_02119068;
 struct Unkov002_02119644;
 
@@ -17,7 +17,7 @@ struct Unkov002_02119068 {
 
 struct UnkStruct_020eb058;
 
-s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0);
+s32 func_ov002_0211bfe4(struct UnkS32x2 *a0);
 s32 func_ov002_0211c11c(s32 *a0);
 s32 func_ov002_0211c20c(void);
 s32 func_ov002_0211c270(void);
@@ -47,19 +47,15 @@ s32 func_ov002_0211cc0c(s32 *a0);
 s32 func_ov002_0211cc28(s32 a0);
 s32 func_ov002_0211cc70(s32 a0);
 
-struct Unkov002_0211c37c;
-struct Unkov002_0211c754;
-struct Unkov002_0211c870;
-struct Unkov002_0211ca34;
 
 /* script system calls */
 s32 func_ov002_0211c1ec(void);
-s32 func_ov002_0211c37c(struct Unkov002_0211c37c *a0);
+s32 func_ov002_0211c37c(struct UnkS32x3 *a0);
 s32 func_ov002_0211c6ec(s32 a0);
-s32 func_ov002_0211c754(struct Unkov002_0211c754 *a0);
+s32 func_ov002_0211c754(struct UnkS32x7 *a0);
 s32 func_ov002_0211c808(s32 a0);
-s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0);
-s32 func_ov002_0211c93c(struct Unkov002_0211c870 *a0);
+s32 func_ov002_0211c870(struct UnkS32x5 *a0);
+s32 func_ov002_0211c93c(struct UnkS32x5 *a0);
 s32 func_ov002_0211c998(s32 *a0);
-s32 func_ov002_0211ca34(struct Unkov002_0211ca34 *a0);
+s32 func_ov002_0211ca34(struct UnkS32x4 *a0);
 void _syscall_debug_message_load(s32 *a0);

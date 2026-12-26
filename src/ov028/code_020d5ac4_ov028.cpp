@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -467,7 +468,7 @@ void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
     ((CDemoLargeBmpMap *) this)->func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
 }
 
-s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoLargeBmpMap::func_v2(s32 a1, struct UnkS32x2 *a2) {
     mUnk_e1f4 = a1 + (mUnk_e1f0 = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
         if (mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
@@ -623,7 +624,7 @@ void CDemoLargeBmpMap::func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     ((CDemoLargeBmpMap *) this)->func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
 }
 
-void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1) {
+void CDemoLargeBmpMap::func_ov028_020d6cb0(struct UnkS32x2 *a1) {
     struct R6Pair {
         s32 x;
         s32 y;
@@ -664,16 +665,8 @@ CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
 
-struct Unkov028_020d6de8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
-s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    struct Unkov028_020d6de8B *p2 = (struct Unkov028_020d6de8B *) a2;
+s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    struct Unk0200d0a8 *p2 = (struct Unk0200d0a8 *) a2;
     u8 spc[48];
 
     struct R6Pair {

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d7d58.h"
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02000b98.h"
@@ -41,13 +42,8 @@
 #include "main/code_02010000.h"
 #include "registers.h"
 
-struct Unkov023_020d7d58Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CWaterEnvEffect::func_v2(s32 a1) {
-    struct Unkov023_020d7d58Z *v2;
+    struct UnkS32x2 *v2;
 
     struct R6Pair {
         s32 x;
@@ -56,7 +52,7 @@ void CWaterEnvEffect::func_v2(s32 a1) {
     if (func_ov023_020d5b18(0) == 1) {
         func_v7();
     } else {
-        v2 = (Unkov023_020d7d58Z *) (func_v11());
+        v2 = (UnkS32x2 *) (func_v11());
         R6Pair rp = *(R6Pair *) &v2->mUnk_00;
         func_v9(rp.x, rp.y + mUnk_1f0);
     }

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e9be0.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -109,13 +110,6 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
 
 s32 func_ov002_020e9214(...);
 
-struct Unkov002_020e98a4_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov002_020e9fd8 {
     /* 000 */ u8 pad_00[0x124];
     /* 124 */ s32 mUnk_124;
@@ -126,18 +120,13 @@ struct Unkov002_020e9fd8 {
     /* 140 */ s32 mUnk_140;
 };
 
-struct Unkov002_020e9fd8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020e9fd8Dir {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     Unkov002_020e9fd8Dir(s32 x, s32 y) : mUnk_00(x), mUnk_04(y) {}
 };
 
-void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_2 *a1) {
+void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct UnkS32x4 *a1) {
     static Unkov002_020e9fd8Dir data_ov002_021297d0[8] = {
         Unkov002_020e9fd8Dir(0x1000, 0x1000),   Unkov002_020e9fd8Dir(0, 0x1000),
         Unkov002_020e9fd8Dir(-0x1000, 0x1000),  Unkov002_020e9fd8Dir(-0x1000, 0),
@@ -151,7 +140,7 @@ void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_
     s32 v15;
     s32 v16;
     s32 v17;
-    struct Unkov002_020e9fd8Z sp8;
+    struct UnkS32x2 sp8;
 
     v10 = 0;
     a0->mUnk_124 = v10;
@@ -427,7 +416,7 @@ s32 func_ov002_020ea78c(CFieldPartyManage *a0, struct Unk020031ac *a1) {
         ((CActor *) v4)->func_v10(a1);
         if (v5) {
             v5->mUnk_114 = 0;
-            func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) v5->mUnk_14, (struct Unkov002_020ec2b4X *) a1);
+            func_ov002_020ec2b4((struct Unkov002_020ec5d8Z *) v5->mUnk_14, (struct UnkS32x2 *) a1);
             v6 = (v5->mUnk_130 & 4) != 0;
             if (v6 == 0) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;

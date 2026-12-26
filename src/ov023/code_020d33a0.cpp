@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d33a0.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -171,13 +172,6 @@ void CWaterEnemyObject::func_ov023_020d39c4() {
     mUnk_b0.mUnk_18 = v9;
 }
 
-struct Unkov023_020d3a60Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
     a0->mUnk_b0.mUnk_14 = x;
@@ -204,7 +198,7 @@ void CWaterEnemyObject::func_ov023_020d3a60() {
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unkov023_020d3a60Y sp0;
+    struct UnkS32x4 sp0;
 
     v1 = mUnk_200 + 1;
     mUnk_200 = v1;
@@ -301,7 +295,7 @@ void CWaterEnemyObject::func_ov023_020d3c90() {
     if ((mUnk_1d8 & 0x40000000) == 0) {
         return;
     }
-    if (func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
+    if (func_ov023_020d5a7c((struct UnkS32x3 *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
         return;
     }
     ((CWaterPlayer *) (((s32) &data_ov023_020d9470.mUnk_18)))->func_ov023_020d6cc8(0x30000, 1);
@@ -336,7 +330,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
 
 void CWaterEnemyObject::func_ov023_020d3d70() {
     s32 v1;
-    struct UnkStruct_020126e4B *v2;
+    struct UnkS16x3 *v2;
 
     v1 = mUnk_1d8;
     if ((v1 & 0x2000000) != 0) {

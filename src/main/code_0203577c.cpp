@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02023f64.h"
 #include "main/code_0203577c.h"
 #include "main/code_02000b98.h"
@@ -239,7 +240,7 @@ void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
     a1->mUnk_00 = 0;
 }
 
-s32 CEnvEffectVolcano::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectVolcano::func_v2(s32 a1, struct UnkS32x2 *a2) {
     Unk020031ac v1 __attribute__((aligned(4)));
 
     G3_RestoreMtx(0);

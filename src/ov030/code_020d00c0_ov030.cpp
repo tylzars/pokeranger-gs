@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov030/code_020d00c0_ov030.h"
 #include "registers.h"
 #include "graphics_hardware_startup.h"

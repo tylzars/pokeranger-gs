@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020dbd2c_ov003.h"
 #include "main/code_02053858.h"
 #include "main/code_02000b98.h"
@@ -53,12 +54,6 @@ struct Unkov003_020dbd2cT {
     /* 24c */ struct Unkov003_020dbd2cU *mUnk_24c;
 };
 
-struct Unkov003_020dbd2cS {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk020dbd2cItem {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ u16 mUnk_0c;
@@ -101,7 +96,7 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
                     v8 = 1;
                 }
                 if (v8 != 0 && func_02056c28(v9, 0) != 0 && v9->mUnk_270 == 0) {
-                    struct Unkov003_020dbd2cS sp18;
+                    struct UnkS32x3 sp18;
                     s32 y = v9->mUnk_21c;
                     s32 x = v9->mUnk_218;
                     sp18.mUnk_04 = y;
@@ -206,7 +201,7 @@ void func_ov003_020dc360(u8 *a0) {}
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
     ((CActor *) this)
-        ->func_02010668((void *) (Unk0200e61cZ *) func_0200e61c((&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c), 0);
+        ->func_02010668((void *) (UnkS32x3 *) func_0200e61c((&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x1028;
 }

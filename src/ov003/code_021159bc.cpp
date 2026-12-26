@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_021159bc.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -59,7 +60,7 @@ void CSkyObjMessage::func_ov003_02115c50() {
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
-    func_02010668((Unk02010668 *) (Unk0200e61cZ *) func_0200e61c((CActorDataManage *) a1, 0x252c, -1, 5), 0);
+    func_02010668((Unk02010668 *) (UnkS32x3 *) func_0200e61c((CActorDataManage *) a1, 0x252c, -1, 5), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x2000;
     mUnk_148.mUnk_8a = 4;
@@ -114,7 +115,7 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
 void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    struct Unkov003_02115e80 b0;
+    struct UnkS32x2 b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;
@@ -138,7 +139,7 @@ void CSkyObjMessage::func_ov003_02115e80(Unk020031ac *a1) {
 void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    struct Unkov003_02115eacZ b0;
+    struct UnkS32x2 b0;
 
     v1 = a1->mUnk_00;
     v2 = a1->mUnk_04;
@@ -156,7 +157,7 @@ s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
     return NNSi_G2dFontGetStringWidth(func_02008fb8(&data_020aa750, mUnk_220), (v1 = mUnk_230), a1, 0);
 }
 
-s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, UnkS32x2 *a2) {
     CActor *v1;
     s32 v3;
 
@@ -247,15 +248,10 @@ void Unkov003_0211617c::func_ov003_0211621c() {
     func_ov003_021161e0();
 }
 
-struct Unkov003_02116228Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     s32 v2;
     struct Unkov003_0211644c *v4;
-    struct Unkov003_02116228Z sp0;
+    struct UnkS32x2 sp0;
 
     if (!mUnk_04) {
         return;
@@ -265,13 +261,13 @@ void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
     sp0.mUnk_04 = sp8.z;
     for (v2 = 0; v2 < mUnk_00; v2++) {
         v4 = &mUnk_04[v2];
-        if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c((s32) a1, (Unkov003_0211644cB *) (&sp0)) == 1) {
+        if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c((s32) a1, (UnkS32x2 *) (&sp0)) == 1) {
             return;
         }
     }
 }
 
-s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, R02104bf0 a2, s32 a3, s32 a4) {
+s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4) {
     if (a1 >= mUnk_00) {
         return -1;
     }
@@ -297,13 +293,13 @@ s32 Unkov003_0211617c::func_ov003_021163c4(s32 a1, s32 a2, s32 a3) {
 
 void func_ov003_021163f4(s32 a0) {
     s32 v1;
-    struct R02104bf0 b0;
+    struct Unk020f4380Box b0;
 
     v1 = (s32) &b0;
-    ((R02104bf0 *) v1)->x = 0;
-    ((R02104bf0 *) v1)->y = 0;
-    ((R02104bf0 *) v1)->w = 0;
-    ((R02104bf0 *) v1)->h = 0;
+    ((Unk020f4380Box *) v1)->x = 0;
+    ((Unk020f4380Box *) v1)->y = 0;
+    ((Unk020f4380Box *) v1)->w = 0;
+    ((Unk020f4380Box *) v1)->h = 0;
     ((Unkov003_0211644c *) a0)->mUnk_00 = 0;
     ((Unkov003_0211644c *) a0)->mUnk_04 = b0.y;
     ((Unkov003_0211644c *) a0)->mUnk_08 = b0.w;
@@ -316,7 +312,7 @@ void func_ov003_021163f4(s32 a0) {
 
 void func_ov003_02116448(void) {}
 
-s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
+s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, UnkS32x2 *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -378,7 +374,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2) {
     return 0;
 }
 
-void Unkov003_0211644c::func_ov003_021165e8(s32 a1, R02104bf0 a2, s32 a3, s32 a4) {
+void Unkov003_0211644c::func_ov003_021165e8(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4) {
     mUnk_10 = 1;
     mUnk_00 = a2.x;
     mUnk_04 = a2.y;

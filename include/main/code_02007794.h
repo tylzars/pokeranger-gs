@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02005e20.h"
 #include "code_0206abb0.h"
 
 struct NNSG2dCharCanvas;
-struct Unk02007b08D;
 struct CG2DCell;
 struct Unk01ff8050B;
 struct Unk02007ba8C;
@@ -23,7 +23,7 @@ struct Unk02007b08 {
     /* 14 */ u8 pad_14[0x4];
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct CG2DCell *mUnk_1c;
-    /* 20 */ struct Unk02007b08D *mUnk_20;
+    /* 20 */ struct UnkS32x2 *mUnk_20;
     /* 24 */ s32 mUnk_24[10];
     /* 4c */ s32 mUnk_4c[10];
     /* 74 */ u8 *mUnk_74;
@@ -49,11 +49,6 @@ struct Unk02007b08 {
     /* d8 */ s32 mUnk_d8;
     /* dc */ s32 mUnk_dc;
     /* e0 */ s32 mUnk_e0[10];
-};
-
-struct Unk02007b08D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct NNSG2dCharCanvas;
@@ -91,7 +86,7 @@ u8 *func_02007a30(struct Unk0200747c *a0, struct Unk0200747cB *a1, const s8 *str
 void func_02007ae8(struct Unk0200747c *a0, s32 a1, s32 a2);
 s32 func_02007af4(struct Unk0200747c *a0, s32 a1);
 void func_02007b08(struct Unk02007b08 *a0, struct Unk0200696cB *a1, s32 a2, s32 a3);
-void func_02007b9c(struct Unk02007b08 *a0, struct CG2DCell *a1, struct Unk02007b08D *a2);
+void func_02007b9c(struct Unk02007b08 *a0, struct CG2DCell *a1, struct UnkS32x2 *a2);
 s32 func_02007c64(struct Unk02007b08 *a0);
 void func_02007ba8(struct Unk02007b08 *a0, s32 a1, s32 a2, s32 a3, void *a4);
 void func_02007c28(struct Unk02007b08 *a0);

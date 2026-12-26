@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_020d9e58.h"
 #include "code_02079fa8.h"
@@ -74,7 +75,7 @@ s32 LoadNewData(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, 
     return v2;
 }
 
-void func_0200e920(struct Unk0200e724Z *a0, struct Unk0200e61cZ *a1) {
+void func_0200e920(struct Unk0200e724Z *a0, struct UnkS32x3 *a1) {
     u32 v1;
     void *v2;
 
@@ -232,7 +233,7 @@ s32 func_0200ed34(struct Unk0200ed34 *a0) {
     return (a0->mUnk_30 & 1) != 0;
 }
 
-struct Unk0200ed48 *func_0200ed48(struct Unk0200ed48 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+struct UnkS32x15 *func_0200ed48(struct UnkS32x15 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
 
     a0->mUnk_00 = -1;
@@ -309,7 +310,7 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
         GetUnpackedPaletteData((struct Unk0206a0d4 *) e, (struct Unk0206bab4B **) &f);
         DC_StoreRange(f->mUnk_0c, f->mUnk_08);
         a0->mUnk_18.mUnk_04 = e;
-        func_020102c8((struct Unk0200c9e4 **) &a0->mUnk_18, f);
+        func_020102c8((struct UnkS32x2 **) &a0->mUnk_18, f);
         if (a4 & 9) {
             data_020ab234.func_0200cce4((struct Unkov002_02113460Y *) a0->mUnk_18.mUnk_00, (a4 & 0x10) != 0, a9, a10);
         }
@@ -374,7 +375,7 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
         b = func_0200fbcc((struct Unk0200fbcc *) a0, (s32) a1, (struct Unk0200fbccB *) c, (s32) b, (s32) a3, (s32) a4,
                           (s32 *) h, (s32 *) p, (struct Unk0200fbccE *) a5, (s32) a6);
     }
-    struct Unk0200ee10B *q = c->mUnk_24;
+    struct UnkS32x2 *q = c->mUnk_24;
     a0->mUnk_28 = (struct Unk0200da64C *) b;
     b += a0->mUnk_14 * sizeof(struct Unk0200da64C);
     g = 0;

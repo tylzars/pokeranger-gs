@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020e91e8_ov003.h"
 #include "code_02094ec4.h"
@@ -314,11 +315,6 @@ void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
 
 void func_ov003_020e9920(void) {}
 
-struct Unkov003_020e9924Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 
 static inline s32 func_ov003_020e9924_inline2() {
     return reg_GX_DISPCNT & 0x300010;
@@ -332,7 +328,7 @@ void Unkov003_020e92ac::func_ov003_020e9924() {
     s32 v2;
     struct Unkov003_020e97c8 *v3;
     CActorManage *v1;
-    struct Unkov003_020e9924Z sp0;
+    struct UnkS32x2 sp0;
 
     v1 = &mUnk_f4;
     v1->func_v3();

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020d4e70.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -197,7 +198,7 @@ static inline void func_ov028_020d5250_inline(s32 x, s32 y, s32 z) {
     G3_Translate(x, y, z);
 }
 
-s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoObject::CDraw::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
@@ -213,7 +214,7 @@ s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
 struct Unkov028_020d5294D {
     /* 00 */ u8 pad_00[0x3c];
     /* 3c */ struct Unkov028_020d5294F *mUnk_3c;
-    /* 40 */ struct Unkov028_020d5294G *mUnk_40;
+    /* 40 */ struct UnkS32x2 *mUnk_40;
 };
 
 struct Unkov028_020d5294F {
@@ -226,15 +227,10 @@ struct Unkov028_020d5294F {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unkov028_020d5294G {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 // non-matching: regs, sched
 void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d5294D *v1;
-    struct Unkov028_020d5294G *v2;
+    struct UnkS32x2 *v2;
     s32 v3;
     struct Unkov028_020d5294F *v5;
     struct Unkov028_020d5294F *v6;
@@ -382,7 +378,7 @@ void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct U
     a0->mUnk_1c = a5;
 }
 
-s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoActor::CDraw::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

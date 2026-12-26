@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020dbab8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -280,7 +281,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-const struct Unkov002_0211fa60 data_ov002_0211fa60[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
+const struct UnkU16x2 data_ov002_0211fa60[10] = {{1, 8377}, {1, 8377}, {1, 8369}, {1, 8371}, {2, 8373},
                                                           {4, 8375}, {7, 8385}, {6, 8383}, {5, 8387}, {3, 8389}};
 
 #pragma explicit_zero_data on
@@ -897,7 +898,7 @@ void CFieldTargetClearState::func_ov002_020dd59c(CFieldContext *a1) {
             data_020bd32c.func_0205ca38(mUnk_78[v1]->mUnk_08);
             CActorManage *v2 = &data_ov002_0212981c;
             v2->func_v5((struct Unk01ff8050B **) mUnk_78[v1]);
-            func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v4);
+            func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct UnkS32x3 *) v4);
         }
         v1++;
     } while (v1 < mUnk_74);
@@ -1487,9 +1488,6 @@ void CFieldTargetClearState::func_ov002_020de528() {
 
 typedef s32 (*FN)(...);
 
-struct Unk020de5fcPos {
-    s32 x, y;
-};
 struct Unk020de5fcObj {
     virtual void v0();
     virtual void v1();
@@ -1502,10 +1500,10 @@ struct Unk020de5fcObj {
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual struct Unk020de5fcPos *v11();
+    virtual struct Unk020fa76cPos *v11();
 };
 struct Unk020de5fcEl {
-    struct Unk020de5fcPos p0, p1, p2;
+    struct Unk020fa76cPos p0, p1, p2;
     u8 pad[0x10];
 };
 struct Unk020de5fcSub {
@@ -1520,14 +1518,14 @@ struct Unk020de5fcThis {
     u8 pad88[0x2c8];
     struct Unk020de5fcSub mUnk_350;
     u8 pad450[0x56c - 0x350 - sizeof(struct Unk020de5fcSub)];
-    struct Unk020de5fcPos mUnk_56c;
+    struct Unk020fa76cPos mUnk_56c;
     u8 pad574[0x238];
     struct Unk020de5fcObj *mUnk_7ac;
 };
 void func_ov002_020de5fc(s32 a0) {
     struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
     struct Unk020de5fcSub *s = &t->mUnk_350;
-    struct Unk020de5fcPos v1 = *t->mUnk_7ac->v11();
+    struct Unk020fa76cPos v1 = *t->mUnk_7ac->v11();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (t->mUnk_78[i]) {
@@ -1829,7 +1827,7 @@ void CFieldTargetClearState::func_ov002_020dedd4(CFieldContext *a1) {
 
 void CFieldTargetClearState::func_ov002_020dedf4() {
     struct Unk020031ac pos;
-    UnkStruct_020126e4B *anim;
+    UnkS16x3 *anim;
 
     pos.mUnk_00 = 0;
     pos.mUnk_04 = 0;

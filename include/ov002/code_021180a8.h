@@ -1,23 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk01ff8050B;
 class CActor;
 class CFieldActor;
-struct Unkov002_0211874cZ;
-struct Unkov002_02118cacZ;
 struct Unkov002_02119644;
-
-struct Unkov002_0211874cZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov002_02118cacZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov002_02119644 {
     /* 00 */ u32 mUnk_00;
@@ -66,21 +55,17 @@ s32 func_ov002_02118bec(void);
 s32 func_ov002_02118bf4(void);
 s32 func_ov002_02118c0c(s32 *a0);
 void func_ov002_02118c28(void);
-s32 func_ov002_02118cac(struct Unkov002_02118cacZ *a0);
+s32 func_ov002_02118cac(struct UnkS32x2 *a0);
 s32 func_ov002_02118cc8(struct Unkov002_02119644 *a0);
 s32 func_ov002_02118d04(struct Unkov002_02119644 *a0);
 s32 func_ov002_02118d44(struct Unkov002_02119644 *a0);
 
-struct Unkov002_0211870c;
-struct Unkov002_0211879c;
-struct Unkov002_02118830Z;
-struct Unkov002_0211887cZ;
 
 /* script system calls */
-s32 func_ov002_0211870c(struct Unkov002_0211870c *a0);
-s32 func_ov002_0211879c(struct Unkov002_0211879c *a0);
-s32 func_ov002_02118830(struct Unkov002_02118830Z *a0);
-s32 func_ov002_0211887c(struct Unkov002_0211887cZ *a0);
+s32 func_ov002_0211870c(struct UnkS32x3 *a0);
+s32 func_ov002_0211879c(struct UnkS32x2 *a0);
+s32 func_ov002_02118830(struct UnkS32x2 *a0);
+s32 func_ov002_0211887c(struct UnkS32x3 *a0);
 s32 func_ov002_021188d4(s32 *a0);
 s32 func_ov002_02118bbc(s32 *a0);
 s32 func_ov002_02118c3c(s32 *a0);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210aa8c.h"
 #include "unk_virtuals.h"
 #include "main/code_02000b98.h"
@@ -61,7 +62,7 @@ void CSkyShadow::func_v2(s32 a1) {
     }
     if (v1->mUnk_13c != 0) {
         if ((mUnk_1e8 & 0x80000000) != 0) {
-            func_ov003_021008d8((struct Unkov003_02100394 *) mUnk_1d8, (struct Unkov003_021008d8 *) v1->func_v11(),
+            func_ov003_021008d8((struct Unkov003_02100394 *) mUnk_1d8, (struct UnkS32x6 *) v1->func_v11(),
                                 v1->mUnk_22c, (struct Unk0207178c *) &sp0);
         } else {
             sp0.x = v1->mUnk_1dc.x;

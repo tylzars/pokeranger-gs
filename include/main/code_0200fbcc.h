@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 #include "main/code_0200910c.h"
@@ -17,7 +18,6 @@ class CActorDLCell;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk0200bb78Y;
-struct Unk0200c9e4;
 struct Unk0200ed34;
 struct Unk0200ee10;
 struct Unk0200f478;
@@ -36,11 +36,6 @@ struct Unk0205f25c;
 struct Unk0205f2b4;
 struct Unkov002_02113460U;
 struct Unkov023_020d75f4B;
-
-struct Unk0200c9e4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk0200fe58C {
     s32 func_ov003_0210a200_inline(s32 a1) {
@@ -139,7 +134,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
 void func_0201027c(s32 *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0201029c(s32 *a0);
-void func_020102c8(struct Unk0200c9e4 **a0, struct Unkov002_02113460U *a1);
+void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1);
 void func_020102e8(struct Unk0200f478 *a0);
 void **func_020103f4(void **a0);
 void **func_02010448(void **a0);

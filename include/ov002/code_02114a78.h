@@ -1,9 +1,9 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_0210bb3c_ov002.h"
 
-struct Unk0200e61cZ;
 struct Unk02010668;
 struct Unk02022d24Y;
 class UnkStruct_020422a4;
@@ -31,7 +31,7 @@ public:
     struct Unk02010668 *func_ov002_02115308(s32 a1, s32 a2, s32 a3);
 
     /* 56b8 */ CActorDataManage mUnk_56b8[4];
-    /* 5798 */ struct Unk0200e61cZ *mUnk_5798[4];
+    /* 5798 */ struct UnkS32x3 *mUnk_5798[4];
     /* 57a8 */ s32 mUnk_57a8;
     /* 57ac */ struct Unk02010668 *mUnk_57ac;
     /* 57b0 */ struct Unk02010668 *mUnk_57b0;

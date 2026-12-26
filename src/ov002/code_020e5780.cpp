@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e575c.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
@@ -97,14 +98,14 @@ static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {
     return a->mUnk_b0.mUnk_34 == 0;
 }
 
-static inline void func_ov002_020e58f0_inline2(struct Unkov002_020e58f0B *a, s32 x, s32 y, s32 w, s32 h) {
+static inline void func_ov002_020e58f0_inline2(struct UnkS32x4 *a, s32 x, s32 y, s32 w, s32 h) {
     a->mUnk_00 = x - (w >> 1);
     a->mUnk_04 = y - (h >> 1);
     a->mUnk_08 = w;
     a->mUnk_0c = h;
 }
 
-static inline s32 func_ov002_020e58f0_inline3(struct Unkov002_020e58f0B *a, struct Unk020031ac *b) {
+static inline s32 func_ov002_020e58f0_inline3(struct UnkS32x4 *a, struct Unk020031ac *b) {
     if (b->mUnk_00 >= a->mUnk_00 && b->mUnk_00 < a->mUnk_00 + a->mUnk_08 && b->mUnk_04 >= a->mUnk_04 &&
         b->mUnk_04 < a->mUnk_04 + a->mUnk_0c) {
         return 1;
@@ -313,7 +314,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             struct Unk020031ac w;
             struct Unk020031acB v(t->mUnk_04 << 12, t->mUnk_06 << 12);
-            func_0200d114((struct Unk0200d114 *) &a1->mUnk_b0, (struct Unk020031ac *) &v, (struct Unk020031ac *) &w);
+            func_0200d114((struct UnkS32x2 *) &a1->mUnk_b0, (struct Unk020031ac *) &v, (struct Unk020031ac *) &w);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;

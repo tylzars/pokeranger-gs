@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
 struct Unk020141a8;
 struct Unk01ff8050B;
-struct Unk02013d90;
 struct Unk020141a8Y;
 struct Unk020141a8Z;
 struct Unk0201461cZ;
@@ -33,7 +33,7 @@ struct Unk02013b3c {
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
 void func_02013b3c(struct Unk02013b3c *a0, s32 a1);
-void func_02013df8(struct Unk02013d90 *a0);
+void func_02013df8(struct UnkS32x8 *a0);
 void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 
@@ -49,14 +49,8 @@ struct Unk020153d4;
 struct Unk020153d4B;
 struct Unk02015be8;
 struct Unk02015be8B;
-struct Unk020291bcB;
 struct CLargeBmpMapBase;
 class CFieldContext;
-
-struct Unk020291bcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 #include "main/code_0200ab40.h"
 #include "main/code_0200910c.h"
@@ -76,7 +70,6 @@ struct Unk02015be8B;
 struct Unk02015ef4;
 struct Unk02015f20Z;
 struct Unk02015f6cZ;
-struct Unk0201a73cB;
 struct Unk0201a8c8B;
 struct Unk020a1e78;
 struct Unkov003_021159bcA;
@@ -146,7 +139,7 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();
-    virtual s32 func_v7(struct Unk0201a73cB *a1);
+    virtual s32 func_v7(struct UnkS32x2 *a1);
     virtual void func_v8() = 0;
 
     /* 04 */ s32 mUnk_04;

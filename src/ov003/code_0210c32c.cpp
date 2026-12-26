@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210c32c.h"
 #include "code_0206cb98.h"
 #include "main/code_02000b98.h"
@@ -43,33 +44,33 @@
 #include "ov003/code_02113aec.h"
 #include "fx_mtx44.h"
 
-const struct Unkov003_0210c870 data_ov003_021197bc[2] = {{1, 0}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197b0[2] = {{1, 0}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197b8[2] = {{1, 0}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197b4[2] = {{1, 1}, {21, 3}};
-const struct Unkov003_0210c870 data_ov003_021197c0[2] = {{1, 1}, {21, 1}};
-const struct Unkov003_0210c870 data_ov003_02119812[3] = {{2, 1}, {21, 1}, {22, 0}};
-const struct Unkov003_0210c870 data_ov003_0211980c[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct Unkov003_0210c870 data_ov003_021197fa[3] = {{2, 0}, {23, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_02119806[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_02119818[3] = {{2, 0}, {21, 3}, {22, 3}};
-const struct Unkov003_0210c870 data_ov003_021197f4[3] = {{2, 0}, {23, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197ee[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197e8[3] = {{2, 0}, {15, 1}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197ca[3] = {{2, 0}, {13, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197d6[3] = {{2, 0}, {20, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197dc[3] = {{2, 0}, {21, 3}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_02119800[3] = {{2, 0}, {23, 3}, {24, 3}};
-const struct Unkov003_0210c870 data_ov003_0211981e[3] = {{2, 0}, {21, 1}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197c4[3] = {{2, 0}, {23, 3}, {24, 3}};
-const struct Unkov003_0210c870 data_ov003_021197d0[3] = {{2, 1}, {21, 3}, {22, 2}};
-const struct Unkov003_0210c870 data_ov003_021197e2[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct Unkov003_0210c870 data_ov003_02119824[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
-const struct Unkov003_0210c870 *data_ov003_0211d324[11] = {
+const struct UnkU8x2 data_ov003_021197bc[2] = {{1, 0}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197b0[2] = {{1, 0}, {20, 0}};
+const struct UnkU8x2 data_ov003_021197b8[2] = {{1, 0}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197b4[2] = {{1, 1}, {21, 3}};
+const struct UnkU8x2 data_ov003_021197c0[2] = {{1, 1}, {21, 1}};
+const struct UnkU8x2 data_ov003_02119812[3] = {{2, 1}, {21, 1}, {22, 0}};
+const struct UnkU8x2 data_ov003_0211980c[3] = {{2, 0}, {23, 1}, {24, 1}};
+const struct UnkU8x2 data_ov003_021197fa[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct UnkU8x2 data_ov003_02119806[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct UnkU8x2 data_ov003_02119818[3] = {{2, 0}, {21, 3}, {22, 3}};
+const struct UnkU8x2 data_ov003_021197f4[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197ee[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197e8[3] = {{2, 0}, {15, 1}, {20, 0}};
+const struct UnkU8x2 data_ov003_021197ca[3] = {{2, 0}, {13, 1}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197d6[3] = {{2, 0}, {20, 1}, {19, 0}};
+const struct UnkU8x2 data_ov003_021197dc[3] = {{2, 0}, {21, 3}, {20, 0}};
+const struct UnkU8x2 data_ov003_02119800[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct UnkU8x2 data_ov003_0211981e[3] = {{2, 0}, {21, 1}, {20, 0}};
+const struct UnkU8x2 data_ov003_021197c4[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct UnkU8x2 data_ov003_021197d0[3] = {{2, 1}, {21, 3}, {22, 2}};
+const struct UnkU8x2 data_ov003_021197e2[3] = {{2, 0}, {23, 1}, {24, 1}};
+const struct UnkU8x2 data_ov003_02119824[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
+const struct UnkU8x2 *data_ov003_0211d324[11] = {
     data_ov003_021197e8, data_ov003_021197ca, data_ov003_021197bc, data_ov003_02119824,
     data_ov003_0211981e, data_ov003_02119818, data_ov003_021197dc, data_ov003_0211980c,
     data_ov003_021197fa, data_ov003_02119800, data_ov003_02119806};
-const struct Unkov003_0210c870 *data_ov003_0211d350[11] = {
+const struct UnkU8x2 *data_ov003_0211d350[11] = {
     data_ov003_021197b0, data_ov003_021197b8, data_ov003_021197d6, data_ov003_02119812,
     data_ov003_021197c0, data_ov003_021197d0, data_ov003_021197b4, data_ov003_021197e2,
     data_ov003_021197f4, data_ov003_021197c4, data_ov003_021197ee};
@@ -289,11 +290,11 @@ void CSkyPlayer::func_ov003_0210c6e4(s32 a1) {
 }
 
 void CSkyPlayer::func_ov003_0210c724() {
-    const struct Unkov003_0210c870 *v1;
+    const struct UnkU8x2 *v1;
     s32 v2;
     s32 v3;
-    const struct Unkov003_0210c870 *v4;
-    const struct Unkov003_0210c870 **v8;
+    const struct UnkU8x2 *v4;
+    const struct UnkU8x2 **v8;
     s32 v7;
     s32 v6;
     s32 v5;
@@ -558,7 +559,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     }
     Vec3 a;
 
-    func_ov003_021008d8((Unkov003_02100394 *) mUnk_1d8, (Unkov003_021008d8 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
+    func_ov003_021008d8((Unkov003_02100394 *) mUnk_1d8, (UnkS32x6 *) func_v11(), mUnk_22c, (Unk0207178c *) &a);
     Vec3 b = a;
 
     mUnk_1dc.x = b.x;
@@ -611,11 +612,6 @@ void CSkyPlayer::func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3) {
     mUnk_258 = 2;
 }
 
-struct Unkov003_0210d054W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 CSkyPlayer::func_ov003_0210d054() {
     s32 v1;
     s32 v3;
@@ -631,7 +627,7 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     s32 v13;
 
     v1 = 0;
-    struct Unkov003_0210d054W sp0 = *(Unkov003_0210d054W *) func_v11();
+    struct UnkS32x2 sp0 = *(UnkS32x2 *) func_v11();
     v4 = mUnk_2a8;
     v5 = v4 < 0 ? -v4 : v4;
     v6 = mUnk_2a4;
@@ -664,9 +660,9 @@ s32 CSkyPlayer::func_ov003_0210d054() {
     return v1;
 }
 
-void CSkyPlayer::func_ov003_0210d198(Unkov003_0210d198Y *a1, s32 a2) {
+void CSkyPlayer::func_ov003_0210d198(UnkS32x3 *a1, s32 a2) {
     s32 v1;
-    struct Unkov003_0210d198X b0;
+    struct UnkS32x2 b0;
 
     v1 = a1->mUnk_04;
     b0.mUnk_00 = a1->mUnk_00;
@@ -704,12 +700,7 @@ void CSkyPlayer::func_ov003_0210d1f0() {
     mUnk_258 = 0;
 }
 
-struct Unkov003_0210d288B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void CSkyPlayer::func_ov003_0210d288(Unkov003_0210d288B *a1, s32 a2, s32 a3) {
+void CSkyPlayer::func_ov003_0210d288(UnkS32x2 *a1, s32 a2, s32 a3) {
     Unk020031ac *v1;
     s32 v2;
     s32 v3;
@@ -728,17 +719,10 @@ void CSkyPlayer::func_ov003_0210d288(Unkov003_0210d288B *a1, s32 a2, s32 a3) {
     mUnk_258 = 0xb;
 }
 
-struct Unkov003_0210d338W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 // non-matching: regs, sched
 void CSkyPlayer::func_ov003_0210d338() {
-    struct Unkov003_0210d054W pos;
-    struct Unkov003_0210d338W mtx;
+    struct UnkS32x2 pos;
+    struct UnkS32x4 mtx;
 
     mUnk_2a4++;
     if (mUnk_2a4 >= mUnk_2a8) {
@@ -1028,7 +1012,7 @@ void func_ov003_0210db94(struct Unkov003_0210dae4Y *a0, s32 a1, s32 a2) {
 }
 
 void func_ov003_0210dbcc(Unkov003_0210dbccZ *a0, s32 a1) {
-    struct UnkStruct_020126e4B *v1;
+    struct UnkS16x3 *v1;
 
     if ((a0->mUnk_1e8 & 0x40000000) != 0) {
         return;

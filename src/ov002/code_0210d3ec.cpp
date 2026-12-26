@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210d3ec.h"
 #include "main/code_02000b98.h"
 #include "main/code_02045bb4.h"
@@ -567,16 +568,6 @@ struct Unk0204b7b4B_15 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov002_0212c268 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-};
-
 struct Unkov002_0210e89cY {
     /* 00 */ s32 pad_00[16];
     /* 40 */ struct Unkov002_0212c268 *mUnk_40;
@@ -653,7 +644,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     if ((data_ov002_0212c5a8 & 1) == 0) {
         data_ov002_0212c5a8 |= 1;
     }
-    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, (struct Unkov002_0210ea5cZ *) data_ov002_0212c5ac, (s32) a3);
+    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, (struct Unkov002_0212c268 *) data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
     func_v9((struct Unk02022d24Y *) &sp0);
@@ -678,7 +669,7 @@ static inline s32 *func_ov002_0210ea5c_inline2(s32 a, s32 b) {
     return &v1[b];
 }
 
-s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
+s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -739,17 +730,6 @@ struct Unk0204c1fcZ;
 struct Unk0204c210;
 struct Unk02040068;
 
-struct Unkov002_0210ec20B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
-struct Unkov002_0210ec20C {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
 struct Unkov002_0210ec20D {
     void func_ov002_0210ec20_inline(s32 a, s32 b) {
         mUnk_7f0 = a;
@@ -795,8 +775,8 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
         }
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
-            struct Unkov002_0210ec20B *t =
-                &((struct Unkov002_0210ec20B *) ((UnkStruct_0204b7b4 *) &g->mUnk_fc)->func_0204b7cc(mUnk_1f30, -1))[i];
+            struct UnkS16x2 *t =
+                &((struct UnkS16x2 *) ((UnkStruct_0204b7b4 *) &g->mUnk_fc)->func_0204b7cc(mUnk_1f30, -1))[i];
             struct Unk02010668 *r;
             s32 type;
 
@@ -828,7 +808,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             if (r == NULL) {
                 continue;
             }
-            struct Unkov002_0210ec20B *u = (struct Unkov002_0210ec20B *) func_02040068((struct Unk02040068 *) l, i);
+            struct UnkS16x2 *u = (struct UnkS16x2 *) func_02040068((struct Unk02040068 *) l, i);
             if (u == NULL) {
                 continue;
             }
@@ -844,11 +824,11 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->func_v5(4, 0);
             ((struct Unkov002_0210ec20D *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
-                ((struct Unkov002_0210ec20C *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_00 =
+                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_00 =
                     u->mUnk_00;
-                ((struct Unkov002_0210ec20C *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_02 =
+                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_02 =
                     u->mUnk_02;
-                ((struct Unkov002_0210ec20C *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_04 = type;
+                ((struct UnkU16x3 *) func_0204c1fc((struct Unk0204c1fcZ *) mUnk_2434, n))->mUnk_04 = type;
                 n++;
                 func_0204c210((struct Unk0204c210 *) mUnk_2434, n);
             }

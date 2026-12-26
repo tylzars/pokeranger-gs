@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02019218.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02000b98.h"
@@ -472,19 +473,14 @@ void func_02019e3c(struct Unk02019e3c_2 *a0) {
 
 void CMenuComponent::func_v6() {}
 
-struct Unk02019e94 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-};
-
 void func_02019e94(struct Unk02019f44 *a0, s32 a1) {
     CBinaryFileLoadManage *v1 = data_020aa2d4;
 
     if (v1->mUnk_08 == 0) {
         v1->func_v0(a0, a1, 0, 0);
-        struct Unk02019e94 *v2 = (struct Unk02019e94 *) a0->mUnk_0c;
+        struct UnkU32x2 *v2 = (struct UnkU32x2 *) a0->mUnk_0c;
         if (v2->mUnk_00 != 0x4d444154) {
-            struct Unk02019e94 *v3;
+            struct UnkU32x2 *v3;
             u32 i;
 
             v3 = v2 + 1;
@@ -494,7 +490,7 @@ void func_02019e94(struct Unk02019f44 *a0, s32 a1) {
                 u32 v5 = v3->mUnk_04;
 
                 func_0201a0e0(a0, v4, (s32) (v3 + 1));
-                v3 = (struct Unk02019e94 *) ((u8 *) v3 + v5);
+                v3 = (struct UnkU32x2 *) ((u8 *) v3 + v5);
             }
         }
     } else {
@@ -614,16 +610,9 @@ struct Unk0201a190Y {
     /* 3c */ struct Unk0201a190Y *mUnk_3c[1];
 };
 
-struct Unk0201a190X {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 struct Unk0201a190W {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0201a190X mUnk_04;
+    /* 04 */ struct UnkU16x4 mUnk_04;
 };
 
 #pragma opt_strength_reduction off
@@ -633,10 +622,10 @@ void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1) {
     u32 n = *p++;
     for (u32 i = 0; i < n; i++) {
         u16 v5, v6, v7, v4;
-        v4 = ((struct Unk0201a190X *) p)->mUnk_00;
-        v5 = ((struct Unk0201a190X *) p)->mUnk_02;
-        v6 = ((struct Unk0201a190X *) p)->mUnk_04;
-        v7 = ((struct Unk0201a190X *) p)->mUnk_06;
+        v4 = ((struct UnkU16x4 *) p)->mUnk_00;
+        v5 = ((struct UnkU16x4 *) p)->mUnk_02;
+        v6 = ((struct UnkU16x4 *) p)->mUnk_04;
+        v7 = ((struct UnkU16x4 *) p)->mUnk_06;
         p += 2;
         s32 v8 = func_02019b08((v4 << 2) + 0x9e1);
         s32 v9 = func_02019b08((v4 << 2) + 0x9e2);
@@ -931,7 +920,7 @@ CMenuComponent::CMenuComponent() {
 
 CMenuComponent::~CMenuComponent() {}
 
-s32 CMenuComponent::func_v7(struct Unk0201a73cB *a1) {
+s32 CMenuComponent::func_v7(struct UnkS32x2 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

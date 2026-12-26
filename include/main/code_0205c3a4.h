@@ -1,15 +1,10 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct Unk0205e8b0Y;
 struct Unk020628b4;
-struct Unk0205d9b8 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
 struct Unk02061940 {
     /* 0 */ u32 mUnk_00_0 : 1;
     /* 0 */ u32 mUnk_00_1 : 31;
@@ -149,7 +144,7 @@ public:
     s32 func_0205d804();
     s32 func_0205d884();
     s32 func_0205d8c4();
-    struct Unk020bd320C *func_0205d9b8(s32 a1);
+    struct UnkU8x2 *func_0205d9b8(s32 a1);
     s32 func_0205e068(s32 a1);
     s32 func_0205e0d0(s32 a1);
     s32 func_0205e138(s32 a1);
@@ -235,7 +230,7 @@ public:
     void func_0205e2f0(s32 a1);
     s32 func_0205e3d8();
     s32 func_0205e3f8();
-    void func_0205e43c(struct Vec3 *a1, struct Unk0205e8b0Y *a2);
+    void func_0205e43c(struct Vec3 *a1, struct UnkS32x4 *a2);
     void func_0205e8b0();
     void func_0205e93c();
     s32 func_0205e970();

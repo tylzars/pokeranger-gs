@@ -1,12 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_020023ac.h"
 #include "screen_data_unpack.h"
 
-struct Unk02009e34;
 struct Unk02009e6c;
-struct Unk0200a084;
 struct Unk0200a910;
 struct Unk0200aa80;
 struct Unk0200d2f8;
@@ -15,7 +14,6 @@ struct Unk0200d52c;
 struct Unk0200d52cZ;
 struct Unk0200d540;
 struct Unk0200d540B;
-struct Unkov003_0210bb3cB;
 
 struct Unk02009e6c {
     /* 00 */ s32 mUnk_00;
@@ -35,16 +33,6 @@ struct Unk02009e6c {
         mUnk_14 = 0;
         mUnk_18 = 0;
     }
-};
-
-struct Unk0200a084 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
 };
 
 class CNCGRFile : public CBinaryFile {
@@ -131,25 +119,19 @@ struct Unk0200d540B {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov003_0210bb3cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
 extern const u16 data_02096c0c[];
 extern s32 (*data_020a227c[8])(...);
 
-s32 func_02009e6c(struct Unk02009e34 *a0, struct Unk02009e6c *a1);
+s32 func_02009e6c(struct UnkS32x8 *a0, struct Unk02009e6c *a1);
 s32 func_02009ec8(s32 a0, s32 a1);
-s32 func_0200a084(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a124(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a1bc(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a324(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a46c(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a504(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1);
-s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1);
+s32 func_0200a084(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a124(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a1bc(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a324(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a46c(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a504(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a59c(s32 a0, struct UnkS32x7 *a1);
+s32 func_0200a6e4(s32 a0, struct UnkS32x7 *a1);
 void *func_0200a82c(void *a0);
 void *func_0200a854(void *a0);
 void func_0200a894(struct Unk0200a910 *a0);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02111cf8.h"
 #include "ov003/code_021113a4.h"
 #include "ov003/code_0211a6a8.h"
@@ -136,7 +137,7 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
     u32 v4;
     u32 v3;
     s32 v2;
-    struct UnkStruct_02112084 *v6;
+    struct UnkS32x8 *v6;
     s32 v8;
     s32 v9;
     struct Unk020031ac *v10;
@@ -166,7 +167,7 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
                 v5->func_v10(&a1);
                 v5->mUnk_1d4 = 2;
                 v5->func_v6();
-                func_ov003_021008d8((Unkov003_02100394 *) ((u8 *) &data_ov003_02122cd8[2]), (Unkov003_021008d8 *) &a1,
+                func_ov003_021008d8((Unkov003_02100394 *) ((u8 *) &data_ov003_02122cd8[2]), (UnkS32x6 *) &a1,
                                     a3, (Unk0207178c *) &sp4c);
                 v5->mUnk_22c = a3;
                 s32 v8 = 0x60000 - a2.mUnk_04;
@@ -192,9 +193,9 @@ CSkyShotObject *func_ov003_02111e4c(CSkyShotObjectManage *a0, Unk020031ac a1, Un
 }
 
 void CSkyShotObjectManage::func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    UnkStruct_02112084 *v1;
+    UnkS32x8 *v1;
     CSkyContext *v2;
-    UnkStruct_02112084 *v3;
+    UnkS32x8 *v3;
 
     v1 = mUnk_18;
     v2 = data_ov003_02123148;

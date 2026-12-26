@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02010000.h"
 #include "main/code_0200fbcc.h"
@@ -18,7 +19,6 @@ struct Unk0204f230;
 class CSkyCapturePokemon;
 class CWaterEnemyObject;
 struct Unkov023_020d3420C;
-struct Unkov023_020d5a7cY;
 
 struct Unk020031ac;
 // The object a water blur entry draws.
@@ -44,7 +44,7 @@ public:
     public:
         CDrawBlur(CWaterActor *a1) : mUnk_0c(a1), mUnk_118(0) {}
         virtual ~CDrawBlur() {}
-        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CWaterActor *mUnk_0c;
@@ -64,7 +64,7 @@ public:
     }
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    s32 func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1);
+    s32 func_ov023_020d5a7c(struct UnkS32x3 *a1);
     s32 func_ov023_020d5b18(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -134,12 +134,6 @@ public:
 
 struct Unkov023_020d3420C {
     /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov023_020d5a7cY {
-    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };

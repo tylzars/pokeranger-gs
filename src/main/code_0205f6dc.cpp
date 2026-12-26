@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0205f6dc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -7,7 +8,7 @@
 #include "gx_inlines.h"
 
 void func_0205f6dc(s32 a0) {
-    struct Unk02009e34 b28;
+    struct UnkS32x8 b28;
     struct Unk02009e6c b0;
 
     func_02009e34(&b28);

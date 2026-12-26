@@ -12,7 +12,6 @@ struct Unkov002_020ff078;
 struct Unkov002_020e914c;
 struct Unkov002_020f7d84;
 struct Unkov002_020ff26c;
-struct Unkov002_020ffa38X;
 
 struct Unkov002_020ff26c {
     /* 000 */ u8 pad_00[0xa90];

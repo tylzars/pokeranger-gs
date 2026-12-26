@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
@@ -112,4 +113,4 @@ extern u8 data_020a3020[];
 
 extern u8 data_020a302c[];
 
-extern const struct Unk02022d24X data_02096ce8[11];
+extern const struct Unk02034e8cB data_02096ce8[11];

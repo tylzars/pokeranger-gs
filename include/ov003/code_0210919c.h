@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02009e6c.h"
@@ -15,7 +16,6 @@ class CSkyMenuState;
 class CSkyCaptureAddBrowserState;
 class CStaffrollContext;
 class CSkyContext;
-struct Unkov003_02109744Z;
 
 class CSkyCaptureAddBrowserState : public CSkyState {
 public:
@@ -33,7 +33,7 @@ public:
     s32 func_ov003_02109744(class CSkyContext *a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ void *mUnk_04;
-    /* 08 */ struct Unkov003_02109744Z *mUnk_08;
+    /* 08 */ struct Unkov003_020fb8a8C *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u16 mUnk_14;
@@ -42,11 +42,6 @@ public:
     /* 18 */ UnkStruct_0200ab40 mUnk_18;
     /* 90 */ CG2DCell *mUnk_90;
     /* 94 */ COBJText *mUnk_94;
-};
-
-struct Unkov003_02109744Z {
-    /* 00 */ s16 mUnk_00[16];
-    /* 20 */ u8 mUnk_20;
 };
 
 struct Unkov003_02109598 {

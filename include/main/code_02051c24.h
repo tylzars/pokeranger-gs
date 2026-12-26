@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02011414.h"
@@ -8,17 +9,6 @@
 struct Unk02051784Z;
 
 Unk020031ac;
-struct Unk02052688A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02052688B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
 class CActorEffect;
 
 class CLineBase {
@@ -39,10 +29,10 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02052688A *mUnk_18;
+    /* 18 */ struct UnkS32x2 *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct Unk02052688B *mUnk_20;
-    /* 24 */ struct Unk02052688A *mUnk_24;
+    /* 20 */ struct UnkS32x4 *mUnk_20;
+    /* 24 */ struct UnkS32x2 *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };
 

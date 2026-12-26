@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0201c47c.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -604,14 +605,8 @@ void func_0201da34(s32 obj) {
     data_020aa770.func_020091b0(0x1000107);
 }
 
-struct Unk0201dad8E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk0201dad8T {
-    /* 00 */ struct Unk0201dad8E mUnk_00[2];
+    /* 00 */ struct UnkS32x3 mUnk_00[2];
 };
 
 void func_0201dad8(s32 obj) {
@@ -694,7 +689,7 @@ void UnkStruct_0201c520::func_0201dd18() {
         func_0200b95c(&mUnk_780[0], GetObjCharVramMode(), v1, (void *) &mUnk_890);
         func_0200b95c(&mUnk_780[1], GetObjCharVramMode(), v1, (void *) &mUnk_898);
     }
-    struct Unk02007b08D *v2 = &mUnk_760[0];
+    struct UnkS32x2 *v2 = &mUnk_760[0];
     CG2DCell *v3 = &mUnk_540[0];
     v4 = 0;
     for (; v4 < 4; v4++) {

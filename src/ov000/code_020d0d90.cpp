@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov000/code_020d0d90.h"
 #include "code_020790cc.h"
 #include "ov000/code_020d0bcc.h"
@@ -14,7 +15,7 @@ static inline u32 func_ov000_020d0d90_inline(u32 a0, u32 a1) {
 }
 
 s32 func_ov000_020d0d90(u32 a0, s32 a1, u32 a2) {
-    struct Unkov000_020d0d08Z b0;
+    struct UnkS32x4 b0;
 
     a0 -= (u32) &DSProt_BSS + 0x1600;
     a0 += (u32) a1 >> 20;

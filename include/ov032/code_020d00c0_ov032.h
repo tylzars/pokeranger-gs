@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0205c3a4.h"
@@ -13,7 +14,7 @@ struct Unkov032_020d09f4 {
     /* 001b */ u8 mUnk_1b[0x7];
     /* 0022 */ u8 mUnk_22;
     /* 0023 */ u8 mUnk_23;
-    /* 0024 */ struct Unk0205d9b8 mUnk_24[500];
+    /* 0024 */ struct UnkU8x2 mUnk_24[500];
     /* 040c */ u8 mUnk_40c[31][0x200];
     /* 420c */ u8 mUnk_420c[31];
     /* 422b */ u8 pad_422b[0x1];

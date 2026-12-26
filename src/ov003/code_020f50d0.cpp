@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d0c58.h"
 #include "types.h"
 #include "main/code_02010000.h"
@@ -696,7 +697,7 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
 
     v1 = &mUnk_250[a1];
     v2 = data_ov003_0211e234;
-    v3 = func_ov003_020f4cf0((struct Unkov003_020f4cf0 *) func_v11());
+    v3 = func_ov003_020f4cf0((struct UnkS32x2 *) func_v11());
     v4 = mUnk_124;
     switch (v3) {
         case 1:
@@ -1264,7 +1265,7 @@ void func_ov003_020f727c(Unkov003_020f727c *a0, s32 a1, Unkov003_020f727cB *a2) 
     b0.mUnk_04 = a2;
     a2 = a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_20 : 0;
     a2->mUnk_0f = 1;
-    func_02055154((Unk02055154V *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_20 : 0), (Unk02055154U *) (&b0));
+    func_02055154((Unk02055154V *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_20 : 0), (UnkS32x2 *) (&b0));
 }
 
 s32 func_ov003_020f72cc(Unkov003_020f72cc *a0) {
@@ -1342,7 +1343,7 @@ void func_ov003_020f741c(CCapturePokemon *a0) {
     if (v2 != 0) {
         func_ov003_020f7fe8(v2);
     }
-    func_0200e920((Unk0200e724Z *) &data_ov003_0211e4dc, (Unk0200e61cZ *) a0->mUnk_1c);
+    func_0200e920((Unk0200e724Z *) &data_ov003_0211e4dc, (UnkS32x3 *) a0->mUnk_1c);
     a0->func_02010668(0, 0);
     ((Unk020ab014 *) ((Unk0200c638 **) &data_020ab014))->func_0200c530();
     func_02001034((s32) &data_020aa0c8, (s32) 3);

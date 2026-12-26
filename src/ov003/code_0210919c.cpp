@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "registers.h"
 #include "ov003/code_0210919c.h"
 #include "ov003/code_02116654.h"
@@ -57,7 +58,7 @@ struct Unkov003_0210919cX {
     /* 000 */ struct Unkov003_0210919cY mUnk_00[3];
     /* 300 */ s32 pad_300[24];
     /* 360 */ s32 mUnk_360;
-    /* 364 */ struct Unkov003_0210919cLine mUnk_364[2][0xc0];
+    /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
     /* 964 */ s32 mUnk_964;
     /* 968 */ s32 mUnk_968;
     /* 96c */ s32 mUnk_96c;
@@ -165,7 +166,7 @@ struct Unkov003_021095c4D {
     /* 00 */ u8 pad_00[0x60];
     /* 60 */ struct Unkov003_020d52bc mUnk_60;
     /* 88 */ u8 pad_88[0x4];
-    /* 8c */ struct Unkov003_02109744Z mUnk_8c;
+    /* 8c */ struct Unkov003_020fb8a8C mUnk_8c;
 };
 
 void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
@@ -338,14 +339,9 @@ void CSkyCaptureAddBrowserState::func_v4() {
 s32 func_02021c7c(...);
 s32 func_02021b1c(...);
 
-struct Unkov003_02109d30Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
-    struct Unkov003_02109d30Z sp0;
+    struct UnkS32x2 sp0;
     Unk0200b91c *pD = (Unk0200b91c *) &data_020aa7d4;
 
     if (mUnk_10 == 0) {

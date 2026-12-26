@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov030/code_020d226c.h"
 #include "code_02069274.h"
 #include "code_02094ec4.h"
@@ -68,12 +69,12 @@
 #include "ov002/code_021160d8.h"
 #include "main/code_0203e000.h"
 
-const struct Unkov030_020d226cU data_ov030_020d5738[12] = {
+const struct UnkS16x4 data_ov030_020d5738[12] = {
     {230, 2, 24, 24},  {236, 40, 16, 16}, {236, 136, 16, 16}, {80, 166, 96, 18}, {24, 40, 40, 48},  {72, 40, 40, 56},
     {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
 };
 
-static inline s32 Contains020d226c(const struct Unkov030_020d226cU *r, s32 x, s32 y) {
+static inline s32 Contains020d226c(const struct UnkS16x4 *r, s32 x, s32 y) {
     if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04) && y >= r->mUnk_02 &&
         y < (s16) (r->mUnk_02 + r->mUnk_06)) {
         return 1;
@@ -241,9 +242,6 @@ s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
     return v3;
 }
 
-struct Unkov030_020d27dcV {
-    s32 x, y;
-};
 void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -344,7 +342,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
         ((UnkStruct_020139a0 *) ((s32) ((void *) this) + 0x1b1ac))->func_020139a0((Unk020031ac *) ((s32) b8), a4);
         func_ov030_020d1ecc((struct Unkov030_020d1ecc *) this, *(s32 *) ((u8 *) this + 0x1b1fc) << 2);
         if (*(s32 *) ((u8 *) this + 0x1b200) != 0) {
-            struct Unkov030_020d27dcV *p = ((struct Unkov030_020d27dcV *) ((u8 *) this + 0x1afd8));
+            struct Unk020fa76cPos *p = ((struct Unk020fa76cPos *) ((u8 *) this + 0x1afd8));
             *(s32 *) b8 = *(s32 *) ((u8 *) this + 0x1afd8);
             *(s32 *) (b8 + 4) = p->y;
             *(s32 *) ((u8 *) b8 + 4) = (s32) (((s64) (*(s32 *) ((u8 *) this + 0x1b1fc) << 0x12) << 0xc) /
@@ -515,7 +513,7 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
     data_020b7b38.func_02041adc();
     v2 = &mUnk_10;
     v2->func_02012868();
-    func_0200e920((struct Unk0200e724Z *) (a1 + 0x18), (struct Unk0200e61cZ *) mUnk_c80);
+    func_0200e920((struct Unk0200e724Z *) (a1 + 0x18), (struct UnkS32x3 *) mUnk_c80);
     func_0201da34((s32) &data_020b4da4);
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
@@ -799,7 +797,7 @@ void CSignMemoInputState::func_v14() {
     }
     v5 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) &v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0,
                                        0, 0);
-    mUnk_c80 = (struct Unk0200e61cZ *) v5;
+    mUnk_c80 = (struct UnkS32x3 *) v5;
     ((CActor *) v4)->func_02010668((void *) mUnk_c80, 0);
     v4->func_v5(1, 0);
     v4->func_v9(0x80000, 0x60000);

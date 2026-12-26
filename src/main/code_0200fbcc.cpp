@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02000b98.h"
@@ -275,7 +276,7 @@ s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
     }
     v23 = v22 + 0x3c;
     if (v22 != 0) {
-        v22 = (s32) func_0200ed48((struct Unk0200ed48 *) v22, v2, v5, v6, v23, v7);
+        v22 = (s32) func_0200ed48((struct UnkS32x15 *) v22, v2, v5, v6, v23, v7);
     }
     func_0200ee10((struct Unk0200ed34 *) v22, &sp20, v1, a2, a3, v3, a5, a6, a7, a8, a9);
     return v22;
@@ -396,8 +397,8 @@ void func_0201029c(s32 *a0) {
     *a0 = 0;
 }
 
-void func_020102c8(struct Unk0200c9e4 **a0, struct Unkov002_02113460U *a1) {
-    *a0 = (struct Unk0200c9e4 *) (void *) func_0200c9e4(&data_020ab234, (s32) a1, (s32) 0);
+void func_020102c8(struct UnkS32x2 **a0, struct Unkov002_02113460U *a1) {
+    *a0 = (struct UnkS32x2 *) (void *) func_0200c9e4(&data_020ab234, (s32) a1, (s32) 0);
 }
 
 void func_020102e8(struct Unk0200f478 *a0) {

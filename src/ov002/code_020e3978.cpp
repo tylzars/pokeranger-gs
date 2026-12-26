@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e2f54.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -168,7 +169,7 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
         data_020bd32c.func_0205ca38(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_64);
-        func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
+        func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct UnkS32x3 *) v3);
     }
     mUnk_64 = 0;
     func_02012ae0(

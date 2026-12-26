@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_021159bc.h"
 #include "ov003/code_0211a6a8.h"
@@ -8,17 +9,10 @@
 #include "ov003/code_02117324.h"
 
 class CCaptureContext;
-struct Unkov003_0211db2cB;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e94d4Z;
 struct Unkov003_0210beb8;
 class CSkyCapturePlayer;
-
-struct Unkov003_0211db2cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 class CSkyCaptureContext : public CCaptureContext {
 public:
@@ -33,7 +27,7 @@ public:
     void func_ov003_021173fc();
 
     /* 204 */ s32 mUnk_204;
-    /* 208 */ struct Unkov003_0211db2cB mUnk_208[32];
+    /* 208 */ struct UnkS32x3 mUnk_208[32];
     /* 388 */ CSkyRatiButton mUnk_388;
     /* 564 */ CActorDataManage mUnk_564;
 };
@@ -67,10 +61,4 @@ void func_ov003_0211671c(struct Unkov003_02126550 *a0);
 void func_ov003_02116a60(CSkyCapturePlayer *a0);
 void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
 
-struct Unk0211da34E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-extern struct Unk0211da34E data_ov003_0211da34[2];
+extern struct UnkS32x3 data_ov003_0211da34[2];

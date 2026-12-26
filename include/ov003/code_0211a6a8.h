@@ -1,19 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
-
-struct Unkov003_02107494 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
 struct Unkov003_02126564 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov003_02107494 mUnk_08[8];
+    /* 08 */ struct Unk0200da64C mUnk_08[8];
 };
 
 struct Unkov003_02126550 {

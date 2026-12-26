@@ -1,12 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d6408_types.h"
 
 class CFieldPlayer;
 struct Unkov002_02104704Z;
-struct Unkov002_021244c8;
 
 class CFieldPlayerControl : public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
@@ -68,14 +68,4 @@ public:
     /* 78 */ Unk020031ac mUnk_78;
 };
 
-struct Unkov002_021244c8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-extern struct Unkov002_021244c8 data_ov002_021244c8[];
+extern struct UnkS32x7 data_ov002_021244c8[];

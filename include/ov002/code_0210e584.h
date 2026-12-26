@@ -5,22 +5,11 @@
 
 class CCommuContext;
 struct Unkov002_0210ea5cV;
-struct Unkov002_0210ea5cZ;
 struct Unkov002_02114490Z;
 
 struct Unkov002_0210ea5cV {
     /* 00 */ struct Unk020422a4C mUnk_00[3];
     /* 2a */ u8 pad_2a[0x16];
-};
-
-struct Unkov002_0210ea5cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
 };
 
 struct Unkov002_02114490Z {

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e8a64.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -130,11 +131,6 @@ void CFieldToGameOverState::func_v0(CFieldContext *a1) {
 
 void CFieldToGameOverState::func_v4(CFieldContext *a1) {}
 
-struct Unkov002_020e8d18U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern u8 data_ov002_021215dc[];
 extern u8 data_ov002_021215ec[];
 
@@ -145,7 +141,7 @@ static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, co
 
 void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
     CFieldContext *p1 = a1;
-    struct Unkov002_020e8d18U sp8;
+    struct UnkS32x2 sp8;
 
     if (p1->func_v11(-1)->mUnk_7f4 == 3) {
         CFieldPlayer *v1 = (p1->func_v11(-1));

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov032/code_020d00c0_ov032.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -200,19 +201,9 @@ void CDownloadMissionRestartScene::func_v7(s32 a1) {
     data_020b4da4.func_0201d6b4();
 }
 
-struct Unkov032_020d0840Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 void CDownloadMissionRestartScene::InitGraphics() {
     u8 sp20[32];
-    struct Unkov032_020d0840Z sp4;
+    struct UnkS32x7 sp4;
 
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
@@ -230,8 +221,8 @@ void CDownloadMissionRestartScene::InitGraphics() {
     data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
     func_020094f8(1, 1);
-    func_02009e34((struct Unk02009e34 *) sp20);
-    func_02009e64((struct Unk02009e34 *) sp20, 4);
+    func_02009e34((struct UnkS32x8 *) sp20);
+    func_02009e64((struct UnkS32x8 *) sp20, 4);
     sp4.mUnk_00 = 0;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 0;
@@ -242,7 +233,7 @@ void CDownloadMissionRestartScene::InitGraphics() {
     sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    func_02009e6c((struct UnkS32x8 *) sp20, (struct Unk02009e6c *) &sp4);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }

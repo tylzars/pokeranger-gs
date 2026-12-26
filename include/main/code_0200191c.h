@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02002150.h"
 #include "types.h"
 #include "code_02068e10.h"
@@ -8,8 +9,6 @@
 struct Unk02002218;
 struct Unk01ff8050B;
 struct Unk02001854;
-struct Unk02001994X;
-struct Unk02001d9cB;
 struct Unk02001f6c;
 struct Unk0200200cZ;
 struct Unk02002038Z;
@@ -59,18 +58,6 @@ struct Unk02001854 {
     /* 94 */ struct Unk01ff8050B *mUnk_94;
     /* 98 */ u8 pad_98[0x48];
     /* e0 */ struct Unk01ff8050B *mUnk_e0;
-};
-
-struct Unk02001994X {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk02001d9cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
 };
 
 struct Unk02001f6c {
@@ -175,7 +162,7 @@ public:
     CTouchPanel();
     virtual ~CTouchPanel();
     virtual void func_v2();
-    virtual s32 func_v3(struct Unk02001994X *a1) = 0;
+    virtual s32 func_v3(struct UnkU16x4 *a1) = 0;
     void func_02001854(s32 a1);
     void func_02001ab8();
     void func_02001798(s32 a1);
@@ -193,7 +180,7 @@ public:
     /* 14 */ s16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ s8 mUnk_17;
-    /* 18 */ struct Unk02001d9cB mUnk_18[2][4];
+    /* 18 */ struct UnkU16x2 mUnk_18[2][4];
     /* 38 */ s32 mUnk_38[2];
     /* 40 */ u8 mUnk_40;
     /* 41 */ u8 pad_41[0x1];
@@ -205,7 +192,7 @@ public:
     CTouchPanelDirect();
     s32 func_02001afc();
     virtual ~CTouchPanelDirect();
-    virtual s32 func_v3(struct Unk02001994X *a1);
+    virtual s32 func_v3(struct UnkU16x4 *a1);
 
     /* 44 */ u8 pad_44[0x48];
     /* 8c */ s32 mUnk_8c;
@@ -218,7 +205,7 @@ class CTouchPanelEmulator : public CTouchPanel {
 public:
     CTouchPanelEmulator();
     virtual ~CTouchPanelEmulator();
-    virtual s32 func_v3(struct Unk02001994X *a1);
+    virtual s32 func_v3(struct UnkU16x4 *a1);
 
     /* 44 */ u16 mUnk_44;
     /* 46 */ u16 mUnk_46;
@@ -280,7 +267,7 @@ public:
 
 class CTouchPanelNone : public CTouchPanel {
 public:
-    virtual s32 func_v3(struct Unk02001994X *a1);
+    virtual s32 func_v3(struct UnkU16x4 *a1);
 };
 
 struct UnkStruct_02001c9c {

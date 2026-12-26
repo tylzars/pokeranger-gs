@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "types.h"
@@ -22,7 +23,6 @@ struct Unk0200e018;
 struct Unk0200e3c0Z;
 class CScene;
 struct Unk0200e61cY;
-struct Unk0200e61cZ;
 struct Unk0200e724Z;
 struct Unk0200e9ccZ;
 struct Unk0200ed34;
@@ -90,14 +90,6 @@ struct Unk0200e724Z {
 struct Unk0200f478 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
-};
-
-struct Unk0200da64C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk0200ed34 {

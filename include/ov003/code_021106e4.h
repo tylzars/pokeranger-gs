@@ -4,7 +4,6 @@
 
 class CSkyEnemyObject;
 
-struct Unkov003_0210414cZ;
 class CSkyEnemyObject;
 struct Unkov003_0210a16c_5;
 class CSkyEnemyObject;

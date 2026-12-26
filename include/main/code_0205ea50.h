@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_0205f000.h"
 #include "types.h"
 
@@ -8,20 +9,9 @@ struct Unk0205cde0;
 class Unk020bd32c;
 struct Unk0205ebd4;
 struct Unk0205f0d0Z;
-struct Unk0205f364;
 struct Unk0205f4b0;
-struct Unk0205f634;
 class UnkStruct_02016094;
-struct Unk020a88c0;
 struct Unkov003_020e2fa4X;
-struct Unk020bd358A;
-
-struct Unk020bd358A {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
 
 struct Unk0205f2b4 {
     /* 00 */ u16 mUnk_00;
@@ -67,15 +57,6 @@ struct Unk0205f0d0Z {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk0205f364 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-};
-
 struct Unk0205f4b0 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -89,21 +70,8 @@ struct Unk0205f4b0 {
     /* 12 */ u16 mUnk_12;
 };
 
-struct Unk0205f634 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk020a88c0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 extern u8 data_020a8898[];
-extern struct Unk020a88c0 data_020a88c0[];
+extern struct UnkS32x4 data_020a88c0[];
 extern u8 data_020a8c80[];
 extern class UnkStruct_020bd3f4 data_020bd3f4;
 extern class UnkStruct_020bd4e8 data_020bd4e8;
@@ -116,7 +84,7 @@ void func_0205ebd4(struct Unk0205ebd4 *a0);
 void func_0205ee54(struct Unk0205ebd4 *a0, s32 a1, s32 a2);
 s32 func_0205ef30(void *a0, s32 a1);
 void func_0205f0d0(u8 *a0);
-struct Unk020a88c0 *func_0205f3e4(u32 a0);
+struct UnkS32x4 *func_0205f3e4(u32 a0);
 s32 func_0205f3fc(s32 a0);
 void func_0205f6c4(u8 *a0);
 void **func_0205f6b0(void **a0);

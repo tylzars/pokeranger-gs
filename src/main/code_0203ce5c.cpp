@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203ce5c.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
@@ -178,7 +179,7 @@ static inline s32 func_0203d128_inline2(s32 a, s32 b) {
 }
 
 struct Unk0203d128K {
-    /* 00 */ struct Unk0203d030D mUnk_00[8];
+    /* 00 */ struct UnkS16x2 mUnk_00[8];
 };
 
 void CEnvEffectMorpthPrimTri::func_0203d128() {

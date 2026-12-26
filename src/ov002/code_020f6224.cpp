@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f6224.h"
 #include "main/code_02010000.h"
 #include "main/code_0200191c.h"
@@ -261,7 +262,7 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
 
 void CFieldActor::func_v2(s32 a1) {
     CFieldContext *v6;
-    struct UnkStruct_020126e4B *v7;
+    struct UnkS16x3 *v7;
     void *v8;
     s32 v9;
     s32 i;
@@ -379,7 +380,7 @@ void CFieldActor::func_v2(s32 a1) {
         func_ov002_020db2ac((struct Unk02012e70 *) &v6->mUnk_22fc, (s32) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
-                if (func_ov002_020d9e58((CFieldContext *) v6, *(struct Unkov002_020d9e58Y *) &v5)) {
+                if (func_ov002_020d9e58((CFieldContext *) v6, *(struct UnkS32x2 *) &v5)) {
                     if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         ((UnkVirtuals *) mUnk_5b0[i])->func_v22(v9, -1, 0);
                     }
@@ -685,7 +686,7 @@ void func_ov002_020f7a40(CFieldActor *a0, s32 a1, s32 a2) {
         if (a0->mUnk_7c0 == 0) {
             data_020b617c.func_0202208c(v5);
         } else {
-            v9 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1, (struct Unkov002_020d8a9cY *) a0->func_v11(), 0,
+            v9 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1, (struct UnkS32x2 *) a0->func_v11(), 0,
                                      0x60, 0x15e);
             if (v9 > 0) {
                 data_020b617c.func_0202209c(v5, v9);
@@ -792,7 +793,7 @@ void CFieldActor::func_v10(struct Unk020031ac *param_1) {
 }
 
 void CFieldActor::func_ov002_020f7fdc() {
-    struct UnkStruct_020126e4B *v1;
+    struct UnkS16x3 *v1;
 
     v1 = mUnk_20.func_020126e4(0);
     if (v1) {

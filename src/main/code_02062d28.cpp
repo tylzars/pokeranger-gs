@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02062d28.h"
 #include "registers.h"
 #include "main/code_02000b98.h"
@@ -560,7 +561,7 @@ void CTutorialObject::func_v3() {
     if ((v1 & 0x20) == 0) {
         return;
     }
-    struct Unkov002_020ec5d8 sp0 = *(struct Unkov002_020ec5d8 *) func_v11();
+    struct UnkS32x2 sp0 = *(struct UnkS32x2 *) func_v11();
     func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(), (struct Unk0200b91c *) &data_020aa7d4,
                   (void *) &sp0);
 }
@@ -582,7 +583,7 @@ void CTutorialObject::func_02063f00() {
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unkov002_020e98a4 sp0;
+    struct UnkS32x4 sp0;
 
     v1 = mUnk_280 + 1;
     mUnk_280 = v1;
@@ -613,7 +614,7 @@ void CTutorialObject::func_02063f00() {
     }
 }
 
-void CTutorialObject::func_02064068(struct Unkov002_020ec5d8 *a1, s32 a2, s32 a3) {
+void CTutorialObject::func_02064068(struct UnkS32x2 *a1, s32 a2, s32 a3) {
     s32 v2;
     Unk020031ac *v3;
     s32 v4;
@@ -907,12 +908,12 @@ CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {
     s32 b1 = (s32) a1;
-    struct Unk020aa272 *v1;
+    struct UnkU16x4 *v1;
     s32 v2;
     u32 v3;
 
     CTutorialObject::func_v2(b1);
-    v1 = (struct Unk020aa272 *) &gGameData.mUnk_94.mUnk_42;
+    v1 = (struct UnkU16x4 *) &gGameData.mUnk_94.mUnk_42;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;
     v2 = mUnk_260;
@@ -930,7 +931,7 @@ void CTouchEmulation::func_v2(s32 a1) {
 }
 
 void func_02064558(struct Unk02063a0cB *a0) {
-    struct Unk020aa272 *gp = (struct Unk020aa272 *) &gGameData.mUnk_94.mUnk_42;
+    struct UnkU16x4 *gp = (struct UnkU16x4 *) &gGameData.mUnk_94.mUnk_42;
     s32 t0 = 3;
     s32 t1 = 0;
     gp->mUnk_06 = t0;
@@ -1067,10 +1068,10 @@ struct Unk02012e2c_3 {
     /* 1c */ struct Unk020020a4_7 mUnk_1c;
 };
 
-s32 func_02064640(struct Unkov002_020ec5d8 *a0) {
+s32 func_02064640(struct UnkS32x2 *a0) {
     s32 v1;
     struct Unk02012e2c_3 *v2;
-    struct Unkov002_020ec5d8 sp0;
+    struct UnkS32x2 sp0;
 
     v1 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
@@ -1080,11 +1081,11 @@ s32 func_02064640(struct Unkov002_020ec5d8 *a0) {
     return 0;
 }
 
-s32 func_02064684(struct Unk02064684Z *a0) {
+s32 func_02064684(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     struct Unk02064684Y *v3;
-    struct Unk02064684X b0;
+    struct UnkS32x2 b0;
 
     v1 = a0->mUnk_04 << 0xc;
     b0.mUnk_00 = a0->mUnk_00 << 0xc;

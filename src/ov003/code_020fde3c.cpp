@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020dd640.h"
 #include "ov003/code_020fde3c.h"
 #include "main/code_02000b98.h"
@@ -51,15 +52,9 @@ struct Unkov003_020eb7a8 {
     /* 4f8 */ struct Unkov003_020eb7a8B *mUnk_4f8;
 };
 
-struct Unkov003_020fde3c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov003_020fde3cC;
 
-s32 func_ov003_020fde3c(Unkov003_020fde3c *a0) {
+s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     s32 v10;
     s32 v1;
     Unkov003_020e45d8 *v2;

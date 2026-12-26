@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02034a9c.h"
 #include "fx_mtx44.h"
 #include "main/code_02000b98.h"
@@ -142,11 +143,6 @@ void CEnvEffectSnow::func_v27(s32 a1) {
     mUnk_170 = 1;
 }
 
-struct Unk0209cb44_2 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 // non-matching: regs
 static inline s32 func_02034a9c_inline() {
     return MATH_Rand16_i(&gRandContext, 0) & 0x7fff;
@@ -157,9 +153,9 @@ void CEnvEffectSnow::func_v29() {
         w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
         s32 v3 = mUnk_7c;
         if (!(v3 != 0x14 && (u32) (v3 - 0x1a) > 2)) {
-            w->mUnk_04 = ((struct Unk0209cb44_2 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00;
+            w->mUnk_04 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00;
         } else if (v3 == 0x13) {
-            w->mUnk_04 = (s32) (((s64) ((struct Unk0209cb44_2 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00 << 0xc) /
+            w->mUnk_04 = (s32) (((s64) ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00 << 0xc) /
                                 (s64) (k + 2 << 0xc));
         }
     }
@@ -269,7 +265,7 @@ void CEnvEffectSnow::func_v23(s32 a1) {
 
 void CEnvEffectSnow::func_v28() {}
 
-s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectSnow::func_v2(s32 a1, struct UnkS32x2 *a2) {
     reg_G3_MTX_RESTORE = 0;
     volatile Unk020031ac origin;
     s32 px = a2->mUnk_00 >> 12;

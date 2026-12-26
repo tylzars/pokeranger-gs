@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_02106bbc.h"
@@ -52,8 +53,8 @@ CSkyCaptureAfterState data_ov003_02125858;
 
 typedef s32 (*FN)(...);
 
-static inline Unkov003_02107494 *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
-    Unkov003_02107494 *v1 = a0->mUnk_14[a1].mUnk_08;
+static inline Unk0200da64C *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    Unk0200da64C *v1 = a0->mUnk_14[a1].mUnk_08;
     return &v1[a2];
 }
 

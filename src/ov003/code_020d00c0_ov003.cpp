@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020f3408.h"
 #include "main/code_02000b98.h"
@@ -27,11 +28,6 @@
 
 class CCaptureContext *data_ov003_0211dde0;
 
-struct Unkov003_020d00c0Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
 extern u8 data_ov003_0211de34[];
 
 u8 data_ov003_0211a78c[17] = "LoadResourceBase";
@@ -41,7 +37,7 @@ u8 data_ov003_0211ddf0[20];
 u8 data_ov003_0211de34[252];
 
 struct T6 {
-    struct Unkov003_020d00c0Z p[6];
+    struct UnkU16x2 p[6];
 };
 void func_ov003_020d00c0(void) {
     data_ov003_0211de30.func_ov003_020d0838();
@@ -62,19 +58,9 @@ void CCaptureScene::InitGraphics() {
     func_ov003_020d01a4();
 }
 
-struct Unkov003_020d01a4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 void CCaptureScene::func_ov003_020d01a4() {
     u8 sp20[32];
-    struct Unkov003_020d01a4Z sp4 __attribute__((aligned(4)));
+    struct UnkS32x7 sp4 __attribute__((aligned(4)));
     s32 t0;
     s32 t1;
 
@@ -93,7 +79,7 @@ void CCaptureScene::func_ov003_020d01a4() {
     sp4.mUnk_00 = 2;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 6;
-    func_02009e6c((Unk02009e34 *) sp20, (Unk02009e6c *) &sp4);
+    func_02009e6c((UnkS32x8 *) sp20, (Unk02009e6c *) &sp4);
     GX_SetVisiblePlane(0x13);
     ((s32(*)(...)) func_020094f8)(0, 3);
     ((s32(*)(...)) func_020094f8)(1, 2);

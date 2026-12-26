@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0204058c.h"
 #include "main/code_02040e90.h"
 #include "main/code_02040710.h"
@@ -70,7 +71,7 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040d1c(s32 a1) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk020031ac *a1, struct Unk02040d48C *a2) {
+s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk020031ac *a1, struct UnkS16x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -86,7 +87,7 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk020031ac *a1, 
     return 0;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct Unk02040d48C *a1) {
+s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct UnkS16x2 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -102,7 +103,7 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct Unk02040d48C *a1)
 }
 
 s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk020031ac *a1) {
-    struct Unk02040d48C b0;
+    struct UnkS16x2 b0;
 
     if (func_02040d48(a1, &b0) == 0) {
         return -1;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_0201c47c.h"
 #include "code_02094ec4.h"
@@ -66,7 +67,7 @@ void func_0201e56c(struct UnkStruct_0201e44c *a0) {
     if (a0->mUnk_af0 == 0) {
         return;
     }
-    struct Unk0200b300B *v1 = a0->mUnk_a70;
+    struct UnkS32x2 *v1 = a0->mUnk_a70;
     CG2DCell *v2 = &a0->mUnk_1f0[0];
     v3 = 0;
     gp = (Unk0200b91c *) &data_020aa7d4;

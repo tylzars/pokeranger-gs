@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02009e6c.h"
 #include "ov026/code_020db200.h"
 #include "main/code_02000b98.h"
@@ -33,7 +34,7 @@
 #include "registers.h"
 
 void CMultiPlayQuestSelectScene::func_v17() {
-    struct Unk02009e34 v1;
+    struct UnkS32x8 v1;
     struct Unk02009e6c v2;
 
     func_02009e34(&v1);
@@ -129,13 +130,8 @@ void CMultiPlayQuestSelectScene::func_ov026_020db6a4() {
     mUnk_10.func_02016750(1, 6, mUnk_2398->func_0200918c(0x10000f3, 4), 0, 0, 3, 0, 0);
 }
 
-struct Unkov026_020db744A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 void CMultiPlayQuestSelectScene::func_v24() {
-    struct Unkov026_020db744A *p;
+    struct UnkS32x2 *p;
 
     if (mUnk_23cc != 0 || mUnk_23c8 != mUnk_10.func_02017cc0()) {
         mUnk_23c8 = mUnk_10.func_02017cc0();
@@ -145,7 +141,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         func_v33();
         mUnk_23cc = 0;
     }
-    while ((p = (struct Unkov026_020db744A *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10)) != 0) {
+    while ((p = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10)) != 0) {
         func_v32(p->mUnk_00, p->mUnk_04);
         p->mUnk_00 = -1;
         p->mUnk_04 = -1;

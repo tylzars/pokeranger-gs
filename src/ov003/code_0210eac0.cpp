@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210eac0.h"
 #include "main/code_02012314.h"
 #include "main/code_02029ac4.h"
@@ -195,12 +196,12 @@ struct Unkov003_0210f230_3 *CSkyEnvEffectManage::func_ov003_0210eee4() {
     return 0;
 }
 
-static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct Unkov003_0210ef20X a1) {
+static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
     a0->mUnk_1e4 = a1.mUnk_00;
     a0->mUnk_1e8 = a1.mUnk_04;
     a0->mUnk_1ec = a1.mUnk_08;
 }
-static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Unkov003_0210ef20X a1) {
+static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
     a0->mUnk_1d4 = a1.mUnk_00;
     a0->mUnk_1d8 = a1.mUnk_04;
     a0->mUnk_1dc = a1.mUnk_08;
@@ -210,7 +211,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
     struct Unkov003_02100a38_2 *v1 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
     CSkyEnvEffect *v2 = (CSkyEnvEffect *) func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
-    struct Unkov003_0210ef20X pos;
+    struct UnkS32x3 pos;
     s32 y = mUnk_28;
     s32 z = -mUnk_1c;
 

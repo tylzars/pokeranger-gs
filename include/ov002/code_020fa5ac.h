@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
@@ -17,13 +18,7 @@ struct Unkov002_020e914c;
 struct Unkov002_020ec2b4;
 struct Unkov002_020faaec;
 struct Unkov002_020fe7dcC;
-struct Unkov002_020fe7dcD;
 class CFieldContext;
-
-struct Unkov002_020fe7dcD {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
 
 struct Unkov002_020faaec {
     /* 000 */ u8 pad_00[0x88];
@@ -37,7 +32,7 @@ struct Unkov002_020faaec {
     /* 0a4 */ s32 mUnk_a4;
     /* 0a8 */ s32 mUnk_a8;
     /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ struct Unkov002_020fe7dcD mUnk_b0;
+    /* 0b0 */ struct UnkU8x2 mUnk_b0;
     /* 0b2 */ u8 pad_b2[0x102];
     /* 1b4 */ s32 mUnk_1b4;
     /* 1b8 */ s32 mUnk_1b8;
@@ -66,11 +61,6 @@ struct Unkov002_020faaec {
 
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
 void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1);
-
-struct Unkov002_020fac80 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 struct Unkov002_020fae00B {
     /* 00 */ u8 pad_00[0x3f];

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 class CCapturePlayer;
 
@@ -23,7 +24,6 @@ struct Unkov003_020e4d48Z;
 struct Unkov003_020e4d80Z;
 struct Unkov003_020e4f10Z;
 struct Unkov003_020e4f88Z;
-struct Unkov003_020e5000Z;
 struct Unkov003_020e53e8Z;
 struct Unkov003_020e45d8;
 
@@ -58,15 +58,6 @@ struct Unkov003_020e4f88Z {
     /* 159 */ u8 mUnk_159;
 };
 
-struct Unkov003_020e5000Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
 struct Unkov003_020e53e8Z {
     /* 00 */ s32 pad_00[22];
     /* 58 */ s32 mUnk_58;
@@ -83,7 +74,7 @@ void func_ov003_020e4a34(struct Unkov003_020e45d8 *a0);
 s32 func_ov003_020e4ecc(struct Unkov003_020e45d8 **a0);
 s32 func_ov003_020e4f10(struct Unkov003_020e4f10Z **a0);
 s32 func_ov003_020e4f88(struct Unkov003_020e4f88Z **a0);
-s32 func_ov003_020e5000(struct Unkov003_020e5000Z a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_ov003_020e5000(struct UnkS32x6 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov003_020e53e8(struct Unkov003_020e53e8Z *a0, s32 a1);
 void func_ov003_020e4948(struct Unkov003_020e45d8 *a0);
 void func_ov003_020e4a8c(s32 *a0);

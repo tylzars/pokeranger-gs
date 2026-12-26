@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203b5f8.h"
 #include "registers.h"
 #include "main/code_02000b98.h"
@@ -41,7 +42,7 @@ void CEnvEffectEmitPrim::func_v7(struct Unk02033348B *a1) {
     mUnk_188[3] = b1->mUnk_3c[3];
     if (b1->mUnk_00) {
         mUnk_a0 = b1->mUnk_00;
-        mUnk_a4 = (struct Unk020292c4C *) b1->mUnk_04;
+        mUnk_a4 = (struct UnkS32x2 *) b1->mUnk_04;
         mUnk_80 = 8 << mUnk_a0->mUnk_20;
         mUnk_84 = 8 << mUnk_a0->mUnk_24;
     } else {
@@ -110,12 +111,6 @@ void CEnvEffectEmitPrim::func_v9() {
     mUnk_84 = 0;
 }
 
-struct Unk0203b964Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void CEnvEffectEmitPrim::func_v8(u32 a1) {
     s32 b1 = (s32) a1;
     s32 flag __attribute__((aligned(4)));
@@ -125,8 +120,8 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unk0203b964Z spc;
-    struct Unk0203b964Z sp0;
+    struct UnkS32x3 spc;
+    struct UnkS32x3 sp0;
 
     flag = 1;
     v1 = 0;
@@ -280,15 +275,15 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void CEnvEffectEmitPrim::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffectEmitPrim::func_v10(struct UnkS32x2 *a1, s32 a2) {
     mUnk_1a0 = a1->mUnk_00;
     mUnk_1a4 = a1->mUnk_04;
     mUnk_88 = a1->mUnk_00 >> 0xc;
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    Unk020291bcB *p2 = a2;
+s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct UnkS32x2 *a2) {
+    UnkS32x2 *p2 = a2;
     struct R6Pair {
         s32 x;
         s32 y;

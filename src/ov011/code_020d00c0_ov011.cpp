@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov011/code_020d00c0_ov011.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -67,39 +68,39 @@ void CSubMap001Scene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForLCDC(8);
     GX_SetOBJVRamModeChar(0x10);
-    func_02009e34((struct Unk02009e34 *) b32);
-    func_02009e64((struct Unk02009e34 *) b32, 0);
+    func_02009e34((struct UnkS32x8 *) b32);
+    func_02009e64((struct UnkS32x8 *) b32, 0);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0;
     b4.mUnk_0c = 3;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 1);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 1);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 1;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 2);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 2);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 2;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 3);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 3);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 3;
     b4.mUnk_0c = 1;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
     func_020094f8(0, 0);
     func_020094f8(1, 1);
     func_020094f8(2, 2);

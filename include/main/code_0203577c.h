@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02033348.h"
 
@@ -7,14 +8,13 @@ class IDrawableListener;
 class CEnvEffectVolcano;
 
 struct Unk02035dcc_2;
-struct Unk020291bcB;
 struct Unk02033348B;
 
 class CEnvEffectRuinThunderFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectRuinThunderFilter();
     virtual ~CEnvEffectRuinThunderFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v19();
@@ -28,7 +28,7 @@ class CEnvEffectVolcanoFilter : public CEnvEffectFilterBase {
 public:
     CEnvEffectVolcanoFilter();
     virtual ~CEnvEffectVolcanoFilter();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v23(s32 a1);

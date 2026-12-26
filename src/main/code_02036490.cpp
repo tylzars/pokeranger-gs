@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02036460.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -110,7 +111,7 @@ void CEnvEffectSnowFilter::func_v23(s32 a1) {
     func_02033eb0(1, a1);
 }
 
-s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 

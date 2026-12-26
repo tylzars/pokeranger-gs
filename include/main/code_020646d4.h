@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "print_memory_multibyte_write.h"
 
@@ -8,21 +9,9 @@ struct ScriptFunction;
 struct Unk01ff8050B;
 struct Unk02064210Y;
 struct Unk02064210Z;
-struct Unk02064640;
 struct Unk02064774Z;
 struct Unk0206486cZ;
-struct Unk020648e8Z;
-struct Unk02064910Z;
-struct Unk02064954X;
-struct Unk02064954Z;
-struct Unk020649acZ;
-struct Unk02064a08Z;
-struct Unk02064ac0Z;
-struct Unk02064af0Z;
-struct Unk02064bf4Z;
-struct Unk02064ca4Z;
 struct PrintOutputState;
-struct Unk02064fccB;
 struct Unk02065160;
 struct ScriptNameWords;
 struct Unk0206741cB;
@@ -57,14 +46,6 @@ struct Unk02064210Z {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unk02064640 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unk02064774Z {
     /* 000 */ s32 pad_00[44];
     /* 0b0 */ s32 mUnk_b0;
@@ -80,79 +61,12 @@ struct Unk0206486cZ {
     /* 260 */ s32 mUnk_260;
 };
 
-struct Unk020648e8Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02064910Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02064954X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02064954Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020649acZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk02064a08Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk02064ac0Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02064af0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk02064bf4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02064ca4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct PrintOutputState {
     /* 00 */ u8 *mBufferPos;
     /* 04 */ FILE *mFile;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 (*mCallback)(...);
-};
-
-struct Unk02064fccB {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x4];
 };
 
 struct Unk02065160 {
@@ -191,7 +105,7 @@ struct Unk02064f0cZ;
 void func_02064f0c(struct Unk02064f0cZ *a0);
 
 struct Unk020c1ca8 {
-    /* 00 */ struct Unk02064fccB *mUnk_00;
+    /* 00 */ struct Unk02008230C *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -223,36 +137,36 @@ extern struct Unk020c20c8 gScriptTables;
 
 s32 func_02064774(void);
 void func_020647a4(void);
-s32 func_0206482c(struct Unk02064640 *a0);
+s32 func_0206482c(struct UnkS32x5 *a0);
 s32 func_0206486c(s32 *a0);
 s32 func_02064890(s32 *a0);
-s32 func_020648e8(struct Unk020648e8Z *a0);
-s32 func_02064910(struct Unk02064910Z *a0);
-s32 func_02064954(struct Unk02064954Z *a0);
-s32 func_020649ac(struct Unk020649acZ *a0);
-s32 func_02064a08(struct Unk02064a08Z *a0);
+s32 func_020648e8(struct UnkS32x3 *a0);
+s32 func_02064910(struct UnkS32x3 *a0);
+s32 func_02064954(struct UnkS32x4 *a0);
+s32 func_020649ac(struct UnkS32x4 *a0);
+s32 func_02064a08(struct UnkS32x5 *a0);
 s32 func_02064a60(s32 *a0);
 s32 func_02064a98(s32 *a0);
-s32 func_02064ac0(struct Unk02064ac0Z *a0);
-s32 func_02064af0(struct Unk02064af0Z *a0);
-s32 func_02064b6c(struct Unk02064640 *a0);
+s32 func_02064ac0(struct UnkS32x2 *a0);
+s32 func_02064af0(struct UnkS32x5 *a0);
+s32 func_02064b6c(struct UnkS32x5 *a0);
 s32 func_02064bac(s32 *a0);
 s32 func_02064bd0(s32 *a0);
-s32 func_02064bf4(struct Unk02064bf4Z *a0);
-void func_02064c20(struct Unk02064910Z *a0);
-void func_02064c2c(struct Unk02064954Z *a0);
-void func_02064c38(struct Unk020649acZ *a0);
-void func_02064c44(struct Unk02064a08Z *a0);
+s32 func_02064bf4(struct UnkS32x2 *a0);
+void func_02064c20(struct UnkS32x3 *a0);
+void func_02064c2c(struct UnkS32x4 *a0);
+void func_02064c38(struct UnkS32x4 *a0);
+void func_02064c44(struct UnkS32x5 *a0);
 void func_02064c50(s32 *a0);
 void func_02064c5c(s32 *a0);
-void func_02064c98(struct Unk02064a08Z *a0);
-s32 func_02064ca4(struct Unk02064ca4Z *a0);
-s32 func_02064cc0(struct Unk02064640 *a0);
-s32 func_02064cfc(struct Unk02064640 *a0);
-s32 func_02064d3c(struct Unk02064640 *a0);
+void func_02064c98(struct UnkS32x5 *a0);
+s32 func_02064ca4(struct UnkS32x2 *a0);
+s32 func_02064cc0(struct UnkS32x5 *a0);
+s32 func_02064cfc(struct UnkS32x5 *a0);
+s32 func_02064d3c(struct UnkS32x5 *a0);
 void func_02064d7c(void);
 s32 func_02064d90(void);
-s32 func_02064da8(struct Unk02064640 *a0);
+s32 func_02064da8(struct UnkS32x5 *a0);
 s32 func_02064dc4(void);
 s32 func_02064ddc(void);
 s32 func_02064df4(s32 *a0);
@@ -263,7 +177,7 @@ s32 func_02064e5c(void);
 void func_02064e64(void);
 void func_02064e78(void);
 s32 func_02064e8c(s32 *a0);
-s32 func_02064ec4(struct Unk02064640 *a0);
+s32 func_02064ec4(struct UnkS32x5 *a0);
 struct Unk020c1ca8 *NopPrintWrapper(struct Unk020c1ca8 *a0);
 struct Unk020c1ca8 *NopPrintOutput(struct Unk020c1ca8 *a0);
 void FlushPrintFile(void);
@@ -280,10 +194,10 @@ struct ScriptFunction *FindFunctionEntry(struct Unk02065228 *a0, struct ScriptNa
 
 struct ScriptFunction *FindFunctionInBlocks(ScriptNameWords *a0, struct Unk02065228 **a1);
 void UnpackScriptName(s32 *a0, s32 a1);
-s32 func_020646d4(struct Unk020646d4 *a0);
-s32 func_02064728(struct Unk02064728 *a0);
-s32 func_020647c0(struct Unk02064728 *a0);
-s32 func_020648b4(struct Unk020648b4 *a0);
+s32 func_020646d4(struct UnkS32x3 *a0);
+s32 func_02064728(struct UnkS32x4 *a0);
+s32 func_020647c0(struct UnkS32x4 *a0);
+s32 func_020648b4(struct UnkS32x2 *a0);
 s32 func_02064c68(s32 *a0);
 s32 func_02064c80(s32 *a0);
 s32 func_02064ea8(void);
@@ -417,14 +331,6 @@ struct ScriptNameWords {
 
     /* 0 */ s32 mFirstWord;
     /* 4 */ s32 mSecondWord;
-};
-
-struct Unk0206588c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 struct Unk0206588cB {

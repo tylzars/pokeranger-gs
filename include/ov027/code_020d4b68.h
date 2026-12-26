@@ -11,24 +11,12 @@ struct Unkov027_020d22c0B;
 struct Unkov027_020d3cf4;
 struct Unkov027_020d4d18;
 struct Unkov027_020d54a0Z;
-struct Unkov027_020d5550Z;
-struct Unkov027_020d55fc;
 struct Unkov027_020eac90;
 struct Unkov027_020eacb0;
 
 struct Unkov027_020d54a0Z {
     /* 00 */ s32 pad_00[4];
     /* 10 */ u8 mUnk_10;
-};
-
-struct Unkov027_020d5550Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
-struct Unkov027_020d55fc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
 };
 
 s32 func_ov027_020d5498(void);

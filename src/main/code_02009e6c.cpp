@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -13,7 +14,7 @@
 
 const u16 data_02096c0c[14] = {8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0, 1, 0, 0, 0, 1, 0};
 
-s32 func_02009e6c(struct Unk02009e34 *a0, struct Unk02009e6c *a1) {
+s32 func_02009e6c(struct UnkS32x8 *a0, struct Unk02009e6c *a1) {
     s32 v1;
 
     v1 = data_020a227c[a0->mUnk_00](a0, a1);
@@ -127,7 +128,7 @@ s32 func_02009ec8(s32 a0, s32 a1) {
     return v1;
 }
 
-s32 func_0200a084(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a084(s32 a0, struct UnkS32x7 *a1) {
     s32 v1;
     s32 v2;
 
@@ -155,7 +156,7 @@ s32 func_0200a084(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-s32 func_0200a124(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a124(s32 a0, struct UnkS32x7 *a1) {
     s32 v1;
     s32 v2;
 
@@ -209,7 +210,7 @@ static inline void SetMainBG2ControlLargeBmp(int screenSize, int areaOver) {
     reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13));
 }
 
-s32 func_0200a1bc(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a1bc(s32 a0, struct UnkS32x7 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -268,7 +269,7 @@ static inline void SetMainBG3ControlDCBmp(int screenSize, int areaOver, int scre
     reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a324(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a324(s32 a0, struct UnkS32x7 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -302,7 +303,7 @@ s32 func_0200a324(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-s32 func_0200a46c(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a46c(s32 a0, struct UnkS32x7 *a1) {
     s32 v1;
     s32 v2;
 
@@ -329,7 +330,7 @@ s32 func_0200a46c(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-s32 func_0200a504(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a504(s32 a0, struct UnkS32x7 *a1) {
     s32 v1;
     s32 v2;
 
@@ -381,7 +382,7 @@ static inline void SetSubBG2ControlDCBmp(int screenSize, int areaOver, int scree
         (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a59c(s32 a0, struct UnkS32x7 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -440,7 +441,7 @@ static inline void SetSubBG3ControlDCBmp(int screenSize, int areaOver, int scree
         (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
 }
 
-s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1) {
+s32 func_0200a6e4(s32 a0, struct UnkS32x7 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 

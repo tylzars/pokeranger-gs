@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02028e3c.h"
 #include "ov002/code_020e8a64.h"
 #include "main/code_02000b98.h"
@@ -161,7 +162,7 @@ static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = c;
 }
 
-s32 CEnvEffectBase::func_v2(s32 a1, struct Unk020291bcB *p2) {
+s32 CEnvEffectBase::func_v2(s32 a1, struct UnkS32x2 *p2) {
     struct Unk02023f64 *a2 = (struct Unk02023f64 *) p2;
     struct Unk02023f64 v __attribute__((aligned(4)));
 
@@ -208,7 +209,7 @@ void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
 // non-matching: regs
 void CEnvEffectBase::func_020292c4(struct Unk02029298B *a1) {
     struct Unk020292c4B *v1 __attribute__((aligned(4)));
-    struct Unk020292c4C *v2;
+    struct UnkS32x2 *v2;
     u8 sp14[20];
 
     InitCommandList((struct Unk0207638cB *) sp14, mUnk_1c, 0x40);
@@ -284,7 +285,7 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
     mUnk_3c[a2] = FinishCommandList((struct Unk0207638cB *) sp0);
 }
 
-void CEnvEffectBase::func_02029624(struct Unk020292c4B *a1, struct Unk020292c4C *a2) {
+void CEnvEffectBase::func_02029624(struct Unk020292c4B *a1, struct UnkS32x2 *a2) {
     if (a1) {
         mUnk_a0 = a1;
         mUnk_a4 = a2;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_02106bbc.h"
@@ -111,7 +112,7 @@ void CSkyEventFlightState::func_v3() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (CDrawable *) this);
 }
 
-s32 CSkyEventFlightState::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyEventFlightState::func_v2(s32 a1, struct UnkS32x2 *a2) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     *(volatile s32 *) 0x400044c = 0;
     *(volatile s32 *) 0x4000440 = 1;

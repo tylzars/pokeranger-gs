@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020fe0e8.h"
 #include "main/code_02000b98.h"
@@ -149,7 +150,7 @@ s32 func_ov003_020fe2b8(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_020fe310(Unkov003_020fe310 *a0) {
+s32 func_ov003_020fe310(UnkS32x3 *a0) {
     CActor *v1 = (CActor *) data_ov003_0211e22c->func_ov003_020f3408(a0->mUnk_00);
 
     if (v1 != NULL) {

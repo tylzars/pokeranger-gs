@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0202d984.h"
 #include "main/code_0202d9c8.h"
 #include "g3_inlines.h"
@@ -80,13 +81,13 @@ void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
 
     v1 = p1->mUnk_00;
     mUnk_a0 = v1;
-    mUnk_a4 = (struct Unk020292c4C *) (p1->mUnk_04);
+    mUnk_a4 = (struct UnkS32x2 *) (p1->mUnk_04);
     mUnk_ec = MATH_Rand16_i(&gRandContext, 0x20) << 11;
     mUnk_70 = 0;
     mUnk_80 = 8 << v1->mUnk_20;
     mUnk_84 = 8 << v1->mUnk_24;
     v3 = p1->mUnk_0c;
-    mUnk_f0 = (Unk0202ea08C *) (p1->mUnk_08);
+    mUnk_f0 = (UnkS16x2 *) (p1->mUnk_08);
     v4 = p1->mUnk_0c;
     mUnk_f4 = v4;
     mUnk_f8 = ((v4 << 1) + 3 & ~3) + (v4 << 3) + 0x40;
@@ -132,12 +133,12 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
 }
 
 void CEnvEffectStormEdge::func_0202ea08() {
-    Unk020292c4C *v1;
+    UnkS32x2 *v1;
     Unk020292c4B *v2;
     s32 v3;
-    struct Unk0202ea08C *v4;
+    struct UnkS16x2 *v4;
     s32 v5;
-    struct Unk0202ea08C *v9;
+    struct UnkS16x2 *v9;
     s16 sp16;
     s16 sp14;
     u8 sp18[20];

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov022/code_020d00c0_ov022.h"
 #include "registers.h"
 #include "code_020744a4.h"
@@ -29,7 +30,7 @@ CBossProduceScene::CBossProduceScene() {}
 CBossProduceScene::~CBossProduceScene() {}
 
 void CBossProduceScene::InitGraphics() {
-    struct Unk02009e34 sp20;
+    struct UnkS32x8 sp20;
     struct Unk02009e6c screen;
 
     data_020aa2d4->func_02002960(0, "BossProduceScene.cpp", 0x34, __FUNCTION__);
@@ -95,17 +96,10 @@ void CBossProduceScene::InitGraphics() {
     func_02009e60((u8 *) &sp20);
 }
 
-struct Unkov022_020d03e8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 void CBossProduceScene::LoadResource() {
     CBossProduceScene *a0 = this;
-    struct Unkov022_020d03e8Z sp20;
-    struct Unkov022_020d03e8Z sp10;
+    struct UnkS32x4 sp20;
+    struct UnkS32x4 sp10;
 
     a0->mUnk_10 = 0;
     a0->mUnk_20 = data_020bd32c.func_0205c418(0);

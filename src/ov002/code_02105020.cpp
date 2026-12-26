@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210132c.h"
 #include "ov002/code_020d6408_types.h"
 #include "fixed_arctangent.h"
@@ -84,12 +85,12 @@ static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
 }
 
 s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
-    struct Unk0200d140B v2;
-    struct Unk0200d140C v1;
+    struct UnkS32x2 v2;
+    struct UnkS32x2 v1;
 
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
-    func_0200d140((struct Unk0200d140 *) ((u8 *) data_ov002_021260e0 + 0xb0), &v2, &v1);
+    func_0200d140((struct UnkS32x2 *) ((u8 *) data_ov002_021260e0 + 0xb0), &v2, &v1);
     mUnk_2de0.mUnk_10 = func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 1:
@@ -166,7 +167,7 @@ u16 CFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
 }
 
 struct Unkov002_02105514 *func_ov002_02105514(struct Unkov002_02105514 *a0) {
-    struct Unkov002_0210575c b0 = {0, 0, 0, 0};
+    struct UnkS32x4 b0 = {0, 0, 0, 0};
 
     a0->mUnk_00 = 0;
     a0->mUnk_04 = b0.mUnk_04;

@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
 
 struct UnkStruct_020dad98;
 
-struct Unk0205ac44;
 class UnkStruct_020596a0B {
 public:
     virtual ~UnkStruct_020596a0B();
@@ -110,7 +110,7 @@ struct CPlayerGauge {
     void func_02058928();
     void func_020589a4();
     BOOL func_02058ddc();
-    s32 func_0205ac44(struct Unk0205ac44 *a1, s32 a2);
+    s32 func_0205ac44(struct UnkS32x2 *a1, s32 a2);
 
     /* 0004 */ void *mUnk_04;
     /* 0008 */ s32 mUnk_08[3];

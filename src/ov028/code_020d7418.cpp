@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020d7418.h"
 #include "g3_inlines.h"
 #include "code_02079fa8.h"
@@ -55,9 +56,9 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
 typedef s32 (*FN)(...);
 s32 MTX_Identity44_(...);
 
-s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *a2) {
     struct Unkov028_020d7418 *a0 = (struct Unkov028_020d7418 *) this;
-    struct Unkov028_020d7418C *p2 = (struct Unkov028_020d7418C *) a2;
+    struct Unk0200d0a8 *p2 = (struct Unk0200d0a8 *) a2;
     a0->mUnk_10 = a1 + 1;
     Unk020031ac v1 = *(Unk020031ac *) p2;
     v1.mUnk_00 -= 0x80000;
@@ -275,7 +276,7 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
 
 struct Unkov028_020d7b08Y {
     /* 000 */ s32 pad_00[4];
-    /* 010 */ struct Unkov028_020d7b08Z mUnk_10;
+    /* 010 */ struct UnkS32x2 mUnk_10;
     /* 018 */ s32 pad_18[509];
     /* 80c */ u16 mUnk_80c[1];
     /* 80e */ u16 mUnk_80e[1];
@@ -285,7 +286,7 @@ struct Unkov028_020d7b08Y {
 
 void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     u32 v1;
-    struct Unkov028_020d7b08Z *v2;
+    struct UnkS32x2 *v2;
     u32 v3;
     s32 v4;
     s32 v5;
@@ -293,7 +294,7 @@ void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     u32 v7;
     s16 v8;
     s32 v9;
-    struct Unkov028_020d7b08Z *v10;
+    struct UnkS32x2 *v10;
     s32 v11;
     s32 v12;
     u16 v13;
@@ -347,7 +348,7 @@ void CDemoLine::func_ov028_020d7c40() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 CDemoLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);

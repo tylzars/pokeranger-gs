@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov007/code_020d00c0_ov007.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -76,7 +77,7 @@ void CSignScene::InitGraphics() {
     struct Unk02009e6c b4;
 
     InitRandom();
-    func_02009e34((struct Unk02009e34 *) b32);
+    func_02009e34((struct UnkS32x8 *) b32);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
     data_020aa7a0.func_02009dd0(7);
@@ -99,38 +100,38 @@ void CSignScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64((struct Unk02009e34 *) b32, 4);
+    func_02009e64((struct UnkS32x8 *) b32, 4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xc;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 5);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 5);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xd;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 6);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 6);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xe;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
-    func_02009e64((struct Unk02009e34 *) b32, 7);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
+    func_02009e64((struct UnkS32x8 *) b32, 7);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
     b4.mUnk_04 = 2;
     b4.mUnk_08 = 0xf;
     b4.mUnk_0c = 0;
     b4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) b32, &b4);
+    func_02009e6c((struct UnkS32x8 *) b32, &b4);
     func_020094f8(4, 0);
     func_020094f8(5, 1);
     func_020094f8(6, 2);
@@ -606,18 +607,11 @@ void CSignScene::func_v7(s32 a1) {
     data_020b4da4.func_0201d6b4();
 }
 
-struct Unkov007_020d1898Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 CSignScene::func_ov007_020d1898(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov007_020d1898Y sp8;
+    struct UnkS32x4 sp8;
 
     v1 = a1;
     mUnk_5924 = 0;
@@ -747,7 +741,7 @@ struct Unk02010668 *func_ov007_020d1d9c(s32 a0, s32 a1, s32 a2) {
 }
 
 void CSignScene::func_ov007_020d1dd8() {
-    struct Unkov007_020d1898Y sp14;
+    struct UnkS32x4 sp14;
 
     s32 v1 = mUnk_5a68;
     s32 v2 = v1 * 0xa8 / mUnk_5a60;

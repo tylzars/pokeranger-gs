@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "code_0206f624.h"
 #include "main/code_0206ffcc.h"
 #include "code_0206df9c.h"
@@ -51,8 +52,8 @@ void QueueLoadCommand(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
 }
 
 void SwitchToNextStrm(NNSSndStrmPlayer *a0) {
-    struct Unk020701a0Z b8;
-    struct Unk020701a0Z b0;
+    struct Unk02010d78 b8;
+    struct Unk02010d78 b0;
     s32 *v1;
     u8 v2;
     u16 v3;

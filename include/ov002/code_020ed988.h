@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02011414.h"
 #include "ov002/code_020d3a54.h"
@@ -10,7 +11,6 @@ struct Unkov002_020ee100;
 struct Unkov002_020edf6cY;
 struct Unkov002_020edc20_4;
 struct Unk01ff8050B;
-struct Unk0200327cB;
 struct Unkov002_020eddf0Z;
 struct Unkov002_020ede30Z;
 struct Unkov002_020ede70Z;
@@ -19,13 +19,6 @@ struct Unkov002_020edc20_3;
 struct Unk020031ac;
 
 class CFieldContext;
-struct Unk0200327cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
@@ -68,16 +61,16 @@ public:
     void func_ov002_020ee218(s32 a1);
     void func_ov002_020f1a90(CFieldContext *a1);
 
-    /* 7f4 */ struct Unk0200327cB mUnk_7f4;
+    /* 7f4 */ struct UnkS32x4 mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;
     /* 818 */ s32 mUnk_818;
     /* 81c */ IFieldCollisionListener *mUnk_81c;
-    /* 820 */ struct Unk0200327cB mUnk_820;
+    /* 820 */ struct UnkS32x4 mUnk_820;
     /* 830 */ s32 mUnk_830;
     /* 834 */ s32 mUnk_834;
     /* 838 */ s32 mUnk_838;
     /* 83c */ IFieldCollisionListener *mUnk_83c;
-    /* 840 */ struct Unk0200327cB mUnk_840;
+    /* 840 */ struct UnkS32x4 mUnk_840;
     /* 850 */ s32 mUnk_850;
     /* 854 */ s32 mUnk_854;
     /* 858 */ s32 mUnk_858;

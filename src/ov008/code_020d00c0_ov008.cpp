@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov008/code_020d00c0_ov008.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -64,7 +65,7 @@ CBrowserScene::CBrowserScene() {
 CBrowserScene::~CBrowserScene() {}
 
 void CBrowserScene::InitGraphics() {
-    struct Unk02009e34 b32;
+    struct UnkS32x8 b32;
     struct Unk02009e6c b4;
 
     data_020aa2d4->func_02002960(0, "BrowserScene.cpp", 0x48, __FUNCTION__);
@@ -848,11 +849,11 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
 void CBrowserScene::func_ov008_020d286c() {
     s32 a0 = (s32) this;
     s32 v1;
-    struct Unk02017ca0 *v2;
+    struct UnkS32x2 *v2;
 
     v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x2c));
+        v2 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x2c));
         if (!v2) {
             break;
         }

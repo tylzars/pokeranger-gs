@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d18d8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -504,19 +505,12 @@ void CCaptureContext::func_ov003_020d2284() {
     }
 }
 
-struct Unkov003_020d2320B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-static inline struct Unkov003_020d2320B *func_ov003_020d2320_inline(s32 a) {
-    return (struct Unkov003_020d2320B *) (a + 0x13c);
+static inline struct UnkU16x4 *func_ov003_020d2320_inline(s32 a) {
+    return (struct UnkU16x4 *) (a + 0x13c);
 }
 
 void CCaptureContext::func_ov003_020d2320() {
-    struct Unkov003_020d2320B *p = func_ov003_020d2320_inline((s32) &data_020b797c);
+    struct UnkU16x4 *p = func_ov003_020d2320_inline((s32) &data_020b797c);
 
     data_020bd31c->func_020586c8();
     data_020bd31c->func_0205a4dc(0, 0);
@@ -558,14 +552,14 @@ void CCaptureContext::func_ov003_020d2320() {
         func_0200e9cc((void *) v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
         func_0200e9cc((void *) v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    func_ov003_020d3ff8((s32) this, (struct Unkov003_0211da34 *) data_ov003_0211a914, 0x17);
+    func_ov003_020d3ff8((s32) this, (struct UnkS32x3 *) data_ov003_0211a914, 0x17);
     if (::func_ov003_020d40cc(this) != 0) {
-        func_ov003_020d3ff8((s32) this, (struct Unkov003_0211da34 *) data_ov003_0211a89c, 4);
+        func_ov003_020d3ff8((s32) this, (struct UnkS32x3 *) data_ov003_0211a89c, 4);
         func_0200e9cc(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
         ((CCaptureBG *) (((u8 *) this + 0xcc)))->func_020419e8(0x1aac, 0x1aad);
         return;
     }
-    func_ov003_020d3ff8((s32) this, (struct Unkov003_0211da34 *) data_ov003_0211a8cc, 6);
+    func_ov003_020d3ff8((s32) this, (struct UnkS32x3 *) data_ov003_0211a8cc, 6);
     if (mUnk_b0 != 0) {
         mUnk_b0->func_ov003_020d5610();
     }
@@ -984,7 +978,7 @@ void func_ov003_020d3198(s32 a0) {
         b[0] = link->mUnk_04;
         b[1] = link->mUnk_06;
     }
-    func_ov003_020e4824((Unkov003_020e4824C **) manager, 0, (Unkov003_020e4824B *) b, count);
+    func_ov003_020e4824((Unkov003_020e4824C **) manager, 0, (UnkU8x2 *) b, count);
 }
 #pragma opt_propagation reset
 
@@ -1268,7 +1262,7 @@ void CCaptureContext::func_v19() {
         e->mUnk_04 = func_ov003_020d16d8(v);
         e->mUnk_06 = func_ov003_020d1774(v);
         e->mUnk_01 = func_ov003_020d1700(v);
-        struct Unkov003_020d17c8 *q = func_ov003_020d17c8(v);
+        struct UnkS32x2 *q = func_ov003_020d17c8(v);
         e->mUnk_08 = ((s32 *) q)[0] >> 0xc;
         e->mUnk_0a = ((s32 *) q)[1] >> 0xc;
     }
@@ -1542,15 +1536,9 @@ void func_ov003_020d3fe8(void *a0) {
     ((CCaptureContext *) a0)->func_ov003_020d3d80(4);
 }
 
-struct Unkov003_0211da34 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-void func_ov003_020d3ff8(s32 a0, struct Unkov003_0211da34 *a1, s32 a2) {
+void func_ov003_020d3ff8(s32 a0, struct UnkS32x3 *a1, s32 a2) {
     u8 *ge4dc = (u8 *) &data_ov003_0211e4dc;
-    struct Unkov003_0211da34 *v1;
+    struct UnkS32x3 *v1;
     s32 v2;
 
     v1 = a1;
@@ -1669,7 +1657,7 @@ CCaptureBeforeEventActorDataManage::~CCaptureBeforeEventActorDataManage() {}
 
 CCapturePokemonSkillActorDataManage::~CCapturePokemonSkillActorDataManage() {}
 
-void func_ov003_020d43e4(struct Unkov003_020d43e4 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_020d43e4(struct UnkS32x2 *a0, s32 a1, s32 a2, s32 a3) {
     if (a3 >= 1) {
         OS_Terminate();
     }

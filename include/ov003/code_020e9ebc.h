@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e470.h"
@@ -7,13 +8,11 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov003/code_020f88bc.h"
 
-struct Unk0200e61cZ;
 struct Unk02055e5cV;
 class CPokemonSkill;
 struct Unkov003_020e9ef8B;
 struct Unkov003_0211e4dc;
 struct Unk0205f25c;
-struct Unk02042074;
 struct Unkov003_020ea56cV;
 
 struct Unk02055e5cV {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0201c000.h"
 
@@ -9,11 +10,9 @@ struct Unk02021700B;
 struct Unk020228ec;
 struct Unk02056c28;
 struct Unk02056f20B;
-struct Unk020570ecU;
 struct Unk020570ecV;
 class CActor;
 struct Unk02057630;
-struct Unk02057768Z;
 struct Unk02057784;
 
 struct Unk020228ec {
@@ -25,11 +24,6 @@ struct Unk020228ec {
     /* 248 */ s32 mUnk_248;
     /* 24c */ u8 pad_24c[0x4];
     /* 250 */ s32 mUnk_250;
-};
-
-struct Unk020570ecU {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk020570ecV {
@@ -53,11 +47,6 @@ struct Unk02057630 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk02057768Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02057784 {
     /* 0 */ u32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -76,7 +65,7 @@ s32 func_020576f8(void);
 void func_02057708(s32 *a0);
 void func_0205773c(s32 *a0);
 s32 func_02057754(void);
-s32 func_02057768(struct Unk02057768Z *a0);
+s32 func_02057768(struct UnkS32x2 *a0);
 s32 func_02057784(struct Unk02057784 *a0);
 s32 func_020577c0(struct Unk02057784 *a0);
 s32 func_02057800(struct Unk02057784 *a0);

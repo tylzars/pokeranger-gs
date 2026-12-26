@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02005e20.h"
 #include "main/code_0200ab40.h"
@@ -12,7 +13,6 @@
 struct Unk01ff8050B;
 struct Unk02007b08;
 struct Unk02008230B;
-struct Unk02008230C;
 struct Unk02008cdcZ;
 struct Unk02008e30;
 struct Unk02008ea4;
@@ -21,15 +21,9 @@ struct Unk02009354B;
 struct CG2DCell;
 struct Unk0200bb78;
 struct Unk0201a5f8;
-struct Unk02041b64;
 struct Unk020a1e78;
 struct Unk020aa714;
 struct Unk020b7c7c;
-
-struct Unk02008230C {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x4];
-};
 
 struct Unk02008230B {
     /* 0 */ u8 mUnk_00;
@@ -82,11 +76,6 @@ struct Unk0201a5f8 {
     /* e0 */ s32 mUnk_e0;
 };
 
-struct Unk02041b64 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk020aa714 {
     Unk020aa714();
     ~Unk020aa714();
@@ -105,7 +94,7 @@ struct Unk020b7c7c {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk0200bb78 *mUnk_1c;
-    /* 20 */ struct Unk02041b64 *mUnk_20;
+    /* 20 */ struct UnkS32x2 *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 mUnk_2c[0xc];

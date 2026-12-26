@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020ebd18.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -142,11 +143,6 @@ struct Unkov003_020ec24cW {
     /* eda */ u16 mUnk_eda;
 };
 
-struct Unkov003_020ebe90Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
@@ -169,7 +165,7 @@ void func_ov003_020ebe90(struct Unkov003_020ec24cW *a0, s32 a1) {
     s32 v15;
     CActor *v16;
     CActor *v17;
-    struct Unkov003_020ebe90Y sp0;
+    struct UnkS32x2 sp0;
 
     v1 = a0->mUnk_ed0;
     if (!v1 || !((v2 = a0->mUnk_ec4))) {

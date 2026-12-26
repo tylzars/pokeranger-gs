@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov027/code_020d68c0.h"
 #include "types.h"
 #include "code_020d0848.h"
@@ -426,7 +427,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d6edc() {
     }
 }
 
-struct Unkov027_020eacbc data_ov027_020eacbc;
+struct UnkS32x2 data_ov027_020eacbc;
 
 extern u16 data_ov027_020ea9e8[];
 

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210b420.h"
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov002/code_020db61c.h"
@@ -127,7 +128,7 @@ void CCommuPlayer::func_v2(s32 a1) {
         return;
     }
     v1 = func_v11();
-    ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(Unkov002_02113180Y *) &v1->mUnk_00);
+    ((CCommuTextPrimitive *) &mUnk_1248)->func_v9(*(UnkS32x2 *) &v1->mUnk_00);
     ((CCommuTextPrimitive *) &mUnk_1248)->func_v5(a1);
 }
 

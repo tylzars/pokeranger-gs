@@ -1,42 +1,23 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02010000.h"
 
 class CSkyContext;
 
-struct R02104bf0 {
-    s32 x, y, w, h;
-};
 struct Unkov003_02115d3c_2;
 struct Unkov003_02115bac;
 struct Unkov003_02115bac_3;
-struct Unkov003_02115e80;
-struct Unkov003_02115eacZ;
 
 struct Unkov003_02115f94 {
     /* 0 */ u8 pad_00[0xc];
     /* c */ struct Unkov003_02115bac *mUnk_0c;
 };
 
-struct Unkov003_02115e80 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov003_02115eacZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov003_0211644cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov003_0211644c {
-    s32 func_ov003_0211644c(s32 a1, Unkov003_0211644cB *a2);
-    void func_ov003_021165e8(s32 a1, R02104bf0 a2, s32 a3, s32 a4);
+    s32 func_ov003_0211644c(s32 a1, UnkS32x2 *a2);
+    void func_ov003_021165e8(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4);
     void func_ov003_02116654(s32 a1, Vec3 a2, s32 a3, s32 a4);
     void func_ov003_021166b8(s32 a1, s32 a2, s32 a3);
 
@@ -67,7 +48,7 @@ struct Unkov003_0211617c {
     void func_ov003_021161e0();
     void func_ov003_0211621c();
     void func_ov003_02116228(CSkyContext *a1);
-    s32 func_ov003_021162cc(s32 a1, R02104bf0 a2, s32 a3, s32 a4);
+    s32 func_ov003_021162cc(s32 a1, Unk020f4380Box a2, s32 a3, s32 a4);
     s32 func_ov003_02116348(s32 a1, Vec3 a2, s32 a3, s32 a4);
     s32 func_ov003_021163c4(s32 a1, s32 a2, s32 a3);
 

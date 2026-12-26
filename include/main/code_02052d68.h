@@ -1,14 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "types.h"
 
 struct Unk01ff8050B;
 struct Unk02021700B;
 struct Unk02053650;
-struct Unk0205444c;
-struct Unk02054498;
-struct Unk02054520;
 struct Unk02055da8B;
 struct Unk02055da8C;
 struct Unkov003_0211e4dc;
@@ -55,10 +53,10 @@ public:
     virtual ~CPokemonSkill();
     virtual void func_v2(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v3(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v4(CSkyCapturePokemon *a1, struct Unk0205444c *a2);
-    virtual void func_v5(CSkyCapturePokemon *a1, struct Unk02054498 *a2);
+    virtual void func_v4(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
+    virtual void func_v5(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
     virtual void func_v6(CSkyCapturePokemon *a1, s32 a2);
-    virtual void func_v7(CSkyCapturePokemon *a1, struct Unk02054520 *a2);
+    virtual void func_v7(CSkyCapturePokemon *a1, struct UnkS32x2 *a2);
     virtual void func_v8(CSkyCapturePokemon *a1, s32 a2);
     virtual void func_v9();
     virtual s32 func_v10(s32 a1);

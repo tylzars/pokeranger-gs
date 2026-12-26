@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov024/code_020d00c0_ov024.h"
 #include "registers.h"
 #include "color_blend_and_background_affine.h"
@@ -129,7 +130,7 @@ void CPlayerSelectScene::LoadResource() {
 
 void func_ov024_020d05a4(s32 a0) {
     s32 v1;
-    const struct Unkov024_020d05a4Z *v2;
+    const struct UnkS32x5 *v2;
     s32 v3;
     CActor *v4;
     CActor *v5;
@@ -168,7 +169,7 @@ void func_ov024_020d05a4(s32 a0) {
     data_020b4da4.func_0201cccc(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
 
-const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
+const struct UnkS32x5 data_ov024_020d1118[10] = {
     {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2},
     {0x253f, 0x80000, 0x54000, 0x2000, 1}, {0x253f, 0x7e000, 0x54000, 0, 1},
     {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
@@ -332,9 +333,9 @@ void CPlayerSelectScene::func_v7(s32 a1) {
     data_020b4da4.func_0201d6b4();
 }
 
-const struct Unkov024_020d1108 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
+const struct UnkS16x4 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
 
-static inline BOOL func_ov024_020d0d18_inline(const struct Unkov024_020d1108 *r, s16 x, s16 y) {
+static inline BOOL func_ov024_020d0d18_inline(const struct UnkS16x4 *r, s16 x, s16 y) {
     if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04)) {
         if (y >= r->mUnk_02 && y < (s16) (r->mUnk_02 + r->mUnk_06)) {
             return TRUE;

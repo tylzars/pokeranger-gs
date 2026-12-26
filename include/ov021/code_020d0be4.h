@@ -1,13 +1,9 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_0200d000.h"
 #include "main/code_02013b3c.h"
 #include "types.h"
-
-struct Unkov021_020d04e4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 class CNameEntryUsScene : public CScene {
 public:
@@ -41,7 +37,7 @@ public:
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ s32 mUnk_23a8;
     /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ struct Unkov021_020d04e4 mUnk_23b0[8];
+    /* 23b0 */ struct UnkS32x2 mUnk_23b0[8];
     /* 23f0 */ s32 mUnk_23f0;
     /* 23f4 */ s32 mUnk_23f4;
     /* 23f8 */ s32 mUnk_23f8[3][60];

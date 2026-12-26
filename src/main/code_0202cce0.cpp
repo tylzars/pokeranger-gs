@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0202ccb0.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -348,7 +349,7 @@ static inline void func_0202d824_inline(s32 a, s32 b, s32 c) {
     G3_Translate(a, b, c);
 }
 
-s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectRain::func_v2(s32 a1, struct UnkS32x2 *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
     struct Unk02023f64 *a = (struct Unk02023f64 *) a2;
     s32 x;

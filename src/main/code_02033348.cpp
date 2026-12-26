@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02033348.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
@@ -43,7 +44,7 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     s32 v6;
     struct Unk02033348E *v7;
     s16 v8;
-    struct Unk020292c4C *v9;
+    struct UnkS32x2 *v9;
     s32 i;
     struct Unk0207638cB b0 __attribute__((aligned(4)));
 
@@ -343,7 +344,7 @@ void CEnvEffectPrimTri::func_v23(s32 a1) {
     a0->mUnk_e8 = 6;
 }
 
-s32 CEnvEffectPrimTri::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectPrimTri::func_v2(s32 a1, struct UnkS32x2 *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
@@ -396,9 +397,9 @@ void CEnvEffectFilterBase::func_v28(struct Unk02033348B *a1) {
 
     v1 = b1->mUnk_14;
     func_02029678(b1->mUnk_08, b1->mUnk_0c, b1->mUnk_10, v1, 0);
-    func_02029624((struct Unk020292c4B *) b1->mUnk_00, (struct Unk020292c4C *) b1->mUnk_04);
+    func_02029624((struct Unk020292c4B *) b1->mUnk_00, (struct UnkS32x2 *) b1->mUnk_04);
     mUnk_a8.mUnk_00 = (Unk020292c4B *) (mUnk_a0);
-    mUnk_a8.mUnk_04 = (Unk020292c4C *) (mUnk_a4);
+    mUnk_a8.mUnk_04 = (UnkS32x2 *) (mUnk_a4);
     mUnk_a8.mUnk_14 = 0x3f;
     mUnk_a8.mUnk_08 = 0;
     mUnk_a8.mUnk_0c = 0;

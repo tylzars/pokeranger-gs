@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0211f2f8.h"
 #include "ov002/code_020dbab8.h"
 #include "ov002/code_020ed988.h"
@@ -22,13 +23,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 
-struct Unkov002_0211f2f8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-s32 func_ov002_0211f2f8(struct Unkov002_0211f2f8 *a0) {
+s32 func_ov002_0211f2f8(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
     UnkStruct_020d3894 *v3;
@@ -43,20 +38,7 @@ s32 func_ov002_0211f2f8(struct Unkov002_0211f2f8 *a0) {
     return 0;
 }
 
-struct Unkov002_0211f340 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov002_0211f45c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-s32 func_ov002_0211f340(struct Unkov002_0211f340 *a0) {
+s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
@@ -66,7 +48,7 @@ s32 func_ov002_0211f340(struct Unkov002_0211f340 *a0) {
 
     out.mUnk_00 = pos.mUnk_00 + (v1 << 0xc);
     out.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*(const struct Unk020031ac *) ((struct Unkov002_0211f45c *) &out),
+    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*(const struct Unk020031ac *) ((struct UnkS32x4 *) &out),
                                                      v3);
     return 0;
 }
@@ -109,7 +91,7 @@ s32 func_ov002_0211f3d8(void) {
     return 0;
 }
 
-s32 func_ov002_0211f45c(struct Unkov002_0211f45c *a0) {
+s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
     s32 v1 = a0->mUnk_04;
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
@@ -139,7 +121,7 @@ s32 func_ov002_0211f4e8(void) {
     return v1;
 }
 
-s32 func_ov002_0211f50c(struct Unkov002_0211eda8 *a0) {
+s32 func_ov002_0211f50c(struct UnkS32x3 *a0) {
     data_ov002_021261ec.func_ov002_020ddd6c(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

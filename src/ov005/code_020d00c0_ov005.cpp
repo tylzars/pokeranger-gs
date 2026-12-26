@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov005/code_020d00c0_ov005.h"
 #include "main/code_0205f000.h"
 #include "main/code_0200da64.h"
@@ -45,7 +46,7 @@ s32 CCommuAreaChangeScene::func_v2() {
 
 void CCommuAreaChangeScene::func_v3() {}
 
-static struct Unkov005_020d1040 data_ov005_020d1040[32];
+static struct UnkS32x3 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
 static struct Unkov005_020d13a0 data_ov005_020d13a0;
 
@@ -73,11 +74,6 @@ struct Unkov005_020d0154X {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ struct Unkov005_020d0154Y *mUnk_08;
-};
-
-struct Unkov005_020d0154V {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
 };
 
 static inline struct Unk020422a4C *FieldInit_inline4(s32 a) {
@@ -238,8 +234,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         }
                         if (data_020b874c.mUnk_20 != 0x18) {
                             s32 r = func_02003234(10000);
-                            struct Unkov005_020d0154V *g =
-                                (struct Unkov005_020d0154V *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
+                            struct UnkU16x2 *g =
+                                (struct UnkU16x2 *) data_020bcf5c.func_0204b9a8(e->mUnk_06);
 
                             if (r < g->mUnk_00) {
                                 data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;

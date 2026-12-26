@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_02105590.h"
 #include "ov002/code_02105bc4.h"
 #include "ov002/code_02105b6c.h"
@@ -126,7 +127,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, s32 a1, Unk020031ac *a2) {
 }
 
 void func_ov002_0210575c(struct Unkov002_02105514 *a0) {
-    struct Unkov002_0210575c b0 = {0, 0, 0, 0};
+    struct UnkS32x4 b0 = {0, 0, 0, 0};
 
     a0->mUnk_00 = 0;
     a0->mUnk_04 = b0.mUnk_04;
@@ -143,9 +144,9 @@ void func_ov002_0210575c(struct Unkov002_02105514 *a0) {
 }
 
 void func_ov002_021057e0(struct Unkov002_02105590 *a0) {
-    struct Unkov002_0210575c *v1 __attribute__((aligned(4)));
+    struct UnkS32x4 *v1 __attribute__((aligned(4)));
     u8 *v2;
-    struct Unkov002_0210575c sp0;
+    struct UnkS32x4 sp0;
 
     v1 = &sp0;
     v1->mUnk_00 = 0;

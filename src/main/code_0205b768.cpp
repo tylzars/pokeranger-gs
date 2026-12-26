@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0205b768.h"
 #include "code_02074a94.h"
 #include "main/code_02000b98.h"

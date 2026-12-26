@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d55cc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -66,26 +67,26 @@ void CCaptureUpperNormalScreen::func_v3() {
     u8 b28[32];
     struct Unk02009e6c b0;
 
-    func_02009e34((Unk02009e34 *) b28);
+    func_02009e34((UnkS32x8 *) b28);
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    func_02009e64((Unk02009e34 *) b28, 5);
+    func_02009e64((UnkS32x8 *) b28, 5);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 6;
     b0.mUnk_0c = 0;
     b0.mUnk_10 = 0;
-    func_02009e6c((Unk02009e34 *) b28, &b0);
-    func_02009e64((Unk02009e34 *) b28, 7);
+    func_02009e6c((UnkS32x8 *) b28, &b0);
+    func_02009e64((UnkS32x8 *) b28, 7);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 3;
     b0.mUnk_04 = 2;
     b0.mUnk_08 = 5;
     b0.mUnk_0c = 1;
-    func_02009e6c((Unk02009e34 *) b28, &b0);
+    func_02009e6c((UnkS32x8 *) b28, &b0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     func_020094f8(7, 1);
@@ -353,7 +354,7 @@ void CCaptureUpperNormalScreen::func_v10() {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unkov003_020d68d4Y b8;
+    struct UnkS32x4 b8;
 
     v1 = mUnk_2528 >> 4 << 1;
     v2 = FX_SinCosTable_[v1];

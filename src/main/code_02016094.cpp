@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02016094.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -301,7 +302,7 @@ s32 UnkStruct_02016094::func_0201692c(s32 a1) {
     struct Unk020169a8Z *a0 = (struct Unk020169a8Z *) this;
     CTouchPanel *v1;
     s32 v2;
-    struct Unk0201692cX b0;
+    struct UnkS32x2 b0;
 
     v1 = gGameData.func_02001d9c();
     if (a0->mUnk_125c == 0) {
@@ -322,7 +323,7 @@ s32 UnkStruct_02016094::func_0201692c(s32 a1) {
 s32 func_020169a8(struct Unk020169a8Z *a0) {
     CTouchPanel *v1;
     s32 v2;
-    struct Unk020169a8X b0;
+    struct UnkS32x2 b0;
 
     v1 = gGameData.func_02001d9c();
     if (a0->mUnk_125c == 0) {
@@ -360,11 +361,11 @@ s32 func_02016a28(struct Unk020169a8Z *a0, void *a1, s32 a2) {
                 v6 = v4->mUnk_bc;
                 if (v6 == 1) {
                     if (a2 != 0) {
-                        if (v4->mUnk_04 != 0 && v4->func_v7((struct Unk0201a73cB *) a1) != 0) {
+                        if (v4->mUnk_04 != 0 && v4->func_v7((struct UnkS32x2 *) a1) != 0) {
                             ((UnkVirtuals *) v4)->func_v8(0, 0);
                             return v4->mUnk_08;
                         }
-                    } else if (v4->func_v7((struct Unk0201a73cB *) a1) != 0) {
+                    } else if (v4->func_v7((struct UnkS32x2 *) a1) != 0) {
                         ((UnkVirtuals *) v4)->func_v8(0, 0);
                         return v4->mUnk_08;
                     }
@@ -1758,9 +1759,9 @@ s32 func_020188bc(struct Unk020188bc *a0) {
     return 1;
 }
 
-void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4) {
+void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
     void *v1;
-    struct Unk0200baf8B b44;
+    struct UnkU8x4 b44;
 
     v1 = a0->mUnk_27c[a1].mUnk_00;
     func_0200baf8((struct Unk0200baf8 *) (a1 == 0 ? (s32) data_020aa7d4 : (s32) &data_020aa7d4[1]), &b44,
@@ -1778,7 +1779,7 @@ void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c 
     return v1;
 }
 
-CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4) {
+CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct UnkS32x4 *a3, s32 a4) {
     CBGText *v2;
 
     v2 = a0->mUnk_27c[a1].mUnk_04;

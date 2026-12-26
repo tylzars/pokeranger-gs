@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210a808.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -127,7 +128,7 @@ CCommuField::CCommuField() : mUnk_1c(0) {}
 CCommuField::~CCommuField() {}
 
 void CCommuField::InitGraphics() {
-    struct Unk02009e34 v0;
+    struct UnkS32x8 v0;
     struct Unk02009e6c v1;
     u32 v2;
 
@@ -230,7 +231,7 @@ struct Unkov002_0210adb0G {
 };
 
 extern s32 data_ov002_0212c264;
-struct Unkov002_0210ea5cZ data_ov002_0212c268[32];
+struct Unkov002_0212c268 data_ov002_0212c268[32];
 void *operator new(unsigned long a);
 void func_020226a8(void);
 

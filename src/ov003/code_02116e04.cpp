@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02116e04.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02116654.h"
@@ -205,7 +206,7 @@ void CSkyCaptureContext::func_v8() {
 
 extern u8 data_ov003_0211da4c[];
 
-struct Unk0211da34E data_ov003_0211da34[2] = {
+struct UnkS32x3 data_ov003_0211da34[2] = {
     {0x1ab0, 1, 0x45},
     {0x1aaf, 1, 0x45},
 };
@@ -213,12 +214,12 @@ struct Unk0211da34E data_ov003_0211da34[2] = {
 void func_ov003_02117150(CSkyCaptureContext *a0) {
     s32 v1;
 
-    func_ov003_020d3ff8((s32) a0, (struct Unkov003_0211da34 *) data_ov003_0211da4c, (s32) 0x12);
+    func_ov003_020d3ff8((s32) a0, (struct UnkS32x3 *) data_ov003_0211da4c, (s32) 0x12);
     v1 = data_020bd508.mUnk_02;
     if ((v1 & 1) != 0) {
         return;
     }
-    func_ov003_020d3ff8((s32) a0, (struct Unkov003_0211da34 *) &data_ov003_0211da34[v1 >> 1], 1);
+    func_ov003_020d3ff8((s32) a0, (struct UnkS32x3 *) &data_ov003_0211da34[v1 >> 1], 1);
 }
 
 void CSkyCaptureContext::func_v10() {
@@ -263,7 +264,7 @@ void CSkyCaptureContext::func_ov003_02117324() {
 
     for (v1 = 0; v1 < mUnk_204; v1++) {
         func_0200e920((Unk0200e724Z *) ge4dc,
-                      (Unk0200e61cZ *) ((s32) func_0200e61c((CActorDataManage *) ge4dc, mUnk_208[v1].mUnk_00,
+                      (UnkS32x3 *) ((s32) func_0200e61c((CActorDataManage *) ge4dc, mUnk_208[v1].mUnk_00,
                                                             mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08)));
     }
     mUnk_204 = 0;

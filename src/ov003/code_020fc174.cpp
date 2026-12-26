@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020fc174.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
@@ -76,7 +77,7 @@ s32 CCaptureCheckReleaseState::ProcMain(Unkov003_020fc174B *a1, s32 a2, CCapture
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
                 ((CActor *) mUnk_30)
-                    ->func_02010668((void *) ((Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc,
+                    ->func_02010668((void *) ((UnkS32x3 *) func_0200e61c(&data_ov003_0211e4dc,
                                                                              mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)),
                                     0);
                 mUnk_30->func_v5(1, 1);

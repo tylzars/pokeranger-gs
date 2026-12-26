@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_020096fc.h"
 #include "registers.h"
 #include "code_02079c48.h"
@@ -282,7 +283,7 @@ void func_02009e14(struct Unk02009dfc *a0) {
     a0->mUnk_04 = 0x10;
 }
 
-void func_02009e34(struct Unk02009e34 *a0) {
+void func_02009e34(struct UnkS32x8 *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 2;
@@ -295,7 +296,7 @@ void func_02009e34(struct Unk02009e34 *a0) {
 
 void func_02009e60(u8 *a0) {}
 
-void func_02009e64(struct Unk02009e34 *a0, s32 a1) {
+void func_02009e64(struct UnkS32x8 *a0, s32 a1) {
     a0->mUnk_00 = a1;
 }
 

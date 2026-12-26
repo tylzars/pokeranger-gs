@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210dc60.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -232,7 +233,7 @@ void func_ov003_0210dfd4(s32 a0, s32 a1, s32 a2) {
     p->mUnk_10[0].mUnk_08 = *(Vec3 *) a2;
 }
 
-s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
 

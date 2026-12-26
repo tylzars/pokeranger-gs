@@ -15,13 +15,6 @@ public:
     virtual CActor *func_v8();
 };
 
-struct Unkov002_0210575c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unkov002_02105590 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

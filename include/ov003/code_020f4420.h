@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "ov003/code_020f3408.h"
@@ -27,7 +28,6 @@ struct Unkov003_020edb9cN;
 struct Unkov003_020edb9cO;
 struct Unkov003_020f49f0Z;
 class CCaptureCommandManage;
-struct Unkov003_020f4cf0;
 struct Unkov003_020f7ae0;
 
 struct Unkov003_020edb9cM {
@@ -373,13 +373,8 @@ struct Unkov003_020f49f0Z {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-struct Unkov003_020f4cf0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 s32 func_ov003_020f49f0(void *a0, struct Unkov003_020f49f0Z **a1, CCaptureCommandManage *a2, u8 *a3);
 void func_ov003_020f4a14(CCapturePokemon *a0, struct Unkov003_020f4a14 *a1);
 void func_ov003_020f4cc0(struct Unk020108b8 *a0);
-s32 func_ov003_020f4cf0(struct Unkov003_020f4cf0 *a0);
+s32 func_ov003_020f4cf0(struct UnkS32x2 *a0);
 s32 func_ov003_020f4d64(Unk020031ac *a0, Unk020031ac *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5);

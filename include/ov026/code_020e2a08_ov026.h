@@ -5,7 +5,6 @@
 class CMultiPlayQuestResultScene;
 class CMultiPlaySealInfo;
 class UnkStruct_02016094;
-struct Unkov026_020d1f9c;
 struct Unkov026_020e2d6cX;
 struct Unkov026_020e2d6cY;
 struct Unkov026_020e2d6cZ;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d59f4.h"
 #include "code_020793dc.h"
 #include "main/code_02000b98.h"
@@ -43,7 +44,7 @@ void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
     mUnk_1d4 = 1;
 }
 
-s32 CWaterActor::func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1) {
+s32 CWaterActor::func_ov023_020d5a7c(struct UnkS32x3 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -173,7 +174,7 @@ void func_ov023_020d5ca0(CWaterActor::CDrawBlur *p, s32 a1, s32 a2, s32 a3, s32 
     p->mUnk_10[0].mUnk_0c = 0x1f;
 }
 
-s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CWaterActor::CDrawBlur::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

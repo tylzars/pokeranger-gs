@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203271c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -248,7 +249,7 @@ struct Unk02032e1c {
 
 void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0 *a1) {
     a0->mUnk_a8.mUnk_00 = (Unk020292c4B *) (a0->mUnk_a0);
-    a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_a4);
+    a0->mUnk_a8.mUnk_04 = (UnkS32x2 *) (a0->mUnk_a4);
     a0->mUnk_a8.mUnk_14 = 0x10;
     a0->mUnk_a8.mUnk_08 = 0;
     a0->mUnk_a8.mUnk_0c = 0;
@@ -311,7 +312,7 @@ void func_02032f8c(CEnvEffectRain *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3) 
 struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
-s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct UnkS32x2 *a2) {
     Unk02032cb8P v1;
 
     G3_RestoreMtx(0);
@@ -333,7 +334,7 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct Unk0202cd98C *a2) {
     s32 index __attribute__((aligned(4))) = a1;
 
     mUnk_27c[index].mUnk_00 = (struct Unk020292c4B *) mUnk_1a0[index];
-    mUnk_27c[index].mUnk_04 = (struct Unk020292c4C *) mUnk_1b4[index];
+    mUnk_27c[index].mUnk_04 = (struct UnkS32x2 *) mUnk_1b4[index];
     mUnk_27c[index].mUnk_14 = 0x10;
     mUnk_27c[index].mUnk_08 = 0;
     mUnk_27c[index].mUnk_0c = 0;

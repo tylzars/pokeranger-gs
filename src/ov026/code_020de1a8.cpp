@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020de1a8.h"
 #include "ov026/code_020dc6d0.h"
 #include "code_02073038.h"
@@ -70,8 +71,8 @@ extern s32 data_ov026_020e69c4[];
 s32 func_ov026_020ddc28(...);
 
 CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
-    struct Unkov026_020d1f9c *v2;
-    struct Unkov026_020d1f9c *v1;
+    struct UnkS32x2 *v2;
+    struct UnkS32x2 *v1;
 
     mUnk_04 = 0;
     v1 = mUnk_1c;
@@ -134,7 +135,7 @@ void func_ov026_020de3ac(struct Unkov026_020de3ac *a0, s32 a1) {
 }
 
 s32 func_ov026_020de3b4(s32 a0) {
-    return func_ov026_020d1ff0((struct Unkov026_020d1f9c *) (a0 + 0x1c)) > 0;
+    return func_ov026_020d1ff0((struct UnkS32x2 *) (a0 + 0x1c)) > 0;
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de3d0() {

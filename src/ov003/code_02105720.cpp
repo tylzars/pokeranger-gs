@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02105720.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_0211a6a8.h"
@@ -119,13 +120,13 @@ struct Unk020b617c_46 {
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ s32 mUnk_b0;
-    /* 00b4 */ struct Unkov002_020e98a4 mUnk_b4;
+    /* 00b4 */ struct UnkS32x4 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;
     /* 00c8 */ s32 mUnk_c8;
     /* 00cc */ u8 pad_cc[0x1c];
     /* 00e8 */ s32 mUnk_e8;
     /* 00ec */ s32 mUnk_ec;
-    /* 00f0 */ struct Unk02013d90 mUnk_f0;
+    /* 00f0 */ struct UnkS32x8 mUnk_f0;
     /* 0110 */ u8 pad_110[0x14];
     /* 0124 */ u16 mUnk_124;
     /* 0126 */ u8 pad_126[0x2];

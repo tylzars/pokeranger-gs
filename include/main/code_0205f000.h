@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "main/code_02022000.h"
 #include "types.h"
 
 struct Unk0204b9a8;
 struct Unk0205f2b4;
-struct Unk02042074;
 
 struct Unk0205f4b0;
 struct Unk0205f25c {

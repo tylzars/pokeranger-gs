@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
 struct Unk020b6468_11;
@@ -81,16 +82,11 @@ public:
     /* ca */ u8 pad_ca[0x2];
 };
 
-struct Unk02096c58 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
-extern const struct Unk02096c58 data_02096c58[];
-extern const struct Unk02096c58 data_02096c6a[];
-extern const struct Unk02096c58 data_02096c76[];
-extern const struct Unk02096c58 data_02096c82[];
-extern const struct Unk02096c58 data_02096cac[];
+extern const struct UnkU16x2 data_02096c58[];
+extern const struct UnkU16x2 data_02096c6a[];
+extern const struct UnkU16x2 data_02096c76[];
+extern const struct UnkU16x2 data_02096c82[];
+extern const struct UnkU16x2 data_02096cac[];
 
 s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1);
 void func_0202359c(UnkStruct_020287f4 *a0);

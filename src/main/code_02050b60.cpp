@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02050b60.h"
 #include "main/code_02053fac.h"
 #include "main/code_0200910c.h"
@@ -54,14 +55,8 @@ struct Unk02056d9c_3 {
     /* 00 */ u8 pad_00[0x1c];
 };
 
-struct Unk02056d9cD_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk02056d9cC_2 {
-    /* 00 */ struct Unk02056d9cD_3 mUnk_00;
+    /* 00 */ struct UnkS32x3 mUnk_00;
 };
 
 struct Unk02050bd8_2 {
@@ -343,7 +338,7 @@ void CActorEffect::func_v25() {
             }
             break;
         case 4: {
-            struct Unk0205103cB *b = &a->mUnk_224_B;
+            struct Unk0205f634 *b = &a->mUnk_224_B;
             b->mUnk_04 += b->mUnk_06;
             a->mUnk_b0.func_02013a88(b->mUnk_04, a->mUnk_1f0);
             if (a->mUnk_240 != 0) {
@@ -419,7 +414,7 @@ void CActorEffect::func_v25() {
             case 7: {
                 struct Unk0205103cD *b = &a->mUnk_224_D;
                 a->mUnk_b0.func_02013a88(b->mUnk_14, b->mUnk_08);
-                a->mUnk_208 = *(struct Unk0205103cG *) func_v11();
+                a->mUnk_208 = *(struct UnkS32x2 *) func_v11();
                 func_0205103c_inline3(a, a->mUnk_124, a->mUnk_160 << 7);
                 break;
             }
@@ -431,14 +426,8 @@ struct Unk02056d9c_4 {
     /* 00 */ u8 pad_00[0x1c];
 };
 
-struct Unk02056d9cD_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk02056d9cC_3 {
-    /* 00 */ struct Unk02056d9cD_4 mUnk_00;
+    /* 00 */ struct UnkS32x3 mUnk_00;
 };
 
 struct Unk02050bd8_3 {

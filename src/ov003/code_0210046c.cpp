@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210046c.h"
 #include "ov003/code_0210eac0.h"
 #include "code_0207178c.h"
@@ -207,12 +208,6 @@ void func_ov003_021005cc(Unkov003_021005ccX_2 *a0) {
     VEC_Normalize((const Vec3 *) a0->mUnk_48, (Vec3 *) a0->mUnk_108);
 }
 
-struct Unkov003_021007a8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 func_ov003_021007a8(Unkov003_021007a8 *a0, Unk0207178c *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
@@ -235,7 +230,7 @@ s32 func_ov003_021007a8(Unkov003_021007a8 *a0, Unk0207178c *a1, s32 *a2, s32 *a3
     s64 v19;
     s32 v20;
     s64 v21;
-    struct Unkov003_021007a8Z sp0;
+    struct UnkS32x3 sp0;
     s32 q5;
 
     MTX_MultVec43((const Vec3 *) a1, (const MtxFx43 *) &a0->mUnk_a4, (Vec3 *) &sp0);
@@ -271,7 +266,7 @@ s32 func_ov003_021007a8(Unkov003_021007a8 *a0, Unk0207178c *a1, s32 *a2, s32 *a3
     return 1;
 }
 
-void func_ov003_021008d8(Unkov003_02100394 *a0, Unkov003_021008d8 *a1, s32 a2, Unk0207178c *a3) {
+void func_ov003_021008d8(Unkov003_02100394 *a0, UnkS32x6 *a1, s32 a2, Unk0207178c *a3) {
     struct Vec3 b24;
     struct Vec3 b12;
     struct Vec3 b0;
@@ -292,8 +287,8 @@ s32 func_ov003_02100968(Unkov003_02100394 *a0, Unk0207178c *a1) {
 }
 
 s32 func_ov003_02100998(Unkov003_021007a8 *a0, Unk0207178c *a1) {
-    struct Unk0200316cB b8;
-    struct Unk0200316cB b0;
+    struct UnkS32x2 b8;
+    struct UnkS32x2 b0;
 
     b8.mUnk_00 = a1->mUnk_00.x - a0->mUnk_104->mUnk_00;
     b8.mUnk_04 = a1->mUnk_00.z - a0->mUnk_104->mUnk_08;
@@ -779,9 +774,9 @@ void CStaffrollContext::func_ov003_02101ce0() {
 }
 
 void CSkyContext::func_ov003_02101d48(s32 a1) {
-    struct Unk0200e61cZ *v1;
+    struct UnkS32x3 *v1;
 
-    v1 = (Unk0200e61cZ *) func_0200e61c(&mUnk_e08, a1, 0, 5);
+    v1 = (UnkS32x3 *) func_0200e61c(&mUnk_e08, a1, 0, 5);
     if (v1 == 0) {
         return;
     }
@@ -837,7 +832,7 @@ void CSkyColorFilter::func_ov003_02101ef8() {
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
 }
 
-s32 CSkyColorFilter::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSkyColorFilter::func_v2(s32 a1, UnkS32x2 *a2) {
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;
@@ -964,12 +959,12 @@ s32 func_ov003_0210229c(s32 *a0) {
     return v4;
 }
 
-s32 func_ov003_021022d4(Unkov003_02102e28 *a0) {
+s32 func_ov003_021022d4(UnkS32x7 *a0) {
     data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
-s32 func_ov003_021022f0(Unkov003_02102e28 *a0) {
+s32 func_ov003_021022f0(UnkS32x7 *a0) {
     ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
@@ -984,7 +979,7 @@ s32 func_ov003_0210230c(s32 *a0) {
     return v1->func_02022664(*a0);
 }
 
-s32 func_ov003_02102334(Unkov003_02102e28 *a0) {
+s32 func_ov003_02102334(UnkS32x7 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1010,7 +1005,7 @@ s32 func_ov003_02102370(void) {
     return 0;
 }
 
-s32 func_ov003_021023a4(Unkov003_02102e28 *a0) {
+s32 func_ov003_021023a4(UnkS32x7 *a0) {
     (data_ov003_02123148)->func_ov003_0210199c((void *) a0->mUnk_00);
     return 0;
 }

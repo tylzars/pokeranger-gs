@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02109db8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -54,8 +55,8 @@ static inline s32 func_ov003_0210a16c_inline(Unkov003_0210a16cF *a0) {
 
 void CSkyActor::func_v2(s32 a1) {
     if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline((Unkov003_0210a16cF *) mUnk_224)) {
-        struct Unk0200e61cZ *v1 =
-            (Unk0200e61cZ *) func_0200e61c((CActorDataManage *) mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
+        struct UnkS32x3 *v1 =
+            (UnkS32x3 *) func_0200e61c((CActorDataManage *) mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 
         func_02010668(v1, 0);
@@ -180,19 +181,7 @@ void CSkyActor::func_ov003_0210a704() {
     func_v9(sp4 << 0xc, sp0 << 0xc);
 }
 
-struct Unkov003_0210a74cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_0210a74cV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-void func_ov003_0210a74c(CSkyActor *a0, Unkov003_0210a74cX *a1, Unkov003_0210a74cX *a2) {
+void func_ov003_0210a74c(CSkyActor *a0, UnkS32x2 *a1, UnkS32x2 *a2) {
     s32 v12;
     s32 v11;
     s32 v10;
@@ -202,7 +191,7 @@ void func_ov003_0210a74c(CSkyActor *a0, Unkov003_0210a74cX *a1, Unkov003_0210a74
     s32 v7;
     s32 v2;
     Unkov003_021007a8 *v1;
-    struct Unkov003_0210a74cV sp8;
+    struct UnkS32x4 sp8;
     s32 sp4;
     s32 sp0;
 
@@ -256,7 +245,7 @@ void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, U
     mUnk_18 = a5;
 }
 
-s32 CSkyActor::CDrawPers::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CSkyActor::CDrawPers::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

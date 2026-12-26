@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020e12f8.h"
 #include "ov003/code_020f81fc.h"
 #include "code_02094ec4.h"
@@ -157,14 +158,14 @@ struct Unkov003_020f8508_2 {
     /* 0000 */ u8 pad_00[0x1e6];
     /* 01e6 */ u16 mUnk_1e6;
     /* 01e8 */ u8 pad_1e8[0x68];
-    /* 0250 */ struct Unkov003_020f8508C mUnk_250;
+    /* 0250 */ struct UnkStruct_020edb9cD mUnk_250;
     /* 025a */ u8 pad_25a[0x29de];
     /* 2c38 */ Unkov003_020f8084 *mUnk_2c38;
 };
 
-void func_ov003_020f8508(Unkov003_020f8508_2 *a0, s32 a1, Unkov003_020f8508B *a2) {
-    struct Unkov003_020f8508C *v1;
-    struct Unkov003_020f8508C *v2;
+void func_ov003_020f8508(Unkov003_020f8508_2 *a0, s32 a1, UnkStruct_020edb9cD *a2) {
+    struct UnkStruct_020edb9cD *v1;
+    struct UnkStruct_020edb9cD *v2;
     Unkov003_020f8084 *v3;
 
     v1 = &a0->mUnk_250;
@@ -194,7 +195,7 @@ void func_ov003_020f8588(Unkov003_020f8508 *a0) {
             break;
         }
         if (v2 == a0->mUnk_1e6) {
-            func_ov003_020f8508((Unkov003_020f8508_2 *) a0, v1->mUnk_02, (Unkov003_020f8508B *) &v1->mUnk_04);
+            func_ov003_020f8508((Unkov003_020f8508_2 *) a0, v1->mUnk_02, (UnkStruct_020edb9cD *) &v1->mUnk_04);
         }
         v1++;
     }

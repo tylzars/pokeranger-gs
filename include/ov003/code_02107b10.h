@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02005e20.h"
@@ -43,7 +44,7 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual ~CSkyEventFlightState();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 10 */ s32 mUnk_10;
@@ -60,18 +61,6 @@ public:
     virtual void func_v5();
 
     /* 4 */ u8 pad_04[0x4];
-};
-
-struct Unkov003_0210884cC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov003_0210919cLine {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
 };
 
 class CSkyMenuState : public CSkyState {
@@ -94,7 +83,7 @@ public:
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unkov003_0210884cC mUnk_10[10];
+    /* 010 */ struct UnkS32x4 mUnk_10[10];
     /* 0b0 */ CBGText mUnk_b0;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ UnkStruct_0200ab40 mUnk_100[2];
@@ -102,7 +91,7 @@ public:
     /* 300 */ struct Unk0200a910 mUnk_300;
     /* 358 */ Unk020031ac mUnk_358;
     /* 360 */ s32 mUnk_360;
-    /* 364 */ struct Unkov003_0210919cLine mUnk_364[2][0xc0];
+    /* 364 */ struct UnkS16x2 mUnk_364[2][0xc0];
     /* 964 */ s32 mUnk_964;
     /* 968 */ s32 mUnk_968;
     /* 96c */ s32 mUnk_96c;

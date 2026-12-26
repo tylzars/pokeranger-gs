@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0203e000.h"
 #include "ov026/code_020d00c0_ov026.h"
@@ -45,9 +46,7 @@ struct Unk02016538;
 struct Unk02017ca0Z;
 struct Unk02017f7cY;
 struct UnkStruct_0200ab40;
-struct Unk020291bcB;
 struct Unk0203eadc;
-struct Unk0203eadcB;
 struct Unk0203f870;
 struct Unk02046dac;
 struct Unk020474cc;
@@ -81,7 +80,6 @@ struct Unkov026_020d036c;
 class CDoubleDigitCounter;
 struct Unkov026_020d099cA;
 struct Unkov026_020d1cd4Z;
-struct Unkov026_020d1f9c;
 struct Unkov026_020d201c;
 struct Unkov027_020e2aa8Z;
 struct Unkov028_020d22b8Z;
@@ -92,14 +90,9 @@ class CSignMemoInputState;
 
 class CDoubleScreenContext;
 struct Unkov002_02117438V;
-struct Unk0203eadcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0203eadc {
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unk0203eadcB mUnk_0c[255];
+    /* 00c */ struct UnkS32x2 mUnk_0c[255];
     /* 804 */ u8 pad_804[0x4];
     /* 808 */ s32 mUnk_808[256];
     /* c08 */ s32 mUnk_c08;
@@ -337,13 +330,6 @@ public:
     virtual void func_v15();
 };
 
-struct Unkov026_020d9b04Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 class CMultiPlayLevelUpScene : public CMultiPlayMenuScene {
 public:
     CMultiPlayLevelUpScene();
@@ -389,7 +375,7 @@ public:
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ struct CMultiPlayPartnerInfo mUnk_23cc;
-    /* 2404 */ struct Unkov026_020d9b04Z mUnk_2404[3];
+    /* 2404 */ struct UnkS32x4 mUnk_2404[3];
     /* 2434 */ s32 mUnk_2434;
     /* 2438 */ s32 mUnk_2438;
     /* 243c */ s32 mUnk_243c;
@@ -417,7 +403,7 @@ public:
     /* 249c */ struct Unkov026_020d1cd4Z *mUnk_249c;
     /* 24a0 */ s32 mUnk_24a0;
     /* 24a4 */ s32 mUnk_24a4[6];
-    /* 24bc */ struct Unkov026_020d9b04Z mUnk_24bc[6];
+    /* 24bc */ struct UnkS32x4 mUnk_24bc[6];
     /* 251c */ s32 mUnk_251c;
     /* 2520 */ s32 mUnk_2520;
 };
@@ -605,11 +591,6 @@ public:
     /* 248c */ s32 mUnk_248c;
 };
 
-struct Unkov026_020d1f9c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 class CMultiPlayCaptureInfo {
 public:
     void func_ov026_020debf0();
@@ -631,8 +612,8 @@ public:
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov026_020d1f9c mUnk_1c[8];
-    /* 5c */ struct Unkov026_020d1f9c mUnk_5c;
+    /* 1c */ struct UnkS32x2 mUnk_1c[8];
+    /* 5c */ struct UnkS32x2 mUnk_5c;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct UnkStruct_0200ab40 *mUnk_68[9];
     /* 8c */ struct UnkStruct_0200ab40 *mUnk_8c[9];
@@ -841,13 +822,13 @@ public:
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
     void func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3);
-    struct Unkov026_020d1f9c *func_ov026_020e2d64();
+    struct UnkS32x2 *func_ov026_020e2d64();
     s32 func_ov026_020e2da8();
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
     /* 008 */ struct Unk020bd31c *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
-    /* 020 */ struct Unkov026_020d1f9c mUnk_20[8];
+    /* 020 */ struct UnkS32x2 mUnk_20[8];
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ struct UnkStruct_0200ab40 *mUnk_70[8];
@@ -911,7 +892,7 @@ public:
     /* 24dc */ struct Unkov026_020d1e50Z mUnk_24dc;
     /* 2500 */ s32 mUnk_2500;
     /* 2504 */ s32 mUnk_2504;
-    /* 2508 */ struct Unkov026_020d4430Z mUnk_2508[8];
+    /* 2508 */ struct UnkS32x4 mUnk_2508[8];
     /* 2588 */ s32 mUnk_2588;
     /* 258c */ s32 mUnk_258c;
     /* 2590 */ s32 mUnk_2590;

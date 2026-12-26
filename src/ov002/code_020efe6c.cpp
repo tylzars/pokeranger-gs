@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020efe14.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -78,12 +79,6 @@ void CFieldTargetObjectThunderBar::func_ov002_020eff08(CFieldContext *a1, s32 a2
     func_ov002_020ee218(0);
 }
 
-struct Unkov002_020f0024S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov002_020f0024_108 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -103,9 +98,9 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unkov002_020f0024S *v14;
+    struct UnkS32x3 *v14;
     s32 v15;
-    struct Unkov002_020f0024S *v16;
+    struct UnkS32x3 *v16;
     s32 v17;
     MtxFx33 sp30;
 
@@ -121,11 +116,11 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     v6 = v1->func_v11();
     v8 = v6->mUnk_00 - v5->mUnk_00;
     v9 = v6->mUnk_04 - v5->mUnk_04;
-    struct Unkov002_020f0024S sp24 = {0, 0, 0};
+    struct UnkS32x3 sp24 = {0, 0, 0};
     sp24.mUnk_00 = v8;
     sp24.mUnk_04 = v9;
     struct Unkov002_020f0024_108 sp18;
-    struct Unkov002_020f0024S spc;
+    struct UnkS32x3 spc;
     MTX_RotZ33_(&sp30, FX_SinIdx(angle), FX_CosIdx(angle));
     MTX_MultVec33((const Vec3 *) &sp24, &sp30, (Vec3 *) &sp18);
     v10 = sp18.mUnk_00;

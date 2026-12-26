@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020d18d8.h"
 #include "main/code_02000b98.h"
@@ -117,14 +118,14 @@ s32 func_ov003_020d179c(s32 a0) {
     return v1->mUnk_720.func_ov003_020f492c();
 }
 
-struct Unkov003_020d17c8 *func_ov003_020d17c8(s32 a0) {
+struct UnkS32x2 *func_ov003_020d17c8(s32 a0) {
     CCapturePokemon *v1;
 
     v1 = data_ov003_02122174.func_ov003_020f3408(a0);
     if (!v1) {
         return 0;
     }
-    return (struct Unkov003_020d17c8 *) v1->func_v11();
+    return (struct UnkS32x2 *) v1->func_v11();
 }
 
 s32 func_ov003_020d17f8(s32 a0) {

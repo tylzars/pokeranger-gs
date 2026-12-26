@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f3c80_ov002.h"
 #include "code_02070df0.h"
 #include "main/code_02000b98.h"
@@ -262,19 +263,13 @@ void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-struct Unk020f4380Pos {
-    s32 x, y;
-};
-struct Unk020f4380Box {
-    s32 x, y, w, h;
-};
 static inline s32 width020f4380(struct Unk0205f2b4 *c) {
     return c->mUnk_10 << 0xc;
 }
 static inline s32 height020f4380(struct Unk0205f2b4 *c) {
     return c->mUnk_11 << 0xc;
 }
-static inline void setArea020f4380(struct Unk0200327cB *area, s32 *depth, const struct Unk020f4380Box &box, s32 d) {
+static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct Unk020f4380Box &box, s32 d) {
     *(struct Unk020f4380Box *) area = box;
     *depth = d;
 }
@@ -331,7 +326,7 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     box.x = x;
     setArea020f4380(&mUnk_820, &mUnk_834, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_840, &mUnk_854, box, mUnk_920->mUnk_0d);
-    struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_b0.mUnk_70;
+    struct Unk020fa76cPos pos = *(struct Unk020fa76cPos *) &data_ov002_021260e0->mUnk_b0.mUnk_70;
     if (func_02003228(pos.x - func_v11()->mUnk_00) < 0xc0000) {
         if (func_02003228(pos.y - func_v11()->mUnk_04) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);

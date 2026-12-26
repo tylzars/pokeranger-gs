@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
@@ -146,14 +147,8 @@ s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);
 
 class CFieldUpperNormal;
 
-struct Unkov002_021247b4;
 
-struct Unkov002_021247b4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-extern struct Unkov002_021247b4 data_ov002_021247b4;
+extern struct UnkS32x2 data_ov002_021247b4;
 
 void func_ov002_0210779c(CFieldUpperNormal *a0, s32 a1);
 

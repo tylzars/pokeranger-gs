@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020e08a0.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -280,7 +281,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
 }
 
 void CMultiPlayQuestResultScene::func_v18() {
-    struct Unk02009e34 b28;
+    struct UnkS32x8 b28;
     struct Unk02009e6c b0;
 
     func_02009e34(&b28);

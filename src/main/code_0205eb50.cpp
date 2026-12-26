@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205f88c.h"
 #include "main/code_02000b98.h"
@@ -28,19 +29,19 @@ u8 data_020a8898[5] = "Init";
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
-static inline struct Unk020bd358A *func_0205eb90_inline(void) {
-    return (struct Unk020bd358A *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
+static inline struct UnkU16x4 *func_0205eb90_inline(void) {
+    return (struct UnkU16x4 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
 }
 
 static inline void func_0205ec58_inline(u16 a0) {
-    struct Unk020bd358A *v1;
+    struct UnkU16x4 *v1;
 
     v1 = func_0205eb90_inline();
     v1->mUnk_02 = v1->mUnk_02 | a0 << 7;
 }
 
 static inline void func_0205ee54_inline(void) {
-    struct Unk020bd358A *v1;
+    struct UnkU16x4 *v1;
     s32 v2;
 
     v1 = func_0205eb90_inline();
@@ -60,7 +61,7 @@ Unk020bd358::Unk020bd358() {}
 Unk020bd358::~Unk020bd358() {}
 
 s32 func_0205eb90(void) {
-    struct Unk020bd358A *v1;
+    struct UnkU16x4 *v1;
 
     v1 = func_0205eb90_inline();
     return v1->mUnk_00 == 0x8c2d && v1->mUnk_06 == 0xa14b;
@@ -75,9 +76,9 @@ void func_0205ebd4(struct Unk0205ebd4 *a0) {
 }
 
 void Unk020bd358::func_0205ec58(s32 a1, s32 a2) {
-    struct Unk020bd358A *v1;
-    struct Unk020bd358A *v2;
-    struct Unk020bd358A *v3;
+    struct UnkU16x4 *v1;
+    struct UnkU16x4 *v2;
+    struct UnkU16x4 *v3;
 
     if (func_0205eb90() == 0) {
         func_0205ebd4(((struct Unk0205ebd4 *) this));
@@ -125,8 +126,8 @@ s32 Unk020bd358::func_0205edb0(s32 a1) {
 }
 
 void func_0205ee54(struct Unk0205ebd4 *a0, s32 a1, s32 a2) {
-    struct Unk020bd358A *v1;
-    struct Unk020bd358A *v2;
+    struct UnkU16x4 *v1;
+    struct UnkU16x4 *v2;
 
     if (func_0205eb90() == 0) {
         func_0205ebd4(a0);

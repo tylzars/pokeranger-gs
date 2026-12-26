@@ -1,12 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 
 struct Unk02040268;
-struct Unk0203f5b8X;
 struct Unk0203f8f4X;
 struct Unk0203f8f4Y;
 struct Unk0203fb18Y;
@@ -19,7 +19,6 @@ struct Unk020401acB;
 class CMapPlacementDataLayerRunawayPoint;
 
 struct Unk020031ac;
-struct Unk02040d48C;
 struct Unk0203fb18Z {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 pad_04[1];
@@ -122,8 +121,8 @@ public:
     }
     virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
-    s32 func_02040860(struct Unk020031ac *a1, struct Unk02040d48C *a2);
-    s32 func_020408e0(struct Unk02040d48C *a1);
+    s32 func_02040860(struct Unk020031ac *a1, struct UnkS16x2 *a2);
+    s32 func_020408e0(struct UnkS16x2 *a1);
     s32 func_02040834(s32 a1);
     s32 func_02040910(struct Unk020031ac *a1);
 
@@ -169,9 +168,9 @@ public:
     /* 0c */ struct Unk020401acB *mUnk_0c;
 };
 
-extern const struct Unk0203f5b8X data_0209c358[12];
-extern const struct Unk0203f5b8X data_0209c370[14];
-extern const struct Unk0203f5b8X data_0209c38c[11];
+extern const struct UnkU8x2 data_0209c358[12];
+extern const struct UnkU8x2 data_0209c370[14];
+extern const struct UnkU8x2 data_0209c38c[11];
 extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];

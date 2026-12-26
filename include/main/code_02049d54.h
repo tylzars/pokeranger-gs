@@ -1,19 +1,13 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "code_02085794.h"
 #include "multiboot_communication.h"
 #include "code_02085554.h"
 #include "code_020865dc.h"
 
-struct Unk02049e84;
 struct Unk02086830;
-
-struct Unk02049e84 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
 
 struct Unk02086830 {
     /* 000 */ u8 pad_00[0x1f];
@@ -34,5 +28,5 @@ s32 func_02049db8(void);
 void func_02049de8(WirelessMessage *a0);
 s32 func_02049e38(void);
 void func_02049e60(WirelessMessage *a0);
-s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2);
+s32 func_02049e84(s32 (*a0)(...), struct UnkU16x3 *a1, s32 a2);
 s32 func_02049f08(void);

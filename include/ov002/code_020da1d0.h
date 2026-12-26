@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200191c.h"
@@ -10,7 +11,6 @@
 class CFieldContext;
 struct UnkStruct_020dad98;
 struct Unk01ff8050B;
-struct Unk020291bcB;
 struct Unkov002_020d94d0;
 struct Unkov002_020db5b4Y;
 
@@ -46,14 +46,9 @@ void func_ov002_020da258(CFieldContext *a0);
 s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 
-struct Unkov002_02120b84B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-extern struct Unkov002_02120b84B data_ov002_02120b8c[10];
-extern struct Unkov002_02120b84B data_ov002_02120bdc[13];
-extern struct Unkov002_02120b84B *data_ov002_02120b84[2];
+extern struct UnkS32x2 data_ov002_02120b8c[10];
+extern struct UnkS32x2 data_ov002_02120bdc[13];
+extern struct UnkS32x2 *data_ov002_02120b84[2];
 
 #include "main/code_02012fcc.h"
 #include "ov002/code_020f88ac.h"

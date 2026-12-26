@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
@@ -26,17 +27,6 @@ struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
-struct UnkStruct_02112084 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
@@ -47,7 +37,7 @@ public:
     void func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     /* 014 */ u8 pad_14[0x4];
-    /* 018 */ UnkStruct_02112084 mUnk_18[8];
+    /* 018 */ UnkS32x8 mUnk_18[8];
     /* 118 */ s32 mUnk_118;
 };
 

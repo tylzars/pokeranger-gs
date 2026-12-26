@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov027/code_020e4ac4.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -106,7 +107,7 @@ struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {
     a1 += mUnk_00;
     Unkov027_020e1298 v1 = mUnk_08.func_ov027_020dec64_inline3().func_ov027_020e1298_inline5(a1 / 0x33);
     Unkov027_020e1298 v2 = v1;
-    Unkov027_020e4408Z *v3 = mUnk_08.mUnk_08 == 0 ? 0 : (Unkov027_020e4408Z *) *v2.mUnk_00;
+    UnkS32x5 *v3 = mUnk_08.mUnk_08 == 0 ? 0 : (UnkS32x5 *) *v2.mUnk_00;
     return Unkov027_020e4408Y(v2, v3 + a1 % 0x33);
 }
 
@@ -601,7 +602,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e5eb0() {
 
 void UnkStruct_ov027_020e537c::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
     s32 a0 = (s32) this;
-    struct Unkov027_020e5f80Z *a1 = (struct Unkov027_020e5f80Z *) ba1;
+    struct UnkS32x3 *a1 = (struct UnkS32x3 *) ba1;
     struct Unkov027_020e6e70Z *v1;
     void *v2;
     void *v3;

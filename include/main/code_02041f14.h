@@ -6,7 +6,6 @@
 #include "main/code_0205f000.h"
 
 struct Unk02041f84Z;
-struct Unk02042074;
 struct Unk02044664Z;
 struct Unk0204b68c;
 struct Unkov002_02117438;
@@ -14,15 +13,6 @@ struct Unkov002_02117438;
 struct Unk02041f84Z {
     /* 00 */ u8 pad_00[0x4e];
     /* 4e */ u8 mUnk_4e;
-};
-
-struct Unk02042074 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 mUnk_07;
-    /* 8 */ u8 mUnk_08;
 };
 
 struct Unk0204b68c {

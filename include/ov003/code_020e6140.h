@@ -1,11 +1,11 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
-struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
 struct Unkov003_020e6c58;
 
@@ -13,7 +13,7 @@ class CCaptureDeltaChargePoint : public CDrawable {
 public:
     CCaptureDeltaChargePoint();
     virtual ~CCaptureDeltaChargePoint() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
@@ -28,7 +28,7 @@ class CCaptureStylerChargePoint : public CDrawable {
 public:
     CCaptureStylerChargePoint() : mUnk_14(0x1000) {}
     virtual ~CCaptureStylerChargePoint() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;

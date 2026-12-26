@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_02009e6c.h"
@@ -10,14 +11,8 @@ struct Unk01ff8050B;
 class CMapPlacementDataLayerWallAttribute;
 class CMapPlacementDataLayerFloorAttribute;
 struct Unk020031ac;
-struct Unk02040d48C;
 struct Unk020417a4Z;
 struct Unk020418ac;
-
-struct Unk02040d48C {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
 
 struct Unk020418ac {
     /* 00 */ u8 pad_00[0x4];
@@ -70,8 +65,8 @@ public:
     }
     virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
-    s32 func_02040d48(struct Unk020031ac *a1, struct Unk02040d48C *a2);
-    s32 func_02040dc8(struct Unk02040d48C *a1);
+    s32 func_02040d48(struct Unk020031ac *a1, struct UnkS16x2 *a2);
+    s32 func_02040dc8(struct UnkS16x2 *a1);
     s32 func_02040d1c(s32 a1);
     s32 func_02040df8(struct Unk020031ac *a1);
 

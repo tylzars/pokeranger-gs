@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020eb170.h"
 #include "code_02094ec4.h"
 #include "ov003/code_020e12f8.h"
@@ -154,19 +155,6 @@ s32 func_ov003_020eb170(struct Unkov003_020ea02c *a0) {
     return 0;
 }
 
-struct Unkov003_020eb4f4T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_020eb4f4S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 // non-matching: size, frame
 static inline s32 dec_b4f4(Unkov003_020ea56cV *a0) {
     if (a0->mUnk_12 != 0) {
@@ -181,7 +169,7 @@ struct Quad_b4f4 {
     struct V_b4f4 xy;
     struct V_b4f4 zw;
 };
-static inline void set_xy_b4f4(struct Unkov003_020eb4f4T *d, s32 x, s32 y) {
+static inline void set_xy_b4f4(struct UnkS32x3 *d, s32 x, s32 y) {
     d->mUnk_04 = y;
     d->mUnk_00 = x;
 }
@@ -250,13 +238,13 @@ s32 func_ov003_020eb4f4(Unkov003_020ea56cV *a0) {
                                     }
                                 }
                             } else {
-                                struct Unkov003_020eb4f4S sp1c;
-                                struct Unkov003_020eb4f4T sp10;
+                                struct UnkS32x4 sp1c;
+                                struct UnkS32x3 sp10;
                                 *(struct Quad_b4f4 *) &sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
                                 v20 = func_02056c70((struct Unk02056c28 *) v11);
                                 set_xy_b4f4(&sp10, a0->mUnk_f8.mUnk_1d4, a0->mUnk_f8.mUnk_1d8);
                                 sp10.mUnk_08 = a0->mUnk_f8.mUnk_1dc + v20;
-                                if (func_02003be4((void *) &sp1c, (struct Unk02003a90_2 *) &sp10) != 0) {
+                                if (func_02003be4((void *) &sp1c, (struct UnkS32x3 *) &sp10) != 0) {
                                     a0->mUnk_14 = 0x1e;
                                     return dec_b4f4(a0);
                                 }

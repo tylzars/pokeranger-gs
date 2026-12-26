@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02009e6c.h"
 #include "main/code_020422a4.h"
@@ -22,7 +23,6 @@ struct Unk0204c1e4;
 struct Unk0204c1fcZ;
 struct Unk0204c210;
 struct Unk0204c210B;
-struct Unk0204c220B;
 struct Unk0204c220Z;
 struct Unk0204c244;
 struct Unk0204c264A;
@@ -101,12 +101,6 @@ struct Unk0204c210 {
 struct Unk0204c210B {
     /* 00 */ u8 pad_00[0xd8];
     /* d8 */ s32 mUnk_d8;
-};
-
-struct Unk0204c220B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
 };
 
 struct Unk0204c220Z {
@@ -233,7 +227,7 @@ void func_0204bf30(struct Unk0204bf30 *a0);
 void func_0204c1e4(struct Unk0204c1e4 *a0);
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);
 void func_0204c210(struct Unk0204c210 *a0, s32 a1);
-struct Unk0204c220B *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
+struct UnkU16x3 *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
 void func_0204c234(CCommuFieldUpper *a0, s32 a1);
 
 struct Unk020a4cdc;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_020646d4.h"
 #include "main/code_02012314.h"
@@ -18,20 +19,17 @@ struct Unkov025_020d2b10_m;
 struct Unkov025_020d0588Y_2;
 struct Unkov025_020d03f4;
 struct Unk01ff8050B;
-struct Unk020291bcB;
 class CFieldPartyNpc;
 class CDoubleScreenObject;
 class CDoubleScreenContext;
 class CDoubleScreenScene;
-struct Unkov025_020d0b0c;
-struct Unkov025_020d0c84Z;
 
 class CDoubleScreenColorFilter : public CDrawable {
 public:
     void func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4);
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov025_020d0900(s32 a1);
     void func_ov025_020d0994();
@@ -87,40 +85,25 @@ public:
     /* 3dc */ s32 mUnk_3dc;
 };
 
-struct Unkov025_020d0b0c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov025_020d0c84Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 extern u8 data_ov025_020d2824[];
 extern Unk020c20cc data_ov025_020d28a8[54];
 extern CDoubleScreenContext data_ov025_020d2b10;
 
 void func_ov025_020d07c4(void);
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
-s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0);
-s32 func_ov025_020d0b0c(struct Unkov025_020d0b0c *a0);
+s32 func_ov025_020d0af0(struct UnkS32x5 *a0);
+s32 func_ov025_020d0b0c(struct UnkS32x5 *a0);
 s32 func_ov025_020d0b28(s32 *a0);
-s32 func_ov025_020d0b50(struct Unkov025_020d0b0c *a0);
+s32 func_ov025_020d0b50(struct UnkS32x5 *a0);
 s32 func_ov025_020d0bf4(s32 *a0);
-s32 func_ov025_020d0c44(struct Unkov025_020d0b0c *a0);
-s32 func_ov025_020d0c84(struct Unkov025_020d0b0c *a0);
+s32 func_ov025_020d0c44(struct UnkS32x5 *a0);
+s32 func_ov025_020d0c84(struct UnkS32x5 *a0);
 
-struct Unkov025_020d0cdc;
-struct Unkov025_020d0d30;
 
 /* script system calls */
 s32 func_ov025_020d0ab8(s32 *a0);
 s32 func_ov025_020d0b7c(void);
 s32 func_ov025_020d0ba8(s32 *a0);
 s32 func_ov025_020d0bd0(void);
-s32 func_ov025_020d0cdc(struct Unkov025_020d0cdc *a0);
-s32 func_ov025_020d0d30(struct Unkov025_020d0d30 *a0);
+s32 func_ov025_020d0cdc(struct UnkS32x4 *a0);
+s32 func_ov025_020d0d30(struct UnkS32x5 *a0);

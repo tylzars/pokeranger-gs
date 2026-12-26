@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02114138.h"
 #include "main/code_02010000.h"
 #include "types.h"
@@ -366,7 +367,7 @@ void func_ov003_021156e8(struct Unkov003_021156e8 *a0) {
 }
 
 void func_ov003_02115748(void *a0, s32 a1) {
-    func_ov003_021157ac((struct Unkov003_021157ac *) a0);
+    func_ov003_021157ac((struct UnkS32x4 *) a0);
 }
 
 void func_ov003_02115754(struct Unkov003_02115828Y *a0, s32 a1, s32 a2) {
@@ -380,7 +381,7 @@ void func_ov003_02115754(struct Unkov003_02115828Y *a0, s32 a1, s32 a2) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, a1, 0x1f - a1);
 }
 
-void func_ov003_021157ac(struct Unkov003_021157ac *a0) {
+void func_ov003_021157ac(struct UnkS32x4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

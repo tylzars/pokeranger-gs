@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02056bc8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
@@ -131,13 +132,8 @@ void CActorEffectPokemonSkill::func_v20(struct Unk02010a20T *a1) {
     func_v7();
 }
 
-struct Unk02056f20Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
-    struct Unk02056f20Z *v1;
+    struct UnkS32x2 *v1;
     s32 v2;
 
     a1->mUnk_00 = mUnk_1d4;
@@ -146,7 +142,7 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_0c = mUnk_1e0;
     a1->mUnk_10 = mUnk_1e6;
     a1->mUnk_11 = mUnk_1e7;
-    v1 = (Unk02056f20Z *) (func_v11());
+    v1 = (UnkS32x2 *) (func_v11());
     a1->mUnk_14 = v1->mUnk_00;
     a1->mUnk_18 = v1->mUnk_04;
     a1->mUnk_12 = mUnk_271;
@@ -214,9 +210,9 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     CActor *v19;
     CActor *v20;
     CActor *v21;
-    struct Unk020570ecU b28;
-    struct Unk020570ecU b20;
-    struct Unk020570ecU b12;
+    struct UnkS32x2 b28;
+    struct UnkS32x2 b20;
+    struct UnkS32x2 b12;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
@@ -239,7 +235,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 5:
             b28.mUnk_00 = a0->mUnk_08;
             b28.mUnk_04 = a0->mUnk_0c;
-            func_02055154((struct Unk02055154V *) v2, (struct Unk02055154U *) (&b28));
+            func_02055154((struct Unk02055154V *) v2, (struct UnkS32x2 *) (&b28));
             break;
         case 0xc:
             v2->func_02054d8c(a0->mUnk_08);
@@ -260,12 +256,12 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
         case 0xe:
             b20.mUnk_00 = a0->mUnk_08;
             b20.mUnk_04 = a0->mUnk_0c;
-            func_020551f0((struct Unk020551f0U *) v2, (struct Unk020551f0T *) (&b20), a0->mUnk_10, a0->mUnk_14);
+            func_020551f0((struct Unk020551f0U *) v2, (struct UnkS32x2 *) (&b20), a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x16:
             b12.mUnk_00 = a0->mUnk_08;
             b12.mUnk_04 = a0->mUnk_0c;
-            func_020552ac((CPokemonSkill *) v2, (struct Unk02054900 *) &b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
+            func_020552ac((CPokemonSkill *) v2, (struct UnkS32x2 *) &b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
             v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18, (u16) a0->mUnk_1c);
@@ -461,7 +457,7 @@ s32 func_02057754(void) {
     return 0;
 }
 
-s32 func_02057768(struct Unk02057768Z *a0) {
+s32 func_02057768(struct UnkS32x2 *a0) {
     data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
@@ -15,17 +16,12 @@ class CActor;
 struct Unk01ff8050B;
 struct Unk02026a20;
 class UnkStruct_020287f4;
-struct Unk020291bcB;
 struct Unk02029298B;
 struct Unk020292c4B;
-struct Unk020292c4C;
 struct Unk020293ecB;
-struct Unk0202ba6cW;
-struct Unk0202bd34B;
 struct Unk02030500B;
 struct Unk020305c4;
 struct Unk020305c4B;
-struct Unk0203068c;
 struct Unk02030ad0;
 struct Unk02030ad0B;
 struct Unk02030fe4;
@@ -91,14 +87,14 @@ public:
     CEnvEfParamPrim();
     void func_020300d0(UnkStruct_02023088 *a1);
     virtual ~CEnvEfParamPrim() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
-    virtual void func_v10(struct Unk0202ba6cW *a1, s32 a2);
-    virtual void func_v11(struct Unk0202bd34B *a1, s32 a2);
+    virtual void func_v10(struct UnkS32x2 *a1, s32 a2);
+    virtual void func_v11(struct UnkS32x2 *a1, s32 a2);
     virtual void func_v12(s32 a1, s32 a2);
     virtual void func_v13(s32 a1, s32 a2);
     virtual void func_v19();

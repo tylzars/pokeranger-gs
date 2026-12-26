@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_020db61c.h"
 #include "fixed_arctangent.h"
@@ -304,8 +305,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     target.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v10 = 0;
     if (((UnkStruct_020f80d0 *) ((struct Unkov002_020f83c4D **) (&data_ov002_02129914)))
-            ->func_ov002_020f83c4((struct Unkov002_020f83c4B *) v2, mUnk_828 != 0 ? 0xe000 : 0x7000,
-                                  (struct Unkov002_020f83c4C *) (&hit)) != 0) {
+            ->func_ov002_020f83c4((struct UnkS32x2 *) v2, mUnk_828 != 0 ? 0xe000 : 0x7000,
+                                  (struct UnkS32x2 *) (&hit)) != 0) {
         delta.mUnk_00 = hit.mUnk_00 - v2->mUnk_00;
         delta.mUnk_04 = hit.mUnk_04 - v2->mUnk_04;
         Unk020031ac d = delta;

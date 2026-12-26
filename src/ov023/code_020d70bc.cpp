@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d70bc.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -89,7 +90,7 @@ void func_ov023_020d70bc(Unkov023_020d9488_2 *a0) {
 
 void CWaterPlayer::func_ov023_020d7144(s32 a1) {
     Unkov023_020d7144Z *a0 = (Unkov023_020d7144Z *) this;
-    struct UnkStruct_020126e4B *v1;
+    struct UnkS16x3 *v1;
 
     if ((a0->mUnk_1d8 & 0x8000000) != 0) {
         return;
@@ -118,7 +119,7 @@ void func_ov023_020d71b0(Unkov023_020d71b0 *a0) {
 }
 
 void func_ov023_020d71d8(Unkov023_020d7144Z *a0, s32 a1, s32 a2) {
-    struct UnkStruct_020126e4B *v1;
+    struct UnkS16x3 *v1;
 
     if ((a0->mUnk_1d8 & 0x2000000) == 0) {
         v1 = a0->mUnk_20.func_020126e4(0);
@@ -155,11 +156,6 @@ struct Unkov023_020d7280_2 {
 
 struct Unkov023_020d7280B;
 
-struct Unkov023_020d7280Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov023_020d7280Y {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;
@@ -172,7 +168,7 @@ struct Unkov023_020d7280Y {
 // non-matching: order
 void func_ov023_020d7280(Unkov023_020d7280_2 *a0) {
     struct Unkov023_020d7280C_2 *v1;
-    struct Unkov023_020d7280Z *v2;
+    struct UnkS32x2 *v2;
     struct Unkov023_020d7280Y sp0;
 
     v1 = &a0->mUnk_118;
@@ -180,7 +176,7 @@ void func_ov023_020d7280(Unkov023_020d7280_2 *a0) {
     a0->mUnk_118.mUnk_c0 = a0->mUnk_118.mUnk_c0 | 0x400000;
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
     sp0.mUnk_02 = 0x1e;
-    v2 = (Unkov023_020d7280Z *) (((CActor *) a0)->func_v11());
+    v2 = (UnkS32x2 *) (((CActor *) a0)->func_v11());
     sp0.mUnk_34 = v2->mUnk_00;
     sp0.mUnk_38 = v2->mUnk_04;
     a0->mUnk_950 = data_020b6468.func_020237f0((UnkStruct_02023088 *) &sp0);
@@ -200,14 +196,14 @@ void CWaterPlayerControl::func_ov023_020d734c(Unkov023_020d734cB *a1) {
 
 void CWaterPlayerControl::func_v0(Unkov023_020d7374B *a1) {
     struct Unkov023_020d69ec *v1;
-    struct Unkov023_020d7374Z *v2;
+    struct UnkS32x2 *v2;
     s32 v3;
     struct Unkov023_020d69ec *v4;
     s32 v5;
-    struct Unkov023_020d7374Y b0;
+    struct UnkS32x2 b0;
 
     v1 = mUnk_04;
-    v2 = (Unkov023_020d7374Z *) v1->mUnk_00->mUnk_2c(v1);
+    v2 = (UnkS32x2 *) v1->mUnk_00->mUnk_2c(v1);
     v3 = v2->mUnk_00;
     b0.mUnk_04 = v2->mUnk_04;
     b0.mUnk_00 = v3;
@@ -252,7 +248,7 @@ s32 CWaterPlayerControl::func_ov023_020d74a4(Unkov023_020d7374B *a1) {
     s32 v3;
     s32 v2;
     CTouchPanel *v1;
-    struct Unkov023_020d74a4W b0;
+    struct UnkS32x2 b0;
 
     v1 = gGameData.func_02001d9c();
     if ((mUnk_04->mUnk_1d8 & 0x1000000) == 0) {
@@ -320,7 +316,7 @@ void func_ov023_020d76e4(void *a0) {
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) a0);
 }
 
-s32 CWaterGauge::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CWaterGauge::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 v1;
 
     reg_G3_MTX_RESTORE = 0;
@@ -416,11 +412,6 @@ struct Unkov023_020d7a78X {
     /* 08 */ struct Unkov023_020d7a78Y **mUnk_08;
 };
 
-struct Unkov023_020d7a78W {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
 void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
     s32 v1;
     u32 v2;
@@ -439,8 +430,8 @@ void func_ov023_020d7a78(Unkov023_020d7a78X *a0, s32 a1) {
         a0->mUnk_08[v2]->mUnk_00->mUnk_14(a0->mUnk_08[v2], 1, 0);
         v4 = a0->mUnk_08[v2];
         v4->mUnk_16a = 0xc000;
-        v4->mUnk_16c = ((Unkov023_020d7a78W *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_00;
-        v4->mUnk_170 = ((Unkov023_020d7a78W *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_02;
+        v4->mUnk_16c = ((UnkS16x2 *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_00;
+        v4->mUnk_170 = ((UnkS16x2 *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_02;
         a0->mUnk_08[v2]->mUnk_1d2 = 2;
         a0->mUnk_08[v2]->mUnk_00->mUnk_1c(a0->mUnk_08[v2]);
         v6 = v2 | 0x30000000;

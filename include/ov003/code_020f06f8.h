@@ -1,12 +1,12 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov003/code_020d0c58.h"
 
 struct Unkov003_020f0b38;
 struct Unk020108b8_2;
 struct Unkov003_020f0fa4Z;
-struct Unkov003_020f10d4Z;
 struct Unkov003_020f125cY;
 struct Unkov003_020f125cZ;
 struct Unkov003_020f147c;
@@ -15,16 +15,6 @@ struct Unkov003_020f752cZ;
 struct Unkov003_020f7efc;
 struct Unkov003_020f8084;
 struct Unkov003_020f8508;
-struct Unkov003_020f8508C;
-
-struct Unkov003_020f10d4Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-};
 
 struct Unkov003_020f0fa4ZB {
     /* 00 */ u8 pad_00[0x2e];
@@ -47,7 +37,7 @@ struct Unkov003_020f0fa4Z {
     /* 0234 */ s32 pad_234[5];
     /* 0248 */ struct Unkov003_020f752cZ *mUnk_248;
     /* 024c */ struct Unkov003_020f0fa4ZB *mUnk_24c;
-    /* 0250 */ struct Unkov003_020f10d4Z mUnk_250[4];
+    /* 0250 */ struct UnkStruct_020edb9cD mUnk_250[4];
     /* 0278 */ u8 pad_278[0x29c0];
     /* 2c38 */ struct Unkov003_020f8084 *mUnk_2c38;
     /* 2c3c */ u8 pad_2c3c[0xa63];
@@ -106,20 +96,11 @@ struct Unkov003_020f752cZ {
     /* 4a */ u8 mUnk_4a;
 };
 
-struct Unkov003_020f8508C {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-};
-
 struct Unkov003_020f8508 {
     /* 0000 */ u8 pad_00[0x1e6];
     /* 01e6 */ u16 mUnk_1e6;
     /* 01e8 */ u8 pad_1e8[0x68];
-    /* 0250 */ struct Unkov003_020f8508C mUnk_250;
+    /* 0250 */ struct UnkStruct_020edb9cD mUnk_250;
     /* 025a */ u8 pad_25a[0x29de];
     /* 2c38 */ struct Unkov003_020f7efc *mUnk_2c38;
 };

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0211b408.h"
 #include "main/code_02096684.h"
 #include "main/code_02000b98.h"
@@ -160,11 +161,6 @@ s32 func_ov002_0211b678(void) {
     return v1 >= 0x12d;
 }
 
-struct Unkov002_0211b700Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_0211b700Y {
     /* 00 */ s32 pad_00[20];
     /* 50 */ s32 (*mUnk_50)(...);
@@ -176,7 +172,7 @@ struct Unkov002_0211b700X {
     /* 1f2c */ s32 mUnk_1f2c;
 };
 
-s32 func_ov002_0211b700(struct Unkov002_0211b700Z *a0) {
+s32 func_ov002_0211b700(struct UnkS32x2 *a0) {
     s32 v1;
     struct Unkov002_0211b700X *v2;
     struct Unkov002_0211b700X *v3;
@@ -193,12 +189,7 @@ s32 func_ov002_0211b700(struct Unkov002_0211b700Z *a0) {
     return 0;
 }
 
-struct Unkov002_0211b778Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov002_0211b778(struct Unkov002_0211b778Z *a0) {
+s32 func_ov002_0211b778(struct UnkS32x2 *a0) {
     s32 v1;
     struct Unkov002_0211b700X *v2;
     struct Unkov002_0211b700X *v3;
@@ -434,7 +425,7 @@ s32 func_ov002_0211bd94(void) {
     return (u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0x1e) >> 0x1f;
 }
 
-s32 func_ov002_0211bdb4(struct Unkov002_0211bdb4Z *a0) {
+s32 func_ov002_0211bdb4(struct UnkS32x2 *a0) {
     s32 v2;
     s32 v3;
     s32 v1;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
 
@@ -10,7 +11,6 @@
 #include "main/code_02012314.h"
 #include "main/code_02012214.h"
 
-struct Unkov002_020ec5d8;
 
 struct Unk02063814Z;
 struct Unk01ff8050B;
@@ -18,7 +18,6 @@ struct Unk0200fe6cB;
 struct Unk020108b8;
 struct Unk020114d4;
 UnkStruct_020139a0;
-struct Unk02013d90;
 struct Unk02021700B;
 struct Unk02063a0cB;
 struct Unk02065940;
@@ -142,7 +141,7 @@ struct Unk020108b8 {
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ UnkStruct_020126e4 mUnk_20;
     /* 00b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 00f0 */ struct Unk02013d90 mUnk_f0;
+    /* 00f0 */ struct UnkS32x8 mUnk_f0;
     /* 0110 */ s32 mUnk_110;
     /* 0114 */ s32 mUnk_114;
     /* 0118 */ s32 mUnk_118;
@@ -283,7 +282,7 @@ struct Unk020108b8 {
     /* 36a0 */ u8 pad_36a0[0x3d8];
     /* 3a78 */ struct Unk01ff8050B *mUnk_3a78;
     /* 3a7c */ u8 pad_3a7c[0xec];
-    /* 3b68 */ struct Unk02013d90 mUnk_3b68;
+    /* 3b68 */ struct UnkS32x8 mUnk_3b68;
     /* 3b88 */ u8 pad_3b88[0x2c];
     /* 3bb4 */ s32 mUnk_3bb4;
     /* 3bb8 */ u8 pad_3bb8[0x43c];
@@ -375,7 +374,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
-    void func_02064068(struct Unkov002_020ec5d8 *a1, s32 a2, s32 a3);
+    void func_02064068(struct UnkS32x2 *a1, s32 a2, s32 a3);
     void func_02064210(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_0206435c(struct Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
 
@@ -445,9 +444,7 @@ struct Unk02063a0cB;
 struct Unk02064210Y;
 struct Unk020642e0Z;
 struct Unk02064434Z;
-struct Unk02064684X;
 struct Unk02064684Y;
-struct Unk02064684Z;
 class CTutorialManage;
 
 struct Unk020642e0Z {
@@ -468,22 +465,11 @@ struct Unk02064434Z {
     /* 2a8 */ s32 mUnk_2a8;
 };
 
-struct Unk02064684X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02064684Y {
     /* 000 */ s32 pad_00[44];
     /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
     /* 0f0 */ u8 pad_f0[0x16c];
     /* 25c */ s32 mUnk_25c;
-};
-
-struct Unk02064684Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 extern CTutorialManage data_020c15a8;
@@ -497,5 +483,5 @@ s32 func_020645e0(void);
 s32 func_020645f8(void);
 s32 func_02064610(void);
 s32 func_02064628(void);
-s32 func_02064684(struct Unk02064684Z *a0);
-s32 func_02064640(struct Unkov002_020ec5d8 *a0);
+s32 func_02064684(struct UnkS32x3 *a0);
+s32 func_02064640(struct UnkS32x2 *a0);

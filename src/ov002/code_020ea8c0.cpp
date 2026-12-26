@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020eb434.h"
@@ -435,5 +436,5 @@ void CFieldPartyManage::func_v5(struct Unk01ff8050B **a1) {
     CActorManage::func_v5(a1);
 }
 
-const struct Unkov002_020eab28Z data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
+const struct UnkS32x2 data_ov002_0211faa4[7] = {{0x0, 0x1000}, {0x2000, 0x4000}, {0x0, 0x2aaa}, {0x0, 0x2000},
                                                           {0x0, 0x1999}, {0x0, 0x1555},    {0x0, 0x1249}};

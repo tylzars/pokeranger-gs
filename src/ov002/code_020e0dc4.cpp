@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020e0dc4.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "types.h"
@@ -124,11 +125,11 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->func_v5(0x100, 0);
             data_020b617c.func_0202208c(8);
             CFieldPlayer *v1 = a->func_v11(-1);
-            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, (struct Unk0200e61cZ *) v1->mUnk_820);
+            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, (struct UnkS32x3 *) v1->mUnk_820);
             CFieldPlayer *v2 = a->func_v11(-1);
             v2->mUnk_820 = NULL;
             CFieldPlayer *v3 = a->func_v11(-1);
-            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, (struct Unk0200e61cZ *) v3->mUnk_824);
+            func_0200e920((struct Unk0200e724Z *) &a->mUnk_1dfc, (struct UnkS32x3 *) v3->mUnk_824);
             CFieldPlayer *v4 = a->func_v11(-1);
             v4->mUnk_824 = NULL;
             func_ov002_020da258((CFieldContext *) a);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02060b20.h"
 #include "code_02076ecc.h"
@@ -174,7 +175,7 @@ void func_020612e0(s32 *a0, u8 *a1) {
 }
 
 void func_020612e8(u8 *a0) {
-    struct Unk02009e34 b32;
+    struct UnkS32x8 b32;
     struct Unk02009e6c b4;
 
     func_02009e34(&b32);

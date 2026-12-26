@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02012314.h"
 #include "main/code_02000b98.h"
 #include "main/code_02011948.h"
@@ -259,7 +260,7 @@ s32 UnkStruct_020126e4::func_0201238c(u32 a1, s16 *a2) {
     return v7;
 }
 
-UnkStruct_020126e4B *UnkStruct_020126e4::func_020126e4(s32 a1) {
+UnkS16x3 *UnkStruct_020126e4::func_020126e4(s32 a1) {
     u16 *v1;
     s32 v2;
     s32 v3;
@@ -288,7 +289,7 @@ UnkStruct_020126e4B *UnkStruct_020126e4::func_020126e4(s32 a1) {
                 v3 >>= 1;
                 break;
         }
-        return (struct UnkStruct_020126e4B *) (v1 + (v3 + (v3 << 1)));
+        return (struct UnkS16x3 *) (v1 + (v3 + (v3 << 1)));
     }
     return 0;
 }

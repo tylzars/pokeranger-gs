@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_0210ff64.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -124,7 +125,7 @@ s32 func_ov002_0210ff64(struct Unkov002_0210ff64Y *a0, s32 a1, s32 a2, s32 a3) {
     return ((UnkVirtuals *) a0)->func_v38(v4);
 }
 
-static inline BOOL func_ov002_021100d8_inline(const UnkStruct_021100d8B &a, const Unk020031ac &b) {
+static inline BOOL func_ov002_021100d8_inline(const UnkS32x4 &a, const Unk020031ac &b) {
     if (b.mUnk_00 >= a.mUnk_00 && b.mUnk_00 < a.mUnk_00 + a.mUnk_08 && b.mUnk_04 >= a.mUnk_04 &&
         b.mUnk_04 < a.mUnk_04 + a.mUnk_0c) {
         return TRUE;
@@ -133,7 +134,7 @@ static inline BOOL func_ov002_021100d8_inline(const UnkStruct_021100d8B &a, cons
 }
 
 static inline BOOL func_ov002_021100d8_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
-    UnkStruct_021100d8B b;
+    UnkS32x4 b;
     b.mUnk_00 = x - w / 2;
     b.mUnk_04 = y - h / 2;
     b.mUnk_08 = w;
@@ -380,7 +381,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                                 data_020b617c.func_0202209c(
                                     29,
                                     func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) context,
-                                                        (struct Unkov002_020d8a9cY *) d->func_v11(), 48, 96, 0x260));
+                                                        (struct UnkS32x2 *) d->func_v11(), 48, 96, 0x260));
                             }
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);

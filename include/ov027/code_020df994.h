@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "code_0208e290.h"
 
@@ -184,14 +185,6 @@ struct Unkov027_020e03e4 : public Unkov027_020dec64 {
     /* 10 */ u32 *mUnk_10;
 };
 
-struct Unkov027_020e4408Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unkov027_020e0ef8 {
     Unkov027_020e0ef8(const Unkov027_020e1298 &a, s32 *b) : mUnk_00(a), mUnk_10(b) {}
 
@@ -200,10 +193,10 @@ struct Unkov027_020e0ef8 {
 };
 
 struct Unkov027_020e4408Y {
-    Unkov027_020e4408Y(const Unkov027_020e1298 &a, Unkov027_020e4408Z *b) : mUnk_00(a), mUnk_10(b) {}
+    Unkov027_020e4408Y(const Unkov027_020e1298 &a, UnkS32x5 *b) : mUnk_00(a), mUnk_10(b) {}
 
     /* 00 */ Unkov027_020e1298 mUnk_00;
-    /* 10 */ Unkov027_020e4408Z *mUnk_10;
+    /* 10 */ UnkS32x5 *mUnk_10;
 };
 
 struct Unkov027_020dfe50 {

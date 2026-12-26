@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_020023ac.h"
 #include "registers.h"
 #include "code_02068e10.h"
@@ -25,12 +26,6 @@ struct Unk020023acZ {
     /* 230 */ s32 mUnk_230;
 };
 
-struct Unk020023acY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 s32 func_020023ac(struct Unk020023ac *p0, struct Unk02001fa4_11 *p1, u32 a2, s32 a3, s32 a4) {
     CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) p0;
     CBinaryFile *a1 = (CBinaryFile *) p1;
@@ -43,7 +38,7 @@ s32 func_020023ac(struct Unk020023ac *p0, struct Unk02001fa4_11 *p1, u32 a2, s32
     s32 v8;
     s32 v9;
     CBinaryFile *v12;
-    struct Unk020023acY sp4;
+    struct UnkS32x3 sp4;
     struct Unk020023acZ sp10;
 
     v1 = a2 >> 0x18;
@@ -271,17 +266,10 @@ s32 func_020029a0(struct Unk020029a0 *a0, s32 a1) {
     return (obj->mUnk_60[a1].mUnk_60 & 1) != 0 ? 0xc : 8;
 }
 
-struct Unk020029bcZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 func_020029bc(s32 a0, s32 a1, s32 a2, s32 a3) {
     CBinaryFileLoadManage *obj = (CBinaryFileLoadManage *) a0;
-    struct Unk020029bcZ *v1 __attribute__((aligned(4)));
-    struct Unk020029bcZ sp8;
+    struct UnkS32x4 *v1 __attribute__((aligned(4)));
+    struct UnkS32x4 sp8;
 
     v1 = &sp8;
     v1->mUnk_00 = 0;

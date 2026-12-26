@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02010000.h"
 
@@ -24,7 +25,6 @@ struct Unk01ff8050B;
 struct Unk02010668;
 struct Unk0201071cF;
 struct Unk02012dd0Z;
-struct Unk020291bcB;
 struct Unk0207178c;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
@@ -38,7 +38,7 @@ public:
     public:
         CDrawPers(CActor *a1) : mUnk_0c(a1) {}
         virtual ~CDrawPers() {}
-        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;

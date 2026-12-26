@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02010000.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02012fcc.h"
@@ -52,11 +53,6 @@
 #include "code_02074c1c.h"
 #include "ov002/code_020d6408_types.h"
 #include "g3_inlines.h"
-
-struct Unk0209cb44_7 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
 
 static inline u16 StepAngle(struct Unk02013b3c *a0, s32 flags) {
     if (a0->mUnk_10 <= 0) {
@@ -186,7 +182,7 @@ void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
     mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
 }
 
-void func_02013df8(struct Unk02013d90 *a0) {
+void func_02013df8(struct UnkS32x8 *a0) {
     s32 v1;
 
     a0->mUnk_00 &= ~0xf;
@@ -723,7 +719,7 @@ void CLargeBmpMapBase::func_02014adc(s32 a1, s32 a2) {
     }
 }
 
-s32 CLargeBmpMapBase::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CLargeBmpMapBase::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v3;
     s32 v5;
     struct Unk02015be8B *v2;
@@ -990,7 +986,7 @@ struct R6Pair_360 {
     s32 x;
     s32 y;
 };
-s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *p2) {
+s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct UnkS32x2 *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     MtxFx43 *v3;
     MtxFx43 *v4;
@@ -1044,14 +1040,6 @@ void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-struct Unk0201582cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 s32 MTX_Identity44_(...);
 
 void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
@@ -1062,7 +1050,7 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     s32 **v6;
     s32 v7;
     s32 v8;
-    struct Unk0201582cZ sp5c;
+    struct UnkS32x5 sp5c;
     u8 sp1c[64];
 
     v1 = a2;
@@ -1156,7 +1144,7 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_TRANS = a2;
 }
 
-s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
+s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct UnkS32x2 *p2) {
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     s16 v2;
     s16 v3;

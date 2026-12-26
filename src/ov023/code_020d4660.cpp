@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d4068.h"
 #include "fixed_vector_math.h"
 #include "main/code_02000b98.h"
@@ -341,7 +342,7 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
         return 0;
     }
     return ((CWaterActor *) (((s32) data_ov023_020d9460 + 0x18)))
-        ->func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) &mUnk_218);
+        ->func_ov023_020d5a7c((struct UnkS32x3 *) &mUnk_218);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

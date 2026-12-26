@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020e2a08_ov026.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -69,11 +70,11 @@ s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
 }
 
 CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
-    struct Unkov026_020d1f9c *v2;
-    struct Unkov026_020d1f9c *v1;
+    struct UnkS32x2 *v2;
+    struct UnkS32x2 *v1;
 
     v1 = mUnk_20;
-    v2 = (Unkov026_020d1f9c *) mUnk_60;
+    v2 = (UnkS32x2 *) mUnk_60;
     do {
         func_ov026_020d1f9c(v1);
         v1++;
@@ -117,7 +118,7 @@ void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s3
 
 void func_ov026_020e2d60(CMultiPlaySealInfo *a0) {}
 
-struct Unkov026_020d1f9c *CMultiPlaySealInfo::func_ov026_020e2d64() {
+struct UnkS32x2 *CMultiPlaySealInfo::func_ov026_020e2d64() {
     return mUnk_20;
 }
 
@@ -161,7 +162,7 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
                 mUnk_04->func_02016750(1, v5 + 1, data_020b99f8->func_020445fc(v7), 0x20, 1, 0xb, 1, 0);
             }
         }
-        func_ov026_020d1fac((Unkov026_020d1e50Z *) &v6, (Unkov026_020d1fac *) mUnk_20, v7);
+        func_ov026_020d1fac((Unkov026_020d1e50Z *) &v6, (UnkS32x2 *) mUnk_20, v7);
         for (v3 = 0; v3 < func_ov026_020d1f34(&v6); v3++) {
             s32 v10;
             s32 v11;

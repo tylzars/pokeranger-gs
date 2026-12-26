@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov031/code_020d00c0_ov031.h"
 #include "g3_inlines.h"
 #include "main/code_02000b98.h"
@@ -125,15 +126,15 @@ void CSaveBetweenChaptersScene::InitGraphics() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
-    func_02009e34((struct Unk02009e34 *) sp20);
-    func_02009e64((struct Unk02009e34 *) sp20, 4);
+    func_02009e34((struct UnkS32x8 *) sp20);
+    func_02009e64((struct UnkS32x8 *) sp20, 4);
     sp4.func_02009e6c_inline();
     sp4.mUnk_00 = 2;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp20, &sp4);
+    func_02009e6c((struct UnkS32x8 *) sp20, &sp4);
     GXS_SetVisiblePlane(0x1);
     func_02009e60(sp20);
 }

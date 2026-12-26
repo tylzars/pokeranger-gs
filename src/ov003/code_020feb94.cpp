@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_02047974.h"
@@ -263,7 +264,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
                     c = 1;
                 }
                 func_ov003_020e4824((struct Unkov003_020e4824C **) data_ov003_0211e230, i,
-                                    (struct Unkov003_020e4824B *) b, c);
+                                    (struct UnkU8x2 *) b, c);
                 if (mUnk_208 != NULL) {
                     for (s32 j = 0; j < c * 2; j++) {
                         mUnk_208->mUnk_04[j] = b[j];
@@ -311,7 +312,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020e4824((struct Unkov003_020e4824C **) data_ov003_0211e230, i,
-                                        (struct Unkov003_020e4824B *) (p + 4), p[3]);
+                                        (struct UnkU8x2 *) (p + 4), p[3]);
                 }
             }
         }
@@ -684,7 +685,7 @@ struct Unkov003_02100394_2 {
     /* 054 */ s32 mUnk_54;
     /* 058 */ struct Unkov003_02100394B mUnk_58;
     /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct Unk0207182c mUnk_a4;
+    /* 0a4 */ struct UnkS32x12 mUnk_a4;
     /* 0d4 */ u8 mUnk_d4[0x30];
     /* 104 */ Unk0207178c *mUnk_104;
     /* 108 */ u8 mUnk_108[0xc];

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "ov028/code_020dd2bc.h"
 #include "ov028/code_020d6780.h"
@@ -18,7 +19,6 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk0207178c;
-struct Unk0207182c;
 struct Unk02072638;
 class CDemoScene;
 struct Unkov002_02126138;
@@ -35,13 +35,9 @@ struct Unkov028_020d6becC;
 struct Unkov028_020d8e0cZ;
 struct Unkov028_020da71c;
 struct Unkov028_020da81c;
-struct Unkov028_020da88c;
-struct Unkov028_020da8ac;
-struct Unkov028_020db37c;
 struct Unkov028_020db7a4;
 struct Unkov028_020ecde8;
 
-struct Unkov028_020d6cb0;
 struct Unkov028_020d7844 {
     Unkov028_020d7844();
     ~Unkov028_020d7844();
@@ -104,10 +100,10 @@ public:
     void func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
     void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     virtual ~CDemoLargeBmpMap();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
-    void func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1);
+    void func_ov028_020d6cb0(struct UnkS32x2 *a1);
     void func_ov028_020d5d20(void *a1);
     void func_ov028_020d5e64(s32 a1);
     void func_ov028_020d5ebc(void *a1);
@@ -292,19 +288,12 @@ struct Unkov028_020d2e74 {
     /* 05c */ s32 mUnk_5c;
     /* 060 */ s32 mUnk_60;
     /* 064 */ u8 mUnk_64[0x40];
-    /* 0a4 */ struct Unk0207182c mUnk_a4;
+    /* 0a4 */ struct UnkS32x12 mUnk_a4;
     /* 0d4 */ u8 mUnk_d4[0x30];
     /* 104 */ struct Unk0207178c *mUnk_104;
     /* 108 */ u8 mUnk_108[0xc];
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
-};
-
-struct Unkov028_020da8ac {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unkov028_020da71c {
@@ -315,8 +304,8 @@ struct Unkov028_020da71c {
     /* 08e8 */ u8 pad_8e8[0x8];
     /* 08f0 */ struct Unk01ff8050B *mUnk_8f0;
     /* 08f4 */ u8 pad_8f4[0x12f4];
-    /* 1be8 */ struct Unkov028_020da8ac mUnk_1be8;
-    /* 1bf8 */ struct Unkov028_020da8ac mUnk_1bf8;
+    /* 1be8 */ struct UnkS32x4 mUnk_1be8;
+    /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
     /* 1c08 */ s32 mUnk_1c08;
 };
 
@@ -329,24 +318,12 @@ struct Unkov028_020da81c {
     /* 19c8 */ struct Unk01ff8050B *mUnk_19c8;
 };
 
-struct Unkov028_020da88c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov028_020db37c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov028_020ecde8 {
     /* 0000 */ u8 pad_00[0x8e4];
     /* 08e4 */ s32 mUnk_8e4;
     /* 08e8 */ u8 pad_8e8[0x1300];
-    /* 1be8 */ struct Unkov028_020da88c mUnk_1be8;
-    /* 1bf8 */ struct Unkov028_020da88c mUnk_1bf8;
+    /* 1be8 */ struct UnkS32x4 mUnk_1be8;
+    /* 1bf8 */ struct UnkS32x4 mUnk_1bf8;
     /* 1c08 */ s32 mUnk_1c08;
 };
 

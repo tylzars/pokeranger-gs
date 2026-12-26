@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_020646d4.h"
@@ -24,7 +25,6 @@ struct Unk02010668;
 struct Unk020114d4;
 struct Unk02012934;
 struct Unk02012e70;
-struct Unk02013d90;
 struct Unk020161dc;
 struct Unk02017d5c;
 struct Unk02017d5cD;
@@ -51,8 +51,6 @@ struct Unkov002_020f51d0D;
 class CFieldContext;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
-struct Unkov003_02102f1cB;
-struct Unkov003_02112084;
 struct Unkov003_02116990B;
 struct Unkov003_02122cd8;
 struct Unkov003_02126334;
@@ -203,11 +201,6 @@ struct Unk02017d5c {
     /* fe4 */ u8 pad_fe4[0x90];
 };
 
-struct Unkov003_02102f1cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk020161dc {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u8 pad_02[0x2];
@@ -262,7 +255,7 @@ struct Unk020161dc {
     /* 1458 */ s32 mUnk_1458;
     /* 145c */ s32 mUnk_145c;
     /* 1460 */ s32 mUnk_1460;
-    /* 1464 */ struct Unkov003_02102f1cB mUnk_1464[4];
+    /* 1464 */ struct UnkS32x2 mUnk_1464[4];
     /* 1484 */ s32 mUnk_1484;
     /* 1488 */ s32 mUnk_1488;
     /* 148c */ u8 pad_148c[0x78];
@@ -384,17 +377,6 @@ struct Unkov003_020fc6b8B {
     /* 31 */ u8 mUnk_31;
 };
 
-struct Unkov003_02112084 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 struct Unkov003_02126334 {
     /* 000 */ struct Unk01ff8050B *mUnk_00;
     /* 004 */ u32 mUnk_04;
@@ -402,7 +384,7 @@ struct Unkov003_02126334 {
     /* 00c */ s32 (*mUnk_0c)(...);
     /* 010 */ s32 (*mUnk_10)(...);
     /* 014 */ s32 mUnk_14;
-    /* 018 */ struct Unkov003_02112084 mUnk_18;
+    /* 018 */ struct UnkS32x8 mUnk_18;
     /* 038 */ u8 pad_38[0x10];
     /* 048 */ s32 mUnk_48;
     /* 04c */ u8 pad_4c[0x60];
@@ -411,7 +393,7 @@ struct Unkov003_02126334 {
     /* 0b4 */ s32 mUnk_b4;
     /* 0b8 */ s32 mUnk_b8;
     /* 0bc */ u8 pad_bc[0x34];
-    /* 0f0 */ struct Unk02013d90 mUnk_f0;
+    /* 0f0 */ struct UnkS32x8 mUnk_f0;
     /* 110 */ u8 pad_110[0x18];
     /* 128 */ s32 mUnk_128;
     /* 12c */ u8 pad_12c[0x4];

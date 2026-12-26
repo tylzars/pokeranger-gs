@@ -1,13 +1,8 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
-
-struct Unk0205103cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
 
 struct Unk0205103cC {
     /* 00 */ u8 pad_00[0x8];
@@ -38,11 +33,6 @@ struct Unk0205103cF {
     /* 0e */ u16 mUnk_0e;
 };
 
-struct Unk0205103cG {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk0205103c {
     /* 000 */ u8 pad_00[0xb0];
     /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
@@ -66,12 +56,12 @@ struct Unk0205103c {
     /* 1f4 */ s32 mUnk_1f4;
     /* 1f8 */ u8 pad_1f8[0x4];
     /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ struct Unk0205103cG mUnk_200;
-    /* 208 */ struct Unk0205103cG mUnk_208;
-    /* 210 */ struct Unk0205103cG mUnk_210;
+    /* 200 */ struct UnkS32x2 mUnk_200;
+    /* 208 */ struct UnkS32x2 mUnk_208;
+    /* 210 */ struct UnkS32x2 mUnk_210;
     /* 218 */ u8 pad_218[0xc];
     /* 224 */ union {
-        struct Unk0205103cB mUnk_224_B;
+        struct Unk0205f634 mUnk_224_B;
         struct Unk0205103cC mUnk_224_C;
         struct Unk0205103cD mUnk_224_D;
         struct Unk0205103cE mUnk_224_E;

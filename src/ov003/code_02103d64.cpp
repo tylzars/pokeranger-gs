@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02103d64.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -27,12 +28,6 @@
 #include "ov002/code_0211ccb8.h"
 
 
-struct Unkov003_02103d64Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov003_02103d64Y {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
@@ -46,7 +41,7 @@ extern u8 data_ov003_0211cd8c[];
 
 u8 data_ov003_0211cd8c[10] = "enemy%03d";
 
-s32 func_ov003_02103d64(Unkov003_02103d64Z *a0) {
+s32 func_ov003_02103d64(UnkS32x3 *a0) {
     s32 v2;
     u16 v1;
     CSkyEnemyObjectManage *v3;
@@ -69,7 +64,7 @@ s32 func_ov003_02103d64(Unkov003_02103d64Z *a0) {
     return 0;
 }
 
-s32 func_ov003_02103e28(Unkov003_02102e28 *a0) {
+s32 func_ov003_02103e28(UnkS32x7 *a0) {
     s32 v1;
     CSkyEnemyObject *v2;
     struct Vec3 b0;
@@ -85,7 +80,7 @@ s32 func_ov003_02103e28(Unkov003_02102e28 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103e84(Unkov003_02102e28 *a0) {
+s32 func_ov003_02103e84(UnkS32x7 *a0) {
     CSkyEnemyObject *v4;
     s32 v3;
     s32 v2;
@@ -101,7 +96,7 @@ s32 func_ov003_02103e84(Unkov003_02102e28 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103ed0(Unkov003_02102e28 *a0, s32 a1) {
+s32 func_ov003_02103ed0(UnkS32x7 *a0, s32 a1) {
     CSkyEnemyObject *v1;
 
     v1 = func_ov003_0210227c(a0->mUnk_00);
@@ -115,7 +110,7 @@ s32 func_ov003_02103ed0(Unkov003_02102e28 *a0, s32 a1) {
            0x10;
 }
 
-s32 func_ov003_02103f30(Unkov003_02102e28 *a0, s32 a1) {
+s32 func_ov003_02103f30(UnkS32x7 *a0, s32 a1) {
     CSkyEnemyObject *v1;
     struct Unkov003_02103f30 *v2;
 
@@ -147,7 +142,7 @@ s32 func_ov003_02103fb4(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_02103fd4(Unkov003_02102e28 *a0, s32 a1) {
+s32 func_ov003_02103fd4(UnkS32x7 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -166,7 +161,7 @@ s32 func_ov003_02103fd4(Unkov003_02102e28 *a0, s32 a1) {
     return 1;
 }
 
-s32 func_ov003_0210402c(Unkov003_02102e28 *a0, s32 a1) {
+s32 func_ov003_0210402c(UnkS32x7 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -185,7 +180,7 @@ s32 func_ov003_0210402c(Unkov003_02102e28 *a0, s32 a1) {
     return 1;
 }
 
-s32 func_ov003_02104084(Unkov003_02102e28 *a0) {
+s32 func_ov003_02104084(UnkS32x7 *a0) {
     s32 v1;
     CSkyEnemyObject *v2;
 
@@ -232,13 +227,13 @@ s32 func_ov003_02104128(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_0210414c(Unkov003_02102e28 *a0) {
+s32 func_ov003_0210414c(UnkS32x7 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     CSkyEnemyObject *v5;
-    struct Unkov003_0210414cZ b0;
+    struct UnkS32x2 b0;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_08 << 0xc;
@@ -261,14 +256,7 @@ s32 func_ov003_021041a0(s32 a0) {
     return 0;
 }
 
-struct Unkov003_021041f8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-s32 func_ov003_021041f8(Unkov003_021041f8Z *a0) {
+s32 func_ov003_021041f8(UnkS32x4 *a0) {
     u16 v1;
     s32 v2;
     CSkyEnemyObject *v3;
@@ -290,21 +278,10 @@ s32 CSkyEnemyObject::func_v21() {
     CActor::func_v21();
 }
 
-struct Unkov003_02104284Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
                          s32 a6, s32 a7);
 
-s32 func_ov003_02104284(Unkov003_02104284Z *a0) {
+s32 func_ov003_02104284(UnkS32x8 *a0) {
     s32 v1;
     s32 v2;
     u16 v5;
@@ -329,19 +306,7 @@ s32 func_ov003_02104284(Unkov003_02104284Z *a0) {
     return 0;
 }
 
-struct Unkov003_02104340Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-s32 func_ov003_02104340(Unkov003_02104340Z *a0) {
+s32 func_ov003_02104340(UnkS32x9 *a0) {
     s32 v1;
     u16 v5;
     s32 v2;
@@ -384,12 +349,7 @@ s32 func_ov003_02104480(void) {
     return data_ov003_02123148->mUnk_18.mUnk_258 != 3;
 }
 
-struct Unkov003_021044a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov003_021044a0(Unkov003_021044a0 *a0) {
+s32 func_ov003_021044a0(UnkS32x2 *a0) {
     CSkyContext *v1;
     CSkyPlayer *v2;
 
@@ -439,7 +399,7 @@ s32 func_ov003_02104578(void) {
     return 0;
 }
 
-s32 func_ov003_021045a0(Unkov003_02103d64Z *a0) {
+s32 func_ov003_021045a0(UnkS32x3 *a0) {
     s32 v1;
     CSkyContext *v2;
     Vec3 sp0;
@@ -449,14 +409,14 @@ s32 func_ov003_021045a0(Unkov003_02103d64Z *a0) {
     sp0.y = a0->mUnk_04 << 0xc;
     v2 = data_ov003_02123148;
     sp0.z = v2->mUnk_18.mUnk_22c;
-    v2->mUnk_18.func_ov003_0210d198((Unkov003_0210d198Y *) &sp0, v1);
+    v2->mUnk_18.func_ov003_0210d198((UnkS32x3 *) &sp0, v1);
     return 0;
 }
 
 s32 func_ov003_021045f0(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    struct Unkov003_0210d198Y b0;
+    struct UnkS32x3 b0;
 
     b0.mUnk_00 = args[0] << 0xc;
     b0.mUnk_04 = args[1] << 0xc;
@@ -474,7 +434,7 @@ s32 func_ov003_0210464c(s32 *a0) {
     Unk020031ac b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    data_ov003_02123148->mUnk_18.func_ov003_0210d288((Unkov003_0210d288B *) &b0, a0[2] << 0xc, a0[3]);
+    data_ov003_02123148->mUnk_18.func_ov003_0210d288((UnkS32x2 *) &b0, a0[2] << 0xc, a0[3]);
     return 0;
 }
 
@@ -554,7 +514,7 @@ s32 func_ov003_02104824(void) {
     return data_ov003_02122cd8[0].mUnk_5c * 0x168 >> 0x10;
 }
 
-s32 func_ov003_02104840(Unkov003_021044a0 *a0) {
+s32 func_ov003_02104840(UnkS32x2 *a0) {
     CSkyContext *v3;
 
     struct Unk020031ac w0;
@@ -568,7 +528,7 @@ s32 func_ov003_02104840(Unkov003_021044a0 *a0) {
     return 0;
 }
 
-s32 func_ov003_02104884(Unkov003_021044a0 *a0) {
+s32 func_ov003_02104884(UnkS32x2 *a0) {
     CSkyContext *v3;
 
     struct Unk020031ac w0;

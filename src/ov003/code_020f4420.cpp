@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020f4420.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -392,7 +393,7 @@ void func_ov003_020f4cc0(Unk020108b8 *a0) {
     a0->mUnk_240 = 0;
 }
 
-s32 func_ov003_020f4cf0(Unkov003_020f4cf0 *a0) {
+s32 func_ov003_020f4cf0(UnkS32x2 *a0) {
     s32 v1;
     s32 v2;
 

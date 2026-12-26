@@ -1,5 +1,6 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 #include "main/code_02013730.h"
 #include "main/code_02012314.h"
@@ -10,7 +11,6 @@ class IDrawableListener;
 struct Unkov028_020d2fd4X_2;
 struct Unkov028_020d2854;
 struct Unk01ff8050B;
-struct Unk020291bcB;
 struct Unk0207178c;
 struct Unkov028_020d233c;
 struct Unkov028_020d29d4Z;
@@ -18,8 +18,6 @@ class CDemoColorFilter;
 struct Unkov028_020d2c7c;
 struct Unkov028_020d2e74;
 struct Unkov028_020d3228;
-struct Unkov028_020d329c;
-struct Unkov028_020d3438Z;
 
 class CDemoColorFilter {
 public:
@@ -27,7 +25,7 @@ public:
     public:
         CDraw();
         virtual ~CDraw() {}
-        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual s32 func_v2(s32 a1, struct UnkS32x2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ s32 mUnk_0c;
@@ -101,19 +99,6 @@ struct Unkov028_020d3228 {
     /* 488 */ s32 mUnk_488;
 };
 
-struct Unkov028_020d329c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov028_020d3438Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 s32 func_ov028_020d2854(struct Unkov028_020d2854 *a0, s32 a1);
 s32 func_ov028_020d28c0(s32 a0, s32 a1);
 void func_ov028_020d2924(Unkov028_020d29d4Z *a0, s32 a1, s32 a2, s32 a3);
@@ -129,16 +114,16 @@ void func_ov028_020d2f10(struct Unkov028_020d2e74 *a0, s32 a1);
 void func_ov028_020d2fd4(struct Unkov028_020d2fd4X_2 *a0);
 void func_ov028_020d31b0(s32 a0);
 void *func_ov028_020d3228(s32 a0);
-s32 func_ov028_020d3280(struct Unkov028_020d329c *a0);
-s32 func_ov028_020d329c(struct Unkov028_020d329c *a0);
+s32 func_ov028_020d3280(struct UnkS32x5 *a0);
+s32 func_ov028_020d329c(struct UnkS32x5 *a0);
 s32 func_ov028_020d32b8(s32 *a0);
 s32 func_ov028_020d32e0(s32 a0);
 s32 func_ov028_020d3324(void);
 s32 func_ov028_020d3354(s32 a0);
-s32 func_ov028_020d33f8(struct Unkov028_020d329c *a0);
-s32 func_ov028_020d3438(struct Unkov028_020d329c *a0);
+s32 func_ov028_020d33f8(struct UnkS32x5 *a0);
+s32 func_ov028_020d3438(struct UnkS32x5 *a0);
 s32 func_ov028_020d3248(s32 *a0);
 s32 func_ov028_020d3380(s32 *a0);
 s32 func_ov028_020d33b0(s32 *a0);
 s32 func_ov028_020d33d4(s32 *a0);
-s32 func_ov028_020d3490(struct Unkov028_020d3490 *a0);
+s32 func_ov028_020d3490(struct UnkS32x4 *a0);

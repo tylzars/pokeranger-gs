@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov027/code_020e28a4.h"
 #include "ov027/code_020e30fc.h"
 #include "code_02076ecc.h"
@@ -64,7 +65,7 @@ s32 func_ov027_020e28a4(Unkov027_020e2664 *a0, s32 a1) {
     return v1;
 }
 
-struct Unkov027_020e2978 *func_ov027_020e2978(struct Unkov027_020e2978 *a0) {
+struct UnkS32x3 *func_ov027_020e2978(struct UnkS32x3 *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 3;
@@ -116,7 +117,7 @@ s32 func_ov027_020e2aa8(struct Unkov027_020e2aa8Z *a0) {
     return 0;
 }
 
-struct Unkov027_020e2acc *func_ov027_020e2acc(struct Unkov027_020e2acc *a0) {
+struct UnkS32x2 *func_ov027_020e2acc(struct UnkS32x2 *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
     return a0;
@@ -124,7 +125,7 @@ struct Unkov027_020e2acc *func_ov027_020e2acc(struct Unkov027_020e2acc *a0) {
 
 void func_ov027_020e2adc(void *a0) {}
 
-void func_ov027_020e2ae0(struct Unkov027_020e2acc *a0, s32 a1, s32 a2) {
+void func_ov027_020e2ae0(struct UnkS32x2 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
 }
@@ -146,7 +147,7 @@ void UnkStruct_ov027_020e2acc::func_ov027_020e2b78() {
     ((UnkStruct_02016094 *) *((s32 *) this))->func_02016878(0, 0x1a, 0);
 }
 
-struct Unkov027_020e2ba8 *func_ov027_020e2ba8(struct Unkov027_020e2ba8 *a0) {
+struct UnkS32x12 *func_ov027_020e2ba8(struct UnkS32x12 *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 0;
@@ -164,7 +165,7 @@ struct Unkov027_020e2ba8 *func_ov027_020e2ba8(struct Unkov027_020e2ba8 *a0) {
 
 void func_ov027_020e2bec(void *a0) {}
 
-void func_ov027_020e2bf0(struct Unkov027_020e2ba8 *a0, void *a1, s32 a2, s32 a3) {
+void func_ov027_020e2bf0(struct UnkS32x12 *a0, void *a1, s32 a2, s32 a3) {
     a0->mUnk_00 = (s32) a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;

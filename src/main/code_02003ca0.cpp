@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 #include "code_02083370.h"
@@ -14,30 +15,20 @@
 #include "main/code_02274d3c_types.h"
 #include "main/code_020620e8.h"
 
-struct Unk02003ca0_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02003ca0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 u8 data_020bd330[40];
 u8 data_020bd35c[4];
 
-s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90B *a3) {
+s32 func_02003ca0(struct UnkS32x2 *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s64 v6;
-    struct Unk02003ca0Z sp0;
+    struct UnkS32x2 sp0;
 
     v1 = a3->mUnk_08 + a2;
-    func_02003a90((struct Unk02003a90 *) &sp0, (struct Unk02003a90B *) a1, (struct Vec3 *) a3);
+    func_02003a90((struct UnkS32x2 *) &sp0, (struct UnkS32x4 *) a1, (struct Vec3 *) a3);
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
     if (v1 < func_02003228(v2) || v1 < func_02003228(v3) ||
@@ -53,7 +44,7 @@ s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90B 
     return 1;
 }
 
-s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1) {
+s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -80,7 +71,7 @@ s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1) {
     return (s8) v8;
 }
 
-s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2) {
+s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct UnkS32x2 *a2) {
     s32 v14;
     s32 v13;
     s32 v12;
@@ -96,11 +87,11 @@ s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk0200
     s32 v1;
 
     v1 = func_02003dd8(a0, a1);
-    if ((s8) (v1 * func_02003dd8(a0, (struct Unk02003dd8 *) (&a1->mUnk_08))) > 0) {
+    if ((s8) (v1 * func_02003dd8(a0, (struct UnkS32x4 *) (&a1->mUnk_08))) > 0) {
         return 0;
     }
     v2 = func_02003dd8(a1, a0);
-    if ((s8) (v2 * func_02003dd8(a1, (struct Unk02003dd8 *) (&a0->mUnk_08))) > 0) {
+    if ((s8) (v2 * func_02003dd8(a1, (struct UnkS32x4 *) (&a0->mUnk_08))) > 0) {
         return 0;
     }
     if (a2) {

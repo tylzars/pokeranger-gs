@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_02106744.h"
 #include "ov003/code_0211a6a8.h"
 #include "code_020781a8.h"
@@ -59,8 +60,8 @@ static inline void func_ov003_02106744_inline(struct Unkov003_020d1d38W *p) {
 }
 #pragma push
 #pragma opt_loop_invariants off
-static inline Unkov003_02107494 *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
-    Unkov003_02107494 *v1 = a0->mUnk_14[a1].mUnk_08;
+static inline Unk0200da64C *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    Unk0200da64C *v1 = a0->mUnk_14[a1].mUnk_08;
     return &v1[a2];
 }
 
@@ -71,7 +72,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     a->mUnk_e54->mUnk_18 = 0x1000;
     CActorManage::func_v3(4);
     struct Unk0200e61cY *o = (struct Unk0200e61cY *) a->mUnk_e08;
-    void *b = (struct Unk0200e61cZ *) func_0200e61c((CActorDataManage *) o, 0x100011b, -1, 5);
+    void *b = (struct UnkS32x3 *) func_0200e61c((CActorDataManage *) o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
         ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934((CActor *) c, 1);

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020d3e60.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02000b98.h"
@@ -580,12 +581,6 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5314() {
     data_ov026_020e6d60 = 0;
 }
 
-struct Unkov026_020d54d0Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
 struct Unkov026_020d54d0X {
     /* 00 */ s32 pad_00[12];
     /* 30 */ u8 mUnk_30;
@@ -611,7 +606,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
     v3 = 0;
     v1->mUnk_23e8 = 0;
     for (v4 = 0; v4 < v1->mUnk_23e4; v4++) {
-        struct Unkov026_020d54d0Y *v7 = (struct Unkov026_020d54d0Y *) data_ov026_020e6d70.func_ov026_020da454(v4);
+        struct UnkU16x3 *v7 = (struct UnkU16x3 *) data_ov026_020e6d70.func_ov026_020da454(v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = func_02062858(v8);
         v10 = (struct Unkov026_020d54d0X *) data_020bd37c.func_0205f25c(v8);
@@ -636,12 +631,12 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
-    struct Unk02017ca0 *v1;
+    struct UnkS32x2 *v1;
 
     if (((CMultiPlayPartnerSelectScene *) &mUnk_10)->func_02017c84() == 0) {
         return;
     }
-    v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
+    v1 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
     if (v1 == 0) {
         return;
     }
@@ -649,7 +644,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
         func_ov026_020d56ac(v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
+        v1 = (struct UnkS32x2 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
     } while (v1 != 0);
 }
 

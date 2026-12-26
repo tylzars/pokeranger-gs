@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov026/code_020e35ac.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
@@ -100,7 +101,7 @@ void CMultiPlayTradeScene::func_ov026_020e3774(s32 a1, s32 a2) {
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020e2d6cX a1) {
-    struct Unkov026_020d1f9c *v1 = ((CMultiPlaySealInfo *) &mUnk_23c8)->func_ov026_020e2d64();
+    struct UnkS32x2 *v1 = ((CMultiPlaySealInfo *) &mUnk_23c8)->func_ov026_020e2d64();
 
     if (mUnk_2480 != 0) {
         mUnk_2480 = 0;
@@ -108,8 +109,8 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020e2d6cX a1) {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            if (v1[i].mUnk_00 != ((struct Unkov026_020d1f9c *) &a1)[i].mUnk_00 ||
-                v1[i].mUnk_04 != ((struct Unkov026_020d1f9c *) &a1)[i].mUnk_04) {
+            if (v1[i].mUnk_00 != ((struct UnkS32x2 *) &a1)[i].mUnk_00 ||
+                v1[i].mUnk_04 != ((struct UnkS32x2 *) &a1)[i].mUnk_04) {
                 break;
             }
         }
@@ -119,7 +120,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020e2d6cX a1) {
     }
     func_ov026_020e2d6c((struct Unkov026_020e2d6cY *) &mUnk_23c8, a1);
     struct Unkov026_020d1e50Z v3;
-    func_ov026_020d1fac((struct Unkov026_020d1e50Z *) &v3, (struct Unkov026_020d1fac *) &a1, mUnk_2488);
+    func_ov026_020d1fac((struct Unkov026_020d1e50Z *) &v3, (struct UnkS32x2 *) &a1, mUnk_2488);
     func_ov026_020d1e74(&mUnk_24b8, &v3);
     mUnk_2500 = 1;
     return 1;
@@ -148,24 +149,24 @@ void CMultiPlayTradeScene::func_v17() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 
-    func_02009e34((struct Unk02009e34 *) sp1c);
-    func_02009e64((struct Unk02009e34 *) sp1c, 0);
+    func_02009e34((struct UnkS32x8 *) sp1c);
+    func_02009e64((struct UnkS32x8 *) sp1c, 0);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
     sp0.mUnk_0c = 3;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 1);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 1);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 2);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 2);
     sp0.func_02009e6c_inline();
     sp0.mUnk_10 = 0;
     sp0.mUnk_00 = 2;
@@ -173,15 +174,15 @@ void CMultiPlayTradeScene::func_v17() {
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 3);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 3);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 4;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
     func_02009e60(sp1c);
 }
 
@@ -189,24 +190,24 @@ void CMultiPlayTradeScene::func_v18() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 
-    func_02009e34((struct Unk02009e34 *) sp1c);
-    func_02009e64((struct Unk02009e34 *) sp1c, 4);
+    func_02009e34((struct UnkS32x8 *) sp1c);
+    func_02009e64((struct UnkS32x8 *) sp1c, 4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
     sp0.mUnk_0c = 3;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 5);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 5);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 6);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 6);
     sp0.func_02009e6c_inline();
     sp0.mUnk_10 = 0;
     sp0.mUnk_00 = 2;
@@ -214,15 +215,15 @@ void CMultiPlayTradeScene::func_v18() {
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 7);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
+    func_02009e64((struct UnkS32x8 *) sp1c, 7);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 4;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, &sp0);
+    func_02009e6c((struct UnkS32x8 *) sp1c, &sp0);
     func_02009e60(sp1c);
 }
 
@@ -817,19 +818,12 @@ struct Unkov026_020e54a8B {
     /* 2400 */ Unkov026_020d1d9c mUnk_2400;
 };
 
-struct Unkov026_020e54a8C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov026_020e54a8 {
     /* 0000 */ u8 pad_00[0xb8];
     /* 00b8 */ struct Unkov026_020e54a8B mUnk_b8;
     /* 24dc */ u8 pad_24dc[0x28];
     /* 2504 */ s32 mUnk_2504;
-    /* 2508 */ struct Unkov026_020e54a8C mUnk_2508[1];
+    /* 2508 */ struct UnkS32x4 mUnk_2508[1];
 };
 
 struct Unkov026_020e54a8R {
@@ -1057,9 +1051,9 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
     s32 v6;
     s32 v3;
     s32 v9;
-    struct Unkov026_020d1f9c list[8];
+    struct UnkS32x2 list[8];
 
-    struct Unkov026_020d1f9c *p = list;
+    struct UnkS32x2 *p = list;
     do {
         func_ov026_020d1f9c(p);
         p++;

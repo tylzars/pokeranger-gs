@@ -7,7 +7,6 @@
 struct Unk0200fe6c;
 struct Unk0200fe6cB;
 struct Unk020108b8;
-struct Unk02010980;
 struct Unk02010a20T;
 struct Unk02010a20V;
 struct Unk02010a20W;

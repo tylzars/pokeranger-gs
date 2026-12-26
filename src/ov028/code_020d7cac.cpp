@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov028/code_020d7cac.h"
 #include "registers.h"
 #include "main/code_02009e6c.h"
@@ -123,7 +124,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
 void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
-        struct Unkov028_020d7cacY *v3 = mUnk_a38->mUnk_18;
+        struct UnkS32x2 *v3 = mUnk_a38->mUnk_18;
 
         reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
@@ -679,7 +680,7 @@ void CDemoWaterState::func_v5(Unkov028_020d8fd8Z *a1) {
 }
 
 void CDemoWaterState::func_v3() {
-    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((Unkov028_020d6cb0 *) &data_ov028_020dd700->mUnk_08);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6cb0((UnkS32x2 *) &data_ov028_020dd700->mUnk_08);
 }
 
 CDemoWaterState::~CDemoWaterState() {}
@@ -1607,12 +1608,12 @@ s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1) {
     if (v1 == 0) {
         return v1;
     }
-    a0->mUnk_8e4 = func_ov028_020da8ac(a0, (Unkov028_020da8ac *) &a0->mUnk_1be8);
+    a0->mUnk_8e4 = func_ov028_020da8ac(a0, (UnkS32x4 *) &a0->mUnk_1be8);
     v2 = (UnkVirtuals *) &a0->mUnk_04;
     v2->func_v4(a1);
     v3 = (UnkVirtuals *) &a0->mUnk_8f0;
     v3->func_v4(a1);
-    a0->mUnk_1c08 = func_ov028_020da8ac(a0, (Unkov028_020da8ac *) &a0->mUnk_1bf8);
+    a0->mUnk_1c08 = func_ov028_020da8ac(a0, (UnkS32x4 *) &a0->mUnk_1bf8);
     v4 = (a0->mUnk_00 & 8) != 0;
     if (v4 != 1) {
         return v4;
@@ -1653,7 +1654,7 @@ s32 func_ov028_020da81c(Unkov028_020da81c *a0) {
     return ((s32(*)(...)) func_0202359c)(&data_020b6468);
 }
 
-void func_ov028_020da88c(s32 a0, Unkov028_020da88c *a1, s32 a2, s32 a3, s32 a4) {
+void func_ov028_020da88c(s32 a0, UnkS32x4 *a1, s32 a2, s32 a3, s32 a4) {
     if (a4 != 0) {
         a1->mUnk_00 = 0;
         a1->mUnk_04 = a4;
@@ -1664,7 +1665,7 @@ void func_ov028_020da88c(s32 a0, Unkov028_020da88c *a1, s32 a2, s32 a3, s32 a4) 
     a1->mUnk_0c = a3;
 }
 
-s32 func_ov028_020da8ac(Unkov028_020da71c *a0, Unkov028_020da8ac *a1) {
+s32 func_ov028_020da8ac(Unkov028_020da71c *a0, UnkS32x4 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1746,7 +1747,7 @@ void CDemoWave::func_v5() {
     func_0200ce9c(&data_020ab4a0, (Unk0200cef8 *) this);
 }
 
-s32 CDemoWave::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CDemoWave::func_v2(s32 a1, UnkS32x2 *a2) {
     func_ov028_020d31b0(mUnk_0c);
     G3_Translate(-0x100, -0x38, -0x80);
     return 1;
@@ -1762,15 +1763,10 @@ struct Unkov028_020dabd8Z {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unkov028_020dabd8Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov028_020dabd8X {
     /* 00 */ s32 pad_00[15];
     /* 3c */ struct Unkov028_020dabd8Z *mUnk_3c;
-    /* 40 */ struct Unkov028_020dabd8Y *mUnk_40;
+    /* 40 */ struct UnkS32x2 *mUnk_40;
 };
 
 typedef s32 (*FN)(...);
@@ -1789,7 +1785,7 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
     if (!v1) {
         return;
     }
-    struct Unkov028_020dabd8Y *v2 = v1->mUnk_40;
+    struct UnkS32x2 *v2 = v1->mUnk_40;
     reg_G3_TEXPLTT_BASE = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
     struct Unkov028_020dabd8Z *v4 = mUnk_8dc->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
@@ -1890,7 +1886,7 @@ static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
 }
 
 // non-matching: order
-s32 CDemoCloud::func_v2(s32 a1, Unk020291bcB *a2) {
+s32 CDemoCloud::func_v2(s32 a1, UnkS32x2 *a2) {
     s32 a0 = (s32) this;
     s32 v1;
     s32 v2;
@@ -1912,7 +1908,7 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_MtxMode(1);
     struct Unkov028_020dabd8X *v2 = mUnk_10d0;
     if (v2) {
-        struct Unkov028_020dabd8Y *v3 = v2->mUnk_40;
+        struct UnkS32x2 *v3 = v2->mUnk_40;
         reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
         struct Unkov028_020dabd8Z *v6 = mUnk_10d0->mUnk_3c;
         reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
@@ -1970,7 +1966,7 @@ Unkov028_020db374::Unkov028_020db374() {}
 
 Unkov028_020db374::~Unkov028_020db374() {}
 
-void func_ov028_020db37c(Unkov028_020db37c *a0) {
+void func_ov028_020db37c(UnkS32x2 *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
 }
@@ -2027,13 +2023,7 @@ void func_ov028_020db38c(s32 a0) {
 
 void func_ov028_020db740(s32 a0) {}
 
-struct Unkov028_020db744 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-void func_ov028_020db744(Unkov028_020db744 *a0, s32 a1) {
+void func_ov028_020db744(UnkS32x3 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

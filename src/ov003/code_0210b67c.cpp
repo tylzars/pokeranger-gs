@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_0210b67c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -189,17 +190,11 @@ Unkov003_0210baec::~Unkov003_0210baec() {}
 
 extern const u8 data_ov003_02119798[];
 
-struct Unkov003_0210bd90Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-};
-
 typedef enum { Unkov003_0210bb3cE_0 = 0, Unkov003_0210bb3cE_1 = 1 } Unkov003_0210bb3cE;
 
 void Unkov003_0210baec::func_ov003_0210bb3c() {
     s32 v1;
-    struct Unkov003_0210bb3cB *v2;
+    struct UnkU16x3 *v2;
     s32 v3;
     u32 pl0;
 
@@ -209,12 +204,12 @@ void Unkov003_0210baec::func_ov003_0210bb3c() {
     mUnk_04.func_0200a8b8(&mUnk_04.mUnk_3c, v1 + 1, 0);
     mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, v1 + 2, 0);
     DC_StoreAll();
-    v2 = (struct Unkov003_0210bb3cB *) mUnk_04.mUnk_20.mUnk_18;
+    v2 = (struct UnkU16x3 *) mUnk_04.mUnk_20.mUnk_18;
     v3 = v2->mUnk_00;
     Unkov003_0210bb3cE v4 = (v2->mUnk_04 == 0) ? Unkov003_0210bb3cE_0 : Unkov003_0210bb3cE_1;
     *(vu16 *) 0x400000a =
         (*(vu16 *) 0x400000a & 0x43) |
-        (func_ov003_0210bd90((const Unkov003_0210bd90Y *) data_ov003_02119798, v3, (s32) v2->mUnk_02) << 0xe) |
+        (func_ov003_0210bd90((const UnkU16x3 *) data_ov003_02119798, v3, (s32) v2->mUnk_02) << 0xe) |
         (v4 * 0x80) | 0xc10 | 0x1000;
     mUnk_04.func_0200a910(0, 0, 0);
     mUnk_04.func_0200a988(0, 0, 0);
@@ -272,7 +267,7 @@ void Unkov003_0210baec::func_ov003_0210bcb4() {
     reg_G2_BG1OFS = mUnk_cc & 0x1ff;
 }
 
-s32 Unkov003_0210baec::func_ov003_0210bd90(const Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
+s32 Unkov003_0210baec::func_ov003_0210bd90(const UnkU16x3 *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     s32 v4;

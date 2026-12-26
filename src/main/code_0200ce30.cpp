@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"
@@ -177,25 +178,20 @@ void func_0200d0a8(struct Unk0200d0a8 *a0) {
     G3_Translate(-(a0->mUnk_00 >> 0xc), -v1, 0);
 }
 
-struct Unk0200d114 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void func_0200d114(struct Unk0200d114 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
+void func_0200d114(struct UnkS32x2 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2) {
     a2->mUnk_00 = a1->mUnk_00 + a0->mUnk_00 - 0x80000;
     a2->mUnk_04 = a1->mUnk_04 + a0->mUnk_04 - 0x60000;
 }
 
-void func_0200d140(struct Unk0200d140 *a0, struct Unk0200d140B *a1, struct Unk0200d140C *a2) {
+void func_0200d140(struct UnkS32x2 *a0, struct UnkS32x2 *a1, struct UnkS32x2 *a2) {
     a2->mUnk_00 = a1->mUnk_00 - a0->mUnk_00 + 0x80000;
     a2->mUnk_04 = a1->mUnk_04 - a0->mUnk_04 + 0x60000;
 }
 
-s32 func_0200d16c(struct Unk0200d140 *a0, struct Unk0200d140B *a1, s32 a2) {
+s32 func_0200d16c(struct UnkS32x2 *a0, struct UnkS32x2 *a1, s32 a2) {
     s32 v1;
     s32 v2;
-    struct Unk0200d140C b0;
+    struct UnkS32x2 b0;
 
     func_0200d140(a0, a1, &b0);
     v1 = b0.mUnk_00;

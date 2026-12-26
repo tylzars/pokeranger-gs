@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
 #include "main/code_02012fcc.h"
@@ -42,7 +43,7 @@ static inline void func_0203ed84_inline4(s16 a0, s16 a1) {
     reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 0x10);
 }
 
-s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CFieldTargetLine::func_v2(s32 a1, struct UnkS32x2 *a2) {
     reg_G3_MTX_RESTORE = 0;
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_TRANS = 0;

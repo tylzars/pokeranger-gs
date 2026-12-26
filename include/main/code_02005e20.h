@@ -6,28 +6,12 @@
 #include "sound_archive_stream.h"
 #include "main/code_02000b98.h"
 
-struct Unk02005e20X;
-struct Unk02005e20Y;
 struct Unk02005fc4Z;
 struct Unk0200696cB;
 struct Unk0200747cB;
 struct Unk02008f0c;
-struct Unk0205e8b0Y;
 struct Unk020aa0bc;
 class CBGText;
-
-struct Unk02005e20X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk02005e20Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unk02005fc4Z {
     /* 00 */ void *mUnk_00;
@@ -89,13 +73,6 @@ struct Unk02008f0c {
     void func_02008f9c(s32 a1, s32 a2);
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unk02008cdcZ *mUnk_04;
-};
-
-struct Unk0205e8b0Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 class CTextBase {

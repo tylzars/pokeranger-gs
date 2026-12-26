@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020fb4a8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
@@ -288,7 +289,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v6 = &data_ov003_0211e4dc;
     v7 = (s32) func_0200e61c((CActorDataManage *) v6, v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
-        func_0200e920((Unk0200e724Z *) v6, (Unk0200e61cZ *) v7);
+        func_0200e920((Unk0200e724Z *) v6, (UnkS32x3 *) v7);
     }
     func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;

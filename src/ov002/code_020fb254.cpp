@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020fb254.h"
 #include "ov002/code_020db61c.h"
 #include "main/code_0200da64.h"
@@ -244,7 +245,7 @@ void func_ov002_020fb808(CFieldWildPokemon *a0) {
     Unk020031ac *v6;
     Unk020031ac *v7;
     Unk020031ac spc;
-    struct Unk02056300B sp14;
+    struct UnkS32x3 sp14;
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
@@ -266,7 +267,7 @@ void func_ov002_020fb808(CFieldWildPokemon *a0) {
     v7 = v2->func_v11();
     spc.mUnk_00 = v7->mUnk_00 - v6->mUnk_00;
     spc.mUnk_04 = v7->mUnk_04 - v6->mUnk_04;
-    func_020031e4((struct Unk020031e4Z *) &spc);
+    func_020031e4((struct UnkS32x2 *) &spc);
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, a0->mUnk_838->mUnk_44, 0x1e, 0x10) == 0) {
         return;
     }
@@ -595,7 +596,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
         case 2:
             if (func_ov002_020e9be0_inline(0x10)) {
                 mUnk_bc8 = 10;
-                func_02013df8((struct Unk02013d90 *) &mUnk_f0);
+                func_02013df8((struct UnkS32x8 *) &mUnk_f0);
                 mUnk_bc5 = 6;
                 func_ov002_020fc0fc_inline(mUnk_838->mUnk_24, 2);
                 func_02010a04(0, 0);
@@ -968,7 +969,7 @@ void func_ov002_020fcc00(CFieldWildPokemon *a0, s32 a1) {
                 v6 = a0->func_v11();
                 a0->func_02010968(FX_Atan2Idx(sp0.mUnk_04 - v6->mUnk_04, sp0.mUnk_00 - v6->mUnk_00));
                 CPokemonSkill *s1 = &a0->mUnk_c08;
-                s1->func_v7((CSkyCapturePokemon *) a0, (struct Unk02054520 *) &sp0);
+                s1->func_v7((CSkyCapturePokemon *) a0, (struct UnkS32x2 *) &sp0);
             }
             a0->mUnk_bc5 = 2;
             a0->mUnk_bc8 = a0->mUnk_838->mUnk_28;
@@ -1165,13 +1166,6 @@ void CFieldWildPokemon::func_ov002_020fd02c(s32 a1) {
     }
 }
 
-struct Unk020fbddcA {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 static inline s16 func_ov002_020fd168_sin(u16 a0) {
     return FX_SinCosTable_[(a0 >> 4) * 2];
 }
@@ -1184,7 +1178,7 @@ static inline s32 func_ov002_020fd168_mul(s32 a0, s64 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-static inline s32 func_ov002_020fd168_inline2(const struct Unk020fbddcA &a0, u32 a1, s32 a2) {
+static inline s32 func_ov002_020fd168_inline2(const struct UnkS32x4 &a0, u32 a1, s32 a2) {
     s32 v1 = func_ov002_020fd168_mul(a0.mUnk_0c, a1);
     s32 v2 = func_ov002_020fd168_mul(a2, a0.mUnk_04);
     return v2 + v1;
@@ -1211,7 +1205,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
         case 0: {
             s32 v3;
             u16 v4;
-            struct Unk020fbddcA v5;
+            struct UnkS32x4 v5;
             Unk020031ac v6;
             Unk020031ac *v7;
 

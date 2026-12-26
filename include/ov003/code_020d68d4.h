@@ -8,16 +8,8 @@ struct Unkov003_020d67f0;
 
 class CCaptureUpperNormalScreen;
 struct Unkov003_020d68d4W;
-struct Unkov003_020d68d4Y;
 struct Unkov003_020d6fdcU;
 struct Unkov003_0211ad9c;
-
-struct Unkov003_020d68d4Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unkov003_020d6fdcU {
     /* 000 */ u8 pad_00[0x1e6];

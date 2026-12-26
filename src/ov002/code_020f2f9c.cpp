@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov002/code_020f2f9c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -102,12 +103,9 @@ s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
     return 0;
 }
 
-struct RPoint_150 {
-    s32 x, y;
-};
 struct RRect_150 {
     s32 x, y, w, h;
-    BOOL has(RPoint_150 *p) {
+    BOOL has(Unk020fa76cPos *p) {
         if (p->x >= x && p->x < x + w && p->y >= y && p->y < y + h) {
             return TRUE;
         }
@@ -126,7 +124,7 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
         return 0;
     }
     v3 = v2->func_v11();
-    v8 = ((RRect_150 *) &mUnk_820)->has((RPoint_150 *) v3);
+    v8 = ((RRect_150 *) &mUnk_820)->has((Unk020fa76cPos *) v3);
     if (v8 != 0 && a1->mUnk_1f14 == 1) {
         if (v1 < 0x1e) {
             v1 = 0x1e;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -421,17 +422,17 @@ UnkStruct_020aa0f4 *UnkStruct_020aa0f4::func_0200148c() {
     }
 }
 
-static inline void func_02001798_inline(Unk02001d9cB *d) {
-    Unk02001d9cB t __attribute__((aligned(4)));
-    Unk02001d9cB *p = &t;
+static inline void func_02001798_inline(UnkU16x2 *d) {
+    UnkU16x2 t __attribute__((aligned(4)));
+    UnkU16x2 *p = &t;
     p->mUnk_00 = 0;
     p->mUnk_02 = 0;
     *d = t;
 }
 
 CTouchPanel::CTouchPanel() {
-    func_02001798_inline((Unk02001d9cB *) &mUnk_04);
-    func_02001798_inline((Unk02001d9cB *) &mUnk_08);
+    func_02001798_inline((UnkU16x2 *) &mUnk_04);
+    func_02001798_inline((UnkU16x2 *) &mUnk_08);
     mUnk_12 = 0x18;
     mUnk_14 = 4;
     func_02001798(-1);
@@ -485,7 +486,7 @@ void CTouchPanel::func_v2() {
     s32 v1;
     s32 v6;
     s32 v7;
-    struct Unk02001994X sp0;
+    struct UnkU16x4 sp0;
 
     if (a0->func_v3(&sp0) == 0) {
         return;
@@ -552,8 +553,8 @@ void CTouchPanel::func_v2() {
 }
 
 void CTouchPanel::func_02001854(s32 a1) {
-    func_02001798_inline((Unk02001d9cB *) &mUnk_04);
-    func_02001798_inline((Unk02001d9cB *) &mUnk_08);
+    func_02001798_inline((UnkU16x2 *) &mUnk_04);
+    func_02001798_inline((UnkU16x2 *) &mUnk_08);
     mUnk_0c = 0;
     mUnk_0d = 0;
     mUnk_0e = 0;

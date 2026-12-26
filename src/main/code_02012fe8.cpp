@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_02012fe8.h"
 #include "code_02074a94.h"
 #include "main/code_02003060.h"
@@ -10,8 +11,8 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-extern "C" void func_02074bb4(struct Unk02013018V *a0);
-extern "C" void func_02074da0(struct Unk02013018V *a0, s16 a1, s16 a2, s32 a3);
+extern "C" void func_02074bb4(struct UnkS32x3 *a0);
+extern "C" void func_02074da0(struct UnkS32x3 *a0, s16 a1, s16 a2, s32 a3);
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
@@ -37,7 +38,7 @@ struct Unk02013018S {
 };
 
 union Unk02013018R {
-    /* 00 */ struct Unk02013018Z a;
+    /* 00 */ struct UnkU16x3 a;
     /* 00 */ struct Unk02013018S b;
     /* 00 */ u32 c;
 };
@@ -94,7 +95,7 @@ static inline s32 func_02013018_inline5(s32 a0) {
     return 0;
 }
 
-static inline void func_02013018_inline6(struct Unk02013018V *a0) {
+static inline void func_02013018_inline6(struct UnkS32x3 *a0) {
     switch (a0->mUnk_00 & 3) {
         case 0:
             break;
@@ -107,7 +108,7 @@ static inline void func_02013018_inline6(struct Unk02013018V *a0) {
     }
 }
 
-s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct Unk02013018V *a3,
+s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct UnkS32x3 *a3,
                   s32 a4, s32 *a5) {
     if (a0 != NULL && a3 != NULL) {
         func_0200cdd8((struct Unk0200cdd8 *) a3);

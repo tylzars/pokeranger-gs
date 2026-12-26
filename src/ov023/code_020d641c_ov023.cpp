@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov023/code_020d641c_ov023.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -106,7 +107,7 @@ void CWaterPlayer::func_v3() {
     func_ov023_020d76e4(&mUnk_918);
 }
 
-static inline s32 func_ov023_020d69ec_distance(const struct Unkov023_020d7374Y *a, const Unk020031ac *b) {
+static inline s32 func_ov023_020d69ec_distance(const struct UnkS32x2 *a, const Unk020031ac *b) {
     return a->mUnk_00 - b->mUnk_00;
 }
 
@@ -116,7 +117,7 @@ static inline void func_ov023_020d69ec_setPosition(struct Unkov023_020d69ec *a0,
     a0->mUnk_c8 = y;
 }
 
-void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y *a1) {
+void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct UnkS32x2 *a1) {
     Unk020031ac *v1;
     s32 v3;
     s32 v4;

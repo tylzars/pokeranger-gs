@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 #include "registers.h"
@@ -26,19 +27,12 @@ CTouchPanelDirect::~CTouchPanelDirect() {
     data_020aa18c = 0;
 }
 
-struct Unk02001994Z_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelDirect::func_v3(struct UnkU16x4 *a1) {
     CTouchPanelDirect *a0 = this;
-    Unk02001994X *b1 = a1;
-    struct Unk02001994Z_2 *v1 __attribute__((aligned(4)));
+    UnkU16x4 *b1 = a1;
+    struct UnkU16x4 *v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unk02001994Z_2 sp0;
+    struct UnkU16x4 sp0;
 
     if (a0->mUnk_92 == 0) {
         if (PM_GetLCDPower() == 1) {
@@ -102,7 +96,7 @@ s32 CTouchPanelDirect::func_02001afc() {
 
 void func_02001b34(void) {
     CTouchPanelDirect *v1;
-    Unk02001d9cB *v6;
+    UnkU16x2 *v6;
     s32 v3;
     s32 v5;
     s32 v4;
@@ -147,9 +141,9 @@ CTouchPanelEmulator::CTouchPanelEmulator() {}
 
 CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
-s32 CTouchPanelEmulator::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelEmulator::func_v3(struct UnkU16x4 *a1) {
     CTouchPanelEmulator *a0 = this;
-    Unk02001994X *b1 = a1;
+    UnkU16x4 *b1 = a1;
     b1->mUnk_00 = a0->mUnk_42;
     b1->mUnk_02 = a0->mUnk_44;
     b1->mUnk_04 = a0->mUnk_46;
@@ -157,7 +151,7 @@ s32 CTouchPanelEmulator::func_v3(struct Unk02001994X *a1) {
     return 1;
 }
 
-s32 CTouchPanelNone::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelNone::func_v3(struct UnkU16x4 *a1) {
     return 0;
 }
 

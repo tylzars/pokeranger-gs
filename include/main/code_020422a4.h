@@ -1,8 +1,8 @@
 #pragma once
 
+#include "unk_plain_types.h"
 #include "types.h"
 
-struct Unk020a5ff4B;
 struct Unk020422a4A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 mUnk_02;
@@ -347,7 +347,7 @@ public:
     void func_0204b484(s32 a1, s32 a2, s32 a3);
     s32 func_0204b698(s32 a1, s32 a2);
     s32 func_0204b72c(s32 a1);
-    struct Unk020a5ff4B *func_0204b7cc(s32 a1, s32 a2);
+    struct UnkS16x2 *func_0204b7cc(s32 a1, s32 a2);
     UnkStruct_0204b7b4 *func_0204b7ec();
 
     /* 00 */ u8 mUnk_00;

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "ov003/code_020e9ebc.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
@@ -145,7 +146,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
     struct Unk02010668 *v1;
     u16 *v2;
 
-    v1 = (struct Unk02010668 *) (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, 0x18dc, 1, 0x45);
+    v1 = (struct Unk02010668 *) (struct UnkS32x3 *) func_0200e61c(&data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (func_ov003_020d40cc(((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
         data_020b617c.func_02022058();
         data_020aa0c8.func_02000ff0(3);
@@ -187,7 +188,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
             if (func_0200eb58((struct Unk0200eb58X *) &a0->mUnk_4b4) == 0) {
                 return 0;
             }
-            v2 = (s32) (struct Unk0200e61cZ *) func_0200e61c(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
+            v2 = (s32) (struct UnkS32x3 *) func_0200e61c(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
             if (v2 == 0) {
                 return 0;
             }
@@ -212,7 +213,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
             }
             a0->mUnk_2c = (s32) (struct Unk02021700B *) func_02021700((CScriptData *) a0->mUnk_d8);
             ((ScriptRunner *) a0->mUnk_30)->Reset();
-            v7 = (s32) (struct Unk0200e61cZ *) func_0200e61c(&data_ov003_0211e4dc, 0x18e3, 1, 0x45);
+            v7 = (s32) (struct UnkS32x3 *) func_0200e61c(&data_ov003_0211e4dc, 0x18e3, 1, 0x45);
             if (v7 != 0) {
                 a0->mUnk_2e0.func_02010668((void *) v7, 0);
             }
@@ -227,13 +228,13 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
 }
 
 void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0) {
-    struct Unk0200e61cZ *v1;
+    struct UnkS32x3 *v1;
     CPokemonSkill *v2;
 
     func_0200ecd8((struct Unk0200e724Z *) &a0->mUnk_4b4);
     ((CBinaryFile *) a0->mUnk_d8)->func_02002150();
     a0->mUnk_f0 = 0;
-    v1 = (struct Unk0200e61cZ *) a0->mUnk_f8.mUnk_1c;
+    v1 = (struct UnkS32x3 *) a0->mUnk_f8.mUnk_1c;
     if (v1 != 0) {
         func_0200e920((struct Unk0200e724Z *) &a0->mUnk_4b4, v1);
         a0->mUnk_f8.func_02010668(0, 0);
@@ -261,7 +262,7 @@ void func_ov003_020ea56c(struct Unkov003_020ea56cV *a0, s32 a1) {
         v1.mUnk_04 = -0x40000;
         v1.mUnk_08 = 0x180000;
         v1.mUnk_0c = 0x180000;
-        func_02055e5c((struct Unk02055e5c *) a0->mUnk_f4, (struct Unk02055e5cB *) &v1);
+        func_02055e5c((struct Unk02055e5c *) a0->mUnk_f4, (struct UnkS32x4 *) &v1);
     }
     func_ov003_020eb088(a0);
     gGameData.func_02001d9c();

@@ -1,3 +1,4 @@
+#include "unk_plain_types.h"
 #include "main/code_0204123c.h"
 #include "main/code_020096fc.h"
 #include "main/code_0200fbcc.h"
@@ -75,7 +76,7 @@ void CCaptureBG::func_02041adc() {
 }
 
 void CCaptureBG::func_02041b64() {
-    struct Unk0200c9e4 *v1;
+    struct UnkS32x2 *v1;
     struct Unk02041b64Z *v2;
     struct Unk0207638cB b20;
 
@@ -88,7 +89,7 @@ void CCaptureBG::func_02041b64() {
     mUnk_124 = FinishCommandList(&b20);
     DC_StoreRange(mUnk_54, mUnk_124);
     InitCommandList(&b20, mUnk_a4, 0x80);
-    v1 = (struct Unk0200c9e4 *) mUnk_48;
+    v1 = (struct UnkS32x2 *) mUnk_48;
     AddCommandListTexPalette(&b20, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
     v2 = (struct Unk02041b64Z *) mUnk_44;
     AddCommandListTexImage(&b20, v2->mUnk_04, 0, v2->mUnk_20, v2->mUnk_24, 3, 0, 0, (u16) v2->mUnk_0c << 3);
@@ -139,7 +140,7 @@ void CCaptureBG::func_02041d28() {
     }
 }
 
-s32 CCaptureBG::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureBG::func_v2(s32 a1, struct UnkS32x2 *a2) {
     s32 v1;
 
     reg_G3_VIEWPORT = 0xbfff0000;
