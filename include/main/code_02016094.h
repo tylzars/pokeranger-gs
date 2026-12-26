@@ -12,19 +12,7 @@ class UnkStruct_02016094;
 struct Unk01ff8050B;
 struct Unk02009064;
 struct Unk0201620cY;
-struct Unk02017d5cY;
-struct Unk02017d5cZ;
 struct Unk020aa714;
-
-struct Unk02017d5cY {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 (*mUnk_04)(...);
-};
-
-struct Unk02017d5cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 (*mUnk_04)(...);
-};
 
 extern struct Unk020aa714 data_020aa714;
 

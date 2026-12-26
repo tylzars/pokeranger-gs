@@ -1203,15 +1203,11 @@ static inline void func_02017d5c_inline(struct UnkStruct_02016148 *v1) {
     v1->mUnk_3d0 = 0x20;
     v1->mUnk_3d4 = 0;
     if (v1->mUnk_00) {
-        if (v1->mUnk_00) {
-            (*(struct Unk02017d5cZ **) v1->mUnk_00)->mUnk_04(v1->mUnk_00);
-        }
+        delete v1->mUnk_00;
         v1->mUnk_00 = 0;
     }
     if (v1->mUnk_04) {
-        if (v1->mUnk_04) {
-            (*(struct Unk02017d5cY **) v1->mUnk_04)->mUnk_04(v1->mUnk_04);
-        }
+        delete v1->mUnk_04;
         v1->mUnk_04 = 0;
     }
 }
