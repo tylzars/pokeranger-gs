@@ -91,8 +91,9 @@ void CMultiPlayMenuScene::InitGraphics() {
 }
 
 void CMultiPlayMenuScene::LoadResource() {
-    (((*&data_020aa2d4)))->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
-    ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
+    (((*&data_020aa2d4)))
+        ->func_02002960(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
+    mUnk_10.func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();
     mUnk_23a8 = 1;
@@ -385,7 +386,7 @@ void CMultiPlayMenuScene::func_020625b0() {
 }
 
 void CMultiPlayMenuScene::func_02062658() {
-    void *v1;
+    UnkStruct_020b61b0 *v1;
 
     mUnk_23a4 = 1;
     if (mUnk_23b8 == 0) {
@@ -393,12 +394,12 @@ void CMultiPlayMenuScene::func_02062658() {
     }
     v1 = &data_020b61b0;
     if (mUnk_23bc == 1) {
-        ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(0, 0x1e, 1);
-        ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(1, 0x1e, 1);
+        v1->func_02022538(0, 0x1e, 1);
+        v1->func_02022538(1, 0x1e, 1);
         return;
     }
-    ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(0, 0x1e, 2);
-    ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(1, 0x1e, 2);
+    v1->func_02022538(0, 0x1e, 2);
+    v1->func_02022538(1, 0x1e, 2);
 }
 
 s32 CMultiPlayMenuScene::func_020626d0() {
