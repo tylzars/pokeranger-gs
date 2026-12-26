@@ -57,7 +57,7 @@ public:
 class CCapturePokemonState {
 public:
     CCapturePokemonState() : mUnk_04(0), mUnk_08(0) {}
-    virtual void func_v0();
+    virtual void func_v0() {}
     virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2) = 0;
     virtual void func_v2();
 

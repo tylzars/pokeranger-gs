@@ -235,8 +235,6 @@ static inline struct Unkov003_020f360cY *func_ov003_020f37b8_inline() {
     return found;
 }
 
-void CCapturePokemonState::func_v0() {}
-
 Unkov003_020f0b38 *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk020b7988 *a3, FN **a4) {
     struct Unkov003_020f360cY *v2;
     Unkov003_020f0b38 *v6;
